@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 374, lect.size,
+    assert_equal 375, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -690,7 +690,8 @@ class PosturesTest < Minitest::Test
                  "ADDED — dates (de, staged de:new by the issues' years): 312→313; liv4ever " \
                  "ADDED — identity (bare liv): 313→314; " \
                  "ADDED — dates (de, staged de:new by the issues' years): 312→313; hgds ADDED — dates " \
-                 "(hu, staged hu:old/hu:mid by the codices' dates): 313→314"
+                 "(hu, staged hu:old/hu:mid by the codices' dates): 313→314; omagyar ADDED — dates " \
+                 "(hu, the minor texts, letters and New Testaments by their dates): 314→315"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -944,6 +945,8 @@ class PosturesTest < Minitest::Test
     # anchor; the historical folders declared coarse): 221→222.
     # hgds joins dates (hu on every codex; hu:old to 1526, hu:mid after, by
     # each codex's printedDate): 52→53.
-    assert_equal({ "dates" => 56, "codemap" => 58, "identity" => 258, "pending" => 2 }, by_posture)
+    # each codex's printedDate): 52→53; omagyar joins dates likewise (the minor texts, letters and New
+    # Testaments): 53→54.
+    assert_equal({ "dates" => 57, "codemap" => 58, "identity" => 258, "pending" => 2 }, by_posture)
   end
 end

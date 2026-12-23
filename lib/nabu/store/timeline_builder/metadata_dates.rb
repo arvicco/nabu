@@ -359,6 +359,9 @@ module Nabu
           #                            below 850
           "hgds" => :structured, # each codex header's printedDate (years, ranges, century phrases
           #                        by the thirds convention; "before 1508" open below), class-less — no place
+          "omagyar" => :structured, # the site list's date per minor text and Bible (years, ranges,
+          #                           century phrases by thirds, "around" ±25); each letter's own
+          #                           origin column, place = the town it names (verbatim)
           "hr-wikisource" => :era_band_key,
           "hrcak-marulana" => :structured, # the record's datacite Issued year (class edition)
           "icepahc" => :structured, # the file-name year, the corpus's own dating of each text (one-

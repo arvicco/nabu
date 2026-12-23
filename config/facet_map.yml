@@ -286,6 +286,12 @@ sources:
       translator: translator  # a head marked "(suom.)" — the Finnish translator
       editor: editor          # a head marked "(toim.)"
   senie:                    # census 2026-10-21 (fixture-time, the full release file): 183
+  omagyar:                    # census 2026-12-23 (the adapter's dry parse): 434 docs —
+    fields: #                   the corpus's own text list on all
+      collection: collection  # Hungarian Medieval Letters 244 · Middle Hungarian Bible
+      #                         Translations 166 · Miscellaneous Minor Texts 24 — folded in
+      #                         config/kind_map.yml
+  senie:                      # census 2026-10-21 (fixture-time, the full release file): 183
     fields: #                   docs; every TEI header carries all four
       genre: genre            # the <domain> text "Garīgie teksti; Bībele, Vecā Derība" —
       #                         folded in config/kind_map.yml

@@ -1,0 +1,16 @@
+sources:
+  omagyar:
+    # kind: machine-postured — the omagyar fold in kind_map.yml over the
+    # corpus's own three collections (the collection facet).
+    lect: {posture: dates, note: "hu by date-band inference — hu:old for the minor texts to 1526
+        and the letters dated before it, hu:mid for the five New Testaments (1536–1626) and the
+        later letters; envelopes straddling 1526 stay bare hu. The letters are largely Latin
+        with Hungarian sentences, read hu (declared coarse)"}
+    dating: {posture: dated, note: "the site list's date per minor text and Bible, each letter's
+        own origin column (years, editor-restored digits, before/after/around); two items carry
+        none (the Marosvásárhely Lines, letter 244); :structured lane"}
+    places: {posture: named, note: "each letter's place of writing as its origin column names it
+        (205 of 244 letters; bracketed = supplied by the editors), verbatim; the minor texts and
+        Bibles carry no place in the asset"}
+    script: {posture: implied, note: "Latin script, diplomatic transcription (ſ, ꝑ, ⁊, oͤ and the
+        project's editorial brackets verbatim)"}

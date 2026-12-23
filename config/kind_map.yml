@@ -4420,6 +4420,16 @@ sources:
       "VNSK_SANALUETTELOT": lexical/word-list    # 4 — terminology lists (medicine, botany, poetics)
       "VNSK_PUHUTTELIJA": lexical/word-list      # 1 — Suomalainen Puhuttelija, a Finnish–Swedish phrase book
     vocabulary: open
+  omagyar:            # census: 434 documents, the adapter's dry parse 2026-12-23 — the
+    facet: collection # corpus's own three text lists (the site's Texts pages)
+    map:
+      "Middle Hungarian Bible Translations": scripture  # 166 — the five New Testaments' books
+      #   (Pesti 1536 … Káldi 1626); their prefaces and Sylvester's summaries ride as books of
+      #   the same print, folded with it (declared coarse)
+      "Hungarian Medieval Letters": letter       # 244 — letters 1474–1541, private and official
+    deliberate:
+      "Miscellaneous Minor Texts": "a list of everything outside the codices — sermon, laments,
+        songs, spells, glossaries, prescriptions (24)"
   senie:              # census: 183 documents, 2026-10-21 — the TEI header <domain>,
     facet: genre      # "<genre>; <subgenre>" in Latvian (split on ";" → two values)
     map:

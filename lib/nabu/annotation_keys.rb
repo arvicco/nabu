@@ -91,6 +91,10 @@ module Nabu
   #     (the project's hand-normalized modern spelling of each sentence,
   #     the passage's own language; the adapter's dry parse 2026-12-23,
   #     pre-sync, not in the totals below)
+  #   omagyar          47,849 / 48,304       normalized
+  #     (the same project's normalized words for the minor texts and the
+  #     New Testaments, joined per sentence or verse; the letters carry
+  #     none. Dry parse 2026-12-23, pre-sync, not in the totals below)
   #
   # 31 sources, 2,336,455 layer-bearing passages, 228.5 MB folded layer
   # text (a 194.7 MB lane, trial-built).
@@ -242,7 +246,9 @@ module Nabu
       "kytexts" => [Spec.new(key: "cyrillic")],
       "skvr" => [Spec.new(key: "notes")],
       "erab" => [Spec.new(key: "normalized"), Spec.new(key: "notes", fold: "et")],
-      "hgds" => [Spec.new(key: "normalized")]
+      "hgds" => [Spec.new(key: "normalized")],
+      "hgds" => [Spec.new(key: "normalized")],
+      "omagyar" => [Spec.new(key: "normalized")]
     }.freeze
 
     # A layer must carry at least one letter: "*" anchors, bare verse

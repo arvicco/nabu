@@ -64,7 +64,9 @@ class AnnotationDeclarationsTest < Minitest::Test
     "skvr" => { "notes" => [:passage, nil, "#1† merehgi."] },
     "erab" => { "normalized" => [:passage, nil, "Kui on rehepeksijalle,"],
                 "notes" => ["et", nil, "*1 Tundub, et see märk on üleskirjutajale tähendanud sõna \"peale\"."] },
-    "hgds" => { "normalized" => [:passage, nil, "mely keserűség leszen teneked az holnapi nap"] }
+    "hgds" => { "normalized" => [:passage, nil, "mely keserűség leszen teneked az holnapi nap"] },
+    "hgds" => { "normalized" => [:passage, nil, "mely keserűség leszen teneked az holnapi nap"] },
+    "omagyar" => { "normalized" => [:passage, nil, "látjátok feleim szemetekkel"] }
   }.freeze
 
   # slug => [the adapter as sources.yml configures it, the fixture workdir]
@@ -114,7 +116,9 @@ class AnnotationDeclarationsTest < Minitest::Test
     # No terms stated: ERAB's fixture lives in local/fixtures/erab/.
     "erab" => [-> { Nabu::Adapters::Erab.new },
                -> { File.join(Nabu::TestSupport.local_fixtures("erab"), "canonical") }],
-    "hgds" => rig(Nabu::Adapters::Hgds, "hgds")
+    "hgds" => rig(Nabu::Adapters::Hgds, "hgds"),
+    "hgds" => rig(Nabu::Adapters::Hgds, "hgds"),
+    "omagyar" => rig(Nabu::Adapters::Omagyar, "omagyar")
   }.freeze
 
   # Rigs whose fixture bytes live in the gitignored local/fixtures/ — the
