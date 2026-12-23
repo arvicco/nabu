@@ -7,6 +7,18 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-12-23 (twenty-first cut)** — the 2026-12-23 Baltic
+  German entry: the variety de/balt under German (Baltendeutsch, the
+  German of Estland, Livland and Kurland; composes with the stages, so a
+  print of 1650–1900 reads de:new/balt) and the codemap row
+  de-bal → de/balt (Wiktionary's etymology-only code). The library side:
+  the Latvian National Library's German newspapers of Riga and Libau take
+  de/balt by override, staged by each issue's year. 66 → 67 varieties,
+  348 → 349 codemap rows. Copied verbatim from canonical/nabu-lects
+  (commit `5e0a69f5a6b3`, `main`). `lects.yml` 517,593 B, sha256
+  `96af0e509f64ab85b34fcae3724892a934b0dadb1189ffe4eec82d4eb8018967`;
+  `codemap.yml` 24,087 B, sha256
+  `5f96b11352d51fc566807b0f8e4764eb9b72cbb2d8631d5a85924e4a038eafbd`.
 - **Retrieved 2026-12-23 (twentieth cut)** — the three 2026-12-23
   entries: the isolates and small families (Yeniseian, Yukaghir, Nivkh,
   Ainu, Chukchi, Burushaski, Kusunda, Haida and others), the Ryukyuan,
