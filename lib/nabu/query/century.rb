@@ -3,6 +3,7 @@
 require_relative "../timeline"
 require_relative "../normalize"
 require_relative "date_basis"
+require_relative "catalog_join"
 
 module Nabu
   module Query
@@ -70,8 +71,7 @@ module Nabu
              .where(axes[:passage_seq_from] => nil)
         ds = ds.where(Sequel[:documents][:language] => lang) if lang
         ds = ds.where(license_expr => license) if license
-        ds = ds.where(Sequel.expr(axes[:not_after] => nil) | (axes[:not_after] >= from)) if from
-        ds = ds.where(Sequel.expr(axes[:not_before] => nil) | (axes[:not_before] <= to)) if to
+        ds = ds.where(CatalogJoin.window_match(axes, from: from, to: to)) if from || to
         ds = ds.where(Sequel.ilike(axes[:place_name], place)) if place
         ds = ds.where(text_date(axes))
         ds.select(axes[:document_id].as(:document_id),

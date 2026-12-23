@@ -54,7 +54,9 @@ module Nabu
       --century, --date-basis, --place, --kind, --type, --facet, --lect,
       --script, --loans — with a text query and with --lemma alike (a
       filter means on a lemma concordance what it means on `search
-      --lemma`). --limit (default 20) caps the lines shown. A --lemma
+      --lemma`; a date with one bound only answers a window only when the
+      window reaches that bound, and the footer counts the documents left
+      out so). --limit (default 20) caps the lines shown. A --lemma
       concordance sorted by date whose matches overflow the lines read is
       read in the lemma's own date order, so the lines are the oldest
       attestations.
@@ -147,6 +149,8 @@ module Nabu
         print_concord_page(page)
         print_display_footer
       end
+      say_window_left_out(**filters.except(:from, :to, :lect, :loans, :script),
+                          lect_target: filters[:lect], script: filters[:script]&.strip&.downcase)
     rescue Nabu::Error => e
       raise Thor::Error, "concord: #{e.message}"
     ensure

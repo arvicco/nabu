@@ -21,7 +21,7 @@ module Nabu
     # retired-upstream ones do (they are part of the collection). The
     # license class is the EFFECTIVE one (document override over source
     # class — CatalogJoin's semantics). The year window is CatalogJoin's
-    # NULL-aware overlap, so an export and a `search --from/--to` agree on
+    # window rule (CatalogJoin.window_match), so an export and a `search --from/--to` agree on
     # which documents a window holds.
     #
     # Rows stream in urn order by keyset paging (urn > last, the unique

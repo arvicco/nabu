@@ -40,6 +40,51 @@ module Nabu
       # line, shared verbatim by every surface, CLI and MCP alike.
       INCOMPLETE_PAGE_HINT = "page may be incomplete under these filters — raise --limit to search deeper"
 
+      # == The date-window rule (one place; every reader command reads it)
+      #
+      # A row dated [not_before, not_after] with BOTH bounds matches a
+      # window [from, to] by interval overlap: not_before <= to AND
+      # not_after >= from (never containment — a century-range document
+      # answers a window inside its century). A row with ONE bound (an
+      # open-ended date: "not after 325 CE", "not before 1500") is read AT
+      # its known bound: it matches only when the window reaches that
+      # bound, from <= bound <= to. The missing bound is unknown, not −∞ /
+      # +∞ — read as infinite, "not after 325 CE" overlapped every earlier
+      # window and second-century texts answered a 500–300 BCE window. So
+      # a window never returns a row whose one known bound lies outside
+      # it. Either window side may be open (no --from / no --to): an open
+      # side constrains nothing. As SQL: the window's +from+ is compared
+      # with the row's upper end, falling back to its lower bound, and its
+      # +to+ with the row's lower end, falling back to its upper bound —
+      # coalesce(not_after, not_before) >= from AND coalesce(not_before,
+      # not_after) <= to. A row with neither bound passes the expression
+      # (callers that need a date require one, CatalogJoin#dated_row).
+      # TRUE with no window.
+      def self.window_match(axes, from:, to:)
+        clauses = []
+        clauses << (Sequel.function(:coalesce, axes[:not_after], axes[:not_before], from) >= from) if from
+        clauses << (Sequel.function(:coalesce, axes[:not_before], axes[:not_after], to) <= to) if to
+        clauses.empty? ? Sequel.expr(true) : Sequel.&(*clauses)
+      end
+
+      # The rows the window rule turns away BY THEIR ONE KNOWN BOUND: a
+      # lower-open row whose upper bound lies after the window's end, an
+      # upper-open row whose lower bound lies before its start (the rows an
+      # infinite reading of the missing bound would have let in). The
+      # footer count of OpenBounds reads it.
+      def self.open_bound_outside(axes, from:, to:)
+        clauses = []
+        if to
+          clauses << Sequel.&({ axes[:not_before] => nil }, Sequel.~(axes[:not_after] => nil),
+                              axes[:not_after] > to)
+        end
+        if from
+          clauses << Sequel.&({ axes[:not_after] => nil }, Sequel.~(axes[:not_before] => nil),
+                              axes[:not_before] < from)
+        end
+        clauses.empty? ? Sequel.expr(false) : Sequel.|(*clauses)
+      end
+
       # nil, or INCOMPLETE_PAGE_HINT after a #run whose page may be missing
       # matches beyond the inner window. Reset on every run.
       attr_reader :incomplete_hint
@@ -213,11 +258,12 @@ module Nabu
       end
 
       # A correlated EXISTS over document_axes for the current document. The
-      # overlap is NULL-aware (fable-reviewed): an open-ended interval (a NULL
-      # bound = −∞ / +∞) must NOT silently vanish — `not_after >= from` becomes
-      # `(not_after IS NULL OR not_after >= from)`, and likewise the lower bound.
-      # A closed-interval overlap `nb <= to AND na >= from` (NOT naive
-      # containment, which would drop every precision="low" century-range doc).
+      # window reads CatalogJoin.window_match (the module note): a
+      # closed-interval overlap for a row with both bounds (NOT naive
+      # containment, which would drop every precision="low" century-range
+      # doc), and an open-ended row read at its one known bound — it never
+      # vanishes from a window that reaches that bound, and never answers
+      # one that does not.
       # +place+ is a PlaceFilter::Resolution (a raw string coerces to the
       # name-LIKE lane, byte-identical pre-P75 behavior): the conjunct is
       # name-ILIKE OR identity-claims — a resolved name keeps its name
@@ -268,13 +314,8 @@ module Nabu
 
       def dated_row(axes) = Sequel.|(Sequel.~(axes[:not_before] => nil), Sequel.~(axes[:not_after] => nil))
 
-      # The NULL-aware overlap as one boolean expression (TRUE with no window).
-      def window_overlap(axes, from:, to:)
-        clauses = []
-        clauses << (Sequel.expr(axes[:not_after] => nil) | (axes[:not_after] >= from)) if from
-        clauses << (Sequel.expr(axes[:not_before] => nil) | (axes[:not_before] <= to)) if to
-        Sequel.&(*clauses)
-      end
+      # The window rule as one boolean expression (TRUE with no window).
+      def window_overlap(axes, from:, to:) = CatalogJoin.window_match(axes, from: from, to: to)
 
       # TRUE when the current document has no upstream dated row, or one
       # overlapping the window — the date evidence a dateless place row
@@ -312,7 +353,7 @@ module Nabu
       # whose class (NULL reads "artifact", Nabu::Query::DateBasis) is one of
       # +bases+. The rule is the documents export's and `nabu show`'s, so a filtered
       # page never disagrees with the card. +from+/+to+ apply the
-      # NULL-aware overlap (#timeline_exists) to that same row. Cost: the
+      # window rule (#timeline_exists) to that same row. Cost: the
       # inner NOT EXISTS rides the document_id index over a document's
       # handful of axis rows, per candidate — the timeline filter's class.
       def primary_date_exists(bases, from: nil, to: nil)
@@ -357,12 +398,12 @@ module Nabu
         Sequel.|(less, Sequel.&({ left => right }, sorts_before(rest)))
       end
 
-      # +dataset+ narrowed by the NULL-aware interval overlap
-      # (#timeline_exists' rule) on +axes+; unchanged when no window is active.
+      # +dataset+ narrowed by the window rule (CatalogJoin.window_match,
+      # #timeline_exists' rule) on +axes+; unchanged when no window is active.
       def overlapping(dataset, axes, from:, to:)
-        dataset = dataset.where(Sequel.expr(axes[:not_after] => nil) | (axes[:not_after] >= from)) if from
-        dataset = dataset.where(Sequel.expr(axes[:not_before] => nil) | (axes[:not_before] <= to)) if to
-        dataset
+        return dataset unless from || to
+
+        dataset.where(window_overlap(axes, from: from, to: to))
       end
 
       # TRUE when the row's place_ref claims ANY of +identities+ in any

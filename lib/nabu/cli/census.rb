@@ -340,6 +340,7 @@ module Nabu
         print_list_documents(query.documents(slug, lang: options[:lang], license: options[:license],
                                                    withdrawn_only: options[:withdrawn], from: from, to: to,
                                                    limit: options[:limit].to_i, prefix: options[:prefix]))
+        say_window_left_out(source: slug, license: options[:license]) unless options[:withdrawn]
       elsif options[:entries] || implied == :entries
         say implied_mode_header(:entries, slug, options[:lang]) if implied
         print_list_entries(slug, query.entries(slug, prefix: options[:prefix], lang: options[:lang],

@@ -922,6 +922,45 @@ module Query
       assert_empty search("στρατηγος", from: -100), "row is entirely before 100 BCE"
     end
 
+    # A date with only an upper bound ("not after 325 CE", the Patrologia
+    # Graeca's patristic texts) matches a window only when the window reaches
+    # that known bound: it is read at the bound, never as an interval
+    # reaching back to −∞ that every earlier window overlaps.
+    def test_a_lower_open_date_matches_only_a_window_reaching_its_known_bound
+      dated("urn:pg", "στρατηγος", nil, 325)
+      rebuild!
+      assert_empty search("στρατηγος", from: -500, to: -300), "325 CE lies after a 500–300 BCE window"
+      assert_empty search("στρατηγος", to: -300), "an open --to window still ends before 325 CE"
+      assert_empty search("στρατηγος", from: 400), "325 CE lies before the window"
+      assert_equal %w[urn:pg:1], search("στρατηγος", from: 300, to: 400).map(&:urn)
+      assert_equal %w[urn:pg:1], search("στρατηγος", from: -500).map(&:urn), "the window reaches 325"
+      assert_equal %w[urn:pg:1], search("στρατηγος", to: 325).map(&:urn), "the boundary year is inside"
+    end
+
+    def test_an_upper_open_date_matches_only_a_window_reaching_its_known_bound
+      dated("urn:hum", "στρατηγος", 1500, nil)
+      rebuild!
+      assert_empty search("στρατηγος", from: 1400, to: 1450), "1500 lies after the window"
+      assert_empty search("στρατηγος", from: 1600), "an open --from window starts after 1500"
+      assert_equal %w[urn:hum:1], search("στρατηγος", from: 1400, to: 1600).map(&:urn)
+      assert_equal %w[urn:hum:1], search("στρατηγος", to: 1600).map(&:urn)
+      assert_equal %w[urn:hum:1], search("στρατηγος", from: 1500).map(&:urn), "the boundary year is inside"
+    end
+
+    def test_a_closed_interval_still_matches_by_overlap
+      dated("urn:range", "στρατηγος", -400, 100)
+      rebuild!
+      assert_equal %w[urn:range:1], search("στρατηγος", from: -300, to: -200).map(&:urn)
+      assert_equal %w[urn:range:1], search("στρατηγος", to: -350).map(&:urn)
+    end
+
+    def test_the_date_basis_window_reads_an_open_bound_the_same_way
+      dated("urn:pg", "στρατηγος", nil, 325)
+      rebuild!
+      assert_empty search("στρατηγος", from: -500, to: -300, date_basis: ["artifact"])
+      assert_equal %w[urn:pg:1], search("στρατηγος", from: 300, to: 400, date_basis: ["artifact"]).map(&:urn)
+    end
+
     def test_place_filter_is_a_case_insensitive_like
       dated("urn:a", "στρατηγος", -113, -113, place: "Oxyrhynchus")
       dated("urn:b", "στρατηγος", -30, 14, place: "Arsinoites")

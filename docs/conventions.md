@@ -753,9 +753,17 @@ Consequences that hold everywhere dates are handled:
 
 - **Interval overlap, not containment.** A document dated `[not_before,
   not_after]` matches a query window `[from, to]` iff `not_before <= to AND
-  not_after >= from`. Either bound may be NULL — an **open-ended interval**
-  (HGV `notBefore`-only / `notAfter`-only): NULL reads as −∞ / +∞ and the
-  filter is NULL-aware, so an open-ended row never silently vanishes.
+  not_after >= from`. Either bound may be NULL — an **open-ended date**
+  (HGV `notBefore`-only / `notAfter`-only, a patristic text "not after
+  325"). An open-ended date is read **at its one known bound**: it matches
+  only when the window reaches that bound (`from <= bound <= to`, an absent
+  window side constraining nothing). The missing bound is unknown, not
+  −∞ / +∞: read as infinite, "not after 325 CE" overlapped every earlier
+  window, and second-century texts answered a 500–300 BCE window. So a
+  window never returns a document whose known bound lies wholly outside
+  it, and an open-ended row never vanishes from a window that reaches its
+  bound. The reader commands' footers count the documents a window left
+  out this way. One rule, one place: `CatalogJoin.window_match`.
 - **Honest ranges, never a midpoint.** "VI–VII, precision low" stores
   `(501, 700, "low")`. A point (`when`) stores `not_before == not_after`.
 - **Centuries** use a signed index that also skips 0 (1st c. CE = 1, 1st c.

@@ -2453,8 +2453,12 @@ rows, so annal grain sharpens nothing there yet (the envelope spans it) but
 stands ready for passage-grain queries.
 
 **Query surface.** `search --from/--to/--century/--place` compose through the
-shared `CatalogJoin` as one correlated NULL-aware EXISTS on `document_axes`
-(document-grained, so a multi-row document never multiplies passages). `show`
+shared `CatalogJoin` as one correlated EXISTS on `document_axes`
+(document-grained, so a multi-row document never multiplies passages). The
+window rule is `CatalogJoin.window_match` (conventions §11): a range answers
+by overlap, a one-bound date only when the window reaches that bound, and
+the reader commands' footers count the documents a window left out by that
+bound (`Query::OpenBounds`). `show`
 prints the timeline line ("date: 292 CE · Oxyrhynchos") when present. `vocab
 --by-century` (`Query::Century`) is the diachronic payoff: the dated corpus
 bucketed by century, or — with a text query — a word plotted across the
@@ -3555,7 +3559,7 @@ one `ExportCLI` command, against the contract stated in `lib/nabu/export.rb`
   `composition`, `edition`, or `silver` (a §16 estimate, the envelope only
   where no upstream row dates the document). `--source`, `--lang`, and
   `--from`/`--to` (CatalogJoin's
-  NULL-aware overlap, so export and search agree on a window) filter.
+  window rule, conventions §11, so export and search agree on a window) filter.
 - `links` — the §15 journal's edges in id order: kind, endpoints, score,
   detail, the run provenance (run id, producer, scope, code version), and
   each endpoint resolved through the catalog at passage, document, then
