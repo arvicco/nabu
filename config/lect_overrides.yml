@@ -1008,3 +1008,18 @@ sources:
     # corpus rather than splitting it. Tier certain: the source is the
     # stage's own named consumer.
     srp: { lect: "sr:old", tier: certain }
+  lnb-newspapers:
+    # The National Library of Latvia's German newspapers of Riga and Libau
+    # (Rigasche Zeitung, Düna-Zeitung, Libausche Zeitung, Rigasche Rundschau
+    # and its illustrated supplement; 1802–1939) are the corpus the
+    # registry's de/balt note names as its consumer: the German of the
+    # Baltic provinces' German-speaking population, printed where it was
+    # spoken. Upstream codes every issue de, and a census of all segments
+    # found no issue in another language (the Russian notices and Latvian
+    # pieces sit inside German issues), so the variety holds at source
+    # grain. The STAGE is left to each issue's year (stage_by_date): the
+    # registry note composes the variety with the stages — an issue of
+    # 1802–1900 reads de:new/balt, a later one stays bare de/balt, since
+    # de:new closes at 1900. Tier certain: the source is the variety's own
+    # named consumer.
+    de: { lect: "de/balt", tier: certain, stage_by_date: true }

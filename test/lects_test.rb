@@ -329,6 +329,16 @@ class LectsTest < Minitest::Test
     assert_equal "orv", lects.resolve("orv", source: "birchbark"), "the letters' own code is untouched"
   end
 
+  # The Latvian National Library's German newspapers of Riga and Libau are
+  # Baltic German (de/balt), each issue staged by its year.
+  def test_the_riga_and_libau_german_press_rides_baltic_german_staged_by_date
+    assert_equal "de/balt", lects.resolve("de", source: "lnb-newspapers")
+    assert_equal "certain", lects.override_tier("lnb-newspapers", "de")
+    assert lects.stage_by_date?("lnb-newspapers", "de"), "the variety leaves the stage to each issue's year"
+    assert lects.lect("de/balt"), "de/balt is a registry node"
+    assert lects.lect("de:new/balt"), "the staged composition is registry-valid"
+  end
+
   def test_the_live_overrides_file_carries_the_promoted_tiers
     assert_equal "approximation", lects.override_tier("etcsl", "sux"),
                  "the first owner ruling's stated source-grain tier, machine-readable since P81 U-5"
