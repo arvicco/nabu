@@ -76,6 +76,7 @@ class SourcesRowReferencesTest < Minitest::Test
     "nivkh-corpus" => "the Nivkh corpus",
     "nrich-geumseokmun" => "한국금석문",
     "nysvenska" => "Språkbanken Text",
+    "nytud-uralic" => "Research Institute for Linguistics, Budapest",
     "oic-htr" => "OICEN corpus",
     "old-serbian-diac" => "UD_Old_Serbian-DiaC",
     "ottoman-ocr" => "OttomanOCR-search",

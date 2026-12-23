@@ -1,8 +1,8 @@
 nytud-uralic:   # 02-sources row 676
   adapter: Nabu::Adapters::NytudUralic
   adopted: "2026-12-23"
-  # baltic: the desk that holds the Uralic sources today (vks, vakk); moves
-  # with the Uralic desk when that axis is minted.
+  # uralic: the Uralic desk; baltic stays beside it from before that desk
+  # was minted.
   axes: [baltic, uralic]
   wired: false   # flip after the first real sync is verified
   sync_policy: manual   # a finished project's files (2017); re-fetch on a phase's word
