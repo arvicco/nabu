@@ -18,7 +18,8 @@ mitra-parallel:   # 02-sources row 616
                  # nabu show urn:nabu:mitra-parallel:SA_K12_n2967u:ZH_T18_0885_004:sa-zh
                  # --parallel lzh and 5 random, probe nabu search
                  # "ityāha ca | atha bhagavān", then flip.
-  translations: true  # both sides are held unconditionally: the sibling IS the parallel text
+  # No `translations:` flag: both sides are held unconditionally (the
+  # sibling IS the parallel text), so the adapter takes no such keyword.
   siblings: ["-lzh", "-xct"]  # the classical-modern mold: show --parallel pairs a
                               # pair's root document with its sibling bead by bead.
                               # Census claim: a tail only ever follows the closing

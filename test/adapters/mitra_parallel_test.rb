@@ -90,6 +90,17 @@ class MitraParallelTest < Minitest::Test
     assert_equal ids.sort, ids, "refs come sorted by urn"
   end
 
+  # The sync/rebuild seam builds the adapter from its shipped registry
+  # row, not from Adapter.new: the row must construct, and the adapter it
+  # builds must hold both sides (the sibling is the parallel text, held
+  # unconditionally — no flag gates it).
+  def test_the_registry_builds_the_adapter_from_its_shipped_row
+    registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
+    adapter = registry["mitra-parallel"].build_adapter
+    assert_instance_of Adapter, adapter
+    assert_equal refs.map(&:id), adapter.discover(@workdir).map(&:id)
+  end
+
   def test_a_pair_split_across_the_file_reads_every_run
     ref = refs.find { |r| r.id == SA_ZH_PAIR }
     assert_equal 2, ref.metadata.fetch("ranges").size, "upstream interleaves another pair between the runs"
