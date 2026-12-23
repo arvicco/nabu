@@ -1,0 +1,113 @@
+{
+  "format": "nabu-oracc-kept-copy/1",
+  "kept_copy": {
+    "origin": "catalogue of 2026-12-21",
+    "note": "Upstream's dcclt JSON build of 2026-10-28 ships this text as an empty file, and the library's copy of the original file was overwritten before the fetch learned to keep emptied files. This copy is the library catalogue's own rows for the document as held on 2026-12-21 (content sha256 14daccacd6a8377c0b1f8836756fd81f65b2d7a1e7658c1469caea485090db88), not upstream's bytes."
+  },
+  "project": "dcclt",
+  "textid": "P346017",
+  "document": {
+    "urn": "urn:nabu:oracc:dcclt:P346017",
+    "title": "CT 18, pl. 20, K 08312 + CT 19, pl. 38, K 12846 + LTBA 2, 12a (part of P346015)",
+    "language": "akk",
+    "license_override": null,
+    "metadata": {
+      "facets": {
+        "genre": {
+          "value": "Lexical"
+        },
+        "period": {
+          "value": "Neo-Assyrian"
+        }
+      },
+      "subgenre": "Malku = šarru",
+      "supergenre": "LEX"
+    }
+  },
+  "passages": [
+    {
+      "urn": "urn:nabu:oracc:dcclt:P346017:o.frg.1.1'",
+      "sequence": 0,
+      "language": "akk",
+      "text": "x ik-ki-bu",
+      "annotations": {
+        "sentences": [
+          "o frg.1 1'"
+        ],
+        "tokens": [
+          {
+            "form": "x",
+            "lang": "akk"
+          },
+          {
+            "form": "ik-ki-bu",
+            "lang": "akk"
+          }
+        ]
+      }
+    },
+    {
+      "urn": "urn:nabu:oracc:dcclt:P346017:o.frg.1.2'",
+      "sequence": 1,
+      "language": "akk",
+      "text": "mi-pa-rum ik-ki-bu",
+      "annotations": {
+        "sentences": [
+          "o frg.1 2'"
+        ],
+        "tokens": [
+          {
+            "form": "mi-pa-rum",
+            "lang": "akk"
+          },
+          {
+            "form": "ik-ki-bu",
+            "lang": "akk"
+          }
+        ]
+      }
+    },
+    {
+      "urn": "urn:nabu:oracc:dcclt:P346017:o.frg.1.3'",
+      "sequence": 2,
+      "language": "akk",
+      "text": "ki-im-ki-mu ik-ki-bu",
+      "annotations": {
+        "sentences": [
+          "o frg.1 3'"
+        ],
+        "tokens": [
+          {
+            "form": "ki-im-ki-mu",
+            "lang": "akk"
+          },
+          {
+            "form": "ik-ki-bu",
+            "lang": "akk"
+          }
+        ]
+      }
+    },
+    {
+      "urn": "urn:nabu:oracc:dcclt:P346017:o.frg.1.4'",
+      "sequence": 3,
+      "language": "akk",
+      "text": "sa-am-nu ni-e-šu",
+      "annotations": {
+        "sentences": [
+          "o frg.1 4'"
+        ],
+        "tokens": [
+          {
+            "form": "sa-am-nu",
+            "lang": "akk"
+          },
+          {
+            "form": "ni-e-šu",
+            "lang": "akk"
+          }
+        ]
+      }
+    }
+  ]
+}

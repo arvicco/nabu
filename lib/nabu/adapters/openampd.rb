@@ -42,7 +42,13 @@ module Nabu
     # translation's line riding as layers; a document without a
     # transcription takes its transliteration's lines as text. The listing's
     # 152 members = upstream's own count; the crawl reconciles held +
-    # ledgered against them (PacedCrawl's census triple).
+    # ledgered against them (PacedCrawl's census triple). Reconciled at the
+    # first sync (2026-12-21): 152 = 151 held + 1 ledgered empty
+    # (MP0504, no <lb> at all); 151 held = 149 documents + 2 TEIs with no
+    # text line, skipped by rule at discover and counted in
+    # discovery_skips (MP0424: three layers of one empty <lb/>; MP3258:
+    # "Weber did not prepare an edition of the text.", its layers
+    # commented out).
     #
     # == Licence (read 2026-12-21)
     #
@@ -99,6 +105,7 @@ module Nabu
       # The year of a Julian date: "0699-08-05" → 699; "0000" is no date.
       JULIAN_YEAR = /\A(\d{4})/
       NO_SHELFMARK = "None known"
+      STUB_NOTE = "an empty stub upstream, skipped by rule"
 
       MANIFEST = Nabu::SourceManifest.new(
         id: SLUG,
@@ -174,6 +181,8 @@ module Nabu
         return enum_for(:discover, workdir) unless block
 
         Dir.glob(File.join(workdir, DOCS_DIRNAME, "*.xml")).each do |path|
+          next if text_less?(path)
+
           file = File.basename(path, ".xml")
           yield Nabu::DocumentRef.new(source_id: SLUG, id: "#{URN_PREFIX}#{file.split('_').first}",
                                       path: File.expand_path(path), metadata: { "file" => file })
@@ -183,8 +192,22 @@ module Nabu
       def discovery_skips(workdir)
         files = Dir.glob(File.join(workdir, "**", "*")).select { |path| File.file?(path) }
         strays = files.reject { |path| expected_file?(path) }.map { |path| path.delete_prefix("#{workdir}/") }.sort
-        Nabu::Adapter::DiscoverySkips.new(unrecognized: strays.size,
-                                          notes: strays.map { |rel| "non-corpus file: #{rel}" })
+        held = Dir.glob(File.join(workdir, DOCS_DIRNAME, "*.xml"))
+        stubs = held.select { |path| text_less?(path) }.map { |path| path.delete_prefix("#{workdir}/") }.sort
+        notes = stubs.map { |rel| "#{rel}: no text line in the transcription or the transliteration (#{STUB_NOTE})" }
+        Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: stubs.size, unrecognized: strays.size,
+                                          notes: notes + strays.map { |rel| "non-corpus file: #{rel}" })
+      end
+
+      # A held TEI whose transcription and transliteration hold no line of
+      # text: upstream lists it, serves it with an empty <lb/> scaffold (or
+      # its layers commented out), and there is nothing to parse. Malformed
+      # XML is not a stub: parse quarantines it loudly.
+      def text_less?(path)
+        tei = Nokogiri::XML(SourceRead.utf8_file(path, label: "openampd")) { |config| config.strict.nonet }
+        layer_lines(tei, "transcription").empty? && layer_lines(tei, "transliteration").empty?
+      rescue Nokogiri::XML::SyntaxError
+        false
       end
 
       # A held document, the listing, the attic, a dot-file or a README.

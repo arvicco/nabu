@@ -229,5 +229,30 @@ module Query
       assert_includes search("walada", morph: "stem=i,conjugation=impf,person=3").map(&:urn), urn
       assert_empty search("walada", morph: "conjugation=perf")
     end
+
+    # Garin le Loherain (Bertoni): "Cil li respont" — respont (respondre1 →
+    # lemma respondre) MODE=ind|TEMPS=pst|PERS.=3|NOMB.=s; li (il) the
+    # pronoun's régime indirect.
+    def test_geste_cattex_msd_reaches_the_morph_surface
+      load_source("geste", "Geste")
+      hits = search("respondre", morph: "mood=ind,tense=pres,person=3")
+      refute_empty hits
+      assert_equal "person=3|number=sing|tense=pres|mood=ind", hits.first.morph
+      assert_empty search("respondre", morph: "tense=fut")
+      refute_empty search("il", morph: "case=dat,person=3")
+    end
+
+    # Apocalypse of Daniel 2.1: κατασφάξουσιν (κατασφάζω) VFAI3P; 2.2 θάλασσαν NASF; the twin's
+    # tokens ride the grammateus edition's passage.
+    def test_ocp_heiser_penner_tags_reach_the_morph_surface
+      load_source("ocp", "Ocp")
+      hits = search("κατασφάζω", morph: "tense=fut,voice=act,person=3,number=pl")
+      assert_includes hits.map(&:urn), "#{APDAN}:2.1"
+      assert_equal "person=3|number=plur|tense=fut|mood=ind|voice=act", hits.first.morph
+      assert_empty search("κατασφάζω", morph: "tense=aor")
+      assert_includes search("θάλασσα", morph: "case=acc,gender=fem").map(&:urn), "#{APDAN}:2.2"
+    end
+
+    APDAN = "urn:nabu:ocp:apdan.greek"
   end
 end

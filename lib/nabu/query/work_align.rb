@@ -26,8 +26,10 @@ module Nabu
     class WorkAlign
       Error = Align::Error
 
-      # A trailing token holding a digit is the citation ("1.1", "12a").
-      CITATION = /\A[\p{L}\p{N}.:]*\d[\p{L}\p{N}.:]*\z/
+      # A trailing token holding a digit is the citation ("1.1", "12a", and
+      # "11.13/14" — the Primary Chronicle collation's label for a line that
+      # straddles two lines of its base edition).
+      CITATION = %r{\A[\p{L}\p{N}.:/]*\d[\p{L}\p{N}.:/]*\z}
 
       def initialize(catalog:)
         @catalog = catalog

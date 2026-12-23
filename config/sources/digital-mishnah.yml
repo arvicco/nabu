@@ -1,4 +1,4 @@
-digital-mishnah:   # 02-sources row 590
+digital-mishnah:   # 02-sources row 600
   adapter: Nabu::Adapters::DigitalMishnah
   adopted: "2026-12-20"
   axes: [hebrew]

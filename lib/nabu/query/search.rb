@@ -539,10 +539,14 @@ module Nabu
       # seam); a ceiling that cuts the walk is announced via
       # #incomplete_hint, never silent. A pure-CJK query walks the bigram
       # lane too, so the scan sees what the ranked page sees.
+      # +snippets: false+ leaves every Result's snippet nil: a caller that
+      # never renders one (the concordance locates its own keyword) skips
+      # the per-hit snippet build, which dominates the walk on long
+      # passages.
       def run_scan(query, lang: nil, license: nil, limit: 20, from: nil, to: nil, place: nil,
                    facets: nil, source: nil, sources: nil, loans: nil, meter: nil, meter_pattern: nil,
                    lect: nil, script: nil, within: nil, date_basis: nil,
-                   scan_page: SCAN_MODE_PAGE, scan_ceiling: nil)
+                   scan_page: SCAN_MODE_PAGE, scan_ceiling: nil, snippets: true)
         reset_notes
         refuse_pattern!(query)
         @rank_note = SCAN_MODE_NOTE
@@ -565,7 +569,7 @@ module Nabu
         end
         page = page.sort_by { |row| row.fetch(:passage_id) }
         note_meter(meter, meter_pattern, empty: page.empty?)
-        page.map { |row| build_result(row, query, exact: false, word: false) }
+        page.map { |row| build_result(row, query, exact: false, word: false, snippet: snippets) }
       end
 
       # Search-by-sign (P75 C-4, the inverse of `nabu signs`): the page
@@ -1406,19 +1410,21 @@ module Nabu
         end || values.first
       end
 
-      def build_result(row, query, exact:, word:)
-        terms = word_terms(query, exact: exact)
+      def build_result(row, query, exact:, word:, snippet: true)
         Result.new(
           urn: row.fetch(:urn),
           language: row.fetch(:language),
           text: row.fetch(:text),
-          snippet: Nabu::Query::StoredSnippet.build(
-            text: row.fetch(:text), language: row.fetch(:language), terms: terms, exact: exact, word: word
-          ),
+          snippet: (stored_snippet(row, query, exact: exact, word: word) if snippet),
           document_title: row.fetch(:document_title),
           license_class: row.fetch(:license_class),
           credit: row.fetch(:credit)
         )
+      end
+
+      def stored_snippet(row, query, exact:, word:)
+        Nabu::Query::StoredSnippet.build(text: row.fetch(:text), language: row.fetch(:language),
+                                         terms: word_terms(query, exact: exact), exact: exact, word: word)
       end
 
       # -- the Tibetan word-grain post-filter (P54-4) -------------------------

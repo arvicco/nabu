@@ -1,0 +1,25 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Each zip is a re-pack of real members of the National Library of
+# Latvia's plain-text archive of that title, sent on request (no public
+# URL, no per-member URL) — nothing here is refetchable; re-cut per the
+# README recipe from canonical/lnb-newspapers/.
+source: lnb-newspapers
+adapter_test: null
+files:
+- path: rzei_1802_1919.zip
+  refetchable: false
+  reason: 13 members of rzei_1802_1919.zip (Rigasche Zeitung, 345,217 members), sent by the National Library of Latvia on request — no public download
+- path: duze_1887_1909.zip
+  refetchable: false
+  reason: 5 members of duze_1887_1909.zip (Düna-Zeitung, 117,024 members), sent by the National Library of Latvia on request — no public download
+- path: lzpo_1858_1939.zip
+  refetchable: false
+  reason: 4 members of lzpo_1858_1939.zip (Libausche Zeitung, 215,871 members), sent by the National Library of Latvia on request — no public download
+- path: riru_1895_1939.zip
+  refetchable: false
+  reason: 5 members of riru_1895_1939.zip (Rigasche Rundschau, 517,781 members), sent by the National Library of Latvia on request — no public download; re-packed as ZIP64 like the received archive
+- path: rirt_1901_1914.zip
+  refetchable: false
+  reason: 2 members of rirt_1901_1914.zip (the Rundschau's illustrated supplement, 1,226 members), sent by the National Library of Latvia on request — no public download

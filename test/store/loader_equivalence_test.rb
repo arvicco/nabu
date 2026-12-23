@@ -70,8 +70,11 @@ module Store
     # Re-taken again when the ud fixture tree gained UD_Latin-CIRCSE (one
     # new document, 15 passages; no loader change — the tree without it
     # still yields the previous digest).
-    FIXTURE_DIGEST = "48ad619c0f6df3bd0dc5ce8908fdb2441a27ee95dcccb2348a377f26bccfc52f"
-    WALK_DIGEST = "cf74dd259cfabc229a7828f6e8dc1c662aaf6eba4bb06dd3221af04eefe0fbcb"
+    # Re-taken (both pins) when source_stats gained the override passage
+    # counts (migration 065): the loader now writes that column on every
+    # stats row; with the column masked, both previous digests still hold.
+    FIXTURE_DIGEST = "a76cc7eaacd7136ee40d6fb2c62b15c0a733189a5b78091032cde964a4494550"
+    WALK_DIGEST = "1829fe2ffc6de3b33c14cd34a909bad6964d17c3c781f40bde5477685d3ba2cf"
 
     def test_fixture_corpora_load_byte_identically_on_both_grains
       per_row = fixture_digest(tx_batch: nil)

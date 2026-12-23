@@ -1,0 +1,238 @@
+# frozen_string_literal: true
+
+require "test_helper"
+require "tmpdir"
+
+module Query
+  # Nabu::Query::LemmaDocuments and the lemma search it serves under
+  # document filters and in date order. The rig is the lemma-rollup one: a
+  # catalog, the real Indexer writing passage_lemmas into an on-disk
+  # fulltext file, and the real Store::LemmaRollup over both — so the
+  # document-first read runs against the very rollup the `lemma` card
+  # reads. The lemma/form pairs are the real UD Ancient Greek PROIEL ones
+  # the lemma search tests use (λέγω: εἶπας, λέγειν, εἰπεῖν).
+  #
+  #   old      gold, composition 450–400 BCE (midpoint → 5th c. BCE)
+  #   classic  gold, artifact 350–300 BCE, kind literary/poetry
+  #   late     silver, artifact 101–200 CE
+  #   undated  gold, no date
+  class LemmaDocumentsTest < Minitest::Test
+    include StoreTestDB
+
+    def setup
+      @dir = Dir.mktmpdir("nabu-lemma-documents")
+      @fulltext_path = File.join(@dir, "fulltext.sqlite3")
+      @catalog = store_test_db
+      @gold = source("proiel")
+      @silver = source("silvery")
+    end
+
+    def teardown
+      @fulltext&.disconnect
+      @catalog.disconnect
+      FileUtils.rm_rf(@dir)
+    end
+
+    # -- rig -----------------------------------------------------------------
+
+    def source(slug)
+      Nabu::Store::Source.create(slug: slug, name: slug, adapter_class: "TestAdapter", license_class: "open")
+    end
+
+    def document(source, urn)
+      Nabu::Store::Document.create(source_id: source.id, urn: urn, title: urn, language: "grc",
+                                   content_sha256: "x", revision: 1)
+    end
+
+    def passage(doc, sequence, text, lemmas)
+      tokens = lemmas.map { |lemma, form| { "lemma" => lemma, "form" => form } }
+      Nabu::Store::Passage.create(document_id: doc.id, urn: "#{doc.urn}:#{sequence}", sequence: sequence,
+                                  language: "grc", text: text,
+                                  text_normalized: Nabu::Normalize.search_form(text, language: "grc"),
+                                  annotations_json: JSON.generate({ "tokens" => tokens }),
+                                  content_sha_raw: "x", revision: 1)
+    end
+
+    def date(doc, not_before, not_after, date_class: "artifact")
+      @catalog[:document_axes].insert(document_id: doc.id, not_before: not_before, not_after: not_after,
+                                      date_class: date_class, axis_source: "test")
+    end
+
+    def seed(rollup: true)
+      @undated = document(@gold, "urn:t:undated")
+      passage(@undated, 1, "λέγειν", [%w[λέγω λέγειν]])
+      @late = document(@silver, "urn:s:late")
+      date(@late, 101, 200)
+      passage(@late, 1, "εἰπεῖν", [%w[λέγω εἰπεῖν]])
+      @classic = document(@gold, "urn:t:classic")
+      date(@classic, -350, -300)
+      @catalog[:document_facets].insert(document_id: @classic.id, facet: "kind", value: "literary/poetry")
+      passage(@classic, 1, "λέγειν ἢ εἰπεῖν", [%w[λέγω λέγειν], %w[λέγω εἰπεῖν]])
+      passage(@classic, 2, "Δελφῶν οἶδα", [%w[Δελφοί Δελφῶν], %w[οἶδα οἶδα]])
+      @old = document(@gold, "urn:t:old")
+      date(@old, -450, -400, date_class: "composition")
+      passage(@old, 1, "σὺ δὲ εἶπας.", [%w[σύ σὺ], %w[λέγω εἶπας]])
+      passage(@old, 2, "λέγειν", [%w[λέγω λέγειν]])
+      index!
+      Nabu::Store::LemmaRollup.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path) if rollup
+      @fulltext = Nabu::Store.connect_fulltext(@fulltext_path)
+    end
+
+    def index!
+      fulltext = Nabu::Store.connect_fulltext(@fulltext_path)
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: fulltext, lemma_tiers: { "silvery" => "silver" })
+    ensure
+      fulltext&.disconnect
+    end
+
+    def searcher = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+
+    def scope = Nabu::Query::LemmaDocuments.new(catalog: @catalog, fulltext: @fulltext)
+
+    def variants = Nabu::Normalize.query_forms("λέγω")
+
+    # -- the rollup's coverage gate ------------------------------------------
+
+    def test_sources_are_the_rollups_when_it_covers_the_lemma
+      seed
+      assert_equal [@gold.id, @silver.id].sort, scope.sources(variants, languages: nil, gold_only: false).sort
+      assert_equal [@gold.id], scope.sources(variants, languages: ["grc"], gold_only: true)
+    end
+
+    def test_sources_are_nil_without_a_rollup_that_counts_every_index_row
+      seed(rollup: false)
+      assert_nil scope.sources(variants, languages: nil, gold_only: false), "an unbuilt rollup covers nothing"
+
+      Nabu::Store::LemmaRollup.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path)
+      @fulltext[:passage_lemmas].insert(lemma_folded: variants.first, lemma_raw: "λέγω", passage_id: 999_999,
+                                        language: "grc", surface_forms: "λέγει", tier: "gold")
+      assert_nil scope.sources(variants, languages: nil, gold_only: false),
+                 "an index row the rollup does not count (a source synced since) refuses the shortcut"
+    end
+
+    # -- the document filters compose with the lemma ------------------------
+
+    def test_a_date_window_keeps_the_attestations_of_documents_dated_in_it
+      seed
+      urns = searcher.run("λέγω", from: -500, to: -300).map(&:urn)
+      assert_equal %w[urn:t:classic:1 urn:t:old:1 urn:t:old:2], urns,
+                   "both classical documents, in the default order (tier, then passage); the late " \
+                   "and undated ones fall out"
+      assert_equal %w[urn:s:late:1], searcher.run("λέγω", from: 101, to: 200).map(&:urn)
+    end
+
+    def test_the_passage_walk_answers_the_same_without_a_rollup
+      seed(rollup: false)
+      assert_equal %w[urn:t:classic:1 urn:t:old:1 urn:t:old:2], searcher.run("λέγω", from: -500, to: -300).map(&:urn)
+      assert_equal 3, searcher.count("λέγω", from: -500, to: -300)
+    end
+
+    def test_count_under_a_window_counts_every_attesting_passage_in_it
+      seed
+      assert_equal 3, searcher.count("λέγω", from: -500, to: -300)
+      assert_equal 2, searcher.count("λέγω", from: -500, to: -401), "the 5th century: the old document only"
+      assert_equal 5, searcher.count("λέγω"), "unfiltered: every attesting passage"
+    end
+
+    def test_kind_and_date_basis_compose_with_the_lemma
+      seed
+      assert_equal %w[urn:t:classic:1], searcher.run("λέγω", facets: { "kind" => "literary" }).map(&:urn)
+      assert_equal %w[urn:t:old:1 urn:t:old:2], searcher.run("λέγω", date_basis: "composition").map(&:urn)
+    end
+
+    def test_morph_composes_with_a_date_window
+      seed
+      hits = searcher.run("λέγω", from: -500, to: -300, morph: "tense=pres")
+      assert_empty hits, "these fixture tokens carry no morphology, so no token can satisfy the facet"
+    end
+
+    def test_a_withdrawn_passage_never_surfaces_under_a_document_filter
+      seed
+      @catalog[:passages].where(urn: "urn:t:old:2").update(withdrawn: true)
+      assert_equal %w[urn:t:classic:1 urn:t:old:1], searcher.run("λέγω", from: -500, to: -300).map(&:urn)
+      assert_equal 2, searcher.count("λέγω", from: -500, to: -300)
+    end
+
+    # The live catalog's language-index statistics (334 rows per value)
+    # made a long passage-id probe walk the language index; the lemma lane
+    # keeps the conjunct but never lets it drive the plan.
+    def test_a_long_id_probe_reads_by_primary_key_whatever_the_language_statistics
+      seed
+      @catalog.run("ANALYZE")
+      @catalog[:sqlite_stat1].where(tbl: %w[passages documents sources]).delete
+      # The live catalog's own sqlite_stat1 rows for the three tables (2026-12-23).
+      [["passages", "passages_language_index", "152627499 334"],
+       ["passages", "passages_document_id_sequence_index", "152627499 1 1"],
+       ["passages", "passages_urn_index", "152627499 1"], ["sources", "sources_slug_index", "572 1"],
+       ["documents", "documents_language_index", "3707521 334"], ["documents", "documents_urn_index", "3707521 1"],
+       ["documents", "documents_source_id_index", "3707521 501"]].each do |tbl, idx, stat|
+        @catalog[:sqlite_stat1].insert(tbl: tbl, idx: idx, stat: stat)
+      end
+      @catalog.run("ANALYZE sqlite_schema")
+      ids = (1..5_000).to_a
+      plan = lambda do |dataset|
+        sql = dataset.where(Sequel[:passages][:id] => ids).select(Sequel[:passages][:id]).sql
+        @catalog.fetch("EXPLAIN QUERY PLAN #{sql}").map { |row| row[:detail] }
+      end
+      search = searcher
+      plain = Nabu::Query::CatalogJoin.instance_method(:visible_passages).bind(search)
+      assert(plan.call(plain.call(lang: "grc", license: nil)).any? { |step| step.include?("passages_language_index") },
+             "control: under these statistics the plain conjunct drives the plan from the language index")
+      probe = search.send(:visible_passages, lang: "grc", license: nil)
+      refute(plan.call(probe).any? { |step| step.include?("passages_language_index") }, plan.call(probe).inspect)
+      probe = probe.where(Sequel[:passages][:id] => ids)
+      assert_equal 6, probe.count, "the language conjunct still holds (every seeded passage is grc)"
+      latin = searcher.send(:visible_passages, lang: "lat", license: nil).where(Sequel[:passages][:id] => ids)
+      assert_equal 0, latin.count
+    end
+
+    # -- the date order -------------------------------------------------------
+
+    def test_sort_date_serves_the_oldest_first_each_with_its_date_and_basis
+      seed
+      search = searcher
+      hits = search.run("λέγω", sort: :date)
+      assert_equal %w[urn:t:old:1 urn:t:old:2 urn:t:classic:1 urn:s:late:1 urn:t:undated:1], hits.map(&:urn),
+                   "5th c. BCE, 4th c. BCE, 2nd c. CE, then the undated document last"
+      first = hits.first.date
+      assert_equal [-5, "450–400 BCE", "composition"], [first.century, first.span, first.date_class]
+      assert_equal "artifact", hits[2].date.date_class
+      assert_equal "silver", hits[3].tier, "the automatic layer's hit keeps its tier label"
+      refute hits.last.date.dated?
+      assert_equal 1, search.undated_count, "the undated attestations are counted, never dropped"
+    end
+
+    def test_sort_date_honors_the_limit_and_the_filters
+      seed
+      assert_equal %w[urn:t:old:1], searcher.run("λέγω", sort: :date, limit: 1).map(&:urn)
+      assert_equal %w[urn:t:classic:1 urn:s:late:1], searcher.run("λέγω", sort: :date, from: -350).map(&:urn)
+      assert_equal %w[urn:t:old:1 urn:t:old:2 urn:t:classic:1 urn:t:undated:1],
+                   searcher.run("λέγω", sort: :date, gold_only: true).map(&:urn)
+    end
+
+    def test_sort_date_without_a_rollup_takes_the_passage_walk
+      seed(rollup: false)
+      hits = searcher.run("λέγω", sort: :date)
+      assert_equal %w[urn:t:old:1 urn:t:old:2 urn:t:classic:1 urn:s:late:1 urn:t:undated:1], hits.map(&:urn)
+    end
+
+    def test_an_unknown_sort_is_refused
+      seed
+      assert_raises(Nabu::Error) { searcher.run("λέγω", sort: :rank) }
+    end
+
+    # The date order's century is the lemma card's: the rollup's own
+    # envelope-midpoint bucket for every document it dates.
+    def test_the_date_order_reads_the_rollups_centuries
+      seed
+      ids = [@old, @classic, @late, @undated].map(&:id)
+      rollup = Nabu::Store::LemmaRollup.document_dates(@catalog).all.to_h { |row| [row[:document_id], row[:century]] }
+      dates = scope.in_date_order(ids)
+      dates.select(&:dated?).each do |date|
+        assert_equal rollup.fetch(date.document_id), date.century, "document #{date.document_id}"
+      end
+      assert_equal [@undated.id], dates.reject(&:dated?).map(&:document_id)
+      refute rollup.key?(@undated.id), "the rollup leaves it undated too"
+    end
+  end
+end

@@ -30,6 +30,34 @@ class LemmaCommandTest < Minitest::Test
     end
   end
 
+  # --earliest N: the N earliest attesting passages, the curve's own
+  # century order (300–30 BCE buckets as 2nd c. BCE, the silver stone of
+  # 100–1 BCE as 1st c. BCE), each with its date and basis; the undated
+  # attestation is counted and the silver one cautioned.
+  def test_lemma_earliest_prints_the_oldest_passages_with_date_and_basis
+    with_rollup_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(%w[lemma hostis --lang lat --earliest 3]) }
+      assert_nil status
+      assert_match(/lemma hostis \[lat\] — first attested 2nd c\. BCE \(artifact\)/, out)
+      assert_match(/earliest 3 attesting passages, oldest first:/, out)
+      urns = out.lines.grep(/^  urn:/).map { |line| line.split.first }
+      assert_equal %w[urn:t:bce:1 urn:t:bce:2 urn:s:stone:1], urns
+      assert_match(/^  urn:t:bce:1 \[lat\]  300–30 BCE \(artifact\)  hostis → hostis/, out)
+      assert_match(/^  urn:s:stone:1 \[lat\] \[silver\]  100–1 BCE \(artifact\)/, out)
+      assert_match(/1 attesting passage sits in undated documents and sorts after every dated one/, out)
+      assert_match(/caution: 1 of 3 rest on automatic \(silver\) lemmatization/, out)
+      refute_match(/one cell per century/, out, "--earliest replaces the curve")
+    end
+  end
+
+  def test_lemma_earliest_wants_a_positive_count
+    with_rollup_corpus do |config|
+      _out, err, status = with_config(config) { run_cli(%w[lemma hostis --earliest 0]) }
+      assert_equal 1, status
+      assert_match(/--earliest takes a positive count/, err)
+    end
+  end
+
   def test_lemma_language_alias_and_unattested_form
     with_rollup_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[lemma nusquam --language lat]) }

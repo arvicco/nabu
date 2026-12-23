@@ -160,3 +160,24 @@ the same project zips), cut **2026-09-26** from this box's own
 
 License: both files carry the same machine-readable CC0 statement as the
 rest of the build ("This data is released under the CC0 license").
+
+## Kept-copy rig (cut 2026-12-23 — a tablet emptied upstream)
+
+`kept-copy/` is a small workdir in two halves, copied into a temporary
+directory by the test (`attic/` lands as `.attic/`). Nothing at the
+fixture root discovers it (`kept-copy` is not a project slug).
+
+- `kept-copy/dcclt/` — the dcclt tree as upstream's build of 2026-10-28
+  serves it for one tablet: `corpusjson/P346017.json` is a **0-byte
+  file** (the build emptied it; upstream's per-text files are empty on
+  both hosts), beside `metadata.json` (formats emptied, `config` and
+  `witnesses` dropped; licence and envelope verbatim) and `catalogue.json`
+  (members reduced to P346017, `summaries` dropped).
+- `kept-copy/attic/dcclt/kept/P346017.json` — the tablet's **kept copy**:
+  the original file was overwritten before the fetch kept emptied files,
+  so what survives is the library catalogue's own rows for the document
+  as held on 2026-12-21 (document title, language and metadata; each
+  passage's urn, sequence, language, text and annotations), written in
+  the `nabu-oracc-kept-copy/1` form `OraccKeptCopy` reads. The header
+  (`kept_copy.origin`, `kept_copy.note`) and document block are verbatim;
+  the passages are cut to the first 4 of 82.

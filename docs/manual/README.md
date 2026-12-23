@@ -71,6 +71,11 @@ Live sources whose acquisition is manual today:
 - [ibsen-skrifter.md](ibsen-skrifter.md) — Henrik Ibsens skrifter: the
   edition's main-text archive `Corpus.zip` (plays, letters, poems); the
   whole edition is public on DataverseNO (CC BY-NC 4.0).
+- [lnb-newspapers.md](lnb-newspapers.md) — five Baltic German
+  newspapers of Riga and Libau, 1802–1939: the National Library of
+  Latvia's plain-text archives, one zip per title, sent on request
+  (public-domain texts; the library asks to be acknowledged and its
+  dataset records cited).
 - [suda-translations.md](suda-translations.md) — the Suda On Line entry
   export: one zip supplied by the SOL's maintainer by email (no bulk
   download exists; CC BY-NC-SA).

@@ -397,6 +397,9 @@ module Nabu
           "llct1" => :structured, # P164: every charter's own year (714–869) — an
           #                         original's artifact year (no class), a copy's act year
           #                         (class composition); place = the place of issue verbatim
+          "lnb-newspapers" => :structured, # the issue's year from its file name (no class — the
+          #                                  print IS the publication; the archive names no day);
+          #                                  place = the header's publicationPlace (Riga, Libau)
           "local-library" => :year_key,
           "makhzan" => :structured, # each Ottoman manuscript's Volume Date (the copy: a year,
           #                           "c. 1500" circa, "17th c." a century), no class; place =

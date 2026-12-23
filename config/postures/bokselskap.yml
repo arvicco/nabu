@@ -4,9 +4,10 @@ sources:
     # own genre labels, normalized to its filter's spelling).
     # lect: machine-postured by the lat → lat/ecc override
     # (config/lect_overrides.yml) — the two Latin Nidaros liturgical books
-    # (Missale 1519, Breviarium) carry lat and take the Ecclesiastical
-    # register should they be held (neither is in the publisher's archive
-    # of 2026-12-15). Every edition carries nor (→ no), deliberately
+    # (Missale and Breviarium, the 1519 prints; held since the publisher's
+    # second archive of 2026-12-22) carry lat and take the Ecclesiastical
+    # register; their editors' English introductions carry en (the
+    # division's own xml:lang). Every other edition carries nor (→ no), deliberately
     # coarse: the registry's nb (with its nb:dano stage) and nn nodes
     # exist, but nothing upstream names an edition's written norm — no
     # catalogue field, and the publisher's TEI files carry none either
@@ -16,7 +17,10 @@ sources:
     # is taken where it names another language: Qvigstad's Sámi tales →
     # sme (the registry anchor), Dardel's French journal → fr. The
     # medieval texts already stage to no:old / no:mid by the registry's
-    # date bands.
+    # date bands — Magnus Lagabøte's laws (catalogue years 1275–77) to
+    # no:old, Old Norwegian; the editors' modern matter inside the law
+    # parts and the church law's untagged Latin Compositio ride that code
+    # too (declared coarse in the adapter's class note).
     dating: {posture: partial, note: "a letter edition by its letters' typed dateline dates (class
         composition, the span of the letters); else the catalogue's 'Utgitt' year on 467 of 484
         editions (the first publication; the composition year of the medieval texts), no class; else

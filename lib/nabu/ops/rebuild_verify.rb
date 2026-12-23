@@ -44,13 +44,15 @@ module Nabu
     #              planner's verdict sweep (`rebuild --incremental
     #              --dry-run`'s own), priced from its ledger row; a
     #              source whose canonical tree moved under a live trickle
-    #              crawl is a NOTE, not a failure
+    #              crawl, one synced after the rebuild ended, and a weak
+    #              identity are NOTES with their reason, not failures
     #   fold       the text_normalized storage classes on a sample of
     #              rowid windows: "" / the one-byte lower sentinel / a
     #              stored fold — a fresh build stores no full fold equal to
     #              text or lower(text) (the loader's slim forms, by
     #              construction)
-    #   sizes      every db/ file now vs the census
+    #   sizes      every db/ file now vs the census, and the vector store at
+    #              its current place (local/, or db/ before its move)
     #   readers    no process holds a DELETED db/ file open (a pre-rebuild
     #              `nabu mcp` reader pinning the old catalog's blocks —
     #              its watchdog vacates idle handles; a WARN, re-check)
@@ -157,7 +159,7 @@ module Nabu
         yield counts_check(run, census)
         yield aggregates_check
         yield fulltext_check(run)
-        yield stamps_check
+        yield stamps_check(run)
         yield fold_check
         yield sizes_check(census)
         yield readers_check
@@ -404,7 +406,7 @@ module Nabu
 
       # -- stamps -------------------------------------------------------------
 
-      def stamps_check
+      def stamps_check(run)
         return Check.new(name: "stamps", status: :skip, detail: "no planner handed in") if @stamps_plan.nil?
 
         eta = Eta.for(@ledger, kind: "rebuild", scope: "corpus", stage: "verdict_sweep")
@@ -412,41 +414,72 @@ module Nabu
           plan = @stamps_plan.call
           next Check.new(name: "stamps", status: :fail, detail: "planner refused: #{plan.refusal}") if plan.refusal
 
-          stamps_verdict(plan)
+          stamps_verdict(plan, run)
         end
       end
 
-      # A weak-identity source can never carry a stamp (its tree cannot be
-      # proven unchanged — it re-derives on every incremental by design),
-      # so it WARNs. A source whose canonical tree moved under a LIVE
-      # trickle crawl (Ops::Trickle — it only fetches into canonical/,
-      # never loads) drifted by design after the rebuild stamped it: a
-      # NOTE. Every other dirty verdict means a stamp the rebuild should
-      # have minted does not match current code — a FAIL.
+      # Three dirty verdicts are NOTES, each with its reason, never a
+      # failed rebuild:
+      #   - a weak-identity source can never carry a stamp (its tree cannot
+      #     be proven unchanged — it re-derives on every incremental by
+      #     design);
+      #   - a source whose canonical tree moved under a LIVE trickle crawl
+      #     (Ops::Trickle — it only fetches into canonical/, never loads)
+      #     drifted by design after the rebuild stamped it;
+      #   - a source SYNCED after the rebuild ended (a crawl's own load, an
+      #     ordinary sync): its fetch moved the tree and syncs do not stamp
+      #     — the next rebuild stamps it. Read from the ledger's runs: a
+      #     sync run started after the rebuild completed.
+      # Every other dirty verdict means a stamp the rebuild should have
+      # minted does not match current code — a FAIL.
       #
       # A verdict names EVERY drifted component, so only a canonical-ONLY
-      # drift is excused as the trickle's; code drift behind the crawl's
-      # canonical move fails, naming both.
-      def stamps_verdict(plan)
+      # drift is excused as the trickle's or the later sync's; code drift
+      # behind the canonical move fails, naming both.
+      def stamps_verdict(plan, run)
         dirty = plan.verdicts.select { |verdict| verdict.state == :dirty }
         weak, drifted = dirty.partition { |verdict| verdict.reason == :weak_identity }
         trickled, drifted = drifted.partition { |verdict| trickle_moved?(verdict) }
+        later = later_syncs(run)
+        synced, drifted = drifted.partition { |verdict| verdict.reasons == [:canonical] && later.key?(verdict.slug) }
         lines = drifted.map { |verdict| "#{verdict.slug}: #{verdict.drift_label}" }
         lines.unshift("the corpus builders read dirty (builder code changed since the stamp)") if plan.builders_dirty
         lines.unshift("the fulltext index reads dirty (index code changed since the stamp)") if plan.index_dirty
         failed = !lines.empty?
-        lines.concat(weak.map { |verdict| "#{verdict.slug}: weak identity — never stampable, re-derives every time" })
+        lines.concat(weak.map { |verdict| weak_note(verdict.slug) })
         lines.concat(trickled.map { |verdict| trickle_note(verdict.slug) })
+        lines.concat(synced.map { |verdict| synced_note(verdict.slug, later.fetch(verdict.slug)) })
         clean = plan.verdicts.count { |verdict| verdict.state == :clean }
-        status = if failed then :fail
-                 elsif weak.any? then :warn
-                 else :pass
-                 end
         moved = trickled.any? ? "#{trickled.size} moved by a live trickle crawl, " : ""
-        Check.new(name: "stamps", status: status,
+        moved += "#{synced.size} synced after the rebuild, " if synced.any?
+        Check.new(name: "stamps", status: failed ? :fail : :pass,
                   detail: "#{clean} clean, #{drifted.size} dirty, #{moved}#{weak.size} weak identity, " \
                           "#{plan.verdicts.count { |verdict| verdict.state == :skip }} without canonical",
                   lines: capped(lines))
+      end
+
+      def weak_note(slug)
+        "NOTE #{slug}: weak identity — never stampable (its canonical tree cannot be named), re-derives on " \
+          "every incremental by design"
+      end
+
+      # { slug => the FIRST sync run row started after +run+ completed } —
+      # {} without a completed run or a runs table. The ledger's DateTime
+      # columns hold the writer's LOCAL wall time (#quarantined's note).
+      def later_syncs(run)
+        return {} if run&.completed_at.nil? || @ledger.nil? || !@ledger.table_exists?(:runs)
+
+        after = run.completed_at.getlocal
+        @ledger[:runs].where(kind: "sync").where { started_at > after }.order(:id)
+                      .select(:id, :source_slug, :started_at, :status)
+                      .each_with_object({}) { |row, first| first[row[:source_slug]] ||= row }
+      end
+
+      def synced_note(slug, row)
+        started = row[:started_at]
+        started = Time.parse(started.to_s) unless started.is_a?(Time)
+        "NOTE #{slug}: canonical moved — synced after the rebuild ended (sync run ##{row[:id]} started " \
+          "#{started.strftime('%Y-%m-%d')}, #{row[:status]}); syncs do not stamp, the next rebuild stamps it"
       end
 
       def trickle_moved?(verdict)
@@ -511,7 +544,7 @@ module Nabu
       # -- sizes --------------------------------------------------------------
 
       def sizes_check(census)
-        now = RebuildCensus.file_sizes(@db_dir)
+        now = RebuildCensus.file_sizes(@db_dir, local_dir: @local_dir)
         before = census ? census.fetch("files", {}) : {}
         lines = (before.keys | now.keys).sort.map do |name|
           was = before[name]

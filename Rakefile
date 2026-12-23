@@ -960,6 +960,10 @@ end
 # And the idle-approval probe (Nabu::Ops::RunApprovalCheck) — also
 # INFORMATIONAL: a run approval in force with no run ever started under it,
 # for a scope not complete, prints one NOTE line. No approvals prints nothing.
+# And the lect-ladder probe (Nabu::Ops::LectLadders, `rake lects:ladders`):
+# a historic stage the outside list names that the registry lacks, on the
+# ladder of a language with held text, fails, named; the other missing
+# stages print one NOTE line. No registry on the box skips.
 namespace :boards do
   desc "Gate check: register 'Next number' headers vs minted numbers + GH watch-list staleness " \
        "+ phase-register freshness vs merged phases + incident-row status tokens (stale = exit 1)"
@@ -1054,6 +1058,17 @@ namespace :boards do
     ).run
     liveness.findings.each { |finding| puts "STALE  rule liveness #{finding}" }
 
+    # The ladder probe (Nabu::Ops::LectLadders): a stage the outside list
+    # names that the registry lacks, on the ladder of a language with held
+    # text, is STALE; the rest are one NOTE line (`rake lects:ladders` lists them).
+    require_relative "lib/nabu/ops/lect_ladders"
+    ladders = Nabu::Ops::LectLadders.for_instance(config: Nabu::Config.load, repo: __dir__)
+    ladders&.findings&.each { |row| puts "STALE  lect ladder #{Nabu::Ops::LectLadders.render_row(row, status: false)}" }
+    if ladders && !ladders.notes.empty?
+      puts "NOTE  lect ladders: #{ladders.notes.size} missing stage(s) on languages without held text " \
+           "(rake lects:ladders lists them)"
+    end
+
     cadence = Nabu::Ops::ProofCadence::Check.new(local_dir: File.expand_path("local", __dir__)).run
     cadence.findings.each { |finding| puts "STALE  proof cadence #{finding}" }
 
@@ -1105,6 +1120,7 @@ namespace :boards do
     failures << "#{tooling.findings.size} tooling-duty finding(s)" unless tooling.clean?
     failures << "#{readiness.findings.size} never-synced source(s)" unless readiness.clean?
     failures << "#{liveness.findings.size} never-compiled lect rule(s)" unless liveness.clean?
+    failures << "#{ladders.findings.size} missing ladder stage(s) on held languages" if ladders&.findings&.any?
     failures << "#{cadence.findings.size} overdue standing proof(s)" unless cadence.clean?
     failures << "#{backups.findings.size} overdue backup copy(ies)" unless backups.clean?
     abort "boards:check — #{failures.join(', ')}" unless failures.empty?
@@ -1141,6 +1157,12 @@ namespace :boards do
       puts "boards:check — no catalog/lect journal/rules on this box; rule-liveness probe skipped"
     else
       puts "boards:check — #{liveness.rules} declared lect rule(s) live (rule-liveness probe clean)"
+    end
+    if ladders.nil?
+      puts "boards:check — no nabu-lects registry on this box; ladder probe skipped"
+    else
+      puts "boards:check — #{ladders.languages.size} registry language(s): every held ladder whole " \
+           "against the outside list (ladder probe clean)"
     end
     if cadence.skipped
       puts "boards:check — no local/#{Nabu::Ops::ProofCadence::DIRNAME}/ on this box; proof-cadence probe skipped"
@@ -1305,6 +1327,58 @@ namespace :coverage do
     puts report.skipped ? skipped : report.render
   ensure
     catalog&.disconnect
+  end
+end
+
+# The ladder audit (Nabu::Ops::LectLadders): every language the lect
+# registry holds, in any stage, against the historic stages Glottolog's tree
+# (pinned extract, config/glottolog/), ISO 639-3's historical class (the
+# instance's pinned table) and the declared table (config/lect_ladders.yml)
+# name for it. Read-only. A missing stage on the ladder of a language with
+# held text is a failure line (the boards:check probe fails on it); the
+# rest are notes. Overrides: LECTS=/path/nabu-lects, CATALOG, ISO_TABLE.
+# [out] writes the report to a file as well.
+namespace :lects do
+  desc "Ladder audit: each registry language's historic stages against Glottolog, ISO 639-3 H and the " \
+       "declared table ([out] = also write the report to this file; read-only, exit 0)"
+  task :ladders, [:out] do |_task, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    require "nabu/ops/lect_ladders"
+    report = Nabu::Ops::LectLadders.for_instance(
+      config: Nabu::Config.load, repo: __dir__, lects_dir: ENV.fetch("LECTS", nil),
+      catalog_path: ENV.fetch("CATALOG", nil), iso_path: ENV.fetch("ISO_TABLE", nil)
+    )
+    next puts("lects:ladders — no nabu-lects registry on this box; skipped") unless report
+
+    text = Nabu::Ops::LectLadders.render(report)
+    puts text
+    File.write(args[:out], text) if args[:out]
+  end
+
+  # Re-pin the Glottolog extract from a downloaded full languoid table
+  # (glottolog_languoid.csv, unzipped from GLOTTOLOG_URL): the extraction
+  # rule of LectLadders.extract against the instance's registry. Local read
+  # only; the download and the README's version/sha256 lines are the re-pin's
+  # other two steps.
+  desc "Re-pin config/glottolog/languoids.csv from a full Glottolog languoid table [csv] (local read)"
+  task :ladders_pin, [:csv] do |_task, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    require "nabu/ops/lect_ladders"
+    abort "lects:ladders_pin — give the unzipped languoid table: rake 'lects:ladders_pin[path]'" unless args[:csv]
+    config = Nabu::Config.load
+    dir = ENV.fetch("LECTS", File.join(config.canonical_dir, Nabu::Lects::SLUG))
+    registry = YAML.safe_load_file(File.join(dir, Nabu::Lects::LECTS_FILE))
+    codemap = YAML.safe_load_file(File.join(dir, Nabu::Lects::CODEMAP_FILE))
+    iso_path = ENV.fetch("ISO_TABLE", File.join(config.local_dir, "reference", "iso-639-3", "iso-639-3.tab"))
+    iso_historical = (Nabu::Ops::LectLadders.iso_historical(iso_path) if File.file?(iso_path))
+    rows = Nabu::Ops::LectLadders.extract(tree: Nabu::Ops::LectLadders::Tree.read(args[:csv]),
+                                          anchors: registry.fetch("anchors", {}), codemap: codemap.fetch("map", {}),
+                                          iso_historical: iso_historical)
+    path = File.expand_path(Nabu::Ops::LectLadders::EXTRACT_FILE, __dir__)
+    Nabu::Ops::LectLadders.write_extract(rows, path)
+    puts "lects:ladders_pin — #{rows.size} languoid(s) written to #{path}"
   end
 end
 
@@ -1663,9 +1737,26 @@ namespace :builders do
          "language mix #{summary.lemma_rollups.mix_rows} docs"
     Nabu::Store::SameSentenceLinks.report_lines(catalog).each { |line| puts "  same-sentence #{line}" }
     puts "  #{Nabu::Store::WorkRegistry.report_line(summary.works)}"
+    puts "  #{Nabu::Query::FormTables.summary_line(summary.form_tables)}"
   ensure
     catalog&.disconnect
     ledger&.disconnect
+  end
+
+  # The precompiled form tables behind define's Sanskrit and Latin
+  # fallbacks (Query::FormTables) alone — no catalog read, no rebuild:
+  # each lane is parsed from its canonical file (nabu-data's form-lemma
+  # CSV, the LiLa Turtle dump) into db/form-tables.sqlite3. A fresh lane
+  # is kept; [force] rebuilds both.
+  desc "Build define's precompiled Sanskrit and Latin form tables from canonical ([force] rebuilds fresh lanes)"
+  task :form_tables, [:mode] do |_task, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    puts "builders:form_tables → #{config.form_tables_path}"
+    result = Nabu::Query::FormTables.ensure!(path: config.form_tables_path, canonical_dir: config.canonical_dir,
+                                             force: args[:mode] == "force")
+    puts "builders:form_tables done — #{Nabu::Query::FormTables.summary_line(result)}"
   end
 
   # The same-sentence link alone (Store::SameSentenceLinks) with the lemma
@@ -1722,6 +1813,49 @@ namespace :builders do
     catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
     Nabu::Store.migrate!(catalog)
     puts Nabu::Store::WorkRegistry.report_line(Nabu::Store::WorkRegistry.rebuild!(catalog: catalog))
+  ensure
+    catalog&.disconnect
+  end
+
+  # The kind axis alone (Store::KindBuilder): after a change to
+  # config/kind_map.yml or config/kind_classes.yml, re-projects every
+  # document's kind without the whole builder pass (whose lemma rollups
+  # alone run for about half an hour). About half a minute on the full
+  # library. Prints the builder's own summary.
+  desc "Re-derive the kind axis (document kinds + kind_stats) from the live catalog and the kind map"
+  task :kinds do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    Nabu::Store.migrate!(catalog)
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    result = Nabu::Store::KindBuilder.rebuild!(catalog: catalog, kinds: Nabu::Kinds.load_default(config: config),
+                                               canonical_dir: config.canonical_dir)
+    elapsed = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(1)
+    puts "builders:kinds — #{result.inspect[0, 300]} in #{elapsed}s"
+  ensure
+    catalog&.disconnect
+  end
+
+  # The license-override passage counts alone (Store::SourceStats
+  # .fill_override_passages!): fills the column migration 065 adds to
+  # source_stats, so the status readers stop walking the overridden
+  # documents' passages per call. Applies pending migrations first (065 is
+  # an O(1) ADD COLUMN). One grouped read over the live overridden
+  # documents, rows written in one transaction; no rebuild, no stamp moved.
+  desc "Fill source_stats' license-override passage counts from the live catalog (no rebuild)"
+  task :override_passages do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    Nabu::Store.migrate!(catalog)
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    rows = Nabu::Store::SourceStats.fill_override_passages!(catalog)
+    seconds = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+    abort "builders:override_passages: the catalog carries no source_stats table" if rows.nil?
+    puts "builders:override_passages — #{rows} source rows filled in #{seconds.round(1)}s"
   ensure
     catalog&.disconnect
   end

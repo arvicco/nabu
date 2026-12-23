@@ -1,0 +1,26 @@
+sources:
+  lnb-newspapers:
+    # kind machine-postured — kind_map.yml source_kind periodical/newspaper.
+    lect:
+      posture: dates
+      note: "de on every issue: the five papers are German-language dailies (and one weekly
+        supplement), and a census of all 1,197,119 segments (2026-12-23) found no issue in
+        another language — the few Russian official notices (Cyrillic-majority segments: rzei
+        157, lzpo 64, duze 6, riru 0) and Latvian pieces (the 1915 Libau sheets, advertisements)
+        sit inside German issues and keep the issue's code; the four rzei issues of 1885 that
+        are Cyrillic throughout are German Fraktur misread with Cyrillic glyphs, not Russian. Every issue carries its year, so
+        the date × band inference stages what the registry bands: the issues of 1802–1900
+        fall inside de:new [1650, 1900]; 1901–1939 stay bare de. The paper's own variety,
+        Baltic German (Baltendeutsch, the German of the Baltic provinces' German-speaking
+        estates and towns), has no registry node — named for the lect-scope review, not
+        minted here"
+    dating: {posture: dated, note: "every issue's year from its file name (the segment header's
+        publicationYear agrees on every sampled file) → a one-year envelope, :structured, no
+        class — the issue IS the text's publication; DECLARED coarse: the archive names the year
+        and the running number, never the day (the masthead's printed date is OCR text, not a
+        field)"}
+    places: {posture: named, note: "the segment header's publicationPlace verbatim on every
+        issue — Riga (rzei, duze, riru, rirt) or Libau (lzpo; Liepāja today); no gazetteer refs
+        in the asset"}
+    script: {posture: implied, note: "Latin script, Fraktur type for most of the run and Antiqua
+        in the later years; uncorrected OCR, text_nature machine-ocr"}

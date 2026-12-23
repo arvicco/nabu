@@ -43,16 +43,28 @@ module Nabu
     #   alternative views of the same word records.
     # Rejected grains are never requested, so none reaches disk.
     #
-    # == Reconciliation (2026-12-21)
+    # == Reconciliation (first sync 2026-12-21; re-counted on the held read 2026-12-23)
     #
     # Upstream advertises 108,459 word records (meta.total) over 80
     # sources whose own words_count sum to 108,456 — three records name no
     # source (records/unsourced.jsonl, loaded like the rest). The fetch
-    # refuses a read whose distinct ids differ from meta.total. Every
-    # record with a Greek lexeme or expression is one entry; a record with
-    # neither (none in the sample) carries no Greek headword and is
-    # skipped by rule at parse; the first sync's entry count is
-    # reconciled against 108,459 here once it has run.
+    # refuses a read whose distinct ids differ from meta.total; the held
+    # read lands all 108,459 in 64 work files and the unsourced file (the
+    # other 16 listed works carry no record). Every record with a Greek lexeme or expression is one
+    # entry; a record with neither carries no Greek headword and is
+    # skipped by rule at parse, counted in discovery_skips by class:
+    #
+    #   108,459 records = 82,033 entries
+    #                   + 18,598 with an Arabic word but no Greek (the
+    #                     card's Arabic side keyed, its Greek side never —
+    #                     7,264 of them in Aristotle's Parts of Animals,
+    #                     5,017 in Artemidorus)
+    #                   +  7,828 with no word on either side (empty file
+    #                     cards: 7,762 carry only the card image link)
+    #
+    # Nothing upstream serves is unaccounted. The Arabic-only records do
+    # carry content (an Arabic lexeme and root); filing them would need
+    # an Arabic-headword shelf, which this adapter does not build.
     #
     # == Documents and entries
     #
@@ -155,6 +167,27 @@ module Nabu
         raise Nabu::FetchError, "glossga fetch failed into #{workdir}: #{e.message}"
       end
 
+      # The record-grain census: the word records that mint no entry, by
+      # class (Record.skip_class), each counted with its note. Reads every
+      # record line once (about 100 MB, a few seconds, once per sync).
+      SKIP_NOTES = {
+        arabic_only: "with an Arabic word but no Greek lexeme or expression skipped by rule — the card's " \
+                     "Greek side was never keyed, so no Greek headword files it",
+        empty: "with no word on either side skipped by rule — empty file cards"
+      }.freeze
+
+      def discovery_skips(workdir)
+        census = Hash.new(0)
+        discover(workdir).each { |ref| census_records(ref.path, census) }
+        notes = SKIP_NOTES.filter_map do |klass, note|
+          next unless census[klass].positive?
+
+          line = "#{census[klass]} word record(s) #{note}"
+          klass == :empty ? "#{line} (#{census[:card_only]} carrying only the card image)" : line
+        end
+        Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: census[:arabic_only] + census[:empty], notes: notes)
+      end
+
       # One ref per work file, id order of the file names.
       def discover(workdir, &block)
         return enum_for(:discover, workdir) unless block
@@ -213,13 +246,25 @@ module Nabu
       # One word record → its DictionaryEntry (nil when the record carries
       # no Greek at all).
       class Record
+        GREEK = %w[gr_lexeme gr_expression].freeze
+        ARABIC = %w[ar_lexeme ar_expression].freeze
+
+        # Why a raw record mints no entry: :arabic_only, :empty, or nil
+        # when it carries Greek (and so is an entry).
+        def self.skip_class(record)
+          present = ->(field) { !record[field].to_s.strip.empty? }
+          return nil if GREEK.any?(&present)
+
+          ARABIC.any?(&present) ? :arabic_only : :empty
+        end
+
         def initialize(record, context)
           @r = record
           @context = context
         end
 
         def entry
-          field = %w[gr_lexeme gr_expression].find { |name| text(name) }
+          field = GREEK.find { |name| text(name) }
           return nil unless field
 
           key = text(field)
@@ -316,6 +361,21 @@ module Nabu
           list = persons.map { |a| Nabu::Normalize.nfc(a["full_name"].to_s) }.reject(&:empty?)
           list.empty? ? nil : list
         end
+      end
+
+      private
+
+      def census_records(path, census)
+        SourceRead.utf8_file(path, label: "glossga records").each_line do |line|
+          next if line.strip.empty?
+
+          record = JSON.parse(line)
+          klass = Record.skip_class(record) or next
+          census[klass] += 1
+          census[:card_only] += 1 if klass == :empty && record.dig("filecard", "image_url")
+        end
+      rescue JSON::ParserError
+        nil # the parse quarantines the file and names the line
       end
     end
   end

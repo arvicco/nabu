@@ -13,6 +13,17 @@
 # of Amtmandens Døttre; Dass, Engelbretsdatter, Klæbo, Bjørnson's
 # En glad Gut by their works).
 #
+# The publisher's second archive of 2026-12-22 (bokselskap-xml-2.zip, 11
+# TEI files) carries editions the first lacked; each file is matched the
+# same way, by its header and title page against the held catalogue, and
+# each is an edition of its own (none re-sends or supersedes a file of the
+# first archive). Its entries close the editions list below. The same
+# letter withholds three titles; the publisher's words (bokselskap.no, by
+# email, 2026-12-22): "Unfortunately I am not premitted to include neither
+# Skådens Skuovvadeddjiid gonagas, Turis Muitalus sámiid birra nor 30
+# ballader." Those three (skuovvadeddjiidgonagas, muitalussamiidbirra,
+# 30ballader) are NOT GRANTED: no file of theirs is held or asked for.
+#
 # editions: member name (exactly as in the archive, the two
 #   "…_tekst.xml.xml" names included) → slug. Several files to one slug
 #   are one edition in volumes, read in name order (Bjørnson's Danish
@@ -473,6 +484,27 @@ editions:
   OM_Normann_NyeEventyr_tekst.xml: nyeeventyr
   OM_Okkenhaug_DenVeneSkaala_tekst.xml: denveneskaala
   OM_Okkenhaug_Helga_tekst.xml: helga
+  # The second archive (2026-12-22): each file's header names its edition.
+  # The fifth ballad volume ("Riddarballadar 2 (TSB D-gruppa)", the
+  # continuation of NB_Mellomalderballadar_TSB_D_del1 → riddarballadar1).
+  NB_Mellomalderballadar_TSB_D_del2.xml: riddarballadar2
+  # Magnus Lagabøte's laws, NB kilder 16:1–3 (the header's series numbers).
+  NBkilder_Lagabote_Bylov_Farmannslov_SAMLET.xml: bylov
+  NBkilder_Lagabote_Hirdskraa_SAMLET.xml: hirdskraa
+  NBkilder_Lagabote_KirkeligLovgivning_SAMLET.xml: kirkeliglovgivning
+  # The Nidaros liturgical books (the header's corpus title: Breviarium /
+  # Missale Nidrosiense, Valkendorf's prints of 1519).
+  NBlatin_lap4_Breviarium.xml: breviarium
+  NBlatin_lap64_Missale.xml: missale
+  NSL_Ibsen_ToDikt_tekst.xml: todikt
+  BS_Munch_Kvinder_tekst.xml: kvinder
+  BS_Munch_SkyggernesDal_tekst.xml: skyggernesdal
+  # The Munch Museum's edition of Obstfelder's manuscript MM.I.01007, «I en
+  # eventuel digtsamling –» (the catalogue's title for obstfeldermanuskript).
+  MUM_Obstfelder_DigteMS.xml: obstfeldermanuskript
+  # Collett's letters 1864–68, NB kilder 2:7 (the earlier volumes are the
+  # NBkilder_Collett_Brev_* files of the first archive).
+  NB_Collett_Brev_1864_68_tekst.xml: collettbrev1864_68
 skipped:
   # The editors' commentary volume to Fasting's poems (fastingdikt is
   # NSL_Fasting_UtvalgteDikt_tekst.xml) — editorial matter, not the work.

@@ -434,14 +434,28 @@ class DerivationFingerprintTest < Minitest::Test
     %r{\Anabu/derivation_fingerprint\.rb\z}  # names the exclusion
   ].freeze
 
+  # A reference to the exporter: the Nabu::Export constant, or a require
+  # of a file or directory NAMED export (nabu/export.rb, nabu/export/…).
+  # The query side's own serializers (Query::ConcordExport, required as
+  # query/concord_export) are reader-side formatters, not the exporter —
+  # the word boundary keeps them out exactly as the Query:: lookbehind does.
+  EXPORT_REFERENCE = %r{\bNabu::Export\b|(?<!Query::)\bExport::|
+                        require(?:_relative)?\s+["'][^"']*(?<!query/)\bexport["'/]}x
+
+  def test_the_export_reference_pattern_flags_the_exporter_and_only_it
+    ['require_relative "../export"', 'require "nabu/export/tables"', "Nabu::Export.write",
+     "Export::Tables.new"].each { |line| assert_match EXPORT_REFERENCE, line }
+    ['require_relative "../query/concord_export"', "Query::ConcordExport.serialize(rows, format)",
+     'require_relative "query/export"'].each { |line| refute_match EXPORT_REFERENCE, line }
+  end
+
   def test_export_left_the_shared_core_and_nothing_derived_consumes_it
     assert_includes Nabu::DerivationFingerprint::EXCLUDED_DIRS, "export"
     assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "export.rb"
     lib = File.expand_path(File.join("..", "lib"), __dir__)
-    pattern = %r{\bNabu::Export\b|(?<!Query::)\bExport::|require(?:_relative)?\s+["'][^"']*(?<!query/)export["'/]}
     offenders = Dir[File.join(lib, "**", "*.rb")].select do |file|
       rel = file.delete_prefix("#{lib}#{File::SEPARATOR}")
-      EXPORT_EXEMPT.none? { |exempt| rel.match?(exempt) } && File.read(file).match?(pattern)
+      EXPORT_EXEMPT.none? { |exempt| rel.match?(exempt) } && File.read(file).match?(EXPORT_REFERENCE)
     end
     assert_empty offenders, "the exporter is excluded from the derivation fingerprint because it cannot " \
                             "influence stored data — this reference breaks that. Offenders:\n#{offenders.join("\n")}"

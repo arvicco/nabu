@@ -38,17 +38,23 @@ module Nabu
     # {override class => live doc count} for docs WITH an override — never
     # effective classes, because sources.license_class can be relabeled
     # without touching documents; readers compose the effective mix.
+    # license_override_passages_json (migration 065) is the passage grain of
+    # the same mix: the live passages of live overridden docs as sorted
+    # [override class, passage language or null, count] triples — NULL
+    # when not derived yet (the loader cannot move an unknown base, so it
+    # leaves NULL alone; derive! and fill_override_passages! fill it).
     #
     # There is no stored global roll-up: the global census is SUM over the
     # per-source rows (O(#sources)) — see .rollup.
     module SourceStats
       TABLE = :source_stats
       LANG_TABLE = :source_stats_languages
+      OVERRIDE_PASSAGES = :license_override_passages_json
 
       # The zero contribution (a document that is not there).
       EMPTY = { live: 0, withdrawn: 0, retired: 0, passages: 0,
                 doc_languages: {}.freeze, passage_languages: {}.freeze,
-                overrides: {}.freeze }.freeze
+                overrides: {}.freeze, override_passages: {}.freeze }.freeze
 
       module_function
 
@@ -57,6 +63,11 @@ module Nabu
       # pre-P42-0 behavior when this is false.
       def available?(db)
         !db.nil? && db.table_exists?(TABLE)
+      end
+
+      # Does the stats table carry the override passage column (065)?
+      def override_passages_column?(db)
+        available?(db) && db[TABLE].columns.include?(OVERRIDE_PASSAGES)
       end
 
       # A loader-side Maintainer for +source+, or nil when the catalog
@@ -73,6 +84,17 @@ module Nabu
         db[TABLE].first(source_id: source_id) ||
           { source_id: source_id, live_documents: 0, live_passages: 0,
             withdrawn_documents: 0, retired_documents: 0, license_overrides_json: "{}" }
+      end
+
+      # The stored override passage counts of every stats row:
+      # {source_id => {override class => {language|nil => passages}}, or nil
+      # for a row not derived yet}. nil overall on a catalog predating
+      # migration 065 (no stored counts at all).
+      def override_passages(db)
+        return nil unless override_passages_column?(db)
+
+        db[TABLE].select_hash(:source_id, OVERRIDE_PASSAGES)
+                 .transform_values { |json| json && decode_override_passages(json) }
       end
 
       # -- D42-a truth probes (O(one source), riding the source_id index) ----
@@ -124,6 +146,7 @@ module Nabu
 
         stats = aggregate(db)
         now = Time.now
+        with_passages = override_passages_column?(db)
         db.transaction do
           # Migration 054: the O(1) accounting counts re-derive from the
           # same aggregation, in the same transaction (SourceAggregates).
@@ -131,12 +154,12 @@ module Nabu
           db[LANG_TABLE].delete
           db[TABLE].delete
           stats.each do |source_id, source|
-            db[TABLE].insert(
-              source_id: source_id, live_documents: source[:live], live_passages: source[:passages],
-              withdrawn_documents: source[:withdrawn], retired_documents: source[:retired],
-              license_overrides_json: encode_json(source[:overrides]),
-              updated_at: now, note: note
-            )
+            row = { source_id: source_id, live_documents: source[:live], live_passages: source[:passages],
+                    withdrawn_documents: source[:withdrawn], retired_documents: source[:retired],
+                    license_overrides_json: encode_json(source[:overrides]),
+                    updated_at: now, note: note }
+            row[OVERRIDE_PASSAGES] = encode_override_passages(source[:override_passages]) if with_passages
+            db[TABLE].insert(row)
             source[:langs].sort.each do |language, counts|
               db[LANG_TABLE].insert(source_id: source_id, language: language,
                                     documents: counts[:documents], passages: counts[:passages])
@@ -153,7 +176,8 @@ module Nabu
         stats = Hash.new do |hash, id|
           hash[id] = { live: 0, withdrawn: 0, retired: 0, passages: 0,
                        langs: Hash.new { |langs, code| langs[code] = { documents: 0, passages: 0 } },
-                       overrides: Hash.new(0) }
+                       overrides: Hash.new(0),
+                       override_passages: Hash.new { |by_class, klass| by_class[klass] = Hash.new(0) } }
         end
         aggregate_documents(db, stats, source_id)
         aggregate_passages(db, stats, source_id)
@@ -183,20 +207,85 @@ module Nabu
                   .join(:documents, id: Sequel[:passages][:document_id])
                   .where(Sequel[:passages][:withdrawn] => false, Sequel[:documents][:withdrawn] => false)
         dataset = dataset.where(Sequel[:documents][:source_id] => source_id) if source_id
+        # The override is a third grouping key: the override passage counts
+        # come out of the same single pass.
+        override = Sequel[:documents][:license_override]
         dataset
-          .group(Sequel[:documents][:source_id], Sequel[:passages][:language])
+          .group(Sequel[:documents][:source_id], Sequel[:passages][:language], override)
           .select(Sequel[:documents][:source_id].as(:source_id), Sequel[:passages][:language].as(:language),
-                  Sequel.function(:count).*.as(:n))
+                  override.as(:license_override), Sequel.function(:count).*.as(:n))
           .each do |row|
             source = stats[row[:source_id]]
             source[:passages] += row[:n]
             source[:langs][row[:language]][:passages] += row[:n] if row[:language]
+            source[:override_passages][row[:license_override]][row[:language]] += row[:n] if row[:license_override]
           end
       end
 
       # Sorted keys so incremental and wholesale writes are byte-comparable.
       def encode_json(counts)
         JSON.generate(counts.sort.to_h)
+      end
+
+      # {class => {language|nil => n}} as sorted [class, language, n]
+      # triples (a JSON object cannot key a null language; an array can),
+      # zero counts dropped, the null language first within its class.
+      def encode_override_passages(counts)
+        triples = counts.flat_map do |klass, languages|
+          languages.filter_map { |language, n| [klass, language, n] unless n.zero? }
+        end
+        JSON.generate(triples.sort_by { |klass, language, _n| [klass, language ? 1 : 0, language.to_s] })
+      end
+
+      def decode_override_passages(json)
+        JSON.parse(json).each_with_object({}) do |(klass, language, n), counts|
+          (counts[klass] ||= Hash.new(0))[language] += n
+        end
+      end
+
+      # The one-off builder pass: (re)write every stats row's override
+      # passage counts from the live catalog without a rebuild — the fill a
+      # catalog migrated to 065 needs before readers stop walking passages.
+      # ONE grouped read bounded by live overridden documents (the read the
+      # status tool used to make per call), folded per source in Ruby, all
+      # rows written in one transaction. Returns the number of rows written,
+      # or nil on a catalog without the column.
+      def fill_override_passages!(db)
+        return nil unless override_passages_column?(db)
+
+        db.transaction do
+          counts = live_override_passages(db)
+          db[TABLE].select_map(:source_id).each do |source_id|
+            db[TABLE].where(source_id: source_id)
+                     .update(OVERRIDE_PASSAGES => encode_override_passages(counts.fetch(source_id, {})))
+          end.size
+        end
+      end
+
+      # {source_id => {override class => {language|nil => n}}} for the live
+      # passages of live overridden documents, optionally scoped to
+      # +source_ids+. SHAPE (measured live at 62.8M passages, P41-r2):
+      # join-free — an id-subquery membership filter grouped by document,
+      # the class attribution folded in Ruby off the small document map —
+      # plans as per-document index probes; grouping through the
+      # passages⋈documents join drove from the passages side.
+      def live_override_passages(db, source_ids: nil)
+        overridden = db[:documents].exclude(license_override: nil).where(withdrawn: false)
+        overridden = overridden.where(source_id: source_ids) if source_ids
+        doc_map = overridden.select_hash(:id, %i[source_id license_override])
+        counts = Hash.new do |by_source, source_id|
+          by_source[source_id] = Hash.new { |by_class, klass| by_class[klass] = Hash.new(0) }
+        end
+        db[:passages]
+          .where(withdrawn: false, document_id: overridden.select(:id))
+          .group(:document_id, :language)
+          .select_group(:document_id, :language)
+          .select_append { count.function.*.as(:n) }
+          .each do |row|
+            source_id, override = doc_map.fetch(row[:document_id])
+            counts[source_id][override][row[:language]] += row[:n]
+          end
+        counts
       end
 
       # Applies per-document contribution deltas inside the loader's own
@@ -212,6 +301,9 @@ module Nabu
           @source_id = source_id
           # Migration 054: the O(1) accounting row moves by the same delta.
           @aggregates = SourceAggregates.available?(db)
+          # Migration 065: the override passage counts move with each delta
+          # (only on a row already derived — see apply_totals).
+          @override_passages = SourceStats.override_passages_column?(db)
         end
 
         # The contribution a stored document row currently makes (queries the
@@ -236,19 +328,22 @@ module Nabu
             passages: by_language.values.sum,
             doc_languages: language ? { language => 1 } : {},
             passage_languages: by_language.except(nil),
-            overrides: license_override ? { license_override => 1 } : {} }
+            overrides: license_override ? { license_override => 1 } : {},
+            override_passages: license_override ? { license_override => by_language } : {} }
         end
 
         # The contribution a freshly inserted document makes — computed from
         # the in-memory Nabu::Document (every parsed passage is live), so the
         # rebuild's bulk-insert path pays no extra query.
         def contribution_for(document, retained:)
-          languages = document.passages.map(&:language).compact.tally
+          all_languages = document.passages.map(&:language).tally
+          override = document.license_override
           { live: 1, withdrawn: 0, retired: retained ? 1 : 0,
             passages: document.passages.size,
             doc_languages: document.language ? { document.language => 1 } : {},
-            passage_languages: languages,
-            overrides: document.license_override ? { document.license_override => 1 } : {} }
+            passage_languages: all_languages.except(nil),
+            overrides: override ? { override => 1 } : {},
+            override_passages: override ? { override => all_languages } : {} }
         end
 
         def added(document, retained:)
@@ -297,11 +392,32 @@ module Nabu
             license_overrides_json: SourceStats.encode_json(overrides),
             updated_at: Time.now, note: NOTE
           }
+          passages = override_passages_after(row, before, after)
+          values[OVERRIDE_PASSAGES] = passages if passages
           if row
             @db[TABLE].where(source_id: @source_id).update(values)
           else
             @db[TABLE].insert(values.merge(source_id: @source_id))
           end
+        end
+
+        # The row's override passage counts after the delta, encoded — or nil
+        # to leave the column as it is: no column (pre-065), or a row whose
+        # counts were never derived (NULL: the base is unknown, so no delta
+        # can make it right; the fill or the next derivation will). A new
+        # row starts from the exact zero base, so it is filled from birth.
+        def override_passages_after(row, before, after)
+          return nil unless @override_passages
+          return nil if row && row[OVERRIDE_PASSAGES].nil?
+
+          counts = row ? SourceStats.decode_override_passages(row[OVERRIDE_PASSAGES]) : {}
+          (before[:override_passages].keys + after[:override_passages].keys).uniq.each do |klass|
+            languages = counts[klass] || Hash.new(0)
+            merge_counts(languages, before[:override_passages].fetch(klass, {}),
+                         after[:override_passages].fetch(klass, {}))
+            languages.empty? ? counts.delete(klass) : counts[klass] = languages
+          end
+          SourceStats.encode_override_passages(counts)
         end
 
         def apply_languages(before, after)

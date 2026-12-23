@@ -15,6 +15,24 @@ files:
     url: https://glossga.bbaw.de/api/words?limit=20&page=1
     whole: false
     trim: the page's 20 records, one per line in id order, as the fetch lands them
+  - path: records/100002.jsonl
+    refetchable: false
+    provenance: local-trim
+    reason: lines copied from the held read's work file; the fetch writes work files from the whole paged read, not a raw GET
+    canonical: canonical/glossga/records/100002.jsonl
+    upstream: https://glossga.bbaw.de/api/words
+    copied: 2026-12-23
+    whole: false
+    trim: two lines of the work file — record 101051 (an entry) and record 101152 (Arabic word only, skipped by rule)
+  - path: held/records/100001.jsonl
+    refetchable: false
+    provenance: local-trim
+    reason: a line copied from the held read's work file; the fetch writes work files from the whole paged read, not a raw GET
+    canonical: canonical/glossga/records/100001.jsonl
+    upstream: https://glossga.bbaw.de/api/words
+    copied: 2026-12-23
+    whole: false
+    trim: the work file's 21st line only — record 100023, an empty file card skipped by rule
   - path: sources.json
     url: https://glossga.bbaw.de/api/sources?limit=500
     whole: false

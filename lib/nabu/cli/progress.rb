@@ -125,7 +125,9 @@ module Nabu
       # owner's --deadline arms one. +log+ (an Ops::RunLog) receives the
       # arming line and every watcher line too (stall, overrun, kill) —
       # the terminal keeps them.
-      def supervised_index_write(config, label:, estimate:, slug: nil, arm_kill: true, log: nil, &)
+      # +quiet_every+ (seconds, nil = off) asks the watcher for a named
+      # quiet tick while ticks are silent (the full rebuild's).
+      def supervised_index_write(config, label:, estimate:, slug: nil, arm_kill: true, log: nil, quiet_every: nil, &)
         deadline = Nabu::IndexWatcher.deadline_for(override_minutes: options[:deadline])
         stall_kill = Nabu::IndexWatcher.stall_kill_for(override_minutes: options[:deadline], arm_default: arm_kill)
         arming = Nabu::IndexWatcher.arming_line(deadline: deadline, estimate: estimate, stall_kill: stall_kill,
@@ -134,7 +136,8 @@ module Nabu
         log&.line(arming)
         Nabu::IndexWatcher.supervise(label: label, fulltext_path: config.fulltext_path, deadline: deadline,
                                      stall_kill: stall_kill, estimate: estimate,
-                                     slug: slug, log_path: log&.path, echo: !log.nil?) do |tee|
+                                     slug: slug, log_path: log&.path, echo: !log.nil?,
+                                     quiet_every: quiet_every) do |tee|
           @watch_tee = tee
           yield
         ensure

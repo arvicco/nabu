@@ -25,6 +25,12 @@ retrieved 2026-12-21 over its DTS API. Licence: the site footer, "OpenAMPD
     translation with spanned lines ("8-9", "10-12" …);
   - `MP5650_QalehIrajO1.xml` — an ostracon from Qal‘eh Iraj, Julian date
     "Undated".
+  - REJECTED by rule, the two held TEIs with no text line (copied
+    byte-verbatim from the box's canonical copy of the 2026-12-21 crawl;
+    the adapter skips them at discover and counts them in
+    `discovery_skips`): `MP0424_Berlin24.xml` — the three layers, each
+    one empty `<lb/>`; `MP3258_PPehl247b.xml` — "Weber did not prepare an
+    edition of the text.", its layers commented out.
 - The per-passage DTS navigation (`api/dts/navigation`, `…/document?ref=`):
   the same TEI cut by reference — another serialization, not taken.
 

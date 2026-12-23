@@ -15,7 +15,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 21 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
 | `bdrc-transcriptions` | texts | open | wired · manual | 1,160 docs / 99,571 passages |
 | `bhsd` | dictionary | nc | wired · manual | 17,839 entries |
@@ -38,9 +38,9 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 21 December 2026)</span>: `pli` 113,108 · `xct` 66,781 · `san` 28,288 · `eng` 7,152 · `lzh` 5,602 · `san-Latn` 1,249 · `cmg` 1,069 · `mnc` 1,068 · `en` 389 · `cmn` 279 … and 8 more (`nabu axis buddhist` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `pli` 113,108 · `xct` 66,781 · `san` 28,288 · `eng` 7,152 · `lzh` 5,602 · `san-Latn` 1,249 · `cmg` 1,069 · `mnc` 1,068 · `en` 389 · `cmn` 279 … and 8 more (`nabu axis buddhist` lists all).
 
-**Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 21 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `por` 142 · `ita` 74 … and 1 more (`nabu axis buddhist` lists all).
+**Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 23 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `por` 142 · `ita` 74 … and 1 more (`nabu axis buddhist` lists all).
 
 ## The desk's instruments
 

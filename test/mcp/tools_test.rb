@@ -720,15 +720,24 @@ module MCP
       assert_match(/nabu-lects module not synced/, error.message)
     end
 
-    def test_search_lect_does_not_compose_with_lemma_or_near
-      seed_lect_corpus!
+    # The lect filter composes with lemma and near (the lemma lane reads
+    # the same CatalogJoin conjunct as text search).
+    def test_search_lect_composes_with_lemma_and_near
+      lat = Nabu::Store::Source.create(slug: "perseus-latin", name: "Perseus Latin",
+                                       adapter_class: "TestAdapter", license_class: "open")
+      med = make_document(source: lat, urn: "urn:d:lamed", language: "la-med")
+      make_passage(med, urn: "urn:d:lamed:1", text: "libertas cano", sequence: 0, language: "la-med",
+                        lemmas: [%w[libertas libertas]])
+      grc = make_document(urn: "urn:d:grc", language: "grc")
+      make_passage(grc, urn: "urn:d:grc:1", text: "libertas cano", sequence: 0, language: "grc",
+                        lemmas: [%w[libertas libertas]])
+      rebuild!
       rig = tools(lects: lects)
-      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
-        rig.call("nabu_search", { "lemma" => "libertas", "lect" => "lat" })
-      end
-      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
-        rig.call("nabu_search", { "query" => "libertas", "near" => "cano", "lect" => "lat" })
-      end
+
+      lemma = payload(rig.call("nabu_search", { "lemma" => "libertas", "lect" => "lat" }))
+      assert_equal(%w[urn:d:lamed:1], lemma.fetch("matches").map { |hit| hit.fetch("urn") })
+      near = payload(rig.call("nabu_search", { "query" => "libertas", "near" => "cano", "lect" => "lat" }))
+      assert_equal(%w[urn:d:lamed:1], near.fetch("matches").map { |hit| hit.fetch("urn") })
     end
 
     def test_search_schema_documents_the_lect_param
@@ -803,9 +812,61 @@ module MCP
       assert_equal %w[urn:nabu:ddbdp:a:1], places
     end
 
-    def test_search_date_does_not_compose_with_lemma
-      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
-        call("nabu_search", { "lemma" => "λέγω", "from" => -300 })
+    # Two documents attesting λέγω (the UD grc PROIEL attestations εἶπας /
+    # λέγειν), one dated 450–400 BCE by composition, one 101–200 CE by its
+    # artifact date; the second carries the funerary kind and the latn
+    # script claim.
+    def seed_dated_lemma_corpus
+      old = make_document(urn: "urn:d:old", title: "Old")
+      make_passage(old, urn: "urn:d:old:1", text: "σὺ δὲ εἶπας κύριε", sequence: 0, lemmas: [%w[λέγω εἶπας]])
+      @catalog[:document_axes].insert(document_id: old.id, not_before: -450, not_after: -400,
+                                      date_class: "composition", axis_source: "test")
+      young = make_document(urn: "urn:d:young", title: "Young")
+      make_passage(young, urn: "urn:d:young:1", text: "λέγειν κύριε", sequence: 0, lemmas: [%w[λέγω λέγειν]])
+      @catalog[:document_axes].insert(document_id: young.id, not_before: 101, not_after: 200,
+                                      axis_source: "test", place_name: "Oxyrhynchus")
+      @catalog[:document_facets].insert(document_id: young.id, facet: "kind", value: "funerary/epitaph")
+      @catalog[:document_facets].insert(document_id: young.id, facet: "lect", value: "grc~latn")
+      rebuild!
+    end
+
+    def lemma_urns(arguments)
+      payload(call("nabu_search", arguments)).fetch("matches").map { |hit| hit.fetch("urn") }
+    end
+
+    def test_search_date_and_place_compose_with_lemma_and_near
+      seed_dated_lemma_corpus
+      assert_equal %w[urn:d:old:1], lemma_urns({ "lemma" => "λέγω", "from" => -500, "to" => -300 })
+      assert_equal %w[urn:d:young:1], lemma_urns({ "lemma" => "λέγω", "century" => 2 })
+      assert_equal %w[urn:d:young:1], lemma_urns({ "lemma" => "λέγω", "place" => "oxyrhynch%" })
+      assert_equal %w[urn:d:old:1], lemma_urns({ "lemma" => "λέγω", "near" => "κύριε", "to" => -1 })
+    end
+
+    def test_search_lemma_count_honors_the_date_window
+      seed_dated_lemma_corpus
+      body = payload(call("nabu_search", { "lemma" => "λέγω", "from" => -500, "to" => -300, "count" => true }))
+      assert_equal 1, body.fetch("count")
+    end
+
+    def test_search_lemma_sort_date_serves_the_oldest_first_with_its_date
+      seed_dated_lemma_corpus
+      body = payload(call("nabu_search", { "lemma" => "λέγω", "sort" => "date" }))
+      matches = body.fetch("matches")
+      assert_equal(%w[urn:d:old:1 urn:d:young:1], matches.map { |hit| hit.fetch("urn") })
+      assert_equal({ "span" => "450–400 BCE", "basis" => "composition", "century" => "5th c. BCE" },
+                   matches.first.fetch("date"))
+      assert_equal "artifact", matches.last.fetch("date").fetch("basis")
+      assert_match(/sorted by date, oldest first/, body.fetch("note"))
+    end
+
+    def test_search_sort_is_refused_outside_a_lemma_page
+      seed_dated_lemma_corpus
+      [{ "query" => "κύριε", "sort" => "date" }, { "lemma" => "λέγω", "near" => "κύριε", "sort" => "date" },
+       { "lemma" => "λέγω", "count" => true, "sort" => "date" }].each do |arguments|
+        error = assert_raises(Nabu::MCP::Tools::InvalidArguments, arguments.inspect) do
+          call("nabu_search", arguments)
+        end
+        assert_match(/sort/, error.message)
       end
     end
 
@@ -848,13 +909,11 @@ module MCP
       assert_match(/artifact, attributed, composition, edition, silver/, error.message)
     end
 
-    def test_search_date_basis_does_not_compose_with_lemma_or_near
-      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
-        call("nabu_search", { "lemma" => "λέγω", "date_basis" => "artifact" })
-      end
-      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
-        call("nabu_search", { "query" => "arma", "near" => "cano", "date_basis" => "artifact" })
-      end
+    def test_search_date_basis_composes_with_lemma_and_near
+      seed_dated_lemma_corpus
+      assert_equal %w[urn:d:old:1], lemma_urns({ "lemma" => "λέγω", "date_basis" => "composition" })
+      assert_equal %w[urn:d:young:1], lemma_urns({ "query" => "λέγειν", "near" => "κύριε",
+                                                   "date_basis" => "artifact" })
     end
 
     def test_search_schema_documents_the_date_basis_param
@@ -877,10 +936,9 @@ module MCP
       assert_equal %w[urn:s:a:1], urns
     end
 
-    def test_search_script_does_not_compose_with_lemma
-      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
-        call("nabu_search", { "lemma" => "λέγω", "script" => "latn" })
-      end
+    def test_search_script_composes_with_lemma
+      seed_dated_lemma_corpus
+      assert_equal %w[urn:d:young:1], lemma_urns({ "lemma" => "λέγω", "script" => "latn" })
     end
 
     def test_search_place_identity_note_rides_the_payload
@@ -961,24 +1019,20 @@ module MCP
       assert_empty both.fetch("matches", []), "facets AND with kind"
     end
 
-    def test_search_facets_refuse_malformed_and_lemma_or_near
+    def test_search_facets_refuse_malformed
       [[], { "collection" => "" }, { "" => "x" }, { "collection" => 3 }].each do |bad|
         assert_raises(Nabu::MCP::Tools::InvalidArguments, bad.inspect) do
           call("nabu_search", { "query" => "arma", "facets" => bad })
         end
       end
-      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
-        call("nabu_search", { "lemma" => "λέγω", "facets" => { "collection" => "x" } })
-      end
     end
 
-    def test_search_kind_does_not_compose_with_lemma_or_near
-      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
-        call("nabu_search", { "lemma" => "λέγω", "kind" => "funerary" })
-      end
-      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
-        call("nabu_search", { "query" => "arma", "near" => "cano", "kind" => "funerary" })
-      end
+    def test_search_kind_and_facets_compose_with_lemma_and_near
+      seed_dated_lemma_corpus
+      assert_equal %w[urn:d:young:1], lemma_urns({ "lemma" => "λέγω", "kind" => "funerary" })
+      assert_equal %w[urn:d:young:1], lemma_urns({ "lemma" => "λέγω", "facets" => { "kind" => "funerary%" } })
+      assert_equal %w[urn:d:young:1], lemma_urns({ "query" => "λέγειν", "near" => "κύριε", "kind" => "funerary" })
+      assert_empty lemma_urns({ "lemma" => "λέγω", "kind" => "letter" })
     end
 
     def test_search_schema_documents_the_kind_param
@@ -2150,6 +2204,51 @@ module MCP
                       "dictionary entries must still ride the totals"
     end
 
+    # Migration 065: the override correction reads the per-(override class,
+    # language) passage counts stored on the stats rows instead of walking
+    # the overridden documents' passages per call (1.29M overridden
+    # documents on the live library made that walk ~44 s). Every census
+    # field must equal the live-correction path, a NULL-language passage of
+    # an overridden document included; and a row still NULL (not derived
+    # yet) keeps the live correction for its source only.
+    def test_status_census_reads_stored_override_passages
+      seed_census_corpus
+      seed_shelf
+      nameless = make_document(source: @runic, urn: "urn:c:runic:freed", language: "non",
+                               license_override: "restricted")
+      make_passage(nameless, urn: "#{nameless.urn}:1", text: "nafn", sequence: 0, language: nil)
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      stored = payload(call("nabu_status"))
+
+      @catalog[:source_stats].update(license_override_passages_json: nil)
+      live = payload(call("nabu_status"))
+      Nabu::Store::SourceStats.fill_override_passages!(@catalog)
+      @catalog[:source_stats].where(source_id: @runic.id).update(license_override_passages_json: nil)
+      mixed = payload(call("nabu_status"))
+      @catalog.alter_table(:source_stats) { drop_column :license_override_passages_json }
+      pre065 = payload(call("nabu_status"))
+
+      %w[totals languages license_classes excluded_by_default].each do |field|
+        assert_equal live.fetch(field), stored.fetch(field), "#{field}: stored counts vs live correction"
+        assert_equal live.fetch(field), mixed.fetch(field), "#{field}: one source still underived"
+        assert_equal live.fetch(field), pre065.fetch(field), "#{field}: a catalog predating 065"
+      end
+      assert_equal({ "restricted" => 3, "research_private" => 2 }, stored.fetch("excluded_by_default"))
+    end
+
+    # The stored counts are what the tool reads (no hidden live walk): a
+    # doctored row moves the payload.
+    def test_status_census_follows_the_stored_override_passages
+      seed_census_corpus
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      @catalog[:source_stats].where(source_id: @private.id)
+                             .update(license_override_passages_json: '[["open","lat",1]]')
+
+      body = payload(call("nabu_status"))
+      assert_equal 4, body.fetch("license_classes").fetch("open"), "only the stored lat passage moved"
+      assert_equal 3, body.fetch("excluded_by_default").fetch("research_private")
+    end
+
     # P42-r2: a catalog predating migration 019 (no source_stats tables at
     # all) still serves the full live-aggregated census — the reader
     # degrades to the pre-stats path, never crashes and never under-reports.
@@ -2366,6 +2465,117 @@ module MCP
       body = payload(call("nabu_concord", { "query" => "nonexistentword" }))
       assert_empty body.fetch("rows")
       assert_match(/grc/, body.fetch("coverage"))
+    end
+
+    # The page: the total, a sort, a reproducible sample, the manifest, a
+    # serialized export and the filters nabu_search shares.
+    def test_concord_counts_the_total_past_the_limit
+      doc = make_document(urn: "urn:d:many")
+      12.times { |i| make_passage(doc, urn: "urn:d:many:#{i.to_s.rjust(2, '0')}", text: "aurora venit", sequence: i) }
+      rebuild!
+
+      body = payload(call("nabu_concord", { "query" => "aurora", "limit" => 5 }))
+      assert_equal 12, body.fetch("total")
+      assert_equal false, body.fetch("total_bounded")
+      assert_match(/of 12 matching passages/, body.fetch("note"))
+    end
+
+    def test_concord_sorts_by_the_word_after_the_keyword
+      doc = make_document(urn: "urn:d:sort")
+      make_passage(doc, urn: "urn:d:sort:1", text: "aurora venit", sequence: 0)
+      make_passage(doc, urn: "urn:d:sort:2", text: "aurora abiit", sequence: 1)
+      rebuild!
+
+      body = payload(call("nabu_concord", { "query" => "aurora", "sort" => "right1" }))
+      assert_equal(%w[urn:d:sort:2 urn:d:sort:1], body.fetch("rows").map { |r| r.fetch("urn") })
+      assert_equal "right1", body.fetch("sort")
+    end
+
+    def test_concord_the_same_seed_draws_the_same_sample
+      doc = make_document(urn: "urn:d:many")
+      12.times { |i| make_passage(doc, urn: "urn:d:many:#{i.to_s.rjust(2, '0')}", text: "aurora venit", sequence: i) }
+      rebuild!
+
+      first = payload(call("nabu_concord", { "query" => "aurora", "sample" => 3, "seed" => 5 }))
+      again = payload(call("nabu_concord", { "query" => "aurora", "sample" => 3, "seed" => 5 }))
+      assert_equal 3, first.fetch("rows").size
+      assert_equal first.fetch("rows"), again.fetch("rows")
+      assert_equal 5, first.fetch("seed")
+      assert_raises(Nabu::MCP::Tools::InvalidArguments) { call("nabu_concord", { "query" => "aurora", "seed" => 5 }) }
+    end
+
+    def test_concord_carries_a_manifest_and_serializes_on_request
+      seed_corpus
+      body = payload(call("nabu_concord", { "query" => "μηνιν", "format" => "jsonl" }))
+      manifest = body.fetch("manifest")
+      assert_equal "μηνιν", manifest.fetch("query")
+      assert_equal 1, manifest.fetch("total")
+      assert_equal Date.today.iso8601, manifest.fetch("date")
+      assert_equal "jsonl", manifest.fetch("format")
+      assert_equal "μῆνιν", JSON.parse(body.fetch("export").lines.first).fetch("keyword")
+    end
+
+    def test_concord_takes_the_source_filter
+      seed_corpus
+      body = payload(call("nabu_concord", { "query" => "αειδε", "source" => "perseus" }))
+      assert_equal 2, body.fetch("total"), "the private source's line stays out"
+    end
+
+    # A lemma concordance takes nabu_search's document filters, with the
+    # meaning they have on a lemma search (seed_dated_lemma_corpus: old,
+    # 450–400 BCE by composition; young, 101–200 CE, Oxyrhynchus,
+    # funerary/epitaph, lect grc~latn).
+    def concord_lemma_urns(arguments, rig: nil)
+      result = (rig || tools).call("nabu_concord", { "lemma" => "λέγω" }.merge(arguments))
+      payload(result).fetch("rows").map { |row| row.fetch("urn") }
+    end
+
+    def test_concord_lemma_takes_the_date_window_and_date_basis
+      seed_dated_lemma_corpus
+      body = payload(call("nabu_concord", { "lemma" => "λέγω", "from" => -500, "to" => -300 }))
+      assert_equal(%w[urn:d:old:1], body.fetch("rows").map { |row| row.fetch("urn") })
+      assert_equal "εἶπας", body.fetch("rows").first.fetch("keyword")
+      assert_equal 1, body.fetch("total")
+      assert_equal %w[urn:d:young:1], concord_lemma_urns({ "century" => 2 })
+      assert_equal %w[urn:d:old:1], concord_lemma_urns({ "date_basis" => "composition" })
+    end
+
+    def test_concord_lemma_takes_the_place
+      seed_dated_lemma_corpus
+      assert_equal %w[urn:d:young:1], concord_lemma_urns({ "place" => "oxyrhynch%" })
+    end
+
+    def test_concord_lemma_takes_the_kind_and_facets
+      seed_dated_lemma_corpus
+      assert_equal %w[urn:d:young:1], concord_lemma_urns({ "kind" => "funerary" })
+      assert_equal %w[urn:d:young:1], concord_lemma_urns({ "facets" => { "kind" => "funerary%" } })
+      assert_empty concord_lemma_urns({ "kind" => "letter" })
+    end
+
+    def test_concord_lemma_takes_the_lect_and_script
+      seed_dated_lemma_corpus
+      assert_equal %w[urn:d:young:1], concord_lemma_urns({ "lect" => "grc~latn" }, rig: tools(lects: lects))
+      assert_equal %w[urn:d:young:1], concord_lemma_urns({ "script" => "latn" })
+    end
+
+    def test_concord_lemma_sorted_by_date_reads_oldest_first
+      seed_dated_lemma_corpus
+      assert_equal %w[urn:d:old:1 urn:d:young:1], concord_lemma_urns({ "sort" => "date" })
+    end
+
+    # The text path is unchanged under the same filters.
+    def test_concord_text_path_takes_the_same_filters
+      seed_dated_lemma_corpus
+      body = payload(call("nabu_concord", { "query" => "κυριε", "from" => -500, "to" => -300 }))
+      assert_equal(%w[urn:d:old:1], body.fetch("rows").map { |row| row.fetch("urn") })
+      body = payload(call("nabu_concord", { "query" => "κυριε", "kind" => "funerary" }))
+      assert_equal(%w[urn:d:young:1], body.fetch("rows").map { |row| row.fetch("urn") })
+    end
+
+    def test_concord_holds_restricted_rows_out_of_the_total_too
+      seed_corpus
+      body = payload(call("nabu_concord", { "query" => "αειδε" }))
+      assert_equal 2, body.fetch("total"), "the research_private line is neither shown nor counted"
     end
 
     # -- nabu_define (P11-4) -----------------------------------------------------

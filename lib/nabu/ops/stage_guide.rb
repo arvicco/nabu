@@ -312,6 +312,10 @@ module Nabu
       stage :lemma_rollups, "lemma rollups",
             "Re-aggregates lemma attestations by language, century, grade and source — the precompiled " \
             "tables behind `nabu lemma` and `language --curve/--mixing`."
+      stage :form_tables, "form tables",
+            "Parses the Sanskrit form-to-lemma file and the LiLa Latin lemma bank into indexed lookup tables, " \
+            "so `define` answers an inflected Sanskrit form or a Latin spelling variant without reading either " \
+            "file whole; a table whose source has not changed is kept."
       stage :links_stamping, /\Alinks: stamping\b/,
             "Fingerprints what each recorded batch scope covers, so scopes whose inputs did not change keep " \
             "their edges instead of being re-mined."

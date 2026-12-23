@@ -104,6 +104,20 @@ module Adapters
       end
     end
 
+    # Two held TEIs carry no text line (live, 2026-12-21): MP0424 has the
+    # three layers with one empty <lb/> each, MP3258 only a note that no
+    # edition was prepared (its layers commented out). They are skipped by
+    # rule at discover and counted, never quarantined at every sync.
+    def test_a_tei_with_no_text_line_is_skipped_by_rule_and_counted
+      refute(conformance_adapter.discover(CANONICAL).any? { |ref| ref.id.match?(/MP0424|MP3258/) })
+      skips = conformance_adapter.discovery_skips(CANONICAL)
+      assert_equal 2, skips.skipped_by_rule
+      assert_equal 0, skips.unrecognized
+      %w[MP0424_Berlin24 MP3258_PPehl247b].each do |file|
+        assert(skips.notes.any? { |note| note.start_with?("docs/#{file}.xml: no text line") }, file)
+      end
+    end
+
     # -- fetch: the collection walk + the documents lane ---------------------
 
     def collection_page(total:)

@@ -151,3 +151,35 @@ files:
     copied: 2026-10-18
     whole: false
     trim: 9 whole members verbatim from 8 project catalogues, keyed "<project>:<id>", re-serialized (recipe in README)
+  # -- kept-copy rig (2026-12-23: a tablet emptied upstream, kept as catalogue rows) --
+  - path: kept-copy/dcclt/metadata.json
+    refetchable: false
+    provenance: zip-extract
+    reason: extracted from the held dcclt.zip build of 2026-10-28 — no raw per-file URL exists
+    upstream: https://oracc.museum.upenn.edu/json/dcclt.zip
+    copied: 2026-12-23
+    whole: false
+    trim: formats emptied, config and witnesses dropped (670 KB -> under 1 KB); licence and envelope keys verbatim
+  - path: kept-copy/dcclt/catalogue.json
+    refetchable: false
+    provenance: zip-extract
+    reason: extracted from the held dcclt.zip build of 2026-10-28 — no raw per-file URL exists
+    upstream: https://oracc.museum.upenn.edu/json/dcclt.zip
+    copied: 2026-12-23
+    whole: false
+    trim: members reduced to P346017, summaries dropped; envelope keys verbatim (9.5 MB -> ~2 KB)
+  - path: kept-copy/dcclt/corpusjson/P346017.json
+    refetchable: false
+    provenance: zip-extract
+    reason: extracted from the held dcclt.zip build of 2026-10-28 — no raw per-file URL exists
+    upstream: https://oracc.museum.upenn.edu/json/dcclt.zip
+    copied: 2026-12-23
+    whole: true
+    trim: none (upstream ships this tablet as a 0-byte file — the emptied state itself)
+  - path: kept-copy/attic/dcclt/kept/P346017.json
+    refetchable: false
+    provenance: local-trim
+    reason: written from the library catalogue's own rows of 2026-12-21 for a tablet whose upstream file is empty — no upstream copy exists
+    copied: 2026-12-23
+    whole: false
+    trim: the kept copy of P346017 with its passages reduced to the first 4 of 82; header and document block verbatim

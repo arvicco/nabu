@@ -41,11 +41,13 @@ module Nabu
     #
     # == Acquisition (ManualDrop — docs/manual/bokselskap.md)
     #
-    # The publisher's own archive of TEI files IS the canonical asset:
-    # `nabu sync bokselskap` takes it from incoming/bokselskap/ARCHIVE,
-    # validates it (zip magic + at least one member the file table names),
-    # moves it into canonical/bokselskap/ with the sha-stamped
-    # `.manual-fetch.json`, and every parse reads the zip in place
+    # The publisher's own archives of TEI files ARE the canonical asset:
+    # `nabu sync bokselskap` takes them from incoming/bokselskap/ (ARCHIVE,
+    # the first of 2026-12-15, required; SECOND_ARCHIVE, the editions it
+    # lacked, sent 2026-12-22, optional — it drops beside the held first),
+    # validates each (zip magic + at least one member the file table
+    # names), moves it into canonical/bokselskap/ with its sha stamped in
+    # `.manual-fetch.json`, and every parse reads the zips in place
     # (Nabu::ZipReader — nothing extracted). Nothing is fetched from the
     # site: the earlier page crawl (one html zip per edition) stopped after
     # 47 editions when the host blocked the crawling address, and is
@@ -73,6 +75,12 @@ module Nabu
     #   transcriptions the newer edition of the same work supersedes
     #   (Garborg's Bondestudentar, Wessel's Kierlighed uden Strømper,
     #   Tullin's poems).
+    # - The second archive (2026-12-22): 11 TEI files, flat, no namespace
+    #   but Obstfelder's, UTF-8, well-formed (NB_ 2, NBkilder_ 3, NBlatin_ 2,
+    #   BS_ 2, NSL_ 1, MUM_ 1 — the Munch Museum's Obstfelder edition), each an
+    #   edition of its own the first lacked — TAKEN like the first's.
+    # - An edition a later archive carries again: read from the later
+    #   archive, the earlier delivery's files SKIPPED by rule (none so far).
     # - A member the table does not name (a later archive's new file) is
     #   UNRECOGNIZED, counted loudly — the table grows with the census,
     #   never by a guess.
@@ -83,20 +91,24 @@ module Nabu
     #   (the PAGE ROUTE, the XHTML walk of #Edition). The EPUB/MOBI/PDF
     #   twins and online-reader pages on disk are skipped by rule as before.
     #
-    # == Reconciliation (2026-12-15 archive against the held census)
+    # == Reconciliation (both archives against the held census)
     #
     # The download page and the catalogue list 484 editions (+ 913 letter
-    # rows inside letter editions, a rejected grain). The archive carries
-    # 448 of them (457 files = 453 edition files + 4 skipped); one more,
-    # luftskipdagbok, is held from the pages: 449 documents. Not in the
-    # archive — the National Library's thematic series and a few others
-    # (35 without a page zip): the medieval laws (bylov, hirdskraa,
-    # kirkeliglovgivning), the Nidaros liturgical books (missale,
-    # breviarium), the fifth ballad volume (riddarballadar2) and 30ballader,
-    # the archive catalogues and music bibliographies of the Fagressurser
-    # shelf, Collett's letters 1864–68, Ibsen's To dikt, Anna Munch's
-    # Kvinder and Skyggernes dal, Obstfelder's manuscript poems, Skåden's
-    # Skuovvadeddjiid gonagas and Turi's Muitalus sámiid birra.
+    # rows inside letter editions, a rejected grain). The first archive
+    # (2026-12-15) carries 448 of them (457 files = 453 edition files + 4
+    # skipped); one more, luftskipdagbok, is held from the pages: 449
+    # documents. The second archive (2026-12-22) carries 11 more (11
+    # files, 11 editions, nothing skipped or superseded): the medieval laws
+    # (bylov, hirdskraa, kirkeliglovgivning), the Nidaros liturgical books
+    # (missale, breviarium), the fifth ballad volume (riddarballadar2),
+    # Collett's letters 1864–68, Ibsen's To dikt, Anna Munch's Kvinder and
+    # Skyggernes dal, Obstfelder's manuscript poems: 460 documents. Not
+    # held (24): three titles the publisher may not send (by email,
+    # 2026-12-22) — Skåden's Skuovvadeddjiid gonagas, Turi's Muitalus
+    # sámiid birra and 30ballader — and the 21 titles of the National
+    # Library's thematic series (NB tema: the archive catalogues and music
+    # bibliographies of the Fagressurser shelf and the like), left out of
+    # both archives on purpose.
     #
     # == Documents and passages
     #
@@ -140,9 +152,19 @@ module Nabu
     # registry's nb, nb:dano and nn wait for a reviewed per-edition table).
     # Where a division's xml:lang names another language the passages take
     # it (BokselskapTeiParser::LANGUAGES: the Sámi tales of Qvigstad's
-    # Lappiske eventyr og sagn → sme, Dardel's French journal → fr). The
-    # Nidaros liturgical books (LATIN_EDITIONS) carry lat should they be
-    # held; the per-source override puts them on lat/ecc.
+    # Lappiske eventyr og sagn → sme, Dardel's French journal → fr, the
+    # English poem of Obstfelder's manuscript → en). The Nidaros liturgical
+    # books (LATIN_EDITIONS, held since the second archive) carry lat — by
+    # rule, their text being the Latin of the 1519 prints; the per-source
+    # override puts them on lat/ecc — and their editors' English preface
+    # and introduction (div xml:lang eng) carry en. Magnus Lagabøte's laws
+    # carry nor like every edition, and the edition's own date (1275–77)
+    # stages them by the registry's date band to no:old (Old Norwegian,
+    # [1050, 1350]) — deliberately coarse: the text element's xml:lang
+    # "non" is not read, so the editors' modern-Norwegian matter inside the
+    # law parts (the church law's introduction and bibliography, which no
+    # division type marks out) and the Latin Compositio texts of the church
+    # law (untagged) ride the same code.
     #
     # == The page route (#Edition, the held page zips the archive lacks)
     #
@@ -167,14 +189,21 @@ module Nabu
       LANGUAGE = "nor"
       # The two editions that are not Norwegian at all: the Nidaros liturgical
       # books, Missale Nidrosiense and Breviarium Nidrosiense (slugs missale
-      # and breviarium), Latin by their titles and text. Neither is in the
-      # 2026-12-15 archive; should either be held, its lect rides the
-      # per-source lat → lat/ecc override (config/lect_overrides.yml).
+      # and breviarium), Latin by their titles and text: the National
+      # Library's corpus of Norwegian Medieval Latin texts, held since the
+      # 2026-12-22 archive. Their lect rides the per-source lat → lat/ecc
+      # override (config/lect_overrides.yml).
       LATIN_EDITIONS = %w[missale breviarium].to_set.freeze
 
       # The publisher's archive, dropped under a neutral name (the file as
       # sent, renamed — docs/manual/bokselskap.md).
       ARCHIVE = "bokselskap-xml.zip"
+      # The publisher's second archive (2026-12-22, editions the first
+      # lacked), dropped beside the first under its own name.
+      SECOND_ARCHIVE = "bokselskap-xml-2.zip"
+      # Every archive, in delivery order: a later archive's edition
+      # supersedes the same edition in an earlier one.
+      ARCHIVES = [ARCHIVE, SECOND_ARCHIVE].freeze
       CATALOG_DIRNAME = "catalog"
       CATALOGUE_FILE = "boker.html"
       DOWNLOADS_FILE = "nedlastingsside.html"
@@ -251,13 +280,20 @@ module Nabu
           steps: [
             "Take the archive of TEI files the publisher sent (one zip, the files flat inside: " \
             "BS_Bjornson_Arne_tekst.xml …)",
-            "Copy it, unopened, under the name #{ARCHIVE}"
+            "Copy it, unopened, under the name #{ARCHIVE}",
+            "Copy the second archive (2026-12-22, the editions the first lacked), unopened, " \
+            "under the name #{SECOND_ARCHIVE}"
           ],
           files: [
             ManualDrop::FileSpec.new(
               name: ARCHIVE,
               description: "the publisher's archive of TEI files (<partner>_<author>_<work>….xml)",
               required: true, sniff: ->(path) { zip_complaint(path) }
+            ),
+            ManualDrop::FileSpec.new(
+              name: SECOND_ARCHIVE,
+              description: "the publisher's second archive of TEI files, beside the first",
+              required: false, sniff: ->(path) { zip_complaint(path) }
             )
           ],
           refresh_hint: "A fuller archive drops the same way (new files join config/bokselskap_files.yml); " \
@@ -652,46 +688,69 @@ module Nabu
 
       # -- discovery ---------------------------------------------------------
 
-      # The archive's editions (one ref per slug, its files in name order),
-      # then the held page zips the archive lacks; every other file is
+      # The archives' editions (one ref per slug, its files in name order),
+      # then the held page zips no archive carries; every other file is
       # skipped by rule or unrecognized.
       def scan(workdir)
         refs = []
         skipped = []
         unrecognized = []
         held = census(workdir)
-        archive = File.join(workdir, ARCHIVE)
-        covered = File.file?(archive) ? scan_archive(archive, held, refs, skipped, unrecognized) : Set.new
+        covered = scan_archives(workdir, held, refs, skipped, unrecognized)
         scan_pages(workdir, held, covered, refs, skipped, unrecognized)
         unrecognized << "#{CATALOG_DIRNAME}/#{DOWNLOADS_FILE} absent — the census is not held" if
           held.nil? && refs.any?
         { refs: refs, skipped: skipped, unrecognized: unrecognized + stray_files(workdir) }
       end
 
-      # The archive's members → refs; the slugs it carries.
-      def scan_archive(archive, held, refs, skipped, unrecognized)
-        by_slug = Hash.new { |hash, slug| hash[slug] = [] }
-        reader_for(archive).entries.each do |entry|
-          name = self.class.member_name(entry)
-          next if name.end_with?("/")
+      # Every held archive's members → refs, in delivery order; the slugs
+      # they carry. An edition a later archive carries again is read from
+      # the later one, the earlier delivery's files skipped by rule.
+      def scan_archives(workdir, held, refs, skipped, unrecognized)
+        carried = {}
+        ARCHIVES.each do |name|
+          archive = File.join(workdir, name)
+          next unless File.file?(archive)
 
-          if name.match?(JUNK_MEMBER)
-            skipped << "#{ARCHIVE}: #{name}: macOS archive furniture — skipped by rule"
-          elsif (slug = @files.slug_for(name))
-            by_slug[slug] << name
-          elsif (why = @files.skip_reason(name))
-            skipped << "#{ARCHIVE}: #{name}: #{why} — skipped by rule"
-          else
-            unrecognized << "#{ARCHIVE}: #{name}: a member config/bokselskap_files.yml does not name"
+          archive_slugs(archive, name, skipped, unrecognized).each do |slug, members|
+            if (earlier = carried.delete(slug))
+              earlier_name = File.basename(earlier.first)
+              earlier.last.each do |member|
+                skipped << "#{earlier_name}: #{member}: an earlier delivery of #{slug}, superseded by #{name} " \
+                           "— skipped by rule"
+              end
+            end
+            carried[slug] = [archive, members]
           end
         end
-        by_slug.sort_by { |_, members| members.min }.each do |slug, members|
+        carried.each do |slug, (archive, members)|
           refs << Nabu::DocumentRef.new(
             source_id: SLUG, id: "#{URN_PREFIX}#{slug}", path: File.expand_path(archive),
-            metadata: ref_metadata(slug, held).merge("route" => ARCHIVE_ROUTE, "files" => members.sort)
+            metadata: ref_metadata(slug, held).merge("route" => ARCHIVE_ROUTE, "files" => members)
           )
         end
-        by_slug.keys.to_set
+        carried.keys.to_set
+      end
+
+      # One archive's members → [[slug, members in name order]], ordered by
+      # each edition's first member.
+      def archive_slugs(archive, name, skipped, unrecognized)
+        by_slug = Hash.new { |hash, slug| hash[slug] = [] }
+        reader_for(archive).entries.each do |entry|
+          member = self.class.member_name(entry)
+          next if member.end_with?("/")
+
+          if member.match?(JUNK_MEMBER)
+            skipped << "#{name}: #{member}: macOS archive furniture — skipped by rule"
+          elsif (slug = @files.slug_for(member))
+            by_slug[slug] << member
+          elsif (why = @files.skip_reason(member))
+            skipped << "#{name}: #{member}: #{why} — skipped by rule"
+          else
+            unrecognized << "#{name}: #{member}: a member config/bokselskap_files.yml does not name"
+          end
+        end
+        by_slug.map { |slug, members| [slug, members.sort] }.sort_by { |_, members| members.first }
       end
 
       def scan_pages(workdir, held, covered, refs, skipped, unrecognized)
@@ -702,7 +761,7 @@ module Nabu
           slug = name.delete_suffix(".zip")
           if name.end_with?(".zip") && covered.include?(slug)
             skipped << "#{EDITIONS_DIRNAME}/#{name}: a page zip the publisher's archive supersedes " \
-                       "(read from #{ARCHIVE}) — skipped by rule"
+                       "(read from the archive) — skipped by rule"
           elsif name.end_with?(".zip")
             refs << Nabu::DocumentRef.new(source_id: SLUG, id: "#{URN_PREFIX}#{slug}", path: File.expand_path(path),
                                           metadata: ref_metadata(slug, held).merge("route" => PAGE_ROUTE))
@@ -718,12 +777,12 @@ module Nabu
         end
       end
 
-      # Files outside the archive, editions/ and the two census pages
+      # Files outside the archives, editions/ and the two census pages
       # (dotfiles — the drop stamp, the retired crawl's ledger — the attic
       # and a README excepted).
       def stray_files(workdir)
         known = [CATALOGUE_FILE, DOWNLOADS_FILE].map { |name| catalog_path(workdir, name) } +
-                [File.join(workdir, ARCHIVE)]
+                ARCHIVES.map { |name| File.join(workdir, name) }
         Dir.glob(File.join(workdir, "**", "*"))
            .select { |path| File.file?(path) }
            .reject { |path| path.include?("/#{ATTIC_DIRNAME}/") || File.basename(path).start_with?(".") }
@@ -759,7 +818,7 @@ module Nabu
         dateline_years = []
         ref.metadata.fetch("files").each do |member|
           entry = zip.entries.find { |e| self.class.member_name(e) == member } or
-            raise ParseError, "#{ref.id}: #{member} vanished from #{ARCHIVE} between discover and parse"
+            raise ParseError, "#{ref.id}: #{member} vanished from #{File.basename(ref.path)} between discover and parse"
           doc = T.load(SourceRead.utf8_member(zip, entry, label: ref.path), label: member)
           edition.read!(doc)
           dateline_years.concat(T.dateline_years(doc))

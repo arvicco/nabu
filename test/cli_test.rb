@@ -3549,6 +3549,43 @@ class CLITest < Minitest::Test
     end
   end
 
+  # The rebuild takes its own census at its start (before anything is
+  # dropped), so `rake rebuild:verify` compares against the library as it
+  # was just before — on 2026-12-21 the newest census was a month old. A
+  # box with no catalog yet has nothing to census, and says so.
+  def test_rebuild_takes_its_own_census_before_the_drop
+    require "nabu/ops/rebuild_census"
+    with_rebuild_env do |config|
+      out, = with_config(config) { run_cli(%w[rebuild]) }
+      log = File.read(out[/rebuild log → (\S+)/, 1])
+      assert_match(/Z  census: skipped — no catalog to census yet \(a first build\)/, log)
+
+      out, = with_config(config) { run_cli(%w[rebuild]) }
+      log = File.read(out[/rebuild log → (\S+)/, 1])
+      log = log[log.rindex("rebuild preflight — read before")..] # two runs in one second share a log file
+      path = log[/Z  census → (\S+\.json)/, 1]
+      refute_nil path, "the second run censused the library it was about to drop:\n#{log}"
+      assert_match(/SUMMARY rebuild:census — 1 passage sources/, log)
+      ledger = Nabu::Store.connect(config.history_path, readonly: true)
+      run = ledger[Nabu::Store::RebuildRuns::TABLE].order(Sequel.desc(:id)).first
+      ledger.disconnect
+      found, = Nabu::Ops::RebuildCensus.latest_before(config.local_dir, Time.iso8601(run[:started_at].to_s))
+      assert_equal path, found, "the verify's census lookup finds the run's own census"
+      assert_operator log.index("Z  census →"), :<, log.index("Z  stage corpus —"),
+                      "census first, then the drop and replay:\n#{log}"
+    end
+  end
+
+  # The fulltext stage opens with its total and its source count
+  # (Ops::FulltextNarration — the per-source lines follow the passage ticks).
+  def test_rebuild_log_names_the_fulltext_stage_total_and_sources
+    with_rebuild_env do |config|
+      out, = with_config(config) { run_cli(%w[rebuild]) }
+      log = File.read(out[/rebuild log → (\S+)/, 1])
+      assert_match(/Z  stage fulltext index — \d+ passages from 1 source, source by source/, log)
+    end
+  end
+
   # A writer holding the catalog write window refuses the run BEFORE the drop,
   # naming the holder; nothing is dropped or built.
   def test_rebuild_refuses_while_a_writer_holds_the_catalog_write_window
@@ -5816,12 +5853,6 @@ class CLITest < Minitest::Test
     assert_match(/--from -30 is after --to -300/, err)
   end
 
-  def test_search_date_does_not_compose_with_lemma
-    _out, err, status = run_cli(%w[search --lemma λέγω --from -300])
-    assert_equal 1, status
-    assert_match(/text search only/i, err)
-  end
-
   # -- search --date-basis (P122-1) -----------------------------------------
 
   # The dated corpus with doc c's row re-classed as author-era composition
@@ -5873,12 +5904,6 @@ class CLITest < Minitest::Test
     assert_equal 1, status
     assert_match(/unknown date basis "bogus"/, err)
     assert_match(/artifact, attributed, composition, edition/, err)
-  end
-
-  def test_search_date_basis_does_not_compose_with_lemma
-    _out, err, status = run_cli(%w[search --lemma λέγω --date-basis artifact])
-    assert_equal 1, status
-    assert_match(/text search only/i, err)
   end
 
   # -- search facets (P17-2, document_facets) -------------------------------
@@ -5979,12 +6004,6 @@ class CLITest < Minitest::Test
     _out, err, status = run_cli(%w[search foo --facet subject])
     assert_equal 1, status
     assert_match(/--facet takes NAME=PATTERN/, err)
-  end
-
-  def test_search_facets_do_not_compose_with_lemma
-    _out, err, status = run_cli(%w[search --lemma λέγω --type epitaph])
-    assert_equal 1, status
-    assert_match(/text search only/i, err)
   end
 
   def test_search_facets_against_a_pre_facet_catalog_hint_to_rebuild
@@ -6270,14 +6289,12 @@ class CLITest < Minitest::Test
     end
   end
 
-  def test_search_lect_refuses_lemma_near_and_fuzzy
-    _out, err, status = run_cli(%w[search --lemma arma --lect lat])
+  # --lect composes with --lemma and --near (the lemma lane reads the same
+  # CatalogJoin conjunct); the fuzzy lane still does not carry it.
+  def test_search_lect_refuses_fuzzy
+    _out, err, status = run_cli(%w[search --fuzzy arma --lect lat])
     assert_equal 1, status
-    assert_match(/--lect/, err, "the lemma path does not carry the lect filter — refused, not ignored")
-
-    _out2, err2, status2 = run_cli(%w[search --fuzzy arma --lect lat])
-    assert_equal 1, status2
-    assert_match(/--lect/, err2)
+    assert_match(/--lect/, err)
   end
 
   def test_term_less_browse_refuses_exact_and_word

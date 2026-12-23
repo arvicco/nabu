@@ -82,10 +82,6 @@ files:
   url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/tei-facs/facs-jpg_0033.jpg.xml
   whole: false
   trim: the first 6 children of each surface
-- path: tosefta/S00040/S00040-0110.xml
-  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/tosefta/S00040/S00040-0110.xml
-  whole: true
-  trim: none
 - path: txt/vilna-plain-2.11.txt
   url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/txt/vilna-plain-2.11.txt
   whole: true

@@ -180,7 +180,7 @@ module Query
     # one scoped row placed AHEAD of them, so its tokens never reach them.
     def test_decoder_table_is_explicit_and_ordered
       assert_equal %w[form morphology feats postag analyses vt morpho morph msd morph msd msa pos pos_code pos
-                      analysis form gloss form features inflection],
+                      analysis form gloss form features inflection msd msd],
                    MF::DECODERS.map(&:first)
       MF::DECODERS.each do |_key, method, sources|
         assert MF.respond_to?(method), "#{method} is a module function"
@@ -1094,6 +1094,101 @@ module Query
                    MF.features(qac("yakun", "V", "STEM|POS:V|IMPF|LEM:kaAna|ROOT:kwn|SP:kaAn|3MS|MOOD:JUS"),
                                source: QAC), "the special group (kāna and sisters) is lexical")
       assert_empty MF.features(qac("huwa", "PRON", "STEM|POS:PRON|3MS"), source: CC), "quranic-corpus-scoped"
+    end
+
+    # The chansons de geste's Cattex morphology (`msd`), real tags of the
+    # held gold files (Garin le Loherain, Bertoni's edition): upstream's own
+    # Liste_morph.txt reads CAS n/r/i as nominatif / régime / régime
+    # indirect — the Old French two-case system — so n → nom, r → acc (the
+    # cas régime), i → dat (the pronouns' indirect forms li, lui, lor, cui).
+    def geste(form, pos, msd) = { "form" => form, "lemma" => form, "pos" => pos, "msd" => msd }
+
+    def test_geste_cattex_nominals_and_pronouns
+      assert_equal({ "number" => "sing", "gender" => "masc", "case" => "nom" },
+                   MF.features(geste("freres", "NOMcom", "NOMB.=s|GENRE=m|CAS=n"), source: "geste"))
+      assert_equal({ "number" => "sing", "gender" => "fem", "case" => "acc" },
+                   MF.features(geste("merci", "NOMcom", "NOMB.=s|GENRE=f|CAS=r"), source: "geste"))
+      assert_equal({ "person" => "3", "number" => "sing", "gender" => "masc", "case" => "dat" },
+                   MF.features(geste("li", "PROper", "PERS.=3|NOMB.=s|GENRE=m|CAS=i"), source: "geste"))
+      assert_equal({ "number" => "plur", "gender" => "masc", "case" => "acc", "degree" => "pos" },
+                   MF.features(geste("grans", "ADJqua", "NOMB.=p|GENRE=m|CAS=r|DEGRE=p"), source: "geste"))
+    end
+
+    def test_geste_cattex_finite_verbs
+      assert_equal({ "mood" => "ind", "tense" => "pres", "person" => "3", "number" => "sing" },
+                   MF.features(geste("respont", "VERcjg", "MODE=ind|TEMPS=pst|PERS.=3|NOMB.=s"), source: "geste"))
+      assert_equal({ "mood" => "ind", "tense" => "past", "person" => "3", "number" => "plur" },
+                   MF.features(geste("furent", "VERcjg", "MODE=ind|TEMPS=psp|PERS.=3|NOMB.=p"), source: "geste"))
+      assert_equal({ "mood" => "sub", "tense" => "impf", "person" => "1", "number" => "sing" },
+                   MF.features(geste("éusse", "VERcjg", "MODE=sub|TEMPS=ipf|PERS.=1|NOMB.=s"), source: "geste"))
+      assert_equal({ "mood" => "cnd", "person" => "3", "number" => "sing" },
+                   MF.features(geste("seroit", "VERcjg", "MODE=con|PERS.=3|NOMB.=s"), source: "geste"))
+      assert_equal "imp", MF.features(geste("entandez", "VERcjg", "MODE=imp|PERS.=2|NOMB.=p"), source: "geste")["mood"]
+    end
+
+    def test_geste_cattex_residue_decodes_nothing
+      assert_empty MF.features(geste("et", "CONcoo", "MORPH=empty"), source: "geste")
+      assert_empty MF.features(geste("belement", "ADVgen", "DEGRE=-"), source: "geste")
+      assert_empty MF.features(geste("vaillant", "VERppa", "NOMB.=x|GENRE=x|CAS=x"), source: "geste")
+      assert_equal({ "number" => "sing", "gender" => "neut", "case" => "nom" },
+                   MF.features(geste("il", "PROimp", "PERS.=0|NOMB.=s|GENRE=n|CAS=n"), source: "geste"),
+                   "the impersonal's PERS.=0 has no person to claim")
+      assert_equal({ "mood" => "ind", "tense" => "fut", "person" => "3", "number" => "sing" },
+                   MF.features(geste("matera", "VERcjg", "MODE=ind |TEMPS=fut|PERS.=3|NOMB.=s"), source: "geste"),
+                   "upstream's stray trailing spaces are not values")
+      assert_empty MF.features(geste("li", "PROper", "PERS.=3|NOMB.=s|GENRE=m|CAS=i"), source: "rem"),
+                   "geste-scoped: another source's msd is another tagset"
+    end
+
+    # The Apocalypse of Daniel's tagged twin (ocp, ApDan_TEI.xml): the
+    # Heiser–Penner tags, real ones from the held file. Verbs carry tense,
+    # voice, mood, then person+number or (participles) "-" number case
+    # gender; nouns, adjectives and articles case number gender (+ an
+    # adjective's degree); pronouns their type, then person or "-".
+    def hp(msd) = { "form" => "x", "lemma" => "x", "pos" => "x", "msd" => msd }
+
+    def test_heiser_penner_verbs
+      assert_equal({ "tense" => "fut", "voice" => "act", "mood" => "ind", "person" => "3", "number" => "plur" },
+                   MF.features(hp("VFAI3P"), source: "ocp"), "κατασφάξουσιν")
+      assert_equal({ "tense" => "fut", "voice" => "pass", "mood" => "ind", "person" => "3", "number" => "plur" },
+                   MF.features(hp("VFPI3P"), source: "ocp"), "ἀποσυναχθήσονται")
+      assert_equal({ "tense" => "pres", "voice" => "act", "mood" => "part", "number" => "sing", "case" => "acc",
+                     "gender" => "masc" }, MF.features(hp("VPAP-SAM"), source: "ocp"))
+      assert_equal({ "tense" => "aor", "voice" => "act", "mood" => "sub", "person" => "1", "number" => "plur" },
+                   MF.features(hp("VAAS1P"), source: "ocp"), "ποιήσωμεν")
+      assert_equal({ "tense" => "aor", "voice" => "act", "mood" => "imp", "person" => "2", "number" => "plur" },
+                   MF.features(hp("VAAM2P"), source: "ocp"), "ἀκούσατε")
+      assert_equal({ "tense" => "aor", "voice" => "act", "mood" => "inf" }, MF.features(hp("VAAN"), source: "ocp"))
+      assert_equal({ "tense" => "perf", "voice" => "mp", "mood" => "ind", "person" => "3", "number" => "sing" },
+                   MF.features(hp("VRUI3S"), source: "ocp"), "νενίκηται: U, middle-or-passive, as PROIEL's e")
+    end
+
+    def test_heiser_penner_nominals_and_pronouns
+      assert_equal({ "case" => "acc", "number" => "sing", "gender" => "neut" },
+                   MF.features(hp("NASN"), source: "ocp"), "πλῆθος")
+      assert_equal({ "case" => "gen", "number" => "plur", "gender" => "masc" },
+                   MF.features(hp("DGPM"), source: "ocp"), "τῶν")
+      assert_equal({ "case" => "nom", "number" => "plur", "gender" => "masc", "degree" => "sup" },
+                   MF.features(hp("JNPMS"), source: "ocp"), "ἀθεότατοι")
+      assert_equal({ "prontype" => "prs", "person" => "3", "case" => "gen", "number" => "sing", "gender" => "masc" },
+                   MF.features(hp("RP3GSM"), source: "ocp"), "αὐτοῦ")
+      assert_equal({ "prontype" => "prs", "person" => "1", "case" => "nom", "number" => "plur" },
+                   MF.features(hp("RP1NP"), source: "ocp"))
+      assert_equal({ "prontype" => "dem", "case" => "nom", "number" => "plur", "gender" => "masc" },
+                   MF.features(hp("RD-NPM"), source: "ocp"), "οὗτοι")
+      assert_equal({ "prontype" => "rel", "case" => "dat", "number" => "sing", "gender" => "masc" },
+                   MF.features(hp("RR-DSM"), source: "ocp"), "ᾧ")
+      assert_equal({ "prontype" => "rcp", "case" => "acc", "number" => "plur", "gender" => "masc" },
+                   MF.features(hp("RC-APM"), source: "ocp"), "ἀλλήλους")
+      assert_equal({ "prontype" => "prs", "poss" => "yes", "case" => "nom", "number" => "sing", "gender" => "fem" },
+                   MF.features(hp("RS1NSF"), source: "ocp"), "ἐμή: the 1 is the possessor's person, not claimed")
+      assert_equal({ "case" => "nom", "number" => "sing", "gender" => "masc" },
+                   MF.features(hp("RI-NSM"), source: "ocp"), "τίς: interrogative or indefinite — no type claimed")
+    end
+
+    def test_heiser_penner_residue_decodes_nothing
+      %w[C P B BI T I XN XP XL XF].each { |tag| assert_empty MF.features(hp(tag), source: "ocp"), tag }
+      assert_empty MF.features(hp("VFAI3P"), source: "geste"), "ocp-scoped"
     end
   end
 end

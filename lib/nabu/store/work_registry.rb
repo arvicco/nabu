@@ -183,6 +183,13 @@ module Nabu
       TOSEFTA_WORK = /\Atosefta-[a-z-]+\z/
       # Work families whose language is fixed by rule, not by the tally.
       FAMILY_LANGUAGE = { "mishnah" => "hbo", "tosefta" => "hbo" }.freeze
+      # Work families whose holdings are titled "<work> — <holding>" (the
+      # Jonas chansons de geste "<poem> — <witness>", the Mishnah and the
+      # Tosefta "<tractate> — <version>", the Pseudepigrapha "<work> —
+      # <version or excerpting work>"): the work takes the part BEFORE the
+      # dash. Everywhere else the dash parts an author from a title
+      # ("Homer — Iliad") and the part after it is the work's.
+      HEAD_TITLE_FAMILIES = %w[jonas mishnah ocp tosefta].freeze
       CTS_URN = /\Aurn:cts:[^:]+:([^.:]+)\.([^.:]+)\./
       CANONICAL_GROUP = /\A(?:tlg|phi|stoa)\d/
       GROUP_LANGUAGE = { "tlg" => "grc", "pta" => "grc", "phi" => "lat", "stoa" => "lat" }.freeze
@@ -680,16 +687,22 @@ module Nabu
         # prefix "Homer — " and a CDLI exemplar tail ", ex. 065" dropped),
         # the shortest on a tie; any holding's title when no edition has one.
         def title(docs, roles, language)
-          pool = docs.select { |doc| roles[doc.fetch(:id)] == "edition" && doc.fetch(:language) == language }
-          pool = docs if pool.none? { |doc| doc.fetch(:title) }
-          titles = pool.filter_map { |doc| short_title(doc.fetch(:title)) }
+          titles = title_pool(docs, roles, language).filter_map { |doc| short_title(doc.fetch(:title)) }
           titles.tally.min_by { |text, count| [-count, text.length, text] }&.first
         end
 
-        # A Syriaca parent work none of whose holdings is an edition takes
-        # the parent title its parts carry.
+        # The editions in the work's language; every holding when none of
+        # them carries a title.
+        def title_pool(docs, roles, language)
+          pool = docs.select { |doc| roles[doc.fetch(:id)] == "edition" && doc.fetch(:language) == language }
+          pool.none? { |doc| doc.fetch(:title) } ? docs : pool
+        end
+
+        # A family whose titles lead with the work takes the head
+        # (HEAD_TITLE_FAMILIES); a Syriaca parent work none of whose
+        # holdings is an edition takes the parent title its parts carry.
         def work_title(key, docs, roles, language)
-          return head_title(docs) if token_family(key) == "jonas"
+          return head_title(title_pool(docs, roles, language)) if HEAD_TITLE_FAMILIES.include?(token_family(key))
 
           part_title = @part_titles[key]
           return part_title if part_title && !part_title.empty? && !roles.value?("edition")
@@ -697,8 +710,8 @@ module Nabu
           title(docs, roles, language)
         end
 
-        # "<poem> — <witness>" titles (the Jonas family): the commonest
-        # poem name, the shortest on a tie.
+        # "<work> — <holding>" titles: the commonest head, the shortest on
+        # a tie.
         def head_title(docs)
           heads = docs.filter_map { |doc| doc.fetch(:title).to_s.split(" — ").first&.strip }.reject(&:empty?)
           heads.tally.min_by { |text, count| [-count, text.length, text] }&.first

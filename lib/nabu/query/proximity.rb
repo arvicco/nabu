@@ -2,6 +2,7 @@
 
 require_relative "../normalize"
 require_relative "catalog_join"
+require_relative "document_filters"
 require_relative "search"
 require_relative "stored_snippet"
 
@@ -76,6 +77,8 @@ module Nabu
     #     queries stay with plain `search`; proximity terms are words/phrases.
     class Proximity
       include CatalogJoin
+      include CatalogJoin::IdListProbes
+      include DocumentFilters
 
       # FTS5 NEAR's own default window (max tokens between the terms).
       DEFAULT_WINDOW = 10
@@ -99,9 +102,27 @@ module Nabu
       # visibly, never silently.
       MAX_LEMMA_FORMS = 1000
 
-      def initialize(catalog:, fulltext:)
+      # The filtered walk's bound (#walked_assembly): FTS matches read in
+      # corpus order when the catalog filters thin a full window short.
+      # const: engine knob — each match read costs one catalog probe (about
+      # 70 µs a passage on the live catalog, 2026-12-23), so 20,000 bound
+      # the walk near 1.5 s
+      WALK_CEILING = 20_000
+      # const: matches per walk step (one FTS keyset read + one catalog probe)
+      WALK_PAGE = 2_000
+
+      # +lects+ / +places+: the --lect and --place resolution seams
+      # (Search#initialize's contract; DocumentFilters). +walk_page+ /
+      # +walk_ceiling+ override WALK_PAGE / WALK_CEILING (tests pin the
+      # walk with small values).
+      def initialize(catalog:, fulltext:, lects: :auto, places: nil, walk_page: WALK_PAGE,
+                     walk_ceiling: WALK_CEILING)
         @catalog = catalog
         @fulltext = fulltext
+        @lects = lects
+        @places = places
+        @walk_page = walk_page
+        @walk_ceiling = walk_ceiling
       end
 
       # Proximity search. The anchor is EITHER +query+ (text) XOR +lemma+
@@ -110,15 +131,26 @@ module Nabu
       # anchor, in corpus order for a lemma anchor (#fts_hits) — the snippet
       # brackets BOTH matched terms because both are NEAR phrases. +window+ is
       # the max folded tokens between the two terms (see class note). +lang+ /
-      # +license+ / +source+ filter catalog-side exactly as in Search.
+      # +license+ / +source+ filter catalog-side exactly as in Search, and so
+      # do the document filters (+from+/+to+, +place+, +facets+, +lect+,
+      # +script+, +within+, +date_basis+ — DocumentFilters). When the
+      # catalog filters thin a full window of a LEMMA anchor's corpus-order
+      # matches below the page, the matches are walked on in corpus order
+      # (WALK_CEILING note); a ranked text anchor keeps the announced
+      # incomplete-page hint.
       def run(near:, query: nil, lemma: nil, window: DEFAULT_WINDOW, lang: nil, license: nil, limit: 20,
-              source: nil, sources: nil, loans: nil)
+              source: nil, sources: nil, loans: nil, from: nil, to: nil, place: nil, facets: nil, lect: nil,
+              script: nil, within: nil, date_basis: nil)
         unless [query, lemma].compact.one?
           raise ArgumentError, "give exactly one of query or lemma as the proximity anchor"
         end
 
         @incomplete_hint = nil
+        @place_note = nil
         @expansion_clipped = false
+        filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
+                                   from: from, to: to, place: place, facets: facets, lect: lect, script: script,
+                                   within: within, date_basis: date_basis)
         near_variants = folded_variants(near)
         anchor = lemma ? lemma_surface_forms(lemma) : folded_variants(query)
         return [] if near_variants.empty? || anchor.empty?
@@ -130,11 +162,12 @@ module Nabu
         # term, and the anchor as the reader spelled it — its pristine query for a
         # text anchor, its attested folded surface forms for a lemma anchor.
         anchor_terms = lemma ? anchor : [query]
-        results = assemble(hits, lang: lang, license: license, limit: limit, inner_limit: inner_limit,
-                                 source: source, sources: sources, loans: loans,
-                                 anchor_terms: anchor_terms, near_terms: [near])
+        page = assemble(hits, filters, limit: limit, inner_limit: inner_limit)
+        if lemma && page.size < limit && hits.size >= inner_limit && catalog_filtered?(filters)
+          page = walked_assembly(match, filters, limit: limit)
+        end
         announce_expansion_clip
-        results
+        page.map { |row| build_result(row, anchor_terms: anchor_terms, near_terms: [near]) }
       end
 
       private
@@ -232,33 +265,62 @@ module Nabu
       # and bm25 over its expansion (an OR of one NEAR clause per attested
       # form, each scored over its whole doclist) cost 15 s of the 19 s of
       # `--lemma λόγος --near θεός` live (177 forms; 2026-12-21).
-      def fts_hits(match, inner_limit:, ranked: true)
-        @fulltext[Store::Indexer::TABLE]
-          .where(Sequel.lit("passages_fts MATCH ?", match))
-          .select(Store::Indexer.fts_passage_id_expression(@fulltext))
-          .order(Sequel.lit(ranked ? Search::RANK_SQL : "rowid"))
-          .limit(inner_limit)
-          .all
+      def fts_hits(match, inner_limit:, ranked: true, after: nil)
+        dataset = @fulltext[Store::Indexer::TABLE]
+                  .where(Sequel.lit("passages_fts MATCH ?", match))
+        dataset = dataset.where(Sequel.lit("rowid > ?", after)) if after
+        dataset.select(Store::Indexer.fts_passage_id_expression(@fulltext), Sequel.lit("rowid").as(:fts_rowid))
+               .order(Sequel.lit(ranked ? Search::RANK_SQL : "rowid"))
+               .limit(inner_limit)
+               .all
       end
 
       # Reassemble in FTS rank order after the catalog join drops filtered rows,
       # then trim to the page — the Search#run tail verbatim (including the
-      # exhausted-inner-window completeness note).
-      def assemble(hits, lang:, license:, limit:, inner_limit:, anchor_terms:, near_terms:,
-                   source: nil, sources: nil, loans: nil)
+      # exhausted-inner-window completeness note). Returns catalog rows.
+      def assemble(hits, filters, limit:, inner_limit:)
         return [] if hits.empty?
 
         ordered_ids = hits.map { |row| row.fetch(:passage_id) }
-        rows = catalog_rows(ordered_ids, lang: lang, license: license, source: source, sources: sources,
-                                         loans: loans)
-               .to_h { |row| [row.fetch(:passage_id), row] }
+        rows = catalog_rows(ordered_ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
         page = ordered_ids.filter_map { |id| rows[id] }.first(limit)
-        note_page_completeness(
-          window_exhausted: hits.size >= inner_limit,
-          filters_active: [lang, license, source, loans].compact.any? || Array(sources).any?,
-          page_size: page.size, limit: limit
-        )
-        page.map { |row| build_result(row, anchor_terms: anchor_terms, near_terms: near_terms) }
+        note_page_completeness(window_exhausted: hits.size >= inner_limit, filters_active: catalog_filtered?(filters),
+                               page_size: page.size, limit: limit)
+        page
+      end
+
+      # Any catalog-side filter active (lang included: it is checked on the
+      # passage row here).
+      def catalog_filtered?(filters)
+        filters.any? { |key, value| key != :sources && value } || Array(filters[:sources]).any?
+      end
+
+      # The filtered walk of a lemma anchor: its NEAR matches in corpus
+      # (rowid) order, WALK_PAGE at a time, through the catalog filters
+      # until the page fills, the matches end, or WALK_CEILING matches were
+      # read — a cut walk says so.
+      def walked_assembly(match, filters, limit:)
+        @incomplete_hint = nil
+        page = []
+        after = nil
+        read = 0
+        loop do
+          hits = fts_hits(match, inner_limit: @walk_page, ranked: false, after: after)
+          break if hits.empty?
+
+          ids = hits.map { |row| row.fetch(:passage_id) }
+          rows = catalog_rows(ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
+          page.concat(ids.filter_map { |id| rows[id] }.first(limit - page.size))
+          read += ids.size
+          after = hits.last.fetch(:fts_rowid)
+          break if page.size >= limit || hits.size < @walk_page
+          next unless read >= @walk_ceiling
+
+          @incomplete_hint = "the filtered walk read the first #{read} matches in corpus order and stopped — " \
+                             "later matches were not checked; narrow the filters or the terms"
+          break
+        end
+        page
       end
 
       # Both matched terms bracketed in a window of the STORED text (P40-w): the

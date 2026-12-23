@@ -1,12 +1,9 @@
 sources:
   old-serbian-diac:   # 02-sources row 601
     # kind machine-postured — kind_map.yml source_kind legal: every document is a charter.
-    lect: {posture: pending, note: "candidate: an Old Serbian stage under the sr anchor (sr:old —
-        the vernacular Serbian of the Nemanjić-era charters, late 12th to 15th c., written beside
-        Serbian-recension Church Slavonic, chu:csl/srp) — the registry holds sr with no stage, so
-        the bare srp would file these 1186–1235 charters as modern Serbian. Until the node exists
-        the documents carry srp, declared coarse. Ban Kulin's and Prince Andrej of Hum's charters
-        stand in the same dataset as the editor's Old Serbian corpus; no finer claim is made"}
+    # lect: machine-postured since 2026-12-23 — the srp → sr:old override in
+    # config/lect_overrides.yml (the registry minted the stage 2026-12-21,
+    # naming this treebank as its consumer) carries it.
     dating: {posture: dated, note: "each heading closes with the charter's date as the edition
         states it — a day (27. IX 1186, 29. VIII 1189, 17. VI 1190, 4. II 1234 → the year) or a
         year span (1198-1199, 1207-1208, 1214-1217, 1214-1235) → metadata date, no class: all 8

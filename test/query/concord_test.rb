@@ -140,8 +140,22 @@ module Query
 
       rows = concord("in principio erat", width: 20)
       assert_equal 2, rows.size
-      assert_equal %w[in in], rows.map(&:keyword), "the word in, never the in of sint or intellectum"
+      assert_equal ["in principio erat"] * 2, rows.map(&:keyword),
+                   "the words where they stand together, never the in of sint or intellectum"
       assert rows.first.left.end_with?("intellectum quam "), rows.first.left
+    end
+
+    # Scattered words (an AND whose words do not stand together): the
+    # earliest whole word is the keyword, still never a substring.
+    def test_scattered_unquoted_words_locate_the_earliest_whole_word
+      doc = make_document(language: "lat")
+      make_passage(doc, urn: "urn:d:1:1", language: "lat", sequence: 0,
+                        text: "digesta sint, erat in illo principio")
+      rebuild!
+
+      row = concord("in principio erat", width: 20).first
+      assert_equal "erat", row.keyword
+      assert row.left.end_with?("digesta sint, "), row.left
     end
 
     def test_a_prefix_term_still_matches_inside_its_word_from_the_start
@@ -353,6 +367,435 @@ module Query
 
       row = concord("mOdrovati").first
       assert_equal "mOdrovati", row.keyword
+    end
+
+    # -- the page: total, sort, sample, filters ---------------------------------
+    #
+    # Real lines: the opening of the Iliad (1.1), of the Gospel of John in
+    # the Vulgate (1.1) and of Caesar's Gallic War (1.1.1), cut to the
+    # clause the tests need.
+
+    def page(query = nil, **)
+      Nabu::Query::Concord.new(catalog: @catalog, fulltext: @fulltext).page(query, **)
+    end
+
+    def latin_lines
+      doc = make_document(urn: "urn:d:lat", title: "Lines", language: "lat")
+      [["urn:d:lat:1", "Gallia est omnis divisa in partes tres"],
+       ["urn:d:lat:2", "in principio erat uerbum et uerbum erat apud deum"],
+       ["urn:d:lat:3", "quarum unam incolunt Belgae, aliam Aquitani, tertiam qui ipsorum lingua Celtae"],
+       ["urn:d:lat:4", "hi omnes lingua, institutis, legibus inter se differunt"]].each_with_index do |(urn, text), i|
+        make_passage(doc, urn: urn, text: text, sequence: i, language: "lat")
+      end
+      doc
+    end
+
+    def test_the_page_counts_every_match_when_the_pool_holds_them_all
+      latin_lines
+      rebuild!
+
+      result = page("lingua", limit: 1)
+      assert_equal 1, result.rows.size, "the limit cuts the lines shown"
+      assert_equal 2, result.total, "the total counts every match, not the lines shown"
+      refute result.bounded, "every match was read — the total is exact"
+    end
+
+    def test_a_pool_cut_without_catalog_filters_is_counted_exactly_by_the_index
+      latin_lines
+      rebuild!
+
+      result = page("in", pool: 1)
+      assert_equal 2, result.total, "in is a whole token: Gallia's and John's lines, never incolunt or inter"
+      refute result.bounded, "one index count gives the exact total past the pool"
+    end
+
+    def test_a_pool_cut_under_a_catalog_filter_is_a_bounded_total
+      latin_lines
+      rebuild!
+
+      result = page("lingua", pool: 1, license: "open")
+      assert_equal 2, result.total, "the matches read: one past the pool"
+      assert result.bounded, "the walk stopped at the pool: the total is a floor and says so"
+      assert_equal 1, result.rows.size, "the lines come from the pool"
+    end
+
+    # The posting walk's ceiling stops a filtered walk: the page says so
+    # (cut, a note) and its total is a floor, never a count.
+    def test_a_walk_the_ceiling_stops_is_noted_and_its_total_is_a_floor
+      closed = make_document(urn: "urn:d:0", language: "lat", license_override: "nc")
+      make_passage(closed, urn: "urn:d:0:1", text: "lingua prima", sequence: 0, language: "lat")
+      latin_lines
+      rebuild!
+
+      result = page("lingua", license: "open", walk_ceiling: 1)
+      assert result.cut
+      assert result.bounded
+      assert_empty result.rows, "the one occurrence walked was filtered out"
+      assert_match(/the walk read the term's first 1 occurrences in corpus order and stopped/, result.notes.first)
+    end
+
+    def test_sort_right1_orders_by_the_first_word_after_the_keyword
+      latin_lines
+      rebuild!
+
+      rows = page("lingua", sort: "right1").rows
+      assert_equal(%w[Celtae institutis], rows.map { |row| row.right.strip.split(/[ ,]/).reject(&:empty?).first })
+    end
+
+    def test_sort_left1_orders_by_the_word_before_the_keyword_case_and_accent_blind
+      doc = make_document
+      make_passage(doc, urn: "urn:d:1:1", text: "Ζεὺς μῆνιν ἔχει", sequence: 0)
+      make_passage(doc, urn: "urn:d:1:2", text: "θεὰ μῆνιν ἄειδε", sequence: 1)
+      make_passage(doc, urn: "urn:d:1:3", text: "ἄλγεα μῆνιν πολλά", sequence: 2)
+      make_passage(doc, urn: "urn:d:1:4", text: "μῆνιν ἄειδε", sequence: 3)
+      rebuild!
+
+      rows = page("μηνιν", sort: "left1").rows
+      assert_equal %w[urn:d:1:4 urn:d:1:3 urn:d:1:1 urn:d:1:2], rows.map(&:urn),
+                   "nothing before the keyword first, then ἄλγεα < Ζεύς < θεά in Greek alphabetical order"
+    end
+
+    def test_sort_left2_and_right2_read_the_second_word_out
+      doc = make_document(language: "lat")
+      make_passage(doc, urn: "urn:d:1:1", text: "zeta alpha lingua beta zeta", sequence: 0, language: "lat")
+      make_passage(doc, urn: "urn:d:1:2", text: "alpha zeta lingua zeta alpha", sequence: 1, language: "lat")
+      rebuild!
+
+      assert_equal %w[urn:d:1:2 urn:d:1:1], page("lingua", sort: "left2").rows.map(&:urn)
+      assert_equal %w[urn:d:1:2 urn:d:1:1], page("lingua", sort: "right2").rows.map(&:urn)
+      assert_equal %w[urn:d:1:1 urn:d:1:2], page("lingua", sort: "left1").rows.map(&:urn)
+    end
+
+    def test_sort_left_and_right_are_the_first_position
+      latin_lines
+      rebuild!
+
+      assert_equal page("lingua", sort: "right1").rows.map(&:urn), page("lingua", sort: "right").rows.map(&:urn)
+      assert_equal page("lingua", sort: "left1").rows.map(&:urn), page("lingua", sort: "left").rows.map(&:urn)
+    end
+
+    def test_an_unknown_sort_is_refused_naming_the_choices
+      error = assert_raises(Nabu::Error) { page("lingua", sort: "middle") }
+      assert_match(/left1, left2, right1, right2, date, source/, error.message)
+    end
+
+    def test_sort_date_puts_the_earliest_document_first_and_the_undated_last
+      late = make_document(urn: "urn:d:late", title: "Late", language: "lat")
+      make_passage(late, urn: "urn:d:late:1", text: "in principio erat uerbum", sequence: 0, language: "lat")
+      early = make_document(urn: "urn:d:early", title: "Early", language: "lat")
+      make_passage(early, urn: "urn:d:early:1", text: "Gallia est omnis divisa in partes tres", sequence: 0,
+                          language: "lat")
+      undated = make_document(urn: "urn:d:a-undated", title: "Undated", language: "lat")
+      make_passage(undated, urn: "urn:d:a-undated:1", text: "hi in lingua differunt", sequence: 0, language: "lat")
+      @catalog[:document_axes].insert(document_id: late.id, not_before: 382, not_after: 405,
+                                      axis_source: "test", date_class: "composition")
+      @catalog[:document_axes].insert(document_id: early.id, not_before: -58, not_after: -49,
+                                      axis_source: "test", date_class: "composition")
+      rebuild!
+
+      rows = page("in", sort: "date").rows
+      assert_equal %w[urn:d:early:1 urn:d:late:1 urn:d:a-undated:1], rows.map(&:urn)
+      assert_equal [-58, 382, nil], rows.map(&:date_from)
+    end
+
+    def test_sort_source_groups_by_source_slug
+      other = Nabu::Store::Source.create(slug: "aaa", name: "A", adapter_class: "TestAdapter", license_class: "open")
+      latin_lines
+      doc = make_document(source: other, urn: "urn:d:zzz", language: "lat")
+      make_passage(doc, urn: "urn:d:zzz:1", text: "lingua Latina", sequence: 0, language: "lat")
+      rebuild!
+
+      rows = page("lingua", sort: "source").rows
+      assert_equal %w[aaa open open], rows.map(&:source)
+      assert_equal "urn:d:zzz:1", rows.first.urn
+    end
+
+    def test_the_same_seed_draws_the_same_sample
+      doc = make_document(language: "lat")
+      12.times do |i|
+        make_passage(doc, urn: "urn:d:1:#{i.to_s.rjust(2, '0')}", text: "lingua #{i}", sequence: i, language: "lat")
+      end
+      rebuild!
+
+      first = page("lingua", sample: 4, seed: 7)
+      again = page("lingua", sample: 4, seed: 7)
+      other = page("lingua", sample: 4, seed: 8)
+      assert_equal 4, first.rows.size
+      assert_equal first.rows.map(&:urn), again.rows.map(&:urn), "the same seed gives the same sample"
+      refute_equal first.rows.map(&:urn), other.rows.map(&:urn), "another seed draws another sample"
+      assert_equal 12, first.total, "the total stays the whole match set"
+      assert_equal 7, first.seed
+      assert_equal first.rows.map(&:urn).sort, first.rows.map(&:urn), "a sample shows in corpus order"
+    end
+
+    def test_a_sample_without_a_seed_names_the_seed_it_drew_with
+      latin_lines
+      rebuild!
+
+      result = page("lingua", sample: 1)
+      refute_nil result.seed
+      assert_equal result.rows.map(&:urn), page("lingua", sample: 1, seed: result.seed).rows.map(&:urn)
+    end
+
+    def test_all_returns_every_match_past_the_limit
+      latin_lines
+      rebuild!
+
+      result = page("in", limit: 1, all: true)
+      assert_equal result.total, result.rows.size
+    end
+
+    def test_the_source_filter_scopes_the_concordance
+      other = Nabu::Store::Source.create(slug: "aaa", name: "A", adapter_class: "TestAdapter", license_class: "open")
+      latin_lines
+      doc = make_document(source: other, urn: "urn:d:zzz", language: "lat")
+      make_passage(doc, urn: "urn:d:zzz:1", text: "lingua Latina", sequence: 0, language: "lat")
+      rebuild!
+
+      assert_equal %w[urn:d:zzz:1], page("lingua", filters: { source: "aaa" }).rows.map(&:urn)
+    end
+
+    def test_the_date_window_filter_scopes_the_concordance
+      early = make_document(urn: "urn:d:early", title: "Early", language: "lat")
+      make_passage(early, urn: "urn:d:early:1", text: "in partes tres", sequence: 0, language: "lat")
+      late = make_document(urn: "urn:d:late", title: "Late", language: "lat")
+      make_passage(late, urn: "urn:d:late:1", text: "in principio", sequence: 0, language: "lat")
+      @catalog[:document_axes].insert(document_id: early.id, not_before: -58, not_after: -49,
+                                      axis_source: "test", date_class: "composition")
+      @catalog[:document_axes].insert(document_id: late.id, not_before: 382, not_after: 405,
+                                      axis_source: "test", date_class: "composition")
+      rebuild!
+
+      assert_equal %w[urn:d:early:1], page("in", filters: { to: 1 }).rows.map(&:urn)
+    end
+
+    def test_a_held_out_license_class_leaves_both_the_lines_and_the_total
+      open_doc = make_document(urn: "urn:d:1", language: "lat")
+      make_passage(open_doc, urn: "urn:d:1:1", text: "lingua prima", sequence: 0, language: "lat")
+      closed = make_document(urn: "urn:d:2", language: "lat", license_override: "restricted")
+      make_passage(closed, urn: "urn:d:2:1", text: "lingua secunda", sequence: 0, language: "lat")
+      rebuild!
+
+      result = page("lingua", hold_out: %w[restricted])
+      assert_equal %w[urn:d:1:1], result.rows.map(&:urn)
+      assert_equal 1, result.total
+    end
+
+    # The lemma path takes the document filters LemmaSearch honours and
+    # refuses the rest (the metre filters) by name, never dropping one
+    # silently.
+    def test_lemma_mode_refuses_the_metre_filters_by_name
+      error = assert_raises(Nabu::Error) { page(nil, lemma: "λέγω", filters: { meter: "hexameter" }) }
+      assert_match(/does not yet compose with meter/, error.message)
+      error = assert_raises(Nabu::Error) { page(nil, lemma: "λέγω", filters: { meter_pattern: "-uu" }) }
+      assert_match(/meter-pattern/, error.message)
+    end
+
+    # -- lemma mode under the document filters -----------------------------------
+    #
+    # The UD Ancient Greek PROIEL lemma/form pairs (λέγω: εἶπας, λέγειν,
+    # εἰπεῖν), on four documents created LATE FIRST, so passage order
+    # (the lemma's default order) is the reverse of the date order:
+    #
+    #   late     101–200 CE, artifact, place Oxyrhynchus, lect grc:koi
+    #   undated  no date
+    #   classic  350–300 BCE, artifact, kind literary/poetry, facet genre
+    #            epigram, lect grc:cla/att, artifact script grek
+    #   old      450–400 BCE, composition, place Athenae, lect grc:cla/att
+
+    def dated_lemma_corpus
+      @late = lemma_document("urn:t:late", -> { [101, 200, "artifact", "Oxyrhynchus"] }, lect: "grc:koi")
+      make_passage(@late, urn: "urn:t:late:1", text: "εἰπεῖν τάδε", sequence: 1, lemmas: [%w[λέγω εἰπεῖν]])
+      @undated = lemma_document("urn:t:undated", nil)
+      make_passage(@undated, urn: "urn:t:undated:1", text: "λέγειν οὐκ", sequence: 1, lemmas: [%w[λέγω λέγειν]])
+      @classic = lemma_document("urn:t:classic", -> { [-350, -300, "artifact", nil] }, lect: "grc:cla/att")
+      @catalog[:document_facets].insert(document_id: @classic.id, facet: "kind", value: "literary/poetry")
+      @catalog[:document_facets].insert(document_id: @classic.id, facet: "genre", value: "epigram")
+      @catalog[:document_axes].insert(document_id: @classic.id, axis_source: "artifact-script",
+                                      artifact_script: "grek")
+      make_passage(@classic, urn: "urn:t:classic:1", text: "λέγειν ἢ εἰπεῖν", sequence: 1,
+                             lemmas: [%w[λέγω λέγειν], %w[λέγω εἰπεῖν]])
+      @old = lemma_document("urn:t:old", -> { [-450, -400, "composition", "Athenae"] }, lect: "grc:cla/att")
+      make_passage(@old, urn: "urn:t:old:1", text: "σὺ δὲ εἶπας.", sequence: 1, lemmas: [%w[σύ σὺ], %w[λέγω εἶπας]])
+      make_passage(@old, urn: "urn:t:old:2", text: "λέγειν μέν", sequence: 2, lemmas: [%w[λέγω λέγειν]])
+      rebuild!
+    end
+
+    def lemma_document(urn, dating, lect: nil)
+      doc = make_document(urn: urn, title: urn)
+      if dating
+        not_before, not_after, date_class, place = dating.call
+        @catalog[:document_axes].insert(document_id: doc.id, not_before: not_before, not_after: not_after,
+                                        date_class: date_class, place_name: place, axis_source: "test")
+      end
+      @catalog[:document_facets].insert(document_id: doc.id, facet: "lect", value: lect) if lect
+      doc
+    end
+
+    def lemma_urns(**filters)
+      page(nil, lemma: "λέγω", filters: filters).rows.map(&:urn)
+    end
+
+    def test_lemma_mode_composes_with_a_date_window
+      dated_lemma_corpus
+      result = page(nil, lemma: "λέγω", filters: { from: -500, to: -300 })
+      assert_equal %w[urn:t:classic:1 urn:t:old:1 urn:t:old:2], result.rows.map(&:urn),
+                   "the two classical documents, in corpus order; the late and undated ones fall out"
+      assert_equal 3, result.total
+      refute result.bounded
+      assert_equal "εἶπας", result.rows[1].keyword, "the keyword is still the attested surface form"
+      assert_equal %w[urn:t:late:1], lemma_urns(from: 101, to: 200)
+    end
+
+    def test_lemma_mode_composes_with_the_date_basis
+      dated_lemma_corpus
+      assert_equal %w[urn:t:old:1 urn:t:old:2], lemma_urns(date_basis: "composition")
+    end
+
+    def test_lemma_mode_composes_with_the_place_filter
+      dated_lemma_corpus
+      assert_equal %w[urn:t:late:1], lemma_urns(place: "oxyrhynch%")
+      assert_equal %w[urn:t:old:1 urn:t:old:2], lemma_urns(place: "Athenae")
+    end
+
+    def test_lemma_mode_composes_with_the_kind_and_a_facet
+      dated_lemma_corpus
+      assert_equal %w[urn:t:classic:1], lemma_urns(facets: { "kind" => "literary" }),
+                   "the kind family: literary/poetry is under literary"
+      assert_equal %w[urn:t:classic:1], lemma_urns(facets: { "genre" => "epigr%" })
+      assert_empty lemma_urns(facets: { "kind" => "legal" })
+    end
+
+    def test_lemma_mode_composes_with_the_lect_filter
+      dated_lemma_corpus
+      lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"))
+      run = lambda do |lect|
+        Nabu::Query::Concord.new(catalog: @catalog, fulltext: @fulltext, lects: lects)
+                            .page(nil, lemma: "λέγω", filters: { lect: lect }).rows.map(&:urn)
+      end
+      assert_equal %w[urn:t:late:1], run.call("grc:koi")
+      assert_equal %w[urn:t:classic:1 urn:t:old:1 urn:t:old:2], run.call("grc:cla")
+    end
+
+    def test_lemma_mode_composes_with_the_script_filter
+      dated_lemma_corpus
+      assert_equal %w[urn:t:classic:1], lemma_urns(script: "grek")
+    end
+
+    # Sorted by date, the lemma concordance reads the lemma's OWN date
+    # order, so a pool smaller than the matches holds the oldest
+    # attestations — not the first ones in passage order sorted after.
+    def test_a_lemma_concordance_sorted_by_date_pools_the_oldest_attestations
+      dated_lemma_corpus
+      result = page(nil, lemma: "λέγω", sort: "date", pool: 2)
+      assert_equal %w[urn:t:old:1 urn:t:old:2], result.rows.map(&:urn),
+                   "the two oldest, though the late document comes first in passage order"
+      assert result.bounded, "two of five read: the total is a floor"
+      assert_equal [-450, -400], [result.rows.first.date_from, result.rows.first.date_to]
+
+      whole = page(nil, lemma: "λέγω", sort: "date")
+      assert_equal %w[urn:t:old:1 urn:t:old:2 urn:t:classic:1 urn:t:late:1 urn:t:undated:1], whole.rows.map(&:urn),
+                   "oldest first, undated last"
+      assert_equal 5, whole.total
+      refute whole.bounded
+    end
+
+    def test_a_lemma_concordance_sorted_by_date_takes_the_filters
+      dated_lemma_corpus
+      result = page(nil, lemma: "λέγω", sort: "date", filters: { from: -400 })
+      assert_equal %w[urn:t:old:1 urn:t:old:2 urn:t:classic:1 urn:t:late:1], result.rows.map(&:urn)
+    end
+
+    # The text path is untouched by the lemma wiring: it still takes every
+    # document filter, the metre ones among them, and pools in corpus order.
+    def test_the_text_path_is_unchanged
+      dated_lemma_corpus
+      result = page("λεγειν", filters: { from: -500, to: -300 })
+      assert_equal %w[urn:t:classic:1 urn:t:old:2], result.rows.map(&:urn)
+      assert_equal 2, result.total
+      assert_equal %w[urn:t:classic:1], page("λεγειν", filters: { facets: { "kind" => "literary" } }).rows.map(&:urn)
+      assert_empty page("λεγειν", filters: { meter: "hexameter" }).rows, "the metre filter composes, unrefused"
+      sorted = page("λεγειν", sort: "date", pool: 2)
+      assert_equal %w[urn:t:classic:1 urn:t:undated:1], sorted.rows.map(&:urn),
+                   "a text pool is still the first matches in index order (undated, classic), sorted after"
+    end
+
+    def test_lemma_mode_takes_the_source_filter
+      doc = make_document(urn: "urn:d:tb", title: "Treebank")
+      make_passage(doc, urn: "urn:d:tb:1", text: "σὺ δὲ εἶπας τάδε", sequence: 0, lemmas: [%w[λέγω εἶπας]])
+      rebuild!
+
+      assert_equal 1, page(nil, lemma: "λέγω", filters: { source: "open" }).total
+      assert_equal 0, page(nil, lemma: "λέγω", filters: { source: "elsewhere" }).total
+    end
+
+    # -- the keyword: phrases and long passages ---------------------------------
+
+    def test_a_quoted_phrase_fills_the_keyword_column
+      latin_lines
+      rebuild!
+
+      row = page('"in principio erat"').rows.first
+      assert_equal "in principio erat", row.keyword
+    end
+
+    def test_unquoted_words_standing_together_fill_the_keyword_column
+      latin_lines
+      rebuild!
+
+      row = page("in principio erat").rows.first
+      assert_equal "in principio erat", row.keyword, "the words stand together in the line: all three are the keyword"
+    end
+
+    # A long passage (a whole speech held as one passage): the keyword far
+    # into it is located and the context around it is the real one.
+    def test_a_keyword_deep_in_a_long_passage_is_located
+      doc = make_document(language: "lat")
+      filler = "Gallia est omnis divisa in partes tres " * 60
+      make_passage(doc, urn: "urn:d:1:1", text: "#{filler}quarum unam incolunt Belgae", sequence: 0, language: "lat")
+      rebuild!
+
+      row = page("Belgae", width: 20).rows.first
+      assert_equal "Belgae", row.keyword
+      assert row.left.end_with?("unam incolunt "), row.left
+    end
+
+    # The memoized fold must be Normalize.fold_with_map exactly — string
+    # and map — on every script it serves, marks and final sigma included.
+    def test_the_memoized_fold_is_the_normalize_fold
+      concord = Nabu::Query::Concord.new(catalog: @catalog, fulltext: @fulltext)
+      {
+        "grc" => "Μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος οὐλομένην, ἣ μυρί᾽ Ἀχαιοῖς ἄλγε᾽ ἔθηκε",
+        "lat" => "Gallia est omnis divisa in partes tres, quarum unam incolunt Belgae",
+        "got" => "hlaif unsarana þana sinteinan gif uns himma daga",
+        "lzh" => "學而時習之，不亦說乎",
+        "chu" => "въ началѣ бѣ слово"
+      }.each do |language, text|
+        assert_equal Nabu::Normalize.fold_with_map(text, language: language),
+                     concord.send(:fold_map, text, language), language
+      end
+    end
+
+    def test_a_long_passage_across_lines_locates_the_keyword_and_flattens_its_context
+      doc = make_document(language: "lat")
+      filler = "Gallia est omnis divisa\nin partes tres\n" * 60
+      make_passage(doc, urn: "urn:d:1:1", text: "#{filler}quarum unam\nincolunt Belgae", sequence: 0, language: "lat")
+      rebuild!
+
+      row = page('"incolunt Belgae"', width: 20).rows.first
+      assert_equal "incolunt Belgae", row.keyword, "a phrase across a line break is the keyword"
+      assert row.left.end_with?("tres quarum unam "), row.left
+      refute_includes row.left, "\n"
+    end
+
+    def test_a_long_passage_keeps_the_first_occurrence
+      doc = make_document(language: "lat")
+      filler = "Gallia est omnis divisa in partes tres " * 60
+      make_passage(doc, urn: "urn:d:1:1", text: "hic Belgae #{filler} illic Belgae", sequence: 0, language: "lat")
+      rebuild!
+
+      row = page("Belgae", width: 10).rows.first
+      assert row.left.end_with?("hic "), "the first occurrence, near the start: #{row.left.inspect}"
     end
   end
 end

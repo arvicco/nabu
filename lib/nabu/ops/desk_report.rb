@@ -9,6 +9,7 @@ require_relative "board_check"
 require_relative "backup_age_check"
 require_relative "run_approvals"
 require_relative "run_cards"
+require_relative "run_requests"
 
 module Nabu
   module Ops
@@ -22,7 +23,10 @@ module Nabu
     #              repositories (`gh pr list`, through the +runner+ seam),
     #              each marked when its head branch exists as a local
     #              branch of the repository's checkout here
-    #   approvals  run approvals in force with no run started under them,
+    #   approvals  the one list of run requests and approvals (waiting for
+    #              the owner's answer · in force · closed since the owner
+    #              last looked — Ops::RunRequests), then the approvals in
+    #              force with no run started under them,
     #              and approvals whose last run stopped (any ending but
     #              "finished") with none live
     #   decisions  the open rows of the local decision register, by
@@ -166,6 +170,10 @@ module Nabu
 
       # -- run approvals ------------------------------------------------------------------
 
+      # The one list (RunRequests: waiting for the owner's answer · in
+      # force · closed since the owner last looked, one line a record),
+      # then the approvals in force that are idle or whose last run
+      # stopped with none live.
       def approvals
         store = RunApprovals.new(dir: RunApprovals.dir(@local_dir), alive: @alive)
         return [line("approvals", "run approvals", "none on this box (no approvals directory)")] unless
@@ -174,10 +182,13 @@ module Nabu
         all = store.all
         live = live_scopes(store, all)
         read_at = @clock.call
-        idle = all.reject { |approval| approval.revoked? || live.include?([approval.kind, approval.scope]) }
+        listed = RunRequests.new(approvals: store).lines(compact: true).map(&:strip)
+        idle = all.select { |approval| approval.in_force? && !live.include?([approval.kind, approval.scope]) }
         owed = idle.filter_map { |approval| approval_text(store, approval) }
         owed = ["#{all.size} approval(s) on record; none idle or stopped"] if owed.empty?
-        owed.map { |text| Line.new(section: "approvals", source: "run approvals", read_at: read_at, text: text) }
+        (listed + owed).map do |text|
+          Line.new(section: "approvals", source: "run approvals", read_at: read_at, text: text)
+        end
       rescue Nabu::Error, SystemCallError => e
         unreadable("approvals", "run approvals", e.message)
       end

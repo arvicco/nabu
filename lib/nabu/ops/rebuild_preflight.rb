@@ -26,9 +26,14 @@ module Nabu
     #   profiler times (RebuildProfile::CORPUS_STAGE_LABELS), each priced
     #   from the LATEST stage_timings row the ledger holds for it (kind
     #   "rebuild" — the same rows the run's own stage announcements read).
-    #   A source load without a rebuild row (a source added since the last
-    #   full rebuild) takes its heaviest sync load row as a labelled first
-    #   estimate. A stage with neither is listed UNPRICED, never guessed;
+    #   A source load is priced from its LATEST FULL load: the rebuild row,
+    #   unless a sync after it loaded at least as many documents as that
+    #   rebuild row (its run's added + updated — a full re-parse, a grown
+    #   crawl's big load), which then prices it, labelled (a no-change
+    #   re-sync or a crawl's small slice never does: it would underprice a
+    #   fresh load). A source load without a rebuild row (a source added
+    #   since the last full rebuild) takes its heaviest sync load row as a
+    #   labelled first estimate. A stage with neither is listed UNPRICED, never guessed;
     #   the total sums the priced stages and says how many are not in it,
     #   and how many of those in it are sync-row estimates. Beside it,
     #   the wall time of the last COMPLETED full run (rebuild_runs) — the
@@ -90,14 +95,17 @@ module Nabu
 
       # +corpus+: a corpus stage (scope "corpus") vs a source's load — kept
       # as its own member so a source slugged "corpus" cannot pass for one.
-      # +basis+: :rebuild (the stage's own rebuild row), :sync (a first
-      # estimate for a source never rebuilt — its heaviest sync load row)
-      # or nil (unpriced).
-      Stage = Data.define(:scope, :stage, :seconds, :finished_at, :corpus, :basis) do
-        def initialize(scope:, stage:, seconds:, finished_at:, corpus:, basis: seconds && :rebuild) = super
+      # +basis+: :rebuild (the stage's own rebuild row), :full_sync (a sync
+      # after that row that loaded at least as much — the latest full
+      # load), :sync (a first estimate for a source never rebuilt — its
+      # heaviest sync load row) or nil (unpriced). +rows+: the basis row's
+      # work size, when it recorded one.
+      Stage = Data.define(:scope, :stage, :seconds, :finished_at, :corpus, :basis, :rows) do
+        def initialize(scope:, stage:, seconds:, finished_at:, corpus:, basis: seconds && :rebuild, rows: nil) = super
         def label = corpus ? RebuildProfile::CORPUS_STAGE_LABELS.fetch(stage.to_sym, stage) : "load #{scope}"
         def priced? = !seconds.nil?
         def estimated? = basis == :sync
+        def full_sync? = basis == :full_sync
       end
 
       LastRun = Data.define(:started_at, :seconds)
@@ -106,7 +114,19 @@ module Nabu
         def priced = stages.select(&:priced?)
         def unpriced = stages.reject(&:priced?)
         def estimated = stages.select(&:estimated?)
+        def from_full_sync = stages.select(&:full_sync?)
         def total = priced.sum(&:seconds)
+
+        # { slug => Eta::Estimate } for every priced source load — the
+        # figure the run announces at each load's stage, so the log line
+        # and the index watcher's OVERRUN clock read the price this
+        # preflight printed (not the run's own latest-rebuild-row lookup).
+        def load_etas
+          stages.reject(&:corpus).select(&:priced?).to_h do |stage|
+            [stage.scope, Eta::Estimate.new(seconds: stage.seconds, basis_seconds: stage.seconds,
+                                            basis_rows: stage.rows)]
+          end
+        end
       end
 
       # +files+: [[path, bytes]] the rebuild drops. +pinned+: [[pid,
@@ -202,8 +222,41 @@ module Nabu
         row = Store::StageTimings.last(@ledger, kind: "rebuild", scope: scope, stage: stage)
         return sync_estimate(scope) if row.nil? && !corpus
 
+        full = (later_full_sync(scope, row) unless corpus)
+        return full if full
+
         Stage.new(scope: scope, stage: stage, seconds: row && row[:seconds].to_f, finished_at: row && row[:finished_at],
-                  corpus: corpus)
+                  corpus: corpus, rows: row && row[:rows])
+      end
+
+      # The latest sync load row recorded AFTER +rebuild_row+ whose run
+      # loaded at least as many documents as that rebuild row did (added +
+      # updated; the sync row's own work size when the rebuild row has
+      # none) — a full load — as a :full_sync Stage, or nil. A load row is
+      # matched to the sync run whose window holds it (the ledger's runs;
+      # both tables hold the writer's local wall time).
+      def later_full_sync(slug, rebuild_row)
+        return nil unless @ledger.table_exists?(:runs)
+
+        @ledger[Store::StageTimings::TABLE].where(kind: "sync", scope: slug, stage: "load")
+                                           .where { finished_at > rebuild_row[:finished_at] }
+                                           .order(Sequel.desc(:id)).each do |row|
+          loaded = sync_run_loaded(slug, row[:finished_at])
+          floor = rebuild_row[:rows] || row[:rows]
+          next unless loaded && floor && loaded >= floor
+
+          return Stage.new(scope: slug, stage: "load", seconds: row[:seconds].to_f, finished_at: row[:finished_at],
+                           corpus: false, basis: :full_sync, rows: row[:rows])
+        end
+        nil
+      end
+
+      # added + updated of the sync run of +slug+ running at +at+, or nil.
+      def sync_run_loaded(slug, at)
+        run = @ledger[:runs].where(source_slug: slug, kind: "sync")
+                            .where { (started_at <= at) & Sequel.|({ finished_at: nil }, finished_at >= at) }
+                            .order(Sequel.desc(:id)).select(:added, :updated).first
+        run && (run[:added].to_i + run[:updated].to_i)
       end
 
       # A source added since the last full rebuild has no rebuild load row.
@@ -469,6 +522,10 @@ module Nabu
                  "corpus stages; each stage's latest ledger row)"
           notes = []
           notes << "#{forecast.estimated.size} priced from a sync row (an estimate)" if forecast.estimated.any?
+          if forecast.from_full_sync.any?
+            notes << "#{forecast.from_full_sync.size} priced from a later full sync load (it loaded at least what " \
+                     "the last rebuild did)"
+          end
           notes << "#{forecast.unpriced.size} UNPRICED (no ledger row: first run, no estimate)" if
             forecast.unpriced.any?
           head += " — #{notes.join(', ')}" if notes.any?
@@ -484,6 +541,7 @@ module Nabu
 
         def stage_line(stage)
           price = if stage.estimated? then "~#{fmt(stage.seconds)} (sync row)"
+                  elsif stage.full_sync? then "~#{fmt(stage.seconds)} (full sync load #{day(stage.finished_at)})"
                   elsif stage.priced? then "~#{fmt(stage.seconds)}"
                   else "unpriced"
                   end

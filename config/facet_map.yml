@@ -1098,7 +1098,18 @@ sources:
       #                         stance); the issue's own kind is the source_kind periodical/newspaper
       #                         (kind_map.yml) — an advertisement inside a newspaper is no kind of
       #                         the issue, and the house class list has no advertisement head
-  pgp-geniza:                 # the PGP document fields (live census over the 7,784 text-bearing
+  lnb-newspapers:             # census 2026-12-23: 56,999 issues of five papers (the archives' file names)
+    fields:
+      paper: series           # the segment header's sourceTitle verbatim: Rigasche Zeitung 21,487 ·
+      #                         Libausche Zeitung 17,382 · Rigasche Rundschau 11,462 · Düna Zeitung
+      #                         6,507 · Rigasche Rundschau: Illustrierte Beilage der Rigaschen
+      #                         Rundschau. 161
+    passage_fields:
+      creator: author         # the article's byline as the library's layout analysis read it
+      #                         ("Von Oskar Grosberg.", "Roman von Henryk Sienkiewicz.", "E. W.") —
+      #                         on 5–10 % of segments in a sample of 30,065; verbatim OCR, a
+      #                         per-ARTICLE claim
+  pgp-geniza:                # the PGP document fields (live census over the 7,784 text-bearing
     fields:                   # documents, 2026-11-16 — the axes ride one document per pgpid)
       document_type: genre    # the PGP type: Letter 3,861 · Legal document 2,518 · State document
       #                         515 · List or table 498 · Literary text 130 · Paraliterary text 104

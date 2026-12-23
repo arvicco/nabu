@@ -62,7 +62,7 @@ module Store
       rows = @db[:source_stats].order(:source_id).all.map do |row|
         row.values_at(:source_id, :live_documents, :live_passages,
                       :withdrawn_documents, :retired_documents) +
-          [JSON.parse(row[:license_overrides_json])]
+          [JSON.parse(row[:license_overrides_json]), row[:license_override_passages_json]]
       end
       langs = @db[:source_stats_languages].order(:source_id, :language)
                                           .select_map(%i[source_id language documents passages])
@@ -219,6 +219,101 @@ module Store
       batch_loader.load([alpha(text: "revised words", override: "open")]) # revise + withdraw beta
       batch_loader.load([alpha(text: "revised words", override: "open"), beta]) # restore beta
       assert_equivalent!("after the batch-mode braid")
+    end
+
+    # -- override passage counts (migration 065) ----------------------------
+
+    def override_passages
+      Nabu::Store::SourceStats.override_passages(@db).fetch(@source.id)
+    end
+
+    # The per-(override class, language) passage counts ride the stats row:
+    # a NULL-language passage of an overridden document keeps its nil key,
+    # and a document with no override contributes nothing.
+    def test_derive_stores_passage_counts_per_override_class_and_language
+      gamma = document("urn:t:gamma", [passage("urn:t:gamma:1", 0, language: "chu")],
+                       language: "chu", license_override: "attribution")
+      loader.load([alpha(override: "open"), beta, gamma])
+      # The parse model refuses a NULL passage language; older catalog rows
+      # carry them, so the row goes in directly.
+      @db[:passages].insert(document_id: @db[:documents].where(urn: "urn:t:gamma").get(:id),
+                            urn: "urn:t:gamma:2", sequence: 1, language: nil,
+                            text: "t", text_normalized: "t", content_sha_raw: "n")
+      Nabu::Store::SourceStats.derive!(@db, note: "test")
+
+      assert_equal({ "open" => { "grc" => 1, "lat" => 1 }, "attribution" => { "chu" => 1, nil => 1 } },
+                   override_passages)
+      assert_equal '[["attribution",null,1],["attribution","chu",1],["open","grc",1],["open","lat",1]]',
+                   stats_row[:license_override_passages_json], "sorted triples, byte-comparable"
+    end
+
+    def test_a_source_without_overrides_stores_an_empty_set_not_null
+      loader.load([alpha, beta])
+      assert_equal "[]", stats_row[:license_override_passages_json]
+      assert_equal({}, override_passages)
+    end
+
+    # The loader keeps the counts through every mutation; the equivalence
+    # oracle (which compares the stored JSON byte for byte) closes each step.
+    def test_incremental_maintenance_of_override_passages_matches_wholesale
+      loader.load([alpha(override: "open"), beta])
+      assert_equal({ "open" => { "grc" => 1, "lat" => 1 } }, override_passages)
+      assert_equivalent!("after an overridden insert")
+
+      loader.load([alpha(override: "nc"), beta]) # relabel only
+      assert_equal({ "nc" => { "grc" => 1, "lat" => 1 } }, override_passages)
+      assert_equivalent!("after a relabel")
+
+      loader.load([alpha(text: "revised", override: "nc")]) # revision + beta swept
+      assert_equivalent!("after a revision and a sweep")
+
+      loader.load([alpha]) # override dropped
+      assert_equal({}, override_passages)
+      assert_equivalent!("after the override is dropped")
+    end
+
+    # A catalog migrated to 065 carries NULL (not derived) on every row. The
+    # loader cannot move an unknown base, so it leaves NULL alone — the
+    # reader keeps its live correction for that source until the fill.
+    def test_loader_leaves_an_unfilled_row_null
+      loader.load([alpha(override: "open")])
+      @db[:source_stats].update(license_override_passages_json: nil)
+
+      loader.load([alpha(override: "open"), beta])
+      assert_nil stats_row[:license_override_passages_json]
+      assert_nil override_passages
+    end
+
+    # The builder pass: fills every row from the live catalog, equal to what
+    # the wholesale derivation writes, and touches nothing else.
+    def test_fill_override_passages_matches_the_wholesale_derivation
+      loader.load([alpha(override: "open"), beta])
+      derived = snapshot
+      @db[:source_stats].update(license_override_passages_json: nil)
+
+      filled = Nabu::Store::SourceStats.fill_override_passages!(@db)
+
+      assert_equal 1, filled
+      assert_equal derived, snapshot
+    end
+
+    def test_fill_is_a_noop_without_the_column
+      @db.alter_table(:source_stats) { drop_column :license_override_passages_json }
+      loader.load([alpha(override: "open")])
+      assert_nil Nabu::Store::SourceStats.fill_override_passages!(@db)
+      assert_nil Nabu::Store::SourceStats.override_passages(@db), "pre-065: no stored counts at all"
+    end
+
+    def test_migration_065_adds_the_column_null_on_existing_rows
+      db = Sequel.sqlite
+      require "sequel/extensions/migration"
+      Sequel::Migrator.run(db, Nabu::Store::MIGRATIONS_DIR, target: 64, allow_missing_migration_files: true)
+      source_id = db[:sources].insert(slug: "old", name: "Old", adapter_class: "T", license_class: "nc")
+      db[:source_stats].insert(source_id: source_id, updated_at: Time.now, note: "pre-065")
+
+      Sequel::Migrator.run(db, Nabu::Store::MIGRATIONS_DIR, allow_missing_migration_files: true)
+
+      assert_nil db[:source_stats].get(:license_override_passages_json), "NULL = not derived yet"
     end
 
     # -- migration backfill --------------------------------------------------

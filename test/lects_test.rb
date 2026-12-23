@@ -574,6 +574,11 @@ class LectsTest < Minitest::Test
     # P99-5 adds sync_runner.rb deliberately: the post-sync
     # unstaged-share line (LectStaging) needs the registry's stageable
     # anchors at exactly the moment a source's documents arrive.
+    # ops/lect_ladders.rb is admitted deliberately: the ladder audit
+    # (`rake lects:ladders`, a boards:check probe) loads the registry
+    # read-only to resolve which anchors hold text in the catalog, so a
+    # stage missing from the registry shows before its text arrives; it is
+    # board tooling outside the derivation path and writes nothing.
     # The CLI's callsites are named per carved-out file (cli/), never by a
     # blanket directory entry.
     allowlist = %w[nabu/cli/admin.rb nabu/cli/lect.rb nabu/cli/layer.rb nabu/cli/lexicon.rb
@@ -581,7 +586,7 @@ class LectsTest < Minitest::Test
                    nabu/query/etym.rb nabu/query/search.rb nabu/mcp/tools.rb
                    nabu/rebuild.rb nabu/query/define.rb nabu/query/lect_filter.rb
                    nabu/store/lect_journal.rb nabu/incremental_rebuild.rb
-                   nabu/sync_runner.rb]
+                   nabu/sync_runner.rb nabu/ops/lect_ladders.rb]
                 .map { |rel| File.join(lib_root, rel) }
 
     offenders = Dir[File.join(lib_root, "**", "*.rb")]

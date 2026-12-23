@@ -2035,16 +2035,24 @@ sources:
     # the pseudepigrapha as such — apocalypses, testaments, rewritten-Bible
     # books — is scripture (the ruled sefaria "Second Temple" →
     # deuterocanon/pseudepigrapha fold, the Ben Sira "Apocrypha" precedent);
-    # a work whose FORM is another class (a history, a tragedy, a hymn, an
-    # oracle collection, a zodiologion) takes that class instead.
+    # a work whose FORM is another class (a history, a tragedy, a hymn, a
+    # zodiologion) takes that class instead. Since the revelation head
+    # (ruled 2026-12-21) the apocalypses — vision, heavenly tour, revelation
+    # dialogue — take it (1En 2Bar 3Bar 4Ezra ApDan ApEzra Esdl Sedrach
+    # VisEl VisKenaz from scripture, SibOr from divination/oracle). The
+    # testaments stay scripture even where a vision rides inside the
+    # testament frame (TAbr, Mois, T12P, Amram), as do the prophetic
+    # appendices to 4 Ezra (5Ezra, 6Ezra) and the prophetic apocrypha.
     metadata: [work]
     map:
-      "1En": scripture                    # 1 Enoch — apocalypse collection (Watchers, Parables …)
-      "2Bar": scripture                   # 2 Baruch — Jewish apocalypse
-      "3Bar": scripture                   # 3 Baruch — heavenly-journey apocalypse
+      "1En": revelation                   # 1 Enoch — apocalypse collection (Watchers, Parables …);
+      #                                     was scripture, moved to the head ruled 2026-12-21
+      "2Bar": revelation                  # 2 Baruch — Jewish apocalypse; was scripture
+      "3Bar": revelation                  # 3 Baruch — heavenly-journey apocalypse; was scripture
       "3Macc": scripture                  # 3 Maccabees — a Septuagint book
       "4Bar": scripture                   # Paraleipomena Ieremiou — rewritten-Bible narrative
-      "4Ezra": scripture                  # 4 Ezra — Jewish apocalypse (2 Esdras of the Vulgate appendix)
+      "4Ezra": revelation                 # 4 Ezra — Jewish apocalypse (2 Esdras of the Vulgate appendix),
+      #                                     seven visions with the angel Uriel; was scripture
       "4Macc": scripture                  # 4 Maccabees — philosophical discourse transmitted in the Septuagint
       "4Q548": scripture                  # Qumran Aramaic dualistic text, genre uncertain upstream — the head
       #                                     for the corpus as such, no finer claim
@@ -2053,8 +2061,10 @@ sources:
       "AdamEve": scripture                # Life of Adam and Eve / Apocalypse of Moses — rewritten Genesis
       "Amram": scripture                  # Visions of Amram — Qumran testament/vision
       "AndronAsaph": divination/astrology  # zodiac signs assigned to the twelve tribes — astrological treatise
-      "ApDan": scripture                  # Byzantine Apocalypse of Daniel — historicized apocalypse
-      "ApEzra": scripture                 # Greek Apocalypse of Ezra — tour of heaven and Tartarus
+      "ApDan": revelation                 # Byzantine Apocalypse of Daniel — historicized apocalypse;
+      #                                     was scripture
+      "ApEzra": revelation                # Greek Apocalypse of Ezra — tour of heaven and Tartarus;
+      #                                     was scripture
       "ApocrEzek": scripture              # Apocryphon of Ezekiel — prophetic apocryphon (quoted fragments)
       "ArisEx": historiography            # Aristeas the Exegete — fragment of a history (Job as Jobab)
       "Aristob": exegesis                 # Aristobulus — allegorical explanation of the Torah to a Ptolemy
@@ -2067,7 +2077,7 @@ sources:
       #                                     (narrative of Joseph's death), the corpus head
       "Demetr": historiography            # Demetrius the Chronographer — On the Kings in Judaea
       "ElMod": scripture                  # Eldad and Modad — lost prophetic book (one quotation)
-      "Esdl": scripture                   # Vision of Ezra — tour-of-hell apocalypse
+      "Esdl": revelation                  # Vision of Ezra — tour-of-hell apocalypse; was scripture
       "Eup": historiography               # Eupolemus — On the Kings in Judaea
       "EzekTrag": literary/drama          # Ezekiel the Tragedian — the Exagoge, a Greek tragedy in iambics
       "HistRech": scripture               # History of the Rechabites — narrative apocryphon (Zosimus)
@@ -2089,8 +2099,12 @@ sources:
       "PsPhoc": literary/wisdom           # Sentences of Pseudo-Phocylides — gnomic wisdom poem
       "PssSol": hymn-prayer/hymn          # Psalms of Solomon — eighteen psalms (the PsS precedent)
       "RevEsdr": divination/hemerology    # Revelatio Esdrae — forecasts by the weekday of the Kalends
-      "Sedrach": scripture                # Apocalypse of Sedrach — eschatological dialogue
-      "SibOr": divination/oracle          # Sibylline Oracles — hexameter oracles
+      "Sedrach": revelation               # Apocalypse of Sedrach — eschatological dialogue with God;
+      #                                     was scripture
+      "SibOr": revelation                 # Sibylline Oracles — hexameter oracles of world history and the
+      #                                     end, put in the Sibyl's mouth: Jewish and Christian
+      #                                     apocalyptic prophecy, not consultation oracles; was
+      #                                     divination/oracle
       "T12P": scripture                   # Testaments of the Twelve Patriarchs — testaments
       "TAbr": scripture                   # Testament of Abraham — testament/apocalypse
       "TAdam": scripture                  # Testament of Adam — testament (Horarium, Prophecy)
@@ -2101,8 +2115,9 @@ sources:
       "Theoph": historiography            # Theophilus — fragment of a Hellenistic Jewish historian
       "ThrenSeila": hymn-prayer/lament    # Threnus Seilae — Seila's funeral lament
       "TracSem": divination/astrology     # Treatise of Shem — zodiacal year-forecasts
-      "VisEl": scripture                  # Vision of Elijah — vision of the punishments of hell
-      "VisKenaz": scripture               # Visio Kenaz — apocalyptic vision fragment
+      "VisEl": revelation                 # Vision of Elijah — vision of the punishments of hell; was
+      #                                     scripture
+      "VisKenaz": revelation              # Visio Kenaz — apocalyptic vision fragment; was scripture
   perseus-anglit:      # census 2026-12-20: 2 documents — Klaeber's Beowulf and its English translation
     # No genre field upstream (no textClass, no keywords; the perseus-latin
     # precedent). The source is one known work: the heroic poem is epic
@@ -2714,7 +2729,16 @@ sources:
     # (the one non-newspaper grain) are rejected, never documents. A
     # whole-source declaration (the delpher-newspapers precedent).
     source_kind: periodical/newspaper
-  sigla:              # census 2026-10-22: 787 inscriptions with signs, 20 typology values
+  lnb-newspapers:  # census 2026-12-23: 56,999 issues of five German-language papers of Riga and Libau, 1802–1939
+    # The National Library of Latvia's five archives ARE the Baltic German
+    # daily press: every document is one issue of a newspaper (Rigasche
+    # Zeitung, Düna-Zeitung, Libausche Zeitung, Rigasche Rundschau) or of
+    # the Rundschau's illustrated weekly supplement — the supplement is a
+    # numbered part of the same paper, so it takes the same kind. The
+    # article segments are a newspaper's sections, not the issue's kind.
+    # A whole-source declaration (the delpher-newspapers precedent).
+    source_kind: periodical/newspaper
+  sigla:             # census 2026-10-22: 787 inscriptions with signs, 20 typology values
     facet: object      # SigLA's own document typology (the paper's "document typology")
     map:
       "Tablet": administrative       # 438 — the Linear A accounts (word + logogram + fraction entries)
@@ -3137,13 +3161,12 @@ sources:
       #                           CORRECTED 2026-11-07: was literary/essay, the nearest head
       #                           before theology was ruled
       "ESNJ": sermon/homily     # Ephrem's metrical homily (memra) on Nineveh and Jonah
-    deliberate:
-      "ApBar": "an apocalypse (2 Baruch): revelatory visions with a review of history — no class
-        holds the genre without forcing (the 1QM precedent)"
-      "ApDn": "an apocalypse (the Syriac Apocalypse of Daniel) — as ApBar"
-      "PsE": "an apocalypse (Pseudo-Ezra) — as ApBar"
-      "PsM": "an apocalypse (Pseudo-Methodius, the late-7th-century historical apocalypse) — as
-        ApBar"
+      # -- the apocalypses: declared deliberate non-claims until the revelation head (ruled
+      #    2026-12-21) gave the genre a class
+      "ApBar": revelation       # 2 Baruch — revelatory visions with a review of history
+      "ApDn": revelation        # the Syriac Apocalypse of Daniel
+      "PsE": revelation         # Pseudo-Ezra, an apocalypse
+      "PsM": revelation         # Pseudo-Methodius, the late-7th-century historical apocalypse
   titus-avestan:
     source_kind: scripture   # the Avesta
   openampd:            # the header's DocType keyword (fixture census 2026-12-21: 3 of 4 documents
@@ -6668,15 +6691,47 @@ sources:
     # theology for doctrinal treatises, sermon for homilies, the hymn-prayer and liturgy
     # heads for prayers, hymns and rite pieces. The revelation literature — apocalypses,
     # revelation dialogues of the risen Christ, the Sethian and Hermetic ascent and
-    # revelation discourses (21 works: apocryphon-of-james, apocryphon-of-john,
-    # book-of-thomas-the-contender, gospel-of-the-egyptians, sophia-of-jesus-christ,
-    # dialogue-of-the-savior, the five apocalypses, concept-of-our-great-power,
-    # discourse-on-the-eighth-and-ninth, asclepius, paraphrase-of-shem,
-    # second-treatise-of-the-great-seth, zostrianos, melchizedek, marsanes, allogenes,
-    # hypsiphrone, trimorphic-protennoia) — has no head in the ruled list, so it stays in
-    # the unmapped bucket rather than forced onto theology or literary/narrative.
+    # revelation discourses — sat in the unmapped bucket until the revelation head (ruled
+    # 2026-12-21) gave it a class: 22 works on 25 documents (the census of 2026-12-21
+    # counted them as 21), every one unmapped before, folded below.
     metadata: work
     map:
+      # -- revelation (no kind before 2026-12-21)
+      "apocryphon-of-james": revelation          # I,2 — a secret revelation of the risen Jesus to James
+      #                                            and Peter, framed as a letter
+      "apocryphon-of-john": revelation           # II,1 + III,1 + IV,1 — the Saviour's revelation to John
+      #                                            of the aeons, Sophia's fall and the archons
+      "book-of-thomas-the-contender": revelation  # II,7 — a revelation dialogue of the Saviour with Thomas
+      "gospel-of-the-egyptians": revelation      # III,2 + IV,2 — the Sethian revelation of the heavenly
+      #                                            origin of Seth's race (the Holy Book of the Great
+      #                                            Invisible Spirit)
+      "sophia-of-jesus-christ": revelation       # III,4 — the risen Christ's revelation dialogue with
+      #                                            his disciples (Eugnostos recast as dialogue)
+      "dialogue-of-the-savior": revelation       # III,5 — a revelation dialogue, with a cosmic vision
+      "apocalypse-of-paul": revelation           # V,2 — Paul's ascent through the heavens: an apocalypse
+      "first-apocalypse-of-james": revelation    # V,3 — a revelation dialogue of the Lord with James
+      "second-apocalypse-of-james": revelation   # V,4 — James' revelation discourse and his martyrdom
+      "apocalypse-of-adam": revelation           # V,5 — Adam's revelation to Seth of the history to come
+      "concept-of-our-great-power": revelation   # VI,4 — an apocalyptic revelation of the ages of the
+      #                                            world and its end
+      "discourse-on-the-eighth-and-ninth": revelation  # VI,6 — a Hermetic initiation dialogue climbing
+      #                                            to the vision of the eighth and ninth spheres
+      "asclepius": revelation                    # VI,8 — Hermes' revelation discourse to Asclepius, with
+      #                                            its apocalypse of Egypt's ruin
+      "paraphrase-of-shem": revelation           # VII,1 — Shem's rapture and the revelation of Derdekeas
+      "second-treatise-of-the-great-seth": revelation  # VII,2 — the risen Christ's revelation discourse
+      "apocalypse-of-peter": revelation          # VII,3 — Peter's vision of the crucifixion, interpreted
+      #                                            by the Saviour
+      "zostrianos": revelation                   # VIII,1 — the seer's ascent through the heavens
+      "melchizedek": revelation                  # IX,1 — revelations brought to Melchizedek by heavenly
+      #                                            messengers
+      "marsanes": revelation                     # X — a Sethian ascent and the revelation it yielded
+      "allogenes": revelation                    # XI,3 — Allogenes' visionary ascent, revealed to his son
+      "hypsiphrone": revelation                  # XI,4 — a fragment told as a revelation (the descent of
+      #                                            Hypsiphrone)
+      "trimorphic-protennoia": revelation        # XIII,1 — the first-person self-revelation of the
+      #                                            First Thought in three descents
+      # -- the other heads
       "eugnostos": letter                        # III,3 + V,1 — a doctrinal letter ("Eugnostos … to his
       #                                            own"); the site catalogue's own note: "Doctrinal epistle"
       "treatise-on-the-resurrection": letter     # I,4 — the Letter to Rheginos, a didactic letter

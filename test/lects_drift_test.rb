@@ -118,6 +118,24 @@ class LectsDriftTest < Minitest::Test
     assert_equal "onw", lects.resolve("onw", source: "menota")
   end
 
+  # The 2026-12-21 registry entry: the Manichaean Reader's Middle Persian
+  # is the pal/man variety (its texts ARE Manichaean MP — Boyce's Reader),
+  # while its Parthian and Sogdian lanes stay bare; the eleven Law French
+  # books eebo-tcp holds under MARC's Romance family code roa are Anglo-
+  # Norman (xno), and that is the only roa eebo-tcp carries.
+  def test_manichaean_reader_and_law_french_take_the_new_nodes
+    assert_equal "pal/man", lects.resolve("pal", source: "titus-manichaica")
+    refute_nil lects.lect("pal/man")
+    assert_equal "xpr", lects.resolve("xpr", source: "titus-manichaica")
+    assert_equal "pal", lects.resolve("pal", source: "titus-pahlavi"), "Pahlavi elsewhere stays bare"
+    assert_equal "xno", lects.resolve("roa", source: "eebo-tcp")
+    refute_nil lects.lect("xno")
+    assert_equal "en", lects.resolve("en", source: "eebo-tcp")
+    assert_equal "sr:old", lects.resolve("srp", source: "old-serbian-diac"), "the stage's own named consumer"
+    refute_nil lects.lect("sr:old")
+    assert_equal "sr", lects.resolve("srp", source: "eltec-srp"), "19th-c. Serbian novels stay the bare anchor"
+  end
+
   # The 2026-11-28 Turkic package: Robbeets et al.'s "(Late) Middle
   # Korean" row (Glottolog late1258) is the registry's okm:lmk stage by
   # its own name; Wiktionary's trk-oat reaches the new ota:old stage

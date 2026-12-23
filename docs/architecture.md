@@ -240,7 +240,8 @@ language_records(id, lang_code, kind, body, source)
    -- accretion path). Feeds `nabu language` ahead of the transitional
    -- ledger notes below.
 source_stats(id, source_id, live_documents, live_passages, withdrawn_documents,
-             retired_documents, license_overrides_json, updated_at, note)
+             retired_documents, license_overrides_json, updated_at, note,
+             license_override_passages_json)
 source_stats_languages(id, source_id, language, documents, passages)
    -- P42-0: the write-time census behind status/list/axis/language. The
    -- loader applies each document's delta in the SAME transaction as the
@@ -249,7 +250,14 @@ source_stats_languages(id, source_id, language, documents, passages)
    -- bypasses the loader is a bug the drift probe catches. No stored
    -- global row: the roll-up is SUM over per-source rows. Readers
    -- feature-detect the table (pre-019 catalogs fall back to live
-   -- aggregates unchanged).
+   -- aggregates unchanged). Migration 065: license_override_passages_json
+   -- is the passage grain of the override mix — sorted [override class,
+   -- passage language or null, count] triples over the live passages of
+   -- live overridden docs; NULL = not derived yet (added empty; the loader
+   -- leaves NULL alone, derive! and `rake builders:override_passages` fill
+   -- it). The status readers sum it instead of walking those passages per
+   -- call (44 s at 1.29M overridden docs), keeping the live walk only for
+   -- a source whose row is still NULL.
 source_aggregates(id, source_id, documents_count, passages_count,
                   fts_member_count, fts_behind, last_index_refresh_at,
                   vector_coverage_count, updated_at)
@@ -787,7 +795,7 @@ language_notes(id, lang_code, kind[name|family|context|…], body, source,
 
 - **The retention contract (the attic).** If upstream scraps a document — deletion, license change, disagreement — local storage marks it and KEEPS it usable. Git-based fetch is non-destructive (`Nabu::GitFetch`): `git fetch` first (objects only, working tree untouched), then each file the `HEAD..FETCH_HEAD` diff deletes is copied to `canonical/<slug>/.attic/<same relative path>` before the ff-only merge. First copy wins — an attic file is never overwritten — and a per-attic `.attic.json` manifest records the upstream sha each file vanished at. The attic lives *inside* canonical/, so `db = f(canonical)` holds unchanged: every rebuild replays attic documents (as `retired_upstream` rows with "retired" provenance carrying that sha). Renames are not scrapping (`--find-renames` is explicit): content surviving at a new path is not atticked. Retired documents stay fully live — indexed, searchable, exportable — and `status`/`show` label them; only intra-document edition changes stay revision-journaled (an upstream typo fix is not scrapping). **A diverged upstream (history rewrite, force-push) is a hard stop by default** — the ff-only merge refuses and the tree stays put; a caller may opt into **attic-and-reset** (`reset_on_divergence:`, owner ruling 2026-11-12; the kanripo wave opts in): when `merge-base --is-ancestor HEAD FETCH_HEAD` says no, identical trees (`HEAD^{tree}` vs `FETCH_HEAD^{tree}`, one rev-parse) take a zero-file fast path (`reset --soft` — no diff, no attic, no working-tree write); otherwise the tracked tree must be clean (local edits refuse the reset, never get clobbered), the guard sees the same deletion list an ff would (the breaker stays in front), every file the reset deletes OR changes in place is atticked (same path, first copy wins, manifest sha = FETCH_HEAD; renames stay non-scrapping), and only then `reset --hard FETCH_HEAD`. Each reset appends an event (UTC time, abandoned head, new head, zero_delta, atticked count) to the attic's `.attic-resets.json` — the one place the abandoned sha survives git gc. Out of scope, deliberately: a revised passage's *old text* is journaled by sha only (not stored), and the attic protects against upstream loss, not local disk loss — backups remain the answer there.
 - **Subtree projection and the declared relocation (`subtree:`, `relocation:` on `GitFetch` / `Adapter#git_fetch!`).** A release repository that carries several corpora side by side (the Syntacticus release: `proiel/`, `torot/`, `iswoc/`, `menotec/`) is held one subtree per source, at the root of `canonical/<slug>/`: after the fetch (shallow — upstream history is never needed), `FETCH_HEAD:<subtree>` is committed locally on top of HEAD with a fixed identity and the upstream commit's own date (one subtree always projects to one commit; an identical tree commits nothing), and the deletion diff, guard, attic and ff-only merge run against that projection exactly as against FETCH_HEAD; fresh clones project the same way inside the atomic staging dir. The pin a projected sync reports is the upstream commit, never the local projection. A **relocation** is the declared one-time move of an existing canonical tree from the upstream it was cloned from (`Relocation#from`) to a new, history-unrelated upstream. The clone's origin decides: origin = the declared upstream → already moved, an ordinary projected pull; origin = `from` → pending; anything else → `FetchError`. A pending move fetches the new upstream by URL with origin untouched, projects it on top of the held HEAD, hands its deletions to the guard, attics the files the new tree lacks, never rewrites byte-identical files (the merge touches only changed paths), and only after the merge re-points origin and appends the event (UTC time, both URLs, ref, subtree, abandoned and new head, upstream commit, atticked count) to the attic's `.attic-relocations.json`. A second run is a no-op. While the move is pending the breaker applies the declaration's own allowance (`accept_doomed`, default 0 ingestible documents) instead of the 20% fraction — a move passes the breaker only by declaring what it removes, and the FetchReport notes always name it; `--force` overrides as ever.
-- **The HTTP-zip fetch path (`Nabu::ZipFetch`, P10-1) honors the same contract.** ORACC ships per-project zips over plain HTTP (no upstream git repo), so a second fetch implementation exists — with attic parity, deliberately mirrored phase for phase: download + unpack to a private staging dir first (live tree untouched), doomed files = live files absent from the fresh unpack, guard between the phases (raising aborts byte-unchanged), then attic-before-delete with the SAME `.attic.json` manifest format (rel path → the sha256 of the zip build the file vanished at — the FETCH_HEAD analog, and the sha `FetchReport` pins), first copy and first record win — a held NON-EMPTY file the new build ships as a 0-byte file is kept the same way (`ZipFetch#emptied`: the live copy turns empty like upstream's, the last good copy goes to the attic with the build's sha, and the attic rediscovery replays it as a retained document; Oracc's sync notes name the count per project — the lexical build of 2026-10-28 shipped 716 empty tablet files) — then the staged tree swaps in and the directories the attic move emptied are removed (deepest first; never the attic or a declared keep path, never a non-empty directory — a zip that renames its top directory would otherwise leave the old one standing empty beside the new; the sweep runs on a 304 too, since the staged copy writes files only and an empty directory carries no content or tree identity). Change detection is `Last-Modified`/`If-Modified-Since` (a `.zip-fetch.json` state file per project dir; 304 = tree current, nothing touched). Zip handling shells out to the system `unzip` via `Nabu::Shell` — no zip gem. Two opt-in archive kinds: `:tar_gz` (the system `tar`) and `:zip_bsdtar` (P160, bsdtar/libarchive — honors the Info-ZIP Unicode Path extra field that `unzip` ignores, so a zip whose member names are CP437 bytes with the UTF-8 name in the extra field lands whole instead of exit-50 + salvage-drop on APFS; the noscemus deposit, 183 such members). The remote health probe is strategy-keyed per source (P11-2, `Adapter.remote_probe_strategy`): git sources `ls-remote`, HTTP-zip sources (ORACC) HEAD each project zip for reachability + `Last-Modified` drift vs the stored `.zip-fetch.json` pin and GET each `metadata.json` for license drift, both through ZipFetch's vendored-cert path — so ORACC reads honestly (reachable / never-synced / drift), not gone.
+- **The HTTP-zip fetch path (`Nabu::ZipFetch`, P10-1) honors the same contract.** ORACC ships per-project zips over plain HTTP (no upstream git repo), so a second fetch implementation exists — with attic parity, deliberately mirrored phase for phase: download + unpack to a private staging dir first (live tree untouched), doomed files = live files absent from the fresh unpack, guard between the phases (raising aborts byte-unchanged), then attic-before-delete with the SAME `.attic.json` manifest format (rel path → the sha256 of the zip build the file vanished at — the FETCH_HEAD analog, and the sha `FetchReport` pins), first copy and first record win — a held NON-EMPTY file the new build ships as a 0-byte file is kept the same way (`ZipFetch#emptied`: the live copy turns empty like upstream's, the last good copy goes to the attic with the build's sha, and the attic rediscovery replays it as a retained document; Oracc's sync notes name the count per project — the lexical build of 2026-10-28 shipped 716 empty tablet files; five of them were emptied before this rule existed, and since no byte copy survives anywhere they are kept in a second form, the catalogue's own rows as held on 2026-12-21, at `.attic/<slug>/kept/<id>.json` (`Adapters::OraccKeptCopy`, format `nabu-oracc-kept-copy/1`: the header names the origin, the document and passages are the rows verbatim, addresses unchanged, and the origin rides on the document's metadata as `kept_copy`); attic rediscovery reads it as a retained document, a non-empty byte copy of the same text wins over it and a live file over both, and an English page aligns against it by its printed line labels, since the rows carry no line refs) — then the staged tree swaps in and the directories the attic move emptied are removed (deepest first; never the attic or a declared keep path, never a non-empty directory — a zip that renames its top directory would otherwise leave the old one standing empty beside the new; the sweep runs on a 304 too, since the staged copy writes files only and an empty directory carries no content or tree identity). Change detection is `Last-Modified`/`If-Modified-Since` (a `.zip-fetch.json` state file per project dir; 304 = tree current, nothing touched). Zip handling shells out to the system `unzip` via `Nabu::Shell` — no zip gem. Two opt-in archive kinds: `:tar_gz` (the system `tar`) and `:zip_bsdtar` (P160, bsdtar/libarchive — honors the Info-ZIP Unicode Path extra field that `unzip` ignores, so a zip whose member names are CP437 bytes with the UTF-8 name in the extra field lands whole instead of exit-50 + salvage-drop on APFS; the noscemus deposit, 183 such members). The remote health probe is strategy-keyed per source (P11-2, `Adapter.remote_probe_strategy`): git sources `ls-remote`, HTTP-zip sources (ORACC) HEAD each project zip for reachability + `Last-Modified` drift vs the stored `.zip-fetch.json` pin and GET each `metadata.json` for license drift, both through ZipFetch's vendored-cert path — so ORACC reads honestly (reachable / never-synced / drift), not gone.
 - **The MediaWiki fetch path (`Nabu::WikiFetch`, P29-3) honors the same contract.** The Vienna wiki pair (lexlep/tir) is a living Semantic-MediaWiki site with no dump endpoint, so a fourth fetch arm exists, phase-mirrored: stage 1 fetches every configured category's member map via `generator=categorymembers&prop=info` (500 per request, pagination) — doomed = local page files upstream no longer lists, computed with the live tree untouched; guard between the phases; then attic-before-delete (same manifest format, sha = the member-map pin) and a page crawl in the API's own 50-title `prop=revisions` batches, split into per-page envelope files `pages/<Category>/<percent-encoded title>.json` (wikitext byte-verbatim inside). Change detection is REVID-driven (api.php serves no useful `Last-Modified`): a page refetches iff its stored revid differs from upstream's lastrevid — resumable at the page grain. Requests are throttled and carry a nabu-identifying User-Agent; the remote probe HEADs api.php via the `:http_zip` strategy against the `.wiki-fetch.json` state pin.
 - **The Git-LFS materialization arm (`Nabu::LfsFetch`, P31-2) rides the git path, not beside it.** The cdli data repo stores its two payloads (155 MB csv + 87 MB atf) as Git LFS objects, and a plain GitFetch clone on a machine without the `git lfs` extension leaves 134-byte pointer stubs. Rather than depend on an uninstalled binary, LfsFetch speaks the standard LFS Batch API directly (`<repo>.git/info/lfs/objects/batch` — anonymous on GitHub, verified live): POST each pointer's oid+size, GET the returned href, **sha256-verify against the pointer's own oid**, rename into place. The pull cycle preserves GitFetch's ff-merge contract: a materialized payload dirties the tree in git's eyes, so before a pull each recorded payload steps aside into an oid-keyed cache (`.lfs-cache/<oid>`, in `.git/info/exclude` like the attic) and its pointer is restored via `git checkout --`; after the merge, re-materialization is a cache rename on an oid hit — an unchanged upstream never re-downloads. A machine WITH git-lfs smudges at clone time; materialization then finds no pointers and reports the files present — both worlds behave identically downstream. Discovery treats an unmaterialized pointer as an absent-but-loud state (`discovery_skips` unrecognized note), never as an empty corpus.
 - **The many-repo git fetch arm (`Nabu::KanripoFetch`, P33-0) composes GitFetch across an org of repos.** Kanripo is one GitHub repo per text (9,355 repos censused 2026-07-20) — neither clonable wholesale nor scoped by any single repo's layout. The wave: (1) the KR-Catalog repo (org-mode catalogs, 3.4 MB) is synced through ordinary GitFetch as the *discovery index*, and the scope is the `:KR_ID:` entries of the catalog files for the registry's `classes:` list (a class with no catalog file is a loud error, never a silent empty wave); (2) each in-scope text is its own shallow GitFetch of master only (editions live as git *branches*; master carries the BASEEDITION text), processed **sequentially to completion** — prepare → per-text guard → merge → ledger pin — deliberately NOT the UD all-prepare-then-merge choreography: at ~3,000 repos, holding every repo hostage to the last would mean an interrupted wave pins nothing, so the guard protects at text grain (each repo's doomed paths against its own files — stricter than a source-wide fraction) and interruption loses at most the text in flight; (2b) every kanripo repo (catalog and texts) opts into GitFetch's attic-and-reset, so a rewritten upstream history — ~17% of the text repos at the 2026-11-12 census, almost all with an identical tree — resets in place instead of parking the wave (the wave result lists the reset texts); (3) every network operation is followed by a configurable delay (`KanripoFetch::DEFAULT_DELAY`, 2 s — conservative, owner-adjustable through the adapter's `fetch_delay` seam); (4) the **fetch ledger** (`<workdir>/.kanripo-fetch.json`, the Sefaria index-pin discipline git-flavored) records per text the fetched HEAD sha and the *catalog* sha it was fetched under, rewritten after every text — a text pinned under the current catalog sha is skipped without touching the network, so an interrupted wave resumes refetching nothing, and a catalog advance (catalog commit = wave identity) re-pulls each text exactly once. Catalog ids with no repo are real (61 of 2,989 wave-1 ids): a clone failing with git's not-found signature is recorded `absent` in the ledger — censused, reported, retried once per catalog advance — while any other failure aborts the wave loudly. (5) **Declared edition refs** (the registry's optional `edition_refs:` list, e.g. `[SBCK]`; default none) are acquired as objects only: ref R's membership is the `:KR_ID:` lines of the synced catalog's `general/<r>.org` (a declared ref without that file is a loud error raised right after the catalog sync, before any text is touched — never a trial fetch per repo), and after the per-text pass each in-scope member with a local clone gets one shallow `git fetch <repo> +refs/heads/R:refs/remotes/origin/R` — HEAD and the master working tree never move, so neither guard nor attic is involved and the derivation identity (HEAD + tree) is unchanged; a remote lacking the branch is recorded `absent`, members without a clone are counted and never cloned by this pass, and per-(text, ref) pins ride the same ledger under `editions`, keyed by the catalog sha like the text pins (a fetched pin is current only while the clone still carries the pinned ref). `edition_refs` is acquisition-only and deliberately not a derivation-shaping registry flag; minting edition-qualified documents from those refs is future work. The attic contract holds per repo (`<workdir>/.attic/<KR-id>/…`, plus the catalog's own attic); the FetchReport pin is the catalog sha, per-text pins stay in the ledger file, and the remote probe targets the catalog repo (the org URL is not ls-remote-able).
@@ -805,7 +813,7 @@ language_notes(id, lang_code, kind[name|family|context|…], body, source,
 - `nabu verify` re-hashes canonical files (attic included) against the catalog — bitrot/tamper check, cronnable. Verify's reparse map is **first-wins per urn, mirroring the loader's collision seam** — and a urn claimed by more than one canonical parse is reported as its own issue kind (`:duplicate_urn`), never as opaque sha noise (P77-r10).
 - **The determinism contract (P77-r11 — the drill_pure lesson made law).** `db/` is a pure function of the three permanent folders ONLY if two adapter properties hold: **discover mints unique, stable ids** (no two canonical inputs may claim one urn — collisions make stored content an artifact of encounter order) and **parse is pure** (same ref, same content hash, every run). Enforcement is layered, because no single layer sees everything: (1) the **conformance suite** asserts uniqueness AND urn+content stability across two independent passes — every adapter, every `rake test`, but fixture-bound; (2) the **loader** counts within-pass collisions first-class (`LoadReport#collided`, journaled as provenance `collision` events, rendered in every sync/rebuild line) — live data, but only per run; (3) **verify** reports `:duplicate_urn` on its full reparse — cronnable over the whole library; (4) the **drill** gates on `rebuild_collided.zero?` and fails NOT RESTORABLE on any verify issue — the end-to-end proof, with evidence retained in its workspace; (5) the **determinism census** (`test/determinism_census_test.rb`) denies the code the constructs that make order or chance an input at all: `Dir.children`/`Dir.entries` must sort within their own statement, `Dir.glob sort: false` is banned, and randomness in lib/ is allowlisted-with-reason or absent. New allowlist entries are deliberate decisions, never drive-bys.
 - Backups: the three permanent folders — canonical/ + config/ + local/ (P71; `nabu backup`, P7-2, makes it operational) — and NOTHING derived (owner ruling 2026-08-16, closing the earlier convenience tier of derived-db backups: the tier hauled ~120 GB of disposable db into every backup and drill workspace). The ledger (local/history.sqlite3) rides inside local/: the only copy of run history, pins, baselines, and durable revisions. The derived dbs (catalog/fulltext/lects/links) are disposable — `nabu rebuild` re-mints them all, and rebuild IS the restore path for db/. `nabu backup` also ships a FOURTH default section, `.docs/` (owner-ruled 2026-08-11): the steering record — decision register, plan docs, surveys — owner input with no other home; non-contract (an absent dir is a clean skip). Each run writes a dated GENERATION on the target (`TARGET/generations/<UTC stamp>/`) whose unchanged files are hard links into the previous one (`rsync --link-dest`), so one bad night never overwrites the last good copy; the run measures first and refuses when the volume lacks room for the new bytes, verifies the copy against the live tree (every file present when the copy began, by size and modification time), prunes to the newest seven verified generations, and records itself in the ledger (`backup_runs`: when, target, generation, sections and instance homes with sizes, verified or not; refusals included — `Store::BackupRuns`). The second copy is the whole-library export of the two-box plan (`reconstruct backupset --whole --export DIR`, received on the other box): it records itself in the same table as a `transfer` run, checked the same way; the command its alarm prints runs as printed — the transport drive's folder from `backup.transfer` in the settings overlay, else the last recorded export's folder, else a line saying the drive is not recorded (never a placeholder path). Each copy has an age threshold — 7 days for the backup, 30 for the second copy — and `nabu status`, `nabu index doctor`, `nabu health` (ANOMALY) and `rake boards:check` (STALE) all read it; `nabu backup --status` prints the record and exits 1 while a copy is overdue. Beside it sits the space forecast (`Ops::SpaceForecast`): free disk against the largest whole-library pass — the whole-index shadow (priced at the fulltext file's size) and the drop-first full rebuild (its headroom share) — read by `nabu health` and the doctor, and enforced as a preflight on every whole-index shadow (`index refresh` refuses; an allowed sync holds the step); the rebuild's own preflight already blocks on disk. The restore drill is single-mode since P77-r12: `rake ops:drill` proves db/ fully derives from the permanent folders (`ops:drill_pure` remains as an alias); its rebuild is built through the rebuild command's own entry (`Ops::RebuildEntry`) and closes the same way, recording the restored library's citable state in the restored ledger (trigger `rebuild (drill)`), named in the drill report. Its cadence is recorded, not remembered: a successful drill — like a clean full-library `rake fixtures:check` — stamps `local/proofs/<proof>.yml` (last-success time, UTC; loop-written instance state on the `local/trickle/` pattern, `Nabu::Ops::ProofCadence`), and `rake boards:check` flags either proof unstamped or older than 60 days (no `local/proofs/` = an announced skip).
-- **The full rebuild is priced, watched and proven (ops §9a).** BEFORE: the full `nabu rebuild` and its `--dry-run` announce `Ops::RebuildPreflight` before anything is dropped — the per-stage price from the ledger's latest `stage_timings` rows (every replayable load + every profiled corpus stage; a source never rebuilt is priced from its heaviest sync load row, labelled as that estimate; unpriced stages listed, never guessed) beside the last completed full run's wall time (`rebuild_runs`); the drop-first disk arithmetic (the rebuild deletes the catalog and fulltext family, then writes fresh files: need ≈ what it replaces — on a box with no database, the fresh-box estimate of §21 — × a declared 1.25 margin vs free space + the freed bytes, minus files a live process holds open — probed only when the run depends on them); and the writers (the catalog write window's holder, any held fetch lock — a sync or trickle runner — and sync/rebuild/index writer processes). A writer, or a shortfall before the margin, refuses before the drop. DURING: the real run writes its own flushed log (`Ops::RunLog`, the drill's log home) — the full preflight, every stage open with its estimate and close with its elapsed, the watcher's stall/overrun lines, and a last line saying COMPLETED or that the run did NOT complete (no resume: drop-first, so the re-run starts clean). AFTER: `rake rebuild:census` (taken before the run) writes the per-source counts, file sizes and quarantine baselines to `local/rebuild/` (`Ops::RebuildCensus`, its one writer, never overwriting); `rake rebuild:verify` (`Ops::RebuildVerify`) is the one read-only proof against the newest census captured before the run — run, counts, aggregates, fulltext coverage, stamps, fold storage, sizes, deleted-file readers, integrity, inspect-shaped text — exit 1 on any FAIL. The snapshot's restore is one command too (`rake "db:restore[DIR]"`, `DbSnapshot.restore!`).
+- **The full rebuild is priced, watched and proven (ops §9a).** BEFORE: the full `nabu rebuild` and its `--dry-run` announce `Ops::RebuildPreflight` before anything is dropped — the per-stage price from the ledger's latest `stage_timings` rows (every replayable load + every profiled corpus stage; a load is priced from the source's latest FULL load — its rebuild row, or a later sync that loaded at least as many documents, labelled; a source never rebuilt is priced from its heaviest sync load row, labelled as that estimate; unpriced stages listed, never guessed; each load's stage announces that same figure to the log and the watcher) beside the last completed full run's wall time (`rebuild_runs`); the drop-first disk arithmetic (the rebuild deletes the catalog and fulltext family, then writes fresh files: need ≈ what it replaces — on a box with no database, the fresh-box estimate of §21 — × a declared 1.25 margin vs free space + the freed bytes, minus files a live process holds open — probed only when the run depends on them); and the writers (the catalog write window's holder, any held fetch lock — a sync or trickle runner — and sync/rebuild/index writer processes). A writer, or a shortfall before the margin, refuses before the drop. DURING: the run first takes its own census (`Ops::RebuildCensus`, before the drop), then writes its own flushed log (`Ops::RunLog`, the drill's log home) — the full preflight, every stage open with its estimate and close with its elapsed, the fulltext stage told source by source (`Ops::FulltextNarration`, a reporter decorator outside the index digest: the passage count mapped onto the sources' document-id blocks, merges named by where the pass stands), the watcher's quiet ticks (a named line a minute through one long statement), stall and overrun lines, and a last line saying COMPLETED or that the run did NOT complete (no resume: drop-first, so the re-run starts clean). AFTER: the census (the run's own, or `rake rebuild:census` taken before the run) writes the per-source counts, file sizes and quarantine baselines to `local/rebuild/` (`Ops::RebuildCensus`, its one writer, never overwriting); `rake rebuild:verify` (`Ops::RebuildVerify`) is the one read-only proof against the newest census captured before the run — run, counts, aggregates, fulltext coverage, stamps, fold storage, sizes, deleted-file readers, integrity, inspect-shaped text — exit 1 on any FAIL. The snapshot's restore is one command too (`rake "db:restore[DIR]"`, `DbSnapshot.restore!`).
 
 ## 9. The MCP read-only surface
 
@@ -2450,8 +2458,29 @@ shared `CatalogJoin` as one correlated NULL-aware EXISTS on `document_axes`
 prints the timeline line ("date: 292 CE · Oxyrhynchos") when present. `vocab
 --by-century` (`Query::Century`) is the diachronic payoff: the dated corpus
 bucketed by century, or — with a text query — a word plotted across the
-centuries. `nabu_search` gains the same `from`/`to`/`century`/`place` args
-(honestly scoped to text search — the dated corpus is not lemmatized).
+centuries. `nabu_search` gains the same `from`/`to`/`century`/`place` args.
+Since 2026-12-23 they compose with `--lemma` and `--near` too (the dated
+literary corpus is lemmatized — GLAUx, Diorisis and the rest carry dated
+documents). A lemma under a document filter is read document-first
+(`Query::LemmaDocuments`): the lemma index holds passage ids and no
+document, and mapping attestations to documents one passage row at a time
+is a primary-key read of the 181 GB passages table (0.7–1.0 s warm, up to
+2.8 s cold, for the 53,000–70,000 Greek attestations of a common noun,
+measured 2026-12-23); instead the lemma rollup names the few sources
+holding the lemma, their documents pass the document-grain conjuncts
+(`CatalogJoin#visible_documents`, the same helpers as `visible_passages`),
+and the survivors' passage ids come off the covering `(document_id,
+sequence)` index — 0.15–0.3 s for the same lemmas under a 500–300 BCE
+window, the count included; only the page's passages are then read
+through the full filter. Every catalog probe of the lemma lane keeps the
+passage-language conjunct out of the plan (`CatalogJoin::IdListProbes`):
+the language index's statistics made a 5,000-id probe walk the language
+index instead of the primary key (3.5 s for λόγος, 8 s for λέγω). The rollup is trusted only when its attestation
+sum equals the lemma index's row count for the same forms and tiers;
+otherwise the passage walk answers. The same read gives `--sort date`
+(and `lemma --earliest`): documents in the rollup's own century order
+(`LemmaRollup.document_dates`, the card's buckets), then by the primary
+dated row.
 
 **The composition pass (P75).** `--place` is identity-aware
 (`Query::PlaceFilter`): a namespaced mint (`cigs:GIR`, `pleiades:912855`)
@@ -3456,7 +3485,28 @@ behavior, NO catalog table, NO migration — the lila shape):
 `Nabu::TibetanSegmenter` — promoted out of data_build in P54-1, so it DOES
 participate in the derivation digest — serving `show --segmented` and
 `search --words`), and `Nabu::VerbLemma` (xct/verb-lemma → define's
-Tibetan verb lane). The remaining features are single-truth projections:
+Tibetan verb lane).
+
+Two of define's whole-file fallbacks — the Sanskrit form→lemma file
+(36 MB) and the LiLa lemma bank (`Nabu::Lila`, 72 MB of Turtle) — are
+also precompiled (`Nabu::Query::FormTables`): each is parsed once into an
+indexed table of `db/form-tables.sqlite3`, keyed by the resolver's own
+fold, and a lookup is one indexed read instead of a 5–10 s parse. The file
+is derived (f(canonical) only — no catalog read, no migration) and
+self-stamped: each lane's meta row records the derivation version, a
+digest of the shaping code (the builder, both resolvers, `normalize.rb`)
+and the source file's size and modification time, and a reader serves a
+lane only while that identity matches the live one. An absent or stale
+lane falls back to the whole-file resolver and the card says so in one
+line (`note: … bundle exec rake builders:form_tables builds it`). Builds
+run where their inputs move: the close of both rebuild flavors
+(`Ops::RebuildEntry.form_tables!`), `builders:refresh` (stage "form
+tables"), `rake builders:form_tables[force]` alone, and the post-sync hook
+of `nabu-data` and `lila`; each rebuilds only the lanes whose identity
+moved. Because the identity covers every input, the file sits outside the
+derivation fingerprint: building or reading it changes no source stamp.
+
+The remaining features are single-truth projections:
 their internal consumers read the same upstream truth the builders
 flatten, so they are one-way by design. Producer rail and consumer seams
 never touch — the loop closes only through a public commit.
@@ -3864,7 +3914,13 @@ the approval's hours leave, writes a `GIVE-UP` line and note and ends the
 run fatally. Never on upstream's own answers (a 5xx, a 429, a refusal), a
 whole-site block, a spent or revoked approval (the limit ends a wait at
 once through the stop check), or an owner-started crawl without an
-approval. The
+approval. A crawl under an approval that stops for good with pages left
+(the give-up, any fatal stop, an outage, a refusing upstream, its
+zero-yield budget — not its cone's end, a stop asked, its approval's own
+limit or closing, or a begin refused) rings the owner's alarm once
+(`Ops::OwnerAlarm`: the box's own command, `alarm.command` in the settings
+overlay, spawned detached; none set = an `ALARM` line saying nothing
+rang). The
 stop request (`trickle:stop`: the flag file `local/trickle/<slug>.stop`, or
 TERM/INT) is checked before EVERY request and answered through the engine's
 own clean stop (`Outcome.halt`), so the request in flight finishes and the
@@ -3992,8 +4048,9 @@ index, maintain, embed, lemma, reuse, rebuild), `scope` (a source slug or
 `corpus`), `pid`, `started_at` / `heartbeat_at` / `finished_at` (UTC ISO
 8601), the recorded `state`, `log` (the run's log path), `price_seconds`
 and `price_note` (what the run announced at start; null = unpriced, said
-plainly), `started_by` (`owner`, or `loop` when the starter sets
-`NABU_RUN_BY=loop`), `exit_status`, `result` (one line), and
+plainly), `started_by` (`owner` when the command was typed at a
+terminal, else `loop` — "Who is calling" below; a detached child records
+the starter it was handed), `exit_status`, `result` (one line), and
 `heartbeat_every` (seconds; null = no heartbeat promised). `RunCards` is the
 only writer (the derivability writer census): whole-file rewrites through
 tmp + rename, every filesystem failure raised as `RunCards::Error`. Runs
@@ -4183,23 +4240,117 @@ and exits non-zero when a run that should be live (recorded running or
 stopping) reads died, stalled or overrun; a died card closed with `nabu
 runs stop` no longer counts.
 
-**Who starts: the owner, or the loop under a written approval (owner
-ruling 2026-11-29).** The rule is one predicate, `LongRuns.may_start?`:
-the owner always; a starter declaring `NABU_RUN_BY=loop` only under a
-matching approval. The rake trickle aliases keep their own behaviour and
-never ask it. The owner's own starts are unchanged.
+**Who starts: the owner, or the loop under an approval in force (owner
+rulings 2026-11-29 and 2026-12-23).** The rule is one predicate,
+`LongRuns.may_start?`: the owner always; the loop only under a matching
+approval in force. The rake trickle start is the same start
+(`Control#start!`) and asks the same rule.
 
-*Approvals* (`Nabu::Ops::RunApprovals`, `lib/nabu/ops/run_approvals.rb`,
-the one writer): one small YAML file per approval under
-`local/config/run_approvals/<id>.yml` (an owner ruling: instance state
-beside `grants.yml`; tmp + rename under a lock file), holding the kind, the
-exact scope, the limits, the price the run announced at approval time, the
-owner's words verbatim, the date, a revocation date, the share's measured
-whole, and every run started under it with its allotment and what it
-consumed. `nabu runs approve KIND SCOPE [--hours N] [--passages N]
-[--bytes N] [--share PCT --of WHOLE] --words "..."` writes one, `nabu runs
-approvals` lists them (used / left), `nabu runs revoke ID` revokes one;
-approve and revoke refuse the loop. An approval names at least one limit,
+*Who is calling* (`RunCards.started_by`). A command counts as the owner's
+only when it is typed at a terminal — its standard input is one (the
+probe `RunCards.terminal_probe`, which the suite replaces so no test reads
+the real standard input). Everything else is the loop: an agent's shell, a
+`!` command in a chat window, a scheduled job. `NABU_RUN_BY=loop` still
+declares the loop from a terminal; no value of it makes a command without a
+terminal the owner's — it can lower rights, never raise them. The limit is
+stated plainly: this stops slips, not a program that fakes a terminal on
+purpose. Every starter that runs without a terminal, and how it stays
+allowed:
+
+- *The detached child of `runs start` (a load or a command kind,
+  `LongRuns.load_main` / `run_main`)*: never asks. Its card was primed by
+  the starter with `started_by` and the approval before the spawn; the
+  child takes the card (`Recorder#adopt!`) and holds the run to the
+  approval handed in its arguments.
+- *The detached crawl child (`Trickle.child_main`)*: never asks. The
+  starter (`owner` / `loop`) rides its spawn arguments beside the approval
+  (`Trickle.spawn_runner`); its card records that starter, and a spawn that
+  names none, or anything but `owner`, is the loop (`Trickle.child_starter`
+  — never raised).
+- *The load a crawl runs for itself (`CrawlFollowUp`, at the end and
+  between slices)*: runs in the crawl child with the crawl's starter and
+  approval (both handed down), as the 2026-11-29 ruling grants — it needs no
+  approval of its own.
+- *The steps of a detached run* (`bin/nabu sync … --parse-only`, `index
+  refresh`, `embed`, …): run with `NABU_RUN_PARENT` naming the run's card,
+  write no card of their own, and ask no starter rule (only `runs start`
+  and the approval verbs do).
+- *A crawl a box transfer pauses and restarts* (`reconstruct transfer`'s
+  crawl pause): restarted with the paused card's own starter and approval
+  (`Control#start_crawl(…, started_by:)`), whoever runs the transfer.
+- *The rake wrappers* (`rake "trickle:start[SLUG]"`, `trickle:stop`,
+  `trickle:status`): inherit the caller's standard input — typed at a
+  terminal they are the owner's, run by the loop they are the loop's.
+- *Scheduled jobs* (the launchd templates under `ops/launchd/`: `sync
+  --all` + `health`, `backup`, `verify`, `rake fixtures:check`): no
+  terminal, so the loop's; none of them starts a long run through `runs
+  start` or answers an approval, so none is refused — a card any of them
+  writes records `loop`.
+- *The in-process long commands* (`rebuild`, `index refresh` / `maintain`,
+  `embed`, `lemma-enrich` run directly): not gated by the rule; their card
+  records the starter as read (`owner` at a terminal).
+
+*Approvals and requests* (`Nabu::Ops::RunApprovals`,
+`lib/nabu/ops/run_approvals.rb`, the one writer): one small YAML file per
+record under `local/config/run_approvals/<id>.yml` (an owner ruling:
+instance state beside `grants.yml`; tmp + rename under a lock file),
+format 2. Each record has a small sequential NUMBER (what the owner
+types), the kind, the exact scope, the limits, the price computed when it
+was asked or approved, where it came from (`owner` / `loop`, at a terminal
+or not, the date), the loop's one line of reason (a request) or the
+owner's words (an approval), the answer with its origin, a closing (when,
+why, by whom), the share's measured whole, and every run started under it
+with its allotment and what it consumed. Its state is one of:
+
+- *waiting* — the loop's start held no approval and filed it (`nabu runs
+  start KIND SCOPE --why "…" --hours N`, or `start ID`): kind, scope, the
+  limit asked, the price computed now, the reason. Nothing starts; a second
+  start of the same kind and scope names the waiting one instead of filing
+  another. Without `--why` and a limit the start is refused, the line
+  saying how to ask.
+- *in force* — the owner's `nabu yes N` (the asked limits, each form given
+  — `--hours`, `--passages`, `--bytes`, `--share --of` — replacing the
+  asked one; `--standing` keeps it when its job finishes), or `nabu runs
+  approve KIND SCOPE [limits] [--standing] --words "…"` for a run nobody
+  requested.
+- *refused* — the owner's `nabu no N` to a waiting request.
+- *closed* — the approval ended: its limit spent (closed at the end of the
+  run that spent it, or at the next start when a died run's charge spent
+  it); its job finished (below; never a standing approval); handed back by
+  the loop (`nabu runs release N` — anyone may, it only reduces); cancelled
+  by the owner (`nabu no N` on an approval in force); or revoked (`nabu runs
+  revoke N`, kept for an approval nobody requested). A live run under a
+  closed approval stops at its next progress check, as under a revocation.
+
+`yes`, `no`, `approve`, `revoke` and `requests --mark` are owner-only and
+refuse without a terminal; each answer prints one sentence saying what was
+approved, refused or cancelled. *When a job is finished* (`LongRuns.
+command_finished` / `load_finished`, the crawl's own stop reason),
+conservatively per kind: a crawl when it reports its cone exhausted (every
+lane; any other stop leaves the approval in force); a load when its run
+ended finished, exit 0, and the source's unloaded backlog then reads 0
+(unmeasured = not finished); embed and lemma when the run ended finished,
+exit 0 (it ran out of work — a run that reached its passages allotment
+ends stopped); reuse and maintain when the run ended finished, exit 0 (a
+one-shot job). The runner judges it at the run's end and tells the
+approval through the guard (`Guard#finish!(finished:)`).
+
+*The one list* (`Nabu::Ops::RunRequests`, read-only): `nabu runs
+requests` — and the desk report's approvals section — prints three
+headings: waiting for the owner's answer · in force (used, left; standing
+marked) · closed since the owner last looked (a read marker,
+`local/config/run_approvals/read.mark`, stored by `nabu runs requests
+--mark`). Every record says where it came from. *Carry-over*: a format-1
+file (an approval written before requests existed) reads as an approval
+in force carried over, numbered in date order after the highest number on
+file (the origin "terminal not recorded"); the first write under the lock
+rewrites every format-1 file as format 2 with that number, so a number is
+never given twice. `nabu runs requests --closable` reports which approvals
+in force the closing rule would close now — a limit spent, or the job
+finished as read from the record (a crawl whose cone the roster reads
+complete; a load whose last run's card ended finished exit 0 with no
+backlog left; a command kind whose last run's card ended finished exit 0)
+— and closes none: the owner sees that list first. An approval names at least one limit,
 each only where the kind's runner can meter it: hours (every kind — the
 elapsed time across all its runs), passages (embed, lemma — handed to the
 command's own `--limit`), bytes (embed, lemma, reuse — the growth of the
@@ -4210,15 +4361,16 @@ the approval starts and frozen there, so a restart never re-bases it; a
 share is never an overrun tolerance over a price). When an absolute and a
 share bind the same meter, the tighter wins.
 
-*The loop's start*: accepted only for an unrevoked approval of exactly that
+*The loop's start*: accepted only for an approval in force of exactly that
 kind and scope (several never add up — the newest governs), its share's
 whole measured, no live run under it, no limit spent, and the run's price —
 for an embed under a passages allotment, priced for the smaller of its
 owed count and that allotment — inside the hours left (an unpriced run is
-admitted: the runner enforces every limit). Each refusal is one line naming
-the missing approval, the other scope that is approved, the revocation,
-the spent limit, the live sibling or the price past the hours left. A
-larger scope or a higher limit needs a new approval.
+admitted: the runner enforces every limit). With none in force it files
+the numbered request above (or names the waiting one). Each refusal is one
+line naming the closed or revoked approval, the other scope that is
+approved, the spent limit, the live sibling or the price past the hours
+left. A larger scope or a higher limit needs a new request.
 
 *While it runs* (`RunApprovals::Guard`): the child begins its run under the
 approval (`begin_run!`, under the lock: died runs settled, refusals
@@ -4226,14 +4378,16 @@ re-checked) and receives its allotment — what every limit has left after
 every earlier run under the approval. A `StepRun` asks the guard on every
 output line and, while a step is silent, every `MONITOR_POLL` (15 s); the
 crawl asks it with every stop check. Hours on every ask; the store's bytes,
-a progress write to the approval and a revocation once per `TICK` (60 s).
-At an hours or bytes limit (or a revocation, or a progress write that
-fails) the run stops itself cleanly: a `StepRun` interrupts its own process
+a progress write to the approval and a closing (revoked, cancelled, handed
+back) once per `TICK` (60 s). At an hours or bytes limit (or a closing, or
+a progress write that fails) the run stops itself cleanly: a `StepRun` interrupts its own process
 group (the step in flight stops as under `runs stop`), a crawl stops before
 its next request; the card ends `stopped`, exit 0, the result line naming
 the limit (`limit reached — hours: this run's 2h under approval <id> is
 spent`). A run that processed its whole passages allotment ends `stopped`
-the same way. At the end the run's consumption is written back. Accounting
+the same way. At the end the run's consumption is written back, with the
+runner's judgment whether the job is finished; the approval then closes
+itself when a limit is spent or (not standing) the job finished. Accounting
 is conservative where a number is unknown: a run still live is charged its
 whole passages allotment; a run that died is charged its last recorded time
 plus one `TICK`, the store's growth since its start when larger than its

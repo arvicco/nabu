@@ -5,12 +5,8 @@ sources:
     # unclassified (the titus family's posture — hymn / parable / sermon /
     # letter is the editions' scholarship, not a header field).
     kind: {posture: unclassified}
-    lect: {posture: identity, note: "the edition's own lane claims per passage — pal (Manichaean
-        Middle Persian), xpr (Parthian), sog (Sogdian), oui (the Sermon's Turkic appendix, P. Zieme's
-        Turfan fragments); all real anchors. Deliberately coarse: no Manichaean-script facet and no
-        stage split on pal (Manichaean MP is a script/community tradition of the same language),
-        and a mixed-lane passage claims its predominant lane, the rest riding a `languages`
-        annotation"}
+    # lect: machine-postured since 2026-12-23 — the pal override in
+    # config/lect_overrides.yml (pal → the pal/man variety) carries it.
     dating: {posture: undatable, note: "the pages carry only TITUS data-entry/version dates (mined
         into document metadata as data_entry), never a composition or manuscript date"}
     places: {posture: named, note: "the Reader's Berlin Turfan find signatures (\"M_5794_I (=

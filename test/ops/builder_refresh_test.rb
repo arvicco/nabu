@@ -27,6 +27,8 @@ class BuilderRefreshTest < Minitest::Test
     def lect_overrides_paths = [File.join(config_dir, "lect_overrides.yml")]
     def lect_facet_rules_paths = [File.join(config_dir, "lect_facet_rules.yml")]
     def lects_journal_path = File.join(canonical_dir, "lects.sqlite3")
+    # The precompiled form tables (Query::FormTables) beside the catalog.
+    def form_tables_path = File.join(canonical_dir, "form-tables.sqlite3")
   end
 
   # No fulltext file: the lemma rollup honestly stays empty, the
@@ -88,6 +90,23 @@ class BuilderRefreshTest < Minitest::Test
     assert_in_delta 2.0 * Nabu::Ops::BuilderRefresh::STAGES.size, total[:seconds]
     lemma = Nabu::Store::StageTimings.last(ledger, kind: "builders", scope: "corpus", stage: "lemma rollups")
     refute_nil lemma, "the longest builder is priced on its own"
+  end
+
+  # The form tables behind define's Sanskrit and Latin fallbacks ride the
+  # pass: built when their canonical files moved, kept when fresh.
+  def test_refresh_builds_the_form_tables_from_the_canonical_files
+    Dir.mktmpdir do |dir|
+      lila = File.join(dir, "lila", "rdf", "lemmaBank.ttl")
+      FileUtils.mkdir_p(File.dirname(lila))
+      FileUtils.cp(File.join(Nabu::TestSupport.fixtures("lila"), "rdf", "lemmaBank.ttl"), lila)
+      config = hybrid_config(dir)
+      summary = Nabu::Ops::BuilderRefresh.run(catalog: @catalog, config: config)
+      assert_equal :built, summary.form_tables["lat"][:state]
+      assert_equal :no_source, summary.form_tables["san"][:state], "no nabu-data tree, nothing to build"
+      assert_equal :fresh, Nabu::Query::FormTables.status("lat", path: config.form_tables_path, canonical_dir: dir)
+      again = Nabu::Ops::BuilderRefresh.run(catalog: @catalog, config: config)
+      assert_equal :fresh, again.form_tables["lat"][:state], "a fresh lane is kept, not rebuilt"
+    end
   end
 
   # The inline-entity index re-projects over the shipped roster

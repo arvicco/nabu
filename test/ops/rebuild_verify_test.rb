@@ -297,8 +297,10 @@ module Ops
                                                 Verdict.new(slug: "other", state: :clean, reason: nil)],
                        builders_dirty: false, index_dirty: false)
       weak = check(verify, "stamps")
-      assert_equal :warn, weak.status, "a weak-identity source is never stampable — a warning, not a failed rebuild"
+      assert_equal :pass, weak.status, "a weak-identity source is never stampable — a note, not a failed rebuild"
       assert_equal "1 clean, 0 dirty, 1 weak identity, 0 without canonical", weak.detail.sub(/ \(.*\)\z/, "")
+      assert_equal ["NOTE texts: weak identity — never stampable (its canonical tree cannot be named), " \
+                    "re-derives on every incremental by design"], weak.lines
       @plan = Plan.new(refusal: "schema drift", verdicts: [], builders_dirty: false, index_dirty: false)
       assert_match(/planner refused: schema drift/, check(verify, "stamps").detail)
       assert_equal :skip, check(verify(stamps_plan: nil), "stamps").status
@@ -373,6 +375,44 @@ module Ops
       assert_match(/\A1 clean, 1 dirty, 0 weak identity/, stamps.detail)
     end
 
+    # A source synced AFTER the rebuild ended (a crawl's own load — the
+    # 2026-12-21 rebuild's hawramani-lexicon) moved its canonical tree after
+    # the rebuild stamped it; syncs do not stamp, so the stamp reads dirty by
+    # design. Canonical-only drift with a sync run started after the
+    # rebuild completed is a NOTE naming that run.
+    def synced!(slug, at:, status: "succeeded")
+      @ledger[:runs].insert(source_slug: slug, kind: "sync", started_at: at.getlocal,
+                            finished_at: (at + 60).getlocal, status: status)
+    end
+
+    def test_canonical_drift_from_a_sync_after_the_rebuild_is_a_note_not_a_failure
+      census!
+      full_run!
+      id = synced!("wellcome", at: T0 + 3_600 + 360)
+      @plan = trickle_plan(:canonical)
+      stamps = check(verify, "stamps")
+
+      assert_equal :pass, stamps.status, stamps.lines.inspect
+      assert_equal "1 clean, 0 dirty, 1 synced after the rebuild, 0 weak identity, 0 without canonical",
+                   stamps.detail.sub(/ \(\d.*\)\z/, "")
+      assert_equal ["NOTE wellcome: canonical moved — synced after the rebuild ended (sync run ##{id} started " \
+                    "2026-11-20, succeeded); syncs do not stamp, the next rebuild stamps it"], stamps.lines
+    end
+
+    def test_a_sync_before_the_rebuild_ended_or_code_drift_behind_it_still_fails
+      census!
+      full_run!
+      synced!("wellcome", at: T0 + 600) # inside the rebuild's window: no excuse
+      @plan = trickle_plan(:canonical)
+      assert_equal :fail, check(verify, "stamps").status
+
+      synced!("wellcome", at: T0 + 7_200)
+      @plan = trickle_plan(:canonical, reasons: %i[canonical parser])
+      stamps = check(verify, "stamps")
+      assert_equal :fail, stamps.status
+      assert_equal ["wellcome: canonical + parser"], stamps.lines
+    end
+
     def test_a_stored_fold_equal_to_lower_text_fails_the_fold_sample
       load(@texts, [document("u:a", 2, text: "Wrath"), document("u:b", 2)])
       census!
@@ -403,6 +443,29 @@ module Ops
       assert_equal :warn, readers.status
       assert_equal ["pid 42 (ruby) still holds deleted #{File.join(@db_dir, 'catalog.sqlite3')}"], readers.lines
       refute report.failed?, "a pinned reader warns, it does not fail the rebuild"
+    end
+
+    # The vector store moved home to local/ (VectorsHome); a census taken
+    # while it still lived in db/ recorded it there. Both the census and the
+    # verify read it at its CURRENT place, under the same name, so the
+    # sizes line compares like with like instead of "→ absent".
+    def test_sizes_read_the_vector_store_at_its_home_under_local
+      File.binwrite(File.join(@local_dir, "vectors.sqlite3"), "v" * 2048)
+      _path, census = census!
+      assert_equal 2048, census.fetch("files").fetch("vectors.sqlite3"), "the census measures local/vectors.sqlite3"
+
+      full_run!
+      File.binwrite(File.join(@local_dir, "vectors.sqlite3"), "v" * 4096)
+      sizes = check(verify, "sizes")
+      assert_includes sizes.lines, "vectors.sqlite3: 2.0 KB → 4.0 KB (+100.0%)"
+    end
+
+    def test_sizes_read_a_vector_store_still_at_its_old_place_in_db
+      File.binwrite(File.join(@db_dir, "vectors.sqlite3"), "v" * 1024)
+      _path, census = census!
+      assert_equal 1024, census.fetch("files").fetch("vectors.sqlite3")
+      full_run!
+      refute(check(verify, "sizes").lines.any? { |line| line.include?("absent") })
     end
 
     def test_an_unreadable_db_file_fails_integrity_and_quick_mode_skips_the_heavy_checks

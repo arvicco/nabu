@@ -847,18 +847,24 @@ module Nabu
       # A live crawl is paused for the length of its own tree's copy,
       # through the long-run control surface's own crawl stop and start
       # (its flag and clean end; restarted under the approval its live card
-      # names, if any). Live = its runner's pid file names a live process.
+      # names, if any, and with that card's own starter — the restart is
+      # the same crawl, whoever runs the transfer). Live = its runner's pid
+      # file names a live process.
       def crawl_pause(config, registry)
         cards = Nabu::Ops::LongRuns.cards(config.local_dir)
         control = Nabu::Ops::LongRuns::Control.new(config: config, registry: registry, cards: cards)
+        starters = {}
         live = lambda do |slug|
           paths = Nabu::Ops::Trickle::Paths.for(local_dir: config.local_dir, slug: slug)
           next nil unless Nabu::Ops::Trickle::Control.new(paths: paths, canonical_dir: config.canonical_dir).running_pid
 
-          { approval: cards.live.find { |card| card.kind == "crawl" && card.scope == slug }&.approval }
+          card = cards.live.find { |each| each.kind == "crawl" && each.scope == slug }
+          starters[slug] = card&.started_by
+          { approval: card&.approval }
         end
         start = lambda do |slug, approval_id|
-          control.start_crawl(registry[slug], approval: approval_id && control.approvals.find(approval_id))
+          control.start_crawl(registry[slug], approval: approval_id && control.approvals.find(approval_id),
+                                              started_by: starters[slug])
         end
         Nabu::Ops::Reconstruction::CrawlPause.new(
           live: live, stop: ->(slug) { control.stop_crawl(slug) }, start: start, out: $stdout

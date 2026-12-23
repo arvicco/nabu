@@ -3,7 +3,7 @@
 require_relative "../test_helper"
 require "nabu/ops/glama_release_check"
 
-# The post-release directory probe (release rail step 8): the Glama
+# The post-release directory probe (release rail step 10): the Glama
 # listing auto-rebuilds from every GitHub release, and a failure lands on
 # THEIR builder where our CI never looks. The probe asserts the released
 # version is visible on the public listing page and reports the badge

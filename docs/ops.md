@@ -717,8 +717,10 @@ On this box run them as `bundle exec rake …` (§2).
 | `rake coverage:yield` | Passages and dictionary entries per acquisition segment and per method, from the yield-record table of `.docs/acquisition/plan.md` (columns Segment, Method, Slugs live) against the catalog's per-source counts. | Read-only. No board or no table = announced skip; `BOARDS_DIR`, `CATALOG` override. Design: `Nabu::Ops::SegmentYield`. |
 | `rake "mail:fetch[EMAIL_ID]"` / `rake "mail:fetch[EMAIL_ID,FILTER]"` | A maintenance task that saves a message's attachments byte-exact into the local intake folder `.docs/inbox/` — for binary deliveries (an archive) that a text-extracting mail reader cannot save. JMAP (RFC 8620/8621): the session, one `Email/get` for the message's attachments, one blob download each; `FILTER` keeps the attachments whose name contains it (case-insensitive). One line per file: name · bytes · sha256. | Network; read-only against the mailbox (no method that changes anything is ever called). Token: `email.download_token` in `local/config/settings.yml` (a Fastmail API token of type JMAP, read-only scope); absent = one line naming the key and file, exit 1; the token is never printed. Names are reduced to a safe basename (no separators, no leading dots); the byte count must match the size JMAP reported; an existing file of the same name is "already present" when its sha256 matches and refused (both shas printed, nothing written) when it differs. Exit 1 on any failure. Design: `Nabu::Ops::MailFetch`. |
 | `rake "mail:draft_attach[DRAFT_ID,PATH]"` / `rake "mail:draft_attach[DRAFT_ID,PATH,anywhere]"` | Attaches one local file to a saved draft (a message in the mailbox whose JMAP role is `drafts`). JMAP cannot edit a message in place, so: the session, one request with `Mailbox/query` + `Email/get` of the draft, the file's blob upload, then ONE `Email/set` that creates the draft's copy (header fields, recipients, keywords, mailbox, thread references, every body part reusing its blob) with the file as an attachment part AND destroys the original — never two copies side by side — with an `Email/get` of the copy in the same request. Prints `DRAFT_ID → NEW_ID`, then the recipients, subject and attachment list (name · type · bytes) as read back from the server. | Network; changes the mailbox but NEVER sends (no submission method or capability is ever named; a test inspects every request). Refused before any change: a message outside the `drafts`-role mailbox, an unknown id, a file of the same name already attached, a PATH outside `.docs/artifacts/` unless the third argument is `anywhere` (symlinks resolved first), a missing, empty or over-20-MB file. Token: `email.drafts_token` in `local/config/settings.yml`, else `email.download_token`; it needs Fastmail's Email scope with write access (not read-only) — submission stays off; a read-only or forbidden token is named plainly with the scope to grant. If the server refuses the copy but removes the original anyway, the original is re-imported from its own raw blob; if the original will not go, the copy is taken out again. Exit 1 on any refusal. Responses are spec-shaped fixtures (`test/fixtures/jmap_drafts`). Design: `Nabu::Ops::MailDraftAttach`. |
-| `rake boards:check` | The gate's board probes over the local, gitignored boards (`.docs/`): register numbering, watch-list staleness, phase-register freshness, incident and decision rows, acquisition duties, source readiness, rule liveness, proof cadence, backup age; notes for embed staleness and idle run approvals. | Stale = exit 1. No boards (a public clone, a worktree) = announced skip; `BOARDS_DIR` overrides. |
-| `rake boards:desk` | The owner's open actions, read live at the moment of the run: the mailbox's drafts (count, then subject, recipients and age each — JMAP, read-only, `Nabu::Ops::MailDrafts`); open pull requests on this repository and its sisters (`gh pr list`; a head branch that is a local branch of the sibling checkout is marked "made in this checkout"); run approvals in force with no run, or whose last run stopped or died with none live; the open decision items by number and title; each backup copy's age from the ledger. Every line carries its read time (UTC) and its source. | Network (mailbox, GitHub); read-only. A surface that cannot be read prints one "not readable — reason" line; no value is ever remembered or cached. Always exit 0 (a report, never a gate). Token: `email.download_token`, as `mail:fetch`; never printed. No boards = announced skip; `BOARDS_DIR` overrides. Design: `Nabu::Ops::DeskReport`. |
+| `rake builders:kinds` | The kind axis alone: after a change to `config/kind_map.yml` or `config/kind_classes.yml`, re-projects every document's kind and the kind statistics from the live catalogue, without the whole builder pass. | About a minute on the full library (2.9 million documents). Applies pending migrations first. No source is re-parsed and no stamp moves. |
+| `rake lects:ladders` / `rake "lects:ladders[PATH]"` | The ladder audit: every language the lect registry holds (each non-family anchor, with its descent chain of `parent:` anchors), read against the historic stages an outside list names for it — Glottolog 5.4's tree (a pinned extract, `config/glottolog/languoids.csv`, CC BY 4.0; a languoid is a stage when its name carries a period word or a date), ISO 639-3's historical class as corroboration only, and the declared table `config/lect_ladders.yml` (stages neither list carries, each with its basis; `not_stages:` for regional names that read like periods; `same_as:` for stages the registry mints under another name). Prints the missing stages grouped by Glottolog family — FAIL on the ladder of a language with held text (any catalog code resolving to its anchor), note otherwise — and the registry languages the extract cannot place. `PATH` also writes the report to a file. | Read-only, seconds. `LECTS`, `CATALOG`, `ISO_TABLE` override the paths; no catalog = held text unknown, no failures. `rake "lects:ladders_pin[languoid.csv]"` re-pins the extract from a downloaded full table (README beside the extract). Design: `Nabu::Ops::LectLadders`. |
+| `rake boards:check` | The gate's board probes over the local, gitignored boards (`.docs/`): register numbering, watch-list staleness, phase-register freshness, incident and decision rows, acquisition duties, source readiness, rule liveness, lect ladders (a missing historic stage on a held language's ladder), proof cadence, backup age; notes for embed staleness, ladder stages missing on languages without held text, and idle run approvals. | Stale = exit 1. No boards (a public clone, a worktree) = announced skip; `BOARDS_DIR` overrides. |
+| `rake boards:desk` | The owner's open actions, read live at the moment of the run: the mailbox's drafts (count, then subject, recipients and age each — JMAP, read-only, `Nabu::Ops::MailDrafts`); open pull requests on this repository and its sisters (`gh pr list`; a head branch that is a local branch of the sibling checkout is marked "made in this checkout"); the one list of run requests and approvals (waiting for the owner's answer · in force · closed since the owner last looked — as `bin/nabu runs requests`, one line a record), then the approvals in force with no run, or whose last run stopped or died with none live; the open decision items by number and title; each backup copy's age from the ledger. Every line carries its read time (UTC) and its source. | Network (mailbox, GitHub); read-only. A surface that cannot be read prints one "not readable — reason" line; no value is ever remembered or cached. Always exit 0 (a report, never a gate). Token: `email.download_token`, as `mail:fetch`; never printed. No boards = announced skip; `BOARDS_DIR` overrides. Design: `Nabu::Ops::DeskReport`. |
 | `rake "bless[<attestation>]"` (alias: `stamps:rebless`) | Rewrite EVERY source's derivation stamp to assert current code — WITHOUT re-deriving. Escape hatch for fingerprint-formula or output-identical code changes, so a multi-hour rebuild isn't triggered by bookkeeping. | **Owner-only, dangerous.** Valid ONLY when the catalog's derived rows already match what current code would produce: right after a verified full rebuild, or after individually re-syncing every source whose output actually changed. Misuse = stamps that lie = silent under-derivation. The attestation argument (`i-verified-current-full-rebuild`) is the claim you must be able to make truthfully; the task refuses anything else. |
 | `rake "stamps:rebless_by_proof[<attestation>,<sample>]"` | Rebless only the DIRTY sources whose code-only drift current code PROVES harmless: a deterministic stratified sample (default 20 per source) re-parsed without writing and byte-compared against the catalog; divergent sources stay dirty, named with the first diverging urn. For no-op refactors (pure moves) that dirty every stamp. | **Owner-only.** Attestation `i-verified-canonical-unchanged-since-stamping`: the proof covers code, not data, and a sample can miss a change aimed at a few documents. Never fetches. See §6 "Derivation stamps read all-dirty after a no-op refactor". |
 
@@ -745,8 +747,10 @@ only a stalled writer.
 |---|---|---|
 | `bin/nabu runs` / `bin/nabu runs show ID` / `--json` | Every run card, live first, then the queued ones, then the 20 most recent ended ones (`--all`: every one): state, kind, scope, pid, start and age (live) or duration and exit status (ended), who started it, the card id. A live trickle with no card (started by older code) gets its own line. `show ID` (an id or a unique prefix) prints one card in full: timestamps, heartbeat, the price announced at start, log path, result line. Reach for it before starting anything long, and whenever a run's fate is in question. | Read-only and quasi-instant: the cards plus a pid probe each. A card still `running` whose process is gone reads `died`; one whose declared heartbeat has gone silent for 5 intervals reads `stalled`; one past 2× its announced price reads `overrun`. `runs close-stale` is the separate ledger remedy (§11). |
 | `bin/nabu runs roster [SLUG]` / `--detail` / `--json` | Every source whose adapter declares paced crawls, whether or not it ever ran here (same as `rake trickle:status`). By default a table at a glance: the summary line, then one row per source — source · state (marked `!` when the last load or slice failed) · held · remaining · unloaded (`0` all loaded, `—` unmeasured) · approval (time left, `spent` or `none`) · last event (date and one word: yield, zero-yield, exhausted, loaded, failed, …) — sorted running, stopped, never run, suspended, complete, each row cut to the terminal width (100 off a terminal). `--detail` prints two lines per source with the following: state — running (pid), stopped with the runner's own reason, died, complete (the crawl ledger marks every lane's cone exhausted), suspended by declaration with its reason, idle (crawled only by sync / rail steps), never run — held / remaining, then the unloaded backlog (`unloaded N`: payloads held now minus those held when the last load began; `unloaded ≤N` when only an upper bound is known; `all loaded`) — never `all loaded` over an index slice that is not current: `loaded · index PENDING` (a killed or crashed index step) or `index BEHIND` (loaded rows not yet indexed), with `heal: bin/nabu index refresh SLUG` on the command line — the last event, whether a written crawl approval stands, and the command to act (`runs start crawl SLUG`; `runs stop ID` while live; why no start applies when complete or suspended; `runs start load SLUG` when text is unloaded and no crawl runs). `SLUG` shows one source lane by lane. | Read-only and quasi-instant: declarations, the trickle state files, the crawl ledgers' last slices, the run cards, the approvals, the run ledger's last load and two cheap index probes per source (the slice's pending marker; whether its highest live passage — found from the source's document rows and index lookups, never a count of its passages — is in the index) — never a scan of `canonical/`; a count no slice recorded reads `unknown` (`?` in the table). The detail sorts live, stopped/died, never run/idle, complete/suspended. Runbook: [trickle-runner.md](manual/trickle-runner.md). |
-| `bin/nabu runs start KIND SCOPE` / `start ID` | Detach a long run from the terminal. Kinds: `crawl SLUG` (the trickle, same as `rake "trickle:start[SLUG]"`); `load SLUG` (`sync SLUG --parse-only`, then `index refresh SLUG` when the source's index policy is deferred); `embed corpus` (`nabu embed`, priced over a cheap count of the unembedded passages); `lemma LANGUAGE` (`nabu lemma-enrich LANGUAGE`); `reuse SCOPE` (`nabu reuse build SCOPE`); `maintain corpus` (`nabu index maintain`). `ID` starts a queued card — the load a crawl queued. Fetched text loads by itself: every crawl end measures the source's unloaded backlog and, whatever the run added and however it ended, a positive backlog queues a load card; a crawl started by the owner or under an approval then runs that load itself when nothing else writes (otherwise the card stays queued, the reason on it — `runs show ID`). A long crawl does not wait for its end: between slices, once the backlog reaches 500 payloads or a quarter of what the last load read (whichever is more) and six hours have passed since that load began, it pauses, loads and crawls on (an adapter may declare its own threshold). A load whose index step dies (its writer killed on a stall, or crashed) heals itself: the run prints one `HEAL` line and runs `index refresh SLUG` once more; only a second failure ends it failed, its result naming `bin/nabu index refresh SLUG` — which needs no flags over a pending slice. Detail: [manual/trickle-runner.md](manual/trickle-runner.md) "Loading what it fetched". | Each run is priced at start from the stage ledger (unpriced, said plainly, when it holds no timing) and asks the overlap table with its own kind; a load's price scales its parse by the payloads fetched since its last load and its index step by the rows those add (an append, or — past the rewrite ceiling — the whole-index rebuild, named in the price), and is unpriced, with the reason, when either part cannot be scaled;its log sits beside its card in `local/runs/`. The owner starts any of them. With `NABU_RUN_BY=loop` it starts only under a matching approval (`runs approve`, next row) that the run as priced fits inside; the refusal names the missing approval, the other scope approved, the revocation, the spent limit, the live sibling, or the price past the hours left. |
-| `bin/nabu runs approve KIND SCOPE [--hours N] [--passages N] [--bytes N] [--share PCT --of WHOLE] --words "..."` / `runs approvals` / `runs revoke ID` | The owner's written approval of a run the loop may start — and restart after a death — for exactly that kind and scope (`local/config/run_approvals/<id>.yml`: limits, the price announced now, the words verbatim, every run started under it and what it consumed). `approvals` lists them with what was used and what is left; `revoke` ends one (a live run under it stops at its next progress check). | Owner-only: `approve` and `revoke` refuse with `NABU_RUN_BY=loop`. At least one limit; hours fit every kind, passages embed and lemma (the command's own `--limit`), bytes embed / lemma / reuse (the store's growth), a share embed (`--of unembedded`, measured at the first start and frozen). The tighter limit binds; every run under the approval counts against the same limits. A wider scope or higher limit needs a new approval. |
+| `bin/nabu runs start KIND SCOPE` / `start ID` | Detach a long run from the terminal. Kinds: `crawl SLUG` (the trickle, same as `rake "trickle:start[SLUG]"`); `load SLUG` (`sync SLUG --parse-only`, then `index refresh SLUG` when the source's index policy is deferred); `embed corpus` (`nabu embed`, priced over a cheap count of the unembedded passages); `lemma LANGUAGE` (`nabu lemma-enrich LANGUAGE`); `reuse SCOPE` (`nabu reuse build SCOPE`); `maintain corpus` (`nabu index maintain`). `ID` starts a queued card — the load a crawl queued. Fetched text loads by itself: every crawl end measures the source's unloaded backlog and, whatever the run added and however it ended, a positive backlog queues a load card; a crawl started by the owner or under an approval then runs that load itself when nothing else writes (otherwise the card stays queued, the reason on it — `runs show ID`). A long crawl does not wait for its end: between slices, once the backlog reaches 500 payloads or a quarter of what the last load read (whichever is more) and six hours have passed since that load began, it pauses, loads and crawls on (an adapter may declare its own threshold). A load whose index step dies (its writer killed on a stall, or crashed) heals itself: the run prints one `HEAL` line and runs `index refresh SLUG` once more; only a second failure ends it failed, its result naming `bin/nabu index refresh SLUG` — which needs no flags over a pending slice. Detail: [manual/trickle-runner.md](manual/trickle-runner.md) "Loading what it fetched". | Each run is priced at start from the stage ledger (unpriced, said plainly, when it holds no timing) and asks the overlap table with its own kind; a load's price scales its parse by the payloads fetched since its last load and its index step by the rows those add (an append, or — past the rewrite ceiling — the whole-index rebuild, named in the price), and is unpriced, with the reason, when either part cannot be scaled;its log sits beside its card in `local/runs/`. The owner — a command typed at a terminal — starts any of them; anything else is the loop (`NABU_RUN_BY=loop` declares the loop at a terminal too; it never raises). The loop starts one only under a matching approval in force that the run as priced fits inside; holding none, `--why "one line"` with the limit it asks (`--hours N`; embed / lemma also `--passages`, `--bytes`, `--share PCT --of unembedded`) files a numbered request instead (next rows) — nothing starts, exit 1; without them the refusal says how to ask. The refusal otherwise names the closed or revoked approval, the other scope approved, the spent limit, the live sibling, or the price past the hours left. |
+| `bin/nabu yes N [--hours N] [--passages N] [--bytes N] [--share PCT --of WHOLE] [--standing] [--words "..."]` / `bin/nabu no N` | The owner's answer to the loop's request N. `yes` puts it in force with the limits asked, each form given replacing the asked one; `--standing` keeps it when its job finishes. `no` refuses a waiting request, or cancels an approval in force (a live run under it stops at its next progress check). Each prints one sentence saying what was approved, refused or cancelled. | Owner-only: refused without a terminal (and with `NABU_RUN_BY=loop`). Writes the record through `Nabu::Ops::RunApprovals`, the answer stamped with where it was typed and the date. |
+| `bin/nabu runs requests [--mark] [--closable] [--json]` / `runs release N` | The one list of requests and approvals, by number, under three headings: waiting for the owner's answer (kind, scope, the limit asked, the price when asked, the reason) · in force (used, left; standing marked) · closed since the owner last looked (refused, spent, finished, handed back, cancelled, revoked). Every record says where it came from: the loop or the owner, at a terminal or not, the date; `rake boards:desk` prints the same list. `--mark` stores the owner's look. `--closable` is the carry-over report: the approvals in force the closing rule would close now, and why — closing nothing. `release N` hands an approval in force back (it closes; a live run under it stops at its next progress check). | Read-only except `--mark` (owner-only: at a terminal) and `release` (anyone: it only reduces). An approval closes by itself when a limit is spent or the job it was for finishes (architecture §20): a crawl that reports its cone exhausted, a load that ended succeeded with no backlog left, an embed / lemma / reuse / maintain run that ended succeeded — never a standing one on a finished job. Approvals written before requests existed read as approvals in force carried over, numbered in date order. |
+| `bin/nabu runs approve KIND SCOPE [--hours N] [--passages N] [--bytes N] [--share PCT --of WHOLE] [--standing] --words "..."` / `runs approvals` / `runs revoke N` | The owner's approval of a run nobody requested — the loop may start it, and restart it after a death, for exactly that kind and scope (`local/config/run_approvals/<id>.yml`, numbered: limits, the price announced now, the words verbatim, every run started under it and what it consumed). `approvals` details every record with what was used and what is left; `revoke` ends one (a live run under it stops at its next progress check). | Owner-only: `approve` and `revoke` refuse without a terminal (and with `NABU_RUN_BY=loop`). At least one limit; hours fit every kind, passages embed and lemma (the command's own `--limit`), bytes embed / lemma / reuse (the store's growth), a share embed (`--of unembedded`, measured at the first start and frozen). The tighter limit binds; every run under the approval counts against the same limits. A wider scope or higher limit needs a new approval. |
 | `bin/nabu runs changed [--since ID\|TIME] [--mark]` / `--json` | The cards whose state changed since the stored marker (new cards, moved states, a death), since a time (ISO 8601), or since a card's last event — the session's turn-start read. | Read-only except `--mark`, which stores the marker (`local/runs/read.mark`) after printing. With no marker yet it names every live or queued run. |
 | `bin/nabu runs watch` / `--interval N` / `--once` | Poll the cards and print one line whenever a run's state changes (started, finished with exit status and result line, stopped, cancelled, queued, stopping, died, stalled, overrun); the first poll names every live and queued run. `--once` is the cron/hook check. | Reads only — never signals or restarts. `--once` exits 1 when a run that should be live reads died, stalled or overrun; `runs stop ID` closes a died card so it stops counting. Default interval 60 s. |
 | `bin/nabu runs stop ID` | Stop a live crawl (its stop flag) or a detached load / embed / lemma / reuse / maintain run (SIGINT to its process group — the step in flight is interrupted; re-run to resume); cancel a queued card; close a card that reads `died`. | `--wait SECONDS` (crawl default 90, the others 30). Runs started in a terminal are stopped where they run. |
@@ -1098,17 +1102,28 @@ owner-fired. Three commands, in order, each with what to expect:
    (NULL — never refreshed since the aggregates were backfilled) is
    neither behind nor current, hence the `membership recorded for` count
    beside it. A pre-054 catalog is refused — run `bundle exec rake aggregates:backfill` first.
+   The rebuild also takes this census ITSELF at its start (step 2), so
+   this step is optional; run it when you want a before picture at some
+   other moment. The vector store is measured where it lives
+   (`local/vectors.sqlite3`, or `db/` on a box that has not moved it yet).
 
 2. **Run the rebuild.**
    `bin/nabu rebuild`
    EXPECT, before anything is dropped: `rebuild log → ~/Library/Logs/nabu/rebuild-<stamp>.log`,
    then the preflight — the summed price over the ledger's latest rebuild
    rows (`price: ~<total> summed over <n> of <m> stages`, unpriced stages
-   named, the last completed full run's wall time beside it; a source added
-   since the last full rebuild has no rebuild row and is priced from its
-   heaviest sync load row instead — a first estimate, shown `~4m (sync row)`
-   and counted apart in the price line as `<k> priced from a sync row`; a
-   rebuild row always wins), the disk
+   named, the last completed full run's wall time beside it; a source load
+   is priced from its latest FULL load: its rebuild row, unless a sync
+   after that row loaded at least as many documents as the rebuild row
+   did (the sync run's added + updated) — then that sync's load prices it,
+   shown `~1h06m (full sync load <date>)` and counted apart as `<k> priced
+   from a later full sync load`; a no-change re-sync or a crawl's small
+   slice never prices a load. A source added since the last full rebuild
+   has no rebuild row and is priced from its heaviest sync load row
+   instead — a first estimate, shown `~4m (sync row)` and counted apart in
+   the price line as `<k> priced from a sync row`). Each load's stage line
+   in the log, and the watcher's OVERRUN clock, read the same figure the
+   preflight printed. Then the disk
    line (`need ≈ … available at the drop …`) and `writers: none`, ending
    `verdict: CLEAR`. On a machine with no database yet (a restore, or a
    received copy, §9b) there is nothing to drop, so the disk line reads
@@ -1122,12 +1137,25 @@ owner-fired. Three commands, in order, each with what to expect:
    as on any machine. `bin/nabu rebuild --dry-run` prints the same
    preflight (after the per-source plan) and changes nothing — the way
    to read the price before deciding.
+   Once the preflight is CLEAR, the run takes its own census (`census →
+   local/rebuild/census-<UTC stamp>.json` and its SUMMARY line, in the
+   log; `census: skipped — no catalog to census yet` on a first build; a
+   refused census is said and the run goes on), then drops and replays.
    Then the usual stage lines until the result block.
    Follow it from another terminal with `tail -f` on the printed log path:
    every stage opens with its estimate and closes with its elapsed, and
-   the index watcher's lines (a stall heartbeat after 10 min without a
-   tick; an `OVERRUN` line when a stage passes 2× its estimate, again
-   every 30 min — no kill is armed) land there too.
+   the index watcher's lines (`still in <stage> — no progress tick for
+   <n>m` once a minute while one long statement holds the run silent; a
+   stall heartbeat after 10 min without a tick; an `OVERRUN` line when a
+   stage passes 2× its estimate, again every 30 min — no kill is armed)
+   land there too. The fulltext stage is told source by source:
+   `fulltext index — <P> passages from <N> sources`, then one stage per
+   source (`fulltext index — source k of N: <slug>, <n> passages (library
+   rows a–b of P)`, its ticks counting that source's rows), an index merge
+   as `fulltext index — merging index segments after passage x of P (in
+   source k of N: <slug>)` (the engine's segment detail only under
+   `--verbose`), and a lane's merge by its lane (`cjk bigram lane —
+   merging index segments`).
    - `verdict: BLOCKED` refuses before the drop and names the blocker: a
      writer (the catalog write window's holder, a fetch lock — a sync or
      trickle runner — or a sync/rebuild/index process with its pid) or a
@@ -1141,15 +1169,18 @@ owner-fired. Three commands, in order, each with what to expect:
    `bundle exec rake rebuild:verify`
    EXPECT: one labeled line per check and
    `SUMMARY rebuild:verify — 10 pass, 0 warn, 0 fail, 0 skip in <elapsed>`; exit 0.
-   The two honest WARNs: `stamps` naming weak-identity sources (never
-   stampable — they re-derive on every incremental by design) and
-   `readers` (below); neither fails the rebuild. One honest NOTE: a source
-   whose ONLY stamp drift is `canonical` while its trickle runner is alive
-   (`local/trickle/<slug>.pid` naming a live pid) was crawled after the
-   rebuild stamped it — `stamps` stays PASS, counts it as `moved by a live
-   trickle crawl` and names it (later arrivals load at the source's next
-   sync). Any other drift reason, or a canonical drift with no live
-   runner, still FAILs.
+   The honest WARN: `readers` (below); it does not fail the rebuild. The
+   honest NOTEs, each naming its reason while `stamps` stays PASS: a
+   weak-identity source (never stampable — it re-derives on every
+   incremental by design); a source whose ONLY stamp drift is `canonical`
+   while its trickle runner is alive (`local/trickle/<slug>.pid` naming a
+   live pid), counted as `moved by a live trickle crawl` (later arrivals
+   load at the source's next sync); and a source whose ONLY drift is
+   `canonical` with a sync run started after the rebuild completed (a
+   crawl's own load, any sync), counted as `synced after the rebuild` and
+   naming the run (syncs do not stamp; the next rebuild stamps it). Any
+   other drift reason, or a canonical drift with neither explanation,
+   still FAILs.
    The heavy checks announce their cost before they start (`integrity`:
    `PRAGMA quick_check` reads every page of every db file, and on SQLite
    ≥ 3.44 also runs every FTS5 table's own integrity check inside the
@@ -1170,7 +1201,8 @@ owner-fired. Three commands, in order, each with what to expect:
    cjk/trigram lane coverage), `stamps` (the incremental planner's verdict
    sweep: everything clean), `fold` (the `text_normalized` storage classes
    on a rowid-window sample: no stored fold equal to `text`/`lower(text)`),
-   `sizes` (every db file vs the census), `readers` (no process still holds
+   `sizes` (every db file vs the census, and the vector store at its
+   current place under the same name), `readers` (no process still holds
    a deleted pre-rebuild db file), `integrity`, `inspect`. Any FAIL exits 1
    and names the source or file. A `readers` WARN is a long-lived `nabu
    mcp` still pinning the old files' blocks: its watchdog vacates idle
@@ -1646,13 +1678,9 @@ automatically; no per-release action.
    `gh release create` (step 4) is run only after it passes. The GitHub
    release in step 4 triggers `.github/workflows/demo-release.yml`
    for the halves CI CAN do — the two-arch smoke of the release's own
-   tag and the MCP Registry publish — and its registry-publish job
-   hard-fails ("manifest unknown") until the local push has made the
-   release tag public, so when the release is cut before the push,
-   re-fire that half afterwards:
-   `gh workflow run demo-release.yml -f jobs=registry-publish`. The
-   first live release through this rail (v1.8.0) ran it in exactly
-   that order. The deploy
+   tag, the one-file bundle (`nabu-ancient-corpora-X.Y.Z.mcpb`, packed
+   from `mcpb/` and attached to the release; step 8 tests it) and the
+   MCP Registry publish (step 9). The deploy
    surfaces pin the RELEASED tag, never `:latest`: a `server.json`
    version bump also moves the image tag in `render.yaml`,
    `site/docker-mcp-catalog.yaml`, the README's install + deploy block
@@ -1662,7 +1690,96 @@ automatically; no per-release action.
    `site/_data/mcp.yml` (the MCP page's commands and buttons) —
    `test/site/site_data_test.rb` fails until every surface agrees.
 
-8. **The Glama listing's release:** a Glama release is the listing's
+8. **Test install of the release's bundle — before the listing (owner
+   ruling 2026-12-22).** Every release after 1.9.0: the one-file
+   bundle the workflow attached in step 4 is installed in the Claude
+   desktop app on this machine, asked one question, and removed again,
+   and the box is left exactly as it was. Run it after step 7 (the
+   image is public) and before step 9; a person or the loop replays it
+   as written. `V` is the release number without the `v`:
+
+   1. **A temporary directory, and the release's bundle in it:**
+
+          V=X.Y.Z
+          T=$(mktemp -d -t nabu-mcpb-test)
+          gh release download "v$V" --repo arvicco/nabu \
+            --pattern "nabu-ancient-corpora-$V.mcpb" --dir "$T"
+
+   2. **The box's state, recorded FIRST** (Docker running; if Docker
+      Desktop was not running before the test, note it — it is quit
+      again at the end):
+
+          ls -1 "$HOME/Library/Application Support/Claude/Claude Extensions" \
+            > "$T/before-extensions.txt" 2>/dev/null || : > "$T/before-extensions.txt"
+          docker image ls --digests --format '{{.Repository}}:{{.Tag}} {{.Digest}} {{.ID}}' \
+            | sort > "$T/before-images.txt"
+          docker ps -a --format '{{.ID}} {{.Image}} {{.Names}}' | sort > "$T/before-containers.txt"
+          docker volume ls -q | sort > "$T/before-volumes.txt"
+          docker network ls --format '{{.ID}} {{.Name}}' | sort > "$T/before-networks.txt"
+
+      Also note the extensions the desktop app lists under Settings →
+      Extensions (the folder above is where it keeps them).
+   3. **Install:** `open -a Claude "$T/nabu-ancient-corpora-$V.mcpb"`,
+      accept the install dialog (it warns that the bundle is unsigned —
+      expected: signing needs a certificate in the owner's name), and
+      leave the extension enabled. The first start pulls the release's
+      image unless the box already holds it (step 7's smoke usually
+      leaves it there; it is then used as it is — never removed,
+      re-pulled or re-tagged).
+   4. **One question, the answer read:** in a new chat, ask "Using the
+      Nabu tools, show John 1:1 in the Greek New Testament." The answer
+      is right when it quotes the verse — Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ
+      λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος — from a Nabu tool
+      call (the reply names a passage URN). Any other outcome (the
+      extension does not start, the tool errors, the verse is not
+      quoted from the tool) is a FAIL.
+   5. **Remove everything the test added:** delete the test chat;
+      uninstall the extension (Settings → Extensions → Nabu →
+      Uninstall); then, for each line of the after-state below that is
+      not in the before-state, delete it — a container (`docker rm`), a
+      volume (`docker volume rm`), a network (`docker network rm`), the
+      image (`docker image rm ghcr.io/arvicco/nabu-ancient-corpora:$V`)
+      only when `before-images.txt` does not hold it; an extension
+      folder left behind under the extensions folder (`rm -r` that one
+      folder only). Nothing listed in a before-file is touched. Quit
+      Docker Desktop if it was not running before.
+   6. **Compare the two states:**
+
+          ls -1 "$HOME/Library/Application Support/Claude/Claude Extensions" \
+            > "$T/after-extensions.txt" 2>/dev/null || : > "$T/after-extensions.txt"
+          docker image ls --digests --format '{{.Repository}}:{{.Tag}} {{.Digest}} {{.ID}}' \
+            | sort > "$T/after-images.txt"
+          docker ps -a --format '{{.ID}} {{.Image}} {{.Names}}' | sort > "$T/after-containers.txt"
+          docker volume ls -q | sort > "$T/after-volumes.txt"
+          docker network ls --format '{{.ID}} {{.Name}}' | sort > "$T/after-networks.txt"
+          for k in extensions images containers volumes networks; do
+            diff "$T/before-$k.txt" "$T/after-$k.txt" || echo "STATE DIFFERS: $k"
+          done
+
+      and check that Settings → Extensions lists what it listed before.
+   7. **The verdict, then the temporary directory removed:** the step
+      PASSES only when the answer in 4 was right AND every comparison
+      in 6 is equal (no `STATE DIFFERS` line). Record the verdict (the
+      answer's first line and the comparison) in the release's notes
+      of record, then `rm -rf "$T"`. A FAIL stops the rail here: step 9
+      is not run and the listing stays as it was until the bundle is
+      fixed and this step passes.
+
+9. **The MCP Registry listing (`server.json`).** The workflow's
+   registry-publish job publishes `server.json` to the official MCP
+   Registry. Today it runs on the release event itself (step 4) and
+   hard-fails ("manifest unknown") until the local push has made the
+   release tag public, so when the release is cut before the push,
+   re-fire it afterwards:
+   `gh workflow run demo-release.yml -f jobs=registry-publish`. The
+   first live release through this rail (v1.8.0) ran it in exactly
+   that order. From the release whose `server.json` first offers the
+   bundle beside the container, the job runs only after step 8 has
+   passed for that release: the same change that adds the bundle to
+   `server.json` takes the job off the release event, and it is fired
+   by hand with the command above.
+
+10. **The Glama listing's release:** a Glama release is the listing's
    OWN containerized build (their build spec installs Ruby into
    Glama's Debian base and starts `bin/nabu mcp` through their
    proxy) — it is NOT produced by the GitHub release. The admin

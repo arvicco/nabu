@@ -65,9 +65,13 @@ module Nabu
       STALL_FACTOR = 5
       # const: announced-price multiples after which a live run reads overrun
       OVERRUN_FACTOR = 2
-      # The environment variable a starter sets to declare itself ("loop");
-      # anything else, or nothing, is the owner.
+      # The environment variable a starter at a terminal may set to declare
+      # itself the loop ("loop"). It only LOWERS: no value of it makes a
+      # command without a terminal the owner's.
       STARTER_ENV = "NABU_RUN_BY"
+      # The default probe of "is this command typed at a terminal?" — its
+      # standard input is one. The suite injects its own (terminal_probe=).
+      TERMINAL = -> { $stdin.tty? }
 
       # One card as read: +state+ is the READ state (queued / running /
       # stalled / overrun / stopping / died / finished / stopped /
@@ -110,12 +114,27 @@ module Nabu
 
       def self.dir(local_dir) = File.join(local_dir, DIRNAME)
 
-      # Who is starting this run: the declared starter ($NABU_RUN_BY=loop),
-      # else the owner — the owner-fired kinds (rebuild, trickle) are the
-      # owner's by rule unless a starter says otherwise.
-      def self.started_by(env: ENV)
-        value = env.fetch(STARTER_ENV, "").to_s.strip
-        STARTERS.include?(value) ? value : "owner"
+      class << self
+        # The "typed at a terminal?" probe (a callable → true/false);
+        # the suite sets its own so no test reads the real standard input.
+        attr_writer :terminal_probe
+
+        def terminal_probe = @terminal_probe || TERMINAL
+      end
+
+      # Is this command typed at a terminal (its standard input is one)?
+      def self.at_terminal?(terminal: terminal_probe) = terminal.call ? true : false
+
+      # Who is starting this run (architecture §20, "Who is calling"): the
+      # owner only when the command is typed at a terminal; everything
+      # else — a scheduled job, a detached child, a chat window's `!`
+      # command, an agent's shell — is the loop. NABU_RUN_BY=loop declares
+      # the loop from a terminal too; it can lower rights, never raise them.
+      # (A detached child never asks: it inherits its card's starter.)
+      def self.started_by(env: ENV, terminal: terminal_probe)
+        return "loop" if env.fetch(STARTER_ENV, "").to_s.strip == "loop"
+
+        at_terminal?(terminal: terminal) ? "owner" : "loop"
       end
 
       def self.iso(time) = time&.utc&.iso8601

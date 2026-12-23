@@ -127,6 +127,16 @@ Give **exactly one** of:
   keeps only attestations whose token gloss contains it — `lemma` "דבר" +
   `gloss` "word" separates BHSA's consonantal homograph from "speak".
   `gloss` WITHOUT `lemma` (and no `query`) is the gloss lane — see below.
+  With `lemma`, an optional `sort: "date"` serves the page oldest first
+  instead of in passage order: each document sits in the century the lemma
+  card (`nabu lemma`) gives it — the midpoint of its dated envelope — then
+  by its own dated row, and each hit carries a present-only `date` object
+  `{span, basis, century}` (`basis` the date class: `composition`,
+  `artifact`, `edition`, `silver`…; an undated document's hit has all three
+  null). Attestations in undated documents sort last and the `note` counts
+  them; it also cautions when hits rest on automatic (silver)
+  lemmatization. `sort` is refused with `near`, `scan`, `count` or a
+  `query`.
 - `similar_to` — a passage urn: its **semantic** neighbours instead of a text
   search (P93-5), read from the local vector store that `nabu embed` builds
   ([embed.md](embed.md)) — other witnesses of a verse, passages saying the
@@ -145,7 +155,9 @@ tokens, reads tighter). With a `lemma` anchor the lemma first expands to its
 attested surface forms, so `lemma: "λέγω", near: "κύριος"` finds `τάδε λέγει
 κύριος`. Both matched terms are bracketed in the returned snippet.
 Cross-passage adjacency is out (the passage is the unit); `near` does not
-compose with `morph`.
+compose with `morph`. The document filters below compose with `near` too;
+when they thin a `lemma` anchor's first window, its matches are walked on in
+corpus order (bounded, the note saying so when the bound stops the walk).
 
 Optional `lang` (ISO-639-3), `license` (exact class), `limit` (default 10, max
 50). Optional `source` (one source slug) and `axis` (a research axis from
@@ -174,8 +186,12 @@ absent). When the filter ran, the response carries a present-only
 degrades to plain search with a present-only `word_grain_note` mirroring the
 CLI note — never an error.
 
-Optional document-grain filters (text search only, refused with
-`lemma`/`near`): `from`/`to`/`century` — signed historical years over the
+Optional document-grain filters (with `query`, `lemma` and `near` alike —
+since the 2026-12-23 bump; before it `lemma`/`near` refused them): a `lemma`
+under them is read document-first (the lemma rollup names the sources
+holding the lemma, their documents are filtered, and only those documents'
+attestations are checked), so a dated lemma page is one bounded read:
+`from`/`to`/`century` — signed historical years over the
 document timeline; `date_basis` (P123-4, the CLI `--date-basis` parity) —
 a comma list of `artifact`/`composition`/`edition`/`silver`, keeping only
 documents whose primary dated row is of one of those classes (an unknown
@@ -199,7 +215,7 @@ lists the classes); `facets` — the CLI's repeatable `--facet NAME=PATTERN`
 as an object of facet name → pattern (`{"subject": "왕실-%"}`), every pair
 required, any facet at document or passage grain, value or ref matched
 case-insensitively with LIKE patterns passing through, at most 8 pairs;
-composes with `kind` (both hold), text search only.
+composes with `kind` (both hold).
 
 Further **lanes** replace the ranked text search (contract bump
 2026-10-22, plus the gloss lane 2026-11-05 and the annotations lane 2026-11-07 — the CLI flags they mirror, the same query classes, the same
@@ -335,7 +351,43 @@ KWIC concordance over the same search machinery (P8-3): one row per hit as
 left context / matched keyword / right context, located in the pristine
 edition text, in corpus order. Give exactly one of `query`/`lemma`; optional
 `lang`, `license`, `limit` (default 10, max 50), `width` (context characters
-per side, default 40, max 120).
+per side, default 40, max 120). A lemma row's keyword is the inflected form
+the passage attests; a quoted phrase (or unquoted words standing together in
+the line) is the keyword whole.
+
+Contract additions (2026-12-23, all additive — no existing key changed):
+
+- **Total.** Every payload carries `total` (the matching passages, one row
+  per passage) and `total_bounded`. The concordance reads up to 2,000
+  matches in corpus order; past that the total is exact only when one index
+  count answers it (a text query under `lang`/`source`/`axis` alone, with
+  restricted classes included), and otherwise `total_bounded: true` marks it
+  as a floor. The restricted license classes are held out of the total as
+  they are of the rows unless `include_restricted`.
+- **Filters** — `source`, `axis`, `from`, `to`, `century`, `date_basis`,
+  `place`, `script`, `kind`, `facets`, `lect`: nabu_search's own arguments,
+  resolved by the same helpers with the same refusals. Every one composes
+  with `query` and `lemma` alike (2026-12-23, the same day: a `lemma` with
+  `from`/`to`/`century`/`date_basis`/`place`/`script`/`kind`/`facets`/`lect`
+  was first refused, and now answers with the meaning those filters have on
+  nabu_search's lemma lane). A filter the lemma concordance does not take
+  is still refused by name; of nabu_concord's arguments, none is.
+- **Order** — `sort`: `left1`/`left2`/`right1`/`right2` (the first/second
+  word before/after the keyword; `left`/`right` alias the first), `date`
+  (the document's primary date, earliest first, undated last), `source`.
+  Present-only `sort` key on a sorted payload. A `lemma` concordance sorted
+  by `date` (unsampled) whose matches overflow the 2,000 read is read in the
+  lemma's own date order, so its rows are the oldest attestations.
+- **Sample** — `sample` (1–50 rows drawn from the matches read, replacing
+  `limit`) and `seed` (only with `sample`; the same seed over the same
+  library gives the same rows). The payload names the `seed` used.
+- **Take away** — `format` (`csv`|`jsonl`): the shown rows serialized under
+  a present-only `export` key, the same serializer as the CLI's `--out`
+  (`Query::ConcordExport`).
+- **Manifest** — every payload carries `manifest`: the query or lemma, the
+  filters, the sort, sample and seed, the library state (`id`, `recorded`
+  date), `total`, `total_bounded`, the date and the Nabu version — what a
+  citation of the concordance needs. A cut walk adds present-only `notes`.
 
 ### `nabu_align`
 
@@ -709,10 +761,14 @@ state, and what is excluded by default. Each source also carries its
 architecture §16) — a 1–3 sentence account of what the shelf holds, served
 by default because the library's own metadata is useful context for
 deciding where to search. Takes no arguments. The counts are read from
-the precompiled aggregates — `source_stats` (plus one query bounded by the
-licence-overridden documents) and `dictionary_stats` for the per-source
+the precompiled aggregates — `source_stats` (its licence-override passage
+counts included, migration 065) and `dictionary_stats` for the per-source
 `entries` and the `dictionary_entries` total (a source whose dictionaries
-carry no stats row yet is counted live) — never a corpus scan.
+carry no stats row yet is counted live) — never a corpus scan. A source whose
+stats row predates the override passage counts (NULL until `rake
+builders:override_passages` or the next rebuild fills it) has its overridden
+documents' passages counted live, as before; the payload is the same either
+way, only the time differs.
 
 The `languages` counts are one row per language: the stored spellings of a
 language (`en`/`eng`, `fr`/`fra`, a script-qualified `ara-Syrc`) fold under
@@ -997,7 +1053,13 @@ keys now registry codes) and added its `languages_stored` key naming the
 stored codes each folded row sums; the 2026-12-21 bump added nabu_define's
 `meaning` key (additive — the CLI's `define --meaning`, one of
 `lemma`/`root`/`meaning` required at call time; the meaning answer is its
-own payload shape; pinned in `test/mcp/tools_meaning_test.rb`).
+own payload shape; pinned in `test/mcp/tools_meaning_test.rb`); the
+2026-12-23 bump let nabu_search's document filters (`from`/`to`/`century`/
+`date_basis`/`place`/`kind`/`facets`/`lect`/`script`) compose with `lemma`
+and `near`, where they used to be refused (the refusal said the dated corpus
+was not lemmatized; the dated literary corpus is), widened `scan`'s filter
+set for a lemma to them, and added the `sort` key (additive — the CLI's
+`--sort date`, lemma only; each match gains a present-only `date` object).
 Live MCP servers serve the old schema until restarted.
 
 | Capability | CLI surface | MCP tool | Status |
@@ -1035,19 +1097,21 @@ Live MCP servers serve the old schema until restarted.
 | Meter search facet | `search --meter CODE [--meter-pattern PATTERN]` (P45-5) | `nabu_search` `meter`/`meter_pattern` — text mode only, refusal parity with lemma/near; the honesty note (source layer named, empty layer explained) rides the free-text `note` | **added P45-5** (pinned; no frozen payload key changed) |
 | Tibetan word-grain search | `search --words` (P54-4) | `nabu_search` `words` — text mode only, refusal parity with lemma/near; present-only `word_grain` key when the filter ran, present-only `word_grain_note` when it degraded (non-Tibetan query / nabu-data not synced) | **added P54-4** (pinned; additive keys only, flag-off byte-identical) |
 | `--lang` on search/concordance | `search`/`concord` `--lang` | `nabu_search` / `nabu_concord` `lang` | parity (pinned P8) |
-| Source / axis scoping | `search --source SLUG`, `search --axis NAME[,NAME…]` (every search path; `nabu sense --source`) | `nabu_search` `source` / `axis` — the same `Query::SourceScope` resolution and refusals (unknown slug/axis → `isError` naming the valid set), threaded into text, lemma, `near`, and the fuzzy/translations/annotations/gloss lanes; the sense lane takes `source` only (the CLI's `nabu sense` has no `--axis`); refused with `similar_to` (the CLI's `--similar` composes with `--lang`/`--limit` only and refuses every other filter by name). `concord` has no `--source` on the CLI and `Query::Concord` no source filter, so `nabu_concord` carries none | **added 2026-11-10** (pinned) |
+| The concordance's total, sort, sample, filters and taking away | `concord --sort --sample --seed --out --format` and the document filters (`--from/--to/--century/--date-basis/--place/--kind/--type/--facet/--lect/--script/--loans`) | `nabu_concord` `total`/`total_bounded`, `sort`, `sample`/`seed`, `format` → `export`, `manifest`, and the filter arguments nabu_search declares (no `loans`/`type`: nabu_search has neither) | **added 2026-12-23** (pinned both sides) |
+| Source / axis scoping | `search --source SLUG`, `search --axis NAME[,NAME…]` (every search path; `nabu sense --source`) | `nabu_search` `source` / `axis` — the same `Query::SourceScope` resolution and refusals (unknown slug/axis → `isError` naming the valid set), threaded into text, lemma, `near`, and the fuzzy/translations/annotations/gloss lanes; the sense lane takes `source` only (the CLI's `nabu sense` has no `--axis`); refused with `similar_to` (the CLI's `--similar` composes with `--lang`/`--limit` only and refuses every other filter by name). `concord --source`/`--axis` and `nabu_concord` `source`/`axis` (2026-12-23) ride the same resolution | **added 2026-11-10** (pinned; concord 2026-12-23) |
 | Unknown arguments | Thor rejects an undeclared option | every tool refuses an argument its schema does not declare — one server-side check in `Tools#call` keyed off the schema's `properties`, an `isError` naming the unknown argument(s) and the valid ones (MCP transports do not enforce `additionalProperties`) | **added 2026-11-10** (pinned per tool) |
 | `--lang`/`langs` on intertext/cognates | `parallels --lang`, `cognates --langs` | `nabu_parallels` `lang`, `nabu_cognates` `langs` | parity (pinned P15) |
 | Shelf-language scoping | `define --lang`, `etym --lang` | `nabu_define` / `nabu_etym` `lang` (define's enum live-derived) | parity (pinned P35-6) |
 | `list SOURCE --lang` implying the mode (P44-r1) | `nabu list` | — | documented gap (subsumed by the list gap above; the filters themselves exist on every MCP tool that lists passages) |
-| Refusal parity | date/place × lemma/near refused; near × morph refused; morph without lemma refused | same refusals, as `isError` the model can self-correct | parity (pinned P13-6/P14-8/P15-2) |
+| Refusal parity | near × morph refused; morph without lemma refused; sort outside a lemma page refused (date/place × lemma/near composes since the 2026-12-23 bump) | same refusals, as `isError` the model can self-correct | parity (pinned P13-6/P14-8/P15-2; 2026-12-23) |
+| Lemma date order | `search --lemma FORM --sort date`, `lemma FORM --earliest N` | `nabu_search` `lemma` + `sort: "date"` — present-only `date` per match, the undated count and the silver caution in the `note` | **added 2026-12-23** (pinned) |
 | Availability semantics after the `wired:` rename (P44-r4) | registry `wired:` drives `list`/`status` visibility | `nabu_status` — sources default to the enabled set; the frozen payload key stays **`enabled`**, mirroring `wired`; no payload byte changed | parity (pinned P44-3: `enabled` key asserted, `"wired"` asserted absent) |
 | The sign desk | `nabu signs URN\|TEXT [--lang] [--dialect etcsl] [--json]` (P53-2) | `nabu_signs` — the same `Query::Signs`, the payload IS the CLI's frozen `--json` contract (one serializer); bounded lines with an honest note; lane-off (no canonical/osl) answers the sync-hint note like the CLI's refusal | **added P53-2** — new tool, read-only; urn mode passes the restricted-exclusion gate |
 | The reference normalizer | `nabu clarify QUERY [--limit]` (2026-10-22; the local desk shows restricted material too) | `nabu_clarify` — `Query::Clarify` over the catalog urn indexes + the fulltext clarify lane | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
 | Parallels score decomposition | `nabu parallels URN --explain [--long]` (2026-10-22: shared rows printed, zero rows counted by status, listed with `--long`) | `nabu_parallels` `explain: true` — `Query::ParallelsExplain` | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
 | Tibetan word-segmented rendering | `nabu show <urn> --segmented` (P54-2) | `nabu_show` `segmented: true` — present-only `segmented` key per passage record (`Query::Show#segmented_text`, one serializer); not-applicable calls carry `segmentation_note` | **added P54-2** (pinned, incl. the flag-off byte-identical case) |
-| Lect (nabu-lects) search filter | `search --lect LECT-ID` (P57-4) | `nabu_search` `lect` — text mode only, refusal parity with lemma/near; resolution-level filter (Nabu::Lects, prefix semantics), errors naming the module when nabu-lects is not synced | **added P57-4** (pinned; no frozen payload key changed) |
-| Facet filters by name | `search --facet NAME=PATTERN`, `define --facet NAME=PATTERN` (repeatable, AND) | `nabu_search` / `nabu_define` `facets` — an object of name → pattern; search: text mode only, refusal parity with lemma/near, composes with `kind` | **added** (pinned; additive param, no payload key changed) |
+| Lect (nabu-lects) search filter | `search --lect LECT-ID` (P57-4) | `nabu_search` `lect` — query, lemma and near (since 2026-12-23); resolution-level filter (Nabu::Lects, prefix semantics), errors naming the module when nabu-lects is not synced | **added P57-4** (pinned; no frozen payload key changed) |
+| Facet filters by name | `search --facet NAME=PATTERN`, `define --facet NAME=PATTERN` (repeatable, AND) | `nabu_search` / `nabu_define` `facets` — an object of name → pattern; search: query, lemma and near (since 2026-12-23), composes with `kind` | **added** (pinned; additive param, no payload key changed) |
 | Entry facets / etymon ascent on the card | `define` "facets:" and "etymon:" lines, `etym` "etymon:" line | not served — `nabu_define` / `nabu_etym` payloads unchanged | **documented gap** — a payload key would change the frozen shape |
 
 ---

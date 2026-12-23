@@ -6,8 +6,9 @@ module Nabu
   module Ops
     # The idle-approval probe (`rake boards:check`; INFORMATIONAL — notes
     # only, never a failure). A run approval the owner wrote is a standing
-    # order: an approval in force (not revoked) under which no run has
-    # ever started, for a scope that is not complete, is owed work and
+    # order: an approval in force (not waiting, refused or closed) under
+    # which no run has ever started, for a scope that is not complete, is
+    # owed work and
     # gets one NOTE line naming it. Read through the approvals gateway
     # (RunApprovals#all), nothing else.
     #
@@ -29,7 +30,7 @@ module Nabu
       def run
         return Report.new(skipped: true, notes: []) unless Dir.exist?(@approvals.dir)
 
-        idle = @approvals.all.select { |approval| !approval.revoked? && approval.runs.empty? }
+        idle = @approvals.all.select { |approval| approval.in_force? && approval.runs.empty? }
         notes = idle.reject { |approval| @complete.call(approval.kind, approval.scope) }.map do |approval|
           "run approval #{approval.id} (#{approval.kind} #{approval.scope}) is in force and no run has started " \
             "under it"

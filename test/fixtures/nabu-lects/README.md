@@ -7,6 +7,21 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-12-23 (nineteenth cut)** — the 2026-12-20 entry
+  (tir Tigrinya and tig Tigre under sem; codemap zsm → ms, ti → tir)
+  and the 2026-12-21 entry: the Hittite stages hit:old, hit:mid and
+  hit:neo, Old Aramaic arc:old (band to -700), the Manichaean Middle
+  Persian variety pal/man, Old Serbian sr:old, Malay's Glottocode
+  corrected to stan1306; codemap oht → hit:old, htx → hit:mid,
+  nei → hit:neo, oar → arc:old, xmn → pal/man, omn → lab. The library
+  side: the Manichaean Reader's pal and the Law French books' roa take
+  the new nodes by override, and the Old Serbian charters' posture
+  names sr:old. 379 → 381 anchors, 202 → 207 stages, 50 → 51
+  varieties, 312 → 320 codemap rows. Copied verbatim from
+  canonical/nabu-lects (commit `3dfbf979c07b`, `main`). `lects.yml`
+  sha256 `e01c428a8c76c9bb5475e452a5cb54fcb9b932d2414d1b006461019b66238fc6`;
+  `codemap.yml` sha256
+  `78d50cb9b64749ac4cec7cf4484029d451c0f7f6880ce28b6b0d101103e1af5f`.
 - **Retrieved 2026-12-20 (eighteenth cut)** — the 2026-12-18 entry:
   the Palaeohispanic languages (xib Iberian, txr Tartessian, xce
   Celtiberian, xls Lusitanian), xaq Aquitanian under the new family euq

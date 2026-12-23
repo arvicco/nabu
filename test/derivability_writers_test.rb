@@ -467,8 +467,13 @@ class DerivabilityWritersTest < Minitest::Test
   # ops/scenario_run writes its dated scenario tally into the
   # caller-named output path (`rake scenarios:run`) — both the
   # runner/caller-named-output law kind, generated reports, never a
-  # permanent folder's state.
+  # permanent folder's state. cli/query/concord writes `nabu concord
+  # --out FILE`: the reader's export of the concordance lines (CSV or
+  # JSON Lines) and FILE.manifest.json beside it, at the path the reader
+  # names — the caller-named-output law kind, a reader's take-away,
+  # nothing under db/ or the three permanent folders.
   WRITER_ALLOWLIST = %w[
+    nabu/cli/query/concord.rb
     nabu/backup/generations.rb
     nabu/store/text_normalized_diet.rb
     nabu/ops/rebuild_census.rb nabu/ops/db_snapshot.rb
@@ -652,9 +657,10 @@ class DerivabilityWritersTest < Minitest::Test
   # (boards:check's idle-approval note); ops/reconstruction/carry
   # closes the open runs of a box-transfer COPY's approvals (carry_open_runs!)
   # and names one crawl source's approval files for a scoped copy;
-  # ops/desk_report only reads (the desk report's idle/stopped approvals
-  # section).
-  RUN_APPROVAL_OPENERS = %w[nabu/cli/runs.rb nabu/ops/desk_report.rb nabu/ops/long_runs.rb
+  # ops/desk_report only reads (the desk report's approvals section: the
+  # one list and the idle/stopped notes); cli/answers drives the owner's
+  # `yes N` / `no N` (the gateway's owner-only answers).
+  RUN_APPROVAL_OPENERS = %w[nabu/cli/answers.rb nabu/cli/runs.rb nabu/ops/desk_report.rb nabu/ops/long_runs.rb
                             nabu/ops/reconstruction/carry.rb nabu/ops/run_approval_check.rb
                             nabu/ops/run_roster.rb nabu/ops/trickle.rb].freeze
 

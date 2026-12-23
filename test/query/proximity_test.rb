@@ -308,5 +308,45 @@ module Query
       refute_empty query.run(query: "arma", near: "cano", limit: 1)
       assert_nil query.incomplete_hint, "no catalog-side filter was active"
     end
+
+    # -- the document filters compose with proximity -------------------------
+
+    # +undated+ undated passages of λέγω (εἶπε) near κύριε first in corpus
+    # order, then one in a document dated 450–400 BCE (the real UD grc
+    # PROIEL form εἶπας).
+    def seed_dated_proximity(undated: 1)
+      plain = make_document(urn: "urn:d:plain")
+      undated.times do |index|
+        make_passage(plain, urn: "urn:d:plain:#{index}", text: "εἶπε κύριε", sequence: index,
+                            lemmas: [%w[λέγω εἶπε]])
+      end
+      dated = make_document(urn: "urn:d:dated")
+      make_passage(dated, urn: "urn:d:dated:1", text: "εἶπας κύριε", sequence: 0, lemmas: [%w[λέγω εἶπας]])
+      @catalog[:document_axes].insert(document_id: dated.id, not_before: -450, not_after: -400,
+                                      date_class: "composition", axis_source: "test")
+      rebuild!
+    end
+
+    def test_a_date_window_composes_with_both_anchors
+      seed_dated_proximity
+      assert_equal %w[urn:d:dated:1], prox(lemma: "λέγω", near: "κύριε", from: -500, to: -300).map(&:urn)
+      assert_equal %w[urn:d:dated:1], prox(query: "εἶπας", near: "κύριε", from: -500).map(&:urn)
+      assert_empty prox(lemma: "λέγω", near: "κύριε", from: 1)
+      assert_equal %w[urn:d:dated:1], prox(lemma: "λέγω", near: "κύριε", date_basis: "composition").map(&:urn)
+    end
+
+    # A lemma anchor whose first window is all undated: the filtered walk
+    # reads on in corpus order and finds the dated match.
+    def test_a_lemma_anchor_walks_past_a_window_the_filters_emptied
+      seed_dated_proximity(undated: 12)
+      query = Nabu::Query::Proximity.new(catalog: @catalog, fulltext: @fulltext, walk_page: 5)
+      assert_equal %w[urn:d:dated:1], query.run(lemma: "λέγω", near: "κύριε", to: -1, limit: 1).map(&:urn)
+      assert_nil query.incomplete_hint
+
+      capped = Nabu::Query::Proximity.new(catalog: @catalog, fulltext: @fulltext, walk_page: 5, walk_ceiling: 5)
+      assert_empty capped.run(lemma: "λέγω", near: "κύριε", to: -1, limit: 1)
+      assert_match(/filtered walk read the first 5 matches/, capped.incomplete_hint.to_s,
+                   "a cut walk says so, never a clean-looking empty page")
+    end
   end
 end

@@ -37,12 +37,16 @@ module Nabu
     # 2026-12-20 eighteenth cut carried the Palaeohispanic, Vasconic and
     # Burmese nodes and the alias wave — xib, txr, xce, xls, euq, xaq,
     # tbq-lob, tbq-brm, my, the euq:pro and tbq-lob:pro stages: 370 → 379
-    # anchors, 200 → 202 stages, 296 → 312 codemap).
+    # anchors, 200 → 202 stages, 296 → 312 codemap; the 2026-12-23
+    # nineteenth cut carried Tigrinya and Tigre, the Hittite, Old Aramaic and
+    # Old Serbian stages and the Manichaean Middle Persian variety — tir,
+    # tig, hit:old/mid/neo, arc:old, sr:old, pal/man: 379 → 381 anchors,
+    # 202 → 207 stages, 50 → 51 varieties, 312 → 320 codemap).
     module RegistryCensus
-      ANCHORS = 379
-      STAGES = 202
-      VARIETIES = 50
-      CODEMAP_ROWS = 312
+      ANCHORS = 381
+      STAGES = 207
+      VARIETIES = 51
+      CODEMAP_ROWS = 320
 
       # The one-line census rendering shared by status/list surfaces.
       LINE = [

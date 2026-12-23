@@ -339,6 +339,9 @@ module Nabu
       print_define_overview(lookup)
       print_define_results(lemma, lookup.entries, catalog: catalog)
       print_define_hidden(lookup, cap: per_dictionary)
+      # A precompiled form table absent or stale: the answer stands, and
+      # the card names the whole-file read it paid for (Query::FormTables).
+      lookup.hints.each { |hint| say "note: #{hint}" }
     ensure
       catalog&.disconnect
       fulltext&.disconnect
@@ -453,18 +456,34 @@ module Nabu
       grain). FORM folds like `search --lemma`; --lang scopes to one
       language (every stored spelling of the code).
 
+      --earliest N prints, after the span line, the N earliest attesting
+      PASSAGES themselves — oldest first, each document in the century the
+      card gives it, then by its dated row — each with its date and the
+      date's basis (composition, artifact, edition, silver estimate…) and a
+      caution where the reading rests on automatic (silver) lemmatization.
+      Attestations in undated documents sort last and are counted. The
+      same order as `search --lemma FORM --sort date`.
+
         nabu lemma hostis --lang lat
         nabu lemma λόγος --lang grc
+        nabu lemma λόγος --lang grc --earliest 5
     HELP
     option :lang, type: :string, aliases: ["--language"], banner: "CODE",
                   desc: "Scope to one language (lat, grc…; --language is an alias)"
+    option :earliest, type: :numeric, banner: "N",
+                      desc: "Print the N earliest attesting passages (date and basis on each) instead of the curve"
     def lemma(form)
+      earliest = options[:earliest]&.to_i
+      raise Thor::Error, "lemma: --earliest takes a positive count" if earliest && !earliest.positive?
+
       config = Nabu::Config.load
       catalog = open_catalog(config)
       raise Thor::Error, "lemma: no catalog — run nabu sync or nabu rebuild" if catalog.nil?
 
       result = Nabu::Query::LemmaProfile.new(catalog: catalog).run(form, language: options[:lang])
-      print_lemma_profile(result)
+      return print_lemma_profile(result) unless earliest
+
+      print_lemma_earliest(result, config: config, catalog: catalog, limit: earliest)
     ensure
       catalog&.disconnect
     end
@@ -517,6 +536,56 @@ module Nabu
       end
 
       def dated_centuries(count) = "#{count} dated #{count == 1 ? 'century' : 'centuries'}"
+
+      # `lemma FORM --earliest N`: the card's span line, then the N earliest
+      # attesting passages (LemmaSearch sort: :date — the curve's own
+      # century buckets), each with its date and basis; the undated count
+      # and the silver caution close it.
+      def print_lemma_earliest(result, config:, catalog:, limit:)
+        rollup_status_error("lemma", result.status)
+        if result.status == :unattested
+          return say "lemma #{result.form}#{" [#{result.language}]" if result.language}: not attested in " \
+                     "the lemma rollup (gold or silver)"
+        end
+
+        say "lemma #{result.form}#{scope_label(result)} — #{lemma_span(result)}"
+        fulltext = open_fulltext(config)
+        unless fulltext&.table_exists?(Nabu::Store::Indexer::LEMMA_TABLE)
+          raise Thor::Error, "lemma: --earliest reads the lemma index — none here (run nabu sync or nabu rebuild)"
+        end
+
+        searcher = Nabu::Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
+        hits = searcher.run(result.form, lang: result.language, limit: limit, sort: :date)
+        say "  earliest #{hits.size} attesting #{hits.size == 1 ? 'passage' : 'passages'}, oldest first:"
+        hits.each do |hit|
+          tier = hit.tier == "gold" ? "" : " [#{hit.tier}]"
+          say "  #{hit.urn}#{" [#{hit.language}]" if hit.language}#{tier}  #{earliest_date(hit.date)}  " \
+              "#{hit.lemma} → #{hit.surface_forms}"
+          say "    #{display_text(truncate_line(hit.text), hit.language)}"
+        end
+        print_earliest_footer(hits, searcher.undated_count)
+      ensure
+        fulltext&.disconnect
+      end
+
+      def earliest_date(date)
+        return "undated" if date.nil? || !date.dated?
+
+        "#{date.span || Nabu::Timeline.century_label(date.century)} (#{date.date_class || 'artifact'})"
+      end
+
+      def print_earliest_footer(hits, undated)
+        if undated.to_i.positive?
+          say "  #{commafy(undated)} attesting #{undated == 1 ? 'passage sits' : 'passages sit'} in undated " \
+              "documents and #{undated == 1 ? 'sorts' : 'sort'} after every dated one"
+        end
+        silver = hits.count { |hit| hit.tier == "silver" }
+        return if silver.zero?
+
+        say "  caution: #{silver} of #{hits.size} rest on automatic (silver) lemmatization — check the reading " \
+            "before citing one as an early attestation (`search --lemma … --sort date --gold-only` keeps " \
+            "verified annotation only)"
+      end
 
       def scope_label(result)
         result.language ? " [#{result.language}]" : " [#{result.languages.join(', ')}]"

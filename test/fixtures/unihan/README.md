@@ -5,11 +5,13 @@ rules; the early backlog's P32-4). Every kept line is **byte-verbatim** upstream
 data; only the codepoint SET was trimmed.
 
 - **Upstream:** `https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip`
-  (8,518,517 bytes, sha256
+  at retrieval (8,518,517 bytes, sha256
   `f7a48b2b545acfaa77b2d607ae28747404ce02baefee16396c5d2d7a8ef34b5e`,
   Last-Modified `Mon, 18 Aug 2025 15:51:14 GMT` = **Unicode 17.0.0**,
-  in-file date stamp `2025-07-24`). NB `/latest/` moves with each annual
-  Unicode release — re-check the version headers at any refresh.
+  in-file date stamp `2025-07-24`). The adapter is pinned to the
+  versioned release URL `https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip`
+  since 2026-12-23 (the same 8,518,517 bytes and Last-Modified), because
+  `/latest/` moved to 18.0.
 - **Retrieved:** 2026-07-19 (whole zip; the two member files below unpacked
   and trimmed).
 - **License (verbatim, unicode.org/license.txt, read 2026-07-19):**

@@ -1053,9 +1053,12 @@ and placed by the register's own fields.
 
 `bokselskap` carries Norwegian on past the Middle Ages: the digital
 editions of Det norske språk- og litteraturselskap (bokselskap.no),
-**449 editions / 613,000 passages** read from the publisher's own TEI
-files — the medieval ballads (heroic and troll, legend, nature-myth,
-historical, knightly and jesting ballads), Snorri's kings' sagas and
+**460 editions / about 660,000 passages** read from the publisher's own
+TEI files — Magnus Lagabøte's town law, hird law and church law of the
+1270s in the National Library's critical editions, the medieval ballads
+(heroic and troll, legend, nature-myth, historical, knightly and jesting
+ballads), the Nidaros missal and breviary of 1519 in their Latin,
+Snorri's kings' sagas and
 Njála in Norwegian, the Reformation chroniclers and Absalon Pederssøn
 Beyer's diary, Petter Dass, Holberg and Wessel, Wergeland, Collett,
 Asbjørnsen and Moe's folk tales and legends, Bjørnson, Ibsen, Lie,
@@ -1067,7 +1070,7 @@ dated by its letters' own datelines. Qvigstad's Sami tales and legends
 from Varanger stand in their Northern Sami text beside the Norwegian
 translation, and French passages carry their own language. One
 document per edition, in the editions' own spelling, the editors'
-introductions and apparatus left out: 449 of the site's 484 editions.
+introductions and apparatus left out: 460 of the site's 484 editions.
 Used with the written permission of Bokselskap (9 December 2026),
 credited beside every passage to Bokselskap and each edition's
 editors; not republished.
@@ -2952,14 +2955,16 @@ transliteration, transcription and a translation, line by line, dated by
 the editors. Upstream lists 152: one is served empty and two carry no
 text line. CC BY-NC-SA 4.0.
 
-**`glossga`** — **108,459 entries**: the Glossarium Græco-Arabicum
+**`glossga`** — **82,033 entries**: the Glossarium Græco-Arabicum
 (Gerhard Endreß, Rüdiger Arnzen, Yury Arzhanov; Berlin-Brandenburg
 Academy), a dictionary shelf of how the translators of the eighth to
-tenth centuries rendered Greek into Arabic, word by word, from 80 Greek
+tenth centuries rendered Greek into Arabic, word by word, from 64 Greek
 works (Aristotle, Galen, Hippocrates, Dioscorides, Euclid, Ptolemy,
 Plotinus, Proclus and others). Each entry: the Greek word and its phrase
 with its place in the Greek text, the Arabic word in Arabic script with
 its root, its phrase and place in the Arabic edition, the translator.
+Upstream serves 108,459 records: the 26,426 not held have no Greek word
+— 18,598 file cards whose Arabic side alone was filled in, 7,828 empty.
 `nabu define δεξιός --dictionary glossga`. CC BY 4.0.
 
 **`ceipp-rongorongo`** — **25 objects / 314 lines / 15,273 coded

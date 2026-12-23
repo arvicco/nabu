@@ -207,12 +207,10 @@ module Nabu
       # source's license_class; each override class carries its stored count.
       # Passage grain starts from the same base — all of a source's live
       # passages and their per-language split attributed to the source's
-      # class — and then applies the override CORRECTION:
-      # license_overrides_json stores doc counts only (no passage counts, no
-      # language split), so one live query bounded by overridden live docs
-      # (probe-scale: 9,725 docs / ~290K passages against 62.8M, measured
-      # sub-second) moves each overridden document's live passages from the
-      # source-class bucket to the override-class bucket, per language.
+      # class — and then applies the override CORRECTION, which moves each
+      # overridden document's live passages from the source-class bucket to
+      # the override-class bucket, per language, from the stored counts
+      # (migration 065; see apply_override_correction).
       def stats_census(catalog)
         classes = catalog[:sources].select_hash(:id, :license_class)
         documents = Hash.new(0) # {effective class => live doc count}
@@ -244,32 +242,34 @@ module Nabu
         end
       end
 
-      # The O(overrides) correction: live passages of live overridden docs,
-      # grouped by (source, override class, passage language). The withdrawn
-      # filter is the SAME two-level rule the stats derivation applies (doc
-      # withdrawn in the id-subquery, passage withdrawn in the outer scope),
-      # so the moved counts match exactly what the base attribution included.
-      # SHAPE (the P41-r2 lesson, measured live at 62.8M): grouping through
-      # the passages⋈documents join made the planner drive from the passages
-      # side — 64.5s. Scoping join-free (an id-subquery membership filter,
-      # grouped by document only, class attribution folded in Ruby off the
-      # tiny doc map) plans as per-document index probes: 7.8s, the honest
-      # floor for touching ~290K scattered rows at read time. Retiring even
-      # that cost means write-time override splits in source_stats
-      # (migration 020) — a flagged P43 candidate, not a read-path trick.
+      # The override correction: the live passages of live overridden docs,
+      # by (source, override class, passage language), moved from the
+      # source-class bucket to the override-class bucket. Migration 065
+      # stores exactly those counts on each stats row (written by the stats
+      # derivation and kept by the loader), so the correction is a sum over
+      # a few dozen rows. A row still NULL (not derived yet), or a catalog
+      # predating 065, keeps the live read for its sources
+      # (SourceStats.live_override_passages — the same two-level withdrawn
+      # rule as the derivation, so the moved counts match what the base
+      # attribution included). That live read was 7.8 s at 9,725 overridden
+      # documents and 44 s at 1.29 million.
       def apply_override_correction(catalog, classes, passages)
-        overridden = catalog[:documents].exclude(license_override: nil).where(withdrawn: false)
-        doc_map = overridden.select_hash(:id, %i[source_id license_override])
-        catalog[:passages]
-          .where(withdrawn: false, document_id: overridden.select(:id))
-          .group(:document_id, :language)
-          .select_group(:document_id, :language)
-          .select_append { count.function.*.as(:n) }
-          .each do |row|
-            source_id, override = doc_map.fetch(row[:document_id])
-            passages[classes.fetch(source_id)][row[:language]] -= row[:n]
-            passages[override][row[:language]] += row[:n]
+        stored = Store::SourceStats.override_passages(catalog)
+        underived = stored&.filter_map { |source_id, counts| source_id if counts.nil? }
+        live = if underived.nil? then Store::SourceStats.live_override_passages(catalog)
+               elsif underived.empty? then {}
+               else Store::SourceStats.live_override_passages(catalog, source_ids: underived)
+               end
+        [stored&.compact || {}, live].each do |by_source|
+          by_source.each do |source_id, by_class|
+            by_class.each do |override, languages|
+              languages.each do |language, n|
+                passages[classes.fetch(source_id)][language] -= n
+                passages[override][language] += n
+              end
+            end
           end
+        end
       end
 
       # Fold the composed buckets into the frozen payload shape, mirroring

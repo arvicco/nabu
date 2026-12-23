@@ -22,8 +22,10 @@ ebl:
   # citable Zenodo snapshot 10.5281/zenodo.10018951 (2023-10-18,
   # fragments.json 73.9 MB, sha256-pinned; the live Fragmentarium had
   # 37,296 fragments at scout time — the deposit packages the 23,289
-  # TRANSLITERATED ones). The sanctioned ebl.lmu.de/api/fragments/
-  # retrieve-all endpoint (4-8 min/batch) is the OWNER-FIRED refresh
+  # TRANSLITERATED ones). The sanctioned ebl.badw.de/api/fragments/
+  # retrieve-all endpoint (the project's host since its move from
+  # ebl.lmu.de, which still answered on 2026-12-23; 4-8 min/batch) is
+  # the OWNER-FIRED refresh
   # channel ONLY — documented, never automated. LICENSE CONFLICT recorded
   # verbatim in the manifest: JOHD 10.5334/johd.148 License section says
   # CC BY-NC-SA 4.0 for fragments.json, the Zenodo field says cc-by-4.0 —
