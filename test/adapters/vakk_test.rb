@@ -218,7 +218,7 @@ module Adapters
       assert_equal "Nabu::Adapters::Vakk", entry["adapter"]
       assert_equal true, entry["wired"], "wired 2026-10-28: crawl complete, first full parse on census"
       assert_equal "manual", entry["sync_policy"]
-      assert_equal %w[baltic], entry["axes"]
+      assert_equal %w[baltic uralic], entry["axes"]
       assert_equal "silver", entry["lemma_tier"]
       assert_equal "nc", Nabu::Adapters::Vakk.manifest.license_class
       assert_includes Nabu::Adapters::Vakk.manifest.license, "Licence CC - BY - NC"
