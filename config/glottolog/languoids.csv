@@ -1,0 +1,778 @@
+id,parent_id,level,iso639P3code,name
+aequ1239,umbr1253,dialect,xae,Aequian
+afro1255,,family,,Afro-Asiatic
+akka1240,east2678,language,akk,Akkadian
+alba1267,clas1257,family,sqi,Albanian
+alts1234,nort3175,family,,Altsächsisch
+amha1244,sout3078,family,,Amharic-Argobba
+amha1245,amha1244,language,amh,Amharic
+anat1257,indo1319,family,,Anatolian
+anci1242,cent2404,language,grc,Ionic-Attic Ancient Greek
+anci1244,hebr1246,language,hbo,Ancient Hebrew
+anci1245,arab1394,language,xna,Ancient North Arabian
+anci1248,uncl1493,language,xlg,Ancient Ligurian
+anci1250,tran1282,dialect,,Ancient Gaulish
+angl1258,norm1245,dialect,xno,Anglo-Norman
+angl1264,nort3175,family,,Anglo-Frisian
+angl1265,angl1264,family,,Anglic
+apab1234,midl1245,family,,Apabhramsic
+arab1394,cent2236,family,,Arabian
+arag1245,unsh1234,language,arg,Aragonese
+aram1259,nort3165,family,,Aramaic
+arch1247,oldi1245,dialect,,Archaic Irish (7th century)
+arch1248,egyp1246,dialect,,Archaic Egyptian
+arme1241,clas1257,family,,Armenic
+astu1244,west2838,family,,Asturo-Leonese
+astu1245,astu1244,language,ast,Asturian-Leonese-Cantabrian
+atla1278,,family,,Atlantic-Congo
+aust1305,,family,,Austroasiatic
+aust1307,,family,,Austronesian
+aves1237,iran1269,language,ave,Avestan
+awad1243,awad1245,language,awa,Awadhi
+awad1245,east2726,family,,Awadhic
+awet1245,mawe1252,family,,Aweti-Guarani
+azte1234,cora1261,family,,Aztec
+bact1239,cent2318,language,xbc,Bactrian
+bada1263,tami1291,family,,Badaga-Kannada
+bali1277,mala1545,family,,Bali-Sasak-Sumbawa
+bali1278,bali1277,language,ban,Balinese
+balt1263,clas1257,family,,Balto-Slavic
+bant1294,benu1247,family,,Bantoid
+basq1248,,language,eus,Basque
+benu1247,volt1241,family,,Benue-Congo
+benu1248,benu1247,family,,Benue-Congo Plateau
+benu1249,benu1248,family,,West-Central Benue-Congo Plateau
+biha1245,shau1239,family,,Bihari
+bodi1256,sino1245,family,,Bodic
+bodi1257,bodi1256,family,,Bodish
+brah1256,nort2698,language,brh,Brahui
+brah1260,sino1245,family,,Brahmaputran
+braj1242,hary1239,language,bra,Braj
+braz1247,macr1272,family,,Brazil-Portugal Portuguese
+bret1244,bret1245,language,bre,Breton
+bret1245,midd1379,family,,Bretonic
+bryt1239,insu1254,family,,Brythonic
+bulg1262,mace1252,language,bul,Bulgarian
+burm1262,uncl1508,language,pyx,Burma Pyu
+burm1265,sino1245,family,,Burmo-Qiangic
+burm1266,lolo1265,family,,Burmish
+camu1235,uncl1493,language,xcc,Camunic
+cana1267,nort3165,family,,Canaanite
+cari1274,mily1239,language,xcr,Carian
+caro1242,macr1274,language,cal,Carolinian
+cast1243,west2838,family,,Castilic
+celt1247,celt1248,language,xce,Celtiberian
+celt1248,clas1257,family,,Celtic
+cent1989,khme1253,language,khm,Central Khmer
+cent2047,mand1431,family,,Central Mande
+cent2060,ocea1241,family,,Central Pacific linkage
+cent2217,east2680,family,,Central Eastern Aramaic
+cent2236,west2786,family,,Central Semitic
+cent2240,west2390,family,,Central Western Saamic
+cent2251,daic1237,family,,Central-Southwestern Tai
+cent2258,west2809,family,,Central Nahuatl
+cent2276,micr1243,family,,Central Micronesian
+cent2283,oila1234,family,,Central Oil
+cent2290,nucl1749,family,,Central Trukic
+cent2298,solo1260,family,,Central Northern Outlier Polynesian-East Polynesian
+cent2317,iran1269,family,,Central Iranian PBS
+cent2318,cent2317,family,,Central Iranian PB
+cent2329,neva1234,family,,Central Finnic
+cent2346,late1253,family,,Central Tibetan
+cent2404,east2798,family,,Central Greek
+cent2427,ital1287,family,,Central Italian Romance
+chad1250,afro1255,family,,Chadic
+chag1247,uygh1241,language,chg,Chagatai
+cham1312,mala1545,language,cha,Chamorro
+cham1327,mala1554,family,,Aceh-Chamic
+cham1328,cham1330,family,,Cham
+cham1330,cham1327,family,,Chamic
+chol1283,chor1272,language,,Cholti
+chol1286,west2865,family,,Cholan-Tzeltalan
+chol1287,chol1286,family,,Cholan
+chor1272,chol1287,family,,Chorti-Cholti
+chuk1271,,family,,Chukotko-Kamchatkan
+chur1257,east2269,language,chu,Church Slavic
+chuu1238,mort1238,language,chk,Chuukese
+cisa1237,cisa1238,language,xcg,Cisalpine Gaulish
+cisa1238,nucl1715,family,,Cisalpine Celtic
+clas1249,arme1241,language,xcl,Classical-Middle Armenian
+clas1250,cent2258,language,nci,Classical Nahuatl
+clas1252,east2680,language,syc,Classical Syriac
+clas1253,mand1468,language,myz,Classical Mandaic
+clas1254,oldm1245,language,xct,Classical Tibetan
+clas1255,sini1245,family,,Classical-Middle-Modern Sinitic
+clas1256,clas1249,dialect,,Classical Armenian
+clas1257,indo1319,family,,Classical Indo-European
+clas1258,sans1269,dialect,cls,Classical Sanskrit
+coas1317,nort3209,family,,Coastal NEC Bantu
+coas1319,finn1317,family,,Coastal Finnic
+comm1245,turk1311,family,,Common Turkic
+cont1248,midd1375,family,,Continental Indo-Aryan
+cont1249,tgbc1234,family,,Continental Transalpine Celtic
+copt1239,egyp1245,language,cop,Coptic
+cora1261,sout3136,family,,Corachol-Aztecan
+core1254,maya1287,family,,Core Mayan
+corn1251,midd1379,language,cor,Cornish
+crim1256,west1472,family,,Crimean Tatar-Urum
+crim1257,crim1259,language,crh,Crimean Tatar
+crim1259,crim1256,family,,Crimeaic
+croa1245,east2821,dialect,hrv,Croatian Standard
+cuma1241,crim1257,dialect,qwm,Cuman
+cune1239,luvi1235,language,xlu,Cuneiform Luwian
+czec1258,czec1260,language,ces,Czech
+czec1260,west2792,family,,Czech-Slovak
+daci1234,uncl1527,language,xdc,Dacian
+dagh1238,nakh1245,family,,Daghestanian
+daic1237,daic1238,family,,Daic
+daic1238,kamt1241,family,,Daic-Beic
+dalm1243,dalm1244,language,dlm,Dalmatian
+dalm1244,ital1286,family,,Dalmatian Romance
+dani1285,sout3248,language,dan,Danish
+dhiv1236,sinh1245,language,div,Dhivehi
+drav1251,,family,,Dravidian
+dumi1241,uppe1413,language,dus,Dumi
+dutc1256,glob1241,language,nld,Dutch
+earl1246,oldi1245,dialect,,Early Goidelic (to 4th century)
+earl1248,diya1235,dialect,,Early Babylonian
+earl1249,midd1372,dialect,,Early Middle Korean
+east1426,slav1255,family,,East Slavic
+east2269,sout3147,family,,Eastern South Slavic
+east2280,balt1263,family,,Eastern Baltic
+east2291,lowg1239,family,,Greater East Low German
+east2303,east2781,language,,Archaic Finnish Swedish
+east2445,cent2060,family,,Tokalau Fijian
+east2446,east2445,family,,Eastern Fijian
+east2449,cent2298,family,,East Polynesian
+east2557,otom1299,family,,Eastern Otomanguean
+east2678,semi1276,family,,East Semitic
+east2680,midd1367,family,,Eastern Aramaic
+east2712,mala1545,family,,Eastern Malayo-Polynesian
+east2714,roma1334,family,,Eastern Romance
+east2719,kira1253,family,,Eastern Kiranti
+east2726,shau1239,family,,Eastern Hindi
+east2727,lahn1241,family,,Eastern Panjabic
+east2731,narr1281,family,,East Bantu
+east2734,mode1265,family,,Eastern Goidelic
+east2764,cent2290,family,,Eastern Trukic
+east2768,arme1241,family,,Eastern-Western Armenian
+east2780,nort3266,family,,East-Central Swedic
+east2781,east2780,family,,East Swedic
+east2798,gree1276,family,,South Greek
+east2805,germ1287,family,,East Germanic
+east2821,news1236,dialect,,Eastern Herzegovinian Shtokavian
+east2865,nort3361,family,,Eastern Romanian
+east2895,east2449,family,,East Polynesian Distal
+east2896,east2449,family,,East Polynesian Proximal
+east2909,tupi1275,family,,Eastern Tupian
+ebla1238,east2678,language,xeb,Eblaite
+edom1234,anci1244,dialect,xdm,Edomite
+egyp1245,afro1255,family,,Egyptian
+egyp1246,egyp1245,language,egy,Egyptian (Ancient)
+elam1244,,language,elx,Elamite
+elli1239,nucl1485,family,,Ellicean
+elym1237,uncl1493,language,xly,Elymian
+epig1241,chol1287,language,emy,Epigraphic Mayan
+esto1258,cent2329,language,ekk,Estonian
+eteo1236,uncl1493,language,ecr,Eteocretan
+eteo1240,uncl1493,language,ecy,Eteocypriot
+ethi1244,west2786,family,,Ethiosemitic
+etru1241,,language,ett,Etruscan
+fali1291,lati1262,language,xfa,Faliscan
+fare1245,east2895,family,,Far East Polynesian
+faro1244,icel1246,language,fao,Faroese
+fars1254,mode1259,family,,Farsic-Caucasian Tat
+fars1255,fars1254,family,,Farsic
+fiji1243,viwa1234,language,fij,Fijian
+finn1317,ural1272,family,,Finnic
+finn1318,nucl1717,language,fin,Finnish
+fior1236,ital1282,dialect,,Old Italian
+fran1264,oldd1237,dialect,frk,Old Frankish
+fris1239,angl1264,family,,Frisian
+fula1264,peul1234,family,ful,Fula
+gali1258,gali1263,language,glg,Galician
+gali1263,west2838,family,,Galician Romance
+gall1280,nort3208,family,,Gallo-Rhaetian
+geez1241,ethi1244,language,gez,Geez
+geor1252,kart1248,family,,Georgian-Zan
+geor1253,geor1252,family,,Georgic
+germ1287,clas1257,family,,Germanic
+gilb1244,cent2276,language,gil,Gilbertese
+glob1239,macr1273,family,,Global French
+glob1241,mode1257,family,,Global Dutch
+glob1243,uppe1464,family,,Global German
+glob1245,mode1251,family,,Global Javanese
+goid1240,insu1254,family,,Goidelic
+goth1244,east2805,language,got,Gothic
+grae1234,clas1257,family,,Graeco-Phrygian
+grea1276,quic1274,family,,Greater Quichean
+grea1285,east2719,family,,Tamar
+gree1276,grae1234,family,,Greek
+guja1252,guja1256,language,guj,Gujarati
+guja1255,apab1234,family,,Gujarati-Rajasthani
+guja1256,guja1255,family,,Gujaratic
+gutn1238,nort3266,language,,Archaic Gutnish
+hadr1235,sayh1236,language,xhd,Hadrami
+hary1239,west2812,family,,Haryanvic
+hatt1246,,language,xht,Hattic
+haus1257,west2718,language,hau,Hausa
+hawa1245,east2896,language,haw,Hawaiian
+hebr1245,hebr1246,language,heb,Modern Hebrew
+hebr1246,cana1267,family,,Hebrewic
+hemi1234,osca1245,dialect,xhr,Hernican
+hibe1235,oldi1245,dialect,ghc,Hiberno-Scottish Gaelic
+hier1240,luvi1235,language,hlu,Hieroglyphic Luwian
+high1286,high1289,family,,Upper German
+high1289,west2793,family,,High German
+hima1249,sino1245,family,,Himalayish
+hitt1242,anat1257,language,hit,Hittite
+hons1234,japa1256,family,,Honshu
+hung1274,hung1287,language,hun,Hungarian
+hung1287,ural1272,family,,Hungaric
+hurr1239,,family,,Hurro-Urartian
+hurr1240,hurr1239,language,xhu,Hurrian
+iber1250,,language,xib,Iberian
+icel1246,west2805,family,,Icelandic-Faroese
+icel1247,icel1246,language,isl,Icelandic
+illy1234,uncl1493,language,xil,Illyrian
+impe1234,lati1263,family,,Imperial Latin
+impe1235,impe1236,language,arc,Imperial Aramaic (700-300 BCE)
+impe1236,aram1259,family,,Imperial-Middle-Modern Aramaic
+indo1319,,family,,Indo-European
+indo1320,clas1257,family,,Indo-Iranian
+indo1321,indo1320,family,,Indo-Aryan
+indo1322,shau1239,family,,Indo-Aryan Central zone
+indo1324,cont1248,family,,Indo-Aryan Northwestern zone
+indo1325,cont1248,family,,Indo-Aryan Southern zone
+insu1254,tgbc1234,family,,Insular Celtic
+iran1269,iran1271,family,,Iranian
+iran1271,indo1320,family,,Iranian-Nuristani
+irig1241,sout3163,language,iri,Irigwe
+iris1253,mode1265,language,gle,Irish
+ital1282,cent2427,language,ita,Italian
+ital1284,clas1257,family,,Italic
+ital1285,roma1334,family,,Italo-Western Romance
+ital1286,ital1285,family,,Italo-Dalmatian
+ital1287,ital1286,family,,Italian Romance
+itel1242,kamc1243,language,itl,West Itelmen
+japa1256,japo1237,family,,Japanesic
+japa1258,hons1234,family,,Japan-Taiwan Japanese
+japo1237,,family,,Japonic
+java1253,mala1545,family,,Javanesic
+java1254,glob1245,language,jav,Javanese
+jewi1240,nort3241,language,tmr,Jewish Babylonian Aramaic (ca. 200-1200 CE)
+jing1259,brah1260,family,,Jingpho-Luish
+jude1257,fars1255,language,jpr,Judeo-Persian
+jurc1239,manc1250,language,juc,Jurchen
+juti1236,sout3248,language,jut,Jutish
+kajk1237,west2804,language,kjv,Kajkavian
+kamc1243,chuk1271,family,,Kamchatkan
+kamt1241,taik1256,family,,Kam-Tai
+kann1255,kann1259,family,,Nuclear Kannadoid
+kann1259,bada1263,family,,Kannadoid
+kara1464,west1472,language,kdr,Karaim
+kare1335,lado1234,language,krl,Karelian
+kart1248,,family,,Kartvelian
+kask1240,uncl1493,language,zsk,Kaskean
+kawi1241,java1253,language,kaw,Kawi
+kekc1242,grea1276,language,kek,Q'eqchi'
+kham1300,east2719,family,,Khambu
+khin1240,dagh1238,language,kjj,Khinalug
+khme1253,aust1305,family,,Khmeric
+khot1251,saka1298,language,kho,Khotanese
+khwa1238,sogd1248,language,xco,Khwarezmian
+kipc1239,kipc1240,family,,Kipchak
+kipc1240,comm1245,family,,Kipchak-Turkestan
+kira1253,maha1306,family,,Kiranti
+kita1247,mong1349,language,zkt,Kitan
+kogu1234,uncl1493,language,zkg,Koguryo
+koin1234,cent2404,family,,Koineic Greek
+kond1294,sout3139,family,,Konda-Kui
+kond1295,kond1294,language,kfc,Konda-Dora
+kore1280,kore1284,language,kor,Korean
+kore1284,,family,,Koreanic
+kosr1238,kosr1239,language,kos,Kosraean
+kosr1239,micr1243,family,,Kosraean-Nauruan
+kulu1252,kham1300,family,,Kulungic
+kulu1253,kulu1252,language,kle,Kulung (Nepal)
+ladi1251,sout3200,language,lad,Ladino
+lado1234,nort3282,family,,Ladogan
+lahn1241,sind1278,family,,Greater Panjabic
+lakk1252,dagh1238,language,lbe,Lak
+laot1235,sput1235,family,,Lao-Thai
+late1251,oldc1244,dialect,,Late Han Chinese
+late1252,lati1261,dialect,,Late Latin
+late1253,tibe1276,family,,Late Old Tibetan
+late1254,angl1265,family,,Later Anglic
+late1255,west2815,language,,Late Palestinian Aramaic
+late1256,egyp1246,dialect,,Late Egyptian
+late1257,diya1235,dialect,,Late Babylonian
+late1258,midd1372,dialect,,Late Middle Korean
+lati1261,impe1234,language,lat,Latin
+lati1262,ital1284,family,,Latino-Faliscan
+lati1263,lati1262,family,,Latinic
+latv1249,east2280,language,lav,Latvian
+lech1241,west2792,family,,Lechitic
+lemn1237,uncl1493,language,xle,Lemnian
+lepo1240,cisa1238,language,xlp,Lepontic
+limb1266,grea1285,language,lif,Limbu
+lite1248,clas1255,language,lzh,Classical Chinese
+lith1251,east2280,language,lit,Lithuanian
+loho1238,uppe1412,family,,Lohorung-Yamphu
+lolo1265,burm1265,family,,Lolo-Burmese
+lowg1239,midd1345,family,,Low German
+lule1254,lule1256,language,smj,Lule Saami
+lule1256,cent2240,family,,Lule-Pite Saami
+lusi1235,uncl1536,language,xls,Lusitanian
+luvi1234,luvo1235,family,,Luvic
+luvi1235,luvi1234,family,,Luvian
+luvo1234,anat1257,family,,Luvo-Lydian
+luvo1235,luvo1234,family,,Luvo-Palaic
+lyci1241,lyco1239,language,xlc,Lycian A
+lyco1238,luvi1234,family,,Lyco-Carian
+lyco1239,lyco1238,family,,Lyco-Sidetic
+lydi1241,luvo1234,language,xld,Lydian
+mace1250,mace1252,language,mkd,Macedonian
+mace1252,east2269,family,,Macedo-Bulgarian
+macr1270,west2793,family,,Macro-Dutch
+macr1271,merc1242,family,,Macro-English
+macr1272,gali1263,family,,Macro-Portuguese
+macr1273,cent2283,family,,Macro-French
+macr1274,sata1238,family,,Macro-Carolinian
+maha1305,indo1325,language,pmh,Maharastri Prakrit
+maha1306,hima1249,family,,Mahakiranti
+mala1464,mala1541,language,mal,Malayalam
+mala1538,mala1554,family,,Malayic
+mala1541,tami1298,family,,Malayalamoid
+mala1545,aust1307,family,,Malayo-Polynesian
+mala1554,mala1545,family,,Malayo-Chamic
+manc1250,tung1282,family,,Manchu-Jurchen
+manc1251,manc1250,family,,Manchu-Xibe
+manc1252,manc1251,language,mnc,Manchu
+mand1415,mand1471,language,cmn,Mandarin Chinese
+mand1431,west2780,family,,Manding-Kpelle
+mand1432,cent2047,family,,Manding-Jogo
+mand1433,mand1432,family,,Manding-Vai
+mand1434,mand1433,family,,Manding-Mokole
+mand1435,mand1434,family,,Manding
+mand1436,west2499,language,mnk,Mandinka
+mand1468,east2680,family,,Macro-Mandaic
+mand1469,,family,,Mande
+mand1471,nort3155,family,,Mandarinic
+manx1243,east2734,language,glv,Manx
+maor1246,maor1247,language,mri,Maori
+maor1247,sout3383,family,,Maoric
+mara1378,mode1268,language,mar,Marathi
+mara1416,indo1325,family,,Marathic
+mara1422,mara1416,family,,Marathi-Konkani
+marr1267,osca1245,dialect,umc,Marrucinian
+mars1253,umbr1253,dialect,ims,Marsian
+mars1254,west2844,language,mah,Marshallese
+mawe1252,east2909,family,,Maweti-Guarani
+maya1287,,family,,Mayan
+medi1250,lati1261,dialect,,Medieval Latin
+medi1251,koin1234,language,,Medieval Greek
+merc1242,late1254,family,,Middle-Modern English
+mero1237,,language,xmr,Meroitic
+mess1244,uncl1527,language,cms,Messapic
+micr1243,ocea1241,family,,Micronesian
+midd1316,stan1290,dialect,frm,Middle French
+midd1317,merc1242,language,enm,Middle English
+midd1318,midd1345,language,gml,Middle Low German
+midd1321,midd1347,language,dum,Middle Dutch
+midd1322,esto1258,dialect,,Middle Estonian
+midd1332,copt1239,dialect,,Middle Egypt
+midd1343,midd1349,language,gmh,Middle High German
+midd1344,midd1354,language,ltc,Middle Chinese
+midd1345,alts1234,family,,Middle-Modern Low German
+midd1347,macr1270,family,,Middle-Modern Dutch
+midd1349,high1286,family,,Middle-Modern High German
+midd1350,apab1234,language,,Late Middle Indo-Aryan
+midd1351,mong1329,language,xng,Middle Mongol
+midd1352,sout3157,family,,Middle-Modern Persian
+midd1354,clas1255,family,,Middle-Modern Sinitic
+midd1359,bret1244,dialect,xbm,Middle Breton
+midd1360,oldi1245,dialect,mga,Middle Irish (10-12th century)
+midd1363,oldw1239,dialect,wlm,Middle Welsh
+midd1364,clas1249,dialect,axm,Middle Armenian
+midd1366,midd1367,language,,Middle Aramaic
+midd1367,impe1236,family,,Middle-Modern Aramaic
+midd1369,egyp1246,dialect,,Middle Egyptian
+midd1370,diya1235,dialect,,Middle Babylonian
+midd1371,assy1242,dialect,,Middle Assyrian
+midd1372,kore1280,dialect,okm,Middle Korean
+midd1375,indo1321,family,,Middle-Modern Indo-Aryan
+midd1376,cent1989,dialect,xhm,Middle Khmer
+midd1379,sout3176,family,,Middle-Modern Southwestern Brythonic
+midd1380,corn1251,dialect,cnx,Middle Cornish
+midl1245,cont1248,family,,Midlands Indo-Aryan
+mily1238,mily1239,language,imy,Milyan
+mily1239,lyco1238,family,,Milyan-Carian
+mina1279,sayh1236,language,inm,Minaean
+mino1236,uncl1493,language,omn,Minoan
+moab1234,anci1244,dialect,obm,Moabite
+mode1248,nucl1783,language,ell,Modern Greek
+mode1251,java1253,family,,Modern Javanese
+mode1257,midd1347,family,,Modern Dutch
+mode1258,midd1349,family,,Modern High German
+mode1259,midd1352,family,,Modern Southwestern Iranian
+mode1264,fris1239,family,,Modern West Frisian
+mode1265,goid1240,family,,Modern Goidelic
+mode1266,koin1234,family,,Modern Koineic Greek
+mode1268,oldm1248,family,,Modern Marathi
+momb1256,swah1254,family,,Mombasa-Lamu-Inland Swahili
+mong1329,mong1349,family,,Mongolic
+mong1349,,family,,Mongolic-Khitan
+moni1258,aust1305,family,,Monic
+mort1238,east2764,family,,Mortlockese-Trukese
+moza1249,unsh1234,language,mxi,Mozarabic
+mran1234,sout3159,family,,Mranmaic
+myce1241,east2798,language,gmy,Achaean Greek
+mysi1239,phry1239,dialect,yms,Mysian
+nakh1245,,family,,Nakh-Daghestanian
+naqi1236,burm1265,family,,Na-Qiangic
+narr1281,sout3152,family,,Narrow Bantu
+neva1234,coas1319,family,,Neva
+newa1245,maha1306,family,,Newaric
+newa1246,newa1247,language,new,Kathmandu Valley Newari
+newa1247,newa1245,family,,Newar
+news1236,shto1241,dialect,,New Shtokavian
+nile1239,nubi1251,family,,Nile Nubian
+niue1239,tong1324,language,niu,Niuean
+nobi1239,nile1239,family,,Nobiin Nubian
+norm1245,stan1290,dialect,,Normand
+nort1401,uncl1493,language,nrp,North Picene
+nort2627,east2291,language,nds,Eastern Low German
+nort2671,cent2240,language,sme,North Saami
+nort2698,drav1251,family,,North Dravidian
+nort3146,atla1278,family,,North-Central Atlantic
+nort3152,germ1287,family,,Northwest Germanic
+nort3155,midd1354,family,,Northern Chinese
+nort3160,nort3152,family,,North Germanic
+nort3165,cent2236,family,,Northwest Semitic
+nort3175,west2793,family,,North Sea Germanic
+nort3177,cent2318,family,,Northwestern Iranian
+nort3180,nort3326,family,zha,Northern Daic
+nort3203,east2731,family,,Northeast Savanna Bantu
+nort3208,shif1234,family,,Northwestern Shifted Romance
+nort3209,nort3203,family,,Northeast Coastal Bantu
+nort3241,cent2217,family,,North-Eastern Neo-Aramaic
+nort3246,nucl1485,family,,Northern Outlier Polynesian-East Polynesian
+nort3266,nort3160,family,,North Scandinavian
+nort3282,neva1234,family,,North Finnic
+nort3326,daic1237,family,,Northern Daic-Sek
+nort3361,east2714,family,,Northern Romanian
+nort3424,kipc1239,family,,Northwest Kipchak
+norw1258,west2805,language,nor,Norwegian
+norw1259,norw1258,dialect,nob,Norwegian Bokmål
+norw1262,norw1258,dialect,nno,Norwegian Nynorsk
+nubi1251,,family,,Nubian
+nucl1235,east2768,language,hye,Eastern Armenian
+nucl1301,west2406,language,tur,Turkish
+nucl1302,geor1253,language,kat,Georgian
+nucl1310,nucl1811,language,mya,Burmese
+nucl1485,poly1242,family,,Nuclear Polynesian
+nucl1643,japa1258,language,jpn,Japanese
+nucl1715,celt1248,family,,Nuclear Celtic
+nucl1717,nort3282,family,,Nuclear Finnish
+nucl1749,truk1243,family,,Nuclear Trukic
+nucl1769,oghu1243,family,,Nuclear Oghuz
+nucl1783,mode1266,family,,Nuclear Modern Greek
+nucl1806,mala1538,family,,Nuclear Malayic
+nucl1811,mran1234,family,,Nuclear Mranmaic
+nucl1823,east2446,family,,Nuclear Eastern Fijian
+numi1241,uncl1493,language,nxm,Numidian
+occi1239,occi1240,language,oci,Occitan
+occi1240,sout3183,family,,Occitanic
+ocea1241,east2712,family,,Oceanic
+oghu1243,comm1245,family,,Oghuz
+oila1234,gall1280,family,,Oil
+olda1245,aram1259,language,oar,Old Aramaic-Sam'alian
+olda1246,olda1245,dialect,,Old Aramaic (up to 700 BCE)
+olda1247,akka1240,dialect,,Old Akkadian
+olda1248,assy1242,dialect,,Old Assyrian
+oldb1235,nucl1811,language,obr,Old Burmese
+oldb1248,oldc1252,dialect,obt,Old Breton
+oldb1249,diya1235,dialect,,Old Babylonian
+oldc1244,sini1245,language,och,Old Chinese
+oldc1247,copt1239,dialect,,Old Coptic
+oldc1251,stan1289,dialect,,Old Catalan
+oldc1252,sout3176,language,oco,Old South-West British
+oldc1253,czec1258,dialect,,Old Czech
+oldc1254,oldc1252,dialect,,Old Cornish
+oldc1255,cham1328,language,ocm,Old Cham
+oldd1237,macr1270,language,odt,Old Dutch-Old Frankish
+oldd1238,oldd1237,dialect,,Old Dutch
+oldd1239,dani1285,dialect,,Old Danish
+olde1238,angl1265,language,ang,Old English (ca. 450-1100)
+olde1240,oldn1244,dialect,,Old East Norse
+olde1242,egyp1246,dialect,,Old Egyptian
+oldf1239,oila1234,language,fro,Old French (842-ca. 1400)
+oldf1241,fris1239,language,ofs,Old Frisian
+oldg1234,geor1253,language,oge,Old Georgian
+oldh1241,high1286,language,goh,Old High German (ca. 750-1050)
+oldh1242,hung1287,language,ohu,Old Hungarian
+oldi1245,goid1240,language,sga,Early Irish
+oldi1246,oldi1245,dialect,,Old Irish (8-9th century)
+oldj1239,japa1256,language,ojp,Old Japanese
+oldk1249,khme1253,language,okz,Old Khmer
+oldk1250,kann1255,language,qkn,Old Kannada
+oldl1238,lati1263,language,qbb,Old Latin
+oldl1240,lith1251,dialect,olt,Old Lithuanian
+oldm1242,moni1258,language,omx,Old Mon
+oldm1243,mala1538,language,omy,Old Malay
+oldm1244,oldm1248,language,omr,Old Marathi
+oldm1245,bodi1257,family,,Early Old Tibetan
+oldm1247,bryt1239,family,,Old-Modern Welsh
+oldm1248,mara1422,family,,Old-Modern Marathi
+oldn1244,west2805,language,non,Old Norse
+oldn1245,nobi1239,language,onw,Old Nubian
+oldn1246,oldn1244,dialect,nrn,Old Norn
+oldo1234,osse1245,language,oos,Old Ossetic
+oldp1253,occi1240,language,pro,Old Provençal
+oldp1254,sout3157,language,peo,Old Persian (ca. 600-400 B.C.)
+oldp1256,poli1260,dialect,,Old Polish
+oldp1257,port1283,dialect,,Old Portuguese
+oldr1238,east1426,language,orv,Old Russian
+oldr1239,rapa1245,dialect,,Old Rapa
+olds1249,cast1243,language,osp,Old Spanish
+olds1250,alts1234,language,osx,Old Saxon
+olds1252,swed1254,dialect,,Old Swedish
+olds1253,shto1241,dialect,,Old Shtokavian
+oldt1248,tami1299,language,oty,Old Tamil
+oldt1249,telu1265,language,,Old Telugu
+oldu1238,comm1245,language,oui,Old Turkic
+oldu1239,oldu1238,dialect,,Old Uyghur
+oldw1239,oldm1247,language,owl,Old-Middle Welsh
+oldw1240,oldn1244,dialect,,Old West Norse
+oldw1241,oldw1239,dialect,,Old Welsh
+osca1245,sabe1249,language,osc,Oscan
+osse1243,osse1245,family,,Modern Ossetic
+osse1245,iran1269,family,,Ossetic
+otom1299,,family,,Otomanguean
+otto1234,nucl1301,dialect,ota,Ottoman Turkish
+paek1234,uncl1493,language,pkc,Paekche
+pael1234,osca1245,dialect,pgn,Paelignian
+pahl1241,midd1352,language,pal,Pahlavi
+pala1331,luvo1235,language,plq,Palaic
+pala1344,mala1545,language,pau,Palauan
+pale1261,late1255,dialect,jpa,Jewish Palestinian Aramaic
+pali1273,biha1245,language,pli,Pali
+panj1256,east2727,language,pan,Eastern Panjabi
+part1239,nort3177,language,xpr,Parthian
+peul1234,nort3146,family,,Fula-Sereer
+phoe1238,ugar1239,family,,Phoenician-Punic
+phoe1239,phoe1238,language,phn,Phoenician
+phry1239,grae1234,language,xpg,Phrygian
+pica1241,cent2283,language,pcd,Picard
+pict1238,uncl1493,language,xpi,Pictish
+pohn1238,pona1248,language,pon,Pohnpeian
+poli1260,poli1262,language,pol,Polish
+poli1262,lech1241,family,,Polish-Silesian
+poly1242,east2445,family,,Polynesian
+pona1247,west2844,family,,Chuukic-Ponapeic
+pona1248,pona1247,family,,Ponapeic
+popo1292,east2557,family,,Popoloca-Zapotecan
+port1283,braz1247,language,por,Portuguese
+pres1240,sabe1248,dialect,,Pre-Samnite
+prim1243,oldi1245,dialect,pgl,Primitive Irish (4-6th century)
+prus1238,balt1263,language,prg,Old Prussian
+puka1245,elli1239,family,,Pukapukic
+pula1263,fula1264,language,fuc,Pulaar
+pulu1242,pulu1244,language,puw,Puluwatese
+pulu1244,east2764,family,,Puluwatese-Pollapese
+puni1241,phoe1238,language,xpu,Punic
+qara1244,oldu1238,dialect,xqa,Qarakhanid
+qata1238,sayh1236,language,xqt,Qatabanian
+qian1263,naqi1236,family,,Qiangic
+quic1274,core1254,family,,Quichean-Mamean
+raet1238,uncl1493,language,xrr,Raetic
+rapa1244,fare1245,language,rap,Rapanui
+rapa1245,sout3383,language,ray,Mangaia-Old Rapa
+raro1241,sout3383,language,rar,Southern Cook Island Maori
+rgya1241,qian1263,family,,Gyalrongic
+roma1327,east2865,language,ron,Romanian
+roma1334,impe1234,family,,Romance
+rotu1241,cent2060,language,rtm,Rotuman
+runi1234,oldu1238,dialect,,Runiform Old Turkic
+russ1263,east1426,language,rus,Russian
+saam1281,ural1272,family,,Saamic
+saba1279,sayh1236,language,xsa,Sabaic
+saba1282,coas1317,family,,Sabaki-Swahili
+sabe1248,sabe1249,language,qhr,Old Sabellic
+sabe1249,ital1284,family,,Sabellic
+sabi1245,sabe1248,dialect,sbv,Sabine
+saka1298,saka1303,family,,Saka
+saka1303,iran1269,family,,Saka-Wakhi
+sakk1239,jing1259,family,,Luish
+sama1313,hebr1246,language,smp,Samaritan
+sama1314,sama1316,dialect,sam,Samaritan Aramaic
+sama1316,late1255,dialect,,Samaritan-Galilean Aramaic
+samo1305,samo1310,language,smo,Samoan
+samo1310,puka1245,family,,Samoan-Tokelauan
+sans1269,indo1321,language,san,Sanskrit
+sapa1255,wenm1239,family,,Sapa-Southwestern Tai
+sard1257,roma1334,family,,Southern Romance
+sasa1248,bali1277,family,,Sasak-Sumbawa
+sasa1249,sasa1248,language,sas,Sasak
+sata1238,cent2290,family,,Satawalese-Carolinian
+saur1252,shau1239,language,psu,Sauraseni Prakrit
+sayh1236,cent2236,family,,Sayhadic
+scot1243,late1254,language,sco,Scots
+scot1245,east2734,language,gla,Scottish Gaelic
+semi1276,afro1255,family,,Semitic
+serb1264,east2821,dialect,srp,Serbian Standard
+shau1239,midl1245,family,,Shaurasenic
+shif1234,west2813,family,,Shifted Western Romance
+shto1241,sout1528,dialect,,Shtokavski
+sica1234,uncl1493,language,sxc,Sicana
+sicu1234,uncl1493,language,scx,Sicula
+side1240,lyco1239,language,xsd,Sidetic
+sind1278,indo1324,family,,Sindhi-Lahnda
+sinh1245,midd1375,family,,Dhivehi-Sinhala
+sinh1246,sinh1247,language,sin,Sinhala
+sinh1247,sinh1245,family,,Sinhalaic
+sini1245,sino1245,family,,Sinitic
+sino1245,,family,,Sino-Tibetan
+siou1252,,family,,Siouan
+slav1255,balt1263,family,,Slavic
+slov1269,czec1260,language,slk,Slovak
+sogd1245,sogd1246,language,sog,Sogdian
+sogd1246,sogd1248,family,,Sogdian-Yagnobi
+sogd1248,cent2317,family,,Sogdic
+solo1260,nort3246,family,,Solomons Northern Outlier Polynesian-East Polynesian
+sout1528,west2804,language,hbs,Serbian-Croatian-Bosnian
+sout2618,sabe1248,dialect,spx,South Picene
+sout2674,sout3150,language,sma,South Saami
+sout3078,ethi1244,family,,South Ethiopic
+sout3133,drav1251,family,,South Dravidian
+sout3136,utoa1244,family,,Southern Uto-Aztecan
+sout3138,sout3133,family,,South Dravidian I
+sout3139,sout3133,family,,South Dravidian II
+sout3147,slav1255,family,,South Slavic
+sout3150,west2390,family,,Southwestern Saamic
+sout3152,bant1294,family,,Southern Bantoid
+sout3157,iran1269,family,,Southwestern Iranian
+sout3159,burm1266,family,,Southern Burmish
+sout3163,benu1249,family,,Zaric
+sout3176,bryt1239,family,,Southwestern Brythonic
+sout3183,shif1234,family,,Southwestern Shifted Romance
+sout3184,sapa1255,family,,Southwestern Tai
+sout3200,cast1243,family,,South Castilic
+sout3248,nort3160,family,,South Scandinavian
+sout3271,tupi1276,family,,Southern Tupi-Guarani
+sout3383,east2896,family,,Southern East Polynesian Proximal
+sput1235,sout3184,family,,Southwestern Thai PH
+stan1288,cast1243,language,spa,Spanish
+stan1289,sout3183,language,cat,Catalan
+stan1290,glob1239,language,fra,French
+stan1293,macr1271,language,eng,English
+stan1295,glob1243,language,deu,German
+stan1306,stan1327,language,zsm,Standard Malay
+stan1327,nucl1806,family,,Standard Malay-Indonesian
+sume1241,,language,sux,Sumerian
+sund1252,mala1545,language,sun,Sundanese
+sund1255,sund1252,dialect,osn,Old Sundanese
+swah1253,momb1256,language,swh,Swahili
+swah1254,saba1282,family,,Swahili (G.40)
+swed1254,east2781,language,swe,Swedish
+tahi1242,tahi1244,language,tah,Tahitian
+tahi1244,sout3383,family,,Tahitian-Austral
+taik1256,,family,,Tai-Kadai
+tami1289,tami1300,language,tam,Tamil
+tami1291,sout3138,family,,Tamil-Kannada
+tami1292,tami1291,family,,Tamil-Kota
+tami1293,tami1292,family,,Tamil-Toda
+tami1294,tami1293,family,,Tamil-Irula
+tami1297,tami1294,family,,Tamil-Kodagu
+tami1298,tami1297,family,,Tamil-Malayalam
+tami1299,tami1298,family,,Tamiloid
+tami1300,tami1299,family,,Tamil-Paliyan
+tang1334,tang1387,language,txg,Tangut
+tang1387,west2973,family,,Tangut-Chamdoic
+tart1237,uncl1493,language,txr,Tartessian
+tayy1238,wenm1239,language,tyz,Tày
+telu1262,telu1265,language,tel,Telugu
+telu1265,sout3139,family,,Teluguic
+tgbc1234,nucl1715,family,,Core Celtic
+thai1261,laot1235,language,tha,Thai
+thra1250,uncl1527,language,txh,Thracian
+tibe1272,cent2346,language,bod,Tibetan
+tibe1276,oldm1245,family,,Middle Old Tibetan
+tigr1270,tigr1277,language,tig,Tigre
+tigr1271,ethi1244,language,tir,Tigrinya
+tigr1277,ethi1244,family,,Tigre-Dahalik
+tokh1241,clas1257,family,,Tokharian
+tokh1242,tokh1241,language,xto,Tokharian A
+tokh1243,tokh1241,language,txb,Tokharian B
+tong1324,poly1242,family,,Tongic
+tong1325,tong1324,language,ton,Tonga (Tonga Islands)
+tran1282,cont1249,language,xtg,Transalpine Gaulish
+truk1243,pona1247,family,,Trukic
+tums1237,saka1298,language,xtq,Tumshuqese
+tung1282,,family,,Tungusic
+tupi1273,tupi1287,language,tpn,Tupinambá
+tupi1275,,family,,Tupian
+tupi1276,awet1245,family,,Tupi-Guarani
+tupi1287,sout3271,family,,Tupi-Guarani Subgroup III
+turk1311,,family,,Turkic
+ugar1238,ugar1239,language,uga,Ugaritic
+ugar1239,cana1267,family,,Ugarito-Phoenician
+umbr1253,sabe1249,language,xum,Umbrian
+uncl1493,,family,,Unclassifiable
+uncl1508,sakk1239,family,,Unclassified Luish
+uncl1527,indo1319,family,,Unclassified Indo-European
+uncl1536,ital1284,family,,Unclassified Italic
+unsh1234,west2813,family,,Unshifted Western Romance
+uppe1412,east2719,family,,Upper Arun
+uppe1413,kira1253,family,,Upper Dudhkosi
+uppe1464,mode1258,family,,Upper Franconian
+ural1272,,family,,Uralic
+urar1245,hurr1239,language,xur,Urartian
+utoa1244,,family,,Uto-Aztecan
+uygh1241,kipc1240,family,,Turkestan
+vand1245,goth1244,dialect,xvn,Vandal
+vedi1234,sans1269,dialect,vsn,Vedic Sanskrit
+vene1257,ital1284,language,xve,Venetic
+vest1239,osca1245,dialect,xvs,Vestinian
+viet1250,aust1305,family,,Vietic
+viet1251,viet1250,family,,Viet-Muong
+viet1252,viet1251,language,vie,Vietnamese
+viwa1234,nucl1823,family,,Viwa-Lomaiviti-East Viti Levu
+vols1237,umbr1253,dialect,xvo,Volscian
+volt1241,atla1278,family,,Volta-Congo
+wels1247,oldm1247,language,cym,Welsh
+wenm1239,cent2251,family,,Wenma-Southwestern Tai
+west1472,nort3424,family,,West Kipchak
+west2354,west2902,language,fry,Western Frisian
+west2390,saam1281,family,,Western Saamic
+west2406,nucl1769,family,,West Oghuz
+west2499,mand1435,family,,West Manding
+west2714,west2785,family,,West Chadic A
+west2718,west2714,family,,West Chadic A.1
+west2780,mand1469,family,,Western Mande
+west2785,chad1250,family,,West Chadic
+west2786,semi1276,family,,West Semitic
+west2792,slav1255,family,,West Slavic
+west2793,nort3152,family,,West Germanic
+west2804,sout3147,family,,Western South Slavic
+west2805,nort3160,family,,West Scandinavian
+west2809,azte1234,family,,Western Nahuatl
+west2812,indo1322,family,,Western Hindi
+west2813,ital1285,family,,Western Romance
+west2815,midd1367,family,,Western Aramaic
+west2838,sout3183,family,,West Ibero-Romance
+west2844,cent2276,family,,Western Micronesian
+west2865,core1254,family,,Western Mayan
+west2902,mode1264,family,,Westlauwers-Terschelling Frisian
+west2973,rgya1241,family,,West Gyalrongic
+west3001,prus1238,dialect,xgl,West Galindian
+wole1240,nucl1749,language,woe,Woleaian
+wolo1247,wolo1248,family,,Wolofic
+wolo1248,nort3146,family,,Wolof-BKK
+yamp1242,yamp1244,language,ybi,Yamphu
+yamp1244,loho1238,family,,Yamphuic
+yape1248,yape1250,language,yap,Yapese
+yape1250,ocea1241,family,,Yapesic
+zapo1436,popo1292,family,,Zapotecan
+zapo1437,zapo1436,family,zap,Zapotec

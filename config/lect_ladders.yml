@@ -1,0 +1,115 @@
+# lect_ladders.yml — the declared half of the ladder audit's outside list
+# (Nabu::Ops::LectLadders, `rake lects:ladders`).
+#
+# The audit reads a language's historic stages from Glottolog's tree (the
+# pinned extract in config/glottolog/) and ISO 639-3's historical class.
+# Neither carries every stage the field names: Glottolog has no Classical
+# or Middle Newar, ISO 639-3 has no Middle Ottoman, and the Middle and
+# Early Modern periods of most national languages have neither a code nor
+# a Glottolog node. Those stages are declared here, each with its basis —
+# the handbook or code table that names it, or the registry's own note
+# that records it as unminted.
+#
+# stages: one row per stage — name; iso / glottocode when one exists (a
+#   declared stage that Glottolog also places merges into one audit row);
+#   of: the registry anchors whose ladder it belongs to (it joins the ladder
+#   of every language whose registry descent chain contains one of them);
+#   basis: where the stage is named.
+# not_stages: Glottolog nodes whose name reads like a period but is not
+#   one, glottocode => why.
+# same_as: Glottolog stage nodes the registry mints under another name,
+#   glottocode => lect id; counts only while that lect is minted.
+#
+# A row here never mints anything: the registry is minted by its own pull
+# requests; once a stage is minted (by code, glottocode or name) the audit
+# stops listing it and the row stays as the ladder's record.
+
+stages:
+  # The row that raised the rule: the literary norm between Middle Irish
+  # and the three modern Goidelic languages, held in four printed books.
+  - name: Classical Gaelic
+    iso: ghc
+    glottocode: hibe1235
+    of: [ga, gd, gv]
+    basis: "ISO 639-3 ghc (Hiberno-Scottish Gaelic); Glottolog hibe1235 under
+            Early Irish; the registry's gd note records the Classical Gaelic
+            literary norm (c. 1200-1700) that Ireland and Scotland wrote in
+            common, recorded and unminted"
+
+  # The Newar ladder: ISO 639-3 names both pre-modern stages; Glottolog
+  # names neither (its Newar holds only the modern varieties).
+  - name: Classical Newar
+    iso: nwc
+    of: [new]
+    basis: "ISO 639-3 nwc (Classical Newari); the registry's anchor nwc"
+  - name: Middle Newar
+    iso: nwx
+    of: [new]
+    basis: "ISO 639-3 nwx (Middle Newar)"
+
+  # Stages the registry's own notes name and leave unminted.
+  - name: Old Catalan
+    glottocode: oldc1251
+    of: [ca]
+    basis: "Wiktionary roa-oca; Glottolog oldc1251; the registry's ca note
+            (the medieval literature from Llull to Tirant lo Blanc)"
+  - name: Middle Marathi
+    of: [mr]
+    basis: "the registry's mr note: Middle Marathi, 1350-1800"
+  - name: Middle Ottoman
+    of: [ota]
+    basis: "the registry's ota note after Kerslake and Doerfer: Middle
+            Ottoman, 16th-18th c."
+  - name: New Ottoman
+    of: [ota]
+    basis: "the registry's ota note after Kerslake and Doerfer: New
+            Ottoman, 19th c. to 1928"
+  - name: Middle Telugu
+    of: [te]
+    basis: "Krishnamurti's periodization (The Dravidian Languages, 2003),
+            cited in the registry's te band note: Middle Telugu 1100-1600"
+  - name: Old Dhivehi
+    of: [dv]
+    basis: "the registry's dv note: the language of the lomafanu
+            copper-plate grants, 12th-13th c."
+  - name: Old Balinese
+    of: [ban]
+    basis: "the registry's ban note names Old Balinese and leaves it
+            unminted, the held manuscripts being the living literary
+            language"
+  - name: Early Modern Finnish
+    of: [fi]
+    basis: "the Kotus periodization cited in the registry's fi note:
+            varhaisnykysuomi, 1810-1880"
+
+  # A modern rung: the ladder runs to the living language.
+  - name: Nobiin
+    iso: fia
+    of: [onw]
+    basis: "the registry's onw note: Old Nubian is the direct ancestor of
+            modern Nobiin (ISO 639-3 fia)"
+
+not_stages:
+  # Glottolog's Coptic dialect group of Middle Egypt (Fayyumic,
+  # Oxyrhynchite): a region, not a period.
+  midd1332: "the Middle Egypt dialect group of Coptic (Fayyumic, Oxyrhynchite) — a region"
+  # Glottolog's Estonian dialect group (Ida, Kesk, Lääne, Saarte): the
+  # central dialects, not a period.
+  midd1322: "the Middle Estonian dialect group (Ida, Kesk, Lääne, Saarte) — a region"
+  # The conservative Swedish dialects of Finland: "archaic" describes their
+  # features, not a stage of Swedish.
+  east2303: "Archaic Finnish Swedish: the conservative Swedish dialects of Finland — a variety"
+  # The language of Gotland, a sister of Swedish in North Scandinavian.
+  gutn1238: "Archaic Gutnish: the language of Gotland, a sister of Swedish — not a rung of it"
+  # Old Rapa is the earlier language of Rapa Iti, a sister of Rarotongan in
+  # Southern East Polynesian; Glottolog's language node names the pair.
+  oldr1239: "Old Rapa: the earlier language of Rapa Iti, a sister of Rarotongan — not a rung of it"
+  rapa1245: "Mangaia-Old Rapa: a language name, not a period"
+
+same_as:
+  # Glottolog's Medieval Greek is the registry's Byzantine Greek: the
+  # codemap already sends Wiktionary's gkm (Medieval Greek) to grc:byz.
+  medi1251: "grc:byz"
+  # Glottolog's Old Portuguese (a dialect of Portuguese) is the registry's
+  # Old Galician-Portuguese, the anchor pt and por descend from.
+  oldp1257: "roa-opt"

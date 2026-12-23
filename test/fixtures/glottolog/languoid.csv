@@ -1,0 +1,68 @@
+id,family_id,parent_id,name,bookkeeping,level,latitude,longitude,iso639P3code,description,markup_description,child_family_count,child_language_count,child_dialect_count,country_ids
+afro1255,,,Afro-Asiatic,False,family,,,,,,250,381,834,
+anci1242,indo1319,cent2404,Ionic-Attic Ancient Greek,False,language,39.8155,21.9129,grc,,,0,0,4,GR
+anci1248,uncl1493,uncl1493,Ancient Ligurian,False,language,,,xlg,,,0,0,0,IT
+angl1264,indo1319,nort3175,Anglo-Frisian,False,family,,,,,,29,45,174,
+angl1265,indo1319,angl1264,Anglic,False,family,,,,,,25,38,151,
+arch1247,indo1319,oldi1245,Archaic Irish (7th century),False,dialect,,,,,,0,0,0,
+aust1305,,,Austroasiatic,False,family,,,,,,95,158,273,
+berb1260,afro1255,afro1255,Berber,False,family,,,,,,13,27,68,
+celt1248,indo1319,clas1257,Celtic,False,family,,,,,,14,16,30,
+cent1989,aust1305,khme1253,Central Khmer,False,language,12.0515,105.015,khm,,,0,0,3,KH LA TH VN
+cent2404,indo1319,east2798,Central Greek,False,family,,,,,,4,9,91,
+chur1260,indo1319,scot1245,Church Gaelic,False,dialect,,,,,,0,0,0,
+clas1257,indo1319,indo1319,Classical Indo-European,False,family,,,,,,342,574,2303,
+conn1243,indo1319,iris1253,Connacht,False,dialect,,,,,,0,0,0,
+done1238,indo1319,iris1253,Donegal,False,dialect,,,,,,0,0,0,
+earl1246,indo1319,oldi1245,Early Goidelic (to 4th century),False,dialect,,,,,,0,0,0,
+east2323,indo1319,scot1245,East Sutherlandshire,False,dialect,,,,,,0,0,0,
+east2734,indo1319,mode1265,Eastern Goidelic,False,family,,,,,,0,2,2,
+east2798,indo1319,gree1276,South Greek,False,family,,,,,,5,10,93,
+east2803,afro1255,tari1263,Eastern Middle Atlas Berber,False,dialect,,,,,,0,0,0,
+eteo1236,uncl1493,uncl1493,Eteocretan,False,language,,,ecr,,,0,0,0,GR
+germ1287,indo1319,clas1257,Germanic,False,family,,,,,,75,106,491,
+goid1240,indo1319,insu1254,Goidelic,False,family,,,,,,2,4,11,
+grae1234,indo1319,clas1257,Graeco-Phrygian,False,family,,,,,,8,13,101,
+grea1296,afro1255,berb1260,Greater Zenatic,False,family,,,,,,5,12,39,
+gree1276,indo1319,grae1234,Greek,False,family,,,,,,7,12,100,
+hibe1235,indo1319,oldi1245,Hiberno-Scottish Gaelic,False,dialect,55.932,-5.222,ghc,,,0,0,0,GB
+hima1249,sino1245,sino1245,Himalayish,False,family,,,,,,28,44,108,
+indo1319,,,Indo-European,False,family,,,,,,353,587,2303,
+insu1254,indo1319,tgbc1234,Insular Celtic,False,family,,,,,,8,10,28,
+iris1253,indo1319,mode1265,Irish,False,language,53.2186,-7.61509,gle,,,0,0,3,GB IE
+khme1253,aust1305,aust1305,Khmeric,False,family,,,,,,0,3,6,
+koin1234,indo1319,cent2404,Koineic Greek,False,family,,,,,,3,8,87,
+late1254,indo1319,angl1265,Later Anglic,False,family,,,,,,24,37,146,
+macr1271,indo1319,merc1242,Macro-English,False,family,,,,,,22,34,125,
+maha1306,sino1245,hima1249,Mahakiranti,False,family,,,,,,27,43,105,
+manx1243,indo1319,east2734,Manx,False,language,54.2604,-4.45437,glv,,,0,0,0,GB IM
+medi1251,indo1319,koin1234,Medieval Greek,False,language,41.013889,28.955556,,,,0,0,0,TR
+merc1242,indo1319,late1254,Middle-Modern English,False,family,,,,,,23,36,127,
+midd1317,indo1319,merc1242,Middle English,False,language,51.65,-1.11,enm,,,0,0,0,GB
+midd1360,indo1319,oldi1245,Middle Irish (10-12th century),False,dialect,,,mga,,,0,0,0,
+midd1376,aust1305,cent1989,Middle Khmer,False,dialect,,,xhm,,,0,0,0,
+mode1248,indo1319,nucl1783,Modern Greek,False,language,38.36,23.13,ell,,,0,0,71,AL BG CY EG GR IT MK RO TR UA
+mode1265,indo1319,goid1240,Modern Goidelic,False,family,,,,,,1,3,5,
+mode1266,indo1319,koin1234,Modern Koineic Greek,False,family,,,,,,2,7,87,
+muns1250,indo1319,iris1253,Munster-Leinster,False,dialect,,,,,,0,0,0,
+newa1245,sino1245,maha1306,Newaric,False,family,,,,,,2,5,19,
+newa1246,sino1245,newa1247,Kathmandu Valley Newari,False,language,27.67,85.326,new,,,0,0,7,IN NP
+newa1247,sino1245,newa1245,Newar,False,family,,,,,,0,3,16,
+nort3152,indo1319,germ1287,Northwest Germanic,False,family,,,,,,73,104,488,
+nort3175,indo1319,west2793,North Sea Germanic,False,family,,,,,,36,53,237,
+nucl1715,indo1319,celt1248,Nuclear Celtic,False,family,,,,,,13,15,30,
+nucl1783,indo1319,mode1266,Nuclear Modern Greek,False,family,,,,,,0,3,71,
+olde1238,indo1319,angl1265,Old English (ca. 450-1100),False,language,51.06,-1.31,ang,,,0,0,5,GB
+oldi1245,indo1319,goid1240,Early Irish,False,language,53.0,-8.0,sga,,,0,0,6,IE
+oldi1246,indo1319,oldi1245,Old Irish (8-9th century),False,dialect,,,,,,0,0,0,
+oldk1249,aust1305,khme1253,Old Khmer,False,language,13.4125,103.866667,okz,,,0,0,0,KH
+prim1243,indo1319,oldi1245,Primitive Irish (4-6th century),False,dialect,,,pgl,,,0,0,0,
+scot1243,indo1319,late1254,Scots,False,language,55.886945,-3.710133,sco,,,0,0,19,GB
+scot1245,indo1319,east2734,Scottish Gaelic,False,language,56.7574,-5.24366,gla,,,0,0,2,GB
+sino1245,,,Sino-Tibetan,False,family,,,,,,328,521,1094,
+stan1293,indo1319,macr1271,English,False,language,53.0,-1.0,eng,,,0,0,115,AU BM BR BZ CA CC CK CU CX DO FK GB GG GI GP GS GT GY HN IE IM IO JE KY LR MX NF NZ PN SH SR UM US VE ZA
+tari1263,afro1255,zena1250,Tarifiyt-Beni-Iznasen-Eastern Middle Atlas Berber,False,language,34.916974,-3.430616,rif,,,0,0,18,DZ ES MA
+tgbc1234,indo1319,nucl1715,Core Celtic,False,family,,,,,,11,13,30,
+uncl1493,,,Unclassifiable,False,family,,,,,,0,124,3,
+west2793,indo1319,nort3152,West Germanic,False,family,,,,,,64,89,411,
+zena1250,afro1255,grea1296,Zenatic,False,family,,,,,,3,10,39,
