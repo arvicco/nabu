@@ -80,8 +80,6 @@ module Nabu
         # slug => shape (the audit roster; a new metadata-dating source
         # registers here and the health lane-drift check flags it if it
         # doesn't).
-        # rubocop:disable Metrics/CollectionLiteralLength -- the roster grows by one row per dated
-        # source by design; the health lane-drift check and the timeline guard read it as code
         SHAPES = {
           "achemenet" => :archive_axes, # the archive table (config/archive_axes.yml): reign
           #                               volumes via the held regnal table, else the volume's
@@ -732,7 +730,6 @@ module Nabu
           #                        composition), else its manuscript period
           "zh-wikisource" => :dynasty_band
         }.freeze
-        # rubocop:enable Metrics/CollectionLiteralLength
 
         SLUGS = SHAPES.keys.freeze
 
