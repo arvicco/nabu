@@ -440,6 +440,11 @@ class DerivabilityWritersTest < Minitest::Test
   # when its bytes change) inside Adapter#fetch, declared in the adapter's
   # materialized_paths — the ben_yehuda_period_fetch law kind, a pinned
   # sidecar beside the git tree.
+  # The mitra-parallel adapter gunzips its three pinned direction files
+  # into canonical/mitra-parallel/ndjson/<direction>.ndjson (a .partial
+  # then a rename) inside Adapter#fetch, declared in the adapter's
+  # materialized_paths — the same law kind: a verbatim unpacking of the
+  # fetched asset beside it.
   # The census sees renames and removals too (a moved or deleted file
   # changes persistent state as surely as a written one), so these are
   # named as well: vectors_home renames the semantic vectors store and
@@ -510,6 +515,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/openampd.rb nabu/adapters/cab_manuscripts.rb nabu/adapters/digital_mishnah_tosefta.rb
     nabu/adapters/ecg.rb
     nabu/adapters/corpus_coranicum_clone.rb
+    nabu/adapters/mitra_parallel.rb
     nabu/adapters/wiktextract.rb nabu/adapters/wiktextract_shelf.rb
     nabu/adapters/sefaria_lexicon.rb nabu/fetch/sefaria_lexicon_fetch.rb
     nabu/fetch/sefaria_fetch.rb nabu/fetch/titus_fetch.rb nabu/url_download.rb

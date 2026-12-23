@@ -3247,6 +3247,8 @@ sources:
     source_kind: scripture
   derge-tengyur:
     source_kind: scripture
+  mitra-parallel:
+    source_kind: scripture   # the Kangyur/Tengyur and the Taishō aligned with their Sanskrit texts
   rkts-kanjur:
     source_kind: scripture   # the Lhasa and Lithang Kanjur — the canon itself
   litopys:

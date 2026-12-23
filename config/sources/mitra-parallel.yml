@@ -1,0 +1,34 @@
+mitra-parallel:   # 02-sources row 616
+  adapter: Nabu::Adapters::MitraParallel
+  adopted: "2026-12-23"
+  cjk_index: true   # the Chinese side: the CJK bigram substring lane (the cbeta precedent)
+  # buddhist: the three canons side by side; tibetan/sinitic/indic: each
+  # side lands on its desk (xct in Wylie, lzh Taishō, san IAST).
+  axes: [buddhist, tibetan, sinitic, indic]
+  wired: false   # EXPECTED FIRST SYNC (whole-corpus dry parse through the adapter, 2026-12-23):
+                 # bin/nabu sync mitra-parallel — THREE streamed GETs from
+                 # raw.githubusercontent at the pinned commit, 206,466,471 B
+                 # gz (sha256-pinned), then gunzipped to ndjson/ (~1.62 GB).
+                 # EXPECT 16,172 docs (8,086 work pairs × root + sibling) /
+                 # 3,381,310 passages (1,690,655 beads × 2), 0 errored,
+                 # 0 unrecognized; nothing skipped by rule on a fetched tree.
+                 # Measured: gunzip 3 s, discover 9 s, parse 396 s single
+                 # process (8,549 passages/s); load and index scale like
+                 # classical-modern's (1.94M passages) × ~1.75. Eyeball
+                 # nabu show urn:nabu:mitra-parallel:SA_K12_n2967u:ZH_T18_0885_004:sa-zh
+                 # --parallel lzh and 5 random, probe nabu search
+                 # "ityāha ca | atha bhagavān", then flip.
+  translations: true  # both sides are held unconditionally: the sibling IS the parallel text
+  siblings: ["-lzh", "-xct"]  # the classical-modern mold: show --parallel pairs a
+                              # pair's root document with its sibling bead by bead.
+                              # Census claim: a tail only ever follows the closing
+                              # direction token (…:sa-zh-lzh), never a file id.
+  # MITRA-parallel v3 (Dharmamitra; github.com/dharmamitra/mitra-parallel,
+  # CC BY-NC-SA 4.0 per the repository's LICENSE and README since
+  # 2026-12-19, "Commercial use is not permitted" → nc): 1,690,655
+  # sentence-aligned beads, Sanskrit–Tibetan, Sanskrit–Chinese and
+  # Tibetan–Chinese, over 8,086 work pairs — the count the v3 README
+  # advertises. Document = work pair × side; passage = bead. The three
+  # reverse-direction files (the same beads swapped) are never fetched.
+  # Frozen at the pinned commit: a new release is an owner re-pin.
+  sync_policy: frozen
