@@ -249,6 +249,43 @@ module Nabu
       #   for word (77 of 77), so edubba10 DEFERS to ctn2 (DEFERS_TO) — the
       #   held urn is frozen, and the atae/kalhu portal itself files the
       #   tablet under ctn2 (54 of its proxies point at edubba10, not 55).
+      #
+      # The Babylonian archives, the astronomical diaries and the Emesal
+      # liturgies, +8 → 128 projects. Read 2026-12-23 from each project's
+      # own zip on the primary host, all eight verbatim "This data is
+      # released under the CC0 license" (license-url
+      # https://creativecommons.org/publicdomain/zero/1.0/).
+      # * COUNTS (corpusjson files / non-empty / no-content skeletons;
+      #   tr-en; zip size): balt 2,990 / 2,990 / 1 (406, 39.5 MB) — the
+      #   Babylonian Administrative and Legal Texts, Neo-Babylonian to
+      #   Hellenistic; adsd/adart2 162 / 162 / 0 (162, 7.4 MB), adsd/adart5
+      #   105 / 105 / 0 (105, 4.0 MB), adsd/adart6 180 / 180 / 0 (180,
+      #   4.8 MB) — the diaries, the lunar and planetary texts and the
+      #   goal-year texts; dsst 535 / 535 / 0 (10, 10.7 MB) — the Sumerian
+      #   disputations, Old Babylonian manuscripts and composites; eisl 523
+      #   / 502 / 220 (235, 9.4 MB) — the first-millennium Emesal
+      #   liturgies, whose 220 skeletons are catalogued manuscripts with
+      #   no line (object, surface, nonx only), parse-skipped as
+      #   catalog-only; babcity 225 / 224 / 0 (223, 6.2 MB); borsippa 224
+      #   / 224 / 0 (224, 5.0 MB). 4,944 files: 22 empty (catalog-only,
+      #   skipped by rule), 221 skeletons, 4,701 tablet documents with
+      #   92,266 lines (a parse of the unpacked zips, 0 errors); 1,545
+      #   English pages; ≈87 MB. The catalogues of adart5 and adart6
+      #   name no period (the diaries' own catalogue does): the dating stays
+      #   the source posture's, declared coarse here.
+      # * OVERLAP by text id against every held project's non-empty
+      #   corpusjson: 17 ids, none the same edition (the forms of every
+      #   pair compared, none equal), so nothing defers — the cams/gkab
+      #   ruling, distinct urns: balt P248285 (tcma/assur) and P294665
+      #   (ccpo); dsst P230180 (dcclt), nine P-numbers in epsd2/literary
+      #   (the disputation manuscripts, re-edited as scores), X000028
+      #   (obmc) and X000033 (tcma/rimah); eisl P357092 (saao/saa20);
+      #   babcity X000017 and X000018 (obmc). The X-numbers are
+      #   project-local and name different texts. Between the eight, balt
+      #   and borsippa share P521511, again two editions (94 and 105
+      #   words). Not taken: contrib/amarna (308 of 378 held in
+      #   aemw/amarna and tcma/amarna, 377 in cdli); armep, btmao, atmbp,
+      #   atae/assur and cams/tlab, catalogues owning few or no text files.
       PROJECTS = %w[
         rimanum etcsri saao/saa01 rinap/rinap1 dcclt
         saao/saa02 saao/saa03 saao/saa04 saao/saa05 saao/saa06 saao/saa07
@@ -277,6 +314,7 @@ module Nabu
         obel edlex btto urap cams/ludlul
         riao/ria1 riao/ria2 riao/ria3 riao/ria4 riao/ria5
         rinap/rinap3 rinap/rinap4 atae/edubba10
+        balt adsd/adart2 adsd/adart5 adsd/adart6 dsst eisl babcity borsippa
       ].freeze
 
       # project → the in-scope projects it DEFERS to: a text id one of them

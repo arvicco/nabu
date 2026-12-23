@@ -86,6 +86,23 @@ oracc:
                    # to 1,197 crawled -en siblings (tr-en: 130 +
                    # 183 + 99 + 143 + 173 + 238 + 177 + 54, less missing
                    # pages).
+                   # 2026-12 the Babylonian archives, diaries and liturgies,
+                   # extended to 128: balt (Babylonian Administrative and
+                   # Legal Texts), adsd/adart2, adsd/adart5, adsd/adart6
+                   # (the rest of the Astronomical Diaries), dsst (the
+                   # Sumerian disputations), eisl (first-millennium Emesal
+                   # liturgies), babcity, borsippa — all CC0 verbatim in
+                   # each zip's metadata.json (2026-12-23); nothing defers
+                   # (the 17 shared text ids are distinct editions).
+                   # EXPECTED SYNC DELTAS (no wired flip): ≈87 MB of new
+                   # zips; 4,944 texts, of which 22 empty files skip by rule
+                   # and 221 no-content skeletons parse-skip, so 4,701 new
+                   # tablet docs / 92,266 lines (balt 2,989 / 44,711, adart2
+                   # 162 / 4,279, adart5 105 / 5,569, adart6 180 / 5,688,
+                   # dsst 535 / 16,016, eisl 282 / 6,218, babcity 224 /
+                   # 5,210, borsippa 224 / 4,575) + up to 1,545 crawled -en
+                   # siblings (tr-en: 406 + 162 + 105 + 180 + 10 + 235 +
+                   # 223 + 224, less missing pages).
   # Per-project HTTP zips (the first non-git fetch path); re-syncing is an
   # owner decision, not a scheduled one.
   sync_policy: manual

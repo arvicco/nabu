@@ -394,7 +394,8 @@ module Adapters
       ].each do |project|
         assert_includes Nabu::Adapters::Oracc::PROJECTS, project
       end
-      assert_equal 102, (Nabu::Adapters::Oracc::PROJECTS - WAVE_2026_12_PROJECTS - ASSYRIA_2026_12_PROJECTS).size,
+      assert_equal 102, (Nabu::Adapters::Oracc::PROJECTS - WAVE_2026_12_PROJECTS - ASSYRIA_2026_12_PROJECTS -
+                         BABYLONIA_2026_12_PROJECTS).size,
                    "P46-3 extends the 38 P31-0 projects by the 64-row CC0 pack"
       # Pinned EXCLUSIONS (evidence 2026-07-26, LMU mirror): tcma/bderi is a
       # broken upstream build (HTTP 500, its 1 text unfetchable — the ctij
@@ -522,7 +523,7 @@ module Adapters
 
     def test_projects_includes_the_2026_12_cc0_wave_rows
       WAVE_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
-      assert_equal 112, (Nabu::Adapters::Oracc::PROJECTS - ASSYRIA_2026_12_PROJECTS).size,
+      assert_equal 112, (Nabu::Adapters::Oracc::PROJECTS - ASSYRIA_2026_12_PROJECTS - BABYLONIA_2026_12_PROJECTS).size,
                    "the 102 projects grow by the ten text-owning projects of the wave"
       # Pinned EXCLUSIONS (evidence 2026-12-20, each zip read): five proxy
       # portals owning no corpusjson — their texts are held saao/atae/rinap
@@ -642,7 +643,7 @@ module Adapters
 
     def test_projects_includes_the_assyrian_royal_inscriptions_and_edubba10
       ASSYRIA_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
-      assert_equal 120, Nabu::Adapters::Oracc::PROJECTS.size,
+      assert_equal 120, (Nabu::Adapters::Oracc::PROJECTS - BABYLONIA_2026_12_PROJECTS).size,
                    "the 112 projects grow by the eight text owners behind the tsae and atae/kalhu portals"
       assert_includes Nabu::Adapters::Oracc::PROJECTS, "riao", "the held riao portal stays registered"
     end
@@ -667,6 +668,33 @@ module Adapters
         document = adapter.parse(ref)
         assert_equal "akk", document.language
         assert_includes document.map(&:text).join(" "), "{1}DINGIR-mu-šab-ši"
+      end
+    end
+
+    # -- the Babylonian archives, the astronomical diaries and Emesal liturgy ---
+    #
+    # Eight more text-owning projects: BALT, the rest of the Astronomical
+    # Diaries (adart2, adart5, adart6), the Sumerian disputations (dsst),
+    # the first-millennium Emesal liturgies (eisl), and the Babylon-city and
+    # Borsippa archives. Every layout is one the held projects already have
+    # (a top-level project, a subproject nested one deep, no-content
+    # skeletons, distinct editions of shared text ids), so no new tree is
+    # pinned; none defers.
+    BABYLONIA_2026_12_PROJECTS = %w[
+      balt adsd/adart2 adsd/adart5 adsd/adart6 dsst eisl babcity borsippa
+    ].freeze
+
+    def test_projects_includes_the_babylonian_archives_diaries_and_liturgies
+      BABYLONIA_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
+      assert_equal 128, Nabu::Adapters::Oracc::PROJECTS.size,
+                   "the 120 projects grow by eight text owners of Babylonian archives, astronomy and liturgy"
+      assert_equal Nabu::Adapters::Oracc::PROJECTS.uniq, Nabu::Adapters::Oracc::PROJECTS
+      BABYLONIA_2026_12_PROJECTS.each { |project| refute Nabu::Adapters::Oracc::DEFERS_TO.key?(project) }
+      # Pinned EXCLUSIONS (evidence 2026-12-23, each zip read): contrib/amarna
+      # repeats the held amarna letters; armep, btmao, atmbp, atae/assur and
+      # cams/tlab are catalogues owning few or no text files.
+      %w[contrib/amarna armep btmao atmbp atae/assur cams/tlab].each do |excluded|
+        refute_includes Nabu::Adapters::Oracc::PROJECTS, excluded
       end
     end
 

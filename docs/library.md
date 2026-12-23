@@ -243,6 +243,19 @@ to the end of the empire; and the legal and administrative tablets
 from the domestic wing of the North-West Palace at Kalhu
 (`atae/edubba10`).
 
+**Babylonian archives, the astronomers and the liturgies.** Eight more
+CC0 projects bring the shelf to 128: the Babylonian Administrative and
+Legal Texts, some three thousand records of the temples and families of
+Uruk, Babylon and Sippar from the Neo-Babylonian kings to the Seleucids
+(`balt`); the house rentals, sales and plots of the Babylonian cities
+(`babcity`) and the archives of the priests of Borsippa (`borsippa`);
+the rest of the Astronomical Diaries with the lunar, planetary and
+goal-year texts (`adsd/adart2`, `adsd/adart5`, `adsd/adart6`); the
+Sumerian disputations, Hoe and Plough, Winter and Summer, Bird and Fish
+and the school dialogues, in their Old Babylonian manuscripts (`dsst`);
+and the first-millennium Emesal liturgies, balag, eršemma and
+eršaḫunga (`eisl`).
+
 **Research uses:** Assyriology proper (ration lists, year-names, royal
 titulary, the full SAA state correspondence readable in facing English);
 gold-lemmatized

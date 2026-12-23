@@ -1707,6 +1707,20 @@ sources:
       "Emesal Liturgy": [hymn-prayer/lament, ritual/liturgy]  # 704 (obel, the adapter's declared
       #   project genre — Oracc::PROJECT_GENRES) — balag and eršemma laments sung by the gala
       #   priests in Emesal: laments by form, set pieces of the temple liturgy by use
+      # The Babylonian archives, diaries and liturgies (counts = texts of the new projects, 2026-12-23):
+      "lunar text": scholarly/astronomy          # 50 (adsd/adart5) — the lunar observation and
+      #   prediction texts of the Babylon astronomers (ADART 5)
+      "planetary text": scholarly/astronomy      # 55 (adsd/adart5) — the planetary observation texts
+      "Goal-year text": scholarly/astronomy      # 180 (adsd/adart6) — the compilations of past
+      #   observations a fixed period back, from which a coming year's phenomena were predicted
+      "Liturgy": [hymn-prayer, ritual/liturgy]   # 336 (eisl) — the composites of balag, eršemma,
+      #   eršaḫunga and šuila: laments and prayers by form, set pieces of the cult by use
+      "Receipt": administrative/receipt          # 7 (balt)
+      "Scholarly or scientific": scholarly       # 2 (balt) — the CDLI-era broad label (both mathematical)
+      "Official or display": unknown             # 1 (balt) — the CDLI-era broad label on a "Report":
+      #   no more said (the "official" fold of the house)
+      "plan": administrative                     # 1 (babcity) — a surveyed plan of an urban plot,
+      #   filed with the archive's house records
     deliberate:
       "Clay tablet inscription": "an object description, not a genre"  # 46 (P105-6)
   # -- metadata graduations (P100-1): fields read from metadata_json ------
