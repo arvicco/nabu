@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "../normalize"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -143,7 +144,8 @@ module Nabu
         return @texts if @texts_key == key
 
         @texts_key = key
-        @texts = File.foreach(path, encoding: "UTF-8").each_with_index.with_object({}) do |(line, index), by_text|
+        lines = SourceRead.utf8_lines(path, label: "kytexts")
+        @texts = lines.each_with_index.with_object({}) do |(line, index), by_text|
           next if line.strip.empty?
 
           cells = line.chomp.split("\t", -1)
@@ -159,7 +161,7 @@ module Nabu
       def text_list(path)
         return {} unless File.file?(path)
 
-        File.foreach(path, encoding: "UTF-8").each_with_object({}) do |line, list|
+        SourceRead.utf8_lines(path, label: "kytexts list").each_with_object({}) do |line, list|
           match = LIST_LINE.match(line.strip) or next
           list[match[:id]] = match.named_captures.transform_keys(&:to_sym)
         end

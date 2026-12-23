@@ -3,6 +3,7 @@
 require "nokogiri"
 require_relative "../fetch/git_fetch"
 require_relative "macula_greek"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -97,7 +98,7 @@ module Nabu
         path = File.join(workdir, DIR, TEXT)
         return unless File.file?(path)
 
-        xml = File.read(path, encoding: Encoding::UTF_8)
+        xml = SourceRead.utf8_file(path, label: "erzya-nt-1821")
         meta = { "file" => TEXT }
         yield ref("front", path, meta.merge("book" => "front")) if xml[0,
                                                                        xml.index("<book ") || 0].include?("<sentence")
@@ -126,7 +127,7 @@ module Nabu
       end
 
       def parse(document_ref)
-        doc = Nokogiri::XML(File.read(document_ref.path, encoding: Encoding::UTF_8)) { |config| config.strict.nonet }
+        doc = Nokogiri::XML(SourceRead.utf8_file(document_ref.path, label: "erzya-nt-1821")) { |config| config.strict.nonet }
         doc.remove_namespaces!
         code = document_ref.metadata.fetch("book")
         code == "front" ? parse_front(document_ref, doc) : parse_book(document_ref, doc, code)
@@ -211,7 +212,7 @@ module Nabu
         path = File.join(File.dirname(text_path), VRT_DIR, "myv-41_MAT-1821_vrt.xml")
         return {} unless File.file?(path)
 
-        doc = Nokogiri::XML(File.read(path, encoding: Encoding::UTF_8), &:nonet)
+        doc = Nokogiri::XML(SourceRead.utf8_file(path, label: "erzya-nt-1821 vrt"), &:nonet)
         doc.xpath("//sentence").each_with_object({}) do |sentence, map|
           map[sentence["id"]] ||= { text: clean(sentence["text"]), tokens: vrt_rows(sentence.text) }
         end

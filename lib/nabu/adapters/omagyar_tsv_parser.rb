@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "source_read"
+
 module Nabu
   module Adapters
     # The `omagyar-tsv` parser family: the Old Hungarian Corpus's per-text
@@ -35,13 +37,8 @@ module Nabu
         locus_names = nil
         sentences = []
         current = []
-        File.foreach(path, encoding: Encoding::UTF_8).with_index(1) do |line, number|
+        SourceRead.utf8_lines(path, label: "omagyar-tsv") do |line|
           line = line.chomp
-          unless line.valid_encoding?
-            raise Nabu::ParseError,
-                  "omagyar-tsv: malformed UTF-8 at line #{number} of #{path}"
-          end
-
           if locus_names.nil?
             locus_names = header!(line, path)
             next

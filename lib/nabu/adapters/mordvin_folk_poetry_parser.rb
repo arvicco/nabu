@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "source_read"
+
 module Nabu
   module Adapters
     # The sust-felt-txt reader: one volume of *Mordwinische Volksdichtung*
@@ -63,7 +65,7 @@ module Nabu
       TAG_LINE = %r{\A#?</?(?:chap|story|pg)\b}
 
       def initialize(path)
-        @lines = File.readlines(path, chomp: true, encoding: Encoding::UTF_8)
+        @lines = SourceRead.utf8_file(path, label: "mordvin-folk-poetry").each_line(chomp: true).to_a
         @lines[0] = @lines[0].delete_prefix("﻿") unless @lines.empty?
       end
 

@@ -280,7 +280,7 @@ module Nabu
         path = File.join(workdir, LEDGER_FILE)
         return {} unless File.file?(path)
 
-        raw = JSON.parse(File.read(path))
+        raw = JSON.parse(SourceRead.utf8_file(path, label: "ecg ledger"))
         LEDGER_CLASSES.each_with_object({}) do |name, map|
           Array(raw[name]).each { |id| map[id.to_s] = name }
         end

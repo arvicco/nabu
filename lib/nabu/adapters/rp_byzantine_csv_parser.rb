@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "csv"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -87,7 +88,7 @@ module Nabu
       private
 
       def rows(path)
-        table = CSV.read(path, encoding: "UTF-8")
+        table = CSV.parse(SourceRead.utf8_file(path, label: "rp-byzantine"))
         header = table.shift
         raise ParseError, "#{path}: header #{header.inspect} is not #{HEADER.join(',')}" unless header == HEADER
 

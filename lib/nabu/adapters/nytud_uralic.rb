@@ -5,6 +5,7 @@ require "fileutils"
 require "json"
 
 require_relative "nytud_merged_parser"
+require_relative "source_read"
 require_relative "../fetch/zip_fetch"
 require_relative "../fetch/wiki_fetch"
 require_relative "../redirect_follow"
@@ -457,7 +458,7 @@ module Nabu
 
       def held_listing(dir)
         path = File.join(dir, LISTING_FILE)
-        File.file?(path) ? self.class.listed_files(File.read(path, encoding: Encoding::UTF_8)) : nil
+        File.file?(path) ? self.class.listed_files(SourceRead.utf8_file(path, label: "#{SLUG} listing")) : nil
       end
 
       def title(collection, text)
@@ -511,12 +512,19 @@ module Nabu
 
       def merged_body(collection, name)
         body = get("#{self.class.listing_url(collection)}#{name}")
-        unless body.valid_encoding? && body.delete_prefix(NytudMergedParser::BOM).match?(/\A\d+[ .]/)
+        unless merged_text?(body, "#{collection.key}/#{name}")
           raise FetchError, "#{SLUG}: #{collection.key}/#{name} is not a merged text file (an error page?) — " \
                             "nothing written"
         end
 
         body
+      end
+
+      # A fetched body that reads as UTF-8 and opens on a numbered line.
+      def merged_text?(body, label)
+        SourceRead.utf8(body, label: "#{SLUG}: #{label}").delete_prefix(NytudMergedParser::BOM).match?(/\A\d+[ .]/)
+      rescue Nabu::ParseError
+        false
       end
 
       def get(url)

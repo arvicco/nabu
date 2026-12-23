@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "source_read"
+
 module Nabu
   module Adapters
     # The `nytud-merged` parser family: the sentence-aligned "merged" text
@@ -37,8 +39,7 @@ module Nabu
 
       # +path+ → [Sentence], in file order.
       def sentences(path)
-        content = File.read(path, encoding: Encoding::UTF_8)
-        raise Nabu::ParseError, "nytud-merged: malformed UTF-8 in #{path}" unless content.valid_encoding?
+        content = SourceRead.utf8_file(path, label: "nytud-merged")
 
         seen = {}
         blocks(content).map do |lines|

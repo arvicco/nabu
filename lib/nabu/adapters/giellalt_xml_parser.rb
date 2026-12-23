@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "nokogiri"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -49,7 +50,7 @@ module Nabu
       # +fallback_language+ — the repository's language when the root
       # carries no xml:lang. Raises Nabu::ParseError on malformed XML.
       def parse(path, urn:, fallback_language:)
-        xml = Nokogiri::XML(File.read(path, encoding: "UTF-8"), &:strict)
+        xml = Nokogiri::XML(SourceRead.utf8_file(path, label: "giellalt-xml"), &:strict)
         root = xml.root
         raise Nabu::ParseError, "#{path}: root is <#{root&.name}>, not <document>" unless root&.name == "document"
 

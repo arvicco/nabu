@@ -4,6 +4,7 @@ require "json"
 
 require_relative "../normalize"
 require_relative "../fetch/zip_fetch"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -184,7 +185,7 @@ module Nabu
       end
 
       def read(path)
-        data = JSON.parse(File.read(path, encoding: "UTF-8"))
+        data = JSON.parse(SourceRead.utf8_file(path, label: "nivkh-corpus"))
         raise Nabu::ParseError, "#{path}: expected a JSON array of sentences" unless data.is_a?(Array)
 
         data

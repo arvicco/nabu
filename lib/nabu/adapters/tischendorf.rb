@@ -2,6 +2,7 @@
 
 require_relative "tischendorf_parser"
 require_relative "opengnt"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -209,7 +210,7 @@ module Nabu
       # "7:53–8:11" when the book prints a verse run twice (read from the
       # reference column alone), else nil.
       def repeated_run(path)
-        keys = File.foreach(path, encoding: "UTF-8").filter_map { |line| line[/\A\S+ (\d+:\d+)\./, 1] }
+        keys = SourceRead.utf8_lines(path, label: "tischendorf").filter_map { |line| line[/\A\S+ (\d+:\d+)\./, 1] }
         runs = keys.chunk_while { |a, b| a == b }.map(&:first)
         repeated = runs.tally.select { |_, n| n > 1 }.keys
         return nil if repeated.empty?

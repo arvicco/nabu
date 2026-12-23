@@ -64,7 +64,7 @@ module Nabu
       # How many <e> carry no headword text (skipped, never silently: the
       # adapter's census reports them).
       def self.headwordless(path)
-        xml = Nokogiri::XML(File.binread(path), &:nonet)
+        xml = Nokogiri::XML(SourceRead.utf8_file(path, label: "giellalt-dicts"), &:nonet)
         xml.xpath("/r/e").count { |e| clean(e.at_xpath("lg/l")&.text).empty? }
       end
 

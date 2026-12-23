@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "source_read"
+
 module Nabu
   module Adapters
     # Parser family "tischendorf-wpl": the word-per-line release of
@@ -39,7 +41,7 @@ module Nabu
       NOT_WORD = /[^\p{L}\p{M}’ʼ]/
 
       def words(path)
-        File.readlines(path, encoding: "UTF-8").each_with_index.filter_map do |line, index|
+        SourceRead.utf8_lines(path, label: "tischendorf").each_with_index.filter_map do |line, index|
           line = line.chomp
           next if line.strip.empty?
 

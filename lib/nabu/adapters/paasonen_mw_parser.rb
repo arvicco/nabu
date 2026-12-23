@@ -2,6 +2,7 @@
 
 require "csv"
 require "nokogiri"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -77,7 +78,7 @@ module Nabu
       def self.locales(path)
         return {} unless path && File.file?(path)
 
-        pairs = CSV.foreach(path, headers: true, encoding: "UTF-8").map do |row|
+        pairs = CSV.parse(SourceRead.utf8_file(path, label: "paasonen-mw locales"), headers: true).map do |row|
           [row["id"].to_s.strip, row["dialect"].to_s.strip]
         end
         pairs.reject { |id, dialect| id.empty? || dialect.empty? || dialect == "x" }.to_h
@@ -104,7 +105,7 @@ module Nabu
       # <ez> and, where upstream's unclosed tags still end it early, the
       # material recover mode leaves beside it.
       def each_article(path)
-        text = File.read(path, encoding: Encoding::UTF_8)
+        text = SourceRead.utf8_file(path, label: "paasonen-mw")
         letters = []
         text.scan(LETTER) { letters << [Regexp.last_match.byteoffset(0).first, Regexp.last_match[1]] }
         counts = Hash.new(0)
