@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 47 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 48 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
@@ -34,6 +34,7 @@ A source wears every desk it serves — these 47 answer this desk. Holdings are 
 | `kannada-texts` | texts | attribution | wired · auto | 20 docs / 19,616 passages |
 | `madurai` | texts | attribution | wired · manual | 755 docs / 1,214,683 passages |
 | `mahan-kosh` | dictionary | attribution | wired · manual | 64,218 entries |
+| `mitra-parallel` | texts | nc | not yet wired | nothing held yet |
 | `mw` | dictionary | nc | wired · manual | 193,890 entries |
 | `nabu-data` | feature module | attribution | wired · manual | the library's own published datasets, read back (form-to-lemma tables) |
 | `osbct` | texts | nc | wired · frozen | 118 docs / 89,512 passages |
@@ -51,7 +52,7 @@ A source wears every desk it serves — these 47 answer this desk. Holdings are 
 | `tamilex` | texts | nc | wired · auto | 7,913 docs / 15,309 passages |
 | `te-wikisource` | texts | attribution | wired · manual | 453 docs / 208,794 passages |
 | `tipitaka-lk` | texts | research_private | wired · auto | 563 docs / 456,965 passages |
-| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
+| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
 | `vcp` | dictionary | nc | wired · manual | 50,135 entries |
 | `vedaweb` | texts | attribution | wired · manual | 1,028 docs / 10,552 passages |
 | `wiktionary-dv` | dictionary | attribution | wired · manual | 2,047 entries |
@@ -67,7 +68,7 @@ A source wears every desk it serves — these 47 answer this desk. Holdings are 
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `san` 978,910 · `pli` 123,815 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 18,619 · `tam` 14,610 · `mal` 11,505 · `tel-Latn` 5,104 · `eng` 4,796 · `kan-Latn` 3,854 … and 33 more (`nabu axis indic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 25 more (`nabu axis indic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 38 more (`nabu axis indic` lists all).
 
 ## The desk's instruments
 

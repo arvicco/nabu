@@ -13,21 +13,62 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these nine answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 48 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
+| `agricola` | texts | research_private | wired · manual | 73 docs / 24,834 passages |
 | `digar-corpora` | texts | attribution | wired · manual | 2,877 docs / 580,254 passages |
+| `erab` | texts | research_private | not yet wired | nothing held yet |
+| `erzya-nt-1821` | texts | attribution | wired · manual | 28 docs / 7,177 passages |
+| `giellalt-corpus` | texts | attribution | not yet wired | nothing held yet |
+| `giellalt-dicts` | dictionary | attribution | wired · manual | 64,169 entries |
+| `hgds` | texts | attribution | wired · manual | 47 docs / 301,647 passages |
+| `inel-enets` | texts | nc | wired · frozen | 678 docs / 54,133 passages |
+| `inel-kamas` | texts | nc | wired · frozen | 154 docs / 13,769 passages |
+| `inel-nenets` | texts | nc | wired · frozen | 136 docs / 10,254 passages |
+| `inel-nganasan` | texts | nc | wired · frozen | 236 docs / 34,872 passages |
+| `inel-selkup` | texts | nc | wired · frozen | 352 docs / 14,506 passages |
+| `liv4ever` | texts | nc | wired · manual | 22 docs / 57,716 passages |
+| `mordvin-folk-poetry` | texts | nc | wired · manual | 163 docs / 16,953 passages |
+| `nytud-uralic` | texts | research_private | wired · manual | 40 docs / 2,443 passages |
+| `omagyar` | texts | attribution | wired · manual | 434 docs / 48,304 passages |
+| `paasonen-mw` | dictionary | attribution | wired · manual | 44,101 entries |
+| `skvr` | texts | attribution | not yet wired | nothing held yet |
+| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
 | `uralex` | dictionary | attribution | wired · manual | 3,792 entries |
 | `vakk` | texts | nc | wired · manual | 3,052 docs / 148,875 passages |
 | `vks` | texts | attribution | wired · manual | 134 docs / 73,404 passages |
+| `vnsk` | texts | attribution | not yet wired | nothing held yet |
 | `westoldturkic` | dictionary | attribution | wired · manual | 480 entries |
 | `wiktionary-et` | dictionary | attribution | wired · manual | 13,549 entries |
+| `wiktionary-hu` | dictionary | attribution | wired · manual | 78,895 entries |
+| `wiktionary-izh` | dictionary | attribution | wired · manual | 9,187 entries |
+| `wiktionary-kpv` | dictionary | attribution | wired · manual | 1,162 entries |
+| `wiktionary-krl` | dictionary | attribution | wired · manual | 1,171 entries |
+| `wiktionary-lud` | dictionary | attribution | wired · manual | 663 entries |
+| `wiktionary-mdf` | dictionary | attribution | wired · manual | 2,566 entries |
+| `wiktionary-mhr` | dictionary | attribution | wired · manual | 1,409 entries |
+| `wiktionary-mns-nor` | dictionary | attribution | wired · manual | 1,153 entries |
+| `wiktionary-myv` | dictionary | attribution | wired · manual | 1,071 entries |
+| `wiktionary-se` | dictionary | attribution | wired · manual | 5,884 entries |
+| `wiktionary-sjd` | dictionary | attribution | wired · manual | 1,549 entries |
+| `wiktionary-sje` | dictionary | attribution | wired · manual | 531 entries |
 | `wiktionary-smi-pro` | dictionary | attribution | wired · manual | 1,839 entries |
+| `wiktionary-smj` | dictionary | attribution | wired · manual | 970 entries |
+| `wiktionary-smn` | dictionary | attribution | wired · manual | 595 entries |
+| `wiktionary-sms` | dictionary | attribution | wired · manual | 635 entries |
+| `wiktionary-udm` | dictionary | attribution | wired · manual | 1,421 entries |
 | `wiktionary-urj-fin-pro` | dictionary | attribution | wired · manual | 3,188 entries |
 | `wiktionary-urj-pro` | dictionary | attribution | wired · manual | 672 entries |
+| `wiktionary-vep` | dictionary | attribution | wired · manual | 2,228 entries |
+| `wiktionary-vot` | dictionary | attribution | wired · manual | 3,588 entries |
+| `wiktionary-vro` | dictionary | attribution | wired · manual | 614 entries |
+| `wiktionary-yrk-tun` | dictionary | attribution | wired · manual | 520 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `et` 19,478 · `urj` 3,792 · `urj-fin-pro` 3,188 · `smi-pro` 1,839 · `urj-pro` 672 · `trk` 480 · `fi` 134.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `hun` 78,895 · `liv` 28,895 · `myv` 25,497 · `mdf` 22,435 · `rus` 20,925 · `et` 19,484 · `olo` 13,386 · `izh` 9,187 · `sme` 5,886 · `vot` 4,575 … and 29 more (`nabu axis uralic` lists all).
+
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 30 more (`nabu axis uralic` lists all).
 
 ## The desk's instruments
 

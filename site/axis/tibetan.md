@@ -21,7 +21,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these sixteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these seventeen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
@@ -32,6 +32,7 @@ A source wears every desk it serves — these sixteen answer this desk. Holdings
 | `e84000` | texts | nc | wired · manual | 388 docs / 124,223 passages / 56,794 entries |
 | `jaschke-1881` | texts | open | wired · manual | 696 docs |
 | `lotsawa-house` | texts | nc | wired · manual | 6,388 docs / 413,067 passages |
+| `mitra-parallel` | texts | nc | not yet wired | nothing held yet |
 | `monlam-lexicon` | dictionary | attribution | wired · manual | 449,829 entries |
 | `mvp` | dictionary | open | wired · manual | 9,379 entries |
 | `nabu-data` | feature module | attribution | wired · manual | the library's own published datasets, read back (form-to-lemma tables) |

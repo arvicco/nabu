@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: biblical
   origin: hand-tuned
-  sources: "abbott-smith arak29-bible bdb-aramaic bdb-full betamasaheft-works bhsa biblia-medieval bridging cntr coptic-scriptorium dss dtucph-sp ebible-pacific elizabeth-bible eng-web etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical hebrew-lexicon hexapla igntp levita-animadversions macula-greek mam ocp opengnt oshb peshitta rp-byzantine sblgnt sdbh sefaria sefer-hashorashim sheneset stepbible-lexicons stepbible-tagnt stepbible-tahot syriac-corpus syriac-htr-gt theot tischendorf typikon-bible ud vulgate wulfila"
+  sources: "abbott-smith arak29-bible bdb-aramaic bdb-full betamasaheft-works bhsa biblia-medieval bridging cntr coptic-scriptorium dss dtucph-sp ebible-pacific elizabeth-bible eng-web erzya-nt-1821 etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical hebrew-lexicon hexapla igntp levita-animadversions macula-greek mam ocp opengnt oshb peshitta rp-byzantine sblgnt sdbh sefaria sefer-hashorashim sheneset stepbible-lexicons stepbible-tagnt stepbible-tahot syriac-corpus syriac-htr-gt theot tischendorf typikon-bible ud vulgate wulfila"
 ---
 
 # The Biblical scholar — the `biblical` desk
@@ -38,6 +38,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `ebible-pacific` | eBible.org Pacific Bibles — Hawaiian 1868, Chamorro (ABS 1908), Pohnpeian (old alphabet) | open |
 | `elizabeth-bible` | The Elizabeth Bible (1757) in Church Slavonic — modernized-spelling rendering, via getBible | open |
 | `eng-web` | World English Bible (eBible.org, via open-bibles) | open |
+| `erzya-nt-1821` | Erzya New Testament 1821–1827 (EMERALD) | attribution |
 | `etcbc-syriac` | ETCBC Syriac Corpus — morphologically parsed Classical Syriac (Text-Fabric tf/0.92) | nc |
 | `etcbc-syrnt` | ETCBC SyrNT — the Syriac New Testament (SEDRA III export, Text-Fabric tf/0.1) | nc |
 | `etcbc-targum` | ETCBC Targum Corpus — Jewish Aramaic Pentateuch targums (Text-Fabric tf/0.1) | nc |

@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 47 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 48 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
@@ -32,6 +32,7 @@ A source wears every desk it serves — these 47 answer this desk. Holdings are 
 | `ebible-pacific` | texts | open | wired · manual | 100 docs / 48,762 passages |
 | `elizabeth-bible` | texts | open | wired · manual | 76 docs / 36,000 passages |
 | `eng-web` | texts | open | wired · manual | 84 docs / 37,624 passages |
+| `erzya-nt-1821` | texts | attribution | wired · manual | 28 docs / 7,177 passages |
 | `etcbc-syriac` | texts | nc | wired · manual | 31 docs / 18,132 passages |
 | `etcbc-syrnt` | texts | nc | wired · manual | 27 docs / 7,957 passages |
 | `etcbc-targum` | texts | nc | wired · manual | 47 docs / 26,077 passages |
@@ -47,7 +48,7 @@ A source wears every desk it serves — these 47 answer this desk. Holdings are 
 | `opengnt` | texts | attribution | wired · manual | 27 docs / 7,941 passages |
 | `oshb` | texts | open | wired · manual | 39 docs / 23,213 passages |
 | `peshitta` | texts | nc | wired · manual | 65 docs / 31,341 passages |
-| `rp-byzantine` | texts | open | not yet wired | not synced yet |
+| `rp-byzantine` | texts | open | wired · manual | 29 docs / 7,968 passages |
 | `sblgnt` | texts | attribution | wired · manual | 27 docs / 7,939 passages |
 | `sdbh` | dictionary | attribution | wired · manual | 7,932 entries |
 | `sefaria` | texts | open | wired · manual | 2,033 docs / 1,111,873 passages |
@@ -59,15 +60,15 @@ A source wears every desk it serves — these 47 answer this desk. Holdings are 
 | `syriac-corpus` | texts | attribution | wired · manual | 632 docs / 134,726 passages |
 | `syriac-htr-gt` | texts | attribution | wired · manual | 273 docs / 20,706 passages |
 | `theot` | texts | research_private | wired · manual | 170 docs / 31,558 passages |
-| `tischendorf` | texts | open | not yet wired | not synced yet |
+| `tischendorf` | texts | open | wired · manual | 28 docs / 7,951 passages |
 | `typikon-bible` | texts | attribution | wired · manual | 229 docs / 105,698 passages |
-| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
+| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
 | `vulgate` | texts | open | wired · manual | 73 docs / 35,809 passages |
 | `wulfila` | texts | nc | wired · manual | 21 docs / 4,340 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `hbo` 56,151 · `grc` 17,525 · `gez` 3,975 · `arc` 1,279 · `eng` 1,142 · `syc` 1,033 · `cop` 561 · `osp` 456 · `chu` 153 · `lat` 110 … and 13 more (`nabu axis biblical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `hbo` 56,151 · `grc` 17,582 · `gez` 3,975 · `arc` 1,279 · `eng` 1,142 · `syc` 1,033 · `cop` 561 · `osp` 456 · `chu` 153 · `lat` 110 … and 14 more (`nabu axis biblical` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `orv` 9 · `pro` 6 · `ota` 5 · `frm` 4 · `fro` 4 … and 22 more (`nabu axis biblical` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 … and 34 more (`nabu axis biblical` lists all).
 
 ## The desk's instruments
 

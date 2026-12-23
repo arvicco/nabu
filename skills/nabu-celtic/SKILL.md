@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: celtic
   origin: generated
-  sources: "br-wikisource corph cy-wikisource early-irish-glossaries gpc kw-wikisource lexlep lexlep-words manx-texts ogham pomic riig stgall-priscian ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-gd wiktionary-gv wiktionary-kw wiktionary-recon wurzburg-glosses"
+  sources: "br-wikisource corph cy-wikisource early-irish-glossaries gpc kw-wikisource lexlep lexlep-words manx-texts ogham pomic riig stgall-priscian ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-cy wiktionary-ga wiktionary-gd wiktionary-gv wiktionary-kw wiktionary-recon wurzburg-glosses"
 ---
 
 # The Celticist — the `celtic` desk
@@ -40,6 +40,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `wiktionary-br` | Wiktionary Breton — kaikki.org machine-readable extract | attribution |
 | `wiktionary-cel-bry-pro` | Wiktionary Proto-Brythonic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-cel-pro` | Wiktionary Proto-Celtic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-cy` | Wiktionary Welsh — kaikki.org machine-readable extract | attribution |
+| `wiktionary-ga` | Wiktionary Irish — kaikki.org machine-readable extract | attribution |
 | `wiktionary-gd` | Wiktionary Scottish Gaelic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-gv` | Wiktionary Manx — kaikki.org machine-readable extract | attribution |
 | `wiktionary-kw` | Wiktionary Cornish — kaikki.org machine-readable extract | attribution |

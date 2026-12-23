@@ -31,7 +31,7 @@ A source wears every desk it serves — these 56 answer this desk. Holdings are 
 | `dharma-pyu` | texts | attribution | wired · auto | 145 docs / 629 passages |
 | `dharma-tamil` | texts | attribution | wired · auto | 1,275 docs / 18,133 passages |
 | `dio-epidoc` | inscriptions | attribution | wired · manual | 978 docs / 2,699 passages |
-| `ecg` | texts | nc | not yet wired | not synced yet |
+| `ecg` | texts | nc | wired · manual | 914 docs / 2,663 passages |
 | `edb` | texts | nc | wired · frozen | 40,760 docs / 97,861 passages |
 | `edcs` | inscriptions | attribution | wired · frozen | 513,781 docs / 513,781 passages |
 | `edh` | inscriptions | attribution | wired · frozen | 81,881 docs / 406,306 passages |
@@ -74,7 +74,7 @@ A source wears every desk it serves — these 56 answer this desk. Holdings are 
 | `ucd` | feature module | open | wired · manual | Unicode character identity — names, categories, numeric values |
 | `usep` | texts | nc | wired · manual | 3,993 docs / 11,205 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `lat` 768,154 · `grc` 103,865 · `xna` 36,758 · `eng` 32,506 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,706 · `xcl` 7,152 · `ett` 6,313 · `lzh` 6,284 … and 115 more (`nabu axis epigraphy` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `lat` 768,156 · `grc` 103,977 · `xna` 36,758 · `eng` 32,584 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,706 · `xcl` 7,159 · `ett` 6,313 · `lzh` 6,284 … and 117 more (`nabu axis epigraphy` lists all).
 
 ## The desk's instruments
 

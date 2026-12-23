@@ -48,12 +48,12 @@ A source wears every desk it serves — these 33 answer this desk. Holdings are 
 | `sefer-hashorashim` | dictionary | open | wired · manual | 2,101 entries |
 | `stepbible-lexicons` | dictionary | attribution | wired · manual | 22,717 entries |
 | `stepbible-tahot` | texts | attribution | wired · manual | 39 docs / 23,213 passages |
-| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
+| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
 | `wiktionary-arc` | dictionary | attribution | wired · manual | 2,396 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `heb` 109,838 · `hbo` 62,867 · `grc` 17,348 · `arc` 6,958 · `eng` 5,919 · `jrb` 4,068 · `egy` 3,050 · `ara` 1,954 · `egy-Egyd` 1,424 · `en` 1,396 … and 20 more (`nabu axis hebrew` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `frm` 4 · `fro` 4 … and 22 more (`nabu axis hebrew` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 35 more (`nabu axis hebrew` lists all).
 
 ## The desk's instruments
 

@@ -17,7 +17,7 @@ A source wears every desk it serves — these ten answer this desk. Holdings are
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
-| `bl-syriac-manuscripts` | texts | attribution | not yet wired | not synced yet |
+| `bl-syriac-manuscripts` | texts | attribution | wired · manual | 577 docs / 15,489 passages |
 | `etcbc-syriac` | texts | nc | wired · manual | 31 docs / 18,132 passages |
 | `etcbc-syrnt` | texts | nc | wired · manual | 27 docs / 7,957 passages |
 | `hmml-reading-room` | texts | attribution | wired · manual | 18,892 docs / 11,196 passages |
@@ -28,7 +28,7 @@ A source wears every desk it serves — these ten answer this desk. Holdings are
 | `syriaca` | feature module | attribution | wired · manual | Syriac authority records — places, persons and works |
 | `wiktionary-syc` | dictionary | attribution | wired · manual | 3,911 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `syc` 49,042 · `gez` 6,945 · `ara-Syrc` 2,595 · `ara` 797 · `amh` 343.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `syc` 49,616 · `gez` 6,945 · `ara-Syrc` 2,598 · `ara` 797 · `amh` 343.
 
 ## The desk's instruments
 

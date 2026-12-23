@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: ethiopic
   origin: generated
-  sources: "betamasaheft-manuscripts betamasaheft-works dillmann hmml-reading-room theot traces"
+  sources: "betamasaheft-manuscripts betamasaheft-works dillmann hmml-reading-room theot traces wiktionary-gez wiktionary-xsa"
 ---
 
 # The Ethiopicist — the `ethiopic` desk
@@ -29,6 +29,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `hmml-reading-room` | vHMML Reading Room — the Syriac and Ethiopic manuscript catalogue | attribution |
 | `theot` | THEOT — Ethiopic Old Testament manuscript transcriptions (Textual History of the Ethiopic Old Testament) | research_private |
 | `traces` | TraCES — TEI-Ling analyzed Gǝʿǝz corpus (ERC 338756, Hamburg) | nc |
+| `wiktionary-gez` | Wiktionary Ge'ez — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xsa` | Wiktionary Sabaean — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

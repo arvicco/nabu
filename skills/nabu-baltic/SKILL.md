@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: baltic
   origin: generated
-  sources: "agricola digar-corpora giellalt-dicts liv4ever senie vakk vks wiktionary-et"
+  sources: "agricola digar-corpora giellalt-dicts liv4ever senie vakk vks wiktionary-et wiktionary-izh wiktionary-krl wiktionary-lud wiktionary-vep wiktionary-vot wiktionary-vro"
 ---
 
 # The Balticist — the `baltic` desk
@@ -31,6 +31,12 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `vakk` | VAKK — Vana kirjakeele korpus, the Corpus of Old Written Estonian (University of Tartu) | nc |
 | `vks` | VKS — Vanhan kirjasuomen korpus, the Corpus of Old Literary Finnish (Kotus, via Kielipankki Korp) | attribution |
 | `wiktionary-et` | Wiktionary Estonian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-izh` | Wiktionary Ingrian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-krl` | Wiktionary Karelian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-lud` | Wiktionary Ludian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-vep` | Wiktionary Veps — kaikki.org machine-readable extract | attribution |
+| `wiktionary-vot` | Wiktionary Votic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-vro` | Wiktionary Võro — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

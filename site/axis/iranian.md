@@ -33,7 +33,7 @@ A source wears every desk it serves — these fourteen answer this desk. Holding
 | `ganjoor` | texts | attribution | wired · manual | 126,165 docs / 1,453,355 passages |
 | `iedc` | texts | open | wired · manual | 1,316 docs / 5,493 passages |
 | `openampd` | texts | nc | wired · manual | 149 docs / 1,303 passages |
-| `oracc` | tablets | open | wired · manual | 124,486 docs / 1,920,693 passages / 241,777 entries |
+| `oracc` | tablets | open | wired · manual | 130,607 docs / 2,034,727 passages / 253,383 entries |
 | `perseus-farsilit` | texts | attribution | wired · manual | 2 docs / 17,637 passages |
 | `shkz` | texts | open | wired · manual | 3 docs / 153 passages |
 | `skjaervo-khotanese` | texts | open | wired · manual | 2,357 docs / 14,574 passages |
@@ -43,7 +43,7 @@ A source wears every desk it serves — these fourteen answer this desk. Holding
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `sux` 268,733 · `akk` 172,336 · `fas` 146,364 · `qpn` 78,938 · `und` 74,258 · `akk-x-stdbab` 26,018 · `akk-x-neoass` 19,031 · `eng` 18,267 · `hit` 14,678 · `qpc` 9,035 … and 46 more (`nabu axis iranian` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `sux` 272,242 · `akk` 176,996 · `fas` 146,364 · `qpn` 83,007 · `und` 74,258 · `akk-x-stdbab` 27,276 · `eng` 19,682 · `akk-x-neoass` 19,031 · `hit` 14,678 · `qpc` 9,035 … and 46 more (`nabu axis iranian` lists all).
 
 ## The desk's instruments
 
