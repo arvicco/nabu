@@ -5,6 +5,7 @@ require_relative "types"
 require_relative "axes"
 require_relative "../lects"
 require_relative "../query/catalog_join"
+require_relative "../query/open_bounds"
 require_relative "../store/lect_facets"
 require_relative "../query/language_aliases"
 require_relative "../query/shelf_names"
@@ -103,11 +104,21 @@ module Nabu
           "with_axes" => @with_axes, "withdrawn" => "excluded" }
       end
 
+      # The lect materialization (with axes) and, under a year window, how
+      # many documents the window left out by their one known bound
+      # (Query::OpenBounds — the reader commands' footer count, under the
+      # export's own source, language and licence filters).
       def notes
-        @with_axes ? { "lect_materialized" => @lect_materialized } : {}
+        notes = @with_axes ? { "lect_materialized" => @lect_materialized } : {}
+        return notes unless @from || @to
+
+        notes.merge("window_left_out" => Query::OpenBounds.new(catalog: @catalog).left_out(
+          from: @from, to: @to, lang: @langs, sources: @sources, license: @license_classes
+        ))
       end
 
       def each_row(license_classes: nil)
+        @license_classes = license_classes
         dataset = scoped(license_classes)
         last = nil
         loop do

@@ -2524,7 +2524,10 @@ shared `CatalogJoin` as one correlated EXISTS on `document_axes`
 window rule is `CatalogJoin.window_match` (conventions §11): a range answers
 by overlap, a one-bound date only when the window reaches that bound, and
 the reader commands' footers count the documents a window left out by that
-bound (`Query::OpenBounds`). `show`
+bound (`Query::OpenBounds` — the same count rides the assistant's search and
+concord payloads as `window_left_out`, and the documents export's manifest
+notes; under `--date-basis` it reads the primary row the window reads,
+silver estimates included, and `--lect` takes the page's own dispatch). `show`
 prints the timeline line ("date: 292 CE · Oxyrhynchos") when present. `vocab
 --by-century` (`Query::Century`) is the diachronic payoff: the dated corpus
 bucketed by century, or — with a text query — a word plotted across the

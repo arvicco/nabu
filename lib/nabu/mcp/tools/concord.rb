@@ -96,8 +96,10 @@ module Nabu
         )
         request = { query: (term if mode == :text), lemma: (term if mode == :lemma), sample: sample, width: width,
                     filters: { lang: args["lang"], license: license }.merge(filters) }
+        left_out = window_left_out(catalog, filters.merge(lang: args["lang"], license: license, lects: lects),
+                                   include_restricted: include_restricted)
         render_concord(page, limit: sample || limit, width: width, catalog: catalog, request: request,
-                             format: format)
+                             format: format, left_out: left_out)
       rescue Nabu::Error => e
         raise InvalidArguments, e.message
       end
@@ -139,11 +141,11 @@ module Nabu
         [filters, lects]
       end
 
-      def render_concord(page, limit:, width:, catalog:, request:, format:)
+      def render_concord(page, limit:, width:, catalog:, request:, format:, left_out: nil)
         manifest = concord_manifest(page, request, catalog: catalog, format: format)
         if page.rows.empty?
-          return json(rows: [], total: page.total, total_bounded: page.bounded, note: "no matches",
-                      coverage: coverage_hint(catalog), manifest: manifest)
+          return json(with_left_out({ rows: [], total: page.total, total_bounded: page.bounded, note: "no matches",
+                                      coverage: coverage_hint(catalog), manifest: manifest }, left_out))
         end
 
         shown = page.rows.first(limit)
@@ -155,7 +157,7 @@ module Nabu
         payload[:seed] = page.seed if page.seed
         payload[:notes] = page.notes unless page.notes.empty?
         payload[:export] = Query::ConcordExport.serialize(shown, format) if format
-        json(payload.merge(manifest: manifest))
+        json(with_left_out(payload, left_out).merge(manifest: manifest))
       end
 
       def concord_note(page, shown, limit)
