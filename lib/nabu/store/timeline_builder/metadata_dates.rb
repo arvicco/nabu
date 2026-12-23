@@ -469,6 +469,9 @@ module Nabu
           #                                  composition; the basis in raw — a date line, a reign year)
           "mongolic-pd" => :structured, # each work's edition year (the africa-pd mold); the
           #                               imprint rides "imprint" — no place claim
+          "mordvin-folk-poetry" => :compact_date_keys, # the song header's datefrom/dateto (the
+          #                                              recording; vol. V's recording_time read
+          #                                              to its year); place = the singer's locale
           "mqdq" => :structured, # the header's era code → the class's signed-year envelope (class
           #                        composition, the author's era); no place claim
           "ms-wikisource" => :structured, # P120-3: the manuscript's stated date (header

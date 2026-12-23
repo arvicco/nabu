@@ -86,6 +86,9 @@ module Nabu
   #                                          transcription session's Russian
   #   inel-selkup         pre-sync          fe / fr / fg, and ltr — the Russian of
   #                                          Kuzmina's notebooks
+  #   mordvin-folk-poetry  pre-sync         text_deu (the printed German of each
+  #                                          proofread verse group of vols. I and
+  #                                          V — adapter dry parse 2026-12-23)
   #
   # Deliberately NOT registered: itkc "translation_ref" (an id pointing at
   # the translation, not its text); corph "translation_notes" (editorial
@@ -141,6 +144,7 @@ module Nabu
       "kytexts" => %w[translation_ru translation_en translation_ja].map { |key| Spec.new(key: key) },
       "nivkh-corpus" => [Spec.new(key: "russian_text")],
       "liv4ever" => [CONLLU_TRANSLATIONS],
+      "mordvin-folk-poetry" => [Spec.new(key: "text_deu")],
       "old-nubian-ud" => [CONLLU_TRANSLATIONS],
       "pathyris-topography" => [Spec.new(key: "translation")],
       "stgall-priscian" => [Spec.new(key: "translation")],

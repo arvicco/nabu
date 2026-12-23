@@ -1,0 +1,30 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: mordvin-folk-poetry
+# adapter_test is null: the four volume files are documented line-range trims.
+adapter_test: null
+retrieved: "2026-12-23"
+files:
+  - path: emerald/fieldwork-and-early-literary-texts/README.md
+    url: https://raw.githubusercontent.com/rueter/emerald/a6b1c7b893f692e0fe3f0d6013697bea1a2215fb/emerald/fieldwork-and-early-literary-texts/README.md
+    whole: true
+  - path: emerald/fieldwork-and-early-literary-texts/erz-mdf_SUST_178.txt
+    url: https://raw.githubusercontent.com/rueter/emerald/a6b1c7b893f692e0fe3f0d6013697bea1a2215fb/emerald/fieldwork-and-early-literary-texts/erz-mdf_SUST_178.txt
+    whole: false
+    trim: >-
+      lines 1-6 and 225-262, verbatim
+  - path: emerald/fieldwork-and-early-literary-texts/erz_SUST_161.txt
+    url: https://raw.githubusercontent.com/rueter/emerald/a6b1c7b893f692e0fe3f0d6013697bea1a2215fb/emerald/fieldwork-and-early-literary-texts/erz_SUST_161.txt
+    whole: false
+    trim: >-
+      lines 1-6, 189-260, 580-586, 1399, 16657-16695 and 32880-32935, verbatim
+  - path: emerald/fieldwork-and-early-literary-texts/erz_SUST_77.txt
+    url: https://raw.githubusercontent.com/rueter/emerald/a6b1c7b893f692e0fe3f0d6013697bea1a2215fb/emerald/fieldwork-and-early-literary-texts/erz_SUST_77.txt
+    whole: false
+    trim: >-
+      lines 1-6, 422-577 and 5167-5241, verbatim
+  - path: emerald/fieldwork-and-early-literary-texts/mdf_SUST_91.txt
+    url: https://raw.githubusercontent.com/rueter/emerald/a6b1c7b893f692e0fe3f0d6013697bea1a2215fb/emerald/fieldwork-and-early-literary-texts/mdf_SUST_91.txt
+    whole: false
+    trim: >-
+      lines 1-12 and 300-345, verbatim

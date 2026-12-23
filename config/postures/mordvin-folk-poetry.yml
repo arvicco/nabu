@@ -1,0 +1,23 @@
+sources:
+  mordvin-folk-poetry:
+    # kind machine-postured — kind_map.yml source_kind literary/poetry.
+    lect: {posture: identity, note: "per volume by the file's own mark — erz → myv (vols. I–III,
+        V–VII), mdf → mdf (vol. IV), erz-mdf → urj-mdv (vol. VIII, Erzya and Moksha songs side by
+        side with no per-song mark: the Mordvin family node, declared coarse); a song block's
+        iso_lang overrides. OCR segments whose words are German (the translation pages,
+        prefaces) are tagged de. The singers' dialects stay prose: the registry has no Erzya or
+        Moksha dialect nodes"}
+    dating: {posture: dated, note: "the marked-up songs' recording dates: vol. I's song headers
+        give datefrom/dateto (YYYYMMDD, upstream's values as stated — 128 of 131 eight-digit, 95
+        opening on 1898-12-10; 'UND' mints nothing); vol. V's recording_time is read to its year
+        when it names exactly one
+        and no query mark (4 of 24; 'Q' and '??1903, ??1911' stay undated). The volume
+        documents stay undated: their publication years (1938–1981) are edition-class, which
+        the inference law excludes. :compact_date_keys"}
+    places: {posture: named, note: "the singer's locale verbatim from the song header — vol. I
+        author_geo ('E:Bag: с. Багана, Шенталинского р-на …', 44 of 131), vol. V locale
+        ('v́äzofka (Vjazovka), Bez. Bugul’ma, Gouv. Samara …', 5 of 24); no gazetteer refs in the
+        asset. The volume documents are unplaced"}
+    script: {posture: implied, note: "Mordvin in Paasonen's Finno-Ugric transcription (Latin
+        with diacritics); the editors' Cyrillic (vol. I proofread songs) and the printed German
+        as annotations; Latin-script German and Finnish footnotes in the OCR"}

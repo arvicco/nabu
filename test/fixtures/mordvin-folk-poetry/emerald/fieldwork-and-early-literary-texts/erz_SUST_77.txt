@@ -1,0 +1,237 @@
+# -*- encoding : utf-8 -*-
+# erz SUST 77
+
+
+SUOMALAIS-UGRILAISEN SEURAN TOIMITUKSIA LXXVII MŕMOIRES DE LA 80С1ЁТЁ FINNO-OUGRIENNE LXXVII
+MORDWINISCHE VOLKSDICHTUNG
+#<text type="fieldwork" iso_lang="myv" collection="Suomalais-Ugrilainen Seura" name_of_publication="Mordwinische Volksdichtung, I Band. SUST LXXVII" publisher="Suomalais-Ugrilainen Seura" publication_place="Turku" publication_year="1938" issue_number="77" e_corrector="Jack Rueter" e_correction_year="2016" status_eng="scientificUse" license="NC">
+#<chap title_myv="Мастор, мастор, Масторава" title_deu="Das Leben einst und jetzt" genre_deu="Balladenartige Lieder der Ersänen" comment_deu="Das Leben einst und jetzt" author="Кирёнизэ::ḱiŕo-ńize͔" author_geo="E:Bag: с. Багана, Шенталинского р-на, Куйбышевской обл." datefrom="18981210" dateto="18981220" interviewer="Heikki Paasonen" page_range="1-3" text_number="1">
+
+# sent_id = MYV-SUST-77-1:1
+# pgno = 1
+# text_orig = mastor mastor mastor-ava \n mastor-ava mastoroń ḱiŕd́i
+# text = Мастор мастор Масторава Масторава Масторонь кирди!
+# text_deu = Die Erde, die Erde, die Erdmutter, \n die Erdmutter, die Herrscherin über die Erde!
+
+# sent_id = MYV-SUST-77-1:2
+# pgno = 1
+# text_orig = kuva jaḱi mastor avaŕd́i \n kuva paḱi mastor śumuŕd́i
+# text = Кува яки Мастор аварди Кува паки Мастор сюморди.
+# text_deu = Es weint die Erde bei ihrem Gehen, es härmt sich die Erde bei ihrem Gehen.
+
+# sent_id = MYV-SUST-77-1:3
+# pgno = 1
+# text_orig = ḱi ńeiźe mastor avaŕd́i \n ḱi ŕed́iźe mastor śumuŕd́i
+# text = Ки неизе Мастор аварди Ки редизе Мастор сюморди?
+# text_deu = Wer sah die Erde weinen, \n wer bemerkte, dass sich die Erde härmt?
+
+# sent_id = MYV-SUST-77-1:4
+# pgno = 1
+# text_orig = pazoń kučoft ašo kaŕćigan \n ńišḱeń kučoft mazi͔ kaŕćigan
+# text = Пазонь кучовт ашо карциган Нишкень кучовт мазы карциган.
+# text_deu = Der gottgesandte, weisse Falke, \n der von Nischke gesandte, schöne Falke.
+
+# sent_id = MYV-SUST-77-1:5
+# pgno = 1
+# text_orig = ox mastor mastor mastor-ava \n ḿejs kuva jakat ton avaŕd́at \n ḿejs kuva jakat ton ḿel̕aftat?
+# text = Ох мастор мастор Масторава Мейс кува якат тон авардят Мейс кува якат тон мелявтат?
+# text_deu = «Ach, Erde, Erde, Erdmutter, \n was weinst du bei deinem Gehen, \n was bist du traurig bei deinem Gehen?»
+
+# sent_id = MYV-SUST-77-1:6
+# pgno = 1
+# text_orig = ox kov mol̕an mon a j avaŕd́an \n mon ḿeśt̕ t̕ejńan a ḿel̕aftan
+# text = Ох ков молян мон а й авардян Мон мезть тейнян а мелявтан?
+# text_deu = «Ach, wohin gehe ich und weine nicht, was tue ich und bin nicht traurig?
+
+# sent_id = MYV-SUST-77-1:7
+# pgno = 1
+# text_orig = ox kojńeś kojńeś ḱeze͔ŕeń kojńeś \n ox v́eraś v́eraś ḱeze͔ŕeń v́eraś
+# text = Ох койнесь койнесь кезэрень койнесь Ох верась верась кезэрень верась!
+# text_deu = Ach, die Sitte2, die Sitte2, die alte Sitte2, \n der Brauch, der Brauch, der alte Brauch!
+
+# sent_id = MYV-SUST-77-1:8
+# pgno = 2
+# text_orig = kodamo ul̕ńeś ḱeze͔ŕeń kojńeś \n kodamo ul̕ńeś ḱeze͔ŕeń v́eraś
+# text = Кодамо ульнесь кезэрень койнесь Кодамо ульнесь кезэрень верась?
+# text_deu = Welches war die alte Sitte1, \n welches war der alte Brauch?
+
+# sent_id = MYV-SUST-77-1:9
+# pgno = 2
+# text_orig = śurojak v́id́il̕t̕ eze͔ze͔ń, šači͔l̕t̕ \n tŕil̕t̕ si͔ń ḱil̕d́imat, ḱil̕d́imat rašti͔l̕t̕ \n polatkak sail̕t̕, polatkak šḱil̕t̕ tŕil̕t̕
+# text = Сюрояк видильть эзэзэнь, шачильть, трильть сынь кильдемат, кильдемат раштыльть Полаткак саильть, полаткак шкильть-трильть.
+# text_deu = Getreide wurde auf mich gesät, es wuchs, \n Vieh wurde gefüttert, es mehrte sich das Vieh, \n Gattinnen wurden genommen, auch die Gattinnen gebarten, nährten auf.
+
+# sent_id = MYV-SUST-77-1:10
+# pgno = 2
+# text_orig = ḱeze͔ŕeń narod a muńil̕ kaśt̕il̕ \n ḱeze͔ŕeń narod a kai jadi͔ \n ḱeze͔ŕeń narod a sodi͔ ḿel̕i \n ox pazoń kučoft ašo kaŕćigan \n ox ńišḱeń kučoft mazi͔ kaŕćigan \n ox a j avaŕd́an mon i kov mol̕an \n ox a ḿel̕aftan mon i ḿeśt̕ t̕ejńan
+# text = Кезэрень народ а муниль-кастиль Кезэрень народ а каи-яды Кезэрень народ а соды-мели Ох пазонь кучовт ашо карциган Ох Нишкень кучовт мазы карциган Ох а й авардян мон и ков молян Ох а мелявтан мон и мезть тейнян!
+# text_deu = Das Altvolk machte keine Zaubereien, \n das Altvolk machte2 keine Beschwörungen, \n das Altvolk machte2 keine Hexereien, \n Ach, gottgesandter, weisser Falke, \n von Nischke gesandter, schöner Falke, \n  ach, wohin gehe ich um nicht zu weinen, \n was tue ich um nicht traurig zu sein!
+
+# sent_id = MYV-SUST-77-1:11
+# pgno = 2
+# text_orig = ox kojńeś kojńeś t̕e ṕiŋǵeń kojńeś \n ox v́eraś v́eraś t̕e ṕiŋǵeń v́eraś
+# text = Ох койнесь койнесь те пингень койнесь Ох верась верась те пингень верась.
+# text_deu = Ach, die Sitte1, die Sitte1, die Sitte1 der Jetztzeit, \n der Brauch, der Brauch, der Brauch der Jetztzeit.
+
+# sent_id = MYV-SUST-77-1:12
+# pgno = 3
+# text_orig = kodamo ul̕ńeś t̕e ṕiŋǵeń kojńeś \n kodamo ul̕ńeś t̕e ṕiŋǵeń v́eraś
+# text = Кодамо ульнесь те пингень койнесь Кодамо ульнесь те пингень верась?
+# text_deu = Welches ist1 die Sitte2 der Jetztzeit, \n welches ist1 der Brauch der Jetztzeit?
+
+# sent_id = MYV-SUST-77-1:13
+# pgno = 3
+# text_orig = śurojak v́id́it̕ eze͔ń, a šači \n tŕit̕kak ḱil̕d́imat, ḱil̕d́imat a rašti͔t̕ \n polatkak sajńit̕, polast a šḱit̕ tŕit̕
+# text = Сюрояк видить эзэнь, а чачи Тритькак кильдемат, кильдемат а раштыть Полаткак сайнить, поласт а шкить-трить.
+# text_deu = Getreide wird auf mich gesät, es wächst nicht, \n Vieh wird gefüttert, das Vieh mehrt sich nicht, \n Gattinnen werden genommen, die Gattinnen gebären und nähren nicht auf.
+
+# sent_id = MYV-SUST-77-1:14
+# pgno = 3
+# text_orig = t̕e ṕiŋǵeń narod ṕek muńi kaśt̕i \n t̕e ṕiŋǵeń narod ṕek kai jadi͔ \n t̕e ṕiŋǵeń narod ṕek sodi͔ ḿel̕i.
+# text = Те пингень народ пек муни-касти Те пингень народ пек каи-яды Те пингень народ пек соды-мели.
+# text_deu = Das Volk der Jetztzeit macht viele Zaubereien, \n das Volk der Jetztzeit macht viele Beschwörungen, \n das Volk der Jetztzeit macht viele Hexereien.»
+
+#</chap>
+
+ḱiŕo-ńizę, bagana, Mitte Dez. 1898
+
+#</text>
+
+#<text type="fieldwork" iso_lang="myv" collection="Suomalais-Ugrilainen Seura" name_of_publication="Mordwinische Volksdichtung, I Band. SUST LXXVII" publication_place="Turku" publisher="Suomalais-Ugrilainen Seura" publication_year="1938" issue_number="77" e_corrector="Jack Rueter" correction_year="2017" status_eng="scientificUse" license="NC">
+#<chap title_myv="Мастор, мастор, Масторава" title_deu="Die Erde, die Erde, die Erdmutter!" genre_deu="Balladenartige Lieder der Ersänen" comment_deu="Die Reinigung der Erde mit Feuer und Wasser" author="Иван::ivan" author_geo="E:Kozl: с. Нижняя Козловка Сергиевского р-на Куйбышевской обл. или с. Козловка Бугульминского р-на, Татарской АССР" datefrom="18981210" dateto="18981220" interviewer="Heikki Paasonen" page_range="3-5" text_number="2">
+# sent_id = SUST-77-02-pp3-5_Ivan_kozlovka-1898:1
+# pgno = 3
+# text_orig = mastor mastor mastor-ava
+# text = Мастор Мастор Масторава!
+# text_deu = Die Erde, die Erde, die Erdmutter!
+
+# sent_id = SUST-77-02-pp3-5_Ivan_kozlovka-1898:2
+# pgno = 3
+# text_orig = vaj kuva jaḱi mastor avaŕďi \n vaj kuva paḱi mastor śumuŕďi
+# text = Вай кува яки Мастор аварди вай кува паки Мастор сюморди.
+# text_deu = Es weint die Erde bei ihrem Gehen, \n es härmt sich die Erde bei ihrem Gehen.
+
+# sent_id = SUST-77-02-pp3-5_Ivan_kozlovka-1898:3
+# pgno = 3
+# text_orig = vaj ḱi ńeiźe mastor avaŕďi \n vaj ḱi ŕediźe mastor śumuŕďi?
+# text = Вай ки неизе Мастор аварди вай ки редизе Мастор сюморди?
+# text_deu = Wer sah die Erde weinen, \n wer bemerkte, dass sich die Erde härmt?
+
+# sent_id = SUST-77-02-pp3-5_Ivan_kozlovka-1898:4
+# pgno = 4
+# text_orig = pazoń kučoft ašo kaŕćigan \n ńišḱeń posi͔l mazi͔ kaŕćigan
+# text = Пазонь кучовт ашо карциган Нишкень посыл мазы карциган.
+# text_deu = Der gottgesandte, weisse Falke, \n Nischkes Bote, der schöne Falke.
+
+# sent_id = SUST-77-02-pp3-5_Ivan_kozlovka-1898:5
+# pgno = 4
+# text_orig = lomań ḱeĺcę son pškaďekšnęś \n loma valco son baśakšnoś
+# text = Ломань кельсэ сон пшкадекшнесь лома валсо сон басякшнось:
+# text_deu = In Menschensprache redete er, \n mit Menschenworten sprach er:
+
+# sent_id = SUST-77-02-pp3-5_Ivan_kozlovka-1898:6
+# pgno = 4
+# text_orig = ḿejs kuva jakat mastor avaŕďat \n ḿeks kuva pakat mastor śumuŕďat?
+# text = Мейс кува якат мастор авардят мекс кува пакат мастор сюмордят?
+# text_deu = «Was weinst du, Erde, bei deinem Gehen, \n was härmst du dich, Erde, bei deinem Gehen?»
+
+# sent_id = SUST-77-02-pp3-5_Ivan_kozlovka-1898:7
+# pgno = 4
+# text_orig = mon kov moĺan a j avaŕďan \n mon ḿeśť ťejńan a ḿeĺaftan
+# text = Мон ков молян а й авардян мон месть тейнян а мелявтан?
+# text_deu = «Wohin gehe ich und weine nicht, \n was tue ich und bin nicht traurig?
+
+# sent_id = SUST-77-02-pp3-5_Ivan_kozlovka-1898:8
+# pgno = 4
+# text_orig = mastorońť laŋks śuro a šači \n rašti͔ ḱiĺďima son a rašti͔
+# text = Масторонть лангс сюро а чачи рашты кильдема сон а рашты!
+# text_deu = Auf Erden wächst kein Getreide, \n das sich mehrende Vieh mehrt sich nicht!»
+
+# sent_id = SUST-77-02-pp3-5_Ivan_kozlovka-1898:9
+# pgno = 4
+# text_orig = ton iĺa avaŕť mastor ťeń ḱisę \n ton iĺa ḿeĺaft mastor ťeń ḱisę 
+# text = Тон иля аварде Мастор тень кисэ тон иля мелявто Мастор тень кисэ!
+# text_deu = «Erde, weine deshalb nicht, \n Erde, sei deshalb nicht traurig!
+
+# sent_id = SUST-77-02-pp3-5_Ivan_kozlovka-1898:10
+# pgno = 4-5
+# text_orig = mon vaśńa noldan mon pali͔ tol \n mon i pultasa sonʒo čeńťasa \n omboćeks noldan a mon čuďi v́eď \n mon i šĺasa sonʒo nardasa \n kolmoćeks noldan ćapor kačamo \n mon i suftasa sonʒo kačavsa \n mastor laŋks karḿi śuro šačoma \n rašti͔ ḱiĺďima karḿi raštamo.
+# text = Мoн вaсня нoлдaн мoн пaлы тoл мoн и пултaсa сонзэ чентясa омбоцекс нолдaн a мон чуди ведь мон и шлясa сонзэ нaрдaсa колмоцекс нолдан цяпор качамо мон и сувтаса сонзэ качавтса Мастор лангс карми сюро чачома рашты кильдема карми раштамо.
+# text_deu = Ich werde zuerst brennendes Feuer senden, \n ich werde sie1 verbrennen und versengen, \n zum zweiten werde ich fliessendes Wasser senden, \n ich werde sie waschen und abtrocknen, \n zum dritten werde ich Thymianrauch senden, \n ich werde sie beräuchern, \n und auf Erden beginnt Getreide zu wachsen, \n das sich mehrende Vieh beginnt sich zu mehren.»
+#</chap>
+#</text>
+<text type="fieldwork" iso_lang="myv" collection="Suomalais-Ugrilaien Seura" name_of_publication="Mordwinische Volksdichtung, I Band. SUST LXXVII" publication_place="Turku" publisher="Suomalais-Ugrilainen Seura" publication_year="1938" issue_number="77">
+<chap title_myv="Мадинь-удинь, Анна-Полай удокшнынь" title_deu="" genre_deu="Balladenartige Lieder der Ersänen" comment_deu="" author="Unknown" author_geo="E:Ba" datefrom="18990210" dateto="18990210" interviewer="Heikki Paasonen" page_range="171–174" text_number="44">
+# sent_id = SUST-77-44-pp171-174_XX-Bajeva:1
+# aannotation ="no" pgNo="171"
+# text_orig 
+# text =  
+# text_de_lines = 
+
+ıo. mad'i·ń udį·ń anna polaj udu·kśnįń 
+a pa·ra on anna polaj ńeje·kšńeń
+
+Als er zurückkam, trat er bei seiner eigenen [älteren]
+Schwester ein. Er bekam bei seiner Schwester einen Rausch, bei seiner Schwester holte er sich1 ein fröhliches Gesicht, bei seiner Schwester sprach er diese Worte: 5. «Sieben Dörfer, Schwester2, habe ich besucht, siebentausend, Schwester2, habe ich bekommen.» Seine Schwester heizte ihm die heisse Sauna2, seine eigene Schwester badete ihn in der heissen Sauna, seine Ernährerin3 tötete ihn mit einem scharfen Messer2.
+44.
+lo. «Ich legte mich, ich schlief, Gattin Anna, ich schlief, ich sah, Gattin Anna, einen bösen Traum.
+buta t́ä·jıv́kśńiń (< -juk-) anna polaj ćeŕkova· pŕas 
+t́uža su·mat́ anna polaj orča·kšnįń 
+ṕižä· kuša·k anna polaj karksa·kšnįń 
+jakśt́i·ŕä čapka anna polaj putu·kšnįń 
+5. čińi·ś valg'i·n'iś anna polaj moń pŕa·ṕäs 
+kovo·ś valǵi·ńiś anna polaj ṕiĺgı-ṕä·ńįzim 
+t́ešńä ṕeve·ŕćt́ anna polaj eĺe·zįm
+a·uĺ va·ďŕa dŕigoŕe·jka toń o·not 
+a·uĺ para dŕigoŕe·jka toń onnęt́
+ıo. kozę·j mo·ĺat dŕigoŕe·jka ton torgova·ma 
+kozę-j mo·ĺat dŕigoŕe·jka ton v́esnova·ma?
+para v́ä·ĺıs anna polaj bai·fkas 
+vaďŕa v́ä·ĺıs anna polaj bai·fkas 
+iĺa ja·ka dŕigoŕe·jka torgova·ma 
+15. iĺa mo·ĺä dŕigoŕe·jka v́esnova·ma
+bojiva·sa u·ĺä anna polaj śupav ḿikin
+
+Mir war, ich wäre auf die Zinne einer Kirche geraten, Gattin
+Anna,
+ich hätte mir einen gelben Kaftanrock1 angezogen, Gattin Anna, ich hätte mich mit einem grünen Gürtel umgürtet, Gattin Anna, ich hätte eine rote Mütze aufgesetzt, Gattin Anna, 5. die Sonne2, Gattin Anna, wäre zu meinen Häupten herabgestiegen, der Mond, Gattin Anna, wäre zu meinen Füssen herabgestiegen, die Sterne, Gattin Anna, wären in meinen Schoss gerollt.» «Dein Traum, Drigorejka, ist nicht schön, dein Traum2, Drigorejka, ist nicht gut. io. Wohin gehst du, Drigorejka, Geschäfte machen,
+wohin gehst du, Drigorejka, das Frühjahr verbringen?» «Nach dem trefflichen Dorf Bajiva3, Gattin Anna, nach dem schönen Dorf Bajiva, Gattin Anna.» «Geh nicht, Drigorejka, Geschäfte machen, 15. geh nicht, Drigorejka, das Frühjahr verbringen!» «In Bajiva, Gattin Anna, ist der reiche Mikin,
+
+bajıva·sa u·ĺä anna polaj koz'a (< -av) ḿikın 
+ḿikįnda śu·paft anna polaj bojarta·k ara·śt́ 
+ḿikinda ko·źat anna polaj azįŕtca·k ara·śt́ 
+para para anna polaj ḿikin po·kšt́am 
+5. ešt́a vadr'a anna polaj ḿikţn babam.
+Śeďeja·k vaďŕa·t anna polaj ḿikiniń u·ŕvanza 
+koda moĺkšńeś dŕigoŕe·jka torgova·ma 
+koda moĺkšńeś dŕigoŕe·jka v́esnova·ma 
+kota či·ńit́ dŕigoŕe·jka torgova·kšnįś 
+ıo. śiśiḿi·ćä čistįńt́ dŕigoŕe·jka dumaja·kśnįś jolča·nkav. 
+jolča·nkań ḱińińt́ dŕigoŕe·jka azda·sä 
+ad'a ńe·ft́eḱ mikin po·kśt́aj jolča·nka·ń ḱińt́ 
+iśt́a· ńe-ft́ä ḿikin at́a jolča·nka·ń ḱińt́: 
+son ńeft́e·źä ḿikın at́a ĺiśma-pŕa·ń ḱińt́
+15. koda pa·čkįć dŕigoŕe·jka ĺi·śma-la·tkıńt́ij
+
+in Bajiva, Gattin Anna, ist der vermögende Mikin. Auch Bojaren gibt es nicht, Gattin Anna, reichere als Mikin, auch Herren gibt es nicht, Gattin Anna, vermögendere als Mikin, trefflich, trefflich, Gattin Anna, ist mein Grossvater Mikin, 5. schön auch, Gattin Anna, ist meine Grossmutter Mikin, schöner, Gattin Anna, sind Mikins Schwiegertöchter.» Als Drigorejka Geschäfte machen ging, als Drigorejka das Frühjahr verbringen ging, machte Drigorejka sechs Tage1 Geschäfte, lo. am siebenten Tage dachte Drigorejka nach Joltschanka
+(zu gehen).
+Den Weg1 nach Joltschanka kennt Drigorejka nicht. «Komm und zeige (mir), Grossvater Mikin, den Weg nach
+Joltschanka!»
+(Aber) der alte Mikin zeigte2 den Weg nach Joltschanka so: der alte Mikin zeigte den Quellenweg3, 15. (und) als Drigorejka im Quellental ankam,
+
+ḱist́ıncį·nza ḿikın at́a norǵe·źä
+vaj iĺa·mak čav ḿikın pokšt́a·kaj, vaj iĺa·mak mašt. 
+ḿäźä uĺä ḿikın pokšt́a·kaj parį·-čim 
+v́äśiv́ tońä·t mikın pokštäj uĺi·za
+5. omboće·ďä mikin at́a norǵe·źä
+son ṕiŕa·nza mikın at́a porksę·źä 
+parı-či·nza mikın at́a sai·źä 
+kuduv či·ńiv́ mikın at́a usḱi·źä 
+podjomo·nza šabra·ń ćorańıń maksį·źä 
+ıo. śesa uĺńıśt́ dŕigoŕe·jkań jarmaki·nza 
+v́äśiv́ jarma·kńä dŕigoŕe·jkań zalotat.
+
+bajiva, 18 10/2 99.
+
+</chap>
+</text>
