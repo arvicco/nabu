@@ -555,6 +555,25 @@ tasks:
         expect:
           - {text_includes: no persisted edges touch this urn}
 
+  # -- lemma -------------------------------------------------------------------
+  - id: lemma-bara-undated-profile
+    difficulty: lookup
+    question: >-
+      How is the Strong's lemma "1254 a" (bara, "create") attested across the
+      centuries in the demo library, and how frequent is it per million words?
+    answer: >-
+      36 gold attestations, all in the undated row — the Hebrew Bible
+      source carries no dates, so no century and no per-century rate can be
+      given; the rate shown is per million lemmatized words of the undated row.
+    steps:
+      - tool: nabu_lemma
+        args: {lemma: "1254 a"}
+        expect:
+          - {path: status, equals: ok}
+          - {path: curve, size: 1}
+          - {path: curve.0.century, equals: undated}
+          - {path: curve.0.gold.occurrences, equals: 36}
+
   # -- clarify -----------------------------------------------------------------
   - id: clarify-resolve-joannes
     difficulty: lookup

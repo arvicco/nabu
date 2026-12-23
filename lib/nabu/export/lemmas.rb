@@ -21,8 +21,9 @@ module Nabu
     # distinct documents.
     class Lemmas
       NAME = "lemmas"
-      SUMMARY = "The lemma attestation matrix: one row per lemma, language, century, date basis, grade " \
-                "(gold|silver) and source, with passage-attestation and document counts"
+      SUMMARY = "The lemma attestation matrix: one row per lemma, language, century, date basis, stage, grade " \
+                "(gold|silver) and source, with passage-attestation and document counts and the century's " \
+                "lemmatized words (the per-million denominator)"
 
       # const: keyset page over the rollup's rowid
       PAGE_SIZE = 10_000
@@ -33,10 +34,16 @@ module Nabu
         Column.new(name: "century", description: "signed century index of the document envelope's midpoint " \
                                                  "(-1 = the first century BCE); NULL = undated"),
         Column.new(name: "basis", description: "the envelope's date class (artifact | composition); NULL = undated"),
+        Column.new(name: "stage", description: "the attesting document's lect stage (grc:koi, lat:cla); " \
+                                               "NULL = unstaged"),
         Column.new(name: "grade", description: "gold (upstream annotation) or silver (machine lemmas, flagged)"),
         Column.new(name: "source", description: "the attesting source's slug"),
         Column.new(name: "occurrences", description: "passage attestations (one per distinct lemma per passage)"),
         Column.new(name: "documents", description: "distinct documents attesting the lemma in this cell"),
+        Column.new(name: "century_words", description: "lemmatized words of the language in this century and " \
+                                                       "grade, every source, basis and stage: the per-million " \
+                                                       "denominator (one word = one lemma attestation); " \
+                                                       "NULL = not built"),
         Column.new(name: "license_class", description: "the source's license class")
       ].freeze
 
@@ -77,8 +84,9 @@ module Nabu
 
           page.each do |row|
             @rows += 1
-            yield Row.new(values: [row[:lemma], row[:language], row[:century], row[:basis], row[:grade],
-                                   row[:slug], row[:occurrences], row[:documents], row[:license_class]],
+            yield Row.new(values: [row[:lemma], row[:language], row[:century], row[:basis], row[:stage],
+                                   row[:grade], row[:slug], row[:occurrences], row[:documents],
+                                   century_words(row), row[:license_class]],
                           draws: [[row[:slug], row[:license_class]]])
           end
           last = page.last[:rid]
@@ -87,13 +95,34 @@ module Nabu
 
       private
 
+      # A catalog before migration 067 has no stage column: NULL.
+      def stage_column
+        staged = @catalog.schema(:lemma_rollup).any? { |column, _| column == :stage }
+        staged ? Sequel[:lemma_rollup][:stage] : Sequel.as(nil, :stage)
+      end
+
+      # The denominators summed per (language, century, grade), read once:
+      # a few thousand rows (lemma_denominators, migration 067).
+      def century_words(row)
+        @century_words ||=
+          if @catalog.table_exists?(:lemma_denominators)
+            @catalog[:lemma_denominators]
+              .group(:language, :century, :grade)
+              .select(:language, :century, :grade, Sequel.function(:sum, :attestations).as(:words))
+              .to_h { |cell| [cell.values_at(:language, :century, :grade), cell[:words]] }
+          else
+            {}
+          end
+        @century_words[row.values_at(:language, :century, :grade)]
+      end
+
       def dataset
         rollup = Sequel[:lemma_rollup]
         scope = @catalog[:lemma_rollup]
                 .join(:sources, id: rollup[:source_id])
                 .order(Sequel.lit("lemma_rollup.rowid"))
                 .select(Sequel.lit("lemma_rollup.rowid").as(:rid), rollup[:lemma], rollup[:language],
-                        rollup[:century], rollup[:basis], rollup[:grade], rollup[:occurrences],
+                        rollup[:century], rollup[:basis], stage_column, rollup[:grade], rollup[:occurrences],
                         rollup[:documents], Sequel[:sources][:slug].as(:slug),
                         Sequel[:sources][:license_class].as(:license_class))
         scope = scope.where(rollup[:language] => @langs) if @langs

@@ -30,6 +30,40 @@ class LemmaCommandTest < Minitest::Test
     end
   end
 
+  # The relative frequency: per century and per stage, the attestations
+  # per million lemmatized words with the denominators beside them, and
+  # the basis stated (what a word is, which words are dated). The BCE
+  # text is staged lat:cla; its gold words are hostis ×2 + et.
+  def test_lemma_profile_prints_rates_per_million_with_their_denominators
+    with_rollup_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(%w[lemma hostis --lang lat]) }
+      assert_nil status
+      assert_match(%r{century\s+gold att/docs\s+silver att/docs\s+per million gold · silver · all\s+words gold}, out)
+      assert_match(%r{2nd c\. BCE\s+2 / 1\s+—\s+666,666\.7 · — · 666,666\.7\s+3 / 0$}, out)
+      assert_match(%r{1st c\. BCE\s+—\s+1 / 1\s+— · 1,000,000\.0 · 1,000,000\.0\s+0 / 1$}, out)
+      assert_match(%r{2nd c\. CE\s+1 / 1\s+—\s+1,000,000\.0 · — · 1,000,000\.0\s+1 / 0$}, out)
+      assert_match(%r{undated\s+1 / 1\s+—\s+333,333\.3 · — · 333,333\.3\s+3 / 0$}, out,
+                   "the undated row: the undated text + the mixed document's two et")
+      assert_match(/by stage \(the attesting document's lect stage/, out)
+      assert_match(%r{lat:cla\s+2\s+—\s+666,666\.7 · — · 666,666\.7\s+3 / 0$}, out)
+      assert_match(%r{unstaged\s+2\s+1\s+500,000\.0 · 1,000,000\.0 · 600,000\.0\s+4 / 1$}, out)
+      assert_match(/A word is one lemma attestation: one distinct lemma in one passage/, out)
+      assert_match(/57\.1% gold · 100\.0% silver of the lemmatized words sit in dated documents/, out)
+    end
+  end
+
+  def test_lemma_profile_names_the_refresh_when_the_denominators_are_unbuilt
+    with_rollup_corpus do |config|
+      db = Nabu::Store.connect(config.catalog_path)
+      db[:lemma_denominators].delete
+      db.disconnect
+      out, _err, status = with_config(config) { run_cli(%w[lemma hostis --lang lat]) }
+      assert_nil status
+      assert_match(/per million: the denominators are not built yet — run `bundle exec rake builders:refresh`/, out)
+      assert_match(%r{2nd c\. BCE\s+2 / 1\s+—$}, out, "the counts stand alone")
+    end
+  end
+
   # --earliest N: the N earliest attesting passages, the curve's own
   # century order (300–30 BCE buckets as 2nd c. BCE, the silver stone of
   # 100–1 BCE as 1st c. BCE), each with its date and basis; the undated
@@ -172,6 +206,7 @@ class LemmaCommandTest < Minitest::Test
     silver = Nabu::Store::Source.create(slug: "silvery", name: "S", adapter_class: "X", license_class: "open")
     bce = document(gold, "urn:t:bce")
     axis(db, bce, -300, -30)
+    db[:document_facets].insert(document_id: bce.id, facet: "lect", value: "lat:cla", raw: "test")
     passage(bce, 1, %w[hostis et])
     passage(bce, 2, %w[hostis])
     ce = document(gold, "urn:t:ce")

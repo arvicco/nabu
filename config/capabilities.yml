@@ -67,7 +67,7 @@ capabilities:
     layers: [dictionaries, passage_lemmas]
   lexical_profiles:
     desc: a lemma's attestation curve and a document's lemma-frequency profile vs the corpus
-    surfaces: {cli: [lemma, vocab]}
+    surfaces: {cli: [lemma, vocab], mcp: [nabu_lemma]}
     layers: [catalog, passage_lemmas, lemma_rollup, dictionaries]
   etymology:
     desc: reconstruction walks and cognates across aligned witnesses
@@ -217,7 +217,7 @@ layers:
     producer: rebuild
     cost: derived
   lemma_rollup:
-    home: db/catalog.sqlite3 (lemma_rollup, language_curve, language_mix)
+    home: db/catalog.sqlite3 (lemma_rollup, language_curve, language_mix, lemma_denominators)
     producer: rebuild
     cost: derived
   place_index:

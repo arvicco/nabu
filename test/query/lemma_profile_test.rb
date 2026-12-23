@@ -1,0 +1,114 @@
+# frozen_string_literal: true
+
+require "test_helper"
+
+module Query
+  # Query::LemmaProfile's relative frequency: the lemma's attestations per
+  # million lemmatized words of the same language, century (or stage) and
+  # grade, the denominators read from the precompiled lemma_denominators
+  # (migration 067) — never summed off the rollup at question time.
+  class LemmaProfileTest < Minitest::Test
+    include StoreTestDB
+
+    def setup
+      @catalog = store_test_db
+      @source = Nabu::Store::Source.create(slug: "perseus", name: "p", adapter_class: "X", license_class: "open")
+    end
+
+    def rollup(century:, occurrences:, grade: "gold", stage: nil, basis: "composition",
+               lemma: Nabu::Normalize.search_form("λόγος", language: "grc"))
+      @catalog[:lemma_rollup].insert(lemma: lemma, language: "grc", century: century, basis: basis, stage: stage,
+                                     grade: grade, source_id: @source.id, occurrences: occurrences, documents: 1)
+    end
+
+    def words(century:, attestations:, grade: "gold", stage: nil, basis: "composition", language: "grc")
+      @catalog[:lemma_denominators].insert(language: language, century: century, basis: basis, stage: stage,
+                                           grade: grade, source_id: @source.id, attestations: attestations)
+    end
+
+    # A big 2nd c. CE holding and a small 4th c. BCE one: the raw counts
+    # say the later century, the rates say the earlier.
+    def seed
+      rollup(century: -4, occurrences: 80, stage: "grc:cla")
+      rollup(century: 2, occurrences: 220, stage: "grc:koi")
+      rollup(century: 2, occurrences: 30, grade: "silver", stage: "grc:koi")
+      rollup(century: nil, occurrences: 10, basis: nil)
+      words(century: -4, attestations: 40_000, stage: "grc:cla")
+      words(century: 2, attestations: 400_000, stage: "grc:koi")
+      words(century: 2, attestations: 100_000, stage: "grc:koi", basis: "artifact")
+      words(century: 2, attestations: 60_000, grade: "silver", stage: "grc:koi")
+      words(century: nil, attestations: 20_000, basis: nil)
+      words(century: -4, attestations: 999_999, language: "lat")
+    end
+
+    def profile(language: "grc")
+      Nabu::Query::LemmaProfile.new(catalog: @catalog).run("λόγος", language: language)
+    end
+
+    def test_each_century_carries_its_denominator_and_rate
+      seed
+      result = profile
+      assert_equal :ok, result.denominators
+      bce = result.curve.find { |point| point.century == -4 }
+      ce = result.curve.find { |point| point.century == 2 }
+      assert_equal({ gold: 40_000, silver: 0 }, bce.words)
+      assert_equal({ gold: 500_000, silver: 60_000 }, ce.words, "every basis and source of the century, one language")
+      assert_in_delta 2000.0, bce.per_million(:gold)
+      assert_in_delta 440.0, ce.per_million(:gold)
+      assert_in_delta 500.0, ce.per_million(:silver)
+      assert_nil bce.per_million(:silver), "no lemmatized silver words that century: no rate"
+      assert_in_delta 250.0 / 560_000 * 1_000_000, ce.per_million(:all)
+    end
+
+    # Acceptance: rate × denominator reproduces the count.
+    def test_rate_times_denominator_reproduces_the_count
+      seed
+      profile.curve.each do |point|
+        %i[gold silver].each do |grade|
+          rate = point.per_million(grade) or next
+          assert_equal point.public_send(grade)[:occurrences],
+                       (rate * point.words.fetch(grade) / 1_000_000).round, "#{point.label} #{grade}"
+        end
+      end
+    end
+
+    def test_stages_carry_their_own_counts_denominators_and_rates
+      seed
+      stages = profile.stages
+      assert_equal ["grc:cla", "grc:koi", nil], stages.map(&:stage), "dated stages in time order, unstaged last"
+      koi = stages.find { |point| point.stage == "grc:koi" }
+      assert_equal 220, koi.gold[:occurrences]
+      assert_equal({ gold: 500_000, silver: 60_000 }, koi.words)
+      assert_in_delta 440.0, koi.per_million(:gold)
+      unstaged = stages.last
+      assert_equal "unstaged", unstaged.label
+      assert_equal 20_000, unstaged.words[:gold]
+    end
+
+    def test_the_dated_share_of_the_lemmatized_words_is_stated
+      seed
+      assert_in_delta 540_000.0 / 560_000, profile.dated_share(:gold), 0.001, "the Latin cell is out of scope"
+    end
+
+    def test_without_a_language_the_denominators_are_the_lemmas_own_languages
+      seed
+      result = profile(language: nil)
+      assert_equal 40_000, result.curve.find { |point| point.century == -4 }.words[:gold],
+                   "the Latin words never dilute a Greek-only lemma"
+    end
+
+    def test_unbuilt_denominators_leave_the_counts_and_say_so
+      rollup(century: 2, occurrences: 5)
+      result = profile
+      assert_equal :ok, result.status
+      assert_equal :unbuilt, result.denominators
+      assert_nil result.curve.first.per_million(:gold)
+    end
+
+    def test_a_catalog_without_the_denominator_table_is_absent_not_a_scan
+      rollup(century: 2, occurrences: 5)
+      @catalog.drop_table(:lemma_denominators)
+      assert_equal :absent, profile.denominators
+    end
+  end
+end

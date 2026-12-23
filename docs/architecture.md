@@ -499,7 +499,7 @@ lect_stats(kind, key, documents, ...)
    -- write-time-census stance), so the numbers can never drift from the
    -- facet they summarize.
 lemma_rollup(lemma, language, century, basis, grade, source_id, occurrences, documents,
-             occurrences_once, documents_once)
+             occurrences_once, documents_once, stage)
 language_curve(language, century, basis, source_id, documents, passages)
 language_mix(document_id, source_id, urn, languages, language_count, switches)
    -- P121-2 (migration 038): the lemma attestation instrument, written by
@@ -526,6 +526,21 @@ language_mix(document_id, source_id, urn, languages, language_count, switches)
    -- figures read; occurrences / documents stay every copy (the
    -- per-source desk view). NULL = built before 057; the data builders
    -- reading them refuse with the refresh hint.
+   -- stage (migration 067): the attesting document's lect stage, the
+   -- anchor:stage head of its materialized lect resolution (grc:koi,
+   -- lat:cla; variety/script/ortho dropped), carried only when the
+   -- passage language is the document's own code or the stage's anchor;
+   -- NULL = unstaged. Part of the natural key.
+lemma_denominators(language, century, basis, stage, grade, source_id, attestations,
+                   attestations_once)   -- index (language, grade, century)
+   -- Migration 067: the per-million denominators of `nabu lemma`,
+   -- nabu_lemma and `export lemmas` (century_words) — lemma_rollup's
+   -- occurrences (and occurrences_once) summed over every lemma of a
+   -- cell, written right after the rollup by the same builder (wholesale
+   -- and per source), so numerator and denominator share one grain: a
+   -- word is one lemma attestation, one distinct lemma in one passage.
+   -- A few thousand rows; the card reads them by index, never by summing
+   -- the rollup at question time.
 same_sentence_links(passage_id, source_id, language, group_key, words, gold_lemmas,
                     linked, counted)   -- index (language, group_key)
    -- Migration 057, written by Store::SameSentenceLinks: the "same
@@ -865,7 +880,7 @@ decision: the field moves fast, we keep control; the conformant core is
   `bin/nabu mcp` entrypoint's job (P8-2). stdout carries protocol messages
   ONLY.
 - **Tools** (`mcp/tools.rb`, the explicit registry, plus one partial per
-  tool under `mcp/tools/`): fourteen read-only tools — the
+  tool under `mcp/tools/`): sixteen read-only tools — the
   founding trio `nabu_search` (full-text XOR lemma, lang/license/limit),
   `nabu_show` (passage/document/range urn, `parallel`), `nabu_status`
   (coverage: sources, counts, languages, license classes, last-sync
@@ -883,7 +898,7 @@ decision: the field moves fast, we keep control; the conformant core is
   distance, so a swapped letter pair is one edit) — derived by `Indexer.rebuild!` as stage `clarify`,
   refreshed per source by `refresh_source!` when present (never
   bootstrapped by a sync), re-derived standalone by the stage reconcile or
-  `rake index:clarify`). Translation only: all query logic stays in
+  `rake index:clarify`), `nabu_entity` (passages naming a person), and `nabu_lemma`, the lemma card (`Query::LemmaProfile`: the per-century and per-stage curve with rates per million lemmatized words and their denominators, read from `lemma_rollup` + `lemma_denominators`). Translation only: all query logic stays in
   `lib/nabu/query/`. The tool table is a hash; a new surface is one entry
   (with its display `title`) + handler. Every `tools/list` entry carries the
   MCP tool metadata: `title` and `annotations: {title, readOnlyHint: true}`

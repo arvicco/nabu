@@ -2,6 +2,8 @@
 
 require_relative "indexer"
 require_relative "silver_lemma_indexer"
+require_relative "lect_facets"
+require_relative "../lects"
 
 module Nabu
   module Store
@@ -35,6 +37,15 @@ module Nabu
     # - language_mix: one row per live document — its sorted distinct
     #   passage-language inventory and how many times the language changes
     #   between adjacent passages in sequence order.
+    # - lemma_rollup.stage (migration 067): the attesting document's lect
+    #   stage — the anchor:stage head of its materialized lect resolution
+    #   (Store::LectFacets; "grc:koi/att" → "grc:koi"), set only when the
+    #   passage language is the document's own code or the stage's anchor.
+    # - lemma_denominators (migration 067): lemma_rollup's occurrences
+    #   summed over every lemma per (language, century, basis, stage,
+    #   grade, source) — the lemmatized words a rate per million divides
+    #   by, in the numerator's own grain (a word = one lemma attestation).
+    #   Written right after the lemma rows, wholesale and per source.
     #
     # == Century semantics: the envelope MIDPOINT
     #
@@ -76,12 +87,13 @@ module Nabu
       LEMMA_TABLE = :lemma_rollup
       CURVE_TABLE = :language_curve
       MIX_TABLE = :language_mix
-      TABLES = [LEMMA_TABLE, CURVE_TABLE, MIX_TABLE].freeze
+      DENOMINATOR_TABLE = :lemma_denominators
+      TABLES = [LEMMA_TABLE, CURVE_TABLE, MIX_TABLE, DENOMINATOR_TABLE].freeze
 
       # The insert column lists, in projection order (named, never read off
       # the dataset — Dataset#columns would execute the grouped query).
       COLUMNS = {
-        LEMMA_TABLE => %i[lemma language century basis grade source_id occurrences documents
+        LEMMA_TABLE => %i[lemma language century basis stage grade source_id occurrences documents
                           occurrences_once documents_once],
         CURVE_TABLE => %i[language century basis source_id documents passages],
         MIX_TABLE => %i[document_id source_id urn languages language_count switches]
@@ -98,12 +110,13 @@ module Nabu
       # connection-scoped temp table holding one dated row per document.
       FULLTEXT_ALIAS = :rollup_fulltext
       DATES_TABLE = :rollup_document_dates
+      STAGES_TABLE = :rollup_document_stages
 
       # What one build wrote, with its elapsed wall time; +links+ is the
       # same-sentence link build that heads a wholesale run
       # (SameSentenceLinks::Summary, nil on a per-source refresh).
-      Summary = Data.define(:lemma_rows, :curve_rows, :mix_rows, :seconds, :links) do
-        def initialize(lemma_rows:, curve_rows:, mix_rows:, seconds:, links: nil)
+      Summary = Data.define(:lemma_rows, :curve_rows, :mix_rows, :seconds, :links, :denominator_rows) do
+        def initialize(lemma_rows:, curve_rows:, mix_rows:, seconds:, links: nil, denominator_rows: 0)
           super
         end
       end
@@ -141,7 +154,10 @@ module Nabu
           curve = replace!(catalog, CURVE_TABLE, curve_dataset(catalog, nil))
           progress&.call("lemma rollup")
           lemmas = replace_lemmas!(catalog, fulltext_path, nil)
-          Summary.new(lemma_rows: lemmas, curve_rows: curve, mix_rows: mix, seconds: clock - started, links: links)
+          progress&.call("lemma denominators")
+          denominators = replace_denominators!(catalog, nil)
+          Summary.new(lemma_rows: lemmas, curve_rows: curve, mix_rows: mix, seconds: clock - started, links: links,
+                      denominator_rows: denominators)
         end
       end
 
@@ -155,20 +171,49 @@ module Nabu
         source_id = catalog[:sources].where(slug: slug).get(:id)
         return zero if source_id.nil?
 
-        with_dates(catalog) do
+        with_dates(catalog, source_id: source_id) do
           mix = replace!(catalog, MIX_TABLE, mix_dataset(catalog, source_id), source_id: source_id)
           curve = replace!(catalog, CURVE_TABLE, curve_dataset(catalog, source_id), source_id: source_id)
           lemmas = replace_lemmas!(catalog, fulltext_path, source_id)
-          Summary.new(lemma_rows: lemmas, curve_rows: curve, mix_rows: mix, seconds: clock - started)
+          denominators = replace_denominators!(catalog, source_id)
+          Summary.new(lemma_rows: lemmas, curve_rows: curve, mix_rows: mix, seconds: clock - started,
+                      denominator_rows: denominators)
         end
       end
 
       # Re-derive lemma_rollup alone (the standalone silver projection moves
-      # only lemma rows). Returns the row count.
+      # only lemma rows) and the denominators that sum it. Returns the
+      # lemma row count.
       def refresh_lemmas!(catalog:, fulltext_path:)
         return 0 unless available?(catalog)
 
-        with_dates(catalog) { replace_lemmas!(catalog, fulltext_path, nil) }
+        with_dates(catalog) do
+          replace_lemmas!(catalog, fulltext_path, nil).tap { replace_denominators!(catalog, nil) }
+        end
+      end
+
+      # -- the denominators (migration 067) ---------------------------------
+
+      # The lemmatized words of each (language, century, basis, stage,
+      # grade, source) cell: lemma_rollup's occurrences summed over every
+      # lemma — the rate's denominator in the numerator's own grain (one
+      # distinct lemma in one passage). Read off the rollup just written, so
+      # the two can never disagree; a few thousand rows the desks read by
+      # index. A catalog before migration 067 skips it (0).
+      def replace_denominators!(catalog, source_id)
+        return 0 unless catalog.table_exists?(DENOMINATOR_TABLE)
+
+        rollup = catalog[LEMMA_TABLE]
+        rollup = rollup.where(source_id: source_id) if source_id
+        once = lemma_columns(catalog).include?(:occurrences_once)
+        keys = %i[language century basis stage grade source_id]
+        dataset = rollup.group(*keys).select(*keys, Sequel.function(:sum, :occurrences).as(:attestations))
+        columns = keys + [:attestations]
+        if once
+          dataset = dataset.select_append(Sequel.function(:sum, :occurrences_once).as(:attestations_once))
+          columns += [:attestations_once]
+        end
+        replace!(catalog, DENOMINATOR_TABLE, dataset, source_id: source_id, columns: columns)
       end
 
       # -- the date bucket ------------------------------------------------
@@ -284,13 +329,16 @@ module Nabu
                       .join(:documents, id: passages[:document_id])
              end
         dates = Sequel[:dates]
-        grouped = ds.left_join(Sequel.as(DATES_TABLE, :dates), document_id: documents[:id])
-                    .where(lemmas[:tier] => GRADES, passages[:withdrawn] => false, documents[:withdrawn] => false)
-                    .group(lemmas[:lemma_folded], lemmas[:language], dates[:century], dates[:basis],
-                           lemmas[:tier], documents[:source_id])
-                    .select(lemmas[:lemma_folded].as(:lemma), lemmas[:language], dates[:century], dates[:basis],
-                            lemmas[:tier].as(:grade), documents[:source_id],
-                            Sequel.function(:count).*.as(:occurrences),
+        ds = ds.left_join(Sequel.as(DATES_TABLE, :dates), document_id: documents[:id])
+        keys = [lemmas[:lemma_folded].as(:lemma), lemmas[:language], dates[:century], dates[:basis]]
+        if staged?(catalog)
+          ds = ds.left_join(Sequel.as(STAGES_TABLE, :stages), document_id: documents[:id])
+          keys << stage_expression(lemmas, documents).as(:stage)
+        end
+        keys += [lemmas[:tier].as(:grade), documents[:source_id]]
+        grouped = ds.where(lemmas[:tier] => GRADES, passages[:withdrawn] => false, documents[:withdrawn] => false)
+                    .group(*keys.map { |key| key.is_a?(Sequel::SQL::AliasedExpression) ? key.expression : key })
+                    .select(*keys, Sequel.function(:count).*.as(:occurrences),
                             Sequel.function(:count, documents[:id]).distinct.as(:documents))
         return grouped unless SameSentenceLinks.available?(catalog)
 
@@ -303,11 +351,29 @@ module Nabu
                                     .distinct.as(:documents_once))
       end
 
+      # The attestation's stage: the document's staged lect, carried only
+      # when the passage language is the document's own code or the
+      # stage's anchor (a Greek lemma inside a staged Latin document stays
+      # unstaged).
+      def stage_expression(lemmas, documents)
+        stages = Sequel[:stages]
+        own = Sequel.|({ lemmas[:language] => documents[:language] }, { lemmas[:language] => stages[:anchor] })
+        Sequel.case([[Sequel.&(Sequel.~(stages[:stage] => nil), own), stages[:stage]]], nil)
+      end
+
       # The lemma_rollup insert columns: the count-once pair only on a
       # catalog carrying migration 057 (an older one keeps its old shape).
       def lemma_columns(catalog)
         columns = COLUMNS.fetch(LEMMA_TABLE)
-        SameSentenceLinks.available?(catalog) ? columns : columns - %i[occurrences_once documents_once]
+        columns -= %i[occurrences_once documents_once] unless SameSentenceLinks.available?(catalog)
+        columns -= [:stage] unless staged?(catalog)
+        columns
+      end
+
+      # The stage column arrives with migration 067; an older catalog keeps
+      # its unstaged shape.
+      def staged?(catalog)
+        catalog.schema(LEMMA_TABLE).any? { |column, _| column == :stage }
       end
 
       def live_passages(catalog, source_id)
@@ -322,7 +388,7 @@ module Nabu
       # Materialize document_dates into a connection-scoped temp table with
       # a primary key (the three projections join it), run the block on that
       # same pinned connection, drop it after.
-      def with_dates(catalog)
+      def with_dates(catalog, source_id: nil)
         catalog.synchronize do
           catalog.drop_table?(DATES_TABLE)
           catalog.create_table(DATES_TABLE, temp: true) do
@@ -331,12 +397,38 @@ module Nabu
             String :basis
           end
           catalog[DATES_TABLE].import(%i[document_id century basis], document_dates(catalog))
+          stage_documents!(catalog, source_id) if staged?(catalog)
           begin
             yield
           ensure
             catalog.drop_table?(DATES_TABLE)
+            catalog.drop_table?(STAGES_TABLE)
           end
         end
+      end
+
+      # One row per document whose materialized lect resolution names a
+      # stage (Store::LectFacets: no facet row = the bare code, unstaged):
+      # the anchor:stage head, variety/script/ortho tails dropped. The ids
+      # are parsed by the registry's own grammar (Lects.parse_id).
+      def stage_documents!(catalog, source_id)
+        catalog.drop_table?(STAGES_TABLE)
+        catalog.create_table(STAGES_TABLE, temp: true) do
+          Integer :document_id, primary_key: true
+          String :anchor, null: false
+          String :stage, null: false
+        end
+        return unless catalog.table_exists?(:document_facets)
+
+        facets = catalog[:document_facets].where(facet: LectFacets::FACET).where(Sequel.like(:value, "%:%"))
+        facets = facets.where(document_id: catalog[:documents].where(source_id: source_id).select(:id)) if source_id
+        rows = facets.select_map(%i[document_id value])
+        staged = rows.filter_map do |document_id, value|
+          match = Nabu::Lects.parse_id(value)
+          [document_id, match[:anchor], "#{match[:anchor]}:#{match[:stage]}"] if match && match[:stage]
+        end
+        staged.uniq!(&:first)
+        catalog[STAGES_TABLE].import(%i[document_id anchor stage], staged)
       end
 
       def replace!(catalog, table, dataset, source_id: nil, columns: COLUMNS.fetch(table))
@@ -394,7 +486,8 @@ module Nabu
 
       private_class_method :astronomical, :floor_half, :century_of_astronomical, :mix_dataset,
                            :curve_dataset, :lemma_dataset, :lemma_columns, :live_passages, :with_dates, :replace!,
-                           :replace_lemmas!, :attachable?, :lemma_source?, :require_v2_attached_lemmas!, :clock
+                           :replace_lemmas!, :attachable?, :lemma_source?, :require_v2_attached_lemmas!, :clock,
+                           :replace_denominators!, :stage_expression, :staged?, :stage_documents!
     end
   end
 end

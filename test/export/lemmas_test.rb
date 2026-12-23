@@ -11,8 +11,8 @@ module Export
   class LemmasTest < Minitest::Test
     include StoreTestDB
 
-    COLUMNS = %w[lemma language century basis grade source
-                 occurrences documents license_class].freeze
+    COLUMNS = %w[lemma language century basis stage grade source
+                 occurrences documents century_words license_class].freeze
 
     def setup
       @catalog = store_test_db
@@ -41,7 +41,8 @@ module Export
       table, collected = rows
       assert_equal COLUMNS, table.columns.map(&:name)
       assert_equal 1, collected.size
-      assert_equal ["lupus", "lat", -1, "composition", "gold", "alpha", 7, 3, "open"], collected.first.values
+      assert_equal ["lupus", "lat", -1, "composition", nil, "gold", "alpha", 7, 3, nil, "open"],
+                   collected.first.values
       assert_equal [%w[alpha open]], collected.first.draws
       assert_empty table.notes, "a non-empty export carries no empty-rollup note"
     end
@@ -49,7 +50,7 @@ module Export
     def test_undated_cells_export_with_null_century_and_basis
       cell(lemma: "zima", language: "chu", grade: "silver", source: @beta)
       _, collected = rows
-      assert_equal ["zima", "chu", nil, nil, "silver", "beta", 1, 1, "nc"], collected.first.values
+      assert_equal ["zima", "chu", nil, nil, nil, "silver", "beta", 1, 1, nil, "nc"], collected.first.values
     end
 
     def test_language_and_grade_filters_narrow_and_echo_into_filters
@@ -57,8 +58,27 @@ module Export
       cell(lemma: "lykos", language: "grc", grade: "gold", source: @alpha)
       cell(lemma: "lupus", language: "lat", grade: "silver", source: @beta)
       table, collected = rows(langs: ["lat"], grades: ["gold"])
-      assert_equal [["lupus", "lat", nil, nil, "gold", "alpha", 1, 1, "open"]], collected.map(&:values)
+      assert_equal [["lupus", "lat", nil, nil, nil, "gold", "alpha", 1, 1, nil, "open"]], collected.map(&:values)
       assert_equal({ "language" => ["lat"], "grade" => ["gold"] }, table.filters)
+    end
+
+    # The stage rides its own column, and century_words is the century's
+    # denominator summed over every source, basis and stage of the
+    # language and grade — so the rate of a lemma is its occurrences
+    # summed over the century's rows, divided by it.
+    def test_stage_and_the_century_words_denominator
+      @catalog[:lemma_rollup].insert(lemma: "lupus", language: "lat", century: -1, basis: "artifact",
+                                     stage: "lat:cla", grade: "gold", source_id: @alpha.id, occurrences: 4,
+                                     documents: 2)
+      [[@alpha, "artifact", "lat:cla", 3_000], [@beta, "composition", nil, 1_000]].each do |source, basis, stage, n|
+        @catalog[:lemma_denominators].insert(language: "lat", century: -1, basis: basis, stage: stage, grade: "gold",
+                                             source_id: source.id, attestations: n)
+      end
+      @catalog[:lemma_denominators].insert(language: "lat", century: -1, grade: "silver", source_id: @alpha.id,
+                                           attestations: 99)
+      _, collected = rows
+      assert_equal ["lupus", "lat", -1, "artifact", "lat:cla", "gold", "alpha", 4, 2, 4_000, "open"],
+                   collected.first.values
     end
 
     def test_an_unknown_grade_refuses

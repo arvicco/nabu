@@ -18,6 +18,7 @@ require_relative "../query/parallels"
 require_relative "../query/parallels_explain"
 require_relative "../query/passage_copies"
 require_relative "../query/clarify"
+require_relative "../query/lemma_profile"
 require_relative "../query/fuzzy"
 require_relative "../query/translation_search"
 require_relative "../query/annotation_search"
@@ -245,6 +246,7 @@ module Nabu
       require_relative "tools/signs"
       require_relative "tools/clarify"
       require_relative "tools/entity"
+      require_relative "tools/lemma"
       require_relative "tools/status"
 
       # The tool table. P8-3 adds nabu_concord (a KWIC formatter over the same
@@ -290,6 +292,8 @@ module Nabu
                             input_schema: CLARIFY_SCHEMA, handler: :clarify },
         "nabu_entity" => { title: "Passages naming a person", description: ENTITY_DESCRIPTION,
                            input_schema: ENTITY_SCHEMA, handler: :entity },
+        "nabu_lemma" => { title: "Lemma attestation profile", description: LEMMA_DESCRIPTION,
+                          input_schema: LEMMA_SCHEMA, handler: :lemma_profile },
         "nabu_status" => { title: "Corpus coverage status", description: STATUS_DESCRIPTION,
                            input_schema: STATUS_SCHEMA, handler: :status }
       }.freeze

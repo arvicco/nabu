@@ -2,11 +2,12 @@
 
 `bin/nabu mcp` runs a **Model Context Protocol** server: a read-only,
 conversational surface over your local nabu corpus, spoken to by an AI client
-(Claude Code, Claude Desktop) over stdio. It exposes fifteen tools — search,
+(Claude Code, Claude Desktop) over stdio. It exposes sixteen tools — search,
 read by urn, concordance, cross-source alignment, dictionary lookup, the
 reconstruction walk, intertext (quotation/echo finding), cognates-in-parallel,
 the mined links graph, the place desk, the character card, the cuneiform
-sign desk, the reference normalizer, passages naming a person, and coverage —
+sign desk, the reference normalizer, passages naming a person, the lemma
+card, and coverage —
 so a model can look things up in your texts, quote them, and cite them,
 without any ability to change the collection.
 
@@ -84,7 +85,7 @@ corpus. What you register today is what that surface promises.
 
 ---
 
-## 2. The fifteen tools
+## 2. The sixteen tools
 
 Every passage in every response carries **urn**, **language**, and
 **license_class** (search, concord, align, parallels, similar_to, and links
@@ -805,6 +806,31 @@ no-match answer of `nabu_show`, `nabu_search`, `nabu_parallels`, and
 `nabu_signs` names this tool, so an agent holding a half-right reference
 corrects in one round trip.
 
+### `nabu_lemma`
+
+A lemma's attestation profile over time — the `nabu lemma` card for the
+assistant. `lemma` (required) folds like `nabu_search`'s lemma; `language`
+scopes to one language code (recommended: the rates are then per million
+words of that language). The payload: `first` / `last` attested century
+with their date bases; `curve` — one row per century (the midpoint of the
+document's date envelope; `undated` last) with `gold` and `silver`
+`{occurrences, documents}`; `stages` — the same by language stage (the
+attesting document's lect stage, `grc:koi`, `lat:cla`; `null` = unstaged);
+the top `sources`. Each curve and stage row carries `words` — the
+denominator, the lemmatized words of the same language(s), century or
+stage and grade, every source — and `per_million` (`gold`, `silver`, and
+both together as `all`; `null` where the denominator is zero). Compare
+rates across centuries, never raw counts: a bigger holding is not a
+commoner word. `basis` states what a word is (one lemma attestation: one
+distinct lemma in one passage, the numerator's own grain — a lemma
+repeated inside a passage counts once on both sides) and `dated_share`,
+the share of the scope's words in dated documents. Everything is read
+from precompiled rollups (`lemma_rollup`, `lemma_denominators`); an
+unbuilt rollup answers `status: "unbuilt"` with the refresh note, and
+unbuilt denominators leave the counts alone with `denominators:
+"unbuilt"`. Aggregate counts only — `nabu_search` with `lemma` reads the
+attestations themselves.
+
 ### `nabu_status`
 
 Coverage of the corpus, and the tool to call to interpret an empty search
@@ -1167,6 +1193,7 @@ Live MCP servers serve the old schema until restarted.
 | The sign desk | `nabu signs URN\|TEXT [--lang] [--dialect etcsl] [--json]` (P53-2) | `nabu_signs` — the same `Query::Signs`, the payload IS the CLI's frozen `--json` contract (one serializer); bounded lines with an honest note; lane-off (no canonical/osl) answers the sync-hint note like the CLI's refusal | **added P53-2** — new tool, read-only; urn mode passes the restricted-exclusion gate |
 | Passages naming a person | `nabu entity NAME [--also NAME …] [--source] [--limit]` (the marked, lemma and form lanes; 2026-12-23) | `nabu_entity` — the same `Query::NameForms`; restricted classes withheld and counted; keys, substrings and `--type` stay CLI-only (the marked-name desk) | **added 2026-12-23** (pinned both sides) |
 | The reference normalizer | `nabu clarify QUERY [--limit]` (2026-10-22; the local desk shows restricted material too) | `nabu_clarify` — `Query::Clarify` over the catalog urn indexes + the fulltext clarify lane | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
+| The lemma card with rates per million words | `nabu lemma FORM [--lang CODE]` (per-century and per-stage counts, rates and denominators) | `nabu_lemma` — the same `Query::LemmaProfile`, rows carry `words` + `per_million`; `--earliest` stays with `nabu_search` `lemma` + `sort: "date"` | **added 2026-12-23** — new tool, read-only, aggregate counts only (pinned both sides) |
 | Parallels score decomposition | `nabu parallels URN --explain [--long]` (2026-10-22: shared rows printed, zero rows counted by status, listed with `--long`) | `nabu_parallels` `explain: true` — `Query::ParallelsExplain` | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
 | Tibetan word-segmented rendering | `nabu show <urn> --segmented` (P54-2) | `nabu_show` `segmented: true` — present-only `segmented` key per passage record (`Query::Show#segmented_text`, one serializer); not-applicable calls carry `segmentation_note` | **added P54-2** (pinned, incl. the flag-off byte-identical case) |
 | Lect (nabu-lects) search filter | `search --lect LECT-ID` (P57-4) | `nabu_search` `lect` — query, lemma and near (since 2026-12-23); resolution-level filter (Nabu::Lects, prefix semantics), errors naming the module when nabu-lects is not synced | **added P57-4** (pinned; no frozen payload key changed) |

@@ -460,6 +460,15 @@ module Nabu
         (automatic lemmatization) kept apart: attestations / documents per
         century, then one sparkline row per grade on a shared scale.
         Undated attestations close the table.
+      - PER MILLION: beside each century's counts, the attestations per
+        million lemmatized words of the same language, century and grade
+        (gold, silver, and both together), with the denominator itself —
+        so a bigger holding never reads as a commoner word. Then the same
+        by language STAGE (the attesting document's lect stage, grc:koi,
+        lat:cla…; unstaged = none resolved). A word is one lemma
+        attestation, the numerator's own grain: one distinct lemma in one
+        passage. The footer states the share of words in dated documents.
+        The denominators are precompiled with the rollup.
       - The top sources, and the dictionary shelves carrying the form.
 
       An attestation is one passage attesting the lemma (the lemma-index
@@ -518,6 +527,9 @@ module Nabu
 
     SPARK_LEVELS = %w[▁ ▂ ▃ ▄ ▅ ▆ ▇ █].freeze
 
+    RATE_HEADER = "per million gold · silver · all"
+    WORDS_HEADER = "words gold / silver"
+
     ROLLUP_REFRESH_HINT = "run `bundle exec rake builders:refresh` (or the next nabu rebuild)"
 
     ROLLUP_MIGRATION_HINT = "this catalog predates the lemma rollups (migration 038) — " \
@@ -555,6 +567,7 @@ module Nabu
 
         say "lemma #{result.form}#{scope_label(result)} — #{lemma_span(result)}"
         print_lemma_curve(result.curve)
+        print_lemma_rates(result)
         print_lemma_sources(result.sources)
         print_lemma_dictionary(result.dictionary)
         total = result.curve.sum { |point| point.gold[:occurrences] + point.silver[:occurrences] }
@@ -707,10 +720,11 @@ module Nabu
 
       def print_lemma_curve(curve)
         width = (curve.map { |point| point.label.length } + [7]).max
-        say "  #{'century'.ljust(width)}  #{'gold att/docs'.rjust(16)}  #{'silver att/docs'.rjust(16)}"
+        say "  #{'century'.ljust(width)}  #{'gold att/docs'.rjust(16)}  #{'silver att/docs'.rjust(16)}" \
+            "#{rate_header(curve)}"
         curve.each do |point|
           say "  #{point.label.ljust(width)}  #{grade_cell(point.gold).rjust(16)}  " \
-              "#{grade_cell(point.silver).rjust(16)}"
+              "#{grade_cell(point.silver).rjust(16)}#{rate_cells(point)}"
         end
         dated = curve.reject { |point| point.century.nil? }
         return if dated.empty?
@@ -726,6 +740,74 @@ module Nabu
 
       def grade_cell(tally)
         tally[:occurrences].zero? ? "—" : "#{commafy(tally[:occurrences])} / #{commafy(tally[:documents])}"
+      end
+
+      # -- relative frequency (per million lemmatized words) ----------------
+
+      # The rate columns ride only when the denominators are built (a row
+      # without +words+ prints the counts alone; the footer says why).
+      def rate_header(rows)
+        return "" if rows.empty? || rows.first.words.nil?
+
+        "  #{RATE_HEADER.rjust(36)}  #{WORDS_HEADER.rjust(24)}"
+      end
+
+      def rate_cells(row)
+        return "" if row.words.nil?
+
+        rates = %i[gold silver all].map { |grade| rate_cell(row.per_million(grade)) }.join(" · ")
+        "  #{rates.rjust(36)}  #{"#{commafy(row.words[:gold])} / #{commafy(row.words[:silver])}".rjust(24)}"
+      end
+
+      def rate_cell(rate)
+        return "—" if rate.nil?
+
+        whole, tenth = format("%.1f", rate).split(".")
+        "#{commafy(whole.to_i)}.#{tenth}"
+      end
+
+      # The per-stage view and the basis of every rate: what a word is,
+      # what the denominator covers, which words are dated.
+      def print_lemma_rates(result)
+        case result.denominators
+        when :absent
+          return say("  per million: this catalog predates the denominators (migration 067) — " \
+                     "the next nabu rebuild or `bundle exec rake builders:refresh` derives them")
+        when :unbuilt
+          return say("  per million: the denominators are not built yet — #{ROLLUP_REFRESH_HINT}")
+        end
+
+        print_lemma_stages(result.stages)
+        scope = result.language ? [result.language] : result.languages
+        say "  per million = attestations ÷ lemmatized words × 1,000,000, the words counted in the same " \
+            "language#{'s' if scope.size > 1} (#{scope.join(', ')}), " \
+            "century or stage and grade, every source. A word is one lemma attestation: one distinct lemma " \
+            "in one passage (the lemma index's grain; a lemma repeated inside a passage counts once, on " \
+            "both sides of the ratio)."
+        say "  dated = the document's date envelope, bucketed at its midpoint; #{dated_share_line(result)} " \
+            "of the lemmatized words sit in dated documents — the rest form the undated row."
+      end
+
+      def dated_share_line(result)
+        shares = %i[gold silver].filter_map do |grade|
+          share = result.dated_share(grade)
+          "#{format('%.1f', share * 100)}% #{grade}" if share
+        end
+        shares.empty? ? "none" : shares.join(" · ")
+      end
+
+      def print_lemma_stages(stages)
+        return if stages.empty?
+
+        width = (stages.map { |point| point.label.length } + [5]).max
+        say "  by stage (the attesting document's lect stage; unstaged = no stage resolved):"
+        say "  #{'stage'.ljust(width)}  #{'gold att'.rjust(10)}  #{'silver att'.rjust(10)}#{rate_header(stages)}"
+        stages.each do |point|
+          counts = [point.gold, point.silver].map do |tally|
+            tally[:occurrences].zero? ? "—" : commafy(tally[:occurrences])
+          end
+          say "  #{point.label.ljust(width)}  #{counts[0].rjust(10)}  #{counts[1].rjust(10)}#{rate_cells(point)}"
+        end
       end
 
       # One cell per century across the contiguous dated span (no century

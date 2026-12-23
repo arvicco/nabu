@@ -22,7 +22,7 @@ module Ops
       require "nabu/mcp/tools"
 
       assert_equal Nabu::MCP::Tools::TOOLS.keys.sort, E::TOOLS.sort
-      assert_equal 15, E::TOOLS.size
+      assert_equal 16, E::TOOLS.size
     end
 
     def test_every_tool_is_exercised_at_least_once

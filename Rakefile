@@ -1757,6 +1757,7 @@ namespace :builders do
          "lect #{summary.lect_rows} rows · dictionaries #{summary.dictionary_stats} · " \
          "derge titles #{summary.derge_titles.titled} · " \
          "lemma rollup #{summary.lemma_rollups.lemma_rows} rows · " \
+         "lemma denominators #{summary.lemma_rollups.denominator_rows} rows · " \
          "language mix #{summary.lemma_rollups.mix_rows} docs"
     Nabu::Store::SameSentenceLinks.report_lines(catalog).each { |line| puts "  same-sentence #{line}" }
     puts "  #{Nabu::Store::WorkRegistry.report_line(summary.works)}"
@@ -1815,7 +1816,8 @@ namespace :builders do
       puts "same-sentence links: #{links.groups} groups · #{links.linked_sentences} linked sentences · " \
            "#{links.discounted_sentences} copies counted once · #{links.short_groups} short groups · " \
            "#{links.distinct_groups} not one text " \
-           "(#{links.seconds.round(1)}s) · lemma rollup #{summary.lemma_rows} rows (#{summary.seconds.round(1)}s)"
+           "(#{links.seconds.round(1)}s) · lemma rollup #{summary.lemma_rows} rows · " \
+           "lemma denominators #{summary.denominator_rows} rows (#{summary.seconds.round(1)}s)"
     end
     lines = Nabu::Store::SameSentenceLinks.report_lines(catalog)
     puts lines.empty? ? "no same-sentence links" : lines
