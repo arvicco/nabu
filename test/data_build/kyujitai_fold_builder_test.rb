@@ -162,6 +162,16 @@ class DataBuildKyujitaiFoldBuilderTest < Minitest::Test
     end
   end
 
+  # The dataset cites the Unihan release it was built from — the adapter's
+  # versioned pin, never /UCD/latest/ (which moves at every release).
+  def test_the_unihan_citation_names_the_pinned_release
+    with_env do |root, canonical, _config|
+      result = build_direct(canonical, File.join(root, "out"))
+      unihan = result.citations.find { |citation| citation.key == "unihan" }
+      assert_equal Nabu::Adapters::Unihan::MANIFEST.upstream_url, unihan.fields["howpublished"]
+    end
+  end
+
   def test_build_twice_is_byte_identical
     with_env do |root, canonical, _config|
       one = File.join(root, "one")

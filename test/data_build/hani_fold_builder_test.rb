@@ -215,6 +215,17 @@ class DataBuildHaniFoldBuilderTest < Minitest::Test
     end
   end
 
+  # The dataset cites the Unihan release it was built from — the adapter's
+  # versioned pin, never /UCD/latest/ (which moves at every release).
+  def test_the_citation_names_the_pinned_unihan_release
+    with_env do |root, canonical, _config|
+      result = Nabu::DataBuild::HaniFoldBuilder.new(canonical_dir: canonical)
+                                               .build(catalog: nil, out_dir: root)
+      assert_equal Nabu::Adapters::Unihan::MANIFEST.upstream_url,
+                   result.citations.first.fields["howpublished"]
+    end
+  end
+
   def test_a_missing_canonical_input_refuses_with_a_sync_hint
     Dir.mktmpdir("nabu-hani-fold-missing") do |root|
       builder = Nabu::DataBuild::HaniFoldBuilder.new(canonical_dir: File.join(root, "canonical"))
