@@ -270,6 +270,13 @@ sources:
       #                         VIRRET 4 · LIZELIUS 3 · LPETRI 3 · BJORKQVIST 2 · SAARNAT 2 ·
       #                         ALMANAKAT 1 · FROSTERUS 1 — folded in config/kind_map.yml
       author: author          # the title's "Name:" head (Mikael Agricola, Hemminki Maskulainen …)
+  agricola:                   # census 2026-12-23 (struct_values): 73 text files in 9 corpora —
+    fields: #                   one corpus per work
+      korp_corpus: collection # AGRICOLA_SEWSITESTAMENTI 52 · PROFEETAT 9 · PSALTARI 3 · KASIKIRIA 2 ·
+      #                         MESSU 2 · VEISUT 2 · ABCKIRIA 1 · PIINA 1 · RUCOUSKIRIA 1 — folded in
+      #                         config/kind_map.yml
+      work: work              # the work's printed title (Se Wsi Testamenti, Dauidin Psaltari …)
+      author: author          # Mikael Agricola on every text (upstream's resource name)
   vnsk:                       # census 2026-12-23 (struct_values): 783 texts in 93 corpora —
     fields: #                   the Korp subcorpus on all
       korp_corpus: collection # VNSK_ASETUS 511 · ALMANAKKA 37 · AHLQVIST 20 · LONNROT 14 · KIVI 12 ·

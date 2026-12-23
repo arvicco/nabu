@@ -1,0 +1,109 @@
+{
+"kwic": [
+{
+"corpus": "AGRICOLA_ABCKIRIA",
+"match": {
+"position": 0,
+"start": 0,
+"end": 1
+},
+"structs": {
+"div_id": "0",
+"paragraph_id": "0",
+"sentence_id": "0",
+"text_title": "Abc-kirja",
+"text_dateto": "15431231",
+"text_datefrom": "15430101",
+"text_filename": "abc_GM.xml",
+"sentence_biblia": "",
+"sentence_loc": "A-0-001",
+"text_date_orig": "1543"
+},
+"tokens": [
+{
+"word": "Abckiria",
+"lemma": "abc-kirja",
+"lemmacomp": "abc-kirja",
+"pos": "n",
+"nrm": "abc-kirja",
+"type": null,
+"mrp": "nom sg",
+"fun": null,
+"com": null,
+"tunit": null,
+"lex": "|abc-kirja..nn.1|"
+},
+{
+"word": ".",
+"lemma": null,
+"lemmacomp": null,
+"pos": null,
+"nrm": null,
+"type": null,
+"mrp": null,
+"fun": null,
+"com": null,
+"tunit": null,
+"lex": "|...xx.1|"
+}
+]
+},
+{
+"corpus": "AGRICOLA_ABCKIRIA",
+"match": {
+"position": 2,
+"start": 0,
+"end": 1
+},
+"structs": {
+"div_id": "1",
+"paragraph_id": "1",
+"sentence_id": "0",
+"text_title": "Abc-kirja",
+"text_dateto": "15431231",
+"text_datefrom": "15430101",
+"text_filename": "abc_GM.xml",
+"sentence_biblia": "",
+"sentence_loc": "A-0-001",
+"text_date_orig": "1543"
+},
+"tokens": [
+{
+"word": "Michael",
+"lemma": "Mikael",
+"lemmacomp": "Mikael",
+"pos": "n:prop:pname",
+"nrm": "Mikael",
+"type": null,
+"mrp": "nom sg",
+"fun": null,
+"com": null,
+"tunit": null,
+"lex": "|Mikael..pm.1|"
+},
+{
+"word": "Agricola",
+"lemma": "Agricola",
+"lemmacomp": "Agricola",
+"pos": "n:prop:pname",
+"nrm": "Agricola",
+"type": null,
+"mrp": "nom sg",
+"fun": null,
+"com": null,
+"tunit": null,
+"lex": "|Agricola..pm.1|"
+}
+]
+}
+],
+"hits": 127,
+"corpus_hits": {
+"AGRICOLA_ABCKIRIA": 127
+},
+"corpus_order": [
+"AGRICOLA_ABCKIRIA"
+],
+"query_data": "eJwVyMENgDAIAMCVqEBJ9YU-TKOJSRcwBcv-I6j3vGQgwQRGBowPREaWHmhDIEnpnTgik4d45uI9HL_6f6AH4aJ7q9t16q3rdtRWdU6TvA0oF_E=\n",
+"time": 0.983553409576416
+}

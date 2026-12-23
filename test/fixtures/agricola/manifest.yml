@@ -1,0 +1,67 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# API-RECORDING PROVENANCE. The Agricola database is served only through
+# Korp: every fixture is a recorded Korp API response (korp/) or a
+# landing-shape text built from recorded kwic rows (texts/) — so every
+# entry is refetchable: false.
+source: agricola
+adapter_test:
+retrieved: 2026-12-23
+files:
+  - path: korp/corpus_info.json
+    refetchable: false
+    provenance: api-recording
+    reason: a recorded Korp API response (corpus_info?corpus=AGRICOLA_ABCKIRIA,AGRICOLA_MESSU)
+    upstream: https://www.kielipankki.fi/korp/api8/corpus_info
+    copied: 2026-12-23
+    whole: true
+    trim: none
+  - path: korp/query_abckiria_0-1.json
+    refetchable: false
+    provenance: api-recording
+    reason: a recorded Korp API query page (AGRICOLA_ABCKIRIA, sentences 0-1)
+    upstream: https://www.kielipankki.fi/korp/api8/query
+    copied: 2026-12-23
+    whole: true
+    trim: none
+  - path: korp/query_abckiria_2-3.json
+    refetchable: false
+    provenance: api-recording
+    reason: a recorded Korp API query page (AGRICOLA_ABCKIRIA, sentences 2-3)
+    upstream: https://www.kielipankki.fi/korp/api8/query
+    copied: 2026-12-23
+    whole: true
+    trim: none
+  - path: korp/query_messu_0-1.json
+    refetchable: false
+    provenance: api-recording
+    reason: a recorded Korp API query page (AGRICOLA_MESSU, sentences 0-1)
+    upstream: https://www.kielipankki.fi/korp/api8/query
+    copied: 2026-12-23
+    whole: true
+    trim: none
+  - path: texts/AGRICOLA_ABCKIRIA/abc_GM.jsonl
+    refetchable: false
+    provenance: api-recording
+    reason: landing-shape text built from recorded kwic rows
+    upstream: https://www.kielipankki.fi/korp/api8/query
+    copied: 2026-12-23
+    whole: false
+    trim: the first 40 of 127 sentences
+  - path: texts/AGRICOLA_SEWSITESTAMENTI/1kor_GM.jsonl
+    refetchable: false
+    provenance: api-recording
+    reason: landing-shape text built from recorded kwic rows
+    upstream: https://www.kielipankki.fi/korp/api8/query
+    copied: 2026-12-23
+    whole: false
+    trim: 30 sentences from corpus sentence 500 (1 Corinthians 7:19 onward)
+  - path: texts/AGRICOLA_RUCOUSKIRIA/rk_GM.jsonl
+    refetchable: false
+    provenance: api-recording
+    reason: landing-shape text built from recorded kwic rows
+    upstream: https://www.kielipankki.fi/korp/api8/query
+    copied: 2026-12-23
+    whole: false
+    trim: the first 40 of 7,426 sentences

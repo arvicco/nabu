@@ -4370,6 +4370,18 @@ sources:
       "VKS_LIZELIUS": "an author shelf — the newspaper beside proclamations"
       "VKS_FROSTERUS": "an author shelf (one popular natural-theology book)"
       "VKS_VARIA": "the miscellany shelf (71 files), not a genre"
+  agricola:           # census: 73 text files in 9 Korp corpora, one per work, 2026-12-23 —
+    facet: collection # the work is the genre (the prefaces and registers ride with their work)
+    map:
+      "AGRICOLA_SEWSITESTAMENTI": scripture      # 52 — the New Testament (1548), book by book
+      "AGRICOLA_PSALTARI": scripture             # 3 — the Psalter (1551)
+      "AGRICOLA_PROFEETAT": scripture            # 9 — Haggai, Zechariah and Malachi (1552)
+      "AGRICOLA_VEISUT": scripture               # 2 — the Old Testament songs and prophecies (1551)
+      "AGRICOLA_PIINA": scripture                # 1 — the Passion, harmonized from the four Gospels (1549)
+      "AGRICOLA_RUCOUSKIRIA": hymn-prayer/prayer # 1 — the prayer book (1544)
+      "AGRICOLA_MESSU": ritual/liturgy           # 2 — the order of the Mass (1549)
+      "AGRICOLA_KASIKIRIA": ritual/liturgy       # 2 — the manual of baptism and the other rites (1549)
+      "AGRICOLA_ABCKIRIA": catechesis            # 1 — the primer: the alphabet and the catechism (1543)
   vnsk:               # census: 783 texts in 93 Korp subcorpora, 2026-12-23 (struct_values
     facet: collection # text_title per corpus) — the subcorpus is a genre shelf for the decrees,
     map:              # the periodicals and the lexicons; the rest are author shelves of mixed

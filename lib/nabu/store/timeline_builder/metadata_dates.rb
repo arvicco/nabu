@@ -91,6 +91,7 @@ module Nabu
           #                       edition's own years, class edition); the imprint rides raw — no place
           "africa-pd" => :structured, # P124-1: each work's edition year (the slavistics-pd
           #                             mold); the imprint rides "imprint" — no place claim
+          "agricola" => :structured, # the Korp text's text_datefrom/text_dateto — the work's print year
           "aio" => :structured, # P154: the inscription page's Date field (archon years, ranges,
           #                       centuries — AioDate); place = the Pleiades-linked Original
           #                       location/Findspot. The axis fields ride ONE document per
