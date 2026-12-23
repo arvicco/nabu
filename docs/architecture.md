@@ -4021,8 +4021,9 @@ index, maintain, embed, lemma, reuse, rebuild), `scope` (a source slug or
 `corpus`), `pid`, `started_at` / `heartbeat_at` / `finished_at` (UTC ISO
 8601), the recorded `state`, `log` (the run's log path), `price_seconds`
 and `price_note` (what the run announced at start; null = unpriced, said
-plainly), `started_by` (`owner`, or `loop` when the starter sets
-`NABU_RUN_BY=loop`), `exit_status`, `result` (one line), and
+plainly), `started_by` (`owner` when the command was typed at a
+terminal, else `loop` — "Who is calling" below; a detached child records
+the starter it was handed), `exit_status`, `result` (one line), and
 `heartbeat_every` (seconds; null = no heartbeat promised). `RunCards` is the
 only writer (the derivability writer census): whole-file rewrites through
 tmp + rename, every filesystem failure raised as `RunCards::Error`. Runs
@@ -4212,23 +4213,117 @@ and exits non-zero when a run that should be live (recorded running or
 stopping) reads died, stalled or overrun; a died card closed with `nabu
 runs stop` no longer counts.
 
-**Who starts: the owner, or the loop under a written approval (owner
-ruling 2026-11-29).** The rule is one predicate, `LongRuns.may_start?`:
-the owner always; a starter declaring `NABU_RUN_BY=loop` only under a
-matching approval. The rake trickle aliases keep their own behaviour and
-never ask it. The owner's own starts are unchanged.
+**Who starts: the owner, or the loop under an approval in force (owner
+rulings 2026-11-29 and 2026-12-23).** The rule is one predicate,
+`LongRuns.may_start?`: the owner always; the loop only under a matching
+approval in force. The rake trickle start is the same start
+(`Control#start!`) and asks the same rule.
 
-*Approvals* (`Nabu::Ops::RunApprovals`, `lib/nabu/ops/run_approvals.rb`,
-the one writer): one small YAML file per approval under
-`local/config/run_approvals/<id>.yml` (an owner ruling: instance state
-beside `grants.yml`; tmp + rename under a lock file), holding the kind, the
-exact scope, the limits, the price the run announced at approval time, the
-owner's words verbatim, the date, a revocation date, the share's measured
-whole, and every run started under it with its allotment and what it
-consumed. `nabu runs approve KIND SCOPE [--hours N] [--passages N]
-[--bytes N] [--share PCT --of WHOLE] --words "..."` writes one, `nabu runs
-approvals` lists them (used / left), `nabu runs revoke ID` revokes one;
-approve and revoke refuse the loop. An approval names at least one limit,
+*Who is calling* (`RunCards.started_by`). A command counts as the owner's
+only when it is typed at a terminal — its standard input is one (the
+probe `RunCards.terminal_probe`, which the suite replaces so no test reads
+the real standard input). Everything else is the loop: an agent's shell, a
+`!` command in a chat window, a scheduled job. `NABU_RUN_BY=loop` still
+declares the loop from a terminal; no value of it makes a command without a
+terminal the owner's — it can lower rights, never raise them. The limit is
+stated plainly: this stops slips, not a program that fakes a terminal on
+purpose. Every starter that runs without a terminal, and how it stays
+allowed:
+
+- *The detached child of `runs start` (a load or a command kind,
+  `LongRuns.load_main` / `run_main`)*: never asks. Its card was primed by
+  the starter with `started_by` and the approval before the spawn; the
+  child takes the card (`Recorder#adopt!`) and holds the run to the
+  approval handed in its arguments.
+- *The detached crawl child (`Trickle.child_main`)*: never asks. The
+  starter (`owner` / `loop`) rides its spawn arguments beside the approval
+  (`Trickle.spawn_runner`); its card records that starter, and a spawn that
+  names none, or anything but `owner`, is the loop (`Trickle.child_starter`
+  — never raised).
+- *The load a crawl runs for itself (`CrawlFollowUp`, at the end and
+  between slices)*: runs in the crawl child with the crawl's starter and
+  approval (both handed down), as the 2026-11-29 ruling grants — it needs no
+  approval of its own.
+- *The steps of a detached run* (`bin/nabu sync … --parse-only`, `index
+  refresh`, `embed`, …): run with `NABU_RUN_PARENT` naming the run's card,
+  write no card of their own, and ask no starter rule (only `runs start`
+  and the approval verbs do).
+- *A crawl a box transfer pauses and restarts* (`reconstruct transfer`'s
+  crawl pause): restarted with the paused card's own starter and approval
+  (`Control#start_crawl(…, started_by:)`), whoever runs the transfer.
+- *The rake wrappers* (`rake "trickle:start[SLUG]"`, `trickle:stop`,
+  `trickle:status`): inherit the caller's standard input — typed at a
+  terminal they are the owner's, run by the loop they are the loop's.
+- *Scheduled jobs* (the launchd templates under `ops/launchd/`: `sync
+  --all` + `health`, `backup`, `verify`, `rake fixtures:check`): no
+  terminal, so the loop's; none of them starts a long run through `runs
+  start` or answers an approval, so none is refused — a card any of them
+  writes records `loop`.
+- *The in-process long commands* (`rebuild`, `index refresh` / `maintain`,
+  `embed`, `lemma-enrich` run directly): not gated by the rule; their card
+  records the starter as read (`owner` at a terminal).
+
+*Approvals and requests* (`Nabu::Ops::RunApprovals`,
+`lib/nabu/ops/run_approvals.rb`, the one writer): one small YAML file per
+record under `local/config/run_approvals/<id>.yml` (an owner ruling:
+instance state beside `grants.yml`; tmp + rename under a lock file),
+format 2. Each record has a small sequential NUMBER (what the owner
+types), the kind, the exact scope, the limits, the price computed when it
+was asked or approved, where it came from (`owner` / `loop`, at a terminal
+or not, the date), the loop's one line of reason (a request) or the
+owner's words (an approval), the answer with its origin, a closing (when,
+why, by whom), the share's measured whole, and every run started under it
+with its allotment and what it consumed. Its state is one of:
+
+- *waiting* — the loop's start held no approval and filed it (`nabu runs
+  start KIND SCOPE --why "…" --hours N`, or `start ID`): kind, scope, the
+  limit asked, the price computed now, the reason. Nothing starts; a second
+  start of the same kind and scope names the waiting one instead of filing
+  another. Without `--why` and a limit the start is refused, the line
+  saying how to ask.
+- *in force* — the owner's `nabu yes N` (the asked limits, each form given
+  — `--hours`, `--passages`, `--bytes`, `--share --of` — replacing the
+  asked one; `--standing` keeps it when its job finishes), or `nabu runs
+  approve KIND SCOPE [limits] [--standing] --words "…"` for a run nobody
+  requested.
+- *refused* — the owner's `nabu no N` to a waiting request.
+- *closed* — the approval ended: its limit spent (closed at the end of the
+  run that spent it, or at the next start when a died run's charge spent
+  it); its job finished (below; never a standing approval); handed back by
+  the loop (`nabu runs release N` — anyone may, it only reduces); cancelled
+  by the owner (`nabu no N` on an approval in force); or revoked (`nabu runs
+  revoke N`, kept for an approval nobody requested). A live run under a
+  closed approval stops at its next progress check, as under a revocation.
+
+`yes`, `no`, `approve`, `revoke` and `requests --mark` are owner-only and
+refuse without a terminal; each answer prints one sentence saying what was
+approved, refused or cancelled. *When a job is finished* (`LongRuns.
+command_finished` / `load_finished`, the crawl's own stop reason),
+conservatively per kind: a crawl when it reports its cone exhausted (every
+lane; any other stop leaves the approval in force); a load when its run
+ended finished, exit 0, and the source's unloaded backlog then reads 0
+(unmeasured = not finished); embed and lemma when the run ended finished,
+exit 0 (it ran out of work — a run that reached its passages allotment
+ends stopped); reuse and maintain when the run ended finished, exit 0 (a
+one-shot job). The runner judges it at the run's end and tells the
+approval through the guard (`Guard#finish!(finished:)`).
+
+*The one list* (`Nabu::Ops::RunRequests`, read-only): `nabu runs
+requests` — and the desk report's approvals section — prints three
+headings: waiting for the owner's answer · in force (used, left; standing
+marked) · closed since the owner last looked (a read marker,
+`local/config/run_approvals/read.mark`, stored by `nabu runs requests
+--mark`). Every record says where it came from. *Carry-over*: a format-1
+file (an approval written before requests existed) reads as an approval
+in force carried over, numbered in date order after the highest number on
+file (the origin "terminal not recorded"); the first write under the lock
+rewrites every format-1 file as format 2 with that number, so a number is
+never given twice. `nabu runs requests --closable` reports which approvals
+in force the closing rule would close now — a limit spent, or the job
+finished as read from the record (a crawl whose cone the roster reads
+complete; a load whose last run's card ended finished exit 0 with no
+backlog left; a command kind whose last run's card ended finished exit 0)
+— and closes none: the owner sees that list first. An approval names at least one limit,
 each only where the kind's runner can meter it: hours (every kind — the
 elapsed time across all its runs), passages (embed, lemma — handed to the
 command's own `--limit`), bytes (embed, lemma, reuse — the growth of the
@@ -4239,15 +4334,16 @@ the approval starts and frozen there, so a restart never re-bases it; a
 share is never an overrun tolerance over a price). When an absolute and a
 share bind the same meter, the tighter wins.
 
-*The loop's start*: accepted only for an unrevoked approval of exactly that
+*The loop's start*: accepted only for an approval in force of exactly that
 kind and scope (several never add up — the newest governs), its share's
 whole measured, no live run under it, no limit spent, and the run's price —
 for an embed under a passages allotment, priced for the smaller of its
 owed count and that allotment — inside the hours left (an unpriced run is
-admitted: the runner enforces every limit). Each refusal is one line naming
-the missing approval, the other scope that is approved, the revocation,
-the spent limit, the live sibling or the price past the hours left. A
-larger scope or a higher limit needs a new approval.
+admitted: the runner enforces every limit). With none in force it files
+the numbered request above (or names the waiting one). Each refusal is one
+line naming the closed or revoked approval, the other scope that is
+approved, the spent limit, the live sibling or the price past the hours
+left. A larger scope or a higher limit needs a new request.
 
 *While it runs* (`RunApprovals::Guard`): the child begins its run under the
 approval (`begin_run!`, under the lock: died runs settled, refusals
@@ -4255,14 +4351,16 @@ re-checked) and receives its allotment — what every limit has left after
 every earlier run under the approval. A `StepRun` asks the guard on every
 output line and, while a step is silent, every `MONITOR_POLL` (15 s); the
 crawl asks it with every stop check. Hours on every ask; the store's bytes,
-a progress write to the approval and a revocation once per `TICK` (60 s).
-At an hours or bytes limit (or a revocation, or a progress write that
-fails) the run stops itself cleanly: a `StepRun` interrupts its own process
+a progress write to the approval and a closing (revoked, cancelled, handed
+back) once per `TICK` (60 s). At an hours or bytes limit (or a closing, or
+a progress write that fails) the run stops itself cleanly: a `StepRun` interrupts its own process
 group (the step in flight stops as under `runs stop`), a crawl stops before
 its next request; the card ends `stopped`, exit 0, the result line naming
 the limit (`limit reached — hours: this run's 2h under approval <id> is
 spent`). A run that processed its whole passages allotment ends `stopped`
-the same way. At the end the run's consumption is written back. Accounting
+the same way. At the end the run's consumption is written back, with the
+runner's judgment whether the job is finished; the approval then closes
+itself when a limit is spent or (not standing) the job finished. Accounting
 is conservative where a number is unknown: a run still live is charged its
 whole passages allotment; a run that died is charged its last recorded time
 plus one `TICK`, the store's growth since its start when larger than its

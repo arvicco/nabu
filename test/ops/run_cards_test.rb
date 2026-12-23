@@ -142,10 +142,30 @@ class RunCardsTest < Minitest::Test
     assert_match(/run card/, error.message)
   end
 
-  def test_started_by_reads_the_declared_starter_and_defaults_to_the_owner
+  # The owner only at a terminal; everything else is the loop. The
+  # variable only lowers: "loop" declares the loop at a terminal, and no
+  # value makes a command without a terminal the owner's.
+  def test_started_by_is_the_owner_only_at_a_terminal_and_the_variable_only_lowers
+    at_terminal = -> { true }
+    no_terminal = -> { false }
+    assert_equal "owner", Nabu::Ops::RunCards.started_by(env: {}, terminal: at_terminal)
+    assert_equal "loop", Nabu::Ops::RunCards.started_by(env: {}, terminal: no_terminal)
+    assert_equal "loop", Nabu::Ops::RunCards.started_by(env: { "NABU_RUN_BY" => "loop" }, terminal: at_terminal)
+    assert_equal "loop", Nabu::Ops::RunCards.started_by(env: { "NABU_RUN_BY" => "owner" }, terminal: no_terminal),
+                 "the variable never raises a command without a terminal to the owner"
+    assert_equal "owner", Nabu::Ops::RunCards.started_by(env: { "NABU_RUN_BY" => "someone" }, terminal: at_terminal)
+  end
+
+  # The default probe is the suite's own (test_helper), never the real
+  # standard input; the class's probe is what started_by reads by default.
+  def test_started_by_reads_the_injected_probe_by_default
+    original = Nabu::Ops::RunCards.terminal_probe
+    Nabu::Ops::RunCards.terminal_probe = -> { false }
+    assert_equal "loop", Nabu::Ops::RunCards.started_by(env: {})
+    Nabu::Ops::RunCards.terminal_probe = -> { true }
     assert_equal "owner", Nabu::Ops::RunCards.started_by(env: {})
-    assert_equal "loop", Nabu::Ops::RunCards.started_by(env: { "NABU_RUN_BY" => "loop" })
-    assert_equal "owner", Nabu::Ops::RunCards.started_by(env: { "NABU_RUN_BY" => "someone" })
+  ensure
+    Nabu::Ops::RunCards.terminal_probe = original
   end
 
   # -- overrun, queued, stopping, cancelled, closed-died ----------------------

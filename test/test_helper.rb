@@ -41,12 +41,19 @@ ENV["NABU_LOG_DIR"] = Dir.mktmpdir("nabu-test-run-logs")
 # suite run from a shell that marks its runs must not inherit the mark —
 # tests that need a starter set it themselves.
 ENV.delete("NABU_RUN_BY")
+# Who is calling is otherwise read off standard input (a terminal = the
+# owner; RunCards.terminal_probe). The suite never reads the real one: by
+# default it stands at a terminal (the owner, as the tests written before
+# the terminal rule assume); a test of the loop's side injects
+# `-> { false }` itself or sets NABU_RUN_BY=loop.
 # Likewise the detached-run step mark (Ops::LongRuns::PARENT_ENV): a suite
 # run inside a long run's step must not skip its own run cards.
 ENV.delete("NABU_RUN_PARENT")
 Minitest.after_run { FileUtils.rm_rf(ENV.fetch("NABU_LOG_DIR")) }
 
 require "nabu"
+require "nabu/ops/run_cards"
+Nabu::Ops::RunCards.terminal_probe = -> { true } # the terminal rule's stand-in (above)
 
 # Shared test support: the adapter conformance suite and its test rig.
 Dir[File.expand_path("support/**/*.rb", __dir__)].each { |file| require file }

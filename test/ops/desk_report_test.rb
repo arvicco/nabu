@@ -164,6 +164,9 @@ module Ops
                          price_seconds: 600.0, price_note: "ledger", started_by: "owner")
     end
 
+    # The section's idle / stopped notes, past the one list's lines.
+    def owed(texts) = texts.select { |text| text.start_with?("approval ") || text.end_with?("none idle or stopped") }
+
     def run_under(id, run_id, ending)
       approvals.begin_run!(id, run_id: run_id, pid: 4242)
       approvals.end_run!(id, run_id: run_id, ending: ending, seconds: 60, bytes: nil, passages: nil)
@@ -182,7 +185,12 @@ module Ops
       approvals.begin_run!(unsettled, run_id: "r3", pid: 4242)
 
       complete = ->(kind, scope) { kind == "crawl" && scope == "done-scope" }
-      texts = section(report(complete: complete).lines, "approvals")
+      listed = section(report(complete: complete).lines, "approvals")
+      # The one list first, under its three headings, one line a record.
+      assert_equal ["waiting for the owner's answer: none", "in force: 5"], listed.first(2)
+      assert_includes listed, "closed since the owner last looked (no marker yet — every closed one): 1"
+      assert(listed.any? { |text| text.start_with?("4  crawl delta — closed 2026-12-20: revoked by the owner · ") })
+      texts = owed(listed)
       assert_equal 3, texts.size, texts.inspect
       assert_includes texts, "approval #{unsettled} (embed corpus) is in force; its last run r3 died " \
                              "(not yet settled) and none is live"
@@ -212,7 +220,7 @@ module Ops
       lone = approve("crawl", "quiet")
       run_under(lone, "r4", "stopped")
 
-      texts = section(report(alive: alive).lines, "approvals")
+      texts = owed(section(report(alive: alive).lines, "approvals"))
       assert_equal ["approval #{lone} (crawl quiet) is in force; its last run r4 ended stopped on 2026-12-20 " \
                     "and none is live"], texts
     end
@@ -220,7 +228,7 @@ module Ops
     def test_no_approvals_directory_and_nothing_owed_say_so
       assert_equal ["none on this box (no approvals directory)"], section(report.lines, "approvals")
       run_under(approve("load", "gamma"), "r1", "finished")
-      assert_equal ["1 approval(s) on record; none idle or stopped"], section(report.lines, "approvals")
+      assert_equal ["1 approval(s) on record; none idle or stopped"], owed(section(report.lines, "approvals"))
     end
 
     def test_an_unreadable_approval_is_a_not_readable_line

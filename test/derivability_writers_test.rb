@@ -652,9 +652,10 @@ class DerivabilityWritersTest < Minitest::Test
   # (boards:check's idle-approval note); ops/reconstruction/carry
   # closes the open runs of a box-transfer COPY's approvals (carry_open_runs!)
   # and names one crawl source's approval files for a scoped copy;
-  # ops/desk_report only reads (the desk report's idle/stopped approvals
-  # section).
-  RUN_APPROVAL_OPENERS = %w[nabu/cli/runs.rb nabu/ops/desk_report.rb nabu/ops/long_runs.rb
+  # ops/desk_report only reads (the desk report's approvals section: the
+  # one list and the idle/stopped notes); cli/answers drives the owner's
+  # `yes N` / `no N` (the gateway's owner-only answers).
+  RUN_APPROVAL_OPENERS = %w[nabu/cli/answers.rb nabu/cli/runs.rb nabu/ops/desk_report.rb nabu/ops/long_runs.rb
                             nabu/ops/reconstruction/carry.rb nabu/ops/run_approval_check.rb
                             nabu/ops/run_roster.rb nabu/ops/trickle.rb].freeze
 

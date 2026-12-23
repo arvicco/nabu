@@ -991,6 +991,45 @@ class TrickleTest < Minitest::Test
     assert_equal "20261129-crawl-alpha", spawned.first[:approval]
   end
 
+  # The detached child has no terminal: its starter rides the spawn's
+  # arguments (the approval's place empty when there is none), and a
+  # spawn that names none, or names anything but the owner, is the loop.
+  def test_the_child_s_starter_rides_its_spawn_and_is_never_raised
+    spawned = []
+    ctl = T::Control.new(paths: @paths, canonical_dir: File.join(@tmp, "canonical"),
+                         alive: ->(pid) { pid == 777 }, spawner: lambda { |**args|
+                           spawned << args
+                           777
+                         }, out: StringIO.new, sleeper: ->(_) {}, cards: run_cards)
+    ctl.start!(engines: { "books" => engine(universe: %w[a]) }, settle: 0, started_by: "owner")
+    assert_equal({ slug: "alpha", log: @paths.log, started_by: "owner" }, spawned.first)
+    assert_equal "owner", T.child_starter("owner")
+    assert_equal "loop", T.child_starter("loop")
+    assert_equal "loop", T.child_starter(nil), "a spawn naming no starter is the loop's"
+    assert_equal "loop", T.child_starter("anyone")
+  end
+
+  # The child records the starter it was handed, whoever reads the
+  # terminal; and an approved crawl that reports its cone exhausted tells
+  # its approval the job is finished (it closes unless standing).
+  def test_a_crawl_records_its_handed_starter_and_closes_its_approval_at_the_cone_end
+    id = approved_crawl(hours: 5)
+    cards = run_cards
+    recorder = Nabu::Ops::RunCards::Recorder.new(cards: cards, warn: ->(_) {})
+    factory = lambda do |run_id|
+      Nabu::Ops::RunApprovals::Guard.begin!(approvals: approvals, approval_id: id, run_id: run_id, pid: 4242,
+                                            clock: -> { 0.0 })
+    end
+    summary = T::Runner.new(slug: "alpha", engines: { "books" => engine(universe: %w[a b]) }, paths: @paths,
+                            pid: 4242, card: recorder, approval_id: id, guard_factory: factory,
+                            started_by: "loop").run!
+    assert_equal T::CONE_END, summary.stop_reason
+    assert_equal "loop", cards.all.find { |card| card.kind == "crawl" }.started_by
+    approval = approvals.find(id)
+    assert_equal ["closed", "finished", "its job finished: the crawl reported its cone exhausted"],
+                 [approval.state, approval.closed_reason, approval.closing]
+  end
+
   # -- an approved crawl outlasts a lost network (the recovery ladder) ----------
   # A crawl under an approval in force, with pages remaining, does not stop
   # on a run of failed name lookups or connection failures (the box asleep

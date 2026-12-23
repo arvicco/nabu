@@ -47,15 +47,27 @@ module Nabu
     # inside writes no second card and its own admission ask does not see
     # its run as a rival.
     #
-    # WHO MAY START (LongRuns.may_start?): the owner, always; the loop
-    # (NABU_RUN_BY=loop) only under a matching written approval
-    # (Ops::RunApprovals — exactly that kind and scope, unrevoked) that the
-    # run as priced and measured at start fits inside. The runner then
-    # holds the run to the approval's limits (RunApprovals::Guard) and
+    # WHO MAY START (LongRuns.may_start?): the owner (a command typed at a
+    # terminal — RunCards.started_by), always; the loop only under a
+    # matching approval in force (Ops::RunApprovals — exactly that kind and
+    # scope) that the run as priced and measured at start fits inside. A
+    # loop start with none files a numbered REQUEST (its --why and the
+    # limits it asks, the price computed now) and does not start. The
+    # runner holds a run to the approval's limits (RunApprovals::Guard) and
     # stops it cleanly at one; a restart counts what earlier runs under the
-    # approval consumed. Only the owner approves.
+    # approval consumed. Only the owner answers or approves. A detached
+    # child never asks who is calling: it inherits its card's starter and
+    # approval (the crawl child is handed both by its spawn).
     module LongRuns
       class Refused < Nabu::Error; end
+      # The loop's start held no approval and filed (or found) a numbered
+      # request instead: the run did not start; the line says which number
+      # the owner answers.
+      class Requested < Refused; end
+
+      # What the loop asks with a start it holds no approval for: its one
+      # line of reason and the limits it asks (RunApprovals::Limits).
+      Request = Data.define(:why, :limits)
 
       # The kinds `nabu runs start` starts.
       STARTABLE = %w[crawl load embed lemma reuse maintain].freeze
@@ -293,8 +305,11 @@ module Nabu
       # the run), INT/TERM turned into the stop.
       def self.load_main(slug, card_id, approval_id = nil)
         child_main("load", slug, card_id, approval_id) do |config, card, guard|
-          entry = Nabu::SourceRegistry.load(config.sources_path)[slug] or raise Refused, "unknown source: #{slug}"
-          LoadRun.new(slug: slug, deferred: entry.index_deferred?, card: card, guard: guard, whole_index: true)
+          registry = Nabu::SourceRegistry.load(config.sources_path)
+          entry = registry[slug] or raise Refused, "unknown source: #{slug}"
+          finished = load_finished(-> { unloaded_backlog(config, registry, slug) })
+          LoadRun.new(slug: slug, deferred: entry.index_deferred?, card: card, guard: guard, whole_index: true,
+                      finished: finished)
         end
       end
 
@@ -303,8 +318,54 @@ module Nabu
       def self.run_main(kind, scope, card_id, approval_id = nil)
         child_main(kind, scope, card_id, approval_id) do |_config, card, guard|
           StepRun.new(kind: kind, scope: scope, steps: command_steps(kind, scope, passages: guard&.passages),
-                      card: card, guard: guard)
+                      card: card, guard: guard, finished: command_finished(kind))
         end
+      end
+
+      # WHEN AN APPROVAL'S JOB IS FINISHED (architecture §20; the approval
+      # then closes by itself unless standing) — conservative, per kind:
+      #
+      #   crawl     the crawl reported its cone exhausted (every lane;
+      #             Trickle::Runner's own stop reason) — a crawl that stopped
+      #             for any other reason (a limit, a stop, an outage, a
+      #             zero-yield budget, a give-up) leaves it in force
+      #   load      the load's run ended finished, exit 0, AND the source's
+      #             unloaded backlog then reads 0 (the run roster's measure;
+      #             unmeasured = not finished)
+      #   embed, lemma
+      #             the run ended finished, exit 0: it ran out of work (a
+      #             run that reached its passages allotment ends stopped)
+      #   reuse, maintain
+      #             the run ended finished, exit 0 (a one-shot job)
+      #
+      # Each returns a callable (state, exit status) → the one line saying
+      # what finished, or nil.
+      def self.command_finished(kind)
+        lambda do |state, exit_status|
+          next nil unless state == "finished" && exit_status.to_i.zero?
+
+          "the #{kind} run ended succeeded#{' — nothing left owed' if %w[embed lemma].include?(kind)}"
+        end
+      end
+
+      # +backlog+: → the source's unloaded backlog now (nil = unmeasured).
+      def self.load_finished(backlog)
+        lambda do |state, exit_status|
+          next nil unless state == "finished" && exit_status.to_i.zero?
+
+          left = backlog.call
+          left&.zero? ? "the load ended succeeded with no backlog" : nil
+        end
+      end
+
+      # The unloaded backlog the run roster measures for +slug+ (nil when
+      # it is no paced-crawl source or nothing is measured).
+      def self.unloaded_backlog(config, registry, slug)
+        require_relative "run_roster"
+        roster = RunRoster.new(registry: registry, canonical_dir: config.canonical_dir,
+                               local_dir: config.local_dir, ledger: LoadBacklog.ledger(config.history_path),
+                               documents: RunRoster.documents_reader(catalog_path: config.catalog_path))
+        roster.row(slug)&.unloaded&.unloaded
       end
 
       def self.child_main(kind, scope, card_id, approval_id)
@@ -361,10 +422,14 @@ module Nabu
           end
         end
 
+        # +finished+: (state, exit status) → the line saying the approval's
+        # job is done (LongRuns.command_finished / load_finished), nil when
+        # it is not; told to the guard at the end (nil = never finished).
         def initialize(kind:, scope:, steps:, card:, out: $stdout, streamer: Nabu::Shell.method(:stream),
                        clock: MONOTONIC, now: -> { Time.now.utc }, guard: nil, interrupt: GROUP_INT,
-                       monitor: MONITOR)
+                       monitor: MONITOR, finished: nil)
           @kind = kind
+          @finished = finished
           @scope = scope
           @steps = steps
           @card = card
@@ -428,9 +493,18 @@ module Nabu
           elapsed = format_duration(@clock.call - started.to_f)
           result = "#{@kind} #{@scope} #{detail} (#{elapsed})"
           line("END #{result}")
-          @guard&.finish!(ending: state, passages: @processed)
+          @guard&.finish!(ending: state, passages: @processed, finished: job_finished(state, exit_status))
           @card.finish!(state: state, exit_status: exit_status, result: result)
           exit_status
+        end
+
+        def job_finished(state, exit_status)
+          return nil if @guard.nil? || @finished.nil?
+
+          @finished.call(state, exit_status)
+        rescue Nabu::Error, SystemCallError, Sequel::Error => e
+          line("NOTE the approval's job could not be judged finished (#{e.class}: #{e.message}) — it stays in force")
+          nil
         end
 
         def escaped(error)
@@ -710,7 +784,11 @@ module Nabu
         # all). +measure+: (kind, scope) → the cheap census
         # (EmbedBacklog::Count) of an embed run, nil for other kinds.
         # +size+: (kind, scope) → the kind's store-size meter or nil.
+        # +started_by+: who is calling (RunCards.started_by — the owner only
+        # at a terminal); +terminal+: whether it is typed at one (recorded
+        # on what it writes).
         def initialize(config:, registry:, cards:, out: $stdout, started_by: RunCards.started_by,
+                       terminal: RunCards.at_terminal?,
                        spawner: DetachedSpawn.method(:spawn), alive: ProcessProbe.method(:alive?),
                        sleeper: ->(seconds) { sleep(seconds) }, signal: ->(sig, pid) { Process.kill(sig, -pid) },
                        ledger: nil, trickle: nil, approvals: nil, measure: nil, size: nil, backlog: nil,
@@ -720,6 +798,7 @@ module Nabu
           @cards = cards
           @out = out
           @started_by = started_by
+          @terminal = terminal
           @spawner = spawner
           @alive = alive
           @sleeper = sleeper
@@ -737,13 +816,14 @@ module Nabu
         attr_reader :approvals
 
         # `nabu runs start KIND SCOPE`: the scope checked, the starter rule
-        # (the loop: a matching written approval), then the kind's start.
-        def start!(kind:, scope:)
+        # (the loop: a matching approval in force, else +request+ — a
+        # Request — filed as a numbered request), then the kind's start.
+        def start!(kind:, scope:, request: nil)
           raise Refused, "#{kind} is not a kind this runner starts (#{STARTABLE.join(', ')})" unless
             STARTABLE.include?(kind)
 
           scope = resolve_scope(kind, scope)
-          approval = authorize!(kind, scope)
+          approval = authorize!(kind, scope, request)
           case kind
           when "crawl" then start_crawl(@registry[scope], approval: approval)
           when "load" then start_load(@registry[scope], approval: approval)
@@ -752,20 +832,21 @@ module Nabu
         end
 
         # `nabu runs start ID`: a queued card starts as its own run.
-        def start_card!(card)
+        def start_card!(card, request: nil)
           raise Refused, "run card #{card.id} is #{card.state}, not queued — only a queued card starts by id" unless
             card.queued?
           raise Refused, "a queued #{card.kind} card is not one this runner starts" unless card.kind == "load"
 
           entry = @registry[card.scope] or raise Refused, "unknown source: #{card.scope}"
-          approval = authorize!(card.kind, card.scope)
+          approval = authorize!(card.kind, card.scope, request)
           start_load(entry, card_id: card.id, approval: approval)
         end
 
-        # `nabu runs approve KIND SCOPE ...`: the owner's written approval,
-        # with the price the run announces now. Refuses the loop before
-        # anything is measured.
-        def approve!(kind:, scope:, limits:, words:)
+        # `nabu runs approve KIND SCOPE ...`: the owner's approval nobody
+        # requested, with the price the run announces now. Refuses the loop
+        # before anything is measured. +standing+: it does not close when
+        # its job finishes.
+        def approve!(kind:, scope:, limits:, words:, standing: false)
           raise Refused, RunApprovals::OWNER_ONLY unless @started_by == "owner"
           raise Refused, "#{kind} is not a kind this runner starts (#{STARTABLE.join(', ')})" unless
             STARTABLE.include?(kind)
@@ -773,11 +854,14 @@ module Nabu
           scope = resolve_scope(kind, scope)
           price = approval_price(kind, scope, limits)
           id = @approvals.approve!(kind: kind, scope: scope, limits: limits, words: words, price_seconds: price.seconds,
-                                   price_note: price.note, started_by: @started_by)
-          @out.puts("approved #{kind} #{scope} (#{id}): up to #{limits.render}")
+                                   price_note: price.note, started_by: @started_by, terminal: @terminal,
+                                   standing: standing)
+          number = @approvals.find!(id).number
+          @out.puts("approved #{kind} #{scope} (#{id}): up to #{limits.render} — approval #{number}" \
+                    "#{', standing' if standing}")
           @out.puts("price now: #{price.render}")
           @out.puts("the loop may start it (and restart it if it dies) within those limits: " \
-                    "NABU_RUN_BY=loop bin/nabu runs start #{kind} #{scope}; revoke: bin/nabu runs revoke #{id}")
+                    "bin/nabu runs start #{kind} #{scope}; cancel: bin/nabu no #{number}")
           id
         rescue RunApprovals::Refused => e
           raise Refused, e.message
@@ -786,8 +870,10 @@ module Nabu
         # The crawl kind (and `rake trickle:start`): the trickle's own start.
         # A crawl its adapter declares suspended (PacedCrawl.suspension —
         # the declaration the roster reads) is refused before anything is
-        # built or spawned; there is no override.
-        def start_crawl(entry, approval: nil)
+        # built or spawned; there is no override. +started_by+: the starter
+        # the crawl's card records (default: who is calling) — a crawl a
+        # transfer paused and restarts keeps its own card's starter.
+        def start_crawl(entry, approval: nil, started_by: nil)
           adapter = entry.build_adapter
           reason = PacedCrawl.suspension(adapter.class)
           raise Refused, "#{entry.slug} is #{PacedCrawl.suspension_note(reason)}" if reason
@@ -801,7 +887,7 @@ module Nabu
           engines = adapter.respond_to?(:paced_crawls) ? adapter.paced_crawls(canonical) : {}
           refuse_listless!(entry.slug, adapter, engines)
           trickle = @trickle.call(entry.slug)
-          approval ? trickle.start!(engines: engines, approval: approval.id) : trickle.start!(engines: engines)
+          trickle.start!(engines: engines, approval: approval&.id, started_by: started_by || @started_by)
         rescue Trickle::Refused => e
           raise Refused, e.message
         end
@@ -930,30 +1016,66 @@ module Nabu
           raise Refused, e.message
         end
 
-        # nil for the owner; the matching approval for the loop, else the
-        # refusal that says what is missing. Several unrevoked approvals of
-        # the same kind and scope never add up: the newest alone governs.
-        def authorize!(kind, scope)
+        # nil for the owner; the matching approval in force for the loop,
+        # else a numbered request filed (Requested) or — without a reason
+        # and a limit to ask — the refusal that says what is missing.
+        # Several approvals in force of the same kind and scope never add
+        # up: the newest alone governs.
+        def authorize!(kind, scope, request = nil)
           approval = @started_by == "owner" ? nil : @approvals.matching(kind: kind, scope: scope).first
           return approval if LongRuns.may_start?(@started_by, approval: approval)
 
-          raise Refused, no_approval(kind, scope)
+          file_request!(kind, scope, request)
+        end
+
+        # The loop's request in place of a start: filed with the price
+        # computed now (or the waiting one of the same kind and scope
+        # named); always raises — the run does not start.
+        def file_request!(kind, scope, request)
+          if request.nil? || request.why.to_s.strip.empty? || request.limits.none?
+            raise Refused, "#{no_approval(kind, scope)} — to ask the owner, repeat the start with --why \"one " \
+                           "line\" and the limit it asks (--hours N; embed and lemma also --passages, --bytes, " \
+                           "--share PCT --of unembedded): it files a numbered request"
+          end
+
+          record, fresh = request_record!(kind, scope, request)
+          answer = "the owner answers at a terminal: bin/nabu yes #{record.number} (or bin/nabu no #{record.number})"
+          unless fresh
+            raise Requested, "not started — request #{record.number} for #{kind} #{scope} already waits for the " \
+                             "owner's answer (asked #{record.requested_at&.strftime('%Y-%m-%d')}, up to " \
+                             "#{record.limits.render}); #{answer}"
+          end
+
+          raise Requested, "not started — no approval in force for #{kind} #{scope}; filed request " \
+                           "#{record.number}: up to #{record.limits.render}, price now " \
+                           "#{Price.new(seconds: record.price_seconds, note: record.price_note).render}; #{answer}"
+        end
+
+        def request_record!(kind, scope, request)
+          price = approval_price(kind, scope, request.limits)
+          @approvals.request!(kind: kind, scope: scope, limits: request.limits, why: request.why,
+                              price_seconds: price.seconds, price_note: price.note, terminal: @terminal)
+        rescue RunApprovals::Refused => e
+          raise Refused, "#{no_approval(kind, scope)} — the request could not be filed: #{e.message}"
         end
 
         def no_approval(kind, scope)
           head = "#{OWNER_ONLY}; the loop starts one only under the owner's written approval"
           same = @approvals.all.select { |a| a.kind == kind }
-          revoked = same.select { |a| a.scope == scope && a.revoked? }
-          return "#{head} — the approval of #{kind} #{scope} was revoked (#{revoked.map(&:id).join(', ')})" if
-            revoked.any?
+          last = same.select { |a| a.scope == scope && a.closed? }.max_by { |a| [a.ended_at.to_f, a.number.to_i] }
+          return "#{head} — the approval of #{kind} #{scope} was revoked (#{last.id})" if last&.revoked?
+          if last
+            return "#{head} — #{RunApprovals.label(last)} of #{kind} #{scope} closed on " \
+                   "#{last.ended_at.strftime('%Y-%m-%d')}: #{last.closing}"
+          end
 
-          others = same.reject(&:revoked?).map(&:scope).uniq
+          others = same.select(&:in_force?).map(&:scope).uniq
           if others.any?
-            return "#{head} — none is written for #{kind} #{scope}; the #{kind} approvals cover " \
+            return "#{head} — none is in force for #{kind} #{scope}; the #{kind} approvals in force cover " \
                    "#{others.join(', ')} only (another scope needs its own approval)"
           end
 
-          "#{head} — none is written for #{kind} #{scope} (bin/nabu runs approvals lists them)"
+          "#{head} — none is in force for #{kind} #{scope} (bin/nabu runs requests lists them)"
         end
 
         # The approval admits this run as priced and measured now: not
@@ -1088,13 +1210,7 @@ module Nabu
 
         # The unloaded backlog the run roster measures for +slug+ (nil when
         # it is no paced-crawl source or nothing is measured).
-        def default_backlog(slug)
-          require_relative "run_roster"
-          roster = RunRoster.new(registry: @registry, canonical_dir: @config.canonical_dir,
-                                 local_dir: @config.local_dir, ledger: LoadBacklog.ledger(@config.history_path),
-                                 documents: RunRoster.documents_reader(catalog_path: @config.catalog_path))
-          roster.row(slug)&.unloaded&.unloaded
-        end
+        def default_backlog(slug) = LongRuns.unloaded_backlog(@config, @registry, slug)
 
         def with_ledger
           ledger = @ledger.call
