@@ -3,6 +3,7 @@
 require "json"
 require_relative "../normalize"
 require_relative "../display"
+require_relative "date_basis"
 require_relative "search"
 require_relative "lemma_search"
 
@@ -28,20 +29,66 @@ module Nabu
     # usage. Folding the query with the hit's own language means the term
     # always appears in the folded text exactly where it matched.
     #
+    # The mapped fold costs about 5 µs a character, and a passage can be a
+    # whole speech or document (measured 2026-12-23: μῆνιν's 1,231 Greek
+    # passages hold 10.3M characters, the longest 1.26M; folded whole they
+    # averaged 60 ms each, and character indexing into a long UTF-8 string
+    # made the old whole-passage locate quadratic — a minute on the
+    # longest). So: (1) the fold is memoized per character (#fold_map —
+    # Normalize's own per-character fold, asked once per distinct
+    # character; a neutralized language keeps the full call); (2) a long
+    # passage is read in byte windows of LOCATE_WINDOW cut at whitespace,
+    # folded in order until one holds the best match; (3) only a stretch
+    # around that window — the context's reach either side — is flattened
+    # and folded with the map. The windows overlap by more than any term's
+    # length, so a match across a cut is never lost, and the first window
+    # that answers holds the earliest occurrence.
+    #
+    # == What the keyword is
+    #
+    # Lemma mode: the passage's attested surface form (the inflected word,
+    # never the dictionary form). Text mode: a "quoted phrase" whole; three
+    # unquoted words that stand together in the line, all three (the index
+    # matched them as an AND, but a reader asking for "in principio erat"
+    # wants the phrase where it stands); otherwise the earliest single word.
+    # A term counts only as a whole word (a prefix* term need only start
+    # one) — the index matches tokens; only when no term occurs as a word
+    # (unsegmented Han text) does the earliest bare substring stand in.
+    #
     # == Occurrence policy
     #
     # FIRST occurrence per passage — one row per hit. Classic concordances emit
-    # one row per occurrence; first-only keeps the row count equal to the hit
-    # count, so the limit and the MCP bounded contract stay simple and honest.
-    # A passage with the keyword twice shows its earliest hit; documented.
+    # one row per occurrence; first-only keeps the row count equal to the
+    # matching-passage count, so the total, the limit and the MCP bounded
+    # contract stay simple and honest. A passage with the keyword twice shows
+    # its earliest hit; documented.
     #
-    # == Order
+    # == The pool, the total, the order (Page)
     #
-    # Corpus order, not rank order: a concordance is for scanning usage. The
-    # underlying query selects the page (Search by rank, LemmaSearch by passage order);
-    # concord then re-sorts that page by urn — grouping a document's lines and
-    # reading them in citation order. (urn-lexical, the only order a formatter
-    # over the Result values can reach without a new query path.)
+    # A page reads the matches in CORPUS order (text: Search#run_scan, the
+    # posting walk, no rank and no sample; lemma: LemmaSearch's passage
+    # order) up to +pool+ (POOL_CEILING) of them, and works over that pool:
+    # the total, the sort, the sample and the export. When the pool holds
+    # every match the total is exact. When it does not, the total is exact
+    # only where one index count answers it (a text query under --lang/
+    # --source/--axis alone — Search#count's filter-free path); otherwise it
+    # is a FLOOR (the matches read) and Page#bounded says so — a reader is
+    # never shown a bounded count as a total. A walk the posting ceiling
+    # (WALK_CEILING) cut is reported in Page#notes.
+    #
+    # Order: corpus order by urn (citation order inside a document) unless
+    # +sort+ names a position: left1/left2 (the first/second word before
+    # the keyword), right1/right2 (after it), date (the document's primary
+    # date — the row `nabu show` renders — earliest first, undated last),
+    # source (the source slug). Word positions compare in the folded
+    # search form of the hit's language (case- and accent-blind, so Ζεύς
+    # sorts with ζ), the other position, then the urn breaking ties; a line
+    # with no word there sorts first.
+    #
+    # A sample (+sample+ N, +seed+) draws N of the pool with Ruby's seeded
+    # generator over the pool in urn order — the same seed over the same
+    # library gives the same lines; without a seed one is drawn and
+    # returned in Page#seed so the run can be repeated.
     #
     # == Alignment
     #
@@ -51,6 +98,15 @@ module Nabu
     # which counts East-Asian wide (Han/kana/hangul/fullwidth) clusters as two
     # cells — a lzh KWIC line aligns exactly where a grc one does. For narrow
     # (grc/lat/chu) text width == String#length, so their output is unchanged.
+    #
+    # == Filters
+    #
+    # Text mode honours every document filter Search#run_scan takes
+    # (TEXT_FILTERS). Lemma mode takes the ones LemmaSearch honours
+    # (LEMMA_FILTERS) and refuses the rest by name — never dropped
+    # silently; the lemma-under-date/place/kind/lect composition belongs to
+    # the lemma search itself, and once LemmaSearch#run and #count take
+    # those keywords, adding them to LEMMA_FILTERS is the whole wiring.
     class Concord
       # One KWIC row. +left+ and +right+ are already trimmed to the requested
       # width (left right-justified, right left-justified, ellipsis where
@@ -60,52 +116,285 @@ module Nabu
       # LemmaSearch, so it inherits the label): the lemma-mode hit's lemma
       # tier ("gold" | "silver"), passed through so renderers tag silver
       # rows exactly as search --lemma does; nil in text mode (an FTS hit
-      # makes no annotation claim).
-      Row = Data.define(:urn, :language, :license_class, :left, :keyword, :right, :tier) do
-        def initialize(tier: nil, **rest) = super
+      # makes no annotation claim). +source+ is the source slug;
+      # +date_from+/+date_to+ the bounds of the document's primary date
+      # (nil when undated) — set on rows a Page returns.
+      Row = Data.define(:urn, :language, :license_class, :left, :keyword, :right, :tier, :source,
+                        :date_from, :date_to) do
+        def initialize(tier: nil, source: nil, date_from: nil, date_to: nil, **rest) = super
       end
+
+      # One page: the rows, the total (exact, or a floor when +bounded+),
+      # how many matches the page works over (+read+, at most the pool),
+      # whether they are every match (+complete+), whether the posting
+      # walk's ceiling stopped the read before the pool filled (+cut+,
+      # noted), the sample seed (nil without a sample), the sort, and notes.
+      Page = Data.define(:rows, :total, :bounded, :read, :complete, :cut, :seed, :sort, :notes)
 
       DEFAULT_WIDTH = 40
       ELLIPSIS = "…"
       # Keyword-completion stops at whitespace OR punctuation: letters, combining
       # marks (accents stay attached), and digits are word characters.
       WORD_CHAR = /[[:alpha:]\p{M}[:digit:]]/
+      WORD_RUN = /[[:alpha:]\p{M}[:digit:]]+/
 
-      def initialize(catalog:, fulltext:)
+      # The positions a page sorts by (class note, Order).
+      # const: the sort vocabulary — code, not corpus
+      SORTS = %w[left1 left2 right1 right2 date source].freeze
+      SORT_ALIASES = { "left" => "left1", "right" => "right1" }.freeze
+
+      # The matches one concordance reads and works over (sort, sample,
+      # total, export). Sized so a full pool sorted by a context word stays
+      # inside the reader budget on the live library.
+      # const: engine knob — the read grain of a concordance, not a census
+      POOL_CEILING = 2_000
+
+      # The postings a text concordance walks before it stops (the default
+      # search walk's own ceiling): a common term under a selective filter
+      # is not walked through millions of postings for one page.
+      # const: engine knob — shared with Search's completion walk
+      WALK_CEILING = Search::WALK_CEILING
+
+      # Bytes per locate window on a long passage (class note).
+      # const: engine knob — the mapped fold's read grain
+      LOCATE_WINDOW = 800
+      WHITESPACE_BYTE = /[ \t\n\r\f\v]/n
+
+      # Characters read either side of the keyword for the sort words (and
+      # bytes a long passage's stretch reaches past its context, below).
+      # const: engine knob — two words' reach
+      CONTEXT_REACH = 200
+
+      # The characters a context is cut to before its cells are measured
+      # (#fits?, #take_last_cells): a cell holds at most this many (a
+      # letter with stacked marks).
+      # const: a script bound — code, not corpus
+      CHARS_PER_CELL = 4
+
+      # The bytes a long passage's stretch reaches per cell of context
+      # either side of its window (region_display): a cell is at most a
+      # wide character's three bytes or a letter with a mark or two, and a
+      # stretch cut short is marked with an ellipsis whatever it holds.
+      # const: a UTF-8 bound — code, not corpus
+      BYTES_PER_CELL = 8
+
+      # A seed drawn when a sample names none is below this (short enough
+      # to retype).
+      # const: a seed's range — code, not corpus
+      SEED_RANGE = 1_000_000
+
+      # The document filters each mode takes (class note, Filters).
+      TEXT_FILTERS = %i[source sources from to place facets lect script date_basis within loans meter
+                        meter_pattern].freeze
+      LEMMA_FILTERS = %i[source sources loans].freeze
+      # The filters Search#count answers with one index count (the index
+      # carries a language and a source column).
+      INDEX_FILTERS = %i[source sources].freeze
+
+      # The canonical sort name for +sort+ (nil = corpus order); an unknown
+      # one raises naming the choices.
+      def self.sort_name(sort)
+        return nil if sort.nil? || sort.to_s.strip.empty?
+
+        name = sort.to_s.strip.downcase
+        name = SORT_ALIASES.fetch(name, name)
+        return name if SORTS.include?(name)
+
+        raise Nabu::Error, "unknown sort #{sort.to_s.inspect} (choose from #{SORTS.join(', ')}; " \
+                           "left and right mean left1 and right1)"
+      end
+
+      # Refuse the filters the lemma path does not honour, named.
+      def self.refuse_lemma_filters!(filters)
+        extra = active(filters).keys - LEMMA_FILTERS
+        return if extra.empty?
+
+        names = extra.map { |key| key == :sources ? "axis" : key.to_s.tr("_", "-") }
+        raise Nabu::Error, "a lemma concordance does not yet compose with #{names.join(', ')} — " \
+                           "it takes #{LEMMA_FILTERS.map { |key| key == :sources ? 'axis' : key }.join(', ')}, " \
+                           "lang and license; a text query takes them all"
+      end
+
+      def self.active(filters)
+        (filters || {}).reject { |_key, value| value.nil? || (value.respond_to?(:empty?) && value.empty?) }
+      end
+
+      # +lects+/+places+ are Search's --lect and --place resolution seams.
+      def initialize(catalog:, fulltext:, lects: :auto, places: nil)
         @catalog = catalog
-        @search = Search.new(catalog: catalog, fulltext: fulltext)
+        @search = Search.new(catalog: catalog, fulltext: fulltext, lects: lects, places: places)
         @lemma_search = LemmaSearch.new(catalog: catalog, fulltext: fulltext)
       end
 
-      # Concord +query+ (or +lemma+) and return Rows in corpus (urn) order.
-      # +lang+/+license+/+limit+ pass straight through to the underlying query;
-      # +width+ is the per-side context budget in display characters.
+      # Concord +query+ (or +lemma+) and return the first +limit+ Rows in
+      # corpus (urn) order — Page#rows of the default page.
       def run(query = nil, lemma: nil, lang: nil, license: nil, limit: 20, width: DEFAULT_WIDTH)
-        results, terms_for = search_results(query, lemma, lang: lang, license: license, limit: limit)
-        results.map { |result| build_row(result, terms_for.call(result), width) }
-               .sort_by(&:urn)
+        page(query, lemma: lemma, lang: lang, license: license, limit: limit, width: width).rows
+      end
+
+      # The page (class note). +filters+: the document filters (TEXT_FILTERS
+      # / LEMMA_FILTERS keys). +sort+: a SORTS name or alias. +sample+: draw
+      # that many lines (the limit then does not apply). +all+: every line
+      # of the pool (an export). +hold_out+: license classes left out of the
+      # lines AND the total (the MCP default). +pool+: the read ceiling;
+      # +walk_ceiling+: the posting walk's (WALK_CEILING).
+      def page(query = nil, lemma: nil, lang: nil, license: nil, limit: 20, width: DEFAULT_WIDTH, filters: {},
+               sort: nil, sample: nil, seed: nil, all: false, hold_out: [], pool: POOL_CEILING,
+               walk_ceiling: WALK_CEILING)
+        sort = self.class.sort_name(sort)
+        filters = self.class.active(filters)
+        self.class.refuse_lemma_filters!(filters) if lemma
+        notes = []
+        read, tiers_for, cut = pool_hits(query, lemma, lang: lang, license: license, filters: filters, pool: pool,
+                                                       walk_ceiling: walk_ceiling, notes: notes)
+        kept = read.reject { |hit| hold_out.include?(hit.license_class) }
+        complete = read.size <= pool && !cut
+        total, bounded = if complete
+                           [kept.size, false]
+                         else
+                           outer_total(query, lemma, lang: lang, license: license, filters: filters,
+                                                     hold_out: hold_out, floor: kept.size)
+                         end
+        hits = kept.first(pool).sort_by(&:urn)
+        seed ||= (::Random.new_seed % SEED_RANGE) if sample
+        hits = hits.sample(sample, random: ::Random.new(seed)).sort_by(&:urn) if sample
+        rows = ordered_rows(hits, tiers_for, sort: sort, width: width, take: all || sample ? nil : limit)
+        Page.new(rows: rows, total: total, bounded: bounded, read: kept.first(pool).size, complete: complete,
+                 cut: cut, seed: seed, sort: sort, notes: notes)
       end
 
       private
 
-      # [results, term_extractor]. term_extractor.(result) yields the pristine
-      # strings to locate in that hit: the query's words (text mode, shared
-      # across hits) or the hit's own matched surface forms (lemma mode).
-      def search_results(query, lemma, lang:, license:, limit:)
+      # [hits read (up to pool + 1), tiers_for, cut]. cut: a walk ceiling
+      # stopped the read (noted). tiers_for.(hit) yields the
+      # pristine terms to locate in that hit, in priority tiers: the query's
+      # phrases then its words (text mode, shared across hits) or the hit's
+      # own matched surface forms (lemma mode).
+      def pool_hits(query, lemma, lang:, license:, filters:, pool:, walk_ceiling:, notes:)
         if lemma
-          results = @lemma_search.run(lemma, lang: lang, license: license, limit: limit)
-          [results, ->(result) { surface_terms(result.surface_forms) }]
+          hits = @lemma_search.run(lemma, lang: lang, license: license, limit: pool + 1, walk_ceiling: walk_ceiling,
+                                          **filters.slice(*LEMMA_FILTERS))
+          hint = @lemma_search.incomplete_hint
+          notes << walk_note(hint) if hint
+          [hits, ->(hit) { [surface_terms(hit.surface_forms)] }, !hint.nil?]
         else
-          terms = query_terms(query)
-          [@search.run(query, lang: lang, license: license, limit: limit), ->(_result) { terms }]
+          tiers = query_tiers(query)
+          hits = @search.run_scan(query, lang: lang, license: license, limit: pool + 1, scan_ceiling: walk_ceiling,
+                                         snippets: false, **filters.slice(*TEXT_FILTERS))
+          hint = @search.incomplete_hint
+          notes << walk_note(hint) if hint
+          notes << @search.place_note if @search.place_note
+          [hits, ->(_hit) { tiers }, !hint.nil?]
         end
       end
 
-      # Query → locatable terms: drop FTS phrase quotes, split on whitespace.
-      # A trailing prefix-* stays on the token so #span_from knows the term
-      # may end mid-word. These are folded per-hit.
-      def query_terms(query)
-        query.to_s.tr('"', " ").split(/\s+/).reject { |token| token.sub(/\*\z/, "").empty? }
+      # A cut walk, in the concordance's own words (the query layer's hint
+      # names search's --scan flag); a hint that names no count is kept as
+      # the query layer worded it.
+      def walk_note(hint)
+        read = hint[/\d[\d,]*/]&.delete(",")
+        return hint unless read
+
+        read = read.reverse.scan(/\d{1,3}/).join(",").reverse
+        "the walk read the term's first #{read} occurrences in corpus order and stopped — " \
+          "later ones were not checked, so the total is a floor (narrow the filters or the term)"
+      end
+
+      # [total, bounded] past a cut pool: one index count where it answers
+      # exactly, else the floor read.
+      def outer_total(query, lemma, lang:, license:, filters:, hold_out:, floor:)
+        if lemma.nil? && license.nil? && hold_out.empty? && (filters.keys - INDEX_FILTERS).empty?
+          [@search.count(query, lang: lang, **filters), false]
+        else
+          [floor, true]
+        end
+      end
+
+      # The page's rows in +sort+ order, the first +take+ (nil = all); the
+      # rows are built (the keyword located) only for what is shown, except
+      # under a word sort, which needs every pooled line's context.
+      def ordered_rows(hits, tiers_for, sort:, width:, take:)
+        case sort
+        when nil
+          shown = take ? hits.first(take) : hits
+          annotate(shown.map { |hit| build_entry(hit, tiers_for.call(hit), width).first })
+        when "date", "source"
+          meta = metadata(hits.map(&:urn))
+          sorted = hits.sort_by { |hit| meta_key(meta[hit.urn], sort, hit.urn) }
+          shown = take ? sorted.first(take) : sorted
+          annotate(shown.map { |hit| build_entry(hit, tiers_for.call(hit), width).first }, meta)
+        else
+          entries = hits.map { |hit| build_entry(hit, tiers_for.call(hit), width) }
+          sorted = entries.sort_by { |row, keys| [*keys.fetch(sort), row.urn] }.map(&:first)
+          annotate(take ? sorted.first(take) : sorted)
+        end
+      end
+
+      def meta_key(meta, sort, urn)
+        slug, from, to = meta || [nil, nil, nil]
+        return [slug.to_s, urn] if sort == "source"
+
+        date = from || to
+        [date.nil? ? 1 : 0, date || 0, urn]
+      end
+
+      # +rows+ with their source slug and primary date set.
+      def annotate(rows, meta = nil)
+        meta ||= metadata(rows.map(&:urn))
+        rows.map do |row|
+          slug, from, to = meta[row.urn]
+          row.with(source: slug, date_from: from, date_to: to)
+        end
+      end
+
+      # {urn => [source slug, date_from, date_to]} — one catalog read per
+      # slice of urns, plus the documents' primary dated rows.
+      def metadata(urns)
+        return {} if urns.empty?
+
+        rows = urns.each_slice(500).flat_map do |slice|
+          @catalog[:passages]
+            .join(:documents, id: Sequel[:passages][:document_id])
+            .join(:sources, id: Sequel[:documents][:source_id])
+            .where(Sequel[:passages][:urn] => slice, Sequel[:passages][:withdrawn] => false)
+            .select(Sequel[:passages][:urn], Sequel[:documents][:id].as(:document_id), Sequel[:sources][:slug])
+            .all
+        end
+        dates = primary_dates(rows.map { |row| row[:document_id] }.uniq)
+        rows.to_h { |row| [row[:urn], [row[:slug], *dates.fetch(row[:document_id], [nil, nil])]] }
+      end
+
+      # {document_id => [not_before, not_after]} of each document's PRIMARY
+      # dated row (DateBasis: document grain, a bound, ranked by class, then
+      # the earliest, then the row id — the row `nabu show` renders).
+      def primary_dates(document_ids)
+        return {} if document_ids.empty? || !@catalog.table_exists?(:document_axes)
+
+        axes = document_ids.each_slice(500).flat_map do |slice|
+          @catalog[:document_axes]
+            .where(document_id: slice, passage_seq_from: nil)
+            .where(Sequel.|(Sequel.~(not_before: nil), Sequel.~(not_after: nil)))
+            .select(:id, :document_id, :not_before, :not_after, :date_class, :axis_source).all
+        end
+        axes.group_by { |row| row[:document_id] }.transform_values do |rows|
+          primary = rows.min_by do |row|
+            [DateBasis.rank(row), row[:not_before] || row[:not_after], row[:id]]
+          end
+          [primary[:not_before], primary[:not_after]]
+        end
+      end
+
+      # Query → locatable term tiers: the quoted phrases (and, for several
+      # unquoted words, the words as they were typed together), then the
+      # single words. A trailing prefix-* stays on the token so the
+      # matcher knows the term may end mid-word. These are folded per-hit.
+      def query_tiers(query)
+        text = query.to_s
+        words = text.tr('"', " ").split(/\s+/).reject { |token| token.sub(/\*\z/, "").empty? }
+        phrases = text.scan(/"([^"]*)"/).flatten.map(&:strip)
+        phrases << words.join(" ") if phrases.empty? && words.size > 1
+        phrases = phrases.select { |phrase| phrase.split(/\s+/).size > 1 }
+        [phrases, words].reject(&:empty?)
       end
 
       # LemmaSearch's ", "-joined pristine surface forms → the terms to locate.
@@ -113,16 +402,20 @@ module Nabu
         surface_forms.to_s.split(", ").reject(&:empty?)
       end
 
-      def build_row(result, terms, width)
-        display = flatten(result.text)
-        span = locate(display, terms, result.language)
-        span = locate_hyphen_joined(display, terms, result) if span == [0, 0]
+      # [Row, {sort name => key}] for one hit.
+      def build_entry(hit, tiers, width)
+        needles = needle_tiers(tiers, hit.language)
+        display, cut_left, cut_right = region_display(hit.text, needles, hit.language, width)
+        span = locate(display, needles, hit.language)
+        span = locate_hyphen_joined(display, needles, hit) if span == [0, 0]
         left, keyword, right = split_on_span(display, span)
-        Row.new(
-          urn: result.urn, language: result.language, license_class: result.license_class,
-          left: trim_left(left, width), keyword: keyword, right: trim_right(right, width),
-          tier: (result.tier if result.respond_to?(:tier))
+        row = Row.new(
+          urn: hit.urn, language: hit.language, license_class: hit.license_class,
+          left: trim_left(left, width, cut: cut_left), keyword: keyword,
+          right: trim_right(right, width, cut: cut_right),
+          tier: (hit.tier if hit.respond_to?(:tier))
         )
+        [row, context_keys(display, span, hit.language)]
       end
 
       # Newlines and runs of whitespace collapse to one space so a KWIC line is
@@ -132,13 +425,153 @@ module Nabu
         Nabu::Normalize.nfc(text).gsub(/\s+/, " ").strip
       end
 
-      # [start, end) character span in +display+ for the earliest-occurring
-      # term, or [0, 0] when none is found (defensive — a real hit always
-      # contains at least one folded term; an empty keyword still renders the
-      # line, left-anchored).
-      def locate(display, terms, language)
-        folded, map = Nabu::Normalize.fold_with_map(display, language: language)
-        span_from(folded, map, terms, language, display)
+      # [display, cut_left, cut_right] — the stretch of the passage a row
+      # is cut from (class note): a short passage whole; a long one, the
+      # first window holding the best match, widened at whitespace by the
+      # context's reach. cut_left/cut_right say the stretch stops short of
+      # the passage's start/end, so the row marks the clipped side with an
+      # ellipsis however short the context. A long passage no window
+      # answers (a hyphen-joined line, a fold the match cannot see) is taken
+      # whole, as before.
+      def region_display(text, needle_tiers, language, width)
+        return [flatten(text), false, false] if text.bytesize <= LOCATE_WINDOW * 2 || needle_tiers.empty?
+
+        bin = text.b
+        start, stop = first_window(text, bin, needle_tiers, language)
+        return [flatten(text), false, false] unless start
+
+        margin = (width * BYTES_PER_CELL) + CONTEXT_REACH
+        from = start.zero? ? 0 : [after_space(bin, [start - margin, 0].max), start].min
+        to = after_space(bin, stop + margin)
+        [flatten(text.byteslice(from, to - from)), from.positive?, to < bin.bytesize]
+      end
+
+      # [start, stop) byte offsets of the first window holding the best
+      # match: whole-word matches before bare substrings, the first tier
+      # before the next, windows in order. nil when none does.
+      def first_window(text, bin, needle_tiers, language)
+        reach = (needle_tiers.flatten(1).map { |needle, _prefix| needle.bytesize }.max * 2) + 64
+        windows = locate_windows(bin, reach)
+        folds = {}
+        %i[word bare].each do |mode|
+          needle_tiers.each do |needles|
+            windows.each_with_index do |(start, stop), index|
+              folded = folds[index] ||= quick_fold(text.byteslice(start, stop - start), language)
+              return [start, stop] if earliest_match(folded, needles, mode)
+            end
+          end
+        end
+        nil
+      end
+
+      # [[start, stop), …] byte windows over +bin+ (the passage's bytes):
+      # each starts after whitespace and runs LOCATE_WINDOW bytes to the
+      # next whitespace, then +reach+ further to whitespace — so a match
+      # starting in one window's own stretch ends inside that window. Cut
+      # at ASCII whitespace only, so every window is whole UTF-8.
+      def locate_windows(bin, reach)
+        windows = []
+        start = 0
+        while start < bin.bytesize
+          next_start = after_space(bin, start + LOCATE_WINDOW)
+          stop = next_start >= bin.bytesize ? bin.bytesize : after_space(bin, next_start + reach)
+          windows << [start, stop]
+          start = next_start
+        end
+        windows
+      end
+
+      def after_space(bin, position)
+        return bin.bytesize if position >= bin.bytesize
+
+        space = bin.index(WHITESPACE_BYTE, position)
+        space ? space + 1 : bin.bytesize
+      end
+
+      # [start, end) character span in +display+ of the term to show, or
+      # [0, 0] when none is found (defensive — a real hit always contains
+      # at least one folded term; an empty keyword still renders the line,
+      # left-anchored).
+      def locate(display, needle_tiers, language)
+        return [0, 0] if needle_tiers.empty?
+
+        folded, map = fold_map(display, language)
+        span = best_span(folded, map, needle_tiers)
+        span ? [span[0], extend_to_word_end(display, span[1])] : [0, 0]
+      end
+
+      # [[needle, prefix?], …] per tier, folded under +language+.
+      def needle_tiers(tiers, language)
+        tiers.map do |terms|
+          terms.filter_map do |term|
+            needle = Nabu::Normalize.search_form(term.delete_suffix("*"), language: language)
+            [needle, term.end_with?("*")] unless needle.empty?
+          end
+        end.reject(&:empty?)
+      end
+
+      # The span of the best match over a whole folded string: whole-word
+      # matches before bare substrings, the first tier before the next,
+      # the earliest (the longest at a tie) within a tier. nil when none.
+      def best_span(folded, map, needle_tiers)
+        %i[word bare].each do |mode|
+          needle_tiers.each do |needles|
+            index, length = earliest_match(folded, needles, mode)
+            return [map[index], map[index + length - 1] + 1] if index
+          end
+        end
+        nil
+      end
+
+      # Normalize.fold_with_map, one character at a time through a memo of
+      # each character's fold. For a language with no neutralizer the fold
+      # IS per character (Normalize.fold_with_map folds one NFC character
+      # at a time and concatenates — its own note), so asking Normalize for
+      # each distinct character once gives the same string and map at a
+      # fraction of the cost; a neutralized language (its digraph and
+      # inherent-vowel rules read context) takes the full call.
+      def fold_map(text, language)
+        return Nabu::Normalize.fold_with_map(text, language: language) if neutralized?(language)
+
+        memo = fold_memo(language)
+        folded = +""
+        map = []
+        Nabu::Normalize.nfc(text).each_char.with_index do |char, index|
+          piece = memo[char] ||= Nabu::Normalize.fold_with_map(char, language: language).first
+          folded << piece
+          piece.length.times { map << index }
+        end
+        [folded, map]
+      end
+
+      # The folded string alone (fold_map's, or search_form's — the same
+      # string — under a neutralizer), whitespace flattened as the display is.
+      def quick_fold(piece, language)
+        piece = Nabu::Normalize.nfc(piece).gsub(/\s+/, " ")
+        return Nabu::Normalize.search_form(piece, language: language) if neutralized?(language)
+
+        memo = fold_memo(language)
+        piece.each_char.map { |char| memo[char] ||= Nabu::Normalize.fold_with_map(char, language: language).first }
+                       .join
+      end
+
+      def neutralized?(language)
+        Nabu::Normalize::SCRIPT_NEUTRALIZATIONS.key?(Nabu::Normalize.primary_subtag(language))
+      end
+
+      def fold_memo(language)
+        (@fold_memos ||= {})[Nabu::Normalize.primary_subtag(language)] ||= {}
+      end
+
+      # [index, length] of the earliest match in +folded+ (the longest at a
+      # tie), or nil. :word mode keeps whole-word matches only (a prefix*
+      # term need only start a word).
+      def earliest_match(folded, needles, mode)
+        found = needles.filter_map do |needle, prefix|
+          index = mode == :word ? word_index(folded, needle, prefix: prefix) : folded.index(needle)
+          [index, needle.length] if index
+        end
+        found.min_by { |index, length| [index, -length] }
       end
 
       # The diplomatic line-break retry (P14-5, conventions §9): a ccmh-txt
@@ -150,23 +583,24 @@ module Nabu
       # visible fragment + hyphen ("mOdrova-"): honest highlighting, no
       # fabricated display text. Passages without a hyphen_join tail (or a
       # display not ending in "-") keep the [0, 0] fallback.
-      def locate_hyphen_joined(display, terms, result)
+      def locate_hyphen_joined(display, needle_tiers, hit)
         return [0, 0] unless display.end_with?("-")
 
-        tail = hyphen_tail(result.urn)
+        tail = hyphen_tail(hit.urn)
         return [0, 0] unless tail
 
-        folded, map = Nabu::Normalize.fold_with_map(display, language: result.language)
+        folded, map = Nabu::Normalize.fold_with_map(display, language: hit.language)
         return [0, 0] unless folded.end_with?("-")
 
         folded = folded.delete_suffix("-")
         map = map[0, folded.length]
         eol = display.chars.length - 1
-        Nabu::Normalize.search_form(tail, language: result.language).each_char do |char|
+        Nabu::Normalize.search_form(tail, language: hit.language).each_char do |char|
           folded += char
           map << eol
         end
-        span_from(folded, map, terms, result.language, display)
+        span = best_span(folded, map, needle_tiers)
+        span ? [span[0], extend_to_word_end(display, span[1])] : [0, 0]
       end
 
       # The hit's "hyphen_join" tail from the catalog row (the annotation the
@@ -190,37 +624,9 @@ module Nabu
         nil
       end
 
-      # The earliest term occurrence that is a WHOLE word in the folded text
-      # (a prefix* term need only start one) — the index matches tokens, so
-      # "in" of an unquoted "in principio erat" is the word, never the "in"
-      # inside "sint". Only when no term occurs as a word (unsegmented Han
-      # text, a fold the boundary test cannot see) does the earliest bare
-      # substring stand in.
-      def span_from(folded, map, terms, language, display)
-        needles = terms.filter_map do |term|
-          needle = Nabu::Normalize.search_form(term.delete_suffix("*"), language: language)
-          [needle, term.end_with?("*")] unless needle.empty?
-        end
-        best = earliest(needles) { |needle, prefix| word_index(folded, needle, prefix: prefix) } ||
-               earliest(needles) { |needle, _prefix| folded.index(needle) }
-        return [0, 0] if best.nil?
-
-        index, length = best
-        start = map[index]
-        finish = extend_to_word_end(display, map[index + length - 1] + 1)
-        [start, finish]
-      end
-
-      # [index, length] of the needle the block places earliest, or nil.
-      def earliest(needles)
-        needles.filter_map do |needle, prefix|
-          index = yield(needle, prefix)
-          [index, needle.length] if index
-        end.min_by(&:first)
-      end
-
       # The first index where +needle+ starts a word and (unless +prefix+)
-      # ends one, or nil.
+      # ends one, or nil. The index matches tokens, so "in" of an unquoted
+      # "in principio erat" is the word, never the "in" inside "sint".
       def word_index(folded, needle, prefix:)
         offset = 0
         while (index = folded.index(needle, offset))
@@ -241,14 +647,33 @@ module Nabu
       # comma or period. Extending only the END keeps the keyword's left edge
       # (the aligned column) fixed.
       def extend_to_word_end(display, finish)
-        chars = display.chars
-        finish += 1 while finish < chars.length && chars[finish].match?(WORD_CHAR)
+        finish += 1 while finish < display.length && display[finish].match?(WORD_CHAR)
         finish
       end
 
       def split_on_span(display, (start, finish))
-        chars = display.chars
-        [chars[0...start].join, chars[start...finish].join, chars[finish..].join]
+        [display[0...start], display[start...finish], display[finish..]]
+      end
+
+      # {sort name => key} for the word sorts: the two words either side of
+      # the keyword, folded under the hit's language ("" where there is
+      # none, so such a line sorts first).
+      def context_keys(display, (start, finish), language)
+        before = display[[start - CONTEXT_REACH, 0].max...start].scan(WORD_RUN)
+        before.shift if start > CONTEXT_REACH && before.size > 2 # the slice may cut its first word
+        after = display[finish, CONTEXT_REACH].to_s.scan(WORD_RUN)
+        left1, left2 = before.last(2).reverse.map { |word| sort_form(word, language) }
+        right1, right2 = after.first(2).map { |word| sort_form(word, language) }
+        left1 = left1.to_s
+        left2 = left2.to_s
+        right1 = right1.to_s
+        right2 = right2.to_s
+        { "left1" => [left1, left2], "left2" => [left2, left1], "right1" => [right1, right2],
+          "right2" => [right2, right1] }
+      end
+
+      def sort_form(word, language)
+        Nabu::Normalize.search_form(word, language: language)
       end
 
       # Left context, right-justified to exactly +width+ display cells: pad
@@ -256,30 +681,42 @@ module Nabu
       # behind a leading ellipsis (the near context is what matters for reading
       # the keyword). Cells, not chars, so wide (Han/kana) context clips and
       # pads to the same column a narrow line does.
-      def trim_left(str, width)
-        return Nabu::Display.rjust(str, width) if Nabu::Display.width(str) <= width
+      def trim_left(str, width, cut: false)
+        return Nabu::Display.rjust(str, width) if !cut && fits?(str, width)
 
-        ELLIPSIS + take_last_cells(str, width - 1)
+        clipped = ELLIPSIS + take_last_cells(str, width - 1)
+        cut ? Nabu::Display.rjust(clipped, width) : clipped
       end
 
       # Right context, left-justified to exactly +width+ display cells: pad
       # short lines on the right; clip long ones to the first (width-1) cells
       # before a trailing ellipsis. Equal-width left AND right also aligns the
       # urn tag.
-      def trim_right(str, width)
-        return Nabu::Display.ljust(str, width) if Nabu::Display.width(str) <= width
+      def trim_right(str, width, cut: false)
+        return Nabu::Display.ljust(str, width) if !cut && fits?(str, width)
 
-        take_first_cells(str, width - 1) + ELLIPSIS
+        clipped = take_first_cells(str, width - 1) + ELLIPSIS
+        cut ? Nabu::Display.ljust(clipped, width) : clipped
+      end
+
+      # Whether +str+ fits +width+ cells. A context of more than four
+      # characters a cell cannot (only zero-width marks could make it), so
+      # a whole document's context is never measured for forty cells.
+      def fits?(str, width)
+        str.length <= width * CHARS_PER_CELL && Nabu::Display.width(str) <= width
       end
 
       # The longest suffix / prefix of whole grapheme clusters whose display
       # width fits within +budget+ cells — never splitting a wide cluster, so
       # the clip lands on a cell boundary (a trailing gap of at most one cell
-      # is closed by the caller's re-pad).
+      # is closed by the caller's re-pad). Long contexts are cut to a
+      # generous character reach first, so a whole document is never split
+      # into clusters for forty cells.
       def take_last_cells(str, budget)
         kept = []
         used = 0
-        str.grapheme_clusters.reverse_each do |cluster|
+        reach = budget * CHARS_PER_CELL
+        (str.length > reach ? str[-reach..] : str).grapheme_clusters.reverse_each do |cluster|
           cell = Nabu::Display.width(cluster)
           break if used + cell > budget
 
@@ -292,7 +729,7 @@ module Nabu
       def take_first_cells(str, budget)
         kept = []
         used = 0
-        str.grapheme_clusters.each do |cluster|
+        str[0, budget * CHARS_PER_CELL].grapheme_clusters.each do |cluster|
           cell = Nabu::Display.width(cluster)
           break if used + cell > budget
 
