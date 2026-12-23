@@ -7,6 +7,7 @@ require "time"
 require "sequel"
 
 require_relative "../config"
+require_relative "../store"
 require_relative "../normalize"
 require_relative "../form_lemma"
 require_relative "../lila"
@@ -183,8 +184,13 @@ module Nabu
         end
       end
 
-      def with_db(path, readonly: false, &)
-        Sequel.connect("sqlite://#{path}", readonly: readonly, &)
+      # Opened through Store's gate (WAL, busy timeout, readonly
+      # discipline), closed when the block returns.
+      def with_db(path, readonly: false)
+        db = Nabu::Store.connect(path, readonly: readonly)
+        yield db
+      ensure
+        db&.disconnect
       end
 
       # Sanskrit: FormLemma::Candidate values for a queried form.
