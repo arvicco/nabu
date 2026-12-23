@@ -949,6 +949,25 @@ namespace :docs do
   end
 end
 
+# The offline bundle for Windows (Nabu::Ops::WindowsGems): every gem the
+# lockfile resolves to on x64-mingw-ucrt plus the lockfile's bundler, as one
+# zip, each gem checked against the lockfile's CHECKSUMS. Network (it
+# downloads from rubygems.org); standard library only, so CI runs it under
+# plain `rake` before any bundle exists. The release workflow attaches the
+# zip to each release (.github/workflows/windows-install.yml).
+namespace :windows do
+  desc "Build the offline gem bundle for Windows (x64-mingw-ucrt) from Gemfile.lock [out path]"
+  task :gems, [:out] do |_task, args|
+    require_relative "lib/nabu/ops/windows_gems"
+    out = args[:out] || Nabu::Ops::WindowsGems::DEFAULT_OUT
+    report = Nabu::Ops::WindowsGems.build(lockfile: File.read(File.join(__dir__, "Gemfile.lock")), out: out)
+    puts "windows:gems — #{report.entries.size} gems, #{(report.bytes / 1_048_576.0).round(1)} MB → #{report.path}"
+    puts "sha256 #{report.sha256}"
+  rescue Nabu::Ops::WindowsGems::Error => e
+    abort "windows:gems — #{e.message}"
+  end
+end
+
 # (Nabu::Ops::WatchListCheck): any still-watched row whose checked date is
 # over a week old fails the task, named; boards without the section skip.
 # And the phase-register freshness probe (Nabu::Ops::PhaseRegisterCheck):
