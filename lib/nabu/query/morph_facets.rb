@@ -292,6 +292,28 @@ module Nabu
     #   (IND_PAST_SG_3, POS_FEM_SG_DAT_ST, SG_ACC_1), decoded by identity
     #   (REA_VALUES); the strong/weak/uninflected markers and the
     #   participle "P" are skipped.
+    # - Cattex `msd` (geste, the chansons de geste): "|"-joined
+    #   ATTRIBUTE=value atoms, upstream's own inventory in
+    #   doc/profil_annotation/Liste_morph.txt (145 distinct strings on
+    #   94,108 of the gold files' 112,672 tokens, censused 2026-12-23).
+    #   PERS./NOMB./GENRE by identity; CAS is the Old French two-case
+    #   system — n (cas sujet) → nom 20,300, r (cas régime) → acc 38,969,
+    #   i (the pronouns' régime indirect: li, lui, lor, cui) → dat 2,718;
+    #   MODE ind/sub/imp/con (→ cnd); TEMPS pst/psp/fut/ipf → pres/past/
+    #   fut/impf; DEGRE p/c/s. Skipped: the "x" values (VERppa, 376),
+    #   PERS.=0 (the impersonal il, 141), DEGRE=- (7,297), MORPH=empty
+    #   (5,916) and one malformed atom "NOMB.s" (no "="). Mood is read off msd only:
+    #   infinitives and participles carry none there (their POS says it).
+    # - Heiser–Penner tags (ocp: the Apocalypse of Daniel's tagged twin,
+    #   ApDan_TEI.xml; 205 distinct tags on 2,150 words): V + tense
+    #   (P I F A R L) + voice (A M P, U middle-or-passive → mp, PROIEL's
+    #   spelling) + mood (I S O M N P) + person-number, or on a participle
+    #   "-" + number-case-gender; N/D + case-number-gender, J the same +
+    #   degree (C/S); R + type (P personal, D demonstrative, R relative,
+    #   C reciprocal, S possessive — whose person is the possessor's and is
+    #   not claimed; I interrogative-or-indefinite claims no type) + person
+    #   or "-" + case-number-gender. C, P, B, T, I and the X* classes
+    #   (numerals, indeclinable names, letters, foreign words) decode nothing.
     module MorphFacets
       # A malformed --morph string (empty, no `=`, blank key/value). Caller-
       # fixable, so CLI/MCP surface it as a plain usage error.
@@ -501,6 +523,40 @@ module Nabu
         "IND" => %w[mood ind], "SUBJ" => %w[mood sub], "IMP" => %w[mood imp],
         "ACT" => %w[voice act], "PASS" => %w[voice pass],
         "POS" => %w[degree pos]
+      }.freeze
+
+      # Cattex `msd` (geste): attribute → [facet, {value => façade value}],
+      # read by upstream's own doc/profil_annotation/Liste_morph.txt. CAS is
+      # the Old French two-case system: n nominatif (the cas sujet) → nom,
+      # r régime (the cas régime, the oblique of every non-subject use) →
+      # acc, i régime indirect (the pronouns' dative forms li, lui, lor, cui)
+      # → dat. "x" (non applicable), PERS.=0 (the impersonal il — no person
+      # to claim), DEGRE=- and MORPH=empty decode nothing.
+      CATTEX_VALUES = {
+        "PERS." => ["person", { "1" => "1", "2" => "2", "3" => "3" }],
+        "NOMB." => ["number", { "s" => "sing", "p" => "plur" }],
+        "GENRE" => ["gender", { "m" => "masc", "f" => "fem", "n" => "neut" }],
+        "CAS" => ["case", { "n" => "nom", "r" => "acc", "i" => "dat" }],
+        "MODE" => ["mood", { "ind" => "ind", "sub" => "sub", "imp" => "imp", "con" => "cnd" }],
+        "TEMPS" => ["tense", { "pst" => "pres", "psp" => "past", "fut" => "fut", "ipf" => "impf" }],
+        "DEGRE" => ["degree", { "p" => "pos", "c" => "cmp", "s" => "sup" }]
+      }.freeze
+
+      # Heiser–Penner tags (ocp's ApDan_TEI.xml), slot codes. Voice U is
+      # middle-or-passive — PROIEL's "e", one spelling: mp.
+      HP_TENSE = { "P" => "pres", "I" => "impf", "F" => "fut", "A" => "aor", "R" => "perf", "L" => "plup" }.freeze
+      HP_VOICE = { "A" => "act", "M" => "mid", "P" => "pass", "U" => "mp" }.freeze
+      HP_MOOD = { "I" => "ind", "S" => "sub", "O" => "opt", "M" => "imp", "N" => "inf", "P" => "part" }.freeze
+      HP_CASE = { "N" => "nom", "G" => "gen", "D" => "dat", "A" => "acc", "V" => "voc" }.freeze
+      HP_NUMBER = { "S" => "sing", "P" => "plur" }.freeze
+      HP_GENDER = { "M" => "masc", "F" => "fem", "N" => "neut" }.freeze
+      HP_DEGREE = { "C" => "cmp", "S" => "sup" }.freeze
+      HP_PERSON = { "1" => "1", "2" => "2", "3" => "3" }.freeze
+      # Pronoun type letter → its fixed features. I (τίς/τις, interrogative
+      # or indefinite by accent) claims no type.
+      HP_PRONOUNS = {
+        "P" => { "prontype" => "prs" }, "D" => { "prontype" => "dem" }, "R" => { "prontype" => "rel" },
+        "C" => { "prontype" => "rcp" }, "S" => { "prontype" => "prs", "poss" => "yes" }
       }.freeze
 
       # IMP msd (goo300k) — the closed coarse tagset of the corpus root's
@@ -735,7 +791,9 @@ module Nabu
         ["gloss", :tla_features, %w[tla-hf].freeze],
         ["form", :coranicum_features, %w[corpus-coranicum].freeze],
         ["features", :qac_features, %w[quranic-corpus].freeze],
-        ["inflection", :rea_features, %w[rea].freeze]
+        ["inflection", :rea_features, %w[rea].freeze],
+        ["msd", :cattex_features, %w[geste].freeze],
+        ["msd", :heiser_penner_features, %w[ocp].freeze]
       ].freeze
 
       # Canonical order for rendering a token's decoded features as evidence
@@ -923,6 +981,35 @@ module Nabu
           facet, value = REA_VALUES[atom.strip]
           add_values(out, facet, [value]) if facet
         end
+      end
+
+      # Cattex msd (geste): "|"-joined ATTRIBUTE=value atoms (class note);
+      # upstream's stray spaces around a value are trimmed.
+      def cattex_features(msd, _token = nil)
+        msd.to_s.split("|").each_with_object({}) do |atom, out|
+          attribute, value = atom.split("=", 2).map { |part| part.to_s.strip }
+          facet, codes = CATTEX_VALUES[attribute]
+          add_coded(out, facet, value, codes) if facet
+        end
+      end
+
+      # Heiser–Penner tag (ocp): the word-class letter picks the slot layout
+      # (class note); an unknown code leaves its slot undecoded.
+      def heiser_penner_features(msd, _token = nil)
+        tag = msd.to_s.strip
+        out = {}
+        case tag[0]
+        when "V" then heiser_penner_verb(out, tag)
+        when "N", "D" then heiser_penner_nominal(out, tag[1..])
+        when "J"
+          heiser_penner_nominal(out, tag[1..])
+          add_coded(out, "degree", tag[4], HP_DEGREE)
+        when "R"
+          out.merge!(HP_PRONOUNS.fetch(tag[1], {}))
+          add_coded(out, "person", tag[2], HP_PERSON) if tag[1] == "P"
+          heiser_penner_nominal(out, tag[3..])
+        end
+        out
       end
 
       # IMP msd (goo300k): the closed coarse table, nothing guessed.
@@ -1262,6 +1349,31 @@ module Nabu
 
         values = value.scan(/.{#{width}}/).map { |chunk| codes[chunk] }
         values.include?(nil) ? nil : values
+      end
+
+      # "VFAI3P": tense, voice, mood, then person + number — or, on a
+      # participle, "-" + number, case, gender ("VPAP-SAM"); an infinitive
+      # ends at its mood.
+      def heiser_penner_verb(out, tag)
+        add_coded(out, "tense", tag[1], HP_TENSE)
+        add_coded(out, "voice", tag[2], HP_VOICE)
+        add_coded(out, "mood", tag[3], HP_MOOD)
+        if tag[3] == "P"
+          add_coded(out, "number", tag[5], HP_NUMBER)
+          add_coded(out, "case", tag[6], HP_CASE)
+          add_coded(out, "gender", tag[7], HP_GENDER)
+        else
+          add_coded(out, "person", tag[4], HP_PERSON)
+          add_coded(out, "number", tag[5], HP_NUMBER)
+        end
+      end
+
+      # Case, number, gender in that order (nouns, articles, adjectives,
+      # pronouns after their type and person slots).
+      def heiser_penner_nominal(out, slots)
+        add_coded(out, "case", slots[0], HP_CASE)
+        add_coded(out, "number", slots[1], HP_NUMBER)
+        add_coded(out, "gender", slots[2], HP_GENDER)
       end
     end
   end
