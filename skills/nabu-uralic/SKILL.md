@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: uralic
   origin: generated
-  sources: "digar-corpora uralex vakk vks westoldturkic wiktionary-et wiktionary-smi-pro wiktionary-urj-fin-pro wiktionary-urj-pro"
+  sources: "agricola digar-corpora giellalt-dicts hgds liv4ever omagyar ud uralex vakk vks westoldturkic wiktionary-et wiktionary-smi-pro wiktionary-urj-fin-pro wiktionary-urj-pro"
 ---
 
 # The Uralicist — the `uralic` desk
@@ -23,7 +23,13 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 <!-- nabu:skill-sources:begin — generated from config/sources/ by `rake skills:scaffold`; edit outside this block -->
 | Source | Upstream | License class |
 | --- | --- | --- |
+| `agricola` | The Morpho-Syntactic Database of Mikael Agricola's Works (Turku and Kotus, via Kielipankki Korp) | research_private |
 | `digar-corpora` | DIGAR corpus of freely usable publications (National Library of Estonia) | attribution |
+| `giellalt-dicts` | GiellaLT dictionaries — Livonian, Votic, Veps and Livvi (UiT Giellatekno/Divvun) | attribution |
+| `hgds` | HGDS — the Old Hungarian codices (Hungarian Generative Diachronic Syntax, via HistCorp) | attribution |
+| `liv4ever` | liv4ever — the Livonian parallel corpus (tartuNLP) | nc |
+| `omagyar` | Ómagyar korpusz — the Old Hungarian minor texts, medieval letters and Middle Hungarian New Testaments (MGTSZ, Research Institute for Linguistics) | attribution |
+| `ud` | Universal Dependencies — ancient treebanks | nc |
 | `uralex` | UraLex — Uralic basic vocabulary with cognate and loanword information (lexibank/uralex CLDF v2.0) | attribution |
 | `vakk` | VAKK — Vana kirjakeele korpus, the Corpus of Old Written Estonian (University of Tartu) | nc |
 | `vks` | VKS — Vanhan kirjasuomen korpus, the Corpus of Old Literary Finnish (Kotus, via Kielipankki Korp) | attribution |

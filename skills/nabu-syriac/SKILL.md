@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: syriac
   origin: generated
-  sources: "etcbc-syriac etcbc-syrnt hmml-reading-room peshitta sedra syriac-corpus syriac-htr-gt syriaca wiktionary-syc"
+  sources: "bl-syriac-manuscripts etcbc-syriac etcbc-syrnt hmml-reading-room peshitta sedra syriac-corpus syriac-htr-gt syriaca wiktionary-syc"
 ---
 
 # The Syriacist — the `syriac` desk
@@ -23,6 +23,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 <!-- nabu:skill-sources:begin — generated from config/sources/ by `rake skills:scaffold`; edit outside this block -->
 | Source | Upstream | License class |
 | --- | --- | --- |
+| `bl-syriac-manuscripts` | The Digital Wright — Syriac Manuscripts in the British Library (Syriaca.org) | attribution |
 | `etcbc-syriac` | ETCBC Syriac Corpus — morphologically parsed Classical Syriac (Text-Fabric tf/0.92) | nc |
 | `etcbc-syrnt` | ETCBC SyrNT — the Syriac New Testament (SEDRA III export, Text-Fabric tf/0.1) | nc |
 | `hmml-reading-room` | vHMML Reading Room — the Syriac and Ethiopic manuscript catalogue | attribution |

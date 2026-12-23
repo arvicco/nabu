@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: etym
   origin: hand-tuned
-  sources: "acd calfa-lexicon cldf-spine clics csd derom dyenindoeuropean edl etruscan-loans iecor kaufman-pmed kitchensemitic liv mcd meloniromance nabu-lects peirosst robbeetstriangulation sabellic-loans saenkoromance sagartst savelyevturkic starling tlopo uralex westoldturkic wiktextract wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-ira-pro wiktionary-jpx-pro wiktionary-recon wiktionary-smi-pro wiktionary-trk-pro wiktionary-urj-fin-pro wiktionary-urj-pro wold zhangrgyalrong"
+  sources: "acd calfa-lexicon cldf-spine clics csd derom dyenindoeuropean edl etruscan-loans iecor kaufman-pmed kitchensemitic kytexts leeainu liv mcd meloniromance nabu-lects nivkh-corpus northperulex peirosst robbeetstriangulation sabellic-loans saenkoromance sagartst savelyevturkic starling tlopo uralex westoldturkic wiktextract wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-ira-pro wiktionary-jpx-pro wiktionary-recon wiktionary-smi-pro wiktionary-trk-pro wiktionary-urj-fin-pro wiktionary-urj-pro wold zhangrgyalrong"
 ---
 
 # The Comparative Indo-Europeanist — the `etym` desk
@@ -35,10 +35,14 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `iecor` | IE-CoR — Indo-European Cognate Relationships database (lexibank/iecor v1.2.1) | attribution |
 | `kaufman-pmed` | A Preliminary Mayan Etymological Dictionary (Kaufman with Justeson 2003; lexibank/kaufmanpmed CLDF) | attribution |
 | `kitchensemitic` | Kitchen et al. 2009 Bayesian phylogenetic analysis of Semitic languages (lexibank/kitchensemitic CLDF v2.1) | nc |
+| `kytexts` | Kolyma Yukaghir Texts (Nagasaki 2015, 2023; kytexts.github.io) | open |
+| `leeainu` | Lee & Hasegawa 2013 Ainu dialect cognate sets (lexibank/leeainu CLDF v1.2) | attribution |
 | `liv` | LIV — Lexikon der indogermanischen Verben (Rix 2001), LiLa LOD (CIRCSE) | attribution |
 | `mcd` | Micronesian Comparative Dictionary (Bender et al. 2003; lexibank/mcd CLDF v2.0) | attribution |
 | `meloniromance` | Meloni et al. 2021 Romance cognate sets (lexibank/meloniromance CLDF) | attribution |
 | `nabu-lects` | nabu-lects — the lect registry (anchor x stage x variety x orthography resolver) | attribution |
+| `nivkh-corpus` | Нивхский корпус НИВЦ МГУ — the Nivkh corpus of Moscow State University (NivkhCorpus data-v3) | attribution |
+| `northperulex` | NorthPeruLex — lexical data for the languages of northern Peru (lexibank/northperulex CLDF v1.1) | attribution |
 | `peirosst` | Peiros 2004 Comparative Sino-Tibetan Wordlists (lexibank/peirosst CLDF) | nc |
 | `robbeetstriangulation` | Robbeets et al. 2021 Transeurasian basic-vocabulary cognate sets (lexibank/robbeetstriangulation CLDF v0.3) | attribution |
 | `sabellic-loans` | Sabellic → Latin loans — en.wiktionary curation (Oscan/Umbrian/Sabine) | attribution |
