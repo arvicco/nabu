@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require "test_helper"
+require "tmpdir"
+require "fileutils"
 require "sequel/extensions/migration"
 
 # THE DERIVABILITY LAW's teeth (P71-4, owner-ruled 2026-08-11): every
@@ -51,6 +53,13 @@ class DerivabilityManifestTest < Minitest::Test
       kind: :derived, stage: "lect journal",
       tables: %w[lect_assignments]
     },
+    # db/form-tables.sqlite3 (Query::FormTables): define's precompiled
+    # Sanskrit and Latin form tables, f(canonical) only, built at the
+    # close of both rebuild flavors (Ops::RebuildEntry), never migrated.
+    form_tables: {
+      kind: :derived, stage: "form tables",
+      tables: %w[form_tables_meta lat_lila_forms san_form_lemma]
+    },
     ledger: {
       kind: :local_instance, stage: nil,
       # library_states: the dated history of citable library-state ids —
@@ -96,6 +105,22 @@ class DerivabilityManifestTest < Minitest::Test
     db&.disconnect
   end
 
+  def test_every_form_tables_table_is_classified
+    Dir.mktmpdir do |dir|
+      canonical = File.join(dir, "canonical")
+      { File.join(Nabu::TestSupport.fixtures("nabu-data"), "san", "form-lemma", "form-lemma.csv") =>
+          File.join(canonical, "nabu-data", "san", "form-lemma", "form-lemma.csv"),
+        File.join(Nabu::TestSupport.fixtures("lila"), "rdf", "lemmaBank.ttl") =>
+          File.join(canonical, "lila", "rdf", "lemmaBank.ttl") }.each do |from, to|
+        FileUtils.mkdir_p(File.dirname(to))
+        FileUtils.cp(from, to)
+      end
+      path = File.join(dir, Nabu::Query::FormTables::FILENAME)
+      Nabu::Query::FormTables.ensure!(path: path, canonical_dir: canonical)
+      Nabu::Query::FormTables.with_db(path) { |db| assert_classified :form_tables, tables_of(db) }
+    end
+  end
+
   def test_every_ledger_table_is_classified
     db = Sequel.sqlite
     Sequel::Migrator.run(db, Nabu::Store::Ledger::MIGRATIONS_DIR)
@@ -116,6 +141,11 @@ class DerivabilityManifestTest < Minitest::Test
     assert_includes rebuild_src, 'progress&.stage("lect journal"'
     # The catalog's "stage" is the replay itself + its derived lanes.
     assert_includes rebuild_src, "progress&.stage(entry.slug"
+    # The form tables close both flavors through the rebuild entry (kept
+    # out of rebuild.rb, whose every edit dirties each source stamp).
+    admin_src = File.read(File.expand_path("../lib/nabu/cli/admin.rb", __dir__))
+    assert_equal 2, admin_src.scan(/^\s+build_form_tables\(config\)$/).size
+    assert_includes admin_src, "Nabu::Ops::RebuildEntry.form_tables!(config: config)"
   end
 
   private

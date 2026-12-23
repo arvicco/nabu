@@ -1663,9 +1663,26 @@ namespace :builders do
          "language mix #{summary.lemma_rollups.mix_rows} docs"
     Nabu::Store::SameSentenceLinks.report_lines(catalog).each { |line| puts "  same-sentence #{line}" }
     puts "  #{Nabu::Store::WorkRegistry.report_line(summary.works)}"
+    puts "  #{Nabu::Query::FormTables.summary_line(summary.form_tables)}"
   ensure
     catalog&.disconnect
     ledger&.disconnect
+  end
+
+  # The precompiled form tables behind define's Sanskrit and Latin
+  # fallbacks (Query::FormTables) alone — no catalog read, no rebuild:
+  # each lane is parsed from its canonical file (nabu-data's form-lemma
+  # CSV, the LiLa Turtle dump) into db/form-tables.sqlite3. A fresh lane
+  # is kept; [force] rebuilds both.
+  desc "Build define's precompiled Sanskrit and Latin form tables from canonical ([force] rebuilds fresh lanes)"
+  task :form_tables, [:mode] do |_task, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    puts "builders:form_tables → #{config.form_tables_path}"
+    result = Nabu::Query::FormTables.ensure!(path: config.form_tables_path, canonical_dir: config.canonical_dir,
+                                             force: args[:mode] == "force")
+    puts "builders:form_tables done — #{Nabu::Query::FormTables.summary_line(result)}"
   end
 
   # The same-sentence link alone (Store::SameSentenceLinks) with the lemma

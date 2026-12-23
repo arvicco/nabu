@@ -339,6 +339,9 @@ module Nabu
       print_define_overview(lookup)
       print_define_results(lemma, lookup.entries, catalog: catalog)
       print_define_hidden(lookup, cap: per_dictionary)
+      # A precompiled form table absent or stale: the answer stands, and
+      # the card names the whole-file read it paid for (Query::FormTables).
+      lookup.hints.each { |hint| say "note: #{hint}" }
     ensure
       catalog&.disconnect
       fulltext&.disconnect

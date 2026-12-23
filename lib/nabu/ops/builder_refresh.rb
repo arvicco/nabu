@@ -16,7 +16,7 @@ module Nabu
                             :entry_facets, :lect_rows,
                             :dictionary_stats, :derge_titles,
                             :aes_titles,
-                            :lemma_rollups, :works)
+                            :lemma_rollups, :works, :form_tables)
 
       # The builders in run order — each one's wall time is a stage_timings
       # row (kind KIND, scope SCOPE), with the whole pass as TOTAL.
@@ -38,7 +38,8 @@ module Nabu
         "derge titles",
         "aes titles",
         "works",
-        "lemma rollups"
+        "lemma rollups",
+        "form tables"
       ].freeze
       KIND = "builders"
       SCOPE = "corpus"
@@ -159,13 +160,19 @@ module Nabu
         # `lemma` / `language --curve/--mixing` desks follow every refresh.
         timer.stage("lemma rollups")
         lemma_rollups = Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
+        # The precompiled form tables behind define's Sanskrit and Latin
+        # fallbacks (Query::FormTables): f(canonical) only, self-stamped —
+        # rebuilt when a canonical file or the shaping code moved, kept
+        # otherwise.
+        timer.stage("form tables")
+        form_tables = Query::FormTables.ensure!(path: config.form_tables_path, canonical_dir: canonical_dir)
         timer.finish!
         Summary.new(honkoku_ndl: honkoku_ndl, timeline: timeline, facets: facets, kinds: kinds,
                     passage_facets: passage_facets, entities: entities, loans: loans, entry_facets: entry_facets,
                     lect_rows: lect_rows,
                     dictionary_stats: dictionary_stats, derge_titles: derge_titles,
                     aes_titles: aes_titles,
-                    lemma_rollups: lemma_rollups, works: works)
+                    lemma_rollups: lemma_rollups, works: works, form_tables: form_tables)
       end
     end
   end

@@ -479,6 +479,7 @@ module Nabu
         log.line(outcome)
         print_result(result)
         print_profile(result.profile) if options[:profile]
+        build_form_tables(config)
         record_library_state(config, trigger: "rebuild")
       ensure
         finish_rebuild_card(card, outcome)
@@ -753,12 +754,19 @@ module Nabu
         end
         finish_progress
         print_incremental_result(result)
+        build_form_tables(config)
         record_library_state(config, trigger: "rebuild --incremental")
         outcome = "rebuild --incremental COMPLETED"
       rescue Nabu::Error => e
         raise Thor::Error, e.message
       ensure
         finish_rebuild_card(card, outcome)
+      end
+
+      # Both rebuild flavors close with define's precompiled form tables
+      # (Ops::RebuildEntry.form_tables!): stale lanes rebuilt, fresh kept.
+      def build_form_tables(config)
+        say "  #{Nabu::Query::FormTables.summary_line(Nabu::Ops::RebuildEntry.form_tables!(config: config))}"
       end
 
       # --dry-run --incremental: the owner's planning view — one clean/dirty

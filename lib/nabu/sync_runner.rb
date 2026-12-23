@@ -580,6 +580,7 @@ module Nabu
       refresh_dictionary_stats(entry, combined_report)
       refresh_derge_titles(entry)
       refresh_aes_titles(entry)
+      refresh_form_tables(entry)
       refresh_lemma_rollups(entry, adapter, combined_report, indexed)
       Outcome.new(slug: entry.slug, fetch_report: fetch_report, load_report: load_report,
                   breaker: nil, indexed: indexed,
@@ -813,6 +814,16 @@ module Nabu
       return unless [AesAedTitles::AES_SLUG, AesAedTitles::AED_SLUG].include?(entry.slug)
 
       AesAedTitles.new(catalog: @db, canonical_dir: @config.canonical_dir).run
+    end
+
+    # define's precompiled form tables (Query::FormTables) follow the two
+    # module trees that feed them — nabu-data (the Sanskrit form→lemma
+    # file) and lila (the Latin lemma bank). Not load-gated (a module
+    # mints no documents); the lane rebuilds only when its file or the
+    # shaping code moved, so a no-op sync costs a stat.
+    def refresh_form_tables(entry)
+      Query::FormTables.refresh_for_slug!(entry.slug, path: @config.form_tables_path,
+                                                      canonical_dir: @config.canonical_dir)
     end
 
     # P42-4: after a BULK load, refresh the query-planner statistics — the

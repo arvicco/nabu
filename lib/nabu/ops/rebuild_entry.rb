@@ -10,6 +10,7 @@ module Nabu
     #
     # - #rebuilder: the Rebuild with the box's parse-worker setting
     #   (rebuild.parse_workers) unless the caller names a count;
+    # - #form_tables!: the close's derived side-file (define's form tables);
     # - #record_state!: the close — the citable library state
     #   (Ops::LibraryState) recorded in the ledger, a row only when it moved.
     #
@@ -21,6 +22,15 @@ module Nabu
       def rebuilder(config:, registry:, full_links: false, parse_workers: nil)
         Rebuild.new(config: config, registry: registry, full_links: full_links,
                     parse_workers: parse_workers || config.parse_workers)
+      end
+
+      # The close's derived side-file: define's precompiled form tables
+      # (Query::FormTables) — f(canonical) only and self-stamped, so the
+      # close rebuilds exactly the lanes whose canonical file or shaping
+      # code moved and keeps the rest. Run here, not in Rebuild#run, for
+      # the reason this module exists. Returns the #ensure! result.
+      def form_tables!(config:)
+        Query::FormTables.ensure!(path: config.form_tables_path, canonical_dir: config.canonical_dir)
       end
 
       # The State recorded (nil on a ledger that predates the state table).

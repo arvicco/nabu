@@ -1095,6 +1095,26 @@ class SyncRunnerTest < Minitest::Test
     assert_equal ["331"], @db[:sign_concordances].where(oid: "o0002834", scheme: "Labat").select_map(:value)
   end
 
+  # The LiLa dump feeds define's Latin form table: a sync of the module
+  # rebuilds that lane when the dump moved (never a load gate — the
+  # module mints no documents); any other source leaves the file alone.
+  def test_a_lila_sync_builds_the_latin_form_table
+    lila = File.join(@canonical, "lila", "rdf")
+    FileUtils.mkdir_p(lila)
+    FileUtils.cp(File.join(Nabu::TestSupport.fixtures("lila"), "rdf", "lemmaBank.ttl"), lila)
+    path = config.form_tables_path
+    runner = make_runner(registry(entry("lila", Nabu::Adapters::Lila, wired: true, kind: "module"),
+                                  entry("breaker", BreakerAdapter, wired: true)))
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
+    runner.sync("breaker")
+    assert_equal :unbuilt, Nabu::Query::FormTables.status("lat", path: path, canonical_dir: @canonical),
+                 "an unrelated sync builds nothing"
+
+    runner.sync("lila", parse_only: true)
+    assert_equal :fresh, Nabu::Query::FormTables.status("lat", path: path, canonical_dir: @canonical)
+    refute_empty Nabu::Query::FormTables.resolver("lat", path: path, canonical_dir: @canonical).lookup("eclypsans")
+  end
+
   def test_sync_of_an_ordinary_source_derives_no_place_index
     BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
     runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))

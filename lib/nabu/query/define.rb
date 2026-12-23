@@ -11,6 +11,7 @@ require_relative "root_link"
 require_relative "../facet_map"
 require_relative "language_aliases"
 require_relative "define_ranking"
+require_relative "form_tables"
 
 module Nabu
   module Query
@@ -88,7 +89,12 @@ module Nabu
       # every dictionary holding the headword in rank order, +total+ the
       # main entries matched, +capped+ {dictionary slug => entries held
       # back by the per-dictionary homograph cap}.
-      Lookup = Data.define(:entries, :overview, :total, :capped)
+      # +hints+ are honest one-line notes about how the lookup was answered
+      # (a precompiled form table absent or stale, so a whole-file fallback
+      # ran — Query::FormTables), [] when there is nothing to say.
+      Lookup = Data.define(:entries, :overview, :total, :capped, :hints) do
+        def initialize(hints: [], **) = super
+      end
 
       # One facet pair of an entry: the facet name, its value, and the
       # optional authority ref (the TLS concept uuid), nil for plain labels.
@@ -177,9 +183,16 @@ module Nabu
       # every citation's scan nil, byte-identical to before.
       # +ranking+ is the Query::DefineRanking rule (the project's
       # config/define_ranking.yml by default).
+      # +form_tables+ is the Query::FormTables shelf the :auto +lila+ and
+      # +form_lemma+ resolve through: a fresh precompiled lane answers by
+      # one indexed read; an absent or stale one falls back to the
+      # whole-file resolver and leaves a hint on the Lookup. :auto reads the
+      # instance's shelf; nil keeps the whole-file path (no hint).
       def initialize(catalog:, fulltext: nil, lila: :auto, form_lemma: :auto, verb_lemma: :auto,
-                     lects: :auto, scan_anchors: nil, ranking: DefineRanking.default)
+                     lects: :auto, scan_anchors: nil, ranking: DefineRanking.default, form_tables: :auto)
         @catalog = catalog
+        @form_tables = form_tables
+        @hints = []
         @ranking = ranking
         @scan_resolver = scan_anchors&.resolver(catalog)
         @reflex_views = ReflexViews.new(catalog: catalog, fulltext: fulltext)
@@ -227,6 +240,12 @@ module Nabu
       # serve (the MCP surface's restricted classes).
       def lookup(lemma, lang: nil, limit: DEFAULT_LIMIT, per_dictionary: nil, lect: nil, facets: nil,
                  dictionary: nil, exclude_license: [])
+        found = ranked_lookup(lemma, lang: lang, limit: limit, per_dictionary: per_dictionary, lect: lect,
+                                     facets: facets, dictionary: dictionary, exclude_license: exclude_license)
+        @hints.empty? ? found : found.with(hints: @hints.uniq)
+      end
+
+      def ranked_lookup(lemma, lang:, limit:, per_dictionary:, lect:, facets:, dictionary:, exclude_license:)
         empty = Lookup.new(entries: [], overview: [], total: 0, capped: {})
         return empty unless shelf?
 
@@ -276,6 +295,7 @@ module Nabu
 
         ranked(rows, term: bare, via: via, limit: limit, per_dictionary: per_dictionary)
       end
+      private :ranked_lookup
 
       # Batch short-gloss lookup for lemma-search integration (P11-4):
       # +pairs+ is an array of [lemma, language]; returns
@@ -647,7 +667,29 @@ module Nabu
       def lila
         return @lila unless @lila == :auto
 
-        @lila = Nabu::Lila.load_default
+        @lila = tabled(LILA_LANGUAGE) { Nabu::Lila.load_default }
+      end
+
+      # The precompiled lane for +lane+ when the shelf holds it fresh; else
+      # the whole-file resolver (the shelf's own fallback, or the block's
+      # load_default without a shelf), noting the fallback when it loaded
+      # anything — the desk law's honest hint, never a silent slow path.
+      def tabled(lane)
+        shelf = form_tables
+        return yield if shelf.nil?
+
+        table = shelf.resolver(lane)
+        return table if table
+
+        loaded = shelf.fallback(lane)
+        @hints << FormTables.fallback_hint(lane, shelf.status(lane)) if loaded
+        loaded
+      end
+
+      def form_tables
+        return @form_tables unless @form_tables == :auto
+
+        @form_tables = FormTables.load_default
       end
 
       # -- the nabu-data form→lemma expansion (P51-W6) -----------------------------
@@ -676,7 +718,7 @@ module Nabu
       def form_lemma
         return @form_lemma unless @form_lemma == :auto
 
-        @form_lemma = Nabu::FormLemma.load_default
+        @form_lemma = tabled(FORM_LEMMA_LANGUAGE) { Nabu::FormLemma.load_default }
       end
 
       # -- the nabu-data verb-lemma expansion (P54-3) ------------------------------

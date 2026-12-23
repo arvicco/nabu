@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 require "test_helper"
+require "tmpdir"
+require "fileutils"
+require "delegate"
 
 module Query
   # Nabu::Query::Define (P11-4): folded-headword dictionary lookup over the
@@ -797,6 +800,72 @@ module Query
       assert_empty absent.run("eclypsans"), "without LiLa a variant miss is just a miss"
       assert_equal "eclipsans", absent.run("eclipsans").first.headword,
                    "and direct lookups are entirely unchanged"
+    end
+
+    # -- the precompiled form tables (Query::FormTables) -------------------------
+
+    # A canonical tree carrying the two fixture files, and the table shelf
+    # over it (built or not).
+    def with_form_table_shelf(built:)
+      Dir.mktmpdir do |dir|
+        canonical = File.join(dir, "canonical")
+        { File.join(Nabu::TestSupport.fixtures("nabu-data"), "san", "form-lemma", "form-lemma.csv") =>
+            File.join(canonical, "nabu-data", "san", "form-lemma", "form-lemma.csv"),
+          File.join(Nabu::TestSupport.fixtures("lila"), "rdf", "lemmaBank.ttl") =>
+            File.join(canonical, "lila", "rdf", "lemmaBank.ttl") }.each do |from, to|
+          FileUtils.mkdir_p(File.dirname(to))
+          FileUtils.cp(from, to)
+        end
+        shelf = Nabu::Query::FormTables::Shelf.new(path: File.join(dir, "form-tables.sqlite3"),
+                                                   canonical_dir: canonical)
+        Nabu::Query::FormTables.ensure!(path: shelf.path, canonical_dir: canonical) if built
+        yield shelf
+      end
+    end
+
+    # The built tables answer both fallbacks: no whole-file load, no hint.
+    def test_the_built_tables_answer_both_fallbacks_without_a_hint
+      make_lat_entry("eclipsans")
+      seed_san_stem_shelf
+      with_form_table_shelf(built: true) do |shelf|
+        guarded = SimpleDelegator.new(shelf)
+        def guarded.fallback(_lane) = raise "a built table never falls back to the whole file"
+        define = Nabu::Query::Define.new(catalog: @catalog, form_tables: guarded)
+
+        lat = define.lookup("eclypsans")
+        assert_equal ["eclypsans → eclipsans"], lat.entries.map(&:via_lila)
+        assert_equal ["urn:nabu:dict:san-stems:tapas"], define.lookup("tapasā", lang: "san").entries.map(&:urn)
+        assert_empty lat.hints
+      end
+    end
+
+    # An unbuilt table: the lookup still answers through today's whole-file
+    # path, and says so in one honest line.
+    def test_an_unbuilt_table_falls_back_to_the_whole_file_with_a_hint
+      make_lat_entry("eclipsans")
+      with_form_table_shelf(built: false) do |shelf|
+        lookup = Nabu::Query::Define.new(catalog: @catalog, form_tables: shelf).lookup("eclypsans")
+        assert_equal ["eclypsans → eclipsans"], lookup.entries.map(&:via_lila), "the answer is unchanged"
+        assert_includes lookup.hints, Nabu::Query::FormTables.fallback_hint("lat", :unbuilt)
+      end
+    end
+
+    # A miss names the fallback it paid for, too.
+    def test_a_miss_through_an_unbuilt_table_carries_the_hint
+      with_form_table_shelf(built: false) do |shelf|
+        lookup = Nabu::Query::Define.new(catalog: @catalog, form_tables: shelf).lookup("zorblaxquint")
+        assert_empty lookup.entries
+        assert_includes lookup.hints, Nabu::Query::FormTables.fallback_hint("lat", :unbuilt)
+      end
+    end
+
+    # A query the fallbacks never reach carries no hint, built or not.
+    def test_a_direct_hit_in_another_script_carries_no_hint
+      with_form_table_shelf(built: false) do |shelf|
+        lookup = Nabu::Query::Define.new(catalog: @catalog, form_tables: shelf).lookup("μῆνις")
+        refute_empty lookup.entries
+        assert_empty lookup.hints
+      end
     end
 
     # -- entry facets (the dictionary-entry facet surface) ----------------------

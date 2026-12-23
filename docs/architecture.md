@@ -3464,7 +3464,28 @@ behavior, NO catalog table, NO migration — the lila shape):
 `Nabu::TibetanSegmenter` — promoted out of data_build in P54-1, so it DOES
 participate in the derivation digest — serving `show --segmented` and
 `search --words`), and `Nabu::VerbLemma` (xct/verb-lemma → define's
-Tibetan verb lane). The remaining features are single-truth projections:
+Tibetan verb lane).
+
+Two of define's whole-file fallbacks — the Sanskrit form→lemma file
+(36 MB) and the LiLa lemma bank (`Nabu::Lila`, 72 MB of Turtle) — are
+also precompiled (`Nabu::Query::FormTables`): each is parsed once into an
+indexed table of `db/form-tables.sqlite3`, keyed by the resolver's own
+fold, and a lookup is one indexed read instead of a 5–10 s parse. The file
+is derived (f(canonical) only — no catalog read, no migration) and
+self-stamped: each lane's meta row records the derivation version, a
+digest of the shaping code (the builder, both resolvers, `normalize.rb`)
+and the source file's size and modification time, and a reader serves a
+lane only while that identity matches the live one. An absent or stale
+lane falls back to the whole-file resolver and the card says so in one
+line (`note: … bundle exec rake builders:form_tables builds it`). Builds
+run where their inputs move: the close of both rebuild flavors
+(`Ops::RebuildEntry.form_tables!`), `builders:refresh` (stage "form
+tables"), `rake builders:form_tables[force]` alone, and the post-sync hook
+of `nabu-data` and `lila`; each rebuilds only the lanes whose identity
+moved. Because the identity covers every input, the file sits outside the
+derivation fingerprint: building or reading it changes no source stamp.
+
+The remaining features are single-truth projections:
 their internal consumers read the same upstream truth the builders
 flatten, so they are one-way by design. Producer rail and consumer seams
 never touch — the loop closes only through a public commit.

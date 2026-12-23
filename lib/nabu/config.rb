@@ -33,6 +33,7 @@ module Nabu
     LINKS_DB_FILENAME = "links.sqlite3"
     MINED_LINKS_DB_FILENAME = "mined-links.sqlite3"
     LECTS_DB_FILENAME = "lects.sqlite3"
+    FORM_TABLES_DB_FILENAME = "form-tables.sqlite3"
 
     attr_reader :canonical_dir, :db_dir, :local_dir, :sources_path, :alignments_path,
                 :display_path, :config_path, :backup_target, :transfer_target, :parse_workers
@@ -351,6 +352,13 @@ module Nabu
     # the index is derived-of-derived and rebuilt at will.
     def fulltext_path
       File.join(db_dir, FULLTEXT_DB_FILENAME)
+    end
+
+    # The precompiled form tables behind define's Sanskrit and Latin
+    # fallbacks (Query::FormTables): derived from two canonical files,
+    # self-stamped, rebuilt at will.
+    def form_tables_path
+      File.join(db_dir, FORM_TABLES_DB_FILENAME)
     end
 
     # The semantic-vector store (P93-4; the cost law, architecture §1):
