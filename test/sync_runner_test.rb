@@ -895,6 +895,43 @@ class SyncRunnerTest < Minitest::Test
     assert_equal 2, @db[:document_facets].where(facet: "genre").count, "the facet lane healed with it"
   end
 
+  # A facet_map.yml field added for a source whose documents are unchanged
+  # (the dacon century facet, 2026-12-23): the re-parse's load is a no-op,
+  # and the lane refresh used to skip — the source's facet rows were never
+  # projected, so the lect rules keyed on the new facet matched nothing.
+  # A mapped facet the source holds no row for, while its documents carry
+  # the mapped field, now reads dark and the no-op sync projects it.
+  def test_idempotent_resync_projects_a_newly_mapped_metadata_facet
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2],
+                          doc_metadata: { "deposit" => { "raw" => "17th century" } })
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    runner.sync("breaker", parse_only: true)
+    assert_equal 0, @db[:document_facets].where(facet: "century").count
+
+    write_facet_map("breaker" => { "fields" => { "deposit.raw" => "century" } })
+    outcome = runner.sync("breaker", parse_only: true)
+
+    assert_equal 2, outcome.load_report.skipped, "the load itself is still a no-op"
+    assert_equal ["17th century"] * 2, @db[:document_facets].where(facet: "century").select_map(:value)
+    assert_equal 0, counting_metadata_date_refreshes { runner.sync("breaker", parse_only: true) },
+                 "once projected, the mapped facet reads lit — no standing cost"
+  end
+
+  # A mapped field no document carries is no ore: the probe never fires.
+  def test_a_mapped_facet_without_ore_never_reads_dark
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1], doc_metadata: { "title_note" => "x" })
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    runner.sync("breaker", parse_only: true)
+    write_facet_map("breaker" => { "fields" => { "date.raw" => "century" } })
+
+    assert_equal(0, counting_metadata_date_refreshes { runner.sync("breaker", parse_only: true) })
+  end
+
+  def write_facet_map(sources)
+    FileUtils.mkdir_p(File.join(@root, "config"))
+    File.write(File.join(@root, "config", "facet_map.yml"), { "sources" => sources }.to_yaml)
+  end
+
   # The chronological census rollup follows every sync (as the dictionary
   # statistics do): the synced source's rows re-derive once its date lanes
   # ran; other sources' rows stay; a never-built rollup stays empty.

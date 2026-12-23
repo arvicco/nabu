@@ -700,7 +700,27 @@ module Nabu
       ids = @db[:documents].where(source_id: source_id).select(:id)
       lane_dark?(live, Health::Invariants::DATE_BOUNDS_MARKER,
                  Store::SilverDates.upstream(@db[:document_axes]).where(document_id: ids)) ||
-        lane_dark?(live, '"facets"', @db[:document_facets].where(document_id: ids))
+        lane_dark?(live, '"facets"', @db[:document_facets].where(document_id: ids)) ||
+        mapped_facets_dark?(slug, live, ids)
+    end
+
+    # The facet-map twin of the ore probes (the dacon century facet,
+    # 2026-12-23): a field added to config/facet_map.yml for a source
+    # whose documents are unchanged meets a no-op load, and the facet rows
+    # it rules were never projected — so a lect rule keyed on the new
+    # facet matched nothing. Dark when a facet the map rules for +slug+
+    # holds no row on the source while a live document carries one of its
+    # fields (the field's last key, quoted, in metadata_json — a LIKE ore
+    # probe, so a mapped field no document carries never reads dark).
+    def mapped_facets_dark?(slug, live, ids)
+      fields = Nabu::FacetMap.load_default(config: @config)&.fields_for(slug)
+      return false if fields.nil?
+
+      fields.group_by { |_field, facet| facet }.any? do |facet, pairs|
+        next false unless @db[:document_facets].where(document_id: ids, facet: facet).empty?
+
+        pairs.any? { |field, _| !live.where(Sequel.like(:metadata_json, %(%"#{field.split('.').last}"%))).empty? }
+      end
     end
 
     def lane_dark?(live, marker, rows)
