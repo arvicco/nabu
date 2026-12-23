@@ -6,8 +6,9 @@ module Nabu
   module Adapters
     # The Universal Dependencies adapter (architecture §3, packet P3-3): a thin
     # composition of the ConlluParser family with UD's git-repo-per-treebank
-    # layout. Scope is the ancient-language treebanks Nabu cares about; each is a
-    # separate UD GitHub repo cloned under <workdir>/<treebank-slug>/.
+    # layout. Scope is the ancient-language treebanks Nabu cares about, plus
+    # the modern Uralic treebanks (the parsed layer of the Uralic desk); each
+    # is a separate UD GitHub repo cloned under <workdir>/<treebank-slug>/.
     #
     # == One DocumentRef per .conllu file
     #
@@ -779,6 +780,145 @@ module Nabu
         "latin-circse" => {
           repo: "https://github.com/UniversalDependencies/UD_Latin-CIRCSE",
           language: "lat", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # == The Uralic treebanks of release 2.19 — modern text, the parsed
+        # layer of a Uralic desk. Every fact read at the r2.19 tag
+        # 2026-12-23; each master is the tag plus eval.log commits only
+        # (TDT's README.txt prose aside). Counts are stats.xml. Languages
+        # are UD's own file prefixes, each a registry anchor (fi, et, hu
+        # the two-letter anchors; the rest resolve by identity). No sentence
+        # derives from a natively synced corpus (the PROIEL/TOROT guard).
+        #
+        # Finnish — TDT (Turku): Wikipedia, Wikinews, blogs, student
+        # magazines, grammar examples, Europarl, JRC-Acquis, financial news
+        # and fiction from 674 documents; 15,136 sentences / 202,193 words.
+        # LICENSE.txt: "All parts of the Turku Dependency Treebank are
+        # distributed under the Creative Commons Attribution-ShareAlike 4.0
+        # International license"; the README.txt metadata agrees.
+        "finnish-tdt" => {
+          repo: "https://github.com/UniversalDependencies/UD_Finnish-TDT",
+          language: "fi", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # Finnish — FTB (FIN-CLARIN): the examples of the Large Grammar of
+        # Finnish (VISK); 18,723 sentences / 159,625 words. LICENSE.txt is a
+        # choice: LGPLv3+ "Alternatively … under the Creative Commons
+        # Attribution 4.0 International (CC BY 4.0) license"; README `CC BY
+        # 4.0` → attribution.
+        "finnish-ftb" => {
+          repo: "https://github.com/UniversalDependencies/UD_Finnish-FTB",
+          language: "fi", license: "CC BY 4.0", license_class: "attribution"
+        },
+        # Finnish — OOD (Turku): out-of-domain test material — clinical
+        # text, web, tweets, poetry; 2,122 sentences / 19,383 words, test
+        # only.
+        "finnish-ood" => {
+          repo: "https://github.com/UniversalDependencies/UD_Finnish-OOD",
+          language: "fi", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # Finnish — PUD: the Parallel UD news and Wikipedia set, 1,000
+        # sentences / 15,813 words, each with its English source in
+        # `# text_en` (rides "translations").
+        "finnish-pud" => {
+          repo: "https://github.com/UniversalDependencies/UD_Finnish-PUD",
+          language: "fi", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # Estonian — EDT (Tartu): the Estonian Dependency Treebank —
+        # fiction, news, nonfiction, academic; 30,930 sentences / 437,788
+        # words, the largest treebank of the source. CONFLICTING GRANTS,
+        # both non-commercial: LICENSE.txt "Creative Commons
+        # Attribution-NonCommercial-ShareAlike 3.0 Generic", README `CC
+        # BY-NC-SA 4.0` → nc (LICENSE.txt's string recorded).
+        "estonian-edt" => {
+          repo: "https://github.com/UniversalDependencies/UD_Estonian-EDT",
+          language: "et", license: "CC BY-NC-SA 3.0", license_class: "nc"
+        },
+        # Estonian — EWT (Tartu): web text — blogs, forums, comments; 7,190
+        # sentences / 90,584 words. CONFLICTING GRANTS, the PROFITEROLE
+        # fork shape: LICENSE.txt BY-SA 4.0 vs README `CC BY-NC-SA 4.0` →
+        # conservative nc.
+        "estonian-ewt" => {
+          repo: "https://github.com/UniversalDependencies/UD_Estonian-EWT",
+          language: "et", license: "CC BY-NC-SA 4.0", license_class: "nc"
+        },
+        # Hungarian — Szeged: news, 1,800 sentences / 42,032 words.
+        # LICENSE.txt "Creative Commons BY-NC-SA 3.0", README agrees → nc.
+        "hungarian-szeged" => {
+          repo: "https://github.com/UniversalDependencies/UD_Hungarian-Szeged",
+          language: "hu", license: "CC BY-NC-SA 3.0", license_class: "nc"
+        },
+        # North Saami — Giella (Tromsø): nonfiction and news, 3,122
+        # sentences / 26,845 words.
+        "north-sami-giella" => {
+          repo: "https://github.com/UniversalDependencies/UD_North_Sami-Giella",
+          language: "sme", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # Skolt Saami — Giellagas (Rueter, Juutinen et al.): "based almost
+        # entirely on spoken Skolt Sami corpora" (the Giellagas Corpus of
+        # Spoken Saami Languages, Oulu, part from Kotus) plus twenty
+        # sentences translated from Finnish; 267 sentences / 3,114 words.
+        "skolt-sami-giellagas" => {
+          repo: "https://github.com/UniversalDependencies/UD_Skolt_Sami-Giellagas",
+          language: "sms", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # Veps — VWT (Käbi Laan, Tartu): "mostly modern news texts written
+        # in Central Veps dialect" from the VepKar corpora (the README Genre
+        # line says grammar-examples — carried verbatim); 103 sentences /
+        # 1,303 words, test only.
+        "veps-vwt" => {
+          repo: "https://github.com/UniversalDependencies/UD_Veps-VWT",
+          language: "vep", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # Karelian (Karelian Proper) and Livvi (Olonets Karelian) — KKPP
+        # (Tommi A Pirinen): from VepKar, "mostly modern news texts but also
+        # some stories and educational texts"; 228
+        # sentences / 3,094 words and 125 sentences / 1,632 words.
+        "karelian-kkpp" => {
+          repo: "https://github.com/UniversalDependencies/UD_Karelian-KKPP",
+          language: "krl", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        "livvi-kkpp" => {
+          repo: "https://github.com/UniversalDependencies/UD_Livvi-KKPP",
+          language: "olo", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # Erzya and Moksha — JR (Jack Rueter et al.): Erzya fiction, 2,152
+        # sentences / 20,809 words; Moksha literary and news sources from
+        # the 1880s on, 490 sentences / 4,579 words. Many blocks carry
+        # `# text_en` (rides) and `# text_fi`/`# text_ru`/`# text_orig`
+        # (not whitelisted — declared coarseness, the parser's list).
+        "erzya-jr" => {
+          repo: "https://github.com/UniversalDependencies/UD_Erzya-JR",
+          language: "myv", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        "moksha-jr" => {
+          repo: "https://github.com/UniversalDependencies/UD_Moksha-JR",
+          language: "mdf", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # Komi-Zyrian — Lattice (written standard Komi; the README names
+        # each source with its year, 1927–2005, several via Fenno-Ugrica;
+        # 676 sentences / 8,220 words) and IKDP (spoken Izhma Komi, 214 / 2,309); Komi-
+        # Permyak — UH (fiction, 140 / 1,151). Language kpv/koi.
+        "komi-zyrian-lattice" => {
+          repo: "https://github.com/UniversalDependencies/UD_Komi_Zyrian-Lattice",
+          language: "kpv", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        "komi-zyrian-ikdp" => {
+          repo: "https://github.com/UniversalDependencies/UD_Komi_Zyrian-IKDP",
+          language: "kpv", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        "komi-permyak-uh" => {
+          repo: "https://github.com/UniversalDependencies/UD_Komi_Permyak-UH",
+          language: "koi", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # Tundra Nenets — Tundra (Bona, Guillaume, Kahane, Miletić, Mus,
+        # Zeman): semi-spontaneous speech of one Yamal-dialect speaker,
+        # recorded in Moscow in 2017, transcribed in the standard Cyrillic
+        # orthography; 170 sentences /
+        # 1,272 words, test only; every block carries `# translit` (rides
+        # "translit"), `# text_en` (rides) and `# doc_title` (rides as
+        # "title"). Language `yrk`.
+        "nenets-tundra" => {
+          repo: "https://github.com/UniversalDependencies/UD_Nenets-Tundra",
+          language: "yrk", license: "CC BY-SA 4.0", license_class: "attribution"
         }
       }.freeze
 
@@ -922,10 +1062,12 @@ module Nabu
       # of the treebank carries it ("genres" → the genre facet, config/
       # facet_map.yml). Deliberately NOT kind-folded: a split file mixes
       # whatever the treebank mixes, and a kind over the union would
-      # misstate each text. No README (or no line) claims nothing.
+      # misstate each text. No README (or no line) claims nothing. A few
+      # treebanks (Finnish TDT and PUD) ship README.txt instead; it is read
+      # only when no README.md exists.
       def readme_genres(treebank_dir)
-        path = File.join(treebank_dir, "README.md")
-        return nil unless File.file?(path)
+        path = %w[README.md README.txt].map { |name| File.join(treebank_dir, name) }.find { |file| File.file?(file) }
+        return nil unless path
 
         File.foreach(path, chomp: true) do |line|
           match = GENRE_LINE.match(line) or next

@@ -1,0 +1,354 @@
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_1
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = <p> марядʼ нёʼ сивня мятюдмʼ сятаняюʼ мэв <p> сюртев <p>
+# translit = <p> maŕadʔ ńoʔ śiwńa ḿaťudmʔ śatańajuʔ mæw <p> śurťew <p>
+# p_text = <p> марядʼ нёʼ сивня мятюдмʼ сятаняюʼ мэв <p> сюртев <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = Я зашел в ворота забора, повернул влево.
+# text_en = I walked through the gate, turned left and walked on.
+1	<p>	<p>	X	_	_	5	discourse	_	AlignBegin=0|AlignEnd=979.856581104|Gloss=PAUSE|LTranslit=<p>|Translit=<p>
+2	марядʼ	марˮ	NOUN	_	Number=Sing|Person=2	3	nmod:poss	_	AlignBegin=979.856581104|AlignEnd=1364.09832867|LTranslit=marʡ|MGloss=fence-poss.gen.2sg|MSeg=маря-дʼ|Translit=maŕadʔ
+3	нёʼ	нё	NOUN	_	_	4	nmod:poss	_	AlignBegin=1364.09832867|AlignEnd=1685.14242038|LTranslit=ńo|MGloss=door-gen|MSeg=нё-ʼ|Translit=ńoʔ
+4	сивня	си	NOUN	_	_	5	obl:mod	_	AlignBegin=1685.14242038|AlignEnd=236.5213869|LTranslit=śi|MGloss=hole-prol|MSeg=си-вня|Translit=śiwńa
+5	мятюдмʼ	мятю-	VERB	_	_	0	root	_	AlignBegin=2036.5213869|AlignEnd=2898.53741269|LTranslit=ḿaťu-|MGloss=tent.step.in-1sg|MSeg=мятю-дмʼ|Translit=ḿaťudmʔ
+6	сятаняюʼ	сятаняюʼ	ADV	_	_	7	advmod	_	AlignBegin=2898.53741269|AlignEnd=3908.94746873|Gloss=to.the.left.pol|LTranslit=śatańajuʔ|Translit=śatańajuʔ
+7	мэв	мэ-	VERB	_	_	5	parataxis	_	AlignBegin=3908.94746873|AlignEnd=4618.46112064|LTranslit=mæ-|MGloss=take-1sg.sg|MSeg=мэ-в|Translit=mæw
+8	<p>	<p>	PUNCT	_	_	5	punct	_	AlignBegin=4618.46112064|AlignEnd=5738.34719428|Gloss=SIL|LTranslit=<p>|Translit=<p>
+9	сюртев	сюрте-	VERB	_	_	5	parataxis	_	AlignBegin=5738.34719428|AlignEnd=6359.53818393|LTranslit=śurťe-|MGloss=go.around-1sg.sg|MSeg=сюрте-в|Translit=śurťew
+10	<p>	<p>	PUNCT	_	_	5	punct	_	AlignBegin=6359.53818393|AlignEnd=6711.90672276|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_2
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = таняʼ ядадмʼ <p>
+# translit = tańaʔ jadadmʔ <p>
+# p_text = таняʼ ядадмʼ <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = Иду туда.
+# text_en = I'm going in that direction.
+1	таняʼ	таняʼ	ADV	_	_	2	advmod	_	AlignBegin=6711.90672276|AlignEnd=6956.16604868|Gloss=there|LTranslit=tańaʔ|Translit=tańaʔ
+2	ядадмʼ	яда-	VERB	_	_	0	root	_	AlignBegin=6956.16604868|AlignEnd=7501.47102912|LTranslit=jada-|MGloss=walk-1sg|MSeg=яда-дмʼ|Translit=jadadmʔ
+3	<p>	<p>	PUNCT	_	_	2	punct	_	AlignBegin=7501.47102912|AlignEnd=8269.11009909|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_3
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = яхамʼ <p> пулʼ нимня мадав <p>
+# translit = jaxamʔ <p> pulʔ ńimńa madaw <p>
+# p_text = яхамʼ <p> пулʼ нимня мадав <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = Я перешел реку через мост.
+# text_en = I crossed the river on the bridge.
+1	яхамʼ	яха	NOUN	_	_	5	obj	_	AlignBegin=8269.11009909|AlignEnd=8770.11585444|ISRole=Top|LTranslit=jaxa|MGloss=river-acc|MSeg=яха-мʼ|Translit=jaxamʔ
+2	<p>	<p>	X	_	_	5	discourse	_	AlignBegin=8770.11585444|AlignEnd=8985.92207502|Gloss=PAUSE|LTranslit=<p>|Translit=<p>
+3	пулʼ	пул	NOUN	_	_	5	obl:mod	_	AlignBegin=8985.92207502|AlignEnd=9269.59393294|LTranslit=pul|MGloss=bridge-gen|MSeg=пул-ʼ|Translit=pulʔ
+4	нимня	нимня	ADP	_	_	3	case	_	AlignBegin=9269.59393294|AlignEnd=9593.53182228|Gloss=at.prol|LTranslit=ńimńa|Translit=ńimńa
+5	мадав	мада-	VERB	_	_	0	root	_	AlignBegin=9593.53182228|AlignEnd=10689.5760887|LTranslit=mada-|MGloss=pass.across-1sg.sg|MSeg=мада-в|Translit=madaw
+6	<p>	<p>	PUNCT	_	_	5	punct	_	AlignBegin=10689.5760887|AlignEnd=11136.6510597|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_4
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = тадтикахад тамна тяхаʼ ядадмʼ <p>
+# translit = tadťikaxad tamna ťaxaʔ jadadmʔ <p>
+# p_text = тадтикахад тамна тяхаʼ ядадмʼ <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = Затем иду дальше.
+# text_en = Then I walked on.
+1	тадтикахад	тадтикахад	ADV	_	_	4	advmod	_	AlignBegin=11136.6510597|AlignEnd=11980.376089|Gloss=afterwards|LTranslit=tadťikaxad|Translit=tadťikaxad
+2	тамна	тамна	ADV	_	_	3	advmod	_	AlignBegin=11980.376089|AlignEnd=12328.9900969|Gloss=even|LTranslit=tamna|Translit=tamna
+3	тяхаʼ	тяхаˮ	ADV	_	_	4	advmod	_	AlignBegin=12328.9900969|AlignEnd=12475.4942703|Gloss=further|LTranslit=ťaxaʡ|Translit=ťaxaʔ
+4	ядадмʼ	яда-	VERB	_	_	0	root	_	AlignBegin=12475.4942703|AlignEnd=12888.2497268|LTranslit=jada-|MGloss=walk-1sg|MSeg=яда-дмʼ|Translit=jadadmʔ
+5	<p>	<p>	PUNCT	_	_	4	punct	_	AlignBegin=12888.2497268|AlignEnd=12989.2795393|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_5
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = пямʼ манэˮӈадмʼ <p>
+# translit = ṕamʔ manæʡŋadmʔ <p>
+# p_text = пямʼ манэˮӈадмʼ <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = Я увидел дерево.
+# text_en = I saw a tree.
+1	пямʼ	пя	NOUN	_	_	2	obj	_	AlignBegin=12989.2795393|AlignEnd=13221.1482376|LTranslit=ṕa|MGloss=tree-acc|MSeg=пя-мʼ|Translit=ṕamʔ
+2	манэˮӈадмʼ	манэˮ-ӈа	VERB	_	_	0	root	_	AlignBegin=13221.1482376|AlignEnd=13753.2518798|LTranslit=manæʡ-ŋa|MGloss=see-co-1sg|MSeg=манэˮ-ӈа-дмʼ|Translit=manæʡŋadmʔ
+3	<p>	<p>	PUNCT	_	_	2	punct	_	AlignBegin=13753.2518798|AlignEnd=14308.6925125|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_6
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = пямʼ сятаняӈы хэвувнада махаʼняю <p> яляʼ серʼ сюртев <p>
+# translit = ṕamʔ śatańaŋi xæwuwnada maxaʔńaju <p> jaľaʔ śerʔ śurťew <p>
+# p_text = пямʼ сятаняӈы хэвувнада махаʼняю <p> яляʼ серʼ сюртев <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = Я обошел дерево вокруг слева на право, по ходу солнца.
+# text_en = I walked around the tree from left to right, following the course of the sun.
+1	пямʼ	пя	NOUN	_	_	8	obj	_	AlignBegin=14308.6925125|AlignEnd=14881.38378|ISRole=Top|LTranslit=ṕa|MGloss=tree-acc|MSeg=пя-мʼ|Translit=ṕamʔ
+2	сятаняӈы	сятаняӈы	ADJ	_	_	3	amod	_	AlignBegin=14881.38378|AlignEnd=15563.5780387|Gloss=to.the.left.adj|LTranslit=śatańaŋi|Translit=śatańaŋi
+3	хэвувнада	хэв	NOUN	_	_	8	obl:mod	_	AlignBegin=15563.5780387|AlignEnd=16342.5998697|LTranslit=xæw|MGloss=side-prol-poss.3sg|MSeg=хэву-вна-да|Translit=xæwuwnada
+4	махаʼняю	махаʼняю	ADV	_	_	8	advmod	_	AlignBegin=16342.5998697|AlignEnd=17306.4743386|Gloss=to.the.right.pol|LTranslit=maxaʔńaju|Translit=maxaʔńaju
+5	<p>	<p>	X	_	_	8	discourse	_	AlignBegin=17306.4743386|AlignEnd=17605.7595618|Gloss=PAUSE|LTranslit=<p>|Translit=<p>
+6	яляʼ	яля	NOUN	_	_	8	obl:mod	_	AlignBegin=17605.7595618|AlignEnd=17913.8472916|LTranslit=jaľa|MGloss=sun-gen|MSeg=яля-ʼ|Translit=jaľaʔ
+7	серʼ	серʼ	ADP	_	_	6	case	_	AlignBegin=17913.8472916|AlignEnd=18265.9475542|Gloss=at.the.time.of|LTranslit=śerʔ|Translit=śerʔ
+8	сюртев	сюрте-	VERB	_	_	0	root	_	AlignBegin=18265.9475542|AlignEnd=19012.2239452|LTranslit=śurťe-|MGloss=go.around-1sg.sg|MSeg=сюрте-в|Translit=śurťew
+9	<p>	<p>	PUNCT	_	_	8	punct	_	AlignBegin=19012.2239452|AlignEnd=19885.2282639|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_7
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = тикыʼ пуд <p> яхамʼ <p> таркахаюта нямна <p> ӈохолырць <p> мадав <p>
+# translit = ťikiʔ pud <p> jaxamʔ <p> tarkaxajuta ńamna <p> ŋoxolirć <p> madaw <p>
+# p_text = тикыʼ пуд <p> яхамʼ <p> таркахаюта нямна <p> ӈохолырць <p> мадав <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = После я переплыл реку там, где находится его развилка.
+# text_en = Then I crossed the river by swimming along where it forks.
+1	тикыʼ	тикы	PRON	_	_	11	obl:mod	_	AlignBegin=19885.2282639|AlignEnd=20134.6823599|LTranslit=ťiki|MGloss=that-gen|MSeg=тикы-ʼ|Translit=ťikiʔ
+2	пуд	пуд	ADP	_	_	1	case	_	AlignBegin=20134.6823599|AlignEnd=20652.628525|Gloss=after.abl|LTranslit=pud|Translit=pud
+3	<p>	<p>	X	_	_	1	discourse	_	AlignBegin=20652.628525|AlignEnd=21543.9814893|Gloss=X|LTranslit=<p>|Translit=<p>
+4	яхамʼ	яха	NOUN	_	_	11	obj	_	AlignBegin=21543.9814893|AlignEnd=22108.9389461|ISRole=Top|LTranslit=jaxa|MGloss=river-acc|MSeg=яха-мʼ|Translit=jaxamʔ
+5	<p>	<p>	X	_	_	4	discourse	_	AlignBegin=22108.9389461|AlignEnd=25217.3576132|Gloss=PAUSE|LTranslit=<p>|Translit=<p>
+6	таркахаюта	тарка	NOUN	_	Number=Sing|Person=3	11	obl:mod	_	AlignBegin=25217.3576132|AlignEnd=26000.5024092|LTranslit=tarka|MGloss=fork-du-poss.gen.3sg|MSeg=тарка-хаю-та|Translit=tarkaxajuta
+7	нямна	нямна	ADP	_	_	6	case	_	AlignBegin=26000.5024092|AlignEnd=26635.3728789|Gloss=at.prol|LTranslit=ńamna|Translit=ńamna
+8	<p>	<p>	X	_	_	6	discourse	_	AlignBegin=26635.3728789|AlignEnd=27149.3460496|Gloss=PAUSE|LTranslit=<p>|Translit=<p>
+9	ӈохолырць	ӈохолыр-	ADV	_	_	11	advmod	_	AlignBegin=27149.3460496|AlignEnd=28605.2209462|LTranslit=ŋoxolir-|MGloss=swim-cvb|MSeg=ӈохолыр-ць|Translit=ŋoxolirć
+10	<p>	<p>	PUNCT	_	_	9	punct	_	AlignBegin=28605.2209462|AlignEnd=29210.9750403|Gloss=SIL|LTranslit=<p>|Translit=<p>
+11	мадав	мада-	VERB	_	_	0	root	_	AlignBegin=29210.9750403|AlignEnd=29756.3256595|LTranslit=mada-|MGloss=pass.across-1sg.sg|MSeg=мада-в|Translit=madaw
+12	<p>	<p>	PUNCT	_	_	11	punct	_	AlignBegin=29756.3256595|AlignEnd=30472.4180002|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_8
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = тарка пыявна ӈадимядмʼ <p>
+# translit = tarka pijawna ŋaďiḿadmʔ <p>
+# p_text = тарка пыявна ӈадимядмʼ <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = Я оказался на мысу, который находится на развилке реки.
+# text_en = I ended up on a headland at the fork of the river.
+1	тарка	тарка	NOUN	_	_	2	nmod:poss	_	AlignBegin=30472.4180002|AlignEnd=30792.4253039|Gloss=fork|LTranslit=tarka|Translit=tarka
+2	пыявна	пыя	NOUN	_	_	3	obl:mod	_	AlignBegin=30792.4253039|AlignEnd=31322.1166071|LTranslit=pija|MGloss=end-prol|MSeg=пыя-вна|Translit=pijawna
+3	ӈадимядмʼ	ӈадим-	VERB	_	_	0	root	_	AlignBegin=31322.1166071|AlignEnd=31827.3382054|LTranslit=ŋaďim-|MGloss=appear-1sg|MSeg=ӈадимя-дмʼ|Translit=ŋaďiḿadmʔ
+4	<p>	<p>	PUNCT	_	_	3	punct	_	AlignBegin=31827.3382054|AlignEnd=32428.677422|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_9
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = таркаʼ пыям мадаˮмахадани <p> ӈаниʼ ӈохолырць яхаʼ няби таркамʼ мадав <p>
+# translit = tarkaʔ pijam madaʡmaxadańi <p> ŋańiʔ ŋoxolirć jaxaʔ ńab́i tarkamʔ madaw <p>
+# p_text = таркаʼ пыям мадаˮмахадани <p> ӈаниʼ ӈохолырць яхаʼ няби таркамʼ мадав <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = После того как я перешел мыс на развилке я снова переплыл другой рукав реки.
+# text_en = After crossing the headland at the fork, I swam back across the other branch of the river.
+1	таркаʼ	тарка	NOUN	_	_	2	nmod:poss	_	AlignBegin=32428.677422|AlignEnd=32779.8461562|LTranslit=tarka|MGloss=fork-gen|MSeg=тарка-ʼ|Translit=tarkaʔ
+2	пыям	пыя	NOUN	_	_	3	obj	_	AlignBegin=32779.8461562|AlignEnd=33085.6141428|LTranslit=pija|MGloss=end-acc|MSeg=пыя-м|Translit=pijam
+3	мадаˮмахадани	мада-	VERB	_	_	10	advcl	_	AlignBegin=33085.6141428|AlignEnd=34024.1519907|LTranslit=mada-|MGloss=pass.across-pfv.an-abl-poss.1sg|MSeg=мада-ˮма-хада-ни|Translit=madaʡmaxadańi
+4	<p>	<p>	PUNCT	_	_	10	punct	_	AlignBegin=34024.1519907|AlignEnd=34219.50376|Gloss=SIL|LTranslit=<p>|Translit=<p>
+5	ӈаниʼ	ӈаниʼ	ADV	_	_	6	advmod	_	AlignBegin=34219.50376|AlignEnd=34567.7395226|Gloss=again|LTranslit=ŋańiʔ|Translit=ŋańiʔ
+6	ӈохолырць	ӈохолыр-	ADV	_	_	10	advmod	_	AlignBegin=34567.7395226|AlignEnd=35141.0544975|LTranslit=ŋoxolir-|MGloss=swim-cvb|MSeg=ӈохолыр-ць|Translit=ŋoxolirć
+7	яхаʼ	яха	NOUN	_	_	9	nmod:poss	_	AlignBegin=35141.0544975|AlignEnd=35451.0692618|LTranslit=jaxa|MGloss=river-gen|MSeg=яха-ʼ|Translit=jaxaʔ
+8	няби	няби	DET	_	_	9	det	_	AlignBegin=35451.0692618|AlignEnd=35693.1355845|Gloss=other|LTranslit=ńab́i|Translit=ńab́i
+9	таркамʼ	тарка	NOUN	_	_	10	obj	_	AlignBegin=35693.1355845|AlignEnd=36351.3861114|ISRole=Top|LTranslit=tarka|MGloss=fork-acc|MSeg=тарка-мʼ|Translit=tarkamʔ
+10	мадав	мада-	VERB	_	_	0	root	_	AlignBegin=36351.3861114|AlignEnd=36895.055481|LTranslit=mada-|MGloss=pass.across-1sg.sg|MSeg=мада-в|Translit=madaw
+11	<p>	<p>	PUNCT	_	_	10	punct	_	AlignBegin=36895.055481|AlignEnd=37398.4418421|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_10
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = яхаʼ иканя халяˮ танявыˮ <p>
+# translit = jaxaʔ ikańa xaľaʡ tańawiʡ <p>
+# p_text = яхаʼ иканя халяˮ танявыˮ <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = В реке были рыбы.
+# text_en = Apparently there were fish in the river.
+1	яхаʼ	яха	NOUN	_	_	2	nmod:poss	_	AlignBegin=37398.4418421|AlignEnd=37600.8987442|LTranslit=jaxa|MGloss=river-gen|MSeg=яха-ʼ|Translit=jaxaʔ
+2	иканя	иˮ	NOUN	_	_	4	obl:mod	_	AlignBegin=37600.8987442|AlignEnd=37971.2933848|LTranslit=iʡ|MGloss=water-loc|MSeg=и-каня|Translit=ikańa
+3	халяˮ	халя	NOUN	_	_	4	nsubj	_	AlignBegin=37971.2933848|AlignEnd=38377.1749371|LTranslit=xaľa|MGloss=fish-pl|MSeg=халя-ˮ|Translit=xaľaʡ
+4	танявыˮ	таня-	VERB	_	Number=Sing|Person=3	0	root	_	AlignBegin=38377.1749371|AlignEnd=38922.7862041|LTranslit=tańa-|MGloss=exist-infr.3sg-3pl|MSeg=таня-вы-ˮ|Translit=tańawiʡ
+5	<p>	<p>	PUNCT	_	_	4	punct	_	AlignBegin=38922.7862041|AlignEnd=40110.4887792|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_11
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = тикахад <p> махаʼнякуʼ мэхэя тамна тяхаʼ яда нэкалӈав <p>
+# translit = ťikaxad <p> maxaʔńakuʔ mæxæja tamna ťaxaʔ jada nækalŋaw <p>
+# p_text = тикахад <p> махаʼнякуʼ мэхэя тамна тяхаʼ яда нэкалӈав <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = После этого слегка повернув вправо, я пошел пешком дальше.
+# text_en = Then I turned slightly to the right and kept going.
+1	тикахад	тикахад	ADV	_	_	8	advmod	_	AlignBegin=40110.4887792|AlignEnd=40745.9218029|Gloss=then|LTranslit=ťikaxad|Translit=ťikaxad
+2	<p>	<p>	X	_	_	8	discourse	_	AlignBegin=40745.9218029|AlignEnd=40972.1843671|Gloss=PAUSE|LTranslit=<p>|Translit=<p>
+3	махаʼнякуʼ	махаʼнякуʼ	ADV	_	_	4	advmod	_	AlignBegin=40972.1843671|AlignEnd=41566.4275574|Gloss=to.the.right.adv|LTranslit=maxaʔńakuʔ|Translit=maxaʔńakuʔ
+4	мэхэя	мэ-	ADV	_	_	8	advmod	_	AlignBegin=41566.4275574|AlignEnd=42256.3025503|LTranslit=mæ-|MGloss=take-intens.cvb|MSeg=мэ-хэя|Translit=mæxæja
+5	тамна	тамна	ADV	_	_	6	advmod	_	AlignBegin=42256.3025503|AlignEnd=42766.565119|Gloss=even|LTranslit=tamna|Translit=tamna
+6	тяхаʼ	тяхаˮ	ADV	_	_	8	advmod	_	AlignBegin=42766.565119|AlignEnd=42933.9312415|Gloss=further|LTranslit=ťaxaʡ|Translit=ťaxaʔ
+7	яда	яда	ADV	_	_	8	advmod	_	AlignBegin=42933.9312415|AlignEnd=43489.0969162|Gloss=on.foot|LTranslit=jada|Translit=jada
+8	нэкалӈав	нэкал-ӈа	VERB	_	_	0	root	_	AlignBegin=43489.0969162|AlignEnd=44265.3529624|LTranslit=nækal-ŋa|MGloss=pull-co-1sg.sg|MSeg=нэкал-ӈа-в|Translit=nækalŋaw
+9	<p>	<p>	PUNCT	_	_	8	punct	_	AlignBegin=44265.3529624|AlignEnd=44576.8886332|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_12
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = ӈобʼ ядадмʼ ядадмʼ <p>
+# translit = ŋobʔ jadadmʔ jadadmʔ <p>
+# p_text = ӈобʼ ядадмʼ ядадмʼ <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = Все иду, иду.
+# text_en = I'm still going, I'm still going.
+1	ӈобʼ	ӈобʼ	ADV	_	_	2	advmod	_	AlignBegin=44576.8886332|AlignEnd=44893.2241976|Gloss=once|LTranslit=ŋobʔ|Translit=ŋobʔ
+2	ядадмʼ	яда-	VERB	_	_	0	root	_	AlignBegin=44893.2241976|AlignEnd=45600.2101876|LTranslit=jada-|MGloss=walk-1sg|MSeg=яда-дмʼ|Translit=jadadmʔ
+3	ядадмʼ	яда-	VERB	_	_	2	parataxis	_	AlignBegin=45600.2101876|AlignEnd=46220.1722889|LTranslit=jada-|MGloss=walk-1sg|MSeg=яда-дмʼ|Translit=jadadmʔ
+4	<p>	<p>	PUNCT	_	_	2	punct	_	AlignBegin=46220.1722889|AlignEnd=46473.4729404|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# sent_id = yrk_s_MapTask_001_13
+# text = нерни няна <p> пирця харадмʼ манэˮӈадмʼ <p>
+# translit = ńerńi ńana <p> ṕirća xaradmʔ manæʡŋadmʔ <p>
+# doc_title = MapTask_001
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# p_text = нерни няна <p> пирця харадмʼ манэˮӈадмʼ <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = Впереди себя я увидел высокую башню(дом).
+# text_en = In front of me I saw a high house.
+1	нерни	нер	ADP	_	Number=Sing|Person=1	6	dep	_	AlignBegin=46473.4729404|AlignEnd=47023.0522783|LTranslit=ńer|MGloss=in.front.of-poss.gen.1sg|MSeg=нер-ни|Translit=ńerńi
+2	няна	няна	ADP	_	_	1	dep	_	AlignBegin=47023.0522783|AlignEnd=47605.5841684|Gloss=at.loc|LTranslit=ńana|Translit=ńana
+3	<p>	<p>	X	_	_	6	discourse	_	AlignBegin=47605.5841684|AlignEnd=47773.5701088|Gloss=X|LTranslit=<p>|Translit=<p>
+4	пирця	пирця	ADJ	_	_	5	amod	_	AlignBegin=47773.5701088|AlignEnd=48117.6703416|Gloss=tall|LTranslit=ṕirća|Translit=ṕirća
+5	харадмʼ	харад	NOUN	_	_	6	obj	_	AlignBegin=48117.6703416|AlignEnd=48591.8242056|LTranslit=xarad|MGloss=house-acc|MSeg=харад-мʼ|Translit=xaradmʔ
+6	манэˮӈадмʼ	манэˮ-ӈа	VERB	_	_	0	root	_	AlignBegin=48591.8242056|AlignEnd=49410.4035536|LTranslit=manæʡ-ŋa|MGloss=see-co-1sg|MSeg=манэˮ-ӈа-дмʼ|Translit=manæʡŋadmʔ
+7	<p>	<p>	PUNCT	_	_	6	punct	_	AlignBegin=49410.4035536|AlignEnd=49793.0348731|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_14
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = пирця харадʼ сидя сидеранда си <p>
+# translit = ṕirća xaradʔ śiďa śiďeranda śi <p>
+# p_text = пирця харадʼ сидя сидеранда си <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = У башни два окна.
+# text_en = The tower has two windows.
+1	пирця	пирця	ADJ	_	_	2	amod	_	AlignBegin=49793.0348731|AlignEnd=50240.5494267|Gloss=tall|LTranslit=ṕirća|Translit=ṕirća
+2	харадʼ	харад	NOUN	_	_	5	nmod:poss	_	AlignBegin=50240.5494267|AlignEnd=50847.2638354|LTranslit=xarad|MGloss=house-gen|MSeg=харад-ʼ|Translit=xaradʔ
+3	сидя	сидя	NUM	_	_	5	nummod	_	AlignBegin=50847.2638354|AlignEnd=51130.5643651|Gloss=two|LTranslit=śiďa|Translit=śiďa
+4	сидеранда	сидерˮ	NOUN	_	Number=Sing|Person=3	5	nmod:poss	_	AlignBegin=51130.5643651|AlignEnd=51619.4458102|LTranslit=śiďerʡ|MGloss=window-poss.gen.3sg|MSeg=сидера-нда|Translit=śiďeranda
+5	си	си	NOUN	_	_	0	root	_	AlignBegin=51619.4458102|AlignEnd=52308.3703044|Gloss=hole|LTranslit=śi|Translit=śi
+6	<p>	<p>	PUNCT	_	_	5	punct	_	AlignBegin=52308.3703044|AlignEnd=52667.8964056|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_15
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = танцянда таня <p> нёнда си таня <p>
+# translit = tanćanda tańa <p> ńonda śi tańa <p>
+# p_text = танцянда таня <p> нёнда си таня <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = У нее есть лестница, у нее есть дверь.
+# text_en = It has a staircase, it has a door.
+1	танцянда	танциеˮ	NOUN	_	_	2	nsubj	_	AlignBegin=52667.8964056|AlignEnd=53207.8639086|LTranslit=tanćieʡ|MGloss=stairs-poss.3sg|MSeg=танця-нда|Translit=tanćanda
+2	таня	таня-	VERB	_	Number=Sing|Person=3	0	root	_	AlignBegin=53207.8639086|AlignEnd=53636.5818255|Gloss=exist.3sg|LTranslit=tańa-|Translit=tańa
+3	<p>	<p>	PUNCT	_	_	2	punct	_	AlignBegin=53636.5818255|AlignEnd=53994.7512244|Gloss=SIL|LTranslit=<p>|Translit=<p>
+4	нёнда	нё	NOUN	_	Number=Sing|Person=3	5	nmod:poss	_	AlignBegin=53994.7512244|AlignEnd=54339.3536007|LTranslit=ńo|MGloss=door-poss.gen.3sg|MSeg=нё-нда|Translit=ńonda
+5	си	си	NOUN	_	_	6	nsubj	_	AlignBegin=54339.3536007|AlignEnd=54513.0114911|Gloss=hole|LTranslit=śi|Translit=śi
+6	таня	таня-	VERB	_	Number=Sing|Person=3	2	parataxis	_	AlignBegin=54513.0114911|AlignEnd=55233.9521674|Gloss=exist.3sg|LTranslit=tańa-|Translit=tańa
+7	<p>	<p>	PUNCT	_	_	2	punct	_	AlignBegin=55233.9521674|AlignEnd=55656.9591005|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_16
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = махалэйда <p> тюˮуʼ няʼ мятревʼ саблюй <p>
+# translit = maxalæjda <p> ťuʡuʔ ńaʔ ḿatŕewʔ sabľuj <p>
+# p_text = махалэйда <p> тюˮуʼ няʼ мятревʼ саблюй <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = Ее крыша заострена вверх словно чум.
+# text_en = Its roof is pointed up like a chum (tent).
+1	махалэйда	махалы	NOUN	_	_	6	nsubj	_	AlignBegin=55656.9591005|AlignEnd=56532.7236527|LTranslit=maxali|MGloss=roof-poss.3sg|MSeg=махалэй-да|Translit=maxalæjda
+2	<p>	<p>	X	_	_	6	discourse	_	AlignBegin=56532.7236527|AlignEnd=56759.2741872|Gloss=PAUSE|LTranslit=<p>|Translit=<p>
+3	тюˮуʼ	тюˮуʼ	ADV	_	_	6	advmod	_	AlignBegin=56759.2741872|AlignEnd=57090.4130081|Gloss=upwards|LTranslit=ťuʡuʔ|Translit=ťuʡuʔ
+4	няʼ	няʼ	ADP	_	_	3	case	_	AlignBegin=57090.4130081|AlignEnd=57374.2032003|Gloss=at.abl|LTranslit=ńaʔ|Translit=ńaʔ
+5	мятревʼ	мя	ADV	_	_	6	advmod	_	AlignBegin=57374.2032003|AlignEnd=58124.2201368|Gloss=tent.equ|LTranslit=ḿa|Translit=ḿatŕewʔ
+6	саблюй	саблюй	ADJ	_	_	0	root	_	AlignBegin=58124.2201368|AlignEnd=58927.4585285|Gloss=peak|LTranslit=sabľuj|Translit=sabľuj
+7	<p>	<p>	PUNCT	_	_	6	punct	_	AlignBegin=58927.4585285|AlignEnd=60628.7794315|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_17
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = ӈавоʼ пиркаˮнаˮ нёнда синʼ тэвывʼ <p>
+# translit = ŋawoʔ ṕirkaʡnaʡ ńonda śinʔ tæwiwʔ <p>
+# p_text = ӈавоʼ пиркаˮнаˮ нёнда синʼ тэвывʼ <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = В какой-то момент я дошел до ее двери.
+# text_en = At one point I reached the door.
+1	ӈавоʼ	ӈамгэ	PRON	_	_	5	obl:mod	_	AlignBegin=60628.7794315|AlignEnd=61168.7965189|Gloss=what.gen.pl|LTranslit=ŋamgæ|Translit=ŋawoʔ
+2	пиркаˮнаˮ	пиркана	ADP	_	_	1	case	_	AlignBegin=61168.7965189|AlignEnd=61888.1397788|LTranslit=ṕirkana|MGloss=until.pl.loc-pl|MSeg=пиркаˮна-ˮ|Translit=ṕirkaʡnaʡ
+3	нёнда	нё	NOUN	_	Number=Sing|Person=3	4	nmod:poss	_	AlignBegin=61888.1397788|AlignEnd=62251.2559215|LTranslit=ńo|MGloss=door-poss.gen.3sg|MSeg=нё-нда|Translit=ńonda
+4	синʼ	си	NOUN	_	_	5	obl:mod	_	AlignBegin=62251.2559215|AlignEnd=62544.3330073|LTranslit=śi|MGloss=hole-dat|MSeg=си-нʼ|Translit=śinʔ
+5	тэвывʼ	тэва-	VERB	_	_	0	root	_	AlignBegin=62544.3330073|AlignEnd=62970.4986255|LTranslit=tæwa-|MGloss=arrive-1sg.refl|MSeg=тэвы-вʼ|Translit=tæwiwʔ
+6	<p>	<p>	PUNCT	_	_	5	punct	_	AlignBegin=62970.4986255|AlignEnd=63317.6735539|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_18
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = танцяʼ сер <p> тюˮуʼ танэявʼ <p>
+# translit = tanćaʔ śer <p> ťuʡuʔ tanæjawʔ <p>
+# p_text = танцяʼ сер <p> тюˮуʼ танэявʼ <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = Я поднялся вверх по лестнице.
+# text_en = I went up the stairs.
+1	танцяʼ	танциеˮ	NOUN	_	_	5	obl:mod	_	AlignBegin=63317.6735539|AlignEnd=63824.9406205|Gloss=stairs|LTranslit=tanćieʡ|Translit=tanćaʔ
+2	сер	серʼ	ADP	_	_	1	case	_	AlignBegin=63824.9406205|AlignEnd=64175.5184841|Gloss=at.the.time.of|LTranslit=śerʔ|Translit=śer
+3	<p>	<p>	X	_	_	5	discourse	_	AlignBegin=64175.5184841|AlignEnd=64498.6368382|Gloss=PAUSE|LTranslit=<p>|Translit=<p>
+4	тюˮуʼ	тюˮуʼ	ADV	_	_	5	advmod	_	AlignBegin=64498.6368382|AlignEnd=64769.2885512|Gloss=upwards|LTranslit=ťuʡuʔ|Translit=ťuʡuʔ
+5	танэявʼ	танэ-я	VERB	_	_	0	root	_	AlignBegin=64769.2885512|AlignEnd=65303.2016143|LTranslit=tanæ-ja|MGloss=go.up-co.refl-1sg.refl|MSeg=танэ-я-вʼ|Translit=tanæjawʔ
+6	<p>	<p>	PUNCT	_	_	5	punct	_	AlignBegin=65303.2016143|AlignEnd=68629.1001372|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_19
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = пирця харадʼ мюмня яда хаядмʼ <p>
+# translit = ṕirća xaradʔ ḿumńa jada xajadmʔ <p>
+# p_text = пирця харадʼ мюмня яда хаядмʼ <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = Я прошел по башне внутри.
+# text_en = I went inside the tower.
+1	пирця	пирця	ADJ	_	_	2	amod	_	AlignBegin=68629.1001372|AlignEnd=69166.4841485|Gloss=tall|LTranslit=ṕirća|Translit=ṕirća
+2	харадʼ	харад	NOUN	_	_	5	obl:mod	_	AlignBegin=69166.4841485|AlignEnd=69663.2366938|LTranslit=xarad|MGloss=house-gen|MSeg=харад-ʼ|Translit=xaradʔ
+3	мюмня	мюмня	ADP	_	_	2	case	_	AlignBegin=69663.2366938|AlignEnd=70196.0393249|Gloss=in.prol|LTranslit=ḿumńa|Translit=ḿumńa
+4	яда	яда	ADV	_	_	5	advmod	_	AlignBegin=70196.0393249|AlignEnd=70590.8220156|Gloss=on.foot|LTranslit=jada|Translit=jada
+5	хаядмʼ	хая-	VERB	_	_	0	root	_	AlignBegin=70590.8220156|AlignEnd=71074.3105835|LTranslit=xaja-|MGloss=go-1sg|MSeg=хая-дмʼ|Translit=xajadmʔ
+6	<p>	<p>	PUNCT	_	_	5	punct	_	AlignBegin=71074.3105835|AlignEnd=71274.2032934|Gloss=SIL|LTranslit=<p>|Translit=<p>
+
+# doc_title = MapTask_001
+# sent_id = yrk_s_MapTask_001_20
+# sound_url = https://grew.fr/download/audio/nar_RouDes_001_26_04_2017_yrk-tun.mp3
+# text = няби хэвувнанда ӈаниʼ несэй нёʼ сивна тарпывʼ <p>
+# translit = ńab́i xæwuwnanda ŋańiʔ ńesæj ńoʔ śiwna tarpiwʔ <p>
+# p_text = няби хэвувнанда ӈаниʼ несэй нёʼ сивна тарпывʼ <p>
+# media = spoken
+# language_variety = Tundra
+# text_ru = С другой ее стороны я вышел в другую дверь.
+# text_en = On the other side I went out through another door.
+1	няби	няби	DET	_	_	2	det	_	AlignBegin=71274.2032934|AlignEnd=71663.4963372|Gloss=other|LTranslit=ńab́i|Translit=ńab́i
+2	хэвувнанда	хэв	NOUN	_	_	7	obl:mod	_	AlignBegin=71663.4963372|AlignEnd=72357.4367523|LTranslit=xæw|MGloss=side-prol-poss.3sg|MSeg=хэву-вна-нда|Translit=xæwuwnanda
+3	ӈаниʼ	ӈаниʼ	ADV	_	_	7	advmod	_	AlignBegin=72357.4367523|AlignEnd=72575.5323113|Gloss=again|LTranslit=ŋańiʔ|Translit=ŋańiʔ
+4	несэй	несэй	ADJ	_	_	5	amod	_	AlignBegin=72575.5323113|AlignEnd=72825.8465324|Gloss=new(other)|LTranslit=ńesæj|Translit=ńesæj
+5	нёʼ	нё	NOUN	_	_	6	nmod:poss	_	AlignBegin=72825.8465324|AlignEnd=72986.9398431|LTranslit=ńo|MGloss=door-gen|MSeg=нё-ʼ|Translit=ńoʔ
+6	сивна	си	NOUN	_	_	7	obl:mod	_	AlignBegin=72986.9398431|AlignEnd=73316.5615402|LTranslit=śi|MGloss=hole-prol|MSeg=си-вна|Translit=śiwna
+7	тарпывʼ	тарпа-	VERB	_	_	0	root	_	AlignBegin=73316.5615402|AlignEnd=73974.5657552|LTranslit=tarpa-|MGloss=go.out-1sg.refl|MSeg=тарпы-вʼ|Translit=tarpiwʔ
+8	<p>	<p>	PUNCT	_	_	7	punct	_	AlignBegin=73974.5657552|AlignEnd=74190.6746981|Gloss=SIL|LTranslit=<p>|Translit=<p>
+

@@ -1,0 +1,333 @@
+# -:- coding= UTF-8 -:-
+# sent_id = AnoshkinV_ValskenjGudok_1936:0
+# text = Партизантнэ мольсть мельга мельсек теине тропава, пек тусто роштя юткова.
+1	Партизантнэ	партизан	NOUN	N	Case=Nom|Definite=Def|Number=Plur	2	nsubj	_	GTtags=Pl,Nom,Def|Gloss=guerrilla
+2	мольсть	молемс	VERB	V	Mood=Ind|Number[subj]=Plur|Person[subj]=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=IV,Ind,Prt1,ScPl3|Gloss=go
+3	мельга	мельга	ADV	Adv	AdvType=Loc|ExtPos=ADV	2	advmod	_	GTtags=Spat|Gloss=one-after-the-other
+4	мельсек	мельсек	ADV	Adv	_	3	fixed	_	_
+5	теине	теине	ADJ	A	_	6	amod	_	GTtags=|Gloss=narrow
+6	тропава	тропа	NOUN	N	Case=Prl|Definite=Ind|Number=Plur,Sing	2	obl	_	GTtags=Sem/Plc,SP,Prl,Indef|Gloss=path|SpaceAfter=No
+7	,	,	PUNCT	CLB	_	10	punct	_	_
+8	пек	пек	ADV	Adv	AdvType=Deg	9	advmod	_	GTtags=Degree|Gloss=very
+9	тусто	тусто	ADJ	A	_	10	amod	_	GTtags=|Gloss=dense
+10	роштя	роштя	NOUN	N	Case=Nom|Definite=Ind|Number=Sing	11	nmod	_	GTtags=Sg,Nom,Indef|Gloss=grove
+11	юткова	ютко	NOUN	N	Case=Prl|Definite=Ind|NounType=Relat|Number=Plur,Sing	2	obl	_	GTtags=Relator,Prl|Gloss=through|SpaceAfter=No
+12	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:1
+# text = Велень росась эзь костявт валске мартонь чипайсэнть.
+1	Велень	веле	NOUN	N	Case=Gen|Definite=Ind|Number=Plur,Sing	2	nmod:poss	_	GTtags=Sem/Plc,SP,Gen,Indef
+2	росась	роса	NOUN	N	Case=Nom|Definite=Def|Number=Sing	4	nsubj	_	GTtags=Sg,Nom,Def
+3	эзь	а	AUX	Aux	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Polarity=Neg|Tense=Past|VerbForm=Fin|VerbType=Aux	4	aux:neg	_	_
+4	костявт	костявомс	VERB	V	Connegative=Yes	0	root	_	GTtags=IV,Ind,ConNeg
+5	валске	валске	NOUN	N	AdvType=Tim|Case=Nom|Definite=Ind|Number=Sing	6	compound	_	GTtags=Temp,Sg,Nom,Indef
+6	мартонь	марто	NOUN	N	Case=Gen|Definite=Ind|NounType=Relat|Number=Plur,Sing	7	nmod	_	GTtags=Der/MWN,N,SP,Gen,Indef
+7	чипайсэнть	чипай	NOUN	N	Case=Ine|Definite=Def|Number=Sing	4	obl	_	GTtags=Sg,Ine,Def|SpaceAfter=No
+8	.	.	PUNCT	CLB	_	4	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:10
+# text = Турванзо равжо-сэнть, чамазо, прок лияназ коцт, ашо.
+1	Турванзо	турва	NOUN	N	Case=Nom|Number=Plur|Number[psor]=Sing|Person[psor]=3	2	nsubj	_	GTtags=Pl,Nom,PxSg3
+2	равжо-сэнть	равжо-сэнь	ADJ	A	Number[subj]=Plur|Person[subj]=3|Tense=Pres	0	root	_	GTtags=Prs,ScPl3|SpaceAfter=No
+3	,	,	PUNCT	CLB	_	4	punct	_	_
+4	чамазо	чама	NOUN	N	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	10	nsubj	_	GTtags=Sg,Nom,PxSg3|SpaceAfter=No
+5	,	,	PUNCT	CLB	_	7	punct	_	_
+6	прок	прок	CCONJ	CC	_	7	mark	_	_
+7	лияназ	лияназ	NOUN	N	Case=Nom|Definite=Ind|Number=Sing	8	compound	_	GTtags=Sg,Nom,Indef
+8	коцт	коцт	NOUN	N	Case=Nom|Definite=Ind|Number=Sing	10	advcl	_	GTtags=Sg,Nom,Indef|SpaceAfter=No
+9	,	,	PUNCT	CLB	_	8	punct	_	_
+10	ашо	ашо	ADJ	A	Number[subj]=Sing|Person[subj]=3|Tense=Pres	2	conj	_	GTtags=Prs,ScSg3|SpaceAfter=No
+11	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:100
+# text = ― Совсинек Звездов ялгат туртов.
+1	―	―	PUNCT	PUNCT	_	2	punct	_	_
+2	Совсинек	совсемс	VERB	V	Mood=Ind|Number[subj]=Plur|Person[subj]=1|Tense=Past|VerbForm=Fin	0	root	_	GTtags=IV,Ind,Prt1,ScPl1
+3	Звездов	Звездов	PROPN	N	Animacy=Hum|Case=Nom|Definite=Ind|NameType=Sur|Number=Sing	4	compound:nn	_	GTtags=Sur_Mal,Prop,Sg,Nom,Indef
+4	ялгат	ялга	NOUN	N	Case=Gen|Number=Sing|Number[psor]=Sing|Person[psor]=2	2	obl	_	GTtags=Sg,Gen,PxSg2
+5	туртов	туртов	ADP	Po	AdpType=Post|Case=Dat	4	case	_	GTtags=Dat|SpaceAfter=No
+6	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:101
+# text = Ансяк сакшнось сон якамсто ― пакамсто.
+1	Ансяк	ансяк	ADV	Adv	_	2	advmod	_	GTtags=Exclusive
+2	сакшнось	самс	VERB	V	Derivation=OkshnOms|Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=IV,Der/ОкшнОмс,V,IV,Ind,Prt1,ScSg3
+3	сон	сон	PRON	Pron	Case=Nom|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	GTtags=Pers,Sg3,Nom
+4	якамсто	якамс	VERB	V	Case=Ela|VerbForm=Conv	2	advcl	_	GTtags=TV,Ger,Ela
+5	―	―	PUNCT	PUNCT	_	6	punct	_	_
+6	пакамсто	пакамс	VERB	V	Case=Ela|VerbForm=Conv	4	conj	_	GTtags=IV,Ger,Ela|SpaceAfter=No
+7	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:102
+# text = ― Звездов ёвтнесь, кода поптнэ анокстасть велеванть ютавтомо велень озкст, якстеретнень седе курок маштовомаст кис ды Колчаконь армиянть шумбра чинзэ кис.
+1	―	―	PUNCT	PUNCT	_	3	punct	_	_
+2	Звездов	звездов	NOUN	N	Case=Nom|Definite=Ind|Number=Sing	3	nsubj	_	GTtags=Sg,Nom,Indef
+3	ёвтнесь	ёвтнемс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=TV,Ind,Prt1,ScSg3|SpaceAfter=No
+4	,	,	PUNCT	CLB	_	7	punct	_	_
+5	кода	кода	ADV	Adv	AdvType=Man|PronType=Int	7	advmod	_	GTtags=Interr,Manner
+6	поптнэ	поп	NOUN	N	Case=Nom|Definite=Def|Number=Plur	7	nsubj	_	GTtags=Pl,Nom,Def
+7	анокстасть	анокстамс	VERB	V	Mood=Ind|Number[subj]=Plur|Person[subj]=3|Tense=Past|VerbForm=Fin	3	xcomp	_	GTtags=TV,Ind,Prt1,ScPl3
+8	велеванть	веле	NOUN	N	Case=Prl|Definite=Def|Number=Sing	7	obl	_	GTtags=Sem/Plc,Sg,Prl,Def
+9	ютавтомо	ютавтомс	VERB	V	Case=Loc|VerbForm=Inf	7	xcomp	_	GTtags=TV,Inf,Loc
+10	велень	веле	NOUN	N	Case=Gen|Definite=Ind|Number=Plur,Sing	11	nmod:poss	_	GTtags=Sem/Plc,SP,Gen,Indef
+11	озкст	озкс	NOUN	N	Case=Nom|Definite=Ind|Number=Plur	9	obj	_	GTtags=Pl,Nom,Indef|SpaceAfter=No
+12	,	,	PUNCT	CLB	_	16	punct	_	_
+13	якстеретнень	якстере	ADJ	A	Case=Gen|Definite=Def|Number=Plur	16	nmod:gsubj	_	GTtags=Pl,Gen,Def
+14	седе	седе	ADV	Adv	Degree=Cmp	15	advmod	_	GTtags=Comp
+15	курок	курок	ADV	Adv	AdvType=Tim	16	advmod	_	GTtags=Temp
+16	маштовомаст	маштовома	NOUN	N	Case=Gen|Number=Sing|Number[psor]=Plur|Person[psor]=3	11	conj	_	GTtags=Sg,Gen,PxPl3
+17	кис	кис	ADP	Po	AdpType=Post	16	case	_	_
+18	ды	ды	CCONJ	CC	_	22	cc	_	_
+19	Колчаконь	Колчак	PROPN	N	Case=Gen|Definite=Ind|NameType=Sur|Number=Plur,Sing	20	nmod:poss	_	GTtags=Prop,Sem/Sur,SP,Gen,Indef
+20	армиянть	армия	NOUN	N	Case=Gen|Definite=Def|Number=Sing	22	nmod:poss	_	GTtags=Sg,Gen,Def
+21	шумбра	шумбра	ADJ	A	_	22	compound	_	_
+22	чинзэ	чи	NOUN	N	Case=Gen|Number=Sing|Number[psor]=Sing|Person[psor]=3	11	conj	_	GTtags=Sg,Gen,PxSg3
+23	кис	кис	ADP	Po	AdpType=Post	22	case	_	GTtags=|SpaceAfter=No
+24	.	.	PUNCT	CLB	_	3	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:103
+# text = ― Эщо ёвтнесь, буто Колчак косто бути получась границань томбальде эрьва кодат орудият, винтовкат, пулемётт, одежат.
+1	―	―	PUNCT	PUNCT	_	3	punct	_	_
+2	Эщо	ещё	ADV	Adv	AdvType=Tim	3	advmod	_	GTtags=Err/Lex,Temp
+3	ёвтнесь	ёвтнемс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=TV,Ind,Prt1,ScSg3|SpaceAfter=No
+4	,	,	PUNCT	CLB	_	9	punct	_	_
+5	буто	буто	PART	Pcle	_	9	advmod	_	_
+6	Колчак	Колчак	PROPN	N	Case=Nom|Definite=Ind|NameType=Sur|Number=Sing	9	nsubj	_	GTtags=Prop,Sem/Sur,Sg,Nom,Indef
+7	косто	косто	ADV	Adv	Case=Ela|ExtPos=ADV|PronType=Int	9	obl	_	GTtags=Interr,Ela
+8	бути	бути	PART	Pcle	_	7	fixed	_	_
+9	получась	получамс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Past|VerbForm=Fin	3	conj	_	GTtags=TV,Ind,Prt1,ScSg3
+10	границань	граница	NOUN	N	Case=Gen|Definite=Ind|Number=Plur,Sing	9	obl	_	GTtags=SP,Gen,Indef
+11	томбальде	томбальде	ADP	Po	AdpType=Post|AdvType=Loc|Case=Abl	10	case	_	GTtags=Relator,Spat,Abl
+12	эрьва	эрьва	DET	Det	Case=Nom|Definite=Ind|ExtPos=ADJ|Number=Sing|PronType=Tot	14	amod	_	GTtags=Qnt,Sg,Nom,Indef
+13	кодат	кодамо	ADJ	A	Case=Nom|Number=Plur|PronType=Int	12	fixed	_	GTtags=Interr,Nom,Pl
+14	орудият	орудия	NOUN	N	Case=Nom|Definite=Ind|Number=Plur	9	obj	_	GTtags=Pl,Nom,Indef|SpaceAfter=No
+15	,	,	PUNCT	CLB	_	16	punct	_	_
+16	винтовкат	винтовка	NOUN	N	Case=Nom|Definite=Ind|Number=Plur	14	conj	_	GTtags=Pl,Nom,Indef|SpaceAfter=No
+17	,	,	PUNCT	CLB	_	18	punct	_	_
+18	пулемётт	пулемёт	NOUN	N	Case=Nom|Definite=Ind|Number=Plur	14	conj	_	GTtags=Pl,Nom,Indef|SpaceAfter=No
+19	,	,	PUNCT	CLB	_	20	punct	_	_
+20	одежат	одежа	NOUN	N	Case=Nom|Definite=Ind|Number=Plur	14	conj	_	GTtags=Pl,Nom,Indef|SpaceAfter=No
+21	.	.	PUNCT	CLB	_	3	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:104
+# text = ― Исяк вейке шалон ютась фронтов, ней Колчак пурны Сибирень сокицятнень ды манчи эйсэст эстензэ.
+1	―	―	PUNCT	PUNCT	_	5	punct	_	_
+2	Исяк	исяк	ADV	Adv	AdvType=Tim	5	advmod	_	GTtags=Temp
+3	вейке	вейке	NUM	Num	Case=Nom|Definite=Ind|Number=Sing|NumType=Card	4	nummod	_	GTtags=Card,Sg,Nom,Indef
+4	шалон	шалон	NOUN	N	Case=Nom|Definite=Ind|Number=Sing	5	nsubj	_	GTtags=Sg,Nom,Indef
+5	ютась	ютамс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=TV,Ind,Prt1,ScSg3
+6	фронтов	фронт	NOUN	N	Case=Lat|Definite=Ind|Number=Plur,Sing	5	obl	_	GTtags=Sem/Plc,SP,Lat,Indef|SpaceAfter=No
+7	,	,	PUNCT	CLB	_	10	punct	_	_
+8	ней	ней	ADV	Adv	AdvType=Tim	10	advmod	_	GTtags=Temp
+9	Колчак	Колчак	PROPN	N	Animacy=Hum|Case=Nom|Definite=Ind|NameType=Sur|Number=Sing	10	nsubj	_	GTtags=Prop,Sur_Mal,Sg,Nom,Indef
+10	пурны	пурнамс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Pres|VerbForm=Fin	5	conj	_	GTtags=TV,Ind,Prs,ScSg3
+11	Сибирень	Сибирь	PROPN	N	Case=Gen|Definite=Ind|NameType=Geo|Number=Plur,Sing	12	nmod:poss	_	GTtags=Prop,Sem/Plc,SP,Gen,Indef
+12	сокицятнень	сокиця	NOUN	N	Case=Gen|Definite=Def|Number=Plur|VerbForm=NomAg	10	obj	_	GTtags=Pl,Gen,Def
+13	ды	ды	CCONJ	CC	_	14	cc	_	_
+14	манчи	манчемс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Pres|VerbForm=Fin	5	conj	_	GTtags=TV,Ind,Prs,ScSg3
+15	эйсэст	эйсэ	ADP	Adp	Case=Ine|Number[psor]=Plur|Person[psor]=3	14	obj	_	GTtags=Relator,Ine,PxPl3
+16	эстензэ	сонсь	PRON	Pron	Case=Dat|Number=Sing|Person=3|PronType=Prs|Reflex=Yes|Variant=Short	14	obl	_	GTtags=Refl,Sg3,Dat,Short|SpaceAfter=No
+17	.	.	PUNCT	CLB	_	5	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:105
+# text = ― Конат а молить мартонзо ― ледни, ули-парост сайни.
+# text_en = The ones that don't go with him he shoots and takes their belongings.
+1	―	―	PUNCT	PUNCT	_	4	punct	_	_
+2	Конат	кона	PRON	Pron	Case=Nom|Definite=Ind|Number=Plur|PronType=Rel	4	nsubj	_	GTtags=Pl,Nom,Indef|Gloss=the-ones
+3	а	а	AUX	Pcle	Polarity=Neg	4	aux:neg	_	GTtags=Neg|Gloss=not
+4	молить	молемс	VERB	V	Mood=Ind|Number[subj]=Plur|Person[subj]=3|Tense=Pres|VerbForm=Fin	7	ccomp	_	GTtags=IV,Ind,Prs,ScPl3|Gloss=go
+5	мартонзо	марто	ADP	Adp	Number[psor]=Sing|Person[psor]=3	4	obl	_	GTtags=COM,PxSg3|Gloss=with
+6	―	―	PUNCT	PUNCT	_	7	punct	_	_
+7	ледни	леднемс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Pres|VerbForm=Fin	0	root	_	GTtags=TV,Ind,Prs,ScSg3|Gloss=shoot|SpaceAfter=No
+8	,	,	PUNCT	CLB	_	10	punct	_	_
+9	ули-парост	ули-паро	NOUN	N	Case=Gen|Number=Plur|Number[psor]=Plur|Person[psor]=3	10	obj	_	GTtags=Pl,Gen,PxPl3|Gloss=wealth
+10	сайни	сайнемс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Pres|VerbForm=Fin	7	conj	_	GTtags=TV,Ind,Prs,ScSg3|Gloss=take|SpaceAfter=No
+11	.	.	PUNCT	CLB	_	7	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:106
+# text = ― Сынст карми ускомаст тия...
+# text_en = ― He will start hauling them through here...
+1	―	―	PUNCT	PUNCT	_	4	punct	_	_
+2	Сынст	сон	PRON	Pron	Case=Gen|Number=Plur|Person=3|PronType=Prs	4	obj	_	GTtags=Pers,Pl3,Gen
+3	карми	кармамс	AUX	V	Aspect=Inch|Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Pres|VerbForm=Fin	4	aux:aspect	_	GTtags=IV,Ind,Prs,ScSg3
+4	ускомаст	ускомс	VERB	V	Case=Loc|Number[psor]=Plur|Person[psor]=3|VerbForm=Inf	0	root	_	GTtags=Err/Orth,TV,Inf,Loc,PxPl3
+5	тия	тия	ADV	Adv	Case=Prl	4	advmod	_	GTtags=Prl|SpaceAfter=No
+6	...	...	PUNCT	CLB	_	4	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:107
+# text = ― Эщо Звездов мерсь, ― эряви капшамс чугункань киньте зыянонь тееме, штобу лоткавтомс поездтнэнь, эщо ёвтнесь, што Уткинэнь отрядс мольсть ламо од ломанть, роботыть парсте.
+1	―	―	PUNCT	PUNCT	_	4	punct	_	_
+2	Эщо	ещё	ADV	Adv	AdvType=Tim	4	advmod	_	GTtags=Err/Lex,Temp
+3	Звездов	звездов	NOUN	N	Case=Nom|Definite=Ind|Number=Sing	4	nsubj	_	GTtags=Sg,Nom,Indef
+4	мерсь	меремс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=TV,Ind,Prt1,ScSg3|SpaceAfter=No
+5	,	,	PUNCT	CLB	_	4	punct	_	_
+6	―	―	PUNCT	PUNCT	_	7	punct	_	_
+7	эряви	эрявомс	AUX	Aux	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Pres|VerbForm=Fin	8	aux	_	_
+8	капшамс	капшамс	VERB	V	VerbForm=Inf	4	ccomp	_	GTtags=IV,Inf
+9	чугункань	чугунка	NOUN	N	Case=Gen|Definite=Ind|Number=Plur,Sing	10	nmod	_	GTtags=SP,Gen,Indef
+10	киньте	ки	NOUN	N	Case=Dat|Definite=Def|Number=Sing	8	obl	_	GTtags=Sg,Dat,Def
+11	зыянонь	зыян	NOUN	N	Case=Gen|Definite=Ind|Number=Plur,Sing	12	obj	_	GTtags=SP,Gen,Indef
+12	тееме	теемс	VERB	V	Case=Loc|VerbForm=Inf	8	xcomp	_	GTtags=TV,Inf,Loc|SpaceAfter=No
+13	,	,	PUNCT	CLB	_	15	punct	_	_
+14	штобу	штобу	SCONJ	CS	_	15	mark	_	_
+15	лоткавтомс	лоткавтомс	VERB	V	VerbForm=Inf	12	ccomp	_	GTtags=TV,Inf
+16	поездтнэнь	поезд	NOUN	N	Case=Gen|Definite=Def|Number=Plur	15	obj	_	GTtags=Pl,Gen,Def|SpaceAfter=No
+17	,	,	PUNCT	CLB	_	19	punct	_	_
+18	эщо	ещё	ADV	Adv	AdvType=Tim	19	advmod	_	GTtags=Err/Lex,Temp
+19	ёвтнесь	ёвтнемс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Past|VerbForm=Fin	4	conj	_	GTtags=TV,Ind,Prt1,ScSg3|SpaceAfter=No
+20	,	,	PUNCT	CLB	_	24	punct	_	_
+21	што	што	SCONJ	CS	_	24	mark	_	_
+22	Уткинэнь	Уткин	PROPN	N	Animacy=Hum|Case=Gen|Definite=Ind|NameType=Sur|Number=Plur,Sing	23	nmod:poss	_	GTtags=Prop,Sur_Mal,SP,Gen,Indef
+23	отрядс	отряд	NOUN	N	Case=Ill|Definite=Ind|Number=Plur,Sing	24	obl	_	GTtags=SP,Ill,Indef
+24	мольсть	молемс	VERB	V	Mood=Ind|Number[subj]=Plur|Person[subj]=3|Tense=Past|VerbForm=Fin	19	conj	_	GTtags=IV,Ind,Prt1,ScPl3
+25	ламо	ламо	ADV	Adv	_	27	advmod	_	GTtags=Qnt,Sg,Nom,Indef
+26	од	од	ADJ	A	_	27	amod	_	_
+27	ломанть	ломань	NOUN	N	Case=Nom|Definite=Ind|Number=Plur	24	nsubj	_	GTtags=Pl,Nom,Indef|SpaceAfter=No
+28	,	,	PUNCT	CLB	_	29	punct	_	_
+29	роботыть	роботамс	VERB	V	Mood=Ind|Number[subj]=Plur|Person[subj]=3|Tense=Pres|VerbForm=Fin	24	conj	_	GTtags=IV,Ind,Prs,ScPl3
+30	парсте	парсте	ADV	Adv	_	29	advmod	_	GTtags=|SpaceAfter=No
+31	.	.	PUNCT	CLB	_	4	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:108
+# text = ― Колчаконь армиясто кавто полкт калавтсть.
+1	―	―	PUNCT	PUNCT	_	6	punct	_	_
+2	Колчаконь	Колчак	PROPN	N	Case=Gen|Definite=Ind|NameType=Sur|Number=Plur,Sing	3	nmod:poss	_	GTtags=Prop,Sem/Sur,SP,Gen,Indef
+3	армиясто	армия	NOUN	N	Case=Ela|Definite=Ind|Number=Plur,Sing	6	obl	_	GTtags=SP,Ela,Indef
+4	кавто	кавто	NUM	Num	Case=Nom|Definite=Ind|Number=Sing|NumType=Card	5	nummod	_	GTtags=Card,Sg,Nom,Indef
+5	полкт	полк	NOUN	N	Case=Nom|Definite=Ind|Number=Plur	6	nsubj	_	GTtags=Sem/Plc,Pl,Nom,Indef
+6	калавтсть	калавтомс	VERB	V	Mood=Ind|Number[subj]=Plur|Person[subj]=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=TV,Ind,Prt1,ScPl3|SpaceAfter=No
+7	.	.	PUNCT	CLB	_	6	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:109
+# text = ― Конат ашотнеде орголесть кудов, конат ютасть партизантнэнь юткс.
+1	―	―	PUNCT	PUNCT	_	4	punct	_	_
+2	Конат	кона	PRON	Pron	Case=Nom|Definite=Ind|Number=Plur|PronType=Rel	4	nsubj	_	GTtags=Rel,Sel,Pl,Nom,Indef
+3	ашотнеде	ашо	NOUN	N	Case=Abl|Definite=Def|Number=Plur	4	obl	_	GTtags=Pl,Abl,Def
+4	орголесть	орголемс	VERB	V	Mood=Ind|Number[subj]=Plur|Person[subj]=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=IV,Ind,Prt1,ScPl3
+5	кудов	кудо	NOUN	N	Case=Lat|Definite=Ind|Number=Plur,Sing	4	obl	_	GTtags=Sem/Plc,SP,Lat,Indef|SpaceAfter=No
+6	,	,	PUNCT	CLB	_	8	punct	_	_
+7	конат	кона	PRON	Pron	Case=Nom|Definite=Ind|Number=Plur|PronType=Rel	8	nsubj	_	GTtags=Rel,Sel,Pl,Nom,Indef
+8	ютасть	ютамс	VERB	V	Mood=Ind|Number[subj]=Plur|Person[subj]=3|Tense=Past|VerbForm=Fin	4	conj	_	GTtags=TV,Ind,Prt1,ScPl3
+9	партизантнэнь	партизан	NOUN	N	Case=Gen|Definite=Def|Number=Plur	10	nmod	_	GTtags=Pl,Gen,Def
+10	юткс	ютко	NOUN	N	Case=Ill|Definite=Ind|NounType=Relat|Number=Plur,Sing	8	obl	_	GTtags=Relator,Spat,Ill|SpaceAfter=No
+11	.	.	PUNCT	CLB	_	4	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:11
+# text = Аволь пек шумазь охаесь ды кувсесь.
+1	Аволь	аволь	AUX	Pcle	NegationType=Contrastive|Polarity=Neg	2	aux:neg	_	GTtags=Neg,Emphatic
+2	пек	пек	ADV	Adv	AdvType=Deg	3	advmod	_	GTtags=Degree
+3	шумазь	шумамс	VERB	V	Derivation=Ozj|VerbForm=Conv	4	advcl	_	GTtags=IV,Der/Озь,Ger
+4	охаесь	охаемс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=IV,Ind,Prt1,ScSg3
+5	ды	ды	CCONJ	CC	_	6	cc	_	_
+6	кувсесь	кувсемс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Past|VerbForm=Fin	4	conj	_	GTtags=IV,Ind,Prt1,ScSg3|SpaceAfter=No
+7	.	.	PUNCT	CLB	_	4	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:110
+# text = Партизантнэ пштистэ кулсоность Маскинэнь.
+1	Партизантнэ	партизан	NOUN	N	Case=Nom|Definite=Def|Number=Plur	3	nsubj	_	GTtags=Pl,Nom,Def
+2	пштистэ	пштистэ	ADV	Adv	AdvType=Man|Case=Ela	3	advmod	_	GTtags=Manner,Ela
+3	кулсоность	кунсоломс	VERB	V	Mood=Ind|Number[subj]=Plur|Person[subj]=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=TV,Ind,Prt1,ScPl3
+4	Маскинэнь	Маскинэнь	PROPN	PROPN	Case=Gen|Definite=Ind|NameType=Sur|Number=Plur,Sing	3	obj	_	GTtags=SP,Gen,Indef|SpaceAfter=No
+5	.	.	PUNCT	CLB	_	3	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:111
+# text = Рябов юксизе мешоконть, таргась эйстэнзэ тюжа конёвсо тапардавт бинт, ловонь кондямо ашо ватка, ды кеменьшка эрьва кодамо лекарства марто суликат.
+1	Рябов	Рябов	PROPN	N	Animacy=Hum|Case=Nom|Definite=Ind|NameType=Sur|Number=Sing	2	nsubj	_	GTtags=Prop,Sur_Mal,Sg,Nom,Indef
+2	юксизе	юксемс	VERB	V	Mood=Ind|Number[obj]=Sing|Number[subj]=Sing|Person[obj]=3|Person[subj]=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=TV,Ind,Prt1,ScSg3,OcSg3
+3	мешоконть	мешок	NOUN	N	Case=Gen|Definite=Def|Number=Sing	2	obj	_	GTtags=Sg,Gen,Def|SpaceAfter=No
+4	,	,	PUNCT	CLB	_	5	punct	_	_
+5	таргась	таргамс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Past|VerbForm=Fin	2	conj	_	GTtags=TV,Ind,Prt1,ScSg3
+6	эйстэнзэ	эйстэ	ADP	Adp	AdvType=Loc|Case=Ela|Number[psor]=Sing|Person[psor]=3	5	obl	_	GTtags=Spat,Ela,PxSg3
+7	тюжа	тюжа	ADJ	A	_	8	amod	_	_
+8	конёвсо	конёв	NOUN	N	Case=Ine|Definite=Ind|Number=Plur,Sing	9	obl	_	GTtags=SP,Ine,Indef
+9	тапардавт	тапардамс	VERB	V	Case=Nom|Definite=Ind|Derivation=Ovt|Number=Sing	10	amod	_	GTtags=TV,Der/Овт,Prc/Telic,N,Sg,Nom,Indef
+10	бинт	бинт	NOUN	N	Case=Nom|Definite=Ind|Number=Sing	5	obj	_	GTtags=Sg,Nom,Indef|SpaceAfter=No
+11	,	,	PUNCT	CLB	_	15	punct	_	_
+12	ловонь	лов	NOUN	N	Case=Gen|Definite=Ind|Number=Plur,Sing	13	nmod	_	GTtags=SP,Gen,Indef
+13	кондямо	кондямо	ADJ	A	_	15	amod	_	_
+14	ашо	ашо	ADJ	A	_	15	amod	_	_
+15	ватка	ватка	NOUN	N	Case=Nom|Definite=Ind|Number=Sing	10	conj	_	GTtags=Sg,Nom,Indef|SpaceAfter=No
+16	,	,	PUNCT	CLB	_	23	punct	_	_
+17	ды	ды	CCONJ	CC	_	23	cc	_	_
+18	кеменьшка	кемень	NUM	Num	Case=Cmp|Definite=Ind|Number=Plur,Sing|NumType=Card	23	nummod	_	GTtags=Card,SP,Cmpr,Indef
+19	эрьва	эрьва	DET	Det	Case=Nom|Definite=Ind|ExtPos=ADJ|Number=Sing|PronType=Tot	21	amod	_	GTtags=Tot,Sg,Nom,Indef
+20	кодамо	кодамо	ADJ	A	Case=Nom|Definite=Ind|Number=Sing|PronType=Int	19	fixed	_	GTtags=Interr,Sg,Nom,Indef
+21	лекарства	лекарства	NOUN	N	Case=Nom|Definite=Ind|Number=Sing	23	obl	_	GTtags=Sg,Nom,Indef
+22	марто	марто	ADP	Po	AdpType=Post	21	case	_	GTtags=COM
+23	суликат	сулика	NOUN	N	Case=Nom|Definite=Ind|Number=Plur	10	conj	_	GTtags=Pl,Nom,Indef|SpaceAfter=No
+24	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:112
+# text = ― Вана, Звездов кучсь отрядонтень оптечка...
+1	―	―	PUNCT	PUNCT	_	5	punct	_	_
+2	Вана	вана	INTJ	Interj	_	5	discourse	_	GTtags=|SpaceAfter=No
+3	,	,	PUNCT	CLB	_	2	punct	_	_
+4	Звездов	Звездов	PROPN	N	Animacy=Hum|Case=Nom|Definite=Ind|NameType=Sur|Number=Sing	5	nsubj	_	GTtags=Sur_Mal,Prop,Sg,Nom,Indef
+5	кучсь	кучомс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=TV,Ind,Prt1,ScSg3
+6	отрядонтень	отряд	NOUN	N	Case=Dat|Definite=Def|Number=Sing	5	obl	_	GTtags=Sg,Dat,Def
+7	оптечка	оптечка	NOUN	N	Case=Nom|Definite=Ind|Number=Sing	5	obj	_	GTtags=Sg,Nom,Indef|SpaceAfter=No
+8	...	...	PUNCT	CLB	_	5	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:113
+# text = ― Да, эряви капшамс! ― кежей ладсо пшкадсь Ясребов.
+1	―	―	PUNCT	PUNCT	_	5	punct	_	_
+2	Да	да	INTJ	Interj	_	5	discourse	_	GTtags=|SpaceAfter=No
+3	,	,	PUNCT	CLB	_	2	punct	_	_
+4	эряви	эрявомс	AUX	Aux	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Pres|VerbForm=Fin	5	aux	_	_
+5	капшамс	капшамс	VERB	V	VerbForm=Inf	0	root	_	GTtags=IV,Inf|SpaceAfter=No
+6	!	!	PUNCT	CLB	_	5	punct	_	_
+7	―	―	PUNCT	PUNCT	_	10	punct	_	_
+8	кежей	кежей	ADJ	A	_	9	amod	_	_
+9	ладсо	ладсо	ADP	Adp	_	10	obl	_	_
+10	пшкадсь	пшкадемс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Past|VerbForm=Fin	5	conj	_	GTtags=IV,Ind,Prt1,ScSg3
+11	Ясребов	Ястребов	PROPN	PROPN	Case=Nom|Definite=Ind|NameType=Sur|Number=Sing	10	nsubj	_	GTtags=Sg,Nom,Indef|SpaceAfter=No
+12	.	.	PUNCT	CLB	_	5	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:114
+# text = ― Эшо а мезть учомс, давайте седе курок таргадо ды оймседе, а вандый чопудава тевенть тейсынек, можот Любаяк вейке пе теи, ― сонсь саизе Звездовонь кучозь гостинецтнэде папироска пачканть ды панжизе.
+1	―	―	PUNCT	PUNCT	_	5	punct	_	_
+2	Эшо	Эшо	ADV	Adv	AdvType=Tim	5	advmod	_	GTtags=Temp
+3	а	а	AUX	Pcle	Polarity=Neg	4	aux:neg	_	GTtags=Neg
+4	мезть	мезе	PRON	Pron	Case=Nom|Number=Plur|PronType=Int	5	nsubj	_	GTtags=Interr,Nom,Pl
+5	учомс	учомс	VERB	V	VerbForm=Inf	0	root	_	GTtags=TV,Inf|SpaceAfter=No
+6	,	,	PUNCT	CLB	_	7	punct	_	_
+7	давайте	давай	AUX	V	_	10	aux:imp	_	_
+8	седе	седе	ADV	Adv	Degree=Cmp	9	advmod	_	GTtags=Comp
+9	курок	курок	ADV	Adv	AdvType=Tim	10	advmod	_	GTtags=Temp
+10	таргадо	таргамс	VERB	V	Mood=Imp|Number[subj]=Plur|Person[subj]=2|VerbForm=Fin	5	conj	_	GTtags=TV,Imprt,ScPl2
+11	ды	ды	CCONJ	CC	_	12	cc	_	_
+12	оймседе	оймсемс	VERB	V	Mood=Imp|Number[subj]=Plur|Person[subj]=2|VerbForm=Fin	10	conj	_	GTtags=IV,Imprt,ScPl2|SpaceAfter=No
+13	,	,	PUNCT	CLB	_	18	punct	_	_
+14	а	а	CCONJ	CC	_	18	mark	_	_
+15	вандый	ванды	ADV	Adv	AdvType=Tim|Style=Arch	18	advmod	_	GTtags=Temp|ModernForm=ванды
+16	чопудава	чопуда	NOUN	N	Case=Prl|Definite=Ind|Number=Plur,Sing	18	obl	_	GTtags=SP,Prl,Indef
+17	тевенть	тев	NOUN	N	Case=Gen|Definite=Def|Number=Sing	18	obj	_	GTtags=Sg,Gen,Def
+18	тейсынек	теемс	VERB	V	Mood=Ind|Number[obj]=Sing|Number[subj]=Plur|Person[obj]=3|Person[subj]=1|Tense=Pres|VerbForm=Fin	5	conj	_	GTtags=TV,Ind,Prs,ScPl1,OcSg3|SpaceAfter=No
+19	,	,	PUNCT	CLB	_	24	punct	_	_
+20	можот	можот	ADV	Adv	_	24	advmod	_	_
+21	Любаяк	Люба	PROPN	N	Animacy=Hum|Case=Nom|Clitic=Add|Definite=Ind|Gender=Fem|NameType=Giv|Number=Sing	24	nsubj	_	GTtags=Prop,Ant_Fem,Sg,Nom,Indef,Clt/Gak
+22	вейке	вейке	NUM	Num	Case=Nom|Definite=Ind|Number=Sing|NumType=Card	23	nummod	_	GTtags=Card,Sg,Nom,Indef
+23	пе	пе	NOUN	N	Case=Nom|Definite=Ind|Number=Sing	24	obj	_	GTtags=Sem/Plc,Sg,Nom,Indef
+24	теи	теемс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Pres|VerbForm=Fin	5	conj	_	GTtags=TV,Ind,Prs,ScSg3|SpaceAfter=No
+25	,	,	PUNCT	CLB	_	24	punct	_	_
+26	―	―	PUNCT	PUNCT	_	28	punct	_	_
+27	сонсь	сонсь	PRON	Pron	Case=Nom|Number=Sing|Person=3|PronType=Prs|Reflex=Yes	28	nsubj	_	GTtags=Refl,Sg3,Nom
+28	саизе	саемс	VERB	V	Mood=Ind|Number[obj]=Sing|Number[subj]=Sing|Person[obj]=3|Person[subj]=3|Tense=Past|VerbForm=Fin	5	conj	_	GTtags=TV,Ind,Prt1,ScSg3,OcSg3
+29	Звездовонь	Звездов	NOUN	N	Case=Gen|Definite=Ind|Number=Plur,Sing	31	nmod:poss	_	GTtags=SP,Gen,Indef
+30	кучозь	кучомс	VERB	V	Derivation=Ozj|VerbForm=Conv	31	acl	_	GTtags=TV,Der/Озь,Ger
+31	гостинецтнэде	гостинец	NOUN	N	Case=Abl|Definite=Def|Number=Plur	33	nmod	_	GTtags=Pl,Abl,Def
+32	папироска	папироска	NOUN	N	Case=Nom|Definite=Ind|Number=Sing	33	compound	_	GTtags=Sg,Nom,Indef
+33	пачканть	пачка	NOUN	N	Case=Gen|Definite=Def|Number=Sing	28	obj	_	GTtags=Sg,Gen,Def
+34	ды	ды	CCONJ	CC	_	35	cc	_	_
+35	панжизе	панжомс	VERB	V	Mood=Ind|Number[obj]=Sing|Number[subj]=Sing|Person[obj]=3|Person[subj]=3|Tense=Past|VerbForm=Fin	28	conj	_	GTtags=TV,Ind,Prt1,ScSg3,OcSg3|SpaceAfter=No
+36	.	.	PUNCT	CLB	_	5	punct	_	_
+
+# sent_id = AnoshkinV_ValskenjGudok_1936:115
+# text = ― Явшесь папироскатнень ялганзо туртов.
+1	―	―	PUNCT	PUNCT	_	2	punct	_	_
+2	Явшесь	явшемс	VERB	V	Mood=Ind|Number[subj]=Sing|Person[subj]=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=TV,Ind,Prt1,ScSg3
+3	папироскатнень	папироска	NOUN	N	Case=Gen|Definite=Def|Number=Plur	2	obj	_	GTtags=Pl,Gen,Def
+4	ялганзо	ялга	NOUN	N	Case=Gen|Number=Plur|Number[psor]=Sing|Person[psor]=3	2	obl	_	GTtags=Pl,Gen,PxSg3
+5	туртов	туртов	ADP	Po	AdpType=Post|Case=Dat	4	case	_	GTtags=Dat|SpaceAfter=No
+6	.	.	PUNCT	CLB	_	2	punct	_	_
+

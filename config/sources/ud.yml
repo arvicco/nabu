@@ -244,3 +244,22 @@ ud:
   # test 893) / +1,972 passages / 29,055 words, every one lemma-bearing —
   # exactly stats.xml's 1,972 sentences / 29,055 words. The fetch-breaker
   # minimum tripping count stays 11 (0.2 × 52 = 10.4).
+  # 2026-12-23: TREEBANKS grew to SEVENTY — the eighteen Uralic treebanks
+  # of UD 2.19 (every fact read at the r2.19 tag; each master is the tag
+  # plus eval.log commits only). Modern text, the parsed layer of a Uralic
+  # desk: Finnish TDT, FTB, OOD, PUD (fi); Estonian EDT, EWT (et);
+  # Hungarian Szeged (hu); North Saami Giella (sme), Skolt Saami Giellagas
+  # (sms); Veps VWT (vep), Karelian KKPP (krl), Livvi KKPP (olo); Erzya JR
+  # (myv), Moksha JR (mdf); Komi-Zyrian Lattice and IKDP (kpv), Komi-
+  # Permyak UH (koi); Tundra Nenets (yrk). Licences: EDT (LICENSE.txt
+  # BY-NC-SA 3.0, README 4.0), EWT (LICENSE.txt BY-SA 4.0 vs README
+  # BY-NC-SA 4.0 — conservative) and Szeged (BY-NC-SA 3.0) → nc; FTB CC BY
+  # 4.0 and the other fourteen CC BY-SA 4.0 → attribution. Axis-less until
+  # the Uralic axis is minted (the classical-armenian-caval precedent).
+  # Not taken: Old Permic (data only on an unreleased dev branch) and Mansi
+  # CoWS (no data). SCALE HONESTY: EDT alone is 30,930 sentences / 437,788
+  # words — the largest treebank of the source, beside Kyoto.
+  # EXPECTED SYNC DELTA at the next `bin/nabu sync ud`: +18 repo clones /
+  # +35 docs / +84,588 passages (1,041,746 words, every treebank
+  # lemma-bearing). The fetch-breaker minimum tripping count moves 11 → 15
+  # (0.2 × 70 = 14.0).

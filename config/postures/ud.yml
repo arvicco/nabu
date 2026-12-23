@@ -1,12 +1,13 @@
 sources:
   ud:
     kind: {posture: unclassified, note: "every treebank README's Genre line (UD genre tags,
-        all 52 treebanks) rides each split document as the genre facet, verbatim — never
+        all 70 treebanks; TDT and PUD from README.txt) rides each split document as the genre facet, verbatim — never
         kind-folded: a split file mixes whatever its treebank mixes, so one kind over the
         union would misstate each text (census 2026-10-19; the fifteen UD v2.19 newcomers'
         lines read at the r2.19 tag 2026-11-16, 2026-11-26 and 2026-12-12; latin-circse's
         'fiction poetry' 2026-12-13 — each of its splits mixes four Seneca tragedies with
-        Tacitus' prose Germania, the case in point)"}
+        Tacitus' prose Germania, the case in point; the eighteen Uralic treebanks' lines
+        2026-12-23)"}
     # lect machine-postured (codemap + the 2026-10-11 gn → gn:old override,
     # the ruled narrow exception to D57-f: the Old Guaraní treebank is a
     # stage witness and the only gn-claiming document); the lzh treebanks →
@@ -46,6 +47,11 @@ sources:
     # latin-circse (2026-12-13) claims lat like the five other Latin
     # treebanks and stays the bare anchor under D57-f (its texts are
     # classical, lat:cla, but lat is shared with ITTB, LLCT and UDante).
+    # The eighteen Uralic treebanks (2026-12-23) claim UD's own prefixes,
+    # each a registry anchor (checked against canonical/nabu-lects
+    # 2026-12-23): fi, et, hu (the two-letter anchors), sme, sms, vep, krl,
+    # olo, myv, mdf, kpv, koi, yrk by identity. All modern text, so the
+    # bare anchors are the honest nodes; no override is added.
     dating: {posture: partial, note: "the sentence-comment dates of four treebanks (census
         2026-10-19): birchbark date_created on 1,203 letters (25 bands), rnc created on 56
         documents, ruthenian date/created on 83, egyptian-pc date on 3,089 sentences (5th/6th
@@ -62,7 +68,13 @@ sources:
         Tacitus c. 56 – c. 120 for the Germania. The other 41 treebanks state no date (the first six v2.19 newcomers' sentence comments carry
         none — their works' eras, e.g. CronOc's late-13th-c. Roman de Lagrasse or MidGLauRo's
         12th/17th-c. novels, live only in README prose: curated-band candidates, declared not
-        faked; manchu-gdud is reference-grammar examples, undatable)"}
+        faked; manchu-gdud is reference-grammar examples, undatable). The eighteen Uralic
+        treebanks (2026-12-23) mint no date: years sit inside some of their own ids — Erzya
+        AnoshkinV_ValskenjGudok_1936, Moksha …_Moksha-1972-No2, Komi Lattice …_1939_09_10_, IKDP
+        izva19591100, EDT aja_ee199920 — each id scheme different, and the training splits mix
+        in 2018 annotation examples (…_brat_2018), so a reading rule per treebank is a
+        candidate, declared not faked; Lattice's README tables its sources with years
+        (1927–2005)"}
     places: {posture: named, note: "egyptian-pc's place comment (Saqqara, all 3,089 sentences)
         and DIPI's edict site — its sent_id prefix (Girnar, Shahbazgarhi, Kalsi, Mansehra,
         Jaugada, Dhauli; 84 sentences) — ride the UdSentenceDates rows; no other treebank
@@ -74,5 +86,7 @@ sources:
         the Fors de Béarn, Stil the Stil de la justicy, so reading them as find-places would
         mean expanding abbreviations from README edition titles — declared coarseness, kept.
         The ALTM READMEs place both texts in Normandy only in prose (\"medieval legal French
-        from Normandy\"), a region, not a field"}
+        from Normandy\"), a region, not a field. The Uralic treebanks state no place field;
+        IKDP's Izhma Komi and the Nenets recording (a Yamal-dialect speaker, recorded in
+        Moscow, 2017) are README prose"}
     script: {posture: implied}

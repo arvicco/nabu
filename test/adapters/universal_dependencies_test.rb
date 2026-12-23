@@ -28,23 +28,39 @@ class UniversalDependenciesTest < Minitest::Test
     "urn:nabu:ud:classical-chinese-tuecl:lzh_tuecl-ud-test-head50",
     "urn:nabu:ud:coptic-bohairic:cop_bohairic-ud-test-head50",
     "urn:nabu:ud:egyptian-pc:egy_pc-ud-test-head50",
+    "urn:nabu:ud:erzya-jr:myv_jr-ud-test-head20",
+    "urn:nabu:ud:estonian-edt:et_edt-ud-test-head20",
+    "urn:nabu:ud:estonian-ewt:et_ewt-ud-test-head20",
+    "urn:nabu:ud:finnish-ftb:fi_ftb-ud-test-head20",
+    "urn:nabu:ud:finnish-ood:fi_ood-ud-test-head20",
+    "urn:nabu:ud:finnish-pud:fi_pud-ud-test-head20",
+    "urn:nabu:ud:finnish-tdt:fi_tdt-ud-test-head20",
     "urn:nabu:ud:gothic-proiel:got_proiel-ud-test-head50",
     "urn:nabu:ud:greek-proiel:grc_proiel-ud-test-head50",
     "urn:nabu:ud:greek-ptnk:grc_ptnk-ud-test-head50",
     "urn:nabu:ud:guarani-oldtudet:gn_oldtudet-ud-test",
     "urn:nabu:ud:hebrew-ptnk:hbo_ptnk-ud-test-head50",
     "urn:nabu:ud:hittite-hittb:hit_hittb-ud-test-head50",
+    "urn:nabu:ud:hungarian-szeged:hu_szeged-ud-test-head20",
     "urn:nabu:ud:icelandic-icepahc:is_icepahc-ud-dev-head50",
     "urn:nabu:ud:italian-old:it_old-ud-test-head50",
+    "urn:nabu:ud:karelian-kkpp:krl_kkpp-ud-test-head20",
+    "urn:nabu:ud:komi-permyak-uh:koi_uh-ud-test-head20",
+    "urn:nabu:ud:komi-zyrian-ikdp:kpv_ikdp-ud-test-head20",
+    "urn:nabu:ud:komi-zyrian-lattice:kpv_lattice-ud-test-head20",
     "urn:nabu:ud:latin-circse:la_circse-ud-test-slices",
     "urn:nabu:ud:latin-ittb:la_ittb-ud-test-head50+mwt",
     "urn:nabu:ud:latin-llct:la_llct-ud-test-head50",
     "urn:nabu:ud:latin-perseus:la_perseus-ud-test-head50",
     "urn:nabu:ud:latin-udante:la_udante-ud-test-head50",
+    "urn:nabu:ud:livvi-kkpp:olo_kkpp-ud-test-head20",
     "urn:nabu:ud:manchu-gdud:mnc_gdud-ud-test",
     "urn:nabu:ud:middle-armenian-armtdp:axm_armtdp-ud-test",
     "urn:nabu:ud:middle-french-altm:frm_altm-ud-test-head20",
     "urn:nabu:ud:middle-french-profiterole:frm_profiterole-ud-test-head50",
+    "urn:nabu:ud:moksha-jr:mdf_jr-ud-test-head20",
+    "urn:nabu:ud:nenets-tundra:yrk_tundra-ud-test-head20",
+    "urn:nabu:ud:north-sami-giella:sme_giella-ud-test-head20",
     "urn:nabu:ud:old-east-slavic-birchbark:orv_birchbark-ud-test-head50",
     "urn:nabu:ud:old-east-slavic-rnc:orv_rnc-ud-test-head50",
     "urn:nabu:ud:old-east-slavic-ruthenian:orv_ruthenian-ud-test-head50",
@@ -66,11 +82,13 @@ class UniversalDependenciesTest < Minitest::Test
     "urn:nabu:ud:romanian-nonstandard:ro_nonstandard-ud-test-head50",
     "urn:nabu:ud:sanskrit-ufal:sa_ufal-ud-test-head20",
     "urn:nabu:ud:sanskrit-vedic:sa_vedic-ud-test-head50",
+    "urn:nabu:ud:skolt-sami-giellagas:sms_giellagas-ud-test-head20",
     "urn:nabu:ud:swedish-modern:sv_modern-ud-test-head20",
     "urn:nabu:ud:tangut-mica:txg_mica-ud-test-head20",
     "urn:nabu:ud:tupinamba-tudet:tpn_tudet-ud-test-head50",
     "urn:nabu:ud:ukrainian-zhelekhivka:uk_zhelekhivka-ud-test-slices",
-    "urn:nabu:ud:umbrian-ikuvina:xum_ikuvina-ud-test-head20"
+    "urn:nabu:ud:umbrian-ikuvina:xum_ikuvina-ud-test-head20",
+    "urn:nabu:ud:veps-vwt:vep_vwt-ud-test-head20"
   ].freeze
 
   # --- AdapterConformance hooks -------------------------------------------
@@ -698,6 +716,101 @@ class UniversalDependenciesTest < Minitest::Test
     refute first.annotations.key?("speaker"), "the speaker attribution is not a whitelisted comment"
   end
 
+  # The Uralic treebanks of release 2.19 (every fact read at the r2.19 tag;
+  # each master is the tag plus eval.log commits, TDT's README.txt prose
+  # aside): slug => [repo, language, license, license_class, fixture stem,
+  # blocks, README genres, first sent_id, opening of its text]. Languages
+  # are UD's own prefixes, each a registry anchor (fi, et, hu by the
+  # two-letter alias; the rest by identity).
+  URALIC = {
+    "finnish-tdt" => ["UD_Finnish-TDT", "fi", "CC BY-SA 4.0", "attribution", "fi_tdt-ud-test-head20", 20,
+                      %w[news wiki blog legal fiction grammar-examples], "b104.1", "Taas teatteriin"],
+    "finnish-ftb" => ["UD_Finnish-FTB", "fi", "CC BY 4.0", "attribution", "fi_ftb-ud-test-head20", 20,
+                      %w[grammar-examples], "g5il0-7", "kun sais tän groban kuntoon"],
+    "finnish-ood" => ["UD_Finnish-OOD", "fi", "CC BY-SA 4.0", "attribution", "fi_ood-ud-test-head20", 20,
+                      %w[medical web social poetry], "cl001.1", "pitkävuoro"],
+    "finnish-pud" => ["UD_Finnish-PUD", "fi", "CC BY-SA 4.0", "attribution", "fi_pud-ud-test-head20", 20,
+                      %w[news wiki], "n01001011", "”Vaikka Yhdysvaltojen siirtyminen"],
+    "estonian-edt" => ["UD_Estonian-EDT", "et", "CC BY-NC-SA 3.0", "nc", "et_edt-ud-test-head20", 20,
+                       %w[fiction news nonfiction academic], "aja_ee199920_1971", "Palju olulisi komponente"],
+    "estonian-ewt" => ["UD_Estonian-EWT", "et", "CC BY-NC-SA 4.0", "nc", "et_ewt-ud-test-head20", 20,
+                       %w[blog web social], "ewtb1_010703_1", "Tipptennis"],
+    "hungarian-szeged" => ["UD_Hungarian-Szeged", "hu", "CC BY-NC-SA 3.0", "nc", "hu_szeged-ud-test-head20", 20,
+                           %w[news], "test-1", "Az ezredfordulós szilveszter"],
+    "north-sami-giella" => ["UD_North_Sami-Giella", "sme", "CC BY-SA 4.0", "attribution",
+                            "sme_giella-ud-test-head20", 20, %w[nonfiction news], "2", "Stueng háliidii ge"],
+    "skolt-sami-giellagas" => ["UD_Skolt_Sami-Giellagas", "sms", "CC BY-SA 4.0", "attribution",
+                               "sms_giellagas-ud-test-head20", 20, %w[nonfiction news spoken],
+                               "NA2_00635_1az::0:39:13", "Ij kuuʹǩǩ leämmaž mieʹccest"],
+    "veps-vwt" => ["UD_Veps-VWT", "vep", "CC BY-SA 4.0", "attribution", "vep_vwt-ud-test-head20", 20,
+                   %w[grammar-examples], "vepkar_1", "Vepsän mal eläba"],
+    "karelian-kkpp" => ["UD_Karelian-KKPP", "krl", "CC BY-SA 4.0", "attribution", "krl_kkpp-ud-test-head20", 20,
+                        %w[nonfiction news web], "vepkar-1774.1", "“Kalevala” kuččuu ativoih."],
+    "livvi-kkpp" => ["UD_Livvi-KKPP", "olo", "CC BY-SA 4.0", "attribution", "olo_kkpp-ud-test-head20", 20,
+                     %w[nonfiction news web], "vepkar-1820.1", "“Karjalan nuorus” Anuksen piiris"],
+    "erzya-jr" => ["UD_Erzya-JR", "myv", "CC BY-SA 4.0", "attribution", "myv_jr-ud-test-head20", 20,
+                   %w[fiction], "AnoshkinV_ValskenjGudok_1936:0", "Партизантнэ мольсть мельга"],
+    "moksha-jr" => ["UD_Moksha-JR", "mdf", "CC BY-SA 4.0", "attribution", "mdf_jr-ud-test-head20", 20,
+                    %w[nonfiction news], "MishaninaValentina_LiendenyOchkonyasa_Moksha-1972-No2-pp38-39:11",
+                    "Мон седишкада ванондан"],
+    "komi-zyrian-lattice" => ["UD_Komi_Zyrian-Lattice", "kpv", "CC BY-SA 4.0", "attribution",
+                              "kpv_lattice-ud-test-head20", 20, %w[fiction],
+                              "kpv_1-7_Vyl_tujod_1939_09_10_0001.001", "Бур урожай воис таво"],
+    "komi-zyrian-ikdp" => ["UD_Komi_Zyrian-IKDP", "kpv", "CC BY-SA 4.0", "attribution",
+                           "kpv_ikdp-ud-test-head20", 20, %w[spoken],
+                           "kpv_izva19591100-05582_1az-04", "Миян семяын дас морт."],
+    "komi-permyak-uh" => ["UD_Komi_Permyak-UH", "koi", "CC BY-SA 4.0", "attribution", "koi_uh-ud-test-head20", 20,
+                          %w[fiction], "koi_four_battles.196", "Только ылын веськытлань"],
+    "nenets-tundra" => ["UD_Nenets-Tundra", "yrk", "CC BY-SA 4.0", "attribution", "yrk_tundra-ud-test-head20", 20,
+                        %w[spoken], "yrk_s_MapTask_001_1", "<p> марядʼ нёʼ сивня"]
+  }.freeze
+
+  def test_uralic_treebanks_register_and_round_trip
+    treebanks = Nabu::Adapters::UniversalDependencies::TREEBANKS
+    adapter = Nabu::Adapters::UniversalDependencies.new
+    URALIC.each do |slug, (repo, language, license, license_class, stem, blocks, genres, sent_id, opening)|
+      assert_equal ["https://github.com/UniversalDependencies/#{repo}", language, license, license_class],
+                   treebanks.fetch(slug).values_at(:repo, :language, :license, :license_class), slug
+      urn = "urn:nabu:ud:#{slug}:#{stem}"
+      document = adapter.parse(ud_ref(urn))
+      assert_equal blocks, document.size, "#{slug}: sentence blocks in the fixture"
+      assert_equal language, document.language, slug
+      assert_equal license_class, document.license_override, slug
+      assert_equal genres, document.metadata["genres"], "#{slug}: the README Genre line"
+      first = document.passages.first
+      assert_equal "#{urn}:#{sent_id}", first.urn, slug
+      assert first.text.start_with?(Nabu::Normalize.nfc(opening)), "#{slug}: #{first.text}"
+    end
+  end
+
+  # TDT and PUD ship their machine-readable block in README.txt (TDT's
+  # header spelled "--- Machine readable metadata ---"); no README.md
+  # beside it, so the Genre line is read from the .txt.
+  def test_a_readme_txt_genre_line_rides_when_no_readme_md_exists
+    %w[finnish-tdt finnish-pud].each do |slug|
+      refute File.exist?(File.join(FIXTURES, slug, "README.md")), slug
+      assert File.file?(File.join(FIXTURES, slug, "README.txt")), slug
+    end
+    adapter = Nabu::Adapters::UniversalDependencies.new
+    tdt = adapter.parse(ud_ref("urn:nabu:ud:finnish-tdt:fi_tdt-ud-test-head20"))
+    assert_equal %w[news wiki blog legal fiction grammar-examples], tdt.metadata["genres"]
+  end
+
+  # What rides from the Uralic treebanks: PUD's and Nenets's English
+  # sentence translations (text_en, every block), Nenets's Latin
+  # transliteration (translit) and its MapTask doc_title.
+  def test_uralic_translations_and_readings_ride_through
+    adapter = Nabu::Adapters::UniversalDependencies.new
+    pud = adapter.parse(ud_ref("urn:nabu:ud:finnish-pud:fi_pud-ud-test-head20")).passages
+    assert(pud.all? { |passage| passage.annotations.dig("translations", "text_en") })
+
+    nenets = adapter.parse(ud_ref("urn:nabu:ud:nenets-tundra:yrk_tundra-ud-test-head20")).passages
+    first = nenets.first
+    assert first.annotations.dig("translations", "text_en").start_with?("I walked through the gate")
+    assert first.annotations["translit"].start_with?("<p> maŕadʔ ńoʔ")
+    assert_equal "MapTask_001", first.annotations["title"]
+  end
+
   # What rides from the four: the Ukrainian and Swedish newdoc ids (the
   # dating lane's year source), the Ashokan Leiden-bracketed `# orig`
   # reading and the Prakrit MWT compounds, and Manchu's translations (80
@@ -811,7 +924,10 @@ class UniversalDependenciesTest < Minitest::Test
                       old-occitan-cronoc avestan-old
                       prakrit-dipi manchu-gdud swedish-modern ukrainian-zhelekhivka
                       umbrian-ikuvina old-occitan-corag old-french-altm middle-french-altm
-                      sanskrit-ufal latin-circse].freeze
+                      sanskrit-ufal latin-circse
+                      finnish-tdt finnish-ood finnish-pud north-sami-giella skolt-sami-giellagas
+                      veps-vwt karelian-kkpp livvi-kkpp erzya-jr moksha-jr
+                      komi-zyrian-lattice komi-zyrian-ikdp komi-permyak-uh nenets-tundra].freeze
   BARE_SLUGS = %w[ancient-greek-perseus gothic-proiel greek-proiel latin-ittb latin-perseus
                   sanskrit-vedic old-irish-dipsgg].freeze
 
@@ -1299,14 +1415,13 @@ class UniversalDependenciesTest < Minitest::Test
       adapter = ud_pointing_at(upstreams)
       adapter.fetch(workdir)
 
-      # First repo gains a file; the LAST ELEVEN repos each lose their only
-      # treebank file. Re-derived at FIFTY-ONE treebanks (the five v2.19
-      # riders — Umbrian, Gascon, the two Norman legal texts, Pañcatantra):
-      # the guard trips on strictly greater, `doomed > 0.2 × ingestible`,
-      # so 11 > 0.2 × 51 = 10.2 trips while 10 does not — 11 is the new
-      # minimum tripping count (it was 10 at forty-six treebanks).
+      # First repo gains a file; the LAST FIFTEEN repos each lose their only
+      # treebank file. Re-derived at SEVENTY treebanks (the eighteen Uralic
+      # ones): the guard trips on strictly greater, `doomed > 0.2 ×
+      # ingestible`, so 15 > 0.2 × 70 = 14.0 trips while 14 does not — 15
+      # is the new minimum tripping count (it was 11 at fifty-two).
       first = slugs.first
-      doomed = slugs.last(11)
+      doomed = slugs.last(15)
       File.write(File.join(upstreams[first], "new.txt"), "new\n")
       git(upstreams[first], "add", ".")
       git(upstreams[first], "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "grow")
@@ -1324,7 +1439,7 @@ class UniversalDependenciesTest < Minitest::Test
       refute Dir.exist?(File.join(workdir, ".attic"))
 
       report = adapter.fetch(workdir, force: true)
-      assert_includes report.notes, "atticked 11"
+      assert_includes report.notes, "atticked 15"
       doomed.each do |slug|
         assert File.file?(File.join(workdir, ".attic", slug, "#{slug}.conllu")),
                "the attic preserves the <treebank>/<file> shape discover expects"

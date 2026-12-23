@@ -1,0 +1,222 @@
+# sent_id = kpv_izva19591100-05582_1az-04
+# text = Миян семяын дас морт.
+1	Миян	ми	PRON	Pron	Case=Gen|Number=Plur|Person=1|PronType=Prs	2	nmod	_	_
+2	семяын	семя	NOUN	N	Case=Ine|Number=Sing	0	root	_	OrigLang=ru
+3	дас	дас	NUM	Num	Case=Nom|Number=Sing|NumType=Card	4	nummod	_	_
+4	морт	морт	NOUN	N	Case=Nom|Number=Sing	2	nsubj	_	SpaceAfter=No
+5	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = kpv_izva19591100-05582_1az-05
+# text = Бать, мам, сизим чой да ӧтик вок.
+1	Бать	бать	NOUN	N	Case=Nom|Number=Sing	0	root	_	OrigLang=ru|SpaceAfter=No
+2	,	,	PUNCT	CLB	_	3	punct	_	_
+3	мам	мам	NOUN	N	Case=Nom|Number=Sing	1	list	_	OrigLang=ru|SpaceAfter=No
+4	,	,	PUNCT	CLB	_	6	punct	_	_
+5	сизим	сизим	NUM	Num	Case=Nom|Number=Sing|NumType=Card	6	nummod	_	_
+6	чой	чой	NOUN	N	Case=Nom|Number=Sing	1	list	_	_
+7	да	да	CCONJ	CC	_	9	cc	_	OrigLang=ru
+8	ӧтик	ӧтик	NUM	Num	Case=Nom|Number=Sing|NumType=Card	9	nummod	_	_
+9	вок	вок	NOUN	N	Case=Nom|Number=Sing	1	list	_	SpaceAfter=No
+10	.	.	PUNCT	CLB	_	1	punct	_	_
+
+# sent_id = kpv_izva19591100-05582_1az-07
+# text = Мама уджалӧ колхозын.
+1	Мама	мама	NOUN	N	Case=Nom|Number=Sing	2	nsubj	_	OrigLang=ru
+2	уджалӧ	уджавны	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
+3	колхозын	колхоз	NOUN	N	Case=Ine|Number=Sing	2	obl	_	OrigLang=ru|SpaceAfter=No
+4	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = kpv_izva19591100-05582_1az-08
+# text = Куим чой велӧдчӧны колаын.
+1	Куим	куим	NUM	Num	Case=Nom|Number=Sing|NumType=Card	2	nummod	_	_
+2	чой	чой	NOUN	N	Case=Nom|Number=Sing	3	nsubj	_	_
+3	велӧдчӧны	велӧдчыны	VERB	V	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
+4	колаын	кола	NOUN	N	Case=Ine|Number=Sing	3	obl	_	OrigLang=ru|SpaceAfter=No
+5	.	.	PUNCT	CLB	_	3	punct	_	_
+
+# sent_id = kpv_izva19591100-05582_1az-09
+# text = Кык чой ветлӧны детсадэ.
+1	Кык	кык	NUM	Num	Case=Nom|Number=Sing|NumType=Card	2	nummod	_	_
+2	чой	чой	NOUN	N	Case=Nom|Number=Sing	3	nsubj	_	_
+3	ветлӧны	ветлыны	VERB	V	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
+4	детсадэ	детсад	NOUN	N	Case=Ill|Number=Sing	3	obl	_	OrigLang=ru|SpaceAfter=No
+5	.	.	PUNCT	CLB	_	3	punct	_	_
+
+# sent_id = kpv_izva19591100-05582_1az-11
+# text = Миян выйым асланум, керка, мӧс, ыж, кукань.
+1	Миян	ми	PRON	Pron	Case=Gen|Number=Plur|Person=1|PronType=Prs	5	nmod	_	_
+2	выйым	эм	AUX	V	Number=Sing	5	cop	_	_
+3	асланум	ас	PRON	Pron	Case=Gen|Person=1|PronType=Prs|Reflex=Yes	5	nmod	_	SpaceAfter=No
+4	,	,	PUNCT	CLB	_	5	punct	_	_
+5	керка	керка	NOUN	N	Case=Nom|Number=Sing	0	root	_	SpaceAfter=No
+6	,	,	PUNCT	CLB	_	7	punct	_	_
+7	мӧс	мӧс	NOUN	N	Case=Nom|Number=Sing	5	list	_	SpaceAfter=No
+8	,	,	PUNCT	CLB	_	9	punct	_	_
+9	ыж	ыж	NOUN	N	Case=Nom|Number=Sing	5	list	_	SpaceAfter=No
+10	,	,	PUNCT	CLB	_	11	punct	_	_
+11	кукань	кукань	NOUN	N	Case=Nom|Number=Sing	5	list	_	SpaceAfter=No
+12	.	.	PUNCT	CLB	_	5	punct	_	_
+
+# sent_id = kpv_izva19591100-05582_1az-12
+# text = Ми вӧдитам картапель.
+1	Ми	ми	PRON	Pron	Case=Nom|Number=Plur|Person=1|PronType=Prs	2	nsubj	_	_
+2	вӧдитам	вӧдитны	VERB	V	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	_
+3	картапель	картапель	NOUN	N	Case=Nom|Number=Sing	2	obj	_	OrigLang=ru|SpaceAfter=No
+4	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = kpv_izva19591100-05582_1az-13
+# text = Ме эштӧді сизим класс.
+1	Ме	ме	PRON	Pron	Case=Nom|Number=Sing|Person=1|PronType=Prs	2	nsubj	_	_
+2	эштӧді	эштӧдны	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	_
+3	сизим	сизим	NUM	Num	Case=Nom|Number=Sing|NumType=Card	4	nummod	_	_
+4	класс	класс	NOUN	N	Case=Nom|Number=Sing	2	obj	_	OrigLang=ru|SpaceAfter=No
+5	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = kpv_izva19591100-05582_1az-14
+# text = Нӧшта ме эштӧді педучилище.
+1	Нӧшта	нӧшта	ADV	Adv	_	3	advmod	_	_
+2	ме	ме	PRON	Pron	Case=Nom|Number=Sing|Person=1|PronType=Prs	3	nsubj	_	_
+3	эштӧді	эштӧдны	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	_
+4	педучилище	педучилище	NOUN	N	Case=Nom|Number=Sing	3	obj	_	OrigLang=ru|SpaceAfter=No
+5	.	.	PUNCT	CLB	_	3	punct	_	_
+
+# sent_id = kpv_izva19591100-05582_1az-15
+# text = Педучилище бӧрын ме куим во велӧді челядьӧс.
+1	Педучилище	педучилище	NOUN	N	Case=Nom|Number=Sing	6	obl	_	OrigLang=ru
+2	бӧрын	бӧрын	ADP	Po	Case=Ine|Number=Sing	1	case	_	_
+3	ме	ме	PRON	Pron	Case=Nom|Number=Sing|Person=1|PronType=Prs	6	nsubj	_	_
+4	куим	куим	NUM	Num	NumType=Card	5	nummod	_	_
+5	во	во	NOUN	N	Case=Nom|Number=Sing	6	obl	_	_
+6	велӧді	велӧдны	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	_
+7	челядьӧс	челядь	NOUN	N	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=1	6	obj	_	SpaceAfter=No
+8	.	.	PUNCT	CLB	_	6	punct	_	_
+
+# sent_id = kpv_izva19591100-05582_1az-16
+# text = А ӧні ачум велӧдча.
+1	А	а	CCONJ	CC	_	4	cc	_	OrigLang=ru
+2	ӧні	ӧні	ADV	Adv	AdvType=Tim	4	advmod	_	_
+3	ачум	ас	PRON	_	Case=Nom|Person=1|PronType=Prs|Reflex=Yes	4	nmod	_	_
+4	велӧдча	велӧдчыны	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	SpaceAfter=No
+5	.	.	PUNCT	CLB	_	4	punct	_	_
+
+# sent_id = kpv_izva19591100-05582_1az-17
+# text = Всё.
+1	Всё	Всё	PRON	Pron	Number=Sing|PronType=Tot	0	root	_	OrigLang=ru|SpaceAfter=No
+2	.	.	PUNCT	CLB	_	1	punct	_	_
+
+# sent_id = kpv_izva20140325-2-a-004
+# text = Рӧдитчи ме шейсят четвёртэй годын октяб тӧлысе тундраын.
+1	Рӧдитчи	рӧдитчыны	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	OrigLang=ru
+2	ме	ме	PRON	Pron	Case=Nom|Number=Sing|Person=1|PronType=Prs	1	nsubj	_	_
+3	шейсят	шейсят	NUM	Num	Case=Nom|Number=Sing|NumType=Card	4	nummod	_	OrigLang=ru
+4	четвёртэй	четвёртэй	NUM	Num	Case=Nom|Number=Sing|NumType=Ord	5	nummod	_	OrigLang=ru
+5	годын	год	NOUN	N	Case=Ine|Number=Sing	1	obl	_	OrigLang=ru
+6	октяб	октяб	NOUN	N	Case=Nom|Number=Sing	7	nmod	_	OrigLang=ru
+7	тӧлысе	тӧлысь	NOUN	N	Case=Ill|Number=Sing	1	obl	_	_
+8	тундраын	тундра	NOUN	N	Case=Ine|Number=Sing	1	obl	_	OrigLang=ru|SpaceAfter=No
+9	.	.	PUNCT	CLB	_	1	punct	_	_
+
+# sent_id = kpv_izva20140325-2-a-006
+# text = Сэсся велэдчи, быдтіс баб миянумес.
+1	Сэсся	сэсся	ADV	Adv	_	2	advmod	_	_
+2	велэдчи	велӧдчыны	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	SpaceAfter=No
+3	,	,	PUNCT	CLB	_	4	punct	_	_
+4	быдтіс	быдтыны	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	conj	_	_
+5	баб	баб	NOUN	N	Case=Nom|Number=Sing	4	nsubj	_	OrigLang=ru
+6	миянумес	ми	PRON	Pron	Case=Acc|Number=Plur|Person=1|PronType=Prs	4	obj	_	SpaceAfter=No
+7	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = kpv_izva20140325-2-a-007+kpv_izva20140325-2-a-007+kpv_izva20140325-2-a-009
+# text = Десятой класс закончитэм бӧрын, гожемъяснас, правда, быд гожем ветлі родительяс доре тундраа, десятой класс закончитэм бӧрын куим во служиті подводнэй лодка вылын, флотын.
+1	Десятой	десятой	NUM	Num	NumType=Card	2	nummod	_	OrigLang=ru
+2	класс	класс	NOUN	N	Case=Nom|Number=Sing	3	obl	_	OrigLang=ru
+3	закончитэм	закончитны	VERB	V	Case=Nom|Number=Sing|Tense=Past|VerbForm=Vnoun	12	advcl	_	OrigLang=ru
+4	бӧрын	бӧр	ADP	Po	Case=Ine|Number=Sing	3	case	_	SpaceAfter=No
+5	,	,	PUNCT	CLB	_	6	punct	_	_
+6	гожемъяснас	гожем	NOUN	N	Case=Ins|Number=Plur|Number[psor]=Sing|Person[psor]=3	12	obl	_	SpaceAfter=No
+7	,	,	PUNCT	CLB	_	8	punct	_	_
+8	правда	правда	NOUN	N	Case=Nom|Number=Sing	12	parataxis	_	Lang=ru|SpaceAfter=No
+9	,	,	PUNCT	CLB	_	12	punct	_	_
+10	быд	быд	PRON	Pron	PronType=Tot	11	det	_	_
+11	гожем	гожем	NOUN	N	Case=Nom|Number=Sing	12	obl	_	_
+12	ветлі	ветлыны	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	_
+13	родительяс	родитель	NOUN	N	Case=Nom|Number=Plur	12	obl	_	OrigLang=ru
+14	доре	дор	ADP	Po	Case=Ill	13	case	_	_
+15	тундраа	тундра	NOUN	N	Case=Ill|Number=Sing	12	obl	_	OrigLang=ru|SpaceAfter=No
+16	,	,	PUNCT	CLB	_	19	punct	_	_
+17	десятой	десятой	NUM	Num	NumType=Card	18	nummod	_	OrigLang=ru
+18	класс	класс	NOUN	N	Case=Nom|Number=Sing	19	nmod	_	OrigLang=ru
+19	закончитэм	закончитэм	VERB	V	Case=Nom|Number=Sing|Tense=Past|VerbForm=Part	23	advcl	_	OrigLang=ru|Note=Check
+20	бӧрын	бӧр	ADP	Po	Case=Ine|Number=Sing	19	case	_	_
+21	куим	куим	NUM	Num	Case=Nom|Number=Sing|NumType=Card	22	nummod	_	_
+22	во	во	NOUN	N	Case=Nom|Number=Sing	23	obl	_	_
+23	служиті	служитны	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	12	conj	_	OrigLang=ru
+24	подводнэй	подводнӧй	ADJ	A	Case=Nom|Number=Sing	25	amod	_	OrigLang=ru
+25	лодка	лодка	NOUN	N	Case=Nom|Number=Sing	23	obl	_	OrigLang=ru
+26	вылын	вылын	ADP	Po	Case=Ine|Number=Sing	25	case	_	SpaceAfter=No
+27	,	,	PUNCT	CLB	_	28	punct	_	_
+28	флотын	флот	NOUN	N	Case=Ine|Number=Sing	25	conj	_	OrigLang=ru|SpaceAfter=No
+29	.	.	PUNCT	CLB	_	12	punct	_	_
+
+# sent_id = kpv_izva20140325-2-a-010
+# text = Сы бӧрын устроитчи рӧбитны, локті ас сиктэ да.
+1	Сы	сійӧ	PRON	Pron	Case=Nom|Number=Sing|Person=3|PronType=Prs	3	obl	_	_
+2	бӧрын	бӧр	ADP	Po	Case=Ine|Number=Sing	1	case	_	_
+3	устроитчи	устроитчыны	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	OrigLang=ru
+4	рӧбитны	рӧбитны	VERB	V	VerbForm=Inf	3	xcomp	_	OrigLang=ru|SpaceAfter=No
+5	,	,	PUNCT	CLB	_	6	punct	_	_
+6	локті	локны	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	3	parataxis	_	_
+7	ас	ас	ADJ	A	Case=Nom|Number=Sing|PronType=Prs	8	nmod	_	_
+8	сиктэ	сикт	NOUN	N	Case=Ill|Number=Sing	6	obl	_	_
+9	да	да	PART	Pcle	_	8	advmod	_	OrigLang=ru|SpaceAfter=No
+10	.	.	PUNCT	CLB	_	3	punct	_	_
+
+# sent_id = kpv_izva20140325-2-a-011
+# text = Телевидение, ой, телевышка, телестанция вылын рӧбиті кык во.
+1	Телевидение	телевидение	NOUN	N	Case=Nom|Number=Sing	9	obl	_	Lang=ru|SpaceAfter=No
+2	,	,	PUNCT	CLB	_	3	punct	_	_
+3	ой	ой	INTJ	Interj	_	5	discourse	_	SpaceAfter=No
+4	,	,	PUNCT	CLB	_	5	punct	_	_
+5	телевышка	телевышка	NOUN	N	Case=Nom|Number=Sing	1	conj	_	Lang=ru|SpaceAfter=No
+6	,	,	PUNCT	CLB	_	7	punct	_	_
+7	телестанция	телестанция	NOUN	N	Case=Nom|Number=Sing	1	conj	_	Lang=ru
+8	вылын	вылын	ADP	Po	Case=Ine|Number=Sing	7	case	_	_
+9	рӧбиті	рӧбитны	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	OrigLang=ru
+10	кык	кык	NUM	Num	Case=Nom|Number=Sing|NumType=Card	11	nummod	_	_
+11	во	во	NOUN	N	Case=Nom|Number=Sing	9	obl	_	SpaceAfter=No
+12	.	.	PUNCT	CLB	_	9	punct	_	_
+
+# sent_id = kpv_izva20140325-2-a-012
+# text = Сэсся кувсис менам мам.
+1	Сэсся	сэсся	ADV	Adv	_	2	advmod	_	_
+2	кувсис	кувсьыны	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+3	менам	ме	PRON	Pron	Case=Gen|Number=Sing|Person=1|PronType=Prs	4	nmod	_	_
+4	мам	мам	NOUN	N	Case=Nom|Number=Sing	2	nsubj	_	OrigLang=ru|SpaceAfter=No
+5	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = kpv_izva20140325-2-a-013
+# text = И ме петі тундраа ортсасьны аелы.
+# text_en = And I went to help my father at the tundra.
+1	И	и	CCONJ	CC	_	3	mark	_	OrigLang=ru
+2	ме	ме	PRON	Pron	Case=Nom|Number=Sing|Person=1|PronType=Prs	3	nsubj	_	_
+3	петі	петны	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	_
+4	тундраа	тундра	NOUN	N	Case=Ill|Number=Sing	3	obl	_	OrigLang=ru
+5	ортсасьны	ортсасьны	VERB	V	VerbForm=Inf	3	xcomp	_	_
+6	аелы	ай	NOUN	N	Case=Dat|Number=Sing|Number[psor]=Sing|Person[psor]=1	5	obl	_	SpaceAfter=No
+7	.	.	PUNCT	CLB	_	3	punct	_	_
+
+# sent_id = kpv_izva20140325-2-a-014
+# text = Тундраын ветлі сизим во, керка кари аслум вокъяскед, дядьяскед.
+1	Тундраын	тундра	NOUN	N	Case=Ine|Number=Sing	2	obl	_	OrigLang=ru
+2	ветлі	ветлыны	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	_
+3	сизим	сизим	NUM	Num	Case=Nom|Number=Sing|NumType=Card	4	nummod	_	_
+4	во	во	NOUN	N	Case=Nom|Number=Sing	2	nmod	_	SpaceAfter=No
+5	,	,	PUNCT	CLB	_	7	punct	_	_
+6	керка	керка	NOUN	N	Case=Nom|Number=Sing	7	obj	_	_
+7	кари	карны	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	2	parataxis	_	_
+8	аслум	ас	PRON	Pron	Case=Dat|Person=1|PronType=Prs|Reflex=Yes	9	nmod	_	_
+9	вокъяскед	вок	NOUN	N	Case=Com|Number=Plur	7	obl	_	SpaceAfter=No
+10	,	,	PUNCT	CLB	_	11	punct	_	_
+11	дядьяскед	дядь	NOUN	N	Case=Com|Number=Plur	9	conj	_	SpaceAfter=No
+12	.	.	PUNCT	CLB	_	2	punct	_	_
+
