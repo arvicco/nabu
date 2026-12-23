@@ -110,6 +110,16 @@ class LanguagesTest < Minitest::Test
     assert_nil languages.name("unk")
   end
 
+  # ISO's special codes name no language, so a Wiktionary census under them
+  # is a pile of whatever the editors could not code (seen live: und-Latn
+  # read "Northern Ryukyuan" on a Cypriot inscription).
+  def test_census_name_is_never_taken_for_the_special_codes
+    d = dictionary
+    census!(d.id, [["und", "Northern Ryukyuan", 122], ["und-Latn", "Northern Ryukyuan", 5],
+                   ["mis", "Hindustani", 3], ["mul", "Translingual", 2], ["zxx", "Mora", 1]])
+    %w[und und-Latn mis mul zxx].each { |code| assert_nil languages.name(code), code }
+  end
+
   def test_plausible_name_rules
     refute Nabu::Languages.plausible_name?("unknown")
     refute Nabu::Languages.plausible_name?("Latin script")
