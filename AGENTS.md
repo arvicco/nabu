@@ -54,6 +54,7 @@ nothing to serve.
 | `nabu_place` | One ancient place from the held gazetteers, with the library's holdings at that place per source |
 | `nabu_signs` | Cuneiform transliteration resolved token by token into sign identities |
 | `nabu_clarify` | Normalize a partial or misspelled work or passage reference to URNs |
+| `nabu_entity` | Every passage naming a person across the name's forms, with an exact count and its coverage stated |
 | `nabu_status` | Coverage: sources, counts by language and license class, index state |
 
 ## License-class etiquette

@@ -4,7 +4,7 @@ version: 1.9.0
 image: ghcr.io/arvicco/nabu-ancient-corpora:1.9.0
 image_repo: ghcr.io/arvicco/nabu-ancient-corpora
 protocol_version: '2025-11-25'
-tool_count: 14
+tool_count: 15
 tools:
 - name: nabu_search
   title: Search the corpus
@@ -32,6 +32,8 @@ tools:
   title: Cuneiform sign desk
 - name: nabu_clarify
   title: Reference normalizer
+- name: nabu_entity
+  title: Passages naming a person
 - name: nabu_status
   title: Corpus coverage status
 client_config: |-

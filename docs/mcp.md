@@ -2,11 +2,11 @@
 
 `bin/nabu mcp` runs a **Model Context Protocol** server: a read-only,
 conversational surface over your local nabu corpus, spoken to by an AI client
-(Claude Code, Claude Desktop) over stdio. It exposes fourteen tools — search,
+(Claude Code, Claude Desktop) over stdio. It exposes fifteen tools — search,
 read by urn, concordance, cross-source alignment, dictionary lookup, the
 reconstruction walk, intertext (quotation/echo finding), cognates-in-parallel,
 the mined links graph, the place desk, the character card, the cuneiform
-sign desk, the reference normalizer, and coverage —
+sign desk, the reference normalizer, passages naming a person, and coverage —
 so a model can look things up in your texts, quote them, and cite them,
 without any ability to change the collection.
 
@@ -81,7 +81,7 @@ corpus. What you register today is what that surface promises.
 
 ---
 
-## 2. The fourteen tools
+## 2. The fifteen tools
 
 Every passage in every response carries **urn**, **language**, and
 **license_class** (search, concord, align, parallels, similar_to, and links
@@ -720,6 +720,37 @@ with the sign list not on this box the tool answers a graceful state note
 with the sync hint (every other tool byte-identical — the lane-off rule);
 urn mode passes the restricted-exclusion gate.
 
+### `nabu_entity`
+
+Every passage that **names** a person or place, across the name's forms,
+with an exact count — the CLI's `nabu entity NAME`, over the same
+`Query::NameForms`. Three precompiled lanes are unioned by passage (a
+passage in two lanes counts once):
+
+- **marked** — names an edition marks inside its text (the entity index;
+  most Greek and Latin editions mark none), looked up by the name and by
+  every listed form;
+- **lemma** — every passage of a lemmatized text whose lemma layer carries
+  the name, whatever the form (`Κροῖσος` finds `Κροίσου`, `Κροίσῳ`, the
+  vocative `Κροῖσε`);
+- **form** — every other passage holding one of the name's listed `forms`
+  as a whole word, case and accents folded: the form asked plus every form a
+  lemma layer attests for the name.
+
+Arguments: `name` (required; a word of three letters or more), `also` (an
+array of further forms or other-language names of the same person:
+`name: "Κροῖσος", also: ["croesus"]`), `source`, `limit` (default 20, max
+100), `include_restricted`. The payload carries `total`, `documents_total`,
+`lanes` (per-lane passage counts and the number of lemmatized sources),
+`forms`, `covers` and `cannot_cover` — quote them: an unlemmatized text using
+a form no lemma layer attests is missed, another script or language is its
+own name unless given in `also`, and a form matches the name, not the
+person (namesakes count). `documents` lists the documents with the most
+attestations; `passages` the first `limit` in catalog order, each with urn,
+language, license_class, source and its lanes. Restricted classes are
+withheld by default and counted in `withheld`. Authority keys, short
+substrings and type filters stay on the CLI's marked-name desk.
+
 ### `nabu_clarify`
 
 The reference normalizer: a partial, misspelled, or half-remembered work or
@@ -1125,6 +1156,7 @@ Live MCP servers serve the old schema until restarted.
 | Lemma date order | `search --lemma FORM --sort date`, `lemma FORM --earliest N` | `nabu_search` `lemma` + `sort: "date"` — present-only `date` per match, the undated count and the silver caution in the `note` | **added 2026-12-23** (pinned) |
 | Availability semantics after the `wired:` rename (P44-r4) | registry `wired:` drives `list`/`status` visibility | `nabu_status` — sources default to the enabled set; the frozen payload key stays **`enabled`**, mirroring `wired`; no payload byte changed | parity (pinned P44-3: `enabled` key asserted, `"wired"` asserted absent) |
 | The sign desk | `nabu signs URN\|TEXT [--lang] [--dialect etcsl] [--json]` (P53-2) | `nabu_signs` — the same `Query::Signs`, the payload IS the CLI's frozen `--json` contract (one serializer); bounded lines with an honest note; lane-off (no canonical/osl) answers the sync-hint note like the CLI's refusal | **added P53-2** — new tool, read-only; urn mode passes the restricted-exclusion gate |
+| Passages naming a person | `nabu entity NAME [--also NAME …] [--source] [--limit]` (the marked, lemma and form lanes; 2026-12-23) | `nabu_entity` — the same `Query::NameForms`; restricted classes withheld and counted; keys, substrings and `--type` stay CLI-only (the marked-name desk) | **added 2026-12-23** (pinned both sides) |
 | The reference normalizer | `nabu clarify QUERY [--limit]` (2026-10-22; the local desk shows restricted material too) | `nabu_clarify` — `Query::Clarify` over the catalog urn indexes + the fulltext clarify lane | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
 | Parallels score decomposition | `nabu parallels URN --explain [--long]` (2026-10-22: shared rows printed, zero rows counted by status, listed with `--long`) | `nabu_parallels` `explain: true` — `Query::ParallelsExplain` | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
 | Tibetan word-segmented rendering | `nabu show <urn> --segmented` (P54-2) | `nabu_show` `segmented: true` — present-only `segmented` key per passage record (`Query::Show#segmented_text`, one serializer); not-applicable calls carry `segmentation_note` | **added P54-2** (pinned, incl. the flag-off byte-identical case) |

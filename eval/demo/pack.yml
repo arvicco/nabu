@@ -510,6 +510,19 @@ tasks:
           - {is_error: true}
           - {text_includes: no place titled}
 
+  # -- entity ------------------------------------------------------------------
+  - id: entity-greek-pilate
+    difficulty: lookup
+    question: Which passages of the Greek New Testament name Pilate, and how many are there?
+    answer: Every passage holding a form of Πιλᾶτος, counted exactly; the Gospel of John (urn:nabu:sblgnt:john) is among the documents naming him most.
+    steps:
+      - tool: nabu_entity
+        args: {name: Πιλᾶτος}
+        expect:
+          - {path: documents.*.urn, includes: "urn:nabu:sblgnt:john"}
+          - {path: passages, min_size: 1}
+          - {path: cannot_cover, matches: "another script or language"}
+
   # -- links -------------------------------------------------------------------
   - id: links-achemenet-cdli-reference
     difficulty: lookup
