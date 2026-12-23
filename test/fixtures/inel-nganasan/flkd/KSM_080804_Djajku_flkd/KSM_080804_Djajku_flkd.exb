@@ -1,0 +1,996 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<basic-transcription Id="CIDIDC343BC0F-3FB1-B83A-A28D-2E1677FE60DD">
+  <head>
+    <meta-information>
+      <project-name>Nganasan</project-name>
+      <transcription-name>KSM_080804_Djajku_flkd</transcription-name>
+      <referenced-file url="" />
+      <ud-meta-information />
+      <comment />
+      <transcription-convention />
+    </meta-information>
+    <speakertable>
+      <speaker id="KSM">
+        <abbreviation>KSM</abbreviation>
+        <sex value="m" />
+        <languages-used />
+        <l1 />
+        <l2 />
+        <ud-speaker-information />
+        <comment />
+      </speaker>
+    </speakertable>
+  </head>
+  <basic-body>
+    <common-timeline>
+      <tli id="T0" time="12.61286226471467" />
+      <tli id="T1" time="13.385097142371004" type="intp" />
+      <tli id="T2" time="14.495332243479002" type="intp" />
+      <tli id="T3" time="15.328008569309999" type="intp" />
+      <tli id="T4" time="15.97273677920526" />
+      <tli id="T5" time="24.585748431431135" />
+      <tli id="T6" time="24.8827959402081" type="intp" />
+      <tli id="T7" time="25.95544049809864" type="intp" />
+      <tli id="T8" time="26.9386980094983" type="intp" />
+      <tli id="T9" time="27.743181427916205" type="intp" />
+      <tli id="T10" time="28.190116660370595" type="intp" />
+      <tli id="T11" time="28.472269943232746" />
+      <tli id="T12" time="31.139753141226365" />
+      <tli id="T13" time="31.599749494629194" type="intp" />
+      <tli id="T14" time="32.51974220143485" type="intp" />
+      <tli id="T15" time="33.286402790439574" type="intp" />
+      <tli id="T16" time="33.899731261643346" type="intp" />
+      <tli id="T17" time="34.66639185064806" />
+      <tli id="T18" time="35.69305037853265" />
+      <tli id="T19" time="36.925540608030445" type="intp" />
+      <tli id="T20" time="37.35193830295787" />
+      <tli id="T21" time="38.033031828451385" />
+      <tli id="T22" time="38.335468455291" type="intp" />
+      <tli id="T23" time="38.63790508213061" type="intp" />
+      <tli id="T24" time="39.303265661177754" type="intp" />
+      <tli id="T25" time="39.84765158948906" type="intp" />
+      <tli id="T26" time="40.15008821632867" type="intp" />
+      <tli id="T27" time="40.51301216853621" />
+      <tli id="T28" time="41.419671647707" />
+      <tli id="T29" time="42.20416993314215" type="intp" />
+      <tli id="T30" time="42.59641907585972" type="intp" />
+      <tli id="T31" time="43.318382133253664" />
+      <tli id="T32" time="44.026317650323044" />
+      <tli id="T33" time="44.92428805979921" type="intp" />
+      <tli id="T34" time="46.196412806557106" type="intp" />
+      <tli id="T35" time="46.645398011295185" type="intp" />
+      <tli id="T36" time="47.169214083489614" type="intp" />
+      <tli id="T37" time="48.44133883024752" type="intp" />
+      <tli id="T38" time="49.26447837226733" type="intp" />
+      <tli id="T39" time="49.93795617937445" type="intp" />
+      <tli id="T40" time="50.31211051665619" type="intp" />
+      <tli id="T41" time="50.56477815954587" />
+      <tli id="T42" time="52.05958730032898" />
+      <tli id="T43" time="52.58691645328788" type="intp" />
+      <tli id="T44" time="53.56624202306869" />
+      <tli id="T45" time="53.792906892861396" />
+      <tli id="T46" time="54.24779425249759" type="intp" />
+      <tli id="T47" time="54.83264942917271" type="intp" />
+      <tli id="T48" time="55.61245633140619" type="intp" />
+      <tli id="T49" time="56.00235978252294" type="intp" />
+      <tli id="T50" time="56.58721495919805" type="intp" />
+      <tli id="T51" time="56.97711841031479" type="intp" />
+      <tli id="T52" time="57.36702186143153" type="intp" />
+      <tli id="T53" time="57.886893129587186" type="intp" />
+      <tli id="T54" time="58.99161957441796" type="intp" />
+      <tli id="T55" time="59.77142647665144" type="intp" />
+      <tli id="T56" time="60.60440319689274" />
+      <tli id="T57" time="61.30618066510761" />
+      <tli id="T58" time="62.572082579421554" type="intp" />
+      <tli id="T59" time="63.52150901515701" type="intp" />
+      <tli id="T60" time="64.39181658124785" type="intp" />
+      <tli id="T61" time="64.78741092947095" type="intp" />
+      <tli id="T62" time="65.25089632506723" />
+      <tli id="T63" time="65.95947710967536" />
+      <tli id="T64" time="66.9128028855682" />
+      <tli id="T65" time="67.0" />
+    </common-timeline>
+    <tier category="ref" display-name="ref" id="ref" speaker="KSM" type="a">
+      <event end="T4" start="T0">KSM_080804_Djajku_flkd.001</event>
+      <event end="T11" start="T5">KSM_080804_Djajku_flkd.002</event>
+      <event end="T17" start="T12">KSM_080804_Djajku_flkd.003</event>
+      <event end="T20" start="T18">KSM_080804_Djajku_flkd.004</event>
+      <event end="T27" start="T21">KSM_080804_Djajku_flkd.005</event>
+      <event end="T31" start="T28">KSM_080804_Djajku_flkd.006</event>
+      <event end="T41" start="T32">KSM_080804_Djajku_flkd.007</event>
+      <event end="T44" start="T42">KSM_080804_Djajku_flkd.008</event>
+      <event end="T56" start="T45">KSM_080804_Djajku_flkd.009</event>
+      <event end="T62" start="T57">KSM_080804_Djajku_flkd.010</event>
+      <event end="T64" start="T63">KSM_080804_Djajku_flkd.011</event>
+    </tier>
+    <tier category="st" display-name="st" id="st" speaker="KSM" type="a">
+      <event end="T4" start="T0">Дяйкаӈку торки͡атыты дямəрəə бəрəмəну.</event>
+      <event end="T11" start="T5">Ху͡аа касуəдяку ӈəнтукӱмтӱ хуануɁə быӡə бəрə.</event>
+      <event end="T17" start="T12">Ху͡аа касуəдяку ӈəнтукӱтӱ куньди чииɁиӡə.</event>
+      <event end="T20" start="T18">СигиɁинiˀи͡амту хучи.</event>
+      <event end="T27" start="T21">«Тə, тəнə бəурукуӡəм дямəрəə тагə дя».</event>
+      <event end="T31" start="T28">КəсилебтаɁə нётəə туəбсанаˀкумту.</event>
+      <event end="T41" start="T32">Дяйкаӈкурə сигиˀинiˀи͡анты нану, нётəə туəбсанаˀкурааӡу хори͡атыты дямəрəə тагə дя.</event>
+      <event end="T44" start="T42">Тəнiӡə хурсиˀəгəй.</event>
+      <event end="T56" start="T45">Тəнiӡə хурсəди тахари͡абиˀ тəндə дямəрəə дюӡы дерə чӱӱдя сигиˀинiˀи͡амты ногымəбтыɁə ӈəнтукӱгəтəту.</event>
+      <event end="T62" start="T57">Сигиˀинiˀи͡арə хорбуəрааӡу некырууɁə быӡə куньди.</event>
+      <event end="T64" start="T63">Бəлта.</event>
+    </tier>
+    <tier category="ts" display-name="ts" id="ts" speaker="KSM" type="a">
+      <event end="T4" start="T0">Dʼajkaŋku torki͡atɨtɨ dʼamərəə bərəmənu. </event>
+      <event end="T11" start="T5">Hu͡aa kasuədʼəəku ŋəntukümtü hu͡anuɁə bɨðə bərə. </event>
+      <event end="T17" start="T12">Hu͡aa kasuədʼəəku ŋəntukütü kunʼdʼi tʼiiɁiðə. </event>
+      <event end="T20" start="T18">SʼigiɁiniɁi͡amtu hutʼi. </event>
+      <event end="T27" start="T21">«Tə, tənə bəurukuðəm dʼamərəə tagə dʼa». </event>
+      <event end="T31" start="T28">KəsʼilʼəbtaɁə nʼotəə tuəbsanaɁkumtu. </event>
+      <event end="T41" start="T32">Dʼajkaŋkurə sʼigiɁiniɁi͡antɨ nanu, nʼotəə tuəbsanaɁkuraaðu hori͡atɨtɨ dʼamərəə tagə dʼa. </event>
+      <event end="T44" start="T42">Təniðə hursʼiɁəgəj. </event>
+      <event end="T56" start="T45">Təniðə hursədʼi tahari͡abiɁ təndə dʼamərəə dʼüðɨ dʼerə tʼüüdʼa sʼigiɁiniɁi͡amtɨ nogɨməbtɨɁə ŋəntukügətətu. </event>
+      <event end="T62" start="T57">SʼigiɁiniɁi͡arə horbuəraaðu (lʼekəruuɁə) bɨðə kunʼdʼi. </event>
+      <event end="T64" start="T63">Bəlta. </event>
+    </tier>
+    <tier category="tx" display-name="tx" id="tx" speaker="KSM" type="t">
+      <event end="T1" start="T0">Dʼajkaŋku </event>
+      <event end="T2" start="T1">torki͡atɨtɨ </event>
+      <event end="T3" start="T2">dʼamərəə </event>
+      <event end="T4" start="T3">bərəmənu. </event>
+      <event end="T6" start="T5">Hu͡aa </event>
+      <event end="T7" start="T6">kasuədʼəəku </event>
+      <event end="T8" start="T7">ŋəntukümtü </event>
+      <event end="T9" start="T8">hu͡anuɁə </event>
+      <event end="T10" start="T9">bɨðə </event>
+      <event end="T11" start="T10">bərə. </event>
+      <event end="T13" start="T12">Hu͡aa </event>
+      <event end="T14" start="T13">kasuədʼəəku </event>
+      <event end="T15" start="T14">ŋəntukütü </event>
+      <event end="T16" start="T15">kunʼdʼi </event>
+      <event end="T17" start="T16">tʼiiɁiðə. </event>
+      <event end="T19" start="T18">SʼigiɁiniɁi͡amtu </event>
+      <event end="T20" start="T19">hutʼi. </event>
+      <event end="T22" start="T21">“Tə, </event>
+      <event end="T23" start="T22">tənə </event>
+      <event end="T24" start="T23">bəurukuðəm </event>
+      <event end="T25" start="T24">dʼamərəə </event>
+      <event end="T26" start="T25">tagə </event>
+      <event end="T27" start="T26">dʼa”. </event>
+      <event end="T29" start="T28">KəsʼilʼəbtaɁə </event>
+      <event end="T30" start="T29">nʼotəə </event>
+      <event end="T31" start="T30">tuəbsanaɁkumtu. </event>
+      <event end="T33" start="T32">Dʼajkaŋkurə </event>
+      <event end="T34" start="T33">sʼigiɁiniɁi͡antɨ </event>
+      <event end="T35" start="T34">nanu, </event>
+      <event end="T36" start="T35">nʼotəə </event>
+      <event end="T37" start="T36">tuəbsanaɁkuraaðu </event>
+      <event end="T38" start="T37">hori͡atɨtɨ </event>
+      <event end="T39" start="T38">dʼamərəə </event>
+      <event end="T40" start="T39">tagə </event>
+      <event end="T41" start="T40">dʼa. </event>
+      <event end="T43" start="T42">Təniðə </event>
+      <event end="T44" start="T43">hursʼiɁəgəj. </event>
+      <event end="T46" start="T45">Təniðə </event>
+      <event end="T47" start="T46">hursədʼi </event>
+      <event end="T48" start="T47">tahari͡abiɁ </event>
+      <event end="T49" start="T48">təndə </event>
+      <event end="T50" start="T49">dʼamərəə </event>
+      <event end="T51" start="T50">dʼüðɨ </event>
+      <event end="T52" start="T51">dʼerə </event>
+      <event end="T53" start="T52">tʼüüdʼa </event>
+      <event end="T54" start="T53">sʼigiɁiniɁi͡amtɨ </event>
+      <event end="T55" start="T54">nogɨməbtɨɁə </event>
+      <event end="T56" start="T55">ŋəntukügətətu. </event>
+      <event end="T58" start="T57">SʼigiɁiniɁi͡arə </event>
+      <event end="T59" start="T58">horbuəraaðu </event>
+      <event end="T60" start="T59">(lʼekəruuɁə) </event>
+      <event end="T61" start="T60">bɨðə </event>
+      <event end="T62" start="T61">kunʼdʼi. </event>
+      <event end="T64" start="T63">Bəlta. </event>
+    </tier>
+    <tier category="mb" display-name="mb" id="mb" speaker="KSM" type="a">
+      <event end="T1" start="T0">dʼajka-ŋku</event>
+      <event end="T2" start="T1">torki͡atɨ-tɨ</event>
+      <event end="T3" start="T2">dʼam-ə-rəə</event>
+      <event end="T4" start="T3">bərə-mənu</event>
+      <event end="T6" start="T5">hu͡aa</event>
+      <event end="T7" start="T6">kasuə-dʼəə-ku</event>
+      <event end="T8" start="T7">ŋəntu-kü-mtü</event>
+      <event end="T9" start="T8">hu͡an-u-Ɂə</event>
+      <event end="T10" start="T9">bɨð-ə</event>
+      <event end="T11" start="T10">bərə</event>
+      <event end="T13" start="T12">hu͡aa</event>
+      <event end="T14" start="T13">kasuə-dʼəə-ku</event>
+      <event end="T15" start="T14">ŋəntu-kü-tü</event>
+      <event end="T16" start="T15">kunʼdʼi</event>
+      <event end="T17" start="T16">tʼii-Ɂi-ðə</event>
+      <event end="T19" start="T18">SʼigiɁiniɁi͡a-mtu</event>
+      <event end="T20" start="T19">hu-tʼi</event>
+      <event end="T22" start="T21">tə</event>
+      <event end="T23" start="T22">tənə</event>
+      <event end="T24" start="T23">bəu-ru-ku-ðəm</event>
+      <event end="T25" start="T24">dʼam-ə-rəə</event>
+      <event end="T26" start="T25">tagə</event>
+      <event end="T27" start="T26">dʼa</event>
+      <event end="T29" start="T28">Kəsʼilʼə-bta-Ɂə</event>
+      <event end="T30" start="T29">nʼotə-ə</event>
+      <event end="T31" start="T30">tuəbsan-a-Ɂku-mtu</event>
+      <event end="T33" start="T32">dʼajka-ŋku-rə</event>
+      <event end="T34" start="T33">sʼigiɁiniɁi͡a-ntɨ</event>
+      <event end="T35" start="T34">nanu</event>
+      <event end="T36" start="T35">nʼotə-ə</event>
+      <event end="T37" start="T36">tuəbsan-a-Ɂku-raa-ðu</event>
+      <event end="T38" start="T37">hori͡atɨ-tɨ</event>
+      <event end="T39" start="T38">dʼam-ə-rəə</event>
+      <event end="T40" start="T39">tagə</event>
+      <event end="T41" start="T40">dʼa</event>
+      <event end="T43" start="T42">təni-ðə</event>
+      <event end="T44" start="T43">hursʼi-Ɂə-gəj</event>
+      <event end="T46" start="T45">təni-ðə</event>
+      <event end="T47" start="T46">hursə-dʼi</event>
+      <event end="T48" start="T47">tahari͡abiɁ</event>
+      <event end="T49" start="T48">təndə</event>
+      <event end="T50" start="T49">dʼam-ə-rəə</event>
+      <event end="T51" start="T50">dʼüðɨ</event>
+      <event end="T52" start="T51">dʼer-ə</event>
+      <event end="T53" start="T52">tʼüü-dʼa</event>
+      <event end="T54" start="T53">sʼigiɁiniɁi͡a-mtɨ</event>
+      <event end="T55" start="T54">nogɨ-məbtɨ-Ɂə</event>
+      <event end="T56" start="T55">ŋəntu-kü-gətə-tu</event>
+      <event end="T58" start="T57">SʼigiɁiniɁi͡a-rə</event>
+      <event end="T59" start="T58">horbuə-raa-ðu</event>
+      <event end="T60" start="T59">lʼekəruu-Ɂə</event>
+      <event end="T61" start="T60">bɨð-ə</event>
+      <event end="T62" start="T61">kunʼdʼi</event>
+      <event end="T64" start="T63">bəlta</event>
+    </tier>
+    <tier category="mp" display-name="mp" id="mp" speaker="KSM" type="a">
+      <event end="T1" start="T0">Dʼajku-Ɂku</event>
+      <event end="T2" start="T1">torki͡atɨ-ntu</event>
+      <event end="T3" start="T2">dʼam-ə-rəə</event>
+      <event end="T4" start="T3">bərə-mənu</event>
+      <event end="T6" start="T5">hu͡aa</event>
+      <event end="T7" start="T6">kasu-dʼəə-Ɂku</event>
+      <event end="T8" start="T7">ŋəntuj-Ɂku-mtu</event>
+      <event end="T9" start="T8">hu͡an-ə-Ɂə</event>
+      <event end="T10" start="T9">bɨt-ə</event>
+      <event end="T11" start="T10">bərə</event>
+      <event end="T13" start="T12">hu͡aa</event>
+      <event end="T14" start="T13">kasu-dʼəə-Ɂku</event>
+      <event end="T15" start="T14">ŋəntuj-Ɂku-ntu</event>
+      <event end="T16" start="T15">kunsɨ</event>
+      <event end="T17" start="T16">tʼiə-Ɂə-təᶜ</event>
+      <event end="T19" start="T18">sʼigiɁiniɁi͡a-mtu</event>
+      <event end="T20" start="T19">huj-ntu</event>
+      <event end="T22" start="T21">tə</event>
+      <event end="T23" start="T22">tənə</event>
+      <event end="T24" start="T23">bəə-ru-ku-təm</event>
+      <event end="T25" start="T24">dʼam-ə-rəə</event>
+      <event end="T26" start="T25">takə</event>
+      <event end="T27" start="T26">dʼa</event>
+      <event end="T29" start="T28">kəsʼilʼə-btu-Ɂə</event>
+      <event end="T30" start="T29">nʼotə-ə</event>
+      <event end="T31" start="T30">tuəbsa-ə-Ɂku-mtu</event>
+      <event end="T33" start="T32">Dʼajku-Ɂku-rə</event>
+      <event end="T34" start="T33">sʼigiɁiniɁi͡a-ntu</event>
+      <event end="T35" start="T34">nanu</event>
+      <event end="T36" start="T35">nʼotə-ə</event>
+      <event end="T37" start="T36">tuəbsa-ə-Ɂku-raa-tu</event>
+      <event end="T38" start="T37">hori͡atɨ-ntu</event>
+      <event end="T39" start="T38">dʼam-ə-rəə</event>
+      <event end="T40" start="T39">takə</event>
+      <event end="T41" start="T40">dʼa</event>
+      <event end="T43" start="T42">təni-tə</event>
+      <event end="T44" start="T43">hursə-Ɂə-kəj</event>
+      <event end="T46" start="T45">təni-tə</event>
+      <event end="T47" start="T46">hursə-sa</event>
+      <event end="T48" start="T47">tahari͡abiɁ</event>
+      <event end="T49" start="T48">təti</event>
+      <event end="T50" start="T49">dʼam-ə-rəə</event>
+      <event end="T51" start="T50">dʼütɨ</event>
+      <event end="T52" start="T51">dʼer-ə</event>
+      <event end="T53" start="T52">tʼüü-sa</event>
+      <event end="T54" start="T53">sʼigiɁiniɁi͡a-mtu</event>
+      <event end="T55" start="T54">nokə-məbtu-Ɂə</event>
+      <event end="T56" start="T55">ŋəntuj-Ɂku-kəᶜtə-ntu</event>
+      <event end="T58" start="T57">sʼigiɁiniɁi͡a-rə</event>
+      <event end="T59" start="T58">horbu-raa-tu</event>
+      <event end="T60" start="T59">lʼekəruə-Ɂə</event>
+      <event end="T61" start="T60">bɨt-ə</event>
+      <event end="T62" start="T61">kunsɨ</event>
+      <event end="T64" start="T63">bəlta</event>
+    </tier>
+    <tier category="ge" display-name="ge" id="ge" speaker="KSM" type="a">
+      <event end="T1" start="T0">Dyaiku-DIM</event>
+      <event end="T2" start="T1">run.and.hop-PRS.[3SG.S]</event>
+      <event end="T3" start="T2">sea-EP-ADJZ.[GEN.SG]</event>
+      <event end="T4" start="T3">edge-PROL.SG</event>
+      <event end="T6" start="T5">wood.[GEN.SG]</event>
+      <event end="T7" start="T6">bark-ANT-DIM</event>
+      <event end="T8" start="T7">boat-DIM-ACC.SG.3SG</event>
+      <event end="T9" start="T8">put-EP-PF.[3SG.S]</event>
+      <event end="T10" start="T9">water-EP.[GEN.SG]</event>
+      <event end="T11" start="T10">bank.[LAT.ADV1]</event>
+      <event end="T13" start="T12">wood.[GEN.SG]</event>
+      <event end="T14" start="T13">bark-ANT-DIM</event>
+      <event end="T15" start="T14">boat-DIM-GEN.SG.3SG</event>
+      <event end="T16" start="T15">inside.[LAT.ADV1]</event>
+      <event end="T17" start="T16">get.in-PF-3SG.MD</event>
+      <event end="T19" start="T18">woman.ogre-ACC.SG.3SG</event>
+      <event end="T20" start="T19">call-PRS.[3SG.S]</event>
+      <event end="T22" start="T21">well</event>
+      <event end="T23" start="T22">PRO2SG.[ACC.SG]</event>
+      <event end="T24" start="T23">get.across-CAUS-IMP-1SG.S</event>
+      <event end="T25" start="T24">sea-EP-ADJZ.[GEN.SG]</event>
+      <event end="T26" start="T25">rear.side.[GEN.SG]</event>
+      <event end="T27" start="T26">ALL</event>
+      <event end="T29" start="T28">grip-CAUS-PF.[3SG.S]</event>
+      <event end="T30" start="T29">grass-ADJZ.[ACC.SG]</event>
+      <event end="T31" start="T30">oar-EP-DIM-ACC.SG.3SG</event>
+      <event end="T33" start="T32">Dyaiku-DIM-NOM.SG.2SG</event>
+      <event end="T34" start="T33">woman.ogre-GEN.SG.3SG</event>
+      <event end="T35" start="T34">with</event>
+      <event end="T36" start="T35">grass-ADJZ.[NOM.SG]</event>
+      <event end="T37" start="T36">oar-EP-DIM-LIM-NOM.SG.3SG</event>
+      <event end="T38" start="T37">%wag.quickly-PRS.[3SG.S]</event>
+      <event end="T39" start="T38">sea-EP-ADJZ.[GEN.SG]</event>
+      <event end="T40" start="T39">rear.side.[GEN.SG]</event>
+      <event end="T41" start="T40">ALL</event>
+      <event end="T43" start="T42">there-ABL.ADV</event>
+      <event end="T44" start="T43">come.back-PF-3DU.S</event>
+      <event end="T46" start="T45">there-ABL.ADV</event>
+      <event end="T47" start="T46">come.back-INF</event>
+      <event end="T48" start="T47">now</event>
+      <event end="T49" start="T48">that.[GEN.SG]</event>
+      <event end="T50" start="T49">sea-EP-ADJZ.[GEN.SG]</event>
+      <event end="T51" start="T50">interval.[GEN.SG]</event>
+      <event end="T52" start="T51">middle-EP.[LAT.ADV1]</event>
+      <event end="T53" start="T52">reach-INF</event>
+      <event end="T54" start="T53">woman.ogre-ACC.SG.3SG</event>
+      <event end="T55" start="T54">push-DRV-PF.[3SG.S]</event>
+      <event end="T56" start="T55">boat-DIM-ABL.SG-OBL.3SG</event>
+      <event end="T58" start="T57">woman.ogre-NOM.SG.2SG</event>
+      <event end="T59" start="T58">foam-LIM-NOM.SG.3SG</event>
+      <event end="T60" start="T59">%%-PF.[3SG.S]</event>
+      <event end="T61" start="T60">water-EP.[GEN.SG]</event>
+      <event end="T62" start="T61">inside.[LAT.ADV1]</event>
+      <event end="T64" start="T63">all.[NOM.SG]</event>
+    </tier>
+    <tier category="gr" display-name="gr" id="gr" speaker="KSM" type="a">
+      <event end="T1" start="T0">Дяйку-DIM</event>
+      <event end="T2" start="T1">бежать_припрыгивая-PRS.[3SG.S]</event>
+      <event end="T3" start="T2">море-EP-ADJZ.[GEN.SG]</event>
+      <event end="T4" start="T3">край-PROL.SG</event>
+      <event end="T6" start="T5">дерево.[GEN.SG]</event>
+      <event end="T7" start="T6">кора-ANT-DIM</event>
+      <event end="T8" start="T7">лодка-DIM-ACC.SG.3SG</event>
+      <event end="T9" start="T8">положить-EP-PF.[3SG.S]</event>
+      <event end="T10" start="T9">вода-EP.[GEN.SG]</event>
+      <event end="T11" start="T10">берег.[LAT.ADV1]</event>
+      <event end="T13" start="T12">дерево.[GEN.SG]</event>
+      <event end="T14" start="T13">кора-ANT-DIM</event>
+      <event end="T15" start="T14">лодка-DIM-GEN.SG.3SG</event>
+      <event end="T16" start="T15">внутренность.[LAT.ADV1]</event>
+      <event end="T17" start="T16">залезть-PF-3SG.MD</event>
+      <event end="T19" start="T18">людоедка-ACC.SG.3SG</event>
+      <event end="T20" start="T19">звать-PRS.[3SG.S]</event>
+      <event end="T22" start="T21">ну</event>
+      <event end="T23" start="T22">PRO2SG.[ACC.SG]</event>
+      <event end="T24" start="T23">переправиться-CAUS-IMP-1SG.S</event>
+      <event end="T25" start="T24">море-EP-ADJZ.[GEN.SG]</event>
+      <event end="T26" start="T25">задняя.сторона.[GEN.SG]</event>
+      <event end="T27" start="T26">ALL</event>
+      <event end="T29" start="T28">схватить-CAUS-PF.[3SG.S]</event>
+      <event end="T30" start="T29">трава-ADJZ.[ACC.SG]</event>
+      <event end="T31" start="T30">весло-EP-DIM-ACC.SG.3SG</event>
+      <event end="T33" start="T32">Дяйку-DIM-NOM.SG.2SG</event>
+      <event end="T34" start="T33">людоедка-GEN.SG.3SG</event>
+      <event end="T35" start="T34">с</event>
+      <event end="T36" start="T35">трава-ADJZ.[NOM.SG]</event>
+      <event end="T37" start="T36">весло-EP-DIM-LIM-NOM.SG.3SG</event>
+      <event end="T38" start="T37">%быстро.махать-PRS.[3SG.S]</event>
+      <event end="T39" start="T38">море-EP-ADJZ.[GEN.SG]</event>
+      <event end="T40" start="T39">задняя.сторона.[GEN.SG]</event>
+      <event end="T41" start="T40">ALL</event>
+      <event end="T43" start="T42">там-ABL.ADV</event>
+      <event end="T44" start="T43">вернуться-PF-3DU.S</event>
+      <event end="T46" start="T45">там-ABL.ADV</event>
+      <event end="T47" start="T46">вернуться-INF</event>
+      <event end="T48" start="T47">теперь</event>
+      <event end="T49" start="T48">тот.[GEN.SG]</event>
+      <event end="T50" start="T49">море-EP-ADJZ.[GEN.SG]</event>
+      <event end="T51" start="T50">промежуток.[GEN.SG]</event>
+      <event end="T52" start="T51">середина-EP.[LAT.ADV1]</event>
+      <event end="T53" start="T52">добраться-INF</event>
+      <event end="T54" start="T53">людоедка-ACC.SG.3SG</event>
+      <event end="T55" start="T54">толкнуть-DRV-PF.[3SG.S]</event>
+      <event end="T56" start="T55">лодка-DIM-ABL.SG-OBL.3SG</event>
+      <event end="T58" start="T57">людоедка-NOM.SG.2SG</event>
+      <event end="T59" start="T58">пена-LIM-NOM.SG.3SG</event>
+      <event end="T60" start="T59">%%-PF.[3SG.S]</event>
+      <event end="T61" start="T60">вода-EP.[GEN.SG]</event>
+      <event end="T62" start="T61">внутренность.[LAT.ADV1]</event>
+      <event end="T64" start="T63">все.[NOM.SG]</event>
+    </tier>
+    <tier category="mc" display-name="mc" id="mc" speaker="KSM" type="a">
+      <event end="T1" start="T0"><![CDATA[npr-n>n]]></event>
+      <event end="T2" start="T1">v-v:tense.[v:pn]</event>
+      <event end="T3" start="T2"><![CDATA[n-ins-v>adj.[n:case]]]></event>
+      <event end="T4" start="T3">reln-n:case</event>
+      <event end="T6" start="T5">n.[n:case]</event>
+      <event end="T7" start="T6"><![CDATA[n-n>n-n>n]]></event>
+      <event end="T8" start="T7"><![CDATA[n-n>n-n:case.poss]]></event>
+      <event end="T9" start="T8">v-ins-v:tense.[v:pn]</event>
+      <event end="T10" start="T9">n-ins.[n:case]</event>
+      <event end="T11" start="T10">reln.[adv:case]</event>
+      <event end="T13" start="T12">n.[n:case]</event>
+      <event end="T14" start="T13"><![CDATA[n-n>n-n>n]]></event>
+      <event end="T15" start="T14"><![CDATA[n-n>n-n:case.poss]]></event>
+      <event end="T16" start="T15">reln.[adv:case]</event>
+      <event end="T17" start="T16">v-v:tense-v:pn</event>
+      <event end="T19" start="T18">n-n:case.poss</event>
+      <event end="T20" start="T19">v-v:tense.[v:pn]</event>
+      <event end="T22" start="T21">intj</event>
+      <event end="T23" start="T22">pers.[n:case]</event>
+      <event end="T24" start="T23"><![CDATA[v-v>v-v:mood-v:pn]]></event>
+      <event end="T25" start="T24"><![CDATA[n-ins-v>adj.[n:case]]]></event>
+      <event end="T26" start="T25">reln.[n:case]</event>
+      <event end="T27" start="T26">pp</event>
+      <event end="T29" start="T28"><![CDATA[v-v>v-v:tense.[v:pn]]]></event>
+      <event end="T30" start="T29"><![CDATA[n-n>adj.[n:case]]]></event>
+      <event end="T31" start="T30"><![CDATA[n-ins-n>n-n:case.poss]]></event>
+      <event end="T33" start="T32"><![CDATA[npr-n>n-n:case.poss]]></event>
+      <event end="T34" start="T33">n-n:case.poss</event>
+      <event end="T35" start="T34">pp</event>
+      <event end="T36" start="T35"><![CDATA[n-n>adj.[n:case]]]></event>
+      <event end="T37" start="T36"><![CDATA[n-ins-n>n-cl-n:case.poss]]></event>
+      <event end="T38" start="T37">v-v:tense.[v:pn]</event>
+      <event end="T39" start="T38"><![CDATA[n-ins-v>adj.[n:case]]]></event>
+      <event end="T40" start="T39">reln.[n:case]</event>
+      <event end="T41" start="T40">pp</event>
+      <event end="T43" start="T42">demadv-adv:case</event>
+      <event end="T44" start="T43">v-v:tense-v:pn</event>
+      <event end="T46" start="T45">demadv-adv:case</event>
+      <event end="T47" start="T46"><![CDATA[v-v>cvb]]></event>
+      <event end="T48" start="T47">adv</event>
+      <event end="T49" start="T48">dempro.[n:case]</event>
+      <event end="T50" start="T49"><![CDATA[n-ins-v>adj.[n:case]]]></event>
+      <event end="T51" start="T50">n.[n:case]</event>
+      <event end="T52" start="T51">reln-ins.[adv:case]</event>
+      <event end="T53" start="T52"><![CDATA[v-v>cvb]]></event>
+      <event end="T54" start="T53">n-n:case.poss</event>
+      <event end="T55" start="T54"><![CDATA[v-v>v-v:tense.[v:pn]]]></event>
+      <event end="T56" start="T55"><![CDATA[n-n>n-n:case-infl:poss]]></event>
+      <event end="T58" start="T57">n-n:case.poss</event>
+      <event end="T59" start="T58">n-cl-n:case.poss</event>
+      <event end="T60" start="T59">v-v:tense.[v:pn]</event>
+      <event end="T61" start="T60">n-ins.[n:case]</event>
+      <event end="T62" start="T61">reln.[adv:case]</event>
+      <event end="T64" start="T63">n.[n:case]</event>
+    </tier>
+    <tier category="ps" display-name="ps" id="ps" speaker="KSM" type="a">
+      <event end="T1" start="T0">npr</event>
+      <event end="T2" start="T1">v</event>
+      <event end="T3" start="T2">n</event>
+      <event end="T4" start="T3">reln</event>
+      <event end="T6" start="T5">n</event>
+      <event end="T7" start="T6">n</event>
+      <event end="T8" start="T7">n</event>
+      <event end="T9" start="T8">v</event>
+      <event end="T10" start="T9">n</event>
+      <event end="T11" start="T10">reln</event>
+      <event end="T13" start="T12">n</event>
+      <event end="T14" start="T13">n</event>
+      <event end="T15" start="T14">n</event>
+      <event end="T16" start="T15">reln</event>
+      <event end="T17" start="T16">v</event>
+      <event end="T19" start="T18">npr</event>
+      <event end="T20" start="T19">v</event>
+      <event end="T22" start="T21">intj</event>
+      <event end="T23" start="T22">pers</event>
+      <event end="T24" start="T23">v</event>
+      <event end="T25" start="T24">n</event>
+      <event end="T26" start="T25">reln</event>
+      <event end="T27" start="T26">pp</event>
+      <event end="T29" start="T28">v</event>
+      <event end="T30" start="T29">adj</event>
+      <event end="T31" start="T30">n</event>
+      <event end="T33" start="T32">npr</event>
+      <event end="T34" start="T33">npr</event>
+      <event end="T35" start="T34">pp</event>
+      <event end="T36" start="T35">adj</event>
+      <event end="T37" start="T36">n</event>
+      <event end="T38" start="T37">v</event>
+      <event end="T39" start="T38">npr</event>
+      <event end="T40" start="T39">reln</event>
+      <event end="T41" start="T40">pp</event>
+      <event end="T43" start="T42">adv</event>
+      <event end="T44" start="T43">v</event>
+      <event end="T46" start="T45">adv</event>
+      <event end="T47" start="T46">cvb</event>
+      <event end="T48" start="T47">adv</event>
+      <event end="T49" start="T48">pro</event>
+      <event end="T50" start="T49">n</event>
+      <event end="T51" start="T50">n</event>
+      <event end="T52" start="T51">reln</event>
+      <event end="T53" start="T52">cvb</event>
+      <event end="T54" start="T53">npr</event>
+      <event end="T55" start="T54">v</event>
+      <event end="T56" start="T55">n</event>
+      <event end="T58" start="T57">npr</event>
+      <event end="T59" start="T58">n</event>
+      <event end="T60" start="T59">v</event>
+      <event end="T61" start="T60">n</event>
+      <event end="T62" start="T61">reln</event>
+      <event end="T64" start="T63">n</event>
+    </tier>
+    <tier category="SyF" display-name="SyF" id="SyF" speaker="KSM" type="a">
+      <event end="T1" start="T0">np.h:S</event>
+      <event end="T2" start="T1">v:pred</event>
+      <event end="T8" start="T7">np:O</event>
+      <event end="T9" start="T8">0.3.h:S v:pred</event>
+      <event end="T17" start="T16">0.3.h:S v:pred</event>
+      <event end="T19" start="T18">np.h:O</event>
+      <event end="T20" start="T19">0.3.h:S v:pred</event>
+      <event end="T23" start="T22">pro.h:O</event>
+      <event end="T24" start="T23">0.1.h:S v:pred</event>
+      <event end="T29" start="T28">0.3.h:S v:pred</event>
+      <event end="T31" start="T30">np:O</event>
+      <event end="T33" start="T32">np.h:S</event>
+      <event end="T38" start="T37">0.3.h:S v:pred</event>
+      <event end="T44" start="T43">0.3.h:S v:pred</event>
+      <event end="T47" start="T45">s:adv</event>
+      <event end="T53" start="T48">s:adv</event>
+      <event end="T54" start="T53">np.h:O</event>
+      <event end="T55" start="T54">0.3.h:S v:pred</event>
+      <event end="T58" start="T57">np.h:S</event>
+      <event end="T60" start="T59">v:pred</event>
+    </tier>
+    <tier category="SeR" display-name="SeR" id="SeR" speaker="KSM" type="a">
+      <event end="T1" start="T0">np.h:A</event>
+      <event end="T3" start="T2">np:Poss</event>
+      <event end="T4" start="T3">np:Path</event>
+      <event end="T8" start="T7">np:P</event>
+      <event end="T9" start="T8">0.3.h:A</event>
+      <event end="T10" start="T9">pp:G</event>
+      <event end="T15" start="T14">pp:G</event>
+      <event end="T17" start="T16">0.3.h:A</event>
+      <event end="T19" start="T18">np.h:P</event>
+      <event end="T20" start="T19">0.3.h:A</event>
+      <event end="T23" start="T22">pro.h:P</event>
+      <event end="T24" start="T23">0.1.h:A</event>
+      <event end="T26" start="T25">pp:G</event>
+      <event end="T29" start="T28">0.3.h:A</event>
+      <event end="T31" start="T30">np:P</event>
+      <event end="T33" start="T32">np.h:A</event>
+      <event end="T34" start="T33">pp:Com</event>
+      <event end="T39" start="T38">np:Poss</event>
+      <event end="T40" start="T39">pp:G</event>
+      <event end="T44" start="T43">0.3.h:A</event>
+      <event end="T50" start="T49">np:Poss</event>
+      <event end="T51" start="T50">pp:G</event>
+      <event end="T54" start="T53">np.h:P</event>
+      <event end="T55" start="T54">0.3.h:A</event>
+      <event end="T58" start="T57">np.h:P</event>
+      <event end="T61" start="T60">pp:G</event>
+    </tier>
+    <tier category="IST" display-name="IST" id="IST" speaker="KSM" type="a">
+      <event end="T19" start="T18">new</event>
+      <event end="T20" start="T19">0.quot-sp</event>
+      <event end="T23" start="T22">giv-active-Q</event>
+      <event end="T24" start="T23">0.giv-active-Q</event>
+      <event end="T25" start="T24">giv-active-Q</event>
+      <event end="T29" start="T28">0.giv-active</event>
+      <event end="T31" start="T30">new</event>
+      <event end="T33" start="T32">giv-active</event>
+      <event end="T34" start="T33">giv-active</event>
+      <event end="T37" start="T36">giv-active</event>
+      <event end="T39" start="T38">giv-active</event>
+      <event end="T43" start="T42">giv-active-sit</event>
+      <event end="T44" start="T43">0.giv-active</event>
+      <event end="T46" start="T45">giv-active</event>
+      <event end="T50" start="T48">giv-active</event>
+      <event end="T54" start="T53">giv-active</event>
+      <event end="T55" start="T54">0.giv-active</event>
+      <event end="T56" start="T55">giv-inactive</event>
+      <event end="T58" start="T57">giv-active</event>
+      <event end="T59" start="T58">accs</event>
+      <event end="T61" start="T60">accs</event>
+    </tier>
+    <tier category="BOR" display-name="BOR" id="BOR" speaker="KSM" type="a" />
+    <tier category="BOR-Phon" display-name="BOR-Phon" id="BOR-Phon" speaker="KSM" type="a" />
+    <tier category="BOR-Morph" display-name="BOR-Morph" id="BOR-Morph" speaker="KSM" type="a" />
+    <tier category="CS" display-name="CS" id="CS" speaker="KSM" type="a" />
+    <tier category="ltr" display-name="ltr" id="ltr" speaker="KSM" type="a">
+      <event end="T4" start="T0">Дяйку по тундре бежит.</event>
+      <event end="T11" start="T5">лодочка из коры дерева, поставил на берегу.</event>
+      <event end="T17" start="T12">и в свою лодочку залез</event>
+      <event end="T20" start="T18">людоедку зовет.</event>
+      <event end="T27" start="T21">я тебя переведу за речку.</event>
+      <event end="T41" start="T32">Дяйку вместе с сигией поместились в эту лодочку друг на друга на ту сторону реки.</event>
+      <event end="T44" start="T42">Оттуда вернулись.</event>
+      <event end="T56" start="T45">Оттуда возвращались, до середины реки дошли сигие он вытолкнул из лодочки.</event>
+      <event end="T62" start="T57">Сигиа утонула</event>
+      <event end="T64" start="T63">всё</event>
+    </tier>
+    <tier category="fr" display-name="fr" id="fr" speaker="KSM" type="a">
+      <event end="T4" start="T0">Дяйку по тундре бежит.</event>
+      <event end="T11" start="T5">Поставил на берег лодочку из коры дерева.</event>
+      <event end="T17" start="T12">И залез в свою лодочку из коры дерева.</event>
+      <event end="T20" start="T18">Он зовет людоедку.</event>
+      <event end="T27" start="T21">«Эй, я тебя перевезу через речку».</event>
+      <event end="T31" start="T28">Он схватил весло, сделанное из травы.</event>
+      <event end="T41" start="T32">Дяйку вместе с людоедкой, а у него только травяное весло, (переправляются?) на ту сторону реки.</event>
+      <event end="T44" start="T42">Оттуда они вернулись.</event>
+      <event end="T56" start="T45">Когда они оттуда возвращались, когда доплыли до середины реки, он вытолкнул людоедку из лодочки.</event>
+      <event end="T62" start="T57">От людоедки только пена (булькает?) в воде [=людоедка утонула].</event>
+      <event end="T64" start="T63">Всё.</event>
+    </tier>
+    <tier category="fe" display-name="fe" id="fe" speaker="KSM" type="a">
+      <event end="T4" start="T0">Dyaiku runs to the tundra. </event>
+      <event end="T11" start="T5">A small boat that was made of the barks of a tree he set on the riverbank.</event>
+      <event end="T17" start="T12">He got into his boat.</event>
+      <event end="T20" start="T18">He called the Ogre Woman.</event>
+      <event end="T27" start="T21">I'll take to you to the other side of the river.</event>
+      <event end="T31" start="T28">He took up a grass oar.</event>
+      <event end="T41" start="T32">Dyaiku with the Ogre, rowed the boat to the other side of the river.</event>
+      <event end="T44" start="T42">They came back from there.</event>
+      <event end="T56" start="T45">Coming back, in the middle of the river he pushed the Orgre out off the boat.</event>
+      <event end="T62" start="T57">The ogre fell into the water.</event>
+      <event end="T64" start="T63">That's all.</event>
+    </tier>
+    <tier category="nt" display-name="nt" id="nt" speaker="KSM" type="a" />
+    <tier category="geo" display-name="geo" id="geo" speaker="KSM" type="a" />
+  </basic-body>
+  <tierformat-table>
+    <timeline-item-format absolute-time-format="time" miliseconds-digits="1" show-every-nth-absolute="1" show-every-nth-numbering="1" />
+    <tier-format tierref="mb">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="ts">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">#R00G99B33</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="CS">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="COLUMN-LABEL">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">lightGray</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">7</property>
+      <property name="chunk-border" />
+      <property name="font-name">Times New Roman</property>
+    </tier-format>
+    <tier-format tierref="ref">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="fr">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">#RccG00B00</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="BOR-Phon">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="SeR">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="fe">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">blue</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="SyF">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="BOR-Morph">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="gr">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="BOR">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="st">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Bold</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="ps">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="mp">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="ltr">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">red</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="SUB-ROW-LABEL">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Right</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">8</property>
+      <property name="chunk-border" />
+      <property name="font-name">Times New Roman</property>
+    </tier-format>
+    <tier-format tierref="IST">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="ge">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="tx">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">#R00G00B99</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="ROW-LABEL">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Bold</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">lightGray</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">10</property>
+      <property name="chunk-border" />
+      <property name="font-name">Times New Roman</property>
+    </tier-format>
+    <tier-format tierref="nt">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="EMPTY-EDITOR">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">lightGray</property>
+      <property name="font-color">white</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">2</property>
+      <property name="chunk-border" />
+      <property name="font-name">Times New Roman</property>
+    </tier-format>
+    <tier-format tierref="EMPTY">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">white</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">2</property>
+      <property name="chunk-border" />
+      <property name="font-name">Times New Roman</property>
+    </tier-format>
+    <tier-format tierref="geo">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="mc">
+      <property name="row-height-calculation">Generous</property>
+      <property name="font-face">Plain</property>
+      <property name="fixed-row-height">10</property>
+      <property name="bg-color">white</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="font-size">12</property>
+      <property name="chunk-border" />
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+  </tierformat-table>
+</basic-transcription>

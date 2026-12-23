@@ -7111,3 +7111,20 @@ sources:
         conv reading"
       "transl": "1 — a text translated into Enets from Russian (ChNP_1969_Volgograd_transl): a
         mode of production, not a kind"
+  inel-nganasan:      # census 2026-12-23: the coma's Genre on the 236 transcribed Communications
+    #                   (flkd 100, nar 78, flks 23, conv 14, flk 11, song 9, transl 1); defined in the
+    #                   corpus documentation (coma key 1: flkd dyurymy "folklore texts without sung
+    #                   fragments", flks sitaby "epic folklore texts, usually containing sung
+    #                   fragments", flk unspecified folklore, nar, song, conv, transl)
+    facet: genre
+    map:
+      "flkd": literary/narrative/tale            # 100 — dyurymy, the Nganasan tale
+      "flks": literary/narrative/epic            # 23 — sitaby, "an epic tale usually having multiple
+      #                                            sung fragments" (documentation §2.3)
+      "flk": literary/narrative/tale             # 11 — unspecified folklore (the house fold)
+      "nar": literary/narrative                  # 78 — told first-person stories
+      "song": literary/poetry                    # 9 — songs
+    deliberate:
+      "conv": "14 — recorded conversations: a speech situation, not a kind of text"
+      "transl": "1 — the one text translated from Russian (MACh_XX_Fox_transl): a mode of
+        production, not a kind"

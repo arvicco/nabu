@@ -82,6 +82,8 @@ module Nabu
   #   inel-nenets         pre-sync          fe / fr / fg (+ fh Hungarian on some
   #                                          texts) and ltr — the published Russian
   #                                          of the source collection
+  #   inel-nganasan       pre-sync          fe / fr, and ltr — the source's own or the
+  #                                          transcription session's Russian
   #
   # Deliberately NOT registered: itkc "translation_ref" (an id pointing at
   # the translation, not its text); corph "translation_notes" (editorial
@@ -131,6 +133,7 @@ module Nabu
       "inel-kamas" => %w[fe fr fg ltg].map { |key| Spec.new(key: key) },
       "inel-enets" => %w[fe fr fg fh ltr].map { |key| Spec.new(key: key) },
       "inel-nenets" => %w[fe fr fg fh ltr].map { |key| Spec.new(key: key) },
+      "inel-nganasan" => %w[fe fr ltr].map { |key| Spec.new(key: key) },
       "ko-wikisource-mk" => [Spec.new(key: "modern")],
       "kytexts" => %w[translation_ru translation_en translation_ja].map { |key| Spec.new(key: key) },
       "nivkh-corpus" => [Spec.new(key: "russian_text")],

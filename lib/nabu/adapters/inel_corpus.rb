@@ -53,7 +53,8 @@ module Nabu
     #
     # == Axes from the coma
     #
-    # Date = "Date of recording", read from the value's head (before any
+    # Date = "Date of recording" (Nganasan: "Year of recording"), read
+    # from the value's head (before any
     # parenthesized comment): every year (1914, the 2008 of 2008-08-19)
     # and every decade (196X, 1990s) it names, the envelope from the
     # earliest to the latest ("1964-1969", "earliest 1969, latest 1984",
@@ -244,7 +245,8 @@ module Nabu
           "corpus" => self.class::CORPUS, "corpus_version" => self.class::VERSION, "text" => meta["text"],
           "title" => description["Title"], "title_ru" => description["Title (RU)"] || description["Title (RUS)"],
           "genre" => genre, "languages" => presence(meta["languages"]),
-          "date" => date(description["Date of recording"]), "place" => place(meta["location"]),
+          "date" => date(description["Date of recording"] || description["Year of recording"]),
+          "place" => place(meta["location"]),
           "speakers" => presence(meta["speakers"]), "transcript_speakers" => presence(transcription.speakers),
           "coma" => description, "facets" => facets(description)
         }.compact

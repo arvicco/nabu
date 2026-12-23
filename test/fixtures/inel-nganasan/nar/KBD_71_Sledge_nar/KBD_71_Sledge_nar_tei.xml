@@ -1,0 +1,856 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:tesla="http://www.exmaralda.org" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title />
+      </titleStmt>
+      <publicationStmt>
+        <authority>
+          <!--Fill me in-->
+        </authority>
+        <availability>
+          <licence target="someurl" />
+          <p>
+            <!--Fill me in-->
+          </p>
+        </availability>
+        <distributor>
+          <!--Fill me in-->
+        </distributor>
+        <address>
+          <addrLine>
+            <!--Fill me in-->
+          </addrLine>
+        </address>
+      </publicationStmt>
+      <sourceDesc>
+        <recordingStmt>
+          <recording type="video">
+            <media mimeType="video/xxx" url="" />
+            <broadcast>
+              <ab>
+                <!--Fill me in-->
+              </ab>
+            </broadcast>
+            <equipment>
+              <ab>
+                <!--Fill me in-->
+              </ab>
+              <ab>
+                <!--Fill me in-->
+              </ab>
+            </equipment>
+          </recording>
+        </recordingStmt>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <particDesc>
+        <person xml:id="KBD" n="KBD" sex="1">
+          <persName>
+            <abbr>KBD</abbr>
+          </persName>
+        </person>
+      </particDesc>
+      <settingDesc>
+        <place>
+          <!--Fill me in-->
+        </place>
+        <setting>
+          <activity>
+            <!--Fill me in-->
+          </activity>
+        </setting>
+      </settingDesc>
+    </profileDesc>
+    <encodingDesc>
+      <appInfo>
+        <application ident="EXMARaLDA" version="1.6.1">
+          <label>EXMARaLDA Partitur-Editor</label>
+          <desc>Transcription Tool providing a TEI Export</desc>
+        </application>
+      </appInfo>
+      <transcriptionDesc ident="HIAT" version="2004">
+        <desc>
+          <!--Fill me in-->
+        </desc>
+        <label>
+          <!--Fill me in-->
+        </label>
+      </transcriptionDesc>
+    </encodingDesc>
+    <revisionDesc>
+      <change when="2025-04-27T08:32:57.890479558+02:00">Created by XSL transformation from an EXMARaLDA basic transcription</change>
+    </revisionDesc>
+  </teiHeader>
+  <text xml:lang="en">
+    <timeline unit="s">
+      <when xml:id="T0" />
+      <when xml:id="T1" interval="0.3333333333333333" since="T0" />
+      <when xml:id="T2" interval="0.6666666666666666" since="T0" />
+      <when xml:id="T3" interval="1.0" since="T0" />
+      <when xml:id="T4" interval="1.0434782608695652" since="T0" />
+      <when xml:id="T5" interval="1.0869565217391304" since="T0" />
+      <when xml:id="T6" interval="1.1304347826086956" since="T0" />
+      <when xml:id="T7" interval="1.173913043478261" since="T0" />
+      <when xml:id="T8" interval="1.2173913043478262" since="T0" />
+      <when xml:id="T9" interval="1.2608695652173914" since="T0" />
+      <when xml:id="T10" interval="1.3043478260869565" since="T0" />
+      <when xml:id="T11" interval="1.3478260869565217" since="T0" />
+      <when xml:id="T12" interval="1.391304347826087" since="T0" />
+      <when xml:id="T13" interval="1.434782608695652" since="T0" />
+      <when xml:id="T14" interval="1.4782608695652173" since="T0" />
+      <when xml:id="T15" interval="1.5217391304347827" since="T0" />
+      <when xml:id="T16" interval="1.565217391304348" since="T0" />
+      <when xml:id="T17" interval="1.608695652173913" since="T0" />
+      <when xml:id="T18" interval="1.6521739130434783" since="T0" />
+      <when xml:id="T19" interval="1.6956521739130435" since="T0" />
+      <when xml:id="T20" interval="1.7391304347826086" since="T0" />
+      <when xml:id="T21" interval="1.7826086956521738" since="T0" />
+      <when xml:id="T22" interval="1.826086956521739" since="T0" />
+      <when xml:id="T23" interval="1.8695652173913044" since="T0" />
+      <when xml:id="T24" interval="1.9130434782608696" since="T0" />
+      <when xml:id="T25" interval="1.9565217391304348" since="T0" />
+      <when xml:id="T26" interval="2.0" since="T0" />
+    </timeline>
+    <body>
+      <annotationBlock who="KBD" start="T0" end="T26" xml:id="au1">
+        <u xml:id="u1">
+          <seg xml:id="seg1" subtype="declarative" type="utterance">
+            <w xml:id="w1">KuniɁi͡a</w>
+            <anchor synch="T1" />
+            <w xml:id="w2">kəndəj</w>
+            <anchor synch="T2" />
+            <w xml:id="w3">ŋusɨkəəm</w>
+          </seg>
+          <anchor synch="T3" />
+          <seg xml:id="seg2" subtype="declarative" type="utterance">
+            <w xml:id="w4">NʼerəbtüɁküɁ</w>
+            <anchor synch="T4" />
+            <w xml:id="w5">hu͡aa</w>
+            <anchor synch="T5" />
+            <w xml:id="w6">dʼa</w>
+            <anchor synch="T6" />
+            <w xml:id="w7">konaɁam</w>
+            <pc xml:id="pc1">,</pc>
+            <anchor synch="T7" />
+            <w xml:id="w8">nʼanʼdʼümüðünʼə</w>
+            <anchor synch="T8" />
+            <w xml:id="w9">lətɨɁəm</w>
+            <anchor synch="T9" />
+            <w xml:id="w10">ŋonəə</w>
+            <anchor synch="T10" />
+            <w xml:id="w11">kəndüɁ</w>
+            <anchor synch="T11" />
+            <w xml:id="w12">hu͡aaðinʼə</w>
+            <pc xml:id="pc2">,</pc>
+            <anchor synch="T12" />
+            <w xml:id="w13">təgətənə</w>
+            <anchor synch="T13" />
+            <w xml:id="w14">kahürüünʼə</w>
+            <pc xml:id="pc3">,</pc>
+            <anchor synch="T14" />
+            <w xml:id="w15">ŋusɨbtɨnʼə</w>
+            <pc xml:id="pc4">,</pc>
+            <anchor synch="T15" />
+            <w xml:id="w16">sʼiri͡atəndɨnʼə</w>
+            <anchor synch="T16" />
+            <w xml:id="w17">sʼiði</w>
+            <anchor synch="T17" />
+            <w xml:id="w18">dʼalɨmənɨ</w>
+            <pc xml:id="pc5">,</pc>
+            <anchor synch="T18" />
+            <w xml:id="w19">nagəmtu</w>
+            <anchor synch="T19" />
+            <w xml:id="w20">dʼalɨtənɨ</w>
+            <anchor synch="T20" />
+            <w xml:id="w21">ŋüni͡aɁamə</w>
+            <anchor synch="T21" />
+            <w xml:id="w22">hiŋhiɁətu</w>
+            <anchor synch="T22" />
+            <w xml:id="w23">dʼa</w>
+            <anchor synch="T23" />
+            <w xml:id="w24">kəntəmə</w>
+            <anchor synch="T24" />
+            <w xml:id="w25">bənʼdʼə</w>
+            <anchor synch="T25" />
+            <w xml:id="w26">dʼülsɨɁəmə</w>
+          </seg>
+          <anchor synch="T26" />
+        </u>
+        <spanGrp type="SpeakerContribution_Event">
+          <span from="w1" to="w1">KuniɁi͡a </span>
+          <span from="w2" to="w2">kəndəj </span>
+          <span from="w3" to="w3">ŋusɨkəəm. </span>
+          <span from="w4" to="w4">NʼerəbtüɁküɁ </span>
+          <span from="w5" to="w5">hu͡aa </span>
+          <span from="w6" to="w6">dʼa </span>
+          <span from="w7" to="w7">konaɁam, </span>
+          <span from="w8" to="w8">nʼanʼdʼümüðünʼə </span>
+          <span from="w9" to="w9">lətɨɁəm </span>
+          <span from="w10" to="w10">ŋonəə </span>
+          <span from="w11" to="w11">kəndüɁ </span>
+          <span from="w12" to="w12">hu͡aaðinʼə, </span>
+          <span from="w13" to="w13">təgətənə </span>
+          <span from="w14" to="w14">kahürüünʼə, </span>
+          <span from="w15" to="w15">ŋusɨbtɨnʼə, </span>
+          <span from="w16" to="w16">sʼiri͡atəndɨnʼə </span>
+          <span from="w17" to="w17">sʼiði </span>
+          <span from="w18" to="w18">dʼalɨmənɨ, </span>
+          <span from="w19" to="w19">nagəmtu </span>
+          <span from="w20" to="w20">dʼalɨtənɨ </span>
+          <span from="w21" to="w21">ŋüni͡aɁamə </span>
+          <span from="w22" to="w22">hiŋhiɁətu </span>
+          <span from="w23" to="w23">dʼa </span>
+          <span from="w24" to="w24">kəntəmə </span>
+          <span from="w25" to="w25">bənʼdʼə </span>
+          <span from="w26" to="w26">dʼülsɨɁəmə. </span>
+        </spanGrp>
+        <spanGrp type="ref">
+          <span from="seg1" to="seg1">KBD_71_Sledge_nar.001</span>
+          <span from="seg2" to="seg2">KBD_71_Sledge_nar.002</span>
+        </spanGrp>
+        <spanGrp type="st">
+          <span from="seg1" to="seg1">Кунiˀиа кəндəй ӈусыкəəм.</span>
+          <span from="seg2" to="seg2">Нерəбтӱкӱˀ хуаа дя конаˀам, няньдюмӱðӱне лəтыˀəм ӈонəə кəндӱˀ хуааðине,тəгəтəнə кахӱрӱӱне, ӈусыбтыне, сириатəндыне сиðи дялымəны, нагəмту дялытəны ӈӱнiаˀамə хиӈхиˀəту дякəнтəмə бəнде дюлсыˀəмə.</span>
+        </spanGrp>
+        <spanGrp type="so">
+          <span from="seg1" to="seg1">куниӓ кандай ӈуθыка̄м. </span>
+          <span from="seg2" to="seg2">нʼераптӱкʼӱˀ һоадʼӓ|конаам нʼӓндʼӱмӱðӱнʼӓ латыем ӈона кандʼӱˀһуаðинʼӓ, тагатана каɣӱрʼӱӱнʼӓ, ӈуθыптынʼӓ, си̣рʼа̇тандынʼа̇ сʼиðи дʼӓлымъны, нагамту дʼӓлытънымʼӱнаама хиӈɣиетудʼа̇ кантама бъндʼẹ дʼӱлθыема.</span>
+        </spanGrp>
+        <spanGrp type="ts">
+          <span from="seg1" to="seg1">KuniɁi͡a kəndəj ŋusɨkəəm.</span>
+          <span from="seg2" to="seg2">NʼerəbtüküɁ һu͡aa dʼa konaɁam,nʼanʼdʼümüðünʼə lətɨɁəm ŋonəə kəndüɁ һuaaðinʼə, təgətənə kahürüünʼə, ŋusɨbtɨnʼə, sʼiri͡atəndɨnʼəsʼiði dʼalɨmənɨ, nagəmtu dʼalɨtənɨ ŋüniaɁamə hiŋhiɁətu dʼa kəntəmə bəndʼə dʼülsɨɁəmə.</span>
+        </spanGrp>
+        <spanGrp type="mb">
+          <span from="w1" to="w1">
+            <span xml:id="m1">kuniɁi͡a</span>
+          </span>
+          <span from="w2" to="w2">
+            <span xml:id="m2">kəndə</span>
+            <span xml:id="m3">j</span>
+          </span>
+          <span from="w3" to="w3">
+            <span xml:id="m4">ŋusɨ</span>
+            <span xml:id="m5">kəə</span>
+            <span xml:id="m6">m</span>
+          </span>
+          <span from="w4" to="w4">
+            <span xml:id="m7">nʼerə</span>
+            <span xml:id="m8">btü</span>
+            <span xml:id="m9">Ɂkü</span>
+            <span xml:id="m10">Ɂ</span>
+          </span>
+          <span from="w5" to="w5">
+            <span xml:id="m11">hu͡aa</span>
+          </span>
+          <span from="w6" to="w6">
+            <span xml:id="m12">dʼa</span>
+          </span>
+          <span from="w7" to="w7">
+            <span xml:id="m13">kona</span>
+            <span xml:id="m14">Ɂa</span>
+            <span xml:id="m15">m</span>
+          </span>
+          <span from="w8" to="w8">
+            <span xml:id="m16">nʼanʼdʼü</span>
+            <span xml:id="m17">mü</span>
+            <span xml:id="m18">ðü</span>
+            <span xml:id="m19">nʼə</span>
+          </span>
+          <span from="w9" to="w9">
+            <span xml:id="m20">lətɨ</span>
+            <span xml:id="m21">Ɂə</span>
+            <span xml:id="m22">m</span>
+          </span>
+          <span from="w10" to="w10">
+            <span xml:id="m23">ŋonəə</span>
+          </span>
+          <span from="w11" to="w11">
+            <span xml:id="m24">kəndü</span>
+            <span xml:id="m25">Ɂ</span>
+          </span>
+          <span from="w12" to="w12">
+            <span xml:id="m26">hu͡aa</span>
+            <span xml:id="m27">ði</span>
+            <span xml:id="m28">nʼə</span>
+          </span>
+          <span from="w13" to="w13">
+            <span xml:id="m29">təgətə</span>
+            <span xml:id="m30">nə</span>
+          </span>
+          <span from="w14" to="w14">
+            <span xml:id="m31">kahü</span>
+            <span xml:id="m32">rü</span>
+            <span xml:id="m33">Ɂü</span>
+            <span xml:id="m34">nʼə</span>
+          </span>
+          <span from="w15" to="w15">
+            <span xml:id="m35">ŋusɨ</span>
+            <span xml:id="m36">btɨ</span>
+            <span xml:id="m37">nʼə</span>
+          </span>
+          <span from="w16" to="w16">
+            <span xml:id="m38">sʼir</span>
+            <span xml:id="m39">i͡a</span>
+            <span xml:id="m40">tə</span>
+            <span xml:id="m41">ndɨ</span>
+            <span xml:id="m42">nʼə</span>
+          </span>
+          <span from="w17" to="w17">
+            <span xml:id="m43">sʼiði</span>
+          </span>
+          <span from="w18" to="w18">
+            <span xml:id="m44">dʼalɨ</span>
+            <span xml:id="m45">mənɨ</span>
+          </span>
+          <span from="w19" to="w19">
+            <span xml:id="m46">nagə</span>
+            <span xml:id="m47">mtu</span>
+          </span>
+          <span from="w20" to="w20">
+            <span xml:id="m48">dʼalɨ</span>
+            <span xml:id="m49">tənɨ</span>
+          </span>
+          <span from="w21" to="w21">
+            <span xml:id="m50">ŋüni͡a</span>
+            <span xml:id="m51">Ɂa</span>
+            <span xml:id="m52">mə</span>
+          </span>
+          <span from="w22" to="w22">
+            <span xml:id="m53">hi</span>
+            <span xml:id="m54">ŋ</span>
+            <span xml:id="m55">hiɁə</span>
+            <span xml:id="m56">tu</span>
+          </span>
+          <span from="w23" to="w23">
+            <span xml:id="m57">dʼa</span>
+          </span>
+          <span from="w24" to="w24">
+            <span xml:id="m58">kəntə</span>
+            <span xml:id="m59">mə</span>
+          </span>
+          <span from="w25" to="w25">
+            <span xml:id="m60">bənʼdʼə</span>
+          </span>
+          <span from="w26" to="w26">
+            <span xml:id="m61">dʼülsɨ</span>
+            <span xml:id="m62">Ɂə</span>
+            <span xml:id="m63">mə</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mp">
+          <span from="w1" to="w1">
+            <span from="m1" to="m1">kuniɁi͡a</span>
+          </span>
+          <span from="w2" to="w2">
+            <span from="m2" to="m2">kəntə</span>
+            <span from="m3" to="m3">j</span>
+          </span>
+          <span from="w3" to="w3">
+            <span from="m4" to="m4">ŋusɨ</span>
+            <span from="m5" to="m5">kəə</span>
+            <span from="m6" to="m6">m</span>
+          </span>
+          <span from="w4" to="w4">
+            <span from="m7" to="m7">nʼerə</span>
+            <span from="m8" to="m8">btə</span>
+            <span from="m9" to="m9">Ɂku</span>
+            <span from="m10" to="m10">Ɂ</span>
+          </span>
+          <span from="w5" to="w5">
+            <span from="m11" to="m11">hu͡aa</span>
+          </span>
+          <span from="w6" to="w6">
+            <span from="m12" to="m12">dʼa</span>
+          </span>
+          <span from="w7" to="w7">
+            <span from="m13" to="m13">konɨ</span>
+            <span from="m14" to="m14">Ɂə</span>
+            <span from="m15" to="m15">m</span>
+          </span>
+          <span from="w8" to="w8">
+            <span from="m16" to="m16">nʼanʼsʼü</span>
+            <span from="m17" to="m17">mun</span>
+            <span from="m18" to="m18">tə</span>
+            <span from="m19" to="m19">nʼə</span>
+          </span>
+          <span from="w9" to="w9">
+            <span from="m20" to="m20">lətɨ</span>
+            <span from="m21" to="m21">Ɂə</span>
+            <span from="m22" to="m22">m</span>
+          </span>
+          <span from="w10" to="w10">
+            <span from="m23" to="m23">ŋonəə</span>
+          </span>
+          <span from="w11" to="w11">
+            <span from="m24" to="m24">kəntə</span>
+            <span from="m25" to="m25">Ɂ</span>
+          </span>
+          <span from="w12" to="w12">
+            <span from="m26" to="m26">hu͡aa</span>
+            <span from="m27" to="m27">tə</span>
+            <span from="m28" to="m28">nʼə</span>
+          </span>
+          <span from="w13" to="w13">
+            <span from="m29" to="m29">təkəᶜtə</span>
+            <span from="m30" to="m30">nə</span>
+          </span>
+          <span from="w14" to="w14">
+            <span from="m31" to="m31">kahə</span>
+            <span from="m32" to="m32">rə</span>
+            <span from="m33" to="m33">Ɂə</span>
+            <span from="m34" to="m34">nʼə</span>
+          </span>
+          <span from="w15" to="w15">
+            <span from="m35" to="m35">ŋusɨ</span>
+            <span from="m36" to="m36">btu</span>
+            <span from="m37" to="m37">nʼə</span>
+          </span>
+          <span from="w16" to="w16">
+            <span from="m38" to="m38">sʼir</span>
+            <span from="m39" to="m39">ə</span>
+            <span from="m40" to="m40">ntə</span>
+            <span from="m41" to="m41">ntu</span>
+            <span from="m42" to="m42">nʼə</span>
+          </span>
+          <span from="w17" to="w17">
+            <span from="m43" to="m43">sʼiti</span>
+          </span>
+          <span from="w18" to="w18">
+            <span from="m44" to="m44">dʼalɨ</span>
+            <span from="m45" to="m45">mənu</span>
+          </span>
+          <span from="w19" to="w19">
+            <span from="m46" to="m46">nakür</span>
+            <span from="m47" to="m47">mtuə</span>
+          </span>
+          <span from="w20" to="w20">
+            <span from="m48" to="m48">dʼalɨ</span>
+            <span from="m49" to="m49">ntənu</span>
+          </span>
+          <span from="w21" to="w21">
+            <span from="m50" to="m50">ŋunü</span>
+            <span from="m51" to="m51">Ɂə</span>
+            <span from="m52" to="m52">mə</span>
+          </span>
+          <span from="w22" to="w22">
+            <span from="m53" to="m53">hii</span>
+            <span from="m54" to="m54">m</span>
+            <span from="m55" to="m55">hüɁə</span>
+            <span from="m56" to="m56">ntu</span>
+          </span>
+          <span from="w23" to="w23">
+            <span from="m57" to="m57">dʼa</span>
+          </span>
+          <span from="w24" to="w24">
+            <span from="m58" to="m58">kəntə</span>
+            <span from="m59" to="m59">mə</span>
+          </span>
+          <span from="w25" to="w25">
+            <span from="m60" to="m60">bənsə</span>
+          </span>
+          <span from="w26" to="w26">
+            <span from="m61" to="m61">dʼülsɨ</span>
+            <span from="m62" to="m62">Ɂə</span>
+            <span from="m63" to="m63">mə</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="gr">
+          <span from="w1" to="w1">
+            <span from="m1" to="m1">как</span>
+          </span>
+          <span from="w2" to="w2">
+            <span from="m2" to="m2">нарта</span>
+            <span from="m3" to="m3">ACC.PL</span>
+          </span>
+          <span from="w3" to="w3">
+            <span from="m4" to="m4">делать</span>
+            <span from="m5" to="m5">INTER.ITER</span>
+            <span from="m6" to="m6">1SG.S</span>
+          </span>
+          <span from="w4" to="w4">
+            <span from="m7" to="m7">перед</span>
+            <span from="m8" to="m8">SRLAT</span>
+            <span from="m9" to="m9">DIM</span>
+            <span from="m10" to="m10">ADVZ1</span>
+          </span>
+          <span from="w5" to="w5">
+            <span from="m11" to="m11">дерево</span>
+            <span>GEN.SG</span>
+          </span>
+          <span from="w6" to="w6">
+            <span from="m12" to="m12">ALL</span>
+          </span>
+          <span from="w7" to="w7">
+            <span from="m13" to="m13">пойти</span>
+            <span from="m14" to="m14">PF</span>
+            <span from="m15" to="m15">1SG.S</span>
+          </span>
+          <span from="w8" to="w8">
+            <span from="m16" to="m16">скользить</span>
+            <span from="m17" to="m17">ACT1</span>
+            <span from="m18" to="m18">DST1</span>
+            <span from="m19" to="m19">ACC.PL.1SG</span>
+          </span>
+          <span from="w9" to="w9">
+            <span from="m20" to="m20">срубить</span>
+            <span from="m21" to="m21">PF</span>
+            <span from="m22" to="m22">1SG.S</span>
+          </span>
+          <span from="w10" to="w10">
+            <span from="m23" to="m23">еще.один</span>
+          </span>
+          <span from="w11" to="w11">
+            <span from="m24" to="m24">нарта</span>
+            <span from="m25" to="m25">GEN.PL</span>
+          </span>
+          <span from="w12" to="w12">
+            <span from="m26" to="m26">дерево</span>
+            <span from="m27" to="m27">DST1</span>
+            <span from="m28" to="m28">ACC.PL.1SG</span>
+          </span>
+          <span from="w13" to="w13">
+            <span from="m29" to="m29">потом</span>
+            <span from="m30" to="m30">OBL.1SG</span>
+          </span>
+          <span from="w14" to="w14">
+            <span from="m31" to="m31">обтесать</span>
+            <span from="m32" to="m32">DRV</span>
+            <span from="m33" to="m33">PF</span>
+            <span from="m34" to="m34">1SG.NSG.O</span>
+          </span>
+          <span from="w15" to="w15">
+            <span from="m35" to="m35">шить</span>
+            <span from="m36" to="m36">%%</span>
+            <span from="m37" to="m37">1SG.NSG.O</span>
+          </span>
+          <span from="w16" to="w16">
+            <span from="m38" to="m38">продырявить</span>
+            <span from="m39" to="m39">EP</span>
+            <span from="m40" to="m40">IPFV</span>
+            <span from="m41" to="m41">PRS</span>
+            <span from="m42" to="m42">1SG.NSG.O</span>
+          </span>
+          <span from="w17" to="w17">
+            <span from="m43" to="m43">два</span>
+            <span>GEN.SG</span>
+          </span>
+          <span from="w18" to="w18">
+            <span from="m44" to="m44">день</span>
+            <span from="m45" to="m45">PROL.SG</span>
+          </span>
+          <span from="w19" to="w19">
+            <span from="m46" to="m46">три</span>
+            <span from="m47" to="m47">ORD</span>
+            <span>GEN.SG</span>
+          </span>
+          <span from="w20" to="w20">
+            <span from="m48" to="m48">день</span>
+            <span from="m49" to="m49">LOC.SG</span>
+          </span>
+          <span from="w21" to="w21">
+            <span from="m50" to="m50">соединить_ся</span>
+            <span from="m51" to="m51">PF</span>
+            <span from="m52" to="m52">1SG.SG.O</span>
+          </span>
+          <span from="w22" to="w22">
+            <span from="m53" to="m53">ночь</span>
+            <span from="m54" to="m54">TRL</span>
+            <span from="m55" to="m55">TMP2</span>
+            <span from="m56" to="m56">GEN.SG.3SG</span>
+          </span>
+          <span from="w23" to="w23">
+            <span from="m57" to="m57">ALL</span>
+          </span>
+          <span from="w24" to="w24">
+            <span from="m58" to="m58">нарта</span>
+            <span from="m59" to="m59">ACC.SG.1SG</span>
+          </span>
+          <span from="w25" to="w25">
+            <span from="m60" to="m60">весь</span>
+            <span>ACC.SG</span>
+          </span>
+          <span from="w26" to="w26">
+            <span from="m61" to="m61">завершать</span>
+            <span from="m62" to="m62">PF</span>
+            <span from="m63" to="m63">1SG.SG.O</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="ge">
+          <span from="w1" to="w1">
+            <span from="m1" to="m1">how</span>
+          </span>
+          <span from="w2" to="w2">
+            <span from="m2" to="m2">sledge</span>
+            <span from="m3" to="m3">ACC.PL</span>
+          </span>
+          <span from="w3" to="w3">
+            <span from="m4" to="m4">make</span>
+            <span from="m5" to="m5">INTER.ITER</span>
+            <span from="m6" to="m6">1SG.S</span>
+          </span>
+          <span from="w4" to="w4">
+            <span from="m7" to="m7">before</span>
+            <span from="m8" to="m8">SRLAT</span>
+            <span from="m9" to="m9">DIM</span>
+            <span from="m10" to="m10">ADVZ1</span>
+          </span>
+          <span from="w5" to="w5">
+            <span from="m11" to="m11">wood</span>
+            <span>GEN.SG</span>
+          </span>
+          <span from="w6" to="w6">
+            <span from="m12" to="m12">ALL</span>
+          </span>
+          <span from="w7" to="w7">
+            <span from="m13" to="m13">go</span>
+            <span from="m14" to="m14">PF</span>
+            <span from="m15" to="m15">1SG.S</span>
+          </span>
+          <span from="w8" to="w8">
+            <span from="m16" to="m16">slide</span>
+            <span from="m17" to="m17">ACT1</span>
+            <span from="m18" to="m18">DST1</span>
+            <span from="m19" to="m19">ACC.PL.1SG</span>
+          </span>
+          <span from="w9" to="w9">
+            <span from="m20" to="m20">fell</span>
+            <span from="m21" to="m21">PF</span>
+            <span from="m22" to="m22">1SG.S</span>
+          </span>
+          <span from="w10" to="w10">
+            <span from="m23" to="m23">another.one</span>
+          </span>
+          <span from="w11" to="w11">
+            <span from="m24" to="m24">sledge</span>
+            <span from="m25" to="m25">GEN.PL</span>
+          </span>
+          <span from="w12" to="w12">
+            <span from="m26" to="m26">wood</span>
+            <span from="m27" to="m27">DST1</span>
+            <span from="m28" to="m28">ACC.PL.1SG</span>
+          </span>
+          <span from="w13" to="w13">
+            <span from="m29" to="m29">then</span>
+            <span from="m30" to="m30">OBL.1SG</span>
+          </span>
+          <span from="w14" to="w14">
+            <span from="m31" to="m31">rough.hew</span>
+            <span from="m32" to="m32">DRV</span>
+            <span from="m33" to="m33">PF</span>
+            <span from="m34" to="m34">1SG.NSG.O</span>
+          </span>
+          <span from="w15" to="w15">
+            <span from="m35" to="m35">sew</span>
+            <span from="m36" to="m36">%%</span>
+            <span from="m37" to="m37">1SG.NSG.O</span>
+          </span>
+          <span from="w16" to="w16">
+            <span from="m38" to="m38">make.a.hole</span>
+            <span from="m39" to="m39">EP</span>
+            <span from="m40" to="m40">IPFV</span>
+            <span from="m41" to="m41">PRS</span>
+            <span from="m42" to="m42">1SG.NSG.O</span>
+          </span>
+          <span from="w17" to="w17">
+            <span from="m43" to="m43">two</span>
+            <span>GEN.SG</span>
+          </span>
+          <span from="w18" to="w18">
+            <span from="m44" to="m44">day</span>
+            <span from="m45" to="m45">PROL.SG</span>
+          </span>
+          <span from="w19" to="w19">
+            <span from="m46" to="m46">three</span>
+            <span from="m47" to="m47">ORD</span>
+            <span>GEN.SG</span>
+          </span>
+          <span from="w20" to="w20">
+            <span from="m48" to="m48">day</span>
+            <span from="m49" to="m49">LOC.SG</span>
+          </span>
+          <span from="w21" to="w21">
+            <span from="m50" to="m50">join</span>
+            <span from="m51" to="m51">PF</span>
+            <span from="m52" to="m52">1SG.SG.O</span>
+          </span>
+          <span from="w22" to="w22">
+            <span from="m53" to="m53">night</span>
+            <span from="m54" to="m54">TRL</span>
+            <span from="m55" to="m55">TMP2</span>
+            <span from="m56" to="m56">GEN.SG.3SG</span>
+          </span>
+          <span from="w23" to="w23">
+            <span from="m57" to="m57">ALL</span>
+          </span>
+          <span from="w24" to="w24">
+            <span from="m58" to="m58">sledge</span>
+            <span from="m59" to="m59">ACC.SG.1SG</span>
+          </span>
+          <span from="w25" to="w25">
+            <span from="m60" to="m60">all</span>
+            <span>ACC.SG</span>
+          </span>
+          <span from="w26" to="w26">
+            <span from="m61" to="m61">finish</span>
+            <span from="m62" to="m62">PF</span>
+            <span from="m63" to="m63">1SG.SG.O</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mc">
+          <span from="w1" to="w1">qadv</span>
+          <span from="w2" to="w2">n-n:case</span>
+          <span from="w3" to="w3">v-v:mood-v:pn</span>
+          <span from="w4" to="w4">reln-n&gt;n-n&gt;n-adj&gt;adv</span>
+          <span from="w5" to="w5">n.[n:case]</span>
+          <span from="w6" to="w6">pp</span>
+          <span from="w7" to="w7">v-v:tense-v:pn</span>
+          <span from="w8" to="w8">v-v&gt;n-n:dst-n:case.poss</span>
+          <span from="w9" to="w9">v-v:tense-v:pn</span>
+          <span from="w10" to="w10">adj</span>
+          <span from="w11" to="w11">n-n:case</span>
+          <span from="w12" to="w12">n-n:dst-n:case.poss</span>
+          <span from="w13" to="w13">adv-infl:poss</span>
+          <span from="w14" to="w14">v-v&gt;v-v:tense-v:pn</span>
+          <span from="w15" to="w15">v-%%-v:pn</span>
+          <span from="w16" to="w16">v-ins-v&gt;v-v:tense-v:pn</span>
+          <span from="w17" to="w17">num.[n:case]</span>
+          <span from="w18" to="w18">n-n:case</span>
+          <span from="w19" to="w19">num-num&gt;adj.[n:case]</span>
+          <span from="w20" to="w20">n-n:case</span>
+          <span from="w21" to="w21">v-v:tense-v:pn</span>
+          <span from="w22" to="w22">n-n&gt;v-v&gt;n-n:case.poss</span>
+          <span from="w23" to="w23">pp</span>
+          <span from="w24" to="w24">n-n:case.poss</span>
+          <span from="w25" to="w25">quant.[n:case]</span>
+          <span from="w26" to="w26">v-v:tense-v:pn</span>
+        </spanGrp>
+        <spanGrp type="ps">
+          <span from="w1" to="w1">adv</span>
+          <span from="w2" to="w2">n</span>
+          <span from="w3" to="w3">v</span>
+          <span from="w4" to="w4">adv</span>
+          <span from="w5" to="w5">n</span>
+          <span from="w6" to="w6">pp</span>
+          <span from="w7" to="w7">v</span>
+          <span from="w8" to="w8">n</span>
+          <span from="w9" to="w9">v</span>
+          <span from="w10" to="w10">adj</span>
+          <span from="w11" to="w11">n</span>
+          <span from="w12" to="w12">n</span>
+          <span from="w13" to="w13">adv</span>
+          <span from="w14" to="w14">v</span>
+          <span from="w15" to="w15">v</span>
+          <span from="w16" to="w16">v</span>
+          <span from="w17" to="w17">num</span>
+          <span from="w18" to="w18">n</span>
+          <span from="w19" to="w19">adj</span>
+          <span from="w20" to="w20">n</span>
+          <span from="w21" to="w21">v</span>
+          <span from="w22" to="w22">n</span>
+          <span from="w23" to="w23">pp</span>
+          <span from="w24" to="w24">n</span>
+          <span from="w25" to="w25">quant</span>
+          <span from="w26" to="w26">v</span>
+        </spanGrp>
+        <spanGrp type="SeR">
+          <span from="w2" to="w2">np:P</span>
+          <span from="w3" to="w3">0.1.h:A</span>
+          <span from="w5" to="w6">pp:G</span>
+          <span from="w8" to="w8">np:P 0.1.h:B</span>
+          <span from="w9" to="w9">0.1.h:A</span>
+          <span from="w11" to="w11">np:Poss</span>
+          <span from="w12" to="w12">np:P 0.1.h:B</span>
+          <span from="w14" to="w14">0.1.h:A</span>
+          <span from="w15" to="w15">0.1.h:A 0.3:P</span>
+          <span from="w16" to="w16">0.1.h:A 0.3:P</span>
+          <span from="w17" to="w18">np:Time</span>
+          <span from="w19" to="w20">np:Time</span>
+          <span from="w21" to="w21">0.1.h:A 0.3:P</span>
+          <span from="w22" to="w23">pp:L</span>
+          <span from="w24" to="w24">np:P 0.1.h:Poss</span>
+          <span from="w25" to="w25">np:P</span>
+          <span from="w26" to="w26">0.1.h:A</span>
+        </spanGrp>
+        <spanGrp type="SyF">
+          <span from="w2" to="w2">np:O</span>
+          <span from="w3" to="w3">0.1.h:S v:pred</span>
+          <span from="w7" to="w7">0.1.h:S v:pred</span>
+          <span from="w8" to="w8">np:O</span>
+          <span from="w9" to="w9">0.1.h:S v:pred</span>
+          <span from="w12" to="w12">np:O</span>
+          <span from="w14" to="w14">0.1.h:S v:pred</span>
+          <span from="w15" to="w15">0.1.h:S v:pred</span>
+          <span from="w16" to="w16">0.1.h:S 0.3:O v:pred</span>
+          <span from="w21" to="w21">0.1.h:S 0.3:O v:pred</span>
+          <span from="w24" to="w24">np:O</span>
+          <span from="w25" to="w25">np:O</span>
+          <span from="w26" to="w26">0.1.h:S v:pred</span>
+        </spanGrp>
+        <spanGrp type="IST">
+          <span from="w2" to="w2">new</span>
+          <span from="w3" to="w3">0.new</span>
+          <span from="w5" to="w5">new</span>
+          <span from="w7" to="w7">0.giv-active</span>
+          <span from="w8" to="w8">accs</span>
+          <span from="w9" to="w9">0.giv-active</span>
+          <span from="w11" to="w11">giv-inactive</span>
+          <span from="w12" to="w12">giv-active</span>
+          <span from="w14" to="w14">0.giv-active</span>
+          <span from="w15" to="w15">0.giv-active</span>
+          <span from="w16" to="w16">0.giv-active</span>
+          <span from="w17" to="w18">accs</span>
+          <span from="w19" to="w20">accs</span>
+          <span from="w21" to="w21">0.giv-active</span>
+          <span from="w24" to="w25">giv-inactive</span>
+          <span from="w26" to="w26">0.giv-active</span>
+        </spanGrp>
+        <spanGrp type="ltr">
+          <span from="seg1" to="seg1">Как нарты делаю</span>
+          <span from="seg2" to="seg2">Сначала пойду в лес заготовливатьполозья к саням, распорки, потом обтесываю, делаю, отверстия (делаю) 2 дня, третий день полозьяскрепляю к вечеру санки совсем готовы.</span>
+        </spanGrp>
+        <spanGrp type="fr">
+          <span from="seg1" to="seg1">Как нарты делаю.</span>
+          <span from="seg2" to="seg2">Сначала я иду в лес заготавливать полозья и распорки к саням, потом обтёсываю их, делаю(?), два дня делаю отверстия, на третий день скрепляю [полозья], к вечеру сани полностью готовы.</span>
+        </spanGrp>
+        <spanGrp type="fe">
+          <span from="seg1" to="seg1">How I make sledges. </span>
+          <span from="seg2" to="seg2">At first I go to the forest to prepare runners and braces for sledges, then I hew them, I make(?), make holes for two days, on the third day I fasten [the sledge runners], by the evening the sledges are completely ready. </span>
+        </spanGrp>
+        <spanGrp type="full-text">
+          <span from="seg1" to="seg2">
+          KuniɁi͡a 
+          kəndəj 
+          ŋusɨkəəm. 
+          NʼerəbtüɁküɁ 
+          hu͡aa 
+          dʼa 
+          konaɁam, 
+          nʼanʼdʼümüðünʼə 
+          lətɨɁəm 
+          ŋonəə 
+          kəndüɁ 
+          hu͡aaðinʼə, 
+          təgətənə 
+          kahürüünʼə, 
+          ŋusɨbtɨnʼə, 
+          sʼiri͡atəndɨnʼə 
+          sʼiði 
+          dʼalɨmənɨ, 
+          nagəmtu 
+          dʼalɨtənɨ 
+          ŋüni͡aɁamə 
+          hiŋhiɁətu 
+          dʼa 
+          kəntəmə 
+          bənʼdʼə 
+          dʼülsɨɁəmə. 
+        </span>
+        </spanGrp>
+      </annotationBlock>
+    </body>
+  </text>
+</TEI>
+

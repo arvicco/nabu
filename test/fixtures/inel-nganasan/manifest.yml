@@ -1,0 +1,51 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Every file is a member of ONE repository zip (no per-file URL), so every
+# entry is refetchable: false; the zip directory's sha256 pin lives on the adapter.
+source: inel-nganasan
+adapter_test:
+retrieved: '2026-12-23'
+files:
+- path: flkd/KSM_080804_Djajku_flkd/KSM_080804_Djajku_flkd.exb
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 17419 zip (https://www.fdr.uni-hamburg.de/api/files/86fcdc86-4b70-4226-8401-1c9e0a570b1d/nganasan-1.0-lite.zip)
+    — no per-file URL
+- path: flks/ChND_041213_HalaudiSjazutye_flks/ChND_041213_HalaudiSjazutye_flks.exb
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 17419 zip (https://www.fdr.uni-hamburg.de/api/files/86fcdc86-4b70-4226-8401-1c9e0a570b1d/nganasan-1.0-lite.zip)
+    — no per-file URL
+- path: nar/KBD_71_Sledge_nar/KBD_71_Sledge_nar.eaf
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 17419 zip (https://www.fdr.uni-hamburg.de/api/files/86fcdc86-4b70-4226-8401-1c9e0a570b1d/nganasan-1.0-lite.zip)
+    — no per-file URL
+- path: nar/KBD_71_Sledge_nar/KBD_71_Sledge_nar.exb
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 17419 zip (https://www.fdr.uni-hamburg.de/api/files/86fcdc86-4b70-4226-8401-1c9e0a570b1d/nganasan-1.0-lite.zip)
+    — no per-file URL
+- path: nar/KBD_71_Sledge_nar/KBD_71_Sledge_nar_s.exs
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 17419 zip (https://www.fdr.uni-hamburg.de/api/files/86fcdc86-4b70-4226-8401-1c9e0a570b1d/nganasan-1.0-lite.zip)
+    — no per-file URL
+- path: nar/KBD_71_Sledge_nar/KBD_71_Sledge_nar_tei.xml
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 17419 zip (https://www.fdr.uni-hamburg.de/api/files/86fcdc86-4b70-4226-8401-1c9e0a570b1d/nganasan-1.0-lite.zip)
+    — no per-file URL
+- path: nganasan.coma
+  whole: false
+  trim: a documented cut (README.md) — four Communications and their Speakers
+  refetchable: false
+  reason: a member of the record 17419 zip (https://www.fdr.uni-hamburg.de/api/files/86fcdc86-4b70-4226-8401-1c9e0a570b1d/nganasan-1.0-lite.zip)
+    — no per-file URL
