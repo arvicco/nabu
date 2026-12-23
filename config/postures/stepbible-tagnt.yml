@@ -2,6 +2,10 @@ sources:
   stepbible-tagnt:
     # The sblgnt pattern: a whole-source Greek NT; the files carry no dating
     # or place fields (the word rows are text, tagging and editions only).
-    dating: {posture: undatable}
+    dating: {posture: dated, note: "the word rows carry text, tagging and editions only, no date
+        field; every book bands through its attributed composition era in config/work_eras.yml,
+        the rp-byzantine book rows read same_as (MetadataDates :work_era on metadata
+        \"nt_book\", the sblgnt stem, while \"book\" keeps upstream's code; composition class,
+        precision era)"}
     places: {posture: unplaced}
     script: {posture: implied}

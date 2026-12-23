@@ -437,6 +437,8 @@ module Nabu
           #                                  print IS the publication; the archive names no day);
           #                                  place = the header's publicationPlace (Riga, Libau)
           "local-library" => :year_key,
+          "macula-greek" => :work_era, # each NT book's attributed composition era (config/work_eras.yml,
+          #                              the rp-byzantine rows, same_as; keyed on metadata "nt_book")
           "makhzan" => :structured, # each Ottoman manuscript's Volume Date (the copy: a year,
           #                           "c. 1500" circa, "17th c." a century), no class; place =
           #                           upstream's Place of Origin when named (polity grain)
@@ -539,6 +541,8 @@ module Nabu
           "old-serbian-diac" => :structured, # each charter's date from its heading (a day → the
           #                                    year, or a year span), no class; the headings name the
           #                                    recipient (Dubrovnik, Hilandar), never a place of issue
+          "opengnt" => :work_era, # each NT book's attributed composition era (config/work_eras.yml,
+          #                         the rp-byzantine rows, same_as; keyed on metadata "book")
           "openmgh" => :printed_year_text,
           "otdo" => :date_text_prose, # the header's free-prose Date ("ca. 797, end of the reign of
           #                             Khri srong lde brtsan", "780-800?", "post 763") read into
@@ -621,6 +625,8 @@ module Nabu
           "saga-corpus" => :structured, # the modern edition's imprint year (1968–1991, class
           #                               edition) — the files date no composition; the imprint
           #                               place rides "pub_place", never a place claim
+          "sblgnt" => :work_era, # each NT book's attributed composition era (config/work_eras.yml,
+          #                        the rp-byzantine rows, same_as; keyed on metadata "book")
           "scat" => :structured, # the release catalog's century (the witness's, beside the
           #                        shelfmark) as a century envelope; no place claim
           "sdhk" => :structured, # each charter's datefrom/dateto years (YYYMMDD for the 9th
@@ -663,6 +669,9 @@ module Nabu
           #                                    received date as a terminus ante quem; place
           #                                    = the sending place + its GeoNames URL (place_ref);
           #                                    the receiving place rides its own ROLE_PLACES row
+          "stepbible-tagnt" => :work_era, # each NT book's attributed composition era
+          #                                 (config/work_eras.yml, the rp-byzantine rows,
+          #                                 same_as; keyed on metadata "nt_book")
           "stgall-priscian" => :structured, # the manuscript's copying (AD 850–1, upstream's
           #                                   statement) on every page; orig_place "Ireland (?)"
           #                                   — upstream's hedge — while St Gallen (the holding

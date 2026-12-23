@@ -282,6 +282,25 @@ class OpengntTest < Minitest::Test
     assert_equal Nabu::Adapters::Opengnt.manifest, entry.manifest
   end
 
+  # Each book carries its sblgnt stem in metadata "book" — the key the
+  # composition-era rows of config/work_eras.yml read (the rp-byzantine
+  # book rows, same_as): the timeline bands the book to its attributed
+  # composition era, class composition.
+  def test_every_book_dates_to_its_composition_era
+    opengnt = adapter
+    opengnt.discover(FIXTURES).each do |ref|
+      document = opengnt.parse(ref)
+      stem = ref.id.split(":").last
+      assert_equal stem, document.metadata["book"], "#{ref.id}: the work_eras key"
+      not_before, not_after, raw, precision, date_class =
+        Nabu::Store::TimelineBuilder::MetadataDates.work_era(document.metadata, "opengnt")
+      era = Nabu::WorkEras.default.lookup("rp-byzantine", stem)
+      assert_equal [era.band[0], era.band[1], "era", "composition"], [not_before, not_after, precision, date_class]
+      assert_includes raw, "attributed composition era"
+    end
+    assert_equal :work_era, Nabu::Store::TimelineBuilder::MetadataDates::SHAPES.fetch("opengnt")
+  end
+
   private
 
   def leaves(value)

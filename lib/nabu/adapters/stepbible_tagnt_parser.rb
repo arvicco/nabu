@@ -114,10 +114,10 @@ module Nabu
       end
 
       # Parse +book+'s word rows out of +path+ into a Document.
-      def parse(path, book:, urn:, title:, language: "grc")
+      def parse(path, book:, urn:, title:, language: "grc", metadata: {})
         document = Nabu::Document.new(urn: urn, language: language, title: title,
                                       canonical_path: File.expand_path(path),
-                                      metadata: { "book" => book })
+                                      metadata: { "book" => book }.merge(metadata))
         verses(path, book).each do |key, rows|
           document << passage(urn, key, rows, language, document.size)
         end

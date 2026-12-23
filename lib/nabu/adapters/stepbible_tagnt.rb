@@ -185,12 +185,15 @@ module Nabu
         Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: skipped, unrecognized: unrecognized, notes: notes)
       end
 
+      # "nt_book" = the sblgnt stem, the key config/work_eras.yml reads for
+      # the book's composition era ("book" keeps upstream's own code).
       def parse(document_ref)
         parser.parse(document_ref.path,
                      book: document_ref.metadata.fetch("book"),
                      urn: document_ref.id,
                      title: document_ref.metadata["title"],
-                     language: "grc")
+                     language: "grc",
+                     metadata: { "nt_book" => BOOKS.fetch(document_ref.metadata.fetch("book")).first })
       end
 
       # Both files prepare (download + pin check) before either is written.

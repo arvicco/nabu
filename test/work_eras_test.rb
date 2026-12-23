@@ -76,6 +76,43 @@ class WorkErasTest < Minitest::Test
     end
   end
 
+  # The four Greek New Testaments that hold the same 27 books read the
+  # rp-byzantine rows through `same_as` (a book's era does not depend on
+  # the edition), each under its own metadata key.
+  NT_SAME_AS = { "sblgnt" => "book", "opengnt" => "book", "macula-greek" => "nt_book",
+                 "stepbible-tagnt" => "nt_book" }.freeze
+
+  def test_the_greek_new_testaments_share_the_rp_byzantine_book_rows
+    NT_SAME_AS.each do |slug, key|
+      assert_equal key, table.key_for(slug), "#{slug}: its own key"
+      Nabu::Store::WorkRegistry::NT_BOOKS.each do |stem|
+        era = table.lookup(slug, stem)
+        refute_nil era, "#{slug}/#{stem}: ruled"
+        assert_equal table.lookup("rp-byzantine", stem), era
+        assert_equal table.note("rp-byzantine", stem), table.note(slug, stem)
+      end
+    end
+  end
+
+  def test_same_as_must_name_a_ruled_source_and_carry_no_works_of_its_own
+    Dir.mktmpdir do |dir|
+      path = File.join(dir, "work_eras.yml")
+      File.write(path, "sources:\n  copy:\n    key: book\n    same_as: nowhere\n")
+      assert_raises(Nabu::WorkEras::ConfigError) { Nabu::WorkEras.load(path) }
+      File.write(path, <<~YAML)
+        sources:
+          base:
+            works:
+              "a": {band: [1, 2], note: "x"}
+          copy:
+            same_as: base
+            works:
+              "b": {band: [1, 2], note: "y"}
+      YAML
+      assert_raises(Nabu::WorkEras::ConfigError) { Nabu::WorkEras.load(path) }
+    end
+  end
+
   def test_load_returns_nil_for_a_missing_file
     assert_nil Nabu::WorkEras.load("/nonexistent/work_eras.yml")
   end

@@ -1,5 +1,8 @@
 sources:
   sblgnt:
-    dating: {posture: undatable}
+    dating: {posture: dated, note: "the text files carry no date field (book, chapter, verse and
+        text only); every book bands through its attributed composition era in
+        config/work_eras.yml, the rp-byzantine book rows read same_as (MetadataDates :work_era
+        on metadata \"book\", composition class, precision era)"}
     places: {posture: unplaced}
     script: {posture: implied}
