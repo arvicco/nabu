@@ -313,6 +313,32 @@ rules:
       "Sahidic": "cop/sah"
       "Lycopolitan / Subachmimic": "cop/lyc"
 
+  # ── nytud-uralic: the Budapest institute's old-text databases are named
+  # by variety — "Surgut Khanty" (Paasonen's Yugan texts), "Synja Khanty"
+  # (Steinitz's Shuryshkar texts), "Tundra Nenets" (Lehtisalo) — and the
+  # adapter carries that name as the `dialect` facet of every document.
+  # The registry's own variety notes place Surgut under Eastern Khanty
+  # (kca/eas) and Shuryshkar (Synja) under Northern Khanty (kca/nor);
+  # Tundra Nenets is yrk/tun. Tier certain: the database's own label. The
+  # Udmurt collections (Munkácsi, Wichmann) carry "Udmurt" and stay on
+  # the bare udm anchor: the registry holds no Udmurt varieties, and the
+  # texts' Southern/Northern dialect labels ride the subdialect facet.
+  - id: nytud-khanty-dialect
+    tier: certain
+    sources: [nytud-uralic]
+    code: kca
+    facet: dialect
+    map:
+      "Surgut Khanty": "kca/eas"
+      "Synja Khanty": "kca/nor"
+  - id: nytud-nenets-dialect
+    tier: certain
+    sources: [nytud-uralic]
+    code: yrk
+    facet: dialect
+    map:
+      "Tundra Nenets": "yrk/tun"
+
   # ── Geste (the chansons de geste, TEI): every header's <langUsage>
   # declares its languages with a usage share; the adapter lifts the
   # dominant @ident into the `language` facet. Five files declare xno —
@@ -613,6 +639,35 @@ rules:
     facet: century
     map:
       "18": "chu:ncs"
+
+  # ── DACON (2026-12-23): the deposit's own century attribution (the
+  # `century` facet, config/facet_map.yml) places each Newar text on the
+  # registry's ladder — nwc Old (Early Classical) Newar [1100, 1500] → nwx
+  # Middle Newar [1500, 1769] → new Newar, the periodization of Tamot and
+  # Otter (2021) the registry's band notes cite. The 12th-century Ukubāhāḥ
+  # palm leaf and the 13th–14th-century Gopālarājavaṃśāvalī sit inside
+  # nwc's band and keep the adapter's bare nwc, which already says Old
+  # Newar (no rule row). The 17th-century Vetālapañcaviṃśati sits wholly
+  # inside nwx's band: certain.
+  - id: dacon-newar-middle
+    tier: certain
+    sources: [dacon]
+    code: nwc
+    facet: century
+    map:
+      "17th century": "nwx"
+  # The 19th-century Maṇicūḍāvadāna falls past Middle Newar's close at the
+  # Gorkha conquest (1768–69), so on the registry as it stands it is Newar
+  # (new). Approximation: the band seam is political and approximate, and
+  # the other reading closes Middle Newar about 1850 — the 19th century
+  # would then straddle the seam. A re-cut band re-routes this one line.
+  - id: dacon-newar-modern
+    tier: approximation
+    sources: [dacon]
+    code: nwc
+    facet: century
+    map:
+      "19th century": "new"
 
   # ── The birchbark letters (gramoty.ru): the town where each letter was
   # found rides the findspot facet (config/facet_map.yml), verbatim in
@@ -1137,6 +1192,36 @@ rules:
       # Zahiri Samarqandi (d. 599 AH per the poets list): the Sindbadnameh
       # is dated c. 1160 — the same edge reasoning.
       "ظهیری سمرقندی": "fa:early"
+
+  # ── The INEL Nenets corpus: the coma names each text's Variety, Forest
+  # or Tundra (Forest 80, Tundra 56 by the corpus documentation's Table 2;
+  # 136 of 136 Communications carry it), the two members the registry
+  # draws under yrk as varieties (yrk/for, yrk/tun — Wiktionary's yrk-for
+  # and yrk-tun). Upstream's own metadata onto existing nodes.
+  - id: inel-nenets-variety
+    tier: certain
+    sources: [inel-nenets]
+    code: yrk
+    facet: variety
+    map:
+      "Forest": "yrk/for"
+      "Tundra": "yrk/tun"
+
+  # ── The INEL Selkup corpus: the coma names each text's Dialect group —
+  # Northern (Taz, Tolka, Baikha), Central (Tym, Narym), Southern (Ket,
+  # Middle Ob, Chaya); 352 of 352 transcribed texts carry it (76 / 34 /
+  # 242, the documentation §2.5) — the three members the registry draws
+  # under sel as varieties (sel/nor, sel/cen, sel/sou). Upstream's own
+  # metadata onto existing nodes.
+  - id: inel-selkup-dialect-group
+    tier: certain
+    sources: [inel-selkup]
+    code: sel
+    facet: dialect_group
+    map:
+      "Northern": "sel/nor"
+      "Central": "sel/cen"
+      "Southern": "sel/sou"
 
 # ── The dictionary SHELF grain (Nabu::LectShelfDates). Dictionary lect
 # resolution otherwise runs at (shelf language, source) grain only, so a

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: africa
   origin: generated
-  sources: "africa-pd bu-ajami old-nubian-ud"
+  sources: "africa-pd bu-ajami old-nubian-ud wiktionary-bnt-pro"
 ---
 
 # The Africanist — the `africa` desk
@@ -26,6 +26,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `africa-pd` | PD African-languages reference shelf — Griffith, Steere, Taylor, Büttner, Velten, Schön, Robinson, Hanoteau, Koelle (archive.org scans, uncorrected OCR) | open |
 | `bu-ajami` | African Ajami Library — NEH Ajami collection (Boston University): Hausa, Mandinka, Fula and Wolof manuscripts in romanized transcription | nc |
 | `old-nubian-ud` | Old Nubian UD Treebank (Innokentii Smirnov) | nc |
+| `wiktionary-bnt-pro` | Wiktionary Proto-Bantu — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

@@ -1,0 +1,20 @@
+kw-wikisource:
+  adapter: Nabu::Adapters::KwWikisource
+  adopted: "2026-12-23"
+  axes: [celtic]
+  wired: true   # first sync verified 2026-12-23
+  sync_policy: manual
+  # The traditional Cornish texts on Multilingual Wikisource
+  # (Category:Kernewek), census 2026-12-23 read first-hand on the API:
+  # 24 members — 22 main-namespace pages (+ the Kernewek main page and
+  # the Vocabularium scan Index, not walked). 19 ADMITTED pages of 12
+  # works (Old Cornish: the Vocabularium twice; Middle Cornish: the three
+  # Ordinalia plays, Pascon agan Arluth, the Charter Fragment, the
+  # Beunans Meriasek excerpt, Tregear's Homilies, the Creacon in five
+  # parts; Late Cornish: Lhuyd's preface and John of Chyannor 1707,
+  # Bodinar 1776, two Pryce pieces 1790); 3 SKIPPED BY RULE (the Creacon
+  # landing page, two Revived-Cornish compositions). Texts PD; layer
+  # CC BY-SA → attribution.
+  # EXPECTED FIRST SYNC (parsed through the adapter over the census
+  # pages, 2026-12-23): 19 docs / 15,823 passages (cnx 13,776 · oco 1,278 ·
+  # lat 447 · eng 176 · kw 146); 3 skipped by rule.

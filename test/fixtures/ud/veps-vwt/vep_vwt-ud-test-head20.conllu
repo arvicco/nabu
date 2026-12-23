@@ -1,0 +1,332 @@
+# sent_id = vepkar_1
+# text = Vepsän mal eläba vägevad da melekahad naižed , kudambad ičeze melel da surel tabal voiba tehta kaiken ičeze kanzan da kodiman täht .
+1	Vepsän	vepsän	ADJ	_	Case=Gen|Number=Sing	2	amod	_	_
+2	mal	ma	NOUN	_	Case=Ade|Number=Sing	3	obl	_	_
+3	eläba	eläda	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+4	vägevad	vägevad	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	7	amod	_	_
+5	da	da	CCONJ	_	_	6	cc	_	_
+6	melekahad	melekaz	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	4	conj	_	_
+7	naižed	naine	NOUN	_	Case=Nom|Number=Plur	3	nsubj	_	_
+8	,	,	PUNCT	_	_	16	punct	_	_
+9	kudambad	kudamb	PRON	_	Case=Nom|Number=Plur|PronType=Int	16	nsubj	_	_
+10	ičeze	iče	PRON	_	Case=Gen|Number=Plur|Person=3|PronType=Prs|Reflex=Yes	11	nmod	_	_
+11	melel	melʼ	NOUN	_	Case=Ade|Number=Sing	16	obl	_	_
+12	da	da	CCONJ	_	_	14	cc	_	_
+13	surel	surʼ	ADJ	_	Case=Ade|Degree=Pos|Number=Sing	14	amod	_	_
+14	tabal	taba	NOUN	_	Case=Ade|Number=Sing	11	conj	_	_
+15	voiba	voida	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	16	aux	_	_
+16	tehta	tehta	VERB	_	VerbForm=Inf	7	acl:relcl	_	_
+17	kaiken	kaik	PRON	_	Case=Gen|Number=Sing|PronType=Tot	16	obj	_	_
+18	ičeze	iče	PRON	_	Case=Gen|Number=Plur|Person=3|PronType=Prs|Reflex=Yes	19	nmod	_	_
+19	kanzan	kanz	NOUN	_	Case=Gen|Number=Sing	16	obl	_	_
+20	da	da	CCONJ	_	_	21	cc	_	_
+21	kodiman	kodima	NOUN	_	Case=Gen|Number=Sing	19	conj	_	_
+22	täht	täht	ADP	_	AdpType=Post	19	case	_	_
+23	.	.	PUNCT	_	_	3	punct	_	_
+
+# sent_id = vepkar_2
+# text = Natalja Silakova om üksʼ heišpäi .
+1	Natalja	Natalja	PROPN	_	Case=Nom|Number=Sing	5	nsubj:cop	_	_
+2	Silakova	Silakova	PROPN	_	Case=Nom|Number=Sing	1	flat	_	_
+3	om	olda	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	5	cop	_	_
+4	üksʼ	üksʼ	NUM	_	Case=Nom|NumForm=Word|NumType=Card	5	nummod	_	_
+5	heišpäi	hän	PRON	_	Case=Ela|Number=Plur|Person=3|PronType=Prs	0	root	_	_
+6	.	.	PUNCT	_	_	5	punct	_	_
+
+# sent_id = vepkar_3
+# text = Hänen elo om omištadud korktale azjale – vedäda ristituid da tehta kaiken heiden hüvüden täht .
+1	Hänen	hän	PRON	_	Case=Gen|Number=Sing|Person=3|PronType=Prs	2	nmod	_	_
+2	elo	elo	NOUN	_	Case=Nom|Number=Sing	4	obj	_	_
+3	om	olda	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	4	aux	_	_
+4	omištadud	omištada	VERB	_	Tense=Past|VerbForm=Part|Voice=Pass	0	root	_	_
+5	korktale	korged	ADJ	_	Case=All|Degree=Pos|Number=Sing	6	amod	_	_
+6	azjale	azj	NOUN	_	Case=All|Number=Sing	4	obl	_	_
+7	–	–	PUNCT	_	_	8	punct	_	_
+8	vedäda	vedäda	VERB	_	VerbForm=Inf	4	ccomp	_	_
+9	ristituid	ristit	NOUN	_	Case=Par|Number=Plur	8	obj	_	_
+10	da	da	CCONJ	_	_	11	cc	_	_
+11	tehta	tehta	VERB	_	VerbForm=Inf	8	conj	_	_
+12	kaiken	kaik	PRON	_	Case=Gen|Number=Sing|PronType=Tot	11	obj	_	_
+13	heiden	hän	PRON	_	Case=Gen|Number=Plur|Person=3|PronType=Prs	14	nmod	_	_
+14	hüvüden	hüvüzʼ	NOUN	_	Case=Gen|Number=Plur	11	obl	_	_
+15	täht	täht	ADP	_	AdpType=Post	14	case	_	_
+16	.	.	PUNCT	_	_	4	punct	_	_
+
+# sent_id = vepkar_4
+# text = Nügüdʼ hän om Kalagʼ - külän pämezʼ da läz kaht vot hän oli Vepsän kulʼtursebran pämehen .
+1	Nügüdʼ	nügüdʼ	ADV	_	_	7	advmod	_	_
+2	hän	hän	PRON	_	Case=Nom|Number=Sing|Person=3|PronType=Prs	7	nsubj:cop	_	_
+3	om	olda	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	7	cop	_	_
+4	Kalagʼ	Kalagʼ	PROPN	_	Case=Nom|Number=Sing	7	nmod	_	_
+5	-	-	PUNCT	_	_	6	punct	_	_
+6	külän	külä	NOUN	_	Case=Gen|Number=Sing	4	nmod	_	_
+7	pämezʼ	pämezʼ	NOUN	_	Case=Nom|Number=Sing	0	root	_	_
+8	da	da	CCONJ	_	_	16	cc	_	_
+9	läz	läz	ADV	_	_	10	advmod	_	_
+10	kaht	kaksʼ	NUM	_	Case=Par|NumForm=Word|NumType=Card	11	nummod	_	_
+11	vot	vozʼ	NOUN	_	Case=Par|Number=Sing	16	obl	_	_
+12	hän	hän	PRON	_	Case=Nom|Number=Sing|Person=3|PronType=Prs	16	nsubj:cop	_	_
+13	oli	olda	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	16	cop	_	_
+14	Vepsän	vepsän	ADJ	_	Case=Gen|Number=Sing	15	amod	_	_
+15	kulʼtursebran	kulʼtursebr	NOUN	_	Case=Gen|Number=Sing	16	nmod	_	_
+16	pämehen	pämezʼ	NOUN	_	Case=Nom|Number=Sing	7	conj	_	_
+17	.	.	PUNCT	_	_	7	punct	_	_
+
+# sent_id = vepkar_5
+# text = Nece rad pakičeb vastusenpidändad da väged .
+1	Nece	nece	PRON	_	Case=Nom|Number=Sing|PronType=Dem	2	nmod	_	_
+2	rad	rad	NOUN	_	Case=Nom|Number=Sing	3	nsubj	_	_
+3	pakičeb	pakita	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+4	vastusenpidändad	vastusenpidänd	NOUN	_	Case=Par|Number=Sing	3	obj	_	_
+5	da	da	CCONJ	_	_	6	cc	_	_
+6	väged	vägi	NOUN	_	Case=Par|Number=Sing	4	conj	_	_
+7	.	.	PUNCT	_	_	3	punct	_	_
+
+# sent_id = vepkar_6
+# text = No suren taban taga om peittud čoma da laskav naine , kudambal om ičeze uništusid da tahtoid .
+1	No	no	CCONJ	_	_	6	cc	_	_
+2	suren	surʼ	ADJ	_	Case=Gen|Degree=Pos|Number=Sing	3	amod	_	_
+3	taban	taba	NOUN	_	Case=Gen|Number=Sing	6	obl	_	_
+4	taga	taga	ADP	_	AdpType=Post	3	case	_	_
+5	om	olda	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	6	aux	_	_
+6	peittud	peitta	VERB	_	Tense=Past|VerbForm=Part|Voice=Act	0	root	_	_
+7	čoma	čoma	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	10	amod	_	_
+8	da	da	CCONJ	_	_	9	cc	_	_
+9	laskav	laskav	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	7	conj	_	_
+10	naine	naine	NOUN	_	Case=Nom|Number=Sing	6	nsubj	_	_
+11	,	,	PUNCT	_	_	12	punct	_	_
+12	kudambal	kudamb	PRON	_	Case=Ade|Number=Sing|PronType=Int	10	acl:relcl	_	_
+13	om	olda	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	12	cop	_	_
+14	ičeze	iče	PRON	_	Case=Gen|Number=Sing|Person=3|PronType=Prs|Reflex=Yes	15	nmod	_	_
+15	uništusid	uništuz	NOUN	_	Case=Par|Number=Plur	12	nsubj	_	_
+16	da	da	CCONJ	_	_	17	cc	_	_
+17	tahtoid	taht	NOUN	_	Case=Par|Number=Plur	15	conj	_	_
+18	.	.	PUNCT	_	_	6	punct	_	_
+
+# sent_id = vepkar_7
+# text = Minei tuli oza vastatas Natalja Silakovanke Kalages , ani hänen jubilejan edel , mitte om 23. sügüzʼkud .
+1	Minei	minä	PRON	_	Case=All|Number=Sing|Person=1|PronType=Prs	2	obl	_	_
+2	tuli	tulda	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+3	oza	oza	NOUN	_	Case=Nom|Number=Sing	2	obl	_	_
+4	vastatas	vastatas	VERB	_	VerbForm=Inf	2	xcomp	_	_
+5	Natalja	Natalja	PROPN	_	Case=Gen|Number=Sing	2	nsubj	_	_
+6	Silakovanke	Silakova	PROPN	_	Case=Com|Number=Sing	5	flat	_	_
+7	Kalages	Kalagʼ	PROPN	_	Case=Ine|Number=Sing	2	obl	_	_
+8	,	,	PUNCT	_	_	11	punct	_	_
+9	ani	ani	ADV	_	_	11	advmod	_	_
+10	hänen	hän	PRON	_	Case=Gen|Number=Sing|Person=3|PronType=Prs	11	nmod	_	_
+11	jubilejan	jubilei	NOUN	_	Case=Gen|Number=Sing	2	obl	_	_
+12	edel	edel	ADV	_	_	11	advmod	_	_
+13	,	,	PUNCT	_	_	17	punct	_	_
+14	mitte	mitte	PRON	_	Case=Nom|Number=Sing|PronType=Int	17	nsubj:cop	_	_
+15	om	olda	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	17	cop	_	_
+16	23.	23.	NUM	_	Case=Ade|NumForm=Digit|NumType=Ord	17	nummod	_	_
+17	sügüzʼkud	sügüzʼku	NOUN	_	Case=Par|Number=Sing	11	acl:relcl	_	_
+18	.	.	PUNCT	_	_	2	punct	_	_
+
+# sent_id = vepkar_8
+# text = Išttes čomal Änižjärven randal hän starinoiči : – Minä olen sündnu Piterin agjaha , Himjogi - külähä .
+1	Išttes	ištta	VERB	_	VerbForm=Conv	6	advcl	_	_
+2	čomal	čoma	ADJ	_	Case=Ade|Degree=Pos|Number=Sing	4	amod	_	_
+3	Änižjärven	Änižjärv	PROPN	_	Case=Gen|Number=Sing	4	nmod	_	_
+4	randal	rand	NOUN	_	Case=Ade|Number=Sing	6	obl	_	_
+5	hän	hän	PRON	_	Case=Nom|Number=Sing|Person=3|PronType=Prs	6	nsubj	_	_
+6	starinoiči	starinoita	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+7	:	:	PUNCT	_	_	9	punct	_	_
+8	–	–	PUNCT	_	_	9	punct	_	_
+9	Minä	minä	PRON	_	Case=Nom|Number=Sing|Person=1|PronType=Prs	11	nsubj	_	_
+10	olen	olda	AUX	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	11	aux	_	_
+11	sündnu	sünduda	VERB	_	Tense=Past|VerbForm=Part|Voice=Act	6	ccomp	_	_
+12	Piterin	Piter	PROPN	_	Case=Gen|Number=Sing	13	nmod	_	_
+13	agjaha	agj	NOUN	_	Case=Ill|Number=Sing	11	obl	_	_
+14	,	,	PUNCT	_	_	15	punct	_	_
+15	Himjogi	Himjogi	PROPN	_	Case=Nom|Number=Sing	17	nmod	_	_
+16	-	-	PUNCT	_	_	17	punct	_	_
+17	külähä	külä	NOUN	_	Case=Ill|Number=Sing	13	conj	_	_
+18	.	.	PUNCT	_	_	6	punct	_	_
+
+# sent_id = vepkar_9
+# text = Se seižub ei lujas edahan Kaskezaspäi , Piterin agjan da Karjalan valdkundan röunal .
+1	Se	se	PRON	_	Case=Nom|Number=Sing|PronType=Dem	2	nsubj	_	_
+2	seižub	seižta	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+3	ei	ei	AUX	_	Number=Sing|Person=3|Polarity=Neg	5	aux	_	_
+4	lujas	lujas	ADV	_	_	5	advmod	_	_
+5	edahan	edahan	ADV	_	_	6	advmod	_	_
+6	Kaskezaspäi	Kaskez	PROPN	_	Case=Abl|Number=Sing	2	obl	_	_
+7	,	,	PUNCT	_	_	9	punct	_	_
+8	Piterin	Piter	PROPN	_	Case=Gen|Number=Sing	9	nmod	_	_
+9	agjan	agj	NOUN	_	Case=Gen|Number=Sing	2	obl	_	_
+10	da	da	CCONJ	_	_	12	cc	_	_
+11	Karjalan	Karjala	PROPN	_	Case=Gen|Number=Sing	12	nmod	_	_
+12	valdkundan	valdkund	NOUN	_	Case=Gen|Number=Sing	9	conj	_	_
+13	röunal	röun	NOUN	_	Case=Ade|Number=Sing	12	obl	_	_
+14	.	.	PUNCT	_	_	2	punct	_	_
+
+# sent_id = vepkar_10
+# text = Konz minä olen sündnu , vanhembad da mö vellenke ajoim elämaha Kaskez - posadaha .
+1	Konz	konz	ADV	_	_	4	mark	_	_
+2	minä	minä	PRON	_	Case=Nom|Number=Sing|Person=1|PronType=Prs	4	nsubj	_	_
+3	olen	olda	AUX	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	4	aux	_	_
+4	sündnu	sünduda	VERB	_	Tense=Past|VerbForm=Part|Voice=Act	10	advcl	_	_
+5	,	,	PUNCT	_	_	6	punct	_	_
+6	vanhembad	vanhembad	NOUN	_	Case=Nom|Number=Plur	10	nsubj	_	_
+7	da	da	CCONJ	_	_	9	cc	_	_
+8	mö	minä	PRON	_	Case=Nom|Number=Plur|Person=1|PronType=Prs	9	nmod	_	_
+9	vellenke	velʼlʼ	NOUN	_	Case=Com|Number=Sing	6	conj	_	_
+10	ajoim	ajada	VERB	_	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+11	elämaha	eläda	VERB	_	Case=Ill|VerbForm=Sup|Voice=Act	10	xcomp	_	_
+12	Kaskez	Kaskez	PROPN	_	Case=Nom|Number=Sing	14	nmod	_	_
+13	-	-	PUNCT	_	_	14	punct	_	_
+14	posadaha	posada	NOUN	_	Case=Ill|Number=Sing	10	obl	_	_
+15	.	.	PUNCT	_	_	10	punct	_	_
+
+# sent_id = vepkar_11
+# text = Sikš meletan , miše minun jured oma Kaskez - posadaspäi , vedʼ minä lapsʼaigaspäi elin neciš vepsläižes küläs .
+1	Sikš	sikš	ADV	_	_	2	advmod	_	_
+2	meletan	meletada	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+3	,	,	PUNCT	_	_	10	punct	_	_
+4	miše	miše	SCONJ	_	_	10	mark	_	_
+5	minun	minä	PRON	_	Case=Gen|Number=Sing|Person=1|PronType=Prs	6	nmod	_	_
+6	jured	jurʼ	NOUN	_	Case=Nom|Number=Plur	10	nsubj:cop	_	_
+7	oma	olda	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	10	cop	_	_
+8	Kaskez	Kaskez	PROPN	_	Case=Nom|Number=Sing	10	nmod	_	_
+9	-	-	PUNCT	_	_	10	punct	_	_
+10	posadaspäi	posada	NOUN	_	Case=Abl|Number=Sing	2	ccomp	_	_
+11	,	,	PUNCT	_	_	15	punct	_	_
+12	vedʼ	vedʼ	PART	_	_	15	advmod	_	_
+13	minä	minä	PRON	_	Case=Nom|Number=Sing|Person=1|PronType=Prs	15	nsubj	_	_
+14	lapsʼaigaspäi	lapsʼaig	NOUN	_	Case=Abl|Number=Sing	15	obl	_	_
+15	elin	eläda	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	10	conj	_	_
+16	neciš	nece	PRON	_	Case=Ine|Number=Sing|PronType=Dem	17	nmod	_	_
+17	vepsläižes	vepsläine	ADJ	_	Case=Ine|Number=Sing	18	nmod	_	_
+18	küläs	külä	NOUN	_	Case=Ine|Number=Sing	15	obl	_	_
+19	.	.	PUNCT	_	_	2	punct	_	_
+
+# sent_id = vepkar_12
+# text = Sigä seižub meiden kanzan pertʼ , necen sijan polhe minun südäimes eläba kaiked lämembad johtutesed .
+1	Sigä	sigä	ADV	_	_	2	advmod	_	_
+2	seižub	seišta	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+3	meiden	minä	PRON	_	Case=Gen|Number=Plur|Person=1|PronType=Prs	4	nmod	_	_
+4	kanzan	kanz	NOUN	_	Case=Gen|Number=Sing	5	nmod	_	_
+5	pertʼ	pertʼ	NOUN	_	Case=Nom|Number=Sing	2	nsubj	_	_
+6	,	,	PUNCT	_	_	12	punct	_	_
+7	necen	nece	PRON	_	Case=Gen|Number=Sing|PronType=Dem	8	nmod	_	_
+8	sijan	sija	NOUN	_	Case=Gen|Number=Sing	12	obl	_	_
+9	polhe	polʼ	ADP	_	AdpType=Post	8	case	_	_
+10	minun	minä	PRON	_	Case=Gen|Number=Sing|Person=1|PronType=Prs	11	nmod	_	_
+11	südäimes	südäin	NOUN	_	Case=Ine|Number=Sing	12	obl	_	_
+12	eläba	eläda	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	2	conj	_	_
+13	kaiked	kaik	PRON	_	Case=Nom|Number=Plur|PronType=Tot	14	det	_	_
+14	lämembad	läme	ADJ	_	Case=Nom|Degree=Cmp|Number=Plur	15	amod	_	_
+15	johtutesed	johtutez	NOUN	_	Case=Nom|Number=Plur	12	nsubj	_	_
+16	.	.	PUNCT	_	_	2	punct	_	_
+
+# sent_id = vepkar_13
+# text = Pagištihe-ik Teiden kanzas vepsän kelel ?
+1	Pagištihe-ik	pagišta	VERB	_	Clitic=Ik|Mood=Ind|Tense=Past|VerbForm=Fin|Voice=Pass	0	root	_	_
+2	Teiden	sinä	PRON	_	Case=Gen|Number=Plur|Person=2|PronType=Prs	3	nmod	_	_
+3	kanzas	kanz	NOUN	_	Case=Ine|Number=Sing	1	obl	_	_
+4	vepsän	vepsän	ADJ	_	Case=Gen|Number=Sing	5	amod	_	_
+5	kelel	kelʼ	NOUN	_	Case=Ade|Number=Sing	1	obl	_	_
+6	?	?	PUNCT	_	_	1	punct	_	_
+
+# sent_id = vepkar_14
+# text = Ka , minä muštan , miše meiden kanzas kaiken aigan kului vepsän pagin .
+1	Ka	ka	ADV	_	_	4	advmod	_	_
+2	,	,	PUNCT	_	_	4	punct	_	_
+3	minä	minä	PRON	_	Case=Nom|Number=Sing|Person=1|PronType=Prs	4	nsubj	_	_
+4	muštan	muštta	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+5	,	,	PUNCT	_	_	11	punct	_	_
+6	miše	miše	SCONJ	_	_	11	mark	_	_
+7	meiden	minä	PRON	_	Case=Gen|Number=Plur|Person=1|PronType=Prs	8	nmod	_	_
+8	kanzas	kanz	NOUN	_	Case=Ine|Number=Sing	11	obl	_	_
+9	kaiken	kaik	PRON	_	Case=Gen|Number=Sing|PronType=Tot	10	det	_	_
+10	aigan	aig	NOUN	_	Case=Gen|Number=Sing	11	obl	_	_
+11	kului	kuluda	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	4	ccomp	_	_
+12	vepsän	vepsän	ADJ	_	Case=Gen|Number=Sing	13	amod	_	_
+13	pagin	pagin	NOUN	_	Case=Nom|Number=Sing	11	nsubj	_	_
+14	.	.	PUNCT	_	_	4	punct	_	_
+
+# sent_id = vepkar_15
+# text = Tatan polespäi kaik oma vepsläižed .
+1	Tatan	tat	NOUN	_	Case=Gen|Number=Sing	5	nmod	_	_
+2	polespäi	polʼ	NOUN	_	Case=Ela|Number=Sing	5	obl	_	_
+3	kaik	kaik	PRON	_	Case=Nom|Number=Sing|PronType=Tot	5	nsubj:cop	_	_
+4	oma	olda	AUX	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	5	cop	_	_
+5	vepsläižed	vepsläine	NOUN	_	Case=Nom|Number=Plur	0	root	_	_
+6	.	.	PUNCT	_	_	5	punct	_	_
+
+# sent_id = vepkar_16
+# text = Minun mamoi om venälaine , no konz kanzas pagištihe vepsän kelel , ka hän elʼgenzi lujas hüvin .
+1	Minun	minä	PRON	_	Case=Gen|Number=Sing|Person=1|PronType=Prs	2	nmod	_	_
+2	mamoi	mamoi	NOUN	_	Case=Nom|Number=Sing	4	nsubj:cop	_	_
+3	om	olda	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	4	cop	_	_
+4	venälaine	venälaine	NOUN	_	Case=Nom|Number=Sing	0	root	_	_
+5	,	,	PUNCT	_	_	9	punct	_	_
+6	no	no	CCONJ	_	_	9	cc	_	_
+7	konz	konz	ADV	_	_	9	mark	_	_
+8	kanzas	kanz	NOUN	_	Case=Ine|Number=Sing	9	obl	_	_
+9	pagištihe	pagišta	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin|Voice=Pass	4	advcl	_	_
+10	vepsän	vepsän	ADJ	_	Case=Gen|Number=Sing	11	amod	_	_
+11	kelel	kelʼ	NOUN	_	Case=Ade|Number=Sing	9	obl	_	_
+12	,	,	PUNCT	_	_	15	punct	_	_
+13	ka	ka	ADV	_	_	15	advmod	_	_
+14	hän	hän	PRON	_	Case=Nom|Number=Sing|Person=3|PronType=Prs	15	nsubj	_	_
+15	elʼgenzi	elʼgeta	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	4	advcl	_	_
+16	lujas	lujas	ADV	_	_	17	advmod	_	_
+17	hüvin	hüvin	ADV	_	_	15	obl	_	_
+18	.	.	PUNCT	_	_	4	punct	_	_
+
+# sent_id = vepkar_17
+# text = Muštat-ik Tö ičetoi školan vozid ?
+1	Muštat-ik	muštatada	VERB	_	Clitic=Ik|Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+2	Tö	sinä	PRON	_	Case=Nom|Number=Plur|Person=2|PronType=Prs	1	nsubj	_	_
+3	ičetoi	iče	PRON	_	Case=Gen|Number=Plur|Person=2|PronType=Prs|Reflex=Yes	4	nmod	_	_
+4	školan	škol	NOUN	_	Case=Gen|Number=Sing	5	nmod	_	_
+5	vozid	vozʼ	NOUN	_	Case=Par|Number=Plur	1	obj	_	_
+6	?	?	PUNCT	_	_	1	punct	_	_
+
+# sent_id = vepkar_18
+# text = Kaskezas ei olend školad , sikš kaik lapsed Kaskezaspäi da Tožegespäi käveliba Kalagʼ - külän školha .
+1	Kaskezas	Kaskez	PROPN	_	Case=Ine|Number=Sing	0	root	_	_
+2	ei	ei	AUX	_	Number=Sing|Person=3|Polarity=Neg	1	aux	_	_
+3	olend	olda	AUX	_	Connegative=Yes|Mood=Ind|Tense=Past|VerbForm=Fin|Voice=Act	1	cop	_	_
+4	školad	škol	NOUN	_	Case=Par|Number=Sing	1	nsubj:cop	_	_
+5	,	,	PUNCT	_	_	12	punct	_	_
+6	sikš	sikš	ADV	_	_	12	advmod	_	_
+7	kaik	kaik	PRON	_	Case=Nom|Number=Sing|PronType=Tot	8	det	_	_
+8	lapsed	lapsʼ	NOUN	_	Case=Nom|Number=Plur	12	nsubj	_	_
+9	Kaskezaspäi	Kaskez	PROPN	_	Case=Ela|Number=Sing	8	nmod	_	_
+10	da	da	CCONJ	_	_	11	cc	_	_
+11	Tožegespäi	Tožeg	PROPN	_	Case=Ela|Number=Sing	9	conj	_	_
+12	käveliba	kävelta	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	1	advcl	_	_
+13	Kalagʼ	Kalagʼ	PROPN	_	Case=Nom|Number=Sing	16	nmod	_	_
+14	-	-	PUNCT	_	_	15	punct	_	_
+15	külän	külä	NOUN	_	Case=Gen|Number=Sing	13	nmod	_	_
+16	školha	škol	NOUN	_	Case=Ill|Number=Sing	12	obl	_	_
+17	.	.	PUNCT	_	_	1	punct	_	_
+
+# sent_id = vepkar_19
+# text = Nece oli puine , kulu škol , kus openzihe kahesa klassad .
+1	Nece	nece	PRON	_	Case=Nom|Number=Sing|PronType=Dem	6	nsubj:cop	_	_
+2	oli	olda	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	6	cop	_	_
+3	puine	puine	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	6	amod	_	_
+4	,	,	PUNCT	_	_	5	punct	_	_
+5	kulu	kulu	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	3	conj	_	_
+6	škol	škol	NOUN	_	Case=Nom|Number=Sing	0	root	_	_
+7	,	,	PUNCT	_	_	9	punct	_	_
+8	kus	kus	ADV	_	_	9	mark	_	_
+9	openzihe	opetas	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin|Voice=Act	6	acl:relcl	_	_
+10	kahesa	kahesa	NUM	_	Case=Nom|NumForm=Word|NumType=Card	11	nummod	_	_
+11	klassad	klass	NOUN	_	Case=Par|Number=Plur	9	nsubj	_	_
+12	.	.	PUNCT	_	_	6	punct	_	_
+
+# sent_id = vepkar_20
+# text = Lapsed toižiš külišpäi eliba internatas .
+1	Lapsed	lapsʼ	NOUN	_	Case=Nom|Number=Plur	4	nsubj	_	_
+2	toižiš	toine	PRON	_	Case=Ine|Number=Plur|PronType=Dem	3	nmod	_	_
+3	külišpäi	külä	NOUN	_	Case=Ela|Number=Plur	1	nmod	_	_
+4	eliba	eläda	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+5	internatas	internat	NOUN	_	Case=Ine|Number=Sing	4	obl	_	_
+6	.	.	PUNCT	_	_	4	punct	_	_
+

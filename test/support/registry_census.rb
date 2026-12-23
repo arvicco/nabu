@@ -41,12 +41,17 @@ module Nabu
     # nineteenth cut carried Tigrinya and Tigre, the Hittite, Old Aramaic and
     # Old Serbian stages and the Manichaean Middle Persian variety — tir,
     # tig, hit:old/mid/neo, arc:old, sr:old, pal/man: 379 → 381 anchors,
-    # 202 → 207 stages, 50 → 51 varieties, 312 → 320 codemap).
+    # 202 → 207 stages, 50 → 51 varieties, 312 → 320 codemap; the same
+    # day's twentieth cut carried the Uralic branch-grain package and the
+    # missing rungs of staged ladders — Classical Gaelic, Middle Newar,
+    # Pazand, the Uralic anchors and varieties, the Finnish, Estonian and
+    # Hungarian stages and eleven more ladder rungs: 381 → 453 anchors,
+    # 207 → 232 stages, 51 → 66 varieties, 320 → 348 codemap).
     module RegistryCensus
-      ANCHORS = 381
-      STAGES = 207
-      VARIETIES = 51
-      CODEMAP_ROWS = 320
+      ANCHORS = 453
+      STAGES = 232
+      VARIETIES = 66
+      CODEMAP_ROWS = 348
 
       # The one-line census rendering shared by status/list surfaces.
       LINE = [

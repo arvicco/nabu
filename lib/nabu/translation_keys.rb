@@ -59,10 +59,42 @@ module Nabu
   #                                          Greek fragments; a French rendering
   #                                          of the Rosetta Stone — adapter
   #                                          dry parse 2026-12-13, pre-sync)
+  #   kytexts              2,849 / 2,849    translation_ru + translation_en +
+  #                                          translation_ja (the Kolyma Yukaghir
+  #                                          sentences' three renderings; adapter
+  #                                          dry parse 2026-12-23, pre-sync)
+  #   nivkh-corpus         1,940 / 1,941    russian_text (each Nivkh sentence's
+  #                                          Russian translation; adapter dry
+  #                                          parse 2026-12-23, pre-sync)
+  #   nytud-uralic         2,443 / 2,443    translation_en on every sentence, with
+  #                                          _hu, _de or _ru as the collection
+  #                                          carries them (the Budapest old-text
+  #                                          databases; adapter dry parse
+  #                                          2026-12-23, pre-sync)
+  #   inel-kamas          pre-sync          fe / fr / fg — INEL's free English,
+  #                                          Russian and German translation tiers
+  #                                          of every sentence; ltg the literal
+  #                                          German of Donner's texts (fixture:
+  #                                          14 of 15 sentences carry all three;
+  #                                          the 15th is a ((BRK)) tape break)
+  #   inel-enets          pre-sync          fe / fr, ltr (the original Russian of the source
+  #                                          or the session), fg / fh on a few
+  #   inel-nenets         pre-sync          fe / fr / fg (+ fh Hungarian on some
+  #                                          texts) and ltr — the published Russian
+  #                                          of the source collection
+  #   inel-nganasan       pre-sync          fe / fr, and ltr — the source's own or the
+  #                                          transcription session's Russian
+  #   inel-selkup         pre-sync          fe / fr / fg, and ltr — the Russian of
+  #                                          Kuzmina's notebooks
+  #   mordvin-folk-poetry  pre-sync         text_deu (the printed German of each
+  #                                          proofread verse group of vols. I and
+  #                                          V — adapter dry parse 2026-12-23)
   #
   # Deliberately NOT registered: itkc "translation_ref" (an id pointing at
   # the translation, not its text); corph "translation_notes" (editorial
   # notes); hittite-glossed "gloss" (grammatical tags, not a rendering);
+  # the kytexts / nivkh-corpus morpheme glosses ("gloss", "glossed_text":
+  # Leipzig-style tags beside stem meanings, not a rendering);
   # the ATF "tr.ts" lane (a NORMALIZED TRANSCRIPTION of the original,
   # 9,172 cdli lines — not a translation); per-TOKEN gloss layers (aes,
   # bhsa, tlhdig … — the token-gloss lane's business, not passage-grain
@@ -100,8 +132,19 @@ module Nabu
       "guaman-poma" => [Spec.new(key: "translation")],
       "ocp" => [Spec.new(key: "translation"), Spec.new(key: "translation_fr")],
       "openampd" => [Spec.new(key: "translation")],
+      "nytud-uralic" => %w[translation_en translation_hu translation_de translation_ru]
+                        .map { |key| Spec.new(key: key) },
       "hittite-glossed" => [Spec.new(key: "trans_de")],
+      "inel-kamas" => %w[fe fr fg ltg].map { |key| Spec.new(key: key) },
+      "inel-enets" => %w[fe fr fg fh ltr].map { |key| Spec.new(key: key) },
+      "inel-nenets" => %w[fe fr fg fh ltr].map { |key| Spec.new(key: key) },
+      "inel-nganasan" => %w[fe fr ltr].map { |key| Spec.new(key: key) },
+      "inel-selkup" => %w[fe fr fg ltr].map { |key| Spec.new(key: key) },
       "ko-wikisource-mk" => [Spec.new(key: "modern")],
+      "kytexts" => %w[translation_ru translation_en translation_ja].map { |key| Spec.new(key: key) },
+      "nivkh-corpus" => [Spec.new(key: "russian_text")],
+      "liv4ever" => [CONLLU_TRANSLATIONS],
+      "mordvin-folk-poetry" => [Spec.new(key: "text_deu")],
       "old-nubian-ud" => [CONLLU_TRANSLATIONS],
       "pathyris-topography" => [Spec.new(key: "translation")],
       "stgall-priscian" => [Spec.new(key: "translation")],

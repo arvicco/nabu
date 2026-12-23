@@ -1,0 +1,880 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<annotation-specification>
+   <annotation-set exmaralda-tier-category="ps">
+      <category name="Part of speech">
+         <description lang="ru">Часть речи</description>
+         <category name="adjective">
+            <tag name="adj"/>
+            <description lang="en">adjective</description>
+            <description lang="ru">прилагательное</description>
+         </category>
+         <category name="adverb">
+            <tag name="adv"/>
+            <description lang="en">adverb</description>
+            <description lang="ru">наречие</description>
+         </category>
+         <category name="auxiliary">
+            <tag name="aux"/>
+            <description lang="en">auxiliary</description>
+            <description lang="ru">вспомогательный глагол</description>
+         </category>
+         <!--<category name="clitic">
+            <tag name="cl"/>
+            <description lang="en">clitic</description>
+            <description lang="ru">клитика</description>
+         </category>-->
+         <category name="conjunction">
+            <tag name="conj"/>
+            <description lang="en">conjunction</description>
+            <description lang="ru">союз</description>
+         </category>
+         <category name="copula">
+            <tag name="cop"/>
+            <description lang="en">copula</description>
+            <description lang="ru">связка</description>
+         </category>
+         <category name="converb">
+            <tag name="cvb"/>
+            <description lang="en">converb</description>
+            <description lang="ru">конверб</description>
+         </category>
+         <category name="demonstrative pronoun">
+            <tag name="dem"/>
+            <description lang="en">demonstrative pronoun</description>
+            <description lang="ru">указательное местоимение</description>
+         </category>
+         <category name="interjection">
+            <tag name="intj"/>
+            <description lang="en">interjection</description>
+            <description lang="ru">междометие</description>
+         </category>
+         <category name="interrogative pro-form">
+            <tag name="interrog"/>
+            <description lang="en">interrogative pro-form</description>
+            <description lang="ru">вопросительное местоимение</description>
+         </category>
+         <category name="noun">
+            <tag name="n"/>
+            <description lang="en">noun</description>
+            <description lang="ru">существительное</description>
+         </category>
+         <category name="proper noun">
+            <tag name="npr"/>
+            <description lang="en">proper noun</description>
+            <description lang="ru">имя собственное</description>
+         </category>
+         <category name="numeral">
+            <tag name="num"/>
+            <description lang="en">numeral</description>
+            <description lang="ru">числительное</description>
+         </category>
+         <category name="postposition">
+            <tag name="pp"/>
+            <description lang="en">postposition</description>
+            <description lang="ru">послелог</description>
+         </category>
+         <category name="pronoun">
+            <tag name="pro"/>
+            <description lang="en">pronoun</description>
+            <description lang="ru">местоимение</description>
+         </category>
+         <category name="particle">
+            <tag name="ptcl"/>
+            <description lang="en">particle</description>
+            <description lang="ru">частица</description>
+         </category>
+         <category name="participle">
+            <tag name="ptcp"/>
+            <description lang="en">participle</description>
+            <description lang="ru">причастие</description>
+         </category>
+         <category name="quantifier">
+            <tag name="quant"/>
+            <description lang="en">quantifier</description>
+            <description lang="ru">квантификатор</description>
+         </category>
+         <category name="relational noun">
+            <tag name="reln"/>
+            <description lang="en">relational noun</description>
+            <description lang="ru">реляционное имя</description>
+         </category>
+         <category name="verb">
+            <tag name="v"/>
+            <description lang="en">verb</description>
+            <description lang="ru">глагол</description>
+         </category>
+      </category>
+   </annotation-set>
+   <annotation-set exmaralda-tier-category="ge">
+      <category name="Person and number">
+         <description lang="ru">Лицо и число</description>
+         <combines-with name="Conjugation type"/>
+         <category name="1 person singular">
+            <tag gram-rule="pn1,pnsg" name="1SG" tsa-category="persnum-person,persnum-number"/>
+            <description lang="en">1 person singular</description>
+            <description lang="ru">1 лицо, единственное число</description>
+         </category>
+         <category name="1 person dual">
+            <tag gram-rule="pn1,pndu" name="1DU" tsa-category="persnum-person,persnum-number"/>
+            <description lang="en">1 person dual</description>
+            <description lang="ru">1 лицо, двойственное число</description>
+         </category>
+         <category name="1 person plural">
+            <tag gram-rule="pn1,pnpl" name="1PL" tsa-category="persnum-person,persnum-number"/>
+            <description lang="en">1 person plural</description>
+            <description lang="ru">1 лицо, множественное число</description>
+         </category>
+         <category name="2 person singular">
+            <tag gram-rule="pn2,pnsg" name="2SG" tsa-category="persnum-person,persnum-number"/>
+            <description lang="en">2 person singular</description>
+            <description lang="ru">2 лицо, единственное число</description>
+         </category>
+         <category name="2 person dual">
+            <tag gram-rule="pn2,pndu" name="2DU" tsa-category="persnum-person,persnum-number"/>
+            <description lang="en">2 person dual</description>
+            <description lang="ru">2 лицо, двойственное число</description>
+         </category>
+         <category name="2 person plural">
+            <tag gram-rule="pn2,pnpl" name="2PL" tsa-category="persnum-person,persnum-number"/>
+            <description lang="en">2 person plural</description>
+            <description lang="ru">2 лицо, множественное число</description>
+         </category>
+         <category name="3 person singular">
+            <tag gram-rule="pn3,pnsg" name="3SG" tsa-category="persnum-person,persnum-number"/>
+            <description lang="en">3 person singular</description>
+            <description lang="ru">3 лицо, единственное число</description>
+         </category>
+         <category name="3 person dual">
+            <tag gram-rule="pn3,pndu" name="3DU" tsa-category="persnum-person,persnum-number"/>
+            <description lang="en">3 person dual</description>
+            <description lang="ru">3 лицо, двойственное число</description>
+         </category>
+         <category name="3 person plural">
+            <tag gram-rule="pn3,pnpl" name="3PL" tsa-category="persnum-person,persnum-number"/>
+            <description lang="en">3 person plural</description>
+            <description lang="ru">3 лицо, множественное число</description>
+         </category>
+      </category>
+      <category name="Personal pronouns">
+         <description lang="ru">Личные местоимения</description>
+         <combines-with name="Case"/>
+         <category name="personal pronoun">
+            <tag name="PERS" tsa-category="pers" gloss-type="none"/>
+            <description lang="en">personal pronoun</description>
+            <description lang="ru">личное местоимение</description>
+         </category>
+         <category name="personal pronoun, 1 person singular">
+            <tag gram-rule="pers,pn1,pnsg" name="PRO1SG" tsa-category="pers,persnum-person,persnum-number"
+               gloss-type="lexical"/>
+            <description lang="en">personal pronoun, 1 person singular</description>
+            <description lang="ru">личное местоимение, 1 лицо, единственное число</description>
+         </category>
+         <category name="personal pronoun, 1 person dual">
+            <tag gram-rule="pers,pn1,pndu" name="PRO1DU" tsa-category="pers,persnum-person,persnum-number"
+               gloss-type="lexical"/>
+            <description lang="en">personal pronoun, 1 person dual</description>
+            <description lang="ru">личное местоимение, 1 лицо, двойственное число</description>
+         </category>
+         <category name="personal pronoun, 1 person plural">
+            <tag gram-rule="pers,pn1,pnpl" name="PRO1PL" tsa-category="pers,persnum-person,persnum-number"
+               gloss-type="lexical"/>
+            <description lang="en">personal pronoun, 1 person plural</description>
+            <description lang="ru">личное местоимение, 1 лицо, множественное число</description>
+         </category>
+         <category name="personal pronoun, 2 person singular">
+            <tag gram-rule="pers,pn2,pnsg" name="PRO2SG" tsa-category="pers,persnum-person,persnum-number"
+               gloss-type="lexical"/>
+            <description lang="en">personal pronoun, 2 person singular</description>
+            <description lang="ru">личное местоимение, 2 лицо, единственное число</description>
+         </category>
+         <category name="personal pronoun, 2 person dual">
+            <tag gram-rule="pers,pn2,pndu" name="PRO2DU" tsa-category="pers,persnum-person,persnum-number"
+               gloss-type="lexical"/>
+            <description lang="en">personal pronoun, 2 person dual</description>
+            <description lang="ru">личное местоимение, 2 лицо, двойственное число</description>
+         </category>
+         <category name="personal pronoun, 2 person plural">
+            <tag gram-rule="pers,pn2,pnpl" name="PRO2PL" tsa-category="pers,persnum-person,persnum-number"
+               gloss-type="lexical"/>
+            <description lang="en">personal pronoun, 2 person plural</description>
+            <description lang="ru">личное местоимение, 2 лицо, множественное число</description>
+         </category>
+         <category name="personal pronoun, 3 person singular">
+            <tag gram-rule="pers,pn3,pnsg" name="PRO3SG" tsa-category="pers,persnum-person,persnum-number"
+               gloss-type="lexical"/>
+            <description lang="en">personal pronoun, 3 person singular</description>
+            <description lang="ru">личное местоимение, 3 лицо, единственное число</description>
+         </category>
+         <category name="personal pronoun, 3 person dual">
+            <tag gram-rule="pers,pn3,pndu" name="PRO3DU" tsa-category="pers,persnum-person,persnum-number"
+               gloss-type="lexical"/>
+            <description lang="en">personal pronoun, 3 person dual</description>
+            <description lang="ru">личное местоимение, 3 лицо, двойственное число</description>
+         </category>
+         <category name="personal pronoun, 3 person plural">
+            <tag gram-rule="pers,pn3,pnpl" name="PRO3PL" tsa-category="pers,persnum-person,persnum-number"
+               gloss-type="lexical"/>
+            <description lang="en">personal pronoun, 3 person plural</description>
+            <description lang="ru">личное местоимение, 3 лицо, множественное число</description>
+         </category>
+      </category>
+      <category name="Nominal categories">
+         <description lang="ru">Именные категории</description>
+         <category name="Number">
+            <description lang="ru">Число</description>
+            <combines-with name="Person and number" result-gram-add="poss"/>
+            <combines-with name="objective conjugation"/>
+            <category name="singular number">
+               <tag name="SG" tsa-category="n-num" gloss-type="none"/>
+               <description lang="en">singular number</description>
+               <description lang="ru">единственное число</description>
+            </category>
+            <category name="dual number">
+               <tag name="DU" tsa-category="n-num"/>
+               <description lang="en">dual number</description>
+               <description lang="ru">двойственное число</description>
+            </category>
+            <category name="plural number">
+               <tag name="PL" tsa-category="n-num"/>
+               <description lang="en">plural number</description>
+               <description lang="ru">множественное число</description>
+            </category>
+         </category>
+         <category name="Case">
+            <description lang="ru">Падеж</description>
+            <combines-with name="Number"/>
+            <category name="ablative case">
+               <tag name="ABL" tsa-category="n-case"/>
+               <description lang="en">ablative case</description>
+               <description lang="ru">аблатив</description>
+            </category>
+            <category name="accusative case">
+               <tag name="ACC" tsa-category="n-case"/>
+               <description lang="en">accusative case</description>
+               <description lang="ru">аккузатив</description>
+            </category>
+            <category name="essive case">
+               <tag name="ESS" tsa-category="n-case"/>
+               <description lang="en">essive case</description>
+               <description lang="ru">эссив</description>
+            </category>
+            <category name="genitive case">
+               <tag name="GEN" tsa-category="n-case"/>
+               <description lang="en">genitive case</description>
+               <description lang="ru">генитив</description>
+            </category>
+            <category name="lative case">
+               <tag name="LAT" tsa-category="n-case"/>
+               <description lang="en">lative case</description>
+               <description lang="ru">латив</description>
+            </category>
+            <category name="locative case">
+               <tag name="LOC" tsa-category="n-case"/>
+               <description lang="en">locative case</description>
+               <description lang="ru">локатив</description>
+            </category>
+            <category name="nominative case">
+               <tag name="NOM" tsa-category="n-case" gloss-type="none"/>
+               <description lang="en">nominative case</description>
+               <description lang="ru">номинатив</description>
+               <combines-with name="3 person singular" result-gram-add="poss"/>
+               <combines-with name="3 person dual" result-gram-add="poss"/>
+               <combines-with name="3 person plural" result-gram-add="poss"/>
+            </category>
+            <category name="oblique case">
+               <tag name="OBL" tsa-category="n-case" gloss-type="none"/>
+               <description lang="en">oblique case</description>
+               <description lang="ru">косвенный падеж</description>
+               <combines-with name="Person and number" result-gram-add="poss"/>
+            </category>
+            <category name="prolative case">
+               <tag name="PROL" tsa-category="n-case"/>
+               <description lang="en">prolative case</description>
+               <description lang="ru">пролатив</description>
+            </category>
+            <category name="vocative case">
+               <tag name="VOC" tsa-category="n-case"/>
+               <description lang="en">vocative case</description>
+               <description lang="ru">вокатив</description>
+            </category>
+         </category>
+         <category name="Possession">
+            <description lang="ru">Посессивность</description>
+            <category name="possessive">
+               <tag name="POSS" tsa-category="poss" gloss-type="none"/>
+               <description lang="en">possessive</description>
+               <description lang="ru">посессивная форма</description>
+            </category>
+         </category>
+         <category name="Other nominal categories">
+            <description lang="ru">Прочие именные категории</description>
+            <category name="ablative case of adverbials">
+               <tag gram-rule="abl,advcase" name="ABL.ADV" tsa-category="n-case,n-misc"/>
+               <description lang="en">ablative case of adverbials</description>
+               <description lang="ru">аблатив адвербиалов</description>
+            </category>
+            <category name="destinative">
+               <tag name="DST" tsa-category="n-misc"/>
+               <description lang="en">destinative</description>
+               <description lang="ru">дестинатив</description>
+               <combines-with name="plural number"/>
+            </category>
+            <category name="lative case of adverbials">
+               <tag gram-rule="lat,advcase" name="LAT.ADV" tsa-category="n-case,n-misc"/>
+               <description lang="en">lative case of adverbials</description>
+               <description lang="ru">латив адвербиалов</description>
+            </category>
+            <category name="locative case of adverbials">
+               <tag gram-rule="loc,advcase" name="LOC.ADV" tsa-category="n-case,n-misc"/>
+               <description lang="en">locative case of adverbials</description>
+               <description lang="ru">локатив адвербиалов</description>
+            </category>
+         </category>
+      </category>
+      <category name="Verbal categories">
+         <description lang="ru">Глагольные категории</description>
+         <category name="Conjugation type">
+            <description lang="ru">Тип спряжения</description>
+            <category name="subjective conjugation">
+               <tag name="S" gram-rule="subjc" tsa-category="persnum-conj" gloss-type="none"/>
+               <description lang="en">subjective conjugation</description>
+               <description lang="ru">субъектное спряжение</description>
+            </category>
+            <category name="objective conjugation">
+               <tag name="O" gram-rule="objc" tsa-category="persnum-conj" gloss-type="none"/>
+               <description lang="en">objective conjugation</description>
+               <description lang="ru">объектное спряжение</description>
+            </category>
+            <category name="objective conjugation, singular object">
+               <tag name="SG.O" gram-rule="objc,objsg" tsa-category="persnum-conj,persnum-num" gloss-type="none"/>
+               <description lang="en">objective conjugation, singular object</description>
+               <description lang="ru">объектное спряжение, единственный объект</description>
+            </category>
+            <category name="objective conjugation, nonsingular object">
+               <tag name="NSG.O" gram-rule="objc,objnsg" tsa-category="persnum-conj,persnum-num" gloss-type="none"/>
+               <description lang="en">objective conjugation, nonsingular object</description>
+               <description lang="ru">объектное спряжение, неединственный объект</description>
+            </category>
+            <category name="middle conjugation">
+               <tag name="MD" tsa-category="persnum-conj" gloss-type="none"/>
+               <description lang="en">middle conjugation</description>
+               <description lang="ru">медиальное (возвратное) спряжение</description>
+            </category>
+         </category>
+         <category name="TAM categories">
+            <description lang="ru">Категории ТАМ</description>
+            <category name="apprehensive">
+               <tag name="APPR" tsa-category="v-tam"/>
+               <description lang="en">apprehensive</description>
+               <description lang="ru">аппрехенсив</description>
+            </category>
+            <category name="auditive">
+               <tag name="AUD" tsa-category="v-tam"/>
+               <description lang="en">auditive</description>
+               <description lang="ru">аудитив</description>
+            </category>
+            <category name="dubitative (any)">
+               <tag name="DUB" tsa-category="v-tam" gloss-type="none"/>
+               <description lang="en">dubitative</description>
+               <description lang="ru">дубитатив</description>
+            </category>
+            <category name="dubitative 1">
+               <tag name="DUB1" tsa-category="v-tam"/>
+               <description lang="en">dubitative 1</description>
+               <description lang="ru">дубитатив 1</description>
+            </category>
+            <category name="dubitative 2">
+               <tag name="DUB2" tsa-category="v-tam"/>
+               <description lang="en">dubitative 2</description>
+               <description lang="ru">дубитатив 2</description>
+            </category>
+            <category name="durative">
+               <tag name="DUR" tsa-category="v-tam"/>
+               <description lang="en">durative</description>
+               <description lang="ru">дуратив</description>
+            </category>
+            <category name="evidential">
+               <tag name="EVID" tsa-category="v-tam"/>
+               <description lang="en">evidential</description>
+               <description lang="ru">эвиденциальность</description>
+               <combines-with name="present tense"/>
+               <combines-with name="future tense"/>
+               <combines-with name="past tense"/>
+            </category>
+            <category name="frequentative">
+               <tag name="FRQ" tsa-category="v-tam"/>
+               <description lang="en">frequentative</description>
+               <description lang="ru">фреквентатив</description>
+            </category>
+            <category name="future tense">
+               <tag name="FUT" tsa-category="v-tam"/>
+               <description lang="en">future tense</description>
+               <description lang="ru">будущее время</description>
+            </category>
+            <category name="habitual">
+               <tag name="HAB" tsa-category="v-tam"/>
+               <description lang="en">habitual</description>
+               <description lang="ru">хабитуалис</description>
+            </category>
+            <category name="hortative">
+               <tag name="HORT" tsa-category="v-tam"/>
+               <description lang="en">hortative</description>
+               <description lang="ru">гортатив</description>
+            </category>
+            <category name="imperative">
+               <tag name="IMP" tsa-category="v-tam"/>
+               <description lang="en">imperative</description>
+               <description lang="ru">императив</description>
+               <combines-with name="Person and number"/>
+            </category>
+            <category name="inchoative">
+               <tag name="INCH" tsa-category="v-tam"/>
+               <description lang="en">inchoative</description>
+               <description lang="ru">инхоатив</description>
+            </category>
+            <category name="interrogative">
+               <tag name="INTER" tsa-category="v-tam"/>
+               <description lang="en">interrogative</description>
+               <description lang="ru">интеррогатив</description>
+            </category>
+            <category name="imperfectivizer">
+               <tag name="IPFV" tsa-category="v-tam"/>
+               <description lang="en">imperfectivizer</description>
+               <description lang="ru">имперфективность</description>
+            </category>
+            <category name="jussive">
+               <tag name="JUSS" tsa-category="v-tam"/>
+               <description lang="en">jussive</description>
+               <description lang="ru">юссив</description>
+            </category>
+            <category name="jussive, 3 person singular, singular object">
+               <tag name="JUSS.3SG.SG.O" gram-rule="juss,pn3,pnsg,objc,objsg" tsa-category="v-tam,persnum-pers,persnum-num,persnum-conj,object-number"/>
+               <description lang="en">jussive, 3 person singular, singular object</description>
+               <description lang="ru">юссив, 3 лицо, единственное число, единственный объект</description>
+            </category>
+            <category name="momentaneous">
+               <tag name="MOM" tsa-category="v-tam"/>
+               <description lang="en">momentaneous</description>
+               <description lang="ru">пунктив</description>
+            </category>
+            <category name="narrative">
+               <tag name="NAR" tsa-category="v-tam"/>
+               <description lang="en">narrative</description>
+               <description lang="ru">нарратив</description>
+            </category>
+            <category name="necessitative">
+               <tag name="NEC" tsa-category="v-tam"/>
+               <description lang="en">necessitative</description>
+               <description lang="ru">нецесситатив</description>
+            </category>
+            <category name="optative">
+               <tag name="OPT" tsa-category="v-tam"/>
+               <description lang="en">optative</description>
+               <description lang="ru">оптатив</description>
+            </category>
+            <category name="probabilitive">
+               <tag name="PROB" tsa-category="v-tam"/>
+               <description lang="en">probabilitive</description>
+               <description lang="ru">пробабилитив</description>
+            </category>
+            <category name="progressive">
+               <tag name="PROG" tsa-category="v-tam"/>
+               <description lang="en">progressive</description>
+               <description lang="ru">прогрессив</description>
+            </category>
+            <category name="prospective">
+               <tag name="PROS" tsa-category="v-tam"/>
+               <description lang="en">prospective</description>
+               <description lang="ru">проспектив</description>
+            </category>
+            <category name="present tense">
+               <tag name="PRS" tsa-category="v-tam" gloss-type="none"/>
+               <description lang="en">present tense</description>
+               <description lang="ru">настоящее время</description>
+            </category>
+            <category name="past tense">
+               <tag name="PST" tsa-category="v-tam"/>
+               <description lang="en">past tense</description>
+               <description lang="ru">прошедшее время</description>
+            </category>
+            <category name="speculative">
+               <tag name="SPEC" tsa-category="v-tam"/>
+               <description lang="en">speculative</description>
+               <description lang="ru">спекулятив</description>
+               <combines-with name="present tense"/>
+               <combines-with name="past tense"/>
+               <combines-with name="future tense"/>
+            </category>
+            <category name="possibly speculative">
+               <tag name="%SPEC" gram-rule="uncert,spec" tsa-category="misc,v-tam"/>
+               <description lang="en">possibly speculative</description>
+               <description lang="ru">возможно, спекулятив</description>
+            </category>
+         </category>
+         <category name="Non-finite forms">
+            <description lang="ru">Нефинитные формы</description>
+            <category name="conditional converb">
+               <tag name="COND" tsa-category="v-nfin" gloss-type="none"/>
+               <description lang="en">conditional converb</description>
+               <description lang="ru">условный конверб</description>
+            </category>
+            <category name="conditional converb 1">
+               <tag name="COND1" gram-rule="cond,cond1" tsa-category="v-nfin,v-nfin"/>
+               <description lang="en">conditional converb 1</description>
+               <description lang="ru">условный конверб 1</description>
+            </category>
+            <category name="conditional converb 2">
+               <tag name="COND2" gram-rule="cond,cond2" tsa-category="v-nfin,v-nfin"/>
+               <description lang="en">conditional converb 2</description>
+               <description lang="ru">условный конверб 2</description>
+            </category>
+            <category name="connegative">
+               <tag name="CNG" tsa-category="v-nfin"/>
+               <description lang="en">connegative</description>
+               <description lang="ru">коннегатив</description>
+            </category>
+            <category name="converb">
+               <tag name="CVB" gram-rule="cnvb" tsa-category="v-nfin"/>
+               <description lang="en">converb</description>
+               <description lang="ru">конверб</description>
+            </category>
+            <category name="immediate converb">
+               <tag name="CVB.IMM" gram-rule="cnvb,imm" tsa-category="v-nfin,v-nfin"/>
+               <description lang="en">immediate converb</description>
+               <description lang="ru">конверб ближайшего следования</description>
+            </category>
+            <category name="infinitive">
+               <tag name="INF" tsa-category="v-nfin"/>
+               <description lang="en">infinitive</description>
+               <description lang="ru">инфинитив</description>
+            </category>
+            <category name="nominalization">
+               <tag name="NMLZ" tsa-category="v-nfin"/>
+               <description lang="en">nominalization</description>
+               <description lang="ru">номинализация</description>
+            </category>
+            <category name="participle">
+               <tag name="PTCP" tsa-category="v-nfin" gloss-type="none"/>
+               <description lang="en">participle</description>
+               <description lang="ru">причастие</description>
+               <combines-with name="present tense" result-name="present participle"/>
+               <combines-with name="past tense" result-name="past participle"/>
+               <combines-with name="future tense" result-name="future participle"/>
+               <combines-with name="necessitative" result-name="necessitative participle"/>
+            </category>
+            <category name="resultative participle">
+               <tag name="PTCP.RES" gram-rule="ptcp,res" tsa-category="v-nfin,v-nfin"/>
+               <description lang="en">resultative participle</description>
+               <description lang="ru">результативное причастие</description>
+            </category>
+            <category name="abessive participle">
+               <tag name="PTCP.ABES" gram-rule="ptcp,abes" tsa-category="v-nfin,v-nfin"/>
+               <description lang="en">abessive participle</description>
+               <description lang="ru">абэссивное причастие</description>
+            </category>
+            <category name="supine">
+               <tag name="SUP" tsa-category="v-nfin"/>
+               <description lang="en">supine</description>
+               <description lang="ru">супин</description>
+            </category>
+         </category>
+      </category>
+         <category name="Negation">
+            <description lang="ru">Отрицание</description>
+            <category name="negation">
+               <tag name="NEG" tsa-category="neg" gloss-type="lexical"/>
+               <description lang="en">negation</description>
+               <description lang="ru">отрицание</description>
+            </category>
+            <category name="emphatic negative">
+               <tag name="NEG.EMPH" gram-rule="neg,emph" tsa-category="neg,neg" gloss-type="lexical"/>
+               <description lang="en">emphatic negative</description>
+               <description lang="ru">эмфатическое отрицание</description>
+            </category>
+            <category name="negative imperative">
+               <tag name="NEG.IMP" gram-rule="neg,imp" tsa-category="neg,neg" gloss-type="lexical"/>
+               <description lang="en">negative imperative</description>
+               <description lang="ru">отрицательный императив</description>
+            </category>
+         </category>
+      <category name="Nominal derivations">
+         <description lang="ru">Именные деривации</description>
+         <category name="action nominal">
+            <tag name="ACT" tsa-category="deriv-n" gloss-type="none"/>
+            <description lang="en">action nominal</description>
+            <description lang="ru">имя действия</description>
+         </category>
+         <category name="action nominal 1">
+            <tag name="ACT1" tsa-category="deriv-n"/>
+            <description lang="en">action nominal 1</description>
+            <description lang="ru">имя действия 1</description>
+         </category>
+         <category name="action nominal 2">
+            <tag name="ACT2" tsa-category="deriv-n"/>
+            <description lang="en">action nominal 2</description>
+            <description lang="ru">имя действия 2</description>
+         </category>
+         <category name="action nominal 3">
+            <tag name="ACT3" tsa-category="deriv-n"/>
+            <description lang="en">action nominal 3</description>
+            <description lang="ru">имя действия 3</description>
+         </category>
+         <category name="action nominal 4">
+            <tag name="ACT4" tsa-category="deriv-n"/>
+            <description lang="en">action nominal 4</description>
+            <description lang="ru">имя действия 4</description>
+         </category>
+         <category name="augmentative">
+            <tag name="AUG" tsa-category="deriv-n"/>
+            <description lang="en">augmentative</description>
+            <description lang="ru">аугментатив</description>
+         </category>
+         <category name="diminutive (any)">
+            <tag name="DIM" tsa-category="deriv-n" gloss-type="none"/>
+            <description lang="en">diminutive (any)</description>
+            <description lang="ru">диминутив (любой)</description>
+         </category>
+         <category name="diminutive 1">
+            <tag gram-rule="dim,dim1" name="DIM1" tsa-category="deriv-n,deriv-n"/>
+            <description lang="en">diminutive 1</description>
+            <description lang="ru">диминутив 1</description>
+         </category>
+         <category name="diminutive 2">
+            <tag gram-rule="dim,dim2" name="DIM2" tsa-category="deriv-n,deriv-n"/>
+            <description lang="en">diminutive 2</description>
+            <description lang="ru">диминутив 2</description>
+         </category>
+         <category name="diminutive 3">
+            <tag gram-rule="dim,dim3" name="DIM3" tsa-category="deriv-n,deriv-n"/>
+            <description lang="en">diminutive 3</description>
+            <description lang="ru">диминутив 3</description>
+         </category>
+         <category name="diminutive 4">
+            <tag gram-rule="dim,dim4" name="DIM4" tsa-category="deriv-n,deriv-n"/>
+            <description lang="en">diminutive 4</description>
+            <description lang="ru">диминутив 4</description>
+         </category>
+         <category name="diminutive 5">
+            <tag gram-rule="dim,dim5" name="DIM5" tsa-category="deriv-n,deriv-n"/>
+            <description lang="en">diminutive 5</description>
+            <description lang="ru">диминутив 5</description>
+         </category>
+         <category name="diminutive 6">
+            <tag gram-rule="dim,dim6" name="DIM6" tsa-category="deriv-n,deriv-n"/>
+            <description lang="en">diminutive 6</description>
+            <description lang="ru">диминутив 6</description>
+         </category>
+         <category name="diminutive 7">
+            <tag gram-rule="dim,dim7" name="DIM7" tsa-category="deriv-n,deriv-n"/>
+            <description lang="en">diminutive 7</description>
+            <description lang="ru">диминутив 7</description>
+         </category>
+         <category name="diminutive 8">
+            <tag gram-rule="dim,dim8" name="DIM8" tsa-category="deriv-n,deriv-n"/>
+            <description lang="en">diminutive 8</description>
+            <description lang="ru">диминутив 8</description>
+         </category>
+         <category name="dyadic (connective-reciprocal)">
+            <tag name="DYA" tsa-category="deriv-n"/>
+            <description lang="en">dyadic (connective-reciprocal)</description>
+            <description lang="ru">диадность (connective-reciprocal)</description>
+         </category>
+         <category name="instrumental nominal">
+            <tag name="INSTR" tsa-category="deriv-n"/>
+            <description lang="en">instrumental nominal</description>
+            <description lang="ru">имя инструмента</description>
+         </category>
+         <category name="location nominal">
+            <tag name="LOCN" tsa-category="deriv-n"/>
+            <description lang="en">location nominal</description>
+            <description lang="ru">имя места</description>
+         </category>
+         <category name="modifier">
+            <tag name="MOD" tsa-category="deriv-n"/>
+            <description lang="en">modifier</description>
+            <description lang="ru">модификатор</description>
+         </category>
+         <category name="pejorative">
+            <tag name="PEJ" tsa-category="deriv-n"/>
+            <description lang="en">pejorative</description>
+            <description lang="ru">пейоратив</description>
+         </category>
+      </category>
+      <category name="Verbal derivations">
+         <description lang="ru">Глагольные деривации</description>
+         <category name="attenuative">
+            <tag name="ATT" tsa-category="deriv-v"/>
+            <description lang="en">attenuative</description>
+            <description lang="ru">аттенуатив</description>
+         </category>
+         <category name="captative">
+            <tag name="CAP" tsa-category="deriv-v"/>
+            <description lang="en">captative</description>
+            <description lang="ru">каптатив</description>
+         </category>
+         <category name="causative">
+            <tag name="CAUS" tsa-category="deriv-v"/>
+            <description lang="en">causative</description>
+            <description lang="ru">каузатив</description>
+         </category>
+         <category name="unspecified derivation">
+            <tag name="DRV" tsa-category="deriv-v"/>
+            <description lang="en">unspecified derivation</description>
+            <description lang="ru">неуказанная деривация</description>
+         </category>
+         <category name="intensifier">
+            <tag name="INT" tsa-category="deriv-v"/>
+            <description lang="en">intensifier</description>
+            <description lang="ru">интенсификатор</description>
+         </category>
+         <category name="reportative">
+            <tag name="REP" tsa-category="deriv-v"/>
+            <description lang="en">reportative</description>
+            <description lang="ru">репортатив</description>
+         </category>
+         <category name="possibly reportative">
+            <tag name="%REP" gram-rule="uncert,rep" tsa-category="misc,deriv-v"/>
+            <description lang="en">possibly reportative</description>
+            <description lang="ru">возможно, репортатив</description>
+         </category>
+         <category name="passive">
+            <tag name="PASS" tsa-category="deriv-v"/>
+            <description lang="en">passive participle</description>
+            <description lang="ru">пассивное причастие</description>
+         </category>
+         <category name="transitivizer">
+            <tag name="TR" tsa-category="deriv-v"/>
+            <description lang="en">transitivizer</description>
+            <description lang="ru">транзитивизатор</description>
+         </category>
+      </category>
+      <category name="Miscellaneous">
+         <description lang="ru">Прочие категории</description>
+         <category name="adjectivizer">
+            <tag name="ADJZ" tsa-category="deriv-misc"/>
+            <description lang="en">adjectivizer</description>
+            <description lang="ru">адъективизатор</description>
+         </category>
+         <category name="adjverbializer">
+            <tag name="ADVZ" tsa-category="deriv-misc"/>
+            <description lang="en">adjverbializer</description>
+            <description lang="ru">адвербиализатор</description>
+         </category>
+         <category name="caritive">
+            <tag name="CAR" tsa-category="deriv-misc"/>
+            <description lang="en">caritive</description>
+            <description lang="ru">каритив</description>
+         </category>
+         <category name="coaffix">
+            <tag name="CO" tsa-category="misc"/>
+            <description lang="en">coaffix</description>
+            <description lang="ru">коаффикс</description>
+         </category>
+         <category name="distributive">
+            <tag name="DSTR" tsa-category="deriv-misc"/>
+            <description lang="en">distributive</description>
+            <description lang="ru">дистрибутив</description>
+         </category>
+         <category name="epenthetic element">
+            <tag name="EP" tsa-category="misc"/>
+            <description lang="en">epenthetic element</description>
+            <description lang="ru">эпентетический элемент</description>
+         </category>
+         <category name="limitative">
+            <tag name="LIM" tsa-category="deriv-misc"/>
+            <description lang="en">limitative</description>
+            <description lang="ru">лимитатив</description>
+         </category>
+         <category name="locativizer">
+            <tag name="LOCZ" tsa-category="deriv-misc"/>
+            <description lang="en">locativizer</description>
+            <description lang="ru">локативизатор</description>
+         </category>
+         <category name="ordinal numeral">
+            <tag name="ORD" tsa-category="deriv-misc"/>
+            <description lang="en">ordinal numeral</description>
+            <description lang="ru">порядковое числительное</description>
+         </category>
+         <category name="possessive verbalizer">
+            <tag name="POSSV" tsa-category="deriv-misc"/>
+            <description lang="en">possessive verbalizer</description>
+            <description lang="ru">посессивный вербализатор</description>
+         </category>
+         <category name="proprietive">
+            <tag name="PROP" tsa-category="deriv-misc"/>
+            <description lang="en">proprietive</description>
+            <description lang="ru">проприетив</description>
+         </category>
+         <category name="raritive">
+            <tag name="RAR" tsa-category="deriv-misc"/>
+            <description lang="en">raritive</description>
+            <description lang="ru">раритив</description>
+         </category>
+         <category name="selective">
+            <tag name="SEL" tsa-category="deriv-misc"/>
+            <description lang="en">selective</description>
+            <description lang="ru">селектив</description>
+         </category>
+         <category name="similative">
+            <tag name="SIM" tsa-category="deriv-misc"/>
+            <description lang="en">similative</description>
+            <description lang="ru">симилятив</description>
+         </category>
+         <category name="translative">
+            <tag name="TRL" tsa-category="deriv-misc"/>
+            <description lang="en">translative</description>
+            <description lang="ru">транслатив</description>
+         </category>
+         <category name="verbalizer">
+            <tag name="VBLZ" tsa-category="deriv-misc"/>
+            <description lang="en">verbalizer</description>
+            <description lang="ru">вербализатор</description>
+         </category>
+         <category name="contrastive">
+            <tag name="CTR" tsa-category="disc" gloss-type="lexical"/>
+            <description lang="en">contrastive</description>
+            <description lang="ru">контрастив</description>
+         </category>
+         <category name="emphatic">
+            <tag name="EMPH" tsa-category="disc" gloss-type="lexical"/>
+            <description lang="en">emphatic marker</description>
+            <description lang="ru">эмфатический показатель</description>
+         </category>
+         <category name="exclamative">
+            <tag name="EXCL" tsa-category="disc" gloss-type="lexical"/>
+            <description lang="en">exclamative</description>
+            <description lang="ru">экскламатив</description>
+         </category>
+         <category name="indefinite marker">
+            <tag name="INDF" tsa-category="disc" gloss-type="lexical"/>
+            <description lang="en">indefinite marker</description>
+            <description lang="ru">показатель неопределённости</description>
+         </category>
+         <category name="unspecified interjection">
+            <tag name="INTERJ" tsa-category="disc" gloss-type="lexical"/>
+            <description lang="en">unspecified interjection</description>
+            <description lang="ru">неуказанное междометие</description>
+         </category>
+         <category name="placeholder">
+            <tag name="PLC" tsa-category="misc"/>
+            <description lang="en">placeholder stem</description>
+            <description lang="ru">основа-заместитель</description>
+         </category>
+         <category name="topical marker">
+            <tag name="TOP" tsa-category="disc" gloss-type="lexical"/>
+            <description lang="en">topical marker</description>
+            <description lang="ru">топикальный показатель</description>
+         </category>
+         <category name="uncertain categories">
+            <tag name="%" gram-rule="uncert" tsa-category="misc" gloss-type="none"/>
+            <description lang="en">uncertain categories</description>
+            <description lang="ru">предположительные категории</description>
+         </category>
+         <category name="unknown morph">
+            <tag name="%%" gram-rule="unkn" tsa-category="misc"/>
+            <description lang="en">unknown morph</description>
+            <description lang="ru">неизвестная морфема</description>
+         </category>
+      </category>
+   </annotation-set>
+</annotation-specification>

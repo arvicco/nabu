@@ -1,0 +1,21 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: paasonen-mw
+# adapter_test is null: the dictionary file and the locale table are documented trims.
+adapter_test: null
+retrieved: "2026-12-23"
+files:
+  - path: emerald/dictionaries/README.md
+    url: https://raw.githubusercontent.com/rueter/emerald/a6b1c7b893f692e0fe3f0d6013697bea1a2215fb/emerald/dictionaries/README.md
+    whole: true
+  - path: emerald/dictionaries/erme_geo.csv
+    url: https://raw.githubusercontent.com/rueter/emerald/a6b1c7b893f692e0fe3f0d6013697bea1a2215fb/emerald/dictionaries/erme_geo.csv
+    whole: false
+    trim: >-
+      the header and the 40 rows for the locale codes the trimmed dictionary uses, verbatim
+  - path: emerald/dictionaries/mordwinisches_woerterbuch_all.xml
+    url: https://raw.githubusercontent.com/rueter/emerald/a6b1c7b893f692e0fe3f0d6013697bea1a2215fb/emerald/dictionaries/mordwinisches_woerterbuch_all.xml
+    whole: false
+    trim: >-
+      the first three lines, then the macro articles of file ordinals 1, 4, 12, 27, 42, 79, 743, 778
+      and 6911 byte for byte, each group in its own letter wrapper (README.md)

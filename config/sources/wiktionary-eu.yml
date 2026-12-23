@@ -1,0 +1,23 @@
+wiktionary-eu:   # 02-sources row 632
+  adapter: Nabu::Adapters::WiktionaryEu
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, romance]
+  wired: true   # first sync verified 2026-12-23
+                 # EXPECT 1 dictionary doc → 18,747 entries / 1,156 reflex rows
+                 # (773 etymon + 383 descendant), 10,180 glossless, 0
+                 # headwordless skips (dry parse 2026-12-23 of the eu split of
+                 # the 2026-10-30 extraction). 2,844 of the records are form-of
+                 # only; the family rule loads them. Upstream advertises "17,736
+                 # distinct words". The 10,180 glossless are the
+                 # auxiliary and other finite verb forms Wiktionary writes
+                 # with tags and no gloss ("no-gloss": "of izan", "with
+                 # third-person plural indirect object …"); they load as
+                 # entries under the family rule.
+  # English Wiktionary's Basque entries (lang_code eu, stored eus): a Basque
+  # dictionary shelf, mostly the modern lexicon, with Proto-Basque etymons and
+  # the Latin and Romance loan edges. Beside it: the BIM/SAHCOBA corpus holds
+  # Archaic and Old Basque text; no Basque dictionary is held. The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

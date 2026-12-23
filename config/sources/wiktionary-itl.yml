@@ -1,0 +1,19 @@
+wiktionary-itl:   # 02-sources row 645
+  adapter: Nabu::Adapters::WiktionaryItl
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: true   # first sync verified 2026-12-23
+                 # EXPECT 1 dictionary doc → 267 entries / 15 reflex rows (15
+                 # etymon + 0 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-23 of the itl split of the 2026-10-30
+                 # extraction). 6 of the records are form-of only; the family
+                 # rule loads them. Upstream advertises no per-language page
+                 # (below kaikki's listing threshold).
+  # English Wiktionary's test_the_second_entry_reads_with_its_gloss entries
+  # (lang_code itl, stored itl): the library's first Itelmen dictionary rows:
+  # a modern lexicon of the Chukotko-Kamchatkan language of Kamchatka. Beside
+  # it: no Chukotko-Kamchatkan material is held. The WiktionaryKaikki mold on
+  # the wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

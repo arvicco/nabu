@@ -1,0 +1,45 @@
+{
+  "total_sentences": 1941,
+  "total_tokens": 11010,
+  "texts": [
+    {
+      "file": "a488_sng",
+      "num_sentences": 3,
+      "num_tokens": 20,
+      "title_n": "",
+      "title_r": "О сотворении мира",
+      "genre": "Сказка",
+      "dialect": "Сахалинский",
+      "author": "В.М. Санги",
+      "interviewer": "В.М. Санги",
+      "date": "01.01.1989",
+      "source": "В. М. Санги. Песнь о нивхах. М.: Современник, 1989."
+    },
+    {
+      "file": "26_shrsh",
+      "num_sentences": 287,
+      "num_tokens": 1097,
+      "title_n": "Ығрыкы",
+      "title_r": "Как нивхи раньше жили",
+      "genre": "Устный рассказ (фольклор)",
+      "dialect": "Амурский",
+      "author": "В.Е.Хейн",
+      "interviewer": "Г.Д. Лок, Т.деГрааф, Х. Шираиши",
+      "date": "26.08.2000",
+      "source": "Shiraishi H. Sound Materials of the Nivkh Language, 2002–2015. http://ext-web.edu.sgu.ac.jp/hidetos/HTML/SMNStitle.html"
+    },
+    {
+      "file": "nd_350",
+      "num_sentences": 6,
+      "num_tokens": 58,
+      "title_n": "Т'оӻ мэр поздравляйдь",
+      "title_r": "Поздравление мэра Охи",
+      "genre": "Публицистика",
+      "dialect": "Амурский",
+      "author": "А.В. Хурьюн",
+      "interviewer": "А.В. Хурьюн",
+      "date": "01.08.2022",
+      "source": "Газета «Нивх диф» («Нивхское слово»). https://morningislands.ru/"
+    }
+  ]
+}

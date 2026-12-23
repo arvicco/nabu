@@ -2,6 +2,7 @@ chgis:   # P96-1
   adapter: Nabu::Adapters::Chgis
   adopted: "2026-09-04"
   kind: module   # machinery-only — a gazetteer instrument, zero document rows
+  function: "temporal gazetteer of historical China — the Sinitic place lane"   # the site's holdings cell (no numbers)
   axes: [sinitic]
   wired: true    # first sync 2026-09-10: 81,292 places derived (TBRC dupes coalesced)
   sync_policy: manual

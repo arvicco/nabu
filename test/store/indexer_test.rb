@@ -1697,7 +1697,7 @@ module Store
       # stall detection stops at the first chunk that reports no work.
       assert_equal Nabu::Store::Indexer.governed_fts_tables(@fulltext).size + 1, chunks,
                    "one stalled eager-relief chunk, then exactly one probe chunk per governed table"
-      assert(spy.stages.any? { |label| label.match?(/fts governor: passages_fts — level 0 at \d+ segments/) },
+      assert(spy.stages.any? { |label| label == "fulltext index — merging index segments" },
              "the eager relief is announced (#{spy.stages.inspect})")
       line = spy.notes.find { |note| note.include?("passages_fts") }
       assert_match(/merge debt.*run nabu index maintain/, line.to_s, "the debt is reported (#{spy.notes.inspect})")

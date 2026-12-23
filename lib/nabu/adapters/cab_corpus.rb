@@ -223,7 +223,7 @@ module Nabu
           "stanza_corresp" => block.stanza_corresp, "same_as" => block.same_as,
           "corresp" => block.corresp, "quote" => block.quote,
           "speaker" => block.speakers.empty? ? nil : block.speakers.join("; "),
-          "upstream_language" => %w[paz pes].include?(block.upstream_language) ? block.upstream_language : nil,
+          "upstream_language" => block.upstream_language == "pes" ? "pes" : nil,
           "repetition" => occurrence > 1 ? occurrence : nil
         }.compact
       end

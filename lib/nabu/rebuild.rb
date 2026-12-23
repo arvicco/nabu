@@ -389,7 +389,8 @@ module Nabu
                                         sign_list: Nabu::SignList.load_default(config: @config),
                                         progress: progress,
                                         lemma_shelf: lemma_shelf,
-                                        lemma_filter_slugs: @registry.lemma_filter_slugs)
+                                        lemma_filter_slugs: @registry.lemma_filter_slugs,
+                                        narrate: true)
       # Migration 054: every live passage is indexed now — the O(1)
       # accounting rows take their fulltext membership from the counts the
       # replay + SourceStats.derive! just settled, and nothing is behind.

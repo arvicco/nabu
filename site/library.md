@@ -62,16 +62,17 @@ instruments, CLI recipes and terminal setup, are the
 | <span id="shelf-latin-inscriptions"></span>[Latin inscriptions](#latin-inscriptions) | Epigraphic Database Heidelberg: epitaphs, dedications, milestones from the whole empire, with genre facets | Republic – Late Antiquity | {{ shelves["latin-inscriptions"].size_display }} | CC BY-SA |
 | <span id="shelf-greek-inscriptions"></span>[Greek inscriptions](#greek-inscriptions) | Attic Inscriptions Online: the inscriptions of Attica in English translation, with AIO's own Greek editions | Archaic – Roman | {{ shelves["greek-inscriptions"].size_display }} | CC BY-SA |
 | <span id="shelf-armenian-inscriptions"></span>[Armenian inscriptions](#armenian-inscriptions) | ArmEpiC: the Artsakh inscriptions — donation records, building texts and khachkars of the monasteries of Khachen, lemmatized and translated | 12th – 20th c. CE | {{ shelves["armenian-inscriptions"].size_display }} | CC BY-NC |
+| <span id="shelf-georgian-inscriptions"></span>[Georgian inscriptions](#georgian-inscriptions) | The Epigraphic Corpus of Georgia: the Aramaic of Armazi, late-antique Greek tombs, and the Georgian inscriptions of churches, crosses and fortresses, lemmatized and translated | Roman era – late Middle Ages | {{ shelves["georgian-inscriptions"].size_display }} | CC BY-NC-SA |
 | <span id="shelf-classical-armenian"></span>[Classical Armenian](#classical-armenian) | The Bible in the Constantinople edition of 1895, every word with its dictionary form and gloss; the thirteen fifth-century authors of Matenagirk Hayots, from Koriun to Łazar Pʿarpecʿi | 5th c. CE; printed 1895 | {{ shelves["classical-armenian"].size_display }} | Non-commercial; CC BY |
 | <span id="shelf-inscriptions-of-italy"></span>[Inscriptions of Italy](#latin-inscriptions) | Epigraphic Database Roma: the peninsula itself, the geographic complement of Heidelberg's provinces — dated and faceted end to end | Republic – Late Antiquity | {{ shelves["inscriptions-of-italy"].size_display }} | CC BY |
-| <span id="shelf-celtic"></span>[Celtic](#celtic) | CorPH Early Irish (gold-lemmatized), the RIIG Gaulish inscriptions, the Ogham in 3D stones | c. 2nd c. BCE – 10th c. CE | {{ shelves["celtic"].size_display }} | CC BY / MIT (ogham held `nc` pending clarification) |
+| <span id="shelf-celtic"></span>[Celtic](#celtic) | CorPH Early Irish (gold-lemmatized), the RIIG Gaulish inscriptions, the Ogham in 3D stones, the traditional literature of Cornwall in Old, Middle and Late Cornish | c. 2nd c. BCE – 10th c. CE | {{ shelves["celtic"].size_display }} | CC BY / CC BY-SA / MIT (ogham held `nc` pending clarification) |
 | <span id="shelf-coptic"></span>[Coptic](#coptic) | Coptic Scriptorium: the complete Sahidic and Bohairic New Testaments, monastic and patristic prose, gold-lemmatized | c. 3rd – 10th c. CE | {{ shelves["coptic"].size_display }} | CC BY per document (source class `nc`) |
 | <span id="shelf-sanskrit"></span>[Sanskrit](#sanskrit) | GRETIL: Rāmāyaṇa, purāṇas, kāvya, śāstra, the Ṛgveda with Vedic accents | c. 1200 BCE – 18th c. CE | {{ shelves["sanskrit"].size_display }} | CC BY-NC-SA |
 | <span id="shelf-indic-expansion"></span>[Indic expansion](#the-indic-expansion) | SARIT, SuttaCentral (the segmented Pali canon with aligned English and its variant apparatus), the gold-lemmatized DCS, Classical Newar (DACON) | Veda – early modern | {{ shelves["indic-expansion"].size_display }} | CC BY / CC BY-SA / NC per source |
 | <span id="shelf-south-asia"></span>[South Asia](#south-asia) | The DHARMA Tamil-country and Deccan epigraphy estates, Siddham's Gupta-era inscriptions, the printed *South Indian Inscriptions* volumes, TAMILEX's critical editions of the classical Tamil canon, Project Madurai's e-texts, Ollett's Kannada and Prakrit editions, the Gurmukhī scriptural canon, the Gujarati bhakti prints | c. 3rd c. BCE – 19th c. CE | {{ shelves["south-asia"].size_display }} | CC BY / BY-SA / BY-NC-SA / PD per source |
 | <span id="shelf-treebanks"></span>[Treebanks](#morphosyntactic-treebanks) | PROIEL, TOROT, UD, ISWOC: gold lemma, morphology, and syntax | 5th c. BCE – 18th c. CE | {{ shelves["treebanks"].size_display }} | mostly CC BY-NC-SA |
 | <span id="shelf-cuneiform"></span>[Cuneiform](#cuneiform-and-the-ancient-near-east) | ORACC, over a hundred projects: the complete State Archives of Assyria, the Achaemenid trilinguals, the ePSD2 corpora, the CC0 project pack, with aligned English translations | late 4th mill. – 4th c. BCE | {{ shelves["cuneiform"].size_display }} | CC0 |
-| <span id="shelf-ancient-near-east"></span>[Ancient Near East](#cuneiform-and-the-ancient-near-east) | TLHdig Hittite and the glossed Hittite texts, the Luwian corpus, the CDLI catalog, eBL Fragmentarium, Achemenet Babylonian, SEAL, Ugaritic (CUC), Peshitta and the Syriac corpus, ETCSL Sumerian literature | late 4th mill. BCE – 13th c. CE | {{ shelves["ancient-near-east"].size_display }} | CC BY / CC0 / NC / research-private per source |
+| <span id="shelf-ancient-near-east"></span>[Ancient Near East](#cuneiform-and-the-ancient-near-east) | TLHdig Hittite and the glossed Hittite texts, the Luwian corpus, the CDLI catalog, eBL Fragmentarium, Achemenet Babylonian, SEAL, Ugaritic (CUC), Peshitta and the Syriac corpus, the British Library's Syriac manuscripts in the Digital Wright, ETCSL Sumerian literature | late 4th mill. BCE – 13th c. CE | {{ shelves["ancient-near-east"].size_display }} | CC BY / CC0 / NC / research-private per source |
 | <span id="shelf-ugarit"></span>[Ugarit (Ras Shamra)](#cuneiform-and-the-ancient-near-east) | The RSTI tablet inventory: RS↔KTU concordances, findspots, published editions at line grain | Late Bronze Age | {{ shelves["ugarit"].size_display }} | CC BY-NC-SA (written grant) |
 | <span id="shelf-hebrew-aramaic"></span>[Hebrew &amp; Aramaic](#hebrew-and-aramaic) | OSHB and BHSA Masoretic text, the Dead Sea Scrolls, the Sefaria Targums, the inscriptions of Israel/Palestine | c. 1000 BCE – 10th c. CE | {{ shelves["hebrew-aramaic"].size_display }} | CC BY / NC per source |
 | <span id="shelf-elephantine"></span>[Elephantine](#elephantine) | The island's multilingual documentary record: Aramaic, Greek, Demotic, Egyptian, Coptic, with English translation siblings | 3rd mill. BCE – Islamic Egypt | {{ shelves["elephantine"].size_display }} | CC BY-SA |
@@ -82,20 +83,22 @@ instruments, CLI recipes and terminal setup, are the
 | <span id="shelf-ethiopic"></span>[Ethiopic (Gǝʿǝz)](#ethiopic-gǝʿǝz) | Beta maṣāḥǝft works incl. the Gǝʿǝz Bible; the TraCES gold-analyzed corpus with the Aksumite royal inscriptions | Aksumite – the manuscript tradition | {{ shelves["ethiopic"].size_display }} | CC BY-SA / NC |
 | <span id="shelf-pre-roman-italy"></span>[Pre-Roman Italy &amp; Sicily](#pre-roman-italy-and-sicily) | CEIPoM, ItAnt, the Etruscan editions, TIR, Lexicon Leponticum, I.Sicily | 7th c. BCE – Roman | {{ shelves["pre-roman-italy"].size_display }} | CC BY per source |
 | <span id="shelf-aegean"></span>[Aegean scripts](#aegean-scripts) | DĀMOS, the Mycenaean Linear B corpus; SigLA, the signs of Linear A; the Cypriot syllabic inscriptions (IG XV 1,1) | 2nd mill. BCE – Hellenistic | {{ shelves["aegean"].size_display }} | CC BY / NC per source |
-| <span id="shelf-biblical-editions"></span>[Biblical editions](#biblical-editions) | Clementine Vulgate, SBL Greek New Testament, World English Bible | — | {{ shelves["biblical-editions"].size_display }} | PD / CC BY |
+| <span id="shelf-biblical-editions"></span>[Biblical editions](#biblical-editions) | Clementine Vulgate, SBL Greek New Testament, the Robinson–Pierpont Byzantine text, Tischendorf's eighth edition, World English Bible | — | {{ shelves["biblical-editions"].size_display }} | PD / CC BY |
 | <span id="shelf-old-english"></span>[Old English poetry](#old-english) | The complete Anglo-Saxon Poetic Records: Beowulf, the Exeter Book, Dream of the Rood | c. 700–1150 | {{ shelves["old-english"].size_display }} | CC BY-SA |
 | <span id="shelf-middle-early-modern-english"></span>[Middle and Early Modern English](#middle-and-early-modern-english) | The Corpus of Middle English Prose and Verse; the TCP's EEBO, Evans and ECCO transcriptions — English print on both sides of the Atlantic; the Folger's EMMO manuscripts; the Stationers' Register and the Statutes of the Realm | c. 1100 – 1800 | {{ shelves["middle-early-modern-english"].size_display }} | PD / CC0 / CC BY-SA |
 | <span id="shelf-slavic"></span>[Slavic](#slavic) | CCMH OCS gospel codices, the Freising Manuscripts, Early Modern Slovenian with Korpus 16's Protestant prints, the damaskini, Scripta Bulgarica, the Wikisource cones, the Ipatiev chronicle, the 1488 Prague Bible, Protestant prints, the Croatian school canon, the Serbian novel and Bible, the German Slavistics canon | c. 1000 – early 20th c. | {{ shelves["slavic"].size_display }} | CC BY / CC BY-SA / PD / NC (Freising BY-ND) |
-| <span id="shelf-baltic-finnic-basque"></span>[Baltic, Finnic and Basque](#baltic-finnic-and-basque) | SENIE, early written Latvian; VAKK, Old Written Estonian; VKS, Old Literary Finnish; BIM/SAHCOBA, the syntactically annotated historical Basque corpus | 16th – 19th c. CE | {{ shelves["baltic-finnic-basque"].size_display }} | CC BY / NC per source |
+| <span id="shelf-baltic-basque"></span>[Baltic and Basque](#baltic-and-basque) | SENIE, early written Latvian; BIM/SAHCOBA, the syntactically annotated historical Basque corpus | 16th – 18th c. CE | {{ shelves["baltic-basque"].size_display }} | CC BY / CC BY-SA |
+| <span id="shelf-uralic"></span>[Uralic](#uralic) | VKS, Old Literary Finnish; VAKK, Old Written Estonian; DIGAR's Estonian books in uncorrected OCR | 1535 – 20th c. CE | {{ shelves["uralic"].size_display }} | EUPL / CC BY-SA / NC per source |
 | <span id="shelf-chinese"></span>[Chinese libraries](#the-chinese-libraries) | Kanripo (KR1 classics – KR5 Daoist canon), the CBETA Buddhist canon (Taishō + Xuzangjing), Chinese Wikisource's censused works, the Classical↔Modern parallel corpus, the Đại Việt classical shelf | Zhou – Qing | {{ shelves["chinese"].size_display }} | CC BY-SA / CC BY-NC-SA / MIT |
 | <span id="shelf-korean"></span>[Korean](#korean) | The Joseon Veritable Records and the Royal Secretariat diaries, the Goryeo histories, the Border Defense Command register, the ITKC classical originals, the Open Korean Historical Corpus, the *Yongbi eocheon ga* | Goryeo – late Joseon | {{ shelves["korean"].size_display }} | KOGL open / CC BY-NC |
 | <span id="shelf-tibetan"></span>[Tibetan](#the-tibetan-canon) | The Derge Kangyur and Tengyur complete, the 84000 English translations, the Old Tibetan documents (OTDO), the SOAS gold-POS corpus | 8th c. – the 18th-c. Derge woodblocks | {{ shelves["tibetan"].size_display }} | PD / CC BY / CC BY-NC-ND (84000) |
 | <span id="shelf-japanese"></span>[Japanese](#the-japanese-reading-desk) | Aozora Bunko, the National Diet Library's classical OCR stacks, Minna de Honkoku, Japanese Wikisource, the NIJL and Genji TEI editions, ONCOJ's gold-morphology Old Japanese, NINJAL's Jesuit mission-press romanizations | 7th c. – 20th c. CE | {{ shelves["japanese"].size_display }} | open / CC BY / CC BY-SA |
 | <span id="shelf-southeast-asia"></span>[Southeast Asia](#southeast-asia) | The DHARMA epigraphy of Old Khmer, Cham, Pyu and the Nusantara charters, the Old Javanese kakawin library, the Old Burmese inscriptions of Bagan, the Balinese lontar transcriptions, the Jawi-script Malay manuscripts, the Thai Collected Chronicles | c. 5th c. CE – the lontar tradition | {{ shelves["southeast-asia"].size_display }} | CC BY / CC BY-SA / PD |
-| <span id="shelf-germanic"></span>[Germanic](#the-germanic-shelves) | Menotec and Menota Old Norse, Old Swedish, the Old Saxon *Heliand*, ReM, ReN and ReF (Middle High, Middle Low and Early New High German), the Deutsches Textarchiv, Old and Middle Dutch, the Rundata runic corpus | c. 200 – 1969 CE | {{ shelves["germanic"].size_display }} | nc / CC BY / CC BY-SA / ODbL / `research_private` |
+| <span id="shelf-germanic"></span>[Germanic](#the-germanic-shelves) | Menotec and Menota Old Norse, Old Swedish, the Old Saxon *Heliand*, ReM, ReN and ReF (Middle High, Middle Low and Early New High German), the Deutsches Textarchiv, Old and Middle Dutch, the Rundata runic corpus, the Baltic German newspapers of Riga and Libau | c. 200 – 1969 CE | {{ shelves["germanic"].size_display }} | nc / CC BY / CC BY-SA / ODbL / `research_private` |
 | <span id="shelf-africa"></span>[Africa](#africa) | Boston University's African Ajami Library (Hausa, Mandinka, Fula and Wolof manuscripts in Arabic script), the Old Nubian treebank, a public-domain shelf of nineteenth-century African-language grammars and texts | medieval Nubia – 20th c. | {{ shelves["africa"].size_display }} | PD / NC per source |
 | <span id="shelf-americas"></span>[The Americas](#the-americas) | Ticha's colonial Valley Zapotec, Guaman Poma's *Nueva corónica* | 16th – 18th c. CE | {{ shelves["americas"].size_display }} | PD / CC BY-SA |
 | <span id="shelf-pacific"></span>[The Pacific](#the-pacific) | The Niupepa Māori newspapers (1842–1932) page by page, the rongorongo inscriptions of Easter Island as CEIPP sign codes | the rongorongo tablets – 1932 | {{ shelves["pacific"].size_display }} | `research_private` / nc |
+| <span id="shelf-isolates"></span>[Isolates](#isolates) | Modern documentary records of languages without relatives: glossed Kolyma Yukaghir narratives and Nivkh texts in three dialects | 1890s – 2022 | {{ shelves["isolates"].size_display }} | CC0 / MIT |
 | <span id="shelf-reference"></span>[Reference shelf](#reference-shelf) | LSJ, Lewis &amp; Short, Bosworth-Toller, Monier-Williams, LEME's early modern English word-books, Wiktionary lexica and reconstruction dictionaries, the IE-CoR, LIV, and de Vaan etymological witnesses, the StarLing / Tower of Babel databases, three Slovenian historical dictionaries, Brückner and Nasovič, the Welsh GPC, the Hebrew and Egyptian lexica, the Sino-Japanese desk (Unihan, KANJIDIC2/JMdict, HDIC, the Chinese rime books), the Tibetan rack (Mahāvyutpatti, the Verbs Database, the Monlam headwords), Dillmann's Gǝʿǝz lexicon, DÉRom, CLICS and WOLD | — | {{ census.dictionary_entries_display }} entries | CC BY-SA / CC BY / CC BY-NC-SA / written grant |
 
 ## Classical Greek literature
@@ -216,6 +219,20 @@ transcribed diplomatically with its letter-numerals as carved, every
 word lemmatized, the findspots mapped and the dates typed. Written
 Classical Armenian (grabar) with Middle Armenian vernacular features.
 
+## Georgian inscriptions
+
+The Epigraphic Corpus of Georgia (Institute of Linguistic Studies, Ilia
+State University): the inscriptions of Georgia and its historical
+neighbourhood — Tao-Klarjeti, Dagestan, the Holy Land. The Aramaic texts
+of Armazi and Dedoplis Gora, the Greek of the late-antique tombs, and the
+Georgian inscriptions of churches, crosses and fortresses from the fifth
+century through the late Middle Ages, with Hebrew epitaphs and Armenian
+and Latin pieces beside them. Each is a full EpiDoc edition: the
+asomtavruli and nuskhuri transcribed into Mkhedruli with abbreviations
+expanded and every word lemmatized, a Georgian and often an English
+translation, commentary, bibliography, find-place, date, support and
+script. CC BY-NC-SA.
+
 ## Classical Armenian
 
 Two bodies of grabar, the classical written language. The Bible in the
@@ -240,8 +257,13 @@ gold-lemmatized, with the glosses' Latin marked token by token. RIIG
 Gallo-Latin scripts with French translations. Ogham in 3D (DIAS / Maynooth):
 ogham stones in Ogham script with transliteration layers, held
 non-commercial because its two published license statements conflict.
-Irish and Welsh dictionary extracts and the Old Irish treebanks complete the
-shelf.
+Cornish from Multilingual Wikisource: the Old Cornish *Vocabularium
+Cornicum* of about 1100; the Middle Cornish *Ordinalia*, *Beunans
+Meriasek*, the *Creacon of the World*, *Pascon agan Arluth* and Tregear's
+homilies; and the Late Cornish of Lhuyd, Bodinar and Pryce — nineteenth-
+century editions hand-keyed by Wikisource contributors (public-domain
+texts, CC BY-SA transcription). Irish and Welsh dictionary extracts and
+the Old Irish treebanks complete the shelf.
 
 ## Coptic
 
@@ -313,7 +335,11 @@ Akkadian literature (scholarly-use grant); and the Copenhagen Ugaritic
 Corpus. The Ras Shamra Tablet Inventory (OCHRE, written grant, CC
 BY-NC-SA) is the inventory of Ugarit: one record per inscribed object, with
 RS↔KTU/CTA/UT concordances, findspots, and line-grain editions where
-published.
+published. Beside the Syriac texts stands the Digital Wright
+(Syriaca.org, CC BY): Wright's catalogue of the 577 Syriac manuscripts of
+the British Library, from fifth-century books on — contents work by work,
+hands and scripts, colophon dates, origins, and the Syriac rubrics,
+incipits, colophons and scribal notes re-keyed.
 
 ## Egyptian
 
@@ -402,7 +428,10 @@ source.
 
 The editions that serve the alignment hub: the Clementine Vulgate (public
 domain), the SBL Greek New Testament (CC BY) and the World English Bible
-(public domain). A Gospel citation renders across every registered New
+(public domain), with two more Greek New Testaments: the Byzantine text
+form of most medieval manuscripts as Robinson and Pierpont edited it (CC0),
+and Tischendorf's eighth critical edition of 1869–1872, built above all on
+Codex Sinaiticus (public domain), both parsed word by word. A Gospel citation renders across every registered New
 Testament witness; the Old Testament runs Masoretic text ↔ Septuagint ↔
 Vulgate ↔ English ↔ Targum Onkelos ↔ Peshitta, with the Greek/Hebrew Psalm
 numbering mapped explicitly.
@@ -431,12 +460,28 @@ from Trubar's first Slovene book to Dalmatin's Bible, double-keyed against
 the prints (CC BY-SA); the Croatian school canon; the Serbian ELTeC novels and the Vuk–Daničić Bible; and the German
 Slavistics canon as a reference shelf.
 
-## Baltic, Finnic and Basque
+## Baltic and Basque
 
-SENIE, early written Latvian; VAKK, Old Written Estonian; VKS, Old Literary
-Finnish; and BIM/SAHCOBA, the syntactically annotated historical Basque
-corpus — sixteenth to nineteenth centuries. CC BY or non-commercial per
-source.
+SENIE, early written Latvian of 1507–1800, and BIM/SAHCOBA, the
+syntactically annotated historical Basque corpus from Etxepare's 1545
+*Linguae Vasconum Primitiae* to the late eighteenth century. CC BY-SA and
+CC BY.
+
+## Uralic
+
+The written Finnic languages from their first prints: VKS, the Corpus of
+Old Literary Finnish (Agricola's works of the 1540s to 1810, the 1642
+Bible, the laws, sermons and almanacs; EUPL); VAKK, the Corpus of Old
+Written Estonian (the 1535 catechism, the seventeenth-century prints and
+sermons, the 1739 Bible and the parish-court protocols; non-commercial);
+and the Estonian books of the National Library of Estonia's DIGAR, 1620s
+to the twentieth century, in uncorrected OCR (CC BY-SA). The family's
+comparative layer (the UraLex cognate sets, the Proto-Uralic, Proto-Finnic
+and Proto-Saami Wiktionary shelves and the West Old Turkic loans into
+Hungarian) sits on the reference shelf. The
+[Uralicist's desk]({{ '/axis/uralic/' | relative_url }}) gathers them all,
+with the Old Hungarian, Saami, Mordvin, Permic, Ob-Ugric and Samoyedic
+shelves joining as they land.
 
 ## The Chinese libraries
 
@@ -502,8 +547,12 @@ normalisations and translations. West: the Old Saxon *Heliand*, the
 reference corpora of Middle High German (ReM), Middle Low German (ReN) and
 Early New High German (ReF), the Deutsches Textarchiv's German print from
 1473 to 1969, the Wolfenbüttel Grand Tour journals — four German travel
-diaries of 1652–1702 edited from the manuscripts — and Old and Early
-Middle Dutch (held for private research only). East: Wulfila's Gothic on
+diaries of 1652–1702 edited from the manuscripts — the Baltic German
+newspapers of Riga and Libau (the *Rigasche Zeitung*, the *Düna-Zeitung*,
+the *Libausche Zeitung*, the *Rigasche Rundschau* and its illustrated
+supplement, 1802–1939, from the National Library of Latvia in uncorrected
+Fraktur OCR), and Old and Early Middle Dutch (held for private research
+only). East: Wulfila's Gothic on
 the PROIEL treebank. CC BY, CC BY-SA, ODbL or non-commercial per source.
 
 ## Middle and Early Modern English
@@ -554,6 +603,22 @@ inscriptions of Easter Island: every surviving inscribed object as
 Barthel-system sign codes from the CEIPP corpus on kohaumotu.org —
 codes, not readings; the script is undeciphered. The Pacific mission
 Bibles ride the biblical-editions shelf (ebible-pacific).
+
+## Isolates
+
+Languages with no known relatives and little or no written history. What
+the library holds for them is modern documentary record — fieldwork and
+records from the 1890s to the twenty-first century, not ancient text — kept for
+comparative work, with the period of each recording stated. Kolyma
+Yukaghir: thirty-five narratives, folk tales, family memories and songs
+of the land told by Agaf'ya Shadrina, Akulina Sleptsova and Mariya
+Turpanova, recorded 1997–2007 in Kolymskoe and Nelemnoe and edited by Iku
+Nagasaki, each sentence glossed and translated into Russian, English and
+Japanese (CC0). Nivkh: thirty-four texts in the Amur, Sakhalin and
+Schmidt dialects, from Sternberg's tales of the 1890s to newspaper pieces
+of 2022, each sentence segmented, glossed and translated into Russian
+(Moscow State University; MIT). The isolates' word lists and Wiktionary
+shelves sit on the reference shelf.
 
 ## Reference shelf
 

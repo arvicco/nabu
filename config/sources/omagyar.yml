@@ -1,0 +1,16 @@
+omagyar:
+  adapter: Nabu::Adapters::Omagyar
+  adopted: "2026-12-23"
+  axes: [uralic]
+  wired: true   # first sync verified 2026-12-23
+  sync_policy: manual
+  # The Old Hungarian Corpus (Ómagyar korpusz, MGTSZ, Research Institute for
+  # Linguistics, Budapest; omagyarkorpusz.nytud.hu) beyond the codices the
+  # hgds source holds: 24 Old Hungarian minor texts (the Funeral Sermon and
+  # Prayer of c. 1195, the Old Hungarian Lament of Mary …), 244 medieval
+  # letters (1474–1541) and five Middle Hungarian New Testaments (Pesti
+  # 1536, Sylvester 1541, Heltai 1565, Károli 1590, Káldi 1626). One tsv per
+  # text (30 files, ~35 MB) with the original word, its normalized form and
+  # loci (line, stanza, page, chapter, verse). Terms: a citation request
+  # (Eszter Simon, "Corpus building from Old Hungarian codices") →
+  # attribution. Closed upstream → sync_policy manual.

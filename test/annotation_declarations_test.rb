@@ -59,7 +59,16 @@ class AnnotationDeclarationsTest < Minitest::Test
     "dfhg" => { "witness" => [:generic, nil, "Scholiastes Theocriti iin argumento Idyllii XIII:"],
                 "commentary" => [:generic, nil, "Vide fragm. 7 Hecataei Abderitae."] },
     "ocp" => { "variants" => [:passage, "text", "ἐπλήσθη"] },
-    "openampd" => { "transliteration" => [:passage, nil, "hwlynˈ MN ẔK Y ʿL bwnˈ"] }
+    "openampd" => { "transliteration" => [:passage, nil, "hwlynˈ MN ẔK Y ʿL bwnˈ"] },
+    "kytexts" => { "cyrillic" => [:passage, nil, "Оо мэт лэбиэ!"] },
+    "skvr" => { "notes" => [:passage, nil, "#1† merehgi."] },
+    "erab" => { "normalized" => [:passage, nil, "Kui on rehepeksijalle,"],
+                "notes" => ["et", nil, "*1 Tundub, et see märk on üleskirjutajale tähendanud sõna \"peale\"."] },
+    "hgds" => { "normalized" => [:passage, nil, "mely keserűség leszen teneked az holnapi nap"] },
+    "omagyar" => { "normalized" => [:passage, nil, "látjátok feleim szemetekkel"] },
+    "nytud-uralic" => { "ipa" => [:generic, nil, "kɯʃno murtlen ɕəlɯkez."],
+                        "cyrillic" => [:passage, nil, "кышно муртлэн сьӧлыкез."],
+                        "transliteration" => [:generic, nil, "imeŋən ikeŋən ulləŋn̥ χon woš pitarən"] }
   }.freeze
 
   # slug => [the adapter as sources.yml configures it, the fixture workdir]
@@ -103,12 +112,20 @@ class AnnotationDeclarationsTest < Minitest::Test
                 -> { File.join(Nabu::TestSupport.local_fixtures("belgu"), "canonical") }],
     "dfhg" => rig(Nabu::Adapters::Dfhg, "dfhg"),
     "ocp" => rig(Nabu::Adapters::Ocp, "ocp"),
-    "openampd" => rig(Nabu::Adapters::Openampd, "openampd", "canonical")
+    "openampd" => rig(Nabu::Adapters::Openampd, "openampd", "canonical"),
+    "kytexts" => rig(Nabu::Adapters::Kytexts, "kytexts"),
+    "skvr" => rig(Nabu::Adapters::Skvr, "skvr"),
+    # No terms stated: ERAB's fixture lives in local/fixtures/erab/.
+    "erab" => [-> { Nabu::Adapters::Erab.new },
+               -> { File.join(Nabu::TestSupport.local_fixtures("erab"), "canonical") }],
+    "hgds" => rig(Nabu::Adapters::Hgds, "hgds"),
+    "omagyar" => rig(Nabu::Adapters::Omagyar, "omagyar"),
+    "nytud-uralic" => rig(Nabu::Adapters::NytudUralic, "nytud-uralic", "canonical")
   }.freeze
 
   # Rigs whose fixture bytes live in the gitignored local/fixtures/ — the
   # pin skips on a public clone (and fails on a box carrying local/fixtures).
-  LOCAL_RIGS = %w[belgu].freeze
+  LOCAL_RIGS = %w[belgu erab].freeze
 
   # Declared keys no fixture document carries (their trimmed editions keep
   # only header notes or none) — each still pinned below the adapter where

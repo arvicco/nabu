@@ -208,12 +208,12 @@ module Store
         Indexer.define_singleton_method(:merge_chunk!, original)
       end
 
-      assert(spy.stages.any? { |line| line.match?(/\Afts governor: passages_fts — level 0 at 2 segments/) },
+      assert(spy.stages.any? { |line| line == "fulltext index — merging index segments" },
              "the eager loop announces the pressure it relieves (#{spy.stages.inspect})")
-      eager = merges.select { |stage, _| stage.start_with?("fts governor") }
+      eager = merges.select { |stage, _| stage.start_with?("fulltext index — merging index segments") }
       refute_empty eager, "the relief ran positive merge chunks"
       assert_operator eager.first.last, :>=, Indexer::MERGE_NOOP_LINE, "the first relief chunk merged for real"
-      relief = spy.stages.index { |line| line.start_with?("fts governor") }
+      relief = spy.stages.index { |line| line.start_with?("fulltext index — merging index segments") }
       probe = spy.stages.each_index.find { |i| i > relief && spy.stages[i].include?("merge consolidation probe") }
       assert_operator relief, :<, probe, "the eager relief runs before that refresh's one-chunk probe"
       structure = Nabu::Store::FtsStructure.read(@fulltext, :passages_fts)

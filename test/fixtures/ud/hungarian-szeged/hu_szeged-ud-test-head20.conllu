@@ -1,0 +1,475 @@
+# sent_id = test-1
+# text = Az ezredfordulós szilveszter valószínűleg az átlagos év véginél komolyabb feladatokat ró a sürgősségi betegellátás szervezeteire és a rendőrségre.
+1	Az	az	DET	_	Definite=Def|PronType=Art	3	det	_	_
+2	ezredfordulós	ezredfordulós	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	3	amod:att	_	_
+3	szilveszter	szilveszter	NOUN	_	Case=Nom|Number=Sing	11	nsubj	_	_
+4	valószínűleg	valószínűleg	ADV	_	_	11	advmod:mode	_	_
+5	az	az	DET	_	Definite=Def|PronType=Art	10	det	_	_
+6	átlagos	átlagos	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	10	amod:att	_	_
+7	év	év	NOUN	_	Case=Nom|Number=Sing	8	nmod:att	_	_
+8	véginél	végi	ADJ	_	Case=Ade|Degree=Pos|Number=Sing	9	obl	_	_
+9	komolyabb	komoly	ADJ	_	Case=Nom|Degree=Cmp|Number=Sing	10	amod:att	_	_
+10	feladatokat	feladat	NOUN	_	Case=Acc|Number=Plur	11	obj	_	_
+11	ró	ró	VERB	_	Definite=Ind|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+12	a	a	DET	_	Definite=Def|PronType=Art	14	det	_	_
+13	sürgősségi	sürgősségi	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	14	amod:att	_	_
+14	betegellátás	betegellátás	NOUN	_	Case=Nom|Number=Sing	15	nmod:att	_	_
+15	szervezeteire	szervezet	NOUN	_	Case=Sbl|Number=Plur|Number[psor]=Sing|Person[psor]=3	11	obl	_	_
+16	és	és	CCONJ	_	_	18	cc	_	_
+17	a	a	DET	_	Definite=Def|PronType=Art	18	det	_	_
+18	rendőrségre	rendőrség	NOUN	_	Case=Sbl|Number=Sing	15	conj	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	11	punct	_	_
+
+# sent_id = test-2
+# text = Nem csupán a féktelenebb ünneplés nemkívánatos következményeire készülnek, de a számítógépes évszámváltás és a távközlés túlterheltsége is átmeneti gondot okozhat a segélynyújtóknak.
+1	Nem	nem	ADV	_	PronType=Neg	8	advmod	_	_
+2	csupán	csupán	ADV	_	_	8	advmod:mode	_	_
+3	a	a	DET	_	Definite=Def|PronType=Art	5	det	_	_
+4	féktelenebb	féktelen	ADJ	_	Case=Nom|Degree=Cmp|Number=Sing	5	amod:att	_	_
+5	ünneplés	ünneplés	NOUN	_	Case=Nom|Number=Sing	7	nmod:att	_	_
+6	nemkívánatos	nemkívánatos	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	7	amod:att	_	_
+7	következményeire	következmény	NOUN	_	Case=Sbl|Number=Plur|Number[psor]=Sing|Person[psor]=3	8	obl	_	_
+8	készülnek	készül	VERB	_	Definite=Ind|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	SpaceAfter=No
+9	,	,	PUNCT	_	_	21	punct	_	_
+10	de	de	CCONJ	_	_	21	cc	_	_
+11	a	a	DET	_	Definite=Def|PronType=Art	13	det	_	_
+12	számítógépes	számítógépes	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	13	amod:att	_	_
+13	évszámváltás	évszámváltás	NOUN	_	Case=Nom|Number=Sing	21	nsubj	_	_
+14	és	és	CCONJ	_	_	17	cc	_	_
+15	a	a	DET	_	Definite=Def|PronType=Art	16	det	_	_
+16	távközlés	távközlés	NOUN	_	Case=Nom|Number=Sing	17	nmod:att	_	_
+17	túlterheltsége	túlterheltség	NOUN	_	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	13	conj	_	_
+18	is	is	CCONJ	_	_	13	cc	_	ToDo=cc-after-conj
+19	átmeneti	átmeneti	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	20	amod:att	_	_
+20	gondot	gond	NOUN	_	Case=Acc|Number=Sing	21	obj	_	_
+21	okozhat	okoz	VERB	_	Definite=Ind|Mood=Pot|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	8	conj	_	_
+22	a	a	DET	_	Definite=Def|PronType=Art	23	det	_	_
+23	segélynyújtóknak	segélynyújtó	NOUN	_	Case=Dat|Number=Plur	21	obl	_	SpaceAfter=No
+24	.	.	PUNCT	_	_	8	punct	_	_
+
+# sent_id = test-3
+# text = A fővárosban megerősített szolgálattal várja az év utolsó napját a mentőszolgálat.
+1	A	a	DET	_	Definite=Def|PronType=Art	2	det	_	_
+2	fővárosban	főváros	NOUN	_	Case=Ine|Number=Sing	5	obl	_	_
+3	megerősített	megerősített	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPast	4	amod:att	_	_
+4	szolgálattal	szolgálat	NOUN	_	Case=Ins|Number=Sing	5	obl	_	_
+5	várja	vár	VERB	_	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+6	az	az	DET	_	Definite=Def|PronType=Art	7	det	_	_
+7	év	év	NOUN	_	Case=Nom|Number=Sing	9	nmod:att	_	_
+8	utolsó	utolsó	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	9	amod:att	_	_
+9	napját	nap	NOUN	_	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	5	obj	_	_
+10	a	a	DET	_	Definite=Def|PronType=Art	11	det	_	_
+11	mentőszolgálat	mentőszolgálat	NOUN	_	Case=Nom|Number=Sing	5	nsubj	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	5	punct	_	_
+
+# sent_id = test-4
+# text = Mint dr. Andics László, a budapesti mentőszervezet vezetője a Népszavának elmondta, felkészülnek a várható többletfeladatok megoldására.
+1	Mint	mint	ADV	_	PronType=Rel	12	advmod:mode	_	_
+2	dr.	dr.	NOUN	_	Case=Nom|Number=Sing	12	nsubj	_	_
+3	Andics	Andics	PROPN	_	Case=Nom|Number=Sing	2	flat:name	_	_
+4	László	László	PROPN	_	Case=Nom|Number=Sing	2	flat:name	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	9	punct	_	_
+6	a	a	DET	_	Definite=Def|PronType=Art	8	det	_	_
+7	budapesti	budapesti	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	8	amod:att	_	_
+8	mentőszervezet	mentőszervezet	NOUN	_	Case=Nom|Number=Sing	9	nmod:att	_	_
+9	vezetője	vezető	NOUN	_	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	2	appos	_	_
+10	a	a	DET	_	Definite=Def|PronType=Art	11	det	_	_
+11	Népszavának	Népszava	PROPN	_	Case=Dat|Number=Sing	12	obl	_	_
+12	elmondta	el+mond	VERB	_	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	14	advcl	_	SpaceAfter=No
+13	,	,	PUNCT	_	_	12	punct	_	_
+14	felkészülnek	fel+készül	VERB	_	Definite=Ind|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+15	a	a	DET	_	Definite=Def|PronType=Art	17	det	_	_
+16	várható	várható	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPres	17	amod:att	_	_
+17	többletfeladatok	többletfeladat	NOUN	_	Case=Nom|Number=Plur	18	nmod:att	_	_
+18	megoldására	megoldás	NOUN	_	Case=Sbl|Number=Sing|Number[psor]=Sing|Person[psor]=3	14	obl	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	14	punct	_	_
+
+# sent_id = test-5
+# text = Ugyanakkor műszaki szakembereik is készenlétben állnak majd, hogy a számítógépes évszámváltás sem az adatbázisok működésében, sem a mentésirányítás különféle berendezéseiben name okozhasson fennakadást — mondta a főorvos.
+1	Ugyanakkor	ugyanakkor	ADV	_	PronType=Dem	6	advmod:tlocy	_	_
+2	műszaki	műszaki	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	3	amod:att	_	_
+3	szakembereik	szakember	NOUN	_	Case=Nom|Number=Plur|Number[psor]=Plur|Person[psor]=3	6	nsubj	_	_
+4	is	is	CCONJ	_	_	3	cc	_	ToDo=cc-without-conj
+5	készenlétben	készenlét	NOUN	_	Case=Ine|Number=Sing	6	obl	_	_
+6	állnak	áll	VERB	_	Definite=Ind|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	27	ccomp:obj	_	_
+7	majd	majd	ADV	_	_	6	advmod:tlocy	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	24	punct	_	_
+9	hogy	hogy	SCONJ	_	_	24	mark	_	_
+10	a	a	DET	_	Definite=Def|PronType=Art	12	det	_	_
+11	számítógépes	számítógépes	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	12	amod:att	_	_
+12	évszámváltás	évszámváltás	NOUN	_	Case=Nom|Number=Sing	24	nsubj	_	_
+13	sem	sem	CCONJ	_	_	16	cc	_	_
+14	az	az	DET	_	Definite=Def|PronType=Art	15	det	_	_
+15	adatbázisok	adatbázis	NOUN	_	Case=Nom|Number=Plur	16	nmod:att	_	_
+16	működésében	működés	NOUN	_	Case=Ine|Number=Sing|Number[psor]=Sing|Person[psor]=3	24	obl	_	SpaceAfter=No
+17	,	,	PUNCT	_	_	22	punct	_	_
+18	sem	sem	CCONJ	_	_	22	cc	_	_
+19	a	a	DET	_	Definite=Def|PronType=Art	20	det	_	_
+20	mentésirányítás	mentésirányítás	NOUN	_	Case=Nom|Number=Sing	22	nmod:att	_	_
+21	különféle	különféle	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	22	amod:att	_	_
+22	berendezéseiben	berendezés	NOUN	_	Case=Ine|Number=Plur|Number[psor]=Sing|Person[psor]=3	16	conj	_	_
+23	name	ne	ADV	_	PronType=Neg	24	advmod	_	_
+24	okozhasson	okoz	VERB	_	Definite=Ind|Mood=Imp,Pot|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	6	advcl	_	_
+25	fennakadást	fennakadás	NOUN	_	Case=Acc|Number=Sing	24	obj	_	_
+26	—	—	PUNCT	_	_	6	punct	_	_
+27	mondta	mond	VERB	_	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+28	a	a	DET	_	Definite=Def|PronType=Art	29	det	_	_
+29	főorvos	főorvos	NOUN	_	Case=Nom|Number=Sing	27	nsubj	_	SpaceAfter=No
+30	.	.	PUNCT	_	_	27	punct	_	_
+
+# sent_id = test-6
+# text = A mentésben nem állhat be technikai szünet.
+1	A	a	DET	_	Definite=Def|PronType=Art	2	det	_	_
+2	mentésben	mentés	NOUN	_	Case=Ine|Number=Sing	4	obl	_	_
+3	nem	nem	ADV	_	PronType=Neg	4	advmod	_	_
+4	állhat	áll	VERB	_	Definite=Ind|Mood=Pot|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+5	be	be	ADV	_	Degree=Pos	4	compound:preverb	_	_
+6	technikai	technikai	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	7	amod:att	_	_
+7	szünet	szünet	NOUN	_	Case=Nom|Number=Sing	4	nsubj	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	4	punct	_	_
+
+# sent_id = test-7
+# text = Országszerte "nagyüzem" várható a detoxikálókban, illetve a mérgezési osztályokon.
+1	Országszerte	országszerte	ADV	_	_	5	advmod:locy	_	_
+2	"	"	PUNCT	_	_	3	punct	_	SpaceAfter=No
+3	nagyüzem	nagyüzem	NOUN	_	Case=Nom|Number=Sing	5	nsubj	_	SpaceAfter=No
+4	"	"	PUNCT	_	_	3	punct	_	_
+5	várható	várható	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPres	0	root	_	_
+6	a	a	DET	_	Definite=Def|PronType=Art	7	det	_	_
+7	detoxikálókban	detoxikáló	NOUN	_	Case=Ine|Number=Plur	5	obl	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	12	punct	_	_
+9	illetve	illetve	CCONJ	_	_	12	cc	_	_
+10	a	a	DET	_	Definite=Def|PronType=Art	12	det	_	_
+11	mérgezési	mérgezési	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	12	amod:att	_	_
+12	osztályokon	osztály	NOUN	_	Case=Sup|Number=Plur	7	conj	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	5	punct	_	_
+
+# sent_id = test-8
+# text = A Péterfy kórház sürgősségi belgyógyászati és klinikai toxikológiai osztálya több szempontból is érintett lehet a különleges nappal kapcsolatban.
+1	A	a	DET	_	Definite=Def|PronType=Art	2	det	_	_
+2	Péterfy	Péterfy	PROPN	_	Case=Nom|Number=Sing	9	nmod:att	_	_
+3	kórház	kórház	PROPN	_	Case=Nom|Number=Sing	2	flat:name	_	_
+4	sürgősségi	sürgősségi	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	5	amod:att	_	_
+5	belgyógyászati	belgyógyászati	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	9	amod:att	_	_
+6	és	és	CCONJ	_	_	8	cc	_	_
+7	klinikai	klinikai	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	8	amod:att	_	_
+8	toxikológiai	toxikológiai	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	5	conj	_	_
+9	osztálya	osztály	NOUN	_	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	13	nsubj	_	_
+10	több	több	DET	_	Definite=Ind|PronType=Ind	11	det	_	Correct=NumToDet
+11	szempontból	szempont	NOUN	_	Case=Ela|Number=Sing	13	obl	_	_
+12	is	is	CCONJ	_	_	11	cc	_	ToDo=cc-without-conj
+13	érintett	érintett	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPast	0	root	_	_
+14	lehet	lesz	AUX	_	Definite=Ind|Mood=Pot|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	13	cop	_	_
+15	a	a	DET	_	Definite=Def|PronType=Art	17	det	_	_
+16	különleges	különleges	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	17	amod:att	_	_
+17	nappal	nap	NOUN	_	Case=Ins|Number=Sing	18	nmod:obl	_	_
+18	kapcsolatban	kapcsolat	NOUN	_	Case=Ine|Number=Sing	13	obl	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	13	punct	_	_
+
+# sent_id = test-9
+# text = Ide szállítják ugyanis nemcsak a gyógyszermérgezetteket, hanem például az utcán talált lehűlt embereket is.
+1	Ide	ide	ADV	_	Degree=Pos|PronType=Dem	2	advmod:to	_	_
+2	szállítják	szállít	VERB	_	Definite=Def|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+3	ugyanis	ugyanis	CCONJ	_	_	2	cc	_	ToDo=cc-without-conj
+4	nemcsak	nemcsak	CCONJ	_	_	6	cc	_	_
+5	a	a	DET	_	Definite=Def|PronType=Art	6	det	_	_
+6	gyógyszermérgezetteket	gyógyszermérgezett	ADJ	_	Case=Acc|Number=Plur|VerbForm=PartPast	2	obj	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	14	punct	_	_
+8	hanem	hanem	CCONJ	_	_	14	cc	_	_
+9	például	például	ADV	_	_	14	advmod:mode	_	_
+10	az	az	DET	_	Definite=Def|PronType=Art	11	det	_	_
+11	utcán	utca	NOUN	_	Case=Sup|Number=Sing	12	obl	_	_
+12	talált	talált	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPast	14	amod:att	_	_
+13	lehűlt	lehűlt	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPast	14	amod:att	_	_
+14	embereket	ember	NOUN	_	Case=Acc|Number=Plur	6	conj	_	_
+15	is	is	CCONJ	_	_	6	cc	_	SpaceAfter=No|ToDo=cc-after-conj
+16	.	.	PUNCT	_	_	2	punct	_	_
+
+# sent_id = test-10
+# text = Dr. Zacher Gábor főorvos arról tájékoztatott, hogy megerősített ügyeletet tartanak.
+1	Dr.	dr.	NOUN	_	Case=Nom|Number=Sing	4	nmod:att	_	_
+2	Zacher	Zacher	PROPN	_	Case=Nom|Number=Sing	1	flat:name	_	_
+3	Gábor	Gábor	PROPN	_	Case=Nom|Number=Sing	1	flat:name	_	_
+4	főorvos	főorvos	NOUN	_	Case=Nom|Number=Sing	6	nsubj	_	_
+5	arról	az	PRON	_	Case=Del|Number=Sing|Person=3|PronType=Dem	6	obl	_	_
+6	tájékoztatott	tájékozódik	VERB	_	Definite=Ind|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Cau	0	root	_	SpaceAfter=No
+7	,	,	PUNCT	_	_	11	punct	_	_
+8	hogy	hogy	SCONJ	_	_	11	mark	_	_
+9	megerősített	megerősített	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPast	10	amod:att	_	_
+10	ügyeletet	ügyelet	NOUN	_	Case=Acc|Number=Sing	11	obj:lvc	_	_
+11	tartanak	tart	VERB	_	Definite=Ind|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	6	ccomp:obl	_	SpaceAfter=No
+12	.	.	PUNCT	_	_	6	punct	_	_
+
+# sent_id = test-11
+# text = Véleménye szerint nagyobb forgalmuk azonban inkább január 1-jén lehet majd, amikor a bulikon fogyasztott drogok utáni rosszullétek kezdődnek.
+1	Véleménye	vélemény	NOUN	_	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	9	obl	_	_
+2	szerint	szerint	ADP	_	_	1	case	_	_
+3	nagyobb	nagy	ADJ	_	Case=Nom|Degree=Cmp|Number=Sing	4	amod:att	_	_
+4	forgalmuk	forgalom	NOUN	_	Case=Nom|Number=Sing|Number[psor]=Plur|Person[psor]=3	9	nsubj	_	_
+5	azonban	azonban	CCONJ	_	_	9	cc	_	_
+6	inkább	inkább	ADV	_	_	9	advmod:mode	_	_
+7	január	január	NOUN	_	Case=Nom|Number=Sing	8	nmod:att	_	_
+8	1-jén	1.	NOUN	_	Case=Sup|Number=Sing|Number[psor]=Sing|Person[psor]=3	9	obl	_	_
+9	lehet	lesz	VERB	_	Definite=Ind|Mood=Pot|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+10	majd	majd	ADV	_	_	9	advmod:tlocy	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	19	punct	_	_
+12	amikor	amikor	ADV	_	PronType=Rel	19	advmod:tlocy	_	_
+13	a	a	DET	_	Definite=Def|PronType=Art	14	det	_	_
+14	bulikon	buli	NOUN	_	Case=Sup|Number=Plur	15	obl	_	_
+15	fogyasztott	fogyasztott	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPast	16	amod:att	_	_
+16	drogok	drog	NOUN	_	Case=Nom|Number=Plur	17	nmod:att	_	_
+17	utáni	utáni	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	18	amod:att	_	_
+18	rosszullétek	rosszullét	NOUN	_	Case=Nom|Number=Plur	19	nsubj	_	_
+19	kezdődnek	kezdődik	VERB	_	Definite=Ind|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	9	advcl	_	SpaceAfter=No
+20	.	.	PUNCT	_	_	9	punct	_	_
+
+# sent_id = test-12
+# text = Az országos rendőr-főkapitányság vezetése még nem hagyta jóvá az év végi ünnepekkel kapcsolatos intézkedési tervét, az azonban már most bizonyos, hogy fokozott rendőri jelenlétre számíthatnak az állampolgárok az ünnepek idején.
+1	Az	az	DET	_	Definite=Def|PronType=Art	3	det	_	_
+2	országos	országos	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	3	amod:att	_	_
+3	rendőr-főkapitányság	rendőr-főkapitányság	NOUN	_	Case=Nom|Number=Sing	4	nmod:att	_	_
+4	vezetése	vezetés	NOUN	_	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	7	nsubj	_	_
+5	még	még	ADV	_	_	7	advmod:tlocy	_	_
+6	nem	nem	ADV	_	PronType=Neg	7	advmod	_	_
+7	hagyta	hagy	VERB	_	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+8	jóvá	jó	ADJ	_	Case=Tra|Degree=Pos|Number=Sing	7	compound:preverb	_	_
+9	az	az	DET	_	Definite=Def|PronType=Art	12	det	_	_
+10	év	év	NOUN	_	Case=Nom|Number=Sing	11	nmod:att	_	_
+11	végi	végi	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	12	amod:att	_	_
+12	ünnepekkel	ünnep	NOUN	_	Case=Ins|Number=Plur	13	obl	_	_
+13	kapcsolatos	kapcsolatos	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	15	amod:att	_	_
+14	intézkedési	intézkedési	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	15	amod:att	_	_
+15	tervét	terv	NOUN	_	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	7	obj	_	SpaceAfter=No
+16	,	,	PUNCT	_	_	21	punct	_	_
+17	az	az	PRON	_	Case=Nom|Number=Sing|Person=3|PronType=Dem	21	nsubj	_	_
+18	azonban	azonban	CCONJ	_	_	21	cc	_	_
+19	már	már	ADV	_	_	21	advmod:tlocy	_	_
+20	most	most	ADV	_	_	21	advmod:tlocy	_	_
+21	bizonyos	bizonyos	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	7	conj	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	27	punct	_	_
+23	hogy	hogy	SCONJ	_	_	27	mark	_	_
+24	fokozott	fokozott	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	26	amod:att	_	_
+25	rendőri	rendőri	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	26	amod:att	_	_
+26	jelenlétre	jelenlét	NOUN	_	Case=Sbl|Number=Sing	27	obl	_	_
+27	számíthatnak	számít	VERB	_	Definite=Ind|Mood=Pot|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	17	acl	_	_
+28	az	az	DET	_	Definite=Def|PronType=Art	29	det	_	_
+29	állampolgárok	állampolgár	NOUN	_	Case=Nom|Number=Plur	27	nsubj	_	_
+30	az	az	DET	_	Definite=Def|PronType=Art	31	det	_	_
+31	ünnepek	ünnep	NOUN	_	Case=Nom|Number=Plur	32	nmod:att	_	_
+32	idején	idő	NOUN	_	Case=Sup|Number=Sing|Number[psor]=Sing|Person[psor]=3	27	obl	_	SpaceAfter=No
+33	.	.	PUNCT	_	_	7	punct	_	_
+
+# sent_id = test-13
+# text = A rendőrség az Y2K problémát egyébként saját hatáskörében már megoldotta, fennakadásra nem számítanak.
+1	A	a	DET	_	Definite=Def|PronType=Art	2	det	_	_
+2	rendőrség	rendőrség	NOUN	_	Case=Nom|Number=Sing	10	nsubj	_	_
+3	az	az	DET	_	Definite=Def|PronType=Art	5	det	_	_
+4	Y2K	Y2K	NOUN	_	Case=Nom|Number=Sing	5	nmod:att	_	_
+5	problémát	probléma	NOUN	_	Case=Acc|Number=Sing	10	obj	_	_
+6	egyébként	egyébként	ADV	_	_	10	advmod:mode	_	_
+7	saját	saját	DET	_	Definite=Def|PronType=Prs	8	det	_	_
+8	hatáskörében	hatáskör	NOUN	_	Case=Ine|Number=Sing|Number[psor]=Sing|Person[psor]=3	10	obl	_	_
+9	már	már	ADV	_	_	10	advmod:tlocy	_	_
+10	megoldotta	meg+old	VERB	_	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	14	punct	_	_
+12	fennakadásra	fennakadás	NOUN	_	Case=Sbl|Number=Sing	14	obl	_	_
+13	nem	nem	ADV	_	PronType=Neg	14	advmod	_	_
+14	számítanak	számít	VERB	_	Definite=Ind|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	10	parataxis	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	10	punct	_	_
+
+# sent_id = test-14
+# text = A tűzoltók szokásos készültségben lesznek, ők nem várnak jelentősen több bejelentést — mondta Dobson Tibor szóvivő.
+1	A	a	DET	_	Definite=Def|PronType=Art	2	det	_	_
+2	tűzoltók	tűzoltó	NOUN	_	Case=Nom|Number=Plur	5	nsubj	_	_
+3	szokásos	szokásos	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	4	amod:att	_	_
+4	készültségben	készültség	NOUN	_	Case=Ine|Number=Sing	5	obl	_	_
+5	lesznek	lesz	VERB	_	Definite=Ind|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	14	ccomp:obj	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	9	punct	_	_
+7	ők	ők	PRON	_	Case=Nom|Number=Plur|Person=3|PronType=Prs	9	nsubj	_	_
+8	nem	nem	ADV	_	PronType=Neg	9	advmod	_	_
+9	várnak	vár	VERB	_	Definite=Ind|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	5	conj	_	_
+10	jelentősen	jelentős	ADJ	_	Case=Ess|Degree=Pos|Number=Sing	11	advmod:mode	_	_
+11	több	több	DET	_	Definite=Ind|PronType=Ind	12	det	_	Correct=NumToDet
+12	bejelentést	bejelentés	NOUN	_	Case=Acc|Number=Sing	9	obj	_	_
+13	—	—	PUNCT	_	_	5	punct	_	_
+14	mondta	mond	VERB	_	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+15	Dobson	Dobson	PROPN	_	Case=Nom|Number=Sing	14	nsubj	_	_
+16	Tibor	Tibor	PROPN	_	Case=Nom|Number=Sing	15	flat:name	_	_
+17	szóvivő	szóvivő	NOUN	_	Case=Nom|Number=Sing	15	appos	_	SpaceAfter=No
+18	.	.	PUNCT	_	_	14	punct	_	_
+
+# sent_id = test-15
+# text = A sürgősségi segélynyújtó szervezetek elsősorban attól tartanak, hogy az ezredfordulós jókívánságok áradata órákra is túlterhelheti a telefonhálózatokat.
+1	A	a	DET	_	Definite=Def|PronType=Art	4	det	_	_
+2	sürgősségi	sürgősségi	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	3	amod:att	_	_
+3	segélynyújtó	segélynyújtó	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPres	4	amod:att	_	_
+4	szervezetek	szervezet	NOUN	_	Case=Nom|Number=Plur	7	nsubj	_	_
+5	elsősorban	elsősorban	ADV	_	_	7	advmod:mode	_	_
+6	attól	az	PRON	_	Case=Abl|Number=Sing|Person=3|PronType=Dem	7	obl	_	_
+7	tartanak	tart	VERB	_	Definite=Ind|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	16	punct	_	_
+9	hogy	hogy	SCONJ	_	_	16	mark	_	_
+10	az	az	DET	_	Definite=Def|PronType=Art	12	det	_	_
+11	ezredfordulós	ezredfordulós	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	12	amod:att	_	_
+12	jókívánságok	jókívánság	NOUN	_	Case=Nom|Number=Plur	13	nmod:att	_	_
+13	áradata	áradat	NOUN	_	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	16	nsubj	_	_
+14	órákra	óra	NOUN	_	Case=Sbl|Number=Plur	16	obl	_	_
+15	is	is	CCONJ	_	_	14	advmod:mode	_	_
+16	túlterhelheti	túl+terhel	VERB	_	Definite=Def|Mood=Pot|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	7	ccomp:obl	_	_
+17	a	a	DET	_	Definite=Def|PronType=Art	18	det	_	_
+18	telefonhálózatokat	telefonhálózat	NOUN	_	Case=Acc|Number=Plur	16	obj	_	SpaceAfter=No
+19	.	.	PUNCT	_	_	7	punct	_	_
+
+# sent_id = test-16
+# text = Emiatt a bajbajutottak ezen időszakban esetleg csak nehezen vagy egyáltalán nem tudnak segítséget kérni.
+1	Emiatt	emiatt	ADV	_	PronType=Dem	12	advmod:mode	_	_
+2	a	a	DET	_	Definite=Def|PronType=Art	3	det	_	_
+3	bajbajutottak	bajbajutott	NOUN	_	Case=Nom|Number=Plur	12	nsubj	_	_
+4	ezen	ezen	DET	_	Case=Nom|Number=Sing|Person=3|PronType=Dem	5	det	_	_
+5	időszakban	időszak	NOUN	_	Case=Ine|Number=Sing	12	obl	_	_
+6	esetleg	esetleg	ADV	_	_	12	advmod:mode	_	_
+7	csak	csak	ADV	_	_	12	advmod:mode	_	_
+8	nehezen	nehéz	ADJ	_	Case=Ess|Degree=Pos|Number=Sing	12	advmod:mode	_	_
+9	vagy	vagy	CCONJ	_	_	11	cc	_	_
+10	egyáltalán	egyáltalán	ADV	_	_	11	advmod:mode	_	_
+11	nem	nem	ADV	_	PronType=Neg	8	conj	_	_
+12	tudnak	tud	VERB	_	Definite=Ind|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+13	segítséget	segítség	NOUN	_	Case=Acc|Number=Sing	14	obj	_	_
+14	kérni	kér	VERB	_	VerbForm=Inf|Voice=Act	12	xcomp	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	12	punct	_	_
+
+# sent_id = test-17
+# text = A várható átmeneti telefonvonal-hiányt — mint megtudtuk — úgy tervezik enyhíteni, hogy a taxisok és az utcákon cirkáló rendőrök, illetve más, CB vagy URH rádióval rendelkező szervezetek segítségét is kérik majd a bejelentések továbbításához.
+1	A	a	DET	_	Definite=Def|PronType=Art	4	det	_	_
+2	várható	várható	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPres	4	amod:att	_	_
+3	átmeneti	átmeneti	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	4	amod:att	_	_
+4	telefonvonal-hiányt	telefonvonal-hiány	NOUN	_	Case=Acc|Number=Sing	11	obj	_	_
+5	—	—	PUNCT	_	_	7	punct	_	_
+6	mint	mint	ADV	_	PronType=Rel	7	advmod:mode	_	_
+7	megtudtuk	meg+tud	VERB	_	Definite=Def|Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	10	parataxis	_	_
+8	—	—	PUNCT	_	_	7	punct	_	_
+9	úgy	úgy	ADV	_	PronType=Dem	11	advmod:mode	_	_
+10	tervezik	tervez	VERB	_	Definite=Def|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+11	enyhíteni	enyhít	VERB	_	VerbForm=Inf|Voice=Act	10	xcomp	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	33	punct	_	_
+13	hogy	hogy	SCONJ	_	_	33	mark	_	_
+14	a	a	DET	_	Definite=Def|PronType=Art	15	det	_	_
+15	taxisok	taxis	NOUN	_	Case=Nom|Number=Plur	31	nmod:att	_	_
+16	és	és	CCONJ	_	_	20	cc	_	_
+17	az	az	DET	_	Definite=Def|PronType=Art	18	det	_	_
+18	utcákon	utca	NOUN	_	Case=Sup|Number=Plur	19	obl	_	_
+19	cirkáló	cirkáló	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPres	20	amod:att	_	_
+20	rendőrök	rendőr	NOUN	_	Case=Nom|Number=Plur	15	conj	_	SpaceAfter=No
+21	,	,	PUNCT	_	_	30	punct	_	_
+22	illetve	illetve	CCONJ	_	_	30	cc	_	_
+23	más	más	DET	_	Definite=Ind|PronType=Ind	30	det	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	23	punct	_	_
+25	CB	CB	NOUN	_	Case=Nom|Number=Sing	28	nmod:att	_	_
+26	vagy	vagy	CCONJ	_	_	27	cc	_	_
+27	URH	URH	NOUN	_	Case=Nom|Number=Sing	25	conj	_	_
+28	rádióval	rádió	NOUN	_	Case=Ins|Number=Sing	29	obl	_	_
+29	rendelkező	rendelkező	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPres	30	amod:att	_	_
+30	szervezetek	szervezet	NOUN	_	Case=Nom|Number=Plur	15	conj	_	_
+31	segítségét	segítség	NOUN	_	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	33	obj	_	_
+32	is	is	CCONJ	_	_	31	cc	_	ToDo=cc-without-conj
+33	kérik	kér	VERB	_	Definite=Def|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	10	advcl	_	_
+34	majd	majd	ADV	_	_	33	advmod:tlocy	_	_
+35	a	a	DET	_	Definite=Def|PronType=Art	36	det	_	_
+36	bejelentések	bejelentés	NOUN	_	Case=Nom|Number=Plur	37	nmod:att	_	_
+37	továbbításához	továbbítás	NOUN	_	Case=All|Number=Sing|Number[psor]=Sing|Person[psor]=3	33	obl	_	SpaceAfter=No
+38	.	.	PUNCT	_	_	10	punct	_	_
+
+# sent_id = test-18
+# text = A mentők, a tűzoltók és a rendőrség hagyományos, ingyenes, 104; 105; 107 számú - illetve a nemrég bevezetett 112-es segélyhívó központjai, ha átmenetileg valamennyi kezelőjük, diszpécserük foglalt, automatikusan sorrendbe állítják a várakozó hívásokat, aki tehát a gépi fogadószöveg hallatán nem vár, hanem türelmetlenül újra tárcsáz, ismételten a sor végére kerül.
+1	A	a	DET	_	Definite=Def|PronType=Art	2	det	_	_
+2	mentők	mentő	NOUN	_	Case=Nom|Number=Plur	26	nmod:att	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	5	punct	_	_
+4	a	a	DET	_	Definite=Def|PronType=Art	5	det	_	_
+5	tűzoltók	tűzoltó	NOUN	_	Case=Nom|Number=Plur	2	conj	_	_
+6	és	és	CCONJ	_	_	8	cc	_	_
+7	a	a	DET	_	Definite=Def|PronType=Art	8	det	_	_
+8	rendőrség	rendőrség	NOUN	_	Case=Nom|Number=Sing	2	conj	_	_
+9	hagyományos	hagyományos	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	26	amod:att	_	SpaceAfter=No
+10	,	,	PUNCT	_	_	9	punct	_	_
+11	ingyenes	ingyenes	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	26	amod:att	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	11	punct	_	_
+13	104	104	NUM	_	Case=Nom|Number=Sing|NumType=Card	18	nummod	_	SpaceAfter=No
+14	;	;	PUNCT	_	_	15	punct	_	_
+15	105	105	NUM	_	Case=Nom|Number=Sing|NumType=Card	13	conj	_	SpaceAfter=No
+16	;	;	PUNCT	_	_	17	punct	_	_
+17	107	107	NUM	_	Case=Nom|Number=Sing|NumType=Card	13	conj	_	_
+18	számú	számú	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	26	amod:att	_	_
+19	-	-	PUNCT	_	_	25	punct	_	_
+20	illetve	illetve	CCONJ	_	_	25	cc	_	_
+21	a	a	DET	_	Definite=Def|PronType=Art	25	det	_	_
+22	nemrég	nemrég	ADV	_	_	23	advmod:tlocy	_	_
+23	bevezetett	bevezetett	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPast	25	amod:att	_	_
+24	112-es	112-es	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	25	amod:att	_	_
+25	segélyhívó	segélyhívó	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPres	18	conj	_	_
+26	központjai	központ	NOUN	_	Case=Nom|Number=Plur|Number[psor]=Sing|Person[psor]=3	38	nsubj	_	SpaceAfter=No
+27	,	,	PUNCT	_	_	26	punct	_	_
+28	ha	ha	SCONJ	_	_	34	mark	_	_
+29	átmenetileg	átmeneti	ADJ	_	Case=Ess|Degree=Pos|Number=Sing	34	advmod:mode	_	_
+30	valamennyi	valamennyi	DET	_	Definite=Def|PronType=Tot	31	det	_	_
+31	kezelőjük	kezelő	NOUN	_	Case=Nom|Number=Sing|Number[psor]=Plur|Person[psor]=3	34	nsubj	_	SpaceAfter=No
+32	,	,	PUNCT	_	_	33	punct	_	_
+33	diszpécserük	diszpécser	NOUN	_	Case=Nom|Number=Sing|Number[psor]=Plur|Person[psor]=3	31	conj	_	_
+34	foglalt	foglalt	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPast	38	advcl	_	SpaceAfter=No
+35	,	,	PUNCT	_	_	34	punct	_	_
+36	automatikusan	automatikus	ADJ	_	Case=Ess|Degree=Pos|Number=Sing	38	advmod:mode	_	_
+37	sorrendbe	sorrend	NOUN	_	Case=Ill|Number=Sing	38	obl	_	_
+38	állítják	állít	VERB	_	Definite=Def|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+39	a	a	DET	_	Definite=Def|PronType=Art	41	det	_	_
+40	várakozó	várakozó	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPres	41	amod:att	_	_
+41	hívásokat	hívás	NOUN	_	Case=Acc|Number=Plur	38	obj	_	SpaceAfter=No
+42	,	,	PUNCT	_	_	61	punct	_	_
+43	aki	aki	PRON	_	Case=Nom|Number=Sing|Person=3|PronType=Rel	50	nsubj	_	_
+44	tehát	tehát	CCONJ	_	_	61	cc	_	_
+45	a	a	DET	_	Definite=Def|PronType=Art	47	det	_	_
+46	gépi	gépi	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	47	amod:att	_	_
+47	fogadószöveg	fogadószöveg	NOUN	_	Case=Nom|Number=Sing	48	nmod:att	_	_
+48	hallatán	hallata	NOUN	_	Case=Sup|Number=Sing	50	obl	_	_
+49	nem	nem	ADV	_	PronType=Neg	50	advmod	_	_
+50	vár	vár	VERB	_	Definite=Ind|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	61	csubj	_	SpaceAfter=No
+51	,	,	PUNCT	_	_	55	punct	_	_
+52	hanem	hanem	CCONJ	_	_	55	cc	_	_
+53	türelmetlenül	türelmetlen	ADJ	_	Case=Ess|Degree=Pos|Number=Sing	55	advmod:mode	_	_
+54	újra	újra	ADV	_	_	55	advmod:mode	_	_
+55	tárcsáz	tárcsáz	VERB	_	Definite=Ind|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	50	conj	_	SpaceAfter=No
+56	,	,	PUNCT	_	_	50	punct	_	_
+57	ismételten	ismételt	ADJ	_	Case=Ess|Number=Sing|VerbForm=PartPast	61	advmod:mode	_	_
+58	a	a	DET	_	Definite=Def|PronType=Art	59	det	_	_
+59	sor	sor	NOUN	_	Case=Nom|Number=Sing	60	nmod:att	_	_
+60	végére	vég	NOUN	_	Case=Sbl|Number=Sing|Number[psor]=Sing|Person[psor]=3	61	obl	_	_
+61	kerül	kerül	VERB	_	Definite=Ind|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	38	conj	_	SpaceAfter=No
+62	.	.	PUNCT	_	_	38	punct	_	_
+
+# sent_id = test-19
+# text = Ezért a bejelentés leggyorsabb módja, ha valaki az első hívást tartja.
+1	Ezért	ezért	CCONJ	_	_	5	cc	_	_
+2	a	a	DET	_	Definite=Def|PronType=Art	3	det	_	_
+3	bejelentés	bejelentés	NOUN	_	Case=Nom|Number=Sing	5	nmod:att	_	_
+4	leggyorsabb	gyors	ADJ	_	Case=Nom|Degree=Sup|Number=Sing	5	amod:att	_	_
+5	módja	mód	NOUN	_	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	0	root	_	SpaceAfter=No
+6	,	,	PUNCT	_	_	12	punct	_	_
+7	ha	ha	SCONJ	_	_	12	mark	_	_
+8	valaki	valaki	PRON	_	Case=Nom|Number=Sing|Person=3|PronType=Ind	12	nsubj	_	_
+9	az	az	DET	_	Definite=Def|PronType=Art	11	det	_	_
+10	első	első	ADJ	_	Case=Nom|Number=Sing|NumType=Ord	11	amod:att	_	_
+11	hívást	hívás	NOUN	_	Case=Acc|Number=Sing	12	obj	_	_
+12	tartja	tart	VERB	_	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	5	csubj	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	5	punct	_	_
+
+# sent_id = test-20
+# text = A téli ünnepek veszélyforrásai az elmúlt években jelentősen megváltoztak.
+1	A	a	DET	_	Definite=Def|PronType=Art	3	det	_	_
+2	téli	téli	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	3	amod:att	_	_
+3	ünnepek	ünnep	NOUN	_	Case=Nom|Number=Plur	4	nmod:att	_	_
+4	veszélyforrásai	veszélyforrás	NOUN	_	Case=Nom|Number=Plur|Number[psor]=Sing|Person[psor]=3	9	nsubj	_	_
+5	az	az	DET	_	Definite=Def|PronType=Art	7	det	_	_
+6	elmúlt	elmúlt	ADJ	_	Case=Nom|Number=Sing|VerbForm=PartPast	7	amod:att	_	_
+7	években	év	NOUN	_	Case=Ine|Number=Plur	9	obl	_	_
+8	jelentősen	jelentős	ADJ	_	Case=Ess|Degree=Pos|Number=Sing	9	advmod:mode	_	_
+9	megváltoztak	meg+változik	VERB	_	Definite=Ind|Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	9	punct	_	_
+

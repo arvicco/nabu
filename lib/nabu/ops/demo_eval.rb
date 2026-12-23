@@ -57,7 +57,8 @@ module Nabu
       # const: the MCP tool table's names (Nabu::MCP::Tools::TOOLS, not loaded
       # here — the pack test pins the two equal), code, not corpus.
       TOOLS = %w[nabu_search nabu_show nabu_concord nabu_align nabu_define nabu_etym nabu_parallels
-                 nabu_cognates nabu_links nabu_char nabu_place nabu_signs nabu_clarify nabu_status].freeze
+                 nabu_cognates nabu_links nabu_char nabu_place nabu_signs nabu_clarify nabu_entity
+                 nabu_lemma nabu_status].freeze
       DIFFICULTIES = %w[lookup chain negative].freeze
       OPERATORS = %w[equals includes excludes size min_size matches].freeze
       TEMPLATE = /\A\$\{(\d+)\.([^}]+)\}\z/

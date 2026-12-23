@@ -1,0 +1,18 @@
+sources:
+  rp-byzantine:
+    # kind: machine-postured — kind_map.yml source_kind scripture (every
+    # document is a New Testament book or one of the edition's two
+    # appendix sections).
+    # lect: machine-postured — the grc → grc:koi row in
+    # config/lect_overrides.yml (the sblgnt claim).
+    dating: {posture: dated, note: "the asset carries only the edition's year (the 2018 print
+        edition the current text revises — class edition, metadata edition_year); every book
+        bands through its attributed composition era in config/work_eras.yml (handbook
+        consensus, wide where the authorship is contested; MetadataDates :work_era, composition
+        class, precision era). The two appendix sections (the Pericope Adulterae and the longer
+        reading of Acts 24:6–8) are declared there without an era"}
+    places: {posture: unplaced, note: "the CSV files carry only book, chapter, verse and text; the
+        TEI header's msIdentifier country (United States of America) is the edition's, not the
+        work's, and no place of composition is stated"}
+    script: {posture: implied, note: "Greek, accented and punctuated as the edition prints it,
+        with upstream's paragraph mark ¶ inline before the word that opens a paragraph"}

@@ -209,6 +209,19 @@ urn:nabu:proiel:chron:89299 [grc]  ἀγαπάω → ἠγάπα
 3 hits (exact lemma match; text is pristine)
 ```
 
+Not sure of the dictionary form? Give `lemma` the word as it stands in the
+text; an inflected form is answered with the lemma(s) it belongs to, how
+many passages spell it so, and where the lemma's attestations come from
+(`search --lemma tulit` says the same on its miss):
+
+```
+$ bin/nabu lemma tulit --lang lat
+lemma tulit [lat]: not a lemma — tulit is a form of:
+  fero   695 passages spelled tulit · the lemma: 7,860 attestations [lat] (3,753 gold · 4,107 silver) · from digiliblt, lasla, ud
+  …
+  the lemma's card: nabu lemma fero --lang lat
+```
+
 And with multiple witnesses of one work synced, `align` renders a citation
 across all of them at once. With the shelves above you get Septuagint
 (Swete, from `first1k-greek`), Clementine Vulgate, and the WEB English —

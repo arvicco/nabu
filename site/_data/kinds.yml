@@ -3,61 +3,65 @@
 as_of: 23 December 2026
 classes:
 - head: literary
-  documents: 843134
-  documents_display: '843,134'
-  sources: 112
+  documents: 845638
+  documents_display: '845,638'
+  sources: 122
 - head: administrative
-  documents: 504024
-  documents_display: '504,024'
+  documents: 505771
+  documents_display: '505,771'
   sources: 42
 - head: historiography
-  documents: 361146
-  documents_display: '361,146'
-  sources: 65
+  documents: 361157
+  documents_display: '361,157'
+  sources: 66
 - head: funerary
-  documents: 355692
-  documents_display: '355,692'
-  sources: 27
+  documents: 355832
+  documents_display: '355,832'
+  sources: 28
 - head: ritual
-  documents: 198495
-  documents_display: '198,495'
-  sources: 38
+  documents: 198764
+  documents_display: '198,764'
+  sources: 41
 - head: mark
   documents: 196885
   documents_display: '196,885'
   sources: 21
 - head: legal
-  documents: 72040
-  documents_display: '72,040'
-  sources: 75
+  documents: 73814
+  documents_display: '73,814'
+  sources: 77
+- head: periodical
+  documents: 69473
+  documents_display: '69,473'
+  sources: 14
 - head: dedicatory
   documents: 62740
   documents_display: '62,740'
   sources: 20
 - head: letter
-  documents: 52430
-  documents_display: '52,430'
-  sources: 60
+  documents: 53120
+  documents_display: '53,120'
+  sources: 62
 - head: scripture
-  documents: 34875
-  documents_display: '34,875'
-  sources: 82
+  documents: 35329
+  documents_display: '35,329'
+  sources: 89
 - head: royal
   documents: 34236
   documents_display: '34,236'
   sources: 11
 - head: scholarly
-  documents: 30223
-  documents_display: '30,223'
-  sources: 59
+  documents: 31064
+  documents_display: '31,064'
+  sources: 62
 - head: hymn-prayer
-  documents: 25176
-  documents_display: '25,176'
-  sources: 53
+  documents: 25362
+  documents_display: '25,362'
+  sources: 55
 - head: building
-  documents: 23675
-  documents_display: '23,675'
-  sources: 16
+  documents: 23722
+  documents_display: '23,722'
+  sources: 17
 - head: honorific
   documents: 22907
   documents_display: '22,907'
@@ -67,65 +71,61 @@ classes:
   documents_display: '22,122'
   sources: 28
 - head: lexical
-  documents: 19568
-  documents_display: '19,568'
-  sources: 44
+  documents: 19592
+  documents_display: '19,592'
+  sources: 47
 - head: paratext
   documents: 18572
   documents_display: '18,572'
   sources: 12
-- head: periodical
-  documents: 12467
-  documents_display: '12,467'
-  sources: 11
 - head: boundary
   documents: 11333
   documents_display: '11,333'
   sources: 11
 - head: sermon
-  documents: 9177
-  documents_display: '9,177'
-  sources: 35
+  documents: 9178
+  documents_display: '9,178'
+  sources: 36
 - head: theology
-  documents: 8435
-  documents_display: '8,435'
-  sources: 31
+  documents: 8678
+  documents_display: '8,678'
+  sources: 32
 - head: magic
   documents: 6624
   documents_display: '6,624'
   sources: 22
 - head: school
-  documents: 5455
-  documents_display: '5,455'
-  sources: 17
+  documents: 5461
+  documents_display: '5,461'
+  sources: 19
 - head: exegesis
   documents: 3886
   documents_display: '3,886'
   sources: 27
 - head: hagiography
-  documents: 3662
-  documents_display: '3,662'
-  sources: 21
+  documents: 3714
+  documents_display: '3,714'
+  sources: 22
 - head: oratory
-  documents: 2784
-  documents_display: '2,784'
-  sources: 18
-- head: philosophy
-  documents: 1507
-  documents_display: '1,507'
-  sources: 12
-- head: catechesis
-  documents: 912
-  documents_display: '912'
+  documents: 2785
+  documents_display: '2,785'
   sources: 19
+- head: philosophy
+  documents: 1517
+  documents_display: '1,517'
+  sources: 13
+- head: catechesis
+  documents: 913
+  documents_display: '913'
+  sources: 20
 - head: revelation
   documents: 46
   documents_display: '46'
   sources: 3
-unclassified_sources: 130
-unknown_documents: 50175
-unknown_documents_display: '50,175'
-unmapped_documents: 14495
-unmapped_documents_display: '14,495'
-unclassified_documents: 761583
-unclassified_documents_display: '761,583'
+unclassified_sources: 132
+unknown_documents: 50178
+unknown_documents_display: '50,178'
+unmapped_documents: 14698
+unmapped_documents_display: '14,698'
+unclassified_documents: 762743
+unclassified_documents_display: '762,743'

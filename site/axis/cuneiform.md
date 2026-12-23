@@ -19,26 +19,26 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 |---|---|---|---|---|
 | `achemenet` | texts | attribution | wired · manual | 2,774 docs / 2,774 passages |
 | `cdli` | tablet catalog | attribution | wired · manual | 353,156 docs / 2,186,961 passages |
-| `cigs` | feature module | attribution | wired · manual | nothing held yet |
+| `cigs` | feature module | attribution | wired · manual | cuneiform site index — the findspot links of the tablets |
 | `cuc` | tablets | nc | wired · manual | 455 docs / 9,390 passages |
 | `ebl` | tablets | nc | wired · manual | 23,288 docs / 325,728 passages |
-| `edubba-overlay` | feature module | attribution | wired · manual | nothing held yet |
+| `edubba-overlay` | feature module | attribution | wired · manual | didactic overlay — course keywords and chapters on the sign cards |
 | `etcsl` | texts | nc | wired · frozen | 775 docs / 42,577 passages |
 | `mtaac` | texts | open | wired · manual | 977 docs / 10,461 passages |
-| `oracc` | tablets | open | wired · manual | 124,486 docs / 1,920,693 passages / 241,777 entries |
-| `osl` | feature module | open | wired · manual | nothing held yet |
-| `pna` | feature module | attribution | wired · manual | nothing held yet |
+| `oracc` | tablets | open | wired · manual | 130,607 docs / 2,034,727 passages / 253,383 entries |
+| `osl` | feature module | open | wired · manual | Oracc Sign List — signs, values and codepoints behind nabu signs |
+| `pna` | feature module | attribution | wired · manual | person authority of the Neo-Assyrian Empire, with attestations |
 | `rsti` | texts | nc | wired · manual | 5,147 docs / 3,305 passages |
 | `seal` | texts | research_private | wired · manual | 408 docs / 14,953 passages |
 | `tlhdig` | tablets | attribution | wired · manual | 25,287 docs / 433,762 passages |
-| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
+| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
 | `wiktionary-akk` | dictionary | attribution | wired · manual | 1,348 entries |
 | `wiktionary-hit` | dictionary | attribution | wired · manual | 481 entries |
 | `wiktionary-sux` | dictionary | attribution | wired · manual | 2,499 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `sux` 276,301 · `akk` 199,715 · `qpn` 78,938 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 26,018 · `akk-x-neoass` 19,031 · `eng` 18,647 · `qpc` 9,035 · `xeb` 6,844 … and 35 more (`nabu axis cuneiform` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `sux` 279,810 · `akk` 204,375 · `qpn` 83,007 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,276 · `eng` 20,062 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `ota` 5 · `frm` 4 … and 24 more (`nabu axis cuneiform` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 37 more (`nabu axis cuneiform` lists all).
 
 ## The desk's instruments
 
@@ -91,4 +91,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

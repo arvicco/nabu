@@ -1,11 +1,11 @@
 sources:
   dacon:
     kind: {posture: unclassified}
-    # P88-A4: minted as pending on the nwc anchor (censused absent
-    # 2026-08-29); the P88-B3 aggregated mint (nabu-lects PR #11, v1.4.0)
-    # merged and reached canonical 2026-08-30 — nwc + new now anchor the
-    # xct/bod two-anchor mold, so the bare code IS the claim.
-    lect: {posture: identity}
+    # lect: machine-postured since 2026-12-23 — the dacon-newar-* rules in
+    # config/lect_facet_rules.yml place the texts on the Newar ladder by
+    # the deposit's century (the 17th-century text on nwx, the 19th on
+    # new); the 12th- and 13th–14th-century texts keep the bare nwc, Old
+    # Newar.
     dating: {posture: dated, note: "the deposit's own century attributions
         (cnew<cc> stems) as per-document envelopes via MetadataDates
         :structured"}

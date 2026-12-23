@@ -21,20 +21,21 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these sixteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these seventeen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
-| `actib` | feature module | attribution | wired · manual | nothing held yet |
+| `actib` | feature module | attribution | wired · manual | segmented-Tibetan anchor layer, republished through nabu-data |
 | `bdrc-transcriptions` | texts | open | wired · manual | 1,160 docs / 99,571 passages |
 | `derge-kangyur` | texts | open | wired · manual | 1,198 docs / 458,972 passages |
 | `derge-tengyur` | texts | open | wired · manual | 3,362 docs / 890,184 passages |
 | `e84000` | texts | nc | wired · manual | 388 docs / 124,223 passages / 56,794 entries |
 | `jaschke-1881` | texts | open | wired · manual | 696 docs |
 | `lotsawa-house` | texts | nc | wired · manual | 6,388 docs / 413,067 passages |
+| `mitra-parallel` | texts | nc | not yet wired | nothing held yet |
 | `monlam-lexicon` | dictionary | attribution | wired · manual | 449,829 entries |
 | `mvp` | dictionary | open | wired · manual | 9,379 entries |
-| `nabu-data` | feature module | attribution | wired · manual | nothing held yet |
+| `nabu-data` | feature module | attribution | wired · manual | the library's own published datasets, read back (form-to-lemma tables) |
 | `old-tibetan` | texts | attribution | wired · manual | 3 docs / 2,669 passages |
 | `otdo` | texts | attribution | wired · manual | 413 docs / 13,593 passages |
 | `rkts-kanjur` | texts | attribution | wired · manual | 1,914 docs / 1,182,652 passages |
@@ -82,4 +83,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

@@ -5,6 +5,7 @@ require_relative "../languages"
 require_relative "dictionary_language"
 require_relative "../timeline"
 require_relative "language_aliases"
+require_relative "../store/lemma_rollup"
 
 module Nabu
   module Query
@@ -22,9 +23,42 @@ module Nabu
     # and --language widens through Query::LanguageAliases so every stored
     # spelling of the code lands.
     class LemmaProfile
+      # The rate arithmetic shared by a century and a stage: +words+ is the
+      # per-grade denominator ({ gold:, silver: }, lemmatized words of the
+      # same language(s), all sources and bases). per_million(grade) — a
+      # grade or :all — is nil where the denominator is zero or absent.
+      module Rate
+        def per_million(grade)
+          return nil if words.nil?
+
+          count, total = if grade == :all
+                           [gold[:occurrences] + silver[:occurrences], words.fetch(:gold) + words.fetch(:silver)]
+                         else
+                           [public_send(grade)[:occurrences], words.fetch(grade)]
+                         end
+          total.positive? ? count * PER_MILLION / total : nil
+        end
+      end
+
+      # const: the rate's unit (occurrences per million words), not a census figure
+      PER_MILLION = 1_000_000.0
+
       # One century of the curve: signed index (nil = undated), label, and
-      # per-grade { occurrences:, documents: } plus the bases seen there.
-      Point = Data.define(:century, :label, :gold, :silver, :bases)
+      # per-grade { occurrences:, documents: } plus the bases seen there;
+      # +words+ the century's denominators (nil = not built).
+      Point = Data.define(:century, :label, :gold, :silver, :bases, :words) do
+        include Rate
+
+        def initialize(century:, label:, gold:, silver:, bases:, words: nil)
+          super
+        end
+      end
+
+      # One language stage (the document's lect stage, "grc:koi"; nil =
+      # unstaged): per-grade counts and the stage's denominators.
+      StagePoint = Data.define(:stage, :label, :gold, :silver, :words) do
+        include Rate
+      end
 
       # One source's share: slug, gold and silver attestation totals.
       SourceShare = Data.define(:slug, :gold, :silver)
@@ -37,8 +71,22 @@ module Nabu
 
       # +status+ :ok | :absent (no table: pre-migration catalog) | :unbuilt
       # (table empty) | :unattested (built, the form is not in it).
+      # +denominators+ :ok | :absent (pre-067 catalog) | :unbuilt; +stages+
+      # the per-stage view; +undated_words+ / +total_words+ the per-grade
+      # lemmatized words of the scope's languages, undated and all.
       Result = Data.define(:status, :form, :language, :languages, :first, :last, :curve,
-                           :sources, :dictionary, :seconds)
+                           :sources, :dictionary, :seconds, :stages, :denominators, :total_words, :undated_words) do
+        def initialize(stages: [], denominators: :absent, total_words: nil, undated_words: nil, **)
+          super
+        end
+
+        # The share of the scope's lemmatized words (+grade+) in dated documents.
+        def dated_share(grade)
+          return nil if total_words.nil? || total_words.fetch(grade).zero?
+
+          (total_words.fetch(grade) - undated_words.fetch(grade)).to_f / total_words.fetch(grade)
+        end
+      end
 
       # const: render ceiling for the top-sources line — a UX bound, not a corpus claim
       TOP_SOURCES = 5
@@ -61,12 +109,14 @@ module Nabu
         dictionary = dictionary_links(keys, language)
         return result.call(:unattested, dictionary: dictionary) if rows.empty?
 
-        curve = build_curve(rows)
+        languages = rows.map { |row| row[:language] }.uniq.sort
+        denominators = denominator_rows(language ? Nabu::Query::LanguageAliases.variants(language) : languages)
+        curve = build_curve(rows, denominators)
         dated = curve.reject { |point| point.century.nil? }
-        Result.new(status: :ok, form: form, language: language,
-                   languages: rows.map { |row| row[:language] }.uniq.sort,
+        Result.new(status: :ok, form: form, language: language, languages: languages,
                    first: edge(dated.first), last: edge(dated.last), curve: curve,
-                   sources: top_sources(rows), dictionary: dictionary, seconds: clock - started)
+                   sources: top_sources(rows), dictionary: dictionary, seconds: clock - started,
+                   stages: build_stages(rows, denominators), **denominator_fields(denominators))
       end
 
       private
@@ -88,14 +138,60 @@ module Nabu
         ds.all
       end
 
-      def build_curve(rows)
+      def build_curve(rows, denominators)
         rows.group_by { |row| row[:century] }
             .sort_by { |century, _| century.nil? ? Float::INFINITY : century }
             .map do |century, group|
               Point.new(century: century, label: century ? Nabu::Timeline.century_label(century) : "undated",
                         gold: tally(group, "gold"), silver: tally(group, "silver"),
-                        bases: group.filter_map { |row| row[:basis] }.uniq.sort)
+                        bases: group.filter_map { |row| row[:basis] }.uniq.sort,
+                        words: denominators && words(denominators.select { |row| row[:century] == century }))
             end
+      end
+
+      # The per-stage view: dated stages in the time order of their
+      # earliest lemmatized century, the unstaged remainder last.
+      def build_stages(rows, denominators)
+        starts = (denominators || rows).group_by { |row| row[:stage] }
+                                       .transform_values { |group| group.filter_map { |row| row[:century] }.min }
+        rows.group_by { |row| row[:stage] }
+            .sort_by { |stage, _| [stage.nil? ? 1 : 0, starts[stage] || Float::INFINITY, stage.to_s] }
+            .map do |stage, group|
+              StagePoint.new(stage: stage, label: stage || "unstaged", gold: tally(group, "gold"),
+                             silver: tally(group, "silver"),
+                             words: denominators && words(denominators.select { |row| row[:stage] == stage }))
+            end
+      end
+
+      # The denominator rows of the scope's languages, read by the
+      # (language, grade, century) index: a few dozen rows per language.
+      # nil = the table is absent (pre-067) or not built yet.
+      def denominator_rows(languages)
+        return nil unless denominators_status == :ok
+
+        @catalog[Store::LemmaRollup::DENOMINATOR_TABLE].where(language: languages)
+                                                       .select(:century, :stage, :grade, :attestations).all
+      end
+
+      def denominators_status
+        @denominators_status ||=
+          if !@catalog.table_exists?(Store::LemmaRollup::DENOMINATOR_TABLE) then :absent
+          elsif @catalog[Store::LemmaRollup::DENOMINATOR_TABLE].empty? then :unbuilt
+          else :ok
+          end
+      end
+
+      def denominator_fields(denominators)
+        return { denominators: denominators_status } if denominators.nil?
+
+        { denominators: :ok, total_words: words(denominators),
+          undated_words: words(denominators.select { |row| row[:century].nil? }) }
+      end
+
+      def words(rows)
+        %w[gold silver].to_h do |grade|
+          [grade.to_sym, rows.select { |row| row[:grade] == grade }.sum { |row| row[:attestations] }]
+        end
       end
 
       # A document lives in one source with one basis, so summing documents

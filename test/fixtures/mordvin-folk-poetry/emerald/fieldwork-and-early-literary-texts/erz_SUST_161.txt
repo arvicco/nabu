@@ -1,0 +1,181 @@
+﻿# -*- encoding : utf-8 -*-
+  
+    SUOMALAIS-UGRIL.AISEN SEURAN TOIMITUKSIA M E M O I R E S DE LA SOClĺTĺ FINNO-OUGRIENNE
+                           * 161 *
+    MORDWINISCHE VOLKSDICHTUNG
+                V. BAND
+<pg>2</pg>
+<text>
+      id_myv="Вай, Нишке пазось, Шки пазось"
+
+      id_deu="Nischke-pas, der Himmelsgott"
+
+      genre_deu="Ersänische Lieder verschiedenen Inhalts"
+
+      comment_deu="Die göttliche Beratung, die Erschaffung der Ersänen und die Errichtung der ersänischen Lebensordnung auf Erden"
+
+      interviewee="Малай-баба::malaj-baba"
+
+      locale="v́äzofka (Vjazovka), Bez. Bugul’ma, Gouv. Samara (Село Вязовка Елховксого района Куйбышевской обл.)"
+
+      recording_time="??1903, ??1911"
+
+      interviewer="Ignatij Zorin"
+
+      name_of_publication="Mordwinische Volksdichtung, V Band. SUST 161"
+
+      publication_place="Helsinki"
+
+      publisher="Suomalais-Ugrilainen Seura"
+
+      publication_year="1977"
+
+      issue_number="161"
+
+      page_range="2-12"
+
+      text_number="1"
+
+      corrector="Olga Erina"
+
+      correction_year="2016"
+
+      status_eng="scientificUse"
+
+      license="NC">
+
+
+# sent_id =
+# pgno="2" pgLi="0
+# text_orig = moro: ḱeze͔ŕeń vjazovskoj malaj babań
+# text_deu = Lied der alten (einstigen) Mal aj-Alten aus dem Dorfe Vjazovka">
+
+
+# sent_id =
+# pgno="2" pgLi="1
+# text_orig = vaj ńišḱe pazoś šḱi pazoś
+# text_deu = Nischke-pas, der Himmelsgott,">
+
+
+# sent_id =
+# pgno="2" pgLi="2
+# text_orig = son aŕćeś kojeń t́ejeḿe
+# text_deu = gedachte eine Lebensform zu machen,">
+
+
+# sent_id =
+# pgno="2" pgLi="3
+# text_orig = mastor laŋks ilań noldamo
+# text_deu = eine Lebensordnung auf Erden zu schaffen.">
+
+
+# sent_id =
+# pgno="2" pgLi="4
+# text_orig = śkamonʒo turtov eś aŕćevt́
+# text_deu = Allein konnte er es nicht erdenken,">
+
+
+# sent_id =
+# pgno="4" pgLi="36
+# text_orig = puŕǵińe maro ḿikulat
+# text_deu = Der Donner und der Mikula">
+<!-- ¹ Dem. -->
+
+# sent_id =
+# pgno="6" pgLi="1
+</text>
+<text type="fieldwork"
+      xml:lang="myv"
+      collection="sus-fieldwork"
+      id_myv="Q"
+      id_deu="Q"
+      genre_deu="Ersänische Lieder verschiedenen Inhalts"
+      comment_deu="Q"
+      interviewee="Q"
+      locale="Q"
+      recording_time="Q"
+      interviewer="Ignatij Zorin"
+      name_of_publication="Mordwinische Volksdichtung, V Band. SUST 161"
+      publication_place="Helsinki"
+      publisher="Suomalais-Ugrilainen Seura"
+      publication_year="1977"
+      issue_number="161"
+      page_range="186-Q"
+      text_number="24"
+      corrector="Olga Erina"
+      correction_year="2016"
+      status_eng="scientificUse"
+      license="NC">
+<pg>186
+                  24.
+# text_deu = 
+
+# sent_id =
+# pgno="186" pgLi="1
+# text_orig = ḱijava moĺi proχožej
+# text_deu = 
+
+# sent_id =
+# pgno="186" pgLi="1
+# text_orig = ḱijava moĺi juti͔ća 
+# text_deu = 
+
+# sent_id =
+# pgno="186" pgLi="1
+# text_orig = vaj li͔tkat latkat laƞksonʒo
+# sent_id =
+# pgno="352" pgLi="1
+# text_orig = ḱedeń ḱeṕedeź, oznomanʒojak draźńesi͔ 
+# text_deu = 
+
+# sent_id =
+# pgno="352" pgLi="1
+# text_orig = ḿejś f̕ed̕ań vańo, t́e bojar f̕iĺań a kadi͔ 
+# text_deu = 
+
+# sent_id =
+# pgno="352" pgLi="1
+# text_orig = ḿejs f́iĺa laŋkso, t́e vańo at́a ṕejedi? 
+# text_deu = 
+
+# sent_id =
+# pgno="352" pgLi="1
+# text_orig = śijadi͔ sonʒo bojar f́iĺa laƞks śeĺḿeze͔
+# text_deu = 
+
+353
+   alle Ansichten¹ dieses Bojaren Filja waren die eines Herrn.
+   Dieser Uljas Filja liebte nichts Schlechtes, in jeder Hinsicht war dieser Uljas Filja ein Bojar.
+   Filja schläft in einem weichen, herrenmässigen Bett, dieser Bojar Filja lässt seinen Schlaf nicht unterbrechen.
+   Wenn die Sonne bis in die Höhe von sieben Bäumen aufgeht, dann steht Filja von (seinem) weichen, herrenmässigen Bett auf.
+   Er kleidet seine zwei gehenden Beine,
+   er nimmt frisches (reines) Wasser¹, schöpft (davon) 27 ('dreimal neun’) Kellen, io darin wäscht sich dieser Bojar Filja das Gesicht,
+   mit einem weissen Handtuch trocknet es dieser Bojar Filja.
+   Danach beginnt er sich das schwarze Haar zu kämmen, siebenundzwanzig Mal streicht er es in jeder Richtung.
+   Dieser Bojar Filja handelt in seiner eigenen Weise¹, er kämmt sich den Kopf (glatt) wie der einer Schwalbe (ist).
+   (Wenn) sein Haar gekämmt ist, wäscht er sich sogar den Hintern.
+   Danach beginnt er zu Nischke-pas zu beten,
+   dieser Uljas Filja verbeugt sich in vier Richtungen hin.
+   Mit emporgehobenen Händen betet er zu Nischke-pas,
+20 er erbittet von Gott nicht wachsendes Getreide,
+   Filja erbittet sich Gesundheit,
+   ferner erbittet er sich Verstand¹ und Vernunft¹.
+   Filja fürchtet sich vor keinem in seinem Dorfe, er scheut sich vor keinem in seiner Gemeinde.
+   Er hat nur einen Gegenstand der Furcht, dieser Filja fürchtet sich nur vor Fedjas Vanjo.
+   Sie wohnen mit Vanjo einander gegenüber.
+   Vanjo lässt diesen Bojaren Filja nicht (in Ruhe) leben, er lässt diesen Uljas Filja nicht (in Ruhe) sein. jo Er verspottet diesen Bojaren Filja vor ('unteŕ) den Leuten, er erzählt sein Waschen und Kämmen, er verhöhnt mit emporgehobenen Händen sogar sein Beten.
+   Weshalb lässt Fedjas Vanjo diesen Bojaren Filja nicht (in Ruhe), weshalb verspottet dieser Vanjo-Alte Filja?
+   Seine Augen schauen neidisch auf den Bojaren Filja,
+1 Dem.
+<pg>354
+ḿejs bojar fiĺa, iśt́a eś pŕanʒo vaśkavti͔ 
+śede iḱeĺe, vańojak uĺńeś son bojar 
+f̕iĺado paŕśt́e, son eś ṕiŕanʒo vaśkavti͔ĺ 
+ḿejĺe tuś vańoń, sonʒo udalov t́ev́eze͔ 
+karmaś beŕańste͔, t́e f̕ed̕an vańo eŕamo 
+śeks bojar f̕iĺań, t́e f̕ed̕ań vańo son poŕi 
+śeks vańo at́a, t́e bojar f̕iĺań ńej kalǵi 
+vaj jomaś f̕iĺań, f̕ed̕ań vańodo eŕamzo 
+mašti͔źe f̕iĺań, vańo jarcamo tańśt́enʒe͔.
+                          45.
+                   ḱeze͔ŕ! moro

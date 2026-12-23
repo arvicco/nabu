@@ -219,7 +219,7 @@ module Nabu
           fields: {
             "title" => "Unihan — the Unicode Han Database (Unihan_Variants.txt)",
             "author" => "{The Unicode Consortium}",
-            "howpublished" => "https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip",
+            "howpublished" => Nabu::Adapters::Unihan::MANIFEST.upstream_url,
             "note" => "Unicode License V3 (unicode.org/license.txt: \"Permission is hereby granted, " \
                       "free of charge, ... to deal in the Data Files or Software without " \
                       "restriction ...\" with notice preservation)"

@@ -1,0 +1,21 @@
+sources:
+  kw-wikisource:
+    # kind: machine-postured — kind_map.yml genre facet fold.
+    lect: {posture: identity, note: "each censused work claims its registry node, the bare code being
+        the claim: oco (Old Cornish) for the Vocabularium Cornicum, cnx (Middle Cornish) for the
+        Ordinalia, Pascon agan Arluth, the Charter Fragment, Beunans Meriasek, Tregear and the Creacon,
+        kw for the Late Cornish of 1660–1790 (Lhuyd, Bodinar, Pryce) — declared coarse: the registry
+        has no Late Cornish stage under kw, the named refinement. Stage directions claim lat (the
+        Ordinalia and Meriasek rubrics) or eng (the Creacon's, declared coarse — a few are Latin), and
+        Pryce's English translations eng"}
+    dating: {posture: dated, note: "every censused work carries its composition date (class
+        composition, the basis in raw): the manuscripts' own dates where they state one (Meriasek's
+        1504 colophon, the Creacon copy's 12 August 1611, Bodinar 1776), else the attributed span
+        (the Ordinalia late 14th c., Pascon 1375–1450, the Vocabularium c. 1100–1200) — :structured lane"}
+    places: {posture: named, note: "the attributed place of composition per work, named, no gazetteer
+        ref: Penryn (Glasney College) for the Ordinalia, Camborne for Meriasek, Mousehole (Bodinar),
+        St Just, Carclew, St Levan (the Late Cornish pieces), Oxford (Lhuyd's preface), Cornwall
+        where nothing finer is attributed"}
+    script: {posture: implied, note: "Latn throughout: the editions' Latin script, the Vocabularium's
+        medieval abbreviation signs (Latin Extended-D) and Lhuyd's phonetic letters (δ, τ, ɐ) kept
+        verbatim"}

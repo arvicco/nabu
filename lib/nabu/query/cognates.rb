@@ -2,6 +2,7 @@
 
 require_relative "catalog_join"
 require_relative "lect_filter"
+require_relative "../store/lemma_frequencies"
 
 module Nabu
   module Query
@@ -344,16 +345,27 @@ module Nabu
         lemma_rows.values.flatten.group_by { |row| row.fetch(:language) }
                                  .each_with_object({}) do |(language, rows), common|
           threshold = [STOP_MIN_DF, (totals.fetch(language, 0) * STOP_RATIO)].max
-          gold_lemma_rows
-            .where(language: language, lemma_folded: rows.map { |row| row.fetch(:lemma_folded) }.uniq)
-            .group_and_count(:lemma_folded)
-            .each do |row|
-            if row.fetch(:count) >= threshold
-              common[[language, row.fetch(:lemma_folded)]] =
-                true
-            end
+          gold_df(language, rows.map { |row| row.fetch(:lemma_folded) }.uniq).each do |folded, count|
+            common[[language, folded]] = true if count >= threshold
           end
         end
+      end
+
+      # { lemma_folded => gold passage count } for one language. The
+      # precompiled lemma_frequencies table (Store::LemmaFrequencies, kept
+      # in the same transaction as the postings) answers by one point
+      # lookup per lemma; a count over the passage_lemmas postings read a
+      # function word's whole posting list (hundreds of thousands of rows,
+      # 8.8 s cold for one verse). A fulltext predating the table counts
+      # the postings, the same number.
+      def gold_df(language, folded)
+        unless Store::LemmaFrequencies.available?(@fulltext)
+          return gold_lemma_rows.where(language: language, lemma_folded: folded)
+                                .group_and_count(:lemma_folded).as_hash(:lemma_folded, :count)
+        end
+
+        Store::LemmaFrequencies.language_tier_counts(@fulltext, language: language, folded: folded)
+                               .transform_values { |tiers| tiers.fetch(Store::Indexer::GOLD_TIER, 0) }
       end
 
       # (ref, root_urn) => language => lemma_folded => { lemma:, surfaces:,

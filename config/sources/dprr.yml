@@ -2,6 +2,7 @@ dprr:   # 02-sources row 310
   adapter: Nabu::Adapters::Dprr
   adopted: "2026-10-27"
   kind: module   # person authority — zero document rows, the cbdb shape
+  function: "person authority for the elite of the Roman Republic"   # the site's holdings cell (no numbers)
   axes: [classical]
   wired: true   # first sync 2026-11-17 exactly on census: 4,876 persons in
                  # the person-index slice (authority dprr), both SPARQL

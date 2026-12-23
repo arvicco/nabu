@@ -36,7 +36,9 @@ module Nabu
         "supplement entry rides in its main entry's `supplements`. `overview` lists EVERY dictionary " \
         "holding the headword with its short gloss and entry count — read it before the bodies. " \
         "The owner's own notes on an entry ride along in `notes` — " \
-        "useful curatorial context.".freeze
+        "useful curatorial context. `stages` joins the word to the dictionaries of its earlier and " \
+        "later stages (Old English cyning → Middle English king) by the etymologies and descendant " \
+        "lists the shelf states, along the lect registry's line of descent.".freeze
 
       ROOT_SCHEMES = %w[buckwalter dmg arabic].freeze
       ROOT_KEYS_UNBUILT_NOTE = "the root keys are not built in this catalog yet — the next nabu rebuild " \
@@ -146,7 +148,18 @@ module Nabu
                                              dictionary: dictionary,
                                              per_dictionary: dictionary ? nil : ranking.homograph_cap,
                                              exclude_license: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES)
-        render_define_lookup(lookup, lemma: lemma, limit: limit, catalog: catalog)
+        stages = dictionary ? [] : define_stages(catalog, lookup.entries, include_restricted: include_restricted)
+        render_define_lookup(lookup, lemma: lemma, limit: limit, catalog: catalog, stages: stages)
+      end
+
+      # The same word in its other stages (Query::WordStages), the card's
+      # per-stage cap, the restricted classes left out like the entries.
+      def define_stages(catalog, entries, include_restricted:)
+        return [] if entries.empty?
+
+        Query::WordStages.new(catalog: catalog, lects: lects_seam,
+                              exclude_license: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES)
+                         .for_urns(entries.map(&:urn))
       end
 
       # The `dictionary` argument as the slug the shelf files it under —
@@ -265,10 +278,10 @@ module Nabu
       # dictionary holding the headword, the entries in rank order, and a
       # note naming what the caps held back. Each served entry carries its
       # owner notes (P24-1) — the note lane on the dictionary surface.
-      def render_define_lookup(lookup, lemma:, limit:, catalog:)
+      def render_define_lookup(lookup, lemma:, limit:, catalog:, stages: [])
         return json(entries: [], note: define_miss_note(lemma)) if lookup.entries.empty?
 
-        json(
+        payload = {
           overview: lookup.overview.map do |line|
             { dictionary: line.dictionary_slug, dictionary_title: line.dictionary_title, language: line.language,
               headword: line.headword, gloss: line.gloss, entries: line.entries, names: line.names }
@@ -276,7 +289,19 @@ module Nabu
           entries: lookup.entries.map { |result| attach_notes(catalog, result, define_payload(result)) },
           total: lookup.total,
           note: define_lookup_note(lookup, limit)
-        )
+        }
+        payload[:stages] = stages.map { |stage| stage_payload(stage) } unless stages.empty?
+        json(payload)
+      end
+
+      def stage_payload(stage)
+        { language: stage.language, direction: stage.direction.to_s, more: stage.more,
+          words: stage.words,
+          entries: stage.entries.map do |entry|
+            { urn: entry.urn, headword: entry.headword, dictionary: entry.dictionary_slug,
+              license_class: entry.license_class, gloss: entry.gloss, word: entry.word, joined_by: entry.basis,
+              from: { language: entry.from_language, word: entry.from_word } }
+          end }
       end
 
       def define_lookup_note(lookup, limit)

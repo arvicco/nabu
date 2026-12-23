@@ -6,62 +6,76 @@
 # the registry that loads it.
 module Nabu
   class CLI < Thor
-    desc "entity [NAME]", "Passages by a name marked inside their text (persons, places … — the entity index)"
+    desc "entity [NAME]", "Passages that name a person or place — marked names, lemma layers and the name's forms"
     long_desc <<~HELP, wrap: false
-      Find passages by a name their edition MARKS inside the text: the
+      Every passage that NAMES someone, across the name's forms, counted
+      exactly. Three precompiled lanes answer together and a passage in
+      two lanes counts once:
+
+      MARKED — the names an edition marks inside its text: the
       persName/placeName/name spans of the Perseus EpiDoc editions, Coptic
-      Scriptorium's entity spans (with their Wikification identities) and
-      the DHARMA Deccan inscriptions' person/place tags. Each record is the
-      upstream's verbatim — type (person, place, ethnic, abstract …), the
-      surface as inscribed or inflected, and any identity, authority key
-      (TGN ids, perseus gazetteer names, pers:/pl: keys) or ref.
+      Scriptorium's entity spans (with their Wikification identities), the
+      DHARMA Deccan inscriptions' person/place tags, and the token-grain
+      names of the cuneiform corpora (ORACC and Achemenet by the qpn
+      proper-noun POS — PN, DN, GN, RN …; TLHdig by a resolved morph
+      class). This lane alone cannot answer for Greek and Latin:
+      most Greek and Latin editions mark no names at all (the Greek
+      Herodotus marks none).
 
-      ONLY WHAT THE EDITION MARKS:
-      most Greek and Latin editions mark no names at all. Among the
-      Perseus texts, names are marked in many English translations but
-      in only a handful of Greek editions (Athenaeus, the Greek
-      Anthology, Plato's Phaedrus …) and Latin ones (chiefly Livy).
-      The Greek Herodotus marks none, so `entity Κροῖσος` cannot find
-      his Croesus: `entity croesus` finds the English translation, and
-      `nabu search Κροῖσος --source perseus-greek` the Greek word itself.
+      LEMMA — every passage of a lemmatized text whose lemma layer carries
+      the name as a lemma, whatever the form: `entity Κροῖσος` finds
+      Κροίσου, Κροίσῳ, Κροῖσον and the vocative Κροῖσε in the GLAUx
+      Herodotus.
 
-      TOKEN-GRAIN NAMES: the cuneiform corpora mark names on the token
-      itself, and those tokens index here too — ORACC and Achemenet by
-      the qpn proper-noun POS (PN personal, DN divine, GN geographic, SN
-      settlement, RN royal, MN month …; the key is the citation form,
-      Nabu-mukin-zeri), TLHdig by a resolved morph class (PNm/PNf, DN,
-      GN; the key is the glossary name, Muršili). The type is the class
-      code verbatim: --type PN, --type GN.
+      FORM — every other passage whose text holds one of the name's
+      LISTED forms as a whole word (case and accents folded): the form
+      asked plus every form a lemma layer attests for the name. This is
+      how the Greek Herodotus of the Perseus edition, which has no lemma
+      layer and marks no names, is found.
 
-      NAME matches as a SUBSTRING of a record's surface, identity, key or
-      ref, with case and diacritics folded on both sides (Κροισ finds
-      the Κροίσου Athenaeus marks; macarius finds ⲁⲡⲁ ⲙⲁⲕⲁⲣⲓⲟⲥ through
-      its identity). The fold is language-neutral: no Latin v/u or i/j merge.
-      The desk prints the matched names (most-attested first) and the
-      passages, in catalog order, each with the names it matched.
+      The answer states what it cannot cover: an unlemmatized text using a
+      form no lemma layer attests (an unlisted inflection or spelling); the
+      name in another script or language (add it with --also: `entity
+      Κροῖσος --also croesus` unions the Latin and English); a mention
+      without the name. A form matches the name, not the person: namesakes
+      are counted with him. The form and lemma lanes need a word (three
+      letters or more); authority keys, short substrings and --type read
+      the marked names only, as plain-text search does not know types.
 
-      With no NAME, the census: names and passages per source and type.
+      MARKED NAME matches as a SUBSTRING of a record's surface, identity,
+      key or ref, with case and diacritics folded on both sides (Κροισ
+      finds the Κροίσου Athenaeus marks; macarius finds ⲁⲡⲁ ⲙⲁⲕⲁⲣⲓⲟⲥ
+      through its identity). The fold is language-neutral: no Latin v/u or
+      i/j merge.
 
-      Reads the precompiled index only — built by every rebuild, by
-      `bundle exec rake builders:refresh` and per source after a sync;
-      an unbuilt index is a hint, never a scan. The roster of indexed
-      sources is config/entity_index.yml. To see one passage's (or
-      document's) marked names, use `nabu show URN --entities`.
+      With no NAME, the census of marked names: names and passages per
+      source and type.
+
+      Reads precompiled indexes only — the entity index (built by every
+      rebuild, by `bundle exec rake builders:refresh` and per source after
+      a sync; its roster is config/entity_index.yml), the lemma index and
+      the full-text index; an unbuilt index is a hint, never a scan. To
+      see one passage's (or document's) marked names, use `nabu show URN
+      --entities`; for the bare word with ranking and filters, `nabu
+      search`.
 
       Examples:
-        nabu entity croesus                   # Croesus where an edition marks him
-        nabu entity Κροισ                     # the Greek name, in the Greek editions that mark names
-        nabu entity athens --type place       # places only
+        nabu entity Κροῖσος                   # every passage naming Croesus in Greek
+        nabu entity Κροῖσος --also croesus    # … and in Latin and English
+        nabu entity Κροισ                     # a marked-name substring (Athenaeus marks Κροίσου)
+        nabu entity athens --type place       # marked places only
         nabu entity tgn,7002681               # by TGN key (Attica)
         nabu entity "macarius of egypt"       # a Coptic Wikification identity
         nabu entity puḷumāvi --source dharma-deccan
         nabu entity idrimi --type RN          # a royal name on the ORACC tokens
         nabu entity muršili --source tlhdig   # a Hittite king by his glossary name
-        nabu entity                           # the index census
+        nabu entity                           # the marked-name census
     HELP
     option :type, type: :string, banner: "TYPE",
                   desc: "Only records of this upstream type (person, place, ethnic, …)"
     option :source, type: :string, banner: "SLUG", desc: "Only this source's records"
+    option :also, type: :array, banner: "NAME …",
+                  desc: "Further forms or other-language names of the same person, unioned (--also croesus)"
     option :limit, type: :numeric, default: Nabu::Query::Entities::DEFAULT_LIMIT,
                    desc: "Passages listed (the totals always count all)"
     display_option
@@ -75,6 +89,9 @@ module Nabu
       name = name_parts.join(" ").strip
       return print_entity_census(query.census) if name.empty?
 
+      fulltext = open_fulltext(config) if name_forms_askable?(name)
+      return print_named_passages(name, query, catalog, fulltext) if fulltext
+
       print_entity_result(query.run(name, type: options[:type], source: options[:source],
                                           limit: options[:limit].to_i))
       print_display_footer
@@ -82,6 +99,7 @@ module Nabu
       raise Thor::Error, e.message
     ensure
       catalog&.disconnect
+      fulltext&.disconnect
     end
 
     ENTITY_SNIPPET = 100
@@ -92,6 +110,82 @@ module Nabu
     end
 
     no_commands do
+      # The lemma and form lanes answer a word (and every --also) without
+      # --type: plain text knows no types, and a key is not a word.
+      def name_forms_askable?(name)
+        !options[:type] && ([name] + Array(options[:also])).all? { |n| Nabu::Query::NameForms.askable?(n) }
+      end
+
+      # The three-lane answer (Query::NameForms): exact total, each lane's
+      # share, the listed forms, what it covers and cannot, the documents
+      # by attestation, then the passages in catalog order.
+      def print_named_passages(name, query, catalog, fulltext)
+        names = [name] + Array(options[:also])
+        marked = ->(terms) { query.passage_ids(terms, source: options[:source]) }
+        result = Nabu::Query::NameForms.new(catalog: catalog, fulltext: fulltext)
+                                       .run(names, marked: marked, source: options[:source],
+                                                   limit: options[:limit].to_i)
+        print_named_header(names, result)
+        print_named_coverage(result)
+        print_named_documents(result)
+        print_named_hits(result)
+        print_display_footer
+      end
+
+      def print_named_header(names, result)
+        asked = names.map(&:inspect).join(" + ")
+        scope = options[:source] ? " in #{options[:source]}" : ""
+        if result.empty?
+          say "entity #{asked}#{scope}: no passage names it (exact count 0)"
+        else
+          say "entity #{asked}#{scope}: #{entity_tally(result.total, 'passage')} name it " \
+              "(exact count, #{entity_tally(result.document_total, 'document')})"
+        end
+        say "  marked by an edition  #{entity_tally(result.marked_passages, 'passage')}"
+        say "  by lemma              #{entity_tally(result.lemma_passages, 'passage')} in " \
+            "#{entity_tally(result.lemma_sources, 'lemmatized source')}, any form"
+        say "  by listed form        #{entity_tally(result.form_passages, 'passage')}, whole words, " \
+            "case and accents folded"
+        say "  (a passage in two lanes counts once)"
+      end
+
+      def print_named_coverage(result)
+        clip = result.forms_clipped ? " (the list is clipped; rarer forms are not searched)" : ""
+        say_wrapped("forms searched (#{result.forms.size}): #{result.forms.join(' ')}#{clip}", indent: 2)
+        say_wrapped("covers: the names editions mark; every text with a lemma layer, by lemma, whatever " \
+                    "the form; all other text by the listed forms only.", indent: 2)
+        say_wrapped("cannot cover: an unlemmatized text using a form no lemma layer attests (an unlisted " \
+                    "inflection or spelling); the name in another script or language (add it with --also); " \
+                    "a mention without the name. A form matches the name, not the person: namesakes " \
+                    "count.", indent: 2)
+      end
+
+      def print_named_documents(result)
+        return if result.documents.empty?
+
+        say ""
+        say "documents (#{result.documents.size} of #{commas(result.document_total)}, by passages):"
+        width = result.documents.map { |doc| doc.source.length }.max
+        result.documents.each do |doc|
+          say "  #{commas(doc.passages).rjust(6)}  #{doc.source.ljust(width)}  #{doc.urn}  " \
+              "#{truncate_line(doc.title.to_s, 50)}"
+        end
+      end
+
+      def print_named_hits(result)
+        return if result.hits.empty?
+
+        say ""
+        say "passages (#{result.hits.size} of #{commas(result.total)}, catalog order):"
+        result.hits.each do |hit|
+          say "#{hit.urn}  [#{hit.lanes.join(' · ')}]"
+          say "  #{display_text(hit.text, hit.language)}"
+        end
+        return unless result.hits.size < result.total
+
+        say "  (showing #{result.hits.size} of #{commas(result.total)} passages — raise --limit)"
+      end
+
       def print_entity_result(result)
         scope = options[:type] ? " [#{options[:type]}]" : ""
         return print_entity_no_match(result, scope) if result.name_total.zero?

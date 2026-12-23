@@ -18,6 +18,7 @@ require_relative "../query/parallels"
 require_relative "../query/parallels_explain"
 require_relative "../query/passage_copies"
 require_relative "../query/clarify"
+require_relative "../query/lemma_profile"
 require_relative "../query/fuzzy"
 require_relative "../query/translation_search"
 require_relative "../query/annotation_search"
@@ -26,10 +27,13 @@ require_relative "../query/senses"
 require_relative "../query/align"
 require_relative "../query/collation"
 require_relative "../query/define"
+require_relative "../query/word_stages"
 require_relative "../query/etym"
 require_relative "../query/cognates"
 require_relative "../query/place"
 require_relative "../query/signs"
+require_relative "../query/entities"
+require_relative "../query/name_forms"
 require_relative "../query/source_scope"
 require_relative "../lects"
 require_relative "../pleiades"
@@ -241,6 +245,8 @@ module Nabu
       require_relative "tools/place"
       require_relative "tools/signs"
       require_relative "tools/clarify"
+      require_relative "tools/entity"
+      require_relative "tools/lemma"
       require_relative "tools/status"
 
       # The tool table. P8-3 adds nabu_concord (a KWIC formatter over the same
@@ -249,8 +255,10 @@ module Nabu
       # nabu_cognates (the hub × crosswalk join) as the ninth; P16-1 adds
       # nabu_links (the links-journal reader) as the tenth; P44-3 adds
       # nabu_place (the place desk over Query::Place) as the eleventh; P53-2
-      # adds nabu_signs (the sign desk over Query::Signs) as the twelfth —
-      # nabu_status stays last, the coverage epilogue.
+      # adds nabu_signs (the sign desk over Query::Signs) as the twelfth;
+      # nabu_entity (passages naming a person across the name's forms,
+      # Query::NameForms) joins before nabu_status, which stays last, the
+      # coverage epilogue.
       #
       # +title+ (contract bump 2026-10-22): the human-readable display name
       # the MCP spec's tool metadata carries; #definitions serves it top-level
@@ -282,6 +290,10 @@ module Nabu
                           input_schema: SIGNS_SCHEMA, handler: :signs },
         "nabu_clarify" => { title: "Reference normalizer", description: CLARIFY_DESCRIPTION,
                             input_schema: CLARIFY_SCHEMA, handler: :clarify },
+        "nabu_entity" => { title: "Passages naming a person", description: ENTITY_DESCRIPTION,
+                           input_schema: ENTITY_SCHEMA, handler: :entity },
+        "nabu_lemma" => { title: "Lemma attestation profile", description: LEMMA_DESCRIPTION,
+                          input_schema: LEMMA_SCHEMA, handler: :lemma_profile },
         "nabu_status" => { title: "Corpus coverage status", description: STATUS_DESCRIPTION,
                            input_schema: STATUS_SCHEMA, handler: :status }
       }.freeze

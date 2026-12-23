@@ -540,6 +540,27 @@ namespace :index do
     fulltext&.disconnect
   end
 
+  # The form-keyed index on the lemma surface-form table
+  # (Query::LemmaFormIndex) behind `nabu lemma FORM` / `search
+  # --lemma`'s "a form of" answer (Query::FormOf). A rebuild builds it with
+  # the table; this adds it to a fulltext file built before it, in one
+  # sorted pass over the table. Idempotent: a present index is kept.
+  desc "Add the form-keyed index to the lemma surface-form table (lemma tulit → fero) if absent"
+  task :lemma_form_index do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+
+    config = Nabu::Config.load
+    fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    state = Nabu::Query::LemmaFormIndex.ensure!(fulltext)
+    elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+    puts "index:lemma_form_index done — #{state} " \
+         "(#{Object.new.extend(Nabu::DurationFormat).format_duration(elapsed)})"
+  ensure
+    fulltext&.disconnect
+  end
+
   # The annotations lane (`search --annotations`): the declared searchable
   # annotation layers (Nabu::AnnotationKeys' sources). With no argument,
   # the index:translations shape — the whole lane re-derived standalone
@@ -727,7 +748,9 @@ namespace :site do
       # The lemma shelf's holdings live in fulltext (P105-5a) — the
       # sibling file beside whichever catalog is being read.
       fulltext_path: File.join(File.dirname(catalog_path), Nabu::Config::FULLTEXT_DB_FILENAME),
-      as_of: Date.today
+      as_of: Date.today,
+      # A feature module's holdings cell states its declared function: phrase.
+      module_functions: Nabu::Ops::ModuleFunctions.load(config.sources_path)
     )
     results = generator.generate!
     counts = File.exist?(catalog_path) ? "live catalog #{catalog_path}" : "no catalog (holdings say so)"
@@ -1734,6 +1757,7 @@ namespace :builders do
          "lect #{summary.lect_rows} rows · dictionaries #{summary.dictionary_stats} · " \
          "derge titles #{summary.derge_titles.titled} · " \
          "lemma rollup #{summary.lemma_rollups.lemma_rows} rows · " \
+         "lemma denominators #{summary.lemma_rollups.denominator_rows} rows · " \
          "language mix #{summary.lemma_rollups.mix_rows} docs"
     Nabu::Store::SameSentenceLinks.report_lines(catalog).each { |line| puts "  same-sentence #{line}" }
     puts "  #{Nabu::Store::WorkRegistry.report_line(summary.works)}"
@@ -1792,7 +1816,8 @@ namespace :builders do
       puts "same-sentence links: #{links.groups} groups · #{links.linked_sentences} linked sentences · " \
            "#{links.discounted_sentences} copies counted once · #{links.short_groups} short groups · " \
            "#{links.distinct_groups} not one text " \
-           "(#{links.seconds.round(1)}s) · lemma rollup #{summary.lemma_rows} rows (#{summary.seconds.round(1)}s)"
+           "(#{links.seconds.round(1)}s) · lemma rollup #{summary.lemma_rows} rows · " \
+           "lemma denominators #{summary.denominator_rows} rows (#{summary.seconds.round(1)}s)"
     end
     lines = Nabu::Store::SameSentenceLinks.report_lines(catalog)
     puts lines.empty? ? "no same-sentence links" : lines

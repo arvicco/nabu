@@ -16,7 +16,7 @@ module Nabu
     # instance); its .manifest supplies the source id.
     module EpidocInscriptionAdapter
       TRANSLATION_TITLES = { "eng" => "English", "ita" => "Italian", "deu" => "German", "fra" => "French",
-                             "ara" => "Arabic" }.freeze
+                             "ara" => "Arabic", "kat" => "Georgian" }.freeze
 
       def initialize(translations: false)
         super()

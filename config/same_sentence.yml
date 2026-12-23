@@ -60,13 +60,16 @@ identity:
     # -- the Bibles: the editions of one work --
     new-testament:
       # Tischendorf (proiel), Nestle 1904 (macula-greek), OpenGNT, the
-      # STEPBible TAGNT; the Vulgate and the Classical Armenian NT in
-      # their own languages; GLAUx and ud's Perseus files by CTS work
-      # (tlg0031) in the code.
+      # STEPBible TAGNT, the Robinson–Pierpont Byzantine text and the whole
+      # Tischendorf eighth edition (morphgnt); the Vulgate and the
+      # Classical Armenian NT in their own languages; GLAUx and ud's
+      # Perseus files by CTS work (tlg0031) in the code.
       holders:
         - macula-greek
         - opengnt
         - stepbible-tagnt
+        - rp-byzantine
+        - tischendorf
         - proiel urn:nabu:proiel:greek-nt
         - proiel urn:nabu:proiel:latin-nt
         - proiel urn:nabu:proiel:armenian-nt

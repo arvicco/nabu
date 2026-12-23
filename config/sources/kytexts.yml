@@ -1,0 +1,19 @@
+kytexts:   # 02-sources row 617
+  adapter: Nabu::Adapters::Kytexts
+  adopted: "2026-12-23"
+  axes: [etym]
+  wired: true   # first sync 2026-12-23: +35 documents / 2,849 passages /
+                 # 1 skipped by rule (KYT_all_sf.txt, the SFM rendering) /
+                 # 0 errored; show urn:nabu:kytexts:sav20060829t2_28:s1 ("ō met
+                 # lebie!"), probe nabu search "lebie" --source kytexts; flip then.
+  sync_policy: manual   # a finished corpus (last push 2024-03-13); one sparse clone
+  # Kolyma Yukaghir Texts (Iku Nagasaki; Nagasaki 2015, Materials of the
+  # Language of Kolyma Yukaghir, and 2023, Kolyma Yukaghir Texts):
+  # 35 narratives told by three speakers and recorded 1997–2007 in Kolymskoe
+  # and Nelemnoe, glossed by hand. License: the repository's LICENSE is the
+  # CC0 1.0 Universal legal code → open. One sparse git clone of
+  # github.com/kytexts/kytexts.github.io (the table, the text list, the SFM
+  # rendering, LICENSE, README — the two book PDFs stay outside the cone).
+  # Document = text, passage = sentence; text = the Latin transcription,
+  # segmentation / gloss / Cyrillic / Russian / English / Japanese ride as
+  # annotations. Language yux. Recording year dated, village placed.

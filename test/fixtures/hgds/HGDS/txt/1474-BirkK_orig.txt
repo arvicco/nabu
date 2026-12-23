@@ -1,0 +1,205 @@
+# ID: histcorp-hungarian-hgds-1474-BirkK_orig
+# author: 
+# pseudonym: 
+# translator: 
+# title: Birk Codex
+# subtitle: 
+# originalTitle: 
+# manuscriptDate: 
+# originDate: 
+# retrieveDate: 2017-02-03
+# sourceDescription: Pusztai, István (ed.): Birk-kódex 1474 [Birk Codex 1474]. Budapest: Akadémiai kiadó, 1960. (Codices Hungarici, 5.) (http://mek.oszk.hu/05000/05077). 
+# genre: codices
+# subgenre: 
+# location: 
+# language: hu
+# languageVariety: 
+# codeswitching: 
+# originalLanguage: 
+# manuscript: 
+# manuscriptChapter: 
+# manuscriptPages: 
+# printer: 
+# printedVolume: 
+# printedIssue: 
+# printedPages: 
+# printedDate: 1474
+# editor: 
+# publisher: 
+# digitisationMethod: 
+# transcriptionPrinciples: Both the original orthographic forms and the normalized versions are split into sentences, and available in a plain text format. Remarks on spelling: The editor did not distinguished p with flourish, p with stroke and p with macron. We, however, followed the facsimile and distinguished these different characters, e.g. p̄oriſſa, deꝓfundꝭ, diſꝑgendo. There are ṗ characters three times in the print edition. According to the facsimile, the dot is not above the p, but rather next to it marking palatalization or missing letters. For this reason, we applied the usual method and put modifier letter apostrophe or apostrophe after the letter, e.g. piſʼpek (püspök 'bishop'), nap'at (napját 'his day').
+# transcriber: 
+# retrievedFrom: Hungarian Generative Diachronic Syntax (http://omagyarkorpusz.nytud.hu/en-codices.html)
+# retrieveFormat: 
+# annotation: 
+# annotationMethod: 
+# words: 4,490
+# sentences: 89
+# sentenceOrder: original
+# URL: 
+# cite: 
+# availability: free, please cite Eszter Simon: Corpus building from Old Hungarian codices. In: Katalin É. Kiss (ed.): The Evolution of Functional Left Peripheries in Hungarian Syntax. Oxford University Press. 
+
+
+{1a} <<El keʒdetik ʒent agiſtan piſ'pek regl̄aia igerɵl igere : nemelʼ ʒerʒetes aʒʒōallatn(..) egǵ leueleben ;>>
+Eʒek vānak | kikek parāc[ſ]ʒolonk  hoǵ meg tarchatok ti |: kik monoſtorban [lakoʒkok] lakoʒuan <lakoʒtok> vattok |:,
+Elɵſ[s] kiert eǵbe ǵvlekeʒuen <gvlekeʒtetek> vattok :, hoǵ [haʒban] haʒatokban egǵeſſegel lakoʒʒ'atok ,: es [ēǵ] eǵ lelketek leǵen ,| ſ eg ʒiuetek iſtenbe : Se mondʼatok valamit tulaidon tieteknek ,: de menden kɵʒ leǵen tinektek ;
+Es oʒtaſſek feidelm aʒʒontol <aʒaʒ== ==prioriſſatol> (.....)nteknek elet es ruha , nem egenent mēdēnek , mert nē me(..) eǵenlɵ <(....)ent> [haʒonra vattok] egeſſegbe <erɵbe> vattok ,: de mēdēnek mīt ʒvkſege [leiend] <fuer̄> [leʒen] ;
+Mert vǵ oluaſſatok aʒ apoſtolok tetemeńebe , hoǵ menden kɵʒ vala Ɵ nekik  es oʒtatik vala mēdeniknek  mīt ʒvkſege adǵa vala ¶
+kiknek vala miek volt vilagiban , midɵn bel iɵttek aʒ monoſtorba : [c]ʒabadon akariak aʒt kɵʒʒe lēni ;
+kiknek kedig nem volt , [aʒ monoſtorba aʒt] ne kereſſek aʒt aʒ mōſtorban : kit meg kiuɵl ſem lelhettenek ; de maga Ɵ [eretelenſ] korſagoknak <garloſagoknak>  aʒ mi ʒvkɵs  adǵak |: meg  ha Ɵ ʒegenſegek , micort kiuɵl volt<<n>>ak , xak aʒ ʒ[u]vkſegekre valot ſem lelhette volna ;¶
+demaga aʒert ne alahak mȧgokat bodo[k]goknak  miert <<olÿ>> eletɵt , es ɵltɵʒetɵt leltenek , meliet kiuɵl nem lelhettenek <<volna>> , ſe emeliek fel [ad] aǵokak  miert tarſolkodnak aʒokual , kikheʒ kiuel vepni nem mertek volna ,: de fel iǵekoʒʒ'enek ʒvuɵkkel . es . eʒ fɵldi hivſagot ne kereſſek , <<hoǵ>> ne keʒǵenek mōſtorok kaʒdagoknak inkab haʒnoſſa lēni hoǵnem ʒegeńeknek ,:
+ha kaʒdagok ott meg alaʒtatnak . ʒegenek kedig ott fel fualkodnak ;¶
+de eſmeg aʒok  kik valaminek lattatnak vala vilagiba  ne utaliak== ==meg ɵ ſororit  kik aʒ ʒent tarſaſagban ʒegenſegbɵl iɵttenek , ſɵt inkab ʒorgalmaʒanak <tanolianak> , nem kaʒdag nēʒete<<k>>nek melto voltarol ,: de ʒegen ſororoknak tarſaſagaro[k]l dichekedni ¶
+fel ſe emelkɵǵenek  ha kɵʒ elettre valamit ɵ ioʒagogbol attanak , <<ſe>> Ɵ kaʒdagſagokrol incab [ſe] keuelkegǵenek  miert ɵket monoſtornak [reʒeltett(..)] reʒeltettek ,: mīt ha ɵ velek vilagiban elnenek |;
+Alia quippe qv̄q̄ iniq̄tas Eǵeb demik akar melʼ keǵetlenſeg , gonoʒ mielkedetekben vaſlalodik  hoǵ aʒ gonoʒ mielkedetek <<meg>> leǵenek , de <<aʒ>> keuelseg meg io [tetemeń vtan] tete-@@meńeket  <<es>> leſel : hoǵ [el veʒʒenek] aʒ io tetemeńek el veʒ<<ʒ>>enek 
+Et quid ꝓdeſt diſꝑgendo ;
+S mit haʒnal ʒegeńeknek oʒtani  es ʒegēńe lēni , ha naualʼas lelek keuelb leʒen kaʒdakſagot meg vtaluā : hoǵ nem mīt volt ɵtet bíruan 
+Om̄s ego .
+Aʒert mend eǵ lelkent eǵ ʒvent elietek , es tiʒtelietek ti [bēnetek] kɵʒtetɵk iſtent eǵmaſban : kinek templomi lettetek ; Oracōibꝰ inſtate Imadſagot teǵetek meg ʒerʒett idekɵn es orȧkon ;
+In oratoīo ,
+Imado helien <aʒ eghaʒba> ſenki eǵebet ne mielkegǵek  hanem <<aʒt aʒ>> mere alkottak  hōnan nevet es vɵtt , hoǵ ha valakik , meg ʒerʒett hora kiuɵl , [le] midɵn vreſſegek leiend  imadkoʒni akarnak : ne leǵenek [<<nekik>>] bolgatool [...] <<(nekik)>> bantool 
+{1b} Pſalm(.)s et Impnis ⁊c Ʒſoltảral es [ene] egieb enecleſſel micort | iſte(.)t imadʼatok : aʒ forogion ti ʒiuetekben  mit mōdotok ʒatokual 
+Et nolite cātare Se akariatok enecleni : [aʒt] ha nem mit oluaſtok  hoǵ eneclɵ̇ leǵen ;
+A(..n)i kedigen nen vǵ vagon iruā  hoǵ enekeliek : ne enekelie<<te>>k ;
+Ca(....) ves Teſteteket ʒeledehetek , [etelnek es italnak] bɵitel , es (..)elnek italnak ʒenuedeteſſegeuel : menere (..)eſſegtek (eng)edi ;
+Miden kedig  vala meli kɵʒʒɵletek[ek] nem bɵitɵl [,] h(..) M(...) ebedne(k) oraia k(...)l vala mi eleſeget ne veǵen : hanē mi(dɵ.) (.....) leiend ;
+Cum acced(.....)d mēſam Mikort aʒtal hoʒ mētek  mignem (on)nā fel keltɵk ,: aʒ mit (..)nektek ʒokas ʒerent oluaſnak  (b)ɵgeſ== ==nekvl es vetɵ[g]kedes nekul (.)algaſſatok , hoǵ ne xak ʒatok (..)ǵen etket : de meg filetek es be vege <halgaſ(.)a> iſtēnek igeiet ¶
+Que infīre ſt eꝭ p̄ſti ꝯſuetudī kik erɵtelenek  eleʒtebi ʒokaſbol  ha kvlɵmben tartatnak elettel . nem kell eǵebeknek neheʒnek lēni : ſem hamiſnak tetni , aʒoknak  kiket eǵeb ʒokas tɵtt erɵſbe |;
+Nec illas ⁊c Se alahak aʒ <<erɵſbe(k..) |>> bodobgaknak aʒokat , [mert] miert veʒnek eletekre [mi] nemit , kit nem veʒnek ɵk : de incab magoknak ɵrɵlienek  mert tehetik  [aʒ] <am> mit amaʒok nem tehetnek ;
+Et ſi eis q̄ ve Es ha aʒoknak  kik ǵengeb eletbɵl iettenek aʒ monoſtorba  valami eleſeg , ruha , aǵ , lepel , adatik . ki erɵſbeknek es aʒert bodogbagnak nem adatik , gondolni kell aʒok-@@nak  kiknek olian eleſeg ruha aǵ lepel nē adatik , menere aʒ ǵengebek es erɵtelenek ɵ vilagi eletekrɵl eʒ kemenb eletre le ʒallottanak : jol lehet meges [ɵ] aʒ ereſbeknek mertecleteſſegere nem iuthattanak ;
+Nec ille debent ꝯtb̄arj Se haboroǵanak  <ʒomorolianak> [meg] ɵ ʒiuekbe  hoǵ lattʼak ɵket [etelbe] <<valamit>> eletre tɵbbet vēni , nem arra  hoǵ tiʒteltetnenek  de <<hoǵ>> tvre-@@delmel ʒenuettetnek , [hoǵ] ne tɵrtēniek ʒidalmas viʒʒaſag |: hoǵ [m] aʒ monoſtorban  holott menere [lehet] tehetik  leʒnek mūcas kaʒdagok , hoǵ ott leǵenek geńge ʒegeńek ;
+Sane q̄admod Biʒōńal mikeppen betegek ʒvkɵſek  hoǵ kueſeb eleſeget veǵenek  hoǵ meg ne neheʒvlienek , vǵan aʒ betegſeg utan vǵ tartaſſanak  hoǵ hama-@@rab meg ioǵolianak |: meg ha eʒ [vigal] vilagi mēnel alab== ==ualo ʒegenſegbɵl iɵttenek leiend es 
+Igaʒ vǵan mīt ha [regi] elebbeli genke ʒokas atta volna aʒ [g] kaʒdagoknak aʒt | [aʒ] <am> mit adott eʒ vi korſag eʒ ʒegeńeknek  de midɵn aʒ eleʒtebi ereieket meg eppeithē[ten]dik  terienek aʒ bodogb ʒokaſokra , <aʒaʒ aʒ mertecleteſſegre>  ki iſten ʒolgalo leanit <leańokat> attol incab ekeſeiti mīt keueſebbel ʒvkɵſɵk , hoǵ ne tarxa ɵket [īmar] eteknek ǵɵnɵrɵſege . īmar meg [giogio] ioǵoluan , kiket <<ʒukſegv(..)>> fel emele betegɵluen ;
+Aʒok alahak magokat kaʒdagbak-@@nak : kit aʒ keueſeb eleſnek tvreſebe , leiend(..)k erɵſbek ,;
+Mert . iobb . keueſbe ʒvkvlni , hōnem tɵbbet lēni ,
+Non ſit Notabl̄ Ne leǵen tettetes <ieles> ɵltoʒettɵk : ſe kiuāńatok ruhaual kellenj  hanem erkɵlchel ,;
+Ne leǵen ti nektek olʼ vekoń fedelɵtɵk  hoǵ alol aʒ cʒepɵʒnek haloʒaſa<tta> meg teſſek ;
+<<iobb keueſſe alatta lēni hon nem felette .>>
+{2a} Q̄ ſi aliqua ,
+Hoǵ ha valamelʼ ſoror , neki adott marhat el eńeʒ-@@tend : vroʒaſnak iteleteuel karhoʒtaſſek :
+Indumēta ves Ɵltɵʒettek apacʒafeiedelm akaratʼa ʒerent meg moſtaſſanak , akar ti tɵletek  akar ruha moſoktol : hog tiʒta ruhanak [nag] felotte valo kiuāſaga <<belɵl>> meg ne ʒenńeſɵhe aʒ lelket ;
+lauac̄ ecꝭ corpū Teſteknek moſaſa , es [ferdɵnek] feredeſnek ǵakor volta ne leǵen : de aʒ idɵ kɵʒben , kibe ʒokas ferdɵ adaſſek ,: kit [g]kedigen corſagnak ʒv<<k>>ſege ketheleneit [me hoʒʒa ne] rea  hoǵ meg fereggiek : hoʒʒa <meʒʒe> ne halaʒʒak 
+Fiat sine mūre leǵen morgaſ na kvl , [vr] oruos tanalchaual , aʒ mi egeſſegert ualo , vǵ  hoǵ meg ha nē akarna <<es>>  aʒ ſoror . feiedelm aʒʒon ꝑancholattiaual meg teǵe : am mit tēni kell egeſſegert |;
+ha kedig aʒ ſoror akarna  de talam nem alkoʒik : Ɵ kiuanattianak ne engegǵenek ,;
+Mert nemicort  meg== ==ha artana es : hiʒi  hoǵ haʒnalion  ammi edeſkettet ,;
+Deniq̄ ſi latens eſt .
+ha kedig aʒ ſerelm teſben titkon vaǵon , iſten ʒolgalo leańanak {ó2a}  {2a} ha mōdāǵa  [hoǵ] mie ſeri ſerʒik  ketſeg== ==nekvl higǵenek ,
+de maga , [ha] am mi edeſkettet  ha haʒnal aʒ ſerelne[t]k [meg vigaʒtani] <vigaʒtaſara> , auaǵ nem  <<ha nē biʒońoſ ok bēne>>  oruoſtol kerdeʒʒek 
+Neq eāt ad bal Se ferdɵbe ne mēńenek  ſem egeb hēre , haromnak keueſben 
+Nec illa ,
+Aʒ== ==es  kinek naualaia volna vala houa mēni , ne aʒokual mēńen  kikuel ɵ akarna  de kikuel feidelm aʒʒon [p] mōdańǵa tảtoʒʒek mēnj 
+Egrotātiū cura [koroknak gondia] korokual <<ualo>> banas , akar corſagnac vtāna eltetē-@@dɵknek<l> , akar meg hidegleles nekvl vala  mi erɵtelenſegbe naualgoknak<l> vala  kinek haǵaſſek  hoǵ ɵ kerie aʒ pincʒebol , kinek mire ʒvkſeget latandʼa 
+Siue aut̄ q̄ cellario Akar kedig kik pincʒen , akar ruhacon akar keńueken , tiʒtɵl <<felvettet nek>> ʒerʒetteknek  ʒugodaſ== ==nekik ʒolgalianak atʼokfiainak aʒ ſororoknak 
+Codices certa hora keńuek<<et>> mēden napon egǵ biʒon oraba kerienek , vdɵ kiuel kik kerendik  nekik ne adaſſek <veheſſek> ,
+veſtimtā vō Ʒuhakat kegig[d] es ſarukat midɵn [ken] ʒvkeſeknek kelletendnek , Ne halaʒʒ'ak adni , kiknek eʒɵk ɵriʒeti alatt vānak ,
+Iites aut ꝑtek auaǵ ſem egǵ ne leǵen <<kɵʒtetok>>  auaǵ mīt hamarabb meg vegeʒʒetek , hoǵ aʒ harag ǵulɵſegre ne nɵion , es gerendat teǵen ʒalkabol  es lelket [ǵolga] ǵelkoſſa teǵen ,
+Neq n ad ſo ,
+Mert nē chak ferfiakat illet aʒ iras , <<ki>> vǵ== ==mōd , ki gvlɵli attʼafiat  ǵolkos , de ferfiuban  kit iſten elɵʒor terē-@@tet , aʒʒōallat es ꝑancholatot vett 
+Quecūq ꝯuicio valamel ſoror ɵʒʒɵ ʒitkoʒodaſſal , vaǵ atokkal , auaǵ meg bv̄nek [ʒemb<r>e v] ʒemre veteſeuel maſt meg ſertend , emlekeʒiek elegtetellel  mīt hamarab meg vigaʒtani  am mit tɵtt , es aʒ ki meg ſeru<v>lt poroitas nekvl meg bochatnj ,
+Si aut̄ īvicꝭ ha kedigen eǵmaſt meg ſertendik , eǵmaſnak vetket tartoʒʒanak meg engedj  ti imadſagtokert , kiket biʒōńal mīt [ǵakortab teʒtek] incab ǵakorlotok  attol incab ʒente tarchatok ,
+Melior eſt aut̄ Iobb kedig aʒ ſoror  ki iollehet ǵakorta haragra keſertetik  de maga ſiet meg kernj  hoǵ meg bochaſſa neki  aʒ kinek ɵſmerj  hoǵ vetett , hoǵ nem mīt aʒ , ki keſɵben haragoʒik , es bochanat kereſre neheʒeben haiol ,;
+ki nem akar meg bochatnj ſororanak  ne remenlʼe , hoǵ imadſaganak haʒnat veǵe 
+Que aut̄ nuq̄ Aʒ melʼ ſoror kedig ſonha nē akar kerni bochanatot  auaǵ nem lelkeient keri  hoctalan 
+[...] {2b} Aʒert ogiatok ṁagatokal kemen beʒedɵktɵl , kiket ha ʒatokbol ki ʒalaʒtondotok , ne [ʒ] rɵſtelietek aʒon ʒabol , oruoſſagot mōdani  kibɵl ſebɵk lottenek 
+Nū aut̄ necēs diſciplī Micort kedigen meg tanoitaſnak ʒvkſege erkɵlcheknek fegieſebe , titeket ketheleneit kemen ʒokat mōdani , ha ɵſmeritɵk  hoǵ aʒokba [mēket] mẻteket el multatok ,
+Nem vattok ketelenek , hoǵ alattatok valoktol bocha-@@natot kerietok , [hoǵ arra , hoǵ] <<ne>> aʒ alatt[ak] valo<<c>>nal midɵn <micort> naǵ <felette> ala-@@ʒatoſſak tartatik , aʒʒal birodalmnak [meg] hatalma meg [ʒegetik] <[ne]> ʒegeſſek 
+Sed m̄ demaga bochanatot kell kerni iſtētɵl  ki ɵſmeri aʒokat es  kiket igaʒnak felette meg feǵtek  mene io akaratual ʒeretitek 
+Nō aut̄ cānalis ,
+kedig nem teſti de lelki ʒeretetnek kell kɵʒɵttetek lēnj 
+Mert am mit ʒemẻmtelen teʒtek , aʒońallatok aʒʒonallatokon rutol pach-@@koluā es iacʒoduā [de] , nem chak ɵʒveǵeknek es criſtoſnak illetlen ʒolgalo-@@leańinak , kik ʒent ʒandegban vānak , de ſɵt meg haʒas aʒʒońallatoknak es haʒaſolando ʒvʒeknek [es] ſem kell tēni ,
+ꝓꝑoſite tamq̄ feiedelm aʒʒōnak mīt ańatoknak engeǵetɵk tiſteſſeget tảtuan  hoǵ ɵ bēne iſtēnek ne veſſetɵk , [ʒ] ſokkal incab eǵhaʒ biro papnak  ki mēdēteknek gonǵat viſeli 
+Vt ergo cūcta Aʒert hoǵ eʒeket meg tarchatok , es ha mit bēne meg nē tartandotok , hoǵ heiaban el ne muliatok , de hoǵ meg iogolion  es meg fegieſſek , feiedelm aʒʒont <<[igen]>> illetj <<felieb>> igen  vǵ hoǵ aʒ eghaʒ biro papnak mondʼa  ki veletek gondol , am mi ɵ modiat es ereiet felɵl mulia 
+Ipā vō q̄ vb̄ ꝑeſt , Aʒ aʒʒoń kedig  ki nectek feiedelmetek  ne alaha magat hatalmal vralkoduan , de ʒeretettel ʒolgaluan bodognak 
+Tiſteſ-@@ſeguel emberek elɵtt feiedelmetek leǵen nectek , felelmel iſtēnek elɵtte , labatok alatt leǵen <<le>> terieʒkɵdue[n] ,
+Circa om̄s [Mendēnek on magat | io tetemēnek adǵa peldaiol] , Mendenheʒ on magat [io] peldaiol adǵa io tetemēbe ,
+Meg fegǵen ńugulmatlańokat , meg batorohan [felɵ] felekɵńɵket , hoʒʒaia veǵen corokat , tvrɵ leǵen mēdenheʒ 
+diſciplinā libens , diſciplinat feǵelmet ɵrɵmeſt <ʒabadon> veǵen on maga , maſ-@@nak , felelmeſen adǵa , de <<es>> jol lehet mōnaik ʒvkes leǵen , de maga inkab kiuāńa <<aʒt>>  hoǵ ʒereſſetek  hoǵ nem felíetek , gondoluan mēdēkor  hoǵ ocot adando leʒen ti ertetek iſtēnek ,
+Aʒert inkab engeduen nem chak ti raitatok , de ſɵt ɵ raita es kɵńɵrɵltɵk  ki keʒɵttetek mig magaſb helʼɵn [ul] vl , addeg naǵobb veʒedelmben forgodik ,
+Donet dūs Adǵa vr iſten  hoǵ meg tarchatok mend eʒeket ʒerelmel , mīt lelki ʒep-@@ſegnek ʒeretɵi , es xcnak io illattʼaual <ʒagaual> , io ńaiaſſagbol illatoʒok , nem uǵ  mīt [ʒolgalok] vnɵk [tɵrveń] kemeń tɵrueń alatt  de mīt , [ʒe] ʒabad fiak leańok malaʒt alatt eluen 
+Vt aut̄ vos hoǵ kedig eʒ- kɵńuexkeben mikeppen egǵ tukɵrbe magatokat meg lathaſſatok  hoǵ feledekenſeg mia , valamit el ne muliatok , eǵcʒer hetbe nectet meg oluaſtaſſek 
+Et vbi Es hol magatokat lelenditek  am mi iruā vaǵon  hoǵ meg tɵttetek , adǵatok halat vr iſtēnek , ki mēden ionak adoia oʒtoia ,
+holott kedig valakitek latandia  hoǵ nala valami eʒekbe <<vetek>> nem leiend , bākogǵek aʒ elmul<<t>>ʒol , ogǵa magat iɵuēdɵtɵl ,
+iſtent [...] <be> [...] 
+{3a} Ad Cano cas horas Midon aʒ ſorok Orara , es aʒ graciaſra eǵhaʒba be mēnek , es ki iɵnek , aʒ eǵhaʒ aitaia elott feke@@ǵek ,
+Senki magat hoʒʒaia tarſohtatni ne mẻie  vaǵ valamit ꝑanxolni ,;
+Eʒ ilʼ valamig leʒen eʒ penitēciaba  vrat ne veǵen 
+Bekeleſre ſe iɵien , Se iriak vaǵ ieǵeʒʒek otet vala mi ʒol-@@galatra ʒent eǵhaʒba  ſe hagǵanak neki vala mi obedienciat 
+p̄oriſſa vero ,
+De hog remētelenſegbe ne eſſek , p̄oriſſa ilien bvn@@ben valohoʒ veneket <<kulgen>>  kik inxek ɵtet  hoǵ bvnet meg ʒāńa  iʒgaſſak ɵtet tvredelmeſſegre , kɵnohek foueāt ɵtet raita kɵńɵ@@roleſſel , onʒoliak eleg tetelre , ſegeliek [eſſ] eſedeʒeſſel , kiknek Segedɵl leǵen aʒ egeʒ ꝯuēt , ha ɵ bēne ielenēdik melto ala-@@ʒatoſſag , S== ==meg ne tagadǵa aʒ  ki fɵ vele irgalmaſſag tetet <<es>>  de ha tetit neki  meg vionnan vereſſek aʒ felɵl mōdott keppen 
+Eod mō penitē debent Eʒen keppen tarxon penitēciat  ha ki  kit iſtē ne agǵon vaǵ kitɵl iſten vegǵen  teſti bvnben eſendik , kit neheʒeb ǵɵtrelmre itelɵnk , es ṁēdēnel egebnel inkab [vtalo] vndoklonk 
+Eʒ iliennek el vehetik velomat  mig eʒ penitēciaba leiend , ha kedig eʒ ilien bvn titok leiend , titok tudakoʒaſſal idɵ ʒerent es ʒemelʼ ʒerent , melto penitēciat tarxon , ha kedig valakik egǵ gonoʒ ʒandekual , vaǵ eǵbe hiteʒettel , vag gonoʒ eggeſſeguel , p̄o-@@riſſa ellen vag feidelmi ellen <<niluan>> fel tamadandnak , felɵl mōdot kent tarxanak pnītenciat ,
+Es toabba mig elnek , ɵ ʒereknek v-@@tolſo heliet tarxak , Es Capitulōba ʒauok ne leǵen  hanem xak ɵnɵn magok vadolaſaba ,
+Se ɵ nekit valami obediēciat ne hagǵanak  de maga ha nekik <<nek>> nem gonoʒ ʒandekual  de biʒōńal p̄oriſſa ellen vala mi panaʒʒ'a leiend  kit nē illik  ſem kell el ʒenuedni tvrni , elɵʒor ɵtet ɵnon kɵʒtɵk ṁēden alaʒatoſſagual es iſteni ʒerelmel inxek  hoǵ magat meg fegǵe  ki ha ǵakorta valo inteſſel magat meg fedni el mulatādʼa , vag vtalandʼa , ꝓuīcialiſnak vaǵ vica-@@rioſanak meg ielenxek 
+De ḡuiſſiā culpa ,
+Igen neheʒ būrɵl 
+XXI cap̄ rauiſſiā culpa Igen neheʒ bvn , annak feǵelmetlenſege <<feǵhetetlēſe>>  ki [nem fel] ſem bvnt nē fel tēni , ſem penaiat nē akaria [ve-] fel venj ,
+Aʒert ha ki ilien leletendik , Aʒ ſorōk ruhaiat le veſſe  es ɵ tarſaſagoktol meg valiek , es kvlɵn valo hēre be rekeʒteſſek 
+es elien aʒ etekkel  kik aʒ neheʒeb bvnert fɵlɵl mōduā vānak 
+Ad corect̄on aut̄ tlū ,
+Ilieneknek <<kedig>> meg feǵeſere leǵenek [memi] <nemi> alcolmas keʒ heliek  kikben nem xak aʒ mōdott fegelmetlenok <feǵhetetlēnɵk>  de ſɵt aʒ meg dɵgletɵk , Es kikhɵʒ biʒōńal ǵanoſag vagion , hoǵ el futnak , auaǵ artandok ʒeḿelʼbe vaǵ marhaba , Be rekeʒteſſenek ,
+Biʒon <<hog>> ettɵl kiſſeb bvnekert , haǵhattʼak nemicor nekiknek  hoǵ aʒon <<mōdot>> helʼen lacoʒʒa-@@nak ideiglen [meg] el valuā[luan] aʒ tɵbbitɵl , mit tetit io<<b>>nak lēni 
+De Apoſtatꝭ et fugitiuis ,
+Ʒerʒete haǵottakrol es budoſokrol 
+XXII {3b} cap̄ (.)j aliqua apoſta ha vala melʼ ſoror ʒerʒetet el haǵan-@@ǵa  aʒonnal atkoʒott leǵen ,
+ki ſentēciat ki mōdonk . eʒ ʒerʒeſſe ʒerʒeſbe , ki atokbol meg ne oldoʒhaſſek  hanē xak ʒẻʒet meſtẻetɵl  vaǵ [o] ɵn ꝓuīcialiſatol ,
+ha ki ʒẻʒete  meg haǵaſaba vaǵ elfutamaſban meg fogatik , es akarattʼa nekvl meg hoʒatik , aʒ penat tvriɵ  kit aʒ feǵelmetlenɵkre <feghetlenokrol> [ha] el vegeʒtɵnk  ha ki kedig el futo akarattaual meg terend , irgalmaſſagot keruen ſēmikeppen be ne veteſſek mīd ɵrɵkke ,
+Ielēnen ha teſti bv̄nek tetelerɵl , biʒonńal ǵano[g]ſagos leiend , hanem Meſtert vaǵ ꝓuī-@@cialiſt eʒen megkerduen , es aʒ <eʒ> eſetɵt meg ielentuen , vala mi okert nemicor eǵebet itelendnek 
+Cū aut̄ fuer̄ Micort kedig be veiendɵ leʒen , ɵuig meʒeitelen veʒʒekuel ieien aʒ capitulōba  es fɵldre le eſuen veniat teǵen kerien , Es mend aʒ felɵl mōdott penaual  kit mōdottonk , aʒ neheʒebb bv̄rol , es aʒ teſti būrɵl es aʒ gonoʒ ʒandekoʒaſrol , ǵotreſſek ,
+de maga aʒ ott meg enteʒɵtt irgalmaſſagban <<veǵen>> tɵbbet uaǵ keueſebet hamảban vaǵ keſɵben , aʒ elebbi veteknek kɵueteſe== ==ʒerent , es aʒ bvnrol valo banatnak iege ʒerent ,
+De Creacion̄ p̄oriſſe ,
+p̄oriſſa tetelrɵl XXXIII Capl̄ Agiſt vl̄ p̄or ꝓ .
+Meſter vaǵ ꝓuīcialis [hoʒʒa laſſon] agǵon p̄oriſſat  holott eddėg ilien ʒokas volt , hanem tahat tudako-@@ʒas ʒerent , vag kɵʒ íǵeret ʒerēt , vaǵ kɵʒ ihlet vaǵ akarat ʒerēt valaʒtaſſek p̄oriſſa , tɵruē<<kēnv>>nek <<Tɵruē kɵnvnek>> mēden elmesſeget vaǵ vilōgaſat el haǵuan ,
+Es meſter vaǵ ꝓuīcialis vaǵ vicariꝰ erre ielēnen ʒer-@@ʒett  ha neki tetit  ɵtet meg ꝯfirmalʼȧ , Conuēt kedig ki keri aʒ valaʒtott p̄oriſſanak ꝯfirmacōat , aʒ valaʒtoknak neuet es ʒamat meg iria , ha kedig eǵ honapig nē valaʒtandnak , hat meſter vaǵ ꝓuīcialis ʒereʒʒen ꝯuētnek p̄oriſſat ,
+Aʒ ſorōk kedig ꝓfeſſioiok vtan ſ== ==nem elɵttɵ ereʒteſſenek p̄oriſſa valaʒtaſara 
+De inſtitucōn ſupp̄oriſſe ,
+Supp̄oriſſa tetelerɵl XXIIII capm Rioriſſa Eʒes ſorōknak es ꝓuīcialiſnak vag Ɵ vicarioſanak tanalxaual , ʒereʒ'en ſupp̄oriſſat , [k(.)] kinek tiʒte leʒen  hoǵ ʒereteteſt laſſon es gondolion aʒ ꝯuētel , Es [eb] egebekbe  menere p̄oriſſa meg ieǵʒendi neki  vaǵ ereʒtendi  haǵanǵa ,
+Menden napi ca-@@pitulōba meg ne kealtaſſek  hanē nemicor naǵob vetkert , mīt p̄o-@@riſſanak tetit 
+p̄oriſſa kedig meg halua vaǵ leteue , Aʒon ſupp̄o-@@riſſa , Ɵ kepet tarxa  Ɵ viʒette telieſſeguel , mig nem p̄oriſſa valaʒt-@@uan leʒen  es ꝯfirmalua es hon <<aʒ>> haʒba leʒen , Auag <hanē> ha meſter vaǵ ꝓuīcial̄ vaǵ vicar̄ꝰ kvlɵmben ʒerʒendi ,
+[De Curat̄ribꝰ ſorōkual gondolokrol , vag lanokrol XXV capm] De circatricibꝰ XXV capl Rioriſſa tanalxal iegeʒʒen , ket eʒes ſorort  kik ʒerʒet ʒeretɵk  kik leǵenek iǵekɵʒɵk es ʒorgalmatoſok , ſoroknak [teteme- ńeheʒ tel] teteleheʒ es maga viſeleſehɵʒ , Es aʒ ꝯpleta vtan ſ nappal es {4a} v(alami) [...] 
+kiknek vala mi okert tɵrtenik be mēni , aʒ kellendɵkrɵl riuiden es keues beʒeddel 
+Itꝭ ſi opteat Eſmeg ha kelletik ſorōknak fog@@lalaſa  belɵl vala mi ʒvkſeges mivnek lēni , be mehetnek [aʒ] <<po>> mi ueſek , ꝓuīcialiſnak vaǵ vicariuſnak aldomaſaual  Es hat p̄oriſſa es ſupp̄oriſſa , es ꝓcurator ſoror , vaǵ eǵeb harꝭ aʒ ideſbek kɵʒʒɵl erre ʒerʒettek , ʒolhatnak aʒ mieſeknek , de vǵ , hoǵ [k] aʒ egǵik ketteitɵl meg hallaſſek ,
+Egebek kedig ſēmi moddal ne ʒolianak nekik , hoʒʒaiok ſe mēńenek , Eſmeg ha valakinek vǵ tɵrtenik meg korolni  hoǵ vr vetelenek ʒokott helʼere nē [mehet] iɵhet , ha vrat kelletik neki adni , aʒ pap Camſaba ſtolaual ɵʒʒɵ <<ɵltɵʒuē>> criſtꝰ teſtet tiʒteſſėguel [viuen] be viǵe , elɵtte mēńen ket ſoror ʒɵuetnekkel  harmad ſoror ʒentelt viʒʒel , neǵed harangal ,
+Es keſeriek ɵtet aʒ megeltek cɵʒʒɵl nekik aʒ infirmảiaba , ſ ott aʒ beteg(ek ne)k vrat agǵon  mīt aʒ ordinariūba vaǵon meg iruan 
+ha k(...)g vala mel ſoror annera meg betegɵlt  hoǵ ɵtet kelletik (..)g kenetni , hat aʒ pap fel ɵltɵʒuē  mīt aʒ ꝯm̄iora [vaǵon] m(......)k  ʒent kenetnek olaiat viǵe ket ʒolgaloual  kinek eggik egǵ kis kereʒtet vigen  aʒ maſik ʒɵuetneket , es aʒ infirmảiaba mēnen  es aʒ egeʒʒ ꝯuēt elɵttɵ ꝓceſſioual mēńen ,
+Bel mēuen kedig aʒ pap infirmảiaba mōdʼa , paꝭ huic domuj , aʒaʒ bekeſeg eʒ haʒnak ,
+Es aʒ tɵbbi leǵen  mīt vaǵon aʒ ordinariūba meg ie@@geʒuen , de maga vǵ hoǵ aʒ xɵpɵuel valo meg tɵrles p̄oriſſa@@tol leǵen , vaǵ [attol] aʒ ſorortol kinek ɵ haǵanǵa ,
+Cauēd (.)ſt De maga meg oǵak  hoǵ kēńen , be meneſek  meg ne ſokaſolianak īmar  holott vr vetelert hol keneteſ(ert nag) ok nekvl de mōnaik ɵʒʒɵ leǵen ,
+Micor k(....) ꝯmicalni es meg kenetni [ɵʒʒɵ kelletik] <<mēd>> kelletendik valaki(t) , hat leǵen  mīt meg mōduā vaǵon aʒ be meneſrɵl ,
+Mas ʒolgalo es lehet melleie  ki aʒ ʒent kenetet viǵe  vaǵ viſelʼe ,
+Es elɵʒɵr leǵen aʒ ꝯm̄io , ſ== ==aʒ vtan meg kenes 
+Es eʒ eſetben [mēd] aʒ ꝯuēt mēdencor aʒ infirmảiaba <<meg>> mảgǵon  mignem el vegeʒik aʒ keneſt 
+De Capitulo tenēdo ,
+Capitulō tartaſrol XXX capl̄m . Initꝭ Matutīs ,
+vet̄ńe meg leuen tartaſſėk Capl̄m , vaǵ p̄ma utan vaǵ tc̄ia utan ſ miſe vtan , ha miſe [tc̄ia vtan] p̄ma vtan [d] mōdatik ,
+Nemicor kedig el es [haǵha] hadhattʼak  ha p̄oriſſanak teccik ,
+Conuēt Capitulomba hoǵ be meǵen , aʒ lecce oluaſo mōdʼa meg aʒ [holdot] holdnak [nap'al] nap'at  es mit aʒ kalē@@dariūbol [darubol] kel mōdani , ſ aʒ hetes mōdʼa vtāna aʒ ꝑcioſat ⁊c
+
+Annak vtāna ſorōk le vluen aʒ oluaſo , mōdʼa el aʒ leccet vaǵ aʒ ʒerʒeſbɵl , vaǵ aʒ idei ewangeliūbol ,
+Elɵʒɵr Iube dnēt mōduan es aldomaſt veuen ah== ==heteſtɵl , vǵ== ==mōd , Regl̄aribꝰ diſcipl̄is  vaǵ Di [...] auꝭiliū  midɵn ewangeliūbol oluas  Es aldoʒat leuen halattak [...] 
+{4b} [...] (Capituloot tarta) : Bndicite , (es m)eg feleluen , Dūs  med le haiolianak ,
+Deinde recitatꝭ Aʒ vtan alamiſnat vaǵ eǵeb io tetelt eleue mondvan es imadſagba aianlvan , aianlokat mondʼa aʒ p̄oriſſa aʒ Ret̄buēt ,
+oʒtan aʒ ꝯuēt mōdʼa  Ad te leuauj [deꝓfundꝭ kirieleiſon] gl̄a , deꝓfundꝭ , req'e , kirieleſon ꝭp̄e ki pr̄ n̄r 
+Eʒ harꝭ verſel , Oremꝰ ꝓ dnō p̄p , Saluos fac ſuos tuos ⁊ ancillas tuas , Requieſcat In pace , kiket aʒ hetes mōdʼon eʒ harꝭ collecāual 
+Om̄pt ſempit̄ne dꝰ qui faꝭ mābliā ꝓtende , fideliū deus ōm ⁊c Eʒ vtan vlienek le aʒ [ap] ſorōk 
+Tahat aʒ ki fɵ  [mo] meg mōd-@@hattʼa riuiden  ha mit aʒ ſorōknak tiʒteſſegere vaǵ meg feǵeſere latandia  hoǵ alkoʒik ,
+Annak vtāna mōdʼa aʒ ki fɵ , Teǵenek veniat  akkik bvneſnek alaitʼak magokat , legottan kik magokat bvnɵſnek ɵſmerendik  le terieʒkɵduen veńat [teǵenek] kerienek 
+Aʒ vtan , aʒ Nouiciakat meg halgatuā ha aʒ capitulōba leiendnek meg halgatandok , es ɵk ki mēuen , Eǵebek fel [kelienek] . keluen alaʒatoſſagual bvneket meg vadoliak , es meliknek bvne olʼ leiend  hoǵ melto meg feǵni  keʒehe magat meg vereſre  kit tegen capitulō-@@tarto  vag <<aʒ>> kinek ɵ haǵandʼa 
+Aʒ Capitulōba kedig ſorōk ne ʒolia-@@nak  hanē xak ket okert , mīt , Ɵnɵn bvnet vaǵ eǵebet mōduan egǵ iǵɵɵl , es [fe feiedelmnek] feiedelmenek xak kerdeſere feleluen 
+Egǵ kedig aluā es ʒoluā mas ne ʒolion ,
+Senki meg kealtaſt ne teǵen  xak ǵanoſagert ǵanoſagbol ,
+Eſmeg ſenki ne vadolion hallamaſbol  hanē meg mōdʼa aʒ ʒemelt  kitɵl hallotta ,
+Aʒon keppen oǵa mēdenik  hoǵ gonoʒt  kit mas felɵl hallott  maſnak meg ne mōdʼa  hanē meg mō-@@dʼa  kitɵl hallotta ,
+Bvnɵket meg haluan mōdʼak eʒ  p̄s laudate dm̄ om̄s , eʒ verſel  On̄de n̄b dn̄e , Dn̄e eꝭaudi , es Collecāual  Accīones nrās ,
+Capitulōnak vegen mōdʼa p̄oriſſa  Adiutoriū nūm in nōie dī ,
+ſ iǵ meg oʒol aʒ Capitlū ,
+Micor bvnekrɵl nem tartatik caplū  hat mondʼak el  am mit kell mōdani aʒ kalandariūbol , es aʒ p̄cōſat  akar aʒ karba akar aʒ capitulōba , [e] oʒ felɵl mōdott moddal ,
+Aʒ io tetel-@@nek eleue mondaſatol meg valua , es aʒ hoʒʒa ragaʒtott imadſagoktol meg valua ,
+De ꝯceſſione domorꝭ ,
+haʒaknak engedetirɵl 
+XXXI Cap̄ Nhibemꝰ ſb̄ pena eꝭ ꝯicaiꝭ Meg tiltiuk atok allatt  hoǵ Senki [aʒon] ſoror aʒon ne tɵrekegǵek titkon vaǵ niluā , tuduan hoǵ vala mel haʒ ſorōknak rakattaſſek , vaǵ rakatua p̄dicator<<ok>> ʒerʒet[ben]<<enek>> [fratēknek] <<h>>a[d]ǵaſſek  (h)anē elɵʒɵr <<aʒō>> genl̄e capitulōnak engedeti[uel] legen ,
+Aʒon fenehtek alatt ʒereʒvk  hog ſonha Semmi nemɵ eſetbe valamelʼ haʒ ʒerʒetnek (g)onǵa ala ne veteſſek , hanem eʒ vilagi ioʒagbol eleg iɵuedelmel aʒ ſorōknak ʒvkſegere 
+Senkinek ſe adaſſek eʒ kɵńuexke meg irńa vaǵ meg latni , meſternek vaǵ ꝓuīcialiſnak aldomaſa nekvl ,
+Amen Meg [vegeʒik] vegeʒnek ʒent damūcus [ap] ſorōinak ʒerʒeſi 
+.1474. 
+

@@ -1,10 +1,10 @@
 # Languages of the library
 
-**As of 2026-12-12** (~148.9M live passages across the 510-row
+**As of 2026-12-23** (~154.7M live passages across the 649-row
 registry; live inventory: every code below appears in the catalog, the
 lemma index, or the reference shelf). This page explains the code
 system once, then lists the significant codes with one sentence each
-(the corpus now carries 305 document language codes; the long tail of
+(the corpus now carries 335 document language codes; the long tail of
 single-inscription script variants is folded into grouped rows).
 Figures quoted inside individual rows are dated where they were
 measured; the headline figures are held to `site/_data/census.yml` by
@@ -29,7 +29,7 @@ holdings (`ko` 1.48M via OKHC), Classical Tibetan (`xct` 2.72M — the
 Derge, Lhasa and Lithang canons), Middle English (`enm` 1.36M), Persian (`fa` 2.80M),
 Chinese (`zho` 1.30M — modern Mandarin, the modern side of the classical–modern
 parallel corpus, now past the million line), Tamil (`ta` 1.39M),
-German (`de` 1.9M — the DTA print era whole, with the German of the mixed print libraries), and Akkadian (`akk`
+German (`de` 3.1M — the DTA print era whole, the Baltic German newspapers of Riga and Libau, and the German of the mixed print libraries), and Akkadian (`akk`
 1.11M); just under it sit IAST Sanskrit (0.87M) and historical
 Slovenian (0.86M, doubled by the Slovene Wikisource shelf), both as
 measured 2026-10-11.
@@ -217,7 +217,7 @@ module if used), the old `-pro`-suffix string test, the old bracket names.
 | `xct` | Classical Tibetan | The Derge canon whole — the Public-Domain Digital Kangyur and Tengyur (Esukhia's exact woodblock representation, Toh numbers as the crosswalk key) — and the Lhasa and Lithang Kanjur as e-texts from rKTs, tied to their Derge counterparts by work number (2.72M passages in all as of 2026-12-11), OTDO's Old Tibetan documents beside it under `otb`, and the SOAS gold-annotation lane. |
 | `nwc` | Classical Newar | The DACON corpus (dacon, P88): dated Nepalese manuscript colophons and documents — the Newar written tradition's first machine-readable shelf here. |
 | `okz` / `ocm` / `omy` / `osn` / `kaw` / `pyx` / `obr` | The Southeast Asia family (P92) | Old Khmer (the Cœdès K-numbers), Old Mon (the first digital corpus anywhere — two inscriptions inside the Pyu corpus), Old Malay (Kedukan Bukit to the Laguna copperplate), Old Sundanese, Old Javanese (the DHARMA charters + the kakawin editions + the OJW wordnet), Pyu, and Old Burmese (the Bagan stones, Myanmar-script with a transliteration lane) — ten languages the library never held before P92, most in their only machine-readable form. |
-| `de` | German (ENHG → the print era, under the modern tag) | Two shelves: the ReF reference corpus (190 diplomatically transcribed manuscripts of 1350–1650, silver-lemmatized) and — since P94 — the Deutsches Textarchiv whole (dta: 5,478 prints of 1473–1969 at page grain, 729K passages, orthography as printed with ¬-line-break joins; 562 pre-1650 prints staged de:early by print-year inference). Together 1.18M passages, and 1.9M with the German stored under `deu` and `ger` in other sources (early prints in the Wellcome and e-rara libraries, the German translations of the Egyptian corpora), which a `--lang de` query now reaches; upstream's own `de` tag kept (the `is`/`sv` modern-tag precedent of rule 3). |
+| `de` | German (ENHG → the print era, under the modern tag) | Two shelves: the ReF reference corpus (190 diplomatically transcribed manuscripts of 1350–1650, silver-lemmatized) and — since P94 — the Deutsches Textarchiv whole (dta: 5,478 prints of 1473–1969 at page grain, 729K passages, orthography as printed with ¬-line-break joins; 562 pre-1650 prints staged de:early by print-year inference). Together 1.18M passages; the Baltic German newspapers of 1802–1939 (lnb-newspapers, machine-read from the print) add 1.2M; 3.1M in all with the German stored under `deu` and `ger` in other sources (early prints in the Wellcome and e-rara libraries, the German translations of the Egyptian corpora), which a `--lang de` query now reaches; upstream's own `de` tag kept (the `is`/`sv` modern-tag precedent of rule 3). |
 | `cat` | Catalan | The CTILC public-domain slice (ctilc, live 2026-08-21) — 967 works / 256,685 passages of Renaixença-era-onward literary and non-literary print, with the IEC's genre, dialect variant (central, baleàric, valencià…) and publication year on every work. |
 | `por` | Portuguese | BDCamões Part I (bdcamoes, live 2026-08-21) — 127 dated literary works / 69,812 passages, Gil Vicente (1517) through Camilo and Herculano into the early 20th century; medieval Galician-Portuguese stays `roa-opt` on the cantigas shelf, not here. |
 | `oci` | Occitan (incl. Aranese) | Lo Congrès' six-norm dialect matrix (lo-congres, live 2026-08-21 — 5,152 French-aligned sentences in each written norm, auvernhat through vivaroaupenc) and the Spanish–Aranese parallel corpus (aranese — 419,908 Aranese passages, largely Apertium-generated, held as synthetic parallel data); one deliberately coarse `oci` tag, the dialect riding as a facet. |

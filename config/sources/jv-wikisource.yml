@@ -1,4 +1,4 @@
-jv-wikisource:   # P140, 02-sources row 285
+jv-wikisource:   # P140, 02-sources row 299
   adapter: Nabu::Adapters::JvWikisource
   adopted: "2026-10-21"
   axes: [sea]

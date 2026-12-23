@@ -1,4 +1,4 @@
-damos:   # 02-sources row 274
+damos:   # 02-sources row 275
   adapter: Nabu::Adapters::Damos
   adopted: "2026-10-18"
   axes: [epigraphy, classical]

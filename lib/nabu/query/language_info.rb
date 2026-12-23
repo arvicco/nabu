@@ -223,6 +223,24 @@ module Nabu
         end
       end
 
+      # {[language, source slug] => live passage count} for every pair held
+      # ONLY at the passage grain — a source storing passages under a code
+      # no document of that source carries (the CAB corpus's Pazand blocks,
+      # paz inside Avestan documents). The document-grain ladder cannot see
+      # them; the card names them beside its document count. Stats-backed;
+      # a pre-019 catalog answers empty (the line then reads as before).
+      def passage_only_pairs
+        return {} unless stats?
+
+        @catalog[:source_stats_languages]
+          .join(:sources, id: Sequel[:source_stats_languages][:source_id])
+          .where(Sequel[:source_stats_languages][:documents] => 0)
+          .exclude(Sequel[:source_stats_languages][:passages] => 0)
+          .select(Sequel[:source_stats_languages][:language].as(:language), Sequel[:sources][:slug].as(:slug),
+                  Sequel[:source_stats_languages][:passages].as(:passages))
+          .to_h { |row| [[row.fetch(:language), row.fetch(:slug)], row.fetch(:passages).to_i] }
+      end
+
       # P58-6: has a lect-facet materialization ever run on this catalog?
       # (The same feature detect Query::Search uses — Store::LectFacets'
       # "no rows at all" posture.)

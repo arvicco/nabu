@@ -1,0 +1,173 @@
+# sent_id = g5il0-7
+# text = kun sais tän groban kuntoon
+1	kun	kun	SCONJ	Pcle,CS	_	2	mark	_	_
+2	sais	saada	VERB	V,Act,Cond,Sg3	Mood=Cnd|Number=Sing|Person=3|Style=Coll|VerbForm=Fin|Voice=Act	0	root	_	_
+3	tän	tämä	DET	Pron,Dem,Sg,Gen	Case=Gen|Number=Sing|PronType=Dem|Style=Coll	4	det	_	_
+4	groban	kroppa	NOUN	N,Sg,Gen	Case=Gen|Number=Sing|Style=Coll	2	obj	_	_
+5	kuntoon	kuntoon	ADV	Adv	_	2	advmod	_	_
+
+# sent_id = uav0c-127
+# text = Olet maamme armahin Suomenmaa
+1	Olet	olla	AUX	V,Act,Ind,Pres,Sg2	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	2	cop	_	_
+2	maamme	maa	NOUN	N,Sg,Nom,PxPl1	Case=Nom|Number=Sing|Number[psor]=Plur|Person[psor]=1	0	root	_	_
+3	armahin	armas	ADJ	A,Sup,Sg,Nom	Case=Nom|Degree=Sup|Number=Sing|Style=Coll	2	amod	_	_
+4	Suomenmaa	suomenmaa	PROPN	N,Prop,Sg,Nom	Case=Nom|Number=Sing	2	vocative	_	_
+
+# sent_id = v5x8k-203
+# text = ei mulle mikkään päänsärky ole , jos joku mua ihhailee .
+1	ei	ei	AUX	V,Neg,Act,Sg3	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|VerbForm=Fin|Voice=Act	5	aux	_	_
+2	mulle	minä	PRON	Pron,Pers,Sg1,All	Case=All|Number=Sing|Person=1|PronType=Prs|Style=Coll	5	obl	_	_
+3	mikkään	mikään	DET	Pron,Qnt,Sg,Nom	Case=Nom|Number=Sing|PronType=Ind|Style=Coll	4	det	_	_
+4	päänsärky	päänsärky	NOUN	N,Sg,Nom	Case=Nom|Number=Sing	5	nsubj	_	_
+5	ole	olla	VERB	V,Act,Ind,Pres,ConNeg	Connegative=Yes|Mood=Ind|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+6	,	,	PUNCT	Pun	_	10	punct	_	_
+7	jos	jos	SCONJ	Pcle,CS	_	10	mark	_	_
+8	joku	joku	PRON	Pron,Qnt,Sg,Nom	Case=Nom|Number=Sing|PronType=Ind	10	nsubj	_	FTB-PronType=Qnt
+9	mua	minä	PRON	Pron,Pers,Sg1,Par	Case=Par|Number=Sing|Person=1|PronType=Prs|Style=Coll	10	obj	_	_
+10	ihhailee	ihailla	VERB	V,Act,Ind,Pres,Sg3	Mood=Ind|Number=Sing|Person=3|Style=Coll|Tense=Pres|VerbForm=Fin|Voice=Act	5	advcl	_	_
+11	.	.	PUNCT	Pun	_	5	punct	_	_
+
+# sent_id = hkode-204
+# text = ei se oo , sillä tavala , käynyp pitkkää aikkaav varmmaam monneen kuukkautteenkaa .
+1	ei	ei	AUX	V,Neg,Act,Sg3	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|VerbForm=Fin|Voice=Act	8	aux	_	_
+2	se	se	PRON	Pron,Dem,Sg,Nom	Case=Nom|Number=Sing|PronType=Dem	8	nsubj	_	_
+3	oo	olla	AUX	V,Act,Ind,Pres,ConNeg	Connegative=Yes|Mood=Ind|Style=Coll|Tense=Pres|VerbForm=Fin|Voice=Act	8	aux	_	_
+4	,	,	PUNCT	Pun	_	6	punct	_	_
+5	sillä	se	DET	Pron,Dem,Sg,Ade	Case=Ade|Number=Sing|PronType=Dem	6	det	_	_
+6	tavala	tapa	NOUN	N,Sg,Ade	Case=Ade|Number=Sing|Style=Coll	8	obl	_	_
+7	,	,	PUNCT	Pun	_	6	punct	_	_
+8	käynyp	käydä	VERB	V,Act,PcpNut,Sg,Nom	Case=Nom|Number=Sing|PartForm=Past|Style=Coll|VerbForm=Part|Voice=Act	0	root	_	_
+9	pitkkää	pitkä	ADJ	A,Sg,Ill	Case=Ill|Number=Sing|Style=Coll	10	amod	_	_
+10	aikkaav	aika	NOUN	N,Sg,Ill	Case=Ill|Number=Sing|Style=Coll	8	obl	_	_
+11	varmmaam	varmaan	ADV	Adv	Style=Coll	12	advmod	_	Alt=12_advmod
+12	monneen	moni	DET	Pron,Qnt,Sg,Ill	Case=Ill|Number=Sing|PronType=Ind|Style=Coll	13	det	_	_
+13	kuukkautteenkaa	kuukausi	NOUN	N,Sg,Ill,Kaan	Case=Ill|Clitic=Kaan|Number=Sing|Style=Coll	8	obl	_	_
+14	.	.	PUNCT	Pun	_	8	punct	_	_
+
+# sent_id = hyeno-242
+# text = Ole viimäses pääs ensmäine .
+1	Ole	olla	AUX	V,Act,Imprt,Sg2	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin|Voice=Act	4	cop	_	_
+2	viimäses	viimeinen	ADJ	A,Sg,Ine	Case=Ine|Number=Sing|Style=Coll	3	amod	_	_
+3	pääs	pää	NOUN	N,Sg,Ine	Case=Ine|Number=Sing|Style=Coll	4	nmod	_	_
+4	ensmäine	ensimmäinen	ADJ	A,Ord,Sg,Nom	Case=Nom|Number=Sing|NumType=Ord|Style=Coll	0	root	_	_
+5	.	.	PUNCT	Pun	_	4	punct	_	_
+
+# sent_id = vz4qm-352
+# text = näessä taloloessa
+1	näessä	nämä	DET	Pron,Dem,Pl,Ine	Case=Ine|Number=Plur|PronType=Dem|Style=Coll	2	det	_	_
+2	taloloessa	talo	NOUN	N,Pl,Ine	Case=Ine|Number=Plur|Style=Coll	0	root	_	_
+
+# sent_id = vdfz4-356
+# text = Paa se siihe
+1	Paa	panna	VERB	V,Act,Imprt,Sg2	Mood=Imp|Number=Sing|Person=2|Style=Coll|VerbForm=Fin|Voice=Act	0	root	_	_
+2	se	se	PRON	Pron,Dem,Sg,Nom	Case=Nom|Number=Sing|PronType=Dem	1	obj	_	_
+3	siihe	siihen	ADV	Adv,Dem	PronType=Dem|Style=Coll	1	advmod	_	_
+
+# sent_id = zv8a5-381
+# text = Koko kansakunnalle on tärkeätä , että menoja leikataan .
+1	Koko	koko	ADJ	A	_	2	amod	_	_
+2	kansakunnalle	kansakunta	NOUN	N,Sg,All	Case=All|Number=Sing	4	nmod	_	_
+3	on	olla	AUX	V,Act,Ind,Pres,Sg3	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	4	cop	_	_
+4	tärkeätä	tärkeä	ADJ	A,Sg,Par	Case=Par|Number=Sing	0	root	_	_
+5	,	,	PUNCT	Pun	_	8	punct	_	_
+6	että	että	SCONJ	Pcle,CS	_	8	mark	_	_
+7	menoja	meno	NOUN	N,Pl,Par	Case=Par|Number=Plur	8	obj	_	_
+8	leikataan	leikata	VERB	V,Pass,Ind,Pres	Mood=Ind|Tense=Pres|VerbForm=Fin|Voice=Pass	4	csubj:cop	_	_
+9	.	.	PUNCT	Pun	_	4	punct	_	_
+
+# sent_id = e4ehi-490
+# text = Lapseni ovat jo koulussa .
+1	Lapseni	lapsi	NOUN	N,Pl,Nom,PxSg1	Case=Nom|Number=Plur|Number[psor]=Sing|Person[psor]=1	2	nsubj	_	_
+2	ovat	olla	VERB	V,Act,Ind,Pres,Pl3	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+3	jo	jo	ADV	Adv,Pcle	_	2	advmod	_	_
+4	koulussa	koulu	NOUN	N,Sg,Ine	Case=Ine|Number=Sing	2	obl	_	_
+5	.	.	PUNCT	Pun	_	2	punct	_	_
+
+# sent_id = lvfje-503
+# text = Minun pitää vähentää suklaan syöntiäni .
+1	Minun	minä	PRON	Pron,Pers,Sg1,Gen	Case=Gen|Number=Sing|Person=1|PronType=Prs	3	nsubj	_	_
+2	pitää	pitää	AUX	V,Act,Ind,Pres,Sg3	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	3	aux	_	_
+3	vähentää	vähentää	VERB	V,Act,InfA,Lat	Case=Lat|InfForm=1|VerbForm=Inf|Voice=Act	0	root	_	_
+4	suklaan	suklaa	NOUN	N,Sg,Gen	Case=Gen|Number=Sing	5	nmod	_	_
+5	syöntiäni	syönti	NOUN	N,Sg,Par,PxSg1	Case=Par|Number=Sing|Number[psor]=Sing|Person[psor]=1	3	obj	_	_
+6	.	.	PUNCT	Pun	_	3	punct	_	_
+
+# sent_id = ssci5-513
+# text = Hän on tyytyväinen itseensä .
+1	Hän	hän	PRON	Pron,Pers,Sg3,Nom	Case=Nom|Number=Sing|Person=3|PronType=Prs	3	nsubj:cop	_	_
+2	on	olla	AUX	V,Act,Ind,Pres,Sg3	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	3	cop	_	_
+3	tyytyväinen	tyytyväinen	ADJ	A,Sg,Nom	Case=Nom|Number=Sing	0	root	_	_
+4	itseensä	itse	PRON	Pron,Refl,Sg,Ill,Px3	Case=Ill|Number=Sing|Person[psor]=3|PronType=Prs|Reflex=Yes	3	nmod	_	_
+5	.	.	PUNCT	Pun	_	3	punct	_	_
+
+# sent_id = c7c6y-514
+# text = Rakastakaa toisianne .
+1	Rakastakaa	rakastaa	VERB	V,Act,Imprt,Pl2	Mood=Imp|Number=Plur|Person=2|VerbForm=Fin|Voice=Act	0	root	_	_
+2	toisianne	toinen	PRON	Pron,Recip,Pl,Par,PxPl2	Case=Par|Number=Plur|Number[psor]=Plur|Person[psor]=2|PronType=Rcp	1	obj	_	_
+3	.	.	PUNCT	Pun	_	1	punct	_	_
+
+# sent_id = coixp-520
+# text = Kone lensi ylitsemme .
+1	Kone	kone	NOUN	N,Sg,Nom	Case=Nom|Number=Sing	2	nsubj	_	_
+2	lensi	lentää	VERB	V,Act,Ind,Past,Sg3	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+3	ylitsemme	ylitse	ADV	Adv,PxPl1	Number[psor]=Plur|Person[psor]=1	2	advmod	_	_
+4	.	.	PUNCT	Pun	_	2	punct	_	_
+
+# sent_id = kng1t-520
+# text = Kone lensi meidän ylitsemme .
+1	Kone	kone	NOUN	N,Sg,Nom	Case=Nom|Number=Sing	2	nsubj	_	_
+2	lensi	lentää	VERB	V,Act,Ind,Past,Sg3	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+3	meidän	minä	PRON	Pron,Pers,Pl1,Gen	Case=Gen|Number=Plur|Person=1|PronType=Prs	2	obl	_	_
+4	ylitsemme	ylitse	ADP	Adp,PxPl1	Number[psor]=Plur|Person[psor]=1	3	case	_	_
+5	.	.	PUNCT	Pun	_	2	punct	_	Was18=punct:4:case
+
+# sent_id = utrju-521
+# text = Hän istuutui minun viereeni .
+1	Hän	hän	PRON	Pron,Pers,Sg3,Nom	Case=Nom|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+2	istuutui	istuutua	VERB	V,Act,Ind,Past,Sg3	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+3	minun	minä	PRON	Pron,Pers,Sg1,Gen	Case=Gen|Number=Sing|Person=1|PronType=Prs	2	obl	_	_
+4	viereeni	viereen	ADP	Adp,PxSg1	Number[psor]=Sing|Person[psor]=1	3	case	_	_
+5	.	.	PUNCT	Pun	_	2	punct	_	Was18=punct:4:case
+
+# sent_id = h19x2-541
+# text = Tulin teittii kattomaan
+1	Tulin	tulla	VERB	V,Act,Ind,Past,Sg1	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+2	teittii	sinä	PRON	Pron,Pers,Pl2,Par	Case=Par|Number=Plur|Person=2|PronType=Prs|Style=Coll	3	obj	_	_
+3	kattomaan	katsoa	VERB	V,Act,InfMa,Ill	Case=Ill|InfForm=3|Style=Coll|VerbForm=Inf|Voice=Act	1	xcomp	_	Alt=xcomp
+
+# sent_id = svdsa-542
+# text = Mää jo tälle meitin Aksulle sanoin että pistäs tohon pihaan mainoksen
+1	Mää	minä	PRON	Pron,Pers,Sg1,Nom	Case=Nom|Number=Sing|Person=1|PronType=Prs|Style=Coll	6	nsubj	_	_
+2	jo	jo	ADV	Adv,Pcle	_	6	advmod	_	_
+3	tälle	tämä	DET	Pron,Dem,Sg,All	Case=All|Number=Sing|PronType=Dem	5	det	_	_
+4	meitin	minä	PRON	Pron,Pers,Pl1,Gen	Case=Gen|Number=Plur|Person=1|PronType=Prs|Style=Coll	5	nmod:poss	_	_
+5	Aksulle	aksu	PROPN	N,Prop,Sg,All	Case=All|Number=Sing	6	obl	_	_
+6	sanoin	sanoa	VERB	V,Act,Ind,Past,Sg1	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+7	että	että	SCONJ	Pcle,CS	_	8	mark	_	_
+8	pistäs	pistää	VERB	V,Act,Cond,Sg3	Mood=Cnd|Number=Sing|Person=3|Style=Coll|VerbForm=Fin|Voice=Act	6	ccomp	_	_
+9	tohon	tuohon	ADV	Adv,Dem	PronType=Dem|Style=Coll	10	advmod	_	_
+10	pihaan	piha	NOUN	N,Sg,Ill	Case=Ill|Number=Sing	8	obl	_	_
+11	mainoksen	mainos	NOUN	N,Sg,Gen	Case=Gen|Number=Sing	8	obj	_	_
+
+# sent_id = cxfpg-554
+# text = eteemme marssitetaan toinen toistaan kummallisempia olentoja ja asioita .
+1	eteemme	eteen	ADV	Adv,PxPl1	Number[psor]=Plur|Person[psor]=1	2	advmod	_	_
+2	marssitetaan	marssittaa	VERB	V,Pass,Ind,Pres	Mood=Ind|Tense=Pres|VerbForm=Fin|Voice=Pass	0	root	_	_
+3	toinen	toinen	PRON	Pron,Qnt,Sg,Nom	Case=Nom|ExtPos=PRON|Number=Sing|PronType=Ind	5	advcl	_	FTB-PronType=Qnt
+4	toistaan	toinen	PRON	Pron,Recip,Sg,Par,Px3	Case=Par|Number=Sing|Person[psor]=3|PronType=Rcp	3	fixed	_	FTB-Sub=comparison
+5	kummallisempia	kummallinen	ADJ	A,Cmp,Pl,Par	Case=Par|Degree=Cmp|Number=Plur	6	amod	_	_
+6	olentoja	olento	NOUN	N,Pl,Par	Case=Par|Number=Plur	2	obj	_	_
+7	ja	ja	CCONJ	Pcle,CC	_	8	cc	_	_
+8	asioita	asia	NOUN	N,Pl,Par	Case=Par|Number=Plur	6	conj	_	_
+9	.	.	PUNCT	Pun	_	2	punct	_	_
+
+# sent_id = bs76e-557
+# text = en kertonut
+1	en	ei	AUX	V,Neg,Act,Sg1	Mood=Ind|Number=Sing|Person=1|Polarity=Neg|VerbForm=Fin|Voice=Act	2	aux	_	_
+2	kertonut	kertoa	VERB	V,Act,Ind,Past,Sg,ConNeg	Connegative=Yes|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+
+# sent_id = qxqvj-558
+# text = olin kertonut
+1	olin	olla	AUX	V,Act,Ind,Past,Sg1	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	2	aux	_	_
+2	kertonut	kertoa	VERB	V,Act,PcpNut,Sg,Nom	Case=Nom|Number=Sing|PartForm=Past|VerbForm=Part|Voice=Act	0	root	_	_
+

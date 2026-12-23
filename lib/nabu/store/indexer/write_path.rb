@@ -31,19 +31,14 @@ module Nabu
       # complement shadow_ready? must be able to name.
       # +progress+ hears one line before the readiness check (shadow_ready?
       # — one index walk per other source, tens of seconds on the live
-      # library), which otherwise runs silent. +check_ready+ false (a
-      # forecast — fts_load_forecast's +quick+) takes the sidecar as ready
-      # without the walk.
-      def fts_write_path(catalog, fulltext, member_ids:, written:, deleted:, ceiling:, ledger: nil, progress: nil,
-                         check_ready: true)
+      # library), which otherwise runs silent.
+      def fts_write_path(catalog, fulltext, member_ids:, written:, deleted:, ceiling:, ledger: nil, progress: nil)
         decide = ->(path, forecast = nil) { FtsWritePath.new(path:, written:, deleted:, forecast:) }
         # A legacy contentful file has no sidecar and no shadow: in place, always.
         return decide.call(:rewrite) unless fts_contentless?(fulltext)
         return decide.call(:append) if deleted.zero?
 
         ready = lambda do
-          next true unless check_ready
-
           progress&.stage(READINESS_LINE)
           shadow_ready?(catalog, fulltext, member_ids)
         end

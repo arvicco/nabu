@@ -39,7 +39,8 @@ class TreeHygieneTest < Minitest::Test
   # runs with allow_missing_migration_files for exactly this).
   DECLARED_MIGRATION_GAPS = {
     61 => "reserved for the lemma postings index, which lives in the fulltext file and needs no catalog migration",
-    63 => "reserved for the dictionary meaning lane, which lives in the fulltext file and needs no catalog migration"
+    63 => "reserved for the dictionary meaning lane, which lives in the fulltext file and needs no catalog migration",
+    66 => "reserved for parallel work that shipped without a catalog migration"
   }.freeze
 
   # Anchor: two lanes each minted the same next migration number; the

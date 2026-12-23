@@ -148,6 +148,35 @@ module MCP
       assert_equal 200, local.status
     end
 
+    # DNS rebinding: a hostile page points its own name at the loopback
+    # address, so its requests carry that name in Host. A server bound to
+    # loopback admits loopback names only (any port); a missing Host, which
+    # HTTP/1.1 requires, is refused too. Without +allowed_hosts+ (a public
+    # bind) Host is not checked.
+    def test_a_loopback_server_admits_loopback_host_names_only
+      transport = Nabu::MCP::HttpTransport.new(
+        server_factory: -> { Nabu::MCP::Server.new(tools: EchoTools.new) },
+        allowed_hosts: Nabu::MCP::HttpTransport::LOOPBACK_HOSTS
+      )
+      ask = lambda do |host|
+        headers = { "content-type" => "application/json" }
+        headers["host"] = host if host
+        transport.call(Request.new(verb: "POST", path: "/mcp", headers: headers,
+                                   body: JSON.generate(rpc(1, "initialize", protocolVersion: "2025-11-25"))))
+      end
+      %w[localhost localhost:8080 127.0.0.1:8080 [::1]:8080 LocalHost].each do |host|
+        assert_equal 200, ask.call(host).status, host
+      end
+      ["evil.example", "evil.example:8080", "127.0.0.1.evil.example", nil].each do |host|
+        response = ask.call(host)
+        assert_equal 403, response.status, host.inspect
+        assert_match(/Host/, response.body)
+      end
+      assert_equal 200, post(rpc(1, "initialize", protocolVersion: "2025-11-25"),
+                             headers: { "host" => "evil.example" }).status,
+                   "no allowed_hosts (a public bind): Host is not checked"
+    end
+
     def test_configured_origin_passes
       transport = Nabu::MCP::HttpTransport.new(
         server_factory: -> { Nabu::MCP::Server.new(tools: EchoTools.new) },

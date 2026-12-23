@@ -1,0 +1,361 @@
+[
+      {
+            "id": "75",
+            "metadata": {
+                  "title_n": "Ығрыкы",
+                  "title_r": "Как нивхи раньше жили",
+                  "genre": "Устный рассказ (фольклор)",
+                  "dialect": "Амурский",
+                  "author": "В.Е.Хейн",
+                  "interviewer": "Г.Д. Лок, Т.деГрааф, Х. Шираиши",
+                  "date": "26.08.2000",
+                  "source": "Shiraishi H. Sound Materials of the Nivkh Language, 2002–2015. http://ext-web.edu.sgu.ac.jp/hidetos/HTML/SMNStitle.html"
+            },
+            "text": "Вығр̌кун мать во",
+            "segmented_text": "Вығр̌кун мать во",
+            "glossed_text": "Bыгршкун быть.маленьким стойбище",
+            "length": 3,
+            "sentence_tree": "-",
+            "russian_text": "Выгршкуна маленькое стойбище.",
+            "miscellaneous": "",
+            "tokens": [
+                  {
+                        "itoken": "1",
+                        "token": "Вығр̌кун",
+                        "lemma": "Вығр̌кун",
+                        "segmentation": "Вығр̌кун",
+                        "gloss": "Bыгршкун",
+                        "tagsets": [
+                              [
+                                    "NOUN",
+                                    "Case=Abs",
+                                    "Number[word]=Sing"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "Bыгршкун"
+                  },
+                  {
+                        "itoken": "2",
+                        "token": "мать",
+                        "lemma": "мать",
+                        "segmentation": "мать",
+                        "gloss": "быть.маленьким",
+                        "tagsets": [
+                              [
+                                    "VERB"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "быть.маленьким"
+                  },
+                  {
+                        "itoken": "3",
+                        "token": "во",
+                        "lemma": "во",
+                        "segmentation": "во",
+                        "gloss": "стойбище",
+                        "tagsets": [
+                              [
+                                    "NOUN",
+                                    "Case=Abs",
+                                    "Number[word]=Sing"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "стойбище"
+                  }
+            ],
+            "constituents": [
+                  {
+                        "name": "-",
+                        "id": "1",
+                        "tags": [
+                              "NOUN",
+                              "Case=Abs",
+                              "Number[word]=Sing"
+                        ],
+                        "tokens": [
+                              [
+                                    "Вығр̌кун"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "Вығр̌кун",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "2",
+                        "tags": [
+                              "VERB"
+                        ],
+                        "tokens": [
+                              [
+                                    "мать"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "мать",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "3",
+                        "tags": [
+                              "NOUN",
+                              "Case=Abs",
+                              "Number[word]=Sing"
+                        ],
+                        "tokens": [
+                              [
+                                    "во"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "во",
+                        "length": 1
+                  }
+            ],
+            "url": "Webpage unspecified"
+      },
+      {
+            "id": "74",
+            "metadata": {
+                  "title_n": "Ығрыкы",
+                  "title_r": "Как нивхи раньше жили",
+                  "genre": "Устный рассказ (фольклор)",
+                  "dialect": "Амурский",
+                  "author": "В.Е.Хейн",
+                  "interviewer": "Г.Д. Лок, Т.деГрааф, Х. Шираиши",
+                  "date": "26.08.2000",
+                  "source": "Shiraishi H. Sound Materials of the Nivkh Language, 2002–2015. http://ext-web.edu.sgu.ac.jp/hidetos/HTML/SMNStitle.html"
+            },
+            "text": "Грот ға",
+            "segmented_text": "Грот ға",
+            "glossed_text": "Грот UNK",
+            "length": 2,
+            "sentence_tree": "-",
+            "russian_text": "А Грот?",
+            "miscellaneous": "",
+            "tokens": [
+                  {
+                        "itoken": "1",
+                        "token": "Грот",
+                        "lemma": "Грот",
+                        "segmentation": "Грот",
+                        "gloss": "Грот",
+                        "tagsets": [
+                              [
+                                    "NOUN",
+                                    "Case=Abs",
+                                    "Number[word]=Sing"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "Грот"
+                  },
+                  {
+                        "itoken": "2",
+                        "token": "ға",
+                        "lemma": "None",
+                        "segmentation": "ға",
+                        "gloss": "UNK",
+                        "tagsets": [
+                              [
+                                    "None"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "None"
+                  }
+            ],
+            "constituents": [
+                  {
+                        "name": "-",
+                        "id": "1",
+                        "tags": [
+                              "NOUN",
+                              "Case=Abs",
+                              "Number[word]=Sing"
+                        ],
+                        "tokens": [
+                              [
+                                    "Грот"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "Грот",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "2",
+                        "tags": [
+                              "None"
+                        ],
+                        "tokens": [
+                              [
+                                    "ға"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "ға",
+                        "length": 1
+                  }
+            ],
+            "url": "Webpage unspecified"
+      },
+      {
+            "id": "75",
+            "metadata": {
+                  "title_n": "Ығрыкы",
+                  "title_r": "Как нивхи раньше жили",
+                  "genre": "Устный рассказ (фольклор)",
+                  "dialect": "Амурский",
+                  "author": "В.Е.Хейн",
+                  "interviewer": "Г.Д. Лок, Т.деГрааф, Х. Шираиши",
+                  "date": "26.08.2000",
+                  "source": "Shiraishi H. Sound Materials of the Nivkh Language, 2002–2015. http://ext-web.edu.sgu.ac.jp/hidetos/HTML/SMNStitle.html"
+            },
+            "text": "аӈ во",
+            "segmented_text": "аӈ во",
+            "glossed_text": "кто стойбище",
+            "length": 2,
+            "sentence_tree": "-",
+            "russian_text": "Чьё стойбище?",
+            "miscellaneous": "",
+            "tokens": [
+                  {
+                        "itoken": "1",
+                        "token": "аӈ",
+                        "lemma": "аӈ",
+                        "segmentation": "аӈ",
+                        "gloss": "кто",
+                        "tagsets": [
+                              [
+                                    "PRON"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "кто"
+                  },
+                  {
+                        "itoken": "2",
+                        "token": "во",
+                        "lemma": "во",
+                        "segmentation": "во",
+                        "gloss": "стойбище",
+                        "tagsets": [
+                              [
+                                    "NOUN",
+                                    "Case=Abs",
+                                    "Number[word]=Sing"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "стойбище"
+                  }
+            ],
+            "constituents": [
+                  {
+                        "name": "-",
+                        "id": "1",
+                        "tags": [
+                              "PRON"
+                        ],
+                        "tokens": [
+                              [
+                                    "аӈ"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "аӈ",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "2",
+                        "tags": [
+                              "NOUN",
+                              "Case=Abs",
+                              "Number[word]=Sing"
+                        ],
+                        "tokens": [
+                              [
+                                    "во"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "во",
+                        "length": 1
+                  }
+            ],
+            "url": "Webpage unspecified"
+      },
+      {
+            "id": "158",
+            "metadata": {
+                  "title_n": "Ығрыкы",
+                  "title_r": "Как нивхи раньше жили",
+                  "genre": "Устный рассказ (фольклор)",
+                  "dialect": "Амурский",
+                  "author": "В.Е.Хейн",
+                  "interviewer": "Г.Д. Лок, Т.деГрааф, Х. Шираиши",
+                  "date": "26.08.2000",
+                  "source": "Shiraishi H. Sound Materials of the Nivkh Language, 2002–2015. http://ext-web.edu.sgu.ac.jp/hidetos/HTML/SMNStitle.html"
+            },
+            "text": "",
+            "segmented_text": "",
+            "glossed_text": "",
+            "length": 0,
+            "sentence_tree": "-",
+            "russian_text": "А?",
+            "miscellaneous": "",
+            "tokens": [],
+            "constituents": [],
+            "url": "Webpage unspecified"
+      }
+]

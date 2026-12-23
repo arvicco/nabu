@@ -2,7 +2,7 @@
 title: Research desks
 permalink: /axis/
 description: >-
-  The 31 research desks of the Nabu library — tags over the
+  The 32 research desks of the Nabu library — tags over the
   source list, each a scholarly hat with its own shelves, instruments
   and commands.
 ---
@@ -29,9 +29,9 @@ and terminal setup live.
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
-## The 31 desks
+## The 32 desks
 
-Jump to a desk: [classical](#classical) · [romance](#romance) · [epigraphy](#epigraphy) · [slavic](#slavic) · [germanic](#germanic) · [celtic](#celtic) · [italic](#italic) · [etym](#etym) · [biblical](#biblical) · [hebrew](#hebrew) · [syriac](#syriac) · [ethiopic](#ethiopic) · [arabic](#arabic) · [hittite](#hittite) · [cuneiform](#cuneiform) · [egyptian](#egyptian) · [iranian](#iranian) · [indic](#indic) · [buddhist](#buddhist) · [tibetan](#tibetan) · [korean](#korean) · [sea](#sea) · [sinitic](#sinitic) · [japonic](#japonic) · [turkic](#turkic) · [mongolic](#mongolic) · [americas](#americas) · [africa](#africa) · [baltic](#baltic) · [pacific](#pacific) · [local](#local)
+Jump to a desk: [classical](#classical) · [romance](#romance) · [epigraphy](#epigraphy) · [slavic](#slavic) · [germanic](#germanic) · [celtic](#celtic) · [italic](#italic) · [etym](#etym) · [biblical](#biblical) · [hebrew](#hebrew) · [syriac](#syriac) · [ethiopic](#ethiopic) · [arabic](#arabic) · [hittite](#hittite) · [cuneiform](#cuneiform) · [egyptian](#egyptian) · [iranian](#iranian) · [indic](#indic) · [buddhist](#buddhist) · [tibetan](#tibetan) · [korean](#korean) · [sea](#sea) · [sinitic](#sinitic) · [japonic](#japonic) · [turkic](#turkic) · [mongolic](#mongolic) · [americas](#americas) · [africa](#africa) · [baltic](#baltic) · [uralic](#uralic) · [pacific](#pacific) · [local](#local)
 
 ### classical
 
@@ -264,6 +264,14 @@ Africa beyond the Egyptian and Ethiopic desks: the NEH Ajami collection's Hausa,
 The early vernaculars of the eastern Baltic shore, where the Reformation and the Counter-Reformation first put Baltic and Finnic languages into print: SENIE's Old Latvian (1507–1800 — the catechisms, Mancelius, Glück's Bible, the manuscript dictionaries), with the Old Literary Finnish and the Old Lithuanian, Old Prussian and Old Estonian shelves joining as their packets land.
 
 [Open the baltic desk]({{ '/axis/baltic/' | relative_url }})
+
+### uralic
+
+> The Uralicist — the Old Hungarian codices and Agricola's Finnish to the Samoyed field notebooks, one family across nine branches.
+
+The Uralic family whole, Finnic and Saami to Hungarian, Mordvin, Permic, Ob-Ugric and Samoyedic. It opens on the held Finnic shelves (VKS's Old Literary Finnish of 1543–1810, VAKK's Old Written Estonian, the Estonian books of DIGAR in uncorrected OCR, the Estonian Wiktionary) and the comparative layer (UraLex's basic-vocabulary cognate sets; the Proto-Uralic, Proto-Finnic and Proto-Saami Wiktionary shelves; the West Old Turkic loans into Hungarian). The Old Hungarian codices, the Finnic folk poetry, the small Finnic languages, the Saami, Mordvin, Permic, Mari, Ob-Ugric and Samoyedic corpora and the Uralic treebanks join as their packets land. Where a language has little written history, modern fieldwork documentation is in scope, its recording period stated.
+
+[Open the uralic desk]({{ '/axis/uralic/' | relative_url }})
 
 ### pacific
 

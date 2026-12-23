@@ -10,6 +10,7 @@ require_relative "../redirect_follow"
 require_relative "../normalize"
 require_relative "../paced_crawl"
 require_relative "source_read"
+require_relative "openampd_iedc_references"
 
 module Nabu
   module Adapters
@@ -122,6 +123,15 @@ module Nabu
       )
 
       def self.manifest = MANIFEST
+
+      # After each load, every edited document whose siglum names a record
+      # of the held Invisible East catalogue (iedc) gains a reference edge
+      # to it (OpenampdIedcReferences).
+      def self.reference_edges? = true
+
+      def self.reference_producer(catalog:, journal:)
+        OpenampdIedcReferences.new(catalog: catalog, journal: journal)
+      end
 
       def self.remote_probe_strategy = :http_zip
 

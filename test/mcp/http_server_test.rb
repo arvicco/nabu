@@ -133,6 +133,33 @@ module MCP
       assert_equal 400, status # reached the transport: ping without a session
     end
 
+    # The query string is kept on the request for the transport to read.
+    def test_the_query_string_rides_the_request
+      seen = nil
+      transport = Object.new
+      transport.define_singleton_method(:call) do |request|
+        seen = request
+        Nabu::MCP::HttpTransport::Response.new(status: 202, headers: {}, body: "")
+      end
+      Nabu::MCP::HttpServer.new(transport: transport)
+                           .serve(Connection.new(http_post("{}").sub("POST /mcp ", "POST /mcp?q=a%20b&x=1 ")))
+      assert_equal "/mcp", seen.path
+      assert_equal "q=a%20b&x=1", seen.query
+      Nabu::MCP::HttpServer.new(transport: transport).serve(Connection.new(http_post("{}")))
+      assert_equal "", seen.query, "no query string reads as empty"
+    end
+
+    # Only a loopback bind checks Host; a public bind (a container's
+    # 0.0.0.0) is reached under names the server cannot know.
+    def test_a_loopback_bind_checks_host_names
+      klass = Nabu::MCP::HttpServer
+      %w[127.0.0.1 localhost ::1 [::1]].each do |bind|
+        assert_equal Nabu::MCP::HttpTransport::LOOPBACK_HOSTS, klass.allowed_hosts_for(bind), bind
+      end
+      assert_nil klass.allowed_hosts_for("0.0.0.0")
+      assert_nil klass.allowed_hosts_for("192.168.1.5")
+    end
+
     def test_missing_content_length_is_length_required
       status, = exchange("POST /mcp HTTP/1.1\r\nContent-Type: application/json\r\n\r\n{}")
       assert_equal 411, status

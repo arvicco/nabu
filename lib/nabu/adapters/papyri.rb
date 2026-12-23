@@ -95,10 +95,12 @@ module Nabu
     # — parsed since P104-3 as a SECOND document family of THIS source.
     # The switchover kept the DCLP/ root but re-sharded it: the bucket was
     # <n>/1000 + 1 (DCLP/63/62952.xml) and is now <n>/1000
-    # (DCLP/62/62952.xml). Three ids (62441, 62509, 65542) ALSO survive at
-    # their old-bucket path as diverged duplicates — the old-bucket copies
-    # carry editorial changes committed after the reshard, which suggests
-    # an upstream editing path still writing the old location. One urn
+    # (DCLP/62/62952.xml). Six ids (58915, 59096, 61292, 62441, 62509,
+    # 65542; the live clone, 2026-12-23) ALSO survive at their old-bucket
+    # path as diverged duplicates — the old-bucket copies of the first
+    # three found (62441, 62509, 65542) carry editorial changes committed
+    # after the reshard, which suggests an upstream editing path still
+    # writing the old location. One urn
     # needs one file, so discover keeps the <n>/1000 bucket copy (a
     # deterministic layout rule, not a judgment on content); the conflict
     # is upstream's to resolve.
@@ -118,7 +120,7 @@ module Nabu
     # urn:nabu:dclp:62952 — the dclp number is upstream's own primary key
     # (papyri.info/dclp/<n>, the TM number, AND the filename; unique
     # across all 14,842 ids, census 2026-09-26, re-verified at 8f7ed708
-    # modulo the three stale-bucket duplicates above). NOT the dclp-hybrid:
+    # modulo the stale-bucket duplicates above). NOT the dclp-hybrid:
     # the hybrid is demonstrably non-unique (two Homer papyri, TM 60467
     # and TM 61136, both carry <idno type="dclp-hybrid">p.hal;;5 — an
     # upstream cataloguing defect that would collide urns). Non-numeric

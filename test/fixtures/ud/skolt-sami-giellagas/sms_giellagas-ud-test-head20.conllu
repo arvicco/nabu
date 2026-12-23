@@ -1,0 +1,351 @@
+# -*- coding : UTF-8 -*-
+# sent_id = NA2_00635_1az::0:39:13
+# aannotation="yes" begintime="0:39:13" endtime=""
+# text = Ij kuuʹǩǩ leämmaž mieʹccest, iʹttli kuʹmpp väʹst mååust.
+# text_fi = Ei ollut kauaa metsässä, susi ilmestyi takaisin.
+1	Ij	ij	AUX	Aux	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|VerbForm=Fin	2	aux	_	GTtags=Neg,Ind,Sg3
+2	kuuʹǩǩ	kuʹǩǩ	ADV	Adv	_	4	advmod	_	GTtags=Sg,Nom
+3	leämmaž	leeʹd	AUX	V	Aspect=Perf|VerbForm=Part	4	cop	_	GTtags=IV,Act,PrfPrc
+4	mieʹccest	meäʹcc	NOUN	N	Case=Loc|Number=Sing	0	root	_	GTtags=Sg,Loc|SpaceAfter=No
+5	,	,	PUNCT	CLB	_	6	punct	_	_
+6	iʹttli	iʹttled	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	4	advcl	_	GTtags=Ind,Prt,Sg3
+7	kuʹmpp	kuʹmpp	NOUN	N	Case=Nom|Number=Sing	6	nsubj	_	GTtags=Sg,Nom
+8	väʹst	väʹst	ADV	Adv	_	6	advmod	_	_
+9	mååust	mååust	ADV	Adv	_	6	advmod	_	SpaceAfter=No
+10	.	.	PUNCT	CLB	_	4	punct	_	_
+
+# sent_id = 11308_1a::0:01:32-0:01:36
+# aannotation="yes" begintime="0:01:32" endtime="0:01:36"
+# text = tõt sluužbäiʹǧǧ leäi kuâhttlovitt eeʹjj.
+# text_fi = se palvelusaika oli 25 vuotta.
+1	tõt	tõt	PRON	Pron	Case=Nom|Number=Sing|PronType=Dem	2	det	_	GTtags=Dem,Sg,Nom
+2	sluužbäiʹǧǧ	sluuʹžbäiʹǧǧ	NOUN	N	Case=Nom|Number=Sing	5	nsubj	_	GTtags=Sg,Nom
+3	leäi	leeʹd	AUX	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	5	cop	_	GTtags=IV,Ind,Prt,Sg3
+4	kuâhttlovitt	kuâhttlovitt	NUM	Num	Case=Nom|Number=Sing|NumType=Card	5	nummod	_	_
+5	eeʹjj	eeʹǩǩ	NOUN	N	Case=Gen|Number=Sing	0	root	_	GTtags=Sg,Gen|SpaceAfter=No
+6	.	.	PUNCT	CLB	_	5	punct	_	_
+
+# sent_id = 11308_1a::0:02:12-0:02:18
+# aannotation="yes" begintime="0:02:12" endtime="0:02:18"
+# text = kõõjji, štõ leäk-a tiõrvâs, jiõk leäkku tiõrvâs, lij-a piâr vai iʹlla.
+# text_fi = kysyi, että oletko terve, et ole terve, onko perhettä vai eikö ole.
+1	kõõjji	kõõččâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=Ind,Prt,Sg3|SpaceAfter=No
+2	,	,	PUNCT	CLB	_	5	punct	_	_
+3	štõ	što	SCONJ	CS	_	5	mark	_	_
+4	leäk-a	leeʹd	AUX	V	Mood=Ind|Number=Sing|PartType=Int|Person=2|Tense=Pres|VerbForm=Fin	5	cop	_	GTtags=IV,Ind,Prs,Sg2,Qst/a
+5	tiõrvâs	tiõrvâs	ADJ	A	Case=Nom|Number=Sing	1	ccomp	_	GTtags=Sg,Nom|SpaceAfter=No
+6	,	,	PUNCT	CLB	_	9	punct	_	_
+7	jiõk	ij	AUX	Aux	Mood=Ind|Number=Sing|Person=2|Polarity=Neg|VerbForm=Fin	9	aux	_	GTtags=Neg,Ind,Sg2
+8	leäkku	leeʹd	AUX	V	Connegative=Yes|Mood=Ind|Tense=Pres|VerbForm=Fin	9	aux	_	GTtags=IV,Ind,Prs,ConNeg
+9	tiõrvâs	tiõrvâs	ADJ	A	Case=Nom|Number=Sing	5	conj	_	GTtags=Sg,Nom|SpaceAfter=No
+10	,	,	PUNCT	CLB	_	12	punct	_	_
+11	lij-a	leeʹd	AUX	V	Mood=Ind|Number=Sing|PartType=Int|Person=3|Tense=Pres|VerbForm=Fin	12	cop	_	GTtags=IV,Ind,Prs,Sg3,Qst/a
+12	piâr	piâr	NOUN	N	Case=Nom|Number=Sing	5	conj	_	GTtags=N,Sg,Nom
+13	vai	vai	CCONJ	CC	_	14	cc	_	_
+14	iʹlla	iʹlla	AUX	Aux	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	12	conj	_	GTtags=Neg,Ind,Prs,Sg3|SpaceAfter=No
+15	.	.	PUNCT	CLB	_	1	punct	_	_
+
+# sent_id = 11308_1a::0:02:39-0:02:44
+# aannotation="yes" begintime="0:02:39" endtime="0:02:44"
+# text = teʹl piʹjje čiččâm ekka sluužba.
+# text_fi = silloin laittoivat seitsemäksi vuodeksi palvelukseen
+1	teʹl	teʹl	ADV	Adv	_	2	advmod	_	_
+2	piʹjje	piijjâd	VERB	V	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=Ind,Prt,Pl3
+3	čiččâm	čiččâm	NUM	Num	Case=Nom|Number=Sing|NumType=Card	4	nummod	_	GTtags=Sg,Nom
+4	ekka	eeʹǩǩ	NOUN	N	Case=Ill|Number=Sing	2	obl	_	GTtags=Sg,Ill
+5	sluužba	sluuʹžb	NOUN	N	Case=Ill|Number=Sing	2	obl	_	GTtags=Sg,Ill|SpaceAfter=No
+6	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = 11308_1a::0:02:50-0:02:53
+# aannotation="yes" begintime="0:02:50" endtime="0:02:53"
+# text = čiččâm eeʹǩǩed mâânn ouddâl ko peäss.
+# text_fi = seitsemän vuotta menee ennen kuin pääsee.
+1	čiččâm	čiččâm	NUM	Num	Case=Nom|Number=Sing|NumType=Card	2	nummod	_	GTtags=Sg,Nom
+2	eeʹǩǩed	eeʹǩǩ	NOUN	N	Case=Par	3	nsubj	_	GTtags=Par
+3	mâânn	mõõnnâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	GTtags=Ind,Prs,Sg3
+4	ouddâl	ouddâl	ADV	Adv	ExtPos=SCONJ	6	mark	_	_
+5	ko	ko	SCONJ	CS	_	4	fixed	_	_
+6	peäss	piâssâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	3	advcl	_	GTtags=Ind,Prs,Sg3|SpaceAfter=No
+7	.	.	PUNCT	CLB	_	3	punct	_	_
+
+# sent_id = 11308_1a::0:03:29-0:03:34
+# aannotation="yes" begintime="0:03:29" endtime="0:03:34"
+# text = Na teʹl âʹtte čiččâm eeʹjj feʹrttji leeʹd säldten ja vasta puätt mååust.
+# text_fi = No silloinhan seitsemän vuotta täytyi olla sotilaana ja vasta sitten tulee takaisin.
+1	Na	na	INTJ	Interj	_	8	discourse	_	GTtags=Interj
+2	teʹl	teʹl	ADV	Adv	_	8	advmod	_	_
+3	âʹtte	âʹtte	ADV	Adv	AdvType=Tim	2	advmod	_	GTtags=Sem/Time
+4	čiččâm	čiččâm	NUM	Num	Case=Nom|Number=Sing|NumType=Card	5	nummod	_	GTtags=Sg,Nom
+5	eeʹjj	eeʹǩǩ	NOUN	N	Case=Acc|Number=Sing	8	obl:tmod	_	GTtags=Sg,Acc
+6	feʹrttji	feʹrttjed	AUX	Aux	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	8	aux	_	GTtags=Ind,Prt,Sg3
+7	leeʹd	leeʹd	AUX	V	VerbForm=Inf	8	cop	_	GTtags=IV,Inf
+8	säldten	säldten	NOUN	N	Case=Ess	0	root	_	GTtags=Ess
+9	ja	ja	CCONJ	CC	_	11	cc	_	_
+10	vasta	vasta	ADV	Adv	_	11	advmod	_	_
+11	puätt	pueʹtted	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	8	conj	_	GTtags=Ind,Prs,Sg3
+12	mååust	mååust	ADV	Adv	_	11	advmod	_	SpaceAfter=No
+13	.	.	PUNCT	CLB	_	8	punct	_	_
+
+# sent_id = 11308_1a::0:06:30-0:06:35
+# aannotation="yes" begintime="0:06:30" endtime="0:06:35"
+# text = Ja seeʹst vueʹppes leäi Laurikainen
+# text_fi = Ja heillä opas oli Laurikainen
+1	Ja	ja	CCONJ	CC	_	5	cc	_	_
+2	seeʹst	son	PRON	Pron	Case=Loc|Number=Plur|Person=3|PronType=Prs	5	obl	_	GTtags=Pers,Pl3,Loc
+3	vueʹppes	vueʹppes	NOUN	N	_	5	nsubj	_	_
+4	leäi	leeʹd	AUX	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	5	cop	_	GTtags=IV,Ind,Prt,Sg3
+5	Laurikainen	Laurikainen	PROPN	N	NameType=Prs	0	root	_	_
+
+# sent_id = 11308_1a::0:09:13-0:09:18
+# aannotation="yes" begintime="0:09:13" endtime="0:09:18"
+# text = Oummu vuejjle de mõʹnne de mieʹldd čuõiggle.
+# text_fi = Miehet lähtivät ajamaan sitten menivät ja lähtivät perään hiihtämään.
+1	Oummu	ooumaž	NOUN	N	Case=Nom|Number=Plur	2	nsubj	_	GTtags=Pl,Nom
+2	vuejjle	vuejjled	VERB	V	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=Ind,Prt,Pl3
+3	de	de	CCONJ	CC	_	4	cc	_	_
+4	mõʹnne	mõõnnâd	VERB	V	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	2	conj	_	GTtags=Ind,Prt,Pl3
+5	de	de	CCONJ	CC	_	7	cc	_	_
+6	mieʹldd	mieʹldd	ADV	Adv	_	7	advmod	_	_
+7	čuõiggle	čuõiggled	VERB	V	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	2	conj	_	GTtags=Ind,Prt,Pl3|SpaceAfter=No
+8	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = kotus-skak2010-1-1:1-1
+# story_id = KÄMMǤA MAAINÂS:9:1:1
+# text = Vuõššân leäi källsaž, källsaž leäi de son jåått âʹtte mieʹccest.
+1	Vuõššân	vuõššân	ADV	Adv	AdvType=Tim	2	advmod	_	GTtags=Sem/Time
+2	leäi	leeʹd	AUX	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=Ind,Prt,Sg3
+3	källsaž	källsaž	NOUN	N	Case=Nom|Number=Sing	2	nsubj	_	GTtags=Sg,Nom|SpaceAfter=No
+4	,	,	PUNCT	CLB	_	6	punct	_	_
+5	källsaž	källsaž	NOUN	N	Case=Nom|Number=Sing	6	nsubj	_	GTtags=Sg,Nom
+6	leäi	leeʹd	AUX	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	conj	_	GTtags=Ind,Prt,Sg3
+7	de	de	CCONJ	CC	_	9	cc	_	_
+8	son	son	PRON	Pron	Case=Nom|Number=Sing|Person=3|PronType=Prs	9	nsubj	_	GTtags=Pers,Sg3,Nom
+9	jåått	jååʹtted	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	2	conj	_	GTtags=Ind,Prs,Sg3
+10	âʹtte	âʹtte	ADV	Adv	AdvType=Tim	9	advmod	_	GTtags=Sem/Time
+11	mieʹccest	meäʹcc	NOUN	N	Case=Loc|Number=Sing	9	obl	_	GTtags=Sg,Loc|SpaceAfter=No
+12	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = kotus-skak2010-1-1:1-2
+# story_id = KÄMMǤA MAAINÂS:9:1:2
+# text = Son jåått mieʹccest... son lij ooumžen vuâlggjam, mâŋŋa näuʹdden suõʹppjââtt.
+1	Son	son	PRON	Pron	Case=Nom|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	GTtags=Pers,Sg3,Nom
+2	jåått	jååʹtted	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	GTtags=Ind,Prs,Sg3
+3	mieʹccest	meäʹcc	NOUN	N	Case=Loc|Number=Sing	2	obl	_	GTtags=N,Sg,Loc|SpaceAfter=No
+4	...	...	PUNCT	CLB	_	8	punct	_	_
+5	son	son	PRON	Pron	Case=Nom|Number=Sing|Person=3|PronType=Prs	8	nsubj	_	GTtags=Pers,Sg3,Nom
+6	lij	leeʹd	AUX	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	8	aux	_	GTtags=Ind,Prs,Sg3
+7	ooumžen	ooumaž	NOUN	N	Case=Ess	8	xcomp	_	GTtags=N,Ess
+8	vuâlggjam	vuâlggjam	VERB	V	Aspect=Perf|VerbForm=Part	2	conj	_	GTtags=PrfPrc|SpaceAfter=No
+9	,	,	PUNCT	CLB	_	12	punct	_	_
+10	mâŋŋa	mâŋŋa	ADV	Adv	AdvType=Tim	12	advmod	_	_
+11	näuʹdden	näuʹdd	NOUN	N	Case=Ess	12	xcomp	_	GTtags=Ess
+12	suõʹppjââtt	suõʹppjõõttâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	2	conj	_	GTtags=Ind,Prs,Sg3|SpaceAfter=No
+13	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = kotus-skak2010-1-1:1-3
+# story_id = KÄMMǤA MAAINÂS:9:1:3
+# text = Näʹde näuʹdden suõʹppjââtt, kämmǥižžen âʹtte måttmešt ja kueʹllen vuâjj.
+1	Näʹde	näʹde	ADV	Adv	_	3	advmod	_	_
+2	näuʹdden	näuʹdd	NOUN	N	Case=Ess	3	xcomp	_	GTtags=Ess
+3	suõʹppjââtt	suõʹppjõõttâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	GTtags=Ind,Prs,Sg3|SpaceAfter=No
+4	,	,	PUNCT	CLB	_	5	punct	_	_
+5	kämmǥižžen	kämmǥaž	NOUN	N	Case=Ess	3	conj	_	GTtags=Ess
+6	âʹtte	âʹtte	ADV	Adv	_	5	orphan	_	_
+7	måttmešt	måttmešt	ADV	Adv	_	5	orphan	_	_
+8	ja	ja	CCONJ	CC	_	10	cc	_	_
+9	kueʹllen	kueʹll	NOUN	N	Case=Ess	10	xcomp	_	GTtags=Ess
+10	vuâjj	vuõjjâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	3	conj	_	GTtags=Ind,Prs,Sg3|SpaceAfter=No
+11	.	.	PUNCT	CLB	_	3	punct	_	_
+
+# sent_id = kotus-skak2010-1-1:1-4
+# story_id = KÄMMǤA MAAINÂS:9:1:4
+# text = Kueʹllen vuâjj ja låʹdden ǩeârdd.
+1	Kueʹllen	kueʹll	NOUN	N	Case=Ess	2	xcomp	_	GTtags=Ess
+2	vuâjj	vuõjjâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	GTtags=Ind,Prs,Sg3
+3	ja	ja	CCONJ	CC	_	5	cc	_	_
+4	låʹdden	låʹdd	NOUN	N	Case=Ess	5	xcomp	_	GTtags=Ess
+5	ǩeârdd	ǩeʹrdded	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	2	conj	_	GTtags=Ind,Prs,Sg3|SpaceAfter=No
+6	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = kotus-skak2010-1-1:2-1
+# story_id = KÄMMǤA MAAINÂS:9:2:1
+# text = De måttmešt vaaʹldi de... suʹst liâ kueʹhtt pääʹrn, kueʹhtt mââʹnj liâ, kueʹhtt kaappi.
+1	De	de	CCONJ	CC	_	3	cc	_	_
+2	måttmešt	måttmešt	ADV	Adv	AdvType=Tim	3	advmod	_	_
+3	vaaʹldi	väʹldded	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=Ind,Prt,Sg3
+4	de	de	CCONJ	CC	_	7	cc	_	SpaceAfter=No
+5	...	...	PUNCT	CLB	_	7	punct	_	_
+6	suʹst	son	PRON	Pron	Case=Loc|Number=Sing|Person=3|PronType=Prs	7	obl	_	GTtags=Pers,Sg3,Loc
+7	liâ	leeʹd	AUX	V	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	3	conj	_	GTtags=Ind,Prs,Pl3
+8	kueʹhtt	kueʹhtt	NUM	Num	Case=Nom|Number=Sing|NumType=Card	9	nummod	_	GTtags=Sg,Nom
+9	pääʹrn	päʹrnn	NOUN	N	Animacy=Hum|Case=Nom|Number=Plur	7	nsubj	_	GTtags=Kin,Pl,Nom|SpaceAfter=No
+10	,	,	PUNCT	CLB	_	13	punct	_	_
+11	kueʹhtt	kueʹhtt	NUM	Num	Case=Nom|Number=Sing|NumType=Card	12	nummod	_	GTtags=Sg,Nom
+12	mââʹnj	mââʹnnj	NOUN	N	Case=Nom|Number=Plur	13	nsubj	_	GTtags=Pl,Nom
+13	liâ	leeʹd	AUX	V	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	3	conj	_	GTtags=Ind,Prs,Pl3|SpaceAfter=No
+14	,	,	PUNCT	CLB	_	16	punct	_	_
+15	kueʹhtt	kueʹhtt	NUM	Num	Case=Nom|Number=Sing|NumType=Card	16	nummod	_	GTtags=Sg,Nom
+16	kaappi	kaav	NOUN	N	Animacy=Hum|Case=Nom|Number=Plur	3	conj	_	GTtags=Kin,Sem/Kin,Pl,Nom|SpaceAfter=No
+17	.	.	PUNCT	CLB	_	3	punct	_	_
+
+# sent_id = kotus-skak2010-1-1:2-2
+# story_id = KÄMMǤA MAAINÂS:9:2:2
+# text = Näʹde muõrid räʹjje, räʹjje, räʹjje.
+1	Näʹde	näʹde	ADV	Adv	_	3	advmod	_	_
+2	muõrid	muõrr	NOUN	N	Case=Acc|Number=Plur	3	obj	_	GTtags=Pl,Acc
+3	räʹjje	raajjâd	VERB	V	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	GTtags=Ind,Prs,Pl3|SpaceAfter=No
+4	,	,	PUNCT	CLB	_	5	punct	_	_
+5	räʹjje	raajjâd	VERB	V	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	3	conj	_	GTtags=Ind,Prs,Pl3|SpaceAfter=No
+6	,	,	PUNCT	CLB	_	7	punct	_	_
+7	räʹjje	raajjâd	VERB	V	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	3	conj	_	GTtags=Ind,Prs,Pl3|SpaceAfter=No
+8	.	.	PUNCT	CLB	_	3	punct	_	_
+
+# sent_id = kotus-skak2010-1-1:2-3
+# story_id = KÄMMǤA MAAINÂS:9:2:3
+# text = Räʹjje, räʹjje muõrid de son ceälkk što «ååʹn tij mõõnnâd kuätta ja mon vuâlǥam», ceälkk «vâl viǯǯled vuâlǥam muõrid».
+1	Räʹjje	raajjâd	VERB	V	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	GTtags=Ind,Prs,Pl3|SpaceAfter=No
+2	,	,	PUNCT	CLB	_	3	punct	_	_
+3	räʹjje	raajjâd	VERB	V	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	1	conj	_	GTtags=Ind,Prs,Pl3
+4	muõrid	muõrr	NOUN	N	Case=Acc|Number=Plur	3	obj	_	GTtags=Pl,Acc
+5	de	de	CCONJ	CC	_	7	cc	_	_
+6	son	son	PRON	Pron	Case=Nom|Number=Sing|Person=3|PronType=Prs	7	nsubj	_	GTtags=Pers,Sg3,Nom
+7	ceälkk	ceäʹlǩǩed	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	conj	_	GTtags=Ind,Prs,Sg3
+8	što	što	SCONJ	CS	_	12	mark	_	_
+9	«	«	PUNCT	_	_	12	punct	_	GTtags=LEFT|SpaceAfter=No
+10	ååʹn	ååʹn	ADV	Adv	AdvType=Tim	12	advmod	_	GTtags=Sem/Time
+11	tij	ton	PRON	Pron	Case=Nom|Number=Plur|Person=2|PronType=Prs	12	nsubj	_	GTtags=Pers,Pl2,Nom
+12	mõõnnâd	mõõnnâd	VERB	V	Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin	7	ccomp	_	GTtags=Ind,Prs,Pl2
+13	kuätta	kueʹtt	NOUN	N	Case=Ill|Number=Sing	12	obl	_	GTtags=Sg,Ill
+14	ja	ja	CCONJ	CC	_	16	cc	_	_
+15	mon	mon	PRON	Pron	Case=Nom|Number=Sing|Person=1|PronType=Prs	16	nsubj	_	GTtags=Pers,Sg1,Nom
+16	vuâlǥam	vueʹlǧǧed	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	12	conj	_	GTtags=Ind,Prs,Sg1|SpaceAfter=No
+17	»	»	PUNCT	_	_	12	punct	_	GTtags=RIGHT|SpaceAfter=No
+18	,	,	PUNCT	CLB	_	19	punct	_	_
+19	ceälkk	ceäʹlǩǩed	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	conj	_	GTtags=Ind,Prs,Sg3
+20	«	«	PUNCT	_	_	23	punct	_	GTtags=LEFT|SpaceAfter=No
+21	vâl	vâl	ADV	Adv	AdvType=Tim	23	advmod	_	_
+22	viǯǯled	viǯǯled	VERB	V	VerbForm=Inf	23	ccomp	_	GTtags=Inf
+23	vuâlǥam	vueʹlǧǧed	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	19	ccomp	_	GTtags=Ind,Prs,Sg1
+24	muõrid	muõrr	NOUN	N	Case=Acc|Number=Plur	22	obj	_	GTtags=Pl,Acc|SpaceAfter=No
+25	»	»	PUNCT	_	_	23	punct	_	GTtags=RIGHT|SpaceAfter=No
+26	.	.	PUNCT	CLB	_	1	punct	_	_
+
+# sent_id = kotus-skak2010-1-1:2-4
+# story_id = KÄMMǤA MAAINÂS:9:2:4
+# text = No vuâlgg, vuõʹlji.
+1	No	no	ADV	Adv	_	2	advmod	_	_
+2	vuâlgg	vueʹlǧǧed	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	GTtags=Ind,Prs,Sg3|SpaceAfter=No
+3	,	,	PUNCT	CLB	_	4	punct	_	_
+4	vuõʹlji	vueʹlǧǧed	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	conj	_	GTtags=Ind,Prt,Sg3|SpaceAfter=No
+5	.	.	PUNCT	CLB	_	2	punct	_	_
+
+# sent_id = kotus-skak2010-1-1:3-1
+# story_id = KÄMMǤA MAAINÂS:9:3:1
+# text = No nuʹbb kaav mieʹldd väʹʒʒlõõʹtti, mieʹldd vaaʹʒʒi, vaaʹʒʒi de ǩeäčč mäʹhtt tõt mâânn.
+1	No	no	INTJ	Interj	_	5	discourse	_	_
+2	nuʹbb	nuʹbb	ADJ	A	Case=Nom|Number=Sing	3	amod	_	GTtags=Sg,Nom
+3	kaav	kaav	NOUN	N	Case=Nom|Number=Sing	5	nsubj	_	GTtags=Sg,Nom
+4	mieʹldd	mieʹldd	ADV	Adv	_	5	advmod	_	_
+5	väʹʒʒlõõʹtti	väʹʒʒlâʹtted	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=Ind,Prt,Sg3|SpaceAfter=No
+6	,	,	PUNCT	CLB	_	8	punct	_	_
+7	mieʹldd	mieʹldd	ADV	Adv	_	8	advmod	_	_
+8	vaaʹʒʒi	väʹʒʒed	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	5	conj	_	GTtags=Ind,Prt,Sg3|SpaceAfter=No
+9	,	,	PUNCT	CLB	_	8	punct	_	_
+10	vaaʹʒʒi	väʹʒʒed	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	5	conj	_	GTtags=Ind,Prt,Sg3
+11	de	de	CCONJ	CC	_	12	cc	_	_
+12	ǩeäčč	ǩiõččâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	5	conj	_	GTtags=Ind,Prs,Sg3
+13	mäʹhtt	mäʹhtt	SCONJ	CS	_	15	mark	_	_
+14	tõt	tõt	PRON	Pron	Case=Nom|Number=Sing|PronType=Dem	15	nsubj	_	GTtags=Dem,Sg,Nom
+15	mâânn	mõõnnâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	12	ccomp	_	GTtags=Ind,Prs,Sg3|SpaceAfter=No
+16	.	.	PUNCT	PUNCT	_	5	punct	_	_
+
+# sent_id = kotus-skak2010-1-1:3-2
+# story_id = KÄMMǤA MAAINÂS:9:3:2
+# text = Son mõõni, ääušas lueʹšti, tõzz kuõʹđi, pirr njikkõnj täävtõõđi, kooum vuâra jåårǥli de oʹlvvji, kämmǥižžen šõõddi, di mõõni teâđast.
+1	Son	son	PRON	Pron	Case=Nom|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	GTtags=Pers,Sg3,Nom
+2	mõõni	mõõnnâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=Ind,Prt,Sg3|SpaceAfter=No
+3	,	,	PUNCT	CLB	_	5	punct	_	_
+4	ääušas	ähšš	NOUN	N	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	5	obj	_	GTtags=Sg,Acc,PxSg3
+5	lueʹšti	lueʹštted	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	conj	_	GTtags=Ind,Prt,Sg3|SpaceAfter=No
+6	,	,	PUNCT	CLB	_	8	punct	_	_
+7	tõzz	tõzz	ADV	Adv	_	8	advmod	_	_
+8	kuõʹđi	kueʹđđed	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	conj	_	GTtags=Ind,Prt,Sg3|SpaceAfter=No
+9	,	,	PUNCT	CLB	_	12	punct	_	_
+10	pirr	pirr	ADP	Pr	AdpType=Prep	11	case	_	GTtags=Pr
+11	njikkõnj	njikkõnj	NOUN	N	Case=Gen|Number=Sing	12	obl	_	_
+12	täävtõõđi	täävtõõttâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	conj	_	GTtags=Ind,Prt,Sg3|SpaceAfter=No
+13	,	,	PUNCT	CLB	_	16	punct	_	_
+14	kooum	koumm	NUM	Num	Case=Gen|Number=Sing|NumType=Card	15	nummod	_	GTtags=Sg,Acc
+15	vuâra	vuâra	NOUN	N	Case=Nom|Number=Plur	16	obl:tmod	_	_
+16	jåårǥli	jåårǥled	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	conj	_	GTtags=Ind,Prt,Sg3
+17	de	de	CCONJ	CC	_	18	cc	_	_
+18	oʹlvvji	oʹlvvjed	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	conj	_	GTtags=Ind,Prt,Sg3|SpaceAfter=No
+19	,	,	PUNCT	CLB	_	21	punct	_	_
+20	kämmǥižžen	kämmǥaž	NOUN	N	Case=Ess	21	xcomp	_	GTtags=Ess
+21	šõõddi	šõddâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	conj	_	GTtags=Ind,Prt,Sg3|SpaceAfter=No
+22	,	,	PUNCT	CLB	_	24	punct	_	_
+23	di	di	CCONJ	CC	_	24	cc	_	_
+24	mõõni	mõõnnâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	conj	_	GTtags=Ind,Prt,Sg3
+25	teâđast	teâđast	ADV	Adv	_	24	advmod	_	SpaceAfter=No
+26	.	.	PUNCT	PUNCT	_	2	punct	_	_
+
+# sent_id = kotus-skak2010-1-1:3-3
+# story_id = KÄMMǤA MAAINÂS:9:3:3
+# text = No kaav tõt seämmanalla mõõni tõn njikkõnja ja piirâs jåårǥli âʹtte kooum vuâra oʹlvvji, de son še šõõddi kämmǥižžen, de son mieʹldd mõõni.
+1	No	no	CCONJ	CC	_	5	cc	_	_
+2	kaav	kaav	NOUN	N	Animacy=Hum|Case=Nom|Number=Sing	5	dislocated	_	GTtags=Kin,Sem/Kin,Sg,Nom
+3	tõt	tõt	PRON	Pron	Case=Nom|Number=Sing|PronType=Dem	5	nsubj	_	GTtags=Dem,Sg,Nom
+4	seämmanalla	seämmanalla	ADV	Adv	_	5	advmod	_	_
+5	mõõni	mõõnnâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=Ind,Prt,Sg3
+6	tõn	tõt	PRON	Pron	Case=Gen|Number=Sing|PronType=Dem	7	det	_	GTtags=Dem,Sg,Gen
+7	njikkõnja	njikkõnja	NOUN	N	Case=Ill|Number=Sing	5	obl	_	GTtags=Sg,Ill
+8	ja	ja	CCONJ	CC	_	10	cc	_	_
+9	piirâs	piirâs	ADP	Po	Number[psor]=Sing|Person[psor]=3	10	obl	_	GTtags=PxSg3
+10	jåårǥli	jåårǥled	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	5	conj	_	GTtags=Ind,Prt,Sg3
+11	âʹtte	âʹtte	ADV	Adv	AdvType=Tim	14	advmod	_	GTtags=Sem/Time
+12	kooum	koumm	NUM	Num	Case=Acc|Number=Sing|NumType=Card	13	nummod	_	GTtags=Sg,Acc
+13	vuâra	vuârr	NOUN	N	Case=Acc|Number=Sing	14	obl:tmod	_	GTtags=Sg,Acc
+14	oʹlvvji	oʹlvvjed	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	5	conj	_	GTtags=Ind,Prt,Sg3|SpaceAfter=No
+15	,	,	PUNCT	CLB	_	19	punct	_	_
+16	de	de	CCONJ	CC	_	19	cc	_	_
+17	son	son	PRON	Pron	Case=Nom|Number=Sing|Person=3|PronType=Prs	19	nsubj	_	GTtags=Pers,Sg3,Nom
+18	še	še	ADV	Adv	_	17	advmod	_	_
+19	šõõddi	šõddâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	5	conj	_	GTtags=Ind,Prt,Sg3
+20	kämmǥižžen	kämmǥaž	NOUN	N	Case=Ess	19	xcomp	_	GTtags=Ess|SpaceAfter=No
+21	,	,	PUNCT	CLB	_	25	punct	_	_
+22	de	de	CCONJ	CC	_	25	cc	_	_
+23	son	son	PRON	Pron	Case=Nom|Number=Sing|Person=3|PronType=Prs	25	nsubj	_	GTtags=Pers,Sg3,Nom
+24	mieʹldd	mieʹldd	ADV	Adv	_	25	advmod	_	_
+25	mõõni	mõõnnâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	5	conj	_	GTtags=Ind,Prt,Sg3|SpaceAfter=No
+26	.	.	PUNCT	PUNCT	_	5	punct	_	_
+
+# sent_id = kotus-skak2010-1-1:4-1
+# story_id = KÄMMǤA MAAINÂS:9:4:1
+# text = Mõõni, mõõni de kueʹtt lij, kämmǥa kueʹtt lij, di son mõõni tõzz de tut ceälkk što: ”No mõõzz ton puõʹttiǩ.
+1	Mõõni	mõõnnâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	GTtags=Ind,Prt,Sg3|SpaceAfter=No
+2	,	,	PUNCT	CLB	_	3	punct	_	_
+3	mõõni	mõõnnâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	1	conj	_	GTtags=Ind,Prt,Sg3
+4	de	de	CCONJ	CC	_	6	cc	_	_
+5	kueʹtt	kueʹtt	NOUN	N	Case=Nom|Number=Sing	6	nsubj	_	GTtags=Sg,Nom
+6	lij	leeʹd	AUX	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	conj	_	GTtags=Ind,Prs,Sg3|SpaceAfter=No
+7	,	,	PUNCT	CLB	_	10	punct	_	_
+8	kämmǥa	kämmǥaž	NOUN	N	Case=Gen|Number=Sing	9	nmod:poss	_	GTtags=Sg,Gen
+9	kueʹtt	kueʹtt	NOUN	N	Case=Nom|Number=Sing	10	nsubj	_	GTtags=Sg,Nom
+10	lij	leeʹd	AUX	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	conj	_	GTtags=Ind,Prs,Sg3|SpaceAfter=No
+11	,	,	PUNCT	CLB	_	14	punct	_	_
+12	di	di	CCONJ	CC	_	14	cc	_	_
+13	son	son	PRON	Pron	Case=Nom|Number=Sing|Person=3|PronType=Prs	14	nsubj	_	GTtags=Pers,Sg3,Nom
+14	mõõni	mõõnnâd	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	1	conj	_	GTtags=Ind,Prt,Sg3
+15	tõzz	tõzz	ADV	Adv	_	14	advmod	_	_
+16	de	de	CCONJ	CC	_	18	cc	_	_
+17	tut	tut	PRON	Pron	Case=Nom|Number=Sing|PronType=Dem	18	nsubj	_	GTtags=Dem,Sg,Nom
+18	ceälkk	ceäʹlǩǩed	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	conj	_	GTtags=Ind,Prs,Sg3
+19	što	što	SCONJ	CS	_	25	mark	_	SpaceAfter=No
+20	:	:	PUNCT	PUNCT	_	25	punct	_	_
+21	”	”	PUNCT	PUNCT	_	25	punct	_	GTtags=RIGHT|SpaceAfter=No
+22	No	no	CCONJ	CC	_	25	cc	_	_
+23	mõõzz	mõõzz	ADV	Adv	Case=Ill|Number=Sing|PronType=Rel	25	advmod	_	GTtags=Rel,Sg,Ill
+24	ton	ton	PRON	Pron	Case=Nom|Number=Sing|Person=2|PronType=Prs	25	nsubj	_	GTtags=Pers,Sg2,Nom
+25	puõʹttiǩ	pueʹtted	VERB	V	Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin	18	ccomp	_	GTtags=Ind,Prt,Sg2|SpaceAfter=No
+26	.	.	PUNCT	PUNCT	_	1	punct	_	_
+

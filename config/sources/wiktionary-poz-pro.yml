@@ -1,0 +1,20 @@
+wiktionary-poz-pro:   # 02-sources row 626
+  adapter: Nabu::Adapters::WiktionaryPozPro
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, sea, pacific]
+  wired: true   # first sync verified 2026-12-23
+                 # EXPECT 1 dictionary doc → 741 entries / 12,241 reflex rows
+                 # (14 etymon + 12,227 descendant), 1 glossless, 0 headwordless
+                 # skips (dry parse 2026-12-23 of the poz-pro split of the
+                 # 2026-10-30 extraction). Upstream advertises "685 distinct
+                 # words".
+  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # (lang_code poz-pro, stored poz-pro): a Proto-Malayo-Polynesian
+  # reconstruction shelf: reconstructed headwords with Proto-Austronesian
+  # etymons and descendant trees into the Malayo-Polynesian languages of
+  # island Southeast Asia and the Pacific. Beside it: no Austronesian
+  # reconstruction lexicon is held. The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own);
+  # CC BY-SA + GFDL → attribution.
+  sync_policy: manual

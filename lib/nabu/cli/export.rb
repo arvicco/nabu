@@ -200,7 +200,8 @@ module Nabu
       Every axis column is NULL where that axis is absent for the document.
       The envelope is the document's primary dated row (the one `nabu show`
       renders); --from/--to keep documents whose timeline overlaps the
-      window, open-ended intervals included (search's semantics).
+      window, and a date with one bound only ("not after 325") when the
+      window reaches that bound (search's rule).
 
       Examples:
         nabu export documents --with-axes

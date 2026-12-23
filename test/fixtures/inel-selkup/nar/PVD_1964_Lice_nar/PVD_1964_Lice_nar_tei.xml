@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0"
+     xmlns:tei="http://www.tei-c.org/ns/1.0"
+     xmlns:tesla="http://www.exmaralda.org"
+     xmlns:xs="http://www.w3.org/2001/XMLSchema">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title />
+         </titleStmt>
+         <publicationStmt>
+            <authority><!--Fill me in--></authority>
+            <availability>
+               <licence target="someurl" />
+               <p><!--Fill me in--></p>
+            </availability>
+            <distributor><!--Fill me in--></distributor>
+            <address>
+               <addrLine><!--Fill me in--></addrLine>
+            </address>
+         </publicationStmt>
+         <sourceDesc>
+            <recordingStmt>
+               <recording type="video">
+                  <media mimeType="video/xxx" url="" />
+                  <broadcast>
+                     <ab><!--Fill me in--></ab>
+                  </broadcast>
+                  <equipment>
+                     <ab><!--Fill me in--></ab>
+                     <ab><!--Fill me in--></ab>
+                  </equipment>
+               </recording>
+            </recordingStmt>
+         </sourceDesc>
+      </fileDesc>
+      <profileDesc>
+         <particDesc>
+            <person n="PVD" sex="0" xml:id="SPK0">
+               <persName>
+                  <abbr>PVD</abbr>
+               </persName>
+            </person>
+         </particDesc>
+         <settingDesc>
+            <place><!--Fill me in--></place>
+            <setting>
+               <activity><!--Fill me in--></activity>
+            </setting>
+         </settingDesc>
+      </profileDesc>
+      <encodingDesc>
+         <appInfo>
+            <application ident="EXMARaLDA" version="1.6.1">
+               <label>EXMARaLDA Partitur-Editor</label>
+               <desc>Transcription Tool providing a TEI Export</desc>
+            </application>
+         </appInfo>
+         <transcriptionDesc ident="HIAT" version="2004">
+            <desc><!--Fill me in--></desc>
+            <label><!--Fill me in--></label>
+         </transcriptionDesc>
+      </encodingDesc>
+      <revisionDesc>
+         <change when="2021-11-15T14:03:17.924+01:00">Created by XSL transformation from an EXMARaLDA basic transcription</change>
+      </revisionDesc>
+   </teiHeader>
+   <text xml:lang="en">
+      <timeline unit="s">
+         <when xml:id="T0" />
+         <when xml:id="T1" />
+         <when xml:id="T2" />
+         <when xml:id="T3" />
+         <when xml:id="T4" />
+         <when xml:id="T5" />
+         <when xml:id="T6" />
+         <when xml:id="T7" />
+         <when xml:id="T8" />
+         <when xml:id="T9" />
+      </timeline>
+      <body>
+         <annotationBlock end="T9" start="T0" who="SPK0" xml:id="au1">
+            <u xml:id="u1">
+               <seg subtype="declarative" type="utterance" xml:id="seg1">
+                  <w xml:id="w1">Manan</w>
+                  <anchor synch="T1" />
+                  <w xml:id="w2">olou</w>
+                  <anchor synch="T2" />
+                  <w xml:id="w3">kazəmɨt</w>
+               </seg>
+               <anchor synch="T3" />
+               <seg subtype="declarative" type="utterance" xml:id="seg2">
+                  <w xml:id="w4">Nawerno</w>
+                  <anchor synch="T4" />
+                  <w xml:id="w5">uǯila</w>
+               </seg>
+               <anchor synch="T5" />
+               <seg subtype="declarative" type="utterance" xml:id="seg3">
+                  <w xml:id="w6">Tawaj</w>
+                  <anchor synch="T6" />
+                  <w xml:id="w7">man</w>
+                  <anchor synch="T7" />
+                  <w xml:id="w8">olou</w>
+                  <anchor synch="T8" />
+                  <w xml:id="w9">mannebet</w>
+               </seg>
+            </u>
+            <spanGrp type="SpeakerContribution_Event">
+               <span from="w1" to="w1">Manan </span>
+               <span from="w2" to="w2">olou </span>
+               <span from="w3" to="w3">kazəmɨt. </span>
+               <span from="w4" to="w4">Nawerno </span>
+               <span from="w5" to="w5">uǯila. </span>
+               <span from="w6" to="w6">Tawaj </span>
+               <span from="w7" to="w7">man </span>
+               <span from="w8" to="w8">olou </span>
+               <span from="w9" to="w9">mannebet. </span>
+            </spanGrp>
+            <spanGrp type="ref">
+               <span from="seg1" to="seg1">PVD_1964_Lice_nar.001 (001.001)</span>
+               <span from="seg2" to="seg2">PVD_1964_Lice_nar.002 (001.002)</span>
+               <span from="seg3" to="seg3">PVD_1964_Lice_nar.003 (001.003)</span>
+            </spanGrp>
+            <spanGrp type="st">
+               <span from="seg1" to="seg1">ма′нан о′lоу̹ казъ′мыт.</span>
+               <span from="seg2" to="seg2">наверно уджи′ла.</span>
+               <span from="seg3" to="seg3">тавай ман о′lоу̹ ′манне′б̂ет.</span>
+            </spanGrp>
+            <spanGrp type="stl">
+               <span from="seg1" to="seg1">manan olou̹ kazəmɨt.</span>
+               <span from="seg2" to="seg2">nawerno uǯila.</span>
+               <span from="seg3" to="seg3">tawaj man olou̹ manneb̂et.</span>
+            </spanGrp>
+            <spanGrp type="ts">
+               <span from="seg1" to="seg1">Manan olou kazəmɨt. </span>
+               <span from="seg2" to="seg2">Nawerno uǯila. </span>
+               <span from="seg3" to="seg3">Tawaj man olou mannebet. </span>
+            </spanGrp>
+            <spanGrp type="mb">
+               <span from="w1" to="w1">
+                  <span xml:id="m1">ma</span>
+                  <span xml:id="m2">nan</span>
+               </span>
+               <span from="w2" to="w2">
+                  <span xml:id="m3">olo</span>
+                  <span xml:id="m4">u</span>
+               </span>
+               <span from="w3" to="w3">
+                  <span xml:id="m5">kazəmɨ</span>
+                  <span xml:id="m6">t</span>
+               </span>
+               <span from="w4" to="w4">
+                  <span xml:id="m7">nawerno</span>
+               </span>
+               <span from="w5" to="w5">
+                  <span xml:id="m8">uǯi</span>
+                  <span xml:id="m9">la</span>
+               </span>
+               <span from="w6" to="w6">
+                  <span xml:id="m10">tawaj</span>
+               </span>
+               <span from="w7" to="w7">
+                  <span xml:id="m11">man</span>
+               </span>
+               <span from="w8" to="w8">
+                  <span xml:id="m12">olo</span>
+                  <span xml:id="m13">u</span>
+               </span>
+               <span from="w9" to="w9">
+                  <span xml:id="m14">manne</span>
+                  <span xml:id="m15">b</span>
+                  <span xml:id="m16">et</span>
+               </span>
+            </spanGrp>
+            <spanGrp type="mp">
+               <span from="w1" to="w1">
+                  <span from="m1" to="m1">man</span>
+                  <span from="m2" to="m2">nan</span>
+               </span>
+               <span from="w2" to="w2">
+                  <span from="m3" to="m3">olə</span>
+                  <span from="m4" to="m4">w</span>
+               </span>
+               <span from="w3" to="w3">
+                  <span from="m5" to="m5">qəzəmbɨ</span>
+                  <span from="m6" to="m6">tɨn</span>
+               </span>
+               <span from="w4" to="w4">
+                  <span from="m7" to="m7">nawerna</span>
+               </span>
+               <span from="w5" to="w5">
+                  <span from="m8" to="m8">uǯi</span>
+                  <span from="m9" to="m9">la</span>
+               </span>
+               <span from="w6" to="w6">
+                  <span from="m10" to="m10">dawaj</span>
+               </span>
+               <span from="w7" to="w7">
+                  <span from="m11" to="m11">man</span>
+               </span>
+               <span from="w8" to="w8">
+                  <span from="m12" to="m12">olə</span>
+                  <span from="m13" to="m13">w</span>
+               </span>
+               <span from="w9" to="w9">
+                  <span from="m14" to="m14">mantɨ</span>
+                  <span from="m15" to="m15">mbɨ</span>
+                  <span from="m16" to="m16">etɨ</span>
+               </span>
+            </spanGrp>
+            <spanGrp type="ge">
+               <span from="w1" to="w1">
+                  <span from="m1" to="m1">I</span>
+                  <span from="m2" to="m2">ADES</span>
+               </span>
+               <span from="w2" to="w2">
+                  <span from="m3" to="m3">head</span>
+                  <span>NOM</span>
+                  <span from="m4" to="m4">1SG</span>
+               </span>
+               <span from="w3" to="w3">
+                  <span from="m5" to="m5">itch</span>
+                  <span from="m6" to="m6">3PL</span>
+               </span>
+               <span from="w4" to="w4">
+                  <span from="m7" to="m7">probably</span>
+               </span>
+               <span from="w5" to="w5">
+                  <span from="m8" to="m8">louse</span>
+                  <span from="m9" to="m9">PL</span>
+                  <span>NOM</span>
+               </span>
+               <span from="w6" to="w6">
+                  <span from="m10" to="m10">HORT</span>
+               </span>
+               <span from="w7" to="w7">
+                  <span from="m11" to="m11">I</span>
+                  <span>GEN</span>
+               </span>
+               <span from="w8" to="w8">
+                  <span from="m12" to="m12">head</span>
+                  <span>NOM</span>
+                  <span from="m13" to="m13">1SG</span>
+               </span>
+               <span from="w9" to="w9">
+                  <span from="m14" to="m14">look</span>
+                  <span from="m15" to="m15">DUR</span>
+                  <span from="m16" to="m16">IMP.2SG.O</span>
+               </span>
+            </spanGrp>
+            <spanGrp type="gr">
+               <span from="w1" to="w1">
+                  <span from="m1" to="m1">я</span>
+                  <span from="m2" to="m2">ADES</span>
+               </span>
+               <span from="w2" to="w2">
+                  <span from="m3" to="m3">голова</span>
+                  <span>NOM</span>
+                  <span from="m4" to="m4">1SG</span>
+               </span>
+               <span from="w3" to="w3">
+                  <span from="m5" to="m5">чесаться</span>
+                  <span from="m6" to="m6">3PL</span>
+               </span>
+               <span from="w4" to="w4">
+                  <span from="m7" to="m7">наверное</span>
+               </span>
+               <span from="w5" to="w5">
+                  <span from="m8" to="m8">вошь</span>
+                  <span from="m9" to="m9">PL</span>
+                  <span>NOM</span>
+               </span>
+               <span from="w6" to="w6">
+                  <span from="m10" to="m10">HORT</span>
+               </span>
+               <span from="w7" to="w7">
+                  <span from="m11" to="m11">я</span>
+                  <span>GEN</span>
+               </span>
+               <span from="w8" to="w8">
+                  <span from="m12" to="m12">голова</span>
+                  <span>NOM</span>
+                  <span from="m13" to="m13">1SG</span>
+               </span>
+               <span from="w9" to="w9">
+                  <span from="m14" to="m14">посмотреть</span>
+                  <span from="m15" to="m15">DUR</span>
+                  <span from="m16" to="m16">IMP.2SG.O</span>
+               </span>
+            </spanGrp>
+            <spanGrp type="mc">
+               <span from="w1" to="w1">pers-n:case</span>
+               <span from="w2" to="w2">n.[n:case]-n:poss</span>
+               <span from="w3" to="w3">v-v:pn</span>
+               <span from="w4" to="w4">adv</span>
+               <span from="w5" to="w5">n-n:num.[n:case]</span>
+               <span from="w6" to="w6">ptcl</span>
+               <span from="w7" to="w7">pers</span>
+               <span from="w8" to="w8">n.[n:case]-n:poss</span>
+               <span from="w9" to="w9">v-v&gt;v-v:mood.pn</span>
+            </spanGrp>
+            <spanGrp type="ps">
+               <span from="w1" to="w1">pers</span>
+               <span from="w2" to="w2">n</span>
+               <span from="w3" to="w3">v</span>
+               <span from="w4" to="w4">adv</span>
+               <span from="w5" to="w5">n</span>
+               <span from="w6" to="w6">ptcl</span>
+               <span from="w7" to="w7">pers</span>
+               <span from="w8" to="w8">n</span>
+               <span from="w9" to="w9">v</span>
+            </spanGrp>
+            <spanGrp type="SeR">
+               <span from="w1" to="w1">pro.h:Poss</span>
+               <span from="w2" to="w2">np:P</span>
+               <span from="w7" to="w7">pro.h:Poss</span>
+               <span from="w8" to="w8">np:Th</span>
+               <span from="w9" to="w9">0.2.h:A</span>
+            </spanGrp>
+            <spanGrp type="SyF">
+               <span from="w2" to="w2">np:S</span>
+               <span from="w3" to="w3">v:pred</span>
+               <span from="w8" to="w8">np:O</span>
+               <span from="w9" to="w9">0.2.h:S v:pred</span>
+            </spanGrp>
+            <spanGrp type="BOR">
+               <span from="w4" to="w4">RUS:mod</span>
+               <span from="w6" to="w6">RUS:gram</span>
+            </spanGrp>
+            <spanGrp type="fe">
+               <span from="seg1" to="seg1">My head itches.</span>
+               <span from="seg2" to="seg2">Probably, lice.</span>
+               <span from="seg3" to="seg3">Come on, inspect my head.</span>
+            </spanGrp>
+            <spanGrp type="fg">
+               <span from="seg1" to="seg1">Mein Kopf juckt.</span>
+               <span from="seg2" to="seg2">Wahrscheinlich Läuse.</span>
+               <span from="seg3" to="seg3">Los, untersuche meinen Kopf.</span>
+            </spanGrp>
+            <spanGrp type="fr">
+               <span from="seg1" to="seg1">У меня голова чешется.</span>
+               <span from="seg2" to="seg2">Наверное, вши.</span>
+               <span from="seg3" to="seg3">Давай мою голову посмотри.</span>
+            </spanGrp>
+            <spanGrp type="ltr">
+               <span from="seg1" to="seg1">у меня голова чешется</span>
+               <span from="seg2" to="seg2">наверно вши стали</span>
+               <span from="seg3" to="seg3">давай мне в голове ищи</span>
+            </spanGrp>
+            <spanGrp type="nt">
+               <span from="seg1" to="seg1">[BrM:] 3PL?</span>
+            </spanGrp>
+            <spanGrp type="full-text">
+               <span from="seg1" to="seg3">Manan olou kazəmɨt. Nawerno uǯila. Tawaj man olou mannebet. </span>
+            </spanGrp>
+         </annotationBlock>
+      </body>
+   </text>
+</TEI>

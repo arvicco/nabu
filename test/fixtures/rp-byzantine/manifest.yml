@@ -1,0 +1,104 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: rp-byzantine
+# adapter_test is null: several files are documented trims.
+adapter_test: null
+retrieved: "2026-12-23"
+files:
+  - path: LICENSE
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/LICENSE
+    whole: true
+  - path: editions/rp2018-2023/README.md
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/README.md
+    whole: true
+  - path: editions/rp2018-2023/csv/accented/no-variants/2TI.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/accented/no-variants/2TI.csv
+    whole: false
+    trim: >-
+      the real header row + 2 Timothy 2:1-7 (2:6 carries a double parsing), byte-identical rows
+  - path: editions/rp2018-2023/csv/accented/no-variants/3JO.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/accented/no-variants/3JO.csv
+    whole: true
+  - path: editions/rp2018-2023/csv/accented/no-variants/ACT.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/accented/no-variants/ACT.csv
+    whole: false
+    trim: >-
+      the real header row + Acts 8:35-39 (8:37 the empty record), byte-identical rows
+  - path: editions/rp2018-2023/csv/accented/no-variants/ACT24.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/accented/no-variants/ACT24.csv
+    whole: true
+  - path: editions/rp2018-2023/csv/accented/no-variants/MAT.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/accented/no-variants/MAT.csv
+    whole: false
+    trim: >-
+      the real header row + Matthew 1:1-6, byte-identical rows
+  - path: editions/rp2018-2023/csv/accented/no-variants/PA.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/accented/no-variants/PA.csv
+    whole: true
+  - path: editions/rp2018-2023/csv/accented/with-variants/2TI.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/accented/with-variants/2TI.csv
+    whole: false
+    trim: >-
+      the real header row + 2 Timothy 2:1-7 (2:6 carries a double parsing), byte-identical rows
+  - path: editions/rp2018-2023/csv/accented/with-variants/3JO.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/accented/with-variants/3JO.csv
+    whole: true
+  - path: editions/rp2018-2023/csv/accented/with-variants/ACT.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/accented/with-variants/ACT.csv
+    whole: false
+    trim: >-
+      the real header row + Acts 8:35-39 (8:37 the empty record), byte-identical rows
+  - path: editions/rp2018-2023/csv/accented/with-variants/ACT24.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/accented/with-variants/ACT24.csv
+    whole: true
+  - path: editions/rp2018-2023/csv/accented/with-variants/MAT.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/accented/with-variants/MAT.csv
+    whole: false
+    trim: >-
+      the real header row + Matthew 1:1-6, byte-identical rows
+  - path: editions/rp2018-2023/csv/accented/with-variants/PA.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/accented/with-variants/PA.csv
+    whole: true
+  - path: editions/rp2018-2023/csv/strongs/no-parsing/3JO.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/strongs/no-parsing/3JO.csv
+    whole: true
+  - path: editions/rp2018-2023/csv/strongs/with-parsing/2TI.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/strongs/with-parsing/2TI.csv
+    whole: false
+    trim: >-
+      the real header row + 2 Timothy 2:1-7 (2:6 carries a double parsing), byte-identical rows
+  - path: editions/rp2018-2023/csv/strongs/with-parsing/3JO.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/strongs/with-parsing/3JO.csv
+    whole: true
+  - path: editions/rp2018-2023/csv/strongs/with-parsing/ACT.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/strongs/with-parsing/ACT.csv
+    whole: false
+    trim: >-
+      the real header row + Acts 8:35-39 (8:37 the empty record), byte-identical rows
+  - path: editions/rp2018-2023/csv/strongs/with-parsing/MAT.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/strongs/with-parsing/MAT.csv
+    whole: false
+    trim: >-
+      the real header row + Matthew 1:1-6, byte-identical rows
+  - path: editions/rp2018-2023/csv/unaccented/3JO.csv
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv/unaccented/3JO.csv
+    whole: true
+  - path: editions/rp2018-2023/manifest.json
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/manifest.json
+    whole: true
+  - path: editions/rp2018-2023/tei/accented/3JO.xml
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/tei/accented/3JO.xml
+    whole: true
+  - path: editions/rp2018-2023/tei/accented/BYZ/byz.xml
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/tei/accented/BYZ/byz.xml
+    whole: false
+    trim: >-
+      the TEI header through the first </ab> of the whole-New-Testament file, then the file's own closing lines (</div></div></body></text></TEI>) — byte-identical lines
+  - path: editions/rp2018-2023/tei/unaccented/3JO.xml
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/tei/unaccented/3JO.xml
+    whole: true
+  - path: editions/rp2018-2023/tei/unaccented/BYZ/byz.xml
+    url: https://raw.githubusercontent.com/byztxt/byzantine-majority-text/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/tei/unaccented/BYZ/byz.xml
+    whole: false
+    trim: >-
+      the TEI header through the first </ab> of the whole-New-Testament file, then the file's own closing lines (</div></div></body></text></TEI>) — byte-identical lines

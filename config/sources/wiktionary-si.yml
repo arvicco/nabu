@@ -1,4 +1,4 @@
-wiktionary-si:   # 02-sources row 289
+wiktionary-si:   # 02-sources row 291
   adapter: Nabu::Adapters::WiktionarySi
   adopted: "2026-10-21"
   requires: [wiktextract]   # reads its language from the wiktextract split

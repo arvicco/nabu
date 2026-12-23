@@ -1,0 +1,90 @@
+\ref 1_SAV20060829T2_28
+\t ō met lebie!
+\m ō met lebie!
+\g INTJ 1SG land
+\orth Оо мэт лэбиэ!
+\ftr О-о, моя Земля!
+\fte Oh, my land!
+\ftj おお、わたしの大地よ。
+\n 2015:91(28.1)
+
+\ref 2_SAV20060829T2_28
+\t tet qodo īlūk!
+\m tet qodo īlū-k!
+\g 2SG how be.beautiful-INTERR.2SG
+\orth Тэт ходо иилуук!
+\ftr Как ты красива!
+\fte How beautiful you are!
+\ftj おまえはなんて美しいのか。
+\n 2015:91(28.2)
+
+\ref 3_SAV20060829T2_28
+\t tett'iek, tet, el_t'emūjil pejitpe!
+\m tett'ie-k, tet, el=t'emūji-l pejit-pe!
+\g rich.person-PRD 2SG NEG=end:ITER-AN plain?-PL
+\orth Тэтчиэк, тэт эл чэмуйл пэйитпэ!
+\ftr Ты богата, нескончаемы твои луга!
+\fte You are abundant, and your meadows are endless!
+\ftj 豊かだ、おまえは、尽きることのない平原よ。
+\n 2015:91(28.3)
+
+\ref 4_SAV20060829T2_28
+\t met iŋrōžīŋit juönu.
+\m met iŋrōžī-ŋit juö-nu-0.
+\g 1SG dream-SS.COND see-IPFV(-IND.TR.1SG)
+\orth Мэт иӈроожииӈит йуөну.
+\ftr Я всегда вижу тебя во сне.
+\fte I always have dreams about you.
+\ftj わたしは夢でいつも見る。
+\n 2015:91(28.4)
+
+\ref 5_SAV20060829T2_28
+\t tetul met īlugīŋide.
+\m tet-ul met īlugī-ŋide.
+\g 2SG-ACC 1SG miss-SS.COND
+\orth Тэтул мэт иилугииӈидэ.
+\ftr Я всегда с любовью думаю о тебе.
+\fte I always think with love about you.
+\ftj おまえをわたしは恋しく思って。
+\n 2015:91(28.5)
+
+\ref 6_SAV20060829T2_28
+\t met lebie!
+\m met lebie!
+\g 1SG land
+\orth Мэт лэбиэ!
+\ftr Моя Земля!
+\fte My land!
+\ftj わたしの大地よ。
+\n 2015:91(28.6)
+
+\ref 7_SAV20060829T2_28
+\t met emej!
+\m met emej!
+\g 1SG mother
+\orth Мэт эмэй!
+\ftr Моя Мать!
+\fte My mother!
+\ftj わたしの母よ。
+\n 2015:91(28.7)
+
+\ref 8_SAV20060829T2_28
+\t met öjl'ett'e, tet kurūlubuj tāt tett'iet īlūt ohōt pon'ōtejek.
+\m met öjl'e-tt'e, tet kurūlubuj tāt tett'ie-t īlū-t ohō-t pon'ō-tejek.
+\g 1SG not.exist-FUT:IND.INTR.1SG 2SG always ANPH:ADV be.rich-SS be.beautiful-SS stand-SS remain-FUT:IND.INTR.2SG
+\orth Мэт өйльэттэ, тэт куруулубуй таат тэтчиэт иилуут оҕоот поньоотэйэк.
+\ftr Если даже меня не станет, ты всё равно останешься такой же богатой и прекрасной.
+\fte Even when I'll not exist anymore, you'll still remain abundant and beautiful.
+\ftj わたしはいなくなるだろう、（しかし）おまえはいつもこのように豊かで美しいまま残っているだろう。
+\n 2015:91(28.8)
+
+\ref 9_SAV20060829T2_28
+\t mitul legitienul mit emejlie nungedenie.
+\m mit-ul legitie-nu-l mit emej-lie nungeden-ie.
+\g 1PL-ACC eat:CAUS-IPFV-AN 1PL mother-DIM the.river.Rassoxa-DIM
+\orth Митул лэгитиэнул мит эмэйлиэ Нунгэдэниэ.
+\ftr Наша мать, река Рассоха, ты всегда нам даёшь дары.
+\fte Our mother, the river Rassokha, you are always giving gifts to us.
+\ftj わたしたちに恵みを与えるわたしたちの母、ラソハ川よ。
+\n 2015:91(28.9)
+

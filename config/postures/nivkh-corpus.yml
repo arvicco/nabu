@@ -1,0 +1,15 @@
+sources:
+  nivkh-corpus:
+    # kind: machine-postured — config/kind_map.yml folds the corpus's genre label.
+    lect: {posture: identity, note: "niv — every text is Nivkh. The corpus names each text's
+        dialect (Amur 21, Sakhalin 11, Schmidt 2) and it rides metadata 'dialect'; the
+        registry's niv node carries no dialect varieties (Glottolog splits Amur gily1242 from
+        Sakhalin sakh1247), so the dialect is not a lect claim until those varieties exist"}
+    dating: {posture: dated, note: "each text's own date as the corpus gives it — recording,
+        telling or publication (1890 Sternberg … 2026 a school book), no class; the corpus
+        writes a bare year as 01.01.YYYY, so every date is a one-year envelope — :structured
+        lane"}
+    places: {posture: unplaced, note: "no place fields; the dialect (Amur, Sakhalin, Schmidt)
+        is a region of speech, not a place of recording, and rides metadata"}
+    script: {posture: implied, note: "the Nivkh Cyrillic orthography (with ӄ ӻ ӽ ӿ ӈ and
+        combining ř) as the corpus keys it"}

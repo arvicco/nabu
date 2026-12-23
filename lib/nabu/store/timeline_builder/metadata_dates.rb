@@ -89,6 +89,7 @@ module Nabu
           #                       edition's own years, class edition); the imprint rides raw — no place
           "africa-pd" => :structured, # P124-1: each work's edition year (the slavistics-pd
           #                             mold); the imprint rides "imprint" — no place claim
+          "agricola" => :structured, # the Korp text's text_datefrom/text_dateto — the work's print year
           "aio" => :structured, # P154: the inscription page's Date field (archon years, ranges,
           #                       centuries — AioDate); place = the Pleiades-linked Original
           #                       location/Findspot. The axis fields ride ONE document per
@@ -136,6 +137,12 @@ module Nabu
           "birchbark" => :structured, # each letter's conventional date band (gramoty.ru's
           #                             20/25-year interval, its qualifier raw); place = the
           #                             town the letter was found in, verbatim
+          "bl-syriac-manuscripts" => :structured, # each record's origDate envelope over its
+          #                                       msParts (Gregorian when / notBefore / notAfter;
+          #                                       an origin dated only by an AG or AH year
+          #                                       converts it); place = the origPlace text with
+          #                                       its Syriaca.org place URI (→ syriaca:<n>); the
+          #                                       British Library is never the origin
           "blbooks" => :structured, # the BL catalogue's print year (raw_date ranges widen it),
           #                           class edition; place = the catalogued imprint place
           "bokselskap" => :structured, # the publisher's TEI files: a letter edition's dated
@@ -261,6 +268,9 @@ module Nabu
           #                                  it (1868 / 1908 / 1922, class edition) — no place claim
           "ebl" => :period_label,
           "ecco-tcp" => :structured, # the BIBLFULL imprint envelope (the eebo-tcp lane)
+          "ecg" => :structured, # each inscription's origDate (plain or -custom bounds, else its
+          #                       own label: years, Roman centuries); place = the findspot's
+          #                       Georgian name
           "edb" => :structured, # the EDR shape: origDate notBefore/notAfter-custom Julian years
           #                       (27,934 of 40,760 records); place = origPlace "Rome" + its
           #                       Trismegistos place URI (tm:2058 on every record)
@@ -276,6 +286,9 @@ module Nabu
           "elephantine" => :structured,
           "elizabeth-bible" => :structured, # P152: the edition year its translation title states
           #                                   (1757, class edition) — the rendering is undated
+          "erzya-nt-1821" => :compact_date_keys, # each book's datefrom/dateto (1821 the Gospels,
+          #                                        1827 the rest): the first print IS the Erzya
+          #                                        translation's text (no class); no place claim
           "eltec-srp" => :structured, # P117-2: the firstEdition's typed years, place
           #                             = its pubPlace (publication place)
           "ennius" => :structured, # every fragment's author, Ennius (239–169 BCE) — his life
@@ -290,6 +303,8 @@ module Nabu
           #                        minted from the start but unregistered at its shipping
           #                        gate (the emmo shape again); caught by the timeline
           #                        registration guard's first sweep
+          "erab" => :structured, # each archive text's year of writing-down (the normalized
+          #                        file's y, else the TMP line's years; class-less)
           "etcbc-targum" => :place_only, # P153: the Genizah texts' findspot ("Cairo Genizah");
           #                                no date field upstream (edition years ride
           #                                base_edition, never a date)
@@ -315,6 +330,10 @@ module Nabu
           #                         dateComposition, else the editors' untyped <creation> date),
           #                         class composition; place = the one region a lieuComposition
           #                         names (Picardie, Champagne, Lorraine …), else none
+          "giellalt-corpus" => :year_key, # the converted file's header <year> — the publication
+          #                                 year of the source (the print year in the historical
+          #                                 folders: 1757, 1840, 1873, 1895); place = the header's
+          #                                 rare <place>, named
           "glaux" => :signed_bounds_keys,
           "gregobase" => :structured, # the chant's source books: a manuscript witness's own
           #                             period (Hartker c. 990-1000; class-less), else the printed
@@ -339,6 +358,11 @@ module Nabu
           "helsinki" => :structured, # the header's Helsinki sub-period of composition (class
           #                            composition), else of the manuscript (no class); O1 open
           #                            below 850
+          "hgds" => :structured, # each codex header's printedDate (years, ranges, century phrases
+          #                        by the thirds convention; "before 1508" open below), class-less — no place
+          "omagyar" => :structured, # the site list's date per minor text and Bible (years, ranges,
+          #                           century phrases by thirds, "around" ±25); each letter's own
+          #                           origin column, place = the town it names (verbatim)
           "hr-wikisource" => :era_band_key,
           "hrcak-marulana" => :structured, # the record's datacite Issued year (class edition)
           "icepahc" => :structured, # the file-name year, the corpus's own dating of each text (one-
@@ -356,6 +380,14 @@ module Nabu
           #                            a later hand's supplement (supplement_of) stays undated
           "ig-cyprus" => :structured, # IG XV 1,1: origDate prose, unsigned BCE years and
           #                             centuries (the syllabary's era); place = origPlace
+          "inel-kamas" => :structured, # the coma's Date of recording (a year, a year range, a
+          #                              decade "196X"; no class — when the text was recorded);
+          #                              place = the recording Settlement + its own WGS84 point
+          "inel-enets" => :structured, # the inel-kamas shape; worded dates read as the envelope of
+          #                              every year and decade named ("1970s to 1990s")
+          "inel-nganasan" => :structured, # the inel-kamas shape (its coma says Year of recording)
+          "inel-nenets" => :structured, # the inel-kamas shape (the same coma keys)
+          "inel-selkup" => :structured, # the inel-kamas shape (the same coma keys)
           "ipchg" => :structured, # the file-name year, the corpus's half-century slot dating of
           #                         each text (one-year envelope; a differing tree-ID year rides
           #                         id_year)
@@ -389,6 +421,10 @@ module Nabu
           "kyprianos" => :structured, # a text's own copy dates, a catalogue manuscript's date
           #                             earliest/latest (signed years, no class — the object's
           #                             date); place = the findspot + its Trismegistos place id
+          "kytexts" => :structured, # each text's recording year from the text list (1997–2007,
+          #                           no class — when the telling was recorded), widened to the
+          #                           session year its id names where the two disagree; place =
+          #                           the village (Kolymskoe, Nelemnoe)
           "latinnow" => :structured, # each inscribed object's date_range_start/end (signed
           #                            years, 0/0 = no date; "cert" uncertain); place = the
           #                            place name + the joined Pleiades/TM/GeoNames/Wikidata
@@ -436,6 +472,9 @@ module Nabu
           #                                  composition; the basis in raw — a date line, a reign year)
           "mongolic-pd" => :structured, # each work's edition year (the africa-pd mold); the
           #                               imprint rides "imprint" — no place claim
+          "mordvin-folk-poetry" => :compact_date_keys, # the song header's datefrom/dateto (the
+          #                                              recording; vol. V's recording_time read
+          #                                              to its year); place = the singer's locale
           "mqdq" => :structured, # the header's era code → the class's signed-year envelope (class
           #                        composition, the author's era); no place claim
           "ms-wikisource" => :structured, # P120-3: the manuscript's stated date (header
@@ -443,6 +482,9 @@ module Nabu
           "tr-wikisource" => :structured, # each inscription's date: KT 732 / BK 735 from the texts' own
           #                                 animal-cycle date lines (no class), Tonyukuk c. 716–726
           #                                 attributed (class composition); place = the findspot
+          "kw-wikisource" => :structured, # each censused Cornish work's composition date (class
+          #                                 composition; a colophon date or the attributed span);
+          #                                 place = the attributed place of composition
           "nb-no" => :structured, # P165: the item record's issued year (+ the untouched
           #                         imprint date where it differs), class edition; place =
           #                         the imprint place in the print's own form (Christianiae)
@@ -457,6 +499,9 @@ module Nabu
           #                            label (the print IS the document), else the typed Created
           #                            From/To year, else the joined wiki work's Year; place = the
           #                            imprint's first town
+          "nivkh-corpus" => :structured, # each text's own date as the corpus states it — of
+          #                                recording, telling or publication (1890–2026; a bare
+          #                                year written 01.01.YYYY), no class; no place fields
           "nrich-geumseokmun" => :structured, # the record's 연대: every year it names outside the
           #                                     reign glosses (and centuries), as their envelope; no
           #                                     year → the era's (시대) dynasty span, raw "era: …";
@@ -470,6 +515,9 @@ module Nabu
           #                             span (two lag1734 chapters, two forarbeten volumes) as
           #                             class composition; the Vasa NT 1526–1541 (composition);
           #                             place = Stockholm for the town book only
+          "nytud-uralic" => :structured, # each collection's recording envelope (Munkácsi 1885–87,
+          #                                Paasonen 1900–02, Steinitz 1935 …); place = the text's
+          #                                locality from the metadata table, or the collection's river
           "obi-burmese" => :ce_year_text,
           "ociana" => :script_band, # the record's script TRADITION banded through the ruled
           #                           ANA period_bands rows (precision era); site + region/
@@ -561,6 +609,9 @@ module Nabu
           "rkts-kanjur" => :structured, # each edition's block-carving years (Lhasa 1920–1934,
           #                               Lithang 1608–1623), date_class edition — the texts
           #                               themselves are 8th–14th-century translations, undated
+          "rp-byzantine" => :work_era, # each NT book's attributed composition era (config/work_eras.yml,
+          #                              keyed on metadata "book"); the 2018 edition_year is
+          #                              edition-class metadata, not rowed
           "rsti" => :place_only,
           "ru-wikisource" => :era_band_key,
           "runesdb" => :structured, # P160: the per-find LIDO record's Production event
@@ -595,6 +646,8 @@ module Nabu
           "sks" => :structured, # a work's first-publication day (the SKS header); journals,
           #                       notebooks, papers and letters by their own dated entries and
           #                       letters' envelope — no class (typed dates); no place claim
+          "skvr" => :structured, # each recorded text's y attribute, the year of recording
+          #                        (class-less: the recording, not the composition)
           "sl-wikisource" => :structured,
           "slavistics-pd" => :structured, # the text's own edition year (a facsimile
           #                                 reprint keeps its first edition's); the imprint
@@ -651,6 +704,9 @@ module Nabu
           #                            record's province (順天府 …) — metropolitan and
           #                            palace records carry no place key by design
           "ticha" => :structured,
+          "tischendorf" => :work_era, # each NT book's attributed composition era (config/work_eras.yml,
+          #                             keyed on metadata "book"); the 1869/1872 edition_year is
+          #                             edition-class metadata, not rowed
           "titus-bactrian" => :structured,
           "titus-manichaica" => :place_only,
           "titus-old-albanian" => :structured, # the edition's own stated year — Blanchus's title
@@ -676,6 +732,8 @@ module Nabu
           "viet-wikisource" => :structured,
           "vks" => :structured, # the Korp text elements' text_datefrom/text_dateto, the file's
           #                       envelope (collection files carry per-passage years too)
+          "vnsk" => :structured, # the Korp text's text_datefrom/text_dateto; seventeen undated
+          #                        texts fall back to the title's own year or "-luku" span
           "vuk-danicic" => :structured, # P117-2: the translation era per testament
           #                               (NT 1847, OT 1865–1868), composition class
           "wellcome" => :structured, # P165: the catalogue's production-date labels → the print

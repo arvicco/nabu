@@ -13,15 +13,16 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these three answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these four answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
 | `ceipp-rongorongo` | texts | nc | wired · manual | 25 docs / 314 passages |
 | `ebible-pacific` | texts | open | wired · manual | 100 docs / 48,762 passages |
 | `niupepa` | texts | research_private | wired · manual | 1,465 docs / 14,816 passages |
+| `wiktionary-poz-pro` | dictionary | attribution | wired · manual | 741 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `mri` 1,465 · `haw` 66 · `pon` 28 · `rap` 25 · `cha` 6.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `mri` 1,465 · `poz-pro` 741 · `haw` 66 · `pon` 28 · `rap` 25 · `cha` 6.
 
 ## The desk's instruments
 
@@ -42,4 +43,4 @@ nabu search WORD --axis pacific   # a query scoped to this desk's shelves
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

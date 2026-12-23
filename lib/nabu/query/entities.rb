@@ -48,6 +48,20 @@ module Nabu
                    hits: hits(matched, pairs, limit))
       end
 
+      # The distinct passage ids the index holds for any of +queries+ (one
+      # pass over the name dictionary, the terms OR-ed) — the marked lane
+      # Query::NameForms unions with the lemma and form lanes. An absent or
+      # unbuilt index contributes nothing (the forms still answer).
+      def passage_ids(queries, source: nil)
+        terms = Array(queries).map { |query| Store::EntityIndex.fold(query.to_s.strip) }.reject(&:empty?).uniq
+        return [] if terms.empty? || !Store::EntityIndex.populated?(@catalog)
+
+        matched = @catalog[Store::EntityIndex::NAMES_TABLE]
+                  .where(Sequel.|(*terms.map { |term| Sequel.like(:search_key, like_pattern(term)) }))
+        matched = matched.where(source_id: source_id!(source)) if source
+        @catalog[Store::EntityIndex::TABLE].where(name_id: matched.select(:id)).distinct.select_map(:passage_id)
+      end
+
       # The index census: names and passages per (source, type).
       def census
         ensure_built!
@@ -73,12 +87,13 @@ module Nabu
       end
 
       def matching_names(term, type:, source:)
-        pattern = "%#{term.gsub(/[\\%_]/) { |char| "\\#{char}" }}%"
-        dataset = @catalog[Store::EntityIndex::NAMES_TABLE].where(Sequel.like(:search_key, pattern))
+        dataset = @catalog[Store::EntityIndex::NAMES_TABLE].where(Sequel.like(:search_key, like_pattern(term)))
         dataset = dataset.where(type: type) if type
         dataset = dataset.where(source_id: source_id!(source)) if source
         dataset
       end
+
+      def like_pattern(term) = "%#{term.gsub(/[\\%_]/) { |char| "\\#{char}" }}%"
 
       def source_id!(slug)
         @catalog[:sources].where(slug: slug).get(:id) || raise(Error, "entity: unknown source #{slug.inspect}")

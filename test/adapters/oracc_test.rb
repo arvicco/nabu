@@ -394,7 +394,8 @@ module Adapters
       ].each do |project|
         assert_includes Nabu::Adapters::Oracc::PROJECTS, project
       end
-      assert_equal 102, (Nabu::Adapters::Oracc::PROJECTS - WAVE_2026_12_PROJECTS - ASSYRIA_2026_12_PROJECTS).size,
+      assert_equal 102, (Nabu::Adapters::Oracc::PROJECTS - WAVE_2026_12_PROJECTS - ASSYRIA_2026_12_PROJECTS -
+                         BABYLONIA_2026_12_PROJECTS).size,
                    "P46-3 extends the 38 P31-0 projects by the 64-row CC0 pack"
       # Pinned EXCLUSIONS (evidence 2026-07-26, LMU mirror): tcma/bderi is a
       # broken upstream build (HTTP 500, its 1 text unfetchable — the ctij
@@ -522,7 +523,7 @@ module Adapters
 
     def test_projects_includes_the_2026_12_cc0_wave_rows
       WAVE_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
-      assert_equal 112, (Nabu::Adapters::Oracc::PROJECTS - ASSYRIA_2026_12_PROJECTS).size,
+      assert_equal 112, (Nabu::Adapters::Oracc::PROJECTS - ASSYRIA_2026_12_PROJECTS - BABYLONIA_2026_12_PROJECTS).size,
                    "the 102 projects grow by the ten text-owning projects of the wave"
       # Pinned EXCLUSIONS (evidence 2026-12-20, each zip read): five proxy
       # portals owning no corpusjson — their texts are held saao/atae/rinap
@@ -642,7 +643,7 @@ module Adapters
 
     def test_projects_includes_the_assyrian_royal_inscriptions_and_edubba10
       ASSYRIA_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
-      assert_equal 120, Nabu::Adapters::Oracc::PROJECTS.size,
+      assert_equal 120, (Nabu::Adapters::Oracc::PROJECTS - BABYLONIA_2026_12_PROJECTS).size,
                    "the 112 projects grow by the eight text owners behind the tsae and atae/kalhu portals"
       assert_includes Nabu::Adapters::Oracc::PROJECTS, "riao", "the held riao portal stays registered"
     end
@@ -667,6 +668,33 @@ module Adapters
         document = adapter.parse(ref)
         assert_equal "akk", document.language
         assert_includes document.map(&:text).join(" "), "{1}DINGIR-mu-šab-ši"
+      end
+    end
+
+    # -- the Babylonian archives, the astronomical diaries and Emesal liturgy ---
+    #
+    # Eight more text-owning projects: BALT, the rest of the Astronomical
+    # Diaries (adart2, adart5, adart6), the Sumerian disputations (dsst),
+    # the first-millennium Emesal liturgies (eisl), and the Babylon-city and
+    # Borsippa archives. Every layout is one the held projects already have
+    # (a top-level project, a subproject nested one deep, no-content
+    # skeletons, distinct editions of shared text ids), so no new tree is
+    # pinned; none defers.
+    BABYLONIA_2026_12_PROJECTS = %w[
+      balt adsd/adart2 adsd/adart5 adsd/adart6 dsst eisl babcity borsippa
+    ].freeze
+
+    def test_projects_includes_the_babylonian_archives_diaries_and_liturgies
+      BABYLONIA_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
+      assert_equal 128, Nabu::Adapters::Oracc::PROJECTS.size,
+                   "the 120 projects grow by eight text owners of Babylonian archives, astronomy and liturgy"
+      assert_equal Nabu::Adapters::Oracc::PROJECTS.uniq, Nabu::Adapters::Oracc::PROJECTS
+      BABYLONIA_2026_12_PROJECTS.each { |project| refute Nabu::Adapters::Oracc::DEFERS_TO.key?(project) }
+      # Pinned EXCLUSIONS (evidence 2026-12-23, each zip read): contrib/amarna
+      # repeats the held amarna letters; armep, btmao, atmbp, atae/assur and
+      # cams/tlab are catalogues owning few or no text files.
+      %w[contrib/amarna armep btmao atmbp atae/assur cams/tlab].each do |excluded|
+        refute_includes Nabu::Adapters::Oracc::PROJECTS, excluded
       end
     end
 
@@ -1065,6 +1093,41 @@ module Adapters
         assert english.metadata["retained"]
         suffixes = adapter.parse(english).passages.map { |p| p.urn.delete_prefix("#{english.id}:") }
         assert_equal %w[o.1 o.3 r.2 r.3], suffixes, "the English page aligns by its printed line labels"
+      end
+    end
+
+    # A project unpacked into a nested folder (saao/saa01 → saao-saa01/saa01/)
+    # keeps its catalogue-row copies at the project's attic root,
+    # <attic>/saao-saa01/kept/. The tablet and its English page must find the
+    # same kept copy whether or not the attic also holds byte copies under the
+    # nested folder (which moves where the attic's project tree resolves).
+    def test_a_nested_project_tablet_and_its_english_page_find_the_same_kept_copy
+      [false, true].each do |attic_has_nested_bytes|
+        Dir.mktmpdir do |workdir|
+          FileUtils.cp_r(File.join(FIXTURES, "saao-saa01"), File.join(workdir, "saao-saa01"))
+          FileUtils.mkdir_p(File.join(workdir, "html-en"))
+          FileUtils.cp_r(File.join(FIXTURES, "html-en", "saao-saa01"), File.join(workdir, "html-en", "saao-saa01"))
+          adapter = conformance_adapter
+          live = File.join(workdir, "saao-saa01", "saa01", "corpusjson", "P224395.json")
+          live_ref = adapter.discover(workdir).find { |r| r.id == "urn:nabu:oracc:saao-saa01:P224395" }
+          kept = File.join(workdir, ".attic", "saao-saa01", "kept", "P224395.json")
+          write_kept_copy(kept, adapter.parse(live_ref), project: "saao-saa01", textid: "P224395")
+          if attic_has_nested_bytes
+            other = File.join(workdir, ".attic", "saao-saa01", "saa01", "corpusjson", "P000001.json")
+            FileUtils.mkdir_p(File.dirname(other))
+            FileUtils.cp(live, other)
+          end
+          File.truncate(live, 0)
+
+          refs = adapter.discover_with_attic(workdir).to_h { |ref| [ref.id, ref] }
+          label = attic_has_nested_bytes ? "with nested attic bytes" : "with no nested attic bytes"
+          tablet = refs["urn:nabu:oracc:saao-saa01:P224395"]
+          refute_nil tablet, "the kept tablet is discovered (#{label})"
+          assert_equal File.expand_path(kept), tablet.path, label
+          english = refs["urn:nabu:oracc:saao-saa01:P224395-en"]
+          refute_nil english, "the English page is kept beside its tablet (#{label})"
+          assert_equal File.expand_path(kept), english.metadata["corpusjson"], label
+        end
       end
     end
 

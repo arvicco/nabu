@@ -1,0 +1,18 @@
+wiktionary-vep:   # 02-sources row 650
+  adapter: Nabu::Adapters::WiktionaryVep
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [baltic, uralic]
+  wired: true   # first sync verified 2026-12-23
+                 # EXPECT 1 dictionary doc → 2,228 entries / 1,240 reflex rows
+                 # (1,239 etymon + 1 descendant), 2 glossless, 0 headwordless
+                 # skips (dry parse 2026-12-23 of the vep split of the
+                 # 2026-10-30 extraction). 139 of the records are form-of only;
+                 # the family rule loads them. Upstream advertises "2,137
+                 # distinct words".
+  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # (lang_code vep, stored vep): the library's first Veps dictionary: lemmas
+  # with Proto-Finnic etymons. Beside it: no Veps material is held. The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

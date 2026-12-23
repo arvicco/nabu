@@ -1,0 +1,114 @@
+# frozen_string_literal: true
+
+# Nabu::MCP::Tools — the nabu_entity tool. A partial of
+# lib/nabu/mcp/tools.rb, the registry that loads it.
+module Nabu
+  module MCP
+    class Tools
+      ENTITY_DESCRIPTION =
+        "Every passage that NAMES a person or place, across the name's forms, with an EXACT count " \
+        "— the CLI's `nabu entity NAME`. Three precompiled lanes are unioned by passage: MARKED " \
+        "(names an edition marks inside its text — most Greek and Latin editions mark none), " \
+        "LEMMA (every passage of a lemmatized text whose lemma layer carries the name, whatever " \
+        "the inflected form: Κροῖσος finds Κροίσου, Κροίσῳ, Κροῖσε), and FORM (every other " \
+        "passage holding one of the name's listed forms as a whole word, case and accents " \
+        "folded — the form asked plus every form a lemma layer attests). The payload states " \
+        "`covers` and `cannot_cover` — quote them: an unlemmatized text using a form no lemma " \
+        "layer attests is missed; another script or language is its own name (pass it in " \
+        "`also`: name Κροῖσος, also [\"croesus\"]); a form matches the name, not the person " \
+        "(namesakes count). `documents` lists the documents with the most attestations; " \
+        "`passages` lists the first `limit` in catalog order, each with urn, language, " \
+        "license_class and source — PRESERVE them when quoting; read a passage whole with " \
+        "nabu_show. research_private/restricted material is withheld and counted apart unless " \
+        "include_restricted is true."
+
+      ENTITY_SCHEMA = {
+        type: "object",
+        properties: {
+          name: { type: "string",
+                  description: "The name as written in one language: a word of three letters or more " \
+                               "(Κροῖσος, croesus, \"macarius of egypt\")." },
+          also: { type: "array", items: { type: "string" },
+                  description: "Further forms or other-language names of the same person, unioned " \
+                               "(for Κροῖσος: [\"croesus\"])." },
+          source: { type: "string", description: "Only this source's passages (a source slug)." },
+          limit: { type: "integer", minimum: 1, maximum: 100, default: 20,
+                   description: "Passages listed (counts always cover all)." },
+          include_restricted: INCLUDE_RESTRICTED_SCHEMA
+        },
+        required: ["name"],
+        additionalProperties: false
+      }.freeze
+
+      ENTITY_LIMIT_MAX = 100
+
+      NOT_A_NAME_NOTE = "nabu_entity answers a name written as a word (three letters or more); " \
+                        "authority keys, short substrings and type filters are the CLI's " \
+                        "`nabu entity` marked-name desk"
+
+      private
+
+      def entity(args)
+        names = entity_names(args)
+        catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
+        fulltext = resolve(@fulltext) or return note(NO_CORPUS_NOTE)
+        return note(REBUILDING_NOTE) unless fulltext.table_exists?(Store::Indexer::TABLE)
+
+        source = string_arg(args, "source")
+        validate_entity_source!(catalog, source)
+        include_restricted = args["include_restricted"] == true
+        marked = Query::Entities.new(catalog: catalog)
+        result = Query::NameForms.new(catalog: catalog, fulltext: fulltext).run(
+          names, marked: ->(terms) { marked.passage_ids(terms, source: source) }, source: source,
+                 exclude_licenses: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES,
+                 limit: clamp(args["limit"], default: 20, max: ENTITY_LIMIT_MAX)
+        )
+        json(entity_payload(names, result))
+      end
+
+      def entity_names(args)
+        name = string_arg(args, "name") or raise InvalidArguments, "nabu_entity needs a name (Κροῖσος, croesus)"
+        also = args["also"]
+        unless also.nil? || (also.is_a?(Array) && also.all?(String))
+          raise InvalidArguments, "also must be an array of strings"
+        end
+
+        names = [name] + Array(also).map(&:strip).reject(&:empty?)
+        raise InvalidArguments, NOT_A_NAME_NOTE unless names.all? { |n| Query::NameForms.askable?(n) }
+
+        names
+      end
+
+      def validate_entity_source!(catalog, source)
+        Query::SourceScope.validate_source!(catalog, source)
+      rescue Query::SourceScope::Error => e
+        raise InvalidArguments, e.message
+      end
+
+      def entity_payload(names, result)
+        {
+          type: "entity", names: names, total: result.total, documents_total: result.document_total,
+          withheld: result.withheld,
+          lanes: { marked: result.marked_passages, lemma: result.lemma_passages,
+                   lemma_sources: result.lemma_sources, form: result.form_passages },
+          forms: result.forms, forms_clipped: result.forms_clipped,
+          covers: "the names editions mark; every text with a lemma layer, by lemma, whatever the " \
+                  "form; all other text by the listed forms only",
+          cannot_cover: "an unlemmatized text using a form no lemma layer attests (an unlisted " \
+                        "inflection or spelling); the name in another script or language unless " \
+                        "given in `also`; a mention without the name. A form matches the name, not " \
+                        "the person: namesakes are counted",
+          documents: result.documents.map do |doc|
+            { urn: doc.urn, title: doc.title, source: doc.source, passages: doc.passages }
+          end,
+          passages: result.hits.map do |hit|
+            { urn: hit.urn, language: hit.language, license_class: hit.license_class, source: hit.source,
+              lanes: hit.lanes.map(&:to_s), text: truncate(hit.text) }
+          end,
+          note: "total is exact (a passage in two lanes counts once); passages lists " \
+                "#{result.hits.size} of #{result.total} in catalog order"
+        }
+      end
+    end
+  end
+end

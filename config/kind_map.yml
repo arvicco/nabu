@@ -569,6 +569,33 @@ sources:
       #                                            erection" → dedicatory/votive, ruled 2026-11-04)
       "Խաչքար": dedicatory/votive                # 110 — lower case
       "ԽԱԶՔԱՐ": dedicatory/votive                # 55 — the machine reading's Զ for Չ, kept verbatim
+  ecg:                # the record's msContents summary, its Georgian seg (every record carries it;
+    #                   the English seg, often empty, rides beside as "english"). Counts = the four
+    #                   fixture records 2026-12-23; the full vocabulary lands with the first crawl
+    #                   (`nabu kind census --unmapped ecg`).
+    facet: genre
+    map:
+      "საამშენებლო": building                    # "Building" — a church's building record
+      "მოსახსენებელი": funerary                  # "Memorial" — the armepic commemorative fold:
+      #                                            remembrance records, the house's memorial head
+      "სავედრებელ-მოსახსენიებელი": funerary      # supplicatory-commemorative — the prayer for a
+      #                                            named soul's remembrance on a cross or wall;
+      #                                            the same memorial fold
+  nytud-uralic:       # the databases' metadata tables, genre column verbatim (transcribed in the
+    #                   adapter's TEXTS). Counts = documents, the dry parse of all 40 files 2026-12-23.
+    facet: genre
+    map:
+      "folklore": literary                       # 25 — Wichmann's and Lehtisalo's texts: legends,
+      #                                            spirit tales, a lament song; the table says no more
+      #                                            than folklore, so the bare literary head
+      "tale": literary/narrative/tale            # 8 — Paasonen's and Steinitz's tales
+      "essay": literary/essay                    # 1 — Steinitz's "The River Elder", the table's own
+      #                                            label for a told account of the river spirit
+      "folklore, legend fragment": literary/narrative/tale  # 2 — Munkácsi's sin legends (the house
+      #                                            folds legends onto tale)
+      "folklore, folktale": literary/narrative/tale    # 2
+      "folklore, animal tale": literary/narrative/tale # 1 — why the hare's ear is black
+      "folklore, description of folk customs": ritual/festival  # 1 — the Akaška spring festival
   dio-epidoc:         # the articles' keywords/term — Die Deutschen Inschriften's own
     #                   Textsorte per inscription (German; "X / X" doublets fold once at
     #                   parse time). Counts = DOCUMENTS carrying the label, the full-dump
@@ -1707,6 +1734,20 @@ sources:
       "Emesal Liturgy": [hymn-prayer/lament, ritual/liturgy]  # 704 (obel, the adapter's declared
       #   project genre — Oracc::PROJECT_GENRES) — balag and eršemma laments sung by the gala
       #   priests in Emesal: laments by form, set pieces of the temple liturgy by use
+      # The Babylonian archives, diaries and liturgies (counts = texts of the new projects, 2026-12-23):
+      "lunar text": scholarly/astronomy          # 50 (adsd/adart5) — the lunar observation and
+      #   prediction texts of the Babylon astronomers (ADART 5)
+      "planetary text": scholarly/astronomy      # 55 (adsd/adart5) — the planetary observation texts
+      "Goal-year text": scholarly/astronomy      # 180 (adsd/adart6) — the compilations of past
+      #   observations a fixed period back, from which a coming year's phenomena were predicted
+      "Liturgy": [hymn-prayer, ritual/liturgy]   # 336 (eisl) — the composites of balag, eršemma,
+      #   eršaḫunga and šuila: laments and prayers by form, set pieces of the cult by use
+      "Receipt": administrative/receipt          # 7 (balt)
+      "Scholarly or scientific": scholarly       # 2 (balt) — the CDLI-era broad label (both mathematical)
+      "Official or display": unknown             # 1 (balt) — the CDLI-era broad label on a "Report":
+      #   no more said (the "official" fold of the house)
+      "plan": administrative                     # 1 (babcity) — a surveyed plan of an urban plot,
+      #   filed with the archive's house records
     deliberate:
       "Clay tablet inscription": "an object description, not a genre"  # 46 (P105-6)
   # -- metadata graduations (P100-1): fields read from metadata_json ------
@@ -2019,6 +2060,21 @@ sources:
     # (Plautus, Terence, Seneca, the tragic fragments) carries the same
     # label and no per-file genre field exists, so none is split off by
     # guess. A whole-source declaration, the parse-time mapping call.
+    source_kind: literary/poetry
+  erzya-nt-1821:       # census 2026-12-23: the 27 books of the Erzya New Testament and its title page
+    # The source IS the New Testament in Erzya (1821, 1827); the title page
+    # dedicates the Gospels and stays with them. A whole-source declaration
+    # (the rp-byzantine / tischendorf precedent).
+    source_kind: scripture
+  mordvin-folk-poetry: # census 2026-12-23: the eight volumes of Mordwinische Volksdichtung, 163 documents
+    # The collection IS folk poetry by its title: songs, ballads, laments and
+    # wedding songs as sung to the collectors, each printed with its German
+    # translation. The genre_deu labels of the marked-up songs (Balladenartige
+    # Lieder der Ersänen, Ersänische Lieder verschiedenen Inhalts …) are the
+    # volumes' chapter heads, all verse, so none is split off; the laments stay
+    # verse here (hymn-prayer/lament is addressed to the divine, these are not).
+    # The volume documents carry the prefaces and indexes beside the songs. A
+    # whole-source declaration, the parse-time mapping call.
     source_kind: literary/poetry
   dfhg:                # census 2026-12-13: the six master trees, 636 historian files
     # The collection IS historiography: Müller's Fragmenta Historicorum
@@ -2729,6 +2785,24 @@ sources:
     # (the one non-newspaper grain) are rejected, never documents. A
     # whole-source declaration (the delpher-newspapers precedent).
     source_kind: periodical/newspaper
+  liv4ever:        # census 2026-12-23: 22 blocks; upstream's source label per block (the card names each)
+    facet: genre
+    map:
+      "dictionary": lexical                      # 3 — example sentences of the Livonian–Latvian–Estonian
+      #                                            dictionary: words shown in use, a dictionary's own matter
+      "stalte": school                           # 3 — Kōrli Stalte's alphabet book, a primer
+      "luule": literary/poetry                   # 1 — the poetry collection "Ma akūb sīnda vizzõ, tūrska"
+      "trilium": literary/poetry                 # 3 — the Livonian poetry book Trilium
+      "songs": literary/poetry                   # 1 — song lyrics: verse as verse
+      "vaari": scholarly                         # 1 — Eduard Vääri's book on Livonian language and culture
+      "satversme": legal/law                     # 1 — the Constitution of Latvia in Livonian
+      "jeful": periodical/journal                # 2 — abstracts in the Journal of Estonian and Finno-Ugric
+      #                                            Linguistics: the vehicle is the journal
+      "esuka": periodical/journal                # 2 — the same journal under its Estonian name (ESUKA)
+    deliberate:
+      "facebook": "social-media posts of the Livonian Institute and Livonian Days — a channel, not a
+        kind, and the house class list has none for it (3 blocks)"
+      "livones.net": "a web portal's pages on Livonian culture — a channel, not a kind (2 blocks)"
   lnb-newspapers:  # census 2026-12-23: 56,999 issues of five German-language papers of Riga and Libau, 1802–1939
     # The National Library of Latvia's five archives ARE the Baltic German
     # daily press: every document is one issue of a newspaper (Rigasche
@@ -2987,6 +3061,23 @@ sources:
       "monumental inscription": royal            # 1 — Tonyukuk: the statesman's monumental narrative
       #                                            of the khaganate — the head's "royal and monumental
       #                                            inscriptions", not a funerary text
+  kw-wikisource:      # the census's own per-work genre label (KwWikisource::WORKS), one per document;
+    #                   counts = admitted pages 2026-12-23 (19)
+    facet: genre
+    map:
+      "mystery play": literary/drama             # 9 — the three Ordinalia plays, the Creacon's five
+      #                                            parts, the Meriasek excerpt: the saints' and
+      #                                            scripture plays acted in the round
+      "religious poem": literary/poetry          # 1 — Pascon agan Arluth, the Passion in stanzas
+      "verse fragment": literary/poetry          # 1 — the Charter Fragment, a verse speech
+      "homilies": sermon/homily                  # 1 — Tregear's translation of Bonner's homilies
+      "glossary": lexical/glossary               # 2 — the Vocabularium Cornicum, Latin–Cornish
+      "preface": scholarly                       # 1 — Lhuyd's preface to his Cornish grammar
+      "folktale": literary/narrative/tale        # 1 — John of Chyannor
+      "letter": letter/private                   # 1 — Bodinar's letter
+      "song": literary/poetry/lyric              # 1 — Delkiow Sevi, a folk song
+      "certificate": letter/official             # 1 — a parson's certificate of banns to another,
+      #                                            in verse: the official letter is its function
   shiratori-shm:
     source_kind: historiography/chronicle   # P164: the Secret History of the Mongols — the
     #                                         Chinggisid house's chronicle, Shiratori's edition
@@ -3085,6 +3176,10 @@ sources:
     source_kind: scripture   # the Greek New Testament, one document per book
   stepbible-tagnt:
     source_kind: scripture   # the Greek NT amalgam — every document a NT book
+  rp-byzantine:
+    source_kind: scripture   # the Byzantine Greek NT — every document a NT book or one of its two appendix sections
+  tischendorf:
+    source_kind: scripture   # Tischendorf's Greek NT — every document a NT book (or the pericope's first form)
   cntr:
     source_kind: scripture   # NT witnesses — every passage a verse of the Greek NT (class 2/3 carry only the quoted verses)
   ntvmr:
@@ -3200,6 +3295,8 @@ sources:
     source_kind: scripture
   derge-tengyur:
     source_kind: scripture
+  mitra-parallel:
+    source_kind: scripture   # the Kangyur/Tengyur and the Taishō aligned with their Sanskrit texts
   rkts-kanjur:
     source_kind: scripture   # the Lhasa and Lithang Kanjur — the canon itself
   litopys:
@@ -4206,6 +4303,55 @@ sources:
       "ChristianContent": "a content label (40), not a genre"
       "Religion": "a subject label (34), not a genre"
       "Other": "upstream's own residual (50), no claim"
+  bl-syriac-manuscripts:  # the Wright-BL-Taxonomy every record declares in its classDecl (Wright's
+    # own classification of the 1870–72 catalogue, 36 categories) — the labels of the categories
+    # the record's textClass keywords name, several per record. The whole vocabulary is folded
+    # here; counts wait on the first sync.
+    facet: genre
+    vocabulary: open
+    map:
+      "Biblical Manuscripts": scripture
+      "Old Testament": scripture
+      "New Testament": scripture
+      "Apocrypha": scripture                     # the hmml / betamasaheft "Apocrypha" precedent
+      "Punctuation": lexical                     # Wright's class for the Syriac massora: the
+      #                                            manuscripts of the vowel points and accents of
+      #                                            the biblical text — words about words, not scripture
+      "Service-books": ritual/liturgy
+      "Psalters": scripture                      # the Psalms as a book — the hmml "Psalters" precedent
+      "Lectionaries": ritual/liturgy             # readings ordered for the rite
+      "Missals": ritual/liturgy
+      "Sacerdotals": ritual/liturgy              # the priest's book of the offices and sacraments
+      "Choral Books": ritual/liturgy             # the choir's books of the offices — the hmml
+      #                                            "Antiphonaries" precedent
+      "Hymns": hymn-prayer/hymn
+      "Prayers": hymn-prayer/prayer
+      "Funeral Services": ritual/liturgy         # the rite for the dead
+      "Theology": theology
+      "Individual Authors": theology             # Wright's sub-classes of Theology: by authorship,
+      "Collected Authors": theology              # not by genre — the head
+      "Anonymous Works": theology
+      "Catenae Patrum and Demonstrations against Heresies": theology   # florilegia of the Fathers
+      #                                            and the anti-heretical collections, one class
+      "Councils of the Church and Ecclesiastical Canons": legal/law    # the synodal canons — the
+      #                                            betamasaheft "CanonLaw" precedent
+      "History": historiography
+      "Lives of Saints, etc.": hagiography
+      "Collected Lives": hagiography
+      "Single Lives": hagiography
+      "Scientific Literature": scholarly
+      "Logic and Rhetoric": philosophy           # the Aristotelian Organon and its commentaries
+      "Grammar and Lexicography": lexical/grammar   # grammars and lexica alike: the class names both,
+      #                                            the sub names the larger share (Elias of Nisibis,
+      #                                            Bar Zoʿbi, Bar Hebraeus)
+      "Ethics": philosophy
+      "Medicine": scholarly/medicine
+      "Agriculture": scholarly
+      "Chemistry": scholarly
+      "Natural History": scholarly
+    deliberate:
+      "Fly Leaves": "a physical-unit label (leaves bound into a volume), not a genre"
+      "Unclassified": "upstream's own residual, no claim"
   bu-ajami:          # census: 80 docs, 2026-10-14 — upstream's own form labels;
     facet: genre      # the identity-grade fold (poetry means poetry)
     map:
@@ -4272,6 +4418,48 @@ sources:
       "VKS_LIZELIUS": "an author shelf — the newspaper beside proclamations"
       "VKS_FROSTERUS": "an author shelf (one popular natural-theology book)"
       "VKS_VARIA": "the miscellany shelf (71 files), not a genre"
+  agricola:           # census: 73 text files in 9 Korp corpora, one per work, 2026-12-23 —
+    facet: collection # the work is the genre (the prefaces and registers ride with their work)
+    map:
+      "AGRICOLA_SEWSITESTAMENTI": scripture      # 52 — the New Testament (1548), book by book
+      "AGRICOLA_PSALTARI": scripture             # 3 — the Psalter (1551)
+      "AGRICOLA_PROFEETAT": scripture            # 9 — Haggai, Zechariah and Malachi (1552)
+      "AGRICOLA_VEISUT": scripture               # 2 — the Old Testament songs and prophecies (1551)
+      "AGRICOLA_PIINA": scripture                # 1 — the Passion, harmonized from the four Gospels (1549)
+      "AGRICOLA_RUCOUSKIRIA": hymn-prayer/prayer # 1 — the prayer book (1544)
+      "AGRICOLA_MESSU": ritual/liturgy           # 2 — the order of the Mass (1549)
+      "AGRICOLA_KASIKIRIA": ritual/liturgy       # 2 — the manual of baptism and the other rites (1549)
+      "AGRICOLA_ABCKIRIA": catechesis            # 1 — the primer: the alphabet and the catechism (1543)
+  vnsk:               # census: 783 texts in 93 Korp subcorpora, 2026-12-23 (struct_values
+    facet: collection # text_title per corpus) — the subcorpus is a genre shelf for the decrees,
+    map:              # the periodicals and the lexicons; the rest are author shelves of mixed
+      #                 prints, folded to nothing (vocabulary open: an author shelf mints no kind)
+      "VNSK_ASETUS": legal/law                   # 511 — the Grand Duchy's decrees in Finnish, 1811–1897
+      "VNSK_TVS": periodical                     # 11 — Turun Viikko-Sanomat, yearly volumes from 1820
+      "VNSK_OVS": periodical                     # 7 — Oulun Viikko-Sanomia, yearly volumes from 1829
+      "VNSK_SSV": periodical                     # 5 — Sanan Saattaja Viipurista, yearly volumes from 1833
+      "VNSK_SMTR": periodical                    # 2 — Suometar, 1847 and 1848
+      "VNSK_MMY": periodical                     # 1 — Maamiehen Ystävä, 1844
+      "VNSK_MEHILAINEN": periodical              # 1 — the journal Mehiläinen, 1859
+      "VNSK_ALMANAKKA": periodical               # 37 — the almanac essays, an annual serial
+      #   (the vks VKS_ALMANAKAT fold)
+      "VNSK_AHLMAN_SANASTOT": lexical/word-list  # 3 — Ahlman's Swedish–Finnish lexicon (1865)
+      #   and its preface: an entry per line
+      "VNSK_EUROPAEUS_SANASTOT": lexical/word-list  # 4 — Europaeus's Swedish–Finnish lexicons,
+      #   the parish and place-name list
+      "VNSK_SANALUETTELOT": lexical/word-list    # 4 — terminology lists (medicine, botany, poetics)
+      "VNSK_PUHUTTELIJA": lexical/word-list      # 1 — Suomalainen Puhuttelija, a Finnish–Swedish phrase book
+    vocabulary: open
+  omagyar:            # census: 434 documents, the adapter's dry parse 2026-12-23 — the
+    facet: collection # corpus's own three text lists (the site's Texts pages)
+    map:
+      "Middle Hungarian Bible Translations": scripture  # 166 — the five New Testaments' books
+      #   (Pesti 1536 … Káldi 1626); their prefaces and Sylvester's summaries ride as books of
+      #   the same print, folded with it (declared coarse)
+      "Hungarian Medieval Letters": letter       # 244 — letters 1474–1541, private and official
+    deliberate:
+      "Miscellaneous Minor Texts": "a list of everything outside the codices — sermon, laments,
+        songs, spells, glossaries, prescriptions (24)"
   senie:              # census: 183 documents, 2026-10-21 — the TEI header <domain>,
     facet: genre      # "<genre>; <subgenre>" in Latvian (split on ";" → two values)
     map:
@@ -6780,3 +6968,191 @@ sources:
     # 758, royal 214, letter 2, legal 1, school 1; P432318 (royal) has a catalogue row but no
     # CDLI document held, so it takes no kind.
     walk: cdli-related
+  nivkh-corpus:       # census 2026-12-23: the corpus's own genre label (Russian) on each of its
+    #                   34 texts, the full dry parse of release data-v3. Counts = texts.
+    facet: genre
+    map:
+      "Устный рассказ (фольклор)": literary/narrative  # 9 — "oral story (folklore)": Shiraishi's
+      #                                            recorded tellings, told stories without a finer claim
+      "Сказка": literary/narrative/tale          # 6 — the fairy tale (Sternberg's Sakhalin tales, Sangi)
+      "Предание": literary/narrative             # 6 — the legend or tradition told as having happened:
+      #                                            between tale and history, so the bare narrative head
+      #                                            (declared coarse)
+      "Публицистика": periodical/newspaper       # 3 — the greetings and reports of the newspaper Нивх
+      #                                            диф (2022), every one from that paper
+      "Священный текст": scripture               # 3 — Bible stories and the Lord's Prayer in Nivkh
+      #                                            translation: the corpus calls them sacred text
+      "Учебный текст": school                    # 3 — school-book passages and sentences (the Amur
+      #                                            teaching aid, Sangi's third-grade book)
+      "Стихотворение": literary/poetry           # 1 — a poem (Vaizgun's legend of Kalma)
+      "Выступление": oratory                     # 1 — an address on the Lower Amur dialect, spoken
+      "Перевод, литературный": literary          # 1 — a literary translation into Nivkh (Agmina's
+      #                                            tale): literary, no finer claim the label makes
+    # -- unmapped by design (1 text): "Диалог" — a recorded everyday conversation (Shiraishi,
+    #    2001); no ruled class holds spoken conversation (literary/wisdom's dialogue is the
+    #    written philosophical form), so it surfaces in the unmapped bucket, never forced.
+  skvr:               # the type index's top classes (themetree.json, the eight first-level
+    # branches) reached through each poem's type links (viitteet); a poem linked to types
+    # in two classes carries both. Counts = type → poem links in viitteet_180221.txt.
+    metadata: genre
+    map:
+      "1. Kertovat runot": literary/narrative      # 21,589 — narrative song: epic, the verses
+      #                                              of prose tales, local poems
+      "2. Lyriikka": literary/poetry/lyric         # 24,219 — lyric song: sorrow, orphans, love,
+      #                                              women's and men's songs
+      "3. Erilaisissa tilanteissa": literary/poetry  # 17,087 — songs of situations: work,
+      #                                              herding, lullabies, feasts, dance, calendar
+      "4. Häärunot": [ritual, literary/poetry]     # 14,942 — wedding poetry, sung in the rite's
+      #                                              own order (proposal to the last morning)
+      "5. Lastenrunot": literary/poetry            # 15,074 — children's rhymes, chains, games
+      "6. Loitsut": magic/incantation              # 41,435 — charms: the healer's words, origins,
+      #                                              hunting, fishing, cattle, love charms
+      "7. Erilaisia pieniä runoja": literary/wisdom  # 2,684 — proverbs, riddles, name rhymes,
+      #                                              animal speech
+      "8. Sekalaisia runoja": literary/poetry      # 1,043 — miscellaneous poems
+  erab:               # the archive's genre vocabulary (zanr.csv, 29 names), reached through each
+    # item's ZANR (old abbreviations unified by the archive's own yhtlustamine_zanr_liik.csv at
+    # parse time; an empty ZANR is the database's default class, regilaul). Counts = laul_zanr.csv
+    # rows (the 8,741 non-default genre assignments of the 2023-11-14 upload).
+    metadata: genre
+    map:
+      "regilaul": literary/poetry                  # the runosong, the database's default class
+      "uuem rahvalaul": literary/poetry            # 2,737 — the newer end-rhymed folk song
+      "siirdevormiline laul": literary/poetry      # 1,639 — songs between the runo and the rhymed form
+      "labajalalaul": literary/poetry              # 361 — the end-rhymed dance song
+      "ringmängulaul": literary/poetry             # 475 — ring-game songs
+      "uuem lastelaul": literary/poetry            # the newer children's song
+      "uuem tantsulaul": literary/poetry           # the newer dance song
+      "pajatus": literary/poetry                   # patter rhymes
+      "loodushäälend": literary/poetry             # 497 — imitations of birds' and animals' voices
+      #                                              in verse
+      "vaimulik rahvalaul": hymn-prayer/hymn       # the spiritual folk song
+      "nõiasõnad": magic/incantation               # charm words
+      "jutt": literary/narrative/tale              # a told story
+      "muinasjutt": literary/narrative/tale        # the fairy tale
+      "muistend": literary/narrative               # the legend
+      "naljand": literary/narrative                # the comic anecdote
+      "mõistatus": literary/wisdom/riddle          # the riddle
+      "vanasõna": literary/wisdom/proverbs         # the proverb
+      "fraseologism": literary/wisdom              # sayings and set phrases
+      "kiri": letter                               # 353 — a correspondent's letter to the archive
+      "päevik": literary/diary                     # a collector's diary
+      "ajalugu": historiography                    # a historical account
+    deliberate:
+      "andmed": "the archive's data about songs and singers (who sang, when, from whom) — a record
+        about the tradition, not a kind of text the taxonomy carries"
+      "etnograafia": "ethnographic description beside a song — a record about custom"
+      "kombekirjeldus": "a description of a custom (how a charm or a game is done) — about the rite"
+      "uskumusteade": "a report of a belief — folk-belief data, not a genre of text"
+      "keel": "notes on the language — data about the dialect"
+      "mäng": "a game's description — about the game, the song rides its own genre"
+      "varia": "the archive's own miscellany class — no kind claimed"
+      "***": "a placeholder name in the archive's genre list"
+  giellalt-corpus:    # the folder under converted/ (metadata corpus_genre — GiellaLT's own genre
+    #                   codes, the header <genre> mirrors them), the historical folders split by
+    #                   their next folder. Counts = converted files, census of the repositories
+    #                   2026-12-23 (all ten repos).
+    metadata: corpus_genre
+    map:
+      "admin": administrative                    # 16,537 — parliament, state and municipal pages,
+      #                                            reports, minutes, budgets
+      "laws": legal/law                          # 97 — statutes in translation
+      "news": periodical/newspaper               # 1,199 — Ávvir, Ánar sáávis, local papers
+      "reindriftsnytt": periodical/journal       # 12 — the reindeer-herding agency's magazine
+      "ficti": literary                          # 170 — fiction, lyrics, children's books
+      "science": scholarly                       # 171 — theses, articles, abstracts
+      "bible": scripture                         # 462 — declared COARSE: Bible translations
+      #                                            (the Kven New Testament pieces) beside the
+      #                                            church council's web texts (osko.no)
+      "hist/bible": scripture                    # 90 — declared COARSE: the 1895 Bible and the
+      #                                            1840/1850 New Testaments beside the catechisms,
+      #                                            postils and hymnals of other_files
+      "hist/news": periodical/newspaper          # 675 — Muitalægje, Nuorttanaste, Sagai
+      #                                            Muittalægje, Sabmelaš, Sámi ustit, Låkkåmus samita
+      "hist/ficti": literary                     # 2 — declared COARSE: Leem's sermon of 1757 and
+      #                                            Friis's language samples of 1856
+      "hist_orig/ficti": literary/narrative/tale # 2 — Borg's Inari tales of 1861
+    deliberate:
+      "facta": "non-fiction of every kind (school texts, brochures, museum and NGO pages) — a
+        register label, not a kind (3,595)"
+      "blogs": "a publication channel, not a kind (170)"
+      "inc": "incoming, unsorted texts (31, Kven)"
+  inel-kamas:         # census 2026-12-23: the coma's Genre code on the 155 Communications (flk 99 —
+    #                   98 with a transcript — misc 44, nar 11, song 1); INEL's own codes, defined in the corpus
+    #                   documentation (coma key 1a: flk folklore, nar narrative, song, misc miscellaneous)
+    facet: genre
+    map:
+      "flk": literary/narrative/tale             # 98 — folklore: Donner's tales, prayers and riddles,
+      #                                            Plotnikova's retold Russian and Kamas tales (the
+      #                                            house "folklore" fold)
+      "nar": literary/narrative                  # 11 — INEL "narrative": told first-person stories of
+      #                                            everyday life (a bear hunt, a trip to Aginskoe)
+      "song": literary/poetry                    # 1 — a sung lament (AA_1914_Lament_song)
+    deliberate:
+      "misc": "44 — whole tapes of Plotnikova, restarted every few sentences: folklore, talk about
+        her life, daily-life stories and sentences translated from Russian prompts in one text
+        (the documentation, section 2.3); no one kind to claim — each tape's Genres of fragments
+        note (flk, nar, conv, sent) rides the coma metadata"
+  inel-nenets:        # census 2026-12-23: the coma's Genre code on the 136 Communications (flk 95,
+    #                   nar 39, sng 1, el 1); defined in the corpus documentation (coma key 1:
+    #                   el elicitation, flk folklore, nar narrative — "monologues that are neither
+    #                   folklore texts nor songs" — song; the coma writes the song code sng)
+    facet: genre
+    map:
+      "flk": literary/narrative/tale             # 95 — folklore (the house "folklore" fold)
+      "nar": literary/narrative                  # 39 — INEL "narrative": told first-person stories
+      "sng": literary/poetry                     # 1 — a song (AE_1957_Song_sng)
+    deliberate:
+      "el": "1 — elicitation: separate sentences given on request (LAF_2002_Sentences_el); a
+        fieldwork method, not a kind of text"
+  inel-enets:         # census 2026-12-23: the coma's Genre on the 678 Communications (nar 426,
+    #                   flk 148, conv 69, song 24, and compounds); defined in the corpus
+    #                   documentation (coma key 1: flk folklore, nar narrative, song, transl
+    #                   "texts translated into Enets from Russian", conv conversation). The
+    #                   global ";" split reads "flk; nar", "nar; conv", "conv; nar" as both codes;
+    #                   the slash compounds fold below.
+    facet: genre
+    map:
+      "flk": literary/narrative/tale             # 148 (+1 "flk; nar") — folklore (the house fold)
+      "nar": literary/narrative                  # 426 (+4 in ";" compounds) — told first-person stories
+      "song": literary/poetry                    # 24 — songs
+      "flk/nar": literary/narrative              # 1 — a folklore story told as a personal narrative
+      "nar/flk": literary/narrative              # 2 — the same pair, upstream's other order
+      "flk/song": literary/poetry                # 2 — a sung folklore text (the song as the form)
+    deliberate:
+      "conv": "69 (+3 in compounds) — recorded conversations and interviews: a speech situation,
+        not a kind of text"
+      "conv (pseudo-conversation)": "1 — a staged conversation (BDS_1970_Conversation_conv); the
+        conv reading"
+      "transl": "1 — a text translated into Enets from Russian (ChNP_1969_Volgograd_transl): a
+        mode of production, not a kind"
+  inel-nganasan:      # census 2026-12-23: the coma's Genre on the 236 transcribed Communications
+    #                   (flkd 100, nar 78, flks 23, conv 14, flk 11, song 9, transl 1); defined in the
+    #                   corpus documentation (coma key 1: flkd dyurymy "folklore texts without sung
+    #                   fragments", flks sitaby "epic folklore texts, usually containing sung
+    #                   fragments", flk unspecified folklore, nar, song, conv, transl)
+    facet: genre
+    map:
+      "flkd": literary/narrative/tale            # 100 — dyurymy, the Nganasan tale
+      "flks": literary/narrative/epic            # 23 — sitaby, "an epic tale usually having multiple
+      #                                            sung fragments" (documentation §2.3)
+      "flk": literary/narrative/tale             # 11 — unspecified folklore (the house fold)
+      "nar": literary/narrative                  # 78 — told first-person stories
+      "song": literary/poetry                    # 9 — songs
+    deliberate:
+      "conv": "14 — recorded conversations: a speech situation, not a kind of text"
+      "transl": "1 — the one text translated from Russian (MACh_XX_Fox_transl): a mode of
+        production, not a kind"
+  inel-selkup:        # census 2026-12-23: the coma's Genre on the 352 transcribed Communications
+    #                   (nar 205, flk 102, transl 27, song 13, conv 5); defined in the corpus
+    #                   documentation (coma key 1: flk folklore, nar narrative, song, transl "texts
+    #                   translated into Selkup from Russian", conv conversation)
+    facet: genre
+    map:
+      "flk": literary/narrative/tale             # 102 — folklore (the house fold)
+      "nar": literary/narrative                  # 205 — told first-person stories
+      "song": literary/poetry                    # 13 — songs
+    deliberate:
+      "transl": "27 — texts translated into Selkup from Russian (among them fifty short texts of
+        the Taz primer): a mode of production, not a kind"
+      "conv": "5 — recorded conversations: a speech situation, not a kind of text"

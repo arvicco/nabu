@@ -1,4 +1,4 @@
-pleias-french-books:   # P173-A, 02-sources row 408
+pleias-french-books:   # P173-A, 02-sources row 409
   adapter: Nabu::Adapters::PleiasFrenchBooks
   adopted: "2026-11-13"
   axes: [romance]   # French print to 1699 (census 2026-11-13: 166 books closing

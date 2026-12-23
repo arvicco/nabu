@@ -1,0 +1,26 @@
+giellalt-corpus:   # 02-sources row 673
+  adapter: Nabu::Adapters::GiellaltCorpus
+  adopted: "2026-12-23"
+  axes: [uralic]
+  wired: false     # flip after the first real sync is verified
+  sync_policy: manual   # maintained repositories; re-synced on a phase's word
+  # The GiellaLT corpora (Giellatekno, UiT The Arctic University of Norway,
+  # and Divvun, the Norwegian Sámi Parliament): the public "free part" of
+  # the project's text corpora, one GitHub repository per language under
+  # github.com/giellalt — North, Inari, South, Lule, Skolt, Kildin, Pite and
+  # Ume Sámi, Meänkieli and Kven. Mostly modern prose (parliament and state
+  # pages, laws, news, school and church texts, fiction, theses) with
+  # historical folders: the North Sámi Bible of 1895, the New Testaments of
+  # 1840 and 1850, Leem's sermon of 1757, 19th-century catechisms, postils,
+  # hymnals and newspapers; the Lule Sámi Låkkåmus samita of 1905–07;
+  # Borg's Inari tales of 1861. New family giellalt-xml: document =
+  # converted file (urn:nabu:giellalt-corpus:<lang>:<path>), passage =
+  # paragraph. FETCH: one sparse GitFetch per repo into
+  # canonical/giellalt-corpus/<repo>/, the converted/ tree only (the
+  # analysed/, tmx/ and spell-checker material stays out); one breaker over
+  # all repos, per-repo ledger pins. License: redistributable by GiellaLT's
+  # own statement (the free part of the corpus; no licence file) →
+  # attribution. EXPECTED FIRST SYNC: 23,217 converted files (census
+  # 2026-12-23) → 4 skipped by rule (two Wikipedia dumps, two spell-checker
+  # test texts) → ~23,213 documents; files with no non-empty paragraph
+  # quarantine.

@@ -1,4 +1,4 @@
-e84000:   # P48-2, 02-sources row 133
+e84000:   # P48-2, 02-sources row 132
   adapter: Nabu::Adapters::E84000
   adopted: "2026-07-28"
   # AXES NOTE (single-minter discipline): the row ALSO belongs to the

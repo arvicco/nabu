@@ -123,13 +123,15 @@ module Nabu
 
       # The entry ids whose indexed senses carry +folded+ whole, in id
       # order, at most +limit+ (the caller asks one past its cap to know
-      # the cap was passed).
-      def candidate_ids(fulltext, folded, languages: nil, limit: nil)
+      # the cap was passed). +ranked+ orders them by FTS5's bm25 rank
+      # instead — a short senses text that is mostly the word ("king")
+      # first — so a bounded read takes the likeliest definitions.
+      def candidate_ids(fulltext, folded, languages: nil, limit: nil, ranked: false)
         expression = match_expression(folded, languages: languages)
         return [] if expression.nil?
 
         dataset = fulltext[TABLE].where(Sequel.lit("dictionary_meanings MATCH ?", expression))
-                                 .order(:rowid).select(:rowid)
+                                 .order(ranked ? :rank : :rowid).select(:rowid)
         dataset = dataset.limit(limit) if limit
         dataset.select_map(:rowid)
       end

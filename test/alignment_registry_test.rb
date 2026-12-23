@@ -310,19 +310,33 @@ class AlignmentRegistryTest < Minitest::Test
     assert_equal 27, bohairic.document_urns.size
   end
 
-  # The CNTR witness layer: after the TAGNT amalgam, the Syriac SyrNT and
-  # the Wulfila Gothic edition, one single-document witness per CNTR
-  # manuscript (130 class 1 + 47 class 2 + 12 class 3), all on the default
-  # proiel-citation extractor (per-word citation_part tokens).
+  # The Robinson–Pierpont Byzantine text and Tischendorf's eighth edition
+  # follow the TAGNT amalgam: per-book Greek editions on the sblgnt stems.
+  def test_shipped_nt_work_carries_the_byzantine_and_tischendorf_editions
+    path = File.join(Nabu::Config::PROJECT_ROOT, "config", "alignments.yml")
+    witnesses = Nabu::AlignmentRegistry.load(path).work("nt").witnesses
+    byz = witnesses[17]
+    tisch = witnesses[18]
+    assert_equal ["RP Byzantine (2018)", "Tischendorf 8th"], [byz.label, tisch.label]
+    assert_equal [27, 27], [byz.document_urns.size, tisch.document_urns.size]
+    assert_equal "JOHN", byz.book_for("urn:nabu:rp-byzantine:john")
+    assert_equal "PHILEM", tisch.book_for("urn:nabu:tischendorf:phlm")
+  end
+
+  # The CNTR witness layer: after the TAGNT amalgam, the Byzantine and
+  # Tischendorf editions, the Syriac SyrNT and the Wulfila Gothic edition,
+  # one single-document witness per CNTR manuscript (130 class 1 + 47
+  # class 2 + 12 class 3), all on the default proiel-citation extractor
+  # (per-word citation_part tokens).
   def test_shipped_nt_work_carries_the_cntr_witnesses
     path = File.join(Nabu::Config::PROJECT_ROOT, "config", "alignments.yml")
     witnesses = Nabu::AlignmentRegistry.load(path).work("nt").witnesses
-    assert_equal "SyrNT (Syriac, SEDRA)", witnesses[17].label
-    assert_equal "Wulfila (Gothic, Streitberg)", witnesses[18].label, "the last edition witness before the CNTR layer"
-    cntr = witnesses.drop(19).first(189)
-    assert_equal(["Biblia Medieval "] * 2, witnesses.drop(19 + 189).first(2).map { |w| w.label[0, 16] },
+    assert_equal "SyrNT (Syriac, SEDRA)", witnesses[19].label
+    assert_equal "Wulfila (Gothic, Streitberg)", witnesses[20].label, "the last edition witness before the CNTR layer"
+    cntr = witnesses.drop(21).first(189)
+    assert_equal(["Biblia Medieval "] * 2, witnesses.drop(21 + 189).first(2).map { |w| w.label[0, 16] },
                  "the medieval Castilian manuscripts follow the CNTR layer")
-    assert(witnesses.drop(19 + 189 + 2).all? { |w| w.label.start_with?("IGNTP Eph ") },
+    assert(witnesses.drop(21 + 189 + 2).all? { |w| w.label.start_with?("IGNTP Eph ") },
            "the IGNTP Ephesians layer closes the work")
     assert(cntr.all? { |w| w.document_urn.start_with?("urn:nabu:cntr:") && w.extractor == "proiel-citation" })
     assert_equal ["CNTR P1", "urn:nabu:cntr:p1"], [cntr.first.label, cntr.first.document_urn]

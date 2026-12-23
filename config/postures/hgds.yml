@@ -1,0 +1,16 @@
+sources:
+  hgds:
+    lect: {posture: dates, note: "hu by date-band inference off each codex's printedDate
+        envelope — hu:old to 1526, hu:mid after (the registry's Hungarian ladder); envelopes
+        straddling 1526 ('beginning of the 16th century', the Érdy Codex's 1526) and the open
+        'before 1508' stay bare hu. Latin rubrics inside the sentences read hu (declared
+        coarse)"}
+    dating: {posture: dated, note: "every codex header's printedDate — years and ranges exactly,
+        century phrases by the thirds convention, 'before 1508' open below; :structured lane"}
+    places: {posture: unplaced, note: "the header's location field is empty in all 47 codices;
+        no place in the asset"}
+    script: {posture: implied, note: "Latin script, diplomatic transcription (ſ, ꝑ, ⁊, ǵ, ń and
+        the project's editorial brackets verbatim)"}
+    kind: {posture: unclassified, note: "upstream's one genre value is 'codices' — the carrier,
+        not a genre (legends, sermons, Bible translations, prayer books and convent rules mixed
+        across the 47); no finer label in the asset"}

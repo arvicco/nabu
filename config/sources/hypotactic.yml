@@ -2,6 +2,7 @@ hypotactic:
   adapter: Nabu::Adapters::Hypotactic
   adopted: "2026-07-24"
   kind: module   # P44-6: machinery-only — a METER enrichment instrument, zero catalog rows, up=module
+  function: "Greek metrical scansion annotated onto held verse"   # the site's holdings cell (no numbers)
   requires: [perseus-greek, first1k-greek]   # owner-ruled 2026-08-13 (option a,
                    # as recommended): the instrument joins urn:cts:greekLit:*
                    # documents both sources hold; the true relation is "any

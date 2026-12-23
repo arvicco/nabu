@@ -1,0 +1,21 @@
+mordvin-folk-poetry:
+  adapter: Nabu::Adapters::MordvinFolkPoetry
+  adopted: "2026-12-23"
+  axes: [uralic]
+  wired: true   # first sync verified 2026-12-23
+                 # emerald/fieldwork-and-early-literary-texts cone (8 files, 7.6 MB).
+                 # EXPECT 163 docs (8 volume documents + 131 songs of vol. I + 24 of
+                 # vol. V) / ~11,500 passages, 0 errored, README.md skipped by rule;
+                 # eyeball nabu show urn:nabu:mordvin-folk-poetry:sust77.t1 (the
+                 # Cyrillic and the German as annotations) and probe nabu search
+                 # "mastor-ava", then flip.
+  # Mordwinische Volksdichtung I–VIII (Finno-Ugrian Society, SUST 77, 81,
+  # 84, 91, 161, 162, 176, 178; 1938–1981): Mordvin folk poetry collected
+  # 1889–1912 by Paasonen, Zorin and others, in Paasonen's transcription
+  # with the printed German, as the EMERALD-FELT OCR text
+  # (github.com/rueter/emerald). Songs of vols. I and V are marked up with
+  # singer, locale, collector and date; 27 + 24 of them proofread
+  # (corrected-ocr), the rest uncorrected OCR (machine-ocr). LICENCE: no
+  # file; every proofread song's header states license="NC" → nc. Axis
+  # the Uralic desk.
+  sync_policy: manual

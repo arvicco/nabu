@@ -1,0 +1,20 @@
+sources:
+  erab:
+    # kind: machine-postured — the erab fold in kind_map.yml over the item's
+    # ZANR (metadata genre; empty = the database's default class, regilaul).
+    lect: {posture: codemap, note: "et on every text, vro where every place the song is tied to
+        (laul_koht: a parish with its county, or a county alone) lies in the South Estonian
+        area — the Mulgi, Tartu and Võru dialect parishes and Setomaa — resolving to et/vro
+        through the registry codemap's vro alias; a song with no place, or with northern and
+        southern places at once, stays et. The parish grain is coarse at the dialect border
+        (Kodavere, Kursi and the other northern Tartumaa parishes stay et, declared); the
+        songs of the settlements abroad (välismaa) stay et"}
+    dating: {posture: dated, note: "the normalized file's y year, the year of writing-down, on
+        the :structured lane, class-less; where y is 0 or empty the TMP date line's years
+        ('1872-1873' → 1872–1873); TMP rides raw"}
+    places: {posture: named, note: "LOC verbatim ('Maarja-Magdaleena khk., Saare v.') as place;
+        laul_koht's parishes and counties (kihelkond.csv, maakond.csv names) as parishes /
+        counties; no gazetteer ids"}
+    script: {posture: implied, note: "Latin script in the collectors' own orthography (the
+        old German-style spelling of the 19th-century hands kept), the archive's normalized
+        spelling beside each line as the normalized layer"}

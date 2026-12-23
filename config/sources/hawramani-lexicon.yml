@@ -5,7 +5,7 @@ hawramani-lexicon:
   # Kitāb al-ʿAin to the Tāj al-ʿArūs — beside lane-lexicon and
   # wiktionary-ar on the dictionary shelf.
   axes: [arabic]
-  wired: false   # flip after the first real sync is verified
+  wired: true
   sync_policy: manual   # a slowly edited site; a re-sync asks only for posts not yet held
   index_policy: deferred   # paced-crawl citizen: entries load per slice, the index runs once per wave (index refresh)
   # The Arabic Lexicon (arabiclexicon.hawramani.com, Ikram Hawramani): one

@@ -170,11 +170,11 @@ module MCP
 
     # -- definitions -----------------------------------------------------------
 
-    def test_definitions_lists_the_fourteen_tools_with_json_schemas
+    def test_definitions_lists_the_sixteen_tools_with_json_schemas
       defs = tools.definitions
       assert_equal(%w[nabu_search nabu_show nabu_concord nabu_align nabu_define nabu_etym
                       nabu_parallels nabu_cognates nabu_links nabu_char nabu_place nabu_signs
-                      nabu_clarify nabu_status],
+                      nabu_clarify nabu_entity nabu_lemma nabu_status],
                    defs.map { |d| d[:name] })
       defs.each do |definition|
         refute_empty definition[:description]
@@ -2538,6 +2538,27 @@ module MCP
       assert_equal 1, body.fetch("total")
       assert_equal %w[urn:d:young:1], concord_lemma_urns({ "century" => 2 })
       assert_equal %w[urn:d:old:1], concord_lemma_urns({ "date_basis" => "composition" })
+    end
+
+    # Past the pool (shrunk to one line) a lemma's total stays exact, the
+    # classes the tool holds out by default counted apart and taken off.
+    def test_concord_lemma_total_past_the_pool_is_exact_with_the_held_classes_off
+      seed_dated_lemma_corpus
+      private_doc = make_document(source: @private, urn: "urn:d:private", title: "Notes")
+      make_passage(private_doc, urn: "urn:d:private:1", text: "λέγειν", sequence: 0, lemmas: [%w[λέγω λέγειν]])
+      rebuild!
+      original = Nabu::Query::Concord.instance_method(:page)
+      Nabu::Query::Concord.define_method(:page) { |*args, **opts| original.bind_call(self, *args, **opts, pool: 1) }
+
+      body = payload(call("nabu_concord", { "lemma" => "λέγω" }))
+      assert_equal 1, body.fetch("rows").size
+      assert_equal 2, body.fetch("total"), "the private attestation is held out of the total too"
+      assert_equal false, body.fetch("total_bounded")
+      assert_match(/of 2 matching passages/, body.fetch("note"))
+      opted = payload(call("nabu_concord", { "lemma" => "λέγω", "include_restricted" => true }))
+      assert_equal 3, opted.fetch("total")
+    ensure
+      Nabu::Query::Concord.define_method(:page, original) if original
     end
 
     def test_concord_lemma_takes_the_place

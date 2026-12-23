@@ -1,0 +1,37 @@
+ID,Local_ID,Language_ID,Parameter_ID,Value,Form,Segments,Comment,Source,Cognacy,Loan,Graphemes,Profile
+yakumo-1_i-1,,yakumo,1_i,ku'ani,ku'ani,k u a n i,,Hattori1960,,,^ k u 'a n i $,default
+yakumo-3_we-1,,yakumo,3_we,ku'ani 'utár,ku'ani 'utár,k u a n i + u t á/a r,,Hattori1960,,,^ k u 'a n i + 'u t á r $,default
+yakumo-83_fire-1,,yakumo,83_fire,'apé,'apé,a p é/e,,Hattori1960,,,^ 'a p é $,default
+oshamambe-1_i-1,,oshamambe,1_i,ku'ani,ku'ani,k u a n i,,Hattori1960,,,^ k u 'a n i $,default
+oshamambe-83_fire-1,,oshamambe,83_fire,'apé,'apé,a p é/e,,Hattori1960,,,^ 'a p é $,default
+horobetsu-1_i-1,,horobetsu,1_i,káni,káni,k á/a n i,,Hattori1960,,,^ k á n i $,default
+horobetsu-83_fire-1,,horobetsu,83_fire,'apé,'apé,a p é/e,,Hattori1960,,,^ 'a p é $,default
+hiratori-1_i-1,,hiratori,1_i,káni,káni,k á/a n i,,Hattori1960,,,^ k á n i $,default
+hiratori-83_fire-1,,hiratori,83_fire,'apé,'apé,a p é/e,,Hattori1960,,,^ 'a p é $,default
+nukkibetsu-1_i-1,,nukkibetsu,1_i,Ku'áni,Ku'áni,k u á/a n i,,Hattori1960,,,^ K u 'á n i $,default
+nukkibetsu-83_fire-1,,nukkibetsu,83_fire,'apé,'apé,a p é/e,,Hattori1960,,,^ 'a p é $,default
+niikappu-1_i-1,,niikappu,1_i,Ku'áni,Ku'áni,k u á/a n i,,Hattori1960,,,^ K u 'á n i $,default
+niikappu-83_fire-1,,niikappu,83_fire,'apé,'apé,a p é/e,,Hattori1960,,,^ 'a p é $,default
+samani-1_i-1,,samani,1_i,Ku'áni,Ku'áni,k u á/a n i,,Hattori1960,,,^ K u 'á n i $,default
+samani-83_fire-1,,samani,83_fire,'apé,'apé,a p é/e,,Hattori1960,,,^ 'a p é $,default
+obihiro-1_i-1,,obihiro,1_i,Ku'áni,Ku'áni,k u á/a n i,,Hattori1960,,,^ K u 'á n i $,default
+obihiro-83_fire-1,,obihiro,83_fire,'apé,'apé,a p é/e,,Hattori1960,,,^ 'a p é $,default
+kushiro-1_i-1,,kushiro,1_i,Ku'áni,Ku'áni,k u á/a n i,,Hattori1960,,,^ K u 'á n i $,default
+kushiro-83_fire-1,,kushiro,83_fire,'apé,'apé,a p é/e,,Hattori1960,,,^ 'a p é $,default
+bihoro-1_i-1,,bihoro,1_i,Ku'áni,Ku'áni,k u á/a n i,,Hattori1960,,,^ K u 'á n i $,default
+bihoro-83_fire-1,,bihoro,83_fire,'apé,'apé,a p é/e,,Hattori1960,,,^ 'a p é $,default
+asahikawa-1_i-1,,asahikawa,1_i,Ku'áni,Ku'áni,k u á/a n i,,Hattori1960,,,^ K u 'á n i $,default
+asahikawa-83_fire-1,,asahikawa,83_fire,'apé,'apé,a p é/e,,Hattori1960,,,^ 'a p é $,default
+nayoro-1_i-1,,nayoro,1_i,Ku'áni,Ku'áni,k u á/a n i,,Hattori1960,,,^ K u 'á n i $,default
+nayoro-83_fire-1,,nayoro,83_fire,'apé,'apé,a p é/e,,Hattori1960,,,^ 'a p é $,default
+soya-83_fire-1,,soya,83_fire,'apé,'apé,a p é/e,,Hattori1960,,,^ 'a p é $,default
+soya-83_fire-2,,soya,83_fire,'únci,'únci,ú/u n c i,,Hattori1960,,,^ 'ú n c i $,default
+ochiho-83_fire-1,,ochiho,83_fire,'uɴci,'uɴci,u ɴ c i,,Hattori1960,,,^ 'u ɴ c i $,default
+tarantomari-83_fire-1,,tarantomari,83_fire,'unci,'unci,u n c i,,Hattori1960,,,^ 'u n c i $,default
+maoka-83_fire-1,,maoka,83_fire,'unci,'unci,u n c i,,Hattori1960,,,^ 'u n c i $,default
+shiraura-1_i-1,,shiraura,1_i,ku'ani,ku'ani,k u a n i,,Hattori1960,,,^ k u 'a n i $,default
+shiraura-83_fire-1,,shiraura,83_fire,'unci,'unci,u n c i,,Hattori1960,,,^ 'u n c i $,default
+raichishka-1_i-1,,raichishka,1_i,ku'ani,ku'ani,k u a n i,,Hattori1960,,,^ k u 'a n i $,default
+raichishka-83_fire-1,,raichishka,83_fire,'unci,'unci,u n c i,,Hattori1960,,,^ 'u n c i $,default
+nairo-1_i-3,,nairo,1_i,ku'ani,ku'ani,k u a n i,,Hattori1960,,,^ k u 'a n i $,default
+nairo-83_fire-1,,nairo,83_fire,'unci,'unci,u n c i,,Hattori1960,,,^ 'u n c i $,default

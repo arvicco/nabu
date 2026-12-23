@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: sea
   origin: generated
-  sources: "ban-wikisource dharma-campa dharma-javanese-texts dharma-khmer dharma-nusantara dharma-pyu jv-wikisource ms-wikisource obi-burmese ojw su-wikisource th-wikisource"
+  sources: "ban-wikisource dharma-campa dharma-javanese-texts dharma-khmer dharma-nusantara dharma-pyu jv-wikisource ms-wikisource obi-burmese ojw su-wikisource th-wikisource wiktionary-okz wiktionary-poz-pro"
 ---
 
 # The Southeast Asianist — the `sea` desk
@@ -35,6 +35,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `ojw` | OJW — the Old Javanese Wordnet (Moeljadi et al.) | attribution |
 | `su-wikisource` | Sundanese Wikisource — the dated 19th-century cone (prints to 1900 · the Carita Parahyangan) | attribution |
 | `th-wikisource` | Thai Wikisource — ประชุมพงศาวดาร (the Collected Chronicles, parts printed to BE 2473) | attribution |
+| `wiktionary-okz` | Wiktionary Old Khmer — kaikki.org machine-readable extract | attribution |
+| `wiktionary-poz-pro` | Wiktionary Proto-Malayo-Polynesian — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

@@ -1,0 +1,105 @@
+[
+      {
+            "id": "1",
+            "metadata": {
+                  "title_n": "palahanen maduƛen",
+                  "title_r": "Канатоходец и куница",
+                  "genre": "Сказание",
+                  "dialect": "хонохский",
+                  "author": "Герейханова Аминат А.",
+                  "interviewer": "Р. Ш. Каримова",
+                  "date": "01.01.2010",
+                  "source": "Каримова, Раисат Шихабудиновна 2014. ХъваршикIалыс фолʼклор = Хваршинский фольклор = Khwarshi folklore / Р. Ш. Каримова ; проф., д. Бернард Комри гIаммаб ред. лигу ; Макс Планкла цодокьо голлу эволюциони антропологийас ин-т ; [пер. текстов на рус. яз.: Г. Г. Гайдарбекова, Х. И. Магомедова ; пер. стихов З. Д. Магомедова]. — Лейпциг; МахIачхъала: АЛЕФ. — 535 с. — ISBN 978-5-4242-0194-3.; разбор - Я. Г. Тестелец"
+            },
+            "text": "раlаhаnеn mаduƛеn",
+            "segmented_text": "раlаhаn-еn mаduƛе-n",
+            "glossed_text": "канатоходец-ADD куница-ADD",
+            "length": 2,
+            "sentence_tree": "-",
+            "russian_text": "Канатоходец и куница",
+            "miscellaneous": "",
+            "tokens": [
+                  {
+                        "itoken": 1,
+                        "token": "раlаhаnеn",
+                        "lemma": "раlаhаn",
+                        "segmentation": "раlаhаn-еn",
+                        "gloss": "канатоходец-ADD",
+                        "tagsets": [
+                              [
+                                    "NOUN",
+                                    "Add=Yes",
+                                    "Case=Abs"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "канатоходец"
+                  },
+                  {
+                        "itoken": 2,
+                        "token": "mаduƛеn",
+                        "lemma": "mаduƛе",
+                        "segmentation": "mаduƛе-n",
+                        "gloss": "куница-ADD",
+                        "tagsets": [
+                              [
+                                    "NOUN",
+                                    "Add=Yes",
+                                    "Case=Abs"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "куница"
+                  }
+            ],
+            "constituents": [
+                  {
+                        "name": "-",
+                        "id": 1,
+                        "tags": [
+                              "NOUN",
+                              "Add=Yes",
+                              "Case=Abs"
+                        ],
+                        "tokens": [
+                              [
+                                    "раlаhаnеn"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "раlаhаnеn",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": 2,
+                        "tags": [
+                              "NOUN",
+                              "Add=Yes",
+                              "Case=Abs"
+                        ],
+                        "tokens": [
+                              [
+                                    "mаduƛеn"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "mаduƛеn",
+                        "length": 1
+                  }
+            ],
+            "url": "Webpage unspecified"
+      }
+]

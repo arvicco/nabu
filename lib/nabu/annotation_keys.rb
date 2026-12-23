@@ -82,6 +82,25 @@ module Nabu
   #     (the documents' Pahlavi transliteration beside the transcription the
   #     passage carries, line for line — the passage's own language; the
   #     four fixture documents, pre-crawl, not in the totals below)
+  #   kytexts               2,849 / 2,849        cyrillic
+  #     (each Kolyma Yukaghir sentence in the Cyrillic orthography beside
+  #     the Latin transcription the passage carries — the passage's own
+  #     language; the adapter's dry parse 2026-12-23, pre-sync, not in the
+  #     totals below),
+  #   hgds                  11 of 47 codices     normalized
+  #     (the project's hand-normalized modern spelling of each sentence,
+  #     the passage's own language; the adapter's dry parse 2026-12-23,
+  #     pre-sync, not in the totals below)
+  #   omagyar          47,849 / 48,304       normalized
+  #     (the same project's normalized words for the minor texts and the
+  #     New Testaments, joined per sentence or verse; the letters carry
+  #     none. Dry parse 2026-12-23, pre-sync, not in the totals below)
+  #   nytud-uralic          every sentence       ipa + cyrillic + transliteration
+  #     (the Budapest old-text databases' other renderings of each Udmurt,
+  #     Khanty and Nenets sentence beside the collector's transcription the
+  #     passage carries — IPA and the transliterations generic-folded, the
+  #     Cyrillic by the passage's own language; the adapter's dry parse
+  #     2026-12-23, 2,443 sentences, pre-sync, not in the totals below)
   #
   # 31 sources, 2,336,455 layer-bearing passages, 228.5 MB folded layer
   # text (a 194.7 MB lane, trial-built).
@@ -137,12 +156,16 @@ module Nabu
     #
     # The spelling layers — the same text in an editor's regularized,
     # normalized or diplomatic form, the passage's own language: cantus,
-    # ticha, grand-tour, ninjal-textdb normalized, emmo, memis.
+    # ticha, grand-tour, ninjal-textdb normalized, emmo, memis, and ERAB's
+    # normalized orthography (the archive's modern spelling of each runosong
+    # line; the vro passages fold by their own code).
     #
     # Notes in the passage's own language: CBETA's collation and phonetic
     # glosses (lzh), Sefaria's footnotes (English on the English
     # renderings, Hebrew on the Hebrew editions), the Suda translators'
     # notes on their own English, SuttaCentral's Pali variant readings,
+    # SKVR's editors' notes (mostly the line's variant readings, "#1†
+    # merehgi."),
     # the Statutes' marginal summaries and headings, the Hypatian
     # chronicle's witness readings, the prints' own margins (korpus16,
     # SENIE, Comenius, grand-tour's {place:, text:} objects, and the TCP
@@ -151,7 +174,8 @@ module Nabu
     # Notes in a DECLARED metalanguage: the editors' English (Sujato's
     # comments, CorPH's textual notes, the Coptic SCRIPTORIUM, OSHB and
     # OSTA transcribers' remarks), German (the Socinian letters'
-    # commentary on Latin, French and Italian letters). :generic where the
+    # commentary on Latin, French and Italian letters), Estonian (the ERAB
+    # archivists' notes, et also on the vro passages). :generic where the
     # metalanguage varies: Comenius' editorial notes (Czech on the Czech
     # editions, Dutch on the Dutch one — neither has fold rules, so
     # :generic is their exact fold and keeps the Latin passages' j/v rules
@@ -224,7 +248,14 @@ module Nabu
       "belgu" => [Spec.new(key: "transcription")],
       "dfhg" => [Spec.new(key: "witness", fold: :generic), Spec.new(key: "commentary", fold: :generic)],
       "ocp" => [Spec.new(key: "variants", field: "text")],
-      "openampd" => [Spec.new(key: "transliteration")]
+      "openampd" => [Spec.new(key: "transliteration")],
+      "kytexts" => [Spec.new(key: "cyrillic")],
+      "skvr" => [Spec.new(key: "notes")],
+      "erab" => [Spec.new(key: "normalized"), Spec.new(key: "notes", fold: "et")],
+      "hgds" => [Spec.new(key: "normalized")],
+      "omagyar" => [Spec.new(key: "normalized")],
+      "nytud-uralic" => [Spec.new(key: "ipa", fold: :generic), Spec.new(key: "cyrillic"),
+                         Spec.new(key: "transliteration", fold: :generic)]
     }.freeze
 
     # A layer must carry at least one letter: "*" anchors, bare verse

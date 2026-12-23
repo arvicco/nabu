@@ -2,6 +2,7 @@ pna:   # 02-sources row 311
   adapter: Nabu::Adapters::Pna
   adopted: "2026-10-28"
   kind: module   # person authority — zero document rows, the cbdb/dprr shape
+  function: "person authority of the Neo-Assyrian Empire, with attestations"   # the site's holdings cell (no numbers)
   axes: [cuneiform]
   wired: true    # first sync 2026-10-28 on census (17,387 persons ·
                    # 25,164 links · 4,188 texts; 149,045 co-occurrence

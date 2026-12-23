@@ -217,7 +217,13 @@ gold morphology.
 instantly: first and last attested century — each with the date's
 provenance class — a per-century frequency curve with the gold and
 silver tiers shown separately, top sources, and the dictionary
-entries for the form. The same rollups serve `nabu lang CODE --curve`
+entries for the form. Beside each century's count stands its rate per
+million lemmatized words of that language, century and tier, with the
+denominator printed next to it, and the same again by language stage
+(Koine, Classical Latin…) — so a century the library holds much of
+never reads as a century that used the word more; the card states what
+it counts as a word and how much of the language is dated
+(December 2026; the assistant reads it as `nabu_lemma`). The same rollups serve `nabu lang CODE --curve`
 (a language's attestation curve across the centuries) and
 `nabu lang --mixing` (the multilingual-documents census) — the
 demography questions as desk commands.

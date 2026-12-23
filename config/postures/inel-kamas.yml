@@ -1,0 +1,21 @@
+sources:
+  inel-kamas:
+    # kind machine-postured: config/kind_map.yml folds upstream's own genre code (the coma's
+    # Genre: flk, nar, song; misc declared deliberate).
+    lect: {posture: identity, note: "xas — the registry's Kamas anchor; every Communication of the
+        catalogue carries LanguageCode xas (155 of 155, census 2026-12-23). The corpus is of one
+        dialect (the coma's Dialect: Forest Kamas, 155 of 155; Subdialect Forest I), and the
+        registry draws no Kamas varieties; the Koibal branch is not in the corpus. Russian
+        sentences inside Plotnikova's recordings ride the CS and BOR tiers, never a lect claim"}
+    dating: {posture: dated, note: "the coma's Date of recording per text: 1914 (15), 1912 (2),
+        1964-1969 (117), 1964 (7), 1970 (14) — a year or a year range, one-year or ranged
+        envelopes, no class (when the text was recorded, not composed: Donner's folklore texts
+        are older than their 1912-1914 writing-down) — :structured lane"}
+    places: {posture: named, note: "the coma's Location per text: the recording Settlement
+        (Abalakovo 139, Tallinn 11, Tartu 3, Krasnoyarsk 2) with its own longitude/latitude pair
+        turned to WGS84 lat, lon, Region and Country beside; no gazetteer ids upstream. Tallinn and
+        Tartu are where Plotnikova was recorded on her visits to Estonia, not where Kamas was
+        spoken"}
+    script: {posture: implied, note: "the INEL Latin-based phonological transcription of Kamas
+        (ts/tx: ʔ, ŋ, ə, ĭ, ă, tʼ, ː for length); the stl tier carries Klumpp's Finno-Ugric
+        Transcription of Donner's manuscripts beside; translations in Latin and Cyrillic"}

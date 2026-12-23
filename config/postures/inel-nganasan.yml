@@ -1,0 +1,17 @@
+sources:
+  inel-nganasan:
+    # kind machine-postured: config/kind_map.yml folds upstream's own genre code (the coma's
+    # Genre: flkd, flks, flk, nar, song; conv and transl declared deliberate).
+    lect: {posture: identity, note: "nio — the registry's Nganasan anchor; every Communication of the
+        catalogue carries LanguageCode nio (census 2026-12-23). The coma's Dialect (Avam 233, Vadeyev
+        3 of the 236 transcribed texts) and Subdialect (Ust'-Avam, Volochanka) ride as facets; the
+        registry draws no Nganasan varieties, so the dialects stay a facet, not a lect claim"}
+    dating: {posture: dated, note: "the coma's Year of recording per text (220 of 236 a year,
+        1933-2019; 16 \"unknown\" mint nothing), one-year envelopes, no class — :structured lane"}
+    places: {posture: named, note: "the coma's Location per text: the recording Settlement (Ust'-Avam
+        105, Volochanka 68, Dudinka 20, Moscow 8, Leningrad 6 …) with its own LatLng pair, its
+        Russian name, Region and Country — 223 of 236; 13 name none. Moscow and Leningrad are
+        where speakers were recorded, not where Nganasan is spoken"}
+    script: {posture: implied, note: "the INEL Latin-based transcription of Nganasan (ts/tx: Ɂ, ə, ɨ,
+        ð, i͡a); the st tier keeps the Cyrillic of published sources, stl a phonetic rendering;
+        translations in Latin and Cyrillic"}

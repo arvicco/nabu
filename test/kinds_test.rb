@@ -774,6 +774,22 @@ class KindsTest < Minitest::Test
     end
   end
 
+  # The genres the Babylonian archives, the rest of the Astronomical
+  # Diaries and the Emesal liturgies bring that the map did not cover.
+  def test_shipped_oracc_folds_the_babylonian_archive_and_liturgy_genres
+    shipped = shipped_kinds
+    { ["oracc", "lunar text"] => ["scholarly/astronomy"],
+      ["oracc", "planetary text"] => ["scholarly/astronomy"],
+      ["oracc", "Goal-year text"] => ["scholarly/astronomy"],
+      %w[oracc Liturgy] => %w[hymn-prayer ritual/liturgy],
+      %w[oracc Receipt] => ["administrative/receipt"],
+      ["oracc", "Scholarly or scientific"] => ["scholarly"],
+      ["oracc", "Official or display"] => ["unknown"],
+      %w[oracc plan] => ["administrative"] }.each do |(slug, value), want|
+      assert_equal want, shipped.normalize(slug, value).sort, "#{slug} #{value.inspect}"
+    end
+  end
+
   # P116 R4 (owner-ruled 2026-10-10): the Bactrian corpus's own
   # six-genre CONTENTS list folds onto the ruled heads through the genre
   # facet (census 2026-10-10, 123 docs: 70 letters / 32 dated / 8

@@ -1,0 +1,802 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<basic-transcription>
+  <head>
+    <meta-information>
+      <project-name>Kamas</project-name>
+      <transcription-name>PKZ_196X_SU0220_rest2_misc</transcription-name>
+      <referenced-file url="" />
+      <ud-meta-information />
+      <comment />
+      <transcription-convention />
+    </meta-information>
+    <speakertable>
+      <speaker id="PKZ">
+        <abbreviation>PKZ</abbreviation>
+        <sex value="u" />
+        <languages-used />
+        <l1 />
+        <l2 />
+        <ud-speaker-information />
+        <comment />
+      </speaker>
+    </speakertable>
+  </head>
+  <basic-body>
+    <common-timeline>
+      <tli id="T0" time="0.06" type="appl" />
+      <tli id="T1" time="1.1042857142857143" type="appl" />
+      <tli id="T2" time="2.1485714285714286" type="appl" />
+      <tli id="T3" time="3.1928571428571426" type="appl" />
+      <tli id="T4" time="4.237142857142857" type="appl" />
+      <tli id="T5" time="5.281428571428571" type="appl" />
+      <tli id="T6" time="6.325714285714285" type="appl" />
+      <tli id="T7" time="7.37" type="appl" />
+      <tli id="T8" time="8.0125" type="appl" />
+      <tli id="T9" time="8.655" type="appl" />
+      <tli id="T10" time="9.2975" type="appl" />
+      <tli id="T11" time="9.94" type="appl" />
+      <tli id="T12" time="10.83" type="appl" />
+      <tli id="T13" time="11.757142857142858" type="appl" />
+      <tli id="T14" time="12.684285714285714" type="appl" />
+      <tli id="T15" time="13.611428571428572" type="appl" />
+      <tli id="T16" time="14.538571428571428" type="appl" />
+      <tli id="T17" time="15.465714285714286" type="appl" />
+      <tli id="T18" time="16.392857142857142" type="appl" />
+      <tli id="T19" time="17.32" type="appl" />
+      <tli id="T20" time="18.34" type="appl" />
+      <tli id="T21" time="19.2" type="appl" />
+      <tli id="T22" time="20.06" type="appl" />
+      <tli id="T23" time="20.92" type="appl" />
+      <tli id="T24" time="21.78" type="appl" />
+      <tli id="T25" time="22.64" type="appl" />
+      <tli id="T26" time="23.5" type="appl" />
+      <tli id="T27" time="25.32" type="appl" />
+      <tli id="T28" time="25.72" type="appl" />
+      <tli id="T29" time="26.365" type="appl" />
+      <tli id="T30" time="27.293" type="appl" />
+      <tli id="T31" time="28.221" type="appl" />
+      <tli id="T32" time="29.149" type="appl" />
+      <tli id="T33" time="30.076999999999998" type="appl" />
+      <tli id="T34" time="31.005" type="appl" />
+      <tli id="T35" time="31.4" type="appl" />
+      <tli id="T36" time="32.302499999999995" type="appl" />
+      <tli id="T37" time="33.205" type="appl" />
+      <tli id="T38" time="34.1075" type="appl" />
+      <tli id="T39" time="35.01" type="appl" />
+      <tli id="T40" time="35.14" type="appl" />
+      <tli id="T41" time="36.2025" type="appl" />
+      <tli id="T42" time="37.265" type="appl" />
+      <tli id="T43" time="38.3275" type="appl" />
+      <tli id="T44" time="39.39" type="appl" />
+      <tli id="T45" time="40.22" type="appl" />
+      <tli id="T46" time="41.43666666666667" type="appl" />
+      <tli id="T47" time="42.653333333333336" type="appl" />
+      <tli id="T48" time="43.870000000000005" type="appl" />
+      <tli id="T49" time="45.086666666666666" type="appl" />
+      <tli id="T50" time="46.303333333333335" type="appl" />
+      <tli id="T51" time="47.52" type="appl" />
+    </common-timeline>
+    <tier category="ref" display-name="ref" id="ref" speaker="PKZ" type="a">
+      <event end="T7" start="T0">PKZ_196X_SU0220_rest2_misc.001 (001)</event>
+      <event end="T11" start="T7">PKZ_196X_SU0220_rest2_misc.002 (002)</event>
+      <event end="T19" start="T12">PKZ_196X_SU0220_rest2_misc.003 (003)</event>
+      <event end="T26" start="T20">PKZ_196X_SU0220_rest2_misc.004 (004)</event>
+      <event end="T28" start="T27">PKZ_196X_SU0220_rest2_misc.005 (005)</event>
+      <event end="T34" start="T29">PKZ_196X_SU0220_rest2_misc.006 (006)</event>
+      <event end="T39" start="T35">PKZ_196X_SU0220_rest2_misc.007 (007)</event>
+      <event end="T44" start="T40">PKZ_196X_SU0220_rest2_misc.008 (008)</event>
+      <event end="T51" start="T45">PKZ_196X_SU0220_rest2_misc.009 (009)</event>
+    </tier>
+    <tier category="ts" display-name="ts" id="ts" speaker="PKZ" type="a">
+      <event end="T7" start="T0">Kros (n-) mămbi: "Šindinədə iʔ măŋgaʔ učitelʼ. </event>
+      <event end="T11" start="T7">Onʼiʔ učitelʼ šiʔ Kros. </event>
+      <event end="T19" start="T12">(Šindi-) šindinə dʼügən iʔ numəjleʔ šiʔ abam. </event>
+      <event end="T26" start="T20">Onʼiʔ (aba=) aba šiʔ, nʼuʔtən amnolaʔbə. </event>
+      <event end="T28" start="T27">((BRK)). </event>
+      <event end="T34" start="T29">Măn ugandə iʔgö šiʔnʼileʔ dʼăbaktərbiam. </event>
+      <event end="T39" start="T35">Jakše dʼăbaktərbiam, ej jakše? </event>
+      <event end="T44" start="T40">Iʔgö ugandə, kudaj dʼăbaktərbiam. </event>
+      <event end="T51" start="T45">Skaskaʔi dʼăbaktərbiam, zagatkaʔi dʼăbaktərbiam, bar dʼăbaktərbiam. </event>
+    </tier>
+    <tier category="tx" display-name="tx" id="tx" speaker="PKZ" type="t">
+      <event end="T1" start="T0">Kros </event>
+      <event end="T2" start="T1">(n-) </event>
+      <event end="T3" start="T2">mămbi: </event>
+      <event end="T4" start="T3">"Šindinədə </event>
+      <event end="T5" start="T4">iʔ </event>
+      <event end="T6" start="T5">măŋgaʔ </event>
+      <event end="T7" start="T6">učitelʼ. </event>
+      <event end="T8" start="T7">Onʼiʔ </event>
+      <event end="T9" start="T8">učitelʼ </event>
+      <event end="T10" start="T9">šiʔ </event>
+      <event end="T11" start="T10">Kros. </event>
+      <event end="T13" start="T12">(Šindi-) </event>
+      <event end="T14" start="T13">šindinə </event>
+      <event end="T15" start="T14">dʼügən </event>
+      <event end="T16" start="T15">iʔ </event>
+      <event end="T17" start="T16">numəjleʔ </event>
+      <event end="T18" start="T17">šiʔ </event>
+      <event end="T19" start="T18">abam. </event>
+      <event end="T21" start="T20">Onʼiʔ </event>
+      <event end="T22" start="T21">(aba=) </event>
+      <event end="T23" start="T22">aba </event>
+      <event end="T24" start="T23">šiʔ, </event>
+      <event end="T25" start="T24">nʼuʔtən </event>
+      <event end="T26" start="T25">amnolaʔbə. </event>
+      <event end="T28" start="T27">((BRK)). </event>
+      <event end="T30" start="T29">Măn </event>
+      <event end="T31" start="T30">ugandə </event>
+      <event end="T32" start="T31">iʔgö </event>
+      <event end="T33" start="T32">šiʔnʼileʔ </event>
+      <event end="T34" start="T33">dʼăbaktərbiam. </event>
+      <event end="T36" start="T35">Jakše </event>
+      <event end="T37" start="T36">dʼăbaktərbiam, </event>
+      <event end="T38" start="T37">ej </event>
+      <event end="T39" start="T38">jakše? </event>
+      <event end="T41" start="T40">Iʔgö </event>
+      <event end="T42" start="T41">ugandə, </event>
+      <event end="T43" start="T42">kudaj </event>
+      <event end="T44" start="T43">dʼăbaktərbiam. </event>
+      <event end="T46" start="T45">Skaskaʔi </event>
+      <event end="T47" start="T46">dʼăbaktərbiam, </event>
+      <event end="T48" start="T47">zagatkaʔi </event>
+      <event end="T49" start="T48">dʼăbaktərbiam, </event>
+      <event end="T50" start="T49">bar </event>
+      <event end="T51" start="T50">dʼăbaktərbiam. </event>
+    </tier>
+    <tier category="mb" display-name="mb" id="mb" speaker="PKZ" type="a">
+      <event end="T1" start="T0">kros</event>
+      <event end="T3" start="T2">măm-bi</event>
+      <event end="T4" start="T3">šindi-nə=də</event>
+      <event end="T5" start="T4">i-ʔ</event>
+      <event end="T6" start="T5">măŋ-gaʔ</event>
+      <event end="T7" start="T6">učitelʼ</event>
+      <event end="T8" start="T7">onʼiʔ</event>
+      <event end="T9" start="T8">učitelʼ</event>
+      <event end="T10" start="T9">šiʔ</event>
+      <event end="T11" start="T10">kros</event>
+      <event end="T13" start="T12">šindi</event>
+      <event end="T14" start="T13">šindi-nə</event>
+      <event end="T15" start="T14">dʼü-gən</event>
+      <event end="T16" start="T15">i-ʔ</event>
+      <event end="T17" start="T16">numəj-leʔ</event>
+      <event end="T18" start="T17">šiʔ</event>
+      <event end="T19" start="T18">aba-m</event>
+      <event end="T21" start="T20">onʼiʔ</event>
+      <event end="T22" start="T21">aba</event>
+      <event end="T23" start="T22">aba</event>
+      <event end="T24" start="T23">šiʔ</event>
+      <event end="T25" start="T24">nʼuʔtə-n</event>
+      <event end="T26" start="T25">amno-laʔbə</event>
+      <event end="T30" start="T29">măn</event>
+      <event end="T31" start="T30">ugandə</event>
+      <event end="T32" start="T31">iʔgö</event>
+      <event end="T33" start="T32">šiʔnʼileʔ</event>
+      <event end="T34" start="T33">dʼăbaktər-bia-m</event>
+      <event end="T36" start="T35">jakše</event>
+      <event end="T37" start="T36">dʼăbaktər-bia-m</event>
+      <event end="T38" start="T37">ej</event>
+      <event end="T39" start="T38">jakše</event>
+      <event end="T41" start="T40">iʔgö</event>
+      <event end="T42" start="T41">ugandə</event>
+      <event end="T43" start="T42">kudaj</event>
+      <event end="T44" start="T43">dʼăbaktər-bia-m</event>
+      <event end="T46" start="T45">skaska-ʔi</event>
+      <event end="T47" start="T46">dʼăbaktər-bia-m</event>
+      <event end="T48" start="T47">zagatka-ʔi</event>
+      <event end="T49" start="T48">dʼăbaktər-bia-m</event>
+      <event end="T50" start="T49">bar</event>
+      <event end="T51" start="T50">dʼăbaktər-bia-m</event>
+    </tier>
+    <tier category="mp" display-name="mp" id="mp" speaker="PKZ" type="a">
+      <event end="T1" start="T0">kroːs</event>
+      <event end="T3" start="T2">măn-bi</event>
+      <event end="T4" start="T3">šində-Tə=də</event>
+      <event end="T5" start="T4">e-ʔ</event>
+      <event end="T6" start="T5">măn-KAʔ</event>
+      <event end="T7" start="T6">učitelʼ</event>
+      <event end="T8" start="T7">onʼiʔ</event>
+      <event end="T9" start="T8">učitelʼ</event>
+      <event end="T10" start="T9">šiʔ</event>
+      <event end="T11" start="T10">kroːs</event>
+      <event end="T13" start="T12">šində</event>
+      <event end="T14" start="T13">šində-Tə</event>
+      <event end="T15" start="T14">tʼo-Kən</event>
+      <event end="T16" start="T15">e-ʔ</event>
+      <event end="T17" start="T16">numəj-lAʔ</event>
+      <event end="T18" start="T17">šiʔ</event>
+      <event end="T19" start="T18">aba-m</event>
+      <event end="T21" start="T20">onʼiʔ</event>
+      <event end="T22" start="T21">aba</event>
+      <event end="T23" start="T22">aba</event>
+      <event end="T24" start="T23">šiʔ</event>
+      <event end="T25" start="T24">nʼuʔdə-n</event>
+      <event end="T26" start="T25">amno-laʔbə</event>
+      <event end="T30" start="T29">măn</event>
+      <event end="T31" start="T30">ugaːndə</event>
+      <event end="T32" start="T31">iʔgö</event>
+      <event end="T33" start="T32">šiʔnʼileʔ</event>
+      <event end="T34" start="T33">tʼăbaktər-bi-m</event>
+      <event end="T36" start="T35">jakšə</event>
+      <event end="T37" start="T36">tʼăbaktər-bi-m</event>
+      <event end="T38" start="T37">ej</event>
+      <event end="T39" start="T38">jakšə</event>
+      <event end="T41" start="T40">iʔgö</event>
+      <event end="T42" start="T41">ugaːndə</event>
+      <event end="T43" start="T42">kudaj</event>
+      <event end="T44" start="T43">tʼăbaktər-bi-m</event>
+      <event end="T46" start="T45">skaska-jəʔ</event>
+      <event end="T47" start="T46">tʼăbaktər-bi-m</event>
+      <event end="T48" start="T47">zagatka-jəʔ</event>
+      <event end="T49" start="T48">tʼăbaktər-bi-m</event>
+      <event end="T50" start="T49">bar</event>
+      <event end="T51" start="T50">tʼăbaktər-bi-m</event>
+    </tier>
+    <tier category="ge" display-name="ge" id="ge" speaker="PKZ" type="a">
+      <event end="T1" start="T0">Christ.[NOM.SG]</event>
+      <event end="T3" start="T2">say-PST.[3SG]</event>
+      <event end="T4" start="T3">who-LAT=INDEF</event>
+      <event end="T5" start="T4">NEG.AUX-IMP.2SG</event>
+      <event end="T6" start="T5">say-CNG</event>
+      <event end="T7" start="T6">teacher.[NOM.SG]</event>
+      <event end="T8" start="T7">one.[NOM.SG]</event>
+      <event end="T9" start="T8">teacher.[NOM.SG]</event>
+      <event end="T10" start="T9">PRO2PL.NOM</event>
+      <event end="T11" start="T10">Christ.[NOM.SG]</event>
+      <event end="T13" start="T12">who.[NOM.SG]</event>
+      <event end="T14" start="T13">who-LAT</event>
+      <event end="T15" start="T14">earth-LOC</event>
+      <event end="T16" start="T15">NEG.AUX-IMP.2SG</event>
+      <event end="T17" start="T16">name-CNG</event>
+      <event end="T18" start="T17">PRO2PL.NOM</event>
+      <event end="T19" start="T18">father-POSS.1SG</event>
+      <event end="T21" start="T20">one.[NOM.SG]</event>
+      <event end="T22" start="T21">father</event>
+      <event end="T23" start="T22">father</event>
+      <event end="T24" start="T23">PRO2PL.GEN</event>
+      <event end="T25" start="T24">up-LOC.ADV</event>
+      <event end="T26" start="T25">live-DUR.[3SG]</event>
+      <event end="T30" start="T29">PRO1SG.NOM</event>
+      <event end="T31" start="T30">very</event>
+      <event end="T32" start="T31">many</event>
+      <event end="T33" start="T32">PRO2PL.ACC</event>
+      <event end="T34" start="T33">speak-PST-1SG</event>
+      <event end="T36" start="T35">good</event>
+      <event end="T37" start="T36">speak-PST-1SG</event>
+      <event end="T38" start="T37">NEG</event>
+      <event end="T39" start="T38">good</event>
+      <event end="T41" start="T40">many</event>
+      <event end="T42" start="T41">very</event>
+      <event end="T43" start="T42">God.[NOM.SG]</event>
+      <event end="T44" start="T43">speak-PST-1SG</event>
+      <event end="T46" start="T45">tale-PL</event>
+      <event end="T47" start="T46">speak-PST-1SG</event>
+      <event end="T48" start="T47">riddle-PL</event>
+      <event end="T49" start="T48">speak-PST-1SG</event>
+      <event end="T50" start="T49">all</event>
+      <event end="T51" start="T50">speak-PST-1SG</event>
+    </tier>
+    <tier category="gr" display-name="gr" id="gr" speaker="PKZ" type="a">
+      <event end="T1" start="T0">Христос.[NOM.SG]</event>
+      <event end="T3" start="T2">сказать-PST.[3SG]</event>
+      <event end="T4" start="T3">кто-LAT=INDEF</event>
+      <event end="T5" start="T4">NEG.AUX-IMP.2SG</event>
+      <event end="T6" start="T5">сказать-CNG</event>
+      <event end="T7" start="T6">учитель.[NOM.SG]</event>
+      <event end="T8" start="T7">один.[NOM.SG]</event>
+      <event end="T9" start="T8">учитель.[NOM.SG]</event>
+      <event end="T10" start="T9">PRO2PL.NOM</event>
+      <event end="T11" start="T10">Христос.[NOM.SG]</event>
+      <event end="T13" start="T12">кто.[NOM.SG]</event>
+      <event end="T14" start="T13">кто-LAT</event>
+      <event end="T15" start="T14">земля-LOC</event>
+      <event end="T16" start="T15">NEG.AUX-IMP.2SG</event>
+      <event end="T17" start="T16">называть-CNG</event>
+      <event end="T18" start="T17">PRO2PL.NOM</event>
+      <event end="T19" start="T18">отец-POSS.1SG</event>
+      <event end="T21" start="T20">один.[NOM.SG]</event>
+      <event end="T22" start="T21">отец</event>
+      <event end="T23" start="T22">отец</event>
+      <event end="T24" start="T23">PRO2PL.GEN</event>
+      <event end="T25" start="T24">вверх-LOC.ADV</event>
+      <event end="T26" start="T25">жить-DUR.[3SG]</event>
+      <event end="T30" start="T29">PRO1SG.NOM</event>
+      <event end="T31" start="T30">очень</event>
+      <event end="T32" start="T31">много</event>
+      <event end="T33" start="T32">PRO2PL.ACC</event>
+      <event end="T34" start="T33">говорить-PST-1SG</event>
+      <event end="T36" start="T35">хороший</event>
+      <event end="T37" start="T36">говорить-PST-1SG</event>
+      <event end="T38" start="T37">NEG</event>
+      <event end="T39" start="T38">хороший</event>
+      <event end="T41" start="T40">много</event>
+      <event end="T42" start="T41">очень</event>
+      <event end="T43" start="T42">бог.[NOM.SG]</event>
+      <event end="T44" start="T43">говорить-PST-1SG</event>
+      <event end="T46" start="T45">сказка-PL</event>
+      <event end="T47" start="T46">говорить-PST-1SG</event>
+      <event end="T48" start="T47">загадка-PL</event>
+      <event end="T49" start="T48">говорить-PST-1SG</event>
+      <event end="T50" start="T49">весь</event>
+      <event end="T51" start="T50">говорить-PST-1SG</event>
+    </tier>
+    <tier category="mc" display-name="mc" id="mc" speaker="PKZ" type="a">
+      <event end="T1" start="T0">propr.[n:case]</event>
+      <event end="T3" start="T2">v-v:tense.[v:pn]</event>
+      <event end="T4" start="T3">que-n:case=ptcl</event>
+      <event end="T5" start="T4">aux-v:mood.pn</event>
+      <event end="T6" start="T5">v-v:mood.pn</event>
+      <event end="T7" start="T6">n.[n:case]</event>
+      <event end="T8" start="T7">num.[n:case]</event>
+      <event end="T9" start="T8">n.[n:case]</event>
+      <event end="T10" start="T9">pers</event>
+      <event end="T11" start="T10">propr.[n:case]</event>
+      <event end="T13" start="T12">que.[n:case]</event>
+      <event end="T14" start="T13">que-n:case</event>
+      <event end="T15" start="T14">n-n:case</event>
+      <event end="T16" start="T15">aux-v:mood.pn</event>
+      <event end="T17" start="T16">v-v:pn</event>
+      <event end="T18" start="T17">pers</event>
+      <event end="T19" start="T18">n-n:case.poss</event>
+      <event end="T21" start="T20">num.[n:case]</event>
+      <event end="T22" start="T21">n</event>
+      <event end="T23" start="T22">n</event>
+      <event end="T24" start="T23">pers</event>
+      <event end="T25" start="T24">adv-n:case</event>
+      <event end="T26" start="T25">v-v&gt;v.[v:pn]</event>
+      <event end="T30" start="T29">pers</event>
+      <event end="T31" start="T30">adv</event>
+      <event end="T32" start="T31">quant</event>
+      <event end="T33" start="T32">pers</event>
+      <event end="T34" start="T33">v-v:tense-v:pn</event>
+      <event end="T36" start="T35">adj</event>
+      <event end="T37" start="T36">v-v:tense-v:pn</event>
+      <event end="T38" start="T37">ptcl</event>
+      <event end="T39" start="T38">adj</event>
+      <event end="T41" start="T40">quant</event>
+      <event end="T42" start="T41">adv</event>
+      <event end="T43" start="T42">n.[n:case]</event>
+      <event end="T44" start="T43">v-v:tense-v:pn</event>
+      <event end="T46" start="T45">n-n:num</event>
+      <event end="T47" start="T46">v-v:tense-v:pn</event>
+      <event end="T48" start="T47">n-n:num</event>
+      <event end="T49" start="T48">v-v:tense-v:pn</event>
+      <event end="T50" start="T49">quant</event>
+      <event end="T51" start="T50">v-v:tense-v:pn</event>
+    </tier>
+    <tier category="ps" display-name="ps" id="ps" speaker="PKZ" type="a">
+      <event end="T1" start="T0">propr</event>
+      <event end="T3" start="T2">v</event>
+      <event end="T4" start="T3">que</event>
+      <event end="T5" start="T4">aux</event>
+      <event end="T6" start="T5">v</event>
+      <event end="T7" start="T6">n</event>
+      <event end="T8" start="T7">num</event>
+      <event end="T9" start="T8">n</event>
+      <event end="T10" start="T9">pers</event>
+      <event end="T11" start="T10">propr</event>
+      <event end="T13" start="T12">que</event>
+      <event end="T14" start="T13">que</event>
+      <event end="T15" start="T14">n</event>
+      <event end="T16" start="T15">aux</event>
+      <event end="T17" start="T16">v</event>
+      <event end="T18" start="T17">pers</event>
+      <event end="T19" start="T18">n</event>
+      <event end="T21" start="T20">num</event>
+      <event end="T22" start="T21">n</event>
+      <event end="T23" start="T22">n</event>
+      <event end="T24" start="T23">pers</event>
+      <event end="T25" start="T24">adv</event>
+      <event end="T26" start="T25">v</event>
+      <event end="T30" start="T29">pers</event>
+      <event end="T31" start="T30">adv</event>
+      <event end="T32" start="T31">quant</event>
+      <event end="T33" start="T32">pers</event>
+      <event end="T34" start="T33">v</event>
+      <event end="T36" start="T35">adj</event>
+      <event end="T37" start="T36">v</event>
+      <event end="T38" start="T37">ptcl</event>
+      <event end="T39" start="T38">adj</event>
+      <event end="T41" start="T40">quant</event>
+      <event end="T42" start="T41">adv</event>
+      <event end="T43" start="T42">n</event>
+      <event end="T44" start="T43">v</event>
+      <event end="T46" start="T45">n</event>
+      <event end="T47" start="T46">v</event>
+      <event end="T48" start="T47">n</event>
+      <event end="T49" start="T48">v</event>
+      <event end="T50" start="T49">quant</event>
+      <event end="T51" start="T50">v</event>
+    </tier>
+    <tier category="SeR" display-name="SeR" id="SeR" speaker="PKZ" type="a">
+      <event end="T1" start="T0">np.h:A</event>
+      <event end="T4" start="T3">pro.h:R</event>
+      <event end="T5" start="T4">0.2.h:A</event>
+      <event end="T7" start="T6">np.h:Th</event>
+      <event end="T14" start="T13">pro.h:R</event>
+      <event end="T15" start="T14">np:L</event>
+      <event end="T16" start="T15">0.2.h:A</event>
+      <event end="T18" start="T17">pro.h:Poss</event>
+      <event end="T19" start="T18">np.h:Th</event>
+      <event end="T24" start="T23">pro.h:Poss</event>
+      <event end="T25" start="T24">adv:L</event>
+      <event end="T26" start="T25">0.3:E</event>
+      <event end="T30" start="T29">pro.h:A</event>
+      <event end="T33" start="T32">pro.h:R</event>
+      <event end="T37" start="T36">0.1.h:A</event>
+      <event end="T43" start="T42">np:R</event>
+      <event end="T44" start="T43">0.1.h:A</event>
+      <event end="T46" start="T45">np:Th</event>
+      <event end="T47" start="T46">0.1.h:A</event>
+      <event end="T48" start="T47">np:Th</event>
+      <event end="T49" start="T48">0.1.h:A</event>
+      <event end="T50" start="T49">np:Th</event>
+      <event end="T51" start="T50">0.1.h:A</event>
+    </tier>
+    <tier category="SyF" display-name="SyF" id="SyF" speaker="PKZ" type="a">
+      <event end="T1" start="T0">np.h:S</event>
+      <event end="T3" start="T2">v:pred</event>
+      <event end="T5" start="T4">v:pred 0.2.h:S</event>
+      <event end="T7" start="T6">np.h:O</event>
+      <event end="T9" start="T8">np.h:S</event>
+      <event end="T11" start="T10">n:pred</event>
+      <event end="T16" start="T15">v:pred 0.2.h:S</event>
+      <event end="T19" start="T18">np.h:O</event>
+      <event end="T23" start="T22">n:pred</event>
+      <event end="T24" start="T23">pro.h:S</event>
+      <event end="T26" start="T25">v:pred 0.3:S</event>
+      <event end="T30" start="T29">pro.h:S</event>
+      <event end="T33" start="T32">pro.h:O</event>
+      <event end="T34" start="T33">v:pred</event>
+      <event end="T37" start="T36">v:pred 0.1.h:S</event>
+      <event end="T38" start="T37">ptcl.neg</event>
+      <event end="T44" start="T43">v:pred 0.1.h:S</event>
+      <event end="T46" start="T45">np:O</event>
+      <event end="T47" start="T46">v:pred 0.1.h:S</event>
+      <event end="T48" start="T47">np:O</event>
+      <event end="T49" start="T48">v:pred 0.1.h:S</event>
+      <event end="T50" start="T49">np:O</event>
+      <event end="T51" start="T50">v:pred 0.1.h:S</event>
+    </tier>
+    <tier category="IST" display-name="IST" id="IST" speaker="PKZ" type="a" />
+    <tier category="BOR" display-name="BOR" id="BOR" speaker="PKZ" type="a">
+      <event end="T1" start="T0">TURK:cult</event>
+      <event end="T4" start="T3">TURK:gram(INDEF)</event>
+      <event end="T7" start="T6">RUS:cult</event>
+      <event end="T9" start="T8">RUS:cult</event>
+      <event end="T11" start="T10">TURK:cult</event>
+      <event end="T19" start="T18">TURK:core</event>
+      <event end="T22" start="T21">TURK:core</event>
+      <event end="T23" start="T22">TURK:core</event>
+      <event end="T34" start="T33">%TURK:core</event>
+      <event end="T36" start="T35">TURK:core</event>
+      <event end="T37" start="T36">%TURK:core</event>
+      <event end="T39" start="T38">TURK:core</event>
+      <event end="T44" start="T43">%TURK:core</event>
+      <event end="T46" start="T45">RUS:cult</event>
+      <event end="T47" start="T46">%TURK:core</event>
+      <event end="T48" start="T47">RUS:cult</event>
+      <event end="T49" start="T48">%TURK:core</event>
+      <event end="T50" start="T49">TURK:core</event>
+      <event end="T51" start="T50">%TURK:core</event>
+      <event end="T43" start="T42">TURK:cult</event>
+    </tier>
+    <tier category="BOR-Phon" display-name="BOR-Phon" id="BOR-Phon" speaker="PKZ" type="a" />
+    <tier category="BOR-Morph" display-name="BOR-Morph" id="BOR-Morph" speaker="PKZ" type="a">
+      <event end="T46" start="T45">dir:infl</event>
+      <event end="T48" start="T47">dir:infl</event>
+    </tier>
+    <tier category="CS" display-name="CS" id="CS" speaker="PKZ" type="a" />
+    <tier category="ExLocPoss" display-name="ExLocPoss" id="ExLocPoss" speaker="PKZ" type="a">
+      <event end="T24" start="T20">Poss:Zero.Aff</event>
+    </tier>
+    <tier category="fr" display-name="fr" id="fr" speaker="PKZ" type="a">
+      <event end="T7" start="T0">Христос сказал: «Не называйте никого учителем.</event>
+      <event end="T11" start="T7">Ваш единственный учитель Христос.</event>
+      <event end="T19" start="T12">Не называйте никого на земле "мой отец".</event>
+      <event end="T26" start="T20">Один отец у вас, [который] живёт на небесах».</event>
+      <event end="T34" start="T29">Я с вами очень много говорила.</event>
+      <event end="T39" start="T35">Хорошо я говорила, плохо?</event>
+      <event end="T44" start="T40">Очень много, я говорила с Богом.</event>
+      <event end="T51" start="T45">Сказки рассказывала, загадки рассказывала, обо всём рассказывала.</event>
+    </tier>
+    <tier category="fe" display-name="fe" id="fe" speaker="PKZ" type="a">
+      <event end="T7" start="T0">Christ said: “Don't call anyone teacher. </event>
+      <event end="T11" start="T7">Your only teacher ist Christ.</event>
+      <event end="T19" start="T12">Don't call anyone on earth "my father".</event>
+      <event end="T26" start="T20">You have one father, [he] lives in heaven.”</event>
+      <event end="T34" start="T29">I spoke with you very much.</event>
+      <event end="T39" start="T35">Was I speaking good or not?</event>
+      <event end="T44" start="T40">Very much; I spoke to God.</event>
+      <event end="T51" start="T45">I told tales, I told riddles, I told everything.</event>
+    </tier>
+    <tier category="fg" display-name="fg" id="fg" speaker="PKZ" type="a">
+      <event end="T7" start="T0">Christus sagte: „Nenne niemanden Lehrer.</event>
+      <event end="T11" start="T7">Du hast einen Lehrer, Christus.</event>
+      <event end="T19" start="T12">Nenne niemanden auf der Erde "meinen Vater".</event>
+      <event end="T26" start="T20">Du hast einen Vater, [er] lebt im Himmel.“</event>
+      <event end="T34" start="T29">Ich habe sehr viel mit dir gesprochen.</event>
+      <event end="T39" start="T35">Habe ich gut gesprochen oder nicht?</event>
+      <event end="T44" start="T40">Sehr viel, ich habe zu Gott gesprochen.</event>
+      <event end="T51" start="T45">Ich habe Märchen erzählt, ich habe Rätsel erzählt, ich habe alles erzählt.</event>
+    </tier>
+    <tier category="nt" display-name="nt" id="nt" speaker="PKZ" type="a" />
+  </basic-body>
+  <tierformat-table>
+    <timeline-item-format absolute-time-format="time" miliseconds-digits="1" show-every-nth-absolute="1" show-every-nth-numbering="1" />
+    <tier-format tierref="mb">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="ts">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">#R00G99B33</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="CS">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="ref">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="fr">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">#RccG00B00</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="TIE0">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="BOR-Phon">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="fg">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="SeR">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="fe">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">blue</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="SyF">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="BOR-Morph">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="gr">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="BOR">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="ps">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="mp">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="IST">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="ge">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="tx">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">#R00G00B99</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="nt">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="mc">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+  </tierformat-table>
+</basic-transcription>
+

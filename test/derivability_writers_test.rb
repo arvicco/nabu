@@ -428,7 +428,14 @@ class DerivabilityWritersTest < Minitest::Test
   # adapters/openampd and adapters/cab_manuscripts each write their
   # collection listing (map/, tmp then rename) and the fetched documents
   # into their own canonical dir inside Adapter#fetch, on the paced-crawl
-  # rail — the hab_edoc_fetch law kind. adapters/digital_mishnah_tosefta
+  # rail — the hab_edoc_fetch law kind; adapters/ecg likewise writes its
+  # list page (browse.html) and the fetched records (xml/<id>.xml), each
+  # tmp then rename, into canonical/ecg/ on the same rail.
+  # adapters/nytud_uralic writes each collection's directory listing
+  # (<collection>/listing.html) and the merged text files it names, each
+  # tmp then rename, into canonical/nytud-uralic/ inside Adapter#fetch —
+  # the same law kind, one pass, never deleting.
+  # adapters/digital_mishnah_tosefta
   # writes ONE file, canonical/digital-mishnah-tosefta/digital-mishnah.pin.json
   # (the commit of the sibling clone it reads), inside Adapter#fetch — the
   # corpus_coranicum_clone law kind.
@@ -437,6 +444,11 @@ class DerivabilityWritersTest < Minitest::Test
   # when its bytes change) inside Adapter#fetch, declared in the adapter's
   # materialized_paths — the ben_yehuda_period_fetch law kind, a pinned
   # sidecar beside the git tree.
+  # The mitra-parallel adapter gunzips its three pinned direction files
+  # into canonical/mitra-parallel/ndjson/<direction>.ndjson (a .partial
+  # then a rename) inside Adapter#fetch, declared in the adapter's
+  # materialized_paths — the same law kind: a verbatim unpacking of the
+  # fetched asset beside it.
   # The census sees renames and removals too (a moved or deleted file
   # changes persistent state as surely as a written one), so these are
   # named as well: vectors_home renames the semantic vectors store and
@@ -505,7 +517,9 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/hrcak_marulana_fetch.rb
     nabu/fetch/hab_edoc_fetch.rb nabu/adapters/glossga_fetch.rb
     nabu/adapters/openampd.rb nabu/adapters/cab_manuscripts.rb nabu/adapters/digital_mishnah_tosefta.rb
+    nabu/adapters/ecg.rb nabu/adapters/nytud_uralic.rb
     nabu/adapters/corpus_coranicum_clone.rb
+    nabu/adapters/mitra_parallel.rb
     nabu/adapters/wiktextract.rb nabu/adapters/wiktextract_shelf.rb
     nabu/adapters/sefaria_lexicon.rb nabu/fetch/sefaria_lexicon_fetch.rb
     nabu/fetch/sefaria_fetch.rb nabu/fetch/titus_fetch.rb nabu/url_download.rb

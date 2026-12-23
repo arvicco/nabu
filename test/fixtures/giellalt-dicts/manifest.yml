@@ -1,0 +1,46 @@
+# Nabu fixture manifest (the fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: giellalt-dicts
+adapter_test: null
+retrieved: "2026-12-23"
+files:
+  - path: "dict-fin-liv/src/N_finliv.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-fin-liv/main/src/N_finliv.xml
+    whole: false
+    trim: "17 of 12,939 entries: the first three and every entry whose Livonian side is dek or drīv"
+  - path: "dict-lav-liv/README.md"
+    url: https://raw.githubusercontent.com/giellalt/dict-lav-liv/main/README.md
+    whole: true
+    trim: "none (rejected-grain specimen)"
+  - path: "dict-lav-liv/dtd/lavliv.dtd"
+    url: https://raw.githubusercontent.com/giellalt/dict-lav-liv/main/dtd/lavliv.dtd
+    whole: true
+    trim: "none (rejected-grain specimen)"
+  - path: "dict-lav-liv/src/particles_lavliv.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-lav-liv/main/src/particles_lavliv.xml
+    whole: true
+    trim: "none"
+  - path: "dict-olo-rus/src/Num_olorus.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-olo-rus/main/src/Num_olorus.xml
+    whole: true
+    trim: "none"
+  - path: "dict-rus-olo/inc/misc_incoming_rusolo.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-rus-olo/main/inc/misc_incoming_rusolo.xml
+    whole: false
+    trim: "entries 0, 1 and 4"
+  - path: "dict-rus-olo/src/A_rusolo.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-rus-olo/main/src/A_rusolo.xml
+    whole: false
+    trim: "3 of 3,278 entries"
+  - path: "dict-rus-vep/inc/V_rusvep.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-rus-vep/main/inc/V_rusvep.xml
+    whole: false
+    trim: "4 of 704 entries"
+  - path: "dict-rus-vot/src/CC_rusvot.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-rus-vot/main/src/CC_rusvot.xml
+    whole: true
+    trim: "none"
+  - path: "dict-vot-rus/src/Num_votrus.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-vot-rus/main/src/Num_votrus.xml
+    whole: true
+    trim: "none"

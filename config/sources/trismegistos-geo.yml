@@ -2,6 +2,7 @@ trismegistos-geo:
   adapter: Nabu::Adapters::TrismegistosGeo
   adopted: "2026-08-08"
   kind: module   # P63-1: machinery-only — a gazetteer instrument, zero document rows, up=module
+  function: "Trismegistos ancient-world gazetteer — the tm: place lane"   # the site's holdings cell (no numbers)
   axes: [epigraphy]
   wired: true    # channel verified (first fetch landed; canonical present). `--all`
                    # participation is governed by kind + sync_policy, NEVER by wired

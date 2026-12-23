@@ -2,6 +2,7 @@ itkc-catalog:   # 02-sources row 277
   adapter: Nabu::Adapters::ItkcCatalog
   adopted: "2026-10-19"
   kind: module   # machinery-only — a bibliographic author-era instrument, zero document rows
+  function: "Korean classics catalogue — author lifespans and print years"   # the site's holdings cell (no numbers)
   axes: [korean]
   wired: true    # first sync verified 2026-10-20 (1,540 author-catalog records: MO 1,259 / GO 257 / KP 24)
   sync_policy: manual

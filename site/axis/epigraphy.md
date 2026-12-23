@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 55 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 56 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
@@ -31,6 +31,7 @@ A source wears every desk it serves — these 55 answer this desk. Holdings are 
 | `dharma-pyu` | texts | attribution | wired · auto | 145 docs / 629 passages |
 | `dharma-tamil` | texts | attribution | wired · auto | 1,275 docs / 18,133 passages |
 | `dio-epidoc` | inscriptions | attribution | wired · manual | 978 docs / 2,699 passages |
+| `ecg` | texts | nc | wired · manual | 914 docs / 2,663 passages |
 | `edb` | texts | nc | wired · frozen | 40,760 docs / 97,861 passages |
 | `edcs` | inscriptions | attribution | wired · frozen | 513,781 docs / 513,781 passages |
 | `edh` | inscriptions | attribution | wired · frozen | 81,881 docs / 406,306 passages |
@@ -48,7 +49,7 @@ A source wears every desk it serves — these 55 answer this desk. Holdings are 
 | `lexlep` | inscriptions | nc | wired · manual | 494 docs / 570 passages |
 | `lexlep-words` | dictionary | nc | wired · manual | 627 entries |
 | `memis` | inscriptions | attribution | wired · manual | 51 docs / 473 passages |
-| `nabu-places` | feature module | attribution | wired · manual | nothing held yet |
+| `nabu-places` | feature module | attribution | wired · manual | place-decisions registry — which gazetteer place a source's name denotes |
 | `nrich-geumseokmun` | texts | attribution | wired · manual | 12,479 docs / 248,490 passages |
 | `obi-burmese` | texts | attribution | wired · manual | 1,121 docs / 25,238 passages |
 | `ociana` | inscriptions | research_private | wired · frozen | 36,794 docs / 36,794 passages |
@@ -59,7 +60,7 @@ A source wears every desk it serves — these 55 answer this desk. Holdings are 
 | `paramara` | texts | attribution | wired · manual | 114 docs / 2,373 passages |
 | `pathyris-topography` | texts | attribution | wired · manual | 82 docs / 374 passages |
 | `pgp-geniza` | texts | nc | wired · manual | 9,848 docs / 303,860 passages |
-| `pleiades` | feature module | attribution | wired · manual | nothing held yet |
+| `pleiades` | feature module | attribution | wired · manual | ancient-world gazetteer behind nabu place and the findspot line |
 | `riig` | inscriptions | attribution | wired · manual | 495 docs / 1,357 passages |
 | `rundata` | inscriptions | odbl | wired · manual | 30,647 docs / 30,645 passages |
 | `runesdb` | texts | attribution | wired · manual | 983 docs / 1,981 passages |
@@ -68,12 +69,12 @@ A source wears every desk it serves — these 55 answer this desk. Holdings are 
 | `sii-clean` | texts | attribution | wired · auto | 18,903 docs / 318,689 passages |
 | `tir` | inscriptions | nc | wired · manual | 389 docs / 434 passages |
 | `tlhdig` | tablets | attribution | wired · manual | 25,287 docs / 433,762 passages |
-| `trismegistos` | feature module | attribution | wired · manual | nothing held yet |
-| `trismegistos-geo` | feature module | attribution | wired · manual | nothing held yet |
-| `ucd` | feature module | open | wired · manual | nothing held yet |
+| `trismegistos` | feature module | attribution | wired · manual | concordance resolving Trismegistos references across corpora |
+| `trismegistos-geo` | feature module | attribution | wired · manual | Trismegistos ancient-world gazetteer — the tm: place lane |
+| `ucd` | feature module | open | wired · manual | Unicode character identity — names, categories, numeric values |
 | `usep` | texts | nc | wired · manual | 3,993 docs / 11,205 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `lat` 768,154 · `grc` 103,865 · `xna` 36,758 · `eng` 32,506 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,706 · `xcl` 7,152 · `ett` 6,313 · `lzh` 6,284 … and 115 more (`nabu axis epigraphy` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `lat` 768,156 · `grc` 103,977 · `xna` 36,758 · `eng` 32,584 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,706 · `xcl` 7,159 · `ett` 6,313 · `lzh` 6,284 … and 117 more (`nabu axis epigraphy` lists all).
 
 ## The desk's instruments
 
@@ -147,4 +148,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

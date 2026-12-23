@@ -45,6 +45,11 @@ Metrics/BlockLength:
   Enabled: false
 Metrics/ClassLength:
   Enabled: false
+# The per-source registries (MetadataDates::SHAPES and its kin) are
+# deliberate literal tables, one row per source; they outgrow the
+# default 250-item threshold as sources are added.
+Metrics/CollectionLiteralLength:
+  Enabled: false
 Metrics/CyclomaticComplexity:
   Enabled: false
 Metrics/MethodLength:

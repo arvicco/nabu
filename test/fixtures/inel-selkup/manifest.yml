@@ -1,0 +1,51 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Every file is a member of ONE repository zip (no per-file URL), so every
+# entry is refetchable: false; the zip directory's sha256 pin lives on the adapter.
+source: inel-selkup
+adapter_test:
+retrieved: '2026-12-23'
+files:
+- path: flk/KAI_1965_OldWitch_flk/KAI_1965_OldWitch_flk.exb
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 9754 zip (https://www.fdr.uni-hamburg.de/api/files/c55a7c68-a103-4691-bff0-984d36bd015c/selkup-2.0-noaudio.zip)
+    — no per-file URL
+- path: nar/PVD_1964_Lice_nar/PVD_1964_Lice_nar.exb
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 9754 zip (https://www.fdr.uni-hamburg.de/api/files/c55a7c68-a103-4691-bff0-984d36bd015c/selkup-2.0-noaudio.zip)
+    — no per-file URL
+- path: nar/PVD_1964_Lice_nar/PVD_1964_Lice_nar_s.exs
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 9754 zip (https://www.fdr.uni-hamburg.de/api/files/c55a7c68-a103-4691-bff0-984d36bd015c/selkup-2.0-noaudio.zip)
+    — no per-file URL
+- path: nar/PVD_1964_Lice_nar/PVD_1964_Lice_nar_tei.xml
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 9754 zip (https://www.fdr.uni-hamburg.de/api/files/c55a7c68-a103-4691-bff0-984d36bd015c/selkup-2.0-noaudio.zip)
+    — no per-file URL
+- path: nar/SGP_196X_Cow_nar/SGP_196X_Cow_nar.exb
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 9754 zip (https://www.fdr.uni-hamburg.de/api/files/c55a7c68-a103-4691-bff0-984d36bd015c/selkup-2.0-noaudio.zip)
+    — no per-file URL
+- path: selkup.coma
+  whole: false
+  trim: a documented cut (README.md) — four Communications and their Speakers
+  refetchable: false
+  reason: a member of the record 9754 zip (https://www.fdr.uni-hamburg.de/api/files/c55a7c68-a103-4691-bff0-984d36bd015c/selkup-2.0-noaudio.zip)
+    — no per-file URL
+- path: song/PFN_1964_Lovesong_song/PFN_1964_Lovesong_song.flextext
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 9754 zip (https://www.fdr.uni-hamburg.de/api/files/c55a7c68-a103-4691-bff0-984d36bd015c/selkup-2.0-noaudio.zip)
+    — no per-file URL

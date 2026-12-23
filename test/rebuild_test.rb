@@ -269,7 +269,12 @@ class RebuildTest < Minitest::Test
                   "lect facets", "dictionary stats", "derge titles", "aes titles", "works", "artifact scripts",
                   "source stats", "fulltext index", "lemma rollups", "links", "analyze",
                   "lects wal checkpoint"],
-                 stages
+                 stages.grep_v(/\Afulltext index — /)
+    inside = stages.grep(/\Afulltext index — /)
+    assert_equal "fulltext index — passages of corpus, from passage 1", inside.first,
+                 "the index stage names the source its passage pass writes"
+    after = inside.count { |label| label.include?("after the passages") }
+    assert_equal Nabu::Store::Indexer::AFTER_PASSAGES.size, after, "and every sub-stage after the passages"
   end
 
   def test_progress_reporter_stage_is_nil_safe

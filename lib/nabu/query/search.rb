@@ -1153,7 +1153,24 @@ module Nabu
       end
 
       def catalog_count(passage_ids, filters)
-        visible_passages(**filters).where(Sequel[:passages][:id] => passage_ids).count
+        id_probe(passage_ids, **filters).count
+      end
+
+      # Every catalog read of text search (the window, the filtered walk,
+      # the count, --scan, --exact/--word) probes ids the full-text match
+      # already chose. A catalog-side --lang (an index without the
+      # language column) must not choose that probe's plan: under the live
+      # language-index statistics `language IN (…)` looked cheaper than
+      # the primary key. The conjunct stays, unindexable
+      # (CatalogJoin#probed_language); #browse, which has no ids, keeps
+      # the plain one.
+      def id_probe(passage_ids, lang: nil, **filters)
+        dataset = visible_passages(lang: nil, **filters).where(Sequel[:passages][:id] => passage_ids)
+        lang ? dataset.where(probed_language(lang)) : dataset
+      end
+
+      def catalog_rows(passage_ids, **filters)
+        id_probe(passage_ids, **filters).select(*catalog_columns).all
       end
 
       # One FTS count over the MATCH (+index_match+ composed) — the

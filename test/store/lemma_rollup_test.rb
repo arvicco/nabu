@@ -15,7 +15,7 @@ module Store
   class LemmaRollupTest < Minitest::Test
     include StoreTestDB
 
-    TABLES = %i[lemma_rollup language_curve language_mix].freeze
+    TABLES = %i[lemma_rollup language_curve language_mix lemma_denominators].freeze
 
     def setup
       @dir = Dir.mktmpdir("nabu-rollup")
@@ -102,15 +102,17 @@ module Store
 
     def test_migration_mints_the_three_rollup_tables_with_their_natural_keys
       assert_equal %i[lemma language century basis grade source_id occurrences documents
-                      occurrences_once documents_once],
+                      occurrences_once documents_once stage],
                    @catalog.schema(:lemma_rollup).map(&:first)
+      assert_equal %i[language century basis stage grade source_id attestations attestations_once],
+                   @catalog.schema(:lemma_denominators).map(&:first)
       assert_equal %i[language century basis source_id documents passages],
                    @catalog.schema(:language_curve).map(&:first)
       assert_equal %i[document_id source_id urn languages language_count switches],
                    @catalog.schema(:language_mix).map(&:first)
       key = @catalog.indexes(:lemma_rollup).fetch(:lemma_rollup_key)
       assert key[:unique]
-      assert_equal %i[lemma language century basis grade source_id], key[:columns]
+      assert_equal %i[lemma language century basis stage grade source_id], key[:columns]
       assert(@catalog.indexes(:language_mix).values.any? do |index|
         index[:columns] == [:document_id] && index[:unique]
       end)
@@ -307,7 +309,8 @@ module Store
       stages = []
       Nabu::Store::LemmaRollup.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path,
                                         progress: ->(stage) { stages << stage })
-      assert_equal ["same-sentence links", "document dates", "language mix", "date curve", "lemma rollup"], stages
+      assert_equal ["same-sentence links", "document dates", "language mix", "date curve", "lemma rollup",
+                    "lemma denominators"], stages
     end
 
     def test_refresh_source_matches_the_wholesale_build
@@ -316,6 +319,7 @@ module Store
       wholesale = TABLES.to_h { |table| [table, @catalog[table].order(*@catalog[table].columns).all] }
       @catalog[:lemma_rollup].where(source_id: @gold.id).delete
       @catalog[:language_mix].where(source_id: @gold.id).delete
+      @catalog[:lemma_denominators].where(source_id: @gold.id).delete
       Nabu::Store::LemmaRollup.refresh_source!(catalog: @catalog, fulltext_path: @fulltext_path, slug: "proiel")
       TABLES.each do |table|
         assert_equal wholesale.fetch(table), @catalog[table].order(*@catalog[table].columns).all, table.to_s
@@ -344,6 +348,55 @@ module Store
       assert @catalog[:lemma_rollup].empty?
       assert_operator summary.mix_rows, :>, 0
       assert_operator summary.curve_rows, :>, 0
+    end
+
+    # -- stage + denominators (relative frequency) ---------------------------------
+
+    def lect(doc, value)
+      @catalog[:document_facets].insert(document_id: doc.id, facet: "lect", value: value, raw: "test")
+    end
+
+    # The stage is the anchor:stage head of the document's lect resolution
+    # (the variety tail dropped), carried only by attestations in the
+    # document's own language; a document with no staged resolution, and
+    # a Greek passage inside a staged Latin document, stay unstaged.
+    def test_lemma_rollup_carries_the_documents_lect_stage
+      seed
+      lect(@bce, "lat:cla/ecc")
+      lect(@mixed, "lat:late")
+      lect(@ce, "lat/ecc")
+      build!
+      hostis = rollup_rows("hostis").select { |row| row[:grade] == "gold" }
+      assert_equal "lat:cla", hostis.find { |row| row[:century] == -2 }[:stage]
+      assert_nil hostis.find { |row| row[:century] == 2 }[:stage], "a variety without a stage is unstaged"
+      assert_equal(["lat:late"], rollup_rows("et").select { |row| row[:century].nil? }.map { |row| row[:stage] })
+      kai = Nabu::Normalize.search_form("καί", language: "grc")
+      assert_equal [nil], rollup_rows(kai).map { |row| row[:stage] }.uniq,
+                   "a Greek passage never takes the Latin document's stage"
+    end
+
+    # The denominators: every lemma attestation of a (language, century,
+    # basis, stage, grade, source) cell, summed — the rollup's own
+    # occurrences, so a rate divides like by like.
+    def test_denominators_sum_every_lemma_attestation_of_the_cell
+      seed
+      lect(@bce, "lat:cla")
+      summary = build!
+      assert_operator summary.denominator_rows, :>, 0
+      cell = ->(**key) { @catalog[:lemma_denominators].where(**key).all }
+      bce = cell.call(language: "lat", century: -2, grade: "gold")
+      assert_equal 1, bce.size
+      assert_equal [3, 3, "lat:cla", "artifact", @gold.id],
+                   bce.first.values_at(:attestations, :attestations_once, :stage, :basis, :source_id),
+                   "hostis twice + et once in the BCE text"
+      undated = cell.call(language: "lat", century: nil, grade: "gold").sum { |row| row[:attestations] }
+      assert_equal 3, undated, "the undated text's hostis + the mixed document's two et"
+      assert_equal([2], cell.call(language: "grc").map { |row| row[:attestations] })
+      rollup = @catalog[:lemma_rollup]
+      @catalog[:lemma_denominators].each do |row|
+        key = row.slice(:language, :century, :basis, :stage, :grade, :source_id)
+        assert_equal rollup.where(key).sum(:occurrences), row[:attestations], key.inspect
+      end
     end
 
     # -- language_mix + language_curve --------------------------------------------

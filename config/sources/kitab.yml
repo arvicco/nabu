@@ -2,6 +2,7 @@ kitab:
   adapter: Nabu::Adapters::Kitab
   adopted: "2026-07-24"
   kind: module   # P43-4: machinery-only — a text-reuse links instrument, zero catalog rows, up=module
+  function: "text-reuse alignments over the OpenITI Arabic library"   # the site's holdings cell (no numbers)
   axes: [arabic]
   classes: [ALCorpus00001-ara2]   # the PILOT folder allowlist (the classes: owner-posture seam,
                                    # kanripo precedent): one folder = one HELD openiti book's

@@ -1,0 +1,14 @@
+inel-nganasan:   # 02-sources row 680
+  adapter: Nabu::Adapters::InelNganasan
+  adopted: "2026-12-23"
+  axes: [uralic]
+  wired: true   # first sync verified 2026-12-23
+  sync_policy: frozen   # an immutable repository version; a new release = a re-pin
+  # The INEL Nganasan Corpus 1.0 (Universität Hamburg, record 17419): the
+  # glossed part, 236 Nganasan texts of the Taimyr recorded 1933–2019 —
+  # sitaby epics, dyurymy tales, narratives, conversations, songs —
+  # glossed morpheme by morpheme and translated into English and Russian
+  # by hand. Document = text (.exb), passage = sentence. License: CC
+  # BY-NC-SA 4.0 (the record and the catalogue) → class nc. Fetched by
+  # Range from the lite zip: the catalogue and the 236 transcriptions; the
+  # catalogue's 240 archival texts without a transcript are skipped by rule.

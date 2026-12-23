@@ -1,7 +1,8 @@
-syriaca:   # 02-sources row 590
+syriaca:   # 02-sources row 594
   adapter: Nabu::Adapters::Syriaca
   adopted: "2026-12-20"
   kind: module   # authority data — zero document rows, the cigs/dprr shape
+  function: "Syriac authority records — places, persons and works"   # the site's holdings cell (no numbers)
   axes: [syriac]
   wired: true   # until the first real sync is verified
   sync_policy: manual

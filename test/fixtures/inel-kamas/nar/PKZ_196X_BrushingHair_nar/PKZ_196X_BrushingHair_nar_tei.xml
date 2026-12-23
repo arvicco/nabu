@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0"
+     xmlns:tei="http://www.tei-c.org/ns/1.0"
+     xmlns:tesla="http://www.exmaralda.org"
+     xmlns:xs="http://www.w3.org/2001/XMLSchema">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title />
+         </titleStmt>
+         <publicationStmt>
+            <authority><!--Fill me in--></authority>
+            <availability>
+               <licence target="someurl" />
+               <p><!--Fill me in--></p>
+            </availability>
+            <distributor><!--Fill me in--></distributor>
+            <address>
+               <addrLine><!--Fill me in--></addrLine>
+            </address>
+         </publicationStmt>
+         <sourceDesc>
+            <recordingStmt>
+               <recording type="video">
+                  <media mimeType="audio/xxx" url="PKZ_196X_BrushingHair_nar.wav" />
+                  <broadcast>
+                     <ab><!--Fill me in--></ab>
+                  </broadcast>
+                  <equipment>
+                     <ab><!--Fill me in--></ab>
+                     <ab><!--Fill me in--></ab>
+                  </equipment>
+               </recording>
+            </recordingStmt>
+         </sourceDesc>
+      </fileDesc>
+      <profileDesc>
+         <particDesc>
+            <person n="PKZ" sex="1" xml:id="SPK0">
+               <persName>
+                  <abbr>PKZ</abbr>
+               </persName>
+            </person>
+         </particDesc>
+         <settingDesc>
+            <place><!--Fill me in--></place>
+            <setting>
+               <activity><!--Fill me in--></activity>
+            </setting>
+         </settingDesc>
+      </profileDesc>
+      <encodingDesc>
+         <appInfo>
+            <application ident="EXMARaLDA" version="1.6.1">
+               <label>EXMARaLDA Partitur-Editor</label>
+               <desc>Transcription Tool providing a TEI Export</desc>
+            </application>
+         </appInfo>
+         <transcriptionDesc ident="HIAT" version="2004">
+            <desc><!--Fill me in--></desc>
+            <label><!--Fill me in--></label>
+         </transcriptionDesc>
+      </encodingDesc>
+      <revisionDesc>
+         <change when="2023-12-22T12:26:08.073+01:00">Created by XSL transformation from an EXMARaLDA basic transcription</change>
+      </revisionDesc>
+   </teiHeader>
+   <text xml:lang="en">
+      <timeline unit="s">
+         <when xml:id="T0" />
+         <when interval="0.757" since="T_START" xml:id="T1" />
+         <when interval="1.478" since="T_START" xml:id="T2" />
+         <when interval="2.3922075321924328" since="T_START" xml:id="T3" />
+         <when interval="3.044" since="T_START" xml:id="T4" />
+         <when interval="3.89" since="T_START" xml:id="T5" />
+         <when interval="7.156632004386274" since="T_START" xml:id="T6" />
+         <when interval="8.192" since="T_START" xml:id="T7" />
+         <when interval="9.555503067309047" since="T_START" xml:id="T8" />
+         <when interval="10.699" since="T_START" xml:id="T9" />
+         <when interval="11.821" since="T_START" xml:id="T10" />
+      </timeline>
+      <body>
+         <annotationBlock end="T10" start="T0" who="SPK0" xml:id="au1">
+            <u xml:id="u1">
+               <seg subtype="declarative" type="utterance" xml:id="seg1">
+                  <w xml:id="w1">Nada</w>
+                  <anchor synch="T1" />
+                  <w xml:id="w2">eʔbdəm</w>
+                  <anchor synch="T2" />
+                  <w xml:id="w3">kadaʔsittə</w>
+               </seg>
+               <anchor synch="T3" />
+               <seg subtype="declarative" type="utterance" xml:id="seg2">
+                  <w xml:id="w4">I</w>
+                  <anchor synch="T4" />
+                  <w xml:id="w5">tĭlejzittə</w>
+                  <anchor synch="T5" />
+                  <w xml:id="w6">eʔbdəm</w>
+               </seg>
+               <anchor synch="T6" />
+               <seg subtype="declarative" type="utterance" xml:id="seg3">
+                  <w xml:id="w7">Măn</w>
+                  <anchor synch="T7" />
+                  <w xml:id="w8">kadaʔlaʔbəm</w>
+               </seg>
+               <anchor synch="T8" />
+               <seg subtype="declarative" type="utterance" xml:id="seg4">
+                  <w xml:id="w9">Miʔ</w>
+                  <anchor synch="T9" />
+                  <w xml:id="w10">kadaʔlaʔbəbaʔ</w>
+               </seg>
+            </u>
+            <spanGrp type="SpeakerContribution_Event">
+               <span from="w1" to="w1">Nada </span>
+               <span from="w2" to="w2">eʔbdəm </span>
+               <span from="w3" to="w3">kadaʔsittə. </span>
+               <span from="w4" to="w4">I </span>
+               <span from="w5" to="w5">tĭlejzittə </span>
+               <span from="w6" to="w6">eʔbdəm. </span>
+               <span from="w7" to="w7">Măn </span>
+               <span from="w8" to="w8">kadaʔlaʔbəm. </span>
+               <span from="w9" to="w9">Miʔ </span>
+               <span from="w10" to="w10">kadaʔlaʔbəbaʔ. </span>
+            </spanGrp>
+            <spanGrp type="ref">
+               <span from="seg1" to="seg1">PKZ_196X_BrushingHair_nar.001 (002)</span>
+               <span from="seg2" to="seg2">PKZ_196X_BrushingHair_nar.002 (003)</span>
+               <span from="seg3" to="seg3">PKZ_196X_BrushingHair_nar.003 (004)</span>
+               <span from="seg4" to="seg4">PKZ_196X_BrushingHair_nar.004 (005)</span>
+            </spanGrp>
+            <spanGrp type="ts">
+               <span from="seg1" to="seg1">Nada eʔbdəm kadaʔsittə. </span>
+               <span from="seg2" to="seg2">I tĭlejzittə eʔbdəm. </span>
+               <span from="seg3" to="seg3">Măn kadaʔlaʔbəm. </span>
+               <span from="seg4" to="seg4">Miʔ kadaʔlaʔbəbaʔ. </span>
+            </spanGrp>
+            <spanGrp type="mb">
+               <span from="w1" to="w1">
+                  <span xml:id="m1">nada</span>
+               </span>
+               <span from="w2" to="w2">
+                  <span xml:id="m2">eʔbdə</span>
+                  <span xml:id="m3">m</span>
+               </span>
+               <span from="w3" to="w3">
+                  <span xml:id="m4">kadaʔ</span>
+                  <span xml:id="m5">sittə</span>
+               </span>
+               <span from="w4" to="w4">
+                  <span xml:id="m6">i</span>
+               </span>
+               <span from="w5" to="w5">
+                  <span xml:id="m7">tĭlej</span>
+                  <span xml:id="m8">zittə</span>
+               </span>
+               <span from="w6" to="w6">
+                  <span xml:id="m9">eʔbdə</span>
+                  <span xml:id="m10">m</span>
+               </span>
+               <span from="w7" to="w7">
+                  <span xml:id="m11">măn</span>
+               </span>
+               <span from="w8" to="w8">
+                  <span xml:id="m12">kadaʔ</span>
+                  <span xml:id="m13">laʔbə</span>
+                  <span xml:id="m14">m</span>
+               </span>
+               <span from="w9" to="w9">
+                  <span xml:id="m15">miʔ</span>
+               </span>
+               <span from="w10" to="w10">
+                  <span xml:id="m16">kadaʔ</span>
+                  <span xml:id="m17">laʔbə</span>
+                  <span xml:id="m18">baʔ</span>
+               </span>
+            </spanGrp>
+            <spanGrp type="mp">
+               <span from="w1" to="w1">
+                  <span from="m1" to="m1">nadə</span>
+               </span>
+               <span from="w2" to="w2">
+                  <span from="m2" to="m2">eʔbdə</span>
+                  <span from="m3" to="m3">m</span>
+               </span>
+               <span from="w3" to="w3">
+                  <span from="m4" to="m4">kadaʔ</span>
+                  <span from="m5" to="m5">zittə</span>
+               </span>
+               <span from="w4" to="w4">
+                  <span from="m6" to="m6">i</span>
+               </span>
+               <span from="w5" to="w5">
+                  <span from="m7" to="m7">tĭle</span>
+                  <span from="m8" to="m8">zittə</span>
+               </span>
+               <span from="w6" to="w6">
+                  <span from="m9" to="m9">eʔbdə</span>
+                  <span from="m10" to="m10">m</span>
+               </span>
+               <span from="w7" to="w7">
+                  <span from="m11" to="m11">măn</span>
+               </span>
+               <span from="w8" to="w8">
+                  <span from="m12" to="m12">kadaʔ</span>
+                  <span from="m13" to="m13">laʔbə</span>
+                  <span from="m14" to="m14">m</span>
+               </span>
+               <span from="w9" to="w9">
+                  <span from="m15" to="m15">miʔ</span>
+               </span>
+               <span from="w10" to="w10">
+                  <span from="m16" to="m16">kadaʔ</span>
+                  <span from="m17" to="m17">laʔbə</span>
+                  <span from="m18" to="m18">bAʔ</span>
+               </span>
+            </spanGrp>
+            <spanGrp type="ge">
+               <span from="w1" to="w1">
+                  <span from="m1" to="m1">one.should</span>
+               </span>
+               <span from="w2" to="w2">
+                  <span from="m2" to="m2">hair</span>
+                  <span from="m3" to="m3">POSS.1SG</span>
+               </span>
+               <span from="w3" to="w3">
+                  <span from="m4" to="m4">scratch</span>
+                  <span from="m5" to="m5">INF.LAT</span>
+               </span>
+               <span from="w4" to="w4">
+                  <span from="m6" to="m6">and</span>
+               </span>
+               <span from="w5" to="w5">
+                  <span from="m7" to="m7">comb</span>
+                  <span from="m8" to="m8">INF.LAT</span>
+               </span>
+               <span from="w6" to="w6">
+                  <span from="m9" to="m9">hair</span>
+                  <span from="m10" to="m10">POSS.1SG</span>
+               </span>
+               <span from="w7" to="w7">
+                  <span from="m11" to="m11">PRO1SG.NOM</span>
+               </span>
+               <span from="w8" to="w8">
+                  <span from="m12" to="m12">scratch</span>
+                  <span from="m13" to="m13">DUR</span>
+                  <span from="m14" to="m14">1SG</span>
+               </span>
+               <span from="w9" to="w9">
+                  <span from="m15" to="m15">PRO1PL.NOM</span>
+               </span>
+               <span from="w10" to="w10">
+                  <span from="m16" to="m16">scratch</span>
+                  <span from="m17" to="m17">DUR</span>
+                  <span from="m18" to="m18">1PL</span>
+               </span>
+            </spanGrp>
+            <spanGrp type="gr">
+               <span from="w1" to="w1">
+                  <span from="m1" to="m1">надо</span>
+               </span>
+               <span from="w2" to="w2">
+                  <span from="m2" to="m2">волосы</span>
+                  <span from="m3" to="m3">POSS.1SG</span>
+               </span>
+               <span from="w3" to="w3">
+                  <span from="m4" to="m4">чесать</span>
+                  <span from="m5" to="m5">INF.LAT</span>
+               </span>
+               <span from="w4" to="w4">
+                  <span from="m6" to="m6">и</span>
+               </span>
+               <span from="w5" to="w5">
+                  <span from="m7" to="m7">расчесывать</span>
+                  <span from="m8" to="m8">INF.LAT</span>
+               </span>
+               <span from="w6" to="w6">
+                  <span from="m9" to="m9">волосы</span>
+                  <span from="m10" to="m10">POSS.1SG</span>
+               </span>
+               <span from="w7" to="w7">
+                  <span from="m11" to="m11">PRO1SG.NOM</span>
+               </span>
+               <span from="w8" to="w8">
+                  <span from="m12" to="m12">чесать</span>
+                  <span from="m13" to="m13">DUR</span>
+                  <span from="m14" to="m14">1SG</span>
+               </span>
+               <span from="w9" to="w9">
+                  <span from="m15" to="m15">PRO1PL.NOM</span>
+               </span>
+               <span from="w10" to="w10">
+                  <span from="m16" to="m16">чесать</span>
+                  <span from="m17" to="m17">DUR</span>
+                  <span from="m18" to="m18">1PL</span>
+               </span>
+            </spanGrp>
+            <spanGrp type="mc">
+               <span from="w1" to="w1">ptcl</span>
+               <span from="w2" to="w2">n-n:case.poss</span>
+               <span from="w3" to="w3">v-v:n.fin</span>
+               <span from="w4" to="w4">conj</span>
+               <span from="w5" to="w5">v-v:n.fin</span>
+               <span from="w6" to="w6">n-n:case.poss</span>
+               <span from="w7" to="w7">pers</span>
+               <span from="w8" to="w8">v-v&gt;v-v:pn</span>
+               <span from="w9" to="w9">pers</span>
+               <span from="w10" to="w10">v-v&gt;v-v:pn</span>
+            </spanGrp>
+            <spanGrp type="ps">
+               <span from="w1" to="w1">ptcl</span>
+               <span from="w2" to="w2">n</span>
+               <span from="w3" to="w3">v</span>
+               <span from="w4" to="w4">conj</span>
+               <span from="w5" to="w5">v</span>
+               <span from="w6" to="w6">n</span>
+               <span from="w7" to="w7">pers</span>
+               <span from="w8" to="w8">v</span>
+               <span from="w9" to="w9">pers</span>
+               <span from="w10" to="w10">v</span>
+            </spanGrp>
+            <spanGrp type="SyF">
+               <span from="w1" to="w1">ptcl:pred</span>
+               <span from="w2" to="w2">np:O</span>
+               <span from="w6" to="w6">np:O</span>
+               <span from="w7" to="w7">pro.h:S</span>
+               <span from="w8" to="w8">v:pred</span>
+               <span from="w9" to="w9">pro.h:S</span>
+               <span from="w10" to="w10">v:pred</span>
+            </spanGrp>
+            <spanGrp type="SeR">
+               <span from="w2" to="w2">np:P</span>
+               <span from="w6" to="w6">np:P</span>
+               <span from="w7" to="w7">pro.h:A</span>
+               <span from="w9" to="w9">pro.h:A</span>
+            </spanGrp>
+            <spanGrp type="BOR">
+               <span from="w1" to="w1">RUS:mod</span>
+               <span from="w3" to="w3">RUS:calq</span>
+               <span from="w4" to="w4">RUS:gram</span>
+               <span from="w8" to="w8">RUS:calq</span>
+               <span from="w10" to="w10">RUS:calq</span>
+            </spanGrp>
+            <spanGrp type="fr">
+               <span from="seg1" to="seg1">Надо волосы чесать.</span>
+               <span from="seg2" to="seg2">И расчесать волосы.</span>
+               <span from="seg3" to="seg3">Я чешу.</span>
+               <span from="seg4" to="seg4">Мы чешем.</span>
+            </spanGrp>
+            <spanGrp type="fe">
+               <span from="seg1" to="seg1">I need to brush my hear.</span>
+               <span from="seg2" to="seg2">And to comb my hair.</span>
+               <span from="seg3" to="seg3">I am brushing.</span>
+               <span from="seg4" to="seg4">We are brushing.</span>
+            </spanGrp>
+            <spanGrp type="fg">
+               <span from="seg1" to="seg1">Ich muss mein Haar bürsten.</span>
+               <span from="seg2" to="seg2">Und mein Haar kämmen.</span>
+               <span from="seg3" to="seg3">Ich bürste.</span>
+               <span from="seg4" to="seg4">Wir bürsten.</span>
+            </spanGrp>
+            <spanGrp type="nt">
+               <span from="seg1" to="seg1">[GVY:] Most probably, this use is due to the Russian polysemy: чесать 'scratch; comb'</span>
+            </spanGrp>
+            <spanGrp type="full-text">
+               <span from="seg1" to="seg4">Nada eʔbdəm kadaʔsittə. I tĭlejzittə eʔbdəm. Măn kadaʔlaʔbəm. Miʔ kadaʔlaʔbəbaʔ. </span>
+            </spanGrp>
+         </annotationBlock>
+      </body>
+   </text>
+</TEI>

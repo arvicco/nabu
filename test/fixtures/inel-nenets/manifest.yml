@@ -1,0 +1,63 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Every file is a member of ONE repository zip (no per-file URL), so every
+# entry is refetchable: false; the zip directory's sha256 pin lives on the adapter.
+source: inel-nenets
+adapter_test:
+retrieved: '2026-12-23'
+files:
+- path: flk/YaVD_1976_OldKhantysSon_flk/YaVD_1976_OldKhantysSon_flk.exb
+  whole: false
+  trim: a documented cut (README.md) — the timeline points T406–T423 and every event inside them (sentences 068–070)
+  refetchable: false
+  reason: a member of the record 16518 zip (https://www.fdr.uni-hamburg.de/api/files/3d548b9a-8890-463d-b040-87cff2671021/nenets-1.0-lite.zip)
+    — no per-file URL
+- path: corpus-utilities/gloss-panel-nenets.xml
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 16518 zip (https://www.fdr.uni-hamburg.de/api/files/3d548b9a-8890-463d-b040-87cff2671021/nenets-1.0-lite.zip)
+    — no per-file URL
+- path: el/LAF_2002_Sentences_el/LAF_2002_Sentences_el.exb
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 16518 zip (https://www.fdr.uni-hamburg.de/api/files/3d548b9a-8890-463d-b040-87cff2671021/nenets-1.0-lite.zip)
+    — no per-file URL
+- path: nar/KAP_1967_OldTent_nar/KAP_1967_OldTent_nar.exb
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 16518 zip (https://www.fdr.uni-hamburg.de/api/files/3d548b9a-8890-463d-b040-87cff2671021/nenets-1.0-lite.zip)
+    — no per-file URL
+- path: nar/RE_197012_Reindeer_nar/RE_197012_Reindeer_nar.eaf
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 16518 zip (https://www.fdr.uni-hamburg.de/api/files/3d548b9a-8890-463d-b040-87cff2671021/nenets-1.0-lite.zip)
+    — no per-file URL
+- path: nar/RE_197012_Reindeer_nar/RE_197012_Reindeer_nar.exb
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 16518 zip (https://www.fdr.uni-hamburg.de/api/files/3d548b9a-8890-463d-b040-87cff2671021/nenets-1.0-lite.zip)
+    — no per-file URL
+- path: nar/RE_197012_Reindeer_nar/RE_197012_Reindeer_nar_s.exs
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 16518 zip (https://www.fdr.uni-hamburg.de/api/files/3d548b9a-8890-463d-b040-87cff2671021/nenets-1.0-lite.zip)
+    — no per-file URL
+- path: nar/RE_197012_Reindeer_nar/RE_197012_Reindeer_nar_tei.xml
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 16518 zip (https://www.fdr.uni-hamburg.de/api/files/3d548b9a-8890-463d-b040-87cff2671021/nenets-1.0-lite.zip)
+    — no per-file URL
+- path: nenets.coma
+  whole: false
+  trim: a documented cut (README.md) — four Communications and their Speakers
+  refetchable: false
+  reason: a member of the record 16518 zip (https://www.fdr.uni-hamburg.de/api/files/3d548b9a-8890-463d-b040-87cff2671021/nenets-1.0-lite.zip)
+    — no per-file URL

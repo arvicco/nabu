@@ -219,6 +219,18 @@ steps:
       exit: 0
       output_includes: ["ἀγαπάω →", "3 hits (exact lemma match"]
 
+  - id: lemma-tulit
+    run: bin/nabu lemma tulit --lang lat
+    mode: network
+    claim:
+      page: docs/quickstart.md
+      quote: "an inflected form is answered with the lemma(s) it belongs to"
+    expect:
+      exit: 0
+      # The transcript's counts and source list are the reference box's;
+      # every answer path (form-of hit, miss, unattested) heads its line so.
+      output_includes: ["lemma tulit [lat]"]
+
   - id: sync-sblgnt
     run: bin/nabu sync sblgnt
     mode: network
@@ -264,10 +276,10 @@ steps:
       {"jsonrpc":"2.0","id":2,"method":"tools/list"}
     claim:
       page: docs/mcp.md
-      quote: "## 2. The fourteen tools"
+      quote: "## 2. The sixteen tools"
     expect:
       exit: 0
-      mcp_tools: 14
+      mcp_tools: 16
 
   - id: mcp-user-scope
     run: cd / && BUNDLE_GEMFILE={root}/Gemfile bundle exec {root}/bin/nabu mcp
@@ -282,7 +294,7 @@ steps:
       quote: "`bundle exec` both read `BUNDLE_GEMFILE`, so the corpus resolves from any directory."
     expect:
       exit: 0
-      mcp_tools: 14
+      mcp_tools: 16
 
   # -- grow the library: enable, then sync ----------------------------------
   - id: enable-celtic

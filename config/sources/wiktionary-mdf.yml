@@ -1,0 +1,19 @@
+wiktionary-mdf:   # 02-sources row 660
+  adapter: Nabu::Adapters::WiktionaryMdf
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, uralic]
+  wired: true   # first sync verified 2026-12-23
+                 # EXPECT 1 dictionary doc → 2,566 entries / 315 reflex rows
+                 # (315 etymon + 0 descendant), 1 glossless, 0 headwordless
+                 # skips (dry parse 2026-12-23 of the mdf split of the
+                 # 2026-10-30 extraction). 1,812 of the records are form-of
+                 # only; the family rule loads them. Upstream advertises "2,422
+                 # distinct words".
+  # English Wiktionary's test_the_second_entry_reads_with_its_gloss entries
+  # (lang_code mdf, stored mdf): the library's first Moksha dictionary: lemmas
+  # with Proto-Mordvinic and Proto-Uralic etymons. Beside it: no Mordvinic
+  # material is held. The WiktionaryKaikki mold on the wiktextract route (the
+  # split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

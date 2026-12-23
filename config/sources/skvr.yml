@@ -1,0 +1,20 @@
+skvr:
+  adapter: Nabu::Adapters::Skvr
+  adopted: "2026-12-23"
+  # Finnic oral poetry, recorded 1564–1939: Karelian, Livvi, Ludian,
+  # Ingrian, Votic and Finnish runosongs. Rides the Baltic–Finnic desk
+  # beside vks and vakk until the Uralic desk is minted.
+  axes: [baltic, uralic]
+  wired: false   # until the first real sync is verified
+  sync_policy: manual   # a finished edition (1908–1948, 1997); the repository
+  #                       updates rarely (last push 2024-12-13)
+  # SKVR — Suomen Kansan Vanhat Runot, the Old Poems of the Finnish People
+  # (Suomalaisen Kirjallisuuden Seura), the XML the Society publishes at
+  # github.com/sks190/SKVR: "89 247 texts recorded in 1564–1939", one
+  # sup_skvr_<volume>.xml per printed volume (35 files; the 35 older
+  # skvr_<volume>.xml renderings rejected by rule), with the place,
+  # collector and type-index tables. Document = one recorded text
+  # (urn:nabu:skvr:<nro digits>), passage = one line (verse, heading,
+  # prose, editorial remark). Recording year → date, the place key →
+  # parish/county/area and the language, the type index → song types and
+  # kind. LICENCE: CC BY 4.0, the Society named as author → attribution.

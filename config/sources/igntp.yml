@@ -1,4 +1,4 @@
-igntp:   # 02-sources row 590
+igntp:   # 02-sources row 599
   adapter: Nabu::Adapters::Igntp
   adopted: "2026-12-20"
   axes: [biblical]

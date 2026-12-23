@@ -3,6 +3,7 @@ nabu-places:
   adopted: "2026-08-08"
   group: core   # P63 rider: pre-enabled registry instrument, swept by `nabu sync core`
   kind: module   # P63-7: machinery-only — the place-matching decisions registry seam, zero document rows
+  function: "place-decisions registry — which gazetteer place a source's name denotes"   # the site's holdings cell (no numbers)
   requires: [cigs, pleiades, trismegistos-geo]   # P77-r3 (owner 2026-08-13): the
                    # decision rows mint cigs:/pleiades:/tm: refs — resolving them
                    # (names, coordinates, crosswalk, --place/--within) reads the

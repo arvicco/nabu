@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE KOKONAISUUS SYSTEM "skvr9A.dtd">
+<KOKONAISUUS>
+	<ITEM nro="skvr01100030" p="skvr_5990" y="1872" k="skvr_9">
+		<META>
+			<OSA>I1</OSA>
+			<ID>3. </ID>
+			<LOC>Kellovaara. </LOC>
+			<COL>Borenius </COL>
+			<SGN>II, n. 169. </SGN>
+			<TMP>- 15/8 1872.</TMP>
+			<INF>
+  Miihkalin&#769;e Simana.
+  </INF>
+		</META>
+		<TEXT>
+			<V>- - -</V>
+			<V>An&#769;n&#769;i Väinöllä sanovi:</V>
+			<V>"Oi nu&#776;d vanha Väinämöin&#769;e!</V>
+			<V><VNSUP>260</VNSUP> Jo tulou nu&#776;t Pohjom purzi,</V>
+			<V>Sada-hanga haiverdavi."</V>
+			<V>N'iin se vanha Väinämöin&#769;e</V>
+			<V>Taboaksi taskuhuze,</V>
+			<V>Lu&#776;öksi kukkaroizeheze.</V>
+			<V><VNSUP>265</VNSUP> Otti piidä pikkaraizen,</V>
+			<V>Tahi tagloa vahä<SUP>i</SUP>zen.</V>
+			<V>Nebä mestazi merehi,<REFNR target="#n1">#1</REFNR>&#8224;</V>
+			<V>U&#776;li oigien olan&#771;ze,</V>
+			<V>Kautti kainalon vazemen&#771;:</V>
+			<V><VNSUP>270</VNSUP> "Tulgoho tulin&#769;e korgo</V>
+			<V>U&#776;lit<KA>ts</KA>i meren u&#776;heksän,</V>
+			<V>Meri-puolen ku&#776;mmenettä!</V>
+			<V>Tähä juosko Pohjom purzi,</V>
+			<V>Sada-hanga halgi mängäh</V>
+			<V><VNSUP>275</VNSUP> Väinämöizem pii-muru<SUP>i</SUP>he!"</V>
+			<V>Siihi juoksi, jotta joudu,</V>
+			<V>Siihi laiva halgieugi.</V>
+			<V>N'iin on akka Pohjon akka</V>
+			<V>Pan&#769;i vassan hännäksehe,</V>
+			<V><VNSUP>280</VNSUP> Mekom miehen&#771; siiveksehi.<REFNR target="#n2">#2</REFNR>&#8224;</V>
+			<V>Lendi peällä Väinöm purren.</V>
+			<V>N'iin tuo vanha Väinämöin&#771;e,</V>
+			<V>N'iin nosti melah merestä,</V>
+			<V>Labie<SUP>i</SUP>zen&#771; lainnehesta</V>
+			<V><VNSUP>285</VNSUP> Varalla kokon&#771; tulizen,</V>
+			<V>Jo varalla voaga-linnun&#771;.</V>
+			<V>N'iin tuo tulin&#771;e kokko,</V>
+			<V>Joba iski kirjo-kantta;</V>
+			<V>Siidä sambuo u&#776;lendi.</V>
+			<V><VNSUP>290</VNSUP> Vain kuin vanha Väinämöin&#769;e</V>
+			<V>Iski kobrie kokolda,</V>
+			<V>Voaga-linnun varbahie.</V>
+			<V>Jäi u&#776;ksi n&#769;imetöin sormi</V>
+			<V>Kirjo-kantta kandamahi,<REFNR target="#n3">#3</REFNR>&#8224;</V>
+			<V><VNSUP>295</VNSUP> Sambuo u&#776;lendämähi.<REFNR target="#n4">#4</REFNR>&#8224;</V>
+			<V>Sillä sambo soadanehi,<REFNR target="#n5">#5</REFNR>&#8224;</V>
+			<V>Kirjo-kan&#771;zi viedänehi.<REFNR target="#n6">#6</REFNR>&#8224;</V>
+			<L>(Mitä sampo oli ja minne se viimein joutui, laulaja ei tietänyt 
+selittää.)</L>
+			<K>[Alkupuoli <I>Kilpakosintaa</I>, ks. n. 433.]</K>
+		</TEXT>
+		<REFS>
+			<REFTXT xml:id="n1">#1&#8224; merehgi.
+  </REFTXT>
+			<REFTXT xml:id="n2">#2&#8224; siiveksehgi.
+  </REFTXT>
+			<REFTXT xml:id="n3">#3&#8224; kandamahgi.
+  </REFTXT>
+			<REFTXT xml:id="n4">#4&#8224; u&#776;lendämähgi.
+  </REFTXT>
+			<REFTXT xml:id="n5">#5&#8224; soadanehgi.
+  </REFTXT>
+			<REFTXT xml:id="n6">#6&#8224; viedänehgi.
+  </REFTXT>
+		</REFS>
+	</ITEM>
+	<ITEM nro="skvr01100080" p="skvr_6135" y="1872" k="skvr_9">
+		<META>
+			<OSA>I1</OSA>
+			<ID>8. </ID>
+			<LOC>Tsolmo. </LOC>
+			<COL>Borenius </COL>
+			<SGN>II, n. 181. </SGN>
+			<TMP>- 17/8 1872.</TMP>
+			<INF>
+  Oud'i, Trohkiman vaimo. Kellovaarasta tuotu; oppinut runon Miihkalisen 
+Simanan
+  vaimolta.
+  </INF>
+		</META>
+		<TEXT>
+			<V>- - -</V>
+			<V>Se on vanha Väinämöin&#769;e</V>
+			<V>Lu&#776;kku&#776;äu&#776;<REFNR target="#n1">#1</REFNR>&#8224; venon vezillä,</V>
+			<V>Istuudu kokan kulda<SUP>i</SUP>zen nojahi,<REFNR target="#n2">#2</REFNR>&#8224;</V>
+			<V>Melan vaskizen&#771; varahi,<REFNR target="#n3">#3</REFNR>&#8224;</V>
+			<V><VNSUP>140</VNSUP> Las&#780;kie karettamahi<REFNR target="#n4">#4</REFNR>&#8224;</V>
+			<V>Selvu&#776;ä meru&#776;ttä mu&#776;öd'e.</V>
+			<V>Lendäu kokko lindu<REFNR target="#n5">#5</REFNR></V>
+			<V>Kirjo-kantta ottamahi.<REFNR target="#n6">#6</REFNR>&#8224;</V>
+			<V>*N'eijoista varastamahi.*<REFNR target="#n7">#7</REFNR>&#8224;</V>
+			<V><VNSUP>145</VNSUP> Se on&#771; vanha Väinämöin&#769;e</V>
+			<V>Nosti heäm melam merestä,</V>
+			<V>Iski kokon kobriegi,</V>
+			<V>Voaga-linnun varbahie.</V>
+			<V>Sai kuit'engi, ei totellun;</V>
+			<V><VNSUP>150</VNSUP> Otti An&#769;n&#769;im männessähi.<REFNR target="#n8">#8</REFNR>,<REFNR target="#n9">#9</REFNR>&#8224;</V>
+			<K>[Alkupuoli <I>Kilpakosintaa</I>, ks. n. 436.]</K>
+		</TEXT>
+		<REFS>
+			<REFTXT xml:id="n1">#1&#8224; Lykkyä.
+  </REFTXT>
+			<REFTXT xml:id="n2">#2&#8224; nojaan.
+  </REFTXT>
+			<REFTXT xml:id="n3">#3&#8224; varagi.
+  </REFTXT>
+			<REFTXT xml:id="n4">#4&#8224; karettamagi, päällä: [karett]elougi.
+  </REFTXT>
+			<REFTXT xml:id="n5">#5 Ensin: Lendäu Pohjan akka".
+  </REFTXT>
+			<REFTXT xml:id="n6">#6&#8224; ottamagi.
+  </REFTXT>
+			<REFTXT xml:id="n7">#7&#8224; varastamagi.
+  </REFTXT>
+			<REFTXT xml:id="n8">#8 "Samppu vedeh män&#769;i", lisäsi laulaja, "se ei joudun&#771; 
+Väinämöizellä 
+
+
+
+
+
+
+eigö
+  Pohjon akalla." - Sammosta hän vielä selitti: "Kan&#771;zi oli samppu. Siidä 
+ol'd'ih
+  muailman hyv<KA>u&#776;ö</KA>t kaikki. S&#780;endäh on&#771; tämä muailma
+  keu&#776;hä, meri bohatta, kuin&#771; samppu mereh kuadu."
+  </REFTXT>
+			<REFTXT xml:id="n9">#9&#8224; männessägi.
+  </REFTXT>
+		</REFS>
+	</ITEM>
+</KOKONAISUUS>

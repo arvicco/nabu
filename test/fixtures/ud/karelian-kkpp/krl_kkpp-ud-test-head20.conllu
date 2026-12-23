@@ -1,0 +1,380 @@
+# sent_id = vepkar-1774.1
+# text = “Kalevala” kuččuu ativoih.
+1	“	“	PUNCT	PUNCT	_	2	punct	_	SpaceAfter=No
+2	Kalevala	Kalevala	PROPN	PROPN	Case=Nom|Number=Sing	4	nsubj	_	SpaceAfter=No|PropnType=Al
+3	”	”	PUNCT	PUNCT	_	2	punct	_	_
+4	kuččuu	kuččuo	VERB	VERB	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+5	ativoih	ativo	NOUN	NOUN	Case=Ill|Number=Plur	4	xcomp	_	SpaceAfter=No
+6	.	.	PUNCT	PUNCT	_	4	punct	_	_
+
+# sent_id = vepkar-1774.2
+# text = Koko Venäjän eeppisien kulttuurien kilpailufestivali on ilmotettu Karjalašša.
+1	Koko	koko	PRON	PRON	Case=Nom|Number=Sing|PronType=Ind	5	amod	_	_
+2	Venäjän	Venäjä	PROPN	PROPN	Case=Gen|Number=Sing	4	nmod:poss	_	PropnType=Top
+3	eeppisien	eeppini	ADJ	ADJ	Case=Gen|Number=Plur	4	amod	_	_
+4	kulttuurien	kulttuuri	NOUN	NOUN	Case=Gen|Number=Plur	5	nmod:poss	_	_
+5	kilpailufestivali	kilpailu#festivali	NOUN	NOUN	Case=Nom|Number=Sing	7	obj	_	_
+6	on	olla	AUX	AUX	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	7	aux:pass	_	_
+7	ilmotettu	ilmottoa	VERB	VERB	Number=Sing|Voice=Pass	0	root	_	_
+8	Karjalašša	Karjala	PROPN	PROPN	Case=Ine|Number=Sing	7	obl	_	SpaceAfter=No|PropnType=Top
+9	.	.	PUNCT	PUNCT	_	7	punct	_	_
+
+# sent_id = vepkar-1774.3
+# text = Kilpailufestivali järješšetäh Eeppini forumi 2017 – Venäjän kanšaneepossat ativoissa ”Kalevalan” luona -projektin rajoissa, mi on omissettu starinankertojan Irina Fedosovan 190-vuotispäivällä ta folkloristin Elias Lönnrotin 215-vuotispäivällä.
+1	Kilpailufestivali	kilpailu#festivali	NOUN	NOUN	Case=Nom|Number=Sing	2	obj	_	_
+2	järješšetäh	järješteä	VERB	VERB	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+3	Eeppini	eeppini	ADJ	ADJ	Case=Nom|Number=Sing	4	amod	_	_
+4	forumi	forumi	NOUN	NOUN	Case=Nom|Number=Sing	2	obl	_	_
+5	2017	2017	NUM	NUM	_	4	flat:name	_	_
+6	–	–	PUNCT	PUNCT	_	2	punct	_	_
+7	Venäjän	Venäjä	PROPN	PROPN	Case=Gen|Number=Sing	8	nmod:poss	_	PropnType=Top
+8	kanšaneepossat	kansan#eepossa	NOUN	NOUN	Case=Nom|Number=Plur	2	obl	_	_
+9	ativoissa	ativo	NOUN	NOUN	Case=Ine|Number=Plur	8	nmod	_	_
+10	”	”	PUNCT	PUNCT	_	11	punct	_	SpaceAfter=No
+11	Kalevalan	Kalevala	PROPN	PROPN	Case=Gen|Number=Sing	2	obl	_	SpaceAfter=No|PropnType=Al
+12	”	”	PUNCT	PUNCT	_	11	punct	_	_
+13	luona	luona	ADP	ADP	_	11	case	_	_
+14	-projektin	projektu	NOUN	NOUN	Case=Gen|Number=Sing	8	flat:name	_	_
+15	rajoissa	raja	NOUN	NOUN	Case=Ine|Number=Plur	8	case	_	SpaceAfter=No
+16	,	,	PUNCT	PUNCT	_	19	punct	_	_
+17	mi	mi	PRON	PRON	Case=Nom|Number=Sing	19	obj	_	PronType=Interr
+18	on	olla	AUX	AUX	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	19	aux	_	_
+19	omissettu	omistoa	ADP	ADP	Number=Sing|Voice=Pass	2	conj	_	_
+20	starinankertojan	starinan#kertoja	NOUN	NOUN	Case=Gen|Number=Sing	23	nmod:poss	_	_
+21	Irina	Irina	PROPN	PROPN	Case=Nom|Number=Sing	20	appos	_	Gender=Female|PropnType=Ant
+22	Fedosovan	Fedosova	PROPN	PROPN	Case=Gen|Number=Sing	21	flat:name	_	PropnType=Cog
+23	190-vuotispäivällä	vuotis#päivä	NOUN	NOUN	Case=Ade|Number=Sing	19	obl	_	_
+24	ta	ta	CCONJ	CCONJ	_	25	cc	_	_
+25	folkloristin	folkloristi	NOUN	NOUN	Case=Gen|Number=Sing	28	nmod:poss	_	_
+26	Elias	Elias	PROPN	PROPN	Case=Nom|Number=Sing	25	appos	_	Gender=Male|PropnType=Ant
+27	Lönnrotin	Lönnrot	PROPN	PROPN	Case=Gen|Number=Sing	26	flat:name	_	PropnType=Cog
+28	215-vuotispäivällä	215-vuotis#päivä	NOUN	NOUN	Case=Ade|Number=Sing	2	obl	_	SpaceAfter=No
+29	.	.	PUNCT	PUNCT	_	2	punct	_	_
+
+# sent_id = vepkar-1774.4
+# text = Šen tarkotukšena on Venäjän kanšojen eeppisen perinnön šäilyttämini, elvyttämini, kehittämini ta popularisointi.
+1	Šen	še	PRON	PRON	Case=Gen|Number=Sing|PronType=Dem	2	obj	_	_
+2	tarkotukšena	tarkotuš	NOUN	NOUN	Case=Ess|Number=Sing	0	root	_	_
+3	on	olla	AUX	AUX	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	2	cop	_	_
+4	Venäjän	Venäjä	PROPN	PROPN	Case=Gen|Number=Sing	5	nmod:poss	_	PropnType=Top
+5	kanšojen	kanša	NOUN	NOUN	Case=Gen|Number=Plur	7	nmod:poss	_	_
+6	eeppisen	eeppini	ADJ	ADJ	Case=Gen|Number=Sing	7	amod	_	_
+7	perinnön	perintö	NOUN	NOUN	Case=Gen|Number=Sing	14	obj	_	_
+8	šäilyttämini	šäilyttämini	NOUN	NOUN	Case=Nom|Number=Sing	2	nsubj:cop	_	SpaceAfter=No
+9	,	,	PUNCT	PUNCT	_	10	punct	_	_
+10	elvyttämini	elvyttämini	NOUN	NOUN	Case=Nom|Number=Sing	8	conj	_	SpaceAfter=No
+11	,	,	PUNCT	PUNCT	_	12	punct	_	_
+12	kehittämini	kehittämini	NOUN	NOUN	Case=Nom|Number=Sing	8	conj	_	_
+13	ta	ta	CCONJ	CCONJ	_	14	cc	_	_
+14	popularisointi	popularisointi	NOUN	NOUN	Case=Nom|Number=Sing	8	conj	_	SpaceAfter=No
+15	.	.	PUNCT	PUNCT	_	2	punct	_	_
+
+# sent_id = vepkar-1774.5
+# text = Toimehpivon järještäjät – Venäjän valtijollini Polenovilla nimetty rahvahanluomistyön talo ta Karjalan kanšallisien kulttuurien keškuš – kučutah festivalih rahvahan- ta folkloriteatterija, tanšši-, laulu- ta musiikkikollektiivija šekä yksityisesiintyjie.
+1	Toimehpivon	toimeh#pito	NOUN	NOUN	Case=Gen|Number=Sing	2	nmod:poss	_	_
+2	järještäjät	järještäjä	NOUN	NOUN	Case=Nom|Number=Plur	16	nsubj	_	_
+3	–	–	PUNCT	PUNCT	_	9	punct	_	_
+4	Venäjän	Venäjä	PROPN	PROPN	Case=Gen|Number=Sing	9	nmod	_	PropnType=Top
+5	valtijollini	valtijollini	ADJ	ADJ	Case=Nom|Number=Sing	9	amod	_	_
+6	Polenovilla	Polenov	PROPN	PROPN	Case=Ade|Number=Sing	7	obl	_	PropnType=Cog
+7	nimetty	nimetä	ADP	ADP	Number=Sing|Voice=Pass	9	acl	_	_
+8	rahvahanluomistyön	rahvahan#luomis#työ	NOUN	NOUN	Case=Gen|Number=Sing	9	nmod:poss	_	_
+9	talo	talo	NOUN	NOUN	Case=Nom|Number=Sing	2	appos	_	_
+10	ta	ta	CCONJ	CCONJ	_	14	cc	_	_
+11	Karjalan	Karjala	PROPN	PROPN	Case=Gen|Number=Sing	13	nmod:poss	_	PropnType=Top
+12	kanšallisien	kanšallini	ADJ	ADJ	Case=Gen|Number=Plur	13	amod	_	_
+13	kulttuurien	kulttuuri	NOUN	NOUN	Case=Gen|Number=Plur	14	nmod:poss	_	_
+14	keškuš	keškuš	NOUN	NOUN	Case=Nom|Number=Sing	9	conj	_	_
+15	–	–	PUNCT	PUNCT	_	9	punct	_	_
+16	kučutah	kuččuo	VERB	VERB	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+17	festivalih	festivali	NOUN	NOUN	Case=Ill|Number=Sing	16	obl	_	_
+18	rahvahan-	rahvaš	NOUN	NOUN	Case=Gen|Number=Sing	16	obj	_	_
+19	ta	ta	CCONJ	CCONJ	_	20	cc	_	_
+20	folkloriteatterija	folklori#teatteri	NOUN	NOUN	Case=Par|Number=Plur	18	conj	_	SpaceAfter=No
+21	,	,	PUNCT	PUNCT	_	22	punct	_	_
+22	tanšši-	tanšši	NOUN	NOUN	Case=Nom|Number=Sing	20	conj	_	SpaceAfter=No
+23	,	,	PUNCT	PUNCT	_	24	punct	_	_
+24	laulu-	laulu	NOUN	NOUN	Case=Nom|Number=Sing	20	conj	_	_
+25	ta	ta	CCONJ	CCONJ	_	26	cc	_	_
+26	musiikkikollektiivija	musiikki#kollektiivi	NOUN	NOUN	Case=Par|Number=Plur	20	conj	_	_
+27	šekä	šekä	CCONJ	CCONJ	_	28	cc	_	_
+28	yksityisesiintyjie	yksityis#esiintyjä	NOUN	NOUN	Case=Par|Number=Plur	26	conj	_	SpaceAfter=No
+29	.	.	PUNCT	PUNCT	_	16	punct	_	_
+
+# sent_id = vepkar-1774.6
+# text = Omatoimiset artistat Moskovašta, Murmanskista ta Tulašta, Tverin, Orlovin, Vologdan ta Arhankelin alovehilta, Sahan (Jakutija), Mari Elin, Udmurtijan ta Komin tašavalloista, Krasnodarin šeuvulta jo ilmotettih meininkistä tulla Karjalah.
+1	Omatoimiset	omatoimini	ADJ	ADJ	Case=Nom|Number=Plur	2	amod	_	_
+2	artistat	artišta	NOUN	NOUN	Case=Nom|Number=Plur	34	nsubj	_	_
+3	Moskovašta	Moškova	PROPN	PROPN	Case=Ela|Number=Sing	34	obl	_	PropnType=Top|SpaceAfter=No
+4	,	,	PUNCT	PUNCT	_	5	punct	_	_
+5	Murmanskista	Murmanšk	PROPN	PROPN	Case=Ela|Number=Sing	3	conj	_	PropnType=Top
+6	ta	ta	CCONJ	CCONJ	_	7	cc	_	_
+7	Tulašta	Tula	PROPN	PROPN	Case=Ela|Number=Sing	3	conj	_	PropnType=Top|SpaceAfter=No
+8	,	,	PUNCT	PUNCT	_	9	punct	_	_
+9	Tverin	Tver	PROPN	PROPN	Case=Gen|Number=Sing	16	nmod:poss	_	PropnType=Top|SpaceAfter=No
+10	,	,	PUNCT	PUNCT	_	11	punct	_	_
+11	Orlovin	Orlov	PROPN	PROPN	Case=Gen|Number=Sing	9	conj	_	PropnType=Top|SpaceAfter=No
+12	,	,	PUNCT	PUNCT	_	13	punct	_	_
+13	Vologdan	Vologda	PROPN	PROPN	Case=Gen|Number=Sing	9	conj	_	PropnType=Top
+14	ta	ta	CCONJ	CCONJ	_	15	cc	_	_
+15	Arhankelin	Arhankeli	PROPN	PROPN	Case=Gen|Number=Sing	9	nmod:poss	_	PropnType=Top
+16	alovehilta	aloveh#ilta	NOUN	NOUN	Case=Nom|Number=Sing	3	conj	_	SpaceAfter=No
+17	,	,	PUNCT	PUNCT	_	18	punct	_	_
+18	Sahan	Saha	PROPN	PROPN	Case=Gen|Number=Sing	29	nmod:poss	_	PropnType=Top
+19	(	(	PUNCT	PUNCT	_	20	punct	_	SpaceAfter=No
+20	Jakutija	Jakutija	PROPN	PROPN	Case=Nom|Number=Sing	18	appos	_	PropnType=Top|SpaceAfter=No
+21	)	)	PUNCT	PUNCT	_	20	punct	_	SpaceAfter=No
+22	,	,	PUNCT	PUNCT	_	24	punct	_	_
+23	Mari	Mari	PROPN	PROPN	Case=Nom|Number=Sing	24	nmod	_	PropnType=Top
+24	Elin	Eli	PROPN	PROPN	Case=Gen|Number=Sing	18	conj	_	PropnType=Top|SpaceAfter=No
+25	,	,	PUNCT	PUNCT	_	26	punct	_	_
+26	Udmurtijan	Udmurtija	PROPN	PROPN	Case=Gen|Number=Sing	18	conj	_	PropnType=Top
+27	ta	ta	CCONJ	CCONJ	_	28	cc	_	_
+28	Komin	Komi	PROPN	PROPN	Case=Gen|Number=Sing	18	conj	_	PropnType=Top
+29	tašavalloista	taša#valta	NOUN	NOUN	Case=Ela|Number=Plur	3	conj	_	SpaceAfter=No
+30	,	,	PUNCT	PUNCT	_	32	punct	_	_
+31	Krasnodarin	Krasnodar	PROPN	PROPN	Case=Gen|Number=Sing	32	nmod:poss	_	PropnType=Top
+32	šeuvulta	šeutu	NOUN	NOUN	Case=Abl|Number=Sing	34	obl	_	_
+33	jo	jo	ADV	ADV	_	34	advmod	_	_
+34	ilmotettih	ilmottoa	VERB	VERB	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+35	meininkistä	meininki	NOUN	NOUN	Case=Ela|Number=Plur	34	obl	_	_
+36	tulla	tulla	VERB	VERB	VerbForm=Inf	35	xcomp	_	_
+37	Karjalah	Karjala	PROPN	PROPN	Case=Ill|Number=Sing	36	obl	_	PropnType=Top|SpaceAfter=No
+38	.	.	PUNCT	PUNCT	_	34	punct	_	_
+
+# sent_id = vepkar-1774.7
+# text = – Myö toivomma, jotta meijän kuččuh vaššatah starinankertojat ta guslinšoittajat, jotta kaččojat šuahah nähä vanhanaikasien rahvahantapojen rekonstruointie, koroššetah järještäjät.
+1	–	–	PUNCT	PUNCT	_	3	punct	_	_
+2	Myö	myö	PRON	PRON	Case=Nom|Number=Sing|Person=1|PronType=Prs	3	nsubj	_	_
+3	toivomma	toivuo	VERB	VERB	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	SpaceAfter=No
+4	,	,	PUNCT	PUNCT	_	8	punct	_	_
+5	jotta	jotta	SCONJ	SCONJ	_	8	mark	_	_
+6	meijän	myö	PRON	PRON	Case=Gen|Number=Plur|Person=1|PronType=Prs	7	nmod:poss	_	_
+7	kuččuh	kučču	NOUN	NOUN	Case=Ill|Number=Sing	8	obl	_	_
+8	vaššatah	vaššata	VERB	VERB	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	3	ccomp	_	_
+9	starinankertojat	starinan#kertoja	NOUN	NOUN	Case=Nom|Number=Plur	8	obj	_	_
+10	ta	ta	CCONJ	CCONJ	_	11	cc	_	_
+11	guslinšoittajat	guslin#šoittaja	NOUN	NOUN	Case=Nom|Number=Plur	9	conj	_	SpaceAfter=No
+12	,	,	PUNCT	PUNCT	_	15	punct	_	_
+13	jotta	jotta	SCONJ	SCONJ	_	15	mark	_	_
+14	kaččojat	kaččoja	NOUN	NOUN	Case=Nom|Number=Plur	15	nsubj	_	_
+15	šuahah	suaha	VERB	VERB	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	16	xcomp	_	_
+16	nähä	nähä	VERB	VERB	VerbForm=Inf	3	ccomp	_	_
+17	vanhanaikasien	vanhan#aikane	ADJ	ADJ	Case=Gen|Number=Plur	18	amod	_	_
+18	rahvahantapojen	rahvahan#tapa	NOUN	NOUN	Case=Gen|Number=Plur	19	nmod	_	_
+19	rekonstruointie	rekonstruointi	NOUN	NOUN	Case=Par|Number=Plur	16	obj	_	SpaceAfter=No
+20	,	,	PUNCT	PUNCT	_	21	punct	_	_
+21	koroššetah	koroštoa	VERB	VERB	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	3	conj	_	_
+22	järještäjät	järještäjä	NOUN	NOUN	Case=Nom|Number=Plur	21	nsubj	_	SpaceAfter=No
+23	.	.	PUNCT	PUNCT	_	3	punct	_	_
+
+# sent_id = vepkar-1774.8-9
+# text = Kilpailun enšimmäiseššä vaihiešša ošanottajat työnnetäh omie anomukšie ta videota ohjelman kera KT:n Kanšallisien kulttuurien keškukšen atressilla (185035, Petroskoi, Leninin katu, 2) tahi šähköpoštilla  (Eeppisien kulttuurien kilpailu-festivali -merkillä) šulakuun 21. päiväh šuaten.
+1	Kilpailun	kilpailu	NOUN	NOUN	Case=Gen|Number=Sing	3	nmod:poss	_	_
+2	enšimmäiseššä	enšimmäini	ADJ	ADJ	Case=Ine|Number=Sing	3	amod	_	_
+3	vaihiešša	vaihe	NOUN	NOUN	Case=Ine|Number=Sing	5	obl	_	_
+4	ošanottajat	ošanottaja	NOUN	NOUN	Case=Nom|Number=Plur	5	nsubj	_	_
+5	työnnetäh	työnteä	VERB	VERB	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+6	omie	oma	ADJ	ADJ	Case=Par|Number=Sing	7	amod	_	_
+7	anomukšie	anomuš	NOUN	NOUN	Case=Par|Number=Sing	5	obl	_	_
+8	ta	ta	CCONJ	CCONJ	_	9	cc	_	_
+9	videota	video	NOUN	NOUN	Case=Par|Number=Sing	7	conj	_	_
+10	ohjelman	ohjelma	NOUN	NOUN	Case=Gen|Number=Sing	5	obl	_	_
+11	kera	kera	ADP	ADP	_	10	case	_	_
+12	KT:n	KT	PROPN	PROPN	Abbr=Yes|Case=Gen|Number=Sing	15	nmod	_	_
+13	Kanšallisien	kanšallini	ADJ	ADJ	Case=Gen|Number=Plur	14	amod	_	_
+14	kulttuurien	kulttuuri	NOUN	NOUN	Case=Gen|Number=Plur	15	nmod	_	_
+15	keškukšen	keškuš	NOUN	NOUN	Case=Gen|Number=Sing	16	nmod	_	_
+16	atressilla	atressi	NOUN	NOUN	Case=Ade|Number=Sing	5	obl	_	_
+17	(	(	PUNCT	PUNCT	_	18	punct	_	SpaceAfter=No
+18	185035	185035	NUM	NUM	_	16	appos	_	SpaceAfter=No
+19	,	,	PUNCT	PUNCT	_	20	punct	_	_
+20	Petroskoi	Petroskoi	PROPN	PROPN	Case=Nom|Number=Sing	18	flat	_	SpaceAfter=No|PropnType=Top
+21	,	,	PUNCT	PUNCT	_	23	punct	_	_
+22	Leninin	Lenin	PROPN	PROPN	Case=Gen|Number=Sing	23	nmod:poss	_	PropnType=Cog
+23	katu	katu	NOUN	NOUN	Case=Nom|Number=Sing	18	flat	_	SpaceAfter=No
+24	,	,	PUNCT	PUNCT	_	25	punct	_	_
+25	2	2	NUM	NUM	_	18	flat	_	SpaceAfter=No
+26	)	)	PUNCT	PUNCT	_	18	punct	_	_
+27	tahi	tahi	CCONJ	CCONJ	_	28	cc	_	_
+28	šähköpoštilla	šähköpošti	NOUN	NOUN	Case=Ade|Number=Sing	16	conj	_	_
+29	(	(	PUNCT	PUNCT	_	28	punct	_	SpaceAfter=No
+30	Eeppisien	eeppini	ADJ	ADJ	Case=Gen|Number=Plur	31	amod	_	_
+31	kulttuurien	kulttuuri	NOUN	NOUN	Case=Gen|Number=Plur	32	nmod	_	_
+32	kilpailu-festivali	kilpailu-festivali	NOUN	NOUN	Case=Nom|Number=Sing	33	compound	_	_
+33	-merkillä	merkki	NOUN	NOUN	Case=Ade|Number=Sing	28	obl	_	SpaceAfter=No
+34	)	)	PUNCT	PUNCT	_	28	punct	_	_
+35	šulakuun	šula#kuu	NOUN	NOUN	Case=Gen|Number=Sing	36	nmod	_	_
+36	21.	21.	ADJ	ADJ	NumType=Ord	37	amod	_	_
+37	päiväh	päivä	NOUN	NOUN	Case=Ill|Number=Sing	5	obl	_	_
+38	šuaten	šuaten	ADP	ADP	_	37	case	_	SpaceAfter=No
+39	.	.	PUNCT	PUNCT	_	5	punct	_	_
+
+# sent_id = vepkar-1774.10
+# text = Ulkovaihien tulokšet ilmotetah www.etnocenter.ru -saitilla.
+1	Ulkovaihien	ulko#vaihe	NOUN	NOUN	Case=Gen|Number=Sing	2	nmod:poss	_	_
+2	tulokšet	tuloš	NOUN	NOUN	Case=Nom|Number=Plur	3	nsubj	_	_
+3	ilmotetah	ilmottoa	VERB	VERB	Mood=Ind|Tense=Pres|VerbForm=Fin|Voice=Pass	0	root	_	_
+4	www.etnocenter.ru	www.etnocenter.ru	X	X	_	5	compound	_	_
+5	-saitilla	saitti	NOUN	NOUN	Case=Ade|Number=Sing	3	obl	_	SpaceAfter=No
+6	.	.	PUNCT	PUNCT	_	3	punct	_	_
+
+# sent_id = vepkar-1774.11-12
+# text = Parahat kollektiivit ta esiintyjät otetah ošua Eeppini forumi 2017 – Venäjän kanšaneepossat ativoissa ”Kalevalan” luona -projektin loppukonserttiloissa 23.–25. kešäkuuta Petroskoissa ta Aunukšešša.
+1	Parahat	hyvä	ADJ	ADJ	Case=Nom|Degree=Sup|Number=Plur	2	amod	_	_
+2	kollektiivit	kollektiivi	NOUN	NOUN	Case=Nom|Number=Plur	5	nsubj	_	_
+3	ta	ta	CCONJ	CCONJ	_	4	cc	_	_
+4	esiintyjät	esiintyjä	NOUN	NOUN	Case=Nom|Number=Plur	2	conj	_	_
+5	otetah	ottoa	VERB	VERB	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+6	ošua	oša	NOUN	NOUN	Case=Par|Number=Sing	5	obj	_	_
+7	Eeppini	eeppini	ADJ	ADJ	Case=Nom|Number=Sing	8	amod	_	_
+8	forumi	forumi	NOUN	NOUN	Case=Nom|Number=Sing	19	nmod	_	_
+9	2017	2017	NUM	NUM	_	8	nummod	_	_
+10	–	–	PUNCT	PUNCT	_	13	punct	_	_
+11	Venäjän	Venäjä	PROPN	PROPN	Case=Gen|Number=Sing	12	nmod	_	PropnType=Top
+12	kanšaneepossat	kansan#eepossa	NOUN	NOUN	Case=Nom|Number=Plur	13	nmod	_	_
+13	ativoissa	ativo	NOUN	NOUN	Case=Ine|Number=Plur	8	nmod	_	_
+14	”	”	PUNCT	PUNCT	_	15	punct	_	SpaceAfter=No
+15	Kalevalan	Kalevala	PROPN	PROPN	Case=Gen|Number=Sing	8	flat:name	_	SpaceAfter=No|PropnType=Al
+16	”	”	PUNCT	PUNCT	_	15	punct	_	_
+17	luona	luona	ADP	ADP	_	15	case	_	_
+18	-projektin	projektu	NOUN	NOUN	Case=Gen|Number=Sing	8	flat:name	_	_
+19	loppukonserttiloissa	loppu#konsertti	NOUN	NOUN	Case=Ine|Number=Plur	5	obl	_	_
+20	23.	23.	ADJ	ADJ	_	23	amod	_	SpaceAfter=No
+21	–	–	PUNCT	PUNCT	_	20	punct	_	SpaceAfter=No
+22	25.	25.	ADJ	ADJ	_	20	conj	_	_
+23	kešäkuuta	kešä#kuu	NOUN	NOUN	Case=Par|Number=Sing	5	obl	_	_
+24	Petroskoissa	Petroskoi	PROPN	PROPN	Case=Ine|Number=Sing	5	obl	_	PropnType=Top
+25	ta	ta	CCONJ	CCONJ	_	26	cc	_	_
+26	Aunukšešša	Aunuš	PROPN	PROPN	Case=Ine|Number=Sing	24	conj	_	SpaceAfter=No|PropnType=Top
+27	.	.	PUNCT	PUNCT	_	5	punct	_	_
+
+# sent_id = vepkar-1774.13-15
+# text = Lisätietuo: Ledn’ova Tatjana Aleksandrovna, Kanšallisien kulttuurien keškukšen varajohtaja. Kanšallisien kulttuurien keškukšen rahvahanluomistyön ošašto.
+1	Lisätietuo	lisä#tieto	NOUN	NOUN	Case=Par|Number=Sing	0	root	_	SpaceAfter=No
+2	:	:	PUNCT	PUNCT	_	1	punct	_	_
+3	Ledn’ova	Ledn’ova	PROPN	PROPN	Case=Nom|Number=Sing	1	nmod	_	PropnType=Ant|Gender=Female
+4	Tatjana	Tatjana	PROPN	PROPN	Case=Nom|Number=Sing	3	flat:name	_	PropnType=Ant|Gender=Female
+5	Aleksandrovna	Aleksandrovna	PROPN	PROPN	Case=Nom|Number=Sing	3	flat:name	_	SpaceAfter=No|PropnType=Cog
+6	,	,	PUNCT	PUNCT	_	10	punct	_	_
+7	Kanšallisien	kanšallini	ADJ	ADJ	Case=Gen|Number=Plur	8	amod	_	_
+8	kulttuurien	kulttuuri	NOUN	NOUN	Case=Gen|Number=Plur	9	nmod	_	_
+9	keškukšen	keškuš	NOUN	NOUN	Case=Gen|Number=Sing	10	nmod	_	_
+10	varajohtaja	varajohtaja	NOUN	NOUN	Case=Nom|Number=Sing	5	appos	_	SpaceAfter=No
+11	.	.	PUNCT	PUNCT	_	1	punct	_	_
+12	Kanšallisien	kanšallini	ADJ	ADJ	Case=Gen|Number=Plur	13	amod	_	_
+13	kulttuurien	kulttuuri	NOUN	NOUN	Case=Gen|Number=Plur	14	nmod	_	_
+14	keškukšen	keškuš	NOUN	NOUN	Case=Gen|Number=Sing	16	nmod	_	_
+15	rahvahanluomistyön	rahvahan#luomis#työ	NOUN	NOUN	Case=Gen|Number=Sing	16	nmod	_	_
+16	ošašto	ošašto	NOUN	NOUN	Case=Nom|Number=Sing	1	nmod	_	SpaceAfter=No
+17	.	.	PUNCT	PUNCT	_	1	punct	_	_
+
+# sent_id = vepkar-1427.1
+# text = Hilluo keryämäššä.
+1	Hilluo	hillo	NOUN	NOUN	Case=Par|Number=Sing	2	obj	_	_
+2	keryämäššä	keritä	VERB	VERB	VerbForm=Inf	0	root	_	SpaceAfter=No
+3	.	.	PUNCT	PUNCT	_	2	punct	_	_
+
+# sent_id = vepkar-1427.2
+# text = Iltasin myö istuma kiukualla ta miun tuatto Kirilä kerto meilä, omilla lapšillah, mitä hiän ruato pienenä olleššah.
+1	Iltasin	iltasin	ADV	ADV	_	3	advmod	_	_
+2	myö	myö	PRON	PRON	Case=Nom|Number=Plur|Person=1|PronType=Prs	3	nsubj	_	_
+3	istuma	istuo	VERB	VERB	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+4	kiukualla	kiukua	NOUN	NOUN	Case=Ade|Number=Sing	3	obl	_	_
+5	ta	ta	CCONJ	CCONJ	_	6	cc	_	_
+6	miun	mie	PRON	PRON	Case=Gen|Number=Sing|Person=1|PronType=Prs	7	nmod:poss	_	_
+7	tuatto	tuatto	NOUN	NOUN	Case=Nom|Number=Sing	9	nsubj	_	_
+8	Kirilä	Kirilä	PROPN	PROPN	Case=Nom|Number=Sing	7	appos	_	PropnType=Cog
+9	kerto	kertuo	VERB	VERB	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	3	conj	_	_
+10	meilä	myö	PRON	PRON	Case=Ade|Number=Plur|Person=1|PronType=Prs	9	obl	_	SpaceAfter=No
+11	,	,	PUNCT	PUNCT	_	13	punct	_	_
+12	omilla	oma	ADJ	ADJ	Case=Ade|Number=Plur	13	amod	_	_
+13	lapšillah	lapši	NOUN	NOUN	Case=Ade|Number=Plur|Person[psor]=3	10	appos	_	SpaceAfter=No
+14	,	,	PUNCT	PUNCT	_	17	punct	_	_
+15	mitä	mi	PRON	PRON	Case=Par|Number=Sing	17	obj	_	PronType=Interr
+16	hiän	hiän	PRON	PRON	Case=Nom|Number=Sing|Person=3|PronType=Prs	17	nsubj	_	_
+17	ruato	ruado	VERB	VERB	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	9	ccomp	_	_
+18	pienenä	pieni	ADJ	ADJ	Case=Ess|Number=Sing	17	acl	_	_
+19	olleššah	olla	AUX	AUX	Case=Ine|Person[psor]=3|VerbForm=Inf	18	cop	_	SpaceAfter=No
+20	.	.	PUNCT	PUNCT	_	3	punct	_	_
+
+# sent_id = vepkar-1427.3
+# text = Nyt mielelläni muistelen niitä tuaton kertomukšija.
+1	Nyt	nyt	ADV	ADV	_	3	advmod	_	_
+2	mielelläni	mielelläni	ADV	ADV	_	3	advmod	_	_
+3	muistelen	muistelehtoa	VERB	VERB	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+4	niitä	ne	PRON	PRON	Case=Par|Number=Plur|PronType=Dem	6	det	_	_
+5	tuaton	tuatto	NOUN	NOUN	Case=Gen|Number=Sing	6	nmod:poss	_	_
+6	kertomukšija	kertomuš	NOUN	NOUN	Case=Par|Number=Plur	3	obj	_	SpaceAfter=No
+7	.	.	PUNCT	PUNCT	_	3	punct	_	_
+
+# sent_id = vepkar-1427.4
+# text = Eryähänä huomenekšena Iro-muamo läksi hilloh ta otti pojan kerallah.
+1	Eryähänä	eryäs	ADJ	ADJ	Case=Ess|Number=Sing	2	amod	_	_
+2	huomenekšena	huomeneš	NOUN	NOUN	Case=Ess|Number=Sing	4	obl	_	_
+3	Iro-muamo	Iro-muamo	NOUN	NOUN	Case=Nom|Number=Sing	4	nsubj	_	_
+4	läksi	lähtie	VERB	VERB	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+5	hilloh	hillo	NOUN	NOUN	Case=Ill|Number=Sing	4	obl	_	_
+6	ta	ta	CCONJ	CCONJ	_	7	cc	_	_
+7	otti	ottoa	VERB	VERB	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	4	conj	_	_
+8	pojan	poika	NOUN	NOUN	Case=Gen|Number=Sing	7	obj	_	_
+9	kerallah	kerallah	ADV	ADV	_	7	advmod	_	SpaceAfter=No
+10	.	.	PUNCT	PUNCT	_	7	punct	_	_
+
+# sent_id = vepkar-1427.5
+# text = Kirilällä oli šiih aikah nellä vuotta.
+1	Kirilällä	Kirilä	PROPN	PROPN	Case=Ade|Number=Sing	0	root	_	PropnType=Cog
+2	oli	olla	AUX	AUX	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	1	cop:own	_	_
+3	šiih	še	PRON	PRON	Case=Ill|Number=Sing|PronType=Dem	4	det	_	_
+4	aikah	aika	NOUN	NOUN	Case=Ill|Number=Sing	1	obl	_	_
+5	nellä	n’el’l’ä	NUM	NUM	Case=Nom|Number=Sing	6	nummod	_	_
+6	vuotta	vuosi	NOUN	NOUN	Case=Par|Number=Sing	1	nsubj:cop	_	SpaceAfter=No
+7	.	.	PUNCT	PUNCT	_	1	punct	_	_
+
+# sent_id = vepkar-1427.6
+# text = Oli kirkaš huomeneš.
+1	Oli	olla	AUX	AUX	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	3	cop	_	_
+2	kirkaš	kirkaš	ADJ	ADJ	Case=Nom|Number=Sing	3	amod	_	_
+3	huomeneš	huomeneš	NOUN	NOUN	Case=Nom|Number=Sing	0	root	_	SpaceAfter=No
+4	.	.	PUNCT	PUNCT	_	3	punct	_	_
+
+# sent_id = vepkar-1427.7
+# text = Lämpimäšti paisto päivyä, linnut vičerrettih.
+1	Lämpimäšti	lämpimäšti	ADV	ADV	_	2	advmod	_	_
+2	paisto	paistoa	VERB	VERB	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+3	päivyä	päivä	NOUN	NOUN	Case=Par|Number=Sing	2	obj	_	SpaceAfter=No
+4	,	,	PUNCT	PUNCT	_	2	punct	_	_
+5	linnut	lintu	NOUN	NOUN	Case=Nom|Number=Plur	2	nsubj	_	_
+6	vičerrettih	vičerteä	VERB	VERB	Mood=Ind|Tense=Past|VerbForm=Fin|Voice=Pass	2	conj	_	SpaceAfter=No
+7	.	.	PUNCT	PUNCT	_	6	punct	_	_
+
+# sent_id = vepkar-1427.8
+# text = Muamo noššatti pojan.
+1	Muamo	muamo	NOUN	NOUN	Case=Nom|Number=Sing	2	nsubj	_	_
+2	noššatti	noššattoa	VERB	VERB	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+3	pojan	poika	NOUN	NOUN	Case=Gen|Number=Sing	2	obj	_	SpaceAfter=No
+4	.	.	PUNCT	PUNCT	_	2	punct	_	_
+
+# sent_id = vepkar-1427.9
+# text = Hyö šyötih, pantih evähät pikkaraiseh tuohikesselih, otettih tuohiset ropehet, muamo šuuremman, a poika kopran kokosen.
+1	Hyö	hyö	PRON	PRON	Case=Nom|Number=Plur|Person=3|PronType=Prs	2	nsubj	_	_
+2	šyötih	šyyvä	VERB	VERB	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	SpaceAfter=No
+3	,	,	PUNCT	PUNCT	_	4	punct	_	_
+4	pantih	panna	VERB	VERB	Mood=Ind|Tense=Past|VerbForm=Fin|Voice=Pass	2	conj	_	_
+5	evähät	eväš	NOUN	NOUN	Case=Nom|Number=Plur	4	obj	_	_
+6	pikkaraiseh	pikkaraini	ADJ	ADJ	Case=Ill|Number=Sing	7	amod	_	_
+7	tuohikesselih	tuohi#kesseli	NOUN	NOUN	Case=Ill|Number=Sing	4	obl	_	SpaceAfter=No
+8	,	,	PUNCT	PUNCT	_	9	punct	_	_
+9	otettih	ottoa	VERB	VERB	Mood=Ind|Tense=Past|VerbForm=Fin|Voice=Pass	2	conj	_	_
+10	tuohiset	tuohini	ADJ	ADJ	Case=Nom|Number=Plur	11	amod	_	_
+11	ropehet	roveh	NOUN	NOUN	Case=Nom|Number=Plur	9	obj	_	SpaceAfter=No
+12	,	,	PUNCT	PUNCT	_	14	punct	_	_
+13	muamo	muamo	NOUN	NOUN	Case=Nom|Number=Sing	14	orphan	_	_
+14	šuuremman	šuuri	ADJ	ADJ	Case=Gen|Degree=Cmp|Number=Sing	9	conj	_	SpaceAfter=No
+15	,	,	PUNCT	PUNCT	_	19	punct	_	_
+16	a	a	CCONJ	CCONJ	_	17	cc	_	_
+17	poika	poika	NOUN	NOUN	Case=Nom|Number=Sing	19	orphan	_	_
+18	kopran	kopra	NOUN	NOUN	Case=Gen|Number=Sing	19	nmod	_	_
+19	kokosen	kokoni	ADJ	ADJ	Case=Gen|Number=Sing	9	conj	_	SpaceAfter=No
+20	.	.	PUNCT	PUNCT	_	2	punct	_	_
+

@@ -1,0 +1,762 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Corpus Id="IDFBD0F3B1-B4E6-E562-1778-9E9860F87078" Name="INEL Nganasan Corpus" noNamespaceSchemaLocation="http://www.exmaralda.org/xml/comacorpus.xsd" uniqueSpeakerDistinction="//speaker/abbreviation">
+  <DBNode />
+  <CorpusData>
+    <Communication Id="CIDBDB5DE7D-F5E8-C9AE-DF67-DB6D99CAF65A" Name="ASS_ChND_190726_Clothes_conv">
+      <Setting>
+        <Description>
+          <Key Name="1 Archive">not in archive</Key>
+          <Key Name="2a Published in">unpublished</Key>
+          <Key Name="2b Published as">...</Key>
+          <Key Name="3a Has audio">yes</Key>
+          <Key Name="3b Has video">no</Key>
+        </Description>
+        <Person>SIDA88F7655-23EC-3900-45D0-3CBEBC0A1F59</Person>
+        <Person>ID00050DEB-08E0-BEA2-3535-FC8A515C2752</Person>
+      </Setting>
+      <Description>
+        <Key Name="1 Genre">conv</Key>
+        <Key Name="0a Title">Clothes</Key>
+        <Key Name="2a Recorded by">ASS</Key>
+        <Key Name="2b Year of recording">2019</Key>
+        <Key Name="3a Dialect">Avam</Key>
+        <Key Name="3b Subdialect">Ust`-Avam</Key>
+        <Key Name="5a Transcribed by">no</Key>
+        <Key Name="5b Year of transcribing">...</Key>
+        <Key Name="4 Speakers">ASS; ChND</Key>
+        <Key Name="7a Translation into Russian">...</Key>
+        <Key Name="7c Translation into English">...</Key>
+        <Key Name="9a Annotation SeR">...</Key>
+        <Key Name="9b Annotation SyF">...</Key>
+        <Key Name="9c Annotation IST">...</Key>
+        <Key Name="8 Glossed by">...</Key>
+        <Key Name="6b Time-aligned by">...</Key>
+        <Key Name="9d Annotation BOR">...</Key>
+        <Key Name="0b Title (RU)">...</Key>
+        <Key Name="6a Typed by">...</Key>
+        <Key Name="7b Translation into Russian (edited)">...</Key>
+        <Key Name="7d Translation into German">...</Key>
+        <Key Name="7e Translation into Hungarian">...</Key>
+        <Key Name="9e Annotation CS">...</Key>
+        <Key Name="9f Annotation IS">...</Key>
+        <Key Name="C1a Story type">...</Key>
+        <Key Name="C1b Story subtype">...</Key>
+        <Key Name="C2 Variants">...</Key>
+        <Key Name="T1 Transcription comment">...</Key>
+        <Key Name="9g Annotation ExLocPoss">...</Key>
+        <Key Name="9h Annotation cltyp_vsem">...</Key>
+        <Key Name="T2 Glosses comment">...</Key>
+      </Description>
+      <Language>
+        <LanguageCode>nio</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="1 Country">Russia</Key>
+          <Key Name="2 Region">...</Key>
+          <Key Name="3a Settlement">Moscow</Key>
+          <Key Name="3b Settlement (LatLng)">55.755826, 37.6173</Key>
+          <Key Name="3c Settlement (RU)">Москва</Key>
+        </Description>
+      </Location>
+    </Communication>
+    <Communication Id="CID75CEB6A7-3F5F-1025-F98E-EC5A26701DBA" Name="ChND_041213_HalaudiSjazutye_flks">
+      <Setting>
+        <Description>
+          <Key Name="1 Archive">not in archive</Key>
+          <Key Name="2b Published as">N-04_pesnya.doc</Key>
+          <Key Name="2a Published in">https://iling-ran.ru/gusev/Nganasan/texts/index.php</Key>
+          <Key Name="3a Has audio">yes</Key>
+          <Key Name="3b Has video">no</Key>
+        </Description>
+        <Person>ID00050DEB-08E0-BEA2-3535-FC8A515C2752</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">Haludi Sjazutye</Key>
+        <Key Name="0b Title (RU)">Халауди Сязутыэ</Key>
+        <Key Name="1 Genre">flks</Key>
+        <Key Name="2a Recorded by">BrM</Key>
+        <Key Name="2b Year of recording">2004</Key>
+        <Key Name="3a Dialect">Avam</Key>
+        <Key Name="3b Subdialect">Ust`-Avam</Key>
+        <Key Name="4 Speakers">ChND</Key>
+        <Key Name="5a Transcribed by">unknown</Key>
+        <Key Name="5b Year of transcribing">unknown</Key>
+        <Key Name="6a Typed by">...</Key>
+        <Key Name="6b Time-aligned by">BrM</Key>
+        <Key Name="7a Translation into Russian">unknown</Key>
+        <Key Name="7b Translation into Russian (edited)">BrM</Key>
+        <Key Name="7c Translation into English">LD</Key>
+        <Key Name="7d Translation into German">...</Key>
+        <Key Name="7e Translation into Hungarian">...</Key>
+        <Key Name="8 Glossed by">WNB; BrM</Key>
+        <Key Name="9a Annotation SeR">...</Key>
+        <Key Name="9b Annotation SyF">...</Key>
+        <Key Name="9c Annotation IST">...</Key>
+        <Key Name="9e Annotation CS">not relevant</Key>
+        <Key Name="9f Annotation IS">...</Key>
+        <Key Name="9d Annotation BOR">...</Key>
+        <Key Name="C1a Story type">Sitaby fragment</Key>
+        <Key Name="C1b Story subtype">Haludi Sjazutye</Key>
+        <Key Name="C2 Variants">...</Key>
+        <Key Name="T1 Transcription comment">...</Key>
+        <Key Name="9g Annotation ExLocPoss">...</Key>
+        <Key Name="9h Annotation cltyp_vsem">...</Key>
+        <Key Name="T2 Glosses comment">...</Key>
+      </Description>
+      <Language>
+        <LanguageCode>nio</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="1 Country">Russia</Key>
+          <Key Name="2 Region">Krasnoyarsk Krai (Taimyr Peninsula)</Key>
+          <Key Name="3a Settlement">Ust`-Avam</Key>
+          <Key Name="3b Settlement (LatLng)">71.114071, 92.820798</Key>
+          <Key Name="3c Settlement (RU)">Усть-Авам</Key>
+        </Description>
+      </Location>
+      <Transcription Id="ID2A060845-141B-DB28-0835-E6F54180BD3B">
+        <Name>ChND_041213_HalaudiSjazutye_flks</Name>
+        <Filename>ChND_041213_HalaudiSjazutye_flks.exb</Filename>
+        <NSLink>flks/ChND_041213_HalaudiSjazutye_flks/ChND_041213_HalaudiSjazutye_flks.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="IDF12073BC-3759-7F72-5E1A-2EA2133D3A51">
+        <Name>ChND_041213_HalaudiSjazutye_flks</Name>
+        <Filename>ChND_041213_HalaudiSjazutye_flks_s.exs</Filename>
+        <NSLink>flks/ChND_041213_HalaudiSjazutye_flks/ChND_041213_HalaudiSjazutye_flks_s.exs</NSLink>
+        <Description>
+          <Key Name="# EXB-SOURCE">ChND_041213_HalaudiSjazutye_flks.exb</Key>
+          <Key Name="# e">62</Key>
+          <Key Name="# sc">14</Key>
+          <Key Name="segmented">true</Key>
+          <Key Name="# INEL:w">62</Key>
+          <Key Name="# INEL:ip">112</Key>
+          <Key Name="# INEL:u">7</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <File Id="FIDD8C4AFC2-9239-462D-AC01-98104D1E6EB7">
+        <filename>ChND_041213_HalaudiSjazutye_flks_tei.xml</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>flks/ChND_041213_HalaudiSjazutye_flks/ChND_041213_HalaudiSjazutye_flks_tei.xml</relPath>
+        <absPath>flks\ChND_041213_HalaudiSjazutye_flks\ChND_041213_HalaudiSjazutye_flks_tei.xml</absPath>
+        <Description />
+      </File>
+      <File Id="FID16E36E41-123C-4B63-A4A3-1DADD3E8BD7F">
+        <filename>ChND_041213_HalaudiSjazutye_flks.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>flks/ChND_041213_HalaudiSjazutye_flks/ChND_041213_HalaudiSjazutye_flks.eaf</relPath>
+        <absPath>flks\ChND_041213_HalaudiSjazutye_flks\ChND_041213_HalaudiSjazutye_flks.eaf</absPath>
+        <Description />
+      </File>
+    </Communication>
+    <Communication Id="CIDF9499791-41D0-0638-B5A3-3A33F435304A" Name="KBD_71_Sledge_nar">
+      <Setting>
+        <Description>
+          <Key Name="1 Archive">Tomsk_VI_508-509</Key>
+          <Key Name="2a Published in">Гусев2012: 161-162; Nganasan Spoken LanguagesCorpus(http://hdl.handle.net/11022/0000-0007-C6F2-8)</Key>
+          <Key Name="2b Published as">KBD_71_Sledge_nar</Key>
+          <Key Name="3a Has audio">no</Key>
+          <Key Name="3b Has video">no</Key>
+        </Description>
+        <Person>SID68DB4FF8-7EA1-AE4A-32A0-77E64EB0B1F3</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">How to make a sledge</Key>
+        <Key Name="0b Title (RU)">Как делать санку</Key>
+        <Key Name="1 Genre">nar</Key>
+        <Key Name="2a Recorded by">Nojfeld, E. P.</Key>
+        <Key Name="2b Year of recording">1971</Key>
+        <Key Name="3a Dialect">Avam</Key>
+        <Key Name="3b Subdialect">Ust`-Avam</Key>
+        <Key Name="4 Speakers">KBD</Key>
+        <Key Name="5a Transcribed by">Nojfeld, E. P.</Key>
+        <Key Name="5b Year of transcribing">1971</Key>
+        <Key Name="6a Typed by">...</Key>
+        <Key Name="6b Time-aligned by">not relevant</Key>
+        <Key Name="7a Translation into Russian">KBD</Key>
+        <Key Name="7b Translation into Russian (edited)">KAY</Key>
+        <Key Name="7c Translation into English">BJ; JG</Key>
+        <Key Name="7d Translation into German">...</Key>
+        <Key Name="7e Translation into Hungarian">...</Key>
+        <Key Name="8 Glossed by">GVY</Key>
+        <Key Name="9a Annotation SeR">WNB</Key>
+        <Key Name="9b Annotation SyF">WNB</Key>
+        <Key Name="9c Annotation IST">SzS</Key>
+        <Key Name="9d Annotation BOR">...</Key>
+        <Key Name="9e Annotation CS">...</Key>
+        <Key Name="9f Annotation IS">...</Key>
+        <Key Name="9g Annotation ExLocPoss">...</Key>
+        <Key Name="9h Annotation cltyp_vsem">...</Key>
+        <Key Name="C1a Story type">Procedural</Key>
+        <Key Name="C1b Story subtype">How-to: Sledge</Key>
+        <Key Name="C2 Variants">...</Key>
+        <Key Name="T1 Transcription comment">...</Key>
+        <Key Name="T2 Glosses comment">...</Key>
+      </Description>
+      <Language>
+        <LanguageCode>nio</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="1 Country">Russia</Key>
+          <Key Name="2 Region">Krasnoyarsk Krai (Taimyr Peninsula)</Key>
+          <Key Name="3a Settlement">Ust`-Avam</Key>
+          <Key Name="3b Settlement (LatLng)">71.114071, 92.820798</Key>
+          <Key Name="3c Settlement (RU)">Усть-Авам</Key>
+        </Description>
+      </Location>
+      <Transcription Id="ID9FBEBD8A-0887-D5BB-9590-CC225B9D694C">
+        <Name>KBD_71_Sledge_nar</Name>
+        <Filename>KBD_71_Sledge_nar.exb</Filename>
+        <NSLink>nar/KBD_71_Sledge_nar/KBD_71_Sledge_nar.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="ID32217843-7124-C151-F503-A9EE9A075A05">
+        <Name>KBD_71_Sledge_nar</Name>
+        <Filename>KBD_71_Sledge_nar_s.exs</Filename>
+        <NSLink>nar/KBD_71_Sledge_nar/KBD_71_Sledge_nar_s.exs</NSLink>
+        <Description>
+          <Key Name="# EXB-SOURCE">KBD_71_Sledge_nar.exb</Key>
+          <Key Name="# e">26</Key>
+          <Key Name="# sc">2</Key>
+          <Key Name="segmented">true</Key>
+          <Key Name="# INEL:w">26</Key>
+          <Key Name="# INEL:ip">33</Key>
+          <Key Name="# INEL:u">2</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <File Id="FID0CDA07CB-85D6-446B-9CA7-A01D3EBB5ADE">
+        <filename>KBD_71_Sledge_nar_tei.xml</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>nar/KBD_71_Sledge_nar/KBD_71_Sledge_nar_tei.xml</relPath>
+        <absPath>nar\KBD_71_Sledge_nar\KBD_71_Sledge_nar_tei.xml</absPath>
+        <Description />
+      </File>
+      <File Id="FID09782B14-12C0-4268-8827-E8C838124A0F">
+        <filename>KBD_71_Sledge_nar.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>nar/KBD_71_Sledge_nar/KBD_71_Sledge_nar.eaf</relPath>
+        <absPath>nar\KBD_71_Sledge_nar\KBD_71_Sledge_nar.eaf</absPath>
+        <Description />
+      </File>
+    </Communication>
+    <Communication Id="CIDB444ED13-7C89-BB97-E9D5-D05DE653CF67" Name="KSM_080804_Djajku_flkd">
+      <Setting>
+        <Description>
+          <Key Name="1 Archive">not in archive</Key>
+          <Key Name="2a Published in">Nganasan Spoken LanguagesCorpus(http://hdl.handle.net/11022/0000-0007-C6F2-8)</Key>
+          <Key Name="2b Published as">KSM_080804_Djajku_flkd</Key>
+          <Key Name="3a Has audio">yes</Key>
+          <Key Name="3b Has video">no</Key>
+        </Description>
+        <Person>SID839FD152-A293-5948-2AAA-15A631ED9644</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">Djajku</Key>
+        <Key Name="0b Title (RU)">Дяйку</Key>
+        <Key Name="1 Genre">flkd</Key>
+        <Key Name="2a Recorded by">SzS</Key>
+        <Key Name="2b Year of recording">2008</Key>
+        <Key Name="3a Dialect">Avam</Key>
+        <Key Name="3b Subdialect">Ust`-Avam</Key>
+        <Key Name="4 Speakers">KSM</Key>
+        <Key Name="5a Transcribed by">WNB</Key>
+        <Key Name="5b Year of transcribing">2016</Key>
+        <Key Name="6a Typed by">...</Key>
+        <Key Name="6b Time-aligned by">JG; SaS</Key>
+        <Key Name="7a Translation into Russian">ASS</Key>
+        <Key Name="7b Translation into Russian (edited)">BrM</Key>
+        <Key Name="7c Translation into English">SzS; JF</Key>
+        <Key Name="7d Translation into German">...</Key>
+        <Key Name="7e Translation into Hungarian">...</Key>
+        <Key Name="8 Glossed by">WNB</Key>
+        <Key Name="9a Annotation SeR">WNB</Key>
+        <Key Name="9b Annotation SyF">WNB</Key>
+        <Key Name="9c Annotation IST">SzS</Key>
+        <Key Name="9d Annotation BOR">not relevant</Key>
+        <Key Name="9e Annotation CS">...</Key>
+        <Key Name="9f Annotation IS">...</Key>
+        <Key Name="9g Annotation ExLocPoss">...</Key>
+        <Key Name="9h Annotation cltyp_vsem">...</Key>
+        <Key Name="C1a Story type">Short funny tale</Key>
+        <Key Name="C1b Story subtype">Short story about Djajku</Key>
+        <Key Name="C2 Variants">...</Key>
+        <Key Name="T1 Transcription comment">...</Key>
+        <Key Name="T2 Glosses comment">...</Key>
+      </Description>
+      <Language>
+        <LanguageCode>nio</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="1 Country">Russia</Key>
+          <Key Name="2 Region">Krasnoyarsk Krai (Taimyr Peninsula)</Key>
+          <Key Name="3a Settlement">Ust`-Avam</Key>
+          <Key Name="3b Settlement (LatLng)">71.114071, 92.820798</Key>
+          <Key Name="3c Settlement (RU)">Усть-Авам</Key>
+        </Description>
+      </Location>
+      <Transcription Id="ID1F3F8D14-7514-17C4-FA52-D232996CE8BF">
+        <Name>KSM_080804_Djajku_flkd</Name>
+        <Filename>KSM_080804_Djajku_flkd.exb</Filename>
+        <NSLink>flkd/KSM_080804_Djajku_flkd/KSM_080804_Djajku_flkd.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="ID5DAB55D6-616A-902C-C111-3B3B95CC5DEE">
+        <Name>KSM_080804_Djajku_flkd</Name>
+        <Filename>KSM_080804_Djajku_flkd_s.exs</Filename>
+        <NSLink>flkd/KSM_080804_Djajku_flkd/KSM_080804_Djajku_flkd_s.exs</NSLink>
+        <Description>
+          <Key Name="# EXB-SOURCE">KSM_080804_Djajku_flkd.exb</Key>
+          <Key Name="# e">54</Key>
+          <Key Name="# sc">22</Key>
+          <Key Name="segmented">true</Key>
+          <Key Name="# INEL:w">54</Key>
+          <Key Name="# INEL:ip">71</Key>
+          <Key Name="# INEL:u">11</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <File Id="FID595D0CDE-9D7D-41EA-A27C-513BAF0257D1">
+        <filename>KSM_080804_Djajku_flkd_tei.xml</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>flkd/KSM_080804_Djajku_flkd/KSM_080804_Djajku_flkd_tei.xml</relPath>
+        <absPath>flkd\KSM_080804_Djajku_flkd\KSM_080804_Djajku_flkd_tei.xml</absPath>
+        <Description />
+      </File>
+      <File Id="FID28BD7EEF-1AAB-44BC-8E7A-41B277A79FAC">
+        <filename>KSM_080804_Djajku_flkd.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>flkd/KSM_080804_Djajku_flkd/KSM_080804_Djajku_flkd.eaf</relPath>
+        <absPath>flkd\KSM_080804_Djajku_flkd\KSM_080804_Djajku_flkd.eaf</absPath>
+        <Description />
+      </File>
+    </Communication>
+    <Speaker Id="SIDA88F7655-23EC-3900-45D0-3CBEBC0A1F59">
+      <Sigle>ASS</Sigle>
+      <Pseudo>Aksyonova, Svetlana Sy`gakovna</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>female</Sex>
+      <Language Type="L1">
+        <LanguageCode>nio</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Nganasan</Key>
+          <Key Name="2a Dialect">Avam</Key>
+          <Key Name="2b Subdialect">Ust`-Avam</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>rus</LanguageCode>
+        <Description>
+          <Key Name="1 Second language">Russian</Key>
+          <Key Name="2a Dialect">...</Key>
+          <Key Name="2b Subdialect">...</Key>
+        </Description>
+      </Language>
+      <Location Type="Basic biographic data">
+        <Description>
+          <Key Name="1a Place of birth">Avam tundra</Key>
+          <Key Name="1b Place of birth (RU)">Авамская тундра</Key>
+          <Key Name="1c Place of birth (LatLng)">...</Key>
+          <Key Name="2 Region">Taimyr Peninsula</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">1957.03.03</Key>
+          <Key Name="5 Date of death">...</Key>
+          <Key Name="6a Former residences">Ust`-Avam</Key>
+          <Key Name="6b Former residences (RU)">Усть-Авам</Key>
+          <Key Name="7a Current residence">Dudinka</Key>
+          <Key Name="7b Current residence (RU)">Дудинка</Key>
+          <Key Name="7c Current residence (LatLng)">69.403488, 86.158378</Key>
+          <Key Name="8a Other information">...</Key>
+          <Key Name="8b Other information (RU)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Education">
+        <Period />
+        <Description>
+          <Key Name="1a Education">....</Key>
+          <Key Name="1b Education (RU)">...</Key>
+          <Key Name="2a Higher educaiton">...</Key>
+          <Key Name="2b Higher education (RU)">...</Key>
+          <Key Name="3a Occupation">needle woman</Key>
+          <Key Name="3b Occupation (RU)">швея-мастерица</Key>
+        </Description>
+      </Location>
+      <Location Type="Family">
+        <Description>
+          <Key Name="1 Ethnicity">Nganasan</Key>
+          <Key Name="2a Ethnicity of mother">...</Key>
+          <Key Name="2b Name of mother">...</Key>
+          <Key Name="2c Name of mother (RU)">...</Key>
+          <Key Name="3a Ethnicity of father">Nganasan</Key>
+          <Key Name="3b Name of father">Porbin</Key>
+          <Key Name="3c Name of father (RU)">...</Key>
+          <Key Name="4a Ethnicity of husband/wife">Dolgan</Key>
+          <Key Name="4b Name of husband/wife">Aksyonov, Konstantin Konstantinovich</Key>
+          <Key Name="4c Name of husband/wife (RU)">Аксёнов, Константин Константинович</Key>
+          <Key Name="5a Ethnicity of grandparents">mother’s father is a Dolgan</Key>
+          <Key Name="5b Names of grandparents">...</Key>
+          <Key Name="6a Family">...</Key>
+          <Key Name="6b Family (RU)">...</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Aksyonova</Key>
+        <Key Name="1b Family name (RU)">Аксёнова</Key>
+        <Key Name="2a Given name">Svetlana</Key>
+        <Key Name="2b Given name (RU)">Светлана</Key>
+        <Key Name="3a Patronymic">Sy`gakovna</Key>
+        <Key Name="3b Patronymic (RU)">Сыгаковна</Key>
+        <Key Name="4a Nganasan name">...</Key>
+        <Key Name="4b Nganasan name (CYR)">...</Key>
+      </Description>
+    </Speaker>
+    <Speaker Id="ID00050DEB-08E0-BEA2-3535-FC8A515C2752">
+      <Sigle>ChND</Sigle>
+      <Pseudo>Chunanchar, Nina Dentumeevna</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>female</Sex>
+      <Language Type="L1">
+        <LanguageCode>nio</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Nganasan</Key>
+          <Key Name="2a Dialect">Avam</Key>
+          <Key Name="2b Subdialect">Ust`-Avam</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>rus</LanguageCode>
+        <Description>
+          <Key Name="1 Second language">Russian</Key>
+          <Key Name="2a Dialect">...</Key>
+          <Key Name="2b Subdialect">...</Key>
+        </Description>
+      </Language>
+      <Location Type="Basic biographic data">
+        <Description>
+          <Key Name="1a Place of birth">Kresty`</Key>
+          <Key Name="1b Place of birth (RU)">Кресты</Key>
+          <Key Name="1c Place of birth (LatLng)">71.913155, 102.130402</Key>
+          <Key Name="2 Region">Taimyr Peninsula</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">1946.02.02</Key>
+          <Key Name="5 Date of death">2023.04.17/18</Key>
+          <Key Name="6a Former residences">Kresty`, Ust`-Avam and Volochanka</Key>
+          <Key Name="6b Former residences (RU)">Кресты, Усть-Авам и Волочанка</Key>
+          <Key Name="7a Current residence">Ust`-Avam</Key>
+          <Key Name="7b Current residence (RU)">Усть-Авам</Key>
+          <Key Name="7c Current residence (LatLng)">71.114071, 92.820798</Key>
+          <Key Name="8a Other information">in Ust`-Avam since 1971</Key>
+          <Key Name="8b Other information (RU)">в Усть-Аваме с 1971 г.</Key>
+        </Description>
+      </Location>
+      <Location Type="Education">
+        <Description>
+          <Key Name="1a Education">Ust`-Avam: classes 0-1-2; Ust’-Khantajka: classes 3-4;sVolochanka: classes 5-9; Dudinka: class 9. and technical highschool (3 years)</Key>
+          <Key Name="1b Education (RU)">Усть-Авам: с 0-го по 2-й класс; Усть-Хантайка: 3-й-4-йsклассы; Волочанка: 5-й-9-й классы; Дудинка: 9-й класс, училище</Key>
+          <Key Name="2a Higher educaiton">Zootechnical highschool (graduated: 1969)</Key>
+          <Key Name="2b Higher education (RU)">училище (год выпуска: 1969)</Key>
+          <Key Name="3a Occupation">Zootechnician (in pension)</Key>
+          <Key Name="3b Occupation (RU)">зоотехник (на пенсии)</Key>
+        </Description>
+        <Period />
+      </Location>
+      <Location Type="Family">
+        <Description>
+          <Key Name="1 Ethnicity">Nganasan</Key>
+          <Key Name="2a Ethnicity of mother">Enets</Key>
+          <Key Name="2b Name of mother">Sovaleva, Katy`ku Chuxomovna</Key>
+          <Key Name="2c Name of mother (RU)">Совалева, Катыку Чухомовна</Key>
+          <Key Name="3a Ethnicity of father">Nganasan</Key>
+          <Key Name="3b Name of father">Turdagin, Dentume Xursabteevich (?–1979)</Key>
+          <Key Name="3c Name of father (RU)">Турдагин, Дентуме Хурсабтеевич</Key>
+          <Key Name="4a Ethnicity of husband/wife">Nganasan</Key>
+          <Key Name="4b Name of husband/wife">...</Key>
+          <Key Name="5a Ethnicity of grandparents">Grandmother (mother´s mother): NganasansGrandfather (mother´s father): Enets</Key>
+          <Key Name="5b Names of grandparents">...</Key>
+          <Key Name="6a Family">...</Key>
+          <Key Name="6b Family (RU)">...</Key>
+          <Key Name="4c Name of husband/wife (RU)">...</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Chunanchar</Key>
+        <Key Name="1b Family name (RU)">Чунанчар</Key>
+        <Key Name="2a Given name">Nina</Key>
+        <Key Name="2b Given name (RU)">Нина</Key>
+        <Key Name="3a Patronymic">Dentumeevna</Key>
+        <Key Name="3b Patronymic (RU)">Дентумеевна</Key>
+        <Key Name="4a Nganasan name">Tətymyaku, Təty, Tuty</Key>
+        <Key Name="4b Nganasan name (CYR)">Тэтымяку, Тэты, Туты</Key>
+      </Description>
+    </Speaker>
+    <Speaker Id="SID68DB4FF8-7EA1-AE4A-32A0-77E64EB0B1F3">
+      <Sigle>KBD</Sigle>
+      <Pseudo>Kosterkin, Boris Dyuxodoevich</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>male</Sex>
+      <Language Type="L1">
+        <LanguageCode>nio</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Nganasan</Key>
+          <Key Name="2a Dialect">Avam</Key>
+          <Key Name="2b Subdialect">...</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>rus</LanguageCode>
+        <Description>
+          <Key Name="1 Second language">Russian</Key>
+          <Key Name="2a Dialect">...</Key>
+          <Key Name="2b Subdialect">...</Key>
+        </Description>
+      </Language>
+      <Location Type="Basic biographic data">
+        <Description>
+          <Key Name="1a Place of birth">Kresty`</Key>
+          <Key Name="1b Place of birth (RU)">Кресты</Key>
+          <Key Name="1c Place of birth (LatLng)">71.913155, 102.130402</Key>
+          <Key Name="2 Region">Taimyr Peninsula</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">1929</Key>
+          <Key Name="5 Date of death">1996.06.25</Key>
+          <Key Name="6a Former residences">...</Key>
+          <Key Name="6b Former residences (RU)">...</Key>
+          <Key Name="7a Current residence">Ust`-Avam</Key>
+          <Key Name="7b Current residence (RU)">Усть-Авам</Key>
+          <Key Name="7c Current residence (LatLng)">71.114071, 92.820798</Key>
+          <Key Name="8a Other information">...</Key>
+          <Key Name="8b Other information (RU)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Education">
+        <Description>
+          <Key Name="1a Education">6 classes in Volochanka</Key>
+          <Key Name="1b Education (RU)">6 классов в Волочанке</Key>
+          <Key Name="2a Higher educaiton">...</Key>
+          <Key Name="2b Higher education (RU)">...</Key>
+          <Key Name="3a Occupation">...</Key>
+          <Key Name="3b Occupation (RU)">...</Key>
+        </Description>
+        <Period />
+      </Location>
+      <Location Type="Family">
+        <Description>
+          <Key Name="1 Ethnicity">Nganasan</Key>
+          <Key Name="2a Ethnicity of mother">Nganasan</Key>
+          <Key Name="2b Name of mother">...</Key>
+          <Key Name="2c Name of mother (RU)">...</Key>
+          <Key Name="3a Ethnicity of father">Nganasan</Key>
+          <Key Name="3b Name of father">Kosterkin, Dyuxode Xojkubteevich</Key>
+          <Key Name="3c Name of father (RU)">Костеркин, Дюходе Хойкубтеевич</Key>
+          <Key Name="4a Ethnicity of husband/wife">Nganasan</Key>
+          <Key Name="4b Name of husband/wife">Kosterkinas(born Porbina), Sandimyaku</Key>
+          <Key Name="4c Name of husband/wife (RU)">Костеркина (Порбина), Сандимяку</Key>
+          <Key Name="5a Ethnicity of grandparents">...</Key>
+          <Key Name="5b Names of grandparents">...</Key>
+          <Key Name="6a Family">Brothers: Tubyaku Dyuxodoevich (KTD), Demnime Dyuhxodoevich (KDD)</Key>
+          <Key Name="6b Family (RU)">Братья: Тубяку Дюходоевич (KTD), Демниме Дюходоевич (KDD)</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Kosterkin</Key>
+        <Key Name="1b Family name (RU)">Костеркин</Key>
+        <Key Name="2a Given name">Boris</Key>
+        <Key Name="2b Given name (RU)">Борис</Key>
+        <Key Name="3a Patronymic">Dyuxodoevich</Key>
+        <Key Name="3b Patronymic (RU)">Дюходоевич</Key>
+        <Key Name="4a Nganasan name">Bendimyaku, Byandibtie</Key>
+        <Key Name="4b Nganasan name (CYR)">Бендимяку, Бяндибтие (Би͡aньдибтiˀə)</Key>
+      </Description>
+    </Speaker>
+    <Speaker Id="SID839FD152-A293-5948-2AAA-15A631ED9644">
+      <Sigle>KSM</Sigle>
+      <Pseudo>Kupchik, Serafima Mudimeevna</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>female</Sex>
+      <Language Type="L1">
+        <LanguageCode>nio</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Nganasan</Key>
+          <Key Name="2a Dialect">Avam</Key>
+          <Key Name="2b Subdialect">...</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>rus</LanguageCode>
+        <Description>
+          <Key Name="1 Second language">Russian</Key>
+          <Key Name="2a Dialect">...</Key>
+          <Key Name="2b Subdialect">...</Key>
+        </Description>
+      </Language>
+      <Location Type="Basic biographic data">
+        <Description>
+          <Key Name="1a Place of birth">Kresty`</Key>
+          <Key Name="1b Place of birth (RU)">Кресты</Key>
+          <Key Name="1c Place of birth (LatLng)">71.913155, 102.130402</Key>
+          <Key Name="2 Region">Taimyr Peninsula</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">1949.12.16</Key>
+          <Key Name="5 Date of death">...</Key>
+          <Key Name="6a Former residences">Ust`-Avam, Volochanka, Dudinka</Key>
+          <Key Name="6b Former residences (RU)">Усть-Авам, Волочанка, Дудинка</Key>
+          <Key Name="7a Current residence">Ust`-Avam</Key>
+          <Key Name="7b Current residence (RU)">Усть-Авам</Key>
+          <Key Name="7c Current residence (LatLng)">71.114071, 92.820798</Key>
+          <Key Name="8a Other information">...</Key>
+          <Key Name="8b Other information (RU)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Education">
+        <Description>
+          <Key Name="1a Education">...</Key>
+          <Key Name="2a Higher educaiton">...</Key>
+          <Key Name="3a Occupation">...</Key>
+          <Key Name="1b Education (RU)">...</Key>
+          <Key Name="2b Higher education (RU)">...</Key>
+          <Key Name="3b Occupation (RU)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Family">
+        <Description>
+          <Key Name="1 Ethnicity">Nganasan</Key>
+          <Key Name="2a Ethnicity of mother">Enets</Key>
+          <Key Name="2b Name of mother">Tuglakova, Boyukyu Vladimirovna</Key>
+          <Key Name="2c Name of mother (RU)">Туглакова, Боюкю Владимировна</Key>
+          <Key Name="3a Ethnicity of father">Nganasan</Key>
+          <Key Name="3b Name of father">Porbin, Mudime Syansierevich</Key>
+          <Key Name="3c Name of father (RU)">Порбин, Мудиме Сянсиеревич</Key>
+          <Key Name="4a Ethnicity of husband/wife">Nganasan</Key>
+          <Key Name="4b Name of husband/wife">Kupchik; Kosterkin, Ya.A.</Key>
+          <Key Name="4c Name of husband/wife (RU)">Купчик; Костеркин, Я. А.</Key>
+          <Key Name="5a Ethnicity of grandparents">her mother´s father was Enets</Key>
+          <Key Name="5b Names of grandparents">...</Key>
+          <Key Name="6a Family">when Serafima (Simbya) was 5, her father married again, hersstepmother was Momde</Key>
+          <Key Name="6b Family (RU)">Когда Серафиме Мудимеевне было 5 лет, её отец повторно женился,sмачеха была Момде</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Kupchik</Key>
+        <Key Name="1b Family name (RU)">Купчик</Key>
+        <Key Name="2a Given name">Serafima</Key>
+        <Key Name="2b Given name (RU)">Серафима</Key>
+        <Key Name="3a Patronymic">Mudimeevna</Key>
+        <Key Name="3b Patronymic (RU)">Мудимеевна</Key>
+        <Key Name="4a Nganasan name">Simbya</Key>
+        <Key Name="4b Nganasan name (CYR)">Симбя</Key>
+      </Description>
+    </Speaker>
+  </CorpusData>
+  <AsocFile Id="FIDD8D0533D-159D-79A9-B9B0-6A4A6K4DDD65">
+    <Name>INEL Nganasan Corpus 1.0 User Documentation</Name>
+    <Description>
+      <Key Name="Language">English</Key>
+      <Key Name="Type">Documentation</Key>
+    </Description>
+    <File Id="FIDD9FF4EC4-56DD-B2R8-1274-1BF8469B0DM2">
+      <filename>INEL_Nganasan_Corpus.pdf</filename>
+      <mimetype>application/pdf</mimetype>
+      <relPath>documentation/INEL_Nganasan_Corpus.pdf</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <AsocFile Id="FID34K2523A-959B-78P9-B1B1-0D4A6AD2DD66">
+    <Name>INEL Nganasan Corpus 1.0 Annotation Panel</Name>
+    <Description>
+      <Key Name="Language">English</Key>
+      <Key Name="Type">Technical</Key>
+    </Description>
+    <File Id="FIDD9FA4EE4-623D-B9R8-1574-1AF847KB0C43">
+      <filename>annotation-panel-inel.xml</filename>
+      <mimetype>text/xml</mimetype>
+      <relPath>corpus-utilities/annotation-panel-inel.xml</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <AsocFile Id="FID21GF520D-9A9D-78M9-B9C1-6D2A6AD3DD66">
+    <Name>INEL Nganasan Corpus 1.0 Glossing Panel</Name>
+    <Description>
+      <Key Name="Language">English</Key>
+      <Key Name="Type">Technical</Key>
+    </Description>
+    <File Id="FIDD9FF4EP2-16DD-B2R8-1374-1BF3475B2D41">
+      <filename>gloss-panel-nganasan.xml</filename>
+      <mimetype>text/xml</mimetype>
+      <relPath>corpus-utilities/gloss-panel-nganasan.xml</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <AsocFile Id="FIA34L5231-951D-78S9-B9B2-604A5AD2AD69">
+    <Name>INEL Nganasan Corpus 1.0 Coma Overview</Name>
+    <Description>
+      <Key Name="Language">English</Key>
+      <Key Name="Type">Technical</Key>
+    </Description>
+    <File Id="FIDD9FL4EK4-16DA-B3RC-1444-1BA8479B0D47">
+      <filename>coma_overview.html</filename>
+      <mimetype>text/html</mimetype>
+      <relPath>coma_overview.html</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <Description>
+    <Key Name="DC:coverage">Russian Federation; 1933-2019s</Key>
+    <Key Name="DC:created">2025-05-02</Key>
+    <Key Name="DC:creator">Maria Brykina; Valentin Gusev; Sándor Szeverényi; Beáta Wagner-Nagy</Key>
+    <Key Name="DC:description">The INEL Nganasan corpus has been created within the long-term INEL project ("Grammatical Descriptions, Corpora and Language Technology for Indigenous Northern Eurasian Languages"), 2016–2033. It is based on the Nganasan Spoken Language Corpus, which has been adapted to the INEL standards and supplemented with new texts. The corpus includes texts in Nganasan recorded between 1933–2019 in the Taimyr Peninsula. 236 texts in the corpus are provided with interlinear morpheme-by-morpheme glosses and translation into English and Russian; 198 of them have audio recordings, 61 have video recordings as well. Further 240 texts are archived in the corpus without interlinear glosses, being represented by either audio recordings (optionally – with preliminary transcriptions) or scanned images of manuscripts or publications.</Key>
+    <Key Name="DC:format">XML</Key>
+    <Key Name="DC:identifier">https://hdl.handle.net/11022/0000-0007-FE63-C</Key>
+    <Key Name="DC:language">nio</Key>
+    <Key Name="DC:license">https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode</Key>
+    <Key Name="DC:publisher">Universität Hamburg, Mittelweg 177 / D-20148 Hamburg</Key>
+    <Key Name="DC:rightsHolder">INEL-Projekt, Institut für Finnougristik/Uralistik, Von-Melle-Park 6, Postfach #29 / D-20146 Hamburg, inel@uni-hamburg.de</Key>
+    <Key Name="DC:subject">Nganasan language</Key>
+    <Key Name="DC:title">INEL Nganasan Corpus</Key>
+    <Key Name="DC:type">Collection</Key>
+    <Key Name="inel:corpusPrefix">nganasan</Key>
+    <Key Name="inel:corpusVersion">1.0</Key>
+    <Key Name="inel:keywords">Uralic, Samoyedic, Nganasan, endangered language, language contact, language documentation, legacy data, INEL, AdWHH, text corpus, speech corpus, parallel texts, folklore, tales, narrative, song, transcription, time-aligned, audio, morphological glossing, part-of-speech, borrowings, code-switching, existential predication, locative predication, possessive predication, English translation, Russian translation, EXMARaLDA, ELAN, XML, ISO/TEI, уральские языки, самодийские языки, нганасанский язык, угрожаемые языки, языковые контакты, документирование языков, архивные материалы, корпус текстов, речевой корпус, параллельные тексты, фольклор, сказки, рассказ, песня, транскрипция, синхронизация, звук, морфологическое глоссирование, часть речи, заимствования, переключение кодов, экзистенциальная предикация, локативная предикация, посессивная предикация, английский перевод, русский перевод</Key>
+    <Key Name="inel:shortDescription">Linguistic corpus of Nganasan</Key>
+    <Key Name="olac:annotator">Maria Brykina; Valentin Gusev; Sándor Szeverényi; Beáta Wagner-Nagy</Key>
+    <Key Name="olac:compiler">INEL-Projekt, Institut für Finnougristik/Uralistik, Von-Melle-Park 6, Postfach #29 / D-20146 Hamburg, inel@uni-hamburg.de</Key>
+    <Key Name="olac:developer">Elena Lazarenko; Aleksandr Riaposov; Timm Lehmberg</Key>
+    <Key Name="olac:researcher">Beáta Wagner-Nagy; Alexandre Arkhipov</Key>
+    <Key Name="olac:sponsor">Akademie der Wissenschaften in Hamburg, https://www.awhamburg.de/</Key>
+  </Description>
+</Corpus>

@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>წარწერები · Inscriptions | ECG</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    
+    <!-- Academic Georgian Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;500;600&family=Noto+Sans+Georgian:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === REFINED ACADEMIC TYPOGRAPHY === */
+        :root {
+            --nav-height: 52px;
+            --header-height: 90px;
+            --toolbar-height: 52px;
+            
+            /* Refined color palette */
+            --ink: #1a1a1a;
+            --ink-light: #4a4a4a;
+            --ink-muted: #6b6b6b;
+            --ink-faint: #999;
+            --rule: #d4d4d4;
+            --rule-light: #e8e8e8;
+            --paper: #fafafa;
+            --white: #fff;
+            --accent: #2c4a6e;
+            --accent-light: #3d6491;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Noto Sans Georgian', 'Source Sans Pro', -apple-system, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            color: var(--ink);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* === STICKY NAVBAR === */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: var(--nav-height);
+            background: var(--white);
+            border-bottom: 1px solid var(--rule);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            
+            margin: 0 auto;
+            padding: 0 32px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .nav-link {
+            color: var(--ink-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover { color: var(--ink); }
+        .nav-link.active { color: var(--ink); }
+
+        .nav-separator {
+            color: var(--rule);
+            font-weight: 300;
+        }
+
+        /* === STICKY HEADER === */
+        .page-header {
+            position: sticky;
+            top: var(--nav-height);
+            z-index: 90;
+            background: var(--white);
+            padding: 24px 0 20px;
+            border-bottom: 1px solid var(--rule-light);
+        }
+
+        .page-header h1 {
+            font-family: 'Noto Serif Georgian', 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.75rem;
+            font-weight: 500;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+            margin-bottom: 6px;
+        }
+
+        .page-count {
+            font-size: 0.85rem;
+            color: var(--ink-faint);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* === STICKY TOOLBAR === */
+        .toolbar {
+            position: sticky;
+            top: calc(var(--nav-height) + var(--header-height));
+            z-index: 80;
+            background: var(--paper);
+            padding: 10px 0;
+            border-bottom: 1px solid var(--rule-light);
+        }
+
+        .toolbar-inner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 180px;
+            height: 34px;
+            padding: 0 12px;
+            border: 1px solid var(--rule);
+            border-radius: 2px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--ink);
+            background: var(--white);
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--ink-muted);
+        }
+
+        .search-input::placeholder {
+            color: var(--ink-faint);
+        }
+
+        .filter-select {
+            height: 34px;
+            padding: 0 10px;
+            border: 1px solid var(--rule);
+            border-radius: 2px;
+            background: var(--white);
+            font-family: inherit;
+            font-size: 0.85rem;
+            color: var(--ink-light);
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .filter-select:hover {
+            border-color: var(--ink-muted);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--ink-muted);
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 2px;
+            margin-left: 8px;
+        }
+
+        .view-btn {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--rule);
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-faint);
+            transition: all 0.15s;
+        }
+
+        .view-btn:first-child { border-radius: 2px 0 0 2px; }
+        .view-btn:last-child { border-radius: 0 2px 2px 0; border-left: none; }
+
+        .view-btn:hover {
+            color: var(--ink-muted);
+            border-color: var(--ink-muted);
+        }
+
+        .view-btn.active {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--white);
+        }
+
+        /* === INSCRIPTIONS LIST === */
+        .inscriptions-list {
+            padding: 24px 0;
+            min-height: 400px;
+        }
+
+        /* List View (default) */
+        .inscription-item {
+            display: none;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--rule-light);
+            transition: background 0.15s;
+        }
+
+        .inscription-item:hover {
+            background: var(--paper);
+            margin: 0 -16px;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        .inscription-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-header {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .item-id {
+            font-family: 'SF Mono', 'Consolas', monospace;
+            font-size: 0.8rem;
+            color: var(--ink-faint);
+            font-weight: 500;
+        }
+
+        .item-title {
+            font-family: 'Noto Serif Georgian', 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--ink);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+            transition: color 0.2s;
+        }
+
+        .item-title:hover {
+            color: var(--accent);
+        }
+
+        .item-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+        }
+
+        .item-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .meta-icon {
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+
+        /* Grid View */
+        .inscriptions-list.grid-view {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .inscriptions-list.grid-view .inscription-item {
+            border: 1px solid var(--rule-light);
+            border-radius: 3px;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .inscriptions-list.grid-view .inscription-item:hover {
+            border-color: var(--rule);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .inscriptions-list.grid-view .item-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .inscriptions-list.grid-view .item-title {
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .inscriptions-list.grid-view .item-meta {
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 12px;
+        }
+
+        /* === PAGINATION === */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            padding: 32px 0;
+            border-top: 1px solid var(--rule-light);
+            margin-top: 16px;
+        }
+
+        .page-btn {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 10px;
+            background: var(--white);
+            border: 1px solid var(--rule);
+            border-radius: 2px;
+            font-size: 0.85rem;
+            color: var(--ink-light);
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: inherit;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            border-color: var(--ink-muted);
+            color: var(--ink);
+        }
+
+        .page-btn.active {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--white);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .page-dots {
+            color: var(--ink-faint);
+            padding: 0 4px;
+            font-size: 0.85rem;
+        }
+
+        /* === FOOTER === */
+        .site-footer {
+            margin-top: 48px;
+            padding: 32px 0;
+            border-top: 1px solid var(--rule);
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--ink-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .footer-links a:hover {
+            color: var(--ink);
+        }
+
+        .footer-links span {
+            color: var(--rule);
+        }
+
+        .footer-copyright {
+            font-size: 0.75rem;
+            color: var(--ink-faint);
+        }
+
+        /* No results */
+        .no-results {
+            text-align: center;
+            padding: 48px 0;
+            color: var(--ink-muted);
+            font-size: 0.95rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 640px) {
+            .container { padding: 0 20px; }
+            .nav-container { padding: 0 20px; gap: 16px; }
+            .nav-link { font-size: 13px; }
+            .page-header h1 { font-size: 1.5rem; }
+            
+            .toolbar-inner {
+                flex-wrap: wrap;
+            }
+            
+            .search-input {
+                width: 100%;
+                min-width: auto;
+            }
+            
+            .filter-select {
+                flex: 1;
+            }
+
+            .inscriptions-list.grid-view {
+                grid-template-columns: 1fr;
+            }
+
+            .item-meta {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-link">მთავარი · Home</a>
+        <span class="nav-separator">·</span>
+        <a href="browse.html" class="nav-link active">წარწერები · Inscriptions</a>
+        <span class="nav-separator">·</span>
+        <a href="persons.html" class="nav-link">პირები · Persons</a>
+        <span class="nav-separator">·</span>
+        <a href="bibliography.html" class="nav-link">ბიბლიოგრაფია · Bibliography</a>
+    </div>
+</nav>
+
+<main class="container">
+    <!-- Header -->
+    <header class="page-header">
+        <h1>წარწერები · Inscriptions</h1>
+        <p class="page-count"><span id="count">510</span> inscriptions</p>
+    </header>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <div class="toolbar-inner">
+            <input type="text" class="search-input" id="search" placeholder="Search inscriptions...">
+            
+            <select class="filter-select" id="filter-location">
+                <option value="">All locations</option>
+            </select>
+            
+            <select class="filter-select" id="sort-by">
+                <option value="id">Sort by ID</option>
+                <option value="title">Sort by title</option>
+                <option value="date">Sort by date</option>
+                <option value="location">Sort by location</option>
+            </select>
+            
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="list" title="List view">☰</button>
+                <button class="view-btn" data-view="grid" title="Grid view">⊞</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inscriptions List -->
+    <section class="inscriptions-list" id="inscriptions-list">
+        
+        <article class="inscription-item"
+                 data-id="ECG002"
+                 data-title="წილკნის აკლდამის ბერძნული წარწერა"
+                 data-date="IV-V"
+                 data-location="წილკანი">
+            
+            <header class="item-header">
+                <span class="item-id">ECG002</span>
+                <a href="inscriptions/ECG002.html" class="item-title">
+                    
+                        წილკნის აკლდამის ბერძნული წარწერა
+                    
+                </a>
+            </header>
+            
+            <div class="item-meta">
+                
+                <span><span class="meta-icon">📅</span> IV-V</span>
+                
+                
+                
+                <span><span class="meta-icon">📍</span> 
+                    წილკანი
+                </span>
+                
+                
+                
+                <span><span class="meta-icon">🌐</span> grc</span>
+                
+            </div>
+        </article>
+        
+        <article class="inscription-item"
+                 data-id="ECG01"
+                 data-title="ძვლის სამკითხაო ფირფიტებზე დატანილი არამეული წარწერები (I ს.) დედოფლის გორიდან."
+                 data-date="II-III"
+                 data-location="მცხეთა">
+            
+            <header class="item-header">
+                <span class="item-id">ECG01</span>
+                <a href="inscriptions/ECG01.html" class="item-title">
+                    
+                        ძვლის სამკითხაო ფირფიტებზე დატანილი არამეული წარწერები (I ს.) დედოფლის გორიდან.
+                    
+                </a>
+            </header>
+            
+            <div class="item-meta">
+                
+                <span><span class="meta-icon">📅</span> II-III</span>
+                
+                
+                
+                <span><span class="meta-icon">📍</span> 
+                    მცხეთა
+                </span>
+                
+                
+                
+                <span><span class="meta-icon">🌐</span> arc</span>
+                
+            </div>
+        </article>
+        
+        <article class="inscription-item"
+                 data-id="ECG01"
+                 data-title="„გამარჯვების სტელა“, იგივე არმაზის მონოლინგვა (I ს.) No1"
+                 data-date="I"
+                 data-location="არმაზი">
+            
+            <header class="item-header">
+                <span class="item-id">ECG01</span>
+                <a href="inscriptions/ECG01.html" class="item-title">
+                    
+                        „გამარჯვების სტელა“, იგივე არმაზის მონოლინგვა (I ს.) No1
+                    
+                </a>
+            </header>
+            
+            <div class="item-meta">
+                
+                <span><span class="meta-icon">📅</span> I</span>
+                
+                
+                
+                <span><span class="meta-icon">📍</span> 
+                    არმაზი
+                </span>
+                
+                
+                
+                <span><span class="meta-icon">🌐</span> arc</span>
+                
+            </div>
+        </article>
+        
+        <article class="inscription-item"
+                 data-id="ECG0100"
+                 data-title="ქარზამეთის გრიგოლ მაწყვერელი ეპისკოპოსის წარწერა"
+                 data-date="XVI"
+                 data-location="ქარზამეთის ეკლესია">
+            
+            <header class="item-header">
+                <span class="item-id">ECG0100</span>
+                <a href="inscriptions/ECG0100.html" class="item-title">
+                    
+                        ქარზამეთის გრიგოლ მაწყვერელი ეპისკოპოსის წარწერა
+                    
+                </a>
+            </header>
+            
+            <div class="item-meta">
+                
+                <span><span class="meta-icon">📅</span> XVI</span>
+                
+                
+                
+                <span><span class="meta-icon">📍</span> 
+                    ქარზამეთის ეკლესია
+                </span>
+                
+                
+                
+                <span><span class="meta-icon">🌐</span> ka</span>
+                
+            </div>
+        </article>
+        
+        <article class="inscription-item"
+                 data-id="ECG400"
+                 data-title="აქაროს მთის X წარწერა დაღესტნიდან"
+                 data-date="X-XI"
+                 data-location="აქაროს მთა, დაღესტანი">
+            
+            <header class="item-header">
+                <span class="item-id">ECG400</span>
+                <a href="inscriptions/ECG400.html" class="item-title">
+                    
+                        აქაროს მთის X წარწერა დაღესტნიდან
+                    
+                </a>
+            </header>
+            
+            <div class="item-meta">
+                
+                <span><span class="meta-icon">📅</span> X-XI</span>
+                
+                
+                
+                <span><span class="meta-icon">📍</span> 
+                    აქაროს მთა, დაღესტანი
+                </span>
+                
+                
+                
+                <span><span class="meta-icon">🌐</span> ka</span>
+                
+            </div>
+        </article>
+        
+        <article class="inscription-item"
+                 data-id="ECG902"
+                 data-title="ხცისის ანანია მთავარეპისკოპოსისეული საამშენებლო წარწერა"
+                 data-date="1002"
+                 data-location="">
+            
+            <header class="item-header">
+                <span class="item-id">ECG902</span>
+                <a href="inscriptions/ECG902.html" class="item-title">
+                    
+                        ხცისის ანანია მთავარეპისკოპოსისეული საამშენებლო წარწერა
+                    
+                </a>
+            </header>
+            
+            <div class="item-meta">
+                
+                <span><span class="meta-icon">📅</span> 1002</span>
+                
+                
+                
+                
+                
+                <span><span class="meta-icon">🌐</span> ka</span>
+                
+            </div>
+        </article>
+        
+    </section>
+
+    <!-- Pagination -->
+    <nav class="pagination" id="pagination"></nav>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-links">
+            <a href="https://epidoc.stoa.org/" target="_blank">EpiDoc</a>
+            <span>·</span>
+            <a href="https://tei-c.org/" target="_blank">TEI</a>
+            <span>·</span>
+            <a href="https://www.eagle-network.eu/" target="_blank">EAGLE</a>
+        </div>
+        <p class="footer-copyright">© 2025 Epigraphic Corpus of Georgia</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const PER_PAGE = 30;
+    let page = 1;
+    let view = 'list';
+    
+    const searchInput = document.getElementById('search');
+    const filterLocation = document.getElementById('filter-location');
+    const sortBy = document.getElementById('sort-by');
+    const countEl = document.getElementById('count');
+    const list = document.getElementById('inscriptions-list');
+    const pagination = document.getElementById('pagination');
+    const viewBtns = document.querySelectorAll('.view-btn');
+    
+    const allItems = Array.from(list.querySelectorAll('.inscription-item'));
+
+    // Populate location filter
+    function populateLocations() {
+        const locations = new Set();
+        allItems.forEach(item => {
+            const loc = item.dataset.location;
+            if (loc) locations.add(loc);
+        });
+        Array.from(locations).sort().forEach(loc => {
+            const opt = document.createElement('option');
+            opt.value = loc;
+            opt.textContent = loc;
+            filterLocation.appendChild(opt);
+        });
+    }
+
+    function getFiltered() {
+        const search = searchInput.value.toLowerCase();
+        const location = filterLocation.value;
+        const sort = sortBy.value;
+
+        let items = allItems.filter(item => {
+            const matchSearch = !search || 
+                item.dataset.title.toLowerCase().includes(search) ||
+                item.dataset.id.toLowerCase().includes(search) ||
+                item.dataset.location.toLowerCase().includes(search);
+            const matchLocation = !location || item.dataset.location === location;
+            return matchSearch && matchLocation;
+        });
+
+        items.sort((a, b) => {
+            const aVal = a.dataset[sort] || '';
+            const bVal = b.dataset[sort] || '';
+            return aVal.localeCompare(bVal);
+        });
+
+        return items;
+    }
+
+    function render() {
+        const items = getFiltered();
+        const total = items.length;
+        const pages = Math.ceil(total / PER_PAGE);
+        
+        if (page > pages) page = 1;
+        
+        const start = (page - 1) * PER_PAGE;
+        const end = start + PER_PAGE;
+
+        // Hide all
+        allItems.forEach(item => item.style.display = 'none');
+        
+        // Show paginated
+        items.slice(start, end).forEach(item => item.style.display = 'block');
+
+        countEl.textContent = total;
+        
+        // Show no results message
+        const existing = list.querySelector('.no-results');
+        if (existing) existing.remove();
+        
+        if (total === 0) {
+            const msg = document.createElement('div');
+            msg.className = 'no-results';
+            msg.textContent = 'No inscriptions found.';
+            list.appendChild(msg);
+        }
+
+        renderPagination(pages);
+    }
+
+    function renderPagination(pages) {
+        pagination.innerHTML = '';
+        if (pages <= 1) return;
+
+        const prev = document.createElement('button');
+        prev.className = 'page-btn';
+        prev.textContent = '←';
+        prev.disabled = page === 1;
+        prev.onclick = () => { page--; render(); scroll(); };
+        pagination.appendChild(prev);
+
+        let nums = [];
+        if (pages <= 7) {
+            nums = Array.from({length: pages}, (_, i) => i + 1);
+        } else if (page <= 4) {
+            nums = [1, 2, 3, 4, 5, '…', pages];
+        } else if (page >= pages - 3) {
+            nums = [1, '…', pages-4, pages-3, pages-2, pages-1, pages];
+        } else {
+            nums = [1, '…', page-1, page, page+1, '…', pages];
+        }
+
+        nums.forEach(n => {
+            if (n === '…') {
+                const span = document.createElement('span');
+                span.className = 'page-dots';
+                span.textContent = '…';
+                pagination.appendChild(span);
+            } else {
+                const btn = document.createElement('button');
+                btn.className = 'page-btn' + (n === page ? ' active' : '');
+                btn.textContent = n;
+                btn.onclick = () => { page = n; render(); scroll(); };
+                pagination.appendChild(btn);
+            }
+        });
+
+        const next = document.createElement('button');
+        next.className = 'page-btn';
+        next.textContent = '→';
+        next.disabled = page === pages;
+        next.onclick = () => { page++; render(); scroll(); };
+        pagination.appendChild(next);
+    }
+
+    function scroll() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // View toggle
+    viewBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            viewBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            view = this.dataset.view;
+            
+            if (view === 'grid') {
+                list.classList.add('grid-view');
+            } else {
+                list.classList.remove('grid-view');
+            }
+        });
+    });
+
+    // Event listeners
+    searchInput.addEventListener('input', () => { page = 1; render(); });
+    filterLocation.addEventListener('change', () => { page = 1; render(); });
+    sortBy.addEventListener('change', render);
+
+    // Initialize
+    populateLocations();
+    render();
+});
+</script>
+
+</body>
+</html>

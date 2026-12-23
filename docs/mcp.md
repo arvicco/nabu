@@ -2,11 +2,12 @@
 
 `bin/nabu mcp` runs a **Model Context Protocol** server: a read-only,
 conversational surface over your local nabu corpus, spoken to by an AI client
-(Claude Code, Claude Desktop) over stdio. It exposes fourteen tools — search,
+(Claude Code, Claude Desktop) over stdio. It exposes sixteen tools — search,
 read by urn, concordance, cross-source alignment, dictionary lookup, the
 reconstruction walk, intertext (quotation/echo finding), cognates-in-parallel,
 the mined links graph, the place desk, the character card, the cuneiform
-sign desk, the reference normalizer, and coverage —
+sign desk, the reference normalizer, passages naming a person, the lemma
+card, and coverage —
 so a model can look things up in your texts, quote them, and cite them,
 without any ability to change the collection.
 
@@ -40,7 +41,10 @@ corpus. What you register today is what that surface promises.
   every later request echoes; `DELETE /mcp` ends the session. `PORT` sets the
   port (default 8080), `NABU_MCP_HOST` the bind address (default
   `127.0.0.1`), `NABU_MCP_ALLOWED_ORIGINS` extra browser origins (loopback
-  origins always pass; others get 403). Deliberately omitted: the GET SSE
+  origins always pass; others get 403). Bound to loopback, the server also
+  answers only a `Host` of `localhost`, `127.0.0.1` or `[::1]` (any port;
+  else 403), so a web page that points its own name at the machine (DNS
+  rebinding) is refused; any other bind checks no `Host`. Deliberately omitted: the GET SSE
   stream (405 — the server never initiates messages), SSE responses and
   resumability, authorization, TLS (terminate in front). The exact subset is
   the class comment of `Nabu::MCP::HttpTransport`. A by-hand check:
@@ -81,7 +85,7 @@ corpus. What you register today is what that surface promises.
 
 ---
 
-## 2. The fourteen tools
+## 2. The sixteen tools
 
 Every passage in every response carries **urn**, **language**, and
 **license_class** (search, concord, align, parallels, similar_to, and links
@@ -137,6 +141,20 @@ Give **exactly one** of:
   them; it also cautions when hits rest on automatic (silver)
   lemmatization. `sort` is refused with `near`, `scan`, `count` or a
   `query`.
+  A `lemma` that misses because the word is an inflected form, not a
+  dictionary form (`lemma: "tulit"`), answers with a present-only
+  `form_of` array beside the empty `matches`: every lemma the spelling
+  belongs to, most-attested first, each `{lemma, passages_spelled,
+  attestations, sources}` — `passages_spelled` the passages whose lemma
+  rows carry that spelling (every language; the surface-form table is not
+  keyed by language), `attestations` the lemma's own counts per language
+  and grade (`gold` verified annotation, `silver` automatic) within `lang`
+  when given, `sources` its top three source slugs. The `note` names the
+  lemma to search instead (`tulit is not a lemma here — it is a form of
+  fero (695 passages), …`). It is read from the precompiled form index
+  (the same answer as the CLI's `nabu lemma tulit`), never a scan; on a box
+  whose index predates it the note says so and names
+  `bundle exec rake index:lemma_form_index`.
 - `similar_to` — a passage urn: its **semantic** neighbours instead of a text
   search (P93-5), read from the local vector store that `nabu embed` builds
   ([embed.md](embed.md)) — other witnesses of a verse, passages saying the
@@ -477,7 +495,13 @@ to ASCII (§9: ʰ→h, ʷ→w), so `*gwhew-` reaches `*gʷʰew-`. `facets` (the
 CLI `define --facet` parity) narrows to entries the dictionary-entry facet
 surface tags — an object of facet name → pattern (`{"domain":
 "Buddhism"}`), every pair required, value or ref matched; the entry
-payload shape is unchanged.
+payload shape is unchanged. A present-only `stages` key joins the word to the
+dictionaries of its earlier and later stages (Old English cyning → Middle
+English king), each stage `{language, direction, entries, more, words}`
+and each entry naming the edge that joined it (`joined_by`: `inherited`,
+a stated etymology, or `descendant`, a descendant list) and the word it was
+reached `from` — the CLI card's stage section, one query
+(`Query::WordStages`).
 
 `root` (contract bump 2026-11-27, the CLI's `define --root`) replaces
 `lemma` with a consonantal Arabic root — Arabic script, Buckwalter as the
@@ -706,6 +730,37 @@ with the sign list not on this box the tool answers a graceful state note
 with the sync hint (every other tool byte-identical — the lane-off rule);
 urn mode passes the restricted-exclusion gate.
 
+### `nabu_entity`
+
+Every passage that **names** a person or place, across the name's forms,
+with an exact count — the CLI's `nabu entity NAME`, over the same
+`Query::NameForms`. Three precompiled lanes are unioned by passage (a
+passage in two lanes counts once):
+
+- **marked** — names an edition marks inside its text (the entity index;
+  most Greek and Latin editions mark none), looked up by the name and by
+  every listed form;
+- **lemma** — every passage of a lemmatized text whose lemma layer carries
+  the name, whatever the form (`Κροῖσος` finds `Κροίσου`, `Κροίσῳ`, the
+  vocative `Κροῖσε`);
+- **form** — every other passage holding one of the name's listed `forms`
+  as a whole word, case and accents folded: the form asked plus every form a
+  lemma layer attests for the name.
+
+Arguments: `name` (required; a word of three letters or more), `also` (an
+array of further forms or other-language names of the same person:
+`name: "Κροῖσος", also: ["croesus"]`), `source`, `limit` (default 20, max
+100), `include_restricted`. The payload carries `total`, `documents_total`,
+`lanes` (per-lane passage counts and the number of lemmatized sources),
+`forms`, `covers` and `cannot_cover` — quote them: an unlemmatized text using
+a form no lemma layer attests is missed, another script or language is its
+own name unless given in `also`, and a form matches the name, not the
+person (namesakes count). `documents` lists the documents with the most
+attestations; `passages` the first `limit` in catalog order, each with urn,
+language, license_class, source and its lanes. Restricted classes are
+withheld by default and counted in `withheld`. Authority keys, short
+substrings and type filters stay on the CLI's marked-name desk.
+
 ### `nabu_clarify`
 
 The reference normalizer: a partial, misspelled, or half-remembered work or
@@ -750,6 +805,31 @@ still resolves through the catalog. Restricted entries are withheld unless
 no-match answer of `nabu_show`, `nabu_search`, `nabu_parallels`, and
 `nabu_signs` names this tool, so an agent holding a half-right reference
 corrects in one round trip.
+
+### `nabu_lemma`
+
+A lemma's attestation profile over time — the `nabu lemma` card for the
+assistant. `lemma` (required) folds like `nabu_search`'s lemma; `language`
+scopes to one language code (recommended: the rates are then per million
+words of that language). The payload: `first` / `last` attested century
+with their date bases; `curve` — one row per century (the midpoint of the
+document's date envelope; `undated` last) with `gold` and `silver`
+`{occurrences, documents}`; `stages` — the same by language stage (the
+attesting document's lect stage, `grc:koi`, `lat:cla`; `null` = unstaged);
+the top `sources`. Each curve and stage row carries `words` — the
+denominator, the lemmatized words of the same language(s), century or
+stage and grade, every source — and `per_million` (`gold`, `silver`, and
+both together as `all`; `null` where the denominator is zero). Compare
+rates across centuries, never raw counts: a bigger holding is not a
+commoner word. `basis` states what a word is (one lemma attestation: one
+distinct lemma in one passage, the numerator's own grain — a lemma
+repeated inside a passage counts once on both sides) and `dated_share`,
+the share of the scope's words in dated documents. Everything is read
+from precompiled rollups (`lemma_rollup`, `lemma_denominators`); an
+unbuilt rollup answers `status: "unbuilt"` with the refresh note, and
+unbuilt denominators leave the counts alone with `denominators:
+"unbuilt"`. Aggregate counts only — `nabu_search` with `lemma` reads the
+attestations themselves.
 
 ### `nabu_status`
 
@@ -1059,7 +1139,11 @@ own payload shape; pinned in `test/mcp/tools_meaning_test.rb`); the
 and `near`, where they used to be refused (the refusal said the dated corpus
 was not lemmatized; the dated literary corpus is), widened `scan`'s filter
 set for a lemma to them, and added the `sort` key (additive — the CLI's
-`--sort date`, lemma only; each match gains a present-only `date` object).
+`--sort date`, lemma only; each match gains a present-only `date` object);
+a second 2026-12-23 change gave nabu_search's `lemma` miss a present-only
+`form_of` key (no schema key added — the lemmas an inflected form belongs
+to, the CLI's `nabu lemma FORM` / `search --lemma FORM` answer; pinned in
+`test/mcp/tools_form_of_test.rb`).
 Live MCP servers serve the old schema until restarted.
 
 | Capability | CLI surface | MCP tool | Status |
@@ -1107,11 +1191,14 @@ Live MCP servers serve the old schema until restarted.
 | Lemma date order | `search --lemma FORM --sort date`, `lemma FORM --earliest N` | `nabu_search` `lemma` + `sort: "date"` — present-only `date` per match, the undated count and the silver caution in the `note` | **added 2026-12-23** (pinned) |
 | Availability semantics after the `wired:` rename (P44-r4) | registry `wired:` drives `list`/`status` visibility | `nabu_status` — sources default to the enabled set; the frozen payload key stays **`enabled`**, mirroring `wired`; no payload byte changed | parity (pinned P44-3: `enabled` key asserted, `"wired"` asserted absent) |
 | The sign desk | `nabu signs URN\|TEXT [--lang] [--dialect etcsl] [--json]` (P53-2) | `nabu_signs` — the same `Query::Signs`, the payload IS the CLI's frozen `--json` contract (one serializer); bounded lines with an honest note; lane-off (no canonical/osl) answers the sync-hint note like the CLI's refusal | **added P53-2** — new tool, read-only; urn mode passes the restricted-exclusion gate |
+| Passages naming a person | `nabu entity NAME [--also NAME …] [--source] [--limit]` (the marked, lemma and form lanes; 2026-12-23) | `nabu_entity` — the same `Query::NameForms`; restricted classes withheld and counted; keys, substrings and `--type` stay CLI-only (the marked-name desk) | **added 2026-12-23** (pinned both sides) |
 | The reference normalizer | `nabu clarify QUERY [--limit]` (2026-10-22; the local desk shows restricted material too) | `nabu_clarify` — `Query::Clarify` over the catalog urn indexes + the fulltext clarify lane | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
+| The lemma card with rates per million words | `nabu lemma FORM [--lang CODE]` (per-century and per-stage counts, rates and denominators) | `nabu_lemma` — the same `Query::LemmaProfile`, rows carry `words` + `per_million`; `--earliest` stays with `nabu_search` `lemma` + `sort: "date"` | **added 2026-12-23** — new tool, read-only, aggregate counts only (pinned both sides) |
 | Parallels score decomposition | `nabu parallels URN --explain [--long]` (2026-10-22: shared rows printed, zero rows counted by status, listed with `--long`) | `nabu_parallels` `explain: true` — `Query::ParallelsExplain` | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
 | Tibetan word-segmented rendering | `nabu show <urn> --segmented` (P54-2) | `nabu_show` `segmented: true` — present-only `segmented` key per passage record (`Query::Show#segmented_text`, one serializer); not-applicable calls carry `segmentation_note` | **added P54-2** (pinned, incl. the flag-off byte-identical case) |
 | Lect (nabu-lects) search filter | `search --lect LECT-ID` (P57-4) | `nabu_search` `lect` — query, lemma and near (since 2026-12-23); resolution-level filter (Nabu::Lects, prefix semantics), errors naming the module when nabu-lects is not synced | **added P57-4** (pinned; no frozen payload key changed) |
 | Facet filters by name | `search --facet NAME=PATTERN`, `define --facet NAME=PATTERN` (repeatable, AND) | `nabu_search` / `nabu_define` `facets` — an object of name → pattern; search: query, lemma and near (since 2026-12-23), composes with `kind` | **added** (pinned; additive param, no payload key changed) |
+| One word through its stages | `define` "the same word in its other stages" section (2026-12-23) | `nabu_define` present-only `stages` — the same `Query::WordStages` join, restricted classes held out unless `include_restricted`; left out under `dictionary` like the CLI | **added 2026-12-23** (additive key, pinned both sides) |
 | Entry facets / etymon ascent on the card | `define` "facets:" and "etymon:" lines, `etym` "etymon:" line | not served — `nabu_define` / `nabu_etym` payloads unchanged | **documented gap** — a payload key would change the frozen shape |
 
 ---

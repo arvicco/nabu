@@ -1,0 +1,21 @@
+sources:
+  skvr:
+    # kind: machine-postured — the skvr fold in kind_map.yml over the type
+    # index's top classes (metadata genre).
+    lect: {posture: identity, note: "the edition records the singer's place, not a language: the
+        place key's area and parish set the code at parse time (Viena, Tver → krl; Aunus →
+        olo, its Ludian parishes lud and its Karelian-proper parishes krl; Ladoga Karelia's
+        Orthodox parishes krl, Salmi olo; the Veps areas vep; the Finnish provinces, the Forest
+        Finns, Ruija and Länsi-Pohja fi). Ingria rides urj-fin, DECLARED coarse: Izhorians,
+        Votes and Lutheran Finns shared its parishes and no song is marked by language — the
+        per-song izh / vot / fi split is a lect-scope review item; Kven (Ruija) and Meänkieli
+        (Länsi-Pohja) speech stays on fi"}
+    dating: {posture: dated, note: "every textful item's y attribute, the year of recording
+        (1564–1939), on the :structured lane, class-less — the recording, not the composition;
+        the edition's own date line (TMP: '- 15/8 1872') rides raw; y=9999 is the edition's
+        'no year' and mints nothing"}
+    places: {posture: named, note: "LOC, the village or locality as printed (Kellovaara), as
+        place; the place key's parish (Jyskyjärvi), county (Viena) and area letter from
+        places.csv beside it; no gazetteer ids"}
+    script: {posture: implied, note: "Latin script as the edition prints it, with its phonetic
+        letters for Karelian and Ingrian (ń, ś, ü, ž) and the editors' brackets kept"}

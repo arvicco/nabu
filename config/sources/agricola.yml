@@ -1,0 +1,16 @@
+agricola:
+  adapter: Nabu::Adapters::Agricola
+  adopted: "2026-12-23"
+  # baltic: the desk that holds Finnish today, beside vks (which holds the
+  # same text unannotated); the Uralic desk takes it when that axis is minted.
+  axes: [baltic, uralic]
+  wired: true   # first sync verified 2026-12-23
+  sync_policy: manual
+  # The Morpho-Syntactic Database of Mikael Agricola's Works (University of
+  # Turku and Kotus; Kielipankki Korp version 1.1, urn:nbn:fi:lb-2019121803):
+  # the Finnish of Agricola's nine works, 1543–1552, annotated by hand —
+  # lemma, part of speech, morphology, syntactic function, foreign-word
+  # language — 522,237 tokens / 38,222 sentences / 73 text files. Korp only:
+  # Nabu::KorpFetch harvests the nine version-1.1 corpora with every token
+  # attribute verbatim (about two minutes). CC BY-ND 4.0 → research_private
+  # (the no-derivatives precedent). Upstream frozen since 2019 → manual.

@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these twenty-one answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty-four answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
@@ -22,6 +22,7 @@ A source wears every desk it serves — these twenty-one answer this desk. Holdi
 | `cy-wikisource` | texts | attribution | wired · manual | 321 docs / 40,126 passages |
 | `early-irish-glossaries` | texts | attribution | wired · manual | 18 docs / 9,825 passages |
 | `gpc` | dictionary | attribution | wired · manual | 89,386 entries |
+| `kw-wikisource` | texts | attribution | wired · manual | 19 docs / 15,823 passages |
 | `lexlep` | inscriptions | nc | wired · manual | 494 docs / 570 passages |
 | `lexlep-words` | dictionary | nc | wired · manual | 627 entries |
 | `manx-texts` | texts | attribution | wired · manual | 452 docs / 29,337 passages |
@@ -29,19 +30,21 @@ A source wears every desk it serves — these twenty-one answer this desk. Holdi
 | `pomic` | texts | research_private | wired · frozen | 14 docs / 2,578 passages |
 | `riig` | inscriptions | attribution | wired · manual | 495 docs / 1,357 passages |
 | `stgall-priscian` | texts | attribution | wired · manual | 239 docs / 13,395 passages |
-| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
+| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
 | `wiktionary-br` | dictionary | attribution | wired · manual | 2,336 entries |
 | `wiktionary-cel-bry-pro` | dictionary | attribution | wired · manual | 741 entries |
 | `wiktionary-cel-pro` | dictionary | attribution | wired · manual | 1,613 entries |
+| `wiktionary-cy` | dictionary | attribution | wired · manual | 28,601 entries |
+| `wiktionary-ga` | dictionary | attribution | wired · manual | 38,988 entries |
 | `wiktionary-gd` | dictionary | attribution | wired · manual | 18,271 entries |
 | `wiktionary-gv` | dictionary | attribution | wired · manual | 3,627 entries |
 | `wiktionary-kw` | dictionary | attribution | wired · manual | 8,121 entries |
 | `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
 | `wurzburg-glosses` | texts | attribution | wired · manual | 133 docs / 3,648 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `cy` 89,386 · `gla` 18,271 · `cor` 8,121 · `sga` 7,001 · `bre` 5,491 · `glv` 3,627 · `cel-pro` 1,613 · `mga` 798 · `cel-bry-pro` 741 · `xlp` 633 … and 26 more (`nabu axis celtic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `cy` 89,386 · `gle` 38,990 · `cym` 28,922 · `gla` 18,271 · `cor` 8,121 · `sga` 7,001 · `bre` 5,491 · `glv` 3,627 · `cel-pro` 1,613 · `mga` 798 … and 29 more (`nabu axis celtic` lists all).
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 23 December 2026): `zho` 327,296 · `xcl` 8,544 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 43 more (`nabu axis celtic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 23 December 2026): `zho` 327,296 · `xcl` 8,544 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 56 more (`nabu axis celtic` lists all).
 
 ## The desk's instruments
 
@@ -97,4 +100,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

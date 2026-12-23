@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE r SYSTEM "../dtd/rusolo.dtd">
+<r xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:hfp="http://www.w3.org/2001/XMLSchema-hasFacetAndProperty" xmlns:fn="http://www.w3.org/2005/02/xpath-functions" xsi:noNamespaceSchemaLocation="../../../../../gtcore/schemas/fiu-dict-schema.xsd" xml:lang="rus">
+  <e>
+    <lg>
+      <l pos="A">ведущий</l>
+      <stress>ведущий</stress>
+    </lg>
+    <mg>
+      <defNative>(<i>в знач. прил.</i>)</defNative>
+      <tg xml:lang="olo">
+        <t/>
+      </tg>
+    </mg>
+    <mg><n>1.</n> (<i>идущий впереди, головной</i>) vedäi; ohjuaju; ведущий самолёт vedäi (ohjuaju) lendokoneh; </mg>
+    <mg>
+      <defNative>(<i>главный, руководящий</i>)</defNative>
+      <tg xml:lang="olo">
+        <t>piä-</t>
+        <t ContlexType="A_PEZII">vedäi</t>
+      </tg>
+      <xg>
+        <x>получить ведущую роль в спектакле</x>
+        <xt xml:lang="olo">suaha piärouli ozutelmas</xt>
+      </xg>
+      <xg>
+        <x>ведущий научный сотрудник</x>
+        <xt xml:lang="olo">piätiedomies</xt>
+      </xg>
+    </mg>
+    <mg>
+      <defNative>(<i>техн.</i>)</defNative>
+      <tg xml:lang="olo">
+        <t>käyttö-</t>
+        <t>vedo-</t>
+      </tg>
+      <xg>
+        <x>ведущее колесо</x>
+        <xt xml:lang="olo">käyttöratas</xt>
+      </xg>
+      <xg>
+        <x>ведущая ось</x>
+        <xt xml:lang="olo">vedo-osʼsʼu</xt>
+      </xg>
+    </mg>
+    <mg>
+      <defNative>(<i>в знач. сущ.</i>)</defNative>
+      <tg xml:lang="olo">
+        <t ContlexType="A_PAGIZII">juondai</t>
+        <t>vedäi</t>
+      </tg>
+      <xg>
+        <x>ведущий теленовостей</x>
+        <xt xml:lang="olo">teleuudizien juondai (vedäi)</xt>
+      </xg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="A">верховой</l>
+      <stress>верховой</stress>
+    </lg>
+    <mg><nr>2</nr> <defNative>(<i>расположенные в верховьях реки</i>)</defNative><tg xml:lang="olo"><t>ylä-</t></tg><xg><x> верховые болота</x><xt xml:lang="olo"> yläsuot</xt></xg></mg>
+  </e>
+<e><lg><l pos="A">верховой</l>
+      <stress>верховой</stress></lg><nr>1</nr> <mg><tg xml:lang="olo"><t>račču-</t></tg><xg><x>верховая езда</x><xt xml:lang="olo">račastamine (račastus)</xt></xg><xg><x>верховая лошадь</x><xt xml:lang="olo">raččuhebo</xt></xg></mg><mg><defNative>(<i>в знач. сущ.</i>)</defNative><tg xml:lang="olo"><t ContlexType="A_AKKU">raččuniekku</t><t>raččumies</t><t ContlexType="A_PAGIZII">račastai</t></tg></mg></e>
+</r>

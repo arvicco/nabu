@@ -1,4 +1,4 @@
-th-wikisource:   # P120-3, 02-sources row 264
+th-wikisource:   # P120-3, 02-sources row 265
   adapter: Nabu::Adapters::ThWikisource
   adopted: "2026-10-12"
   axes: [sea]

@@ -22,21 +22,21 @@ A source wears every desk it serves — these sixteen answer this desk. Holdings
 | `ccl` | dictionary | attribution | wired · manual | 11,284 entries |
 | `coptic-scriptorium` | texts | nc | wired · auto | 502 docs / 74,778 passages |
 | `drat` | texts | attribution | wired · manual | 501 docs |
-| `edubba-overlay` | feature module | attribution | wired · manual | nothing held yet |
+| `edubba-overlay` | feature module | attribution | wired · manual | didactic overlay — course keywords and chapters on the sign cards |
 | `elephantine` | papyri & ostraca | attribution | wired · manual | 15,539 docs / 69,350 passages |
-| `jsesh-signs` | feature module | attribution | wired · manual | nothing held yet |
+| `jsesh-signs` | feature module | attribution | wired · manual | hieroglyph sign data — variants, values and tags on the sign card |
 | `kyprianos` | texts | attribution | wired · manual | 1,766 docs / 13,428 passages |
 | `paths-colophons` | texts | nc | wired · manual | 263 docs / 271 passages |
 | `pathyris-topography` | texts | attribution | wired · manual | 82 docs / 374 passages |
 | `pnm` | texts | attribution | wired · manual | 18,666 docs / 60,478 passages |
 | `sheneset` | texts | attribution | wired · manual | 56 docs / 13,300 passages |
 | `tla-hf` | texts | attribution | wired · manual | 6 docs / 59,524 passages |
-| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
-| `unikemet` | feature module | open | wired · manual | nothing held yet |
+| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
+| `unikemet` | feature module | open | wired · manual | Egyptian hieroglyph sign spine behind nabu char |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `egy` 69,945 · `cop` 13,495 · `ger` 12,985 · `eng` 5,214 · `grc` 4,105 · `egy-Egyd` 1,483 · `arc` 1,216 · `ara` 967 · `und` 168 · `phn` 94 … and 6 more (`nabu axis egyptian` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `ota` 5 · `frm` 4 … and 25 more (`nabu axis egyptian` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 38 more (`nabu axis egyptian` lists all).
 
 ## The desk's instruments
 
@@ -90,4 +90,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

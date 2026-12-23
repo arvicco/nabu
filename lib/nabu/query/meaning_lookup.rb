@@ -130,8 +130,10 @@ module Nabu
       # for every dictionary searched, +read+ the candidate entries judged,
       # +via+ :index or :scan, +unindexed+ the in-scope dictionary slugs
       # whose source the meaning lane does not hold (index reads only).
-      # +language+ is nil for a lookup across every language.
-      Result = Data.define(:word, :language, :headwords, :searched, :read, :via, :unindexed) do
+      # +language+ is nil for a lookup across every language. +bounded+ is
+      # true when a +budget+ read only the best-ranked candidates and more
+      # entries carry the word (the headwords are then a sample).
+      Result = Data.define(:word, :language, :headwords, :searched, :read, :via, :unindexed, :bounded) do
         def matched_dictionaries = searched.count { |_, _, matched| matched.positive? }
         def by_tier(tier) = headwords.select { |headword| headword.tier == tier }
       end
@@ -150,7 +152,11 @@ module Nabu
       # or of every language when +lang+ is nil (index reads only).
       # +exclude_license+ drops the dictionaries of sources in those
       # license classes from the scope (the MCP's never-leak stance).
-      def run(word, lang:, exclude_license: [])
+      # +budget+ (index reads only) bounds the read to that many
+      # best-ranked candidates and never refuses a common word — the
+      # search --gloss footer's path, where a sample of the leading
+      # headwords is the answer and the full lookup is one command away.
+      def run(word, lang:, exclude_license: [], budget: nil)
         word = Normalize.nfc(word.to_s).strip.gsub(/\s+/, " ")
         raise Error, "give a meaning to look up, e.g. --meaning king" if word.empty?
 
@@ -161,11 +167,11 @@ module Nabu
 
         folded = self.class.fold(word)
         dictionaries = dictionaries_for(lang, exclude_license)
-        rows, unindexed = if indexed
-                            index_candidates(word, folded, lang, dictionaries)
-                          else
-                            [candidates(word, dictionaries.keys), []]
-                          end
+        rows, unindexed, bounded = if indexed
+                                     index_candidates(word, folded, lang, dictionaries, budget: budget)
+                                   else
+                                     [candidates(word, dictionaries.keys), [], false]
+                                   end
         probe = Probe.new(raw: whole_word(word.downcase), folded: folded, matcher: whole_word(folded))
         matched = Hash.new(0)
         scored = rows.filter_map do |row|
@@ -179,7 +185,7 @@ module Nabu
                                .map { |id, (slug, language, _)| [slug, language, matched[id]] }
         Result.new(word: word, language: lang, headwords: group(scored, dictionaries, by_language: lang.nil?),
                    searched: searched,
-                   read: rows.size, via: indexed ? :index : :scan, unindexed: unindexed)
+                   read: rows.size, via: indexed ? :index : :scan, unindexed: unindexed, bounded: bounded)
       end
 
       private
@@ -206,13 +212,20 @@ module Nabu
 
       # The index read: the live entries of the scoped dictionaries whose
       # indexed senses carry the word, fetched back by id in the scan's row
-      # shape. Returns [rows, unindexed_slugs]; refuses past CANDIDATE_CAP.
-      def index_candidates(word, folded, lang, dictionaries)
+      # shape. Returns [rows, unindexed_slugs, bounded]; refuses past
+      # CANDIDATE_CAP unless a +budget+ bounds the read to the best-ranked.
+      def index_candidates(word, folded, lang, dictionaries, budget: nil)
         in_lane = Store::MeaningIndex.scope_slugs(@fulltext)
         unindexed = dictionaries.values.reject { |_, _, source| in_lane.include?(source) }.map(&:first)
-        return [[], unindexed] if dictionaries.empty?
+        return [[], unindexed, false] if dictionaries.empty?
 
         languages = lang ? dictionaries.values.map { |_, language, _| language }.uniq : nil
+        if budget
+          ids = Store::MeaningIndex.candidate_ids(@fulltext, folded, languages: languages, limit: budget + 1,
+                                                                     ranked: true)
+          return [fetch_entries(ids.first(budget), dictionaries.keys), unindexed, ids.size > budget]
+        end
+
         ids = Store::MeaningIndex.candidate_ids(@fulltext, folded, languages: languages, limit: CANDIDATE_CAP + 1)
         if ids.size > CANDIDATE_CAP
           narrow = lang ? "" : ", or --lang L to search one language"
@@ -220,7 +233,7 @@ module Nabu
                        "rank; give a rarer word#{narrow}"
         end
 
-        [fetch_entries(ids, dictionaries.keys), unindexed]
+        [fetch_entries(ids, dictionaries.keys), unindexed, false]
       end
 
       def fetch_entries(ids, dictionary_ids)

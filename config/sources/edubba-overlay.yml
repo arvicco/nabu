@@ -3,6 +3,7 @@ edubba-overlay:
   adopted: "2026-08-11"
   group: signs   # the sign-restore sweep: enable signs && sync signs makes the hiero card whole
   kind: module   # P72-6: machinery-only — the sister school's didactic overlay, zero document rows
+  function: "didactic overlay — course keywords and chapters on the sign cards"   # the site's holdings cell (no numbers)
   requires: [unikemet]   # P77-r3: the overlay joins onto Unikemet sign entries
                    # (their gardiner = our kEH_JSesh) — without the sign spine
                    # there is no card to overlay. The CUNEIFORM lanes (P77-8)

@@ -23,15 +23,15 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
-| `althurayya` | feature module | attribution | wired · manual | nothing held yet |
+| `althurayya` | feature module | attribution | wired · manual | gazetteer of the early Islamic world — the Arabic place lane |
 | `corpus-coranicum` | texts | attribution | wired · manual | 114 docs / 6,236 passages |
 | `corpus-coranicum-manuscripts` | texts | attribution | wired · manual | 193 docs / 32,182 passages |
 | `corpus-coranicum-variants` | texts | attribution | wired · manual | 753 docs / 22,658 passages |
 | `diccas` | texts | nc | wired · manual | 10 docs / 879 passages |
 | `glossga` | dictionary | attribution | wired · manual | 82,033 entries |
-| `hawramani-lexicon` | dictionary | open | not yet wired | 135,950 entries |
-| `kitab` | feature module | nc | wired · manual | nothing held yet |
-| `kitab-reuse` | feature module | nc | wired · manual | nothing held yet |
+| `hawramani-lexicon` | dictionary | open | wired · manual | 135,950 entries |
+| `kitab` | feature module | nc | wired · manual | text-reuse alignments over the OpenITI Arabic library |
+| `kitab-reuse` | feature module | nc | wired · manual | pairwise text-reuse statistics over the OpenITI Arabic library |
 | `lane-lexicon` | dictionary | attribution | wired · manual | 48,795 entries |
 | `makhzan` | texts | nc | wired · manual | 30 docs / 3,762 passages |
 | `ociana` | inscriptions | research_private | wired · frozen | 36,794 docs / 36,794 passages |
@@ -125,4 +125,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

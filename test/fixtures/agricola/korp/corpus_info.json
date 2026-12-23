@@ -1,0 +1,115 @@
+{
+"corpora": {
+"AGRICOLA_ABCKIRIA": {
+"attrs": {
+"p": [
+"word",
+"lemma",
+"lemmacomp",
+"pos",
+"nrm",
+"type",
+"mrp",
+"fun",
+"com",
+"tunit",
+"lex"
+],
+"s": [
+"text",
+"text_date_orig",
+"text_datefrom",
+"text_dateto",
+"text_filename",
+"text_id",
+"text_timefrom",
+"text_timeto",
+"text_title",
+"text_wordcount",
+"div",
+"div_id",
+"paragraph",
+"paragraph_id",
+"sentence",
+"sentence_biblia",
+"sentence_id",
+"sentence_loc",
+"clause",
+"clause_biblia",
+"clause_id",
+"clause_loc",
+"clause_type",
+"clause_depth",
+"clause_partnum"
+],
+"a": []
+},
+"info": {
+"Name": "AGRICOLA_ABCKIRIA",
+"Size": "1571",
+"Charset": "utf8",
+"Sentences": "127",
+"Updated": "2019-12-20",
+"FirstDate": "1543-01-01 00:00:00",
+"LastDate": "1543-12-31 23:59:59"
+}
+},
+"AGRICOLA_MESSU": {
+"attrs": {
+"p": [
+"word",
+"lemma",
+"lemmacomp",
+"pos",
+"nrm",
+"type",
+"mrp",
+"fun",
+"com",
+"tunit",
+"lex"
+],
+"s": [
+"text",
+"text_date_orig",
+"text_datefrom",
+"text_dateto",
+"text_filename",
+"text_id",
+"text_timefrom",
+"text_timeto",
+"text_title",
+"text_wordcount",
+"div",
+"div_id",
+"paragraph",
+"paragraph_id",
+"sentence",
+"sentence_biblia",
+"sentence_id",
+"sentence_loc",
+"clause",
+"clause_biblia",
+"clause_id",
+"clause_loc",
+"clause_type",
+"clause_depth",
+"clause_partnum"
+],
+"a": []
+},
+"info": {
+"Name": "AGRICOLA_MESSU",
+"Size": "13023",
+"Charset": "utf8",
+"Sentences": "1037",
+"Updated": "2019-12-20",
+"FirstDate": "1549-01-01 00:00:00",
+"LastDate": "1549-12-31 23:59:59"
+}
+}
+},
+"total_size": 14594,
+"total_sentences": 1164,
+"time": 0.0014958381652832031
+}

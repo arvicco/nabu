@@ -1,0 +1,16 @@
+sources:
+  erzya-nt-1821:
+    # kind machine-postured — kind_map.yml source_kind scripture.
+    lect: {posture: identity, note: "myv on every document — upstream marks each book
+        iso_639=myv (lang myv-1821 / myv-1827, the print's year). The registry's Erzya node
+        carries no older stage (its own note names this New Testament as the oldest connected
+        text of the bare anchor); the 1820s orthography (pre-reform Cyrillic with ъ, і, ѣ) is
+        a spelling, not a stage, and stays on myv"}
+    dating: {posture: dated, note: "each book's datefrom/dateto from its <book> element — 1821
+        for the four Gospels (and the title page), 1827 for Acts to Revelation: the first print
+        is the Erzya translation's own text, no class. :compact_date_keys"}
+    places: {posture: unplaced, note: "the title page names St Petersburg and the Russian Bible
+        Society as the place of printing — an imprint, never a place claim; the text names no
+        place of writing"}
+    script: {posture: implied, note: "Erzya in the Cyrillic of the 1820s (ъ, і, ѣ, ѳ kept
+        verbatim); the VRT's lemmas in modern Erzya Cyrillic"}

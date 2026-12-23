@@ -12,7 +12,7 @@ its Latin and at the Biblical scholar's for its scripture; the UD treebanks
 answer to a dozen desks at once. Multi-membership is the point, not an
 accident to be tidied away.
 
-Everything below documents **shipped behaviour** — the twenty-nine desks
+Everything below documents **shipped behaviour** — the thirty-two desks
 defined in `config/axes.yml`, their memberships declared per source in
 `config/sources/`, and the three command surfaces that read them. The
 desk listing on this page is not hand-maintained: it is a projection of the
@@ -47,7 +47,7 @@ build if the page and the registry ever disagree.
 
 ## The desks
 
-Twenty-nine desks, in the ratified order of `config/axes.yml` (which is also
+Thirty-two desks, in the ratified order of `config/axes.yml` (which is also
 the order the command surfaces render). Each leads with its **persona** —
 the hat's one-line self-description, printed verbatim by `nabu list --axis`
 and `nabu sync` — then the membership rationale, then the member slugs the
@@ -67,7 +67,7 @@ The Greco-Roman literary lane: the Perseus canons and First1KGreek, Diorisis, LS
 
 The Latin-to-vernacular continuum: CroALa's medieval and neo-Latin opens the desk; late-antique prose, the MGH critical editions, and the Old French treebanks and texts join as their shelves land.
 
-**Members** (52): `analecta-hymnica`, `aranese`, `bdcamoes`, `bfm`, `biblia-medieval`, `bim-sahcoba`, `cantigas`, `cantus`, `cometa`, `comma`, `corpus-corporum`, `croala`, `ctilc`, `cv-sardinian`, `derom`, `digiliblt`, `digiliblt-tei`, `disco`, `divinum-officium`, `ducange`, `e-rara`, `formulae-open`, `geste`, `gregobase`, `hab-edoc`, `hrcak-marulana`, `josephus-latin`, `littre`, `llct1`, `lo-congres`, `mazarinades`, `meloniromance`, `memis`, `nb-no`, `noscemus`, `openmgh`, `osta`, `pleias-french-books`, `saenkoromance`, `salom`, `sdhk`, `socinian-letters`, `theatre-classique`, `typikon-bible`, `ud`, `wellcome`, `wiktionary-ca`, `wiktionary-frm`, `wiktionary-fro`, `wiktionary-oc`, `wiktionary-osp`, `wiktionary-pro`
+**Members** (53): `analecta-hymnica`, `aranese`, `bdcamoes`, `bfm`, `biblia-medieval`, `bim-sahcoba`, `cantigas`, `cantus`, `cometa`, `comma`, `corpus-corporum`, `croala`, `ctilc`, `cv-sardinian`, `derom`, `digiliblt`, `digiliblt-tei`, `disco`, `divinum-officium`, `ducange`, `e-rara`, `formulae-open`, `geste`, `gregobase`, `hab-edoc`, `hrcak-marulana`, `josephus-latin`, `littre`, `llct1`, `lo-congres`, `mazarinades`, `meloniromance`, `memis`, `nb-no`, `noscemus`, `openmgh`, `osta`, `pleias-french-books`, `saenkoromance`, `salom`, `sdhk`, `socinian-letters`, `theatre-classique`, `typikon-bible`, `ud`, `wellcome`, `wiktionary-ca`, `wiktionary-eu`, `wiktionary-frm`, `wiktionary-fro`, `wiktionary-oc`, `wiktionary-osp`, `wiktionary-pro`
 
 ### epigraphy
 
@@ -75,7 +75,7 @@ The Latin-to-vernacular continuum: CroALa's medieval and neo-Latin opens the des
 
 Documentary corpora at the artifact grain: papyri, the Latin/Greek and Levantine and Sicilian inscription databases, the Continental Celtic, Italic and Tyrsenian editions, ogham stones, Hittite tablets — the shelves where fragment search and findspots earn their keep.
 
-**Members** (55): `aio`, `armepic`, `ashli`, `calfa-inscriptions`, `ceipom`, `ceipp-rongorongo`, `damos`, `dharma-campa`, `dharma-deccan`, `dharma-khmer`, `dharma-nusantara`, `dharma-pyu`, `dharma-tamil`, `dio-epidoc`, `edb`, `edcs`, `edh`, `edr`, `elephantine`, `extrabiblical`, `ig-cyprus`, `iip`, `ircyr`, `irt`, `isicily`, `itant`, `kyprianos`, `latinnow`, `lexlep`, `lexlep-words`, `memis`, `nabu-places`, `nrich-geumseokmun`, `obi-burmese`, `ociana`, `ogham`, `open-etruscan`, `papygreek`, `papyri-ddbdp`, `paramara`, `pathyris-topography`, `pgp-geniza`, `pleiades`, `riig`, `rundata`, `runesdb`, `siddham`, `sigla`, `sii-clean`, `tir`, `tlhdig`, `trismegistos`, `trismegistos-geo`, `ucd`, `usep`
+**Members** (56): `aio`, `armepic`, `ashli`, `calfa-inscriptions`, `ceipom`, `ceipp-rongorongo`, `damos`, `dharma-campa`, `dharma-deccan`, `dharma-khmer`, `dharma-nusantara`, `dharma-pyu`, `dharma-tamil`, `dio-epidoc`, `ecg`, `edb`, `edcs`, `edh`, `edr`, `elephantine`, `extrabiblical`, `ig-cyprus`, `iip`, `ircyr`, `irt`, `isicily`, `itant`, `kyprianos`, `latinnow`, `lexlep`, `lexlep-words`, `memis`, `nabu-places`, `nrich-geumseokmun`, `obi-burmese`, `ociana`, `ogham`, `open-etruscan`, `papygreek`, `papyri-ddbdp`, `paramara`, `pathyris-topography`, `pgp-geniza`, `pleiades`, `riig`, `rundata`, `runesdb`, `siddham`, `sigla`, `sii-clean`, `tir`, `tlhdig`, `trismegistos`, `trismegistos-geo`, `ucd`, `usep`
 
 ### slavic
 
@@ -99,7 +99,7 @@ All three branches, oldest layer to the print era. Gothic: the Wulfila Bible lem
 
 Continental Celtic epigraphy (RIIG, Lexicon Leponticum and its word shelf), ogham Primitive Irish, CorPH's Early Irish, the St Gall Priscian glosses in Latin and Old Irish, the UD Old Irish treebanks, the kaikki attested-Celtic extracts riding wiktionary-recon, and the GPC open subset as the Welsh dictionary shelf.
 
-**Members** (21): `br-wikisource`, `corph`, `cy-wikisource`, `early-irish-glossaries`, `gpc`, `lexlep`, `lexlep-words`, `manx-texts`, `ogham`, `pomic`, `riig`, `stgall-priscian`, `ud`, `wiktionary-br`, `wiktionary-cel-bry-pro`, `wiktionary-cel-pro`, `wiktionary-gd`, `wiktionary-gv`, `wiktionary-kw`, `wiktionary-recon`, `wurzburg-glosses`
+**Members** (24): `br-wikisource`, `corph`, `cy-wikisource`, `early-irish-glossaries`, `gpc`, `kw-wikisource`, `lexlep`, `lexlep-words`, `manx-texts`, `ogham`, `pomic`, `riig`, `stgall-priscian`, `ud`, `wiktionary-br`, `wiktionary-cel-bry-pro`, `wiktionary-cel-pro`, `wiktionary-cy`, `wiktionary-ga`, `wiktionary-gd`, `wiktionary-gv`, `wiktionary-kw`, `wiktionary-recon`, `wurzburg-glosses`
 
 ### italic
 
@@ -115,7 +115,7 @@ The Sabellic, Etruscan, Venetic and Raetic epigraphic shelves (CEIPoM, ItAnt, th
 
 The reconstruction shelves: the kaikki proto-extracts, IE-CoR cognacy, LIV, the Leiden Latin dictionary, StarLing's bases, and the curated loan edges. Non-IE lanes of the same shelves ride their own axes too — dual-tagging, never folding.
 
-**Members** (38): `acd`, `calfa-lexicon`, `cldf-spine`, `clics`, `csd`, `derom`, `dyenindoeuropean`, `edl`, `etruscan-loans`, `iecor`, `kaufman-pmed`, `kitchensemitic`, `liv`, `mcd`, `meloniromance`, `nabu-lects`, `peirosst`, `robbeetstriangulation`, `sabellic-loans`, `saenkoromance`, `sagartst`, `savelyevturkic`, `starling`, `tlopo`, `uralex`, `westoldturkic`, `wiktextract`, `wiktionary-cel-bry-pro`, `wiktionary-cel-pro`, `wiktionary-ira-pro`, `wiktionary-jpx-pro`, `wiktionary-recon`, `wiktionary-smi-pro`, `wiktionary-trk-pro`, `wiktionary-urj-fin-pro`, `wiktionary-urj-pro`, `wold`, `zhangrgyalrong`
+**Members** (77): `acd`, `calfa-lexicon`, `cldf-spine`, `clics`, `csd`, `derom`, `dyenindoeuropean`, `edl`, `etruscan-loans`, `iecor`, `kaufman-pmed`, `kitchensemitic`, `kytexts`, `leeainu`, `liv`, `mcd`, `meloniromance`, `nabu-lects`, `nivkh-corpus`, `northperulex`, `peirosst`, `robbeetstriangulation`, `sabellic-loans`, `saenkoromance`, `sagartst`, `savelyevturkic`, `starling`, `tlopo`, `uralex`, `westoldturkic`, `wiktextract`, `wiktionary-ain`, `wiktionary-arn`, `wiktionary-bnt-pro`, `wiktionary-bsk`, `wiktionary-cel-bry-pro`, `wiktionary-cel-pro`, `wiktionary-ckt`, `wiktionary-eu`, `wiktionary-euq-pro`, `wiktionary-hai`, `wiktionary-hu`, `wiktionary-ira-pro`, `wiktionary-itl`, `wiktionary-jpx-pro`, `wiktionary-jpx-ryu-pro`, `wiktionary-ket`, `wiktionary-kpv`, `wiktionary-mdf`, `wiktionary-mhr`, `wiktionary-mns-nor`, `wiktionary-myv`, `wiktionary-niv`, `wiktionary-poz-pro`, `wiktionary-qfa-yen-pro`, `wiktionary-recon`, `wiktionary-se`, `wiktionary-sit-pro`, `wiktionary-sjd`, `wiktionary-sje`, `wiktionary-smi-pro`, `wiktionary-smj`, `wiktionary-smn`, `wiktionary-sms`, `wiktionary-syd-pro`, `wiktionary-trk-pro`, `wiktionary-udm`, `wiktionary-urj-fin-pro`, `wiktionary-urj-prm-pro`, `wiktionary-urj-pro`, `wiktionary-xpm`, `wiktionary-ykg`, `wiktionary-yrk-tun`, `wiktionary-yux`, `wiktionary-zko`, `wold`, `zhangrgyalrong`
 
 ### biblical
 
@@ -123,7 +123,7 @@ The reconstruction shelves: the kaikki proto-extracts, IE-CoR cognacy, LIV, the 
 
 The cross-language scripture hat: the Masoretic shelves and the Scrolls, the Greek NT, Vulgate and WEB, Peshitta and the Syriac corpus, Coptic Scriptorium, the Targums, and the OSHB-BHSA bridging module. The hebrew and syriac language desks coexist with this hat by design.
 
-**Members** (45): `abbott-smith`, `arak29-bible`, `bdb-aramaic`, `bdb-full`, `betamasaheft-works`, `bhsa`, `biblia-medieval`, `bridging`, `cntr`, `coptic-scriptorium`, `dss`, `dtucph-sp`, `ebible-pacific`, `elizabeth-bible`, `eng-web`, `etcbc-syriac`, `etcbc-syrnt`, `etcbc-targum`, `extrabiblical`, `hebrew-lexicon`, `hexapla`, `igntp`, `levita-animadversions`, `macula-greek`, `mam`, `ntvmr`, `ocp`, `opengnt`, `oshb`, `peshitta`, `sblgnt`, `sdbh`, `sefaria`, `sefer-hashorashim`, `sheneset`, `stepbible-lexicons`, `stepbible-tagnt`, `stepbible-tahot`, `syriac-corpus`, `syriac-htr-gt`, `theot`, `typikon-bible`, `ud`, `vulgate`, `wulfila`
+**Members** (48): `abbott-smith`, `arak29-bible`, `bdb-aramaic`, `bdb-full`, `betamasaheft-works`, `bhsa`, `biblia-medieval`, `bridging`, `cntr`, `coptic-scriptorium`, `dss`, `dtucph-sp`, `ebible-pacific`, `elizabeth-bible`, `eng-web`, `erzya-nt-1821`, `etcbc-syriac`, `etcbc-syrnt`, `etcbc-targum`, `extrabiblical`, `hebrew-lexicon`, `hexapla`, `igntp`, `levita-animadversions`, `macula-greek`, `mam`, `ntvmr`, `ocp`, `opengnt`, `oshb`, `peshitta`, `rp-byzantine`, `sblgnt`, `sdbh`, `sefaria`, `sefer-hashorashim`, `sheneset`, `stepbible-lexicons`, `stepbible-tagnt`, `stepbible-tahot`, `syriac-corpus`, `syriac-htr-gt`, `theot`, `tischendorf`, `typikon-bible`, `ud`, `vulgate`, `wulfila`
 
 ### hebrew
 
@@ -139,7 +139,7 @@ The Hebrew-and-Aramaic language desk beside the cross-language biblical hat: OSH
 
 The Syriac language desk: the ETCBC Peshitta and the Digital Syriac Corpus, riding beside the biblical hat by design.
 
-**Members** (9): `etcbc-syriac`, `etcbc-syrnt`, `hmml-reading-room`, `peshitta`, `sedra`, `syriac-corpus`, `syriac-htr-gt`, `syriaca`, `wiktionary-syc`
+**Members** (10): `bl-syriac-manuscripts`, `etcbc-syriac`, `etcbc-syrnt`, `hmml-reading-room`, `peshitta`, `sedra`, `syriac-corpus`, `syriac-htr-gt`, `syriaca`, `wiktionary-syc`
 
 ### ethiopic
 
@@ -147,7 +147,7 @@ The Syriac language desk: the ETCBC Peshitta and the Digital Syriac Corpus, ridi
 
 The Ethiopic (Gǝʿǝz) desk in the Oriental-Christian neighborhood: the Beta maṣāḥǝft transcriptions (the Geʿez Bible, 1 Enoch, Jubilees, the Kebra nagast, royal chronicles), Dillmann's Lexicon, and the TraCES analyzed corpus with its Aksumite inscriptions — riding beside the biblical hat by design.
 
-**Members** (6): `betamasaheft-manuscripts`, `betamasaheft-works`, `dillmann`, `hmml-reading-room`, `theot`, `traces`
+**Members** (8): `betamasaheft-manuscripts`, `betamasaheft-works`, `dillmann`, `hmml-reading-room`, `theot`, `traces`, `wiktionary-gez`, `wiktionary-xsa`
 
 ### arabic
 
@@ -195,7 +195,7 @@ The Iranian-language lane, Zoroastrian canon at its heart: the TITUS Avesta (Old
 
 The Sanskrit, Prakrit and Pali lane: GRETIL and SARIT, the DCS treebank, Monier-Williams, the Vedic UD treebank, and SuttaCentral's canon.
 
-**Members** (47): `ambuda`, `ap90`, `bhsd`, `dacon`, `dcs`, `dharma-deccan`, `dharma-mdt`, `dharma-tamil`, `dpd`, `dsbc`, `gra`, `gretil`, `gretil-legacy`, `gu-wikisource`, `kannada-texts`, `madurai`, `mahan-kosh`, `mw`, `nabu-data`, `osbct`, `paramara`, `prakrit-texts`, `pts-ped`, `pw`, `pwg`, `sarit`, `shabados`, `siddham`, `sii-clean`, `skd`, `suttacentral`, `tamilex`, `te-wikisource`, `tipitaka-lk`, `ud`, `vcp`, `vedaweb`, `wiktionary-dv`, `wiktionary-kn`, `wiktionary-ml`, `wiktionary-pa`, `wiktionary-pi`, `wiktionary-pra`, `wiktionary-sa`, `wiktionary-si`, `wiktionary-ta`, `wiktionary-te`
+**Members** (48): `ambuda`, `ap90`, `bhsd`, `dacon`, `dcs`, `dharma-deccan`, `dharma-mdt`, `dharma-tamil`, `dpd`, `dsbc`, `gra`, `gretil`, `gretil-legacy`, `gu-wikisource`, `kannada-texts`, `madurai`, `mahan-kosh`, `mitra-parallel`, `mw`, `nabu-data`, `osbct`, `paramara`, `prakrit-texts`, `pts-ped`, `pw`, `pwg`, `sarit`, `shabados`, `siddham`, `sii-clean`, `skd`, `suttacentral`, `tamilex`, `te-wikisource`, `tipitaka-lk`, `ud`, `vcp`, `vedaweb`, `wiktionary-dv`, `wiktionary-kn`, `wiktionary-ml`, `wiktionary-pa`, `wiktionary-pi`, `wiktionary-pra`, `wiktionary-sa`, `wiktionary-si`, `wiktionary-ta`, `wiktionary-te`
 
 ### buddhist
 
@@ -203,7 +203,7 @@ The Sanskrit, Prakrit and Pali lane: GRETIL and SARIT, the DCS treebank, Monier-
 
 Cross-cutting by design: SuttaCentral, CBETA, SARIT, and GRETIL whole — membership is whole-source, so GRETIL rides here although only part of its shelf is Buddhist — and the Derge Kangyur and Tengyur: the fourth canon leg.
 
-**Members** (18): `bdrc-transcriptions`, `bhsd`, `cbeta`, `derge-kangyur`, `derge-tengyur`, `dpd`, `dsbc`, `e84000`, `gretil`, `lotsawa-house`, `mvp`, `osbct`, `ptg`, `pts-ped`, `rkts-kanjur`, `sarit`, `suttacentral`, `tipitaka-lk`
+**Members** (19): `bdrc-transcriptions`, `bhsd`, `cbeta`, `derge-kangyur`, `derge-tengyur`, `dpd`, `dsbc`, `e84000`, `gretil`, `lotsawa-house`, `mitra-parallel`, `mvp`, `osbct`, `ptg`, `pts-ped`, `rkts-kanjur`, `sarit`, `suttacentral`, `tipitaka-lk`
 
 ### tibetan
 
@@ -211,7 +211,7 @@ Cross-cutting by design: SuttaCentral, CBETA, SARIT, and GRETIL whole — member
 
 The Tibetan desk opens with the canon whole: the Public-Domain Digital Derge Kangyur and Tengyur (Esukhia's exact-representation of the woodblocks, Toh numbers as the crosswalk key), 84000's English translation layer, OTDO's Old Tibetan documents, and the gold-annotation lane (SOAS POS, the Annals and Chronicle); the lexicon shelves join as their packets land.
 
-**Members** (16): `actib`, `bdrc-transcriptions`, `derge-kangyur`, `derge-tengyur`, `e84000`, `jaschke-1881`, `lotsawa-house`, `monlam-lexicon`, `mvp`, `nabu-data`, `old-tibetan`, `otdo`, `rkts-kanjur`, `soas-tibetan`, `tibetan-verbs`, `wiktionary-bo`
+**Members** (17): `actib`, `bdrc-transcriptions`, `derge-kangyur`, `derge-tengyur`, `e84000`, `jaschke-1881`, `lotsawa-house`, `mitra-parallel`, `monlam-lexicon`, `mvp`, `nabu-data`, `old-tibetan`, `otdo`, `rkts-kanjur`, `soas-tibetan`, `tibetan-verbs`, `wiktionary-bo`
 
 ### korean
 
@@ -227,7 +227,7 @@ The Korean desk opens on the dynastic record itself: the Veritable Records of Jo
 
 Epigraphy-first, opening on the DHARMA corpora: the Old Khmer inscriptions (the Cœdès K-numbers), the Campā corpus, the Nusantara charters (Old Malay, Old Javanese, Old Sundanese), the Pyu corpus, and the Bagan Old Burmese inscriptions — with the kakawin critical editions as the literary wing and the Old Javanese Wordnet as its glossary, joining as their packets land.
 
-**Members** (12): `ban-wikisource`, `dharma-campa`, `dharma-javanese-texts`, `dharma-khmer`, `dharma-nusantara`, `dharma-pyu`, `jv-wikisource`, `ms-wikisource`, `obi-burmese`, `ojw`, `su-wikisource`, `th-wikisource`
+**Members** (14): `ban-wikisource`, `dharma-campa`, `dharma-javanese-texts`, `dharma-khmer`, `dharma-nusantara`, `dharma-pyu`, `jv-wikisource`, `ms-wikisource`, `obi-burmese`, `ojw`, `su-wikisource`, `th-wikisource`, `wiktionary-okz`, `wiktionary-poz-pro`
 
 ### sinitic
 
@@ -235,7 +235,7 @@ Epigraphy-first, opening on the DHARMA corpora: the Old Khmer inscriptions (the 
 
 Literary and classical Chinese with its reconstruction instruments: Kanripo and CBETA, TLS, Baxter-Sagart and the Qieyun-system database, Unihan, the Heian hanzi dictionaries, the UD lzh treebanks, SuttaCentral's Agamas, the kaikki zh extract riding wiktionary-recon — the Đại Việt classical shelf (the sinographic cosmopolis reaching Vietnam, as sillok reaches Korea) — and the desk's instruments: the CHGIS historical gazetteer (TGAZ placenames, 221 BCE–1911) and the CBDB prosopography artifact (~658k persons, held for the persons-layer ruling).
 
-**Members** (32): `babelstone-ids`, `baley-manuscripts`, `baxter-sagart`, `cbdb`, `cbeta`, `chgis`, `classical-modern`, `hdic`, `kanripo`, `kr-gaiji`, `lzh-collection`, `menggu-ziyun`, `obimd`, `peirosst`, `qieyun-restored`, `sagartst`, `shuowen`, `suttacentral`, `tianyige`, `tls`, `tshet-uinh`, `ud`, `unihan`, `viet-wikisource`, `wenhai`, `wiktionary-recon`, `wiktionary-tyz`, `wiktionary-vi`, `wiktionary-za`, `zh-wikisource`, `zhangrgyalrong`, `zhongyuan`
+**Members** (34): `babelstone-ids`, `baley-manuscripts`, `baxter-sagart`, `cbdb`, `cbeta`, `chgis`, `classical-modern`, `hdic`, `kanripo`, `kr-gaiji`, `lzh-collection`, `menggu-ziyun`, `mitra-parallel`, `obimd`, `peirosst`, `qieyun-restored`, `sagartst`, `shuowen`, `suttacentral`, `tianyige`, `tls`, `tshet-uinh`, `ud`, `unihan`, `viet-wikisource`, `wenhai`, `wiktionary-recon`, `wiktionary-sit-pro`, `wiktionary-tyz`, `wiktionary-vi`, `wiktionary-za`, `zh-wikisource`, `zhangrgyalrong`, `zhongyuan`
 
 ### japonic
 
@@ -243,7 +243,7 @@ Literary and classical Chinese with its reconstruction instruments: Kanripo and 
 
 The Japanese lane, premodern-first: Genji in Ikeda's critical edition at manuscript-line grain, the Kokinshū and two Man'yōshū witnesses in NIJL's TEI, the みんなで翻刻 crowd-transcription mass, and the NRCT historical gazetteer — beside the ONCOJ corpus and lexicon, EDRDG's dictionaries, HDIC and Unihan shared with the Sinologist, and the kaikki ojp extract riding wiktionary-recon.
 
-**Members** (18): `aozora`, `edrdg`, `haga-jinmei`, `hdic`, `honkoku`, `ja-wikisource`, `kokubunken`, `kouigenji`, `kradfile`, `ndl-kotenseki`, `ninjal-textdb`, `nrct`, `oncoj`, `oncoj-lexicon`, `robbeetstriangulation`, `unihan`, `wiktionary-jpx-pro`, `wiktionary-recon`
+**Members** (21): `aozora`, `edrdg`, `haga-jinmei`, `hdic`, `honkoku`, `ja-wikisource`, `kokubunken`, `kouigenji`, `kradfile`, `ndl-kotenseki`, `ninjal-textdb`, `nrct`, `okinawa-go-jiten`, `oncoj`, `oncoj-lexicon`, `robbeetstriangulation`, `unihan`, `wiktionary-ain`, `wiktionary-jpx-pro`, `wiktionary-jpx-ryu-pro`, `wiktionary-recon`
 
 ### turkic
 
@@ -267,7 +267,7 @@ The Mongolic-Tungusic lane, opening on Street's romanized Secret History via Mon
 
 The indigenous-Americas lane, colonial-era first: Ticha's Valley Zapotec TEI (Córdova's 1578 Arte, Agüero's 1666 Miscelaneo, the testaments and their period Spanish translations), the Royal Danish Library's Guaman Poma Nueva corónica (Spanish with Quechua and Aymara passages), and the UD Tupinambá and Old Guaraní treebanks of the Jesuit grammars and catechisms — the modern UD treebanks of American languages deliberately out.
 
-**Members** (6): `guaman-poma`, `kaufman-pmed`, `ticha`, `ud`, `wiktionary-nci`, `wiktionary-tpw`
+**Members** (9): `guaman-poma`, `kaufman-pmed`, `northperulex`, `ticha`, `ud`, `wiktionary-arn`, `wiktionary-hai`, `wiktionary-nci`, `wiktionary-tpw`
 
 ### africa
 
@@ -275,7 +275,7 @@ The indigenous-Americas lane, colonial-era first: Ticha's Valley Zapotec TEI (C�
 
 Africa beyond the Egyptian and Ethiopic desks: the NEH Ajami collection's Hausa, Mandinka, Fula and Wolof manuscripts in romanized transcription, the public-domain reference shelf in archive.org's uncorrected OCR — Griffith's Old Nubian texts, the Swahili of Steere, Taylor, Büttner and Velten, Schön's and Robinson's Hausa, Hanoteau's Tuareg grammar and Kabyle poetry, Koelle's Vai — and the Old Nubian UD treebank, the medieval Nile kingdoms' language parsed word by word.
 
-**Members** (3): `africa-pd`, `bu-ajami`, `old-nubian-ud`
+**Members** (4): `africa-pd`, `bu-ajami`, `old-nubian-ud`, `wiktionary-bnt-pro`
 
 ### baltic
 
@@ -283,7 +283,15 @@ Africa beyond the Egyptian and Ethiopic desks: the NEH Ajami collection's Hausa,
 
 The early vernaculars of the eastern Baltic shore, where the Reformation and the Counter-Reformation first put Baltic and Finnic languages into print: SENIE's Old Latvian (1507–1800 — the catechisms, Mancelius, Glück's Bible, the manuscript dictionaries), with the Old Literary Finnish and the Old Lithuanian, Old Prussian and Old Estonian shelves joining as their packets land.
 
-**Members** (5): `digar-corpora`, `senie`, `vakk`, `vks`, `wiktionary-et`
+**Members** (17): `agricola`, `digar-corpora`, `erab`, `giellalt-dicts`, `liv4ever`, `senie`, `skvr`, `vakk`, `vks`, `vnsk`, `wiktionary-et`, `wiktionary-izh`, `wiktionary-krl`, `wiktionary-lud`, `wiktionary-vep`, `wiktionary-vot`, `wiktionary-vro`
+
+### uralic
+
+> The Uralicist — the Old Hungarian codices and Agricola's Finnish to the Samoyed field notebooks, one family across nine branches.
+
+The Uralic family whole, Finnic and Saami to Hungarian, Mordvin, Permic, Ob-Ugric and Samoyedic. It opens on the held Finnic shelves (VKS's Old Literary Finnish of 1543–1810, VAKK's Old Written Estonian, the Estonian books of DIGAR in uncorrected OCR, the Estonian Wiktionary) and the comparative layer (UraLex's basic-vocabulary cognate sets; the Proto-Uralic, Proto-Finnic and Proto-Saami Wiktionary shelves; the West Old Turkic loans into Hungarian). The Old Hungarian codices, the Finnic folk poetry, the small Finnic languages, the Saami, Mordvin, Permic, Mari, Ob-Ugric and Samoyedic corpora and the Uralic treebanks join as their packets land. Where a language has little written history, modern fieldwork documentation is in scope, its recording period stated.
+
+**Members** (48): `agricola`, `digar-corpora`, `erab`, `erzya-nt-1821`, `giellalt-corpus`, `giellalt-dicts`, `hgds`, `inel-enets`, `inel-kamas`, `inel-nenets`, `inel-nganasan`, `inel-selkup`, `liv4ever`, `mordvin-folk-poetry`, `nytud-uralic`, `omagyar`, `paasonen-mw`, `skvr`, `ud`, `uralex`, `vakk`, `vks`, `vnsk`, `westoldturkic`, `wiktionary-et`, `wiktionary-hu`, `wiktionary-izh`, `wiktionary-kpv`, `wiktionary-krl`, `wiktionary-lud`, `wiktionary-mdf`, `wiktionary-mhr`, `wiktionary-mns-nor`, `wiktionary-myv`, `wiktionary-se`, `wiktionary-sjd`, `wiktionary-sje`, `wiktionary-smi-pro`, `wiktionary-smj`, `wiktionary-smn`, `wiktionary-sms`, `wiktionary-udm`, `wiktionary-urj-fin-pro`, `wiktionary-urj-pro`, `wiktionary-vep`, `wiktionary-vot`, `wiktionary-vro`, `wiktionary-yrk-tun`
 
 ### pacific
 
@@ -291,7 +299,7 @@ The early vernaculars of the eastern Baltic shore, where the Reformation and the
 
 The languages of the Pacific in their own historical texts, opening on the Niupepa collection: the Māori-language newspapers of 1842–1932 at the page grain, with the island print shelves joining as their packets land.
 
-**Members** (3): `ceipp-rongorongo`, `ebible-pacific`, `niupepa`
+**Members** (4): `ceipp-rongorongo`, `ebible-pacific`, `niupepa`, `wiktionary-poz-pro`
 
 ### local
 

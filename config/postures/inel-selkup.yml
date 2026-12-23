@@ -1,0 +1,15 @@
+sources:
+  inel-selkup:
+    # kind machine-postured: config/kind_map.yml folds upstream's own genre code (the coma's
+    # Genre: flk, nar, song; transl and conv declared deliberate).
+    # lect machine-postured: the inel-selkup-dialect-group rule (config/lect_facet_rules.yml) reads
+    # the coma's Dialect group onto sel/nor, sel/cen and sel/sou — 352 of 352 texts carry it.
+    dating: {posture: dated, note: "the coma's Date of recording per text (352 of 352 parse, census
+        2026-12-23): a year 1960-1977, the decade 196X (49), a year with (?) (9, the year kept, the
+        doubt raw) — :structured lane, no class"}
+    places: {posture: named, note: "the coma's Location per text: the recording Settlement
+        (Novosondorovo 114, Krasnosel'kup 48, Ust'-Ozyornoe 46, Napas 30 …) with Region and Country on
+        352 of 352; only 21 carry a coordinate pair (LngLat), the rest are named only"}
+    script: {posture: implied, note: "the INEL Latin-based transcription of Selkup (ts/tx: ɨ, ə, č, š,
+        ŋ, ː); the st tier keeps the Cyrillic of Kuzmina's notebooks, stl its Latin rendering;
+        translations in Latin and Cyrillic"}

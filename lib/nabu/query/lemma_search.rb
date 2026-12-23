@@ -245,7 +245,47 @@ module Nabu
         visible_count(ids, filters)
       end
 
+      # #count's total, priced before it is paid: nil when the count would
+      # judge more than +ceiling+ candidate passages through the catalog
+      # (the caller keeps its floor). With no catalog-side filter (--lang
+      # rides the index) the total is the lemma's distinct attesting
+      # passages read off the postings index alone — the index holds live
+      # passages only, so that count is exact and touches no catalog row
+      # (λέγω, 174,976 passages: 0.2 s on the live library, against 3.7 s
+      # judged one by one). Under a document-grain filter or a licence the
+      # candidates are read document-first (#scoped_ids — a licence is a
+      # document's), else off the index; either way the catalog judges them
+      # only when they number +ceiling+ or fewer.
+      def bounded_count(lemma, ceiling:, lang: nil, license: nil, source: nil, sources: nil, loans: nil,
+                        from: nil, to: nil, place: nil, facets: nil, lect: nil, script: nil, within: nil,
+                        date_basis: nil)
+        reset_run
+        variants = Nabu::Normalize.query_forms(lemma.to_s)
+        return 0 if variants.first.strip.empty?
+
+        filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
+                                   from: from, to: to, place: place, facets: facets, lect: lect, script: script,
+                                   within: within, date_basis: date_basis)
+        documentary = document_filters?(filters)
+        return index_count(variants, lang) unless documentary || catalog_filters?(filters)
+
+        ids = (scoped_ids(variants, filters, gold_only: false) if documentary || license)
+        ids ||= attesting_ids(variants, gold_only: false, lang: lang, ceiling: ceiling)
+        return nil if ids.size > ceiling
+
+        visible_count(ids, filters)
+      end
+
       private
+
+      # The distinct passages attesting +variants+ (in +lang+'s stored
+      # codes, the alias set #lemma_hits reads) — one read of the postings
+      # index.
+      def index_count(variants, lang)
+        dataset = @fulltext[Store::Indexer::LEMMA_TABLE].where(lemma_folded: variants)
+        dataset = dataset.where(language: Nabu::Query::LanguageAliases.variants(lang)) if lang
+        dataset.select(:passage_id).distinct.count
+      end
 
       # Every per-run note starts nil.
       def reset_run

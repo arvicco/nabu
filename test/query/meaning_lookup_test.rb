@@ -220,6 +220,20 @@ module Query
       end
     end
 
+    def test_a_budget_reads_only_the_best_ranked_candidates_and_never_refuses
+      with_cap(1) do
+        result = lookup("king", lang: nil, budget: 2)
+        assert_equal 2, result.read, "the budget, not the cap, bounds the read"
+        assert result.bounded, "more entries carry the word than the budget read"
+      end
+    end
+
+    def test_a_budget_above_the_candidates_reads_them_all_unbounded
+      result = lookup("king", lang: nil, budget: 1_000)
+      refute result.bounded
+      assert_equal lookup("king", lang: nil).headwords.map(&:headword), headwords(result)
+    end
+
     def test_lang_narrows_inside_the_index
       assert_equal %w[βασιλεύς], headwords(lookup("king", lang: "grc"))
     end

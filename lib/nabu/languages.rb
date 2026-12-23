@@ -128,6 +128,7 @@ module Nabu
     # dictionaries per (code, name), drop implausible names, take the mode.
     def census_name(code)
       return nil unless census?
+      return nil if self.class.special_code?(code)
 
       rows = @catalog[:language_names]
              .where(lang_code: code.to_s)
@@ -137,6 +138,18 @@ module Nabu
       best = rows.select { |row| self.class.plausible_name?(row[:name]) }
                  .max_by { |row| row[:total] }
       best && best[:name]
+    end
+
+    # ISO 639's special codes: undetermined, uncoded, multiple languages, no
+    # linguistic content. They name no language, so what Wiktionary files
+    # under them is whatever its editors could not code — a census mode
+    # there names some other language (und once read "Northern Ryukyuan",
+    # the mode of one Japonic shelf's uncoded descendants). A script or
+    # region subtag (und-Latn) changes nothing.
+    SPECIAL_CODES = %w[und mis mul zxx].freeze
+
+    def self.special_code?(code)
+      SPECIAL_CODES.include?(code.to_s.downcase.split("-").first)
     end
 
     # The plausibility filter (census 2026-07-14 over the eight live kaikki

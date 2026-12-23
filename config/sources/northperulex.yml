@@ -1,0 +1,16 @@
+northperulex:   # 02-sources row 620
+  adapter: Nabu::Adapters::Northperulex
+  adopted: "2026-12-23"
+  axes: [americas, etym]
+  wired: true   # first sync 2026-12-23: +3,660 entries / 4,833 reflex rows /
+                 # 2 skipped by rule (raw/, analysis/) / 0 errored; probe
+                 # nabu define water --source northperulex; flip then.
+  sync_policy: manual   # a tagged release (v1.1) pinned by its commit archive
+  # NorthPeruLex (Blum, Barrientos, Zariquiey & List) — lexibank/northperulex
+  # CLDF v1.1, CC BY 4.0 (README + LICENSE): 35 varieties of northern Peru ×
+  # 200 concepts, 4,986 forms, 3,660 cognate sets, across eight families and
+  # the isolates Urarina, Omurano, Tequiraca, Hibito-Cholon, Waorani,
+  # Candoshi-Shapra, Muniche, Taushiro and Canichana. Proto-Bora-Muinane
+  # (declared) heads its sets. Fetched as GitHub's commit-addressed archive
+  # of tag v1.1 (a7e45586), sha256-pinned. Dictionary language sai (ISO
+  # 639-5); members on their ISO codes, six Glottocode-only rows display-only.

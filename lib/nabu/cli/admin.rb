@@ -167,11 +167,13 @@ module Nabu
     desc "mcp", "Serve the corpus to an AI client over MCP (stdio, read-only) — see docs/mcp.md"
     long_desc <<~HELP, wrap: false
       Run the Model Context Protocol server on stdin/stdout: a READ-ONLY
-      conversational surface over the local nabu corpus, exposing thirteen
+      conversational surface over the local nabu corpus, exposing sixteen
       tools — nabu_search (full-text, lemma, morph, similar), nabu_show,
       nabu_concord (KWIC), nabu_align, nabu_parallels, nabu_links,
       nabu_define (the dictionary shelves), nabu_etym, nabu_cognates,
-      nabu_char, nabu_signs, nabu_place, and nabu_status (coverage) — to
+      nabu_char, nabu_signs, nabu_place, nabu_clarify (the reference
+      normalizer), nabu_entity (passages naming a person), nabu_lemma (the
+      lemma card, rates per million words), and nabu_status (coverage) — to
       any MCP client (Claude Code, Claude Desktop). The catalog and index are opened
       SQLITE_OPEN_READONLY: this process is POSITIVELY unable to write to db/.
 
@@ -322,7 +324,8 @@ module Nabu
         port = Nabu::MCP::HttpServer.port_from(ENV)
         transport = Nabu::MCP::HttpTransport.new(
           server_factory: -> { Nabu::MCP::Server.new(tools: tools, log: log) },
-          allowed_origins: Nabu::MCP::HttpServer.allowed_origins_from(ENV), log: log
+          allowed_origins: Nabu::MCP::HttpServer.allowed_origins_from(ENV),
+          allowed_hosts: Nabu::MCP::HttpServer.allowed_hosts_for(host), log: log
         )
         listener = Nabu::MCP::HttpServer.listen(host: host, port: port)
         log.puts("nabu-mcp: streamable HTTP on http://#{host}:#{listener.local_address.ip_port}" \
@@ -819,9 +822,12 @@ module Nabu
       end
 
       # Both rebuild flavors close with define's precompiled form tables
-      # (Ops::RebuildEntry.form_tables!): stale lanes rebuilt, fresh kept.
+      # (Ops::RebuildEntry.form_tables!): stale lanes rebuilt, fresh kept —
+      # and the lemma surface-form table's form index the index rebuild
+      # re-created bare (Ops::RebuildEntry.lemma_form_index!).
       def build_form_tables(config)
         say "  #{Nabu::Query::FormTables.summary_line(Nabu::Ops::RebuildEntry.form_tables!(config: config))}"
+        say "  lemma form index: #{Nabu::Ops::RebuildEntry.lemma_form_index!(config: config)}"
       end
 
       # --dry-run --incremental: the owner's planning view — one clean/dirty

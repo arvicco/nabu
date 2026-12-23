@@ -1,0 +1,14 @@
+sources:
+  agricola:
+    # kind: machine-postured — the agricola fold in kind_map.yml over the
+    # Korp corpus (one per work; the collection facet).
+    lect: {posture: dates, note: "fi:old (Old Literary Finnish) by date-band inference off the
+        works' print years, 1543–1552, all inside the registry's [1540, 1810] band. Tokens the
+        database types lat / swe / gre / heb keep that language in the token layer only; the
+        passage reads fi (declared coarse)"}
+    dating: {posture: dated, note: "every text's text_datefrom/text_dateto — the print year of
+        the work it belongs to — on the :structured lane"}
+    places: {posture: unplaced, note: "the database carries no place field (the works were
+        printed in Stockholm; the imprint is not a structural attribute)"}
+    script: {posture: implied, note: "Latin script, Agricola's orthography as printed; the
+        database's word layer is the text"}

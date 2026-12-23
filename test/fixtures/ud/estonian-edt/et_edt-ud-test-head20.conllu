@@ -1,0 +1,133 @@
+# sent_id = aja_ee199920_1971
+# text = Palju olulisi komponente, nagu liha ja kala, hangime siiski Eestist.
+1	Palju	palju	ADV	D	_	3	advmod	3:advmod	_
+2	olulisi	oluline	ADJ	A	Case=Par|Degree=Pos|Number=Plur	3	amod	3:amod	_
+3	komponente	komponent	NOUN	S	Case=Par|Number=Plur	10	obj	10:obj	Arg=hankima_Arg_1|SpaceAfter=No
+4	,	,	PUNCT	Z	_	6	punct	6:punct	_
+5	nagu	nagu	SCONJ	J	_	6	mark	6:mark	_
+6	liha	liha	NOUN	S	Case=Gen|Number=Sing	3	appos	3:appos	_
+7	ja	ja	CCONJ	J	_	8	cc	8:cc	_
+8	kala	kala	NOUN	S	Case=Gen|Number=Sing	6	conj	3:appos|6:conj	SpaceAfter=No
+9	,	,	PUNCT	Z	_	10	punct	10:punct	_
+10	hangime	hankima	VERB	V	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	0:root	Verb=hankima
+11	siiski	siiski	ADV	D	_	10	advmod	10:advmod	_
+12	Eestist	Eesti	PROPN	S	Case=Ela|Number=Sing	10	obl:lmod	10:obl	Arg=hankima_Arg_3|NE=B-Gep|SpaceAfter=No
+13	.	.	PUNCT	Z	_	10	punct	10:punct	_
+
+# sent_id = aja_ee199920_1972
+# text = Loomulikult kuuluvad meie kohalikku ostusedelisse ka aedviljad.
+1	Loomulikult	loomulikult	ADV	D	_	2	advmod	2:advmod	_
+2	kuuluvad	kuuluma	VERB	V	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	0:root	Verb=kuuluma
+3	meie	mina	PRON	P	Case=Gen|Number=Plur|Person=1|PronType=Prs	5	nmod	5:nmod	_
+4	kohalikku	kohalik	ADJ	A	Case=Add|Degree=Pos|Number=Sing	5	amod	5:amod	_
+5	ostusedelisse	ostu_sedel	NOUN	S	Case=Ill|Number=Sing	2	obl:lmod	2:obl	_
+6	ka	ka	ADV	D	_	7	advmod	7:advmod	_
+7	aedviljad	aed_vili	NOUN	S	Case=Nom|Number=Plur	2	nsubj	2:nsubj	Arg=kuuluma_Arg_1|SpaceAfter=No
+8	.	.	PUNCT	Z	_	2	punct	2:punct	_
+
+# sent_id = aja_ee199920_1973
+# text = Meie peremehe Gesualdo Nava arvates saab hea roa ka ilma lihata ja nii paluski ta mul edastada sellise retsepti:
+1	Meie	mina	PRON	P	Case=Gen|Number=Plur|Person=1|PronType=Prs	2	nmod	2:nmod	_
+2	peremehe	pere_mees	NOUN	S	Case=Gen|Number=Sing	5	obl:agent	5:obl:agent	_
+3	Gesualdo	Gesualdo	PROPN	S	Case=Nom|Number=Sing	2	appos	2:appos	NE=B-Per
+4	Nava	Nava	PROPN	S	Case=Gen|Number=Sing	3	flat	3:flat	NE=I-Per
+5	arvates	arvama	VERB	V	VerbForm=Conv	6	advcl	6:advcl	Verb=arvama
+6	saab	saama	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	0:root	Verb=saama_1
+7	hea	hea	ADJ	A	Case=Gen|Degree=Pos|Number=Sing	8	amod	8:amod	_
+8	roa	roog	NOUN	S	Case=Gen|Number=Sing	6	obj	6:obj	Arg=saama_Arg_1
+9	ka	ka	ADV	D	_	11	advmod	11:advmod	_
+10	ilma	ilma	ADP	K	AdpType=Prep	11	case	11:case	_
+11	lihata	liha	NOUN	S	Case=Abe|Number=Sing	6	obl	6:obl	_
+12	ja	ja	CCONJ	J	_	14	cc	14:cc	_
+13	nii	nii	ADV	D	_	14	advmod	14:advmod	_
+14	paluski	paluma	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	6	conj	0:root|6:conj	Verb=paluma_2
+15	ta	tema	PRON	P	Case=Nom|Number=Sing|Person=3|PronType=Prs	14	nsubj	14:nsubj	Arg=paluma_Arg_0
+16	mul	mina	PRON	P	Case=Ade|Number=Sing|Person=1|PronType=Prs	14	obl	14:obl|17:nsubj	Arg=paluma_Arg_2
+17	edastada	edastama	VERB	V	VerbForm=Inf	14	xcomp	14:xcomp	Arg=paluma_Arg_1|Verb=edastama
+18	sellise	selline	DET	P	Case=Gen|Number=Sing|PronType=Dem	19	det	19:det	_
+19	retsepti	retsept	NOUN	S	Case=Gen|Number=Sing	17	obj	17:obj	Arg=edastama_Arg_1|SpaceAfter=No
+20	:	:	PUNCT	Z	_	6	punct	6:punct	_
+
+# sent_id = aja_ee199920_1974
+# text = Taglierini või tagliatelle (lintjad spagetid)
+1	Taglierini	taglierini	NOUN	S	Case=Nom|Number=Sing	0	root	0:root	_
+2	või	või	CCONJ	J	_	3	cc	3:cc	_
+3	tagliatelle	tagliatelle	NOUN	S	Case=Nom|Number=Sing	1	conj	0:root|1:conj	_
+4	(	(	PUNCT	Z	_	6	punct	6:punct	SpaceAfter=No
+5	lintjad	lintjas	ADJ	A	Case=Nom|Degree=Pos|Number=Plur	6	amod	6:amod	_
+6	spagetid	spagett	NOUN	S	Case=Nom|Number=Plur	3	parataxis	3:parataxis	SpaceAfter=No
+7	)	)	PUNCT	Z	_	6	punct	6:punct	_
+
+# sent_id = aja_ee199920_1975
+# text = Sool
+1	Sool	sool	NOUN	S	Case=Nom|Number=Sing	0	root	0:root	_
+
+# sent_id = aja_ee199920_1976
+# text = maitse järgi
+1	maitse	maitse	NOUN	S	Case=Gen|Number=Sing	0	root	0:root	_
+2	järgi	järgi	ADP	K	AdpType=Post	1	case	1:case	_
+
+# sent_id = aja_ee199920_1977
+# text = Must pipar
+1	Must	must	ADJ	A	Case=Nom|Degree=Pos|Number=Sing	2	amod	2:amod	_
+2	pipar	pipar	NOUN	S	Case=Nom|Number=Sing	0	root	0:root	_
+
+# sent_id = aja_ee199920_1978
+# text = maitse järgi
+1	maitse	maitse	NOUN	S	Case=Gen|Number=Sing	0	root	0:root	_
+2	järgi	järgi	ADP	K	AdpType=Post	1	case	1:case	_
+
+# sent_id = aja_ee199920_1979
+# text = Oliivõli
+1	Oliivõli	oliiv_õli	NOUN	S	Case=Nom|Number=Sing	0	root	0:root	_
+
+# sent_id = aja_ee199920_1980
+# text = 10 g
+1	10	10	NUM	N	NumForm=Digit|NumType=Card	2	nummod	2:nummod	_
+2	g	g	NOUN	Y	Abbr=Yes	0	root	0:root	_
+
+# sent_id = aja_ee199920_1981
+# text = Sibul
+1	Sibul	sibul	NOUN	S	Case=Nom|Number=Sing	0	root	0:root	_
+
+# sent_id = aja_ee199920_1982
+# text = 40 g
+1	40	40	NUM	N	NumForm=Digit|NumType=Card	2	nummod	2:nummod	_
+2	g	g	NOUN	Y	Abbr=Yes	0	root	0:root	_
+
+# sent_id = aja_ee199920_1983
+# text = Porgand
+1	Porgand	porgand	NOUN	S	Case=Nom|Number=Sing	0	root	0:root	_
+
+# sent_id = aja_ee199920_1984
+# text = 50 g
+1	50	50	NUM	N	NumForm=Digit|NumType=Card	2	nummod	2:nummod	_
+2	g	g	NOUN	Y	Abbr=Yes	0	root	0:root	_
+
+# sent_id = aja_ee199920_1985
+# text = Kapsas
+1	Kapsas	kapsas	NOUN	S	Case=Nom|Number=Sing	0	root	0:root	_
+
+# sent_id = aja_ee199920_1986
+# text = 50 g
+1	50	50	NUM	N	NumForm=Digit|NumType=Card	2	nummod	2:nummod	_
+2	g	g	NOUN	Y	Abbr=Yes	0	root	0:root	_
+
+# sent_id = aja_ee199920_1987
+# text = Tomat
+1	Tomat	tomat	NOUN	S	Case=Nom|Number=Sing	0	root	0:root	_
+
+# sent_id = aja_ee199920_1988
+# text = 50 g
+1	50	50	NUM	N	NumForm=Digit|NumType=Card	2	nummod	2:nummod	_
+2	g	g	NOUN	Y	Abbr=Yes	0	root	0:root	_
+
+# sent_id = aja_ee199920_1989
+# text = Redis
+1	Redis	redis	NOUN	S	Case=Nom|Number=Sing	0	root	0:root	_
+
+# sent_id = aja_ee199920_1990
+# text = 50 g
+1	50	50	NUM	N	NumForm=Digit|NumType=Card	2	nummod	2:nummod	_
+2	g	g	NOUN	Y	Abbr=Yes	0	root	0:root	_
+

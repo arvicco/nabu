@@ -1,0 +1,10 @@
+ID,Local_ID,Language_ID,Parameter_ID,Value,Form,Segments,Comment,Source,Cognacy,Loan,Graphemes,Profile,Alignment,Partial_Cognacy,Borrowing,Morphemes,GroupedSounds
+Ocaina-100_name-1,,Ocaina,100_name,maam̥ɯ,maam̥ɯ,m aː m̥ ɯ,None,Huber2021,866,,,,m aː m̥ ɯ,2089,,,m aː m̥ ɯ
+Aguaruna-181_water-1,,Aguaruna,181_water,jumi,jumi,j ʊ m i,None,Johansson2021,2928,,,,j ʊ m i,4972,,,j ʊ m i
+Proto-Bora-Muinane-100_name-1,,Proto-Bora-Muinane,100_name,momo,momo,m o m o,None,Seifart2024,866,,,,m o m o,2089,,,m o m o
+Bora-100_name-1,,Bora,100_name,meme,meme,m ɛ m ɛ,None,Seifart2024,866,,,,m ɛ m ɛ,2089,,,m ɛ m ɛ
+Muinane-100_name-1,,Muinane,100_name,mómo,mómo,m o m o,None,Seifart2024,866,,,,m o m o,2089,,,m o m o
+AchuarShiwiar-181_water-1,,AchuarShiwiar,181_water,yúmi,yúmi,j u m i,None,Fast2008,2928,,,,j u m i,4972,,,j u m i
+Urarina-181_water-1,,Urarina,181_water,aʰkaɨ́,aʰkaɨ́,a̤ k a i,None,Peña2023,2945,,,,a̤ k a i,4991,,,a̤ k a i
+Wampis-181_water-2,,Wampis,181_water,yumi,yumi,j u m i,None,Peña2023,2928,,,,j u m i,4972,,,j u m i
+Shuar-181_water-2,,Shuar,181_water,yumi,yumi,j u m i,'agua de lluvia',Pellizzaro2005,2928,,,,j u m i,4972,,,j u m i

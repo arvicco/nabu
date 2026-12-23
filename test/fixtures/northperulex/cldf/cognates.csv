@@ -1,0 +1,10 @@
+ID,Form_ID,Form,Cognateset_ID,Doubt,Cognate_Detection_Method,Source,Alignment,Alignment_Method,Alignment_Source
+Ocaina-100_name-1-1,Ocaina-100_name-1,maam̥ɯ,866,false,expert,,m aː m̥ ɯ,false,expert
+Aguaruna-181_water-1-1,Aguaruna-181_water-1,jumi,2928,false,expert,,j ʊ m i,false,expert
+Proto-Bora-Muinane-100_name-1-1,Proto-Bora-Muinane-100_name-1,momo,866,false,expert,,m o m o,false,expert
+Bora-100_name-1-1,Bora-100_name-1,meme,866,false,expert,,m ɛ m ɛ,false,expert
+Muinane-100_name-1-1,Muinane-100_name-1,mómo,866,false,expert,,m o m o,false,expert
+AchuarShiwiar-181_water-1-1,AchuarShiwiar-181_water-1,yúmi,2928,false,expert,,j u m i,false,expert
+Urarina-181_water-1-1,Urarina-181_water-1,aʰkaɨ́,2945,false,expert,,a̤ k a i,false,expert
+Wampis-181_water-2-1,Wampis-181_water-2,yumi,2928,false,expert,,j u m i,false,expert
+Shuar-181_water-2-1,Shuar-181_water-2,yumi,2928,false,expert,,j u m i,false,expert

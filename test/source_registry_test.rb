@@ -221,7 +221,7 @@ class SourceRegistryTest < Minitest::Test
     registry = Nabu::SourceRegistry.load(File.expand_path("../config/sources", __dir__))
     deferred = registry.each_source.select(&:index_deferred?).map(&:slug).sort
     assert_equal %w[bokselskap dicta-library e-rara hawramani-lexicon lnb-newspapers ndl-kotenseki niupepa
-                    nrich-geumseokmun ntvmr pleias-french-books wellcome], deferred
+                    nrich-geumseokmun ntvmr pleias-french-books vnsk wellcome], deferred
   end
 
   def test_non_hash_entry_raises_naming_the_slug
@@ -1192,7 +1192,7 @@ class SourceRegistryTest < Minitest::Test
 
     assert_equal %w[classical romance epigraphy slavic germanic celtic italic etym biblical hebrew
                     syriac ethiopic arabic hittite cuneiform egyptian iranian indic buddhist tibetan
-                    korean sea sinitic japonic turkic mongolic americas africa baltic pacific local],
+                    korean sea sinitic japonic turkic mongolic americas africa baltic uralic pacific local],
                  registry.axes.names,
                  "the ratified axes, in render order (18 ratified D35 + arabic minted P41-2 with " \
                  "the openiti row + iranian minted P44-r2/D43-d, the Avesta desk between egyptian " \
@@ -1207,7 +1207,9 @@ class SourceRegistryTest < Minitest::Test
                  "cosmopolis's eastern edge beside the sinoverse + americas minted P117-5 with " \
                  "ticha/guaman-poma + africa minted P124-1 with bu-ajami, after americas + baltic " \
                  "minted 2026-10-21 with senie, after africa — the early-vernacular littoral + " \
-                 "pacific minted 2026-11-21 with niupepa, after baltic — the Polynesian prints)"
+                 "pacific minted 2026-11-21 with niupepa, after baltic — the Polynesian prints + uralic " \
+                 "minted 2026-12-23 with the held Finnic and comparative shelves, after baltic — the " \
+                 "Finnic neighbour of the littoral, before pacific)"
 
     registry.each_source do |entry|
       refute_empty entry.axes, "#{entry.slug} must declare at least one research axis"
@@ -1261,7 +1263,8 @@ class SourceRegistryTest < Minitest::Test
     assert_equal %w[titus-khotanese titus-tocharian-a titus-tocharian-b], registry.blocked_axis_members("buddhist"),
                  "the grant-gated TITUS Buddhist corpora ride buddhist, excluded from the public listing"
     assert_equal %w[bdrc-transcriptions bhsd cbeta derge-kangyur derge-tengyur dpd dsbc e84000 gretil
-                    lotsawa-house mvp osbct ptg pts-ped rkts-kanjur sarit suttacentral tipitaka-lk],
+                    lotsawa-house mitra-parallel mvp osbct ptg pts-ped rkts-kanjur sarit suttacentral
+                    tipitaka-lk],
                  registry.public_axis_members("buddhist").sort
   end
 

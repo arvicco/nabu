@@ -2,6 +2,7 @@ wiktextract:
   adapter: Nabu::Adapters::Wiktextract
   adopted: "2026-12-12"
   kind: module   # machinery-only — the wiktionary family's shared download, zero catalog rows
+  function: "shared Wiktionary extraction the wiktionary dictionaries read"   # the site's holdings cell (no numbers)
   axes: [etym]
   wired: true    # first fetch verified 2026-12-12: one resumable GET of the 3.08 GB .gz
                  # (raw-wiktextract-data.jsonl.gz, Last-Modified 2026-10-30),

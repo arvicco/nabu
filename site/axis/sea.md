@@ -21,7 +21,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these twelve answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these fourteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
@@ -37,8 +37,10 @@ A source wears every desk it serves — these twelve answer this desk. Holdings 
 | `ojw` | dictionary | attribution | wired · manual | 3,632 entries |
 | `su-wikisource` | texts | attribution | wired · manual | 78 docs / 8,351 passages |
 | `th-wikisource` | texts | attribution | wired · manual | 92 docs / 11,006 passages |
+| `wiktionary-okz` | dictionary | attribution | wired · manual | 510 entries |
+| `wiktionary-poz-pro` | dictionary | attribution | wired · manual | 741 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `kaw` 3,633 · `obr` 1,121 · `okz-Latn` 880 · `kaw-Bali` 701 · `ban-Bali` 542 · `san-Latn` 496 · `kaw-Latn` 276 · `pyx-Latn` 124 · `tha` 92 · `ocm-Latn` 75 … and 17 more (`nabu axis sea` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `kaw` 3,633 · `obr` 1,121 · `okz-Latn` 880 · `poz-pro` 741 · `kaw-Bali` 701 · `ban-Bali` 542 · `okz` 510 · `san-Latn` 496 · `kaw-Latn` 276 · `pyx-Latn` 124 … and 19 more (`nabu axis sea` lists all).
 
 ## The desk's instruments
 
@@ -59,4 +61,4 @@ nabu search WORD --axis sea   # a query scoped to this desk's shelves
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

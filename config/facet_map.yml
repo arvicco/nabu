@@ -234,6 +234,10 @@ sources:
       #                         at Витебск, Вологда, Мстиславль, Переяславль Рязанский, Старая
       #                         Рязань), verbatim — projected so the ruled orv-birchbark-novgorod
       #                         lect rule can read it
+  dacon:                      # census 2026-12-23: 4 texts, the deposit's century on ALL
+    fields: #                   (12th · 13th–14th · 17th · 19th century), verbatim — projected
+      date.raw: century       # so the dacon-newar-* lect rules can place each text on the
+      #                         Newar ladder
   corpus-oudnederlands:       # 17 of 89 works carry the witnessLocalization region
     fields: #                   (Groningen 5 · Zuid-Nederrijn 4 · Friesland 2 …); the place
       region: region          # lane falls back to it for the 7 place-less ones
@@ -266,6 +270,26 @@ sources:
       #                         VIRRET 4 · LIZELIUS 3 · LPETRI 3 · BJORKQVIST 2 · SAARNAT 2 ·
       #                         ALMANAKAT 1 · FROSTERUS 1 — folded in config/kind_map.yml
       author: author          # the title's "Name:" head (Mikael Agricola, Hemminki Maskulainen …)
+  agricola:                   # census 2026-12-23 (struct_values): 73 text files in 9 corpora —
+    fields: #                   one corpus per work
+      korp_corpus: collection # AGRICOLA_SEWSITESTAMENTI 52 · PROFEETAT 9 · PSALTARI 3 · KASIKIRIA 2 ·
+      #                         MESSU 2 · VEISUT 2 · ABCKIRIA 1 · PIINA 1 · RUCOUSKIRIA 1 — folded in
+      #                         config/kind_map.yml
+      work: work              # the work's printed title (Se Wsi Testamenti, Dauidin Psaltari …)
+      author: author          # Mikael Agricola on every text (upstream's resource name)
+  vnsk:                       # census 2026-12-23 (struct_values): 783 texts in 93 corpora —
+    fields: #                   the Korp subcorpus on all
+      korp_corpus: collection # VNSK_ASETUS 511 · ALMANAKKA 37 · AHLQVIST 20 · LONNROT 14 · KIVI 12 ·
+      #                         HANNIKAINEN 11 · TVS 11 · JUTEINI 10 · the rest 1–7 — folded in
+      #                         config/kind_map.yml
+      author: author          # the title's "Name:" head (Wikman, "Kivi, Aleksis" …)
+      translator: translator  # a head marked "(suom.)" — the Finnish translator
+      editor: editor          # a head marked "(toim.)"
+  omagyar:                    # census 2026-12-23 (the adapter's dry parse): 434 docs —
+    fields: #                   the corpus's own text list on all
+      collection: collection  # Hungarian Medieval Letters 244 · Middle Hungarian Bible
+      #                         Translations 166 · Miscellaneous Minor Texts 24 — folded in
+      #                         config/kind_map.yml
   senie:                      # census 2026-10-21 (fixture-time, the full release file): 183
     fields: #                   docs; every TEI header carries all four
       genre: genre            # the <domain> text "Garīgie teksti; Bībele, Vecā Derība" —
@@ -394,6 +418,10 @@ sources:
     fields:
       author: author          # the census's attribution ("Yollığ Tigin (the text's own signature …)")
       work: work              # the work key (kul-tigin, bilge-kagan, tonyukuk)
+  kw-wikisource:              # 19 pages, 12 works
+    fields:
+      author: author          # the census's attribution ("John Tregear (tr.)", "Edward Lhuyd")
+      work: work              # the work key (ordinalia, creacon-of-the-world …) — joins a work's pages
   shiratori-shm:              # 1 edition
     fields:
       series: series          # "東洋文庫叢刊 第8 (The Tōyō Bunko Publications, Series C, Volume VIII)"
@@ -845,6 +873,22 @@ sources:
       pos: word_class         # every PS @EXPAN verbatim (57,959 over 57,086 entries; 8 POS empty):
       #                         noun 27,098 · verb 10,323 · adjective 8,732 · adverb 4,167 ·
       #                         gerund 4,032 · participle 2,183 · preposition 257 · phrase 220 …
+  okinawa-go-jiten:           # census 2026-12-23 over okinawa_01.xlsx (14,549 entries)
+    entry_fields:
+      pos: word_class         # 品詞 verbatim, 127 values, verb conjugation class included: 名 10,912 ·
+      #                         副 708 · 自=raN,=ti 533 · 他=raN,=ti 518 · 形 343 · 他=saN,=ci 318 ·
+      #                         接尾 140 · 感 127 … (13 entries carry none)
+      register: usage         # 文語などの種別 verbatim (696 entries): 文 (literary) 429 · 新 (new) 112 ·
+      #                         古 (archaic) 93 · 新? 45 · combinations (文･古, 文、新 …) 17
+  paasonen-mw:                # census 2026-12-23 over mordwinisches_woerterbuch_all.xml (44,101 entries, both shelves)
+    entry_fields:
+      pos: word_class         # the lemma id's part of speech verbatim, 20 values over 13,099 entries:
+      #                         V 10,860 · N 1,346 · Adv 396 · A 285 · Interj 66 · Po 47 · A.Prt 29 …
+      locale: locale          # Paasonen's locale codes verbatim (41,850 entries, 260 codes): M:P 11,654 ·
+      #                         E:Mar 10,964 · E:Večk 7,397 · E:Ba 4,913 · E:VVr 3,503 · M:Sel 3,376 …
+      dialect: dialect        # the locale table's dialect group (erme_geo.csv), 16 values: myv:X 13,477 ·
+      #                         mdf:X 12,418 · myv:C 10,965 · myv:Mixed 7,005 · myv:NW 5,007 · mdf:Mixed
+      #                         4,897 · mdf:W 3,596 · mdf:SE 3,299 · mdf:C 2,654 · mdf:Trans 515 …
   fritzner:                   # census 2026-12-13 over reader/resources/dictionary.txt (42,021 entries)
     entry_fields:
       pos: word_class         # the builder's word-class field verbatim, 71 values: m 10,765 · f 8,799 ·
@@ -1109,6 +1153,11 @@ sources:
       #                         ("Von Oskar Grosberg.", "Roman von Henryk Sienkiewicz.", "E. W.") —
       #                         on 5–10 % of segments in a sample of 30,065; verbatim OCR, a
       #                         per-ARTICLE claim
+  liv4ever:                   # census 2026-12-23: 22 blocks (the dataset files at revision 2973fa03)
+    fields:
+      genre: genre            # the block's source label verbatim: dictionary 3 · stalte 3 · trilium 3
+      #                         · facebook 3 · esuka 2 · livones.net 2 · jeful 2 · vaari · luule ·
+      #                         satversme · songs — folded onto the kind axis in config/kind_map.yml
   pgp-geniza:                # the PGP document fields (live census over the 7,784 text-bearing
     fields:                   # documents, 2026-11-16 — the axes ride one document per pgpid)
       document_type: genre    # the PGP type: Letter 3,861 · Legal document 2,518 · State document
@@ -1128,3 +1177,18 @@ sources:
       mentioned: place_mentioned  # places named in the text (1,968 docs, 355 places)
       possibly_mentioned: place_mentioned  # upstream's hedged mention relation (126 docs)
       location: location      # PGP's "location" place relation verbatim (1,185 docs, 67 places)
+  skvr:                       # fixture census (the trim, 7 poems): every textful item carries a
+    fields: #                   place key and a collector; the type index links most poems
+      song_types: song_type   # the type index's names (Sammon ryöstö, Kilpalaulanta …), array —
+      #                         the variants of one song line up on them
+      parish: parish          # places.csv parish of the item's place key (Jyskyjärvi, Repola …)
+      county: region          # places.csv county (Viena, Aunus, Länsi-Inkeri, Uusimaa …)
+      collector_name: collector  # collectors.csv name of the item's collector key
+  erab:                       # fixture census (the trim, 9 texts): the parishes and counties of
+    fields: #                   laul_koht on 8, the unified song type and class on 3
+      song_type: song_type    # TYP_YHT, the archive's unified song type (Lauliku vaev …) — the
+      #                         variants of one song line up on it
+      song_class: song_class  # LLIIK_YHT parts (Laulud laulust (Laulust ja laulikust) …), array
+      parishes: parish        # kihelkond names (Mustjala, Halliste, Räpina …), array
+      counties: region        # maakond names (Saaremaa, Võrumaa, Setumaa …), array
+      collector: collector    # COL verbatim

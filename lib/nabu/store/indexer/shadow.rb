@@ -95,17 +95,10 @@ module Nabu
       # nil when the index cannot take an incremental step at all (absent
       # tables, the legacy shape: the full-rebuild fallback is priced by
       # its own gate). Read-only.
-      # +quick+ (the sync preflight's read — IndexPreflight
-      # .whole_slice_forecasts): skips the shadow's readiness walk (65 s on
-      # the live library, 2026-12-21; a shadow is then forecast as if the
-      # sidecar were ready — the run still checks it at its decision and
-      # writes in place when not) and reads the shadow's rows from the
-      # index's averages record in O(1) where it answers (shadow_rows_at's
-      # read) instead of counting the sidecar.
       LoadForecast = Data.define(:write, :shadow_rows)
 
       def fts_load_forecast(catalog:, fulltext:, slug:, added_rows:, rewrite_ceiling: REWRITE_CEILING, ledger: nil,
-                            diff: true, quick: false)
+                            diff: true)
         return nil unless incremental_ready?(fulltext) && fts_contentless?(fulltext)
 
         source_id = catalog[:sources].where(slug: slug).get(:id)
@@ -121,16 +114,9 @@ module Nabu
             [whole + added_rows, fts_deleted_rows(catalog, fulltext, source_id, ids: nil)]
           end
         write = fts_write_path(catalog, fulltext, member_ids: [source_id].compact, written: written, deleted: deleted,
-                                                  ceiling: rewrite_ceiling, ledger: ledger, check_ready: !quick)
-        LoadForecast.new(write: write, shadow_rows: (load_shadow_rows(fulltext, source_id, write, quick) if
-          write.path == :shadow))
-      end
-
-      def load_shadow_rows(fulltext, source_id, write, quick)
-        total = (FtsStructure.total_rows(fulltext, TABLE) if quick)
-        return [total - write.deleted, 0].max + write.written if total
-
-        fulltext[ROW_SHAS_TABLE].exclude(source_id: source_id).count + write.written
+                                                  ceiling: rewrite_ceiling, ledger: ledger)
+        shadow_rows = (fulltext[ROW_SHAS_TABLE].exclude(source_id: source_id).count + written if write.path == :shadow)
+        LoadForecast.new(write: write, shadow_rows: shadow_rows)
       end
 
       def fts_shadow_forecasts(**) = fts_forecasts(**).shadows

@@ -1,0 +1,602 @@
+[
+      {
+            "id": "1",
+            "metadata": {
+                  "title_n": "Т'оӻ мэр поздравляйдь",
+                  "title_r": "Поздравление мэра Охи",
+                  "genre": "Публицистика",
+                  "dialect": "Амурский",
+                  "author": "А.В. Хурьюн",
+                  "interviewer": "А.В. Хурьюн",
+                  "date": "01.08.2022",
+                  "source": "Газета «Нивх диф» («Нивхское слово»). https://morningislands.ru/"
+            },
+            "text": "Т'оӻ мэр поздравляйдь",
+            "segmented_text": "Т'оӻ мэр поздравляй-дь",
+            "glossed_text": "Oха мэр поздравлять-NMN:P",
+            "length": 3,
+            "sentence_tree": "-",
+            "russian_text": "Поздравление мэра Охи",
+            "miscellaneous": "",
+            "tokens": [
+                  {
+                        "itoken": "1",
+                        "token": "Т'оӻ",
+                        "lemma": "Т'оӻ",
+                        "segmentation": "Т'оӻ",
+                        "gloss": "Oха",
+                        "tagsets": [
+                              [
+                                    "NOUN",
+                                    "Case=Abs",
+                                    "Number[word]=Sing"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "Oха"
+                  },
+                  {
+                        "itoken": "2",
+                        "token": "мэр",
+                        "lemma": "мэр",
+                        "segmentation": "мэр",
+                        "gloss": "мэр",
+                        "tagsets": [
+                              [
+                                    "NOUN",
+                                    "Case=Abs",
+                                    "Number[word]=Sing"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "мэр"
+                  },
+                  {
+                        "itoken": "3",
+                        "token": "поздравляйдь",
+                        "lemma": "поздравляй",
+                        "segmentation": "поздравляй-дь",
+                        "gloss": "поздравлять-NMN:P",
+                        "tagsets": [
+                              [
+                                    "VERB",
+                                    "VerbForm=Vnoun",
+                                    "NounType=Proc",
+                                    "Tense=Pres_Aor"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "поздравлять"
+                  }
+            ],
+            "constituents": [
+                  {
+                        "name": "-",
+                        "id": "1",
+                        "tags": [
+                              "NOUN",
+                              "Case=Abs",
+                              "Number[word]=Sing"
+                        ],
+                        "tokens": [
+                              [
+                                    "Т'оӻ"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "Т'оӻ",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "2",
+                        "tags": [
+                              "NOUN",
+                              "Case=Abs",
+                              "Number[word]=Sing"
+                        ],
+                        "tokens": [
+                              [
+                                    "мэр"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "мэр",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "3",
+                        "tags": [
+                              "VERB",
+                              "VerbForm=Vnoun",
+                              "NounType=Proc",
+                              "Tense=Pres_Aor"
+                        ],
+                        "tokens": [
+                              [
+                                    "поздравляйдь"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "поздравляйдь",
+                        "length": 1
+                  }
+            ],
+            "url": "Webpage unspecified"
+      },
+      {
+            "id": "2-3",
+            "metadata": {
+                  "title_n": "Т'оӻ мэр поздравляйдь",
+                  "title_r": "Поздравление мэра Охи",
+                  "genre": "Публицистика",
+                  "dialect": "Амурский",
+                  "author": "А.В. Хурьюн",
+                  "interviewer": "А.В. Хурьюн",
+                  "date": "01.08.2022",
+                  "source": "Газета «Нивх диф» («Нивхское слово»). https://morningislands.ru/"
+            },
+            "text": "Ни эзмускир Помр̌вороӽ видь ӿуӈг чарлоӈ 9 куух яӈрла мероприятие ныдьғу",
+            "segmented_text": "Ни э-зму-с-кир Помр̌-во-роӽ ви-дь ӿуӈг чар-лоӈ 9 ку-ух яӈр-ла мероприятие ны-дь-ғу",
+            "glossed_text": "я 3.SG-любить-NMN:I-INST Некрасовка-село-DAT идти-IND здесь быть.полным-луна 9 день-ABL удивляться-ATR мероприятие делать-IND-PL",
+            "length": 11,
+            "sentence_tree": "-",
+            "russian_text": "С удовольствием побывала в селе Некрасовка, здесь в течение 9 дней полнолуния проводилось удивительное мероприятие.",
+            "miscellaneous": "",
+            "tokens": [
+                  {
+                        "itoken": "1",
+                        "token": "Ни",
+                        "lemma": "Ни",
+                        "segmentation": "Ни",
+                        "gloss": "я",
+                        "tagsets": [
+                              [
+                                    "PRON"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "я"
+                  },
+                  {
+                        "itoken": "2",
+                        "token": "эзмускир",
+                        "lemma": "зму",
+                        "segmentation": "э-зму-с-кир",
+                        "gloss": "3.SG-любить-NMN:I-INST",
+                        "tagsets": [
+                              [
+                                    "VERB",
+                                    "Person[clobj]=3",
+                                    "Number[clobj]=Sing",
+                                    "VerbForm=Vnoun",
+                                    "NounType=Ing",
+                                    "Case=Ins",
+                                    "Tense=Pres_Aor"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "любить"
+                  },
+                  {
+                        "itoken": "3",
+                        "token": "Помр̌вороӽ",
+                        "lemma": "Помр̌",
+                        "segmentation": "Помр̌-во-роӽ",
+                        "gloss": "Некрасовка-село-DAT",
+                        "tagsets": [
+                              [
+                                    "NOUN",
+                                    "Case=Dat",
+                                    "Number[word]=Sing"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "село"
+                  },
+                  {
+                        "itoken": "4",
+                        "token": "видь",
+                        "lemma": "ви",
+                        "segmentation": "ви-дь",
+                        "gloss": "идти-IND",
+                        "tagsets": [
+                              [
+                                    "VERB",
+                                    "Mood=Ind",
+                                    "Tense=Pres_Aor",
+                                    "Number[word]=Sing",
+                                    "Person[word]=3"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "идти"
+                  },
+                  {
+                        "itoken": "5",
+                        "token": "ӿуӈг",
+                        "lemma": "ӿуӈг",
+                        "segmentation": "ӿуӈг",
+                        "gloss": "здесь",
+                        "tagsets": [
+                              [
+                                    "ADV"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "здесь"
+                  },
+                  {
+                        "itoken": "6",
+                        "token": "чарлоӈ",
+                        "lemma": "чар",
+                        "segmentation": "чар-лоӈ",
+                        "gloss": "быть.полным-луна",
+                        "tagsets": [
+                              [
+                                    "NOUN",
+                                    "Case=Abs",
+                                    "Number[word]=Sing"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "луна"
+                  },
+                  {
+                        "itoken": "7",
+                        "token": "9",
+                        "lemma": "None",
+                        "segmentation": "9",
+                        "gloss": "9",
+                        "tagsets": [
+                              [
+                                    "None"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "None"
+                  },
+                  {
+                        "itoken": "8",
+                        "token": "куух",
+                        "lemma": "ку",
+                        "segmentation": "ку-ух",
+                        "gloss": "день-ABL",
+                        "tagsets": [
+                              [
+                                    "NOUN",
+                                    "Case=Abl",
+                                    "Number[word]=Sing"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "день"
+                  },
+                  {
+                        "itoken": "9",
+                        "token": "яӈрла",
+                        "lemma": "яӈр",
+                        "segmentation": "яӈр-ла",
+                        "gloss": "удивляться-ATR",
+                        "tagsets": [
+                              [
+                                    "VERB",
+                                    "VerbForm=Part"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "удивляться"
+                  },
+                  {
+                        "itoken": "10",
+                        "token": "мероприятие",
+                        "lemma": "мероприятие",
+                        "segmentation": "мероприятие",
+                        "gloss": "мероприятие",
+                        "tagsets": [
+                              [
+                                    "NOUN",
+                                    "Case=Abs",
+                                    "Number[word]=Sing"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "мероприятие"
+                  },
+                  {
+                        "itoken": "11",
+                        "token": "ныдьғу",
+                        "lemma": "ны",
+                        "segmentation": "ны-дь-ғу",
+                        "gloss": "делать-IND-PL",
+                        "tagsets": [
+                              [
+                                    "VERB",
+                                    "Mood=Ind",
+                                    "Number[word]=Plur",
+                                    "Tense=Pres_Aor",
+                                    "Person[word]=3"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "делать"
+                  }
+            ],
+            "constituents": [
+                  {
+                        "name": "-",
+                        "id": "1",
+                        "tags": [
+                              "PRON"
+                        ],
+                        "tokens": [
+                              [
+                                    "Ни"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "Ни",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "2",
+                        "tags": [
+                              "VERB",
+                              "Person[clobj]=3",
+                              "Number[clobj]=Sing",
+                              "VerbForm=Vnoun",
+                              "NounType=Ing",
+                              "Case=Ins",
+                              "Tense=Pres_Aor"
+                        ],
+                        "tokens": [
+                              [
+                                    "эзмускир"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "эзмускир",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "3",
+                        "tags": [
+                              "NOUN",
+                              "Case=Dat",
+                              "Number[word]=Sing"
+                        ],
+                        "tokens": [
+                              [
+                                    "Помр̌вороӽ"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "Помр̌вороӽ",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "4",
+                        "tags": [
+                              "VERB",
+                              "Mood=Ind",
+                              "Tense=Pres_Aor",
+                              "Number[word]=Sing",
+                              "Person[word]=3"
+                        ],
+                        "tokens": [
+                              [
+                                    "видь"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "видь",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "5",
+                        "tags": [
+                              "ADV"
+                        ],
+                        "tokens": [
+                              [
+                                    "ӿуӈг"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "ӿуӈг",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "6",
+                        "tags": [
+                              "NOUN",
+                              "Case=Abs",
+                              "Number[word]=Sing"
+                        ],
+                        "tokens": [
+                              [
+                                    "чарлоӈ"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "чарлоӈ",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "7",
+                        "tags": [
+                              "None"
+                        ],
+                        "tokens": [
+                              [
+                                    "9"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "9",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "8",
+                        "tags": [
+                              "NOUN",
+                              "Case=Abl",
+                              "Number[word]=Sing"
+                        ],
+                        "tokens": [
+                              [
+                                    "куух"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "куух",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "9",
+                        "tags": [
+                              "VERB",
+                              "VerbForm=Part"
+                        ],
+                        "tokens": [
+                              [
+                                    "яӈрла"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "яӈрла",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "10",
+                        "tags": [
+                              "NOUN",
+                              "Case=Abs",
+                              "Number[word]=Sing"
+                        ],
+                        "tokens": [
+                              [
+                                    "мероприятие"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "мероприятие",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": "11",
+                        "tags": [
+                              "VERB",
+                              "Mood=Ind",
+                              "Number[word]=Plur",
+                              "Tense=Pres_Aor",
+                              "Person[word]=3"
+                        ],
+                        "tokens": [
+                              [
+                                    "ныдьғу"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "ныдьғу",
+                        "length": 1
+                  }
+            ],
+            "url": "Webpage unspecified"
+      }
+]

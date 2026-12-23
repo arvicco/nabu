@@ -281,7 +281,7 @@ module Nabu
       # The standalone refresh writes the same window a sync's index slice
       # does, so it queues behind any concurrent writer the same way.
       catalog_write_window(slug, progress) do
-        indexed = reindex!(entry, adapter, progress, diff: !whole_slice && sidecar_grain?(entry))
+        indexed = reindex!(entry, adapter, progress, diff: !whole_slice, reflexes_changed: lane_reflexes?(entry))
         refresh_lemma_rollups(entry, adapter, nil, indexed)
         indexed
       end
@@ -304,13 +304,13 @@ module Nabu
         fulltext = Store.connect_fulltext(@config.fulltext_path, writer_profile: :index)
         begin
           member_opts = members.to_h do |entry, adapter|
-            [entry.slug, { reflexes_changed: adapter.class.content_kind == :dictionary }]
+            [entry.slug, { reflexes_changed: adapter.class.content_kind == :dictionary || lane_reflexes?(entry) }]
           end
           full_build = !Store::Indexer.incremental_ready?(fulltext)
           counts = Store::Indexer.refresh_sources!(catalog: @db, fulltext: fulltext,
                                                    slugs: members.map { _1.first.slug },
                                                    member_opts: member_opts, progress: progress,
-                                                   diff: !whole_slice && members.all? { sidecar_grain?(_1.first) },
+                                                   diff: !whole_slice,
                                                    **refresh_options)
           if full_build
             Store::SourceAggregates.index_rebuilt!(@db)
@@ -327,11 +327,12 @@ module Nabu
 
     private
 
-    # Whether +entry+'s refresh may work the sidecar diff: not when its
-    # adapter loads a secondary dictionary lane, whose lemma/reflex state
-    # the content shas cannot see (the reindex_delta rationale) — such a
-    # source keeps the whole slice.
-    def sidecar_grain?(entry) = entry.adapter_class.dictionary_lane.nil?
+    # Whether an explicit refresh of +entry+ re-walks the reflex closure
+    # beside its slice: a source with a secondary dictionary lane, whose
+    # entries the closure reads (the sync's own lane load may have moved
+    # them while the index waited — index_policy: deferred). The lane
+    # feeds no passage-keyed row, so the slice itself keeps its diff grain.
+    def lane_reflexes?(entry) = !entry.adapter_class.dictionary_lane.nil?
 
     # P84-1: the local-lemmas shelf when it exists on this box — an absent
     # shelf projects nothing, honestly (the silver-lemma pass is skipped).
@@ -557,11 +558,10 @@ module Nabu
             nil
           end
         else
-          # A lane-bearing sync keeps the whole slice (reindex_delta): the
-          # state its lane moved is invisible to the content shas the
-          # sidecar diff reads, so it is no grain for it either.
-          inline_reindex!(entry, adapter, progress, delta: reindex_delta(load_report, lane_report),
-                                                    diff: lane_report.nil?, gate: gate)
+          # A lane-bearing sync works the same delta grain: the lane's
+          # entries feed no passage-keyed row (lane_moved? note).
+          inline_reindex!(entry, adapter, progress, delta: load_report&.index_delta,
+                                                    reflexes_changed: lane_moved?(lane_report), gate: gate)
         end
       rescue Store::Indexer::ShadowHeld => e
         held_index(e)
@@ -700,7 +700,27 @@ module Nabu
       ids = @db[:documents].where(source_id: source_id).select(:id)
       lane_dark?(live, Health::Invariants::DATE_BOUNDS_MARKER,
                  Store::SilverDates.upstream(@db[:document_axes]).where(document_id: ids)) ||
-        lane_dark?(live, '"facets"', @db[:document_facets].where(document_id: ids))
+        lane_dark?(live, '"facets"', @db[:document_facets].where(document_id: ids)) ||
+        mapped_facets_dark?(slug, live, ids)
+    end
+
+    # The facet-map twin of the ore probes (the dacon century facet,
+    # 2026-12-23): a field added to config/facet_map.yml for a source
+    # whose documents are unchanged meets a no-op load, and the facet rows
+    # it rules were never projected — so a lect rule keyed on the new
+    # facet matched nothing. Dark when a facet the map rules for +slug+
+    # holds no row on the source while a live document carries one of its
+    # fields (the field's last key, quoted, in metadata_json — a LIKE ore
+    # probe, so a mapped field no document carries never reads dark).
+    def mapped_facets_dark?(slug, live, ids)
+      fields = Nabu::FacetMap.load_default(config: @config)&.fields_for(slug)
+      return false if fields.nil?
+
+      fields.group_by { |_field, facet| facet }.any? do |facet, pairs|
+        next false unless @db[:document_facets].where(document_id: ids, facet: facet).empty?
+
+        pairs.any? { |field, _| !live.where(Sequel.like(:metadata_json, %(%"#{field.split('.').last}"%))).empty? }
+      end
     end
 
     def lane_dark?(live, marker, rows)
@@ -1021,24 +1041,30 @@ module Nabu
     end
 
     # P110-1: the reindex may be skipped only for the plain passages grain
-    # with no secondary dictionary lane (a lane load can move lemma/reflex
-    # state the slice rewrite re-derives), and only when the load moved
+    # with no secondary dictionary lane, and only when the load moved
     # nothing in or out of the live passage set (LoadReport#passages_changed?).
+    # A lane-bearing sync always runs the step — on the load's delta, so a
+    # passage-quiet one writes no slice row — because its per-source
+    # dictionary lanes (clarify headwords, meanings) and the reflex closure
+    # read the lane's entries.
     def skip_reindex?(adapter, load_report, lane_report)
       adapter.class.content_kind == :passages &&
         lane_report.nil? &&
         !load_report.passages_changed?
     end
 
-    # P112-1: the load's IndexDelta, when the refresh may work the
-    # delta grain — a secondary dictionary lane moves lemma/reflex state
-    # the SLICE rewrite re-derives for unchanged passages too (the
-    # skip_reindex? rationale), so a lane-bearing sync keeps the slice.
-    # Overflow/healing fallbacks live in Indexer.refresh_source!.
-    def reindex_delta(load_report, lane_report)
-      return nil unless lane_report.nil?
+    # Whether a sync's secondary dictionary lane load moved any entry —
+    # then the index step re-walks the reflex closure (O(crosswalk), the
+    # dictionary sync's own arrival work). The lane's entries feed NO
+    # passage-keyed index row (fts, lemma, sidecar, coverage — all pure
+    # functions of the passage rows), so the slice itself works the load's
+    # delta like any source's: a six-document change writes six documents'
+    # rows, never the whole slice (MEASURED 2026-12-20: oracc's lane made
+    # every sync rewrite 1,920,693 rows, past the whole-index ceiling).
+    def lane_moved?(lane_report)
+      return false if lane_report.nil?
 
-      load_report&.index_delta
+      (lane_report.added + lane_report.updated + lane_report.withdrawn).positive?
     end
 
     # P111-1b: a slice refresh that crashed mid-way (disk full, power loss)
@@ -1094,15 +1120,15 @@ module Nabu
     # a detached load (LoadRun) runs it itself.
     # A held shadow (ShadowHeld) is no failure: it passes through, never
     # retried as a heal.
-    def inline_reindex!(entry, adapter, progress, delta: nil, diff: true, gate: nil)
-      reindex!(entry, adapter, progress, delta: delta, diff: diff, shadow_gate: gate)
+    def inline_reindex!(entry, adapter, progress, delta: nil, reflexes_changed: false, gate: nil)
+      reindex!(entry, adapter, progress, delta: delta, reflexes_changed: reflexes_changed, shadow_gate: gate)
     rescue Store::Indexer::ShadowHeld
       raise
     rescue Nabu::Error, Sequel::Error => e
       progress&.stage("index heal: #{entry.slug} — the index step failed (#{e.message.lines.first&.chomp}); " \
                       "retrying it once as a heal over the slice it left")
       begin
-        reindex!(entry, adapter, progress, diff: diff, shadow_gate: gate)
+        reindex!(entry, adapter, progress, reflexes_changed: reflexes_changed, shadow_gate: gate)
       rescue Store::Indexer::ShadowHeld
         raise
       rescue Nabu::Error, Sequel::Error => again
@@ -1127,7 +1153,7 @@ module Nabu
     # only for an explicit --whole-slice refresh.
     # +shadow_gate+: Store::Indexer's shadow gate (the sync's #shadow_gate;
     # nil — `index refresh` — lets the shadow run as decided).
-    def reindex!(entry, adapter, progress = nil, delta: nil, diff: true, shadow_gate: nil)
+    def reindex!(entry, adapter, progress = nil, delta: nil, diff: true, reflexes_changed: false, shadow_gate: nil)
       require "fileutils"
       FileUtils.mkdir_p(File.dirname(@config.fulltext_path))
       fulltext = Store.connect_fulltext(@config.fulltext_path, writer_profile: :index)
@@ -1138,7 +1164,8 @@ module Nabu
       full_build = !Store::Indexer.incremental_ready?(fulltext)
       members = Store::Indexer.refresh_source!(catalog: @db, fulltext: fulltext, slug: entry.slug,
                                                delta: delta, diff: diff,
-                                               reflexes_changed: adapter.class.content_kind == :dictionary,
+                                               reflexes_changed: reflexes_changed ||
+                                                                 adapter.class.content_kind == :dictionary,
                                                progress: progress, shadow_gate: shadow_gate,
                                                **refresh_options)
       # Migration 054: the O(1) accounting row records the finished slice

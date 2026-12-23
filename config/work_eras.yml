@@ -319,3 +319,174 @@ sources:
         als Text der Spätantike, 2010); the ʿUthmānic codification (c. 650) is the recension, not a
         later composition — declared, not dated separately; the Tanzil text is a modern digital
         edition of the Medina Mushaf orthography, its own date an edition fact, not the work's"}
+  rp-byzantine:
+    # The Robinson–Pierpont Byzantine text: one document per New Testament
+    # book, keyed on metadata "book" = the sblgnt stem. The asset carries
+    # only the edition's year (2018, class edition, riding metadata
+    # edition_year); each book's attributed composition era is ruled here,
+    # the handbook consensus (Brown 1997; Kümmel 1975), wide where the
+    # authorship is contested and the band covering both views. The two
+    # appendix sections are declared without an era: the Pericope
+    # Adulterae's origin and the longer reading of Acts 24:6–8 are later
+    # than their books and undated by the handbooks. The tischendorf
+    # section below carries the same 27 rows; a suite guard keeps the two
+    # identical.
+    key: book
+    works:
+      "matt": {band: [70, 100], label: "c. 80–90", note: "anonymous; written after Mark and after
+        the fall of Jerusalem (70), conventionally 80–90 give or take a decade (Brown, An
+        Introduction to the New Testament (1997); Kümmel, Introduction to the New Testament, 1975)"}
+      "mark": {band: [65, 75], label: "c. 68–73", note: "the earliest gospel, written about the
+        Jewish War — 68–73 in Brown, An Introduction to the New Testament (1997); the envelope keeps
+        the pre-70 view"}
+      "luke": {band: [75, 95], label: "c. 85", note: "Luke–Acts, 85 give or take five to ten years
+        (Brown, An Introduction to the New Testament (1997)); after Mark and after 70"}
+      "john": {band: [80, 110], label: "c. 90–100", note: "the gospel c. 90 with a final redaction
+        c. 100–110 (Brown, An Introduction to the New Testament (1997)); the Rylands papyrus P52
+        (2nd c.) is the outer check"}
+      "acts": {band: [75, 95], label: "c. 85", note: "the second volume of Luke's work, the same
+        envelope (Brown, An Introduction to the New Testament (1997))"}
+      "rom": {band: [55, 58], label: "57/58", note: "Paul from Corinth, winter 57/58 (Brown, An
+        Introduction to the New Testament (1997)); undisputed letter"}
+      "1cor": {band: [53, 57], label: "c. 56", note: "Paul from Ephesus, late 56 or early 57 (Brown,
+        An Introduction to the New Testament (1997)); undisputed letter"}
+      "2cor": {band: [55, 58], label: "c. 57", note: "Paul from Macedonia, 57 (Brown, An
+        Introduction to the New Testament (1997)); undisputed, perhaps a composite of several
+        letters"}
+      "gal": {band: [50, 57], label: "c. 54–57", note: "Paul, from Ephesus c. 54–55 or from
+        Macedonia 57 (Brown, An Introduction to the New Testament (1997)); the early date (c. 49,
+        south-Galatian view) is declared, not followed"}
+      "eph": {band: [60, 100], label: "c. 60–100", note: "CONTESTED: written by Paul (in prison, c.
+        60–63) or, the majority view, by a disciple in the 80s–90s (Brown, An Introduction to the
+        New Testament (1997)) — the whole envelope, declared"}
+      "phil": {band: [54, 63], label: "c. 54–63", note: "Paul in prison — Ephesus c. 56 or Rome
+        61–63 (Brown, An Introduction to the New Testament (1997)); undisputed letter"}
+      "col": {band: [54, 90], label: "c. 54–90", note: "CONTESTED: Paul (Ephesus 54–56 or Rome
+        61–63) or a disciple in the 80s (Brown, An Introduction to the New Testament (1997)) — the
+        whole envelope, declared"}
+      "1thess": {band: [49, 52], label: "c. 50–51", note: "Paul from Corinth, c. 50–51 (Brown, An
+        Introduction to the New Testament (1997)); the oldest held Christian writing"}
+      "2thess": {band: [50, 100], label: "c. 51 or late 1st c.", note: "CONTESTED: Paul (51/52) or a
+        pseudonymous letter of the late first century (Brown, An Introduction to the New Testament
+        (1997)) — the whole envelope, declared"}
+      "1tim": {band: [62, 125], label: "c. 65–125", note: "CONTESTED: the Pastorals are held
+        pseudonymous by most critical scholars and dated c. 100 (late first or early second
+        century), else to Paul's last years (Brown, An Introduction to the New Testament (1997)) —
+        the whole envelope, declared"}
+      "2tim": {band: [62, 125], label: "c. 65–125", note: "CONTESTED: the Pastorals' envelope (see
+        1tim; Brown, An Introduction to the New Testament (1997))"}
+      "titus": {band: [62, 125], label: "c. 65–125", note: "CONTESTED: the Pastorals' envelope (see
+        1tim; Brown, An Introduction to the New Testament (1997))"}
+      "phlm": {band: [54, 63], label: "c. 55–63", note: "Paul in prison — Ephesus c. 55 or Rome
+        61–63 (Brown, An Introduction to the New Testament (1997)); undisputed letter"}
+      "heb": {band: [60, 96], label: "c. 60–96", note: "anonymous; before 1 Clement (c. 96), which
+        quotes it; the 80s in Brown, An Introduction to the New Testament (1997), the 60s argued by
+        others — the envelope"}
+      "jas": {band: [50, 100], label: "c. 50–100", note: "CONTESTED: James of Jerusalem (before 62)
+        or a pseudonymous letter of 80–100 (Brown, An Introduction to the New Testament (1997)) —
+        the whole envelope, declared"}
+      "1pet": {band: [62, 100], label: "c. 70–90", note: "70–90 in Brown, An Introduction to the New
+        Testament (1997) (a disciple writing in Peter's name from Rome); the envelope keeps Peter's
+        own lifetime (before c. 64–67)"}
+      "2pet": {band: [100, 150], label: "c. 130", note: "the latest NT writing: c. 130 give or take
+        a decade (Brown, An Introduction to the New Testament (1997)); it knows a collection of
+        Paul's letters and uses Jude"}
+      "1john": {band: [90, 110], label: "c. 100", note: "after the gospel of John, c. 100 (Brown, An
+        Introduction to the New Testament (1997))"}
+      "2john": {band: [90, 110], label: "c. 100", note: "the Johannine letters' envelope, c. 100
+        (Brown, An Introduction to the New Testament (1997))"}
+      "3john": {band: [90, 110], label: "c. 100", note: "the Johannine letters' envelope, c. 100
+        (Brown, An Introduction to the New Testament (1997))"}
+      "jude": {band: [50, 100], label: "c. 50–100", note: "CONTESTED: Jude the brother of James
+        (mid-first century, Bauckham) or a later writer c. 90 (Brown, An Introduction to the New
+        Testament (1997)) — the whole envelope; before 2 Peter, which uses it"}
+      "rev": {band: [68, 96], label: "c. 92–96", note: "under Domitian, c. 92–96 (Irenaeus, Adv.
+        haer. 5.30.3; Brown, An Introduction to the New Testament (1997)); the envelope keeps the
+        minority date under Nero or soon after (68–69)"}
+      "john-pa": {note: "the Pericope Adulterae (John 7:53–8:11), the appendix form: a later
+        insertion into John, first attested in Codex Bezae (c. 400) — declared, not dated"}
+      "acts-24-longer": {note: "the longer reading of Acts 24:6–8, which the Byzantine text does not
+        print — a Western and Textus Receptus reading, declared, not dated"}
+  tischendorf:
+    # Tischendorf's eighth edition (morphgnt): the same 27 book rows as
+    # rp-byzantine above (the work's era does not depend on the edition;
+    # a suite guard keeps them identical). The asset carries the edition's
+    # years (1869 the Gospels, 1872 the rest; metadata edition_year,
+    # edition-class). The first, unaccented form of the Pericope Adulterae
+    # that the edition prints beside the accented one is its own document
+    # (book "john-first-form"), declared without an era.
+    key: book
+    works:
+      "matt": {band: [70, 100], label: "c. 80–90", note: "anonymous; written after Mark and after
+        the fall of Jerusalem (70), conventionally 80–90 give or take a decade (Brown, An
+        Introduction to the New Testament (1997); Kümmel, Introduction to the New Testament, 1975)"}
+      "mark": {band: [65, 75], label: "c. 68–73", note: "the earliest gospel, written about the
+        Jewish War — 68–73 in Brown, An Introduction to the New Testament (1997); the envelope keeps
+        the pre-70 view"}
+      "luke": {band: [75, 95], label: "c. 85", note: "Luke–Acts, 85 give or take five to ten years
+        (Brown, An Introduction to the New Testament (1997)); after Mark and after 70"}
+      "john": {band: [80, 110], label: "c. 90–100", note: "the gospel c. 90 with a final redaction
+        c. 100–110 (Brown, An Introduction to the New Testament (1997)); the Rylands papyrus P52
+        (2nd c.) is the outer check"}
+      "acts": {band: [75, 95], label: "c. 85", note: "the second volume of Luke's work, the same
+        envelope (Brown, An Introduction to the New Testament (1997))"}
+      "rom": {band: [55, 58], label: "57/58", note: "Paul from Corinth, winter 57/58 (Brown, An
+        Introduction to the New Testament (1997)); undisputed letter"}
+      "1cor": {band: [53, 57], label: "c. 56", note: "Paul from Ephesus, late 56 or early 57 (Brown,
+        An Introduction to the New Testament (1997)); undisputed letter"}
+      "2cor": {band: [55, 58], label: "c. 57", note: "Paul from Macedonia, 57 (Brown, An
+        Introduction to the New Testament (1997)); undisputed, perhaps a composite of several
+        letters"}
+      "gal": {band: [50, 57], label: "c. 54–57", note: "Paul, from Ephesus c. 54–55 or from
+        Macedonia 57 (Brown, An Introduction to the New Testament (1997)); the early date (c. 49,
+        south-Galatian view) is declared, not followed"}
+      "eph": {band: [60, 100], label: "c. 60–100", note: "CONTESTED: written by Paul (in prison, c.
+        60–63) or, the majority view, by a disciple in the 80s–90s (Brown, An Introduction to the
+        New Testament (1997)) — the whole envelope, declared"}
+      "phil": {band: [54, 63], label: "c. 54–63", note: "Paul in prison — Ephesus c. 56 or Rome
+        61–63 (Brown, An Introduction to the New Testament (1997)); undisputed letter"}
+      "col": {band: [54, 90], label: "c. 54–90", note: "CONTESTED: Paul (Ephesus 54–56 or Rome
+        61–63) or a disciple in the 80s (Brown, An Introduction to the New Testament (1997)) — the
+        whole envelope, declared"}
+      "1thess": {band: [49, 52], label: "c. 50–51", note: "Paul from Corinth, c. 50–51 (Brown, An
+        Introduction to the New Testament (1997)); the oldest held Christian writing"}
+      "2thess": {band: [50, 100], label: "c. 51 or late 1st c.", note: "CONTESTED: Paul (51/52) or a
+        pseudonymous letter of the late first century (Brown, An Introduction to the New Testament
+        (1997)) — the whole envelope, declared"}
+      "1tim": {band: [62, 125], label: "c. 65–125", note: "CONTESTED: the Pastorals are held
+        pseudonymous by most critical scholars and dated c. 100 (late first or early second
+        century), else to Paul's last years (Brown, An Introduction to the New Testament (1997)) —
+        the whole envelope, declared"}
+      "2tim": {band: [62, 125], label: "c. 65–125", note: "CONTESTED: the Pastorals' envelope (see
+        1tim; Brown, An Introduction to the New Testament (1997))"}
+      "titus": {band: [62, 125], label: "c. 65–125", note: "CONTESTED: the Pastorals' envelope (see
+        1tim; Brown, An Introduction to the New Testament (1997))"}
+      "phlm": {band: [54, 63], label: "c. 55–63", note: "Paul in prison — Ephesus c. 55 or Rome
+        61–63 (Brown, An Introduction to the New Testament (1997)); undisputed letter"}
+      "heb": {band: [60, 96], label: "c. 60–96", note: "anonymous; before 1 Clement (c. 96), which
+        quotes it; the 80s in Brown, An Introduction to the New Testament (1997), the 60s argued by
+        others — the envelope"}
+      "jas": {band: [50, 100], label: "c. 50–100", note: "CONTESTED: James of Jerusalem (before 62)
+        or a pseudonymous letter of 80–100 (Brown, An Introduction to the New Testament (1997)) —
+        the whole envelope, declared"}
+      "1pet": {band: [62, 100], label: "c. 70–90", note: "70–90 in Brown, An Introduction to the New
+        Testament (1997) (a disciple writing in Peter's name from Rome); the envelope keeps Peter's
+        own lifetime (before c. 64–67)"}
+      "2pet": {band: [100, 150], label: "c. 130", note: "the latest NT writing: c. 130 give or take
+        a decade (Brown, An Introduction to the New Testament (1997)); it knows a collection of
+        Paul's letters and uses Jude"}
+      "1john": {band: [90, 110], label: "c. 100", note: "after the gospel of John, c. 100 (Brown, An
+        Introduction to the New Testament (1997))"}
+      "2john": {band: [90, 110], label: "c. 100", note: "the Johannine letters' envelope, c. 100
+        (Brown, An Introduction to the New Testament (1997))"}
+      "3john": {band: [90, 110], label: "c. 100", note: "the Johannine letters' envelope, c. 100
+        (Brown, An Introduction to the New Testament (1997))"}
+      "jude": {band: [50, 100], label: "c. 50–100", note: "CONTESTED: Jude the brother of James
+        (mid-first century, Bauckham) or a later writer c. 90 (Brown, An Introduction to the New
+        Testament (1997)) — the whole envelope; before 2 Peter, which uses it"}
+      "rev": {band: [68, 96], label: "c. 92–96", note: "under Domitian, c. 92–96 (Irenaeus, Adv.
+        haer. 5.30.3; Brown, An Introduction to the New Testament (1997)); the envelope keeps the
+        minority date under Nero or soon after (68–69)"}
+      "john-first-form": {note: "the Pericope Adulterae (John 7:53–8:11) in the first, unaccented form the
+        edition prints: a later insertion into John, first attested in Codex Bezae (c. 400) —
+        declared, not dated"}

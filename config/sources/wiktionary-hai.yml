@@ -1,0 +1,17 @@
+wiktionary-hai:   # 02-sources row 644
+  adapter: Nabu::Adapters::WiktionaryHai
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, americas]
+  wired: true   # first sync verified 2026-12-23
+                 # EXPECT 1 dictionary doc → 204 entries / 15 reflex rows (14
+                 # etymon + 1 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-23 of the hai split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's test_the_second_entry_reads_with_its_gloss entries
+  # (lang_code hai, stored hai): the library's first Haida dictionary rows: a
+  # modern lexicon of the isolate of Haida Gwaii. Beside it: no Haida material
+  # is held. The WiktionaryKaikki mold on the wiktextract route (the split of
+  # the shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

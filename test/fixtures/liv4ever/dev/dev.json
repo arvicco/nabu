@@ -1,0 +1,104 @@
+[
+    {
+        "source": "facebook",
+        "sentences": [
+            {
+                "en": "UL Livonian Institute has joined the Helsinki initiative on Multilingualism in Scholarly Communication.",
+                "liv": "LI Līvõd institūt um ītõn initsiatīvõks “Iļ setmiņkēļit tieudlizõs lebbõkēmizõs”.",
+                "et": "UL Liivi Instituut on ühinenud mitmekeelse teadussuhtluse algatusega.",
+                "lv": "LU Lībiešu institūts ir pievienojies iniciatīvai “Par daudzvalodību zinātniskajā komunikācijā”."
+            },
+            {
+                "en": "“In all languages” campaign is a wake-up call for policy-makers, leaders, universities, research institutions, research funders, libraries, and researchers to promote multilingualism in scholarly communication.",
+                "liv": "Kampaņ \"Ämši kēļši\" um ilzkutsimi politīk lūojiztõn, līderdõn, iļļiztskūolõdõn, tuņšlimiz institūtõdõn, näntõn, kis tarmõbõd rōdõ tuņšlimiz pierāst, bibliotēkõdõn ja tunšlijiztõn tiggõ setmiņkēļitõ tieudlizõs lebbõkēmizõs.",
+                "et": "Kampaania „Kõigis keeltes“ on äratus poliitikakujundajatele, juhtidele, ülikoolidele, uurimisasutustele, teaduse rahastajatele, raamatukogudele ja teaduritele mitmekeelsuse toetamiseks teadussuhtluses.",
+                "lv": "Kampaņa \"Visās valodās\" ir aicinājums politikas veidotājiem, līderiem, universitātēm, pētniecības institūtiem, pētniecības finansētājiem, bibliotēkām un pētniekiem veicināt daudzvalodību zinātniskajā komunikācijā."
+            }
+        ]
+    },
+    {
+        "source": "livones.net",
+        "sentences": [
+            {
+                "en": "The UL Livonian Institute",
+                "liv": "LI Līvõd institūt",
+                "et": "UL Liivi Instituut",
+                "lv": "LU Lībiešu institūts"
+            },
+            {
+                "en": "The University of Latvia Livonian Institute was founded on 21 August 2018.",
+                "liv": "Lețmō Iļīzskūol Līvõd institūt um pūojtõd 2018. āigast 21. augusts.",
+                "et": "Läti Ülikooli Liivi Instituut asutati 21. augustil 2018.",
+                "lv": "Latvijas Universitātes Lībiešu institūts dibināts 2018. gada 21. augustā."
+            }
+        ]
+    },
+    {
+        "source": "dictionary",
+        "sentences": [
+            {
+                "en": "The pig squeals when you try to catch it.",
+                "liv": "Sigā vīkõb, kui tǟnda akūd.",
+                "et": "Siga kisendab, kui teda püüad.",
+                "lv": "Cūka kviec, kad tu viņu ķer."
+            },
+            {
+                "en": "I made a new scythe handle.",
+                "liv": "Ma tei ūd vikātvard.",
+                "et": "Ma tegin uue löe.",
+                "lv": "Es uztaisīju jaunu izkapts kātu."
+            }
+        ]
+    },
+    {
+        "source": "trilium",
+        "sentences": [
+            {
+                "en": "Livonian literature today",
+                "liv": "Līvõd kērandõks tämpõ",
+                "et": "Liivi kirjandus tänapäeval",
+                "lv": "Lībiešu rakstniecība šodien"
+            },
+            {
+                "en": "Although the number of Livonian speakers is very small, there has been a lot going on in Livonian literature after Latvia regained its independence.",
+                "liv": "Kuigid līvõ kīel kȭlbatijizt lug um väggi piški, līvõd kērandõks jelāmi pierrõ Lețmō īžpīlimiz ūdstimiz um vȯnd väggi aktīvi.",
+                "et": "Kuigi liivi keele oskajate arv on väga väike, on liivi kirjanduselu pärast Läti iseseisvuse taastamist olnud aktiivne.",
+                "lv": "Lai gan lībiešu valodas pratēju skaits ir ļoti mazs, lībiešu literārā dzīve pēc Latvijas neatkarības atjaunošanas ir bijusi ļoti aktīva."
+            }
+        ]
+    },
+    {
+        "source": "stalte",
+        "sentences": [
+            {
+                "en": "The disobedient rabbit",
+                "liv": "Äbkūldzi kõps",
+                "et": "Sõnakuulmatu jänes",
+                "lv": "Nepaklausīgais zaķis"
+            },
+            {
+                "en": "The evening has arrived again.",
+                "liv": "Ȭdõg vȯļ käds.",
+                "et": "Õhtu oli kätte jõudnud.",
+                "lv": "Vakars bija klāt."
+            }
+        ]
+    },
+    {
+        "source": "esuka",
+        "sentences": [
+            {
+                "en": "Valtš Ernštreits: Livonian in recent years.",
+                "liv": "Valts Ernštreits: Līvõ kēļ amāūžimõl āigal.",
+                "et": "Valts Ernštreits: Liivi keel uusimal ajal.",
+                "lv": "Valts Ernštreits: Lībiešu valoda pēdējos gados."
+            },
+            {
+                "en": "This article discusses developments affecting Livonian during the last decade.",
+                "liv": "Kēra vaņțlõb līvõ kīel kazāndimizt perīz āigastkim āigal.",
+                "et": "Artiklis on vaadeldud liivi keele arengut viimase aastakümne jooksul.",
+                "lv": "Šajā rakstā aplūkoti notikumi, kas skāruši lībiešu valodu pēdējo desmit gadu laikā."
+            }
+        ]
+    }
+]

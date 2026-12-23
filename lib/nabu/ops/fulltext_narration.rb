@@ -10,16 +10,22 @@ module Nabu
     # reporter (owner report 2026-12-21: sixty progress lines that named no
     # source and no total, "the output is useless").
     #
-    # WHY FROM OUTSIDE THE INDEXER. The passage pass (Store::Indexer
-    # #insert_passage_batches) has each row's source in hand but ticks only
-    # a running count, and the merge governor labels its reliefs with the
-    # engine's segment detail. Both files are under the fulltext index's
-    # derivation digest (DerivationFingerprint::INDEX_FILES): any byte
-    # changed there makes the next incremental re-derive the whole index.
-    # This decorator, in the carved-out ops/ dir, changes only what is
-    # PRINTED, never a derived row or a digest.
+    # WHAT THE INDEXER SAYS, AND WHAT THIS ADDS. The passage pass
+    # (Store::Indexer#insert_passage_batches, name_sources) names each
+    # source as its first row is written ("fulltext index — passages of
+    # <slug>, from passage <n>"); the merge governor names the lane it
+    # merges ("fulltext index — merging index segments", the engine's
+    # detail in brackets on a --verbose run only); the sub-stages after
+    # the pass announce themselves by name and position. The indexer
+    # knows no totals: this decorator adds them — the library total, each
+    # source's position among the sources and its rows of the total — from
+    # the source statistics.
     #
-    # HOW THE COUNT BECOMES A SOURCE. The passage pass streams live
+    # HOW A SOURCE GETS ITS POSITION. The indexer's source line is taken
+    # as the truth when the named source is among the statistics' sources:
+    # the source opens at that position and its ticks count from the row
+    # the line names. Without such a line (a run of an older indexer) the
+    # running count is mapped instead. The passage pass streams live
     # passages joined to their documents with no ORDER BY; SQLite's plan
     # for that join scans `documents` in id order and each document's
     # passages through the (document_id, sequence) index (measured on the
@@ -38,29 +44,24 @@ module Nabu
     # every source then opens its own stage ("source k of n: slug, N
     # passages (library rows a–b of total)") and its ticks count its own
     # rows; a source passed inside one batch still gets its line, closed
-    # on its full count. A governor relief during the pass becomes a stage
+    # on its full count. A source the statistics do not hold, or a pass
+    # whose positions are unreadable, prints the indexer's own line. A
+    # governor relief during the pass becomes a stage
     # naming where the pass stands ("merging index segments after passage
     # x of total (in source k of n: slug)"), and the next tick re-opens the
     # source ("— resumed after the merge"), so a relief's own duration is
     # its stage's elapsed. The engine's detail (level, segment count) is
     # kept in brackets under --verbose only. Outside the pass, a lane's
-    # relief is named by its lane ("cjk bigram lane — merging index
-    # segments"). The pass ends at the next stage of any other name; the
-    # last source's label names the silent post-pass that runs inside it.
+    # relief passes as the governor named it ("cjk bigram lane — merging
+    # index segments"). The pass ends at the next stage of any other name
+    # (the first sub-stage after the passages).
     # Explanations (on_explain) and notes pass untouched.
     class FulltextNarration
       INDEX_STAGE = "fulltext index"
-      PASSAGE_TABLE = "passages_fts"
-      GOVERNOR = /\Afts governor: (?<table>\w+) — (?<detail>.+)\z/
-      CHUNK = /\Arelief chunk (?<chunk>\d+)\z/
-      CONSOLIDATING = /, consolidating\z/
-      # The governed tables by the lane a reader knows them as.
-      LANES = { "passages_fts" => "fulltext index", "passages_cjk" => "cjk bigram lane",
-                "passages_trigram" => "trigram lane" }.freeze
-      # What runs inside the passage pass's transaction after its last row
-      # and before the next announced stage (Store::Indexer.rebuild!).
-      POST_PASS = "then the char postings, the lemma-table indexes and lemma frequencies (no ticks until the " \
-                  "next stage)"
+      # The governor's relief line (Store::Indexer.governor_label).
+      GOVERNOR = /\A(?<lane>.+?) — merging index segments(?:, chunk (?<chunk>\d+))?(?: \[(?<detail>[^\]]+)\])?\z/
+      # The passage pass's source line (Store::Indexer#name_passage_sources).
+      SOURCE = /\A#{INDEX_STAGE} — passages of (?<slug>\S+), from passage (?<from>[\d,]+)\z/
 
       # One block of the passage scan: a source and its live passages.
       Run = Data.define(:slug, :passages)
@@ -100,6 +101,8 @@ module Nabu
           open_pass(eta)
         elsif (governor = GOVERNOR.match(label))
           relief(governor, eta)
+        elsif @pass && (source = SOURCE.match(label))
+          source_named(source, eta)
         else
           @pass = false
           emit_stage(label, eta)
@@ -111,6 +114,7 @@ module Nabu
 
         @processed = processed
         return abandon(processed, errored) if processed > @total
+        return named_tick(processed, errored) if @named_from
 
         index = run_at(processed)
         advance_to(index, errored) if index != @current || @resume
@@ -124,6 +128,7 @@ module Nabu
         @current = nil
         @resume = false
         @processed = 0
+        @named_from = nil
         @runs, problem = read_runs
         if @runs
           @starts = @runs.each_with_object([0]) { |run, starts| starts << (starts.last + run.passages) }
@@ -167,6 +172,23 @@ module Nabu
         @resume = false
       end
 
+      # The indexer named the source it is writing: open it at its
+      # position, or print the indexer's line when no position is known.
+      def source_named(source, eta)
+        index = @runs&.index { |run| run.slug == source[:slug] }
+        return emit_stage(source.string, eta) if index.nil?
+
+        @named_from = Integer(source[:from].delete(","))
+        advance_to(index, 0) if index != @current || @resume
+      end
+
+      # A tick under the indexer's source lines: the open source's rows,
+      # counted from the row its line named.
+      def named_tick(processed, errored)
+        advance_to(@current, errored) if @resume
+        emit_tick(processed - @named_from + 1, errored)
+      end
+
       def abandon(processed, errored)
         emit_stage("#{INDEX_STAGE} — passages past the #{commas(@total)} the source statistics hold; source " \
                    "positions abandoned, counting passages", nil)
@@ -175,18 +197,16 @@ module Nabu
       end
 
       def relief(governor, eta)
-        table = governor[:table]
-        detail = governor[:detail]
-        chunk = CHUNK.match(detail)
-        if @pass && table == PASSAGE_TABLE && @runs
+        lane = governor[:lane]
+        chunk = governor[:chunk]
+        if @pass && lane == INDEX_STAGE && @runs
           @resume = true
-          emit_stage("#{INDEX_STAGE} — merging index segments#{", chunk #{chunk[:chunk]}" if chunk} after passage " \
-                     "#{commas(@processed)} of #{commas(@total)}#{where_now}#{bracket(detail, chunk)}", eta)
+          emit_stage("#{INDEX_STAGE} — merging index segments#{", chunk #{chunk}" if chunk} after passage " \
+                     "#{commas(@processed)} of #{commas(@total)}#{where_now}#{bracket(governor[:detail])}", eta)
         else
-          @pass = false unless table == PASSAGE_TABLE
-          lane = LANES.fetch(table, table)
-          emit_stage("#{lane} — merging index segments#{", chunk #{chunk[:chunk]}" if chunk}" \
-                     "#{bracket(detail, chunk)}", eta)
+          @pass = false unless lane == INDEX_STAGE
+          emit_stage("#{lane} — merging index segments#{", chunk #{chunk}" if chunk}#{bracket(governor[:detail])}",
+                     eta)
         end
       end
 
@@ -197,10 +217,10 @@ module Nabu
       end
 
       # The engine's own detail, under --verbose only.
-      def bracket(detail, chunk)
-        return "" unless @verbose && chunk.nil?
+      def bracket(detail)
+        return "" unless @verbose && detail
 
-        " [#{detail.sub(CONSOLIDATING, '')}]"
+        " [#{detail}]"
       end
 
       def source_label(index, resumed: false)
@@ -209,7 +229,6 @@ module Nabu
         last = @starts[index] + run.passages
         label = "#{INDEX_STAGE} — source #{index + 1} of #{@runs.size}: #{run.slug}, #{commas(run.passages)} " \
                 "passages (library rows #{commas(first)}–#{commas(last)} of #{commas(@total)})"
-        label += "; #{POST_PASS}" if index == @runs.size - 1
         label += " — resumed after the merge" if resumed
         label
       end

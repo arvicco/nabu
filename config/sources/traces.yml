@@ -1,4 +1,4 @@
-traces:   # P46-2, 02-sources row 125
+traces:   # P46-2, 02-sources row 127
   adapter: Nabu::Adapters::Traces
   adopted: "2026-07-26"
   axes: [ethiopic]

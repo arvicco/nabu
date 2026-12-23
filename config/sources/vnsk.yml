@@ -1,0 +1,21 @@
+vnsk:
+  adapter: Nabu::Adapters::Vnsk
+  adopted: "2026-12-23"
+  # baltic: the desk that holds Finnish today (vks, vakk, digar-corpora);
+  # the Uralic desk takes it when that axis is minted.
+  axes: [baltic, uralic]
+  wired: false
+  sync_policy: manual
+  index_policy: deferred   # ~0.5M passages expected (the two lexicons alone split into ~305,000 entries) — past the in-place row budget, the index runs once after the load
+  # VNSK — Varhaisnykysuomen korpus, the Corpus of Early Modern Finnish
+  # (Kotus; Kielipankki Korp version urn:nbn:fi:lb-2016081203): the written
+  # Finnish of the 19th century, mostly 1810–1880 — Lönnrot, Kivi,
+  # Juteini, Gottlund, Topelius's folk-poem collections, the Turku, Oulu
+  # and Viipuri weeklies, Suometar, the almanac essays, schoolbooks,
+  # Ahlman's and Europaeus's Swedish–Finnish lexicons, and the decrees in
+  # Finnish 1811–1897 — 10,015,396 tokens / 780,812 sentences / 783 texts
+  # in 93 subcorpora. No bulk file reaches plain fetchers: Nabu::KorpFetch
+  # harvests the anonymous Korp API (~25–35 minutes estimated off the VKS
+  # rate). EUPL v1.2 (Kielipankki PUB) → class attribution with the
+  # share-alike rider (the VKS ruling, 2026-10-21). A closed historical
+  # corpus → sync_policy manual.

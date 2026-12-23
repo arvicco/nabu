@@ -1,0 +1,15 @@
+sources:
+  nytud-uralic:
+    # kind: machine-postured — the nytud-uralic genre fold in kind_map.yml.
+    # lect: machine-postured — the nytud-khanty-dialect and nytud-nenets-dialect
+    # rules in lect_facet_rules.yml (kca/eas, kca/nor, yrk/tun); the Udmurt
+    # collections keep the bare udm anchor.
+    dating: {posture: dated, note: "each collection's recording envelope (Munkácsi 1885–1887, Wichmann
+        1891–1901, Paasonen 1900–1902, Steinitz 1935, Lehtisalo 1911–1914), the edition beside it —
+        :structured lane; the databases state no per-text dates"}
+    places: {posture: named, note: "the locality of the metadata table's (sub)dialect column (Sarapul,
+        Malmyzh, Yelabuga, Glazov, Obdorsk, Taz), else the collection's river (Yugan, Synja); n.a. and
+        dialect-group labels make no place claim; no gazetteer ids upstream"}
+    script: {posture: qualified, note: "the passage text is a Latin-based Finno-Ugric transcription
+        (Munkácsi, Wichmann, Steinitz; Hajdú's transliteration of Lehtisalo) or IPA (Paasonen); the
+        Cyrillic, IPA and the other transliterations ride as annotation layers"}

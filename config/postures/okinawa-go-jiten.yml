@@ -1,0 +1,20 @@
+sources:
+  okinawa-go-jiten:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the Okinawa-go Jiten is a dictionary by its own title"}
+    lect: {posture: identity, note: "ryu — the registry's Okinawan anchor (Central Okinawan,
+        Glottolog cent2126). The dictionary records the Shuri dialect as spoken by its
+        informants in the mid-20th century (published 1963); the registry's only stage, Old
+        Okinawan, bands 1500–1700, and its note keeps the spoken language of the 19th and 20th
+        c. on the bare anchor. The register column marks literary (文) and archaic (古) words,
+        which ride as an entry facet, never a stage claim"}
+    dating: {posture: undatable, note: "a dictionary shelf — the entries carry no dates; the
+        register marks 文/古/新 are relative labels, and the 1963 publication and 2001 printing
+        are edition-class, which the inference law excludes"}
+    places: {posture: unplaced, note: "the shelf is of one dialect (Shuri, the old royal capital
+        on Okinawa Island) by its own title; place names occur as entries ((地) cross-references)
+        and the place-name appendix (okinawa_03) is skipped by rule"}
+    script: {posture: implied, note: "Okinawan in the dictionary's Latin romanization with the
+        data edition's declared ASCII substitutes kept verbatim (? for the glottal stop, C/S/Z,
+        ] for the secondary accent fall); Japanese definitions in kanji and kana; accent types
+        as circled digits"}

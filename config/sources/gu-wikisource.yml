@@ -1,4 +1,4 @@
-gu-wikisource:   # P120-3, 02-sources row 262
+gu-wikisource:   # P120-3, 02-sources row 263
   adapter: Nabu::Adapters::GuWikisource
   adopted: "2026-10-12"
   axes: [indic]

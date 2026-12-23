@@ -1,4 +1,4 @@
-obimd:   # 02-sources row 284
+obimd:   # 02-sources row 294
   adapter: Nabu::Adapters::Obimd
   adopted: "2026-10-21"
   axes: [sinitic]

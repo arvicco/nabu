@@ -39,6 +39,8 @@ registry:
       - name: nabu_place
       - name: nabu_signs
       - name: nabu_clarify
+      - name: nabu_entity
+      - name: nabu_lemma
       - name: nabu_status
     metadata:
       category: search

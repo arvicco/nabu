@@ -1,0 +1,814 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:tesla="http://www.exmaralda.org" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title />
+      </titleStmt>
+      <publicationStmt>
+        <authority>
+          <!--Fill me in-->
+        </authority>
+        <availability>
+          <licence target="someurl" />
+          <p>
+            <!--Fill me in-->
+          </p>
+        </availability>
+        <distributor>
+          <!--Fill me in-->
+        </distributor>
+        <address>
+          <addrLine>
+            <!--Fill me in-->
+          </addrLine>
+        </address>
+      </publicationStmt>
+      <sourceDesc>
+        <recordingStmt>
+          <recording type="video">
+            <media mimeType="audio/xxx" url="" />
+            <broadcast>
+              <ab>
+                <!--Fill me in-->
+              </ab>
+            </broadcast>
+            <equipment>
+              <ab>
+                <!--Fill me in-->
+              </ab>
+              <ab>
+                <!--Fill me in-->
+              </ab>
+            </equipment>
+          </recording>
+        </recordingStmt>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <particDesc>
+        <person xml:id="NVP" n="NVP" sex="0">
+          <persName>
+            <abbr>NVP</abbr>
+          </persName>
+        </person>
+        <person xml:id="KIP" n="KIP" sex="0">
+          <persName>
+            <abbr>KIP</abbr>
+          </persName>
+        </person>
+      </particDesc>
+      <settingDesc>
+        <place>
+          <!--Fill me in-->
+        </place>
+        <setting>
+          <activity>
+            <!--Fill me in-->
+          </activity>
+        </setting>
+      </settingDesc>
+    </profileDesc>
+    <encodingDesc>
+      <appInfo>
+        <application ident="EXMARaLDA" version="1.6.1">
+          <label>EXMARaLDA Partitur-Editor</label>
+          <desc>Transcription Tool providing a TEI Export</desc>
+        </application>
+      </appInfo>
+      <transcriptionDesc ident="HIAT" version="2004">
+        <desc>
+          <!--Fill me in-->
+        </desc>
+        <label>
+          <!--Fill me in-->
+        </label>
+      </transcriptionDesc>
+    </encodingDesc>
+    <revisionDesc>
+      <change when="2025-12-08T17:46:01.3797705+01:00">Created by XSL transformation from an EXMARaLDA basic transcription</change>
+    </revisionDesc>
+  </teiHeader>
+  <text xml:lang="en">
+    <timeline unit="s">
+      <when xml:id="T0" />
+      <when xml:id="T1" interval="0.09" since="T0" />
+      <when xml:id="T2" interval="0.775" since="T0" />
+      <when xml:id="T3" interval="0.8049999999999999" since="T0" />
+      <when xml:id="T4" interval="1.52" since="T0" />
+      <when xml:id="T5" interval="1.55" since="T0" />
+      <when xml:id="T6" interval="1.58" since="T0" />
+      <when xml:id="T7" interval="1.92" since="T0" />
+      <when xml:id="T8" interval="2.26" since="T0" />
+      <when xml:id="T9" interval="2.6" since="T0" />
+      <when xml:id="T10" interval="2.94" since="T0" />
+      <when xml:id="T11" interval="3.28" since="T0" />
+      <when xml:id="T12" interval="3.58" since="T0" />
+      <when xml:id="T13" interval="3.7" since="T0" />
+      <when xml:id="T14" interval="4.12" since="T0" />
+      <when xml:id="T15" interval="4.51" since="T0" />
+      <when xml:id="T16" interval="4.71" since="T0" />
+      <when xml:id="T17" interval="5.453333333333333" since="T0" />
+      <when xml:id="T18" interval="6.196666666666667" since="T0" />
+      <when xml:id="T19" interval="6.94" since="T0" />
+      <when xml:id="T20" interval="7.05" since="T0" />
+      <when xml:id="T21" interval="8.235" since="T0" />
+      <when xml:id="T22" interval="8.925" since="T0" />
+      <when xml:id="T23" interval="9.06" since="T0" />
+      <when xml:id="T24" interval="10.01" since="T0" />
+      <when xml:id="T25" interval="10.995000000000001" since="T0" />
+      <when xml:id="T26" interval="11.98" since="T0" />
+      <when xml:id="T27" interval="12.121000289916992" since="T0" />
+    </timeline>
+    <body>
+      <annotationBlock who="NVP" start="T0" end="T5" xml:id="au1">
+        <u xml:id="u1">
+          <seg xml:id="seg1" subtype="interrogative" type="utterance">
+            <w xml:id="w1">Bagodo</w>
+            <anchor synch="T2" />
+            <w xml:id="w2">kanʼ-</w>
+          </seg>
+          <anchor synch="T5" />
+        </u>
+        <spanGrp type="SpeakerContribution_Event">
+          <span from="w1" to="w1">Bagodo </span>
+          <span from="w2" to="w2">(kanʼ-)? </span>
+        </spanGrp>
+        <spanGrp type="ref">
+          <span from="seg1" to="seg1">KIP_NVP_2008_Toilet_conv.NVP.001 (001)</span>
+        </spanGrp>
+        <spanGrp type="stl">
+          <span from="seg1" to="seg1">baɡod komadoʔ</span>
+        </spanGrp>
+        <spanGrp type="ts">
+          <span from="seg1" to="seg1">Bagodo (kanʼ-)?</span>
+        </spanGrp>
+        <spanGrp type="mb">
+          <span from="w1" to="w1">
+            <span xml:id="m1">bago</span>
+            <span xml:id="m2">do</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mp">
+          <span from="w1" to="w1">
+            <span from="m1" to="m1">bago</span>
+            <span from="m2" to="m2">do</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="ge">
+          <span from="w1" to="w1">
+            <span from="m1" to="m1">hole</span>
+            <span from="m2" to="m2">LAT.SG</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="gr">
+          <span from="w1" to="w1">
+            <span from="m1" to="m1">яма</span>
+            <span from="m2" to="m2">LAT.SG</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mc">
+          <span from="w1" to="w1">n-n:case</span>
+        </spanGrp>
+        <spanGrp type="ps">
+          <span from="w1" to="w1">n</span>
+        </spanGrp>
+        <spanGrp type="fe">
+          <span from="seg1" to="seg1">[Do you want to go] to the toilet?</span>
+        </spanGrp>
+        <spanGrp type="fr">
+          <span from="seg1" to="seg1">В туалет [хочешь]?</span>
+        </spanGrp>
+        <spanGrp type="ltr">
+          <span from="seg1" to="seg1">в туалет хочешь?</span>
+        </spanGrp>
+        <spanGrp type="full-text">
+          <span from="seg1" to="seg1">
+          Bagodo 
+          (kanʼ-)? 
+        </span>
+        </spanGrp>
+      </annotationBlock>
+      <annotationBlock who="KIP" start="T1" end="T4" xml:id="au4">
+        <u xml:id="u4">
+          <seg xml:id="seg4" subtype="declarative" type="utterance">
+            <w xml:id="w5">Biɔmo</w>
+            <pc xml:id="pc1">,</pc>
+            <anchor synch="T3" />
+            <w xml:id="w6">šiiʔ</w>
+          </seg>
+          <anchor synch="T4" />
+        </u>
+        <spanGrp type="SpeakerContribution_Event">
+          <span from="w5" to="w5">Biɔmo, </span>
+          <span from="w6" to="w6">šiiʔ. </span>
+        </spanGrp>
+        <spanGrp type="ref">
+          <span from="seg4" to="seg4">KIP_NVP_2008_Toilet_conv.KIP.001 (002)</span>
+        </spanGrp>
+        <spanGrp type="ts">
+          <span from="seg4" to="seg4">Biɔmo, šiiʔ.</span>
+        </spanGrp>
+        <spanGrp type="mb">
+          <span from="w5" to="w5">
+            <span xml:id="m6">biɔmo</span>
+          </span>
+          <span from="w6" to="w6">
+            <span xml:id="m7">šiiʔ</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mp">
+          <span from="w5" to="w5">
+            <span from="m6" to="m6">biɔmo</span>
+          </span>
+          <span from="w6" to="w6">
+            <span from="m7" to="m7">šiiʔ</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="ge">
+          <span from="w5" to="w5">
+            <span from="m6" to="m6">chief</span>
+            <span>NOM.SG</span>
+          </span>
+          <span from="w6" to="w6">
+            <span from="m7" to="m7">PRO.1SG.ACC</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="gr">
+          <span from="w5" to="w5">
+            <span from="m6" to="m6">начальник</span>
+            <span>NOM.SG</span>
+          </span>
+          <span from="w6" to="w6">
+            <span from="m7" to="m7">PRO.1SG.ACC</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mc">
+          <span from="w5" to="w5">n(d).[n:case]</span>
+          <span from="w6" to="w6">pers</span>
+        </spanGrp>
+        <spanGrp type="ps">
+          <span from="w5" to="w5">n</span>
+          <span from="w6" to="w6">pers</span>
+        </spanGrp>
+        <spanGrp type="fe">
+          <span from="seg4" to="seg4">Beomo, myself.</span>
+        </spanGrp>
+        <spanGrp type="fr">
+          <span from="seg4" to="seg4">Беомо, меня.</span>
+        </spanGrp>
+        <spanGrp type="full-text">
+          <span from="seg4" to="seg4">
+          Biɔmo, 
+          šiiʔ. 
+        </span>
+        </spanGrp>
+      </annotationBlock>
+      <annotationBlock who="KIP" start="T6" end="T14" xml:id="au5">
+        <u xml:id="u5">
+          <seg xml:id="seg5" subtype="declarative" type="utterance">
+            <w xml:id="w7">Šiiʔ</w>
+            <anchor synch="T7" />
+            <w xml:id="w8">ɔteʔ</w>
+            <anchor synch="T8" />
+            <w xml:id="w9">čiŋadʼi</w>
+            <anchor synch="T9" />
+            <w xml:id="w10">bagodo</w>
+            <anchor synch="T10" />
+            <w xml:id="w11">kanedazoʔ</w>
+          </seg>
+          <anchor synch="T11" />
+          <seg xml:id="seg6" subtype="interrogative" type="utterance">
+            <w xml:id="w12">Izi</w>
+            <anchor synch="T13" />
+            <w xml:id="w13">sudʼeʔ</w>
+          </seg>
+          <anchor synch="T14" />
+        </u>
+        <spanGrp type="SpeakerContribution_Event">
+          <span from="w7" to="w7">Šiiʔ </span>
+          <span from="w8" to="w8">ɔteʔ </span>
+          <span from="w9" to="w9">čiŋadʼi </span>
+          <span from="w10" to="w10">bagodo </span>
+          <span from="w11" to="w11">kanedazoʔ. </span>
+          <span from="w12" to="w12">Izi </span>
+          <span from="w13" to="w13">sudʼeʔ? </span>
+        </spanGrp>
+        <spanGrp type="ref">
+          <span from="seg5" to="seg5">KIP_NVP_2008_Toilet_conv.KIP.002 (003)</span>
+          <span from="seg6" to="seg6">KIP_NVP_2008_Toilet_conv.KIP.003 (004)</span>
+        </spanGrp>
+        <spanGrp type="stl">
+          <span from="seg5" to="seg5">ʃij otyma, baɡod kandaðʔ || ʃiiʔ ɔtim</span>
+          <span from="seg6" to="seg6">ize</span>
+        </spanGrp>
+        <spanGrp type="ts">
+          <span from="seg5" to="seg5">Šiiʔ ɔteʔ čiŋadʼi bagodo kanedazoʔ.</span>
+          <span from="seg6" to="seg6">Izi sudʼeʔ?</span>
+        </spanGrp>
+        <spanGrp type="mb">
+          <span from="w7" to="w7">
+            <span xml:id="m8">šiiʔ</span>
+          </span>
+          <span from="w8" to="w8">
+            <span xml:id="m9">ɔte</span>
+            <span xml:id="m10">ʔ</span>
+          </span>
+          <span from="w9" to="w9">
+            <span xml:id="m11">čiŋadʼi</span>
+          </span>
+          <span from="w10" to="w10">
+            <span xml:id="m12">bago</span>
+            <span xml:id="m13">do</span>
+          </span>
+          <span from="w11" to="w11">
+            <span xml:id="m14">kane</span>
+            <span xml:id="m15">da</span>
+            <span xml:id="m16">zoʔ</span>
+          </span>
+          <span from="w12" to="w12">
+            <span xml:id="m17">izi</span>
+          </span>
+          <span from="w13" to="w13">
+            <span xml:id="m18">sudʼe</span>
+            <span xml:id="m19">ʔ</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mp">
+          <span from="w7" to="w7">
+            <span from="m8" to="m8">šiiʔ</span>
+          </span>
+          <span from="w8" to="w8">
+            <span from="m9" to="m9">ɔte</span>
+            <span from="m10" to="m10">ʔ</span>
+          </span>
+          <span from="w9" to="w9">
+            <span from="m11" to="m11">čiŋadʼi</span>
+          </span>
+          <span from="w10" to="w10">
+            <span from="m12" to="m12">bago</span>
+            <span from="m13" to="m13">do</span>
+          </span>
+          <span from="w11" to="w11">
+            <span from="m14" to="m14">kane</span>
+            <span from="m15" to="m15">do</span>
+            <span from="m16" to="m16">zoʔ</span>
+          </span>
+          <span from="w12" to="w12">
+            <span from="m17" to="m17">izi</span>
+          </span>
+          <span from="w13" to="w13">
+            <span from="m18" to="m18">sudʼe</span>
+            <span from="m19" to="m19">ʔ</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="ge">
+          <span from="w7" to="w7">
+            <span from="m8" to="m8">PRO.1SG.ACC</span>
+          </span>
+          <span from="w8" to="w8">
+            <span from="m9" to="m9">wait(ipfv)</span>
+            <span from="m10" to="m10">IMP.2SG.S</span>
+          </span>
+          <span from="w9" to="w9">
+            <span from="m11" to="m11">now</span>
+          </span>
+          <span from="w10" to="w10">
+            <span from="m12" to="m12">hole</span>
+            <span from="m13" to="m13">LAT.SG</span>
+          </span>
+          <span from="w11" to="w11">
+            <span from="m14" to="m14">leave(pfv)</span>
+            <span from="m15" to="m15">FUT</span>
+            <span from="m16" to="m16">1SG.S</span>
+          </span>
+          <span from="w12" to="w12">
+            <span from="m17" to="m17">cauldron</span>
+            <span>OBL.SG</span>
+          </span>
+          <span from="w13" to="w13">
+            <span from="m18" to="m18">inside</span>
+            <span from="m19" to="m19">LAT.ADV</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="gr">
+          <span from="w7" to="w7">
+            <span from="m8" to="m8">PRO.1SG.ACC</span>
+          </span>
+          <span from="w8" to="w8">
+            <span from="m9" to="m9">ждать</span>
+            <span from="m10" to="m10">IMP.2SG.S</span>
+          </span>
+          <span from="w9" to="w9">
+            <span from="m11" to="m11">сейчас</span>
+          </span>
+          <span from="w10" to="w10">
+            <span from="m12" to="m12">яма</span>
+            <span from="m13" to="m13">LAT.SG</span>
+          </span>
+          <span from="w11" to="w11">
+            <span from="m14" to="m14">уйти</span>
+            <span from="m15" to="m15">FUT</span>
+            <span from="m16" to="m16">1SG.S</span>
+          </span>
+          <span from="w12" to="w12">
+            <span from="m17" to="m17">котел</span>
+            <span>OBL.SG</span>
+          </span>
+          <span from="w13" to="w13">
+            <span from="m18" to="m18">нутро</span>
+            <span from="m19" to="m19">LAT.ADV</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mc">
+          <span from="w7" to="w7">pers</span>
+          <span from="w8" to="w8">v(d)-v:pn</span>
+          <span from="w9" to="w9">adv</span>
+          <span from="w10" to="w10">n-n:case</span>
+          <span from="w11" to="w11">v(d)-v:(TAM)-v:pn</span>
+          <span from="w12" to="w12">n(d).[n:case]</span>
+          <span from="w13" to="w13">reln-reln:case</span>
+        </spanGrp>
+        <spanGrp type="ps">
+          <span from="w7" to="w7">pers</span>
+          <span from="w8" to="w8">v</span>
+          <span from="w9" to="w9">adv</span>
+          <span from="w10" to="w10">n</span>
+          <span from="w11" to="w11">v</span>
+          <span from="w12" to="w12">n</span>
+          <span from="w13" to="w13">reln</span>
+        </spanGrp>
+        <spanGrp type="fe">
+          <span from="seg5" to="seg5">Wait for me, I'll go to the toilet now.</span>
+          <span from="seg6" to="seg6">Into a bucket?</span>
+        </spanGrp>
+        <spanGrp type="fr">
+          <span from="seg5" to="seg5">Меня подожди, я сейчас в туалет пойду.</span>
+          <span from="seg6" to="seg6">В ведро?</span>
+        </spanGrp>
+        <spanGrp type="ltr">
+          <span from="seg5" to="seg5">меня подожди, я в туалет пойду</span>
+          <span from="seg6" to="seg6">ведро</span>
+        </spanGrp>
+        <spanGrp type="full-text">
+          <span from="seg5" to="seg6">
+          Šiiʔ 
+          ɔteʔ 
+          čiŋadʼi 
+          bagodo 
+          kanedazoʔ. 
+          Izi 
+          sudʼeʔ? 
+        </span>
+        </spanGrp>
+      </annotationBlock>
+      <annotationBlock who="NVP" start="T12" end="T15" xml:id="au2">
+        <u xml:id="u2">
+          <seg xml:id="seg2" subtype="declarative" type="utterance">
+            <w xml:id="w3">Kaneʔ</w>
+          </seg>
+          <anchor synch="T15" />
+        </u>
+        <spanGrp type="SpeakerContribution_Event">
+          <span from="w3" to="w3">Kaneʔ. </span>
+        </spanGrp>
+        <spanGrp type="ref">
+          <span from="seg2" to="seg2">KIP_NVP_2008_Toilet_conv.NVP.002 (005)</span>
+        </spanGrp>
+        <spanGrp type="stl">
+          <span from="seg2" to="seg2">kaneʔ</span>
+        </spanGrp>
+        <spanGrp type="ts">
+          <span from="seg2" to="seg2">Kaneʔ.</span>
+        </spanGrp>
+        <spanGrp type="mb">
+          <span from="w3" to="w3">
+            <span xml:id="m3">kane</span>
+            <span xml:id="m4">ʔ</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mp">
+          <span from="w3" to="w3">
+            <span from="m3" to="m3">kane</span>
+            <span from="m4" to="m4">ʔ</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="ge">
+          <span from="w3" to="w3">
+            <span from="m3" to="m3">leave(pfv)</span>
+            <span from="m4" to="m4">IMP.2SG.S</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="gr">
+          <span from="w3" to="w3">
+            <span from="m3" to="m3">уйти</span>
+            <span from="m4" to="m4">IMP.2SG.S</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mc">
+          <span from="w3" to="w3">v(d)-v:pn</span>
+        </spanGrp>
+        <spanGrp type="ps">
+          <span from="w3" to="w3">v</span>
+        </spanGrp>
+        <spanGrp type="fe">
+          <span from="seg2" to="seg2">Go.</span>
+        </spanGrp>
+        <spanGrp type="fr">
+          <span from="seg2" to="seg2">Иди.</span>
+        </spanGrp>
+        <spanGrp type="ltr">
+          <span from="seg2" to="seg2">иди</span>
+        </spanGrp>
+        <spanGrp type="full-text">
+          <span from="seg2" to="seg2">
+          Kaneʔ. 
+        </span>
+        </spanGrp>
+      </annotationBlock>
+      <annotationBlock who="KIP" start="T16" end="T19" xml:id="au6">
+        <u xml:id="u6">
+          <seg xml:id="seg7" subtype="declarative" type="utterance">
+            <w xml:id="w14">Niɔdʼanʼiʔ</w>
+            <anchor synch="T17" />
+            <w xml:id="w15">eɔmɔne</w>
+            <anchor synch="T18" />
+            <w xml:id="w16">dʼazuŋaʔ</w>
+          </seg>
+          <anchor synch="T19" />
+        </u>
+        <spanGrp type="SpeakerContribution_Event">
+          <span from="w14" to="w14">Niɔdʼanʼiʔ </span>
+          <span from="w15" to="w15">eɔmɔne </span>
+          <span from="w16" to="w16">dʼazuŋaʔ. </span>
+        </spanGrp>
+        <spanGrp type="ref">
+          <span from="seg7" to="seg7">KIP_NVP_2008_Toilet_conv.KIP.004 (006)</span>
+        </spanGrp>
+        <spanGrp type="stl">
+          <span from="seg7" to="seg7">neodʲinʲi emon dʲaðuŋaʔ</span>
+        </spanGrp>
+        <spanGrp type="ts">
+          <span from="seg7" to="seg7">Niɔdʼanʼiʔ eɔmɔne dʼazuŋaʔ.</span>
+        </spanGrp>
+        <spanGrp type="mb">
+          <span from="w14" to="w14">
+            <span xml:id="m20">niɔ</span>
+            <span xml:id="m21">dʼa</span>
+            <span xml:id="m22">nʼiʔ</span>
+          </span>
+          <span from="w15" to="w15">
+            <span xml:id="m23">eɔ</span>
+            <span xml:id="m24">mɔne</span>
+          </span>
+          <span from="w16" to="w16">
+            <span xml:id="m25">dʼazu</span>
+            <span xml:id="m26">ŋa</span>
+            <span xml:id="m27">ʔ</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mp">
+          <span from="w14" to="w14">
+            <span from="m20" to="m20">niɔ</span>
+            <span from="m21" to="m21">dʼa</span>
+            <span from="m22" to="m22">no</span>
+          </span>
+          <span from="w15" to="w15">
+            <span from="m23" to="m23">eɔ</span>
+            <span from="m24" to="m24">ɔne</span>
+          </span>
+          <span from="w16" to="w16">
+            <span from="m25" to="m25">dʼazo</span>
+            <span from="m26" to="m26">ro</span>
+            <span from="m27" to="m27">ʔ</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="ge">
+          <span from="w14" to="w14">
+            <span from="m20" to="m20">child</span>
+            <span from="m21" to="m21">PEJ</span>
+            <span from="m22" to="m22">PL.1SG</span>
+          </span>
+          <span from="w15" to="w15">
+            <span from="m23" to="m23">hither</span>
+            <span from="m24" to="m24">PROL.SG</span>
+          </span>
+          <span from="w16" to="w16">
+            <span from="m25" to="m25">go(ipfv)</span>
+            <span from="m26" to="m26">MULT1</span>
+            <span from="m27" to="m27">3PL.S</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="gr">
+          <span from="w14" to="w14">
+            <span from="m20" to="m20">ребёнок</span>
+            <span from="m21" to="m21">PEJ</span>
+            <span from="m22" to="m22">PL.1SG</span>
+          </span>
+          <span from="w15" to="w15">
+            <span from="m23" to="m23">сюда</span>
+            <span from="m24" to="m24">PROL.SG</span>
+          </span>
+          <span from="w16" to="w16">
+            <span from="m25" to="m25">идти</span>
+            <span from="m26" to="m26">MULT1</span>
+            <span from="m27" to="m27">3PL.S</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mc">
+          <span from="w14" to="w14">n(d)-n&gt;n-n:(poss)</span>
+          <span from="w15" to="w15">adv-n:case</span>
+          <span from="w16" to="w16">v(d)-v&gt;v-v:pn</span>
+        </spanGrp>
+        <spanGrp type="ps">
+          <span from="w14" to="w14">n</span>
+          <span from="w15" to="w15">adv</span>
+          <span from="w16" to="w16">v</span>
+        </spanGrp>
+        <spanGrp type="fe">
+          <span from="seg7" to="seg7">My children wander here.</span>
+        </spanGrp>
+        <spanGrp type="fr">
+          <span from="seg7" to="seg7">Дети мои здесь ходят.</span>
+        </spanGrp>
+        <spanGrp type="ltr">
+          <span from="seg7" to="seg7">дети мои здесь ходят</span>
+        </spanGrp>
+        <spanGrp type="full-text">
+          <span from="seg7" to="seg7">
+          Niɔdʼanʼiʔ 
+          eɔmɔne 
+          dʼazuŋaʔ. 
+        </span>
+        </spanGrp>
+      </annotationBlock>
+      <annotationBlock who="KIP" start="T20" end="T23" xml:id="au7">
+        <u xml:id="u7">
+          <seg xml:id="seg8" subtype="declarative" type="utterance">
+            <incident xml:id="inc1">
+              <desc>…</desc>
+            </incident>
+          </seg>
+          <anchor synch="T23" />
+        </u>
+        <spanGrp type="SpeakerContribution_Event">
+          <span from="inc1" to="inc1">((…)). </span>
+        </spanGrp>
+        <spanGrp type="ref">
+          <span from="seg8" to="seg8">KIP_NVP_2008_Toilet_conv.KIP.005 (007)</span>
+        </spanGrp>
+        <spanGrp type="ts">
+          <span from="seg8" to="seg8">((…)).</span>
+        </spanGrp>
+        <spanGrp type="fe">
+          <span from="seg8" to="seg8">(…).</span>
+        </spanGrp>
+        <spanGrp type="fr">
+          <span from="seg8" to="seg8">(…).</span>
+        </spanGrp>
+        <spanGrp type="full-text">
+          <span from="seg8" to="seg8">
+          ((…)). 
+        </span>
+        </spanGrp>
+      </annotationBlock>
+      <annotationBlock who="NVP" start="T21" end="T22" xml:id="au3">
+        <u xml:id="u3">
+          <seg xml:id="seg3" subtype="declarative" type="utterance">
+            <w xml:id="w4">Aaa</w>
+          </seg>
+          <anchor synch="T22" />
+        </u>
+        <spanGrp type="SpeakerContribution_Event">
+          <span from="w4" to="w4">Aaa. </span>
+        </spanGrp>
+        <spanGrp type="ref">
+          <span from="seg3" to="seg3">KIP_NVP_2008_Toilet_conv.NVP.003 (008)</span>
+        </spanGrp>
+        <spanGrp type="ts">
+          <span from="seg3" to="seg3">Aaa.</span>
+        </spanGrp>
+        <spanGrp type="mb">
+          <span from="w4" to="w4">
+            <span xml:id="m5">aaa</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mp">
+          <span from="w4" to="w4">
+            <span from="m5" to="m5">aaa</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="ge">
+          <span from="w4" to="w4">
+            <span from="m5" to="m5">aaa</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="gr">
+          <span from="w4" to="w4">
+            <span from="m5" to="m5">ааа</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mc">
+          <span from="w4" to="w4">intj</span>
+        </spanGrp>
+        <spanGrp type="ps">
+          <span from="w4" to="w4">intj</span>
+        </spanGrp>
+        <spanGrp type="fe">
+          <span from="seg3" to="seg3">Ah.</span>
+        </spanGrp>
+        <spanGrp type="fr">
+          <span from="seg3" to="seg3">А-а-а.</span>
+        </spanGrp>
+        <spanGrp type="full-text">
+          <span from="seg3" to="seg3">
+          Aaa. 
+        </span>
+        </spanGrp>
+      </annotationBlock>
+      <annotationBlock who="KIP" start="T24" end="T26" xml:id="au8">
+        <u xml:id="u8">
+          <seg xml:id="seg9" subtype="declarative" type="utterance">
+            <w xml:id="w17">Čiŋadʼi</w>
+            <anchor synch="T25" />
+            <w xml:id="w18">tooneŋači</w>
+          </seg>
+          <anchor synch="T26" />
+        </u>
+        <spanGrp type="SpeakerContribution_Event">
+          <span from="w17" to="w17">Čiŋadʼi </span>
+          <span from="w18" to="w18">tooneŋači. </span>
+        </spanGrp>
+        <spanGrp type="ref">
+          <span from="seg9" to="seg9">KIP_NVP_2008_Toilet_conv.KIP.006 (009)</span>
+        </spanGrp>
+        <spanGrp type="stl">
+          <span from="seg9" to="seg9">tʃinadʲ tunyŋadʲ || tɔneɡatʃ</span>
+        </spanGrp>
+        <spanGrp type="ts">
+          <span from="seg9" to="seg9">Čiŋadʼi tooneŋači.</span>
+        </spanGrp>
+        <spanGrp type="mb">
+          <span from="w17" to="w17">
+            <span xml:id="m28">čiŋadʼi</span>
+          </span>
+          <span from="w18" to="w18">
+            <span xml:id="m29">tooneŋa</span>
+            <span xml:id="m30">či</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mp">
+          <span from="w17" to="w17">
+            <span from="m28" to="m28">čiŋadʼi</span>
+          </span>
+          <span from="w18" to="w18">
+            <span from="m29" to="m29">toonero</span>
+            <span from="m30" to="m30">či</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="ge">
+          <span from="w17" to="w17">
+            <span from="m28" to="m28">now</span>
+          </span>
+          <span from="w18" to="w18">
+            <span from="m29" to="m29">come.regularly(ipfv)</span>
+            <span from="m30" to="m30">3PL.S.PST</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="gr">
+          <span from="w17" to="w17">
+            <span from="m28" to="m28">сейчас</span>
+          </span>
+          <span from="w18" to="w18">
+            <span from="m29" to="m29">приходить.обычно</span>
+            <span from="m30" to="m30">3PL.S.PST</span>
+          </span>
+        </spanGrp>
+        <spanGrp type="mc">
+          <span from="w17" to="w17">adv</span>
+          <span from="w18" to="w18">v(avd(r))-v:pn</span>
+        </spanGrp>
+        <spanGrp type="ps">
+          <span from="w17" to="w17">adv</span>
+          <span from="w18" to="w18">v</span>
+        </spanGrp>
+        <spanGrp type="fe">
+          <span from="seg9" to="seg9">They came now.</span>
+        </spanGrp>
+        <spanGrp type="fr">
+          <span from="seg9" to="seg9">Сейчас приходили.</span>
+        </spanGrp>
+        <spanGrp type="ltr">
+          <span from="seg9" to="seg9">сейчас приходили</span>
+        </spanGrp>
+        <spanGrp type="full-text">
+          <span from="seg9" to="seg9">
+          Čiŋadʼi 
+          tooneŋači. 
+        </span>
+        </spanGrp>
+      </annotationBlock>
+    </body>
+  </text>
+</TEI>
+

@@ -35,7 +35,7 @@ The sister repositories are `kind: module` sources like any other: `bin/nabu syn
 
 Every registered source falls in exactly one class: the route by which its canonical asset would come back.
 
-### Re-fetched from stable public URLs — `public_stable`, 509 sources
+### Re-fetched from stable public URLs — `public_stable`, 580 sources
 
 The adapter fetches each of these unattended from stable public URLs, and the enable/sync commands expand axis and group names — so pick the grain you actually want, from one source to the whole library; no per-source inventory is needed here.
 
@@ -51,21 +51,21 @@ bin/nabu enable SLUG && bin/nabu sync SLUG
 bin/nabu enable korean && bin/nabu sync korean
 ```
 
-[`classical`](axes.md#classical) (61), [`romance`](axes.md#romance) (52),
-[`epigraphy`](axes.md#epigraphy) (55), [`slavic`](axes.md#slavic) (50),
-[`germanic`](axes.md#germanic) (79), [`celtic`](axes.md#celtic) (21),
-[`italic`](axes.md#italic) (14), [`etym`](axes.md#etym) (38),
-[`biblical`](axes.md#biblical) (45), [`hebrew`](axes.md#hebrew) (33),
-[`syriac`](axes.md#syriac) (9), [`ethiopic`](axes.md#ethiopic) (6),
+[`classical`](axes.md#classical) (61), [`romance`](axes.md#romance) (53),
+[`epigraphy`](axes.md#epigraphy) (56), [`slavic`](axes.md#slavic) (50),
+[`germanic`](axes.md#germanic) (79), [`celtic`](axes.md#celtic) (24),
+[`italic`](axes.md#italic) (14), [`etym`](axes.md#etym) (77),
+[`biblical`](axes.md#biblical) (48), [`hebrew`](axes.md#hebrew) (33),
+[`syriac`](axes.md#syriac) (10), [`ethiopic`](axes.md#ethiopic) (8),
 [`arabic`](axes.md#arabic) (18), [`hittite`](axes.md#hittite) (5),
 [`cuneiform`](axes.md#cuneiform) (18), [`egyptian`](axes.md#egyptian) (16),
-[`iranian`](axes.md#iranian) (14), [`indic`](axes.md#indic) (47),
-[`buddhist`](axes.md#buddhist) (18), [`tibetan`](axes.md#tibetan) (16),
-[`korean`](axes.md#korean) (13), [`sea`](axes.md#sea) (12), [`sinitic`](axes.md#sinitic) (32),
-[`japonic`](axes.md#japonic) (18), [`turkic`](axes.md#turkic) (15),
-[`mongolic`](axes.md#mongolic) (8), [`americas`](axes.md#americas) (6),
-[`africa`](axes.md#africa) (3), [`baltic`](axes.md#baltic) (5),
-[`pacific`](axes.md#pacific) (3), [`local`](axes.md#local) (5).
+[`iranian`](axes.md#iranian) (14), [`indic`](axes.md#indic) (48),
+[`buddhist`](axes.md#buddhist) (19), [`tibetan`](axes.md#tibetan) (17),
+[`korean`](axes.md#korean) (13), [`sea`](axes.md#sea) (14), [`sinitic`](axes.md#sinitic) (34),
+[`japonic`](axes.md#japonic) (21), [`turkic`](axes.md#turkic) (15),
+[`mongolic`](axes.md#mongolic) (8), [`americas`](axes.md#americas) (9),
+[`africa`](axes.md#africa) (4), [`baltic`](axes.md#baltic) (17),
+[`uralic`](axes.md#uralic) (48), [`pacific`](axes.md#pacific) (4), [`local`](axes.md#local) (5).
 
 The groups `core` (the registry instruments) and `signs` (the sign/char shelves) expand the same way — `bin/nabu enable signs && bin/nabu sync signs` restores the whole sign/char capability.
 
@@ -73,17 +73,18 @@ The groups `core` (the registry instruments) and `signs` (the sign/char shelves)
 
 ```
 bin/nabu enable all
-bin/nabu sync --axis classical,romance,epigraphy,slavic,germanic,celtic,italic,etym,biblical,hebrew,syriac,ethiopic,arabic,hittite,cuneiform,egyptian,iranian,indic,buddhist,tibetan,korean,sea,sinitic,japonic,turkic,mongolic,americas,africa,baltic,pacific,local
+bin/nabu sync --axis classical,romance,epigraphy,slavic,germanic,celtic,italic,etym,biblical,hebrew,syriac,ethiopic,arabic,hittite,cuneiform,egyptian,iranian,indic,buddhist,tibetan,korean,sea,sinitic,japonic,turkic,mongolic,americas,africa,baltic,uralic,pacific,local
 ```
 
 `enable all` covers every ungated source. `sync --all` runs only the 23 automatic-policy sources: every manual- and frozen-policy source is skipped by it and comes back by name or by desk. Every wired source sits on at least one desk, so the desks together re-acquire the whole library (a source on several desks is visited by each). Syncing is network-bound: a single desk at a time is a fine grain for a staged restore.
 
-### Re-crawled on the paced rail — `rail_paced`, 12 sources
+### Re-crawled on the paced rail — `rail_paced`, 13 sources
 
 Each upstream is harvested by a polite paced crawl that resumes slice by slice: a full re-crawl is months-class wall clock. `rake rail:plan` prints the lanes and `rake rail:step[SLUG]` runs one yield-guarded slice; one slice proves the recipe, the rest is calendar time.
 
-`arak29-bible`, `cab-manuscripts`, `damos`, `hawramani-lexicon`, `korpus16`, `mdz-protestant`,
-`ndl-kotenseki`, `nrich-geumseokmun`, `ntvmr`, `openampd`, `pleias-french-books`, `wellcome`.
+`arak29-bible`, `cab-manuscripts`, `damos`, `ecg`, `hawramani-lexicon`, `korpus16`,
+`mdz-protestant`, `ndl-kotenseki`, `nrich-geumseokmun`, `ntvmr`, `openampd`,
+`pleias-french-books`, `wellcome`.
 
 ### Re-acquired by a manual recipe — `manual`, 17 sources
 
@@ -119,12 +120,13 @@ Access rides a license grant from the source, recorded in the instance config; w
 `aclt`, `bokselskap`, `ceipp-rongorongo`, `lnb-newspapers`, `niupepa`,
 `starling`, plus 13 not listed (grant-gated holdings that are not public).
 
-### Re-obtained under the source's terms — `restricted`, 12 sources
+### Re-obtained under the source's terms — `restricted`, 15 sources
 
 The license class forbids redistribution, so there is no public mirror to fall back on: the asset must be re-obtained from the source under its terms.
 
-`digital-mishnah-tosefta` (research_private), `doec` (research_private),
-`freising` (research_private), `helsinki` (research_private), `ociana` (research_private),
+`agricola` (research_private), `digital-mishnah-tosefta` (research_private),
+`doec` (research_private), `erab` (research_private), `freising` (research_private),
+`helsinki` (research_private), `nytud-uralic` (research_private), `ociana` (research_private),
 `pomic` (research_private), `quranic-corpus` (research_private), `seal` (research_private),
 `theot` (research_private), `tipitaka-lk` (research_private), `ycoe` (research_private),
 `ycoep` (research_private).
@@ -174,7 +176,7 @@ These are the layers `bin/nabu rebuild` deliberately does not regenerate (the co
 
 ## 6 · Verification
 
-The published census is the reference a reconstruction is measured against. As of 23 December 2026 it stands at 3,707,532 documents and 152,674,350 passages in 312 language codes, across 519 live sources of 574 registry rows (`site/_data/census.yml`, regenerated by `rake site:refresh`). `bin/nabu reconstruct verify` probes a rebuilt instance against them in one command: the census diff, every live source's presence, one full-text search canary per source (loaded-but-unsearchable is the failure it catches) and each tool's data homes; `--strict` turns any drift into a nonzero exit. Against a reference box's manifest, `bin/nabu reconstruct verify --against MANIFEST` compares per source instead — every wired source the reference held, non-public ones and modules included: carried trees must match the reference's counts exactly, re-synced trees may drift (upstream moved), a crawl source is compared on its held count (a crawl loads only after it ends), a module on its canonical tree, the manifest's own canaries are resolved by URN in the rebuilt catalog and probed there, and a capability gap the reference itself shares is parity, not failure. A re-synced source still fails when it is loaded but not searchable, when a pinned download differs at all from the reference's recorded sha256, or when it comes back more than 2% short of the reference's documents or passages (held, for a crawl); each failure is one plain line naming the source and its numbers, and a shortfall inside the line is stated as a note. `bin/nabu reconstruct plan` prints this book's order as a live card with measured time estimates from the instance's own history, and `rake reconstruction:census` its per-class source counts, attic list and `local/` inventory.
+The published census is the reference a reconstruction is measured against. As of 23 December 2026 it stands at 3,774,686 documents and 154,711,164 passages in 335 language codes, across 591 live sources of 649 registry rows (`site/_data/census.yml`, regenerated by `rake site:refresh`). `bin/nabu reconstruct verify` probes a rebuilt instance against them in one command: the census diff, every live source's presence, one full-text search canary per source (loaded-but-unsearchable is the failure it catches) and each tool's data homes; `--strict` turns any drift into a nonzero exit. Against a reference box's manifest, `bin/nabu reconstruct verify --against MANIFEST` compares per source instead — every wired source the reference held, non-public ones and modules included: carried trees must match the reference's counts exactly, re-synced trees may drift (upstream moved), a crawl source is compared on its held count (a crawl loads only after it ends), a module on its canonical tree, the manifest's own canaries are resolved by URN in the rebuilt catalog and probed there, and a capability gap the reference itself shares is parity, not failure. A re-synced source still fails when it is loaded but not searchable, when a pinned download differs at all from the reference's recorded sha256, or when it comes back more than 2% short of the reference's documents or passages (held, for a crawl); each failure is one plain line naming the source and its numbers, and a shortfall inside the line is stated as a note. `bin/nabu reconstruct plan` prints this book's order as a live card with measured time estimates from the instance's own history, and `rake reconstruction:census` its per-class source counts, attic list and `local/` inventory.
 
 ## 7 · The combined path
 

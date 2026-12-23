@@ -361,6 +361,74 @@ nt:
         3JOHN: urn:nabu:stepbible-tagnt:3john
         JUDE: urn:nabu:stepbible-tagnt:jude
         REV: urn:nabu:stepbible-tagnt:rev
+    # The Robinson–Pierpont Byzantine text (byztxt, public domain): the
+    # Byzantine text form beside the critical texts. Per-book documents on
+    # the sblgnt stems; the edition omits Luke 17:36, Acts 8:37, 15:34 and
+    # 24:7 ("not attested" there). "Not synced" until the first
+    # `nabu sync rp-byzantine`.
+    - label: RP Byzantine (2018)
+      extractor: cts-verse
+      documents:
+        MATT: urn:nabu:rp-byzantine:matt
+        MARK: urn:nabu:rp-byzantine:mark
+        LUKE: urn:nabu:rp-byzantine:luke
+        JOHN: urn:nabu:rp-byzantine:john
+        ACTS: urn:nabu:rp-byzantine:acts
+        ROM: urn:nabu:rp-byzantine:rom
+        1COR: urn:nabu:rp-byzantine:1cor
+        2COR: urn:nabu:rp-byzantine:2cor
+        GAL: urn:nabu:rp-byzantine:gal
+        EPH: urn:nabu:rp-byzantine:eph
+        PHIL: urn:nabu:rp-byzantine:phil
+        COL: urn:nabu:rp-byzantine:col
+        1THESS: urn:nabu:rp-byzantine:1thess
+        2THESS: urn:nabu:rp-byzantine:2thess
+        1TIM: urn:nabu:rp-byzantine:1tim
+        2TIM: urn:nabu:rp-byzantine:2tim
+        TIT: urn:nabu:rp-byzantine:titus
+        PHILEM: urn:nabu:rp-byzantine:phlm
+        HEB: urn:nabu:rp-byzantine:heb
+        JAS: urn:nabu:rp-byzantine:jas
+        1PET: urn:nabu:rp-byzantine:1pet
+        2PET: urn:nabu:rp-byzantine:2pet
+        1JOHN: urn:nabu:rp-byzantine:1john
+        2JOHN: urn:nabu:rp-byzantine:2john
+        3JOHN: urn:nabu:rp-byzantine:3john
+        JUDE: urn:nabu:rp-byzantine:jude
+        REV: urn:nabu:rp-byzantine:rev
+    # Tischendorf's eighth edition (morphgnt 2.8, public domain): the
+    # nineteenth-century critical text, whole. Per-book documents on the
+    # sblgnt stems. "Not synced" until the first `nabu sync tischendorf`.
+    - label: Tischendorf 8th
+      extractor: cts-verse
+      documents:
+        MATT: urn:nabu:tischendorf:matt
+        MARK: urn:nabu:tischendorf:mark
+        LUKE: urn:nabu:tischendorf:luke
+        JOHN: urn:nabu:tischendorf:john
+        ACTS: urn:nabu:tischendorf:acts
+        ROM: urn:nabu:tischendorf:rom
+        1COR: urn:nabu:tischendorf:1cor
+        2COR: urn:nabu:tischendorf:2cor
+        GAL: urn:nabu:tischendorf:gal
+        EPH: urn:nabu:tischendorf:eph
+        PHIL: urn:nabu:tischendorf:phil
+        COL: urn:nabu:tischendorf:col
+        1THESS: urn:nabu:tischendorf:1thess
+        2THESS: urn:nabu:tischendorf:2thess
+        1TIM: urn:nabu:tischendorf:1tim
+        2TIM: urn:nabu:tischendorf:2tim
+        TIT: urn:nabu:tischendorf:titus
+        PHILEM: urn:nabu:tischendorf:phlm
+        HEB: urn:nabu:tischendorf:heb
+        JAS: urn:nabu:tischendorf:jas
+        1PET: urn:nabu:tischendorf:1pet
+        2PET: urn:nabu:tischendorf:2pet
+        1JOHN: urn:nabu:tischendorf:1john
+        2JOHN: urn:nabu:tischendorf:2john
+        3JOHN: urn:nabu:tischendorf:3john
+        JUDE: urn:nabu:tischendorf:jude
+        REV: urn:nabu:tischendorf:rev
     # The Syriac New Testament (ETCBC/syrnt, a SEDRA III export; class nc) —
     # the Syriac leg: per-book documents minted from the corpus's own book
     # names downcased. The SEDRA versification follows the Western NT grid

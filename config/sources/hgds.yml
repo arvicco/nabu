@@ -1,0 +1,15 @@
+hgds:
+  adapter: Nabu::Adapters::Hgds
+  adopted: "2026-12-23"
+  axes: [uralic]
+  wired: true   # first sync verified 2026-12-23
+  sync_policy: manual
+  # The Old Hungarian codices (1440–1539) of the Hungarian Generative
+  # Diachronic Syntax project (Research Institute for Linguistics, Budapest),
+  # as packaged by HistCorp: Zenodo 10.5281/zenodo.10017218, the member
+  # hungarian-HGDS-all.zip (25 MB). 47 codices in original orthography,
+  # 2,217,071 words; passage = upstream's line (a sentence in the 12
+  # normalized codices, the manuscript line in the rest); the
+  # hand-normalized spelling rides as a searchable layer where it aligns. CC BY 4.0 on the
+  # record; cite Eszter Simon, "Corpus building from Old Hungarian
+  # codices" → attribution. A closed deposit → sync_policy manual.

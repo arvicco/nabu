@@ -8,14 +8,14 @@ Scriptures Hebrew Bible, the LSJ + Lewis & Short lexica, the Achemenet
 Babylonian texts and the Oracc Sign List — 2,997 documents, 107,359
 passages, 168,142 dictionary entries.
 
-Each of the 42 tasks pairs a natural-language question with:
+Each of the 43 tasks pairs a natural-language question with:
 
 - `answer` — the reference answer in words, for grading an agent;
 - `steps` — the reference MCP tool calls (`tool` + `args`);
 - `expect` — machine checks on each tool reply: expected URNs, substrings,
   counts and structured fields. No task is scored by model judgment.
 
-All 14 MCP tools are covered; search, show, parallels and define carry the
+All 15 MCP tools are covered; search, show, parallels and define carry the
 most weight. Difficulty is `lookup`, `chain` (a later call consumes an
 earlier answer through a `${N.path}` argument, e.g. search → show,
 clarify → parallels, concord → define) or `negative` (the honest answer is

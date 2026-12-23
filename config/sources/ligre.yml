@@ -2,6 +2,7 @@ ligre:
   adapter: Nabu::Adapters::Ligre
   adopted: "2026-12-13"
   kind: module   # machinery-only — a Greek lemma-spine read seam (Nabu::Ligre), zero catalog rows
+  function: "Ancient Greek lemma bank — the Greek lemma spine"   # the site's holdings cell (no numbers)
   axes: [classical]
   wired: true    # first sync verified 2026-12-13. EXPECT (Nabu::Ligre over the full ttl/ligre_lemmabank.ttl of tag v0.8.1, read
                  # 2026-12-13): 100,203 records = 100,200 live lemmas + 3 retired IRIs — the VoID

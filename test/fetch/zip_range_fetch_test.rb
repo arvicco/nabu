@@ -100,6 +100,120 @@ class ZipRangeFetchTest < Minitest::Test
     end
   end
 
+  def test_each_kept_member_is_one_request
+    stub_ranged
+    Dir.mktmpdir do |dir|
+      result = sync(dir)
+      assert_equal 3 + result.kept, @ranges.size, "size probe, tail, directory, then one read per member"
+    end
+  end
+
+  def test_progress_names_the_members_read_so_far
+    stub_ranged
+    lines = []
+    Dir.mktmpdir do |dir|
+      sync(dir, progress: ->(line) { lines << line }, progress_every: 2)
+    end
+    member_lines = lines.grep(/members read/)
+    assert_equal(["2/6", "4/6", "6/6"], member_lines.map { |line| line[%r{\d+/\d+}] })
+    assert(member_lines.all? { |line| line.end_with?("\n") }, "whole lines, so a detached run's log shows them")
+  end
+
+  def test_the_connection_carries_bounded_timeouts
+    options = Nabu::ZipRangeFetch.default_http.options
+    assert_equal Nabu::ZipRangeFetch::OPEN_TIMEOUT, options.open_timeout
+    assert_equal Nabu::ZipRangeFetch::READ_TIMEOUT, options.read_timeout
+  end
+
+  def test_a_stalled_read_fails_naming_the_url_and_the_byte_range_after_bounded_retries
+    stub_request(:get, URL).to_timeout
+    pauses = []
+    Dir.mktmpdir do |dir|
+      error = assert_raises(Nabu::ZipRangeFetch::Error) { sync(dir, sleeper: ->(seconds) { pauses << seconds }) }
+      assert_includes error.message, URL
+      assert_includes error.message, "bytes=0-0"
+      assert_match(/after #{Nabu::ZipRangeFetch::ATTEMPTS} attempts/, error.message)
+    end
+    assert_equal Nabu::ZipRangeFetch::ATTEMPTS - 1, pauses.size
+    assert_requested :get, URL, times: Nabu::ZipRangeFetch::ATTEMPTS
+  end
+
+  def test_a_passing_server_error_is_retried
+    calls = 0
+    stub_request(:get, URL).to_return do |request|
+      calls += 1
+      next { status: 503, body: "busy" } if calls == 2
+
+      first, last = request.headers["Range"][/bytes=(\d+-\d+)/, 1].split("-").map(&:to_i)
+      last = [last, ZIP.bytesize - 1].min
+      { status: 206, body: ZIP.byteslice(first..last),
+        headers: { "Content-Range" => "bytes #{first}-#{last}/#{ZIP.bytesize}" } }
+    end
+    pauses = []
+    Dir.mktmpdir do |dir|
+      assert_equal 6, sync(dir, sleeper: ->(seconds) { pauses << seconds }).kept
+    end
+    assert_equal 1, pauses.size
+  end
+
+  def test_a_client_error_is_not_retried
+    stub_request(:get, URL).to_return(status: 404, body: "gone")
+    pauses = []
+    Dir.mktmpdir do |dir|
+      error = assert_raises(Nabu::ZipRangeFetch::Error) { sync(dir, sleeper: ->(seconds) { pauses << seconds }) }
+      assert_includes error.message, "404"
+    end
+    assert_empty pauses
+  end
+
+  # The repository's file API answers every Range request with a redirect
+  # to a short-lived signed storage URL; the signed URL is reused while it
+  # is fresh, so each member costs one round trip, not two.
+  MIRROR = "https://storage.example.org/bucket/data?X-Amz-Expires=60&X-Amz-Signature=abc"
+
+  def stub_redirecting(mirror_refuses: [])
+    stub_request(:get, URL).to_return(status: 302, headers: { "Location" => MIRROR })
+    mirror_calls = 0
+    stub_request(:get, MIRROR).to_return do |request|
+      mirror_calls += 1
+      next { status: 403, body: "Request has expired" } if mirror_refuses.include?(mirror_calls)
+
+      first, last = request.headers["Range"][/bytes=(\d+-\d+)/, 1].split("-").map(&:to_i)
+      last = [last, ZIP.bytesize - 1].min
+      { status: 206, body: ZIP.byteslice(first..last),
+        headers: { "Content-Range" => "bytes #{first}-#{last}/#{ZIP.bytesize}" } }
+    end
+  end
+
+  def test_a_fresh_signed_redirect_is_reused
+    stub_redirecting
+    Dir.mktmpdir do |dir|
+      assert_equal 6, sync(dir).kept
+    end
+    assert_requested :get, URL, times: 1
+    assert_requested :get, MIRROR, times: 9
+  end
+
+  def test_a_stale_signed_redirect_is_resolved_again
+    stub_redirecting
+    now = 0.0
+    clock = -> { now += Nabu::ZipRangeFetch::REDIRECT_REUSE_SECONDS }
+    Dir.mktmpdir do |dir|
+      sync(dir, clock: clock)
+    end
+    assert_requested :get, URL, times: 9
+  end
+
+  def test_a_refused_signed_redirect_falls_back_to_the_original_url
+    stub_redirecting(mirror_refuses: [3])
+    pauses = []
+    Dir.mktmpdir do |dir|
+      assert_equal 6, sync(dir, sleeper: ->(seconds) { pauses << seconds }).kept
+    end
+    assert_requested :get, URL, times: 2
+    assert_empty pauses, "an expired signature is re-resolved at once, not backed off"
+  end
+
   def test_a_corrupt_member_fails_its_crc
     corrupt = ZIP.dup
     entry = Nabu::ZipReader.new(ZIP).entries.find { |e| e.name.end_with?("LICENSE.md") }

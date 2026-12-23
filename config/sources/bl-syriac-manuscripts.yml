@@ -1,0 +1,26 @@
+bl-syriac-manuscripts:   # 02-sources row 610
+  adapter: Nabu::Adapters::BlSyriacManuscripts
+  adopted: "2026-12-23"
+  axes: [syriac]
+  wired: true   # first sync verified 2026-12-23
+  sync_policy: manual   # an edition project, edited in batches; re-sync on a phase's word
+  # The Digital Wright — Syriac Manuscripts in the British Library: A New
+  # Digital Edition of Wright's Catalogue (Syriaca.org, bl.syriac.uk), as
+  # TEI in github.com/srophe/britishLibrary-data, data/tei/: one record
+  # per manuscript after William Wright's catalogue (1870–72), with the
+  # Syriac rubrics, incipits, colophons and scribal notes he quoted.
+  # Document = record (577; msParts, contents, hands, dates, places,
+  # Wright's entry and taxonomy in metadata); passage = one Syriac-script
+  # quotation (rubric, final rubric, incipit, explicit, colophon, quote),
+  # syc, or ara-Syrc for Garshuni. One sparse GitFetch clone over data/tei;
+  # the editors' oXygen project file there skips by rule.
+  # LICENCE: per record, verbatim: "Distributed under a Creative Commons
+  # Attribution 3.0 Unported License" (<licence
+  # target="http://creativecommons.org/licenses/by/3.0/">) → attribution;
+  # the repository's GPL-3.0 covers its application code.
+  # EXPECT: 577 documents, 1 skipped by rule (BL-data.xpr), 0
+  # unrecognized. Passages: of the order of 10,000–13,000 (a 21-record
+  # sample parsed 1,224, one of them 861; the other 20 average 18).
+  # Probe `nabu show urn:nabu:bl-syriac-manuscripts:1` (Add. 12133, the
+  # Estrangela Exodus of the early 8th century) and `nabu search
+  # "ܢܘܗܪ̈ܐ ܕܟܬܒܐ ܕܦܪܕܝܣܐ" --source bl-syriac-manuscripts` (Add. 17175).

@@ -7,6 +7,26 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-12-23 (twentieth cut)** — the three 2026-12-23
+  entries: the isolates and small families (Yeniseian, Yukaghir, Nivkh,
+  Ainu, Chukchi, Burushaski, Kusunda, Haida and others), the Ryukyuan,
+  Khitan and Jurchen nodes, Old and Classical Manchu, ghc Classical
+  Gaelic between mga and ga/gd, nwx Middle Newar between nwc (narrowed
+  to [1100, 1500]) and new, hr:old and hr/kaj, the Pazand variety
+  pal/pazand, bnt:pro; the Uralic family at branch grain (Finnic, Sámi,
+  Mordvin, Mari, Permic, Ob-Ugric and Samoyedic nodes) with the Finnish,
+  Estonian, Hungarian and Old Permic stages; and the missing ladder rungs
+  (egy:arc, cop:old, ban:old, te:mid, sga:arch, mr:mid, ca:old, os:old,
+  zho:lhan, ota:mid, ota:new) with Nobiin under Old Nubian. The library
+  side: the EEBO Gaelic books take ghc and the CAB Pazand blocks
+  pal/pazand by override, and the DACON texts are placed on the Newar
+  ladder by century. 381 → 453 anchors, 207 → 232 stages, 51 → 66
+  varieties, 320 → 348 codemap rows. Copied verbatim from
+  canonical/nabu-lects (commit `ceca17ac42ee`, `main`). `lects.yml`
+  512,460 B, sha256
+  `3480e601bdb597641d8ef1aac67f3ce68989ca09ccb3cc7eaf4577b9d02de66d`;
+  `codemap.yml` 23,947 B, sha256
+  `c29c0dd37be84aea14b0c4ffcd21898dfd14cc08042ff4633b83b51ca777062c`.
 - **Retrieved 2026-12-23 (nineteenth cut)** — the 2026-12-20 entry
   (tir Tigrinya and tig Tigre under sem; codemap zsm → ms, ti → tir)
   and the 2026-12-21 entry: the Hittite stages hit:old, hit:mid and

@@ -1,4 +1,4 @@
-su-wikisource:   # P140, 02-sources row 286
+su-wikisource:   # P140, 02-sources row 300
   adapter: Nabu::Adapters::SuWikisource
   adopted: "2026-10-21"
   axes: [sea]

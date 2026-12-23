@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 313, lect.size,
+    assert_equal 381, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -662,7 +662,32 @@ class PosturesTest < Minitest::Test
                  "(identity) ADDED: 311→315; titus-manichaica (pal → pal/man), eebo-tcp (roa → xno) " \
                  "and old-serbian-diac (srp → sr:old) RETIRE — their override rows machine-posture " \
                  "them, the registry having minted the nodes 2026-12-21: 315→312; lnb-newspapers " \
-                 "ADDED — dates (de, staged de:new by the issues' years): 312→313"
+                 "ADDED — dates (de, staged de:new by the issues' years): 312→313; dacon (identity) " \
+                 "RETIRES — the dacon-newar-* rules place its texts on the Newar ladder the registry " \
+                 "minted 2026-12-23: 313→312; " \
+                 "bl-syriac-manuscripts ADDED — identity (syc and ara-Syrc per quotation): 312→313; kw-wikisource " \
+                 "ADDED — identity per work (oco/cnx/kw, the registry's Cornish nodes): 313→314; okinawa-go-jiten " \
+                 "ADDED — identity ryu (the Shuri dictionary of 1963, bare Okinawan anchor): 314→315; ecg ADDED — " \
+                 "dates (Georgian/Armenian by the registry bands, the rest staged by date): 315→316; " \
+                 "mitra-parallel ADDED — codemap (lzh → zho/lit; san and xct bare): 316→317; kytexts (yux), " \
+                 "nivkh-corpus (niv) and leeainu (ain; Sakhalin rows → ain-sak) ADDED — identity — and " \
+                 "northperulex ADDED — pending on a South American package (sai + the isolate anchors): " \
+                 "317→321; forty-six Wiktionary " \
+                 "shelves ADDED (Ethiopic, Sabaic, Old Khmer, Irish, Welsh, six reconstruction rungs, the " \
+                 "isolates and the Uralic languages) — 31 identity, 15 codemap: 321→367; vnsk ADDED — " \
+                 "dates (fi, staged fi:emod by the texts' years): 367→368; agricola ADDED — " \
+                 "dates (fi, staged fi:old by the works' years): 368→369; skvr ADDED — identity " \
+                 "(the place key sets krl/olo/lud/vep/fi, Ingria urj-fin declared coarse) and erab ADDED — " \
+                 "codemap (et, the South Estonian parishes vro → et/vro): 369→371; liv4ever " \
+                 "ADDED — identity (bare liv): 371→372; giellalt-corpus ADDED — identity (each file's own " \
+                 "Sámi, Meänkieli or Kven anchor): 372→373; hgds ADDED — dates " \
+                 "(hu, staged hu:old/hu:mid by the codices' dates): 373→374; omagyar ADDED — dates " \
+                 "(hu, the minor texts, letters and New Testaments by their dates): 374→375; " \
+                 "inel-kamas ADDED — identity xas (the Kamas corpus, one language): 375→376; " \
+                 "inel-enets ADDED — identity enf/enh per text (the coma's own codes): 376→377; " \
+                 "inel-nganasan ADDED — identity nio (dialects stay a facet): 377→378; " \
+                 "paasonen-mw, mordvin-folk-poetry and erzya-nt-1821 ADDED — identity (myv, mdf and the " \
+                 "Mordvin group where a volume marks neither): 378→381"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -885,6 +910,40 @@ class PosturesTest < Minitest::Test
     # xno, sr:old) machine-posture all three: identity 221→219, pending 2→1.
     # lnb-newspapers joins dates (de on every issue; the issues of 1802–1900
     # stage onto de:new by their years, the delpher-newspapers shape): 51→52.
-    assert_equal({ "dates" => 52, "codemap" => 41, "identity" => 219, "pending" => 1 }, by_posture)
+    # dacon leaves identity — the dacon-newar-* century rules onto the
+    # registry's nwx and new machine-posture it: identity 219→218.
+    # bl-syriac-manuscripts joins identity (syc and ara-Syrc per quotation): 219→220.
+    # kw-wikisource joins identity (each work's registry node — oco, cnx, kw;
+    # Late Cornish declared coarse): 219→220.
+    # okinawa-go-jiten joins identity (ryu, the Shuri dictionary of 1963 on
+    # the bare Okinawan anchor): 219→220.
+    # ecg joins dates (Georgian dated inside the Old Georgian band reads oge,
+    # Armenian xcl/axm by the registry bands; later Georgian stages onto
+    # ka:mid by date): 52→53.
+    # mitra-parallel joins codemap (the aligned corpus's lzh side → zho/lit,
+    # the cbeta precedent; its san and xct sides stand bare): 41→42.
+    # kytexts (yux) and nivkh-corpus (niv) join identity: 219→221.
+    # kytexts (yux), nivkh-corpus (niv) and leeainu (ain) join identity: 219→222;
+    # northperulex joins pending on a South American package (sai + isolate anchors): 1→2.
+    # Forty-six Wiktionary shelves join: 31 on their registry anchor
+    # (identity), 15 through the shared code table (gle/cym/eus/hun onto
+    # the two-letter anchors, vro/mns-nor/yrk-tun onto varieties, eight
+    # reconstruction rungs onto their :pro stages): identity 224→255,
+    # codemap 42→57.
+    # vnsk joins dates (fi on every text; 1810–1880 stages onto fi:emod by
+    # the texts' years, the vks shape): 53→54. agricola joins dates (fi on
+    # every work; 1543–1552 stages onto fi:old): 54→55.
+    # skvr joins identity (the place key sets the code): 255→256; erab joins
+    # codemap (et, its South Estonian parishes vro → et/vro): 57→58.
+    # liv4ever joins identity (bare liv — modern written Livonian): 256→257.
+    # giellalt-corpus joins identity (each file's own Sámi, Meänkieli or Kven
+    # anchor; the historical folders declared coarse): 257→258.
+    # hgds joins dates (hu on every codex; hu:old to 1526, hu:mid after, by
+    # each codex's printedDate): 55→56; omagyar joins dates likewise (the
+    # minor texts, letters and New Testaments): 56→57.
+    # inel-kamas joins identity (xas, every text of the corpus Kamas): 258→259.
+    # inel-enets joins identity (enf/enh per text, both real anchors): 259→260.
+    # inel-nganasan joins identity (nio; Avam/Vadeyev ride as a facet): 260→261.
+    assert_equal({ "dates" => 57, "codemap" => 58, "identity" => 264, "pending" => 2 }, by_posture)
   end
 end

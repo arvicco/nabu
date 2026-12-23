@@ -1,0 +1,104 @@
+[
+    {
+        "source": "facebook",
+        "sentences": [
+            {
+                "en": "Best wishes to our dear colleague, researcher of Estonian, Latvian and also Livonian language contacts Lembit Vaba on the occasion of receiving the Latvian and Estonian Ministries of foreign affairs Language prize!",
+                "liv": "Pǟgiņ vȯnnõ mäd kolēgõn, ēsti, leț ja ka līvõ kīel kontaktõd tuņšlijizõn Lembit Vaban, kis tämpõ sai Lețmō ja Ēstimō Uļļiztažād ministrijd Kīel ovpālka!",
+                "et": "Palju õnne meie kolleegile, eesti, läti ja ka liivi keele kontaktide uurijale Lembit Vabale Läti ja Eesti Välisministeeriumite Keele auhinna saamise puhul!",
+                "lv": "Daudz laimes mūsu kolēģim, igauņu, latviešu un arī lībiešu valodas kontaktu pētniekam Lembitam Vabam, kurš šodien saņēmis Latvijas un Igaunijas Ārlietu ministriju Valodu balvu!"
+            },
+            {
+                "en": "Greetings to the president elect of the Republic of Estonia Alar Karis – former rector of the University of Tartu, who being the director of the Estonian National museum is also a keeper of the Livonian heritage!",
+                "liv": "Tēriņtõm ūdtõ Ēstimō prezidentõ Alar Karis – kunāgizt Tartu Iļīzskūol rektōrt, kis paldīņ, Ēstimō Rov muzej direktōr vȯlds vȱidab līvõd pierādõkst!",
+                "et": "Tervitame vastvalitud Eesti presidenti – Alar Karist – kunagist Tartu Ülikooli rektorit, kes praegu Eesti Rahva muuseumi direktorina on endiselt ka liivi pärandi hoidja!",
+                "lv": "Sveicam jauno Igaunijas prezidentu Alaru Karisu – kādreizējo Tartu Universitātes rektoru, kurš patlaban, būdams Igaunijas nacionālā muzeja direktors, glabā lībiešu mantojumu!"
+            }
+        ]
+    },
+    {
+        "source": "livones.net",
+        "sentences": [
+            {
+                "en": "Welcome to livones.net – the livonian culture, language, and history portal!",
+                "liv": "VȮLGID TĒRIŅTÕD LĪVÕ KULTŪR KĪEL JA ISTŌRIJ PORTĀLS LIVONES.NET!",
+                "et": "Tere tulemast liivi kultuuri, keele ja ajaloo portaali livones.net!",
+                "lv": "Esiet sveicināti lībiešu kultūras, valodas un vēstures portālā Livones.net!"
+            },
+            {
+                "en": "The Library section contains a collection of articles, links, and videos on Livonian topics grouped by category.",
+                "liv": "Tuoi tǟdzi jag um Vīļakub, kus ātõ īdskubs kērad, siḑīmõd ja video iļ līvõd.",
+                "et": "Teine tähtis osa on Raamatukogu, kus on ȭheskoos artiklid, lingid ja videod liivlaste kohta.",
+                "lv": "Sadaļā Krātuve apkopoti un sagrupēti raksti, saites un video par lībiešu tematiku."
+            }
+        ]
+    },
+    {
+        "source": "dictionary",
+        "sentences": [
+            {
+                "en": "Our children will have to look after them too when they’re old.",
+                "liv": "Mäd lapstõn um võtāmõst nänt vanstpēḑõn ka eņtš vȱidamiz alā.",
+                "et": "Meie lastel tuleb võtta nad vanast peast ka oma hooldada.",
+                "lv": "Mūsu bērniem vecumdienās jāņem viņi arī savā aprūpē."
+            },
+            {
+                "en": "He’s tried to avoid ordinary language.",
+                "liv": "Ta um kōļõn vȱidatõ irdist kīelstõ.",
+                "et": "Ta on püüdnud hoiduda tavalisest keelest.",
+                "lv": "Viņš ir centies izvairīties no parastas valodas."
+            }
+        ]
+    },
+    {
+        "source": "trilium",
+        "sentences": [
+            {
+                "en": "Epilogue",
+                "liv": "Lopāndõkssõnā",
+                "et": "Järelsõna",
+                "lv": "Pēcvārds"
+            },
+            {
+                "en": "Livonian is the ancient language of the indigenous people of Latvia that belongs among Finno-Ugric languages.",
+                "liv": "Līvõ kēļ um muini sūomõ-ugrõ kēļ, mis um perīņ Lețmōld.",
+                "et": "Liivi keel on soome-ugri keelte hulka kuuluv muistne Läti põliselanike keel.",
+                "lv": "Lībiešu valoda ir sena somugru saimei piederīga Latvijas pirmiedzīvotāju valoda."
+            }
+        ]
+    },
+    {
+        "source": "stalte",
+        "sentences": [
+            {
+                "en": "Latvia is our fatherland",
+                "liv": "Lețmō um mäd izāmō",
+                "et": "Läti on meie isamaa",
+                "lv": "Latvija ir mūsu tēvzeme"
+            },
+            {
+                "en": "Livonians, as many of them as there were, fought for freedom side by side with the Latvians.",
+                "liv": "Iļ täm vabām võikslizt ka līvlizt, mits nēḑi vȯļ, kubs lețliztõks.",
+                "et": "Vabaduse eest võitlesid koos lätlastega ka liivlased, nii palju kui neid oli.",
+                "lv": "Par tās brīvību cīnījās arī lībieši, cik daudz nu to bija, kopā ar latviešiem."
+            }
+        ]
+    },
+    {
+        "source": "esuka",
+        "sentences": [
+            {
+                "en": "Abstract.",
+                "liv": "Kubbõvõttõks.",
+                "et": "Kokkuvõte.",
+                "lv": "Anotācija."
+            },
+            {
+                "en": "Valter Lang: Early Finnic-Baltic contacts as evidenced by archaeological and linguistic data.",
+                "liv": "Valter Lang: Vāldamiersūomlizt–baltõd siḑmõd arheolōgij ja kīel tīetõkst pūoj pǟl.",
+                "et": "Valter Lang: Läänemeresoome–balti kontaktid arheoloogiliste ja keeleliste andmete alusel.",
+                "lv": "Valter Lang: Baltijas somu un baltu agrīnie kontakti, par ko liecina arheoloģiskie un lingvistiskie dati."
+            }
+        ]
+    }
+]

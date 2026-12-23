@@ -1,7 +1,7 @@
 uralex:
   adapter: Nabu::Adapters::Uralex
   adopted: "2026-11-13"
-  axes: [etym]
+  axes: [etym, uralic]
   wired: true    # first sync 2026-11-13: +3,792 sets / 9,614 reflexes.
                  # Expected: 3,792 entries / 9,614 reflex rows (2,180
                  # loan-flagged); raw/ skipped by rule.

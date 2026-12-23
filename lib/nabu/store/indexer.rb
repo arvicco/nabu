@@ -4,6 +4,7 @@ require "json"
 
 require_relative "../normalize"
 require_relative "../lemma_keys"
+require_relative "../eta"
 
 module Nabu
   module Store
@@ -364,6 +365,14 @@ module Nabu
       # (1200 against the hard cap of 2000), shared with the health gauges.
       GOVERNOR_LEVEL_LIMIT = 8
 
+      # The full rebuild's sub-stages after the passage pass, in run order —
+      # each announced by name and position (rebuild!), so a long silent
+      # step is named on the line that waits for it.
+      AFTER_PASSAGES = ["char postings", "lemma-table indexes", "lemma frequencies", "lemma surface forms",
+                        "trigram lane", "cjk bigram lane", "character coverage", "sign coverage",
+                        "alignment refs", "reflex roots", "clarify lane", "translations lane", "token-gloss lane",
+                        "annotations lane", "gloss-lines lane", "meaning lane"].freeze
+
       # == P111-1b — the transaction shape and the slice-pending marker
       #
       # MEASURED crash (2026-10-01, the first at-scale bulk run): the slice
@@ -720,9 +729,15 @@ module Nabu
       # BEFORE the frequency census, so lemma_frequencies counts silver
       # rows wholesale. +lemma_filter_slugs+ names the sources under the
       # epigraphy dictionary filter (sources.yml `lemma_dictionary_filter`).
+      # +narrate+ (the rebuild commands, which announce "fulltext index"
+      # first) names each source as the passage pass reaches it and each
+      # sub-stage after the passages by name and position; a sync's
+      # first build of the index stays quiet.
       def rebuild!(catalog:, fulltext:, alignments: nil, fuzzy_slugs: nil, cjk_slugs: nil,
                    lemma_tiers: nil, profile: nil, sign_list: nil, progress: nil, lemma_shelf: nil,
-                   lemma_filter_slugs: nil) # rubocop:disable Lint/UnusedMethodArgument -- since 2026-08-29 the full path no longer projects (filter slugs ride the owner-fired apply); kept for caller stability
+                   lemma_filter_slugs: nil, # rubocop:disable Lint/UnusedMethodArgument -- since 2026-08-29 the full path no longer projects (filter slugs ride the owner-fired apply); kept for caller stability
+                   narrate: false)
+        teller = (progress if narrate)
         fulltext.drop_table?(TABLE)
         fulltext.drop_table?(LEMMA_TABLE)
         fulltext.drop_table?(CHAR_POSTINGS_TABLE)
@@ -743,9 +758,12 @@ module Nabu
         timed(profile, :fts_lemma) do
           fulltext.transaction do
             count, _lemmas, chars = insert_passage_batches(fulltext, live_passages(catalog), tiers,
-                                                           source_slugs(catalog), progress: progress)
+                                                           source_slugs(catalog), progress: progress,
+                                                                                  name_sources: narrate)
+            announce_after_passages(teller, "char postings")
             write_char_postings(fulltext, chars, stamp_class: true)
           end
+          announce_after_passages(teller, "lemma-table indexes")
           # P36-2: the lemma table was created BARE (create_lemma_table); build
           # its three B-tree indexes now, in one sorted pass over the populated
           # table, rather than maintaining them incrementally across millions of
@@ -767,67 +785,90 @@ module Nabu
           # P42-1: the corpus lemma-frequency census, one grouped INSERT-SELECT
           # over the now-indexed lemma table (vocab's denominator + etym's
           # per-reflex counts read it instead of re-aggregating per query).
+          announce_after_passages(teller, "lemma frequencies")
           LemmaFrequencies.rebuild!(fulltext)
           # The lemma surface-form table (Store::LemmaForms), from the
           # same freshly-built lemma rows.
+          announce_after_passages(teller, "lemma surface forms")
           LemmaForms.rebuild!(fulltext)
         end
         timed(profile, :trigram) do
+          announce_after_passages(teller, "trigram lane")
           rebuild_trigram!(catalog: catalog, fulltext: fulltext, fuzzy_slugs: Array(fuzzy_slugs))
         end
         # P93-3: the CJK bigram lane — its own scoped streaming pass, the
         # trigram precedent exactly.
         timed(profile, :cjk) do
+          announce_after_passages(teller, "cjk bigram lane")
           rebuild_cjk!(catalog: catalog, fulltext: fulltext, cjk_slugs: Array(cjk_slugs), progress: progress)
         end
         # P72-1: the coverage index — its own streaming pass (the trigram
         # precedent), AFTER the postings exist (the rarity ranks read them).
         timed(profile, :passage_chars) do
+          announce_after_passages(teller, "character coverage")
           rebuild_passage_chars!(catalog: catalog, fulltext: fulltext)
         end
         # P77-r16: the sign twins — two bounded passes over SIGN_SOURCES
         # only; a nil sign_list (no osl) builds nothing, honestly.
         timed(profile, :passage_signs) do
+          announce_after_passages(teller, "sign coverage")
           rebuild_sign_coverage!(catalog: catalog, fulltext: fulltext, sign_list: sign_list,
                                  progress: progress)
         end
         timed(profile, :alignment) do
+          announce_after_passages(teller, "alignment refs")
           AlignmentIndexer.rebuild!(catalog: catalog, fulltext: fulltext, registry: alignments)
         end
         # The cognate root closure (P15-3) rebuilds AFTER passage_lemmas: its
         # gold-language scope and suppression stats are snapshots of the lemma
         # table built moments ago in this same pass, so the two can never drift.
         timed(profile, :reflex) do
+          announce_after_passages(teller, "reflex roots")
           ReflexRootsIndexer.rebuild!(catalog: catalog, fulltext: fulltext)
         end
         # The clarify lane (nabu_clarify): titles/sources/headwords/places,
         # a catalog-only pass over names — no passage text. Each tail lane
         # below is a profiled corpus sub-stage of its own (the "fulltext
         # index" umbrella sums them, Rebuild::INDEX_ETA_STAGES).
+        announce_after_passages(teller, "clarify lane")
         timed(profile, :clarify) { rebuild_clarify!(catalog: catalog, fulltext: fulltext) }
         # The translations lane (annotation-held translations,
         # Store::TranslationIndex): a scoped pass over the registry's
         # sources.
+        announce_after_passages(teller, "translations lane")
         timed(profile, :translations) { TranslationIndex.rebuild!(catalog: catalog, fulltext: fulltext) }
         # The token-gloss lane (Store::GlossIndex): a scoped pass over the
         # TokenGlosses sources.
+        announce_after_passages(teller, "token-gloss lane")
         timed(profile, :glosses) { GlossIndex.rebuild!(catalog: catalog, fulltext: fulltext) }
         # The annotations lane (Store::AnnotationIndex — declared
         # searchable annotation layers): a scoped pass over the
         # AnnotationKeys sources.
+        announce_after_passages(teller, "annotations lane")
         timed(profile, :annotations) { AnnotationIndex.rebuild!(catalog: catalog, fulltext: fulltext) }
         # The gloss-lines lane (Store::GlossLineIndex — passage-grain
         # content search of the token glosses): a scoped pass over the
         # declared gloss sources.
+        announce_after_passages(teller, "gloss-lines lane")
         timed(profile, :gloss_lines) { GlossLineIndex.rebuild!(catalog: catalog, fulltext: fulltext) }
         # The meaning lane (Store::MeaningIndex — one row per dictionary
         # entry over its gloss and leading senses): a pass over the
         # dictionary-bearing sources.
+        announce_after_passages(teller, "meaning lane")
         timed(profile, :meaning) { MeaningIndex.rebuild!(catalog: catalog, fulltext: fulltext) }
         # P87-3: the reference path stamps every stage at its current
         # derivation version — the incremental path's comparison baseline.
         stamp_stages!(fulltext)
         count
+      end
+
+      # One sub-stage after the passage pass, by name and position
+      # (AFTER_PASSAGES).
+      def announce_after_passages(progress, name)
+        return if progress.nil?
+
+        step = AFTER_PASSAGES.index(name) || raise(ArgumentError, "not a sub-stage after the passages: #{name}")
+        progress.stage("fulltext index — after the passages, step #{step + 1} of #{AFTER_PASSAGES.size}: #{name}")
       end
 
       # Fold a corpus-wide index sub-stage's wall time into +profile+, or just
@@ -934,7 +975,11 @@ module Nabu
       # counts onto the still-open parse+load stage.
       # +fts: false+ (the shadow path, SHADOW_TABLE note) skips each batch's
       # passages_fts half — the swapped-in shadow already holds those rows.
-      def insert_passage_batches(fulltext, dataset, tiers, slugs = nil, progress: nil, fts: true, ledger: nil)
+      # +name_sources+ (the full rebuild's pass, which reads the library
+      # source by source) announces each source as its first row is
+      # written; a sync's slice announces its own source already.
+      def insert_passage_batches(fulltext, dataset, tiers, slugs = nil, progress: nil, fts: true, ledger: nil,
+                                 name_sources: false)
         with_language = fts_language_column?(fulltext)
         with_source = slugs && fts_source_column?(fulltext) ? slugs : nil
         contentless = fts_contentless?(fulltext)
@@ -944,7 +989,9 @@ module Nabu
         chars = Hash.new(0)
         governor = (fts_governor(fulltext, TABLE, progress: progress, ledger: ledger) if fts)
         with_shas = contentless && fulltext.table_exists?(ROW_SHAS_TABLE)
+        named = nil
         dataset.each_slice(BATCH_SIZE) do |batch|
+          named = name_passage_sources(progress, batch, slugs, count, named) if name_sources && progress
           if fts
             fulltext[TABLE].multi_insert(
               batch.map do |row|
@@ -964,6 +1011,21 @@ module Nabu
           governor&.tick!
         end
         [count, lemma_count, chars]
+      end
+
+      # Announce every source whose first row is in +batch+ ("fulltext
+      # index — passages of <slug>, from passage <n>"), +written+ rows
+      # before it; returns the source id of the batch's last row.
+      def name_passage_sources(progress, batch, slugs, written, named)
+        batch.each_with_index do |row, index|
+          source_id = row.fetch(:source_id)
+          next if source_id == named
+
+          named = source_id
+          slug = slugs&.fetch(source_id, nil) || "source #{source_id}"
+          progress.stage("fulltext index — passages of #{slug}, from passage #{Nabu::Eta.commas(written + index + 1)}")
+        end
+        named
       end
 
       # One passage's contribution to the char postings: each DISTINCT

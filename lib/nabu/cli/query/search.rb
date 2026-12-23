@@ -149,10 +149,12 @@ module Nabu
       token count and first attestation. Words AND, "phrase", word* prefix;
       case- and diacritic-insensitive (konig finds König). Composes with
       --lang/--source/--axis/--license/--limit only; built by the reference
-      rebuild (or `bundle exec rake index:glosses`). With --lang, a closing
-      line adds the DICTIONARY headwords defined with WORD (the ORACC
-      glossaries' guide words and senses among them: malku for "king");
-      `nabu define --meaning WORD --lang L` lists them in full.
+      rebuild (or `bundle exec rake index:glosses`). A closing line adds
+      the DICTIONARY headwords defined with WORD (the ORACC glossaries'
+      guide words and senses among them: malku for "king") — of --lang, or
+      without it of every language, from the best-ranked entries of the
+      meaning index; `nabu define --meaning WORD [--lang L]` lists them in
+      full.
 
       GLOSS LINES (--gloss-lines QUERY): the CONTENT search of those same
       token glosses, one hit per PASSAGE. Each passage's glosses are read
@@ -213,6 +215,15 @@ module Nabu
       never quietly searched as something else. Suffix and infix fragments
       work with --fuzzy over the documentary sources only. Regular
       expressions are not supported. Abbreviation dots (D.M.) stay text.
+
+      DATE WINDOW (--from/--to/--century): signed historical years, BCE
+      negative, no year 0. A document dated by a range answers a window the
+      range overlaps. A date with one bound only ("not after 325 CE", "not
+      before 1500") answers only a window that reaches that bound — 325 CE
+      is inside --from 300 --to 400 and --from -500, never inside --from
+      -500 --to -300 or --to -300 — so a window never returns a text whose
+      one known date lies outside it. The footer says how many documents a
+      window left out this way. Undated documents fall out of any window.
 
       DATE BASIS (--date-basis CLASS[,CLASS...]): keep only documents whose
       PRIMARY date — the one `nabu show` renders — is of the named class:
@@ -537,176 +548,189 @@ module Nabu
                            "search only)"
     display_option
     def search(query = nil)
-      query = query.to_s.strip
-      by_work_conflicts!(query) if options[:by_work]
-      if options[:similar]
-        similar_lane_conflicts!(query)
+      @date_window_read = false
+      search_page(query)
+      say_window_left_out(**window_note_filters) if @date_window_read
+    end
+
+    no_commands do
+      # The search command proper: every mode's dispatch and page. The
+      # command wrapper adds the window's left-out footer
+      # (#say_window_left_out) after any mode that read the date window.
+      def search_page(query)
+        query = query.to_s.strip
+        by_work_conflicts!(query) if options[:by_work]
+        if options[:similar]
+          similar_lane_conflicts!(query)
+          display_mode
+          return similar_search(options[:similar])
+        end
+        query = betacode_input(query) if options[:betacode]
         display_mode
-        return similar_search(options[:similar])
-      end
-      query = betacode_input(query) if options[:betacode]
-      display_mode
-      date_basis_filter
-      count_conflicts!(query) if options[:count]
-      return gloss_search(options[:gloss]) if options[:gloss] && !options[:lemma] && query.empty?
-      return translations_search(query) if options[:translations]
-      return annotations_search(query) if options[:annotations]
-      return gloss_lines_search(query) if options[:gloss_lines]
+        date_basis_filter
+        count_conflicts!(query) if options[:count]
+        return gloss_search(options[:gloss]) if options[:gloss] && !options[:lemma] && query.empty?
+        return translations_search(query) if options[:translations]
+        return annotations_search(query) if options[:annotations]
+        return gloss_lines_search(query) if options[:gloss_lines]
 
-      sort_conflicts! if options[:sort]
-      if options[:fuzzy] && (options[:near] || options[:lemma] || options[:morph])
-        raise Thor::Error, "search: --fuzzy is literal substring matching — it does not combine " \
-                           "with --lemma/--near/--morph"
-      end
-      if (options[:meter] || options[:meter_pattern]) &&
-         (options[:near] || options[:lemma] || options[:fuzzy] || char_filter_options?)
-        raise Thor::Error, "search: --meter/--meter-pattern filter the meter enrichment layer and " \
-                           "compose with plain text search or a term-less browse only — not " \
-                           "--lemma/--near/--fuzzy or the character-structure filters"
-      end
-      if options[:gold_only] && (!options[:lemma] || options[:near])
-        raise Thor::Error, "search: --gold-only filters the lemma tier — it requires --lemma " \
-                           "(and does not compose with --near)"
-      end
-      if options[:gloss] && (!options[:lemma] || options[:near] || options[:gloss].strip.empty?)
-        raise Thor::Error, "search: --gloss WORD filters lemma attestations by upstream's token gloss — " \
-                           "it needs a word and requires --lemma (and does not compose with --near); " \
-                           "--gloss WORD alone, with no query, searches the glosses across lemmas"
-      end
-      if options[:exact] && (options[:fuzzy] || options[:near] || options[:lemma] || options[:morph])
-        raise Thor::Error, "search: --exact is glyph-literal substring matching over the plain " \
-                           "text query — it does not combine with --fuzzy/--near/--lemma/--morph"
-      end
-      if options[:exact] && char_filter_options?
-        raise Thor::Error, "search: --exact is a word-level glyph-literal filter — it does not " \
-                           "combine with the character-structure filters (--radical/--strokes/--char-component)"
-      end
-      if options[:word] && (options[:fuzzy] || options[:near] || options[:lemma] || options[:morph] ||
-                            char_filter_options?)
-        raise Thor::Error, "search: --word is a whole-word filter over the plain text query — it " \
-                           "composes only with --exact, not --fuzzy/--near/--lemma/--morph or the " \
-                           "character-structure filters"
-      end
-      if options[:word] && (msg = Nabu::Query::Search.word_refusal_for(query))
-        raise Thor::Error, "search: #{msg}"
-      end
-      if options[:words] && (query.empty? || options[:fuzzy] || options[:near] || options[:lemma] ||
-                             options[:morph] || options[:exact] || options[:word] || char_filter_options?)
-        raise Thor::Error, "search: --words is the Tibetan word-grain filter over the plain text " \
-                           "query — it needs a text query and does not combine with --exact/--word/" \
-                           "--fuzzy/--near/--lemma/--morph or the character-structure filters"
-      end
-      if options[:lect] && (options[:fuzzy] || char_filter_options?)
-        raise Thor::Error, "search: --lect filters the lect-resolution layer and composes with " \
-                           "text search, --lemma, --near or a term-less browse — not --fuzzy or the " \
-                           "character-structure filters"
-      end
-
-      if options[:charset]
-        if options[:fuzzy] || options[:near] || options[:lemma] || options[:morph] ||
-           options[:exact] || options[:word] || options[:words] || char_filter_options? ||
-           options[:signset]
-          raise Thor::Error, "search: --charset is the coverage filter over whole passages — it " \
-                             "composes with a plain text query and --lang/--license/--source only"
+        sort_conflicts! if options[:sort]
+        if options[:fuzzy] && (options[:near] || options[:lemma] || options[:morph])
+          raise Thor::Error, "search: --fuzzy is literal substring matching — it does not combine " \
+                             "with --lemma/--near/--morph"
         end
-        return graded_search(query)
-      end
-      if options[:signset]
-        if query || options[:fuzzy] || options[:near] || options[:lemma] || options[:morph] ||
-           options[:exact] || options[:word] || options[:words] || char_filter_options?
-          raise Thor::Error, "search: --signset is the sign-coverage filter over whole ATF passages " \
-                             "— it composes with --max-foreign and --lang/--license/--source only"
+        if (options[:meter] || options[:meter_pattern]) &&
+           (options[:near] || options[:lemma] || options[:fuzzy] || char_filter_options?)
+          raise Thor::Error, "search: --meter/--meter-pattern filter the meter enrichment layer and " \
+                             "compose with plain text search or a term-less browse only — not " \
+                             "--lemma/--near/--fuzzy or the character-structure filters"
         end
-        return sign_graded_search
-      end
-      if options[:max_foreign].to_i.positive?
-        raise Thor::Error, "search: --max-foreign only accompanies --charset or --signset"
-      end
-
-      if char_filter_options?
-        if options[:fuzzy] || options[:near] || options[:lemma] || options[:morph]
-          raise Thor::Error, "search: the character filters (--radical/--strokes/--char-component) are " \
-                             "character-level structure search — they do not combine with the word-level " \
-                             "--lemma/--near/--fuzzy/--morph (they compose with a plain text query)"
+        if options[:gold_only] && (!options[:lemma] || options[:near])
+          raise Thor::Error, "search: --gold-only filters the lemma tier — it requires --lemma " \
+                             "(and does not compose with --near)"
         end
-        return char_structured_search(query)
-      end
-      if options[:withdrawn]
-        if query.empty? || options[:fuzzy] || options[:near] || options[:lemma] || options[:morph] ||
-           options[:exact] || options[:word] || options[:words] || options[:scan] ||
-           char_filter_options? || options[:sign]
-          raise Thor::Error, "search: --withdrawn is the attic inspection — a plain text query " \
-                             "plus --limit only (the withdrawn set is small; filters would " \
-                             "overpromise)"
+        if options[:gloss] && (!options[:lemma] || options[:near] || options[:gloss].strip.empty?)
+          raise Thor::Error, "search: --gloss WORD filters lemma attestations by upstream's token gloss — " \
+                             "it needs a word and requires --lemma (and does not compose with --near); " \
+                             "--gloss WORD alone, with no query, searches the glosses across lemmas"
         end
-        return withdrawn_search(query)
+        if options[:exact] && (options[:fuzzy] || options[:near] || options[:lemma] || options[:morph])
+          raise Thor::Error, "search: --exact is glyph-literal substring matching over the plain " \
+                             "text query — it does not combine with --fuzzy/--near/--lemma/--morph"
+        end
+        if options[:exact] && char_filter_options?
+          raise Thor::Error, "search: --exact is a word-level glyph-literal filter — it does not " \
+                             "combine with the character-structure filters (--radical/--strokes/--char-component)"
+        end
+        if options[:word] && (options[:fuzzy] || options[:near] || options[:lemma] || options[:morph] ||
+                              char_filter_options?)
+          raise Thor::Error, "search: --word is a whole-word filter over the plain text query — it " \
+                             "composes only with --exact, not --fuzzy/--near/--lemma/--morph or the " \
+                             "character-structure filters"
+        end
+        if options[:word] && (msg = Nabu::Query::Search.word_refusal_for(query))
+          raise Thor::Error, "search: #{msg}"
+        end
+        if options[:words] && (query.empty? || options[:fuzzy] || options[:near] || options[:lemma] ||
+                               options[:morph] || options[:exact] || options[:word] || char_filter_options?)
+          raise Thor::Error, "search: --words is the Tibetan word-grain filter over the plain text " \
+                             "query — it needs a text query and does not combine with --exact/--word/" \
+                             "--fuzzy/--near/--lemma/--morph or the character-structure filters"
+        end
+        if options[:lect] && (options[:fuzzy] || char_filter_options?)
+          raise Thor::Error, "search: --lect filters the lect-resolution layer and composes with " \
+                             "text search, --lemma, --near or a term-less browse — not --fuzzy or the " \
+                             "character-structure filters"
+        end
+
+        if options[:charset]
+          if options[:fuzzy] || options[:near] || options[:lemma] || options[:morph] ||
+             options[:exact] || options[:word] || options[:words] || char_filter_options? ||
+             options[:signset]
+            raise Thor::Error, "search: --charset is the coverage filter over whole passages — it " \
+                               "composes with a plain text query and --lang/--license/--source only"
+          end
+          return graded_search(query)
+        end
+        if options[:signset]
+          if query || options[:fuzzy] || options[:near] || options[:lemma] || options[:morph] ||
+             options[:exact] || options[:word] || options[:words] || char_filter_options?
+            raise Thor::Error, "search: --signset is the sign-coverage filter over whole ATF passages " \
+                               "— it composes with --max-foreign and --lang/--license/--source only"
+          end
+          return sign_graded_search
+        end
+        if options[:max_foreign].to_i.positive?
+          raise Thor::Error, "search: --max-foreign only accompanies --charset or --signset"
+        end
+
+        if char_filter_options?
+          if options[:fuzzy] || options[:near] || options[:lemma] || options[:morph]
+            raise Thor::Error, "search: the character filters (--radical/--strokes/--char-component) are " \
+                               "character-level structure search — they do not combine with the word-level " \
+                               "--lemma/--near/--fuzzy/--morph (they compose with a plain text query)"
+          end
+          return char_structured_search(query)
+        end
+        if options[:withdrawn]
+          if query.empty? || options[:fuzzy] || options[:near] || options[:lemma] || options[:morph] ||
+             options[:exact] || options[:word] || options[:words] || options[:scan] ||
+             char_filter_options? || options[:sign]
+            raise Thor::Error, "search: --withdrawn is the attic inspection — a plain text query " \
+                               "plus --limit only (the withdrawn set is small; filters would " \
+                               "overpromise)"
+          end
+          return withdrawn_search(query)
+        end
+        refuse_word_patterns!(query)
+        return count_search(query) if options[:count]
+        return sign_search(query) if options[:sign]
+        return scan_search(query) if options[:scan]
+        return fuzzy_search(query) if options[:fuzzy]
+        return proximity_search(query) if options[:near]
+        return lemma_search(query) if options[:lemma]
+        if options[:morph]
+          raise Thor::Error, "search: --morph requires --lemma (bare morphology search is out of scope)"
+        end
+        return browse_search if query.empty?
+
+        validate_license!(options[:license])
+        from, to = date_window
+        place = options[:place]
+        facets = facet_filters
+        loans = loans_filter
+        config = Nabu::Config.load
+        catalog = open_catalog(config)
+        fulltext = open_fulltext(config)
+        # Either half of the derived store missing means the corpus was never
+        # built/indexed; a search cannot run.
+        raise Thor::Error, "no index — run nabu sync or nabu rebuild" unless catalog && fulltext
+
+        require_timeline!(catalog) if from || to || place || options[:date_basis]
+        require_facets!(catalog) if facets
+        validate_source!(catalog, options[:source])
+        axis_names, axis_slugs = axis_membership(command: "search", config: config)
+        lects = require_lects!(config, options[:lect])
+
+        searcher = Nabu::Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto,
+                                           places: Nabu::Places.load_default(canonical_dir: config.canonical_dir))
+        limit = options[:limit].to_i
+        precedence = Nabu::Query::Precedence.phrase(query, options[:lang]) && !options[:exact] && !options[:word]
+        fetch = limit * [options[:by_work] ? BY_WORK_FETCH : 1,
+                         precedence ? Nabu::Query::Precedence::SEARCH_FETCH : 1].max
+        results = searcher.run(query, lang: options[:lang], license: options[:license],
+                                      limit: fetch,
+                                      from: from, to: to, place: place,
+                                      date_basis: date_basis_filter,
+                                      facets: facets, source: options[:source], sources: axis_slugs,
+                                      loans: loans, meter: options[:meter],
+                                      meter_pattern: options[:meter_pattern],
+                                      exact: options[:exact], word: options[:word], words: options[:words],
+                                      lect: options[:lect], script: options[:script],
+                                      within: within_filter)
+        copies = Nabu::Query::PassageCopies.new(catalog: catalog, fulltext: fulltext)
+        ranked = results
+        if precedence && searcher.rank_note.nil?
+          results = Nabu::Query::Precedence.search_order(results, query: query, lang: options[:lang], catalog: catalog,
+                                                                  copies: copies)
+        end
+        groups = by_work_groups(catalog, copies, results, limit) if options[:by_work]
+        results = groups ? groups.map(&:hit) : results.first(limit)
+        print_search_results(results, facets: facets, query: query, loans: loans, axis: axis_names,
+                                      incomplete: searcher.incomplete_hint, exact: options[:exact],
+                                      word: options[:word], rank_note: searcher.rank_note,
+                                      meter_note: searcher.meter_note, words_note: searcher.words_note,
+                                      place_note: searcher.place_note, groups: groups,
+                                      precedence: results.first&.urn != ranked.first&.urn)
+        print_display_footer
+      rescue Nabu::Error => e
+        # A malformed filter arg (--script shape) or a query-layer refusal —
+        # a clean stderr message and exit 1, never a backtrace.
+        raise Thor::Error, e.message
+      ensure
+        catalog&.disconnect
+        fulltext&.disconnect
       end
-      refuse_word_patterns!(query)
-      return count_search(query) if options[:count]
-      return sign_search(query) if options[:sign]
-      return scan_search(query) if options[:scan]
-      return fuzzy_search(query) if options[:fuzzy]
-      return proximity_search(query) if options[:near]
-      return lemma_search(query) if options[:lemma]
-      raise Thor::Error, "search: --morph requires --lemma (bare morphology search is out of scope)" if options[:morph]
-      return browse_search if query.empty?
-
-      validate_license!(options[:license])
-      from, to = date_window
-      place = options[:place]
-      facets = facet_filters
-      loans = loans_filter
-      config = Nabu::Config.load
-      catalog = open_catalog(config)
-      fulltext = open_fulltext(config)
-      # Either half of the derived store missing means the corpus was never
-      # built/indexed; a search cannot run.
-      raise Thor::Error, "no index — run nabu sync or nabu rebuild" unless catalog && fulltext
-
-      require_timeline!(catalog) if from || to || place || options[:date_basis]
-      require_facets!(catalog) if facets
-      validate_source!(catalog, options[:source])
-      axis_names, axis_slugs = axis_membership(command: "search", config: config)
-      lects = require_lects!(config, options[:lect])
-
-      searcher = Nabu::Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto,
-                                         places: Nabu::Places.load_default(canonical_dir: config.canonical_dir))
-      limit = options[:limit].to_i
-      precedence = Nabu::Query::Precedence.phrase(query, options[:lang]) && !options[:exact] && !options[:word]
-      fetch = limit * [options[:by_work] ? BY_WORK_FETCH : 1,
-                       precedence ? Nabu::Query::Precedence::SEARCH_FETCH : 1].max
-      results = searcher.run(query, lang: options[:lang], license: options[:license],
-                                    limit: fetch,
-                                    from: from, to: to, place: place,
-                                    date_basis: date_basis_filter,
-                                    facets: facets, source: options[:source], sources: axis_slugs,
-                                    loans: loans, meter: options[:meter],
-                                    meter_pattern: options[:meter_pattern],
-                                    exact: options[:exact], word: options[:word], words: options[:words],
-                                    lect: options[:lect], script: options[:script],
-                                    within: within_filter)
-      copies = Nabu::Query::PassageCopies.new(catalog: catalog, fulltext: fulltext)
-      ranked = results
-      if precedence && searcher.rank_note.nil?
-        results = Nabu::Query::Precedence.search_order(results, query: query, lang: options[:lang], catalog: catalog,
-                                                                copies: copies)
-      end
-      groups = by_work_groups(catalog, copies, results, limit) if options[:by_work]
-      results = groups ? groups.map(&:hit) : results.first(limit)
-      print_search_results(results, facets: facets, query: query, loans: loans, axis: axis_names,
-                                    incomplete: searcher.incomplete_hint, exact: options[:exact],
-                                    word: options[:word], rank_note: searcher.rank_note,
-                                    meter_note: searcher.meter_note, words_note: searcher.words_note,
-                                    place_note: searcher.place_note, groups: groups,
-                                    precedence: results.first&.urn != ranked.first&.urn)
-      print_display_footer
-    rescue Nabu::Error => e
-      # A malformed filter arg (--script shape) or a query-layer refusal —
-      # a clean stderr message and exit 1, never a backtrace.
-      raise Thor::Error, e.message
-    ensure
-      catalog&.disconnect
-      fulltext&.disconnect
     end
 
     # The flags `search --count` refuses (#count_conflicts!).
@@ -789,6 +813,7 @@ module Nabu
       # empty result), and --century is mutually exclusive with --from/--to.
       # Split note: also used by vocab --by-century and census; kept with its primary user.
       def date_window
+        @date_window_read = true
         if options[:century]
           if options[:from] || options[:to]
             raise Thor::Error, "date filter: --century is shorthand for --from/--to — use one or the other"
@@ -807,6 +832,42 @@ module Nabu
                              "(BCE years are negative — 300 BCE is -300, so -300 comes before -30)"
         end
         [from, to]
+      end
+
+      # The footer line naming the documents an active date window left out
+      # because their date has one bound only and it lies past the window on
+      # the side an infinite reading of the missing bound would have
+      # stretched across it (Query::OpenBounds, the
+      # CatalogJoin.window_match rule) — silent with
+      # no window or none left out. +filters+ are the document filters the
+      # page read (Query::OpenBounds#left_out); --lang is the document's.
+      # Split note: also used by concord, vocab --by-century and list.
+      def say_window_left_out(**filters)
+        from, to = date_window
+        return unless from || to
+
+        catalog = open_catalog(Nabu::Config.load)
+        return unless catalog
+
+        count = Nabu::Query::OpenBounds.new(catalog: catalog)
+                                       .left_out(from: from, to: to, lang: options[:lang], **filters)
+        return if count.zero?
+
+        say "note: #{commas(count)} #{count == 1 ? 'document' : 'documents'} left out: dated only " \
+            "\"not after\" a year past the window's end or \"not before\" a year ahead of its start " \
+            "(a one-bound date answers only a window that reaches it)"
+      ensure
+        catalog&.disconnect
+      end
+
+      # The document filters of the window's left-out footer, read from the
+      # options (the page's own document-grain filters).
+      def window_note_filters
+        axis = options[:axis].to_s.strip
+        sources = (axis_membership(command: "search", config: Nabu::Config.load)&.last unless axis.empty?)
+        { source: options[:source], sources: sources, license: options[:license], place: options[:place],
+          date_basis: date_basis_filter, facets: facet_filters, script: options[:script]&.strip&.downcase,
+          lect_target: options[:lect], within: (within_filter if options[:within]) }
       end
 
       # The parsed --date-basis class list (P122-1, Nabu::Query::DateBasis), or
@@ -2078,6 +2139,7 @@ module Nabu
         print_lemma_results(results, query: lemma, axis: axis_names, incomplete: searcher.incomplete_hint,
                                      place_note: searcher.place_note,
                                      undated: (searcher.undated_count if options[:sort]))
+        print_lemma_form_of_hint(lemma, catalog: catalog, fulltext: fulltext) if results.empty?
         print_display_footer
       rescue Nabu::Query::MorphFacets::Error, Nabu::Query::TokenGlosses::Error, Nabu::Error => e
         raise Thor::Error, "search: #{e.message}"
@@ -2178,6 +2240,22 @@ module Nabu
       # equivalence: a Latin key on a non-Latin passage, scholar-curated,
       # never attestation); the footer totals each non-gold share and names
       # the way out.
+      # A --lemma miss on a word that is no lemma but an inflected form
+      # (tulit): name the lemma(s) it is a form of from the precompiled form
+      # index (Query::FormOf) and the search to run instead. Silent when the
+      # word is itself one of the lemmas, or nothing carries the spelling.
+      def print_lemma_form_of_hint(lemma, catalog:, fulltext:)
+        found = Nabu::Query::FormOf.new(catalog: catalog, fulltext: fulltext).run(lemma, language: options[:lang])
+        return say("note: #{found.notes.last}") if found.status == :unindexed
+        return unless found.found?
+
+        candidates = found.others
+        return if candidates.empty?
+
+        say "#{lemma} is not a lemma here — it is a form of #{found.listing(candidates)}: " \
+            "nabu search --lemma #{candidates.first.lemma}#{" --lang #{options[:lang]}" if options[:lang]}"
+      end
+
       def print_lemma_results(results, query: nil, axis: nil, incomplete: nil, place_note: nil, undated: nil)
         if results.empty?
           say "no matches"

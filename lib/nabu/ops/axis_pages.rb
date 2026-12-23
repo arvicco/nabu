@@ -21,7 +21,8 @@ module Nabu
     #   * HOLDINGS counts (documents/passages/entries) are read live from the
     #     catalog and stamped with an AS-OF DATE, so they stay honest between
     #     regenerations and are never pinned (they drift by design). A source
-    #     with nothing synced says so.
+    #     with nothing synced says so; a feature module (kind: module, no
+    #     documents by design) states its declared function instead.
     #
     # The catalog is opened READ-ONLY; a missing catalog is not an error (the
     # holdings cells read "not built in this checkout"), so the generator runs
@@ -59,9 +60,12 @@ module Nabu
       # +fulltext_path+ (P105-5a) feeds the lemma shelf's holdings cell
       # (tier-silver rows live in the fulltext db); nil or absent file
       # degrades that one cell to "nothing held yet", honestly.
+      # +module_functions+ (ModuleFunctions): each feature module's
+      # declared function phrase, printed in its holdings cell.
       def initialize(registry:, fragments_path:, output_dir:, catalog_path:,
-                     fulltext_path: nil, as_of: Date.today)
+                     fulltext_path: nil, as_of: Date.today, module_functions: ModuleFunctions.new)
         @registry = registry
+        @module_functions = module_functions
         @axes = registry.axes
         @fragments = load_fragments(fragments_path)
         @fragments_path = fragments_path
@@ -312,7 +316,7 @@ module Nabu
         holds = holds_label(slug, entry)
         license = entry ? entry.manifest.license_class : "?"
         status = status_label(entry)
-        holdings = holdings_cell(census, slug)
+        holdings = entry&.feature_module? ? module_cell(census, slug) : holdings_cell(census, slug)
         "| `#{slug}` | #{holds} | #{license} | #{status} | #{holdings} |"
       end
 
@@ -351,6 +355,22 @@ module Nabu
         row = census[slug]
         return "not synced yet" if row.nil?
 
+        parts = holdings_parts(row)
+        parts.empty? ? "nothing held yet" : parts.join(" / ")
+      end
+
+      # A feature module mints no documents by design: its cell states what
+      # the module DOES (the registry's function: phrase), with any live
+      # counts the catalog does hold appended — never "nothing held yet",
+      # which reads as an empty corpus.
+      def module_cell(census, slug)
+        phrase = @module_functions[slug] || "feature module (function not declared)"
+        row = census && census[slug]
+        parts = row ? holdings_parts(row) : []
+        parts.empty? ? phrase : "#{phrase} — #{parts.join(' / ')}"
+      end
+
+      def holdings_parts(row)
         parts = []
         parts << "#{commas(row.docs)} docs" if row.docs.positive?
         parts << "#{commas(row.passages)} passages" if row.passages.positive?
@@ -359,7 +379,7 @@ module Nabu
         # P105-5a: the two non-document local shelves census their own grains.
         parts << "#{commas(row.notes)} notes" if row.notes.positive?
         parts << "#{commas(row.lemma_rows)} lemma rows" if row.lemma_rows.positive?
-        parts.empty? ? "nothing held yet" : parts.join(" / ")
+        parts
       end
 
       # The desk's language codes (P48-r3): one merged doc-or-entry count

@@ -1,0 +1,85 @@
+# ID: histcorp-hungarian-hgds-1525-MiskTor_orig
+# author: 
+# pseudonym: 
+# translator: 
+# title: Miskolc Fragment
+# subtitle: 
+# originalTitle: 
+# manuscriptDate: 
+# originDate: 
+# retrieveDate: 2017-02-03
+# sourceDescription: 
+# genre: codices
+# subgenre: 
+# location: 
+# language: hu
+# languageVariety: 
+# codeswitching: 
+# originalLanguage: 
+# manuscript: 
+# manuscriptChapter: 
+# manuscriptPages: 
+# printer: 
+# printedVolume: 
+# printedIssue: 
+# printedPages: 
+# printedDate: 1525
+# editor: 
+# publisher: 
+# digitisationMethod: 
+# transcriptionPrinciples: 
+# transcriber: 
+# retrievedFrom: Hungarian Generative Diachronic Syntax (http://omagyarkorpusz.nytud.hu/en-codices.html)
+# retrieveFormat: 
+# annotation: 
+# annotationMethod: 
+# words: 1,290
+# sentences: 4
+# sentenceOrder: original
+# URL: 
+# cite: 
+# availability: free, please cite Eszter Simon: Corpus building from Old Hungarian codices. In: Katalin É. Kiss (ed.): The Evolution of Functional Left Peripheries in Hungarian Syntax. Oxford University Press. 
+
+
+{1r} es zúuedben monǵad , Oh azoń-@@om maria  mit gondolz mostan  netalantan almadban latod , mikepen vitetic a te zereto fyad  iesus ,
+Oh azo̗ńo̗m maria , mel kesero̗seges lezen teneked az hol-@@napi nap , mikoron halaz es lacz ilʼ naǵ kemeńseges iatekot ,
+oh io vram iesus , oh zereto̗ v-@@ram , minemo̗ lelec zenuedheti el , hoǵ kesero̗segel meg nem ha@@sad  mikor meg gondolʼa , mikepen vitetel vala a keǵetlenokto̗l ,
+Oh io mestero̗nc aldot iesus , ar-@@tatlan barań , mikent meǵ uala a fene farkasok ko̗zo̗t , kÿc sÿetnec uala {1v} tegedet meg zagattńi , vǵan mor@@dosnac vala tegedet , mint az dú-@@o̗s ebek , es nem kyaltaz uala ,¶
+Az== ==is mondatic  hoǵ ńakadra , eǵ naǵ lanco̗t vettetec vala , es hoǵ zentseges kezeydet meg ko̗to̗ztec uala , es mikepen toluaÿt von-@@zonac uala , naǵ hirtelensegel , es veresegel , elo̗zo̗r vinec , annas-@@hoz , annac vtanna kaifashoz ,
+Ennec vtanna gondolʼad lelked@@ben , melʼ igen keǵetleno̗l fogadac o̗tet , es mel tizteletlen elo̗to̗c le@@v́ltete̗c , vtalatossagbo̗l , netalan@@tan a fo̗ldre ,¶
+Ezeket <es> es ezekhez hassonlatosokat a completanac {2r} vtanna aihtatossagal meg gon@@dolʼad , es halakat neki aduan , aianlʼad temagadat , es ieles ba@@ratidat , es kiket akarandaz o̗ keǵesseges malaztʼanac ,
+Es ker-@@ied o̗to̗lo̗ , menden búno̗so̗knec búno̗knec meg bočanattʼat , es hoǵ aǵo̗n neked malaztot e ielennen valo eletben , es dičo̗seget a iouen@@do̗ben 
+Amen ,
+A ueterńere valo isteni gondolat 
+VEterńenec ideien almad-@@bol fel ebreǵ , ko̗ńhullata-@@sokal , akoron== ==is azokat gondolʼad , melʼeket a completa vtan gon-@@doltal , es lelkedben meg latod , {2v} mikepen vrad iesus úl ellensege ko̗zo̗t , mert Lac o̗== ==maga el haǵat@@tatot tanihtuańito̗l . és felebarati-@@to̗l , es eńÿ soc gonoz embo̗ro̗kto̗l meg ko̗rńekeztetet ,
+Bizońaba hizem , hoǵ azt mondod nekye , Oh vram iesus cristus , mikepen v́lz ilʼ igen meg vtaltatuan , es meg ǵalaztatuan ?
+Hol vannac tanihtuańid es fele baratid ?
+Oh en eǵetlen eǵem , vram iesus , Oh en kiualt kepen valo o̗ro̗mem es tanač adom , Mit teǵec , mikor latlac tegedet ekepen allanod ,
+es ianosnac azt mondod , ki ne talantan akor ielenen vala , Oh {3r} ianos , emi mikepen al a mi vro̗nc es mestero̗nc , Gondolʼad keǵeg , mikepen bankodnac vala pe-@@ter es ianos ezeket latuan ,
+Gon@@dolʼad touaba , mikor monda vro̗nc iesus a sidoknac , Bizoń mondom ne̗ktec , Lattʼatoc embernec fyat , v́lńi isten hatalmanac iogÿa fe-@@lo̗l ,
+Mikepen akor a papoc feie-@@delme , meg zakazta ruhaiat monduan , Eni <.> karomlast mon@@da  Es mikepen akoron olʼmelʼ mend , kyc ko̗rńo̗l alonac vala , te vrad iesusra hirtelenkedenec ,
+Nemelʼec az o̗ zentseges orczayat arczo̗l v́tic vala , Nemelʼec az o̗ keǵesseges {3v} orczaiara haǵapnac uala , Ne-@@melʼec zentseges zakalat zagat tʼac uala , Nemelʼec o̗ zentseges haiat tepic vala , Es ezenkepen mint alyhtom , a mi vronkat , es anǵaloknac vrat aldot iesust laboc alat ńo̗mo̗ǵac vala , es menden tiztesseg== ==nelkúl es keǵes-@@seg== ==nelkúl tarǵac vala o̗tet ,
+mi@@ert hoǵ valanac keǵetlenec , es irgalmassag==  ==nakúl ualoc , men-@@den gonozokat , es zidalmassagok@@at melʼet tehetnec vala rayta  eltezic vala ,
+Nemelʼec o̗ gonoz aka@@ratokbo̗l , Nemelʼec hoǵ kelleme-@@tesec lennenec o̗ keǵetlen feie-@@delmeknec ,
+{4r} Mit tennel te zere@@to̗ leańom , ha ezeket latnad ,
+Nem de te== ==magadat eleybe vetned== ==ee monduan , Ne teǵetec  ne== ==teǵetec vram iesuson , eńe== ==sok gonozokat ,
+Emi iob en raytam teǵetec , Emi iob engemet verÿetec , es vram iesusuon eńe soc bozzosagokat ne teǵetec ,
+Es akoron apold meg v-@@radat es mesteredet aldot iesust , terden aluan elo̗to̗ , es o̗ro̗mest reyad venned a veresegeket ,
+ki vǵan gondolʼ  mendeneket meg@@tenned , hoǵ ha ielennen volnal ,
+es azt monǵad , Oh vram iesus io mesterem , es edesseges attʼam {4v} mi dolog ez , hoǵ eńi vtalatossa@@got es ǵo̗ttrelmet zenuez el , Nemde istennec fya vaǵ== ==e ,
+Azert mi dolog ez , mire engedi a te meńei attʼad , ezeket raytad teńi , Mire nem vezted== ==el , ez o̗rdo̗gnec o̗ fyayt , Mi-@@nek okaert , bizońaba vram ihūs a fo̗ldo̗n te veled v́lo̗c , es hoz'ad tarsalkodom , mert en it nem la-@@toc , ki tegedet zeretne , de incab mind ellensegid , kyc <l> ǵo̗lo̗l-@@nec tegedet , ez bolond elmetelen sidok ¶
+Ennec vtanna gondolʼad  mikepen peter v́l== ==uala a túznel , kúuo̗l magat melegihtuen , mert belo̗l a bizoń túz meg alut== ==uala , {5r} es meg tagaǵa vrat monduan , Nem o̗smertem o̗tet ,
+Es míkepen vr iesus , haro̗mzer tekinte o̗tet , Es latuan peter , hoǵ vro̗nc iesus meg halotta , es latta== ==uala o̗tet , leg ottan ki mene , a gonozoknac ko̗zzo̗lo̗ , kyc ko̗zo̗t meg tagatta vala o̗tet , es kesero̗segel sira , míkepen mostan== ==is sokac te̗znec ,
+Oh vram iesus melʼ bodogoc azo̗c , kiket te zentseges zemeidel ezen@@kepen meg tekintez , es az fo̗ǵo̗s zúueket , ekepen geryezt<a>ed fel , te zeretetedre  es meg vilagosihtat , <nac> , hoǵ embo̗r meg lassa , teuel-@@geset ,
+Oh melʼ hamar meg oluazttʼac {5v} hidego̗lt zúuet , es aihtatossagnac vizere terihtic ,
+Keǵes vram iesus , zentseges attʼam , Kerem a te ke-@@ǵelmessegedet , hoǵ valamikor , so̗o̗g ǵakorta , a te keǵesseges zemeidel meg tekínč engemet , kiuel meg tekínted zent peter apastalt ,
+Ennec vtanna gondol-@@hatod , mikepen zent peter ap-@@astal sir== ==uala vran , es mikepen gondolʼa vala , a soc iokat , kiket vele to̗t== ==uala , es mikepen meg@@tagatta vala o̗tet ,
+Ennec vtanna a sido feiedelmec , es az keǵetlen@@segnec zolgai , es az to̗b sidooc olońi mennec , es vrad iesus az {6r} o̗rizo̗knel meg ko̗to̗ztetuen haǵa-@@tatic , es netalantan az haznac valamelʼ zegebe vetetuen , igen meg ǵottretuen , hidegel es mun-@@kaual , mert hideg vala , es az eih ho̗z'o̗ vala , Azert te lelkedben meń o̗ hoza'a , es naǵ sirassal , es kesero̗@@segel , vlʼ o̗ zentseges labainac eleibe , es aihtatossagal apolgasd meg , Zentseges kezet labat , es kemeń-@@seges ko̗telit , es azt monǵad , Oh vram iesus cristus , miert te̗gedet meg nem zabadihthatlac , auaǵ čac , ńo̗goǵec meg ez en melʼemen a te zentseges feied ,
+Es aihtatos-@@sagal neki aianlʼad magadat , {6v} es mend fele baratidat , Es ketseg nelkúl mendeneket ,
+valamit to̗-@@lo kerendez , meg aǵa teneket ,
+Es monǵad neki , hoǵ holda kelue , eze-@@ket meg mondod az o̗ keserues ańanac ,
+Es ezenkepen az o̗ bodog labainal , es dičo̗seges melʼe mellet el núgo@@ǵal , es el zúńaǵ ilʼen allapatban latuan vradat iesust  ha lehet 
+Az pri@@mara valo isteni gon@@dolat 
+NApnac elso̗ ¶ ideien , keserues es zomoro zúuel gondolʼad , míkepen holual le-@@uen , az sidoc tanač<a>ba ǵo̗luen , es a te edes vrad iesus , ko̗zigbe vitetic , igen meg ǵo̗ttretuen ,
+Mikor keǵig 
+

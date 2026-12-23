@@ -1,0 +1,856 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Heikki Paasonens Mordwinisches Wörterbuch, I, II, III, IV -->
+<r iso_lang="myv">
+
+<letter name="a">
+<ez><e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:Pcle:а"/>
+<l_var orig_var="a"><geoU orig_geo="E:allg."/></l_var>
+<l_var orig_var="at"><geoU orig_geo="E:Kal"/></l_var>
+<l_var orig_var="at"><geoU orig_geo="E:Kažl"/></l_var> 
+</lb>
+<lb iso_lang="mdf">―<l iso_lang="mdf" id="М:1:Pcle:af"/>
+<l_var orig_var="af"><geoU orig_geo="M:allg."/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">не</t></tg>
+<tg iso_lang="deu"><t>nicht</t></tg></sense>;</mg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">не‑</t></tg>
+<tg iso_lang="deu"><t>un- [kommt auch in der negat. Konjug. des Verbs im Präs., im Ers. mundartlich auch im Desiderativ und Kond. als unkonjugiertes Vern.-Wort vor]</t></tg>.</sense>
+<xg><xb><x>vaj, si͔ŕe nogaj, a jutko</x><geoU orig_geo="E:Mar"/><lit_src src="1" pg="74"/></xb><xt iso_lang="deu">O, alter Nogajer, (ich habe) keine Zeit.</xt></xg>
+<xg><xb><x>a se͔ŕejńe, uŕakaj, a ḱeĺejńe</x><geoU orig_geo="E:Mar"/><lit_src src="1" pg="16"/></xb><xt iso_lang="deu">[Sie (die Birke) ist] nicht hoch, Schwägerin, nicht breit.</xt></xg>
+<xg><xb><x>ťeťe on̄ne͔ś, pari͔jakaj, son a b́eŕeń</x><geoU orig_geo="E:Mar"/><lit_src src="1" pg="18"/></xb><xt iso_lang="deu">Dieser Traum, Schwägerin, er hat keine schlechte Bedeutung (eig.: ist nicht schlecht).</xt></xg>
+<xg><xb><x>a śuroń kuvalt son śupav</x><geoU orig_geo="E:Mar"/><lit_src src="1" pg="46"/></xb><xt iso_lang="deu">Nicht an Getreide ist er reich.</xt></xg>
+<xg><xb><x>son b́eźḿeńďe a b́eźḿeń</x><geoU orig_geo="E:Mar"/><lit_src src="2" pg="55"/></xb><xt iso_lang="deu">Eine Schnellwaage ist es freilich nicht.</xt></xg>
+<xg><xb><x>[ḿińeḱ] mastorco a v́iďiť soḱiť</x><geoU orig_geo="E:Mar"/><lit_src src="1" pg="34"/></xb><xt iso_lang="deu">In unserem Lande säet man nicht, pflügt man nicht.</xt></xg>
+<xg><xb><x>[śeĺḿe] ńeji, ḱeď a sati͔</x><geoU orig_geo="E:Mar"/><lit_src src="1" pg="234"/></xb><xt iso_lang="deu">Das Auge sieht, (aber) die Hand reicht nicht hinan [so weit].</xt></xg>
+<xg><xb><x>oᵪ moń a uĺiť śeĺv́eďiń ńejićam</x><geoU orig_geo="E:Mar"/><lit_src src="1" pg="212"/></xb><xt iso_lang="deu">O, es wird keinen geben [ich werde keinen haben], der meine Tränen sähe [sieht].</xt></xg>
+<xg><xb><x>[ḿeŕat], a [ḿeŕat], ĺeĺakaj, ton svaᵪa [ḿeĺga] moĺemďe</x><geoU orig_geo="E:Mar"/><lit_src src="1" pg="110"/></xb><xt iso_lang="deu">Gebietest du oder nicht, Brüderchen, nach [zu] der Freiwerberin zu fahren?</xt></xg>
+<xg><xb><x>[ḿeks] a targasa kurgo poco vaĺǵejem</x><geoU orig_geo="E:Mar"/><lit_src src="1" pg="210"/></xb><xt iso_lang="deu">Warum lasse ich nicht des Mundes Stimme tönen?</xt></xg>
+<xg><xb><x>buďi a ṕev́eŕci͔ť, koŕenom targatan</x><geoU orig_geo="E:Mar"/><lit_src src="2" pg="9"/></xb><xt iso_lang="deu">Falls du sie [die Würmer] nicht abschütteln wirst, mit der Wurzel werde ich dich ausreissen. – Der Löffel.</xt></xg>
+<xg><xb><x>lomań ormańť ḱijak a ḱemsi͔</x><geoU orig_geo="E:Mar"/><lit_src src="2" pg="78"/></xb><xt iso_lang="deu">An die Krankheit eines anderen glaubt niemand.</xt></xg>
+<xg><xb><x>a buďimks a jovti͔ńďeŕat, to ḿiń ṕŕat ḱeŕasi͔ńeḱ</x><geoU orig_geo="E:Mar"/><lit_src src="2" pg="89"/></xb><xt iso_lang="deu">Falls du aber nicht (so) meldest, werden wir deinen Kopf abhauen [dir den Kopf abhauen].</xt></xg>
+<xg><xb><x>potom čarkuć što eťe a ńize͔</x><geoU orig_geo="E:VVr"/><lit_src src="III" pg="291"/></xb><xt iso_lang="deu">Dann merkte er, dass dies nicht seine Frau war.</xt></xg>
+<xg><xb><x>a tońďeďeť avaŕďan</x><geoU orig_geo="E:Hl"/><lit_src src="1" pg="160"/></xb><xt iso_lang="deu">Nicht du bist schuld, dass ich weine.</xt></xg>
+<xg><xb><x>[ḿeks] a puftasak [ḿiŕďiť] ṕeńeŕva?</x><geoU orig_geo="E:Hl"/><lit_src src="1" pg="82"/></xb><xt iso_lang="deu">Warum weckst du nicht, Schwägerin, deinen Mann auf?</xt></xg>
+<xg><xb><x>mon koda· ťeja·n, mon a avaŕďan?</x><geoU orig_geo="E:Jeg"/><lit_src src="1" pg="102"/></xb><xt iso_lang="deu">Wie sollte ich denn nicht weinen [Was soll ich tun, um nicht zu weinen]?</xt></xg>
+<xg><xb><x>ťiń at śťa joftada</x><geoU orig_geo="E:Kal"/><lit_src src="2" pg="135"/></xb><xt iso_lang="deu">Antwortet nicht also [so].</xt></xg>
+<xg><xb><x>esi͔nze͔ ḱijak at eŕe</x><geoU orig_geo="E:Kal"/><lit_src src="2" pg="128"/></xb><xt iso_lang="deu">Darin wohnt niemand.</xt></xg>
+<xg><xb><x>at ṕeĺďama</x><geoU orig_geo="E:Kal"/><lit_src src="2" pg="130"/></xb><xt iso_lang="deu">Wir fürchten [uns] nicht.</xt></xg>
+<xg><xb><x>orgućť si͔ń at soci͔ń kov</x><geoU orig_geo="E:Kal"/><lit_src src="2" pg="130"/></xb><xt iso_lang="deu">Sie flohen, ich weiss nicht wohin.</xt></xg>
+<xg><xb><x>ťeńi moń at ḱeĺǵiťńisamak</x><geoU orig_geo="E:Kal"/><lit_src src="2" pg="147"/></xb>,
+<xb><x>ťäńi moń at ḱeĺǵᴉńᴉsamak</x><geoU orig_geo="E:Kažl"/><lit_src src="2" pg="148"/></xb><xt iso_lang="deu">Jetzt wirst du mich nicht betrügen.</xt></xg>
+<xg><xb><x>ćuť, at kažnᴉ͐j čińďi jakaśť ťänza jarʿcama sodamᴉ͐za śťiŕᴉnza marʿta</x><geoU orig_geo="E:Kažl"/><lit_src src="2" pg="149"/></xb><xt iso_lang="deu">Beinahe jeden Tag kommen [kamen] Tochter und Schwiegersohn zu ihm, um zu essen.</xt></xg>
+<xg><xb><x>at sodasa mon</x><geoU orig_geo="E:Kažl"/><lit_src src="2" pg="150"/></xb><xt iso_lang="deu">Ich weiss [es] nicht.</xt></xg>
+<xg><xb><x>[at kunda·saḿiź]</x><geoU orig_geo="E:Kažl"/><lit_src src="III" pg="232"/></xb><xt iso_lang="deu">Sie wird uns nicht fassen.</xt></xg>
+<xg><xb><x>ḱijä af ḱijä soń maŕäźä</x><geoU orig_geo="M:Kul"/><lit_src src="IV" pg="48"/></xb><xt iso_lang="deu">Wer könnte es sein, der sie vernahm?</xt></xg>
+<xg><xb><x>af ťäďäŋḱä[-]avańḱä</x><geoU orig_geo="M:Pš"/><lit_src src="IV" pg="165"/></xb><xt iso_lang="deu">Sie ist nicht unsere Mutter.</xt></xg>
+<xg><xb><x>moń af aĺäźä, moń af tŕäjńäźä</x><geoU orig_geo="M:Kr"/><lit_src src="IV" pg="230"/></xb><xt iso_lang="deu">Für mich ist er kein Vater, für mich ist er kein Ernährer.</xt></xg>
+<xg><xb><x>af vaśäźat polaźat</x><geoU orig_geo="M:Kul"/><lit_src src="IV" pg="49"/></xb><xt iso_lang="deu">Du bist nicht mein Ehemann.</xt></xg>
+<xg><xb><x>ḿiŕťť[‑]əŕva·t eŕäšť af fḱä jońńasa</x><geoU orig_geo="M:Patra"/><lit_src src="IV" pg="59"/></xb><xt iso_lang="deu">Der Mann und die Frau leben nicht in Eintracht.</xt></xg>
+<xg><xb><x>vaj udə̑ś udə̑ś af kə̑rža·s lamə̑s</x><geoU orig_geo="M:Pš"/><lit_src src="IV" pg="122"/></xb><xt iso_lang="deu">Sie schlief und schlief eine Zeitlang.</xt></xg>
+<xg><xb><x>af vaśäńäćä eŕäv́i</x><geoU orig_geo="M:Patra"/><lit_src src="IV" pg="24"/></xb><xt iso_lang="deu">Deine Frau wollen wir nicht.</xt></xg>
+<xg><xb><x>kona kormaś af ḱeĺǵəv́i, v́isca af andə̑van</x><geoU orig_geo="M:P" edit="MK"/><lit_src src="IV" pg="697"/></xb><xt iso_lang="deu">Die Speise, die ich nicht mag, kann mir nicht mit Gewalt zu essen gegeben werden.</xt></xg>
+<xg><xb><x>toŋga mońťfťəmə̑n meź(ə)və̑k af ťija·t!</x><geoU orig_geo="M:Pš"/><lit_src src="IV" pg="19"/></xb><xt iso_lang="deu">Auch du bist ohne mich nichts wert.</xt></xg>
+<xg><xb><x>vaj af ḱeĺgəńďan tatarń ćorada</x><geoU orig_geo="M:Kars"/><lit_src src="IV" pg="209"/></xb><xt iso_lang="deu">Ach, ich liebe nicht Tataren.</xt></xg>
+<xg><xb><x>koda af avaŕďan</x><geoU orig_geo="M:Kars"/><lit_src src="IV" pg="242"/></xb><xt iso_lang="deu">Wie sollte ich nicht weinen.</xt></xg>
+<xg><xb><x>af śäfťä</x><geoU orig_geo="M:Lemd"/><lit_src src="IV" pg="71"/></xb><xt iso_lang="deu">Ich nehme dich nicht [Ich verheirate mich nicht mit dir].</xt></xg>
+<xg><xb><x>mäŕksak, af mə̑rda·fcak, śeĺksak, af nolasak</x><geoU orig_geo="M:P"/><lit_src src="IV" pg="700"/></xb><xt iso_lang="deu">Was du sagst, kannst du nicht zurücknehmen, was du ausspeist, kannst du nicht lecken.</xt></xg>
+<xg><xb><x>pə̑zga·taś śiśəmkśť v́eĺəť jotasi͔, a [ḱiźəf́ťḱ] məźara af sodasi͔</x><geoU orig_geo="M:P"/><lit_src src="IV" pg="703"/></xb><xt iso_lang="deu">Die Schwalbe fliegt siebenmal am Dorfe vorbei, aber fragst du sie (was), so weiss sie nichts (über das Dorf).</xt></xg>
+<xg><xb><x>af soci͔ koda ajə̑rdi͔</x><geoU orig_geo="M:Katm"/><lit_src src="IV" pg="254"/></xb><xt iso_lang="deu">Sie weiss nicht, wie sie loskommen könnte.</xt></xg>
+<xg> – In russ. Art gebraucht: <xb><x>kona a juti͔, avaŕďeḿe karḿi</x><geoU orig_geo="E:Mar"/><lit_src src="2" pg="49"/></xb><xt iso_lang="deu">Wer auch vorübergehen mag, beginnt zu weinen.</xt></xg>
+<xg><xb><x>źaro a v́ešiť ton ńej pant</x><geoU orig_geo="E:SŠant"/><lit_src src="I" pg="6"/></xb><xt iso_lang="deu">Wieviel sie auch verlangen mögen, zahle [bezahle]!</xt></xg>
+<xg><xb><x>kodak son iŕiďe, ḿeśť at karḿe ťejńiḿe, ḿeśť at karḿe korʿtama, ton ĺa drožak!</x><geoU orig_geo="E:Kal"/><lit_src src="2" pg="136"/></xb><xt iso_lang="deu">Was er auch anfangen wird zu sprechen und was er auch anfangen wird zu tun, wenn er berauscht ist, schweige du nur und rühre dich nicht!</xt></xg>
+<xg><xb><x>ṕiŕǵiḿ(e) [ińazurś], kost(a) at ńije stada, ḱev́śńisi͔nze͔</x><geoU orig_geo="E:Kal"/><lit_src src="2" pg="136"/></xb><xt iso_lang="deu">Da fragt Fürst Pirgime, sowie [sobald, wo immer, wann immer] er eine Herde sieht.</xt></xg>
+<xg><xb><x>koda a si͔</x><geoU edit="MK" orig_geo="E:"/></xb><xt iso_lang="deu">Wann immer er auch kommen mag.</xt></xg>
+<xg><xb><x>koda at sä͔ śťiŕś si͔nst, valda ob́e·d ṕiŋksta sä͔</x><geoU orig_geo="E:Kažl"/><lit_src src="2" pg="149"/></xb><xt iso_lang="deu">Und wann sie [die Tochter] auch angelaufen kommt, immer ist es um die Mittagszeit.</xt></xg>
+<xg><xb><x>kov a (moĺi, tuji, ‒‒‒)</x>
+ <geoU edit="MK" orig_geo="E:"/></xb> <xt iso_lang="deu">Wohin er auch (geht, sich begibt u. dgl.).</xt></xg>
+<xg><xb><x>koda af [ḿäŕǵi], ťak ĺišťä</x><geoU orig_geo="M:P"/></xb><xt iso_lang="deu">Wie er auch fordern mag, bringe es nicht hervor (heraus u. dgl.).</xt></xg>
+<xg><xb><x>arʿta [ḱi] af [uĺi], arʿta pańtška [ťeenza] ortať</x><geoU orig_geo="M:Kr"/><lit_src src="IV" pg="129"/></xb><xt iso_lang="deu">Geh, wer er auch immer sein mag, geh, und öffne ihm das Tor!</xt></xg>
+<xg><xb><x>kod(a) af uĺi [aŕšu] śəstra·j avaŕďan</x><geoU orig_geo="M:Saz"/><lit_src src="IV" pg="373"/></xb><xt iso_lang="deu">Warum sollte ich nicht weinen [lieber doch: Wie es auch sein mag, ich weine], Schwester Arjschu.</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:CC:а – а"/>
+<l_var orig_var="a – a"><geoU orig_geo="E:allg."/></l_var>
+<l_var orig_var="at – at"><geoU orig_geo="E:Kal"/></l_var> 
+</lb>
+<lb iso_lang="mdf">―<l iso_lang="mdf" id="М:1:CC:аф – аф"/>
+<l_var orig_var="af – af"><geoU orig_geo="M:allg."/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">ни – ни</t></tg>
+<tg iso_lang="deu"><t>weder – noch</t></tg>.</sense>
+<xg><xb><x>kudoś ṕeškśe lomańďe, a vaĺmat a ḱeŋkš. – kujari͔ś</x><geoU orig_geo="E:Mar"/><lit_src src="2" pg="39"/></xb><xt iso_lang="deu">Das Haus ist voll von Leuten, (aber) es gibt weder Fenster noch Tür. – Die Gurke.</xt></xg>
+<xg><xb><x>aťań-babań a ejďest a kakšost</x><geoU orig_geo="E:NSurk"/></xb><xt iso_lang="deu">Der Alte und die Alte haben (hatten) keine Nachkommenschaft (“weder Kind noch Nachkömmling”).</xt></xg>
+<xg><xb><x>a mon ťäst a muška a ĺävš a maksan</x><geoU orig_geo="E:Nask"/><lit_src src="III" pg="245"/></xb><xt iso_lang="deu">Ich aber gebe ihnen keinen Hanf und keinen Bast.</xt></xg>
+<xg><xb><x>ťada ťij kaĺďav af lomańəńďi, af švatańəńďi!</x><geoU orig_geo="M:P"/></xb><xt iso_lang="deu">[Macht Böses weder den (? meinen) Menschen noch den (? meinen) Tieren!].</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="М:1:Pcle:афи"/>
+<l_var orig_var="af i"><geoU orig_geo="M:P"/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">и не</t></tg>
+<tg iso_lang="deu"><t>und nicht</t></tg>.</sense>
+<xg><xb><x>af i fkäńasa son kaftə̑ńasa. kemgaftuvsa, štań surə̑-jamkssa</x><geoU edit="MK" orig_geo="M:Kr"/><lit_src src="IV" pg="265"/></xb><xt iso_lang="deu">[Er geht zur Frachtfahrt] nicht mit einem (Pferde), nicht mit zwei, (sondern) mit zwölf, mit Fuhren von gewaschenen [gestampften] Hirsegraupen.</xt></xg>
+<xg><xb><x>af i kučićan jäŕma śoraj, azi͔ćan</x><geoU edit="MK" orig_geo="M:Čemb"/><lit_src src="IV" pg="290"/></xb><xt iso_lang="deu">Ich bin nicht die, die dich schickt, die dir Erlaubnis gibt, mein Sohn Järjma.</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="М:1:CC:афи – афи"/>
+<l_var orig_var="af́i – af́i"><geoU orig_geo="M:P"/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">ни – ни</t></tg>
+<tg iso_lang="deu"><t>weder – noch</t></tg>.</sense>
+<xg><xb><x>aĺac laďäźä [af́i] ičḱəźi [af́i] ičḱəźi [af́i] malaťi kolma v́eĺä v́eĺf ńiĺəćəť kučka·s</x><geoU edit="MK" orig_geo="M:Pš"/><lit_src src="IV" pg="122"/></xb><xt iso_lang="deu">Ihr Vater vermählte sie nicht weit (weg), nicht weit (weg), (aber) auch nicht nahe, über drei Dörfer, mitten in das vierte.</xt></xg>
+<xg><xb><x>[af́i] šińä·ś tosta ĺiśi [af́i] kovńäś toza valǵi</x><geoU orig_geo="M:Lemd"/><lit_src src="IV" pg="172"/></xb><xt iso_lang="deu">Es ist nicht die Sonne, die dort aufgeht, es ist nicht der Mond, der dort untergeht.</xt></xg>
+<xg><xb><x>[af́i] jarʿcamaś, krola, eŕäv́i, [af́i] śəməma·ś, tŕäjńäj, eŕäv́i</x><geoU edit="MK" orig_geo="M:Kr"/><lit_src src="IV" pg="230"/></xb><xt iso_lang="deu">Essen, Krola, ist nicht nötig, Trinken, Ernährer, ist nicht nötig.</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="М:1:Pron:аф алявок"/>
+<l_var orig_var="af aĺävə̑k"><geoU orig_geo="M:P"/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">никто</t></tg>
+<tg iso_lang="deu"><t>niemand</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="М:1:A:аф арься"/>
+<l_var orig_var="af aŕśä"><geoU orig_geo="M:P"/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">неровный</t></tg>
+<tg iso_lang="deu"><t>uneben</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:а эряви"/>
+<l_var orig_var="a eŕav́i"><geoU edit="MK" orig_geo="E:"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">неуместный</t>, <t edit="MK">ненужный</t></tg>
+<tg iso_lang="deu"><t>ungebührlich</t>, <t>unnötig</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:аэрявикс"/>
+<l_var orig_var="a eŕaviks"><geoU edit="MK" orig_geo="E:"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">неуместный</t>, <t edit="MK">ненужный</t></tg>
+<tg iso_lang="deu"><t>ungebührlich</t>, <t>unnötig</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="М:1:Adv:аф ичкозе"/>
+<l_var orig_var="af itškəźɛ̆"><lit_src src="Chr" iso_lang="mdf"/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">недалеко</t></tg>
+<tg iso_lang="deu"><t>unweit</t></tg>.</sense>
+<xg><xb><x>son tuś ezdə̑dnza af ičḱi·źi</x><geoU orig_geo="M:Sel"/></xb><xt iso_lang="deu">Er ging nicht weit von ihm.</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:а иредезь"/>
+<l_var orig_var="a iŕeďeź"><geoU orig_geo="E:SŠant"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">трезвый</t>, <t edit="MK">непьяный</t></tg>
+<tg iso_lang="deu"><t>nüchtern</t>, <t>nicht betrunken</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:Adv:а иредьстэ"/>
+<l_var orig_var="a i·ŕicti͔"><geoU edit="MK" orig_geo="E:"/></l_var> <mini_paradigm><analysis msd="Pl.Nom"><wordform>‑ť</wordform></analysis></mini_paradigm>,
+<l_var orig_var="at iŕecte͔"><geoU orig_geo="E:Kal"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">трезвый</t>, <t edit="MK">непьяный</t></tg>
+<tg iso_lang="deu"><t>nüchtern</t>, <t>nicht betrunken</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:Adv:а истя"/>
+<l_var orig_var="a iśťa"><geoU orig_geo="E:Mar"/></l_var>
+<l_var orig_var="at śťa"><geoU orig_geo="E:Kal"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">не так (как раньше)</t></tg>
+<tg iso_lang="deu"><t>nicht so (wie früher)</t></tg>.</sense>
+<xg><xb><x>ṕŕat kšnakšni͔ť a iśťa</x><geoU orig_geo="E:Mar"/><lit_src src="1" pg="146"/></xb><xt iso_lang="deu">Du rühmtest dich nicht so.</xt></xg>
+<xg><xb><x>kodak ḱi ezdi͔st at moĺe ṕivať ńuŕʿťama, tojďela at śťa toŋguź tuluś</x><geoU orig_geo="E:Kal"/><lit_src src="2" pg="129"/></xb><xt iso_lang="deu">So oft irgend einer von ihnen gehen mag, das Bier zu zapfen, stets ist der Zapfen anders hineingesteckt (als früher).</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:аизнявиця"/>
+<l_var orig_var="a jiźńav́ića"><geoU orig_geo="E:Mar"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">непреодолимый</t></tg>
+<tg iso_lang="deu"><t>unüberwindlich</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:а ён"/>
+<l_var orig_var="a jon"><geoU orig_geo="E:Mar"/></l_var>
+<l_var orig_var="a jon"><geoU orig_geo="E:Gor"/></l_var>
+<l_var orig_var="at jon"><geoU orig_geo="E:Kal"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">нехороший</t>, <t edit="MK">плохой</t></tg>
+<tg iso_lang="deu"><t>nicht gut</t>, <t>schlecht</t></tg>.</sense>
+<xg><xb><x>ťes(e͔) at jon eŕams</x><geoU orig_geo="E:Kal"/><lit_src src="2" pg="128"/></xb><xt iso_lang="deu">Hier ist nicht gut sein.</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:а юталма"/>
+<l_var orig_var="a jutalma"><geoU orig_geo="E:Ba"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">негниющий</t>, <t edit="MK">нескончаемый</t></tg>
+<tg iso_lang="deu"><t>unverweslich</t>, <t>unvergänglich</t></tg>.</sense>
+<xg><xb><x>ḱäŕäḿäď davaj ḿińäńik a jutalma sov́ä eŕḿeńä</x><geoU orig_geo="E:Ba"/></xb><xt iso_lang="deu">Keremet, gib uns einen unvergänglichen (unendlichen) Wohlstand (“Einkünfte”)!</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:а ютамо"/>
+<l_var orig_var="a jutama"><geoU orig_geo="E:Tel"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">нескончаемый</t></tg>
+<tg iso_lang="deu"><t>unvergänglich</t></tg>.</sense>
+<xg><xb><x>dava·j ḿińä·ńiḱ ‒‒‒ a-juta·ma sov́ä e·ŕḿeńä</x><geoU orig_geo="E:Tel"/><lit_src src="VII" pg="374"/></xb><xt iso_lang="deu">Gib uns ‒‒‒ unvergängliches, einkommendes Gut!</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="М:1:A:аф канды"/>
+<l_var orig_var="af kandi͔"><geoU edit="MK" orig_geo="M:"/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">небеременная</t></tg>
+<tg iso_lang="deu"><t>nicht schwanger</t>, <t>nicht tragend</t></tg>.</sense>
+<xg><xb><x>af kandi͔ť ṕekəc af śäŕäďi</x><geoU edit="MK" orig_geo="M:"/><lit_src src="IV" pg="693"/></xb><xt iso_lang="deu">Der Leib der Nichtschwangeren tut nicht weh.</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:Adv:а каня"/>
+<l_var orig_var="a kańa"><geoU orig_geo="E:Gor"/></l_var>
+<l_var orig_var="a kańa"><geoU orig_geo="E:Sob"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">не так уж</t></tg>
+<tg iso_lang="deu"><t>nicht so sehr</t></tg>.</sense>
+<xg><xb><x>a kuvaťḱes, jalgakaj, ťäńek kadnuvkšni͔ ńej, a kańa źarc, jalgakaj, ťäńek ĺijati͔ ńej</x><geoU orig_geo="E:Sob"/><lit_src src="VII" pg="254"/></xb><xt iso_lang="deu">Nicht lange (Lebenszeit), Freundin, bleibt uns nun übrig, nicht sehr lange (Zeit) bleibt uns nun übrig.</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:а касы"/>
+<l_var orig_var="a kasi͔"><geoU orig_geo="E:Mar"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">неплодородный</t></tg>
+<tg iso_lang="deu"><t>unfruchtbar</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:N:а кельгема"/>
+<l_var orig_var="a ḱeĺǵima"><geoU orig_geo="E:Mar"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">нежеланный</t></tg>
+<tg iso_lang="deu"><t>nicht gerngelitten</t></tg>.</sense>
+<xg><xb><x>uš a v́ečḱimaś ĺituva, uš a ḱeĺǵimaś ĺituva</x><geoU orig_geo="E:Mar"/><lit_src src="1" pg="12"/></xb><xt iso_lang="deu">Lituva ist die nicht geliebte, Lituva ist die nicht gerngelittene.</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:N:акемема"/>
+<l_var orig_var="a ḱeḿima"><geoU orig_geo="E:Mar"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">неверие</t></tg>
+<tg iso_lang="deu"><t>Unglaube</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:а кемезь"/>
+<l_var orig_var="a ḱeḿiź"><geoU orig_geo="E:Mar"/></l_var>
+<l_var orig_var="a ḱeḿiź"><geoU edit="MK" orig_geo="E:Hl" truth="MK.?"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t>ненадёжный</t></tg>
+<tg iso_lang="deu"><t>unzuverlässig</t>, <t>untreu</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:а кемни"/>
+<l_var orig_var="a ḱemńi"><geoU orig_geo="E:Mar"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">недоверчивый</t></tg>
+<tg iso_lang="deu"><t>misstrauisch</t>, <t>ungläubig</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1:N:аф кə̑лкс"/>
+<l_var orig_var="af kə̑lks"><geoU orig_geo="M:P"/></l_var>
+<l_var orig_var="af kə̑lks"><geoU orig_geo="M:Pš"/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">бездельник</t>, <t edit="MK">негодяй</t></tg>
+<tg iso_lang="deu"><t>Taugenichts</t>, <t>Schurke</t></tg> (<geoU orig_geo="M:P"/>);</sense></mg>
+<mg><sense><tg iso_lang="rus"><t>ей-богу</t></tg>
+<tg iso_lang="deu"><t>wahrlich</t></tg> (<geoU orig_geo="M:Pš"/>).</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:Pron:а кияк"/>
+<l_var orig_var="a ḱijak"><geoU orig_geo="E:Mar" truth="?"/></l_var>
+<l_var orig_var="a ḱijak"><geoU orig_geo="E:Večk"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">никто</t></tg>
+<tg iso_lang="deu"><t>niemand</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:N:а кирдезь"/>
+<l_var orig_var="a ḱiŕďeź"><geoU orig_geo="E:Atr"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">нетерпение</t></tg>
+<tg iso_lang="deu"><t edit="MK">Ungeduld</t></tg>.</sense>
+<xg><xb><x>moń surksośť ḿeĺga śeďeŋ́ a ḱiŕďeź saiḿeḿ</x><geoU orig_geo="E:Atr"/></xb><xt iso_lang="deu">Mich hat Herzverlangen (“Ungeduld”) nach dem Ringe erfasst.</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:а кирдиця"/>
+<l_var orig_var="a ḱiŕďića"><geoU orig_geo="E:Mar"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">нетерпеливый</t></tg>
+<tg iso_lang="deu"><t>ungeduldig</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:а кишти"/>
+<l_var orig_var="a ḱišči͔"><geoU orig_geo="E:Mar"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">не танцующий</t></tg>
+<tg iso_lang="deu"><t>nicht-tanzend</t></tg>.</sense>
+<xg><xb><x>a ḱišči͔ťńeń ḱišče͔vci͔ńeḱ</x><geoU orig_geo="E:Mar"/><lit_src src="1" pg="76"/></xb><xt iso_lang="deu">Die Nicht-Tanzenden bringen wir zum Tanzen.</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:Adv:а кода"/>
+<l_var orig_var="a koda"><geoU orig_geo="E:NSurk"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t>никак</t></tg>
+<tg iso_lang="deu"><t>“nicht wie”</t>, <t>in keiner Weise</t>, <t>unmöglich</t></tg>.</sense>
+<xg><xb><x>ťejťeŕńe a koda i kortams</x><geoU orig_geo="E:NSurk"/></xb><xt iso_lang="deu">Das Mädchen kann nicht sprechen.</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:а кортыця"/>
+<l_var orig_var="a korti͔ća"><geoU orig_geo="E:Večk"/></l_var>
+<l_var orig_var="a korte͔ća"><geoU orig_geo="E:Ba"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">немой</t>, <t edit="MK">молчаливый</t>, <t edit="MK">неразговорчивый</t></tg>
+<tg iso_lang="deu"><t>stumm</t>, <t>verschwiegen</t>, <t>wortkarg</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:Adv:а косояк"/>
+<l_var orig_var="a kosojak"><geoU orig_geo="E:Mar" truth="?"/></l_var>
+<l_var orig_var="a kosojak"><geoU orig_geo="E:Večk"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">нигде</t></tg>
+<tg iso_lang="deu"><t>nirgends</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:Adv:а ков"/>
+<l_var orig_var="a kov"><geoU orig_geo="E:Mar" truth="?"/></l_var>
+<l_var orig_var="a kov"><geoU orig_geo="E:Večk"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">некуда</t></tg>
+<tg iso_lang="deu"><t>nirgendshin</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:а кунсолы"/>
+<l_var orig_var="a kulcuni͔"><geoU orig_geo="E:Mar"/></l_var>
+<l_var orig_var="a kunculi͔"><geoU orig_geo="E:Mar"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">непослушный</t></tg>
+<tg iso_lang="deu"><t>ungehorsam</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+<l_var orig_var="at kuna·ra"><geoU orig_geo="E:Kažl"/></l_var> 
+</lb>
+<lb iso_lang="mdf">―<l iso_lang="mdf" id="М:1:Adv:аф кунара"/>
+<l_var orig_var="af kuna·ra"><geoU orig_geo="M:P"/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t>недавно</t></tg>
+<tg iso_lang="deu"><t>vor nicht langer Zeit</t>, <t>kürzlich</t>, <t>vor kurzem</t></tg>.</sense>
+<xg><xb><x>ṕiźi·miś lotkaś, nať at kuna·ra, i ṕeḱ v́išḱä v́iĺś</x><geoU orig_geo="E:Kažl"/><lit_src src="III" pg="302"/></xb><xt iso_lang="deu">Der Regen hatte aufgehört, wohl vor kurzem [vor kurzer Zeit], und war sehr heftig gewesen.</xt></xg>|
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:а кунсолыця"/>
+<l_var orig_var="a kuncoli͔ća"><geoU orig_geo="E:Mar"/></l_var>
+<l_var orig_var="a kunculi͔ća"><geoU orig_geo="E:Mar"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">непослушный</t></tg>
+<tg iso_lang="deu"><t>ungehorsam</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:A:а кирвазтеви"/>
+<l_var orig_var="a kurvaśťiv́i"><geoU orig_geo="E:Mar"/></l_var>
+<l_var orig_var="a ḱiŕvaśťiv́i"><geoU orig_geo="E:Mar"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">несгораемый</t></tg>
+<tg iso_lang="deu"><t>unverbrennlich</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:Adv:а куватькес"/>
+<l_var orig_var="a kuvaťḱes">(Dem.; Ill.) <geoU orig_geo="E:Gor"/></l_var>
+<l_var orig_var="a kuvaťḱes"><geoU orig_geo="E:Sob"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">недолго</t></tg>
+<tg iso_lang="deu"><t>nicht lange</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:Adv:аламо"/>
+<l_var orig_var="a lamo"><lit_src src="Chr" iso_lang="myv"/></l_var>
+<l_var orig_var="a lamo"><geoU orig_geo="E:Mar"/></l_var>
+<l_var orig_var="a lamu"><geoU orig_geo="E:Hl"/></l_var>
+<l_var orig_var="at lama"><geoU orig_geo="E:Kal"/></l_var> 
+</lb>
+<lb iso_lang="mdf">―<l iso_lang="mdf" id="М:1:Adv:аф лама"/>
+<l_var orig_var="af lama"><geoU orig_geo="M:"/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">немного</t>, <t edit="MK">немножко</t></tg>
+<tg iso_lang="deu"><t>nicht viel</t>, <t>wenig</t>, <t>ein wenig</t></tg>.</sense>
+<xg><xb><x>lamo sodak di͔ a lamo kortak!</x><geoU orig_geo="E:Mar"/><lit_src src="2" pg="75"/></xb><xt iso_lang="deu">Wisse viel, aber rede wenig!</xt></xg>
+<xg><xb><x>a lamut ťev́ńiťńiń mon iĺaftan, a lamu škańť mon jutaftan</x><geoU orig_geo="E:Hl"/><lit_src src="1" pg="160"/></xb><xt iso_lang="deu">Ich selbst (aber) werde meine wenigen Geschäfte verlassen, eine kurze Zeit werde ich (dabei) zubringen.</xt></xg>
+<xg><xb><x>čarʿkuć mazi͔ damajś – ojś sońźe a ĺańe at lama</x><geoU orig_geo="E:Kal"/><lit_src src="2" pg="134"/></xb><xt iso_lang="deu">Der schöne Damaj erriet – von seiner Butter blieb nicht mehr viel übrig.</xt></xg>
+</mg></p></e></ez>
+<ez><e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:Adv:абапол"/>
+<l_var orig_var="aba·pə̑l"><geoU orig_geo="E:Kažl"/></l_var> 
+</lb>
+<lb iso_lang="mdf">―<l iso_lang="mdf" id="М:1:Adv:абапол"/>
+<l_var orig_var="aba·pə̑l"><geoU orig_geo="M:P"/></l_var>
+<l_var orig_var="aba·pə̑l"><geoU orig_geo="M:Sel"/></l_var>
+<l_var orig_var="abapə̑l"><geoU orig_geo="M:Čemb"/></l_var> (Adv.) 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t>напрасно</t>, <t>попусту</t></tg>
+<tg iso_lang="deu"><t>vergebens</t>, <t>umsonst</t>, <t>unnützerweise</t></tg></sense>,
+<sense>(<geoU orig_geo="M:P"/> auch:) <tg iso_lang="rus"><t edit="MK">очень</t></tg>
+<tg iso_lang="deu"><t>sehr</t></tg></sense>,
+<sense>(<geoU orig_geo="M:Sel"/> auch:) <tg iso_lang="rus"><t>за лесом</t></tg>
+<tg iso_lang="deu"><t edit="MK">hinter dem Walde</t></tg>.</sense>
+<xg><xb><x>aba·pə̑l ṕäk ton ṕejďat</x><geoU orig_geo="M:P"/></xb><xt iso_lang="deu">Du lachst so sehr.</xt></xg>
+<xg><xb><x>aba·pə̑l son ṕäḱ vaśka·fńi</x><geoU orig_geo="M:P"/></xb><xt iso_lang="deu">Er lügt sehr viel.</xt></xg>
+</mg></p>
+  <etymology>
+  <cognate modality="plausible" pos="N" src="MW" iso_lang="rus">оба́пол</cognate>
+  </etymology>
+</e></ez>
+<ez><e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:V:"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1:V:ацяндомс"/>
+<l_var orig_var="aćandə̑ms"><geoU orig_geo="M:P"/></l_var>
+<l_var orig_var="aćäńďəms"><geoU orig_geo="M:Čemb"/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">успокоиться</t>, <t edit="MK">утихнуть</t></tg>
+<tg iso_lang="deu"><t>sich beruhigen, sich besänftigen, sich legen (Sturm)</t></tg>.</sense></mg></p>
+<etymology>— Vgl. Radl. <i>acan</i>.</etymology></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1:V:ацянтфтомс"/>
+<l_var orig_var="aćantftə̑ms"><geoU orig_geo="M:P"/></l_var>
+<l_var orig_var="aćäńtfťəms"><geoU orig_geo="M:Čemb"/></l_var> (Fakt. zu <i>aćandə̑ms</i>, <i>aćäńďəms</i>) 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">усмирять</t>, <t edit="MK">успокаивать</t></tg>
+<tg iso_lang="deu"><t>beruhigen, besänftigen, still machen</t></tg>.</sense></mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+<l_var orig_var="aćᴉŋgadᴉ͐ms"><geoU orig_geo="E:Kažl"/></l_var>
+<l_var orig_var="aćeŋgadums"><geoU orig_geo="E:Kažl"/></l_var> 
+</lb>
+<lb iso_lang="mdf">―<l iso_lang="mdf" id="Мa:1:V:ацянгадомс"/>
+<l_var orig_var="aćaŋgadə̑ms"><geoU orig_geo="M:P"/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t>смириться</t></tg>
+<tg iso_lang="deu"><t>sich beruhigen, sich besänftigen, sich legen (Sturm)</t></tg> (<geoU orig_geo="M:P"/>);</sense></mg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">хватить</t>, <t edit="MK">насытиться</t>, <t edit="MK">надоедать</t></tg>
+<tg iso_lang="deu"><t>von etw. genug haben, (über)satt sein von etw. (z.B. Honig), überdrüssig werden (eines Menschen)</t></tg> (<geoU orig_geo="E:Kažl"/>).</sense></mg></p></e></ez>
+<ez><e><p isa="parent" hid="1">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:N:аф"/>
+<l_var orig_var="af"><geoU orig_geo="E:Mar"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">подраж. повизгиванию и лаю собаки</t></tg>
+<tg iso_lang="deu"><t>Winseln u. Wimmern des Hundes nachahmendes Wort</t></tg>.</sense> |
+</mg></p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:V:аф тейнемс"/>
+<l_var orig_var="af ťejńems"></l_var>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">выть</t>, <t edit="MK">визжать</t>, <t edit="MK">скулить</t>, <t edit="MK">лаять</t></tg>
+<tg iso_lang="deu"><t>heulen, winseln, wimmernd bellen</t></tg>.</sense></mg></p>
+<etymology>— [Vgl. <i>kaf</i>].</etymology></e></ez>
+<ez><e><p isa="parent" hid="2">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom2" id="Э:2:Interj:ай"/>
+<l_var orig_var="aj"><lit_src src="Chr" iso_lang="myv"/></l_var>
+<l_var orig_var="aj"><geoU orig_geo="E:Mar"/></l_var>
+<l_var orig_var="aj"><geoU orig_geo="E:MKly"/></l_var>
+<l_var orig_var="aj"><geoU orig_geo="E:Is"/></l_var>
+<l_var orig_var="aj"><geoU orig_geo="E:NŠurk"/></l_var> 
+</lb>
+<lb iso_lang="mdf">―<l iso_lang="mdf" id="Мa:1:Interj:ай"/>
+<l_var orig_var="aj"><lit_src src="Chr" iso_lang="mdf"/></l_var>
+<l_var orig_var="aj"><geoU orig_geo="M:P"/></l_var>
+<l_var orig_var="aj"><geoU orig_geo="M:Vert"/></l_var>
+<l_var orig_var="aj"><geoU orig_geo="M:Kr"/></l_var>
+<l_var orig_var="aj"><geoU orig_geo="M:Šad"/></l_var> (Interj.) 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">ой!</t>, <t edit="MK">о!</t>, <t edit="MK">ах!</t></tg>
+<tg iso_lang="deu"><t>oi!</t>, <t>o!</t>, <t>oh!</t>, <t>ach!</t></tg></sense>
+<xg><xb><x>eᵪ aj, kojkak ḿeńiń</x><geoU orig_geo="E:Mar"/><lit_src src="2" pg="116"/></xb><xt iso_lang="deu">Ach, oh, habe doch das Leben gerettet.</xt></xg>
+<xg><xb><x>aj pokši·ńe pokš śeďe· pokš pakśa·</x><geoU orig_geo="E:Is"/><lit_src src="I" pg="100"/></xb><xt iso_lang="deu">O, eine sehr grosse, eine sehr grosse Feldmark!</xt></xg>
+<xg><xb><x>stalabuť sajsi͔ ruz aj mastorom</x><geoU orig_geo="E:NSurk"/><lit_src src="I" pg="93"/></xb><xt iso_lang="deu">Vielleicht wird der Russe mein Land nehmen.</xt></xg>
+<xg><xb><x>aj koŕməĺəćkäj</x><geoU orig_geo="M:P"/></xb><xt iso_lang="deu">[O, Ernährer(in)!].</xt></xg>
+<xg><xb><x>aj pakśäńä pakśäńä pakśä ḱeĺi mežańä</x><geoU orig_geo="M:Pš"/><lit_src src="IV" pg="418"/></xb><xt iso_lang="deu">O, das Feld, das Feld, das Feld mit breitem Grenzgraben!</xt></xg>
+<xg><xb><x>aj, numə̑lńä numə̑lńä</x><geoU orig_geo="M:Šad"/></xb><xt iso_lang="deu">O, Häslein, Häslein!</xt></xg>
+<xg><xb><x>aj ťäńi ozaza śeďińäćä</x><geoU orig_geo="M:Kr"/></xb><xt iso_lang="deu">Ach, möge nun dein Herz seine Ruhe finden!</xt></xg>
+</mg></p></e></ez>
+<ez><e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:V:"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1:V:аламс"/>
+<l_var orig_var="alams"><geoU orig_geo="M:Pš"/></l_var> (nur in Verbind.:) <i>iĺa·ms alams</i> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">веселиться</t></tg>
+<tg iso_lang="deu"><t>sich belustigen, sich amüsieren</t></tg>.</sense></mg></p>
+<p isa="sense">— (Vgl. <i hid="2">iĺa·ms</i>).</p></e></ez>
+</letter>
+
+<letter name="č">
+<ez><e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Э:1:N:чапо"/>
+<l_var orig_var="čapo"><geoU orig_geo="E:Mar"/></l_var>
+<l_var orig_var="čapo"><geoU orig_geo="E:Atr"/></l_var>
+<l_var orig_var="čapo"><geoU orig_geo="E:VVr"/></l_var>
+<l_var orig_var="čapo"><geoU orig_geo="E:Večk"/></l_var>
+<l_var orig_var="čapo"><geoU orig_geo="E:NSurk"/></l_var>
+<l_var orig_var="čapa"><mini_paradigm><analysis msd="Pl.Nom"><wordform>čapu·t</wordform></analysis></mini_paradigm><geoU orig_geo="E:Ba"/></l_var>
+<l_var orig_var="čapa·"><mini_paradigm><analysis msd="Pl.Nom"><wordform>čapu·t</wordform></analysis></mini_paradigm><geoU orig_geo="E:Ba"/></l_var>
+<l_var orig_var="čapa"><geoU orig_geo="E:Kad"/></l_var>
+<l_var orig_var="čapa·"><geoU orig_geo="E:Kad"/></l_var> 
+</lb>
+<lb iso_lang="mdf">―<l iso_lang="mdf" id="Мa:1::шапа"/>
+<l_var orig_var="šapă"><mini_paradigm><analysis msd="SP.Gen"><wordform>šapə̑ń</wordform></analysis><analysis msd="Pl.Nom"><wordform>šapt</wordform></analysis></mini_paradigm><geoU orig_geo="M:P"/></l_var>
+<l_var orig_var="čapă"><geoU orig_geo="M:P"/></l_var>
+<l_var orig_var="šapă"><geoU orig_geo="M:Čemb"/></l_var>
+<l_var orig_var="šapă"><geoU orig_geo="M:Sučk"/></l_var> (St. <i>šapə̑-</i>),
+<l_var orig_var="šapə̑·"><geoU orig_geo="M:Jurtk"/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t>зарубка</t></tg>
+<tg iso_lang="deu"><t>Kerbe</t></tg></sense>;</mg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">разрез</t></tg>
+<tg iso_lang="deu"><t>Einschnitt</t></tg></sense></mg>
+<mg><sense>(<geoU orig_geo="E:Mar"/>: im Holz; <geoU orig_geo="E:Kad"/>: nur an den Ecken eines Hauses), (<geoU orig_geo="M:P"/> auch:) <tg iso_lang="rus"><t edit="MK">зазубрина</t></tg>
+<tg iso_lang="deu"><t>Scharte (z.B. in der Schneide des Messers)</t></tg></sense></mg>;
+<mg><sense>(<geoU orig_geo="E:NSurk"/>:) <tg iso_lang="rus"><t edit="MK">30 копеек (тайное слово)</t></tg>
+<tg iso_lang="deu"><t>30 Kopeken (Geheimw.)</t></tg>.</sense></mg></p>
+<etymology>— Vgl. kirg. <i>šap</i> <cyr>рубить</cyr>.</etymology></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::чапине"/>
+<l_var orig_var="čaṕińe"><geoU orig_geo="E:Mar"/></l_var> 
+</lb> <lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb>
+<compg drv="N:Suf»N" type="drv"> <comp msd="Sg.Nom" ord="E1" pos="N">čapo</comp> <comp drv="»N" ord="E2" pos="" type="Dem."/></compg></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">зарубочка</t></tg>
+<tg iso_lang="deu"><t>Kerbe (im Holz)</t></tg>.</sense></mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::шапоня"/>
+<l_var orig_var="šapə̑ńä"><mini_paradigm><analysis msd="SP.Gen"><wordform>-n</wordform></analysis><analysis msd="Pl.Nom"><wordform>šapə̑ńat</wordform></analysis></mini_paradigm> ~ <i>čapə̑ńä</i><geoU orig_geo="M:P"/></l_var> (Dem. zu <i>šapa</i>, <i>čapa</i>) 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">зарубочка</t>, <t edit="MK">разрезик</t></tg>
+<tg iso_lang="deu"><t>Kerbe</t>, <t>Einschnitt</t></tg><mg/>, (auch:) <tg iso_lang="rus"><t edit="MK">зазубринка</t></tg>
+<tg iso_lang="deu"><t>Scharte (in der Schneide des Messers)</t></tg>.</sense></mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1:V:чапиямс"/>
+<l_var orig_var="čaṕijams"><geoU edit="MK" orig_geo="E:"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">становиться зазубренным, зубчатым</t></tg>
+<tg iso_lang="deu"><t edit="MK">zackig, kerbig werden</t></tg>.</sense></mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1:V:чапомс"/>
+<l_var orig_var="čapoms"><geoU orig_geo="E:Mar"/></l_var>
+<l_var orig_var="čapoms"><geoU orig_geo="E:Atr"/></l_var>
+<l_var orig_var="čapoms"><geoU edit="MK" orig_geo="E:VVr"/></l_var>
+<l_var orig_var="čapoms"><geoU orig_geo="E:Večk"/></l_var>
+<l_var orig_var="čapoms"><geoU orig_geo="E:Jeg"/></l_var>
+<l_var orig_var="čapoms"><geoU orig_geo="E:Kozl"/></l_var>
+<l_var orig_var="čapu·ms"><geoU orig_geo="E:Ba"/></l_var>
+<l_var orig_var="čapums"><geoU orig_geo="E:Kal"/></l_var>
+<l_var orig_var="čapums"><geoU edit="MK" orig_geo="E:Petr"/></l_var> 
+</lb>
+<lb iso_lang="mdf">―<l iso_lang="mdf" id="Мa:1:V:шапомс"/>
+<l_var orig_var="šapə̑ms"><geoU orig_geo="M:Pš"/></l_var>
+<l_var orig_var="čapums"><geoU orig_geo="M:Kr"/></l_var>
+<l_var orig_var="čapums"><geoU orig_geo="M:Čemb"/></l_var>
+<l_var orig_var="čapums"><geoU orig_geo="M:Sučk"/></l_var>
+<l_var orig_var="čapums"><geoU orig_geo="M:Jurtk"/></l_var>
+<l_var orig_var="šapə̑ms" deduced="yes"><mini_paradigm><analysis msd="Ind.Prs.ScSg1"><wordform>šapan</wordform></analysis><analysis msd="Ind.Prs.ScSg3"><wordform>-i</wordform></analysis></mini_paradigm> ~ *<i>čapə̑ms</i> <mini_paradigm><analysis msd="Ind.Prs.ScSg1"><wordform>čapan</wordform></analysis><analysis msd="Ind.Prs.ScSg3"><wordform>-i</wordform></analysis></mini_paradigm><geoU orig_geo="M:P"/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t>рубить (<i>kudo</i> избу)</t></tg>
+<tg iso_lang="deu"><t>zimmern (<i>kudo</i> ein Haus)</t></tg></sense>,
+<sense>(<geoU orig_geo="E:Mar"/><geoU orig_geo="E:Ba"/><geoU orig_geo="E:Večk"/><geoU orig_geo="M:P"/><geoU orig_geo="M:Pš"/><geoU orig_geo="M:Čemb"/><geoU orig_geo="M:Sučk"/> auch:) <tg iso_lang="rus"><t edit="MK">зазубривать</t></tg>
+<tg iso_lang="deu"><t>kerben</t></tg></sense></mg>;
+<mg><sense>(<geoU orig_geo="E:Atr"/>:) <compg drv="V:Suf»V" type="drv"> <comp msd="Inf" ord="E1" pos="V">XQX</comp> <comp drv="»V" ord="E2" pos="" type="Mom."/></compg> <tg iso_lang="rus"><t edit="MK" truth="MK.?Sugg">сделать зарубку</t></tg>
+<tg iso_lang="deu"><t edit="MK" truth="MK.?Sugg">eine Kerbe schlagen</t></tg>.</sense>
+<xg><xb><x>ojmśeḿeze͔st goŕńićäńť čaṕiźe</x><geoU orig_geo="E:Mar"/><lit_src src="2" pg="105"/></xb><xt iso_lang="deu">Während sie ruhten, zimmerte sie die Stube auf.</xt></xg>
+<xg><xb><x>si͔zransḱi kupci͔ da kudoń-čiń-pas čaṕiďiź</x><geoU orig_geo="E:VVr"/><lit_src src="II" pg="332"/></xb><xt iso_lang="deu">Kaufleute aus Sysran haben dich, Gott des Hauses, gezimmert.</xt></xg>
+<xg><xb><x>se͔ŕńest koŕas eŕeḿej kardo čapś</x><geoU orig_geo="E:Kozl"/><lit_src src="I" pg="403"/></xb><xt iso_lang="deu">Für ihren Leib baute Eremej einen Stall.</xt></xg>
+<xg><xb><x>ĺijasta [<i>čapuĺť</i>] srupḱe kandi͔laz eźems</x><geoU orig_geo="E:Petr"/><lit_src src="VIII" pg="224"/></xb><xt iso_lang="deu"> Bald wurde für ihn anstatt des Sarges eine Einfassung gezimmert.</xt></xg>
+</mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::чапиця"/>
+<l_var orig_var="čaṕića"><geoU orig_geo="E:Mar"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">плотник</t></tg>
+<tg iso_lang="deu"><t>Zimmermann</t></tg>.</sense></mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::шапонь"/>
+<l_var orig_var="šapə̑ń"><geoU orig_geo="M:Kr"/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">строенный</t>, <t edit="MK">вырублённый</t></tg>
+<tg iso_lang="deu"><t>gezimmert</t></tg>.</sense>
+<xg><xb><x>taza śiŕńəń śä jäšińäť šapə̑ń strubə̑nzə̑n</x><geoU orig_geo="M:Kr"/></xb><xt iso_lang="deu">Aus lauter Gold ist jenes Brunnens gezimmerte Einfassung (Kasten).</xt></xg>
+</mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::чапмо"/>
+<l_var orig_var="čapmo"></l_var>
+</lb></lg><mg><sense>:</sense></mg> </p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="чапмoнь палка"/>
+<l_var orig_var="čapmoń palka"><geoU orig_geo="E:VVr"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t>бирка, [палка с зарубками для учёта чего-л.] (у пастуха)</t></tg>
+<tg iso_lang="deu"><t>Kerbstock (des Hirten)</t></tg>.</sense></mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1:V:чаподемс"/>
+<l_var orig_var="čapə̑ďəms" deduced="yes"><mini_paradigm><analysis msd="Ind.Prs.ScSg1"><wordform>čapə̑ďan</wordform></analysis><analysis msd="Ind.Prs.ScSg3"><wordform>-i</wordform></analysis></mini_paradigm> (~ ? *<i>čapəďəms</i> [: ? <i>čaṕeďan</i>]) <geoU orig_geo="M:P"/></l_var>
+<l_var orig_var="čapə̑ďəms"><geoU orig_geo="M:Kr"/></l_var> * <i>ć̌apə̑ďəms</i> <mini_paradigm><analysis msd="Ind.Prs.ScSg3"><wordform>ć̌apə̑ďi</wordform></analysis></mini_paradigm><geoU orig_geo="M:Temn"/>,
+<l_var orig_var="ćapə̑ďəms" deduced="yes"><mini_paradigm><analysis msd="Ind.Prs.ScSg3"><wordform>ćapə̑ďi</wordform></analysis></mini_paradigm><geoU orig_geo="M:Sp"/></l_var> (Mom. [? zu <i>čapə̑ms</i>]) 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">нанести удар, разрубить, срубить</t></tg>
+<tg iso_lang="deu"><t>einen Hieb geben, (einmal) zuhacken. <i>i [<i>tšapə̑ďeźä</i>] palažsa</i><geoU orig_geo="M:Kr"/><lit_src src="IV" pg="890"/> Er hieb ihn mit einem Schwert</t></tg>.</sense></mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1:V:чапиемс"/>
+<l_var orig_var="čaṕijəms"><mini_paradigm><analysis msd="Ind.Prs.ScSg1"><wordform>čaṕian</wordform></analysis><analysis msd="Ind.Prs.ScSg3"><wordform>-ii</wordform></analysis></mini_paradigm><geoU orig_geo="M:P"/></l_var> 
+</lb> <compg drv="V:Suf»V" type="drv"> <comp msd="Inf" ord="E1" pos="V">XQX</comp> <comp drv="»V" ord="E2" pos="" type="Frequ."/></compg></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">рубить</t>, <t edit="MK">колоть</t></tg>
+<tg iso_lang="deu"><t>hauen, hacken (mit einer [schneidenden] Waffe, mit einem Schneidewerkzeug)</t></tg>.</sense></mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1:V:чапонемс"/>
+<l_var orig_var="čapuńems"><geoU orig_geo="E:Mar"/></l_var>
+<l_var orig_var="čapnoms"><geoU orig_geo="E:Večk"/></l_var>
+<l_var orig_var="čapńems"><geoU orig_geo="E:Večk"/></l_var>
+<l_var orig_var="čapnums"><geoU orig_geo="E:Kad"/></l_var> 
+</lb>
+<lb iso_lang="mdf">―<l iso_lang="mdf" id="Мa:1:V:шапондомс"/>
+<l_var orig_var="šapə̑ndə̑ms" deduced="yes"><mini_paradigm><analysis msd="Ind.Prs.ScSg1"><wordform>šapə̑ndan</wordform></analysis><analysis msd="Ind.Prs.ScSg3"><wordform>-i͔</wordform></analysis></mini_paradigm> ~ *<i>čapə̑ndə̑ms</i> <mini_paradigm><analysis msd="Ind.Prs.ScSg1"><wordform>čapə̑ndan</wordform></analysis></mini_paradigm><geoU orig_geo="M:P"/></l_var>
+<l_var orig_var="šapə̑ndə̑ms"><geoU orig_geo="M:Pš"/></l_var> (Frequ. zu <i>čapoms</i> usw.) 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t>рубить</t></tg>
+<tg iso_lang="deu"><t>zimmern</t></tg></sense>;</mg>
+<mg><sense>(<geoU orig_geo="E:Kad"/>:) <tg iso_lang="rus"><t>“очапить” (плотник)</t></tg>
+<tg iso_lang="deu"><t>zimmern, beilen (Zimmermann)</t></tg></sense>,
+<sense>(<geoU orig_geo="E:Mar"/><geoU orig_geo="E:Večk"/><geoU orig_geo="M:P"/><geoU orig_geo="M:Pš"/> auch:) <tg iso_lang="rus"><t edit="MK">зазубривать</t></tg>
+<tg iso_lang="deu"><t>kerben.</t></tg></sense></mg></p></e>
+<e><p isa="parent">
+  <lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::чапнонь"/></lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense>usw.:</sense></mg></p></e>
+<e><p isa="parent">
+  <lg><lb iso_lang="myv"><l iso_lang="myv" id="Э:1::чапнонь палка"/>
+<l_var orig_var="čapnoń palka"><geoU orig_geo="E:Večk"/></l_var>
+<l_var orig_var="čapnoń balka"><geoU orig_geo="E:Večk"/></l_var>
+<l_var orig_var="čapnoń"><geoU orig_geo="E:Is"/></l_var>
+<l_var orig_var="čapnu·ń pa·lka"><geoU orig_geo="E:Ba"/></l_var>
+<l_var orig_var="čapnᴉ͐ń palka"><geoU orig_geo="E:Ba"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t>бирка</t>, <t>[палка с зарубками для учёта чего-л.] (у пастуха)</t></tg>
+<tg iso_lang="deu"><t>Kerbholz</t>, <t>Kerbstock (des Hirten)</t></tg>.</sense></mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::чапнозь"/>
+<l_var orig_var="čapnoź"></l_var>
+</lb></lg><mg><sense>:</sense></mg> </p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="чапнозь палка"/>
+<l_var orig_var="čapnoź palka"><geoU orig_geo="E:Atr"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t>бирка</t>, <t>[палка с зарубками для учёта чего-л.] (у пастуха)</t></tg>
+<tg iso_lang="deu"><t>Kerbholz</t>, <t>Kerbstock (des Hirten)</t></tg></sense></mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::чапнома"/>
+<l_var orig_var="čapnomo"></l_var>
+</lb></lg><mg><sense>:</sense></mg> </p>
+<p isa="child">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="чапнoмань палка"/>
+<l_var orig_var="čapnomoń palka"><geoU orig_geo="E:VVr"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t>бирка</t>, <t>[палка с зарубками для учёта чего-л.] (у пастуха)</t></tg>
+<tg iso_lang="deu"><t>Kerbholz</t>, <t>Kerbstock (des Hirten)</t></tg></sense></mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Э:1:V:чаповомс"/>
+<l_var orig_var="čapovoms" deduced="yes"><geoU orig_geo="E:Mar"/></l_var>
+<l_var orig_var="čapovoms"><geoU orig_geo="E:Večk"/></l_var> 
+</lb> <lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb>
+<compg drv="V:Suf»V" type="drv"> <comp msd="Inf" ord="E1" pos="V">čapoms</comp> <comp drv="»V" ord="E2" pos="" type="Refl.-Pass."/></compg></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">натереться до крови</t></tg>
+<tg iso_lang="deu"><t>sich wund scheuern</t></tg>.</sense>
+<xg><xb><x>mukorom čapovś</x><geoU orig_geo="E:Večk"/></xb><xt iso_lang="deu">Mein Hintern hat sich wund gescheuert.</xt></xg>
+</mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1:V:шапфтомс"/>
+<l_var orig_var="šapftə̑ms" deduced="yes"><mini_paradigm><analysis msd="Ind.Prs.ScSg1"><wordform>šapftan</wordform></analysis></mini_paradigm><geoU orig_geo="M:P"/></l_var> 
+</lb><compg drv="V:Suf»V" type="drv"> <comp msd="Inf" ord="E1" pos="V">šapə̑ms</comp> <comp drv="»V" ord="E2" pos="" type="Kaus."/></compg></lg>
+<mg><sense>.</sense></mg></p></e></ez>
+<ez><e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Э:1:N:чекарь"/>
+<l_var orig_var="če͔kaŕ">(~ <i>čekaŕ</i>, Gen. <i>-iń</i>) <geoU orig_geo="E:Mar"/></l_var>
+<l_var orig_var="če͔kaŕ"><geoU orig_geo="E:VVr"/></l_var>
+<l_var orig_var="čeḱeŕ"><geoU orig_geo="E:Atr"/></l_var>
+<l_var orig_var="čeḱeŕ"><geoU orig_geo="E:Gor"/></l_var>
+<l_var orig_var="čeḱeŕ"><geoU orig_geo="E:Ba"/></l_var>
+<l_var orig_var="čeḱeŕ"><geoU orig_geo="E:Večk"/></l_var>
+<l_var orig_var="če͔ḱeŕ"><geoU orig_geo="E:"/></l_var>
+<l_var orig_var="šäkəŕ"><geoU orig_geo="E:Nask"/></l_var> 
+</lb>
+<lb iso_lang="mdf">―<l iso_lang="mdf" id="Мa:1::шäхорь"/>
+<l_var orig_var="šäᵪə̑ŕ"><geoU orig_geo="M:Ur"/></l_var>
+<l_var orig_var="šeᵪə̑ŕ"><geoU orig_geo="M:Jurtk"/></l_var> 
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">ржавчина</t>, <t edit="MK">медянка</t></tg>
+<tg iso_lang="deu"><t>Rost, Grünspan</t></tg></sense></mg>
+<mg><sense>(<geoU orig_geo="E:Mar"/> gew. <i>ṕiže͔ če͔kaŕ</i></t></tg></sense>;
+<sense><geoU orig_geo="E:Nask"/> <i>ṕižä šäkəŕ</i></t></tg></sense>;
+<sense><geoU orig_geo="M:Sučk"/> <i>ṕižä čäḱäŕ</i>), (<geoU orig_geo="E:Mar"/><geoU orig_geo="E:Nask"/> auch:) <tg iso_lang="rus"><t edit="MK">плесень</t></tg>
+<tg iso_lang="deu"><t>Schimmel;</t></tg></sense></mg>
+<mg><sense>(<geoU orig_geo="M:Ur"/>:) <tg iso_lang="rus"><t edit="MK">зелёный слой на поверхности стоячей воды</t></tg>
+<tg iso_lang="deu"><t>grüne Schicht auf stehendem Wasser;</t></tg></sense></mg>
+<mg><sense>(<geoU orig_geo="M:Jurtk"/>:) <tg iso_lang="rus"><t edit="MK">тёмно-зелёный слой на поверхности щей</t></tg>
+<tg iso_lang="deu"><t>dunkelgrüne Schicht auf der Kohlsuppe, die vom verdorbenen Fleisch herrührt</t></tg>.</sense>
+<xg><xb><x>uš ṕiže͔ če͔kaŕ sajiźe</x><geoU orig_geo="E:Mar"/><lit_src src="1" pg="16"/></xb><xt iso_lang="deu">Grüner Schimmel hat sich schon seiner bemächtigt.</xt></xg>
+<xg><xb><x>ṕiže͔ če͔kaŕeť, avakaj, mon [<i>ojḿe</i>] košcom sotasa!</x><geoU orig_geo="E:Mar"/><lit_src src="1" pg="202"/></xb><xt iso_lang="deu"> De[ine]n grünen Schimmel, Mütterchen, will ich mit meinem Hauche ausdörren.</xt></xg>
+<xg><xb><x>ṕiže čeḱeŕ si͔nst ḱeŕińᴣ́e</x><geoU orig_geo="E:Večk"/><lit_src src="I" pg="117"/></xb><xt iso_lang="deu">[Seine Bienenstöcke] zerstörte der Grünspan.</xt></xg>
+<xg><xb><x>vani͔ť ‒‒‒ ṕiže čeḱeŕ čeḿeńďe</x><geoU edit="MK" orig_geo="E:Bug" truth="MK.?"/><lit_src src="VI" pg="142"/></xb><xt iso_lang="deu"> Schütze ‒‒‒ vor grünem Rost.</xt></xg>
+</mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1:V:чекариямс"/>
+<l_var orig_var="čekaŕijams"><geoU orig_geo="E:Mar"/></l_var>
+<l_var orig_var="čeḱeŕijams"><geoU orig_geo="E:Večk"/></l_var> 
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">ржаветь</t>, <t edit="MK">заржаветь</t></tg>
+<tg iso_lang="deu"><t>rosten</t>, <t>verrosten</t></tg></sense>;</mg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">плесневеть</t></tg>
+<tg iso_lang="deu"><t>schimmeln</t>, <t>verschimmeln</t></tg> (<geoU orig_geo="E:Mar"/>).</sense></mg></p></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1:V:чекариявтомс"/>
+<l_var orig_var="čekaŕijavtoms"><geoU orig_geo="E:Mar"/></l_var> 
+</lb> <lb iso_lang="mdf"><l iso_lang="mdf" id="Мa:1::"/>
+</lb>
+<compg drv="V:Suf»V" type="drv"> <comp msd="Inf" ord="E1" pos="V">čekaŕijams</comp> <comp drv="»V" ord="E2" pos="" type="Kaus."/></compg></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">заставлять ржаветь</t></tg>
+<tg iso_lang="deu"><t>rosten machen, verrosten lassen</t></tg></sense>;</mg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">заставлять плесневеть</t></tg>
+<tg iso_lang="deu"><t>(ver)schimmeln lassen</t></tg>.</sense></mg></p></e></ez>
+</letter>
+
+<letter name="ž">
+<ez><e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" hid="Hom1" id="Э:1:V:журямс"/>
+<l_var orig_var="žuŕams"><geoU orig_geo="E:Mar"/></l_var>
+
+<l_var orig_var="žuŕams"><geoU orig_geo="E:Kal"/></l_var>
+<l_var orig_var="žuŕams"><geoU orig_geo="E:Večk"/></l_var>
+<l_var orig_var="žuŕams"><geoU edit="MK" orig_geo="E:Beg" truth="MK.?"/></l_var>
+</lb>
+<lb iso_lang="mdf">―<l iso_lang="mdf" id="Мa:1:V:журямс"/>
+<l_var orig_var="žuŕams"><geoU orig_geo="M:Čemb"/></l_var>
+<l_var orig_var="žuŕams"><geoU orig_geo="M:Kars"/></l_var>
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">порицать</t>, <t edit="MK">бранить</t></tg>
+<tg iso_lang="deu"><t>tadeln, schelten</t></tg></sense></mg>
+<mg><sense>(<geoU orig_geo="E:Mar"/>: <tg iso_lang="rus"><t>пожурить</t></tg>
+<tg iso_lang="deu"><t>rügen</t></tg>) (<geoU orig_geo="E:Mar"/><geoU orig_geo="E:Kal"/><geoU orig_geo="E:Večk"/>).</sense>
+<xg><xb><x>alašaś karmaś žuŕamo</x><geoU orig_geo="E:Mar"/><lit_src src="1" pg="66"/></xb><xt iso_lang="deu">Das Pferd begann einen Verweis zu geben.</xt></xg>
+<xg><xb><x>žuŕiń, žuŕiń, eź kortav</x><geoU edit="MK" modality="?" orig_geo="E:Beg"/><lit_src src="VII" pg="196"/></xb><xt iso_lang="deu">Ich redete und redete, ich konnte es nicht überreden.</xt></xg>
+<xg><xb><x>nagoĺ kardasi͔ da žuŕäź žuŕasi͔</x><geoU orig_geo="M:Kars"/><lit_src src="IV" pg="386"/></xb><xt iso_lang="deu">[Er] hindert ihn ständig und tadelt ihn.</xt></xg>
+</mg></p>
+<etymology src_lang="Paas"><cognate src="MW" iso_lang="rus">жури́ть</cognate></etymology></e>
+<e><p isa="parent">
+<lg><lb iso_lang="myv"><l iso_lang="myv" id="Эa:1::"/>
+</lb>
+<lb iso_lang="mdf"><l iso_lang="mdf" id="М:1:V:журьфнемс"/>
+<l_var orig_var="žuŕf́ńəms" deduced="yes"><geoU orig_geo="M:Pičep"/></l_var> (Frequ. zu *<i>žuŕf́ťəms</i>)
+</lb></lg>
+<mg><sense><tg iso_lang="rus"><t edit="MK">порицать</t>, <t edit="MK">бранить</t></tg>
+<tg iso_lang="deu"><t>tadeln</t>, <t>schelten</t></tg>.</sense>
+<xg><xb><x>ďäďac žuŕf́ńesə̑ gaŕuń, karńesə̑</x><geoU orig_geo="M:Pičep"/><lit_src src="VIII" pg="268"/></xb><xt iso_lang="deu">Die Mutter tadelt Garjuta und versucht ihn daran zu hindern.</xt></xg>
+</mg></p></e></ez>
+</letter>
+</r>

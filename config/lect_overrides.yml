@@ -20,7 +20,10 @@
 # tier promoted from prose comment to machine field, so render surfaces
 # can gloss it (Nabu::LectGloss over Certainty's :lect_tier carrier:
 # certain is silent, approximation glosses "probable — override <slug>,
-# approximation"). The comments keep the ruling's own wording.
+# approximation"). The comments keep the ruling's own wording. A row that
+# states a variety but leaves the stage to each document's date adds
+# `stage_by_date: true` (Nabu::LectDates#infer carries the variety onto the
+# date-inferred stage); without it a variety row is final at source grain.
 sources:
   derom:
     # DÉRom (config/sources/ `derom`) files its etymon articles under the
@@ -140,6 +143,15 @@ sources:
   stepbible-tagnt:
     # The Greek New Testament across its printed editions (TAGNT) — Koine
     # by definition, certain (the sblgnt claim).
+    grc: { lect: "grc:koi", tier: certain }
+  rp-byzantine:
+    # The Robinson–Pierpont Byzantine text of the Greek New Testament —
+    # the same Koine scripture in its Byzantine text form, certain (the
+    # sblgnt claim).
+    grc: { lect: "grc:koi", tier: certain }
+  tischendorf:
+    # Tischendorf's eighth edition of the Greek New Testament — Koine,
+    # certain (the sblgnt claim).
     grc: { lect: "grc:koi", tier: certain }
   cntr:
     # The early Greek NT witnesses (CNTR transcriptions): papyri and
@@ -944,6 +956,15 @@ sources:
     # posture, which declared the variety deliberately unsplit before the
     # registry carried one.)
     pal: { lect: "pal/man", tier: certain }
+  cab-corpus:
+    # The CAB Linguistic Corpus marks four blocks of the Wanant Yašt's
+    # recitation (YtWan2.4a–7a) xml:lang="paz": Pazand, Middle Persian in
+    # Avestan letters — the registry's pal/pazand variety, whose note names
+    # this edition as its consumer. ISO's paz is Pankararú, so no universal
+    # codemap row can carry the fold; the adapter keeps upstream's code and
+    # this row reads it for this collection only. Tier certain: the edition's
+    # own language tag is the claim.
+    paz: { lect: "pal/pazand", tier: certain }
   eebo-tcp:
     # MARC's Romance family code roa marks eleven books in this source, and
     # all eleven are Law French — checked one by one: the Year Books of
@@ -958,9 +979,21 @@ sources:
     # rest: 97.6% of the corpus declares LANGUSAGE eng, mapped by the
     # codemap's eng → en alias, staged en:early by date-band inference over
     # the imprint years; the other foreign-language tails — lat, wel, frm,
-    # fre, dut, spa, iri, ita — claim their MARC codes verbatim, declared
+    # fre, dut, spa, ita — claim their MARC codes verbatim, declared
     # coarse.)
     roa: { lect: "xno", tier: certain }
+    # The Gaelic books are Classical Gaelic, the registry's ghc (band
+    # [1200, 1700], whose note names them as its consumers): Calvin's
+    # catechism (1631), the Synod of Argyll's psalter and its Shorter
+    # Catechism (both imprinted 1694), coded gla (10,198 passages), and
+    # Kirk's Roman-letter printing of Bedell's Irish Bible (1690), coded iri
+    # (33,212 passages). The codemap's gla → gd and iri → ga are true of the
+    # codes in general and stay; this collection's use of them is the
+    # written norm before the modern languages. Source grain is exact here:
+    # EEBO's imprints end at 1700, inside the band, so every gla or iri book
+    # the corpus can carry is of the classical period. Tier certain.
+    gla: { lect: "ghc", tier: certain }
+    iri: { lect: "ghc", tier: certain }
   old-serbian-diac:
     # The Universal Dependencies Old Serbian treebank (Polomac's DiaC: the
     # eight oldest charters, 1186–1235) is the consumer the registry's

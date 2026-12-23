@@ -1,0 +1,908 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Corpus xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Id="IDFBD0F3B1-B4E6-E562-1778-9E9860F87078" Name="Enets Corpus" uniqueSpeakerDistinction="//speaker/abbreviation" xsi:noNamespaceSchemaLocation="http://www.exmaralda.org/xml/comacorpus.xsd">
+  <DBNode />
+  <CorpusData>
+    <Communication Id="CID23C39975-2EFF-6E2C-D5DD-3D69EF751613" Name="BAP_2005_MyLife2_nar">
+      <Setting>
+        <Description>
+          <Key Name="1a Archive (sound)">KhO and ShA: ap050922_Pro_Zhizn_Chastj2.mp3</Key>
+          <Key Name="1b Archive (written)">KhO and ShA: ap050922_Pro_Zhizn_glossed.doc</Key>
+          <Key Name="2a Published in">...</Key>
+          <Key Name="2b Published in (bibtex)">...</Key>
+          <Key Name="3 Cyrillic orthography">...</Key>
+          <Key Name="4 Citation">...</Key>
+        </Description>
+        <Person>SID8530D658-2E91-3BA5-EF17-4BF309480B68</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">My life, part 2</Key>
+        <Key Name="0b Title (RUS)">Моя жизнь, часть 2</Key>
+        <Key Name="1 Genre">nar</Key>
+        <Key Name="2a Recorded by">KhO and ShA</Key>
+        <Key Name="2b Date of recording">2005-09-22</Key>
+        <Key Name="3a Dialect">Forest</Key>
+        <Key Name="3b Dialect (details)">Forest with Tundra influence</Key>
+        <Key Name="4 Speakers">BAP</Key>
+        <Key Name="5a Transcribed by">KhO/ShA and SIIP</Key>
+        <Key Name="5b Date of transcribing">2005; 2023</Key>
+        <Key Name="6a Typed by">...</Key>
+        <Key Name="6b Digitized by">Originally digital</Key>
+        <Key Name="6c Time-aligned by">ShA</Key>
+        <Key Name="6d Has audio">Yes</Key>
+        <Key Name="6e Has video">No</Key>
+        <Key Name="7a Translation into Russian">KhO/ShA and SIIP</Key>
+        <Key Name="7b Translation into Russian edited">ShA</Key>
+        <Key Name="7c Translation into English">ShA</Key>
+        <Key Name="7d Translation into German">...</Key>
+        <Key Name="7e Translation into Hungarian">...</Key>
+        <Key Name="8 Glossed by">ShA</Key>
+        <Key Name="9a Annotation SeR">...</Key>
+        <Key Name="9b Annotation SyF">...</Key>
+        <Key Name="9c Annotation IST">...</Key>
+        <Key Name="9d Annotation BOR_CS">ShA</Key>
+        <Key Name="9e Annotation geo">...</Key>
+      </Description>
+      <Language Type="L1">
+        <LanguageCode>enf</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="Country">Russia</Key>
+          <Key Name="Region">Taymyr</Key>
+          <Key Name="Settlement">Potapovo</Key>
+          <Key Name="Settlement (LatLng)"> 68.683965, 86.276724</Key>
+          <Key Name="Settlement (RU)">Потапово</Key>
+        </Description>
+      </Location>
+      <Recording Id="RIDC98005EF-D77F-063A-DDBA-A9EC32BE859A">
+        <Name>BAP_2005_MyLife2_nar</Name>
+        <RecordingDuration>23405</RecordingDuration>
+        <Description />
+        </Recording>
+      <Transcription Id="75A01B9E-833A-456C-905D-05BE8B379F87">
+        <Name>BAP_2005_MyLife2_nar</Name>
+        <Filename>BAP_2005_MyLife2_nar.exb</Filename>
+        <NSLink>nar/BAP_2005_MyLife2_nar/BAP_2005_MyLife2_nar.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="EBF80227-E758-4648-AE47-1C0B0832ECDF">
+        <Name>BAP_2005_MyLife2_nar</Name>
+        <Filename>BAP_2005_MyLife2_nar_s.exs</Filename>
+        <NSLink>nar/BAP_2005_MyLife2_nar/BAP_2005_MyLife2_nar_s.exs</NSLink>
+        <Description>
+          <Key Name="segmented">true</Key>
+          <Key Name="# e">6</Key>
+          <Key Name="# EXB-SOURCE">BAP_2005_MyLife2_nar.exb</Key>
+          <Key Name="# sc">6</Key>
+          <Key Name="# INEL:w">4</Key>
+          <Key Name="# INEL:ip">17</Key>
+          <Key Name="# INEL:u">3</Key>
+          <Key Name="# INEL:non-pho">2</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <File Id="FID03062DC3-7E29-4F57-5B45-BFC1F3C34B94">
+        <filename>BAP_2005_MyLife2_nar.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>nar/BAP_2005_MyLife2_nar/BAP_2005_MyLife2_nar.eaf</relPath>
+        <absPath>nar\BAP_2005_MyLife2_nar\BAP_2005_MyLife2_nar.eaf</absPath>
+        <Description />
+      </File>
+      <File Id="FID12122046-9F3E-4E8E-8512-D9E5A495FBBC">
+        <filename>BAP_2005_MyLife2_nar_tei.xml</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>nar/BAP_2005_MyLife2_nar/BAP_2005_MyLife2_nar_tei.xml</relPath>
+        <absPath>nar\BAP_2005_MyLife2_nar\BAP_2005_MyLife2_nar_tei.xml</absPath>
+        <Description />
+      </File>
+      </Communication>
+    <Communication Id="CIDF74B04A3-445E-2DC0-1697-E5DFEFD698A7" Name="KXN_1979_Soeta_flk">
+      <Setting>
+        <Description>
+          <Key Name="1a Archive (sound)">...</Key>
+          <Key Name="1b Archive (written)">...</Key>
+          <Key Name="2a Published in">Helimski 2000: 83 (reprinting Helimski, E. 1981. Этимологические заметки по энецкой ономастике, СФУ 17(2), p. 119-130)</Key>
+          <Key Name="2b Published in (bibtex)">Хелимский1981b, Хелимский2000d</Key>
+          <Key Name="3 Cyrillic orthography">...</Key>
+          <Key Name="4 Citation">Helimski 1981</Key>
+        </Description>
+        <Person>SIDF3F9D6B9-2316-384F-B37D-37C499E516F2</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">Sojta clan name</Key>
+        <Key Name="0b Title (RUS)">Название рода Сойта</Key>
+        <Key Name="1 Genre">flk</Key>
+        <Key Name="2a Recorded by">HE</Key>
+        <Key Name="2b Date of recording">1979</Key>
+        <Key Name="3a Dialect">Tundra</Key>
+        <Key Name="4 Speakers">KXN</Key>
+        <Key Name="5a Transcribed by">HE</Key>
+        <Key Name="5b Date of transcribing">1979</Key>
+        <Key Name="6b Digitized by">...</Key>
+        <Key Name="6c Time-aligned by">no sound</Key>
+        <Key Name="6d Has audio">No</Key>
+        <Key Name="6e Has video">No</Key>
+        <Key Name="7a Translation into Russian">HE</Key>
+        <Key Name="7b Translation into Russian edited">ShA</Key>
+        <Key Name="7c Translation into English">ShA</Key>
+        <Key Name="7d Translation into German">...</Key>
+        <Key Name="7e Translation into Hungarian">...</Key>
+        <Key Name="8 Glossed by">ShA</Key>
+        <Key Name="9a Annotation SeR">...</Key>
+        <Key Name="9b Annotation SyF">...</Key>
+        <Key Name="9c Annotation IST">...</Key>
+        <Key Name="9d Annotation BOR_CS">ShA</Key>
+        <Key Name="6a Typed by">...</Key>
+        <Key Name="9e Annotation geo">...</Key>
+        <Key Name="3b Dialect (details)">Tundra</Key>
+      </Description>
+      <Language>
+        <LanguageCode>enh</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="Country">Russia</Key>
+          <Key Name="Region">Taymyr</Key>
+          <Key Name="Settlement">Voroncovo</Key>
+          <Key Name="Settlement (LatLng)"> 71.697298, 83.556572</Key>
+          <Key Name="Settlement (RU)">Воронцово</Key>
+        </Description>
+      </Location>
+      <Transcription Id="ID5043006A-8222-476F-B50B-89B432B9FB49">
+        <Name>KXN_1979_Soeta_flk</Name>
+        <Filename>KXN_1979_Soeta_flk.exb</Filename>
+        <NSLink>flk/KXN_1979_Soeta_flk/KXN_1979_Soeta_flk.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="EE1E613D-7195-4824-B3F6-A97C44E5D2BE">
+        <Name>KXN_1979_Soeta_flk</Name>
+        <Filename>KXN_1979_Soeta_flk_s.exs</Filename>
+        <NSLink>flk/KXN_1979_Soeta_flk/KXN_1979_Soeta_flk_s.exs</NSLink>
+        <Description>
+          <Key Name="segmented">true</Key>
+          <Key Name="# e">29</Key>
+          <Key Name="# EXB-SOURCE">KXN_1979_Soeta_flk.exb</Key>
+          <Key Name="# sc">2</Key>
+          <Key Name="# INEL:w">29</Key>
+          <Key Name="# INEL:ip">40</Key>
+          <Key Name="# INEL:u">7</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <File Id="FIDD048C5F3-6327-48C7-98A7-35861837DFFD">
+        <filename>KXN_1979_Soeta_flk_tei.xml</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>flk/KXN_1979_Soeta_flk/KXN_1979_Soeta_flk_tei.xml</relPath>
+        <absPath>flk\KXN_1979_Soeta_flk\KXN_1979_Soeta_flk_tei.xml</absPath>
+        <Description />
+      </File>
+      <File Id="FID8E24F7FF-8182-43D9-8C48-7E0077AEDEE8">
+        <filename>KXN_1979_Soeta_flk.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>flk/KXN_1979_Soeta_flk/KXN_1979_Soeta_flk.eaf</relPath>
+        <absPath>flk\KXN_1979_Soeta_flk\KXN_1979_Soeta_flk.eaf</absPath>
+        <Description />
+      </File>
+    </Communication>
+    <Communication Id="CID8C5651D0-B58A-3D7E-8E26-2C9EB3894C59" Name="TZA_BZN_2010_MyFathersSong1_song">
+      <Setting>
+        <Description>
+          <Key Name="1a Archive (sound)">KhO and ShA</Key>
+          <Key Name="1b Archive (written)">KhO and ShA: za_zn100811_Pesnja_OtLicaOtca.eaf, ZAZN100811ZA_PESOTL</Key>
+          <Key Name="2a Published in">...</Key>
+          <Key Name="2b Published in (bibtex)">...</Key>
+          <Key Name="3 Cyrillic orthography">...</Key>
+          <Key Name="4 Citation">...</Key>
+        </Description>
+        <Person>SIDE62AFBE9-70FC-C27B-B1ED-16171D12CB11</Person>
+        <Person>SIDEF3B246A-13EF-0645-E898-6E16808ECA9D</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">My father’s song, version 1</Key>
+        <Key Name="0b Title (RUS)">Песня отца, версия 1</Key>
+        <Key Name="1 Genre">song</Key>
+        <Key Name="2a Recorded by">ShA and BZN</Key>
+        <Key Name="2b Date of recording">2010-08-11</Key>
+        <Key Name="3a Dialect">Tundra</Key>
+        <Key Name="3b Dialect (details)">Tundra; Forest</Key>
+        <Key Name="4 Speakers">TZA; BZN</Key>
+        <Key Name="5a Transcribed by">ShA and TZA</Key>
+        <Key Name="5b Date of transcribing">2010</Key>
+        <Key Name="6a Typed by">...</Key>
+        <Key Name="6b Digitized by">Originally digital</Key>
+        <Key Name="6c Time-aligned by">KhO</Key>
+        <Key Name="6d Has audio">Yes</Key>
+        <Key Name="6e Has video">Yes</Key>
+        <Key Name="7a Translation into Russian">ShA and TZA</Key>
+        <Key Name="7b Translation into Russian edited">KhO; ShA; LE</Key>
+        <Key Name="7c Translation into English">KhO; ShA; LE</Key>
+        <Key Name="7d Translation into German">...</Key>
+        <Key Name="7e Translation into Hungarian">...</Key>
+        <Key Name="8 Glossed by">KhO; ShA</Key>
+        <Key Name="9a Annotation SeR">...</Key>
+        <Key Name="9b Annotation SyF">...</Key>
+        <Key Name="9c Annotation IST">...</Key>
+        <Key Name="9d Annotation BOR_CS">ShA</Key>
+        <Key Name="9e Annotation geo">...</Key>
+      </Description>
+      <Language Type="L1">
+        <LanguageCode>enh; enf</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="Country">Russia</Key>
+          <Key Name="Region">Taymyr</Key>
+          <Key Name="Settlement">Voroncovo</Key>
+          <Key Name="Settlement (RU)">Воронцово</Key>
+          <Key Name="Settlement (LatLng)"> 71.697298, 83.556572</Key>
+        </Description>
+      </Location>
+      <Recording Id="RID3A6376F0-D57A-44CA-07F5-154651BF47B4">
+        <Name>TZA_BZN_2010_MyFathersSong1_song</Name>
+        <Description />
+        <RecordingDuration>357855</RecordingDuration>
+        </Recording>
+      <Transcription Id="ID07135A42-D1CC-4680-8522-44F3AF07882B">
+        <Name>TZA_BZN_2010_MyFathersSong1_song</Name>
+        <Filename>TZA_BZN_2010_MyFathersSong1_song.exb</Filename>
+        <NSLink>song/TZA_BZN_2010_MyFathersSong1_song/TZA_BZN_2010_MyFathersSong1_song.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="37843C91-A86A-4303-8504-F39CD39CF900">
+        <Name>TZA_BZN_2010_MyFathersSong1_song</Name>
+        <Filename>TZA_BZN_2010_MyFathersSong1_song_s.exs</Filename>
+        <NSLink>song/TZA_BZN_2010_MyFathersSong1_song/TZA_BZN_2010_MyFathersSong1_song_s.exs</NSLink>
+        <Description>
+          <Key Name="segmented">true</Key>
+          <Key Name="# e">391</Key>
+          <Key Name="# EXB-SOURCE">TZA_BZN_2010_MyFathersSong1_song.exb</Key>
+          <Key Name="# sc">246</Key>
+          <Key Name="# INEL:w">389</Key>
+          <Key Name="# INEL:ip">591</Key>
+          <Key Name="# INEL:u">134</Key>
+          <Key Name="# INEL:non-pho">2</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <File Id="FID08720D8C-8BB9-487C-879A-8C29D17E9926">
+        <filename>TZA_BZN_2010_MyFathersSong1_song_tei.xml</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>song/TZA_BZN_2010_MyFathersSong1_song/TZA_BZN_2010_MyFathersSong1_song_tei.xml</relPath>
+        <absPath>song\TZA_BZN_2010_MyFathersSong1_song\TZA_BZN_2010_MyFathersSong1_song_tei.xml</absPath>
+        <Description />
+      </File>
+      <File Id="FID3D3A53A1-0B44-4324-BF65-6133E21F6BCB">
+        <filename>TZA_BZN_2010_MyFathersSong1_song.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>song/TZA_BZN_2010_MyFathersSong1_song/TZA_BZN_2010_MyFathersSong1_song.eaf</relPath>
+        <absPath>song\TZA_BZN_2010_MyFathersSong1_song\TZA_BZN_2010_MyFathersSong1_song.eaf</absPath>
+        <Description />
+      </File>
+    </Communication>
+    <Communication Id="CID919C8107-1D4C-864B-6497-7B8EE15328F9" Name="KIP_NVP_2008_Toilet_conv">
+      <Setting>
+        <Description>
+          <Key Name="1a Archive (sound)">KhO and ShA</Key>
+          <Key Name="1b Archive (written)">KhO and ShA: ip_vp080718_Razgovor_Tualet.eaf, IPVP080718VP_RAZTUA</Key>
+          <Key Name="2a Published in">...</Key>
+          <Key Name="2b Published in (bibtex)">...</Key>
+          <Key Name="3 Cyrillic orthography">...</Key>
+          <Key Name="4 Citation">...</Key>
+        </Description>
+        <Person>SID19A39966-CFC7-3D16-E59B-5FBF10303D69</Person>
+        <Person>SID093CD130-0B50-7BEB-7F50-906330A3C76C</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">The toilet</Key>
+        <Key Name="0b Title (RUS)">Туалет</Key>
+        <Key Name="1 Genre">conv</Key>
+        <Key Name="2a Recorded by">KhO and ShA</Key>
+        <Key Name="2b Date of recording">2008-07-18</Key>
+        <Key Name="3a Dialect">Tundra</Key>
+        <Key Name="4 Speakers">KIP; NVP</Key>
+        <Key Name="5a Transcribed by">ShA and NVP</Key>
+        <Key Name="5b Date of transcribing">2008</Key>
+        <Key Name="6a Typed by">...</Key>
+        <Key Name="6b Digitized by">Originally digital</Key>
+        <Key Name="6c Time-aligned by">ShA</Key>
+        <Key Name="6d Has audio">Yes</Key>
+        <Key Name="6e Has video">No</Key>
+        <Key Name="7a Translation into Russian">ShA and NVP</Key>
+        <Key Name="7b Translation into Russian edited">KhO; ShA; RA</Key>
+        <Key Name="7c Translation into English">KhO; ShA; RA</Key>
+        <Key Name="7d Translation into German">...</Key>
+        <Key Name="7e Translation into Hungarian">...</Key>
+        <Key Name="8 Glossed by">KhO; ShA</Key>
+        <Key Name="9a Annotation SeR">...</Key>
+        <Key Name="9b Annotation SyF">...</Key>
+        <Key Name="9c Annotation IST">...</Key>
+        <Key Name="9d Annotation BOR_CS">ShA</Key>
+        <Key Name="9e Annotation geo">...</Key>
+        <Key Name="3b Dialect (details)">Tundra</Key>
+      </Description>
+      <Language Type="L1">
+        <LanguageCode>enh</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="Country">Russia</Key>
+          <Key Name="Region">Taymyr</Key>
+          <Key Name="Settlement">Voroncovo</Key>
+          <Key Name="Settlement (RU)">Воронцово</Key>
+          <Key Name="Settlement (LatLng)"> 71.697298, 83.556572</Key>
+        </Description>
+      </Location>
+      <Recording Id="RIDBF8D6B07-5330-8DA6-A807-22192FEA2CF1">
+        <Name>KIP_NVP_2008_Toilet_conv</Name>
+        <Description />
+        <RecordingDuration>12121</RecordingDuration>
+        </Recording>
+      <Transcription Id="ID3FF233E7-B22D-43CD-B0F1-026D7106C0E7">
+        <Name>KIP_NVP_2008_Toilet_conv</Name>
+        <Filename>KIP_NVP_2008_Toilet_conv.exb</Filename>
+        <NSLink>conv/KIP_NVP_2008_Toilet_conv/KIP_NVP_2008_Toilet_conv.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="CB9E1607-0ED7-4DC6-A4ED-3BAA9F519BC7">
+        <Name>KIP_NVP_2008_Toilet_conv</Name>
+        <Filename>KIP_NVP_2008_Toilet_conv_s.exs</Filename>
+        <NSLink>conv/KIP_NVP_2008_Toilet_conv/KIP_NVP_2008_Toilet_conv_s.exs</NSLink>
+        <Description>
+          <Key Name="segmented">true</Key>
+          <Key Name="# e">19</Key>
+          <Key Name="# EXB-SOURCE">KIP_NVP_2008_Toilet_conv.exb</Key>
+          <Key Name="# sc">16</Key>
+          <Key Name="# INEL:w">18</Key>
+          <Key Name="# INEL:ip">35</Key>
+          <Key Name="# INEL:u">9</Key>
+          <Key Name="# INEL:non-pho">1</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <File Id="FID41AF3703-215B-4880-88DE-7012F712A617">
+        <filename>KIP_NVP_2008_Toilet_conv_tei.xml</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>conv/KIP_NVP_2008_Toilet_conv/KIP_NVP_2008_Toilet_conv_tei.xml</relPath>
+        <absPath>conv\KIP_NVP_2008_Toilet_conv\KIP_NVP_2008_Toilet_conv_tei.xml</absPath>
+        <Description />
+      </File>
+      <File Id="FIDE921A9EE-936A-4F34-B577-81F163FFE512">
+        <filename>KIP_NVP_2008_Toilet_conv.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>conv/KIP_NVP_2008_Toilet_conv/KIP_NVP_2008_Toilet_conv.eaf</relPath>
+        <absPath>conv\KIP_NVP_2008_Toilet_conv\KIP_NVP_2008_Toilet_conv.eaf</absPath>
+        <Description />
+      </File>
+    </Communication>
+    <Speaker Id="SIDF3F9D6B9-2316-384F-B37D-37C499E516F2">
+      <Sigle>KXN</Sigle>
+      <Pseudo>Kaplin, Xolyu Nikolaevich</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>male</Sex>
+      <Language Type="L1">
+        <LanguageCode>enh</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Enets</Key>
+          <Key Name="2 Dialect">Tundra</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>...</LanguageCode>
+        <Description>
+          <Key Name="1 Second language">...</Key>
+          <Key Name="2 Dialect">...</Key>
+        </Description>
+      </Language>
+      <Location Type="Basic biographic data">
+        <Description>
+          <Key Name="1 Place of birth">Voroncovo tundra</Key>
+          <Key Name="1a Place of birth (LatLng)">...</Key>
+          <Key Name="2 Region">Taymyr</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">1910</Key>
+          <Key Name="5 Date of death">1980-03 (Helimski 1981/2000); early 1980s (SB2005; Barbolina &amp; Kudryakova 2013: 27)</Key>
+          <Key Name="6 Grown up in / former residences">...</Key>
+          <Key Name="7 Domicile">Voroncovo</Key>
+          <Key Name="7a Domicile (LatLng)"> 71.697298, 83.556572</Key>
+        </Description>
+      </Location>
+      <Location Type="Education">
+        <Period />
+        <Description>
+          <Key Name="1 Education">Учился на курсах колхозных кадров в Дудинке.</Key>
+          <Key Name="2 Higher education">...</Key>
+          <Key Name="3 Occupation">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Family">
+        <Description>
+          <Key Name="1 Ethnicity">Tundra Enets</Key>
+          <Key Name="2 Ethnicity of mother">...</Key>
+          <Key Name="3 Name of mother">...</Key>
+          <Key Name="4 Ethnicity of father">Tundra Enets</Key>
+          <Key Name="5 Name of father">Kaplin, Nikolaj (Xolyu)</Key>
+          <Key Name="6 Ethnicity of husband/wife">...</Key>
+          <Key Name="7 Name of husband/wife">...</Key>
+          <Key Name="8 Ethnicity of grandparents">...</Key>
+          <Key Name="9 Clan">Solda</Key>
+        </Description>
+      </Location>
+      <Location Type="Language documentation activities">
+        <Description>
+          <Key Name="Consultant of">HE; LK; SIP</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Kaplin</Key>
+        <Key Name="1b Family name (RU)">Каплин</Key>
+        <Key Name="2a Given name">Xolyu</Key>
+        <Key Name="2b Given name (RU)">Холю</Key>
+        <Key Name="3a Patronymic">Nikolaevich (Xol`evich)</Key>
+        <Key Name="3b Patronymic (RU)">Николаевич (Хольевич)</Key>
+        <Key Name="4 Also known as">...</Key>
+      </Description>
+    </Speaker>
+    <Speaker Id="SID8530D658-2E91-3BA5-EF17-4BF309480B68">
+      <Sigle>BAP</Sigle>
+      <Pseudo>Bolina, Antonina Puyakovna</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>female</Sex>
+      <Language Type="L1">
+        <LanguageCode>enh</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Enets</Key>
+          <Key Name="2 Dialect">Tundra</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>enf</LanguageCode>
+        <Description>
+          <Key Name="1 Second language">Enets</Key>
+          <Key Name="2 Dialect">Forest</Key>
+        </Description>
+      </Language>
+      <Location>
+        <Description />
+      </Location>
+      <Location Type="Basic biographic data">
+        <Description>
+          <Key Name="1 Place of birth">Voroncovo</Key>
+          <Key Name="1a Place of birth (LatLng)"> 71.697298, 83.556572</Key>
+          <Key Name="2 Region">Taymyr</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">1945-06-01</Key>
+          <Key Name="5 Date of death">2014-08</Key>
+          <Key Name="6 Grown up in / former residences">...</Key>
+          <Key Name="7 Domicile">Potapovo</Key>
+          <Key Name="7a Domicile (LatLng)"> 68.683965, 86.276724</Key>
+        </Description>
+      </Location>
+      <Location Type="Education">
+        <Period />
+        <Description>
+          <Key Name="1 Education">...</Key>
+          <Key Name="2 Higher education">...</Key>
+          <Key Name="3 Occupation">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Family">
+        <Description>
+          <Key Name="1 Ethnicity">Tundra Enets</Key>
+          <Key Name="2 Ethnicity of mother">Dolgan</Key>
+          <Key Name="3 Name of mother">Yarockaya, Agrafena Nikolaevna</Key>
+          <Key Name="4 Ethnicity of father">Tundra Enets</Key>
+          <Key Name="5 Name of father">Silkin, Puyaku Bakulovich</Key>
+          <Key Name="6 Ethnicity of husband/wife">Forest Enets</Key>
+          <Key Name="7 Name of husband/wife">Bolin, Mixail</Key>
+          <Key Name="8 Ethnicity of grandparents">...</Key>
+          <Key Name="9 Clan">Bay</Key>
+        </Description>
+      </Location>
+      <Location Type="Language documentation activities">
+        <Description>
+          <Key Name="Consultant of">BNN; KhO&amp;ShA</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Bolina (Silkina)</Key>
+        <Key Name="1b Family name (RU)">Болина (Силкина)</Key>
+        <Key Name="2a Given name">Antonina</Key>
+        <Key Name="2b Given name (RU)">Антонина</Key>
+        <Key Name="3a Patronymic">Puyakovna</Key>
+        <Key Name="3b Patronymic (RU)">Пуяковна</Key>
+        <Key Name="4 Also known as">...</Key>
+      </Description>
+    </Speaker>
+    <Speaker Id="SIDE62AFBE9-70FC-C27B-B1ED-16171D12CB11">
+      <Sigle>BZN</Sigle>
+      <Pseudo>Bolina, Zoya Nikolaevna</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>female</Sex>
+      <Language Type="L1">
+        <LanguageCode>enf</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Enets</Key>
+          <Key Name="2 Dialect">Forest</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>...</LanguageCode>
+        <Description>
+          <Key Name="1 Second language">...</Key>
+          <Key Name="2 Dialect">...</Key>
+        </Description>
+      </Language>
+      <Location Type="Basic biographic data">
+        <Description>
+          <Key Name="1 Place of birth">Potapovo tundra</Key>
+          <Key Name="1a Place of birth (LatLng)">...</Key>
+          <Key Name="2 Region">Taymyr</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">1950-09-08</Key>
+          <Key Name="5 Date of death">...</Key>
+          <Key Name="6 Grown up in / former residences">...</Key>
+          <Key Name="7 Domicile">Dudinka</Key>
+          <Key Name="7a Domicile (LatLng)"> 69.403488, 86.158378</Key>
+        </Description>
+      </Location>
+      <Location Type="Education">
+        <Period />
+        <Description>
+          <Key Name="1 Education">...</Key>
+          <Key Name="2 Higher education">...</Key>
+          <Key Name="3 Occupation">kindergarten teacher, later a specialist in Enets culture in TDNT</Key>
+        </Description>
+      </Location>
+      <Location Type="Family">
+        <Description>
+          <Key Name="1 Ethnicity">Forest Enets</Key>
+          <Key Name="2 Ethnicity of mother">Forest Enets</Key>
+          <Key Name="3 Name of mother">Bolina (Silkina), Vera Nikolaevna (BVN)</Key>
+          <Key Name="4 Ethnicity of father">Forest Enets</Key>
+          <Key Name="5 Name of father">Bolin, Nikolaj Petrovich</Key>
+          <Key Name="6 Ethnicity of husband/wife">...</Key>
+          <Key Name="7 Name of husband/wife">...</Key>
+          <Key Name="8 Ethnicity of grandparents">...</Key>
+          <Key Name="9 Clan">Pya Mogadi</Key>
+        </Description>
+      </Location>
+      <Location Type="Language documentation activities">
+        <Description>
+          <Key Name="Consultant of">KhO&amp;ShA&amp;TrS; SF; GVY&amp;LL; DOE</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Bolina</Key>
+        <Key Name="1b Family name (RU)">Болина</Key>
+        <Key Name="2a Given name">Zoya</Key>
+        <Key Name="2b Given name (RU)">Зоя</Key>
+        <Key Name="3a Patronymic">Nikolaevna</Key>
+        <Key Name="3b Patronymic (RU)">Николаевна</Key>
+        <Key Name="4 Also known as">...</Key>
+      </Description>
+    </Speaker>
+    <Speaker Id="SIDEF3B246A-13EF-0645-E898-6E16808ECA9D">
+      <Sigle>TZA</Sigle>
+      <Pseudo>Turutina (Ve`ngo), Zoya Ayakovna</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>female</Sex>
+      <Language Type="L1">
+        <LanguageCode>enh</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Enets</Key>
+          <Key Name="2 Dialect">Tundra</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>yrk</LanguageCode>
+        <Description>
+          <Key Name="1 Second language">Nenets</Key>
+          <Key Name="2 Dialect">Tundra</Key>
+        </Description>
+      </Language>
+      <Location Type="Basic biographic data">
+        <Description>
+          <Key Name="1 Place of birth">Yakovlevka (near Voroncovo)</Key>
+          <Key Name="1a Place of birth (LatLng)">...</Key>
+          <Key Name="2 Region">Taymyr</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">1956-06-22</Key>
+          <Key Name="5 Date of death">...</Key>
+          <Key Name="6 Grown up in / former residences">...</Key>
+          <Key Name="7 Domicile">Karepovsk / Voroncovo</Key>
+          <Key Name="7a Domicile (LatLng)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Education">
+        <Period />
+        <Description>
+          <Key Name="1 Education">...</Key>
+          <Key Name="2 Higher education">...</Key>
+          <Key Name="3 Occupation">fisher; kindergarten nurse</Key>
+        </Description>
+      </Location>
+      <Location Type="Family">
+        <Description>
+          <Key Name="1 Ethnicity">Tundra Enets</Key>
+          <Key Name="2 Ethnicity of mother">Tundra Nenets</Key>
+          <Key Name="3 Name of mother">Turitina, Nina Nikolaevna ("baba Nina")</Key>
+          <Key Name="4 Ethnicity of father">Tundra Enets</Key>
+          <Key Name="5 Name of father">Turutin, Ayaku Dmitrievich</Key>
+          <Key Name="6 Ethnicity of husband/wife">Tundra Nenets</Key>
+          <Key Name="7 Name of husband/wife">...</Key>
+          <Key Name="8 Ethnicity of grandparents">...</Key>
+          <Key Name="9 Clan">Mogadi</Key>
+        </Description>
+      </Location>
+      <Location Type="Language documentation activities">
+        <Description>
+          <Key Name="Consultant of">KhO&amp;ShA</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Ve`ngo (Turutina)</Key>
+        <Key Name="1b Family name (RU)">Вэнго (Турутина)</Key>
+        <Key Name="2a Given name">Zoya</Key>
+        <Key Name="2b Given name (RU)">Зоя</Key>
+        <Key Name="3a Patronymic">Ayakovna</Key>
+        <Key Name="3b Patronymic (RU)">Аяковна</Key>
+        <Key Name="4 Also known as">...</Key>
+      </Description>
+    </Speaker>
+    <Speaker Id="SID093CD130-0B50-7BEB-7F50-906330A3C76C">
+      <Sigle>NVP</Sigle>
+      <Pseudo>Nade`r, Valentina Puyakovna</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>female</Sex>
+      <Language Type="L1">
+        <LanguageCode>enh</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Enets</Key>
+          <Key Name="2 Dialect">Tundra</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>yrk</LanguageCode>
+        <Description>
+          <Key Name="1 Second language">Nenets</Key>
+          <Key Name="2 Dialect">Tundra</Key>
+        </Description>
+      </Language>
+      <Location>
+        <Description />
+      </Location>
+      <Location Type="Basic biographic data">
+        <Description>
+          <Key Name="1 Place of birth">Voroncovo</Key>
+          <Key Name="1a Place of birth (LatLng)"> 71.697298, 83.556572</Key>
+          <Key Name="2 Region">Taymyr</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">1960-01-16</Key>
+          <Key Name="5 Date of death">...</Key>
+          <Key Name="6 Grown up in / former residences">...</Key>
+          <Key Name="7 Domicile">Voroncovo</Key>
+          <Key Name="7a Domicile (LatLng)"> 71.697298, 83.556572</Key>
+        </Description>
+      </Location>
+      <Location Type="Education">
+        <Period />
+        <Description>
+          <Key Name="1 Education">...</Key>
+          <Key Name="2 Higher education">...</Key>
+          <Key Name="3 Occupation">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Family">
+        <Description>
+          <Key Name="1 Ethnicity">Tundra Enets</Key>
+          <Key Name="2 Ethnicity of mother">Dolgan</Key>
+          <Key Name="3 Name of mother">Yarockaya, Agrafena Nikolaevna</Key>
+          <Key Name="4 Ethnicity of father">Tundra Enets</Key>
+          <Key Name="5 Name of father">Silkin, Puyaku Bakulovich</Key>
+          <Key Name="6 Ethnicity of husband/wife">Tundra Nenets</Key>
+          <Key Name="7 Name of husband/wife">...</Key>
+          <Key Name="8 Ethnicity of grandparents">...</Key>
+          <Key Name="9 Clan">Bay</Key>
+        </Description>
+      </Location>
+      <Location Type="Language documentation activities">
+        <Description>
+          <Key Name="Consultant of">KhO&amp;ShA</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Nade`r (Silkina)</Key>
+        <Key Name="1b Family name (RU)">Надэр (Силкина)</Key>
+        <Key Name="2a Given name">Valentina</Key>
+        <Key Name="2b Given name (RU)">Валентина</Key>
+        <Key Name="3a Patronymic">Puyakovna</Key>
+        <Key Name="3b Patronymic (RU)">Пуяковна</Key>
+        <Key Name="4 Also known as">...</Key>
+      </Description>
+    </Speaker>
+    <Speaker Id="SID19A39966-CFC7-3D16-E59B-5FBF10303D69">
+      <Sigle>KIP</Sigle>
+      <Pseudo>Koshkaryova, Irina Pajkovna</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>female</Sex>
+      <Language Type="L1">
+        <LanguageCode>enh</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Enets</Key>
+          <Key Name="2 Dialect">Tundra</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>...</LanguageCode>
+        <Description>
+          <Key Name="1 Second language">...</Key>
+          <Key Name="2 Dialect">...</Key>
+        </Description>
+      </Language>
+      <Location Type="Basic biographic data">
+        <Description>
+          <Key Name="1 Place of birth">Voroncovo tundra</Key>
+          <Key Name="1a Place of birth (LatLng)">...</Key>
+          <Key Name="2 Region">Taymyr</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">1952-07-14</Key>
+          <Key Name="5 Date of death">2017-03/04</Key>
+          <Key Name="6 Grown up in / former residences">...</Key>
+          <Key Name="7 Domicile">Voroncovo</Key>
+          <Key Name="7a Domicile (LatLng)"> 71.697298, 83.556572</Key>
+        </Description>
+      </Location>
+      <Location Type="Education">
+        <Period />
+        <Description>
+          <Key Name="1 Education">Dudinka college</Key>
+          <Key Name="2 Higher education">...</Key>
+          <Key Name="3 Occupation">bookkeeper</Key>
+        </Description>
+      </Location>
+      <Location Type="Family">
+        <Description>
+          <Key Name="1 Ethnicity">Tundra Enets</Key>
+          <Key Name="2 Ethnicity of mother">Nganasan(?)</Key>
+          <Key Name="3 Name of mother">Turdagina, Vera (Engo)</Key>
+          <Key Name="4 Ethnicity of father">Tundra Enets</Key>
+          <Key Name="5 Name of father">Tuglakov, Pajku</Key>
+          <Key Name="6 Ethnicity of husband/wife">Dolgan</Key>
+          <Key Name="7 Name of husband/wife">Koshkaryov, Viktor</Key>
+          <Key Name="8 Ethnicity of grandparents">...</Key>
+          <Key Name="9 Clan">Lodoseda</Key>
+        </Description>
+      </Location>
+      <Location Type="Language documentation activities">
+        <Description>
+          <Key Name="Consultant of">KhO&amp;ShA</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Koshkaryova (Tuglakova)</Key>
+        <Key Name="1b Family name (RU)">Кошкарёва (Туглакова)</Key>
+        <Key Name="2a Given name">Irina</Key>
+        <Key Name="2b Given name (RU)">Ирина</Key>
+        <Key Name="3a Patronymic">Pajkovna</Key>
+        <Key Name="3b Patronymic (RU)">Пайковна</Key>
+        <Key Name="4 Also known as">Dyodyona</Key>
+      </Description>
+    </Speaker>
+  </CorpusData>
+  <AsocFile Id="FIDD8D0523D-959D-78A9-B9B1-6D4A6F4DDD65">
+    <Name>INEL Enets Corpus 1.1 User Documentation</Name>
+    <Description>
+      <Key Name="Language">English</Key>
+      <Key Name="Type">Documentation</Key>
+    </Description>
+    <File Id="FIDD9FF4EC4-66DD-B9R8-1474-1BF8479B0D42">
+      <filename>INEL_Enets_Corpus.pdf</filename>
+      <mimetype>application/pdf</mimetype>
+      <relPath>documentation/INEL_Enets_Corpus.pdf</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <AsocFile Id="FID34GF523D-959D-78A9-B9B1-6D4A6AD2DD66">
+    <Name>INEL Enets Corpus 1.1 Annotation Panel</Name>
+    <Description>
+      <Key Name="Language">English</Key>
+      <Key Name="Type">Technical</Key>
+    </Description>
+    <File Id="FIDD9FF4EC4-66DD-B9R8-1474-1BF8479B0D43">
+      <filename>annotation-panel-inel.xml</filename>
+      <mimetype>text/xml</mimetype>
+      <relPath>corpus-utilities/annotation-panel-inel.xml</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <AsocFile Id="FID34GF523D-959D-78A9-B9B1-6D4A6AD3DD66">
+    <Name>INEL Enets Corpus 1.1 Glossing Panel</Name>
+    <Description>
+      <Key Name="Language">English</Key>
+      <Key Name="Type">Technical</Key>
+    </Description>
+    <File Id="FIDD9FF4EC4-66DD-B9R8-1474-1BF8475B0D43">
+      <filename>gloss-panel-enets.xml</filename>
+      <mimetype>text/xml</mimetype>
+      <relPath>corpus-utilities/gloss-panel-enets.xml</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <AsocFile Id="FID34GF523D-959D-78A9-B9B1-6D4A6AD2DD69">
+    <Name>INEL Enets Corpus 1.1 Coma Overview</Name>
+    <Description>
+      <Key Name="Language">English</Key>
+      <Key Name="Type">Technical</Key>
+    </Description>
+    <File Id="FIDD9FF4EC4-66DD-B9R8-1474-1BF8479B0D47">
+      <filename>coma_overview.html</filename>
+      <mimetype>text/html</mimetype>
+      <relPath>coma_overview.html</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <Description>
+    <Key Name="DC:coverage">Russian Federation, Taymyr; 1962-2017</Key>
+    <Key Name="DC:created">2025-12-31</Key>
+    <Key Name="DC:creator">Andrey Shluinsky; Olesya Khanina; Beáta Wagner-Nagy</Key>
+    <Key Name="DC:description">The INEL Enets corpus has been created within the long-term INEL project ("Grammatical Descriptions, Corpora and Language Technology for Indigenous Northern Eurasian Languages"), 2016–2033. The corpus includes texts recorded between 1962–2017 in both Enets lects – Forest Enets and Tundra Enets. All texts in the corpus are provided with interlinear morpheme-by-morpheme glosses and translation into English and Russian. All texts for which the audio recordings were accessible are time-aligned with them. Video recordings are also included into the corpus if available.</Key>
+    <Key Name="DC:format">xml</Key>
+    <Key Name="DC:identifier">https://hdl.handle.net/11022/0000-0008-005C-1</Key>
+    <Key Name="DC:language">enf; enh</Key>
+    <Key Name="DC:license">https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode</Key>
+    <Key Name="DC:publisher">Universität Hamburg, Mittelweg 177 / D-20148 Hamburg</Key>
+    <Key Name="DC:rightsHolder">INEL-Projekt, Institut für Finnougristik/Uralistik, Von-Melle-Park 6, Postfach #29 / D-20146 Hamburg, inel@uni-hamburg.de</Key>
+    <Key Name="DC:subject">Forest Enets language; Tundra Enets language</Key>
+    <Key Name="DC:title">INEL Enets Corpus</Key>
+    <Key Name="DC:type">Collection</Key>
+    <Key Name="inel:corpusPrefix">enets</Key>
+    <Key Name="inel:corpusVersion">1.1</Key>
+    <Key Name="inel:keywords">Uralic, Samoyedic, Enets, Forest Enets, Tundra Enets, endangered language, language contact, language documentation, legacy data, INEL, AdWHH, text corpus, speech corpus, parallel texts, folklore, tales, narrative, dialogue, song, transcription, time-aligned, audio, video, morphological glossing, part-of-speech, borrowings, code-switching, English translation, Russian translation, EXMARaLDA, ELAN, XML, ISO/TEI, уральские языки, самодийские языки, энецкий язык, лесной энецкий, тундровый энецкий, угрожаемые языки, языковые контакты, документирование языков, архивные материалы, корпус текстов, речевой корпус, параллельные тексты, фольклор, сказки, рассказ, диалог, песня, транскрипция, синхронизация, звук, видео, морфологическое глоссирование, часть речи, заимствования, переключение кодов, английский перевод, русский перевод</Key>
+    <Key Name="inel:shortDescription">Linguistic corpus of Forest and Tundra Enets</Key>
+    <Key Name="olac:annotator">Andrey Shluinsky; Olesya Khanina; Beáta Wagner-Nagy</Key>
+    <Key Name="olac:compiler">INEL-Projekt, Institut für Finnougristik/Uralistik, Von-Melle-Park 6, Postfach #29 / D-20146 Hamburg, inel@uni-hamburg.de</Key>
+    <Key Name="olac:developer">Elena Lazarenko; Aleksandr Riaposov; Timm Lehmberg</Key>
+    <Key Name="olac:editor">Beáta Wagner-Nagy; Alexandre Arkhipov</Key>
+    <Key Name="olac:sponsor">Akademie der Wissenschaften in Hamburg, https://www.awhamburg.de/</Key>
+  </Description>
+</Corpus>

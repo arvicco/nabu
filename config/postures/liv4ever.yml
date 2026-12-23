@@ -1,0 +1,10 @@
+sources:
+  liv4ever:
+    lect: {posture: identity, note: "bare liv — modern written Livonian in the one normalized
+        orthography the corpus builders applied; Livonian carries no stages in the registry"}
+    dating: {posture: undatable, note: "the asset carries no per-text date: the blocks are
+        20th–21st c. writing (Stalte's alphabet book, Vääri's book, the Satversme translation,
+        social-media posts) collected in 2021 — the collection year dates the corpus, not the texts"}
+    places: {posture: unplaced, note: "no place field; the texts are Livonian-community writing of
+        Latvia and Estonia, never placed per text"}
+    script: {posture: implied}

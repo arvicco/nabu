@@ -34,6 +34,12 @@ module Nabu
     # - Origin (DNS-rebinding guard, a spec MUST): absent passes (non-browser
     #   clients); a loopback origin (localhost / 127.0.0.1 / [::1], any port)
     #   passes; anything else must be listed in +allowed_origins+ — else 403.
+    # - Host (the other half of the DNS-rebinding guard): a hostile page that
+    #   points its own name at the loopback address still sends that name in
+    #   Host. With +allowed_hosts+ (the server bound to loopback, HttpServer
+    #   .allowed_hosts_for) Host must be one of those names, any port — a
+    #   missing or foreign Host is 403. A public bind (a container on
+    #   0.0.0.0) passes nil: it is reached under names it cannot know.
     # - Content-Type must be application/json (415); an Accept header, when
     #   present, must admit application/json (406). Deliberately lenient: the
     #   spec has clients list BOTH json and event-stream, but refusing a
@@ -65,15 +71,19 @@ module Nabu
       DEFAULT_MAX_SESSIONS = 256
       LOOPBACK_HOSTS = %w[localhost 127.0.0.1 [::1] ::1].freeze
 
-      # An HTTP request as HttpServer parsed it: +headers+ keys are lowercase.
-      Request = Data.define(:verb, :path, :headers, :body)
+      # An HTTP request as HttpServer parsed it: +headers+ keys are lowercase;
+      # +query+ is the request target's query string ("" when it has none).
+      Request = Data.define(:verb, :path, :headers, :body, :query) do
+        def initialize(verb:, path:, headers:, body:, query: "") = super
+      end
       # An HTTP response: +headers+ keys in canonical case.
       Response = Data.define(:status, :headers, :body)
 
-      def initialize(server_factory:, allowed_origins: [], log: nil,
+      def initialize(server_factory:, allowed_origins: [], allowed_hosts: nil, log: nil,
                      session_id: -> { SecureRandom.uuid }, max_sessions: DEFAULT_MAX_SESSIONS)
         @server_factory = server_factory
         @allowed_origins = allowed_origins.map { |origin| origin.to_s.strip.chomp("/") }.reject(&:empty?)
+        @allowed_hosts = allowed_hosts&.map(&:downcase)
         @log = log
         @session_id = session_id
         @max_sessions = max_sessions
@@ -83,6 +93,9 @@ module Nabu
 
       def call(request)
         return status_only(404, "not found: the MCP endpoint is #{ENDPOINT}") unless request.path == ENDPOINT
+        unless host_ok?(request)
+          return status_only(403, "forbidden: Host #{request.headers['host'].inspect} is not allowed")
+        end
         unless origin_ok?(request)
           return status_only(403,
                              "forbidden: Origin #{request.headers['origin']} is not allowed")
@@ -175,6 +188,16 @@ module Nabu
         LOOPBACK_HOSTS.include?(URI.parse(origin).host.to_s)
       rescue URI::InvalidURIError
         false
+      end
+
+      # Host's name without its port ("[::1]:8080" → "[::1]") against the
+      # allowed names; every Host passes without +allowed_hosts+.
+      def host_ok?(request)
+        return true if @allowed_hosts.nil?
+
+        host = request.headers["host"].to_s.strip.downcase
+        name = host.start_with?("[") ? host[/\A\[[^\]]*\]/].to_s : host.split(":", 2).first.to_s
+        @allowed_hosts.include?(name)
       end
 
       def json_content?(request)

@@ -25,8 +25,8 @@ module Nabu
     MINT_PATTERN = /\A([a-z][a-z0-9-]*):([A-Za-z0-9_.-]+)\z/
 
     # Namespaces a mint may cite — the URL-bearing ones (pleiades, tm,
-    # geonames, and syriaca — the Syriac Gazetteer's numeric place ids;
-    # its nabu-places namespaces.yml entry rides a sister PR) plus cigs (site
+    # geonames, and syriaca — the Syriac Gazetteer's numeric place ids,
+    # declared in the registry's namespaces.yml) plus cigs (site
     # mnemonics, no per-place URL), np (nabu-places' OWN minted records,
     # places.yml — the P63 native lane: not only glue), and chgis (TGAZ
     # sys_ids, URL-less; entered the registry's namespaces.yml 2026-09-11

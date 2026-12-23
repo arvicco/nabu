@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<basic-transcription>
+  <head>
+    <meta-information>
+      <project-name>Nenets</project-name>
+      <transcription-name>YaVD_1976_OldKhantysSon_flk</transcription-name>
+      <referenced-file url="" />
+      <ud-meta-information>
+        <ud-information attribute-name="flex2exb-version">4.0</ud-information>
+        <ud-information attribute-name="flex2exb-settings">nenets_tundra_flextext2exb_1.2</ud-information>
+        <ud-information attribute-name="flex2exb-timestamp">2024-02-26T15:29:06.431+01:00</ud-information>
+      </ud-meta-information>
+      <comment />
+      <transcription-convention />
+    </meta-information>
+    <speakertable>
+      <speaker id="YaVD">
+        <abbreviation>YaVD</abbreviation>
+        <sex value="u" />
+        <languages-used />
+        <l1 />
+        <l2 />
+        <ud-speaker-information />
+        <comment />
+      </speaker>
+    </speakertable>
+  </head>
+  <basic-body>
+    <common-timeline>
+      <tli id="T406" />
+      <tli id="T407" />
+      <tli id="T408" />
+      <tli id="T409" />
+      <tli id="T410" />
+      <tli id="T411" />
+      <tli id="T412" />
+      <tli id="T413" />
+      <tli id="T414" />
+      <tli id="T415" />
+      <tli id="T416" />
+      <tli id="T417" />
+      <tli id="T418" />
+      <tli id="T419" />
+      <tli id="T420" />
+      <tli id="T421" />
+      <tli id="T422" />
+      <tli id="T423" />
+    </common-timeline>
+    <tier category="ref" display-name="ref" id="ref" speaker="YaVD" type="a">
+      <event end="T409" start="T406">YaVD_1976_OldKhantysSon_flk.068 (001.068)</event>
+      <event end="T420" start="T409">YaVD_1976_OldKhantysSon_flk.069 (001.069)YaVD_1976_OldKhantysSon_flk.070 (001.070)</event>
+      <event end="T423" start="T420">YaVD_1976_OldKhantysSon_flk.070 (001.071)</event>
+    </tier>
+    <tier category="stl" display-name="stl" id="stl" speaker="YaVD" type="a">
+      <event end="T409" start="T406">Sʼij nʼana jilʼeʔ!</event>
+      <event end="T420" start="T409">Xasawa ŋačeker sʼij nʼa xaja, wesaku sʼijiinʼaŋi xewan, wawkodamta čikana mʼi.</event>
+      <event end="T423" start="T420">Pewsʼumʼa nʼaŋeŋe xaja.</event>
+    </tier>
+    <tier category="st" display-name="st" id="st" speaker="YaVD" type="a">
+      <event end="T409" start="T406">Сий няна иле"!</event>
+      <event end="T420" start="T409">Хасава ңачекэр сий ня хая, вэсаку сиӣняңы хэван, вавкодамта чикана ми.</event>
+      <event end="T423" start="T420">Пэвсюмя няңэңэ хая.</event>
+    </tier>
+    <tier category="ts" display-name="ts" id="ts" speaker="YaVD" type="a">
+      <event end="T409" start="T406">Sʼij nʼana jilʼeʔ!</event>
+      <event end="T420" start="T409">Xasawa ŋačeker sʼij nʼa xaja, wesaku sʼijiinʼaŋi xewan, wawkodamta čikana mʼi.</event>
+      <event end="T423" start="T420">Pewsʼumʼa nʼaŋeŋe xaja.</event>
+    </tier>
+    <tier category="tx" display-name="tx" id="tx" speaker="YaVD" type="t">
+      <event end="T407" start="T406">Sʼij </event>
+      <event end="T408" start="T407">nʼana </event>
+      <event end="T409" start="T408">jilʼeʔ! </event>
+      <event end="T410" start="T409">Xasawa </event>
+      <event end="T411" start="T410">ŋačeker </event>
+      <event end="T412" start="T411">sʼij </event>
+      <event end="T413" start="T412">nʼa </event>
+      <event end="T414" start="T413">xaja, </event>
+      <event end="T415" start="T414">wesaku </event>
+      <event end="T416" start="T415">sʼijiinʼaŋi </event>
+      <event end="T417" start="T416">xewan, </event>
+      <event end="T418" start="T417">wawkodamta </event>
+      <event end="T419" start="T418">čikana </event>
+      <event end="T420" start="T419">mʼi. </event>
+      <event end="T421" start="T420">Pewsʼumʼa </event>
+      <event end="T422" start="T421">nʼaŋeŋe </event>
+      <event end="T423" start="T422">xaja. </event>
+    </tier>
+    <tier category="mb" display-name="mb" id="mb" speaker="YaVD" type="a">
+      <event end="T407" start="T406">sʼij</event>
+      <event end="T408" start="T407">nʼa-na</event>
+      <event end="T409" start="T408">jilʼe-ʔ</event>
+      <event end="T410" start="T409">xasawa</event>
+      <event end="T411" start="T410">ŋačeke-r</event>
+      <event end="T412" start="T411">sʼij</event>
+      <event end="T413" start="T412">nʼa</event>
+      <event end="T414" start="T413">xaja</event>
+      <event end="T415" start="T414">wesaku</event>
+      <event end="T416" start="T415">sʼijii-nʼa-ŋi</event>
+      <event end="T417" start="T416">xew-a-n</event>
+      <event end="T418" start="T417">waw-ko-da-m-ta</event>
+      <event end="T419" start="T418">čika-na</event>
+      <event end="T420" start="T419">mʼi</event>
+      <event end="T421" start="T420">pewsʼu-mʼa</event>
+      <event end="T422" start="T421">nʼa-ŋe-ŋe</event>
+      <event end="T423" start="T422">xaja</event>
+    </tier>
+    <tier category="mp" display-name="mp" id="mp" speaker="YaVD" type="a">
+      <event end="T407" start="T406">sʼiʔ</event>
+      <event end="T408" start="T407">nʼa-na</event>
+      <event end="T409" start="T408">jilʼe-ʔ</event>
+      <event end="T410" start="T409">xasawa</event>
+      <event end="T411" start="T410">ŋacʼeki-r</event>
+      <event end="T412" start="T411">sʼiʔ</event>
+      <event end="T413" start="T412">nʼa</event>
+      <event end="T414" start="T413">xăja</event>
+      <event end="T415" start="T414">wesaku</event>
+      <event end="T416" start="T415">sʼiʔ-nʼa-ŋi</event>
+      <event end="T417" start="T416">xew-ă-nʔ</event>
+      <event end="T418" start="T417">waʔăw-ko-tă-mʔ-ta</event>
+      <event end="T419" start="T418">tʼika-na</event>
+      <event end="T420" start="T419">mʼi</event>
+      <event end="T421" start="T420">pewsʼu-ʔma</event>
+      <event end="T422" start="T421">nʼa-ŋejʔ-ŋe</event>
+      <event end="T423" start="T422">xăja</event>
+    </tier>
+    <tier category="ge" display-name="ge" id="ge" speaker="YaVD" type="a">
+      <event end="T407" start="T406">part.of.tent.opposite.entrance.[GEN.SG]</event>
+      <event end="T408" start="T407">direction-LOC.ADV</event>
+      <event end="T409" start="T408">live-IMP.2SG.S</event>
+      <event end="T410" start="T409">man.[NOM.SG]</event>
+      <event end="T411" start="T410">child-NOM.SG.2SG</event>
+      <event end="T412" start="T411">part.of.tent.opposite.entrance.[GEN.SG]</event>
+      <event end="T413" start="T412">with</event>
+      <event end="T414" start="T413">go.away.[3SG.S]</event>
+      <event end="T415" start="T414">old.man.[NOM.SG]</event>
+      <event end="T416" start="T415">sacral.place.opposite.entrance-direction-ADJZ.[3SG.S]</event>
+      <event end="T417" start="T416">side-EP-LAT.SG</event>
+      <event end="T418" start="T417">bed-DIM2-DST-ACC.SG-OBL.3SG</event>
+      <event end="T419" start="T418">this-LOC.ADV</event>
+      <event end="T420" start="T419">make.[3SG.S]</event>
+      <event end="T421" start="T420">be.dark-ACT2.[GEN.SG]</event>
+      <event end="T422" start="T421">direction-EMPH-ESS</event>
+      <event end="T423" start="T422">go.away.[3SG.S]</event>
+    </tier>
+    <tier category="gr" display-name="gr" id="gr" speaker="YaVD" type="a">
+      <event end="T407" start="T406">сакральная.часть.чума.напротив.входа.[GEN.SG]</event>
+      <event end="T408" start="T407">направление-LOC.ADV</event>
+      <event end="T409" start="T408">жить-IMP.2SG.S</event>
+      <event end="T410" start="T409">мужчина.[NOM.SG]</event>
+      <event end="T411" start="T410">ребёнок-NOM.SG.2SG</event>
+      <event end="T412" start="T411">сакральная.часть.чума.напротив.входа.[GEN.SG]</event>
+      <event end="T413" start="T412">с</event>
+      <event end="T414" start="T413">уйти.[3SG.S]</event>
+      <event end="T415" start="T414">старик.[NOM.SG]</event>
+      <event end="T416" start="T415">священное.место.напротив.входа-направление-ADJZ.[3SG.S]</event>
+      <event end="T417" start="T416">сторона-EP-LAT.SG</event>
+      <event end="T418" start="T417">постель-DIM2-DST-ACC.SG-OBL.3SG</event>
+      <event end="T419" start="T418">этот-LOC.ADV</event>
+      <event end="T420" start="T419">делать.[3SG.S]</event>
+      <event end="T421" start="T420">быть.темным-ACT2.[GEN.SG]</event>
+      <event end="T422" start="T421">направление-EMPH-ESS</event>
+      <event end="T423" start="T422">уйти.[3SG.S]</event>
+    </tier>
+    <tier category="mc" display-name="mc" id="mc" speaker="YaVD" type="a">
+      <event end="T407" start="T406">n.[n:(case)]</event>
+      <event end="T408" start="T407">reln-adv:(case)</event>
+      <event end="T409" start="T408">v-v:(mood:pn)</event>
+      <event end="T410" start="T409">n.[n:(case)]</event>
+      <event end="T411" start="T410">n-n:(case.poss)</event>
+      <event end="T412" start="T411">n.[n:(case)]</event>
+      <event end="T413" start="T412">pp</event>
+      <event end="T414" start="T413">v.[v:pn]</event>
+      <event end="T415" start="T414">n.[n:(case)]</event>
+      <event end="T416" start="T415">n-reln-n&gt;adj.[v:pn]</event>
+      <event end="T417" start="T416">n-n:(ins)-n:(case)</event>
+      <event end="T418" start="T417">n-n&gt;n-n:(dst)-n:(case)-n:(case.poss)</event>
+      <event end="T419" start="T418">dem-adv:(case)</event>
+      <event end="T420" start="T419">v.[v:pn]</event>
+      <event end="T421" start="T420">v-v&gt;n.[n:(case)]</event>
+      <event end="T422" start="T421">reln-cl-n:(case)</event>
+      <event end="T423" start="T422">v.[v:pn]</event>
+    </tier>
+    <tier category="ps" display-name="ps" id="ps" speaker="YaVD" type="a">
+      <event end="T407" start="T406">n</event>
+      <event end="T408" start="T407">pp</event>
+      <event end="T409" start="T408">v</event>
+      <event end="T410" start="T409">n</event>
+      <event end="T411" start="T410">n</event>
+      <event end="T412" start="T411">n</event>
+      <event end="T413" start="T412">pp</event>
+      <event end="T414" start="T413">v</event>
+      <event end="T415" start="T414">n</event>
+      <event end="T416" start="T415">n</event>
+      <event end="T417" start="T416">n</event>
+      <event end="T418" start="T417">n</event>
+      <event end="T419" start="T418">dem</event>
+      <event end="T420" start="T419">v</event>
+      <event end="T421" start="T420">n</event>
+      <event end="T422" start="T421">pp</event>
+      <event end="T423" start="T422">v</event>
+    </tier>
+    <tier category="SeR" display-name="SeR" id="SeR" speaker="YaVD" type="a" />
+    <tier category="SyF" display-name="SyF" id="SyF" speaker="YaVD" type="a" />
+    <tier category="IST" display-name="IST" id="IST" speaker="YaVD" type="a" />
+    <tier category="BOR" display-name="BOR" id="BOR" speaker="YaVD" type="a" />
+    <tier category="BOR-Phon" display-name="BOR-Phon" id="BOR-Phon" speaker="YaVD" type="a" />
+    <tier category="BOR-Morph" display-name="BOR-Morph" id="BOR-Morph" speaker="YaVD" type="a" />
+    <tier category="CS" display-name="CS" id="CS" speaker="YaVD" type="a" />
+    <tier category="geo" display-name="geo" id="geo" speaker="YaVD" type="a" />
+    <tier category="fe" display-name="fe" id="fe" speaker="YaVD" type="a">
+      <event end="T409" start="T406">Make yourself comfortable!</event>
+      <event end="T420" start="T409">The boy moved to the part of the tent that was behind the fire, next to the old man. He made his bed here.</event>
+      <event end="T423" start="T420">The evening came.</event>
+    </tier>
+    <tier category="fg" display-name="fg" id="fg" speaker="YaVD" type="a">
+      <event end="T409" start="T406">Mach es dir bequem!</event>
+      <event end="T420" start="T409">Der Junge ging in den Teil des Zeltes, der hinter dem Feuer lag, neben dem alten Mann. Hier machte er sein Bett.</event>
+      <event end="T423" start="T420">Der Abend kam.</event>
+    </tier>
+    <tier category="fr" display-name="fr" id="fr" speaker="YaVD" type="a">
+      <event end="T409" start="T406">Там и располагайся!</event>
+      <event end="T420" start="T409">Мальчик передвинулся в ту часть чума, которая была за костром, рядом со стариком. Он постелил здесь себе постель.</event>
+      <event end="T423" start="T420">Наступил вечер.</event>
+    </tier>
+    <tier category="ltr" display-name="ltr" id="ltr" speaker="YaVD" type="a">
+      <event end="T409" start="T406">Там и располагайся!</event>
+      <event end="T420" start="T409">Мальчик передвинулся в ту часть чума, которая была за костром, рядом со стариком. Он постелил здесь себе постель.</event>
+      <event end="T423" start="T420">Наступил вечер.</event>
+    </tier>
+    <tier category="nt" display-name="nt" id="nt" speaker="YaVD" type="a">
+    </tier>
+    <tier category="nto" display-name="nto" id="nto" speaker="YaVD" type="a" />
+  </basic-body>
+  <tierformat-table>
+    <timeline-item-format absolute-time-format="time" miliseconds-digits="1" show-every-nth-absolute="1" show-every-nth-numbering="1" />
+    <tier-format tierref="mb">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="CS">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="ts">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">#R00G99B33</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="ref">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="fr">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">#RccG00B00</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="BOR-Phon">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="fg">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="SeR">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="fe">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">blue</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="SyF">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="BOR-Morph">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="gr">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="BOR">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="st">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Bold</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="ps">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="mp">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="ltr">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">red</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="stl">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Bold</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="IST">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="ge">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="tx">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">#R00G00B99</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="nto">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="nt">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="geo">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+    <tier-format tierref="mc">
+      <property name="row-height-calculation">Generous</property>
+      <property name="fixed-row-height">10</property>
+      <property name="font-face">Plain</property>
+      <property name="font-color">black</property>
+      <property name="chunk-border-style">solid</property>
+      <property name="bg-color">white</property>
+      <property name="text-alignment">Left</property>
+      <property name="chunk-border-color">#R00G00B00</property>
+      <property name="chunk-border" />
+      <property name="font-size">12</property>
+      <property name="font-name">Charis SIL</property>
+    </tier-format>
+  </tierformat-table>
+</basic-transcription>
+

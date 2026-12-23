@@ -31,7 +31,7 @@ A source wears every desk it serves — these fifteen answer this desk. Holdings
 | `savelyevturkic` | dictionary | attribution | wired · manual | 905 entries |
 | `tr-wikisource` | texts | attribution | wired · manual | 3 docs / 214 passages |
 | `turkic-pd` | texts | open | wired · manual | 4 docs / 2,069 passages |
-| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
+| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
 | `westoldturkic` | dictionary | attribution | wired · manual | 480 entries |
 | `wiktionary-ota` | dictionary | attribution | wired · manual | 10,016 entries |
 | `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
@@ -41,7 +41,7 @@ A source wears every desk it serves — these fifteen answer this desk. Holdings
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `oui` 50,065 · `ota` 10,110 · `tut` 3,173 · `trk` 1,385 · `trk-pro` 1,151 · `otk` 1,047 · `chg` 614 · `trk-oat` 607 · `lat` 15 · `deu` 2 … and 1 more (`nabu axis turkic` lists all).
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 23 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 42 more (`nabu axis turkic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 23 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 55 more (`nabu axis turkic` lists all).
 
 ## The desk's instruments
 
@@ -62,4 +62,4 @@ nabu search WORD --axis turkic   # a query scoped to this desk's shelves
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

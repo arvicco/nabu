@@ -2,6 +2,7 @@ pedecerto:
   adapter: Nabu::Adapters::Pedecerto
   adopted: "2026-07-24"
   kind: module   # P44-7: machinery-only — a meter-enrichment instrument, zero catalog rows, up=module
+  function: "Latin metrical scansion annotated onto held verse"   # the site's holdings cell (no numbers)
   requires: [perseus-latin]   # P77-r4 (survey-confirmed): PedecertoScansions
                    # joins perseus-latin's loaded catalog rows and produces
                    # nothing without them (lib/nabu/pedecerto_scansions.rb).

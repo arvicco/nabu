@@ -1,0 +1,21 @@
+sources:
+  inel-enets:
+    # kind machine-postured: config/kind_map.yml folds upstream's own genre code (the coma's
+    # Genre: flk, nar, song and their compounds; conv and transl declared deliberate).
+    lect: {posture: identity, note: "the coma's LanguageCode per text, two real anchors: enf Forest
+        Enets (541) and enh Tundra Enets (127), census 2026-12-23. The ten texts coded \"enh; enf\"
+        are conversations between a Forest and a Tundra speaker, which upstream classes as Tundra
+        (documentation §2.4: a text where a Forest speaker talks with Tundra speakers is a Tundra
+        text): the document reads enh and each sentence its speaker's L1 (enf or enh) from the
+        coma's speaker table"}
+    dating: {posture: dated, note: "the coma's Date of recording per text (678 of 678 parse): a day
+        (2008-08-19), a year, a decade (1990s, 199X), a stated span (earliest 1969, latest 1984;
+        1970s to 1990s), alternatives (1995 or 1996) as the envelope of all named; a parenthesized
+        comment rides raw only (1990 (or 1991 according to SB2005) dates 1990); N or earlier
+        opens the lower bound — :structured lane"}
+    places: {posture: named, note: "the coma's Location per text: the recording Settlement (Potapovo
+        454, Voroncovo 85, Dudinka 46, the Tuxard tundra …) with its own LatLng pair (646 of 678),
+        its Russian name, Region and Country; no gazetteer ids upstream"}
+    script: {posture: implied, note: "the INEL Latin-based transcription of Enets (ts/tx: ɔ, ʔ, dʼ,
+        nʼ, č, š); texts from earlier records keep their source transcription in stl;
+        translations in Latin and Cyrillic"}

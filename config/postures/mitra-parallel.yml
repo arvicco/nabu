@@ -1,0 +1,14 @@
+sources:
+  mitra-parallel:
+    # kind machine-postured: config/kind_map.yml declares the whole source
+    # scripture (the Kangyur/Tengyur, the Taishō and their Sanskrit texts).
+    lect: {posture: codemap, note: "san (IAST) and xct (Classical Tibetan in Wylie, the derge
+        precedent) stand bare; lzh → zho/lit (the cbeta precedent). Declared coarse: the
+        records name no stage finer than the language"}
+    dating: {posture: pending, note: "the records carry no date; candidate: the Chinese side's
+        Taishō number (metadata parallel/root taisho.cbeta = the held cbeta document's id)
+        → cbeta's byline dynasty band, the translation era of the Chinese witness — a
+        cross-source join, not held"}
+    places: {posture: unplaced, note: "no place in the records or the file ids"}
+    script: {posture: qualified, note: "romanized on two sides: Sanskrit in IAST, Tibetan
+        in Wylie (EWTS); Chinese in Han script"}

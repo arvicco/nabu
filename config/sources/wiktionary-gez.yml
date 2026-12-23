@@ -1,0 +1,19 @@
+wiktionary-gez:   # 02-sources row 621
+  adapter: Nabu::Adapters::WiktionaryGez
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [ethiopic]
+  wired: true   # first sync verified 2026-12-23
+                 # EXPECT 1 dictionary doc → 527 entries / 308 reflex rows (190
+                 # etymon + 118 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-23 of the gez split of the 2026-10-30
+                 # extraction). 22 of the records are form-of only; the family
+                 # rule loads them. Upstream advertises "513 distinct words".
+  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # (lang_code gez, stored gez): the library's first Wiktionary Geʿez shelf:
+  # lemmas with Proto-Semitic etymons, the Arabic, Aramaic and Greek loan
+  # sources, and descendant trees into Amharic, Tigrinya and Tigre. Beside it:
+  # Dillmann's Lexicon (dillmann) is the scholarly Geʿez dictionary and stays
+  # primary. The WiktionaryKaikki mold on the wiktextract route (the split of
+  # the shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

@@ -188,6 +188,26 @@ module Ops
       assert_match(%r{mcp-publisher publish \./server\.json}, run)
     end
 
+    # Once server.json offers the one-file bundle, the listing waits for the
+    # release runbook's test install: the release event no longer publishes
+    # it, a hand-fired run (workflow_dispatch) does. Until then the release
+    # event publishes as before.
+    def test_a_listing_that_offers_the_bundle_is_not_published_by_the_release_event
+      steps = workflow.dig("jobs", "registry-publish", "steps")
+      gate = steps.find { |step| step["id"] == "gate" }
+      refute_nil gate, "registry-publish has a gate step"
+      assert_match(/registryType == "mcpb"/, gate.fetch("run"), "the gate reads the bundle off server.json")
+      assert_match(/EVENT/, gate.fetch("run"))
+      assert_equal "${{ github.event_name }}", gate.dig("env", "EVENT")
+      gated = steps.drop(steps.index(gate) + 1)
+      listed = gated.find { |step| step["id"] == "listed" }
+      assert_equal "steps.gate.outputs.publish == 'true'", listed["if"],
+                   "every publishing step sits behind the gate (they all key off the listed check)"
+      gated.drop(gated.index(listed) + 1).each do |step|
+        assert_equal "steps.listed.outputs.listed == 'false'", step["if"], step["name"]
+      end
+    end
+
     def test_the_image_smoke_initializes_first_through_the_shared_smoke
       steps = workflow.dig("jobs", "image-smoke", "steps").filter_map { |step| step["run"] }.join("\n")
       assert_match(/docker pull/, steps)

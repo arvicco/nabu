@@ -46,6 +46,8 @@
     { "name": "nabu_place", "description": "Place desk" },
     { "name": "nabu_signs", "description": "Cuneiform sign desk" },
     { "name": "nabu_clarify", "description": "Reference normalizer" },
+    { "name": "nabu_entity", "description": "Passages naming a person" },
+    { "name": "nabu_lemma", "description": "Lemma attestation profile" },
     { "name": "nabu_status", "description": "Corpus coverage status" }
   ],
   "keywords": ["ancient texts", "philology", "corpus", "greek", "latin", "hebrew", "cuneiform", "dictionary", "docker"],

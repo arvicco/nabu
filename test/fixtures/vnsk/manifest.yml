@@ -1,0 +1,91 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# API-RECORDING PROVENANCE. VNSK has no file download reachable by a plain
+# fetcher: every fixture is a recorded Korp API response (korp/) or a
+# landing-shape text built from recorded kwic rows (texts/). The landing
+# files are cut windows — so every entry is refetchable: false.
+source: vnsk
+adapter_test:
+retrieved: 2026-12-23
+files:
+  - path: korp/corpus_info.json
+    refetchable: false
+    provenance: api-recording
+    reason: a recorded Korp API response (corpus_info?corpus=VNSK_EUROPAEUS,VNSK_WIKMAN)
+    upstream: https://www.kielipankki.fi/korp/api8/corpus_info
+    copied: 2026-12-23
+    whole: true
+    trim: none
+  - path: korp/query_wikman_0-1.json
+    refetchable: false
+    provenance: api-recording
+    reason: a recorded Korp API query page (VNSK_WIKMAN, sentences 0-1)
+    upstream: https://www.kielipankki.fi/korp/api8/query
+    copied: 2026-12-23
+    whole: true
+    trim: none
+  - path: korp/query_wikman_2-3.json
+    refetchable: false
+    provenance: api-recording
+    reason: a recorded Korp API query page (VNSK_WIKMAN, sentences 2-3)
+    upstream: https://www.kielipankki.fi/korp/api8/query
+    copied: 2026-12-23
+    whole: true
+    trim: none
+  - path: korp/query_europaeus_0-1.json
+    refetchable: false
+    provenance: api-recording
+    reason: a recorded Korp API query page (VNSK_EUROPAEUS, sentences 0-1)
+    upstream: https://www.kielipankki.fi/korp/api8/query
+    copied: 2026-12-23
+    whole: true
+    trim: none
+  - path: texts/VNSK_WIKMAN/jaahyvaisia1840_rdf.jsonl
+    refetchable: false
+    provenance: api-recording
+    reason: landing-shape text built from recorded kwic rows
+    upstream: https://www.kielipankki.fi/korp/api8/query
+    copied: 2026-12-23
+    whole: true
+    trim: none (all 21 sentences of the text)
+  - path: texts/VNSK_ASETUS/1882,_vp,_lopetuskasky_rdf.jsonl
+    refetchable: false
+    provenance: api-recording
+    reason: landing-shape text built from recorded kwic rows
+    upstream: https://www.kielipankki.fi/korp/api8/query
+    copied: 2026-12-23
+    whole: true
+    trim: none (all 7 sentences of the decree)
+  - path: texts/VNSK_AHLMAN_SANASTOT/lexik1865_rdf.jsonl
+    refetchable: false
+    provenance: api-recording
+    reason: landing-shape text built from recorded kwic rows
+    upstream: https://www.kielipankki.fi/korp/api8/query
+    copied: 2026-12-23
+    whole: false
+    trim: the first 30 of 206,078 sentences
+  - path: texts/VNSK_KIVI/akk1kev_rdf.jsonl
+    refetchable: false
+    provenance: api-recording
+    reason: landing-shape text built from recorded kwic rows
+    upstream: https://www.kielipankki.fi/korp/api8/query
+    copied: 2026-12-23
+    whole: false
+    trim: the first 30 of 267 sentences
+  - path: texts/VNSK_MUUT/aejmelaeus_yhthist1847_rdf.jsonl
+    refetchable: false
+    provenance: api-recording
+    reason: landing-shape text built from recorded kwic rows
+    upstream: https://www.kielipankki.fi/korp/api8/query
+    copied: 2026-12-23
+    whole: false
+    trim: the first 30 of 1,869 sentences
+  - path: texts/VNSK_LONNROT/kantele1_1829_rdf.jsonl
+    refetchable: false
+    provenance: api-recording
+    reason: landing-shape text built from recorded kwic rows
+    upstream: https://www.kielipankki.fi/korp/api8/query
+    copied: 2026-12-23
+    whole: false
+    trim: sentences 190-215 of 462 (poem codes 23-26 with their footnote codes)

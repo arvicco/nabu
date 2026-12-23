@@ -1,0 +1,28 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+# adapter_test stays null: three of the five files are documented trims.
+source: omagyar
+adapter_test:
+retrieved: '2026-12-23'
+files:
+- path: kisebbek/HB/rmkinput
+  url: https://omagyarkorpusz.nytud.hu/documents/kisebbek/HB/rmkinput
+  whole: true
+  trim: none
+- path: kisebbek/Cant/rmkinput
+  url: https://omagyarkorpusz.nytud.hu/documents/kisebbek/Cant/rmkinput
+  whole: true
+  trim: none
+- path: kisebbek/Level/rmkinput
+  url: https://omagyarkorpusz.nytud.hu/documents/kisebbek/Level/rmkinput
+  whole: false
+  trim: letters 1-3 (cut at the first row of letter 4)
+- path: bibliak/Karoli/rmkinput
+  url: https://omagyarkorpusz.nytud.hu/documents/bibliak/Karoli/rmkinput
+  whole: false
+  trim: header, first front-matter sentences, Mt 1:1-4 with headings, opening of Mk
+    1
+- path: bibliak/Heltai/rmkinput
+  url: https://omagyarkorpusz.nytud.hu/documents/bibliak/Heltai/rmkinput
+  whole: false
+  trim: header and the sentences around Lk 9:10-11 (the stray locus-only row)

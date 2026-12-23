@@ -224,6 +224,9 @@ module Nabu
                                              progress: tee.call(narrator.progress_reporter))
         end
         narrator.finish_progress
+        # A stale lemma_forms recompute drops and re-derives the table bare;
+        # its form-keyed read index (Query::LemmaFormIndex) follows.
+        say "  lemma form index: #{Nabu::Query::LemmaFormIndex.ensure!(fulltext)}"
         aux = Nabu::Store::IndexMaintenance.checkpoint_aux!(
           Nabu::Store::IndexMaintenance.aux_wal_paths(config),
           progress: narrator.progress_reporter

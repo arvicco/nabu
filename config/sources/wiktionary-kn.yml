@@ -1,4 +1,4 @@
-wiktionary-kn:   # 02-sources row 286
+wiktionary-kn:   # 02-sources row 288
   adapter: Nabu::Adapters::WiktionaryKn
   adopted: "2026-10-21"
   requires: [wiktextract]   # reads its language from the wiktextract split

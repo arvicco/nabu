@@ -1,0 +1,819 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Corpus xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Id="IDFBD0F3B1-B4E6-E562-1778-9E9860F87078" Name="INEL Kamas Corpus" uniqueSpeakerDistinction="//speaker/abbreviation" xsi:noNamespaceSchemaLocation="http://www.exmaralda.org/xml/comacorpus.xsd">
+  <DBNode />
+  <CorpusData>
+    <Communication Id="CID7C1B65DD-CA06-3FFF-062A-A632310F37B8" Name="AA_1914_Brothers_flk">
+      <Setting>
+        <Description>
+          <Key Name="1 Archive (written)">...</Key>
+          <Key Name="2 Corresp. sound/written">...</Key>
+          <Key Name="3a Published in">Joki 1944: 91-93 (C6)</Key>
+          <Key Name="3b Published in (bibtex)">Joki1944</Key>
+        </Description>
+        <Person>SID426073CB-DCED-0E66-4107-B49BBB53973A</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">Brothers</Key>
+        <Key Name="0b Title (RU)">Братья</Key>
+        <Key Name="1a Genre">flk</Key>
+        <Key Name="2a Recorded by">DK</Key>
+        <Key Name="2b Date of recording">1914</Key>
+        <Key Name="3a Dialect">Forest Kamas</Key>
+        <Key Name="3b Subdialect">Forest I</Key>
+        <Key Name="4 Speakers">AA</Key>
+        <Key Name="5a Transcribed by">DK</Key>
+        <Key Name="5b Date of transcribing">1914</Key>
+        <Key Name="7a Translation into English">KlG</Key>
+        <Key Name="7b Source translation into German">JA</Key>
+        <Key Name="7c Translation into German">KH</Key>
+        <Key Name="7d Translation into Russian">DO, AAV</Key>
+        <Key Name="8a Glossed by">KlG, KlT</Key>
+        <Key Name="8b Glosses checked">GVY</Key>
+        <Key Name="9a Annotation SeR">KlT</Key>
+        <Key Name="9b Annotation SyF">KlT</Key>
+        <Key Name="9c Annotation IST">WH</Key>
+        <Key Name="9d Annotation BOR/CS">...</Key>
+        <Key Name="9e Annotation ExLocPoss">DCh</Key>
+      </Description>
+      <Language>
+        <LanguageCode>xas</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="Country">Russia</Key>
+          <Key Name="Region">Krasnoyarsk Krai</Key>
+          <Key Name="Settlement">Abalakovo</Key>
+          <Key Name="Settlement (LngLat)">94.831704,55.06919</Key>
+        </Description>
+      </Location>
+      <Transcription Id="ID9D2558E4-FC4B-2363-1A4D-3821A96FB479">
+        <Name>AA_1914_Brothers_flk</Name>
+        <Filename>AA_1914_Brothers_flk.exb</Filename>
+        <NSLink>flk/AA_1914_Brothers_flk/AA_1914_Brothers_flk.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="IDAACA5C17-5D5E-4722-A96F-25D2AE99E9AB">
+        <Name>AA_1914_Brothers_flk</Name>
+        <Filename>AA_1914_Brothers_flk_s.exs</Filename>
+        <NSLink>flk/AA_1914_Brothers_flk/AA_1914_Brothers_flk_s.exs</NSLink>
+        <Description>
+          <Key Name="# EXB-SOURCE">AA_1914_Brothers_flk.exb</Key>
+          <Key Name="# HIAT:ip">431</Key>
+          <Key Name="# HIAT:u">70</Key>
+          <Key Name="# HIAT:w">299</Key>
+          <Key Name="# e">299</Key>
+          <Key Name="# sc">2</Key>
+          <Key Name="segmented">true</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <File Id="FIDD07F6467-A455-1CCC-B566-B0145AB84EE0">
+        <Description />
+        <absPath>flk\AA_1914_Brothers_flk\AA_1914_Brothers_flk.pdf</absPath>
+        <filename>AA_1914_Brothers_flk.pdf</filename>
+        <mimetype>application/pdf</mimetype>
+        <relPath>flk/AA_1914_Brothers_flk/AA_1914_Brothers_flk.pdf</relPath>
+      </File>
+      <File Id="FID8ad706bc-8325-411f-812a-e36f3e49410e">
+        <Description />
+        <absPath>flk\AA_1914_Brothers_flk\AA_1914_Brothers_flk_tei.xml</absPath>
+        <filename>AA_1914_Brothers_flk_tei.xml</filename>
+        <mimetype>application/xml</mimetype>
+        <relPath>flk/AA_1914_Brothers_flk/AA_1914_Brothers_flk_tei.xml</relPath>
+      </File>
+      <File Id="FIDAEDC8E3E-7CC7-4B15-BDDF-25C252590170">
+        <filename>AA_1914_Brothers_flk.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>flk/AA_1914_Brothers_flk/AA_1914_Brothers_flk.eaf</relPath>
+        <absPath>flk\AA_1914_Brothers_flk\AA_1914_Brothers_flk.eaf</absPath>
+        <Description />
+      </File>
+    </Communication>
+    <Communication Id="CIDD00C8B89-BC6D-EB52-7E73-F7F697D43341" Name="NN_1914_Prayer_flk">
+      <Setting>
+        <Description>
+          <Key Name="1 Archive (written)">...</Key>
+          <Key Name="2 Corresp. sound/written">...</Key>
+          <Key Name="3a Published in">Joki 1944: 100 (D)</Key>
+          <Key Name="3b Published in (bibtex)">Joki1944</Key>
+        </Description>
+        <Person>SID41CF9077-009D-1ED7-3FA4-10163C62D31E</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">Prayer</Key>
+        <Key Name="0b Title (RU)">Молитва</Key>
+        <Key Name="1a Genre">flk</Key>
+        <Key Name="2a Recorded by">DK</Key>
+        <Key Name="2b Date of recording">1914</Key>
+        <Key Name="3a Dialect">Forest Kamas</Key>
+        <Key Name="3b Subdialect">Forest I</Key>
+        <Key Name="4 Speakers">...</Key>
+        <Key Name="5a Transcribed by">DK</Key>
+        <Key Name="5b Date of transcribing">1914</Key>
+        <Key Name="7a Translation into English">KlG</Key>
+        <Key Name="7b Source translation into German">JA</Key>
+        <Key Name="7c Translation into German">KH</Key>
+        <Key Name="7d Translation into Russian">DO, AAV</Key>
+        <Key Name="8a Glossed by">KlG, KlT</Key>
+        <Key Name="8b Glosses checked">...</Key>
+        <Key Name="9a Annotation SeR">KlT</Key>
+        <Key Name="9b Annotation SyF">KlT</Key>
+        <Key Name="9c Annotation IST">WH</Key>
+        <Key Name="9d Annotation BOR/CS">...</Key>
+        <Key Name="9e Annotation ExLocPoss">not relevant</Key>
+      </Description>
+      <Language>
+        <LanguageCode>xas</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="Country">Russia</Key>
+          <Key Name="Region">Krasnoyarsk Krai</Key>
+          <Key Name="Settlement">Abalakovo</Key>
+          <Key Name="Settlement (LngLat)">94.831704,55.06919</Key>
+        </Description>
+      </Location>
+      <Transcription Id="IDC391B20D-CF30-ABAF-5D45-6D4315361906">
+        <Name>NN_1914_Prayer_flk</Name>
+        <Filename>NN_1914_Prayer_flk.exb</Filename>
+        <NSLink>flk/NN_1914_Prayer_flk/NN_1914_Prayer_flk.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="ID7E908DBB-ECE3-E884-203C-8CBE777A5116">
+        <Name>NN_1914_Prayer_flk</Name>
+        <Filename>NN_1914_Prayer_flk_s.exs</Filename>
+        <NSLink>flk/NN_1914_Prayer_flk/NN_1914_Prayer_flk_s.exs</NSLink>
+        <Description>
+          <Key Name="# EXB-SOURCE">NN_1914_Prayer_flk.exb</Key>
+          <Key Name="# HIAT:ip">28</Key>
+          <Key Name="# HIAT:u">2</Key>
+          <Key Name="# HIAT:w">20</Key>
+          <Key Name="# e">19</Key>
+          <Key Name="# sc">2</Key>
+          <Key Name="segmented">true</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <File Id="FIDD90B6DF0-BA64-6705-BAE4-87CDAD44A05E">
+        <Description />
+        <absPath>flk\NN_1914_Prayer_flk\NN_1914_Prayer_flk.pdf</absPath>
+        <filename>NN_1914_Prayer_flk.pdf</filename>
+        <mimetype>application/pdf</mimetype>
+        <relPath>flk/NN_1914_Prayer_flk/NN_1914_Prayer_flk.pdf</relPath>
+      </File>
+      <File Id="FID255de082-5dbf-44de-846e-ecf82212f40a">
+        <Description />
+        <absPath>flk\NN_1914_Prayer_flk\NN_1914_Prayer_flk_tei.xml</absPath>
+        <filename>NN_1914_Prayer_flk_tei.xml</filename>
+        <mimetype>application/xml</mimetype>
+        <relPath>flk/NN_1914_Prayer_flk/NN_1914_Prayer_flk_tei.xml</relPath>
+      </File>
+      <File Id="FID5317A374-D5B6-45FF-8974-0192EC4C145F">
+        <filename>NN_1914_Prayer_flk.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>flk/NN_1914_Prayer_flk/NN_1914_Prayer_flk.eaf</relPath>
+        <absPath>flk\NN_1914_Prayer_flk\NN_1914_Prayer_flk.eaf</absPath>
+        <Description />
+      </File>
+    </Communication>
+    <Communication Id="CID86C287D0-3D0F-ADF9-3D55-2A41833E0B7C" Name="NN_1914_SU0233">
+      <Setting>
+        <Description>
+          <Key Name="1 Archive (written)">...</Key>
+          <Key Name="2 Corresp. sound/written">...</Key>
+          <Key Name="3a Published in">...</Key>
+          <Key Name="3b Published in (bibtex)">...</Key>
+        </Description>
+        <Person>SID41CF9077-009D-1ED7-3FA4-10163C62D31E</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">SU0233</Key>
+        <Key Name="0b Title (RU)">SU0233</Key>
+        <Key Name="1a Genre">flk</Key>
+        <Key Name="1b Genres of fragments">...</Key>
+        <Key Name="2a Recorded by">DK</Key>
+        <Key Name="2b Date of recording">1914</Key>
+        <Key Name="3a Dialect">Forest Kamas</Key>
+        <Key Name="3b Subdialect">Forest I</Key>
+        <Key Name="4 Speakers">NN</Key>
+        <Key Name="5a Transcribed by">...</Key>
+        <Key Name="5b Date of transcribing">...</Key>
+        <Key Name="7a Translation into English">...</Key>
+        <Key Name="7c Translation into German">...</Key>
+        <Key Name="7d Translation into Russian">...</Key>
+        <Key Name="8a Glossed by">...</Key>
+        <Key Name="8b Glosses checked">...</Key>
+        <Key Name="9a Annotation SeR">...</Key>
+        <Key Name="9b Annotation SyF">...</Key>
+        <Key Name="9c Annotation IST">...</Key>
+        <Key Name="9d Annotation BOR/CS">...</Key>
+      </Description>
+      <Language>
+        <LanguageCode>xas</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="Country">Russia</Key>
+          <Key Name="Region">Krasnoyarsk Krai</Key>
+          <Key Name="Settlement">Abalakovo</Key>
+          <Key Name="Settlement (LngLat)">94.831704,55.06919</Key>
+        </Description>
+      </Location>
+      </Communication>
+    <Communication Id="CID3414094D-1E3A-6F9C-6BA4-7D2D33333DBD" Name="PKZ_196X_BrushingHair_nar">
+      <Setting>
+        <Description>
+          <Key Name="1 Archive (written)">...</Key>
+          <Key Name="2 Corresp. sound/written">...</Key>
+          <Key Name="3a Published in">...</Key>
+          <Key Name="3b Published in (bibtex)">...</Key>
+        </Description>
+        <Person>SID910E72CF-45CF-5C8D-610B-0283F43DF3DB</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">Brushing hair</Key>
+        <Key Name="0b Title (RU)">Расчесать волосы</Key>
+        <Key Name="1a Genre">nar</Key>
+        <Key Name="1b Genres of fragments">sent</Key>
+        <Key Name="2a Recorded by">KA</Key>
+        <Key Name="2b Date of recording">1964-1969</Key>
+        <Key Name="3a Dialect">Forest Kamas</Key>
+        <Key Name="3b Subdialect">Forest I</Key>
+        <Key Name="4 Speakers">PKZ</Key>
+        <Key Name="5a Transcribed by">KlT, GVY</Key>
+        <Key Name="5b Date of transcribing">2018</Key>
+        <Key Name="7a Translation into English">KlT</Key>
+        <Key Name="7c Translation into German">DCh</Key>
+        <Key Name="7d Translation into Russian">GVY</Key>
+        <Key Name="8a Glossed by">GVY</Key>
+        <Key Name="8b Glosses checked">...</Key>
+        <Key Name="9a Annotation SeR">OF</Key>
+        <Key Name="9b Annotation SyF">OF</Key>
+        <Key Name="9c Annotation IST">...</Key>
+        <Key Name="9d Annotation BOR/CS">...</Key>
+        <Key Name="9e Annotation ExLocPoss">not relevant</Key>
+      </Description>
+      <Language>
+        <LanguageCode>xas</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="Country">Russia</Key>
+          <Key Name="Region">Krasnoyarsk Krai</Key>
+          <Key Name="Settlement">Abalakovo</Key>
+          <Key Name="Settlement (LngLat)">94.831704,55.06919</Key>
+        </Description>
+      </Location>
+      <Transcription Id="ID9FD351A4-8055-67AA-127D-DA87720962B5">
+        <Name>PKZ_196X_BrushingHair_nar</Name>
+        <Filename>PKZ_196X_BrushingHair_nar.exb</Filename>
+        <NSLink>nar/PKZ_196X_BrushingHair_nar/PKZ_196X_BrushingHair_nar.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="TID4E793D23-9353-8D5C-61AD-7FBB954F8ED4">
+        <Name>PKZ_196X_BrushingHair_nar</Name>
+        <Filename>PKZ_196X_BrushingHair_nar_s.exs</Filename>
+        <NSLink>nar/PKZ_196X_BrushingHair_nar/PKZ_196X_BrushingHair_nar_s.exs</NSLink>
+        <Description>
+          <Key Name="# EXB-SOURCE">C:\LANGS-CORPORA\KamasCorpus\nar\PKZ_196X_BrushingHair_nar\PKZ_196X_BrushingHair_nar.exb</Key>
+          <Key Name="# HIAT:ip">14</Key>
+          <Key Name="# HIAT:u">4</Key>
+          <Key Name="# HIAT:w">10</Key>
+          <Key Name="# e">10</Key>
+          <Key Name="# sc">2</Key>
+          <Key Name="segmented">true</Key>
+        </Description>
+      </Transcription>
+      <File Id="FID8304c42c-1751-4758-a641-f87334351526">
+        <Description />
+        <absPath>nar\PKZ_196X_BrushingHair_nar\PKZ_196X_BrushingHair_nar_tei.xml</absPath>
+        <filename>PKZ_196X_BrushingHair_nar_tei.xml</filename>
+        <mimetype>application/xml</mimetype>
+        <relPath>nar/PKZ_196X_BrushingHair_nar/PKZ_196X_BrushingHair_nar_tei.xml</relPath>
+      </File>
+      <File Id="FIDA0F0B759-A97B-416E-AA34-034327642C04">
+        <filename>PKZ_196X_BrushingHair_nar.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>nar/PKZ_196X_BrushingHair_nar/PKZ_196X_BrushingHair_nar.eaf</relPath>
+        <absPath>nar\PKZ_196X_BrushingHair_nar\PKZ_196X_BrushingHair_nar.eaf</absPath>
+        <Description />
+      </File>
+    </Communication>
+    <Communication Id="CID00FCD6FB-B1BB-E8AA-199B-8423D9BD8FBE" Name="PKZ_196X_SU0220_rest2_misc">
+      <Setting>
+        <Description>
+          <Key Name="1 Archive (written)">...</Key>
+          <Key Name="2 Corresp. sound/written">...</Key>
+          <Key Name="3a Published in">...</Key>
+          <Key Name="3b Published in (bibtex)">...</Key>
+        </Description>
+        <Person>SID910E72CF-45CF-5C8D-610B-0283F43DF3DB</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">Fragments</Key>
+        <Key Name="0b Title (RU)">Фрагменты</Key>
+        <Key Name="1a Genre">misc</Key>
+        <Key Name="1b Genres of fragments">nar</Key>
+        <Key Name="2a Recorded by">KA</Key>
+        <Key Name="2b Date of recording">1964-1969</Key>
+        <Key Name="3a Dialect">Forest Kamas</Key>
+        <Key Name="3b Subdialect">Forest I</Key>
+        <Key Name="4 Speakers">PKZ</Key>
+        <Key Name="5a Transcribed by">GVY (segmented by KlT)</Key>
+        <Key Name="5b Date of transcribing">...</Key>
+        <Key Name="7a Translation into English">GVY</Key>
+        <Key Name="7c Translation into German">DCh</Key>
+        <Key Name="7d Translation into Russian">AAV</Key>
+        <Key Name="8a Glossed by">GVY, WNB</Key>
+        <Key Name="8b Glosses checked">...</Key>
+        <Key Name="9a Annotation SeR">OF</Key>
+        <Key Name="9b Annotation SyF">OF</Key>
+        <Key Name="9c Annotation IST">...</Key>
+        <Key Name="9d Annotation BOR/CS">...</Key>
+        <Key Name="9e Annotation ExLocPoss">DCh</Key>
+      </Description>
+      <Language>
+        <LanguageCode>xas</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="Country">Russia</Key>
+          <Key Name="Region">Krasnoyarsk Krai</Key>
+          <Key Name="Settlement">Abalakovo</Key>
+          <Key Name="Settlement (LngLat)">94.831704,55.06919</Key>
+        </Description>
+      </Location>
+      <Transcription Id="ID8316844C-D9B6-51BE-AE50-00EB8C0AF813">
+        <Name>PKZ_196X_SU0220_rest2_misc</Name>
+        <Filename>PKZ_196X_SU0220_rest2_misc.exb</Filename>
+        <NSLink>misc/PKZ_196X_SU0220_rest2_misc/PKZ_196X_SU0220_rest2_misc.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="TID65E5FBC9-2888-3AFD-5468-8F2F276EBCD7">
+        <Name>PKZ_196X_SU0220_rest2_misc</Name>
+        <Filename>PKZ_196X_SU0220_rest2_misc_s.exs</Filename>
+        <NSLink>misc/PKZ_196X_SU0220_rest2_misc/PKZ_196X_SU0220_rest2_misc_s.exs</NSLink>
+        <Description>
+          <Key Name="# EXB-SOURCE">PKZ_196X_SU0220_rest2_misc.exb</Key>
+          <Key Name="# HIAT:ip">70</Key>
+          <Key Name="# HIAT:non-pho">1</Key>
+          <Key Name="# HIAT:u">9</Key>
+          <Key Name="# HIAT:w">43</Key>
+          <Key Name="# e">44</Key>
+          <Key Name="# sc">16</Key>
+          <Key Name="segmented">true</Key>
+        </Description>
+      </Transcription>
+      <File Id="FID93c657be-49d9-43e3-8a7f-e9f9b4471b4f">
+        <Description />
+        <absPath>misc\PKZ_196X_SU0220_rest2_misc\PKZ_196X_SU0220_rest2_misc_tei.xml</absPath>
+        <filename>PKZ_196X_SU0220_rest2_misc_tei.xml</filename>
+        <mimetype>application/xml</mimetype>
+        <relPath>misc/PKZ_196X_SU0220_rest2_misc/PKZ_196X_SU0220_rest2_misc_tei.xml</relPath>
+      </File>
+      <File Id="FIDD7B7D8A6-D69D-4862-9667-E4E0C7979A53">
+        <filename>PKZ_196X_SU0220_rest2_misc.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>misc/PKZ_196X_SU0220_rest2_misc/PKZ_196X_SU0220_rest2_misc.eaf</relPath>
+        <absPath>misc\PKZ_196X_SU0220_rest2_misc\PKZ_196X_SU0220_rest2_misc.eaf</absPath>
+        <Description />
+      </File>
+    </Communication>
+    <Communication Id="CIDFDA1A413-CE64-BD67-36F6-F511F688E08B" Name="PKZ_196X_SunMoonAndRaven_flk">
+      <Setting>
+        <Description>
+          <Key Name="1 Archive (written)">...</Key>
+          <Key Name="2 Corresp. sound/written">...</Key>
+          <Key Name="3a Published in">...</Key>
+          <Key Name="3b Published in (bibtex)">...</Key>
+        </Description>
+        <Person>SID910E72CF-45CF-5C8D-610B-0283F43DF3DB</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">Sun, moon and raven</Key>
+        <Key Name="0b Title (RU)">Солнце, месяц и ворон</Key>
+        <Key Name="1a Genre">flk</Key>
+        <Key Name="1b Genres of fragments">...</Key>
+        <Key Name="2a Recorded by">KA</Key>
+        <Key Name="2b Date of recording">1964-1969</Key>
+        <Key Name="3a Dialect">Forest Kamas</Key>
+        <Key Name="3b Subdialect">Forest I</Key>
+        <Key Name="4 Speakers">PKZ</Key>
+        <Key Name="5a Transcribed by">KlT, GVY</Key>
+        <Key Name="5b Date of transcribing">...</Key>
+        <Key Name="7a Translation into English">KlT</Key>
+        <Key Name="7c Translation into German">ReR</Key>
+        <Key Name="7d Translation into Russian">AAV</Key>
+        <Key Name="8a Glossed by">GVY</Key>
+        <Key Name="8b Glosses checked">...</Key>
+        <Key Name="9a Annotation SeR">OF</Key>
+        <Key Name="9b Annotation SyF">OF</Key>
+        <Key Name="9c Annotation IST">...</Key>
+        <Key Name="9d Annotation BOR/CS">...</Key>
+        <Key Name="9e Annotation ExLocPoss">DCh</Key>
+      </Description>
+      <Language>
+        <LanguageCode>xas</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="Country">Russia</Key>
+          <Key Name="Region">Krasnoyarsk Krai</Key>
+          <Key Name="Settlement">Abalakovo</Key>
+          <Key Name="Settlement (LngLat)">94.831704,55.06919</Key>
+        </Description>
+      </Location>
+      <Transcription Id="ID7606107A-880A-1A52-7BB7-B2B1E2247C1E">
+        <Name>PKZ_196X_SunMoonAndRaven_flk</Name>
+        <Filename>PKZ_196X_SunMoonAndRaven_flk.exb</Filename>
+        <NSLink>flk/PKZ_196X_SunMoonAndRaven_flk/PKZ_196X_SunMoonAndRaven_flk.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="TID523553D5-17CA-CA5D-5CD0-87BCFADA5F83">
+        <Name>PKZ_196X_SunMoonAndRaven_flk</Name>
+        <Filename>PKZ_196X_SunMoonAndRaven_flk_s.exs</Filename>
+        <NSLink>flk/PKZ_196X_SunMoonAndRaven_flk/PKZ_196X_SunMoonAndRaven_flk_s.exs</NSLink>
+        <Description>
+          <Key Name="# EXB-SOURCE">PKZ_196X_SunMoonAndRaven_flk.exb</Key>
+          <Key Name="# HIAT:ip">431</Key>
+          <Key Name="# HIAT:u">67</Key>
+          <Key Name="# HIAT:w">261</Key>
+          <Key Name="# e">261</Key>
+          <Key Name="# sc">2</Key>
+          <Key Name="segmented">true</Key>
+        </Description>
+      </Transcription>
+      <File Id="FID4c0feafd-4578-4fa9-a7f0-deaa3959587c">
+        <Description />
+        <absPath>flk\PKZ_196X_SunMoonAndRaven_flk\PKZ_196X_SunMoonAndRaven_flk_tei.xml</absPath>
+        <filename>PKZ_196X_SunMoonAndRaven_flk_tei.xml</filename>
+        <mimetype>application/xml</mimetype>
+        <relPath>flk/PKZ_196X_SunMoonAndRaven_flk/PKZ_196X_SunMoonAndRaven_flk_tei.xml</relPath>
+      </File>
+      <File Id="FIDFC001008-AF8D-4694-9A4E-122E60C08571">
+        <filename>PKZ_196X_SunMoonAndRaven_flk.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>flk/PKZ_196X_SunMoonAndRaven_flk/PKZ_196X_SunMoonAndRaven_flk.eaf</relPath>
+        <absPath>flk\PKZ_196X_SunMoonAndRaven_flk\PKZ_196X_SunMoonAndRaven_flk.eaf</absPath>
+        <Description />
+      </File>
+    </Communication>
+    <Speaker Id="SID426073CB-DCED-0E66-4107-B49BBB53973A">
+      <Sigle>AA</Sigle>
+      <Pseudo>Andzhigatova, Avdakeya</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>female</Sex>
+      <Language Type="L1">
+        <LanguageCode>xas</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Kamas</Key>
+          <Key Name="2 Dialect">Forest</Key>
+          <Key Name="3 Subdialect">Forest I</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>rus</LanguageCode>
+        <Description>
+          <Key Name="1 Second language">Russian</Key>
+          <Key Name="2 Dialect">South Siberian?</Key>
+          <Key Name="3 Subdialect">...</Key>
+        </Description>
+      </Language>
+      <Location Type="Basic biographic data">
+        <Description>
+          <Key Name="1a Place of birth">...</Key>
+          <Key Name="1b Place of birth (RU)">...</Key>
+          <Key Name="2 Region">Krasnoyarsk Krai</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">...</Key>
+          <Key Name="5 Date of death">...</Key>
+          <Key Name="6a Former residences">...</Key>
+          <Key Name="6b Former residences (RU)">...</Key>
+          <Key Name="7a Domicile">Abalakovo</Key>
+          <Key Name="7b Domicile (RU)">Абалаково</Key>
+          <Key Name="8a Other information">...</Key>
+          <Key Name="8b Other information (RU)">...</Key>
+        </Description>
+        <Period />
+      </Location>
+      <Location Type="Education">
+        <Period />
+        <Description>
+          <Key Name="1a Education">...</Key>
+          <Key Name="1b Education (RU)">...</Key>
+          <Key Name="2a Higher education">...</Key>
+          <Key Name="2b Higher education (RU)">...</Key>
+          <Key Name="3a Occupation">...</Key>
+          <Key Name="3b Occupation (RU)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Family">
+        <Description>
+          <Key Name="1 Ethnicity">Kamas</Key>
+          <Key Name="2a Ethnicity of mother">Kott</Key>
+          <Key Name="2b Name of mother">...</Key>
+          <Key Name="3a Ethnicity of father">...</Key>
+          <Key Name="3b Name of father">...</Key>
+          <Key Name="4a Ethnicity of husband/wife">Kamas</Key>
+          <Key Name="4b Name of husband/wife">Andzhigatov, Alexey</Key>
+          <Key Name="5a Ethnicity of grandparents">...</Key>
+          <Key Name="5b Names of grandparents">...</Key>
+          <Key Name="6a Family">...</Key>
+          <Key Name="6b Family (RU)">...</Key>
+        </Description>
+        <Period />
+      </Location>
+      <Location Type="Language documentation activities">
+        <Description>
+          <Key Name="Informant of">Donner, Kai (DK)</Key>
+        </Description>
+        <Period />
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Andzhigatova</Key>
+        <Key Name="1b Family name (RU)">Анджигатова</Key>
+        <Key Name="2a Given name">Avdakeya</Key>
+        <Key Name="2b Given name (RU)">Авдакея</Key>
+        <Key Name="3a Patronymic">...</Key>
+        <Key Name="3b Patronymic (RU)">...</Key>
+        <Key Name="4 Tribe">śil (Fat)</Key>
+        <Key Name="5a Alternate names">...</Key>
+        <Key Name="5b Alternate names (RU)">...</Key>
+      </Description>
+    </Speaker>
+    <Speaker Id="SID41CF9077-009D-1ED7-3FA4-10163C62D31E">
+      <Sigle>NN</Sigle>
+      <Pseudo>NN</Pseudo>
+      <Sex>male</Sex>
+      <Language>
+        <LanguageCode>xas</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Kamas</Key>
+          <Key Name="2 Dialect">Forest</Key>
+          <Key Name="3 Subdialect">Forest I</Key>
+        </Description>
+      </Language>
+      <Language>
+        <LanguageCode>rus</LanguageCode>
+        <Description>
+          <Key Name="1 Second language">Russian</Key>
+          <Key Name="2 Dialect">South Siberian?</Key>
+          <Key Name="3 Subdialect">...</Key>
+        </Description>
+      </Language>
+      <Location Type="Basic biographic data">
+        <Description>
+          <Key Name="1a Place of birth">...</Key>
+          <Key Name="1b Place of birth (RU)">...</Key>
+          <Key Name="2 Region">Krasnoyarsk Krai</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">...</Key>
+          <Key Name="5 Date of death">...</Key>
+          <Key Name="6a Former residences">...</Key>
+          <Key Name="6b Former residences (RU)">...</Key>
+          <Key Name="7a Domicile">Abalakovo</Key>
+          <Key Name="7b Domicile (RU)">...</Key>
+          <Key Name="8a Other information">...</Key>
+          <Key Name="8b Other information (RU)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Family">
+        <Description>
+          <Key Name="1 Ethnicity">Kamas</Key>
+          <Key Name="2a Ethnicity of mother">...</Key>
+          <Key Name="2b Name of mother">...</Key>
+          <Key Name="3a Ethnicity of father">...</Key>
+          <Key Name="3b Name of father">...</Key>
+          <Key Name="4a Ethnicity of husband/wife">...</Key>
+          <Key Name="4b Name of husband/wife">...</Key>
+          <Key Name="5a Ethnicity of grandparents">...</Key>
+          <Key Name="5b Names of grandparents">...</Key>
+          <Key Name="6a Family">...</Key>
+          <Key Name="6b Family (RU)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Language documentation activities">
+        <Description>
+          <Key Name="Informant of">Donner, Kai (DK)</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">...</Key>
+        <Key Name="1b Family name (RU)">...</Key>
+        <Key Name="2a Given name">...</Key>
+        <Key Name="2b Given name (RU)">...</Key>
+        <Key Name="3a Patronymic">...</Key>
+        <Key Name="3b Patronymic (RU)">...</Key>
+        <Key Name="4 Tribe">śil (Fat)</Key>
+        <Key Name="5a Alternate names">...</Key>
+        <Key Name="5b Alternate names (RU)">...</Key>
+      </Description>
+    </Speaker>
+    <Speaker Id="SID910E72CF-45CF-5C8D-610B-0283F43DF3DB">
+      <Sigle>PKZ</Sigle>
+      <Pseudo>Plotnikova, Klavdiya</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>female</Sex>
+      <Language Type="L1">
+        <LanguageCode>rus</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Russian</Key>
+          <Key Name="2 Dialect">South Siberian?</Key>
+          <Key Name="3 Subdialect">...</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>xas</LanguageCode>
+        <Description>
+          <Key Name="1 Second language">Kamas</Key>
+          <Key Name="2 Dialect">Forest</Key>
+          <Key Name="3 Subdialect">Forest I</Key>
+        </Description>
+      </Language>
+      <Location Type="Basic biographic data">
+        <Description>
+          <Key Name="1a Place of birth">Abalakovo</Key>
+          <Key Name="1b Place of birth (RU)">Абалаково</Key>
+          <Key Name="2 Region">Krasnoyarsk Krai</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">1895</Key>
+          <Key Name="5 Date of death">20.09.1989</Key>
+          <Key Name="6a Former residences">Pjankovo</Key>
+          <Key Name="6b Former residences (RU)">Пьянково</Key>
+          <Key Name="7a Domicile">Abalakovo</Key>
+          <Key Name="7b Domicile (RU)">Абалаково</Key>
+          <Key Name="8a Other information">https://en.wikipedia.org/wiki/Klavdiya_Plotnikova</Key>
+          <Key Name="8b Other information (RU)">https://ru.wikipedia.org/wiki/Плотникова-Анджигатова,_Клавдия_Захаровна</Key>
+        </Description>
+      </Location>
+      <Location Type="Education">
+        <Period />
+        <Description>
+          <Key Name="1a Education">...</Key>
+          <Key Name="1b Education (RU)">...</Key>
+          <Key Name="2a Higher education">...</Key>
+          <Key Name="2b Higher education (RU)">...</Key>
+          <Key Name="3a Occupation">...</Key>
+          <Key Name="3b Occupation (RU)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Family">
+        <Description>
+          <Key Name="1 Ethnicity">Kamas</Key>
+          <Key Name="2a Ethnicity of mother">Kamas</Key>
+          <Key Name="2b Name of mother">Afanasiya Antonovna Andzhigatova</Key>
+          <Key Name="3a Ethnicity of father">Russian</Key>
+          <Key Name="3b Name of father">Zakhar Stepanovich Perov</Key>
+          <Key Name="4a Ethnicity of husband/wife">Russian?</Key>
+          <Key Name="4b Name of husband/wife">Plotnikov?</Key>
+          <Key Name="5a Ethnicity of grandparents">Kamas, Kott, Russian</Key>
+          <Key Name="5b Names of grandparents">...</Key>
+          <Key Name="6a Family">...</Key>
+          <Key Name="6b Family (RU)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Language documentation activities">
+        <Description>
+          <Key Name="Informant of">Künnap, Ago (KA)</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Plotnikova</Key>
+        <Key Name="1b Family name (RU)">Плотникова</Key>
+        <Key Name="2a Given name">Klavdiya</Key>
+        <Key Name="2b Given name (RU)">Клавдия</Key>
+        <Key Name="3a Patronymic">Zakharovna</Key>
+        <Key Name="3b Patronymic (RU)">Захаровна</Key>
+        <Key Name="4 Tribe">śil (Fat)</Key>
+        <Key Name="5a Alternate names">Andzhigatova</Key>
+        <Key Name="5b Alternate names (RU)">Анджигатова</Key>
+      </Description>
+    </Speaker>
+  </CorpusData>
+  <AsocFile Id="FIDD8D0523D-959D-78A9-B9B1-6D4A6F4DDD65">
+    <Name>INEL Kamas Corpus 1.0 User Documentation</Name>
+    <Description>
+      <Key Name="Language">English</Key>
+      <Key Name="Type">Documentation</Key>
+    </Description>
+    <File Id="FIDD9FF4EC4-66DD-B9R8-1474-1BF8479B0D42">
+      <filename>INEL_Kamas_Corpus.pdf</filename>
+      <mimetype>application/pdf</mimetype>
+      <relPath>documentation/INEL_Kamas_Corpus.pdf</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <AsocFile Id="FID34GF523D-959D-78A9-B9B1-6D4A6AD2DD66">
+    <Name>INEL Kamas Corpus 2.0 Annotation Panel</Name>
+    <Description>
+      <Key Name="Language">English</Key>
+      <Key Name="Type">Technical</Key>
+    </Description>
+    <File Id="FIDD9FF4EC4-66DD-B9R8-1474-1BF8479B0D43">
+      <filename>annotation-panel_kamas.xml</filename>
+      <mimetype>text/xml</mimetype>
+      <relPath>corpus-utilities/annotation-panel_kamas.xml</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <AsocFile Id="FID34GF523D-959D-78A9-B9B1-6D4A6AD2DD69">
+    <Name>INEL Kamas Corpus 2.0 Coma Overview</Name>
+    <Description>
+      <Key Name="Language">English</Key>
+      <Key Name="Type">Technical</Key>
+    </Description>
+    <File Id="FIDD9FF4EC4-66DD-B9R8-1474-1BF8479B0D47">
+      <filename>coma-overview_kamas.html</filename>
+      <mimetype>text/html</mimetype>
+      <relPath>curation/coma-overview_kamas.html</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <AsocFile Id="FIDD8D0523D-959D-78A9-B9B1-6D4A6AD2DD67">
+    <Name>INEL Kamas Corpus 2.0 ZIP Archive</Name>
+    <Description />
+    <File Id="FIDD9FF4EC4-66DD-B9R8-1474-1BF8479B0D44">
+      <filename>kamas.zip</filename>
+      <mimetype>application/zip</mimetype>
+      <relPath>resources/kamas.zip</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <AsocFile Id="FIDD8D0523D-959D-78A9-B9B1-6D4A6AD2DD68">
+    <Name>INEL Kamas Corpus 2.0 ZIP Archive (no audio)</Name>
+    <Description />
+    <File Id="FIDD9FF4EC4-66DD-B9R8-1474-1BF84790D45">
+      <filename>kamas-noAudio.zip</filename>
+      <mimetype>application/zip</mimetype>
+      <relPath>resources/kamas-noAudio.zip</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <Description>
+    <Key Name="DC:contributor">INEL-Projekt, Institut für Finnougristik/Uralistik, Von-Melle-Park 6, Postfach #29 / D-20146 Hamburg, inel@uni-hamburg.de</Key>
+    <Key Name="DC:coverage">Recordings, transcriptions, and annotations of Kamas</Key>
+    <Key Name="DC:created">2023-12-31</Key>
+    <Key Name="DC:creator">INEL-Projekt, Institut für Finnougristik/Uralistik, Von-Melle-Park 6, Postfach #29 / D-20146 Hamburg, inel@uni-hamburg.de</Key>
+    <Key Name="DC:description">Kamas is an extinct Samoyedic language (Uralic family). The INEL Kamas corpus comprises folklore texts collected by Kai Donner in 1912–1914, before the language shift, and transcribed audio recordings of the last speaker, Klavdiya Plotnikova made between 1964 and 1970. Each text in the corpus is provided with morphological glossing, translation into English, Russian and German, annotation of borrowings. Some texts also have annotations for syntactic structure, semantic roles and information status, existential, locative and possessive predication.; Kamas ist eine ausgestorbene Samojedische Sprache (Uralische Sprachfamilie). Das INEL Kamas Corpus besteht aus Folklore-Texten, die zwischen 1912 und 1914 von Kai Donner, vor dem Sprachwandel, zusammengestellt wurden, sowie transkribierten Audioaufnahmen der letzten Sprecherin Klavdiya Plotnikova, die zwischen 1964 und 1970 gemacht wurden. Jeder Text im Korpus ist mit morphologischer Glossierung, Übersetzungen ins Englische, Russische und Deutsche sowie Annotationen zu Entlehnungen versehen. Einige Texte haben darüberhinaus Annotationen zu syntaktischen Strukturen, semantischen Rollen und Informationsstatus sowie zu existentialer, lokativer und possessiver Prädikation.</Key>
+    <Key Name="DC:format">XML</Key>
+    <Key Name="DC:identifier">http://hdl.handle.net/11022/0000-0007-DA6E-9</Key>
+    <Key Name="DC:language">XAS</Key>
+    <Key Name="DC:publisher">Universität Hamburg, Mittelweg 177 / D-20148 Hamburg</Key>
+    <Key Name="DC:rights">CC BY-NC-SA 4.0</Key>
+    <Key Name="DC:rightsHolder">INEL-Projekt, Institut für Finnougristik/Uralistik, Von-Melle-Park 6, Postfach #29 / D-20146 Hamburg, inel@uni-hamburg.de</Key>
+    <Key Name="DC:subject">linguistic corpus</Key>
+    <Key Name="DC:title">INEL Kamas Corpus</Key>
+    <Key Name="DC:type">Collection</Key>
+    <Key Name="inel:corpusPrefix">kamas</Key>
+    <Key Name="inel:corpusVersion">2.0</Key>
+    <Key Name="inel:keywords">annotated, bilingual society, code-switching, endangered language, folklore, indigenous language, language contact, language documentation, existential predication, locative predication, possessive predication; annotiert, bilinguale Gesellschaft, Code-Switching, bedrohte Sprache, Folklore, indigene Sprache, Sprachkontakt, Sprachdokumentation, existentiale Prädikation, lokative Prädikation, possessive Prädikation</Key>
+    <Key Name="inel:shortDescription">Linguistic corpus of Kamas language</Key>
+    <Key Name="olac:compiler">INEL-Projekt, Institut für Finnougristik/Uralistik, Von-Melle-Park 6, Postfach #29 / D-20146 Hamburg, inel@uni-hamburg.de</Key>
+    <Key Name="olac:data-inputter">Valentin Gusev; Tiina Klooster</Key>
+    <Key Name="olac:developer">Anne Ferger; Daniel Jettka; Timm Lehmberg; Elena Lazarenko; Aleksandr Riaposov</Key>
+    <Key Name="olac:researcher">Beáta Wagner-Nagy; Alexandre Arkhipov; Valentin Gusev; Tiina Klooster</Key>
+    <Key Name="olac:sponsor">Akademie der Wissenschaften in Hamburg</Key>
+  </Description>
+</Corpus>

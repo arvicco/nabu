@@ -1,0 +1,20 @@
+tischendorf:   # 02-sources row 614
+  adapter: Nabu::Adapters::Tischendorf
+  adopted: "2026-12-23"
+  axes: [biblical]
+  wired: true   # first sync verified 2026-12-23
+  sync_policy: manual   # the release repository has been dormant since version 2.8 (2019)
+  # Tischendorf's eighth edition of the Greek New Testament (Novum
+  # Testamentum Graece, editio octava critica maior, Leipzig 1869–1872)
+  # without the apparatus, with parsings, Strong's numbers and two lemmas
+  # (Ulrik Sandborg-Petersen, after G. Clint Yale's text and Maurice A.
+  # Robinson's analysed Westcott–Hort): morphgnt/tischendorf-data, sparse
+  # git fetch of word-per-line/2.8/ and the README. New family
+  # tischendorf-wpl: document = book on the sblgnt stems
+  # (urn:nabu:tischendorf:matt) plus the first, unaccented form of the
+  # pericope John prints twice (…:john-first-form); passage = verse
+  # (…:1.1); text = the printed words; per-word tokens (parsing, Strong's,
+  # lemma, the editor's corrected reading where it differs) ride
+  # annotations. Public domain → open. Expected first sync: 28 documents /
+  # 7,951 passages / 137,711 tokens; 31 files skipped by rule, 0
+  # unrecognized.

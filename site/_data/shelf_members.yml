@@ -58,9 +58,10 @@ papyri: [papyri-ddbdp, papygreek, pathyris-topography]
 latin-inscriptions: [edh, edcs, edb, irt, usep, ashli, latinnow]
 greek-inscriptions: [aio, ircyr]
 armenian-inscriptions: [armepic, calfa-inscriptions]
+georgian-inscriptions: [ecg]
 classical-armenian: [arak29-bible, matenagirk]
 inscriptions-of-italy: [edr]
-celtic: [corph, pomic, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, manx-texts, wurzburg-glosses, early-irish-glossaries]
+celtic: [corph, pomic, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, kw-wikisource, manx-texts, wurzburg-glosses, early-irish-glossaries]
 coptic: [coptic-scriptorium, kyprianos, paths-colophons, sheneset]
 sanskrit: [gretil, vedaweb, ambuda]
 indic-expansion: [sarit, suttacentral, dcs, dacon, gretil-legacy, osbct, tipitaka-lk, dsbc]
@@ -97,6 +98,7 @@ ancient-near-east:
   - etcbc-syrnt
   - syriac-htr-gt
   - hmml-reading-room
+  - bl-syriac-manuscripts
   - ociana
 ugarit: [rsti]
 hebrew-aramaic: [oshb, bhsa, dss, extrabiblical, etcbc-targum, sefaria, iip, dtucph-sp, dicta-bavli, dicta-library, pgp-geniza, ben-yehuda, mam, stepbible-tahot, digital-mishnah, digital-mishnah-tosefta]
@@ -108,7 +110,7 @@ egyptian: [aes, tla-hf, pnm, drat]
 ethiopic: [betamasaheft-works, traces, theot, betamasaheft-manuscripts]
 pre-roman-italy: [ceipom, itant, open-etruscan, tir, lexlep, isicily]
 aegean: [damos, sigla, ig-cyprus]
-biblical-editions: [vulgate, sblgnt, stepbible-tagnt, opengnt, macula-greek, cntr, eng-web, ebible-pacific, igntp, ocp]
+biblical-editions: [vulgate, sblgnt, stepbible-tagnt, opengnt, macula-greek, cntr, eng-web, ebible-pacific, igntp, ocp, rp-byzantine, tischendorf]
 old-english: [aspr, perseus-anglit, doec]
 middle-early-modern-english: [cme, eebo-tcp, evans-tcp, ecco-tcp, emmo, stationers-register, statutes-realm, blbooks, helsinki]
 slavic:
@@ -148,7 +150,23 @@ slavic:
   - archiv-slav-phil
   - korpus16
   - birchbark
-baltic-finnic-basque: [senie, vakk, vks, bim-sahcoba, digar-corpora]
+baltic-basque: [senie, bim-sahcoba]
+uralic:
+  - vks
+  - vakk
+  - digar-corpora
+  - agricola
+  - liv4ever
+  - hgds
+  - omagyar
+  - nytud-uralic
+  - inel-kamas
+  - inel-nenets
+  - inel-enets
+  - inel-nganasan
+  - inel-selkup
+  - mordvin-folk-poetry
+  - erzya-nt-1821
 chinese:
   - kanripo
   - cbeta
@@ -224,6 +242,8 @@ germanic:
   - sdhk
   - farpahc
   - oic-htr
+  - lnb-newspapers
 africa: [africa-pd, bu-ajami, old-nubian-ud]
 americas: [ticha, guaman-poma]
 pacific: [niupepa, ceipp-rongorongo]
+isolates: [kytexts, nivkh-corpus]

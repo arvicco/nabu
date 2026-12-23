@@ -855,3 +855,94 @@ License (read verbatim at master = r2.19, 2026-12-13): LICENSE.txt "The
 treebank is licensed under the Creative Commons License
 Attribution-ShareAlike 4.0 International." and the README metadata says
 "License: CC BY-SA 4.0" → attribution override.
+
+## The Uralic treebanks of UD 2.19 (retrieved 2026-12-23)
+
+Eighteen treebanks, each cut from the **r2.19 tag** (commit in the
+table); every master is the tag plus `eval.log` commits only (TDT's also
+touch README.txt prose) — same data. Each `<slug>/README.md` (or
+`README.txt`, see below) is the machine-readable metadata block only.
+Counts are stats.xml at the tag, re-censused on the files (`# sent_id`
+lines). Every fixture is the first 20 complete sentence blocks of the
+test split.
+
+| Dir / file | Repo (tag commit) | Upstream | Fixture |
+|---|---|---|---|
+| `finnish-tdt/fi_tdt-ud-test-head20.conllu` | `UD_Finnish-TDT` (a4966aac) | dev/test/train; 15,136 sentences / 202,193 words in all; test 1,555 blocks, 1,727,677 B, sha256 `3317528f…` | first 20 blocks, 17,031 B |
+| `finnish-ftb/fi_ftb-ud-test-head20.conllu` | `UD_Finnish-FTB` (0be5583c) | dev/test/train; 18,723 sentences / 159,625 words in all; test 1,867 blocks, 1,349,615 B, sha256 `34112ef2…` | first 20 blocks, 10,347 B |
+| `finnish-ood/fi_ood-ud-test-head20.conllu` | `UD_Finnish-OOD` (cf6318d3) | test; 2,122 sentences / 19,383 words in all; test 2,122 blocks, 1,473,830 B, sha256 `cd844387…` | first 20 blocks, 9,614 B |
+| `finnish-pud/fi_pud-ud-test-head20.conllu` | `UD_Finnish-PUD` (cdfb74a6) | test; 1,000 sentences / 15,813 words in all; test 1,000 blocks, 1,436,015 B, sha256 `303c3d03…` | first 20 blocks, 31,246 B |
+| `estonian-edt/et_edt-ud-test-head20.conllu` | `UD_Estonian-EDT` (ab49ec57) | dev/test/train; 30,930 sentences / 437,788 words in all; test 3,207 blocks, 3,781,655 B, sha256 `855e2d05…` | first 20 blocks, 5,774 B |
+| `estonian-ewt/et_ewt-ud-test-head20.conllu` | `UD_Estonian-EWT` (52ea8068) | dev/test/train; 7,190 sentences / 90,584 words in all; test 913 blocks, 956,673 B, sha256 `72d88bc6…` | first 20 blocks, 23,222 B |
+| `hungarian-szeged/hu_szeged-ud-test-head20.conllu` | `UD_Hungarian-Szeged` (3a712753) | dev/test/train; 1,800 sentences / 42,032 words in all; test 449 blocks, 756,298 B, sha256 `9031ec98…` | first 20 blocks, 30,551 B |
+| `north-sami-giella/sme_giella-ud-test-head20.conllu` | `UD_North_Sami-Giella` (225a5e66) | test/train; 3,122 sentences / 26,845 words in all; test 865 blocks, 684,282 B, sha256 `b276ad5d…` | first 20 blocks, 18,719 B |
+| `skolt-sami-giellagas/sms_giellagas-ud-test-head20.conllu` | `UD_Skolt_Sami-Giellagas` (a61d7110) | test/train; 267 sentences / 3,114 words in all; test 247 blocks, 252,170 B, sha256 `4bff6f46…` | first 20 blocks, 22,637 B |
+| `veps-vwt/vep_vwt-ud-test-head20.conllu` | `UD_Veps-VWT` (900e9db3) | test; 103 sentences / 1,303 words in all; test 103 blocks, 85,837 B, sha256 `82d5e7a1…` | first 20 blocks, 17,965 B |
+| `karelian-kkpp/krl_kkpp-ud-test-head20.conllu` | `UD_Karelian-KKPP` (72298c6e) | test; 228 sentences / 3,094 words in all; test 228 blocks, 226,122 B, sha256 `df72612b…` | first 20 blocks, 23,591 B |
+| `livvi-kkpp/olo_kkpp-ud-test-head20.conllu` | `UD_Livvi-KKPP` (90cc47de) | test/train; 125 sentences / 1,632 words in all; test 106 blocks, 106,733 B, sha256 `5b63123b…` | first 20 blocks, 19,498 B |
+| `erzya-jr/myv_jr-ud-test-head20.conllu` | `UD_Erzya-JR` (4dd32959) | test/train; 2,152 sentences / 20,809 words in all; test 935 blocks, 1,211,944 B, sha256 `bfb777ba…` | first 20 blocks, 27,827 B |
+| `moksha-jr/mdf_jr-ud-test-head20.conllu` | `UD_Moksha-JR` (879720ff) | test/train; 490 sentences / 4,579 words in all; test 468 blocks, 513,697 B, sha256 `25ec98c0…` | first 20 blocks, 18,582 B |
+| `komi-zyrian-lattice/kpv_lattice-ud-test-head20.conllu` | `UD_Komi_Zyrian-Lattice` (3d213134) | test/train; 676 sentences / 8,220 words in all; test 656 blocks, 765,160 B, sha256 `a02359b6…` | first 20 blocks, 31,592 B |
+| `komi-zyrian-ikdp/kpv_ikdp-ud-test-head20.conllu` | `UD_Komi_Zyrian-IKDP` (b56f4943) | test; 214 sentences / 2,309 words in all; test 214 blocks, 211,301 B, sha256 `a5c1a45e…` | first 20 blocks, 13,655 B |
+| `komi-permyak-uh/koi_uh-ud-test-head20.conllu` | `UD_Komi_Permyak-UH` (3041f93f) | test/train; 140 sentences / 1,151 words in all; test 106 blocks, 96,301 B, sha256 `fb0bdf4f…` | first 20 blocks, 21,895 B |
+| `nenets-tundra/yrk_tundra-ud-test-head20.conllu` | `UD_Nenets-Tundra` (e40e2e5e) | test; 170 sentences / 1,272 words in all; test 170 blocks, 278,566 B, sha256 `4eeaed90…` | first 20 blocks, 30,436 B |
+
+In all: 84,588 sentences / 1,041,746 words over 35 split files.
+
+- **README.txt.** UD_Finnish-TDT and UD_Finnish-PUD ship README.txt and
+  no README.md (TDT's header spelled `--- Machine readable metadata ---`);
+  the adapter reads the Genre line from README.txt only when README.md is
+  absent, so the fixtures keep the .txt name.
+- **What rides.** `# text_en` (PUD every block; Erzya, Moksha, Komi,
+  Skolt, Nenets in part) and `# text_eng` → "translations"; Nenets's
+  `# translit` (Latin transliteration of the Cyrillic transcription) →
+  "translit"; Nenets's `# doc_title` (MapTask_001 …) → "title"; EDT's,
+  EWT's, OOD's and PUD's `# newdoc id` → "newdoc_id".
+- **What does not ride (declared).** `# text_fi`, `# text_ru`,
+  `# text_kpv`, `# text_koi`, `# text_mdf`, `# text_sms`, `# text_olo`
+  (translations and parallel renderings into other languages — Erzya,
+  Moksha, Komi, Skolt, Livvi), `# text_orig` (Erzya 89, Komi 48, Moksha
+  30: an older orthography or a phonetic transcription of the sentence),
+  `# gloss_en`/`# gloss_ru`, `# source`, `# story_id`, Nenets's
+  `# text_ru`, `# p_text`/`# text_p`, `# sound_url`, `# media`,
+  `# language_variety`, OOD's tweet-header comment lines. The parser's
+  whitelists are shared by every CoNLL-U source; widening them is its own
+  change.
+- **Dates in sent_ids, not read.** Erzya
+  (`AnoshkinV_ValskenjGudok_1936:0`), Moksha (`…_Moksha-1972-No2-…`),
+  Komi Lattice (`kpv_1-7_Vyl_tujod_1939_09_10_0001.001`, and a README
+  table of sources with years, 1927–2005), IKDP (`kpv_izva19591100-…`,
+  recordings) and EDT (`aja_ee199920_…`, newspaper issues) carry years
+  in their own ids; each id scheme is different and the training splits
+  also hold 2018 annotation examples (`…_brat_2018:1`), so no dating rule
+  is minted here — see `config/postures/ud.yml`.
+- **Upstream's grains.** Per repo: the split conllu files (taken), beside
+  stats.xml, README, LICENSE.txt, CONTRIBUTING.md and eval.log, and in
+  ten repos a `not-to-release/` folder (not walked:
+  only the treebank dir's top-level `*.conllu` is). Not taken: the Old
+  Permic treebank (data only on an unreleased dev branch) and Mansi CoWS
+  (README only, no data).
+
+Licences (read verbatim at r2.19, 2026-12-23):
+
+- **TDT** — LICENSE.txt: "All parts of the Turku Dependency Treebank are
+  distributed under the Creative Commons Attribution-ShareAlike 4.0
+  International license"; README.txt metadata "License: CC BY-SA 4.0" →
+  attribution.
+- **FTB** — LICENSE.txt: LGPLv3+ or, "Alternatively, at your option, …
+  under the Creative Commons Attribution 4.0 International (CC BY 4.0)
+  license"; README "License: CC BY 4.0" → attribution.
+- **EDT** — LICENSE.txt: "Creative Commons Attribution-NonCommercial-
+  ShareAlike 3.0 Generic License"; README "License: CC BY-NC-SA 4.0" —
+  conflicting versions, non-commercial both → nc (LICENSE.txt's string).
+- **EWT** — LICENSE.txt: "The treebank is licensed under the Creative
+  Commons License Attribution-ShareAlike 4.0 International."; README
+  "License: CC BY-NC-SA 4.0" — the PROFITEROLE fork shape →
+  conservative nc.
+- **Szeged** — LICENSE.txt "Creative Commons BY-NC-SA 3.0"; README agrees
+  → nc.
+- **The other thirteen** (OOD, PUD, North Saami, Skolt Saami, Veps,
+  Karelian, Livvi, Erzya, Moksha, the three Komi, Nenets) — LICENSE.txt
+  "The treebank is licensed under the Creative Commons License
+  Attribution-ShareAlike 4.0 International." and README "License: CC
+  BY-SA 4.0" → attribution.

@@ -216,6 +216,7 @@ module Nabu
           from: from, to: to, place: options[:place]
         )
         print_century(result)
+        say_window_left_out(license: options[:license], place: options[:place])
       ensure
         catalog&.disconnect
         fulltext&.disconnect

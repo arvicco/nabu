@@ -3,6 +3,7 @@
 require_relative "builder"
 require_relative "csv_writer"
 require_relative "../config"
+require_relative "../adapters/unihan"
 require_relative "../ops/jpn_fold_builder"
 
 module Nabu
@@ -141,7 +142,7 @@ module Nabu
               "title" => "Unihan — the Unicode Han Database (Unihan_OtherMappings.txt: " \
                          "kJinmeiyoKanji, kJoyoKanji)",
               "author" => "{The Unicode Consortium}",
-              "howpublished" => "https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip",
+              "howpublished" => Nabu::Adapters::Unihan::MANIFEST.upstream_url,
               "note" => "Unicode License V3 (https://www.unicode.org/license.txt)"
             }
           ),

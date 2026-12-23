@@ -1,4 +1,4 @@
-te-wikisource:   # P140, 02-sources row 283
+te-wikisource:   # P140, 02-sources row 297
   adapter: Nabu::Adapters::TeWikisource
   adopted: "2026-10-21"
   axes: [indic]

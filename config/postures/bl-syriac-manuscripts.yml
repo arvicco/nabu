@@ -1,0 +1,26 @@
+sources:
+  bl-syriac-manuscripts:
+    # kind: machine-postured — the bl-syriac-manuscripts Wright-taxonomy fold in kind_map.yml.
+    lect: {posture: identity, note: "per-quotation tags on held nodes: syc for every syr tag
+        (syr, syr-Syre Estrangela, syr-Syrj Serto, syr-Syrn East Syriac, syr-x-syrm Melkite —
+        the script rides the passage annotation), ara-Syrc for Garshuni (ar, ar-Syrc, ar-Syrn on
+        Syriac-script text; the hmml-reading-room tag); description languages (en, la, fr, de,
+        it, und, mul) on Syriac-script text read as syc. Turkish in Syriac script (tr-Syrc,
+        tr-Syrn) and other tags without a registry node skip by rule, named per document.
+        Declared coarse: no stages"}
+    dating: {posture: dated, note: "registered bl-syriac-manuscripts => :structured in
+        Store::TimelineBuilder::MetadataDates::SHAPES — each record's origDate envelope over its
+        msParts (Gregorian when / notBefore / notAfter; an origin dated only by a Seleucid AG or
+        Hijri AH year converts it to the two Gregorian years it spans), artifact class, every
+        origDate verbatim with its calendar in the raw. Dates inside hand descriptions and
+        additions are not read"}
+    places: {posture: linked, note: "the same :structured registration reads the metadata place —
+        the first origPlace's text with its Syriaca.org place URI (syriaca:<n> by the house ref
+        reader); few records carry one. The British Library (where the manuscript is now) rides
+        metadata and the repository facet, never the origin; places named in the additions'
+        prose are not read"}
+    script: {posture: implied, note: "Syriac script only is taken (syc; Garshuni tagged
+        ara-Syrc), its variety as upstream types it: the quotation's tag subtag (Syre
+        Estrangela, Syrj Serto, Syrn East Syriac, x-syrm Melkite) on the passage annotation
+        script, and the main hands' handNote/@script by name on metadata scripts and the script
+        facet"}

@@ -1,4 +1,4 @@
-sigla:   # P142, 02-sources row 302
+sigla:   # P142, 02-sources row 303
   adapter: Nabu::Adapters::Sigla
   adopted: "2026-10-22"
   axes: [epigraphy, classical]

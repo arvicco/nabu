@@ -342,3 +342,147 @@ files:
     url: https://raw.githubusercontent.com/UniversalDependencies/UD_Latin-CIRCSE/r2.19/README.md
     whole: false
     trim: the machine-readable metadata block only (15 lines; Genre fiction poetry)
+  - path: finnish-tdt/fi_tdt-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-TDT/r2.19/fi_tdt-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of fi_tdt-ud-test.conllu (1,555 blocks upstream, 1,727,677 B -> 17,031 B)
+  - path: finnish-tdt/README.txt
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-TDT/r2.19/README.txt
+    whole: false
+    trim: the machine-readable metadata block only (14 lines; Genre news wiki blog legal fiction grammar-examples)
+  - path: finnish-ftb/fi_ftb-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-FTB/r2.19/fi_ftb-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of fi_ftb-ud-test.conllu (1,867 blocks upstream, 1,349,615 B -> 10,347 B)
+  - path: finnish-ftb/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-FTB/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre grammar-examples)
+  - path: finnish-ood/fi_ood-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-OOD/r2.19/fi_ood-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of fi_ood-ud-test.conllu (2,122 blocks upstream, 1,473,830 B -> 9,614 B)
+  - path: finnish-ood/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-OOD/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre medical web social poetry)
+  - path: finnish-pud/fi_pud-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-PUD/r2.19/fi_pud-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of fi_pud-ud-test.conllu (1,000 blocks upstream, 1,436,015 B -> 31,246 B)
+  - path: finnish-pud/README.txt
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-PUD/r2.19/README.txt
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre news wiki)
+  - path: estonian-edt/et_edt-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Estonian-EDT/r2.19/et_edt-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of et_edt-ud-test.conllu (3,207 blocks upstream, 3,781,655 B -> 5,774 B)
+  - path: estonian-edt/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Estonian-EDT/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (17 lines; Genre fiction news nonfiction academic)
+  - path: estonian-ewt/et_ewt-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Estonian-EWT/r2.19/et_ewt-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of et_ewt-ud-test.conllu (913 blocks upstream, 956,673 B -> 23,222 B)
+  - path: estonian-ewt/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Estonian-EWT/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (17 lines; Genre blog web social)
+  - path: hungarian-szeged/hu_szeged-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Hungarian-Szeged/r2.19/hu_szeged-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of hu_szeged-ud-test.conllu (449 blocks upstream, 756,298 B -> 30,551 B)
+  - path: hungarian-szeged/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Hungarian-Szeged/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre news)
+  - path: north-sami-giella/sme_giella-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_North_Sami-Giella/r2.19/sme_giella-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of sme_giella-ud-test.conllu (865 blocks upstream, 684,282 B -> 18,719 B)
+  - path: north-sami-giella/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_North_Sami-Giella/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre nonfiction news)
+  - path: skolt-sami-giellagas/sms_giellagas-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Skolt_Sami-Giellagas/r2.19/sms_giellagas-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of sms_giellagas-ud-test.conllu (247 blocks upstream, 252,170 B -> 22,637 B)
+  - path: skolt-sami-giellagas/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Skolt_Sami-Giellagas/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre nonfiction news spoken)
+  - path: veps-vwt/vep_vwt-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Veps-VWT/r2.19/vep_vwt-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of vep_vwt-ud-test.conllu (103 blocks upstream, 85,837 B -> 17,965 B)
+  - path: veps-vwt/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Veps-VWT/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre grammar-examples)
+  - path: karelian-kkpp/krl_kkpp-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Karelian-KKPP/r2.19/krl_kkpp-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of krl_kkpp-ud-test.conllu (228 blocks upstream, 226,122 B -> 23,591 B)
+  - path: karelian-kkpp/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Karelian-KKPP/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre nonfiction news web)
+  - path: livvi-kkpp/olo_kkpp-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Livvi-KKPP/r2.19/olo_kkpp-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of olo_kkpp-ud-test.conllu (106 blocks upstream, 106,733 B -> 19,498 B)
+  - path: livvi-kkpp/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Livvi-KKPP/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre nonfiction news web)
+  - path: erzya-jr/myv_jr-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Erzya-JR/r2.19/myv_jr-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of myv_jr-ud-test.conllu (935 blocks upstream, 1,211,944 B -> 27,827 B)
+  - path: erzya-jr/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Erzya-JR/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre fiction)
+  - path: moksha-jr/mdf_jr-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Moksha-JR/r2.19/mdf_jr-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of mdf_jr-ud-test.conllu (468 blocks upstream, 513,697 B -> 18,582 B)
+  - path: moksha-jr/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Moksha-JR/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre nonfiction news)
+  - path: komi-zyrian-lattice/kpv_lattice-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Komi_Zyrian-Lattice/r2.19/kpv_lattice-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of kpv_lattice-ud-test.conllu (656 blocks upstream, 765,160 B -> 31,592 B)
+  - path: komi-zyrian-lattice/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Komi_Zyrian-Lattice/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre fiction)
+  - path: komi-zyrian-ikdp/kpv_ikdp-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Komi_Zyrian-IKDP/r2.19/kpv_ikdp-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of kpv_ikdp-ud-test.conllu (214 blocks upstream, 211,301 B -> 13,655 B)
+  - path: komi-zyrian-ikdp/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Komi_Zyrian-IKDP/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre spoken)
+  - path: komi-permyak-uh/koi_uh-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Komi_Permyak-UH/r2.19/koi_uh-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of koi_uh-ud-test.conllu (106 blocks upstream, 96,301 B -> 21,895 B)
+  - path: komi-permyak-uh/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Komi_Permyak-UH/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre fiction)
+  - path: nenets-tundra/yrk_tundra-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Nenets-Tundra/r2.19/yrk_tundra-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of yrk_tundra-ud-test.conllu (170 blocks upstream, 278,566 B -> 30,436 B)
+  - path: nenets-tundra/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Nenets-Tundra/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre spoken)

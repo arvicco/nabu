@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: epigraphy
   origin: hand-tuned
-  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc edb edcs edh edr elephantine extrabiblical ig-cyprus iip ircyr irt isicily itant kyprianos latinnow lexlep lexlep-words memis nabu-places nrich-geumseokmun obi-burmese ociana ogham open-etruscan papygreek papyri-ddbdp paramara pathyris-topography pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tlhdig trismegistos trismegistos-geo ucd usep"
+  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc ecg edb edcs edh edr elephantine extrabiblical ig-cyprus iip ircyr irt isicily itant kyprianos latinnow lexlep lexlep-words memis nabu-places nrich-geumseokmun obi-burmese ociana ogham open-etruscan papygreek papyri-ddbdp paramara pathyris-topography pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tlhdig trismegistos trismegistos-geo ucd usep"
 ---
 
 # The Papyrologist-Epigraphist — the `epigraphy` desk
@@ -37,6 +37,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `dharma-pyu` | DHARMA Corpus of Pyu Inscriptions | attribution |
 | `dharma-tamil` | DHARMA Tamil-country epigraphy (Task Force A) | attribution |
 | `dio-epidoc` | DIO EpiDoc — Die Deutschen Inschriften, Epigraf volume dumps (DI 7, 77, 102) | attribution |
+| `ecg` | Epigraphic Corpus of Georgia — the inscriptions of Georgia (Ilia State University) | nc |
 | `edb` | EDB — Epigraphic Database Bari (Christian inscriptions of Rome, EpiDoc data release) | nc |
 | `edcs` | EDCS — Epigraphik-Datenbank Clauss-Slaby (SDAM cleaned dump, Zenodo 7072337) | attribution |
 | `edh` | EDH — Epigraphic Database Heidelberg | attribution |

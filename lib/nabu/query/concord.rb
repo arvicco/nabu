@@ -69,12 +69,16 @@ module Nabu
     # posting walk, no rank and no sample; lemma: LemmaSearch's passage
     # order) up to +pool+ (POOL_CEILING) of them, and works over that pool:
     # the total, the sort, the sample and the export. When the pool holds
-    # every match the total is exact. When it does not, the total is exact
-    # only where one index count answers it (a text query under --lang/
-    # --source/--axis alone — Search#count's filter-free path); otherwise it
-    # is a FLOOR (the matches read) and Page#bounded says so — a reader is
-    # never shown a bounded count as a total. A walk the posting ceiling
-    # (WALK_CEILING) cut is reported in Page#notes.
+    # every match the total is exact. When it does not, the total is still
+    # exact where a priced count answers it: a text query under --lang/
+    # --source/--axis alone (Search#count's one index count); a lemma
+    # under any filter it takes (LemmaSearch#bounded_count — with none but
+    # --lang, the distinct attesting passages off the postings index;
+    # otherwise the candidates judged through the catalog when they number
+    # COUNT_CEILING or fewer; classes held out are counted apart and taken
+    # off). Otherwise it is a FLOOR (the matches read) and Page#bounded
+    # says so — a reader is never shown a bounded count as a total. A walk
+    # the posting ceiling (WALK_CEILING) cut is reported in Page#notes.
     #
     # Order: corpus order by urn (citation order inside a document) unless
     # +sort+ names a position: left1/left2 (the first/second word before
@@ -168,6 +172,19 @@ module Nabu
       # const: engine knob — shared with Search's completion walk
       WALK_CEILING = Search::WALK_CEILING
 
+      # The candidate passages a lemma total past the pool may judge
+      # through the catalog (LemmaSearch#bounded_count): past it the total
+      # stays a floor. Sized to the three-second reader budget on the live
+      # library (measured 2026-12-23: 33,469 judged in 1.46 s, 73,825 in
+      # 2.2 s, 174,976 in 3.7 s).
+      # const: engine knob — the reader budget's count grain
+      COUNT_CEILING = 60_000
+
+      # The clause a cut walk's note ends with, and its wording once the
+      # total was counted anyway (#counted_notes).
+      WALK_FLOOR = ", so the total is a floor (narrow the filters or the term)"
+      WALK_COUNTED = "; the lines come from those, the total counts every match"
+
       # Bytes per locate window on a long passage (class note).
       # const: engine knob — the mapped fold's read grain
       LOCATE_WINDOW = 800
@@ -256,10 +273,11 @@ module Nabu
       # that many lines (the limit then does not apply). +all+: every line
       # of the pool (an export). +hold_out+: license classes left out of the
       # lines AND the total (the MCP default). +pool+: the read ceiling;
-      # +walk_ceiling+: the posting walk's (WALK_CEILING).
+      # +walk_ceiling+: the posting walk's (WALK_CEILING); +count_ceiling+:
+      # the candidates a lemma total may judge (COUNT_CEILING).
       def page(query = nil, lemma: nil, lang: nil, license: nil, limit: 20, width: DEFAULT_WIDTH, filters: {},
                sort: nil, sample: nil, seed: nil, all: false, hold_out: [], pool: POOL_CEILING,
-               walk_ceiling: WALK_CEILING)
+               walk_ceiling: WALK_CEILING, count_ceiling: COUNT_CEILING)
         sort = self.class.sort_name(sort)
         filters = self.class.active(filters)
         self.class.refuse_lemma_filters!(filters) if lemma
@@ -273,12 +291,13 @@ module Nabu
                            [kept.size, false]
                          else
                            outer_total(query, lemma, lang: lang, license: license, filters: filters,
-                                                     hold_out: hold_out, floor: kept.size)
+                                                     hold_out: hold_out, floor: kept.size, ceiling: count_ceiling)
                          end
         hits = kept.first(pool).sort_by(&:urn)
         seed ||= (::Random.new_seed % SEED_RANGE) if sample
         hits = hits.sample(sample, random: ::Random.new(seed)).sort_by(&:urn) if sample
         rows = ordered_rows(hits, tiers_for, sort: sort, width: width, take: all || sample ? nil : limit)
+        notes = counted_notes(notes) if cut && !bounded
         Page.new(rows: rows, total: total, bounded: bounded, read: kept.first(pool).size, complete: complete,
                  cut: cut, seed: seed, sort: sort, notes: notes)
       end
@@ -331,17 +350,48 @@ module Nabu
 
         read = read.reverse.scan(/\d{1,3}/).join(",").reverse
         "the walk read the term's first #{read} occurrences in corpus order and stopped — " \
-          "later ones were not checked, so the total is a floor (narrow the filters or the term)"
+          "later ones were not checked#{WALK_FLOOR}"
+      end
+
+      # A cut walk's note once the total was counted past it: the lines
+      # are still the walk's, the total is not a floor.
+      def counted_notes(notes)
+        notes.map { |note| note.sub(WALK_FLOOR, WALK_COUNTED) }
       end
 
       # [total, bounded] past a cut pool: one index count where it answers
-      # exactly, else the floor read.
-      def outer_total(query, lemma, lang:, license:, filters:, hold_out:, floor:)
-        if lemma.nil? && license.nil? && hold_out.empty? && (filters.keys - INDEX_FILTERS).empty?
+      # exactly (a lemma: #lemma_total), else the floor read.
+      def outer_total(query, lemma, lang:, license:, filters:, hold_out:, floor:, ceiling:)
+        if lemma
+          total = lemma_total(lemma, lang: lang, license: license, filters: filters, hold_out: hold_out,
+                                     ceiling: ceiling)
+          total ? [total, false] : [floor, true]
+        elsif license.nil? && hold_out.empty? && (filters.keys - INDEX_FILTERS).empty?
           [@search.count(query, lang: lang, **filters), false]
         else
           [floor, true]
         end
+      end
+
+      # A lemma's exact total past the pool (class note, The total), or nil
+      # where counting would pass COUNT_CEILING candidates. The classes
+      # held out are counted apart and taken off (a document has one
+      # effective licence, so the classes never overlap).
+      def lemma_total(lemma, lang:, license:, filters:, hold_out:, ceiling:)
+        return 0 if license && hold_out.include?(license)
+
+        count = lambda do |klass|
+          @lemma_search.bounded_count(lemma, ceiling: ceiling, lang: lang, license: klass,
+                                             **filters.slice(*LEMMA_FILTERS))
+        end
+        total = count.call(license) or return nil
+        return total if license
+
+        hold_out.uniq.each do |klass|
+          held = count.call(klass) or return nil
+          total -= held
+        end
+        total
       end
 
       # The page's rows in +sort+ order, the first +take+ (nil = all); the

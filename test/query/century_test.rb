@@ -112,6 +112,18 @@ module Query
       assert_equal ["3rd c. BCE"], result.buckets.map(&:label)
     end
 
+    # The window reads an open-ended row at its known bound (the shared
+    # CatalogJoin.window_match rule): "not after 325 CE" never answers a
+    # 500–300 BCE window, and "not before 1500" never a window from 1600.
+    def test_open_ended_rows_answer_only_a_window_reaching_their_known_bound
+      seed("urn:pg", "x", nil, 325)
+      seed("urn:hum", "x", 1500, nil)
+      assert_empty run_century(from: -500, to: -300).buckets
+      assert_empty run_century(from: 1600).buckets
+      assert_equal ["4th c. CE"], run_century(from: 300, to: 400).buckets.map(&:label)
+      assert_equal ["15th c. CE"], run_century(from: 1400, to: 1600).buckets.map(&:label)
+    end
+
     def test_passage_grain_annal_rows_do_not_multiply_the_document
       # A chronicle (P16-3) carries one document-grain envelope row plus one
       # passage-grain row per annal; the histogram counts the DOCUMENT once,

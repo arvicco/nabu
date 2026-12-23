@@ -1,7 +1,7 @@
 vks:
   adapter: Nabu::Adapters::Vks
   adopted: "2026-10-21"
-  axes: [baltic]
+  axes: [baltic, uralic]
   wired: true    # first harvest verified 2026-10-21: 128 docs / 65,311 passages,
                  # 6 baseline quarantines; harvest 5m49s (the pre-flight estimate held)
   sync_policy: manual

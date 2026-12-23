@@ -22,7 +22,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 52 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 53 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
@@ -70,18 +70,19 @@ A source wears every desk it serves — these 52 answer this desk. Holdings are 
 | `socinian-letters` | texts | attribution | wired · manual | 1,869 docs / 18,067 passages |
 | `theatre-classique` | texts | nc | wired · manual | 1,939 docs / 1,601,085 passages |
 | `typikon-bible` | texts | attribution | wired · manual | 229 docs / 105,698 passages |
-| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
+| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
 | `wellcome` | texts | open | wired · manual | 26,014 docs / 5,939,759 passages |
 | `wiktionary-ca` | dictionary | attribution | wired · manual | 198,685 entries |
+| `wiktionary-eu` | dictionary | attribution | wired · manual | 18,747 entries |
 | `wiktionary-frm` | dictionary | attribution | wired · manual | 4,956 entries |
 | `wiktionary-fro` | dictionary | attribution | wired · manual | 9,280 entries |
 | `wiktionary-oc` | dictionary | attribution | wired · manual | 7,521 entries |
 | `wiktionary-osp` | dictionary | attribution | wired · manual | 1,501 entries |
 | `wiktionary-pro` | dictionary | attribution | wired · manual | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `lat` 324,120 · `cat` 199,652 · `fra` 94,383 · `fro` 33,782 · `eng` 9,848 · `oci` 7,530 · `frm` 5,007 · `sv` 3,593 · `osp` 2,657 · `deu` 2,016 … and 48 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `lat` 324,120 · `cat` 199,652 · `fra` 94,383 · `fro` 33,782 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,007 · `sv` 3,593 · `osp` 2,657 … and 49 more (`nabu axis romance` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `orv` 9 · `ota` 5 · `lzh` 4 · `san` 4 · `cop` 3 … and 21 more (`nabu axis romance` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 34 more (`nabu axis romance` lists all).
 
 ## The desk's instruments
 
@@ -117,4 +118,4 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

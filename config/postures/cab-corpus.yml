@@ -5,8 +5,9 @@ sources:
     # formula blocks).
     # lect: machine-postured (config/lect_facet_rules.yml ave-stage stages the
     # books the titus-avestan division makes wholly Young Avestan; every
-    # other block keeps its bare ave or pal anchor — upstream's own xml:lang,
-    # the four Pazand blocks riding pal with their code kept).
+    # other block keeps its bare ave or pal anchor — upstream's own xml:lang;
+    # the four Pazand blocks keep upstream's paz, which the collection's row
+    # in config/lect_overrides.yml reads as pal/pazand).
     dating: {posture: undatable, note: "the corpus carries no date on any text or stanza; the
         Avesta's composition chronology is contested and is not in the asset"}
     places: {posture: unplaced, note: "the edition names no place of origin; geography inside the

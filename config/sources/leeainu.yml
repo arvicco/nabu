@@ -1,0 +1,16 @@
+leeainu:   # 02-sources row 619
+  adapter: Nabu::Adapters::Leeainu
+  adopted: "2026-12-23"
+  axes: [etym]
+  wired: true   # first sync 2026-12-23: +349 entries / 3,769 reflex rows
+                 # (1,205 on ain-sak) / 1 skipped by rule (raw/) / 0 errored;
+                 # 211 forms in no set mint nothing; probe nabu define fire
+                 # --source leeainu; flip then.
+  sync_policy: manual   # a tagged release (v1.2) pinned by its commit archive
+  # Lee & Hasegawa 2013, Evolution of the Ainu Language in Space and Time
+  # (PLOS ONE 8(4): e62243), from Hattori 1964, An Ainu Dialect Dictionary —
+  # lexibank/leeainu CLDF v1.2, CC BY 4.0 (README + LICENSE). 19 Ainu
+  # dialects (13 Hokkaido, 6 Sakhalin) × 199 concepts, 3,980 forms, 349
+  # expert cognate sets, concept-headed (no reconstructions). Fetched as
+  # GitHub's commit-addressed archive of tag v1.2 (6f11257c), sha256-pinned.
+  # Dictionary language ain; the Sakhalin varieties map to ain-sak.

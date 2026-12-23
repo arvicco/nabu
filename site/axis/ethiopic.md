@@ -21,7 +21,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these six answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these eight answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
@@ -31,8 +31,10 @@ A source wears every desk it serves — these six answer this desk. Holdings are
 | `hmml-reading-room` | texts | attribution | wired · manual | 18,892 docs / 11,196 passages |
 | `theot` | texts | research_private | wired · manual | 170 docs / 31,558 passages |
 | `traces` | texts | nc | wired · manual | 15 docs / 75,436 passages |
+| `wiktionary-gez` | dictionary | attribution | wired · manual | 527 entries |
+| `wiktionary-xsa` | dictionary | attribution | wired · manual | 321 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `gez` 42,687 · `syc` 8,212 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `tir` 8 · `tig` 2 · `heb` 1.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `gez` 43,214 · `syc` 8,212 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `xsa` 321 · `tir` 8 · `tig` 2 · `heb` 1.
 
 ## The desk's instruments
 
@@ -74,4 +76,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

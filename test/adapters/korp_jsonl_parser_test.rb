@@ -71,6 +71,89 @@ class KorpJsonlParserTest < Minitest::Test
            "a single-dated text dates at document grain only"
   end
 
+  # --- VNSK's shape (real kwic rows recorded 2026-12-23) ------------------
+
+  def vnsk(corpus, stem)
+    path = File.join(Nabu::TestSupport.fixtures("vnsk"), "texts", corpus, "#{stem}.jsonl")
+    Nabu::Adapters::KorpJsonlParser.new(code_key: "sentence_n", split_single_code: true,
+                                        heading_types: %w[head])
+                                   .parse(File.read(path, encoding: "UTF-8"), label: path).first
+  end
+
+  def test_the_code_key_is_configurable
+    wikman = vnsk("VNSK_WIKMAN", "jaahyvaisia1840_rdf")
+    assert_equal "Jäähyväisiä1840-1", wikman.first.citation
+    assert_equal "Jäähyväisiä1840-1", wikman.first.annotations["code"]
+  end
+
+  def test_a_code_recurring_after_another_takes_the_b2_suffix
+    citations = vnsk("VNSK_LONNROT", "kantele1_1829_rdf").map(&:citation)
+    assert_equal %w[Kantele1_1829-23 Kantele1_1829-23a Kantele1_1829-23:b2 Kantele1_1829-24],
+                 citations.first(4), "the editor's footnote code 23a interrupts poem 23"
+  end
+
+  # A lexicon whose code is one value over the whole text (Ahlman 1865:
+  # "Lexik1865" on every one of 206,078 sentences) carries no segmentation:
+  # with split_single_code each Korp sentence is its own passage, cited by
+  # its sentence_id — never one passage of a whole dictionary.
+  def test_a_single_code_text_splits_into_sentences_when_asked
+    lexicon = vnsk("VNSK_AHLMAN_SANASTOT", "lexik1865_rdf")
+    assert_equal 30, lexicon.size
+    assert_equal %w[s.s1 s.s2], lexicon.first(2).map(&:citation)
+    assert_equal "10 riksiä pankossa *10 riksdaler banko n.", lexicon.first.text
+  end
+
+  def test_a_text_without_any_code_splits_into_sentences_and_types_heads
+    decree = vnsk("VNSK_ASETUS", "1882,_vp,_lopetuskasky_rdf")
+    assert_equal %w[s.h0 s.h1 s.o0 s.p2 s.p3 s.p4 s.c0], decree.map(&:citation)
+    assert_equal ["1882 KÄSKY VALTIOPÄIVIEN PÄÄTTÄMISESTÄ"], decree.first.annotations["headings"]
+    refute decree[3].annotations.key?("headings")
+  end
+
+  def test_the_default_parser_keeps_a_single_code_text_whole
+    path = File.join(Nabu::TestSupport.fixtures("vnsk"), "texts", "VNSK_AHLMAN_SANASTOT", "lexik1865_rdf.jsonl")
+    units, = Nabu::Adapters::KorpJsonlParser.new(code_key: "sentence_n").parse(File.read(path, encoding: "UTF-8"),
+                                                                               label: path)
+    assert_equal ["Lexik1865"], units.map(&:citation), "split_single_code is opt-in; VKS keeps its runs"
+  end
+
+  # --- the Agricola database's shape (real kwic rows, 2026-12-23) ---------
+
+  AGRICOLA_KEYS = ["form", "lemma", "compound", "pos", "norm", "lang", "morph", "function", "comment", "tense",
+                   nil].freeze
+
+  def agricola(corpus, stem)
+    path = File.join(Nabu::TestSupport.fixtures("agricola"), "texts", corpus, "#{stem}.jsonl")
+    Nabu::Adapters::KorpJsonlParser.new(code_key: "paragraph_id", token_keys: AGRICOLA_KEYS,
+                                        refs_key: "sentence_biblia", page_key: "sentence_loc")
+                                   .parse(File.read(path, encoding: "UTF-8"), label: path).first
+  end
+
+  def test_token_keys_carry_the_annotation_layer
+    verse = agricola("AGRICOLA_SEWSITESTAMENTI", "1kor_GM").first
+    first = verse.annotations["tokens"].first
+    assert_equal({ "form" => "Ymberileicka9", "lemma" => "ympärileikkaus", "compound" => "ympärileikkaus",
+                   "pos" => "n", "norm" => "ympärileikkaus", "morph" => "nom sg", "function" => "subj:b" }, first)
+    slash = verse.annotations["tokens"].find { |t| t["form"] == "/" }
+    assert_equal({ "form" => "/" }, slash, "a punctuation token carries no lemma, never the word as lemma")
+  end
+
+  def test_refs_and_page_keys_are_configurable
+    verse = agricola("AGRICOLA_SEWSITESTAMENTI", "1kor_GM").first
+    assert_equal "168", verse.citation
+    assert_equal ["1Kor-7:19"], verse.annotations["refs"]
+    assert_equal "A-II-471", verse.annotations["page"]
+  end
+
+  def test_a_foreign_token_carries_its_language
+    tokens = agricola("AGRICOLA_RUCOUSKIRIA", "rk_GM").flat_map { |u| u.annotations["tokens"] }
+    assert_includes tokens.select { |t| t["lang"] == "lat" }.map { |t| t["form"] }, "Nonat"
+  end
+
+  def test_without_token_keys_no_token_layer_is_minted
+    refute units("VKS_FROSTERUS", "jafro1791").first.annotations.key?("tokens")
+  end
+
   def test_a_malformed_line_is_a_parse_error
     error = assert_raises(Nabu::ParseError) do
       Nabu::Adapters::KorpJsonlParser.new.parse("{\"structs\": {}}\n", label: "x.jsonl")

@@ -124,6 +124,19 @@ class EeboTcpTest < Minitest::Test
     end
   end
 
+  # The Gaelic books of the corpus (three Scottish prints of 1631–1694 and
+  # Kirk's 1690 Bedell Bible) are Classical Gaelic: every EEBO imprint falls
+  # inside the ghc band [1200, 1700], so the source-grain override reads
+  # both MARC codes there. Elsewhere the codemap keeps gla → gd, iri → ga.
+  def test_the_gaelic_books_resolve_to_classical_gaelic
+    lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"),
+                             overrides_path: File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_overrides.yml"))
+    assert_equal "ghc", lects.resolve("gla", source: "eebo-tcp")
+    assert_equal "ghc", lects.resolve("iri", source: "eebo-tcp")
+    refute_equal "ghc", lects.resolve("gla"), "the universal row is untouched"
+    assert_equal [1200, 1700], lects.lect("ghc").band
+  end
+
   def test_the_broadside_parses_at_head_and_block_grain
     document = adapter.parse(ref_for(PETITION))
     assert_equal 9, document.count, "2 heads + opener + 3 P + closer + trailer + back license"

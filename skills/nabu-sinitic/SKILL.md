@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: sinitic
   origin: hand-tuned
-  sources: "babelstone-ids baley-manuscripts baxter-sagart cbdb cbeta chgis classical-modern hdic kanripo kr-gaiji lzh-collection menggu-ziyun obimd peirosst qieyun-restored sagartst shuowen suttacentral tianyige tls tshet-uinh ud unihan viet-wikisource wenhai wiktionary-recon wiktionary-tyz wiktionary-vi wiktionary-za zh-wikisource zhangrgyalrong zhongyuan"
+  sources: "babelstone-ids baley-manuscripts baxter-sagart cbdb cbeta chgis classical-modern hdic kanripo kr-gaiji lzh-collection menggu-ziyun obimd peirosst qieyun-restored sagartst shuowen suttacentral tianyige tls tshet-uinh ud unihan viet-wikisource wenhai wiktionary-recon wiktionary-sit-pro wiktionary-tyz wiktionary-vi wiktionary-za zh-wikisource zhangrgyalrong zhongyuan"
 ---
 
 # The Sinologist — the `sinitic` desk
@@ -49,6 +49,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `viet-wikisource` | Đại Việt classical shelf — 大越史記全書 + chữ Hán showpieces (Wikisource) | attribution |
 | `wenhai` | The Digital Wenhai v1.1: Phonology (Beaudouin 2026) — the Tangut rhyme dictionary 文海 | attribution |
 | `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese — kaikki.org machine-readable extracts (Proto-Slavic, PIE, Proto-Germanic, Proto-Balto-Slavic, Proto-West Germanic, Proto-Italic, Proto-Indo-Iranian; Old Irish, Middle Irish, Middle Welsh, Umbrian, Etruscan, Chinese) | attribution |
+| `wiktionary-sit-pro` | Wiktionary Proto-Sino-Tibetan — kaikki.org machine-readable extract | attribution |
 | `wiktionary-tyz` | Wiktionary Tày — kaikki.org machine-readable extract | attribution |
 | `wiktionary-vi` | Wiktionary Vietnamese — kaikki.org machine-readable extract | attribution |
 | `wiktionary-za` | Wiktionary Zhuang — kaikki.org machine-readable extract | attribution |

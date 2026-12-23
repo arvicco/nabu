@@ -8,7 +8,9 @@ module Nabu
   #   1. its code resolves to a BARE anchor at source grain (a source-level
   #      override or codemap stage is already the finer statement) — a
   #      bare anchor with a script surface (yi~latn) qualifies, and the
-  #      surface carries onto the inferred stage (yi:mid~latn);
+  #      surface carries onto the inferred stage (yi:mid~latn); so does a
+  #      source-level variety whose override row says stage_by_date: true
+  #      (de/balt → de:new/balt) — without the flag a variety is final;
   #   2. its date interval is CLOSED (both bounds; min not_before /
   #      max not_after over its document_axes rows);
   #   3. the interval is CONTAINED IN EXACTLY ONE of the anchor's attested,
@@ -182,7 +184,13 @@ module Nabu
     def infer(code:, source:, not_before:, not_after:)
       match = Nabu::Lects.parse_id(@registry.resolve(code, source: source))
       return :unresolvable unless match
-      return :already_refined if match[:stage] || match[:variety] || match[:ortho]
+      return :already_refined if match[:stage] || match[:ortho]
+      # A variety is a finer source-grain statement unless its override row
+      # opts the stage into the date (stage_by_date: true — the Baltic
+      # German press, de/balt over 1802–1939 issues). Stageless register
+      # rulings without the flag (cantus lat/ecc) exist precisely to stop
+      # date-band staging, so they stay refined.
+      return :already_refined if match[:variety] && !@registry.stage_by_date?(source, code)
       return :open_interval unless not_before && not_after
       # A backwards interval (the 2026-08-04 iip find) satisfies containment
       # vacuously — it is a dating defect upstream, never evidence.
@@ -203,9 +211,12 @@ module Nabu
       # surface-only override: ppchy yi~latn, papyri egy~latn) — it rides
       # onto the inferred stage (yi:mid~latn), the id the override would
       # state had it named the stage; dropping it would strip the surface
-      # claim from exactly the dated documents.
+      # claim from exactly the dated documents. An opted-in variety rides
+      # the same way (de/balt → de:new/balt), ahead of the surface as the
+      # id grammar orders them.
+      variety = match[:variety] ? "/#{match[:variety]}" : ""
       surface = match[:script] ? "~#{match[:script]}" : ""
-      "#{containing.first.id}#{surface}"
+      "#{containing.first.id}#{variety}#{surface}"
     end
 
     private

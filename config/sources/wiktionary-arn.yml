@@ -1,0 +1,17 @@
+wiktionary-arn:   # 02-sources row 637
+  adapter: Nabu::Adapters::WiktionaryArn
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, americas]
+  wired: true   # first sync verified 2026-12-23
+                 # EXPECT 1 dictionary doc → 912 entries / 28 reflex rows (6
+                 # etymon + 22 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-23 of the arn split of the 2026-10-30
+                 # extraction). Upstream advertises "876 distinct words".
+  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # (lang_code arn, stored arn): the library's first Mapudungun dictionary: a
+  # modern lexicon of the isolate of Chile and Argentina, with the Spanish
+  # loan edges. Beside it: no Mapudungun material is held. The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

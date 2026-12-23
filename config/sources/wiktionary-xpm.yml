@@ -1,0 +1,18 @@
+wiktionary-xpm:   # 02-sources row 641
+  adapter: Nabu::Adapters::WiktionaryXpm
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: true   # first sync verified 2026-12-23
+                 # EXPECT 1 dictionary doc → 141 entries / 90 reflex rows (90
+                 # etymon + 0 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-23 of the xpm split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's test_the_second_entry_reads_with_its_gloss entries
+  # (lang_code xpm, stored xpm): the library's first Pumpokol dictionary rows:
+  # an extinct Yeniseian language known from eighteenth-century wordlists.
+  # Beside it: no Yeniseian material is held. The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own);
+  # CC BY-SA + GFDL → attribution.
+  sync_policy: manual

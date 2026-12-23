@@ -67,7 +67,7 @@ capabilities:
     layers: [dictionaries, passage_lemmas]
   lexical_profiles:
     desc: a lemma's attestation curve and a document's lemma-frequency profile vs the corpus
-    surfaces: {cli: [lemma, vocab]}
+    surfaces: {cli: [lemma, vocab], mcp: [nabu_lemma]}
     layers: [catalog, passage_lemmas, lemma_rollup, dictionaries]
   etymology:
     desc: reconstruction walks and cognates across aligned witnesses
@@ -95,9 +95,9 @@ capabilities:
     surfaces: {cli: [person]}
     layers: [person_index, facets_timeline, catalog]
   marked_names_and_senses:
-    desc: passages by a name marked in their text, or by the word sense their gold tokens cite
-    surfaces: {cli: [entity, sense]}
-    layers: [entity_index, facets_timeline, dictionaries, catalog]
+    desc: passages naming a person across the name's forms (marked names, lemma layers, listed forms), or by the word sense their gold tokens cite
+    surfaces: {cli: [entity, sense], mcp: [nabu_entity]}
+    layers: [entity_index, passage_lemmas, passages_fts, facets_timeline, dictionaries, catalog]
   holdings_census:
     desc: what the library holds and its sync state — shelves, sources, axes, kinds
     surfaces: {cli: [status, list, kind, axis, changelog], mcp: [nabu_status]}
@@ -217,7 +217,7 @@ layers:
     producer: rebuild
     cost: derived
   lemma_rollup:
-    home: db/catalog.sqlite3 (lemma_rollup, language_curve, language_mix)
+    home: db/catalog.sqlite3 (lemma_rollup, language_curve, language_mix, lemma_denominators)
     producer: rebuild
     cost: derived
   place_index:

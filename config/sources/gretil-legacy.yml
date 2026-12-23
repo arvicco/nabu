@@ -1,4 +1,4 @@
-gretil-legacy:   # 02-sources row 290
+gretil-legacy:   # 02-sources row 292
   adapter: Nabu::Adapters::GretilLegacy
   adopted: "2026-10-21"
   axes: [indic]

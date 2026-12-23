@@ -187,14 +187,18 @@ module Export
       assert_equal %w[urn:a:1 urn:a:2], urns, "the license filter is pushed into the query"
     end
 
-    def test_year_window_is_a_null_aware_overlap
+    # The search window rule (CatalogJoin.window_match): a range answers by
+    # overlap, a one-bound date ("not before 50 BCE") only a window that
+    # reaches its bound — never a window that starts after it.
+    def test_year_window_overlaps_ranges_and_reads_an_open_end_at_its_bound
       document(@alpha, "urn:undated")
       axis(document(@alpha, "urn:early"), not_before: -300, not_after: -200)
       axis(document(@alpha, "urn:open-end"), not_before: -50)
       axis(document(@alpha, "urn:late"), not_before: 400, not_after: 500)
 
       assert_equal(%w[urn:early urn:open-end], rows(from: -250, to: 1).map { |row| row["urn"] })
-      assert_equal(%w[urn:late urn:open-end], rows(from: 450).map { |row| row["urn"] })
+      assert_equal(%w[urn:late], rows(from: 450).map { |row| row["urn"] }, "50 BCE lies before the window")
+      assert_equal(%w[urn:late urn:open-end], rows(from: -100).map { |row| row["urn"] })
     end
 
     # An unknown slug is answered with its nearest held names, never the

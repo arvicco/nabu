@@ -2,6 +2,7 @@ sefaria-lexicons:
   adapter: Nabu::Adapters::SefariaLexicons
   adopted: "2026-12-13"
   kind: module   # machinery-only — the Sefaria lexicon shelves' shared download, zero catalog rows
+  function: "shared download carrying Sefaria's Hebrew and Aramaic lexicons"   # the site's holdings cell (no numbers)
   axes: [hebrew]
   wired: true    # first sync verified 2026-12-13. flip after the first real fetch is verified
                  # EXPECT one GET of the 2.72 GB public dump

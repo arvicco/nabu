@@ -1,4 +1,4 @@
-mam:   # 02-sources row 590
+mam:   # 02-sources row 592
   adapter: Nabu::Adapters::Mam
   adopted: "2026-12-20"
   axes: [biblical, hebrew]

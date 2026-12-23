@@ -1,0 +1,206 @@
+# text = pitkävuoro
+# newdoc id = cl001
+# doc_id =  cl001.d.xml
+# sent_id = cl001.1
+1	pitkävuoro	pitkä#vuoro	NOUN	_	Case=Nom|Number=Sing	0	root	_	_
+
+# text = Hengitys:
+# doc_id =  cl001.d.xml
+# sent_id = cl001.2
+1	Hengitys	hengitys	NOUN	_	Case=Nom|Number=Sing	0	root	_	SpaceAfter=No
+2	:	:	PUNCT	_	_	1	punct	_	_
+
+# text = alkuun vm 40%, co2 nousee, vaihdettu 28%, jolla saturaatio laskee ad 84 ja co2 edelleen nousee, viikset, joilla saturoituu 90-91.
+# doc_id =  cl001.d.xml
+# sent_id = cl001.3
+1	alkuun	alku	NOUN	_	Case=Ill|Number=Sing	4	obl	_	_
+2	vm	vm	NOUN	_	Abbr=Yes|Case=Nom|Number=Sing	4	nsubj:cop	_	Gen=happimaski
+3	40	40	NUM	_	NumType=Card	4	nummod	_	SpaceAfter=No
+4	%	%	SYM	_	_	0	root	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	7	punct	_	_
+6	co2	CO2	NOUN	_	Abbr=Yes|Case=Nom|Number=Sing	7	nsubj	_	Gen=hiilidioksidi
+7	nousee	nousta	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	4	conj	_	SpaceAfter=No
+8	,	,	PUNCT	_	_	9	punct	_	_
+9	vaihdettu	vaihtaa	VERB	_	Case=Nom|Number=Sing|PartForm=Past|VerbForm=Part|Voice=Pass	4	conj	_	_
+10	28	28	NUM	_	NumType=Card	11	nummod	_	SpaceAfter=No
+11	%	%	SYM	_	_	9	obl	_	SpaceAfter=No
+12	,	,	PUNCT	_	_	15	punct	_	_
+13	jolla	joka	PRON	_	Case=Ade|Number=Sing|PronType=Rel	15	obl	_	_
+14	saturaatio	saturaatio	NOUN	_	Case=Nom|Number=Sing	15	nsubj	_	_
+15	laskee	laskea	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	11	acl:relcl	_	_
+16	ad	ad	ADP	_	Abbr=Yes|AdpType=Prep	17	case	_	Gen=asti
+17	84	84	NUM	_	NumType=Card	15	obl	_	_
+18	ja	ja	CCONJ	_	_	21	cc	_	_
+19	co2	CO2	NOUN	_	Abbr=Yes|Case=Nom|Number=Sing	21	nsubj	_	Gen=hiilidioksidi
+20	edelleen	edelleen	ADV	_	_	21	advmod	_	_
+21	nousee	nousta	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	15	conj	_	SpaceAfter=No
+22	,	,	PUNCT	_	_	15	punct	_	_
+23	viikset	viiksi	NOUN	_	Case=Nom|Number=Plur	4	conj	_	SpaceAfter=No
+24	,	,	PUNCT	_	_	26	punct	_	_
+25	joilla	joka	PRON	_	Case=Ade|Number=Plur|PronType=Rel	26	obl	_	_
+26	saturoituu	saturoitua	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	23	orphan	_	_
+27	90-91	90-91	NUM	_	NumType=Card	26	obl	_	SpaceAfter=No
+28	.	.	PUNCT	_	_	4	punct	_	_
+
+# text = Hengitys pinnallista ja krohisevaa.
+# doc_id =  cl001.d.xml
+# sent_id = cl001.4
+1	Hengitys	hengitys	NOUN	_	Case=Nom|Number=Sing	2	nsubj:cop	_	_
+2	pinnallista	pinnallinen	ADJ	_	Case=Par|Degree=Pos|Number=Sing	0	root	_	_
+3	ja	ja	CCONJ	_	_	4	cc	_	_
+4	krohisevaa	krohiseva	ADJ	_	Case=Par|Degree=Pos|Number=Sing	2	conj	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	2	punct	_	_
+
+# text = Hemodynamiikka:
+# doc_id =  cl001.d.xml
+# sent_id = cl001.5
+1	Hemodynamiikka	hemo#dynamiikka	NOUN	_	Case=Nom|Number=Sing	0	root	_	Gen_desc=verenkiertojärjestelmän_toiminta|Gen=Verenkiertojärjestelmä|SpaceAfter=No
+2	:	:	PUNCT	_	_	1	punct	_	_
+
+# text = RR korkea, ajoittain käy > 200 syst.
+# doc_id =  cl001.d.xml
+# sent_id = cl001.6.1
+1	RR	RR	NOUN	_	Abbr=Yes|Case=Nom|Number=Sing	2	nsubj:cop	_	Gen=Verenpaine
+2	korkea	korkea	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	0	root	_	SpaceAfter=No
+3	,	,	PUNCT	_	_	5	punct	_	_
+4	ajoittain	ajoittain	ADV	_	_	5	advmod	_	_
+5	käy	käydä	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	2	conj	_	_
+6	>	>	SYM	_	_	7	advmod	_	_
+7	200	200	NUM	_	NumType=Card	5	obl	_	_
+8	syst.	syst.	ADJ	_	Abbr=Yes|Case=Nom|Degree=Pos|Number=Sing	5	nsubj	_	Gen=yläpaine
+
+# text = SR, harvakseltaan arytmiaa.
+# doc_id =  cl001.d.xml
+# sent_id = cl001.6.2
+1	SR	SR	NOUN	_	Abbr=Yes|Case=Nom|Number=Sing	0	root	_	Gen=Sinusrytmi|SpaceAfter=No
+2	,	,	PUNCT	_	_	4	punct	_	_
+3	harvakseltaan	harvakseltaan	ADV	_	_	4	orphan	_	_
+4	arytmiaa	arytmia	NOUN	_	Case=Par|Number=Sing	1	conj	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	1	punct	_	_
+
+# text = Diureesii ok.
+# doc_id =  cl001.d.xml
+# sent_id = cl001.7
+1	Diureesii	diureesi	NOUN	_	Case=Nom|Number=Sing|Typo=Yes	2	nsubj:cop	_	Gen=Virtsaneritys
+2	ok	ok	ADV	_	Style=Coll	0	root	_	SpaceAfter=No
+3	.	.	PUNCT	_	_	2	punct	_	_
+
+# text = Natrium lähtenyt korjaantumaan keittosuolalla.
+# doc_id =  cl001.d.xml
+# sent_id = cl001.8
+1	Natrium	natrium	NOUN	_	Case=Nom|Number=Sing	2	nsubj	_	_
+2	lähtenyt	lähteä	VERB	_	Case=Nom|Number=Sing|PartForm=Past|VerbForm=Part|Voice=Act	0	root	_	_
+3	korjaantumaan	korjaantua	VERB	_	Case=Ill|InfForm=3|Number=Sing|VerbForm=Inf|Voice=Act	2	xcomp	_	_
+4	keittosuolalla	keitto#suola	NOUN	_	Case=Ade|Number=Sing	3	obl	_	SpaceAfter=No
+5	.	.	PUNCT	_	_	2	punct	_	_
+
+# text = K korjautuu myös K cl lisällä.
+# doc_id =  cl001.d.xml
+# sent_id = cl001.9
+1	K	K	NOUN	_	Abbr=Yes|Case=Nom|Number=Sing	2	nsubj	_	Gen=Kalium
+2	korjautuu	korjautua	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+3	myös	myös	ADV	_	_	2	advmod	_	_
+4	K	K	NOUN	_	Abbr=Yes|Case=Nom|Number=Sing	6	compound:nn	_	Gen=kalium
+5	cl	Cl	NOUN	_	Abbr=Yes|Case=Nom|Number=Sing	6	compound:nn	_	Gen=kloridi
+6	lisällä	lisä	NOUN	_	Case=Ade|Number=Sing	2	obl	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	2	punct	_	_
+
+# text = Tajunta:
+# doc_id =  cl001.d.xml
+# sent_id = cl001.10
+1	Tajunta	tajunta	NOUN	_	Case=Nom|Number=Sing	0	root	_	SpaceAfter=No
+2	:	:	PUNCT	_	_	1	punct	_	_
+
+# text = asiallinen ja orientoitunut.
+# doc_id =  cl001.d.xml
+# sent_id = cl001.11
+1	asiallinen	asiallinen	ADJ	_	Case=Nom|Degree=Pos|Derivation=Llinen|Number=Sing	0	root	_	_
+2	ja	ja	CCONJ	_	_	3	cc	_	_
+3	orientoitunut	orientoitua	VERB	_	Case=Nom|Number=Sing|PartForm=Past|VerbForm=Part|Voice=Act	1	conj	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	1	punct	_	_
+
+# text = Valvonut, rauhallinen.
+# doc_id =  cl001.d.xml
+# sent_id = cl001.12
+1	Valvonut	valvoa	VERB	_	Case=Nom|Number=Sing|PartForm=Past|VerbForm=Part|Voice=Act	0	root	_	SpaceAfter=No
+2	,	,	PUNCT	_	_	3	punct	_	_
+3	rauhallinen	rauhallinen	ADJ	_	Case=Nom|Degree=Pos|Derivation=Llinen|Number=Sing	1	conj	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	1	punct	_	_
+
+# text = Pitkä vuoro
+# doc_id =  cl001.d.xml
+# sent_id = cl001.13
+1	Pitkä	pitkä	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	2	amod	_	_
+2	vuoro	vuoro	NOUN	_	Case=Nom|Number=Sing	0	root	_	_
+
+# text = Aamulla potilaan vointi aamulla hyvä.
+# doc_id =  cl001.d.xml
+# sent_id = cl001.14
+1	Aamulla	aamu	NOUN	_	Case=Ade|Number=Sing	5	obl	_	_
+2	potilaan	potilas	NOUN	_	Case=Gen|Number=Sing	3	nmod:poss	_	_
+3	vointi	vointi	NOUN	_	Case=Nom|Number=Sing	5	nsubj:cop	_	_
+4	aamulla	aamu	NOUN	_	Case=Ade|Number=Sing	5	obl	_	_
+5	hyvä	hyvä	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	0	root	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	5	punct	_	_
+
+# text = Päivystävä kirurgi käynyt katsomassa kaulan pattia.
+# doc_id =  cl001.d.xml
+# sent_id = cl001.15
+1	Päivystävä	päivystävä	ADJ	_	Case=Nom|Degree=Pos|Number=Sing	2	amod	_	_
+2	kirurgi	kirurgi	NOUN	_	Case=Nom|Number=Sing	3	nsubj	_	_
+3	käynyt	käydä	VERB	_	Case=Nom|Number=Sing|PartForm=Past|VerbForm=Part|Voice=Act	0	root	_	_
+4	katsomassa	katsoa	VERB	_	Case=Ine|InfForm=3|Number=Sing|VerbForm=Inf|Voice=Act	3	xcomp	_	_
+5	kaulan	kaula	NOUN	_	Case=Gen|Number=Sing	6	nmod:poss	_	_
+6	pattia	patti	NOUN	_	Case=Par|Number=Sing	4	obj	_	SpaceAfter=No
+7	.	.	PUNCT	_	_	3	punct	_	_
+
+# text = Thoraxin ja vatsan TT:ssä käyty.
+# doc_id =  cl001.d.xml
+# sent_id = cl001.16
+1	Thoraxin	thorax	NOUN	_	Case=Gen|Number=Sing	4	nmod:poss	_	Gen=Rintakehän
+2	ja	ja	CCONJ	_	_	3	cc	_	_
+3	vatsan	vatsa	NOUN	_	Case=Gen|Number=Sing	1	conj	_	_
+4	TT:ssä	TT	NOUN	_	Abbr=Yes|Case=Ine|Number=Sing	5	obl	_	Gen=tietokonekuvauksessa
+5	käyty	käydä	VERB	_	Case=Nom|Number=Sing|PartForm=Past|VerbForm=Part|Voice=Pass	0	root	_	SpaceAfter=No
+6	.	.	PUNCT	_	_	5	punct	_	_
+
+# text = Katsottu vatsan UÄ, jonka aikana potilaan RR taso laskenut, tultu tutkimuksesta pikaisesti pois.
+# doc_id =  cl001.d.xml
+# sent_id = cl001.17
+1	Katsottu	katsoa	VERB	_	Case=Nom|Number=Sing|PartForm=Past|VerbForm=Part|Voice=Pass	0	root	_	_
+2	vatsan	vatsa	NOUN	_	Case=Gen|Number=Sing	3	nmod:poss	_	_
+3	UÄ	UÄ	NOUN	_	Abbr=Yes|Case=Nom|Number=Sing	1	obj	_	Gen=ultraääni|SpaceAfter=No
+4	,	,	PUNCT	_	_	10	punct	_	_
+5	jonka	joka	PRON	_	Case=Gen|Number=Sing|PronType=Rel	6	nmod:poss	_	_
+6	aikana	aika	NOUN	_	Case=Ess|Number=Sing	10	obl	_	_
+7	potilaan	potilas	NOUN	_	Case=Gen|Number=Sing	9	nmod:poss	_	_
+8	RR	RR	NOUN	_	Abbr=Yes|Case=Nom|Number=Sing	9	compound:nn	_	Gen=verenpaine
+9	taso	taso	NOUN	_	Case=Nom|Number=Sing	10	nsubj	_	_
+10	laskenut	laskea	VERB	_	Case=Nom|Number=Sing|PartForm=Past|VerbForm=Part|Voice=Act	3	acl:relcl	_	SpaceAfter=No
+11	,	,	PUNCT	_	_	10	punct	_	_
+12	tultu	tulla	VERB	_	Case=Nom|Number=Sing|PartForm=Past|VerbForm=Part|Voice=Pass	1	conj	_	_
+13	tutkimuksesta	tutkimus	NOUN	_	Case=Ela|Number=Sing	12	obl	_	_
+14	pikaisesti	pikaisesti	ADV	_	Derivation=Sti	12	advmod	_	_
+15	pois	pois	ADV	_	_	12	advmod	_	SpaceAfter=No
+16	.	.	PUNCT	_	_	1	punct	_	_
+
+# text = Jouduttu intuboimaan potilas.
+# doc_id =  cl001.d.xml
+# sent_id = cl001.18
+1	Jouduttu	joutua	AUX	_	Case=Nom|Number=Sing|PartForm=Past|VerbForm=Part|Voice=Pass	2	aux	_	_
+2	intuboimaan	intuboida	VERB	_	Case=Ill|InfForm=3|Number=Sing|VerbForm=Inf|Voice=Act	0	root	_	_
+3	potilas	potilas	NOUN	_	Case=Nom|Number=Sing	2	obj	_	SpaceAfter=No
+4	.	.	PUNCT	_	_	2	punct	_	_
+
+# text = Yritetty sentraalista kanyylia kaulalle ja vasempaan nivuseen.
+# doc_id =  cl001.d.xml
+# sent_id = cl001.19
+1	Yritetty	yrittää	VERB	_	Case=Nom|Number=Sing|PartForm=Past|VerbForm=Part|Voice=Pass	0	root	_	_
+2	sentraalista	sentraalinen	ADJ	_	Case=Par|Degree=Pos|Derivation=Inen|Number=Sing	3	amod	_	Gen=keskus-
+3	kanyylia	kanyyli	NOUN	_	Case=Par|Number=Sing	1	orphan	_	_
+4	kaulalle	kaula	NOUN	_	Case=All|Number=Sing	1	orphan	_	_
+5	ja	ja	CCONJ	_	_	7	cc	_	_
+6	vasempaan	vasen	ADJ	_	Case=Ill|Degree=Pos|Number=Sing	7	amod	_	_
+7	nivuseen	nivunen	NOUN	_	Case=Ill|Number=Sing	4	conj	_	SpaceAfter=No
+8	.	.	PUNCT	_	_	1	punct	_	_
+

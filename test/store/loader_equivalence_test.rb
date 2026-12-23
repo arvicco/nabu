@@ -73,7 +73,10 @@ module Store
     # Re-taken (both pins) when source_stats gained the override passage
     # counts (migration 065): the loader now writes that column on every
     # stats row; with the column masked, both previous digests still hold.
-    FIXTURE_DIGEST = "a76cc7eaacd7136ee40d6fb2c62b15c0a733189a5b78091032cde964a4494550"
+    # Re-taken again when the ud fixture tree gained the eighteen Uralic
+    # UD v2.19 treebanks (eighteen new documents; no loader change — the
+    # tree without them still yields the previous digest).
+    FIXTURE_DIGEST = "11413a402e38d89a82090739ec3e62fc6408025c7e7c67ef9e56965afe750995"
     WALK_DIGEST = "1829fe2ffc6de3b33c14cd34a909bad6964d17c3c781f40bde5477685d3ba2cf"
 
     def test_fixture_corpora_load_byte_identically_on_both_grains

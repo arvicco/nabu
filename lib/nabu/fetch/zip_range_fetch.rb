@@ -35,10 +35,45 @@ module Nabu
   # (the ZipFetch layout rule). Zip64, encrypted members and methods other
   # than stored/deflate raise Error, as does a server answering a Range
   # request with anything but 206 (no silent whole-archive download).
+  #
+  # == Cost and bounds (the INEL Enets first sync, 2026-12-23)
+  #
+  # Every request is a fresh TLS connection; a repository that redirects
+  # each request to a signed storage URL (fdr.uni-hamburg.de → its S3, 60 s
+  # signatures) doubles that — ~1.25 s per read was measured, so 679
+  # members read as header + data (two reads each) ran 28 minutes with no
+  # line printed and nothing on disk, and were taken for a hang. Hence:
+  # one read per member (the span up to the next member's local header,
+  # which holds header, name, extra and data exactly); the signed redirect
+  # target reused while fresh (REDIRECT_REUSE_SECONDS, well inside the
+  # signature's life; a refusal re-resolves through the original URL at
+  # once); a progress line every +progress_every+ members; explicit
+  # connect/read timeouts on the connection; and a bounded retry of a
+  # transport failure or 5xx, after which Error names the URL and the byte
+  # range.
   class ZipRangeFetch
     class Error < Nabu::Error; end
 
+    # A transport failure or server error — retried, ATTEMPTS bounded.
+    class Transient < Error; end
+
     STATE_FILE = ".zip-range-fetch.json"
+
+    # Seconds to open a connection (DNS, TCP, TLS) and to wait on one read.
+    OPEN_TIMEOUT = 30
+    READ_TIMEOUT = 60
+    # Tries per Range read; the pause before try n is BACKOFF_SECONDS * (n - 1).
+    ATTEMPTS = 3
+    BACKOFF_SECONDS = 5
+    # How long a redirect's target (a signed storage URL) is reused.
+    REDIRECT_REUSE_SECONDS = 30
+    # A progress line every this many members.
+    PROGRESS_EVERY = 25
+    # Statuses handed back by RedirectFollow rather than raised there (429
+    # stays with RedirectFollow's Retry-After back-off).
+    ANSWERED = ([200, 206] + (400..599).to_a - [429]).freeze
+    SLEEPER = ->(seconds) { Kernel.sleep(seconds) }
+    CLOCK = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
 
     # const: the EOCD record's fixed size (ZIP format), not a corpus count
     EOCD_BYTES = 22
@@ -63,13 +98,25 @@ module Nabu
       fetch.result
     end
 
-    def initialize(url:, dir:, attic_dir:, select:, http: ZipFetch.default_http, progress: nil)
+    # The connection: ZipFetch's certificate store, with bounded timeouts.
+    def self.default_http
+      @default_http ||= Faraday.new(ssl: { verify: true, cert_store: ZipFetch.extra_cert_store },
+                                    request: { open_timeout: OPEN_TIMEOUT, read_timeout: READ_TIMEOUT,
+                                               write_timeout: READ_TIMEOUT })
+    end
+
+    def initialize(url:, dir:, attic_dir:, select:, http: self.class.default_http, progress: nil,
+                   progress_every: PROGRESS_EVERY, sleeper: SLEEPER, clock: CLOCK)
       @url = url
       @dir = dir
       @attic_dir = attic_dir
       @select = select
       @http = http
       @progress = progress
+      @progress_every = progress_every
+      @sleeper = sleeper
+      @clock = clock
+      @resolved = nil
       @kept = {}
       @doomed = []
       @atticked = []
@@ -103,7 +150,7 @@ module Nabu
       end
 
       @progress&.call("#{@url}: #{chosen.size} of #{files.size} members by Range…\n")
-      chosen.each { |rel, entry| @kept[rel] = extract(entry) }
+      read_members(chosen, spans(entries))
       @doomed = live_files - @kept.keys
     end
 
@@ -137,6 +184,7 @@ module Nabu
       count, cd_size, cd_offset = tail.byteslice(eocd + 10, 10).unpack("vVV")
       raise Error, "#{@url}: a zip64 archive (unsupported)" if [cd_size, cd_offset].include?(ZIP64_32)
 
+      @cd_offset = cd_offset
       directory, = ranged(cd_offset, cd_offset + cd_size - 1)
       @sha = Digest::SHA256.hexdigest(directory)
       entries = parse_directory(directory)
@@ -178,16 +226,32 @@ module Nabu
       "#{tops.first}/"
     end
 
-    def extract(entry)
+    def read_members(chosen, spans)
+      bytes = 0
+      chosen.each_with_index do |(rel, entry), index|
+        @kept[rel] = extract(entry, spans[entry.local_header_offset])
+        bytes += entry.compressed_size
+        done = index + 1
+        next unless (done % @progress_every).zero? || done == chosen.size
+
+        @progress&.call(format("%<url>s: %<done>d/%<total>d members read (%<mb>.1f MB)\n",
+                               url: @url, done: done, total: chosen.size, mb: bytes / 1_000_000.0))
+      end
+    end
+
+    # {local header offset => last byte of that member}: a member's bytes
+    # (header, name, extra, data, descriptor) end where the next member's
+    # local header — or the central directory — begins.
+    def spans(entries)
+      starts = entries.map(&:local_header_offset).uniq.sort
+      starts.each_with_index.to_h { |start, i| [start, (starts[i + 1] || @cd_offset) - 1] }
+    end
+
+    def extract(entry, last)
       raise Error, "#{@url}: #{entry.name} is encrypted" if entry.flags.anybits?(1)
 
       kind = METHODS[entry.compression] or raise Error, "#{@url}: #{entry.name} uses method #{entry.compression}"
-      header, = ranged(entry.local_header_offset, entry.local_header_offset + 29)
-      raise Error, "#{@url}: bad local header for #{entry.name}" unless header.byteslice(0, 4) == LOCAL_SIGNATURE
-
-      nlen, xlen = header.byteslice(26, 4).unpack("vv")
-      start = entry.local_header_offset + 30 + nlen + xlen
-      data = entry.compressed_size.zero? ? "".b : ranged(start, start + entry.compressed_size - 1).first
+      data = member_data(entry, last)
       bytes = kind == :deflate ? Zlib::Inflate.new(-Zlib::MAX_WBITS).inflate(data) : data
       raise Error, "#{@url}: #{entry.name} fails its CRC-32" unless Zlib.crc32(bytes) == entry.crc32
 
@@ -196,15 +260,73 @@ module Nabu
       raise Error, "#{@url}: #{entry.name} does not inflate (#{e.message})"
     end
 
-    def ranged(first, last)
-      response, = RedirectFollow.get(@url, http: @http, error: Error, headers: { "Range" => "bytes=#{first}-#{last}" },
-                                           accept: [200, 206])
-      unless response.status == 206
-        raise Error, "#{@url}: the server answered a Range request with HTTP #{response.status} — refusing " \
-                     "to read the whole archive"
-      end
+    # The member's compressed bytes: one read of its span, a second only
+    # when the span is too short for the local header's own lengths.
+    def member_data(entry, last)
+      first = entry.local_header_offset
+      last = first + 29 if last.nil? || last < first + 29
+      blob, = ranged(first, last)
+      raise Error, "#{@url}: bad local header for #{entry.name}" unless blob.byteslice(0, 4) == LOCAL_SIGNATURE
 
+      nlen, xlen = blob.byteslice(26, 4).unpack("vv")
+      start = 30 + nlen + xlen
+      return "".b if entry.compressed_size.zero?
+      return blob.byteslice(start, entry.compressed_size) if start + entry.compressed_size <= blob.bytesize
+
+      ranged(first + start, first + start + entry.compressed_size - 1).first
+    end
+
+    # Bytes first..last of the archive: bounded retries of a transport
+    # failure or 5xx; the error names the URL and the range.
+    def ranged(first, last)
+      span = "bytes=#{first}-#{last}"
+      attempt = 1
+      begin
+        response = range_response(span)
+      rescue Transient => e
+        raise Error, "#{@url} #{span}: #{e.message} (after #{attempt} attempts)" if attempt >= ATTEMPTS
+
+        @sleeper.call(BACKOFF_SECONDS * attempt)
+        attempt += 1
+        retry
+      end
       [response.body.to_s.b, response.headers]
+    end
+
+    # One Range answer that is a 206 — through the fresh redirect target
+    # when there is one (a refusal there drops it and asks the original
+    # URL at once), else through the original URL.
+    def range_response(span)
+      if (target = fresh_target)
+        response = range_get(target, span)
+        return response if response.status == 206
+
+        @resolved = nil
+      end
+      response, final = range_get(@url, span, final: true)
+      check_status!(response, span)
+      @resolved = [final, @clock.call] unless final == @url
+      response
+    end
+
+    def fresh_target
+      target, at = @resolved
+      target if target && @clock.call - at < REDIRECT_REUSE_SECONDS
+    end
+
+    def range_get(url, span, final: false)
+      response, last = RedirectFollow.get(url, http: @http, error: Transient, headers: { "Range" => span },
+                                               accept: ANSWERED)
+      final ? [response, last] : response
+    end
+
+    def check_status!(response, span)
+      status = response.status
+      return if status == 206
+      raise Transient, "HTTP #{status}" if status >= 500
+
+      raise Error, "#{@url} #{span}: the server answered a Range request with HTTP #{status} — refusing " \
+                   "to read the whole archive"
     end
 
     # -- landing / retention ---------------------------------------------------------

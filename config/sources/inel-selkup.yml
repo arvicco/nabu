@@ -1,0 +1,15 @@
+inel-selkup:   # 02-sources row 681
+  adapter: Nabu::Adapters::InelSelkup
+  adopted: "2026-12-23"
+  axes: [uralic]
+  wired: true   # first sync verified 2026-12-23
+  sync_policy: frozen   # an immutable repository version; a new release = a re-pin
+  # The INEL Selkup Corpus 2.0 (Universität Hamburg, record 9754): 352
+  # glossed Selkup texts from Angelina Kuzmina's archive (1960–1977) in
+  # the Northern, Central and Southern dialect groups — folklore,
+  # narratives, translations from Russian, songs, conversations — glossed
+  # morpheme by morpheme and translated by hand, the notebook's Cyrillic
+  # beside (st). Document = text (.exb), passage = sentence. License: CC
+  # BY-NC-SA 4.0 (the record and the catalogue) → class nc. Fetched by
+  # Range from the 2.1 GB noaudio zip: the catalogue and the 352
+  # transcriptions only (63 MB); the scans and exports are never read.

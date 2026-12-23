@@ -1,0 +1,18 @@
+wiktionary-sit-pro:   # 02-sources row 631
+  adapter: Nabu::Adapters::WiktionarySitPro
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, sinitic]
+  wired: true   # first sync verified 2026-12-23
+                 # EXPECT 1 dictionary doc → 389 entries / 6,969 reflex rows (1
+                 # etymon + 6,968 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-23 of the sit-pro split of the 2026-10-30
+                 # extraction). Upstream advertises "368 distinct words".
+  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # (lang_code sit-pro, stored sit-pro): a Proto-Sino-Tibetan reconstruction
+  # shelf: reconstructed roots with descendant trees into Old Chinese,
+  # Tibetan, Burmese and the other branches. Beside it: Baxter-Sagart and the
+  # Qieyun database carry Old and Middle Chinese, not the family's root. The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual
