@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE KOKONAISUUS SYSTEM "skvr9A.dtd">
+<KOKONAISUUS>
+	<ITEM nro="skvr14100010" p="skvr_2250" y="1903" k="skvr_115">
+		<META>
+			<OSA>XIV</OSA>
+			<ID>1. </ID>
+			<LOC>Myrskylä. </LOC>
+			<COL>Salminen, V. </COL>
+			<SGN>1. </SGN>
+			<TMP>03. </TMP>
+			<INF>
+Hallila. Katariina Karhu, kuullut äidiltään, mutta unohtanut alun ja lopun. 
+Sanoi luvun olevan hyvän neittyile kylpöessä lukea, ettei omajaan karota taikka 
+tu[le] paantauti. 
+</INF>
+		</META>
+		<TEXT>
+			<V>- - -</V>
+			<V>Neitty - - -</V>
+			<V>Taitto neljä luutaa nennallesa,</V>
+			<V>Viis vihtaa taatallesa. </V>
+			<V>Läks kotijappäin koukkuelee,</V>
+			<V><VNSUP>5</VNSUP> Öksy suuree soisee korpee. </V>
+			<V>Tualt tul partasuu vastaa,</V>
+			<V>Lupas liattaa<REFNR target="#n1">#1</REFNR> (likan) kotija,</V>
+			<V>Jos tulis löylyl lyöjäks</V>
+			<V>Taikka vihrah hautojaks. </V>
+			<V>- - -</V>
+		</TEXT>
+		<REFS>
+			<REFTXT xml:id="n1">#1 liattaa = johdattaa, melkein samaa kuin jokap. ruots. puheessa: lotsa hem, 
+tavall. Myrskylässä. 
+</REFTXT>
+		</REFS>
+	</ITEM>
+	<ITEM nro="skvr14100170" p="skvr_2013" y="1935" k="skvr_1584">
+		<META>
+			<OSA>XIV</OSA>
+			<ID>17. </ID>
+			<LOC>Sippola. </LOC>
+			<COL>KRK 54. Lassinpelto, L. </COL>
+			<SGN>16. </SGN>
+			<TMP/>
+			<INF>
+Enäjärvi. Aatami Vainonen, 77 v. Kotoisin Luumäelta. 
+</INF>
+		</META>
+		<TEXT>
+			<CPT>Paimenen laulu. </CPT>
+			<L>Emäntä leipoi paimenen eväsleivän ja pani kiven sisälle. Paimen lauloi:</L>
+			<V>Kulu, kulu Jumalan päivä,</V>
+			<V>Vaan ei kulu kivinen kakku</V>
+			<V>Köyhän paimenen povessa,</V>
+			<V>Armottoman kainalossa. </V>
+			<V><VNSUP>5</VNSUP> Kuoret söin, sylämen säästin</V>
+			<V>Isännälle iltaseksi,</V>
+			<V>Emännälle murkinaksi. </V>
+		</TEXT>
+	</ITEM>
+</KOKONAISUUS>

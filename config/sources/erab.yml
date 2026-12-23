@@ -1,0 +1,20 @@
+erab:
+  adapter: Nabu::Adapters::Erab
+  adopted: "2026-12-23"
+  # Estonian runosongs (regilaul), written down in the 19th–20th centuries.
+  # Rides the Baltic–Finnic desk beside vakk until the Uralic desk is
+  # minted.
+  axes: [baltic]
+  wired: false   # until the first real sync is verified
+  sync_policy: manual   # the archive re-exports the database now and then
+  #                       (the current upload is of 2023-11-14)
+  # ERAB — Eesti regilaulude andmebaas, the Estonian runosong database of the
+  # Estonian Folklore Archives (Estonian Literary Museum), as the archive
+  # publishes it at github.com/rahvaluule/erab: "contains 108969 texts", one
+  # XML file per archive collection in the original orthography (xml_koll/,
+  # TAKEN) and in normalized orthography (xml/, read as the "normalized"
+  # layer), with the place and genre tables. Document = one archive text
+  # (urn:nabu:erab:<nro>), passage = one line. Recording year → date,
+  # parish/county → place and the language (et; the South Estonian parishes
+  # and Setomaa vro → et/vro), ZANR → kind. LICENCE: none stated anywhere →
+  # research_private, credited.

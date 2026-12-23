@@ -142,12 +142,16 @@ module Nabu
     #
     # The spelling layers — the same text in an editor's regularized,
     # normalized or diplomatic form, the passage's own language: cantus,
-    # ticha, grand-tour, ninjal-textdb normalized, emmo, memis.
+    # ticha, grand-tour, ninjal-textdb normalized, emmo, memis, and ERAB's
+    # normalized orthography (the archive's modern spelling of each runosong
+    # line; the vro passages fold by their own code).
     #
     # Notes in the passage's own language: CBETA's collation and phonetic
     # glosses (lzh), Sefaria's footnotes (English on the English
     # renderings, Hebrew on the Hebrew editions), the Suda translators'
     # notes on their own English, SuttaCentral's Pali variant readings,
+    # SKVR's editors' notes (mostly the line's variant readings, "#1†
+    # merehgi."),
     # the Statutes' marginal summaries and headings, the Hypatian
     # chronicle's witness readings, the prints' own margins (korpus16,
     # SENIE, Comenius, grand-tour's {place:, text:} objects, and the TCP
@@ -156,7 +160,8 @@ module Nabu
     # Notes in a DECLARED metalanguage: the editors' English (Sujato's
     # comments, CorPH's textual notes, the Coptic SCRIPTORIUM, OSHB and
     # OSTA transcribers' remarks), German (the Socinian letters'
-    # commentary on Latin, French and Italian letters). :generic where the
+    # commentary on Latin, French and Italian letters), Estonian (the ERAB
+    # archivists' notes, et also on the vro passages). :generic where the
     # metalanguage varies: Comenius' editorial notes (Czech on the Czech
     # editions, Dutch on the Dutch one — neither has fold rules, so
     # :generic is their exact fold and keeps the Latin passages' j/v rules
@@ -230,7 +235,9 @@ module Nabu
       "dfhg" => [Spec.new(key: "witness", fold: :generic), Spec.new(key: "commentary", fold: :generic)],
       "ocp" => [Spec.new(key: "variants", field: "text")],
       "openampd" => [Spec.new(key: "transliteration")],
-      "kytexts" => [Spec.new(key: "cyrillic")]
+      "kytexts" => [Spec.new(key: "cyrillic")],
+      "skvr" => [Spec.new(key: "notes")],
+      "erab" => [Spec.new(key: "normalized"), Spec.new(key: "notes", fold: "et")]
     }.freeze
 
     # A layer must carry at least one letter: "*" anchors, bare verse

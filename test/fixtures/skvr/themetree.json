@@ -1,0 +1,151 @@
+[
+  {
+    "id": "t01",
+    "label": "1. Kertovat runot",
+    "name": "1. Kertovat runot",
+    "description": null,
+    "comparison": null,
+    "inode": true,
+    "icon": "folder",
+    "branch": [
+      {
+        "id": "t010100",
+        "label": "1. Epiikka",
+        "name": "1. Epiikka",
+        "description": null,
+        "comparison": null,
+        "inode": true,
+        "icon": "folder",
+        "branch": [
+          {
+            "id": "t010100_0480",
+            "label": "Hirttäytynyt neito",
+            "name": "Hirttäytynyt neito",
+            "description": "Ydinaihe: Neito (Anni, Katri) kammoksuu kosijaansa (Osmotar, Kalevatar, Orkonen, Kosken uroinen, Riion poika, Kalervikko, Ivaana, Alermo Ylermän yrkkä tms.) tai neidolta riistetään korut, äiti neuvoo aittaan pukeutumaan, neito hirttäytyy aitassa. - Erilaisia jatkoja: äidin itku, kyynelten vierintä (I, II; ks. >Kyynelten vierintä), >Kolme käkeä; >Eläimet sanansaattajina, kosija syöksyy miekkaansa, menee mereen kuultuaan neidon kuolemasta.",
+            "comparison": "Vrt. Luutaan lehosta",
+            "icon": "file",
+            "inode": false
+          },
+          {
+            "id": "t010100_0850",
+            "label": "Kalevanpojan kosto",
+            "name": "Kalevanpojan kosto",
+            "description": "Ydinaihe: Väkivahva Kalevanpoika pannaan erilaisiin töihin (nuotan soutaminen, tarpominen, lapsen katsominen), epäonnistuu. Lähetetään paimeneen, kivi leivässä (kivinen kakku -aihelma, ks. paimenlaulut: >Kulu päivä, kulje päivä). Kalevanpoika ajaa pedot kartanolle, muuttaa karjan pedoiksi, tekee luikun Laukon luista. Pedot raatelevat tai tappavat emännän. Pohjoisessa harvinainen motiivi: rukoillaan Ukko ylijumalaa tappamaan Kalevanpoika. Kalevanpoika nostaa tuulen: I1 72. Kalevanpojan surma myös pohjoisessa, harvinainen.",
+            "comparison": "",
+            "icon": "file",
+            "inode": false
+          },
+          {
+            "id": "t010100_1080",
+            "label": "Kilpalaulanta",
+            "name": "Kilpalaulanta",
+            "description": "Inkerissä (III) Kilpalaulanta sisältää mereen silta yksiöisistä vesoista -mahdottomuusmotiivin sekä meren kyntäminen ja meren pohjan polttaminen -motiivin alueilla III, IV, V. Pohjoisessa Kilpalaulannan yleinen kliseeaihelma \"suin lumehen, päin vitihin\" liittyy >Viron orja ja isäntä -runoon.\nVäinämöisen ja Joukahaisen yhteenotto on aiheena myös seuraavissa: >Väinämöinen veistää tulivenettä, >Väinämöisen ja Jouhkavaisen kutsuminen (ks. näitä).",
+            "comparison": "",
+            "icon": "file",
+            "inode": false
+          },
+          {
+            "id": "t010100_2050",
+            "label": "Marjavirsi",
+            "name": "Marjavirsi",
+            "description": ">Luojan virren aloitusruno. Siveyden kuvaus -motiivi myös >Marketan runossa ja >Mataleenan virressä.",
+            "comparison": "Ks. myös Iro-neito; Mansikka mäeltä huusi",
+            "icon": "file",
+            "inode": false
+          },
+          {
+            "id": "t010100_3100",
+            "label": "Sammon ryöstö",
+            "name": "Sammon ryöstö",
+            "description": "Ydinaihe: Ryöstäjien menomatka, sammon ( sampo ) ryöstö, sankarin laulu merellä, takaa-ajo, taistelu sammosta.",
+            "comparison": "",
+            "icon": "file",
+            "inode": false
+          },
+          {
+            "id": "t010100_4120",
+            "label": "Väinämöisen ammunta",
+            "name": "Väinämöisen ammunta",
+            "description": "Maailmansyntyrunon aloitusruno. Ydinaihe: Vihanpito Väinämöistä kohtaan. Kiellot: ei saa ampua Väinämöistä (vrt. >Lemminkäisen virsi, jossa äidin ym. kiellot), varustelu ja ampuminen, Väinämöinen ajelehtii meressä. - Väinämöisen ammunta -runoa seuraa useimmiten >Maailmansyntyruno tai >Sammon taonta, ks. näitä.",
+            "comparison": "",
+            "icon": "file",
+            "inode": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t03",
+    "label": "3. Erilaisissa tilanteissa",
+    "name": "3. Erilaisissa tilanteissa",
+    "description": null,
+    "comparison": null,
+    "inode": true,
+    "icon": "folder",
+    "branch": [
+      {
+        "id": "t030200",
+        "label": "2. Paimenlaulut",
+        "name": "2. Paimenlaulut",
+        "description": null,
+        "comparison": null,
+        "inode": true,
+        "icon": "folder",
+        "branch": [
+          {
+            "id": "t030200_0750",
+            "label": "Paimenen kivinen kakku",
+            "name": "Paimenen kivinen kakku",
+            "description": "Ydinaihe: päivä kuluu, ei kulu kivinen kakku; tai kivisen leivän aihelma yleensä. Yhdistyy joskus >Mene päivä männikölle -aiheessa yleisiin pahan emännän kuvauksiin tai käyttää niitä; joskus samantyyppisiä alkusäkeitäkin. Liittyy X-alueella ihmesatuun AT 511 (Orpolapsen satu). Joskus paimen kostaa: tuo kivisydämen kotiin emännälle, isännälle iltaseksi (VI 66, X1 253, 257-258).",
+            "comparison": "Ks. myös Mene päivä männikölle; vrt. epiikka: Kalevanpojan kosto; Proosakertomuksiin liittyviä repliikkejä: Syöjätär ja tyttö",
+            "icon": "file",
+            "inode": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t04",
+    "label": "4. Häärunot",
+    "name": "4. Häärunot",
+    "description": null,
+    "comparison": null,
+    "inode": true,
+    "icon": "folder",
+    "branch": [
+      {
+        "id": "t040100",
+        "label": "1. Ennen häitä",
+        "name": "1. Ennen häitä",
+        "description": null,
+        "comparison": null,
+        "inode": true,
+        "icon": "folder",
+        "branch": [
+          {
+            "id": "t040105",
+            "label": "5. Sulhasväen lähtö- ja matkavirret",
+            "name": "5. Sulhasväen lähtö- ja matkavirret",
+            "description": null,
+            "comparison": null,
+            "inode": true,
+            "icon": "folder",
+            "branch": [
+              {
+                "id": "t040105_0060",
+                "label": "Kehotus ajamaan kovemmin",
+                "name": "Kehotus ajamaan kovemmin",
+                "description": "Alkaa usein toivotuksin: Lähe Jumal aviks; Lähe Luoja luokalleni; Aja, aja ainueni. Sulhasta kehotetaan ajamaan kovemmin, lyömään säälimättä ruoskalla hevosta - jottei hänelle naurettaisi, jottei morsianta vaihdettaisi, jottei hän olisi turhaan niin hyvin syöttänyt hevostaan, jotta kaikki tulisivat katsomaan. Muistutetaan, että iso on juuri tätä tilannetta varten kasvattanut hyvän hevosen. Vatjalaisilla samassa ketjussa kehotuksia tehdä ristinmerkki ja kumartaa. Aihelmat  voivat liittyä muihinkin yhteyksiin kuin sulhasen lähtöön kotoaan, esim. lähtöön morsiamen tai sulhasen kotoa (jälkimmäisessä tapauksessa kehotus ilmeisesti morsiamen veljelle suunnattu).",
+                "comparison": "",
+                "icon": "file",
+                "inode": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

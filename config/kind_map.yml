@@ -6933,3 +6933,60 @@ sources:
     # -- unmapped by design (1 text): "Диалог" — a recorded everyday conversation (Shiraishi,
     #    2001); no ruled class holds spoken conversation (literary/wisdom's dialogue is the
     #    written philosophical form), so it surfaces in the unmapped bucket, never forced.
+  skvr:               # the type index's top classes (themetree.json, the eight first-level
+    # branches) reached through each poem's type links (viitteet); a poem linked to types
+    # in two classes carries both. Counts = type → poem links in viitteet_180221.txt.
+    metadata: genre
+    map:
+      "1. Kertovat runot": literary/narrative      # 21,589 — narrative song: epic, the verses
+      #                                              of prose tales, local poems
+      "2. Lyriikka": literary/poetry/lyric         # 24,219 — lyric song: sorrow, orphans, love,
+      #                                              women's and men's songs
+      "3. Erilaisissa tilanteissa": literary/poetry  # 17,087 — songs of situations: work,
+      #                                              herding, lullabies, feasts, dance, calendar
+      "4. Häärunot": [ritual, literary/poetry]     # 14,942 — wedding poetry, sung in the rite's
+      #                                              own order (proposal to the last morning)
+      "5. Lastenrunot": literary/poetry            # 15,074 — children's rhymes, chains, games
+      "6. Loitsut": magic/incantation              # 41,435 — charms: the healer's words, origins,
+      #                                              hunting, fishing, cattle, love charms
+      "7. Erilaisia pieniä runoja": literary/wisdom  # 2,684 — proverbs, riddles, name rhymes,
+      #                                              animal speech
+      "8. Sekalaisia runoja": literary/poetry      # 1,043 — miscellaneous poems
+  erab:               # the archive's genre vocabulary (zanr.csv, 29 names), reached through each
+    # item's ZANR (old abbreviations unified by the archive's own yhtlustamine_zanr_liik.csv at
+    # parse time; an empty ZANR is the database's default class, regilaul). Counts = laul_zanr.csv
+    # rows (the 8,741 non-default genre assignments of the 2023-11-14 upload).
+    metadata: genre
+    map:
+      "regilaul": literary/poetry                  # the runosong, the database's default class
+      "uuem rahvalaul": literary/poetry            # 2,737 — the newer end-rhymed folk song
+      "siirdevormiline laul": literary/poetry      # 1,639 — songs between the runo and the rhymed form
+      "labajalalaul": literary/poetry              # 361 — the end-rhymed dance song
+      "ringmängulaul": literary/poetry             # 475 — ring-game songs
+      "uuem lastelaul": literary/poetry            # the newer children's song
+      "uuem tantsulaul": literary/poetry           # the newer dance song
+      "pajatus": literary/poetry                   # patter rhymes
+      "loodushäälend": literary/poetry             # 497 — imitations of birds' and animals' voices
+      #                                              in verse
+      "vaimulik rahvalaul": hymn-prayer/hymn       # the spiritual folk song
+      "nõiasõnad": magic/incantation               # charm words
+      "jutt": literary/narrative/tale              # a told story
+      "muinasjutt": literary/narrative/tale        # the fairy tale
+      "muistend": literary/narrative               # the legend
+      "naljand": literary/narrative                # the comic anecdote
+      "mõistatus": literary/wisdom/riddle          # the riddle
+      "vanasõna": literary/wisdom/proverbs         # the proverb
+      "fraseologism": literary/wisdom              # sayings and set phrases
+      "kiri": letter                               # 353 — a correspondent's letter to the archive
+      "päevik": literary/diary                     # a collector's diary
+      "ajalugu": historiography                    # a historical account
+    deliberate:
+      "andmed": "the archive's data about songs and singers (who sang, when, from whom) — a record
+        about the tradition, not a kind of text the taxonomy carries"
+      "etnograafia": "ethnographic description beside a song — a record about custom"
+      "kombekirjeldus": "a description of a custom (how a charm or a game is done) — about the rite"
+      "uskumusteade": "a report of a belief — folk-belief data, not a genre of text"
+      "keel": "notes on the language — data about the dialect"
+      "mäng": "a game's description — about the game, the song rides its own genre"
+      "varia": "the archive's own miscellany class — no kind claimed"
+      "***": "a placeholder name in the archive's genre list"

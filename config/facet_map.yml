@@ -1158,3 +1158,18 @@ sources:
       mentioned: place_mentioned  # places named in the text (1,968 docs, 355 places)
       possibly_mentioned: place_mentioned  # upstream's hedged mention relation (126 docs)
       location: location      # PGP's "location" place relation verbatim (1,185 docs, 67 places)
+  skvr:                       # fixture census (the trim, 7 poems): every textful item carries a
+    fields: #                   place key and a collector; the type index links most poems
+      song_types: song_type   # the type index's names (Sammon ryöstö, Kilpalaulanta …), array —
+      #                         the variants of one song line up on them
+      parish: parish          # places.csv parish of the item's place key (Jyskyjärvi, Repola …)
+      county: region          # places.csv county (Viena, Aunus, Länsi-Inkeri, Uusimaa …)
+      collector_name: collector  # collectors.csv name of the item's collector key
+  erab:                       # fixture census (the trim, 9 texts): the parishes and counties of
+    fields: #                   laul_koht on 8, the unified song type and class on 3
+      song_type: song_type    # TYP_YHT, the archive's unified song type (Lauliku vaev …) — the
+      #                         variants of one song line up on it
+      song_class: song_class  # LLIIK_YHT parts (Laulud laulust (Laulust ja laulikust) …), array
+      parishes: parish        # kihelkond names (Mustjala, Halliste, Räpina …), array
+      counties: region        # maakond names (Saaremaa, Võrumaa, Setumaa …), array
+      collector: collector    # COL verbatim

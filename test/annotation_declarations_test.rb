@@ -60,7 +60,10 @@ class AnnotationDeclarationsTest < Minitest::Test
                 "commentary" => [:generic, nil, "Vide fragm. 7 Hecataei Abderitae."] },
     "ocp" => { "variants" => [:passage, "text", "ἐπλήσθη"] },
     "openampd" => { "transliteration" => [:passage, nil, "hwlynˈ MN ẔK Y ʿL bwnˈ"] },
-    "kytexts" => { "cyrillic" => [:passage, nil, "Оо мэт лэбиэ!"] }
+    "kytexts" => { "cyrillic" => [:passage, nil, "Оо мэт лэбиэ!"] },
+    "skvr" => { "notes" => [:passage, nil, "#1† merehgi."] },
+    "erab" => { "normalized" => [:passage, nil, "Kui on rehepeksijalle,"],
+                "notes" => ["et", nil, "*1 Tundub, et see märk on üleskirjutajale tähendanud sõna \"peale\"."] }
   }.freeze
 
   # slug => [the adapter as sources.yml configures it, the fixture workdir]
@@ -105,12 +108,16 @@ class AnnotationDeclarationsTest < Minitest::Test
     "dfhg" => rig(Nabu::Adapters::Dfhg, "dfhg"),
     "ocp" => rig(Nabu::Adapters::Ocp, "ocp"),
     "openampd" => rig(Nabu::Adapters::Openampd, "openampd", "canonical"),
-    "kytexts" => rig(Nabu::Adapters::Kytexts, "kytexts")
+    "kytexts" => rig(Nabu::Adapters::Kytexts, "kytexts"),
+    "skvr" => rig(Nabu::Adapters::Skvr, "skvr"),
+    # No terms stated: ERAB's fixture lives in local/fixtures/erab/.
+    "erab" => [-> { Nabu::Adapters::Erab.new },
+               -> { File.join(Nabu::TestSupport.local_fixtures("erab"), "canonical") }]
   }.freeze
 
   # Rigs whose fixture bytes live in the gitignored local/fixtures/ — the
   # pin skips on a public clone (and fails on a box carrying local/fixtures).
-  LOCAL_RIGS = %w[belgu].freeze
+  LOCAL_RIGS = %w[belgu erab].freeze
 
   # Declared keys no fixture document carries (their trimmed editions keep
   # only header notes or none) — each still pinned below the adapter where

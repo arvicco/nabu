@@ -1,0 +1,45 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The volume files, the type links and the type tree are documented TRIMS,
+# so adapter_test stays null; places.csv and collectors.csv are whole.
+source: skvr
+adapter_test:
+retrieved: 2026-12-23
+files:
+  - path: sup_skvr_01_1.xml
+    url: https://raw.githubusercontent.com/sks190/SKVR/2cfd7db101e79eb1446d0d2dbb108af1e8b2a18a/sup_skvr_01_1.xml
+    whole: false
+    trim: 2 of 1,103 ITEM blocks byte-verbatim (skvr01100030, skvr01100080) between the file's prolog and closing tag
+  - path: sup_skvr_02.xml
+    url: https://raw.githubusercontent.com/sks190/SKVR/2cfd7db101e79eb1446d0d2dbb108af1e8b2a18a/sup_skvr_02.xml
+    whole: false
+    trim: 3 of 1,603 ITEM blocks byte-verbatim (skvr02100010, skvr02100310, skvr02103390)
+  - path: sup_skvr_03_1.xml
+    url: https://raw.githubusercontent.com/sks190/SKVR/2cfd7db101e79eb1446d0d2dbb108af1e8b2a18a/sup_skvr_03_1.xml
+    whole: false
+    trim: 1 of 1,267 ITEM blocks byte-verbatim (skvr03100080)
+  - path: sup_skvr_14.xml
+    url: https://raw.githubusercontent.com/sks190/SKVR/2cfd7db101e79eb1446d0d2dbb108af1e8b2a18a/sup_skvr_14.xml
+    whole: false
+    trim: 2 of 2,861 ITEM blocks byte-verbatim (skvr14100010, skvr14100170)
+  - path: skvr_14.xml
+    url: https://raw.githubusercontent.com/sks190/SKVR/2cfd7db101e79eb1446d0d2dbb108af1e8b2a18a/skvr_14.xml
+    whole: false
+    trim: 1 of 2,861 ITEM blocks byte-verbatim (skvr14100010) — the rejected-grain specimen
+  - path: places.csv
+    url: https://raw.githubusercontent.com/sks190/SKVR/2cfd7db101e79eb1446d0d2dbb108af1e8b2a18a/places.csv
+    whole: true
+    trim: none
+  - path: collectors.csv
+    url: https://raw.githubusercontent.com/sks190/SKVR/2cfd7db101e79eb1446d0d2dbb108af1e8b2a18a/collectors.csv
+    whole: true
+    trim: none
+  - path: viitteet_180221.txt
+    url: https://raw.githubusercontent.com/sks190/SKVR/2cfd7db101e79eb1446d0d2dbb108af1e8b2a18a/viitteet_180221.txt
+    whole: false
+    trim: the 9 of 138,072 lines (CRLF kept) whose poem id is a fixture item
+  - path: themetree.json
+    url: https://raw.githubusercontent.com/sks190/SKVR/2cfd7db101e79eb1446d0d2dbb108af1e8b2a18a/themetree.json
+    whole: false
+    trim: the tree pruned to the paths of the 8 linked types (all fields of every kept node), re-serialized with 2-space indentation

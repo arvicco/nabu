@@ -302,6 +302,8 @@ module Nabu
           #                        minted from the start but unregistered at its shipping
           #                        gate (the emmo shape again); caught by the timeline
           #                        registration guard's first sweep
+          "erab" => :structured, # each archive text's year of writing-down (the normalized
+          #                        file's y, else the TMP line's years; class-less)
           "etcbc-targum" => :place_only, # P153: the Genizah texts' findspot ("Cairo Genizah");
           #                                no date field upstream (edition years ride
           #                                base_edition, never a date)
@@ -620,6 +622,8 @@ module Nabu
           "sks" => :structured, # a work's first-publication day (the SKS header); journals,
           #                       notebooks, papers and letters by their own dated entries and
           #                       letters' envelope — no class (typed dates); no place claim
+          "skvr" => :structured, # each recorded text's y attribute, the year of recording
+          #                        (class-less: the recording, not the composition)
           "sl-wikisource" => :structured,
           "slavistics-pd" => :structured, # the text's own edition year (a facsimile
           #                                 reprint keeps its first edition's); the imprint

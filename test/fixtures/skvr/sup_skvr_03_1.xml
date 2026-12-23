@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE KOKONAISUUS SYSTEM "skvr9A.dtd">
+<KOKONAISUUS>
+	<ITEM nro="skvr03100080" p="skvr_6438" y="1853" k="skvr_17">
+		<META>
+			<OSA>III1</OSA>
+			<ID>8.</ID>
+			<LOC>Narvusi, Kulla.</LOC>
+			<COL>D. E. D. Europ&#230;us.</COL>
+			<SGN>Fol. III 3. n.162.</SGN>
+			<TMP>1853.</TMP>
+			<INF/>
+		</META>
+		<TEXT>
+			<CPT>Kuin lähetään kartanosta:</CPT>
+			<V>Laslavittakoon Jumala,</V>
+			<V>Avittakoon armolline!</V>
+			<V>Miun helle velvyeni,</V>
+			<V>Aja aina velvyeni,</V>
+			<V><VNSUP>5</VNSUP> Aja otsalaisueni,</V>
+			<V>Aja kiusin kiirehesti,</V>
+			<V>Päätä kauten pää kenossa,</V>
+			<V>Ettei naine naurahtaisi,</V>
+			<V>Murahtaisi mustakulma!</V>
+			<V><VNSUP>10</VNSUP> Älä itke isois hevoista,</V>
+			<V>Taattois hallia haleksi!</V>
+			<V>Aja hengesti hikeen,</V>
+			<V>Varsat valaan veteen!</V>
+		</TEXT>
+	</ITEM>
+</KOKONAISUUS>
