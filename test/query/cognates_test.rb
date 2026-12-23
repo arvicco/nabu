@@ -308,6 +308,55 @@ module Query
       assert_equal 0, result.suppressed
     end
 
+    # The suppression's df comes from the precompiled lemma_frequencies
+    # table (one point lookup per lemma), not from a count over the
+    # passage_lemmas postings — a function word's postings run to hundreds
+    # of thousands of rows, read cold from disk at every verse lookup.
+    # Proven by the table alone deciding: its count says common, the
+    # postings say rare.
+    def test_suppression_reads_the_precompiled_frequency_table
+      seed_gospel_verses
+      rebuild!
+      @fulltext[Nabu::Store::LemmaFrequencies::TABLE]
+        .where(lemma_folded: Nabu::Normalize.search_form("богъ", language: "chu"), language: "chu", tier: "gold")
+        .update(passage_count: 1_000)
+      @fulltext[Nabu::Store::LemmaFrequencies::TABLE]
+        .where(language: "grc", tier: "gold").update(passage_count: 1_000)
+      result = run_cognates("MARK 1.1")
+      assert_empty result.groups
+      assert_equal 1, result.suppressed
+    end
+
+    # A fulltext predating the table falls back to the live count and
+    # judges the same.
+    def test_without_the_frequency_table_suppression_falls_back_to_the_postings
+      seed_gospel_verses
+      inflate_df(language: "grc", lemma: "ἔφᾰγον", count: 60)
+      inflate_df(language: "chu", lemma: "богъ", count: 60)
+      rebuild!
+      @fulltext.drop_table(Nabu::Store::LemmaFrequencies::TABLE)
+      assert_equal 1, run_cognates("MARK 1.1").suppressed
+    end
+
+    # The verse plan, pinned: a fixed number of statements, and none of
+    # them aggregates the passage_lemmas postings.
+    def test_a_verse_lookup_is_a_fixed_plan_with_no_postings_aggregate
+      seed_gospel_verses
+      rebuild!
+      statements = []
+      logger = Logger.new(nil)
+      logger.define_singleton_method(:info) { |msg = nil| statements << msg.to_s if msg.to_s.include?("SELECT") }
+      @fulltext.loggers << logger
+      @catalog.loggers << logger
+      run_cognates("MARK 1.1")
+      aggregates = statements.select { |sql| sql.include?("passage_lemmas") && sql.match?(/count\(/i) }
+      assert_empty aggregates, "no count over the postings: #{aggregates}"
+      assert_equal 20, statements.size, "the verse plan changed:\n#{statements.join("\n")}"
+    ensure
+      @fulltext.loggers.delete(logger)
+      @catalog.loggers.delete(logger)
+    end
+
     # -- P26-4: gold-tier scope (silver is not reconstruction evidence) -----------
 
     def silver_source

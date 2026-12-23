@@ -1843,7 +1843,10 @@ flag lands on the crosswalk); common-word suppression is per-language
 relative (df ≥ max(50, 10% of the language's gold passages) — an absolute
 threshold is percentile-incoherent across gold corpora spanning 125 to
 113k passages, and frequency cannot separate богъ from нъ at all, said
-plainly in the help). Recall is bounded by Wiktionary coverage (~34% got /
+plainly in the help; the df is read from the precompiled
+`lemma_frequencies` table, one point lookup per lemma, never counted over
+the postings — a verse's function words carry half a million posting
+rows). Recall is bounded by Wiktionary coverage (~34% got /
 ~21% chu gold lemma types reach any proto entry): absence of a hit is
 absence of evidence.
 
