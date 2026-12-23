@@ -4370,6 +4370,26 @@ sources:
       "VKS_LIZELIUS": "an author shelf — the newspaper beside proclamations"
       "VKS_FROSTERUS": "an author shelf (one popular natural-theology book)"
       "VKS_VARIA": "the miscellany shelf (71 files), not a genre"
+  vnsk:               # census: 783 texts in 93 Korp subcorpora, 2026-12-23 (struct_values
+    facet: collection # text_title per corpus) — the subcorpus is a genre shelf for the decrees,
+    map:              # the periodicals and the lexicons; the rest are author shelves of mixed
+      #                 prints, folded to nothing (vocabulary open: an author shelf mints no kind)
+      "VNSK_ASETUS": legal/law                   # 511 — the Grand Duchy's decrees in Finnish, 1811–1897
+      "VNSK_TVS": periodical                     # 11 — Turun Viikko-Sanomat, yearly volumes from 1820
+      "VNSK_OVS": periodical                     # 7 — Oulun Viikko-Sanomia, yearly volumes from 1829
+      "VNSK_SSV": periodical                     # 5 — Sanan Saattaja Viipurista, yearly volumes from 1833
+      "VNSK_SMTR": periodical                    # 2 — Suometar, 1847 and 1848
+      "VNSK_MMY": periodical                     # 1 — Maamiehen Ystävä, 1844
+      "VNSK_MEHILAINEN": periodical              # 1 — the journal Mehiläinen, 1859
+      "VNSK_ALMANAKKA": periodical               # 37 — the almanac essays, an annual serial
+      #   (the vks VKS_ALMANAKAT fold)
+      "VNSK_AHLMAN_SANASTOT": lexical/word-list  # 3 — Ahlman's Swedish–Finnish lexicon (1865)
+      #   and its preface: an entry per line
+      "VNSK_EUROPAEUS_SANASTOT": lexical/word-list  # 4 — Europaeus's Swedish–Finnish lexicons,
+      #   the parish and place-name list
+      "VNSK_SANALUETTELOT": lexical/word-list    # 4 — terminology lists (medicine, botany, poetics)
+      "VNSK_PUHUTTELIJA": lexical/word-list      # 1 — Suomalainen Puhuttelija, a Finnish–Swedish phrase book
+    vocabulary: open
   senie:              # census: 183 documents, 2026-10-21 — the TEI header <domain>,
     facet: genre      # "<genre>; <subgenre>" in Latvian (split on ";" → two values)
     map:

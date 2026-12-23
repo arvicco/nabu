@@ -1,0 +1,17 @@
+sources:
+  vnsk:
+    # kind: machine-postured — the vnsk fold in kind_map.yml over the Korp
+    # subcorpus (the collection facet).
+    lect: {posture: dates, note: "fi:emod (Early Modern Finnish, varhaisnykysuomi) by date-band
+        inference off the Korp text dates (the registry's [1810, 1880] band); the decrees and
+        prints after 1880 stay bare fi (Modern Finnish is the anchor's open end), and texts
+        dated only to the century (Kivi's '(1800-luku)') stay bare fi. Swedish glosses in the
+        lexicons and Swedish or Latin runs read fi — the Korp VNSK carries no language spans
+        (declared coarse)"}
+    dating: {posture: dated, note: "every text's text_datefrom/text_dateto on the :structured
+        lane; the seventeen undated texts fall back to the title's own year, decade or century
+        ('(1866)', '(1860-luku)', '(1800-luku)'), and four stay undated (Lönnrot's Valitut
+        teokset, one translation)"}
+    places: {posture: unplaced, note: "VNSK carries no place field (imprint towns and the
+        newspapers' cities stay in the titles' and the title pages' text)"}
+    script: {posture: implied, note: "Latin script; the corpus's word layer is the text"}
