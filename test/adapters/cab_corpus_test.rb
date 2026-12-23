@@ -97,11 +97,19 @@ module Adapters
       refute_match(/[<>]/, text)
     end
 
-    def test_pazand_rides_pal_with_its_own_code_kept
+    # Pazand keeps upstream's own code: ISO's paz is Pankararú, so no
+    # universal codemap row can read it, and the collection's override
+    # places it on the registry's Pazand variety of Middle Persian.
+    def test_pazand_keeps_its_code_and_resolves_to_the_pazand_variety
       block = doc("YtWan").passages.first
-      assert_equal "pal", block.language
-      assert_equal "paz", block.annotations["upstream_language"]
+      assert_equal "paz", block.language
+      assert_nil block.annotations["upstream_language"], "the code itself carries the claim now"
       assert_includes block.text, "[aṇdar. vāc. gōiṇt̰.]"
+      lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"),
+                               overrides_path: File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_overrides.yml"))
+      assert_equal "pal/pazand", lects.resolve("paz", source: "cab-corpus")
+      assert lects.lect("pal/pazand"), "the variety exists in the registry"
+      assert_equal "pal", lects.resolve("pal", source: "cab-corpus"), "the Pahlavi blocks stay bare pal"
     end
 
     def test_a_recurring_block_id_disambiguates_by_occurrence

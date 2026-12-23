@@ -43,10 +43,12 @@ module Nabu
       # One Geldner reference inside @corresp: "#GY28.1" → ["Y", "28.1"].
       GELDNER = /\A#?G([A-Z][A-Za-z]*?)(\d+(?:\.\d+)*)\z/
       # Upstream's block language codes → library codes. Pazand (Middle
-      # Persian in Avestan letters; 4 blocks) has no registry node and rides
-      # pal with its own code kept on the block; "pes" marks only inline
-      # <foreign> words, never a block, but maps to fas should one appear.
-      LANGUAGES = { "av" => "ave", "pal" => "pal", "paz" => "pal", "pes" => "fas" }.freeze
+      # Persian in Avestan letters; 4 blocks) keeps upstream's paz: ISO's
+      # paz is another language (Pankararú), so the collection's override
+      # in config/lect_overrides.yml reads it as the registry's pal/pazand.
+      # "pes" marks only inline <foreign> words, never a block, but maps to
+      # fas should one appear.
+      LANGUAGES = { "av" => "ave", "pal" => "pal", "paz" => "paz", "pes" => "fas" }.freeze
       DEFAULT_LANGUAGE = "ave"
       SKIP_TEXT = %w[note].freeze
       BREAKS = %w[lb br].freeze

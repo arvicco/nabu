@@ -22,8 +22,9 @@ cab-corpus:
   # Alberto Cantera is licensed under Creative Commons Attribution-
   # NonCommercial-ShareAlike 4.0 International" → nc.
   # EXPECT (dry parse of the file of 2026-12-21, 2,480,893 bytes): 58 books
-  # → 58 documents / 17,175 passages (ave 16,062, pal 1,113 — the four
-  # Pazand blocks ride pal with upstream_language paz), 0 errors; 3 empty
+  # → 58 documents / 17,175 passages (ave 16,062, pal 1,109, paz 4 — the
+  # four Pazand blocks keep upstream's paz, read as pal/pazand by the
+  # collection's lect override), 0 errors; 3 empty
   # blocks skipped by rule (17,178 <ab> in the
   # file; upstream's page says 17,177 blocks); 13,456 passages carry a
   # Geldner stanza. Probe `nabu search "ustānazastō"` (Y 28.1) and

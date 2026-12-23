@@ -947,6 +947,15 @@ sources:
     # posture, which declared the variety deliberately unsplit before the
     # registry carried one.)
     pal: { lect: "pal/man", tier: certain }
+  cab-corpus:
+    # The CAB Linguistic Corpus marks four blocks of the Wanant Yašt's
+    # recitation (YtWan2.4a–7a) xml:lang="paz": Pazand, Middle Persian in
+    # Avestan letters — the registry's pal/pazand variety, whose note names
+    # this edition as its consumer. ISO's paz is Pankararú, so no universal
+    # codemap row can carry the fold; the adapter keeps upstream's code and
+    # this row reads it for this collection only. Tier certain: the edition's
+    # own language tag is the claim.
+    paz: { lect: "pal/pazand", tier: certain }
   eebo-tcp:
     # MARC's Romance family code roa marks eleven books in this source, and
     # all eleven are Law French — checked one by one: the Year Books of
