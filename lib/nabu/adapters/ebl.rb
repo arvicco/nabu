@@ -10,8 +10,9 @@ module Nabu
   module Adapters
     # The eBL Fragmentarium adapter (P31-3): the Electronic Babylonian
     # Library's transliterated museum fragments — the Kuyunjik/Babylon
-    # tablet mass behind the ebl.lmu.de Fragmentarium — through the atf
-    # family's eBL-ATF dialect (EblAtfParser).
+    # tablet mass behind the eBL Fragmentarium (ebl.badw.de, formerly
+    # ebl.lmu.de) — through the atf family's eBL-ATF dialect
+    # (EblAtfParser).
     #
     # == Upstream: the citable Zenodo snapshot, honestly 2023-10-18
     #
@@ -23,7 +24,7 @@ module Nabu
     # (the record packages TRANSLITERATED fragments only; the live
     # Fragmentarium had 37,296 at scout time). The record's companion zip is
     # the MIT-licensed retrieval code, not data — never fetched. The
-    # sanctioned refresh channel is the ebl.lmu.de/api/fragments/
+    # sanctioned refresh channel is the ebl.badw.de/api/fragments/
     # retrieve-all endpoint (4-8 min per batch): OWNER-FIRED only,
     # documented in docs/02-sources.md, deliberately never wired.
     #
