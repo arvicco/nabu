@@ -40,7 +40,10 @@ corpus. What you register today is what that surface promises.
   every later request echoes; `DELETE /mcp` ends the session. `PORT` sets the
   port (default 8080), `NABU_MCP_HOST` the bind address (default
   `127.0.0.1`), `NABU_MCP_ALLOWED_ORIGINS` extra browser origins (loopback
-  origins always pass; others get 403). Deliberately omitted: the GET SSE
+  origins always pass; others get 403). Bound to loopback, the server also
+  answers only a `Host` of `localhost`, `127.0.0.1` or `[::1]` (any port;
+  else 403), so a web page that points its own name at the machine (DNS
+  rebinding) is refused; any other bind checks no `Host`. Deliberately omitted: the GET SSE
   stream (405 — the server never initiates messages), SSE responses and
   resumability, authorization, TLS (terminate in front). The exact subset is
   the class comment of `Nabu::MCP::HttpTransport`. A by-hand check:

@@ -322,7 +322,8 @@ module Nabu
         port = Nabu::MCP::HttpServer.port_from(ENV)
         transport = Nabu::MCP::HttpTransport.new(
           server_factory: -> { Nabu::MCP::Server.new(tools: tools, log: log) },
-          allowed_origins: Nabu::MCP::HttpServer.allowed_origins_from(ENV), log: log
+          allowed_origins: Nabu::MCP::HttpServer.allowed_origins_from(ENV),
+          allowed_hosts: Nabu::MCP::HttpServer.allowed_hosts_for(host), log: log
         )
         listener = Nabu::MCP::HttpServer.listen(host: host, port: port)
         log.puts("nabu-mcp: streamable HTTP on http://#{host}:#{listener.local_address.ip_port}" \

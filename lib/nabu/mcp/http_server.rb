@@ -78,6 +78,14 @@ module Nabu
         value.empty? ? DEFAULT_HOST : value
       end
 
+      # The Host names a server bound to +host+ admits: loopback names only
+      # when the bind is loopback (the DNS-rebinding guard, HttpTransport);
+      # nil — no check — for any other bind, which is reached under names
+      # the server cannot know (a container's 0.0.0.0, a LAN address).
+      def self.allowed_hosts_for(host)
+        HttpTransport::LOOPBACK_HOSTS.include?(host.to_s.strip.downcase) ? HttpTransport::LOOPBACK_HOSTS : nil
+      end
+
       # Extra browser origins to admit (NABU_MCP_ALLOWED_ORIGINS, comma-
       # separated); loopback origins always pass (HttpTransport).
       def self.allowed_origins_from(env)
@@ -122,7 +130,8 @@ module Nabu
       def read_request(io)
         method, target, = request_line(io)
         headers = read_headers(io)
-        HttpTransport::Request.new(verb: method, path: target.split("?", 2).first,
+        path, query = target.split("?", 2)
+        HttpTransport::Request.new(verb: method, path: path, query: query.to_s,
                                    headers: headers, body: read_body(io, method, headers))
       end
 
