@@ -1,0 +1,16 @@
+liv4ever:
+  adapter: Nabu::Adapters::Liv4ever
+  adopted: "2026-12-23"
+  axes: [baltic]   # the Finnic sources' current desk (vks, vakk); moves with the Uralic desk
+  wired: false     # until the first real sync is verified
+  sync_policy: manual
+  # liv4ever (tartuNLP; Rikters, Tomingas, Tuisk, Ernštreits, Fishel, ACL
+  # 2022): the Livonian parallel corpus — every digital Livonian text
+  # found in 2021, sentence-aligned with Latvian, Estonian and English.
+  # The library's first Livonian running text. Dataset card and loader
+  # script: CC BY-NC-SA 4.0 → nc. FETCH: four FileFetch downloads from the
+  # Hugging Face dataset pinned at revision 2973fa03 (train/dev/test JSON,
+  # 9.1 MB, and the card). EXPECTED FIRST SYNC (census 2026-12-23): 22
+  # documents (one per split × source block) / 57,716 passages (Livonian
+  # sentences, translations as annotations); 24 pairs without Livonian
+  # skipped by rule.

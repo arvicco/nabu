@@ -113,6 +113,7 @@ module Nabu
       "ko-wikisource-mk" => [Spec.new(key: "modern")],
       "kytexts" => %w[translation_ru translation_en translation_ja].map { |key| Spec.new(key: key) },
       "nivkh-corpus" => [Spec.new(key: "russian_text")],
+      "liv4ever" => [CONLLU_TRANSLATIONS],
       "old-nubian-ud" => [CONLLU_TRANSLATIONS],
       "pathyris-topography" => [Spec.new(key: "translation")],
       "stgall-priscian" => [Spec.new(key: "translation")],

@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 371, lect.size,
+    assert_equal 372, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -686,7 +686,9 @@ class PosturesTest < Minitest::Test
                  "dates (fi, staged fi:old by the works' years): 314→315; " \
                  "ADDED — dates (de, staged de:new by the issues' years): 312→313; skvr ADDED — identity " \
                  "(the place key sets krl/olo/lud/vep/fi, Ingria urj-fin declared coarse) and erab ADDED — " \
-                 "codemap (et, the South Estonian parishes vro → et/vro): 313→315"
+                 "codemap (et, the South Estonian parishes vro → et/vro): 313→315; " \
+                 "ADDED — dates (de, staged de:new by the issues' years): 312→313; liv4ever " \
+                 "ADDED — identity (bare liv): 313→314"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -935,6 +937,7 @@ class PosturesTest < Minitest::Test
     # every work; 1543–1552 stages onto fi:old): 53→54.
     # skvr joins identity (the place key sets the code): 219→220; erab joins
     # codemap (et, its South Estonian parishes vro → et/vro): 41→42.
-    assert_equal({ "dates" => 55, "codemap" => 58, "identity" => 256, "pending" => 2 }, by_posture)
+    # liv4ever joins identity (bare liv — modern written Livonian): 219→220.
+    assert_equal({ "dates" => 55, "codemap" => 58, "identity" => 257, "pending" => 2 }, by_posture)
   end
 end

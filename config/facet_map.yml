@@ -1139,6 +1139,11 @@ sources:
       #                         ("Von Oskar Grosberg.", "Roman von Henryk Sienkiewicz.", "E. W.") —
       #                         on 5–10 % of segments in a sample of 30,065; verbatim OCR, a
       #                         per-ARTICLE claim
+  liv4ever:                   # census 2026-12-23: 22 blocks (the dataset files at revision 2973fa03)
+    fields:
+      genre: genre            # the block's source label verbatim: dictionary 3 · stalte 3 · trilium 3
+      #                         · facebook 3 · esuka 2 · livones.net 2 · jeful 2 · vaari · luule ·
+      #                         satversme · songs — folded onto the kind axis in config/kind_map.yml
   pgp-geniza:                # the PGP document fields (live census over the 7,784 text-bearing
     fields:                   # documents, 2026-11-16 — the axes ride one document per pgpid)
       document_type: genre    # the PGP type: Letter 3,861 · Legal document 2,518 · State document

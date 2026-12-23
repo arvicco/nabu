@@ -2755,6 +2755,24 @@ sources:
     # (the one non-newspaper grain) are rejected, never documents. A
     # whole-source declaration (the delpher-newspapers precedent).
     source_kind: periodical/newspaper
+  liv4ever:        # census 2026-12-23: 22 blocks; upstream's source label per block (the card names each)
+    facet: genre
+    map:
+      "dictionary": lexical                      # 3 — example sentences of the Livonian–Latvian–Estonian
+      #                                            dictionary: words shown in use, a dictionary's own matter
+      "stalte": school                           # 3 — Kōrli Stalte's alphabet book, a primer
+      "luule": literary/poetry                   # 1 — the poetry collection "Ma akūb sīnda vizzõ, tūrska"
+      "trilium": literary/poetry                 # 3 — the Livonian poetry book Trilium
+      "songs": literary/poetry                   # 1 — song lyrics: verse as verse
+      "vaari": scholarly                         # 1 — Eduard Vääri's book on Livonian language and culture
+      "satversme": legal/law                     # 1 — the Constitution of Latvia in Livonian
+      "jeful": periodical/journal                # 2 — abstracts in the Journal of Estonian and Finno-Ugric
+      #                                            Linguistics: the vehicle is the journal
+      "esuka": periodical/journal                # 2 — the same journal under its Estonian name (ESUKA)
+    deliberate:
+      "facebook": "social-media posts of the Livonian Institute and Livonian Days — a channel, not a
+        kind, and the house class list has none for it (3 blocks)"
+      "livones.net": "a web portal's pages on Livonian culture — a channel, not a kind (2 blocks)"
   lnb-newspapers:  # census 2026-12-23: 56,999 issues of five German-language papers of Riga and Libau, 1802–1939
     # The National Library of Latvia's five archives ARE the Baltic German
     # daily press: every document is one issue of a newspaper (Rigasche
