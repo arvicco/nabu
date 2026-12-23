@@ -579,6 +579,10 @@ class LectsTest < Minitest::Test
     # read-only to resolve which anchors hold text in the catalog, so a
     # stage missing from the registry shows before its text arrives; it is
     # board tooling outside the derivation path and writes nothing.
+    # query/word_stages.rb is admitted deliberately: a dictionary word's
+    # stage join keeps only edges along the registry's line of descent
+    # (enm descends from ang), read-only, with the stated relation alone
+    # deciding when the registry is absent.
     # The CLI's callsites are named per carved-out file (cli/), never by a
     # blanket directory entry.
     allowlist = %w[nabu/cli/admin.rb nabu/cli/lect.rb nabu/cli/layer.rb nabu/cli/lexicon.rb
@@ -586,7 +590,7 @@ class LectsTest < Minitest::Test
                    nabu/query/etym.rb nabu/query/search.rb nabu/mcp/tools.rb
                    nabu/rebuild.rb nabu/query/define.rb nabu/query/lect_filter.rb
                    nabu/store/lect_journal.rb nabu/incremental_rebuild.rb
-                   nabu/sync_runner.rb nabu/ops/lect_ladders.rb]
+                   nabu/sync_runner.rb nabu/ops/lect_ladders.rb nabu/query/word_stages.rb]
                 .map { |rel| File.join(lib_root, rel) }
 
     offenders = Dir[File.join(lib_root, "**", "*.rb")]
