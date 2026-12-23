@@ -928,3 +928,50 @@ sources:
     # by the date-band inference where a version carries its work's
     # composition date).
     arc: { lect: "arc:bib", tier: certain }
+  titus-manichaica:
+    # The Middle Persian lane of TITUS's Manichaean corpora is Boyce's
+    # Reader in Manichaean Middle Persian and Parthian and the Manichaean
+    # editions beside it: every pal text there is Manichaean Middle
+    # Persian — the registry's pal/man variety (xmn, kind sociolect; minted
+    # 2026-12-21 with this collection named as its consumer: 209 texts,
+    # 1,425 passages). The edition's own lane label is the claim; this row
+    # transcribes it onto the node — parse-time work, the 2026-10-18
+    # generalization. Tier certain. The other lanes claim their own codes
+    # per passage and stay bare anchors: xpr (Parthian), sog (Sogdian),
+    # oui (the Sermon's Turkic appendix, P. Zieme's Turfan fragments); a
+    # mixed-lane passage claims its predominant lane, the rest riding a
+    # `languages` annotation. (This row replaces the source's identity
+    # posture, which declared the variety deliberately unsplit before the
+    # registry carried one.)
+    pal: { lect: "pal/man", tier: certain }
+  eebo-tcp:
+    # MARC's Romance family code roa marks eleven books in this source, and
+    # all eleven are Law French — checked one by one: the Year Books of
+    # Henry VI, Edward IV and Edward V (six terms), Littleton's Tenures
+    # ("Tenannt en fee simple est celuy"), Natura brevium, the Exposiciones
+    # terminorum legum anglorum, Perkins' Profitable Booke and Davies'
+    # Irish Reports (3,812 passages). Law French is the insular French of
+    # English law, the registry's xno Anglo-Norman, whose band note names
+    # it ("as a fossilized legal register it lingers centuries longer").
+    # Tier certain; roa carries nothing else in eebo-tcp. (This row
+    # replaces the source's identity posture, whose claim stands for the
+    # rest: 97.6% of the corpus declares LANGUSAGE eng, mapped by the
+    # codemap's eng → en alias, staged en:early by date-band inference over
+    # the imprint years; the other foreign-language tails — lat, wel, frm,
+    # fre, dut, spa, iri, ita — claim their MARC codes verbatim, declared
+    # coarse.)
+    roa: { lect: "xno", tier: certain }
+  old-serbian-diac:
+    # The Universal Dependencies Old Serbian treebank (Polomac's DiaC: the
+    # eight oldest charters, 1186–1235) is the consumer the registry's
+    # sr:old stage names in its own note — "the vernacular-based written
+    # language of the medieval Serbian state's charters", first witnessed
+    # by Nemanja's Hilandar charter of 1198, which this dataset holds. The
+    # treebank tags every document srp; without this row the codemap files
+    # them under the modern sr anchor. Ban Kulin's (1189) and Prince Andrej
+    # of Hum's charters stand in the same dataset as the editor's Old
+    # Serbian corpus — the stage note keeps Ban Kulin's charter "prose"
+    # (claimed by three traditions), and the row follows the editor's
+    # corpus rather than splitting it. Tier certain: the source is the
+    # stage's own named consumer.
+    srp: { lect: "sr:old", tier: certain }

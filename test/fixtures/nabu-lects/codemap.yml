@@ -148,9 +148,26 @@ map:
   chi:     zho  # the 639-2/B bibliographic spelling (zho is the /T twin; zh is above)
   mya:     my   # 639-2/T and 639-3 Burmese onto the two-letter anchor
   bur:     my   # the 639-2/B bibliographic spelling (mya is the /T twin)
+  # 2026-12-20: Standard Malay's individual-language code beside its
+  # macrolanguage (the swh shape), and the 639-1 spelling of the new
+  # Tigrinya anchor (the ar → ara mirror).
+  zsm:     ms   # ISO 639-3 Standard Malay (msa and may, the macrolanguage, are above; the WOLD vocabulary emits zsm)
+  ti:      tir  # the 639-1 spelling of Tigrinya (the Beta maṣāḥǝft manuscript catalogue emits ti)
   # Old Hungarian: an ISO 639-3 period code of an anchored language
   # (the oty/omr shape)
   ohu:     hu:old
+  # 2026-12-21, the same shape: ISO 639-3 historical codes that name a
+  # period or a community variety of an anchored language, each the
+  # `iso:` field of the node it lands on.
+  oht:     hit:old    # Old Hittite
+  htx:     hit:mid    # Middle Hittite
+  nei:     hit:neo    # ISO's 'Neo-Hittite' = New Hittite (see the stage note)
+  oar:     arc:old    # Old Aramaic (up to 700 BCE)
+  xmn:     pal/man    # Manichaean Middle Persian
+  # ISO 639-3 Minoan onto the Linear A anchor, which already names the
+  # language (Linear A (Minoan), Glottolog mino1236 'Minoan'): two ISO
+  # codes for one undeciphered language, lab the script-named one.
+  omn:     lab
 
   # 639-2 Syriac, read as the classical literary language: historical text
   # collections use syr in its pre-2007 scope (syc was split out of syr in

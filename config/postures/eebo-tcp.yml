@@ -1,20 +1,7 @@
 sources:
   eebo-tcp:
-    lect:
-      posture: identity
-      note: "en IS the claim and it is TRUE today (P83-1): 97.6% of the
-        corpus declares LANGUSAGE eng (censused ×3,325), mapped through
-        the codemap's eng→en alias; the registry anchor is en (parent
-        enm). The en:early stage mint is APPROVED (owner ruling 2026-08-26,
-        nabu-lects PR #9: en:early [1500, 1700] — the de:early shape,
-        pending owner merge); once the v1.2.0 mint reaches
-        canonical/nabu-lects the en:early staging rides DATE-BAND
-        INFERENCE over the imprint envelopes (the no:old/Menota
-        precedent — no blanket rule), and the registry-fixture sweep
-        happens at that merge, not here. Identity stays the honest
-        declaration meanwhile. The foreign-language minority (lat 1.4%;
-        wel/roa/frm/fre/dut/spa/iri/ita tails) claims its upstream MARC
-        code verbatim — those ride as-is, deliberately coarse"
+    # lect: machine-postured since 2026-12-23 — the roa override in
+    # config/lect_overrides.yml (the Law French books → xno) carries it.
     dating:
       posture: dated
       note: "the BIBLFULL imprint year via MetadataDates :structured —

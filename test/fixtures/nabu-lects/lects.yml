@@ -1553,6 +1553,29 @@ anchors:
     name: Aramaic
     parent: sem
     stages:
+      old: {name: Old Aramaic, band: [null, -700], ord: 5, iso: oar,
+            band_note: "ISO 639-3 reference name: Old Aramaic (up to 700
+                        BCE); the start is left open — Fitzmyer's
+                        periodization opens the stage at 925 BCE, the
+                        earliest datable texts are 9th-century",
+            note: "the language of the Aramaean states of Syria and
+                   upper Mesopotamia before the Assyrian chancery took
+                   Aramaic up: the royal inscriptions of Tell
+                   Fekheriye (the Akkadian–Aramaic bilingual, 9th c.),
+                   Tel Dan, Zakkur of Hamath, the Sefire treaties and
+                   Bar-Rakib of Samʾal (the Samʾalian of the Hadad and
+                   Panamuwa stelae is a debated dialect), with the
+                   Assyrian-era lion weights at the threshold of the
+                   imperial stage (Degen 1969, Altaramäische
+                   Grammatik; Fitzmyer's periodization Old 925–700,
+                   Official 700–200, then Middle, Late, Modern). Deir
+                   ʿAlla's plaster text is contested between Aramaic
+                   and Canaanite and is not claimed here. Corpus: the
+                   Aramaic of Oracc's Neo-Assyrian royal inscriptions
+                   (the Shalmaneser V lion weight BM 91220, 727–722
+                   BCE; a Sargon II seal impression) and the Corpus
+                   Inscriptionum Semiticarum II volumes, held on the
+                   bare anchor"}
       imp: {name: Imperial (Official) Aramaic, band: [-700, -300], ord: 10, iso: arc,
             band_note: "ISO 639-2 reference name: Official Aramaic (700–300 BCE)"}
       bib: {name: Biblical (Qumran) Aramaic, ord: 20}
@@ -1746,6 +1769,49 @@ anchors:
            dates its documents. Consumers: hmml-reading-room (343
            Amharic manuscripts) + betamasaheft-works (22 docs) +
            wold-gawwada donor lines (censused 2026-11-13)"
+
+  # North Ethio-Semitic (Hetzron 1972: Geʿez, Tigre, Tigrinya) carries no
+  # ISO 639-5 code and Glottolog does not recognize it as a node (its
+  # Ethiosemitic holds Geʿez and Tigrinya directly, Tigre under
+  # Tigre-Dahalik), so the pair hangs on sem like gez and amh.
+  tir:
+    name: Tigrinya
+    parent: sem
+    glottocode: tigr1271
+    note: "Ethio-Semitic (South Semitic), the North branch beside
+           Geʿez and Tigre in Hetzron's classification; NOT a
+           descendant of Geʿez — the two are sisters, and Geʿez
+           served as the written and liturgical language of the
+           Tigrinya-speaking highlands. Spoken in highland Eritrea
+           and the Tigray region of Ethiopia; written in the
+           Ethiopic (Gǝʿǝz) script. A written literature of its own
+           is essentially modern (from the 19th c.); earlier written
+           Tigrinya is sparse, and the registry sets no band rather
+           than guess an opening date. Stages unminted: no consumer
+           dates its material. Consumer: betamasaheft-manuscripts
+           (additions and notes quoted in Tigrinya inside the
+           catalogue's Geʿez manuscript records; with Tigre, 116
+           quoted units skipped for want of a node, censused
+           2026-12-20)"
+
+  tig:
+    name: Tigre
+    parent: sem
+    glottocode: tigr1270
+    note: "Ethio-Semitic (South Semitic), North branch beside Geʿez
+           and Tigrinya (Hetzron); Glottolog groups it with Dahalik
+           (dlk) as Tigre-Dahalik, a subgroup the registry leaves
+           prose until a consumer holds Dahalik. NOT a descendant of
+           Geʿez. Spoken in the lowlands and coast of Eritrea and
+           across the border in eastern Sudan; written in the
+           Ethiopic script, with little written use before the 20th
+           century — the classic text collection is Enno Littmann's
+           record of Tigre oral literature (Princeton Expedition to
+           Abyssinia). No band, no stages. Consumer:
+           betamasaheft-manuscripts (Tigre quotations in the
+           catalogue's manuscript records — additions and notes; with
+           Tigrinya, 116 quoted units skipped for want of a node,
+           censused 2026-12-20)"
 
   # ── Egyptian ───────────────────────────────────────────────────────────────
 
@@ -2126,13 +2192,46 @@ anchors:
     band: [-1650, -1180]
     band_note: "conventional Hittitological span, approximate — the Old
                 Kingdom archives to the fall of Ḫattuša"
-    note: "deliberately stage-less: the conventional Old/Middle/New
-           Hittite grid is real, but no consuming source carries
-           per-document stage data to materialize it — CDLI's period
-           facet is one blanket value ('Middle Hittite (ca. 1500-1100
-           BC)', 14,653 of 14,671 hit docs censused 2026-08-21) and
-           TLHdig carries CTH numbers and project sigla only. The
-           stages are a future mint for a consumer that can use them"
+    note: "the stages are the conventional Hittitological grid, which
+           ISO 639-3 codes as three historical languages (oht, htx,
+           nei) beside hit. Minted 2026-12-21 for a consumer that
+           measures its holdings against the ISO 639-3 historical
+           class: the stage iso fields let it read the three codes as
+           slices of the held Hittite rather than as absent languages.
+           They are minted WITHOUT bands: the grid's absolute dates
+           differ between handbooks (the Old/Middle seam is drawn
+           anywhere from c. 1500 to c. 1450 BCE, the Middle/New seam
+           near 1350 BCE), and a text is dated on two separate
+           criteria — its language and its ductus (old, middle or new
+           script, the palaeographic method of Neu and Rüster) — so an
+           Old Hittite composition may survive only in a New Script
+           copy. No consuming source yet carries per-document stage
+           data: CDLI's period facet is one blanket value ('Middle
+           Hittite (ca. 1500-1100 BC)', 14,653 of 14,671 hit docs
+           censused 2026-08-21) and TLHdig carries CTH numbers and
+           project sigla only, so the held corpus stays on the bare
+           anchor until one does"
+    stages:
+      old: {name: Old Hittite, ord: 10, iso: oht,
+            note: "the language of the Old Kingdom (Ḫattušili I,
+                   Muršili I, Telipinu): the Anitta text, the Laws,
+                   the Palace Chronicle, the Telipinu Proclamation,
+                   and the Old Script rituals (KBo 17.1). Archaic
+                   morphology and the old ductus define it"}
+      mid: {name: Middle Hittite, ord: 20, iso: htx,
+            note: "the language of the early Empire before Šuppiluliuma
+                   I (Tudḫaliya I/II to Tudḫaliya III): the Maşat
+                   (Tapikka) letters, the Middle Script instructions
+                   and treaties, the Kaška treaties"}
+      neo: {name: New Hittite, ord: 30, iso: nei,
+            note: "the language of the later Empire, Šuppiluliuma I to
+                   the fall of Ḫattuša (Muršili II's annals and plague
+                   prayers, Ḫattušili III's Apology); most of the
+                   Boğazköy archive is in New Script. ISO 639-3's
+                   reference name for nei is 'Neo-Hittite'; it names
+                   this stage (Hittitology's Junghethitisch), not the
+                   Luwian-speaking Iron Age 'Neo-Hittite' states, whose
+                   inscriptions are hlu"}
 
   xlu:
     name: Cuneiform Luwian
@@ -2373,6 +2472,25 @@ anchors:
   pal:
     name: Middle Persian (Pahlavi)
     parent: peo
+    varieties:
+      man: {name: Manichaean Middle Persian, kind: sociolect, iso: xmn,
+            note: "the Middle Persian of the Manichaean church: Mani's
+                   own Šābuhragān (3rd c.), hymns, homilies and
+                   church-historical texts, preserved chiefly in the
+                   Turfan fragments (Xinjiang, copies of the 8th–10th
+                   c.). The same language as the Zoroastrian Book
+                   Pahlavi, written by a different community in its
+                   own script (Manichaean, ISO 15924 Mani) with a
+                   near-phonetic spelling free of the Aramaic
+                   heterograms — the README's case of a script that is
+                   constitutive of a community, hence a variety, not a
+                   stage. ISO 639-3 codes it apart as xmn. References:
+                   Boyce, A Reader in Manichaean Middle Persian and
+                   Parthian (1975); Durkin-Meisterernst, Dictionary of
+                   Manichaean Middle Persian and Parthian (2004). The
+                   Manichaean Parthian texts belong to xpr. Corpus:
+                   TITUS's edition of Boyce's Reader, the Middle
+                   Persian part (209 texts, 1,425 passages)"}
 
   xpr:
     name: Parthian
@@ -2884,8 +3002,9 @@ anchors:
            standards are the anchors and hbs/sh stays unminted — no
            Serbo-Croatian node, because the premodern record is not one
            lineage: Serbian writing runs through Serbian-recension Church
-           Slavonic (chu:csl/srp, the Miroslav Gospel c. 1186, the
-           Nemanjić charters, Dušan's Code 1349), then Russian Church
+           Slavonic (chu:csl/srp, the Miroslav Gospel c. 1186) beside
+           the vernacular-based language of the Nemanjić charters and
+           Dušan's Code 1349 (sr:old, below), then Russian Church
            Slavonic and the 18th-c. Slavenoserbian mix, to Vuk
            Karadžić's Neo-Štokavian vernacular standard (Srpski rječnik
            1818; the 1847 victory with Daničić) — while Croatian's
@@ -2896,7 +3015,31 @@ anchors:
            the Erlangen manuscript (c. 1720, the oldest large collection
            of South Slavic epic and lyric song, edited by Gesemann 1925)
            and Vuk's collections (Leipzig 1823–24, Vienna 1841–62, the
-           SANU volumes)"
+           SANU volumes). 2026-12-21: the one premodern rung is minted
+           as a stage (the sk/pl shape), sr:old; the Church Slavonic
+           line stays chu:csl/srp"
+    stages:
+      old: {name: Old Serbian, ord: 10,
+            note: "starosrpski: the vernacular-based written language of
+                   the medieval Serbian state's charters, legal and
+                   business writing, beside (and mixed with) the Serbian
+                   recension of Church Slavonic (chu:csl/srp) that
+                   carried liturgy and literature — the two-register
+                   picture of Ivić's history of the Serbian language.
+                   First witness: Stefan Nemanja's founding charter for
+                   Hilandar (1198); the Nemanjić chancery's charters and
+                   letters, the Ragusan correspondence and Dušan's Code
+                   (1349) follow, with the Church Slavonic share varying
+                   by genre. Ban Kulin's charter to Dubrovnik (1189) is
+                   claimed by the Bosnian, Serbian and Croatian
+                   traditions alike and stays prose here. Minted without
+                   a band: the stage's close is drawn variously (the
+                   Ottoman conquest, 1459, or the 17th–18th c. turn to
+                   Russian Church Slavonic and Slavenoserbian). No
+                   Wiktionary or ISO 639-3 code. Consumer: the Universal
+                   Dependencies Old Serbian treebank (UD_Old_Serbian-DiaC,
+                   Polomac; the eight oldest charters, late 12th to early
+                   13th c., lemmatized and morphologically annotated)"}
 
   hr:
     name: Croatian
@@ -4760,14 +4903,18 @@ anchors:
   ms:
     name: Malay
     parent: poz
-    glottocode: mala1479
+    glottocode: stan1306
     note: "ISO 639-1 (the 639-3 macrolanguage code msa aliases
            here). Malayic; attested from the Old Malay inscriptions
            (Sojomerto, Kedukan Bukit, 7th c. — held via the DHARMA
            Nusantara corpus as omy) and, in Jawi, from the
            Terengganu stone (1303). Corpus: ms-wikisource (64
            Leiden/BL manuscript transcriptions — the hikayat and
-           syair court tradition, 62 in Jawi)"
+           syair court tradition, 62 in Jawi). Glottocode corrected
+           2026-12-21 from mala1479 to stan1306 (Standard Malay, ISO
+           zsm, the code the codemap folds here): Glottolog now names
+           mala1479 Central Malay, the spoken lect of ISO zlm (read on
+           glottolog.org 2026-12-21)"
     stages:
       cls: {name: Classical Malay, band: [1300, 1900], ord: 10,
             band_note: "the Jawi literary language from the
