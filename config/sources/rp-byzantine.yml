@@ -1,4 +1,4 @@
-rp-byzantine:   # 02-sources row 610
+rp-byzantine:   # 02-sources row 613
   adapter: Nabu::Adapters::RpByzantine
   adopted: "2026-12-23"
   axes: [biblical]

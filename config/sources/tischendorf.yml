@@ -1,4 +1,4 @@
-tischendorf:   # 02-sources row 611
+tischendorf:   # 02-sources row 614
   adapter: Nabu::Adapters::Tischendorf
   adopted: "2026-12-23"
   axes: [biblical]
