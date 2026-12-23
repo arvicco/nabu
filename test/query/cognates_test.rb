@@ -210,6 +210,27 @@ module Query
                    "chu богъ alone is attestation, not a cross-language meet"
     end
 
+    # A whole book is mostly one-language meets (LUKE: about 164,000 of
+    # 182,000), which can be neither a group nor a suppressed group; building
+    # their witness entries was the larger part of a book's cost. Only the
+    # meets two languages reach get entries.
+    def test_a_one_language_meet_builds_no_witness_entry
+      seed_gospel_verses
+      rebuild!
+      query = cognates
+      built = []
+      original = query.method(:add_witness)
+      query.define_singleton_method(:add_witness) do |slot, row, urn, borrowed, doc_of|
+        built << urn
+        original.call(slot, row, urn, borrowed, doc_of)
+      end
+      result = query.run("nt")
+      assert_equal ["MARK 1.1", "MARK 2.1"], result.groups.map(&:ref)
+      grouped = result.groups.flat_map { |group| group.witnesses.flat_map(&:passage_urns) }
+      assert_equal grouped.sort, built.uniq.sort,
+                   "entries are built for grouped passages only — never MARK 1.2's lone богъ"
+    end
+
     def test_a_loan_meet_is_labeled_with_the_lending_shelf
       seed_gospel_verses
       rebuild!
