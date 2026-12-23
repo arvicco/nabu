@@ -108,10 +108,10 @@ module Store
         end
       end
 
-      announced = /fts governor: passages_fts — level \d+ at \d+ segments, consolidating/
-
-      assert(spy.stages.any? { |label| label.match?(announced) },
-             "the governor announces what it found (got #{spy.stages.inspect})")
+      assert_includes spy.stages, "fulltext index — merging index segments",
+                      "the governor names the lane it merges, without the engine's detail"
+      refute(spy.stages.any? { |label| label.match?(/level \d|passages_fts/) },
+             "the segment detail and the table name stay out of a plain run's lines (#{spy.stages.inspect})")
       refute_empty merge_statements(log), "the relief is positive ('merge', N) chunks"
       assert_equal merge_statements(log).size, governor.relief_chunks
       final = Nabu::Store::FtsStructure.read(@fulltext, :passages_fts)
@@ -120,6 +120,33 @@ module Store
       assert(final.levels.all? { |level| level[:segments].size <= 4 },
              "every level is back under the limit")
       assert_equal 24, @fulltext[:passages_fts].count, "merges never lose a row"
+    end
+
+    # Under --verbose (a reporter carrying the stage guide's explainer) the
+    # engine's detail rides the label in brackets.
+    def test_a_verbose_run_keeps_the_merge_detail_in_brackets
+      create_flood_table
+      stages = []
+      verbose = Nabu::ProgressReporter.new(on_stage: ->(label, _eta) { stages << label }, on_explain: ->(_) {})
+      governor = Indexer::FtsGovernor.new(fulltext: @fulltext, table: :passages_fts, progress: verbose,
+                                          cadence: 1, level_limit: 4, total_limit: 1200)
+      (1..6).each do |id|
+        @fulltext.transaction { @fulltext[:passages_fts].insert(flood_row(id)) }
+        governor.tick!
+      end
+
+      assert(stages.any? do |label|
+        label.match?(/\Afulltext index — merging index segments \[level 0 at \d+ segments\]\z/)
+      end,
+             "got #{stages.inspect}")
+    end
+
+    def test_the_relief_label_names_the_lane_and_the_chunk
+      assert_equal "fulltext index — merging index segments", Indexer.governor_label(:passages_fts)
+      assert_equal "cjk bigram lane — merging index segments, chunk 25",
+                   Indexer.governor_label(:passages_cjk, chunk: 25)
+      assert_equal "passages_x — merging index segments [level 1 at 9 segments]",
+                   Indexer.governor_label(:passages_x, detail: "level 1 at 9 segments")
     end
 
     # rebuild!'s streaming pass holds one wrapping transaction: relief

@@ -1165,7 +1165,17 @@ owner-fired. Three commands, in order, each with what to expect:
    as `fulltext index — merging index segments after passage x of P (in
    source k of N: <slug>)` (the engine's segment detail only under
    `--verbose`), and a lane's merge by its lane (`cjk bigram lane —
-   merging index segments`).
+   merging index segments`). The indexer itself names each source as its
+   passage pass reaches it, and that line fixes the source's position
+   (a source the statistics lack prints the indexer's own line,
+   `fulltext index — passages of <slug>, from passage <n>`). After the
+   passages, each sub-stage announces itself (`fulltext index — after the
+   passages, step k of 16: <name>`: char postings, lemma-table indexes,
+   lemma frequencies, lemma surface forms, the trigram and cjk lanes,
+   character and sign coverage, alignment refs, reflex roots, then the
+   clarify, translations, token-gloss, annotations, gloss-lines and
+   meaning lanes). The same lines name the incremental rebuild's whole
+   index re-derive; a sync's first build of the index stays one line.
    - `verdict: BLOCKED` refuses before the drop and names the blocker: a
      writer (the catalog write window's holder, a fetch lock — a sync or
      trickle runner — or a sync/rebuild/index process with its pid) or a

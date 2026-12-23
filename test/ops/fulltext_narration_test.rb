@@ -16,7 +16,8 @@ module Ops
     Run = N::Run
 
     # Excerpt of the 2026-12-21 full rebuild's run log (Ops::RunLog): the
-    # stage labels as the indexer and the governor wrote them.
+    # stage labels as the indexer and the governor wrote them then (the
+    # governor's lines have since been renamed by lane: governor_label).
     LOG_EXCERPT = <<~LOG
       2026-12-21 18:10:34Z  stage fulltext index — ~4h07m (last run 4h07m)
       2026-12-21 18:10:37Z  done  fulltext index in 3s, 50000 docs
@@ -32,7 +33,10 @@ module Ops
     # The stage labels of the excerpt, in order ("stage <label> — <eta>").
     def labels = LOG_EXCERPT.lines.filter_map { |line| line[/Z  stage (.+) — (?:no estimate|~.+)$/, 1] }
 
-    def governor(table, nth = 0) = labels.grep(/\Afts governor: #{table}/).fetch(nth)
+    # The governor's relief line as the indexer writes it now.
+    def governor(table, **) = Nabu::Store::Indexer.governor_label(table.to_sym, **)
+
+    def source_line(slug, from) = "fulltext index — passages of #{slug}, from passage #{from}"
 
     RUNS = [Run.new(slug: "aed", passages: 3_000), Run.new(slug: "tlhdig", passages: 5_000),
             Run.new(slug: "tiny", passages: 10), Run.new(slug: "wellcome", passages: 2_000)].freeze
@@ -52,8 +56,8 @@ module Ops
 
     def test_the_excerpt_carries_the_labels_the_narration_reads
       assert_equal "fulltext index", labels.first
-      assert_equal "fts governor: passages_fts — level 0 at 9 segments, consolidating", governor("passages_fts")
-      assert_equal "fts governor: passages_cjk — level 0 at 9 segments, consolidating", governor("passages_cjk")
+      assert_equal "fulltext index — merging index segments", governor("passages_fts")
+      assert_equal "cjk bigram lane — merging index segments", governor("passages_cjk")
     end
 
     def test_every_passage_tick_names_its_source_and_position
@@ -116,13 +120,57 @@ module Ops
       progress = narrated(verbose: true)
       progress.stage("fulltext index")
       progress.load_tick(2_000, 0)
-      progress.stage(governor("passages_fts"))
+      progress.stage(governor("passages_fts", detail: "level 0 at 9 segments"))
 
       assert_equal "fulltext index — merging index segments after passage 2,000 of 10,010 (in source 1 of 4: aed) " \
                    "[level 0 at 9 segments]", stages.last
     end
 
-    def test_sources_passed_within_one_batch_each_get_their_line_and_the_last_names_the_post_pass
+    def test_the_indexers_source_lines_open_each_source_at_its_position
+      progress = narrated
+      progress.stage("fulltext index")
+      progress.stage(source_line("aed", "1"))
+      progress.load_tick(2_000, 0)
+      progress.stage(source_line("tlhdig", "3,001"))
+      progress.load_tick(4_000, 0)
+
+      assert_equal ["fulltext index — source 1 of 4: aed, 3,000 passages (library rows 1–3,000 of 10,010)",
+                    "fulltext index — source 2 of 4: tlhdig, 5,000 passages (library rows 3,001–8,000 of 10,010)"],
+                   stages.last(2)
+      ticks = @events.select { |event| event.first == :tick }.map { |event| event[1] }
+      assert_equal [2_000, 3_000, 1_000], ticks, "aed closes on its full count; tlhdig counts from its named row"
+    end
+
+    def test_the_named_source_resumes_after_a_merge
+      progress = narrated
+      progress.stage("fulltext index")
+      progress.stage(source_line("tlhdig", "3,001"))
+      progress.stage(governor("passages_fts"))
+      progress.load_tick(5_000, 0)
+
+      assert_match(/— resumed after the merge\z/, stages.last)
+      assert_equal [:tick, 2_000, 0], @events.last
+    end
+
+    def test_a_source_the_statistics_lack_prints_the_indexers_own_line
+      progress = narrated
+      progress.stage("fulltext index")
+      progress.stage(source_line("newcomer", "1"))
+
+      assert_equal source_line("newcomer", "1"), stages.last
+    end
+
+    def test_without_positions_the_indexers_source_lines_still_name_each_source
+      progress = narrated(runs: -> { [] })
+      progress.stage("fulltext index")
+      progress.stage(source_line("aed", "1"))
+      progress.load_tick(2_000, 0)
+
+      assert_equal source_line("aed", "1"), stages.last
+      assert_equal [:tick, 2_000, 0], @events.last
+    end
+
+    def test_sources_passed_within_one_batch_each_get_their_line
       progress = narrated
       progress.stage("fulltext index")
       progress.load_tick(4_000, 0)
@@ -130,8 +178,7 @@ module Ops
 
       assert_equal ["fulltext index — source 3 of 4: tiny, 10 passages (library rows 8,001–8,010 of 10,010)",
                     "fulltext index — source 4 of 4: wellcome, 2,000 passages (library rows 8,011–10,010 of " \
-                    "10,010); then the char postings, the lemma-table indexes and lemma frequencies (no ticks " \
-                    "until the next stage)"],
+                    "10,010)"],
                    stages.last(2)
       ticks = @events.select { |event| event.first == :tick }.map { |event| event[1] }
       assert_equal [3_000, 1_000, 5_000, 10, 1_990], ticks,
@@ -149,7 +196,7 @@ module Ops
       progress.stage(cjk)
       progress.load_tick(1_515_020, 0)
       progress.stage(governor("passages_cjk"))
-      progress.stage("fts governor: passages_cjk — relief chunk 25")
+      progress.stage(governor("passages_cjk", chunk: 25))
 
       assert_equal [silver, cjk, "cjk bigram lane — merging index segments",
                     "cjk bigram lane — merging index segments, chunk 25"], stages.last(4)

@@ -19,6 +19,21 @@ module Nabu
         FtsGovernor.new(fulltext: fulltext, table: table, progress: progress, ledger: ledger)
       end
 
+      # The governed tables by the lane a reader knows them as.
+      GOVERNED_LANES = { TABLE => "fulltext index", CJK_TABLE => "cjk bigram lane",
+                         TRIGRAM_TABLE => "trigram lane" }.freeze
+
+      # A relief's progress line: the lane being merged, the chunk when the
+      # relief is long, and the engine's +detail+ (the over-limit level or
+      # the total) in brackets — passed only on a --verbose run. An
+      # unknown table is named as itself.
+      def governor_label(table, chunk: nil, detail: nil)
+        label = "#{GOVERNED_LANES.fetch(table.to_sym, table)} — merging index segments"
+        label += ", chunk #{chunk}" if chunk
+        label += " [#{detail}]" if detail
+        label
+      end
+
       # The governor's decision over a decoded FtsStructure::Structure:
       # { level:, segments: } for the FIRST level past +level_limit+,
       # else { total: } when the total passes +total_limit+, else nil.
@@ -97,7 +112,7 @@ module Nabu
         # single-announcement opacity the governor exists to end.
         def relieve!(found)
           pages = pressure_pages(found)
-          label = "fts governor: #{@table} — #{describe(found)}, consolidating"
+          label = Indexer.governor_label(@table, detail: (describe(found) if verbose?))
           return relief_loop(label) unless ledger
 
           Indexer.timed_sync_stage(ledger, @table.to_s, "fts_relief", label, @progress,
@@ -118,7 +133,7 @@ module Nabu
           loop do
             chunks += 1
             if (chunks % 25).zero?
-              @progress&.stage("fts governor: #{@table} — relief chunk #{chunks}")
+              @progress&.stage(Indexer.governor_label(@table, chunk: chunks))
               Indexer.checkpoint_wal!(@fulltext, progress: @progress) unless @fulltext.in_transaction?
             end
             break if Indexer.merge_chunk!(@fulltext, @table) < MERGE_NOOP_LINE
@@ -134,6 +149,13 @@ module Nabu
         def pressure
           @structure = FtsStructure.read(@fulltext, @table)
           Indexer.governor_pressure(@structure, level_limit: @level_limit, total_limit: @total_limit)
+        end
+
+        # A --verbose run: its reporter carries the stage guide's explainer
+        # (ProgressReporter#on_explain is nil on every other run). A
+        # duck-typed reporter without it is a plain run.
+        def verbose?
+          @progress.respond_to?(:on_explain) && !@progress.on_explain.nil?
         end
 
         def pressure_pages(found)

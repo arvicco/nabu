@@ -787,7 +787,7 @@ module Nabu
                                 fuzzy_slugs: @registry.fuzzy_slugs, cjk_slugs: @registry.cjk_slugs,
                                 lemma_tiers: @registry.lemma_tiers,
                                 sign_list: Nabu::SignList.load_default(config: @config),
-                                progress: progress).tap { Store::SourceAggregates.index_rebuilt!(db) }
+                                progress: progress, narrate: true).tap { Store::SourceAggregates.index_rebuilt!(db) }
       end
     end
 
