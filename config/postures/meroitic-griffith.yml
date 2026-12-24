@@ -1,0 +1,14 @@
+sources:
+  meroitic-griffith:
+    # kind: machine-postured — config/kind_map.yml folds the project catalogue's class (genre).
+    lect: {posture: identity, note: "xmr, the registry anchor (Meroitic, band -300..420). Upstream names no
+        stage and the written record is one language; no finer node is claimed"}
+    dating: {posture: undatable, note: "the rows carry no date and the project's catalogue none: Griffith's
+        editions date few texts, and only by reign or style in prose the rows do not keep. Declared, not
+        faked — a per-inscription band would need the REM or FHN datings, which are closed"}
+    places: {posture: named, note: "Griffith's site for each inscription, verbatim (Soba, Naga, Meroë,
+        Karanog, Shablul, Faras, Philae, Buhen, Hamadab …), as metadata place; 'Not stated' (2 rows)
+        names none. No gazetteer ids upstream"}
+    script: {posture: qualified, note: "romanized: the Meroitic cursive and hieroglyphic texts in the
+        project's single Latin transliteration (data/transliteration_map.md — S, X, N for š, ẖ, ne),
+        Griffith's own letters riding beside as griffith_text"}

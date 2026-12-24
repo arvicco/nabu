@@ -75,7 +75,7 @@ The Latin-to-vernacular continuum: CroALa's medieval and neo-Latin opens the des
 
 Documentary corpora at the artifact grain: papyri, the Latin/Greek and Levantine and Sicilian inscription databases, the Continental Celtic, Italic and Tyrsenian editions, ogham stones, Hittite tablets — the shelves where fragment search and findspots earn their keep.
 
-**Members** (56): `aio`, `armepic`, `ashli`, `calfa-inscriptions`, `ceipom`, `ceipp-rongorongo`, `damos`, `dharma-campa`, `dharma-deccan`, `dharma-khmer`, `dharma-nusantara`, `dharma-pyu`, `dharma-tamil`, `dio-epidoc`, `ecg`, `edb`, `edcs`, `edh`, `edr`, `elephantine`, `extrabiblical`, `ig-cyprus`, `iip`, `ircyr`, `irt`, `isicily`, `itant`, `kyprianos`, `latinnow`, `lexlep`, `lexlep-words`, `memis`, `nabu-places`, `nrich-geumseokmun`, `obi-burmese`, `ociana`, `ogham`, `open-etruscan`, `papygreek`, `papyri-ddbdp`, `paramara`, `pathyris-topography`, `pgp-geniza`, `pleiades`, `riig`, `rundata`, `runesdb`, `siddham`, `sigla`, `sii-clean`, `tir`, `tlhdig`, `trismegistos`, `trismegistos-geo`, `ucd`, `usep`
+**Members** (57): `aio`, `armepic`, `ashli`, `calfa-inscriptions`, `ceipom`, `ceipp-rongorongo`, `damos`, `dharma-campa`, `dharma-deccan`, `dharma-khmer`, `dharma-nusantara`, `dharma-pyu`, `dharma-tamil`, `dio-epidoc`, `ecg`, `edb`, `edcs`, `edh`, `edr`, `elephantine`, `extrabiblical`, `ig-cyprus`, `iip`, `ircyr`, `irt`, `isicily`, `itant`, `kyprianos`, `latinnow`, `lexlep`, `lexlep-words`, `memis`, `meroitic-griffith`, `nabu-places`, `nrich-geumseokmun`, `obi-burmese`, `ociana`, `ogham`, `open-etruscan`, `papygreek`, `papyri-ddbdp`, `paramara`, `pathyris-topography`, `pgp-geniza`, `pleiades`, `riig`, `rundata`, `runesdb`, `siddham`, `sigla`, `sii-clean`, `tir`, `tlhdig`, `trismegistos`, `trismegistos-geo`, `ucd`, `usep`
 
 ### slavic
 
@@ -179,7 +179,7 @@ The cuneiform-culture shelves: Oracc and CDLI, ETCSL's Sumerian literature, eBL'
 
 The Egyptian-Coptic continuum: the TLA corpora and word list (tla-hf, aes, aed), the Coptic lexicon with its egy-cop crosswalk, and Coptic Scriptorium.
 
-**Members** (16): `aed`, `aes`, `ccl`, `coptic-scriptorium`, `drat`, `edubba-overlay`, `elephantine`, `jsesh-signs`, `kyprianos`, `paths-colophons`, `pathyris-topography`, `pnm`, `sheneset`, `tla-hf`, `ud`, `unikemet`
+**Members** (17): `aed`, `aes`, `ccl`, `coptic-scriptorium`, `drat`, `edubba-overlay`, `elephantine`, `jsesh-signs`, `kyprianos`, `meroitic-griffith`, `paths-colophons`, `pathyris-topography`, `pnm`, `sheneset`, `tla-hf`, `ud`, `unikemet`
 
 ### iranian
 

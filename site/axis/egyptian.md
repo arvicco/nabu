@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these sixteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these seventeen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
@@ -26,6 +26,7 @@ A source wears every desk it serves — these sixteen answer this desk. Holdings
 | `elephantine` | papyri & ostraca | attribution | wired · manual | 15,539 docs / 69,350 passages |
 | `jsesh-signs` | feature module | attribution | wired · manual | hieroglyph sign data — variants, values and tags on the sign card |
 | `kyprianos` | texts | attribution | wired · manual | 1,766 docs / 13,428 passages |
+| `meroitic-griffith` | inscriptions | attribution | not yet wired | not synced yet |
 | `paths-colophons` | texts | nc | wired · manual | 263 docs / 271 passages |
 | `pathyris-topography` | texts | attribution | wired · manual | 82 docs / 374 passages |
 | `pnm` | texts | attribution | wired · manual | 18,666 docs / 60,478 passages |

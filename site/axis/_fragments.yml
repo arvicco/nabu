@@ -65,6 +65,7 @@ kinds:
   edcs: inscriptions
   ociana: inscriptions
   elephantine: papyri & ostraca
+  meroitic-griffith: inscriptions
   # cuneiform tablet corpora
   tlhdig: tablets
   oracc: tablets

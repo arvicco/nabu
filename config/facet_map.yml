@@ -208,6 +208,12 @@ sources:
       places: place           # annotations (3,343 tokens / 910 distinct lemmas) — mentions
       #                         in the poem, never findspots (the posture says so); the
       #                         widened mining census surfaced them unprojected
+  meroitic-griffith:          # dry parse 2026-12-24: 396 inscriptions
+    fields:
+      genre: genre            # the project catalogue's class (funerary 243 · royal or temple 74 ·
+      #                         document 47 · graffito 25 · not known 7) — folded in kind_map.yml
+      edition: collection     # Griffith's edition the reading comes from (Meroitic Inscriptions I,
+      #                         II, Meroë, Karanòg, the Recueil Champollion, JEA 4, JEA 11)
   hachidaishu:                # dry parse 2026-12-24: 8 anthologies, 9,499 poems
     fields:
       anthology: collection   # upstream's anthology name (Kokinshu … Shinkokinshu), verbatim

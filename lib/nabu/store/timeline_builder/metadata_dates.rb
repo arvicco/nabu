@@ -484,6 +484,8 @@ module Nabu
           #                        admits no reprints), one-year envelope, no class; no place
           #                        column (the publisher rides raw)
           "menota" => :structured,
+          "meroitic-griffith" => :place_only, # Griffith's site for each inscription, verbatim;
+          #                                     upstream carries no date
           "mhdbdb" => :structured, # the project's own composition dates (the header's
           #                          "Entstanden …" note, else its working table's "Datum
           #                          von/bis"), else the edition's imprint year (class edition);

@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 56 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 57 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
@@ -49,6 +49,7 @@ A source wears every desk it serves — these 56 answer this desk. Holdings are 
 | `lexlep` | inscriptions | nc | wired · manual | 494 docs / 570 passages |
 | `lexlep-words` | dictionary | nc | wired · manual | 627 entries |
 | `memis` | inscriptions | attribution | wired · manual | 51 docs / 473 passages |
+| `meroitic-griffith` | inscriptions | attribution | not yet wired | not synced yet |
 | `nabu-places` | feature module | attribution | wired · manual | place-decisions registry — which gazetteer place a source's name denotes |
 | `nrich-geumseokmun` | texts | attribution | wired · manual | 12,479 docs / 248,490 passages |
 | `obi-burmese` | texts | attribution | wired · manual | 1,121 docs / 25,238 passages |

@@ -2206,6 +2206,20 @@ sources:
     # as for the Divan below. A whole-source declaration, the parse-time
     # mapping call.
     source_kind: literary/poetry/lyric
+  meroitic-griffith:   # census 2026-12-24: the project catalogue's class on the 396 open inscriptions
+    # The project's catalogue (data/inscriptions.jsonl) classes every
+    # inscription from Griffith's object description or its opening
+    # formula ("kind_by"); the class rides as the genre facet.
+    facet: genre
+    map:
+      "funerary": funerary                       # 243 — altars, stelae, offering tables; the Isis–Osiris invocation
+      "royal or temple (stela, wall, cartouche, label)": royal  # 74 — cartouches, temple walls and columns,
+      #                                            royal stelae (the Akinidad stela): rulers and temples speaking
+      "document (ostracon, papyrus, wood, vessel)": administrative  # 47 — 46 ostraca and an amphora: lists
+      #                                            of goods and numerals, the paperwork head, bare (no sub fits all)
+      "graffito": mark/graffito                  # 25 — rock and temple graffiti
+    deliberate:
+      "not known": "the catalogue's own unclassified class — no object or formula to class by (7)"
   perseus-farsilit:    # census 2026-12-20: 2 documents — the Divan of Hafez and its English translation
     # No genre field upstream. The source is one known work: the Divan is
     # chiefly ghazals, and the held Persian poetry source folds its ghazals
