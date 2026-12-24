@@ -1,0 +1,5 @@
+issue_id,question,positions,documents,sources
+B_value,Value of fraction sign B,"1/5 (Montecchi 2013, p. 12; Corazza et al. 2021; Younger) vs 1/6 (Schrijver 2014, sect. 4, pp. 31-32 preprint, from KH 7)",KH7; HT27,Corazza et al. 2021; Montecchi 2013; Montecchi 2017a; Schrijver 2014
+D_value,Value of fraction sign D,"1/5 (Younger; Schrijver 2014) vs 1/6 (Montecchi 2012, 2013 p. 12; Corazza et al. 2021); earlier 1/3 (Montecchi 2009, pp. 34-35, later withdrawn)",KH7; HT6; HT115,Montecchi 2009; Montecchi 2013; Schrijver 2014; Corazza et al. 2021
+A303_identity,Identity of logogram A303 (CYP in lineara.xyz),"wheat for most (Schoep; Palmer 1995: emmer; Montecchi 2013 p. 12) vs barley (Uchitel 2002-03, p. 86 n. 13) vs cyperus (Younger reading used by the corpus labels)",HT94; HT100; HT89; HT27; KH7 and all documents with CYP,Palmer 1995; Uchitel 2002-03; Montecchi 2013; Younger 2019
+HT13_J,Damaged J after RE-ZA 5 on HT 13,"a real 1/2 (GORILA reading; sum exceeds KU-RO by 1/2) vs clay break, or 17J reading (Montecchi 2009, pp. 38-39); no reading gives 130J (Schrijver 2014, sect. 2.2.4)",HT13,Montecchi 2009; Schrijver 2014

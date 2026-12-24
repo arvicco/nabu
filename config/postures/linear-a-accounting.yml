@@ -1,0 +1,16 @@
+sources:
+  linear-a-accounting:
+    # kind machine-postured — kind_map.yml source_kind scholarly/commentary (every
+    # record is the edition's commentary on one Linear A document).
+    lect: {posture: identity, note: "eng — the text is the edition's English (summaries and
+        paraphrased claims); the Linear A words in it are its transliterations, untranslated,
+        and the Italian working paraphrase rides as an annotation"}
+    dating: {posture: undatable, note: "the records are a 2026 edition's; the ceramic-phase
+        context (LMIB 1,227 · MMII 26 · MMIIIB 5 …) dates the TABLET described and rides
+        verbatim as metadata, deliberately not projected onto the English record — the
+        tablets' own dates ride the held sigla documents"}
+    places: {posture: unplaced, note: "site and findspot (Haghia Triada 1,036 · Khania 223 ·
+        Phaistos 44 …) locate the TABLET described and ride verbatim as metadata, deliberately
+        not projected onto the record — the held sigla documents carry the sites"}
+    script: {posture: implied, note: "Latin script: English prose with the conventional
+        Linear A transliterations (KU-RO, VIN, *306-TU)"}

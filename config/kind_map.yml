@@ -7206,3 +7206,7 @@ sources:
     map:
       "annals": historiography/annals            # 1 — the Old Tibetan Annals I, year-by-year
       #                                            entries of the court from 650 to 747
+  linear-a-accounting:
+    source_kind: scholarly/commentary   # every record is the edition's commentary on one Linear A
+    #                                     document: summary, paraphrased scholarly claims, the
+    #                                     arithmetic check — never the document's own text

@@ -704,6 +704,7 @@ class PosturesTest < Minitest::Test
                  "hachidaishu ADDED — dates (jpn, the eight " \
                  "anthologies staged by their compilation envelopes through the date band): 390→391; " \
                  "etrulab ADDED — identity (ett, lat for the Latin epitaphs): 391→392"
+                 "linear-a-accounting ADDED — identity eng (the edition's English records): 391→392"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -975,6 +976,7 @@ class PosturesTest < Minitest::Test
     # hachidaishu joins dates (jpn; jpn:emj for the six Heian anthologies,
     # jpn:lmj for the Shinkokinshū, the Senzaishū's 1183–1188 bare): 56→57.
     # etrulab joins identity (ett; lat for the 20 Latin epitaphs): 273→274.
+    # linear-a-accounting joins identity (eng, the edition's English records): 273→274.
     assert_equal({ "dates" => 57, "codemap" => 59, "identity" => 274, "pending" => 2 }, by_posture)
   end
 end
