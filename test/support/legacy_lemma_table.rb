@@ -25,7 +25,9 @@ module LegacyLemmaTable
       String :surface_forms, null: false
       String :tier, null: false
     end
-    fulltext[table].multi_insert(rows.map { |row| row.merge(urn: urns.fetch(row.fetch(:passage_id))) })
+    fulltext[table].multi_insert(rows.map do |row|
+      row.except(:tokens).merge(urn: urns.fetch(row.fetch(:passage_id)))
+    end)
     fulltext.add_index(table, :lemma_folded)
     fulltext.add_index(table, :urn)
     fulltext.add_index(table, :language)

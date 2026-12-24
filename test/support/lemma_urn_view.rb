@@ -20,6 +20,7 @@ module LemmaUrnView
       String :language
       String :surface_forms
       String :tier
+      Integer :tokens
     end
     view[:passage_lemmas].multi_insert(rows.map { |row| row.merge(urn: urns[row.fetch(:passage_id)]) })
     view[:passage_lemmas]

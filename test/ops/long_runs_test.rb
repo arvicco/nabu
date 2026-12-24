@@ -35,12 +35,35 @@ class LongRunsTest < Minitest::Test
     FileUtils.rm_rf(@tmp)
   end
 
+  # The ask rule's pricer, planted: +prices+ maps [kind, scope] (or
+  # :default) to a Price; +calls+ records the asks.
+  class StubPricer
+    attr_reader :calls
+
+    def initialize(prices)
+      @prices = prices
+      @calls = []
+    end
+
+    def price(kind:, scope:, passages: nil)
+      @calls << [kind, scope, passages]
+      @prices.fetch([kind, scope]) { @prices.fetch(:default) }
+    end
+
+    def rates = Nabu::Ops::RunPricing::RateTable.from(nil, today: Date.new(2026, 12, 23))
+  end
+
+  OVER = Nabu::Ops::RunPricing::Price.new(seconds: 3_600.0, note: "first load: measured",
+                                          changes: { "documents" => 10, "passages" => 1_000 })
+  UNDER = Nabu::Ops::RunPricing::Price.new(seconds: 525.0, note: "re-load: the ledger",
+                                           changes: { "documents" => 142 })
+
   def cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(@config.local_dir), alive: ->(pid) { @alive[pid] })
 
   # +backlog+/+index_forecast+ default to "nothing measured" — the test
   # registry is no paced-crawl roster; the priced tests plant both.
   def control(started_by: "owner", ledger: -> {}, spawn_pid: 777, dies_at_birth: false, backlog: ->(_slug) {},
-              index_forecast: ->(_slug, _added) {}, **seams)
+              index_forecast: ->(_slug, _added) {}, pricer: StubPricer.new(default: OVER), **seams)
     spawner = lambda do |script:, args:, log:|
       @spawned << [script, args, log]
       @alive[spawn_pid] = true unless dies_at_birth
@@ -49,7 +72,7 @@ class LongRunsTest < Minitest::Test
     L::Control.new(config: @config, registry: @registry, cards: cards, out: @out, started_by: started_by,
                    spawner: spawner, alive: ->(pid) { @alive.fetch(pid, false) }, sleeper: ->(_) {},
                    signal: ->(sig, pid) { @signals << [sig, pid] }, ledger: ledger, backlog: backlog,
-                   index_forecast: index_forecast, **seams)
+                   index_forecast: index_forecast, pricer: pricer, **seams)
   end
 
   def ledger_with(rows)
@@ -96,48 +119,59 @@ class LongRunsTest < Minitest::Test
     assert L.may_start?("loop", approval: Object.new), "the loop, under a written approval"
   end
 
-  NO_APPROVAL = "long runs are started by the owner; the loop starts one only under the owner's written approval"
+  NO_APPROVAL = "long runs are started by the owner; the loop starts one over the line only under the owner's yes"
 
-  # Without a reason and a limit to ask, the loop's start is refused and
-  # the line says how to ask; nothing is filed.
+  OVER_WHY = "priced 1h, over the 30m line; the phase budget for longer jobs is 0"
+  ASK_WITH = "to ask the owner, repeat the start with --what \"what the job is\" and --follows \"what follows it " \
+             "by itself\": it files a run request"
+
+  # Priced over the line without what the request needs, the loop's start
+  # is refused and the line says how to ask; nothing is filed.
   def test_a_loop_starter_without_an_approval_is_refused_with_one_plain_line
     error = assert_raises(L::Refused) { control(started_by: "loop").start!(kind: "load", scope: "alpha") }
-    assert_equal "#{NO_APPROVAL} — none is in force for load alpha (bin/nabu runs requests lists them) — to ask " \
-                 "the owner, repeat the start with --why \"one line\" and the limit it asks (--hours N; embed and " \
-                 "lemma also --passages, --bytes, --share PCT --of unembedded): it files a numbered request",
-                 error.message
+    assert_equal "#{NO_APPROVAL} — none is answered for load alpha (bin/nabu requests lists them) — " \
+                 "#{OVER_WHY}: #{ASK_WITH}", error.message
     refute_kind_of L::Requested, error
     id = cards.queue!(kind: "load", scope: "alpha", queued_by: "crawl")
     error = assert_raises(L::Refused) { control(started_by: "loop").start_card!(cards.find(id)) }
-    assert_match(/\A#{NO_APPROVAL} — none is in force for load alpha/, error.message)
+    assert_match(/\A#{NO_APPROVAL} — none is answered for load alpha/, error.message)
     assert_empty @spawned
     assert_empty approvals.all, "no request without a reason and a limit"
   end
 
-  # With them, the loop's start files a numbered request — kind, scope,
-  # the price computed now, the limit asked, the reason, where it came
-  # from — and starts nothing; a second start names the waiting one.
-  def test_a_loop_start_with_a_reason_files_a_numbered_request_and_starts_nothing
-    ledger = ledger_with([["load", 240]])
-    ask = L::Request.new(why: "the crawl added 400 payloads", limits: Nabu::Ops::RunApprovals::Limits.new(hours: 2))
-    loop = control(started_by: "loop", terminal: false, ledger: -> { ledger })
+  # With them, the loop's start over the line files a run request named
+  # by its source — every required field: what, follows, why asked (the
+  # rule's words), what it changes, the estimate and its basis, the limit
+  # (3× the price) and why there, who asked — and starts nothing; a second
+  # start names the open one.
+  def test_a_loop_start_with_a_reason_files_a_request_and_starts_nothing
+    ask = L::Request.new(what: "First load of alpha: 10 texts", follows: "a search probe", queue_row: "Q1",
+                         basket: "first-loads")
+    loop = control(started_by: "loop", terminal: false)
     error = assert_raises(L::Requested) { loop.start!(kind: "load", scope: "alpha", request: ask) }
-    assert_match(/\Anot started — no approval in force for load alpha; filed request 1: up to 2h elapsed, price now /,
+    assert_match(/\Anot started — load alpha is over the line; filed run request alpha: estimate ~1h \(first load: /,
                  error.message)
-    assert_match(%r{; the owner answers at a terminal: bin/nabu yes 1 \(or bin/nabu no 1\)\z}, error.message)
-    record = approvals.find("1")
-    assert_equal ["waiting", "load", "alpha", 2.0, "the crawl added 400 payloads", "loop", false],
-                 [record.state, record.kind, record.scope, record.asked.hours, record.why, record.origin.by,
-                  record.origin.terminal]
-    assert_match(/ledger: load/, record.price_note.to_s)
+    assert_match(/; limit 3h elapsed — 3× the estimate of 1h; the run is stopped cleanly there; #{OVER_WHY}; /,
+                 error.message)
+    assert_match(%r{; the owner answers at a terminal: bin/nabu yes alpha \(or bin/nabu no alpha\)\z}, error.message)
+    record = approvals.find("alpha")
+    assert_equal ["asked", "load", "alpha", 10_800.0, "First load of alpha: 10 texts", "a search probe", "Q1",
+                  "loop", false, 3_600.0, OVER_WHY, { "documents" => 10, "passages" => 1_000 }],
+                 [record.state, record.kind, record.scope, record.limit_seconds, record.what, record.follows,
+                  record.queue_row, record.asked.by, record.asked.terminal, record.estimate_seconds, record.why_asked,
+                  record.changes]
+    assert_equal "first load: measured", record.basis
+    assert_match(/\Afirst-loads-\d{4}-\d\d-\d\d\z/, record.basket)
+    assert_equal [1, false], record.priced.values_at("rule_version", "under_line")
+    assert_empty Nabu::Ops::RunApprovals.problems(YAML.safe_load_file(record.path)), "a valid format-3 card"
 
     queued = cards.queue!(kind: "load", scope: "alpha", queued_by: "crawl")
     error = assert_raises(L::Requested) { loop.start_card!(cards.find(queued), request: ask) }
-    assert_match(/\Anot started — request 1 for load alpha already waits for the owner's answer/, error.message)
+    assert_match(/\Anot started — load alpha is already asked as alpha \(asked, asked /, error.message)
     assert_equal 1, approvals.all.size
     assert_empty @spawned
 
-    approvals.answer_yes!("1", started_by: "owner", terminal: true)
+    approvals.answer_yes!("alpha", started_by: "owner", terminal: true)
     loop.start_card!(cards.find(queued))
     assert_equal ["alpha", queued, record.id], @spawned.first[1], "after the yes the loop starts under it"
   end
@@ -508,7 +542,7 @@ class LongRunsTest < Minitest::Test
                                        chdir: project)
 
     refute status.success?
-    assert_match(/trickle:start refused — #{L::OWNER_ONLY}; the loop starts one only under the owner's written/, err)
+    assert_match(/trickle:start refused — #{L::OWNER_ONLY}; the loop starts one over the line only under the /, err)
     refute_path_exists File.join(@config.local_dir, "trickle"), "nothing was spawned"
   end
 
@@ -750,8 +784,8 @@ class LongRunsTest < Minitest::Test
                          streamer: ->(*_argv, &_block) {}, guard: guard, monitor: ->(_) {},
                          finished: L.load_finished(-> { 0 }))
     assert_equal 0, run.run!
-    assert_equal({ ending: "finished", passages: nil, finished: "the load ended succeeded with no backlog" },
-                 guard.ended)
+    assert_equal({ ending: "finished", passages: nil, finished: "the load ended succeeded with no backlog",
+                   exit_status: 0, result: "load alpha done: sync --parse-only (0.0s)" }, guard.ended)
   end
 
   def test_an_unexpected_error_in_a_step_still_closes_the_card_and_the_approval_entry
@@ -763,7 +797,9 @@ class LongRunsTest < Minitest::Test
     assert_equal ["finished", 1,
                   "load alpha did NOT complete during sync --parse-only (IOError: closed stream) (0.0s)"],
                  card.finished.values_at(:state, :exit_status, :result)
-    assert_equal({ ending: "finished", passages: nil, finished: nil }, guard.ended)
+    assert_equal({ ending: "finished", passages: nil, finished: nil, exit_status: 1,
+                   result: "load alpha did NOT complete during sync --parse-only (IOError: closed stream) (0.0s)" },
+                 guard.ended, "the run's exit status and result line reach the request: it ends failed")
     assert_match(/^2026-11-29T00:00:00Z END load alpha did NOT complete/, @out.string)
 
     streamer = ->(*_argv, &_block) { raise Interrupt }
@@ -939,70 +975,72 @@ class LongRunsTest < Minitest::Test
                                 alive: ->(pid) { @alive.fetch(pid, false) })
   end
 
-  def approve(kind: "load", scope: "alpha", words: "load alpha when it has fetched", **limits)
-    approvals.approve!(kind: kind, scope: scope, limits: Nabu::Ops::RunApprovals::Limits.new(**limits),
-                       words: words, price_seconds: nil, price_note: nil, started_by: "owner")
+  # An answered request (the owner's yes) the loop may start under;
+  # returns its name.
+  def approve(kind: "load", scope: "alpha", words: "load alpha when it has fetched", hours: 10, **limits)
+    RunRequestSeed.answered!(approvals, kind: kind, scope: scope, hours: hours, words: words,
+                                        limits: limits.empty? ? nil : Nabu::Ops::RunApprovals::Limits.new(**limits))
   end
+
+  def request_id(name) = approvals.find(name).id
 
   def loop_control(**seams) = control(started_by: "loop", **seams)
 
-  def test_the_loop_starts_a_run_under_a_matching_approval_and_the_card_names_it
-    id = approve(hours: 1)
+  def test_the_loop_starts_a_run_under_an_answered_request_and_the_card_names_it
+    id = request_id(approve(hours: 1))
     loop_control.start!(kind: "load", scope: "alpha")
     script, args, = @spawned.first
     assert_equal L::LOAD_SCRIPT, script
     card = cards.find(args[1])
-    assert_equal ["alpha", card.id, id], args, "the child gets the approval to hold the run to"
+    assert_equal ["alpha", card.id, id], args, "the child gets the request to hold the run to"
     assert_equal ["loop", id], [card.started_by, card.approval]
-    assert_match(/^under approval #{id}: up to 1h elapsed in all$/, @out.string)
+    assert_match(/^under request alpha: up to 1h elapsed in all$/, @out.string)
   end
 
   def test_a_wider_or_other_scope_is_refused
     approve(hours: 1)
     error = assert_raises(L::Refused) { loop_control.start!(kind: "load", scope: "beta") }
-    assert_equal "#{NO_APPROVAL} — none is in force for load beta; the load approvals in force cover alpha only " \
-                 "(another scope needs its own approval) — to ask the owner, repeat the start with --why " \
-                 "\"one line\" and the limit it asks (--hours N; embed and lemma also --passages, --bytes, " \
-                 "--share PCT --of " \
-                 "unembedded): it files a numbered request", error.message
+    assert_equal "#{NO_APPROVAL} — none is answered for load beta (bin/nabu requests lists them) — #{OVER_WHY}: " \
+                 "#{ASK_WITH}", error.message
     error = assert_raises(L::Refused) { loop_control.start!(kind: "crawl", scope: "alpha") }
-    assert_match(/none is in force for crawl alpha/, error.message, "another kind needs its own approval")
+    assert_match(/none is answered for crawl alpha/, error.message, "another kind needs its own request")
     assert_empty @spawned
   end
 
   def test_a_run_priced_past_the_hours_left_is_refused
-    id = approve(hours: 0.05)
+    approve(hours: 0.05)
     ledger = scalable_ledger
     error = assert_raises(L::Refused) do
       loop_control(ledger: -> { ledger }, **scaled_seams).start!(kind: "load", scope: "alpha")
     end
-    assert_match(/\Aapproval #{id}: the run is priced ~5m30s \(ledger: load .*\), /, error.message)
+    assert_match(/\Arequest alpha: the run is priced ~5m30s \(ledger: load .*\), /, error.message)
     assert_match(/, more than the 3m its hours limit leaves\z/, error.message)
     assert_empty @spawned
     assert_empty cards.all, "a refusal writes no card"
   end
 
-  def test_a_spent_revoked_or_busy_approval_is_refused
-    id = approve(hours: 1)
-    approvals.begin_run!(id, run_id: "r1", pid: 4242)
+  def test_a_busy_ended_or_cancelled_request_is_refused
+    name = approve(hours: 1)
+    approvals.begin_run!(name, run_id: "r1", pid: 4242)
     @alive[4242] = true
-    assert_match(/\Aapproval #{id} already has a live run \(r1, pid 4242\)\z/,
+    assert_match(/\Arequest alpha already has a live run \(r1, pid 4242\)\z/,
                  assert_raises(L::Refused) { loop_control.start!(kind: "load", scope: "alpha") }.message)
-    approvals.end_run!(id, run_id: "r1", ending: "finished", seconds: 3600, bytes: nil, passages: nil)
+    approvals.end_run!(name, run_id: "r1", ending: "finished", seconds: 600, bytes: nil, passages: nil,
+                             exit_status: 0, result: "load alpha done")
     error = assert_raises(L::Refused) { loop_control.start!(kind: "load", scope: "alpha") }
-    assert_match(/\A#{NO_APPROVAL} — approval 1 of load alpha closed on \d{4}-\d\d-\d\d: its hours limit is spent /,
+    assert_match(/\A#{NO_APPROVAL} — the last request for load alpha, alpha, ended on \d{4}-\d\d-\d\d: succeeded /,
                  error.message)
-    assert_equal "closed", approvals.find(id).state, "a spent limit closes the approval by itself"
+    assert_equal "ended", approvals.find(name).state, "a request is one job: its run's end ends it"
 
     other = approve(hours: 1)
-    approvals.revoke!(other, started_by: "owner")
-    assert_match(/\A#{NO_APPROVAL} — the approval of load alpha was revoked \(#{other}\) — to ask the owner/,
+    approvals.answer_no!(other, started_by: "owner", terminal: true)
+    assert_match(/\A#{NO_APPROVAL} — the last request for load alpha, alpha-2, ended on .*: cancelled /,
                  assert_raises(L::Refused) { loop_control.start!(kind: "load", scope: "alpha") }.message)
     assert_empty @spawned
   end
 
   def test_the_loop_starts_a_queued_card_under_a_load_approval
-    id = approve(hours: 2)
+    id = request_id(approve(hours: 2))
     queued = cards.queue!(kind: "load", scope: "alpha", queued_by: "crawl run X: +2 held")
     loop_control.start_card!(cards.find(queued))
     assert_equal ["alpha", queued, id], @spawned.first[1]
@@ -1011,30 +1049,113 @@ class LongRunsTest < Minitest::Test
   def test_the_owner_s_starts_are_unchanged_by_approvals
     approve(hours: 0.01)
     ledger = ledger_with([["load", 240]])
-    control(ledger: -> { ledger }).start!(kind: "load", scope: "alpha")
+    pricer = StubPricer.new(default: OVER)
+    control(ledger: -> { ledger }, pricer: pricer).start!(kind: "load", scope: "alpha")
     assert_equal 2, @spawned.first[1].size, "no approval is handed to the owner's run"
     assert_nil cards.all.first.approval
+    assert_empty pricer.calls, "the owner at a terminal is never asked, nor priced by the rule"
   end
 
-  def test_only_the_owner_approves
-    error = assert_raises(L::Refused) do
-      loop_control.approve!(kind: "load", scope: "alpha", limits: Nabu::Ops::RunApprovals::Limits.new(hours: 1),
-                            words: "go")
-    end
-    assert_equal Nabu::Ops::RunApprovals::OWNER_ONLY, error.message
-    assert_empty approvals.all
+  # -- the ask rule (RunPricing) -----------------------------------------------------
 
-    id = control.approve!(kind: "load", scope: "alpha", limits: Nabu::Ops::RunApprovals::Limits.new(hours: 2),
-                          words: "Load alpha, two hours at most.")
-    approval = approvals.find(id)
-    assert_equal ["Load alpha, two hours at most.", "unpriced — the ledger holds no load timing for alpha"],
-                 [approval.words, approval.price_note]
-    assert_match(/^approved load alpha \(#{id}\): up to 2h elapsed — approval 1$/, @out.string)
-    assert_match(%r{; cancel: bin/nabu no 1$}, @out.string)
-    assert_equal ["owner", true], [approval.origin.by, approval.origin.terminal]
-    assert_match(/unknown source: nope/, assert_raises(L::Refused) do
-      control.approve!(kind: "load", scope: "nope", limits: Nabu::Ops::RunApprovals::Limits.new(hours: 1), words: "x")
-    end.message)
+  # Priced under the line, the loop's start runs as its own: no request
+  # filed, the run card carrying the rule's price, the child handed a
+  # transient limit (3× the price, floored and rounded up).
+  def test_a_loop_start_priced_under_the_line_starts_unasked_under_a_transient_limit
+    loop_control(pricer: StubPricer.new(default: UNDER)).start!(kind: "load", scope: "alpha")
+    script, args, = @spawned.first
+    assert_equal L::LOAD_SCRIPT, script
+    assert_equal ["alpha", args[1], "limit:1800"], args
+    card = cards.find(args[1])
+    assert_equal ["loop", 525.0, "re-load: the ledger", nil],
+                 [card.started_by, card.price_seconds, card.price_note, card.approval]
+    assert_match(/^not asked — priced under the line \(~8m45s\); stopped cleanly at its limit, 30m$/, @out.string)
+    assert_empty approvals.all, "no request is filed for a run under the line"
+  end
+
+  def test_a_caller_s_hours_over_three_times_the_price_are_refused
+    ask = L::Request.new(what: "w", follows: "f", limits: Nabu::Ops::RunApprovals::Limits.new(hours: 2))
+    error = assert_raises(L::Refused) do
+      loop_control(pricer: StubPricer.new(default: UNDER)).start!(kind: "load", scope: "alpha", request: ask)
+    end
+    assert_equal "load alpha: the limit may be at most 3× the price (~8m45s → 30m); --hours 2 is over it",
+                 error.message
+    assert_empty @spawned
+    low = L::Request.new(what: "w", follows: "f", limits: Nabu::Ops::RunApprovals::Limits.new(hours: 0.25))
+    loop_control(pricer: StubPricer.new(default: UNDER)).start!(kind: "load", scope: "alpha", request: low)
+    assert_equal "limit:900", @spawned.last[1].last, "a lower limit is the caller's to give"
+    assert_raises(L::Requested) { loop_control.start!(kind: "load", scope: "beta", request: ask) }
+    assert_equal 7_200.0, approvals.find("beta").limit_seconds, "2h is under 3× an hour's price"
+  end
+
+  # A job with no price (a command kind with no rate on record) always
+  # asks, and its limit is the caller's.
+  def test_a_job_with_no_price_always_asks_and_needs_the_caller_s_limit
+    none = Nabu::Ops::RunPricing::Price.new(seconds: nil,
+                                            note: "no rate of this kind on record — asked whatever its size")
+    loop = loop_control(pricer: StubPricer.new(default: none))
+    error = assert_raises(L::Refused) do
+      loop.start!(kind: "reuse", scope: "alpha", request: L::Request.new(what: "w", follows: "f"))
+    end
+    assert_match(/— no rate of this kind on record — asked whatever its size: to ask the owner, repeat the start /,
+                 error.message)
+    assert_match(/with --hours N \(no price to take 3x of\): it files a run request\z/, error.message)
+    ask = L::Request.new(what: "w", follows: "f", limits: Nabu::Ops::RunApprovals::Limits.new(hours: 1))
+    assert_raises(L::Requested) { loop.start!(kind: "reuse", scope: "alpha", request: ask) }
+    card = approvals.find("reuse-alpha")
+    assert_equal [nil, 3_600.0], [card.estimate_seconds, card.limit_seconds]
+  end
+
+  # THE TREEBANK LOAD: the request filed for it asked two hours on a
+  # builder's guess while the ledger said 1m41s for its load stage. Priced
+  # by the box's own pricer from the ledger, the loop's start runs without
+  # asking, its limit 3× the price — and a guessed 2h is refused.
+  def test_the_treebank_load_cannot_be_asked_on_a_builders_guess
+    @registry["ud"] = Entry.new("ud", false, Object.new)
+    ledger = Nabu::Store::Ledger.open!(File.join(@tmp, "history.sqlite3"))
+    [["load", 101.21, 107], ["index_slice", 21.2, nil], ["fts_append", 21.2, 1972],
+     ["lemma_rollups", 8.44, nil]].each do |stage, seconds, rows|
+      Nabu::Store::StageTimings.record!(ledger, kind: "sync", scope: "ud", stage: stage, seconds: seconds, rows: rows)
+    end
+    measure = Nabu::Ops::RunPricing::Measure.new(documents: 142, sampled: 142, parse_seconds_sampled: 30.0,
+                                                 passages_sampled: 84_588)
+    pricer = Nabu::Ops::RunPricing::Pricer.new(config: @config, registry: @registry, ledger: -> { ledger },
+                                               sample: ->(_slug) { measure }, backlog: ->(_slug) {})
+    guess = L::Request.new(what: "the treebank load", follows: "nothing",
+                           limits: Nabu::Ops::RunApprovals::Limits.new(hours: 2))
+    error = assert_raises(L::Refused) do
+      loop_control(pricer: pricer).start!(kind: "load", scope: "ud", request: guess)
+    end
+    assert_match(/\Aload ud: the limit may be at most 3× the price \(~2m4\ds → 15m\); --hours 2 is over it\z/,
+                 error.message)
+    loop_control(pricer: pricer).start!(kind: "load", scope: "ud")
+    assert_equal "limit:900", @spawned.last[1].last
+    assert_empty approvals.all, "never filed"
+  end
+
+  # The detached child's guard: a request's id begins the request's
+  # Guard; "limit:SECONDS" a transient one that writes nothing.
+  def test_the_child_holds_an_unasked_run_to_a_transient_limit
+    guard = L.guard_for(@config, "load", "alpha", "card", "limit:1800")
+    assert guard.transient?
+    assert_equal 1800.0, guard.allotted.seconds
+    assert_nil L.guard_for(@config, "load", "alpha", "card", nil)
+    now = 0.0
+    transient = Nabu::Ops::RunApprovals::Guard.transient(
+      allotted: Nabu::Ops::RunApprovals::Budget.new(seconds: 1800, passages: nil, bytes: nil), clock: -> { now }
+    )
+    assert_nil transient.check
+    now = 1800.0
+    assert_equal "limit reached — hours: this run's 30m under the loop's own limit (3x its price) is spent",
+                 transient.check
+    transient.finish!(ending: "stopped", exit_status: 0, result: "x")
+    refute Dir.exist?(Nabu::Ops::RunApprovals.dir(@config.local_dir)), "a transient guard writes nothing"
+  end
+
+  # `runs approve` is gone: the owner's own start needs no approval, and
+  # the loop's ask is a request the owner answers.
+  def test_the_control_surface_writes_no_approval
+    refute_respond_to control, :approve!
   end
 
   # -- the command kinds: embed, lemma, reuse, maintain ----------------------------
@@ -1110,6 +1231,7 @@ class LongRunsTest < Minitest::Test
     ledger = embed_ledger
     loop_control(ledger: -> { ledger }, measure: census).start!(kind: "embed", scope: "corpus")
     approval = approvals.find(id)
+    id = approval.id
     assert_equal 600, approval.whole.value
     assert_equal 60, approval.passage_limit
     card = cards.find(@spawned.first[1][2])
@@ -1178,7 +1300,7 @@ class LongRunsTest < Minitest::Test
     run, card = step_run(kind: "embed", steps: L.command_steps("embed", "corpus"), guard: guard,
                          streamer: streamer, interrupts: interrupts)
     assert_equal 0, run.run!
-    reason = "limit reached — hours: this run's 1h under approval #{id} is spent"
+    reason = "limit reached — hours: this run's 1h under request #{id} is spent"
     assert_equal [:int], interrupts, "the run interrupts its own step once"
     assert_equal ["stopped", 0, "embed corpus stopped at its limit during embed — #{reason} (0.0s)"],
                  card.finished.values_at(:state, :exit_status, :result)
@@ -1207,7 +1329,7 @@ class LongRunsTest < Minitest::Test
     assert_equal 1_200, approvals.find(id).runs.first.spent_bytes
   end
 
-  def test_a_run_that_processed_its_passages_allotment_ends_stopped_and_a_restart_gets_the_rest
+  def test_a_run_that_processed_its_passages_allotment_ends_stopped_and_its_request_with_it
     id = approve(kind: "embed", scope: "corpus", passages: 100)
     clock = [0.0]
     guard = guarded(id, run_id: "r1", clock: clock)
@@ -1219,9 +1341,9 @@ class LongRunsTest < Minitest::Test
     assert_equal "stopped", card.finished[:state]
     assert_match(/\Aembed corpus stopped at its limit — limit reached — passages: 100 of this run's 100 /,
                  card.finished[:result])
-    assert_match(/ under approval #{id}; done: embed — last: embedded 100 passages/, card.finished[:result])
-    assert_equal 100, approvals.find(id).runs.first.passages
-    assert_match(/its passages limit is spent \(100 of 100\)/,
+    assert_match(/ under request #{id}; done: embed — last: embedded 100 passages/, card.finished[:result])
+    assert_equal([100, "stopped"], approvals.find(id).then { |request| [request.runs.first.passages, request.outcome] })
+    assert_match(/\Aembed-corpus ended on \d{4}-\d\d-\d\d: stopped\z/,
                  assert_raises(Nabu::Ops::RunApprovals::Refused) { guarded(id, run_id: "r2", clock: clock) }.message)
 
     id = approve(kind: "lemma", scope: "lat", passages: 100)
@@ -1231,7 +1353,7 @@ class LongRunsTest < Minitest::Test
                          guard: guard, streamer: streamer)
     run.run!
     assert_equal "finished", card.finished[:state], "a run that ran out of work before its allotment finished"
-    assert_equal 70, guarded(id, run_id: "l2", clock: clock).passages, "the restart gets what is left"
+    assert_equal "succeeded", approvals.find(id).outcome, "the job is done: the request ended with its run"
   end
 
   # -- ruling (3): a finished approved crawl loads what it fetched -----------------

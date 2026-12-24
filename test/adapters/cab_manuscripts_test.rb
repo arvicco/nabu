@@ -85,6 +85,29 @@ module Adapters
       assert block("vishtasp.5010", "VytVrS0Intro.a").text.start_with?("[...] ŠM")
     end
 
+    # Pazand (Middle Persian in Avestan letters) keeps upstream's paz — the
+    # cab-corpus fold, read as pal/pazand by this source's lect override —
+    # unless the block is written wholly in Pahlavi transliteration
+    # (capital heterograms, ʾ-bearing words: lʾspyk), which upstream also
+    # tags paz on a few nērangs: that block is Pahlavi. Runtime-edited real
+    # bytes (no fixture manuscript carries a paz block).
+    def test_pazand_keeps_paz_and_a_block_in_pahlavi_transliteration_is_pal
+      xml = manuscript("yasna/0005")
+            .sub('xml:id="Y0.6a"', 'xml:id="Y0.6a" xml:lang="paz"')
+            .sub(/(xml:id="Y0\.5Nerang\.a"[^>]*)xml:lang="pal"/, '\1xml:lang="paz"')
+      _number, blocks = Nabu::Adapters::CabManuscriptParser.new.parse(xml, label: "edited")
+      pazand = blocks.find { |b| b.id == "Y0.6a" }
+      assert_equal "paz", pazand.upstream_language, "the edit must hit"
+      assert_equal "paz", pazand.language
+      pahlavi = blocks.find { |b| b.id == "Y0.5Nerang.a" }
+      assert_equal "paz", pahlavi.upstream_language, "the edit must hit"
+      assert_equal "2 ḆYN lʾs-1 bgwptn'", pahlavi.text
+      assert_equal "pal", pahlavi.language
+      lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"),
+                               overrides_path: File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_overrides.yml"))
+      assert_equal "pal/pazand", lects.resolve("paz", source: "cab-manuscripts")
+    end
+
     def test_new_persian_rides_fas_with_its_code_kept
       persian = block("yasna.0005", "Y0Intro.b")
       assert_equal "fas", persian.language

@@ -300,6 +300,9 @@ map:
   cop-lyc: cop/lyc
   cop-oxy: cop/oxy
   cop-fay: cop/fay
+  # Wiktionary's etymology-only Baltic German (parent de) onto de's
+  # regional variety (2026-12-23; the grc-att shape)
+  de-bal:  de/balt
 
   # Chinese: two stages and the register ISO coded as their sibling
   och:     zho:old

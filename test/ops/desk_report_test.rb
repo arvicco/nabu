@@ -59,10 +59,9 @@ module Ops
       end
     end
 
-    def report(drafts: -> { listing }, runner: self.runner, repos: [repo], complete: ->(_kind, _scope) { false },
-               target: nil, alive: ->(_pid) { false })
+    def report(drafts: -> { listing }, runner: self.runner, repos: [repo], target: nil, alive: ->(_pid) { false })
       D.new(boards_dir: @boards, local_dir: @local, ledger_path: @ledger, backup_target: target, repos: repos,
-            drafts: drafts, runner: runner, alive: alive, complete: complete, clock: -> { NOW }).run
+            drafts: drafts, runner: runner, alive: alive, clock: -> { NOW }).run
     end
 
     def repo = D::Repo.new(name: "arvicco/nabu", checkout: @checkout)
@@ -89,7 +88,7 @@ module Ops
         refute_empty line.source
         assert line.to_s.start_with?(STAMP), line.to_s
       end
-      assert_equal %w[drafts prs approvals decisions backup], lines.map(&:section).uniq
+      assert_equal %w[drafts prs requests decisions backup], lines.map(&:section).uniq
     end
 
     # -- drafts -------------------------------------------------------------------------
@@ -155,86 +154,32 @@ module Ops
                     "#1 \"T\" (branch phase-9) · u"], texts
     end
 
-    # -- run approvals ----------------------------------------------------------------------
+    # -- run requests -----------------------------------------------------------------------
 
-    def approvals = A.new(dir: A.dir(@local), now: -> { NOW }, alive: ->(_pid) { false })
+    def requests = A.new(dir: A.dir(@local), now: -> { NOW }, alive: ->(pid) { pid == 4242 }, register: nil)
 
-    def approve(kind, scope)
-      approvals.approve!(kind: kind, scope: scope, limits: A::Limits.new(hours: 2), words: "go ahead",
-                         price_seconds: 600.0, price_note: "ledger", started_by: "owner")
+    def test_asked_answered_and_running_requests_one_line_each_then_the_ended_count
+      RunRequestSeed.ask!(requests, kind: "load", scope: "skvr",
+                                    what: "First load of the Old Poems of the Finnish People (SKVR): 89,247 songs.",
+                                    estimate_seconds: 1980.0)
+      RunRequestSeed.answered!(requests, kind: "load", scope: "vnsk", hours: 1)
+      running = RunRequestSeed.answered!(requests, kind: "crawl", scope: "lexicon", hours: 3)
+      requests.begin_run!(running, run_id: "r1", pid: 4242, log: "/runs/r1.log")
+      RunRequestSeed.ask!(requests, kind: "load", scope: "ud")
+      requests.withdraw!("ud", reason: "moot", started_by: "loop", terminal: false)
+      assert_equal ["skvr — first load of the Old Poems of the Finnish People · estimate ~33m · limit 2h · " \
+                    "bin/nabu yes skvr",
+                    "vnsk — answered, not started · limit 1h",
+                    "crawl-lexicon — running 0s · limit 3h · log /runs/r1.log",
+                    "1 run request(s) ended on record (no gate marked yet)"],
+                   section(report.lines, "requests")
     end
 
-    # The section's idle / stopped notes, past the one list's lines.
-    def owed(texts) = texts.select { |text| text.start_with?("approval ") || text.end_with?("none idle or stopped") }
-
-    def run_under(id, run_id, ending)
-      approvals.begin_run!(id, run_id: run_id, pid: 4242)
-      approvals.end_run!(id, run_id: run_id, ending: ending, seconds: 60, bytes: nil, passages: nil)
-    end
-
-    def test_idle_and_stopped_approvals_are_listed_finished_revoked_and_complete_are_not
-      idle = approve("crawl", "alpha")
-      stopped = approve("load", "beta")
-      run_under(stopped, "r1", "stopped")
-      finished = approve("load", "gamma")
-      run_under(finished, "r2", "finished")
-      revoked = approve("crawl", "delta")
-      approvals.revoke!(revoked, started_by: "owner")
-      approve("crawl", "done-scope")
-      unsettled = approve("embed", "corpus")
-      approvals.begin_run!(unsettled, run_id: "r3", pid: 4242)
-
-      complete = ->(kind, scope) { kind == "crawl" && scope == "done-scope" }
-      listed = section(report(complete: complete).lines, "approvals")
-      # The one list first, under its three headings, one line a record.
-      assert_equal ["waiting for the owner's answer: none", "in force: 5"], listed.first(2)
-      assert_includes listed, "closed since the owner last looked (no marker yet — every closed one): 1"
-      assert(listed.any? { |text| text.start_with?("4  crawl delta — closed 2026-12-20: revoked by the owner · ") })
-      texts = owed(listed)
-      assert_equal 3, texts.size, texts.inspect
-      assert_includes texts, "approval #{unsettled} (embed corpus) is in force; its last run r3 died " \
-                             "(not yet settled) and none is live"
-      assert_includes texts, "approval #{idle} (crawl alpha) is in force and no run has started under it"
-      assert_includes texts, "approval #{stopped} (load beta) is in force; its last run r1 ended stopped on " \
-                             "2026-12-20 and none is live"
-    end
-
-    # 2026-12-20: the Arabic lexicon crawl was restarted under a NEW
-    # approval a minute before; the desk read the older approval of the
-    # same scope, saw its last run stopped, and said "none is live" while
-    # the crawl ran. A live run of the same kind and scope — under any
-    # approval, or a roster card with none — answers for every approval of
-    # that scope.
-    def test_a_live_run_of_the_same_scope_silences_an_older_approval
-      live_pid = 777
-      alive = ->(pid) { pid == live_pid }
-      store = A.new(dir: A.dir(@local), now: -> { NOW }, alive: alive)
-      older = approve("crawl", "lexicon")
-      run_under(older, "r1", "stopped")
-      newer = approve("crawl", "lexicon")
-      store.begin_run!(newer, run_id: "r2", pid: live_pid)
-      carded = approve("crawl", "roster-only")
-      run_under(carded, "r3", "stopped")
-      cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(@local), now: -> { NOW }, alive: alive)
-      cards.start!(kind: "crawl", scope: "roster-only", pid: live_pid, started_by: "loop")
-      lone = approve("crawl", "quiet")
-      run_under(lone, "r4", "stopped")
-
-      texts = owed(section(report(alive: alive).lines, "approvals"))
-      assert_equal ["approval #{lone} (crawl quiet) is in force; its last run r4 ended stopped on 2026-12-20 " \
-                    "and none is live"], texts
-    end
-
-    def test_no_approvals_directory_and_nothing_owed_say_so
-      assert_equal ["none on this box (no approvals directory)"], section(report.lines, "approvals")
-      run_under(approve("load", "gamma"), "r1", "finished")
-      assert_equal ["1 approval(s) on record; none idle or stopped"], owed(section(report.lines, "approvals"))
-    end
-
-    def test_an_unreadable_approval_is_a_not_readable_line
+    def test_no_requests_directory_says_so_and_an_unreadable_card_is_one_line
+      assert_equal ["none on this box (no run requests directory)"], section(report.lines, "requests")
       FileUtils.mkdir_p(A.dir(@local))
       File.write(File.join(A.dir(@local), "broken.yml"), "- just\n- a list\n")
-      texts = section(report.lines, "approvals")
+      texts = section(report.lines, "requests")
       assert_equal 1, texts.size
       assert_match(/\Anot readable — /, texts.first)
     end
@@ -245,7 +190,9 @@ module Ops
       File.write(File.join(@boards, D::DECISIONS_FILE),
                  "# Decisions\n\nNext number: #{S}R-12.\n\n## #{S}R-10 · Which copy counts  [minted 2026-12-18]\n\n" \
                  "body\n\n## #{S}R-11 · A second question\n\nbody\n")
-      assert_equal ["2 open item(s)", "#{S}R-10 Which copy counts", "#{S}R-11 A second question"],
+      RunRequestSeed.ask!(requests, kind: "load", scope: "skvr")
+      assert_equal ["2 open item(s) + 1 run request(s) asked", "#{S}R-10 Which copy counts",
+                    "#{S}R-11 A second question"],
                    section(report.lines, "decisions")
     end
 

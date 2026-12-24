@@ -59,13 +59,17 @@ module Nabu
         document_refs(workdir).each(&block)
       end
 
+      # The document carries its book stem (the urn tail) in metadata
+      # "book" — the key config/work_eras.yml reads for the book's
+      # composition era (the rp-byzantine rows, same_as).
       def parse(document_ref)
         SblgntParser.new.parse(
           document_ref.path,
           urn: document_ref.id,
           language: "grc",
           title: document_ref.metadata["title"],
-          apparatus: apparatus_notes(document_ref.path)
+          apparatus: apparatus_notes(document_ref.path),
+          metadata: { "book" => document_ref.id.split(":").last }
         )
       end
 

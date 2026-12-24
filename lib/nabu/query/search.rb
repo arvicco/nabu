@@ -394,9 +394,11 @@ module Nabu
       # at a time, each page counted through the catalog filters. Unbounded
       # by design — the reader asked for the total — and cost-linear in the
       # term's posting count. Same MATCH and filter semantics as #run.
+      # +cap+ (the one FTS count only): stop counting past +cap+ — a count
+      # over it reads cap + 1 (a caller pricing a walk needs no more).
       def count(query, lang: nil, license: nil, from: nil, to: nil, place: nil, facets: nil, source: nil,
                 sources: nil, loans: nil, meter: nil, meter_pattern: nil, lect: nil, script: nil, within: nil,
-                date_basis: nil, scan_page: SCAN_MODE_PAGE)
+                date_basis: nil, scan_page: SCAN_MODE_PAGE, cap: nil)
         reset_notes
         refuse_pattern!(query)
         variants = query_variants(query, lang: lang, source: source, sources: sources)
@@ -409,9 +411,18 @@ module Nabu
         index_match = index_match_filter(filters)
         filters = catalog_side_filters(filters)
         cjk = cjk_lane_expression(variants)
-        return fts_count(variants, index_match) unless cjk || filters_active?(filters)
+        return fts_count(variants, index_match, cap: cap) unless cjk || filters_active?(filters)
 
         counted_walk(walk_lanes(variants, cjk), filters, scan_page: scan_page, index_match: index_match)
+      end
+
+      # Whether #count of +query+ under index-side filters only (--lang,
+      # --source, --axis) is the one FTS count — false when the query takes
+      # the CJK bigram lane, whose count walks every posting through the
+      # catalog (a caller pricing a count reads that as "not cheap").
+      def index_countable?(query, lang: nil, sources: nil)
+        variants = query_variants(query, lang: lang, source: nil, sources: sources)
+        !variants.first.strip.empty? && cjk_lane_expression(variants).nil?
       end
 
       # One attic hit (P93-2): the withdrawn passage, its
@@ -1175,17 +1186,18 @@ module Nabu
 
       # One FTS count over the MATCH (+index_match+ composed) — the
       # filter-free --count, with the literal-fallback symmetry.
-      def fts_count(variants, index_match)
-        count_match(match_expression(variants), index_match)
+      def fts_count(variants, index_match, cap: nil)
+        count_match(match_expression(variants), index_match, cap: cap)
       rescue Sequel::DatabaseError => e
         raise unless e.message.match?(/fts5|unterminated string|no such column/)
 
-        count_match(match_expression(variants.map { |variant| literal_expression(variant) }), index_match)
+        count_match(match_expression(variants.map { |variant| literal_expression(variant) }), index_match, cap: cap)
       end
 
-      def count_match(match, index_match)
+      def count_match(match, index_match, cap: nil)
         match = "(#{match}) AND #{index_match}" if index_match
-        @fulltext[Store::Indexer::TABLE].where(Sequel.lit("passages_fts MATCH ?", match)).count
+        dataset = @fulltext[Store::Indexer::TABLE].where(Sequel.lit("passages_fts MATCH ?", match))
+        (cap ? dataset.limit(cap + 1) : dataset).count
       end
 
       def lane_posting_page(lane, after_rowid:, page_size:, index_match:)

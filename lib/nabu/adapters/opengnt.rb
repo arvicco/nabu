@@ -212,9 +212,11 @@ module Nabu
         stray = words.find { |w| w.book != book }
         raise Nabu::ParseError, "#{label}: line range holds book #{stray.book}" if stray
 
+        # metadata "book" = the sblgnt stem: the key config/work_eras.yml
+        # reads for the book's composition era (the rp-byzantine rows).
         document = Nabu::Document.new(urn: document_ref.id, language: LANGUAGE,
                                       canonical_path: document_ref.path, title: meta.fetch("title"),
-                                      metadata: { "book_number" => book })
+                                      metadata: { "book_number" => book, "book" => BOOKS.fetch(book).first })
         words.chunk_while { |a, b| a.chapter == b.chapter && a.verse == b.verse }.each do |verse_words|
           document << passage(document_ref.id, verse_words, document.size)
         end

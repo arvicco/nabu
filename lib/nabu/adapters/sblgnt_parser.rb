@@ -25,9 +25,9 @@ module Nabu
       # "Mark 1:1<TAB>text" — the book token is [\w]+ (digits lead 1Cor/3John).
       LINE = /\A(?<book>\S+)\s(?<chapter>\d+):(?<verse>\d+)\t(?<text>.+?)\s*\z/
 
-      def parse(path, urn:, language:, title:, apparatus: {})
+      def parse(path, urn:, language:, title:, apparatus: {}, metadata: {})
         document = Nabu::Document.new(urn: urn, language: language, title: title,
-                                      canonical_path: File.expand_path(path))
+                                      canonical_path: File.expand_path(path), metadata: metadata)
         verse_lines(path).each { |match| append_verse(document, urn, language, match, apparatus) }
         raise ParseError, "#{path}: no verse lines found" if document.empty?
 

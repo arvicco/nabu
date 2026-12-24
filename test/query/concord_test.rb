@@ -413,10 +413,88 @@ module Query
       latin_lines
       rebuild!
 
+      # No source stats are derived here, so the licence cannot be read
+      # per source (the licensed totals below).
       result = page("lingua", pool: 1, license: "open")
       assert_equal 2, result.total, "the matches read: one past the pool"
       assert result.bounded, "the walk stopped at the pool: the total is a floor and says so"
       assert_equal 1, result.rows.size, "the lines come from the pool"
+    end
+
+    # -- a text total past the pool under a licence --------------------------------
+    #
+    # The full-text index has no licence column: the licence is read per
+    # source off the source stats (Query::LicenseMix). A second source of
+    # class nc holds two more lingua lines, one of them overridden to open;
+    # a third, restricted, one more.
+
+    def licensed_lines
+      latin_lines
+      nc = Nabu::Store::Source.create(slug: "nc-src", name: "NC", adapter_class: "TestAdapter", license_class: "nc")
+      plain = make_document(source: nc, urn: "urn:n:1", language: "lat")
+      make_passage(plain, urn: "urn:n:1:1", text: "lingua tertia", sequence: 0, language: "lat")
+      freed = make_document(source: nc, urn: "urn:n:2", language: "lat", license_override: "open")
+      make_passage(freed, urn: "urn:n:2:1", text: "lingua quarta", sequence: 0, language: "lat")
+      held = Nabu::Store::Source.create(slug: "held-src", name: "Held", adapter_class: "TestAdapter",
+                                        license_class: "restricted")
+      kept = make_document(source: held, urn: "urn:h:1", language: "lat")
+      make_passage(kept, urn: "urn:h:1:1", text: "lingua quinta", sequence: 0, language: "lat")
+      rebuild!
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+    end
+
+    def test_a_pool_cut_under_a_licence_is_counted_exactly
+      licensed_lines
+      { "open" => 3, "nc" => 1, "restricted" => 1, "attribution" => 0 }.each do |klass, expected|
+        result = page("lingua", pool: 1, license: klass)
+        assert_equal expected, result.total, klass
+        refute result.bounded, "#{klass}: counted per source, never a floor"
+      end
+      assert_equal 3, page("lingua", pool: 1, license: "open", lang: "lat").total, "under the language too"
+      assert_equal 1, page("lingua", pool: 1, license: "open", filters: { source: "nc-src" }).total
+      assert_equal 2, page("lingua", pool: 1, license: "open", filters: { sources: %w[open] }).total
+    end
+
+    def test_the_held_out_classes_come_off_a_text_total_past_the_pool
+      licensed_lines
+      result = page("lingua", pool: 1, hold_out: %w[restricted research_private])
+      assert_equal 4, result.total
+      refute result.bounded
+      assert_equal 5, page("lingua", pool: 1).total
+      assert_equal 0, page("lingua", pool: 1, license: "restricted", hold_out: %w[restricted]).total
+    end
+
+    # Pure sources outnumbering the others are counted as the scope less
+    # the others: the same total.
+    def test_many_pure_sources_are_counted_as_the_rest_taken_off
+      licensed_lines
+      %w[a b c d].each do |name|
+        source = Nabu::Store::Source.create(slug: "nc-#{name}", name: name, adapter_class: "TestAdapter",
+                                            license_class: "nc")
+        doc = make_document(source: source, urn: "urn:#{name}:1", language: "lat")
+        make_passage(doc, urn: "urn:#{name}:1:1", text: "lingua #{name}", sequence: 0, language: "lat")
+      end
+      rebuild!
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      result = page("lingua", pool: 1, license: "nc")
+      assert_equal 5, result.total, "four pure nc sources and the nc line of the mixed one"
+      refute result.bounded
+    end
+
+    def test_a_mixed_source_past_the_count_ceiling_keeps_the_floor
+      licensed_lines
+      result = page("lingua", pool: 1, license: "open", count_ceiling: 1)
+      assert result.bounded, "two matches in the mixed source, more than the one the ceiling lets be judged"
+      refute page("lingua", pool: 1, license: "restricted", count_ceiling: 1).bounded,
+             "the restricted lines are in a pure source: no judging"
+    end
+
+    def test_without_the_passage_grain_of_the_overrides_a_licensed_total_stays_a_floor
+      licensed_lines
+      @catalog[Nabu::Store::SourceStats::TABLE].update(license_override_passages_json: nil)
+      assert page("lingua", pool: 1, license: "open").bounded, "rows not derived yet: not known"
+      @catalog.alter_table(Nabu::Store::SourceStats::TABLE) { drop_column :license_override_passages_json }
+      assert page("lingua", pool: 1, license: "open").bounded, "a catalog predating the column"
     end
 
     # The posting walk's ceiling stops a filtered walk: the page says so

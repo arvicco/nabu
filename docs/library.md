@@ -3568,11 +3568,16 @@ Manchu court's own chronicle of 1607–1636 (180 fascicles, 3,630 dated
 records, Möllendorff romanization); the host answered the download with a
 bot challenge on 2026-12-13.
 
-Built and awaiting their first load: **`mitra-parallel`** — the
-Dharmamitra corpus of Buddhist scripture aligned sentence by sentence
-across Sanskrit (IAST), Tibetan (Wylie) and the Chinese of the Taishō
-canon, the alignments found by machine and checked pair by pair by a
-trained corrector (CC BY-NC-SA 4.0, credit Dharmamitra). For the Uralic
+**Buddhist scripture across three languages.** **`mitra-parallel`** —
+the Dharmamitra corpus of Buddhist scripture aligned sentence by
+sentence across Sanskrit (IAST), Tibetan (Wylie) and the Chinese of the
+Taishō canon: 8,086 work pairs, each side its own document read beside
+the other with `show --parallel`, each Taishō or Derge side linked to the
+library's own CBETA or Derge copy of the text; the alignments found by
+machine and checked pair by pair by a trained corrector (CC BY-NC-SA
+4.0, credit Dharmamitra).
+
+Built and awaiting their first load, for the Uralic
 desk (§8br): **`skvr`** — the Finnish Literature Society's *Old Poems of
 the Finnish People*, Finnic oral poetry written down 1564–1939 in
 Karelian, Livvi, Ludian, Ingrian, Votic, Veps and Finnish, the material

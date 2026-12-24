@@ -248,6 +248,82 @@ module Store
                    runs.map { |row| row.values_at(*columns) })
     end
 
+    # Five Uralic treebanks (UD 2.19) name a text's year inside their own
+    # sent_ids — each in its own scheme, read only where the README ties
+    # the id to a dated source (or the id is a dated session or issue).
+    URALIC = %w[erzya-jr moksha-jr komi-zyrian-lattice komi-zyrian-ikdp estonian-edt].freeze
+
+    def load_uralic_fixtures
+      @db = store_test_db
+      source = Nabu::Store::Source.create(slug: "ud", name: "UD", adapter_class: "T", license_class: "nc")
+      Dir.mktmpdir do |workdir|
+        URALIC.each { |slug| File.symlink(File.join(FIXTURES, slug), File.join(workdir, slug)) }
+        Nabu::Store::Loader.new(db: @db, source: source)
+                           .load_from(Nabu::Adapters::UniversalDependencies.new, workdir: workdir, full: true)
+      end
+    end
+
+    def test_uralic_texts_date_by_the_year_their_sent_ids_name
+      load_uralic_fixtures
+      lane.build(catalog: @db)
+      columns = %i[not_before not_after precision date_raw]
+      assert_equal([[1936, 1936, "year", "AnoshkinV_ValskenjGudok_1936"]],
+                   rows_for("urn:nabu:ud:erzya-jr:myv_jr-ud-test-head20").map { |row| row.values_at(*columns) })
+      assert_equal([[1972, 1972, "year", "MishaninaValentina_LiendenyOchkonyasa_Moksha-1972"]],
+                   rows_for("urn:nabu:ud:moksha-jr:mdf_jr-ud-test-head20").map { |row| row.values_at(*columns) })
+      assert_equal([[1939, 1939, "year", "kpv_1-7_Vyl_tujod_1939_09_10"]],
+                   rows_for("urn:nabu:ud:komi-zyrian-lattice:kpv_lattice-ud-test-head20")
+                     .map { |row| row.values_at(*columns) })
+      assert_equal([[1999, 1999, "year", "aja_ee199920"]],
+                   rows_for("urn:nabu:ud:estonian-edt:et_edt-ud-test-head20").map { |row| row.values_at(*columns) })
+      envelope, *runs = rows_for("urn:nabu:ud:komi-zyrian-ikdp:kpv_ikdp-ud-test-head20")
+      assert_equal [1959, 2014, "range"], envelope.values_at(:not_before, :not_after, :precision)
+      assert_equal([[1959, 1959, "kpv_izva19591100", 0, 11], [2014, 2014, "kpv_izva20140325", 12, 19]],
+                   runs.map do |row|
+                     row.values_at(:not_before, :not_after, :date_raw, :passage_seq_from, :passage_seq_to)
+                   end)
+      assert(runs.all? { |row| row[:place_name].nil? }, "no place is read from the ids")
+    end
+
+    def claim(treebank, sent_id)
+      rule = lane::DERIVED.fetch(treebank)
+      lane.derived_claim({}, rule, "urn:nabu:ud:#{treebank}:split:#{sent_id}")&.values_at(:raw, :bounds)
+    end
+
+    def year(raw, year) = [raw, [year, year, "year"]]
+
+    # The id schemes the rules read, and the ones they leave alone: the
+    # grammar readers' examples (EKS:2011, MKS:2008, OKK:2000 — the
+    # reader's year, not the quoted text's), the 2018 annotation batches,
+    # and Kutorkin's novel (the id says 1976, the README 1967).
+    def test_the_uralic_sent_id_rules
+      assert_equal year("GluxovP_KedrovojPeshtj_1929", 1929), claim("erzya-jr", "GluxovP_KedrovojPeshtj_1929:12")
+      assert_equal year("ProxorovP1989", 1989), claim("erzya-jr", "ErinaO1997:39:ProxorovP1989:EriamonjLuv:3")
+      assert_equal year("KutorkinA1987", 1987), claim("erzya-jr", "ErinaO1997:40:KutorkinA1987")
+      assert_nil claim("erzya-jr", "KutorkinAndrej_LazhnicyaSuraII_1976:5")
+      assert_nil claim("erzya-jr", "JMR_brat_2018:1")
+      assert_nil claim("erzya-jr", "EKS:2011:44:9b:K.Abramov")
+      assert_nil claim("erzya-jr", "BryzhinskijMixail_Kirdazht_manu:7")
+      assert_equal year("Gorjkij01011955", 1955),
+                   claim("moksha-jr", "KehayovP2020:17:Gorjkij01011955:LomanjShireva:")
+      assert_equal year("Mishanina1993", 1993), claim("moksha-jr", "KehayovP2020:9:Mishanina1993:OzksTumotjTaradonza")
+      assert_equal year("PyanzinF:SedityTerdemancKoryas:1991", 1991),
+                   claim("moksha-jr", "PyanzinF:SedityTerdemancKoryas:1991:42")
+      assert_nil claim("moksha-jr", "MKS:2008:11:KirdiashkinT:2")
+      assert_nil claim("moksha-jr", "LM_brat_2018:3")
+      assert_equal year("uspensky1940a", 1940), claim("komi-zyrian-lattice", "uspensky1940a.17")
+      assert_equal year("Minin:OjsjaCvettez", 1962), claim("komi-zyrian-lattice", "Minin:OjsjaCvettez:4.2")
+      assert_nil claim("komi-zyrian-lattice", "OKK:2000:64:15:1")
+      assert_nil claim("komi-zyrian-lattice", "kpv-brat_2018:4")
+      assert_equal year("kpv_udo19420000", 1942),
+                   claim("komi-zyrian-ikdp", "kpv_udo19420000SFOuVanejevMN-186.1")
+      assert_nil claim("komi-zyrian-ikdp", "13756_2bz.4")
+      assert_equal year("aja_pm20000218", 2000), claim("estonian-edt", "aja_pm20000218_12")
+      assert_equal year("tea_eesti_arst_2004", 2004), claim("estonian-edt", "tea_eesti_arst_2004_31")
+      assert_nil claim("estonian-edt", "ilu_kivirahk_44")
+      assert_nil claim("estonian-edt", "arborest_12")
+    end
+
     # The censused claim grammar.
     def test_claim_grammar
       assert_equal [1430, 1450, "range"], lane.claim_bounds("1430-1450")

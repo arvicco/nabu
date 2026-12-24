@@ -490,3 +490,22 @@ sources:
       "john-first-form": {note: "the Pericope Adulterae (John 7:53–8:11) in the first, unaccented form the
         edition prints: a later insertion into John, first attested in Codex Bezae (c. 400) —
         declared, not dated"}
+  # The four other Greek New Testaments, one document per book, read the
+  # rp-byzantine book rows above (same_as): the books are the same works,
+  # and a book's composition era does not depend on the edition or the
+  # annotation layered on it. sblgnt and opengnt key on metadata "book"
+  # (the sblgnt stem their urns carry); macula-greek and stepbible-tagnt
+  # keep upstream's own book code in "book" (MAT, Mat) and carry the stem
+  # in "nt_book". The appendix rows of rp-byzantine never match a book.
+  sblgnt:
+    key: book
+    same_as: rp-byzantine
+  opengnt:
+    key: book
+    same_as: rp-byzantine
+  macula-greek:
+    key: nt_book
+    same_as: rp-byzantine
+  stepbible-tagnt:
+    key: nt_book
+    same_as: rp-byzantine

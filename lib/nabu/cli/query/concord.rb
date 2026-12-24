@@ -150,7 +150,8 @@ module Nabu
         print_display_footer
       end
       say_window_left_out(**filters.except(:from, :to, :lect, :loans, :script),
-                          lect_target: filters[:lect], script: filters[:script]&.strip&.downcase)
+                          lect: filters[:lect], script: filters[:script]&.strip&.downcase,
+                          license: options[:license])
     rescue Nabu::Error => e
       raise Thor::Error, "concord: #{e.message}"
     ensure

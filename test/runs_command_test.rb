@@ -171,7 +171,7 @@ class RunsCommandTest < Minitest::Test
 
   # The detach is the suite's seam (never a real child): the spawner
   # records, the probe says the "child" lives.
-  def with_control_seams(spawned)
+  def with_control_seams(spawned, pricer: nil)
     original = Nabu::RunsCLI.control_seams
     alive = ->(pid) { [Process.pid, 777].include?(pid) }
     Nabu::RunsCLI.control_seams = {
@@ -179,11 +179,56 @@ class RunsCommandTest < Minitest::Test
         spawned << [script, args, log]
         777
       },
-      alive: alive, sleeper: ->(_) {}, signal: ->(_sig, _pid) {}
+      alive: alive, sleeper: ->(_) {}, signal: ->(_sig, _pid) {}, **(pricer ? { pricer: pricer } : {})
     }
     yield
   ensure
     Nabu::RunsCLI.control_seams = original
+  end
+
+  # The ask rule's pricer, planted: every job priced +seconds+.
+  class FixedPricer
+    def initialize(seconds)
+      @seconds = seconds
+    end
+
+    def price(kind:, scope:, passages: nil)
+      Nabu::Ops::RunPricing::Price.new(seconds: @seconds, note: "planted price of #{kind} #{scope}",
+                                       changes: { "documents" => 3, "passages" => passages || 300 })
+    end
+
+    def rates = Nabu::Ops::RunPricing::RateTable.from(nil, today: Date.new(2026, 12, 23))
+  end
+
+  # `runs price`: the price, the limit and whether a loop start would ask —
+  # read-only, in words and as JSON.
+  def test_runs_price_says_the_price_the_limit_and_whether_the_loop_would_ask
+    with_cards_env do |config, cards|
+      with_source(config)
+      with_control_seams([], pricer: FixedPricer.new(2_400)) do
+        out, err, status = with_config(config) { run_cli(%w[runs price load corpus --rates]) }
+        assert_nil status, err
+        lines = out.lines.map(&:chomp)
+        assert_equal "load corpus: ~40m — planted price of load corpus", lines[0]
+        assert_equal "changes: 3 documents · ~300 passages", lines[1]
+        assert_equal "limit: 2h — 3× the estimate of 40m; the run is stopped cleanly there", lines[2]
+        assert_equal "a loop start: ASKS — priced 40m, over the 30m line; the phase budget for longer jobs is 0 " \
+                     "(it files a run request; --what and --follows required)", lines[3]
+        assert_match(/\Arate table of 2026-12-23: no sync of 100,000\+ indexed passages on record\z/, lines[4])
+
+        out, err, status = with_config(config) { run_cli(%w[runs price load corpus --json]) }
+        assert_nil status, err
+        body = JSON.parse(out)
+        assert_equal [2_400.0, 7_200, true, 1_800, 0], body.values_at("estimate_seconds", "limit_seconds", "asks",
+                                                                      "ask_line_seconds", "phase_budget_seconds")
+      end
+      with_control_seams([], pricer: FixedPricer.new(600)) do
+        out, = with_config(config) { run_cli(%w[runs price load corpus]) }
+        assert_match(/^a loop start: runs without asking — priced under the line \(~10m\)$/, out)
+        assert_match(/^limit: 30m — 3× the estimate of 10m; the run is stopped cleanly there$/, out)
+      end
+      assert_empty cards.all, "pricing writes no card"
+    end
   end
 
   def with_source(config, policy: "deferred")
@@ -223,9 +268,11 @@ class RunsCommandTest < Minitest::Test
         with_env("NABU_RUN_BY", "loop") do
           _out, err, status = with_config(config) { run_cli(%w[runs start load corpus]) }
           assert_equal 1, status
-          assert_match(/\Aruns start refused — long runs are started by the owner; the loop starts one only under /,
+          assert_match(/\Aruns start refused — long runs are started by the owner; the loop starts one over the line /,
                        err)
-          assert_match(/none is in force for load corpus .* — to ask the owner, repeat the start with --why/, err)
+          assert_match(/none is answered for load corpus .* — first load: no rate table — .*: to ask the owner, /,
+                       err)
+          assert_match(/with --what "what the job is" and --follows "what follows it by itself" and --hours N /, err)
         end
       end
       assert_empty spawned
@@ -242,174 +289,93 @@ class RunsCommandTest < Minitest::Test
   end
 
   # The design end to end, with the "typed at a terminal?" probe injected:
-  # without a terminal the start is the loop's and files a numbered
-  # request; the owner answers at a terminal in two words (a yes or no
-  # without one is refused); the loop then starts under it, hands it back,
-  # and the one list shows the three headings.
-  def test_the_loop_asks_by_number_and_the_owner_answers_yes_or_no_at_a_terminal
+  # without a terminal the start is the loop's and files a run request
+  # named by its source; the owner answers at a terminal in two words (a
+  # yes or no without one is refused); the loop then starts under it, and
+  # the owner's no cancels it.
+  def test_the_loop_asks_by_name_and_the_owner_answers_yes_or_no_at_a_terminal
     with_cards_env do |config, cards|
       with_source(config)
       spawned = []
-      with_control_seams(spawned) do
+      with_control_seams(spawned, pricer: FixedPricer.new(3_600)) do
         with_terminal(false) do
           _out, err, status = with_config(config) do
-            run_cli(["runs", "start", "load", "corpus", "--why", "the crawl added 400 payloads", "--hours", "2"])
+            run_cli(["runs", "start", "load", "corpus", "--what", "the crawl added 400 payloads", "--follows",
+                     "nothing", "--hours", "2"])
           end
           assert_equal 1, status
-          assert_match(/\Aruns start: not started — no approval in force for load corpus; filed request 1: up to /,
+          assert_match(/\Aruns start: not started — load corpus is over the line; filed run request corpus: estimate /,
                        err)
-          assert_match(%r{; the owner answers at a terminal: bin/nabu yes 1 \(or bin/nabu no 1\)$}, err)
-          _out, err, status = with_config(config) { run_cli(%w[yes 1]) }
+          assert_match(/; limit 2h elapsed — asked by the loop: under the 3× limit of 3h; priced 1h, over the 30m /,
+                       err)
+          assert_match(%r{; the owner answers at a terminal: bin/nabu yes corpus \(or bin/nabu no corpus\)$}, err)
+          _out, err, status = with_config(config) { run_cli(%w[yes corpus]) }
           assert_equal 1, status
-          assert_match(/\Ayes refused — only the owner answers, approves or revokes — a command typed at a terminal/,
-                       err)
-          _out, err, status = with_config(config) { run_cli(%w[no 1]) }
+          assert_match(/\Ayes refused — only the owner answers — a command typed at a terminal/, err)
+          _out, err, status = with_config(config) { run_cli(%w[no corpus]) }
           assert_equal 1, status
           assert_match(/\Ano refused — only the owner/, err)
-          _out, err, status = with_config(config) { run_cli(%w[runs requests --mark]) }
-          assert_equal 1, status
-          assert_match(/--mark refused — the marker is the owner's look/, err)
         end
         assert_empty spawned
 
         with_terminal(true) do
-          out, err, status = with_config(config) { run_cli(%w[runs requests]) }
+          out, err, status = with_config(config) { run_cli(%w[requests]) }
           assert_nil status, err
-          assert_match(/^waiting for the owner's answer: 1$/, out)
-          assert_match(/^  1  load corpus — asks up to 2h elapsed; price unpriced/, out)
-          assert_match(/^      asked by the loop \(no terminal\) \d{4}-\d\d-\d\d: "the crawl added 400 payloads"$/, out)
+          assert_match(/^Asked \(1\)$/, out)
+          assert_match(/^corpus — the crawl added 400 payloads$/, out)
 
+          # The yes acts: the load starts at once under the request.
           out, err, status = with_config(config) { run_cli(%w[yes 1 --hours 3]) }
           assert_nil status, err
-          assert_equal "Approved request 1: the loop may run load corpus for up to 3h elapsed.\n", out
-        end
+          assert_match(/\A\(earlier number 1 is corpus\)\ncorpus: started \(pid 777\) — sync corpus --parse-only, /,
+                       out)
+          assert_match(/; estimate .*, limit 3h$/, out)
+          assert_equal [Nabu::Ops::LongRuns::LOAD_SCRIPT, "owner"],
+                       [spawned.first[0], cards.find(spawned.first[1][1]).started_by]
+          assert_equal Nabu::Ops::RunApprovals.new(dir: Nabu::Ops::RunApprovals.dir(config.local_dir)).find("corpus").id,
+                       spawned.first[1][2]
 
-        with_terminal(false) do
-          out, err, status = with_config(config) { run_cli(%w[runs start load corpus]) }
+          out, err, status = with_config(config) { run_cli(%w[no corpus]) }
           assert_nil status, err
-          assert_match(/^under approval .*: up to 3h elapsed in all$/, out)
-          card = cards.find(spawned.first[1][1])
-          assert_equal "loop", card.started_by
-
-          out, err, status = with_config(config) { run_cli(%w[runs release 1]) }
-          assert_nil status, err
-          assert_match(/\AHanded back approval 1: the loop may no longer start load corpus under it/, out)
-        end
-
-        with_terminal(true) do
-          out, = with_config(config) { run_cli(%w[runs requests]) }
-          assert_match(/^in force: none$/, out)
-          assert_match(/^closed since the owner last looked \(no marker yet — every closed one\): 1$/, out)
-          assert_match(/^  1  load corpus — closed \d{4}-\d\d-\d\d: handed back by the loop \(runs release 1\)$/, out)
-          out, err, status = with_config(config) { run_cli(%w[runs requests --mark]) }
-          assert_nil status, err
-          assert_match(/^marked: "closed since the owner last looked" reads from now$/, out)
-
-          with_terminal(false) do
-            with_config(config) { run_cli(["runs", "start", "load", "corpus", "--why", "more", "--hours", "1"]) }
-          end
-          out, = with_config(config) { run_cli(%w[no 2]) }
-          assert_equal "Refused request 2: the loop may not run load corpus.\n", out
+          assert_equal "Cancelled corpus: nothing starts under it (a run waiting its turn is cancelled).\n", out
         end
       end
     end
   end
 
-  # -- run approvals: approve / approvals / revoke, and the loop's start -----
+  # -- the older words: one release of aliases, each printing its new form ---
 
-  def test_the_owner_approves_the_loop_starts_under_it_and_cannot_approve_itself
-    with_cards_env do |config, cards|
-      with_source(config)
-      words = "Load corpus when it has fetched; two hours at most."
-      with_env("NABU_RUN_BY", "loop") do
-        _out, err, status = with_config(config) do
-          run_cli(["runs", "approve", "load", "corpus", "--hours", "2", "--words", words])
-        end
-        assert_equal 1, status
-        assert_equal "runs approve refused — #{Nabu::Ops::RunApprovals::OWNER_ONLY}\n", err
-      end
-
-      out, err, status = with_config(config) do
-        run_cli(["runs", "approve", "load", "corpus", "--hours", "2", "--words", words])
-      end
-      assert_nil status, err
-      id = out[/\(([^)]+)\): up to/, 1]
-      assert_match(/\Aapproved load corpus \(#{id}\): up to 2h elapsed — approval 1$/, out)
-      assert File.file?(File.join(config.local_dir, "config", "run_approvals", "#{id}.yml"))
-
-      out, err, status = with_config(config) { run_cli(%w[runs approvals]) }
-      assert_nil status, err
-      assert_match(/: 0 waiting, 1 in force, 0 refused, 0 closed$/, out)
-      assert_match(/^  1  #{id}  load corpus  in force — approved \d{4}-\d{2}-\d{2}$/, out)
-      assert_match(/^    used: 0s elapsed; left: 2h elapsed$/, out)
-      assert_match(/^    words: #{Regexp.escape(words.inspect)}$/, out)
-
-      spawned = []
-      with_control_seams(spawned) do
-        with_env("NABU_RUN_BY", "loop") do
-          out, err, status = with_config(config) { run_cli(%w[runs start load corpus]) }
-          assert_nil status, err
-          assert_match(/^under approval #{id}: up to 2h elapsed in all$/, out)
-        end
-      end
-      card = cards.find(spawned.first[1][1])
-      assert_equal ["loop", id], [card.started_by, card.approval]
-      out, = with_config(config) { run_cli(["runs", "show", card.id]) }
-      assert_match(/^approval:\s+#{id}$/, out)
-
-      with_env("NABU_RUN_BY", "loop") do
-        _out, err, status = with_config(config) { run_cli(["runs", "revoke", id]) }
-        assert_equal 1, status
-        assert_match(/runs revoke refused — only the owner answers, approves or revokes/, err)
-      end
-      out, err, status = with_config(config) { run_cli(["runs", "revoke", id[0, 12]]) }
-      assert_nil status, err
-      assert_match(/\Arevoked #{id} \(load corpus\) — the loop may no longer start it/, out)
-    end
-  end
-
-  # The carry-over report: an approval written in the first format is
-  # listed with its number, and the report names what the closing rule
-  # would close (here: its spent limit) without closing anything.
-  def test_requests_closable_reports_the_carried_over_approvals_the_rule_would_close_and_closes_none
-    with_cards_env do |config, _cards|
-      with_source(config)
-      dir = Nabu::Ops::RunApprovals.dir(config.local_dir)
-      FileUtils.mkdir_p(dir)
-      path = File.join(dir, "20261201-load-corpus.yml")
-      File.write(path, YAML.dump("id" => "20261201-load-corpus", "kind" => "load", "scope" => "corpus",
-                                 "limits" => { "hours" => 1.0 }, "words" => "load it", "approved_at" =>
-                                 "2026-12-01T09:00:00Z", "revoked_at" => nil, "whole" => nil, "format" => 1,
-                                 "runs" => [{ "id" => "r1", "pid" => nil, "started_at" => "2026-12-01T09:00:00Z",
-                                              "spent_seconds" => 3600.0, "ended_at" => "2026-12-01T10:00:00Z",
-                                              "ending" => "stopped" }]))
-      before = File.read(path)
-      out, err, status = with_config(config) { run_cli(%w[runs requests --closable]) }
-      assert_nil status, err
-      assert_match(/\Athe closing rule would close 1 of 1 approval\(s\) in force — this report closes nothing:$/, out)
-      assert_match(/^  1  load corpus \(carried over, approved 2026-12-01\) — its hours limit is spent$/, out)
-      assert_equal before, File.read(path), "nothing is written"
-
-      out, = with_config(config) { run_cli(%w[runs requests]) }
-      assert_match(/^  1  load corpus — up to 1h elapsed; used 1h elapsed, left 0s elapsed$/, out)
-      assert_match(/^      approved by the owner \(terminal not recorded\) 2026-12-01 — carried over from the first /,
-                   out)
-    end
-  end
-
-  def test_approve_refuses_a_limit_the_kind_cannot_meter_or_a_share_without_its_whole
+  def test_runs_approve_is_removed_and_the_other_older_words_print_their_new_form
     with_cards_env do |config, _cards|
       with_source(config)
       _out, err, status = with_config(config) do
-        run_cli(["runs", "approve", "load", "corpus", "--passages", "10", "--words", "x"])
+        run_cli(["runs", "approve", "load", "corpus", "--hours", "2", "--words", "go"])
       end
       assert_equal 1, status
-      assert_equal "runs approve refused — a load run meters hours only — no passages limit\n", err
-      _out, err, status = with_config(config) do
-        run_cli(["runs", "approve", "embed", "corpus", "--of", "unembedded", "--words", "x"])
+      assert_equal "runs approve: removed: start it yourself with bin/nabu runs start KIND SCOPE\n", err
+
+      gateway = Nabu::Ops::RunApprovals.new(dir: Nabu::Ops::RunApprovals.dir(config.local_dir))
+      RunRequestSeed.ask!(gateway, kind: "load", scope: "corpus")
+      out, err, status = with_config(config) { run_cli(%w[runs requests]) }
+      assert_nil status, err
+      assert_match(%r{\A\(runs requests is now: bin/nabu requests\)\nRun requests\n}, out)
+      out, = with_config(config) { run_cli(%w[runs approvals]) }
+      assert_match(%r{\A\(runs approvals is now: bin/nabu requests\)\n}, out)
+
+      with_terminal(false) do
+        out, err, status = with_config(config) { run_cli(%w[runs release corpus]) }
+        assert_nil status, err
+        assert_equal "(runs release is now: bin/nabu requests withdraw NAME --reason \"...\")\n" \
+                     "Withdrew corpus: nothing runs under it.\n", out
       end
-      assert_equal 1, status
-      assert_equal "runs approve refused — --of names the whole of a --share\n", err
+      assert_equal "withdrawn", gateway.find("corpus").outcome
+
+      RunRequestSeed.ask!(gateway, kind: "crawl", scope: "corpus")
+      with_terminal(true) do
+        out, err, status = with_config(config) { run_cli(%w[runs revoke crawl-corpus]) }
+        assert_nil status, err
+        assert_match(%r{\A\(runs revoke is now: bin/nabu no NAME\)\nRefused crawl-corpus: nothing runs}, out)
+      end
     end
   end
 

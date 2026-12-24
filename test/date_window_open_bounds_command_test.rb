@@ -88,6 +88,8 @@ class DateWindowOpenBoundsCommandTest < Minitest::Test
       assert_match LEFT_OUT, out
       out, _err, _status = run_cli(%w[concord --lemma λέγω --from 300 --to 400])
       assert_equal %w[urn:t:pg:1], urns(out)
+      out, _err, _status = run_cli(%w[concord λεγειν --from -500 --to -300 --license nc])
+      refute_match(/left out/, out, "the left-out count reads the page's licence too")
     end
   end
 
@@ -111,6 +113,11 @@ class DateWindowOpenBoundsCommandTest < Minitest::Test
       csv = File.read(File.join(out_dir, "documents.csv"))
       assert_match(/urn:t:classic/, csv)
       refute_match(/urn:t:pg|urn:t:hum/, csv)
+      manifest = YAML.safe_load_file(File.join(out_dir, "documents.manifest.yml"))
+      assert_equal 1, manifest.dig("notes", "window_left_out"), "the export records what the window left out"
+      _out, _err, _status = run_cli(["export", "documents", "--out", out_dir])
+      manifest = YAML.safe_load_file(File.join(out_dir, "documents.manifest.yml"))
+      refute manifest.fetch("notes").key?("window_left_out"), "no window, no count"
     end
   end
 

@@ -26,7 +26,7 @@ Ruby CLI application, modular adapter core, file-based canonical layer, SQLite d
 
 **The derivability law (owner-ruled 2026-08-11; the `local/` elevation lands as its own phase).** Every byte of project state is one of five kinds: **asset** (`canonical/`, attic included — the universal library matter), **project definition** (`config/`, git-shared), **local instance** (`local/` — owner shelves and rulings, grants, the operational ledger, acquisitions: everything that makes this instance THIS instance, never in the public repo), **derived** (`db/` — all of it), or **staging** (`incoming/`, locks, sidecars). The backup contract is exactly the three permanent folders, and `nabu rebuild` regenerates every derived store from them, offline. *Derived* is an economic claim — a store counts as derived only if code alone re-creates it for free; anything non-derivable (paid model enrichment, HTR, any output costing money, network, or human review) is an **acquisition** and lands in a local shelf through a sanctioned gateway before it may influence db/. No db is ever backup-required. The repo itself is backed by its git remote — the contract's silent fourth leg. A new db table or top-level directory declares its kind at birth; a derived store without a rebuild stage is a bug, not a posture. Landed by P71: owner rulings and grants live under `local/config/`, the owner shelves under `local/shelves/`, the ledger at `local/history.sqlite3` (a pre-P71 box's legacy locations are honored loudly until `nabu migrate-local`).
 
-**The proportionality law (the incrementality review, 2026-11) — online index work is O(Δ).** Adding or changing Δ rows costs O(Δ) online work, and any work beyond O(Δ) is scheduled, amortized and durable — never silently re-done on the next Δ. Concretely: every online sync/refresh index stage is O(Δ) (or bounded by a curated registry's size, declared as such); O(source)/O(corpus) work is either an ARRIVAL event by construction — it fires only on the size of the write that triggers it, once, announced and ticked — or it lives on the MAINTENANCE RAIL (`nabu index maintain`, owner-/cron-fired between phases). What shipped under it: passages_fts writes are classified by the rows they DELETE from the built structure (`Indexer::REWRITE_CEILING`, 1M) — none is a capless tail append, up to the ceiling an in-place delete + append, each followed by an eager governor-bounded consolidation — and past the ceiling (or past the ledger-priced shadow forecast) the table is built as an append-only shadow and swapped in whole (the arrival event); the trigram lane keeps its rows-written budget (`Indexer::IN_PLACE_ROW_BUDGET`, 100k); char postings and the reflex closure move by exact delta arithmetic, and where the delta grain cannot vouch for a row's old contribution the aggregate is flagged stale (`Store::StaleAggregates`) for the rail rather than recomputed inline; a heal's lemma census is bounded to the healed source by the crashed run's recorded transaction shape; the sync path probes merge debt with one bounded chunk and reports the rest to the rail (§5, index lifecycle). Enforcement is two-sided. In the tool: `sync <slug>` and `index refresh <slug>` print their stage plan BEFORE opening any db — `index refresh` pricing its passages_fts write by the rows it will write and delete, a sync each stage's last run labeled as such and its slice stage "unknown until parsed" (a sync's changed rows are not countable before its fetch and parse) — and refuse a predicted inline run past 15 minutes unless `--accept-long` — off a terminal; a command a person typed at a terminal prints the price and one "longer than the inline budget — running; Ctrl-C stops it and `bin/nabu index refresh SLUG` continues" line and proceeds (`Nabu::IndexPreflight`); a load's price scales both its parse and its index step to what it will add, or says it cannot (`LongRuns.load_price`, §20). After the parse, at the moment the write path is decided, a sync that is NOT attended (no terminal) and was not given `--allow-whole-index` HOLDS a whole-index shadow instead of starting it: the slice is marked pending (the heal marker `index doctor` lists), and the sync exits 0 with one line stating the rows the shadow would re-derive, its price from the shadow's own ledger stage, and the one command that runs it, `bin/nabu index refresh SLUG` (a heal, never refused for length); an attended sync prints the same price and runs (`Indexer::ShadowHeld`, `SyncRunner::IndexHeld`). In code and suite: every timed index stage DECLARES its cost class in `Store::IndexCostClasses` (delta / registry / arrival / rail / source — the last an O(source) lane with no delta grain, declared so the exemption is visible) and the stage timers refuse an undeclared name; `test/index_proportionality_test.rb` checks the declarations against the stages the indexer actually times, and times every declared-O(Δ) stage through the stage ledger on two sources 60× apart in size under the same delta — a stage whose time follows the source fails the suite (a control proves an O(source) read trips the same line). Known residue, not yet under the law: the per-source clarify and token-gloss lane refreshes (the clarify lane re-derives the source's documents and headwords; the token-gloss lane its registered sources' whole slice — both now declared `source`-class and ledgered as `clarify_slice` / `glosses_slice`, so their cost is measured, not yet bounded) and the trigram lane's contentful delete scan still do source- or lane-scale reads on every refresh, and the refresh's closing freshness stamp counts the source's live rows.
+**The proportionality law (the incrementality review, 2026-11) — online index work is O(Δ).** Adding or changing Δ rows costs O(Δ) online work, and any work beyond O(Δ) is scheduled, amortized and durable — never silently re-done on the next Δ. Concretely: every online sync/refresh index stage is O(Δ) (or bounded by a curated registry's size, declared as such); O(source)/O(corpus) work is either an ARRIVAL event by construction — it fires only on the size of the write that triggers it, once, announced and ticked — or it lives on the MAINTENANCE RAIL (`nabu index maintain`, owner-/cron-fired between phases). What shipped under it: passages_fts writes are classified by the rows they DELETE from the built structure (`Indexer::REWRITE_CEILING`, 1M) — none is a capless tail append, up to the ceiling an in-place delete + append, each followed by an eager governor-bounded consolidation — and past the ceiling (or past the ledger-priced shadow forecast) the table is built as an append-only shadow and swapped in whole (the arrival event); the trigram lane keeps its rows-written budget (`Indexer::IN_PLACE_ROW_BUDGET`, 100k); char postings and the reflex closure move by exact delta arithmetic, and where the delta grain cannot vouch for a row's old contribution the aggregate is flagged stale (`Store::StaleAggregates`) for the rail rather than recomputed inline; a heal's lemma census is bounded to the healed source by the crashed run's recorded transaction shape; the sync path probes merge debt with one bounded chunk and reports the rest to the rail (§5, index lifecycle). Enforcement is two-sided. In the tool: `sync <slug>` and `index refresh <slug>` print their stage plan BEFORE opening any db — `index refresh` pricing its passages_fts write by the rows it will write and delete, a sync each stage's last run labeled as such and its slice stage "unknown until parsed" (a sync's changed rows are not countable before its fetch and parse; the slice's last timing is read only beside the row-counted write unit timed inside it — a timing that recorded no rows written is an older write grain, planned at zero and never a refusal) — and refuse a predicted inline run past 15 minutes unless `--accept-long` — off a terminal; a command a person typed at a terminal prints the price and one "longer than the inline budget — running; Ctrl-C stops it and `bin/nabu index refresh SLUG` continues" line and proceeds (`Nabu::IndexPreflight`); a load's price scales both its parse and its index step to what it will add, or says it cannot (`LongRuns.load_price`, §20). After the parse, at the moment the write path is decided, a sync that is NOT attended (no terminal) and was not given `--allow-whole-index` HOLDS a whole-index shadow instead of starting it: the slice is marked pending (the heal marker `index doctor` lists), and the sync exits 0 with one line stating the rows the shadow would re-derive, its price from the shadow's own ledger stage, and the one command that runs it, `bin/nabu index refresh SLUG` (a heal, never refused for length); an attended sync prints the same price and runs (`Indexer::ShadowHeld`, `SyncRunner::IndexHeld`). In code and suite: every timed index stage DECLARES its cost class in `Store::IndexCostClasses` (delta / registry / arrival / rail / source — the last an O(source) lane with no delta grain, declared so the exemption is visible) and the stage timers refuse an undeclared name; `test/index_proportionality_test.rb` checks the declarations against the stages the indexer actually times, and times every declared-O(Δ) stage through the stage ledger on two sources 60× apart in size under the same delta — a stage whose time follows the source fails the suite (a control proves an O(source) read trips the same line). Known residue, not yet under the law: the per-source clarify and token-gloss lane refreshes (the clarify lane re-derives the source's documents and headwords; the token-gloss lane its registered sources' whole slice — both now declared `source`-class and ledgered as `clarify_slice` / `glosses_slice`, so their cost is measured, not yet bounded) and the trigram lane's contentful delete scan still do source- or lane-scale reads on every refresh, and the refresh's closing freshness stamp counts the source's live rows.
 
 **The cost law (owner ruling 2026-10-20) — derived data classifies by regeneration cost.** *Cheap-derived* (seconds to minutes full-corpus) lives in `db/`, dropped and regenerated (or carried on a provable stamp) by every rebuild. *Heavy-derived* — time-heavy derivation products, the rarely-updated heavy pieces (projected beyond ~15 min full-corpus) — is treated as an ENRICHMENT: it sits outside the rebuild's drop zone as local instance data, is produced only by its own separate command (never by `nabu rebuild`, in any flavor), carries its provenance stamped (input identities at mine time, date, code version), and keeps its staleness visible (`nabu health` and the rebuild summary name each layer's age and whether its inputs moved since). Its regeneration is free in money but not in time, so it is re-run when the owner chooses, and every reader shows its date beside it. The first application is the links instrument (§15): the heavy mined layers (`config/mined_layers.yml` — today the parallels scopes) live in `local/mined-links.sqlite3`, written only through `Nabu::Store::MinedLinks` by `nabu links mine SCOPE` / `parallels --batch`; the cheap lanes stay in `db/links.sqlite3`. The semantic vectors are the second: `local/vectors.sqlite3`, maintained only by `nabu embed` (half a day to regenerate). They lived in `db/` before the law reached them — its one exception there, which the backup (shipping nothing under `db/`) therefore missed; a box with the old layout has the file and its `-wal`/`-shm` renamed home on the store's first use (`Nabu::VectorsHome`; `nabu migrate-local` does the same on demand). A future hour-class producer is born heavy — the rebuild pipeline never inherits a new hour-class stage. No exception remains: nothing a rebuild preserves lives under `db/` (guarded by `test/db_derived_only_test.rb`).
 
@@ -79,7 +79,7 @@ nabu/
 │   ├── config/                  # settings.yml, profile.yml, grants.yml, creep_acceptances.yml,
 │   │                            #   link_scopes.yml, lect_rulings.yml (see lib/nabu/config.rb),
 │   │                            #   credentials.yml (mode 600; written only by `nabu creds set`),
-│   │                            #   run_approvals/<id>.yml (§20; written only by Ops::RunApprovals)
+│   │                            #   run_requests/<name>.yml + gate.yml (§20; written only by Ops::RunApprovals)
 │   ├── shelves/<slug>/          # the owner shelves (§16)
 │   ├── history.sqlite3          # LEDGER (P7-1): runs, pins, revisions — never derived, never dropped
 │   ├── mined-links.sqlite3      # (the cost law, §1/§15): HEAVY mined link layers — written only by their
@@ -499,7 +499,7 @@ lect_stats(kind, key, documents, ...)
    -- write-time-census stance), so the numbers can never drift from the
    -- facet they summarize.
 lemma_rollup(lemma, language, century, basis, grade, source_id, occurrences, documents,
-             occurrences_once, documents_once, stage)
+             occurrences_once, documents_once, stage, tokens)
 language_curve(language, century, basis, source_id, documents, passages)
 language_mix(document_id, source_id, urn, languages, language_count, switches)
    -- P121-2 (migration 038): the lemma attestation instrument, written by
@@ -531,8 +531,15 @@ language_mix(document_id, source_id, urn, languages, language_count, switches)
    -- lat:cla; variety/script/ortho dropped), carried only when the
    -- passage language is the document's own code or the stage's anchor;
    -- NULL = unstaged. Part of the natural key.
+   -- tokens (migration 068): the running words — every token carrying
+   -- the lemma, a repeat inside a passage counted each time — the sum of
+   -- the fulltext passage_lemmas.tokens column (each index row keeps the
+   -- count of its lemma's tokens in the passage; a token whose lemma
+   -- carries no letter or digit, punctuation, counts 0). NULL when any
+   -- index row of the cell lacks the count (an index built before the
+   -- column; it arrives with the next full rebuild).
 lemma_denominators(language, century, basis, stage, grade, source_id, attestations,
-                   attestations_once)   -- index (language, grade, century)
+                   attestations_once, tokens)   -- index (language, grade, century)
    -- Migration 067: the per-million denominators of `nabu lemma`,
    -- nabu_lemma and `export lemmas` (century_words) — lemma_rollup's
    -- occurrences (and occurrences_once) summed over every lemma of a
@@ -540,7 +547,11 @@ lemma_denominators(language, century, basis, stage, grade, source_id, attestatio
    -- and per source), so numerator and denominator share one grain: a
    -- word is one lemma attestation, one distinct lemma in one passage.
    -- A few thousand rows; the card reads them by index, never by summing
-   -- the rollup at question time.
+   -- the rollup at question time. tokens (migration 068) sums the
+   -- rollup's tokens the same way (NULL unless every row counted): the
+   -- running-word denominator. The card divides tokens by tokens when
+   -- every row in scope carries them, and otherwise stays on the passage
+   -- unit for the whole card and says so.
 same_sentence_links(passage_id, source_id, language, group_key, words, gold_lemmas,
                     linked, counted)   -- index (language, group_key)
    -- Migration 057, written by Store::SameSentenceLinks: the "same
@@ -2513,7 +2524,10 @@ shared `CatalogJoin` as one correlated EXISTS on `document_axes`
 window rule is `CatalogJoin.window_match` (conventions §11): a range answers
 by overlap, a one-bound date only when the window reaches that bound, and
 the reader commands' footers count the documents a window left out by that
-bound (`Query::OpenBounds`). `show`
+bound (`Query::OpenBounds` — the same count rides the assistant's search and
+concord payloads as `window_left_out`, and the documents export's manifest
+notes; under `--date-basis` it reads the primary row the window reads,
+silver estimates included, and `--lect` takes the page's own dispatch). `show`
 prints the timeline line ("date: 292 CE · Oxyrhynchos") when present. `vocab
 --by-century` (`Query::Century`) is the diachronic payoff: the dated corpus
 bucketed by century, or — with a text query — a word plotted across the
@@ -4312,11 +4326,79 @@ and exits non-zero when a run that should be live (recorded running or
 stopping) reads died, stalled or overrun; a died card closed with `nabu
 runs stop` no longer counts.
 
-**Who starts: the owner, or the loop under an approval in force (owner
-rulings 2026-11-29 and 2026-12-23).** The rule is one predicate,
-`LongRuns.may_start?`: the owner always; the loop only under a matching
-approval in force. The rake trickle start is the same start
-(`Control#start!`) and asks the same rule.
+**Who starts: the owner, the owner's yes to a run request, or the loop
+under an answered request (owner rulings 2026-11-29 and 2026-12-23).** The
+rule is one predicate, `LongRuns.may_start?`: the owner always; the loop
+under a matching request the owner answered yes, or — holding none — when
+the ASK RULE lets the job through unasked (below). The rake trickle start
+is the same start (`Control#start!`) and asks the same rule. The owner's
+yes is itself a start: `bin/nabu yes NAME` records the answer and starts
+the job at once (*The owner's yes acts*, below).
+
+*When the loop asks — the ask rule* (`Nabu::Ops::RunPricing`,
+`lib/nabu/ops/run_pricing.rb`). The TOOL decides, from a price, whether a
+loop start runs without asking or files a request; the loop's own guess
+of a job's length is never a price (MEASURED 2026-12-23: the treebank
+load was asked for two hours while the ledger said 1m41s for its load
+stage; it ran 3m59s). `Control#authorize!` prices the job now
+(`RunPricing::Pricer`, read-only):
+
+- *the rate table* (`RateTable.from`) — computed live from the
+  stage-timings ledger, never typed in: the syncs of the last
+  `RATE_WINDOW` (30) days whose `fts_append` indexed `RATE_MIN_ROWS`
+  (100,000) passages or more, each joined to its own `load` row; the
+  median load rate per passage (`load_p50`, the write allowance), its 90th
+  percentile (`load_p90`, the parse when it cannot be measured), the 75th
+  percentile index rate (`index_p75`) and the 75th percentile planner pass
+  (`analyze_p75`). Fewer than five syncs in the window read the whole
+  ledger, said so (`runs price --rates` prints it);
+- *the measurement* (`Measure.take`) — the adapter's discover over the
+  fetched tree for the document count, then parses of documents spread
+  over it until `SAMPLE_SECONDS` (60) pass: seconds and passages per
+  document, scaled to the whole; the disk figure is the passages × the
+  catalog and fulltext bytes per held passage. It writes nothing;
+- *a re-load* (the ledger holds a load row for the source) — the last
+  sync's load stage scaled by the documents measured now, its other
+  stages as recorded (not fetch, analyze or the index), the index step
+  (a scalable forecast when a crawl's backlog is measured; else the
+  source's last ROW-COUNTED index write, `fts_append` / `fts_rewrite`;
+  else the passages × `index_p75` — a slice timing with no rows written is
+  an older write grain and never a price), and `analyze_p75`;
+- *a first load* — parse (measured; else `--passages` × `load_p90`) +
+  passages × `load_p50` + passages × `index_p75` + `analyze_p75`;
+- *a crawl* — per lane, the remaining items × the per-item pace of its
+  last slice (elapsed over requests), else × its declared delay;
+- *a command kind* — the ledger reader the command uses; else the count
+  × the slowest recorded rate of the kind; else no price.
+
+The rule (`RunPricing.ask?`): a job with no price asks; otherwise it asks
+when priced over `ASK_LINE` (30 minutes) and the phase TALLY with it
+passes `PHASE_BUDGET` (0 until the owner rules) — the tally is the price
+of every run card the loop started unasked over the line since the gate
+mark (`gate.yml`). Let through, the run starts as the loop's own: its
+card carries the rule's price, and the child gets "limit:SECONDS" in place
+of a request id — a transient guard (`RunApprovals::Guard.transient`) that
+stops it cleanly at the limit exactly as a request's would and writes
+nothing; it shows under `bin/nabu runs`, not on the register. Asked, the
+start files a request with the caller's `--what` and `--follows`
+(required — the refusal names whichever is missing; `--queue-row`,
+`--decision`, `--basket LABEL` — the basket named `LABEL-DAY` — optional)
+and the rule's estimate, basis, changes, limit, its reason and
+`why_asked`, and raises `Requested`. THE LIMIT (`RunPricing.limit_for`) is
+max(`LIMIT_FACTOR` (3) × the estimate, `LIMIT_FLOOR` (15 min)), rounded up
+to 15 minutes — the worst load rate of the window is about 3× the usual
+one, and a card already reads OVERRUN at 2×; a caller's `--hours` may
+lower it, never raise it (refused: "the limit may be at most 3× the
+price"); a job with no price takes the caller's `--hours`, required then.
+`bin/nabu runs price KIND SCOPE [--rates] [--json]` prints the same
+verdict read-only. `bin/nabu requests reprice` re-prices every ASKED card
+the same way and writes its estimate, basis, changes (with the disk
+figure), limit and its reason, `why_asked` and `priced` — the limit the
+loop asked at filing kept under `reconstructed` — and renders once; it
+never changes a state, withdraws or starts anything: a card now priced
+under the line stays asked, saying "priced under the line today (~21m);
+kept because the owner has not answered". The owner at a terminal is
+never priced by the rule.
 
 *Who is calling* (`RunCards.started_by`). A command counts as the owner's
 only when it is typed at a terminal — its standard input is one (the
@@ -4329,11 +4411,14 @@ stated plainly: this stops slips, not a program that fakes a terminal on
 purpose. Every starter that runs without a terminal, and how it stays
 allowed:
 
-- *The detached child of `runs start` (a load or a command kind,
-  `LongRuns.load_main` / `run_main`)*: never asks. Its card was primed by
-  the starter with `started_by` and the approval before the spawn; the
-  child takes the card (`Recorder#adopt!`) and holds the run to the
-  approval handed in its arguments.
+- *The detached child of `runs start` or `yes` (a load or a command kind,
+  `LongRuns.load_main` / `run_main`; a basket's chain, `chain_main`)*:
+  never asks. Its card was primed by the starter with `started_by` and the
+  request before the spawn; the child (`LongRuns.begin_child`) waits its
+  turn when told to (`--wait`), takes the card (`Recorder#adopt!`) and
+  holds the run to the request handed in its arguments — or, for a run
+  the ask rule let through, to the "limit:SECONDS" handed there (a
+  transient guard, no request).
 - *The detached crawl child (`Trickle.child_main`)*: never asks. The
   starter (`owner` / `loop`) rides its spawn arguments beside the approval
   (`Trickle.spawn_runner`); its card records that starter, and a spawn that
@@ -4362,67 +4447,181 @@ allowed:
   `embed`, `lemma-enrich` run directly): not gated by the rule; their card
   records the starter as read (`owner` at a terminal).
 
-*Approvals and requests* (`Nabu::Ops::RunApprovals`,
-`lib/nabu/ops/run_approvals.rb`, the one writer): one small YAML file per
-record under `local/config/run_approvals/<id>.yml` (an owner ruling:
-instance state beside `grants.yml`; tmp + rename under a lock file),
-format 2. Each record has a small sequential NUMBER (what the owner
-types), the kind, the exact scope, the limits, the price computed when it
-was asked or approved, where it came from (`owner` / `loop`, at a terminal
-or not, the date), the loop's one line of reason (a request) or the
-owner's words (an approval), the answer with its origin, a closing (when,
-why, by whom), the share's measured whole, and every run started under it
-with its allotment and what it consumed. Its state is one of:
+*Run requests* (`Nabu::Ops::RunApprovals`, `lib/nabu/ops/run_approvals.rb`,
+the one writer; the class keeps its older name so the runners' requires
+stand): one small YAML CARD per request under
+`local/config/run_requests/<name>.yml` (an owner ruling: instance state
+beside `grants.yml`; tmp + rename under a lock file), format 3 — the only
+format the gateway reads. A card carries its NAME (the handle the owner
+types: a load is named by its source, `skvr`; any other kind
+`<kind>-<scope>`, `crawl-hawramani-lexicon`; a name taken before gets
+`-2`, `-3` — names are unique forever in the folder and never move to
+another card), a NUMBER (counted on; the sixteen records the box held
+when the format changed keep theirs, shown as "earlier number N"), the
+kind and exact scope, an optional basket, and the REQUIRED fields the
+gateway refuses a request without (the refusal names the field): `what`
+the job is, `why_asked`, what it `changes` (documents, passages, disk),
+`estimate_seconds` and its `basis` (no estimate only beside a basis saying
+why), `limit_seconds` and `limit_reason`, `on_yes` and `on_no` (templates
+per kind, the latter naming the queue row when the card carries one),
+`follows` (what happens by itself afterwards), who `asked` and when, and
+`priced` (when and under which rule version). Optional: `queue_row` and
+`decision` (free text the caller supplies), `limits` (passages, bytes, a
+share — the meters other than hours, for the kinds that meter them).
+Written as the job goes: the `answer` (verb, who, where, when, the words,
+`limit_given` when the owner gives another limit), every run (its
+allotment, consumption, run card and log), and at the end `ended_at`,
+`outcome`, `outcome_note`, `used` (seconds, of the limit) and `result` (the
+run card's result line). Four STATES and seven OUTCOMES:
 
-- *waiting* — the loop's start held no approval and filed it (`nabu runs
-  start KIND SCOPE --why "…" --hours N`, or `start ID`): kind, scope, the
-  limit asked, the price computed now, the reason. Nothing starts; a second
-  start of the same kind and scope names the waiting one instead of filing
-  another. Without `--why` and a limit the start is refused, the line
-  saying how to ask.
-- *in force* — the owner's `nabu yes N` (the asked limits, each form given
-  — `--hours`, `--passages`, `--bytes`, `--share --of` — replacing the
-  asked one; `--standing` keeps it when its job finishes), or `nabu runs
-  approve KIND SCOPE [limits] [--standing] --words "…"` for a run nobody
-  requested.
-- *refused* — the owner's `nabu no N` to a waiting request.
-- *closed* — the approval ended: its limit spent (closed at the end of the
-  run that spent it, or at the next start when a died run's charge spent
-  it); its job finished (below; never a standing approval); handed back by
-  the loop (`nabu runs release N` — anyone may, it only reduces); cancelled
-  by the owner (`nabu no N` on an approval in force); or revoked (`nabu runs
-  revoke N`, kept for an approval nobody requested). A live run under a
-  closed approval stops at its next progress check, as under a revocation.
+- *asked* — the loop filed it (`request!`); an open card of the same kind
+  and scope is named instead of a second.
+- *answered* — the owner's `bin/nabu yes NAME` (owner-only, at a
+  terminal); `--hours` etc. replace the asked limit. The same command
+  starts the job, so a card reads answered only for the seconds before its
+  child begins, while it waits its turn behind a live writer, or when its
+  start was refused (the refusal printed; the loop's next start of that
+  kind and scope runs under it).
+- *running* — a run began under it (`begin_run!`); a run that died may be
+  restarted under it, charged as before.
+- *ended* — `succeeded` (the run ended finished, exit 0; a crawl only when
+  it reports its cone exhausted, short of it `stopped`), `failed` (exit not
+  0), `stopped` (a limit, a stop), `refused` (`no` to an asked card),
+  `cancelled` (`no` to an answered or running card — a live run stops at
+  its next progress check), `withdrawn` (`bin/nabu requests withdraw NAME
+  --reason "…"`, the loop or the owner: it only reduces), `expired` (still
+  asked at a gate: `bin/nabu requests gate`, which also writes
+  `local/config/run_requests/gate.yml` — `{at, tally_seconds}` — from which
+  "ended since the last gate" counts).
 
-`yes`, `no`, `approve`, `revoke` and `requests --mark` are owner-only and
-refuse without a terminal; each answer prints one sentence saying what was
-approved, refused or cancelled. *When a job is finished* (`LongRuns.
-command_finished` / `load_finished`, the crawl's own stop reason),
-conservatively per kind: a crawl when it reports its cone exhausted (every
-lane; any other stop leaves the approval in force); a load when its run
-ended finished, exit 0, and the source's unloaded backlog then reads 0
-(unmeasured = not finished); embed and lemma when the run ended finished,
-exit 0 (it ran out of work — a run that reached its passages allotment
-ends stopped); reuse and maintain when the run ended finished, exit 0 (a
-one-shot job). The runner judges it at the run's end and tells the
-approval through the guard (`Guard#finish!(finished:)`).
+A request is ONE job: any end of a run but a death ends the card, so
+nothing lingers in force after its job; there is no standing request and
+no closing rule to run later. What the owner types resolves (`resolve`):
+an earlier number (all digits, for one release, the name printed back),
+the card named exactly so in a state the verb applies to, the one open
+card of that base (`tlhdig` → `tlhdig-4`), a basket's items, else a
+refusal listing the candidates — never a guess.
 
-*The one list* (`Nabu::Ops::RunRequests`, read-only): `nabu runs
-requests` — and the desk report's approvals section — prints three
-headings: waiting for the owner's answer · in force (used, left; standing
-marked) · closed since the owner last looked (a read marker,
-`local/config/run_approvals/read.mark`, stored by `nabu runs requests
---mark`). Every record says where it came from. *Carry-over*: a format-1
-file (an approval written before requests existed) reads as an approval
-in force carried over, numbered in date order after the highest number on
-file (the origin "terminal not recorded"); the first write under the lock
-rewrites every format-1 file as format 2 with that number, so a number is
-never given twice. `nabu runs requests --closable` reports which approvals
-in force the closing rule would close now — a limit spent, or the job
-finished as read from the record (a crawl whose cone the roster reads
-complete; a load whose last run's card ended finished exit 0 with no
-backlog left; a command kind whose last run's card ended finished exit 0)
-— and closes none: the owner sees that list first. An approval names at least one limit,
+*The owner's yes acts* (`lib/nabu/cli/answers.rb`,
+`LongRuns::Control#start_answered!` / `#start_basket!`). `yes` and `no` are
+the owner's alone: the rule is `RunCards.started_by` (a terminal, and no
+`NABU_RUN_BY=loop`), checked before anything is read, and a caller without
+one is refused with one sentence (`yes refused — only the owner answers —
+…`). `bin/nabu yes NAME` resolves NAME over the asked, answered and running
+cards, answers each asked one (`answer_yes!`), and starts the job at once
+through the kind's OWN start — `start_load`, `start_command` or
+`start_crawl` — with the card as its approval. The owner shortcut of
+`authorize!` (which leaves an owner's run unguarded and uncharged) is NOT
+taken: the Guard holds the run to the card's limit and the run is charged
+to it; the run card records `started_by: owner` and names the request. The
+answer prints three lines — `skvr: started (pid N) — sync skvr
+--parse-only; estimate ~33m, limit 1h45m`, the log path, and "the alarm
+rings when it ends; the outcome is written on the register (stop:
+bin/nabu no skvr)" — after watching up to `BEGIN_WAIT` (10 s) for the
+child's run to begin under the card, so "running" is read, not assumed (a
+child slower than that is said in a note line).
+
+- *Queued behind a live writer.* Where the overlap table would queue the
+  run behind a live catalog writer (whose write lock would otherwise hold
+  it with its clock running) or refuse it beside a rebuild or a sibling on
+  the same side store, the answer does not refuse: the run card is primed
+  queued with the note "waits behind load lnb-newspapers (pid N)", the
+  child is spawned with `--wait`, and the answer prints one line,
+  `skvr: answered yes — queued behind load lnb-newspapers (pid N); it
+  starts by itself when that ends`, and the log path. The child
+  (`LongRuns.await_turn`) asks the table every `WAIT_POLL` (30 s) BEFORE
+  its Guard begins, so the wait spends none of the limit; once nothing is
+  in the way it takes its card and begins. A `no` meanwhile (the card
+  ended) cancels the queued run card at the next ask; `runs stop ID` of
+  the queued card cancels it too. Two answers queued behind the same
+  writer may both begin when it ends — the catalog write lock then
+  serialises them, the second's clock running; answer a basket instead.
+- *A refused start* (a suspended or parked crawl, an unknown source, a
+  live run already under the card, a price past the hours left) leaves the
+  answer standing, prints why, and exits 1.
+- *A basket.* `yes BASKET` answers every asked item (`--except NAMES`
+  leaves items asked) and runs the non-crawl items in SERIES in one
+  detached chain child (`LongRuns.chain_main`, `LongRuns::Chain`): each
+  item has its own run card (queued and primed at the answer, noted
+  "waits its turn in basket …"), its own turn, Guard, limit (per item,
+  never pooled) and outcome; an item answered `no` before its turn is
+  skipped and its run card cancelled; a failed item does not stop the
+  chain; a stop of the chain stops the item in flight and cancels the
+  rest. The chain's log (`local/runs/basket-<name>-<time>.log`) ends with
+  one line per item and the alarm, which rings ONCE, at the chain's end.
+  A crawl item starts beside the chain as its own crawl.
+- *A death.* A child that dies leaves its card `running` (its run entry
+  open, its pid gone). `yes NAME` on such a card — or the loop's next
+  `runs start` of that kind and scope — starts it again under the same
+  card: `begin_run!` settles the died run (charged its last recorded time
+  plus one `TICK`) and the new run gets what is left. `yes` on a card
+  whose run is alive says so and starts nothing.
+- *The end of the run.* `StepRun#close` writes the outcome through the
+  Guard (`Guard#finish!` → `end_run!`: `ended_at`, the outcome from the
+  ending and exit status, `used`, the run card's `result`; the register
+  re-rendered), finishes the run card, and then rings the owner's alarm
+  (`OwnerAlarm.for(local_dir).ring!`, the box's `alarm.command`; its
+  `ALARM` line in the log — no command set says "nothing rang") once,
+  whenever the run was under a request. A crawl under a request writes the
+  same outcome at `Trickle::Runner#finish!` and rings once at EVERY end —
+  its cone's end, a limit, a stop, a give-up — never for a crawl under no
+  request or a begin its request refused.
+- *No.* `bin/nabu no NAME` (a basket: every open item) records `refused`
+  on an asked card and `cancelled` on an answered or running one, with the
+  owner's words (`--words`; default the command as typed); a live run
+  stops at its next guard check, within one `TICK`; a run waiting its turn
+  never starts. One sentence per card: the card's `on_no` for a refusal.
+
+*The register* (`Nabu::Ops::RunRequests`, one renderer): every write that
+changes a state (filing, an answer, a run's first begin, its end, a
+withdrawal, the gate, the migration) re-renders the register under the
+same lock, atomically, at the path the settings overlay names under
+`boards.run_requests` (`local/config/settings.yml`; a relative path is read
+against the repository root; tracked code names only the key). No key =
+no render, said in one line. A progress write (every `TICK`) never
+renders. Sections: Asked, Answered, Running (cards, oldest first; a basket
+a heading with its total estimate) and Ended (a table, newest first: every
+card since the gate mark, then up to 20 before it). `bin/nabu requests`
+prints the same text in the terminal (heading marks dropped; `--json`,
+`--ended N`), `bin/nabu requests show NAME` one card in full,
+`bin/nabu requests render` renders now, and `bin/nabu requests board PATH`
+sets the one settings key (a text edit: every other line of the overlay
+kept byte for byte, its mode kept, nothing of it printed — the overlay
+holds a secret). `rake boards:check` (`Nabu::Ops::RunRequestsCheck`) fails
+on a register that differs from a fresh render (stale or hand-edited; the
+"Rendered" date line ignored), an asked card filed before the gate mark,
+and any record in an older shape (the old folder present, or a card not
+in format 3); no key = the register finding skipped, said in a note. The
+desk report (`rake boards:desk`) has a `requests` section read through
+the gateway: one line per asked card (name, title, estimate, limit, the
+answer to type), one per answered or running card, the count ended since
+the gate; its decisions head counts "N open item(s) + M run request(s)
+asked".
+
+*The migration* (`Nabu::Ops::RunRequestMigration`, `bin/nabu requests
+migrate [--supplement FILE] [--dry-run]`, run once): every record of the
+older folder `local/config/run_approvals/` (format 1 — approvals written
+before requests existed — and format 2 — numbered requests and approvals)
+is read by the migration's own raw reader, joined to its run cards (the
+exit status and result line decide the outcome; a record whose run card
+is absent stops the migration — the outcome is never guessed), named in
+old-number order, mapped field by field (an approval nobody requested
+reads `asked` by the owner with a `reconstructed` line saying it was never
+asked; the old line of reason becomes `what` unless the supplement gives
+one; the price at filing becomes the estimate and its basis, "at filing:
+…"), written through the gateway (`import!`, each card validated) and the
+old folder removed only when read = written = valid. The sixteen records
+the box held carry their outcome and note as data, checked against what
+the records and cards say (a mismatch stops it); the one whose job ran
+outside it reads its end from the history ledger's run row (local time
+there, converted to UTC). The supplement (instance data, keyed by old
+number: `what`, `follows`, `queue_row`, `decision`, `changes`) fills what
+the old records never carried, each field listed under `reconstructed`. A
+second run prints "nothing to migrate"; an interrupted one re-derives the
+same bytes and then removes. `--dry-run` prints the table and writes
+nothing.
+
+A card limits hours always, and the other meters
 each only where the kind's runner can meter it: hours (every kind — the
 elapsed time across all its runs), passages (embed, lemma — handed to the
 command's own `--limit`), bytes (embed, lemma, reuse — the growth of the
@@ -4455,11 +4654,11 @@ back) once per `TICK` (60 s). At an hours or bytes limit (or a closing, or
 a progress write that fails) the run stops itself cleanly: a `StepRun` interrupts its own process
 group (the step in flight stops as under `runs stop`), a crawl stops before
 its next request; the card ends `stopped`, exit 0, the result line naming
-the limit (`limit reached — hours: this run's 2h under approval <id> is
+the limit (`limit reached — hours: this run's 2h under request <name> is
 spent`). A run that processed its whole passages allotment ends `stopped`
-the same way. At the end the run's consumption is written back, with the
-runner's judgment whether the job is finished; the approval then closes
-itself when a limit is spent or (not standing) the job finished. Accounting
+the same way. At the end the run's consumption, exit status and result
+line are written back (`Guard#finish!(exit_status:, result:)` →
+`end_run!`), and the request ends with the outcome they give. Accounting
 is conservative where a number is unknown: a run still live is charged its
 whole passages allotment; a run that died is charged its last recorded time
 plus one `TICK`, the store's growth since its start when larger than its

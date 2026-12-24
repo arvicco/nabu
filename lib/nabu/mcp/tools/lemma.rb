@@ -10,12 +10,15 @@ module Nabu
         "century (each with its date basis), a per-century curve with gold (verified annotation) " \
         "and silver (automatic lemmatization) kept apart, the same by language STAGE (the " \
         "attesting document's lect stage, e.g. grc:koi, lat:cla; null = unstaged), and the top " \
-        "sources. Each century and stage carries `per_million` — attestations per million " \
-        "lemmatized words of the same language(s), century or stage and grade, every source " \
+        "sources. Each century and stage carries `per_million` — the lemma's occurrences per " \
+        "million running words of the same language(s), century or stage and grade, every source " \
         "(gold, silver, and both as `all`) — and `words`, the denominator itself, so a bigger " \
-        "holding never reads as a commoner word: compare RATES across centuries, not counts. A " \
-        "word is one lemma attestation (one distinct lemma in one passage, the numerator's own " \
-        "grain); `basis` states it and the share of words in dated documents. `lemma` folds like " \
+        "holding never reads as a commoner word: compare RATES across centuries, not counts. " \
+        "`unit` says what is counted: \"tokens\" (every token, a lemma repeated inside a passage " \
+        "counted each time; each grade's `tokens` is the numerator, `occurrences` the passages) " \
+        "or \"passage attestations\" (one distinct lemma in one passage, while the lemma index " \
+        "predates its token counts); `basis` states it and the share of words in dated documents. " \
+        "`lemma` folds like " \
         "nabu_search's lemma; `language` scopes to one language (recommended). Read from " \
         "precompiled rollups — instant; aggregate counts only (no texts — nabu_search with " \
         "`lemma` reads the attestations). When the denominators are not built the counts stand " \
@@ -29,6 +32,18 @@ module Nabu
         },
         required: ["lemma"],
         additionalProperties: false
+      }.freeze
+
+      # What a rate counts, by the card's unit (Query::LemmaProfile::Rate).
+      LEMMA_UNITS = { tokens: "tokens", attestations: "passage attestations" }.freeze
+
+      LEMMA_WORDS = {
+        tokens: "a running word: every lemmatized token — every token counts, a lemma repeated inside a " \
+                "passage counts each time, in the numerator and the denominator alike; punctuation is not " \
+                "a word",
+        attestations: "one lemma attestation: one distinct lemma in one passage (a lemma repeated inside a " \
+                      "passage counts once, in the numerator and the denominator alike) — the token counts " \
+                      "arrive with the next full rebuild of the lemma index"
       }.freeze
 
       # The corpus states that carry no profile (a payload, never isError).
@@ -62,6 +77,7 @@ module Nabu
           stages: result.stages.map { |point| lemma_rate_row(point, stage: point.stage) },
           sources: result.sources.map { |share| { source: share.slug, gold: share.gold, silver: share.silver } },
           denominators: result.denominators.to_s,
+          unit: LEMMA_UNITS.fetch(result.unit),
           basis: lemma_basis(result)
         }
       end
@@ -78,8 +94,7 @@ module Nabu
         return nil unless result.denominators == :ok
 
         {
-          word: "one lemma attestation: one distinct lemma in one passage (a lemma repeated inside a " \
-                "passage counts once, in the numerator and the denominator alike)",
+          word: LEMMA_WORDS.fetch(result.unit),
           denominator: "lemmatized words of the same language(s), century or stage and grade, every source",
           dated: "a century is the midpoint of the document's date envelope; undated documents form the " \
                  "undated row",

@@ -21,11 +21,30 @@ name: Windows install
 #                    Pleiades' ~137 MB dump the largest part), one search
 #                    that must find a known word, and status
 #
+# The offline route (the same section, "Without rubygems.org"), for a
+# reader whose connection cannot reach rubygems.org:
+#
+#   gems-zip          `rake windows:gems` on Linux, under plain rake (no
+#                     bundle yet): every gem the lockfile resolves to on
+#                     x64-mingw-ucrt plus the lockfile's bundler, as one zip,
+#                     each gem checked against the lockfile's CHECKSUMS
+#   offline-install   a fresh Windows machine with rubygems.org cut off in
+#                     its hosts file (and a probe that fails the job if it is
+#                     still reachable), the code as the zip, the gems zip
+#                     unpacked into it, then `gem install --local bundler`,
+#                     `bundle install --local` and --help, as typed
+#   gems-release      on a published release only, once the offline install
+#                     is green: the zip is attached to that release, beside
+#                     the release's own source zip, so the two always match
+#
 # Its own workflow so it never slows the main test job. Runs on pull
-# requests and by hand; it needs the network (upstream servers), so a red
-# run names its step — read which one before blaming the code.
+# requests, on a published release and by hand; it needs the network
+# (upstream servers), so a red run names its step — read which one before
+# blaming the code.
 on:
   pull_request:
+  release:
+    types: [published]
   workflow_dispatch:
 
 concurrency:
@@ -99,3 +118,100 @@ jobs:
               "{0,-10} {1,8:N1} MB" -f $dir, ($bytes / 1MB)
             }
           }
+
+  gems-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Ruby (no bundle)
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler: none
+      - name: rake windows:gems
+        run: rake windows:gems
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nabu-windows-gems
+          path: tmp/windows-gems/nabu-windows-gems.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  offline-install:
+    needs: gems-zip
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ["3.3", "4.0"]
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v5
+      - name: The code as the downloaded zip (no git checkout)
+        run: Remove-Item -Recurse -Force .git
+      - name: Install Ruby+Devkit
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler: none
+      - name: ruby -v
+        run: ruby -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: nabu-windows-gems
+          path: ${{ runner.temp }}/gems
+      # From here on this machine cannot reach rubygems.org, as from a
+      # network that blocks it.
+      - name: Cut this machine off from rubygems.org
+        run: |
+          $hosts = "$env:SystemRoot\System32\drivers\etc\hosts"
+          Add-Content -Path $hosts -Value ""   # the file may lack a final newline
+          foreach ($name in "rubygems.org", "www.rubygems.org", "index.rubygems.org", "api.rubygems.org") {
+            Add-Content -Path $hosts -Value "127.0.0.1 $name"
+            Add-Content -Path $hosts -Value "::1 $name"
+          }
+          Clear-DnsClientCache
+      - name: rubygems.org must be unreachable
+        run: |
+          $probe = Join-Path $env:RUNNER_TEMP "probe.rb"
+          @'
+          require "net/http"
+          require "openssl"
+          begin
+            Net::HTTP.get_response(URI("https://index.rubygems.org/versions"))
+            abort "rubygems.org is still reachable: this job would prove nothing"
+          rescue SystemCallError, SocketError, OpenSSL::SSL::SSLError, Net::OpenTimeout => e
+            puts "rubygems.org cut off (#{e.class})"
+          end
+          '@ | Set-Content -Path $probe
+          ruby $probe
+      - name: Unpack the gems zip into the code folder
+        run: Expand-Archive -Path "$env:RUNNER_TEMP\gems\nabu-windows-gems.zip" -DestinationPath .
+      - name: gem install --local bundler
+        run: gem install --local bundler
+      - name: bundle install --local
+        run: bundle install --local
+      - name: ruby bin/nabu --help
+        run: ruby bin/nabu --help
+
+  gems-release:
+    if: github.event_name == 'release'
+    needs: offline-install
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # gh release upload
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nabu-windows-gems
+          path: gems
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "$TAG" gems/nabu-windows-gems.zip --clobber --repo "$GITHUB_REPOSITORY"
+          echo "sha256 $(sha256sum gems/nabu-windows-gems.zip | cut -d' ' -f1)  nabu-windows-gems.zip" >> "$GITHUB_STEP_SUMMARY"

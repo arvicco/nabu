@@ -12,6 +12,7 @@ require_relative "cli/index"
 require_relative "cli/creds"
 require_relative "cli/export"
 require_relative "cli/runs"
+require_relative "cli/requests"
 require_relative "cli/reconstruct"
 require_relative "cli/reuse"
 require_relative "links_mine_commands"
@@ -137,6 +138,12 @@ module Nabu
     desc "runs [SUBCOMMAND] ...ARGS",
          "What runs on this box: the run cards (list, show ID, --json); close-stale (ledger rows nobody closed)"
     subcommand "runs", RunsCLI
+
+    # The run requests: what the loop asks before a long job, the owner's
+    # answers, how each job ended — the register in the terminal.
+    desc "requests [SUBCOMMAND] ...ARGS",
+         "Run requests: the register (asked · answered · running · ended), show NAME, render, migrate, gate"
+    subcommand "requests", RequestsCLI
 
     # P180: the bare-clone story as two read-only cards — the ordered
     # bootstrap plan with measured ETAs, and the probe battery against the

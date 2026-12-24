@@ -405,9 +405,11 @@ module Nabu
                     place: place, kind: kind, facets: facets, meter: meter, meter_pattern: meter_pattern,
                     lect: lect, lects: lects, script: script, date_basis: date_basis, source: source,
                     sources: sources }
+        left_out = window_left_out(catalog, filters, include_restricted: include_restricted)
         if walk == :count
           return count_search(mode, term, catalog: catalog, fulltext: fulltext,
-                                          include_restricted: include_restricted, filters: filters)
+                                          include_restricted: include_restricted, filters: filters,
+                                          left_out: left_out)
         end
         scan_filter_required!(filters, mode) if walk == :scan
 
@@ -433,7 +435,7 @@ module Nabu
         render_search(results, limit: limit, catalog: catalog, incomplete: incomplete, rank_note: rank_note,
                                meter_note: meter_note, word_grain: word_grain, word_grain_note: words_note,
                                place_note: place_note, groups: groups, precedence: moved, date_note: date_note,
-                               form_of: form_of)
+                               form_of: form_of, left_out: left_out)
       rescue Query::MorphFacets::Error, Query::TokenGlosses::Error => e
         raise InvalidArguments, e.message
       end
@@ -685,7 +687,7 @@ module Nabu
       # Restricted license classes are held out of the total unless
       # include_restricted — subtracted class by class, so the number never
       # reveals what the page would withhold.
-      def count_search(mode, term, catalog:, fulltext:, include_restricted:, filters:)
+      def count_search(mode, term, catalog:, fulltext:, include_restricted:, filters:, left_out: nil)
         total = search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters)
         if !include_restricted && filters[:license].nil?
           total -= EXCLUDED_LICENSE_CLASSES.sum do |klass|
@@ -693,9 +695,9 @@ module Nabu
           end
         end
         held_out = include_restricted ? "" : " (restricted license classes held out)"
-        json(count: total,
-             note: "#{total} matching #{total == 1 ? 'passage' : 'passages'} — every match counted under the " \
-                   "filters, never sampled#{held_out}")
+        note = "#{total} matching #{total == 1 ? 'passage' : 'passages'} — every match counted under the " \
+               "filters, never sampled#{held_out}"
+        json(with_left_out({ count: total, note: note }, left_out))
       rescue Nabu::Error => e
         raise InvalidArguments, e.message
       end
@@ -997,7 +999,7 @@ module Nabu
 
       def render_search(results, limit:, catalog:, incomplete: nil, rank_note: nil, meter_note: nil,
                         word_grain: nil, word_grain_note: nil, place_note: nil, groups: nil, precedence: false,
-                        date_note: nil, form_of: nil)
+                        date_note: nil, form_of: nil, left_out: nil)
         # P54-4, present-only keys (additive to the frozen shape): word_grain
         # marks a page the Tibetan word-grain filter actually thinned
         # (filtered-out hits are simply absent); word_grain_note mirrors the
@@ -1009,11 +1011,11 @@ module Nabu
           # form_of: present only when the missed lemma is an inflected form
           # the precompiled form index knows (lemma_form_of).
           extra[:form_of] = form_of[:rows] if form_of && !form_of[:rows].empty?
-          return json({ matches: [],
-                        note: ["no matches", form_of&.dig(:clause), rank_note, meter_note, place_note, date_note,
-                               incomplete,
-                               "looking for a work by name? #{CLARIFY_HINT}"].compact.join(" — "),
-                        coverage: coverage_hint(catalog) }.merge(extra))
+          return json(with_left_out({ matches: [],
+                                      note: ["no matches", form_of&.dig(:clause), rank_note, meter_note, place_note,
+                                             date_note, incomplete,
+                                             "looking for a work by name? #{CLARIFY_HINT}"].compact.join(" — "),
+                                      coverage: coverage_hint(catalog) }.merge(extra), left_out))
         end
 
         shown = results.first(limit)
@@ -1040,7 +1042,34 @@ module Nabu
           also = folded[result.urn]
           also.nil? || also.empty? ? payload : payload.merge(also_held_in: also)
         end
-        json({ matches: matches, note: note }.merge(extra))
+        json(with_left_out({ matches: matches, note: note }.merge(extra), left_out))
+      end
+
+      # How many documents the date window left out by their one known
+      # bound (Query::OpenBounds — the CLI footer's count), under the
+      # call's document filters and with the held-out licence classes off
+      # unless include_restricted; nil with no window.
+      # Split note: also read by nabu_concord (tools/concord.rb).
+      def window_left_out(catalog, filters, include_restricted:)
+        return nil unless filters[:from] || filters[:to]
+
+        facets = (filters[:facets] || {}).merge(filters[:kind] ? { "kind" => filters[:kind] } : {})
+        Query::OpenBounds.new(catalog: catalog, lects: filters[:lects] || :auto).left_out(
+          from: filters[:from], to: filters[:to], lang: filters[:lang], lect: filters[:lect],
+          hold_out: include_restricted ? nil : EXCLUDED_LICENSE_CLASSES, license: filters[:license],
+          source: filters[:source], sources: filters[:sources], place: filters[:place],
+          date_basis: filters[:date_basis], facets: facets.empty? ? nil : facets,
+          script: filters[:script]&.strip&.downcase
+        )
+      end
+
+      # +payload+ with the left-out count (present only when the window set
+      # documents apart) and its sentence on the note.
+      def with_left_out(payload, left_out)
+        return payload unless left_out&.positive?
+
+        payload.merge(window_left_out: left_out,
+                      note: "#{payload[:note]} — #{Query::OpenBounds.sentence(left_out)}")
       end
 
       # A lemma miss on an inflected form (tulit): the lemmas the spelling

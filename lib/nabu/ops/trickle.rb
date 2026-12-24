@@ -212,7 +212,7 @@ module Nabu
         approved = { approval_id: approval_id, started_by: started_by }
         runner = Runner.new(slug: slug, engines: engines, paths: paths, card: card, **approved,
                             alarm: OwnerAlarm.for(config.local_dir),
-                            guard_factory: approval_id && guard_factory(config, approval_id),
+                            guard_factory: approval_id && guard_factory(config, approval_id, paths.log),
                             positions: CrawlPositions.new(dir: paths.dir), loads: tracker(config, slug, engines, paths),
                             loader: lambda { |card_id:, unloaded:|
                               follow_up_load(config, cards, entry, approved, card_id, unloaded, signals: [])
@@ -246,10 +246,11 @@ module Nabu
         follow_up.call(runner.summary) if !finished && runner.summary
       end
 
-      def self.guard_factory(config, approval_id)
+      def self.guard_factory(config, approval_id, log)
         approvals = RunApprovals.new(dir: RunApprovals.dir(config.local_dir))
         lambda do |run_id|
-          RunApprovals::Guard.begin!(approvals: approvals, approval_id: approval_id, run_id: run_id, pid: Process.pid)
+          RunApprovals::Guard.begin!(approvals: approvals, approval_id: approval_id, run_id: run_id, pid: Process.pid,
+                                     log: log)
         end
       end
 
@@ -764,12 +765,14 @@ module Nabu
                     "#{remaining}, #{format_duration(elapsed)} — #{reason}#{heal_note(load_card)}"
           line("STOP #{@slug}: #{reason}")
           line(summary)
-          alarm_if_stranded!(reason, remaining)
           state = ["stop requested", @guard&.reason].include?(reason) ? "stopped" : "finished"
           # The approval's job is finished only when the crawl reports its
           # cone exhausted (LongRuns.command_finished's crawl row).
-          @guard&.finish!(ending: state, finished: reason == CONE_END ? "the crawl reported its cone exhausted" : nil)
-          @card&.finish!(state: state, exit_status: reason.start_with?("fatal", "refused") ? 1 : 0, result: summary)
+          exit_status = reason.start_with?("fatal", "refused") ? 1 : 0
+          @guard&.finish!(ending: state, finished: reason == CONE_END ? "the crawl reported its cone exhausted" : nil,
+                          exit_status: exit_status, result: summary)
+          @card&.finish!(state: state, exit_status: exit_status, result: summary)
+          alarm_at_end!(reason, remaining)
           @summary = Summary.new(slug: @slug, slices: @slices, added: added, held: held, remaining: remaining,
                                  stop_reason: reason, elapsed: elapsed, load_card: load_card,
                                  unloaded: measure&.unloaded)
@@ -777,18 +780,18 @@ module Nabu
           cleanup!
         end
 
-        # An approved crawl that stops for good with pages left rings the
-        # owner's alarm once (its ALARM line in the log): a give-up, a
-        # fatal error, an outage, a refusing upstream, a zero-yield budget.
-        # Never at its cone's end, a stop asked, its approval's own end (a
-        # limit reached, a closing) or a begin its approval refused.
-        def alarm_if_stranded!(reason, remaining)
-          return if @alarm.nil? || @approval_id.nil? || !remaining.positive?
-          return if reason == CONE_END || ["stop requested", @guard&.reason].include?(reason)
+        # A crawl run under a run request (the owner's yes) rings the
+        # owner's alarm once at EVERY end — its cone's end, a limit, a stop,
+        # a give-up, a fatal error — with its ALARM line in the log; the
+        # outcome is on the request (RunApprovals#end_run!). Never for a
+        # crawl under no request, nor for a begin its request refused (no
+        # run took place).
+        def alarm_at_end!(reason, remaining)
+          return if @alarm.nil? || @approval_id.nil? || @guard.nil?
           return if reason.start_with?("refused")
 
-          line("ALARM #{@slug}: stopped for good with #{remaining} page(s) left under approval #{@approval_id} — " \
-               "#{@alarm.ring!}")
+          left = remaining.positive? ? "stopped with #{remaining} page(s) left" : "ended with nothing left"
+          line("ALARM #{@slug}: #{left} under request #{@approval_id} (#{reason}) — #{@alarm.ring!}")
         end
 
         # The source's unloaded backlog now (LoadBacklog), marked and

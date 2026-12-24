@@ -49,6 +49,7 @@ class SilverLemmaCacheTest < Minitest::Test
     et = rows.find { |row| row[:lemma_raw] == "et" }
     assert_equal 1, et[:identity], "et folds to its own surface — precomputed at build"
     assert_equal 0, frons[:identity]
+    assert_equal [2, 1], [frons[:tokens], et[:tokens]], "the running words of each lemma, repeats counted"
 
     arma = @cache.rows_dataset.where(urn: "urn:d:1:2").all
     assert_equal %w[arma], arma.map { |row| row[:lemma_raw] }, "lemma-less tokens contribute nothing"
@@ -59,6 +60,12 @@ class SilverLemmaCacheTest < Minitest::Test
     refute @cache.valid_for?("somethingelse")
     @cache.stamp_version!("v0-obsolete")
     refute @cache.valid_for?(@shelf.fingerprint), "a fold-rules bump invalidates the cache"
+  end
+
+  # The token count joined the cached rows: a cache built before it reads
+  # invalid, so the next apply rebuilds it rather than project NULL counts.
+  def test_the_token_count_bumps_the_projection_version
+    assert_equal "v2-tokens", Nabu::Store::SilverLemmaCache::PROJECTION_VERSION
   end
 
   def test_rebuilding_over_a_stale_cache_replaces_it

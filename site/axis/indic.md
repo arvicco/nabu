@@ -34,7 +34,7 @@ A source wears every desk it serves — these 48 answer this desk. Holdings are 
 | `kannada-texts` | texts | attribution | wired · auto | 20 docs / 19,616 passages |
 | `madurai` | texts | attribution | wired · manual | 755 docs / 1,214,683 passages |
 | `mahan-kosh` | dictionary | attribution | wired · manual | 64,218 entries |
-| `mitra-parallel` | texts | nc | not yet wired | nothing held yet |
+| `mitra-parallel` | texts | nc | wired · frozen | 16,172 docs / 3,381,310 passages |
 | `mw` | dictionary | nc | wired · manual | 193,890 entries |
 | `nabu-data` | feature module | attribution | wired · manual | the library's own published datasets, read back (form-to-lemma tables) |
 | `osbct` | texts | nc | wired · frozen | 118 docs / 89,512 passages |
@@ -66,7 +66,7 @@ A source wears every desk it serves — these 48 answer this desk. Holdings are 
 | `wiktionary-ta` | dictionary | attribution | wired · manual | 13,855 entries |
 | `wiktionary-te` | dictionary | attribution | wired · manual | 23,325 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `san` 978,910 · `pli` 123,815 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 18,619 · `tam` 14,610 · `mal` 11,505 · `tel-Latn` 5,104 · `eng` 4,796 · `kan-Latn` 3,854 … and 33 more (`nabu axis indic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `san` 982,737 · `pli` 123,815 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 18,619 · `tam` 14,610 · `mal` 11,505 · `lzh` 6,657 · `xct` 5,986 · `tel-Latn` 5,104 … and 33 more (`nabu axis indic` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 38 more (`nabu axis indic` lists all).
 

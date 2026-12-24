@@ -129,7 +129,7 @@ module Nabu
             end
             { lemma_folded: row[:lemma_folded], lemma_raw: row[:lemma_raw],
               passage_id: passage[:passage_id], language: row[:language],
-              surface_forms: row[:surface_forms], tier: TIER }
+              surface_forms: row[:surface_forms], tier: TIER, tokens: row[:tokens] }
           end
           next if kept.empty?
 
@@ -138,9 +138,7 @@ module Nabu
           kept.each { |row| tally_row(frequencies, forms, row) }
           insert_rows.concat(kept)
         end
-        fulltext.transaction do
-          insert_rows.each_slice(BATCH) { |slice| fulltext[Indexer::LEMMA_TABLE].multi_insert(slice) }
-        end
+        insert!(fulltext, insert_rows)
       end
 
       # { urn => { passage_id:, language:, slug: } } for LIVE passages, by
@@ -191,6 +189,14 @@ module Nabu
           record_rows.each { |row| tally_row(frequencies, forms, row) }
           rows.concat(record_rows)
         end
+        insert!(fulltext, rows)
+      end
+
+      # The rows into passage_lemmas, in one transaction; a table built
+      # before the tokens column takes them without it (the Indexer's
+      # feature detect).
+      def insert!(fulltext, rows)
+        rows.each { |row| row.delete(:tokens) } unless Indexer.lemma_tokens_column?(fulltext)
         fulltext.transaction { rows.each_slice(BATCH) { |slice| fulltext[Indexer::LEMMA_TABLE].multi_insert(slice) } }
       end
 
@@ -234,7 +240,8 @@ module Nabu
             next
           end
           { lemma_folded: folded, lemma_raw: entry[:raw], passage_id: passage[:passage_id],
-            language: record.language, surface_forms: entry[:forms].join(", "), tier: TIER }
+            language: record.language, surface_forms: entry[:forms].join(", "), tier: TIER,
+            tokens: entry[:tokens] }
         end
       end
 
@@ -243,7 +250,8 @@ module Nabu
           next if lemma.nil? || lemma.empty?
 
           folded = Normalize.search_form(lemma, language: record.language)
-          entry = grouped[folded] ||= { raw: lemma, forms: [] }
+          entry = grouped[folded] ||= { raw: lemma, forms: [], tokens: 0 }
+          entry[:tokens] += 1 if Indexer.word_token?(lemma)
           entry[:forms] << form if form && !form.empty? && !entry[:forms].include?(form)
         end
       end

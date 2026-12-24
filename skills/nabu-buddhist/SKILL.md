@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: buddhist
   origin: generated
-  sources: "bdrc-transcriptions bhsd cbeta derge-kangyur derge-tengyur dpd dsbc e84000 gretil lotsawa-house mvp osbct ptg pts-ped rkts-kanjur sarit suttacentral tipitaka-lk"
+  sources: "bdrc-transcriptions bhsd cbeta derge-kangyur derge-tengyur dpd dsbc e84000 gretil lotsawa-house mitra-parallel mvp osbct ptg pts-ped rkts-kanjur sarit suttacentral tipitaka-lk"
 ---
 
 # The Buddhologist — the `buddhist` desk
@@ -33,6 +33,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `e84000` | 84000 — Translating the Words of the Buddha (English Kangyur translations) | nc |
 | `gretil` | GRETIL — Göttingen Register of Electronic Texts in Indian Languages (TEI corpus) | nc |
 | `lotsawa-house` | Lotsawa House — Tibetan Buddhist texts and translations | nc |
+| `mitra-parallel` | MITRA-parallel — Sanskrit–Tibetan–Chinese aligned Buddhist corpus (Dharmamitra, v3) | nc |
 | `mvp` | Mahāvyutpatti — Sanskrit–Tibetan–Chinese glossary (DILA TEI edition) | open |
 | `osbct` | Sixth Buddhist Council Tipiṭaka (Chaṭṭhasaṅgītipiṭaka) — Unicode corpus (IEBH / BTHAR) | nc |
 | `ptg` | Pentaglot Dictionary of Buddhist Terms — Sanskrit–Manchu–Mongolian–Chinese (DILA TEI edition) | attribution |

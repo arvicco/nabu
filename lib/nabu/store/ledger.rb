@@ -35,6 +35,18 @@ module Nabu
       # config.history_path directly.
       def connect(url) = Store.connect(url)
 
+      # One run row of the ledger at +path+, read-only (a Hash, or nil when
+      # the file or the row is absent). Its times are the ledger's own:
+      # the box's local time, as written.
+      def run_row(path, id)
+        return nil unless File.file?(path.to_s)
+
+        db = Store.connect(path, readonly: true)
+        db.table_exists?(:runs) ? db[:runs].where(id: Integer(id)).first : nil
+      ensure
+        db&.disconnect
+      end
+
       # Apply pending ledger migrations (db/ledger_migrate) to +db+.
       def migrate!(db)
         require "sequel/extensions/migration"

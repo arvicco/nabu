@@ -143,6 +143,48 @@ class ConlluParserTest < Minitest::Test
                  parse_whitelisted(io, language: "orv").first.annotations["translations"])
   end
 
+  # The Uralic treebanks (UD 2.19) translate into Finnish, Russian and the
+  # sister languages under `text_<code>` keys (text_ru, text_fi, text_kpv
+  # …), print the source's own spelling as `text_orig` (a reading) and
+  # gloss examples word by word in `gloss_en` / `gloss_ru`.
+  KOMI_PERMYAK = File.join(FIXTURES, "komi-permyak-uh", "koi_uh-ud-test-head20.conllu")
+
+  def test_the_uralic_translation_keys_ride_translations
+    passages = parse_whitelisted(KOMI_PERMYAK, language: "koi").to_a
+    russian = "Только далеко вправо, на самом горизонте, расплывались два огромных коричневых облака."
+    assert_equal({ "text_ru" => russian }, passages.first.annotations["translations"])
+    minin = passages.find { |p| p.urn.end_with?(":Minin:OjsjaCvettez:3.2") }
+    assert_equal "Кӧть матысмӧ нин рыт, а июль тӧлысся шонді пыр на пӧжӧ жалиттӧг, киссьӧ пӧсь.",
+                 minin.annotations.dig("translations", "text_kpv")
+    skolt = parse_whitelisted(File.join(FIXTURES, "skolt-sami-giellagas", "sms_giellagas-ud-test-head20.conllu"),
+                              language: "sms").to_a
+    assert_equal(8, skolt.count { |p| p.annotations.dig("translations", "text_fi") })
+  end
+
+  def test_text_orig_is_a_reading_never_a_translation
+    passage = parse_whitelisted(KOMI_PERMYAK, language: "koi").find { |p| p.urn.end_with?(":PonomarevaLG_2016:205:1") }
+    assert_equal "ви·с'тала тай, бур ола·н ӧ·тикӧ эг адздзы·л.", passage.annotations["text_orig"]
+    assert_equal({ "text_ru" => "Говорю ведь, хорошей жизни совершенно (я) не видела." },
+                 passage.annotations["translations"])
+  end
+
+  # Comment lines copied verbatim from the r2.19 Moksha JR and Komi-Permyak
+  # UH train splits (no gloss comment falls inside the head-20 fixtures).
+  def test_interlinear_glosses_ride_their_own_keys
+    io = StringIO.new("# sent_id = NekrasovaSergeeva2018:357:1\n# text_orig = Петя ёртась-ӧ Маша-кӧт\n" \
+                      "# text = Петя ёртасьӧ Машакӧт.\n# gloss_ru = Петя дружить-PRS.3 Маша-COM\n" \
+                      "1\ta\ta\tX\t_\t_\t0\troot\t_\t_\n\n" \
+                      "# sent_id = 2\n# text = a\n" \
+                      "# gloss_en = Atu mon ušədə-ńďäŕä-n avaťńəń eŕafsnən chatter:INF suffice:IND.PRS.3SG two days\n" \
+                      "1\ta\ta\tX\t_\t_\t0\troot\t_\t_\n\n")
+    first, second = parse_whitelisted(io, language: "koi").to_a
+    assert_equal "Петя дружить-PRS.3 Маша-COM", first.annotations["gloss_ru"]
+    assert_equal "Петя ёртась-ӧ Маша-кӧт", first.annotations["text_orig"]
+    refute first.annotations.key?("translations"), "a gloss is no translation"
+    assert second.annotations["gloss_en"].end_with?("suffice:IND.PRS.3SG two days")
+    refute second.annotations.key?("gloss_ru"), "a gloss rides its own sentence only"
+  end
+
   # --- original readings ---------------------------------------------------
   # The same sentence in another form beside the `# text` surface: DIPI's
   # Leiden-bracketed `# orig`, the transliterations (PTNK/GLC `translit`,

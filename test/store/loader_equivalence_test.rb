@@ -76,7 +76,11 @@ module Store
     # Re-taken again when the ud fixture tree gained the eighteen Uralic
     # UD v2.19 treebanks (eighteen new documents; no loader change — the
     # tree without them still yields the previous digest).
-    FIXTURE_DIGEST = "11413a402e38d89a82090739ec3e62fc6408025c7e7c67ef9e56965afe750995"
+    # Re-taken again when the CoNLL-U parser began carrying the sentence
+    # translations, original spellings and glosses the Uralic treebanks
+    # declare (the ud fixture passages' annotations and their shas change;
+    # no loader change — both grains still agree byte for byte).
+    FIXTURE_DIGEST = "00f2c798e95abc06f4d905352531fc6dc84af73b0a124b8dceb5436398640426"
     WALK_DIGEST = "1829fe2ffc6de3b33c14cd34a909bad6964d17c3c781f40bde5477685d3ba2cf"
 
     def test_fixture_corpora_load_byte_identically_on_both_grains

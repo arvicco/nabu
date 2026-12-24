@@ -25,7 +25,8 @@ module Nabu
       # const: the projection-rules version — bump whenever
       # Normalize.search_form, the grouping rule, or the identity-lemma
       # rule changes semantics; a stale version invalidates the cache.
-      PROJECTION_VERSION = "v1"
+      # v2-tokens: each row carries its running-word count (tokens).
+      PROJECTION_VERSION = "v2-tokens"
 
       FILENAME = "silver-lemmas.sqlite3"
       BATCH = 5_000
@@ -73,6 +74,7 @@ module Nabu
           String :lemma_raw, null: false
           String :surface_forms
           Integer :identity, null: false
+          Integer :tokens, null: false
         end
         db.create_table(:meta) do
           String :shelf_fingerprint, null: false
@@ -134,14 +136,16 @@ module Nabu
 
       # One shelf record → its cache rows: the SilverLemmaIndexer grouping
       # contract verbatim (group by folded lemma, distinct surface forms in
-      # first-seen order, lemma-less tokens contribute nothing), plus the
-      # precomputed identity bit (folds to one of its own surfaces).
+      # first-seen order, lemma-less tokens contribute nothing, the
+      # running words counted), plus the precomputed identity bit (folds to
+      # one of its own surfaces).
       def project(record)
         grouped = record.tokens.each_with_object({}) do |(form, lemma, _upos), acc|
           next if lemma.nil? || lemma.empty?
 
           folded = Normalize.search_form(lemma, language: record.language)
-          entry = acc[folded] ||= { raw: lemma, forms: [] }
+          entry = acc[folded] ||= { raw: lemma, forms: [], tokens: 0 }
+          entry[:tokens] += 1 if Indexer.word_token?(lemma)
           entry[:forms] << form if form && !form.empty? && !entry[:forms].include?(form)
         end
         grouped.map do |folded, entry|
@@ -150,7 +154,7 @@ module Nabu
           end
           { urn: record.urn, language: record.language, lemma_folded: folded,
             lemma_raw: entry[:raw], surface_forms: entry[:forms].join(", "),
-            identity: identity ? 1 : 0 }
+            identity: identity ? 1 : 0, tokens: entry[:tokens] }
         end
       end
     end

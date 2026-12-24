@@ -108,6 +108,7 @@ module Nabu
           tick.call
         end
         @quarantines = []
+        @superseded_journal = nil
         quarantine = lambda do |ref, error|
           counts[:errored] += 1
           @quarantines << journal(event: "quarantined", params: { "ref_id" => ref.id, "error" => error.message })
@@ -472,13 +473,23 @@ module Nabu
       end
 
       # An attic duplicate of a live letter file: journal once, stay silent
-      # in steady state (the passage loader's stance).
+      # in steady state (the passage loader's stance). These rows carry no
+      # document, passage or entry id, so no index serves a per-twin probe:
+      # on a catalogue of millions of provenance rows each probe was a full
+      # scan, and a re-pinned dictionary has a twin for every letter file.
+      # The journal is read ONCE per load instead, at the first twin only (a
+      # load without twins reads nothing), and every twin is answered from it.
       def journal_superseded(ref)
         params = { "ref_id" => ref.id, "attic_path" => ref.path }
-        return unless Provenance.where(event: "superseded", tool: TOOL,
-                                       params_json: JSON.generate(params)).empty?
+        return unless superseded_journal.add?(JSON.generate(params))
 
         journal(event: "superseded", params: params)
+      end
+
+      def superseded_journal
+        @superseded_journal ||= Provenance.where(event: "superseded", tool: TOOL)
+                                          .exclude(params_json: nil)
+                                          .select_map(:params_json).to_set
       end
 
       def entry_urn(slug, entry)

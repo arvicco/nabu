@@ -15,15 +15,18 @@ module Query
       @source = Nabu::Store::Source.create(slug: "perseus", name: "p", adapter_class: "X", license_class: "open")
     end
 
-    def rollup(century:, occurrences:, grade: "gold", stage: nil, basis: "composition",
+    def rollup(century:, occurrences:, grade: "gold", stage: nil, basis: "composition", tokens: nil,
                lemma: Nabu::Normalize.search_form("λόγος", language: "grc"))
       @catalog[:lemma_rollup].insert(lemma: lemma, language: "grc", century: century, basis: basis, stage: stage,
-                                     grade: grade, source_id: @source.id, occurrences: occurrences, documents: 1)
+                                     grade: grade, source_id: @source.id, occurrences: occurrences, documents: 1,
+                                     tokens: tokens)
     end
 
-    def words(century:, attestations:, grade: "gold", stage: nil, basis: "composition", language: "grc")
+    def words(century:, attestations:, grade: "gold", stage: nil, basis: "composition", language: "grc",
+              tokens: nil)
       @catalog[:lemma_denominators].insert(language: language, century: century, basis: basis, stage: stage,
-                                           grade: grade, source_id: @source.id, attestations: attestations)
+                                           grade: grade, source_id: @source.id, attestations: attestations,
+                                           tokens: tokens)
     end
 
     # A big 2nd c. CE holding and a small 4th c. BCE one: the raw counts
@@ -95,6 +98,38 @@ module Query
       result = profile(language: nil)
       assert_equal 40_000, result.curve.find { |point| point.century == -4 }.words[:gold],
                    "the Latin words never dilute a Greek-only lemma"
+    end
+
+    # The running-word unit: where every row in scope carries its token
+    # count, the rate divides the lemma's tokens (a repeat inside a passage
+    # counted each time) by the running words of the cell.
+    def test_with_token_counts_the_rate_is_tokens_per_million_running_words
+      rollup(century: 1, occurrences: 500, tokens: 900, stage: "grc:koi")
+      rollup(century: 1, occurrences: 50, tokens: 60, grade: "silver", stage: "grc:koi")
+      words(century: 1, attestations: 9_000, tokens: 13_800, stage: "grc:koi")
+      words(century: 1, attestations: 1_000, tokens: 1_200, grade: "silver", stage: "grc:koi")
+      result = profile
+      assert_equal :tokens, result.unit
+      point = result.curve.first
+      assert_equal :tokens, point.unit
+      assert_equal({ gold: 13_800, silver: 1_200 }, point.words)
+      assert_equal 900, point.gold[:tokens]
+      assert_equal 500, point.gold[:occurrences], "the passage count stays readable beside the tokens"
+      assert_in_delta 900 * 1_000_000.0 / 13_800, point.per_million(:gold)
+      assert_in_delta 960 * 1_000_000.0 / 15_000, point.per_million(:all)
+      assert_in_delta 900 * 1_000_000.0 / 13_800, result.stages.first.per_million(:gold)
+      assert_equal({ gold: 13_800, silver: 1_200 }, result.total_words)
+    end
+
+    # One row of the scope without its count keeps the whole card on the
+    # passage unit — never tokens over attestations.
+    def test_a_scope_missing_any_token_count_keeps_the_passage_unit
+      rollup(century: 1, occurrences: 500, tokens: 900)
+      words(century: 1, attestations: 9_000, tokens: 13_800)
+      words(century: nil, attestations: 1_000, basis: nil)
+      result = profile
+      assert_equal :attestations, result.unit
+      assert_in_delta 500 * 1_000_000.0 / 9_000, result.curve.first.per_million(:gold)
     end
 
     def test_unbuilt_denominators_leave_the_counts_and_say_so

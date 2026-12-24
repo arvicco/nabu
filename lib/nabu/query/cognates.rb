@@ -369,25 +369,56 @@ module Nabu
       end
 
       # (ref, root_urn) => language => lemma_folded => { lemma:, surfaces:,
-      # documents: } — the raw meet accumulator.
+      # documents: } — the raw meet accumulator. Only (ref, root) meets that
+      # at least two languages reach are built: a one-language meet can be
+      # neither a group nor a suppressed group (#finish_groups), and on a
+      # whole book they are the great majority (LUKE: about 164,000 of
+      # 182,000). So the walk goes verse by verse: it collects the verse's
+      # (passage, lemma row, root) matches and the languages reaching each
+      # root, then builds entries for the multi-language roots only.
       def accumulate(hits, lemma_rows, roots, doc_of)
         raw = {}
-        hits.each do |hit|
-          urn = hit.fetch(:passage_urn)
-          lemma_rows.fetch(urn, []).each do |row|
-            key = [row.fetch(:language), row.fetch(:lemma_folded)]
-            roots.fetch(key, []).each do |root_urn, borrowed|
-              slot = ((raw[[hit.fetch(:ref), root_urn]] ||= {})[row.fetch(:language)] ||= {})
-              entry = slot[row.fetch(:lemma_folded)] ||=
-                { lemma: row.fetch(:lemma_raw), borrowed: borrowed,
-                  surfaces: Set.new, documents: Set.new, passages: Set.new }
-              entry[:surfaces].merge(row.fetch(:surface_forms).split(", ").reject(&:empty?))
-              entry[:documents].add(doc_of.fetch(urn))
-              entry[:passages].add(urn)
-            end
+        hits.group_by { |hit| hit.fetch(:ref) }.each do |ref, verse_hits|
+          matches, reach = verse_matches(verse_hits, lemma_rows, roots)
+          matches.each do |urn, row, root_urn, borrowed|
+            next unless reach[root_urn] == MANY
+
+            slot = ((raw[[ref, root_urn]] ||= {})[row.fetch(:language)] ||= {})
+            add_witness(slot, row, urn, borrowed, doc_of)
           end
         end
         raw
+      end
+
+      # Marks a root that two or more languages reach in one verse.
+      MANY = Object.new.freeze
+      private_constant :MANY
+
+      # One verse's [matches, root urn => first language | MANY].
+      def verse_matches(verse_hits, lemma_rows, roots)
+        matches = []
+        reach = {}
+        verse_hits.each do |hit|
+          urn = hit.fetch(:passage_urn)
+          lemma_rows.fetch(urn, []).each do |row|
+            language = row.fetch(:language)
+            roots.fetch([language, row.fetch(:lemma_folded)], []).each do |root_urn, borrowed|
+              matches << [urn, row, root_urn, borrowed]
+              seen = (reach[root_urn] ||= language)
+              reach[root_urn] = MANY unless seen == language
+            end
+          end
+        end
+        [matches, reach]
+      end
+
+      def add_witness(slot, row, urn, borrowed, doc_of)
+        entry = slot[row.fetch(:lemma_folded)] ||=
+          { lemma: row.fetch(:lemma_raw), borrowed: borrowed,
+            surfaces: Set.new, documents: Set.new, passages: Set.new }
+        entry[:surfaces].merge(row.fetch(:surface_forms).split(", ").reject(&:empty?))
+        entry[:documents].add(doc_of.fetch(urn))
+        entry[:passages].add(urn)
       end
 
       # The gold-tier lemma dataset (class note; P26-4). A pre-tier index

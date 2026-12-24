@@ -720,16 +720,17 @@ module Nabu
 
       def print_lemma_curve(curve)
         width = (curve.map { |point| point.label.length } + [7]).max
-        say "  #{'century'.ljust(width)}  #{'gold att/docs'.rjust(16)}  #{'silver att/docs'.rjust(16)}" \
+        unit = count_label(curve)
+        say "  #{'century'.ljust(width)}  #{"gold #{unit}/docs".rjust(16)}  #{"silver #{unit}/docs".rjust(16)}" \
             "#{rate_header(curve)}"
         curve.each do |point|
-          say "  #{point.label.ljust(width)}  #{grade_cell(point.gold).rjust(16)}  " \
-              "#{grade_cell(point.silver).rjust(16)}#{rate_cells(point)}"
+          say "  #{point.label.ljust(width)}  #{grade_cell(point.gold, point.unit).rjust(16)}  " \
+              "#{grade_cell(point.silver, point.unit).rjust(16)}#{rate_cells(point)}"
         end
         dated = curve.reject { |point| point.century.nil? }
         return if dated.empty?
 
-        peak = dated.flat_map { |point| [point.gold[:occurrences], point.silver[:occurrences]] }.max
+        peak = dated.flat_map { |point| [count_of(point.gold, point.unit), count_of(point.silver, point.unit)] }.max
         %i[gold silver].each do |grade|
           next if dated.all? { |point| point.public_send(grade)[:occurrences].zero? }
 
@@ -738,8 +739,20 @@ module Nabu
         end
       end
 
-      def grade_cell(tally)
-        tally[:occurrences].zero? ? "—" : "#{commafy(tally[:occurrences])} / #{commafy(tally[:documents])}"
+      def grade_cell(tally, unit)
+        count = count_of(tally, unit)
+        count.zero? ? "—" : "#{commafy(count)} / #{commafy(tally[:documents])}"
+      end
+
+      # The count a row shows: the running words (tokens) when the card's
+      # unit is tokens, else the passage attestations — always the
+      # numerator its rate divides.
+      def count_of(tally, unit)
+        unit == :tokens ? tally[:tokens].to_i : tally[:occurrences]
+      end
+
+      def count_label(points)
+        points.first&.unit == :tokens ? "tok" : "att"
       end
 
       # -- relative frequency (per million lemmatized words) ----------------
@@ -778,14 +791,26 @@ module Nabu
         end
 
         print_lemma_stages(result.stages)
-        scope = result.language ? [result.language] : result.languages
-        say "  per million = attestations ÷ lemmatized words × 1,000,000, the words counted in the same " \
-            "language#{'s' if scope.size > 1} (#{scope.join(', ')}), " \
-            "century or stage and grade, every source. A word is one lemma attestation: one distinct lemma " \
-            "in one passage (the lemma index's grain; a lemma repeated inside a passage counts once, on " \
-            "both sides of the ratio)."
+        say "  #{rate_basis_line(result)}"
         say "  dated = the document's date envelope, bucketed at its midpoint; #{dated_share_line(result)} " \
             "of the lemmatized words sit in dated documents — the rest form the undated row."
+      end
+
+      # What the rate counts, in the card's unit (Query::LemmaProfile::Rate).
+      def rate_basis_line(result)
+        scope = result.language ? [result.language] : result.languages
+        cell = "the same language#{'s' if scope.size > 1} (#{scope.join(', ')}), century or stage and grade, " \
+               "every source"
+        if result.unit == :tokens
+          return "per million = the lemma's tokens ÷ the running words × 1,000,000, the running words being " \
+                 "every lemmatized token of #{cell}: every token counts, a lemma repeated inside a passage " \
+                 "each time; punctuation is not a word."
+        end
+
+        "per million = passage attestations ÷ lemmatized words × 1,000,000, the words counted in #{cell}. " \
+          "A word here is one lemma attestation: one distinct lemma in one passage (a lemma repeated inside " \
+          "a passage counts once, on both sides of the ratio) — the token counts arrive with the next full " \
+          "rebuild of the lemma index and the lemma rollups after it."
       end
 
       def dated_share_line(result)
@@ -801,10 +826,13 @@ module Nabu
 
         width = (stages.map { |point| point.label.length } + [5]).max
         say "  by stage (the attesting document's lect stage; unstaged = no stage resolved):"
-        say "  #{'stage'.ljust(width)}  #{'gold att'.rjust(10)}  #{'silver att'.rjust(10)}#{rate_header(stages)}"
+        unit = count_label(stages)
+        say "  #{'stage'.ljust(width)}  #{"gold #{unit}".rjust(10)}  #{"silver #{unit}".rjust(10)}" \
+            "#{rate_header(stages)}"
         stages.each do |point|
           counts = [point.gold, point.silver].map do |tally|
-            tally[:occurrences].zero? ? "—" : commafy(tally[:occurrences])
+            count = count_of(tally, point.unit)
+            count.zero? ? "—" : commafy(count)
           end
           say "  #{point.label.ljust(width)}  #{counts[0].rjust(10)}  #{counts[1].rjust(10)}#{rate_cells(point)}"
         end
@@ -814,7 +842,7 @@ module Nabu
       # 0 — the signed index skips it), on a scale shared by both grades so
       # the rows compare; "·" = no attestation that century.
       def sparkline(dated, grade, peak)
-        by_century = dated.to_h { |point| [point.century, point.public_send(grade)[:occurrences]] }
+        by_century = dated.to_h { |point| [point.century, count_of(point.public_send(grade), point.unit)] }
         (dated.first.century..dated.last.century).reject(&:zero?).map do |century|
           count = by_century.fetch(century, 0)
           next "·" if count.zero?

@@ -6,6 +6,7 @@ require_relative "../display"
 require_relative "date_basis"
 require_relative "search"
 require_relative "lemma_search"
+require_relative "license_mix"
 
 module Nabu
   module Query
@@ -71,12 +72,17 @@ module Nabu
     # the total, the sort, the sample and the export. When the pool holds
     # every match the total is exact. When it does not, the total is still
     # exact where a priced count answers it: a text query under --lang/
-    # --source/--axis alone (Search#count's one index count); a lemma
-    # under any filter it takes (LemmaSearch#bounded_count — with none but
+    # --source/--axis alone (Search#count's one index count), and under a
+    # licence or with classes held out too (#text_total: the licence read
+    # per source off the source stats, only the matches in sources of mixed
+    # licence judged, TEXT_COUNT_CEILING of them at most); a lemma under
+    # any filter it takes (LemmaSearch#bounded_count — with none but
     # --lang, the distinct attesting passages off the postings index;
-    # otherwise the candidates judged through the catalog when they number
-    # COUNT_CEILING or fewer; classes held out are counted apart and taken
-    # off). Otherwise it is a FLOOR (the matches read) and Page#bounded
+    # under filters answered at document grain, the attestations in the
+    # documents that pass; otherwise the candidates judged through the
+    # catalog when they number COUNT_CEILING or fewer; classes held out
+    # are counted apart and taken off). Otherwise it is a FLOOR (the
+    # matches read) and Page#bounded
     # says so — a reader is never shown a bounded count as a total. A walk
     # the posting ceiling (WALK_CEILING) cut is reported in Page#notes.
     #
@@ -180,6 +186,15 @@ module Nabu
       # const: engine knob — the reader budget's count grain
       COUNT_CEILING = 60_000
 
+      # The matches in sources of mixed licence a text total under a
+      # licence may judge through the catalog (#class_total); past it the
+      # total stays a floor. Smaller than COUNT_CEILING: a text match is
+      # judged by the posting walk, a passage row at a time (measured
+      # 2026-12-23 on the live library: deus's 31,830 matches in nine mixed
+      # sources judged in 2.3 s, over the budget beside the pool read).
+      # const: engine knob — the reader budget's count grain
+      TEXT_COUNT_CEILING = 15_000
+
       # The clause a cut walk's note ends with, and its wording once the
       # total was counted anyway (#counted_notes).
       WALK_FLOOR = ", so the total is a floor (narrow the filters or the term)"
@@ -258,8 +273,10 @@ module Nabu
       # +lects+/+places+ are Search's --lect and --place resolution seams.
       def initialize(catalog:, fulltext:, lects: :auto, places: nil)
         @catalog = catalog
+        @fulltext = fulltext
         @search = Search.new(catalog: catalog, fulltext: fulltext, lects: lects, places: places)
         @lemma_search = LemmaSearch.new(catalog: catalog, fulltext: fulltext, lects: lects, places: places)
+        @license_mix = LicenseMix.new(catalog: catalog)
       end
 
       # Concord +query+ (or +lemma+) and return the first +limit+ Rows in
@@ -366,11 +383,60 @@ module Nabu
           total = lemma_total(lemma, lang: lang, license: license, filters: filters, hold_out: hold_out,
                                      ceiling: ceiling)
           total ? [total, false] : [floor, true]
-        elsif license.nil? && hold_out.empty? && (filters.keys - INDEX_FILTERS).empty?
-          [@search.count(query, lang: lang, **filters), false]
+        elsif (filters.keys - INDEX_FILTERS).empty?
+          total = text_total(query, lang: lang, license: license, filters: filters, hold_out: hold_out,
+                                    ceiling: [ceiling, TEXT_COUNT_CEILING].min)
+          total ? [total, false] : [floor, true]
         else
           [floor, true]
         end
+      end
+
+      # A text query's exact total past the pool under --lang/--source/
+      # --axis and a licence (or the classes held out), or nil where it
+      # would judge more than +ceiling+ passages. The full-text index has
+      # no licence column, so the licence is read per source (LicenseMix):
+      # the sources wholly of the class are one index count, the sources
+      # wholly of other classes are none, and only the matches in sources
+      # of mixed licence are judged through the catalog. The classes held
+      # out are counted so and taken off (a document has one effective
+      # licence).
+      def text_total(query, lang:, license:, filters:, hold_out:, ceiling:)
+        return @search.count(query, lang: lang, **filters) if license.nil? && hold_out.empty?
+        return 0 if license && hold_out.include?(license)
+        return nil unless Store::Indexer.fts_source_column?(@fulltext) && @search.index_countable?(query, lang: lang)
+
+        scope = Array(filters[:source]) | Array(filters[:sources])
+        scope = nil if scope.empty?
+        return class_total(query, license, lang: lang, scope: scope, filters: filters, ceiling: ceiling) if license
+
+        total = @search.count(query, lang: lang, **filters)
+        hold_out.uniq.each do |klass|
+          held = class_total(query, klass, lang: lang, scope: scope, filters: filters, ceiling: ceiling)
+          return nil unless held
+
+          total -= held
+        end
+        total
+      end
+
+      # The matches of effective licence +klass+ (#text_total). The pure
+      # sources are counted directly or, when they outnumber the sources
+      # of other classes, as the scope's count less the others' (the
+      # shorter source list in the MATCH).
+      def class_total(query, klass, lang:, scope:, filters:, ceiling:)
+        split = @license_mix.split(klass, lang: lang, sources: scope) or return nil
+        mixed = split.mixed.empty? ? 0 : @search.count(query, lang: lang, sources: split.mixed, cap: ceiling)
+        return nil if mixed > ceiling
+
+        pure = if split.pure.empty? then 0
+               elsif split.pure.size <= split.zero.size + split.mixed.size
+                 @search.count(query, lang: lang, sources: split.pure)
+               else
+                 others = split.zero.empty? ? 0 : @search.count(query, lang: lang, sources: split.zero)
+                 @search.count(query, lang: lang, **filters) - others - mixed
+               end
+        pure + (mixed.zero? ? 0 : @search.count(query, lang: lang, license: klass, sources: split.mixed))
       end
 
       # A lemma's exact total past the pool (class note, The total), or nil

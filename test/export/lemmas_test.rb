@@ -12,7 +12,7 @@ module Export
     include StoreTestDB
 
     COLUMNS = %w[lemma language century basis stage grade source
-                 occurrences documents century_words license_class].freeze
+                 occurrences documents century_words tokens century_tokens license_class].freeze
 
     def setup
       @catalog = store_test_db
@@ -22,10 +22,11 @@ module Export
                                          license_class: "nc")
     end
 
-    def cell(lemma:, language:, grade:, source:, century: nil, basis: nil, occurrences: 1, documents: 1)
+    def cell(lemma:, language:, grade:, source:, century: nil, basis: nil, occurrences: 1, documents: 1,
+             tokens: nil)
       @catalog[:lemma_rollup].insert(lemma: lemma, language: language, century: century, basis: basis,
                                      grade: grade, source_id: source.id, occurrences: occurrences,
-                                     documents: documents)
+                                     documents: documents, tokens: tokens)
     end
 
     def rows(**)
@@ -41,7 +42,7 @@ module Export
       table, collected = rows
       assert_equal COLUMNS, table.columns.map(&:name)
       assert_equal 1, collected.size
-      assert_equal ["lupus", "lat", -1, "composition", nil, "gold", "alpha", 7, 3, nil, "open"],
+      assert_equal ["lupus", "lat", -1, "composition", nil, "gold", "alpha", 7, 3, nil, nil, nil, "open"],
                    collected.first.values
       assert_equal [%w[alpha open]], collected.first.draws
       assert_empty table.notes, "a non-empty export carries no empty-rollup note"
@@ -50,7 +51,7 @@ module Export
     def test_undated_cells_export_with_null_century_and_basis
       cell(lemma: "zima", language: "chu", grade: "silver", source: @beta)
       _, collected = rows
-      assert_equal ["zima", "chu", nil, nil, nil, "silver", "beta", 1, 1, nil, "nc"], collected.first.values
+      assert_equal ["zima", "chu", nil, nil, nil, "silver", "beta", 1, 1, nil, nil, nil, "nc"], collected.first.values
     end
 
     def test_language_and_grade_filters_narrow_and_echo_into_filters
@@ -58,7 +59,8 @@ module Export
       cell(lemma: "lykos", language: "grc", grade: "gold", source: @alpha)
       cell(lemma: "lupus", language: "lat", grade: "silver", source: @beta)
       table, collected = rows(langs: ["lat"], grades: ["gold"])
-      assert_equal [["lupus", "lat", nil, nil, nil, "gold", "alpha", 1, 1, nil, "open"]], collected.map(&:values)
+      assert_equal [["lupus", "lat", nil, nil, nil, "gold", "alpha", 1, 1, nil, nil, nil, "open"]],
+                   collected.map(&:values)
       assert_equal({ "language" => ["lat"], "grade" => ["gold"] }, table.filters)
     end
 
@@ -69,16 +71,28 @@ module Export
     def test_stage_and_the_century_words_denominator
       @catalog[:lemma_rollup].insert(lemma: "lupus", language: "lat", century: -1, basis: "artifact",
                                      stage: "lat:cla", grade: "gold", source_id: @alpha.id, occurrences: 4,
-                                     documents: 2)
+                                     documents: 2, tokens: 6)
       [[@alpha, "artifact", "lat:cla", 3_000], [@beta, "composition", nil, 1_000]].each do |source, basis, stage, n|
         @catalog[:lemma_denominators].insert(language: "lat", century: -1, basis: basis, stage: stage, grade: "gold",
-                                             source_id: source.id, attestations: n)
+                                             source_id: source.id, attestations: n, tokens: n + 500)
       end
       @catalog[:lemma_denominators].insert(language: "lat", century: -1, grade: "silver", source_id: @alpha.id,
-                                           attestations: 99)
+                                           attestations: 99, tokens: 120)
       _, collected = rows
-      assert_equal ["lupus", "lat", -1, "artifact", "lat:cla", "gold", "alpha", 4, 2, 4_000, "open"],
+      assert_equal ["lupus", "lat", -1, "artifact", "lat:cla", "gold", "alpha", 4, 2, 4_000, 6, 5_000, "open"],
                    collected.first.values
+    end
+
+    # A century any of whose denominator rows lacks its token count
+    # exports century_tokens NULL — never a partial sum.
+    def test_century_tokens_are_null_unless_every_row_carries_them
+      cell(lemma: "lupus", language: "lat", century: -1, grade: "gold", source: @alpha, tokens: 2)
+      @catalog[:lemma_denominators].insert(language: "lat", century: -1, grade: "gold", source_id: @alpha.id,
+                                           attestations: 10, tokens: 12)
+      @catalog[:lemma_denominators].insert(language: "lat", century: -1, grade: "gold", source_id: @beta.id,
+                                           attestations: 10)
+      _, collected = rows
+      assert_equal [20, 2, nil], collected.first.values[9, 3]
     end
 
     def test_an_unknown_grade_refuses

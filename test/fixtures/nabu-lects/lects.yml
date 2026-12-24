@@ -1146,6 +1146,79 @@ anchors:
                    text archive, 4,916 of whose dated prints fall past
                    1650 and so carried no stage at all; the 1652–1702
                    Grand Tour travel journals band here too"}
+    varieties:
+      balt: {name: Baltic German, kind: dialect, wikt: de-bal,
+             note: "Baltendeutsch, Baltisches Deutsch: the German of the
+                    German-speaking population of the Baltic provinces —
+                    old Livonia, i.e. Estland, Livland and Kurland, today's
+                    Estonia and Latvia without Latgale — from the
+                    settlement of the 13th c. to the resettlement of
+                    1939–41 under the German-Soviet treaties (those left
+                    in Estonia in 1945 were deported). Descent: the
+                    settlers of the 13th–16th c. came mostly from the Low
+                    German lands, and Middle Low German was the towns'
+                    written language until about 1600; High German
+                    spread from the 16th–17th c., carried by settlers
+                    from the High German area, and the shift was
+                    complete in the 18th c., while Low German lived on in
+                    speech in noble and burgher circles into the late
+                    19th. The variety is therefore the HIGH German line —
+                    a Low German substrate under a High German standard —
+                    and hangs from de; the Middle Low German records of
+                    Riga, Reval and Dorpat are gml, not this variety (the
+                    single-parent rule: the substrate is prose).
+                    Classification: earlier writers took it for an East
+                    Low German dialect (Sallmann 1889); Kiparsky's view,
+                    now prevailing, is a 'dialektisch gefärbte
+                    hochdeutsche Umgangssprache' (Fremdes im
+                    Baltendeutsch, 1936, p. 11) — a regional colloquial
+                    High German, not a Mundart; the upper estates spoke
+                    and wrote a standard close to the general one, from
+                    the mid-19th c. on the norm of the University of
+                    Dorpat. Laur distinguishes three sociolects (upper,
+                    urban middle-class, lower; the substrate strongest in
+                    the last). Minted kind dialect as the registry's
+                    regional-variety kind; the sociolect layering stays
+                    prose. Traits: tongue-tip r; g spirantized (Tag as
+                    [taːx]); ei as [äi]; the possessive dative (dem
+                    Lehrer seine Mutter) and the present for the future,
+                    both as in Latvian and Estonian; umlaut as a
+                    productive plural. Contact vocabulary — Estonian
+                    loans in Estland and northern Livland, Latvian (the
+                    strongest source) in Kurland and southern Livland
+                    (Kiparsky 1936, pp. 28, 68): Estonian Kaalikas
+                    'swede', Körts 'tavern'; Latvian Pudder 'small
+                    grove', krunkelig 'wrinkled'; Swedish Lag 'law'
+                    (Lagmann 'judge'); Polish Schlapp 'step'; Russian
+                    Bulke 'white roll' and the administrative terms of
+                    the 1889 Russification; Livonian and Yiddish beside
+                    them. Attestation and reference works: Hupel,
+                    Idiotikon der deutschen Sprache in Lief- und Ehstland
+                    (1795); Kohl, Die deutsche Mundart in Kur-, Liv- und
+                    Esthland (1841); Gutzeit, Wörterschatz der deutschen
+                    Sprache Livlands (4 vols, Riga 1859–98, W–Z
+                    unfinished); Mitzka, Studien zum baltischen Deutsch
+                    (1923); Kiparsky 1936; Oskar Masing's Baltic German
+                    dictionary, never completed and its material largely
+                    lost; the Baltic German dictionary begun by Mitzka in
+                    1958 and continued by Schönfeldt; Nottbeck, 1001 Wort
+                    Baltisch (1987). No Glottocode (Glottolog's German,
+                    stan1295, lists Berlin, Hannover and Mansfeld German
+                    only) and no ISO 639 code; the crosswalk is
+                    Wiktionary's etymology-only de-bal, whose parent is
+                    de. The variety composes with the stages: a print of
+                    1650–1900 is de:new/balt, a later one bare de/balt.
+                    Read: de.wikipedia 'Baltisches Deutsch', en.wikipedia
+                    'Baltic German', Vighne Szabó, 'Lexikalisch-semantische
+                    Untersuchung des Baltendeutschen' (Acta Beregsasiensis
+                    2010/2), Wiktionary's Module:etymology_languages/data,
+                    Glottolog, all 2026-12-23. Corpus: five German
+                    newspapers of Riga and Libau digitized by the
+                    National Library of Latvia — Rigasche Zeitung
+                    (1802–1919), Düna-Zeitung (1887–1909), Libausche
+                    Zeitung (1858–1939), Rigasche Rundschau (1895–1939)
+                    and its illustrated supplement (1901–1914); 56,999
+                    issues, about 1.2 million passages, coded de"}
 
   yi:
     name: Yiddish

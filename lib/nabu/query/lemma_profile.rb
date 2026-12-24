@@ -25,16 +25,21 @@ module Nabu
     class LemmaProfile
       # The rate arithmetic shared by a century and a stage: +words+ is the
       # per-grade denominator ({ gold:, silver: }, lemmatized words of the
-      # same language(s), all sources and bases). per_million(grade) — a
-      # grade or :all — is nil where the denominator is zero or absent.
+      # same language(s), all sources and bases) in the card's +unit+ —
+      # :tokens (running words: every token, a repeat inside a passage
+      # counted each time) or :attestations (one per distinct lemma per
+      # passage, the fallback while any row in scope lacks its token
+      # count). per_million(grade) — a grade or :all — is nil where the
+      # denominator is zero or absent.
       module Rate
         def per_million(grade)
           return nil if words.nil?
 
+          key = unit == :tokens ? :tokens : :occurrences
           count, total = if grade == :all
-                           [gold[:occurrences] + silver[:occurrences], words.fetch(:gold) + words.fetch(:silver)]
+                           [gold[key].to_i + silver[key].to_i, words.fetch(:gold) + words.fetch(:silver)]
                          else
-                           [public_send(grade)[:occurrences], words.fetch(grade)]
+                           [public_send(grade)[key].to_i, words.fetch(grade)]
                          end
           total.positive? ? count * PER_MILLION / total : nil
         end
@@ -44,20 +49,25 @@ module Nabu
       PER_MILLION = 1_000_000.0
 
       # One century of the curve: signed index (nil = undated), label, and
-      # per-grade { occurrences:, documents: } plus the bases seen there;
-      # +words+ the century's denominators (nil = not built).
-      Point = Data.define(:century, :label, :gold, :silver, :bases, :words) do
+      # per-grade { occurrences:, documents:, tokens: } plus the bases seen
+      # there; +words+ the century's denominators (nil = not built) in
+      # +unit+.
+      Point = Data.define(:century, :label, :gold, :silver, :bases, :words, :unit) do
         include Rate
 
-        def initialize(century:, label:, gold:, silver:, bases:, words: nil)
+        def initialize(century:, label:, gold:, silver:, bases:, words: nil, unit: :attestations)
           super
         end
       end
 
       # One language stage (the document's lect stage, "grc:koi"; nil =
       # unstaged): per-grade counts and the stage's denominators.
-      StagePoint = Data.define(:stage, :label, :gold, :silver, :words) do
+      StagePoint = Data.define(:stage, :label, :gold, :silver, :words, :unit) do
         include Rate
+
+        def initialize(stage:, label:, gold:, silver:, words:, unit: :attestations)
+          super
+        end
       end
 
       # One source's share: slug, gold and silver attestation totals.
@@ -73,10 +83,13 @@ module Nabu
       # (table empty) | :unattested (built, the form is not in it).
       # +denominators+ :ok | :absent (pre-067 catalog) | :unbuilt; +stages+
       # the per-stage view; +undated_words+ / +total_words+ the per-grade
-      # lemmatized words of the scope's languages, undated and all.
+      # lemmatized words of the scope's languages, undated and all; +unit+
+      # what a word is (:tokens or :attestations, Rate note).
       Result = Data.define(:status, :form, :language, :languages, :first, :last, :curve,
-                           :sources, :dictionary, :seconds, :stages, :denominators, :total_words, :undated_words) do
-        def initialize(stages: [], denominators: :absent, total_words: nil, undated_words: nil, **)
+                           :sources, :dictionary, :seconds, :stages, :denominators, :total_words, :undated_words,
+                           :unit) do
+        def initialize(stages: [], denominators: :absent, total_words: nil, undated_words: nil,
+                       unit: :attestations, **)
           super
         end
 
@@ -92,7 +105,7 @@ module Nabu
       TOP_SOURCES = 5
       # const: render ceiling for the dictionary links (`define` shows the full entry)
       DICTIONARY_LIMIT = 5
-      ZERO = { occurrences: 0, documents: 0 }.freeze
+      ZERO = { occurrences: 0, documents: 0, tokens: 0 }.freeze
 
       def initialize(catalog:)
         @catalog = catalog
@@ -111,12 +124,13 @@ module Nabu
 
         languages = rows.map { |row| row[:language] }.uniq.sort
         denominators = denominator_rows(language ? Nabu::Query::LanguageAliases.variants(language) : languages)
+        @unit = unit_of(rows, denominators)
         curve = build_curve(rows, denominators)
         dated = curve.reject { |point| point.century.nil? }
         Result.new(status: :ok, form: form, language: language, languages: languages,
                    first: edge(dated.first), last: edge(dated.last), curve: curve,
                    sources: top_sources(rows), dictionary: dictionary, seconds: clock - started,
-                   stages: build_stages(rows, denominators), **denominator_fields(denominators))
+                   stages: build_stages(rows, denominators), unit: @unit, **denominator_fields(denominators))
       end
 
       private
@@ -144,7 +158,7 @@ module Nabu
             .map do |century, group|
               Point.new(century: century, label: century ? Nabu::Timeline.century_label(century) : "undated",
                         gold: tally(group, "gold"), silver: tally(group, "silver"),
-                        bases: group.filter_map { |row| row[:basis] }.uniq.sort,
+                        bases: group.filter_map { |row| row[:basis] }.uniq.sort, unit: @unit,
                         words: denominators && words(denominators.select { |row| row[:century] == century }))
             end
       end
@@ -158,7 +172,7 @@ module Nabu
             .sort_by { |stage, _| [stage.nil? ? 1 : 0, starts[stage] || Float::INFINITY, stage.to_s] }
             .map do |stage, group|
               StagePoint.new(stage: stage, label: stage || "unstaged", gold: tally(group, "gold"),
-                             silver: tally(group, "silver"),
+                             silver: tally(group, "silver"), unit: @unit,
                              words: denominators && words(denominators.select { |row| row[:stage] == stage }))
             end
       end
@@ -169,8 +183,20 @@ module Nabu
       def denominator_rows(languages)
         return nil unless denominators_status == :ok
 
-        @catalog[Store::LemmaRollup::DENOMINATOR_TABLE].where(language: languages)
-                                                       .select(:century, :stage, :grade, :attestations).all
+        table = Store::LemmaRollup::DENOMINATOR_TABLE
+        columns = %i[century stage grade attestations]
+        columns << :tokens if @catalog.schema(table).any? { |column, _| column == :tokens }
+        @catalog[table].where(language: languages).select(*columns).all
+      end
+
+      # :tokens when every rollup row and every denominator row in scope
+      # carries its token count; :attestations otherwise (a rollup built
+      # off a lemma index without the counts) — one unit for the whole card.
+      def unit_of(rows, denominators)
+        return :attestations if denominators.nil? || denominators.empty?
+
+        counted = (rows + denominators).none? { |row| row[:tokens].nil? }
+        counted ? :tokens : :attestations
       end
 
       def denominators_status
@@ -189,8 +215,9 @@ module Nabu
       end
 
       def words(rows)
+        key = @unit == :tokens ? :tokens : :attestations
         %w[gold silver].to_h do |grade|
-          [grade.to_sym, rows.select { |row| row[:grade] == grade }.sum { |row| row[:attestations] }]
+          [grade.to_sym, rows.select { |row| row[:grade] == grade }.sum { |row| row[key] }]
         end
       end
 
@@ -202,7 +229,9 @@ module Nabu
         graded = group.select { |row| row[:grade] == grade }
         return ZERO if graded.empty?
 
-        { occurrences: graded.sum { |row| row[:occurrences] }, documents: graded.sum { |row| row[:documents] } }
+        tokens = graded.all? { |row| row[:tokens] } ? graded.sum { |row| row[:tokens] } : nil
+        { occurrences: graded.sum { |row| row[:occurrences] }, documents: graded.sum { |row| row[:documents] },
+          tokens: tokens }
       end
 
       def edge(point)

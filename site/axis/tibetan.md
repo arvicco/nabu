@@ -32,7 +32,7 @@ A source wears every desk it serves — these seventeen answer this desk. Holdin
 | `e84000` | texts | nc | wired · manual | 388 docs / 124,223 passages / 56,794 entries |
 | `jaschke-1881` | texts | open | wired · manual | 696 docs |
 | `lotsawa-house` | texts | nc | wired · manual | 6,388 docs / 413,067 passages |
-| `mitra-parallel` | texts | nc | not yet wired | nothing held yet |
+| `mitra-parallel` | texts | nc | wired · frozen | 16,172 docs / 3,381,310 passages |
 | `monlam-lexicon` | dictionary | attribution | wired · manual | 449,829 entries |
 | `mvp` | dictionary | open | wired · manual | 9,379 entries |
 | `nabu-data` | feature module | attribution | wired · manual | the library's own published datasets, read back (form-to-lemma tables) |
@@ -43,7 +43,7 @@ A source wears every desk it serves — these seventeen answer this desk. Holdin
 | `tibetan-verbs` | dictionary | open | wired · manual | 2,491 entries |
 | `wiktionary-bo` | dictionary | attribution | wired · manual | 3,651 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `bod` 455,971 · `xct` 66,784 · `san` 9,379 · `eng` 3,053 · `otb` 410 · `en` 388 · `xzh` 5.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `bod` 455,971 · `xct` 72,769 · `san` 13,206 · `lzh` 6,360 · `eng` 3,053 · `otb` 410 · `en` 388 · `xzh` 5.
 
 **Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 23 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `cmn` 196 · `por` 142 … and 2 more (`nabu axis tibetan` lists all).
 

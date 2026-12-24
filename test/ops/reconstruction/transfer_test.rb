@@ -132,9 +132,8 @@ class ReconstructionTransferTest < Minitest::Test
     cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(@local), alive: ->(_) { true })
     @card = cards.start!(kind: "crawl", scope: "rail", pid: 4242, started_by: "owner", heartbeat_every: 120)
     approvals = Nabu::Ops::RunApprovals.new(dir: Nabu::Ops::RunApprovals.dir(@local), alive: ->(_) { true })
-    @approval = approvals.approve!(kind: "crawl", scope: "rail", limits: Nabu::Ops::RunApprovals::Limits.new(hours: 8),
-                                   words: "crawl rail for a day", price_seconds: nil, price_note: "unpriced",
-                                   started_by: "owner")
+    name = RunRequestSeed.answered!(approvals, kind: "crawl", scope: "rail", hours: 8, words: "crawl rail for a day")
+    @approval = approvals.find(name).id
     approvals.begin_run!(@approval, run_id: @card, pid: 4242)
     plant("local/trickle/rail.pid", "4242\n")
     origin = CP.read("rail", { "pages" => lane(File.join(@canonical, "rail")) })
@@ -155,8 +154,8 @@ class ReconstructionTransferTest < Minitest::Test
     assert_equal "stopped", copied.state, "a card running on the origin arrives resumable, not running"
     assert_nil copied.pid
     assert_match(%r{resume there: bin/nabu runs start crawl rail}, copied.result)
-    approval = Nabu::Ops::RunApprovals.new(dir: File.join(@dest, "local", "config", "run_approvals")).find(@approval)
-    assert_equal ["crawl rail for a day", 8.0], [approval.words, approval.limits.hours], "the terms travel"
+    approval = Nabu::Ops::RunApprovals.new(dir: File.join(@dest, "local", "config", "run_requests")).find(@approval)
+    assert_equal ["crawl rail for a day", 8.0], [approval.answer.words, approval.limits.hours], "the terms travel"
     assert_equal ["carried", nil], [approval.runs.first.ending, approval.runs.first.pid]
     refute_path_exists File.join(@dest, "local", "trickle"), "no pid file, no seen mark"
     assert_equal({ "held" => 2, "settled" => 2, "box" => "origin" }, record["crawls"]["rail"].except("at"))

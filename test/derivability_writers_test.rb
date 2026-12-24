@@ -370,13 +370,20 @@ class DerivabilityWritersTest < Minitest::Test
   # when the cards were last read, and their states then) — the same
   # operational law kind, never a card and never read by a rebuild.
   # ops/run_approvals (Ops::RunApprovals, architecture §20) is the ONE
-  # writer of local/config/run_approvals/ — one small YAML file per owner
-  # approval of a long run the loop may start (kind, scope, limits, the
-  # price at approval, the owner's words, the runs started under it and
-  # what each consumed), tmp + rename under a lock file: the owner-ruling
-  # write-through law kind (grants.yml's), written by `nabu runs approve`
-  # / `revoke` and by the runner's consumption records, never read by a
-  # rebuild (test_run_approvals_write_only_through_their_gateway).
+  # writer of local/config/run_requests/ — one small YAML card per run
+  # request (what the loop asks before a long job: kind, scope, what it
+  # changes, estimate, limit, the owner's answer, the runs the job took,
+  # its outcome), the gate mark gate.yml, and the register file the
+  # settings overlay names (rendered under the same lock), tmp + rename
+  # under a lock file: the owner-ruling write-through law kind (grants.yml's),
+  # never read by a rebuild (test_run_requests_write_only_through_their_gateway).
+  # ops/run_request_migration removes the older folder
+  # local/config/run_approvals/ once — after every record in it was written
+  # as a card through the gateway (RunApprovals#import!) and validated.
+  # ops/settings_line is the write-through of ONE two-level key of the
+  # settings overlay (local/config/settings.yml — `nabu requests board`):
+  # a text edit keeping every other line byte for byte, tmp + rename, the
+  # file's mode kept; the instance-config write-through law kind.
   # ops/crawl_positions (Ops::CrawlPositions, architecture §21) is the ONE
   # writer of local/trickle/<slug>.seen.json — the newest crawl position
   # this box has seen per paced-crawl source (held, settled, last slice,
@@ -483,9 +490,16 @@ class DerivabilityWritersTest < Minitest::Test
   # --out FILE`: the reader's export of the concordance lines (CSV or
   # JSON Lines) and FILE.manifest.json beside it, at the path the reader
   # names — the caller-named-output law kind, a reader's take-away,
-  # nothing under db/ or the three permanent folders.
+  # nothing under db/ or the three permanent folders. ops/windows_gems
+  # (`rake windows:gems`) writes ONE file, the offline gem zip for Windows
+  # (tmp/windows-gems/ by default, or the caller-named path), downloaded
+  # from rubygems.org and checked against Gemfile.lock — the
+  # runner/caller-named-output law kind: a build product CI attaches to a
+  # release, nothing under db/ or the three permanent folders, never read
+  # back as state.
   WRITER_ALLOWLIST = %w[
     nabu/cli/query/concord.rb
+    nabu/ops/windows_gems.rb
     nabu/backup/generations.rb
     nabu/store/text_normalized_diet.rb
     nabu/ops/rebuild_census.rb nabu/ops/db_snapshot.rb
@@ -558,6 +572,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/ops/sources_table.rb
     nabu/ops/skill_pack.rb nabu/ops/outreach_probe.rb nabu/ops/proof_cadence.rb
     nabu/ops/drill.rb nabu/ops/trickle.rb nabu/ops/run_cards.rb nabu/ops/run_approvals.rb
+    nabu/ops/run_request_migration.rb nabu/ops/settings_line.rb
     nabu/ops/crawl_positions.rb
     nabu/data_build/runner.rb nabu/data_build/sources_bib.rb
     nabu/data_build/places_lpf_builder.rb nabu/data_build/readme_index.rb
@@ -642,13 +657,15 @@ class DerivabilityWritersTest < Minitest::Test
   # write that fails surfaces to the owner instead of passing silently.
   # ops/run_roster (the paced-crawl roster) only reads: a live crawl's card
   # names its stop command.
-  # ops/desk_report only reads (a live run keeps its approval off the idle list).
+  # ops/run_request_migration only reads (the run cards a migrated record
+  # names give its exit status, result line and log).
   # ops/reconstruction/carry opens the gateway over a box-transfer COPY of
   # local/ (never this box's own): it lists the copy's cards and rewrites
   # every one recorded running through the gateway's carry! verb, and
   # names one crawl source's card files for a scoped copy.
   RUN_CARD_WRITERS = %w[nabu/cli/admin.rb nabu/ops/long_runs.rb nabu/ops/trickle.rb].freeze
-  RUN_CARD_READERS = %w[nabu/cli/runs.rb nabu/cli/sync.rb nabu/ops/desk_report.rb nabu/ops/run_roster.rb].freeze
+  RUN_CARD_READERS = %w[nabu/cli/runs.rb nabu/cli/sync.rb nabu/ops/run_request_migration.rb
+                        nabu/ops/run_roster.rb].freeze
   RUN_CARD_TRANSFER = %w[nabu/ops/reconstruction/carry.rb].freeze
 
   def test_run_cards_write_only_through_their_gateway
@@ -662,29 +679,31 @@ class DerivabilityWritersTest < Minitest::Test
                  "no caller drives the gateway's write verbs directly"
   end
 
-  # The run approvals (local/config/run_approvals/): ONE gateway names the
-  # directory and writes the files. The control surface (ops/long_runs) and
-  # the trickle child open it — both to begin a run under an approval and
-  # record what it consumed; cli/runs drives the owner's approve (through
-  # the control surface), lists, and revokes; ops/run_roster only reads
-  # whether a crawl approval stands; ops/run_approval_check only reads
-  # (boards:check's idle-approval note); ops/reconstruction/carry
-  # closes the open runs of a box-transfer COPY's approvals (carry_open_runs!)
-  # and names one crawl source's approval files for a scoped copy;
-  # ops/desk_report only reads (the desk report's approvals section: the
-  # one list and the idle/stopped notes); cli/answers drives the owner's
-  # `yes N` / `no N` (the gateway's owner-only answers).
-  RUN_APPROVAL_OPENERS = %w[nabu/cli/answers.rb nabu/cli/runs.rb nabu/ops/desk_report.rb nabu/ops/long_runs.rb
-                            nabu/ops/reconstruction/carry.rb nabu/ops/run_approval_check.rb
+  # The run requests (local/config/run_requests/): ONE gateway names the
+  # directory and writes the cards. The control surface (ops/long_runs)
+  # and the trickle child open it — to file a request, begin a run under
+  # an answered one and record what it consumed; cli/requests lists,
+  # shows, renders, migrates, withdraws and gates; cli/runs keeps the
+  # older words as aliases of those (no gateway of its own); ops/run_roster
+  # only reads whether a crawl request stands; ops/run_requests_check
+  # only reads (boards:check); ops/reconstruction/carry closes the open
+  # runs of a box-transfer COPY's cards (carry_open_runs!) and names one
+  # crawl source's card files for a scoped copy; ops/desk_report only
+  # reads (the desk report's requests section); cli/answers drives the
+  # owner's `yes NAME` / `no NAME` (the gateway's owner-only answers).
+  RUN_APPROVAL_OPENERS = %w[nabu/cli/answers.rb nabu/cli/requests.rb nabu/ops/desk_report.rb nabu/ops/long_runs.rb
+                            nabu/ops/reconstruction/carry.rb nabu/ops/run_requests_check.rb
                             nabu/ops/run_roster.rb nabu/ops/trickle.rb].freeze
 
-  def test_run_approvals_write_only_through_their_gateway
-    named = grep_files(%r{DIRNAME = "run_approvals"|"config", "run_approvals"|config/run_approvals"})
-    assert_equal %w[nabu/ops/run_approvals.rb], named, "only the gateway names the approvals directory"
+  def test_run_requests_write_only_through_their_gateway
+    named = grep_files(%r{DIRNAME = "run_requests"|"config", "run_requests"|config/run_requests"})
+    assert_equal %w[nabu/ops/run_approvals.rb], named,
+                 "only the gateway names the requests directory"
     assert_equal RUN_APPROVAL_OPENERS, grep_files(/RunApprovals\.new\(/),
-                 "a new file opening the approvals gateway is a deliberate allowlist decision"
-    assert_equal %w[nabu/cli/runs.rb nabu/ops/long_runs.rb], grep_files(/\.approve!\(/),
-                 "an approval is written only by `runs approve` through the control surface (its owner-only check)"
+                 "a new file opening the requests gateway is a deliberate allowlist decision"
+    assert_empty grep_files(/\.approve!\(/), "no approval is written outside a request: `runs approve` is gone"
+    assert_equal %w[nabu/ops/run_request_migration.rb], grep_files(/OLD_DIRNAME = "run_approvals"/),
+                 "only the one migration names the older folder"
   end
 
   private

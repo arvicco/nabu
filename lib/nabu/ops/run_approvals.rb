@@ -4,75 +4,81 @@ require "fileutils"
 require "time"
 require "yaml"
 
+require_relative "../config"
 require_relative "../errors"
 require_relative "../eta"
 require_relative "../process_probe"
+require_relative "detached_spawn"
 
 module Nabu
   module Ops
-    # The RUN APPROVALS (architecture §20): the loop's numbered REQUESTS to
-    # start a long run, the owner's answers, and the approvals in force the
-    # loop may start — and restart if they died — without asking again.
-    # One small YAML file per record under
-    # local/config/run_approvals/<id>.yml (an owner ruling: instance state
-    # beside grants.yml and the creep acceptances), and this class the ONE
-    # gateway that writes them (the derivability writer census).
+    # The RUN REQUESTS (architecture §20): the loop asking the owner before
+    # it starts one long job on the library, the owner's answer, the runs
+    # the job took and how it ended. One small YAML file per request — a
+    # CARD — under local/config/run_requests/<name>.yml (instance state:
+    # owner answers beside grants.yml and the creep acceptances), and this
+    # class the ONE gateway that writes them (the derivability writer
+    # census). The class keeps its older name so the runners' requires
+    # stand; what it writes is format 3.
     #
-    # A record carries a small sequential NUMBER (what the owner types:
-    # `bin/nabu yes 3`), a run KIND and an exact SCOPE, its LIMITS, the
-    # price computed when it was asked or approved, where it came from (the
-    # loop or the owner, at a terminal or not, the date), the loop's one
-    # line of reason (a request) or the owner's words (an approval), and
-    # every run started under it with what each consumed. Its STATE:
+    # A card carries its NAME (what the owner types: `bin/nabu yes skvr`;
+    # a load is named by its source, any other kind "<kind>-<scope>", a
+    # name taken before gets -2, -3 — names never move to another card), a
+    # NUMBER (counted on; the numbers of the first sixteen survive only as
+    # "earlier number N"), the KIND and exact SCOPE, what the job is, why it
+    # is asked, what it changes, its estimate and the basis of it, the
+    # limit at which it is stopped and why there, what yes and no do, what
+    # follows by itself, who asked and when, the answer, every run the job
+    # took, and — once ended — its OUTCOME. Four STATES, seven OUTCOMES:
     #
-    #   waiting   the loop asked (#request!); no answer yet
-    #   in force  the owner said yes (#answer_yes!) or approved it outright
-    #             (#approve!)
-    #   refused   the owner said no to a waiting request
-    #   closed    it ended: its limit spent, the job it was for finished
-    #             (never a STANDING approval's), handed back by the loop
-    #             (#release!), cancelled by the owner (#answer_no!), or
-    #             revoked (#revoke!)
+    #   asked     the loop asked (#request!); no answer yet
+    #   answered  the owner said yes (#answer_yes!); no run has begun
+    #   running   a run began under it (#begin_run!); a run that died may
+    #             be restarted under it, charged as before
+    #   ended     succeeded · failed · stopped (the run's own end,
+    #             #end_run!) · refused (no to an asked card) · cancelled
+    #             (no to an answered or running card) · withdrawn (the
+    #             loop or the owner, #withdraw! — it only reduces) ·
+    #             expired (asked and unanswered at a gate, #gate!)
     #
-    # Limits are absolute (hours, passages, bytes — each only where the
-    # kind's runner can meter it, SUPPORTED), a SHARE OF A WHOLE (percent of
-    # a named, measurable whole — WHOLES; the whole is measured when the
-    # first run under the approval starts and frozen there, so a restart
-    # never re-bases it), or both, the tighter binding. A share is never an
-    # overrun tolerance over a price.
+    # A request is ONE job: any end of a run but a death ends the card, so
+    # nothing lingers "in force" past its job.
     #
-    # The limits are checked HERE, never left to the starter: #begin_run!
-    # (under the file lock) settles any run that died, refuses beside a
-    # live sibling, an approval not in force or a spent limit, and returns
-    # the run's allotment — what is left of every limit after every earlier
-    # run's consumption. Restarts therefore never add up to more than was
-    # approved. The runner's Guard enforces the allotment while the run
-    # runs and writes its consumption back (#progress!, #end_run!); the end
-    # closes the approval when its limit is spent or its job finished.
+    # Limits: the hours limit is +limit_seconds+ (the owner's yes may give
+    # another, answer.limit_given); passages, bytes and a share of a
+    # measured whole ride the optional +limits+ map for the kinds whose
+    # runner meters them (SUPPORTED, WHOLES). The limits are checked HERE:
+    # #begin_run! (under the file lock) settles any run that died, refuses
+    # beside a live sibling, on a card not answered or running, or on a
+    # spent limit, and returns the run's allotment — what is left after
+    # every earlier run. The runner's Guard enforces it and writes the
+    # consumption back (#progress!, #end_run!).
     #
     # Conservative accounting where a number is unknown: a run still live
     # is charged its whole passages allotment; a run that died is charged
     # its last recorded time plus one progress interval (TICK), the
-    # store's growth since its start when that is larger than its last
-    # record, and its whole passages allotment unless it recorded a count.
+    # store's growth since its start when larger, and its whole passages
+    # allotment unless it recorded a count.
     #
     # Only the owner — a command typed at a terminal (RunCards.started_by)
-    # — answers, approves or revokes (OWNER_ONLY); the loop asks and hands
-    # back, which can only reduce what it may do. FORMAT 2; a format-1
-    # file (an approval written before requests existed) is read as an
-    # approval in force carried over, numbered in date order, and rewritten
-    # as format 2 at the next write. Under ops/, outside the derivation
-    # fingerprint: nothing here shapes a derived row.
+    # — answers (OWNER_ONLY); withdraw and gate are anyone's (they only
+    # reduce). Every write that changes a state re-renders the register
+    # (RunRequests#render) at the path the settings overlay names under
+    # SETTING, under the same lock; no path set = no render, said in one
+    # line. Under ops/, outside the derivation fingerprint: nothing here
+    # shapes a derived row.
     class RunApprovals
       class Error < Nabu::Error; end
-      # A rule says no: the line names the limit or the mismatch.
+      # A rule says no: the line names the field, the limit or the state.
       class Refused < Nabu::Error; end
 
-      DIRNAME = "run_approvals"
-      # const: the record file format's version (2: numbers, requests, answers, closing)
-      FORMAT = 2
-      # The read marker `runs requests --mark` keeps: the owner's last look.
-      MARK_FILE = "read.mark"
+      DIRNAME = "run_requests"
+      # const: the card file format's version (3: names, four states, seven outcomes)
+      FORMAT = 3
+      # The gate mark `requests gate` writes: {at, tally_seconds}.
+      GATE_FILE = "gate.yml"
+      # The settings overlay's key naming the register file.
+      SETTING = %w[boards run_requests].freeze
       # The meters each kind's runner can enforce while it runs.
       SUPPORTED = {
         "crawl" => %w[hours], "load" => %w[hours], "embed" => %w[hours passages bytes],
@@ -84,12 +90,22 @@ module Nabu
       # const: seconds between a guarded run's progress writes — also the
       # surcharge a died run pays on its last recorded time
       TICK = 60
-      OWNER_ONLY = "only the owner answers, approves or revokes — a command typed at a terminal; this one is the " \
-                   "loop's (no terminal, or NABU_RUN_BY=loop)"
-      STATES = ["waiting", "in force", "refused", "closed"].freeze
+      OWNER_ONLY = "only the owner answers — a command typed at a terminal; this one is the loop's (no terminal, " \
+                   "or NABU_RUN_BY=loop)"
+      STATES = %w[asked answered running ended].freeze
+      OUTCOMES = %w[succeeded failed stopped refused cancelled expired withdrawn].freeze
+      # The fields a card must carry (non-blank; estimate_seconds may be
+      # nil only beside a basis saying why).
+      REQUIRED = %w[id name number kind scope what why_asked changes estimate_seconds basis limit_seconds limit_reason
+                    on_yes on_no follows asked priced].freeze
+      # Every field of a card, in the order a file carries them.
+      FIELDS = %w[id name number kind scope basket what why_asked changes estimate_seconds basis limit_seconds
+                  limit_reason limits on_yes on_no follows queue_row decision asked answer priced whole runs ended_at
+                  outcome outcome_note used result reconstructed].freeze
+      NAME = /\A[a-z0-9][a-z0-9-]*\z/
       MONOTONIC = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
 
-      # What the owner wrote (or the loop asked). nil = that form is not used.
+      # The limits a card holds a run to. nil = that form is not used.
       Limits = Data.define(:hours, :passages, :bytes, :share_percent, :share_of) do
         def initialize(hours: nil, passages: nil, bytes: nil, share_percent: nil, share_of: nil)
           super(hours: hours&.to_f, passages: passages&.to_i, bytes: bytes&.to_i,
@@ -104,12 +120,11 @@ module Nabu
 
         def share? = !share_percent.nil?
 
-        # These limits with every form +other+ gives replacing its own
-        # (the owner's `yes N --hours H` over the loop's asked limits).
-        def merge(other)
-          given = other.to_h.compact
-          given["share_of"] ||= share_of if given.key?("share_percent")
-          Limits.from_h(to_h.merge(given))
+        # The meters other than hours, compact (the card's +limits+ map);
+        # nil when there are none.
+        def extra
+          rest = to_h.except("hours").compact
+          rest.empty? ? nil : rest
         end
 
         def render
@@ -132,58 +147,55 @@ module Nabu
 
       Whole = Data.define(:name, :value, :measured_at, :run)
 
-      # Where a record, an answer or a closing came from: +by+ owner or
-      # loop, +terminal+ true / false / nil (not recorded — a format-1
-      # file), +at+ the date and time, +carried+ a format-1 approval.
-      Origin = Data.define(:by, :terminal, :at, :carried) do
+      # Who asked, or answered: +by+ owner or loop, +terminal+ true /
+      # false / nil (not recorded), +at+ the time.
+      Origin = Data.define(:by, :terminal, :at) do
         def self.from_h(hash)
           return nil if hash.nil?
 
-          new(by: hash["by"], terminal: hash["terminal"], at: hash["at"] && Time.iso8601(hash["at"].to_s).utc,
-              carried: hash["carried"] ? true : false)
+          new(by: hash["by"], terminal: hash["terminal"], at: hash["at"] && Time.iso8601(hash["at"].to_s).utc)
         end
 
-        # "the loop (no terminal) 2026-12-23" and the like.
-        def describe
-          where = { true => "at a terminal", false => "no terminal" }.fetch(terminal, "terminal not recorded")
-          who = by == "loop" ? "the loop" : "the owner"
-          "#{who} (#{where}) #{at&.utc&.strftime('%Y-%m-%d')}"
-        end
+        def day = at&.utc&.strftime("%Y-%m-%d")
       end
 
-      # One run started under an approval and what it consumed.
+      # One run the job took and what it consumed; +card+ the run card's
+      # id, +log+ its log.
       Entry = Data.define(:id, :pid, :started_at, :allotted, :start_size, :spent_seconds, :spent_bytes, :passages,
-                          :ended_at, :ending) do
+                          :ended_at, :ending, :card, :log) do
         def ended? = !ended_at.nil?
       end
 
-      Approval = Data.define(:id, :number, :kind, :scope, :limits, :asked, :why, :price_seconds, :price_note,
-                             :words, :standing, :origin, :requested_at, :approved_at, :answer, :refused_at,
-                             :revoked_at, :closed_at, :closed_reason, :closed_note, :closed_by, :whole, :runs,
-                             :path, :format) do
-        def revoked? = !revoked_at.nil?
-        def refused? = !refused_at.nil?
-        def closed? = !closed_at.nil? || revoked?
-        def ended? = closed? || refused?
-        def waiting? = !ended? && approved_at.nil?
-        def in_force? = !ended? && !approved_at.nil?
-        def standing? = standing ? true : false
-        def carried? = origin&.carried ? true : false
+      # The answer: +verb+ (yes · no · approve, the last only on the cards
+      # carried from the first approvals), who, where, when, the words,
+      # and the limit the owner gave in place of the asked one (seconds).
+      Answer = Data.define(:verb, :by, :terminal, :at, :words, :limit_given)
+
+      Card = Data.define(:id, :name, :number, :kind, :scope, :basket, :what, :why_asked, :changes,
+                         :estimate_seconds, :basis, :limit_seconds, :limit_reason, :extra_limits, :on_yes, :on_no,
+                         :follows, :queue_row, :decision, :asked, :answer, :priced, :whole, :runs, :ended_at, :outcome,
+                         :outcome_note, :used, :result, :reconstructed, :path) do
+        def ended? = !outcome.nil?
+        def asked? = !ended? && answer.nil?
+        def answered? = !ended? && !answer.nil? && runs.empty?
+        def running? = !ended? && !answer.nil? && !runs.empty?
+        # Answered or running: a run may begin (or begin again) under it.
+        def in_force? = answered? || running?
 
         def state
-          return "refused" if refused?
-          return "closed" if closed?
+          return "ended" if ended?
+          return "asked" if asked?
 
-          waiting? ? "waiting" : "in force"
+          runs.empty? ? "answered" : "running"
         end
 
-        # When it stopped being waiting or in force (nil while it is).
-        def ended_at = [closed_at, revoked_at, refused_at].compact.min
+        # The hours limit in force: the owner's, else the asked one.
+        def limit_in_force = answer&.limit_given || limit_seconds
 
-        # Why it closed, one phrase ("revoked" for a revocation).
-        def closing = revoked? && closed_at.nil? ? "revoked by the owner" : closed_note.to_s
+        def limits
+          Limits.from_h((extra_limits || {}).merge("hours" => limit_in_force && (limit_in_force / 3600.0)))
+        end
 
-        def approved_on = approved_at&.utc&.strftime("%Y-%m-%d")
         def whole_unmeasured? = limits.share? && whole.nil?
 
         # The passages limit in force: the absolute, the share of the
@@ -192,203 +204,278 @@ module Nabu
           share = (limits.share_percent * whole.value / 100.0).floor if limits.share? && whole
           [limits.passages, share].compact.min
         end
+
+        # The short title the register heads the card with: the head of
+        # +what+, before its first parenthesis, colon or dash.
+        def title
+          head = what.to_s.split(/\s\(|:\s|\s—\s/).first.to_s.strip.delete_suffix(".")
+          head.empty? ? "#{kind} #{scope}" : head.sub(/\A[A-Z](?=[a-z])/, &:downcase)
+        end
       end
+
+      Resolution = Data.define(:cards, :note, :basket)
 
       def self.dir(local_dir) = File.join(local_dir, "config", DIRNAME)
 
-      def initialize(dir:, now: -> { Time.now.utc }, alive: ProcessProbe.method(:alive?))
+      # The register path the settings overlay of +local_dir+ names (a
+      # relative one against the repository root); nil when it names none.
+      def self.register_path(local_dir)
+        value = Nabu::Config.local_settings(local_dir).dig(*SETTING)
+        return nil if value.to_s.strip.empty?
+
+        File.expand_path(value.to_s, DetachedSpawn::ROOT)
+      end
+
+      # The format-3 problems of one card as read (a Hash); [] = valid.
+      def self.problems(data)
+        return ["not a mapping"] unless data.is_a?(Hash)
+
+        found = []
+        found << "format #{data['format'].inspect}, not #{FORMAT}" unless data["format"] == FORMAT
+        REQUIRED.each do |field|
+          value = data[field]
+          next if field == "estimate_seconds" && data.key?(field) && !data["basis"].to_s.strip.empty?
+
+          found << "#{field} missing" if value.nil? || (value.respond_to?(:empty?) && value.empty?)
+        end
+        found << "name #{data['name'].inspect} is not a name" unless data["name"].to_s.match?(NAME)
+        found << "outcome #{data['outcome'].inspect} is not one of the seven" if
+          data["outcome"] && !OUTCOMES.include?(data["outcome"])
+        found << "ended_at and outcome go together" if data["outcome"].nil? != data["ended_at"].nil?
+        if data["asked"].is_a?(Hash) && !(data["asked"]["by"] && data["asked"]["at"])
+          found << "asked carries no by and at"
+        end
+        found << "priced carries no at" if data["priced"].is_a?(Hash) && data["priced"]["at"].nil?
+        found << "a run under no answer" if Array(data["runs"]).any? && data["answer"].nil?
+        found
+      end
+
+      # +register+: the register file's path (nil: none), or :settings —
+      # the path the settings overlay over this directory's local/ names.
+      def initialize(dir:, now: -> { Time.now.utc }, alive: ProcessProbe.method(:alive?), register: :settings)
         @dir = dir
         @now = now
         @alive = alive
+        @register = register
       end
 
       attr_reader :dir
 
-      # -- the owner's verbs ---------------------------------------------------------
-
-      # Write a new approval in force (no request before it); returns its
-      # id. Refuses the loop, an unknown kind, missing words or limits, and
-      # a limit the kind's runner cannot meter. +standing+: it does not
-      # close when its job finishes. +terminal+: where it was typed.
-      def approve!(kind:, scope:, limits:, words:, price_seconds:, price_note:, started_by:, terminal: nil,
-                   standing: false)
-        raise Refused, OWNER_ONLY unless started_by == "owner"
-
-        validate!(kind, scope, limits, words)
-        exclusive do
-          at = now
-          id = fresh_id("#{at.strftime('%Y%m%d')}-#{kind}-#{token(scope)}")
-          write(id, record(id, kind, scope, limits, price_seconds, price_note)
-                      .merge("words" => words.to_s, "standing" => standing ? true : false,
-                             "origin" => origin_h(started_by, terminal), "approved_at" => at.iso8601))
-          id
-        end
-      end
-
-      def revoke!(ref, started_by:)
-        raise Refused, OWNER_ONLY unless started_by == "owner"
-
-        approval = find!(ref)
-        locked(approval.id) do |data|
-          raise Refused, "approval #{approval.id} is already revoked (#{data['revoked_at']})" if data["revoked_at"]
-
-          record = from_data(data, nil)
-          raise Refused, "#{label(record)} is #{record.state} — only an approval in force is revoked" unless
-            record.in_force?
-
-          data["revoked_at"] = now.iso8601
-        end
-        approval.id
-      end
-
-      # The owner's yes to a waiting request: in force with the limits it
-      # asked, each form +limits+ gives (nil = none) replacing the asked
-      # one; +standing+ marks it standing. Returns the approval as written.
-      def answer_yes!(ref, started_by:, terminal:, limits: nil, standing: false, words: nil)
-        raise Refused, OWNER_ONLY unless started_by == "owner"
-
-        current = find!(ref)
-        data = locked(current.id) do |fields|
-          request = from_data(fields, nil)
-          raise Refused, "#{label(request)} is #{request.state} — only a waiting request is answered yes" unless
-            request.waiting?
-
-          granted = limits ? request.limits.merge(limits) : request.limits
-          validate!(request.kind, request.scope, granted, words || "yes")
-          fields.merge!("limits" => granted.to_h, "approved_at" => now.iso8601, "standing" => standing ? true : false,
-                        "words" => words, "answer" => answer_h("yes", started_by, terminal))
-        end
-        from_data(data, nil)
-      end
-
-      # The owner's no: a waiting request is REFUSED; an approval in force
-      # is CANCELLED (closed — a live run under it stops at its next
-      # progress check). Returns [the record as written, :refused or
-      # :cancelled].
-      def answer_no!(ref, started_by:, terminal:)
-        raise Refused, OWNER_ONLY unless started_by == "owner"
-
-        verb = nil
-        data = locked(find!(ref).id) do |fields|
-          record = from_data(fields, nil)
-          answer = answer_h("no", started_by, terminal)
-          if record.waiting?
-            verb = :refused
-            fields.merge!("refused_at" => now.iso8601, "answer" => answer)
-          elsif record.in_force?
-            verb = :cancelled
-            close_fields!(fields, "cancelled", "cancelled by the owner (no #{record.number})", answer)
-          else
-            raise Refused, "#{label(record)} is already #{record.state} — nothing to answer no to"
-          end
-        end
-        [from_data(data, nil), verb]
-      end
-
       # -- the loop's verbs ------------------------------------------------------------
 
-      # The loop's numbered request to start a run it holds no approval
-      # for: the kind, the scope, the limits it asks, the price computed
-      # now and its one line of reason. A waiting request of the same kind
-      # and scope is returned instead of a second. Returns [record, new?].
-      def request!(kind:, scope:, limits:, why:, price_seconds:, price_note:, terminal: false)
-        validate!(kind, scope, limits, why, missing_words: "a request gives its one line of reason (--why \"...\")")
-        exclusive do
-          standing = all.find { |record| record.waiting? && record.kind == kind && record.scope == scope.to_s }
-          next [standing, false] if standing
+      # The loop's request to start a job over the line: every required
+      # field (the refusal names the one missing). An open card (asked,
+      # answered or running) of the same kind and scope is returned
+      # instead of a second. +limits+: the meters other than hours, where
+      # the kind meters them. Returns [card, new?].
+      def request!(kind:, scope:, what:, follows:, why_asked:, changes:, estimate_seconds:, basis:, limit_seconds:,
+                   limit_reason:, limits: nil, queue_row: nil, decision: nil, basket: nil, priced: nil,
+                   terminal: false, by: "loop")
+        fields = { "what" => what, "follows" => follows, "why_asked" => why_asked, "changes" => changes,
+                   "basis" => basis, "limit_reason" => limit_reason }
+        validate_request!(kind, scope, fields, estimate_seconds, limit_seconds, limits, basket)
+        exclusive(render: true) do
+          open = all.find { |card| !card.ended? && card.kind == kind && card.scope == scope.to_s }
+          next [open, false] if open
 
           at = now
-          id = fresh_id("#{at.strftime('%Y%m%d')}-#{kind}-#{token(scope)}")
-          write(id, record(id, kind, scope, limits, price_seconds, price_note)
-                      .merge("asked" => limits.to_h, "why" => one_line(why), "requested_at" => at.iso8601,
-                             "origin" => origin_h("loop", terminal)))
-          [find!(id), true]
+          name = fresh_name(name_base(kind, scope))
+          data = blank(id: fresh_id("#{at.strftime('%Y%m%d')}-#{kind}-#{token(scope)}"), name: name, kind: kind,
+                       scope: scope)
+          data.merge!(fields.transform_values { |value| value.is_a?(String) ? one_line(value) : value })
+          data.merge!("number" => next_number, "basket" => basket, "estimate_seconds" => estimate_seconds&.to_f,
+                      "limit_seconds" => limit_seconds.to_f, "limits" => limits&.extra,
+                      "on_yes" => self.class.on_yes(kind, scope), "on_no" => self.class.on_no(kind, queue_row),
+                      "queue_row" => queue_row, "decision" => decision,
+                      "asked" => { "by" => by, "terminal" => terminal, "at" => at.iso8601 },
+                      "priced" => priced || { "at" => at.iso8601, "rule_version" => nil, "under_line" => nil })
+          write(name, data)
+          [card_named(name), true]
         end
       end
 
-      # Hand an approval in force back (anyone may: it only reduces): it
-      # closes, and a live run under it stops at its next progress check.
-      def release!(ref, started_by:, terminal:)
-        data = locked(find!(ref).id) do |fields|
-          record = from_data(fields, nil)
-          raise Refused, "#{label(record)} is #{record.state} — only an approval in force is handed back" unless
-            record.in_force?
+      # Withdraw an asked or answered card (anyone may: it only reduces),
+      # with the reason in words. Returns the card as written.
+      def withdraw!(ref, reason:, started_by:, terminal:)
+        raise Refused, "a withdrawal gives its reason (--reason \"...\")" if reason.to_s.strip.empty?
+
+        data = locked(find!(ref).name, render: true) do |fields|
+          card = card_from(fields)
+          unless card.asked? || card.answered?
+            raise Refused, "#{card.name} is #{describe_state(card)} — only an asked or answered request is withdrawn" \
+                           "#{' (a running one stops with bin/nabu no NAME)' if card.running?}"
+          end
 
           who = started_by == "owner" ? "the owner" : "the loop"
-          close_fields!(fields, "released", "handed back by #{who} (runs release #{record.number})",
-                        answer_h("release", started_by, terminal))
+          end_fields!(fields, "withdrawn", "withdrawn by #{who}#{' at a terminal' if terminal}: #{one_line(reason)}")
         end
-        from_data(data, nil)
+        card_from(data)
       end
 
-      # The owner's read marker: "closed since the owner last looked"
-      # counts from here. The command line writes it only for the owner.
-      def mark_read!
-        exclusive do
-          path = File.join(@dir, MARK_FILE)
-          tmp = "#{path}.#{Process.pid}.tmp"
-          File.write(tmp, YAML.dump({ "at" => now.iso8601 }))
-          File.rename(tmp, path)
+      # The gate: every asked card expires (the loop files it again or
+      # drops it with a reason), and the gate mark is written — "ended
+      # since the last gate" and the phase tally count from it.
+      # +tally_seconds+: the closing phase's tally of longer jobs the loop
+      # started unasked. Returns the cards it expired.
+      def gate!(tally_seconds: 0)
+        exclusive(render: true) do
+          at = now
+          expired = all.select(&:asked?).map do |card|
+            data = read_data(path_for(card.name))
+            end_fields!(data, "expired", "not answered by the gate of #{at.strftime('%Y-%m-%d')}")
+            write(card.name, data)
+            card_from(data)
+          end
+          write_gate!(at, tally_seconds)
+          expired
         end
-      rescue SystemCallError, IOError => e
-        raise Error, "run approvals read marker: #{e.class}: #{e.message}"
       end
 
-      # The marker's time, nil when none was written (or it is unreadable).
-      def read_mark
-        path = File.join(@dir, MARK_FILE)
+      # The gate mark ({"at" => Time, "tally_seconds" => n}); nil when no
+      # gate was marked (or the file is unreadable).
+      def gate_mark
+        path = File.join(@dir, GATE_FILE)
         return nil unless File.file?(path)
 
-        time(YAML.safe_load_file(path)&.fetch("at", nil))
+        data = YAML.safe_load_file(path)
+        { "at" => time(data["at"]), "tally_seconds" => data["tally_seconds"].to_f }
       rescue Psych::Exception, SystemCallError, IOError, ArgumentError, TypeError, NoMethodError
         nil
       end
 
-      # -- the reader ------------------------------------------------------------------
+      # -- the owner's verbs ---------------------------------------------------------
 
-      # Every record, newest first. A format-1 file without a number reads
-      # with the number the next write gives it (date order, after the
-      # highest number written).
-      def all
-        records = Dir.glob(File.join(@dir, "*.yml")).map { |path| [path, read_data(path)] }
-        numbers = numbering(records.map(&:last))
-        records.map { |path, data| from_data(data, path, number: numbers[data["id"]]) }
-               .sort_by { |a| [-(a.approved_at || a.requested_at).to_f, a.id] }
+      # The owner's yes to an asked card: answered, the answer stamped with
+      # the words; each form +limits+ gives replaces the asked one (hours
+      # into answer.limit_given). Returns the card as written.
+      def answer_yes!(ref, started_by:, terminal:, limits: nil, words: nil)
+        raise Refused, OWNER_ONLY unless started_by == "owner"
+
+        current = find!(ref)
+        data = locked(current.name, render: true) do |fields|
+          card = card_from(fields)
+          raise Refused, "#{card.name} is #{describe_state(card)} — only an asked request is answered yes" unless
+            card.asked?
+
+          given = limits unless limits.nil? || limits.none?
+          if given
+            merged = card.limits.with(**given.to_h.compact.transform_keys(&:to_sym))
+            validate_limits!(card.kind, merged)
+            fields["limits"] = merged.extra
+          end
+          fields["answer"] = answer_h("yes", started_by, terminal, words || "yes #{card.name}",
+                                      given&.hours && (given.hours * 3600))
+        end
+        card_from(data)
       end
 
-      # The record whose number is +ref+ (all digits), or whose id is +ref+
-      # or starts with it; nil when none. An exact id of a numbered file
-      # is read alone (a runner's verbs never depend on the other files).
+      # The owner's no: an asked card is REFUSED; an answered or running
+      # one is CANCELLED (a live run under it stops at its next progress
+      # check). Returns [the card as written, :refused or :cancelled].
+      def answer_no!(ref, started_by:, terminal:, words: nil)
+        raise Refused, OWNER_ONLY unless started_by == "owner"
+
+        verb = nil
+        data = locked(find!(ref).name, render: true) do |fields|
+          card = card_from(fields)
+          raise Refused, "#{card.name} is already #{describe_state(card)} — nothing to answer no to" if card.ended?
+
+          said = words || "no #{card.name}"
+          if card.asked?
+            verb = :refused
+            fields["answer"] = answer_h("no", started_by, terminal, said, nil)
+            end_fields!(fields, "refused", "refused by the owner")
+          else
+            verb = :cancelled
+            fields["answer"] = fields["answer"].merge("cancelled" => answer_h("no", started_by, terminal, said, nil))
+            end_fields!(fields, "cancelled", "cancelled by the owner#{' while it ran' if card.running?}")
+          end
+        end
+        [card_from(data), verb]
+      end
+
+      # -- the reader ------------------------------------------------------------------
+
+      # Every card, newest asked first. A file that does not parse, or
+      # not in format 3, raises naming it.
+      def all
+        cards = card_paths.map { |path| card_from(read_data(path), path) }
+        cards.sort_by { |card| [-card.asked.at.to_f, card.name] }
+      end
+
+      # The card whose name, id or earlier number (all digits) is +ref+,
+      # or whose id starts with it; nil when none.
       def find(ref)
-        alone = exact_record(ref)
-        return alone if alone
+        text = ref.to_s
+        path = path_for(text)
+        return card_from(read_data(path), path) if text.match?(NAME) && File.file?(path)
 
-        approvals = all
-        return approvals.find { |approval| approval.number == ref.to_i } if ref.to_s.match?(/\A\d+\z/)
+        cards = all
+        return cards.find { |card| card.number == text.to_i } if text.match?(/\A\d+\z/)
 
-        exact = approvals.find { |approval| approval.id == ref }
+        exact = cards.find { |card| card.id == text || card.name == text }
         return exact if exact
 
-        matches = approvals.select { |approval| approval.id.start_with?(ref.to_s) }
-        raise Error, "#{matches.size} approvals match #{ref.inspect}: #{matches.map(&:id).join(', ')}" if
+        matches = cards.select { |card| card.id.start_with?(text) }
+        raise Error, "#{matches.size} run requests match #{text.inspect}: #{matches.map(&:name).join(', ')}" if
           matches.size > 1
 
         matches.first
       end
 
-      def find!(ref) = find(ref) || raise(Refused, "no run request or approval matches #{ref.inspect}")
+      def find!(ref) = find(ref) || raise(Refused, "no run request matches #{ref.inspect}")
 
-      # The approvals in force for exactly +kind+ and +scope+, newest first.
-      def matching(kind:, scope:)
-        all.select { |approval| approval.kind == kind && approval.scope == scope.to_s && approval.in_force? }
+      # What `yes X`, `no X` and `requests show X` mean by +ref+, over
+      # the cards in +states+ (architecture §20): an earlier number (all
+      # digits, for one release, the name printed back); the card named
+      # exactly so; the one card of that base (X, X-2, X-3 …); a basket's
+      # cards; else a refusal listing the candidates — never a guess.
+      def resolve(ref, states: STATES)
+        text = ref.to_s.strip
+        cards = all
+        fits = ->(card) { states.include?(card.state) }
+        if text.match?(/\A\d+\z/)
+          card = cards.find { |one| one.number == text.to_i } or raise Refused, "no run request was number #{text}"
+          raise Refused, "#{card.name} (earlier number #{text}) is #{describe_state(card)}" unless fits.call(card)
+
+          return Resolution.new(cards: [card], note: "(earlier number #{text} is #{card.name})", basket: nil)
+        end
+
+        exact = cards.find { |card| card.name == text && fits.call(card) }
+        return Resolution.new(cards: [exact], note: nil, basket: nil) if exact
+
+        based = cards.select { |card| card.name.match?(/\A#{Regexp.escape(text)}(-\d+)?\z/) }
+        open = based.select(&fits)
+        if open.size == 1
+          note = open.first.name == text ? nil : "(the only open request for #{text})"
+          return Resolution.new(cards: open, note: note, basket: nil)
+        end
+
+        items = cards.select { |card| card.basket == text && fits.call(card) }
+        return Resolution.new(cards: items.sort_by(&:number), note: nil, basket: text) if items.any?
+
+        raise Refused, "no request named #{text.inspect}" if based.empty?
+        if open.empty?
+          raise Refused, "#{based.map { |card| "#{card.name} is #{describe_state(card)}" }.join('; ')} — not a state " \
+                         "this applies to"
+        end
+
+        raise Refused, "#{text.inspect} names #{open.size} requests — say which: " \
+                       "#{open.map { |card| "#{card.name} (#{card.state})" }.join(', ')}"
       end
 
-      # What every run under +approval+ has consumed (Budget-shaped, each
+      # The cards a run of exactly +kind+ and +scope+ may begin under
+      # (answered or running), newest first.
+      def matching(kind:, scope:)
+        all.select { |card| card.kind == kind && card.scope == scope.to_s && card.in_force? }
+      end
+
+      # What every run under +card+ has consumed (Budget-shaped, each
       # meter a number). +size_now+: the kind's store size now (a died
       # run's growth), nil when the kind has no bytes meter.
-      def consumed(approval, size_now: nil)
+      def consumed(card, size_now: nil)
         totals = { seconds: 0.0, passages: 0, bytes: 0 }
-        approval.runs.each do |entry|
+        card.runs.each do |entry|
           seconds, passages, bytes = charge(entry, size_now)
           totals[:seconds] += seconds
           totals[:passages] += passages
@@ -397,127 +484,133 @@ module Nabu
         Budget.new(**totals)
       end
 
-      # What is left of every limit; nil on a meter the approval does not
+      # What is left of every limit; nil on a meter the card does not
       # limit.
-      def remaining(approval, size_now: nil)
-        used = consumed(approval, size_now: size_now)
-        limits = approval.limits
-        passages = approval.passage_limit
+      def remaining(card, size_now: nil)
+        used = consumed(card, size_now: size_now)
+        limits = card.limits
+        passages = card.passage_limit
         Budget.new(seconds: limits.hours && ((limits.hours * 3600) - used.seconds),
                    passages: passages && (passages - used.passages),
                    bytes: limits.bytes && (limits.bytes - used.bytes))
       end
 
-      # The one line saying why +approval+ admits no further run, nil
-      # when it does (the start's pre-check and #begin_run! share it).
-      def refusal(approval, size_now: nil)
-        return "approval #{approval.id} was revoked on #{approval.revoked_at.utc.strftime('%Y-%m-%d')}" if
-          approval.revoked?
-        return "#{label(approval)} was refused on #{day(approval.refused_at)}" if approval.refused?
-        return "#{label(approval)} was closed on #{day(approval.closed_at)}: #{approval.closing}" if approval.closed?
-        return "#{label(approval)} waits for the owner's answer" if approval.waiting?
-        return "the share's whole (#{approval.limits.share_of}) is not measured yet" if approval.whole_unmeasured?
+      # The one line saying why +card+ admits no further run, nil when it
+      # does (the start's pre-check and #begin_run! share it).
+      def refusal(card, size_now: nil)
+        return "#{card.name} ended on #{day(card.ended_at)}: #{card.outcome}" if card.ended?
+        return "#{card.name} waits for the owner's answer" if card.asked?
+        return "the share's whole (#{card.limits.share_of}) is not measured yet" if card.whole_unmeasured?
 
-        meter, = remaining(approval, size_now: size_now).spent
+        meter, = remaining(card, size_now: size_now).spent
         return nil unless meter
 
-        "approval #{approval.id}: its #{meter} limit is spent (#{spent_line(approval, meter, size_now)})"
+        "#{card.name}: its #{meter} limit is spent (#{spent_line(card, meter, size_now)})"
       end
 
-      def live_entry(approval) = approval.runs.find { |entry| !entry.ended? && @alive.call(entry.pid) }
+      def live_entry(card) = card.runs.find { |entry| !entry.ended? && @alive.call(entry.pid) }
+
+      # Render the register now (the CLI's `requests render`); returns the
+      # one line saying where, or why not.
+      def render!
+        exclusive { render_register }
+      end
 
       # -- the runner's verbs ------------------------------------------------------------
 
       # The first start's measurement of the share's whole — written once;
       # a later call (a restart) leaves the frozen value alone.
       def record_whole!(ref, name:, value:, run:)
-        locked(find!(ref).id) do |data|
+        locked(find!(ref).name) do |data|
           next if data["whole"]
 
           data["whole"] = { "name" => name, "value" => value.to_i, "measured_at" => now.iso8601, "run" => run }
         end
       end
 
-      # Begin a run under the approval: settle died runs, refuse beside a
-      # live sibling, an approval not in force or a spent limit (a spent
-      # one is closed then), record the run with its allotment (what is
-      # left), and return that allotment (Budget). +size+: a callable
-      # measuring the kind's store (bytes meter).
-      def begin_run!(ref, run_id:, pid:, size: nil)
+      # Begin a run under the card: settle died runs, refuse beside a live
+      # sibling, on a card not answered or running, or on a spent limit (a
+      # spent one ends "stopped" then), record the run with its allotment
+      # and return that allotment (Budget). +size+: a callable measuring
+      # the kind's store (bytes meter). +log+: the run's log.
+      def begin_run!(ref, run_id:, pid:, size: nil, log: nil)
         size_now = size&.call
         allotted = nil
         spent = nil
-        locked(find!(ref).id) do |data|
+        first = false
+        locked(find!(ref).name, render: -> { first }) do |data|
           settle_died!(data, size_now)
-          approval = from_data(data, nil)
-          live = live_entry(approval)
-          raise Refused, "approval #{approval.id} already has a live run (#{live.id}, pid #{live.pid})" if live
+          card = card_from(data)
+          live = live_entry(card)
+          raise Refused, "#{card.name} already has a live run (#{live.id}, pid #{live.pid})" if live
 
-          line = refusal(approval, size_now: size_now)
-          if line && approval.in_force? && remaining(approval, size_now: size_now).spent
+          line = refusal(card, size_now: size_now)
+          if line && card.in_force? && remaining(card, size_now: size_now).spent
             spent = line
-            close_fields!(data, "spent", spent_note(approval, size_now), nil)
+            first = true
+            end_fields!(data, "stopped", spent_note(card, size_now))
+            write_used!(data)
             next
           end
           raise Refused, line if line
 
-          allotted = remaining(approval, size_now: size_now)
+          first = card.answered?
+          allotted = remaining(card, size_now: size_now)
           data["runs"] << { "id" => run_id, "pid" => pid, "started_at" => now.iso8601,
                             "allotted" => allotted.to_h.transform_keys(&:to_s), "start_size" => size_now,
                             "spent_seconds" => nil, "spent_bytes" => nil, "passages" => nil,
-                            "ended_at" => nil, "ending" => nil }
+                            "ended_at" => nil, "ending" => nil, "card" => run_id, "log" => log }
         end
         raise Refused, spent if spent
 
         allotted
       end
 
-      # A live run's consumption so far; returns the approval as written
-      # (the guard reads a closing off it).
+      # A live run's consumption so far; returns the card as written (the
+      # guard reads an end off it). Never renders (it writes every TICK).
       def progress!(ref, run_id:, seconds:, bytes:)
-        data = locked(find!(ref).id) do |fields|
+        data = locked(find!(ref).name) do |fields|
           entry = entry!(fields, run_id)
           entry.merge!("spent_seconds" => seconds.to_f, "spent_bytes" => bytes&.to_i)
         end
-        from_data(data, nil)
+        card_from(data)
       end
 
       # A run's end and what it consumed (+passages+ nil = unknown,
-      # charged its whole allotment). Then the approval closes by itself
-      # when one of its limits is spent, or — +finished+, one line saying
-      # what the run found finished — when the job it was for is done
-      # (never a standing approval).
-      def end_run!(ref, run_id:, ending:, seconds:, bytes:, passages:, finished: nil)
-        locked(find!(ref).id) do |data|
+      # charged its whole allotment) — and the card's end: stopped (the
+      # run stopped: a limit, a stop), failed (exit status not zero),
+      # succeeded (exit zero; a crawl only when +finished+ says its cone
+      # is exhausted — short of it, stopped). +finished+: one line saying
+      # the job is done, kept as the outcome note; +result+: the run
+      # card's result line.
+      def end_run!(ref, run_id:, ending:, seconds:, bytes:, passages:, finished: nil, exit_status: nil, result: nil)
+        locked(find!(ref).name, render: true) do |data|
           entry = entry!(data, run_id)
           entry.merge!("spent_seconds" => seconds.to_f, "spent_bytes" => bytes&.to_i, "passages" => passages&.to_i,
                        "ended_at" => now.iso8601, "ending" => ending)
-          approval = from_data(data, nil)
-          next unless approval.in_force?
-
-          if remaining(approval).spent
-            close_fields!(data, "spent", spent_note(approval, nil), nil)
-          elsif finished && !approval.standing?
-            close_fields!(data, "finished", "its job finished: #{one_line(finished)}", nil)
+          data["result"] = one_line(result) if result
+          card = card_from(data)
+          unless card.ended?
+            outcome = run_outcome(card.kind, ending, exit_status, finished)
+            note = finished ? one_line(finished) : outcome_note(ending, outcome, result)
+            end_fields!(data, outcome, note)
           end
+          write_used!(data)
         end
       end
 
-      # A COPY of the approvals carried to another box (Reconstruction::
-      # Carry rewrites the copy through this verb): every run entry still
-      # open there belongs to a process on the origin box, so it is closed
+      # A COPY of the cards carried to another box (Reconstruction::Carry
+      # rewrites the copy through this verb): every run entry still open
+      # there belongs to a process on the origin box, so it is closed
       # "carried" — pid stripped, charged its last recorded time plus one
-      # progress interval (the died-run charge: the allotment it used up to
-      # the copy is never given back), ended at its start plus that charge
-      # (a repeated copy writes the same bytes). The terms themselves — the
-      # kind, scope, limits, the owner's words, every earlier run's
-      # consumption — travel unchanged, so the destination's starts are
-      # held to what is left. Returns the ids of the approvals it rewrote.
+      # progress interval (the died-run charge), ended at its start plus
+      # that charge (a repeated copy writes the same bytes). Returns the
+      # ids of the cards it rewrote.
       def carry_open_runs!
-        all.filter_map do |approval|
-          next if approval.runs.all?(&:ended?)
+        all.filter_map do |card|
+          next if card.runs.all?(&:ended?)
 
-          locked(approval.id) do |data|
+          locked(card.name) do |data|
             data["runs"].each do |raw|
               next unless raw["ended_at"].nil?
 
@@ -527,19 +620,73 @@ module Nabu
                          "ending" => "carried")
             end
           end
-          approval.id
+          card.id
         end
       end
 
-      # "request 3" for a waiting or refused record, "approval 3" otherwise.
-      def self.label(record)
-        noun = record.waiting? || record.refused? ? "request" : "approval"
-        "#{noun} #{record.number}"
+      # Re-price the ASKED cards (`requests reprice`): +fields_by_name+
+      # maps a card's name to the fields RunPricing.card_fields gave it
+      # now (estimate_seconds, basis, changes — merged over the card's
+      # own — limit_seconds, limit_reason, why_asked, priced). A card no
+      # longer asked is left alone; nothing changes a state, withdraws or
+      # starts. The limit a card carried at filing is kept under
+      # +reconstructed+ when the rule replaces it. One render at the end.
+      # Returns [the cards as written, the register line].
+      def reprice!(fields_by_name)
+        exclusive do
+          cards = fields_by_name.filter_map do |name, fields|
+            path = path_for(name)
+            next unless File.file?(path)
+
+            data = read_data(path)
+            next unless card_from(data, path).asked?
+
+            reprice_fields!(data, fields)
+            write(name, data)
+            card_from(data, path)
+          end
+          [cards, render_register]
+        end
+      end
+
+      # The migration's one write: format-3 cards (Hashes) validated and
+      # written whole, then the register rendered once. Refuses — writing
+      # nothing — when any card is invalid. Returns [written names, the
+      # register line].
+      def import!(datas)
+        bad = datas.filter_map do |data|
+          found = self.class.problems(data.merge("format" => FORMAT))
+          "#{data['name'] || data['id']}: #{found.join('; ')}" unless found.empty?
+        end
+        raise Error, "not written — #{bad.join(' · ')}" unless bad.empty?
+
+        exclusive do
+          datas.each { |data| write(data["name"], data) }
+          [datas.map { |data| data["name"] }, render_register]
+        end
+      end
+
+      # What yes does, per kind (the card's +on_yes+).
+      def self.on_yes(kind, scope)
+        start = case kind
+                when "load" then "`sync #{scope} --parse-only`"
+                when "crawl" then "the crawl of #{scope} at its declared pace"
+                else "`#{kind} #{scope}`"
+                end
+        "starts at once: #{start}; the log path is printed; the alarm rings when it ends"
+      end
+
+      # What no does, per kind (the card's +on_no+).
+      def self.on_no(kind, queue_row)
+        base = case kind
+               when "load" then "nothing runs; the source stays fetched and unloaded"
+               when "crawl" then "nothing runs; the crawl stays where it stopped"
+               else "nothing runs"
+               end
+        queue_row.to_s.strip.empty? ? base : "#{base}, on queue row #{queue_row}"
       end
 
       private
-
-      def label(record) = self.class.label(record)
 
       def now = @now.call.utc
 
@@ -547,38 +694,84 @@ module Nabu
 
       def one_line(text) = text.to_s.lines.first.to_s.strip
 
-      # A new record's common fields (no state yet).
-      def record(id, kind, scope, limits, price_seconds, price_note)
-        { "id" => id, "number" => next_number, "kind" => kind, "scope" => scope.to_s, "limits" => limits.to_h,
-          "asked" => nil, "why" => nil, "price_seconds" => price_seconds&.to_f, "price_note" => price_note,
-          "words" => nil, "standing" => false, "origin" => nil, "requested_at" => nil, "approved_at" => nil,
-          "answer" => nil, "refused_at" => nil, "revoked_at" => nil, "closed_at" => nil, "closed_reason" => nil,
-          "closed_note" => nil, "whole" => nil, "runs" => [] }
+      def describe_state(card) = card.ended? ? "ended (#{card.outcome})" : card.state
+
+      # A new card's fields, every one present (nil where not yet known).
+      def blank(id:, name:, kind:, scope:)
+        FIELDS.to_h { |field| [field, nil] }.merge("id" => id, "name" => name, "kind" => kind, "scope" => scope.to_s,
+                                                   "runs" => [])
       end
 
-      def origin_h(by, terminal) = { "by" => by, "terminal" => terminal, "at" => now.iso8601 }
+      def reprice_fields!(data, fields)
+        old_limit = data["limit_seconds"]
+        old_reason = data["limit_reason"]
+        changes = (data["changes"] || {}).merge(fields["changes"] || {})
+        data.merge!(fields.slice("estimate_seconds", "basis", "limit_seconds", "limit_reason", "why_asked", "priced"))
+        data["changes"] = changes
+        return if old_limit.nil? || (old_limit.to_f - data["limit_seconds"].to_f).abs < 1
+        return if Array(data["reconstructed"]).any? { |line| line.to_s.start_with?("limit at filing:") }
 
-      def answer_h(verb, by, terminal) = origin_h(by, terminal).merge("verb" => verb)
-
-      def close_fields!(fields, reason, note, origin)
-        fields.merge!("closed_at" => now.iso8601, "closed_reason" => reason, "closed_note" => note)
-        fields["closed_by"] = origin if origin
-        fields
+        data["reconstructed"] = Array(data["reconstructed"]) +
+                                ["limit at filing: #{Nabu::Eta.format_seconds(old_limit.to_f)}, #{old_reason}"]
       end
 
-      def spent_note(approval, size_now)
-        meter, = remaining(approval, size_now: size_now).spent
-        "its #{meter} limit is spent (#{spent_line(approval, meter, size_now)})"
+      def answer_h(verb, by, terminal, words, limit_given)
+        { "verb" => verb, "by" => by, "terminal" => terminal, "at" => now.iso8601, "words" => words,
+          "limit_given" => limit_given&.to_f }
       end
 
-      def validate!(kind, scope, limits, words, missing_words: "an approval needs the owner's words (--words \"...\")")
+      def end_fields!(fields, outcome, note)
+        fields.merge!("ended_at" => now.iso8601, "outcome" => outcome, "outcome_note" => note)
+      end
+
+      # +used+: the seconds every run took, of the hours limit in force.
+      def write_used!(data)
+        card = card_from(data)
+        data["used"] = { "seconds" => consumed(card).seconds.round(3), "of" => card.limit_in_force }
+      end
+
+      def run_outcome(kind, ending, exit_status, finished)
+        return "stopped" if ending == "stopped"
+        return "failed" if exit_status && !exit_status.to_i.zero?
+        return "failed" if exit_status.nil? && finished.nil? && ending != "finished"
+        return "stopped" if kind == "crawl" && finished.nil?
+
+        "succeeded"
+      end
+
+      def outcome_note(ending, outcome, result)
+        case outcome
+        when "stopped" then ending == "stopped" ? "stopped: #{one_line(result).split(' — ').last}" : "ended short"
+        when "failed" then "the run failed#{": #{one_line(result).split(' — ').last}" if result}"
+        else one_line(result).split(" — ").last.to_s
+        end
+      end
+
+      def spent_note(card, size_now)
+        meter, = remaining(card, size_now: size_now).spent
+        "its #{meter} limit is spent (#{spent_line(card, meter, size_now)})"
+      end
+
+      def validate_request!(kind, scope, fields, estimate_seconds, limit_seconds, limits, basket)
         meters = SUPPORTED[kind] or
-          raise Refused, "#{kind} is not a kind the loop may be approved to start (#{SUPPORTED.keys.join(', ')})"
-        raise Refused, "an approval names its scope" if scope.to_s.strip.empty?
-        raise Refused, missing_words if words.to_s.strip.empty?
-        raise Refused, "an approval names no limit — give --hours, --passages, --bytes and/or --share PCT --of WHOLE" if
-          limits.none?
+          raise Refused, "#{kind} is not a kind the loop may ask to start (#{SUPPORTED.keys.join(', ')})"
+        raise Refused, "a request names its scope" if scope.to_s.strip.empty?
 
+        fields.each do |field, value|
+          blank = value.nil? || (value.respond_to?(:empty?) && value.empty?) ||
+                  (value.is_a?(String) && value.strip.empty?)
+          raise Refused, "a request needs its #{field}" if blank
+        end
+        raise Refused, "a request needs its estimate_seconds (or a basis saying why there is none)" if
+          estimate_seconds.nil? && fields["basis"].to_s.strip.empty?
+        raise Refused, "a request needs its limit_seconds" if limit_seconds.nil?
+        raise Refused, "the limit must be positive" unless limit_seconds.to_f.positive?
+        raise Refused, "a basket's name is [a-z0-9-]+" if basket && !basket.to_s.match?(NAME)
+
+        validate_limits!(kind, (limits || Limits.new).with(hours: limit_seconds.to_f / 3600), meters: meters)
+      end
+
+      def validate_limits!(kind, limits, meters: SUPPORTED.fetch(kind))
         %w[hours passages bytes].each do |meter|
           value = limits.public_send(meter)
           next if value.nil?
@@ -630,19 +823,19 @@ module Nabu
         end
       end
 
-      def spent_line(approval, meter, size_now)
-        used = consumed(approval, size_now: size_now)
+      def spent_line(card, meter, size_now)
+        used = consumed(card, size_now: size_now)
         case meter
         when "hours"
-          "#{Nabu::Eta.format_seconds(used.seconds)} of #{Nabu::Eta.format_seconds(approval.limits.hours * 3600)}"
-        when "passages" then "#{Nabu::Eta.commas(used.passages)} of #{Nabu::Eta.commas(approval.passage_limit)}"
-        else "#{Nabu::Eta.commas(used.bytes)} of #{Nabu::Eta.commas(approval.limits.bytes)} bytes"
+          "#{Nabu::Eta.format_seconds(used.seconds)} of #{Nabu::Eta.format_seconds(card.limits.hours * 3600)}"
+        when "passages" then "#{Nabu::Eta.commas(used.passages)} of #{Nabu::Eta.commas(card.passage_limit)}"
+        else "#{Nabu::Eta.commas(used.bytes)} of #{Nabu::Eta.commas(card.limits.bytes)} bytes"
         end
       end
 
       def entry!(data, run_id)
         data["runs"].find { |raw| raw["id"] == run_id } or
-          raise Error, "approval #{data['id']}: no run #{run_id} recorded under it"
+          raise Error, "run request #{data['name']}: no run #{run_id} recorded under it"
       end
 
       def token(scope)
@@ -650,148 +843,164 @@ module Nabu
         text.empty? ? "none" : text
       end
 
-      def path_for(id) = File.join(@dir, "#{id}.yml")
+      # A load is named by its source; any other kind "<kind>-<scope>".
+      def name_base(kind, scope) = kind == "load" ? token(scope) : "#{kind}-#{token(scope)}"
+
+      def path_for(name) = File.join(@dir, "#{name}.yml")
+
+      # The base, else base-2, base-3 … — a name once taken is never
+      # given again (the folder keeps every card).
+      def fresh_name(base)
+        name = base
+        serial = 1
+        name = "#{base}-#{serial += 1}" while File.exist?(path_for(name))
+        name
+      end
 
       def fresh_id(base)
+        taken = card_datas.to_set { |data| data["id"] }
         id = base
         serial = 1
-        id = "#{base}-#{serial += 1}" while File.exist?(path_for(id))
+        id = "#{base}-#{serial += 1}" while taken.include?(id)
         id
       end
 
-      # The number a new record takes: one past the highest on file
-      # (a format-1 file counts with the number it reads with).
-      def next_number
-        datas = readable_datas
-        (numbering(datas).values.max || 0) + 1
-      end
+      # One past the highest number on file.
+      def next_number = (card_datas.filter_map { |data| data["number"]&.to_i }.max || 0) + 1
 
-      # id → number for every record: its own number, else (a format-1
-      # file) one past the highest written, in the order of approval date.
-      def numbering(datas)
-        numbers = datas.to_h { |data| [data["id"], data["number"]&.to_i] }
-        top = numbers.values.compact.max || 0
-        datas.reject { |data| data["number"] }.sort_by { |data| [data["approved_at"].to_s, data["id"].to_s] }
-                                              .each do |data|
-          numbers[data["id"]] =
-            top += 1
-        end
-        numbers
-      end
-
-      # The record +ref+ names exactly by id when its file carries its
-      # number (format 2); nil otherwise (the caller reads them all).
-      def exact_record(ref)
-        return nil if ref.to_s.match?(/\A\d+\z/) || ref.to_s.include?("/")
-
-        path = path_for(ref)
-        return nil unless File.file?(path)
-
-        data = read_data(path)
-        data["number"] && data["id"] == ref ? from_data(data, path) : nil
-      end
-
-      # Every record file that parses, with an id. An unreadable one is
-      # skipped here — it must never block the writes of the others (a
-      # live run's progress write); the reader (#all) still names it.
-      def readable_datas
-        Dir.glob(File.join(@dir, "*.yml")).filter_map do |path|
-          data = read_data(path)
-          data if data["id"]
+      # Every card file that parses (an unreadable one never blocks the
+      # writes of the others; the reader #all still names it).
+      def card_datas
+        card_paths.filter_map do |path|
+          read_data(path)
         rescue Error
           nil
         end
       end
 
-      # Every format-1 file rewritten as format 2: its number (date
-      # order), and its origin marked carried over (the owner's approve;
-      # whether at a terminal was not recorded). Called under the lock
-      # before any write, so a number is never given twice.
-      def migrate!
-        datas = readable_datas
-        return if datas.all? { |data| data["number"] }
+      # Every card file (the gate mark is no card).
+      def card_paths = Dir.glob(File.join(@dir, "*.yml")).reject { |path| File.basename(path) == GATE_FILE }
 
-        numbers = numbering(datas)
-        datas.each do |data|
-          next if data["number"]
+      def card_named(name) = card_from(read_data(path_for(name)), path_for(name))
 
-          origin = { "by" => "owner", "terminal" => nil, "at" => data["approved_at"], "carried" => true }
-          write(data["id"], data.except("format").merge("number" => numbers[data["id"]], "origin" => origin,
-                                                        "standing" => false))
-        end
-      end
-
-      # The directory's exclusive lock around +block+ (format-1 files
-      # migrated first); returns the block's value.
-      def exclusive
+      # The directory's exclusive lock around +block+; returns the block's
+      # value. +render+ true (or a callable answering so after the block):
+      # the register is re-rendered before the lock is let go.
+      def exclusive(render: false)
         FileUtils.mkdir_p(@dir)
         File.open(File.join(@dir, ".lock"), File::RDWR | File::CREAT, 0o644) do |lock|
           lock.flock(File::LOCK_EX)
-          migrate!
-          yield
+          value = yield
+          render_register if render.respond_to?(:call) ? render.call : render
+          value
         end
       rescue SystemCallError, IOError => e
-        raise Error, "run approvals: #{e.class}: #{e.message}"
+        raise Error, "run requests: #{e.class}: #{e.message}"
       end
 
-      # Read-modify-write of one record under the exclusive lock (the
+      # Read-modify-write of one card under the exclusive lock (the
       # owner's answer and a runner's progress write never lose each
       # other's change); returns the data as written. A raise inside the
-      # block writes nothing.
-      def locked(id)
-        exclusive do
-          data = read_data(path_for(id))
-          yield data
-          write(id, data.except("format"))
+      # block writes nothing. +render+: every state-changing verb renders.
+      def locked(name, render: false, &block)
+        exclusive(render: render) do
+          data = read_data(path_for(name))
+          block.call(data)
+          write(name, data)
           data
         end
       end
 
-      def write(id, data)
+      def write(name, data)
         FileUtils.mkdir_p(@dir)
-        path = path_for(id)
+        path = path_for(name)
         tmp = "#{path}.#{Process.pid}.tmp"
-        File.write(tmp, YAML.dump(data.merge("format" => FORMAT)))
+        ordered = FIELDS.to_h { |field| [field, data[field]] }
+        File.write(tmp, YAML.dump(ordered.merge("format" => FORMAT)))
         File.rename(tmp, path)
       rescue SystemCallError, IOError => e
         FileUtils.rm_f(tmp) if tmp
-        raise Error, "run approval #{id}: #{e.class}: #{e.message}"
+        raise Error, "run request #{name}: #{e.class}: #{e.message}"
+      end
+
+      def write_gate!(at, tally_seconds)
+        path = File.join(@dir, GATE_FILE)
+        tmp = "#{path}.#{Process.pid}.tmp"
+        File.write(tmp, YAML.dump({ "at" => at.iso8601, "tally_seconds" => tally_seconds.to_f }))
+        File.rename(tmp, path)
       end
 
       def read_data(path)
         data = YAML.safe_load_file(path)
-        raise Error, "run approval #{path}: not a mapping" unless data.is_a?(Hash)
+        raise Error, "run request #{path}: not a mapping" unless data.is_a?(Hash)
 
         data["runs"] ||= []
         data
       rescue Psych::Exception, SystemCallError, IOError => e
-        raise Error, "run approval #{path}: #{e.class}: #{e.message}"
+        raise Error, "run request #{path}: #{e.class}: #{e.message}"
       end
 
-      # A record as read. A format-1 file (no "format", or 1) is an
-      # approval in force carried over: the owner's `runs approve`, the
-      # terminal not recorded. +number+: the number it reads with when the
-      # file carries none.
-      def from_data(data, path, number: nil)
-        whole = data["whole"] && Whole.new(name: data["whole"]["name"], value: data["whole"]["value"].to_i,
-                                           measured_at: time(data["whole"]["measured_at"]), run: data["whole"]["run"])
-        version = (data["format"] || 1).to_i
-        origin = data["origin"] ||
-                 { "by" => "owner", "terminal" => nil, "at" => data["approved_at"], "carried" => true }
-        Approval.new(id: data.fetch("id"), number: data["number"]&.to_i || number, kind: data["kind"],
-                     scope: data["scope"], limits: Limits.from_h(data["limits"]),
-                     asked: data["asked"] && Limits.from_h(data["asked"]), why: data["why"],
-                     price_seconds: data["price_seconds"], price_note: data["price_note"], words: data["words"],
-                     standing: data["standing"] ? true : false, origin: Origin.from_h(origin),
-                     requested_at: time(data["requested_at"]), approved_at: time(data["approved_at"]),
-                     answer: data["answer"], refused_at: time(data["refused_at"]),
-                     revoked_at: time(data["revoked_at"]), closed_at: time(data["closed_at"]),
-                     closed_reason: data["closed_reason"], closed_note: data["closed_note"],
-                     closed_by: data["closed_by"], whole: whole,
-                     runs: data["runs"].map { |raw| entry_from(raw) }, path: path || path_for(data.fetch("id")),
-                     format: version)
+      # The register file, rendered from every card (RunRequests#render);
+      # the one line saying where, or why not. Never raises: a failed
+      # render is a warning and the write that asked for it stands
+      # (boards:check catches a stale register).
+      def render_register
+        path = register_file
+        return "register not rendered: no `#{SETTING.join('.')}` in the settings overlay" if path.nil?
+
+        require_relative "run_requests"
+        cards = all
+        text = RunRequests.new.render(cards, gate: gate_mark, today: now.to_date)
+        FileUtils.mkdir_p(File.dirname(path))
+        tmp = "#{path}.#{Process.pid}.tmp"
+        File.write(tmp, text)
+        File.rename(tmp, path)
+        counts = STATES.map { |state| "#{cards.count { |card| card.state == state }} #{state}" }
+        "register rendered: #{path} (#{counts.join(' · ')})"
+      rescue Nabu::Error, SystemCallError, IOError, Psych::Exception => e
+        warn("run requests: the register could not be rendered (#{e.message})")
+        "register not rendered: #{e.message}"
+      end
+
+      def register_file
+        return @register unless @register == :settings
+
+        self.class.register_path(File.expand_path("../..", @dir))
+      end
+
+      # A card as read; a file not in format 3 raises naming it (no older
+      # shape is read: the migration converted every one).
+      def card_from(data, path = nil)
+        where = path || path_for(data["name"].to_s)
+        unless data["format"].nil? || data["format"] == FORMAT
+          raise Error, "run request #{where}: format #{data['format'].inspect}, not #{FORMAT} — " \
+                       "bin/nabu requests migrate converts the older records"
+        end
+
+        Card.new(id: data.fetch("id"), name: data.fetch("name"), number: data["number"]&.to_i, kind: data["kind"],
+                 scope: data["scope"].to_s, basket: data["basket"], what: data["what"], why_asked: data["why_asked"],
+                 changes: data["changes"] || {}, estimate_seconds: data["estimate_seconds"], basis: data["basis"],
+                 limit_seconds: data["limit_seconds"]&.to_f, limit_reason: data["limit_reason"],
+                 extra_limits: data["limits"], on_yes: data["on_yes"], on_no: data["on_no"],
+                 follows: data["follows"], queue_row: data["queue_row"], decision: data["decision"],
+                 asked: Origin.from_h(data["asked"]), answer: answer_from(data["answer"]), priced: data["priced"],
+                 whole: whole_from(data["whole"]), runs: data["runs"].map { |raw| entry_from(raw) },
+                 ended_at: time(data["ended_at"]), outcome: data["outcome"], outcome_note: data["outcome_note"],
+                 used: data["used"], result: data["result"], reconstructed: data["reconstructed"], path: where)
       rescue KeyError, ArgumentError, TypeError, NoMethodError => e
-        raise Error, "run approval #{path}: #{e.class}: #{e.message}"
+        raise Error, "run request #{where}: #{e.class}: #{e.message}"
+      end
+
+      def answer_from(raw)
+        return nil if raw.nil?
+
+        Answer.new(verb: raw["verb"], by: raw["by"], terminal: raw["terminal"], at: time(raw["at"]),
+                   words: raw["words"], limit_given: raw["limit_given"]&.to_f)
+      end
+
+      def whole_from(raw)
+        raw && Whole.new(name: raw["name"], value: raw["value"].to_i, measured_at: time(raw["measured_at"]),
+                         run: raw["run"])
       end
 
       def entry_from(raw)
@@ -800,22 +1009,32 @@ module Nabu
                                                  bytes: raw["allotted"]["bytes"])
         Entry.new(id: raw["id"], pid: raw["pid"], started_at: time(raw["started_at"]), allotted: allotted,
                   start_size: raw["start_size"], spent_seconds: raw["spent_seconds"], spent_bytes: raw["spent_bytes"],
-                  passages: raw["passages"], ended_at: time(raw["ended_at"]), ending: raw["ending"])
+                  passages: raw["passages"], ended_at: time(raw["ended_at"]), ending: raw["ending"],
+                  card: raw["card"], log: raw["log"])
       end
 
       def time(text) = text && Time.iso8601(text.to_s).utc
 
-      # The runner's side of an approval: begun through #begin_run!, it
-      # holds the run's allotment and is asked, often and cheaply, whether
-      # the run must stop (#check: hours on every call; the store's bytes,
-      # the progress write and a revocation once per TICK). A progress
-      # write that fails stops the run — consumption that cannot be
-      # recorded could let a restart exceed the approval.
+      # The runner's side of a card: begun through #begin_run!, it holds
+      # the run's allotment and is asked, often and cheaply, whether the
+      # run must stop (#check: hours on every call; the store's bytes, the
+      # progress write and the card's end once per TICK). A progress write
+      # that fails stops the run — consumption that cannot be recorded
+      # could let a restart exceed the limit.
       class Guard
-        def self.begin!(approvals:, approval_id:, run_id:, pid:, size: nil, clock: MONOTONIC, tick: TICK)
-          allotted = approvals.begin_run!(approval_id, run_id: run_id, pid: pid, size: size)
-          new(approvals: approvals, approval_id: approvals.find!(approval_id).id, run_id: run_id,
+        def self.begin!(approvals:, approval_id:, run_id:, pid:, size: nil, clock: MONOTONIC, tick: TICK, log: nil)
+          allotted = approvals.begin_run!(approval_id, run_id: run_id, pid: pid, size: size, log: log)
+          new(approvals: approvals, approval_id: approvals.find!(approval_id).name, run_id: run_id,
               allotted: allotted, size: size, clock: clock, tick: tick)
+        end
+
+        # The guard of a run the loop started without asking (the ask
+        # rule let it through, RunPricing): the same stops at +allotted+,
+        # over no card — it writes nothing, never ticks and records no end
+        # (the run's own card carries its price and result).
+        def self.transient(allotted:, clock: MONOTONIC)
+          new(approvals: nil, approval_id: nil, run_id: nil, allotted: allotted, size: nil, clock: clock,
+              tick: Float::INFINITY)
         end
 
         def initialize(approvals:, approval_id:, run_id:, allotted:, size:, clock:, tick:)
@@ -835,6 +1054,11 @@ module Nabu
         end
 
         attr_reader :allotted, :approval_id, :reason
+
+        def transient? = @approvals.nil?
+
+        # What the run is held under, in words.
+        def subject = transient? ? "the loop's own limit (3x its price)" : "request #{@approval_id}"
 
         # The passages this run may process (nil = not limited).
         def passages = @allotted.passages&.floor
@@ -859,23 +1083,24 @@ module Nabu
         def passages_reason(processed)
           return nil unless passages && processed >= passages
 
-          "limit reached — passages: #{processed} of this run's #{passages} under approval #{@approval_id}"
+          "limit reached — passages: #{processed} of this run's #{passages} under #{subject}"
         end
 
-        # The run's end and its consumption (+passages+ nil = unknown).
-        # +finished+: one line saying the job the approval was for is done
-        # (the runner's own judgment per kind), nil when it is not — the
-        # approval then closes unless standing. Never raises: the run has
-        # already ended.
-        def finish!(ending:, passages: nil, finished: nil)
-          return if @finished
+        # The run's end and its consumption (+passages+ nil = unknown),
+        # which ends the card (RunApprovals#end_run!): +exit_status+ and
+        # +result+ (the run card's result line) decide and describe the
+        # outcome; +finished+: one line saying the job is done. Never
+        # raises: the run has already ended.
+        def finish!(ending:, passages: nil, finished: nil, exit_status: nil, result: nil)
+          return if @finished || transient?
 
           @finished = true
           @bytes = measured_bytes if @size
           @approvals.end_run!(@approval_id, run_id: @run_id, ending: ending, seconds: @clock.call - @started,
-                                            bytes: @size ? @bytes : nil, passages: passages, finished: finished)
+                                            bytes: @size ? @bytes : nil, passages: passages, finished: finished,
+                                            exit_status: exit_status, result: result)
         rescue Error => e
-          warn("run approval: could not record the run's end (#{e.message})")
+          warn("run request: could not record the run's end (#{e.message})")
         end
 
         private
@@ -883,35 +1108,34 @@ module Nabu
         def tick!(elapsed)
           @last_tick = @clock.call
           @bytes = measured_bytes if @size
-          approval = @approvals.progress!(@approval_id, run_id: @run_id, seconds: elapsed, bytes: @size ? @bytes : nil)
-          @reason = closed_reason(approval)
+          card = @approvals.progress!(@approval_id, run_id: @run_id, seconds: elapsed, bytes: @size ? @bytes : nil)
+          @reason = ended_reason(card)
         rescue Error => e
-          @reason = "the run's consumption could not be recorded under approval #{@approval_id} (#{e.message}) — " \
+          @reason = "the run's consumption could not be recorded under request #{@approval_id} (#{e.message}) — " \
                     "the run stops"
         end
 
         def measured_bytes = [@size.call - @size0.to_i, 0].max
 
-        # The stop line of an approval that ended while its run ran (a
-        # revocation, the owner's no, the loop's hand-back); nil otherwise.
-        def closed_reason(approval)
-          return nil unless approval.ended?
-          return "approval #{@approval_id} was revoked — the run stops" if approval.revoked?
+        # The stop line of a card that ended while its run ran (the
+        # owner's no, a withdrawal); nil otherwise.
+        def ended_reason(card)
+          return nil unless card.ended?
 
-          "approval #{@approval_id} was closed (#{approval.closing}) — the run stops"
+          "request #{@approval_id} ended (#{card.outcome}: #{card.outcome_note}) — the run stops"
         end
 
         def hours_reason(elapsed)
           return nil unless @allotted.seconds && elapsed >= @allotted.seconds
 
-          "limit reached — hours: this run's #{Nabu::Eta.format_seconds(@allotted.seconds)} under approval " \
-            "#{@approval_id} is spent"
+          "limit reached — hours: this run's #{Nabu::Eta.format_seconds(@allotted.seconds)} under #{subject} " \
+            "is spent"
         end
 
         def bytes_reason
           return nil unless @allotted.bytes && @bytes >= @allotted.bytes
 
-          "limit reached — bytes: +#{@bytes} of this run's #{@allotted.bytes.to_i} under approval #{@approval_id}"
+          "limit reached — bytes: +#{@bytes} of this run's #{@allotted.bytes.to_i} under #{subject}"
         end
       end
     end

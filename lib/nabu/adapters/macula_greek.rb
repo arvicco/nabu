@@ -219,9 +219,11 @@ module Nabu
       def parse(document_ref)
         code = document_ref.metadata.fetch("book")
         stem, title = BOOKS.fetch(code)
+        # "nt_book" = the sblgnt stem, the key config/work_eras.yml reads for
+        # the book's composition era ("book" keeps upstream's USFM code).
         document = Nabu::Document.new(
           urn: document_ref.id, language: "grc", title: "#{title} (MACULA Greek)",
-          canonical_path: document_ref.path, metadata: { "book" => code }
+          canonical_path: document_ref.path, metadata: { "book" => code, "nt_book" => stem }
         )
         verses(document_ref.path, code).each do |(chapter, verse), words|
           append_verse(document, code, chapter, verse, words)

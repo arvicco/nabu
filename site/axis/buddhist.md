@@ -27,7 +27,7 @@ A source wears every desk it serves — these nineteen answer this desk. Holding
 | `e84000` | texts | nc | wired · manual | 388 docs / 124,223 passages / 56,794 entries |
 | `gretil` | texts | nc | wired · manual | 784 docs / 714,263 passages |
 | `lotsawa-house` | texts | nc | wired · manual | 6,388 docs / 413,067 passages |
-| `mitra-parallel` | texts | nc | not yet wired | nothing held yet |
+| `mitra-parallel` | texts | nc | wired · frozen | 16,172 docs / 3,381,310 passages |
 | `mvp` | dictionary | open | wired · manual | 9,379 entries |
 | `osbct` | texts | nc | wired · frozen | 118 docs / 89,512 passages |
 | `ptg` | dictionary | attribution | wired · manual | 4,276 entries |
@@ -39,7 +39,7 @@ A source wears every desk it serves — these nineteen answer this desk. Holding
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `pli` 113,108 · `xct` 66,781 · `san` 28,288 · `eng` 7,152 · `lzh` 5,602 · `san-Latn` 1,249 · `cmg` 1,069 · `mnc` 1,068 · `en` 389 · `cmn` 279 … and 8 more (`nabu axis buddhist` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `pli` 113,108 · `xct` 72,766 · `san` 32,115 · `lzh` 11,962 · `eng` 7,152 · `san-Latn` 1,249 · `cmg` 1,069 · `mnc` 1,068 · `en` 389 · `cmn` 279 … and 8 more (`nabu axis buddhist` lists all).
 
 **Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 23 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `por` 142 · `ita` 74 … and 1 more (`nabu axis buddhist` lists all).
 

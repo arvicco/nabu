@@ -329,6 +329,35 @@ class LectsTest < Minitest::Test
     assert_equal "orv", lects.resolve("orv", source: "birchbark"), "the letters' own code is untouched"
   end
 
+  # The five stageless Ecclesiastical Latin rulings place their Latin on the
+  # register with NO stage — chant, liturgy and two liturgical books whose
+  # only date is a witness's or a print's. `stage_by_date: true` on any of
+  # them would hand those documents the date-band stage (lat:ren for a
+  # 15th-century antiphoner) the ruling exists to stop. The row's shape is
+  # asserted too, so the guard cannot pass vacuously on a renamed row.
+  STAGELESS_ECCLESIASTICAL_ROWS = %w[cantus gregobase divinum-officium birchbark bokselskap].freeze
+
+  def test_the_stageless_ecclesiastical_latin_rulings_never_stage_by_date
+    rows = YAML.safe_load_file(LECT_OVERRIDES_PATH).fetch("sources")
+    STAGELESS_ECCLESIASTICAL_ROWS.each do |source|
+      row = rows.dig(source, "lat")
+      assert_kind_of Hash, row, "#{source}: the lat row is a hash row"
+      assert_equal "lat/ecc", row["lect"], "#{source}: the stageless register claim"
+      refute row.key?("stage_by_date"), "#{source}: a stageless register ruling never carries stage_by_date"
+      refute lects.stage_by_date?(source, "lat"), "#{source}: the loaded registry agrees"
+    end
+  end
+
+  # The Latvian National Library's German newspapers of Riga and Libau are
+  # Baltic German (de/balt), each issue staged by its year.
+  def test_the_riga_and_libau_german_press_rides_baltic_german_staged_by_date
+    assert_equal "de/balt", lects.resolve("de", source: "lnb-newspapers")
+    assert_equal "certain", lects.override_tier("lnb-newspapers", "de")
+    assert lects.stage_by_date?("lnb-newspapers", "de"), "the variety leaves the stage to each issue's year"
+    assert lects.lect("de/balt"), "de/balt is a registry node"
+    assert lects.lect("de:new/balt"), "the staged composition is registry-valid"
+  end
+
   def test_the_live_overrides_file_carries_the_promoted_tiers
     assert_equal "approximation", lects.override_tier("etcsl", "sux"),
                  "the first owner ruling's stated source-grain tier, machine-readable since P81 U-5"

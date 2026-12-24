@@ -6,6 +6,16 @@ source "https://rubygems.org"
 # Do not use `~>` here — both 3.3 and 4.x must satisfy this.
 ruby ">= 3.3"
 
+# On Windows only RubyInstaller's build (x64-mingw-ucrt) gets the ready-built
+# nokogiri and sqlite3 below; any other Windows build is named here in plain
+# words before anything is resolved or compiled. lib/ is absent only while
+# the Dockerfile installs from the Gemfile alone (Linux: nothing to check).
+ruby_build = File.join(__dir__, "lib/nabu/ruby_build.rb")
+if File.exist?(ruby_build)
+  require ruby_build
+  Nabu::RubyBuild.check!
+end
+
 # Approved dependency budget (see CLAUDE.md). Ask before adding anything.
 # stdlib extraction (ruby-core, zero deps) — no longer a default gem on
 # Ruby 3.4+; the bosworth-csv parser family needs it (P12-3).

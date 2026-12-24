@@ -98,6 +98,7 @@ module Store
       assert_equal "lat", frons[:language]
       assert_equal passage.id, frons[:passage_id]
       assert_equal "Fronte, fronte", frons[:surface_forms], "distinct surface forms, first-seen order"
+      assert_equal [2, 1], rows.map { |r| r[:tokens] }, "every token of the lemma is a running word"
     end
 
     def test_never_touches_a_passage_that_already_has_lemma_rows
@@ -268,7 +269,7 @@ module Store
 
       direct = apply!(update_frequencies: true)
       reference = lemmas.where(tier: "silver")
-                        .select_map(%i[passage_id lemma_folded lemma_raw surface_forms language]).sort
+                        .select_map(%i[passage_id lemma_folded lemma_raw surface_forms language tokens]).sort
       lemmas.where(tier: "silver").delete
       @fulltext[:lemma_frequencies].where(tier: "silver").delete
 
@@ -281,7 +282,8 @@ module Store
       assert_equal direct.passages_indexed, cached.passages_indexed
       assert_equal reference,
                    lemmas.where(tier: "silver")
-                         .select_map(%i[passage_id lemma_folded lemma_raw surface_forms language]).sort
+                         .select_map(%i[passage_id lemma_folded lemma_raw surface_forms language tokens]).sort
+      assert_equal [1, 2], reference.map(&:last).sort
     end
 
     def test_cached_apply_honors_coverage_and_the_dictionary_filter

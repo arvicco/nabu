@@ -146,8 +146,7 @@ class RunRosterTest < Minitest::Test
   def approvals = Nabu::Ops::RunApprovals.new(dir: Nabu::Ops::RunApprovals.dir(@local), alive: @alive)
 
   def approve(scope, hours: 240)
-    approvals.approve!(kind: "crawl", scope: scope, limits: Nabu::Ops::RunApprovals::Limits.new(hours: hours),
-                       words: "keep it going", price_seconds: nil, price_note: "unpriced", started_by: "owner")
+    RunRequestSeed.answered!(approvals, kind: "crawl", scope: scope, hours: hours, words: "keep it going")
   end
 
   def row(reg, slug) = roster(reg).rows.find { |each| each.slug == slug }
@@ -555,9 +554,9 @@ class RunRosterTest < Minitest::Test
     assert_match(/stopped .*approval: #{Regexp.escape(stopped.approval.id)} in force/, text)
   end
 
-  def test_a_revoked_approval_does_not_stand
-    id = approve("stopped")
-    approvals.revoke!(id, started_by: "owner")
+  def test_a_cancelled_request_does_not_stand
+    name = approve("stopped")
+    approvals.answer_no!(name, started_by: "owner", terminal: true)
     assert_nil row(registry(["stopped", StoppedAdapter]), "stopped").approval
   end
 

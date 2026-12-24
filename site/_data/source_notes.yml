@@ -287,7 +287,7 @@ e84000:
   contents: English translations of 388 Kangyur texts at Reading-Room citation grain, folio-anchored so `--parallel` pairs them with the Tibetan (synchronized 28 July 2026)
   license: CC BY-NC-ND 3.0
 ebl:
-  upstream: "[electronic Babylonian Library](https://www.ebl.lmu.de/) Fragmentarium (LMU Munich)"
+  upstream: "[electronic Babylonian Library](https://ebl.badw.de/) Fragmentarium (LMU Munich)"
   contents: 23,288 tablet fragments from the museum drawers — ~326k lines with inline English translations, 79.9% cross-linked to their CDLI records (2023 snapshot, synchronized 19 July 2026)
   license: Held at CC BY-NC-SA 4.0 (the data paper's grant) pending clarification of the deposit's CC BY field
 ecco-tcp:
@@ -536,6 +536,10 @@ mk-wikisource:
   upstream: "[Macedonian Wikisource](https://mk.wikisource.org/)"
   contents: 'The 19th-century cone: the Miladinov brothers, Šapkarev, Cepenkov, Pejčinović (synchronized 10 October 2026)'
   license: Texts PD; transcription CC BY-SA 4.0
+mitra-parallel:
+  upstream: "[MITRA-parallel](https://github.com/dharmamitra/mitra-parallel) (Dharmamitra: Nehrdich, Keutzer et al.), release v3"
+  contents: Buddhist scripture aligned sentence by sentence — Sanskrit with the Derge Tibetan and the Taishō Chinese, Tibetan with Chinese — 1,690,655 aligned pairs over 8,086 works, both sides held and read together with `show --parallel`; machine-aligned and machine-checked (synchronized 23 December 2026)
+  license: CC BY-NC-SA 4.0
 monlam-lexicon:
   upstream: "[Monlam Tibetan headword lists](https://github.com/MonlamIT/Tibetan-Lexicon) (Monlam IT)"
   contents: 449,829 Tibetan headwords — the word lists only; no definitions are machine-readably licensed (synchronized 29 August 2026)

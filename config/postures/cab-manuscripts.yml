@@ -1,10 +1,12 @@
 sources:
   cab-manuscripts:
     # kind: machine-postured (config/kind_map.yml folds the ceremony facet).
-    lect: {posture: identity, note: "bare ave and pal per block (upstream's own xml:lang: the
-        Avestan recitation, the Pahlavi ritual instructions and translation; the few New Persian
-        blocks fas, Pazand pal with its code kept); a manuscript of the Yasna carries the Gāthās
-        beside Young Avestan chapters, so no stage is claimed"}
+    # lect: machine-postured (config/lect_overrides.yml reads the Pazand
+    # blocks' kept paz as pal/pazand; a paz block wholly in Pahlavi
+    # transliteration is pal). Every other block keeps its bare ave or pal
+    # anchor — upstream's own xml:lang, the few New Persian blocks fas; a
+    # manuscript of the Yasna carries the Gāthās beside Young Avestan
+    # chapters, so no stage is claimed.
     dating: {posture: pending, note: "the transliterations carry no date; the manuscripts' copying
         dates (colophons, catalogue dates) live in CAB's Manuscript Database
         (pages/tools/manuscript_database.html, filled by script — its data endpoint not yet read):

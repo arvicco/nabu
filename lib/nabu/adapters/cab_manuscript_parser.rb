@@ -27,7 +27,19 @@ module Nabu
     # notes on readings; dropped).
     class CabManuscriptParser
       XML_NS = "http://www.w3.org/XML/1998/namespace"
-      LANGUAGES = { "av" => "ave", "pal" => "pal", "paz" => "pal", "pes" => "fas" }.freeze
+      # Pazand keeps upstream's paz (the cab-corpus fold: ISO's paz is
+      # another language, so config/lect_overrides.yml reads it as the
+      # registry's pal/pazand for this source) — except a paz block written
+      # wholly in Pahlavi transliteration, which is Pahlavi (census of the
+      # 894 paz blocks, 2026-12-23: one whole-Pahlavi block, lʾspyk; eight
+      # more Pazand nērangs carry a heterogram or two — OD, PWN ŠM-Y — and
+      # stay paz).
+      LANGUAGES = { "av" => "ave", "pal" => "pal", "paz" => "paz", "pes" => "fas" }.freeze
+      # A Pahlavi-transliteration word: a capital heterogram (ḆYN, ŠM-Y) or
+      # a word carrying ʾ or a final ' (lʾspyk, bgwptn'). Numerals, roman
+      # numerals and Leiden dots are neutral.
+      PAHLAVI_WORD = /\A(?:\p{Lu}[\p{Lu}\p{Mn}-]*|\S*[ʾ']\S*)\z/
+      NEUTRAL_WORD = /\A(?:[\d-]+|[IVX]+|\[\.*\]|\p{P}+)\z/
       DEFAULT_LANGUAGE = "ave"
       TITLE = /Manuscript\s+(\S+)/
       # A word joiner (U+2060) marks a <lb break="no"/> while a block is
@@ -75,9 +87,18 @@ module Nabu
         corrections = []
         text = squeeze(render(node, corrections))
         upstream = node.attribute_with_ns("lang", XML_NS)&.value
+        language = LANGUAGES.fetch(upstream, DEFAULT_LANGUAGE)
+        language = "pal" if upstream == "paz" && pahlavi_transliteration?(text)
         Block.new(stanza: stanza, id: attr_id(node), n: node["n"],
-                  language: LANGUAGES.fetch(upstream, DEFAULT_LANGUAGE), upstream_language: upstream,
+                  language: language, upstream_language: upstream,
                   rend: node["rend"], folio: folio, text: text, corrections: corrections)
+      end
+
+      # Every word Pahlavi-shaped (PAHLAVI_WORD), at least one of them;
+      # words split on spaces and the transliteration's word dots.
+      def pahlavi_transliteration?(text)
+        words = text.split(/[\s.]+/).reject { |word| word.empty? || word.match?(NEUTRAL_WORD) }
+        !words.empty? && words.all? { |word| word.match?(PAHLAVI_WORD) }
       end
 
       # The manuscript's text as written: an <app> reads its "orig" reading

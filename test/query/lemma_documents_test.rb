@@ -121,6 +121,45 @@ module Query
       assert_equal %w[urn:s:late:1], searcher.run("λέγω", from: 101, to: 200).map(&:urn)
     end
 
+    # A licence alone reads document-first too, unless every source
+    # holding the lemma is wholly of the class (then the window answers):
+    # the walk judged every attestation through the catalog when few were
+    # of the class.
+    def test_a_licence_reads_document_first_unless_every_source_is_wholly_of_it
+      seed
+      @late.update(license_override: "nc")
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      asked = 0
+      original = Nabu::Query::LemmaDocuments.instance_method(:documents)
+      Nabu::Query::LemmaDocuments.define_method(:documents) do |*args|
+        asked += 1
+        original.bind_call(self, *args)
+      end
+      assert_equal %w[urn:s:late:1], searcher.run("λέγω", license: "nc").map(&:urn)
+      assert_equal 1, asked, "the silvery source is wholly nc: its documents were read"
+      assert_empty searcher.run("λέγω", license: "restricted")
+      assert_equal 1, searcher.count("λέγω", license: "nc")
+      asked = 0
+      @late.update(license_override: nil)
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      assert_equal 5, searcher.run("λέγω", license: "open").size
+      assert_equal 0, asked, "every source holding λέγω is wholly open: the window answers"
+    ensure
+      Nabu::Query::LemmaDocuments.define_method(:documents, original) if original
+    end
+
+    # Under filters answered at document grain the priced count judges no
+    # rollup-tier attestation through the catalog: the documents passing
+    # decide, so no ceiling binds it (the concordance total past its pool).
+    def test_bounded_count_under_document_grain_filters_needs_no_judging
+      seed
+      @late.update(license_override: "nc")
+      assert_equal 1, searcher.bounded_count("λέγω", ceiling: 0, license: "nc")
+      assert_equal 4, searcher.bounded_count("λέγω", ceiling: 0, license: "open")
+      assert_equal 3, searcher.bounded_count("λέγω", ceiling: 0, from: -500, to: -300)
+      assert_equal 3, searcher.count("λέγω", from: -500, to: -300), "the same as the unpriced count"
+    end
+
     def test_the_passage_walk_answers_the_same_without_a_rollup
       seed(rollup: false)
       assert_equal %w[urn:t:classic:1 urn:t:old:1 urn:t:old:2], searcher.run("λέγω", from: -500, to: -300).map(&:urn)

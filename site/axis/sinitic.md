@@ -35,7 +35,7 @@ A source wears every desk it serves — these 34 answer this desk. Holdings are 
 | `kr-gaiji` | feature module | attribution | wired · manual | rare-glyph map for the Kanripo texts |
 | `lzh-collection` | texts | open | wired · manual | 20 docs / 42,303 passages |
 | `menggu-ziyun` | dictionary | attribution | wired · manual | 9,446 entries |
-| `mitra-parallel` | texts | nc | not yet wired | nothing held yet |
+| `mitra-parallel` | texts | nc | wired · frozen | 16,172 docs / 3,381,310 passages |
 | `obimd` | texts | attribution | wired · manual | 10,077 docs / 21,941 passages |
 | `peirosst` | dictionary | nc | wired · manual | 1,806 entries |
 | `qieyun-restored` | dictionary | attribution | wired · manual | 11,158 entries |
@@ -58,9 +58,9 @@ A source wears every desk it serves — these 34 answer this desk. Holdings are 
 | `zhangrgyalrong` | dictionary | nc | wired · manual | 122 entries |
 | `zhongyuan` | dictionary | open | wired · manual | 5,877 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `zho` 543,313 · `lzh` 93,441 · `ltc` 58,680 · `vi` 52,107 · `och` 38,234 · `jpn` 32,607 · `cmn` 7,387 · `pli` 7,289 · `sit` 7,048 · `eng` 4,796 … and 5 more (`nabu axis sinitic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `zho` 543,313 · `lzh` 99,801 · `ltc` 58,680 · `vi` 52,107 · `och` 38,234 · `jpn` 32,607 · `cmn` 7,387 · `pli` 7,289 · `sit` 7,048 · `xct` 5,985 … and 7 more (`nabu axis sinitic` lists all).
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 23 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 55 more (`nabu axis sinitic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 23 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 54 more (`nabu axis sinitic` lists all).
 
 ## The desk's instruments
 

@@ -46,12 +46,14 @@ module Nabu
     # missing rungs of staged ladders — Classical Gaelic, Middle Newar,
     # Pazand, the Uralic anchors and varieties, the Finnish, Estonian and
     # Hungarian stages and eleven more ladder rungs: 381 → 453 anchors,
-    # 207 → 232 stages, 51 → 66 varieties, 320 → 348 codemap).
+    # 207 → 232 stages, 51 → 66 varieties, 320 → 348 codemap; the same
+    # day's twenty-first cut carried the Baltic German variety de/balt and
+    # its de-bal codemap row: 66 → 67 varieties, 348 → 349 codemap).
     module RegistryCensus
       ANCHORS = 453
       STAGES = 232
-      VARIETIES = 66
-      CODEMAP_ROWS = 348
+      VARIETIES = 67
+      CODEMAP_ROWS = 349
 
       # The one-line census rendering shared by status/list surfaces.
       LINE = [

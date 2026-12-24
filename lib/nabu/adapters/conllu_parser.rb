@@ -102,9 +102,18 @@ module Nabu
       # transl_en_2-1/2, ~70). Still dropped, as a different class: text_lzh
       # (MiCA's Chinese SOURCE line the Tangut renders, 503) and OGLauRo's
       # gk_text/arm_text — parallel witnesses, not translations.
+      #
+      # Widened from the census of canonical/ud, 2026-12-23 (the eighteen
+      # Uralic treebanks of UD 2.19): Russian `text_ru` (447 — Erzya,
+      # Komi-Zyrian Lattice and IKDP, Komi-Permyak, Tundra Nenets),
+      # Finnish `text_fi` (442) and `text_fin` (2), and the renderings into
+      # the sister languages that the parallel example sets carry
+      # (`text_kpv` 72, `text_koi` 52, `text_olo` 70, `text_mdf` 93,
+      # `text_sms` 93).
       TRANSLATION_COMMENTS = %w[text_en translation translated_text sent_transl_en sent_transl_ru
                                 transl_en_1 transl_en_2 transl_ru
-                                text_eng text_spa text_por text_port gloss translated].freeze
+                                text_eng text_spa text_por text_port gloss translated
+                                text_ru text_fi text_fin text_kpv text_koi text_olo text_mdf text_sms].freeze
       TRANSLATION_PATTERNS = [/\Atext\[[^\]=]+\]\z/, /\Atransl_(?:en|ru)(?:_\d+)?-\d+\z/].freeze
       REFERENCE_COMMENTS = %w[reference ref].freeze
 
@@ -117,7 +126,18 @@ module Nabu
       # Latin transcription). Each rides its verbatim key as a top-level
       # annotation on its OWN sentence — the reference precedent, never
       # newdoc-carried. Empty values mint nothing.
-      READING_COMMENTS = %w[orig translit transliterated_text text_arabic].freeze
+      # The Uralic treebanks' `text_orig` (167 — Erzya, Moksha, Komi-Zyrian
+      # Lattice, Komi-Permyak; census 2026-12-23) is the source's own
+      # spelling: pre-reform orthography in the older Erzya books, the
+      # grammar's hyphenated or stress-marked print in the cited examples.
+      READING_COMMENTS = %w[orig translit transliterated_text text_arabic text_orig].freeze
+
+      # Interlinear glosses — the sentence word by word, morphemes tagged
+      # (Moksha JR `gloss_en` 28, Komi-Permyak UH `gloss_ru` 19; census
+      # 2026-12-23). Neither a translation nor a reading: each rides its
+      # verbatim key on its own sentence, the reading precedent. (TUECL's
+      # bare `gloss` is a sentence translation and stays one.)
+      GLOSS_COMMENTS = %w[gloss_en gloss_ru].freeze
 
       # The metadata comments (the aggressive-mining law; census of
       # canonical/ud 2026-10-19), upstream key → annotation key. Keys ride
@@ -320,7 +340,7 @@ module Nabu
         reference = REFERENCE_COMMENTS.lazy.map { |key| comment_value(block, key).to_s.strip }
                                            .find { |value| !value.empty? }
         result["reference"] = reference if reference
-        READING_COMMENTS.each do |key|
+        (READING_COMMENTS + GLOSS_COMMENTS).each do |key|
           value = comment_value(block, key).to_s.strip
           result[key] = Nabu::Normalize.nfc(value) unless value.empty?
         end

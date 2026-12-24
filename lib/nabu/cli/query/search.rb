@@ -853,9 +853,7 @@ module Nabu
                                        .left_out(from: from, to: to, lang: options[:lang], **filters)
         return if count.zero?
 
-        say "note: #{commas(count)} #{count == 1 ? 'document' : 'documents'} left out: dated only " \
-            "\"not after\" a year past the window's end or \"not before\" a year ahead of its start " \
-            "(a one-bound date answers only a window that reaches it)"
+        say "note: #{Nabu::Query::OpenBounds.sentence(count)}"
       ensure
         catalog&.disconnect
       end
@@ -867,7 +865,7 @@ module Nabu
         sources = (axis_membership(command: "search", config: Nabu::Config.load)&.last unless axis.empty?)
         { source: options[:source], sources: sources, license: options[:license], place: options[:place],
           date_basis: date_basis_filter, facets: facet_filters, script: options[:script]&.strip&.downcase,
-          lect_target: options[:lect], within: (within_filter if options[:within]) }
+          lect: options[:lect], within: (within_filter if options[:within]) }
       end
 
       # The parsed --date-basis class list (P122-1, Nabu::Query::DateBasis), or

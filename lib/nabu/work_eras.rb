@@ -37,11 +37,16 @@ module Nabu
       remove_instance_variable(:@default) if defined?(@default)
     end
 
+    # A source may declare `same_as: <slug>` instead of its own works: it
+    # reads that source's rows (the same work in another edition — the
+    # work's era does not depend on the edition) under its own key.
     def initialize(doc, period_bands:)
-      @sources = (doc["sources"] || {}).to_h do |slug, spec|
+      specs = doc["sources"] || {}
+      @sources = specs.to_h do |slug, spec|
         works = (spec["works"] || {}).to_h { |work, row| [work.to_s, parse_row(slug, work, row || {}, period_bands)] }
         [slug.to_s, { key: spec.fetch("key", "book").to_s, works: works }]
       end
+      specs.each { |slug, spec| link_same_as(slug.to_s, spec) }
     end
 
     def key_for(slug) = @sources.dig(slug, :key)
@@ -56,6 +61,18 @@ module Nabu
     end
 
     private
+
+    def link_same_as(slug, spec)
+      base = spec["same_as"] or return
+      if spec["works"]
+        raise ConfigError, "work_eras: #{slug} declares same_as #{base} and works of its own — one or the other"
+      end
+
+      rows = @sources.dig(base.to_s, :works)
+      raise ConfigError, "work_eras: #{slug} same_as #{base.inspect} names no ruled source" if rows.nil? || rows.empty?
+
+      @sources[slug][:works] = rows
+    end
 
     def parse_row(slug, work, row, period_bands)
       era = if row["band"]
