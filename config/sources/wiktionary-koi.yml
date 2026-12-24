@@ -1,0 +1,20 @@
+wiktionary-koi:   # 02-sources row 686
+  adapter: Nabu::Adapters::WiktionaryKoi
+  adopted: "2026-12-24"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, uralic]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 345 entries / 383 reflex rows (383
+                 # etymon + 0 descendant), 0 glossless, 0 headwordless skips (dry
+                 # parse 2026-12-24 of the koi split of the 2026-10-30 extraction).
+                 # 2 of the records are form-of only; the family rule loads them.
+                 # Upstream advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Komi-Permyak entries (lang_code koi, stored koi): the
+  # library's first Komi-Permyak dictionary: lemmas with Proto-Permic and
+  # Proto-Uralic etymons. Beside it: the Komi-Zyrian and Udmurt shelves
+  # (wiktionary-kpv, wiktionary-udm) and the Proto-Permic rung
+  # (wiktionary-urj-prm-pro). The WiktionaryKaikki mold on the wiktextract route
+  # (the split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

@@ -1,0 +1,18 @@
+wiktionary-mrj:   # 02-sources row 690
+  adapter: Nabu::Adapters::WiktionaryMrj
+  adopted: "2026-12-24"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, uralic]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 189 entries / 197 reflex rows (197
+                 # etymon + 0 descendant), 0 glossless, 0 headwordless skips (dry
+                 # parse 2026-12-24 of the mrj split of the 2026-10-30 extraction).
+                 # 1 of the records is form-of only; the family rule loads it.
+                 # Upstream advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Western Mari entries (lang_code mrj, stored mrj): the
+  # library's first Hill (Western) Mari dictionary: lemmas with Proto-Mari and
+  # Proto-Uralic etymons. Beside it: the Eastern Mari shelf (wiktionary-mhr).
+  # The WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

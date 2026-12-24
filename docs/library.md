@@ -3693,19 +3693,22 @@ tales without song, recorded 1933–2019; and **`inel-selkup`** — Selkup in
 all three dialect groups, from Angelina Kuzmina's field archive of
 1960–1977.
 
-**The Uralic Wiktionary shelves.** Twenty-two shelves cut from the
+**The Uralic Wiktionary shelves.** Twenty-nine shelves cut from the
 English Wiktionary's extraction (`wiktextract`), each with glosses,
 etymons and descendant trees: Hungarian (`wiktionary-hu`); the small
-Finnic languages, Ingrian, Karelian, Ludian, Veps, Votic and Võro
-(`wiktionary-izh`, `wiktionary-krl`, `wiktionary-lud`, `wiktionary-vep`,
-`wiktionary-vot`, `wiktionary-vro`); the Saami languages, Northern, Inari,
-Lule, Pite, Skolt and Kildin (`wiktionary-se`, `wiktionary-smn`,
-`wiktionary-smj`, `wiktionary-sje`, `wiktionary-sms`, `wiktionary-sjd`);
-Erzya and Moksha (`wiktionary-myv`, `wiktionary-mdf`); Eastern Mari
-(`wiktionary-mhr`); Komi-Zyrian and Udmurt (`wiktionary-kpv`,
-`wiktionary-udm`); Northern Mansi (`wiktionary-mns-nor`); Tundra Nenets
-(`wiktionary-yrk-tun`); and the reconstructed Proto-Permic and
-Proto-Samoyedic (`wiktionary-urj-prm-pro`, `wiktionary-syd-pro`).
+Finnic languages, Ingrian, Karelian, Livvi, Ludian, Veps, Votic and Võro
+(`wiktionary-izh`, `wiktionary-krl`, `wiktionary-olo`, `wiktionary-lud`,
+`wiktionary-vep`, `wiktionary-vot`, `wiktionary-vro`); the Saami
+languages, Northern, Inari, Lule, Pite, Ume, South, Skolt and Kildin
+(`wiktionary-se`, `wiktionary-smn`, `wiktionary-smj`, `wiktionary-sje`,
+`wiktionary-sju`, `wiktionary-sma`, `wiktionary-sms`, `wiktionary-sjd`);
+Erzya and Moksha (`wiktionary-myv`, `wiktionary-mdf`); Eastern and Hill
+Mari (`wiktionary-mhr`, `wiktionary-mrj`); Komi-Zyrian, Komi-Permyak and
+Udmurt (`wiktionary-kpv`, `wiktionary-koi`, `wiktionary-udm`); Northern
+and Central Mansi (`wiktionary-mns-nor`, `wiktionary-mns-cen`); Tundra
+Nenets and Nganasan (`wiktionary-yrk-tun`, `wiktionary-nio`); and the
+reconstructed Proto-Permic and Proto-Samoyedic (`wiktionary-urj-prm-pro`,
+`wiktionary-syd-pro`).
 Community dictionaries; CC BY-SA and GFDL.
 
 ## 8bs. Isolates and small families

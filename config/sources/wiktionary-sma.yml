@@ -1,0 +1,18 @@
+wiktionary-sma:   # 02-sources row 688
+  adapter: Nabu::Adapters::WiktionarySma
+  adopted: "2026-12-24"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, uralic]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 263 entries / 203 reflex rows (202
+                 # etymon + 1 descendant), 13 glossless, 0 headwordless skips (dry
+                 # parse 2026-12-24 of the sma split of the 2026-10-30 extraction).
+                 # 1 of the records is form-of only; the family rule loads it.
+                 # Upstream advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Southern Sami entries (lang_code sma, stored sma): the
+  # library's first South Sámi dictionary: lemmas with Proto-Samic etymons.
+  # Beside it: the Proto-Samic shelf (wiktionary-smi-pro) sits one rung above.
+  # The WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual
