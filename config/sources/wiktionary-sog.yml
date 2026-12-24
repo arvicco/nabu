@@ -1,4 +1,4 @@
-wiktionary-sog:   # 02-sources row 706
+wiktionary-sog:   # 02-sources row 723
   adapter: Nabu::Adapters::WiktionarySog
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split

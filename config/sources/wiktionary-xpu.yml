@@ -1,4 +1,4 @@
-wiktionary-xpu:   # 02-sources row 700
+wiktionary-xpu:   # 02-sources row 717
   adapter: Nabu::Adapters::WiktionaryXpu
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split

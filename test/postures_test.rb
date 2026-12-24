@@ -237,13 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 399, lect.size,
-    assert_equal 392, lect.size,
-    assert_equal 393, lect.size,
-    assert_equal 403, lect.size,
-    assert_equal 402, lect.size,
-    assert_equal 401, lect.size,
-    assert_equal 400, lect.size,
+    assert_equal 409, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -716,18 +710,17 @@ class PosturesTest < Minitest::Test
                  "meroitic-griffith ADDED — identity xmr: 395→396; " \
                  "engishiki ADDED — codemap (kanbun, lzh → zho/lit): 396→397; " \
                  "titus-old-church-slavonic ADDED — identity chu (the Kiev and Prague leaves): 397→398; " \
-                 "alim ADDED — dates (bare lat; the charters' years, the works' centuries → lat:med): 398→399"
-                 "marcion-crum ADDED — identity cop (Crum's dialect sigla mined per entry): 391→392"
-                 "marcion-crum ADDED — identity cop (Crum's dialect sigla mined per entry): 391→392; " \
-                 "jenner-khmer ADDED — identity okz (the two books split the period by shelf): 392→393"
+                 "alim ADDED — dates (bare lat; the charters' years, the works' centuries → lat:med): 398→399; " \
+                 "marcion-crum ADDED — identity cop (Crum's dialect sigla mined per entry): 399→400; " \
+                 "jenner-khmer ADDED — identity okz (the two books split the period by shelf): 400→401; " \
                  "twelve Wiktionary shelves ADDED (Middle Mongol, Phoenician, Punic, Bactrian, " \
                  "Luwian, Classical Mandaic, Parthian, Lycian, Sogdian, Khotanese, Polabian, " \
-                 "Slovincian — identity): 391→403; " \
-                 "kw-wikisource RETIRED (machine-postured by the kw → kw:late override): 403→402; " \
-                 "nivkh-corpus RETIRED (machine-postured by the niv-dialect rule): 402→401; " \
+                 "Slovincian — identity): 401→413; " \
+                 "kw-wikisource RETIRED (machine-postured by the kw → kw:late override): 413→412; " \
+                 "nivkh-corpus RETIRED (machine-postured by the niv-dialect rule): 412→411; " \
                  "hmml-reading-room RETIRED (machine-postured by its ota-Syrc / tr-Syrc " \
-                 "override rows): 401→400; " \
-                 "bl-syriac-manuscripts RETIRED (machine-postured by its ota-Syrc override row): 400→399"
+                 "override rows): 411→410; " \
+                 "bl-syriac-manuscripts RETIRED (machine-postured by its ota-Syrc override row): 410→409"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1008,24 +1001,22 @@ class PosturesTest < Minitest::Test
     # Czech recension unminted, declared coarse): 273→274.
     # alim joins dates (bare lat; the charters' own years and the works'
     # centuries band onto lat:med): 57→58.
-    assert_equal({ "dates" => 58, "codemap" => 60, "identity" => 279, "pending" => 2 }, by_posture)
     # marcion-crum joins identity (cop; Crum's dialect sigla ride each entry
-    # onto the registry's Coptic dialect nodes): 273→274.
+    # onto the registry's Coptic dialect nodes): 279→280.
     # jenner-khmer joins identity (okz, the bare Old Khmer anchor; the
-    # pre-Angkorian / Angkorian split rides the two shelves): 274→275.
-    assert_equal({ "dates" => 57, "codemap" => 59, "identity" => 275, "pending" => 2 }, by_posture)
+    # pre-Angkorian / Angkorian split rides the two shelves): 280→281.
     # Twelve Wiktionary shelves join identity on their registry anchors (xng,
-    # phn, xpu, xbc, xlu, myz, xpr, xlc, sog, kho, pox, zlw-slv): 273→285.
+    # phn, xpu, xbc, xlu, myz, xpr, xlc, sog, kho, pox, zlw-slv): 281→293.
     # kw-wikisource leaves identity (machine-postured by its kw → kw:late
-    # override): 285→284. northperulex moves pending → identity once its
+    # override): 293→292. northperulex moves pending → identity once its
     # members' registry nodes exist (the shelf language sai declared
-    # coarse): identity 284→285, pending 2→1.
+    # coarse): identity 292→293, pending 2→1.
     # nivkh-corpus leaves identity (machine-postured by the niv-dialect
-    # rule onto the three Nivkh varieties): 285→284.
+    # rule onto the three Nivkh varieties): 293→292.
     # hmml-reading-room leaves identity (machine-postured by the ota-Syrc
-    # and tr-Syrc override rows of its Turkish Garshuni items): 284→283.
+    # and tr-Syrc override rows of its Turkish Garshuni items): 292→291.
     # bl-syriac-manuscripts leaves identity (machine-postured by the
-    # ota-Syrc override row of its Turkish Garshuni quotation): 283→282.
-    assert_equal({ "dates" => 57, "codemap" => 59, "identity" => 282, "pending" => 1 }, by_posture)
+    # ota-Syrc override row of its Turkish Garshuni quotation): 291→290.
+    assert_equal({ "dates" => 58, "codemap" => 60, "identity" => 290, "pending" => 1 }, by_posture)
   end
 end

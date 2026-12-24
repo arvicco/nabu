@@ -1,4 +1,4 @@
-wiktionary-zlw-slv:   # 02-sources row 709
+wiktionary-zlw-slv:   # 02-sources row 726
   adapter: Nabu::Adapters::WiktionaryZlwSlv
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split

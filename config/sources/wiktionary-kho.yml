@@ -1,4 +1,4 @@
-wiktionary-kho:   # 02-sources row 707
+wiktionary-kho:   # 02-sources row 724
   adapter: Nabu::Adapters::WiktionaryKho
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split

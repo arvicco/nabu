@@ -1,4 +1,4 @@
-wiktionary-pox:   # 02-sources row 708
+wiktionary-pox:   # 02-sources row 725
   adapter: Nabu::Adapters::WiktionaryPox
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split

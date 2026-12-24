@@ -1,4 +1,4 @@
-wiktionary-myz:   # 02-sources row 703
+wiktionary-myz:   # 02-sources row 720
   adapter: Nabu::Adapters::WiktionaryMyz
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split

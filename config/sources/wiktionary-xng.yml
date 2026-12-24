@@ -1,4 +1,4 @@
-wiktionary-xng:   # 02-sources row 698
+wiktionary-xng:   # 02-sources row 715
   adapter: Nabu::Adapters::WiktionaryXng
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split
