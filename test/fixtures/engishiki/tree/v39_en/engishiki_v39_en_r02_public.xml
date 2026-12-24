@@ -1,0 +1,315 @@
+<?xml version='1.0' encoding='utf-8'?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>延喜式ファイル</title>
+        <author>国立歴史民俗博物館</author>
+        <respStmt>
+          <resp>校訂・現代語訳・プロジェクトリーダー</resp>
+          <persName ref="http://viaf.org/viaf/15166714142126882954">神戸航介</persName>
+          <note>「延喜式のデジタル技術による汎用化」（2022～）の代表代理（2025）・責任者（2026～）・『延喜式』テクスト本文の校訂（巻11「太政官」巻22「民部省上」巻23「民部省下」巻25「主計寮下」巻27「主税寮下」）および現代語訳（巻11「太政官」巻22「民部省上」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>プロジェクト副リーダー・システム管理</resp>
+          <persName ref="http://viaf.org/viaf/159687464">後藤真</persName>
+          <note>プロジェクトマネジメント・史料閲覧ビューアのシステム管理</note>
+        </respStmt>
+        <respStmt>
+          <resp>TEI構造化・データ管理</resp>
+          <persName ref="http://viaf.org/viaf/3162902777677782216">小風尚樹</persName>
+          <note>テクストマークアップのモデル考察・共同作業のデータ管理</note>
+        </respStmt>
+        <respStmt>
+          <resp>閲覧ビューアの開発</resp>
+          <persName ref="http://viaf.org/viaf/31159697771003312807">中村覚</persName>
+          <note>TEIおよびIIIF準拠の史料閲覧ビューアの開発</note>
+        </respStmt>
+        <respStmt>
+          <resp>マークアップ・データ管理・システム検証</resp>
+          <persName>渡辺美紗子</persName>
+          <note>校訂文テクスト基礎データの整理・TEIマークアップデータの作成（公開中の校訂文・現代語訳・英訳のデータ全般）</note>
+        </respStmt>
+        <respStmt>
+          <resp>マークアップ・データ処理自動化・データ管理・システム検証</resp>
+          <persName>戸村美月</persName>
+          <note>校訂文テクスト基礎データの整理・TEIマークアップデータの作成（公開中の校訂文・現代語訳・英訳のデータ全般）</note>
+        </respStmt>
+        <respStmt>
+          <resp>マークアップ・データ処理自動化</resp>
+          <persName ref="http://viaf.org/viaf/19166357045306640277">小風綾乃</persName>
+          <note>TEIファイルとIIIF画像の紐づけ作業・Pythonによる各種データ作成作業の自動化</note>
+        </respStmt>
+        <respStmt>
+          <resp>モデル設計・講習会実施</resp>
+          <persName ref="http://viaf.org/viaf/252742522">永崎研宣</persName>
+          <note>TEIマークアップのモデル検討・TEI講習会の実施</note>
+        </respStmt>
+        <respStmt>
+          <resp>プロジェクト旧リーダー・校訂・現代語訳</resp>
+          <persName ref="http://viaf.org/viaf/14726824">小倉慈司</persName>
+          <note>「古代の百科全書『延喜式』の多分野協働研究」（2016～2021）・「延喜式のデジタル技術による汎用化」（2022～）の責任者（2022～2024）、『延喜式』の書誌学的情報の検討、『延喜式』テクスト本文の校訂（巻5「斎宮寮」巻8「祝詞」巻9「神名上」巻10「神名下」巻17「内匠寮」）、『延喜式』テクストの現代語訳（巻9「神名上」巻10「神名下」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>プロジェクト旧リーダー</resp>
+          <persName ref="http://viaf.org/viaf/113471616">三上喜孝</persName>
+          <note>「延喜式のデジタル技術による汎用化」（2022～）の責任者（2025）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂</resp>
+          <persName
+            ref="http://viaf.org/viaf/29168734579865262687 http://viaf.org/viaf/20165392564921252049"
+            >井上正望</persName>
+          <note>『延喜式』テクスト本文の校訂（巻29「刑部省・判事・囚獄司」巻41「弾正台」巻42「左右京職・東西市司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・現代語訳</resp>
+          <persName>小川宏和</persName>
+          <note>『延喜式』テクスト本文の校訂（巻32「大膳職上」巻39「正親司・内膳司」）および現代語訳（巻39「内膳司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName>河合佐知子</persName>
+          <note>『延喜式』テクストの英訳（巻39「正親司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・現代語訳・語彙解説</resp>
+          <persName ref="http://viaf.org/viaf/33161816291427721819">清武雄二</persName>
+          <note>『延喜式』の書誌学的情報の検討、『延喜式』テクスト本文の校訂（巻24「主計寮上」）および現代語訳（巻24「主計寮上」巻32「大膳職上」巻39「内膳司」）・語彙解説の執筆</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂</resp>
+          <persName>小山大貴</persName>
+          <note>『延喜式』テクスト本文の校訂（巻36「主殿寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・現代語訳</resp>
+          <persName>古田一史</persName>
+          <note>『延喜式』テクスト本文の校訂（巻37「典薬寮」）および現代語訳（巻17「内匠寮」巻39「正親司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>現代語訳</resp>
+          <persName>堀部猛</persName>
+          <note>『延喜式』テクストの現代語訳（巻17「内匠寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・校訂管理・データ整理・システム検証</resp>
+          <persName ref="http://viaf.org/viaf/249148933791454302260">三輪仁美</persName>
+          <note>『延喜式』テクスト本文の校訂（巻14「縫殿寮」巻21「治部省・雅楽寮・玄蕃寮・諸陵寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName ref="http://viaf.org/viaf/186152636097020050077">山口えり</persName>
+          <note>『延喜式』テクストの英訳</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName>Alessandro Poletto</persName>
+          <note>『延喜式』テクストの英訳（巻37「典薬寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName>Emily Warren</persName>
+          <note>『延喜式』テクストの英訳（巻39「内膳司」）</note>
+        </respStmt>
+        <funder> 人間文化研究機構広領域連携型基幹研究プロジェクト「異分野融合による「総合書物学」の構築」歴博ユニット「古代の百科全書『延喜式』の多分野協働研究」（研究代表：小倉慈司） </funder>
+        <funder>
+          人間文化研究機構広領域連携型基幹研究プロジェクト「異分野融合による総合書物学の拡張的研究」歴博ユニット「延喜式のデジタル技術による汎用化」（研究代表：小倉慈司（2022～2024）、三上喜孝（2025）、神戸航介（2026～）） </funder>
+        <funder> 科研費基盤研究（B）「史料学的検討を重視した『延喜式』の基礎的研究」（研究代表：小倉慈司） </funder>
+        <funder> 科研費基盤研究（B）「格・式研究を踏まえた日本古代社会像の再構築」（研究代表：小倉慈司） </funder>
+        <funder> 学術変革領域研究（A）「歴史情報学の創成」（領域代表）内 計画研究「TEIを中心とした高度な歴史テキスト構築」（研究代表：小風尚樹） </funder>
+        <principal>後藤真</principal>
+      </titleStmt>
+      <publicationStmt>
+        <authority> 国立歴史民俗博物館 </authority>
+        <distributor> 国立歴史民俗博物館メタ資料学研究センター </distributor>
+        <publisher> 国立歴史民俗博物館メタ資料学研究センター </publisher>
+        <idno type="PID"/>
+        <availability status="free">
+          <p>本データは国立歴史民俗博物館の利用規定に基づき公開されています。</p>
+          <licence target="https://creativecommons.org/licenses/by/4.0/">この作品はクリエイティブ・コモンズ 表示 4.0 国際
+            ライセンス（CC BY 4.0）の下に提供されています。</licence>
+        </availability>
+        <date when="2020-03-31">31 March 2020</date>
+      </publicationStmt>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div ana="正親・内膳" n="39" type="巻" xml:id="volume39">
+        <div type="首題" xml:id="shudai39">
+          <p xml:id="shudai3901"><seg rendition="#italic"> Engi shiki </seg> , scroll39 〈Royal
+            Family Register Office・Royal Meal Office〉 </p>
+        </div>
+        <div ana="正親" corresp="engishiki_v39.xml#protocol391 engishiki_v39_ja.xml#protocol391"
+          n="39-1" type="式" xml:id="protocol391">
+          <div type="式題" xml:id="shikidai391">
+            <p xml:id="shikidai39101"> Royal Family Register Office </p>
+          </div>
+          <div ana="正親" corresp="engishiki_v39.xml#article391001 engishiki_v39_ja.xml#article391001"
+            n="39-1.1" type="条" xml:id="article391001">
+            <head ana="諸王年満"/>
+            <note type="summary"> Age of Royal Recipients for Seasonal Clothing </note>
+            <p ana="項" corresp="engishiki_v39.xml#item39100101 engishiki_v39_ja.xml#item39100101"
+              xml:id="item39100101"> Every year if <seg xml:id="footnote3910010101"> a prince or
+                princess </seg> reaches <seg xml:id="footnote3910010102"> twelve years old </seg> ,
+              the Capital Office should report that information via <seg xml:id="footnote3910010103"
+                > a parallel memorandum ( <seg rendition="#italic"> i </seg> ) </seg> to the
+              Ministry of the Royal Household in the twelfth month. Then the Ministry should send
+              the memorandum to the Royal Family Register Office to check the list against their
+              existing roster. After finishing all of these procedures, the Royal Family Register
+              Office should return the memorandum to the Ministry. The prince or princess in
+              question will receive seasonal clothing after the Council of State's order is issued
+              in the following New Year. </p>
+            <note target="#footnote3910010101" type="translatorsNotes"> In the Law on Personnel of
+              the Yōrō Code, "prince" (王) and "princess" (女王) refer to the monarch's offspring of
+              two through four generations removed. </note>
+            <note target="#footnote3910010102" type="translatorsNotes"> Here, the premodern East
+              Asian way of counting age, in which a person should be one years old at birth and gain
+              another year at the New Year, is used to count to age twelve. </note>
+            <note target="#footnote3910010103" type="translatorsNotes"> A parallel memorandum (移) is
+              an official document format that is used to communicate between equal offices in the
+                <seg rendition="#italic"> ritsuryō </seg> system. </note>
+          </div>
+          <div ana="正親" corresp="engishiki_v39.xml#article391002 engishiki_v39_ja.xml#article391002"
+            n="39-1.2" type="条" xml:id="article391002">
+            <head ana="王定"/>
+            <note type="summary"> Authorized Number of Princes or Princesses Receiving Seasonal
+              Clothing </note>
+            <p ana="項" corresp="engishiki_v39.xml#item39100201 engishiki_v39_ja.xml#item39100201"
+              xml:id="item39100201"> The authorized number of <seg xml:id="footnote3910020101">
+                princes or princesses </seg> who can receive <seg xml:id="footnote3910020102">
+                seasonal clothing </seg> is 429. If a vacancy is created due to a death of someone
+              who has been receiving seasonal clothing, the person who is next in line should fill
+              the vacancy. However, if a vacancy is created because someone is given a surname and
+              made a commoner, do not fill that vacancy but promptly reduce the authorized number. </p>
+            <note target="#footnote3910020101" type="translatorsNotes"> The original term for
+              "princes and princesses" is <seg rendition="#italic"> shoō </seg> (諸王). I interpreted
+              the term in this context to include both genders. </note>
+            <note target="#footnote3910020102" type="translatorsNotes"> Seasonal clothing, <seg
+                rendition="#italic"> jifuku </seg> (時服), was given twice a year. </note>
+          </div>
+          <div ana="正親" corresp="engishiki_v39.xml#article391005 engishiki_v39_ja.xml#article391005"
+            n="39-1.5" type="条" xml:id="article391005">
+            <head ana="女王禄"/>
+            <note type="summary"> Princesses' Renumerations </note>
+            <p ana="項" corresp="engishiki_v39.xml#item39100501 engishiki_v39_ja.xml#item39100501"
+              xml:id="item39100501"> On the eighth day of the first month, provide princesses with
+              remunerations. Have <seg xml:id="footnote3910050101"> the office in charge </seg> set
+              up seats in the southern courtyard of the <seg xml:id="footnote3910050102"> Shishinden
+              </seg> , erect two ceremonial marquees in front of the <seg
+                xml:id="footnote3910050103"> Anpukuden </seg> , stack the remunerations for
+              princesses at the south of the marker placed in the southern courtyard, and arrange
+              the facilities inside the Shishinden. When the monarch arrives at the Shishinden,
+              female chamberlains should lead female officials and take their seats. The officials
+              of this Royal Family Register Office should escort the princesses and enter from the
+              Gekka Gate. The princesses should take their seats under the ceremonial marquees first
+              〈the seating order should be determined by their generations removed from the monarch
+              rather than their actual age. 〉 Then, the officials should move to the courtyard and
+              take their seats as well. <seg xml:id="footnote3910050104"> The manager of the Royal
+                Family Register Office </seg> should raise the roster, saying "the offspring of
+              Titled Prince such and such." Then princesses concerned should leave the seats under
+              the ceremonial marquees by responding in the affirmative and take their seats in the
+              southern courtyard. When everyone sits, the manager raises the roster and does a roll
+              call. A princess who is called should respond in the affirmative, proceed to receive
+              her remuneration, and then withdraw. The rest should follow suit. The amount of the
+              remuneration given to each princess is 2 rolls of silk and 6 <seg
+                xml:id="footnote3910050105"><seg rendition="#italic"> ton </seg></seg> of silk
+              wadding 〈The remuneration amounts provided at the Feast of the First Fruits should be
+              the same.〉 </p>
+            <note target="#footnote3910050101" type="translatorsNotes"> The office in charge is the
+              Bureau of Housekeeping, <seg rendition="#italic"> kamonryō </seg> (掃部寮). </note>
+            <note target="#footnote3910050102" type="translatorsNotes"> The main reception hall in
+              the Residential Palace. </note>
+            <note target="#footnote3910050103" type="translatorsNotes"> Physicians' Hall. </note>
+            <note target="#footnote3910050104" type="translatorsNotes"> The Royal Family Register
+              Office consists of three management levels―a director, a manager, and two second level
+              managers. </note>
+            <note target="#footnote3910050105" type="translatorsNotes"> The original text uses the
+              counter, <seg rendition="#italic"> ton </seg> (屯), which under the <seg
+                rendition="#italic"> ritsuryō </seg> system equals to 450 grams. </note>
+          </div>
+        </div>
+        <div ana="内膳" corresp="engishiki_v39.xml#protocol392 engishiki_v39_ja.xml#protocol392"
+          n="39-2" type="式" xml:id="protocol392">
+          <div type="式題" xml:id="shikidai392">
+            <p xml:id="shikidai39201"> The Royal Meal Protocols </p>
+          </div>
+          <div ana="内膳" corresp="engishiki_v39.xml#article392001 engishiki_v39_ja.xml#article392001"
+            n="39-2.1" type="条" xml:id="article392001">
+            <head ana="春日春祭"/>
+            <note type="summary"> [Worker Payments for the <seg xml:id="footnote3920010001"> Kasuga
+                Spring Rite </seg> ] </note>
+            <p ana="項" corresp="engishiki_v39.xml#item39200101 engishiki_v39_ja.xml#item39200101"
+              xml:id="item39200101"> Kasuga Spring Rite: 1 <seg rendition="#italic"> hiki </seg> of
+                <seg xml:id="footnote3920010101"> plain-weave silk ( <seg rendition="#italic">
+                  ashiginu </seg> ) </seg> , 2 <seg rendition="#italic"> ton </seg> of silk floss
+              〈for one [Royal Meal] official in the color corresponding to his position〉, 4 <seg
+                rendition="#italic"> tan </seg> of <seg xml:id="footnote3920010102"><seg
+                  rendition="#italic"> chōfu </seg> cloth </seg> 〈each of the eight cooks ( <seg
+                rendition="#italic"> kashiwade </seg> ) are to be given 2 <seg rendition="#italic">
+                jō </seg> 1 <seg rendition="#italic"> shaku </seg> for <seg
+                xml:id="footnote3920010103"> outer robes </seg> 〉, 1 <seg rendition="#italic"> kin
+              </seg> of safflower 〈a suitable amount for dying the cooks'cloth〉, 1 <seg
+                rendition="#italic"> tan </seg> of dark blue cloth 〈an amount for the <seg
+                xml:id="footnote3920010104"> female servants' ( <seg rendition="#italic"> nyotei
+                </seg> ) trains </seg> 〉, 6 tan of <seg xml:id="footnote3920010105"><seg
+                  rendition="#italic"> shōfu </seg> exchange cloth </seg> 〈4 <seg
+                rendition="#italic"> tan </seg> is for outer robes for each of the laborers ( <seg
+                rendition="#italic"> shichō </seg> ) and the transporters ( <seg rendition="#italic"
+                > tanfu </seg> ). The other 2 <seg rendition="#italic"> tan </seg> are for towels
+              for the cooks and female servants.〉 As to the above, the various items are to be
+              requested of the Royal Household Ministry in advance and they are to be sent from the
+              Treasury Ministry. 〈However, see the Kami Affairs Protocols about the things for the
+              kami's offerings.〉 The official is to summon cooks and laborers to the location where
+              the rite is conducted and they present these items. Similar items are to be provided
+              or made for the autumnal rite as well. 〈Transporters are to be requested at the time
+              from the [Royal Household] Ministry.〉 </p>
+            <note target="#footnote3920010001" type="translatorsNotes"> The Kasuga Spring Rite was
+              conducted for the tutelary deity of the Fujiwara, the Kasuga Deity, in the second
+              month in Sōnokami District, in what is now the northern end of Nara Prefecture. In the
+              days prior to the rite, Palace Kitchen Office officials ordered cooks, menial
+              laborers, and serving women to come to prepare foods and other offerings. </note>
+            <note target="#footnote3920010101" type="translatorsNotes"> Plain-weave silk, or <seg
+                rendition="#italic"> ashiginu </seg> , appears throughout the Engi Protocols. This
+              term refers to a general category of a plain-weave silk textile made of a thicker
+              thread. </note>
+            <note target="#footnote3920010102" type="translatorsNotes"><seg rendition="#italic">
+                Chōfu </seg> tax cloth was a tax paid in kind item. </note>
+            <note target="#footnote3920010103" type="translatorsNotes"> Outer robes made of hemp
+              cloth, or <seg rendition="#italic"> hitoeginu </seg> , would be worn atop one's robes. </note>
+            <note target="#footnote3920010104" type="translatorsNotes"> A train was fabric attached
+              at the waist to trail behind the wearer. The female servants ( <seg
+                rendition="#italic"> nyotei </seg> , <seg rendition="#italic"> jochō </seg> 女丁) were
+              commoner women who performed a variety of tasks around the palace. These female
+              servants came to work from different provinces. </note>
+            <note target="#footnote3920010105" type="translatorsNotes"><seg rendition="#italic">
+                Shōfu </seg> , also read as <seg rendition="#italic"> tani </seg> , refers to a hemp
+              cloth given as payment or tribute that could be exchanged for other goods. </note>
+          </div>
+          <div ana="内膳" corresp="engishiki_v39.xml#article392002 engishiki_v39_ja.xml#article392002"
+            n="39-2.2" type="条" xml:id="article392002">
+            <head ana="大原野祭"/>
+            <note type="summary"> [The <seg xml:id="footnote3920020001"> Ōharano Rite </seg> ] </note>
+            <p ana="項" corresp="engishiki_v39.xml#item39200201 engishiki_v39_ja.xml#item39200201"
+              xml:id="item39200201"> The Ōharano Rite: this is the same as the Kasuga Rite. </p>
+            <note target="#footnote3920020001" type="translatorsNotes"> The Ōharano Rite was held in
+              the second month and eleventh month for the kami enshrined in Kyoto to protect the
+              capital. When the capital was moved from Nara to Nagaoka in 784, the tutelary deity of
+              the Fujiwara was made a protective deity of the new capital and palace, and when the
+              capital was moved again to Kyoto in 794, it was enshrined as the protective deity of
+              Kyoto. </note>
+          </div>
+        </div>
+        <div type="尾題" xml:id="bidai39">
+          <p xml:id="bidai3901"> The Engi Protocols, Scroll 39 </p>
+        </div>
+        <div type="本奥書" xml:id="okugaki39">
+          <p xml:id="okugaki3901"/>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>

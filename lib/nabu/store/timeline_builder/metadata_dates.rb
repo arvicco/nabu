@@ -296,6 +296,9 @@ module Nabu
           #                                        translation's text (no class); no place claim
           "eltec-srp" => :structured, # P117-2: the firstEdition's typed years, place
           #                             = its pubPlace (publication place)
+          "engishiki" => :structured, # each book's composition, the compilation ordered in Engi 5
+          #                             (905) and presented in Enchō 5 (927), class composition;
+          #                             no place
           "ennius" => :structured, # every fragment's author, Ennius (239–169 BCE) — his life
           #                          as the works' composition envelope (class composition)
           "emmo" => :structured, # the Folger catalogue's per-manuscript date (class

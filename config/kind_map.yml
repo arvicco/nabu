@@ -2206,6 +2206,13 @@ sources:
     # as for the Divan below. A whole-source declaration, the parse-time
     # mapping call.
     source_kind: literary/poetry/lyric
+  engishiki:           # census 2026-12-24: 20 books of the critical text and their translations
+    # No genre field upstream. The source IS the Engishiki, the Heian
+    # court's code of procedures (shiki) that implements the ritsuryō
+    # statutes office by office — regulations with the force of law, so
+    # the law sub of the legal head (the statutes-realm fold). A
+    # whole-source declaration, the parse-time mapping call.
+    source_kind: legal/law
   meroitic-griffith:   # census 2026-12-24: the project catalogue's class on the 396 open inscriptions
     # The project's catalogue (data/inscriptions.jsonl) classes every
     # inscription from Griffith's object description or its opening

@@ -214,6 +214,10 @@ sources:
       #                         document 47 · graffito 25 · not known 7) — folded in kind_map.yml
       edition: collection     # Griffith's edition the reading comes from (Meroitic Inscriptions I,
       #                         II, Meroë, Karanòg, the Recueil Champollion, JEA 4, JEA 11)
+  engishiki:                  # dry parse 2026-12-24: 20 books
+    passage_fields: #           the TEI placeName tags (value = the place register's id) as
+      places: place           # per-passage annotations — provinces, districts and stations
+      #                         the code names, never a findspot (the posture says so)
   hachidaishu:                # dry parse 2026-12-24: 8 anthologies, 9,499 poems
     fields:
       anthology: collection   # upstream's anthology name (Kokinshu … Shinkokinshu), verbatim

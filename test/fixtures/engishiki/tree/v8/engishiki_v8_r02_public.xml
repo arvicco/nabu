@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='utf-8'?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>延喜式ファイル</title>
+        <author>国立歴史民俗博物館</author>
+        <respStmt>
+          <resp>校訂・現代語訳・プロジェクトリーダー</resp>
+          <persName ref="http://viaf.org/viaf/15166714142126882954">神戸航介</persName>
+          <note>「延喜式のデジタル技術による汎用化」（2022～）の代表代理（2025）・責任者（2026～）・『延喜式』テクスト本文の校訂（巻11「太政官」巻22「民部省上」巻23「民部省下」巻25「主計寮下」巻27「主税寮下」）および現代語訳（巻11「太政官」巻22「民部省上」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>プロジェクト副リーダー・システム管理</resp>
+          <persName ref="http://viaf.org/viaf/159687464">後藤真</persName>
+          <note>プロジェクトマネジメント・史料閲覧ビューアのシステム管理</note>
+        </respStmt>
+        <respStmt>
+          <resp>TEI構造化・データ管理</resp>
+          <persName ref="http://viaf.org/viaf/3162902777677782216">小風尚樹</persName>
+          <note>テクストマークアップのモデル考察・共同作業のデータ管理</note>
+        </respStmt>
+        <respStmt>
+          <resp>閲覧ビューアの開発</resp>
+          <persName ref="http://viaf.org/viaf/31159697771003312807">中村覚</persName>
+          <note>TEIおよびIIIF準拠の史料閲覧ビューアの開発</note>
+        </respStmt>
+        <respStmt>
+          <resp>マークアップ・データ管理・システム検証</resp>
+          <persName>渡辺美紗子</persName>
+          <note>校訂文テクスト基礎データの整理・TEIマークアップデータの作成（公開中の校訂文・現代語訳・英訳のデータ全般）</note>
+        </respStmt>
+        <respStmt>
+          <resp>マークアップ・データ処理自動化・データ管理・システム検証</resp>
+          <persName>戸村美月</persName>
+          <note>校訂文テクスト基礎データの整理・TEIマークアップデータの作成（公開中の校訂文・現代語訳・英訳のデータ全般）</note>
+        </respStmt>
+        <respStmt>
+          <resp>マークアップ・データ処理自動化</resp>
+          <persName ref="http://viaf.org/viaf/19166357045306640277">小風綾乃</persName>
+          <note>TEIファイルとIIIF画像の紐づけ作業・Pythonによる各種データ作成作業の自動化</note>
+        </respStmt>
+        <respStmt>
+          <resp>モデル設計・講習会実施</resp>
+          <persName ref="http://viaf.org/viaf/252742522">永崎研宣</persName>
+          <note>TEIマークアップのモデル検討・TEI講習会の実施</note>
+        </respStmt>
+        <respStmt>
+          <resp>プロジェクト旧リーダー・校訂・現代語訳</resp>
+          <persName ref="http://viaf.org/viaf/14726824">小倉慈司</persName>
+          <note>「古代の百科全書『延喜式』の多分野協働研究」（2016～2021）・「延喜式のデジタル技術による汎用化」（2022～）の責任者（2022～2024）、『延喜式』の書誌学的情報の検討、『延喜式』テクスト本文の校訂（巻5「斎宮寮」巻8「祝詞」巻9「神名上」巻10「神名下」巻17「内匠寮」）、『延喜式』テクストの現代語訳（巻9「神名上」巻10「神名下」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>プロジェクト旧リーダー</resp>
+          <persName ref="http://viaf.org/viaf/113471616">三上喜孝</persName>
+          <note>「延喜式のデジタル技術による汎用化」（2022～）の責任者（2025）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂</resp>
+          <persName
+            ref="http://viaf.org/viaf/29168734579865262687 http://viaf.org/viaf/20165392564921252049"
+            >井上正望</persName>
+          <note>『延喜式』テクスト本文の校訂（巻29「刑部省・判事・囚獄司」巻41「弾正台」巻42「左右京職・東西市司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・現代語訳</resp>
+          <persName>小川宏和</persName>
+          <note>『延喜式』テクスト本文の校訂（巻32「大膳職上」巻39「正親司・内膳司」）および現代語訳（巻39「内膳司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName>河合佐知子</persName>
+          <note>『延喜式』テクストの英訳（巻39「正親司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・現代語訳・語彙解説</resp>
+          <persName ref="http://viaf.org/viaf/33161816291427721819">清武雄二</persName>
+          <note>『延喜式』の書誌学的情報の検討、『延喜式』テクスト本文の校訂（巻24「主計寮上」）および現代語訳（巻24「主計寮上」巻32「大膳職上」巻39「内膳司」）・語彙解説の執筆</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂</resp>
+          <persName>小山大貴</persName>
+          <note>『延喜式』テクスト本文の校訂（巻36「主殿寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・現代語訳</resp>
+          <persName>古田一史</persName>
+          <note>『延喜式』テクスト本文の校訂（巻37「典薬寮」）および現代語訳（巻17「内匠寮」巻39「正親司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>現代語訳</resp>
+          <persName>堀部猛</persName>
+          <note>『延喜式』テクストの現代語訳（巻17「内匠寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・校訂管理・データ整理・システム検証</resp>
+          <persName ref="http://viaf.org/viaf/249148933791454302260">三輪仁美</persName>
+          <note>『延喜式』テクスト本文の校訂（巻14「縫殿寮」巻21「治部省・雅楽寮・玄蕃寮・諸陵寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName ref="http://viaf.org/viaf/186152636097020050077">山口えり</persName>
+          <note>『延喜式』テクストの英訳</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName>Alessandro Poletto</persName>
+          <note>『延喜式』テクストの英訳（巻37「典薬寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName>Emily Warren</persName>
+          <note>『延喜式』テクストの英訳（巻39「内膳司」）</note>
+        </respStmt>
+        <funder> 人間文化研究機構広領域連携型基幹研究プロジェクト「異分野融合による「総合書物学」の構築」歴博ユニット「古代の百科全書『延喜式』の多分野協働研究」（研究代表：小倉慈司） </funder>
+        <funder>
+          人間文化研究機構広領域連携型基幹研究プロジェクト「異分野融合による総合書物学の拡張的研究」歴博ユニット「延喜式のデジタル技術による汎用化」（研究代表：小倉慈司（2022～2024）、三上喜孝（2025）、神戸航介（2026～）） </funder>
+        <funder> 科研費基盤研究（B）「史料学的検討を重視した『延喜式』の基礎的研究」（研究代表：小倉慈司） </funder>
+        <funder> 科研費基盤研究（B）「格・式研究を踏まえた日本古代社会像の再構築」（研究代表：小倉慈司） </funder>
+        <funder> 学術変革領域研究（A）「歴史情報学の創成」（領域代表）内 計画研究「TEIを中心とした高度な歴史テキスト構築」（研究代表：小風尚樹） </funder>
+        <principal>後藤真</principal>
+      </titleStmt>
+      <publicationStmt>
+        <authority> 国立歴史民俗博物館 </authority>
+        <distributor> 国立歴史民俗博物館メタ資料学研究センター </distributor>
+        <publisher> 国立歴史民俗博物館メタ資料学研究センター </publisher>
+        <idno type="PID"/>
+        <availability status="free">
+          <p>本データは国立歴史民俗博物館の利用規定に基づき公開されています。</p>
+          <licence target="https://creativecommons.org/licenses/by/4.0/">この作品はクリエイティブ・コモンズ 表示 4.0 国際
+            ライセンス（CC BY 4.0）の下に提供されています。</licence>
+        </availability>
+        <date when="2020-03-31">31 March 2020</date>
+      </publicationStmt>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div ana="祝詞" n="8" type="巻" xml:id="volume8">
+        <pb
+          facs="https://iiif.rekihaku.ac.jp/fcgi-bin/iipsrv.fcgi?IIIF=engishiki/H-743-74-8/00002.tif/full/max/0/default.jpg"/>
+        <div type="首題" xml:id="shudai08">
+          <p xml:id="shudai0801"> 祝詞式</p>
+        </div>
+        <div ana="祝詞" corresp="engishiki_v8_en.xml#protocol081 engishiki_v8_ja.xml#protocol081"
+          n="8" type="式" xml:id="protocol081">
+          <div type="式題" xml:id="shikidai081">
+            <p xml:id="shikidai08101"> 延喜式巻第八〈<orgName corresp="#神祇官">神祇</orgName>八〉 </p>
+          </div>
+          <div ana="祝詞"
+            corresp="engishiki_v8_en.xml#article081001 engishiki_v8_ja.xml#article081001" n="8.1"
+            type="条" xml:id="article081001">
+            <head ana="祝詞"/>
+            <p ana="項" corresp="engishiki_v8_en.xml#item08100101 engishiki_v8_ja.xml#item08100101"
+              xml:id="item08100101"> 凡祭祀祝詞者、御殿・御門等祭、斎部氏祝詞、以外諸祭、中臣氏祝詞、</p>
+          </div>
+          <pb
+            facs="https://iiif.rekihaku.ac.jp/fcgi-bin/iipsrv.fcgi?IIIF=engishiki/H-743-74-8/00008.tif/full/max/0/default.jpg"/>
+          <pb
+            facs="https://iiif.rekihaku.ac.jp/fcgi-bin/iipsrv.fcgi?IIIF=engishiki/H-743-74-8/00031.tif/full/max/0/default.jpg"/>
+        </div>
+        <pb
+          facs="https://iiif.rekihaku.ac.jp/fcgi-bin/iipsrv.fcgi?IIIF=engishiki/H-743-74-8/00042.tif/full/max/0/default.jpg"/>
+        <div type="尾題" xml:id="bidai08">
+          <p xml:id="bidai0801"> 延喜式巻第八</p>
+        </div>
+        <div type="本奥書" xml:id="okugaki08">
+          <p xml:id="okugaki0801">
+            <table>
+              <row>
+                <cell><anchor xml:id="app0899990101"/>延長<anchor xml:id="app0899990101e"
+                  />五年十二月廿六日</cell>
+                <cell>従五位下行左大<anchor xml:id="app0899990102"/>史<anchor xml:id="app0899990102e"
+                  />臣阿刀宿禰</cell>
+              </row>
+              <row>
+                <cell/>
+                <cell>従五位上行勘解由次官兼大外記<placeName corresp="#紀伊国">紀伊</placeName>権介<anchor
+                    xml:id="app0899990103"/>臣<anchor xml:id="app0899990103e"/>伴宿禰</cell>
+              </row>
+              <row>
+                <cell/>
+                <cell>従四位上行<orgName corresp="#神祇官">神祇</orgName>伯臣大中臣朝臣</cell>
+              </row>
+              <row>
+                <cell/>
+                <cell>大納言正三位兼行<orgName corresp="#民部省">民部</orgName>卿臣藤原朝臣</cell>
+              </row>
+              <row>
+                <cell/>
+                <cell>左大臣正二位兼行<orgName corresp="#近衛府">左近衛</orgName>大将皇太子傅<anchor
+                    xml:id="app0899990104"/>臣<anchor xml:id="app0899990104e"/>藤原朝臣</cell>
+              </row>
+            </table>
+          </p>
+          <app from="#app0899990101" to="#app0899990101e">
+            <note>延長……皇太子傅臣藤原朝臣　九本無し。</note>
+          </app>
+          <app from="#app0899990102" to="#app0899990102e">
+            <lem wit="#永本 #右本">史</lem>
+            <rdg wit="#土本">夫</rdg>
+            <note>史　永本・右本により「史」に改める。</note>
+          </app>
+          <app from="#app0899990103" to="#app0899990103e">
+            <lem cause="意補">臣</lem>
+            <rdg wit="#土本 #永本 #右本"/>
+            <note>臣　他巻の例により「臣」を意補する。</note>
+          </app>
+          <app from="#app0899990104" to="#app0899990104e">
+            <lem cause="意補">臣</lem>
+            <rdg wit="#土本 #永本 #右本"/>
+            <note>臣　他巻の例により「臣」を意補する。</note>
+          </app>
+        </div>
+        <div type="奥書" xml:id="shahonokugaki08">
+          <p xml:id="shahonokugaki0801">
+            <anchor xml:id="app0898880101"/>（書写奥書無し）<anchor xml:id="app0898880101e"/>
+          </p>
+          <app from="#app0898880101" to="#app0898880101e">
+            <lem wit="#土本">（書写奥書無し）</lem>
+            <rdg wit="#永本">大永三年四月三日書写訖、 <lb/><seg rendition="#indent8">正三位卜部朝臣兼永</seg>
+              <lb/><seg rendition="#indent">右平野三位兼永卿筆也、</seg>
+              <lb/><seg rendition="#indent">加修補訖、</seg>
+              <lb/><seg rendition="#indent2">弘化四〈丁未〉歳十一月五日</seg>
+              <lb/><seg rendition="#indent6">従三位侍従卜（花押）</seg>
+            </rdg>
+            <rdg wit="#右本">天文十一年二月廿日以両本見合之、書写了、（花押） <lb/>
+              <lb/>此一冊唯神院〈兼右〉卿真筆也、殊被加家点者也、輙不許他見、敢莫出間外矣、 <lb/><seg rendition="#indent2"
+                >元文二年〈丁巳〉仲夏日曜</seg>
+              <lb/><seg rendition="#indent10">従二位侍従卜部兼雄</seg>
+            </rdg>
+          </app>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>

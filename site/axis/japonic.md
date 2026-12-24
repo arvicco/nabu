@@ -20,12 +20,13 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these twenty-three answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty-four answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
 | `aozora` | texts | open | wired · manual | 17,195 docs / 2,991,807 passages |
 | `edrdg` | dictionary | attribution | wired · manual | 231,322 entries |
+| `engishiki` | texts | attribution | not yet wired | not synced yet |
 | `hachidaishu` | annotated corpus | attribution | wired · frozen | 8 docs / 9,499 passages |
 | `haga-jinmei` | dictionary | open | wired · manual | 54,558 entries |
 | `hdic` | dictionary | attribution | wired · manual | 96,414 entries |

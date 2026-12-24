@@ -1,0 +1,24 @@
+engishiki:   # 02-sources row 699
+  adapter: Nabu::Adapters::Engishiki
+  adopted: "2026-12-24"
+  cjk_index: true   # the CJK bigram substring lane: kanbun and modern Japanese
+  axes: [japonic]
+  siblings: ["-ja", "-en"]  # book ids are v<digits>, so the literal tails are
+                            # unambiguous; show --parallel pairs v39:<unit id>
+                            # with v39-ja / v39-en:<unit id> — every file of the
+                            # three records carries the same div xml:ids.
+  translations: true  # the museum's modern-Japanese translation (8 books) and
+                      # English translation (2 books) as -ja / -en siblings
+  wired: false  # built 2026-12-24; awaiting the first sync — expected 30
+                # documents (20 books of the critical text, 8 -ja, 2 -en),
+                # one passage per article, title, section heading and colophon.
+  # 延喜式校訂テキストデータセット (National Museum of Japanese History, TEI/XML,
+  # release r02 of 2026-11-27; doi:10.5281/zenodo.24578235): the new critical
+  # text of the Engishiki (927), books 5, 8–11, 14, 17, 21–25, 27, 29, 32, 36,
+  # 37, 39, 41, 42, with its apparatus of witnesses; the modern-Japanese
+  # translation (10.5281/zenodo.24618702) and the English
+  # (10.5281/zenodo.24618735). Each file's header and each record: CC BY 4.0 →
+  # attribution. Thirty FileFetch downloads, each checked against the md5 its
+  # record publishes; the museum publishes book by book, so a later release is
+  # a new record version and a re-pin → manual.
+  sync_policy: manual

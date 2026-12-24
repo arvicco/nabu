@@ -1,0 +1,33 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: engishiki
+# adapter_test is null: the files are documented line trims.
+adapter_test: null
+retrieved: "2026-12-24"
+files:
+  - path: tree/v39/engishiki_v39_r02_public.xml
+    url: https://zenodo.org/api/records/24578235/files/engishiki_v39_r02_public.xml/content
+    whole: false
+    trim: >-
+      header through publicationStmt; no standOff or facsimile; articles 391001, 391002, 391005,
+      392001, 392002 and every non-article unit (README.md)
+  - path: tree/v39_ja/engishiki_v39_ja_r02_public.xml
+    url: https://zenodo.org/api/records/24618702/files/engishiki_v39_ja_r02_public.xml/content
+    whole: false
+    trim: the same cut as the v39 text (README.md)
+  - path: tree/v39_en/engishiki_v39_en_r02_public.xml
+    url: https://zenodo.org/api/records/24618735/files/engishiki_v39_en_r02_public.xml/content
+    whole: false
+    trim: the same cut as the v39 text (README.md)
+  - path: tree/v24/engishiki_v24_r02_public.xml
+    url: https://zenodo.org/api/records/24578235/files/engishiki_v24_r02_public.xml/content
+    whole: false
+    trim: >-
+      header through publicationStmt; no standOff or facsimile; articles 241018 and 241076 and every
+      non-article unit (README.md)
+  - path: tree/v8/engishiki_v8_r02_public.xml
+    url: https://zenodo.org/api/records/24578235/files/engishiki_v8_r02_public.xml/content
+    whole: false
+    trim: >-
+      header through publicationStmt; no standOff or facsimile; article 081001 and every non-article
+      unit (README.md)
