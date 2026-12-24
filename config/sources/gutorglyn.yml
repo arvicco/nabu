@@ -1,0 +1,19 @@
+gutorglyn:
+  adapter: Nabu::Adapters::Gutorglyn
+  adopted: "2026-12-24"
+  # celtic: fifteenth-century Welsh court poetry, the first held as text.
+  axes: [celtic]
+  wired: false   # awaiting the first sync: a paced read of the title list and 135 poem
+                 # pages (136 GETs, 3 s apart, about 12 minutes, about 24 MB). EXPECT 135
+                 # documents, 0 errored, the crawl report's census = 135 held; eyeball nabu
+                 # show urn:nabu:gutorglyn:003:2, probe nabu search "mab maeth y gwin", then flip.
+  # Gwaith Guto'r Glyn (gutorglyn.net, Centre for Advanced Welsh and Celtic
+  # Studies, 2013): the poems of Guto'r Glyn (fl. c.1435–1493) and the poems
+  # answering or mourning him — 126 numbered and 9 lettered. Document = poem
+  # (urn:nabu:gutorglyn:<id>), passage = one numbered line of the edited text
+  # (standardized modern orthography), with the editors' English translation
+  # and Modern Welsh paraphrase per line and the names in the line as
+  # place/person mentions. Footer "©2013 Canolfan Uwchefrydiau Cymreig a
+  # Cheltaidd", no licence stated → research_private. Dated by each poem's
+  # Date note (its fifteenth-century years, class composition). Language wlm.
+  sync_policy: manual

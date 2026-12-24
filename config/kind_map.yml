@@ -7239,3 +7239,10 @@ sources:
       "Efengyl Ieuan": scripture                 # 1 — the opening of the Gospel of John in Welsh
       "Gwlad Ieuan Fendigaid": letter/literary   # 1 — the Letter of Prester John on the marvels of
       #                                            his land, a literary letter
+  gutorglyn:          # census 2026-12-24: the title list's 135 poems, no genre field upstream
+    # Every item is a poem: Guto'r Glyn's cywyddau, awdlau and englynion and
+    # the poems of the exchanges. The titles name the occasion (Moliant 53,
+    # Marwnad 16, Gofyn 11, Dychan 8, Diolch 7 …), not a field; folding those
+    # heads onto praise and the other sub-classes needs the full census after
+    # the crawl. A whole-source declaration, the parse-time mapping call.
+    source_kind: literary/poetry

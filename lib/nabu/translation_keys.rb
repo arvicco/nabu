@@ -63,6 +63,9 @@ module Nabu
   #                                          translation_ja (the Kolyma Yukaghir
   #                                          sentences' three renderings; adapter
   #                                          dry parse 2026-12-23, pre-sync)
+  #   gutorglyn           pre-crawl         translation (the edition's English,
+  #                                          line for line; 102 / 102 in the two
+  #                                          fixture poems, 2026-12-24)
   #   nivkh-corpus         1,940 / 1,941    russian_text (each Nivkh sentence's
   #                                          Russian translation; adapter dry
   #                                          parse 2026-12-23, pre-sync)
@@ -130,6 +133,7 @@ module Nabu
       "diccas" => [Spec.new(key: "gloss_en")],
       "ebl" => [ATF_TR],
       "guaman-poma" => [Spec.new(key: "translation")],
+      "gutorglyn" => [Spec.new(key: "translation")],
       "ocp" => [Spec.new(key: "translation"), Spec.new(key: "translation_fr")],
       "openampd" => [Spec.new(key: "translation")],
       "nytud-uralic" => %w[translation_en translation_hu translation_de translation_ru]

@@ -214,6 +214,10 @@ sources:
     passage_fields: #           the IPAdic 名詞-固有名詞-地域 tokens (2,253 mentions) as
       places: place           # per-passage annotations — names inside the poems, never
       #                         findspots (the posture says so; the oncoj shape)
+  gutorglyn:                  # the two fixture poems 2026-12-24 (pre-crawl): the names the
+    passage_fields: #           edition links in each line, {value, ref = its name-index URL}
+      places: place           # place mentions (Normandi, Ffrainc, Allt-y-gwinau …)
+      persons: person         # person mentions (Mathau Goch, Arthur …)
   # -- The places sweep (the mining law's places half; live census
   #    2026-10-21): regional classifications the place lane only reads as
   #    a fallback, faceted verbatim on every document that carries one.
