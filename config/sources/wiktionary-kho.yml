@@ -1,0 +1,19 @@
+wiktionary-kho:   # 02-sources row 707
+  adapter: Nabu::Adapters::WiktionaryKho
+  adopted: "2026-12-24"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [iranian]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 29 entries / 16 reflex rows (7 etymon
+                 # + 9 descendant), 1 glossless, 0 headwordless skips (dry parse
+                 # 2026-12-24 of the kho split of the 2026-10-30 extraction). 1 of
+                 # the records is form-of only; the family rule loads it. Upstream
+                 # advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Khotanese entries (lang_code kho, stored kho): the
+  # library's first Khotanese dictionary rows: transliterated lemmas with
+  # descendant trees into Tocharian and Old Uyghur. Beside it: Skjærvø's
+  # Khotanese editions (skjaervo-khotanese). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own); CC
+  # BY-SA + GFDL → attribution.
+  sync_policy: manual

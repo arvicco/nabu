@@ -1,0 +1,18 @@
+wiktionary-myz:   # 02-sources row 703
+  adapter: Nabu::Adapters::WiktionaryMyz
+  adopted: "2026-12-24"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [hebrew]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 174 entries / 42 reflex rows (36
+                 # etymon + 6 descendant), 0 glossless, 0 headwordless skips (dry
+                 # parse 2026-12-24 of the myz split of the 2026-10-30 extraction).
+                 # 1 of the records is form-of only; the family rule loads it.
+                 # Upstream advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Classical Mandaic entries (lang_code myz, stored myz):
+  # the library's first Classical Mandaic dictionary rows: lemmas with Aramaic
+  # etymons. Beside it: the Aramaic shelf (wiktionary-arc). The WiktionaryKaikki
+  # mold on the wiktextract route (the split of the shared dump, no request of
+  # its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

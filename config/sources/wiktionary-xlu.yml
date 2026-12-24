@@ -1,0 +1,19 @@
+wiktionary-xlu:   # 02-sources row 702
+  adapter: Nabu::Adapters::WiktionaryXlu
+  adopted: "2026-12-24"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [hittite]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 85 entries / 92 reflex rows (52 etymon
+                 # + 40 descendant), 0 glossless, 0 headwordless skips (dry parse
+                 # 2026-12-24 of the xlu split of the 2026-10-30 extraction). 3 of
+                 # the records are form-of only; the family rule loads them.
+                 # Upstream advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Luwian entries (lang_code xlu, stored xlu): the
+  # library's first Luwian dictionary rows: cuneiform and hieroglyphic lemmas
+  # with Proto-Anatolian and Proto-Indo-European etymons. Beside it: the Hittite
+  # shelf (wiktionary-hit) and ACLT's hieroglyphic inscriptions (aclt). The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

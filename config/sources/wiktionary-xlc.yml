@@ -1,0 +1,18 @@
+wiktionary-xlc:   # 02-sources row 705
+  adapter: Nabu::Adapters::WiktionaryXlc
+  adopted: "2026-12-24"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [hittite]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 47 entries / 15 reflex rows (15 etymon
+                 # + 0 descendant), 0 glossless, 0 headwordless skips (dry parse
+                 # 2026-12-24 of the xlc split of the 2026-10-30 extraction). None
+                 # of the records is form-of only. Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Lycian entries (lang_code xlc, stored xlc): the
+  # library's first Lycian dictionary rows: lemmas of the inscriptions and the
+  # letters of the alphabet. Beside it: the Luwian and Hittite shelves
+  # (wiktionary-xlu, wiktionary-hit). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own); CC
+  # BY-SA + GFDL → attribution.
+  sync_policy: manual

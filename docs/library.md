@@ -3715,6 +3715,18 @@ reconstructed Proto-Permic and Proto-Samoyedic (`wiktionary-urj-prm-pro`,
 `wiktionary-syd-pro`).
 Community dictionaries; CC BY-SA and GFDL.
 
+**The small Wiktionary shelves of languages held without a dictionary.**
+Twelve thin shelves from the same extraction, each a first lookup for a
+language the library holds as text or that has no open dictionary at
+all: Middle Mongol (`wiktionary-xng`); Phoenician and Punic
+(`wiktionary-phn`, `wiktionary-xpu`); Bactrian, Parthian, Sogdian and
+Khotanese (`wiktionary-xbc`, `wiktionary-xpr`, `wiktionary-sog`,
+`wiktionary-kho`); Luwian and Lycian (`wiktionary-xlu`,
+`wiktionary-xlc`); Classical Mandaic (`wiktionary-myz`); and the two
+extinct Slavic languages of the southern Baltic, Polabian and
+Slovincian (`wiktionary-pox`, `wiktionary-zlw-slv`). From some thirty
+to about a thousand entries each. CC BY-SA and GFDL.
+
 ## 8bs. Isolates and small families
 
 Languages with no relatives, or only a few, and little or no written
