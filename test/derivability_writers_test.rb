@@ -501,8 +501,18 @@ class DerivabilityWritersTest < Minitest::Test
   # from rubygems.org and checked against Gemfile.lock — the
   # runner/caller-named-output law kind: a build product CI attaches to a
   # release, nothing under db/ or the three permanent folders, never read
-  # back as state.
+  # back as state. adapters/gutorglyn writes canonical/gutorglyn/map/
+  # (the title list) and poems/<id>.html (tmp+rename, never deleted)
+  # inside Adapter#fetch and its paced crawl — the cantigas_fetch crawl law
+  # kind. adapters/proofread_index_dictionary writes the index listing,
+  # one revid-pinned page envelope per body page (tmp+rename) and its
+  # state pin under canonical/<slug>/ inside Adapter#fetch — the
+  # wiki_fetch law kind. fetch/alim_fetch writes canonical/alim/records/
+  # through a staging tree swapped in whole, attic copies of upstream
+  # deletions under canonical/alim/.attic/ with their manifest, and its
+  # ledger, inside Adapter#fetch — the aio_fetch law kind.
   WRITER_ALLOWLIST = %w[
+    nabu/adapters/gutorglyn.rb nabu/adapters/proofread_index_dictionary.rb nabu/fetch/alim_fetch.rb
     nabu/cli/query/concord.rb
     nabu/ops/windows_gems.rb
     nabu/backup/generations.rb
