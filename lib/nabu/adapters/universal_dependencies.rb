@@ -924,7 +924,7 @@ module Nabu
 
       MANIFEST = Nabu::SourceManifest.new(
         id: "ud",
-        name: "Universal Dependencies — ancient treebanks",
+        name: "Universal Dependencies treebanks",
         license: "CC BY-NC-SA (varies per treebank — see per-repo LICENSE)",
         license_class: "nc",
         upstream_url: "https://github.com/UniversalDependencies",

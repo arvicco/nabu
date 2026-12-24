@@ -110,7 +110,7 @@ class UniversalDependenciesTest < Minitest::Test
   def test_manifest
     manifest = Nabu::Adapters::UniversalDependencies.manifest
     assert_equal "ud", manifest.id
-    assert_equal "Universal Dependencies — ancient treebanks", manifest.name
+    assert_equal "Universal Dependencies treebanks", manifest.name
     assert_equal "nc", manifest.license_class
     assert_equal "https://github.com/UniversalDependencies", manifest.upstream_url
     assert_equal "conllu", manifest.parser_family
