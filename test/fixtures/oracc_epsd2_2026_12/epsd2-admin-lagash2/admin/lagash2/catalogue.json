@@ -1,0 +1,35 @@
+{
+ "type": "catalogue",
+ "project": "epsd2/admin/lagash2",
+ "source": "http://oracc.org/epsd2/admin/lagash2",
+ "license": "This data is released under the CC0 license",
+ "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "more-info": "http://oracc.org/doc/opendata/",
+ "UTC-timestamp": "2022-12-07T16:05:16",
+ "members": {
+  "P379646": {
+   "langs": "0x02000000",
+   "project": "epsd2/admin/ur3",
+   "id_text": "P379646",
+   "bdtns_id": "065813",
+   "designation": "Kaskal 15, p. 23 no. 83 = BM 088722",
+   "period": "Lagash II",
+   "genre": "Administrative",
+   "supergenre": "ELA",
+   "provenience": "Girsu",
+   "primary_publication": "Kaskal 15, p. 23 no. 83",
+   "publication_history": "Maiocchi, M., Molina, M (2018) Kaskal 15, p. 23 no. 83",
+   "accession_no": "1901-02-09, nn",
+   "museum_no": "BM 088722",
+   "date_of_origin": "0000 - 00 - 00",
+   "language": "Sumerian",
+   "object_type": "Tablet",
+   "status": "D",
+   "xproject": "CDLI",
+   "uri": "http://cdli.ucla.edu/P379646"
+  }
+ },
+ "summaries": {
+  "P379646": "<p id=\"P379646\">epsd2/admin/lagash2:P379646 = Kaskal 15, p. 23 no. 83 = BM 088722. Lagash II Girsu (Administrative)</p>"
+ }
+}

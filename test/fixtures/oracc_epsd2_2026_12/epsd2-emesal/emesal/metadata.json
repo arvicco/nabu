@@ -1,0 +1,39 @@
+{
+  "type": "metadata",
+  "project": "epsd2/emesal",
+  "source": "http://oracc.org/epsd2/emesal",
+  "license": "This data is released under the CC0 license",
+  "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "more-info": "http://oracc.org/doc/opendata/",
+  "UTC-timestamp": "2023-01-19T23:11:55",
+  "config": {
+    "pathname": "epsd2/emesal",
+    "name": "epsd2/Emesal",
+    "abbrev": "epsd2/emesal",
+    "project-type": "superglo",
+    "blurb": "",
+    "public": "",
+    "options": {
+      "g2": "yes",
+      "v2": "yes",
+      "cbd-oid": "yes",
+      "build-approved-policy": "atf",
+      "catalog-build-policy": "auto",
+      "cbd-article-summaries": "yes",
+      "cbd-bases-table": "yes",
+      "cbd-forms-inline": "yes",
+      "cbd-mode": "static",
+      "cbd-post-process": "epsd2-epadify.plx",
+      "cbd-usages": "yes",
+      "cbd-with-all": "yes",
+      "cbd-with-nn": "yes",
+      "cbd-super-list": "sux-x-emesal",
+      "json-mode": "manual",
+      "sum-alias": "yes",
+      "fuzzy-alias": "yes",
+      "super-merge": "no",
+      "%sux": "epsd2/emesal:sux-x-emesal epsd2:sux"
+    }
+  },
+  "formats": {}
+}

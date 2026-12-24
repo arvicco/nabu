@@ -286,6 +286,43 @@ module Nabu
       #   words). Not taken: contrib/amarna (308 of 378 held in
       #   aemw/amarna and tcma/amarna, 377 in cdli); armep, btmao, atmbp,
       #   atae/assur and cams/tlab, catalogues owning few or no text files.
+      #
+      # The third-millennium ePSD2 corpora and the Emesal glossary, +7 → 135
+      # projects: epsd2/admin/ed12, ed3a, ed3b (Early Dynastic I–II, IIIa,
+      # IIIb), epsd2/admin/oakk (Old Akkadian), epsd2/admin/lagash2
+      # (Lagash II), epsd2/praxis (the practical texts) and epsd2/emesal.
+      # Read 2026-12-24 from each project's own zip on the primary host
+      # (downloaded whole), all seven verbatim "This data is released under
+      # the CC0 license"; the admin zips unpack doubly nested like the held
+      # epsd2/admin/ur3.
+      # * COUNTS (non-empty corpusjson, none empty; tr-en; zip size): ed12
+      #   89 (0, 0.4 MB), ed3a 840 (1, 7.1 MB), ed3b 3,477 (596, 34.5 MB),
+      #   oakk 5,472 (0, 29.9 MB), lagash2 769 (0, 4.5 MB), praxis 244 (1,
+      #   6.1 MB) — 10,891 texts, ≈83 MB. epsd2/emesal is a proxy portal
+      #   (corpus.json proxies into held blms, dcclt, eisl …, an empty
+      #   corpusjson/) carrying the ePSD2 Emesal glossary,
+      #   gloss-sux-x-emesal.json, 833 entries (1.8 MB zip): registered for
+      #   the glossary, a benign skip as a text owner.
+      # * OVERLAP with held Oracc texts, by text id against every held
+      #   project's non-empty corpusjson: 23 ids, of which the X-numbers
+      #   (obel, obmc …) are project-local and name other texts. Two are the
+      #   same edition word for word, so their corpus DEFERS (DEFERS_TO):
+      #   lagash2 P379646 = epsd2/admin/ur3's (3 of 3 words) and oakk
+      #   P342652 = epsd2/earlylit's (16 of 16). The rest are distinct
+      #   editions, distinct urns (the cams/gkab ruling): ed3a P010737
+      #   (dccmt), twelve oakk P-numbers in dccmt, praxis P274691 (akklove),
+      #   P346234 (epsd2/literary), P347132 (dcclt).
+      # * THE SAME TABLET IN CDLI. These tablets are, as the held Ur III
+      #   mass is, also CDLI records (urn:nabu:cdli:p…). Both copies stay
+      #   documents; the work registry files them as one tablet, two
+      #   editions, by the P-number (Store::WorkRegistry). The Oracc copy is
+      #   the lemmatized one: its lemmas index gold (the source default),
+      #   CDLI's few lemma lines index silver (cdli lemma_tier: silver), so
+      #   every lemma surface, --gold-only, the gold counts and the
+      #   same-sentence link (gold sentences only) take the Oracc edition.
+      # Not taken: epsd2/admin/ebla and the Ur III administrative sibling
+      # answer HTTP 500; epsd2/admin is the 300 MB umbrella over the held
+      # admin/ur3 and the corpora registered here.
       PROJECTS = %w[
         rimanum etcsri saao/saa01 rinap/rinap1 dcclt
         saao/saa02 saao/saa03 saao/saa04 saao/saa05 saao/saa06 saao/saa07
@@ -315,6 +352,8 @@ module Nabu
         riao/ria1 riao/ria2 riao/ria3 riao/ria4 riao/ria5
         rinap/rinap3 rinap/rinap4 atae/edubba10
         balt adsd/adart2 adsd/adart5 adsd/adart6 dsst eisl babcity borsippa
+        epsd2/admin/ed12 epsd2/admin/ed3a epsd2/admin/ed3b epsd2/admin/oakk
+        epsd2/admin/lagash2 epsd2/praxis epsd2/emesal
       ].freeze
 
       # project → the in-scope projects it DEFERS to: a text id one of them
@@ -329,7 +368,12 @@ module Nabu
       # editions of one tablet stay distinct urns (the cams/gkab ruling).
       # atae/edubba10 repeats one tablet the held atae/ctn2 carries (ND 487,
       # CTN 2 248 = Edubba 10 15, the same transliteration word for word).
-      DEFERS_TO = { "edlex" => %w[dcclt dcclt/ebla], "atae/edubba10" => %w[atae/ctn2] }.freeze
+      # The Lagash II and Old Akkadian corpora each repeat one tablet a held
+      # ePSD2 corpus carries word for word (P379646, P342652).
+      DEFERS_TO = {
+        "edlex" => %w[dcclt dcclt/ebla], "atae/edubba10" => %w[atae/ctn2],
+        "epsd2/admin/lagash2" => %w[epsd2/admin/ur3], "epsd2/admin/oakk" => %w[epsd2/earlylit]
+      }.freeze
 
       # project → the genre its texts take when their catalogue entry names
       # none (the catalogue's own genre always wins). Declared from the

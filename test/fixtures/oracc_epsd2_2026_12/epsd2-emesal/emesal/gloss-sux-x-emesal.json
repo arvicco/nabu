@@ -1,0 +1,1574 @@
+{
+  "type": "glossary",
+  "project": "epsd2/emesal",
+  "source": "http://oracc.org/epsd2/emesal",
+  "license": "This data is released under the CC0 license",
+  "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "more-info": "http://oracc.org/doc/opendata/",
+  "UTC-timestamp": "2023-01-19T23:11:52",
+  "lang": "sux-x-emesal",
+  "entries": [
+    {
+      "headword": "a[arm]N",
+      "id": "o0023086",
+      "oid": "o0023086",
+      "icount": "0",
+      "ipct": "100",
+      "xis": "sux.r000005",
+      "dc_title": "epsd2/emesal/sux-x-emesal/a[arm]",
+      "cf": "a",
+      "gw": "arm",
+      "pos": "N",
+      "see-compounds": [
+        {
+          "xcpd": "a mal[help]V/t",
+          "eref": "o0048863"
+        }
+      ],
+      "forms": [
+        {
+          "type": "form",
+          "id": "o0023086.0",
+          "n": "a₂",
+          "c": "59",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        }
+      ],
+      "norms": [
+        {
+          "id": "o0023086.1",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005",
+          "n": "a",
+          "forms": [
+            {
+              "type": "normform",
+              "cbd_id": "o0023086.2",
+              "ref": "o0023086.0",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ]
+        }
+      ],
+      "bases": [
+        {
+          "type": "base",
+          "cbd_id": "o0023086.3",
+          "n": "a₂",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        }
+      ],
+      "conts": [],
+      "morphs": [
+        {
+          "type": "morph",
+          "cbd_id": "o0023086.4",
+          "n": "~",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        }
+      ],
+      "morph2s": [],
+      "stems": [],
+      "prefixs": [],
+      "form-sanss": [
+        {
+          "type": "form-sans",
+          "cbd_id": "o0023086.5",
+          "n": "a₂",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        }
+      ],
+      "senses": [
+        {
+          "type": "sense",
+          "id": "sux-x-emesal.x00009452",
+          "n": "a[arm//arm]N'N",
+          "oid": "o0269458",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005",
+          "ok": "1",
+          "num": "1.",
+          "pos": "N",
+          "mng": "arm",
+          "forms": [
+            {
+              "type": "form",
+              "cbd_id": "o0269458.0",
+              "n": "a₂",
+              "ref": "o0023086.0",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "norms": [
+            {
+              "id": "o0269458.1",
+              "n": "a",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "bases": [
+            {
+              "type": "base",
+              "id": "o0269458.2",
+              "n": "a₂",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "morphs": [
+            {
+              "type": "morph",
+              "id": "o0269458.3",
+              "n": "~",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "form-sanss": [
+            {
+              "type": "form-sans",
+              "id": "o0269458.4",
+              "n": "a₂",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "sigs": [
+            {
+              "type": "sig",
+              "id": "o0269458.5",
+              "sig": "@epsd2/emesal%sux-x-emesal:a₂=a[arm//arm]N'N@EG$a/a₂#~",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ]
+        }
+      ],
+      "periods": []
+    },
+    {
+      "headword": "a[water]N",
+      "id": "o0023102",
+      "oid": "o0023102",
+      "icount": "0",
+      "ipct": "100",
+      "xis": "sux.r000005",
+      "dc_title": "epsd2/emesal/sux-x-emesal/a[water]",
+      "cf": "a",
+      "gw": "water",
+      "pos": "N",
+      "see-compounds": [
+        {
+          "xcpd": "a dug[to demolish]V/t",
+          "eref": "o0048859"
+        },
+        {
+          "xcpd": "a gi[irrigate]V/t",
+          "eref": "o0048861"
+        },
+        {
+          "xcpd": "a mar[irrigate]V/t",
+          "eref": "o0048865"
+        }
+      ],
+      "forms": [
+        {
+          "type": "form",
+          "id": "o0023102.0",
+          "n": "a",
+          "c": "2",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        }
+      ],
+      "norms": [
+        {
+          "id": "o0023102.1",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005",
+          "n": "a",
+          "forms": [
+            {
+              "type": "normform",
+              "cbd_id": "o0023102.2",
+              "ref": "o0023102.0",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ]
+        }
+      ],
+      "bases": [
+        {
+          "type": "base",
+          "cbd_id": "o0023102.3",
+          "n": "a",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        }
+      ],
+      "conts": [],
+      "morphs": [
+        {
+          "type": "morph",
+          "cbd_id": "o0023102.4",
+          "n": "~",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        }
+      ],
+      "morph2s": [],
+      "stems": [],
+      "prefixs": [],
+      "form-sanss": [
+        {
+          "type": "form-sans",
+          "cbd_id": "o0023102.5",
+          "n": "a",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        }
+      ],
+      "senses": [
+        {
+          "type": "sense",
+          "id": "sux-x-emesal.x00009465",
+          "n": "a[water//water]N'N",
+          "oid": "o0269459",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005",
+          "ok": "1",
+          "num": "1.",
+          "pos": "N",
+          "mng": "water",
+          "forms": [
+            {
+              "type": "form",
+              "cbd_id": "o0269459.0",
+              "n": "a",
+              "ref": "o0023102.0",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "norms": [
+            {
+              "id": "o0269459.1",
+              "n": "a",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "bases": [
+            {
+              "type": "base",
+              "id": "o0269459.2",
+              "n": "a",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "morphs": [
+            {
+              "type": "morph",
+              "id": "o0269459.3",
+              "n": "~",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "form-sanss": [
+            {
+              "type": "form-sans",
+              "id": "o0269459.4",
+              "n": "a",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "sigs": [
+            {
+              "type": "sig",
+              "id": "o0269459.5",
+              "sig": "@epsd2/emesal%sux-x-emesal:a=a[water//water]N'N@EG$a/a#~",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ]
+        }
+      ],
+      "periods": []
+    },
+    {
+      "headword": "a dug[to demolish]V/t",
+      "id": "o0048859",
+      "oid": "o0048859",
+      "icount": "0",
+      "ipct": "100",
+      "xis": "sux.r000005",
+      "dc_title": "epsd2/emesal/sux-x-emesal/a dug[to demolish]",
+      "cf": "a dug",
+      "gw": "to demolish",
+      "pos": "V/t",
+      "compound": [
+        {
+          "type": "cpd",
+          "primary": "1",
+          "partsig": "a[water]N",
+          "ref": "o0023102",
+          "cf": "a",
+          "gw": "water",
+          "mng": "water",
+          "pos": "N",
+          "epos": "N"
+        },
+        {
+          "type": "cpd",
+          "partsig": "dug[speak]V/t",
+          "ref": "o0026251",
+          "cf": "dug",
+          "gw": "speak",
+          "mng": "to speak, talk, say",
+          "pos": "V/t",
+          "epos": "V/t"
+        }
+      ],
+      "forms": [
+        {
+          "type": "form",
+          "id": "o0048859.0",
+          "n": "a %sux-x-emesal dug₄",
+          "c": "3148",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        }
+      ],
+      "norms": [
+        {
+          "id": "o0048859.1",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005",
+          "n": "dug",
+          "forms": [
+            {
+              "type": "normform",
+              "cbd_id": "o0048859.2",
+              "ref": "o0048859.0",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ]
+        }
+      ],
+      "bases": [
+        {
+          "type": "base",
+          "cbd_id": "o0048859.3",
+          "n": "a %sux:dug₄",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        }
+      ],
+      "conts": [],
+      "morphs": [
+        {
+          "type": "morph",
+          "cbd_id": "o0048859.4",
+          "n": "~ ~",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        }
+      ],
+      "morph2s": [],
+      "stems": [],
+      "prefixs": [],
+      "form-sanss": [
+        {
+          "type": "form-sans",
+          "cbd_id": "o0048859.5",
+          "n": "a %sux-x-emesal dug₄",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        }
+      ],
+      "senses": [
+        {
+          "type": "sense",
+          "id": "sux-x-emesal.x00009400",
+          "n": "a dug[to demolish//to demolish]V/t'V/t",
+          "oid": "o0269460",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005",
+          "ok": "1",
+          "num": "1.",
+          "pos": "V/t",
+          "mng": "to demolish",
+          "forms": [
+            {
+              "type": "form",
+              "cbd_id": "o0269460.0",
+              "n": "%sux a %sux-x-emesal dug₄",
+              "ref": "o0048859.0",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "norms": [
+            {
+              "id": "o0269460.1",
+              "n": "a dug",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "bases": [
+            {
+              "type": "base",
+              "id": "o0269460.2",
+              "n": "a %sux:dug₄",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "morphs": [
+            {
+              "type": "morph",
+              "id": "o0269460.3",
+              "n": "~ ~",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "form-sanss": [
+            {
+              "type": "form-sans",
+              "id": "o0269460.4",
+              "n": "%sux a %sux-x-emesal dug₄",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "sigs": [
+            {
+              "type": "sig",
+              "id": "o0269460.5",
+              "sig": "{a dug[to demolish//to demolish]V/t'V/t}::@epsd2/emesal%sux-x-emesal:a=a[water//water]N'N@EG$a/a#~++@epsd2/emesal%sux-x-emesal:dug₄=dug[speak//to speak, talk, say]V/t'V/t$dug/dug₄#~",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ]
+        }
+      ],
+      "equivs": [
+        {
+          "equiv": "ed[ascend//demolish]V/i",
+          "lang": "sux"
+        },
+        {
+          "equiv": "mahāṣu; naqāru",
+          "lang": "akk"
+        }
+      ],
+      "periods": []
+    },
+    {
+      "headword": "aba[rear]N",
+      "id": "o0048868",
+      "oid": "o0048868",
+      "icount": "11",
+      "ipct": "100",
+      "xis": "sux.r00026c",
+      "dc_title": "epsd2/emesal/sux-x-emesal/aba[rear]",
+      "cf": "aba",
+      "gw": "rear",
+      "pos": "N",
+      "forms": [
+        {
+          "type": "form",
+          "id": "o0048868.0",
+          "n": "a-ba",
+          "c": "7",
+          "icount": "9",
+          "ipct": "82",
+          "xis": "sux.r00026d"
+        },
+        {
+          "type": "form",
+          "id": "o0048868.1",
+          "n": "a-ba-a-še₃",
+          "c": "8",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        },
+        {
+          "type": "form",
+          "id": "o0048868.2",
+          "n": "a-ba-a-še₃\\k",
+          "c": "9",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        },
+        {
+          "type": "form",
+          "id": "o0048868.3",
+          "n": "{d}a-ba-ga-ša-an-gu-la",
+          "c": "10",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        },
+        {
+          "type": "form",
+          "id": "o0048868.4",
+          "n": "a-ba-še₃",
+          "c": "11",
+          "icount": "2",
+          "ipct": "18",
+          "xis": "sux.r00026e"
+        }
+      ],
+      "norms": [
+        {
+          "id": "o0048868.5",
+          "icount": "9",
+          "ipct": "82",
+          "xis": "sux.r00026d",
+          "n": "aba",
+          "forms": [
+            {
+              "type": "normform",
+              "cbd_id": "o0048868.6",
+              "ref": "o0048868.0",
+              "icount": "9",
+              "ipct": "82",
+              "xis": "sux.r00026d"
+            },
+            {
+              "type": "normform",
+              "cbd_id": "o0048868.7",
+              "ref": "o0048868.3",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ]
+        },
+        {
+          "id": "o0048868.8",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005",
+          "n": "aba,ak.eše",
+          "forms": [
+            {
+              "type": "normform",
+              "cbd_id": "o0048868.9",
+              "ref": "o0048868.1",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "normform",
+              "cbd_id": "o0048868.10",
+              "ref": "o0048868.2",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ]
+        },
+        {
+          "id": "o0048868.11",
+          "icount": "2",
+          "ipct": "18",
+          "xis": "sux.r00026e",
+          "n": "aba,eše",
+          "forms": [
+            {
+              "type": "normform",
+              "cbd_id": "o0048868.12",
+              "ref": "o0048868.4",
+              "icount": "2",
+              "ipct": "18",
+              "xis": "sux.r00026e"
+            }
+          ]
+        }
+      ],
+      "bases": [
+        {
+          "type": "base",
+          "cbd_id": "o0048868.13",
+          "n": "a-ba",
+          "icount": "11",
+          "ipct": "100",
+          "xis": "sux.r00026c"
+        },
+        {
+          "type": "base",
+          "cbd_id": "o0048868.14",
+          "n": "{d}a-ba-ga-ša-an-gu-la",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        }
+      ],
+      "conts": [],
+      "morphs": [
+        {
+          "type": "morph",
+          "cbd_id": "o0048868.15",
+          "n": "~",
+          "icount": "9",
+          "ipct": "82",
+          "xis": "sux.r00026d"
+        },
+        {
+          "type": "morph",
+          "cbd_id": "o0048868.16",
+          "n": "~,ak.eše",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        },
+        {
+          "type": "morph",
+          "cbd_id": "o0048868.17",
+          "n": "~,eše",
+          "icount": "2",
+          "ipct": "18",
+          "xis": "sux.r00026e"
+        }
+      ],
+      "morph2s": [],
+      "stems": [],
+      "prefixs": [],
+      "form-sanss": [
+        {
+          "type": "form-sans",
+          "cbd_id": "o0048868.18",
+          "n": "a-ba",
+          "icount": "9",
+          "ipct": "82",
+          "xis": "sux.r00026d"
+        },
+        {
+          "type": "form-sans",
+          "cbd_id": "o0048868.19",
+          "n": "a-ba-a-še₃",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        },
+        {
+          "type": "form-sans",
+          "cbd_id": "o0048868.20",
+          "n": "a-ba-še₃",
+          "icount": "2",
+          "ipct": "18",
+          "xis": "sux.r00026e"
+        },
+        {
+          "type": "form-sans",
+          "cbd_id": "o0048868.21",
+          "n": "{d}a-ba-ga-ša-an-gu-la",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005"
+        }
+      ],
+      "senses": [
+        {
+          "type": "sense",
+          "id": "sux-x-emesal.x00009507",
+          "n": "aba[rear//back]N'N",
+          "oid": "o0269465",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005",
+          "ok": "1",
+          "num": "1.",
+          "pos": "N",
+          "mng": "back",
+          "forms": [
+            {
+              "type": "form",
+              "cbd_id": "o0269465.0",
+              "n": "%sux-x-emesal:a-ba",
+              "ref": "o0048868.0",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form",
+              "cbd_id": "o0269465.1",
+              "n": "%sux-x-emesal:a-ba-a-še₃",
+              "ref": "o0048868.1",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form",
+              "cbd_id": "o0269465.2",
+              "n": "%sux-x-emesal:a-ba-a-še₃\\k",
+              "ref": "o0048868.2",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form",
+              "cbd_id": "o0269465.3",
+              "n": "%sux-x-emesal:a-ba-še₃",
+              "ref": "o0048868.4",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form",
+              "cbd_id": "o0269465.4",
+              "n": "%sux-x-emesal:{d}a-ba-ga-ša-an-gu-la",
+              "ref": "o0048868.3",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "norms": [
+            {
+              "id": "o0269465.5",
+              "n": "aba",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "id": "o0269465.6",
+              "n": "aba,ak.eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "id": "o0269465.7",
+              "n": "aba,eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "bases": [
+            {
+              "type": "base",
+              "id": "o0269465.8",
+              "n": "a-ba",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "base",
+              "id": "o0269465.9",
+              "n": "{d}a-ba-ga-ša-an-gu-la",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "morphs": [
+            {
+              "type": "morph",
+              "id": "o0269465.10",
+              "n": "~",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "morph",
+              "id": "o0269465.11",
+              "n": "~,ak.eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "morph",
+              "id": "o0269465.12",
+              "n": "~,eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "form-sanss": [
+            {
+              "type": "form-sans",
+              "id": "o0269465.13",
+              "n": "%sux-x-emesal:a-ba",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form-sans",
+              "id": "o0269465.14",
+              "n": "%sux-x-emesal:a-ba-a-še₃",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form-sans",
+              "id": "o0269465.15",
+              "n": "%sux-x-emesal:a-ba-še₃",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form-sans",
+              "id": "o0269465.16",
+              "n": "%sux-x-emesal:{d}a-ba-ga-ša-an-gu-la",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "sigs": [
+            {
+              "type": "sig",
+              "id": "o0269465.17",
+              "sig": "@epsd2/emesal%sux-x-emesal:a-ba-a-še₃=aba[rear//back]N'N$aba,ak.eše/a-ba#~,ak.eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "sig",
+              "id": "o0269465.18",
+              "sig": "@epsd2/emesal%sux-x-emesal:a-ba-a-še₃\\k=aba[rear//back]N'N$aba,ak.eše/a-ba#~,ak.eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "sig",
+              "id": "o0269465.19",
+              "sig": "@epsd2/emesal%sux-x-emesal:a-ba-še₃=aba[rear//back]N'N$aba,eše/a-ba#~,eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "sig",
+              "id": "o0269465.20",
+              "sig": "@epsd2/emesal%sux-x-emesal:a-ba=aba[rear//back]N'N$aba/a-ba#~",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "sig",
+              "id": "o0269465.21",
+              "sig": "@epsd2/emesal%sux-x-emesal:{d}a-ba-ga-ša-an-gu-la=aba[rear//back]N'N$aba/{d}a-ba-ga-ša-an-gu-la#~",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ]
+        },
+        {
+          "type": "sense",
+          "id": "sux-x-emesal.x00009530",
+          "n": "aba[rear//behind]N'N",
+          "oid": "o0269466",
+          "icount": "0",
+          "ipct": "0",
+          "xis": "sux.r000005",
+          "ok": "1",
+          "num": "2.",
+          "pos": "N",
+          "mng": "behind",
+          "forms": [
+            {
+              "type": "form",
+              "cbd_id": "o0269466.0",
+              "n": "%sux-x-emesal:a-ba",
+              "ref": "o0048868.0",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form",
+              "cbd_id": "o0269466.1",
+              "n": "%sux-x-emesal:a-ba-a-še₃",
+              "ref": "o0048868.1",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form",
+              "cbd_id": "o0269466.2",
+              "n": "%sux-x-emesal:a-ba-a-še₃\\k",
+              "ref": "o0048868.2",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form",
+              "cbd_id": "o0269466.3",
+              "n": "%sux-x-emesal:a-ba-še₃",
+              "ref": "o0048868.4",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form",
+              "cbd_id": "o0269466.4",
+              "n": "%sux-x-emesal:{d}a-ba-ga-ša-an-gu-la",
+              "ref": "o0048868.3",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "norms": [
+            {
+              "id": "o0269466.5",
+              "n": "aba",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "id": "o0269466.6",
+              "n": "aba,ak.eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "id": "o0269466.7",
+              "n": "aba,eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "bases": [
+            {
+              "type": "base",
+              "id": "o0269466.8",
+              "n": "a-ba",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "base",
+              "id": "o0269466.9",
+              "n": "{d}a-ba-ga-ša-an-gu-la",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "morphs": [
+            {
+              "type": "morph",
+              "id": "o0269466.10",
+              "n": "~",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "morph",
+              "id": "o0269466.11",
+              "n": "~,ak.eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "morph",
+              "id": "o0269466.12",
+              "n": "~,eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "form-sanss": [
+            {
+              "type": "form-sans",
+              "id": "o0269466.13",
+              "n": "%sux-x-emesal:a-ba",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form-sans",
+              "id": "o0269466.14",
+              "n": "%sux-x-emesal:a-ba-a-še₃",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form-sans",
+              "id": "o0269466.15",
+              "n": "%sux-x-emesal:a-ba-še₃",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form-sans",
+              "id": "o0269466.16",
+              "n": "%sux-x-emesal:{d}a-ba-ga-ša-an-gu-la",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "sigs": [
+            {
+              "type": "sig",
+              "id": "o0269466.17",
+              "sig": "@epsd2/emesal%sux-x-emesal:a-ba-a-še₃=aba[rear//behind]N'N$aba,ak.eše/a-ba#~,ak.eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "sig",
+              "id": "o0269466.18",
+              "sig": "@epsd2/emesal%sux-x-emesal:a-ba-a-še₃\\k=aba[rear//behind]N'N$aba,ak.eše/a-ba#~,ak.eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "sig",
+              "id": "o0269466.19",
+              "sig": "@epsd2/emesal%sux-x-emesal:a-ba-še₃=aba[rear//behind]N'N$aba,eše/a-ba#~,eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "sig",
+              "id": "o0269466.20",
+              "sig": "@epsd2/emesal%sux-x-emesal:a-ba=aba[rear//behind]N'N$aba/a-ba#~",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "sig",
+              "id": "o0269466.21",
+              "sig": "@epsd2/emesal%sux-x-emesal:{d}a-ba-ga-ša-an-gu-la=aba[rear//behind]N'N$aba/{d}a-ba-ga-ša-an-gu-la#~",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ]
+        },
+        {
+          "type": "sense",
+          "id": "sux-x-emesal.x00009553",
+          "n": "aba[rear//rear]N'N",
+          "oid": "o0269467",
+          "icount": "11",
+          "ipct": "100",
+          "xis": "sux.r00026c",
+          "ok": "1",
+          "num": "3.",
+          "pos": "N",
+          "mng": "rear",
+          "forms": [
+            {
+              "type": "form",
+              "cbd_id": "o0269467.0",
+              "n": "%sux-x-emesal:a-ba",
+              "ref": "o0048868.0",
+              "icount": "9",
+              "ipct": "82",
+              "xis": "sux.r00026d"
+            },
+            {
+              "type": "form",
+              "cbd_id": "o0269467.1",
+              "n": "%sux-x-emesal:a-ba-a-še₃",
+              "ref": "o0048868.1",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form",
+              "cbd_id": "o0269467.2",
+              "n": "%sux-x-emesal:a-ba-a-še₃\\k",
+              "ref": "o0048868.2",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form",
+              "cbd_id": "o0269467.3",
+              "n": "%sux-x-emesal:a-ba-še₃",
+              "ref": "o0048868.4",
+              "icount": "2",
+              "ipct": "18",
+              "xis": "sux.r00026e"
+            },
+            {
+              "type": "form",
+              "cbd_id": "o0269467.4",
+              "n": "%sux-x-emesal:{d}a-ba-ga-ša-an-gu-la",
+              "ref": "o0048868.3",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "norms": [
+            {
+              "id": "o0269467.5",
+              "n": "aba",
+              "icount": "9",
+              "ipct": "82",
+              "xis": "sux.r00026d"
+            },
+            {
+              "id": "o0269467.6",
+              "n": "aba,ak.eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "id": "o0269467.7",
+              "n": "aba,eše",
+              "icount": "2",
+              "ipct": "18",
+              "xis": "sux.r00026e"
+            }
+          ],
+          "bases": [
+            {
+              "type": "base",
+              "id": "o0269467.8",
+              "n": "a-ba",
+              "icount": "11",
+              "ipct": "100",
+              "xis": "sux.r00026c"
+            },
+            {
+              "type": "base",
+              "id": "o0269467.9",
+              "n": "{d}a-ba-ga-ša-an-gu-la",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "morphs": [
+            {
+              "type": "morph",
+              "id": "o0269467.10",
+              "n": "~",
+              "icount": "9",
+              "ipct": "82",
+              "xis": "sux.r00026d"
+            },
+            {
+              "type": "morph",
+              "id": "o0269467.11",
+              "n": "~,ak.eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "morph",
+              "id": "o0269467.12",
+              "n": "~,eše",
+              "icount": "2",
+              "ipct": "18",
+              "xis": "sux.r00026e"
+            }
+          ],
+          "form-sanss": [
+            {
+              "type": "form-sans",
+              "id": "o0269467.13",
+              "n": "%sux-x-emesal:a-ba",
+              "icount": "9",
+              "ipct": "82",
+              "xis": "sux.r00026d"
+            },
+            {
+              "type": "form-sans",
+              "id": "o0269467.14",
+              "n": "%sux-x-emesal:a-ba-a-še₃",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "form-sans",
+              "id": "o0269467.15",
+              "n": "%sux-x-emesal:a-ba-še₃",
+              "icount": "2",
+              "ipct": "18",
+              "xis": "sux.r00026e"
+            },
+            {
+              "type": "form-sans",
+              "id": "o0269467.16",
+              "n": "%sux-x-emesal:{d}a-ba-ga-ša-an-gu-la",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ],
+          "sigs": [
+            {
+              "type": "sig",
+              "id": "o0269467.17",
+              "sig": "@epsd2/emesal%sux-x-emesal:a-ba-a-še₃=aba[rear//rear]N'N$aba,ak.eše/a-ba#~,ak.eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "sig",
+              "id": "o0269467.18",
+              "sig": "@epsd2/emesal%sux-x-emesal:a-ba-a-še₃\\k=aba[rear//rear]N'N$aba,ak.eše/a-ba#~,ak.eše",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            },
+            {
+              "type": "sig",
+              "id": "o0269467.19",
+              "sig": "@epsd2/emesal%sux-x-emesal:a-ba-še₃=aba[rear//rear]N'N$aba,eše/a-ba#~,eše",
+              "icount": "2",
+              "ipct": "18",
+              "xis": "sux.r00026e"
+            },
+            {
+              "type": "sig",
+              "id": "o0269467.20",
+              "sig": "@epsd2/emesal%sux-x-emesal:a-ba=aba[rear//rear]N'N$aba/a-ba#~",
+              "icount": "9",
+              "ipct": "82",
+              "xis": "sux.r00026d"
+            },
+            {
+              "type": "sig",
+              "id": "o0269467.21",
+              "sig": "@epsd2/emesal%sux-x-emesal:{d}a-ba-ga-ša-an-gu-la=aba[rear//rear]N'N$aba/{d}a-ba-ga-ša-an-gu-la#~",
+              "icount": "0",
+              "ipct": "0",
+              "xis": "sux.r000005"
+            }
+          ]
+        }
+      ],
+      "equivs": [
+        {
+          "equiv": "aga[rear]N",
+          "lang": "sux"
+        },
+        {
+          "equiv": "arkatu; arka; arkû",
+          "lang": "akk"
+        }
+      ],
+      "periods": [
+        {
+          "p": "Old Babylonian",
+          "icount": "1",
+          "ipct": "9",
+          "xis": "sux.r00026c.p.s000"
+        },
+        {
+          "p": "Neo-Assyrian",
+          "icount": "3",
+          "ipct": "27",
+          "xis": "sux.r00026c.p.s001"
+        },
+        {
+          "p": "Hellenistic",
+          "icount": "7",
+          "ipct": "64",
+          "xis": "sux.r00026c.p.s002"
+        }
+      ]
+    },
+    {
+      "headword": "Abagašangula[1]DN",
+      "id": "o0026953",
+      "oid": "o0026953",
+      "icount": "3",
+      "ipct": "100",
+      "xis": "sux.r000001",
+      "dc_title": "epsd2/emesal/sux-x-emesal/Abagašangula[1]",
+      "cf": "Abagašangula",
+      "gw": "1",
+      "pos": "DN",
+      "forms": [
+        {
+          "type": "form",
+          "id": "o0026953.0",
+          "n": "{d}a-ba-ga-ša-an-gu-la",
+          "c": "10",
+          "icount": "3",
+          "ipct": "100",
+          "xis": "sux.r000001"
+        }
+      ],
+      "norms": [
+        {
+          "id": "o0026953.1",
+          "icount": "3",
+          "ipct": "100",
+          "xis": "sux.r000001",
+          "n": "Abagašangula",
+          "forms": [
+            {
+              "type": "normform",
+              "cbd_id": "o0026953.2",
+              "ref": "o0026953.0",
+              "icount": "3",
+              "ipct": "100",
+              "xis": "sux.r000001"
+            }
+          ]
+        }
+      ],
+      "bases": [
+        {
+          "type": "base",
+          "cbd_id": "o0026953.3",
+          "n": "{d}a-ba-ga-ša-an-gu-la",
+          "icount": "3",
+          "ipct": "100",
+          "xis": "sux.r000001"
+        }
+      ],
+      "conts": [],
+      "morphs": [
+        {
+          "type": "morph",
+          "cbd_id": "o0026953.4",
+          "n": "~",
+          "icount": "3",
+          "ipct": "100",
+          "xis": "sux.r000001"
+        }
+      ],
+      "morph2s": [],
+      "stems": [],
+      "prefixs": [],
+      "form-sanss": [
+        {
+          "type": "form-sans",
+          "cbd_id": "o0026953.5",
+          "n": "{d}a-ba-ga-ša-an-gu-la",
+          "icount": "3",
+          "ipct": "100",
+          "xis": "sux.r000001"
+        }
+      ],
+      "senses": [
+        {
+          "type": "sense",
+          "id": "sux-x-emesal.x00000839",
+          "n": "Abagašangula[1//1]DN'DN",
+          "oid": "o0026954",
+          "icount": "3",
+          "ipct": "100",
+          "xis": "sux.r000001",
+          "ok": "1",
+          "num": "1.",
+          "pos": "DN",
+          "mng": "1",
+          "forms": [
+            {
+              "type": "form",
+              "cbd_id": "o0026954.0",
+              "n": "%sux-x-emesal:{d}a-ba-ga-ša-an-gu-la",
+              "ref": "o0026953.0",
+              "icount": "3",
+              "ipct": "100",
+              "xis": "sux.r000001"
+            }
+          ],
+          "norms": [
+            {
+              "id": "o0026954.1",
+              "n": "Abagašangula",
+              "icount": "3",
+              "ipct": "100",
+              "xis": "sux.r000001"
+            }
+          ],
+          "bases": [
+            {
+              "type": "base",
+              "id": "o0026954.2",
+              "n": "{d}a-ba-ga-ša-an-gu-la",
+              "icount": "3",
+              "ipct": "100",
+              "xis": "sux.r000001"
+            }
+          ],
+          "morphs": [
+            {
+              "type": "morph",
+              "id": "o0026954.3",
+              "n": "~",
+              "icount": "3",
+              "ipct": "100",
+              "xis": "sux.r000001"
+            }
+          ],
+          "form-sanss": [
+            {
+              "type": "form-sans",
+              "id": "o0026954.4",
+              "n": "%sux-x-emesal:{d}a-ba-ga-ša-an-gu-la",
+              "icount": "3",
+              "ipct": "100",
+              "xis": "sux.r000001"
+            }
+          ],
+          "sigs": [
+            {
+              "type": "sig",
+              "id": "o0026954.5",
+              "sig": "@epsd2/emesal%sux-x-emesal:{d}a-ba-ga-ša-an-gu-la=Abagašangula[1//1]DN'DN$Abagašangula/{d}a-ba-ga-ša-an-gu-la#~",
+              "icount": "3",
+              "ipct": "100",
+              "xis": "sux.r000001"
+            }
+          ]
+        }
+      ],
+      "periods": [
+        {
+          "p": "Neo-Babylonian",
+          "icount": "3",
+          "ipct": "100",
+          "xis": "sux.r000001.p.s000"
+        }
+      ]
+    }
+  ],
+  "instances": {
+    "sux.r00026d": [
+      "blms:P412181.104.2",
+      "blms:P414269.93.2",
+      "blms:P414270.52.2",
+      "blms:P414282.25.3",
+      "blms:P414283.43.2",
+      "blms:P414284.65.2",
+      "blms:P414316.41.2",
+      "dcclt/nineveh:P395479.69.1",
+      "dcclt/nineveh:P395534.64.1"
+    ],
+    "sux.r00026e": [
+      "blms:P397648.5.9",
+      "epsd2/praxis/liturgy:P355702.334.1"
+    ],
+    "sux.r00026c": [
+      "blms:P397648.5.9",
+      "blms:P412181.104.2",
+      "blms:P414269.93.2",
+      "blms:P414270.52.2",
+      "blms:P414282.25.3",
+      "blms:P414283.43.2",
+      "blms:P414284.65.2",
+      "blms:P414316.41.2",
+      "dcclt/nineveh:P395479.69.1",
+      "dcclt/nineveh:P395534.64.1",
+      "epsd2/praxis/liturgy:P355702.334.1"
+    ],
+    "sux.r000001": [
+      "obel:P283739.132.2",
+      "obel:P283739.137.2",
+      "obel:P283739.140.2"
+    ],
+    "sux.r000005": []
+  },
+  "summaries": {
+    "o0023086": "<p class=\"summary\" id=\"o0023086\"><span class=\"summary\"><span class=\"summary-headword\"><a href=\"javascript:p3Article('/epsd2/emesal/cbd/sux-x-emesal/o0023086.html')\"><span class=\"cf\">a</span> [<span class=\"gw\">ARM</span>] <span class=\"cf\">N</span></a> (0x) </span>  wr. <span class=\"wr\"><span class=\"w sux \" id=\"\"><span x=\"3\" class=\"sux\">a₂</span></span></span> \"arm\"</span></p>",
+    "o0023102": "<p class=\"summary\" id=\"o0023102\"><span class=\"summary\"><span class=\"summary-headword\"><a href=\"javascript:p3Article('/epsd2/emesal/cbd/sux-x-emesal/o0023102.html')\"><span class=\"cf\">a</span> [<span class=\"gw\">WATER</span>] <span class=\"cf\">N</span></a> (0x) </span>  wr. <span class=\"wr\"><span class=\"w sux \" id=\"\"><span x=\"3\" class=\"sux\">a</span></span></span> \"water\"</span></p>",
+    "o0048859": "<p class=\"summary\" id=\"o0048859\"><span class=\"summary\"><span class=\"summary-headword\"><a href=\"javascript:p3Article('/epsd2/emesal/cbd/sux-x-emesal/o0048859.html')\"><span class=\"cf\">a dug</span> [<span class=\"gw\">TO DEMOLISH</span>] <span class=\"cf\">V/t</span></a> (0x) </span>  wr. <span class=\"wr\"><span class=\"w sux \" id=\"\"><span x=\"3\" class=\"sux\">a</span></span> <span class=\"w sux \" id=\"\"><span x=\"3\" class=\"sux\">dug₄</span></span></span> \"to demolish\"</span></p>",
+    "o0048868": "<p class=\"summary\" id=\"o0048868\"><span class=\"summary\"><span class=\"summary-headword\"><a href=\"javascript:p3Article('/epsd2/emesal/cbd/sux-x-emesal/o0048868.html')\"><span class=\"cf\">aba</span> [<span class=\"gw\">REAR</span>] <span class=\"cf\">N</span></a> (11x) </span>Old Babylonian, Neo-Assyrian, Hellenistic  wr. <span class=\"wr\"><span class=\"w sux \" id=\"\"><span x=\"3\" class=\"sux\">a</span>-<span x=\"3\" class=\"sux\">ba</span></span></span>; <span class=\"wr\"><span class=\"w sux \" id=\"\"><sup class=\"sux\">d</sup><span x=\"3\" class=\"sux\">a</span>-<span x=\"3\" class=\"sux\">ba</span>-<span x=\"3\" class=\"sux\">ga</span>-<span x=\"3\" class=\"sux\">ša</span>-<span x=\"3\" class=\"sux\">an</span>-<span x=\"3\" class=\"sux\">gu</span>-<span x=\"3\" class=\"sux\">la</span></span></span> \"back; behind; rear\"</span></p>",
+    "o0026953": "<p class=\"summary\" id=\"o0026953\"><span class=\"summary\"><span class=\"summary-headword\"><a href=\"javascript:p3Article('/epsd2/emesal/cbd/sux-x-emesal/o0026953.html')\"><span class=\"cf\">Abagašangula</span> [<span class=\"gw\">1</span>] <span class=\"cf\">DN</span></a> (3x) </span>Neo-Babylonian  wr. <span class=\"wr\"><span class=\"w sux \" id=\"\"><sup class=\"sux\">d</sup><span x=\"3\" class=\"sux\">a</span>-<span x=\"3\" class=\"sux\">ba</span>-<span x=\"3\" class=\"sux\">ga</span>-<span x=\"3\" class=\"sux\">ša</span>-<span x=\"3\" class=\"sux\">an</span>-<span x=\"3\" class=\"sux\">gu</span>-<span x=\"3\" class=\"sux\">la</span></span></span> \"1\"</span></p>"
+  }
+}

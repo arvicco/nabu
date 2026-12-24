@@ -1,0 +1,51 @@
+{
+ "type": "catalogue",
+ "project": "epsd2/admin/oakk",
+ "source": "http://oracc.org/epsd2/admin/oakk",
+ "license": "This data is released under the CC0 license",
+ "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "more-info": "http://oracc.org/doc/opendata/",
+ "UTC-timestamp": "2022-12-07T11:31:09",
+ "members": {
+  "P214726": {
+   "langs": "0x02000000",
+   "project": "epsd2/admin/oakk",
+   "id_text": "P214726",
+   "bdtns_id": "002989",
+   "designation": "L. 07454",
+   "period": "Old Akkadian",
+   "genre": "Administrative",
+   "supergenre": "ELA",
+   "provenience": "Girsu",
+   "museum_no": "L. 07454",
+   "language": "Sumerian",
+   "object_type": "Tablet",
+   "status": "D",
+   "xproject": "CDLI",
+   "uri": "http://cdli.ucla.edu/P214726"
+  },
+  "P342652": {
+   "langs": "0x02000000",
+   "project": "epsd2/admin/oakk",
+   "id_text": "P342652",
+   "designation": "MS 3186 = CUSAS 26, 270",
+   "period": "Old Akkadian",
+   "genre": "Administrative",
+   "supergenre": "ELA",
+   "provenience": "uncertain",
+   "primary_publication": "CUSAS 26, 270",
+   "museum_no": "MS 3186",
+   "language": "Sumerian",
+   "object_type": "tablet",
+   "status": "D",
+   "xproject": "CDLI",
+   "uri": "http://cdli.ucla.edu/P342652",
+   "public": "no",
+   "images": []
+  }
+ },
+ "summaries": {
+  "P214726": "<p id=\"P214726\">epsd2/admin/oakk:P214726 = L. 07454. Old Akkadian Girsu (Administrative)</p>",
+  "P342652": "<p id=\"P342652\">epsd2/admin/oakk:P342652 = MS 3186 = CUSAS 26, 270. Old Akkadian uncertain (Administrative)</p>"
+ }
+}

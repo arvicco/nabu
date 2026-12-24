@@ -1,0 +1,14 @@
+{
+ "type": "corpus",
+ "project": "epsd2/emesal",
+ "source": "http://oracc.org/epsd2/emesal",
+ "license": "This data is released under the CC0 license",
+ "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "more-info": "http://oracc.org/doc/opendata/",
+ "UTC-timestamp": "2023-01-19T23:11:52",
+ "proxies": {
+  "P238386": "blms",
+  "P258986": "blms",
+  "P274262": "blms"
+ }
+}

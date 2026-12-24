@@ -103,6 +103,26 @@ oracc:
                    # 5,210, borsippa 224 / 4,575) + up to 1,545 crawled -en
                    # siblings (tr-en: 406 + 162 + 105 + 180 + 10 + 235 +
                    # 223 + 224, less missing pages).
+                   # 2026-12 the third-millennium ePSD2 corpora, extended
+                   # to 135: epsd2/admin/ed12, ed3a, ed3b (Early Dynastic
+                   # I–II, IIIa, IIIb), epsd2/admin/oakk (Old Akkadian),
+                   # epsd2/admin/lagash2, epsd2/praxis and epsd2/emesal (a
+                   # text-less portal carrying the ePSD2 Emesal glossary) —
+                   # all CC0 verbatim in each zip's metadata.json
+                   # (2026-12-24). Two tablets defer to held ePSD2 corpora
+                   # (lagash2 P379646 → admin/ur3, oakk P342652 → earlylit:
+                   # the same transliteration). The same tablets are CDLI
+                   # records too: both stay, one work in the work registry;
+                   # the Oracc copy is the gold-lemmatized one (CDLI's
+                   # lemmas are silver), so lemma surfaces take it.
+                   # EXPECTED SYNC DELTAS (no wired flip): ≈83 MB of new
+                   # zips; 10,891 texts, of which 2 defer and 100 no-content
+                   # skeletons parse-skip, so 10,789 new tablet docs /
+                   # 200,444 lines / 312,962 lemmatized words (ed12 87, ed3a
+                   # 838, ed3b 3,467, oakk 5,416, lagash2 737, praxis 244)
+                   # + up to 598 crawled -en siblings (tr-en: ed3b 596, ed3a
+                   # 1, praxis 1) + 14 glossary dictionaries / 26,807
+                   # entries (the Emesal glossary 833).
   # Per-project HTTP zips (the first non-git fetch path); re-syncing is an
   # owner decision, not a scheduled one.
   sync_policy: manual

@@ -395,7 +395,7 @@ module Adapters
         assert_includes Nabu::Adapters::Oracc::PROJECTS, project
       end
       assert_equal 102, (Nabu::Adapters::Oracc::PROJECTS - WAVE_2026_12_PROJECTS - ASSYRIA_2026_12_PROJECTS -
-                         BABYLONIA_2026_12_PROJECTS).size,
+                         BABYLONIA_2026_12_PROJECTS - EPSD2_2026_12_PROJECTS).size,
                    "P46-3 extends the 38 P31-0 projects by the 64-row CC0 pack"
       # Pinned EXCLUSIONS (evidence 2026-07-26, LMU mirror): tcma/bderi is a
       # broken upstream build (HTTP 500, its 1 text unfetchable — the ctij
@@ -523,7 +523,8 @@ module Adapters
 
     def test_projects_includes_the_2026_12_cc0_wave_rows
       WAVE_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
-      assert_equal 112, (Nabu::Adapters::Oracc::PROJECTS - ASSYRIA_2026_12_PROJECTS - BABYLONIA_2026_12_PROJECTS).size,
+      assert_equal 112, (Nabu::Adapters::Oracc::PROJECTS - ASSYRIA_2026_12_PROJECTS - BABYLONIA_2026_12_PROJECTS -
+                          EPSD2_2026_12_PROJECTS).size,
                    "the 102 projects grow by the ten text-owning projects of the wave"
       # Pinned EXCLUSIONS (evidence 2026-12-20, each zip read): five proxy
       # portals owning no corpusjson — their texts are held saao/atae/rinap
@@ -643,7 +644,7 @@ module Adapters
 
     def test_projects_includes_the_assyrian_royal_inscriptions_and_edubba10
       ASSYRIA_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
-      assert_equal 120, (Nabu::Adapters::Oracc::PROJECTS - BABYLONIA_2026_12_PROJECTS).size,
+      assert_equal 120, (Nabu::Adapters::Oracc::PROJECTS - BABYLONIA_2026_12_PROJECTS - EPSD2_2026_12_PROJECTS).size,
                    "the 112 projects grow by the eight text owners behind the tsae and atae/kalhu portals"
       assert_includes Nabu::Adapters::Oracc::PROJECTS, "riao", "the held riao portal stays registered"
     end
@@ -686,7 +687,7 @@ module Adapters
 
     def test_projects_includes_the_babylonian_archives_diaries_and_liturgies
       BABYLONIA_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
-      assert_equal 128, Nabu::Adapters::Oracc::PROJECTS.size,
+      assert_equal 128, (Nabu::Adapters::Oracc::PROJECTS - EPSD2_2026_12_PROJECTS).size,
                    "the 120 projects grow by eight text owners of Babylonian archives, astronomy and liturgy"
       assert_equal Nabu::Adapters::Oracc::PROJECTS.uniq, Nabu::Adapters::Oracc::PROJECTS
       BABYLONIA_2026_12_PROJECTS.each { |project| refute Nabu::Adapters::Oracc::DEFERS_TO.key?(project) }
@@ -696,6 +697,68 @@ module Adapters
       %w[contrib/amarna armep btmao atmbp atae/assur cams/tlab].each do |excluded|
         refute_includes Nabu::Adapters::Oracc::PROJECTS, excluded
       end
+    end
+
+    # -- the third-millennium ePSD2 corpora and the Emesal glossary ---------
+    #
+    # Six administrative and practical corpora of the electronic
+    # Pennsylvania Sumerian Dictionary (Early Dynastic I-II, IIIa, IIIb,
+    # Old Akkadian, Lagash II, praxis) and its Emesal glossary project.
+    # The tree pins the two new cases: an ePSD2 corpus deferring to a held
+    # ePSD2 corpus for the one tablet both carry word for word, and a
+    # glossary-carrying proxy portal that owns no text.
+    EPSD2_2026_12 = Nabu::TestSupport.fixtures("oracc_epsd2_2026_12")
+    EPSD2_2026_12_PROJECTS = %w[
+      epsd2/admin/ed12 epsd2/admin/ed3a epsd2/admin/ed3b epsd2/admin/oakk
+      epsd2/admin/lagash2 epsd2/praxis epsd2/emesal
+    ].freeze
+
+    def test_projects_includes_the_third_millennium_epsd2_corpora_and_emesal
+      EPSD2_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
+      assert_equal 135, Nabu::Adapters::Oracc::PROJECTS.size,
+                   "the 128 projects grow by six ePSD2 corpora and the Emesal glossary"
+      assert_equal Nabu::Adapters::Oracc::PROJECTS.uniq, Nabu::Adapters::Oracc::PROJECTS
+      assert_equal %w[epsd2/admin/ur3], Nabu::Adapters::Oracc::DEFERS_TO["epsd2/admin/lagash2"]
+      assert_equal %w[epsd2/earlylit], Nabu::Adapters::Oracc::DEFERS_TO["epsd2/admin/oakk"]
+      # Pinned EXCLUSIONS (2026-12-24): the ePSD2 Ebla and Ur III umbrella
+      # zips answer a server error; epsd2/admin is the 300 MB umbrella over
+      # the held admin/ur3 and the corpora registered here.
+      %w[epsd2/admin/ebla epsd2/admin].each { |excluded| refute_includes Nabu::Adapters::Oracc::PROJECTS, excluded }
+    end
+
+    def test_epsd2_corpora_defer_the_tablets_the_held_epsd2_corpora_carry
+      adapter = Nabu::Adapters::Oracc.new
+      assert_equal %w[
+        urn:nabu:oracc:epsd2-admin-oakk:P214726
+        urn:nabu:oracc:epsd2-admin-ur3:P379646
+        urn:nabu:oracc:epsd2-earlylit:P342652
+      ], adapter.discover(EPSD2_2026_12).map(&:id),
+                   "the same transliteration in a second ePSD2 corpus is not a second document"
+      skips = adapter.discovery_skips(EPSD2_2026_12)
+      assert_equal 3, skips.skipped_by_rule, "two deferred tablets and the text-less Emesal portal"
+      assert_equal 0, skips.unrecognized, "a proxy portal owning no corpusjson is no layout error"
+    end
+
+    def test_parse_reads_an_old_akkadian_administrative_tablet_as_lemmatized_sumerian
+      adapter = Nabu::Adapters::Oracc.new
+      ref = adapter.discover(EPSD2_2026_12).find { |r| r.id.end_with?("oakk:P214726") }
+      assert_equal "L. 07454", ref.metadata["title"]
+      assert_equal({ "period" => { "value" => "Old Akkadian" }, "genre" => { "value" => "Administrative" } },
+                   ref.metadata["facets"])
+      document = adapter.parse(ref)
+      assert_equal "sux", document.language
+      lemmas = document.flat_map { |p| p.annotations["tokens"].filter_map { |t| t["lemma"] } }
+      assert_includes lemmas, "niŋkas"
+    end
+
+    def test_the_emesal_portal_carries_the_epsd2_emesal_glossary
+      refs = Nabu::Adapters::OraccGlossaryLane.new.discover(EPSD2_2026_12).map(&:id)
+      assert_includes refs, "oracc-gloss:epsd2-emesal:sux-x-emesal"
+      lane = Nabu::Adapters::OraccGlossaryLane.new
+      ref = lane.discover(EPSD2_2026_12).find { |r| r.id == "oracc-gloss:epsd2-emesal:sux-x-emesal" }
+      dictionary = lane.parse(ref)
+      assert_equal "sux-x-emesal", dictionary.language
+      assert_equal 5, dictionary.entries.size
     end
 
     # -- license (read per project, never hardcoded) --------------------------

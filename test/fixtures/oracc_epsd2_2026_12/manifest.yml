@@ -1,0 +1,101 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# ZIP-EXTRACT PROVENANCE (the third-millennium ePSD2 corpora). ORACC serves
+# NO raw per-file URLs — the delivery unit is the per-project zip; the
+# entries were extracted 2026-12-24 from the zips on the primary host
+# https://oracc.museum.upenn.edu/json/ (size, Last-Modified and sha256 in
+# the README); epsd2-earlylit/ and epsd2-admin-ur3/ are cut from the held
+# builds of the same host. A raw GET of any listed path is impossible, so
+# every entry is refetchable: false. Re-acquiring means re-fetching the
+# project zip and re-applying the README extract/trim procedure.
+source: oracc_epsd2_2026_12
+adapter_test:
+retrieved: 2026-12-24
+files:
+  - path: epsd2-admin-oakk/admin/oakk/metadata.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "formats lists trimmed to the fixtured ids, witnesses dropped (README recipe)"
+    reason: extracted from epsd2-admin-oakk.zip (doubly nested root epsd2/admin/oakk/), formats trimmed
+    upstream: https://oracc.museum.upenn.edu/json/epsd2-admin-oakk.zip
+  - path: epsd2-admin-oakk/admin/oakk/catalogue.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "members/summaries trimmed to the fixtured ids, re-serialized (README recipe)"
+    reason: extracted from epsd2-admin-oakk.zip, members trimmed to the two fixtured P-numbers
+    upstream: https://oracc.museum.upenn.edu/json/epsd2-admin-oakk.zip
+  - path: epsd2-admin-oakk/admin/oakk/corpusjson/P214726.json
+    refetchable: false
+    provenance: zip-extract
+    reason: byte-verbatim member of epsd2-admin-oakk.zip (L. 07454, a lemmatized Old Akkadian administrative tablet)
+    upstream: https://oracc.museum.upenn.edu/json/epsd2-admin-oakk.zip
+  - path: epsd2-admin-oakk/admin/oakk/corpusjson/P342652.json
+    refetchable: false
+    provenance: zip-extract
+    reason: byte-verbatim member of epsd2-admin-oakk.zip (the tablet the held epsd2/earlylit carries word for word; deferred)
+    upstream: https://oracc.museum.upenn.edu/json/epsd2-admin-oakk.zip
+  - path: epsd2-earlylit/earlylit/metadata.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "formats lists trimmed to the fixtured id (README recipe)"
+    reason: cut from the held epsd2/earlylit build (epsd2-earlylit.zip), formats trimmed
+    upstream: https://oracc.museum.upenn.edu/json/epsd2-earlylit.zip
+  - path: epsd2-earlylit/earlylit/corpusjson/P342652.json
+    refetchable: false
+    provenance: zip-extract
+    reason: byte-verbatim member of the held epsd2/earlylit build (the incumbent oakk defers to)
+    upstream: https://oracc.museum.upenn.edu/json/epsd2-earlylit.zip
+  - path: epsd2-admin-lagash2/admin/lagash2/metadata.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "formats lists trimmed to the fixtured id, witnesses dropped (README recipe)"
+    reason: extracted from epsd2-admin-lagash2.zip, formats trimmed
+    upstream: https://oracc.museum.upenn.edu/json/epsd2-admin-lagash2.zip
+  - path: epsd2-admin-lagash2/admin/lagash2/catalogue.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "members/summaries trimmed to the fixtured id, re-serialized (README recipe)"
+    reason: extracted from epsd2-admin-lagash2.zip, members trimmed to the fixtured P-number
+    upstream: https://oracc.museum.upenn.edu/json/epsd2-admin-lagash2.zip
+  - path: epsd2-admin-lagash2/admin/lagash2/corpusjson/P379646.json
+    refetchable: false
+    provenance: zip-extract
+    reason: byte-verbatim member of epsd2-admin-lagash2.zip (the tablet the held epsd2/admin/ur3 carries word for word; deferred)
+    upstream: https://oracc.museum.upenn.edu/json/epsd2-admin-lagash2.zip
+  - path: epsd2-admin-ur3/admin/ur3/metadata.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "formats lists trimmed to the fixtured id, witnesses dropped (README recipe)"
+    reason: cut from the held epsd2/admin/ur3 build (epsd2-admin-ur3.zip), formats trimmed
+    upstream: https://oracc.museum.upenn.edu/json/epsd2-admin-ur3.zip
+  - path: epsd2-admin-ur3/admin/ur3/corpusjson/P379646.json
+    refetchable: false
+    provenance: zip-extract
+    reason: byte-verbatim member of the held epsd2/admin/ur3 build (the incumbent lagash2 defers to)
+    upstream: https://oracc.museum.upenn.edu/json/epsd2-admin-ur3.zip
+  - path: epsd2-emesal/emesal/metadata.json
+    refetchable: false
+    provenance: zip-extract
+    reason: extracted whole from epsd2-emesal.zip (nested root epsd2/emesal/)
+    upstream: https://oracc.museum.upenn.edu/json/epsd2-emesal.zip
+  - path: epsd2-emesal/emesal/corpus.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "proxies reduced to the first three, envelope verbatim (README recipe)"
+    reason: extracted from epsd2-emesal.zip — the proxy-portal shape (type corpus with a proxies map)
+    upstream: https://oracc.museum.upenn.edu/json/epsd2-emesal.zip
+  - path: epsd2-emesal/emesal/gloss-sux-x-emesal.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "entries reduced to five, instances/summaries filtered to them (README recipe)"
+    reason: extracted from epsd2-emesal.zip — the ePSD2 Emesal glossary, structurally intact truncation
+    upstream: https://oracc.museum.upenn.edu/json/epsd2-emesal.zip
