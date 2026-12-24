@@ -86,6 +86,9 @@ class FreemTest < Minitest::Test
     assert_includes second.annotations["entities"],
                     { "type" => "pers", "subtype" => "pers.ind", "text" => "Jehan de Flores",
                       "key" => "Jean de Flores" }
+    assert_includes second.annotations["entities"],
+                    { "type" => "pers", "subtype" => "pers.ind", "text" => "Boccace", "key" => "Boccace",
+                      "identity" => "Q1402" }
   end
 
   def test_upstreams_truncated_lery_is_kept_as_delivered
@@ -93,7 +96,8 @@ class FreemTest < Minitest::Test
     assert_equal ["HISTOIRE D'UN VOYAGE, FAIT EN LA TERRE DU BRESIL, AUTREMENT DITE AMERIQUE.",
                   "Contenant la navigation"], document.map(&:text)
     brazil = document.first.annotations["entities"].find { |entity| entity["text"] == "BRESIL" }
-    assert_equal "Q155", brazil["identity"]
+    assert_equal({ "type" => "loc", "subtype" => "loc.adm.nat", "key" => "Brésil" },
+                 brazil.slice("type", "subtype", "key"))
   end
 
   def test_a_header_row_after_no_marker_opens_an_untitled_text
