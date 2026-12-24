@@ -1,0 +1,18 @@
+sources:
+  jenner-khmer:
+    kind: {posture: unclassified, note: "two dictionary shelves (content_kind dictionary) — the kind
+        axis folds documents only; each book is a dictionary by its own title"}
+    lect: {posture: identity, note: "okz — the registry's Old Khmer anchor, which carries no
+        stages. The two books split Old Khmer by period themselves (pre-Angkorian, the 7th–8th c.
+        inscriptions; Angkorian, 9th–14th c.), and the split rides the shelves; a pre-Angkorian /
+        Angkorian stage pair under okz does not exist in the registry and is named for the
+        lect-scope review, never minted here"}
+    dating: {posture: undatable, note: "a dictionary shelf — the shelf carries no document date;
+        each entry's attestation years (A.D. dates Jenner gives with every K-number) ride the
+        entry annotations attested_from / attested_to, and the 2009 publication is
+        edition-class, which the inference law excludes"}
+    places: {posture: unplaced, note: "the inscriptions' findspots are not given in the
+        dictionaries; toponyms occur as entries and senses, never a document place"}
+    script: {posture: implied, note: "Old Khmer in the Cœdès transliteration (the DHARMA editions'
+        romanization, so the fold matches the held inscriptions); pronunciations in IPA;
+        modern Khmer reflexes in Khmer script inside the etymologies; English senses"}
