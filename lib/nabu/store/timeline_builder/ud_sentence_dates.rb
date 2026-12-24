@@ -134,6 +134,15 @@ module Nabu
             [/\A(?<raw>kpv_1-7_Vyl_tujod_(?<year>1939)_09_10)_/, nil],
             [/\A(?<raw>Minin:OjsjaCvettez):/, 1962]
           ],
+          # README "References": the literary works the ids name, each with
+          # its year (Fadeev, Fedoseev, Kanjukov, Minin, Shadrin), and
+          # Minin's "Ojsja cvettez" as 1964 (this README's own date for
+          # it). The dialectology and grammars it quotes (Batalova 1975,
+          # Ponomareva 2016, Nekrasova & Sergeeva 2018) mint nothing.
+          "komi-permyak-uh" => [
+            [/\A(?<raw>(?:FadeevTP|FedoseevSA|KaniukovVI|MininIA|ShadrinI)_(?<year>\d{4})):/, nil],
+            [/\A(?<raw>Minin:OjsjaCvettez):/, 1964]
+          ],
           # README: the sent_ids are the IKDP corpus's own, each opening
           # with its recording session's date (kpv_izva20140325; 0000 for
           # an unknown month and day).

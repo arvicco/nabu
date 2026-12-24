@@ -324,6 +324,28 @@ module Store
       assert_nil claim("estonian-edt", "arborest_12")
     end
 
+    # Komi-Permyak UH: the README's References list the literary works
+    # its ids name with their years (Fadeev 1965–1993, Fedoseev 1985,
+    # Kanjukov 1994, Minin 1968/1988, Shadrin 1959) and Minin's "Ojsja
+    # cvettez" as 1964 (the Komi-Zyrian Lattice README says 1962: each
+    # treebank's own README dates its own text). The dialectology and the
+    # grammars it quotes (Batalova 1975, Ponomareva 2016, Nekrasova &
+    # Sergeeva 2018) and the 2018 annotation batch mint nothing.
+    def test_the_komi_permyak_sent_id_rules
+      assert_equal year("FadeevTP_1965", 1965), claim("komi-permyak-uh", "FadeevTP_1965:1")
+      assert_equal year("FadeevTP_1993", 1993), claim("komi-permyak-uh", "FadeevTP_1993:4")
+      assert_equal year("FedoseevSA_1985", 1985), claim("komi-permyak-uh", "FedoseevSA_1985:2")
+      assert_equal year("KaniukovVI_1994", 1994), claim("komi-permyak-uh", "KaniukovVI_1994:1")
+      assert_equal year("ShadrinI_1959", 1959), claim("komi-permyak-uh", "ShadrinI_1959:Dioma:12:1")
+      assert_equal year("MininIA_1968", 1968), claim("komi-permyak-uh", "MininIA_1968:PanytUjisTolisj:1")
+      assert_equal year("Minin:OjsjaCvettez", 1964), claim("komi-permyak-uh", "Minin:OjsjaCvettez:4.2")
+      assert_nil claim("komi-permyak-uh", "BatalovaRM_1975:174:1")
+      assert_nil claim("komi-permyak-uh", "PonomarevaLG_2016:205:1")
+      assert_nil claim("komi-permyak-uh", "NekrasovaSergeeva2018:364:2")
+      assert_nil claim("komi-permyak-uh", "PonomarevaLarisa_brat_2018:7")
+      assert_nil claim("komi-permyak-uh", "koi_four_battles.196")
+    end
+
     # The censused claim grammar.
     def test_claim_grammar
       assert_equal [1430, 1450, "range"], lane.claim_bounds("1430-1450")
