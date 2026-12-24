@@ -251,16 +251,32 @@ module Nabu
           passages = 0
           segments = [SAMPLE_SEGMENTS, refs.size].min
           share = seconds.to_f / segments
+          heaviest_first = 0.0
+          lone_first = nil
           segments.times do |segment|
+            # A run starts only while its first document — at the heaviest
+            # first seen — still fits the box (MEASURED 2026-12-23: four
+            # runs each opening on a 44 MB file took 1m09s of a 60 s box).
+            # (No clock read of its own: the first document's time is taken
+            # from the reads the walk makes anyway.)
+            opened = clock.call
+            heaviest_first = [heaviest_first, opened - lone_first].max if lone_first
+            lone_first = nil
+            break if segment.positive? && opened - started + heaviest_first > seconds
+
             first = refs.size * segment / segments
             last = (refs.size * (segment + 1) / segments) - 1
-            opened = clock.call
             (first..last).each do |index|
-              break if index > first && clock.call - opened >= share
+              if index > first
+                elapsed = clock.call - opened
+                heaviest_first = [heaviest_first, elapsed].max if index == first + 1
+                break if elapsed >= share
+              end
 
               sampled += 1
               passages += parsed_passages(adapter, refs[index])
             end
+            lone_first = opened if first == last
           end
           new(documents: refs.size, sampled: sampled, parse_seconds_sampled: clock.call - started,
               passages_sampled: passages, bytes_per_passage: bytes_per_passage, sample_seconds: seconds)

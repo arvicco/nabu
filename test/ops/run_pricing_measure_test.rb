@@ -41,6 +41,24 @@ class RunPricingMeasureTest < Minitest::Test
     assert_in_delta measure.documents * measure.per_document, measure.parse_seconds, 1e-9
   end
 
+  # The box holds even when a segment's first document is heavy (the
+  # Estonian runosongs: each run's first document reads a 44 MB file and
+  # the four runs together took 1m09s of a 60 s box): a segment starts only
+  # while its first document, at the heaviest first seen, still fits.
+  def test_a_heavy_first_document_per_segment_never_overruns_the_box
+    now = 0.0
+    heavy = Object.new
+    heavy.define_singleton_method(:discover) { |_dir| (1..8).map { |n| "doc#{n}" } }
+    heavy.define_singleton_method(:parse) do |_ref|
+      now += 17.0
+      nil
+    end
+    measure = M.take(adapter: heavy, canonical: FIXTURES, seconds: 60, clock: -> { now })
+    assert measure.taken?, measure.error
+    assert_equal 3, measure.sampled, "three runs of 17 s fit; a fourth would pass the box"
+    assert_operator measure.parse_seconds_sampled, :<=, 60
+  end
+
   def test_nothing_is_written_under_the_fetched_tree
     Dir.mktmpdir("measure") do |dir|
       tree = File.join(dir, "ud")
