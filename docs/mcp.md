@@ -913,12 +913,12 @@ path so neither depends on cwd:
 
 ```bash
 claude mcp add --scope user nabu \
-  --env BUNDLE_GEMFILE=/Users/vb/Dev/nabu/Gemfile \
-  -- bundle exec /Users/vb/Dev/nabu/bin/nabu mcp
+  --env BUNDLE_GEMFILE=/path/to/nabu/Gemfile \
+  -- bundle exec /path/to/nabu/bin/nabu mcp
 ```
 
 (The `--` separates Claude's own flags from the command it runs. `--env` is
-repeatable. Replace `/Users/vb/Dev/nabu` with your checkout path.) This is the
+repeatable. Replace `/path/to/nabu` with the absolute path of your checkout.) This is the
 honest, cwd-independent form: `bundler/setup` and `bundle exec` both read
 `BUNDLE_GEMFILE`, so the corpus resolves from any directory.
 
@@ -937,9 +937,9 @@ user scope:
   "mcpServers": {
     "nabu": {
       "command": "bundle",
-      "args": ["exec", "/Users/vb/Dev/nabu/bin/nabu", "mcp"],
+      "args": ["exec", "/path/to/nabu/bin/nabu", "mcp"],
       "env": {
-        "BUNDLE_GEMFILE": "/Users/vb/Dev/nabu/Gemfile"
+        "BUNDLE_GEMFILE": "/path/to/nabu/Gemfile"
       }
     }
   }

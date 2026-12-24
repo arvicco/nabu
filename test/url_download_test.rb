@@ -21,7 +21,7 @@ class UrlDownloadTest < Minitest::Test
   def test_url_predicate_matches_http_and_https_only
     assert Nabu::UrlDownload.url?(URL)
     assert Nabu::UrlDownload.url?("HTTP://EXAMPLE.ORG/x.pdf"), "scheme match is case-insensitive"
-    refute Nabu::UrlDownload.url?("/home/vb/scans/leskien.pdf")
+    refute Nabu::UrlDownload.url?("/path/to/scans/leskien.pdf")
     refute Nabu::UrlDownload.url?("ftp://example.org/x.pdf")
   end
 

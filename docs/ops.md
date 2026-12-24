@@ -359,13 +359,14 @@ Placeholders (identical across all three templates):
 
 | Placeholder | Value |
 |---|---|
-| `__NABU_ROOT__` | absolute path to this checkout, e.g. `/Users/vb/Dev/nabu` |
+| `__NABU_ROOT__` | absolute path to this checkout, e.g. `/path/to/nabu` |
 | `__RUBY_BIN_DIR__` | the Ruby/bundle bindir from §2, e.g. `/opt/homebrew/bin` |
 
-Install the nightly verify job (the safe one to start with):
+Install the nightly verify job (the safe one to start with) — run this from
+inside your checkout, so the real path is written into the installed copy only:
 
 ```sh
-NABU_ROOT="/Users/vb/Dev/nabu"
+NABU_ROOT="$(git rev-parse --show-toplevel)"
 RUBY_BIN_DIR="$(cd "$NABU_ROOT" && dirname "$(which ruby)")"
 LABEL="com.nabu.verify-nightly"
 DEST="$HOME/Library/LaunchAgents/$LABEL.plist"
@@ -1230,8 +1231,9 @@ owner-fired. Three commands, in order, each with what to expect:
    and names the source or file. A `readers` WARN is a long-lived `nabu
    mcp` still pinning the old files' blocks: its watchdog vacates idle
    handles — re-run the verify after a few minutes, or restart that client.
-   The verify writes nothing but the stamps sweep's identity memo
-   (`db/canonical_identities.json`, derived — the same memo
+   The verify writes nothing but the stamps sweep's identity memos
+   (`db/canonical_identities.json` and `db/git_identities.json`, derived
+   and untracked, keyed relative to `canonical/` — the same memos
    `rebuild --incremental --dry-run` refreshes).
 
 Afterwards, outside the proof: `bundle exec rake aggregates:embed_census`

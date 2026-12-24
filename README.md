@@ -216,7 +216,7 @@ urn:nabu:oracc:rinap-rinap1:Q003443:1 [akk]
   document: urn:nabu:oracc:rinap-rinap1:Q003443 — Tiglath-pileser III 30
   source: oracc   license: open   sequence: 0   revision: 1
   provenance:
-    2026-07-10 18:36:28 +0200  loaded  nabu-loader
+    2026-07-10 00:00:00 +0000  loaded  nabu-loader
 ```
 
 — a royal inscription of Tiglath-pileser III, "as far as Mount Saue, which

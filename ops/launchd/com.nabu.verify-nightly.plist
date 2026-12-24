@@ -10,7 +10,7 @@
   then bootstrap it. See docs/ops.md for the exact steps.
 
     __NABU_ROOT__      absolute path to this repo checkout
-                       (e.g. /Users/vb/Dev/nabu)
+                       (e.g. /path/to/nabu)
     __RUBY_BIN_DIR__   directory holding the ruby/bundle that runs the suite
                        (launchd has no shell profile, rbenv shims, or Homebrew
                        PATH — you MUST give it the real bindir here).
