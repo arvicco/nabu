@@ -270,6 +270,45 @@ module Ops
       assert_empty H.message_offenses(message)
     end
 
+    # -- (f) traces of the machine and derived db/ data ---------------------------
+
+    # An invented machine; the running one is exercised end to end below.
+    USERS = "/Users"
+    MACHINE = Nabu::Ops::MachineTraces.patterns(home: "#{USERS}/ada", account: "ada",
+                                                host: "lovelace", email: nil)
+
+    def test_a_staged_home_path_is_refused_with_file_and_line
+      diff = diff_adding("docs/mcp.md", "plain", "--env BUNDLE_GEMFILE=#{USERS}/ada/Dev/nabu/Gemfile")
+      assert_equal ["docs/mcp.md:4: this machine's home directory"],
+                   H.machine_trace_offenses(diff, patterns: MACHINE).first(1)
+      refusal = H.machine_refusal(diff, [], machine: MACHINE)
+      assert_match(%r{docs/mcp\.md:4}, refusal)
+      refute_match(%r{#{USERS}/ada}, refusal, "the refusal never echoes the value")
+      assert_match(/--no-verify/, refusal)
+    end
+
+    def test_a_staged_host_name_in_its_host_shape_is_refused
+      assert_equal 1, H.machine_trace_offenses(diff_adding("a.md", "ssh lovelace.local"), patterns: MACHINE).size
+      assert_empty H.machine_trace_offenses(diff_adding("a.md", "the Lovelace notes"), patterns: MACHINE)
+    end
+
+    def test_derived_db_paths_are_refused_and_migrations_pass
+      staged = %w[db/canonical_identities.json db/catalog.sqlite3 db/migrate/120_x.rb db/ledger_migrate/018_y.rb
+                  lib/nabu/db.rb]
+      assert_equal %w[db/canonical_identities.json db/catalog.sqlite3], H.derived_db_paths(staged)
+      assert_match(%r{db/catalog\.sqlite3: derived data}, H.machine_refusal("", staged, machine: MACHINE))
+      assert_nil H.machine_refusal("", %w[db/migrate/120_x.rb], machine: MACHINE)
+    end
+
+    def test_a_message_carrying_the_machine_or_a_local_offset_is_refused
+      offenses = H.message_offenses("Fix the path\n\nwas #{USERS}/ada/Dev/nabu\n", machine: MACHINE)
+      assert_equal ["this machine's home directory: message line 3"], offenses.first(1)
+      offset = "+03:00" # split from its timestamp so this file never matches the pattern
+      assert_includes H.message_offenses("Stamp it\n\nat 2026-12-24T10:00:00#{offset}\n", machine: MACHINE),
+                      "a timestamp with a local time-zone offset: message line 3"
+      assert_empty H.message_offenses("Stamp it\n\nat 2026-12-24T10:00:00Z\n", machine: MACHINE)
+    end
+
     # -- the installer + the real hooks end to end --------------------------------
 
     # TZ pinned to UTC by default — the house committer-timezone rule the
@@ -292,7 +331,7 @@ module Ops
           FileUtils.mkdir_p(File.join(repo, H::SCRIPT_DIR))
           FileUtils.cp(File.join(ROOT, H::SCRIPT_DIR, hook), File.join(repo, H::SCRIPT_DIR, hook))
         end
-        %w[lib/nabu/ops/git_hooks.rb lib/nabu/errors.rb].each do |rel|
+        %w[lib/nabu/ops/git_hooks.rb lib/nabu/ops/machine_traces.rb lib/nabu/errors.rb].each do |rel|
           FileUtils.mkdir_p(File.dirname(File.join(repo, rel)))
           FileUtils.cp(File.join(ROOT, rel), File.join(repo, rel))
         end
@@ -371,6 +410,34 @@ module Ops
         ok, out = git!(repo, "commit", "-q", "-m", "Add a", zone: "Europe/Vienna")
         refute ok, "a non-UTC commit must refuse (it stamps the zone into public history)"
         assert_match(/TZ=UTC/, out)
+        ok, out = git!(repo, "commit", "-q", "-m", "Add a")
+        assert ok, out
+      end
+    end
+
+    # The running machine's own home path, assembled at runtime.
+    def test_the_installed_hooks_refuse_this_machines_home_path_and_derived_db_files
+      with_repo do |repo|
+        H::Installer.new(root: repo, out: StringIO.new).install!
+        File.write(File.join(repo, "a.md"), "one\nrun #{Dir.home}/Dev/nabu/bin/nabu\n")
+        git!(repo, "add", "-A")
+        ok, out = git!(repo, "commit", "-q", "-m", "Add a")
+        refute ok, "a staged home path must refuse the commit"
+        assert_match(/a\.md:2: this machine's home directory/, out)
+
+        File.write(File.join(repo, "a.md"), "one\nrun /path/to/nabu/bin/nabu\n")
+        FileUtils.mkdir_p(File.join(repo, "db"))
+        File.write(File.join(repo, "db", "memo.json"), "{}\n")
+        git!(repo, "add", "-A")
+        ok, out = git!(repo, "commit", "-q", "-m", "Add a")
+        refute ok, "a staged derived db/ file must refuse the commit"
+        assert_match(%r{db/memo\.json: derived data}, out)
+
+        git!(repo, "rm", "-q", "--cached", "db/memo.json")
+        ok, out = git!(repo, "commit", "-q", "-m", "Add a\n\nRan from #{Dir.home}/Dev/nabu")
+        refute ok, "a message carrying the home path must refuse the commit"
+        assert_match(/home directory: message line 3/, out)
+
         ok, out = git!(repo, "commit", "-q", "-m", "Add a")
         assert ok, out
       end
