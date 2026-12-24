@@ -2199,6 +2199,13 @@ sources:
       "presto-gold": "training excerpts of mixed Presto texts, no boundaries (1)"
       "setaf": "a mixed shelf of 16th-c. pamphlets (8): polemic, devotion, songs"
       "gallicorpora": "a mixed shelf of Gallica prints (18): no genre upstream"
+  hachidaishu:         # census 2026-12-24: 8 documents — the eight imperial waka anthologies, 9,499 poems
+    # No genre field upstream. The source IS waka anthologies: short lyric
+    # poems (tanka, with a few chōka and sedōka) under the seasons, love,
+    # parting and the other topics of the imperial books, so the lyric head,
+    # as for the Divan below. A whole-source declaration, the parse-time
+    # mapping call.
+    source_kind: literary/poetry/lyric
   perseus-farsilit:    # census 2026-12-20: 2 documents — the Divan of Hafez and its English translation
     # No genre field upstream. The source is one known work: the Divan is
     # chiefly ghazals, and the held Persian poetry source folds its ghazals

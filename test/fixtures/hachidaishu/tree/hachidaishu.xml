@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="ja">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Hachidaishu dataset</title>
+        <author>
+          <persName>
+            <forename>Hilofumi</forename>
+            <surname>Yamamoto</surname>
+          </persName>
+        </author>
+        <author>
+          <persName>
+            <forename>Bor</forename>
+            <surname>Hodošček</surname>
+          </persName>
+        </author>
+      </titleStmt>
+      <editionStmt>
+        <edition n="1">1st edition</edition>
+        <respStmt>
+          <resp>Encoded by</resp>
+          <persName>
+            <forename>Bor</forename>
+            <surname>Hodošček</surname>
+          </persName>
+        </respStmt>
+      </editionStmt>
+      <extent>
+        <measure unit="characters" quantity="261122">261,122 characters</measure>
+        <measure unit="morphemes" quantity="159835">159,835 morphemes</measure>
+        <measure unit="poems" quantity="9499">9,499 poems</measure>
+        <measure unit="anthologies" quantity="8">8 anthologies</measure>
+      </extent>
+      <publicationStmt>
+        <publisher>Bor Hodošček and Hilofumi Yamamoto</publisher>
+        <availability>
+          <licence>
+            <ab>CC BY-SA 4.0<ref target="https://creativecommons.org/licenses/by-sa/4.0/"> Licence</ref></ab>

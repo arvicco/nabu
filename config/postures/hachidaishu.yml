@@ -1,0 +1,23 @@
+sources:
+  hachidaishu:
+    # kind machine-postured — kind_map.yml source_kind literary/poetry/lyric.
+    lect: {posture: dates, note: "jpn by date-band inference off each anthology's compilation
+        envelope (config/work_eras.yml) — upstream's TEI declares the set 'Japanese (ca.
+        905-1205)' and names no stage per anthology. On the registry's own bands: Kokinshū to Shikashū (905–1151) fall inside jpn:emj,
+        Shinkokinshū (1201–1210) inside jpn:lmj, and Senzaishū (1183–1188) straddles the
+        1185 boundary and stays bare jpn — declared. The waka of all eight keep the Heian
+        classical norm the emj note names; whether the two Kamakura anthologies belong on
+        the stage of their language rather than their date is a registry question, not
+        settled here"}
+    dating: {posture: dated, note: "each anthology's compilation, from the imperial order to
+        the presentation (config/work_eras.yml, :work_era), class composition — the made
+        anthology's era, never each poem's (the poems are older; upstream dates the set
+        'ca. 905-1205' only)"}
+    places: {posture: unplaced, note: "no findspot or place of writing exists — the poems are
+        transmitted texts. The place names inside the poems (the IPAdic 名詞-固有名詞-地域
+        tokens, 2,253 mentions, uta-makura such as 吉野 and 暗部山) ride a per-passage
+        'places' annotation (value = the lemma, form = the surface), projected as the passage
+        place facet — mentions, never a document place (the oncoj precedent)"}
+    script: {posture: implied, note: "kana with kanji as the editions print them (dakuten
+        unmarked, ゝ kept); the lemma columns in kanji and in historical kana spelling (いふ,
+        みづ)"}

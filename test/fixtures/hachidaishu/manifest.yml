@@ -1,0 +1,32 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: hachidaishu
+# adapter_test is null: the table and the specimens are documented line trims.
+adapter_test: null
+retrieved: "2026-12-24"
+files:
+  - path: tree/hachidai.db
+    url: https://raw.githubusercontent.com/yamagen/hachidaishu/v1.0.1/hachidai.db
+    whole: false
+    trim: >-
+      every row of sixteen poems in table order (Kokinshu 1, 2, 39, 123, 1011; Gosenshu 1, 450;
+      Shuishu 1, 623; Goshuishu 1; Kin'yoshu 1, 252; Shikashu 1; Senzaishu 1; Shinkokinshu 1,
+      1510), verbatim (README.md)
+  - path: tree/README.md
+    url: https://raw.githubusercontent.com/yamagen/hachidaishu/v1.0.1/README.md
+    whole: true
+  - path: tree/hachidaishu.xml
+    url: https://raw.githubusercontent.com/yamagen/hachidaishu/v1.0.1/hachidaishu.xml
+    whole: false
+    trim: >-
+      the first 40 lines (a rejected grain's specimen)
+  - path: tree/hachidaishu.jsonl
+    url: https://raw.githubusercontent.com/yamagen/hachidaishu/v1.0.1/hachidaishu.jsonl
+    whole: false
+    trim: >-
+      the first 3 lines (a rejected grain's specimen)
+  - path: tree/hachidaishu.py
+    url: https://raw.githubusercontent.com/yamagen/hachidaishu/v1.0.1/hachidaishu.py
+    whole: false
+    trim: >-
+      the first 15 lines (a rejected grain's specimen)

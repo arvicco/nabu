@@ -351,6 +351,10 @@ module Nabu
           "gu-wikisource" => :edition_year_text, # P120-3: the scan Index's verbatim
           #                                         વર્ષ= print year (date_class edition)
           "guaman-poma" => :structured,
+          "hachidaishu" => :work_era, # each imperial anthology's compilation, from the order to
+          #                             the presentation (config/work_eras.yml, keyed on metadata
+          #                             "anthology"); the poems inside are older — the anthology's
+          #                             era, not each poem's
           "hmml-reading-room" => :structured, # P154: the catalogue's own envelope (min beginDate ..
           #                                     max endDate over the parts, century label raw;
           #                                     18,001 of 18,892 records, 2026-11-01 generation),
