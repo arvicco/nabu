@@ -558,6 +558,23 @@ module Store
       assert_equal "אֵת", lemmas.where(lemma_folded: "את").get(:lemma_raw)
     end
 
+    # The Syriac New Testament (etcbc-syrnt) names its hand-checked SEDRA
+    # lexeme "lexeme" (the real fixture tokens of 3 John 1:1): gold rows.
+    def test_etcbc_syrnt_lexemes_mint_gold_lemma_rows
+      doc = make_document(urn: "urn:d:syrnt", source: make_slug_source("etcbc-syrnt"))
+      make_passage(doc, urn: "urn:d:syrnt:1", text_normalized: "x", sequence: 0, language: "syc",
+                        annotations: { "tokens" => [
+                          { "form" => "ܩܫܝܫܐ", "word_etcbc" => "QCJC>", "lexeme" => "ܩܫܝܫܐ",
+                            "lexeme_etcbc" => "QCJC>" },
+                          { "form" => "ܠܓܐܝܘܣ", "lexeme" => "ܓܐܝܘܣ", "prefix" => "ܠ" }
+                        ] })
+      rebuild!
+
+      assert_equal %w[ܓܐܝܘܣ ܩܫܝܫܐ], lemmas.order(:lemma_raw).select_map(:lemma_raw)
+      assert_equal %w[gold], lemmas.select_map(:tier).uniq
+      assert_equal "ܠܓܐܝܘܣ", lemmas.where(lemma_raw: "ܓܐܝܘܣ").get(:surface_forms)
+    end
+
     def test_registered_sources_never_read_the_default_lemma_key
       doc = make_document(urn: "urn:d:bhsa", source: make_slug_source("bhsa"))
       make_passage(doc, urn: "urn:d:bhsa:1", text_normalized: "x", sequence: 0, language: "hbo",

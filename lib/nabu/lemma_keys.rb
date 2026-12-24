@@ -20,6 +20,10 @@ module Nabu
   #   "_N" suffix is stripped (a homograph index, not part of the word); a
   #   lex carrying "#" is a partial reconstruction and mints nothing.
   #
+  # - etcbc-syrnt: "lexeme" — the hand-checked SEDRA lexeme of every word
+  #   of the Syriac New Testament, in Syriac script (109,640 tokens); the
+  #   source names it "lexeme", never "lemma".
+  #
   # NOT here (measured 2026-10-11 against the live catalog): peshitta and
   # cuc carry no lexeme layer at all — peshitta's "etcbc" is the surface
   # word's transliteration, cuc tokens carry signs only — so neither has a
@@ -34,7 +38,8 @@ module Nabu
 
     REGISTRY = {
       "bhsa" => Spec.new(keys: %w[lex_utf8].freeze, reject: nil, strip: nil),
-      "dss" => Spec.new(keys: %w[lex lex_utf8_etcbc].freeze, reject: "#", strip: /_\d+\z/)
+      "dss" => Spec.new(keys: %w[lex lex_utf8_etcbc].freeze, reject: "#", strip: /_\d+\z/),
+      "etcbc-syrnt" => Spec.new(keys: %w[lexeme].freeze, reject: nil, strip: nil)
     }.freeze
 
     module_function
