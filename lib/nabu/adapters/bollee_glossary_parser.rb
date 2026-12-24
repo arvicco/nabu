@@ -56,7 +56,7 @@ module Nabu
         entries = []
         unread = []
         occurrences = Hash.new(0)
-        File.foreach(path, encoding: Encoding::UTF_8).with_index(1) do |raw, number|
+        SourceRead.utf8_lines(path, label: "bollee glossary").with_index(1) do |raw, number|
           line = raw.chomp.rstrip
           next if line.strip.empty? || (number == 1 && line.match?(HEADER))
 

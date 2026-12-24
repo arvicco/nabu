@@ -40,7 +40,7 @@ module Nabu
         notes = sidecar(sidecar_path)
         entries = []
         unread = []
-        File.foreach(words_path, encoding: Encoding::UTF_8).with_index(1) do |raw, number|
+        SourceRead.utf8_lines(words_path, label: "trivikrama desya").with_index(1) do |raw, number|
           line = raw.chomp
           next if line.strip.empty?
 
@@ -56,7 +56,7 @@ module Nabu
       def sidecar(path)
         return {} unless path && File.file?(path)
 
-        File.foreach(path, encoding: Encoding::UTF_8).each_with_object({}) do |line, out|
+        SourceRead.utf8_lines(path, label: "trivikrama desya").each_with_object({}) do |line, out|
           serial, dnm, variants = line.scan(QUOTED).flatten
           out[serial] = [dnm, variants] if serial
         end

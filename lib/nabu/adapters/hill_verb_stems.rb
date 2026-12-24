@@ -101,7 +101,7 @@ module Nabu
       end
 
       def parse(document_ref)
-        xml = Nokogiri::XML(File.read(document_ref.path, encoding: Encoding::UTF_8), &:strict)
+        xml = Nokogiri::XML(SourceRead.utf8_file(document_ref.path, label: DICTIONARY_SLUG), &:strict)
         document = Nabu::DictionaryDocument.new(slug: DICTIONARY_SLUG, language: LANGUAGE, title: TITLE,
                                                 canonical_path: document_ref.path)
         occurrences = Hash.new(0)

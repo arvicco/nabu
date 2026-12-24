@@ -228,7 +228,7 @@ module Nabu
       end
 
       def table(path)
-        @tables[path] ||= CSV.read(path, headers: true, encoding: "UTF-8").map do |row|
+        @tables[path] ||= CSV.parse(SourceRead.utf8_file(path, label: manifest.id), headers: true).map do |row|
           row.to_h.transform_values { |value| clean(value) }
         end
       end

@@ -277,7 +277,9 @@ module Nabu
 
       def index_rows(workdir)
         path = File.join(workdir, INDEX_FILE)
-        File.file?(path) ? JSON.parse(File.read(path)).fetch("pages") : []
+        return [] unless File.file?(path)
+
+        JSON.parse(SourceRead.utf8_file(path, label: self.class::DICTIONARY_SLUG)).fetch("pages")
       rescue JSON::ParserError => e
         raise ParseError, "#{path}: unreadable index listing: #{e.message}"
       end
@@ -285,7 +287,7 @@ module Nabu
       def read_envelope(path)
         @envelopes ||= {}
         @envelopes[path] ||= begin
-          envelope = JSON.parse(File.read(path))
+          envelope = JSON.parse(SourceRead.utf8_file(path, label: self.class::DICTIONARY_SLUG))
           raise ParseError, "#{path}: page envelope has no wikitext" unless envelope["wikitext"].is_a?(String)
 
           envelope

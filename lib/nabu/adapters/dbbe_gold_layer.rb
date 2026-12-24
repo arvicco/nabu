@@ -57,8 +57,8 @@ module Nabu
       # The upstream file → [Row]. Blank lines are skipped; a line without
       # three columns is a format error.
       def self.read(path)
-        File.foreach(path, chomp: true, encoding: "UTF-8").with_index(1).filter_map do |line, number|
-          line = line.delete_suffix("\r")
+        SourceRead.utf8_lines(path, label: "dbbe-gold").with_index(1).filter_map do |line, number|
+          line = line.chomp.delete_suffix("\r")
           next if line.strip.empty?
 
           form, postag, lemma, *rest = line.split("\t", -1)

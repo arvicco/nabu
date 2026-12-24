@@ -260,7 +260,7 @@ module Nabu
       end
 
       def read(path)
-        JSON.parse(File.read(path, encoding: "UTF-8"))
+        JSON.parse(SourceRead.utf8_file(path, label: "alim"))
       rescue JSON::ParserError => e
         raise Nabu::ParseError, "alim: malformed record #{path}: #{e.message}"
       end
