@@ -659,13 +659,15 @@ class DerivabilityWritersTest < Minitest::Test
   # names its stop command.
   # ops/run_request_migration only reads (the run cards a migrated record
   # names give its exit status, result line and log).
+  # ops/run_approvals only reads (the phase-allowance tally lists the run
+  # cards to sum the loop's unasked starts priced over the line).
   # ops/reconstruction/carry opens the gateway over a box-transfer COPY of
   # local/ (never this box's own): it lists the copy's cards and rewrites
   # every one recorded running through the gateway's carry! verb, and
   # names one crawl source's card files for a scoped copy.
   RUN_CARD_WRITERS = %w[nabu/cli/admin.rb nabu/ops/long_runs.rb nabu/ops/trickle.rb].freeze
-  RUN_CARD_READERS = %w[nabu/cli/runs.rb nabu/cli/sync.rb nabu/ops/run_request_migration.rb
-                        nabu/ops/run_roster.rb].freeze
+  RUN_CARD_READERS = %w[nabu/cli/runs.rb nabu/cli/sync.rb nabu/ops/run_approvals.rb
+                        nabu/ops/run_request_migration.rb nabu/ops/run_roster.rb].freeze
   RUN_CARD_TRANSFER = %w[nabu/ops/reconstruction/carry.rb].freeze
 
   def test_run_cards_write_only_through_their_gateway
