@@ -1,0 +1,28 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md:
+# every file is a whole, byte-identical copy of the raw GitHub URL of its
+# path on the repository's main branch.
+source: cremma-medieval
+adapter_test: test/adapters/cremma_medieval_test.rb
+retrieved: "2026-12-24"
+files:
+  - path: data/bnf_fr_1728/btv1b84473026_f5.xml
+    url: https://raw.githubusercontent.com/HTR-United/cremma-medieval/main/data/bnf_fr_1728/btv1b84473026_f5.xml
+    whole: true
+    trim: none
+  - path: data/bnf_fr_1728/btv1b84473026_f10.xml
+    url: https://raw.githubusercontent.com/HTR-United/cremma-medieval/main/data/bnf_fr_1728/btv1b84473026_f10.xml
+    whole: true
+    trim: none
+  - path: data/kbr_9232-examensMoraux/BE-KBR00_B-18374984_0000-00-00_00_0471.xml
+    url: https://raw.githubusercontent.com/HTR-United/cremma-medieval/main/data/kbr_9232-examensMoraux/BE-KBR00_B-18374984_0000-00-00_00_0471.xml
+    whole: true
+    trim: none
+  - path: data/kbr_9232-examensMoraux/BE-KBR00_B-18374984_0000-00-00_00_0471.chocomufin.xml
+    url: https://raw.githubusercontent.com/HTR-United/cremma-medieval/main/data/kbr_9232-examensMoraux/BE-KBR00_B-18374984_0000-00-00_00_0471.chocomufin.xml
+    whole: true
+    trim: none
+  - path: data/pennsylvania_codex_909-eneide/65v.xml
+    url: https://raw.githubusercontent.com/HTR-United/cremma-medieval/main/data/pennsylvania_codex_909-eneide/65v.xml
+    whole: true
+    trim: none

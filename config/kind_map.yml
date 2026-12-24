@@ -3085,6 +3085,30 @@ sources:
       # -- law
       "Les sentences arbitrales entre l’abbé de Saint-Géraud et les consuls de cette ville (1280 et 1298)": legal/court
       #   two arbitration awards between Aurillac's abbot and its consuls
+  cremma-medieval:    # the README's work for each of the 14 manuscript folders (metadata "works");
+    #                   12 titles, census of the tree 2026-12-24
+    metadata: works
+    map:
+      "Vie de saint Jérôme": hagiography/vita
+      "Vie de saint Lambert": hagiography/vita             # 2 — BnF fr. 411 and fr. 17229
+      "Li Seint Confessor": hagiography/vita               # Wauchier de Denain's prose collection of
+      #                                                      confessor saints' lives
+      "Chanson d'Otinel": literary/narrative/epic          # 2 — Bodmer 168, Reg. lat. 1616; the
+      #                                                      laisse-built chanson de geste
+      "Énéide": literary/narrative/epic                    # the Aeneid in French verse
+      "Les Sept Sages": literary/narrative/tale            # the frame-tale of the Seven Sages
+      "Manuscrit du Roi": literary/poetry/lyric            # the trouvère songbook
+      "L'Image du monde": scholarly                        # Gossouin's verse encyclopedia of the
+      #                                                      world (the "Encyclopedic work" fold)
+      "Bestiaire": scholarly                               # the beasts' natures and their moral —
+      #                                                      learned natural lore, the encyclopedic fold
+      "Le Livre de l'enseignement des roys et des princes": literary/wisdom  # a mirror for
+      #                                                      princes — instruction literature (the
+      #                                                      Kudatku Bilik fold)
+      "Examens moraux": theology/treatise                  # moral examination in prose, exempla
+      #                                                      of the saints for self-scrutiny
+      "Pèlerinage de mademoiselle Sapience": literary/narrative  # Wisdom's pilgrimage to the Holy
+      #                                                      Land, an allegorical narrative
   vulgate:
     source_kind: scripture
   prague-bible-1488:

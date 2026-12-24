@@ -1,0 +1,26 @@
+cremma-medieval:   # 02-sources row 698
+  adapter: Nabu::Adapters::CremmaMedieval
+  adopted: "2026-12-24"
+  # romance: Old and Middle French literature, 13th–15th c.
+  axes: [romance]
+  wired: false   # flip after the first real sync is verified
+  # EXPECT (dry parse of the full tree at main, 2026-12-24): 14 documents
+  # (the 14 manuscript folders) / 22,843 passages over 279 pages — the
+  # repository's htr-united.yml says 22,848 lines, 279 files and 1,851
+  # regions, all three exact (5 lines are empty and mint nothing); 0 skipped
+  # by rule (the sparse cone never fetches the images or the
+  # .chocomufin.xml copies), 0 unrecognized. Eyeball nabu show
+  # urn:nabu:cremma-medieval:bnf-fr-412-wauchier, probe nabu search
+  # "Ci ꝯm̃ce le liure du gouu̾nem̃t des roys" (→ …:bnf-fr-1728:btv1b84473026-f5.l1).
+  sync_policy: manual   # a training set, revised in releases
+  # CREMMA Medieval (CremmaLab, ed. Ariane Pinche; github.com/HTR-United/
+  # cremma-medieval, doi:10.5281/zenodo.5235185): hand-keyed, graphemic
+  # transcriptions (abbreviations kept) of fourteen Old and Middle French
+  # manuscripts of the 13th–15th c., aligned to the page images in
+  # eScriptorium — Wauchier de Denain's Seint Confessor, two Otinel
+  # witnesses, the Image du monde, a bestiary, the Sept Sages, the
+  # Manuscrit du Roi, the Examens moraux, an Énéide and others. A sparse git
+  # clone of data/*/*.xml (ALTO v4) without the images (~930 MB) and the
+  # CI's character-harmonized .chocomufin.xml copies. Document =
+  # manuscript, passage = line (<page>.l<n>). LICENCE: README "Models and
+  # data are under a Creative Commons Licence CC-BY 4.0" → attribution.

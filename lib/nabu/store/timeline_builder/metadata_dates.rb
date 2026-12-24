@@ -195,6 +195,9 @@ module Nabu
           "cometa" => :structured, # each manuscript's copying date as its holding library's
           #                          catalogue words it (no class); orig_place where the
           #                          catalogue states an origin (6 of 17)
+          "cremma-medieval" => :structured, # each manuscript's copying century from the
+          #                                   repository's corpus table (no class); the
+          #                                   holding library rides metadata only — no place
           "corpus-coranicum" => :work_era, # the Qurʾān's attributed proclamation era, 610–632
           #                                  (config/work_eras.yml, keyed on metadata "work");
           #                                  the 1924 edition_year is edition-class, not rowed

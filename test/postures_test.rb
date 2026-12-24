@@ -238,6 +238,7 @@ class PosturesTest < Minitest::Test
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
     assert_equal 409, lect.size,
+    assert_equal 392, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -721,6 +722,8 @@ class PosturesTest < Minitest::Test
                  "hmml-reading-room RETIRED (machine-postured by its ota-Syrc / tr-Syrc " \
                  "override rows): 411→410; " \
                  "bl-syriac-manuscripts RETIRED (machine-postured by its ota-Syrc override row): 410→409"
+                 "cremma-medieval ADDED — dates (fro for the 13th–14th-c. manuscripts, frm for the " \
+                 "15th, by the README's century per manuscript): 391→392"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1018,5 +1021,7 @@ class PosturesTest < Minitest::Test
     # bl-syriac-manuscripts leaves identity (machine-postured by the
     # ota-Syrc override row of its Turkish Garshuni quotation): 291→290.
     assert_equal({ "dates" => 58, "codemap" => 60, "identity" => 290, "pending" => 1 }, by_posture)
+    # cremma-medieval joins dates (fro/frm per manuscript by its century): 57→58.
+    assert_equal({ "dates" => 58, "codemap" => 59, "identity" => 273, "pending" => 2 }, by_posture)
   end
 end

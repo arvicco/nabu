@@ -1,0 +1,18 @@
+sources:
+  cremma-medieval:
+    # kind: machine-postured — kind_map.yml folds each manuscript's work
+    # (metadata "works", the README's own titles).
+    lect: {posture: dates, note: "each manuscript's century from the README's corpus table: the
+        twelve of the 13th and 14th c. ride fro, the two of the 15th (KBR 9232, Penn Codex 909)
+        frm — the registry's existing nodes by their bands (842-1400, 1400-1600); the copy's date
+        dates the language of the copy. Anglo-Norman and regional scriptae are not told apart
+        upstream, declared coarse"}
+    dating: {posture: dated, note: "14 of 14: the copying century the README's corpus table gives
+        each manuscript (13th, 14th, 15th → 1201-1300, 1301-1400, 1401-1500; :structured lane, no
+        class)"}
+    places: {posture: unplaced, note: "no origin is stated anywhere in the repository; the
+        holding library and its city ride shelfmark/repository/holding_place — metadata only,
+        never a place claim"}
+    script: {posture: implied, note: "Latin script in Gothic book hands, transcribed graphemically
+        by hand: abbreviation marks and MUFI signs kept, u/v and i/j not distinguished, spacing
+        as each source project gave it"}
