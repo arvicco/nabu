@@ -12,7 +12,7 @@ titus-old-church-slavonic:   # 02-sources row 698
   # passage per manuscript line; the Cyrillic transliteration is the text, the
   # Glagolitic rendering rides the `glagolitic` annotation. Language chu throughout.
   # NOT walked: Assemanianus, Savvina kniga, Suprasliensis, Marianus, Zographensis
-  # (the same Helsinki data entry the ccmh source holds) and the members-only Vitae.
+  # (the same Helsinki data entry the ccmh source holds) and the Vitae (robots-barred path).
   # EXPECTED FIRST SYNC: 9 pages (kievf001–007, pragl001–002) → 9 documents; crawl
   # ≈ 25 s at the polite 2 s pace (11 GETs: 2 framesets + 9 pages, ~0.3 MB).
   sync_policy: manual

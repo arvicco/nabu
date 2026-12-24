@@ -41,8 +41,8 @@ module Nabu
     #   (ccmh's `*k$nIg&I !rodstva` = TITUS's `Кьнігъі р҃одства`, Mt 1.1);
     # - Codex Suprasliensis, Marianus, Zographensis: the same Helsinki data
     #   entry, held in ccmh;
-    # - Vita Constantini / Vita Methodii: "TITUS members only" (etcc/, barred
-    #   by robots for all agents) — held in ccmh besides;
+    # - Vita Constantini / Vita Methodii: served only under /texte/etcc/,
+    #   which robots bars for all agents — held in ccmh besides;
     # - the framesets and index frames: navigation.
     # The Kiev Folia are ALSO held as torot's `kiev-mis` (the treebank's
     # sentence-grain normalized edition): an alternative edition — this one
