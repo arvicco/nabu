@@ -97,6 +97,9 @@ module Nabu
           #                       and the translation rows when it carries them (owner-ruled
           #                       2026-11-03: a translation rows when it is the work's only
           #                       held document; TRANSLATION_ROWS below)
+          "alim" => :structured, # a charter's own year / year pair (no class); a work's
+          #                        century envelope (class composition); place = the
+          #                        charter's place of issue verbatim ("Avellino (AV)")
           "analecta-hymnica" => :structured, # each volume's print year, class "edition" (the hymns
           #                                    are medieval; the imprint rides "imprint" — no place)
           "aozora" => :structured, # the index's 初出 first publication (class composition),

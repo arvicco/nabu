@@ -1,0 +1,20 @@
+sources:
+  alim:
+    # kind machine-postured — the alim fold in kind_map.yml over metadata genre (the
+    # record's book_type_s / genere_s; the charters' "Fonti documentarie").
+    lect:
+      posture: dates
+      note: "bare lat at source grain; the charters' own years and the works' centuries
+        (8th–15th c.) band the documents onto lat:med through the date band; the few
+        humanist works of the 15th century fall where the band puts them — no lat/neo
+        claim is made by hand"
+    dating: {posture: partial, note: "a charter's own year, year pair or year with its
+        reckoning, day-month-year, circa or century (6,529 of 6,654; 74 empty, 29 'Data
+        sconosciuta', 'prima del …' and the like mint none) → :structured, no
+        class; a work's century (761 of 785) → the century envelope, class composition;
+        24 works carry none"}
+    places: {posture: named, note: "a charter's place of issue verbatim with its modern
+        province sigla (6,044 of 6,654: Salerno, Napoli, Bari, 'Salerno, territorio di' …);
+        the works carry no place field. No gazetteer refs in the asset"}
+    script: {posture: implied, note: "Latin script keyed from the printed editions (the
+        editors' normalizations, brackets and lacunae kept)"}

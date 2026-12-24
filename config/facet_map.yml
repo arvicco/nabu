@@ -487,6 +487,10 @@ sources:
       author: author          # 5,248 docs, 1,579 authors
       author_ref: author_id   # 3,353 docs, 952 VIAF URIs
       series_idno: work_id    # 5,247 docs — the corpus's own work key ("Novati.DeTri")
+  alim:                       # census 2026-12-24 of all 7,439 records
+    fields:
+      author: author          # 687 works, 228 authors (upstream's "Anonimo" mints none)
+      collection: collection  # the charters' edition volume, 52 (Codice diplomatico Barese - 08 …)
   cantigas:                   # 1,681 of 1,682 cantigas, 158 authors incl. "Anónimo"
     fields: #                   (upstream's claim); author_id is the database's integer key
       author: author

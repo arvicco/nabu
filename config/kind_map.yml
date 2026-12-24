@@ -39,6 +39,45 @@ sources:
       "Milestone": boundary/milestone            # 1
       "Graffito": mark/graffito                  # 1 ("Graffito?" — the global ? strip)
       "Topos-inscription": mark/ownership        # 1 — a reserved-place mark (the edh seat fold)
+  alim:               # the record's own genre label (book_type_s, else genere_s; the charters
+    #                   carry the archive's section name). Counts = the 2026-12-24 metadata
+    #                   census of all 7,439 records (works 785, 6 labelless; charters 6,654).
+    metadata: genre
+    map:
+      "Fonti documentarie": legal            # 6,654 — the charters: sales, gifts, leases, wills,
+      #                                        placita, privileges of the southern editions
+      "Epistolografia": letter               # 453 — letters and letter collections
+      "Storiografia": historiography         # 83 — chronicles, annals, histories
+      "Agiografia": hagiography              # 54 — saints' lives, passions, miracles
+      "Retorica": scholarly                  # 44 — the artes dictandi and rhetorical treatises
+      "Teologia": theology                   # 21
+      "Poesia lirica": literary/poetry       # 20
+      "Poesia Lirica": literary/poetry       # 1
+      "Poesia": literary/poetry              # 1
+      "Poesia bucolica": literary/poetry     # 2 — the eclogues
+      "Poesia epica": literary/narrative     # 7 — epic narrative verse
+      "Favolistica": literary/narrative      # 6 — fables
+      "Commedia": literary/drama             # 4 — the humanist comedies
+      "Trattatistica": scholarly             # 13 — learned treatises
+      "Scienze naturali": scholarly          # 3
+      "Medicina": scholarly/medicine         # 8
+      "Grammatica": lexical/grammar          # 13
+      "Diritto": legal/law                   # 11
+      "Regola": legal/law                    # 4 — monastic and mendicant rules: the
+      #                                        normative law of a community
+      "Filosofia": philosophy                # 7
+      "Omiletica": sermon                    # 4
+      "Oratoria": oratory                    # 1
+      "Invettiva": oratory                   # 1 — invective, speech composed to blame
+      "Liturgia": ritual/liturgy             # 1
+      "Commenti": exegesis                   # 2 — commentaries
+      "Escatologia": theology                # 1 — doctrine of the last things argued in prose
+      "Itinerari": literary/diary            # 4 — travel accounts
+      "Itinera et Relationes": literary/diary  # 1 — the missionary relationes
+      "Letteratura autobiografica": literary/diary  # 1
+      "Letteraria": literary                 # 4 — upstream's literary, not further classified
+      "Fonti Letterarie": literary           # 2 — the same, upstream's source-class label
+      "Fonti letterarie": literary           # 2
   cgpg:               # P160 — the carved work's Latin title, cut to ONE keyword head at parse
     #                   time (Adapters::CgpgTitleGenre: the earliest genre noun of the main
     #                   title; a fragment/excerpt/preface takes the genre of the work it is
