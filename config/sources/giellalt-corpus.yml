@@ -2,7 +2,7 @@ giellalt-corpus:   # 02-sources row 673
   adapter: Nabu::Adapters::GiellaltCorpus
   adopted: "2026-12-23"
   axes: [uralic]
-  wired: false     # flip after the first real sync is verified
+  wired: true      # flipped 2026-12-24 after the verified first sync
   sync_policy: manual   # maintained repositories; re-synced on a phase's word
   # The GiellaLT corpora (Giellatekno, UiT The Arctic University of Norway,
   # and Divvun, the Norwegian Sámi Parliament): the public "free part" of
@@ -20,7 +20,8 @@ giellalt-corpus:   # 02-sources row 673
   # analysed/, tmx/ and spell-checker material stays out); one breaker over
   # all repos, per-repo ledger pins. License: redistributable by GiellaLT's
   # own statement (the free part of the corpus; no licence file) →
-  # attribution. EXPECTED FIRST SYNC: 23,217 converted files (census
-  # 2026-12-23) → 4 skipped by rule (two Wikipedia dumps, two spell-checker
-  # test texts) → ~23,213 documents; files with no non-empty paragraph
-  # quarantine.
+  # attribution. FIRST SYNC 2026-12-24: LOADED 23,213 docs / 1,395,421
+  # passages — exactly the census (23,217 converted files less the 4
+  # skipped by rule: two Wikipedia dumps, two spell-checker test texts),
+  # none quarantined. Verified: nabu search "Basse Paulus girje Filemoni"
+  # finds Paul's letter to Philemon.

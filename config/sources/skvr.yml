@@ -5,7 +5,12 @@ skvr:
   # Ingrian, Votic and Finnish runosongs. Rides the Baltic–Finnic desk
   # beside vks and vakk until the Uralic desk is minted.
   axes: [baltic, uralic]
-  wired: false   # until the first real sync is verified
+  wired: true   # flipped 2026-12-24 after the verified first sync: LOADED
+                # 89,014 docs / 1,416,734 passages. Upstream advertises
+                # 89,247 texts = 89,014 + 233 textless cross-reference
+                # entries skipped by rule (the 35 skvr7 renderings also
+                # skipped by rule; 0 unrecognized). Verified: nabu search
+                # "Pohjom purzi" finds the poem.
   sync_policy: manual   # a finished edition (1908–1948, 1997); the repository
   #                       updates rarely (last push 2024-12-13)
   # SKVR — Suomen Kansan Vanhat Runot, the Old Poems of the Finnish People

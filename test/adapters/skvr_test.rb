@@ -157,7 +157,7 @@ class SkvrTest < Minitest::Test
     entry = registry["skvr"]
     refute_nil entry
     assert_equal Nabu::Adapters::Skvr, entry.adapter_class
-    refute entry.wired, "skvr stays unwired until its first real sync is verified"
+    assert entry.wired, "skvr is wired since its verified first sync (2026-12-24)"
   end
 
   private

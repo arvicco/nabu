@@ -138,7 +138,7 @@ class VnskTest < Minitest::Test
     refute_nil entry, "vnsk must be registered in config/sources/"
     assert_equal Nabu::Adapters::Vnsk, entry.adapter_class
     assert_equal Nabu::Adapters::Vnsk.manifest, entry.manifest
-    refute entry.wired, "wired: false until the first real harvest"
+    assert entry.wired, "wired since the verified first harvest (2026-12-24)"
   end
 
   private

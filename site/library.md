@@ -88,7 +88,7 @@ instruments, CLI recipes and terminal setup, are the
 | <span id="shelf-middle-early-modern-english"></span>[Middle and Early Modern English](#middle-and-early-modern-english) | The Corpus of Middle English Prose and Verse; the TCP's EEBO, Evans and ECCO transcriptions — English print on both sides of the Atlantic; the Folger's EMMO manuscripts; the Stationers' Register and the Statutes of the Realm | c. 1100 – 1800 | {{ shelves["middle-early-modern-english"].size_display }} | PD / CC0 / CC BY-SA |
 | <span id="shelf-slavic"></span>[Slavic](#slavic) | CCMH OCS gospel codices, the Freising Manuscripts, Early Modern Slovenian with Korpus 16's Protestant prints, the damaskini, Scripta Bulgarica, the Wikisource cones, the Ipatiev chronicle, the 1488 Prague Bible, Protestant prints, the Croatian school canon, the Serbian novel and Bible, the German Slavistics canon | c. 1000 – early 20th c. | {{ shelves["slavic"].size_display }} | CC BY / CC BY-SA / PD / NC (Freising BY-ND) |
 | <span id="shelf-baltic-basque"></span>[Baltic and Basque](#baltic-and-basque) | SENIE, early written Latvian; BIM/SAHCOBA, the syntactically annotated historical Basque corpus | 16th – 18th c. CE | {{ shelves["baltic-basque"].size_display }} | CC BY / CC BY-SA |
-| <span id="shelf-uralic"></span>[Uralic](#uralic) | VKS, Old Literary Finnish; VAKK, Old Written Estonian; DIGAR's Estonian books in uncorrected OCR | 1535 – 20th c. CE | {{ shelves["uralic"].size_display }} | EUPL / CC BY-SA / NC per source |
+| <span id="shelf-uralic"></span>[Uralic](#uralic) | VKS, Old Literary Finnish; VNSK, nineteenth-century Finnish; VAKK, Old Written Estonian; DIGAR's Estonian books in uncorrected OCR; SKVR and ERAB, the Finnic and Estonian runosongs; the GiellaLT Sámi, Meänkieli and Kven corpora | 1535 CE – the present | {{ shelves["uralic"].size_display }} | EUPL / CC BY / CC BY-SA / NC / `research_private` per source |
 | <span id="shelf-chinese"></span>[Chinese libraries](#the-chinese-libraries) | Kanripo (KR1 classics – KR5 Daoist canon), the CBETA Buddhist canon (Taishō + Xuzangjing), Chinese Wikisource's censused works, the Classical↔Modern parallel corpus, the Đại Việt classical shelf | Zhou – Qing | {{ shelves["chinese"].size_display }} | CC BY-SA / CC BY-NC-SA / MIT |
 | <span id="shelf-korean"></span>[Korean](#korean) | The Joseon Veritable Records and the Royal Secretariat diaries, the Goryeo histories, the Border Defense Command register, the ITKC classical originals, the Open Korean Historical Corpus, the *Yongbi eocheon ga* | Goryeo – late Joseon | {{ shelves["korean"].size_display }} | KOGL open / CC BY-NC |
 | <span id="shelf-tibetan"></span>[Tibetan](#the-tibetan-canon) | The Derge Kangyur and Tengyur complete, the 84000 English translations, the MITRA sentence alignments of Sanskrit, Tibetan and Taishō Chinese scripture, the Old Tibetan documents (OTDO), the SOAS gold-POS corpus | 8th c. – the 18th-c. Derge woodblocks | {{ shelves["tibetan"].size_display }} | PD / CC BY / CC BY-NC-ND (84000) / CC BY-NC-SA (MITRA) |
@@ -475,7 +475,16 @@ Bible, the laws, sermons and almanacs; EUPL); VAKK, the Corpus of Old
 Written Estonian (the 1535 catechism, the seventeenth-century prints and
 sermons, the 1739 Bible and the parish-court protocols; non-commercial);
 and the Estonian books of the National Library of Estonia's DIGAR, 1620s
-to the twentieth century, in uncorrected OCR (CC BY-SA). The family's
+to the twentieth century, in uncorrected OCR (CC BY-SA). Beside them:
+VNSK, the Corpus of Early Modern Finnish, the written Finnish of the
+nineteenth century from Lönnrot and Kivi to the weeklies and the Grand
+Duchy's decrees (EUPL); the oral poetry, SKVR's *Old Poems of the Finnish
+People*, Karelian, Ingrian, Votic, Veps and Finnish runosongs recorded
+1564–1939 (CC BY), and ERAB, the Estonian runosong database of the
+Estonian Literary Museum (no licence stated; held for private research);
+and the GiellaLT corpora of eight Sámi languages, Meänkieli and Kven, with
+the North Sámi Bible of 1895 and the early Sámi newspapers beside modern
+prose (credit Giellatekno and Divvun). The family's
 comparative layer (the UraLex cognate sets, the Proto-Uralic, Proto-Finnic
 and Proto-Saami Wiktionary shelves and the West Old Turkic loans into
 Hungarian) sits on the reference shelf. The

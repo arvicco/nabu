@@ -58,12 +58,12 @@ class ErabTest < Minitest::Test
     assert_includes manifest.credit, "Eesti Rahvaluule Arhiiv"
   end
 
-  def test_registry_resolves_erab_unwired
+  def test_registry_resolves_erab_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry[SLUG]
     refute_nil entry
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "erab stays unwired until its first real sync is verified"
+    assert entry.wired, "erab is wired since its verified first sync (2026-12-24)"
   end
 
   # --- discover ------------------------------------------------------------------

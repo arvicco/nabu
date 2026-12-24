@@ -3577,29 +3577,31 @@ library's own CBETA or Derge copy of the text; the alignments found by
 machine and checked pair by pair by a trained corrector (CC BY-NC-SA
 4.0, credit Dharmamitra).
 
-Built and awaiting their first load, for the Uralic
-desk (§8br): **`skvr`** — the Finnish Literature Society's *Old Poems of
-the Finnish People*, Finnic oral poetry written down 1564–1939 in
-Karelian, Livvi, Ludian, Ingrian, Votic, Veps and Finnish, the material
-of the Kalevala (CC BY 4.0; the Society notes that members of the
-Karelian, Ludic, Ingrian and Votic communities may view some uses of
-these traditions as inappropriate) · **`erab`** — the Estonian Literary
-Museum's database of Estonian runosongs (regilaul) of the nineteenth and
-twentieth centuries, each in the collector's spelling with a normalized
-version and its parish, collector, singer and song type (no licence
-stated; held for private research) · **`vnsk`** — the written Finnish of
-the nineteenth century, Lönnrot, Kivi, Gottlund and Topelius, the
-weeklies, almanacs, schoolbooks and the Grand Duchy's decrees (Institute
-for the Languages of Finland, EUPL v1.2) · **`giellalt-corpus`** — the
+**For the Uralic desk (§8br).** **`skvr`** — the Finnish Literature
+Society's *Old Poems of the Finnish People*, Finnic oral poetry written
+down 1564–1939 in Karelian, Livvi, Ludian, Ingrian, Votic, Veps and
+Finnish, the material of the Kalevala: 89,014 recorded texts read line by
+line, each with its recording year, its parish and collector and its song
+types (CC BY 4.0; the Society notes that members of the Karelian, Ludic,
+Ingrian and Votic communities may view some uses of these traditions as
+inappropriate) · **`erab`** — the Estonian Literary Museum's database of
+Estonian runosongs (regilaul) of the nineteenth and twentieth centuries,
+108,947 texts, each in the collector's spelling with the archive's
+normalized version beside the line and its parish, collector, singer and
+song type (no licence stated; held for private research) · **`vnsk`** —
+the written Finnish of the nineteenth century in 783 texts: Lönnrot,
+Kivi, Gottlund and Topelius, the weeklies, almanacs, schoolbooks, two
+Swedish–Finnish lexicons and the Grand Duchy's decrees (Institute for the
+Languages of Finland, EUPL v1.2) · **`giellalt-corpus`** — the
 redistributable GiellaLT text collections of eight Sámi languages,
-Meänkieli and Kven, mostly modern, with the North Sámi Bible of 1895, the
-New Testaments of 1840 and 1850, Leem's sermon of 1757, nineteenth-century
-catechisms and hymnals and the early Sámi newspapers · and eighteen
-Uralic treebanks inside **`ud`**: Finnish, Estonian, Hungarian, North and
-Skolt Saami, Veps, Karelian, Livvi, Erzya, Moksha, Komi-Zyrian,
-Komi-Permyak and Tundra Nenets, the parsed layer of the desk (CC BY-SA
-4.0 or CC BY 4.0 for most; the Estonian and Hungarian banks
-non-commercial).
+Meänkieli and Kven, 23,213 texts, mostly modern, with the North Sámi Bible
+of 1895, the New Testaments of 1840 and 1850, Leem's sermon of 1757,
+nineteenth-century catechisms and hymnals and the early Sámi newspapers
+(credit Giellatekno and Divvun) · and eighteen Uralic treebanks inside
+**`ud`**: Finnish, Estonian, Hungarian, North and Skolt Saami, Veps,
+Karelian, Livvi, Erzya, Moksha, Komi-Zyrian, Komi-Permyak and Tundra
+Nenets, the parsed layer of the desk (CC BY-SA 4.0 or CC BY 4.0 for most;
+the Estonian and Hungarian banks non-commercial).
 
 **`hawramani-lexicon`** — the classical Arabic dictionaries entry by entry
 (*Kitāb al-ʿAin*, the *Ṣiḥāḥ*, *Lisān al-ʿArab*, *Tāj al-ʿArūs* and some

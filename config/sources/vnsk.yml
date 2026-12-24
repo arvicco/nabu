@@ -4,7 +4,14 @@ vnsk:
   # baltic: the desk that holds Finnish today (vks, vakk, digar-corpora);
   # the Uralic desk takes it when that axis is minted.
   axes: [baltic, uralic]
-  wired: false
+  wired: true   # flipped 2026-12-24 after the verified first sync: the Korp
+                # harvest LOADED 783 docs / 376,079 passages — every one of
+                # the 783 texts corpus_info serves (the census count), none
+                # skipped; the 780,812 Korp sentences fold into the passages
+                # (a run of one chapter/poem/item code is one passage), so
+                # the ~0.5M below was an upper estimate. Verified: nabu search
+                # "Jäähyväisiä Vehkalahden Pitäjän asukkaille" finds the
+                # title page.
   sync_policy: manual
   index_policy: deferred   # ~0.5M passages expected (the two lexicons alone split into ~305,000 entries) — past the in-place row budget, the index runs once after the load
   # VNSK — Varhaisnykysuomen korpus, the Corpus of Early Modern Finnish
