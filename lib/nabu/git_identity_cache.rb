@@ -55,6 +55,11 @@ module Nabu
   #   derivation_fingerprint.rb — an edit to the identity formula
   #   invalidates every entry), and FORMAT.
   #
+  # Entries are named by the repo's path RELATIVE TO THE CANONICAL ROOT
+  # (format 2, CanonicalIdentityCache.relative_key), so the memo names no
+  # machine path and a relocated checkout keeps its entries; a format-1
+  # memo (absolute keys) reads as empty and the next sweep rewrites it.
+  #
   # ctime closes the restored-mtime hazard and the racy guard closes the
   # same-tick hazard exactly as in CanonicalIdentityCache (see its doc): the
   # clock is read BEFORE the census, the census precedes the git call, and
@@ -86,10 +91,11 @@ module Nabu
   # batched: #store only updates memory, #flush (called once per source
   # tree by DerivationFingerprint) replaces the file atomically — 5,162
   # repos must not mean 5,162 whole-file rewrites. A crash before a flush
-  # loses entries (misses), never correctness.
+  # loses entries (misses), never correctness. Never tracked: .gitignore
+  # ignores everything under db/ except the migration folders.
   class GitIdentityCache
     FILENAME = "git_identities.json"
-    FORMAT = 1
+    FORMAT = 2
     RACY_WINDOW_NS = CanonicalIdentityCache::RACY_WINDOW_NS
     CODE_FILES = [__FILE__, File.join(__dir__, "canonical_identity_cache.rb"),
                   File.join(__dir__, "derivation_fingerprint.rb")].freeze
@@ -99,7 +105,7 @@ module Nabu
     # +mode+ as CanonicalIdentityCache: :use reads and writes (the
     # incremental sweep); :refresh never reads but stores (the full rebuild).
     def self.for_config(config, mode:)
-      new(path: File.join(config.db_dir, FILENAME), mode: mode)
+      new(path: File.join(config.db_dir, FILENAME), root: config.canonical_dir, mode: mode)
     end
 
     # Seam (tests divert the clock to step past the racy window).
@@ -112,12 +118,14 @@ module Nabu
       )
     end
 
-    attr_reader :path, :mode, :stats
+    attr_reader :path, :root, :mode, :stats
 
-    def initialize(path:, mode: :use)
+    # +root+ is the canonical root the entries are keyed against.
+    def initialize(path:, root:, mode: :use)
       raise ArgumentError, "mode must be :use or :refresh" unless %i[use refresh].include?(mode)
 
       @path = path
+      @root = root
       @mode = mode
       @stats = Hash.new(0)
       @dirty = false
@@ -137,7 +145,8 @@ module Nabu
       end
 
       key = Digest::SHA256.hexdigest([FORMAT, self.class.code_digest, salt, census[:digest]].join("\0"))
-      entry = entries[repo]
+      name = CanonicalIdentityCache.relative_key(repo, root)
+      entry = entries[name]
       if mode == :use && entry && entry["key"] == key && token_list?(entry["tokens"])
         @stats[:hit] += 1
         return entry["tokens"]
@@ -145,7 +154,7 @@ module Nabu
 
       @stats[:miss] += 1
       tokens = yield
-      store(repo, key, tokens) unless tokens.nil? || racy?(census, started_ns)
+      store(name, key, tokens) unless tokens.nil? || racy?(census, started_ns)
       tokens
     end
 
@@ -221,8 +230,8 @@ module Nabu
       {}
     end
 
-    def store(repo, key, tokens)
-      entries[repo] = { "key" => key, "tokens" => tokens }
+    def store(name, key, tokens)
+      entries[name] = { "key" => key, "tokens" => tokens }
       @dirty = true
     end
   end

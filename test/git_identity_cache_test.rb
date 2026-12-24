@@ -129,7 +129,7 @@ class GitIdentityCacheTest < Minitest::Test
       memo = cache
       assert_operator measure(memo)[:git_calls], :>=, 1, "a dirty repo always pays the full call"
       assert_equal({ hit: 1, miss: 1 }, memo.stats, "only the clean repo hits; the dirty one pays every time")
-      assert_equal [@repo], JSON.parse(File.read(@cache_path)).fetch("repos").keys
+      assert_equal ["kanripo-style/KR1a0001"], JSON.parse(File.read(@cache_path)).fetch("repos").keys
     end
   end
 
@@ -219,12 +219,41 @@ class GitIdentityCacheTest < Minitest::Test
   def test_an_unwritable_home_still_answers_honestly
     blocker = File.join(@root, "blocker")
     File.write(blocker, "a file where the db dir should be")
-    memo = Nabu::GitIdentityCache.new(path: File.join(blocker, "db", "memo.json"))
+    memo = Nabu::GitIdentityCache.new(path: File.join(blocker, "db", "memo.json"), root: @canonical)
     past_the_racy_window { assert_equal uncached_identity, measure(memo)[:identity] }
   end
 
   def test_unknown_modes_are_refused
     assert_raises(ArgumentError) { cache(mode: :trust) }
+  end
+
+  # -- the keys: relative to the canonical root (format 2) ------------------
+
+  def test_entries_are_keyed_relative_to_the_canonical_root
+    past_the_racy_window { measure(cache) }
+    data = JSON.parse(File.read(@cache_path))
+    assert_equal 2, data["format"]
+    assert_equal %w[kanripo-style/KR1a0001 kanripo-style/KR1a0002], data["repos"].keys.sort
+    refute_includes File.read(@cache_path), @root, "no absolute path may reach the memo"
+  end
+
+  def test_a_format_one_memo_reads_as_empty_and_is_rewritten
+    past_the_racy_window do
+      measure(cache)
+      repos = JSON.parse(File.read(@cache_path))["repos"]
+      old = repos.to_h { |rel, entry| [File.join(@canonical, rel), entry] }.merge(repos)
+      File.write(@cache_path, JSON.generate("format" => 1, "repos" => old))
+      memo = cache
+      assert_operator measure(memo)[:git_calls], :>=, 4, "a format-1 memo is a cold memo"
+      assert_equal({ miss: 2 }, memo.stats)
+      data = JSON.parse(File.read(@cache_path))
+      assert_equal [2, 2], [data["format"], data["repos"].size]
+      assert_equal 0, measure(cache)[:git_calls], "the rewrite warmed the memo"
+    end
+  end
+
+  def test_the_root_is_required
+    assert_raises(ArgumentError) { Nabu::GitIdentityCache.new(path: @cache_path) }
   end
 
   # -- the identity pass is a pure reader of canonical/ ----------------------
@@ -242,7 +271,7 @@ class GitIdentityCacheTest < Minitest::Test
 
   private
 
-  def cache(mode: :use) = Nabu::GitIdentityCache.new(path: @cache_path, mode: mode)
+  def cache(mode: :use) = Nabu::GitIdentityCache.new(path: @cache_path, root: @canonical, mode: mode)
 
   def uncached_identity = Nabu::DerivationFingerprint.canonical_identity(@tree)
 
