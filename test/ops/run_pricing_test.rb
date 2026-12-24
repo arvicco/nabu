@@ -130,11 +130,14 @@ class RunPricingTest < Minitest::Test
     assert_equal 7200.0, P.limit(price: no_price, given: 7200).first
   end
 
-  def test_a_load_s_limit_reason_names_the_spread_of_the_load_rates
-    _, reason = P.limit(price: P::Price.new(seconds: 33 * 60, note: "x"), rates: rates, kind: "load")
-    assert_match(/\A3× the estimate of 33m \(the worst load rate of the last 30 days was \d\.\d× the usual one\)/,
-                 reason)
-    _, floored = P.limit(price: P::Price.new(seconds: 120, note: "x"), rates: rates, kind: "load")
+  # The reason states the factor and nothing it does not follow: a card
+  # read "3× the estimate (the worst load rate … was 3.8× the usual one)",
+  # a measured figure beside a fixed factor that ignores it.
+  def test_a_load_s_limit_reason_states_the_factor_without_citing_a_rate_it_does_not_follow
+    _, reason = P.limit(price: P::Price.new(seconds: 33 * 60, note: "x"))
+    assert_equal "3× the estimate of 33m, rounded up to 1h45m; the run is stopped cleanly there", reason
+    refute_match(/worst load rate/, reason)
+    _, floored = P.limit(price: P::Price.new(seconds: 120, note: "x"))
     assert_equal "the 15m floor (3× the estimate of 2m is under it); the run is stopped cleanly there", floored
   end
 

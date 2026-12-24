@@ -1359,7 +1359,7 @@ module Nabu
         # --hours; a caller's higher one is refused.
         def limit_now(kind, scope, price, request)
           hours = request.limits&.hours
-          RunPricing.limit(price: price, given: hours && (hours * 3600), rates: @pricer.rates, kind: kind)
+          RunPricing.limit(price: price, given: hours && (hours * 3600))
         rescue RunPricing::Unpriced => e
           raise Refused, "#{kind} #{scope}: #{e.message}"
         end

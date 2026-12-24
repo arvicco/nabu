@@ -4410,8 +4410,9 @@ start files a request with the caller's `--what` and `--follows`
 and the rule's estimate, basis, changes, limit, its reason and
 `why_asked`, and raises `Requested`. THE LIMIT (`RunPricing.limit_for`) is
 max(`LIMIT_FACTOR` (3) × the estimate, `LIMIT_FLOOR` (15 min)), rounded up
-to 15 minutes — the worst load rate of the window is about 3× the usual
-one, and a card already reads OVERRUN at 2×; a caller's `--hours` may
+to 15 minutes — a fixed factor (the card's reason states it and cites no
+measured rate; the window's worst load rate is in `runs price --rates`),
+and a card already reads OVERRUN at 2×; a caller's `--hours` may
 lower it, never raise it (refused: "the limit may be at most 3× the
 price"); a job with no price takes the caller's `--hours`, required then.
 `bin/nabu runs price KIND SCOPE [--rates] [--json]` prints the same

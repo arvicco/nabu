@@ -134,8 +134,8 @@ module Nabu
                               :analyzes, :today, :whole_ledger) do
         def empty? = load_p50.nil?
 
-        # The worst load rate against the usual (p75) one: why the limit
-        # is a multiple of the estimate.
+        # The worst load rate against the usual (p75) one (shown by
+        # `runs price --rates`; the limit's fixed factor does not follow it).
         def spread = load_p75.to_f.positive? ? load_max / load_p75 : nil
 
         def stamp
@@ -543,7 +543,7 @@ module Nabu
       # none): the formula, or the caller's when lower; a caller's above
       # it is refused. With no price, the caller's limit is required.
       # Returns [seconds, reason in words].
-      def limit(price:, given: nil, rates: nil, kind: nil)
+      def limit(price:, given: nil)
         if price.seconds.nil?
           raise Unpriced, "#{price.note} — give the limit it asks with --hours N" if given.nil?
 
@@ -557,24 +557,19 @@ module Nabu
         end
         return [given.to_f, "asked by the loop: under the #{LIMIT_FACTOR}× limit of #{span(formula)}"] if given
 
-        [formula, limit_reason(price.seconds, formula, rates, kind)]
+        [formula, limit_reason(price.seconds, formula)]
       end
 
-      def limit_reason(estimate, formula, rates, kind)
+      def limit_reason(estimate, formula)
         if LIMIT_FACTOR * estimate < LIMIT_FLOOR
           return "the #{span(LIMIT_FLOOR)} floor (#{LIMIT_FACTOR}× the estimate of #{span(estimate)} is under it); " \
                  "the run is stopped cleanly there"
         end
 
-        spread = kind == "load" && rates && !rates.empty? && rates.spread
-        why = if spread
-                " (the worst load rate of the last #{RATE_WINDOW} days was #{format('%.1f', spread)}× the " \
-                  "usual one)"
-              else
-                ""
-              end
+        # The factor is fixed; the sentence cites no measured rate it does
+        # not follow (the worst load rate is in `runs price --rates`).
         rounded = formula > (LIMIT_FACTOR * estimate) + 1 ? ", rounded up to #{span(formula)}" : ""
-        "#{LIMIT_FACTOR}× the estimate of #{span(estimate)}#{why}#{rounded}; the run is stopped cleanly there"
+        "#{LIMIT_FACTOR}× the estimate of #{span(estimate)}#{rounded}; the run is stopped cleanly there"
       end
 
       # The seconds of over-the-line jobs the loop started without asking
