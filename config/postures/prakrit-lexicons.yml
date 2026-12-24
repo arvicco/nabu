@@ -1,0 +1,12 @@
+sources:
+  prakrit-lexicons:
+    # lect: the shelves store bare pra (the collective), the code upstream's
+    # own TEI of the sister Bhāṣya texts carries; no finer Prakrit is claimed.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; a modern glossary of one Jain commentary and a medieval
+        grammarian's list of regional words"}
+    dating: {posture: undatable, note: "a dictionary shelf — the files carry no dates; the works'
+        own eras (the Bhāṣya, Trivikrama's 13th century) are prose in the source row"}
+    places: {posture: unplaced, note: "a dictionary shelf — the files name no places"}
+    script: {posture: qualified, note: "ISO-15919 romanization of Prakrit printed in Devanagari;
+        the source script is not carried"}

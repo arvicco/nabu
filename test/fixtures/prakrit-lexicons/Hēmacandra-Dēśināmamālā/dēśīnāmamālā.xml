@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader xml:lang="eng">
+    <fileDesc>
+      <titleStmt>
+        <title>Dēśīnāmamālā</title>
+        <author>Hemacandra</author>
+        <respStmt>
+          <persName>Andrew Ollett</persName>
+          <resp>Creation of TEI-encoded text.</resp>
+        </respStmt>
+	<respStmt>
+	  <resp>data entry by</resp>
+	  <name>SWIFT Information Technologies, Mumbai</name>
+	</respStmt>
+      </titleStmt>
+      <publicationStmt>
+      	<authority/>
+	<availability status="restricted">
+	  <p>Published under a <ref target="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</ref> license by Andrew Ollett. The most recent version of this text can be had from <ref target="https://github.com/aso2101/prakrit_lexicons/blob/master/d%C4%93%C5%9B%C4%ABn%C4%81mam%C4%81l%C4%81.xml">GitHub</ref>. The source from which this electronic text was prepared is in the public domain.</p>
+	</availability>
+	<date>2019</date>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <title>The Deśînâmamâlâ of Hemachandra: Part I: Text and Critical Notes</title>
+          <editor>
+	    <persName>
+	      <surname>Pischel</surname>
+	      <forename>Richard</forename>
+	    </persName>
+	  </editor>
+          <publisher>Government Central Book Depôt</publisher>
+          <pubPlace>Bombay</pubPlace>
+          <date>1880</date>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <p>This source edition was printed in the Dēvanāgarī script. This electronic text was initially input in the Dēvanāgarī script as well, and subsequently converted automatically to the ISO-15919 (uniform vowels) standard. Following conversion to ISO-15919, I have inserted spaces between words (e.g. "ity ēvam") when I have come across them.</p>

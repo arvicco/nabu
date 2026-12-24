@@ -1,0 +1,8 @@
+\begin{center}{\bf Abbreviations}\end{center}
+
+\begin{supertabular}{ll}
+AHK         &        Kumāra, {\em Apabhraṁśa-Hindī-kośa}
+Apabhr.     &        Apabhraṁśa
+APSŚK      &        Alpa-paricita-saïddhāntika-śabda-kośa
+ARK         &        \={A}bhidhānarājendra(koṣa)
+\={A}vN     &        \={A}vaśyakanijjutti

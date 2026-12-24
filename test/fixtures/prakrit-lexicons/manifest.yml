@@ -1,0 +1,39 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+# Every file is a byte-verbatim line excerpt (whole: false) except the
+# Trivikrama overflow note, copied whole; commit 625630477cf6.
+source: prakrit-lexicons
+adapter_test: null
+retrieved: 2026-12-24
+files:
+  - path: Bollée-Br̥hatkalpabhāṣya-Glossary/EditedGlossary-Brhatkalpabhasya.txt
+    url: https://raw.githubusercontent.com/aso2101/prakrit_lexicons/625630477cf690ddd15b1c07b36f9f9cad10575e/Boll%C3%A9e-Br%CC%A5hatkalpabh%C4%81%E1%B9%A3ya-Glossary/EditedGlossary-Brhatkalpabhasya.txt
+    whole: false
+    trim: upstream lines 1-13, 114-115, 238, 316, 652-655, 687, 728, 879, 881, 884, 5326-5328, 6421-6423, in order
+  - path: Bollée-Br̥hatkalpabhāṣya-Glossary/Brhatkalpabhasya_Glossary_a.csv
+    url: https://raw.githubusercontent.com/aso2101/prakrit_lexicons/625630477cf690ddd15b1c07b36f9f9cad10575e/Boll%C3%A9e-Br%CC%A5hatkalpabh%C4%81%E1%B9%A3ya-Glossary/Brhatkalpabhasya_Glossary_a.csv
+    whole: false
+    trim: upstream lines 1-3 (a rejected-grain specimen)
+  - path: Bollée-Br̥hatkalpabhāṣya-Glossary/Abbreviations-Brhatkalpabhasya.txt
+    url: https://raw.githubusercontent.com/aso2101/prakrit_lexicons/625630477cf690ddd15b1c07b36f9f9cad10575e/Boll%C3%A9e-Br%CC%A5hatkalpabh%C4%81%E1%B9%A3ya-Glossary/Abbreviations-Brhatkalpabhasya.txt
+    whole: false
+    trim: upstream lines 1-8 (a rejected-grain specimen)
+  - path: Dhanapāla-Pāiyalacchī/pāiyalacchī.txt
+    url: https://raw.githubusercontent.com/aso2101/prakrit_lexicons/625630477cf690ddd15b1c07b36f9f9cad10575e/Dhanap%C4%81la-P%C4%81iyalacch%C4%AB/p%C4%81iyalacch%C4%AB.txt
+    whole: false
+    trim: upstream lines 1-12 (a rejected-grain specimen)
+  - path: Hēmacandra-Dēśināmamālā/dēśīnāmamālā.xml
+    url: https://raw.githubusercontent.com/aso2101/prakrit_lexicons/625630477cf690ddd15b1c07b36f9f9cad10575e/H%C4%93macandra-D%C4%93%C5%9Bin%C4%81mam%C4%81l%C4%81/d%C4%93%C5%9B%C4%ABn%C4%81mam%C4%81l%C4%81.xml
+    whole: false
+    trim: upstream lines 1-40, the TEI header head (a rejected-grain specimen; not well-formed on its own)
+  - path: Trivikrama-Prākr̥tānuśāsana/trivikrama-words.txt
+    url: https://raw.githubusercontent.com/aso2101/prakrit_lexicons/625630477cf690ddd15b1c07b36f9f9cad10575e/Trivikrama-Pr%C4%81kr%CC%A5t%C4%81nu%C5%9B%C4%81sana/trivikrama-words.txt
+    whole: false
+    trim: upstream lines 1-25, 30, 461-463, 843-847 (serials 1-25, 30, 461, 462, 462A, 842-846)
+  - path: Trivikrama-Prākr̥tānuśāsana/trivikrama-dēśyā-ISO.csv
+    url: https://raw.githubusercontent.com/aso2101/prakrit_lexicons/625630477cf690ddd15b1c07b36f9f9cad10575e/Trivikrama-Pr%C4%81kr%CC%A5t%C4%81nu%C5%9B%C4%81sana/trivikrama-d%C4%93%C5%9By%C4%81-ISO.csv
+    whole: false
+    trim: upstream lines 1-25, 30, 461-463, 843-847 (the same serials)
+  - path: Trivikrama-Prākr̥tānuśāsana/trivikrama-overflow.txt
+    url: https://raw.githubusercontent.com/aso2101/prakrit_lexicons/625630477cf690ddd15b1c07b36f9f9cad10575e/Trivikrama-Pr%C4%81kr%CC%A5t%C4%81nu%C5%9B%C4%81sana/trivikrama-overflow.txt
+    whole: true

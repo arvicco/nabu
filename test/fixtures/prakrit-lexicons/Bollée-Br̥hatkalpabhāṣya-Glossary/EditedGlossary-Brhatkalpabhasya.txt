@@ -1,0 +1,32 @@
+"LEMMA","CROSS-REFERENCE,""DICTIONARIES","EXPLANATION","ETYMOLOGY","COGNATES","CITATIONS","OTHER CITATIONS","IFC FORMS"
+
+"a-","","","as a rare negation prefix at finite verb forms (Renou 1933: 175); -- aṇ-oyāre; a-viviñcaï"
+"aï","","","","{\em ati}","","3761 (cty: {\em atīva})"
+"aïavavāya","","","","{\em aty + apavāda}","","797"
+"aïiddha","","not in PSM","","{\em ati + iddha}","","2161 (cty: {\em atidīpta})"
+"aïkakkhaḍa","","","","{\em ati + kakkhaṭa}","","4976 (cp.)"
+"aïkiliṭṭha-miu","","","","{\em ati + kliṣṭa + m̥rdu}","","2683"
+"aïkhadda ","","","","{\em ati + stabdha} (Bollée 1994a: 185 sub ¹khaddha)","","","3547 (cty: {\em atîva-prabhūta})"
+"aïgamaṇa ","","","","{\em ati + gamana}","","","1768, 1801-2, 2089 etc."
+"aïcchaï, -ae","","","","{\em *atyañcati} (CDIAL, 210; Bollée 1995: 137)","","","2135, 4661, 5707","","PN 288; ON 415","ppp. aïcchiya"
+"aïcchiya","","","","{\em *atyañcita} (Bollée 1994a: 105)","","","103 (cty: {\em atikrānta}), 706, 1450, 2793 (ppp. with active meaning; cty: {\em atikramya}), 4720, 5528 (ĀvNH 635a 9 [vs. 47]: aṇ-icchie), 5808 'ticchio, 5928","","VisBh 3582"
+"aïṁchaï","see aïcchaï"
+"accha","","","","","","","2075 (cty: {\em a-kaluṣa})"
+"accha","","","","[d.]","","","5855 (cty: {\em drava})"
+"aṇulomaṇā","see next","not in PSM, AED"
+"antaga",""  {\em antaka}\  ifc. uggahaṇ'-°
+"āikkhiya","","","","ppp. of prec. (Oberlies 1993: 28)","","","","","cty  ad 172 (p. 56,21)"
+"āiṅkhiṇiyā","","","","[d.] (DŚK; Sen 1975: 316 quoting Cū ad NisBh 4290: vijjâbhimantiyā ghaṇṭiyā kaṇṇa-mūle cālijjati; tattha devatā kīdhati [Text: kadhiti]. [...] sa eva iṅkhiṇī bhaṇṇati)\footnote{Traditionally the {\em karṇa-piśācikā} is saïd to whisper predictions in the ear of the {\em sādhaka} (Bhayani, p.c.).}","","","1312 (cty: ā. -- {\em Ḍombī, tasyāḥ kula-daïvataṁ Ghaṇṭika-yakṣo nāma; sa p̥rṣṭaḥ san karṇe kathayati})","","cf. Vavbh ud. 3,92 Pāṇā Ḍombā Kiṇiyā Sovāgā c'eva jāīe (cty: {\em Kiṇikā ye vāditrāṇi pariṇahyanti vadhyānāṁ ca nagara-madhye nīyamānānāṁ purato vādayanti})"
+"¹āiṭṭha","","","","{\em ādiṣṭa}","","2743"
+"²āiṭṭha ","","","","{\em āviṣṭa}","","","","ifc. annâ°-sarīra; jakkhâ°"
+-āe  dative m. sg. ending (Balbir 1989: 516-7; Bollée 1977: 130); -- saṭṭhāe; -- Sūy 2,7,7 āmaraṇ'-antāe
+"ādiyaṇa",""v. supra  āiyaṇa"
+I  ts.  ahijjae; ahîyaï; uijjaï; pattiyāvei; parîi
+%-i- suffix  Pi §573
+IKKHA  {\em ĪKṢ}, cf. ICCHA  ikkhaï
+"vāha","","","","{\em vyādha}","","4034, 6100"
+"vāha ","","","","{\em vyāha}","","","","ifc. a-v°"
+"vāha ","","","","ts.","","","ifc. Pāīṇa-°; sattha-°"
+"²hoḍha ","","","","ts.","","","ifc. sa-°"
+"homa","","","","ts.","","","1309 (cp.)"
+"hosuṁ","","not in Pi","","{\em abhūvan}","","2309"
