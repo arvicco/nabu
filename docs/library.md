@@ -256,6 +256,17 @@ and the school dialogues, in their Old Babylonian manuscripts (`dsst`);
 and the first-millennium Emesal liturgies, balag, eršemma and
 eršaḫunga (`eisl`).
 
+**The third millennium's archives.** Seven more CC0 projects of the
+electronic Pennsylvania Sumerian Dictionary bring the shelf to 135: the
+administrative tablets of the Early Dynastic I–II, IIIa and IIIb periods
+(`epsd2/admin/ed12`, `ed3a`, `ed3b`), of the Old Akkadian empire
+(`epsd2/admin/oakk`) and of the Second Dynasty of Lagash
+(`epsd2/admin/lagash2`), every word lemmatized; the practical texts of
+`epsd2/praxis`; and the
+ePSD2 glossary of Emesal, the women's and lamentation-priests' register
+of Sumerian (`epsd2/emesal`). Many of the same tablets are CDLI records
+too; the Oracc copy is the lemmatized one.
+
 **Research uses:** Assyriology proper (ration lists, year-names, royal
 titulary, the full SAA state correspondence readable in facing English);
 gold-lemmatized
@@ -3653,7 +3664,9 @@ literature whole: 47 manuscripts of 1440–1539, the Jókai Codex, the
 Hussite Bible's Munich and Vienna codices, the Jordánszky Bible, the Érdy
 sermons, the legends of Margaret and Christina, convent rules and prayer
 books, in diplomatic transcription by the Hungarian Generative Diachronic
-Syntax project, with hand-normalised spelling for twelve (CC BY 4.0).
+Syntax project, with hand-normalised spelling for twelve, and for five
+codices every word's lemma, part of speech and morphology from the
+project's semi-automatic analysis (CC BY 4.0).
 **`omagyar`** — the rest of it: the Funeral Sermon and Prayer (about
 1195, the first continuous Hungarian text), the Old Hungarian Lament of
 Mary, the Königsberg Fragment, early songs, spells and glosses, 244
@@ -3850,7 +3863,14 @@ the *Encyclopédie*; CornMol's hand-checked excerpts of 41 comedies by the
 Corneilles, Molière, Scarron and Rotrou, read against the held
 theatre-classique plays; eight sixteenth-century pamphlets and eighteen
 Gallica prints. CC BY-NC-SA 4.0 for Presto and CornMol, CC BY 4.0 for
-the rest.
+the rest. **`cremma-medieval`** — CREMMA Medieval (CremmaLab, ed. Ariane
+Pinche, École nationale des chartes): fourteen Old and Middle French
+manuscripts of the thirteenth to fifteenth centuries — Wauchier de
+Denain's *Seint Confessor*, the *Chanson d'Otinel* in two witnesses, the
+*Image du monde*, a bestiary, the *Sept Sages*, the trouvère songbook of
+the Manuscrit du Roi, the *Examens moraux* and an *Énéide* among them —
+transcribed by hand line by line as ground truth for handwriting
+recognition, the abbreviations kept as the scribes wrote them. CC BY 4.0.
 
 **The imperial waka anthologies.** **`hachidaishu`** — the Hachidaishū,
 the eight imperial anthologies from the *Kokinshū* (905–c. 914) to the
@@ -3861,6 +3881,111 @@ speech and Bunruigoihyō thesaurus classes, numbered as in the *Shinpen
 kokka taikan*, with the source's variant readings and the place names
 marked. The *Goshūishū*, *Kin'yōshū*, *Shikashū* and *Senzaishū* are new
 to the library. CC BY 4.0.
+
+**The Heian court's procedures.** **`engishiki`** — the *Engishiki*, the
+code of procedures for the offices of state compiled 905–927, in kanbun:
+twenty of its fifty books in the National Museum of Japanese History's
+new critical text with its apparatus of manuscript witnesses, and the
+museum's modern-Japanese translation of eight books and English of two,
+read beside the original with `show --parallel`. CC BY 4.0.
+
+**Old Khmer.** **`jenner-khmer`** — Philip N. Jenner's dictionaries of
+Pre-Angkorian and Angkorian Khmer (Pacific Linguistics, 2009), the
+vocabulary of the inscriptions from the seventh to the fourteenth
+century: each word with a reconstructed pronunciation, its etymology (the
+modern Khmer reflex, the Sanskrit or Pāli source), its English senses and
+every inscription it occurs in by K-number and date, with translated
+quotations. CC BY-SA 4.0.
+
+**Coptic, Crum whole.** **`marcion-crum`** — W. E. Crum's *A Coptic
+Dictionary* (Oxford, 1939), the standard dictionary of Coptic, keyed
+entire by Milan Konvička for his study program Marcion: every article
+with the word's forms dialect by dialect (Sahidic, Akhmimic,
+Subakhmimic, Bohairic, Fayyumic, Old Coptic), its English senses with the
+Greek words Coptic renders, and Crum's page and column. GPL v2.
+
+**The Latin of medieval Italy.** **`alim`** — the Archivio della
+Latinità Italiana del Medioevo (Siena and partners, Unione Accademica
+Nazionale): the Latin written in Italy from the eighth to the fifteenth
+century, keyed from the printed editions — some seven hundred literary
+works, letters above all, with chronicles, saints' lives, rhetoric, verse
+and treatises, and the charters of the southern diplomatic editions
+(Cava, Bari, Puglia, Montevergine, Naples, Trani) with Arezzo and Lucca,
+each with its year and place; works already held from Corpus Corporum
+or the MGH are left to them. CC BY-NC.
+
+**The oldest Glagolitic leaves.** **`titus-old-church-slavonic`** — Jos
+Schaeken's diplomatic editions on TITUS of the Kiev Folia, seven leaves
+of a Roman-rite sacramentary, and the Prague Fragments, two leaves of
+Byzantine-rite hymns with Czech features, line by line in Cyrillic
+transliteration with the Glagolitic beside it; held for private research
+under the TITUS terms, beside the canonical codices already held.
+
+**Byzantine Greek, tagged by hand.** **`dbbe-gold`** — the linguistic
+gold standard of the Database of Byzantine Book Epigrams (Colin Swaelens,
+Ilse De Vos and Els Lefever, Ghent): some ten thousand words of epigram
+text as the manuscripts write it, each with its lemma, part of speech and
+morphology set by hand, laid as a gold layer on the held `dbbe` verses.
+CC BY 4.0.
+
+**Breton, Gaelic and Middle Welsh.** **`fr-wikisource-catholicon`** —
+Jehan Lagadeuc's *Catholicon* (compiled 1464, printed at Tréguier 1499),
+the first dictionary of Breton and of French, each Middle Breton word with
+its French gloss and Latin equivalent, in Le Men's edition (1867) as
+French Wikisource has proofread it. **`en-wikisource-macbain`** —
+Alexander MacBain's *Etymological Dictionary of the Gaelic Language* (2nd
+ed., 1911), the first historical dictionary of Scottish Gaelic, each word
+traced through Irish, Welsh, Breton and reconstructed Celtic to its
+Indo-European comparisons, from the pages proofread on English
+Wikisource. Both texts are in the public domain, the transcriptions CC
+BY-SA. **`llyfr-ancr`** — the Book of the Anchorite of Llanddewi Brefi
+(Jesus College MS 119, written 1346): the Welsh *Elucidarium*, *Ymborth
+yr Enaid*, the lives of St David and St Beuno, the Vision of Paul, the
+Letter of Prester John and the rest of its religious prose, every word
+tagged for part of speech and corrected by hand at Marburg (Parina and
+Sackmann, on Meelen's tagger). CC BY 4.0. **`gutorglyn`** — the complete
+poems of Guto'r Glyn (fl. c. 1435–1493), the soldier-poet of the Wars of
+the Roses, in the critical edition of the Centre for Advanced Welsh and
+Celtic Studies (2013), with Modern Welsh paraphrase, English translation
+and notes for every line; held for private research.
+
+**Prakrit, Middle Persian, Tibetan verbs and the Han transcriptions.**
+**`prakrit-lexicons`** — two Prakrit lexica keyed by Andrew Ollett:
+Willem Bollée's glossary of the *Bṛhatkalpabhāṣya* (1998), each word with
+its Sanskrit equivalent and the verses that use it, and the regional
+(dēśya) words listed by the thirteenth-century grammarian Trivikrama.
+CC BY-SA 4.0. **`parsipy-stems`** — the ParsiPy toolkit's table of
+Middle Persian stems and their Pahlavi spellings, heterograms included,
+machine-derived from the Pārsīg Database and searchable from either side;
+no meanings. MIT. **`hill-verb-stems`** — Nathan Hill's *Lexicon of
+Tibetan Verb Stems as Reported by the Grammatical Tradition* (2010): each
+classical Tibetan verb with its present, past, future and imperative
+stems and the grammars reporting them, transitivity, examples and English
+meanings. Open, with credit. **`late-han-transcriptions`** — Julien
+Baley's dataset of how the first Buddhist translators of the Late Han,
+An Shigao, Kang Mengxiang and Lokakṣema, wrote Indic words in Chinese,
+each with the Sanskrit, Pāli or Gāndhārī word it renders and its
+reconstructed pronunciations. CC BY 4.0.
+
+**Etruscan, Linear A and Meroitic.** **`etrulab`** — the EtruLab Pilot
+Corpus (Francesca Ribezzi): the first 474 numbers of Pauli's *Corpus
+Inscriptionum Etruscarum* (1893–1902), the funerary inscriptions of
+ossuaries, urn lids, tiles and cippi from Fiesole, Volterra, Siena,
+Arezzo and Cortona, in EpiDoc editions read from the plates by a model and
+checked letter by letter against the print by the editor; many are also
+held in `open-etruscan`, a distinct edition kept beside it. CC BY 4.0.
+**`linear-a-accounting`** — Gabriele Goi's accounting edition of the
+administrative documents of Linear A (version 0.3, a preview): for each
+document an English summary of what it counts, the published scholars'
+statements paraphrased with author and page, and the arithmetic check of
+its stated totals; it translates no Minoan word. CC BY 4.0.
+**`meroitic-griffith`** — Meroitic, the language of the kingdom of Meroë,
+in the inscriptions F. Ll. Griffith published in 1911–1925: funerary
+altars and stelae from Karanòg, Shablûl, Faras and Meroë, temple and
+royal texts from Naga, Philae and Gebel Barkal, the Great Stela of
+Amanirenas and Akinidad, graffiti and ostraca. A language model read
+Griffith's type and hand copies for Mike Kovetsky's Meroitic project and
+the reading was never proofread; cite Griffith. CC BY 4.0.
 
 **More Wiktionary shelves.** Welsh and Irish (`wiktionary-cy`,
 `wiktionary-ga`); Ge'ez and Sabaean (`wiktionary-gez`, `wiktionary-xsa`);
