@@ -897,6 +897,13 @@ sources:
       pos: word_class         # every PS @EXPAN verbatim (57,959 over 57,086 entries; 8 POS empty):
       #                         noun 27,098 · verb 10,323 · adjective 8,732 · adverb 4,167 ·
       #                         gerund 4,032 · participle 2,183 · preposition 257 · phrase 220 …
+  marcion-crum:               # census 2026-12-24 over cop-3357-8977-3.msql (11,537 entries)
+    entry_fields:
+      word_class: word_class  # Marcion's type column named by its own table: noun male 1,507 · verb 1,149 ·
+      #                         noun 819 · noun female 676 · noun male/female 133 · adjective 98 … (6,949
+      #                         entries — derivatives mostly — carry none)
+      dialects: dialect       # Crum's sigla verbatim, per entry: S 6,290 · B 5,159 · F 2,178 · A 1,976 ·
+      #                         sA 1,491 · Sf 404 · O 285 · Sa 222 · NH 113 · Fb 2 (3,166 carry none)
   okinawa-go-jiten:           # census 2026-12-23 over okinawa_01.xlsx (14,549 entries)
     entry_fields:
       pos: word_class         # 品詞 verbatim, 127 values, verb conjugation class included: 名 10,912 ·

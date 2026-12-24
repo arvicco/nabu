@@ -1,0 +1,17 @@
+# Nabu fixture manifest (the fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Both files are members of the one release archive; a fresh GET returns
+# the 179 MB archive, so they are fetched for URL-liveness only.
+source: marcion-crum
+adapter_test: null
+retrieved: "2026-12-24"
+files:
+  - path: crum/cop-3357-8977-3.msql
+    url: https://downloads.sourceforge.net/project/marcion/1.8/marcion-1.8.3-2-src%2Bdata.tar.bz2
+    whole: false
+    trim: the archive member marcion-data/data/backup/cop-3357-8977-3.msql.bz2 unpacked and cut to the DDL and eleven articles with all their derivative rows (116 of 12,338 lines)
+  - path: crum/GPLv2.txt
+    url: https://downloads.sourceforge.net/project/marcion/1.8/marcion-1.8.3-2-src%2Bdata.tar.bz2
+    whole: false
+    trim: the archive member marcion-data/data/GPLv2.txt, verbatim
