@@ -276,7 +276,7 @@ module Nabu
         dir = File.join(workdir, "data", corpus, PARSED)
         return [] unless File.directory?(dir)
 
-        Dir.children(dir).select { |name| File.file?(File.join(dir, name)) }.map do |name|
+        Dir.children(dir).sort.select { |name| File.file?(File.join(dir, name)) }.map do |name|
           stem = name.delete_suffix(".psd")
           ["data/#{corpus}/#{PARSED}/#{name}", name.end_with?(".psd") ? STEM.match(stem) : nil]
         end
