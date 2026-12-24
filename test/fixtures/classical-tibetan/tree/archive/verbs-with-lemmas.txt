@@ -1,0 +1,12 @@
+ཀུམ	v.pres	ཀུམ་
+ཀུམ་	v.pres	ཀུམ་
+ཀུམ་པ	n.v.pres	ཀུམ་
+ཀུམ་པ་	n.v.pres	ཀུམ་
+ཀུམ་བ	n.v.pres	ཀུམ་
+ཀུམ་བ་	n.v.pres	ཀུམ་
+ཀུམ	v.past.v.pres	ཀུམ་
+ཀུམ་	v.past.v.pres	ཀུམ་
+ཀུམ་པ	n.v.past.n.v.pres	ཀུམ་
+ཀུམ་པ་	n.v.past.n.v.pres	ཀུམ་
+ཀུམ་བ	n.v.past.n.v.pres	ཀུམ་
+ཀུམ་བ་	n.v.past.n.v.pres	ཀུམ་

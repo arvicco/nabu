@@ -1,0 +1,71 @@
+# sent_id = marpa:001a:T1
+# text = སྒྲ་བསྒྱུར་མར་པ་ལོ་ཙྪའི་རྣམ་པར་ཐར་པ་མཐོང་བ་དོན་ཡོད་བཞུགས་སོ།།
+1	སྒྲ་བསྒྱུར་	སྒྲ་བསྒྱུར་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=marpa:001a:T1
+2	མར་པ་	མར་པ་	PROPN	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa:001a:T2
+3	ལོ་ཙྪ	ལོ་ཙྪ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=marpa:001a:T3
+4	འི་	གྱི་√case	ADP	_	Case=Gen	0	root	_	SpaceAfter=No|Tokenid=marpa:001a:T4
+5	རྣམ་པ	རྣམ་པ་	NOUN	_	Number=Sing	7	obl:adv	_	SpaceAfter=No|Tokenid=marpa:001a:T5
+6	ར་	དུ་√case	ADP	_	Case=Ter	0	root	_	SpaceAfter=No|Tokenid=marpa:001a:T6
+7	ཐར་པ་	ཐར་	VERB	_	Tense=Past/Pres|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=marpa:001a:T7
+8	མཐོང་བ་	མཐོང་	VERB	_	VerbForm=Vnoun	10	arg1	_	SpaceAfter=No|Tokenid=marpa:001a:T8
+9	དོན་ཡོད་	དོན་ཡོད་	ADJ	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa:001a:T9
+10	བཞུགས་	བཞུགས་	VERB	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa:001a:T10
+11	སོ	འོ་√cv	PART	_	Mood=Ind	0	root	_	SpaceAfter=No|Tokenid=marpa:001a:T11
+12	།	།	PUNCT	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa:001a:T12
+13	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=marpa:001a:T14
+
+# sent_id = marpa:001a:T16
+# text = ན་མོ་གུ་རུ་དེ་ཝ་ཌཱ་ཀི་ནི།
+1	ན་མོ་	ན་མོ་	X	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa:001a:T16
+2	གུ་རུ་	གུ་རུ་	X	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa:001a:T17
+3	དེ་ཝ་	དེ་ཝ་	X	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa:001a:T18
+4	ཌཱ་ཀི་ནི	ཌཱ་ཀི་ནི་	X	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa:001a:T19
+5	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=marpa:001a:T20
+
+# sent_id = marpa:001b:T23
+# text = སྔོན་སྦྱངས་ཐུགས་བསྐྱེད་སྨོན་ལམ་དུས་བབས་ལྷག་བསམ་གྲུ་གཟིངས་ནང་དུ་ལུས་སྲོག་མ་ཆགས་འགྲོ་དོན་སྦྱོར་བ་མཆོག་གིས་རབ་ཞུགས་ནས།།
+1	སྔོན་	སྔོན་	ADV	_	AdvType=Tim	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T23
+2	སྦྱངས་	སྦྱོང་	VERB	_	Tense=Past	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T24
+3	ཐུགས་	ཐུགས་	NOUN	_	Number=Sing	4	arg2	_	SpaceAfter=No|Tokenid=marpa:001b:T25
+4	བསྐྱེད་	སྐྱེད་	VERB	_	Tense=Fut/Past	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T26
+5	སྨོན་ལམ་	སྨོན་ལམ་	NOUN	_	Number=Sing	7	arg1	_	SpaceAfter=No|Tokenid=marpa:001b:T27
+6	དུས་	དུས་	NOUN	_	Number=Sing	7	obl:arg	_	SpaceAfter=No|Tokenid=marpa:001b:T28
+7	བབས་	འབབ་√1	VERB	_	Tense=Past	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T29
+8	ལྷག་བསམ་	ལྷག་བསམ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T30
+9	གྲུ་གཟིངས་	གྲུ་གཟིངས་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T31
+10	ནང་	ནང་	NOUN	_	NounType=Rel	20	obl:arg	_	SpaceAfter=No|Tokenid=marpa:001b:T32
+11	དུ་	དུ་√case	ADP	_	Case=Ter	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T33
+12	ལུས་སྲོག་	ལུས་སྲོག་	NOUN	_	Number=Sing	14	arg2	_	SpaceAfter=No|Tokenid=marpa:001b:T34
+13	མ་	མ་√neg	PART	_	Polarity=Neg	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T35
+14	ཆགས་	ཆགས་√1	VERB	_	Tense=Past	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T36
+15	འགྲོ་དོན་	འགྲོ་དོན་	NOUN	_	Number=Sing	16	arg2	_	SpaceAfter=No|Tokenid=marpa:001b:T37
+16	སྦྱོར་བ་	སྦྱོར་	VERB	_	Tense=Pres|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T38
+17	མཆོག་	མཆོག་	ADJ	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T39
+18	གིས་	གྱིས་√case	ADP	_	Case=Agn	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T40
+19	རབ་	རབ་	ADV	_	AdvType=Intens	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T41
+20	ཞུགས་	འཇུག་√1	VERB	_	Tense=Past	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T42
+21	ནས	ནས་√cv	SCONJ	_	Case=Ela	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T43
+22	།	།	PUNCT	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T44
+23	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=marpa:001b:T46
+
+# sent_id = marpa:001b:T48
+# text = འཕགས་ནོར་མཐུན་རྐྱེན་ཡོ་བྱད་གཡོར་མོ་བརྩོན་འགྲུས་མཐུན་རླུང་གིས་བསྐྱོད་ཕུ་ལ་ཧ་རི་ལ་སོགས་འཕགས་ཡུལ་ཆུ་གཏེར་གླིང་ཕྱིན་ཏེ།།
+1	འཕགས་ནོར་	འཕགས་ནོར་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T48
+2	མཐུན་རྐྱེན་	མཐུན་རྐྱེན་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T49
+3	ཡོ་བྱད་	ཡོ་བྱད་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T50
+4	གཡོར་མོ་	གཡོར་མོ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T51
+5	བརྩོན་འགྲུས་	བརྩོན་འགྲུས་	NOUN	_	Number=Sing	6	arg1	_	SpaceAfter=No|Tokenid=marpa:001b:T52
+6	མཐུན་	མཐུན་	VERB	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T53
+7	རླུང་	རླུང་	NOUN	_	Number=Sing	9	obl	_	SpaceAfter=No|Tokenid=marpa:001b:T54
+8	གིས་	གྱིས་√case	ADP	_	Case=Agn	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T55
+9	བསྐྱོད་	སྐྱོད་√1	VERB	_	Tense=Fut/Past	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T56
+10	ཕུ་ལ་ཧ་རི་	ཕུ་ལ་ཧ་རི་	PROPN	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T57
+11	ལ་	ལ་√case	ADP	_	Case=All	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T58
+12	སོགས་	སོགས་√d	DET	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T59
+13	འཕགས་ཡུལ་	འཕགས་ཡུལ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T60
+14	ཆུ་གཏེར་གླིང་	ཆུ་གཏེར་གླིང་	NOUN	_	Number=Sing	15	obl	_	SpaceAfter=No|Tokenid=marpa:001b:T61
+15	ཕྱིན་	ཕྱིན་	VERB	_	Tense=Past	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T62
+16	ཏེ	ཏེ་√cv	SCONJ	_	Case=Sem	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T63
+17	།	།	PUNCT	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa:001b:T64
+18	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=marpa:001b:T66
+

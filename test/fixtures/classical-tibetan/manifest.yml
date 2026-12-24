@@ -1,0 +1,73 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Most entries are documented trims of files in the git repo (a fresh raw
+# fetch returns the FULL file), so adapter_test stays null.
+source: classical-tibetan
+adapter_test:
+retrieved: 2026-12-24
+files:
+  - path: tree/README.md
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/README.md
+    whole: true
+    trim: none
+  - path: tree/conllu/bu_ston.conllu
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/conllu/bu_ston.conllu
+    whole: false
+    trim: the first 4 of 10,155 sentence blocks, bytes verbatim
+  - path: tree/conllu/marpa.conllu
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/conllu/marpa.conllu
+    whole: false
+    trim: the first 4 of 4,905 sentence blocks, bytes verbatim
+  - path: tree/conllu/mdzangs_blun.conllu
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/conllu/mdzangs_blun.conllu
+    whole: false
+    trim: the first 4 of 10,520 sentence blocks plus block mdzangs_blun:156b:T23558, bytes verbatim
+  - path: tree/conllu/mila.conllu
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/conllu/mila.conllu
+    whole: false
+    trim: the first 4 of 1,965 sentence blocks, bytes verbatim
+  - path: tree/conllu/taranatha.conllu
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/conllu/taranatha.conllu
+    whole: false
+    trim: the first 4 of 6,467 sentence blocks, bytes verbatim
+  - path: tree/conllu/marpa-translated.conllu
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/conllu/marpa-translated.conllu
+    whole: false
+    trim: the first of 181 blocks, bytes verbatim
+  - path: tree/conllu/mdzangs_blun-translated.conllu
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/conllu/mdzangs_blun-translated.conllu
+    whole: false
+    trim: one of 55 blocks (mdzangs_blun-translated:156b:T23558), bytes verbatim
+  - path: tree/brat/README.md
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/brat/README.md
+    whole: true
+    trim: none
+  - path: tree/brat/annotation.conf
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/brat/annotation.conf
+    whole: true
+    trim: none
+  - path: tree/brat/bu_ston/001a.txt
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/brat/bu_ston/001a.txt
+    whole: true
+    trim: none — the rejected standoff-page specimen
+  - path: tree/brat/bu_ston/001a.ann
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/brat/bu_ston/001a.ann
+    whole: true
+    trim: none
+  - path: tree/archive/README.md
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/archive/README.md
+    whole: true
+    trim: none
+  - path: tree/archive/verbs-with-lemmas.txt
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/archive/verbs-with-lemmas.txt
+    whole: false
+    trim: the first 12 lines
+  - path: tree/archive/nonverbs-with-lemmas.txt
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/archive/nonverbs-with-lemmas.txt
+    whole: false
+    trim: the first 12 lines
+  - path: tree/nonverbs-with-lemmas.txt
+    url: https://raw.githubusercontent.com/tibetan-nlp/classical-tibetan-corpus/ef1be0ab6cd226e6f5dff6371a2d1903b21c147b/nonverbs-with-lemmas.txt
+    whole: false
+    trim: the first 12 lines

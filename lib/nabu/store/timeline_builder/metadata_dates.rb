@@ -169,6 +169,9 @@ module Nabu
           #                        envelope (not_after 325, Nicaea)
           "classical-modern" => :work_era, # the work's attributed era (config/work_eras.yml,
           #                                  keyed on metadata "book"), composition class
+          "classical-tibetan" => :structured, # the README annotator's note per text ("Composed
+          #                                     in 1322.", "ca. 9./10. century."), class
+          #                                     composition; "Region: Tibet" rides metadata only
           "cllg-freed" => :structured, # the TLG canon century dating of each work (CllgFreed::TlgDate,
           #                              class composition; 6,139 of 6,626 parse); Varia/Incertum
           #                              fall back to the edition's print year (EDITION_FALLBACK)

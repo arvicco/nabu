@@ -1,0 +1,9 @@
+sources:
+  classical-tibetan:
+    lect: {posture: identity, note: xct IS Classical Tibetan — all five texts, the soas-tibetan ruling}
+    dating: {posture: dated, note: "the README annotator's note per text — Composed 1322 / 1505 /
+        1608, Completed 1488, the Sutra translated ca. 9th/10th century — a composition envelope
+        on each original, 5/5 docs; the -en siblings never row"}
+    places: {posture: unplaced, note: "upstream's only place field is Region, \"Tibet\" on all
+        five texts — a country-scale label kept as metadata region, not a composition place"}
+    script: {posture: implied}

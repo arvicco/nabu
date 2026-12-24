@@ -1,0 +1,22 @@
+# sent_id = marpa-translated:001a:T1
+# text = སྒྲ་བསྒྱུར་མར་པ་ལོ་ཙྪའི་རྣམ་པར་ཐར་པ་མཐོང་བ་དོན་ཡོད་བཞུགས་སོ།། ན་མོ་གུ་རུ་དེ་ཝ་ཌཱ་ཀི་ནི།
+# text_en = THE LIFE OF MARPA THE TRANSLATOR SEEING ACCOMPLISHES ALL NAMO GURU-DEVA-DAKINl
+1	སྒྲ་བསྒྱུར་	སྒྲ་བསྒྱུར་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T1
+2	མར་པ་	མར་པ་	PROPN	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T2
+3	ལོ་ཙྪ	ལོ་ཙྪ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T3
+4	འི་	གྱི་√case	ADP	_	Case=Gen	0	root	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T4
+5	རྣམ་པ	རྣམ་པ་	NOUN	_	Number=Sing	7	obl:adv	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T5
+6	ར་	དུ་√case	ADP	_	Case=Ter	0	root	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T6
+7	ཐར་པ་	ཐར་	VERB	_	Tense=Past/Pres|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T7
+8	མཐོང་བ་	མཐོང་	VERB	_	VerbForm=Vnoun	10	arg1	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T8
+9	དོན་ཡོད་	དོན་ཡོད་	ADJ	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T9
+10	བཞུགས་	བཞུགས་	VERB	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T10
+11	སོ	འོ་√cv	PART	_	Mood=Ind	0	root	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T11
+12	།	།	PUNCT	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T12
+13	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=marpa-translated:001a:T14
+14	ན་མོ་	ན་མོ་	X	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T16
+15	གུ་རུ་	གུ་རུ་	X	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T17
+16	དེ་ཝ་	དེ་ཝ་	X	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T18
+17	ཌཱ་ཀི་ནི	ཌཱ་ཀི་ནི་	X	_	_	0	root	_	SpaceAfter=No|Tokenid=marpa-translated:001a:T19
+18	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=marpa-translated:001a:T20
+

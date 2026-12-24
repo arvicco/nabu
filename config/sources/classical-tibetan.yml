@@ -1,0 +1,37 @@
+classical-tibetan:
+  adapter: Nabu::Adapters::ClassicalTibetan
+  adopted: "2026-12-24"
+  axes: [tibetan]
+  siblings: ["-en"]  # the old-tibetan mold — text ids are bu_ston/marpa/
+                     # mdzangs_blun/mila/taranatha, none ending in -en;
+                     # show --parallel pairs <id> ↔ <id>-en by identical
+                     # <page>:<token id> suffixes (mila sentence by sentence;
+                     # marpa and mdzangs_blun on the first sentence each
+                     # English block covers).
+  translations: true  # Quintman's Milarepa (`# text_en` on all 1,965
+                      # sentences), the Nalanda Translation Committee's
+                      # Marpa (181 blocks) and Frye's Sutra of the Wise and
+                      # the Foolish (55 blocks), aligned by Sonam Wangyal →
+                      # the -en siblings; bu_ston and taranatha have no
+                      # English and their -en refs skip by rule.
+  wired: false  # CLAUDE.md checklist §6: bin/nabu enable classical-tibetan &&
+                # bin/nabu sync classical-tibetan — expect 8 documents /
+                # 36,213 passages (bu_ston 10,155 + marpa 4,905 +
+                # mdzangs_blun 10,520 + mila 1,965 + taranatha 6,467 xct;
+                # mila-en 1,965 + marpa-en 181 + mdzangs_blun-en 55 eng;
+                # bu_ston-en and taranatha-en skipped by rule), then flip.
+  # Classical Tibetan Corpus (github.com/tibetan-nlp/classical-tibetan-corpus):
+  # five Classical Tibetan texts in CoNLL-U, 397,351 tokens — the four SOAS
+  # "Tibetan in Digital Communication" texts (held without lemmas as
+  # soas-tibetan; POS hand-tagged 2012–2015) and Tāranātha's History of
+  # Buddhism in India (1608; machine-tagged 2017–2020). Every token carries a
+  # LEMMA assigned by lexicon lookup (word + tag → Hill's verb-stem lexicon and
+  # a non-verb list; never stated as hand-checked) → lemma_tier: silver; UPOS
+  # + UD features converted from the SOAS tags; hand-made verb-argument
+  # relations (Lexicography in Motion, 2017–2020). Licence: the README's
+  # per-text tables, "Creative Commons Attribution 4.0 International License
+  # (CC-BY)" (the Zenodo twin says only "Other (Open)" and predates the
+  # tables, so the fetch takes the repository). Upstream dormant since
+  # 2021-06-30 → manual.
+  sync_policy: manual
+  lemma_tier: silver

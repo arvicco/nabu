@@ -1,0 +1,46 @@
+# sent_id = mdzangs_blun:129a:T1
+# text = །
+1	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=mdzangs_blun:129a:T1
+
+# sent_id = mdzangs_blun:129a:T3
+# text = མཛངས་བླུན་ཞེས་བྱ་བའི་མདོ།།
+1	མཛངས་བླུན་	མཛངས་བླུན་	NOUN	_	Number=Sing	3	arg2	_	SpaceAfter=No|Tokenid=mdzangs_blun:129a:T3
+2	ཞེས་	ཅེས་√cl	VERB	_	Mood=Qot	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:129a:T4
+3	བྱ་བ	བྱེད་	VERB	_	Tense=Fut|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:129a:T5
+4	འི་	གྱི་√case	ADP	_	Case=Gen	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:129a:T6
+5	མདོ	མདོ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:129a:T7
+6	།	།	PUNCT	_	_	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:129a:T8
+7	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=mdzangs_blun:129a:T10
+
+# sent_id = mdzangs_blun:129a:T12
+# text = བམ་པོ་དང་པོ།
+1	བམ་པོ་	བམ་པོ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:129a:T12
+2	དང་པོ	དང་པོ་	ADJ	_	NumType=Ord	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:129a:T13
+3	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=mdzangs_blun:129a:T14
+
+# sent_id = mdzangs_blun:129a:T16
+# text = དཔེར་སྣ་ཚོགས་བསྟན་པའི་ལེའུ།
+1	དཔེ	དཔེ་	NOUN	_	Number=Sing	4	obl:arg	_	SpaceAfter=No|Tokenid=mdzangs_blun:129a:T16
+2	ར་	དུ་√case	ADP	_	Case=Ter	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:129a:T17
+3	སྣ་ཚོགས་	སྣ་ཚོགས་√d	DET	_	Number=Plur	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:129a:T18
+4	བསྟན་པ	སྟོན་	VERB	_	Tense=Past|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:129a:T19
+5	འི་	གྱི་√case	ADP	_	Case=Gen	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:129a:T20
+6	ལེའུ	ལེའུ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:129a:T21
+7	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=mdzangs_blun:129a:T22
+
+# sent_id = mdzangs_blun:156b:T23558
+# text = གནོད་སྦྱིན་ལྔ་པོ་དེ་ནི་ཀཽ་ཎྜི་ནྱ་ལ་སོགས་པ་དགེ་སློང་ལྔ་ཡིན་ནོ།།
+1	གནོད་སྦྱིན་	གནོད་སྦྱིན་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:156b:T23558
+2	ལྔ་པོ་	ལྔ་པོ་	NUM	_	NumType=Card|NumForm=Word	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:156b:T23559
+3	དེ་	དེ་√d	DET	_	PronType=Dem	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:156b:T23560
+4	ནི་	ནི་√cl	PART	_	_	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:156b:T23561
+5	ཀཽ་ཎྜི་ནྱ་	ཀཽ་ཎྜི་ནྱ་	PROPN	_	_	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:156b:T23562
+6	ལ་	ལ་√case	ADP	_	Case=All	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:156b:T23563
+7	སོགས་པ་	སོགས་	VERB	_	VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:156b:T23564
+8	དགེ་སློང་	དགེ་སློང་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:156b:T23565
+9	ལྔ་	ལྔ་	NUM	_	NumType=Card|NumForm=Word	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:156b:T23566
+10	ཡིན་	ཡིན་	AUX	_	_	8	cop	_	SpaceAfter=No|Tokenid=mdzangs_blun:156b:T23567
+11	ནོ	འོ་√cv	PART	_	Mood=Ind	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:156b:T23568
+12	།	།	PUNCT	_	_	0	root	_	SpaceAfter=No|Tokenid=mdzangs_blun:156b:T23569
+13	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=mdzangs_blun:156b:T23571
+

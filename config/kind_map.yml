@@ -7156,3 +7156,13 @@ sources:
       "transl": "27 — texts translated into Selkup from Russian (among them fifty short texts of
         the Taz primer): a mode of production, not a kind"
       "conv": "5 — recorded conversations: a speech situation, not a kind of text"
+  classical-tibetan:  # the README metadata tables' Genre per text (5 originals; the -en siblings
+    #                   carry no genre)
+    metadata: genre
+    map:
+      "Religion": scripture                      # 1 — the Sutra of the Wise and the Foolish, a canonical
+      #                                            sūtra of the Kangyur (Derge Toh 341): canon membership
+      "Biography": hagiography/vita              # 2 — the rnam thar of Milarepa and of Marpa, lives of
+      #                                            the saints written for the lineage's devotion
+      "History": historiography                  # 2 — Bu ston's and Tāranātha's chos 'byung, histories
+      #                                            of the Dharma in India and Tibet

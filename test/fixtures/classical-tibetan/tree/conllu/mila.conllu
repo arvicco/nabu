@@ -1,0 +1,96 @@
+# sent_id = mila:011a:T1
+# text = ཞིང་སྐལ་བྲེ་པེ་སྟན་ཆུང་བྱ་བ་མིང་མི་སྙན་རུང་སྟོན་ཐོག་གཞུན་པོ་ཡོང་པ་ཅིག་ཡོད་པ་དེ།
+# text_en = known by the unpleasant name Trepé Tenchung (Little Boot Sole) but producing an excellent harvest.
+1	ཞིང་སྐལ་	ཞིང་སྐལ་	NOUN	_	Number=Sing	3	arg1	_	SpaceAfter=No|Tokenid=mila:011a:T1
+2	བྲེ་པེ་སྟན་ཆུང་	བྲེ་པེ་སྟན་ཆུང་	PROPN	_	_	3	arg2	_	SpaceAfter=No|Tokenid=mila:011a:T2
+3	བྱ་བ་	བྱེད་	VERB	_	Tense=Fut|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T3
+4	མིང་	མིང་	NOUN	_	Number=Sing	6	arg1	_	SpaceAfter=No|Tokenid=mila:011a:T4
+5	མི་	མི་√neg	PART	_	Polarity=Neg	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T5
+6	སྙན་	སྙན་	VERB	_	Tense=Fut/Pres	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T6
+7	རུང་	རུང་√cv	SCONJ	_	Case=Rung	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T7
+8	སྟོན་ཐོག་	སྟོན་ཐོག་	NOUN	_	Number=Sing	10	arg1	_	SpaceAfter=No|Tokenid=mila:011a:T8
+9	གཞུན་པོ་	གཞུན་པོ་	ADJ	_	_	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T9
+10	ཡོང་པ་	ཡོང་	VERB	_	VerbForm=Vnoun|Tense=Pres	12	arg2	_	SpaceAfter=No|Tokenid=mila:011a:T10
+11	ཅིག་	ཅིག་√d	DET	_	PronType=Ind	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T11
+12	ཡོད་པ་	ཡོད་	VERB	_	VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T12
+13	དེ	དེ་√d	DET	_	PronType=Dem	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T13
+14	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=mila:011a:T14
+
+# sent_id = mila:011a:T16
+# text = ཞང་པོས་སོ་ནམ་བྱས་པའི་ནས་སྐྱེ་འཕེལ་དུ་ཅི་འགྲོ་བྱས་ནས་ཕག་ཏུ་སོག་གིན་ཡོད་པ་ཡང་མང་རབ་ཏུ་སོང་བ་ལ་ཤ་མང་པོ་ཉོས།
+# text_en = My maternal uncle cultivated the field and did what he could to increase its yield of barley while quietly stashing it away. With the excess he purchased a great quantity of meat,
+1	ཞང་པོ	ཞང་པོ་	NOUN	_	Number=Sing	4	arg1	_	SpaceAfter=No|Tokenid=mila:011a:T16
+2	ས་	གྱིས་√case	ADP	_	Case=Agn	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T17
+3	སོ་ནམ་	སོ་ནམ་	NOUN	_	Number=Sing	4	arg2:lvc	_	SpaceAfter=No|Tokenid=mila:011a:T18
+4	བྱས་པ	བྱེད་	VERB	_	Tense=Past|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T19
+5	འི་	གྱི་√case	ADP	_	Case=Gen	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T20
+6	ནས་	ནས་	NOUN	_	Number=Coll	11	arg2	_	SpaceAfter=No|Tokenid=mila:011a:T21
+7	སྐྱེ་འཕེལ་	སྐྱེ་འཕེལ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T22
+8	དུ་	དུ་√case	ADP	_	Case=Ter	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T23
+9	ཅི་	ཅི་√p	PRON	_	PronType=Int	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T24
+10	འགྲོ་	འགྲོ་	VERB	_	Tense=Fut/Pres	11	argcl	_	SpaceAfter=No|Tokenid=mila:011a:T25
+11	བྱས་	བྱེད་	VERB	_	Tense=Past	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T26
+12	ནས་	ནས་√cv	SCONJ	_	Case=Ela	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T27
+13	ཕག་	ཕག་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T28
+14	ཏུ་	དུ་√case	ADP	_	Case=Ter	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T29
+15	སོག་	གསོག་√1	VERB	_	Tense=Pres	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T30
+16	གིན་	གྱིན་√cv	SCONJ	_	Case=Cont	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T31
+17	ཡོད་པ་	ཡོད་	VERB	_	VerbForm=Vnoun|VerbType=Aux	15	aux	_	SpaceAfter=No|Tokenid=mila:011a:T32
+18	ཡང་	འང་√cl	PART	_	_	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T33
+19	མང་	མང་	VERB	_	Tense=Pres	26	argcl	_	SpaceAfter=No|Tokenid=mila:011a:T34
+20	རབ་	རབ་	ADV	_	AdvType=Intens	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T35
+21	ཏུ་	དུ་√cv	SCONJ	_	Case=Ter	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T36
+22	སོང་བ་	འགྲོ་	VERB	_	Tense=Past|VerbForm=Vnoun	19	aux	_	SpaceAfter=No|Tokenid=mila:011a:T37
+23	ལ་	ལ་√case	ADP	_	Case=All	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T38
+24	ཤ་	ཤ་	NOUN	_	Number=Coll	26	arg2	_	SpaceAfter=No|Tokenid=mila:011a:T39
+25	མང་པོ་	མང་པོ་	ADJ	_	_	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T40
+26	ཉོས	ཉོ་	VERB	_	Tense=Past	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T41
+27	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=mila:011a:T42
+
+# sent_id = mila:011a:T44
+# text = ནས་དཀར་མོ་མང་པོ་ལ་ཕྱེ་བྱས།
+# text_en = he ground a large amount of white barley into flour,
+1	ནས་	ནས་	NOUN	_	Number=Coll	6	obl:arg	_	SpaceAfter=No|Tokenid=mila:011a:T44
+2	དཀར་མོ་	དཀར་མོ་	ADJ	_	_	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T45
+3	མང་པོ་	མང་པོ་	ADJ	_	_	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T46
+4	ལ་	ལ་√case	ADP	_	Case=All	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T47
+5	ཕྱེ་	ཕྱེ་	NOUN	_	Number=Sing	6	arg2:lvc	_	SpaceAfter=No|Tokenid=mila:011a:T48
+6	བྱས	བྱེད་	VERB	_	Tense=Past	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T49
+7	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=mila:011a:T50
+
+# sent_id = mila:011a:T52
+# text = ནག་མོ་མང་པོ་ཆང་དུ་བཙོས་པས། མྱང་ཚ་དཀར་རྒྱན་མ་སྨད་ནོར་སློངས་བྱེད་པ་ཡིན་པ་འདུག་ཟེར་བ་བྱུང་། དེ་ནས་ངེད་རང་གི་ཁང་བ་ཀ་བཞི་གདུང་བརྒྱད་མ་དེར་གདན་མང་པོ་གཡར་ནས་བཏིང་སྟེ།
+# text_en = and brewed a good deal of black barley into beer. 011a: This, he said, was for Nyangtsa Kargyen and her children to reclaim their wealth. Then we borrowed many carpets and laid them out in our house Kazhi Dunggyé.
+1	ནག་མོ་	ནག་མོ་	ADJ	_	_	5	arg2	_	SpaceAfter=No|Tokenid=mila:011a:T52
+2	མང་པོ་	མང་པོ་	ADJ	_	_	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T53
+3	ཆང་	ཆང་	NOUN	_	Number=Coll	5	obl:arg	_	SpaceAfter=No|Tokenid=mila:011a:T54
+4	དུ་	དུ་√case	ADP	_	Case=Ter	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T55
+5	བཙོས་པ	འཚོད་	VERB	_	Tense=Past|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T56
+6	ས	གྱིས་√case	ADP	_	Case=Agn	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T57
+7	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=mila:011a:T58
+8	མྱང་ཚ་དཀར་རྒྱན་	མྱང་ཚ་དཀར་རྒྱན་	PROPN	_	_	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T60
+9	མ་སྨད་	མ་སྨད་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T61
+10	ནོར་སློངས་	ནོར་སློངས་	NOUN	_	Number=Sing	11	arg2	_	SpaceAfter=No|Tokenid=mila:011a:T62
+11	བྱེད་པ་	བྱེད་	VERB	_	Tense=Pres|VerbForm=Vnoun	14	argcl	_	SpaceAfter=No|Tokenid=mila:011a:T63
+12	ཡིན་པ་	ཡིན་པ་	AUX	_	VerbForm=Vnoun	11	aux	_	SpaceAfter=No|Tokenid=mila:011a:T64
+13	འདུག་	འདུག་	VERB	_	_	11	aux	_	SpaceAfter=No|Tokenid=mila:011a:T65
+14	ཟེར་བ་	ཟེར་√1	VERB	_	Tense=Fut/Pres|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T66
+15	བྱུང་	འབྱུང་	VERB	_	Tense=Past	14	aux	_	SpaceAfter=No|Tokenid=mila:011a:T67
+16	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=mila:011a:T68
+17	དེ་	དེ་√d	DET	_	PronType=Dem	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T70
+18	ནས་	ནས་√case	ADP	_	Case=Ela	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T71
+19	ངེད་	ངེད་√p	PRON	_	PronType=Prs	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T72
+20	རང་	རང་√p	PRON	_	Reflex=Yes	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T73
+21	གི་	གྱི་√case	ADP	_	Case=Gen	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T74
+22	ཁང་བ་	ཁང་བ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T75
+23	ཀ་བཞི་གདུང་བརྒྱད་མ་	ཀ་བཞི་གདུང་བརྒྱད་མ་	PROPN	_	_	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T76
+24	དེ	དེ་√d	DET	_	PronType=Dem	30	obl	_	SpaceAfter=No|Tokenid=mila:011a:T77
+25	ར་	དུ་√case	ADP	_	Case=Ter	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T78
+26	གདན་	གདན་	NOUN	_	Number=Sing	28	arg2	_	SpaceAfter=No|Tokenid=mila:011a:T79
+27	མང་པོ་	མང་པོ་	ADJ	_	_	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T80
+28	གཡར་	གཡོར་√1	VERB	_	Tense=Past/Pres	30	argcl	_	SpaceAfter=No|Tokenid=mila:011a:T81
+29	ནས་	ནས་√cv	SCONJ	_	Case=Ela	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T82
+30	བཏིང་	འདིང་	VERB	_	Tense=Past	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T83
+31	སྟེ	ཏེ་√cv	SCONJ	_	Case=Sem	0	root	_	SpaceAfter=No|Tokenid=mila:011a:T84
+32	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=mila:011a:T85
+
