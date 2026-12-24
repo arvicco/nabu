@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 382, lect.size,
+    assert_equal 383, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -696,7 +696,8 @@ class PosturesTest < Minitest::Test
                  "mcvf-ppchf ADDED — identity (fro/frm per text by the " \
                  "registry band of its file-name date): 380→381; " \
                  "freem ADDED — identity (fra, frm for the 15th-century " \
-                 "prints): 381→382"
+                 "prints): 381→382; " \
+                 "bialek-annals ADDED — identity otb: 382→383"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -961,6 +962,7 @@ class PosturesTest < Minitest::Test
     # mcvf-ppchf joins identity (fro/frm per text, chosen by
     # the registry band its file-name date falls in): 264→265.
     # freem joins identity (fra → fr; the 15th-century prints frm): 265→266.
-    assert_equal({ "dates" => 56, "codemap" => 58, "identity" => 266, "pending" => 2 }, by_posture)
+
+    assert_equal({ "dates" => 56, "codemap" => 58, "identity" => 267, "pending" => 2 }, by_posture)
   end
 end

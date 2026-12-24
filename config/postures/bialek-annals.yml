@@ -1,0 +1,12 @@
+sources:
+  bialek-annals:
+    # kind machine-postured — kind_map.yml folds the metadata sheet's genre "annals".
+    lect: {posture: identity, note: "otb — the Annals I are Old Tibetan of the imperial
+        period, the language of the held otdo and old-tibetan copies of the same manuscripts"}
+    dating: {posture: dated, note: "the metadata sheet's orig. date \"7–8th c.\" read as
+        601–800, class composition (the text's own era: the entries run from 650 to 747);
+        the manuscripts are undated. :structured"}
+    places: {posture: unplaced, note: "the metadata sheet's orig. place is UNK; the
+        repositories (BnF, British Library) are holding places, never a place claim"}
+    script: {posture: implied, note: "Tibetan script converted from Bialek's romanization
+        (her romanized and diplomatic lines kept as annotations)"}

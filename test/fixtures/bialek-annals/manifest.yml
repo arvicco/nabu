@@ -1,0 +1,17 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: bialek-annals
+# adapter_test is null: the workbook is a documented trim.
+adapter_test: null
+retrieved: "2026-12-24"
+files:
+  - path: Bialek Annotation PT 1288 ITJ 750_19-11-2023.xlsx
+    url: https://zenodo.org/api/records/10182428/files/Bialek%20Annotation%20PT%201288%20ITJ%20750_19-11-2023.xlsx/content
+    whole: false
+    trim: >-
+      the real workbook with the text sheet cut to its header and the rows of lines 1, 2, 3,
+      10, 12, 23, 52, 53, 54, 60, 122, 138, 289, 306 and 307 (row numbers kept as upstream's,
+      the two empty closing rows kept), the merged-cell ranges inside those rows kept; the
+      sheets metadata, ann_tiers and POS kept whole; the other ten tag sheets, their printer
+      settings and the footnote names dropped; the shared-strings table rebuilt with only the
+      strings the kept cells use (README.md)

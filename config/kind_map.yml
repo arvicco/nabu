@@ -7194,3 +7194,8 @@ sources:
       #                                            the saints written for the lineage's devotion
       "History": historiography                  # 2 — Bu ston's and Tāranātha's chos 'byung, histories
       #                                            of the Dharma in India and Tibet
+  bialek-annals:      # census 2026-12-24: the one text, its metadata sheet's genre "annals"
+    facet: genre
+    map:
+      "annals": historiography/annals            # 1 — the Old Tibetan Annals I, year-by-year
+      #                                            entries of the court from 650 to 747

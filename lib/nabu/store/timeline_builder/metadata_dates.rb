@@ -113,6 +113,8 @@ module Nabu
           #                                   (radiocarbon / burial terminus; an edition inherits its
           #                                   manuscript's); place = the excavated findspot when provenanced
           "bdcamoes" => :structured,
+          "bialek-annals" => :structured, # the metadata sheet's orig. date ("7–8th c." → 601–800),
+          #                                 class composition; no place claim
           "belgu" => :structured, # the find header's Date (centuries, CE years, a closing year
           #                         span; prose raw only); place = the find place + the exact or
           #                         locality coordinates ("geo")
