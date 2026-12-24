@@ -1641,17 +1641,113 @@ anchors:
   oco:
     name: Old Cornish
     parent: cel-bry:pro
-    note: "parent re-wired 2026-12-12 from cel:pro to the newly minted
-           cel-bry:pro (the most-specific-ancestor rule, the sl/zls
-           precedent); Southwestern Brythonic (cel-brs) stays prose"
+    glottocode: oldc1252
+    band: [800, 1200]
+    band_note: "the conventional Cornish periodization (George, in Ball
+                & Fife, The Celtic Languages, 1993; Jenner 1904):
+                Old Cornish c. 800–1200, approximate — the opening is
+                the separation of the south-western Brythonic speech
+                from Welsh, which the record does not date"
+    note: "ISO 639-3 oco (historical); Wiktionary oco, ancestor of cnx.
+           Glottolog crosswalk oldc1252, which Glottolog names 'Old
+           South-West British' — the common ancestor of Cornish and
+           Breton before their written records diverge — under
+           Southwestern Brythonic; the registry reads the ISO code's
+           Cornish scope and keeps Old Breton (obt) a separate anchor.
+           Attestation: names and glosses only — the Bodmin
+           manumissions (10th c., in the Bodmin Gospels), the glosses
+           of the Oxoniensis Posterior Ovid, the personal and place
+           names of Domesday and the charters, and above all the
+           Vocabularium Cornicum (Cotton Vespasian A.xiv, c. 1100), an
+           Anglo-Latin–Cornish glossary of some 960 words after Ælfric's
+           Glossary. No connected text survives. Parent re-wired
+           2026-12-12 from cel:pro to the newly minted cel-bry:pro (the
+           most-specific-ancestor rule, the sl/zls precedent);
+           Southwestern Brythonic (cel-brs) stays prose. Consumers: the
+           held Cornish Wikisource cone (the Vocabularium) and 971 Old
+           Cornish etymology lines in the held Wiktionary shelves
+           (censused 2026-12-24)"
 
   cnx:
     name: Middle Cornish
     parent: oco
+    glottocode: midd1380
+    band: [1200, 1575]
+    band_note: "the conventional Cornish periodization (George 1993):
+                Middle Cornish c. 1200–1575, approximate; the close is
+                the decline of the verse-drama tradition and the
+                Reformation, after which the spoken language survives
+                only in the far west"
+    note: "ISO 639-3 cnx (historical); Wiktionary cnx, between oco and
+           kw; Glottolog midd1380, a dialect-level node under Cornish
+           (corn1251). The literary age of Cornish: the Charter Fragment
+           (c. 1400, on the back of a charter of 1340), Pascon agan
+           Arluth (the Passion Poem, c. 1375–1450), the Ordinalia (a
+           three-day mystery cycle, late 14th c., probably of Glasney
+           College, Penryn), Beunans Meriasek (its colophon dated 1504)
+           and Beunans Ke (16th c., found 2000), and John Tregear's
+           homilies (c. 1555–58, translated from Bonner). The spelling
+           is Middle English-influenced; English loans are numerous.
+           Gwreans an Bys (the Creation of the World), copied by
+           William Jordan in 1611, stands at the seam with Late
+           Cornish. Consumers: the held Cornish Wikisource cone
+           (the Ordinalia, Pascon, Meriasek, Tregear, the Creacon) and
+           1,304 Middle Cornish etymology lines in the held Wiktionary
+           shelves (censused 2026-12-24)"
 
   kw:
     name: Cornish
     parent: cnx
+    glottocode: corn1251
+    note: "ISO 639-1 (639-2/3 cor aliases here); Wiktionary kw, which
+           files Late and revived Cornish under one code. Glottolog
+           corn1251 under Southwestern Brythonic (through its node
+           Middle-Modern Southwestern Brythonic, midd1379); Breton is
+           the South-Western Brythonic sister (prose, never an edge). The bare anchor names
+           Cornish after the Middle Cornish period: Late Cornish
+           (staged below) and the revived language. The traditional
+           language retreated westward through the 17th–18th c. and
+           fell out of community use in the late 18th c.; Dolly
+           Pentreath of Mousehole (d. 1777) is remembered as the last
+           monoglot speaker, and William Bodinar's letter (1776) is
+           the last connected text written by a native speaker. The
+           revival begins with Henry Jenner's Handbook (1904) and
+           Robert Morton Nance's Unified Cornish (1929), then Kernewek
+           Kemmyn (1986), Unified Cornish Revised (1995) and the
+           Standard Written Form (2008); revived Cornish is the bare
+           anchor's open end, unstaged (its orthographies are the
+           named refinement, unminted). Consumers: the held Cornish
+           Wikisource cone, a Cornish item of the held local library,
+           the held Wiktionary Cornish shelf and 2,361 Cornish
+           etymology lines (censused 2026-12-24)"
+    stages:
+      late: {name: Late Cornish, band: [1575, 1800], ord: 10,
+             band_note: "the conventional Cornish periodization (George
+                         1993; Wmffre, Late Cornish, 1998): c. 1575 to
+                         the end of community speech in the late 18th
+                         c., approximate; the 1611 Creation copy sits
+                         on the seam",
+             note: "Cornish of the last speakers, written down by its
+                    own speakers and by antiquarians, chiefly in the
+                    far west (Penwith): the Boson family of Newlyn
+                    (Nicholas Boson's Nebbaz Gerriau, c. 1675; John
+                    Boson's verses), John Keigwin's translations, the
+                    folk tale of John of Chyannor (Jowan Chy an Horth,
+                    printed by Lhuyd in 1707), Edward Lhuyd's
+                    Archaeologia Britannica (1707) with its Cornish
+                    grammar from his 1700 fieldwork, the Gwavas and
+                    Tonkin manuscripts, Bodinar's letter (1776) and
+                    William Pryce's Archaeologia Cornu-Britannica
+                    (1790). Phonology shifted from Middle Cornish (the
+                    pre-occlusion of nn and mm to dn and bm, begun in
+                    the 16th c., becomes general; unstressed vowels
+                    reduce) and the spelling
+                    follows English conventions or Lhuyd's phonetic
+                    letters. No ISO 639-3 code, no Glottocode, no
+                    Wiktionary code: Wiktionary files it as kw.
+                    Consumer: the Late Cornish pieces of the held
+                    Cornish Wikisource cone (Lhuyd's preface, John of
+                    Chyannor, Bodinar, Pryce)"}
 
   # ── Chinese ────────────────────────────────────────────────────────────────
 
@@ -1803,11 +1899,60 @@ anchors:
   afa:
     name: Afro-Asiatic
     kind: family
+    glottocode: afro1255
+    note: "ISO 639-5 afa; Glottolog afro1255. Six branches: Semitic,
+           Egyptian, Berber, Chadic, Cushitic and Omotic (the last's
+           membership debated), with the Egyptian and Akkadian records
+           among the oldest written anywhere. The internal
+           grouping is unsettled and stays prose"
+    stages:
+      pro: {name: Proto-Afroasiatic, mode: reconstructed, ord: 5,
+            wikt: afa-pro,
+            note: "the reconstructed ancestor of the family, its date
+                   (commonly put before 8000 BCE) and homeland (north-
+                   east Africa or the Levant) both disputed. The two
+                   comprehensive reconstructions — Orel and Stolbova's
+                   Hamito-Semitic Etymological Dictionary (1995) and
+                   Ehret's Reconstructing Proto-Afroasiatic (1995) —
+                   differ widely and are both criticized; the forms
+                   cited under this stage are working hypotheses,
+                   firmest in the pronouns, the verbal prefixes and a
+                   core of roots. Consumer: 65 Proto-Afroasiatic
+                   etymology lines in the held Wiktionary shelves
+                   (Arabic, Akkadian, Aramaic, Syriac; censused
+                   2026-12-24)"}
 
   sem:
     name: Semitic
     kind: family
     parent: afa
+    glottocode: semi1276
+    note: "ISO 639-5 sem; Glottolog semi1276 under Afro-Asiatic. East
+           Semitic (Akkadian, Eblaite) against West Semitic (Central
+           Semitic — Arabic and Northwest Semitic: Ugaritic, Canaanite,
+           Aramaic — beside Ethiopian and Modern South Arabian; the
+           place of Ancient South Arabian disputed). West Semitic and
+           Central Semitic carry no standard codes and stay prose"
+    stages:
+      pro: {name: Proto-Semitic, mode: reconstructed, ord: 5,
+            wikt: sem-pro,
+            note: "the comparative-method ancestor of the Semitic
+                   languages, placed in the 4th millennium BCE or
+                   earlier — before the first Akkadian and Eblaite
+                   records of the mid-3rd millennium — and commonly in
+                   the Levant: triliteral roots in templatic patterns,
+                   three cases, a prefix and a suffix conjugation, 29
+                   consonants with the emphatic triads. Reconstruction:
+                   Moscati et al. (1964), Lipiński's Semitic Languages:
+                   Outline of a Comparative Grammar (1997, 2001),
+                   Huehnergard's Proto-Semitic Language and Culture
+                   (2011) and Kogan's Genealogical Classification of
+                   Semitic (2015); the Semitic Etymological Dictionary
+                   (Militarev and Kogan, 2000–). Consumer: 1,064
+                   Proto-Semitic etymology lines in the held Wiktionary
+                   shelves (Arabic 352, Akkadian 222, Syriac 120,
+                   Ge'ez 109, Ancient South Arabian 102, Aramaic 92;
+                   censused 2026-12-24)"}
 
   # ── Aramaic and Hebrew ─────────────────────────────────────────────────────
 
@@ -3114,7 +3259,104 @@ anchors:
            innovation: the Lechitic ablaut (przegłos lechicki: *e > 'o,
            *ě > 'a before hard dentals — Pl. niosę/niesie, las/lesie).
            Wiktionary further nests a Pomeranian node (zlw-pom: Kashubian,
-           Slovincian) — unminted until a Kashubian consumer exists"
+           Slovincian), minted 2026-12-24 with its members and Polabian
+           for the Wiktionary consumers below"
+
+  pox:
+    name: Polabian
+    parent: zlw-lch
+    glottocode: pola1255
+    band: [1650, 1756]
+    band_note: "the span of the record, approximate: the first word
+                lists of the later 17th c. to the death of the last
+                known speaker in the mid-18th c. (1756 is the date the
+                handbooks give); the language was spoken for centuries
+                before it was written down"
+    note: "ISO 639-3 pox (extinct); Wiktionary pox (family zlw-lch);
+           Glottolog pola1255 directly under Lechitic. The Slavic of
+           the Drawehn (Drevani), in the Hanoverian Wendland around
+           Lüchow and Wustrow on the lower Elbe — the last survivor of
+           the Polabian Slavic that once reached from Holstein to the
+           Oder, its speakers German-bilingual for generations before
+           it died out. Known only from a handful of late records by
+           Germans and one native: the word lists gathered for
+           Leibniz (Pfeffinger's, c. 1700), Christian Hennig von Jessen's
+           Vocabularium Venedicum (c. 1705), and the chronicle of the
+           peasant Johann Parum Schultze of Süthen (1725) with its
+           word list — a few thousand words and a few short texts (a
+           Lord's Prayer, a wedding song) in German spelling, heavy
+           with German loans. Lechitic in its ablaut and its kept
+           nasal vowels, with far-reaching vowel changes of its own
+           that the German spellings record only roughly. Editions and dictionaries:
+           Lehr-Spławiński and Polański, Słownik etymologiczny języka
+           Drzewian połabskich (1962–); Polański and Sehnert,
+           Polabian-English Dictionary (1967); Olesch, Thesaurus
+           linguae Dravaenopolabicae (1983–87). Consumers: a queued
+           Wiktionary shelf (663 senses) and 1,121 Polabian
+           etymology and cognate lines in held shelves, the
+           Indo-European cognate base among them (censused
+           2026-12-24)"
+
+  zlw-pom:
+    name: Pomeranian
+    kind: family
+    parent: zlw-lch
+    note: "Wiktionary family code (Module:families: zlw-pom, parent
+           zlw-lch, no Wikidata item; read 2026-12-24); no ISO 639-5
+           code, and Glottolog has no node here: it files Slovincian
+           (slov1270) as a dialect of Kashubian (kash1274) under
+           Lechitic. The Slavic speech of Pomerania west of the
+           Vistula, of which only Kashubian survives, with Slovincian
+           its last-recorded north-western edge; the Slavic dialects
+           of Western Pomerania died out unrecorded in the late
+           Middle Ages. Whether Slovincian is a language or a
+           Kashubian dialect is the old dispute (Lorentz wrote it a
+           grammar and dictionary of its own; Polish dialectology
+           counts it Kashubian): the family node lets both stand, the
+           Wiktionary shape. Members: csb, zlw-slv"
+
+  csb:
+    name: Kashubian
+    parent: zlw-pom
+    glottocode: kash1274
+    note: "ISO 639-2/3 csb; Wiktionary csb (family zlw-pom); Glottolog
+           kash1274 under Lechitic, with Kashubian Proper and
+           Slovincian as its dialects. The language of the Kashubians
+           of Pomerelia, west and south-west of Gdańsk; recognized as a
+           regional language in Poland (2005). Written from the
+           Reformation: Szymon Krofey's Lutheran hymnal (Duchowne
+           piesnie, 1586) and Michał Mostnik's (Pontanus) catechism
+           (1643) are Polish with Kashubian features; Florian Ceynowa
+           (from the 1840s) and Hieronim Derdowski give it a written
+           standard, and the Young Kashubians (Zrzesz, 1930s) a
+           literature. Described by Lorentz (Pomoranisches Wörterbuch,
+           1958–83) and Sychta (Słownik gwar kaszubskich, 1967–76).
+           Consumer: 3,592 Kashubian etymology and descendant lines in
+           the held Wiktionary shelves (censused 2026-12-24)"
+
+  zlw-slv:
+    name: Slovincian
+    parent: zlw-pom
+    glottocode: slov1270
+    band: [1850, 1950]
+    band_note: "the span of the record, approximate: Hilferding's visit
+                (1856) to the last speakers' generation in the 20th c.;
+                the speech is older than its record"
+    note: "No ISO 639-3 code (ISO folds it into csb); Wiktionary zlw-slv
+           (family zlw-pom); Glottolog slov1270, a dialect of Kashubian.
+           The Slavic speech of the Lutheran fishing and farming
+           villages around the Łeba and Gardno lakes in Pomerania
+           (Kreis Stolp: Klucken/Kluki, Garde, Schmolsin), the
+           north-western remnant of the Pomeranian dialects, German
+           since the 18th c. in church and school and largely
+           Germanized by the early 20th c. Its stress is free and
+           mobile, unlike the fixed stress of most Kashubian — a main
+           ground for treating it apart. Recorded by Hilferding (1856,
+           1862) and Ramułt, and fully by Friedrich Lorentz:
+           Slovinzische Grammatik (1903), Slovinzische Texte (1905),
+           Slovinzisches Wörterbuch (1908–12). Consumers: a queued
+           Wiktionary shelf (1,327 senses) and 1,472 Slovincian
+           etymology lines in held shelves (censused 2026-12-24)"
 
   chu:
     name: Church Slavonic
@@ -3922,6 +4164,35 @@ anchors:
                    before the alphabet reform. No ISO 639-3 code, no
                    Glottocode, no Wiktionary code. Minted ahead of any
                    consumer"}
+
+  tr:
+    name: Turkish
+    parent: ota
+    glottocode: nucl1301
+    note: "ISO 639-1 (639-2/3 tur aliases here); Wiktionary tr (family
+           trk-ogz Oghuz, ancestor ota); Glottolog nucl1301 under
+           Oghuz > West Oghuz. The language of the Republic of Turkey
+           and the continuation of the Anatolian Oghuz written
+           lineage: Ottoman Turkish (ota) closes with the Latin-script
+           law of 1 November 1928, and the bare tr anchor names the
+           language from then on — the alphabet reform and the Turkish
+           Language Association's purism (Türk Dil Kurumu, 1932) mark
+           the seam, not a break in descent, so the edge is ota. The
+           Oghuz family node (trk-ogz) is not minted; trk stays the
+           family the walk reaches through ota. Turkish of the
+           Ottoman period written by Christian communities in other
+           scripts — Karamanli in Greek letters, Armeno-Turkish in
+           Armenian, Turkish Garshuni in Syriac (the Turkish-speaking
+           Syriac Christians of south-eastern Anatolia, northern Syria
+           and Iraq; the held catalogue's items are mostly 19th–20th
+           c., a few 16th–18th, kept in Aleppo, Mardin, Kirkuk,
+           Diyarbakır, Midyat and Mosul) — records the spoken Anatolian
+           Turkish of its time; before 1928 it is ota, after it tr,
+           with the script on the ~ axis (ota~syrc, tr~syrc).
+           Consumers: 21,715 Turkish etymology lines in the held
+           Wiktionary shelves and the Turkish and Turkish Garshuni
+           items of a held Syriac manuscript catalogue (127 Garshuni
+           items, 17 of them dated after 1928; censused 2026-12-24)"
 
   # ── Kipchak (Northwest Turkic): the family node, its Ponto-Caspian
   # subgroup, and the historical and Hebrew-script members ────────────────
@@ -5453,6 +5724,34 @@ anchors:
   aav:
     name: Austroasiatic
     kind: family
+    glottocode: aust1305
+    note: "ISO 639-5 aav; Glottolog aust1305. Some 150 languages of
+           mainland Southeast Asia and eastern India, in about 13
+           branches (Sidwell's flat or near-flat reading): Munda,
+           Khasian, Palaungic, Khmuic, Pakanic, Vietic, Katuic, Bahnaric,
+           Khmeric, Pearic, Monic, Aslian and Nicobarese. Mon-Khmer
+           (ISO 639-5 mkh), once Munda's sister, is not a clade on
+           current evidence (Sidwell 2009, Sidwell and Rau 2015): the
+           old Proto-Mon-Khmer is the family's proto-language itself,
+           and Wiktionary is merging mkh-pro into aav-pro. Old Mon
+           and Old Khmer are its oldest written members"
+    stages:
+      pro: {name: Proto-Austroasiatic, mode: reconstructed, ord: 5,
+            wikt: aav-pro,
+            note: "the ancestor of the family, commonly placed in the
+                   middle Mekong or the Yangtze basin in the 3rd
+                   millennium BCE, with the expansion of rice
+                   agriculture: sesquisyllabic roots (a minor syllable
+                   before a stressed main syllable), affixation by
+                   prefix and infix, a rich vowel system. Reconstructed
+                   by Shorto's Mon-Khmer Comparative Dictionary (ed.
+                   Sidwell, 2006, from Shorto's work to 1995) and by
+                   Sidwell and Rau's Austroasiatic reconstruction
+                   (2015); the Munda side is the least secured.
+                   Consumer: 257 Proto-Austroasiatic and 226
+                   Proto-Mon-Khmer etymology lines in the held
+                   Wiktionary shelves (Vietnamese, Old Khmer and the
+                   rest; censused 2026-12-24)"}
 
   omx:
     name: Old Mon
@@ -8593,10 +8892,53 @@ anchors:
            and Krejnovič; described by Panfilov (1962–65) and
            Gruzdeva (1998). Written in a Latin alphabet from 1932 and in
            Cyrillic since 1953; some tens of speakers remain. Connections to Chukotko-Kamchatkan
-           or Amerind languages are claims, no edge. Consumers: the
-           queued Nivkh corpus of Moscow State University (34 texts,
-           1,941 sentences, glossed) and a queued Wiktionary shelf (696
-           words)"
+           or Amerind languages are claims, no edge. Dialects (Panfilov
+           1962–65; Gruzdeva and Janhunen 2018; Gruzdeva 2022): Amur
+           (with the Amur Liman and West Sakhalin speech), North
+           Sakhalin (the Schmidt Peninsula), East Sakhalin and South
+           Sakhalin; Amur and East Sakhalin differ in 16 items of the
+           100-item Leipzig-Jakarta list and throughout their phonology
+           and are often counted two languages (Gruzdeva 1998, 2022;
+           Fortescue 2016). The
+           three dialects the held corpus names are minted as
+           varieties; South Sakhalin, with no consumer, stays prose.
+           Consumers: the held Nivkh corpus of Moscow State University
+           (34 texts, 1,940 sentences, glossed; Amur 21, Sakhalin 11,
+           Schmidt 2) and the held Wiktionary shelf (696 words)"
+    varieties:
+      amur: {name: Amur Nivkh, kind: dialect,
+             note: "Glottolog amur1242 (Amur-West Sakhalin Nivkh) under
+                    Amur Nivkh gily1242, the languoid that carries ISO
+                    niv. The Nivkh of the lower Amur and the Amur Liman
+                    and of the west coast of Sakhalin: the basis of the
+                    written language in both its Latin (1932) and
+                    Cyrillic (1953) alphabets and of Panfilov's grammar
+                    (1962–65); recorded by Schrenck, Grube (1892) and
+                    Sternberg. Consumer: 21 texts of the held Nivkh
+                    corpus"}
+      sakh: {name: East Sakhalin Nivkh, kind: dialect,
+             note: "Glottolog east2373 under Nighvng (Sakhalin Nivkh,
+                    sakh1247), the second Nivkh languoid, which has no
+                    ISO code of its own. The Nivkh of the east coast of
+                    Sakhalin (the Tym' valley, Nogliki, Poronaysk),
+                    the best-documented Sakhalin dialect, recorded by
+                    Piłsudski (early 20th c.) and Krejnovič and
+                    described by Gruzdeva; it keeps the final nasals
+                    that Amur has lost (ES khuvaŋ, A khuva 'thread'). The held corpus's label 'Sakhalin' names this
+                    speech; where a text proves South Sakhalin the
+                    consumer keeps the bare anchor. Consumer: 11 texts
+                    of the held Nivkh corpus"}
+      schm: {name: Schmidt Nivkh, kind: dialect,
+             note: "the North Sakhalin dialect, spoken on the Schmidt
+                    Peninsula at the northern tip of Sakhalin;
+                    Glottolog nort2750 (North Sakhalin Nivkh) under Amur
+                    Nivkh. It shares features with Amur, West, Central
+                    and East Sakhalin and has its own (Panfilov 1968;
+                    Gruzdeva 2022), its lexicon closest to Amur and
+                    West Sakhalin (Shiraishi 2006), which is why
+                    Glottolog files it under Amur Nivkh; it now
+                    survives only marginally.
+                    Consumer: 2 texts of the held Nivkh corpus"}
 
   ain:
     name: Ainu
@@ -8652,6 +8994,27 @@ anchors:
            Consumers: the Chukotkan comparative base held under
            qfa-chk:pro, which cites it; the Chuklang corpus of glossed
            texts is parked"
+
+  kpy:
+    name: Koryak
+    parent: qfa-chk
+    glottocode: kory1246
+    note: "ISO 639-3 kpy; Wiktionary kpy (family qfa-ckn, the
+           registry's qfa-chk); Glottolog kory1246 under Chukotian >
+           R-Koryakic > J-Koryakic (no standard codes, prose), with
+           Alutor (alr, unminted) its closest relative. The language
+           of the Koryak of northern Kamchatka and the adjoining
+           mainland, a dialect continuum of reindeer-herding and
+           coastal varieties: Chavchuven (the reindeer Koryak dialect,
+           the base of the written language), Apukin, Palana, Kamen,
+           Paren and Itkan. Recorded by Jochelson (The Koryak,
+           1905–08) and Bogoras; written in a Latin alphabet from 1931
+           (Stebnitsky's primers) and in Cyrillic from 1937; described
+           by Zhukova (Russian–Koryak dictionary 1967, grammar 1972).
+           Some 1,600 speakers at the 2010 census, few of them young.
+           Consumer: the held Chukotkan comparative base (Mudrak's
+           Chukchee-Koryak reconstructions), 1,414 of whose reflex
+           lines are Koryak (censused 2026-12-24)"
 
   bsk:
     name: Burushaski
@@ -8828,14 +9191,23 @@ anchors:
 
   tsz:
     name: Purépecha
-    glottocode: pure1242
-    note: "ISO 639-3 tsz, reference name Purepecha; Glottolog pure1242
-           under the Tarascan family (tara1323) beside Western Highland
-           Purepecha (ISO pua). Wiktionary instead uses pua for the
-           whole language as an isolate, so no codemap row folds pua
-           here — a pua tag names either. Tarascan has no ISO 639-5 or
-           Wiktionary family code and is effectively an isolate of two
-           close varieties; the edge is omitted, not invented. The
+    glottocode: tara1323
+    note: "ISO 639-3 tsz, reference name Purepecha. The anchor names
+           the Purépecha language as a whole (re-read 2026-12-24):
+           ISO 639-3 splits it in two — tsz (Glottolog pure1242: the
+           Lake Pátzcuaro, Zipiajo and eastern varieties) and Western
+           Highland Purepecha, pua (west2631: the Sierra or Meseta, the
+           Eleven Pueblos, Cherán, Paracho, Tarecuato) — while
+           Wiktionary codes the whole language pua as an isolate and
+           the Purépecha grammars (Foster 1969, Chamoreau 2000) treat
+           the regions as dialects of one language. The crosswalk is
+           therefore Glottolog's node over both, Tarascan (tara1323,
+           re-pointed from pure1242), the niv/nivk1234 shape; the
+           codemap folds pua here, true under either reading of the
+           code (coarse for ISO's narrower pua); the Meseta variety
+           has no consumer and is not minted. Tarascan has no ISO
+           639-5 or Wiktionary family code and is effectively an
+           isolate; the edge is omitted, not invented. The
            language of the Tarascan (Purépecha) state of Michoacán, the
            rival of the Aztec empire. Its colonial record is large:
            Maturino Gilberti's Arte (1558), Vocabulario (1559) and
@@ -8843,8 +9215,9 @@ anchors:
            Lagunas's Arte y dictionario (1574), and native notarial
            documents; the Relación de Michoacán (c. 1540) records its
            history in Spanish. About 140,000 speakers today.
-           Consumer: the queued scans of Gilberti's grammar and
-           dialogues"
+           Consumers: the queued scans of Gilberti's grammar and
+           dialogues and three Purépecha etymology lines (Wiktionary
+           pua) in the held shelves (censused 2026-12-24)"
 
   sai-ara:
     name: Araucanian
@@ -8965,6 +9338,586 @@ anchors:
            claims, no edge. Consumer: the queued scan of Swanton's
            comparison of Tunica, Chitimacha and Atakapa (1919), the
            only open record"
+
+  # ── Algic, Warao, and the small families and isolates of northern
+  # Peru and western Amazonia (2026-12-24) ─────────────────────────────
+  # Minted for a held comparative wordlist of the small families and
+  # isolates of northern Peru (NorthPeruLex, Ugarte, Blum, Ingunza,
+  # Gonzales and Peña; 34 doculects on the 200-item Swadesh list) and
+  # for reflex lines in the held Wiktionary shelves. ISO 639-3 codes
+  # read on the SIL tables, Glottolog classifications on glottolog.org
+  # and Wiktionary codes on Module:languages, Module:families and their
+  # data pages, all 2026-12-24. The South American families use
+  # Wiktionary's sai- family codes where ISO 639-5 has none; Wiktionary
+  # files Urarina, Omurano, Waorani, Muniche, Taushiro and Warao as
+  # isolates and Canichana, Aewa, Candoshi-Shapra and Hibito as
+  # unclassified or disputed — each is a parentless anchor here, every
+  # proposed wider link prose.
+
+  aql:
+    name: Algic
+    kind: family
+    glottocode: algi1248
+    note: "Wiktionary family code aql (Algic, alias Algonquian-Ritwan);
+           no ISO 639-5 code; Glottolog algi1248. Algonquian with the
+           two 'Ritwan' languages of northern California, Wiyot and
+           Yurok (unminted, no consumer): the link Sapir proposed in
+           1913 against fierce dispute was demonstrated by Haas (1958)
+           and Goddard (1975), and Ritwan itself is not a valid
+           subgroup. A root: wider proposals are claims"
+
+  alg:
+    name: Algonquian
+    kind: family
+    parent: aql
+    glottocode: algo1257
+    note: "ISO 639-5 alg; Wiktionary alg (parent aql); Glottolog
+           algo1257, under Algic through an Algonquian-Blackfoot node
+           (algo1256) that sets Blackfoot apart — prose, no standard
+           code. Some thirty languages from the Rockies to the
+           Atlantic: the Plains languages (Blackfoot, Arapaho,
+           Cheyenne), the Central languages (Cree, Ojibwe, Menominee,
+           Fox, Shawnee, Miami-Illinois, Potawatomi) and Eastern
+           Algonquian (Mi'kmaq, Abenaki, Massachusett, Delaware,
+           Powhatan), the only genetic subgroup among the three.
+           Eliot's Massachusett Bible (1663) is the first Bible
+           printed in the Americas. No member is minted (no consumer)"
+    stages:
+      pro: {name: Proto-Algonquian, mode: reconstructed, ord: 5,
+            wikt: alg-pro,
+            note: "Bloomfield's reconstruction from the four Central
+                   languages (1925, 1946) — the classic demonstration
+                   that the comparative method works on unwritten
+                   languages — widened by Siebert, Goddard and Pentland
+                   and compiled in Hewson's Proto-Algonquian Dictionary
+                   (1993); its homeland, around the Great Lakes or to
+                   their west, is debated (Siebert 1967; Goddard
+                   1994).
+                   Consumer: three Proto-Algonquian etymology lines in
+                   the held Wiktionary shelves (censused 2026-12-24)"}
+
+  wba:
+    name: Warao
+    glottocode: wara1303
+    note: "ISO 639-3 wba; Wiktionary wba (isolate); Glottolog wara1303,
+           an isolate. The language of the Warao of the Orinoco delta
+           in Venezuela and of the coast of Guyana and Suriname,
+           canoe people of the delta's swamps; some tens of thousands
+           of speakers, among the largest indigenous languages of
+           Venezuela. Recorded by Capuchin missionaries; described by
+           Barral (Diccionario guarao–español, 1957), Osborn (1960s)
+           and Romero-Figeroa (A Reference Grammar of Warao, 1997).
+           Proposed links (Chibchan, Paezan, Macro-Warao) are claims,
+           no edge. Its loans from Dutch and English record the
+           Guiana colonies (hebulau 'blue', from Dutch blauw).
+           Consumer: 67 Warao descendant lines in the held Middle Dutch,
+           Old Dutch and Germanic reconstruction shelves (censused
+           2026-12-24)"
+
+  awd:
+    name: Arawakan
+    kind: family
+    glottocode: araw1281
+    note: "ISO 639-5 awd (Arawakan); Wiktionary family awd ('Arawak',
+           aliases Arawakan, Maipurean); Glottolog araw1281. The most
+           widespread family of South America and the Caribbean, from
+           the Greater Antilles (Taíno) to the Paraguayan Chaco: Lokono
+           (Arawak proper), Wayuu, Garifuna, Asháninka and the Campa
+           languages, Terena, Baure, Yanesha', Resígaro and some
+           fifty more. Wider Arawan or Macro-Arawakan groupings are
+           claims; the family is a root. Glottolog's subgrouping
+           (Southern Maipuran, Japura-Colombia) stays prose"
+    stages:
+      pro: {name: Proto-Arawakan, mode: reconstructed, ord: 5,
+            wikt: awd-pro,
+            note: "the reconstructed ancestor of the family (Payne's
+                   Classification of Maipuran, 1991; Aikhenvald 1999;
+                   Ramirez 2001), placed by most in north-western
+                   Amazonia. Consumer: two Proto-Arawakan etymology
+                   lines in the held Wiktionary shelves (censused
+                   2026-12-24)"}
+
+  ame:
+    name: Yanesha'
+    parent: awd
+    glottocode: yane1238
+    note: "ISO 639-3 ame (Yanesha', formerly Amuesha); Wiktionary ame
+           (family awd); Glottolog yane1238 under Arawakan > Southern
+           Maipuran > Kampa-Amuesha. Spoken in the central Peruvian
+           montaña (Pasco and Junín: the Palcazu, Pichis and Chanchamayo
+           valleys); its vowels and lexicon carry a deep Quechua
+           imprint, setting it apart from the Campa languages. Described
+           by Duff-Tripp (Gramática del idioma yanesha', 1997) and
+           Wise. Consumer: the held northern Peru wordlist (Peña's
+           fieldwork, 2024; 220 forms)"
+
+  rgr:
+    name: Resígaro
+    parent: awd
+    glottocode: resi1247
+    note: "ISO 639-3 rgr; Wiktionary rgr (family awd); Glottolog
+           resi1247 under Arawakan > Japura-Colombia > Caqueta. A nearly
+           extinct language of the Peruvian Amazon (Loreto, Ampiyacu),
+           spoken among the Bora and Ocaina, whose families married
+           in: it borrowed so heavily from Bora — down to bound
+           morphemes and classifiers — that it is a case study of
+           contact (Seifart 2011, 2012). Described by Allin (1976).
+           Consumer: the held northern Peru wordlist (Huber and Reed's
+           comparative vocabulary, 1992; 170 forms)"
+
+  sai-bor:
+    name: Boran
+    kind: family
+    glottocode: bora1262
+    note: "Wiktionary family code sai-bor; no ISO 639-5 code;
+           Glottolog bora1262. Two languages of the Colombian–Peruvian
+           Amazon (Caquetá, Putumayo and Ampiyacu basins): Bora, with
+           Miraña as its dialect, and Muinane. The Bora–Witotoan union
+           once proposed (Aschmann 1993) is not upheld by the recent
+           reconstructions (Seifart and Echeverri 2015); it
+           stays prose, Huitotoan being its own root (sai-wit)"
+    stages:
+      pro: {name: Proto-Boran, mode: reconstructed, ord: 5,
+            wikt: sai-bor-pro,
+            note: "Seifart and Echeverri's Proto Bora-Muinane (LIAMES
+                   15, 2015), the reconstructed common ancestor of the
+                   two, its sound system and lexical sets
+                   drawn from the two daughters. Consumer: the reconstructed forms
+                   of the held northern Peru wordlist (from the CLDF
+                   edition of Seifart and Echeverri)"}
+
+  boa:
+    name: Bora
+    parent: sai-bor
+    glottocode: bora1263
+    note: "ISO 639-3 boa; Wiktionary boa (family sai-bor); Glottolog
+           bora1263, with Miraña and Nuclear Bora its dialects. Spoken
+           on the Ampiyacu and Yaguasyacu (Peru) and the Caquetá
+           (Colombia), the Bora having been moved during the rubber
+           boom; two tones with complex grammatical tone, and the
+           large classifier system (Seifart 2005, on Miraña).
+           Thiesen's grammar and dictionary; the DoBeS Bora
+           documentation (Seifart). Consumer: the held northern Peru
+           wordlist (156 forms)"
+
+  bmr:
+    name: Muinane
+    parent: sai-bor
+    glottocode: muin1242
+    note: "ISO 639-3 bmr (Muinane, not the Huitotoan Nonuya-Muinane
+           of the same region); Wiktionary bmr (family sai-bor);
+           Glottolog muin1242. A small language of the middle Caquetá
+           in Colombia, described by Walton and Walton and the basis, with Bora, of the Proto-Bora-Muinane
+           reconstruction. Consumer: the held northern Peru wordlist
+           (157 forms)"
+
+  sai-cah:
+    name: Cahuapanan
+    kind: family
+    glottocode: cahu1265
+    note: "Wiktionary family code sai-cah; no ISO 639-5 code;
+           Glottolog cahu1265. Two languages of the Peruvian lowlands
+           between the Marañón and Huallaga (Loreto, Alto Amazonas):
+           Shiwilu (Jebero) and Shawi (Chayahuita), descendants of the
+           peoples gathered into the Jesuit reductions of Maynas in
+           the 17th c. Wider links are claims; a root"
+
+  jeb:
+    name: Shiwilu
+    parent: sai-cah
+    glottocode: jebe1250
+    note: "ISO 639-3 jeb (reference name Jebero); Wiktionary jeb
+           (family sai-cah); Glottolog jebe1250. The language of
+           Jeberos, a mission town of the 17th c. in Loreto, now with
+           very few elderly speakers and a revival programme;
+           documented by Valenzuela (with Careajano, Guerra, Inuma and
+           Lachuma, Diccionario Shiwilu-Castellano, 2012). Consumer:
+           the held northern Peru wordlist (178 forms)"
+
+  cbt:
+    name: Shawi
+    parent: sai-cah
+    glottocode: chay1248
+    note: "ISO 639-3 cbt (reference name Chayahuita); Wiktionary cbt
+           (family sai-cah); Glottolog chay1248. The larger
+           Cahuapanan language, spoken along the Paranapura, Cahuapanas
+           and Sillay rivers of Alto Amazonas by some twenty thousand
+           people. Consumer: the held northern Peru wordlist (from the
+           sound-symbolism dataset of Erben Johansson et al.; 130
+           forms)"
+
+  sai-jiv:
+    name: Chicham (Jivaroan)
+    kind: family
+    glottocode: jiva1245
+    note: "Wiktionary family code sai-jiv (Jivaroan); no ISO 639-5
+           code; Glottolog jiva1245 'Chicham', the name the speakers'
+           own word for 'language' gives the family and the one recent
+           scholarship prefers over the colonial 'Jívaro'. Four close
+           languages on both sides of the Peru–Ecuador border, in the
+           foothills of the Andes and the Marañón, Santiago, Morona and
+           Pastaza basins: Shuar, Achuar-Shiwiar, Wampis and Awajún,
+           Glottolog grouping the first three as Shuaric. Links to
+           Candoshi (cbu) or to Arawakan are claims, no edge"
+
+  acu:
+    name: Achuar-Shiwiar
+    parent: sai-jiv
+    glottocode: achu1248
+    note: "ISO 639-3 acu; Wiktionary acu (family sai-jiv); Glottolog
+           achu1248 under Chicham > Shuaric. Spoken on the Pastaza,
+           Corrientes and Huasaga rivers of Peru and Ecuador; Shiwiar
+           (Kohlberger's grammar, 2020) is its Ecuadorian variety.
+           Dictionary: Fast, Fast and Fast (Diccionario
+           Achuar-Shiwiar–Castellano, 2008). Consumer: the held
+           northern Peru wordlist (230 forms)"
+
+  hub:
+    name: Wampis
+    parent: sai-jiv
+    glottocode: huam1247
+    note: "ISO 639-3 hub (reference name Huambisa); Wiktionary hub
+           (family sai-jiv); Glottolog huam1247 under Chicham > Shuaric.
+           Spoken on the Santiago and Morona rivers in Peru, the
+           Wampis Nation having declared its territorial autonomy in
+           2015. Described by Peña (A Grammar of Wampis, 2015).
+           Consumer: the held northern Peru wordlist (Peña's fieldwork,
+           2023; 216 forms)"
+
+  jiv:
+    name: Shuar
+    parent: sai-jiv
+    glottocode: shua1257
+    note: "ISO 639-3 jiv (reference name Shuar); Wiktionary jiv
+           (family sai-jiv); Glottolog shua1257 under Chicham >
+           Shuaric. The largest Chicham language, spoken in the
+           Ecuadorian provinces of Morona-Santiago and Zamora-Chinchipe,
+           with a bilingual radio-school network since the 1970s.
+           Dictionary: Pellizzaro and Náwech (Chicham: Diccionario
+           Shuar-Castellano, 2005); Saad's sketch grammar (2014).
+           Consumer: the held northern Peru wordlist (229 forms)"
+
+  agr:
+    name: Awajún
+    parent: sai-jiv
+    glottocode: agua1253
+    note: "ISO 639-3 agr (reference name Aguaruna); Wiktionary agr
+           (family sai-jiv); Glottolog agua1253. Spoken in Amazonas,
+           Cajamarca and San Martín in Peru along the Marañón and its
+           tributaries by some fifty thousand people. Described by
+           Overall (A Grammar of Aguaruna, 2007); dictionary by Paati
+           et al. (2020). Consumer: the held northern Peru wordlist
+           (218 forms)"
+
+  sai-wit:
+    name: Huitotoan
+    kind: family
+    glottocode: huit1251
+    note: "Wiktionary family code sai-wit (Witotoan, aliases
+           Huitotoan, Uitotoan); no ISO 639-5 code; Glottolog
+           huit1251. The languages of the Caraparaná, Igaraparaná,
+           Putumayo and Caquetá in Colombia and Peru: the Witoto
+           cluster (Murui, Minica, Nüpode), Ocaina and Nonuya, with
+           the extinct Coeruna and Andoquero known from 19th-c. word
+           lists. The rubber boom of the Putumayo (1900–1912) killed
+           and scattered its peoples; many now live in Peru. Glottolog
+           subgroups Nuclear Witotoan (prose). The Bora–Witotoan union
+           is not upheld (see sai-bor)"
+
+  oca:
+    name: Ocaina
+    parent: sai-wit
+    glottocode: ocai1244
+    note: "ISO 639-3 oca; Wiktionary oca (family sai-wit); Glottolog
+           ocai1244 under Huitotoan > Nonuya-Ocaina. A nearly extinct
+           language of the Ampiyacu and Yaguasyacu in Peru and of the
+           Igaraparaná in Colombia, described by Leach. Consumer: the
+           held northern Peru wordlist (252 forms)"
+
+  hto:
+    name: Minica Huitoto
+    parent: sai-wit
+    glottocode: mini1256
+    note: "ISO 639-3 hto; Wiktionary hto (family sai-wit); Glottolog
+           mini1256 under Huitotoan > Nuclear Witotoan > Minica-Murui.
+           The Witoto of the Igaraparaná (Colombia), described by
+           Petersen de Piñeros. Consumer: the held northern Peru
+           wordlist (222 forms)"
+
+  huu:
+    name: Murui Huitoto
+    parent: sai-wit
+    glottocode: muru1274
+    note: "ISO 639-3 huu; Wiktionary huu (family sai-wit); Glottolog
+           muru1274 under Huitotoan > Nuclear Witotoan > Minica-Murui.
+           The largest Witoto variety, spoken on the Caraparaná and
+           Putumayo (Colombia) and the Ampiyacu and Napo (Peru);
+           described by Minor and Minor and by Wojtylak (A Grammar of
+           Murui, 2017/2020). Consumer: the held northern Peru wordlist
+           (210 forms)"
+
+  hux:
+    name: Nüpode Huitoto
+    parent: sai-wit
+    glottocode: nupo1240
+    note: "ISO 639-3 hux; Wiktionary hux (family sai-wit); Glottolog
+           nupo1240. The Witoto of the Ampiyacu in Peru, descendants of
+           groups moved from the Putumayo in the rubber era. Consumer:
+           the held northern Peru wordlist (206 forms)"
+
+  sai-coe:
+    name: Coeruna
+    parent: sai-wit
+    glottocode: coer1236
+    note: "No ISO 639-3 code; Wiktionary sai-coe (family sai-wit);
+           Glottolog coer1236. An extinct language of the lower Japurá
+           in Brazil, known only from the word list in Martius's
+           Wörtersammlung Brasilianischer Sprachen (1867), from his
+           travels with Spix (1817–20). Consumer: the held northern Peru
+           wordlist (60 forms)"
+
+  sai-and:
+    name: Andoquero
+    parent: sai-wit
+    glottocode: ando1254
+    note: "No ISO 639-3 code; Wiktionary sai-and (family sai-wit, not
+           Andoque, cbc); Glottolog ando1254. An extinct language of the
+           Caquetá–Japurá, known from 19th-c. word lists; the held
+           wordlist takes Martius's 'Miranha Carapana-Tapuya' list
+           (1867) as Andoquero. Consumer: the held northern Peru
+           wordlist (65 forms)"
+
+  sai-pey:
+    name: Peba-Yaguan
+    kind: family
+    glottocode: peba1241
+    note: "Wiktionary family code sai-pey (Peba-Yaguan); no ISO 639-5
+           code; Glottolog peba1241 'Peba-Yagua'. Yagua, the only
+           living member, and the extinct Yameo and Peba of the
+           Amazon between the Napo and the Putumayo, Glottolog
+           grouping the latter two as Peba-Yameo. Kaufman's Saparo-
+           Yawan union with Zaparoan is a claim, no edge"
+
+  yad:
+    name: Yagua
+    parent: sai-pey
+    glottocode: yagu1244
+    note: "ISO 639-3 yad; Wiktionary yad (family sai-pey); Glottolog
+           yagu1244. Spoken along the Amazon and its tributaries in
+           Loreto (Peru) and on the Colombian border by a few thousand
+           people. Described by Payne and Payne (1990) and Powlison
+           (dictionary). Consumer: the held northern Peru wordlist
+           (Gonzales's fieldwork, 2023; 187 forms)"
+
+  yme:
+    name: Yameo
+    parent: sai-pey
+    glottocode: yame1242
+    note: "ISO 639-3 yme (extinct); Wiktionary yme (family sai-pey);
+           Glottolog yame1242 under Peba-Yagua > Peba-Yameo. A language
+           of the Amazon around the mouth of the Nanay, gathered into the
+           Maynas missions in the 18th c. and extinct in the 20th;
+           known from mission and travellers' records and Tessmann's
+           list (1930). Consumer: the held northern Peru wordlist
+           (55 forms)"
+
+  sai-peb:
+    name: Peba
+    parent: sai-pey
+    glottocode: peba1243
+    note: "No ISO 639-3 code; Wiktionary sai-peb (family sai-pey);
+           Glottolog peba1243 under Peba-Yameo. The extinct language of
+           the Peba of the Amazon near the town of Pebas (Loreto),
+           known from Martius's list (1867). Consumer: the held northern
+           Peru wordlist (37 forms)"
+
+  sai-tyu:
+    name: Ticuna-Yuri
+    kind: family
+    glottocode: ticu1244
+    note: "Wiktionary family code sai-tyu; no ISO 639-5 code;
+           Glottolog ticu1244. Ticuna, long counted an isolate, and the
+           extinct Yuri of the Japurá–Putumayo, whose relationship
+           Carvalho demonstrated from the 19th-c. Yuri word lists
+           (2009). Wider links (Ticuna–Yuri–Carabayo) are claims"
+
+  tca:
+    name: Ticuna
+    parent: sai-tyu
+    glottocode: ticu1245
+    note: "ISO 639-3 tca (Tikuna); Wiktionary tca (family sai-tyu);
+           Glottolog ticu1245. The most widely spoken indigenous
+           language of the Amazon on the Brazil–Peru–Colombia border
+           (the upper Solimões), with tens of thousands of speakers and
+           a rich tonal system; described by Montes Rodríguez and by
+           Bertet (Aspects of Tikuna Grammar, 2020). Consumer: the held
+           northern Peru wordlist (129 forms)"
+
+  sai-yri:
+    name: Yuri
+    parent: sai-tyu
+    glottocode: juri1235
+    note: "No ISO 639-3 code; Wiktionary sai-yri (family sai-tyu);
+           Glottolog juri1235 'Juri'. The extinct language of the Yuri
+           between the Japurá and the Putumayo, recorded by Spix and
+           Martius (1820; Martius 1867); the uncontacted Carabayo of
+           the Puré river may speak a related language (Seifart and
+           Echeverri 2014). Consumer: the held northern
+           Peru wordlist (150 forms)"
+
+  sai-zap:
+    name: Zaparoan
+    kind: family
+    glottocode: zapa1251
+    note: "Wiktionary family code sai-zap; no ISO 639-5 code; Glottolog
+           zapa1251. Languages of the Ecuadorian and Peruvian lowlands
+           between the Napo and the Pastaza, all now extinct or with
+           few elderly speakers: Záparo, Andoa, Arabela, Iquito and
+           extinct relatives known from mission lists, Glottolog
+           grouping Iquito with Arabela and Andoa (Iquito-Arabela).
+           Wider links (Saparo-Yawan) are claims"
+
+  anb:
+    name: Andoa
+    parent: sai-zap
+    glottocode: ando1255
+    note: "ISO 639-3 anb (extinct); Wiktionary anb (family sai-zap);
+           Glottolog ando1255. The language of the old mission of
+           Andoas on the Pastaza, shifted to Quechua by the 20th c.;
+           gathered from remembered words into a community booklet by
+           Michael, Beier, Escamilla and Piqueras-Brunet (Katsakáti,
+           2009). Consumer: the held northern Peru wordlist (36 forms)"
+
+  zro:
+    name: Záparo
+    parent: sai-zap
+    glottocode: zapa1253
+    note: "ISO 639-3 zro; Wiktionary zro (family sai-zap); Glottolog
+           zapa1253. The Sápara language of the Ecuadorian Amazon
+           (Pastaza), with a handful of elderly speakers; the oral
+           heritage of the Zápara was proclaimed by UNESCO in 2001.
+           Dictionary: Beier, Bowser, Michael and Wauters (2014).
+           Consumer: the held northern Peru wordlist (141 forms)"
+
+  iqu:
+    name: Iquito
+    parent: sai-zap
+    glottocode: iqui1243
+    note: "ISO 639-3 iqu; Wiktionary iqu (family sai-zap); Glottolog
+           iqui1243 under Zaparoan > Iquito-Arabela. Spoken by a few
+           elderly people of San Antonio de Pintuyacu (Loreto);
+           documented by the Iquito Language Documentation Project
+           (Michael, Beier et al.; Diccionario iquito–castellano,
+           2022). Consumer: the held northern Peru wordlist (194
+           forms)"
+
+  arl:
+    name: Arabela
+    parent: sai-zap
+    glottocode: arab1268
+    note: "ISO 639-3 arl; Wiktionary arl (family sai-zap); Glottolog
+           arab1268. Spoken on the Arabela river, a tributary of the
+           Curaray (Loreto), by few speakers; described by Rich.
+           Consumer: the held northern Peru wordlist (135 forms)"
+
+  ura:
+    name: Urarina
+    glottocode: urar1246
+    note: "ISO 639-3 ura; Wiktionary ura (no family: isolate);
+           Glottolog urar1246, an isolate. Spoken on the Chambira,
+           Urituyacu and Corrientes rivers of Loreto by a few thousand
+           people; object–verb–subject order, rare in the world.
+           Described by Olawsky (A Grammar of Urarina, 2006). Proposed
+           links are claims, no edge. Consumer: the held northern Peru
+           wordlist (Peña's fieldwork, 2023; 185 forms)"
+
+  omu:
+    name: Omurano
+    glottocode: omur1241
+    note: "ISO 639-3 omu (extinct); Wiktionary omu (isolate);
+           Glottolog omur1241, an isolate. The language of the Omurano
+           of the Urituyacu, near the Urarina, known from
+           Tessmann's list (1930) and a few later notes; extinct in the
+           20th c. Its link with Taushiro and Urarina is weighed by
+           O'Hagan and by de Carvalho, unproven. Consumer: the held
+           northern Peru wordlist (60 forms)"
+
+  ash:
+    name: Aewa (Tequiraca)
+    glottocode: abis1238
+    note: "ISO 639-3 ash (reference name Abishira, extinct);
+           Wiktionary ash (Abishira, unclassified); Glottolog abis1238
+           'Aewa'. The language of the Tequiraca (Auishiri) of the
+           Napo–Curaray region, known from little beyond Tessmann's list
+           (1930).
+           Kaufman's Tequiraca-Canichana family (1994) is a claim, no
+           edge. Consumer: the held northern Peru wordlist (18 forms)"
+
+  caz:
+    name: Canichana
+    glottocode: cani1243
+    note: "ISO 639-3 caz (extinct); Wiktionary caz (disputed:
+           isolate or Kaufman's Tequiraca-Canichana); Glottolog
+           cani1243, an isolate. A language of the Llanos de Mojos in
+           the Bolivian Beni, gathered into the Jesuit mission of San
+           Pedro in the 17th–18th c. and extinct in the 20th; surveyed
+           by Crevels (2012). Consumer: the held northern Peru
+           wordlist, which takes it as a comparison point (87 forms)"
+
+  auc:
+    name: Waorani
+    glottocode: waor1240
+    note: "ISO 639-3 auc (Huaorani); Wiktionary auc (isolate);
+           Glottolog waor1240, an isolate; the held wordlist
+           names it Sabela, after Glottolog's older name. The language of the Waorani of the
+           Ecuadorian Amazon between the Napo and the Curaray, first
+           peacefully contacted in 1958; some two thousand speakers.
+           Described by Peeke (1973) and Saint and Pike. A Yaruro link
+           is a claim. Consumer: the held northern Peru wordlist (137
+           forms)"
+
+  cbu:
+    name: Candoshi-Shapra
+    glottocode: cand1248
+    note: "ISO 639-3 cbu; Wiktionary cbu (disputed: isolate, or linked
+           to extinct Chirino); Glottolog cand1248, an isolate. Spoken
+           on the Pastaza, Huitoyacu and Morona rivers of Loreto by a
+           few thousand people. Links to Chicham, Arawakan (Jolkesky's
+           Macro-Arawakan) or Kaufman's Saparo-Yawan are claims, no
+           edge. Consumer: the held northern Peru wordlist (111 forms)"
+
+  myr:
+    name: Muniche
+    glottocode: muni1258
+    note: "ISO 639-3 myr; Wiktionary myr (isolate); Glottolog
+           muni1258, an isolate. The language of the village of
+           Munichis near Yurimaguas on the Paranapura (Loreto), with a
+           few elderly rememberers at most. Consumer: the held northern
+           Peru wordlist (118 forms)"
+
+  trr:
+    name: Taushiro
+    glottocode: taus1253
+    note: "ISO 639-3 trr; Wiktionary trr (isolate); Glottolog
+           taus1253, an isolate. The language of the Taushiro of the
+           Tigre river basin (Loreto), its last fluent speaker Amadeo
+           García García in the 2010s. A link with Omurano is weighed
+           in the literature, unproven, no edge. Consumer: the held
+           northern Peru wordlist (111 forms)"
+
+  hib:
+    name: Hibito
+    glottocode: hibi1243
+    note: "ISO 639-3 hib (extinct); Wiktionary hib (unclassified);
+           Glottolog hibi1243 under the Hibito-Cholon family
+           (hibi1242), which has no ISO 639-5 or Wiktionary code: the
+           sister Cholón (cht; Pedro de la Mata's Arte de la lengua
+           cholona, 1748; Alexander-Bakkerus 2005) is unminted, no
+           consumer, and the family stays prose, the edge omitted. A
+           language of the Huallaga valley (San Martín), missionized
+           by the Franciscans in the 17th c.; known from mission notes
+           and from Tessmann's 'Chibito' list (1930). Consumer: the
+           held northern Peru wordlist (Tessmann's list, 20 forms)"
 
   # ── Mayan ───────────────────────────────────────────────────────────────
   # Tree verified 2026-12-11 against Glottolog (maya1287 and its newick

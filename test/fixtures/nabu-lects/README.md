@@ -7,6 +7,21 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-12-24 (twenty-second cut)** — the 2026-12-24 entry,
+  held codes without nodes: kw:late Late Cornish; tr Turkish (parent
+  ota); pox Polabian, zlw-pom Pomeranian with csb Kashubian and zlw-slv
+  Slovincian; kpy Koryak; the Nivkh varieties niv/amur, niv/sakh and
+  niv/schm; the stages afa:pro, sem:pro, aav:pro, alg:pro, awd:pro and
+  sai-bor:pro; aql Algic and alg Algonquian; wba Warao; the northern
+  Peru families and isolates; tsz re-read as the whole Purépecha
+  language; codemap rows tur → tr, se → sme, pua → tsz, de-ear →
+  de:early and the proto-code aliases. 453 → 504 anchors, 232 → 239
+  stages, 67 → 70 varieties, 349 → 360 codemap rows. Copied verbatim
+  from canonical/nabu-lects (commit `0be2e2893dfa`, `main`).
+  `lects.yml` 566,749 B, sha256
+  `8299c985a9c2e748e78e8e2e361e096e4d6524dc9daf94b422da441019355699`;
+  `codemap.yml` 25,192 B, sha256
+  `c0d776a6afc131eb169e68d7a7a7a57b09862a1ae25291df6b34b0942a6f2155`.
 - **Retrieved 2026-12-23 (twenty-first cut)** — the 2026-12-23 Baltic
   German entry: the variety de/balt under German (Baltendeutsch, the
   German of Estland, Livland and Kurland; composes with the stages, so a
