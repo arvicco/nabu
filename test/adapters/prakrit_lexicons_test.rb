@@ -35,11 +35,11 @@ class PrakritLexiconsTest < Minitest::Test
     assert_equal :git, Nabu::Adapters::PrakritLexicons.remote_probe_strategy
   end
 
-  def test_registry_row_exists_unwired
+  def test_registry_row_is_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["prakrit-lexicons"] || flunk("config/sources/ must register prakrit-lexicons")
     assert_equal Nabu::Adapters::PrakritLexicons, entry.adapter_class
-    refute entry.wired, "unwired until the first real sync is verified"
+    assert entry.wired, "wired after the verified first sync"
     assert_equal "manual", entry.sync_policy
   end
 

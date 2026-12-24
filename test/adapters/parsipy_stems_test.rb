@@ -26,11 +26,11 @@ class ParsipyStemsTest < Minitest::Test
     assert_equal :dictionary, Nabu::Adapters::ParsipyStems.content_kind
   end
 
-  def test_registry_row_exists_unwired
+  def test_registry_row_is_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["parsipy-stems"] || flunk("config/sources/ must register parsipy-stems")
     assert_equal Nabu::Adapters::ParsipyStems, entry.adapter_class
-    refute entry.wired
+    assert entry.wired, "wired after the verified first sync"
   end
 
   def test_discover_yields_both_shelves_on_the_one_file

@@ -60,12 +60,12 @@ class JennerKhmerTest < Minitest::Test
     assert_equal :dictionary, KLASS.content_kind
   end
 
-  def test_registry_row_is_unwired_manual_on_the_southeast_asian_desk
+  def test_registry_row_is_wired_manual_on_the_southeast_asian_desk
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     row = registry["jenner-khmer"]
     refute_nil row, "config/sources/ must register jenner-khmer"
     assert_equal KLASS, row.adapter_class
-    refute row.wired, "wired: false until the first real sync is verified"
+    assert row.wired, "wired after the verified first sync"
     assert_equal "manual", row.sync_policy
   end
 

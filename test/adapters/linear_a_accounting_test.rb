@@ -40,10 +40,10 @@ class LinearAAccountingTest < Minitest::Test
     assert_match(/Goi/, manifest.credit)
   end
 
-  def test_registry_row_is_unwired_manual_on_the_epigraphy_axis
+  def test_registry_row_is_wired_manual_on_the_epigraphy_axis
     entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))["linear-a-accounting"]
     refute_nil entry
-    refute entry.wired
+    assert entry.wired, "wired after the verified first sync"
     assert_equal "manual", entry.sync_policy
     assert_instance_of ADAPTER, entry.build_adapter
   end

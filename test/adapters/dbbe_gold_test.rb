@@ -15,11 +15,11 @@ module Adapters
 
     def registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
 
-    def test_registry_carries_an_unwired_module_row_on_dbbe
+    def test_registry_carries_a_wired_module_row_on_dbbe
       entry = registry["dbbe-gold"]
       refute_nil entry
       assert entry.feature_module?, "an annotation layer mints no documents: kind module"
-      refute entry.wired
+      assert entry.wired, "wired after the verified first fetch"
       assert_equal "manual", entry.sync_policy
       assert_equal %w[dbbe], entry.requires
       assert_instance_of ADAPTER, entry.build_adapter

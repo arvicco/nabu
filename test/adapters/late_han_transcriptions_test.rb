@@ -27,11 +27,11 @@ class LateHanTranscriptionsTest < Minitest::Test
     assert_equal :dictionary, Nabu::Adapters::LateHanTranscriptions.content_kind
   end
 
-  def test_registry_row_exists_unwired
+  def test_registry_row_is_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["late-han-transcriptions"] || flunk("config/sources/ must register late-han-transcriptions")
     assert_equal Nabu::Adapters::LateHanTranscriptions, entry.adapter_class
-    refute entry.wired
+    assert entry.wired, "wired after the verified first sync"
   end
 
   def test_one_entry_per_row_keyed_by_translator_and_chinese

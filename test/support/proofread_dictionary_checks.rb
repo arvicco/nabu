@@ -164,12 +164,12 @@ module ProofreadDictionaryChecks
     assert_equal proofread_entry_count, urns.size
   end
 
-  def test_registry_row_exists_unwired_with_manual_sync_policy
+  def test_registry_row_is_wired_with_manual_sync_policy
     entry = Nabu::SourceRegistry.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "sources"))[proofread_slug]
     refute_nil entry, "config/sources/ registers #{proofread_slug}"
     assert_equal proofread_adapter_class, entry.adapter_class
     assert_equal "manual", entry.sync_policy
-    refute entry.wired
+    assert entry.wired, "wired after the verified first sync"
   end
 
   # A copy of the fixture tree with +n+'s envelope (and its index row)
