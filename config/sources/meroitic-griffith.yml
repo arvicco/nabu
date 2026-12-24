@@ -1,4 +1,4 @@
-meroitic-griffith:   # 02-sources row 698
+meroitic-griffith:   # 02-sources row 709
   adapter: Nabu::Adapters::MeroiticGriffith
   adopted: "2026-12-24"
   # egyptian: the Meroitic of the Kushite kingdom beside its Egyptian and

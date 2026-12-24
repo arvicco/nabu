@@ -237,11 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 395, lect.size,
-    assert_equal 392, lect.size,
-    assert_equal 393, lect.size,
-    assert_equal 392, lect.size,
-    assert_equal 393, lect.size,
+    assert_equal 399, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -710,13 +706,11 @@ class PosturesTest < Minitest::Test
                  "etrulab ADDED — identity (ett, lat for the Latin epitaphs): 391→392; " \
                  "linear-a-accounting ADDED — identity eng (the edition's English records): 392→393; " \
                  "llyfr-ancr ADDED — identity wlm: 393→394; " \
-                 "gutorglyn ADDED — identity wlm: 394→395"
-                 "meroitic-griffith ADDED — identity xmr: 391→392"
-                 "meroitic-griffith ADDED — identity xmr: 391→392; " \
-                 "engishiki ADDED — codemap (kanbun, lzh → zho/lit): 392→393"
-                 "titus-old-church-slavonic ADDED — identity chu (the Kiev and Prague leaves): 391→392"
-                 "titus-old-church-slavonic ADDED — identity chu (the Kiev and Prague leaves): 391→392; " \
-                 "alim ADDED — dates (bare lat; the charters' years, the works' centuries → lat:med): 392→393"
+                 "gutorglyn ADDED — identity wlm: 394→395; " \
+                 "meroitic-griffith ADDED — identity xmr: 395→396; " \
+                 "engishiki ADDED — codemap (kanbun, lzh → zho/lit): 396→397; " \
+                 "titus-old-church-slavonic ADDED — identity chu (the Kiev and Prague leaves): 397→398; " \
+                 "alim ADDED — dates (bare lat; the charters' years, the works' centuries → lat:med): 398→399"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -991,14 +985,12 @@ class PosturesTest < Minitest::Test
     # linear-a-accounting joins identity (eng, the edition's English records): 274→275.
     # llyfr-ancr joins identity (wlm, Middle Welsh): 275→276.
     # gutorglyn joins identity (wlm, fifteenth-century verse): 276→277.
-    assert_equal({ "dates" => 57, "codemap" => 59, "identity" => 277, "pending" => 2 }, by_posture)
-    # meroitic-griffith joins identity (xmr, the registry anchor): 273→274.
+    # meroitic-griffith joins identity (xmr, the registry anchor): 277→278.
     # engishiki joins codemap (lzh → zho/lit, the kanripo precedent): 59→60.
-    assert_equal({ "dates" => 57, "codemap" => 60, "identity" => 274, "pending" => 2 }, by_posture)
     # titus-old-church-slavonic joins identity (bare chu; the Prague leaves'
     # Czech recension unminted, declared coarse): 273→274.
     # alim joins dates (bare lat; the charters' own years and the works'
     # centuries band onto lat:med): 57→58.
-    assert_equal({ "dates" => 58, "codemap" => 59, "identity" => 274, "pending" => 2 }, by_posture)
+    assert_equal({ "dates" => 58, "codemap" => 60, "identity" => 279, "pending" => 2 }, by_posture)
   end
 end

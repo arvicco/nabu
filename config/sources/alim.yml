@@ -1,4 +1,4 @@
-alim:   # 02-sources row 699
+alim:   # 02-sources row 712
   adapter: Nabu::Adapters::Alim
   adopted: "2026-12-24"
   axes: [romance]   # the Latin of medieval Italy, beside llct1's Tuscan charters

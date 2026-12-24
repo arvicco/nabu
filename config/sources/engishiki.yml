@@ -1,4 +1,4 @@
-engishiki:   # 02-sources row 699
+engishiki:   # 02-sources row 710
   adapter: Nabu::Adapters::Engishiki
   adopted: "2026-12-24"
   cjk_index: true   # the CJK bigram substring lane: kanbun and modern Japanese
