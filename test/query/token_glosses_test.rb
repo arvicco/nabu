@@ -12,7 +12,11 @@ module Query
     TG = Nabu::Query::TokenGlosses
 
     def test_registry_names_each_sources_gloss_field
-      assert_equal %w[achemenet aes bhsa ceipom macula-greek rea tlhdig], TG::FIELDS.keys.sort
+      assert_equal %w[achemenet aes bhsa bialek-annals ceipom macula-greek rea tlhdig], TG::FIELDS.keys.sort
+      # The Old Tibetan Annals' English word gloss (the real fixture token).
+      annals = { "token" => "ɣkhus", "lemma" => "འཁུས", "gloss" => "to revolt", "pos" => "V" }
+      assert_equal "to revolt", TG.gloss(annals, source: "bialek-annals")
+      assert_equal "en", TG::FIELDS.fetch("bialek-annals").language
       assert_equal "gloss", TG::FIELDS.fetch("rea").key
       assert_equal "de", TG::FIELDS.fetch("rea").language
       assert_equal "gloss", TG::FIELDS.fetch("bhsa").key

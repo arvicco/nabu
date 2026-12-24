@@ -27,6 +27,17 @@ class TranslationKeysTest < Minitest::Test
                  Keys.layers(annotations, Keys.specs_for("ud"))
   end
 
+  # The Old Tibetan Annals carry their sentence translations as a LIST (one
+  # per sentence beginning on the line): one layer, space-joined. The text
+  # is the real fixture line 1's.
+  def test_a_list_valued_translation_is_one_layer
+    sentences = ["[---] revolted. Therefore, [at] Sñiṅ-druṅ [---].", "The Sum-pa also [---] the borders."]
+    assert_equal [["translation", sentences.join(" ")]],
+                 Keys.layers({ "translation" => sentences }, Keys.specs_for("bialek-annals"))
+    assert_empty Keys.layers({ "translation" => sentences }, Keys.specs_for("corph")),
+                 "a source not declared list-valued keeps reading strings only"
+  end
+
   def test_letterless_values_and_declared_placeholders_mint_nothing
     assert_empty Keys.layers({ "translation" => "..." }, Keys.specs_for("coptic-scriptorium"))
     assert_empty Keys.layers({ "gloss" => " |  | " }, Keys.specs_for("aclt"))

@@ -108,9 +108,11 @@ module Nabu
     # (the ATF "tr" lane keyed by language code; the CoNLL-U sentence-
     # comment "translations" whitelist) — every sub-key is a layer except
     # +exclude+d ones. +reject+: a placeholder pattern whose matches mint
-    # nothing (upstream's "still to translate" markers).
-    Spec = Data.define(:key, :nested, :exclude, :reject) do
-      def initialize(key:, nested: false, exclude: [].freeze, reject: nil) = super
+    # nothing (upstream's "still to translate" markers). +list+: the value
+    # is an array of translation strings (one per sentence beginning on the
+    # passage), read as one layer, space-joined.
+    Spec = Data.define(:key, :nested, :exclude, :reject, :list) do
+      def initialize(key:, nested: false, exclude: [].freeze, reject: nil, list: false) = super
     end
 
     # "[nog vertalen]" (331 live), "[nog te vertalen]", "[nog toevoegen]",
@@ -124,6 +126,7 @@ module Nabu
 
     REGISTRY = {
       "aclt" => [Spec.new(key: "gloss")],
+      "bialek-annals" => [Spec.new(key: "translation", list: true)],
       "cdli" => [ATF_TR],
       "coptic-scriptorium" => %w[translation translation_ar translation_de translation_horner]
                               .map { |key| Spec.new(key: key) },
@@ -203,6 +206,7 @@ module Nabu
           layer("#{spec.key}.#{sub}", text, spec)
         end
       else
+        value = value.grep(String).join(" ") if spec.list && value.is_a?(Array)
         [layer(spec.key, value, spec)].compact
       end
     end
