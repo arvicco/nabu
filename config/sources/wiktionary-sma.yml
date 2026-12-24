@@ -1,4 +1,4 @@
-wiktionary-sma:   # 02-sources row 688
+wiktionary-sma:   # 02-sources row 693
   adapter: Nabu::Adapters::WiktionarySma
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split

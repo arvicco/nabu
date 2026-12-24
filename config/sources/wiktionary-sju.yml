@@ -1,4 +1,4 @@
-wiktionary-sju:   # 02-sources row 689
+wiktionary-sju:   # 02-sources row 694
   adapter: Nabu::Adapters::WiktionarySju
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split

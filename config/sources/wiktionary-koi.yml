@@ -1,4 +1,4 @@
-wiktionary-koi:   # 02-sources row 686
+wiktionary-koi:   # 02-sources row 691
   adapter: Nabu::Adapters::WiktionaryKoi
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split

@@ -1,4 +1,4 @@
-wiktionary-olo:   # 02-sources row 685
+wiktionary-olo:   # 02-sources row 690
   adapter: Nabu::Adapters::WiktionaryOlo
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split

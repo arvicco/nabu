@@ -1,4 +1,4 @@
-wiktionary-mrj:   # 02-sources row 690
+wiktionary-mrj:   # 02-sources row 695
   adapter: Nabu::Adapters::WiktionaryMrj
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split

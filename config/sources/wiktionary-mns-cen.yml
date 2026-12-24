@@ -1,4 +1,4 @@
-wiktionary-mns-cen:   # 02-sources row 687
+wiktionary-mns-cen:   # 02-sources row 692
   adapter: Nabu::Adapters::WiktionaryMnsCen
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split
