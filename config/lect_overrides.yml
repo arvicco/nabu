@@ -1070,3 +1070,15 @@ sources:
     # straddling Turkish Garshuni skip by rule, named per document.
     ota-Syrc: { lect: "ota~syrc", tier: certain }
     tr-Syrc: { lect: "tr~syrc", tier: certain }
+  bl-syriac-manuscripts:
+    # The British Library's Syriac manuscripts (the Digital Wright): every
+    # quotation tag on a held node — syc for every syr tag (Estrangela,
+    # Serto, East Syriac and Melkite on the script annotation), ara-Syrc for
+    # Garshuni (→ ara~syrc by the codemap), the description languages on
+    # Syriac-script text as syc. Turkish in Syriac script (tr-Syrc, tr-Syrn:
+    # one quotation today, Add. 25,876) is Ottoman Turkish: Wright
+    # catalogued the collection in 1870–72, before the 1928 alphabet law
+    # the registry's tr note sets as the seam, so the adapter tags it
+    # ota-Syrc and this row puts it on ota~syrc. Tier certain. Declared
+    # coarse: no stages.
+    ota-Syrc: { lect: "ota~syrc", tier: certain }

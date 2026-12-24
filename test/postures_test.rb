@@ -726,7 +726,8 @@ class PosturesTest < Minitest::Test
                  "kw-wikisource RETIRED (machine-postured by the kw → kw:late override): 403→402; " \
                  "nivkh-corpus RETIRED (machine-postured by the niv-dialect rule): 402→401; " \
                  "hmml-reading-room RETIRED (machine-postured by its ota-Syrc / tr-Syrc " \
-                 "override rows): 401→400"
+                 "override rows): 401→400; " \
+                 "bl-syriac-manuscripts RETIRED (machine-postured by its ota-Syrc override row): 400→399"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1023,6 +1024,8 @@ class PosturesTest < Minitest::Test
     # rule onto the three Nivkh varieties): 285→284.
     # hmml-reading-room leaves identity (machine-postured by the ota-Syrc
     # and tr-Syrc override rows of its Turkish Garshuni items): 284→283.
-    assert_equal({ "dates" => 57, "codemap" => 59, "identity" => 283, "pending" => 1 }, by_posture)
+    # bl-syriac-manuscripts leaves identity (machine-postured by the
+    # ota-Syrc override row of its Turkish Garshuni quotation): 283→282.
+    assert_equal({ "dates" => 57, "codemap" => 59, "identity" => 282, "pending" => 1 }, by_posture)
   end
 end
