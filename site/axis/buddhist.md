@@ -13,9 +13,9 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these nineteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
 | `bdrc-transcriptions` | texts | open | wired · manual | 1,160 docs / 99,571 passages |
 | `bhsd` | dictionary | nc | wired · manual | 17,839 entries |
@@ -30,18 +30,19 @@ A source wears every desk it serves — these nineteen answer this desk. Holding
 | `mitra-parallel` | texts | nc | wired · frozen | 16,172 docs / 3,381,310 passages |
 | `mvp` | dictionary | open | wired · manual | 9,379 entries |
 | `osbct` | texts | nc | wired · frozen | 118 docs / 89,512 passages |
+| `pali-canon-lemmas` | feature module | nc | not yet wired | lemma layer — DPD lemmas and gold judgments on the SuttaCentral Pāli canon |
 | `ptg` | dictionary | attribution | wired · manual | 4,276 entries |
 | `pts-ped` | dictionary | nc | wired · frozen | 15,654 entries |
 | `rkts-kanjur` | texts | attribution | wired · manual | 1,914 docs / 1,182,652 passages |
 | `sarit` | texts | attribution | wired · manual | 83 docs / 346,313 passages |
-| `suttacentral` | texts | open | wired · auto | 12,399 docs / 699,639 passages |
+| `suttacentral` | texts | open | wired · auto | 12,409 docs / 700,022 passages |
 | `tipitaka-lk` | texts | research_private | wired · auto | 563 docs / 456,965 passages |
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `pli` 113,108 · `xct` 72,766 · `san` 32,115 · `lzh` 11,962 · `eng` 7,152 · `san-Latn` 1,249 · `cmg` 1,069 · `mnc` 1,068 · `en` 389 · `cmn` 279 … and 8 more (`nabu axis buddhist` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `pli` 113,108 · `xct` 72,766 · `san` 32,115 · `lzh` 11,962 · `eng` 7,162 · `san-Latn` 1,249 · `cmg` 1,069 · `mnc` 1,068 · `en` 389 · `cmn` 279 … and 8 more (`nabu axis buddhist` lists all).
 
-**Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 23 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `por` 142 · `ita` 74 … and 1 more (`nabu axis buddhist` lists all).
+**Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 24 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `por` 142 · `ita` 74 … and 1 more (`nabu axis buddhist` lists all).
 
 ## The desk's instruments
 

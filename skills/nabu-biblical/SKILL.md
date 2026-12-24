@@ -67,7 +67,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `theot` | THEOT — Ethiopic Old Testament manuscript transcriptions (Textual History of the Ethiopic Old Testament) | research_private |
 | `tischendorf` | Tischendorf's 8th edition Greek New Testament with morphology (morphgnt 2.8) | open |
 | `typikon-bible` | typikon.info Bible layer — the 1688 Bucharest Bible, the Elizabeth Bible in Church Cyrillic and the Old Georgian Bible (dump 2026-10-31) | attribution |
-| `ud` | Universal Dependencies — ancient treebanks | nc |
+| `ud` | Universal Dependencies treebanks | nc |
 | `vulgate` | Biblia Sacra Vulgata Clementina (Tweedale/eBible.org, via open-bibles) | open |
 | `wulfila` | Project Wulfila — the Gothic Bible (Streitberg 1919), lemmatized and tagged | nc |
 <!-- nabu:skill-sources:end -->

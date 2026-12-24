@@ -37,7 +37,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `pnm` | Persons and Names of the Middle Kingdom and early New Kingdom (PNM, version 6) | attribution |
 | `sheneset` | Sheneset — a TEI edition of the Nag Hammadi Codices | attribution |
 | `tla-hf` | Thesaurus Linguae Aegyptiae — official Hugging Face datasets (Demotic v18 + Late Egyptian v19, premium) | attribution |
-| `ud` | Universal Dependencies — ancient treebanks | nc |
+| `ud` | Universal Dependencies treebanks | nc |
 | `unikemet` | Unikemet — Unicode Egyptian Hieroglyph data (sign spine instrument) | open |
 <!-- nabu:skill-sources:end -->
 

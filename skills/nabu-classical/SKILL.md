@@ -78,7 +78,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `sigla` | SigLA — The Signs of Linear A: a paleographical database (Salgarella & Castellan) | nc |
 | `stepbible-lexicons` | TBESH + TBESG — STEPBible brief lexicons of extended Strong numbers (Tyndale House) | attribution |
 | `suda-translations` | Suda On Line — English translations of the Suda | nc |
-| `ud` | Universal Dependencies — ancient treebanks | nc |
+| `ud` | Universal Dependencies treebanks | nc |
 | `usep` | USEP — the U.S. Epigraphy Project (Brown University Library) | nc |
 | `vulgate` | Biblia Sacra Vulgata Clementina (Tweedale/eBible.org, via open-bibles) | open |
 | `wellcome` | Wellcome Collection — digitised printed books, OCR full text (pre-1800 cone) | open |

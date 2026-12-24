@@ -21,7 +21,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these fifteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
 | `atmo` | texts | attribution | wired · manual | 15 docs / 4,934 passages |
 | `belgu` | texts | nc | wired · manual | 573 docs / 4,857 passages |
@@ -31,7 +31,7 @@ A source wears every desk it serves — these fifteen answer this desk. Holdings
 | `savelyevturkic` | dictionary | attribution | wired · manual | 905 entries |
 | `tr-wikisource` | texts | attribution | wired · manual | 3 docs / 214 passages |
 | `turkic-pd` | texts | open | wired · manual | 4 docs / 2,069 passages |
-| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
+| `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
 | `westoldturkic` | dictionary | attribution | wired · manual | 480 entries |
 | `wiktionary-ota` | dictionary | attribution | wired · manual | 10,016 entries |
 | `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
@@ -39,9 +39,9 @@ A source wears every desk it serves — these fifteen answer this desk. Holdings
 | `wiktionary-trk-pro` | dictionary | attribution | wired · manual | 1,151 entries |
 | `wilkens-oui` | dictionary | attribution | wired · manual | 49,619 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `oui` 50,065 · `ota` 10,110 · `tut` 3,173 · `trk` 1,385 · `trk-pro` 1,151 · `otk` 1,047 · `chg` 614 · `trk-oat` 607 · `lat` 15 · `deu` 2 … and 1 more (`nabu axis turkic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `oui` 50,065 · `ota` 10,110 · `tut` 3,173 · `trk` 1,385 · `trk-pro` 1,151 · `otk` 1,047 · `chg` 614 · `trk-oat` 607 · `lat` 15 · `deu` 2 … and 1 more (`nabu axis turkic` lists all).
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 23 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 55 more (`nabu axis turkic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 24 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 56 more (`nabu axis turkic` lists all).
 
 ## The desk's instruments
 

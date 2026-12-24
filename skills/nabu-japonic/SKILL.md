@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: japonic
   origin: generated
-  sources: "aozora edrdg haga-jinmei hdic honkoku ja-wikisource kokubunken kouigenji kradfile ndl-kotenseki ninjal-textdb nrct okinawa-go-jiten oncoj oncoj-lexicon robbeetstriangulation unihan wiktionary-ain wiktionary-jpx-pro wiktionary-jpx-ryu-pro wiktionary-recon"
+  sources: "aozora edrdg hachidaishu haga-jinmei hdic honkoku ja-wikisource kokubunken kouigenji kradfile ndl-kotenseki ninjal-textdb nrct okinawa-go-jiten oncoj oncoj-lexicon robbeetstriangulation ud unihan wiktionary-ain wiktionary-jpx-pro wiktionary-jpx-ryu-pro wiktionary-recon"
 ---
 
 # The Japanologist — the `japonic` desk
@@ -25,6 +25,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | --- | --- | --- |
 | `aozora` | Aozora Bunko 青空文庫 — Japanese public-domain library (ruby-annotated text) | open |
 | `edrdg` | EDRDG — KANJIDIC2 + JMdict (Electronic Dictionary Research and Development Group) | attribution |
+| `hachidaishu` | Hachidaishū — the eight imperial waka anthologies (Hachidaishu Vocabulary Dataset) | attribution |
 | `haga-jinmei` | Haga Jinmei Dictionary Dataset (芳賀矢一『日本人名辞典』1914; NIHU) | open |
 | `hdic` | HDIC — Hanzi Dictionaries in Early Japan (Heian lexicography) | attribution |
 | `honkoku` | みんなで翻刻 honkoku-data — citizen transcriptions of premodern Japanese documents | attribution |
@@ -39,6 +40,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `oncoj` | ONCOJ — Oxford-NINJAL Corpus of Old Japanese (release 2021-12-26) | attribution |
 | `oncoj-lexicon` | ONCOJ lexicon — Old Japanese dictionary database (release 2021-12-26) | attribution |
 | `robbeetstriangulation` | Robbeets et al. 2021 Transeurasian basic-vocabulary cognate sets (lexibank/robbeetstriangulation CLDF v0.3) | attribution |
+| `ud` | Universal Dependencies treebanks | nc |
 | `unihan` | Unihan — the Unicode Han Database | open |
 | `wiktionary-ain` | Wiktionary Ainu — kaikki.org machine-readable extract | attribution |
 | `wiktionary-jpx-pro` | Wiktionary Proto-Japonic — kaikki.org machine-readable extract | attribution |

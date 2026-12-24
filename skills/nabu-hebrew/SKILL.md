@@ -54,7 +54,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `sefer-hashorashim` | Radak (David Kimhi), Sefer HaShorashim (Berlin, 1847) — Sefaria | open |
 | `stepbible-lexicons` | TBESH + TBESG — STEPBible brief lexicons of extended Strong numbers (Tyndale House) | attribution |
 | `stepbible-tahot` | TAHOT — Translators Amalgamated Hebrew Old Testament (STEPBible / Tyndale House) | attribution |
-| `ud` | Universal Dependencies — ancient treebanks | nc |
+| `ud` | Universal Dependencies treebanks | nc |
 | `wiktionary-arc` | Wiktionary Aramaic — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 

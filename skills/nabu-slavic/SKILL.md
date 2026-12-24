@@ -63,7 +63,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `sr-wikisource` | Serbian Wikisource — the oral-tradition cone (епске песме · Ерлангенски рукопис · Vuk) | attribution |
 | `torot` | TOROT — Tromsø Old Russian and OCS Treebank | nc |
 | `typikon-bible` | typikon.info Bible layer — the 1688 Bucharest Bible, the Elizabeth Bible in Church Cyrillic and the Old Georgian Bible (dump 2026-10-31) | attribution |
-| `ud` | Universal Dependencies — ancient treebanks | nc |
+| `ud` | Universal Dependencies treebanks | nc |
 | `uk-wikisource` | Ukrainian Wikisource — the chronicles (Літописи, edition-filtered) | attribution |
 | `vuk-danicic` | The Vuk–Daničić Serbian Bible (NT 1847, OT 1865) — ijekavian text, via Rs1Bible USFM | open |
 | `wiktionary-cu` | Wiktionary OCS — kaikki.org machine-readable extract | attribution |

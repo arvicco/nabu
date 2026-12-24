@@ -7,7 +7,7 @@
 - slug: romance
   persona: The Romanist
   blurb: the Latin-to-vernacular continuum, charter Latin to Roland to the troubadours
-  members: 53
+  members: 55
 - slug: epigraphy
   persona: The Papyrologist-Epigraphist
   blurb: reads what survives on stone, sherd, papyrus and tablet, lacunae and all
@@ -32,7 +32,7 @@
 - slug: etym
   persona: The Comparative Indo-Europeanist
   blurb: laryngeals, reflex chains, the long descent of words
-  members: 77
+  members: 83
 - slug: biblical
   persona: The Biblical scholar
   blurb: one text across Hebrew, Greek, Latin, Syriac, Coptic and English witnesses
@@ -73,15 +73,15 @@
 - slug: indic
   persona: The Indologist
   blurb: Veda to sastra, the Sanskrit library and its instruments
-  members: 48
+  members: 49
 - slug: buddhist
   persona: The Buddhologist
   blurb: the dharma across the Pali, Sanskrit, Chinese and Tibetan canons
-  members: 19
+  members: 20
 - slug: tibetan
   persona: The Tibetologist
   blurb: the Land of Snows from Dunhuang documents to the complete Derge canon
-  members: 17
+  members: 19
 - slug: korean
   persona: The Koreanist
   blurb: the hanmun state record and the first hangul vernacular
@@ -121,12 +121,12 @@
 - slug: baltic
   persona: The Balticist
   blurb: the Lutheran-print littoral, Mancelius' Latvian to Agricola's Finnish
-  members: 17
+  members: 18
 - slug: uralic
   persona: The Uralicist
   blurb: the Old Hungarian codices and Agricola's Finnish to the Samoyed field notebooks,
     one family across nine branches
-  members: 48
+  members: 55
 - slug: pacific
   persona: The Pacific philologist
   blurb: the Polynesian languages in their first prints, the Māori press to the mission

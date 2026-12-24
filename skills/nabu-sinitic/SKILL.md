@@ -45,7 +45,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `tianyige` | Tianyige Ming examination records (天一閣藏明代科舉錄) — machine transcription | open |
 | `tls` | TLS — Thesaurus Linguae Sericae (tls-kr/tls-data: concepts + words) | attribution |
 | `tshet-uinh` | tshet-uinh-data — 廣韻 critical edition (nk2028 Qieyun-system database) | open |
-| `ud` | Universal Dependencies — ancient treebanks | nc |
+| `ud` | Universal Dependencies treebanks | nc |
 | `unihan` | Unihan — the Unicode Han Database | open |
 | `viet-wikisource` | Đại Việt classical shelf — 大越史記全書 + chữ Hán showpieces (Wikisource) | attribution |
 | `wenhai` | The Digital Wenhai v1.1: Phonology (Beaudouin 2026) — the Tangut rhyme dictionary 文海 | attribution |

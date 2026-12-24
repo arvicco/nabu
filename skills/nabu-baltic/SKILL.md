@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: baltic
   origin: generated
-  sources: "agricola digar-corpora giellalt-dicts liv4ever senie vakk vks wiktionary-et wiktionary-izh wiktionary-krl wiktionary-lud wiktionary-vep wiktionary-vot wiktionary-vro"
+  sources: "agricola digar-corpora erab giellalt-dicts liv4ever senie skvr vakk vks vnsk wiktionary-et wiktionary-izh wiktionary-krl wiktionary-lud wiktionary-olo wiktionary-vep wiktionary-vot wiktionary-vro"
 ---
 
 # The Balticist — the `baltic` desk
@@ -25,15 +25,19 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | --- | --- | --- |
 | `agricola` | The Morpho-Syntactic Database of Mikael Agricola's Works (Turku and Kotus, via Kielipankki Korp) | research_private |
 | `digar-corpora` | DIGAR corpus of freely usable publications (National Library of Estonia) | attribution |
+| `erab` | ERAB — Eesti regilaulude andmebaas (the Estonian runosong database) | research_private |
 | `giellalt-dicts` | GiellaLT dictionaries — Livonian, Votic, Veps and Livvi (UiT Giellatekno/Divvun) | attribution |
 | `liv4ever` | liv4ever — the Livonian parallel corpus (tartuNLP) | nc |
 | `senie` | SENIE — the Corpus of Early Written Latvian (AiLab IMCS UL / Latvian Language Institute, University of Latvia) | attribution |
+| `skvr` | SKVR — Suomen Kansan Vanhat Runot (the Old Poems of the Finnish People) | attribution |
 | `vakk` | VAKK — Vana kirjakeele korpus, the Corpus of Old Written Estonian (University of Tartu) | nc |
 | `vks` | VKS — Vanhan kirjasuomen korpus, the Corpus of Old Literary Finnish (Kotus, via Kielipankki Korp) | attribution |
+| `vnsk` | VNSK — Varhaisnykysuomen korpus, the Corpus of Early Modern Finnish (Kotus, via Kielipankki Korp) | attribution |
 | `wiktionary-et` | Wiktionary Estonian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-izh` | Wiktionary Ingrian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-krl` | Wiktionary Karelian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-lud` | Wiktionary Ludian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-olo` | Wiktionary Livvi — kaikki.org machine-readable extract | attribution |
 | `wiktionary-vep` | Wiktionary Veps — kaikki.org machine-readable extract | attribution |
 | `wiktionary-vot` | Wiktionary Votic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-vro` | Wiktionary Võro — kaikki.org machine-readable extract | attribution |

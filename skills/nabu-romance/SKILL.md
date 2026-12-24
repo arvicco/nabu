@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: romance
   origin: generated
-  sources: "analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba cantigas cantus cometa comma corpus-corporum croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-rara formulae-open geste gregobase hab-edoc hrcak-marulana josephus-latin littre llct1 lo-congres mazarinades meloniromance memis nb-no noscemus openmgh osta pleias-french-books saenkoromance salom sdhk socinian-letters theatre-classique typikon-bible ud wellcome wiktionary-ca wiktionary-eu wiktionary-frm wiktionary-fro wiktionary-oc wiktionary-osp wiktionary-pro"
+  sources: "analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba cantigas cantus cometa comma corpus-corporum croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-rara formulae-open freem geste gregobase hab-edoc hrcak-marulana josephus-latin littre llct1 lo-congres mazarinades mcvf-ppchf meloniromance memis nb-no noscemus openmgh osta pleias-french-books saenkoromance salom sdhk socinian-letters theatre-classique typikon-bible ud wellcome wiktionary-ca wiktionary-eu wiktionary-frm wiktionary-fro wiktionary-oc wiktionary-osp wiktionary-pro"
 ---
 
 # The Romanist — the `romance` desk
@@ -45,6 +45,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `ducange` | Du Cange, Glossarium mediae et infimae latinitatis (École nationale des chartes TEI) | nc |
 | `e-rara` | e-rara — pre-1800 Latin and Greek prints from Swiss libraries, OCR full text (ETH Library Zurich) | research_private |
 | `formulae-open` | Formulae – Litterae – Chartae: formulae-open (early medieval charters) | attribution |
+| `freem` | FreEM LPM — lemmatized corpora of early-modern French (Presto, CornMol, SETAF, Gallicorpora) | nc |
 | `geste` | Geste — un corpus de chansons de geste (dir. J.-B. Camps) | attribution |
 | `gregobase` | GregoBase — a database of Gregorian scores (gregobase.selapa.net) | open |
 | `hab-edoc` | Herzog August Bibliothek Wolfenbüttel — digital editions (Editiones Electronicae Guelferbytanae, Wolfenbütteler Digitale Editionen) | attribution |
@@ -54,6 +55,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `llct1` | LLCT1 — Late Latin Charter Treebank 1 (Korkiakangas; Zenodo 3633607, v1.2) | attribution |
 | `lo-congres` | Lo Congrès Occitan news corpus (six dialects, French-aligned) | attribution |
 | `mazarinades` | Mazarinades — the Antonomaz corpus of Fronde pamphlets (1648–1653) | attribution |
+| `mcvf-ppchf` | MCVF 2.0 and PPCHF 1.0 — parsed corpora of Old and Middle French (Penn scheme) | nc |
 | `meloniromance` | Meloni et al. 2021 Romance cognate sets (lexibank/meloniromance CLDF) | attribution |
 | `memis` | MEMIS — Epigraphic corpus of Medieval and Early Modern inscriptions in Slovenia 1.0 (Pobežin, ZRC SAZU) | attribution |
 | `nb-no` | Nasjonalbiblioteket — public-domain books, page OCR (National Library of Norway) | open |
@@ -67,7 +69,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `socinian-letters` | Die sozinianischen Briefwechsel — the Socinian correspondence (AdW Mainz) | attribution |
 | `theatre-classique` | Théâtre Classique — Paul Fièvre's TEI corpus of French plays | nc |
 | `typikon-bible` | typikon.info Bible layer — the 1688 Bucharest Bible, the Elizabeth Bible in Church Cyrillic and the Old Georgian Bible (dump 2026-10-31) | attribution |
-| `ud` | Universal Dependencies — ancient treebanks | nc |
+| `ud` | Universal Dependencies treebanks | nc |
 | `wellcome` | Wellcome Collection — digitised printed books, OCR full text (pre-1800 cone) | open |
 | `wiktionary-ca` | Wiktionary Catalan — kaikki.org machine-readable extract | attribution |
 | `wiktionary-eu` | Wiktionary Basque — kaikki.org machine-readable extract | attribution |

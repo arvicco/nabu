@@ -37,7 +37,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `rsti` | RSTI — Ras Shamra Tablet Inventory (U. Chicago CORPUS/OCHRE; the inscribed objects of Ugarit and Ras Ibn Hani) | nc |
 | `seal` | SEAL — Sources of Early Akkadian Literature | research_private |
 | `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727) | attribution |
-| `ud` | Universal Dependencies — ancient treebanks | nc |
+| `ud` | Universal Dependencies treebanks | nc |
 | `wiktionary-akk` | Wiktionary Akkadian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-hit` | Wiktionary Hittite — kaikki.org machine-readable extract | attribution |
 | `wiktionary-sux` | Wiktionary Sumerian — kaikki.org machine-readable extract | attribution |
