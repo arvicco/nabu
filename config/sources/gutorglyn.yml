@@ -17,3 +17,4 @@ gutorglyn:
   # Cheltaidd", no licence stated → research_private. Dated by each poem's
   # Date note (its fifteenth-century years, class composition). Language wlm.
   sync_policy: manual
+  index_policy: inline   # inline because: the whole corpus (135 poems, some ten thousand lines) is one slice, far under the in-place row budget
