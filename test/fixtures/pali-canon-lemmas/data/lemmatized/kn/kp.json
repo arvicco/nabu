@@ -1,0 +1,426 @@
+{
+  "id": "kp",
+  "name_pali": "Khuddakapāṭha",
+  "name_eng": "The Short Passages",
+  "collection": "kn",
+  "items": [
+    {
+      "id": "kp1",
+      "segments": [
+        {
+          "id": "kp1:0.1",
+          "pali": "Khuddakapāṭha 1",
+          "tokens": [
+            {
+              "word": "khuddakapāṭha",
+              "lemma": "khuddakapāṭha",
+              "pos": "masc"
+            }
+          ]
+        },
+        {
+          "id": "kp1:0.2",
+          "pali": "Saraṇattaya",
+          "tokens": [
+            {
+              "word": "saraṇattaya",
+              "lemma": "saraṇattaya",
+              "pos": "nt"
+            }
+          ]
+        },
+        {
+          "id": "kp1:1.1",
+          "pali": "Namo tassa Bhagavato Arahato Sammāsambuddhassa.",
+          "tokens": [
+            {
+              "word": "namo",
+              "lemma": "namo",
+              "pos": "ind",
+              "root": "√nam",
+              "lemma_alternatives": [
+                "namas",
+                "nami"
+              ]
+            },
+            {
+              "word": "tassa",
+              "lemma": "ta",
+              "pos": "pron",
+              "lemma_alternatives": [
+                "tassa"
+              ]
+            },
+            {
+              "word": "bhagavato",
+              "lemma": "bhagavant",
+              "pos": "masc",
+              "root": "√bhaj 1"
+            },
+            {
+              "word": "arahato",
+              "lemma": "arahant",
+              "pos": "masc",
+              "root": "√arah",
+              "lemma_alternatives": [
+                "araha"
+              ]
+            },
+            {
+              "word": "sammāsambuddhassa",
+              "lemma": "sammāsambuddha",
+              "pos": "masc"
+            }
+          ]
+        },
+        {
+          "id": "kp1:2.1",
+          "pali": "Buddhaṃ saraṇaṃ gacchāmi,",
+          "tokens": [
+            {
+              "word": "buddhaṃ",
+              "lemma": "buddha",
+              "pos": "masc",
+              "root": "√budh"
+            },
+            {
+              "word": "saraṇaṃ",
+              "lemma": "saraṇa",
+              "pos": "adj",
+              "root": "√raṇ"
+            },
+            {
+              "word": "gacchāmi",
+              "lemma": "gacchati",
+              "pos": "pr",
+              "root": "√gam"
+            }
+          ]
+        },
+        {
+          "id": "kp1:2.2",
+          "pali": "Dhammaṃ saraṇaṃ gacchāmi,",
+          "tokens": [
+            {
+              "word": "dhammaṃ",
+              "lemma": "dhamma",
+              "pos": "masc",
+              "root": "√dhar 1",
+              "lemma_alternatives": [
+                "dhammā"
+              ]
+            },
+            {
+              "word": "saraṇaṃ",
+              "lemma": "saraṇa",
+              "pos": "adj",
+              "root": "√raṇ"
+            },
+            {
+              "word": "gacchāmi",
+              "lemma": "gacchati",
+              "pos": "pr",
+              "root": "√gam"
+            }
+          ]
+        },
+        {
+          "id": "kp1:2.3",
+          "pali": "Saṅghaṃ saraṇaṃ gacchāmi.",
+          "tokens": [
+            {
+              "word": "saṅghaṃ",
+              "lemma": "saṅgha",
+              "pos": "masc",
+              "root": "√ghaṭ 2",
+              "lemma_alternatives": [
+                "saṅghā"
+              ]
+            },
+            {
+              "word": "saraṇaṃ",
+              "lemma": "saraṇa",
+              "pos": "adj",
+              "root": "√raṇ"
+            },
+            {
+              "word": "gacchāmi",
+              "lemma": "gacchati",
+              "pos": "pr",
+              "root": "√gam"
+            }
+          ]
+        },
+        {
+          "id": "kp1:3.1",
+          "pali": "Dutiyampi buddhaṃ saraṇaṃ gacchāmi,",
+          "tokens": [
+            {
+              "word": "dutiyampi",
+              "sandhi": [
+                "dutiyaṃ",
+                "api"
+              ],
+              "components": [
+                {
+                  "lemma": "dutiya",
+                  "pos": "ordin"
+                },
+                {
+                  "lemma": "api",
+                  "pos": "ind"
+                }
+              ]
+            },
+            {
+              "word": "buddhaṃ",
+              "lemma": "buddha",
+              "pos": "masc",
+              "root": "√budh"
+            },
+            {
+              "word": "saraṇaṃ",
+              "lemma": "saraṇa",
+              "pos": "adj",
+              "root": "√raṇ"
+            },
+            {
+              "word": "gacchāmi",
+              "lemma": "gacchati",
+              "pos": "pr",
+              "root": "√gam"
+            }
+          ]
+        },
+        {
+          "id": "kp1:3.2",
+          "pali": "Dutiyampi dhammaṃ saraṇaṃ gacchāmi,",
+          "tokens": [
+            {
+              "word": "dutiyampi",
+              "sandhi": [
+                "dutiyaṃ",
+                "api"
+              ],
+              "components": [
+                {
+                  "lemma": "dutiya",
+                  "pos": "ordin"
+                },
+                {
+                  "lemma": "api",
+                  "pos": "ind"
+                }
+              ]
+            },
+            {
+              "word": "dhammaṃ",
+              "lemma": "dhamma",
+              "pos": "masc",
+              "root": "√dhar 1",
+              "lemma_alternatives": [
+                "dhammā"
+              ]
+            },
+            {
+              "word": "saraṇaṃ",
+              "lemma": "saraṇa",
+              "pos": "adj",
+              "root": "√raṇ"
+            },
+            {
+              "word": "gacchāmi",
+              "lemma": "gacchati",
+              "pos": "pr",
+              "root": "√gam"
+            }
+          ]
+        },
+        {
+          "id": "kp1:3.3",
+          "pali": "Dutiyampi saṅghaṃ saraṇaṃ gacchāmi.",
+          "tokens": [
+            {
+              "word": "dutiyampi",
+              "sandhi": [
+                "dutiyaṃ",
+                "api"
+              ],
+              "components": [
+                {
+                  "lemma": "dutiya",
+                  "pos": "ordin"
+                },
+                {
+                  "lemma": "api",
+                  "pos": "ind"
+                }
+              ]
+            },
+            {
+              "word": "saṅghaṃ",
+              "lemma": "saṅgha",
+              "pos": "masc",
+              "root": "√ghaṭ 2",
+              "lemma_alternatives": [
+                "saṅghā"
+              ]
+            },
+            {
+              "word": "saraṇaṃ",
+              "lemma": "saraṇa",
+              "pos": "adj",
+              "root": "√raṇ"
+            },
+            {
+              "word": "gacchāmi",
+              "lemma": "gacchati",
+              "pos": "pr",
+              "root": "√gam"
+            }
+          ]
+        },
+        {
+          "id": "kp1:4.1",
+          "pali": "Tatiyampi buddhaṃ saraṇaṃ gacchāmi,",
+          "tokens": [
+            {
+              "word": "tatiyampi",
+              "sandhi": [
+                "tatiyaṃ",
+                "api"
+              ],
+              "components": [
+                {
+                  "lemma": "tatiyaṃ",
+                  "pos": "ind"
+                },
+                {
+                  "lemma": "api",
+                  "pos": "ind"
+                }
+              ]
+            },
+            {
+              "word": "buddhaṃ",
+              "lemma": "buddha",
+              "pos": "masc",
+              "root": "√budh"
+            },
+            {
+              "word": "saraṇaṃ",
+              "lemma": "saraṇa",
+              "pos": "adj",
+              "root": "√raṇ"
+            },
+            {
+              "word": "gacchāmi",
+              "lemma": "gacchati",
+              "pos": "pr",
+              "root": "√gam"
+            }
+          ]
+        },
+        {
+          "id": "kp1:4.2",
+          "pali": "Tatiyampi dhammaṃ saraṇaṃ gacchāmi,",
+          "tokens": [
+            {
+              "word": "tatiyampi",
+              "sandhi": [
+                "tatiyaṃ",
+                "api"
+              ],
+              "components": [
+                {
+                  "lemma": "tatiyaṃ",
+                  "pos": "ind"
+                },
+                {
+                  "lemma": "api",
+                  "pos": "ind"
+                }
+              ]
+            },
+            {
+              "word": "dhammaṃ",
+              "lemma": "dhamma",
+              "pos": "masc",
+              "root": "√dhar 1",
+              "lemma_alternatives": [
+                "dhammā"
+              ]
+            },
+            {
+              "word": "saraṇaṃ",
+              "lemma": "saraṇa",
+              "pos": "adj",
+              "root": "√raṇ"
+            },
+            {
+              "word": "gacchāmi",
+              "lemma": "gacchati",
+              "pos": "pr",
+              "root": "√gam"
+            }
+          ]
+        },
+        {
+          "id": "kp1:4.3",
+          "pali": "Tatiyampi saṅghaṃ saraṇaṃ gacchāmi.",
+          "tokens": [
+            {
+              "word": "tatiyampi",
+              "sandhi": [
+                "tatiyaṃ",
+                "api"
+              ],
+              "components": [
+                {
+                  "lemma": "tatiyaṃ",
+                  "pos": "ind"
+                },
+                {
+                  "lemma": "api",
+                  "pos": "ind"
+                }
+              ]
+            },
+            {
+              "word": "saṅghaṃ",
+              "lemma": "saṅgha",
+              "pos": "masc",
+              "root": "√ghaṭ 2",
+              "lemma_alternatives": [
+                "saṅghā"
+              ]
+            },
+            {
+              "word": "saraṇaṃ",
+              "lemma": "saraṇa",
+              "pos": "adj",
+              "root": "√raṇ"
+            },
+            {
+              "word": "gacchāmi",
+              "lemma": "gacchati",
+              "pos": "pr",
+              "root": "√gam"
+            }
+          ]
+        },
+        {
+          "id": "kp1:5.1",
+          "pali": "Saraṇattayaṃ.",
+          "tokens": [
+            {
+              "word": "saraṇattayaṃ",
+              "lemma": "saraṇattaya",
+              "pos": "nt"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

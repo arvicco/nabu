@@ -1,0 +1,132 @@
+{
+  "id": "dhatukatha",
+  "title_pali": "Dhātukathā",
+  "collection": "abhidhamma",
+  "segments": [
+    {
+      "id": "dt1.1:0.1",
+      "pali": "Dhātukathā",
+      "tokens": [
+        {
+          "word": "dhātukathā",
+          "lemma": "dhātukathā",
+          "pos": "fem"
+        }
+      ]
+    },
+    {
+      "id": "dt1.1:0.2",
+      "pali": "Uddesa",
+      "tokens": [
+        {
+          "word": "uddesa",
+          "lemma": "uddesa",
+          "pos": "masc",
+          "root": "√dis 2",
+          "lemma_alternatives": [
+            "uddesanta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dt1.1:0.3",
+      "pali": "1. Nayamātikā",
+      "tokens": [
+        {
+          "word": "nayamātikā",
+          "sandhi": [
+            "naya",
+            "mātikā"
+          ],
+          "components": [
+            {
+              "lemma": "naya",
+              "pos": "masc",
+              "root": "√nī"
+            },
+            {
+              "lemma": "mātikā",
+              "pos": "fem"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dt1.1:1.1",
+      "pali": "Namo tassa Bhagavato Arahato Sammāsambuddhassa.",
+      "tokens": [
+        {
+          "word": "namo",
+          "lemma": "namo",
+          "pos": "ind",
+          "root": "√nam",
+          "lemma_alternatives": [
+            "namas",
+            "nami"
+          ]
+        },
+        {
+          "word": "tassa",
+          "lemma": "ta",
+          "pos": "pron",
+          "lemma_alternatives": [
+            "tassa"
+          ]
+        },
+        {
+          "word": "bhagavato",
+          "lemma": "bhagavant",
+          "pos": "masc",
+          "root": "√bhaj 1"
+        },
+        {
+          "word": "arahato",
+          "lemma": "arahant",
+          "pos": "masc",
+          "root": "√arah",
+          "lemma_alternatives": [
+            "araha"
+          ]
+        },
+        {
+          "word": "sammāsambuddhassa",
+          "lemma": "sammāsambuddha",
+          "pos": "masc"
+        }
+      ]
+    },
+    {
+      "id": "dt1.1:2.1",
+      "pali": "Saṅgaho asaṅgaho",
+      "tokens": [
+        {
+          "word": "saṅgaho",
+          "lemma": "saṅgaha",
+          "pos": "masc",
+          "root": "√gah"
+        },
+        {
+          "word": "asaṅgaho",
+          "sandhi": [
+            "asaṅga",
+            "ho"
+          ],
+          "components": [
+            {
+              "lemma": "asaṅga",
+              "pos": "adj",
+              "root": "√sañj"
+            },
+            {
+              "lemma": "ha",
+              "pos": "adj",
+              "root": "√hā 1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

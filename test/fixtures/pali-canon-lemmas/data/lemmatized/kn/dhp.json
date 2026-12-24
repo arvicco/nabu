@@ -1,0 +1,1407 @@
+{
+  "id": "dhp",
+  "name_pali": "Dhammapada",
+  "name_eng": "Verses on the Dhamma",
+  "collection": "kn",
+  "items": [
+    {
+      "id": "dhp21-32",
+      "segments": [
+        {
+          "id": "dhp21:0.1",
+          "pali": "Khuddakanikāya",
+          "tokens": [
+            {
+              "word": "khuddakanikāya",
+              "lemma": "khuddakanikāya",
+              "pos": "masc"
+            }
+          ]
+        },
+        {
+          "id": "dhp21:0.2",
+          "pali": "Dhammapada",
+          "tokens": [
+            {
+              "word": "dhammapada",
+              "lemma": "dhammapada",
+              "pos": "nt"
+            }
+          ]
+        },
+        {
+          "id": "dhp21:0.3",
+          "pali": "Appamādavagga",
+          "tokens": [
+            {
+              "word": "appamādavagga",
+              "lemma": "appamādavagga",
+              "pos": "masc"
+            }
+          ]
+        },
+        {
+          "id": "dhp21:0.4",
+          "pali": "Sāmāvatīvatthu",
+          "tokens": [
+            {
+              "word": "sāmāvatīvatthu",
+              "lemma": "sāmāvatīvatthu",
+              "pos": "nt"
+            }
+          ]
+        },
+        {
+          "id": "dhp21:1",
+          "pali": "Appamādo amatapadaṃ,",
+          "tokens": [
+            {
+              "word": "appamādo",
+              "lemma": "appamāda",
+              "pos": "masc",
+              "root": "√mad"
+            },
+            {
+              "word": "amatapadaṃ",
+              "lemma": "amatapada",
+              "pos": "nt"
+            }
+          ]
+        },
+        {
+          "id": "dhp21:2",
+          "pali": "pamādo maccuno padaṃ;",
+          "tokens": [
+            {
+              "word": "pamādo",
+              "lemma": "pamāda",
+              "pos": "masc",
+              "root": "√mad",
+              "lemma_alternatives": [
+                "pamādi"
+              ]
+            },
+            {
+              "word": "maccuno",
+              "lemma": "maccu",
+              "pos": "masc",
+              "root": "√mar"
+            },
+            {
+              "word": "padaṃ",
+              "lemma": "pada",
+              "pos": "nt",
+              "root": "√pad",
+              "lemma_alternatives": [
+                "padaṃ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dhp21:3",
+          "pali": "Appamattā na mīyanti,",
+          "tokens": [
+            {
+              "word": "appamattā",
+              "lemma": "appamatta",
+              "pos": "pp",
+              "root": "√mad",
+              "lemma_alternatives": [
+                "appamattā"
+              ]
+            },
+            {
+              "word": "na",
+              "lemma": "na",
+              "pos": "ind"
+            },
+            {
+              "word": "mīyanti",
+              "lemma": "mīyati",
+              "pos": "pr",
+              "root": "√mar"
+            }
+          ]
+        },
+        {
+          "id": "dhp21:4",
+          "pali": "ye pamattā yathā matā.",
+          "tokens": [
+            {
+              "word": "ye",
+              "lemma": "ya",
+              "pos": "pron",
+              "lemma_alternatives": [
+                "yāti"
+              ]
+            },
+            {
+              "word": "pamattā",
+              "lemma": "pamatta",
+              "pos": "pp",
+              "root": "√mad"
+            },
+            {
+              "word": "yathā",
+              "lemma": "yathā",
+              "pos": "ind"
+            },
+            {
+              "word": "matā",
+              "lemma": "mata",
+              "pos": "pp",
+              "root": "√mar"
+            }
+          ]
+        },
+        {
+          "id": "dhp22:1",
+          "pali": "Evaṃ visesato ñatvā,",
+          "tokens": [
+            {
+              "word": "evaṃ",
+              "lemma": "evaṃ",
+              "pos": "ind"
+            },
+            {
+              "word": "visesato",
+              "lemma": "visesa",
+              "pos": "masc",
+              "root": "√sis",
+              "lemma_alternatives": [
+                "visesato"
+              ]
+            },
+            {
+              "word": "ñatvā",
+              "lemma": "ñatvā",
+              "pos": "abs",
+              "root": "√ñā"
+            }
+          ]
+        },
+        {
+          "id": "dhp22:2",
+          "pali": "appamādamhi paṇḍitā;",
+          "tokens": [
+            {
+              "word": "appamādamhi",
+              "lemma": "appamāda",
+              "pos": "masc",
+              "root": "√mad"
+            },
+            {
+              "word": "paṇḍitā",
+              "lemma": "paṇḍita",
+              "pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "dhp22:3",
+          "pali": "Appamāde pamodanti,",
+          "tokens": [
+            {
+              "word": "appamāde",
+              "lemma": "appamāda",
+              "pos": "masc",
+              "root": "√mad"
+            },
+            {
+              "word": "pamodanti",
+              "lemma": "pamodati",
+              "pos": "pr",
+              "root": "√mud"
+            }
+          ]
+        },
+        {
+          "id": "dhp22:4",
+          "pali": "ariyānaṃ gocare ratā.",
+          "tokens": [
+            {
+              "word": "ariyānaṃ",
+              "lemma": "ariya",
+              "pos": "adj"
+            },
+            {
+              "word": "gocare",
+              "lemma": "gocara",
+              "pos": "masc"
+            },
+            {
+              "word": "ratā",
+              "lemma": "rata",
+              "pos": "pp",
+              "root": "√ram 1"
+            }
+          ]
+        },
+        {
+          "id": "dhp23:1",
+          "pali": "Te jhāyino sātatikā,",
+          "tokens": [
+            {
+              "word": "te",
+              "lemma": "ta",
+              "pos": "pron",
+              "lemma_alternatives": [
+                "ti",
+                "tumha",
+                "tvaṃ"
+              ]
+            },
+            {
+              "word": "jhāyino",
+              "lemma": "jhāyī",
+              "pos": "masc",
+              "root": "√jhā"
+            },
+            {
+              "word": "sātatikā",
+              "lemma": "sātatika",
+              "pos": "adj",
+              "root": "√tan"
+            }
+          ]
+        },
+        {
+          "id": "dhp23:2",
+          "pali": "niccaṃ daḷhaparakkamā;",
+          "tokens": [
+            {
+              "word": "niccaṃ",
+              "lemma": "niccaṃ",
+              "pos": "ind",
+              "lemma_alternatives": [
+                "nicca"
+              ]
+            },
+            {
+              "word": "daḷhaparakkamā",
+              "lemma": "daḷhaparakkama",
+              "pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "dhp23:3",
+          "pali": "Phusanti dhīrā nibbānaṃ,",
+          "tokens": [
+            {
+              "word": "phusanti",
+              "lemma": "phusati",
+              "pos": "pr",
+              "root": "√phus 1"
+            },
+            {
+              "word": "dhīrā",
+              "lemma": "dhīra",
+              "pos": "adj",
+              "root": "√dhā",
+              "lemma_alternatives": [
+                "dhīrā"
+              ]
+            },
+            {
+              "word": "nibbānaṃ",
+              "lemma": "nibbāna",
+              "pos": "nt",
+              "root": "√vā",
+              "lemma_alternatives": [
+                "nibba"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dhp23:4",
+          "pali": "yogakkhemaṃ anuttaraṃ.",
+          "tokens": [
+            {
+              "word": "yogakkhemaṃ",
+              "lemma": "yogakkhema",
+              "pos": "masc"
+            },
+            {
+              "word": "anuttaraṃ",
+              "lemma": "anuttara",
+              "pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "dhp24:0",
+          "pali": "Kumbaghosakaseṭṭhivatthu",
+          "tokens": [
+            {
+              "word": "kumbaghosakaseṭṭhivatthu",
+              "sandhi": [
+                "kuṃ",
+                "ba",
+                "ghosakaseṭṭhi",
+                "vatthu"
+              ],
+              "components": [
+                {
+                  "lemma": "ku",
+                  "pos": "fem"
+                },
+                {
+                  "lemma": "bā",
+                  "pos": "card"
+                },
+                {
+                  "lemma": "ghosakaseṭṭhī",
+                  "pos": "masc"
+                },
+                {
+                  "lemma": "vatthu",
+                  "pos": "nt",
+                  "root": "√vas 1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dhp24:1",
+          "pali": "Uṭṭhānavato satīmato,",
+          "tokens": [
+            {
+              "word": "uṭṭhānavato",
+              "lemma": "uṭṭhānavant",
+              "pos": "adj",
+              "root": "√ṭhā"
+            },
+            {
+              "word": "satīmato",
+              "lemma": "satimant",
+              "pos": "adj",
+              "root": "√sar 2"
+            }
+          ]
+        },
+        {
+          "id": "dhp24:2",
+          "pali": "Sucikammassa nisammakārino;",
+          "tokens": [
+            {
+              "word": "sucikammassa",
+              "lemma": "sucikamma",
+              "pos": "adj"
+            },
+            {
+              "word": "nisammakārino",
+              "lemma": "nisammakārī",
+              "pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "dhp24:3",
+          "pali": "Saññatassa dhammajīvino,",
+          "tokens": [
+            {
+              "word": "saññatassa",
+              "lemma": "saññata",
+              "pos": "pp",
+              "root": "√yam 1"
+            },
+            {
+              "word": "dhammajīvino",
+              "lemma": "dhammajīvī",
+              "pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "dhp24:4",
+          "pali": "Appamattassa yasobhivaḍḍhati.",
+          "tokens": [
+            {
+              "word": "appamattassa",
+              "lemma": "appamatta",
+              "pos": "pp",
+              "root": "√mad"
+            },
+            {
+              "word": "yasobhivaḍḍhati",
+              "lemma": "yasobhivaḍḍhati",
+              "pos": "pr"
+            }
+          ]
+        },
+        {
+          "id": "dhp25:0",
+          "pali": "Cūḷapanthakavatthu",
+          "tokens": [
+            {
+              "word": "cūḷapanthakavatthu",
+              "sandhi": [
+                "cūḷapanthaka",
+                "vatthu"
+              ],
+              "components": [
+                {
+                  "lemma": "cūḷapanthaka",
+                  "pos": "masc"
+                },
+                {
+                  "lemma": "vatthu",
+                  "pos": "nt",
+                  "root": "√vas 1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dhp25:1",
+          "pali": "Uṭṭhānenappamādena,",
+          "tokens": [
+            {
+              "word": "uṭṭhānenappamādena",
+              "sandhi": [
+                "uṭṭhānena",
+                "appamādena"
+              ],
+              "components": [
+                {
+                  "lemma": "uṭṭhāna",
+                  "pos": "nt",
+                  "root": "√ṭhā"
+                },
+                {
+                  "lemma": "appamāda",
+                  "pos": "masc",
+                  "root": "√mad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dhp25:2",
+          "pali": "saṃyamena damena ca;",
+          "tokens": [
+            {
+              "word": "saṃyamena",
+              "lemma": "saṃyama",
+              "pos": "masc",
+              "root": "√yam 1"
+            },
+            {
+              "word": "damena",
+              "lemma": "damas",
+              "pos": "masc",
+              "root": "√dam",
+              "lemma_alternatives": [
+                "dama"
+              ]
+            },
+            {
+              "word": "ca",
+              "lemma": "ca",
+              "pos": "ind"
+            }
+          ]
+        },
+        {
+          "id": "dhp25:3",
+          "pali": "Dīpaṃ kayirātha medhāvī,",
+          "tokens": [
+            {
+              "word": "dīpaṃ",
+              "lemma": "dīpa",
+              "pos": "masc",
+              "root": "√dīp"
+            },
+            {
+              "word": "kayirātha",
+              "lemma": "karoti",
+              "pos": "pr",
+              "root": "√kar",
+              "lemma_alternatives": [
+                "kayirā"
+              ]
+            },
+            {
+              "word": "medhāvī",
+              "lemma": "medhāvī",
+              "pos": "masc",
+              "root": "√medh 1"
+            }
+          ]
+        },
+        {
+          "id": "dhp25:4",
+          "pali": "yaṃ ogho nābhikīrati.",
+          "tokens": [
+            {
+              "word": "yaṃ",
+              "lemma": "ya",
+              "pos": "pron",
+              "lemma_alternatives": [
+                "yaṃ"
+              ]
+            },
+            {
+              "word": "ogho",
+              "lemma": "ogha",
+              "pos": "masc"
+            },
+            {
+              "word": "nābhikīrati",
+              "lemma": "nābhikīrati",
+              "pos": "pr",
+              "root": "√kir"
+            }
+          ]
+        },
+        {
+          "id": "dhp26:0",
+          "pali": "Bālanakkhattasaṅghuṭṭhavatthu",
+          "tokens": [
+            {
+              "word": "bālanakkhattasaṅghuṭṭhavatthu",
+              "sandhi": [
+                "bālanakkhatta",
+                "saṅghuṭṭha",
+                "vatthu"
+              ],
+              "components": [
+                {
+                  "lemma": "bālanakkhatta",
+                  "pos": "nt"
+                },
+                {
+                  "lemma": "saṅghuṭṭha",
+                  "pos": "pp",
+                  "root": "√ghus"
+                },
+                {
+                  "lemma": "vatthu",
+                  "pos": "nt",
+                  "root": "√vas 1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dhp26:1",
+          "pali": "Pamādamanuyuñjanti,",
+          "tokens": [
+            {
+              "word": "pamādamanuyuñjanti",
+              "lemma": "pamādamanuyuñjati",
+              "pos": "pr"
+            }
+          ]
+        },
+        {
+          "id": "dhp26:2",
+          "pali": "bālā dummedhino janā;",
+          "tokens": [
+            {
+              "word": "bālā",
+              "lemma": "bāla",
+              "pos": "adj",
+              "lemma_alternatives": [
+                "bālā"
+              ]
+            },
+            {
+              "word": "dummedhino",
+              "lemma": "dummedhī",
+              "pos": "adj",
+              "root": "√medh 1"
+            },
+            {
+              "word": "janā",
+              "lemma": "jana",
+              "pos": "masc",
+              "root": "√jan"
+            }
+          ]
+        },
+        {
+          "id": "dhp26:3",
+          "pali": "Appamādañca medhāvī,",
+          "tokens": [
+            {
+              "word": "appamādañca",
+              "sandhi": [
+                "appamādaṃ",
+                "ca"
+              ],
+              "components": [
+                {
+                  "lemma": "appamāda",
+                  "pos": "masc",
+                  "root": "√mad"
+                },
+                {
+                  "lemma": "ca",
+                  "pos": "ind"
+                }
+              ]
+            },
+            {
+              "word": "medhāvī",
+              "lemma": "medhāvī",
+              "pos": "masc",
+              "root": "√medh 1"
+            }
+          ]
+        },
+        {
+          "id": "dhp26:4",
+          "pali": "dhanaṃ seṭṭhaṃva rakkhati.",
+          "tokens": [
+            {
+              "word": "dhanaṃ",
+              "lemma": "dhana",
+              "pos": "nt",
+              "root": "√dhan 1"
+            },
+            {
+              "word": "seṭṭhaṃva",
+              "sandhi": [
+                "seṭṭhaṃ",
+                "eva"
+              ],
+              "components": [
+                {
+                  "lemma": "seṭṭha",
+                  "pos": "adj"
+                },
+                {
+                  "lemma": "eva",
+                  "pos": "ind"
+                }
+              ]
+            },
+            {
+              "word": "rakkhati",
+              "lemma": "rakkhati",
+              "pos": "pr",
+              "root": "√rakkh"
+            }
+          ]
+        },
+        {
+          "id": "dhp27:1",
+          "pali": "Mā pamādamanuyuñjetha,",
+          "tokens": [
+            {
+              "word": "mā",
+              "lemma": "mā",
+              "pos": "ind"
+            },
+            {
+              "word": "pamādamanuyuñjetha",
+              "lemma": "pamādamanuyuñjati",
+              "pos": "pr"
+            }
+          ]
+        },
+        {
+          "id": "dhp27:2",
+          "pali": "mā kāmaratisanthavaṃ;",
+          "tokens": [
+            {
+              "word": "mā",
+              "lemma": "mā",
+              "pos": "ind"
+            },
+            {
+              "word": "kāmaratisanthavaṃ",
+              "lemma": "kāmaratisanthava",
+              "pos": "masc"
+            }
+          ]
+        },
+        {
+          "id": "dhp27:3",
+          "pali": "Appamatto hi jhāyanto,",
+          "tokens": [
+            {
+              "word": "appamatto",
+              "lemma": "appamatta",
+              "pos": "pp",
+              "root": "√mad"
+            },
+            {
+              "word": "hi",
+              "lemma": "hi",
+              "pos": "ind"
+            },
+            {
+              "word": "jhāyanto",
+              "lemma": "jhāyanta",
+              "pos": "prp",
+              "root": "√jhā"
+            }
+          ]
+        },
+        {
+          "id": "dhp27:4",
+          "pali": "pappoti vipulaṃ sukhaṃ.",
+          "tokens": [
+            {
+              "word": "pappoti",
+              "lemma": "pappoti",
+              "pos": "pr",
+              "root": "√ap"
+            },
+            {
+              "word": "vipulaṃ",
+              "lemma": "vipula",
+              "pos": "adj",
+              "root": "√pul",
+              "lemma_alternatives": [
+                "vipulā"
+              ]
+            },
+            {
+              "word": "sukhaṃ",
+              "lemma": "sukha",
+              "pos": "adj",
+              "root": "√sukh",
+              "lemma_alternatives": [
+                "sukhaṃ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dhp28:0",
+          "pali": "Mahākassapattheravatthu",
+          "tokens": [
+            {
+              "word": "mahākassapattheravatthu",
+              "lemma": "mahākassapattheravatthu",
+              "pos": "nt"
+            }
+          ]
+        },
+        {
+          "id": "dhp28:1",
+          "pali": "Pamādaṃ appamādena,",
+          "tokens": [
+            {
+              "word": "pamādaṃ",
+              "lemma": "pamāda",
+              "pos": "masc",
+              "root": "√mad",
+              "lemma_alternatives": [
+                "pamādi"
+              ]
+            },
+            {
+              "word": "appamādena",
+              "lemma": "appamāda",
+              "pos": "masc",
+              "root": "√mad",
+              "lemma_alternatives": [
+                "appamādena"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dhp28:2",
+          "pali": "yadā nudati paṇḍito;",
+          "tokens": [
+            {
+              "word": "yadā",
+              "lemma": "yadā",
+              "pos": "ind"
+            },
+            {
+              "word": "nudati",
+              "lemma": "nudati",
+              "pos": "pr",
+              "root": "√nud"
+            },
+            {
+              "word": "paṇḍito",
+              "lemma": "paṇḍita",
+              "pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "dhp28:3",
+          "pali": "Paññāpāsādamāruyha,",
+          "tokens": [
+            {
+              "word": "paññāpāsādamāruyha",
+              "lemma": "paññāpāsādamāruyha",
+              "pos": "ger"
+            }
+          ]
+        },
+        {
+          "id": "dhp28:4",
+          "pali": "asoko sokiniṃ pajaṃ;",
+          "tokens": [
+            {
+              "word": "asoko",
+              "lemma": "asoka",
+              "pos": "adj",
+              "root": "√suc 1"
+            },
+            {
+              "word": "sokiniṃ",
+              "lemma": "sokī",
+              "pos": "adj",
+              "root": "√suc 1"
+            },
+            {
+              "word": "pajaṃ",
+              "lemma": "pajā",
+              "pos": "fem",
+              "root": "√jan"
+            }
+          ]
+        },
+        {
+          "id": "dhp28:5",
+          "pali": "Pabbataṭṭhova bhūmaṭṭhe,",
+          "tokens": [
+            {
+              "word": "pabbataṭṭhova",
+              "sandhi": [
+                "pabbataṭṭho",
+                "iva"
+              ],
+              "components": [
+                {
+                  "lemma": "pabbataṭṭha",
+                  "pos": "adj"
+                },
+                {
+                  "lemma": "iva",
+                  "pos": "ind"
+                }
+              ]
+            },
+            {
+              "word": "bhūmaṭṭhe",
+              "lemma": "bhūmaṭṭha",
+              "pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "dhp28:6",
+          "pali": "dhīro bāle avekkhati.",
+          "tokens": [
+            {
+              "word": "dhīro",
+              "lemma": "dhīra",
+              "pos": "adj",
+              "root": "√dhā"
+            },
+            {
+              "word": "bāle",
+              "lemma": "bāla",
+              "pos": "adj",
+              "lemma_alternatives": [
+                "bālā"
+              ]
+            },
+            {
+              "word": "avekkhati",
+              "lemma": "avekkhati",
+              "pos": "pr",
+              "root": "√ikkh"
+            }
+          ]
+        },
+        {
+          "id": "dhp29:0",
+          "pali": "Pamattāpamattadvesahāyakabhikkhuvatthu",
+          "tokens": [
+            {
+              "word": "pamattāpamattadvesahāyakabhikkhuvatthu",
+              "sandhi": [
+                "pamattā",
+                "pamatta",
+                "dvesahāyakabhikkhuvatthu"
+              ],
+              "components": [
+                {
+                  "lemma": "pamatta",
+                  "pos": "pp",
+                  "root": "√mad"
+                },
+                {
+                  "lemma": "pamatta",
+                  "pos": "pp",
+                  "root": "√mad"
+                },
+                {
+                  "lemma": "dvesahāyakabhikkhuvatthu",
+                  "pos": "nt"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dhp29:1",
+          "pali": "Appamatto pamattesu,",
+          "tokens": [
+            {
+              "word": "appamatto",
+              "lemma": "appamatta",
+              "pos": "pp",
+              "root": "√mad"
+            },
+            {
+              "word": "pamattesu",
+              "lemma": "pamatta",
+              "pos": "pp",
+              "root": "√mad"
+            }
+          ]
+        },
+        {
+          "id": "dhp29:2",
+          "pali": "suttesu bahujāgaro;",
+          "tokens": [
+            {
+              "word": "suttesu",
+              "lemma": "sutta",
+              "pos": "pp",
+              "root": "√sup"
+            },
+            {
+              "word": "bahujāgaro",
+              "lemma": "bahujāgara",
+              "pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "dhp29:3",
+          "pali": "Abalassaṃva sīghasso,",
+          "tokens": [
+            {
+              "word": "abalassaṃva",
+              "sandhi": [
+                "abalassaṃ",
+                "iva"
+              ],
+              "components": [
+                {
+                  "lemma": "abalassa",
+                  "pos": "masc"
+                },
+                {
+                  "lemma": "iva",
+                  "pos": "ind"
+                }
+              ]
+            },
+            {
+              "word": "sīghasso",
+              "lemma": "sīghassa",
+              "pos": "masc"
+            }
+          ]
+        },
+        {
+          "id": "dhp29:4",
+          "pali": "hitvā yāti sumedhaso.",
+          "tokens": [
+            {
+              "word": "hitvā",
+              "lemma": "hitvā",
+              "pos": "abs",
+              "root": "√hā 1"
+            },
+            {
+              "word": "yāti",
+              "lemma": "yāti",
+              "pos": "pr",
+              "root": "√yā"
+            },
+            {
+              "word": "sumedhaso",
+              "lemma": "sumedhasa",
+              "pos": "adj",
+              "root": "√medh 1"
+            }
+          ]
+        },
+        {
+          "id": "dhp30:0",
+          "pali": "Maghavatthu",
+          "tokens": [
+            {
+              "word": "maghavatthu",
+              "lemma": "maghavatthu",
+              "pos": "nt"
+            }
+          ]
+        },
+        {
+          "id": "dhp30:1",
+          "pali": "Appamādena maghavā,",
+          "tokens": [
+            {
+              "word": "appamādena",
+              "lemma": "appamāda",
+              "pos": "masc",
+              "root": "√mad",
+              "lemma_alternatives": [
+                "appamādena"
+              ]
+            },
+            {
+              "word": "maghavā",
+              "lemma": "maghavant",
+              "pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "dhp30:2",
+          "pali": "devānaṃ seṭṭhataṃ gato;",
+          "tokens": [
+            {
+              "word": "devānaṃ",
+              "lemma": "deva",
+              "pos": "masc",
+              "root": "√div"
+            },
+            {
+              "word": "seṭṭhataṃ",
+              "lemma": "seṭṭhatā",
+              "pos": "fem"
+            },
+            {
+              "word": "gato",
+              "lemma": "gata",
+              "pos": "pp",
+              "root": "√gam"
+            }
+          ]
+        },
+        {
+          "id": "dhp30:3",
+          "pali": "Appamādaṃ pasaṃsanti,",
+          "tokens": [
+            {
+              "word": "appamādaṃ",
+              "lemma": "appamāda",
+              "pos": "masc",
+              "root": "√mad"
+            },
+            {
+              "word": "pasaṃsanti",
+              "lemma": "pasaṃsati",
+              "pos": "pr",
+              "root": "√saṃs 1"
+            }
+          ]
+        },
+        {
+          "id": "dhp30:4",
+          "pali": "pamādo garahito sadā.",
+          "tokens": [
+            {
+              "word": "pamādo",
+              "lemma": "pamāda",
+              "pos": "masc",
+              "root": "√mad",
+              "lemma_alternatives": [
+                "pamādi"
+              ]
+            },
+            {
+              "word": "garahito",
+              "lemma": "garahita",
+              "pos": "pp",
+              "root": "√garah"
+            },
+            {
+              "word": "sadā",
+              "lemma": "sadā",
+              "pos": "ind"
+            }
+          ]
+        },
+        {
+          "id": "dhp31:0",
+          "pali": "Aññatarabhikkhuvatthu",
+          "tokens": [
+            {
+              "word": "aññatarabhikkhuvatthu",
+              "sandhi": [
+                "aññatarabhikkhu",
+                "vatthu"
+              ],
+              "components": [
+                {
+                  "lemma": "aññatarabhikkhu",
+                  "pos": "masc"
+                },
+                {
+                  "lemma": "vatthu",
+                  "pos": "nt",
+                  "root": "√vas 1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dhp31:1",
+          "pali": "Appamādarato bhikkhu,",
+          "tokens": [
+            {
+              "word": "appamādarato",
+              "lemma": "appamādarata",
+              "pos": "adj"
+            },
+            {
+              "word": "bhikkhu",
+              "lemma": "bhikkhu",
+              "pos": "masc",
+              "root": "√bhikkh"
+            }
+          ]
+        },
+        {
+          "id": "dhp31:2",
+          "pali": "pamāde bhayadassi vā;",
+          "tokens": [
+            {
+              "word": "pamāde",
+              "lemma": "pamāda",
+              "pos": "masc",
+              "root": "√mad",
+              "lemma_alternatives": [
+                "pamādeti"
+              ]
+            },
+            {
+              "word": "bhayadassi",
+              "lemma": "bhayadassī",
+              "pos": "adj"
+            },
+            {
+              "word": "vā",
+              "lemma": "vā",
+              "pos": "ind"
+            }
+          ]
+        },
+        {
+          "id": "dhp31:3",
+          "pali": "Saṃyojanaṃ aṇuṃ thūlaṃ,",
+          "tokens": [
+            {
+              "word": "saṃyojanaṃ",
+              "lemma": "saṃyojana",
+              "pos": "nt",
+              "root": "√yuj"
+            },
+            {
+              "word": "aṇuṃ",
+              "lemma": "aṇu",
+              "pos": "adj"
+            },
+            {
+              "word": "thūlaṃ",
+              "lemma": "thūla",
+              "pos": "adj",
+              "root": "√thūl"
+            }
+          ]
+        },
+        {
+          "id": "dhp31:4",
+          "pali": "ḍahaṃ aggīva gacchati.",
+          "tokens": [
+            {
+              "word": "ḍahaṃ",
+              "lemma": "ḍahanta",
+              "pos": "prp",
+              "root": "√ḍah",
+              "lemma_alternatives": [
+                "ḍāha"
+              ]
+            },
+            {
+              "word": "aggīva",
+              "sandhi": [
+                "aggī",
+                "eva"
+              ],
+              "components": [
+                {
+                  "lemma": "aggi",
+                  "pos": "masc",
+                  "root": "√agg"
+                },
+                {
+                  "lemma": "eva",
+                  "pos": "ind"
+                }
+              ]
+            },
+            {
+              "word": "gacchati",
+              "lemma": "gacchati",
+              "pos": "pr",
+              "root": "√gam"
+            }
+          ]
+        },
+        {
+          "id": "dhp32:0",
+          "pali": "Nigamavāsitissattheravatthu",
+          "tokens": [
+            {
+              "word": "nigamavāsitissattheravatthu",
+              "sandhi": [
+                "nigamavāsi",
+                "tissattheravatthu"
+              ],
+              "components": [
+                {
+                  "lemma": "nigamavāsī",
+                  "pos": "adj"
+                },
+                {
+                  "lemma": "tissattheravatthu",
+                  "pos": "nt"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dhp32:1",
+          "pali": "Appamādarato bhikkhu,",
+          "tokens": [
+            {
+              "word": "appamādarato",
+              "lemma": "appamādarata",
+              "pos": "adj"
+            },
+            {
+              "word": "bhikkhu",
+              "lemma": "bhikkhu",
+              "pos": "masc",
+              "root": "√bhikkh"
+            }
+          ]
+        },
+        {
+          "id": "dhp32:2",
+          "pali": "pamāde bhayadassi vā;",
+          "tokens": [
+            {
+              "word": "pamāde",
+              "lemma": "pamāda",
+              "pos": "masc",
+              "root": "√mad",
+              "lemma_alternatives": [
+                "pamādeti"
+              ]
+            },
+            {
+              "word": "bhayadassi",
+              "lemma": "bhayadassī",
+              "pos": "adj"
+            },
+            {
+              "word": "vā",
+              "lemma": "vā",
+              "pos": "ind"
+            }
+          ]
+        },
+        {
+          "id": "dhp32:3",
+          "pali": "Abhabbo parihānāya,",
+          "tokens": [
+            {
+              "word": "abhabbo",
+              "lemma": "abhabba",
+              "pos": "ptp",
+              "root": "√bhū"
+            },
+            {
+              "word": "parihānāya",
+              "lemma": "parihāna",
+              "pos": "nt",
+              "root": "√hā 2"
+            }
+          ]
+        },
+        {
+          "id": "dhp32:4",
+          "pali": "nibbānasseva santike.",
+          "tokens": [
+            {
+              "word": "nibbānasseva",
+              "sandhi": [
+                "nibbānassa",
+                "eva"
+              ],
+              "components": [
+                {
+                  "lemma": "nibbāna",
+                  "pos": "nt",
+                  "root": "√vā"
+                },
+                {
+                  "lemma": "eva",
+                  "pos": "ind"
+                }
+              ]
+            },
+            {
+              "word": "santike",
+              "lemma": "santike",
+              "pos": "ind",
+              "lemma_alternatives": [
+                "santika",
+                "santikā"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dhp32:5",
+          "pali": "Appamādavaggo dutiyo.",
+          "tokens": [
+            {
+              "word": "appamādavaggo",
+              "lemma": "appamādavagga",
+              "pos": "masc"
+            },
+            {
+              "word": "dutiyo",
+              "lemma": "dutiya",
+              "pos": "ordin",
+              "lemma_alternatives": [
+                "dutī"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

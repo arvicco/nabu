@@ -1,0 +1,709 @@
+{
+  "id": "sn35",
+  "name_pali": "Saḷāyatanasaṃyutta",
+  "name_eng": "The Six Sense Bases",
+  "vagga": "Saḷāyatanavagga",
+  "pts": "S iv 1–204",
+  "suttas": [
+    {
+      "id": "sn35.24",
+      "segments": [
+        {
+          "id": "sn35.24:0.1",
+          "pali": "Saṃyutta Nikāya 35.24",
+          "tokens": [
+            {
+              "word": "saṃyutta",
+              "lemma": "saṃyutta",
+              "pos": "pp",
+              "root": "√yuj"
+            },
+            {
+              "word": "nikāya",
+              "lemma": "nikāya",
+              "pos": "masc",
+              "root": "√ci 1",
+              "lemma_alternatives": [
+                "nika"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sn35.24:0.2",
+          "pali": "3. Sabbavagga",
+          "tokens": [
+            {
+              "word": "sabbavagga",
+              "lemma": "sabbavagga",
+              "pos": "masc"
+            }
+          ]
+        },
+        {
+          "id": "sn35.24:0.3",
+          "pali": "Pahānasutta",
+          "tokens": [
+            {
+              "word": "pahānasutta",
+              "lemma": "pahānasutta",
+              "pos": "nt"
+            }
+          ]
+        },
+        {
+          "id": "sn35.24:1.1",
+          "pali": "“Sabbappahānāya vo, bhikkhave, dhammaṃ desessāmi.",
+          "tokens": [
+            {
+              "word": "sabbappahānāya",
+              "lemma": "sabbappahāna",
+              "pos": "nt"
+            },
+            {
+              "word": "vo",
+              "lemma": "tvaṃ",
+              "pos": "pron",
+              "lemma_alternatives": [
+                "tumha",
+                "vo"
+              ]
+            },
+            {
+              "word": "bhikkhave",
+              "lemma": "bhikkhu",
+              "pos": "masc",
+              "root": "√bhikkh"
+            },
+            {
+              "word": "dhammaṃ",
+              "lemma": "dhamma",
+              "pos": "masc",
+              "root": "√dhar 1",
+              "lemma_alternatives": [
+                "dhammā"
+              ]
+            },
+            {
+              "word": "desessāmi",
+              "lemma": "deseti",
+              "pos": "pr",
+              "root": "√dis 2"
+            }
+          ]
+        },
+        {
+          "id": "sn35.24:1.2",
+          "pali": "Taṃ suṇātha.",
+          "tokens": [
+            {
+              "word": "taṃ",
+              "lemma": "ta",
+              "pos": "pron",
+              "lemma_alternatives": [
+                "tvaṃ",
+                "tumha"
+              ]
+            },
+            {
+              "word": "suṇātha",
+              "lemma": "suṇāti",
+              "pos": "pr",
+              "root": "√su 1"
+            }
+          ]
+        },
+        {
+          "id": "sn35.24:1.3",
+          "pali": "Katamo ca, bhikkhave, sabbappahānāya dhammo?",
+          "tokens": [
+            {
+              "word": "katamo",
+              "lemma": "katama",
+              "pos": "pron"
+            },
+            {
+              "word": "ca",
+              "lemma": "ca",
+              "pos": "ind"
+            },
+            {
+              "word": "bhikkhave",
+              "lemma": "bhikkhu",
+              "pos": "masc",
+              "root": "√bhikkh"
+            },
+            {
+              "word": "sabbappahānāya",
+              "lemma": "sabbappahāna",
+              "pos": "nt"
+            },
+            {
+              "word": "dhammo",
+              "lemma": "dhamma",
+              "pos": "masc",
+              "root": "√dhar 1"
+            }
+          ]
+        },
+        {
+          "id": "sn35.24:1.4",
+          "pali": "Cakkhuṃ, bhikkhave, pahātabbaṃ, rūpā pahātabbā, cakkhuviññāṇaṃ pahātabbaṃ, cakkhusamphasso pahātabbo, yampidaṃ cakkhusamphassapaccayā uppajjati vedayitaṃ sukhaṃ vā dukkhaṃ vā adukkhamasukhaṃ vā tampi pahātabbaṃ …pe…",
+          "tokens": [
+            {
+              "word": "cakkhuṃ",
+              "lemma": "cakkhu",
+              "pos": "nt",
+              "root": "√cakkh"
+            },
+            {
+              "word": "bhikkhave",
+              "lemma": "bhikkhu",
+              "pos": "masc",
+              "root": "√bhikkh"
+            },
+            {
+              "word": "pahātabbaṃ",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            },
+            {
+              "word": "rūpā",
+              "lemma": "rūpa",
+              "pos": "nt",
+              "root": "√rūp"
+            },
+            {
+              "word": "pahātabbā",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            },
+            {
+              "word": "cakkhuviññāṇaṃ",
+              "lemma": "cakkhuviññāṇa",
+              "pos": "nt"
+            },
+            {
+              "word": "pahātabbaṃ",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            },
+            {
+              "word": "cakkhusamphasso",
+              "lemma": "cakkhusamphassa",
+              "pos": "masc"
+            },
+            {
+              "word": "pahātabbo",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            },
+            {
+              "word": "yampidaṃ",
+              "sandhi": [
+                "yaṃ",
+                "api",
+                "idaṃ"
+              ],
+              "components": [
+                {
+                  "lemma": "ya",
+                  "pos": "pron"
+                },
+                {
+                  "lemma": "api",
+                  "pos": "ind"
+                },
+                {
+                  "lemma": "ima",
+                  "pos": "pron"
+                }
+              ]
+            },
+            {
+              "word": "cakkhusamphassapaccayā",
+              "lemma": "cakkhusamphassapaccayā",
+              "pos": "ind"
+            },
+            {
+              "word": "uppajjati",
+              "lemma": "uppajjati",
+              "pos": "pr",
+              "root": "√pad"
+            },
+            {
+              "word": "vedayitaṃ",
+              "lemma": "vedayita",
+              "pos": "nt",
+              "root": "√vid 1"
+            },
+            {
+              "word": "sukhaṃ",
+              "lemma": "sukha",
+              "pos": "adj",
+              "root": "√sukh",
+              "lemma_alternatives": [
+                "sukhaṃ"
+              ]
+            },
+            {
+              "word": "vā",
+              "lemma": "vā",
+              "pos": "ind"
+            },
+            {
+              "word": "dukkhaṃ",
+              "lemma": "dukkha",
+              "pos": "adj",
+              "root": "√dukkh",
+              "lemma_alternatives": [
+                "dukkhaṃ"
+              ]
+            },
+            {
+              "word": "vā",
+              "lemma": "vā",
+              "pos": "ind"
+            },
+            {
+              "word": "adukkhamasukhaṃ",
+              "lemma": "adukkhamasukha",
+              "pos": "adj"
+            },
+            {
+              "word": "vā",
+              "lemma": "vā",
+              "pos": "ind"
+            },
+            {
+              "word": "tampi",
+              "sandhi": [
+                "taṃ",
+                "api"
+              ],
+              "components": [
+                {
+                  "lemma": "ta",
+                  "pos": "pron"
+                },
+                {
+                  "lemma": "api",
+                  "pos": "ind"
+                }
+              ]
+            },
+            {
+              "word": "pahātabbaṃ",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            },
+            {
+              "word": "pe",
+              "lemma": "peyyāla",
+              "pos": "nt",
+              "editorial": "peyyala"
+            }
+          ]
+        },
+        {
+          "id": "sn35.24:1.5",
+          "pali": "",
+          "tokens": []
+        },
+        {
+          "id": "sn35.24:1.6",
+          "pali": "jivhā pahātabbā, rasā pahātabbā, jivhāviññāṇaṃ pahātabbaṃ, jivhāsamphasso pahātabbo, yampidaṃ jivhāsamphassapaccayā uppajjati vedayitaṃ sukhaṃ vā dukkhaṃ vā adukkhamasukhaṃ vā tampi pahātabbaṃ.",
+          "tokens": [
+            {
+              "word": "jivhā",
+              "lemma": "jivhā",
+              "pos": "fem"
+            },
+            {
+              "word": "pahātabbā",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            },
+            {
+              "word": "rasā",
+              "lemma": "rasa",
+              "pos": "masc",
+              "root": "√ras",
+              "lemma_alternatives": [
+                "rasas"
+              ]
+            },
+            {
+              "word": "pahātabbā",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            },
+            {
+              "word": "jivhāviññāṇaṃ",
+              "lemma": "jivhāviññāṇa",
+              "pos": "nt"
+            },
+            {
+              "word": "pahātabbaṃ",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            },
+            {
+              "word": "jivhāsamphasso",
+              "lemma": "jivhāsamphassa",
+              "pos": "masc"
+            },
+            {
+              "word": "pahātabbo",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            },
+            {
+              "word": "yampidaṃ",
+              "sandhi": [
+                "yaṃ",
+                "api",
+                "idaṃ"
+              ],
+              "components": [
+                {
+                  "lemma": "ya",
+                  "pos": "pron"
+                },
+                {
+                  "lemma": "api",
+                  "pos": "ind"
+                },
+                {
+                  "lemma": "ima",
+                  "pos": "pron"
+                }
+              ]
+            },
+            {
+              "word": "jivhāsamphassapaccayā",
+              "lemma": "jivhāsamphassapaccayā",
+              "pos": "ind"
+            },
+            {
+              "word": "uppajjati",
+              "lemma": "uppajjati",
+              "pos": "pr",
+              "root": "√pad"
+            },
+            {
+              "word": "vedayitaṃ",
+              "lemma": "vedayita",
+              "pos": "nt",
+              "root": "√vid 1"
+            },
+            {
+              "word": "sukhaṃ",
+              "lemma": "sukha",
+              "pos": "adj",
+              "root": "√sukh",
+              "lemma_alternatives": [
+                "sukhaṃ"
+              ]
+            },
+            {
+              "word": "vā",
+              "lemma": "vā",
+              "pos": "ind"
+            },
+            {
+              "word": "dukkhaṃ",
+              "lemma": "dukkha",
+              "pos": "adj",
+              "root": "√dukkh",
+              "lemma_alternatives": [
+                "dukkhaṃ"
+              ]
+            },
+            {
+              "word": "vā",
+              "lemma": "vā",
+              "pos": "ind"
+            },
+            {
+              "word": "adukkhamasukhaṃ",
+              "lemma": "adukkhamasukha",
+              "pos": "adj"
+            },
+            {
+              "word": "vā",
+              "lemma": "vā",
+              "pos": "ind"
+            },
+            {
+              "word": "tampi",
+              "sandhi": [
+                "taṃ",
+                "api"
+              ],
+              "components": [
+                {
+                  "lemma": "ta",
+                  "pos": "pron"
+                },
+                {
+                  "lemma": "api",
+                  "pos": "ind"
+                }
+              ]
+            },
+            {
+              "word": "pahātabbaṃ",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            }
+          ]
+        },
+        {
+          "id": "sn35.24:1.7",
+          "pali": "Kāyo pahātabbo …",
+          "tokens": [
+            {
+              "word": "kāyo",
+              "lemma": "ka",
+              "pos": "pron",
+              "lemma_alternatives": [
+                "kāya",
+                "ki"
+              ]
+            },
+            {
+              "word": "pahātabbo",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            }
+          ]
+        },
+        {
+          "id": "sn35.24:1.8",
+          "pali": "mano pahātabbo, dhammā pahātabbā, manoviññāṇaṃ pahātabbaṃ, manosamphasso pahātabbo, yampidaṃ manosamphassapaccayā uppajjati vedayitaṃ sukhaṃ vā dukkhaṃ vā adukkhamasukhaṃ vā tampi pahātabbaṃ.",
+          "tokens": [
+            {
+              "word": "mano",
+              "lemma": "manas",
+              "pos": "masc",
+              "root": "√man"
+            },
+            {
+              "word": "pahātabbo",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            },
+            {
+              "word": "dhammā",
+              "lemma": "dhamma",
+              "pos": "masc",
+              "root": "√dhar 1",
+              "lemma_alternatives": [
+                "dhammā"
+              ]
+            },
+            {
+              "word": "pahātabbā",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            },
+            {
+              "word": "manoviññāṇaṃ",
+              "lemma": "manoviññāṇa",
+              "pos": "nt"
+            },
+            {
+              "word": "pahātabbaṃ",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            },
+            {
+              "word": "manosamphasso",
+              "lemma": "manosamphassa",
+              "pos": "masc"
+            },
+            {
+              "word": "pahātabbo",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            },
+            {
+              "word": "yampidaṃ",
+              "sandhi": [
+                "yaṃ",
+                "api",
+                "idaṃ"
+              ],
+              "components": [
+                {
+                  "lemma": "ya",
+                  "pos": "pron"
+                },
+                {
+                  "lemma": "api",
+                  "pos": "ind"
+                },
+                {
+                  "lemma": "ima",
+                  "pos": "pron"
+                }
+              ]
+            },
+            {
+              "word": "manosamphassapaccayā",
+              "lemma": "manosamphassapaccayā",
+              "pos": "ind"
+            },
+            {
+              "word": "uppajjati",
+              "lemma": "uppajjati",
+              "pos": "pr",
+              "root": "√pad"
+            },
+            {
+              "word": "vedayitaṃ",
+              "lemma": "vedayita",
+              "pos": "nt",
+              "root": "√vid 1"
+            },
+            {
+              "word": "sukhaṃ",
+              "lemma": "sukha",
+              "pos": "adj",
+              "root": "√sukh",
+              "lemma_alternatives": [
+                "sukhaṃ"
+              ]
+            },
+            {
+              "word": "vā",
+              "lemma": "vā",
+              "pos": "ind"
+            },
+            {
+              "word": "dukkhaṃ",
+              "lemma": "dukkha",
+              "pos": "adj",
+              "root": "√dukkh",
+              "lemma_alternatives": [
+                "dukkhaṃ"
+              ]
+            },
+            {
+              "word": "vā",
+              "lemma": "vā",
+              "pos": "ind"
+            },
+            {
+              "word": "adukkhamasukhaṃ",
+              "lemma": "adukkhamasukha",
+              "pos": "adj"
+            },
+            {
+              "word": "vā",
+              "lemma": "vā",
+              "pos": "ind"
+            },
+            {
+              "word": "tampi",
+              "sandhi": [
+                "taṃ",
+                "api"
+              ],
+              "components": [
+                {
+                  "lemma": "ta",
+                  "pos": "pron"
+                },
+                {
+                  "lemma": "api",
+                  "pos": "ind"
+                }
+              ]
+            },
+            {
+              "word": "pahātabbaṃ",
+              "lemma": "pahātabba",
+              "pos": "ptp",
+              "root": "√hā 1"
+            }
+          ]
+        },
+        {
+          "id": "sn35.24:1.9",
+          "pali": "Ayaṃ kho, bhikkhave, sabbappahānāya dhammo”ti.",
+          "tokens": [
+            {
+              "word": "ayaṃ",
+              "lemma": "ima",
+              "pos": "pron",
+              "lemma_alternatives": [
+                "aya",
+                "ayas"
+              ]
+            },
+            {
+              "word": "kho",
+              "lemma": "kho",
+              "pos": "ind"
+            },
+            {
+              "word": "bhikkhave",
+              "lemma": "bhikkhu",
+              "pos": "masc",
+              "root": "√bhikkh"
+            },
+            {
+              "word": "sabbappahānāya",
+              "lemma": "sabbappahāna",
+              "pos": "nt"
+            },
+            {
+              "word": "dhammo",
+              "lemma": "dhamma",
+              "pos": "masc",
+              "root": "√dhar 1"
+            },
+            {
+              "word": "ti",
+              "lemma": "iti",
+              "pos": "ind"
+            }
+          ]
+        },
+        {
+          "id": "sn35.24:1.10",
+          "pali": "Dutiyaṃ.",
+          "tokens": [
+            {
+              "word": "dutiyaṃ",
+              "lemma": "dutiya",
+              "pos": "ordin",
+              "lemma_alternatives": [
+                "dutiyaṃ",
+                "dutiyā",
+                "dutī"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+pali-canon-lemmas:
+  adapter: Nabu::Adapters::PaliCanonLemmas
+  adopted: "2026-12-24"
+  kind: module   # annotation only: lemmas on the held suttacentral passages, zero document rows
+  function: "lemma layer — DPD lemmas and gold judgments on the SuttaCentral Pāli canon"   # the site's holdings cell (no numbers)
+  requires: [suttacentral]   # every row joins a held suttacentral segment by its id
+  axes: [indic, buddhist]
+  wired: false   # not yet fetched. First fetch: a sparse cone of
+                 # github.com/dangerzig/pali-canon (data/lemmatized + the
+                 # gold file + LICENSE-DATA.md, about 593 MB). The layer
+                 # lands on passages only once its join onto suttacentral
+                 # is built (the PaliLemmaLayer seam asserts token parity).
+  # Dan Zigmond's lemmatization of the Mahāsaṅgīti root text (2,847,446
+  # tokens, lemmatizer 2.5 over DPD v0.4.20261026; automatic, 95.1%
+  # whole-token against DPD's own examples) and 45,176 located gold
+  # judgments from DPD's example sentences. CC BY-NC-SA 4.0
+  # (LICENSE-DATA.md) → nc, like the held dpd.
+  sync_policy: manual

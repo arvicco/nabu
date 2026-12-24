@@ -1,0 +1,172 @@
+{
+  "id": "sn1",
+  "name_pali": "Devatāsaṃyutta",
+  "name_eng": "Deities",
+  "vagga": "Sagāthāvagga",
+  "pts": "S i 1–44",
+  "suttas": [
+    {
+      "id": "sn1.45",
+      "segments": [
+        {
+          "id": "sn1.45:0.1",
+          "pali": "Saṃyutta Nikāya 1.45",
+          "tokens": [
+            {
+              "word": "saṃyutta",
+              "lemma": "saṃyutta",
+              "pos": "pp",
+              "root": "√yuj"
+            },
+            {
+              "word": "nikāya",
+              "lemma": "nikāya",
+              "pos": "masc",
+              "root": "√ci 1",
+              "lemma_alternatives": [
+                "nika"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sn1.45:0.2",
+          "pali": "5. Ādittavagga",
+          "tokens": [
+            {
+              "word": "ādittavagga",
+              "lemma": "ādittavagga",
+              "pos": "masc"
+            }
+          ]
+        },
+        {
+          "id": "sn1.45:0.3",
+          "pali": "Anomasutta",
+          "tokens": [
+            {
+              "word": "anomasutta",
+              "lemma": "anomasutta",
+              "pos": "nt"
+            }
+          ]
+        },
+        {
+          "id": "sn1.45:1.1",
+          "pali": "“Anomanāmaṃ nipuṇatthadassiṃ,",
+          "tokens": [
+            {
+              "word": "anomanāmaṃ",
+              "lemma": "anomanāma",
+              "pos": "adj"
+            },
+            {
+              "word": "nipuṇatthadassiṃ",
+              "lemma": "nipuṇatthadassī",
+              "pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "sn1.45:1.2",
+          "pali": "Paññādadaṃ kāmālaye asattaṃ;",
+          "tokens": [
+            {
+              "word": "paññādadaṃ",
+              "lemma": "paññādada",
+              "pos": "adj"
+            },
+            {
+              "word": "kāmālaye",
+              "lemma": "kāmālaya",
+              "pos": "masc"
+            },
+            {
+              "word": "asattaṃ",
+              "lemma": "asatta",
+              "pos": "pp",
+              "root": "√saj 1"
+            }
+          ]
+        },
+        {
+          "id": "sn1.45:1.3",
+          "pali": "Taṃ passatha sabbaviduṃ sumedhaṃ,",
+          "tokens": [
+            {
+              "word": "taṃ",
+              "lemma": "ta",
+              "pos": "pron",
+              "lemma_alternatives": [
+                "tvaṃ",
+                "tumha"
+              ]
+            },
+            {
+              "word": "passatha",
+              "lemma": "passati",
+              "pos": "pr",
+              "root": "√dis 1"
+            },
+            {
+              "word": "sabbaviduṃ",
+              "lemma": "sabbavidū",
+              "pos": "adj"
+            },
+            {
+              "word": "sumedhaṃ",
+              "lemma": "sumedha",
+              "pos": "adj",
+              "root": "√medh 1",
+              "lemma_alternatives": [
+                "sumedhā"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sn1.45:1.4",
+          "pali": "Ariye pathe kamamānaṃ mahesin”ti.",
+          "tokens": [
+            {
+              "word": "ariye",
+              "lemma": "ariya",
+              "pos": "adj",
+              "lemma_alternatives": [
+                "ariyati"
+              ]
+            },
+            {
+              "word": "pathe",
+              "lemma": "patha",
+              "pos": "masc",
+              "root": "√path 1",
+              "lemma_alternatives": [
+                "pathati"
+              ]
+            },
+            {
+              "word": "kamamānaṃ",
+              "lemma": "kamamāna",
+              "pos": "prp",
+              "root": "√kam 1"
+            },
+            {
+              "word": "mahesin",
+              "lemma": "mahesi",
+              "pos": "masc",
+              "lemma_alternatives": [
+                "mahesī"
+              ]
+            },
+            {
+              "word": "ti",
+              "lemma": "iti",
+              "pos": "ind"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
