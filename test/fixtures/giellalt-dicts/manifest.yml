@@ -44,3 +44,191 @@ files:
     url: https://raw.githubusercontent.com/giellalt/dict-vot-rus/main/src/Num_votrus.xml
     whole: true
     trim: "none"
+  - path: "dict-kpv-rus/src/CC_kpvrus.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-kpv-rus/main/src/CC_kpvrus.xml
+    whole: false
+    trim: "the first 3 of 5 entries"
+  - path: "dict-rus-kpv/src/N_Prop_ruskpv.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-rus-kpv/main/src/N_Prop_ruskpv.xml
+    whole: true
+    trim: "none"
+  - path: "dict-kpv-koi/src/Num_kpvkoi.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-kpv-koi/main/src/Num_kpvkoi.xml
+    whole: true
+    trim: "none"
+  - path: "dict-kpv-udm/src/CS_kpvudm.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-kpv-udm/main/src/CS_kpvudm.xml
+    whole: true
+    trim: "none"
+  - path: "dict-udm-fin/src/A_mwe_udmfin.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-udm-fin/main/src/A_mwe_udmfin.xml
+    whole: true
+    trim: "none"
+  - path: "dict-fin-udm/src/Suf_finudm.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-fin-udm/main/src/Suf_finudm.xml
+    whole: false
+    trim: "the first 3 of 9 entries"
+  - path: "dict-est-udm/src/N_Prop_estudm.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-est-udm/main/src/N_Prop_estudm.xml
+    whole: true
+    trim: "none"
+  - path: "dict-hun-udm/src/Num_hunudm.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-hun-udm/main/src/Num_hunudm.xml
+    whole: true
+    trim: "none"
+  - path: "dict-udm-hun/src/Num_udmhun.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-udm-hun/main/src/Num_udmhun.xml
+    whole: true
+    trim: "none"
+  - path: "dict-myv-deu/src/CS_myv2deu.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-myv-deu/main/src/CS_myv2deu.xml
+    whole: true
+    trim: "none"
+  - path: "dict-deu-myv/src/CS_deumyv.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-deu-myv/main/src/CS_deumyv.xml
+    whole: false
+    trim: "the first 3 of 4 entries"
+  - path: "dict-eng-myv/src/CC_engmyv.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-eng-myv/main/src/CC_engmyv.xml
+    whole: false
+    trim: "the first 3 of 6 entries"
+  - path: "dict-est-myv/src/Pr_estmyv.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-est-myv/main/src/Pr_estmyv.xml
+    whole: true
+    trim: "none"
+  - path: "dict-mdf-rus/src/Descr_mdfrus.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-mdf-rus/main/src/Descr_mdfrus.xml
+    whole: true
+    trim: "none"
+  - path: "dict-rus-mdf/src/Pr_rusmdf.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-rus-mdf/main/src/Pr_rusmdf.xml
+    whole: false
+    trim: "the first 3 of 34 entries"
+  - path: "dict-rus-myv/src/Det_rusmyv.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-rus-myv/main/src/Det_rusmyv.xml
+    whole: true
+    trim: "none"
+  - path: "dict-mdf-eng/src/Det_mdf2eng.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-mdf-eng/main/src/Det_mdf2eng.xml
+    whole: false
+    trim: "the first 3 of 16 entries"
+  - path: "dict-mdf-myv/src/CC_mdfmyv.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-mdf-myv/main/src/CC_mdfmyv.xml
+    whole: true
+    trim: "none"
+  - path: "dict-myv-mdf/src/Descr_myvmdf.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-myv-mdf/main/src/Descr_myvmdf.xml
+    whole: true
+    trim: "none"
+  - path: "dict-mhr-rus/src/N_mwe_mhrrus.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-mhr-rus/main/src/N_mwe_mhrrus.xml
+    whole: false
+    trim: "the first 3 of 10 entries"
+  - path: "dict-mrj-rus/src/A_mrjrus.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-mrj-rus/main/src/A_mrjrus.xml
+    whole: true
+    trim: "none"
+  - path: "dict-mhr-mrj/src/N_Prop_mhrmrj.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-mhr-mrj/main/src/N_Prop_mhrmrj.xml
+    whole: true
+    trim: "none"
+  - path: "dict-mrj-mhr/src/N_Prop_mrjmhr.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-mrj-mhr/main/src/N_Prop_mrjmhr.xml
+    whole: true
+    trim: "none"
+  - path: "dict-sme-nob/src/N_Prop_Pl_smenob.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-sme-nob/main/src/N_Prop_Pl_smenob.xml
+    whole: true
+    trim: "none"
+  - path: "dict-nob-sme/src/Num_static_nobsme.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-nob-sme/main/src/Num_static_nobsme.xml
+    whole: true
+    trim: "none"
+  - path: "dict-fin-sme/src/Cmp_finsme.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-fin-sme/main/src/Cmp_finsme.xml
+    whole: false
+    trim: "the first 3 of 5 entries"
+  - path: "dict-fin-smn/src/mwe_Interj_finsmn.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-fin-smn/main/src/mwe_Interj_finsmn.xml
+    whole: true
+    trim: "none"
+  - path: "dict-sma-fin/src/prop_smafin.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-sma-fin/main/src/prop_smafin.xml
+    whole: false
+    trim: "the first 3 of 4 entries"
+  - path: "dict-sma-mul/src/cc_smamul.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-sma-mul/main/src/cc_smamul.xml
+    whole: false
+    trim: "the first 3 of 8 entries"
+  - path: "dict-sma-sme/src/all_smasme.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-sma-sme/main/src/all_smasme.xml
+    whole: false
+    trim: "the first 3 of 4213 entries"
+  - path: "dict-sma-swe/src/propPl_smaswe.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-sma-swe/main/src/propPl_smaswe.xml
+    whole: false
+    trim: "the first 3 of 27 entries"
+  - path: "dict-sme-eng/src/X_smeeng.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-sme-eng/main/src/X_smeeng.xml
+    whole: false
+    trim: "the first 3 of 7959 entries"
+  - path: "dict-sme-fin/src/pronRefl_smefin.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-sme-fin/main/src/pronRefl_smefin.xml
+    whole: true
+    trim: "none"
+  - path: "dict-sme-sma/src/all_smesma.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-sme-sma/main/src/all_smesma.xml
+    whole: false
+    trim: "the first 3 of 4960 entries"
+  - path: "dict-sme-smj/src/all_smesmj.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-sme-smj/main/src/all_smesmj.xml
+    whole: false
+    trim: "the first 3 of 10451 entries"
+  - path: "dict-sme-smn/src/all_smesmn.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-sme-smn/main/src/all_smesmn.xml
+    whole: false
+    trim: "the first 3 of 9344 entries"
+  - path: "dict-smj-sme/src/all_smjsme.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-smj-sme/main/src/all_smjsme.xml
+    whole: false
+    trim: "the first 3 of 8824 entries"
+  - path: "dict-smn-fin/src/Clitic_smnfin.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-smn-fin/main/src/Clitic_smnfin.xml
+    whole: true
+    trim: "none"
+  - path: "dict-smn-sme/src/all_smnsme.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-smn-sme/main/src/all_smnsme.xml
+    whole: false
+    trim: "the first 3 of 7673 entries"
+  - path: "dict-sms-mul/src/V_Copula_sms2x.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-sms-mul/main/src/V_Copula_sms2x.xml
+    whole: true
+    trim: "none"
+  - path: "dict-swe-sma/src/n_swesma.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-swe-sma/main/src/n_swesma.xml
+    whole: true
+    trim: "none"
+  - path: "dict-nob-sma/src/cc_nobsma.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-nob-sma/main/src/cc_nobsma.xml
+    whole: true
+    trim: "none"
+  - path: "dict-nob-smj/src/A_nobsmj.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-nob-smj/main/src/A_nobsmj.xml
+    whole: false
+    trim: "the first 3 of 517 entries"
+  - path: "dict-nob-sms/src/V_Copula_nobsms.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-nob-sms/main/src/V_Copula_nobsms.xml
+    whole: true
+    trim: "none"
+  - path: "dict-sjd-sjt/src/gtdict_sjdsjt.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-sjd-sjt/main/src/gtdict_sjdsjt.xml
+    whole: false
+    trim: "the first 3 of 84 entries"
+  - path: "dict-kpv-rus/inc/Other_kpvrus.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-kpv-rus/main/inc/Other_kpvrus.xml
+    whole: false
+    trim: "the first entry (rejected-grain specimen: inc/ of the repositories added 2026-12-24)"
+  - path: "dict-sme-nob/src/meta.xml"
+    url: https://raw.githubusercontent.com/giellalt/dict-sme-nob/main/src/meta.xml
+    whole: true
+    trim: "none (rejected-grain specimen: the site metadata file)"

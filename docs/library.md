@@ -3664,7 +3664,9 @@ its normalised form.
 corpus of the University of Tartu and the Livonian Institute, every
 digital Livonian text found in 2021 aligned with Latvian, Estonian and
 English (CC BY-NC-SA 4.0). **`giellalt-dicts`** — the GiellaLT bilingual
-dictionaries of Livonian, Votic, Veps and Livvi, modern lexicography from
+dictionaries of Livonian, Votic, Veps and Livvi, and with them those of
+Komi, Udmurt, Erzya, Moksha, Meadow and Hill Mari and the North, South,
+Lule, Inari, Skolt and Kildin Saami languages, modern lexicography from
 UiT The Arctic University of Norway and the language communities (CC BY
 4.0).
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE r SYSTEM "../dtd/rusmdf.dtd">
+<r id="rusmdf" xml:lang="rus">
+<e> <lg> <l pos="Pr">без</l><phonet>без</phonet> </lg>  <mg> <head>предлог, в мокш. и эрз. языках его семантике соответствует значение суффикса изъятельного падежа существительного</head> <xg> <ru>без дома</ru> <tg xml:lang="mdf"><t>кудфтома;</t></tg> </xg> <xg> <ru>без ноги</ru> <tg xml:lang="mdf"><t>пильгфтеме</t></tg> </xg> </mg>  </e>
+<e> <lg> <l pos="Pr">в</l><phonet>в</phonet> </lg> предлог  <mg idNo="1"> <defNative/> <tg xml:lang="mdf"><t>эс, потмос (или ф. направит. п-жа): <b>в дом</b> кудть эс, кудть потмос, кудс/куду; </t></tg> </mg> <mg idNo="2"> <defNative/> <tg xml:lang="mdf"><t> эса, потмоса (или ф. местн. п-жа): <b>в доме</b> кудть эса/потмоса, кудса;</t></tg> </mg> <mg> <defNative/> <tg xml:lang="mdf"><t></t></tg></mg><mg idNo="3"> <defNative/> <tg xml:lang="mdf"><t>ф. сравнит. п-жа: <b>в два километра</b> кафта вайгяльпешка;</t></tg> </mg> <mg idNo="4"> <defNative/> <tg xml:lang="mdf"><t> ф. исх. п-жа: <b>в этот день</b> тя шиста, тя шиня; </t></tg> </mg> <mg idNo="5"> <defNative/> <tg xml:lang="mdf"><t> ф. превратит. п-жа: <b>превратить в сказку</b> тиемс ёфксокс; </t></tg> </mg> <mg idNo="6"> <defNative/> <tg xml:lang="mdf"><t> сяда <b>в два раза больше</b> кафксть сяда оцю/лама; <b>в течение дня</b> шиньперьф</t></tg> </mg>  </e>
+<e> <lg> <l pos="Pr">вдоль</l><phonet>вдоль</phonet> </lg> предлог  <mg> <defNative/> <tg xml:lang="mdf"><t>кувалмова, кувалма</t></tg> </mg>  </e>
+</r>
