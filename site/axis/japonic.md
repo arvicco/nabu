@@ -20,12 +20,13 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these twenty-one answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty-three answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
 | `aozora` | texts | open | wired · manual | 17,195 docs / 2,991,807 passages |
 | `edrdg` | dictionary | attribution | wired · manual | 231,322 entries |
+| `hachidaishu` | annotated corpus | attribution | not yet wired | not synced yet |
 | `haga-jinmei` | dictionary | open | wired · manual | 54,558 entries |
 | `hdic` | dictionary | attribution | wired · manual | 96,414 entries |
 | `honkoku` | texts | attribution | wired · manual | 6,326 docs / 135,208 passages |
@@ -40,6 +41,7 @@ A source wears every desk it serves — these twenty-one answer this desk. Holdi
 | `oncoj` | annotated corpus | attribution | wired · frozen | 4,991 docs / 33,192 passages |
 | `oncoj-lexicon` | dictionary | attribution | wired · frozen | 5,869 entries |
 | `robbeetstriangulation` | dictionary | attribution | wired · manual | 3,173 entries |
+| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
 | `unihan` | dictionary | open | wired · manual | 102,998 entries |
 | `wiktionary-ain` | dictionary | attribution | wired · manual | 2,078 entries |
 | `wiktionary-jpx-pro` | dictionary | attribution | wired · manual | 470 entries |

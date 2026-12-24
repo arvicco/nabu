@@ -41,6 +41,7 @@ kinds:
   dcs: treebank
   llct1: treebank
   oncoj: annotated corpus
+  hachidaishu: annotated corpus
   # documentary / epigraphic shelves
   papyri-ddbdp: papyri
   edh: inscriptions
