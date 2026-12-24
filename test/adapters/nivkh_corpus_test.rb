@@ -100,6 +100,18 @@ module Adapters
       assert_equal "Сахалинский", d.metadata["dialect"]
     end
 
+    # The dialect rides as a facet too, so the niv-dialect rule of
+    # config/lect_facet_rules.yml can put each text on its registry variety.
+    def test_the_dialect_rides_as_a_facet_for_the_variety_rule
+      assert_equal({ "value" => "Амурский" }, doc("26_shrsh").metadata.dig("facets", "dialect"))
+      assert_equal({ "value" => "Сахалинский" }, doc("a488_sng").metadata.dig("facets", "dialect"))
+      rule = YAML.safe_load_file(File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_facet_rules.yml"))
+                 .fetch("rules").find { |r| r["id"] == "niv-dialect" }
+      assert_equal ["nivkh-corpus"], rule["sources"]
+      assert_equal({ "Амурский" => "niv/amur", "Сахалинский" => "niv/sakh", "Шмидтовский" => "niv/schm" },
+                   rule["map"])
+    end
+
     # --- fetch (WebMock only) ----------------------------------------------------------------
 
     # A zip shaped like the release: the three language dirs at its root.
