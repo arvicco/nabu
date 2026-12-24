@@ -1045,3 +1045,12 @@ sources:
     # The shelf stores the honest-coarse zho; this row transcribes the
     # dataset's own period onto the existing stage. Tier certain.
     zho: { lect: "zho:lhan", tier: certain }
+  kw-wikisource:
+    # The Cornish Wikisource cone codes kw on exactly the Late Cornish
+    # pieces (Lhuyd's preface and John of Chyannor 1707, Bodinar's letter
+    # 1776, the two Pryce pieces of 1698–1790): the adapter claims oco for
+    # the Vocabularium and cnx for the Middle Cornish works, so its kw is the
+    # registry's Late Cornish stage, which names this cone as its consumer
+    # (band 1575–1800; every kw piece is dated 1660–1790, inside it). Tier
+    # certain: the source is the stage's own named consumer.
+    kw: { lect: "kw:late", tier: certain }

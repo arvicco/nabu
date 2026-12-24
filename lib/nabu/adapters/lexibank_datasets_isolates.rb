@@ -72,10 +72,13 @@ module Nabu
     # column upstream — declared), heads its sets.
     #
     # Languages: ISO 639-3 codes pass through bare where upstream gives
-    # them (29 of 35); six rows carry only a Glottocode (display-only), and
-    # the proto row wears the namespaced northperulex-Proto-Bora-Muinane.
-    # The dictionary language is sai (ISO 639-5, South American Indian
-    # languages) — the lect registry has no South American node yet.
+    # them (29 of 35); the six rows that carry only a Glottocode take the
+    # registry nodes minted for them on 2026-12-24 (the varieties map
+    # below: Coeruna sai-coe, Andoquero sai-and, Hibito hib, Peba sai-peb,
+    # Juri sai-yri, and Proto-Bora-Muinane sai-bor-pro → sai-bor:pro).
+    # The dictionary language stays sai (ISO 639-5, South American Indian
+    # languages), declared coarse: the registry declines to mint it, a
+    # geographic collection and not a clade.
     #
     # Upstream reconciliation (README: 35 varieties, 200 concepts, 4,986
     # lexemes, 4,986 cognates in 3,660 sets). Full dry parse at the pin:
@@ -101,6 +104,12 @@ module Nabu
           sha256: "e3d61805b68f52138cb10af1c60a62d3ec736b48652de3f189974ed1cd987054"
         ),
         proto_varieties: ["Proto-Bora-Muinane"],
+        # The six Glottocode-only varieties on the registry nodes minted for
+        # them (nabu-lects, 2026-12-24); the rest ride their ISO codes.
+        varieties: {
+          "Proto-Bora-Muinane" => "sai-bor-pro", "Coeruna" => "sai-coe", "MiranhaCarapana-Tapuya" => "sai-and",
+          "Chibito" => "hib", "Pebas" => "sai-peb", "Juri" => "sai-yri"
+        },
         rejected_grains: {
           "raw" => "upstream's source table",
           "analysis" => "the sound-correspondence study's scripts and derived tables"

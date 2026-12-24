@@ -241,6 +241,7 @@ class PosturesTest < Minitest::Test
     assert_equal 392, lect.size,
     assert_equal 393, lect.size,
     assert_equal 403, lect.size,
+    assert_equal 402, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -719,7 +720,8 @@ class PosturesTest < Minitest::Test
                  "jenner-khmer ADDED — identity okz (the two books split the period by shelf): 392→393"
                  "twelve Wiktionary shelves ADDED (Middle Mongol, Phoenician, Punic, Bactrian, " \
                  "Luwian, Classical Mandaic, Parthian, Lycian, Sogdian, Khotanese, Polabian, " \
-                 "Slovincian — identity): 391→403"
+                 "Slovincian — identity): 391→403; " \
+                 "kw-wikisource RETIRED (machine-postured by the kw → kw:late override): 403→402"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1008,6 +1010,10 @@ class PosturesTest < Minitest::Test
     assert_equal({ "dates" => 57, "codemap" => 59, "identity" => 275, "pending" => 2 }, by_posture)
     # Twelve Wiktionary shelves join identity on their registry anchors (xng,
     # phn, xpu, xbc, xlu, myz, xpr, xlc, sog, kho, pox, zlw-slv): 273→285.
-    assert_equal({ "dates" => 57, "codemap" => 59, "identity" => 285, "pending" => 2 }, by_posture)
+    # kw-wikisource leaves identity (machine-postured by its kw → kw:late
+    # override): 285→284. northperulex moves pending → identity once its
+    # members' registry nodes exist (the shelf language sai declared
+    # coarse): identity 284→285, pending 2→1.
+    assert_equal({ "dates" => 57, "codemap" => 59, "identity" => 285, "pending" => 1 }, by_posture)
   end
 end

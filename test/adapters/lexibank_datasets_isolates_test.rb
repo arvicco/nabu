@@ -100,6 +100,16 @@ class LexibankDatasetsIsolatesTest < Minitest::Test
     assert_includes fire.body, "no reconstruction in this dataset — the concept heads the set"
   end
 
+  # The six varieties upstream gives only a Glottocode take the registry
+  # nodes minted for them on 2026-12-24 (each a node of the nabu-lects
+  # northern Peru package, read on the registry: sai-bor:pro through the
+  # sai-bor-pro codemap row, sai-coe, sai-and, hib, sai-peb, sai-yri).
+  def test_northperulex_puts_its_glottocode_only_varieties_on_their_registry_codes
+    assert_equal({ "Proto-Bora-Muinane" => "sai-bor-pro", "Coeruna" => "sai-coe",
+                   "MiranhaCarapana-Tapuya" => "sai-and", "Chibito" => "hib", "Pebas" => "sai-peb",
+                   "Juri" => "sai-yri" }, Nabu::Adapters::Northperulex.dataset.varieties)
+  end
+
   def test_northperulex_heads_with_proto_bora_muinane_and_keeps_isolates_on_their_iso_codes
     name = set(Nabu::Adapters::Northperulex, "866")
     assert_equal "momo", name.headword, "the declared proto row heads its set"
