@@ -3,7 +3,7 @@ wiktionary-olo:   # 02-sources row 690
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [baltic, uralic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-24: 615 entries
                  # EXPECT 1 dictionary doc → 615 entries / 409 reflex rows (408
                  # etymon + 1 descendant), 0 glossless, 0 headwordless skips (dry
                  # parse 2026-12-24 of the olo split of the 2026-10-30 extraction).

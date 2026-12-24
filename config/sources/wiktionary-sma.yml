@@ -3,7 +3,7 @@ wiktionary-sma:   # 02-sources row 693
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, uralic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-24: 263 entries
                  # EXPECT 1 dictionary doc → 263 entries / 203 reflex rows (202
                  # etymon + 1 descendant), 13 glossless, 0 headwordless skips (dry
                  # parse 2026-12-24 of the sma split of the 2026-10-30 extraction).

@@ -3,7 +3,7 @@ wiktionary-koi:   # 02-sources row 691
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, uralic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-24: 345 entries
                  # EXPECT 1 dictionary doc → 345 entries / 383 reflex rows (383
                  # etymon + 0 descendant), 0 glossless, 0 headwordless skips (dry
                  # parse 2026-12-24 of the koi split of the 2026-10-30 extraction).

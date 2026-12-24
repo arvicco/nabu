@@ -3,7 +3,7 @@ wiktionary-mrj:   # 02-sources row 695
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, uralic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-24: 189 entries
                  # EXPECT 1 dictionary doc → 189 entries / 197 reflex rows (197
                  # etymon + 0 descendant), 0 glossless, 0 headwordless skips (dry
                  # parse 2026-12-24 of the mrj split of the 2026-10-30 extraction).

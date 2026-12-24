@@ -3,7 +3,7 @@ wiktionary-sju:   # 02-sources row 694
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, uralic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-24: 191 entries
                  # EXPECT 1 dictionary doc → 191 entries / 119 reflex rows (119
                  # etymon + 0 descendant), 2 glossless, 0 headwordless skips (dry
                  # parse 2026-12-24 of the sju split of the 2026-10-30 extraction).
