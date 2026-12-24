@@ -1095,6 +1095,17 @@ class LongRunsTest < Minitest::Test
                  approvals.find("beta").why_asked)
   end
 
+  # A crawl does not draw on the allowance: its runner holds no transient
+  # limit and its card carries no price for the tally, so a crawl priced
+  # over the line asks whatever the allowance has left.
+  def test_a_crawl_over_the_line_asks_even_inside_the_phase_allowance
+    forty = Nabu::Ops::RunPricing::Price.new(seconds: 40 * 60, note: "crawl: the pace", changes: {})
+    loop = loop_control(pricer: StubPricer.new(default: forty), budget: Nabu::Ops::RunPricing::PHASE_BUDGET)
+    error = assert_raises(L::Refused) { loop.start!(kind: "crawl", scope: "alpha") }
+    assert_match(/priced 40m, over the 30m line; a crawl does not draw on the phase allowance/, error.message)
+    assert_empty @spawned
+  end
+
   def test_a_caller_s_hours_over_three_times_the_price_are_refused
     ask = L::Request.new(what: "w", follows: "f", limits: Nabu::Ops::RunApprovals::Limits.new(hours: 2))
     error = assert_raises(L::Refused) do

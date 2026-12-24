@@ -1166,7 +1166,7 @@ module Nabu
           scope = resolve_scope(kind, scope)
           request ||= Request.new
           price = price_now(kind, scope, request)
-          decision = RunPricing.decide(price: price, tally: tally_now, budget: @budget)
+          decision = decide_now(kind, price)
           limit, reason = price.priced? ? limit_now(kind, scope, price, Request.new) : [nil, "no price to take 3x of"]
           { price: price, decision: decision, limit: limit, limit_reason: reason, rates: @pricer.rates }
         end
@@ -1335,7 +1335,7 @@ module Nabu
 
           request ||= Request.new
           price = price_now(kind, scope, request)
-          decision = RunPricing.decide(price: price, tally: tally_now, budget: @budget)
+          decision = decide_now(kind, price)
           unless decision.ask
             limit, = limit_now(kind, scope, price, request)
             return Unasked.new(price: price, limit_seconds: limit, decision: decision)
@@ -1383,6 +1383,21 @@ module Nabu
         # since the last gate mark.
         def tally_now
           RunPricing.tally(cards: @cards.all, since: @approvals.gate_mark&.fetch("at", nil))
+        end
+
+        # The ask rule's verdict for +kind+. A crawl does not draw on the
+        # phase allowance: its runner holds no transient limit and its
+        # card carries no price the tally could count, so a crawl priced
+        # over the line asks whatever the allowance has left.
+        def decide_now(kind, price)
+          return RunPricing.decide(price: price, tally: tally_now, budget: @budget) unless kind == "crawl"
+
+          decision = RunPricing.decide(price: price, tally: 0, budget: 0)
+          return decision unless decision.ask && price.priced? && @budget.positive?
+
+          decision.with(why: "priced #{RunPricing.span(price.seconds)}, over the " \
+                             "#{RunPricing.span(RunPricing::ASK_LINE)} line; a crawl does not draw on the phase " \
+                             "allowance (its runner holds no limit)")
         end
 
         def crawl_price(slug)
