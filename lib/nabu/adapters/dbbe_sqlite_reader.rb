@@ -161,6 +161,9 @@ module Nabu
                         language_name: census.language_name)
       end
 
+      # Every occurrence's verses, occurrence id => [Verse] (the gold layer's join input).
+      def verses_by_occurrence = verses
+
       private
 
       def translation_census_row(row)

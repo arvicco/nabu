@@ -1,0 +1,19 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: dbbe-gold
+# adapter_test is null: the TSV is a documented trim.
+adapter_test: null
+retrieved: "2026-12-24"
+files:
+  - path: lingAnn_GS_medievalGreek.tsv
+    url: https://raw.githubusercontent.com/coswaele/ByzantineGreekDatasets/0b0133a97f8dd39190ffcc5ceeb3a6597ba5958d/lingAnn_GS_medievalGreek.tsv
+    whole: false
+    trim: upstream lines 1-20 and 5070-5200, byte for byte, CRLF kept (README.md)
+  - path: LICENSE
+    url: https://raw.githubusercontent.com/coswaele/ByzantineGreekDatasets/0b0133a97f8dd39190ffcc5ceeb3a6597ba5958d/LICENSE
+    whole: true
+    trim: none
+  - path: README.upstream.md
+    url: https://raw.githubusercontent.com/coswaele/ByzantineGreekDatasets/0b0133a97f8dd39190ffcc5ceeb3a6597ba5958d/README.md
+    whole: true
+    trim: none

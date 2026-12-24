@@ -234,6 +234,58 @@ class DbbeTest < Minitest::Test
 
   # --- reader hygiene -----------------------------------------------------------
 
+  # --- the gold layer (the dbbe-gold module's file beside the archive) -------
+
+  GOLD = File.join(Nabu::TestSupport.fixtures("dbbe-gold"), "lingAnn_GS_medievalGreek.tsv")
+
+  def with_gold_beside
+    Dir.mktmpdir do |root|
+      dbbe = File.join(root, "dbbe")
+      gold = File.join(root, "dbbe-gold")
+      FileUtils.mkdir_p([dbbe, gold])
+      FileUtils.cp(ARCHIVE, File.join(dbbe, ADAPTER::FILENAME))
+      FileUtils.cp(GOLD, gold)
+      yield dbbe
+    end
+  end
+
+  def parse_occurrence(adapter, workdir, id)
+    adapter.parse(adapter.discover(workdir).find { |ref| ref.id == "urn:nabu:dbbe:occurrence-#{id}" })
+  end
+
+  def test_the_gold_layer_lays_its_tokens_on_the_occurrence_verses_it_annotates
+    with_gold_beside do |workdir|
+      adapter = ADAPTER.new(gold_sha256: Digest::SHA256.file(GOLD).hexdigest)
+      document = parse_occurrence(adapter, workdir, 17_332)
+      verse = document.passages.find { |passage| passage.urn == "urn:nabu:dbbe:occurrence-17332:2" }
+      assert_equal "τὸν ἰκέτην σου τόνδε  χ(ριστ)ε καὶ λάτριν·", verse.text, "the text is untouched"
+      assert_equal "gold", verse.annotations["lemma_tier"]
+      assert_equal "dbbe-gold", verse.annotations["tokens_source"]
+      assert_equal({ "form" => "χριστε", "postag" => "n-s---mv-", "lemma" => "Χριστός" },
+                   verse.annotations["tokens"][4])
+      one_word = document.passages.find { |passage| passage.urn == "urn:nabu:dbbe:occurrence-17332:4" }
+      refute one_word.annotations.key?("tokens"), "a one-word verse takes nothing"
+      other = parse_occurrence(adapter, workdir, 24_315)
+      assert(other.passages.none? { |passage| passage.annotations.key?("tokens") })
+    end
+  end
+
+  def test_discovery_notes_carry_the_gold_layer_census
+    with_gold_beside do |workdir|
+      notes = ADAPTER.new(gold_sha256: Digest::SHA256.file(GOLD).hexdigest).discovery_skips(workdir).notes
+      assert(notes.any? { |note| note.match?(/dbbe-gold: \d+ of \d+ gold words on 1 occurrence/) }, notes.inspect)
+    end
+  end
+
+  def test_a_gold_file_that_is_not_the_pinned_one_is_not_laid_and_says_so
+    with_gold_beside do |workdir|
+      adapter = ADAPTER.new
+      document = parse_occurrence(adapter, workdir, 17_332)
+      assert(document.passages.none? { |passage| passage.annotations.key?("tokens") })
+      assert(adapter.discovery_skips(workdir).notes.any? { |note| note.match?(/dbbe-gold: .*not the pinned file/) })
+    end
+  end
+
   def test_reading_never_touches_the_canonical_directory
     Dir.mktmpdir do |dir|
       FileUtils.cp(ARCHIVE, File.join(dir, ADAPTER::FILENAME))

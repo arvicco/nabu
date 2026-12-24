@@ -17,5 +17,9 @@ dbbe:   # 02-sources row 441
   # ita/nld …). Manuscripts and persons ride as metadata; bibliography
   # records are not carried. Language grc, lect by date band (posture).
   # LICENSE: the Zenodo record's license field "cc-zero" (CC0 1.0) → open.
+  # Gold tokens: when canonical/dbbe-gold/ holds the dbbe-gold module's
+  # pinned file, the occurrence verses it annotates carry its hand-made
+  # part-of-speech/lemma tokens (soft edge, not requires: — dbbe-gold
+  # requires dbbe; re-parse dbbe after the module's fetch).
   # Fetch resolves the concept record's latest version through the Zenodo
   # API and md5-verifies the file against the record before landing it.

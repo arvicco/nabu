@@ -4,6 +4,7 @@ require "digest"
 require "json"
 
 require_relative "dbbe_sqlite_reader"
+require_relative "dbbe_gold"
 
 module Nabu
   module Adapters
@@ -95,6 +96,22 @@ module Nabu
     # timestamps and the occurrence-count columns are volatile bookkeeping
     # and are not carried (a weekly re-export would fake revisions).
     #
+    # == The gold layer (the dbbe-gold module)
+    #
+    # When the dbbe-gold module's file sits beside this workdir
+    # (canonical/dbbe-gold/, Adapters::DbbeGold) with its pinned sha256,
+    # the occurrence verses its hand-made gold standard annotates carry the
+    # tokens: annotations "tokens" (form, postag, lemma — upstream's columns),
+    # "lemma_tier" gold and "tokens_source" dbbe-gold; the verse text is
+    # untouched. The join is by the verses' words (no shared id) and its
+    # rules and census live in Adapters::DbbeGoldLayer: 7,609 of the 8,326
+    # gold words land, on 1,365 verses of 208 occurrences; runs that several
+    # occurrences carry alike are not laid. Absent or unpinned, nothing is
+    # laid and the discovery notes say which. A parse-time read of a
+    # sibling tree (the corpus-coranicum shape): the pin is code, so a re-pin
+    # moves this source's stamp; the module's first fetch is followed by a
+    # parse-only sync of dbbe.
+    #
     # == License
     #
     # The Zenodo record's license field: "cc-zero" (CC0 1.0 Universal
@@ -168,10 +185,14 @@ module Nabu
 
       # +translations+ arrives via SourceRegistry::Entry#build_adapter
       # (registry translations: true).
-      def initialize(translations: false)
+      # +gold_sha256+: the pin the dbbe-gold module's file must carry to be
+      # laid (tests inject the trimmed fixture's).
+      def initialize(translations: false, gold_sha256: DbbeGold::SHA256)
         super()
         @translations = translations
+        @gold_sha256 = gold_sha256
         @readers = {}
+        @gold = {}
       end
 
       def discover(workdir, &block)
@@ -212,6 +233,7 @@ module Nabu
           "translation #{row.id} (type #{row.type_id}): language #{row.language_name.inspect} has no code"
         end
         notes << record_note(reader.record_counts)
+        notes << gold_note(path, reader)
         DiscoverySkips.new(skipped_by_rule: textless.size, unrecognized: strays.size + uncoded.size, notes: notes)
       end
 
@@ -291,10 +313,45 @@ module Nabu
 
           annotations = { "verse_id" => verse.id }
           annotations["verse_group"] = verse.verse_group_id if verse.verse_group_id
+          annotations.merge!(gold_annotations(reader, document_ref.path, record.id, verse.order))
           document << Nabu::Passage.new(urn: "#{document_ref.id}:#{verse.order + 1}", language: LANGUAGE,
                                         text: Normalize.nfc(text), sequence: verse.order, annotations: annotations)
         end
         document
+      end
+
+      # -- the gold layer (the dbbe-gold module; class note "The gold layer") ----
+
+      def gold_annotations(reader, path, occurrence_id, order)
+        tokens = gold_layer(reader, path)&.tokens_for(occurrence_id, order)
+        return {} unless tokens
+
+        { "tokens" => tokens, "lemma_tier" => "gold", "tokens_source" => DbbeGold::SLUG }
+      end
+
+      # The layer when the module's file sits beside the archive's workdir
+      # with the pinned sha256; nil otherwise (gold_note says which).
+      def gold_layer(reader, path)
+        return @gold[path] if @gold.key?(path)
+
+        gold = DbbeGold.path_beside(File.dirname(path))
+        @gold[path] = if File.file?(gold) && Digest::SHA256.file(gold).hexdigest == @gold_sha256
+                        DbbeGoldLayer.new(rows: DbbeGoldLayer.read(gold), verses: reader.verses_by_occurrence)
+                      end
+      end
+
+      def gold_note(path, reader)
+        gold = DbbeGold.path_beside(File.dirname(path))
+        return "dbbe-gold: no gold file beside the archive (#{gold}) — no tokens laid" unless File.file?(gold)
+
+        layer = gold_layer(reader, path)
+        return "dbbe-gold: #{gold} is not the pinned file (sha256 #{@gold_sha256[0, 12]}) — no tokens laid" unless layer
+
+        census = layer.census
+        "dbbe-gold: #{census.resolved_words} of #{census.words} gold words on #{census.occurrences} " \
+          "occurrence(s) (#{census.resolved_chains} verse runs); #{census.ambiguous_words} words in " \
+          "#{census.ambiguous_chains} runs several occurrences carry alike, not laid; " \
+          "#{census.words - census.matched_words} words match no held verse"
       end
 
       def occurrence_title(record)

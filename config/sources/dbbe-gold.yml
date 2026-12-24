@@ -1,0 +1,19 @@
+dbbe-gold:
+  adapter: Nabu::Adapters::DbbeGold
+  adopted: "2026-12-24"
+  kind: module   # annotation only: hand-made tokens on the held dbbe occurrence verses, zero document rows
+  function: "lemma layer — gold part of speech, morphology and lemma on Byzantine book epigrams"   # the site's holdings cell (no numbers)
+  requires: [dbbe]   # every token lands on a held dbbe occurrence verse; dbbe reads this tree at parse time
+  axes: [classical]
+  wired: false   # not yet fetched. First fetch: one sha256-pinned TSV (321,697 bytes) from
+                 # github.com/coswaele/ByzantineGreekDatasets at commit 0b0133a9; then a
+                 # parse-only sync of dbbe lays the tokens.
+  # The DBBE linguistic gold standard (Swaelens, De Vos and Lefever, Ghent;
+  # Language Resources and Evaluation 59, 2025): 10,044 lines, 8,326 word
+  # tokens of unedited epigram text annotated by hand for part of speech,
+  # morphology and lemma. No ids: the join is by the verses' words
+  # (Adapters::DbbeGoldLayer) — 7,609 words land on 1,365 verses of 208
+  # occurrences; 372 words in runs several occurrences carry alike are not
+  # laid; 345 match no held verse. LICENSE file CC0 1.0, README "CC BY 4.0"
+  # unless stated otherwise → the stricter recorded: attribution.
+  sync_policy: manual
