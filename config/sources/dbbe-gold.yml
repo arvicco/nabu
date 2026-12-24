@@ -2,7 +2,7 @@ dbbe-gold:
   adapter: Nabu::Adapters::DbbeGold
   adopted: "2026-12-24"
   kind: module   # annotation only: hand-made tokens on the held dbbe occurrence verses, zero document rows
-  function: "lemma layer — gold part of speech, morphology and lemma on Byzantine book epigrams"   # the site's holdings cell (no numbers)
+  function: "lemma layer — gold lemma, part of speech, morphology on Byzantine epigrams"   # the site's holdings cell (no numbers)
   requires: [dbbe]   # every token lands on a held dbbe occurrence verse; dbbe reads this tree at parse time
   axes: [classical]
   wired: false   # not yet fetched. First fetch: one sha256-pinned TSV (321,697 bytes) from
