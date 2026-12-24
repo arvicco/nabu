@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: hittite
   origin: generated
-  sources: "aclt hittite-glossed tlhdig ud wiktionary-hit"
+  sources: "aclt hittite-glossed tlhdig ud wiktionary-hit wiktionary-xlc wiktionary-xlu"
 ---
 
 # The Hittitologist — the `hittite` desk
@@ -28,6 +28,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727) | attribution |
 | `ud` | Universal Dependencies treebanks | nc |
 | `wiktionary-hit` | Wiktionary Hittite — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xlc` | Wiktionary Lycian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xlu` | Wiktionary Luwian — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

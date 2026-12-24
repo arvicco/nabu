@@ -19,10 +19,10 @@ A source wears every desk it serves — these 55 answer this desk. Holdings are 
 |---|---|---|---|---|
 | `agricola` | texts | research_private | wired · manual | 73 docs / 24,834 passages |
 | `digar-corpora` | texts | attribution | wired · manual | 2,877 docs / 580,254 passages |
-| `erab` | texts | research_private | wired · manual | 108,947 docs / 2,074,187 passages |
+| `erab` | texts | research_private | wired · manual | 108,966 docs / 2,074,676 passages |
 | `erzya-nt-1821` | texts | attribution | wired · manual | 28 docs / 7,177 passages |
 | `giellalt-corpus` | texts | attribution | wired · manual | 23,213 docs / 1,395,421 passages |
-| `giellalt-dicts` | dictionary | attribution | wired · manual | 64,169 entries |
+| `giellalt-dicts` | dictionary | attribution | wired · manual | 691,865 entries |
 | `hgds` | texts | attribution | wired · manual | 47 docs / 301,647 passages |
 | `inel-enets` | texts | nc | wired · frozen | 678 docs / 54,133 passages |
 | `inel-kamas` | texts | nc | wired · frozen | 154 docs / 13,769 passages |
@@ -42,7 +42,7 @@ A source wears every desk it serves — these 55 answer this desk. Holdings are 
 | `vnsk` | texts | attribution | wired · manual | 783 docs / 376,079 passages |
 | `westoldturkic` | dictionary | attribution | wired · manual | 480 entries |
 | `wiktionary-et` | dictionary | attribution | wired · manual | 13,549 entries |
-| `wiktionary-hu` | dictionary | attribution | wired · manual | 78,895 entries |
+| `wiktionary-hu` | dictionary | attribution | wired · manual | 41,759 entries |
 | `wiktionary-izh` | dictionary | attribution | wired · manual | 9,187 entries |
 | `wiktionary-koi` | dictionary | attribution | wired · manual | 345 entries |
 | `wiktionary-kpv` | dictionary | attribution | wired · manual | 1,162 entries |
@@ -73,7 +73,7 @@ A source wears every desk it serves — these 55 answer this desk. Holdings are 
 | `wiktionary-vro` | dictionary | attribution | wired · manual | 614 entries |
 | `wiktionary-yrk-tun` | dictionary | attribution | wired · manual | 520 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `et` 100,519 · `hun` 78,895 · `fi` 63,715 · `liv` 28,895 · `vro` 28,526 · `myv` 25,497 · `mdf` 22,435 · `rus` 20,925 · `sme` 20,151 · `urj-fin` 15,980 … and 37 more (`nabu axis uralic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `sme` 141,425 · `et` 100,530 · `rus` 98,788 · `mdf` 67,986 · `fi` 63,715 · `fin` 62,006 · `nob` 58,670 · `hun` 47,030 · `myv` 41,798 · `kpv` 40,668 … and 43 more (`nabu axis uralic` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 30 more (`nabu axis uralic` lists all).
 

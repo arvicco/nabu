@@ -9,7 +9,7 @@ engishiki:   # 02-sources row 710
                             # three records carries the same div xml:ids.
   translations: true  # the museum's modern-Japanese translation (8 books) and
                       # English translation (2 books) as -ja / -en siblings
-  wired: false  # built 2026-12-24; awaiting the first sync — expected 30
+  wired: true   # first sync verified 2026-12-24: 30 documents / 2,326 passages
                 # documents (20 books of the critical text, 8 -ja, 2 -en),
                 # one passage per article, title, section heading and colophon.
   # 延喜式校訂テキストデータセット (National Museum of Japanese History, TEI/XML,

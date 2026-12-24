@@ -1,6 +1,6 @@
 # Nabu
 
-> Nabu is a local, license-honest library of the ancient world: 4,012,986 documents and 163,632,988 citable passages in 345 language codes from 608 live public sources, with 7,656,837 dictionary entries, 34.4 million gold-standard lemma annotations in 86 languages (48.7 million more machine-suggested), and 32 research desks; 86% of documents are public-domain or attribution-class (census of 24 December 2026). It is a pipeline and SQLite store that runs on the researcher's own disk — this site describes it; it does not serve the texts.
+> Nabu is a local, license-honest library of the ancient world: 4,034,208 documents and 164,211,790 citable passages in 348 language codes from 635 live public sources, with 8,320,593 dictionary entries, 34.7 million gold-standard lemma annotations in 87 languages (48.8 million more machine-suggested), and 32 research desks; 86% of documents are public-domain or attribution-class (census of 24 December 2026). It is a pipeline and SQLite store that runs on the researcher's own disk — this site describes it; it does not serve the texts.
 
 Do not crawl this site page by page to inventory the library — use the lookup files below: the source and language indexes and the desk dossiers answer what is held, and the source registry answers it machine-readably.
 

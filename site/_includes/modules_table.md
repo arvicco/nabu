@@ -9,6 +9,7 @@
 | `chgis` | [temporal gazetteer of historical China — the Sinitic place lane](https://doi.org/10.7910/DVN/H3OB28) | CC0 1.0 |
 | `cigs` | [cuneiform site index — the findspot links of the tablets](https://zenodo.org/records/14568765) | CC BY 4.0 |
 | `cldf-spine` | [Concepticon and Glottolog tables the wordlists resolve through](https://github.com/concepticon/concepticon-data) | CC BY 4.0 both |
+| `dbbe-gold` | [lemma layer — gold lemma, part of speech, morphology on Byzantine epigrams](https://github.com/coswaele/ByzantineGreekDatasets) | CC0 1.0 Universal |
 | `dprr` | [person authority for the elite of the Roman Republic](https://romanrepublic.ac.uk/) | CC BY-NC 4.0 |
 | `edubba-overlay` | [didactic overlay — course keywords and chapters on the sign cards](https://github.com/arvicco/nabu-edubba) | CC BY-SA 4.0 |
 | `hypotactic` | [Greek metrical scansion annotated onto held verse](https://github.com/Urdatorn/hypotactic) | CC BY 4.0 |

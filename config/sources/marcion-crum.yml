@@ -2,7 +2,7 @@ marcion-crum:
   adapter: Nabu::Adapters::MarcionCrum
   adopted: "2026-12-24"
   axes: [egyptian]
-  wired: false  # until the first real sync is verified: expect 1 dictionary
+  wired: true   # first sync verified 2026-12-24: 11,537 entries
                 # doc → 11,537 cop entries (3,357 articles + 8,180 derivatives),
                 # 0 errored, 799 skipped by rule (the licence text, the
                 # archive, 797 section headers); eyeball nabu define ⲟⲩⲟⲉⲓⲛ

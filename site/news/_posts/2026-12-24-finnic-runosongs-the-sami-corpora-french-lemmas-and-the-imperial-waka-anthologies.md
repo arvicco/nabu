@@ -8,8 +8,11 @@ description: >-
   gets its first lemmas and Old and Middle French their first hand-made
   syntax; Classical Tibetan and the Old Tibetan Annals arrive word by
   word; the eight imperial waka anthologies, automatic lemmas for
-  Classical Syriac, seven small Uralic dictionaries and a Meiji Japanese
-  treebank complete the day.
+  Classical Syriac and a Meiji Japanese treebank follow. First text for
+  Meroitic, Middle Welsh manuscript prose and the Engishiki; Sumerian of
+  the third millennium; the medieval Latin of Italy; Crum's Coptic
+  Dictionary and dictionaries for Old Khmer, Breton, Gaelic, Prakrit and
+  Middle Persian.
 ---
 
 One day of loads since the last note — the library stands at
@@ -83,8 +86,61 @@ South Sámi, Ume Sámi, Hill Mari and Nganasan join the Uralic Wiktionary
 shelves, from 615 entries for Livvi to 103 for Nganasan, each with its
 glosses and etymons.
 
-<!--
-  RESERVED FOR THE SECOND PARAGRAPH GROUP: new text and dictionaries of
-  this phase. To be filled at the gate from the verified loads; remove
-  this comment whether or not anything is added.
--->
+**First text for three languages.** Meroitic arrives as 396 inscriptions
+in F. Ll. Griffith's editions of 1911–1925: funerary altars and stelae
+from Karanòg, Faras and Meroë, the Great Stela of Amanirenas and
+Akinidad, ostraca. The texts are machine readings of Griffith's plates
+from Mike Kovetsky's Meroitic project and have not been proofread; every
+document says so. Middle Welsh manuscript prose arrives with the Book of
+the Anchorite of Llanddewi Brefi (Oxford, Jesus College MS 119, written
+in 1346): sixteen texts, 4,276 sentences, every word tagged for part of
+speech and corrected by hand at Marburg. The Engishiki, the Heian
+court's code of procedures completed in 927, comes in the National
+Museum of Japanese History's critical text: twenty books in kanbun, with
+the museum's modern Japanese translation of eight and English of two.
+
+**Sumerian of the third millennium.** Five more administrative corpora
+of the electronic Pennsylvania Sumerian Dictionary project on Oracc
+(Early Dynastic, Old Akkadian and Lagash II), its practical texts and
+its Emesal glossary: some eleven thousand tablets with their lemmas, and
+fourteen more glossaries.
+
+**Medieval Latin and French in manuscript and charter.** ALIM, the
+archive of the Latin written in Italy from the eighth to the fifteenth
+century: some 750 literary works and 6,650 charters of the southern editions
+(Cava, Bari, Montevergine, Naples and others), each charter with its
+year and place; thirty works already held from other editions are not
+taken twice. CREMMA Medieval gives fourteen Old and Middle French
+manuscripts line by line as written, 22,843 lines.
+
+**Dictionaries for text that had none.** W. E. Crum's Coptic Dictionary,
+whole, from the Marcion project's keying: 3,357 articles and 8,180
+derivatives with their dialect forms. Philip Jenner's dictionaries of
+Pre-Angkorian and Angkorian Khmer (9,431 entries), their citations
+linked to the held inscriptions. Lagadeuc's Catholicon of 1499, the
+first dictionary of Breton, and MacBain's etymological dictionary of
+Gaelic, from the proofread pages of Wikisource. Two Prakrit lexica keyed
+by Andrew Ollett, Nathan Hill's lexicon of Tibetan verb stems, a table
+of Middle Persian stems with their Pahlavi spellings, and Julien Baley's
+list of the Late Han translators' Chinese renderings of Indic words.
+Twelve small Wiktionary shelves, from Middle Mongol and Phoenician to
+Polabian and Slovincian, and forty-five more GiellaLT dictionaries for
+Komi, Udmurt, Erzya, Moksha, Mari and the Sámi languages.
+
+**Inscriptions and accounts.** The EtruLab pilot corpus: 425 Etruscan
+inscriptions of Pauli's Corpus Inscriptionum Etruscarum, checked letter
+by letter against the print. Gabriele Goi's accounting edition of the
+Linear A administrative documents, a preview by its own word, with the
+published scholars' statements on each tablet and the arithmetic of its
+totals.
+
+**Lemmas on held text.** Five Old Hungarian codices now carry lemma and
+morphology on 141,907 words. A hand-made gold standard for medieval
+Greek lies on 208 of the held Byzantine book epigrams. Forty-three more
+hand-lemmatized Sanskrit chapters load from the Digital Corpus of
+Sanskrit.
+
+**Search the translation, get the original.** `nabu search
+--translations` now also searches the translations held as editions of
+their own and returns the passage of the original that each line
+translates.

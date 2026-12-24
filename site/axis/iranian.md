@@ -22,7 +22,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these fourteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these nineteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
@@ -33,17 +33,22 @@ A source wears every desk it serves — these fourteen answer this desk. Holding
 | `ganjoor` | texts | attribution | wired · manual | 126,165 docs / 1,453,355 passages |
 | `iedc` | texts | open | wired · manual | 1,316 docs / 5,493 passages |
 | `openampd` | texts | nc | wired · manual | 149 docs / 1,303 passages |
-| `oracc` | tablets | open | wired · manual | 130,607 docs / 2,034,727 passages / 253,383 entries |
+| `oracc` | tablets | open | wired · manual | 141,993 docs / 2,235,206 passages / 280,190 entries |
+| `parsipy-stems` | dictionary | open | wired · manual | 9,717 entries |
 | `perseus-farsilit` | texts | attribution | wired · manual | 2 docs / 17,637 passages |
 | `shkz` | texts | open | wired · manual | 3 docs / 153 passages |
 | `skjaervo-khotanese` | texts | open | wired · manual | 2,357 docs / 14,574 passages |
 | `wiktionary-fa` | dictionary | attribution | wired · manual | 20,350 entries |
 | `wiktionary-ira-pro` | dictionary | attribution | wired · manual | 415 entries |
+| `wiktionary-kho` | dictionary | attribution | wired · manual | 29 entries |
 | `wiktionary-peo` | dictionary | attribution | wired · manual | 587 entries |
+| `wiktionary-sog` | dictionary | attribution | wired · manual | 35 entries |
+| `wiktionary-xbc` | dictionary | attribution | wired · manual | 168 entries |
+| `wiktionary-xpr` | dictionary | attribution | wired · manual | 59 entries |
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `sux` 272,242 · `akk` 176,996 · `fas` 146,364 · `qpn` 83,007 · `und` 74,258 · `akk-x-stdbab` 27,276 · `eng` 19,682 · `akk-x-neoass` 19,031 · `hit` 14,678 · `qpc` 9,035 … and 46 more (`nabu axis iranian` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `sux` 289,202 · `akk` 177,002 · `fas` 146,364 · `qpn` 102,789 · `und` 74,258 · `akk-x-stdbab` 27,276 · `eng` 20,279 · `akk-x-neoass` 19,031 · `hit` 14,678 · `pal` 10,031 … and 46 more (`nabu axis iranian` lists all).
 
 ## The desk's instruments
 

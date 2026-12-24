@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: slavic
   origin: generated
-  sources: "archiv-slav-phil bg-wikisource birchbark ccmh comenius cs-wikisource damaskini elektire elizabeth-bible eltec-srp freising gams-zrcalo goo300k hr-wikisource hrcak-marulana imp kdsp korba korpus16 litopys mdz-protestant mk-wikisource old-serbian-diac pl-wikisource ponomar prague-bible-1488 prilit proiel pvl-collation ru-wikisource scat scripta-bulgarica senie sl-lexica sl-wikisource slavistics-pd slouniki-nasovic sr-wikisource torot typikon-bible ud uk-wikisource vuk-danicic wiktionary-cu wiktionary-orv wiktionary-sh wiktionary-zle-ort wiktionary-zlw-ocs wiktionary-zlw-opl wiktionary-zlw-osk"
+  sources: "archiv-slav-phil bg-wikisource birchbark ccmh comenius cs-wikisource damaskini elektire elizabeth-bible eltec-srp freising gams-zrcalo goo300k hr-wikisource hrcak-marulana imp kdsp korba korpus16 litopys mdz-protestant mk-wikisource old-serbian-diac pl-wikisource ponomar prague-bible-1488 prilit proiel pvl-collation ru-wikisource scat scripta-bulgarica senie sl-lexica sl-wikisource slavistics-pd slouniki-nasovic sr-wikisource torot typikon-bible ud uk-wikisource vuk-danicic wiktionary-cu wiktionary-orv wiktionary-pox wiktionary-sh wiktionary-zle-ort wiktionary-zlw-ocs wiktionary-zlw-opl wiktionary-zlw-osk wiktionary-zlw-slv"
 ---
 
 # The Slavicist — the `slavic` desk
@@ -68,11 +68,13 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `vuk-danicic` | The Vuk–Daničić Serbian Bible (NT 1847, OT 1865) — ijekavian text, via Rs1Bible USFM | open |
 | `wiktionary-cu` | Wiktionary OCS — kaikki.org machine-readable extract | attribution |
 | `wiktionary-orv` | Wiktionary Old East Slavic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-pox` | Wiktionary Polabian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-sh` | Wiktionary Serbo-Croatian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-zle-ort` | Wiktionary Old Ruthenian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-zlw-ocs` | Wiktionary Old Czech — kaikki.org machine-readable extract | attribution |
 | `wiktionary-zlw-opl` | Wiktionary Old Polish — kaikki.org machine-readable extract | attribution |
 | `wiktionary-zlw-osk` | Wiktionary Old Slovak — kaikki.org machine-readable extract | attribution |
+| `wiktionary-zlw-slv` | Wiktionary Slovincian — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: classical
   origin: hand-tuned
-  sources: "abbott-smith aio analecta-hymnica ashli bailly cgpg cllg-freed cllg-sc comma corpus-corporum croala csel damos dbbe dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius first1k-greek formulae-open georges glaux glossga glt hypotactic ig-cyprus ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila matenagirk mqdq noscemus openmgh papygreek pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla stepbible-lexicons suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
+  sources: "abbott-smith aio analecta-hymnica ashli bailly cgpg cllg-freed cllg-sc comma corpus-corporum croala csel damos dbbe dbbe-gold dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius etrulab first1k-greek formulae-open georges glaux glossga glt hypotactic ig-cyprus ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila linear-a-accounting matenagirk mqdq noscemus openmgh papygreek pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla stepbible-lexicons suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
 ---
 
 # The Classicist — the `classical` desk
@@ -37,6 +37,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `csel` | Open Greek and Latin — Corpus Scriptorum Ecclesiasticorum Latinorum (CSEL) | attribution |
 | `damos` | DĀMOS — Database of Mycenaean at Oslo (the Linear B corpus) | nc |
 | `dbbe` | Database of Byzantine Book Epigrams (DBBE, Ghent University) — archive | open |
+| `dbbe-gold` | DBBE linguistic gold standard — part of speech, morphology and lemma on Byzantine book epigrams (module) | attribution |
 | `dfhg` | Digital Fragmenta Historicorum Graecorum (DFHG) — Müller's FHG with Latin translations | attribution |
 | `dge` | Diccionario Griego-Español (DGE en línea, CSIC) — TEI volumes 1–8 | nc |
 | `digiliblt` | digilibLT — Biblioteca digitale di testi latini tardoantichi (CIRCSE CoNLL-U) | attribution |
@@ -46,6 +47,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `ducange` | Du Cange, Glossarium mediae et infimae latinitatis (École nationale des chartes TEI) | nc |
 | `e-rara` | e-rara — pre-1800 Latin and Greek prints from Swiss libraries, OCR full text (ETH Library Zurich) | research_private |
 | `ennius` | Quintus Ennius opera omnia (CIRCSE, LiLa) | nc |
+| `etrulab` | EtruLab Pilot Corpus — CIE Vol. I nos. 1–474 in EpiDoc (Francesca Ribezzi, EtruLab) | attribution |
 | `first1k-greek` | Open Greek and Latin — First1KGreek | attribution |
 | `formulae-open` | Formulae – Litterae – Chartae: formulae-open (early medieval charters) | attribution |
 | `georges` | Georges, Ausführliches lateinisch-deutsches Handwörterbuch (8th ed., 1913) — Poliorcetes JSON | open |
@@ -63,6 +65,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `lexica` | Perseus Lexica — LSJ + Lewis & Short | attribution |
 | `ligre` | LiGre Lemma Bank — Ancient Greek lemmas (lemma-spine instrument) | attribution |
 | `lila` | LiLa Lemma Bank — Latin canonical forms (lemma-spine instrument) | attribution |
+| `linear-a-accounting` | An accounting edition of the Linear A administrative documents (Goi, v0.3) | attribution |
 | `matenagirk` | Digital Matenagirk Hayots — fifth-century Classical Armenian authors (OCR, lemmatized) | attribution |
 | `mqdq` | Musisque Deoque — Latin poetry from the beginnings to the 7th century | attribution |
 | `noscemus` | NOSCEMUS Digital Sourcebook — early modern scientific Latin (Transkribus HTR) | attribution |

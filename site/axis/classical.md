@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 61 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 64 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
@@ -30,7 +30,8 @@ A source wears every desk it serves — these 61 answer this desk. Holdings are 
 | `croala` | texts | attribution | wired · manual | 571 docs / 309,223 passages |
 | `csel` | texts | attribution | wired · manual | 271 docs / 84,368 passages |
 | `damos` | texts | nc | wired · manual | 5,890 docs / 14,421 passages |
-| `dbbe` | texts | open | wired · manual | 20,658 docs / 91,755 passages |
+| `dbbe` | texts | open | wired · manual | 20,728 docs / 91,942 passages |
+| `dbbe-gold` | feature module | attribution | wired · manual | lemma layer — gold lemma, part of speech, morphology on Byzantine epigrams |
 | `dfhg` | texts | attribution | wired · manual | 552 docs / 10,185 passages |
 | `dge` | dictionary | nc | wired · manual | 64,373 entries |
 | `digiliblt` | texts | attribution | wired · manual | 372 docs / 459,451 passages |
@@ -40,6 +41,7 @@ A source wears every desk it serves — these 61 answer this desk. Holdings are 
 | `ducange` | dictionary | nc | wired · manual | 114,611 entries |
 | `e-rara` | texts | research_private | wired · manual | 19,068 docs / 3,446,025 passages |
 | `ennius` | texts | nc | wired · manual | 6 docs / 750 passages |
+| `etrulab` | texts | attribution | wired · manual | 425 docs / 721 passages |
 | `first1k-greek` | texts | attribution | wired · auto | 1,154 docs / 260,889 passages |
 | `formulae-open` | texts | attribution | wired · manual | 5,170 docs / 5,287 passages |
 | `georges` | dictionary | open | wired · manual | 54,831 entries |
@@ -57,6 +59,7 @@ A source wears every desk it serves — these 61 answer this desk. Holdings are 
 | `lexica` | dictionary | attribution | wired · manual | 168,133 entries |
 | `ligre` | feature module | attribution | wired · manual | Ancient Greek lemma bank — the Greek lemma spine |
 | `lila` | feature module | attribution | wired · manual | Latin lemma bank — variant spellings behind nabu define |
+| `linear-a-accounting` | texts | attribution | wired · manual | 1,418 docs / 2,376 passages |
 | `matenagirk` | texts | attribution | wired · manual | 13 docs / 2,136 passages |
 | `mqdq` | texts | attribution | wired · manual | 642 docs / 346,887 passages |
 | `noscemus` | texts | attribution | wired · frozen | 1,038 docs / 555,797 passages |
@@ -79,7 +82,7 @@ A source wears every desk it serves — these 61 answer this desk. Holdings are 
 | `wiktionary-grc` | dictionary | attribution | wired · manual | 69,171 entries |
 | `wiktionary-la` | dictionary | attribution | wired · manual | 54,642 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `grc` 531,172 · `lat` 386,961 · `eng` 53,895 · `fro` 24,250 · `hbo` 11,686 · `gmy` 5,890 · `fra` 4,657 · `deu` 2,953 · `ita` 1,920 · `lab` 787 … and 34 more (`nabu axis classical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `grc` 531,230 · `lat` 386,981 · `eng` 55,324 · `fro` 24,250 · `hbo` 11,686 · `gmy` 5,890 · `fra` 4,657 · `deu` 2,953 · `ita` 1,921 · `lab` 787 … and 34 more (`nabu axis classical` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 35 more (`nabu axis classical` lists all).
 

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: celtic
   origin: generated
-  sources: "br-wikisource corph cy-wikisource early-irish-glossaries gpc kw-wikisource lexlep lexlep-words manx-texts ogham pomic riig stgall-priscian ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-cy wiktionary-ga wiktionary-gd wiktionary-gv wiktionary-kw wiktionary-recon wurzburg-glosses"
+  sources: "br-wikisource corph cy-wikisource early-irish-glossaries en-wikisource-macbain fr-wikisource-catholicon gpc kw-wikisource lexlep lexlep-words llyfr-ancr manx-texts ogham pomic riig stgall-priscian ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-cy wiktionary-ga wiktionary-gd wiktionary-gv wiktionary-kw wiktionary-recon wurzburg-glosses"
 ---
 
 # The Celticist — the `celtic` desk
@@ -27,10 +27,13 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `corph` | CorPH — Corpus PalaeoHibernicum (ChronHib, Maynooth) | attribution |
 | `cy-wikisource` | Welsh Wikisource — the early-modern cone (Salesbury 1547 · the 1588 and 1620 Bibles · pre-1800 prints · Cyfres y Fil) | attribution |
 | `early-irish-glossaries` | Early Irish Glossaries Database — XML archive (Russell, Moran, Arbuthnot; Zenodo 8262354) | attribution |
+| `en-wikisource-macbain` | English Wikisource — MacBain's Etymological Dictionary of the Gaelic Language (1911) | attribution |
+| `fr-wikisource-catholicon` | French Wikisource — Lagadeuc's Catholicon (1499), Le Men's edition (1867) | attribution |
 | `gpc` | GPC — Geiriadur Prifysgol Cymru (open subset) | attribution |
 | `kw-wikisource` | Multilingual Wikisource — the traditional Cornish texts (the Ordinalia, Pascon agan Arluth, Beunans Meriasek, Tregear, the Creacon, the Vocabularium Cornicum, Late Cornish) | attribution |
 | `lexlep` | Lexicon Leponticum (LexLep) — Cisalpine Celtic inscriptions (Univ. Vienna) | nc |
 | `lexlep-words` | Lexicon Leponticum — Dictionary of Attested Forms (Univ. Vienna) | nc |
+| `llyfr-ancr` | Llyfr Ancr Llanddewibrefi — Jesus College MS 119, PoS-tagged (Marburg) | attribution |
 | `manx-texts` | Manx texts — the classical Manx Gaelic corpus of the Manx corpus search (works before 1930, anonymous works to 1955) | attribution |
 | `ogham` | OG(H)AM — Ogham in 3D v2.0 (DIAS / Maynooth) | nc |
 | `pomic` | POMIC — Parsed Old and Middle Irish Corpus, version 0.1 (Lash, DIAS 2014) | research_private |

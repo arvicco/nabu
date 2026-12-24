@@ -3,7 +3,7 @@ cremma-medieval:   # 02-sources row 727
   adopted: "2026-12-24"
   # romance: Old and Middle French literature, 13th–15th c.
   axes: [romance]
-  wired: false   # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-24: 14 documents / 22,843 passages
   # EXPECT (dry parse of the full tree at main, 2026-12-24): 14 documents
   # (the 14 manuscript folders) / 22,843 passages over 279 pages — the
   # repository's htr-united.yml says 22,848 lines, 279 files and 1,851

@@ -25,7 +25,7 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 | `edubba-overlay` | feature module | attribution | wired · manual | didactic overlay — course keywords and chapters on the sign cards |
 | `etcsl` | texts | nc | wired · frozen | 775 docs / 42,577 passages |
 | `mtaac` | texts | open | wired · manual | 977 docs / 10,461 passages |
-| `oracc` | tablets | open | wired · manual | 130,607 docs / 2,034,727 passages / 253,383 entries |
+| `oracc` | tablets | open | wired · manual | 141,993 docs / 2,235,206 passages / 280,190 entries |
 | `osl` | feature module | open | wired · manual | Oracc Sign List — signs, values and codepoints behind nabu signs |
 | `pna` | feature module | attribution | wired · manual | person authority of the Neo-Assyrian Empire, with attestations |
 | `rsti` | texts | nc | wired · manual | 5,147 docs / 3,305 passages |
@@ -36,7 +36,7 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 | `wiktionary-hit` | dictionary | attribution | wired · manual | 481 entries |
 | `wiktionary-sux` | dictionary | attribution | wired · manual | 2,499 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `sux` 279,810 · `akk` 204,375 · `qpn` 83,007 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,276 · `eng` 20,062 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `sux` 296,770 · `akk` 204,381 · `qpn` 102,789 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,276 · `eng` 20,659 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 38 more (`nabu axis cuneiform` lists all).
 

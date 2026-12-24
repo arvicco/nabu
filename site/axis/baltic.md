@@ -19,8 +19,8 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 |---|---|---|---|---|
 | `agricola` | texts | research_private | wired · manual | 73 docs / 24,834 passages |
 | `digar-corpora` | texts | attribution | wired · manual | 2,877 docs / 580,254 passages |
-| `erab` | texts | research_private | wired · manual | 108,947 docs / 2,074,187 passages |
-| `giellalt-dicts` | dictionary | attribution | wired · manual | 64,169 entries |
+| `erab` | texts | research_private | wired · manual | 108,966 docs / 2,074,676 passages |
+| `giellalt-dicts` | dictionary | attribution | wired · manual | 691,865 entries |
 | `liv4ever` | texts | nc | wired · manual | 22 docs / 57,716 passages |
 | `senie` | texts | attribution | wired · manual | 183 docs / 48,995 passages |
 | `skvr` | texts | attribution | wired · manual | 89,014 docs / 1,416,734 passages |
@@ -38,7 +38,7 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `et` 100,513 · `fi` 63,707 · `liv` 28,895 · `vro` 28,526 · `rus` 20,925 · `urj-fin` 15,980 · `olo` 14,359 · `krl` 11,128 · `izh` 9,187 · `vot` 4,575 … and 5 more (`nabu axis baltic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `sme` 121,274 · `et` 100,524 · `rus` 98,788 · `fi` 63,707 · `fin` 62,006 · `nob` 58,670 · `mdf` 45,551 · `kpv` 39,503 · `mhr` 37,182 · `sms` 32,449 … and 24 more (`nabu axis baltic` lists all).
 
 ## The desk's instruments
 

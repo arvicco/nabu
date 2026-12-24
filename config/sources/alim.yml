@@ -2,7 +2,7 @@ alim:   # 02-sources row 712
   adapter: Nabu::Adapters::Alim
   adopted: "2026-12-24"
   axes: [romance]   # the Latin of medieval Italy, beside llct1's Tuscan charters
-  wired: false
+  wired: true   # first sync verified 2026-12-24: 7,405 documents / 343,592 passages (30 skipped by rule, 4 quarantined)
   sync_policy: manual
   # ALIM — Archivio della Latinità Italiana del Medioevo (Siena and partners,
   # Unione Accademica Nazionale): the Latin written in Italy, 8th–15th c., keyed

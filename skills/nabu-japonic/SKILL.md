@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: japonic
   origin: generated
-  sources: "aozora edrdg hachidaishu haga-jinmei hdic honkoku ja-wikisource kokubunken kouigenji kradfile ndl-kotenseki ninjal-textdb nrct okinawa-go-jiten oncoj oncoj-lexicon robbeetstriangulation ud unihan wiktionary-ain wiktionary-jpx-pro wiktionary-jpx-ryu-pro wiktionary-recon"
+  sources: "aozora edrdg engishiki hachidaishu haga-jinmei hdic honkoku ja-wikisource kokubunken kouigenji kradfile ndl-kotenseki ninjal-textdb nrct okinawa-go-jiten oncoj oncoj-lexicon robbeetstriangulation ud unihan wiktionary-ain wiktionary-jpx-pro wiktionary-jpx-ryu-pro wiktionary-recon"
 ---
 
 # The Japanologist — the `japonic` desk
@@ -25,6 +25,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | --- | --- | --- |
 | `aozora` | Aozora Bunko 青空文庫 — Japanese public-domain library (ruby-annotated text) | open |
 | `edrdg` | EDRDG — KANJIDIC2 + JMdict (Electronic Dictionary Research and Development Group) | attribution |
+| `engishiki` | Engishiki (延喜式) — the critical text of the National Museum of Japanese History, with translations | attribution |
 | `hachidaishu` | Hachidaishū — the eight imperial waka anthologies (Hachidaishu Vocabulary Dataset) | attribution |
 | `haga-jinmei` | Haga Jinmei Dictionary Dataset (芳賀矢一『日本人名辞典』1914; NIHU) | open |
 | `hdic` | HDIC — Hanzi Dictionaries in Early Japan (Heian lexicography) | attribution |

@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these twenty answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty-one answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
@@ -26,6 +26,7 @@ A source wears every desk it serves — these twenty answer this desk. Holdings 
 | `dsbc` | texts | nc | wired · manual | 427 docs / 162,308 passages |
 | `e84000` | texts | nc | wired · manual | 388 docs / 124,223 passages / 56,794 entries |
 | `gretil` | texts | nc | wired · manual | 784 docs / 714,263 passages |
+| `late-han-transcriptions` | dictionary | attribution | wired · manual | 409 entries |
 | `lotsawa-house` | texts | nc | wired · manual | 6,388 docs / 413,067 passages |
 | `mitra-parallel` | texts | nc | wired · frozen | 16,172 docs / 3,381,310 passages |
 | `mvp` | dictionary | open | wired · manual | 9,379 entries |
@@ -40,7 +41,7 @@ A source wears every desk it serves — these twenty answer this desk. Holdings 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `pli` 113,108 · `xct` 72,766 · `san` 32,115 · `lzh` 11,962 · `eng` 7,162 · `san-Latn` 1,249 · `cmg` 1,069 · `mnc` 1,068 · `en` 389 · `cmn` 279 … and 8 more (`nabu axis buddhist` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `pli` 113,108 · `xct` 72,766 · `san` 32,115 · `lzh` 11,962 · `eng` 7,162 · `san-Latn` 1,249 · `cmg` 1,069 · `mnc` 1,068 · `zho` 409 · `en` 389 … and 9 more (`nabu axis buddhist` lists all).
 
 **Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 24 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `por` 142 · `ita` 74 … and 1 more (`nabu axis buddhist` lists all).
 

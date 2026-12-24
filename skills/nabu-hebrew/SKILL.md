@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: hebrew
   origin: hand-tuned
-  sources: "bdb-aramaic bdb-full ben-yehuda ben-yehuda-dictionary bhsa bridging dicta-bavli dicta-library digital-mishnah digital-mishnah-tosefta dss dtucph-sp elephantine etcbc-targum extrabiblical hebrew-lexicon hexapla iip jastrow klein krupnik levita-animadversions mam oshb pgp-geniza sdbh sefaria sefaria-lexicons sefer-hashorashim stepbible-lexicons stepbible-tahot ud wiktionary-arc"
+  sources: "bdb-aramaic bdb-full ben-yehuda ben-yehuda-dictionary bhsa bridging dicta-bavli dicta-library digital-mishnah digital-mishnah-tosefta dss dtucph-sp elephantine etcbc-targum extrabiblical hebrew-lexicon hexapla iip jastrow klein krupnik levita-animadversions mam oshb pgp-geniza sdbh sefaria sefaria-lexicons sefer-hashorashim stepbible-lexicons stepbible-tahot ud wiktionary-arc wiktionary-myz"
 ---
 
 # The Hebraist — the `hebrew` desk
@@ -56,6 +56,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `stepbible-tahot` | TAHOT — Translators Amalgamated Hebrew Old Testament (STEPBible / Tyndale House) | attribution |
 | `ud` | Universal Dependencies treebanks | nc |
 | `wiktionary-arc` | Wiktionary Aramaic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-myz` | Wiktionary Classical Mandaic — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: epigraphy
   origin: hand-tuned
-  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc ecg edb edcs edh edr elephantine extrabiblical ig-cyprus iip ircyr irt isicily itant kyprianos latinnow lexlep lexlep-words memis nabu-places nrich-geumseokmun obi-burmese ociana ogham open-etruscan papygreek papyri-ddbdp paramara pathyris-topography pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tlhdig trismegistos trismegistos-geo ucd usep"
+  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc ecg edb edcs edh edr elephantine etrulab extrabiblical ig-cyprus iip ircyr irt isicily itant kyprianos latinnow lexlep lexlep-words linear-a-accounting memis meroitic-griffith nabu-places nrich-geumseokmun obi-burmese ociana ogham open-etruscan papygreek papyri-ddbdp paramara pathyris-topography pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tlhdig trismegistos trismegistos-geo ucd usep wiktionary-phn wiktionary-xpu"
 ---
 
 # The Papyrologist-Epigraphist — the `epigraphy` desk
@@ -43,6 +43,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `edh` | EDH — Epigraphic Database Heidelberg | attribution |
 | `edr` | EDR — Epigraphic Database Roma (EpiDoc data release) | attribution |
 | `elephantine` | Elephantine — the Berlin ERC papyri and ostraca database | attribution |
+| `etrulab` | EtruLab Pilot Corpus — CIE Vol. I nos. 1–474 in EpiDoc (Francesca Ribezzi, EtruLab) | attribution |
 | `extrabiblical` | ETCBC extrabiblical — Non-Masoretic texts related to the Hebrew Bible (Text-Fabric tf/0.2) | nc |
 | `ig-cyprus` | IG XV 1,1 — Inscriptiones Cypri syllabicae (BBAW Inscriptiones Graecae digital edition) | attribution |
 | `iip` | Inscriptions of Israel/Palestine (Brown University) | nc |
@@ -54,7 +55,9 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `latinnow` | LatinNow — inscribed objects of the north-western Roman provinces (LatinNowProjectData) | attribution |
 | `lexlep` | Lexicon Leponticum (LexLep) — Cisalpine Celtic inscriptions (Univ. Vienna) | nc |
 | `lexlep-words` | Lexicon Leponticum — Dictionary of Attested Forms (Univ. Vienna) | nc |
+| `linear-a-accounting` | An accounting edition of the Linear A administrative documents (Goi, v0.3) | attribution |
 | `memis` | MEMIS — Epigraphic corpus of Medieval and Early Modern inscriptions in Slovenia 1.0 (Pobežin, ZRC SAZU) | attribution |
+| `meroitic-griffith` | Meroitic inscriptions in Griffith's editions (1911–1925), machine-transcribed | attribution |
 | `nabu-places` | nabu-places — the place-matching decisions registry | attribution |
 | `nrich-geumseokmun` | 한국금석문 — Korean inscriptions (National Research Institute of Cultural Heritage) | attribution |
 | `obi-burmese` | OBI — Structured Corpus of Old Burmese Stone Inscriptions | attribution |
@@ -79,6 +82,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `trismegistos-geo` | Trismegistos Geo — places database (gazetteer instrument) | attribution |
 | `ucd` | UCD — Unicode Character Database core (universal character-identity instrument) | open |
 | `usep` | USEP — the U.S. Epigraphy Project (Brown University Library) | nc |
+| `wiktionary-phn` | Wiktionary Phoenician — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xpu` | Wiktionary Punic — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

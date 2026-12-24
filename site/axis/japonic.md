@@ -26,7 +26,7 @@ A source wears every desk it serves — these twenty-four answer this desk. Hold
 |---|---|---|---|---|
 | `aozora` | texts | open | wired · manual | 17,195 docs / 2,991,807 passages |
 | `edrdg` | dictionary | attribution | wired · manual | 231,322 entries |
-| `engishiki` | texts | attribution | not yet wired | not synced yet |
+| `engishiki` | texts | attribution | wired · manual | 30 docs / 2,326 passages |
 | `hachidaishu` | annotated corpus | attribution | wired · frozen | 8 docs / 9,499 passages |
 | `haga-jinmei` | dictionary | open | wired · manual | 54,558 entries |
 | `hdic` | dictionary | attribution | wired · manual | 96,414 entries |
@@ -49,7 +49,7 @@ A source wears every desk it serves — these twenty-four answer this desk. Hold
 | `wiktionary-jpx-ryu-pro` | dictionary | attribution | wired · manual | 483 entries |
 | `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `jpn` 455,217 · `zho` 430,294 · `lzh` 63,811 · `ryu` 14,549 · `ojp` 11,413 · `tut` 3,173 · `ain` 2,078 · `jpx-ryu-pro` 483 · `jpx-pro` 470.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `jpn` 455,225 · `zho` 430,294 · `lzh` 63,831 · `ryu` 14,549 · `ojp` 11,413 · `tut` 3,173 · `ain` 2,078 · `jpx-ryu-pro` 483 · `jpx-pro` 470 · `eng` 2.
 
 **Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 24 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 57 more (`nabu axis japonic` lists all).
 
