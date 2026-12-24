@@ -3424,6 +3424,22 @@ sources:
     #   57 texts are poems (debates, lyrics, legends, romances, satire, proverb verse).
     #   The site's per-text "Genre/subjects" keywords are website-only topical tags,
     #   not in the zip; the whole-source shape (the lzh-collection precedent)
+  mcvf-ppchf:              # census of the tree at 9ee148c0 (2026-12-24): 40 texts, the file
+    metadata: form_code    # name's form letter on ALL (p 29 · r 7 · v 3 · m 1) — upstream's
+    #                        "genre" in its file-name conventions, but a FORM: m(ixed),
+    #                        p(rose), r(hymed verse), v(ers assonant)
+    map:
+      "r": literary/poetry               # 7 — Brendan, Marie de France's Lais, Yvain, the Prise
+      #   d'Alexandrie, Robert de Boron's verse Joseph, Eustache le Moine (Fisher, Petersen eds.)
+      "v": literary/poetry               # 3 — the Roland, Saint Léger, the Vie de saint Alexis:
+      #   assonanced laisses
+      "m": literary/poetry               # 1 — Aucassin et Nicolette, the chantefable of verse
+      #   laisses and prose: the verse claim (the "Prosa, Vers" precedent)
+    deliberate:
+      "p": "prose — a form of writing, not a kind: it spans charters and customs (Chievres, the
+        Leis Willelme, the Livre Roisin), chronicles and memoirs (Clari, Joinville, Froissart,
+        Commynes), romances (the Queste, Perceforest, Cassidorus), sermons, a New Testament,
+        tales and letters; 29 texts, reviewed"
   ppchy:                   # census 2026-11-02: 63 texts, the sources page's Genre on ALL
     metadata: genre          # (Prose 44 · Verse 12 · Vernacular 4 · Letter 3; the one
     #                          "Prose (preface), verse (main text)" record resolves per file

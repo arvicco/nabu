@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 380, lect.size,
+    assert_equal 381, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -692,7 +692,9 @@ class PosturesTest < Minitest::Test
                  "it, the registry having minted the variety 2026-12-23 (the shadowing rule): 381→380; " \
                  "cab-manuscripts RETIRED — its Pazand row in config/lect_overrides.yml " \
                  "machine-postures it: 380→379; classical-tibetan ADDED — identity xct (the soas-tibetan " \
-                 "ruling, all five texts): 379→380"
+                 "ruling, all five texts): 379→380; " \
+                 "mcvf-ppchf ADDED — identity (fro/frm per text by the " \
+                 "registry band of its file-name date): 380→381"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -954,6 +956,8 @@ class PosturesTest < Minitest::Test
     # cab-manuscripts leaves identity (its Pazand override row machine-postures
     # it): 264→263.
     # classical-tibetan joins identity (xct, the soas-tibetan ruling): 263→264.
-    assert_equal({ "dates" => 56, "codemap" => 58, "identity" => 264, "pending" => 2 }, by_posture)
+    # mcvf-ppchf joins identity (fro/frm per text, chosen by
+    # the registry band its file-name date falls in): 264→265.
+    assert_equal({ "dates" => 56, "codemap" => 58, "identity" => 265, "pending" => 2 }, by_posture)
   end
 end

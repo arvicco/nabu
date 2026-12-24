@@ -1,0 +1,111 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Entries are raw files pinned at upstream commit 9ee148c0 — whole, or
+# documented trims at top-level-form / record boundaries (every kept byte
+# verbatim; forms rejoined by one blank line). adapter_test is null: fresh
+# full copies would false-fail the count assertions.
+source: mcvf-ppchf
+adapter_test:
+retrieved: 2026-12-24
+files:
+  - path: "LICENSE.rst"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/LICENSE.rst"
+    refetchable: true
+    whole: true
+    trim: none
+  - path: "README.rst"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/README.rst"
+    refetchable: true
+    whole: true
+    trim: none
+  - path: "data/MCVF_1.0_2009/README_MCVF_1.0_2009.rst"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/data/MCVF_1.0_2009/README_MCVF_1.0_2009.rst"
+    refetchable: true
+    whole: true
+    trim: none
+  - path: "data/MCVF_1.0_2009/3. Corpus MCVF annoté syntaxiquement/3. Français classique/Gendron/gendron.psd"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/data/MCVF_1.0_2009/3.%20Corpus%20MCVF%20annoté%20syntaxiquement/3.%20Français%20classique/Gendron/gendron.psd"
+    refetchable: true
+    whole: false
+    trim: the first 11 top-level forms (CODE markers + trees), byte-verbatim — the rejected 1.0 grain's specimen
+  - path: "data/MCVF_2.0_2021/README_MCVF_2.0_2021.rst"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/data/MCVF_2.0_2021/README_MCVF_2.0_2021.rst"
+    refetchable: true
+    whole: true
+    trim: none
+  - path: "data/MCVF_2.0_2021/parsed-files/1194-chievres-mcvf-p.psd"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/data/MCVF_2.0_2021/parsed-files/1194-chievres-mcvf-p.psd"
+    refetchable: true
+    whole: false
+    trim: top-level forms 0-12 and 50 (the (PONFP EOS) tree), byte-verbatim
+  - path: "data/MCVF_2.0_2021/parsed-files/122x-aucassin-mcvf-m.psd"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/data/MCVF_2.0_2021/parsed-files/122x-aucassin-mcvf-m.psd"
+    refetchable: true
+    whole: false
+    trim: top-level forms 0-10 and 171 (the o@/u@ + @0 tree), byte-verbatim
+  - path: "data/MCVF_2.0_2021/parsed-files/127x-cassidorus-penn-p.psd"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/data/MCVF_2.0_2021/parsed-files/127x-cassidorus-penn-p.psd"
+    refetchable: true
+    whole: false
+    trim: the first 11 top-level forms, byte-verbatim (identical to the PPCHF copy's head)
+  - path: "data/MCVF_2.0_2021/parsed-files/1369-froissart-1-mcvf-p.psd"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/data/MCVF_2.0_2021/parsed-files/1369-froissart-1-mcvf-p.psd"
+    refetchable: true
+    whole: false
+    trim: the first 17 top-level forms, byte-verbatim
+  - path: "data/MCVF_2.0_2021/parsed-files/146x-cnna-mcvf-p.psd"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/data/MCVF_2.0_2021/parsed-files/146x-cnna-mcvf-p.psd"
+    refetchable: true
+    whole: false
+    trim: top-level forms 0-30, 1021 (puis=que) and 10421 (a CODE <paren>), byte-verbatim
+  - path: "data/MCVF_2.0_2021/parsed-files/158x-valois-autograph-mcvf-p.psd"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/data/MCVF_2.0_2021/parsed-files/158x-valois-autograph-mcvf-p.psd"
+    refetchable: true
+    whole: false
+    trim: top-level forms 0-20 (m#, n#) and 42 (PON <paren>), byte-verbatim
+  - path: "data/PPCHF_1.0_2021/README_PPCHF_1.0_2021.rst"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/data/PPCHF_1.0_2021/README_PPCHF_1.0_2021.rst"
+    refetchable: true
+    whole: true
+    trim: none
+  - path: "data/PPCHF_1.0_2021/parsed-files/0842-strasbBfm-bfm-p.psd"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/data/PPCHF_1.0_2021/parsed-files/0842-strasbBfm-bfm-p.psd"
+    refetchable: true
+    whole: true
+    trim: none
+  - path: "data/PPCHF_1.0_2021/parsed-files/0980-leger-penn-v.psd"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/data/PPCHF_1.0_2021/parsed-files/0980-leger-penn-v.psd"
+    refetchable: true
+    whole: false
+    trim: the first 13 top-level forms, byte-verbatim
+  - path: "data/PPCHF_1.0_2021/parsed-files/127x-cassidorus-penn-p.psd"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/data/PPCHF_1.0_2021/parsed-files/127x-cassidorus-penn-p.psd"
+    refetchable: true
+    whole: false
+    trim: the first 11 top-level forms, byte-verbatim
+  - path: "data/PPCHF_1.0_2021/parsed-files/1527-bayart-penn-p.psd"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/data/PPCHF_1.0_2021/parsed-files/1527-bayart-penn-p.psd"
+    refetchable: true
+    whole: false
+    trim: the first 13 top-level forms, byte-verbatim
+  - path: "doc/annotation-french/known-issues.html"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/doc/annotation-french/known-issues.html"
+    refetchable: true
+    whole: true
+    trim: none
+  - path: "doc/sources/bfm_sources_contents.html"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/doc/sources/bfm_sources_contents.html"
+    refetchable: true
+    whole: false
+    trim: the page head + the strasbBfm record, byte-verbatim
+  - path: "doc/sources/mcvf_sources_contents.html"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/doc/sources/mcvf_sources_contents.html"
+    refetchable: true
+    whole: false
+    trim: the page head + the aucassin, cnna, chievres, froissart, gendron and valois records, byte-verbatim
+  - path: "doc/sources/penn_sources_contents.html"
+    url: "https://raw.githubusercontent.com/beatrice57/mcvf-plus-ppchf/9ee148c0d2c326e1d0f7d07e5246de84c10f08c3/doc/sources/penn_sources_contents.html"
+    refetchable: true
+    whole: false
+    trim: the page head + the cassidorus, leger and bayart records, byte-verbatim

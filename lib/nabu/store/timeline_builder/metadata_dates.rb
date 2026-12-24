@@ -458,6 +458,9 @@ module Nabu
           "mazarinades" => :structured, # the bibliographic entry's typed dates (Moreau,
           #                               Mazarine, Carrier …: the narrowest year envelope);
           #                               place = the imprint pubPlace + its GeoNames ref
+          "mcvf-ppchf" => :structured, # the file name's date of composition ("or best estimate";
+          #                              "116x" the decade), class composition — upstream's one
+          #                              uniform claim per text; the record's date prose rides raw
           "mdz-protestant" => :structured,
           "memis" => :structured, # the inscription's typed origDate (Slovene prose: a year,
           #                         a day date, "1581/2", "2. pol. 15. stol."); place =
