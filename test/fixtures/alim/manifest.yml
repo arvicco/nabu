@@ -1,0 +1,67 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# API-RECORDING PROVENANCE. ALIM is served through its public Solr select
+# endpoint: every fixture is one Solr document of a recorded select
+# response, written as Nabu::AlimFetch lands it (JSON.pretty_generate +
+# newline) — so every entry is refetchable: false; re-cut per the README.
+source: alim
+adapter_test:
+retrieved: "2026-12-24"
+files:
+  - path: records/charters/AgoraBook_10015.json
+    refetchable: false
+    provenance: api-recording
+    reason: one document of a recorded Solr select response (sf_unique_id:AgoraBook_10015, the charters field list)
+    upstream: https://solr.alim.unisi.it/solr/alim/select
+    copied: "2026-12-24"
+    whole: true
+    trim: none
+  - path: records/charters/AgoraBook_11245.json
+    refetchable: false
+    provenance: api-recording
+    reason: one document of a recorded Solr select response (sf_unique_id:AgoraBook_11245, the charters field list)
+    upstream: https://solr.alim.unisi.it/solr/alim/select
+    copied: "2026-12-24"
+    whole: true
+    trim: none
+  - path: records/charters/AgoraBook_13585.json
+    refetchable: false
+    provenance: api-recording
+    reason: one document of a recorded Solr select response (sf_unique_id:AgoraBook_13585, the charters field list)
+    upstream: https://solr.alim.unisi.it/solr/alim/select
+    copied: "2026-12-24"
+    whole: true
+    trim: none
+  - path: records/charters/AgoraBook_20532.json
+    refetchable: false
+    provenance: api-recording
+    reason: one document of a recorded Solr select response (sf_unique_id:AgoraBook_20532, the charters field list)
+    upstream: https://solr.alim.unisi.it/solr/alim/select
+    copied: "2026-12-24"
+    whole: true
+    trim: none
+  - path: records/works/AgoraBook_188.json
+    refetchable: false
+    provenance: api-recording
+    reason: one document of a recorded Solr select response (sf_unique_id:AgoraBook_188, the works field list)
+    upstream: https://solr.alim.unisi.it/solr/alim/select
+    copied: "2026-12-24"
+    whole: true
+    trim: none
+  - path: records/works/AgoraBook_316.json
+    refetchable: false
+    provenance: api-recording
+    reason: one document of a recorded Solr select response (sf_unique_id:AgoraBook_316, the works field list)
+    upstream: https://solr.alim.unisi.it/solr/alim/select
+    copied: "2026-12-24"
+    whole: true
+    trim: none
+  - path: records/works/AgoraBook_9924.json
+    refetchable: false
+    provenance: api-recording
+    reason: one document of a recorded Solr select response (sf_unique_id:AgoraBook_9924, the works field list)
+    upstream: https://solr.alim.unisi.it/solr/alim/select
+    copied: "2026-12-24"
+    whole: true
+    trim: none
