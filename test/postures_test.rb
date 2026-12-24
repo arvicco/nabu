@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 393, lect.size,
+    assert_equal 395, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -703,11 +703,10 @@ class PosturesTest < Minitest::Test
                  "codemap): 383→390; " \
                  "hachidaishu ADDED — dates (jpn, the eight " \
                  "anthologies staged by their compilation envelopes through the date band): 390→391; " \
-                 "etrulab ADDED — identity (ett, lat for the Latin epitaphs): 391→392"
-                 "linear-a-accounting ADDED — identity eng (the edition's English records): 391→392"
-                 "llyfr-ancr ADDED — identity wlm: 391→392"
-                 "llyfr-ancr ADDED — identity wlm: 391→392; " \
-                 "gutorglyn ADDED — identity wlm: 392→393"
+                 "etrulab ADDED — identity (ett, lat for the Latin epitaphs): 391→392; " \
+                 "linear-a-accounting ADDED — identity eng (the edition's English records): 392→393; " \
+                 "llyfr-ancr ADDED — identity wlm: 393→394; " \
+                 "gutorglyn ADDED — identity wlm: 394→395"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -979,9 +978,9 @@ class PosturesTest < Minitest::Test
     # hachidaishu joins dates (jpn; jpn:emj for the six Heian anthologies,
     # jpn:lmj for the Shinkokinshū, the Senzaishū's 1183–1188 bare): 56→57.
     # etrulab joins identity (ett; lat for the 20 Latin epitaphs): 273→274.
-    # linear-a-accounting joins identity (eng, the edition's English records): 273→274.
-    # llyfr-ancr joins identity (wlm, Middle Welsh): 273→274.
-    # gutorglyn joins identity (wlm, fifteenth-century verse): 274→275.
-    assert_equal({ "dates" => 57, "codemap" => 59, "identity" => 275, "pending" => 2 }, by_posture)
+    # linear-a-accounting joins identity (eng, the edition's English records): 274→275.
+    # llyfr-ancr joins identity (wlm, Middle Welsh): 275→276.
+    # gutorglyn joins identity (wlm, fifteenth-century verse): 276→277.
+    assert_equal({ "dates" => 57, "codemap" => 59, "identity" => 277, "pending" => 2 }, by_posture)
   end
 end
