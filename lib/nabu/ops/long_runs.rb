@@ -54,7 +54,7 @@ module Nabu
     # run request of exactly that kind and scope (Ops::RunApprovals), or —
     # holding none — as the ASK RULE says (Ops::RunPricing): the job is
     # priced now from the library's own timing records; priced under the
-    # half-hour line (and inside the phase allowance) it starts as the
+    # half-hour line (or inside the phase allowance) it starts as the
     # loop's own run, stopped cleanly at its limit (3× the price, a
     # transient guard that writes nothing); priced over it, the start
     # files a run request (what the job is and what follows, from the
@@ -1321,7 +1321,7 @@ module Nabu
 
         # nil for the owner. For the loop: the answered (or running)
         # request of exactly this kind and scope, else the ASK RULE
-        # (RunPricing): the job priced now — under the line (and inside
+        # (RunPricing): the job priced now — under the line (or inside
         # the phase allowance) an Unasked grant, the run started as the
         # loop's own under a transient guard at its limit; over it, a run
         # request filed (Requested) or — without what the request needs —

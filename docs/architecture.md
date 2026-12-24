@@ -4394,9 +4394,12 @@ stage; it ran 3m59s). `Control#authorize!` prices the job now
 
 The rule (`RunPricing.ask?`): a job with no price asks; otherwise it asks
 when priced over `ASK_LINE` (30 minutes) and the phase TALLY with it
-passes `PHASE_BUDGET` (0 until the owner rules) — the tally is the price
-of every run card the loop started unasked over the line since the gate
-mark (`gate.yml`). Let through, the run starts as the loop's own: its
+passes `PHASE_BUDGET` (one hour of price a phase, the owner's ruling of
+2026-12-24; a job priced over the hour therefore always asks) — the
+tally is the price of every run card the loop started unasked over the
+line since the gate mark (`gate.yml`), a card it primed whose process has
+not begun yet included. The register's preamble states the allowance and
+how much of it is used. Let through, the run starts as the loop's own: its
 card carries the rule's price, and the child gets "limit:SECONDS" in place
 of a request id — a transient guard (`RunApprovals::Guard.transient`) that
 stops it cleanly at the limit exactly as a request's would and writes

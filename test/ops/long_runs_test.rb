@@ -62,8 +62,10 @@ class LongRunsTest < Minitest::Test
 
   # +backlog+/+index_forecast+ default to "nothing measured" — the test
   # registry is no paced-crawl roster; the priced tests plant both.
+  # +budget+ defaults to no phase allowance, so a priced-over-the-line
+  # start asks; the allowance tests pass RunPricing::PHASE_BUDGET.
   def control(started_by: "owner", ledger: -> {}, spawn_pid: 777, dies_at_birth: false, backlog: ->(_slug) {},
-              index_forecast: ->(_slug, _added) {}, pricer: StubPricer.new(default: OVER), **seams)
+              index_forecast: ->(_slug, _added) {}, pricer: StubPricer.new(default: OVER), budget: 0, **seams)
     spawner = lambda do |script:, args:, log:|
       @spawned << [script, args, log]
       @alive[spawn_pid] = true unless dies_at_birth
@@ -72,7 +74,7 @@ class LongRunsTest < Minitest::Test
     L::Control.new(config: @config, registry: @registry, cards: cards, out: @out, started_by: started_by,
                    spawner: spawner, alive: ->(pid) { @alive.fetch(pid, false) }, sleeper: ->(_) {},
                    signal: ->(sig, pid) { @signals << [sig, pid] }, ledger: ledger, backlog: backlog,
-                   index_forecast: index_forecast, pricer: pricer, **seams)
+                   index_forecast: index_forecast, pricer: pricer, budget: budget, **seams)
   end
 
   def ledger_with(rows)
@@ -1071,6 +1073,26 @@ class LongRunsTest < Minitest::Test
                  [card.started_by, card.price_seconds, card.price_note, card.approval]
     assert_match(/^not asked — priced under the line \(~8m45s\); stopped cleanly at its limit, 30m$/, @out.string)
     assert_empty approvals.all, "no request is filed for a run under the line"
+  end
+
+  # The phase allowance (the owner's ruling): jobs priced over the line
+  # start unasked while they total at most one hour of price since the
+  # gate mark; the one that would pass it asks (a job priced over the
+  # hour by itself: RunPricingTest).
+  def test_the_phase_allowance_lets_longer_jobs_start_unasked_up_to_one_hour_of_price
+    forty = Nabu::Ops::RunPricing::Price.new(seconds: 40 * 60, note: "re-load: the ledger", changes: {})
+    twenty = Nabu::Ops::RunPricing::Price.new(seconds: 20 * 60, note: "re-load: the ledger", changes: {})
+    pricer = StubPricer.new({ %w[load alpha] => forty, %w[load beta] => forty, default: twenty })
+    allowance = Nabu::Ops::RunPricing::PHASE_BUDGET
+    loop_control(pricer: pricer, budget: allowance).start!(kind: "load", scope: "alpha")
+    assert_equal 1, @spawned.size, "40m over the line, inside the hour: started unasked"
+    assert_match(/^not asked — priced 40m, over the 30m line, inside the phase allowance \(40m of 1h\); /, @out.string)
+    ask = L::Request.new(what: "w", follows: "f")
+    assert_raises(L::Requested) do
+      loop_control(pricer: pricer, budget: allowance).start!(kind: "load", scope: "beta", request: ask)
+    end
+    assert_match(/the phase allowance for longer jobs \(1h\) would be passed — 40m already started unasked/,
+                 approvals.find("beta").why_asked)
   end
 
   def test_a_caller_s_hours_over_three_times_the_price_are_refused

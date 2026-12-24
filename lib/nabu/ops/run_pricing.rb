@@ -14,7 +14,11 @@ module Nabu
     # whether a loop start runs without asking or files a request: it
     # prices the job from the library's own timing records, then asks
     # when the price passes the owner's half-hour line (ASK_LINE) and the
-    # phase's allowance for longer jobs (PHASE_BUDGET) is used. Nothing
+    # job does not fit the phase's allowance for longer jobs (PHASE_BUDGET:
+    # one hour of price a phase, counted from the gate mark — the jobs
+    # over the line the loop started unasked since it, with this one, at
+    # most the allowance; a job priced over the allowance always asks).
+    # Nothing
     # here is a guess typed by a caller: a builder's "about two hours" is
     # not a price.
     #
@@ -50,8 +54,8 @@ module Nabu
     module RunPricing
       # const: a job priced over this asks (the owner's half-hour line)
       ASK_LINE = 30 * 60
-      # const: seconds per phase of over-the-line jobs the loop may start unasked (0 until the owner rules)
-      PHASE_BUDGET = 0
+      # const: seconds of price a phase of over-the-line jobs the loop may start unasked (ruled 2026-12-24)
+      PHASE_BUDGET = 3600
       # const: the limit is this multiple of the estimate
       LIMIT_FACTOR = 3
       # const: no limit below this
@@ -501,6 +505,9 @@ module Nabu
 
         head = "priced #{span(price.seconds)}, over the #{span(line)} line"
         return "#{head}; the phase budget for longer jobs is 0" if ask && budget.zero?
+        if ask && price.seconds > budget
+          return "#{head} and over the phase allowance for longer jobs (#{span(budget)}) by itself"
+        end
         if ask
           return "#{head}; the phase allowance for longer jobs (#{span(budget)}) would be passed — " \
                  "#{span(tally)} already started unasked since the last gate"
@@ -556,13 +563,20 @@ module Nabu
 
       # The seconds of over-the-line jobs the loop started without asking
       # (run cards started by the loop under no request, priced over
-      # +line+) since +since+ (nil = every card).
+      # +line+) since +since+ (nil = every card). A card the loop primed
+      # whose process has not begun yet (still queued, no start time)
+      # counts too: a second start a moment later must see the first.
       def tally(cards:, since:, line: ASK_LINE)
         unasked = cards.select do |card|
-          card.started_by == "loop" && card.approval.nil? && card.price_seconds.to_f > line &&
-            card.started_at && (since.nil? || card.started_at >= since)
+          card.started_by == "loop" && card.approval.nil? && card.price_seconds.to_f > line && counted?(card, since)
         end
         unasked.sum { |card| card.price_seconds.to_f }
+      end
+
+      def counted?(card, since)
+        return since.nil? || card.started_at >= since if card.started_at
+
+        card.queued?
       end
 
       # The fields a priced card carries (RunApprovals#reprice! /

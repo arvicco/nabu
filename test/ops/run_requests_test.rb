@@ -53,7 +53,12 @@ class RunRequestsTest < Minitest::Test
     assert_match(/^## Answered \(0\)$/, text)
     assert_match(/^## Running \(0\)$/, text)
     assert_match(/^## Ended \(0\) — since the last gate: 0 · earlier: 0$/, text)
-    assert_match(/allowance for longer jobs \(none\) is used/, text)
+    assert_match(/a job priced over the line \(30 minutes\) is asked unless it fits the phase's allowance for longer /,
+                 text)
+    assert_match(/allowance for longer jobs \(1h a phase, counted from the last gate; none used\); a job priced /, text)
+    assert_match(/over the allowance is always asked\./, text)
+    used = R.new(used_seconds: 42 * 60).render([], gate: nil, today: TODAY)
+    assert_match(/\(1h a phase, counted from the last gate; 42m used\)/, used)
   end
 
   def test_a_basket_is_a_heading_with_its_total_then_its_items

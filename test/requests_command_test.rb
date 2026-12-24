@@ -131,8 +131,8 @@ class RequestsCommandTest < Minitest::Test
 
     out, err, status = with_pricer("erab" => 4_020.0, "vnsk" => 1_283.0) { run_cli(%w[requests reprice]) }
     assert_nil status, err
-    assert_match(/^erab: ~1h07m, limit 3h30m — priced 1h07m, over the 30m line; the phase budget for longer jobs is 0$/,
-                 out)
+    assert_includes out, "erab: ~1h07m, limit 3h30m — priced 1h07m, over the 30m line and over the phase allowance " \
+                         "for longer jobs (1h) by itself\n"
     assert_match(/^vnsk: ~21m23s, limit 1h15m — priced under the line today \(~21m23s\); kept because the owner /,
                  out)
     assert_match(/^register not rendered: no `boards.run_requests`/, out)

@@ -143,11 +143,33 @@ class RunPricingTest < Minitest::Test
   def test_with_no_budget_every_job_over_the_line_asks_and_none_under_it
     over = P::Price.new(seconds: (30 * 60) + 1, note: "x")
     under = P::Price.new(seconds: 30 * 60, note: "x")
-    assert P.ask?(price: over, tally: 0)
-    refute P.ask?(price: under, tally: 0)
+    assert P.ask?(price: over, tally: 0, budget: 0)
+    refute P.ask?(price: under, tally: 0, budget: 0)
     assert P.ask?(price: P::Price.new(seconds: nil, note: "no rate"), tally: 0), "no price always asks"
     assert_equal "priced 30m00s, over the 30m line; the phase budget for longer jobs is 0",
-                 P.decide(price: over, tally: 0).why.sub("30m01s", "30m00s")
+                 P.decide(price: over, tally: 0, budget: 0).why.sub("30m01s", "30m00s")
+  end
+
+  # The owner's ruling: the half-hour line for one job stays, and the loop
+  # may start jobs over it unasked while such jobs total at most one hour
+  # of price per phase (counted from the gate mark). A job priced over the
+  # hour is always asked.
+  def test_the_phase_allowance_is_one_hour_of_price
+    assert_equal 3600, P::PHASE_BUDGET
+    under = P::Price.new(seconds: 30 * 60, note: "x")
+    refute P.ask?(price: under, tally: 3600), "under the line runs unasked whatever the tally"
+    forty = P::Price.new(seconds: 40 * 60, note: "x")
+    refute P.ask?(price: forty, tally: 0), "40m inside the hour"
+    refute P.ask?(price: forty, tally: 20 * 60), "40m + 20m = the hour exactly: at most one hour"
+    assert P.ask?(price: forty, tally: (20 * 60) + 1), "the hour would be passed"
+    assert_equal "priced 40m, over the 30m line, inside the phase allowance (1h of 1h)",
+                 P.decide(price: forty, tally: 20 * 60).why
+    hour = P::Price.new(seconds: 3600, note: "x")
+    refute P.ask?(price: hour, tally: 0), "a job priced at the hour fits an unused allowance"
+    long = P::Price.new(seconds: 3601, note: "x")
+    assert P.ask?(price: long, tally: 0), "a job priced over the hour is always asked"
+    assert_match(/\Apriced [^,]+, over the 30m line and over the phase allowance for longer jobs \(1h\) by itself\z/,
+                 P.decide(price: long, tally: 0).why)
   end
 
   def test_a_phase_budget_lets_longer_jobs_through_until_the_tally_spends_it
@@ -172,9 +194,13 @@ class RunPricingTest < Minitest::Test
     ]
     assert_equal 2520, P.tally(cards: cards, since: gate)
     assert_equal 6520, P.tally(cards: cards, since: nil)
+    primed = Struct.new(:started_by, :approval, :price_seconds, :started_at, :queued?, keyword_init: true)
+    cards << primed.new(started_by: "loop", approval: nil, price_seconds: 2400, started_at: nil, queued?: true)
+    assert_equal 4920, P.tally(cards: cards, since: gate), "primed by the loop, its process not begun yet: counted"
   end
 
   # -- the replay of the eight requests of 2026-12-23 ----------------------------
+  # (decided as on that day: no phase allowance — budget: 0)
 
   # A measurement as the lanes took it: +documents+, the parse of them in
   # +parse+ seconds, +passages+ in all.
@@ -195,7 +221,7 @@ class RunPricingTest < Minitest::Test
   def test_replay_lnb_newspapers_is_filed
     price = first_load("lnb-newspapers", measure: measured(documents: 56_999, parse: 46 * 60, passages: 1_196_901))
     assert_price 62 * 60, price, "lnb-newspapers"
-    assert P.ask?(price: price, tally: 0)
+    assert P.ask?(price: price, tally: 0, budget: 0)
     assert_match(/\Afirst load: parse sampled .* → 46m; write 0\.14\d ms × 1,196,9\d\d; index 0\.3\d\d ms × /,
                  price.note)
     assert_equal 56_999, price.changes["documents"]
@@ -206,7 +232,7 @@ class RunPricingTest < Minitest::Test
   def test_replay_mitra_parallel_is_filed
     price = first_load("mitra-parallel", measure: measured(documents: 16_172, parse: 396, passages: 3_381_310))
     assert_price 40 * 60, price, "mitra-parallel"
-    assert P.ask?(price: price, tally: 0)
+    assert P.ask?(price: price, tally: 0, budget: 0)
   end
 
   # Request 12 (skvr): 12,000 lines a second measured, ~2,000,000 lines —
@@ -214,7 +240,7 @@ class RunPricingTest < Minitest::Test
   def test_replay_skvr_is_decided_by_the_sampled_count
     mid = first_load("skvr", measure: measured(documents: 89_247, parse: 167, passages: 2_000_000))
     assert_price((25 * 60) + 19, mid, "skvr")
-    refute P.ask?(price: mid, tally: 0), "not filed at the midpoint"
+    refute P.ask?(price: mid, tally: 0, budget: 0), "not filed at the midpoint"
     high = first_load("skvr", measure: measured(documents: 89_247, parse: 209, passages: 2_500_000))
     assert_price((30 * 60) + 9, high, "skvr at 2.5M")
   end
@@ -229,7 +255,7 @@ class RunPricingTest < Minitest::Test
   def test_replay_erab_is_filed_unless_a_sample_measures_a_faster_parse
     price = first_load("erab", measure: NOT_MEASURED, passages: 2_000_000)
     assert_price (67 * 60) - (2_000_000 * (P90_NOTE - rates.load_p90)), price, "erab"
-    assert P.ask?(price: price, tally: 0)
+    assert P.ask?(price: price, tally: 0, budget: 0)
     assert_match(/\Afirst load: parse not measured \(the sample was not taken\): the 90th-percentile rate /,
                  price.note)
     error = assert_raises(P::Unpriced) { first_load("erab", measure: NOT_MEASURED) }
@@ -241,17 +267,17 @@ class RunPricingTest < Minitest::Test
   def test_replay_giellalt_corpus_is_not_filed_once_sampled
     unsampled = first_load("giellalt-corpus", measure: NOT_MEASURED, passages: 1_500_000)
     assert_price (52 * 60) - (1_500_000 * (P90_NOTE - rates.load_p90)), unsampled, "giellalt-corpus unsampled"
-    assert P.ask?(price: unsampled, tally: 0)
+    assert P.ask?(price: unsampled, tally: 0, budget: 0)
     sampled = first_load("giellalt-corpus", measure: measured(documents: 23_213, parse: 219, passages: 1_500_000))
     assert_price 22 * 60, sampled, "giellalt-corpus sampled"
-    refute P.ask?(price: sampled, tally: 0)
+    refute P.ask?(price: sampled, tally: 0, budget: 0)
   end
 
   # Request 16 (vnsk): ~500,000 passages, parse not measured.
   def test_replay_vnsk_is_not_filed
     price = first_load("vnsk", measure: NOT_MEASURED, passages: 500_000)
     assert_price (21 * 60) + 23 - (500_000 * (P90_NOTE - rates.load_p90)), price, "vnsk"
-    refute P.ask?(price: price, tally: 0)
+    refute P.ask?(price: price, tally: 0, budget: 0)
   end
 
   # ud's ledger as it stood at filing: the sync of 2026-12-13.
@@ -273,7 +299,7 @@ class RunPricingTest < Minitest::Test
     price = P.load(ledger: ud_ledger, slug: "ud", rates: rates,
                    measure: measured(documents: 142, parse: 30, passages: 84_588))
     assert_price (8 * 60) + 45, price, "ud"
-    refute P.ask?(price: price, tally: 0), "priced under the line: no request"
+    refute P.ask?(price: price, tally: 0, budget: 0), "priced under the line: no request"
     assert_match(/\Are-load: load 1m41s over 107 documents scaled to 142 = 2m14s; /, price.note)
     assert_match(/index 21s \(its last index write: 1,972 rows fts_append, 2026-12-13\)/, price.note)
     limit, = P.limit(price: price)
@@ -307,7 +333,7 @@ class RunPricingTest < Minitest::Test
     refute_match(/32m/, price.note)
     assert_match(/dictionary_lane 1m07s \+ lemma_rollups 12s \(the last sync, 2026-12-20\)/, price.note)
     assert_match(/index 0\.3\d\d ms × 114,0\d\d \(no row-counted index write on record for oracc\)/, price.note)
-    refute P.ask?(price: price, tally: 0)
+    refute P.ask?(price: price, tally: 0, budget: 0)
   end
 
   # The replay's totals with no phase budget: of the eight, three are
@@ -324,7 +350,7 @@ class RunPricingTest < Minitest::Test
       "ud" => P.load(ledger: ud_ledger, slug: "ud", rates: rates,
                      measure: measured(documents: 142, parse: 30, passages: 84_588)),
       "vnsk" => first_load("vnsk", measure: NOT_MEASURED, passages: 500_000)
-    }.select { |_, price| P.ask?(price: price, tally: 0) }.keys
+    }.select { |_, price| P.ask?(price: price, tally: 0, budget: 0) }.keys
     assert_equal %w[lnb-newspapers mitra-parallel erab], filed
   end
 

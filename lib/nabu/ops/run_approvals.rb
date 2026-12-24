@@ -950,7 +950,8 @@ module Nabu
 
         require_relative "run_requests"
         cards = all
-        text = RunRequests.new.render(cards, gate: gate_mark, today: now.to_date)
+        mark = gate_mark
+        text = RunRequests.new(used_seconds: allowance_used(mark)).render(cards, gate: mark, today: now.to_date)
         FileUtils.mkdir_p(File.dirname(path))
         tmp = "#{path}.#{Process.pid}.tmp"
         File.write(tmp, text)
@@ -960,6 +961,17 @@ module Nabu
       rescue Nabu::Error, SystemCallError, IOError, Psych::Exception => e
         warn("run requests: the register could not be rendered (#{e.message})")
         "register not rendered: #{e.message}"
+      end
+
+      # The seconds of the phase allowance used: the loop's unasked starts
+      # priced over the line since the gate mark (RunPricing.tally over the
+      # run cards beside this directory). Read-only.
+      def allowance_used(mark)
+        require_relative "run_cards"
+        require_relative "run_pricing"
+        local_dir = File.expand_path("../..", @dir)
+        cards = RunCards.new(dir: RunCards.dir(local_dir), alive: @alive).all
+        RunPricing.tally(cards: cards, since: mark&.fetch("at", nil))
       end
 
       def register_file

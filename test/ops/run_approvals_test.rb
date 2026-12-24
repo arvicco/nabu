@@ -323,6 +323,24 @@ class RunApprovalsTest < Minitest::Test
     assert_equal "register not rendered: no `boards.run_requests` in the settings overlay", gateway.render!
   end
 
+  # The register's header states the phase's allowance for longer jobs
+  # and how much of it the loop has used since the gate mark: the loop's
+  # unasked starts priced over the line (run cards), nothing else.
+  def test_the_register_states_the_allowance_and_what_is_used_since_the_gate
+    require "nabu/ops/run_cards"
+    rendering = gateway(register: @register)
+    runs = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(File.join(@tmp, "local")), now: -> { @now })
+    runs.start!(kind: "load", scope: "old", pid: 1, started_by: "loop", price_seconds: 50 * 60, price_note: "x")
+    @now += 60
+    rendering.gate!
+    @now += 60
+    runs.start!(kind: "load", scope: "oracc", pid: 2, started_by: "loop", price_seconds: 42 * 60, price_note: "x")
+    runs.start!(kind: "load", scope: "small", pid: 3, started_by: "loop", price_seconds: 10 * 60, price_note: "x")
+    runs.start!(kind: "load", scope: "mine", pid: 4, started_by: "owner", price_seconds: 90 * 60, price_note: "x")
+    rendering.render!
+    assert_match(/allowance for longer jobs \(1h a phase, counted from the last gate; 42m used\)/, File.read(@register))
+  end
+
   def test_a_card_in_an_older_shape_is_never_read
     dir = A.dir(File.join(@tmp, "local"))
     FileUtils.mkdir_p(dir)
