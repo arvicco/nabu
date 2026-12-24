@@ -3,6 +3,7 @@
 require "json"
 
 require_relative "sibling_families"
+require_relative "sibling_edition"
 require_relative "folio_parallel"
 require_relative "language_aliases"
 
@@ -239,47 +240,12 @@ module Nabu
         @catalog[:documents].where(criteria).select(:id, :urn, :title, :language).first
       end
 
-      # The LANG edition of the same work, or nil. Two work-family shapes
-      # (SiblingFamilies): CTS editions (work prefix + "." + edition slug)
-      # and the urn:nabu families (the work urn itself + "-" variants). The
-      # work's OWN document outranks its variants when it qualifies
-      # (bs1-tr-eng → sl resolves to the critical bs1, not the
-      # highest-sorting -tr-slv); otherwise the highest version wins.
+      # The LANG edition of the same work, or nil — SiblingEdition's
+      # resolution (the work's own document first, else the highest
+      # version), shared with the sibling arm of search --translations.
       def sibling_edition(document, lang)
-        work, candidates = work_candidates(document.fetch(:urn))
-        return nil if candidates.nil?
-
-        rows = candidates
-               .where(language: Nabu::Query::LanguageAliases.variants(lang))
-               .exclude(urn: document.fetch(:urn))
-               .select(:id, :urn, :title, :language)
-               .all
-        rows.find { |row| row.fetch(:urn) == work } ||
-          rows.max_by { |row| version_key(row.fetch(:urn)) }
-      end
-
-      # [work urn, dataset of documents sharing it], or nil for a urn with
-      # no work notion (treebanks — no declared family). CTS
-      # candidates are the dotted editions (the work urn itself is never a
-      # document); variant candidates are the bare work + its "-" variants.
-      def work_candidates(urn)
-        match = @families.match(urn)
-        return nil if match.nil?
-
-        work = match.work
-        if match.family == :cts
-          [work, @catalog[:documents].where(Sequel.like(:urn, "#{work}.%"))]
-        else
-          [work, @catalog[:documents].where(
-            Sequel.|(Sequel.like(:urn, "#{work}-%"), { urn: work })
-          )]
-        end
-      end
-
-      # Order siblings by trailing version token, numeric before letter.
-      def version_key(urn)
-        match = urn.match(/(?<digits>\d+)(?<letter>[a-z]?)\z/)
-        match ? [1, match[:digits].to_i, match[:letter], urn] : [0, 0, "", urn]
+        SiblingEdition.new(catalog: @catalog, families: @families)
+                      .find(document, languages: Nabu::Query::LanguageAliases.variants(lang))
       end
 
       def side(document)
