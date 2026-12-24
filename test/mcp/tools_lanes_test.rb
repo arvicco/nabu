@@ -227,6 +227,66 @@ module MCP
                    text_of(call("nabu_search", { "query" => "brothers", "translations" => true })))
     end
 
+    # The sibling-editions arm (the CLI's search --translations, both
+    # lanes): the English Perseus edition answers, each hit the ORIGINAL
+    # Greek passage the matching English line aligns to, with the line,
+    # its urn and the span it covers — the same answer as the command line.
+    def seed_editions
+      @catalog = store_test_db
+      @fulltext = Nabu::Store.connect_fulltext("sqlite::memory:")
+      perseus = Nabu::Store::Source.create(slug: "perseus-greek", name: "Perseus Greek",
+                                           adapter_class: "Nabu::Adapters::Perseus", license_class: "attribution")
+      Nabu::Store::Loader.new(db: @catalog, source: perseus)
+                         .load_from(Nabu::Adapters::Perseus.new(translations: true),
+                                    workdir: File.join(Nabu::TestSupport.fixtures("perseus"), "greekLit"), full: true)
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+    end
+
+    def editions_registry
+      entry = Struct.new(:slug, :translations)
+      registry = Object.new
+      registry.define_singleton_method(:each_source) { |&block| [entry.new("perseus-greek", true)].each(&block) }
+      registry
+    end
+
+    def test_translations_reach_sibling_editions_and_return_the_original
+      seed_editions
+      tools = Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext, registry: editions_registry)
+      body = payload(tools.call("nabu_search", { "query" => "anger", "translations" => true, "lang" => "grc" }))
+
+      hit = body.fetch("edition_matches").first
+      assert_equal "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1", hit.fetch("urn")
+      assert_equal %w[grc attribution perseus-greek], hit.values_at("language", "license_class", "source")
+      assert_equal ["urn:cts:greekLit:tlg0012.tlg001.perseus-eng4:1.1", "eng"],
+                   hit.values_at("translation_urn", "translation_language")
+      assert_equal %w[1.1 2.19], hit.values_at("covers_first", "covers_last")
+      assert_match(/the \[anger\]/, hit.fetch("snippet"))
+      assert_match(/\Aμῆνιν/, hit.fetch("text"))
+      assert_equal [{ "source" => "perseus-greek", "translation_documents" => 3 }], body.fetch("edition_coverage")
+      assert_match(/1 matches.*sibling translation editions/, body.fetch("edition_note"))
+      assert_empty body.fetch("matches"), "the annotation lane answers beside it (nothing held there)"
+      refute body.key?("lane_missing")
+    end
+
+    def test_an_unbuilt_annotation_lane_is_named_while_the_editions_answer
+      seed_editions
+      @fulltext.drop_table(Nabu::Store::TranslationIndex::TABLE)
+      @fulltext.drop_table(Nabu::Store::TranslationIndex::SCOPE_TABLE)
+      tools = Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext, registry: editions_registry)
+      body = payload(tools.call("nabu_search", { "query" => "anger", "translations" => true, "lang" => "grc" }))
+
+      assert_equal 1, body.fetch("edition_matches").size
+      assert_match(/rake index:translations/, body.fetch("lane_missing"))
+      assert_empty body.fetch("coverage")
+    end
+
+    def test_translations_without_a_registry_search_no_editions
+      seed_editions
+      body = payload(call("nabu_search", { "query" => "anger", "translations" => true, "lang" => "grc" }))
+      assert_empty body.fetch("edition_matches")
+      assert_empty body.fetch("edition_coverage")
+    end
+
     # -- annotations (bump 2026-11-07, the CLI's search --annotations) ---------
     # One additive schema key: the declared annotation-layer lane
     # (Query::AnnotationSearch) on the translations lane's shape.

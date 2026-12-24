@@ -222,8 +222,17 @@ module Nabu
                                        "against the translations held in passage ANNOTATIONS " \
                                        "(coptic, cdli/ebl #tr, hittite-glossed trans_de, corph, …); " \
                                        "hits are the ORIGINAL passages, each naming the matched " \
-                                       "`layer` with a bracketed `snippet` of it. Composes with " \
-                                       "lang (the original's language)/license/limit only." },
+                                       "`layer` with a bracketed `snippet` of it — AND against the " \
+                                       "translations held as SIBLING EDITIONS (the Perseus English " \
+                                       "beside the Greek/Latin, the -en editions of the inscription " \
+                                       "and papyrus corpora): `edition_matches` are the ORIGINAL " \
+                                       "passages each matching translation line aligns to (the " \
+                                       "pairing nabu_show `parallel` draws), with `translation_urn`, " \
+                                       "`translation_language`, a bracketed `snippet` of the line and " \
+                                       "`covers_first`/`covers_last` (the span of the original it " \
+                                       "covers); `edition_coverage` lists the sources searched. Give " \
+                                       "lang (the original's language). Composes with lang/license/" \
+                                       "source/axis/limit only." },
           annotations: { type: "boolean", default: false,
                          description: "Annotation-layer lane (the CLI's search --annotations): " \
                                       "`query` (words AND, \"phrase\", prefix*) is matched against " \
@@ -302,6 +311,9 @@ module Nabu
                       include_restricted].freeze
       # const: the --translations composition set
       TRANSLATIONS_ARGS = %w[translations query lang license source axis limit include_restricted].freeze
+      # const: the sibling-editions lane's label in its edition_note
+      EDITIONS_LANE = "sibling translation editions (show --parallel's pairing); hits are the original " \
+                      "passages each matching translation line aligns to"
       # const: the --annotations composition set
       ANNOTATIONS_ARGS = %w[annotations query lang license source axis limit include_restricted].freeze
       # const: the --gloss-alone composition set (gloss with no lemma)
@@ -542,22 +554,71 @@ module Nabu
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         source, sources = search_scope(args, catalog)
         limit = clamp(args["limit"], default: SEARCH_DEFAULT_LIMIT, max: SEARCH_MAX_LIMIT)
-        searcher = Query::TranslationSearch.new(catalog: catalog, fulltext: resolve(@fulltext))
-        results = searcher.run(query, lang: args["lang"], license: license, source: source, sources: sources,
-                                      limit: limit + 1)
-        results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
+        fulltext = resolve(@fulltext)
+        searcher = Query::TranslationSearch.new(catalog: catalog, fulltext: fulltext)
+        editions = Query::SiblingTranslationSearch.new(catalog: catalog, fulltext: fulltext,
+                                                       translation_sources: translation_source_slugs)
+        edition_scope = editions.scope(lang: args["lang"], source: source, sources: sources)
+        filters = { lang: args["lang"], license: license, source: source, sources: sources, limit: limit + 1 }
+        lane_missing = nil
+        begin
+          results = searcher.run(query, **filters)
+        rescue Query::TranslationSearch::IndexMissing => e
+          lane_missing = e.message
+          results = []
+        end
+        return note(lane_missing) if lane_missing && edition_scope.empty?
+
+        edition_results = editions.run(query, **filters)
+        unless include_restricted
+          results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) }
+          edition_results = edition_results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) }
+        end
         shown = results.first(limit)
-        sources = sources_by_urn(catalog, shown.map(&:urn))
-        json(matches: shown.map do |result|
+        shown_editions = edition_results.first(limit)
+        slugs = sources_by_urn(catalog, (shown + shown_editions).map(&:urn))
+        edition_notes = [editions.incomplete_hint, editions.rank_note].compact
+        payload = { matches: shown.map do |result|
           { urn: result.urn, language: result.language, license_class: result.license_class,
-            source: sources[result.urn], document: result.document_title, layer: result.layer,
+            source: slugs[result.urn], document: result.document_title, layer: result.layer,
             snippet: result.snippet, text: truncate(result.text) }.merge(credit_field(result))
         end,
-             note: lane_note(results, limit, "annotation-held translations; hits are the original passages",
-                             searcher.incomplete_hint),
-             coverage: searcher.scope.map { |slug, passages| { source: slug, passages: passages } })
-      rescue Query::TranslationSearch::IndexMissing => e
-        note(e.message)
+                    edition_matches: shown_editions.map { |result| edition_match(result, slugs) },
+                    note: lane_note(results, limit, "annotation-held translations; hits are the original passages",
+                                    searcher.incomplete_hint),
+                    edition_note: lane_note(edition_results, limit, EDITIONS_LANE,
+                                            edition_notes.empty? ? nil : edition_notes.join("; ")),
+                    coverage: (lane_missing ? [] : searcher.scope).map do |slug, passages|
+                      { source: slug, passages: passages }
+                    end,
+                    edition_coverage: edition_scope.map do |slug, documents|
+                      { source: slug, translation_documents: documents }.compact
+                    end }
+        payload[:lane_missing] = lane_missing if lane_missing
+        json(payload)
+      end
+
+      # One sibling-edition hit: the ORIGINAL passage (the hit), the
+      # matching translation line (urn, language, bracketed snippet) and
+      # the span of the original that line covers (show --parallel's
+      # labels; covers_last null when the look-ahead was cut).
+      def edition_match(result, slugs)
+        { urn: result.urn, language: result.language, license_class: result.license_class,
+          source: slugs[result.urn], document: result.document_title,
+          translation_urn: result.translation_urn, translation_language: result.translation_language,
+          snippet: result.snippet, covers_first: result.covers_first, covers_last: result.covers_last,
+          text: truncate(result.text) }.merge(credit_field(result))
+      end
+
+      # The registry slugs whose sibling editions are translations
+      # (`translations: true`); none without a registry handle.
+      def translation_source_slugs
+        registry = resolve(@registry)
+        return [] unless registry
+
+        slugs = []
+        registry.each_source { |entry| slugs << entry.slug if entry.translations }
+        slugs
       end
 
       # The annotation-layer lane (the CLI's search --annotations,
