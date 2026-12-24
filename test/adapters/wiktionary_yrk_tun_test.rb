@@ -2,7 +2,7 @@
 
 require "test_helper"
 
-# Wiktionary-test_a_descendant_tree_mints_its_reflex: the lang_code "yrk-tun"
+# Wiktionary-Tundra Nenets: the lang_code "yrk-tun"
 # split of kaikki's wiktextract extraction on the shared WiktionaryKaikki base.
 # Trimmed-real fixture: 2 raw-dump records (вата · ӈылека), selected by rule
 # (README). Stored code yrk-tun.

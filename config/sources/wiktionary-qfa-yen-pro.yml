@@ -9,7 +9,7 @@ wiktionary-qfa-yen-pro:   # 02-sources row 639
                  # (dry parse 2026-12-23 of the qfa-yen-pro split of the
                  # 2026-10-30 extraction). Upstream advertises no per-language
                  # page (below kaikki's listing threshold).
-  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # English Wiktionary's Proto-Yeniseian entries
   # (lang_code qfa-yen-pro, stored qfa-yen-pro): a Proto-Yeniseian
   # reconstruction shelf: reconstructed headwords with descendant trees into
   # Ket, Yugh, Kott, Arin and Pumpokol. Beside it: no Yeniseian material is

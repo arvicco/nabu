@@ -8,7 +8,7 @@ wiktionary-sit-pro:   # 02-sources row 631
                  # etymon + 6,968 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-23 of the sit-pro split of the 2026-10-30
                  # extraction). Upstream advertises "368 distinct words".
-  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # English Wiktionary's Proto-Sino-Tibetan entries
   # (lang_code sit-pro, stored sit-pro): a Proto-Sino-Tibetan reconstruction
   # shelf: reconstructed roots with descendant trees into Old Chinese,
   # Tibetan, Burmese and the other branches. Beside it: Baxter-Sagart and the

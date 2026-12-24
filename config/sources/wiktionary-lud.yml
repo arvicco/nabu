@@ -9,7 +9,7 @@ wiktionary-lud:   # 02-sources row 652
                  # (dry parse 2026-12-23 of the lud split of the 2026-10-30
                  # extraction). 2 of the records are form-of only; the family
                  # rule loads them. Upstream advertises "645 distinct words".
-  # English Wiktionary's test_the_second_entry_reads_with_its_gloss entries
+  # English Wiktionary's Ludian entries
   # (lang_code lud, stored lud): the library's first Ludian dictionary: lemmas
   # with Proto-Finnic etymons. Beside it: no Ludian material is held. The
   # WiktionaryKaikki mold on the wiktextract route (the split of the shared

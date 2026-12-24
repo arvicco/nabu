@@ -10,7 +10,7 @@ wiktionary-urj-prm-pro:   # 02-sources row 629
                  # 2026-10-30 extraction). 4 of the records are form-of only;
                  # the family rule loads them. Upstream advertises "450 distinct
                  # words".
-  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # English Wiktionary's Proto-Permic entries
   # (lang_code urj-prm-pro, stored urj-prm-pro): a Proto-Permic reconstruction
   # shelf: reconstructed headwords with Proto-Uralic etymons and descendant
   # trees into Komi and Udmurt. Beside it: the Proto-Uralic shelf
