@@ -43,7 +43,7 @@ dating form upstream actually ships:
   columns, machine date attrs (the Korean chronicles' per-entry
   `1617-01-00` dates), publication-year headers.
 - **Banded labels** — Assyriological period labels ("Neo-Assyrian")
-  through a ruled period table; century-half grids ("15,2" = 15th c.,
+  through a fixed period table; century-half grids ("15,2" = 15th c.,
   2nd half); anno-mundi annal years era-converted with the ambiguity
   kept as a span.
 - **Author dating** — work-composition years and author life bands
@@ -127,7 +127,7 @@ library), across {{ census.kind_class_count }} class families. What
 kind of document is this — an epitaph, a receipt, a hymn, a school
 exercise? Each source ships its own genre vocabulary (EpiDoc
 inscription types, cuneiform catalogue genres, manuscript headings);
-those upstream labels **fold onto one ruled cross-corpus class list**
+those upstream labels **fold onto one agreed cross-corpus class list**
 (`config/kind_classes.yml`, with crosswalks to EAGLE, LCGFT and Getty
 AAT where those vocabularies recognize the class).
 
@@ -137,7 +137,7 @@ sub-classes (`literary` holds `literary/poetry`,
 `literary/narrative`, …), any prefix matches its whole family in
 queries, and a document upstream calls just "Literary" honestly
 carries the bare family head. The upstream claim is preserved verbatim
-beside the fold, so the ruled class never erases what the source
+beside the fold, so the house class never erases what the source
 actually said.
 
 ### The classes
@@ -155,8 +155,8 @@ Two buckets are counted beside — never inside — the classes:
 is upstream's own "cannot determine", a claim the library preserves
 rather than overwrites; **unmapped**
 ({{ site.data.kinds.unmapped_documents_display }} documents) holds
-values still awaiting a fold rule — a visible curation worklist, not a
-silent discard. Values reviewed and found not to be genre claims at
+values still awaiting a fold rule — listed openly as work still to do,
+not a silent discard. Values reviewed and found not to be genre claims at
 all (a physical-layout tag, a copy marker) are declared as such in
 config and render as their own census section. Sources carrying
 nothing genre-shaped at all

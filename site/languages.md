@@ -163,7 +163,11 @@ and the Ibero-Romance and Occitan shelves, the Middle Iranian languages
 Islamicate East), Chagatai Turki and the Middle Mongol of the Secret
 History, the Korean record in hanmun and early hangul, the Southeast
 Asian family (Old Khmer, Old Mon, Old Malay, Old Javanese, Pyu, Old
-Burmese — most in their only machine-readable form), Classical Newar,
+Burmese — most in their only machine-readable form), the Uralic family
+(Old Hungarian, the Finnic languages from Agricola's Finnish to the
+Karelian, Ingrian, Votic and Estonian runosongs, the Sámi languages,
+Erzya and Moksha, Udmurt, Khanty and the Samoyedic languages),
+the modern documentation of isolates (Kolyma Yukaghir, Nivkh), Classical Newar,
 colonial Valley Zapotec, Quechua and Aymara passages in Guaman Poma's
 chronicle, Tupinambá and Old Guaraní, and the honest `und` rows where
 an upstream record could not determine a language.

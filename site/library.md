@@ -40,8 +40,8 @@ through the historical-stage ladders described on the
 [Languages]({{ '/languages/' | relative_url }}) page.
 
 The table lists every collection. Its sizes were read from the live catalog
-on {{ site.data.sources.as_of }} and are regenerated at every development
-gate. Each collection name links to its short description below, and each
+on {{ site.data.sources.as_of }} and are regenerated at every refresh of
+the site. Each collection name links to its short description below, and each
 row is itself linkable by shelf name — `/library/#shelf-celtic`,
 `/library/#shelf-korean`. The authoritative shelf map is
 [docs/library.md](https://github.com/arvicco/nabu/blob/main/docs/library.md)
@@ -70,7 +70,7 @@ instruments, CLI recipes and terminal setup, are the
 | <span id="shelf-sanskrit"></span>[Sanskrit](#sanskrit) | GRETIL: Rāmāyaṇa, purāṇas, kāvya, śāstra, the Ṛgveda with Vedic accents | c. 1200 BCE – 18th c. CE | {{ shelves["sanskrit"].size_display }} | CC BY-NC-SA |
 | <span id="shelf-indic-expansion"></span>[Indic expansion](#the-indic-expansion) | SARIT, SuttaCentral (the segmented Pali canon with aligned English and its variant apparatus), the gold-lemmatized DCS, Classical Newar (DACON) | Veda – early modern | {{ shelves["indic-expansion"].size_display }} | CC BY / CC BY-SA / NC per source |
 | <span id="shelf-south-asia"></span>[South Asia](#south-asia) | The DHARMA Tamil-country and Deccan epigraphy estates, Siddham's Gupta-era inscriptions, the printed *South Indian Inscriptions* volumes, TAMILEX's critical editions of the classical Tamil canon, Project Madurai's e-texts, Ollett's Kannada and Prakrit editions, the Gurmukhī scriptural canon, the Gujarati bhakti prints | c. 3rd c. BCE – 19th c. CE | {{ shelves["south-asia"].size_display }} | CC BY / BY-SA / BY-NC-SA / PD per source |
-| <span id="shelf-treebanks"></span>[Treebanks](#morphosyntactic-treebanks) | PROIEL, TOROT, UD, ISWOC: gold lemma, morphology, and syntax | 5th c. BCE – 18th c. CE | {{ shelves["treebanks"].size_display }} | mostly CC BY-NC-SA |
+| <span id="shelf-treebanks"></span>[Treebanks](#morphosyntactic-treebanks) | PROIEL, TOROT, UD, ISWOC: gold lemma, morphology, and syntax | 5th c. BCE – the present | {{ shelves["treebanks"].size_display }} | mostly CC BY-NC-SA |
 | <span id="shelf-cuneiform"></span>[Cuneiform](#cuneiform-and-the-ancient-near-east) | ORACC, over a hundred projects: the complete State Archives of Assyria, the Achaemenid trilinguals, the ePSD2 corpora, the CC0 project pack, with aligned English translations | late 4th mill. – 4th c. BCE | {{ shelves["cuneiform"].size_display }} | CC0 |
 | <span id="shelf-ancient-near-east"></span>[Ancient Near East](#cuneiform-and-the-ancient-near-east) | TLHdig Hittite and the glossed Hittite texts, the Luwian corpus, the CDLI catalog, eBL Fragmentarium, Achemenet Babylonian, SEAL, Ugaritic (CUC), Peshitta and the Syriac corpus, the British Library's Syriac manuscripts in the Digital Wright, ETCSL Sumerian literature | late 4th mill. BCE – 13th c. CE | {{ shelves["ancient-near-east"].size_display }} | CC BY / CC0 / NC / research-private per source |
 | <span id="shelf-ugarit"></span>[Ugarit (Ras Shamra)](#cuneiform-and-the-ancient-near-east) | The RSTI tablet inventory: RS↔KTU concordances, findspots, published editions at line grain | Late Bronze Age | {{ shelves["ugarit"].size_display }} | CC BY-NC-SA (written grant) |
@@ -88,7 +88,7 @@ instruments, CLI recipes and terminal setup, are the
 | <span id="shelf-middle-early-modern-english"></span>[Middle and Early Modern English](#middle-and-early-modern-english) | The Corpus of Middle English Prose and Verse; the TCP's EEBO, Evans and ECCO transcriptions — English print on both sides of the Atlantic; the Folger's EMMO manuscripts; the Stationers' Register and the Statutes of the Realm | c. 1100 – 1800 | {{ shelves["middle-early-modern-english"].size_display }} | PD / CC0 / CC BY-SA |
 | <span id="shelf-slavic"></span>[Slavic](#slavic) | CCMH OCS gospel codices, the Freising Manuscripts, Early Modern Slovenian with Korpus 16's Protestant prints, the damaskini, Scripta Bulgarica, the Wikisource cones, the Ipatiev chronicle, the 1488 Prague Bible, Protestant prints, the Croatian school canon, the Serbian novel and Bible, the German Slavistics canon | c. 1000 – early 20th c. | {{ shelves["slavic"].size_display }} | CC BY / CC BY-SA / PD / NC (Freising BY-ND) |
 | <span id="shelf-baltic-basque"></span>[Baltic and Basque](#baltic-and-basque) | SENIE, early written Latvian; BIM/SAHCOBA, the syntactically annotated historical Basque corpus | 16th – 18th c. CE | {{ shelves["baltic-basque"].size_display }} | CC BY / CC BY-SA |
-| <span id="shelf-uralic"></span>[Uralic](#uralic) | VKS, Old Literary Finnish; VNSK, nineteenth-century Finnish; VAKK, Old Written Estonian; DIGAR's Estonian books in uncorrected OCR; SKVR and ERAB, the Finnic and Estonian runosongs; the GiellaLT Sámi, Meänkieli and Kven corpora | 1535 CE – the present | {{ shelves["uralic"].size_display }} | EUPL / CC BY / CC BY-SA / NC / `research_private` per source |
+| <span id="shelf-uralic"></span>[Uralic](#uralic) | The Old Hungarian codices and the Funeral Sermon; VKS, Old Literary Finnish, and Agricola word by word; VNSK, nineteenth-century Finnish; VAKK, Old Written Estonian; DIGAR's Estonian books in uncorrected OCR; SKVR and ERAB, the Finnic and Estonian runosongs; the Livonian parallel corpus; the GiellaLT Sámi, Meänkieli and Kven corpora; Mordvin folk poetry and the Erzya New Testament; Udmurt, Khanty and Samoyedic field texts, glossed | c. 1195 CE – the present | {{ shelves["uralic"].size_display }} | EUPL / CC BY / CC BY-SA / NC / `research_private` per source |
 | <span id="shelf-chinese"></span>[Chinese libraries](#the-chinese-libraries) | Kanripo (KR1 classics – KR5 Daoist canon), the CBETA Buddhist canon (Taishō + Xuzangjing), Chinese Wikisource's censused works, the Classical↔Modern parallel corpus, the Đại Việt classical shelf | Zhou – Qing | {{ shelves["chinese"].size_display }} | CC BY-SA / CC BY-NC-SA / MIT |
 | <span id="shelf-korean"></span>[Korean](#korean) | The Joseon Veritable Records and the Royal Secretariat diaries, the Goryeo histories, the Border Defense Command register, the ITKC classical originals, the Open Korean Historical Corpus, the *Yongbi eocheon ga* | Goryeo – late Joseon | {{ shelves["korean"].size_display }} | KOGL open / CC BY-NC |
 | <span id="shelf-tibetan"></span>[Tibetan](#the-tibetan-canon) | The Derge Kangyur and Tengyur complete, the 84000 English translations, the MITRA sentence alignments of Sanskrit, Tibetan and Taishō Chinese scripture, the Old Tibetan documents (OTDO) and Bialek's annotated Old Tibetan Annals, the SOAS gold-POS corpus and its lemmatized Classical Tibetan Corpus | 8th c. – the 18th-c. Derge woodblocks | {{ shelves["tibetan"].size_display }} | PD / CC BY / CC BY-NC-ND (84000) / CC BY-NC-SA (MITRA) |
@@ -319,7 +319,9 @@ Gothic, Classical Armenian and Old Church Slavonic, with classical prose),
 TOROT (Old East Slavic and OCS), ISWOC (Old English prose), and the
 ancient-language treebanks of Universal Dependencies, from Vedic Sanskrit
 and Hittite to Old Irish, Classical Chinese, Old Icelandic, Old Turkic and
-the Jesuit-era Tupinambá and Old Guaraní. With the gold layers of the other
+the Jesuit-era Tupinambá and Old Guaraní, with the Meiji Japanese of the
+*Meiroku zasshi* (1874–1875) and eighteen Uralic treebanks, historical
+and modern. With the gold layers of the other
 shelves they feed a gold lemma index of **{{ census.gold_lemmas_m }} million
 rows in {{ census.gold_languages }} languages** (as of {{ census.as_of }}).
 Mostly CC BY-NC-SA.
@@ -360,7 +362,9 @@ The Masoretic text of the Leningrad Codex byte-verbatim (OSHB, with
 morphology and ketiv/qere) and the ETCBC BHSA with clause and phrase syntax;
 the Dead Sea Scrolls (Abegg's CC BY-NC grant), linked to Hebrew Bible
 lexemes; the verse-aligned Sefaria Targums; the Peshitta Old Testament and
-the Digital Syriac Corpus (CC BY); the lexica that resolve every word to its
+the Digital Syriac Corpus (CC BY), whose Classical Syriac carries
+automatic lemmas matched against SEDRA's word forms since December 2026,
+labelled silver; the lexica that resolve every word to its
 BDB entry, and the UBS Semantic Dictionary; and the inscriptions of
 Israel/Palestine. CC BY or non-commercial per source.
 
@@ -489,13 +493,32 @@ People*, Karelian, Ingrian, Votic, Veps and Finnish runosongs recorded
 Estonian Literary Museum (no licence stated; held for private research);
 and the GiellaLT corpora of eight Sámi languages, Meänkieli and Kven, with
 the North Sámi Bible of 1895 and the early Sámi newspapers beside modern
-prose (credit Giellatekno and Divvun). The family's
+prose (credit Giellatekno and Divvun). Agricola's nine works of
+1543–1552 come annotated word by word at the University of Turku (CC
+BY-ND, private research), and the Livonian parallel corpus of the
+University of Tartu sets every digital Livonian text beside Latvian,
+Estonian and English (CC BY-NC-SA).
+
+Old Hungarian arrives whole: the 47 codices of 1440–1539 — the Jókai
+Codex, the Hussite Bible, the Jordánszky Bible, the Érdy sermons — in
+the diplomatic transcription of the Hungarian Generative Diachronic
+Syntax project (CC BY), and beside them the Funeral Sermon and Prayer of
+about 1195, the Old Hungarian Lament of Mary, 244 letters and five New
+Testaments of 1536–1626. Further east: Mordvin songs and laments
+collected 1889–1912 and printed in eight volumes (non-commercial), the
+first Erzya New Testament of 1821–1827 (public domain), the Udmurt,
+Khanty and Tundra Nenets texts that Munkácsi, Wichmann, Paasonen,
+Steinitz and Lehtisalo took down (held for private research), and the
+Hamburg INEL corpora of Kamas, Nenets, Enets, Nganasan and Selkup, every
+sentence glossed morpheme by morpheme (CC BY-NC-SA). The family's
 comparative layer (the UraLex cognate sets, the Proto-Uralic, Proto-Finnic
-and Proto-Saami Wiktionary shelves and the West Old Turkic loans into
-Hungarian) sits on the reference shelf. The
-[Uralicist's desk]({{ '/axis/uralic/' | relative_url }}) gathers them all,
-with the Old Hungarian, Saami, Mordvin, Permic, Ob-Ugric and Samoyedic
-shelves joining as they land.
+and Proto-Saami Wiktionary shelves, Paasonen's Mordvin dictionary, the
+GiellaLT dictionaries of the small Finnic languages, the Uralic
+Wiktionary shelves and the West Old Turkic loans into Hungarian) sits on
+the reference shelf, and eighteen Uralic treebanks among the Universal
+Dependencies treebanks. The
+[Uralicist's desk]({{ '/axis/uralic/' | relative_url }}) gathers them all;
+Mari and Mansi have so far only their dictionary shelves.
 
 ## The Chinese libraries
 
@@ -666,10 +689,10 @@ the LSJ entry for μῆνις points at *Iliad* 1.1.
 
 The library's {{ census.local_shelves }} local shelves hold material that is
 authored, acquired or computed rather than downloaded: per-language dossiers
-feeding the `nabu language` cards; the owner's own PDFs, scans and offprints,
+feeding the `nabu language` cards; your own PDFs, scans and offprints,
 filed as page-cited collections through `nabu ingest` (see
 [Tools]({{ '/tools/' | relative_url }})) and never served or redistributed; a
-curated description of every registered source; the owner's notes on any
+curated description of every registered source; your own notes on any
 citable URN through `nabu note`; and the raw output of the local
 lemmatization campaigns, from which the silver lemma tier is projected.
 Their contents and counts are deliberately absent from this site.
