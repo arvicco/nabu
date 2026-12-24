@@ -1,0 +1,18 @@
+parsipy-stems:
+  adapter: Nabu::Adapters::ParsipyStems
+  adopted: "2026-12-24"
+  axes: [iranian]
+  wired: false   # flips after the first real sync is verified
+  sync_policy: manual   # pinned to the v0.1 commit
+  # ParsiPy's Middle Persian stem table (OpenSciLab, github.com/openscilab/
+  # parsipy, parsipy/files/stems.csv at v0.1 = commit 3e388d86; LICENSE
+  # "MIT License … Copyright (c) 2025 OpenSciLab") → open. One raw-file
+  # FileFetch (107 KB): stems in transcription paired with Pahlavi
+  # spellings in transliteration (nām ↔ ŠM, nʾm, nym), machine-derived by
+  # the toolkit from the Pārsīg Database — stated as such, no meanings.
+  # Two pal shelves from the one file so either notation finds the other:
+  # parsipy-stems (keyed by the stem) and parsipy-spellings (keyed by the
+  # spelling). The tagger's probability tables and the bare root list in
+  # the same directory are not taken.
+  # EXPECTED FIRST SYNC: 6,924 rows, 13 without a spelling skipped, 6,909
+  # distinct pairs → parsipy-stems 3,515 entries, parsipy-spellings 6,202.

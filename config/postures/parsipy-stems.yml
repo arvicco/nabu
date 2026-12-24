@@ -1,0 +1,10 @@
+sources:
+  parsipy-stems:
+    # lect: both shelves store pal (Middle Persian), the codemap anchor.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; a machine-derived stem/spelling table"}
+    dating: {posture: undatable, note: "a dictionary shelf — the file carries no dates"}
+    places: {posture: unplaced, note: "a dictionary shelf — the file names no places"}
+    script: {posture: qualified, note: "two romanizations: the transcription and the
+        transliteration of the Pahlavi script (heterograms in capitals); the script itself is
+        not carried"}

@@ -1,0 +1,10 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: parsipy-stems
+adapter_test: null
+retrieved: 2026-12-24
+files:
+  - path: stems.csv
+    url: https://raw.githubusercontent.com/openscilab/parsipy/3e388d8681004835dbda343653d4959bb9288371/parsipy/files/stems.csv
+    whole: false
+    trim: upstream lines 1-30, 449, 498, 681, 757, 1402, 1516, 2000, 2042, 2847, 3471, 4490, in order
