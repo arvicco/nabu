@@ -1,0 +1,19 @@
+late-han-transcriptions:
+  adapter: Nabu::Adapters::LateHanTranscriptions
+  adopted: "2026-12-24"
+  axes: [buddhist, sinitic]
+  wired: false   # flips after the first real sync is verified
+  sync_policy: manual   # one versioned Zenodo record (v1.7)
+  # Julien Baley, "Chinese Transcription of Buddhist Terms in the Late Hàn
+  # Dynasty — Dataset" (doi:10.5281/zenodo.14885154, 2025-02-17; licence
+  # field cc-by-4.0) → attribution. One FileFetch of the record's 120 KB
+  # tab-separated file: the Chinese transcriptions of Indic Buddhist words
+  # by Ān Shìgāo, Kāng Mèngxiáng and Lokakṣema, each with its Sanskrit,
+  # Pāli and (where attested) Gāndhārī source word, a tentative Gāndhārī
+  # IPA, Late Han / Old / Middle Chinese reconstructions, pinyin, passages
+  # and glossary references. One zho shelf keyed by the Chinese word as
+  # found in the corpus, one entry per row; lect zho:lhan by
+  # config/lect_overrides.yml. The Gāndhārī words ride in the entry body:
+  # the registry has no Gāndhārī node (pgd unminted).
+  # EXPECTED FIRST SYNC: 409 entries (An Shigao 75, Kang Mengxiang 54,
+  # Lokakṣema 280).

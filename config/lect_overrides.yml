@@ -1035,3 +1035,13 @@ sources:
     # de:new closes at 1900. Tier certain: the source is the variety's own
     # named consumer.
     de: { lect: "de/balt", tier: certain, stage_by_date: true }
+  late-han-transcriptions:
+    # Baley's dataset is by its title and content the Chinese
+    # transcriptions of Buddhist terms made in the Late Han by Ān Shìgāo,
+    # Kāng Mèngxiáng and Lokakṣema, each read against Schuessler's Late
+    # Han reconstruction — the material the registry's zho:lhan note names
+    # as that stage's evidence ("the Chinese transcriptions of the first
+    # Buddhist translations (An Shigao, Lokakṣema, from the mid-2nd c.)").
+    # The shelf stores the honest-coarse zho; this row transcribes the
+    # dataset's own period onto the existing stage. Tier certain.
+    zho: { lect: "zho:lhan", tier: certain }
