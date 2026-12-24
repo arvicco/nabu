@@ -7266,9 +7266,11 @@ shelves:
     - openmgh
     - formulae-open
     - llct1
+    - alim
     - croala
     - corpus-corporum
     - bfm
+    - cremma-medieval
     - mcvf-ppchf
     - geste
     - theatre-classique
@@ -7290,11 +7292,11 @@ shelves:
     - wellcome
     - e-rara
     - comma
-    documents: 77905
-    documents_display: '77,905'
-    passages: 16832311
-    passages_display: '16,832,311'
-    size_display: 77,905 / 16,832,311
+    documents: 85324
+    documents_display: '85,324'
+    passages: 17198746
+    passages_display: '17,198,746'
+    size_display: 85,324 / 17,198,746
   papyri:
     sources:
     - papyri-ddbdp
@@ -7375,11 +7377,12 @@ shelves:
     - manx-texts
     - wurzburg-glosses
     - early-irish-glossaries
-    documents: 5795
-    documents_display: '5,795'
-    passages: 272199
-    passages_display: '272,199'
-    size_display: 5,795 / 272,199
+    - llyfr-ancr
+    documents: 5811
+    documents_display: '5,811'
+    passages: 276475
+    passages_display: '276,475'
+    size_display: 5,811 / 276,475
   coptic:
     sources:
     - coptic-scriptorium
@@ -7571,11 +7574,12 @@ shelves:
     - tla-hf
     - pnm
     - drat
-    documents: 45184
-    documents_display: '45,184'
-    passages: 322428
-    passages_display: '322,428'
-    size_display: 45,184 / 322,428
+    - meroitic-griffith
+    documents: 45580
+    documents_display: '45,580'
+    passages: 322895
+    passages_display: '322,895'
+    size_display: 45,580 / 322,895
   ethiopic:
     sources:
     - betamasaheft-works
@@ -7595,21 +7599,23 @@ shelves:
     - tir
     - lexlep
     - isicily
-    documents: 20745
-    documents_display: '20,745'
-    passages: 33693
-    passages_display: '33,693'
-    size_display: 20,745 / 33,693
+    - etrulab
+    documents: 21170
+    documents_display: '21,170'
+    passages: 34414
+    passages_display: '34,414'
+    size_display: 21,170 / 34,414
   aegean:
     sources:
     - damos
     - sigla
+    - linear-a-accounting
     - ig-cyprus
-    documents: 7659
-    documents_display: '7,659'
-    passages: 19198
-    passages_display: '19,198'
-    size_display: 7,659 / 19,198
+    documents: 9077
+    documents_display: '9,077'
+    passages: 21574
+    passages_display: '21,574'
+    size_display: 9,077 / 21,574
   biblical-editions:
     sources:
     - vulgate
@@ -7794,13 +7800,14 @@ shelves:
     - kokubunken
     - kouigenji
     - hachidaishu
+    - engishiki
     - ninjal-textdb
     - oncoj
-    documents: 102508
-    documents_display: '102,508'
-    passages: 7376421
-    passages_display: '7,376,421'
-    size_display: 102,508 / 7,376,421
+    documents: 102538
+    documents_display: '102,538'
+    passages: 7378747
+    passages_display: '7,378,747'
+    size_display: 102,538 / 7,378,747
   southeast-asia:
     sources:
     - dharma-khmer
