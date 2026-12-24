@@ -56,7 +56,7 @@ instruments, CLI recipes and terminal setup, are the
 | <span id="shelf-post-classical-greek"></span>[Post-classical Greek](#post-classical-greek) | First1KGreek: Athenaeus, Philo, church fathers, Swete's Septuagint | 3rd c. BCE – 6th c. CE | {{ shelves["post-classical-greek"].size_display }} | CC BY-SA |
 | <span id="shelf-greek-silver"></span>[Greek silver layer](#the-greek-silver-layer) | Diorisis and GLAUx: machine-lemmatized second editions of the Greek canon, honestly labelled | Homer – early Byzantium | {{ shelves["greek-silver"].size_display }} | CC BY-SA / mixed per document |
 | <span id="shelf-classical-latin"></span>[Classical Latin](#classical-latin-literature) | Perseus: Vergil, Ovid, Cicero, Livy, Tacitus, with aligned English translations | 3rd c. BCE – Late Antiquity | {{ shelves["classical-latin"].size_display }} | CC BY-SA |
-| <span id="shelf-latin-romance"></span>[Latin–Romance continuum](#the-latinromance-continuum) | digilibLT late-antique Latin, openMGH, CroALa, Corpus Córporum's Patrologia; BFM Old French, the Galician-Portuguese cantigas, Old Spanish, Portuguese, Catalan, Occitan, Sardinian and Judeo-Spanish shelves; NOSCEMUS's early modern scientific Latin, the Socinian correspondence, the mazarinades of the Fronde | 2nd c. CE – early modern | {{ shelves["latin-romance"].size_display }} | CC BY / CC BY-SA / NC / written grant |
+| <span id="shelf-latin-romance"></span>[Latin–Romance continuum](#the-latinromance-continuum) | digilibLT late-antique Latin, openMGH, CroALa, Corpus Córporum's Patrologia; BFM Old French, the MCVF and PPCHF parsed Old and Middle French, FreEM's lemmatized early-modern French, the Galician-Portuguese cantigas, Old Spanish, Portuguese, Catalan, Occitan, Sardinian and Judeo-Spanish shelves; NOSCEMUS's early modern scientific Latin, the Socinian correspondence, the mazarinades of the Fronde | 2nd c. CE – early modern | {{ shelves["latin-romance"].size_display }} | CC BY / CC BY-SA / NC / written grant |
 | <span id="shelf-liturgy-chant"></span>[Liturgy and chant](#liturgy-and-chant) | The service books and sung repertory of medieval Christendom: Divinum Officium's traditional Roman Breviary and Missal, GregoBase's Gregorian chant transcriptions, the Cantus Database's manuscript chant inventories, the Analecta Hymnica scans, the Greek Orthodox service books and Ponomar's Church Slavonic Hours | late antiquity – 20th c. | {{ shelves["liturgy-chant"].size_display }} | PD / CC0 / NC / GPL |
 | <span id="shelf-papyri"></span>[Documentary papyri](#documentary-papyri) | Papyri.info DDbDP: contracts, letters, tax receipts (Greek, Coptic, Latin, Arabic, Demotic) | c. 300 BCE – 8th c. CE | {{ shelves["papyri"].size_display }} | CC BY |
 | <span id="shelf-latin-inscriptions"></span>[Latin inscriptions](#latin-inscriptions) | Epigraphic Database Heidelberg: epitaphs, dedications, milestones from the whole empire, with genre facets | Republic – Late Antiquity | {{ shelves["latin-inscriptions"].size_display }} | CC BY-SA |
@@ -91,8 +91,8 @@ instruments, CLI recipes and terminal setup, are the
 | <span id="shelf-uralic"></span>[Uralic](#uralic) | VKS, Old Literary Finnish; VNSK, nineteenth-century Finnish; VAKK, Old Written Estonian; DIGAR's Estonian books in uncorrected OCR; SKVR and ERAB, the Finnic and Estonian runosongs; the GiellaLT Sámi, Meänkieli and Kven corpora | 1535 CE – the present | {{ shelves["uralic"].size_display }} | EUPL / CC BY / CC BY-SA / NC / `research_private` per source |
 | <span id="shelf-chinese"></span>[Chinese libraries](#the-chinese-libraries) | Kanripo (KR1 classics – KR5 Daoist canon), the CBETA Buddhist canon (Taishō + Xuzangjing), Chinese Wikisource's censused works, the Classical↔Modern parallel corpus, the Đại Việt classical shelf | Zhou – Qing | {{ shelves["chinese"].size_display }} | CC BY-SA / CC BY-NC-SA / MIT |
 | <span id="shelf-korean"></span>[Korean](#korean) | The Joseon Veritable Records and the Royal Secretariat diaries, the Goryeo histories, the Border Defense Command register, the ITKC classical originals, the Open Korean Historical Corpus, the *Yongbi eocheon ga* | Goryeo – late Joseon | {{ shelves["korean"].size_display }} | KOGL open / CC BY-NC |
-| <span id="shelf-tibetan"></span>[Tibetan](#the-tibetan-canon) | The Derge Kangyur and Tengyur complete, the 84000 English translations, the MITRA sentence alignments of Sanskrit, Tibetan and Taishō Chinese scripture, the Old Tibetan documents (OTDO), the SOAS gold-POS corpus | 8th c. – the 18th-c. Derge woodblocks | {{ shelves["tibetan"].size_display }} | PD / CC BY / CC BY-NC-ND (84000) / CC BY-NC-SA (MITRA) |
-| <span id="shelf-japanese"></span>[Japanese](#the-japanese-reading-desk) | Aozora Bunko, the National Diet Library's classical OCR stacks, Minna de Honkoku, Japanese Wikisource, the NIJL and Genji TEI editions, ONCOJ's gold-morphology Old Japanese, NINJAL's Jesuit mission-press romanizations | 7th c. – 20th c. CE | {{ shelves["japanese"].size_display }} | open / CC BY / CC BY-SA |
+| <span id="shelf-tibetan"></span>[Tibetan](#the-tibetan-canon) | The Derge Kangyur and Tengyur complete, the 84000 English translations, the MITRA sentence alignments of Sanskrit, Tibetan and Taishō Chinese scripture, the Old Tibetan documents (OTDO) and Bialek's annotated Old Tibetan Annals, the SOAS gold-POS corpus and its lemmatized Classical Tibetan Corpus | 8th c. – the 18th-c. Derge woodblocks | {{ shelves["tibetan"].size_display }} | PD / CC BY / CC BY-NC-ND (84000) / CC BY-NC-SA (MITRA) |
+| <span id="shelf-japanese"></span>[Japanese](#the-japanese-reading-desk) | Aozora Bunko, the National Diet Library's classical OCR stacks, Minna de Honkoku, Japanese Wikisource, the NIJL and Genji TEI editions, the eight imperial waka anthologies word by word, ONCOJ's gold-morphology Old Japanese, NINJAL's Jesuit mission-press romanizations | 7th c. – 20th c. CE | {{ shelves["japanese"].size_display }} | open / CC BY / CC BY-SA |
 | <span id="shelf-southeast-asia"></span>[Southeast Asia](#southeast-asia) | The DHARMA epigraphy of Old Khmer, Cham, Pyu and the Nusantara charters, the Old Javanese kakawin library, the Old Burmese inscriptions of Bagan, the Balinese lontar transcriptions, the Jawi-script Malay manuscripts, the Thai Collected Chronicles | c. 5th c. CE – the lontar tradition | {{ shelves["southeast-asia"].size_display }} | CC BY / CC BY-SA / PD |
 | <span id="shelf-germanic"></span>[Germanic](#the-germanic-shelves) | Menotec and Menota Old Norse, Old Swedish, the Old Saxon *Heliand*, ReM, ReN and ReF (Middle High, Middle Low and Early New High German), the Deutsches Textarchiv, Old and Middle Dutch, the Rundata runic corpus, the Baltic German newspapers of Riga and Libau | c. 200 – 1969 CE | {{ shelves["germanic"].size_display }} | nc / CC BY / CC BY-SA / ODbL / `research_private` |
 | <span id="shelf-africa"></span>[Africa](#africa) | Boston University's African Ajami Library (Hausa, Mandinka, Fula and Wolof manuscripts in Arabic script), the Old Nubian treebank, a public-domain shelf of nineteenth-century African-language grammars and texts | medieval Nubia – 20th c. | {{ shelves["africa"].size_display }} | PD / NC per source |
@@ -143,8 +143,13 @@ centuries (CC BY-SA), the openMGH critical editions of the Monumenta
 Germaniae Historica (CC BY), CroALa's Croatian Latinity (CC BY), and Corpus
 Córporum's Patrologia Latina and wider Latin library (non-commercial). The
 vernacular side: the Base de français médiéval (Old and Middle French from
-the Serments de Strasbourg of 842), the complete secular Galician-Portuguese
-cantigas (by written grant), the Old Spanish Textual Archive, Spanish
+the Serments de Strasbourg of 842), the MCVF and PPCHF corpora of Old and
+Middle French with every sentence parsed into a tree by hand, from the
+Chanson de Roland to Commynes and Marguerite de Valois (non-commercial),
+FreEM's early-modern French of the sixteenth to eighteenth centuries
+lemmatized word by word, Rabelais, Montaigne, the Astrée, Corneille and
+Molière among it (CC BY-NC-SA and CC BY), the complete secular
+Galician-Portuguese cantigas (by written grant), the Old Spanish Textual Archive, Spanish
 sonnets, Portuguese literary works, the public-domain Catalan of CTILC, and
 smaller Occitan, Aranese, Sardinian and Judeo-Spanish shelves — the last
 three modern, labelled where an upstream says its text is synthetic. The
@@ -520,8 +525,12 @@ The Derge Kangyur and Tengyur, complete and public domain, cited by page and
 line with the carving variants preserved; the 84000 English translations
 (CC BY-NC-ND); Old Tibetan Documents Online (ILCAA, Tokyo, CC BY) —
 Dunhuang manuscripts, imperial pillar inscriptions and the Old Tibetan
-Annals and Chronicle; and the SOAS Classical Tibetan corpus with gold
-part-of-speech tags. The dictionary rack sits on the reference shelf.
+Annals and Chronicle, the Annals also in Joanna Bialek's hand annotation
+morpheme by morpheme (CC BY); and the SOAS Classical Tibetan corpus with gold
+part-of-speech tags, its four texts and Tāranātha's History of Buddhism in
+India also in the Classical Tibetan Corpus, every word lemmatized by
+lexicon lookup, with English beside Milarepa, Marpa and the Sutra of the
+Wise and the Foolish (CC BY). The dictionary rack sits on the reference shelf.
 
 ## The Japanese reading desk
 
@@ -530,7 +539,10 @@ annotations and old character forms reachable from modern ones (国 finds 國);
 the National Diet Library's classical books as labelled machine OCR; Minna
 de Honkoku's citizen transcriptions (CC BY-SA); Japanese Wikisource from
 Asuka to Edo; the NIJL TEI *Kokinshū* and *Man'yōshū*; Ikeda Kikan's
-critical *Genji*; ONCOJ's gold-morphology Old Japanese; and NINJAL's
+critical *Genji*; the Hachidaishū, the eight imperial waka anthologies
+from the *Kokinshū* to the *Shinkokinshū*, every poem cut into words by
+hand with its dictionary form and thesaurus classes (Yamamoto and
+Hodošček, CC BY); ONCOJ's gold-morphology Old Japanese; and NINJAL's
 transcriptions of the Jesuit mission press — the 1592 *Feiqe no
 monogatari*, Aesop of 1593 and the 1596 *Contemptus Mundi*, Late Middle
 Japanese printed in the mission's own phonetic romanization, with the

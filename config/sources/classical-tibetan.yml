@@ -14,12 +14,14 @@ classical-tibetan:
                       # the Foolish (55 blocks), aligned by Sonam Wangyal →
                       # the -en siblings; bu_ston and taranatha have no
                       # English and their -en refs skip by rule.
-  wired: false  # CLAUDE.md checklist §6: bin/nabu enable classical-tibetan &&
-                # bin/nabu sync classical-tibetan — expect 8 documents /
-                # 36,213 passages (bu_ston 10,155 + marpa 4,905 +
-                # mdzangs_blun 10,520 + mila 1,965 + taranatha 6,467 xct;
-                # mila-en 1,965 + marpa-en 181 + mdzangs_blun-en 55 eng;
-                # bu_ston-en and taranatha-en skipped by rule), then flip.
+  wired: true  # flipped 2026-12-24 after the verified first sync: LOADED
+               # 8 docs / 36,213 passages, exactly as expected. Verified:
+               # nabu search --lemma སྟོན་ --source classical-tibetan --count
+               # answers 1,280 passages. The expected split was
+               # (bu_ston 10,155 + marpa 4,905 +
+               # mdzangs_blun 10,520 + mila 1,965 + taranatha 6,467 xct;
+               # mila-en 1,965 + marpa-en 181 + mdzangs_blun-en 55 eng;
+               # bu_ston-en and taranatha-en skipped by rule).
   # Classical Tibetan Corpus (github.com/tibetan-nlp/classical-tibetan-corpus):
   # five Classical Tibetan texts in CoNLL-U, 397,351 tokens — the four SOAS
   # "Tibetan in Digital Communication" texts (held without lemmas as

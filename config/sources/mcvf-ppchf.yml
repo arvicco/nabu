@@ -2,16 +2,18 @@ mcvf-ppchf:
   adapter: Nabu::Adapters::McvfPpchf
   adopted: "2026-12-24"
   axes: [romance]
-  wired: false   # awaiting the first sync: bin/nabu enable mcvf-ppchf, then
-                 # bin/nabu sync mcvf-ppchf (a sparse git clone of the two
-                 # current corpus directories + doc/sources, ~30 MB). EXPECT
-                 # 40 documents (28 MCVF 2.0 + 12 Penn-keyed PPCHF texts),
-                 # about 70,000 passages (a dry parse of 8 of the 40 gave
-                 # ~1,900 per MB over 37.4 MB), 0 errored, 26 skipped by rule (25 -bfm- files aligned to
-                 # urn:nabu:bfm:<id> + the second Cassidorus copy) — census of
-                 # the repo tree at 9ee148c0 (2026-06-14). Eyeball nabu show
-                 # urn:nabu:mcvf-ppchf:1100-roland-mcvf-v (its first tree),
-                 # probe nabu search "Halt sunt li pui" (Roland), then flip.
+  wired: true   # flipped 2026-12-24 after the verified first sync (a sparse
+                # git clone of the two current corpus directories +
+                # doc/sources, ~30 MB): LOADED 40 docs (28 MCVF 2.0 + 12
+                # Penn-keyed PPCHF texts) / 80,348 passages, 0 errored, 26
+                # skipped by rule (25 -bfm- files aligned to
+                # urn:nabu:bfm:<id> + the second Cassidorus copy) — the
+                # document and skip counts as the census of the repo tree at
+                # 9ee148c0 (2026-06-14) expected; the passages came in 15%
+                # above the estimate of about 70,000 ±15% (a dry parse of 8
+                # of the 40 gave ~1,900 per MB over 37.4 MB), at the edge of
+                # its band. Verified: nabu search "Halt sunt li pui" finds
+                # the Roland line.
   # MCVF 2.0 + PPCHF 1.0 — the hand-parsed corpora of Old and Middle French
   # in the Penn historical-corpora scheme (Martineau, Hirschbühler, Kroch,
   # Morin, eds. 2021; Kroch & Santorini, eds. 2021;

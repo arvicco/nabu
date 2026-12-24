@@ -230,7 +230,7 @@ class BialekAnnalsTest < Minitest::Test
     entry = registry["bialek-annals"]
     refute_nil entry
     assert_equal "Nabu::Adapters::BialekAnnals", entry.adapter_class_name
-    refute entry.wired, "wired after the first verified sync"
+    assert entry.wired, "wired since its verified first sync (2026-12-24)"
     assert_equal "manual", entry.sync_policy
     assert_includes entry.axes, "tibetan"
     assert_equal "attribution", entry.manifest.license_class

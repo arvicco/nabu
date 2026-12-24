@@ -3,13 +3,13 @@ hachidaishu:
   adopted: "2026-12-24"
   cjk_index: true   # the CJK bigram substring lane, as for the held waka
   axes: [japonic]
-  wired: false   # awaiting the first sync. Sparse clone of github.com/yamagen/
-                 # hachidaishu at the pinned tag v1.0.1 (hachidai.db 15.2 MB +
-                 # README.md). EXPECT 8 docs / 9,499 passages, 0 errored, 1 file
-                 # skipped by rule (README.md); eyeball nabu show
-                 # urn:nabu:hachidaishu:kokinshu:1 (tokens with lemma, POS and
-                 # classes) and urn:nabu:hachidaishu:kokinshu:123 (the variant),
-                 # probe nabu search "むすひし水" and nabu search --lemma 霞, then flip.
+  wired: true   # flipped 2026-12-24 after the verified first sync: LOADED
+                # 8 docs / 9,499 passages, exactly as expected. Sparse clone of
+                # github.com/yamagen/hachidaishu at the pinned tag v1.0.1
+                # (hachidai.db 15.2 MB + README.md). Verified: nabu search
+                # --lemma 霞 --source hachidaishu --count answers 68 passages;
+                # the documents then staged by date band (lect infer-dates
+                # --source hachidaishu).
   # The Hachidaishū — the eight imperial waka anthologies from the
   # Kokinshū to the Shinkokinshū — as the Hachidaishu Classical Japanese
   # Poetic Vocabulary Dataset (Hilofumi Yamamoto and Bor Hodošček, v1.0.1,

@@ -215,7 +215,7 @@ class ClassicalTibetanTest < Minitest::Test
     entry = registry["classical-tibetan"]
     refute_nil entry
     assert_equal "Nabu::Adapters::ClassicalTibetan", entry.adapter_class_name
-    refute entry.wired, "wired only after the first real sync is verified"
+    assert entry.wired, "wired since its verified first sync (2026-12-24)"
     assert_equal "silver", entry.lemma_tier
     assert entry.translations
     assert_equal ["-en"], entry.siblings

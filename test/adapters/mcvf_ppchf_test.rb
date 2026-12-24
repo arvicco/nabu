@@ -227,12 +227,13 @@ class McvfPpchfTest < Minitest::Test
 
   # --- registry + fetch --------------------------------------------------------
 
-  def test_registry_resolves_the_source_unwired_and_manual
+  def test_registry_resolves_the_source_wired_and_manual
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["mcvf-ppchf"]
     refute_nil entry, "mcvf-ppchf must be registered in config/sources/"
     assert_equal Nabu::Adapters::McvfPpchf, entry.adapter_class
     assert_equal Nabu::Adapters::McvfPpchf.manifest, entry.manifest
+    assert entry.wired, "wired since its verified first sync (2026-12-24)"
     assert_equal "manual", entry.sync_policy
   end
 

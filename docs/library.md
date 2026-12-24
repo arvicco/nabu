@@ -3632,13 +3632,15 @@ into Hungarian, 480 etyma traced down their Hungarian descent ·
 `wiktionary-et` — the Estonian lexicon (13,549 entries).
 
 On the site's shelf map the old "Baltic, Finnic and Basque" shelf is split
-into "Baltic and Basque" (`senie`, `bim-sahcoba`) and "Uralic" (`vks`,
-`vakk`, `digar-corpora`). The Old Hungarian codices, the Finnic folk
-poetry, the small Finnic languages, the Saami, Mordvin, Permic, Mari,
-Ob-Ugric and Samoyedic corpora and the Uralic treebanks join the desk as
-their sources land; where a language has little written history, its
-modern fieldwork documentation is in scope, with the recording period
-stated.
+into "Baltic and Basque" (`senie`, `bim-sahcoba`) and "Uralic", which
+opened with `vks`, `vakk` and `digar-corpora`. The Old Hungarian codices,
+the Finnic folk poetry (`skvr`, `erab`), nineteenth-century Finnish
+(`vnsk`), the small Finnic languages, the Saami corpora
+(`giellalt-corpus`), the Mordvin, Udmurt, Khanty and Samoyedic texts and
+the Uralic treebanks have since joined it, as described below and in
+§8bq; Mari and Mansi have no running text yet, only their Wiktionary
+shelves. Where a language has little written history, its modern
+fieldwork documentation is in scope, with the recording period stated.
 
 **Mikael Agricola, annotated.** **`agricola`** — the Finnish of
 Agricola's nine works (1543–1552), from the primer and prayer book to the
@@ -3798,6 +3800,53 @@ late-antique tombs and the Georgian inscriptions of churches, crosses and
 fortresses from the fifth century through the late Middle Ages, each a
 full EpiDoc edition with transcription, lemmas, translation, commentary,
 find-place and date. CC BY-NC-SA 3.0.
+
+**Tibetan, word by word.** **`classical-tibetan`** — the Classical
+Tibetan Corpus (Garrett, Hill, Rode, Solmsdorf and Wangyal): the four
+SOAS texts held as `soas-tibetan`, the *Sutra of the Wise and the
+Foolish*, Bu ston's *History of Buddhism* (1322) and Gtsang smyon
+Heruka's lives of Milarepa (1488) and Marpa (1505), with Tāranātha's
+*History of Buddhism in India* (1608) new beside them — every word with a
+dictionary form found by lexicon lookup (silver), part of speech and
+features, verb arguments marked by hand, and the English of Quintman's
+Milarepa, the Nalanda Translation Committee's Marpa and Frye's Sutra read
+beside the Tibetan with `show --parallel`. CC BY 4.0. **`bialek-annals`**
+— Joanna Bialek's hand annotation of the Old Tibetan Annals I (Pelliot
+tibétain 1288 and IOL Tib J 750), the court's year-by-year record of 650
+to 747: every morpheme with its lemma, English gloss, part of speech,
+morphology, syntax and discourse tiers, line by line in Tibetan script on
+the line numbers of the OTDO edition held beside it, her romanized
+transliteration alongside. CC BY 4.0.
+
+**French annotated, from Roland to the Encyclopédie.** **`mcvf-ppchf`** —
+the MCVF and Penn-BFM parsed corpora of Old and Middle French (Martineau,
+Hirschbühler, Kroch, Morin; Kroch and Santorini): forty texts from Saint
+Léger and the *Chanson de Roland* through Marie de France, Chrétien's
+*Yvain*, Clari, Joinville, the *Queste*, Froissart and the *Cent nouvelles
+nouvelles* to Commynes, the *Histoire de Bayart* and the letters of
+Marguerite de Valois, every sentence with hand-corrected tags and a full
+constituency tree, so that word order and clause structure can be
+searched across five centuries; the texts the corpus parsed over the
+Base de français médiéval's editions are read against the held `bfm`
+copies. CC BY-NC-SA 4.0. **`freem`** — FreEM LPM (Gabay, Clérice, Camps
+and colleagues): French of the sixteenth to eighteenth centuries with
+every word lemmatized — the Presto texts from Flores, Rabelais and Du
+Bellay to Montaigne's *Essais*, the *Astrée*, Voltaire, La Pérouse and
+the *Encyclopédie*; CornMol's hand-checked excerpts of 41 comedies by the
+Corneilles, Molière, Scarron and Rotrou, read against the held
+theatre-classique plays; eight sixteenth-century pamphlets and eighteen
+Gallica prints. CC BY-NC-SA 4.0 for Presto and CornMol, CC BY 4.0 for
+the rest.
+
+**The imperial waka anthologies.** **`hachidaishu`** — the Hachidaishū,
+the eight imperial anthologies from the *Kokinshū* (905–c. 914) to the
+*Shinkokinshū* (1201–1205), 9,499 poems in Yamamoto and Hodošček's
+vocabulary dataset (2024): every poem cut into words by hand, each word
+with its dictionary form in kanji and kana, inflected form, part of
+speech and Bunruigoihyō thesaurus classes, numbered as in the *Shinpen
+kokka taikan*, with the source's variant readings and the place names
+marked. The *Goshūishū*, *Kin'yōshū*, *Shikashū* and *Senzaishū* are new
+to the library. CC BY 4.0.
 
 **More Wiktionary shelves.** Welsh and Irish (`wiktionary-cy`,
 `wiktionary-ga`); Ge'ez and Sabaean (`wiktionary-gez`, `wiktionary-xsa`);

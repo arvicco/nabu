@@ -2,7 +2,12 @@ freem:
   adapter: Nabu::Adapters::Freem
   adopted: "2026-12-24"
   axes: [romance]
-  wired: false   # adapter + fixtures built 2026-12-24; first sync pending
+  wired: true   # flipped 2026-12-24 after the verified first sync: LOADED
+                # 103 docs / 150,521 passages, the expected 103 documents;
+                # 215 files skipped by rule (15 superseded versions, 200
+                # out-of-domain). Verified: nabu search "BRief traictie par
+                # Jehan de Flores" finds it; search --lemma faire --source
+                # freem --count answers 27,067 passages.
   sync_policy: manual   # one LFS release line (v7.1 is the newest presto_max); re-read on demand
   # FreEM LPM (github.com/FreEM-corpora/FreEMlpm; Gabay, Clérice, Gille
   # Levenson, Camps, Tanguy; doi:10.5281/zenodo.6481300): early-modern
