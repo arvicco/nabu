@@ -1,4 +1,4 @@
-cremma-medieval:   # 02-sources row 698
+cremma-medieval:   # 02-sources row 727
   adapter: Nabu::Adapters::CremmaMedieval
   adopted: "2026-12-24"
   # romance: Old and Middle French literature, 13th–15th c.
