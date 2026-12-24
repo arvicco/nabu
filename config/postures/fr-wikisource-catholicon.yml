@@ -1,0 +1,15 @@
+sources:
+  fr-wikisource-catholicon:
+    # lect: not declared — a dictionary shelf (outside the passage census);
+    # the shelf language xbm, the registry's Middle Breton node, is the claim
+    # (the Breton heads of 1464–1499; the French and Latin are glosses).
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the Catholicon is a Breton–French–Latin dictionary by its own
+        title"}
+    dating: {posture: undatable, note: "a dictionary shelf — entries carry no dates; the work's
+        own dates (compiled 1464, printed 1499) and the edition's (Lorient 1867) ride the shelf
+        title, and dictionary entries have no date lane"}
+    places: {posture: unplaced, note: "a dictionary shelf — Tréguier (the compiler's diocese and
+        the print) rides the shelf title; place names in entries stay in their bodies"}
+    script: {posture: implied, note: "Latin script; the 1499 print's orthography (u for v, cz,
+        ff) as Le Men printed it"}

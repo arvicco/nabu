@@ -1,0 +1,15 @@
+sources:
+  en-wikisource-macbain:
+    # lect: not declared — a dictionary shelf (outside the passage census);
+    # the shelf language gla, aliasing the registry's Scottish Gaelic anchor
+    # gd, is the claim (the wiktionary-gd precedent).
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; MacBain's is an etymological dictionary of Scottish Gaelic by
+        its own title"}
+    dating: {posture: undatable, note: "a dictionary shelf — entries carry no dates; the
+        edition's own year (Stirling 1911, 2nd ed.) is edition-class, which the inference law
+        excludes"}
+    places: {posture: unplaced, note: "dialect labels (Suth., Arg., Lewis) ride entry bodies,
+        never a document place"}
+    script: {posture: implied, note: "Latin script for the Gaelic and its comparanda, Greek
+        script for the Greek cognates"}
