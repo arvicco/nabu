@@ -1699,7 +1699,8 @@ class SourceRegistryTest < Minitest::Test
                                          provenance_path: false)
     gated = registry.each_source.select(&:grant_required?)
     assert_equal %w[aclt bokselskap ceipp-rongorongo lnb-newspapers niupepa starling titus-avestan titus-bactrian
-                    titus-khotanese titus-manichaica titus-old-albanian titus-old-frisian titus-old-lithuanian
+                    titus-khotanese titus-manichaica titus-old-albanian titus-old-church-slavonic titus-old-frisian
+                    titus-old-lithuanian
                     titus-old-prussian titus-osco-umbrian titus-pahlavi titus-sogdian titus-tocharian-a
                     titus-tocharian-b], gated.map(&:slug).sort
     gated.each do |entry|

@@ -4932,6 +4932,11 @@ sources:
       Fr.Riim: literary/poetry    # Thet Freske Riim — the rhymed Frisian history
       Skelt.Riucht: legal/law     # the Skeltana Riucht (the schout's law)
       brokmrx: legal/law          # the Brokmer Recht — the law book of the Brokmerland
+  titus-old-church-slavonic:  # census 2026-12-24: two editions, one work each
+    metadata: work            # the page's edition id (TitusLevelsAdapter#work_for)
+    map:
+      kievfol: ritual/liturgy   # the Kiev Missal — Mass prayers of a Roman-rite sacramentary
+      praglist: hymn-prayer/hymn  # the Prague Fragments — Byzantine-rite hymns (Good Friday, Oktoechos)
   titus-old-lithuanian:  # census 2026-11-12: eleven editions (texte2.htm), one work each
     metadata: work       # the page's edition id (TitusLevelsAdapter#work_for)
     map:
