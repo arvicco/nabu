@@ -480,11 +480,15 @@ module Nabu
                            out: $stdout, gateway: nil, run_cards: nil, transient: nil)
         run_cards ||= cards(config.local_dir)
         gateway ||= approvals(config.local_dir)
-        return [nil, nil] if wait && !await_turn(item, cards: run_cards, approvals: gateway, sleeper: sleeper, out: out)
-
         card = RunCards::Recorder.new(cards: run_cards, warn: ->(line) { warn("#{Time.now.utc.iso8601} #{line}") })
-        raise Refused, "run card #{item.card_id} could not be taken (no longer queued?)" unless
-          card.adopt!(item.card_id, pid: pid)
+        take = -> { card.adopt!(item.card_id, pid: pid) }
+        if wait
+          taken = await_turn(item, cards: run_cards, approvals: gateway, sleeper: sleeper, out: out, take: take)
+          return [nil, nil] if taken.nil?
+        else
+          taken = take.call
+        end
+        raise Refused, "run card #{item.card_id} could not be taken (no longer queued?)" unless taken
 
         begin
           guard = transient && guard_for(config, item.kind, item.scope, item.card_id, transient)
@@ -502,28 +506,37 @@ module Nabu
       # A child answered while another run held the way waits here, its
       # queued card noting behind what, asking the overlap table every
       # WAIT_POLL seconds — before its Guard begins, so the wait spends
-      # none of its limit. true once nothing is in the way; false when the
+      # none of its limit. Once nothing is in the way, the turn is taken
+      # (+take+: the card adopted — its value returned) under the run
+      # cards' turn lock, the live runs looked at again inside it: two runs
+      # waiting behind one writer never both begin when it ends — the
+      # second sees the first and waits behind it, in series. nil when the
       # run was cancelled meanwhile: its request ended (the owner's no) —
       # the queued card is then cancelled here — or the queued card itself
       # was cancelled (`runs stop ID`).
-      def self.await_turn(item, cards:, approvals:, sleeper:, out:)
+      def self.await_turn(item, cards:, approvals:, sleeper:, out:, take: -> { true })
         noted = nil
         loop do
           request = item.approval_id && approvals.find(item.approval_id)
           card = cards.find(item.card_id)
-          return false unless card&.queued?
+          return nil unless card&.queued?
 
           if request&.ended?
             cards.cancel!(item.card_id, result: "cancelled before it started: request #{request.name} ended " \
                                                 "(#{request.outcome}) while it waited")
             out.puts("#{Time.now.utc.iso8601} CANCELLED #{item.kind} #{item.scope}: request #{request.name} ended " \
                      "(#{request.outcome}) while it waited")
-            return false
+            return nil
           end
 
-          live = cards.live.reject { |other| other.id == item.card_id }
-          blocker = blocker(kind: item.kind, scope: item.scope, live: live)
-          return true if blocker.nil?
+          blocker = blocker_of(item, cards)
+          if blocker.nil?
+            taken = cards.turn do
+              blocker = blocker_of(item, cards)
+              blocker.nil? ? [take.call] : nil
+            end
+            return taken.first if taken
+          end
 
           note = "waits behind #{describe(blocker)}"
           unless note == noted
@@ -546,6 +559,11 @@ module Nabu
           verdict = RunAdmission.decide(kind: kind, scope: scope, live: [card])
           !verdict.admit? || verdict.notes.any? { |note| note.start_with?("queues behind") }
         end
+      end
+
+      # The live run +item+ would wait behind now (its own card aside).
+      def self.blocker_of(item, cards)
+        blocker(kind: item.kind, scope: item.scope, live: cards.live.reject { |other| other.id == item.card_id })
       end
 
       # "load lnb-newspapers (pid 20057)".

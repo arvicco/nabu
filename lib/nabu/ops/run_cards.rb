@@ -49,6 +49,8 @@ module Nabu
       class Error < Nabu::Error; end
 
       DIRNAME = "runs"
+      # The lock file waiting runs take their turn under (#turn).
+      TURN_LOCK = ".turn.lock"
       # const: the card format's version (bumped only by a reader-visible change)
       FORMAT = 1
       # The run kinds a card may name — the overlap table's rows
@@ -259,6 +261,18 @@ module Nabu
         Mark.new(at: time(data.fetch("at")), states: data.fetch("states").to_h)
       rescue SystemCallError, IOError, JSON::ParserError, KeyError, ArgumentError, TypeError
         nil
+      end
+
+      # The turn: +block+ run under an exclusive lock on TURN_LOCK beside
+      # the cards, so that runs waiting behind the same writer look at the
+      # live runs and take their card one at a time (LongRuns.await_turn).
+      # Returns the block's value.
+      def turn(&block)
+        FileUtils.mkdir_p(@dir)
+        File.open(File.join(@dir, TURN_LOCK), File::RDWR | File::CREAT, 0o644) do |file|
+          file.flock(File::LOCK_EX)
+          block.call
+        end
       end
 
       # The run's own process takes its queued card: running, its pid, its

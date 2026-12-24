@@ -148,6 +148,56 @@ class LongRunsAnsweredTest < Minitest::Test
     assert_match(/WAIT load alpha: waits behind load beta .* the limit is not spent while it waits/, log.string)
   end
 
+  # The run cards as one waiting child sees them, its first look at the
+  # live runs stale: the other waiter takes its turn right after that look
+  # (+between+), before this one acts on it.
+  class StaleFirstLook < SimpleDelegator
+    def initialize(cards, between)
+      super(cards)
+      @between = between
+    end
+
+    def live
+      seen = __getobj__.live
+      @between&.call
+      @between = nil
+      seen
+    end
+  end
+
+  # Two answers queued behind one catalogue writer: when it ends, only one
+  # begins; the other sees it at the turn and waits behind it, in series.
+  def test_two_answers_queued_behind_one_writer_begin_in_series
+    writer = cards.start!(kind: "load", scope: "other", pid: Process.pid, started_by: "loop")
+    first = answered("alpha")
+    second = answered("beta")
+    control.start_answered!(first)
+    control.start_answered!(second)
+    first_args = @spawned[0][1]
+    second_args = @spawned[1][1]
+    assert_equal [L::WAIT_FLAG, L::WAIT_FLAG], [first_args.last, second_args.last]
+    cards.finish!(writer, state: "finished", exit_status: 0, result: "done")
+
+    first_item = L::ChainItem.new(kind: "load", scope: "alpha", card_id: first_args[1], approval_id: first.id)
+    second_item = L::ChainItem.new(kind: "load", scope: "beta", card_id: second_args[1], approval_id: second.id)
+    take_first = lambda do
+      L.begin_child(@config, first_item, wait: true, pid: 901, sleeper: ->(_) { flunk "the first never waits" },
+                                         out: StringIO.new, gateway: approvals, run_cards: cards)
+    end
+    @alive[901] = true
+    @alive[902] = true
+    waited = catch(:waits) do
+      L.begin_child(@config, second_item, wait: true, pid: 902, sleeper: ->(_) { throw :waits, true },
+                                          out: StringIO.new, gateway: approvals,
+                                          run_cards: StaleFirstLook.new(cards, take_first))
+      false
+    end
+    assert waited, "the second sees the first at its turn and waits"
+    assert_equal "running", cards.find(first_args[1]).state
+    waiting = cards.find(second_args[1])
+    assert_equal ["queued", "waits behind load alpha (pid 901)"], [waiting.state, waiting.note]
+  end
+
   def test_a_no_while_it_waits_cancels_the_queued_run_and_nothing_begins
     cards.start!(kind: "index", scope: "corpus", pid: Process.pid, started_by: "loop")
     record = answered("alpha")

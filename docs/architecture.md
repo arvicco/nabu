@@ -4559,8 +4559,10 @@ child slower than that is said in a note line).
   in the way it takes its card and begins. A `no` meanwhile (the card
   ended) cancels the queued run card at the next ask; `runs stop ID` of
   the queued card cancels it too. Two answers queued behind the same
-  writer may both begin when it ends — the catalog write lock then
-  serialises them, the second's clock running; answer a basket instead.
+  writer never both begin when it ends: the turn is taken under the run
+  cards' turn lock (`RunCards#turn`, `local/runs/.turn.lock`), the live
+  runs looked at again inside it, so the second sees the first and waits
+  behind it — in series, its limit unspent while it waits.
 - *A refused start* (a suspended or parked crawl, an unknown source, a
   live run already under the card, a price past the hours left) leaves the
   answer standing, prints why, and exits 1.
