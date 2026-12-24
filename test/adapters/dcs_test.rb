@@ -145,6 +145,33 @@ class DcsTest < Minitest::Test
     assert_equal Nabu::Adapters::Dcs::HEADER_ONLY_REASON, error.reason
   end
 
+  # A declared gold chapter whose export splits one sentence into several
+  # blocks under the same sent_id (43 chapters at the 2026-12-24 census, 37
+  # of them Nibandhasaṃgraha) — formerly quarantined as "duplicate passage
+  # urn". Every repeated block carries the same `# text`, so the blocks
+  # are one sentence: they merge into one passage, tokens in file order.
+  def test_blocks_repeating_a_sent_id_merge_into_one_passage
+    path = File.join(workdir, "split-sentences", "Nibandhasaṃgraha-0068-NiSaṃ zu Su, Sū., 1, 25.1-2544.conllu")
+    ref = Nabu::DocumentRef.new(
+      source_id: "dcs", id: "urn:nabu:dcs:6:2544", path: File.expand_path(path),
+      metadata: { "chapter_info" => {
+        "text" => "Nibandhasaṃgraha", "text_id" => "6", "chapter" => "NiSaṃ zu Su, Sū., 1, 25.1",
+        "chapter_id" => "2544", "chapter_position" => "-1", "dcs_time_slot" => "4",
+        "gold_layers" => %w[morpho-syntax lexicon]
+      } }
+    )
+    document = adapter.parse(ref)
+    assert_equal %w[16836 16846 17013 17016].map { |id| "urn:nabu:dcs:6:2544:#{id}" }, document.map(&:urn)
+    assert_equal [0, 1, 2, 3], document.map(&:sequence)
+    split = document.to_a[2]
+    assert_equal "'pyatyantakledajñāpanāya tathoktāḥ", split.text
+    pairs = split.annotations.fetch("tokens").map { |token| token.values_at("form", "lemma") }
+    assert_equal [%w[jñāpanāya jñāpana], %w[tathā tathā]], pairs
+    assert_equal 7, document.to_a[3].annotations.fetch("tokens").size, "6 + 1 tokens from the two blocks"
+    assert_equal File.expand_path(path), document.canonical_path
+    assert_equal({ "merged_sent_ids" => %w[17013 17016] }, document.metadata.slice("merged_sent_ids"))
+  end
+
   # -- store: idempotent double-load + the tier/join pins ----------------------
 
   def test_loads_idempotently_into_the_store
