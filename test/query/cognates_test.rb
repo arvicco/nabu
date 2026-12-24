@@ -479,5 +479,20 @@ module Query
       shown = cognates.run("MARK 1.1", exclude_license: [])
       assert_equal 1, shown.groups.size
     end
+
+    # A lemma layer's row (Store::LemmaLayers) is held out by its OWN
+    # licence: a research_private layer's lemma on the (nc) Marianus
+    # passage drops out of the assistant's restricted-excluding view.
+    def test_excluded_licenses_drop_a_layer_row_by_its_own_licence
+      seed_gospel_verses
+      rebuild!
+      layer = Nabu::Store::Source.create(slug: "private-layer", name: "Private layer", adapter_class: "TestAdapter",
+                                         license_class: "research_private")
+      passage = Nabu::Store::Passage.first(urn: "urn:nabu:test:marianus:1")
+      @fulltext[:passage_lemmas].where(passage_id: passage.id).delete
+      LemmaLayerRows.plant(@fulltext, passage, lemma: "богъ", form: "ба", layer: layer, tier: "gold")
+      assert_empty cognates.run("MARK 1.1", exclude_license: %w[research_private restricted]).groups
+      assert_equal 1, cognates.run("MARK 1.1", exclude_license: []).groups.size
+    end
   end
 end

@@ -371,7 +371,8 @@ module Nabu
       # The full rebuild's sub-stages after the passage pass, in run order —
       # each announced by name and position (rebuild!), so a long silent
       # step is named on the line that waits for it.
-      AFTER_PASSAGES = ["char postings", "lemma-table indexes", "lemma frequencies", "lemma surface forms",
+      AFTER_PASSAGES = ["char postings", "lemma layers", "lemma-table indexes", "lemma frequencies",
+                        "lemma surface forms",
                         "trigram lane", "cjk bigram lane", "character coverage", "sign coverage",
                         "alignment refs", "reflex roots", "clarify lane", "translations lane", "token-gloss lane",
                         "annotations lane", "gloss-lines lane", "meaning lane"].freeze
@@ -739,10 +740,11 @@ module Nabu
       def rebuild!(catalog:, fulltext:, alignments: nil, fuzzy_slugs: nil, cjk_slugs: nil,
                    lemma_tiers: nil, profile: nil, sign_list: nil, progress: nil, lemma_shelf: nil,
                    lemma_filter_slugs: nil, # rubocop:disable Lint/UnusedMethodArgument -- since 2026-08-29 the full path no longer projects (filter slugs ride the owner-fired apply); kept for caller stability
-                   narrate: false)
+                   narrate: false, lemma_layers: nil)
         teller = (progress if narrate)
         fulltext.drop_table?(TABLE)
         fulltext.drop_table?(LEMMA_TABLE)
+        fulltext.drop_table?(LemmaLayers::LAYERS_TABLE)
         fulltext.drop_table?(CHAR_POSTINGS_TABLE)
         # P111-1b: a full rebuild refreshes every slice by construction —
         # nothing stays pending (absent table = nothing pending).
@@ -766,6 +768,11 @@ module Nabu
             announce_after_passages(teller, "char postings")
             write_char_postings(fulltext, chars, stamp_class: true)
           end
+          # The lemma layers (Store::LemmaLayers): one source's lemmas laid
+          # on another's passages, each row naming its source — onto the
+          # bare table, before its indexes and every census below.
+          announce_after_passages(teller, "lemma layers")
+          LemmaLayers.apply!(catalog: catalog, fulltext: fulltext, layers: lemma_layers, progress: teller)
           announce_after_passages(teller, "lemma-table indexes")
           # P36-2: the lemma table was created BARE (create_lemma_table); build
           # its three B-tree indexes now, in one sorted pass over the populated
@@ -1120,6 +1127,11 @@ module Nabu
           # counts. A table built before the column lacks it; the writers
           # then leave it out (lemma_tokens_column?).
           Integer :tokens
+          # The source that asserted the row when it is not the passage's
+          # own — a lemma layer (Store::LemmaLayers); NULL = the passage's
+          # own source. A reader that filters or publishes by licence
+          # decides by this source (Query::LemmaLayers).
+          Integer :layer_source_id
         end
       end
 
@@ -1134,7 +1146,10 @@ module Nabu
       # lemma_folded stays leftmost, so every lemma-equality reader keeps
       # its range. About 1–1.5 GB more than the old index on 76M rows.
       LEMMA_POSTINGS_INDEX = :passage_lemmas_postings_index
-      LEMMA_POSTINGS_COLUMNS = %i[lemma_folded tier passage_id language].freeze
+      # The layer column rides last, so a licence screen of layer rows
+      # (Query::LemmaLayers) stays an index-only read; a table built before
+      # the column takes the four (#postings_columns).
+      LEMMA_POSTINGS_COLUMNS = %i[lemma_folded tier passage_id language layer_source_id].freeze
       # The single-column index the postings index replaced — still on a
       # fulltext file built before it, until the next full rebuild.
       LEGACY_LEMMA_INDEX = :passage_lemmas_lemma_folded_index
@@ -1152,9 +1167,16 @@ module Nabu
       #   per card). All rebuilt with the table (never migrated — the fulltext
       #   db is derived-of-derived; class note).
       def create_lemma_indexes(fulltext)
-        fulltext.add_index(LEMMA_TABLE, LEMMA_POSTINGS_COLUMNS, name: LEMMA_POSTINGS_INDEX)
+        fulltext.add_index(LEMMA_TABLE, postings_columns(fulltext), name: LEMMA_POSTINGS_INDEX)
         fulltext.add_index(LEMMA_TABLE, :passage_id)
         fulltext.add_index(LEMMA_TABLE, :language)
+      end
+
+      # The postings index's columns on this table: the layer column only
+      # where the table carries it.
+      def postings_columns(fulltext)
+        present = fulltext[LEMMA_TABLE].columns
+        LEMMA_POSTINGS_COLUMNS.select { |column| present.include?(column) }
       end
 
       # Whether the live lemma table carries the postings index — the
@@ -1180,7 +1202,7 @@ module Nabu
       # Drops the legacy lemma_folded index too, so a cycle on a file built
       # before the postings index leaves it in the new shape.
       def drop_lemma_indexes(fulltext)
-        [[LEMMA_POSTINGS_COLUMNS, LEMMA_POSTINGS_INDEX], [:lemma_folded, LEGACY_LEMMA_INDEX],
+        [[postings_columns(fulltext), LEMMA_POSTINGS_INDEX], [:lemma_folded, LEGACY_LEMMA_INDEX],
          [:passage_id, nil], [:language, nil]].each do |columns, name|
           fulltext.drop_index(LEMMA_TABLE, columns, **(name ? { name: name } : {}))
         rescue Sequel::DatabaseError
@@ -1390,3 +1412,4 @@ require_relative "indexer/stage_stamps"
 require_relative "indexer/clarify"
 require_relative "indexer/write_path"
 require_relative "lemma_forms"
+require_relative "lemma_layers"

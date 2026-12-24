@@ -102,9 +102,10 @@ module Store
 
     def test_migration_mints_the_three_rollup_tables_with_their_natural_keys
       assert_equal %i[lemma language century basis grade source_id occurrences documents
-                      occurrences_once documents_once stage tokens],
+                      occurrences_once documents_once stage tokens layer_source_id],
                    @catalog.schema(:lemma_rollup).map(&:first)
-      assert_equal %i[language century basis stage grade source_id attestations attestations_once tokens],
+      assert_equal %i[language century basis stage grade source_id attestations attestations_once tokens
+                      layer_source_id],
                    @catalog.schema(:lemma_denominators).map(&:first)
       assert_equal %i[language century basis source_id documents passages],
                    @catalog.schema(:language_curve).map(&:first)
@@ -112,7 +113,7 @@ module Store
                    @catalog.schema(:language_mix).map(&:first)
       key = @catalog.indexes(:lemma_rollup).fetch(:lemma_rollup_key)
       assert key[:unique]
-      assert_equal %i[lemma language century basis stage grade source_id], key[:columns]
+      assert_equal %i[lemma language century basis stage grade source_id layer_source_id], key[:columns]
       assert(@catalog.indexes(:language_mix).values.any? do |index|
         index[:columns] == [:document_id] && index[:unique]
       end)
@@ -397,6 +398,31 @@ module Store
         key = row.slice(:language, :century, :basis, :stage, :grade, :source_id)
         assert_equal rollup.where(key).sum(:occurrences), row[:attestations], key.inspect
       end
+    end
+
+    # A lemma layer (Store::LemmaLayers): a non-commercial source's row laid
+    # on an open passage gets a rollup cell of its own, keyed by the layer
+    # (migration 069) — never merged into the passage source's cell, whose
+    # licence it does not share. source_id stays the passage's source.
+    def test_a_layer_row_rolls_up_into_its_own_cell_keyed_by_the_layer
+      layer = Nabu::Store::Source.create(slug: "layer", name: "Layer", adapter_class: "TestAdapter",
+                                         license_class: "nc")
+      doc = document(@gold, "urn:t:layered")
+      own = passage(doc, 1, lemmas: %w[hostis])
+      index!
+      fulltext = Nabu::Store.connect_fulltext(@fulltext_path)
+      Nabu::Store::LemmaLayers.insert_rows!(fulltext, [
+                                              { lemma_folded: "hostis", lemma_raw: "hostis", passage_id: own.id,
+                                                language: "lat", surface_forms: "hostem", tier: "silver",
+                                                tokens: 1, layer_source_id: layer.id }
+                                            ])
+      fulltext.disconnect
+      build!
+      cells = @catalog[:lemma_rollup].where(lemma: "hostis").order(:grade).all
+      assert_equal([["gold", @gold.id, nil], ["silver", @gold.id, layer.id]],
+                   cells.map { |row| row.values_at(:grade, :source_id, :layer_source_id) })
+      denominators = @catalog[:lemma_denominators].where(source_id: @gold.id).order(:grade).all
+      assert_equal([nil, layer.id], denominators.map { |row| row[:layer_source_id] })
     end
 
     # The running words: a lemma repeated inside a passage counts every

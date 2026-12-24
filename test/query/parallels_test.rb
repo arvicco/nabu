@@ -305,6 +305,26 @@ module Query
                       "a silver anchor still finds gold echoes — the discovery surface reads both tiers"
     end
 
+    # A lemma layer's rows (Store::LemmaLayers) carry their own licence: an
+    # nc layer's lemmas on an open passage echo in the full view, never
+    # under --license open.
+    def test_an_nc_layer_echo_on_an_open_passage_is_screened_under_an_open_licence
+      anchor = make_document(urn: "urn:le:anchor", title: "Anchor")
+      make_passage(anchor, urn: "urn:le:anchor:1", text: "ἄρτος ἐκπορεύεται στόμα θεός", sequence: 0,
+                           lemmas: [%w[ἄρτος ἄρτος], %w[στόμα στόμα]])
+      other = make_document(urn: "urn:le:spare", title: "Spare")
+      make_passage(other, urn: "urn:le:spare:1", text: "ἄρτος στόμα", sequence: 0,
+                          lemmas: [%w[ἄρτος ἄρτος], %w[στόμα στόμα]])
+      echo = make_document(urn: "urn:le:echo", title: "Echo")
+      layered = make_passage(echo, urn: "urn:le:echo:1", text: "ἄρτον καὶ στόματι", sequence: 0)
+      rebuild!
+      LemmaLayerRows.plant(@fulltext, layered, lemma: "ἄρτος", form: "ἄρτον", layer: @nc)
+      LemmaLayerRows.plant(@fulltext, layered, lemma: "στόμα", form: "στόματι", layer: @nc)
+
+      assert_includes parallels("urn:le:anchor:1").lemma_echoes.map(&:urn), "urn:le:echo:1"
+      refute_includes parallels("urn:le:anchor:1", license: "open").lemma_echoes.map(&:urn), "urn:le:echo:1"
+    end
+
     def test_no_lemma_echoes_for_a_non_lemmatized_anchor
       anchor = make_document(urn: "urn:nl:a", title: "Anchor")
       make_passage(anchor, urn: "urn:nl:a:1", text: ODYSSEY_1_1, sequence: 0) # no lemmas

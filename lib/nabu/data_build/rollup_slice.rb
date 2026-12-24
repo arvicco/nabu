@@ -3,6 +3,7 @@
 require_relative "../errors"
 require_relative "../source_registry"
 require_relative "../store/silver_dates"
+require_relative "../query/lemma_layers"
 require_relative "builder"
 
 module Nabu
@@ -52,6 +53,24 @@ module Nabu
       end
 
       def publishable?(license_class) = PUBLISHABLE_LICENSE_CLASSES.include?(license_class)
+
+      # The lemma layers (Store::LemmaLayers; lemma_rollup.layer_source_id,
+      # migration 069): a cell a layer asserted carries the stricter of its
+      # passage source's and its layer's licence, and is credited to the
+      # layer. Joins the layer's source row (alias layer_sources) onto
+      # +dataset+ (already joined to :sources on the rollup's source_id) and
+      # returns [dataset, licence class expression, credited slug
+      # expression]. A catalog before migration 069 keeps the source's own.
+      def with_layer(catalog, dataset, rollup)
+        unless catalog.schema(rollup).any? { |column, _| column == :layer_source_id }
+          return [dataset, Sequel[:sources][:license_class], Sequel[:sources][:slug]]
+        end
+
+        layer = Sequel[:layer_sources]
+        [dataset.left_join(Sequel.as(:sources, :layer_sources), id: Sequel[rollup][:layer_source_id]),
+         Query::LemmaLayers.class_expression(Sequel[:sources][:license_class], layer[:license_class]),
+         Sequel.function(:coalesce, layer[:slug], Sequel[:sources][:slug])]
+      end
 
       # The count-once rule every library-wide gold figure read from
       # lemma_rollup follows (Store::SameSentenceLinks): the dataset note.

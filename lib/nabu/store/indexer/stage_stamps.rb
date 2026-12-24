@@ -27,7 +27,10 @@ module Nabu
         # v2: passage_lemmas sheds its urn column; passage_id is the
         # passage key (class note). Not reconcilable standalone — the full
         # rebuild recreates the table narrow.
-        "fts_lemma" => "v2-passage-keyed",
+        # v3: every row names the source that asserted it (layer_source_id —
+        # the lemma layers, Store::LemmaLayers); the postings index carries
+        # it. Likewise only the full rebuild recreates the table.
+        "fts_lemma" => "v3-layer-source",
         "char_postings" => POSTINGS_CLASS,
         "trigram" => "v1",
         # P93-3: the run class + mint grammar era. An index stamped before

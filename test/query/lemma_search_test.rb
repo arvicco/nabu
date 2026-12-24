@@ -631,7 +631,7 @@ module Query
     def test_a_rebuild_builds_the_postings_index_in_place_of_the_lemma_index
       seed_postings_corpus
       indexes = @fulltext.indexes(:passage_lemmas)
-      assert_equal %i[lemma_folded tier passage_id language],
+      assert_equal %i[lemma_folded tier passage_id language layer_source_id],
                    indexes.fetch(Nabu::Store::Indexer::LEMMA_POSTINGS_INDEX)[:columns]
       refute indexes.key?(Nabu::Store::Indexer::LEGACY_LEMMA_INDEX)
     end
@@ -849,6 +849,41 @@ module Query
 
       refute_empty query.run("λέγω", limit: 1)
       assert_nil query.incomplete_hint, "no catalog-side filter was active"
+    end
+
+    # -- lemma layers: every row carries its own licence ----------------------
+    # A non-commercial layer's lemma (Store::LemmaLayers — the lemmatized
+    # Pāli canon on the open SuttaCentral text) laid on an open passage: the
+    # open view never shows it; the full view does, labeled nc.
+
+    def seed_layered_pali
+      doc = make_document(urn: "urn:sc:dhp", title: "Dhammapada", language: "pli")
+      layered = make_passage(doc, urn: "urn:sc:dhp21:1", text: "Appamādo amatapadaṁ,", sequence: 0,
+                                  language: "pli")
+      make_passage(doc, urn: "urn:sc:dhp21:2", text: "appamādo", sequence: 1, language: "pli",
+                        lemmas: [%w[appamāda appamādo]])
+      rebuild!
+      LemmaLayerRows.plant(@fulltext, layered, lemma: "appamāda", form: "Appamādo", layer: @nc, tier: "gold")
+    end
+
+    def test_an_nc_layer_row_on_an_open_passage_is_shown_only_by_the_full_view
+      seed_layered_pali
+      full = search("appamāda")
+      assert_equal %w[urn:sc:dhp21:1 urn:sc:dhp21:2], full.map(&:urn).sort
+      assert_equal "nc", full.find { |hit| hit.urn == "urn:sc:dhp21:1" }.license_class,
+                   "the row's licence is the layer's, not the passage's"
+      assert_equal "open", full.find { |hit| hit.urn == "urn:sc:dhp21:2" }.license_class
+      assert_equal %w[urn:sc:dhp21:2], search("appamāda", license: "open").map(&:urn),
+                   "the open view keeps the passage's own open row and never the nc layer's"
+      assert_equal %w[urn:sc:dhp21:2], search("appamāda", license: "open", gold_only: true).map(&:urn)
+    end
+
+    def test_counts_under_a_licence_screen_the_layer_rows
+      seed_layered_pali
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+      assert_equal 2, query.count("appamāda")
+      assert_equal 1, query.count("appamāda", license: "open")
+      assert_equal 1, query.bounded_count("appamāda", ceiling: 100, license: "open")
     end
   end
 end

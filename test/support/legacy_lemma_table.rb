@@ -26,7 +26,7 @@ module LegacyLemmaTable
       String :tier, null: false
     end
     fulltext[table].multi_insert(rows.map do |row|
-      row.except(:tokens).merge(urn: urns.fetch(row.fetch(:passage_id)))
+      row.except(:tokens, :layer_source_id).merge(urn: urns.fetch(row.fetch(:passage_id)))
     end)
     fulltext.add_index(table, :lemma_folded)
     fulltext.add_index(table, :urn)

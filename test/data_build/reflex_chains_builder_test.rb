@@ -164,6 +164,22 @@ class ReflexChainsBuilderTest < Minitest::Test
     end
   end
 
+  # A lemma layer's gold cell (migration 069) screens by the LAYER's
+  # licence: an nc layer's attestations on an open treebank's passages
+  # never add to Attested.
+  def test_an_nc_layer_cell_on_open_passages_never_adds_to_attested
+    treebank = Nabu::Store::Source.first(slug: "treebank")
+    layer = source("nc-layer", "nc")
+    @catalog[:lemma_rollup].insert(lemma: "hlaf", language: "ang", century: 9, basis: nil, grade: "gold",
+                                   source_id: treebank.id, layer_source_id: layer.id, occurrences: 40,
+                                   documents: 1, occurrences_once: 40, documents_once: 1)
+    Dir.mktmpdir do |dir|
+      build!(dir)
+      attested = table(dir).find { |row| row["Dictionary"] == "wiktionary-gem-pro" && row["Seq"] == "2" }
+      assert_equal "3", attested["Attested"], "the nc layer's 40 stay out though the passages are open"
+    end
+  end
+
   # A gold sentence held in more than one source counts once: Attested
   # sums the count-once column, so a copy another source holds as the
   # primary never inflates the integer.

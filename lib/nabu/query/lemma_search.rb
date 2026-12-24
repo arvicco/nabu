@@ -9,6 +9,7 @@ require_relative "catalog_join"
 require_relative "document_filters"
 require_relative "lemma_documents"
 require_relative "license_mix"
+require_relative "lemma_layers"
 require_relative "define"
 require_relative "morph_facets"
 require_relative "token_glosses"
@@ -129,6 +130,7 @@ module Nabu
         @token_slice = token_slice
         @lects = lects
         @places = places
+        @layers = LemmaLayers.new(catalog: catalog, fulltext: fulltext)
       end
 
       # After a date-ordered run: how many attesting passages sit in
@@ -180,6 +182,7 @@ module Nabu
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
                                    from: from, to: to, place: place, facets: facets, lect: lect, script: script,
                                    within: within, date_basis: date_basis)
+        arm_layer_screen(filters)
         token_filter = token_filter(morph, gloss)
         if sort == :date
           return dated_page(variants, filters, limit: limit, gold_only: gold_only, token_filter: token_filter,
@@ -240,6 +243,7 @@ module Nabu
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
                                    from: from, to: to, place: place, facets: facets, lect: lect, script: script,
                                    within: within, date_basis: date_basis)
+        arm_layer_screen(filters)
         token_filter = token_filter(morph, gloss)
         return morph_results(variants, token_filter, urn: nil, gold_only: gold_only, filters: filters).size if
           token_filter
@@ -275,6 +279,7 @@ module Nabu
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
                                    from: from, to: to, place: place, facets: facets, lect: lect, script: script,
                                    within: within, date_basis: date_basis)
+        arm_layer_screen(filters)
         documentary = document_filters?(filters)
         return index_count(variants, lang) unless documentary || catalog_filters?(filters)
 
@@ -302,7 +307,24 @@ module Nabu
       def index_count(variants, lang)
         dataset = @fulltext[Store::Indexer::LEMMA_TABLE].where(lemma_folded: variants)
         dataset = dataset.where(language: Nabu::Query::LanguageAliases.variants(lang)) if lang
+        dataset = dataset.where(@layer_screen) if @layer_screen
         dataset.select(:passage_id).distinct.count
+      end
+
+      # The licence screen of the lemma layers (LemmaLayers): under a
+      # licence filter, the layer rows whose own class is not the one asked
+      # never become candidates — every index read below carries it. nil
+      # (no layers, or no licence) screens nothing.
+      def arm_layer_screen(filters)
+        @layer_screen = @layers.condition(license: filters[:license])
+      end
+
+      # Whether the lemma table carries the layer column (a file built
+      # before it lacks it until the next full rebuild).
+      def layer_column?
+        return @layer_column unless @layer_column.nil?
+
+        @layer_column = Store::LemmaLayers.column?(@fulltext)
       end
 
       # Every per-run note starts nil.
@@ -311,6 +333,7 @@ module Nabu
         @place_note = nil
         @undated_count = nil
         @crosswalk = nil # per-run lexeme memo — never stale across a rebuild
+        @layer_screen = nil
       end
 
       # The token-pass filter for +morph+ / +gloss+, or nil when neither is given.
@@ -601,6 +624,7 @@ module Nabu
       def postings_base(variants, languages, urn)
         dataset = @fulltext[Store::Indexer::LEMMA_TABLE].where(lemma_folded: variants)
         dataset = dataset.where(language: languages) if languages
+        dataset = dataset.where(@layer_screen) if @layer_screen
         passage_scoped(dataset, urn)
       end
 
@@ -621,6 +645,7 @@ module Nabu
 
         columns = %i[passage_id lemma_raw surface_forms]
         columns << :tier if tier_column?
+        columns << Store::LemmaLayers::COLUMN if layer_column?
         lemma_dataset(variants, gold_only: gold_only, lang: nil)
           .where(passage_id: ids).order(order_key).select(*columns).all
           .uniq { |row| row.fetch(:passage_id) }
@@ -631,6 +656,7 @@ module Nabu
         dataset = @fulltext[Store::Indexer::LEMMA_TABLE].where(lemma_folded: variants)
         dataset = dataset.where(language: Nabu::Languages.code_variants(lang)) if lang
         dataset = dataset.where(tier: Store::Indexer::GOLD_TIER) if gold_only && tier_column?
+        dataset = dataset.where(@layer_screen) if @layer_screen
         dataset
       end
 
@@ -891,6 +917,7 @@ module Nabu
         languages = Nabu::Query::LanguageAliases.variants(lang) if lang
         columns = %i[passage_id lemma_raw surface_forms]
         columns << :tier if tier_column?
+        columns << Store::LemmaLayers::COLUMN if layer_column?
         ordered_postings(variants, columns: columns, limit: inner_limit, gold_only: gold_only,
                                    languages: languages, urn: urn)
           .uniq { |row| row.fetch(:passage_id) }
@@ -917,7 +944,9 @@ module Nabu
           surface_forms: hit.fetch(:surface_forms),
           text: row.fetch(:text),
           document_title: row.fetch(:document_title),
-          license_class: row.fetch(:license_class),
+          # The ROW's licence (LemmaLayers): a layer's lemma on this passage
+          # is the stricter of the two classes.
+          license_class: @layers.row_class(row.fetch(:license_class), hit[Store::LemmaLayers::COLUMN]),
           tier: hit[:tier] || Store::Indexer::GOLD_TIER
         )
       end

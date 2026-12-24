@@ -145,5 +145,18 @@ module Query
       @catalog.drop_table(:lemma_denominators)
       assert_equal :absent, profile.denominators
     end
+
+    # A lemma layer's cells (lemma_rollup.layer_source_id, migration 069) are
+    # credited to the layer that asserted them, never to the source whose
+    # passages they lie on.
+    def test_a_layer_cell_is_credited_to_the_asserting_source
+      layer = Nabu::Store::Source.create(slug: "layer", name: "l", adapter_class: "X", license_class: "nc")
+      rollup(century: 2, occurrences: 5)
+      @catalog[:lemma_rollup].insert(lemma: Nabu::Normalize.search_form("λόγος", language: "grc"), language: "grc",
+                                     century: 2, basis: "composition", grade: "silver", source_id: @source.id,
+                                     layer_source_id: layer.id, occurrences: 7, documents: 1)
+      shares = profile.sources.to_h { |share| [share.slug, [share.gold, share.silver]] }
+      assert_equal({ "perseus" => [5, 0], "layer" => [0, 7] }, shares)
+    end
   end
 end

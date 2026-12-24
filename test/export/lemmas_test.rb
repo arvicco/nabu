@@ -48,6 +48,19 @@ module Export
       assert_empty table.notes, "a non-empty export carries no empty-rollup note"
     end
 
+    # A lemma layer's cell (migration 069): an nc layer's attestations on an
+    # open source's passages export under the layer's licence, credited to
+    # the layer, and draw on both sources — so an open-only export (the
+    # frame re-checks every draw) never carries them.
+    def test_a_layer_cell_carries_the_layers_licence_and_draws_on_both
+      @catalog[:lemma_rollup].insert(lemma: "appamada", language: "pli", grade: "gold", source_id: @alpha.id,
+                                     layer_source_id: @beta.id, occurrences: 4, documents: 1)
+      _, collected = rows
+      row = collected.first
+      assert_equal %w[beta nc], row.values.values_at(6, 12)
+      assert_equal [%w[alpha open], %w[beta nc]], row.draws
+    end
+
     def test_undated_cells_export_with_null_century_and_basis
       cell(lemma: "zima", language: "chu", grade: "silver", source: @beta)
       _, collected = rows

@@ -1236,7 +1236,8 @@ module Nabu
         sign_list: Nabu::SignList.load_default(config: @config),
         ledger: @ledger,
         lemma_shelf: lemma_shelf,
-        lemma_filter_slugs: @registry.lemma_filter_slugs }
+        lemma_filter_slugs: @registry.lemma_filter_slugs,
+        lemma_layers: Store::LemmaLayers.load(@config.canonical_dir) }
     end
 
     # A registered, index-bearing source's [entry, adapter] — the

@@ -67,7 +67,7 @@ module Nabu
                           row_budget: IN_PLACE_ROW_BUDGET, rewrite_ceiling: REWRITE_CEILING,
                           consolidation_limit: GOVERNOR_LEVEL_LIMIT, plan: nil, fts_prebuilt: false,
                           diff: false, shadow_gate: nil, cjk_append: true,
-                          cjk_budget: CJK_APPEND_BUDGET_SECONDS)
+                          cjk_budget: CJK_APPEND_BUDGET_SECONDS, lemma_layers: nil)
         unless incremental_ready?(fulltext)
           # The fallback is the WHOLE index (~4h on the live corpus) —
           # announced with the rebuild's measured corpus index stages,
@@ -90,7 +90,8 @@ module Nabu
           rebuild!(catalog: catalog, fulltext: fulltext, alignments: alignments,
                    fuzzy_slugs: fuzzy_slugs, cjk_slugs: cjk_slugs, lemma_tiers: lemma_tiers,
                    sign_list: sign_list,
-                   progress: progress, lemma_shelf: lemma_shelf, lemma_filter_slugs: lemma_filter_slugs)
+                   progress: progress, lemma_shelf: lemma_shelf, lemma_filter_slugs: lemma_filter_slugs,
+                   lemma_layers: lemma_layers)
           return source_live_count(catalog, slug)
         end
 
@@ -299,6 +300,13 @@ module Nabu
                                                      dictionary_filter_slugs: Array(lemma_filter_slugs))
                   inserted += silver.rows_inserted
                 end
+                # The lemma layers lying on this source (Store::LemmaLayers):
+                # the delete above stripped their rows from these passages
+                # too; lay them again on the same passages.
+                layered = LemmaLayers.apply!(catalog: catalog, fulltext: fulltext, layers: lemma_layers,
+                                             target_slug: slug, ids: heal ? heal.slice_ids : ids,
+                                             progress: progress)
+                inserted += layered.values.sum(&:rows)
                 lemmas_changed = deleted.positive? || inserted.positive?
                 # The exact heal moves only drifted rows; whether the crashed
                 # run left the census drifted is the shape's question

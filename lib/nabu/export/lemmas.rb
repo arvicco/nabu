@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "types"
+require_relative "../query/lemma_layers"
 
 module Nabu
   module Export
@@ -96,13 +97,21 @@ module Nabu
             yield Row.new(values: [row[:lemma], row[:language], row[:century], row[:basis], row[:stage],
                                    row[:grade], row[:slug], row[:occurrences], row[:documents],
                                    century_words(row), row[:tokens], century_tokens(row), row[:license_class]],
-                          draws: [[row[:slug], row[:license_class]]])
+                          draws: draws(row))
           end
           last = page.last[:rid]
         end
       end
 
       private
+
+      # The [source, class] pairs a row draws on: its passage source's, and
+      # a lemma layer's beside it (the exporter's licence filter re-checks
+      # every pair).
+      def draws(row)
+        own = [row[:own_slug] || row[:slug], row[:own_class] || row[:license_class]]
+        row[:layer_slug] ? [own, [row[:layer_slug], row[:layer_class]]] : [own]
+      end
 
       # A catalog before migration 067 has no stage column: NULL.
       def stage_column
@@ -151,13 +160,26 @@ module Nabu
 
       def dataset
         rollup = Sequel[:lemma_rollup]
-        scope = @catalog[:lemma_rollup]
-                .join(:sources, id: rollup[:source_id])
-                .order(Sequel.lit("lemma_rollup.rowid"))
-                .select(Sequel.lit("lemma_rollup.rowid").as(:rid), rollup[:lemma], rollup[:language],
-                        rollup[:century], rollup[:basis], stage_column, rollup[:grade], rollup[:occurrences],
-                        rollup[:documents], tokens_column, Sequel[:sources][:slug].as(:slug),
-                        Sequel[:sources][:license_class].as(:license_class))
+        scope = @catalog[:lemma_rollup].join(:sources, id: rollup[:source_id])
+        slug = Sequel[:sources][:slug]
+        license_class = Sequel[:sources][:license_class]
+        extra = []
+        if @catalog.schema(:lemma_rollup).any? { |column, _| column == :layer_source_id }
+          # A lemma layer's cell (Store::LemmaLayers, migration 069): the
+          # stricter of its passage source's and its layer's licence,
+          # credited to the layer; it draws on both (#draws).
+          layer = Sequel[:layer_sources]
+          scope = scope.left_join(Sequel.as(:sources, :layer_sources), id: rollup[:layer_source_id])
+          extra = [slug.as(:own_slug), license_class.as(:own_class), layer[:slug].as(:layer_slug),
+                   layer[:license_class].as(:layer_class)]
+          license_class = Query::LemmaLayers.class_expression(license_class, layer[:license_class])
+          slug = Sequel.function(:coalesce, layer[:slug], slug)
+        end
+        scope = scope.order(Sequel.lit("lemma_rollup.rowid"))
+                     .select(Sequel.lit("lemma_rollup.rowid").as(:rid), rollup[:lemma], rollup[:language],
+                             rollup[:century], rollup[:basis], stage_column, rollup[:grade], rollup[:occurrences],
+                             rollup[:documents], tokens_column, slug.as(:slug), license_class.as(:license_class),
+                             *extra)
         scope = scope.where(rollup[:language] => @langs) if @langs
         scope = scope.where(rollup[:grade] => @grades) if @grades
         scope

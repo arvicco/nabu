@@ -495,6 +495,30 @@ module MCP
       assert_equal "open", hits.first.fetch("license_class")
     end
 
+    # A lemma layer's row (Store::LemmaLayers) carries the licence of the
+    # source that asserted it: a research_private layer's lemma on an open
+    # passage is withheld by default like any restricted row, and an nc
+    # layer's never answers an open-only search.
+    def test_search_lemma_withholds_a_layer_row_by_its_own_licence
+      nc = Nabu::Store::Source.create(slug: "layer-nc", name: "NC layer", adapter_class: "TestAdapter",
+                                      license_class: "nc")
+      doc = make_document(urn: "urn:d:sc", title: "Dhammapada", language: "pli")
+      passage = make_passage(doc, urn: "urn:d:sc:1", text: "Appamādo amatapadaṁ,", sequence: 0, language: "pli")
+      other = make_passage(doc, urn: "urn:d:sc:2", text: "Pamādo maccuno padaṁ", sequence: 1, language: "pli")
+      rebuild!
+      LemmaLayerRows.plant(@fulltext, passage, lemma: "appamāda", form: "Appamādo", layer: nc)
+      LemmaLayerRows.plant(@fulltext, other, lemma: "pamāda", form: "Pamādo", layer: @private)
+
+      hits = payload(call("nabu_search", { "lemma" => "appamāda" })).fetch("matches")
+      assert_equal([%w[urn:d:sc:1 nc]], hits.map { |hit| hit.values_at("urn", "license_class") })
+      open_only = payload(call("nabu_search", { "lemma" => "appamāda", "license" => "open" }))
+      assert_empty open_only.fetch("matches", [])
+      assert_empty payload(call("nabu_search", { "lemma" => "pamāda" })).fetch("matches", []),
+                   "a research_private layer row is withheld though its passage is open"
+      shown = payload(call("nabu_search", { "lemma" => "pamāda", "include_restricted" => true })).fetch("matches")
+      assert_equal([%w[urn:d:sc:2 research_private]], shown.map { |hit| hit.values_at("urn", "license_class") })
+    end
+
     def test_search_lemma_hits_carry_their_dictionary_gloss
       doc = make_document(urn: "urn:d:tb", title: "Treebank")
       make_passage(doc, urn: "urn:d:tb:1", text: "σὺ δὲ εἶπας.", sequence: 0,
