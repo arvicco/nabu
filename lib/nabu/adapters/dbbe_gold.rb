@@ -66,6 +66,15 @@ module Nabu
 
       def self.manifest = MANIFEST
 
+      # One pinned raw file (FileFetch), not a git clone: the probe reads it
+      # over HTTP against the FileFetch state file.
+      def self.remote_probe_strategy = :http_zip
+
+      def self.http_probe_targets
+        [Nabu::Adapter::HttpProbeTarget.new(label: FILENAME, zip_url: URL, metadata_url: nil,
+                                            state_subdir: "", state_file: Nabu::FileFetch::STATE_FILE)]
+      end
+
       # The module's file beside a dbbe workdir (canonical/dbbe → canonical/dbbe-gold).
       def self.path_beside(dbbe_workdir) = File.expand_path(File.join(dbbe_workdir, "..", SLUG, FILENAME))
 

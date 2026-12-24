@@ -155,6 +155,19 @@ module Nabu
         format(CONTENT_URL, uuid)
       end
 
+      # Seventeen pinned DSpace bitstreams, each a FileFetch into its own
+      # subdir (not a git clone): one HTTP probe target per file, against
+      # that subdir's FileFetch state file.
+      def self.remote_probe_strategy = :http_zip
+
+      def self.http_probe_targets
+        FILES.map do |filename, (uuid, _sha)|
+          Nabu::Adapter::HttpProbeTarget.new(label: filename, zip_url: file_url(uuid), metadata_url: nil,
+                                             state_subdir: subdir_of(filename),
+                                             state_file: Nabu::FileFetch::STATE_FILE)
+        end
+      end
+
       def self.subdir_of(filename)
         File.basename(filename, ".*")
       end
