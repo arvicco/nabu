@@ -2,7 +2,7 @@ hill-verb-stems:
   adapter: Nabu::Adapters::HillVerbStems
   adopted: "2026-12-24"
   axes: [tibetan]
-  wired: false   # flips after the first real sync is verified
+  wired: true   # first sync verified 2026-12-24: 1,910 entries
   sync_policy: manual   # pinned to the v1.0 commit; upstream dormant since 2021
   # Nathan W. Hill, A Lexicon of Tibetan Verb Stems as Reported by the
   # Grammatical Tradition (Munich: BAdW, 2010), the tibetan-nlp digital

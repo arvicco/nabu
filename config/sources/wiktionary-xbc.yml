@@ -3,7 +3,7 @@ wiktionary-xbc:   # 02-sources row 718
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [iranian]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-24: 168 entries
                  # EXPECT 1 dictionary doc → 168 entries / 330 reflex rows (264
                  # etymon + 66 descendant), 0 glossless, 0 headwordless skips (dry
                  # parse 2026-12-24 of the xbc split of the 2026-10-30 extraction).

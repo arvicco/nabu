@@ -3,7 +3,7 @@ wiktionary-myz:   # 02-sources row 720
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [hebrew]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-24: 174 entries
                  # EXPECT 1 dictionary doc → 174 entries / 42 reflex rows (36
                  # etymon + 6 descendant), 0 glossless, 0 headwordless skips (dry
                  # parse 2026-12-24 of the myz split of the 2026-10-30 extraction).

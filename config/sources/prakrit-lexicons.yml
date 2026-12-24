@@ -2,7 +2,7 @@ prakrit-lexicons:
   adapter: Nabu::Adapters::PrakritLexicons
   adopted: "2026-12-24"
   axes: [indic]
-  wired: false   # flips after the first real sync is verified
+  wired: true   # first sync verified 2026-12-24: 5,932 entries (5,085 + 847)
   sync_policy: manual
   # Andrew Ollett's Prakrit Lexicons (github.com/aso2101/prakrit_lexicons;
   # README: "The texts are made available under a CC 4.0 BY-SA license

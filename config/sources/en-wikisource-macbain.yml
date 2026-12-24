@@ -2,7 +2,7 @@ en-wikisource-macbain:
   adapter: Nabu::Adapters::EnWikisourceMacbain
   adopted: "2026-12-24"
   axes: [celtic]
-  wired: false   # awaiting the first sync
+  wired: true   # first sync verified 2026-12-24: 2,828 entries (351 pages skipped by rule)
   sync_policy: manual
   # MacBain, An Etymological Dictionary of the Gaelic Language (2nd ed.,
   # Stirling 1911), on English Wikisource: the scan Index "Index:Alexander

@@ -3,7 +3,7 @@ wiktionary-zlw-slv:   # 02-sources row 726
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [slavic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-24: 1,041 entries
                  # EXPECT 1 dictionary doc → 1,041 entries / 14 reflex rows (13
                  # etymon + 1 descendant), 0 glossless, 0 headwordless skips (dry
                  # parse 2026-12-24 of the zlw-slv split of the 2026-10-30

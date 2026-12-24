@@ -3,7 +3,7 @@ wiktionary-xng:   # 02-sources row 715
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [mongolic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-24: 397 entries
                  # EXPECT 1 dictionary doc → 397 entries / 1,188 reflex rows (113
                  # etymon + 1,075 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-24 of the xng split of the 2026-10-30

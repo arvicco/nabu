@@ -2,12 +2,9 @@ etrulab:   # 02-sources row 698
   adapter: Nabu::Adapters::Etrulab
   adopted: "2026-12-24"
   axes: [epigraphy, classical]
-  wired: false   # first sync pending: bin/nabu sync etrulab — one 1.4 MB Zenodo
-                 # download (sha256-pinned). EXPECT 425 docs / 721 passages, 0
-                 # errored, 0 skipped by rule, 0 unrecognized; the discovery line
-                 # notes 313 of 425 records also held in open-etruscan (distinct
-                 # editions, both kept). Eyeball nabu show urn:nabu:etrulab:cie_88
-                 # (two sides, :a:1 and :b:1), probe nabu search "pecni", then flip.
+  wired: true   # first sync verified 2026-12-24: 425 documents / 721 passages.
+                 # One 1.4 MB Zenodo download (sha256-pinned); 313 of the 425
+                 # records are also held in open-etruscan (distinct editions, both kept).
   # EtruLab Pilot Corpus — EpiDoc editions of Pauli's Corpus Inscriptionum
   # Etruscarum Vol. I nos. 1–474 (Zenodo 10.5281/zenodo.25460388, v0.1.1;
   # cc-by-4.0 → attribution). Model-read from the plates, every

@@ -3,7 +3,7 @@ wiktionary-phn:   # 02-sources row 716
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [epigraphy]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-24: 193 entries
                  # EXPECT 1 dictionary doc → 193 entries / 916 reflex rows (95
                  # etymon + 821 descendant), 0 glossless, 0 headwordless skips (dry
                  # parse 2026-12-24 of the phn split of the 2026-10-30 extraction).

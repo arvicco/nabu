@@ -5,9 +5,9 @@ dbbe-gold:
   function: "lemma layer — gold lemma, part of speech, morphology on Byzantine epigrams"   # the site's holdings cell (no numbers)
   requires: [dbbe]   # every token lands on a held dbbe occurrence verse; dbbe reads this tree at parse time
   axes: [classical]
-  wired: false   # not yet fetched. First fetch: one sha256-pinned TSV (321,697 bytes) from
-                 # github.com/coswaele/ByzantineGreekDatasets at commit 0b0133a9; then a
-                 # parse-only sync of dbbe lays the tokens.
+  wired: true   # first fetch verified 2026-12-24: one sha256-pinned TSV (321,697 bytes)
+                 # from github.com/coswaele/ByzantineGreekDatasets at commit 0b0133a9;
+                 # the parse-only sync of dbbe laid 7,609 of its 8,326 words on 208 epigrams.
   # The DBBE linguistic gold standard (Swaelens, De Vos and Lefever, Ghent;
   # Language Resources and Evaluation 59, 2025): 10,044 lines, 8,326 word
   # tokens of unedited epigram text annotated by hand for part of speech,

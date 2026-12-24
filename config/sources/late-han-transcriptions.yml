@@ -2,7 +2,7 @@ late-han-transcriptions:
   adapter: Nabu::Adapters::LateHanTranscriptions
   adopted: "2026-12-24"
   axes: [buddhist, sinitic]
-  wired: false   # flips after the first real sync is verified
+  wired: true   # first sync verified 2026-12-24: 409 entries
   sync_policy: manual   # one versioned Zenodo record (v1.7)
   # Julien Baley, "Chinese Transcription of Buddhist Terms in the Late Hàn
   # Dynasty — Dataset" (doi:10.5281/zenodo.14885154, 2025-02-17; licence

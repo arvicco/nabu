@@ -3,7 +3,7 @@ wiktionary-pox:   # 02-sources row 725
   adopted: "2026-12-24"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [slavic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-24: 613 entries
                  # EXPECT 1 dictionary doc → 613 entries / 234 reflex rows (233
                  # etymon + 1 descendant), 1 glossless, 0 headwordless skips (dry
                  # parse 2026-12-24 of the pox split of the 2026-10-30 extraction).

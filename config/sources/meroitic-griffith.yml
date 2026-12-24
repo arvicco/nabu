@@ -5,11 +5,10 @@ meroitic-griffith:   # 02-sources row 709
   # Coptic neighbours; epigraphy: inscriptions at the object grain — altars,
   # stelae, temple walls, graffiti and ostraca, each with Griffith's site.
   axes: [egyptian, epigraphy]
-  wired: false  # built 2026-12-24; awaiting the first sync — expected 396
-                # documents / 467 passages (349 whole texts + the Akinidad
-                # stela's 42 lines + 76 ostracon lines), 3 files skipped by
-                # rule (the catalogue, the licence text; pilot.jsonl is never
-                # fetched).
+  wired: true   # first sync verified 2026-12-24: 396 documents / 467 passages
+                 # (349 whole texts + the Akinidad stela's 42 lines + 76 ostracon
+                 # lines), 3 files skipped by rule (the catalogue, the licence
+                 # text; pilot.jsonl is never fetched).
   # Griffith's Meroitic inscriptions (Meroitic Inscriptions I–II, Meroë,
   # Karanòg, the Faras funerary texts, JEA 4 and 11; 1911–1925, public
   # domain) as Mike Kovetsky's Meroitic project transcribed them from page
