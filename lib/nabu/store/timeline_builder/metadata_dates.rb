@@ -447,6 +447,8 @@ module Nabu
           "llct1" => :structured, # P164: every charter's own year (714–869) — an
           #                         original's artifact year (no class), a copy's act year
           #                         (class composition); place = the place of issue verbatim
+          "llyfr-ancr" => :structured, # the manuscript's colophon year 1346 on every text (the
+          #                              copy, no class); place = Llanddewi Brefi, its place of writing
           "lnb-newspapers" => :structured, # the issue's year from its file name (no class — the
           #                                  print IS the publication; the archive names no day);
           #                                  place = the header's publicationPlace (Riga, Libau)

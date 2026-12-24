@@ -7210,3 +7210,32 @@ sources:
     source_kind: scholarly/commentary   # every record is the edition's commentary on one Linear A
     #                                     document: summary, paraphrased scholarly claims, the
     #                                     arithmetic check — never the document's own text
+  llyfr-ancr:         # census 2026-12-24: 16 texts of Jesus College MS 119; no genre field
+    #                   upstream — each text's title in the readme's table (Luft 2013's
+    #                   titles) is the label, folded title by title (the cgpg stance)
+    facet: genre
+    map:
+      "Ystoria Lucidar": theology/erotapokriseis # 1 — the Welsh Elucidarium of Honorius, the disciple's
+      #                                            questions on doctrine and the master's answers
+      "Ystoria Adrian ac Ipotis": theology/erotapokriseis # 1 — the emperor's questions to the child
+      #                                            Ipotis and his answers on creation and the faith
+      "Ymborth yr Enaid": theology/treatise      # 1 — the Food of the Soul, a treatise on the
+      #                                            contemplative life
+      "Y Drindod yn un Duw": theology/treatise   # 1 — a short treatise on the Trinity in one God
+      "Buchedd Dewi": hagiography/vita           # 1 — the Life of St David
+      "Buchedd Beuno": hagiography/vita          # 1 — the Life of St Beuno
+      "Marwolaeth Mair": hagiography             # 1 — the death and assumption of the Virgin (the
+      #                                            Transitus tradition), a narrative of a holy person
+      "Credo Athanasius": catechesis             # 1 — the Athanasian Creed, a confession of faith
+      "Pa ddelw y dylai dyn gredu y Dduw": catechesis # 1 — how one should believe in God, the
+      #                                            articles of the faith taught
+      "Rhinweddau Gwrando Offeren + Rhinweddau Gweled Corff Crist": catechesis # 1 — the virtues of
+      #                                            hearing Mass and of seeing the Host, lay instruction
+      "Pwyll y Pader o ddull Hu Sant": exegesis  # 1 — the meaning of the Paternoster after Hugh of
+      #                                            St Victor, commentary on a scriptural text
+      "Breuddwyd Pawl": revelation/apocalypse    # 1 — the Vision of Paul, the tour of the pains of hell
+      "Epistol y Sul": revelation                # 1 — the Sunday Letter, said to have fallen from heaven
+      "Rhybudd Gabriel": scripture               # 1 — the Annunciation, Luke 1 in Welsh
+      "Efengyl Ieuan": scripture                 # 1 — the opening of the Gospel of John in Welsh
+      "Gwlad Ieuan Fendigaid": letter/literary   # 1 — the Letter of Prester John on the marvels of
+      #                                            his land, a literary letter

@@ -1,0 +1,35 @@
+DAngos//VN py/WD wed/N y/PCL dyellir//VBPI-4 y/D tat/N a/CONJ r/D mab/N ./PUNC A/CONJ r/D yspryt/N glan/ADJ yn/PRED duw/N ./PUNC <utt>
+KYnn//CONJ bo/BEPS-3SG perffeithach//ADJR duw/N no/P chreadur//N o/P r/D byt/N ./PUNC A/CONJ hynny/DEM o/P ffyrd/NPL heb/P rif/N arnunt/P-3PL ./PUNC #Eisso//ADV ny/PCL-NEG allwn/VBPI-1PL ni/PRO na/CONJ deall/VN y/PRO-G perffeithrwyd/N ef/PRO na/CONJ e/PRO-G #dywetdut//VN ar/P yn/PRO-G tafawt//N onnyt/CONJ trwy/P kyffelybrwyd//N y/D petheu/NPL a/PCL welwn/VBPI-1PL ac/CONJ a/PCL deallwnn//VBI-1PL yn/P y/D creaduryeit//NPL ./PUNC Ac/CONJ yn/PRED ennwedic//ADJ yn/P dyn/N a/PCL wnnaethpwyt/DOD-4 ar/P delw/N duw/N ./PUNC <utt>
+Yn/P #y/PRO-G eneit/N dyn/N y/PCL mae/BEPI-3SG cof/N ./PUNC A/CONJ deall/N ./PUNC neu/CONJ vedwl/N ./PUNC ac/CONJ ewyllus/N ./PUNC <utt>
+a/CONJ chynn/CONJ bwynt//BEPS-3PL wy/PRO yn/PRED vn/ONE eneit/N ./PUNC amgen/ADJR beth/N yw/BEPI-3SG pob/Q vn/ONE ohonunt/P-3PL a/P e/PRO-G #gylid/REFL ./PUNC <utt>
+A/CONJ phob/Q vn/ONE ohonunt/P-3PL wy/PRO ysyd/BEREL-3SG yn/P y/PRO-G gilyd/REFL ./PUNC kannys/CONJ cof/N ysyd/BEREL-3SG gof/N gantaw/P-3SGM pob/Q vn/ONE o/P r/D tri/NUM ./PUNC <utt>
+A/CONJ r/D medwl/N a/PCL dyall/VBPI-3SG pob/Q vn/ONE o/P r/D tri/NUM ./PUNC <utt>
+A/CONJ r/D ewyllus/N a/PCL vyn/VBPI-3SG ac/CONJ a/PCL gar/VBPI-3SG pob/Q vn/ONE o/P r/D tri/NUM ./PUNC <utt>
+O/P r/D cof/N weithonn/ADV y/PCL genir//VBPI-4 medwl/N ./PUNC <utt>
+A/CONJ r/D medwl/N hwnnw/DEM geir/N yw/BEPI-3SG a/PCL ffuruir//VBPI-4 ./PUNC ac/CONJ a/PCL lunir//VBPI-4 yng/P kallonn//N dyn/N ./PUNC <utt>
+A/CONJ chyt/PSUB a/PSUB hynny/DEM o/P r/D cof/N a/CONJ r/D medwl/N y/PCL daw/VBPI-3SG yr/D ewyllus/N ./PUNC <utt>
+Velle/ADV #vn/P duw/N hollgyfuoethawc//ADJ o/PSUB achos/PSUB y/PRO-G vot/BOD yn/PRED yspryt/N dyallus//ADJ dylyedus/ADJ y/PCL mae/BEPI-3SG tri/NUM pheth/N val/P kyffelyb/ADJQ y/P r/D tri/NUM vry//ADV ./PUNC eithyr/P eu/PRO-G bot/BOD yn/PRED perffeithach//ADJR ./PUNC Ac/CONJ yn/PRED diueiach//ADJR ./PUNC <utt>
+Sef/SEF ynt/BEPI-3PL y/D tri/NUM pheth/N hynny/DEM ./PUNC y/D tat/N ./PUNC a/CONJ r/D mab/N ./PUNC a/CONJ r/D yspryt/N glan/ADJ ./PUNC <utt>
+Y/D tat/N ysyd/BEREL-3SG megys/P cof/N ./PUNC <utt>
+kannys/CONJ val/CONJ y/PCL mae/BEPI-3SG y/D cof/N yn/PRED dechreu/N y/P r/D medwl/N ./PUNC a/CONJ r/D ewyllus/N ./PUNC Ac/CONJ #cof/N y/PCL daw/VBPI-3SG yna/ADV y/D medwl/N nev/CONJ eir/N ./PUNC Ac/CONJ ohonunt/P-3PL wyntev/PROC y/PCL daw/VBPI-3SG ewyllus/N megys/P yspryt/N ./PUNC <utt>
+#Ac/CONJ velle/ADV y/D tat/N duw/N ysyd/BEREL-3SG dechreu/N y/P r/D mab/N ./PUNC kanys/CONJ o/P r/D tat/N y/PCL ganet/VBD-4 mab/N duw/N megys/CONJ y/PCL genir//VBPI-4 geir/N o/P r/D kof/N ./PUNC <utt>
+Ac/CONJ vrth/P hynny/DEM ./PUNC mab/N duw/N geir/N y/D tat/N yw/BEPI-3SG ./PUNC <utt>
+a/CONJ geir/N y/PCL gelwir/VBPI-4 ./PUNC <utt>
+Ac/CONJ o/P r/D tat/N a/CONJ r/D mab/N y/PCL deuth/VBD-3SG caryat/N ./PUNC Ac/CONJ vnnolyaeth//N rwng/P y/D tat/N a/CONJ r/D mab/N ./PUNC a/CONJ hwnnw/DEM #yr/D yspryt/N glan/ADJ ./PUNC <utt>
+A/CONJ r/D tri/NUM hynny/DEM ysyd/BEREL-3SG ogymmeint//ADJQ a/CONJ gogystal//ADJQ ./PUNC Ac/CONJ vn/ONE voned//N ./PUNC Ac/CONJ vn/ONE dyall/N ac/CONJ vn/ONE allu/N ./PUNC kannys/CONJ y/D tri/NUM hynny/DEM ysyd/BEREL-3SG vn/ONE duw/N diwahan/ADJ ./PUNC <utt>
+a/CONJ r/D tri/NUM ysyd/BEREL-3SG ogyuoet//ADJQ ./PUNC <utt>
+A/CONJ phob/Q vn/ONE ohonunt/P-3PL wy/PRO ysyd/BEREL-3SG yn/P y/PRO-G gilyd/REFL ./PUNC kanny/CONJ-PCL-NEG bu/BED-3SG y/D tat/N eiroet/ADV heb/P vab/N idaw/P-3SGM ./PUNC <utt>
+Ac/CONJ ny/PCL-NEG bu/BED-3SG heb/P dywedut/VN geir/N <utt>
+Ac/CONJ eissoes/ADV ny/PCL-NEG dywat/VBD-3SG namyn/P vn/ONE geir/N ./PUNC <utt>
+Ac/CONJ ny/PCL-NEG bu/BED-3SG y/D tat/N ./PUNC A/CONJ r/D mab/N eiroet/ADV heb/P garyat/N ac/CONJ vnnolyaeth//N yrygtunt//P-3PL <utt>
+a/CONJ hwnnw/DEM yw/BEPI-3SG yr/D yspryt/N glan/ADJ ./PUNC <utt>
+Velle/ADV y/PCL daw/VBPI-3SG o/P r/D heul/N paladr//N yr/D heul/N ./PUNC <utt>
+Ac/CONJ o/P r/D heul/N a/CONJ r/D paladr//N y/PCL daw/VBPI-3SG gwres//N ./PUNC <utt>
+Ac/CONJ tri/NUM hynny/DEM gogyuoet//ADJQ ynt/BEPI-3PL eithyr/CONJ nat/PCL-NEG ynt/BEPI-3PL vn/ONE anyan/N diwahan/ADJ val/P y/D teir/NUM person/N ./PUNC <utt>
+Velle/ADV heuyt/ADV y/PCL daw/VBPI-3SG nant/N o/P r/D ffynnyawn/N ./PUNC <utt>
+Ac/CONJ o/P r/D ffynnawn/N a/CONJ r/D nant/N y/PCL daw/VBPI-3SG llynn/N ./PUNC <utt>
+Ac/CONJ yr/P hynny/DEM vn/ONE dwfyr/N yw/BEPI-3SG r/D tri/NUM diwahan/ADJ eithyr/CONJ nat/PCL-NEG ynt/BEPI-3PL ogygyfuoet//ADJQ ./PUNC <utt>
+kannys/CONJ kynt/ADJR y/PCL byd/BEF-3SG y/D dwfyr/N yn/P y/D ffynnyawn/N ./PUNC Ac/CONJ yn/P y/D nant/N ./PUNC noc/P yd/PCL a/VBPI-3SG yn/PRED llynn/N ./PUNC <utt>
+Vrth/P hynny/DEM nyt/PCL-NEG oes/BEPI-3SG dim/Q yn/P yr/D holl/Q pechaduryeit/NPL kyffelyb/ADJQ na/CONJ thebic/ADJ o/P gwbyl/Q y/P r/D vn/ONE duw/N a/CONJ r/D teir/NUM personn/N ./PUNC <utt>
+Ac/CONJ eissoes/ADV pwy/WPRO bynnac/Q a/PCL dyallo//VBPS-3SG yn/PRED amlwc/ADJ yr/D hynn/DEM a/PCL dywetpwyt/VBD-4 am/P eneit/N dyn/N ac/CONJ am/P y/D creaduryeit//NPL ereill/OTHER ./PUNC haws/ADJR yw/BEPI-3SG idaw/P-3SGM welet/VN ./PUNC A/CONJ chredu/VN py/WD wed/N y/PCL mae/BEPI-3SG y/D tat/N a/CONJ r/D mab/N ./PUNC A/CONJ r/D yspryt/N glan/ADJ yn/PRED teir/NUM personn/N doosparthedic//ADJ ./PUNC Ac/CONJ yn/PRED vn/ONE duw/N ./PUNC <utt>
+

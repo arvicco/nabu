@@ -1,0 +1,21 @@
+llyfr-ancr:
+  adapter: Nabu::Adapters::LlyfrAncr
+  adopted: "2026-12-24"
+  # celtic: the first Middle Welsh manuscript prose held.
+  axes: [celtic]
+  wired: false   # awaiting the first sync. 17 sha-pinned bitstreams from the Marburg
+                 # research-data item doi:10.17192/fdr/2.2 (748 KB in all). EXPECT 16
+                 # documents / 4,276 passages / 70,958 tokens, 0 errored, 1 skipped by
+                 # rule (readme_marburg.pdf); eyeball nabu show urn:nabu:llyfr-ancr:luc1:utt-1,
+                 # probe nabu search "Rybud gabriel angel", then flip.
+  # Llyfr Ancr Llanddewibrefi, Oxford, Jesus College MS 119 (1346): the
+  # Lucidar, Ymborth yr Enaid, the lives of Dewi and Beuno, Marwolaeth Mair,
+  # Breuddwyd Pawl and ten shorter religious texts, as transcribed for
+  # Rhyddiaith Gymraeg 1300-1425 (Luft, Thomas and Smith, Cardiff 2013),
+  # part-of-speech tagged by Marieke Meelen's tagger and corrected by hand by
+  # Elena Parina and Raphael Sackmann (Marburg, Fritz Thyssen project under
+  # Erich Poppe). Item rights "Creative Commons Attribution 4.0" →
+  # attribution. Document = one text file, passage = one <utt> sentence with
+  # its form/TAG tokens (no lemma in the deposit). Language wlm; dated 1346
+  # and placed at Llanddewi Brefi by the colophon (the copy).
+  sync_policy: manual

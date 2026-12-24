@@ -1,0 +1,13 @@
+sources:
+  llyfr-ancr:
+    # kind machine-postured — kind_map.yml folds each text's title (the readme's table).
+    lect: {posture: identity, note: "wlm — the manuscript is Middle Welsh of 1346, the
+        registry's own Middle Welsh node; no stage below it exists to claim"}
+    dating: {posture: dated, note: "1346 on every text, the year the colophon gives the
+        manuscript (no class: the copy's date, never the composition of its texts, several
+        of them translations older than the copy). :structured"}
+    places: {posture: named, note: "Llanddewi Brefi, the place of writing the colophon names
+        (the anchorite of Llanddewi Brefi as scribe); the same on every text"}
+    script: {posture: qualified, note: "Latin script as transcribed for Rhyddiaith Gymraeg
+        1300-1425, with the Marburg preprocessing's normalization of special characters
+        (the readme: \"such as <6> to <w>\") and its re-division of tokens"}
