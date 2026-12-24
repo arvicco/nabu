@@ -163,6 +163,26 @@ module Store
       assert(runs.all? { |row| row.values_at(:not_before, :not_after) == [-268, -232] })
     end
 
+    # UD_Japanese-Modern: every sentence is from the Meiroku zasshi, which
+    # ran 1874–1875 (README: "CHJ Meiji Era / Taishō Era Series I:
+    # Magazines - Meiroku Zasshi samples"); the sent_ids name the article
+    # only (1-o_yo-1), so the whole document takes the magazine's run —
+    # one claim, the envelope alone, the printed text's date (no class).
+    def test_japanese_modern_dates_by_the_magazines_run
+      @db = store_test_db
+      source = Nabu::Store::Source.create(slug: "ud", name: "UD", adapter_class: "T", license_class: "nc")
+      Dir.mktmpdir do |workdir|
+        File.symlink(File.join(FIXTURES, "japanese-modern"), File.join(workdir, "japanese-modern"))
+        Nabu::Store::Loader.new(db: @db, source: source)
+                           .load_from(Nabu::Adapters::UniversalDependencies.new, workdir: workdir, full: true)
+      end
+      lane.build(catalog: @db)
+      rows = rows_for("urn:nabu:ud:japanese-modern:ja_modern-ud-test-slices")
+      assert_equal 1, rows.size
+      assert_equal [1874, 1875, "range", "Meiroku zasshi (1874–1875)", nil, nil],
+                   rows.first.values_at(:not_before, :not_after, :precision, :date_raw, :place_name, :passage_seq_from)
+    end
+
     def test_grammar_examples_stay_undated
       load_derived_fixtures
       lane.build(catalog: @db)

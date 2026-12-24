@@ -76,6 +76,8 @@ module Nabu
         #                  "under the reign of Ashoka (r. 268--232 BCE)"),
         #                  placed by its sent_id prefix (girnar-1-1); an
         #                  unknown prefix mints the band without a place
+        #                  (Japanese-Modern: the Meiroku zasshi's run,
+        #                  1874–1875, with no sites at all)
         #   sent_id_year — the year (or year range) the sentence's own
         #                  sent_id opens with, before the text's short name
         #                  (CorAG 1460_Bearn_…, 1214-1342_Deux_…; ALTM
@@ -174,6 +176,11 @@ module Nabu
           "latin-circse" => {
             sent_id_authors: { /\ALatin_SenecaYounger_/ => SENECA, /\ASenPhoen-/ => SENECA, /\ATacGerma-/ => TACITUS }
           },
+          # Every sentence is from the Meiroku zasshi (README: "CHJ Meiji
+          # Era / Taishō Era Series I: Magazines - Meiroku Zasshi samples"),
+          # which ran from 1874 to 1875; the sent_ids name only the article
+          # (1-o_yo-1), so the treebank takes the magazine's run, unplaced.
+          "japanese-modern" => { band: [1874, 1875, "range"], raw: "Meiroku zasshi (1874–1875)", sites: {} },
           **URALIC_SOURCES.transform_values { |rules| { sent_id_sources: rules } }
         }.freeze
 

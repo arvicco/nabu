@@ -44,6 +44,7 @@ class UniversalDependenciesTest < Minitest::Test
     "urn:nabu:ud:hungarian-szeged:hu_szeged-ud-test-head20",
     "urn:nabu:ud:icelandic-icepahc:is_icepahc-ud-dev-head50",
     "urn:nabu:ud:italian-old:it_old-ud-test-head50",
+    "urn:nabu:ud:japanese-modern:ja_modern-ud-test-slices",
     "urn:nabu:ud:karelian-kkpp:krl_kkpp-ud-test-head20",
     "urn:nabu:ud:komi-permyak-uh:koi_uh-ud-test-head20",
     "urn:nabu:ud:komi-zyrian-ikdp:kpv_ikdp-ud-test-head20",
@@ -716,6 +717,29 @@ class UniversalDependenciesTest < Minitest::Test
     refute first.annotations.key?("speaker"), "the speaker attribution is not a whitelisted comment"
   end
 
+  # UD_Japanese-Modern: six articles of the Meiroku zasshi (1874–1875)
+  # from NINJAL's Corpus of Historical Japanese, BCCWJ-DepPara annotation
+  # converted to UD; test split only. Its README is README.txt (the TDT
+  # shape), its licence CC BY-NC-ND 3.0 (LICENSE.txt and README agree) →
+  # nc. Language: UD's `ja` carried as the registry anchor `jpn`.
+  def test_japanese_modern_registers_and_round_trips
+    treebank = Nabu::Adapters::UniversalDependencies::TREEBANKS.fetch("japanese-modern")
+    assert_equal ["https://github.com/UniversalDependencies/UD_Japanese-Modern", "jpn", "CC BY-NC-ND 3.0", "nc"],
+                 treebank.values_at(:repo, :language, :license, :license_class)
+    urn = "urn:nabu:ud:japanese-modern:ja_modern-ud-test-slices"
+    document = Nabu::Adapters::UniversalDependencies.new.parse(ud_ref(urn))
+    assert_equal 18, document.size, "the first three sentence blocks of each of the six articles"
+    assert_equal "jpn", document.language
+    assert_equal "nc", document.license_override
+    assert_equal %w[nonfiction], document.metadata["genres"], "the README.txt Genre line"
+    assert_equal((1..6).map { |article| "#{article}-o_yo" },
+                 document.passages.map { |passage| passage.urn.split(":").last.sub(/-\d+\z/, "") }.uniq)
+    title = document.passages[1]
+    assert_equal "#{urn}:1-o_yo-2", title.urn
+    assert_equal "洋字を以て國語を書するの論", title.text, "Nishi Amane's essay of the first issue, kyūjitai kept"
+    assert_equal %w[以 以つ VERB 動詞-一般], title.annotations["tokens"][2].values_at("form", "lemma", "upos", "xpos")
+  end
+
   # The Uralic treebanks of release 2.19 (every fact read at the r2.19 tag;
   # each master is the tag plus eval.log commits, TDT's README.txt prose
   # aside): slug => [repo, language, license, license_class, fixture stem,
@@ -1085,6 +1109,7 @@ class UniversalDependenciesTest < Minitest::Test
       "urn:nabu:ud:greek-proiel:grc_proiel-ud-test-head50" => "grc",
       "urn:nabu:ud:hittite-hittb:hit_hittb-ud-test-head50" => "hit",
       "urn:nabu:ud:icelandic-icepahc:is_icepahc-ud-dev-head50" => "is",
+      "urn:nabu:ud:japanese-modern:ja_modern-ud-test-slices" => "jpn",
       "urn:nabu:ud:latin-circse:la_circse-ud-test-slices" => "lat",
       "urn:nabu:ud:latin-ittb:la_ittb-ud-test-head50+mwt" => "lat",
       "urn:nabu:ud:latin-llct:la_llct-ud-test-head50" => "lat",
@@ -1416,10 +1441,10 @@ class UniversalDependenciesTest < Minitest::Test
       adapter.fetch(workdir)
 
       # First repo gains a file; the LAST FIFTEEN repos each lose their only
-      # treebank file. Re-derived at SEVENTY treebanks (the eighteen Uralic
-      # ones): the guard trips on strictly greater, `doomed > 0.2 ×
-      # ingestible`, so 15 > 0.2 × 70 = 14.0 trips while 14 does not — 15
-      # is the new minimum tripping count (it was 11 at fifty-two).
+      # treebank file. Re-derived at SEVENTY-ONE treebanks (Japanese-Modern
+      # after the eighteen Uralic ones): the guard trips on strictly greater,
+      # `doomed > 0.2 × ingestible`, so 15 > 0.2 × 71 = 14.2 trips while 14
+      # does not — 15 stays the minimum tripping count (11 at fifty-two).
       first = slugs.first
       doomed = slugs.last(15)
       File.write(File.join(upstreams[first], "new.txt"), "new\n")

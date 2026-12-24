@@ -455,6 +455,11 @@ sources:
     pra: { lect: "pra:aso", tier: certain }
     sv: { lect: "sv:early", tier: certain }
     uk: { lect: "uk@zhelekh", tier: certain }
+    # japanese-modern (2026-12-24) is the ONLY ud document claiming jpn:
+    # six articles of the Meiroku zasshi, 1874–1875 — Meiji prose, inside
+    # the registry's jpn:mod band (1868–). Revisit if another Japanese
+    # treebank ever registers.
+    jpn: { lect: "jpn:mod", tier: certain }
   jv-wikisource:
     # The jv~java repair (2026-11-16, the nabu-lects PR #49 merge tail):
     # the post-rebuild surface byte guard measured the jav-Java-tagged
