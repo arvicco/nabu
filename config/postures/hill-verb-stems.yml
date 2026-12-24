@@ -1,0 +1,11 @@
+sources:
+  hill-verb-stems:
+    # lect: the shelf stores xct (Classical Tibetan), the literary language
+    # whose verb paradigms the grammatical tradition reports.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; a lexicon of verb stems by its own title"}
+    dating: {posture: undatable, note: "a dictionary shelf — the file carries no dates; the
+        grammars cited are named by siglum"}
+    places: {posture: unplaced, note: "a dictionary shelf — the file names no places"}
+    script: {posture: qualified, note: "Tibetan in Wylie transliteration, Hill's own notation;
+        the Tibetan fold reaches it from Tibetan script"}

@@ -1,0 +1,10 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: hill-verb-stems
+adapter_test: null
+retrieved: 2026-12-24
+files:
+  - path: dictionary.xml
+    url: https://raw.githubusercontent.com/tibetan-nlp/lexicon-of-tibetan-verb-stems/802ef021b2b6d4fd2219e889e5ca5c9482993042/dictionary.xml
+    whole: false
+    trim: upstream lines 1-300, 3264-3361, 4489-4493, 28632-28687, 38724-38802, 80322-80327, in order (well-formed, 13 entries)

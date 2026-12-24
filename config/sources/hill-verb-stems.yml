@@ -1,0 +1,20 @@
+hill-verb-stems:
+  adapter: Nabu::Adapters::HillVerbStems
+  adopted: "2026-12-24"
+  axes: [tibetan]
+  wired: false   # flips after the first real sync is verified
+  sync_policy: manual   # pinned to the v1.0 commit; upstream dormant since 2021
+  # Nathan W. Hill, A Lexicon of Tibetan Verb Stems as Reported by the
+  # Grammatical Tradition (Munich: BAdW, 2010), the tibetan-nlp digital
+  # version (github.com/tibetan-nlp/lexicon-of-tibetan-verb-stems, tag v1.0
+  # = commit 802ef021; Zenodo 4726991, Hill and Garrett, licence field
+  # "Other (Open)"; the repository states none) → attribution. One raw-file
+  # FileFetch of dictionary.xml (3.1 MB): the verb heads in Wylie with
+  # their four tense stems and the grammars reporting each, volition,
+  # transitivity, syntax, examples, notes and the English meanings — the
+  # library's first Tibetan dictionary with English glosses, language xct
+  # (the literary language the grammatical tradition describes). It sits
+  # beside tibetan-verbs (Tibetan-script stem table, bod); the Tibetan fold
+  # transcodes to Wylie, so ཀློག reaches the klog entry.
+  # EXPECTED FIRST SYNC: 1,910 entries (1,909 <entry> + one unwrapped
+  # entry upstream), 1,832 with an English meaning.
