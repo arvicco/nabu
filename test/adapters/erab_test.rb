@@ -58,6 +58,28 @@ class ErabTest < Minitest::Test
     assert_includes manifest.credit, "Eesti Rahvaluule Arhiiv"
   end
 
+  # The 19 item ids of irregular form in the archive's files (read from the
+  # held tree 2026-12-24): joined items ("e0001422406-7"), a dot, comma or
+  # space inside the number, a trailing "?". Each is taken, keyed by the id
+  # with every other character run turned to "_" (a trailing one dropped).
+  def test_irregular_item_ids_are_taken_under_a_urn_safe_key
+    {
+      "e0001422406-7" => "e0001422406-7", "era2166.00510027" => "era2166.00510027",
+      "era217214-90004" => "era217214-90004", "estk0803512, 4" => "estk0803512_4",
+      "estk0903740 25" => "estk0903740_25", "estk10031349 B" => "estk10031349_B",
+      "estk100355000?" => "estk100355000", "estk 803540005" => "estk_803540005"
+    }.each do |nro, key|
+      assert ADAPTER.taken_id?(nro), "#{nro.inspect} is an item id the adapter takes"
+      assert_equal key, ADAPTER.document_key(nro)
+    end
+  end
+
+  def test_regular_ids_keep_their_key_and_junk_is_still_unrecognized
+    assert_equal "eksc02270001", ADAPTER.document_key("eksc02270001")
+    assert ADAPTER.taken_id?("eksc02270001")
+    ["", "0123", "eksc/0227", "<b>"].each { |nro| refute ADAPTER.taken_id?(nro), nro.inspect }
+  end
+
   def test_registry_resolves_erab_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry[SLUG]
