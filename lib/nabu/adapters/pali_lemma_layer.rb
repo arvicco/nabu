@@ -4,6 +4,7 @@ require "json"
 require "zlib"
 
 require_relative "../errors"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -186,19 +187,17 @@ module Nabu
         path = File.join(@dir, GOLD_FILE)
         by_segment = {}
         counts = Hash.new(0)
-        Zlib::GzipReader.open(path) do |io|
-          io.each_line.with_index(1) do |line, lineno|
-            counts[:lines] += 1
-            item = parse_gold_line(line, lineno)
-            next counts[:skipped] += 1 if item.nil?
+        SourceRead.utf8_lines(path, label: "pali-canon-lemmas gold", gzip: true).with_index(1) do |line, lineno|
+          counts[:lines] += 1
+          item = parse_gold_line(line, lineno)
+          next counts[:skipped] += 1 if item.nil?
 
-            counts[:located] += 1
-            ((by_segment[item.segment_id] ||= {})[item.token_index] ||= []) << item
-          end
+          counts[:located] += 1
+          ((by_segment[item.segment_id] ||= {})[item.token_index] ||= []) << item
         end
         Gold.new(by_segment: by_segment, lines: counts[:lines], located: counts[:located],
                  skipped_by_reason: counts[:skipped])
-      rescue Zlib::Error, Errno::ENOENT => e
+      rescue Zlib::Error, Errno::ENOENT, Nabu::ParseError => e
         raise FormatError, "#{path}: #{e.message}"
       end
 
@@ -214,8 +213,8 @@ module Nabu
       end
 
       def read_json(path)
-        JSON.parse(File.read(path, encoding: "UTF-8"))
-      rescue JSON::ParserError, Errno::ENOENT => e
+        JSON.parse(SourceRead.utf8_file(path, label: "pali-canon-lemmas"))
+      rescue JSON::ParserError, Errno::ENOENT, Nabu::ParseError => e
         raise FormatError, "#{path}: #{e.message}"
       end
     end

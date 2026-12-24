@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "../fetch/git_fetch"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -211,14 +212,14 @@ module Nabu
       private
 
       def anthology_ids(path)
-        File.foreach(path, encoding: "UTF-8").each_with_object(Set.new) { |line, ids| ids << line[0, 2] }
+        SourceRead.utf8_lines(path, label: "hachidaishu").each_with_object(Set.new) { |line, ids| ids << line[0, 2] }
       end
 
       # { poem number => [Row …] } for one anthology, in table order.
       def poems(path, id)
         prefix = "#{id}:"
         grouped = {}
-        File.foreach(path, encoding: "UTF-8").with_index(1) do |line, lineno|
+        SourceRead.utf8_lines(path, label: "hachidaishu").with_index(1) do |line, lineno|
           next unless line.start_with?(prefix)
 
           row = row(line, path, lineno)
@@ -228,8 +229,6 @@ module Nabu
       end
 
       def row(line, path, lineno)
-        raise ParseError, "#{path}:#{lineno}: not UTF-8" unless line.valid_encoding?
-
         cells = line.split
         raise ParseError, "#{path}:#{lineno}: #{cells.size} columns, expected 9" unless cells.size == 9
 

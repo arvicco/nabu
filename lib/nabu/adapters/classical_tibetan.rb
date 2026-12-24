@@ -2,6 +2,7 @@
 
 require_relative "conllu_parser"
 require_relative "../normalize"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -293,17 +294,15 @@ module Nabu
       # block carrying both.
       def each_translated_block(path)
         sent_id = text_en = nil
-        File.open(path, "r:UTF-8") do |io|
-          io.each_line do |raw|
-            line = raw.chomp
-            if line.empty?
-              yield sent_id, text_en if sent_id && text_en
-              sent_id = text_en = nil
-            elsif (found = comment_value(line, "sent_id"))
-              sent_id = found
-            elsif (found = comment_value(line, "text_en"))
-              text_en = found
-            end
+        SourceRead.utf8_lines(path, label: "classical-tibetan") do |raw|
+          line = raw.chomp
+          if line.empty?
+            yield sent_id, text_en if sent_id && text_en
+            sent_id = text_en = nil
+          elsif (found = comment_value(line, "sent_id"))
+            sent_id = found
+          elsif (found = comment_value(line, "text_en"))
+            text_en = found
           end
         end
         yield sent_id, text_en if sent_id && text_en
@@ -325,7 +324,7 @@ module Nabu
 
         tables = []
         current = nil
-        File.foreach(readme, encoding: "UTF-8") do |line|
+        SourceRead.utf8_lines(readme, label: "classical-tibetan README") do |line|
           row = table_row(line)
           if row.nil?
             current = nil
