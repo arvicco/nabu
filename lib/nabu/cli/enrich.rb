@@ -26,12 +26,27 @@ module Nabu
       RESUMABLE: the campaign checkpoints at every shard flush — re-fire
       the same command after any interruption and it continues where the
       shelf left off. LANGUAGE accepts the catalog code or common aliases
-      (lat/la). Wave-1 is Latin only; grc is measured but deliberately
-      parked for its own wave.
+      (lat/la, syc/syriac). grc is measured but deliberately parked for
+      its own wave.
 
-      One-time setup: the venv (python + stanza + the la model) is an
-      owner-run bootstrap — docs/manual/silver-lemma-venv.md. The default
-      home is ~/.nabu/venvs/stanza (override: --venv or $NABU_STANZA_VENV).
+      Latin's one-time setup: the venv (python + stanza + the la model) is
+      an owner-run bootstrap — docs/manual/silver-lemma-venv.md. The
+      default home is ~/.nabu/venvs/stanza (override: --venv or
+      $NABU_STANZA_VENV).
+
+      Classical Syriac (syc) needs no venv and no model: its worker is the
+      SEDRA form resolver — each token's consonantal form (vowel points
+      and marks stripped) matched exactly against the held SEDRA release
+      (canonical/sedra), the lexeme's headword written as the lemma; a
+      form SEDRA lacks gets none. --ambiguity all (the default) keeps
+      every candidate headword of an ambiguous form, each tagged AMBIG;
+      --ambiguity first keeps the one with the largest SEDRA paradigm.
+      SEDRA is CC BY-NC 4.0, so the lane's records carry license class
+      "nc".
+
+      When the shelf holds other lanes, --index and --index-only project
+      LANGUAGE's lane alone and re-derive the lemma rollup only for the
+      sources that lane names.
 
       Modes:
         nabu lemma-enrich lat --dry-run        census + honest ETA, nothing runs
@@ -42,6 +57,7 @@ module Nabu
         nabu lemma-enrich lat --spot-check 250 the P79-4 gold protocol: sample
                                                gold-annotated passages, score
                                                folded-lemma accuracy per source
+        nabu lemma-enrich syc --index          the SEDRA lane, then project it
     HELP
     option :dry_run, type: :boolean, default: false,
                      desc: "Census the uncovered slice and print the ETA; run nothing"
@@ -60,6 +76,9 @@ module Nabu
                         desc: "Only project the existing shelf into passage_lemmas; run no model"
     option :spot_check, type: :numeric, banner: "N",
                         desc: "Score the model against N gold-annotated passages; writes nothing"
+    option :ambiguity, type: :string, enum: Nabu::SedraLemmaResolver::RULES,
+                       default: Nabu::SedraLemmaResolver::DEFAULT_RULE,
+                       desc: "syc only: keep all candidates of an ambiguous form, or the first"
     def lemma_enrich(language_name)
       config = Nabu::Config.load
       language = Nabu::LemmaEnrich.resolve_language(language_name)
@@ -71,7 +90,7 @@ module Nabu
       admit_long_command!(config, kind: "lemma", scope: language, label: "lemma-enrich") if writes
       if options[:index_only]
         card = Nabu::Ops::LongRuns::CommandCard.open(kind: "lemma", scope: language, local_dir: config.local_dir)
-        lemma_index_only(config, shelf)
+        lemma_index_only(config, shelf, language)
         return card.done!("lemma-enrich #{language} --index-only: the shelf projected into passage_lemmas")
       end
 
@@ -80,7 +99,7 @@ module Nabu
       begin
         enricher = Nabu::LemmaEnrich.new(
           catalog: catalog, fulltext: fulltext, shelf: shelf, language: language,
-          worker_argv: options[:dry_run] ? nil : lemma_worker_argv(language),
+          worker_argv: options[:dry_run] ? nil : lemma_worker_argv(language, config),
           batch_size: options[:batch_size].to_i, shard_size: options[:shard_size].to_i,
           limit: options[:limit]&.to_i, progress: progress_reporter
         )
@@ -90,13 +109,14 @@ module Nabu
         say "silver lemmas (#{language}): #{commas(census.total)} live passages — " \
             "#{commas(census.covered)} covered, #{commas(census.shelved)} shelved, " \
             "#{commas(census.uncovered)} uncovered"
+        rate = Nabu::LemmaEnrich.rate(language).to_i
         say "  estimated #{Nabu::Eta.format_seconds(census.eta_seconds)} single-process " \
-            "at the measured #{Nabu::LemmaEnrich::TRIAL_RATE.to_i} passages/s (P79-4)"
+            "at the measured #{commas(rate)} passages/s"
         return if options[:dry_run]
 
         card = Nabu::Ops::LongRuns::CommandCard.open(
           kind: "lemma", scope: language, local_dir: config.local_dir, price_seconds: census.eta_seconds,
-          price_note: "census: uncovered passages at the measured #{Nabu::LemmaEnrich::TRIAL_RATE.to_i} passages/s"
+          price_note: "census: uncovered passages at the measured #{commas(rate)} passages/s"
         )
         result = enricher.run!
         finish_progress
@@ -112,7 +132,7 @@ module Nabu
         catalog.disconnect
         fulltext.disconnect
       end
-      lemma_index_only(config, shelf) if options[:index]
+      lemma_index_only(config, shelf, language) if options[:index]
       card.done!("#{line}#{' — then the shelf projected' if options[:index]}")
     rescue Nabu::Error => e
       raise Thor::Error, e.message
@@ -324,18 +344,31 @@ module Nabu
 
       # -- lemma-enrich helpers (P84-1) ------------------------------------
 
-      def lemma_worker_argv(language)
-        Nabu::LemmaEnrich.worker_argv(language: language, venv: options[:venv])
+      def lemma_worker_argv(language, config)
+        Nabu::LemmaEnrich.worker_argv(language: language, venv: options[:venv],
+                                      sedra_dir: config.source_workdir("sedra"), rule: options[:ambiguity])
       end
 
       # Project the shelf into passage_lemmas now (tier silver,
       # insert-if-absent, frequencies delta'd) — the same pass every
       # rebuild/sync runs, fired standalone so a finished campaign is
       # searchable without waiting for one.
-      def lemma_index_only(config, shelf)
+      #
+      # When the shelf holds lanes beside LANGUAGE's, the pass is scoped
+      # to that lane alone: its own projection cache file, and the lemma
+      # rollup re-derived only for the sources the lane's records name
+      # (the sync seam, seconds each) — so projecting the small Syriac
+      # lane never re-folds the multi-GB Latin shelf nor re-derives the
+      # whole rollup (~14 min). A shelf holding only LANGUAGE's lane takes
+      # the whole-shelf path, unchanged.
+      def lemma_index_only(config, shelf, language)
         raise Thor::Error, "no local-lemmas shelf at #{shelf.dir} — run a campaign first" \
           if shelf.languages.empty?
+        raise Thor::Error, "the local-lemmas shelf holds no #{language} lane — run a campaign first" \
+          unless shelf.languages.include?(language)
 
+        scoped = shelf.languages != [language]
+        shelf = shelf.lane(language) if scoped
         registry = Nabu::SourceRegistry.load(config.sources_path)
         catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
         fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
@@ -345,9 +378,7 @@ module Nabu
           # this pass resolution+insert only. An UNARMED index (no silver
           # anywhere — the post-rebuild case) gets the bare-table window:
           # indexes drop, the bulk lands, each index rebuilds sorted.
-          cache = Nabu::Store::SilverLemmaCache.new(
-            path: Nabu::Store::SilverLemmaCache.default_path(config)
-          )
+          cache = Nabu::Store::SilverLemmaCache.new(path: lemma_cache_path(config, scoped ? language : nil))
           progress_reporter.stage("silver lemmas: fingerprinting the shelf")
           fingerprint = shelf.fingerprint
           cache.build!(shelf: shelf, progress: progress_reporter) unless cache.valid_for?(fingerprint)
@@ -377,7 +408,14 @@ module Nabu
           catalog.disconnect
           fulltext.disconnect
         end
-        refresh_lemma_rollup(config)
+        scoped ? refresh_lane_rollups(config, shelf, language) : refresh_lemma_rollup(config)
+      end
+
+      # The scoped projection's cache: its own file per lane beside the
+      # whole-shelf one (both disposable, regenerated from the shelf).
+      def lemma_cache_path(config, language)
+        path = Nabu::Store::SilverLemmaCache.default_path(config)
+        language ? path.sub(/\.sqlite3\z/, "-#{language}.sqlite3") : path
       end
 
       # P121-2: the projection just moved silver passage_lemmas rows, so
@@ -387,6 +425,22 @@ module Nabu
         catalog = Nabu::Store.connect(config.catalog_path)
         rows = Nabu::Store::LemmaRollup.refresh_lemmas!(catalog: catalog, fulltext_path: config.fulltext_path)
         say "lemma rollup re-derived: #{commas(rows)} rows"
+      ensure
+        catalog&.disconnect
+      end
+
+      # A lane-scoped projection moved rows only in the passages of the
+      # sources its records name: re-derive those sources' rollups (the
+      # sync seam) instead of the whole table.
+      def refresh_lane_rollups(config, shelf, language)
+        slugs = Set.new
+        shelf.each_record(language: language) { |record| slugs << record.source }
+        catalog = Nabu::Store.connect(config.catalog_path)
+        rows = slugs.sort.sum do |slug|
+          Nabu::Store::LemmaRollup.refresh_source!(catalog: catalog, fulltext_path: config.fulltext_path,
+                                                   slug: slug).lemma_rows
+        end
+        say "lemma rollup re-derived for #{slugs.size} source(s) (#{slugs.sort.join(', ')}): #{commas(rows)} lemma rows"
       ensure
         catalog&.disconnect
       end

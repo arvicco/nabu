@@ -813,7 +813,7 @@ language_notes(id, lang_code, kind[name|family|context|…], body, source,
 
 **The shipped model-driven lanes (P84-1, P93-4).** Two local-model lanes landed after this section was first designed, and both settled the bridge question the same way: ONE Python subprocess per campaign inside an owner-bootstrapped venv (`rake tools:stanza[<lang>]` / `rake tools:embed`), spoken to over a line protocol through `Shell.duplex` — no HTTP sidecar, no per-call spawning, Ruby stays the orchestrator, and the suite drives a fake worker over the identical protocol.
 
-- **Silver lemmatization** (`nabu lemma-enrich`, P84-1; [lemma-enrichment.md](lemma-enrichment.md)): a Stanza tagger fills the passages no gold annotation covers, wave 1 Latin only. Its output is an ACQUISITION — JSONL shards on the `local-lemmas` shelf through `Nabu::LemmaShelf` (§16) — projected into `passage_lemmas` as tier `silver` only on request (`--index`/`--index-only`), never by a rebuild.
+- **Silver lemmatization** (`nabu lemma-enrich`, P84-1; [lemma-enrichment.md](lemma-enrichment.md)): a Stanza tagger fills the passages no gold annotation covers, wave 1 Latin; Classical Syriac's lane runs the SEDRA form resolver instead of a model (§16 shelf five). Its output is an ACQUISITION — JSONL shards on the `local-lemmas` shelf through `Nabu::LemmaShelf` (§16) — projected into `passage_lemmas` as tier `silver` only on request (`--index`/`--index-only`), never by a rebuild.
 - **Silver scansion** (`nabu scan-meter`, P152; §16 shelf eight): a rule-based syllabifier + quantitative scanner (`Nabu::Scansion`, no model, no lexicon) for Greek and Latin dactylic verse — hexameter and elegiac pentameter only — over the lines no gold meter covers. Its verdicts are HEAVY-derived under the cost law — JSONL shards on the `local-meter` shelf through `Nabu::MeterShelf` — and reach the meter layer (`enrichments`, kind `meter`, model `nabu-scan`, payload grade `silver`) only through the owner-armed projection, which then replays in every builder pass. Validated against the held pedecerto/hypotactic gold (§16).
 - **Semantic embeddings** (`nabu embed`, P93-4; [embed.md](embed.md)): `multilingual-e5-base` run locally over the `embed_index: true` literary core into `local/vectors.sqlite3` — the time-heavy instance store whose lifecycle §5 describes (keyed `(model, urn)` + text sha, rebuild-proof, delta-only). Same-language retrieval only; the gloss-vector half of the original design was not built.
 
@@ -3345,6 +3345,27 @@ quarantines loudly at sync/rebuild — and the gold spot-check
 (`lemma-enrich --spot-check N`, the P79-4 protocol: LCS token alignment on
 folded surface forms, folded-lemma agreement per source) guards the model
 against drift.
+
+The shelf's second lane is Classical Syriac (`lemma-enrich syc`), and its
+worker is no model: `script/sedra_lemma_worker.rb` speaks the same line
+protocol over `Nabu::SedraLemmaResolver`, an exact match of each token's
+consonantal form (the search fold: vowel points, seyame and other marks
+stripped) against the 65,000 word forms of the held SEDRA release
+(`canonical/sedra`), answering the lexeme's headword — so a silver lemma
+folds to the very headword `nabu define` looks up. A form SEDRA lacks keeps
+its token with no lemma; a form with several candidate headwords keeps all
+of them, each token tagged `AMBIG` (`--ambiguity first` keeps the one with
+the largest SEDRA paradigm instead); a token carrying seyame is matched
+first against SEDRA's seyame forms. Unlike the model lanes this output is
+cheap to re-derive (about two minutes for the whole language), but it rides
+the same shelf and the same owner-word projection so that one lane machine
+serves every silver lemma; its records carry `license_class: "nc"` (SEDRA is
+CC BY-NC 4.0), the one record field a model lane leaves unset (the shelf's
+own class). Hand-checked annotation wins by the insert-if-absent rule: a
+passage that gains gold rows is skipped by the projection. When the shelf
+holds several lanes, `--index`/`--index-only` project the named lane alone
+(`LemmaShelf#lane`, a per-lane cache file beside the whole-shelf one) and
+re-derive the lemma rollup only for the sources that lane names.
 
 **Shelf six: `local/shelves/local-dates/` (P122-1)** — the silver-lemma
 mold at DOCUMENT grain: model- or tool-emitted date ESTIMATES, which cost

@@ -222,4 +222,97 @@ class LemmaEnrichTest < Minitest::Test
     assert_equal 1, row[:folded_hits]
     assert_in_delta 50.0, row[:accuracy], 0.01
   end
+
+  # -- the Classical Syriac lane: the SEDRA form resolver as its worker ----
+
+  SEDRA_FIXTURE = File.expand_path("fixtures/sedra-lemmas", __dir__)
+
+  def syc_enricher(rule: "all", **)
+    Nabu::LemmaEnrich.new(
+      catalog: @catalog, fulltext: @fulltext, shelf: @shelf, language: "syc",
+      worker_argv: Nabu::LemmaEnrich.worker_argv(language: "syc", sedra_dir: SEDRA_FIXTURE, rule: rule), **
+    )
+  end
+
+  def syc_records
+    records = []
+    @shelf.each_record(language: "syc") { |r| records << r }
+    records
+  end
+
+  def test_syriac_aliases_resolve_to_the_syc_lane
+    assert_equal "syc", Nabu::LemmaEnrich.resolve_language("syriac")
+    assert_equal "syc", Nabu::LemmaEnrich.resolve_language("syc")
+  end
+
+  def test_the_syc_worker_is_the_sedra_resolver_script_not_a_venv
+    argv = Nabu::LemmaEnrich.worker_argv(language: "syc", sedra_dir: SEDRA_FIXTURE)
+    assert_equal RbConfig.ruby, argv.first
+    assert_equal Nabu::LemmaEnrich::SEDRA_WORKER, argv[1]
+    assert_equal ["--sedra-dir", SEDRA_FIXTURE, "--rule", "all"], argv.drop(2)
+    error = assert_raises(Nabu::Error) do
+      Nabu::LemmaEnrich.worker_argv(language: "syc", sedra_dir: File.join(@tmpdir, "absent"))
+    end
+    assert_match(/sedra/, error.message)
+  end
+
+  def test_the_syc_census_prices_at_the_lane_s_own_rate
+    make_passage(urn: "urn:d:1:1", text: "ܡܢ", sequence: 0, language: "syc")
+    Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+    census = syc_enricher.census
+    assert_equal 1, census.uncovered
+    assert_in_delta 1.0 / Nabu::LemmaEnrich.rate("syc"), census.eta_seconds, 1e-9
+    assert_operator Nabu::LemmaEnrich.rate("syc"), :>, Nabu::LemmaEnrich.rate("lat")
+  end
+
+  def test_the_syc_run_shelves_sedra_lemmas_with_their_provenance_and_licence_class
+    make_passage(urn: "urn:d:1:1", sequence: 0, language: "syc",
+                 text: "ܘܐܣܩܘ ܡܢ ܚܡܝܥܐ ܬܘܕܝܬܐ ܘܢܕܘܪܘ ܢܕܪ̈ܐ ܘܫܠܡܘ ܡܛܠ ܕܗܟܢܐ ܪܚܡܬܘܢ ܒܢ̈ܝ ܐܝܣܪܐܝܠ ܐܡܪ ܡܪܝܐ")
+    make_passage(urn: "urn:d:1:2", text: "ܒܢܝ", sequence: 1, language: "syc")
+    make_passage(urn: "urn:d:1:3", text: "܀ 5", sequence: 2, language: "syc") # no token: empty
+    make_passage(urn: "urn:d:1:4", text: "verba", sequence: 3) # another lane's passage
+    Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+
+    result = syc_enricher.run!
+    assert_equal 2, result.processed
+    assert_equal 1, result.skipped_empty
+    assert_equal "sedra", result.model
+    assert_equal "5.0", result.model_version
+    assert_equal "syc:consonantal-exact-all", result.package
+    verse, ambiguous = syc_records
+    assert_equal "nc", verse.license_class, "the layer carries SEDRA's licence class (CC BY-NC 4.0)"
+    assert_equal 14, verse.tokens.size
+    assert_equal ["ܘܢܕܘܪܘ", nil, "X"], verse.tokens[4], "a form SEDRA lacks keeps no lemma"
+    assert_equal [%w[ܒܢܝ ܒܪܐ AMBIG], %w[ܒܢܝ ܒܢܝ AMBIG]], ambiguous.tokens
+    assert_equal "nc", @shelf.state(language: "syc")["license_class"]
+    assert_empty shelf_records, "nothing lands in the Latin lane"
+  end
+
+  def test_the_first_rule_is_named_in_the_package
+    make_passage(urn: "urn:d:1:1", text: "ܒܢܝ", sequence: 0, language: "syc")
+    Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+
+    result = syc_enricher(rule: "first").run!
+    assert_equal "syc:consonantal-exact-first", result.package
+    assert_equal [%w[ܒܢܝ ܒܪܐ AMBIG]], syc_records.first.tokens
+  end
+
+  # The shelved syc lane projects through the unchanged silver indexer:
+  # one row per (passage, folded lemma), the ambiguous candidates each a
+  # row, a lemma-less token none — and a lane-scoped view leaves the other
+  # lanes' records alone.
+  def test_the_syc_lane_projects_into_silver_passage_lemmas
+    verse = make_passage(urn: "urn:d:1:1", text: "ܡܢ ܒܢܝ ܘܢܕܘܪܘ", sequence: 0, language: "syc")
+    make_passage(urn: "urn:d:1:2", text: "verba", sequence: 1)
+    Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+    syc_enricher.run!
+    enricher.run!
+
+    result = Nabu::Store::SilverLemmaIndexer.apply!(catalog: @catalog, fulltext: @fulltext,
+                                                    shelf: @shelf.lane("syc"))
+    assert_equal 1, result.passages_indexed
+    rows = @fulltext[Nabu::Store::Indexer::LEMMA_TABLE].where(tier: "silver").all
+    assert_equal [verse.id], rows.map { |r| r[:passage_id] }.uniq
+    assert_equal %w[ܒܢܝ ܒܪܐ ܡܢ], rows.map { |r| r[:lemma_raw] }.sort
+  end
 end

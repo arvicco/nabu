@@ -22,7 +22,10 @@ module Nabu
     # texts the catalog already holds under their own licenses — the shelf
     # itself carries no upstream text, so class "open" (the local-notes
     # argument); every RENDER of a silver lemma happens beside its passage
-    # and inherits that passage's own license handling.
+    # and inherits that passage's own license handling. One exception is
+    # recorded per record: a lane whose lemmas come from a licensed
+    # resource rather than a local model (the Classical Syriac lane, SEDRA,
+    # CC BY-NC 4.0) stamps its records `license_class: "nc"`.
     class LocalLemmas < Adapter
       MANIFEST = Nabu::SourceManifest.new(
         id: LemmaShelf::SLUG,

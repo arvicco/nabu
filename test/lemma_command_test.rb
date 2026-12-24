@@ -164,6 +164,56 @@ class LemmaCommandTest < Minitest::Test
     end
   end
 
+  # A shelf holding another lane beside the named one: the projection is
+  # scoped to the named lane (its own cache file, the other lane's records
+  # untouched) and the rollup re-derives only for the sources the lane names.
+  def test_lemma_enrich_index_only_scopes_to_the_named_lane_when_the_shelf_holds_others
+    with_rollup_corpus do |config|
+      shelf = Nabu::LemmaShelf.new(dir: Nabu::LemmaShelf.dir(config))
+      shelf.append_batch!(language: "lat", records: [
+                            Nabu::LemmaShelf::Record.new(
+                              urn: "urn:t:plain:1", language: "lat", source: "proiel",
+                              model: "stanza", model_version: "1.14.0", package: "la:ittb",
+                              tokens: [%w[hostes hostis NOUN]], generated_at: "2026-10-12T00:00:00Z"
+                            )
+                          ])
+      shelf.append_batch!(language: "syc", records: [
+                            Nabu::LemmaShelf::Record.new(
+                              urn: "urn:nabu:peshitta:am:4.5", language: "syc", source: "peshitta",
+                              model: "sedra", model_version: "5.0", package: "syc:consonantal-exact-all",
+                              tokens: [%w[ܡܢ ܡܢ X]], generated_at: "2026-12-24T00:00:00Z",
+                              license_class: "nc"
+                            )
+                          ])
+      out, _err, status = with_config(config) { run_cli(%w[lemma-enrich lat --index-only]) }
+      assert_nil status
+      assert_match(/lemma rollup re-derived for 1 source\(s\) \(proiel\): \d+ lemma rows/, out)
+      assert_match(/indexed 1 passages/, out, "the syc lane's record is not part of the pass")
+      cache = File.join(config.local_dir, "cache", "silver-lemmas-lat.sqlite3")
+      assert_path_exists cache, "the scoped pass keeps its own cache file"
+      db = Nabu::Store.connect(config.catalog_path)
+      silver = db[:lemma_rollup].where(lemma: "hostis", grade: "silver").sum(:occurrences)
+      db.disconnect
+      assert_equal 2, silver
+    end
+  end
+
+  def test_lemma_enrich_index_only_refuses_a_lane_the_shelf_lacks
+    with_rollup_corpus do |config|
+      shelf = Nabu::LemmaShelf.new(dir: Nabu::LemmaShelf.dir(config))
+      shelf.append_batch!(language: "lat", records: [
+                            Nabu::LemmaShelf::Record.new(
+                              urn: "urn:t:plain:1", language: "lat", source: "proiel",
+                              model: "stanza", model_version: "1.14.0", package: "la:ittb",
+                              tokens: [%w[hostes hostis NOUN]], generated_at: "2026-10-12T00:00:00Z"
+                            )
+                          ])
+      _out, err, status = with_config(config) { run_cli(%w[lemma-enrich syc --index-only]) }
+      assert_equal 1, status
+      assert_match(/holds no syc lane/, err)
+    end
+  end
+
   # -- nabu language --curve / --mixing --------------------------------------------
 
   def test_lang_curve_draws_documents_and_passages_per_century

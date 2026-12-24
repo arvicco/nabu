@@ -129,4 +129,51 @@ class LemmaShelfTest < Minitest::Test
     json = JSON.generate(r.to_h)
     assert_equal r, Nabu::LemmaShelf::Record.from_h(JSON.parse(json))
   end
+
+  # A lane whose lemmas come from a licensed resource (the SEDRA lane,
+  # CC BY-NC 4.0) carries that licence class on every record; a record
+  # without one (the model lanes) writes no key, so older shards and the
+  # model lanes' bytes are unchanged.
+  def test_a_record_carries_an_optional_license_class
+    with_shelf do |shelf|
+      plain = record
+      refute plain.to_h.key?("license_class"), "no class, no key"
+      licensed = record(urn: "urn:nabu:edr:edr000002:t").with(license_class: "nc")
+      shelf.append_batch!(language: "lat", records: [plain, licensed])
+      read = []
+      shelf.each_record(language: "lat") { |r| read << r }
+      assert_equal [nil, "nc"], read.map(&:license_class)
+    end
+  end
+
+  def test_append_batch_refuses_an_unknown_license_class
+    with_shelf do |shelf|
+      error = assert_raises(Nabu::LemmaShelf::Error) do
+        shelf.append_batch!(language: "lat", records: [record.with(license_class: "free")])
+      end
+      assert_match(/license class/, error.message)
+    end
+  end
+
+  # A lane view: the same shelf seen through one language — what a
+  # lane-scoped projection reads (languages, records, fingerprint).
+  def test_lane_scopes_languages_and_fingerprint_to_one_lane
+    with_shelf do |shelf|
+      shelf.append_batch!(language: "lat", records: [record])
+      syc = Nabu::LemmaShelf::Record.new(
+        urn: "urn:nabu:peshitta:am:4.5", language: "syc", source: "peshitta", model: "sedra",
+        model_version: "5.0", package: "syc:consonantal-exact-all",
+        tokens: [%w[ܡܢ ܡܢ X]], generated_at: "2026-12-24T00:00:00Z", license_class: "nc"
+      )
+      shelf.append_batch!(language: "syc", records: [syc])
+      lane = shelf.lane("syc")
+      assert_equal %w[syc], lane.languages
+      assert_equal %w[lat syc], shelf.languages
+      refute_equal shelf.fingerprint, lane.fingerprint
+      before = lane.fingerprint
+      shelf.append_batch!(language: "lat", records: [record(urn: "urn:nabu:edr:edr000002:t")])
+      assert_equal before, lane.fingerprint, "another lane's growth leaves this lane's fingerprint alone"
+      assert_empty shelf.lane("grc").languages
+    end
+  end
 end

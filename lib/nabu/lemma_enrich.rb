@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 require "json"
+require "rbconfig"
 require "time"
 require_relative "errors"
 require_relative "shell"
 require_relative "lemma_shelf"
+require_relative "sedra_lemma_resolver"
 require_relative "store/indexer"
 
 module Nabu
@@ -33,17 +35,31 @@ module Nabu
   #
   # The suite never runs the model: tests speak the identical protocol to
   # test/fixtures/lemma/fake_worker.rb.
+  #
+  # The Classical Syriac lane's worker is no model but the SEDRA form
+  # resolver (script/sedra_lemma_worker.rb over Nabu::SedraLemmaResolver),
+  # spoken to over the same protocol; its ready line announces the
+  # licence class its records carry.
   class LemmaEnrich
-    # Wave-1 lanes (P79-4 verdict): Latin only. grc is measured and
-    # planned but deliberately NOT wired yet — one gold-measurable wave at
-    # a time.
-    LANGUAGES = {
-      "lat" => { stanza_lang: "la", aliases: %w[la latin] }
-    }.freeze
-
     # The P79-4 measured single-process rate (passages/s, Apple Silicon
     # CPU) — the census ETA's basis until this box records its own.
     TRIAL_RATE = 72.0
+
+    # The lanes. Latin (P79-4 verdict) runs the venv's Stanza model; grc
+    # is measured and planned but deliberately NOT wired yet — one
+    # gold-measurable wave at a time. Classical Syriac runs the SEDRA form
+    # resolver (script/sedra_lemma_worker.rb, Nabu::SedraLemmaResolver):
+    # no model, an exact match against the held SEDRA release, whose
+    # licence class the records carry. +rate+ is each lane's measured
+    # passages/s — syc's from a read-only pass over all 227,940 held
+    # Syriac passages on this box (2026-12-24: 3,001/s resolve + read;
+    # priced at 2,000/s for the protocol and shard writes).
+    LANGUAGES = {
+      "lat" => { worker: :stanza, stanza_lang: "la", aliases: %w[la latin], rate: TRIAL_RATE },
+      "syc" => { worker: :sedra, aliases: %w[syriac syr], rate: 2_000.0 }
+    }.freeze
+
+    SEDRA_WORKER = File.expand_path("../../script/sedra_lemma_worker.rb", __dir__)
 
     DEFAULT_BATCH = 100    # passages per worker request
     DEFAULT_SHARD = 2_000  # records per shelf shard (≈28s of compute)
@@ -80,10 +96,20 @@ module Nabu
       raise Nabu::Error, "no silver-lemma lane for #{name.inspect} — wave-1 supports #{supported.join('; ')}"
     end
 
-    # The real worker's argv for the CLI: the owner-bootstrapped venv
-    # (docs/manual/silver-lemma-venv.md — a ONE-time human step; models
-    # pre-fetched, so the worker itself never touches the network).
-    def self.worker_argv(language:, venv: nil)
+    # The lane's measured rate (passages/s) — the census ETA's basis.
+    def self.rate(language)
+      LANGUAGES.fetch(language).fetch(:rate)
+    end
+
+    # The real worker's argv for the CLI. A Stanza lane: the
+    # owner-bootstrapped venv (docs/manual/silver-lemma-venv.md — a
+    # ONE-time human step; models pre-fetched, so the worker itself never
+    # touches the network). The SEDRA lane: this Ruby, the resolver
+    # script, the held release (+sedra_dir+, canonical/sedra) and the
+    # ambiguity +rule+ (SedraLemmaResolver::RULES).
+    def self.worker_argv(language:, venv: nil, sedra_dir: nil, rule: nil)
+      return sedra_worker_argv(sedra_dir, rule) if LANGUAGES.fetch(language)[:worker] == :sedra
+
       venv ||= ENV.fetch("NABU_STANZA_VENV", DEFAULT_VENV)
       python = File.join(venv, "bin", "python")
       unless File.executable?(python)
@@ -94,6 +120,18 @@ module Nabu
        "--lang", LANGUAGES.fetch(language)[:stanza_lang],
        "--model-dir", File.join(venv, "models")]
     end
+
+    def self.sedra_worker_argv(sedra_dir, rule)
+      rule ||= SedraLemmaResolver::DEFAULT_RULE
+      words = File.join(sedra_dir.to_s, SedraLemmaResolver::WORDS_FILE)
+      raise Nabu::Error, "no SEDRA release at #{sedra_dir} (#{words} missing) — sync the sedra source first" \
+        unless File.file?(words)
+      raise Nabu::Error, "unknown ambiguity rule #{rule.inspect} (#{SedraLemmaResolver::RULES.join(', ')})" \
+        unless SedraLemmaResolver::RULES.include?(rule)
+
+      [RbConfig.ruby, SEDRA_WORKER, "--sedra-dir", sedra_dir, "--rule", rule]
+    end
+    private_class_method :sedra_worker_argv
 
     def initialize(catalog:, fulltext:, shelf:, language:, worker_argv:,
                    batch_size: DEFAULT_BATCH, shard_size: DEFAULT_SHARD,
@@ -121,7 +159,7 @@ module Nabu
       uncovered = [total - covered.size - shelved.size, 0].max
       Census.new(language: @language, total: total, covered: covered.size,
                  shelved: shelved.size, uncovered: uncovered,
-                 eta_seconds: uncovered / TRIAL_RATE)
+                 eta_seconds: uncovered / self.class.rate(@language))
     end
 
     # The campaign: worker up, stream the uncovered slice, shelve in
@@ -284,6 +322,9 @@ module Nabu
       @model_version = ready.fetch("version", "unknown")
       lemma_model = ready["lemma_model"].to_s
       @package = "#{ready.fetch('lang', @language)}:#{lemma_model.empty? ? 'default' : lemma_model}"
+      # A lane drawn from a licensed resource announces its class (the
+      # SEDRA worker: "nc"); the model lanes announce none.
+      @license_class = ready["license_class"]
     end
 
     def request!(worker, texts)
@@ -325,7 +366,7 @@ module Nabu
         @pending << LemmaShelf::Record.new(
           urn: row[:urn], language: @language, source: row[:slug],
           model: @model, model_version: @model_version, package: @package,
-          tokens: tokens, generated_at: now
+          tokens: tokens, generated_at: now, license_class: @license_class
         )
         @counts[:processed] += 1
       end
@@ -341,13 +382,13 @@ module Nabu
       @shelf.append_batch!(language: @language, records: @pending)
       @shards_written += 1
       @pending = []
-      @shelf.write_state!(language: @language, payload: {
-                            "state_schema" => STATE_SCHEMA, "language" => @language,
-                            "checkpoint_passage_id" => @considered,
-                            "updated_at" => Time.now.utc.iso8601,
-                            "model" => @model, "model_version" => @model_version,
-                            "package" => @package
-                          })
+      state = { "state_schema" => STATE_SCHEMA, "language" => @language,
+                "checkpoint_passage_id" => @considered,
+                "updated_at" => Time.now.utc.iso8601,
+                "model" => @model, "model_version" => @model_version,
+                "package" => @package }
+      state["license_class"] = @license_class if @license_class
+      @shelf.write_state!(language: @language, payload: state)
     end
 
     # -- spot-check internals ------------------------------------------------
