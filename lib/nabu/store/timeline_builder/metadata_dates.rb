@@ -313,6 +313,8 @@ module Nabu
           "etcbc-targum" => :place_only, # P153: the Genizah texts' findspot ("Cairo Genizah");
           #                                no date field upstream (edition years ride
           #                                base_edition, never a date)
+          "etrulab" => :place_only, # no date upstream ("Not specified" on every record); place =
+          #                           the origPlace find region as the record states it
           "evans-tcp" => :structured, # the BIBLFULL imprint envelope (the eebo-tcp lane)
           "extrabiblical" => :work_era, # each ETCBC book's attributed era (config/work_eras.yml,
           #                               keyed on metadata "book"); place = the find-site hash
