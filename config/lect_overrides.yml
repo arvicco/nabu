@@ -1054,3 +1054,19 @@ sources:
     # (band 1575–1800; every kw piece is dated 1660–1790, inside it). Tier
     # certain: the source is the stage's own named consumer.
     kw: { lect: "kw:late", tier: certain }
+  hmml-reading-room:
+    # The vHMML catalogue's Turkish Garshuni items (Turkish in Syriac script,
+    # the Turkish-speaking Syriac Christians of south-eastern Anatolia,
+    # northern Syria and Iraq) are tagged by the adapter from each part's
+    # date against the alphabet law of 1928, as the registry's tr note
+    # rules: ota-Syrc (wholly up to 1928) is Ottoman Turkish in Syriac
+    # script, tr-Syrc (wholly after) Turkish in Syriac script — the script
+    # on the ~ axis, the ara-Syrc → ara~syrc codemap shape. Tier certain:
+    # the catalogue item is the tr note's named consumer. The rest of the
+    # catalogue resolves through the codemap: syc, gez, amh, ara (→ ar),
+    # ara-Syrc (→ ara~syrc), ota and tr bare; the cataloguer's language is
+    # the claim (an item catalogued Syriac whose incipit reads as Garshuni
+    # stays syc, declared coarse); Neo-Aramaic, Kurdish Garshuni and the
+    # straddling Turkish Garshuni skip by rule, named per document.
+    ota-Syrc: { lect: "ota~syrc", tier: certain }
+    tr-Syrc: { lect: "tr~syrc", tier: certain }

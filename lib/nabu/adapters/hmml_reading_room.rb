@@ -63,9 +63,13 @@ module Nabu
     # An incipit's language is its item's first catalogued language that
     # maps (LANGUAGES) AND fits the incipit's script: Syriac → syc, Ge'ez
     # → gez, Amharic → amh, Arabic Garshuni → ara-Syrc (Arabic in Syriac
-    # script), Arabic → ara. Anything else — Neo-Aramaic (no registry
-    # anchor yet), Turkish Garshuni, Latin-script incipits — skips by
-    # rule, named in the document's skipped_incipits. The cataloguer's
+    # script), Arabic → ara, Turkish (Ottoman) → ota, Turkish → tr (in
+    # Latin script), and Turkish Garshuni by its part's date: up to 1928
+    # ota-Syrc, after it tr-Syrc (lect_overrides.yml puts both on the
+    # registry's ota~syrc and tr~syrc). Anything else — Neo-Aramaic (no
+    # registry anchor yet), Turkish Garshuni of a part straddling 1928 or
+    # undated, other Latin-script incipits — skips by rule, named in the
+    # document's skipped_incipits. The cataloguer's
     # language is the claim: an item catalogued Syriac whose incipit
     # reads as Garshuni stays syc (declared coarse).
     #
@@ -103,10 +107,18 @@ module Nabu
       # Catalogued language → tag, with the script its incipit must show.
       LANGUAGES = {
         "Syriac" => ["syc", :syriac], "Ge'ez" => ["gez", :ethiopic], "Amharic" => ["amh", :ethiopic],
-        "Arabic Garshuni" => ["ara-Syrc", :syriac], "Arabic" => ["ara", :arabic]
+        "Arabic Garshuni" => ["ara-Syrc", :syriac], "Arabic" => ["ara", :arabic],
+        "Turkish (Ottoman)" => ["ota", :arabic], "Turkish" => ["tr", :latin]
       }.freeze
       WRITING_SYSTEM_FALLBACK = { "Syriac" => "syc", "Ethiopic" => "gez" }.freeze
-      SCRIPTS = { syriac: /\p{Syriac}/, ethiopic: /\p{Ethiopic}/, arabic: /\p{Arabic}/ }.freeze
+      SCRIPTS = { syriac: /\p{Syriac}/, ethiopic: /\p{Ethiopic}/, arabic: /\p{Arabic}/, latin: /\p{Latin}/ }.freeze
+
+      # Turkish Garshuni is tagged by its part's date against the Latin-script
+      # law of 1 November 1928 (the registry's tr note): a part wholly up to
+      # 1928 is Ottoman in Syriac script, one wholly after it Turkish in
+      # Syriac script; a straddling or undated part claims neither.
+      TURKISH_GARSHUNI = "Turkish Garshuni"
+      ALPHABET_LAW_YEAR = 1928
 
       # A year a manuscript catalogue can honestly carry.
       PLAUSIBLE_YEARS = (-3000..2100)
@@ -222,6 +234,29 @@ module Nabu
 
       def self.language_names(item) = Array(item["languages"]).filter_map { |l| l["name"] }
 
+      # The tag of an incipit from its item's catalogued language names (the
+      # first that maps and fits the incipit's script) and its part's years.
+      def self.incipit_tag(names, incipit, from:, to:)
+        names.each do |name|
+          tag = name == TURKISH_GARSHUNI ? turkish_garshuni_tag(incipit, from, to) : mapped_tag(name, incipit)
+          return tag if tag
+        end
+        nil
+      end
+
+      private_class_method def self.mapped_tag(name, incipit)
+        tag, script = LANGUAGES[name]
+        tag if tag && incipit.match?(SCRIPTS.fetch(script))
+      end
+
+      private_class_method def self.turkish_garshuni_tag(incipit, from, to)
+        return nil unless incipit.match?(SCRIPTS.fetch(:syriac))
+        return "ota-Syrc" if to.is_a?(Integer) && to <= ALPHABET_LAW_YEAR
+        return "tr-Syrc" if from.is_a?(Integer) && from > ALPHABET_LAW_YEAR
+
+        nil
+      end
+
       private
 
       def records_path(workdir) = File.join(workdir, SCOPE_DIR, RECORDS)
@@ -286,7 +321,7 @@ module Nabu
             next if incipit.empty?
 
             cite = cites.fetch([pi, ii])
-            language = incipit_language(item, incipit)
+            language = incipit_language(item, incipit, part)
             if language.nil?
               skipped << { "item" => cite, "languages" => self.class.language_names(item),
                            "reason" => "no lect mapping for the item's language" }
@@ -317,12 +352,9 @@ module Nabu
         end
       end
 
-      def incipit_language(item, incipit)
-        self.class.language_names(item).each do |name|
-          tag, script = LANGUAGES[name]
-          return tag if tag && incipit.match?(SCRIPTS.fetch(script))
-        end
-        nil
+      def incipit_language(item, incipit, part)
+        from, to, = part_bounds(part)
+        self.class.incipit_tag(self.class.language_names(item), incipit, from: from, to: to)
       end
 
       def document_language(record, parts, passages)
