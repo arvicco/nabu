@@ -30,29 +30,37 @@ reader's-eye map of the whole collection.
 ### How do I try it in minutes?
 
 Clone the repository, run `bundle install`, then `bin/nabu quickstart` —
-one command that syncs a curated four-source starter shelf (about 690 MB
-on disk, measured 2026-07-13) and prints the first commands to try:
+one command that syncs a curated four-source starter shelf
+({{ site.data.sources.disk.starter_display }} on disk, measured
+{{ site.data.sources.as_of }}) and prints the first commands to try:
 a Gospel verse aligned across seven witnesses, search by dictionary
 lemma, and a full LSJ entry with resolved citations. The complete
 walkthrough is [Quickstart]({{ '/quickstart/' | relative_url }}).
 
 ### What does it need?
 
-Ruby 3.3 or newer, git, and disk space: about 1 GB covers the starter
-shelf (canonical files plus derived databases), while the full library
-occupies roughly 120 GB canonical plus 163 GB of derived databases on the
-reference machine (measured 2026-10-13) — growth is entirely at your
-discretion, shelf by shelf. There are no cloud requirements at runtime
+Ruby 3.3 or newer, git, and disk space: the starter shelf measures
+{{ site.data.sources.disk.starter_display }}, and the databases derived
+from it add roughly half that again, while the full library occupies
+roughly {{ site.data.sources.disk.canonical_display }} canonical plus
+{{ site.data.sources.disk.derived_display }} of derived databases on the
+reference machine (measured {{ site.data.sources.as_of }}) — growth is
+entirely at your discretion, shelf by shelf. There are no cloud requirements at runtime
 and the dependency set is deliberately small. Details and per-shelf
 sizes are on [Quickstart]({{ '/quickstart/' | relative_url }}).
 
 ### Which platforms does it run on?
 
-macOS (Apple Silicon) is the development platform, and the honest answer
-is that no other platform is exercised. Nothing in the core is known to
-be Mac-specific — it is plain Ruby, git, and SQLite — but Linux and
-Windows users should expect to be the first to try. A report either way
-is welcome as a [GitHub issue](https://github.com/arvicco/nabu/issues).
+macOS (Apple Silicon) is the development platform. Windows is checked
+by machine: a workflow installs Nabu on a fresh Windows machine and runs
+a first sync and search for every proposed change to the code, and the
+steps it runs are written out under
+[On Windows]({{ '/quickstart/' | relative_url }}#on-windows), a few
+sources whose file names Windows cannot create excepted. Nothing in the
+core is known to be Mac-specific — it is plain Ruby, git, and SQLite —
+but Linux is not exercised, and its users should expect to be the first
+to try. A report either way is welcome as a
+[GitHub issue](https://github.com/arvicco/nabu/issues).
 
 ### Does it work offline?
 
@@ -109,7 +117,11 @@ National Diet Library's classical stacks, Tibetan, the inscriptions of
 Southeast Asia and the Balinese lontars, Old English and the wider Germanic shelves (Old Norse,
 Old Saxon, Middle High German, Old Dutch, Old Swedish, the runestones,
 and German print), the Slavic shelves from Old Church Slavonic to the
-Balkan oral epic, Celtic, the Middle Iranian, Turkic and Mongolic
+Balkan oral epic, Celtic, French from Roland to the Encyclopédie
+(parsed and lemmatized), the Uralic languages from the Old Hungarian
+codices and the Finnic and Estonian runosongs to the Sámi and Samoyedic
+record, the modern documentation of language isolates, the Middle
+Iranian, Turkic and Mongolic
 manuscripts of the Silk Road, the colonial record of the indigenous
 Americas, biblical editions, and a reference shelf of {{ census.dictionary_shelves }}
 dictionary shelves. The
@@ -242,8 +254,10 @@ lookup, the etymology walk, intertext — to clients such as Claude Code
 and Claude Desktop. The surface is structurally read-only (the SQLite
 engine itself is opened read-only), and every passage in every response
 carries its URN, language, and license class, so an assistant can quote
-and cite but never alter or launder a text. Registration recipes and
-the tool reference are in
+and cite but never alter or launder a text. The tools, and a demo
+server to try in one command, are on the
+[MCP page]({{ '/mcp/' | relative_url }}); the registration recipes for
+your own library are in
 [docs/mcp.md](https://github.com/arvicco/nabu/blob/main/docs/mcp.md).
 
 ### Which content is excluded from AI serving, and why?
@@ -253,7 +267,9 @@ MCP tool by default — they never appear in search results and retrieval
 withholds them — because material held under scholarly-use or
 no-derivatives grants (the Freising Manuscripts edition, for instance)
 should not surface casually in a conversation. A caller who understands
-and will honor the terms can opt in per call. The stance is specified in
+and will honor the terms can opt in per call. The tools are listed on
+the [MCP page]({{ '/mcp/' | relative_url }}), and the stance is
+specified in
 [docs/mcp.md](https://github.com/arvicco/nabu/blob/main/docs/mcp.md);
 the classes themselves are explained on
 [Sources]({{ '/sources/' | relative_url }}).
@@ -295,12 +311,18 @@ https://arvicco.github.io/nabu (repository:
 version tag or commit hash where precision matters. Each release carries a
 version DOI on Zenodo, and the concept DOI
 [10.5281/zenodo.21361956](https://doi.org/10.5281/zenodo.21361956) always
-resolves to the latest (v1.6.0, September 2026, as of this writing; v1.0.0
+resolves to the latest release (v{{ site.data.mcp.version }} at the
+last refresh of this site; v1.0.0
 is [10.5281/zenodo.21361957](https://doi.org/10.5281/zenodo.21361957)).
 Texts you quote *from* the library should be
 cited to their upstream editions, which every passage's URN and license
 label identify — see
-[Sources]({{ '/sources/' | relative_url }}).
+[Sources]({{ '/sources/' | relative_url }}). `nabu cite URN` prints that
+citation for any passage or document: the author and title, the source
+with its own licence wording and credit line, the upstream revision, a
+hash of the text and the library state it came from, as plain text,
+BibTeX or CSL-JSON (see
+[Tools]({{ '/tools/' | relative_url }}#reading-and-citing)).
 
 ### Who maintains it?
 
