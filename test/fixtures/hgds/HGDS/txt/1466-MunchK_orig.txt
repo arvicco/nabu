@@ -1,0 +1,98 @@
+# ID: histcorp-hungarian-hgds-1466-MunchK_orig
+# author: 
+# pseudonym: 
+# translator: 
+# title: Munich Codex
+# subtitle: 
+# originalTitle: 
+# manuscriptDate: 
+# originDate: 
+# retrieveDate: 2017-02-03
+# sourceDescription: A Müncheni Kódex 1466-ból [The Munich Codex from 1466]. Kritikai szövegkiadás a latin megfelelővel együtt [Critical edition with its corresponding Latin translation], szerk.: NYÍRI Antal, Budapest, Akadémiai, 1971. (Codices Hungarici, 7.) (http://mek.oszk.hu/08800/08897). 
+# genre: codices
+# subgenre: 
+# location: 
+# language: hu
+# languageVariety: 
+# codeswitching: 
+# originalLanguage: 
+# manuscript: 
+# manuscriptChapter: 
+# manuscriptPages: 
+# printer: 
+# printedVolume: 
+# printedIssue: 
+# printedPages: 
+# printedDate: 1466
+# editor: 
+# publisher: 
+# digitisationMethod: 
+# transcriptionPrinciples: Both the original orthographic forms and the normalized versions are split into sentences, and available in a plain text format. The morphologically annotated version of the codex is also available in the CoNLL-U format, in which word lines contain the annotation of a word/token in 10 fields separated by single tab characters, and blank lines mark sentence boundaries.
+# transcriber: 
+# retrievedFrom: Hungarian Generative Diachronic Syntax (http://omagyarkorpusz.nytud.hu/en-codices.html)
+# retrieveFormat: 
+# annotation: 
+# annotationMethod: 
+# words: 72,406
+# sentences: 180
+# sentenceOrder: original
+# URL: 
+# cite: 
+# availability: free, please cite Eszter Simon: Corpus building from Old Hungarian codices. In: Katalin É. Kiss (ed.): The Evolution of Functional Left Peripheries in Hungarian Syntax. Oxford University Press. 
+
+
+{8ra} IEſus criſtus dauid fia abracham fia ʒulètètenec ko̗ńuo̗ 
+Abracham ke· ʒu̇le iſaakot / Iſaac ke· ʒule iacobot  Iacob ke· ʒule iudaſt ⁊ o̗ attafiait 
+Iudas ke· ʒu̇le phaꝛeſt / ⁊ Ʒaramot thamaꝛtol /
+Phares ke· ʒu̇le Eʒromot  Eʒꝛom ke· ʒule Aramot 
+Aram ke· ʒule Aminadabot  Aminadab ke· ʒu̇le Naaſſont  Naaſſon ke· ʒu̇le Salmont 
+Salmon ke· ʒu̇le Booʒt rabtol 
+Booʒ ke· ʒu̇le Obethet ruttol 
+Obeth ke· ʒu̇le Ieſſet  Ieſſe ke· ʒu̇le dauid kiralt /
+Dauid kiralʼ ke· ʒu̇le Salamont attol  ki vala vriaſe 
+Salamon ke· ʒu̇le robouamot  Robouam ke· ʒule Abiaſt  Abias ke· ʒu̇le Aʒaat 
+Aʒa ke· ʒu̇le Ioſaphatot  Ioſaphat ke· ʒu̇le Ioramot  Ioram ke· ʒule Oʒiaſt 
+Oʒias ke· ʒu̇le Ioathamot  Ioathan ke· ʒu̇le achaſt  Achas ke· ʒu̇le Eʒechiaſt 
+Eʒechias ke· ʒule Manaſſeſt / Manaſſes ke· ʒu̇le {8rb} Amont  Amon ke· ʒule Ioʒiaſt 
+Ioʒias ke· ʒu̇le - Ieconiaſt ⁊ o̗ attafiait babillomba viteletiglen /
+Es babillomba vitèlèt vtan Ieconias ʒule ſalatièlt  Salatièl ke· ʒu̇le Ʒorobabelt /
+Ʒoꝛobabel ke· ʒu̇le Abiudot / Abiud ke· ʒu̇le Eliachimot  Eliachim ke· Aʒoꝛt /
+Aʒoꝛ ke· ʒule Sadohot / Sadoch ke· ʒu̇le Achimot  Achim ke· ʒu̇le Eliudot 
+Eliud ke· ʒule Eleaʒaꝛt / Eleaʒaꝛ ke· ʒu̇le Matant / Matan ke· ʒu̇le Iacobot /
+Iacob ke· ʒule Ioſephet  maꝛianac fėꝛiet  kito̗l ʒulètec iᶜ  ki Hiuatic xᶜnac 
+Aʒeꝛt menden nė̄ʒètec Abrachamtol foguan Dauidiglan / XIIII nēʒètec  ⁊ Dauidtol foguan Babillomba vitèletiglen XIIII nemʒètec / ⁊ babillomba vitèlètto̗l foguan xᶜiglan XIIII nemʒètec ¶
+Criſtuſnac ke· ʒu̇lètète ig vala 
+Mikor o̗ ańńa maria volna menèʒtètet Ioſephnèc  mièlo̗t egbè io̗nenèc / lėlètec o̗ mehebèn valuan ſcent lelècto̗l 
+Meꝛt ke· Ioſeph o̗ feꝛiè igaʒ volna  ⁊ nem akaꝛna o̗tèt bèadni  {8va} akaꝛia== ==uala o̗tèt titkon èlhadni 
+O̗ ke· è gondoluan yme vꝛnac angala ièlenec nèki almaban monduan  Ioſeph dauidnac fia ne akảih felned mariat te fèleſegedèt hoʒiad vènnèd / meꝛt mėlʼ o̗ bènne ʒu̇lètet  ſcent lelekto̗l vagon /
+ʒu̇l ke· fiat  ⁊ hiuod o̗ nèuet iᶜnac / meꝛt o̗ v̇duo̗ʒeiti o̗ nepet o̗ bu̇no̗kto̗l 
+Mendèʒ ke· lo̗t  hog bètèllèſednec  mėlʼ mondatot vꝛtol ꝓpheta miat mōduan  Ime ʒu̇ʒ val fiat o̗ mėheben / ⁊ ʒu̇l  ⁊ hiuatic o̗ nèue emanuèlnèc / melʼ magaraʒtatic  mu̇ vèlo̗nc iſtèn 
+Ioſeph ke· felkèluen almabol / to̗n  mikent parāčola o̗ nèki vꝛnac angala / ⁊ veue o̗ fèlèſeget / ⁊ nem èſmèꝛe== ==m̄g o̗tet / mignē ʒu̇le o̗ èlo̗ lo̗t fiat ⁊ hiua o̗ nèuet iᶜnac ¶
+AƷeꝛt micor ʒu̇lètet volna ieſus Iudeanac bethlechemebèn Iudeabèli Herodes kiralnac napiban / ẏme a· magoſoc io̗uenèc napkèlètto̗l ihꝛlm̄bè monduan / Hol vagon  ki ʒu̇lètet  ſidocnac kiralʼa / meꝛt latoc o̗ čillagat napkèlèten / ⁊ io̗uenc aiandokockal imadnonc o̗tèt 
+Haluan ke· herodes kiralʼ / megʒomorottatec {8vb} / ⁊ mend iꝛ̄lm o̗ vèlè / ⁊ egbe go̗ituen a· papocnac menden fèdèlmėket / ⁊ a· nepecnᶜ iraſtudoit / tudakoʒic== ==uala o̗to̗llo̗c  hol xᶜ ʒu̇lètnec / ⁊ aʒoc mondanac / Iudeanac bethlechèmebèn / meꝛt ig vagon iruan ꝓpheta miat 
+Es te  bethlechem  Iudeanac fo̗ldo̗ / ſēmiuèl vag ku̇ſſeb Iudanac ſedèlmibèn / meꝛt tebèlo̗llèd io̗ ki hèꝛćeg / ki biria èn nepemèt  iſꝛ̄lt 
+Tahat Herodes titkon hiuan a· magoſocat / ʒ́èrèlmeſt tanolʼlʼa vala o̗to̗llo̗c a· čillagnac idèiet  mėlʼ tètet== ==uala nèkic /
+⁊ èꝛèʒtuė̄ o̗kèt betlechembe mōda / meńńètec  ⁊ kèꝛdeʒkeggètec ʒèꝛèlmeſt a· geꝛmecro̗l / ⁊ micor meglelènditec  hirdèſſetec== ==m̄g ènnèkem / hog es èn iutuan ẏmaggam o̗tèt 
+Kic  mikor hallottac== ==volna a· kiralt  èlmenenèc / ⁊ ẏme a· čillag  kit lattac== ==vala napkèlèten  èlo̗lkèli vala o̗kèt / miglèn iutuan allana a· haʒ felet  hol vala a· gèꝛmec /
+Latuan ke· a· čillagot / o̗ro̗ltènèc vala iǵèn nag o̗ꝛō̗mèl / ⁊ bèmenuėiec a· haʒba lelec a· gèꝛmėket {9ra} mariaual  o̗ ańńaual 
+Es leèſueiec imadac o̗tèt / ⁊ o̗ kenčèc meǵńituan / aianlanac nèki aiandokocat  aꝛańat  temiènt ⁊ miꝛꝛat 
+Es fèlèlet vėuėn almocban / hog ne mennenèc meg herodèſhėʒ / mas vton foꝛdolanac== ==m̄g o̗ oꝛʒagocba ¶
+Kic micor èlmentèc== ==uolna  ime vꝛnac angala ièlenec ioſephnèc almabā mōduā  Kėlʼ ſel  ⁊ veged a· gèꝛmeket / ⁊ o̗ ańńat eẏèl / ⁊ fus egiptomba / ⁊ leg oth  miglen mondoc tenèked / meꝛt io̗uèndo̗uo̗l vagō / hog Herodes kèꝛèſſe a· gèꝛmeket èluèʒtèni o̗tèt /
+Ki felkèluė̄ veue a· geꝛmeket / ⁊ o̗ ańńat eẏèl/ / ⁊ mene egiptomba / ⁊ vala ot Heꝛodes megholtiglan /
+Hog bètèllèſednec  melʼ mondatot vꝛtol ꝓpheta== ==miat monduan / Egiptombol hiuttam èn fiamat 
+Tahat Heꝛodes latuan / meꝛt megčalattatot volna a· magoſoctol / igen meghaꝛaguec / ⁊ èꝛèʒtuen mego̗lo̗ mendèn geꝛmekekèt  kic valanac Iudeanac betlehemebèn / ⁊ mend o̗ videkibèn ket èʒtèndèieket ⁊ alab aʒ ido̗ ʒèꝛent  ment {9rb} kèꝛdeʒkedet== ==vala a· magoſoktol 
+Tahat bètèlʼlʼeſedec  melʼ mondatot Ieꝛemias ꝓpheta== ==miat monduan  Ʒ́o magaſſagocban hallatot ſiralm ⁊ nag oꝛdeitat  Rachel ſiratuan o̗ fiait ⁊ nem akara megviǵaʒtaltatni  meꝛt nem vadnac ¶
+Heꝛodes meghaluan ke· ime vꝛnac angala ièlenec ioſephnèc almaban egiptomban mōduan  Kėlʼ fel / ⁊ ved a· gèꝛmeket ⁊ o̗ ańńat / ⁊ mėń iſꝛ̄l ſo̗ldebè / meꝛt megholtanac  kic kèꝛèſic== ==uala a· gèꝛmecnᶜ lèlket 
+Ki felkèluen veue a· geꝛmeket ⁊ o̗ ańńat / ⁊ io̗uo̗ iſꝛ̄l fo̗ldebè 
+Haluā ke·  hog Aꝛchellaus oꝛʒaglana Iudeaban / Heꝛodèſeꝛt  o̗ atʼtʼaeꝛt / felèmec odamenni / ⁊ imtètuen almaban / mene galileanac videkibe /
+⁊ iutuan lakoʒec a· varoſban / ki hiuatic naʒaꝛètnèc /
+hog bètèlʼlʼeſednec  melʼ vagō monduan ꝓpheta miat / meꝛt naʒaꝛeuſnac hiuattatic ¶
+A napocbā io̗uo̗ Ianus baptiſta predicaluā iudeanac kiètlenebèn / ⁊ monduan  Penitenciat taꝛčatoc / {9va} meꝛt èlko̗ʒèleit menńècnèc oꝛʒaǵa 
+Meꝛt èʒ aʒ  kiro̗l irattatot Iſaias ꝓphā miat monduan  Iuo̗lto̗nᶜ ʒaua kiètlenben  alkoſſatoc vꝛnac utat  igaʒacka tegetec o̗ o̗ſuènit 
+Eʒ Ianꝰ ke· val== ==uala ruhat tèuecnèc ʒo̗rėbo̗l / ⁊ ko̗dmen ruhat o̗ foꝛčoka ko̗ꝛńo̗l / o̗ etke ke· vala ſaſka ⁊ vad mėʒ /
+Tahat kimegen== ==uala o̗ hoʒia mend ihrlm̄ ⁊ mend Iudea / ⁊ mēden vidėc ioꝛdan ko̗rńo̗l  ⁊ megkèꝛèʒtelkednèc== ==uala o̗to̗llo̗ ioꝛdanban o̗ bu̇no̗kèt meggunuan /
+Latuan ke· a· leualtacnac / ⁊ a· ſaduceoſocnac ſokit / io̗uo̗kèt o̗ kèꝛèʒtſegere  monda nèkic / Kečke kigocnac nemʒèti  ki mutatot nèktec èlfutnotoc iſtènnèc io̗uendo̗ haꝛagiatol /
+tegetèc aʒeꝛt pnīanac melto gimo̗lčėt / ⁊ ne akaꝛiatoc mondanotoc tu̇nō̗ bènnètec / Abrachamot ualʼlʼuc atʼancnac /
+meꝛt mondom tu̇nèctec  hog hatalmas iſtèn è ko̗uècbo̗l felko̗ltèni abrachamnac fiait /
+meꝛt īmar a· fèiʒè a· fa go̗keꝛeꝛe vettetet / menden== ==fa aʒeꝛt mėlʼ nē teʒèn io gimo̗lčo̗t  kimèttètic  ⁊ a· tu̇ʒbè èrèʒtètic 
+En valobiʒoń kèꝛèʒtellec {9vb} tu̇to̗kèt viʒbèn pnīara / ki ke· io̗uèndo̗ èn vtannā {ó9vb}  {9vb} èꝛo̗ſb to̗llèmto̗l /

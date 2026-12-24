@@ -1,0 +1,1365 @@
+# ID: histcorp-hungarian-hgds-1466-MunchK_orig
+# author: 
+# pseudonym: 
+# translator: 
+# title: Munich Codex
+# subtitle: 
+# originalTitle: 
+# manuscriptDate: 
+# originDate: 
+# retrieveDate: 2017-02-03
+# sourceDescription: A Müncheni Kódex 1466-ból [The Munich Codex from 1466]. Kritikai szövegkiadás a latin megfelelővel együtt [Critical edition with its corresponding Latin translation], szerk.: NYÍRI Antal, Budapest, Akadémiai, 1971. (Codices Hungarici, 7.) (http://mek.oszk.hu/08800/08897). 
+# genre: codices
+# subgenre: 
+# location: 
+# language: hu
+# languageVariety: 
+# codeswitching: 
+# originalLanguage: 
+# manuscript: 
+# manuscriptChapter: 
+# manuscriptPages: 
+# printer: 
+# printedVolume: 
+# printedIssue: 
+# printedPages: 
+# printedDate: 1466
+# editor: 
+# publisher: 
+# digitisationMethod: 
+# transcriptionPrinciples: Both the original orthographic forms and the normalized versions are split into sentences, and available in a plain text format. The morphologically annotated version of the codex is also available in the CoNLL-U format, in which word lines contain the annotation of a word/token in 10 fields separated by single tab characters, and blank lines mark sentence boundaries.
+# transcriber: 
+# retrievedFrom: Hungarian Generative Diachronic Syntax (http://omagyarkorpusz.nytud.hu/en-codices.html)
+# retrieveFormat: 
+# annotation: 
+# annotationMethod: 
+# words: 72,406
+# sentences: 180
+# sentenceOrder: original
+# URL: 
+# cite: 
+# availability: free, please cite Eszter Simon: Corpus building from Old Hungarian codices. In: Katalin É. Kiss (ed.): The Evolution of Functional Left Peripheries in Hungarian Syntax. Oxford University Press. 
+
+
+1	IEſus	Jézus	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	criſtus	Krisztus	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+3	dauid	Dávid	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+4	fia	fiú	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+5	abracham	Ábrahám	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+6	fia	fiú	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+7	ʒulètètenec	születet	NOUN	N.PxS3.Dat_gen	Case=Dat|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+8	ko̗ńuo̗	könyv	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+9	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Abracham	Ábrahám	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	iſaakot	Izsák	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Iſaac	Izsák	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒule	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	iacobot	Jákob	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Iacob	Jákob	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒule	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	iudaſt	Júda	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	⁊	és	CONJ	C	_	_	_	_	_
+6	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	attafiait	atyafi	NOUN	N.PxS3.Pl.Acc	Case=Acc|Number=Plur|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+8	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Iudas	Júda	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	phaꝛeſt	Perec	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	/	_	X	_	_	_	_	_	_
+6	⁊	és	CONJ	C	_	_	_	_	_
+7	Ʒaramot	Szerach	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+8	thamaꝛtol	Támár	PROPN	N:P.Abl	Case=Abl|Number=Sing	_	_	_	_
+9	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Phares	Perec	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Eʒromot	Hecrom	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Eʒꝛom	Hecrom	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒule	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Aramot	Aram	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Aram	Aram	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒule	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Aminadabot	Aminadab	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Aminadab	Aminadab	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Naaſſont	Nachson	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Naaſſon	Nachson	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Salmont	Salmon	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Salmon	Salmon	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Booʒt	Boász	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	rabtol	Rácháb	PROPN	N:P.Abl	Case=Abl|Number=Sing	_	_	_	_
+6	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Booʒ	Boász	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Obethet	Jobed	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	ruttol	Rut	PROPN	N:P.Abl	Case=Abl|Number=Sing	_	_	_	_
+6	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Obeth	Jobed	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Ieſſet	Izáj	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Ieſſe	Izáj	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	dauid	Dávid	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+5	kiralt	király	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+6	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Dauid	Dávid	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	kiralʼ	király	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+3	ke·	kedig	CONJ	C	_	_	_	_	_
+4	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+5	Salamont	Salamon	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+6	attol	az	PRON	N:Pro.Abl	Case=Abl|Number=Sing|PronType=Dem	_	_	_	_
+7	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	ki	aki	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+2	vala	van	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+3	vriaſe	Urija	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+4	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Salamon	Salamon	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	robouamot	Rechabeám	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Robouam	Rechabeám	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒule	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Abiaſt	Abija	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Abias	Abija	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Aʒaat	Aza	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Aʒa	Aza	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Ioſaphatot	Jozafát	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Ioſaphat	Jozafát	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Ioramot	Jorám	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Ioram	Jorám	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒule	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Oʒiaſt	Uzija	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Oʒias	Uzija	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Ioathamot	Jotám	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Ioathan	Jotám	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	achaſt	Acház	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Achas	Acház	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Eʒechiaſt	Hiszkija	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Eʒechias	Hiszkija	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒule	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Manaſſeſt	Manassze	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Manaſſes	Manassze	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Amont	Amon	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Amon	Amon	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒule	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Ioʒiaſt	Jozija	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Ioʒias	Jozija	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	-	_	X	_	_	_	_	_	_
+5	Ieconiaſt	Jechonja	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+6	⁊	és	CONJ	C	_	_	_	_	_
+7	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	attafiait	atyjafia	NOUN	N.PxS3.Pl.Acc	Case=Acc|Number=Plur|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+9	babillomba	Babilon	PROPN	N:P.Ill	Case=Ill|Number=Sing	_	_	_	_
+10	viteletiglen	vitelet	NOUN	N.Ter=iglAn	Case=Ter|Number=Sing	_	_	_	_
+11	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Es	és	CONJ	C	_	_	_	_	_
+2	babillomba	Babilon	PROPN	N:P.Ill	Case=Ill|Number=Sing	_	_	_	_
+3	vitèlèt	vitelet	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+4	vtan	után	ADP	PP	_	_	_	_	_
+5	Ieconias	Jechonja	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+6	ʒule	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+7	ſalatièlt	Sealtiel	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+8	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Salatièl	Sealtiel	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Ʒorobabelt	Zerubbábel	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Ʒoꝛobabel	Zerubbábel	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Abiudot	Abihud	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Abiud	Abihud	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Eliachimot	Eljakim	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Eliachim	Eljakim	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	Aʒoꝛt	Acor	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+4	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Aʒoꝛ	Acor	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒule	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Sadohot	Cádok	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Sadoch	Cádok	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Achimot	Achim	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Achim	Achim	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Eliudot	Eliud	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Eliud	Eliud	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒule	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Eleaʒaꝛt	Eleazár	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Eleaʒaꝛ	Eleazár	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Matant	Mattan	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Matan	Mattan	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Iacobot	Jákob	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Iacob	Jákob	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒule	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Ioſephet	József	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+6	maꝛianac	Mária	PROPN	N:P.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+7	fėꝛiet	férj	NOUN	N.PxS3.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+8	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	kito̗l	aki	PRON	N:Pro:Rel.Abl	Case=Abl|Number=Sing|PronType=Rel	_	_	_	_
+2	ʒulètec	születik	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+3	iᶜ	Jézus	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+4	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	ki	aki	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+2	Hiuatic	hív	VERB	V.Pass.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Pass	_	_	_	_
+3	xᶜnac	Krisztus	PROPN	N:P.Dat	Case=Dat|Number=Sing	_	_	_	_
+4	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Aʒeꝛt	azért	SCONJ	C	_	_	_	_	_
+2	menden	minden	DET	Det	Definite=Indef|PronType=Art	_	_	_	_
+3	nė̄ʒètec	nemzet	NOUN	N.Pl	Case=Nom|Number=Plur	_	_	_	_
+4	Abrachamtol	Ábrahám	PROPN	N:P.Abl	Case=Abl|Number=Sing	_	_	_	_
+5	foguan	fogván	ADV	Adv:(Abl)	_	_	_	_	_
+6	Dauidiglan	Dávid	PROPN	N:P.Ter=iglAn	Case=Ter|Number=Sing	_	_	_	_
+7	/	,	PUNCT	PUNCT	_	_	_	_	_
+8	XIIII	tizennégy	NUM	Q	Case=Nom|NumType=Card|Number=Sing	_	_	_	_
+9	nēʒètec	nemzet	NOUN	N.Pl	Case=Nom|Number=Plur	_	_	_	_
+10	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	Dauidtol	Dávid	PROPN	N:P.Abl	Case=Abl|Number=Sing	_	_	_	_
+3	foguan	fogván	ADV	Adv:(Abl)	_	_	_	_	_
+4	Babillomba	Babilon	PROPN	N:P.Ill	Case=Ill|Number=Sing	_	_	_	_
+5	vitèletiglen	vitelet	NOUN	N.Ter=iglAn	Case=Ter|Number=Sing	_	_	_	_
+6	XIIII	tizennégy	NUM	Q	Case=Nom|NumType=Card|Number=Sing	_	_	_	_
+7	nemʒètec	nemzet	NOUN	N.Pl	Case=Nom|Number=Plur	_	_	_	_
+8	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	babillomba	Babilon	PROPN	N:P.Ill	Case=Ill|Number=Sing	_	_	_	_
+3	vitèlètto̗l	vitelet	NOUN	N.Abl	Case=Abl|Number=Sing	_	_	_	_
+4	foguan	fogván	ADV	Adv:(Abl)	_	_	_	_	_
+5	xᶜiglan	Krisztus	PROPN	N:P.Ter=iglAn	Case=Ter|Number=Sing	_	_	_	_
+6	XIIII	tizennégy	NUM	Q	Case=Nom|NumType=Card|Number=Sing	_	_	_	_
+7	nemʒètec	nemzet	NOUN	N.Pl	Case=Nom|Number=Plur	_	_	_	_
+8	¶	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Criſtuſnac	Krisztus	PROPN	N:P.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	ʒu̇lètète	születet	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+4	ig	így	ADV	Adv:Pro	PronType=Dem	_	_	_	_
+5	vala	van	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+6	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Mikor	amikor	ADV	Adv:Pro:Rel	PronType=Rel	_	_	_	_
+2	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	ańńa	anya	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+4	maria	Mária	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+5	volna	van	AUX	V.Cond	Mood=Cnd	_	_	_	_
+6	menèʒtètet	menyezik	VERB	V.Pass.Past.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Past|Voice=Pass	_	_	_	_
+7	Ioſephnèc	József	PROPN	N:P.Dat	Case=Dat|Number=Sing	_	_	_	_
+8	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	mièlo̗t	mielőtt	ADV	Adv:Pro:Rel	PronType=Rel	_	_	_	_
+2	egbè	_	X	_	_	_	_	_	_
+3	io̗nenèc	egybejő	VERB	VPfx.V.Cond.P3	Definite=Indef|Mood=Cnd|Number=Plur|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+4	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	lėlètec	lel	VERB	V.Pass.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Pass	_	_	_	_
+2	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	mehebèn	méh	NOUN	N.PxS3.Ine	Case=Ine|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+4	valuan	vallván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+5	ſcent_lelècto̗l	Szentlélek	PROPN	N:P.Abl	Case=Abl|Number=Sing	_	_	_	_
+6	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Meꝛt	mert	SCONJ	C	_	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	Ioſeph	József	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+4	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	feꝛiè	férj	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+6	igaʒ	igaz	ADJ	Adj	Case=Nom|Degree=Pos|Number=Sing	_	_	_	_
+7	volna	van	VERB	V.Cond.S3	Definite=Indef|Mood=Cnd|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+8	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	nem	nem	ADV	Adv	_	_	_	_	_
+3	akaꝛna	akar	VERB	V.Cond.S3.Def	Definite=Def|Mood=Cnd|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+4	o̗tèt	ő	PRON	N:Pro.S3.Acc	Case=Acc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	bèadni	bead	VERB	VPfx.V.Inf	VerbForm=Inf|Voice=Act	_	_	_	_
+6	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	akaꝛia==	akar	VERB	V.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+2	==uala	van	AUX	V.Ipf	Mood=Ind|Tense=Imp	_	_	_	_
+3	o̗tèt	ő	PRON	N:Pro.S3.Acc	Case=Acc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	titkon	titkon	ADV	Adv	_	_	_	_	_
+5	èlhadni	elhagy	VERB	VPfx.V.Inf	VerbForm=Inf|Voice=Act	_	_	_	_
+6	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	O̗	ő	PRON	N:Pro.S3	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	è	e	PRON	N:Pro	Case=Nom|Number=Sing|PronType=Dem	_	_	_	_
+4	gondoluan	gondolván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+5	yme	íme	INTJ	Inj/Utt	_	_	_	_	_
+6	vꝛnac	Úr	PROPN	N:P.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+7	angala	angyal	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+8	ièlenec	jelenik	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+9	nèki	ő	PRON	N:Pro.Dat.S3	Case=Dat|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+10	almaban	álom	NOUN	N.PxS3.Ine	Case=Ine|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+11	monduan	mondván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+12	_	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	Ioſeph	József	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	dauidnac	Dávid	PROPN	N:P.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+3	fia	fiú	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+4	ne	ne	ADV	Adv	_	_	_	_	_
+5	akảih	akar	VERB	V.Subj.S2	Definite=Indef|Mood=Imp|Number=Sing|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+6	felned	fél	VERB	V.Inf.S2	Number=Sing|Person=2|VerbForm=Inf|Voice=Act	_	_	_	_
+7	mariat	Mária	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+8	te	te	PRON	N:Pro.S2	Case=Nom|Number=Sing|Person=2|PronType=Prs	_	_	_	_
+9	fèleſegedèt	feleség	NOUN	N.PxS2.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=2	_	_	_	_
+10	hoʒiad	te	PRON	N:Pro.All.S2	Case=All|Number=Sing|Person=2|PronType=Prs	_	_	_	_
+11	vènnèd	vesz	VERB	V.Inf.S2	Number=Sing|Person=2|VerbForm=Inf|Voice=Act	_	_	_	_
+12	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	meꝛt	mert	SCONJ	C	_	_	_	_	_
+2	mėlʼ	amely	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+3	o̗_bènne	ő	PRON	N:Pro.Ine.S3	Case=Ine|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	ʒu̇lètet	születik	VERB	V.Past.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Past|Voice=Act	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	ſcent_lelekto̗l	Szentlélek	PROPN	N:P.Abl	Case=Abl|Number=Sing	_	_	_	_
+2	vagon	van	VERB	V.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+3	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	ʒu̇l	szül	VERB	V.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	fiat	fiú	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+4	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	hiuod	hív	VERB	V.S2.Def	Definite=Def|Mood=Ind|Number=Sing|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+3	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	nèuet	név	NOUN	N.PxS3.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+5	iᶜnac	Jézus	PROPN	N:P.Dat	Case=Dat|Number=Sing	_	_	_	_
+6	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	meꝛt	mert	SCONJ	C	_	_	_	_	_
+2	o̗	ő	PRON	N:Pro.S3	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	v̇duo̗ʒeiti	üdvözít	VERB	V.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+4	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	nepet	nép	NOUN	N.PxS3.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+6	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	bu̇no̗kto̗l	bűn	NOUN	N.PxP3.Abl	Case=Abl|Number=Sing|Number[psor]=Plur|Person[psor]=3	_	_	_	_
+8	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Mendèʒ	mindez	PRON	N:Pro	Case=Nom|Number=Sing|PronType=Tot	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	lo̗t	lesz	VERB	V.Past.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Past|Voice=Act	_	_	_	_
+4	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	hog	hogy	SCONJ	C	_	_	_	_	_
+2	bètèllèſednec	beteljesedik	VERB	VPfx.V.Cond.S3	Definite=Indef|Mood=Cnd|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+3	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	mėlʼ	amely	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+2	mondatot	mond	ADJ	V.Pass.PartPrf	Case=Nom|Degree=Pos|Number=Sing|VerbForm=Part:Past|Voice=Pass	_	_	_	_
+3	vꝛtol	Úr	PROPN	N:P.Abl	Case=Abl|Number=Sing	_	_	_	_
+4	ꝓpheta	próféta	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+5	miat	miatt	ADP	PP	_	_	_	_	_
+6	mōduan	mondván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+7	_	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	Ime	íme	INTJ	Inj/Utt	_	_	_	_	_
+2	ʒu̇ʒ	szűz	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+3	val	vall	VERB	V.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+4	fiat	fi	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	mėheben	méh	NOUN	N.PxS3.Ine	Case=Ine|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+7	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	ʒu̇l	szül	VERB	V.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+3	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	hiuatic	hív	VERB	V.Pass.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Pass	_	_	_	_
+3	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	nèue	név	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+5	emanuèlnèc	Emmánuel	PROPN	N:P.Dat	Case=Dat|Number=Sing	_	_	_	_
+6	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	melʼ	amely	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+2	magaraʒtatic	magyaráz	VERB	V.Pass.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Pass	_	_	_	_
+3	_	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	mu̇_vèlo̗nc	mi	PRON	N:Pro.Ins.P1	Case=Ins|Number=Plur|Person=1|PronType=Prs	_	_	_	_
+2	iſtèn	Isten	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+3	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Ioſeph	József	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	felkèluen	felkelvén	ADV	VPfx.V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+4	almabol	álom	NOUN	N.PxS3.Ela	Case=Ela|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+5	/	_	X	_	_	_	_	_	_
+6	to̗n	tesz	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+7	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	mikent	amiként	ADV	Adv:Pro:Rel	PronType=Rel	_	_	_	_
+2	parāčola	parancsol	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+3	o̗_nèki	ő	PRON	N:Pro.Dat.S3	Case=Dat|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	vꝛnac	Úr	PROPN	N:P.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+5	angala	angyal	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+6	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	veue	vesz	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+3	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	fèlèſeget	feleség	NOUN	N.PxS3.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+5	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	nem	nem	ADV	Adv	_	_	_	_	_
+3	èſmèꝛe==	ismer	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	==m̄g	meg	ADP	VPfx	_	_	_	_	_
+5	o̗tet	ő	PRON	N:Pro.S3.Acc	Case=Acc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	mignē	mígnem	ADV	Adv	_	_	_	_	_
+2	ʒu̇le	szül	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+3	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	èlo̗	elő	ADJ	Q.Ord	Case=Nom|Degree=Pos|NumType=Ord|Number=Sing	_	_	_	_
+5	lo̗t	lesz	ADJ	V.PartPrf	Case=Nom|Degree=Pos|Number=Sing|VerbForm=Part:Past	_	_	_	_
+6	fiat	fiú	NOUN	N.PxS3.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+7	⁊	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	hiua	hív	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+2	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	nèuet	név	NOUN	N.PxS3.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+4	iᶜnac	Jézus	PROPN	N:P.Dat	Case=Dat|Number=Sing	_	_	_	_
+5	¶	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	AƷeꝛt	azért	SCONJ	C	_	_	_	_	_
+2	micor	amikor	ADV	Adv:Pro:Rel	PronType=Rel	_	_	_	_
+3	ʒu̇lètet	születik	VERB	V.Past.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Past|Voice=Act	_	_	_	_
+4	volna	van	AUX	V.Cond	Mood=Cnd	_	_	_	_
+5	ieſus	Jézus	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+6	Iudeanac	Júdea	PROPN	N:P.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+7	bethlechemebèn	Betlehem	PROPN	N:P.PxS3.Ine	Case=Ine|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+8	Iudeabèli	júdeabeli	ADJ	N:P._Adj_beli	Case=Nom|Degree=Pos|Number=Sing	_	_	_	_
+9	Herodes	Heródes	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+10	kiralnac	király	NOUN	N.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+11	napiban	nap	NOUN	N.PxS3.Pl.Ine	Case=Ine|Number=Plur|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+12	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	ẏme	íme	INTJ	Inj/Utt	_	_	_	_	_
+2	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+3	magoſoc	mágus	NOUN	N.Pl	Case=Nom|Number=Plur	_	_	_	_
+4	io̗uenèc	jön	VERB	V.Ipf.P3	Definite=Indef|Mood=Ind|Number=Plur|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+5	napkèlètto̗l	napkelet	NOUN	N.Abl	Case=Abl|Number=Sing	_	_	_	_
+6	ihꝛlm̄bè	Jeruzsálem	PROPN	N:P.Ill	Case=Ill|Number=Sing	_	_	_	_
+7	monduan	mondván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+8	/	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	Hol	hol	ADV	Adv:Pro:Int	PronType=Int	_	_	_	_
+2	vagon	van	VERB	V.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+3	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	ki	aki	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+2	ʒu̇lètet	születik	VERB	V.Past.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Past|Voice=Act	_	_	_	_
+3	_	,	PUNCT	PUNCT	_	_	_	_	_
+4	ſidocnac	zsidó	ADJ	Adj.Pl.Dat_gen	Case=Dat|Degree=Pos|Number=Plur	_	_	_	_
+5	kiralʼa	király	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+6	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	meꝛt	mert	SCONJ	C	_	_	_	_	_
+2	latoc	lát	VERB	V.Past.P1.Def	Definite=Def|Mood=Ind|Number=Plur|Person=1|Tense=Past|Voice=Act	_	_	_	_
+3	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	čillagat	csillag	NOUN	N.PxS3.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+5	napkèlèten	napkelet	NOUN	N.Sup	Case=Sup|Number=Sing	_	_	_	_
+6	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	io̗uenc	jön	VERB	V.Ipf.P1	Definite=Indef|Mood=Ind|Number=Plur|Person=1|Tense=Imp|Voice=Act	_	_	_	_
+3	aiandokockal	ajándék	NOUN	N.Pl.Ins	Case=Ins|Number=Plur	_	_	_	_
+4	imadnonc	imád	VERB	V.Inf.P1	Number=Plur|Person=1|VerbForm=Inf|Voice=Act	_	_	_	_
+5	o̗tèt	ő	PRON	N:Pro.S3.Acc	Case=Acc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Haluan	hallván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	herodes	Heródes	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+4	kiralʼ	király	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+5	/	_	X	_	_	_	_	_	_
+6	megʒomorottatec	megszomorodik	VERB	VPfx.V.Pass.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Pass	_	_	_	_
+7	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	mend	mind	ADV	Adv:Pro	PronType=Tot	_	_	_	_
+3	iꝛ̄lm	Jeruzsálem	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+4	o̗_vèlè	ő	PRON	N:Pro.Ins.S3	Case=Ins|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	egbe_go̗ituen	egybegyűjtvén	ADV	VPfx.V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+3	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+4	papocnac	pap	NOUN	N.Pl.Dat	Case=Dat|Number=Plur	_	_	_	_
+5	menden	minden	PRON	N:Pro	Case=Nom|Number=Sing|PronType=Tot	_	_	_	_
+6	fèdèlmėket	fejedelem	NOUN	N.PxP3.Acc	Case=Acc|Number=Sing|Number[psor]=Plur|Person[psor]=3	_	_	_	_
+7	/	_	X	_	_	_	_	_	_
+8	⁊	és	CONJ	C	_	_	_	_	_
+9	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+10	nepecnᶜ	nép	NOUN	N.Pl.Dat_gen	Case=Dat|Number=Plur	_	_	_	_
+11	iraſtudoit	írástudó	NOUN	N.PxS3.Pl.Acc	Case=Acc|Number=Plur|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+12	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	tudakoʒic==	tudakozik	VERB	V.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+2	==uala	van	AUX	V.Ipf	Mood=Ind|Tense=Imp	_	_	_	_
+3	o̗to̗llo̗c	ők	PRON	N:Pro.Abl.P3	Case=Abl|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	hol	hol	ADV	Adv:Pro:Int	PronType=Int	_	_	_	_
+2	xᶜ	Krisztus	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+3	ʒu̇lètnec	születik	VERB	V.Cond.S3	Definite=Indef|Mood=Cnd|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+4	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	aʒoc	az	PRON	N:Pro.Pl	Case=Nom|Number=Plur|PronType=Dem	_	_	_	_
+3	mondanac	mond	VERB	V.P3	Definite=Indef|Mood=Ind|Number=Plur|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+4	/	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	Iudeanac	Júda	PROPN	N:P.Dat	Case=Dat|Number=Sing	_	_	_	_
+2	bethlechèmebèn	Betlehem	PROPN	N:P.PxS3.Ine	Case=Ine|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+3	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	meꝛt	mert	SCONJ	C	_	_	_	_	_
+2	ig	így	ADV	Adv:Pro	PronType=Dem	_	_	_	_
+3	vagon	van	VERB	V.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+4	iruan	írván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+5	ꝓpheta	próféta	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+6	miat	miatt	ADP	PP	_	_	_	_	_
+7	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Es	és	CONJ	C	_	_	_	_	_
+2	te	te	PRON	N:Pro.S2	Case=Nom|Number=Sing|Person=2|PronType=Prs	_	_	_	_
+3	_	,	PUNCT	PUNCT	_	_	_	_	_
+4	bethlechem	Betlehem	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+6	Iudeanac	Júda	PROPN	N:P.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+7	fo̗ldo̗	föld	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+8	/	,	PUNCT	PUNCT	_	_	_	_	_
+9	ſēmiuèl	semmi	PRON	N:Pro.Ins	Case=Ins|Number=Sing|PronType=Neg	_	_	_	_
+10	vag	van	VERB	V.S2	Definite=Indef|Mood=Ind|Number=Sing|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+11	ku̇ſſeb	kicsi	ADJ	Adj.Cmp	Case=Nom|Degree=Cmp|Number=Sing	_	_	_	_
+12	Iudanac	Júda	PROPN	N:P.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+13	ſedèlmibèn	fejedelem	NOUN	N.PxS3.Pl.Ine	Case=Ine|Number=Plur|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+14	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	meꝛt	mert	SCONJ	C	_	_	_	_	_
+2	tebèlo̗llèd	te	PRON	N:Pro.Ela.S2	Case=Ela|Number=Sing|Person=2|PronType=Prs	_	_	_	_
+3	io̗	jő	VERB	V.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+4	ki	ki	ADP	VPfx	_	_	_	_	_
+5	hèꝛćeg	herceg	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+6	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	ki	aki	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+2	biria	bír	VERB	V.Subj.S3.Def	Definite=Def|Mood=Imp|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+3	èn	én	PRON	N:Pro.S1.Nom_gen	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+4	nepemèt	nép	NOUN	N.PxS1.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=1	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+6	iſꝛ̄lt	Izrael	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+7	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Tahat	tehát	CONJ	C	_	_	_	_	_
+2	Herodes	Heródes	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+3	titkon	titkon	ADV	Adv	_	_	_	_	_
+4	hiuan	hívván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+5	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+6	magoſocat	mágus	NOUN	N.Pl.Acc	Case=Acc|Number=Plur	_	_	_	_
+7	/	_	X	_	_	_	_	_	_
+8	ʒ́èrèlmeſt	szerelmest	ADV	Adj.Essmod=t	_	_	_	_	_
+9	tanolʼlʼa	tanul	VERB	V.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+10	vala	van	AUX	V.Ipf	Mood=Ind|Tense=Imp	_	_	_	_
+11	o̗to̗llo̗c	ők	PRON	N:Pro.Abl.P3	Case=Abl|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+12	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+13	čillagnac	csillag	NOUN	N.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+14	idèiet	idő	NOUN	N.PxS3.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+15	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	mėlʼ	amely	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+2	tètet==	tetik	VERB	V.Past.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Past|Voice=Act	_	_	_	_
+3	==uala	van	AUX	V.Ipf	Mood=Ind|Tense=Imp	_	_	_	_
+4	nèkic	ők	PRON	N:Pro.Dat.P3	Case=Dat|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+5	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	èꝛèʒtuė̄	eresztvén	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+3	o̗kèt	ők	PRON	N:Pro.P3.Acc	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	betlechembe	Betlehem	PROPN	N:P.Ill	Case=Ill|Number=Sing	_	_	_	_
+5	mōda	mond	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+6	/	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	meńńètec	megy	VERB	V.Subj.P2	Definite=Indef|Mood=Imp|Number=Plur|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+2	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	kèꝛdeʒkeggètec	kérdezkedik	VERB	V.Subj.P2	Definite=Indef|Mood=Imp|Number=Plur|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+3	ʒèꝛèlmeſt	szerelmest	ADV	Adj.Essmod=t	_	_	_	_	_
+4	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+5	geꝛmecro̗l	gyermek	NOUN	N.Del	Case=Del|Number=Sing	_	_	_	_
+6	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	micor	amikor	ADV	Adv:Pro:Rel	PronType=Rel	_	_	_	_
+3	meglelènditec	meglel	VERB	VPfx.V.Fut.P2.Def	Definite=Def|Mood=Ind|Number=Plur|Person=2|Tense=Fut|Voice=Act	_	_	_	_
+4	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	hirdèſſetec==	hirdet	VERB	V.Subj.P2.Def	Definite=Def|Mood=Imp|Number=Plur|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+2	==m̄g	meg	ADP	VPfx	_	_	_	_	_
+3	ènnèkem	én	PRON	N:Pro.Dat.S1	Case=Dat|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+4	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	hog	hogy	SCONJ	C	_	_	_	_	_
+2	es	is	ADV	Adv	_	_	_	_	_
+3	èn	én	PRON	N:Pro.S1	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+4	iutuan	jutván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+5	ẏmaggam	imád	VERB	V.Subj.S1.Def	Definite=Def|Mood=Imp|Number=Sing|Person=1|Tense=Pres|Voice=Act	_	_	_	_
+6	o̗tèt	ő	PRON	N:Pro.S3.Acc	Case=Acc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Kic	aki	PRON	N:Pro:Rel.Pl	Case=Nom|Number=Plur|PronType=Rel	_	_	_	_
+2	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	mikor	amikor	ADV	Adv:Pro:Rel	PronType=Rel	_	_	_	_
+2	hallottac==	hall	VERB	V.Past.P3.Def	Definite=Def|Mood=Ind|Number=Plur|Person=3|Tense=Past|Voice=Act	_	_	_	_
+3	==volna	van	AUX	V.Cond	Mood=Cnd	_	_	_	_
+4	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+5	kiralt	király	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+6	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	èlmenenèc	elmegy	VERB	VPfx.V.Ipf.P3	Definite=Indef|Mood=Ind|Number=Plur|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+2	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	ẏme	íme	INTJ	Inj/Utt	_	_	_	_	_
+3	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+4	čillag	csillag	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	kit	aki	PRON	N:Pro:Rel.Acc	Case=Acc|Number=Sing|PronType=Rel	_	_	_	_
+2	lattac==	lát	VERB	V.Past.P3	Definite=Indef|Mood=Ind|Number=Plur|Person=3|Tense=Past|Voice=Act	_	_	_	_
+3	==vala	van	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	napkèlèten	napkelet	NOUN	N.Sup	Case=Sup|Number=Sing	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	èlo̗lkèli	elölkel	VERB	VPfx.V.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+2	vala	van	AUX	V.Ipf	Mood=Ind|Tense=Imp	_	_	_	_
+3	o̗kèt	ők	PRON	N:Pro.P3.Acc	Case=Acc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+4	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	miglèn	amíglen	ADV	Adv:Pro:Rel	PronType=Rel	_	_	_	_
+2	iutuan	jutván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+3	allana	áll	VERB	V.Cond.S3	Definite=Indef|Mood=Cnd|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+4	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+5	haʒ	ház	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+6	felet	felett	ADP	PP	_	_	_	_	_
+7	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	hol	ahol	ADV	Adv:Pro:Rel	PronType=Rel	_	_	_	_
+2	vala	van	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+3	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+4	gèꝛmec	gyermek	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+5	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Latuan	látván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+4	čillagot	csillag	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	/	_	X	_	_	_	_	_	_
+6	o̗ro̗ltènèc	örül	VERB	V.Past.P3=tAnAk	Definite=Indef|Mood=Ind|Number=Plur|Person=3|Tense=Past|Voice=Act	_	_	_	_
+7	vala	van	AUX	V.Ipf	Mood=Ind|Tense=Imp	_	_	_	_
+8	iǵèn	igen	ADV	Adv	_	_	_	_	_
+9	nag	nagy	ADJ	Adj	Case=Nom|Degree=Pos|Number=Sing	_	_	_	_
+10	o̗ꝛō̗mèl	öröm	NOUN	N.Ins	Case=Ins|Number=Sing	_	_	_	_
+11	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	bèmenuėiec	bemenve	ADV	VPfx.V.PartAdv.P3	Number=Plur|Person=3|VerbForm=Trans	_	_	_	_
+3	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+4	haʒba	ház	NOUN	N.Ill	Case=Ill|Number=Sing	_	_	_	_
+5	lelec	lel	VERB	V.Ipf.P3.Def	Definite=Def|Mood=Ind|Number=Plur|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+6	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+7	gèꝛmėket	gyermek	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+8	mariaual	Mária	PROPN	N:P.Ins	Case=Ins|Number=Sing	_	_	_	_
+9	_	,	PUNCT	PUNCT	_	_	_	_	_
+10	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+11	ańńaual	anya	NOUN	N.PxS3.Ins	Case=Ins|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+12	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Es	és	CONJ	C	_	_	_	_	_
+2	leèſueiec	leesve	ADV	VPfx.V.PartAdv.P3	Number=Plur|Person=3|VerbForm=Trans	_	_	_	_
+3	imadac	imád	VERB	V.Ipf.P3.Def	Definite=Def|Mood=Ind|Number=Plur|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	o̗tèt	ő	PRON	N:Pro.S3.Acc	Case=Acc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	kenčèc	kincs	NOUN	N.PxP3	Case=Nom|Number=Sing|Number[psor]=Plur|Person[psor]=3	_	_	_	_
+4	meǵńituan	megnyitván	ADV	VPfx.V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+5	/	_	X	_	_	_	_	_	_
+6	aianlanac	ajánl	VERB	V.P3	Definite=Indef|Mood=Ind|Number=Plur|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+7	nèki	ő	PRON	N:Pro.Dat.S3	Case=Dat|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	aiandokocat	ajándék	NOUN	N.Pl.Acc	Case=Acc|Number=Plur	_	_	_	_
+9	_	:	PUNCT	PUNCT	_	_	_	_	_
+10	aꝛańat	arany	NOUN	N:mat.Acc	Case=Acc|Number=Sing	_	_	_	_
+11	_	,	PUNCT	PUNCT	_	_	_	_	_
+12	temiènt	tömjén	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+13	⁊	és	CONJ	C	_	_	_	_	_
+14	miꝛꝛat	mirha	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+15	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Es	és	CONJ	C	_	_	_	_	_
+2	fèlèlet	felelet	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+3	vėuėn	vevén	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+4	almocban	álom	NOUN	N.PxP3.Ine	Case=Ine|Number=Sing|Number[psor]=Plur|Person[psor]=3	_	_	_	_
+5	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	hog	hogy	SCONJ	C	_	_	_	_	_
+2	ne	ne	ADV	Adv	_	_	_	_	_
+3	mennenèc	megy	VERB	V.Cond.P3	Definite=Indef|Mood=Cnd|Number=Plur|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+4	meg	meg	ADP	VPfx	_	_	_	_	_
+5	herodèſhėʒ	Heródes	PROPN	N:P.All	Case=All|Number=Sing	_	_	_	_
+6	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	mas	más	DET	Adj:Pro	PronType=Dem	_	_	_	_
+2	vton	út	NOUN	N.Sup	Case=Sup|Number=Sing	_	_	_	_
+3	foꝛdolanac==	fordul	VERB	V.Ipf.P3	Definite=Indef|Mood=Ind|Number=Plur|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	==m̄g	meg	ADP	VPfx	_	_	_	_	_
+5	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	oꝛʒagocba	ország	NOUN	N.PxP3.Ill	Case=Ill|Number=Sing|Number[psor]=Plur|Person[psor]=3	_	_	_	_
+7	¶	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Kic	aki	PRON	N:Pro:Rel.Pl	Case=Nom|Number=Plur|PronType=Rel	_	_	_	_
+2	micor	amikor	ADV	Adv:Pro:Rel	PronType=Rel	_	_	_	_
+3	èlmentèc==	elmegy	VERB	VPfx.V.Past.P3	Definite=Indef|Mood=Ind|Number=Plur|Person=3|Tense=Past|Voice=Act	_	_	_	_
+4	==uolna	van	AUX	V.Cond	Mood=Cnd	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	ime	íme	INTJ	Inj/Utt	_	_	_	_	_
+2	vꝛnac	Úr	PROPN	N:P.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+3	angala	angyal	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+4	ièlenec	jelenik	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+5	ioſephnèc	József	PROPN	N:P.Dat	Case=Dat|Number=Sing	_	_	_	_
+6	almabā	álom	NOUN	N.PxS3.Ine	Case=Ine|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+7	mōduā	mondván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+8	_	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	Kėlʼ	kel	VERB	V.Subj.S2	Definite=Indef|Mood=Imp|Number=Sing|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+2	ſel	fel	ADP	VPfx	_	_	_	_	_
+3	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	veged	vesz	VERB	V.Subj.S2.Def	Definite=Def|Mood=Imp|Number=Sing|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+3	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+4	gèꝛmeket	gyermek	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	/	_	X	_	_	_	_	_	_
+6	⁊	és	CONJ	C	_	_	_	_	_
+7	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	ańńat	anya	NOUN	N.PxS3.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+9	eẏèl	éjjel	ADV	Adv	_	_	_	_	_
+10	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	fus	fut	VERB	V.Subj.S2	Definite=Indef|Mood=Imp|Number=Sing|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+3	egiptomba	Egyiptom	PROPN	N:P.Ill	Case=Ill|Number=Sing	_	_	_	_
+4	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	leg	lesz	VERB	V.Subj.S2	Definite=Indef|Mood=Imp|Number=Sing|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+3	oth	ott	ADV	Adv:Pro	PronType=Dem	_	_	_	_
+4	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	miglen	amíglen	ADV	Adv:Pro:Rel	PronType=Rel	_	_	_	_
+2	mondoc	mond	VERB	V.S1	Definite=Indef|Mood=Ind|Number=Sing|Person=1|Tense=Pres|Voice=Act	_	_	_	_
+3	tenèked	te	PRON	N:Pro.Dat.S2	Case=Dat|Number=Sing|Person=2|PronType=Prs	_	_	_	_
+4	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	meꝛt	mert	SCONJ	C	_	_	_	_	_
+2	io̗uèndo̗uo̗l	jövendő	NOUN	N.Ins	Case=Ins|Number=Sing	_	_	_	_
+3	vagō	van	VERB	V.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+4	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	hog	hogy	SCONJ	C	_	_	_	_	_
+2	Herodes	Heródes	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+3	kèꝛèſſe	keres	VERB	V.Subj.S3.Def	Definite=Def|Mood=Imp|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+4	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+5	gèꝛmeket	gyermek	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+6	èluèʒtèni	elveszt	VERB	VPfx.V.Inf	VerbForm=Inf|Voice=Act	_	_	_	_
+7	o̗tèt	ő	PRON	N:Pro.S3.Acc	Case=Acc|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Ki	aki	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+2	felkèluė̄	felkelvén	ADV	VPfx.V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+3	veue	vesz	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+5	geꝛmeket	gyermek	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+6	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+3	ańńat	anya	NOUN	N.PxS3.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+4	eẏèl/	éjjel	ADV	Adv	_	_	_	_	_
+5	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	mene	megy	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+3	egiptomba	Egyiptom	PROPN	N:P.Ill	Case=Ill|Number=Sing	_	_	_	_
+4	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	vala	van	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+3	ot	ott	ADV	Adv:Pro	PronType=Dem	_	_	_	_
+4	Heꝛodes	Heródes	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+5	megholtiglan	meghalta	NOUN	N.Ter=iglAn	Case=Ter|Number=Sing	_	_	_	_
+6	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Hog	hogy	SCONJ	C	_	_	_	_	_
+2	bètèllèſednec	beteljesedik	VERB	VPfx.V.Cond.S3	Definite=Indef|Mood=Cnd|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+3	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	melʼ	amely	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+2	mondatot	mond	ADJ	V.Pass.PartPrf	Case=Nom|Degree=Pos|Number=Sing|VerbForm=Part:Past|Voice=Pass	_	_	_	_
+3	vꝛtol	Úr	PROPN	N:P.Abl	Case=Abl|Number=Sing	_	_	_	_
+4	ꝓpheta==	próféta	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+5	==miat	miatt	ADP	PP	_	_	_	_	_
+6	monduan	mondván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+7	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	Egiptombol	Egyiptom	PROPN	N:P.Ela	Case=Ela|Number=Sing	_	_	_	_
+2	hiuttam	hív	VERB	V.Past.S1	Definite=Indef|Mood=Ind|Number=Sing|Person=1|Tense=Past|Voice=Act	_	_	_	_
+3	èn	én	PRON	N:Pro.S1.Nom_gen	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+4	fiamat	fiú	NOUN	N.PxS1.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=1	_	_	_	_
+5	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Tahat	tehát	CONJ	C	_	_	_	_	_
+2	Heꝛodes	Heródes	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+3	latuan	látván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+4	/	_	X	_	_	_	_	_	_
+5	meꝛt	mert	SCONJ	C	_	_	_	_	_
+6	megčalattatot	megcsal	VERB	VPfx.V.Pass.Fact.Past.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Past|Voice=Cau|Voice=Pass	_	_	_	_
+7	volna	van	AUX	V.Cond	Mood=Cnd	_	_	_	_
+8	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+9	magoſoctol	mágus	NOUN	N.Pl.Abl	Case=Abl|Number=Plur	_	_	_	_
+10	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	igen	igen	ADV	Adv	_	_	_	_	_
+2	meghaꝛaguec	megharagszik	VERB	VPfx.V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+3	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	èꝛèʒtuen	eresztvén	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+3	mego̗lo̗	megöl	VERB	VPfx.V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	mendèn	minden	DET	Det	Definite=Indef|PronType=Art	_	_	_	_
+5	geꝛmekekèt	gyermek	NOUN	N.Pl.Acc	Case=Acc|Number=Plur	_	_	_	_
+6	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	kic	aki	PRON	N:Pro:Rel.Pl	Case=Nom|Number=Plur|PronType=Rel	_	_	_	_
+2	valanac	van	VERB	V.Ipf.P3	Definite=Indef|Mood=Ind|Number=Plur|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+3	Iudeanac	Júdea	PROPN	N:P.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+4	betlehemebèn	Betlehem	PROPN	N:P.PxS3.Ine	Case=Ine|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+5	/	_	X	_	_	_	_	_	_
+6	⁊	és	CONJ	C	_	_	_	_	_
+7	mend	mind	ADV	Adv:Pro	PronType=Tot	_	_	_	_
+8	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+9	videkibèn	vidék	NOUN	N.PxS3.Pl.Ine	Case=Ine|Number=Plur|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+10	ket	két	NUM	Q	Case=Nom|NumType=Card|Number=Sing	_	_	_	_
+11	èʒtèndèieket	esztendejű	ADJ	Adj.Pl.Acc	Case=Acc|Degree=Pos|Number=Plur	_	_	_	_
+12	⁊	és	CONJ	C	_	_	_	_	_
+13	alab	alább	ADV	Adv	_	_	_	_	_
+14	aʒ	az	DET	Det:Pro	PronType=Dem|_	_	_	_	_
+15	ido̗	idő	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+16	ʒèꝛent	szerint	ADP	PP	_	_	_	_	_
+17	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	ment	amint	ADV	Adv:Pro:Rel	PronType=Rel	_	_	_	_
+2	kèꝛdeʒkedet==	kérdezkedik	VERB	V.Past.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Past|Voice=Act	_	_	_	_
+3	==vala	van	AUX	V.Ipf	Mood=Ind|Tense=Imp	_	_	_	_
+4	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+5	magoſoktol	mágus	NOUN	N.Pl.Abl	Case=Abl|Number=Plur	_	_	_	_
+6	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Tahat	tehát	CONJ	C	_	_	_	_	_
+2	bètèlʼlʼeſedec	beteljesedik	VERB	VPfx.V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+3	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	melʼ	amely	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+2	mondatot	mond	VERB	V.Pass.Past.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Past|Voice=Pass	_	_	_	_
+3	Ieꝛemias	Jeremiás	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+4	ꝓpheta==	próféta	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+5	==miat	miatt	ADP	PP	_	_	_	_	_
+6	monduan	mondván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+7	_	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	Ʒ́o	szó	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+2	magaſſagocban	magasság	NOUN	N.Pl.Ine	Case=Ine|Number=Plur	_	_	_	_
+3	hallatot	hall	VERB	V.Pass.Past.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Past|Voice=Pass	_	_	_	_
+4	ſiralm	siralom	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+5	⁊	és	CONJ	C	_	_	_	_	_
+6	nag	nagy	ADJ	Adj	Case=Nom|Degree=Pos|Number=Sing	_	_	_	_
+7	oꝛdeitat	ordítat	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+8	_	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	Rachel	Ráhel	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	ſiratuan	siratván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+3	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	fiait	fiú	NOUN	N.PxS3.Pl.Acc	Case=Acc|Number=Plur|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+5	⁊	és	CONJ	C	_	_	_	_	_
+6	nem	nem	ADV	Adv	_	_	_	_	_
+7	akara	akar	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+8	megviǵaʒtaltatni	megvigasztal	VERB	VPfx.V.Pass.Inf	VerbForm=Inf|Voice=Pass	_	_	_	_
+9	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	meꝛt	mert	SCONJ	C	_	_	_	_	_
+2	nem	nem	ADV	Adv	_	_	_	_	_
+3	vadnac	van	VERB	V.P3	Definite=Indef|Mood=Ind|Number=Plur|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+4	¶	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Heꝛodes	Heródes	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+2	meghaluan	meghalván	ADV	VPfx.V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+3	ke·	kedig	CONJ	C	_	_	_	_	_
+4	ime	íme	INTJ	Inj/Utt	_	_	_	_	_
+5	vꝛnac	úr	NOUN	N.Dat	Case=Dat|Number=Sing	_	_	_	_
+6	angala	angyal	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+7	ièlenec	jelenik	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+8	ioſephnèc	József	PROPN	N:P.Dat	Case=Dat|Number=Sing	_	_	_	_
+9	almaban	álom	NOUN	N.PxS3.Ine	Case=Ine|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+10	egiptomban	Egyiptom	PROPN	N:P.Ine	Case=Ine|Number=Sing	_	_	_	_
+11	mōduan	mondván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+12	_	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	Kėlʼ	kel	VERB	V.Subj.S2	Definite=Indef|Mood=Imp|Number=Sing|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+2	fel	fel	ADP	VPfx	_	_	_	_	_
+3	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	ved	vesz	VERB	V.Subj.S2.Def	Definite=Def|Mood=Imp|Number=Sing|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+3	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+4	gèꝛmeket	gyermek	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+5	⁊	és	CONJ	C	_	_	_	_	_
+6	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	ańńat	anya	NOUN	N.PxS3.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+8	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	mėń	megy	VERB	V.Subj.S2	Definite=Indef|Mood=Imp|Number=Sing|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+3	iſꝛ̄l	Izrael	PROPN	N:P.Nom_gen	Case=Nom|Number=Sing	_	_	_	_
+4	ſo̗ldebè	föld	NOUN	N.PxS3.Ill	Case=Ill|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+5	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	meꝛt	mert	SCONJ	C	_	_	_	_	_
+2	megholtanac	meghal	VERB	VPfx.V.Past.P3=tAnAk	Definite=Indef|Mood=Ind|Number=Plur|Person=3|Tense=Past|Voice=Act	_	_	_	_
+3	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	kic	aki	PRON	N:Pro:Rel.Pl	Case=Nom|Number=Plur|PronType=Rel	_	_	_	_
+2	kèꝛèſic==	keres	VERB	V.P3.Def	Definite=Def|Mood=Ind|Number=Plur|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+3	==uala	van	AUX	V.Ipf	Mood=Ind|Tense=Imp	_	_	_	_
+4	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+5	gèꝛmecnᶜ	gyermek	NOUN	N.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+6	lèlket	lélek	NOUN	N.PxS3.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+7	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Ki	aki	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+2	felkèluen	felkelvén	ADV	VPfx.V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+3	veue	vesz	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+5	geꝛmeket	gyermek	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+6	⁊	és	CONJ	C	_	_	_	_	_
+7	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+8	ańńat	anya	NOUN	N.PxS3.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+9	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	io̗uo̗	jön	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+3	iſꝛ̄l	Izrael	PROPN	N:P.Nom_gen	Case=Nom|Number=Sing	_	_	_	_
+4	fo̗ldebè	föld	NOUN	N.PxS3.Ill	Case=Ill|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+5	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Haluā	hallván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	_	,	PUNCT	PUNCT	_	_	_	_	_
+4	hog	hogy	SCONJ	C	_	_	_	_	_
+5	Aꝛchellaus	Archelausz	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+6	oꝛʒaglana	országol	VERB	V.Cond.S3	Definite=Indef|Mood=Cnd|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+7	Iudeaban	Júdea	PROPN	N:P.Ine	Case=Ine|Number=Sing	_	_	_	_
+8	/	,	PUNCT	PUNCT	_	_	_	_	_
+9	Heꝛodèſeꝛt	Heródes	PROPN	N:P.Cau	Case=Cau|Number=Sing	_	_	_	_
+10	_	,	PUNCT	PUNCT	_	_	_	_	_
+11	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+12	atʼtʼaeꝛt	atya	NOUN	N.PxS3.Cau	Case=Cau|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+13	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	felèmec	félemik	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+2	odamenni	odamegy	VERB	VPfx.V.Inf	VerbForm=Inf|Voice=Act	_	_	_	_
+3	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	imtètuen	int	ADV	V.Pass.PartAdv=vÁn	VerbForm=Trans|Voice=Pass	_	_	_	_
+3	almaban	álom	NOUN	N.PxS3.Ine	Case=Ine|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+4	/	_	X	_	_	_	_	_	_
+5	mene	megy	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+6	galileanac	Galilea	PROPN	N:P.Dat	Case=Dat|Number=Sing	_	_	_	_
+7	videkibe	vidék	NOUN	N.PxS3.Ill	Case=Ill|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+8	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	iutuan	jutván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+3	lakoʒec	lakozik	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+5	varoſban	város	NOUN	N.Ine	Case=Ine|Number=Sing	_	_	_	_
+6	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	ki	aki	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+2	hiuatic	hív	VERB	V.Pass.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Pass	_	_	_	_
+3	naʒaꝛètnèc	Názáret	PROPN	N:P.Dat	Case=Dat|Number=Sing	_	_	_	_
+4	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	hog	hogy	SCONJ	C	_	_	_	_	_
+2	bètèlʼlʼeſednec	beteljesedik	VERB	VPfx.V.Cond.S3	Definite=Indef|Mood=Cnd|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+3	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	melʼ	amely	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+2	vagō	van	VERB	V.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+3	monduan	mondván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+4	ꝓpheta	próféta	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+5	miat	miatt	ADP	PP	_	_	_	_	_
+6	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	meꝛt	mert	SCONJ	C	_	_	_	_	_
+2	naʒaꝛeuſnac	názáreus	NOUN	N.Dat	Case=Dat|Number=Sing	_	_	_	_
+3	hiuattatic	hív	VERB	V.Pass.Pass.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Pass|Voice=Pass	_	_	_	_
+4	¶	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	A	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+2	napocbā	nap	NOUN	N.Pl.Ine	Case=Ine|Number=Plur	_	_	_	_
+3	io̗uo̗	jön	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+4	Ianus	János	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+5	baptiſta	baptista	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+6	predicaluā	prédikálván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+7	iudeanac	Júdea	PROPN	N:P.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+8	kiètlenebèn	kietlen	ADJ	Adj.PxS3.Ine	Case=Ine|Degree=Pos|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+9	/	_	X	_	_	_	_	_	_
+10	⁊	és	CONJ	C	_	_	_	_	_
+11	monduan	mondván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+12	_	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	Penitenciat	penitencia	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+2	taꝛčatoc	tart	VERB	V.Subj.P2	Definite=Indef|Mood=Imp|Number=Plur|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+3	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	meꝛt	mert	SCONJ	C	_	_	_	_	_
+2	èlko̗ʒèleit	elközelít	VERB	VPfx.V.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+3	menńècnèc	menny	NOUN	N.Pl.Dat_gen	Case=Dat|Number=Plur	_	_	_	_
+4	oꝛʒaǵa	ország	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+5	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Meꝛt	mert	SCONJ	C	_	_	_	_	_
+2	èʒ	ez	PRON	N:Pro	Case=Nom|Number=Sing|PronType=Dem	_	_	_	_
+3	aʒ	az	PRON	N:Pro	Case=Nom|Number=Sing|PronType=Dem	_	_	_	_
+4	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	kiro̗l	aki	PRON	N:Pro:Rel.Del	Case=Del|Number=Sing|PronType=Rel	_	_	_	_
+2	irattatot	íratik	ADJ	V.Fact.PartPrf	Case=Nom|Degree=Pos|Number=Sing|VerbForm=Part:Past|Voice=Cau	_	_	_	_
+3	Iſaias	Izajás	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+4	ꝓphā	próféta	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+5	miat	miatt	ADP	PP	_	_	_	_	_
+6	monduan	mondván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+7	_	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	Iuo̗lto̗nᶜ	üvölt	ADJ	V.PartPrs.Dat_gen	Case=Dat|Degree=Pos|Number=Sing|VerbForm=Part:Pres	_	_	_	_
+2	ʒaua	szó	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+3	kiètlenben	kietlen	ADJ	Adj.Ine	Case=Ine|Degree=Pos|Number=Sing	_	_	_	_
+4	_	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	alkoſſatoc	alkot	VERB	V.Subj.P2	Definite=Indef|Mood=Imp|Number=Plur|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+2	vꝛnac	Úr	PROPN	N:P.Dat	Case=Dat|Number=Sing	_	_	_	_
+3	utat	út	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+4	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	igaʒacka	igaz	ADJ	Adj.Pl.Fac	Case=Tra|Degree=Pos|Number=Plur	_	_	_	_
+2	tegetec	tesz	VERB	V.Subj.P2.Def	Definite=Def|Mood=Imp|Number=Plur|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+3	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+4	o̗ſuènit	ösvény	NOUN	N.PxS3.Pl.Acc	Case=Acc|Number=Plur|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+5	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Eʒ	ez	DET	Det:Pro	PronType=Dem|_	_	_	_	_
+2	Ianꝰ	János	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+3	ke·	kedig	CONJ	C	_	_	_	_	_
+4	val==	vall	VERB	V.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+5	==uala	van	AUX	V.Ipf	Mood=Ind|Tense=Imp	_	_	_	_
+6	ruhat	ruha	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+7	tèuecnèc	teve	NOUN	N.Pl.Dat_gen	Case=Dat|Number=Plur	_	_	_	_
+8	ʒo̗rėbo̗l	szőr	NOUN	N.PxS3.Ela	Case=Ela|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+9	/	,	PUNCT	PUNCT	_	_	_	_	_
+10	⁊	és	CONJ	C	_	_	_	_	_
+11	ko̗dmen	ködmön	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+12	ruhat	ruha	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+13	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+14	foꝛčoka	farcsik	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+15	ko̗ꝛńo̗l	körül	ADP	PP	_	_	_	_	_
+16	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+2	etke	étek	NOUN	N.PxS3	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+3	ke·	kedig	CONJ	C	_	_	_	_	_
+4	vala	van	VERB	V.Ipf.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+5	ſaſka	sáska	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+6	⁊	és	CONJ	C	_	_	_	_	_
+7	vad_mėʒ	vadméz	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+8	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Tahat	tehát	CONJ	C	_	_	_	_	_
+2	kimegen==	kimegy	VERB	VPfx.V.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+3	==uala	van	AUX	V.Ipf	Mood=Ind|Tense=Imp	_	_	_	_
+4	o̗_hoʒia	ő	PRON	N:Pro.All.S3	Case=All|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	mend	mind	ADV	Adv:Pro	PronType=Tot	_	_	_	_
+6	ihrlm̄	Jeruzsálem	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+7	⁊	és	CONJ	C	_	_	_	_	_
+8	mend	mind	ADV	Adv:Pro	PronType=Tot	_	_	_	_
+9	Iudea	Júda	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+10	/	_	X	_	_	_	_	_	_
+11	⁊	és	CONJ	C	_	_	_	_	_
+12	mēden	minden	DET	Det	Definite=Indef|PronType=Art	_	_	_	_
+13	vidėc	vidék	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+14	ioꝛdan	Jordán	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+15	ko̗rńo̗l	körül	ADP	PP	_	_	_	_	_
+16	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	megkèꝛèʒtelkednèc==	megkeresztelkedik	VERB	VPfx.V.P3	Definite=Indef|Mood=Ind|Number=Plur|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+3	==uala	van	AUX	V.Ipf	Mood=Ind|Tense=Imp	_	_	_	_
+4	o̗to̗llo̗	ő	PRON	N:Pro.Abl.S3	Case=Abl|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+5	ioꝛdanban	Jordán	PROPN	N:P.Ine	Case=Ine|Number=Sing	_	_	_	_
+6	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+7	bu̇no̗kèt	bűn	NOUN	N.PxP3.Acc	Case=Acc|Number=Sing|Number[psor]=Plur|Person[psor]=3	_	_	_	_
+8	meggunuan	meggyónván	ADV	VPfx.V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+9	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Latuan	látván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+4	leualtacnac	leválik	ADJ	VPfx.V.PartPrf.Pl.Dat_gen	Case=Dat|Degree=Pos|Number=Plur|VerbForm=Part:Past	_	_	_	_
+5	/	_	X	_	_	_	_	_	_
+6	⁊	és	CONJ	C	_	_	_	_	_
+7	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+8	ſaduceoſocnac	szadduceus	NOUN	N.Pl.Dat_gen	Case=Dat|Number=Plur	_	_	_	_
+9	ſokit	sok	NUM	Q.PxS3.Pl.Acc	Case=Acc|NumType=Card|Number=Plur|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+10	/	_	X	_	_	_	_	_	_
+11	io̗uo̗kèt	jön	ADJ	V.PartPrs.Pl.Acc	Case=Acc|Degree=Pos|Number=Plur|VerbForm=Part:Pres	_	_	_	_
+12	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+13	kèꝛèʒtſegere	keresztség	NOUN	N.PxS3.Sub	Case=Sub|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+14	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	monda	mond	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+2	nèkic	ők	PRON	N:Pro.Dat.P3	Case=Dat|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+3	/	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	Kečke_kigocnac	kecskekígyó	NOUN	N.Pl.Dat_gen	Case=Dat|Number=Plur	_	_	_	_
+2	nemʒèti	nemzet	NOUN	N.PxS3.Pl	Case=Nom|Number=Plur|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+3	_	,	PUNCT	PUNCT	_	_	_	_	_
+4	ki	ki	PRON	N:Pro:Int	Case=Nom|Number=Sing|PronType=Int	_	_	_	_
+5	mutatot	mutat	VERB	V.Past.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Past|Voice=Act	_	_	_	_
+6	nèktec	ti	PRON	N:Pro.Dat.P2	Case=Dat|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+7	èlfutnotoc	elfut	VERB	VPfx.V.Inf.P2	Number=Plur|Person=2|VerbForm=Inf|Voice=Act	_	_	_	_
+8	iſtènnèc	Isten	PROPN	N:P.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+9	io̗uendo̗	jön	ADJ	V.PartFut	Case=Nom|Degree=Pos|Number=Sing|VerbForm=Part:Fut	_	_	_	_
+10	haꝛagiatol	harag	NOUN	N.PxS3.Abl	Case=Abl|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+11	/	?	PUNCT	PUNCT	_	_	_	_	_
+
+1	tegetèc	tesz	VERB	V.Subj.P2.Def	Definite=Def|Mood=Imp|Number=Plur|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+2	aʒeꝛt	azért	ADV	Adv	_	_	_	_	_
+3	pnīanac	penitencia	NOUN	N.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+4	melto	méltó	ADJ	Adj	Case=Nom|Degree=Pos|Number=Sing	_	_	_	_
+5	gimo̗lčėt	gyümölcs	NOUN	N.PxS3.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+6	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	ne	ne	ADV	Adv	_	_	_	_	_
+3	akaꝛiatoc	akar	VERB	V.Subj.P2	Definite=Indef|Mood=Imp|Number=Plur|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+4	mondanotoc	mond	VERB	V.Inf.P2	Number=Plur|Person=2|VerbForm=Inf|Voice=Act	_	_	_	_
+5	tu̇nō̗_bènnètec	ti	PRON	N:Pro.Ine.P2	Case=Ine|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+6	/	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	Abrachamot	Ábrahám	PROPN	N:P.Acc	Case=Acc|Number=Sing	_	_	_	_
+2	ualʼlʼuc	vall	VERB	V.P1.Def	Definite=Def|Mood=Ind|Number=Plur|Person=1|Tense=Pres|Voice=Act	_	_	_	_
+3	atʼancnac	atya	NOUN	N.PxP1.Dat	Case=Dat|Number=Sing|Number[psor]=Plur|Person[psor]=1	_	_	_	_
+4	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	meꝛt	mert	SCONJ	C	_	_	_	_	_
+2	mondom	mond	VERB	V.S1.Def	Definite=Def|Mood=Ind|Number=Sing|Person=1|Tense=Pres|Voice=Act	_	_	_	_
+3	tu̇nèctec	ti	PRON	N:Pro.Dat.P2	Case=Dat|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+4	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	hog	hogy	SCONJ	C	_	_	_	_	_
+2	hatalmas	hatalmas	ADJ	Adj	Case=Nom|Degree=Pos|Number=Sing	_	_	_	_
+3	iſtèn	Isten	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+4	è	e	DET	Det:Pro	PronType=Dem|_	_	_	_	_
+5	ko̗uècbo̗l	kő	NOUN	N.Pl.Ela	Case=Ela|Number=Plur	_	_	_	_
+6	felko̗ltèni	felkelt	VERB	VPfx.V.Inf	VerbForm=Inf|Voice=Act	_	_	_	_
+7	abrachamnac	Ábrahám	PROPN	N:P.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+8	fiait	fiú	NOUN	N.PxS3.Pl.Acc	Case=Acc|Number=Plur|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+9	/	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	meꝛt	mert	SCONJ	C	_	_	_	_	_
+2	īmar	immár	ADV	Adv	_	_	_	_	_
+3	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+4	fèiʒè	fejsze	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+5	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+6	fa	fa	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+7	go̗keꝛeꝛe	gyökér	NOUN	N.PxS3.Sub	Case=Sub|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+8	vettetet	vet	ADJ	V.Pass.PartPrf	Case=Nom|Degree=Pos|Number=Sing|VerbForm=Part:Past|Voice=Pass	_	_	_	_
+9	/	:	PUNCT	PUNCT	_	_	_	_	_
+
+1	menden==	minden	PRON	N:Pro	Case=Nom|Number=Sing|PronType=Tot	_	_	_	_
+2	==fa	fa	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+3	aʒeꝛt	azért	ADV	Adv	_	_	_	_	_
+4	mėlʼ	amely	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+5	nē	nem	ADV	Adv	_	_	_	_	_
+6	teʒèn	tesz	VERB	V.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+7	io	jó	ADJ	Adj	Case=Nom|Degree=Pos|Number=Sing	_	_	_	_
+8	gimo̗lčo̗t	gyümölcs	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+9	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	kimèttètic	kimet	VERB	VPfx.V.Pass.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Pass	_	_	_	_
+2	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	⁊	és	CONJ	C	_	_	_	_	_
+2	a·	a	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+3	tu̇ʒbè	tűz	NOUN	N.Ill	Case=Ill|Number=Sing	_	_	_	_
+4	èrèʒtètic	ereszt	VERB	V.Pass.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Pass	_	_	_	_
+5	_	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	En	én	PRON	N:Pro.S1	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+2	valobiʒoń	valóbizony	ADV	Adv	_	_	_	_	_
+3	kèꝛèʒtellec	keresztel	VERB	V.S1.Obj2	Definite=2|Mood=Ind|Number=Sing|Person=1|Tense=Pres|Voice=Act	_	_	_	_
+4	tu̇to̗kèt	ti	PRON	N:Pro.P2.Acc	Case=Acc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+5	viʒbèn	víz	NOUN	N.Ine	Case=Ine|Number=Sing	_	_	_	_
+6	pnīara	penitencia	NOUN	N.Sub	Case=Sub|Number=Sing	_	_	_	_
+7	/	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	ki	aki	PRON	N:Pro:Rel	Case=Nom|Number=Sing|PronType=Rel	_	_	_	_
+2	ke·	kedig	CONJ	C	_	_	_	_	_
+3	io̗uèndo̗	jön	ADJ	V.PartFut	Case=Nom|Degree=Pos|Number=Sing|VerbForm=Part:Fut	_	_	_	_
+4	èn_vtannā	énután	PRON	PP.S1	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+5	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	èꝛo̗ſb	erős	ADJ	Adj.Cmp	Case=Nom|Degree=Cmp|Number=Sing	_	_	_	_
+2	to̗llèmto̗l	én	PRON	N:Pro.Abl.S1	Case=Abl|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+3	/	.	PUNCT	PUNCT	_	_	_	_	_
+

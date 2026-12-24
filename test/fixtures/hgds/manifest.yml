@@ -78,7 +78,31 @@ files:
     fetchable; re-cut per README
   copied: '2026-12-23'
   whole: false
-  trim: header + the first sentences (upstream 639 KB)
+  trim: header + the clauses of the first 4 txt lines (upstream 639 KB)
+- path: HGDS/txt/1521-Konyvecse_orig.txt
+  refetchable: false
+  provenance: local-trim
+  reason: member of the Zenodo 10017218 zip hungarian-HGDS-all.zip — not individually
+    fetchable; re-cut per README
+  copied: '2026-12-24'
+  whole: false
+  trim: header + the first 4 sentence lines
+- path: HGDS/txt/1466-MunchK_orig.txt
+  refetchable: false
+  provenance: local-trim
+  reason: member of the Zenodo 10017218 zip hungarian-HGDS-all.zip — not individually
+    fetchable; re-cut per README
+  copied: '2026-12-24'
+  whole: false
+  trim: header + the first 55 sentence lines
+- path: HGDS/anno/1466-MunchK_conll.txt
+  refetchable: false
+  provenance: local-trim
+  reason: member of the Zenodo 10017218 zip hungarian-HGDS-all.zip — not individually
+    fetchable; re-cut per README
+  copied: '2026-12-24'
+  whole: false
+  trim: header + the clauses of the first 55 txt lines
 - path: HGDS/norm/experiments/hungarian.hs-hu.dev.hs
   refetchable: false
   provenance: local-trim
