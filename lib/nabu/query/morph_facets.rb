@@ -525,7 +525,7 @@ module Nabu
         "POS" => %w[degree pos]
       }.freeze
 
-      # Cattex `msd` (geste): attribute → [facet, {value => façade value}],
+      # Cattex `msd` (geste, freem): attribute → [facet, {value => façade value}],
       # read by upstream's own doc/profil_annotation/Liste_morph.txt. CAS is
       # the Old French two-case system: n nominatif (the cas sujet) → nom,
       # r régime (the cas régime, the oblique of every non-subject use) →
@@ -792,7 +792,7 @@ module Nabu
         ["form", :coranicum_features, %w[corpus-coranicum].freeze],
         ["features", :qac_features, %w[quranic-corpus].freeze],
         ["inflection", :rea_features, %w[rea].freeze],
-        ["msd", :cattex_features, %w[geste].freeze],
+        ["msd", :cattex_features, %w[geste freem].freeze],
         ["msd", :heiser_penner_features, %w[ocp].freeze]
       ].freeze
 
@@ -983,7 +983,7 @@ module Nabu
         end
       end
 
-      # Cattex msd (geste): "|"-joined ATTRIBUTE=value atoms (class note);
+      # Cattex msd (geste, freem): "|"-joined ATTRIBUTE=value atoms (class note);
       # upstream's stray spaces around a value are trimmed.
       def cattex_features(msd, _token = nil)
         msd.to_s.split("|").each_with_object({}) do |atom, out|

@@ -2187,6 +2187,18 @@ sources:
     # narrative verse by definition. A whole-source declaration, the
     # parse-time mapping call.
     source_kind: literary/narrative/epic
+  freem:               # census 2026-12-24: 103 documents in five subcorpora (the collection facet)
+    facet: collection  # no genre field upstream; the subcorpus is a genre shelf for CornMol only
+    map:
+      "cornmol": literary/drama                  # 41 — excerpts of 17th-c. comedies (Corneille,
+      #                                            Molière, Scarron, Rotrou, d'Ouville), the
+      #                                            Théâtre Classique plays they sample
+    deliberate:
+      "presto-max": "a mixed shelf (35): prose fiction, essays, letters, verse, travel, history,
+        drama and the Encyclopédie — no per-text genre upstream"
+      "presto-gold": "training excerpts of mixed Presto texts, no boundaries (1)"
+      "setaf": "a mixed shelf of 16th-c. pamphlets (8): polemic, devotion, songs"
+      "gallicorpora": "a mixed shelf of Gallica prints (18): no genre upstream"
   perseus-farsilit:    # census 2026-12-20: 2 documents — the Divan of Hafez and its English translation
     # No genre field upstream. The source is one known work: the Divan is
     # chiefly ghazals, and the held Persian poetry source folds its ghazals

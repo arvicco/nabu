@@ -1,0 +1,19 @@
+sources:
+  freem:
+    # kind machine-postured — config/kind_map.yml folds the collection facet
+    # (cornmol → drama; the mixed subcorpora declared deliberate).
+    lect: {posture: identity, note: "fra → the fr anchor (codemap fra: fr), a document dated wholly
+        within the 15th century → frm (the six 15th-century Gallica prints; the DMF/LGeRM close
+        Middle French at 1500). The fr documents dated 1600–1789 stage onto fr:cls by the
+        registry's band inference; the 16th-century texts stay the bare fr anchor (no
+        préclassique stage exists)"}
+    dating: {posture: dated, note: "presto_max: the year its file name gives the text (Presto's
+        edition year), class edition — 34 of 35, the unmarked Encyclopédie text undated;
+        Gallicorpora: the file name's century, class edition; CornMol 17th c. (class composition),
+        SETAF 16th c. and presto_gold 1500–1799, from FreEM's own subcorpus labels — declared
+        coarse"}
+    places: {posture: unplaced, note: "no imprint or place field at document grain; the
+        presto_max named-entity columns (persons, places, organizations with Wikidata ids) ride
+        every passage as entity records (config/entity_index.yml), never a document place"}
+    script: {posture: implied, note: "Latin; the prints' own orthography (ſ, &, tildes kept as
+        upstream transcribes them)"}

@@ -322,6 +322,9 @@ module Nabu
           #                                 (when / notBefore-notAfter envelope; class-less — the
           #                                 charter's own date); place = the edition's issuing place
           "fornsvenska" => :compact_date_keys,
+          "freem" => :structured, # presto_max's file-name year and Gallicorpora's file-name century
+          #                         (class edition); the CornMol, SETAF and Presto-gold subcorpus
+          #                         labels as bands (17th c. composition, 16th c. edition, 16th–18th c.)
           "freising" => :structured, # the edition's own witness dating of the Clm 6426 record
           #                            (Kos: 972–1039, artifact class) on the transcription
           #                            layers; the modern translation siblings stay undated

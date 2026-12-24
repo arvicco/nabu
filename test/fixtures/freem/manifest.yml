@@ -1,0 +1,57 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Files of github.com/FreEM-corpora/FreEMlpm at master (HEAD
+# 69c4db15ad31d40f836747d8163c9623874c4613), retrieved 2026-12-24. The data
+# files are Git LFS objects: their payloads come from
+# media.githubusercontent.com, the rejected-version specimens are the LFS
+# pointer files themselves (raw.githubusercontent.com). Most files are
+# trimmed, so the adapter test is not re-run against fresh copies.
+source: freem
+adapter_test:
+retrieved: '2026-12-24'
+files:
+- path: Data/presto_max/presto_max_v7.1.txt
+  url: https://media.githubusercontent.com/media/FreEM-corpora/FreEMlpm/master/Data/presto_max/presto_max_v7.1.txt
+  whole: false
+  trim: four cuts of the 112.8 MB stream joined in file order — the file's header row, the Flores marker and its first three sentences; the Léry text whole (its marker, 19 tokens and the three words before Montaigne's marker); Montaigne's marker and first two sentences; the bare header row at byte 74,396,559 and the Encyclopédie's first two sentences
+- path: Data/presto_max/presto_max_v7.txt
+  url: https://raw.githubusercontent.com/FreEM-corpora/FreEMlpm/master/Data/presto_max/presto_max_v7.txt
+  whole: true
+  trim: none (the LFS pointer — rejected superseded-version specimen)
+- path: Data/cornMol/cornmol_gold_v2.tsv
+  url: https://media.githubusercontent.com/media/FreEM-corpora/FreEMlpm/master/Data/cornMol/cornmol_gold_v2.tsv
+  whole: false
+  trim: the header row, then for CORNEILLEP_SUIVANTE and MOLIERE_TARTUFFE the TRAIN marker and three sentences, the DEV and TEST markers and one sentence each, in file order
+- path: Data/cornMol/cornMol_gold.tsv
+  url: https://raw.githubusercontent.com/FreEM-corpora/FreEMlpm/master/Data/cornMol/cornMol_gold.tsv
+  whole: true
+  trim: none (the LFS pointer — rejected superseded-version specimen)
+- path: Data/presto_gold/presto_gold_v2.tsv
+  url: https://media.githubusercontent.com/media/FreEM-corpora/FreEMlpm/master/Data/presto_gold/presto_gold_v2.tsv
+  whole: false
+  trim: the header row and the first five sentences (22 lines)
+- path: Data/presto_gold/presto_gold.tsv
+  url: https://raw.githubusercontent.com/FreEM-corpora/FreEMlpm/master/Data/presto_gold/presto_gold.tsv
+  whole: true
+  trim: none (the LFS pointer — rejected superseded-version specimen)
+- path: Data/setaf/CRRPV19_Faictz_gold.tsv
+  url: https://media.githubusercontent.com/media/FreEM-corpora/FreEMlpm/master/Data/setaf/CRRPV19_Faictz_gold.tsv
+  whole: true
+  trim: none
+- path: Data/Gallicorpora/gallicorpora-15-bpt6k10516302.tsv
+  url: https://media.githubusercontent.com/media/FreEM-corpora/FreEMlpm/master/Data/Gallicorpora/gallicorpora-15-bpt6k10516302.tsv
+  whole: false
+  trim: the header row and the first three sentences (CRLF rows kept)
+- path: Data/Gallicorpora/gallicorpora-18-btv1b8613380t.tsv
+  url: https://media.githubusercontent.com/media/FreEM-corpora/FreEMlpm/master/Data/Gallicorpora/gallicorpora-18-btv1b8613380t.tsv
+  whole: false
+  trim: the header row and the first two sentences (CRLF rows kept)
+- path: Data/frantext_oa/L233.xml.tab
+  url: https://raw.githubusercontent.com/FreEM-corpora/FreEMlpm/master/Data/frantext_oa/L233.xml.tab
+  whole: false
+  trim: the first 19 rows (rejected grain specimen)
+- path: Data_outOfDomain/Data_outOfDomain_normalised/theatre_normalised/17/AUBIGNAC_PUCELLE_1642.tsv
+  url: https://raw.githubusercontent.com/FreEM-corpora/FreEMlpm/master/Data_outOfDomain/Data_outOfDomain_normalised/theatre_normalised/17/AUBIGNAC_PUCELLE_1642.tsv
+  whole: true
+  trim: none (the LFS pointer — rejected grain specimen)

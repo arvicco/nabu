@@ -1,0 +1,20 @@
+freem:
+  adapter: Nabu::Adapters::Freem
+  adopted: "2026-12-24"
+  axes: [romance]
+  wired: false   # adapter + fixtures built 2026-12-24; first sync pending
+  sync_policy: manual   # one LFS release line (v7.1 is the newest presto_max); re-read on demand
+  # FreEM LPM (github.com/FreEM-corpora/FreEMlpm; Gabay, Clérice, Gille
+  # Levenson, Camps, Tanguy; doi:10.5281/zenodo.6481300): early-modern
+  # French (16th–18th c.) with lemma, POS and morphology — the Presto
+  # project's 34 marked texts plus one unmarked (the Encyclopédie) in
+  # presto_max (4.71 M tokens, lemmas corrected, POS automatic: the
+  # passages declare silver), CornMol's gold excerpts of 41 comedies
+  # (witnesses of the held theatre-classique plays), presto_gold, eight
+  # SETAF pamphlets (gold) and 18 Gallicorpora prints (silver). Route: a
+  # sparse clone, then the Git LFS payloads of the taken files only
+  # (~121 MB, each verified against its pointer's sha256). Licence (README
+  # + CITATION.cff, read 2026-12-24): the Presto data CC BY-NC-SA 4.0, the
+  # project's own work CC BY 4.0 → source nc (Presto, and CornMol's
+  # Théâtre Classique text); setaf and Gallicorpora attribution per
+  # document. The texts are public domain.
