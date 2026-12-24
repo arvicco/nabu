@@ -84,7 +84,7 @@ module Nabu
         xml = Nokogiri::XML(SourceRead.utf8_file(path, label: label), &:strict)
         volume = xml.at_xpath("//t:text/t:body/t:div[@type='巻']", TEI) or
           raise Nabu::ParseError, "#{path}: no book div (type 巻) in the body"
-        Book.new(number: volume["n"].to_s, offices: volume["ana"].to_s.strip,
+        Book.new(number: book_number(volume), offices: volume["ana"].to_s.strip,
                  units: volume.xpath(".//t:div", TEI).select { |div| UNIT_TYPES.include?(div["type"]) }
                               .map { |div| unit(div) })
       rescue Nokogiri::XML::SyntaxError => e
@@ -92,6 +92,17 @@ module Nabu
       end
 
       private
+
+      # The book's number: its @n, or — where the div carries none (book
+      # 37's text file; its translation siblings carry n="37") — the digits
+      # of upstream's own xml:id "volume<n>". Empty when neither says, which
+      # the adapter's file-name check rejects.
+      def book_number(volume)
+        return volume["n"] if volume["n"]
+
+        id = volume.attribute_with_ns("id", "http://www.w3.org/XML/1998/namespace")&.value.to_s
+        id[/\Avolume(\d+)\z/, 1].to_s
+      end
 
       def unit(div)
         id = div["xml:id"] || div.attribute_with_ns("id", "http://www.w3.org/XML/1998/namespace")&.value

@@ -51,6 +51,10 @@ unit and only the article divs listed, whole and verbatim:
   241076; the 本奥書 layout table.
 - `tree/v8/engishiki_v8_r02_public.xml` — article 081001; the 本奥書
   table and the 奥書 with a copyist's colophon in the apparatus.
+- `tree/v37/engishiki_v37_r02_public.xml` — article 371010; the one
+  text file whose book div carries no `@n` (only `xml:id="volume37"`;
+  the -en sibling carries `n="37"`), cut on 2026-12-24 after the first
+  sync quarantined it.
 
 The trims were cut line-wise from the pretty-printed files, so every kept
 element is byte-identical to upstream.

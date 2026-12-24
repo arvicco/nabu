@@ -31,3 +31,9 @@ files:
     trim: >-
       header through publicationStmt; no standOff or facsimile; article 081001 and every non-article
       unit (README.md)
+  - path: tree/v37/engishiki_v37_r02_public.xml
+    url: https://zenodo.org/api/records/24578235/files/engishiki_v37_r02_public.xml/content
+    whole: false
+    trim: >-
+      header through publicationStmt; no standOff or facsimile; article 371010 and every non-article
+      unit (README.md)

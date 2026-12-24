@@ -49,9 +49,9 @@ class EngishikiTest < Minitest::Test
   end
 
   def test_one_document_per_book_and_the_translations_as_siblings
-    assert_equal %W[#{BASE}:v8 #{BASE}:v24 #{BASE}:v39 #{BASE}:v39-ja #{BASE}:v39-en],
+    assert_equal %W[#{BASE}:v8 #{BASE}:v24 #{BASE}:v37 #{BASE}:v39 #{BASE}:v39-ja #{BASE}:v39-en],
                  KLASS.new(translations: true).discover(FIXTURES).map(&:id)
-    assert_equal %W[#{BASE}:v8 #{BASE}:v24 #{BASE}:v39], KLASS.new.discover(FIXTURES).map(&:id),
+    assert_equal %W[#{BASE}:v8 #{BASE}:v24 #{BASE}:v37 #{BASE}:v39], KLASS.new.discover(FIXTURES).map(&:id),
                  "without the registry's translations flag only the text"
     assert_equal 0, KLASS.new.discovery_skips(FIXTURES).unrecognized
   end
@@ -103,6 +103,18 @@ class EngishikiTest < Minitest::Test
     assert_equal "legal/law", map["source_kind"]
   end
 
+  # Book 37's text file is the one whose book div carries no @n (its
+  # translation siblings do): the number is read from upstream's own
+  # xml:id "volume37" instead, and still checked against the file name.
+  def test_a_book_div_without_n_takes_its_number_from_its_xml_id
+    v37 = document("v37")
+    assert_equal 37, v37.metadata["book"]
+    assert_equal "典薬", v37.metadata["offices"]
+    tails = v37.map { |p| p.urn.delete_prefix("#{BASE}:v37:") }
+    assert_equal %w[shudai37 shikidai371 article371010 bidai37 okugaki37], tails
+    assert_includes v37.find { |p| p.urn.end_with?(":article371010") }.text, "凡九月九日、呉茱萸廿把"
+  end
+
   def test_a_book_number_disagreeing_with_its_file_is_a_parse_error
     Dir.mktmpdir do |dir|
       FileUtils.cp_r(File.join(FIXTURES, "."), dir)
@@ -140,12 +152,12 @@ class EngishikiTest < Minitest::Test
                                         license_class: "attribution")
     adapter = KLASS.new(translations: true)
     first = Nabu::Store::Loader.new(db: catalog, source: source).load_from(adapter, workdir: FIXTURES, full: true)
-    assert_equal 5, first.added
+    assert_equal 6, first.added
     assert_equal 0, first.errored
     passages = catalog[:passages].count
-    assert_equal 6 + 6 + 9 + 9 + 9, passages
+    assert_equal 6 + 6 + 5 + 9 + 9 + 9, passages
     second = Nabu::Store::Loader.new(db: catalog, source: source).load_from(adapter, workdir: FIXTURES, full: true)
-    assert_equal 5, second.skipped
+    assert_equal 6, second.skipped
     assert_equal passages, catalog[:passages].count
   end
 end
