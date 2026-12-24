@@ -72,6 +72,8 @@ module Nabu
       # order), so the window is wide — one ranked read costs the same at
       # 1,000 rows as at 200 (the scoring of every match dominates) — and
       # the lines pair in chunks, stopping once the page is full.
+      # const: over-fetch factors on a page window, exhaustion announced — a
+      # read bound, not a corpus claim
       INNER_LIMIT_FACTOR = 50
       PAIR_CHUNK_FACTOR = 5
 
@@ -82,6 +84,9 @@ module Nabu
       # costs 0.06 s. Above this many matches (about 0.65 s of ranking) the
       # page is served in corpus order, announced: a word that common
       # ranks as noise anyway.
+      # census: 199396, 2026-12-24, matches of the commonest word ("the")
+      # across the translation sources — the worst ranked read the ceiling
+      # guards
       RANK_CEILING = 100_000
 
       # How far past a hit the coverage look-ahead reads the translation
