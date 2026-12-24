@@ -76,6 +76,8 @@ module Nabu
         #                  "under the reign of Ashoka (r. 268--232 BCE)"),
         #                  placed by its sent_id prefix (girnar-1-1); an
         #                  unknown prefix mints the band without a place
+        #                  (Japanese-Modern: the Meiroku zasshi's run,
+        #                  1874–1875, with no sites at all)
         #   sent_id_year — the year (or year range) the sentence's own
         #                  sent_id opens with, before the text's short name
         #                  (CorAG 1460_Bearn_…, 1214-1342_Deux_…; ALTM
@@ -134,6 +136,15 @@ module Nabu
             [/\A(?<raw>kpv_1-7_Vyl_tujod_(?<year>1939)_09_10)_/, nil],
             [/\A(?<raw>Minin:OjsjaCvettez):/, 1962]
           ],
+          # README "References": the literary works the ids name, each with
+          # its year (Fadeev, Fedoseev, Kanjukov, Minin, Shadrin), and
+          # Minin's "Ojsja cvettez" as 1964 (this README's own date for
+          # it). The dialectology and grammars it quotes (Batalova 1975,
+          # Ponomareva 2016, Nekrasova & Sergeeva 2018) mint nothing.
+          "komi-permyak-uh" => [
+            [/\A(?<raw>(?:FadeevTP|FedoseevSA|KaniukovVI|MininIA|ShadrinI)_(?<year>\d{4})):/, nil],
+            [/\A(?<raw>Minin:OjsjaCvettez):/, 1964]
+          ],
           # README: the sent_ids are the IKDP corpus's own, each opening
           # with its recording session's date (kpv_izva20140325; 0000 for
           # an unknown month and day).
@@ -165,6 +176,11 @@ module Nabu
           "latin-circse" => {
             sent_id_authors: { /\ALatin_SenecaYounger_/ => SENECA, /\ASenPhoen-/ => SENECA, /\ATacGerma-/ => TACITUS }
           },
+          # Every sentence is from the Meiroku zasshi (README: "CHJ Meiji
+          # Era / Taishō Era Series I: Magazines - Meiroku Zasshi samples"),
+          # which ran from 1874 to 1875; the sent_ids name only the article
+          # (1-o_yo-1), so the treebank takes the magazine's run, unplaced.
+          "japanese-modern" => { band: [1874, 1875, "range"], raw: "Meiroku zasshi (1874–1875)", sites: {} },
           **URALIC_SOURCES.transform_values { |rules| { sent_id_sources: rules } }
         }.freeze
 

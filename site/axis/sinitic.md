@@ -21,7 +21,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these 34 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
 | `babelstone-ids` | dictionary | open | wired · manual | 97,680 entries |
 | `baley-manuscripts` | texts | attribution | wired · manual | 19 docs / 4,626 passages |
@@ -41,11 +41,11 @@ A source wears every desk it serves — these 34 answer this desk. Holdings are 
 | `qieyun-restored` | dictionary | attribution | wired · manual | 11,158 entries |
 | `sagartst` | dictionary | attribution | wired · manual | 5,120 entries |
 | `shuowen` | dictionary | attribution | wired · manual | 11,081 entries |
-| `suttacentral` | texts | open | wired · auto | 12,399 docs / 699,639 passages |
+| `suttacentral` | texts | open | wired · auto | 12,409 docs / 700,022 passages |
 | `tianyige` | texts | open | wired · frozen | 312 docs / 38,711 passages |
 | `tls` | dictionary | attribution | wired · manual | 23,179 entries |
 | `tshet-uinh` | dictionary | open | wired · manual | 42,563 entries |
-| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
+| `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
 | `unihan` | dictionary | open | wired · manual | 102,998 entries |
 | `viet-wikisource` | texts | attribution | wired · manual | 32 docs / 7,674 passages |
 | `wenhai` | dictionary | attribution | wired · manual | 3,085 entries |
@@ -58,9 +58,9 @@ A source wears every desk it serves — these 34 answer this desk. Holdings are 
 | `zhangrgyalrong` | dictionary | nc | wired · manual | 122 entries |
 | `zhongyuan` | dictionary | open | wired · manual | 5,877 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `zho` 543,313 · `lzh` 99,801 · `ltc` 58,680 · `vi` 52,107 · `och` 38,234 · `jpn` 32,607 · `cmn` 7,387 · `pli` 7,289 · `sit` 7,048 · `xct` 5,985 … and 7 more (`nabu axis sinitic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `zho` 543,313 · `lzh` 99,801 · `ltc` 58,680 · `vi` 52,107 · `och` 38,234 · `jpn` 32,608 · `cmn` 7,387 · `pli` 7,289 · `sit` 7,048 · `xct` 5,985 … and 7 more (`nabu axis sinitic` lists all).
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 23 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 54 more (`nabu axis sinitic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 24 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 54 more (`nabu axis sinitic` lists all).
 
 ## The desk's instruments
 

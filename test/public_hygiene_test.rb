@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "test_helper"
+require "open3"
 
 # Public-surface hygiene (owner rule 2026-08-30): every git-tracked file is
 # a PUBLIC surface. It may carry technical content and license-provenance
@@ -248,7 +249,103 @@ class PublicHygieneTest < Minitest::Test
     assert scanned?("test/fixtures/perseus/README.md"), "our fixture provenance notes are prose"
   end
 
+  # -- traces of the machine (Nabu::Ops::MachineTraces) ----------------------
+  #
+  # No tracked file names the machine it was written on: its home
+  # directory, its account name as a path segment, its host name, the
+  # committer's private address — read from the RUNNING machine, never
+  # listed here (a list would be the leak). Nor anyone's home directory,
+  # except a placeholder (MachineTraces::PLACEHOLDER_HOMES) or upstream's
+  # own bytes, listed below file by file with the reason. Every tracked
+  # file is read, fixtures included: upstream bytes may carry their
+  # authors' paths, never ours.
+  UPSTREAM_HOME_PATHS = {
+    "test/fixtures/giellalt-dicts/dict-olo-rus/src/Num_olorus.xml" =>
+      "upstream's schema location: the dictionary author's working path, as GiellaLT ships it",
+    "test/fixtures/giellalt-corpus/corpus-fit/converted/news/haparandabladet/tyst_protest_mot_bomber_6.5.pdf.xml" =>
+      "upstream's origFileName header: the converter's working path, as GiellaLT ships it",
+    "test/fixtures/oracc/html-en/rimanum/P405134.html" => "Oracc's server config path, in every rendered page",
+    "test/fixtures/oracc/html-en/rimanum/P405432.html" => "Oracc's server config path, in every rendered page",
+    "test/fixtures/oracc/html-en/saao-saa01/P224395.html" => "Oracc's server config path, in every rendered page",
+    "test/fixtures/oracc_p14_9/html-en/saao-saa08/P336145.html" => "Oracc's server config path, in every rendered page",
+    "test/fixtures/oracc_p14_13/html-en/blms/X000003.html" => "Oracc's server config path, in every rendered page"
+  }.freeze
+
+  def test_tracked_files_carry_no_trace_of_this_machine
+    machine = Nabu::Ops::MachineTraces.patterns(**Nabu::Ops::MachineTraces.local)
+    refute_empty machine, "the guard must know the running machine"
+    offenders = []
+    tracked_files.each do |rel|
+      text = tracked_text(rel) or next
+      Nabu::Ops::MachineTraces.offenses(text, machine).each do |line_no, reason|
+        offenders << "#{rel}:#{line_no}: #{reason}"
+      end
+      foreign = Nabu::Ops::MachineTraces.foreign_homes(text)
+      unless foreign.empty? || UPSTREAM_HOME_PATHS.key?(rel)
+        offenders << "#{rel}: a home directory (#{foreign.join(', ')})"
+      end
+      if scanned?(rel) && text.match?(Nabu::Ops::MachineTraces::LOCAL_TIMESTAMP)
+        offenders << "#{rel}: a timestamp with a local time-zone offset (public text stamps UTC)"
+      end
+    end
+
+    assert_empty offenders, "the tracked tree names a machine:\n  #{offenders.first(40).join("\n  ")}"
+  end
+
+  def test_the_upstream_home_path_exemptions_are_tracked_and_still_needed
+    tracked = tracked_files
+    UPSTREAM_HOME_PATHS.each_key do |rel|
+      assert_includes tracked, rel, "stale exemption: #{rel} is no longer tracked"
+      refute_empty Nabu::Ops::MachineTraces.foreign_homes(tracked_text(rel)), "stale exemption: #{rel}"
+    end
+  end
+
+  def test_the_machine_guard_bites_on_planted_traces
+    machine = Nabu::Ops::MachineTraces.patterns(**Nabu::Ops::MachineTraces.local)
+    planted = "bundle exec #{File.join(Dir.home, 'Dev', 'nabu', 'bin', 'nabu')} mcp\n"
+    refute_empty Nabu::Ops::MachineTraces.offenses(planted, machine), "a planted home path must be caught"
+    users = "/Users" # assembled, so this file never carries the specimen
+    assert_equal ["someone"], Nabu::Ops::MachineTraces.foreign_homes("#{users}/someone/notes.txt")
+    assert "2026-12-24T09:30:00-05:00".match?(Nabu::Ops::MachineTraces::LOCAL_TIMESTAMP)
+  end
+
+  # -- db/ tracks only its migration folders ----------------------------------
+  #
+  # Everything else under db/ is derived (the derivability law) — and two
+  # derived caches once rode into the tree keyed by absolute path. The
+  # ignore rule keeps a NEW derived file out by default; this pins it.
+  MIGRATION_DIRS = Nabu::Ops::GitHooks::MIGRATION_DIRS
+
+  def test_db_tracks_only_the_migration_folders
+    under_db = tracked_files.select { |rel| rel.start_with?("db/") }
+    assert(under_db.any? { |rel| rel.start_with?("db/migrate/") }, "the guard must see the migrations")
+    assert_empty under_db.grep_v(MIGRATION_DIRS), "derived data is tracked under db/"
+  end
+
+  def test_gitignore_keeps_new_derived_files_under_db_out
+    %w[db/a_new_cache.json db/canonical_identities.json db/git_identities.json db/catalog.sqlite3].each do |rel|
+      assert ignored?(rel), "#{rel} must be ignored"
+    end
+    %w[db/migrate/999_example.rb db/ledger_migrate/999_example.rb db/links_migrate/999_example.rb].each do |rel|
+      refute ignored?(rel), "#{rel} must stay trackable"
+    end
+  end
+
   private
+
+  def ignored?(rel)
+    _out, status = Open3.capture2e("git", "-C", ROOT, "check-ignore", "-q", "--no-index", rel)
+    status.success?
+  end
+
+  # A tracked file's bytes as scrubbed UTF-8 (binary fixtures included —
+  # a path in a SQLite fixture is still a path), or nil when absent.
+  def tracked_text(rel)
+    path = File.join(ROOT, rel)
+    return nil unless File.file?(path)
+
+    File.binread(path).force_encoding(Encoding::UTF_8).scrub("?")
+  end
 
   def scanned?(rel)
     return false if rel == SELF || GRANDFATHERED.include?(rel) || ALLOWLIST.key?(rel)

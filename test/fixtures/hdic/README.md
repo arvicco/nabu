@@ -10,7 +10,7 @@ license grant); only the row SET was trimmed.
   `TSJ_wakun.tsv` v1.1.8). The nk2028/HDIC mirror is a stale 2022 fork and
   was NOT fetched.
 - **Retrieved:** 2026-07-19, clone at commit
-  `c8c36835228d8e6be6ee5237517aa1f05ef83b21` (2026-07-15T16:09:08+09:00).
+  `c8c36835228d8e6be6ee5237517aa1f05ef83b21` (2026-07-15).
 - **License (verbatim README.md §"Data License Information and Access
   Rights"):** "License / Creative Commons Attribution-ShareAlike 4.0
   International License (CC BY-SA 4.0)" + "Access Rights (Availability) /

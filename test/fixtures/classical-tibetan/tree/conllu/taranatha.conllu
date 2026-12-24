@@ -1,0 +1,84 @@
+# sent_id = taranatha:001:T1
+# text = ༄༅།།
+1	༄	༄་	PUNCT	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T1
+2	༅	༅་	PUNCT	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T3
+3	།	།	PUNCT	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T5
+4	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=taranatha:001:T7
+
+# sent_id = taranatha:001:T9
+# text = དམ་པའི་ཆོས་རིན་པོ་ཆེ་འཕགས་པའི་ཡུལ་དུ་ཇི་ལྟར་དར་བའི་ཚུལ་གསལ་བར་སྟོན་པ་དགོས་འདོད་ཀུན་འབྱུང་ཞེས་བྱ་བ་བཞུགས།༄༅།།
+1	དམ་པ	དམ་པ་	VERB	_	VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T9
+2	འི་	གྱི་√case	ADP	_	Case=Gen	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T10
+3	ཆོས་	ཆོས་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T11
+4	རིན་པོ་ཆེ་	རིན་པོ་ཆེ་	ADJ	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T12
+5	འཕགས་པ	འཕག་√2	VERB	_	VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T13
+6	འི་	གྱི་√case	ADP	_	Case=Gen	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T14
+7	ཡུལ་	ཡུལ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T15
+8	དུ་	དུ་√case	ADP	_	Case=Ter	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T16
+9	ཇི་	ཇི་√p	PRON	_	PronType=Int	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T17
+10	ལྟར་དར་བ	ལྟར་དར་བ་	VERB	_	VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T18
+11	འི་	གྱི་√case	ADP	_	Case=Gen	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T19
+12	ཚུལ་	ཚུལ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T20
+13	གསལ་བ	གསལ་	VERB	_	Tense=Fut/Pres|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T21
+14	ར་	དུ་√case	ADP	_	Case=Ter	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T22
+15	སྟོན་པ་	སྟོན་	VERB	_	Tense=Pres|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T23
+16	དགོས་	དགོས་	VERB	_	VerbType=Aux	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T24
+17	འདོད་ཀུན་	འདོད་ཀུན་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T25
+18	འབྱུང་	འབྱུང་	VERB	_	Tense=Fut/Pres	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T26
+19	ཞེས་	ཞེས་	VERB	_	Mood=Qot	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T27
+20	བྱ་བ་	བྱེད་	VERB	_	Tense=Fut|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T28
+21	བཞུགས	བཞུགས་	VERB	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T29
+22	།	།	PUNCT	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T30
+23	༄	༄་	PUNCT	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T32
+24	༅	༅་	PUNCT	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T34
+25	།	།	PUNCT	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T36
+26	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=taranatha:001:T38
+
+# sent_id = taranatha:001:T40
+# text = ཨོཾ་སྭ་སྟི་པྲ་ཛེ་བྷྱཿདཔལ་ལྡན་དཔལ་གྱིིས་བརྒྱན་པ་དཔལ་གྱི་འབྱུང་གནས་དམ་པའི་ཆོས་རིན་པོ་ཆེ་འཕགས་པའི་ཡུལ་དུ་ཇི་ལྟར་དར་བའི་ཚུལ་གསལ་བར་སྟོན་པ་དགོས་འདོད་ཀུན་འབྱུང་ཞེས་བྱ་བ།
+1	ཨོཾ་	ཨོཾ་	X	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T40
+2	སྭ་སྟི་	སྭ་སྟི་	X	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T41
+3	པྲ་	པྲ་	X	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T42
+4	ཛེ་བྷྱཿ	ཛེ་བྷྱཿ་	X	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T43
+5	དཔལ་ལྡན་དཔལ་	དཔལ་ལྡན་དཔལ་	X	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T44
+6	གྱིིས་	གྱིིས་	ADJ	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T45
+7	བརྒྱན་པ་	རྒྱན་	VERB	_	Tense=Past|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T46
+8	དཔལ་	དཔལ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T47
+9	གྱི་	གྱི་√case	ADP	_	Case=Gen	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T48
+10	འབྱུང་གནས་	འབྱུང་གནས་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T49
+11	དམ་པ	དམ་པ་	VERB	_	VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T50
+12	འི་	གྱི་√case	ADP	_	Case=Gen	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T51
+13	ཆོས་	ཆོས་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T52
+14	རིན་པོ་ཆེ་	རིན་པོ་ཆེ་	ADJ	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T53
+15	འཕགས་པ	འཕག་√2	VERB	_	VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T54
+16	འི་	གྱི་√case	ADP	_	Case=Gen	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T55
+17	ཡུལ་	ཡུལ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T56
+18	དུ་	དུ་√case	ADP	_	Case=Ter	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T57
+19	ཇི་	ཇི་√p	PRON	_	PronType=Int	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T58
+20	ལྟ	ལྟ་	NOUN	_	NounType=Rel	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T59
+21	ར་	དུ་√case	ADP	_	Case=Ter	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T60
+22	དར་བ	དར་	VERB	_	Tense=Fut/Pres|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T61
+23	འི་	གྱི་√case	ADP	_	Case=Gen	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T62
+24	ཚུལ་	ཚུལ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T63
+25	གསལ་བ	གསལ་	VERB	_	Tense=Fut/Pres|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T64
+26	ར་	དུ་√case	ADP	_	Case=Ter	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T65
+27	སྟོན་པ་	སྟོན་	VERB	_	Tense=Pres|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T66
+28	དགོས་འདོད་ཀུན་འབྱུང་	དགོས་འདོད་ཀུན་འབྱུང་	PROPN	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T67
+29	ཞེས་	ཞེས་	VERB	_	Mood=Qot	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T68
+30	བྱ་བ	བྱེད་	VERB	_	Tense=Fut|VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T69
+31	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=taranatha:001:T70
+
+# sent_id = taranatha:001:T72
+# text = སངས་རྒྱས་སྲས་དང་སློབ་མར་བཅས་པ་ལ་ཕྱག་འཚལ་ལོ།།
+1	སངས་རྒྱས་སྲས་	སངས་རྒྱས་སྲས་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T72
+2	དང་	དང་√case	ADP	_	Case=Com	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T73
+3	སློབ་མ	སློབ་མ་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T74
+4	ར་	དུ་√case	ADP	_	Case=Ter	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T75
+5	བཅས་པ་	བཅས་	VERB	_	VerbForm=Vnoun	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T76
+6	ལ་	ལ་√case	ADP	_	Case=All	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T77
+7	ཕྱག་	ཕྱག་	NOUN	_	Number=Sing	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T78
+8	འཚལ་	འཚལ་	VERB	_	Tense=Fut/Pres	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T79
+9	ལོ	འོ་√cv	PART	_	Mood=Ind	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T80
+10	།	།	PUNCT	_	_	0	root	_	SpaceAfter=No|Tokenid=taranatha:001:T81
+11	།	།	PUNCT	_	_	0	root	_	SpaceAfter=Yes|Tokenid=taranatha:001:T83
+

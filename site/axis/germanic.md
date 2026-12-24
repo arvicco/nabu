@@ -28,7 +28,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these 79 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
 | `adl` | texts | open | wired · manual | 161 docs / 520,701 passages |
 | `aspr` | texts | attribution | wired · manual | 349 docs / 30,550 passages |
@@ -91,7 +91,7 @@ A source wears every desk it serves — these 79 answer this desk. Holdings are 
 | `sks` | texts | open | wired · manual | 211 docs / 44,242 passages |
 | `stationers-register` | texts | attribution | wired · manual | 10,453 docs / 26,047 passages |
 | `statutes-realm` | texts | open | wired · manual | 661 docs / 8,053 passages |
-| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
+| `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
 | `wellcome` | texts | open | wired · manual | 26,014 docs / 5,939,759 passages |
 | `wiktionary-ang` | dictionary | attribution | wired · manual | 68,904 entries |
 | `wiktionary-dum` | dictionary | attribution | wired · manual | 2,342 entries |
@@ -112,9 +112,9 @@ A source wears every desk it serves — these 79 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `en` 605,341 · `ang` 180,048 · `ita` 168,454 · `lat` 155,973 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 63,986 · `sv` 57,059 · `da` 46,435 … and 57 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `en` 605,341 · `ang` 180,048 · `ita` 168,454 · `lat` 155,973 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 63,986 · `sv` 57,059 · `da` 46,435 … and 57 more (`nabu axis germanic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 32 more (`nabu axis germanic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
 
 ## The desk's instruments
 

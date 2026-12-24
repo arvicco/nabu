@@ -1,0 +1,20 @@
+sources:
+  mcvf-ppchf:
+    # kind machine-postured — the mcvf-ppchf fold in kind_map.yml over the file
+    # name's form letter (verse folds to literary/poetry; prose is a form, not
+    # a kind — reviewed as deliberate).
+    lect: {posture: identity, note: "the code IS the claim, chosen per text from the registry band
+        its file-name date falls in — fro to 1399, frm 1400–1599, fr from 1600 (nabu-lects fro
+        [842, 1400], frm [1400, 1600]); census of the tree at 9ee148c0: 33 fro · 7 frm · 0 fr.
+        The French philological seam (Middle French from c. 1330–1350) would move Froissart's
+        eight volumes, the Prise d'Alexandrie and Perceforest to frm — the registry's seam
+        governs, the gap is stated"}
+    dating: {posture: dated, note: "all 40 texts: the file-name date — upstream's \"date of
+        composition (or best estimate)\", x = the decade (116x → 1160–1169) — as a :structured
+        envelope, class composition; the sources pages' Date of composition / Date of manuscript
+        prose rides verbatim. Declared coarse: the Valois letters' per-letter dates sit in
+        date_content CODE leaves on the code lane, not mined to the passage"}
+    places: {posture: unplaced, note: "no sources-page record carries a place of writing; the
+        Valois letters' places ride only inside date_content CODE leaves (code lane, verbatim)"}
+    script: {posture: implied, note: "Latin-script Old and Middle French in the editions'
+        spelling (the Valois autographs diplomatic: \"jnantilhonme\", \"anvoiant\")"}

@@ -919,12 +919,31 @@ module Nabu
         "nenets-tundra" => {
           repo: "https://github.com/UniversalDependencies/UD_Nenets-Tundra",
           language: "yrk", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # Japanese — Modern (Omura, Asahara, Takahashi; NINJAL): six articles
+        # of the Meiroku zasshi (1874–1875) from NINJAL's Corpus of
+        # Historical Japanese (README: "the sentences from CHJ Meiji Era /
+        # Taishō Era Series I: Magazines - Meiroku Zasshi samples"), the
+        # BCCWJ-DepPara annotation converted to UD — lemmas, UPOS and
+        # relations "converted from manual", XPOS (the UniDic POS) "manual
+        # native". stats.xml: 822 sentences / 14,494 words, test only; the
+        # sent_id names the article (1-o_yo-1 … 6-o_yo-93). Last data change
+        # at the r2.4 tag (2019); master is that tree plus eval.log commits.
+        # README.txt only (the TDT shape). LICENSE.txt "Creative Commons
+        # Attribution-NonCommercial-NoDerivs 3.0 Unported" + README metadata
+        # "License: CC BY-NC-ND 3.0" → nc (the TraCES BY-NC-ND precedent:
+        # held verbatim, never redistributed). Language: UD's `ja` carried as
+        # the registry anchor `jpn` (the stage, jpn:mod, is the override in
+        # config/lect_overrides.yml).
+        "japanese-modern" => {
+          repo: "https://github.com/UniversalDependencies/UD_Japanese-Modern",
+          language: "jpn", license: "CC BY-NC-ND 3.0", license_class: "nc"
         }
       }.freeze
 
       MANIFEST = Nabu::SourceManifest.new(
         id: "ud",
-        name: "Universal Dependencies — ancient treebanks",
+        name: "Universal Dependencies treebanks",
         license: "CC BY-NC-SA (varies per treebank — see per-repo LICENSE)",
         license_class: "nc",
         upstream_url: "https://github.com/UniversalDependencies",

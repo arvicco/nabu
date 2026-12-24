@@ -98,6 +98,10 @@ bhsa:
   upstream: "[ETCBC BHSA](https://github.com/ETCBC/bhsa)"
   contents: The Hebrew Bible with full clause/phrase syntax, ketiv-qere and per-lexeme glosses — 426,590 words (synchronized 18 July 2026)
   license: CC BY-NC 4.0
+bialek-annals:
+  upstream: "[Linguistic annotation of the Old Tibetan Annals](https://doi.org/10.5281/zenodo.10182428) (Joanna Bialek, with Tom Heumann)"
+  contents: "The Old Tibetan Annals I (Pelliot tibétain 1288 + IOL Tib J 750), the court's year-by-year record of 650–747, annotated by hand morpheme by morpheme — lemma, English gloss, part of speech, morphology, syntax and discourse tiers — line by line in Tibetan script on OTDO's line numbers: 1 document / 307 lines (synchronized 24 December 2026)"
+  license: CC BY 4.0
 bibyeonsa:
   upstream: "[비변사등록 Records of the Border Defense Command](https://www.data.go.kr/data/15053636/fileData.do) (National Institute of Korean History)"
   contents: 273 volumes / 93,528 entries of the Joseon military council's register (synchronized 18 August 2026)
@@ -138,6 +142,10 @@ classical-modern:
   upstream: "[Classical-Modern](https://github.com/NiuTrans/Classical-Modern) (NiuTrans)"
   contents: 'Classical↔Modern Chinese parallel corpus: 14,608 chapters / 1,944,934 sentence pairs; the modern translations are web-crawled, as the README says, with each chapter''s crawl sources carried (synchronized 29 August 2026)'
   license: MIT
+classical-tibetan:
+  upstream: "[Classical Tibetan Corpus](https://github.com/tibetan-nlp/classical-tibetan-corpus) (Garrett, Hill, Rode, Solmsdorf, Wangyal)"
+  contents: "Five Classical Tibetan texts with a lemma, part of speech and features on every word — the Sutra of the Wise and the Foolish, Bu ston's History of Buddhism (1322), the lives of Milarepa (1488) and Marpa (1505), Tāranātha's History of Buddhism in India (1608) — with the English of Milarepa, Marpa and the Sutra beside them; lemmas by lexicon lookup (silver): 8 documents / 36,213 passages (synchronized 24 December 2026)"
+  license: CC BY 4.0
 clics:
   upstream: "[CLICS³](https://clics.clld.org/)"
   contents: 'The cross-linguistic colexification network: 2,919 concepts / 4,228 weighted edges over ~3,156 varieties (synchronized 26 July 2026)'
@@ -336,6 +344,10 @@ eng-web:
   upstream: "[eBible.org](https://ebible.org/) via open-bibles"
   contents: World English Bible
   license: Public domain
+erab:
+  upstream: "[ERAB — Eesti regilaulude andmebaas](https://github.com/rahvaluule/erab) (Estonian Folklore Archives, Estonian Literary Museum)"
+  contents: "Estonian runosongs (regilaul) written down in the 19th and 20th centuries, North and South Estonian and Setomaa — each text in the collector's spelling with the archive's normalized line beside it, its parish, collector, singer and song type: 108,947 texts / 2,074,187 lines (synchronized 24 December 2026)"
+  license: No licence stated → `research_private`, credited
 etcsl:
   upstream: "[ETCSL](https://etcsl.orinst.ox.ac.uk/) (Oxford, via the OTA/LLDS record)"
   contents: 'The Electronic Text Corpus of Sumerian Literature: 394 hand-lemmatized composites + 381 English prose translations (synchronized 19 July 2026)'
@@ -352,6 +364,10 @@ fornsvenska:
   upstream: "[Fornsvenska textbanken](https://spraakbanken.gu.se/) (Språkbanken Text)"
   contents: 'Old Swedish laws, prose and verse: 155 texts / 170,872 passages (synchronized 13 August 2026)'
   license: CC BY 4.0
+freem:
+  upstream: "[FreEM LPM](https://github.com/FreEM-corpora/FreEMlpm) (Gabay, Clérice, Gille Levenson, Camps et al.)"
+  contents: "French of the 16th–18th centuries lemmatized word by word — the Presto texts from Flores and Rabelais to Montaigne, the Astrée, Voltaire and the Encyclopédie, CornMol's excerpts of 41 comedies of Corneille and Molière, eight 16th-century pamphlets and eighteen Gallica prints: 103 documents / 150,521 passages (synchronized 24 December 2026)"
+  license: CC BY-NC-SA 4.0 (Presto, CornMol) / CC BY 4.0 (the rest)
 freising:
   upstream: "[Brižinski spomeniki e-edition](https://nl.ijs.si/e-zrc/bs/) (ZRC SAZU / IJS)"
   contents: The Freising Manuscripts, three transcription layers + translations
@@ -360,6 +376,10 @@ gams-zrcalo:
   upstream: "[*Zrcalo člověčaskago spasenja* (1445)](https://gams.uni-graz.at/speculum) (Kramarić &amp; Schneider, GAMS / Univ. of Graz)"
   contents: The Slavonic *Speculum humanae salvationis* of 1445 in a digital edition (synchronized 11 October 2026)
   license: CC BY 4.0
+giellalt-corpus:
+  upstream: "[GiellaLT corpora](https://github.com/giellalt) (Giellatekno, UiT The Arctic University of Norway, and Divvun)"
+  contents: "Running text in eight Sámi languages, Meänkieli and Kven — mostly modern prose (parliament, laws, news, school and church texts, fiction), with the North Sámi Bible of 1895, the New Testaments of 1840 and 1850, Leem's sermon of 1757, 19th-century catechisms, hymnals and newspapers: 23,213 texts / 1,395,421 paragraphs (synchronized 24 December 2026)"
+  license: The redistributable free part of the corpus, with credit
 glaux:
   upstream: "[GLAUx](https://github.com/alekkeersmaekers/glaux) (Keersmaekers, Leuven)"
   contents: "~20M tokens of Ancient Greek, 8th c. BCE – 4th c. CE, automatically annotated for lemma/morphology/syntax — the analysis-side complement to the held editions and the library's silver lemma tier, labeled as such on every hit: 1,421 works / 968,578 passages (synchronized 24 July 2026)"
@@ -406,6 +426,10 @@ guaman-poma:
   upstream: "[Guaman Poma, *Nueva corónica y buen gobierno*](https://poma.kb.dk/permalink/2006/poma/info/es/frontpage.htm) (Royal Danish Library)"
   contents: The whole chronicle, page by page — Spanish with Quechua and Aymara passages (transcription Murra, Adorno, Urioste; synchronized 11 October 2026)
   license: Public Domain Mark 1.0
+hachidaishu:
+  upstream: "[Hachidaishu Classical Japanese Poetic Vocabulary Dataset](https://doi.org/10.5281/zenodo.14001396) (Hilofumi Yamamoto and Bor Hodošček, v1.0.1)"
+  contents: "The eight imperial waka anthologies from the Kokinshū to the Shinkokinshū, every poem cut into words by hand with its dictionary form, part of speech and Bunruigoihyō classes: 8 anthologies / 9,499 poems (synchronized 24 December 2026)"
+  license: CC BY 4.0
 hdic:
   upstream: "[HDIC](https://github.com/shikeda/HDIC)"
   contents: 'The Heian-period hanzi dictionaries: Yuanben/Songben Yupian, Tenrei Banshō Meigi, Shinsen Jikyō'
@@ -516,6 +540,10 @@ madurai:
   upstream: "[Project Madurai](https://www.projectmadurai.org/) (K. Kalyanasundaram et al.)"
   contents: 755 classical Tamil e-texts / 1,214,683 line passages, the pre-modern cone of the works list (synchronized 13 October 2026)
   license: 'Header grant: freely distributable with the header page intact — carried verbatim on every document'
+mcvf-ppchf:
+  upstream: "[MCVF 2.0 + PPCHF 1.0](https://github.com/beatrice57/mcvf-plus-ppchf) (Martineau, Hirschbühler, Kroch, Morin; Kroch and Santorini)"
+  contents: "Old and Middle French parsed by hand, every sentence with corrected tags and a constituency tree — from Saint Léger and the Chanson de Roland through Chrétien, Joinville and Froissart to Commynes and the letters of Marguerite de Valois: 40 texts / 80,348 sentences (synchronized 24 December 2026)"
+  license: CC BY-NC-SA 4.0
 mdz-protestant:
   upstream: "[MDZ](https://www.digitale-sammlungen.de/) (Bayerische Staatsbibliothek)"
   contents: 16th-century Slovene and Croatian Protestant prints — Trubar, Bohorič — in MDZ's uncorrected page OCR (synchronized 11 October 2026)
@@ -760,6 +788,10 @@ skjaervo-khotanese:
   upstream: "[Khotanese Manuscripts from Chinese Turkestan in the British Library](https://doi.org/10.5281/zenodo.3372682) (P. O. Skjærvø)"
   contents: 2,357 manuscript records / 14,574 transliterated Khotanese lines — upstream's own draft caveat carried verbatim (synchronized 28 September 2026)
   license: CC BY 4.0
+skvr:
+  upstream: "[SKVR — Suomen Kansan Vanhat Runot](https://github.com/sks190/SKVR) (Finnish Literature Society)"
+  contents: "The Old Poems of the Finnish People: Finnic oral poetry recorded 1564–1939 in Karelian, Livvi, Ludian, Ingrian, Votic, Veps and Finnish — runosongs, charms, laments, wedding and work songs, the material of the Kalevala, each text with its recording year, place, collector and song types: 89,014 texts / 1,416,734 lines (synchronized 24 December 2026)"
+  license: CC BY 4.0
 sl-lexica:
   upstream: "[ZRC SAZU](https://www.zrc-sazu.si/) via [CLARIN.SI](https://www.clarin.si/)"
   contents: Pleteršnik's *Slovensko-nemški slovar* (1894–95), the Janez Svetokriški lexicon, and the 16th-century Slovenian word inventory — 139,405 entries (synchronized 17 July 2026)
@@ -860,6 +892,10 @@ viet-wikisource:
   upstream: "[Wikisource](https://zh.wikisource.org/) — the Đại Việt classical shelf"
   contents: The 大越史記全書 and chữ Hán showpieces of Vietnam's classical literature (synchronized 18 August 2026)
   license: Texts PD; transcription CC BY-SA 4.0
+vnsk:
+  upstream: "[VNSK — Varhaisnykysuomen korpus](https://www.kielipankki.fi/) (Institute for the Languages of Finland, via Kielipankki Korp)"
+  contents: "The Corpus of Early Modern Finnish: the written Finnish of the 19th century, mostly 1810–1880 — Lönnrot, Kivi, Juteini, Gottlund, Topelius's folk-poem collections, the weeklies and almanacs, schoolbooks, two Swedish–Finnish lexicons and the decrees in Finnish 1811–1897: 783 texts / 376,079 passages (synchronized 24 December 2026)"
+  license: EUPL v1.2
 vuk-danicic:
   upstream: "[Rs1Bible](https://github.com/spthmpsn/Rs1Bible) (USFM, after the Unbound Bible)"
   contents: The Vuk–Daničić Serbian Bible — the 1847 New Testament and 1865 Old Testament, ijekavian (synchronized 11 October 2026)

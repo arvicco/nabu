@@ -13,9 +13,9 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 48 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 49 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
 | `ambuda` | texts | attribution | wired · manual | 342 docs / 111,972 passages |
 | `ap90` | dictionary | nc | wired · manual | 34,882 entries |
@@ -38,6 +38,7 @@ A source wears every desk it serves — these 48 answer this desk. Holdings are 
 | `mw` | dictionary | nc | wired · manual | 193,890 entries |
 | `nabu-data` | feature module | attribution | wired · manual | the library's own published datasets, read back (form-to-lemma tables) |
 | `osbct` | texts | nc | wired · frozen | 118 docs / 89,512 passages |
+| `pali-canon-lemmas` | feature module | nc | not yet wired | lemma layer — DPD lemmas and gold judgments on the SuttaCentral Pāli canon |
 | `paramara` | texts | attribution | wired · manual | 114 docs / 2,373 passages |
 | `prakrit-texts` | texts | attribution | wired · auto | 31 docs / 36,391 passages |
 | `pts-ped` | dictionary | nc | wired · frozen | 15,654 entries |
@@ -48,11 +49,11 @@ A source wears every desk it serves — these 48 answer this desk. Holdings are 
 | `siddham` | texts | attribution | wired · manual | 427 docs / 6,334 passages |
 | `sii-clean` | texts | attribution | wired · auto | 18,903 docs / 318,689 passages |
 | `skd` | dictionary | nc | wired · manual | 42,531 entries |
-| `suttacentral` | texts | open | wired · auto | 12,399 docs / 699,639 passages |
+| `suttacentral` | texts | open | wired · auto | 12,409 docs / 700,022 passages |
 | `tamilex` | texts | nc | wired · auto | 7,913 docs / 15,309 passages |
 | `te-wikisource` | texts | attribution | wired · manual | 453 docs / 208,794 passages |
 | `tipitaka-lk` | texts | research_private | wired · auto | 563 docs / 456,965 passages |
-| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
+| `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
 | `vcp` | dictionary | nc | wired · manual | 50,135 entries |
 | `vedaweb` | texts | attribution | wired · manual | 1,028 docs / 10,552 passages |
 | `wiktionary-dv` | dictionary | attribution | wired · manual | 2,047 entries |
@@ -66,9 +67,9 @@ A source wears every desk it serves — these 48 answer this desk. Holdings are 
 | `wiktionary-ta` | dictionary | attribution | wired · manual | 13,855 entries |
 | `wiktionary-te` | dictionary | attribution | wired · manual | 23,325 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `san` 982,737 · `pli` 123,815 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 18,619 · `tam` 14,610 · `mal` 11,505 · `lzh` 6,657 · `xct` 5,986 · `tel-Latn` 5,104 … and 33 more (`nabu axis indic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `san` 982,737 · `pli` 123,815 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 18,619 · `tam` 14,610 · `mal` 11,505 · `lzh` 6,657 · `xct` 5,986 · `tel-Latn` 5,104 … and 33 more (`nabu axis indic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 38 more (`nabu axis indic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
 
 ## The desk's instruments
 

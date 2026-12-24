@@ -113,6 +113,8 @@ module Nabu
           #                                   (radiocarbon / burial terminus; an edition inherits its
           #                                   manuscript's); place = the excavated findspot when provenanced
           "bdcamoes" => :structured,
+          "bialek-annals" => :structured, # the metadata sheet's orig. date ("7–8th c." → 601–800),
+          #                                 class composition; no place claim
           "belgu" => :structured, # the find header's Date (centuries, CE years, a closing year
           #                         span; prose raw only); place = the find place + the exact or
           #                         locality coordinates ("geo")
@@ -169,6 +171,9 @@ module Nabu
           #                        envelope (not_after 325, Nicaea)
           "classical-modern" => :work_era, # the work's attributed era (config/work_eras.yml,
           #                                  keyed on metadata "book"), composition class
+          "classical-tibetan" => :structured, # the README annotator's note per text ("Composed
+          #                                     in 1322.", "ca. 9./10. century."), class
+          #                                     composition; "Region: Tibet" rides metadata only
           "cllg-freed" => :structured, # the TLG canon century dating of each work (CllgFreed::TlgDate,
           #                              class composition; 6,139 of 6,626 parse); Varia/Incertum
           #                              fall back to the edition's print year (EDITION_FALLBACK)
@@ -319,6 +324,9 @@ module Nabu
           #                                 (when / notBefore-notAfter envelope; class-less — the
           #                                 charter's own date); place = the edition's issuing place
           "fornsvenska" => :compact_date_keys,
+          "freem" => :structured, # presto_max's file-name year and Gallicorpora's file-name century
+          #                         (class edition); the CornMol, SETAF and Presto-gold subcorpus
+          #                         labels as bands (17th c. composition, 16th c. edition, 16th–18th c.)
           "freising" => :structured, # the edition's own witness dating of the Clm 6426 record
           #                            (Kos: 972–1039, artifact class) on the transcription
           #                            layers; the modern translation siblings stay undated
@@ -343,6 +351,10 @@ module Nabu
           "gu-wikisource" => :edition_year_text, # P120-3: the scan Index's verbatim
           #                                         વર્ષ= print year (date_class edition)
           "guaman-poma" => :structured,
+          "hachidaishu" => :work_era, # each imperial anthology's compilation, from the order to
+          #                             the presentation (config/work_eras.yml, keyed on metadata
+          #                             "anthology"); the poems inside are older — the anthology's
+          #                             era, not each poem's
           "hmml-reading-room" => :structured, # P154: the catalogue's own envelope (min beginDate ..
           #                                     max endDate over the parts, century label raw;
           #                                     18,001 of 18,892 records, 2026-11-01 generation),
@@ -455,6 +467,9 @@ module Nabu
           "mazarinades" => :structured, # the bibliographic entry's typed dates (Moreau,
           #                               Mazarine, Carrier …: the narrowest year envelope);
           #                               place = the imprint pubPlace + its GeoNames ref
+          "mcvf-ppchf" => :structured, # the file name's date of composition ("or best estimate";
+          #                              "116x" the decade), class composition — upstream's one
+          #                              uniform claim per text; the record's date prose rides raw
           "mdz-protestant" => :structured,
           "memis" => :structured, # the inscription's typed origDate (Slovene prose: a year,
           #                         a day date, "1581/2", "2. pol. 15. stol."); place =

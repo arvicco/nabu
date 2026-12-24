@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: uralic
   origin: generated
-  sources: "agricola digar-corpora erzya-nt-1821 giellalt-dicts hgds inel-enets inel-kamas inel-nenets inel-nganasan inel-selkup liv4ever mordvin-folk-poetry nytud-uralic omagyar paasonen-mw ud uralex vakk vks westoldturkic wiktionary-et wiktionary-hu wiktionary-izh wiktionary-kpv wiktionary-krl wiktionary-lud wiktionary-mdf wiktionary-mhr wiktionary-mns-nor wiktionary-myv wiktionary-se wiktionary-sjd wiktionary-sje wiktionary-smi-pro wiktionary-smj wiktionary-smn wiktionary-sms wiktionary-udm wiktionary-urj-fin-pro wiktionary-urj-pro wiktionary-vep wiktionary-vot wiktionary-vro wiktionary-yrk-tun"
+  sources: "agricola digar-corpora erab erzya-nt-1821 giellalt-corpus giellalt-dicts hgds inel-enets inel-kamas inel-nenets inel-nganasan inel-selkup liv4ever mordvin-folk-poetry nytud-uralic omagyar paasonen-mw skvr ud uralex vakk vks vnsk westoldturkic wiktionary-et wiktionary-hu wiktionary-izh wiktionary-koi wiktionary-kpv wiktionary-krl wiktionary-lud wiktionary-mdf wiktionary-mhr wiktionary-mns-cen wiktionary-mns-nor wiktionary-mrj wiktionary-myv wiktionary-nio wiktionary-olo wiktionary-se wiktionary-sjd wiktionary-sje wiktionary-sju wiktionary-sma wiktionary-smi-pro wiktionary-smj wiktionary-smn wiktionary-sms wiktionary-udm wiktionary-urj-fin-pro wiktionary-urj-pro wiktionary-vep wiktionary-vot wiktionary-vro wiktionary-yrk-tun"
 ---
 
 # The Uralicist — the `uralic` desk
@@ -25,7 +25,9 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | --- | --- | --- |
 | `agricola` | The Morpho-Syntactic Database of Mikael Agricola's Works (Turku and Kotus, via Kielipankki Korp) | research_private |
 | `digar-corpora` | DIGAR corpus of freely usable publications (National Library of Estonia) | attribution |
+| `erab` | ERAB — Eesti regilaulude andmebaas (the Estonian runosong database) | research_private |
 | `erzya-nt-1821` | Erzya New Testament 1821–1827 (EMERALD) | attribution |
+| `giellalt-corpus` | GiellaLT corpora — Sámi, Meänkieli and Kven text (Giellatekno and Divvun) | attribution |
 | `giellalt-dicts` | GiellaLT dictionaries — Livonian, Votic, Veps and Livvi (UiT Giellatekno/Divvun) | attribution |
 | `hgds` | HGDS — the Old Hungarian codices (Hungarian Generative Diachronic Syntax, via HistCorp) | attribution |
 | `inel-enets` | INEL Enets Corpus (Universität Hamburg) | nc |
@@ -38,24 +40,33 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `nytud-uralic` | Uralic old texts of the Budapest Research Institute for Linguistics — Munkácsi and Wichmann (Udmurt), Paasonen and Steinitz (Khanty), Lehtisalo (Nenets) | research_private |
 | `omagyar` | Ómagyar korpusz — the Old Hungarian minor texts, medieval letters and Middle Hungarian New Testaments (MGTSZ, Research Institute for Linguistics) | attribution |
 | `paasonen-mw` | H. Paasonens Mordwinisches Wörterbuch (EMERALD XML) | attribution |
-| `ud` | Universal Dependencies — ancient treebanks | nc |
+| `skvr` | SKVR — Suomen Kansan Vanhat Runot (the Old Poems of the Finnish People) | attribution |
+| `ud` | Universal Dependencies treebanks | nc |
 | `uralex` | UraLex — Uralic basic vocabulary with cognate and loanword information (lexibank/uralex CLDF v2.0) | attribution |
 | `vakk` | VAKK — Vana kirjakeele korpus, the Corpus of Old Written Estonian (University of Tartu) | nc |
 | `vks` | VKS — Vanhan kirjasuomen korpus, the Corpus of Old Literary Finnish (Kotus, via Kielipankki Korp) | attribution |
+| `vnsk` | VNSK — Varhaisnykysuomen korpus, the Corpus of Early Modern Finnish (Kotus, via Kielipankki Korp) | attribution |
 | `westoldturkic` | West Old Turkic — Turkic loanwords in Hungarian (Róna-Tas & Berta 2011, CLDF) | attribution |
 | `wiktionary-et` | Wiktionary Estonian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-hu` | Wiktionary Hungarian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-izh` | Wiktionary Ingrian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-koi` | Wiktionary Komi-Permyak — kaikki.org machine-readable extract | attribution |
 | `wiktionary-kpv` | Wiktionary Komi-Zyrian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-krl` | Wiktionary Karelian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-lud` | Wiktionary Ludian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-mdf` | Wiktionary Moksha — kaikki.org machine-readable extract | attribution |
 | `wiktionary-mhr` | Wiktionary Eastern Mari — kaikki.org machine-readable extract | attribution |
+| `wiktionary-mns-cen` | Wiktionary Central Mansi — kaikki.org machine-readable extract | attribution |
 | `wiktionary-mns-nor` | Wiktionary Northern Mansi — kaikki.org machine-readable extract | attribution |
+| `wiktionary-mrj` | Wiktionary Western Mari — kaikki.org machine-readable extract | attribution |
 | `wiktionary-myv` | Wiktionary Erzya — kaikki.org machine-readable extract | attribution |
+| `wiktionary-nio` | Wiktionary Nganasan — kaikki.org machine-readable extract | attribution |
+| `wiktionary-olo` | Wiktionary Livvi — kaikki.org machine-readable extract | attribution |
 | `wiktionary-se` | Wiktionary Northern Sami — kaikki.org machine-readable extract | attribution |
 | `wiktionary-sjd` | Wiktionary Kildin Sami — kaikki.org machine-readable extract | attribution |
 | `wiktionary-sje` | Wiktionary Pite Sami — kaikki.org machine-readable extract | attribution |
+| `wiktionary-sju` | Wiktionary Ume Sami — kaikki.org machine-readable extract | attribution |
+| `wiktionary-sma` | Wiktionary Southern Sami — kaikki.org machine-readable extract | attribution |
 | `wiktionary-smi-pro` | Wiktionary Proto-Sami — kaikki.org machine-readable extract | attribution |
 | `wiktionary-smj` | Wiktionary Lule Sami — kaikki.org machine-readable extract | attribution |
 | `wiktionary-smn` | Wiktionary Inari Sami — kaikki.org machine-readable extract | attribution |

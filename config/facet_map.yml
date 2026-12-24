@@ -208,6 +208,12 @@ sources:
       places: place           # annotations (3,343 tokens / 910 distinct lemmas) — mentions
       #                         in the poem, never findspots (the posture says so); the
       #                         widened mining census surfaced them unprojected
+  hachidaishu:                # dry parse 2026-12-24: 8 anthologies, 9,499 poems
+    fields:
+      anthology: collection   # upstream's anthology name (Kokinshu … Shinkokinshu), verbatim
+    passage_fields: #           the IPAdic 名詞-固有名詞-地域 tokens (2,253 mentions) as
+      places: place           # per-passage annotations — names inside the poems, never
+      #                         findspots (the posture says so; the oncoj shape)
   # -- The places sweep (the mining law's places half; live census
   #    2026-10-21): regional classifications the place lane only reads as
   #    a fallback, faceted verbatim on every document that carries one.

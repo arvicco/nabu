@@ -15,7 +15,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
 | `achemenet` | texts | attribution | wired · manual | 2,774 docs / 2,774 passages |
 | `cdli` | tablet catalog | attribution | wired · manual | 353,156 docs / 2,186,961 passages |
@@ -31,14 +31,14 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 | `rsti` | texts | nc | wired · manual | 5,147 docs / 3,305 passages |
 | `seal` | texts | research_private | wired · manual | 408 docs / 14,953 passages |
 | `tlhdig` | tablets | attribution | wired · manual | 25,287 docs / 433,762 passages |
-| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
+| `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
 | `wiktionary-akk` | dictionary | attribution | wired · manual | 1,348 entries |
 | `wiktionary-hit` | dictionary | attribution | wired · manual | 481 entries |
 | `wiktionary-sux` | dictionary | attribution | wired · manual | 2,499 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `sux` 279,810 · `akk` 204,375 · `qpn` 83,007 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,276 · `eng` 20,062 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `sux` 279,810 · `akk` 204,375 · `qpn` 83,007 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,276 · `eng` 20,062 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 37 more (`nabu axis cuneiform` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 38 more (`nabu axis cuneiform` lists all).
 
 ## The desk's instruments
 

@@ -5,7 +5,13 @@ erab:
   # Rides the Baltic–Finnic desk beside vakk until the Uralic desk is
   # minted.
   axes: [baltic, uralic]
-  wired: false   # until the first real sync is verified
+  wired: true   # flipped 2026-12-24 after the verified first sync: LOADED
+                # 108,947 docs / 2,074,187 passages. Upstream advertises
+                # 108,969 texts = 108,947 + 3 textless items skipped by rule
+                # + 19 items whose id the adapter does not recognize
+                # (counted as unrecognized, e.g. "e0001422406-7",
+                # "era2003026901-2"; not loaded). Verified: nabu search
+                # "Lauliku" answers.
   sync_policy: manual   # the archive re-exports the database now and then
   #                       (the current upload is of 2023-11-14)
   # ERAB — Eesti regilaulude andmebaas, the Estonian runosong database of the

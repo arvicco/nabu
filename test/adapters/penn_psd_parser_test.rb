@@ -578,6 +578,52 @@ class PennPsdParserTest < Minitest::Test
     assert_equal(%w[mass.37 mass.37], mass.passages.last(2).map { |p| p.annotations.fetch("id") })
   end
 
+  # The French corpora (MCVF 2.0, PPCHF): forms only; "@" split sites
+  # (with the added zero), "#" for a missing apostrophe, "=" unification,
+  # split hyphens, parenthesis entities, the silent EOS leaf; ID-less
+  # content blocks recorded, never raised.
+
+  MCVF = File.join(Nabu::TestSupport.fixtures("mcvf-ppchf"), "data", "MCVF_2.0_2021", "parsed-files")
+
+  def ppchf(path, **)
+    parser.parse(path, urn: "urn:nabu:mcvf-ppchf:x", language: "fro", conventions: :ppchf, **)
+  end
+
+  def test_ppchf_markers_mint_nothing_and_the_comma_tail_cites
+    doc = ppchf(File.join(MCVF, "1194-chievres-mcvf-p.psd"))
+    assert_equal "urn:nabu:mcvf-ppchf:x:[1].4", doc.first.urn
+    assert_equal({ "form" => "Sacent", "pos" => "VJ" }, doc.first.annotations.fetch("tokens")[1],
+                 "a form-only token; the tag is the pos")
+  end
+
+  def test_ppchf_splitting_and_unification_marks_render_the_written_words
+    psd = "( (IP-MAT (P a@) (D @u) (NCS roi) (CL m#) (VJ a) (P o@) (D @0) (NCS lit) (CONJS puis=que)\n  " \
+          "(ADV d'=ore=en=avant) (VJ est) (PON -) (PRO ce) (PON <paren>) (ADV oui) (PON <$$paren>)\n  " \
+          "(P d') (NCS ost) (PONFP EOS))\n  (ID X-MCVF-P,1.2))\n"
+    with_psd(psd) do |path|
+      passage = ppchf(path).first
+      assert_equal "au roi ma o lit puis que d'ore en avant est-ce (oui) d'ost", passage.text
+      forms = passage.annotations.fetch("tokens").filter_map { |t| t["form"] }
+      assert_equal %w[a@ @u roi m# a o@ @0 lit puis=que d'=ore=en=avant est - ce <paren> oui <$$paren> d' ost EOS],
+                   forms, "the tokens keep every form verbatim"
+      assert_equal "urn:nabu:mcvf-ppchf:x:1.2", passage.urn
+    end
+  end
+
+  def test_ppchf_a_leading_dash_keeps_its_space
+    with_psd("( (IP-MAT-SPE (PON -) (NP-SBJ (PRO J')) (AJ ay)) (ID X,2.1))\n") do |path|
+      assert_equal "- J'ay", ppchf(path).first.text
+    end
+  end
+
+  def test_ppchf_an_id_less_content_block_is_recorded_not_raised
+    with_psd("( (CODE <BEGIN_x>))\n\n( (IP-MAT (VJ dist) (PONFP .)))\n\n( (IP-MAT (VJ vint)) (ID X,1.1))\n") do |path|
+      doc = ppchf(path)
+      assert_equal 1, doc.size
+      assert_equal [{ "sequence" => 1, "text" => "dist." }], doc.metadata.fetch("unidentified_trees")
+    end
+  end
+
   def test_an_unknown_conventions_profile_is_an_argument_error
     assert_raises(ArgumentError) { parser.parse(FIXTURE, urn: URN, language: "osx", conventions: :ycoe) }
   end

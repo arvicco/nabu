@@ -486,3 +486,11 @@ files:
     url: https://raw.githubusercontent.com/UniversalDependencies/UD_Nenets-Tundra/r2.19/README.md
     whole: false
     trim: the machine-readable metadata block only (15 lines; Genre spoken)
+  - path: japanese-modern/ja_modern-ud-test-slices.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Japanese-Modern/r2.11/ja_modern-ud-test.conllu
+    whole: false
+    trim: the first three sentence blocks of each of the six articles (sent_ids N-o_yo-1..3), verbatim (822 blocks upstream, 2,163,988 B -> 31,055 B)
+  - path: japanese-modern/README.txt
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Japanese-Modern/r2.11/README.txt
+    whole: false
+    trim: the machine-readable metadata block only (14 lines; Genre nonfiction)

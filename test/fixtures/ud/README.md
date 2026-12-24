@@ -946,3 +946,30 @@ Licences (read verbatim at r2.19, 2026-12-23):
   "The treebank is licensed under the Creative Commons License
   Attribution-ShareAlike 4.0 International." and README "License: CC
   BY-SA 4.0" → attribution.
+
+## UD_Japanese-Modern (retrieved 2026-12-24)
+
+The repository has no r2.19 tag: its last data change is the **r2.4
+tag** (4d5a16e7, 2019), which r2.5–r2.11 also name; master (7e24bea3)
+is that tree plus `eval.log` commits only — same data. Counts are
+stats.xml, re-censused on the file (`# sent_id` lines, word lines).
+
+| Dir / file | Upstream | Fixture |
+|---|---|---|
+| `japanese-modern/ja_modern-ud-test-slices.conllu` | test only; 822 sentences / 14,494 words (every word lemma-bearing); 2,163,988 B, sha256 `f3b12e01…` | the first three blocks of each of the six articles (`1-o_yo-1..3` … `6-o_yo-1..3`), 18 blocks, 31,055 B |
+| `japanese-modern/README.txt` | README.txt (no README.md) | the machine-readable metadata block only |
+
+- **What it is.** Six articles of the Meiroku zasshi (1874–1875) from
+  NINJAL's Corpus of Historical Japanese, Meiji/Taishō Series I
+  (magazines): Nishi Amane's essay on writing Japanese in the Roman
+  alphabet (No. 1), Mori Arinori on religion, Tsuda Mamichi on torture
+  (No. 10, "明治七年六月刊行"), Sakatani Shiroshi on the elected
+  assembly, Sugi Kōji on trade, Nishimura Shigeki on the three forms of
+  government. The sent_id names the article (`3-o_yo-2`); no newdoc, no
+  date or place comment.
+- **Annotation.** BCCWJ-DepPara converted to UD: Lemmas, UPOS and
+  Relations "converted from manual", XPOS (UniDic POS) "manual native";
+  MISC carries the bunsetsu and long-unit-word labels.
+- **Licence.** LICENSE.txt "Creative Commons Attribution-NonCommercial-
+  NoDerivs 3.0 Unported"; README.txt metadata "License: CC BY-NC-ND
+  3.0" — consistent → `nc`, held verbatim.

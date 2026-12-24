@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: indic
   origin: hand-tuned
-  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gu-wikisource kannada-texts madurai mahan-kosh mitra-parallel mw nabu-data osbct paramara prakrit-texts pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex te-wikisource tipitaka-lk ud vcp vedaweb wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
+  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gu-wikisource kannada-texts madurai mahan-kosh mitra-parallel mw nabu-data osbct pali-canon-lemmas paramara prakrit-texts pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex te-wikisource tipitaka-lk ud vcp vedaweb wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
 ---
 
 # The Indologist — the `indic` desk
@@ -44,6 +44,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `mw` | Monier-Williams — A Sanskrit-English Dictionary (Cologne CDSL) | nc |
 | `nabu-data` | nabu-data — Nabu's own published datasets, consumed back (form→lemma instrument) | attribution |
 | `osbct` | Sixth Buddhist Council Tipiṭaka (Chaṭṭhasaṅgītipiṭaka) — Unicode corpus (IEBH / BTHAR) | nc |
+| `pali-canon-lemmas` | Pāli canon lemmatized — DPD lemmas on the SuttaCentral Mahāsaṅgīti (module) | nc |
 | `paramara` | Paramāra epigraphy — the Siddham network's Zenodo community (PennGlobal PMR texts) | attribution |
 | `prakrit-texts` | Prakrit Digital Texts Project — Prakrit literature in TEI (A. Ollett) | attribution |
 | `pts-ped` | PTS Pāli-English Dictionary — Buddhadust's proofread text, vpnry tab file (2021) | nc |
@@ -58,7 +59,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `tamilex` | TAMILEX — critical editions of the classical Tamil corpus (Universität Hamburg) | nc |
 | `te-wikisource` | Telugu Wikisource — the classical cone (kāvya, prabandha, śataka; prints to 1930) | attribution |
 | `tipitaka-lk` | tipitaka.lk — Buddha Jayanthi Tripiṭaka and aṭṭhakathā, Pāli and Sinhala (Path Nirvana) | research_private |
-| `ud` | Universal Dependencies — ancient treebanks | nc |
+| `ud` | Universal Dependencies treebanks | nc |
 | `vcp` | Tārānātha Tarkavācaspati — Vācaspatyam (Cologne CDSL) | nc |
 | `vedaweb` | VedaWeb — the Rigveda with the University of Zurich morphological annotation (Cologne Center for eHumanities) | attribution |
 | `wiktionary-dv` | Wiktionary Dhivehi — kaikki.org machine-readable extract | attribution |

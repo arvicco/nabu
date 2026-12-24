@@ -1,0 +1,28 @@
+mcvf-ppchf:
+  adapter: Nabu::Adapters::McvfPpchf
+  adopted: "2026-12-24"
+  axes: [romance]
+  wired: true   # flipped 2026-12-24 after the verified first sync (a sparse
+                # git clone of the two current corpus directories +
+                # doc/sources, ~30 MB): LOADED 40 docs (28 MCVF 2.0 + 12
+                # Penn-keyed PPCHF texts) / 80,348 passages, 0 errored, 26
+                # skipped by rule (25 -bfm- files aligned to
+                # urn:nabu:bfm:<id> + the second Cassidorus copy) — the
+                # document and skip counts as the census of the repo tree at
+                # 9ee148c0 (2026-06-14) expected; the passages came in 15%
+                # above the estimate of about 70,000 ±15% (a dry parse of 8
+                # of the 40 gave ~1,900 per MB over 37.4 MB), at the edge of
+                # its band. Verified: nabu search "Halt sunt li pui" finds
+                # the Roland line.
+  # MCVF 2.0 + PPCHF 1.0 — the hand-parsed corpora of Old and Middle French
+  # in the Penn historical-corpora scheme (Martineau, Hirschbühler, Kroch,
+  # Morin, eds. 2021; Kroch & Santorini, eds. 2021;
+  # github.com/beatrice57/mcvf-plus-ppchf): c. 1100–1590 (PPCHF from the
+  # Strasbourg Oaths, 842), hand-corrected tags and hand-made constituency
+  # trees, no lemmas. penn-psd family, :ppchf profile. The 25 PPCHF files
+  # parsed over the Base de français médiéval's own editions are aligned
+  # to the held bfm documents, never minted twice; MCVF 1.0 (2009) and the
+  # annotation manual are rejected grains outside the sparse cone.
+  # LICENSE.rst: CC BY-NC-SA 4.0 (read 2026-12-24) → nc. Living repository
+  # (annotation corrections) → manual.
+  sync_policy: manual

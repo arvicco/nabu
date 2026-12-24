@@ -221,6 +221,41 @@ sources:
         gained the Malayalam anchor; the tradition's dating proposals range over the
         15th–17th c. with no secure anchor in the text or the GRETIL header, so the
         work stays honestly bandless (the 文昌孝经 precedent)"}
+  hachidaishu:
+    # The eight imperial waka anthologies of the Hachidaishu vocabulary
+    # dataset, keyed on metadata "anthology" = upstream's own anthology
+    # name. The table carries no date; its authors date the whole set
+    # "ca. 905-1205" (Yamamoto 2009, the README's reference 2; the TEI
+    # header's langUsage "Japanese (ca. 905-1205)"). Each anthology's era is
+    # its compilation, from the imperial order to the presentation (and
+    # the revisions where they ran on) — the conventional dates (Brower and
+    # Miner, Japanese Court Poetry, 1961; Keene, Seeds in the Heart, 1993).
+    # The poems inside are older than their anthology (the Kokinshū and
+    # the Shinkokinshū reach back to Man'yō poets): the band dates the
+    # anthology as a made work, never each poem.
+    key: anthology
+    works:
+      Kokinshu: {band: [905, 914], label: "905–c. 914", note: "ordered by Emperor Daigo in Engi 5
+        (905), the date of the kana preface; compiled by Ki no Tsurayuki, Ki no Tomonori, Ōshikōchi
+        no Mitsune and Mibu no Tadamine, completed by c. 914 (poems of 907 and later are included)"}
+      Gosenshu: {band: [951, 967], label: "951–before 967", note: "ordered by Emperor Murakami in
+        Tenryaku 5 (951) and compiled at the Nashitsubo by its five scholars; never formally
+        presented — the work ended within Murakami's reign (d. 967)"}
+      Shuishu: {band: [1005, 1007], label: "c. 1005–1007", note: "compiled under the retired
+        emperor Kazan, Kankō 2–4 (c. 1005–1007), from Fujiwara no Kintō's Shūishō"}
+      Goshuishu: {band: [1075, 1086], label: "1075–1086", note: "ordered by Emperor Shirakawa in
+        Jōhō 2 (1075); presented by Fujiwara no Michitoshi in Ōtoku 3 (1086)"}
+      "Kin'yoshu": {band: [1124, 1127], label: "1124–1127", note: "ordered by the retired emperor
+        Shirakawa in Tenji 1 (1124); Minamoto no Toshiyori's third draft accepted c. 1126–1127"}
+      Shikashu: {band: [1144, 1151], label: "1144–c. 1151", note: "ordered by the retired emperor
+        Sutoku in Ten'yō 1 (1144); completed by Fujiwara no Akisuke c. 1151"}
+      Senzaishu: {band: [1183, 1188], label: "1183–1188", note: "ordered by the retired emperor
+        Go-Shirakawa in Juei 2 (1183); presented by Fujiwara no Shunzei in Bunji 3 (1187), final
+        in 1188"}
+      Shinkokinshu: {band: [1201, 1210], label: "1201–1205 (revised to c. 1210)", note: "ordered by
+        the retired emperor Go-Toba in Kennin 1 (1201); presented in Genkyū 2 (1205) by Fujiwara no
+        Teika, Ietaka, Ariie, Masatsune and Minamoto no Michitomo; cuts and additions ran on to
+        c. 1210"}
   extrabiblical:
     # The 13 books of the ETCBC extrabiblical corpus (tf/0.2), keyed on
     # metadata "book" = upstream's book name verbatim. The asset carries no

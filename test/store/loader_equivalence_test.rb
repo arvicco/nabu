@@ -80,7 +80,10 @@ module Store
     # translations, original spellings and glosses the Uralic treebanks
     # declare (the ud fixture passages' annotations and their shas change;
     # no loader change — both grains still agree byte for byte).
-    FIXTURE_DIGEST = "00f2c798e95abc06f4d905352531fc6dc84af73b0a124b8dceb5436398640426"
+    # Re-taken again when the ud fixture tree gained UD_Japanese-Modern
+    # (one new document; no loader change — the tree without it still
+    # yields the previous digest).
+    FIXTURE_DIGEST = "c9ee3b2c2eeadd16da0b71df4a29805515b71eb2c0f02b564a091a2922d7fe35"
     WALK_DIGEST = "1829fe2ffc6de3b33c14cd34a909bad6964d17c3c781f40bde5477685d3ba2cf"
 
     def test_fixture_corpora_load_byte_identically_on_both_grains

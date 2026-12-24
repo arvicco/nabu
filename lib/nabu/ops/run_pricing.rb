@@ -14,7 +14,11 @@ module Nabu
     # whether a loop start runs without asking or files a request: it
     # prices the job from the library's own timing records, then asks
     # when the price passes the owner's half-hour line (ASK_LINE) and the
-    # phase's allowance for longer jobs (PHASE_BUDGET) is used. Nothing
+    # job does not fit the phase's allowance for longer jobs (PHASE_BUDGET:
+    # one hour of price a phase, counted from the gate mark — the jobs
+    # over the line the loop started unasked since it, with this one, at
+    # most the allowance; a job priced over the allowance always asks).
+    # Nothing
     # here is a guess typed by a caller: a builder's "about two hours" is
     # not a price.
     #
@@ -50,8 +54,8 @@ module Nabu
     module RunPricing
       # const: a job priced over this asks (the owner's half-hour line)
       ASK_LINE = 30 * 60
-      # const: seconds per phase of over-the-line jobs the loop may start unasked (0 until the owner rules)
-      PHASE_BUDGET = 0
+      # const: seconds of price a phase of over-the-line jobs the loop may start unasked (ruled 2026-12-24)
+      PHASE_BUDGET = 3600
       # const: the limit is this multiple of the estimate
       LIMIT_FACTOR = 3
       # const: no limit below this
@@ -130,8 +134,8 @@ module Nabu
                               :analyzes, :today, :whole_ledger) do
         def empty? = load_p50.nil?
 
-        # The worst load rate against the usual (p75) one: why the limit
-        # is a multiple of the estimate.
+        # The worst load rate against the usual (p75) one (shown by
+        # `runs price --rates`; the limit's fixed factor does not follow it).
         def spread = load_p75.to_f.positive? ? load_max / load_p75 : nil
 
         def stamp
@@ -247,16 +251,32 @@ module Nabu
           passages = 0
           segments = [SAMPLE_SEGMENTS, refs.size].min
           share = seconds.to_f / segments
+          heaviest_first = 0.0
+          lone_first = nil
           segments.times do |segment|
+            # A run starts only while its first document — at the heaviest
+            # first seen — still fits the box (MEASURED 2026-12-23: four
+            # runs each opening on a 44 MB file took 1m09s of a 60 s box).
+            # (No clock read of its own: the first document's time is taken
+            # from the reads the walk makes anyway.)
+            opened = clock.call
+            heaviest_first = [heaviest_first, opened - lone_first].max if lone_first
+            lone_first = nil
+            break if segment.positive? && opened - started + heaviest_first > seconds
+
             first = refs.size * segment / segments
             last = (refs.size * (segment + 1) / segments) - 1
-            opened = clock.call
             (first..last).each do |index|
-              break if index > first && clock.call - opened >= share
+              if index > first
+                elapsed = clock.call - opened
+                heaviest_first = [heaviest_first, elapsed].max if index == first + 1
+                break if elapsed >= share
+              end
 
               sampled += 1
               passages += parsed_passages(adapter, refs[index])
             end
+            lone_first = opened if first == last
           end
           new(documents: refs.size, sampled: sampled, parse_seconds_sampled: clock.call - started,
               passages_sampled: passages, bytes_per_passage: bytes_per_passage, sample_seconds: seconds)
@@ -501,6 +521,9 @@ module Nabu
 
         head = "priced #{span(price.seconds)}, over the #{span(line)} line"
         return "#{head}; the phase budget for longer jobs is 0" if ask && budget.zero?
+        if ask && price.seconds > budget
+          return "#{head} and over the phase allowance for longer jobs (#{span(budget)}) by itself"
+        end
         if ask
           return "#{head}; the phase allowance for longer jobs (#{span(budget)}) would be passed — " \
                  "#{span(tally)} already started unasked since the last gate"
@@ -520,7 +543,7 @@ module Nabu
       # none): the formula, or the caller's when lower; a caller's above
       # it is refused. With no price, the caller's limit is required.
       # Returns [seconds, reason in words].
-      def limit(price:, given: nil, rates: nil, kind: nil)
+      def limit(price:, given: nil)
         if price.seconds.nil?
           raise Unpriced, "#{price.note} — give the limit it asks with --hours N" if given.nil?
 
@@ -534,35 +557,37 @@ module Nabu
         end
         return [given.to_f, "asked by the loop: under the #{LIMIT_FACTOR}× limit of #{span(formula)}"] if given
 
-        [formula, limit_reason(price.seconds, formula, rates, kind)]
+        [formula, limit_reason(price.seconds, formula)]
       end
 
-      def limit_reason(estimate, formula, rates, kind)
+      def limit_reason(estimate, formula)
         if LIMIT_FACTOR * estimate < LIMIT_FLOOR
           return "the #{span(LIMIT_FLOOR)} floor (#{LIMIT_FACTOR}× the estimate of #{span(estimate)} is under it); " \
                  "the run is stopped cleanly there"
         end
 
-        spread = kind == "load" && rates && !rates.empty? && rates.spread
-        why = if spread
-                " (the worst load rate of the last #{RATE_WINDOW} days was #{format('%.1f', spread)}× the " \
-                  "usual one)"
-              else
-                ""
-              end
+        # The factor is fixed; the sentence cites no measured rate it does
+        # not follow (the worst load rate is in `runs price --rates`).
         rounded = formula > (LIMIT_FACTOR * estimate) + 1 ? ", rounded up to #{span(formula)}" : ""
-        "#{LIMIT_FACTOR}× the estimate of #{span(estimate)}#{why}#{rounded}; the run is stopped cleanly there"
+        "#{LIMIT_FACTOR}× the estimate of #{span(estimate)}#{rounded}; the run is stopped cleanly there"
       end
 
       # The seconds of over-the-line jobs the loop started without asking
       # (run cards started by the loop under no request, priced over
-      # +line+) since +since+ (nil = every card).
+      # +line+) since +since+ (nil = every card). A card the loop primed
+      # whose process has not begun yet (still queued, no start time)
+      # counts too: a second start a moment later must see the first.
       def tally(cards:, since:, line: ASK_LINE)
         unasked = cards.select do |card|
-          card.started_by == "loop" && card.approval.nil? && card.price_seconds.to_f > line &&
-            card.started_at && (since.nil? || card.started_at >= since)
+          card.started_by == "loop" && card.approval.nil? && card.price_seconds.to_f > line && counted?(card, since)
         end
         unasked.sum { |card| card.price_seconds.to_f }
+      end
+
+      def counted?(card, since)
+        return since.nil? || card.started_at >= since if card.started_at
+
+        card.queued?
       end
 
       # The fields a priced card carries (RunApprovals#reprice! /

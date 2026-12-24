@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: etym
   origin: hand-tuned
-  sources: "acd calfa-lexicon cldf-spine clics csd derom dyenindoeuropean edl etruscan-loans iecor kaufman-pmed kitchensemitic kytexts leeainu liv mcd meloniromance nabu-lects nivkh-corpus northperulex peirosst robbeetstriangulation sabellic-loans saenkoromance sagartst savelyevturkic starling tlopo uralex westoldturkic wiktextract wiktionary-ain wiktionary-arn wiktionary-bnt-pro wiktionary-bsk wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-ckt wiktionary-eu wiktionary-euq-pro wiktionary-hai wiktionary-hu wiktionary-ira-pro wiktionary-itl wiktionary-jpx-pro wiktionary-jpx-ryu-pro wiktionary-ket wiktionary-kpv wiktionary-mdf wiktionary-mhr wiktionary-mns-nor wiktionary-myv wiktionary-niv wiktionary-poz-pro wiktionary-qfa-yen-pro wiktionary-recon wiktionary-se wiktionary-sit-pro wiktionary-sjd wiktionary-sje wiktionary-smi-pro wiktionary-smj wiktionary-smn wiktionary-sms wiktionary-syd-pro wiktionary-trk-pro wiktionary-udm wiktionary-urj-fin-pro wiktionary-urj-prm-pro wiktionary-urj-pro wiktionary-xpm wiktionary-ykg wiktionary-yrk-tun wiktionary-yux wiktionary-zko wold zhangrgyalrong"
+  sources: "acd calfa-lexicon cldf-spine clics csd derom dyenindoeuropean edl etruscan-loans iecor kaufman-pmed kitchensemitic kytexts leeainu liv mcd meloniromance nabu-lects nivkh-corpus northperulex peirosst robbeetstriangulation sabellic-loans saenkoromance sagartst savelyevturkic starling tlopo uralex westoldturkic wiktextract wiktionary-ain wiktionary-arn wiktionary-bnt-pro wiktionary-bsk wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-ckt wiktionary-eu wiktionary-euq-pro wiktionary-hai wiktionary-hu wiktionary-ira-pro wiktionary-itl wiktionary-jpx-pro wiktionary-jpx-ryu-pro wiktionary-ket wiktionary-koi wiktionary-kpv wiktionary-mdf wiktionary-mhr wiktionary-mns-cen wiktionary-mns-nor wiktionary-mrj wiktionary-myv wiktionary-nio wiktionary-niv wiktionary-poz-pro wiktionary-qfa-yen-pro wiktionary-recon wiktionary-se wiktionary-sit-pro wiktionary-sjd wiktionary-sje wiktionary-sju wiktionary-sma wiktionary-smi-pro wiktionary-smj wiktionary-smn wiktionary-sms wiktionary-syd-pro wiktionary-trk-pro wiktionary-udm wiktionary-urj-fin-pro wiktionary-urj-prm-pro wiktionary-urj-pro wiktionary-xpm wiktionary-ykg wiktionary-yrk-tun wiktionary-yux wiktionary-zko wold zhangrgyalrong"
 ---
 
 # The Comparative Indo-Europeanist — the `etym` desk
@@ -70,11 +70,15 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `wiktionary-jpx-pro` | Wiktionary Proto-Japonic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-jpx-ryu-pro` | Wiktionary Proto-Ryukyuan — kaikki.org machine-readable extract | attribution |
 | `wiktionary-ket` | Wiktionary Ket — kaikki.org machine-readable extract | attribution |
+| `wiktionary-koi` | Wiktionary Komi-Permyak — kaikki.org machine-readable extract | attribution |
 | `wiktionary-kpv` | Wiktionary Komi-Zyrian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-mdf` | Wiktionary Moksha — kaikki.org machine-readable extract | attribution |
 | `wiktionary-mhr` | Wiktionary Eastern Mari — kaikki.org machine-readable extract | attribution |
+| `wiktionary-mns-cen` | Wiktionary Central Mansi — kaikki.org machine-readable extract | attribution |
 | `wiktionary-mns-nor` | Wiktionary Northern Mansi — kaikki.org machine-readable extract | attribution |
+| `wiktionary-mrj` | Wiktionary Western Mari — kaikki.org machine-readable extract | attribution |
 | `wiktionary-myv` | Wiktionary Erzya — kaikki.org machine-readable extract | attribution |
+| `wiktionary-nio` | Wiktionary Nganasan — kaikki.org machine-readable extract | attribution |
 | `wiktionary-niv` | Wiktionary Nivkh — kaikki.org machine-readable extract | attribution |
 | `wiktionary-poz-pro` | Wiktionary Proto-Malayo-Polynesian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-qfa-yen-pro` | Wiktionary Proto-Yeniseian — kaikki.org machine-readable extract | attribution |
@@ -83,6 +87,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `wiktionary-sit-pro` | Wiktionary Proto-Sino-Tibetan — kaikki.org machine-readable extract | attribution |
 | `wiktionary-sjd` | Wiktionary Kildin Sami — kaikki.org machine-readable extract | attribution |
 | `wiktionary-sje` | Wiktionary Pite Sami — kaikki.org machine-readable extract | attribution |
+| `wiktionary-sju` | Wiktionary Ume Sami — kaikki.org machine-readable extract | attribution |
+| `wiktionary-sma` | Wiktionary Southern Sami — kaikki.org machine-readable extract | attribution |
 | `wiktionary-smi-pro` | Wiktionary Proto-Sami — kaikki.org machine-readable extract | attribution |
 | `wiktionary-smj` | Wiktionary Lule Sami — kaikki.org machine-readable extract | attribution |
 | `wiktionary-smn` | Wiktionary Inari Sami — kaikki.org machine-readable extract | attribution |

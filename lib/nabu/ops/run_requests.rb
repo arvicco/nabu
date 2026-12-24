@@ -3,6 +3,7 @@
 require "json"
 
 require_relative "../eta"
+require_relative "run_pricing"
 
 module Nabu
   module Ops
@@ -29,10 +30,13 @@ module Nabu
 
       # +line_seconds+: the price over which a job asks; +budget_seconds+:
       # the phase's allowance for longer jobs the loop may start unasked
-      # (the pricing rule's constants — said in the register's preamble).
-      def initialize(line_seconds: 30 * 60, budget_seconds: 0)
+      # (the pricing rule's constants); +used_seconds+: how much of it the
+      # loop's unasked starts since the gate mark used — all said in the
+      # register's preamble.
+      def initialize(line_seconds: RunPricing::ASK_LINE, budget_seconds: RunPricing::PHASE_BUDGET, used_seconds: 0)
         @line_seconds = line_seconds
         @budget_seconds = budget_seconds
+        @used_seconds = used_seconds.to_f
       end
 
       # The register's markdown. +gate+: the gate mark ({"at" => Time} or
@@ -73,15 +77,13 @@ module Nabu
       private
 
       def preamble(today)
-        budget = @budget_seconds.to_f.positive? ? RunRequests.span(@budget_seconds) : "none"
         line = RunRequests.span(@line_seconds).sub(/\A(\d+)m\z/, '\1 minutes')
         ["# Run requests", "",
          "Rendered by `bin/nabu requests render` from local/config/run_requests/ — never edit by hand. " \
          "Rendered #{today.strftime('%Y-%m-%d')}.",
          "A run request is the loop asking you before it starts one long job on the library: a load, a crawl, an " \
          "embedding run.",
-         "The tool decides when to ask, not the loop: a job priced over the line (#{line}), once the phase's " \
-         "allowance for longer jobs (#{budget}) is used.",
+         "The tool decides when to ask, not the loop: #{ask_rule(line)}",
          "Each card says what the job is, why it is asked, what it changes, its estimate and the limit at which it " \
          "is stopped, and what yes and no do.",
          "Yes — `bin/nabu yes NAME` typed at a terminal — starts it at once, or right after the job running now; " \
@@ -93,6 +95,17 @@ module Nabu
          "expired · withdrawn).",
          "Words: a request is the ask, an answer is your yes or no, a run is the job itself (its card under " \
          "`bin/nabu runs`)."]
+      end
+
+      # The ask rule in words, with the allowance and how much is used.
+      def ask_rule(line)
+        return "a job priced over the line (#{line}) is asked; the phase has no allowance for longer jobs." unless
+          @budget_seconds.to_f.positive?
+
+        used = @used_seconds.positive? ? "#{RunRequests.span(@used_seconds)} used" : "none used"
+        "a job priced over the line (#{line}) is asked unless it fits the phase's allowance for longer jobs " \
+          "(#{RunRequests.span(@budget_seconds)} a phase, counted from the last gate; #{used}); a job priced over " \
+          "the allowance is always asked."
       end
 
       # The open cards, a basket's items under its heading.

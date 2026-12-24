@@ -84,7 +84,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `sks` | Søren Kierkegaards Skrifter — Kierkegaard's writings in the SKS edition (TEI) | open |
 | `stationers-register` | Stationers' Register Online — the copy entries of Registers A–D, 1557–1640 | attribution |
 | `statutes-realm` | Statutes of the Realm, vols 5–7 (1625–1701; Raithby, via British History Online) | open |
-| `ud` | Universal Dependencies — ancient treebanks | nc |
+| `ud` | Universal Dependencies treebanks | nc |
 | `wellcome` | Wellcome Collection — digitised printed books, OCR full text (pre-1800 cone) | open |
 | `wiktionary-ang` | Wiktionary Old English — kaikki.org machine-readable extract | attribution |
 | `wiktionary-dum` | Wiktionary Middle Dutch — kaikki.org machine-readable extract | attribution |

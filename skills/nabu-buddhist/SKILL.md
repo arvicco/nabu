@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: buddhist
   origin: generated
-  sources: "bdrc-transcriptions bhsd cbeta derge-kangyur derge-tengyur dpd dsbc e84000 gretil lotsawa-house mitra-parallel mvp osbct ptg pts-ped rkts-kanjur sarit suttacentral tipitaka-lk"
+  sources: "bdrc-transcriptions bhsd cbeta derge-kangyur derge-tengyur dpd dsbc e84000 gretil lotsawa-house mitra-parallel mvp osbct pali-canon-lemmas ptg pts-ped rkts-kanjur sarit suttacentral tipitaka-lk"
 ---
 
 # The Buddhologist — the `buddhist` desk
@@ -36,6 +36,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `mitra-parallel` | MITRA-parallel — Sanskrit–Tibetan–Chinese aligned Buddhist corpus (Dharmamitra, v3) | nc |
 | `mvp` | Mahāvyutpatti — Sanskrit–Tibetan–Chinese glossary (DILA TEI edition) | open |
 | `osbct` | Sixth Buddhist Council Tipiṭaka (Chaṭṭhasaṅgītipiṭaka) — Unicode corpus (IEBH / BTHAR) | nc |
+| `pali-canon-lemmas` | Pāli canon lemmatized — DPD lemmas on the SuttaCentral Mahāsaṅgīti (module) | nc |
 | `ptg` | Pentaglot Dictionary of Buddhist Terms — Sanskrit–Manchu–Mongolian–Chinese (DILA TEI edition) | attribution |
 | `pts-ped` | PTS Pāli-English Dictionary — Buddhadust's proofread text, vpnry tab file (2021) | nc |
 | `rkts-kanjur` | rKTs Kanjur e-texts: the Lhasa and Lithang Kanjur (Resources for Kanjur and Tanjur Studies, Vienna) | attribution |

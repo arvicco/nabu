@@ -5,6 +5,7 @@ require "digest"
 require "fileutils"
 require "json"
 require_relative "errors"
+require_relative "model/validation"
 
 module Nabu
   # The SANCTIONED write gateway to the local-lemmas shelf (P84-1,
@@ -50,22 +51,33 @@ module Nabu
 
     # One lemmatized passage: raw model output plus provenance. +tokens+ is
     # an array of [surface, lemma, upos] triples exactly as the model
-    # emitted them; +package+ names the model package (e.g.
-    # "la:default(ittb)") so rows from a future re-run are distinguishable.
+    # emitted them (lemma nil where the lane found none); +package+ names
+    # the model package (e.g. "la:default(ittb)") so rows from a future
+    # re-run are distinguishable. +license_class+ is set only by a lane
+    # whose lemmas come from a licensed resource (the SEDRA lane: "nc",
+    # CC BY-NC 4.0) — nil means the shelf's own class and writes no key,
+    # so the model lanes' shards keep their exact bytes.
     Record = Data.define(:urn, :language, :source, :model, :model_version,
-                         :package, :tokens, :generated_at) do
+                         :package, :tokens, :generated_at, :license_class) do
+      def initialize(urn:, language:, source:, model:, model_version:, package:, tokens:,
+                     generated_at:, license_class: nil)
+        super
+      end
+
       def self.from_h(hash)
         new(urn: hash["urn"], language: hash["language"], source: hash["source"],
             model: hash["model"], model_version: hash["model_version"],
             package: hash["package"], tokens: hash["tokens"],
-            generated_at: hash["generated_at"])
+            generated_at: hash["generated_at"], license_class: hash["license_class"])
       end
 
       def to_h
-        { "urn" => urn, "language" => language, "source" => source,
-          "model" => model, "model_version" => model_version,
-          "package" => package, "tokens" => tokens,
-          "generated_at" => generated_at }
+        hash = { "urn" => urn, "language" => language, "source" => source,
+                 "model" => model, "model_version" => model_version,
+                 "package" => package, "tokens" => tokens,
+                 "generated_at" => generated_at }
+        hash["license_class"] = license_class if license_class
+        hash
       end
     end
 
@@ -75,11 +87,20 @@ module Nabu
       config.source_workdir(SLUG)
     end
 
-    def initialize(dir:)
+    # +only+ (a language list) makes a lane view: the same shelf seen
+    # through those lanes alone — what a lane-scoped projection reads.
+    def initialize(dir:, only: nil)
       @dir = dir
+      @only = only
     end
 
     attr_reader :dir
+
+    # The shelf seen through one language lane: +languages+ (and so the
+    # fingerprint and every projection pass) cover that lane alone.
+    def lane(language)
+      self.class.new(dir: @dir, only: [language])
+    end
 
     def language_dir(language)
       File.join(@dir, language)
@@ -148,7 +169,8 @@ module Nabu
       return [] unless Dir.exist?(@dir)
 
       Dir.children(@dir).select do |child|
-        File.directory?(File.join(@dir, child)) && !shard_paths(child).empty?
+        (@only.nil? || @only.include?(child)) &&
+          File.directory?(File.join(@dir, child)) && !shard_paths(child).empty?
       end.sort
     end
 
@@ -209,6 +231,9 @@ module Nabu
       raise Error, "record #{record.urn} needs model provenance (model + model_version + package)" \
         if [record.model, record.model_version, record.package].any? { |v| v.to_s.strip.empty? }
       raise Error, "record #{record.urn} needs a source slug" if record.source.to_s.strip.empty?
+      if record.license_class && !Model::Validation::LICENSE_CLASSES.include?(record.license_class)
+        raise Error, "record #{record.urn} names an unknown license class #{record.license_class.inspect}"
+      end
 
       record.tokens.each do |token|
         next if token.is_a?(Array) && token.size == 3 && token.first.is_a?(String)

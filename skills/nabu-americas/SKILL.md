@@ -27,7 +27,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `kaufman-pmed` | A Preliminary Mayan Etymological Dictionary (Kaufman with Justeson 2003; lexibank/kaufmanpmed CLDF) | attribution |
 | `northperulex` | NorthPeruLex — lexical data for the languages of northern Peru (lexibank/northperulex CLDF v1.1) | attribution |
 | `ticha` | Ticha — colonial Valley Zapotec texts in TEI (Haverford College) | attribution |
-| `ud` | Universal Dependencies — ancient treebanks | nc |
+| `ud` | Universal Dependencies treebanks | nc |
 | `wiktionary-arn` | Wiktionary Mapudungun — kaikki.org machine-readable extract | attribution |
 | `wiktionary-hai` | Wiktionary Haida — kaikki.org machine-readable extract | attribution |
 | `wiktionary-nci` | Wiktionary Classical Nahuatl — kaikki.org machine-readable extract | attribution |

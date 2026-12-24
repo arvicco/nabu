@@ -239,6 +239,32 @@ module Nabu
     #     file (upstream numbering slips: mass.37 twice) keeps its bare
     #     tail on its first minted passage and takes "~2", "~3" … after,
     #     in document order (never merged, never dropped).
+    # - :ppchf (MCVF 2.0 and the Penn-BFM Parsed Corpus of Historical
+    #   French, Santorini's French guidelines — doc/annotation-french/pos/
+    #   pos-splitting.html, censused over twelve files,
+    #   test/fixtures/mcvf-ppchf/README.md):
+    #   - atoms are forms only (hyphens belong to the word: va-t); tags
+    #     carry no morphology (NCS, VJ, PONFP); IDs are "FILE,PAGE.N" — the
+    #     :ppche tail; ID-less CODE-only blocks (<BEGIN_…>, <P_n>, [...])
+    #     are markers; an ID-less content block is recorded as
+    #     "unidentified_trees" (the :icepahc rule), never raised;
+    #   - "@" marks a split site twice ("a@" + "@u" → "au", "d@ @u@ @dict"
+    #     → "dudict"); a one-letter form split in two takes an added zero
+    #     ("o@" + "@0" → "o"), which never renders;
+    #   - "#" stands where modern spelling has an apostrophe the original
+    #     lacks ("j#" + "ajoute" → "jajoute"): dropped, glued to the next
+    #     word; an elided form written with its apostrophe ("d'", "qu'")
+    #     glues the same way ("d' ist" → "d'ist");
+    #   - "=" unifies words written apart ("puis=que", "a=fin"): the
+    #     surface reads them apart again, except after an apostrophe
+    #     ("d'=ore=en=avant" → "d'ore en avant"). The rare combination
+    #     with a split ("qu# i=l a" for "qui la") renders approximately;
+    #     the tokens keep every form verbatim;
+    #   - a hyphen split off its word ("est-ce" → "est - ce", the
+    #     guidelines' first splitting case) closes up again on both sides,
+    #     except as a passage's first leaf (a speech dash: "- J'ay");
+    #   - (PON <paren>) / (PON <$$paren>) are parentheses; (PONFP EOS) is a
+    #     silent end-of-sentence leaf; << and >> render as written.
     #
     # +metadata:+ / +license_override:+ pass through to the Document;
     # +annotate:+ (a callable, verbatim ID → Hash) merges adapter-derived
@@ -250,18 +276,21 @@ module Nabu
       # punctuation forms censused in HeliPaD; opening quotes would need a
       # family extension, noted rather than guessed).
       NO_SPACE_BEFORE = /\A[,.;:!?]+\z/
-      CONVENTIONS = %i[helipad ppche icepahc farpahc ipchg pceec pomic].freeze
+      CONVENTIONS = %i[helipad ppche icepahc farpahc ipchg pceec pomic ppchf].freeze
       # :pomic — the language of a tree whose every word sits in a LATIN
       # constituent.
       LATIN = "lat"
       # Profiles that skip ID-less CODE-only marker blocks.
-      MARKER_PROFILES = %i[ppche ipchg pceec].freeze
+      MARKER_PROFILES = %i[ppche ipchg pceec ppchf].freeze
+      # Profiles that record an ID-less content block instead of raising.
+      RECORDING_PROFILES = %i[icepahc ipchg ppchf].freeze
       # Profiles whose urn tail is the ID after its first comma.
-      COMMA_TAIL_PROFILES = %i[ppche icepahc farpahc ipchg pceec].freeze
+      COMMA_TAIL_PROFILES = %i[ppche icepahc farpahc ipchg pceec ppchf].freeze
       # The CorpusSearch header comment opening every IcePaHC/FarPaHC file.
       HEADER_COMMENT = %r{\A\s*/\*.*?\*/}m
       HEADER_PROFILES = %i[icepahc farpahc].freeze
-      private_constant :EMPTY_CATEGORY, :NO_SPACE_BEFORE, :HEADER_COMMENT, :MARKER_PROFILES, :COMMA_TAIL_PROFILES,
+      private_constant :EMPTY_CATEGORY, :NO_SPACE_BEFORE, :HEADER_COMMENT, :MARKER_PROFILES, :RECORDING_PROFILES,
+                       :COMMA_TAIL_PROFILES,
                        :HEADER_PROFILES
 
       # Same signature family as EpidocParser/ConlluParser/ProielParser#parse.
@@ -274,7 +303,7 @@ module Nabu
         blocks = read_blocks(source, path)
         raise ParseError, "#{path}: no tree blocks found" if blocks.empty?
 
-        metadata = metadata.merge(unidentified_trees(blocks, path)) if %i[icepahc ipchg].include?(conventions)
+        metadata = metadata.merge(unidentified_trees(blocks, path)) if RECORDING_PROFILES.include?(conventions)
         @annotate = annotate
         document = Document.new(urn: urn, language: language, title: title, canonical_path: path,
                                 metadata: metadata, license_override: license_override)
@@ -307,7 +336,7 @@ module Nabu
         trees = []
         blocks.each_with_index do |block, sequence|
           next after = block_id(block) if block_id(block)
-          next if @conventions == :ipchg && marker_block?(block)
+          next if %i[ipchg ppchf].include?(@conventions) && marker_block?(block)
 
           sentence = PsdExtraction.new(block, path: path, ordinal: sequence + 1, conventions: @conventions,
                                               require_id: false).call
@@ -324,7 +353,7 @@ module Nabu
         @seen_tails = Hash.new(0)
         blocks.each_with_index do |block, sequence|
           next if MARKER_PROFILES.include?(@conventions) && marker_block?(block)
-          next if %i[icepahc ipchg].include?(@conventions) && block_id(block).nil?
+          next if RECORDING_PROFILES.include?(@conventions) && block_id(block).nil?
 
           sentence = PsdExtraction.new(block, path: path, ordinal: sequence + 1, conventions: @conventions).call
           next if sentence.text.empty? # a tree of only CODE markers/empties has no surface
@@ -471,6 +500,13 @@ module Nabu
         POMIC_TRANSLATION = "TRANS:"
         POMIC_CASE = /\A(.+)-([NAGDV])\z/
         POMIC_LATIN = "LATIN"
+        # :ppchf — the zero added to a one-letter split, the elision mark,
+        # the parenthesis entities and the silent end-of-sentence leaf.
+        PPCHF_ADDED_ZERO = "0"
+        PPCHF_ELISION = "#"
+        PPCHF_PARENS = { "<paren>" => "(", "<$$paren>" => ")" }.freeze
+        PPCHF_SILENT = ["EOS"].freeze
+        PPCHF_HYPHEN = "-"
 
         def initialize(block, path:, ordinal:, conventions: :helipad, require_id: true)
           @block = block
@@ -483,6 +519,7 @@ module Nabu
           @line_breaks = conventions == :icepahc
           @ipchg = conventions == :ipchg
           @pceec = conventions == :pceec
+          @ppchf = conventions == :ppchf
           @pomic = conventions == :pomic
           @require_id = require_id
           @tokens = []
@@ -567,6 +604,10 @@ module Nabu
           elsif @ipchg
             token = ipchg_token(label, atom)
             append_joined_surface(token.fetch("form"))
+            @tokens << token
+          elsif @ppchf
+            token = tag_fields({ "form" => atom }, label)
+            append_ppchf_surface(atom)
             @tokens << token
           elsif @pceec
             token, surface = pceec_token(label, atom)
@@ -719,6 +760,25 @@ module Nabu
 
           @join_next = (form.length > 1 && form.end_with?(JOIN)) || PCEEC_OPENING.include?(surface)
           @text << " " unless @text.empty? || glue || surface.match?(NO_SPACE_BEFORE) || surface.match?(PCEEC_CLOSING)
+          @text << surface
+        end
+
+        # :ppchf — the French splitting and unification marks (class notes):
+        # "@" split sites rejoin (the added "@0" renders nothing), a final
+        # "#" or an elided form's final apostrophe glues the next word, "="
+        # joins two written words with a space ("d'=ore" closes up),
+        # <paren>/<$$paren> are parentheses, EOS is silent.
+        def append_ppchf_surface(form)
+          glue = @join_next || form.start_with?(JOIN)
+          surface = form.delete_prefix(JOIN).delete_suffix(JOIN)
+          surface = "" if form.start_with?(JOIN) && surface == PPCHF_ADDED_ZERO
+          surface = PPCHF_SILENT.include?(surface) ? "" : PPCHF_PARENS.fetch(surface, surface)
+          surface = surface.delete_suffix(PPCHF_ELISION).gsub("'=", "'").tr("=", " ")
+          hyphen = surface == PPCHF_HYPHEN && !@text.empty?
+          @join_next = (form.length > 1 && form.end_with?(JOIN, PPCHF_ELISION, "'")) || surface == "(" || hyphen
+          return if surface.empty?
+
+          @text << " " unless @text.empty? || glue || hyphen || surface.match?(NO_SPACE_BEFORE) || surface == ")"
           @text << surface
         end
 

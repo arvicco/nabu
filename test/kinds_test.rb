@@ -465,6 +465,15 @@ class KindsTest < Minitest::Test
     assert_empty shipped.normalize("ppchy", "Vernacular"), "a register label, reviewed — never unmapped noise"
   end
 
+  # MCVF/PPCHF: the file name's form letter (m/p/r/v) — a form, so verse
+  # folds to poetry and prose is reviewed as deliberate.
+  def test_shipped_mcvf_ppchf_folds_the_file_name_form_letter
+    shipped = shipped_kinds
+    assert_equal %w[form_code], shipped.metadata_for("mcvf-ppchf")
+    %w[r v m].each { |code| assert_equal ["literary/poetry"], shipped.normalize("mcvf-ppchf", code) }
+    assert_empty shipped.normalize("mcvf-ppchf", "p"), "prose is a form, not a kind — reviewed, never unmapped"
+  end
+
   # P160: the cgpg title fold — CgpgTitleGenre's heads (real carve-plan
   # titles in, the adapter's head out) fold exactly; the heads with no
   # ruled class stay in the counted unmapped bucket, by design.

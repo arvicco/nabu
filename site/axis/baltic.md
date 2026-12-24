@@ -13,31 +13,32 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these seventeen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
 | `agricola` | texts | research_private | wired · manual | 73 docs / 24,834 passages |
 | `digar-corpora` | texts | attribution | wired · manual | 2,877 docs / 580,254 passages |
-| `erab` | texts | research_private | not yet wired | nothing held yet |
+| `erab` | texts | research_private | wired · manual | 108,947 docs / 2,074,187 passages |
 | `giellalt-dicts` | dictionary | attribution | wired · manual | 64,169 entries |
 | `liv4ever` | texts | nc | wired · manual | 22 docs / 57,716 passages |
 | `senie` | texts | attribution | wired · manual | 183 docs / 48,995 passages |
-| `skvr` | texts | attribution | not yet wired | nothing held yet |
+| `skvr` | texts | attribution | wired · manual | 89,014 docs / 1,416,734 passages |
 | `vakk` | texts | nc | wired · manual | 3,052 docs / 148,875 passages |
 | `vks` | texts | attribution | wired · manual | 134 docs / 73,404 passages |
-| `vnsk` | texts | attribution | not yet wired | nothing held yet |
+| `vnsk` | texts | attribution | wired · manual | 783 docs / 376,079 passages |
 | `wiktionary-et` | dictionary | attribution | wired · manual | 13,549 entries |
 | `wiktionary-izh` | dictionary | attribution | wired · manual | 9,187 entries |
 | `wiktionary-krl` | dictionary | attribution | wired · manual | 1,171 entries |
 | `wiktionary-lud` | dictionary | attribution | wired · manual | 663 entries |
+| `wiktionary-olo` | dictionary | attribution | wired · manual | 615 entries |
 | `wiktionary-vep` | dictionary | attribution | wired · manual | 2,228 entries |
 | `wiktionary-vot` | dictionary | attribution | wired · manual | 3,588 entries |
 | `wiktionary-vro` | dictionary | attribution | wired · manual | 614 entries |
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `liv` 28,895 · `rus` 20,925 · `et` 19,478 · `olo` 13,384 · `izh` 9,187 · `vot` 4,575 · `vep` 2,228 · `krl` 1,171 · `lud` 663 · `vro` 614 … and 4 more (`nabu axis baltic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `et` 100,513 · `fi` 63,707 · `liv` 28,895 · `vro` 28,526 · `rus` 20,925 · `urj-fin` 15,980 · `olo` 14,359 · `krl` 11,128 · `izh` 9,187 · `vot` 4,575 … and 5 more (`nabu axis baltic` lists all).
 
 ## The desk's instruments
 

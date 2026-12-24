@@ -163,6 +163,26 @@ module Store
       assert(runs.all? { |row| row.values_at(:not_before, :not_after) == [-268, -232] })
     end
 
+    # UD_Japanese-Modern: every sentence is from the Meiroku zasshi, which
+    # ran 1874–1875 (README: "CHJ Meiji Era / Taishō Era Series I:
+    # Magazines - Meiroku Zasshi samples"); the sent_ids name the article
+    # only (1-o_yo-1), so the whole document takes the magazine's run —
+    # one claim, the envelope alone, the printed text's date (no class).
+    def test_japanese_modern_dates_by_the_magazines_run
+      @db = store_test_db
+      source = Nabu::Store::Source.create(slug: "ud", name: "UD", adapter_class: "T", license_class: "nc")
+      Dir.mktmpdir do |workdir|
+        File.symlink(File.join(FIXTURES, "japanese-modern"), File.join(workdir, "japanese-modern"))
+        Nabu::Store::Loader.new(db: @db, source: source)
+                           .load_from(Nabu::Adapters::UniversalDependencies.new, workdir: workdir, full: true)
+      end
+      lane.build(catalog: @db)
+      rows = rows_for("urn:nabu:ud:japanese-modern:ja_modern-ud-test-slices")
+      assert_equal 1, rows.size
+      assert_equal [1874, 1875, "range", "Meiroku zasshi (1874–1875)", nil, nil],
+                   rows.first.values_at(:not_before, :not_after, :precision, :date_raw, :place_name, :passage_seq_from)
+    end
+
     def test_grammar_examples_stay_undated
       load_derived_fixtures
       lane.build(catalog: @db)
@@ -322,6 +342,28 @@ module Store
       assert_equal year("tea_eesti_arst_2004", 2004), claim("estonian-edt", "tea_eesti_arst_2004_31")
       assert_nil claim("estonian-edt", "ilu_kivirahk_44")
       assert_nil claim("estonian-edt", "arborest_12")
+    end
+
+    # Komi-Permyak UH: the README's References list the literary works
+    # its ids name with their years (Fadeev 1965–1993, Fedoseev 1985,
+    # Kanjukov 1994, Minin 1968/1988, Shadrin 1959) and Minin's "Ojsja
+    # cvettez" as 1964 (the Komi-Zyrian Lattice README says 1962: each
+    # treebank's own README dates its own text). The dialectology and the
+    # grammars it quotes (Batalova 1975, Ponomareva 2016, Nekrasova &
+    # Sergeeva 2018) and the 2018 annotation batch mint nothing.
+    def test_the_komi_permyak_sent_id_rules
+      assert_equal year("FadeevTP_1965", 1965), claim("komi-permyak-uh", "FadeevTP_1965:1")
+      assert_equal year("FadeevTP_1993", 1993), claim("komi-permyak-uh", "FadeevTP_1993:4")
+      assert_equal year("FedoseevSA_1985", 1985), claim("komi-permyak-uh", "FedoseevSA_1985:2")
+      assert_equal year("KaniukovVI_1994", 1994), claim("komi-permyak-uh", "KaniukovVI_1994:1")
+      assert_equal year("ShadrinI_1959", 1959), claim("komi-permyak-uh", "ShadrinI_1959:Dioma:12:1")
+      assert_equal year("MininIA_1968", 1968), claim("komi-permyak-uh", "MininIA_1968:PanytUjisTolisj:1")
+      assert_equal year("Minin:OjsjaCvettez", 1964), claim("komi-permyak-uh", "Minin:OjsjaCvettez:4.2")
+      assert_nil claim("komi-permyak-uh", "BatalovaRM_1975:174:1")
+      assert_nil claim("komi-permyak-uh", "PonomarevaLG_2016:205:1")
+      assert_nil claim("komi-permyak-uh", "NekrasovaSergeeva2018:364:2")
+      assert_nil claim("komi-permyak-uh", "PonomarevaLarisa_brat_2018:7")
+      assert_nil claim("komi-permyak-uh", "koi_four_battles.196")
     end
 
     # The censused claim grammar.

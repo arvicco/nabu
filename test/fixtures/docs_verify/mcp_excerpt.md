@@ -35,8 +35,8 @@ path so neither depends on cwd:
 
 ```bash
 claude mcp add --scope user nabu \
-  --env BUNDLE_GEMFILE=/Users/vb/Dev/nabu/Gemfile \
-  -- bundle exec /Users/vb/Dev/nabu/bin/nabu mcp
+  --env BUNDLE_GEMFILE=/path/to/nabu/Gemfile \
+  -- bundle exec /path/to/nabu/bin/nabu mcp
 ```
 ## 4. Registration — Claude Desktop
 
@@ -49,9 +49,9 @@ user scope:
   "mcpServers": {
     "nabu": {
       "command": "bundle",
-      "args": ["exec", "/Users/vb/Dev/nabu/bin/nabu", "mcp"],
+      "args": ["exec", "/path/to/nabu/bin/nabu", "mcp"],
       "env": {
-        "BUNDLE_GEMFILE": "/Users/vb/Dev/nabu/Gemfile"
+        "BUNDLE_GEMFILE": "/path/to/nabu/Gemfile"
       }
     }
   }

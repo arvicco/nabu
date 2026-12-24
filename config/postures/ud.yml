@@ -1,13 +1,13 @@
 sources:
   ud:
     kind: {posture: unclassified, note: "every treebank README's Genre line (UD genre tags,
-        all 70 treebanks; TDT and PUD from README.txt) rides each split document as the genre facet, verbatim — never
+        all 71 treebanks; TDT, PUD and Japanese-Modern from README.txt) rides each split document as the genre facet, verbatim — never
         kind-folded: a split file mixes whatever its treebank mixes, so one kind over the
         union would misstate each text (census 2026-10-19; the fifteen UD v2.19 newcomers'
         lines read at the r2.19 tag 2026-11-16, 2026-11-26 and 2026-12-12; latin-circse's
         'fiction poetry' 2026-12-13 — each of its splits mixes four Seneca tragedies with
         Tacitus' prose Germania, the case in point; the eighteen Uralic treebanks' lines
-        2026-12-23)"}
+        2026-12-23; japanese-modern's 'nonfiction' 2026-12-24)"}
     # lect machine-postured (codemap + the 2026-10-11 gn → gn:old override,
     # the ruled narrow exception to D57-f: the Old Guaraní treebank is a
     # stage witness and the only gn-claiming document); the lzh treebanks →
@@ -52,6 +52,10 @@ sources:
     # 2026-12-23): fi, et, hu (the two-letter anchors), sme, sms, vep, krl,
     # olo, myv, mdf, kpv, koi, yrk by identity. All modern text, so the
     # bare anchors are the honest nodes; no override is added.
+    # japanese-modern (2026-12-24) carries UD's ja as the anchor jpn and is
+    # the only ud document claiming it; its Meiroku zasshi articles
+    # (1874–1875) are Meiji prose, so the per-code override jpn → jpn:mod
+    # (config/lect_overrides.yml) states the existing registry stage.
     dating: {posture: partial, note: "the sentence-comment dates of four treebanks (census
         2026-10-19): birchbark date_created on 1,203 letters (25 bands), rnc created on 56
         documents, ruthenian date/created on 83, egyptian-pc date on 3,089 sentences (5th/6th
@@ -78,7 +82,11 @@ sources:
         undated, declared: the grammar readers' examples (EKS:2011, MKS:2008, OKK:2000 — the
         reader's year, not the quoted text's), the 2018 annotation batches (…_brat_2018),
         Kutorkin's novel (ids 1976, README 1967) and EDT's fiction; Komi-Permyak UH's ids also
-        carry years (FadeevTP_1965) and are a candidate"}
+        carry years (FadeevTP_1965) and are a candidate. Japanese-Modern (2026-12-24): every
+        sentence is from the Meiroku zasshi (README), whose run 1874–1875 dates the whole
+        document (a treebank-level band, UdSentenceDates); its sent_ids name only the article
+        (1-o_yo … 6-o_yo), and the two dates printed in the text (No. 10's 明治七年六月, Sugi's
+        明治七年十二月十六日) are not read per article — declared coarseness"}
     places: {posture: named, note: "egyptian-pc's place comment (Saqqara, all 3,089 sentences)
         and DIPI's edict site — its sent_id prefix (Girnar, Shahbazgarhi, Kalsi, Mansehra,
         Jaugada, Dhauli; 84 sentences) — ride the UdSentenceDates rows; no other treebank
@@ -92,5 +100,6 @@ sources:
         The ALTM READMEs place both texts in Normandy only in prose (\"medieval legal French
         from Normandy\"), a region, not a field. The Uralic treebanks state no place field;
         IKDP's Izhma Komi and the Nenets recording (a Yamal-dialect speaker, recorded in
-        Moscow, 2017) are README prose"}
+        Moscow, 2017) are README prose. Japanese-Modern states no place (the Meiroku zasshi was
+        printed in Tokyo — an imprint, never a place claim)"}
     script: {posture: implied}

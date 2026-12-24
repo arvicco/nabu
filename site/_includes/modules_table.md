@@ -24,6 +24,7 @@
 | `nabu-places` | [place-decisions registry — which gazetteer place a source's name denotes](https://github.com/arvicco/nabu-places) | CC BY 4.0 |
 | `nrct` | [historical placenames of Japan — the Japanese place lane](https://geoshape.ex.nii.ac.jp/nrct/) | CC BY 4.0 |
 | `osl` | [Oracc Sign List — signs, values and codepoints behind nabu signs](https://github.com/oracc/osl) | CC0 |
+| `pali-canon-lemmas` | [lemma layer — DPD lemmas and gold judgments on the SuttaCentral Pāli canon](https://github.com/dangerzig/pali-canon) | CC BY-NC-SA 4.0 |
 | `pedecerto` | [Latin metrical scansion annotated onto held verse](https://www.pedecerto.eu) | CC BY-NC-ND 4.0 |
 | `pleiades` | [ancient-world gazetteer behind nabu place and the findspot line](https://pleiades.stoa.org/) | CC BY 3.0 |
 | `pna` | [person authority of the Neo-Assyrian Empire, with attestations](https://zenodo.org/records/6220409) | CC BY-SA 3.0 |

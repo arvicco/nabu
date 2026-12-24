@@ -1,0 +1,19 @@
+wiktionary-mns-cen:   # 02-sources row 692
+  adapter: Nabu::Adapters::WiktionaryMnsCen
+  adopted: "2026-12-24"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, uralic]
+  wired: true   # first sync verified 2026-12-24: 278 entries
+                 # EXPECT 1 dictionary doc → 278 entries / 289 reflex rows (289
+                 # etymon + 0 descendant), 0 glossless, 0 headwordless skips (dry
+                 # parse 2026-12-24 of the mns-cen split of the 2026-10-30
+                 # extraction). None of the records is form-of only. Upstream
+                 # advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Central Mansi entries (lang_code mns-cen, stored
+  # mns-cen): the library's Central Mansi dictionary rows: lemmas of the extinct
+  # Central (Konda) Mansi with Proto-Mansi and Proto-Uralic etymons. Beside it:
+  # the Northern Mansi shelf (wiktionary-mns-nor). The WiktionaryKaikki mold on
+  # the wiktextract route (the split of the shared dump, no request of its own);
+  # CC BY-SA + GFDL → attribution.
+  sync_policy: manual

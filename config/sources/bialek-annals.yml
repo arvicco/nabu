@@ -1,0 +1,21 @@
+bialek-annals:
+  adapter: Nabu::Adapters::BialekAnnals
+  adopted: "2026-12-24"
+  axes: [tibetan]
+  wired: true   # flipped 2026-12-24 after the verified first sync: LOADED
+                # 1 doc / 307 passages, exactly as expected, 0 errored. One
+                # sha-pinned xlsx from Zenodo record 10182428 (1,183,563 B).
+                # Verified: nabu search "གཤེགསོ" --source bialek-annals finds
+                # line 15; search --lemma "བཙན་པོ" --source bialek-annals
+                # --count answers 148 passages.
+  # Joanna Bialek's hand-made linguistic annotation of the Old Tibetan
+  # Annals I (Pelliot tibétain 1288 + IOL Tib J 750; DFG project
+  # "Alttibetische Annalen", Bialek and Tom Heumann, final 2023-11-19):
+  # one row per morpheme with her edited and diplomatic transliteration,
+  # lemma, English gloss, part of speech, morphology, syntax, discourse
+  # tiers and sentence translations. Zenodo licence field cc-by-4.0 →
+  # attribution. One document, one passage per manuscript line on OTDO's
+  # line numbers, each naming its OTDO line; the text converted from her
+  # romanization to Tibetan script, the romanization kept beside it. The
+  # lemma is hand-made → gold (the default tier).
+  sync_policy: manual

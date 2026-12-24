@@ -134,7 +134,7 @@ class CanonicalIdentityCacheTest < Minitest::Test
     past_the_racy_window do
       fetch_counting(cache)
       data = JSON.parse(File.read(@cache_path))
-      data["trees"][@tree]["identity"] = "forged"
+      data["trees"]["corpus"]["identity"] = "forged"
       File.write(@cache_path, JSON.generate(data))
       File.write(File.join(@tree, "one.txt"), "changed bytes\n")
       assert_equal uncached_identity, fetch_counting(cache)[:identity]
@@ -151,7 +151,7 @@ class CanonicalIdentityCacheTest < Minitest::Test
   def test_an_unwritable_home_still_answers_honestly
     blocker = File.join(@root, "blocker")
     File.write(blocker, "a file where the db dir should be")
-    memo = Nabu::CanonicalIdentityCache.new(path: File.join(blocker, "db", "memo.json"))
+    memo = Nabu::CanonicalIdentityCache.new(path: File.join(blocker, "db", "memo.json"), root: @canonical)
     past_the_racy_window do
       assert_equal uncached_identity, fetch_counting(memo)[:identity]
     end
@@ -159,6 +159,63 @@ class CanonicalIdentityCacheTest < Minitest::Test
 
   def test_unknown_modes_are_refused
     assert_raises(ArgumentError) { cache(mode: :trust) }
+  end
+
+  # -- the keys: relative to the canonical root (format 2) ------------------
+
+  # The memo names no machine: an entry is keyed by the tree's path
+  # relative to the canonical root, so the file carries no home directory
+  # and survives a checkout moved to another path.
+  def test_entries_are_keyed_relative_to_the_canonical_root
+    past_the_racy_window { fetch_counting(cache) }
+    data = JSON.parse(File.read(@cache_path))
+    assert_equal 2, data["format"]
+    assert_equal ["corpus"], data["trees"].keys
+    refute_includes File.read(@cache_path), @root, "no absolute path may reach the memo"
+  end
+
+  # A local shelf lives outside canonical/: its key is the relative climb.
+  def test_a_tree_outside_the_canonical_root_keys_by_its_relative_climb
+    shelf = File.join(@root, "local", "shelves", "notes")
+    FileUtils.mkdir_p(shelf)
+    File.write(File.join(shelf, "n.txt"), "a note\n")
+    identity = -> { "shelf-identity" }
+    past_the_racy_window { cache.fetch(shelf, &identity) }
+    assert_equal ["../local/shelves/notes"], JSON.parse(File.read(@cache_path))["trees"].keys
+  end
+
+  def test_a_format_one_memo_reads_as_empty_and_is_rewritten
+    past_the_racy_window do
+      fetch_counting(cache)
+      key = JSON.parse(File.read(@cache_path))["trees"]["corpus"]["key"]
+      # The old shape is never served, whatever its keys look like.
+      old = { @tree => { "key" => key, "identity" => "old" }, "corpus" => { "key" => key, "identity" => "old" } }
+      File.write(@cache_path, JSON.generate("format" => 1, "trees" => old))
+      assert_equal 1, fetch_counting(cache)[:hashes], "a format-1 memo is a cold memo"
+      data = JSON.parse(File.read(@cache_path))
+      assert_equal [2, ["corpus"]], [data["format"], data["trees"].keys]
+      assert_equal 0, fetch_counting(cache)[:hashes], "the rewrite warmed the memo"
+    end
+  end
+
+  # The same bytes (same inodes, same stats) under a moved root are the
+  # same tree: a relocated checkout keeps its memo.
+  def test_a_moved_checkout_still_hits
+    past_the_racy_window { fetch_counting(cache) }
+    moved = File.join(@root, "moved")
+    FileUtils.mkdir_p(moved)
+    File.rename(@canonical, File.join(moved, "canonical"))
+    @canonical = File.join(moved, "canonical")
+    @tree = File.join(@canonical, "corpus")
+    past_the_racy_window do
+      result = fetch_counting(cache)
+      assert_equal 0, result[:hashes], "a moved checkout must hit"
+      assert_equal uncached_identity, result[:identity]
+    end
+  end
+
+  def test_the_root_is_required
+    assert_raises(ArgumentError) { Nabu::CanonicalIdentityCache.new(path: @cache_path) }
   end
 
   # -- through the fingerprint ---------------------------------------------
@@ -182,7 +239,7 @@ class CanonicalIdentityCacheTest < Minitest::Test
 
   private
 
-  def cache(mode: :use) = Nabu::CanonicalIdentityCache.new(path: @cache_path, mode: mode)
+  def cache(mode: :use) = Nabu::CanonicalIdentityCache.new(path: @cache_path, root: @canonical, mode: mode)
 
   def uncached_identity = Nabu::DerivationFingerprint.canonical_identity(@tree)
 

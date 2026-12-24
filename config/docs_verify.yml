@@ -284,10 +284,10 @@ steps:
   - id: mcp-user-scope
     run: cd / && BUNDLE_GEMFILE={root}/Gemfile bundle exec {root}/bin/nabu mcp
     covers:
-      - claude mcp add --scope user nabu --env BUNDLE_GEMFILE=/Users/vb/Dev/nabu/Gemfile -- bundle exec /Users/vb/Dev/nabu/bin/nabu mcp
+      - claude mcp add --scope user nabu --env BUNDLE_GEMFILE=/path/to/nabu/Gemfile -- bundle exec /path/to/nabu/bin/nabu mcp
     blocks:
       - page: docs/mcp.md
-        contains: '"BUNDLE_GEMFILE": "/Users/vb/Dev/nabu/Gemfile"'
+        contains: '"BUNDLE_GEMFILE": "/path/to/nabu/Gemfile"'
     stdin: *mcp_handshake
     claim:
       page: docs/mcp.md

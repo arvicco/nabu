@@ -8,7 +8,7 @@ ud:
   # Bohairic Gospel of Mark cop) — existing axes that gain a treebank. The
   # four new language lanes xcl/fro/frm/ota have NO existing desk, so they
   # ride axis-less (minting new axes is an owner decision, not this packet's).
-  axes: [classical, romance, slavic, germanic, celtic, italic, hittite, indic, sinitic, cuneiform, egyptian, hebrew, biblical, turkic, americas, uralic]  # romance: P45-1 (llct/udante Latin continuum + ro-nonstandard + the P43-1 profiterole Old French); turkic: P107-6 (Tonqq); americas: P117-5 (Tupinamba-TuDeT, Guarani-OldTuDeT); italic: 2026-12-13 (Umbrian-IKUVINA, the Iguvine Tables); uralic: 2026-12-23 (the eighteen Uralic treebanks)
+  axes: [classical, romance, slavic, germanic, celtic, italic, hittite, indic, sinitic, cuneiform, egyptian, hebrew, biblical, turkic, americas, uralic, japonic]  # japonic: 2026-12-24 (Japanese-Modern, the Meiroku zasshi); romance: P45-1 (llct/udante Latin continuum + ro-nonstandard + the P43-1 profiterole Old French); turkic: P107-6 (Tonqq); americas: P117-5 (Tupinamba-TuDeT, Guarani-OldTuDeT); italic: 2026-12-13 (Umbrian-IKUVINA, the Iguvine Tables); uralic: 2026-12-23 (the eighteen Uralic treebanks)
   # P49-r4 audit: THE archetype pack — ~40 treebanks in 18+ languages serving
   # twelve desks, and upstream adds treebanks in any language at all. Whole-
   # grain attribution made `nabu language hbo` claim all twelve desks off
@@ -263,3 +263,17 @@ ud:
   # +35 docs / +84,588 passages (1,041,746 words, every treebank
   # lemma-bearing). The fetch-breaker minimum tripping count moves 11 → 15
   # (0.2 × 70 = 14.0).
+  # 2026-12-24: TREEBANKS grew to SEVENTY-ONE — japanese-modern
+  # (UD_Japanese-Modern, NINJAL: Omura, Asahara, Takahashi): six articles
+  # of the Meiroku zasshi (1874–1875) from the Corpus of Historical
+  # Japanese, BCCWJ-DepPara annotation converted to UD — the library's
+  # first Japanese treebank and its first hand-made syntax for Meiji
+  # prose. Its text overlaps NINJAL's whole Meiroku corpus (a separate
+  # row); this adds the trees. Last data change at the r2.4 tag (2019);
+  # master = that tree + eval.log commits. LICENSE.txt "Creative Commons
+  # Attribution-NonCommercial-NoDerivs 3.0 Unported" + README.txt metadata
+  # "License: CC BY-NC-ND 3.0" → nc. Language jpn, staged jpn:mod by
+  # override; dated by the magazine's run (UdSentenceDates). EXPECT:
+  # +1 repo clone / +1 doc (test) / +822 passages / 14,494 words, every
+  # one lemma-bearing — exactly stats.xml. The fetch-breaker minimum
+  # tripping count stays 15 (0.2 × 71 = 14.2).

@@ -66,8 +66,8 @@ class DocCommandsTest < Minitest::Test
     page = parse("mcp_excerpt.md")
     bash = page.fenced_commands.map(&:text)
 
-    assert_equal ["claude mcp add --scope user nabu --env BUNDLE_GEMFILE=/Users/vb/Dev/nabu/Gemfile " \
-                  "-- bundle exec /Users/vb/Dev/nabu/bin/nabu mcp"], bash
+    assert_equal ["claude mcp add --scope user nabu --env BUNDLE_GEMFILE=/path/to/nabu/Gemfile " \
+                  "-- bundle exec /path/to/nabu/bin/nabu mcp"], bash
     langs = page.blocks.map(&:lang)
     assert_equal %w[json bash json python], langs
     assert_empty page.blocks.first.commands

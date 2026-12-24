@@ -1,0 +1,42 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The book files are whole texts cut from larger upstream files and
+# re-serialized, and the gold file is a re-gzipped line subset, so a fresh
+# raw fetch returns the FULL file and adapter_test stays null.
+source: pali-canon-lemmas
+adapter_test:
+retrieved: 2026-12-24
+files:
+  - path: LICENSE-DATA.md
+    url: https://raw.githubusercontent.com/dangerzig/pali-canon/c85ba36fa51a3b3c584978f4b47fedbc77b0426c/LICENSE-DATA.md
+    whole: true
+    trim: none
+  - path: data/lemmatized/_stats.json
+    url: https://raw.githubusercontent.com/dangerzig/pali-canon/c85ba36fa51a3b3c584978f4b47fedbc77b0426c/data/lemmatized/_stats.json
+    whole: true
+    trim: none
+  - path: data/lemmatized/abhidhamma/dhatukatha.json
+    url: https://raw.githubusercontent.com/dangerzig/pali-canon/c85ba36fa51a3b3c584978f4b47fedbc77b0426c/data/lemmatized/abhidhamma/dhatukatha.json
+    whole: false
+    trim: the first five segments, container keys and order untouched, re-serialized with two-space JSON
+  - path: data/lemmatized/kn/dhp.json
+    url: https://raw.githubusercontent.com/dangerzig/pali-canon/c85ba36fa51a3b3c584978f4b47fedbc77b0426c/data/lemmatized/kn/dhp.json
+    whole: false
+    trim: the dhp21-32 item only, whole, container keys and order untouched, re-serialized with two-space JSON
+  - path: data/lemmatized/kn/kp.json
+    url: https://raw.githubusercontent.com/dangerzig/pali-canon/c85ba36fa51a3b3c584978f4b47fedbc77b0426c/data/lemmatized/kn/kp.json
+    whole: false
+    trim: the kp1 item only, whole, container keys and order untouched, re-serialized with two-space JSON
+  - path: data/lemmatized/sn/sn1.json
+    url: https://raw.githubusercontent.com/dangerzig/pali-canon/c85ba36fa51a3b3c584978f4b47fedbc77b0426c/data/lemmatized/sn/sn1.json
+    whole: false
+    trim: the sn1.45 sutta only, whole, container keys and order untouched, re-serialized with two-space JSON
+  - path: data/lemmatized/sn/sn35.json
+    url: https://raw.githubusercontent.com/dangerzig/pali-canon/c85ba36fa51a3b3c584978f4b47fedbc77b0426c/data/lemmatized/sn/sn35.json
+    whole: false
+    trim: the sn35.24 sutta only, whole, container keys and order untouched, re-serialized with two-space JSON
+  - path: evaluation/heldout-dpd/gold_items.jsonl.gz
+    url: https://raw.githubusercontent.com/dangerzig/pali-canon/c85ba36fa51a3b3c584978f4b47fedbc77b0426c/evaluation/heldout-dpd/gold_items.jsonl.gz
+    whole: false
+    trim: 65 lines re-gzipped — every located, reason-less line on a kept segment (62), the first two lines carrying a reason, and the first located line outside the kept texts (dhp408:1)

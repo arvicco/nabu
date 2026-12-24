@@ -54,7 +54,7 @@ module Nabu
     # run request of exactly that kind and scope (Ops::RunApprovals), or —
     # holding none — as the ASK RULE says (Ops::RunPricing): the job is
     # priced now from the library's own timing records; priced under the
-    # half-hour line (and inside the phase allowance) it starts as the
+    # half-hour line (or inside the phase allowance) it starts as the
     # loop's own run, stopped cleanly at its limit (3× the price, a
     # transient guard that writes nothing); priced over it, the start
     # files a run request (what the job is and what follows, from the
@@ -480,11 +480,15 @@ module Nabu
                            out: $stdout, gateway: nil, run_cards: nil, transient: nil)
         run_cards ||= cards(config.local_dir)
         gateway ||= approvals(config.local_dir)
-        return [nil, nil] if wait && !await_turn(item, cards: run_cards, approvals: gateway, sleeper: sleeper, out: out)
-
         card = RunCards::Recorder.new(cards: run_cards, warn: ->(line) { warn("#{Time.now.utc.iso8601} #{line}") })
-        raise Refused, "run card #{item.card_id} could not be taken (no longer queued?)" unless
-          card.adopt!(item.card_id, pid: pid)
+        take = -> { card.adopt!(item.card_id, pid: pid) }
+        if wait
+          taken = await_turn(item, cards: run_cards, approvals: gateway, sleeper: sleeper, out: out, take: take)
+          return [nil, nil] if taken.nil?
+        else
+          taken = take.call
+        end
+        raise Refused, "run card #{item.card_id} could not be taken (no longer queued?)" unless taken
 
         begin
           guard = transient && guard_for(config, item.kind, item.scope, item.card_id, transient)
@@ -502,28 +506,37 @@ module Nabu
       # A child answered while another run held the way waits here, its
       # queued card noting behind what, asking the overlap table every
       # WAIT_POLL seconds — before its Guard begins, so the wait spends
-      # none of its limit. true once nothing is in the way; false when the
+      # none of its limit. Once nothing is in the way, the turn is taken
+      # (+take+: the card adopted — its value returned) under the run
+      # cards' turn lock, the live runs looked at again inside it: two runs
+      # waiting behind one writer never both begin when it ends — the
+      # second sees the first and waits behind it, in series. nil when the
       # run was cancelled meanwhile: its request ended (the owner's no) —
       # the queued card is then cancelled here — or the queued card itself
       # was cancelled (`runs stop ID`).
-      def self.await_turn(item, cards:, approvals:, sleeper:, out:)
+      def self.await_turn(item, cards:, approvals:, sleeper:, out:, take: -> { true })
         noted = nil
         loop do
           request = item.approval_id && approvals.find(item.approval_id)
           card = cards.find(item.card_id)
-          return false unless card&.queued?
+          return nil unless card&.queued?
 
           if request&.ended?
             cards.cancel!(item.card_id, result: "cancelled before it started: request #{request.name} ended " \
                                                 "(#{request.outcome}) while it waited")
             out.puts("#{Time.now.utc.iso8601} CANCELLED #{item.kind} #{item.scope}: request #{request.name} ended " \
                      "(#{request.outcome}) while it waited")
-            return false
+            return nil
           end
 
-          live = cards.live.reject { |other| other.id == item.card_id }
-          blocker = blocker(kind: item.kind, scope: item.scope, live: live)
-          return true if blocker.nil?
+          blocker = blocker_of(item, cards)
+          if blocker.nil?
+            taken = cards.turn do
+              blocker = blocker_of(item, cards)
+              blocker.nil? ? [take.call] : nil
+            end
+            return taken.first if taken
+          end
 
           note = "waits behind #{describe(blocker)}"
           unless note == noted
@@ -546,6 +559,11 @@ module Nabu
           verdict = RunAdmission.decide(kind: kind, scope: scope, live: [card])
           !verdict.admit? || verdict.notes.any? { |note| note.start_with?("queues behind") }
         end
+      end
+
+      # The live run +item+ would wait behind now (its own card aside).
+      def self.blocker_of(item, cards)
+        blocker(kind: item.kind, scope: item.scope, live: cards.live.reject { |other| other.id == item.card_id })
       end
 
       # "load lnb-newspapers (pid 20057)".
@@ -1166,7 +1184,7 @@ module Nabu
           scope = resolve_scope(kind, scope)
           request ||= Request.new
           price = price_now(kind, scope, request)
-          decision = RunPricing.decide(price: price, tally: tally_now, budget: @budget)
+          decision = decide_now(kind, price)
           limit, reason = price.priced? ? limit_now(kind, scope, price, Request.new) : [nil, "no price to take 3x of"]
           { price: price, decision: decision, limit: limit, limit_reason: reason, rates: @pricer.rates }
         end
@@ -1321,7 +1339,7 @@ module Nabu
 
         # nil for the owner. For the loop: the answered (or running)
         # request of exactly this kind and scope, else the ASK RULE
-        # (RunPricing): the job priced now — under the line (and inside
+        # (RunPricing): the job priced now — under the line (or inside
         # the phase allowance) an Unasked grant, the run started as the
         # loop's own under a transient guard at its limit; over it, a run
         # request filed (Requested) or — without what the request needs —
@@ -1335,7 +1353,7 @@ module Nabu
 
           request ||= Request.new
           price = price_now(kind, scope, request)
-          decision = RunPricing.decide(price: price, tally: tally_now, budget: @budget)
+          decision = decide_now(kind, price)
           unless decision.ask
             limit, = limit_now(kind, scope, price, request)
             return Unasked.new(price: price, limit_seconds: limit, decision: decision)
@@ -1359,7 +1377,7 @@ module Nabu
         # --hours; a caller's higher one is refused.
         def limit_now(kind, scope, price, request)
           hours = request.limits&.hours
-          RunPricing.limit(price: price, given: hours && (hours * 3600), rates: @pricer.rates, kind: kind)
+          RunPricing.limit(price: price, given: hours && (hours * 3600))
         rescue RunPricing::Unpriced => e
           raise Refused, "#{kind} #{scope}: #{e.message}"
         end
@@ -1383,6 +1401,21 @@ module Nabu
         # since the last gate mark.
         def tally_now
           RunPricing.tally(cards: @cards.all, since: @approvals.gate_mark&.fetch("at", nil))
+        end
+
+        # The ask rule's verdict for +kind+. A crawl does not draw on the
+        # phase allowance: its runner holds no transient limit and its
+        # card carries no price the tally could count, so a crawl priced
+        # over the line asks whatever the allowance has left.
+        def decide_now(kind, price)
+          return RunPricing.decide(price: price, tally: tally_now, budget: @budget) unless kind == "crawl"
+
+          decision = RunPricing.decide(price: price, tally: 0, budget: 0)
+          return decision unless decision.ask && price.priced? && @budget.positive?
+
+          decision.with(why: "priced #{RunPricing.span(price.seconds)}, over the " \
+                             "#{RunPricing.span(RunPricing::ASK_LINE)} line; a crawl does not draw on the phase " \
+                             "allowance (its runner holds no limit)")
         end
 
         def crawl_price(slug)

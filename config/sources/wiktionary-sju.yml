@@ -1,0 +1,18 @@
+wiktionary-sju:   # 02-sources row 694
+  adapter: Nabu::Adapters::WiktionarySju
+  adopted: "2026-12-24"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, uralic]
+  wired: true   # first sync verified 2026-12-24: 191 entries
+                 # EXPECT 1 dictionary doc → 191 entries / 119 reflex rows (119
+                 # etymon + 0 descendant), 2 glossless, 0 headwordless skips (dry
+                 # parse 2026-12-24 of the sju split of the 2026-10-30 extraction).
+                 # 1 of the records is form-of only; the family rule loads it.
+                 # Upstream advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Ume Sami entries (lang_code sju, stored sju): the
+  # library's first Ume Sámi dictionary: lemmas with Proto-Samic etymons. Beside
+  # it: the Proto-Samic shelf (wiktionary-smi-pro) sits one rung above. The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

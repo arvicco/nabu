@@ -3,6 +3,7 @@
 require "digest"
 require "fileutils"
 require "json"
+require "pathname"
 
 module Nabu
   # A memo of PLAIN-TREE canonical identities (DerivationFingerprint
@@ -21,7 +22,13 @@ module Nabu
   #
   # == The key
   #
-  # One entry per tree (absolute dir), validated by a CENSUS DIGEST over:
+  # One entry per tree, named by its path RELATIVE TO THE CANONICAL ROOT
+  # (format 2; a local shelf outside canonical/ keys as its relative climb,
+  # "../local/shelves/<slug>"), so the memo names no machine path and a
+  # relocated checkout keeps its entries — the census below still proves
+  # every hit. A format-1 memo (absolute keys) reads as empty and is
+  # rewritten by the next sweep. Each entry is validated by a CENSUS
+  # DIGEST over:
   # - the identity code itself: the sha256 of this file and of
   #   derivation_fingerprint.rb (CODE_FILES) — any edit to the identity
   #   formula invalidates every entry, so a memo can never answer with an
@@ -71,10 +78,11 @@ module Nabu
   # the memo is a pure function of canonical/ + code, recomputed on any
   # miss, and may be deleted at any time with zero correctness cost (the
   # next sweep simply pays the full hash once). Unreadable or malformed =
-  # empty; an unwritable home = no memo (still correct).
+  # empty; an unwritable home = no memo (still correct). Never tracked:
+  # .gitignore ignores everything under db/ except the migration folders.
   class CanonicalIdentityCache
     FILENAME = "canonical_identities.json"
-    FORMAT = 1
+    FORMAT = 2
     RACY_WINDOW_NS = 2_000_000_000
     NS = 1_000_000_000
     CODE_FILES = [__FILE__, File.join(__dir__, "derivation_fingerprint.rb")].freeze
@@ -83,7 +91,13 @@ module Nabu
     # :refresh never reads but stores every fresh computation (the full
     # rebuild — the reference stays uncached while warming the next sweep).
     def self.for_config(config, mode:)
-      new(path: File.join(config.db_dir, FILENAME), mode: mode)
+      new(path: File.join(config.db_dir, FILENAME), root: config.canonical_dir, mode: mode)
+    end
+
+    # The memo key of +dir+: its path relative to +root+ (both expanded),
+    # "." for the root itself. Shared with GitIdentityCache.
+    def self.relative_key(dir, root)
+      Pathname.new(File.expand_path(dir)).relative_path_from(Pathname.new(File.expand_path(root))).to_s
     end
 
     # Seam (tests divert the clock to step past the racy window).
@@ -94,12 +108,14 @@ module Nabu
       Digest::SHA256.hexdigest(CODE_FILES.map { |file| Digest::SHA256.file(file).hexdigest }.join("\n"))
     end
 
-    attr_reader :path, :mode, :stats
+    attr_reader :path, :root, :mode, :stats
 
-    def initialize(path:, mode: :use)
+    # +root+ is the canonical root the entries are keyed against.
+    def initialize(path:, root:, mode: :use)
       raise ArgumentError, "mode must be :use or :refresh" unless %i[use refresh].include?(mode)
 
       @path = path
+      @root = root
       @mode = mode
       @stats = Hash.new(0)
     end
@@ -117,7 +133,8 @@ module Nabu
       end
 
       key = Digest::SHA256.hexdigest([FORMAT, self.class.code_digest, census[:digest]].join("\0"))
-      entry = entries[dir]
+      name = self.class.relative_key(dir, root)
+      entry = entries[name]
       if mode == :use && entry && entry["key"] == key
         @stats[:hit] += 1
         return entry["identity"]
@@ -125,7 +142,7 @@ module Nabu
 
       @stats[:miss] += 1
       identity = yield
-      store(dir, key, identity) unless identity.nil? || racy?(census, started_ns)
+      store(name, key, identity) unless identity.nil? || racy?(census, started_ns)
       identity
     end
 
@@ -190,8 +207,8 @@ module Nabu
 
     # Atomic replace (tmp + rename): a concurrent or crashed writer leaves
     # either the old memo or the new one — at worst lost entries (misses).
-    def store(dir, key, identity)
-      entries[dir] = { "key" => key, "identity" => identity }
+    def store(name, key, identity)
+      entries[name] = { "key" => key, "identity" => identity }
       FileUtils.mkdir_p(File.dirname(path))
       tmp = "#{path}.#{Process.pid}.tmp"
       File.write(tmp, JSON.generate("format" => FORMAT, "trees" => entries))

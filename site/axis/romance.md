@@ -22,9 +22,9 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 53 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 55 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
 | `analecta-hymnica` | texts | open | wired · manual | 55 docs / 17,211 passages |
 | `aranese` | texts | attribution | wired · manual | 2 docs / 839,816 passages |
@@ -48,6 +48,7 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 | `ducange` | dictionary | nc | wired · manual | 114,611 entries |
 | `e-rara` | texts | research_private | wired · manual | 19,068 docs / 3,446,025 passages |
 | `formulae-open` | texts | attribution | wired · manual | 5,170 docs / 5,287 passages |
+| `freem` | texts | nc | wired · manual | 103 docs / 150,521 passages |
 | `geste` | texts | attribution | wired · manual | 33 docs / 40,993 passages |
 | `gregobase` | texts | open | wired · manual | 18,422 docs / 20,810 passages |
 | `hab-edoc` | texts | attribution | wired · manual | 1,050 docs / 37,229 passages |
@@ -57,6 +58,7 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 | `llct1` | treebank | attribution | wired · manual | 519 docs / 9,227 passages |
 | `lo-congres` | texts | attribution | wired · manual | 12 docs / 10,304 passages |
 | `mazarinades` | texts | attribution | wired · manual | 3,067 docs / 40,883 passages |
+| `mcvf-ppchf` | texts | nc | wired · manual | 40 docs / 80,348 passages |
 | `meloniromance` | cognacy dataset | attribution | wired · manual | 5,419 entries |
 | `memis` | inscriptions | attribution | wired · manual | 51 docs / 473 passages |
 | `nb-no` | texts | open | wired · manual | 9 docs / 3,940 passages |
@@ -70,7 +72,7 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 | `socinian-letters` | texts | attribution | wired · manual | 1,869 docs / 18,067 passages |
 | `theatre-classique` | texts | nc | wired · manual | 1,939 docs / 1,601,085 passages |
 | `typikon-bible` | texts | attribution | wired · manual | 229 docs / 105,698 passages |
-| `ud` | treebank | nc | wired · manual | 142 docs / 429,643 passages |
+| `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
 | `wellcome` | texts | open | wired · manual | 26,014 docs / 5,939,759 passages |
 | `wiktionary-ca` | dictionary | attribution | wired · manual | 198,685 entries |
 | `wiktionary-eu` | dictionary | attribution | wired · manual | 18,747 entries |
@@ -80,9 +82,9 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 | `wiktionary-osp` | dictionary | attribution | wired · manual | 1,501 entries |
 | `wiktionary-pro` | dictionary | attribution | wired · manual | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `lat` 324,120 · `cat` 199,652 · `fra` 94,383 · `fro` 33,782 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,007 · `sv` 3,593 · `osp` 2,657 … and 49 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `lat` 324,120 · `cat` 199,652 · `fra` 94,480 · `fro` 33,815 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,020 · `sv` 3,593 · `osp` 2,657 … and 49 more (`nabu axis romance` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 23 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 34 more (`nabu axis romance` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
 
 ## The desk's instruments
 

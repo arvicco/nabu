@@ -97,10 +97,22 @@ treebanked slice. After it, the whole Latin shelf answers:
 
 ## Honest limits
 
-- **One language wave at a time.** The lane currently runs Latin only.
-  Greek is measured and planned, but each language gets its own
-  verification wave before it is wired — accuracy claims are earned
-  per language, not extrapolated.
+- **One language wave at a time.** The lane runs Latin through the
+  model and Classical Syriac through a lookup (below). Greek is measured
+  and planned, but each language gets its own verification wave before
+  it is wired — accuracy claims are earned per language, not
+  extrapolated.
+- **Classical Syriac is a lookup, not a model.** `lemma-enrich syc`
+  matches each word's consonantal spelling exactly against the 65,000
+  word forms of SEDRA, the Syriac lexical database of Beth Mardutho, and
+  writes the lexeme's headword. Against the hand-checked lexemes of the
+  ETCBC Peshitta New Testament (109,640 words) a single-candidate match
+  is right 99.8% of the time; a spelling SEDRA gives several lexemes for
+  keeps all of them, marked ambiguous, and the right one is among them
+  99.9% of the time. That text is the one SEDRA was built from, so the
+  figure is a ceiling: on a sample of the Digital Syriac Corpus 82% of
+  words find a SEDRA form at all. SEDRA's licence is non-commercial
+  (CC BY-NC 4.0), and the lane's records say so.
 - **Cross-domain accuracy is the real number.** ~99% holds on
   classical-style text; medieval abbreviations, orthographic drift,
   and neo-Latin coinages pull the model down into the 75–89% band.
@@ -122,6 +134,9 @@ bin/nabu lemma-enrich lat --spot-check 200  # score the model against gold; writ
 bin/nabu lemma-enrich lat                   # the campaign (hours; interrupt and re-fire freely)
 bin/nabu lemma-enrich lat --index-only      # when satisfied: project the shelf into search
 bin/nabu search --lemma rex --lang lat      # use it
+
+bin/nabu lemma-enrich syc --dry-run         # Syriac: census; no setup needed
+bin/nabu lemma-enrich syc --index           # the SEDRA lookup (minutes), then project the lane
 ```
 
 The shelf lives under `local/shelves/local-lemmas/` beside the owner's

@@ -35,8 +35,10 @@ latin-romance:
   - croala
   - corpus-corporum
   - bfm
+  - mcvf-ppchf
   - geste
   - theatre-classique
+  - freem
   - cantigas
   - osta
   - disco
@@ -155,6 +157,10 @@ uralic:
   - vks
   - vakk
   - digar-corpora
+  - vnsk
+  - skvr
+  - erab
+  - giellalt-corpus
   - agricola
   - liv4ever
   - hgds
@@ -188,9 +194,11 @@ tibetan:
   - otdo
   - old-tibetan
   - soas-tibetan
+  - classical-tibetan
+  - bialek-annals
   - jaschke-1881
   - rkts-kanjur
-japanese: [aozora, ndl-kotenseki, honkoku, ja-wikisource, kokubunken, kouigenji, ninjal-textdb, oncoj]
+japanese: [aozora, ndl-kotenseki, honkoku, ja-wikisource, kokubunken, kouigenji, hachidaishu, ninjal-textdb, oncoj]
 southeast-asia:
   - dharma-khmer
   - dharma-campa

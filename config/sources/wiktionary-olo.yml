@@ -1,0 +1,18 @@
+wiktionary-olo:   # 02-sources row 690
+  adapter: Nabu::Adapters::WiktionaryOlo
+  adopted: "2026-12-24"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [baltic, uralic]
+  wired: true   # first sync verified 2026-12-24: 615 entries
+                 # EXPECT 1 dictionary doc → 615 entries / 409 reflex rows (408
+                 # etymon + 1 descendant), 0 glossless, 0 headwordless skips (dry
+                 # parse 2026-12-24 of the olo split of the 2026-10-30 extraction).
+                 # 14 of the records are form-of only; the family rule loads them.
+                 # Upstream advertises "582 distinct words".
+  # English Wiktionary's Livvi entries (lang_code olo, stored olo): the
+  # library's first English-glossed Livvi lexicon: lemmas with Proto-Finnic
+  # etymons. Beside it: the GiellaLT Livvi–Russian dictionaries (giellalt-dicts)
+  # and the Karelian and Ludian shelves (wiktionary-krl, wiktionary-lud). The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

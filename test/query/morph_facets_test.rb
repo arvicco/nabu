@@ -1126,6 +1126,15 @@ module Query
       assert_equal "imp", MF.features(geste("entandez", "VERcjg", "MODE=imp|PERS.=2|NOMB.=p"), source: "geste")["mood"]
     end
 
+    # FreEM LPM's CATTEX files (cornMol, presto_gold, setaf, Gallicorpora)
+    # write the same morphology string; real tags of the freem fixtures.
+    def test_freem_cattex_reads_through_the_same_decoder
+      assert_equal({ "mood" => "ind", "tense" => "pres", "person" => "1", "number" => "sing" },
+                   MF.features(geste("ai", "VERcjg", "MODE=ind|TEMPS=pst|PERS.=1|NOMB.=s"), source: "freem"))
+      assert_equal({ "person" => "1", "number" => "sing", "case" => "dat" },
+                   MF.features(geste("me", "PROper", "PERS.=1|NOMB.=s|GENRE=x|CAS=i"), source: "freem"))
+    end
+
     def test_geste_cattex_residue_decodes_nothing
       assert_empty MF.features(geste("et", "CONcoo", "MORPH=empty"), source: "geste")
       assert_empty MF.features(geste("belement", "ADVgen", "DEGRE=-"), source: "geste")

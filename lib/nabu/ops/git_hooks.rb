@@ -3,6 +3,7 @@
 require "open3"
 require "fileutils"
 require_relative "../errors"
+require_relative "machine_traces"
 
 module Nabu
   module Ops
@@ -21,9 +22,16 @@ module Nabu
     #               (d) the committer-timezone guard: a non-UTC offset
     #                   stamps the committer's timezone into public history
     #                   (owner rule 2026-11-03) — refused with the TZ=UTC
-    #                   fix line.
-    #   commit-msg  (c) AI-attribution footers, internal workflow ids and
-    #                   time-of-day narrative in the message (the
+    #                   fix line;
+    #               (f) traces of the machine: an added line carrying this
+    #                   machine's home directory, account name as a path
+    #                   segment, host name or private address
+    #                   (MachineTraces), and any staged path under db/
+    #                   outside the migration folders — derived data, never
+    #                   tracked. Each refusal names file and line.
+    #   commit-msg  (c) AI-attribution footers, internal workflow ids,
+    #                   time-of-day narrative, traces of the machine and
+    #                   local-offset timestamps in the message (the
     #                   public-surface hygiene rule's commit half — the
     #                   suite can only guard the tree).
     #
@@ -114,6 +122,12 @@ module Nabu
 
       SCISSORS = /^# -+ >8 -+$/
 
+      # The only tracked folders under db/: the numbered migrations of each
+      # database (db/migrate, db/<name>_migrate). Everything else there is
+      # derived data — .gitignore keeps it out, this check refuses a
+      # forced add.
+      MIGRATION_DIRS = %r{\Adb/(?:migrate|[a-z]+_migrate)/}
+
       module_function
 
       # -- the checks (pure; the hooks feed them git/ps output) ---------------
@@ -151,6 +165,31 @@ module Nabu
           end
         end
         offenses
+      end
+
+      # Added lines carrying a trace of this machine (+patterns+ from
+      # MachineTraces.patterns): ["path:line: reason", ...]. The value
+      # itself is never echoed.
+      def machine_trace_offenses(diff, patterns:)
+        return [] if patterns.empty?
+
+        offenses = []
+        each_added_line(diff) do |path, line_no, added|
+          patterns.each do |pattern, reason|
+            offenses << "#{path}:#{line_no}: #{reason}" if added.match?(pattern)
+          end
+        end
+        offenses
+      end
+
+      # Staged (added or modified) paths under db/ outside the migration
+      # folders.
+      def derived_db_paths(paths)
+        paths.select { |path| path.start_with?("db/") && !path.match?(MIGRATION_DIRS) }
+      end
+
+      def local_machine_patterns
+        MachineTraces.patterns(**MachineTraces.local)
       end
 
       # -- exit-code discipline ----------------------------------------------
@@ -267,13 +306,22 @@ module Nabu
       # Offending lines of a commit message: ["reason: line", ...]. Comment
       # lines and everything below the scissors line are git's, not the
       # message's.
-      def message_offenses(message)
+      # +machine+ is this machine's trace patterns (MachineTraces): those
+      # name the offending line by number, never echoing the value.
+      def message_offenses(message, machine: local_machine_patterns)
         body = message.split(SCISSORS, 2).first.to_s
         lines = body.each_line.map(&:chomp).reject { |line| line.start_with?("#") }
-        (ATTRIBUTION + WORKFLOW_IDS + TEMPORAL).each_with_object([]) do |(pattern, reason), offenses|
+        offenses = (ATTRIBUTION + WORKFLOW_IDS + TEMPORAL).each_with_object([]) do |(pattern, reason), found|
           hit = lines.find { |line| line.match?(pattern) }
-          offenses << "#{reason}: #{hit.strip[0, 72]}" if hit
+          found << "#{reason}: #{hit.strip[0, 72]}" if hit
         end
+        traces = machine + [[MachineTraces::LOCAL_TIMESTAMP, "a timestamp with a local time-zone offset"]]
+        numbered = body.each_line.with_index(1).reject { |line, _| line.start_with?("#") }
+        traces.each do |pattern, reason|
+          hit = numbered.find { |line, _| line.match?(pattern) }
+          offenses << "#{reason}: message line #{hit.last}" if hit
+        end
+        offenses
       end
 
       # Commit timestamps are public history: a non-zero offset stamps
@@ -302,7 +350,7 @@ module Nabu
       # harvested from this repo's history. Only the project's public
       # identities may author a commit; the allowlist names DOMAINS so no
       # private address ever appears in this tracked file.
-      PUBLIC_AUTHOR_EMAIL = /@(?:users\.noreply\.github\.com|nabu\.ac)\z/
+      PUBLIC_AUTHOR_EMAIL = MachineTraces::PUBLIC_EMAIL
 
       def author_email_offense(email)
         return nil if email.to_s.match?(PUBLIC_AUTHOR_EMAIL)
@@ -316,8 +364,26 @@ module Nabu
         MSG
       end
 
+      # The refusal text for traces of the machine in the staged diff, or
+      # for derived db/ paths staged — nil when clean (check (f)).
+      def machine_refusal(diff, staged_paths, machine:)
+        traces = machine_trace_offenses(diff, patterns: machine)
+        derived = derived_db_paths(staged_paths)
+        return nil if traces.empty? && derived.empty?
+
+        lines = ["pre-commit: REFUSED — staged content carries this machine or derived data:"]
+        lines.concat(traces.first(20).map { |offense| "  #{offense}" })
+        lines.concat(derived.first(20).map { |path| "  #{path}: derived data under db/ (not a migration folder)" })
+        lines << "  Why: tracked files are public; a local path, account or host name names the"
+        lines << "  machine, and db/ outside its migration folders is derived data (.gitignore)."
+        lines << "  Use a placeholder (/path/to/nabu) or a relative path; unstage db/ files."
+        lines << "  #{OVERRIDE}"
+        lines.join("\n")
+      end
+
       def pre_commit(err: $stderr, git: method(:git), process_table: method(:ps_output),
-                     cwd_of: method(:process_cwd), utc_offset: Time.now.utc_offset)
+                     cwd_of: method(:process_cwd), utc_offset: Time.now.utc_offset,
+                     machine: local_machine_patterns)
         tz = timezone_offense(utc_offset)
         if tz
           err.puts tz
@@ -352,6 +418,12 @@ module Nabu
           err.puts "  Why: a shell outcome is never neutral — a swallowed or unworded exit code"
           err.puts "  is how a failed run reads as a finished one."
           err.puts "  #{OVERRIDE}"
+          return 1
+        end
+        added = git.call("diff", "--cached", "--name-only", "--no-renames", "--diff-filter=ACMR").split("\n")
+        refusal = machine_refusal(diff, added, machine: machine)
+        if refusal
+          err.puts refusal
           return 1
         end
         staged = git.call("diff", "--cached", "--name-only", "--no-renames").split("\n")
