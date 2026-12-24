@@ -238,9 +238,13 @@ module Nabu
         point && Edge.new(century: point.century, label: point.label, bases: point.bases)
       end
 
+      # Each share is credited to the source that ASSERTED the attestations:
+      # a lemma layer's cells (Store::LemmaLayers; lemma_rollup.layer_source_id)
+      # to the layer, never to the source whose passages it lies on.
       def top_sources(rows)
-        slugs = @catalog[:sources].where(id: rows.map { |row| row[:source_id] }.uniq).as_hash(:id, :slug)
-        shares = rows.group_by { |row| row[:source_id] }.map do |source_id, group|
+        asserting = ->(row) { row[:layer_source_id] || row[:source_id] }
+        slugs = @catalog[:sources].where(id: rows.map(&asserting).uniq).as_hash(:id, :slug)
+        shares = rows.group_by(&asserting).map do |source_id, group|
           SourceShare.new(slug: slugs.fetch(source_id, source_id.to_s),
                           gold: tally(group, "gold")[:occurrences], silver: tally(group, "silver")[:occurrences])
         end

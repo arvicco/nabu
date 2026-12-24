@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE r SYSTEM "../dtd/sjdsjt.dtd">
+<r xml:lang="sjd">
+   <e>
+      <lg>
+         <l pos="v">я̄мме</l>
+      </lg>
+      <mg>
+         <tg xml:lang="sjt">
+            <t pos="v" ography="яммед">jamm'ed</t>
+         </tg>
+      </mg>
+   </e>
+   <e>
+      <lg>
+         <l pos="v">коаннҍтэ</l>
+      </lg>
+      <mg>
+         <tg xml:lang="sjt">
+            <t pos="v" ography="палляд">pall'ad</t>
+         </tg>
+      </mg>
+   </e>
+   <e>
+      <lg>
+         <l pos="v">ле̄шшэ</l>
+      </lg>
+      <mg>
+         <tg xml:lang="sjt">
+            <t pos="v" ography="ле̄шшыд">lieššɨd</t>
+         </tg>
+      </mg>
+   </e>
+</r>

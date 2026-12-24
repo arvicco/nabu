@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE r SYSTEM "../dtd/ruskpv.dtd">
+<r id="ruskpv" xml:lang="rus">
+<e><lg t1="А" t2="Н" t3="Т" uri="67505-antarktika" id="67505"><l pos="N" gen="f">Антарктика</l></lg><mg><acronym title="география"><em>геогр.</em></acronym><tg xml:lang="kpv"><t>Антарктика (лунвыв полярнӧй кытшсайса юкӧн)</t></tg></mg></e>
+<e><lg t1="А" t2="Р" t3="К" uri="67508-arktika" id="67508"><l pos="N" gen="f">Арктика</l></lg><mg><acronym title="география"><em>геогр.</em></acronym><tg xml:lang="kpv"><t>Арктика</t></tg></mg></e>
+</r>

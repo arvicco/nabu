@@ -258,19 +258,21 @@ the same verse in Greek (twice — PROIEL and SBLGNT), Latin, Gothic,
 Classical Armenian, Old Church Slavonic, and Old English, each with its
 license class.
 
-The sample below is not a quickstart run. It was captured on 2026-07-11
-from the maintainer's full library, which holds more witnesses of this
-verse than the quickstart corpus — hence its "13 of 13". On a fresh
+The sample below is not a quickstart run. It was captured on 2026-12-24
+from the maintainer's full library, which holds many more witnesses of
+this verse than the quickstart corpus — hence its counts. On a fresh
 quickstart library the same command shows the seven starter witnesses;
-the other nine (the English WEB, the Clementine Vulgate, four further
-Old Church Slavonic manuscripts, the Sahidic and Bohairic Coptic
-versions, and the Church Slavonic Elizabeth Bible) arrive as you grow
-the library.
+the others (the English WEB, the Clementine Vulgate, further Old Church
+Slavonic manuscripts, the Coptic, Syriac and Church Slavonic versions,
+the Byzantine and Tischendorf texts, the Greek manuscripts transcribed
+one by one, the medieval Castilian Bibles) arrive as you grow the
+library.
 
 ```
 $ bin/nabu align "MARK 2.3"
 MARK 2.3 — New Testament (parallel witnesses)
-  13 of 13 witnesses attest this ref
+  30 of 375 witnesses attest this ref
+  not attested at this ref: CNTR P1, CNTR P4, CNTR P5, … (the witnesses without Mark 2.3 trimmed)
 
 greek-nt — The Greek New Testament [grc]   license: nc
   urn:nabu:proiel:greek-nt:6563
@@ -292,7 +294,7 @@ wscp — West-Saxon Gospels [ang]   license: nc
   urn:nabu:proiel:wscp:102359
     & hi comon anne laman to him berende, þone feower men bæron.
 
-… (Armenian, SBLGNT, the WEB English, Clementine Vulgate, and the four CCMH OCS witnesses trimmed)
+… (Armenian, SBLGNT, and the twenty-three witnesses beyond the starter shelf trimmed)
 ```
 
 **Search by dictionary form.** `bin/nabu search --lemma λέγω` finds every
@@ -312,8 +314,10 @@ registers the read-only MCP server automatically — the assistant can
 search, read, align, and define against everything you have synced, every
 passage carrying its license class, while remaining structurally unable to
 write to the library. Registration recipes for Claude Desktop and other
-clients, the tool reference, and the quoting etiquette are in
-[docs/mcp.md](https://github.com/arvicco/nabu/blob/main/docs/mcp.md).
+clients, and the quoting etiquette are in
+[docs/mcp.md](https://github.com/arvicco/nabu/blob/main/docs/mcp.md);
+the tool list, and a demo server to try in one command, are on the
+[MCP page]({{ '/mcp/' | relative_url }}).
 
 ## Grow the library
 
@@ -348,9 +352,9 @@ assumes its `enable` ran first):
 | `bin/nabu sync vulgate` + `sync eng-web` | the Clementine Latin and English witnesses for `align`, Old Testament included | {{ src.vulgate.canonical_display }} + {{ src["eng-web"].canonical_display }} |
 | `bin/nabu sync perseus-greek` | the Greek canon with aligned English translations | {{ src["perseus-greek"].canonical_display }} |
 | `bin/nabu sync perseus-latin` | the Latin classics | {{ src["perseus-latin"].canonical_display }} |
-| `bin/nabu sync gretil` | 780 Sanskrit editions | {{ src.gretil.canonical_display }} |
-| `bin/nabu sync papyri-ddbdp` | 64k documentary papyri | {{ src["papyri-ddbdp"].canonical_display }} |
-| `bin/nabu sync oracc` | 118k cuneiform documents, translations and the Oracc CC0 project pack (Urartian among them) included | {{ src.oracc.canonical_display }} |
+| `bin/nabu sync gretil` | {{ src.gretil.documents_display }} Sanskrit editions | {{ src.gretil.canonical_display }} |
+| `bin/nabu sync papyri-ddbdp` | {{ src["papyri-ddbdp"].documents_display }} documentary and literary papyri | {{ src["papyri-ddbdp"].canonical_display }} |
+| `bin/nabu sync oracc` | {{ src.oracc.documents_display }} cuneiform documents, translations and the Oracc CC0 project pack (Urartian among them) included | {{ src.oracc.canonical_display }} |
 
 What each shelf is good for is surveyed on [The Library]({{ '/library/' | relative_url }});
 every text keeps its upstream license, recorded per document — the classes

@@ -131,9 +131,67 @@ probing in the tradition of the TLG interface, and composable with lemma
 search:
 
 ```
-$ bin/nabu search λόγος --near θεός --window 5 --lang grc
-urn:nabu:ddbdp:p.oxy:8:1151:18   [θεοσ] ην ο [λογοσ].          ← a papyrus amulet…
-urn:cts:…:tlg0031.tlg004…:1.1    …και [θεοσ] ην ο [λογοσ].     ← …quoting John 1:1
+$ bin/nabu search λόγος --near θεός --window 5 --lang grc --limit 3
+urn:nabu:glaux:2042-005:1090084 [grc]
+  οὐ γὰρ ἐν τῇ ἐπινοίᾳ τῇ [λόγος] ἐστὶν ἡ [θεός], οὐ -δὲ ἐν τῇ θεὸς ἡ λόγος.
+urn:nabu:glaux:2042-005:1090947 [grc]
+  …τηρήκαμεν ἐξετάζοντες τί διαφέρει τὸ" ὁ [θεός]" τοῦ" θεός" καὶ" ὁ [λόγος]" τοῦ" λόγος".
+urn:cts:greekLit:tlg2934.tlg007.cllg-grc1:73 [grc]
+  Εἰ ὁ [θεὸς] [λόγος] καὶ ὁ πατὴρ κατά τί εἰσι δύο, ἡ δὲ σὰρξ…
+3 hits (both terms bracketed; snippet shows the text as stored)
+```
+
+(live run of 24 December 2026) — Origen's commentary on John weighing
+ὁ θεός against θεός, then John of Damascus *Against the Jacobites*.
+
+**Counting** (`search QUERY --count`) prints the exact number of
+matching passages under every active filter, never a sample, so a
+frequency claim rests on a count rather than on a page of hits:
+
+```
+$ bin/nabu search manibus --lang lat --count
+242978 passages match (every match counted under the filters)
+```
+
+**Copies folded** (`search QUERY --by-work`) gives one hit per passage
+held: where a work's other editions, translations and excerpts carry
+the same line, they fold under the first, which names them —
+`search "μῆνιν ἄειδε θεὰ" --by-work` returns the *Iliad* once, with
+the second edition named beneath it, and then the later texts that
+quote it.
+
+**Beyond the text itself.** Three flags search what editions hold
+*beside* the text. `--translations` searches the translations held
+with an original (the Coptic, cuneiform, Hittite, Old Irish, Samoyedic
+and other glossed corpora) and answers with the original passage;
+`--annotations` searches the declared annotation layers — regularized
+spellings, editors' notes, glossaries, the normalized line beside an
+Estonian runosong; `--gloss-lines` searches the word-by-word glosses
+some corpora carry (English in the Hebrew Bible and Achaemenid
+Babylonian, German in Egyptian and Hittite):
+
+```
+$ bin/nabu search Tonyukuk --source tr-wikisource --translations --limit 1
+urn:nabu:tr-wikisource:tonyukuk:2-D8 [otk]  — Tonyukuk yazıtı (the Tonyukuk inscription)
+  translation: …Bilge Kağan ilinde yazdırdım. Ben Bilge [Tonyukuk].
+  original: [...]: 𐱅𐰇𐰼𐰝: 𐰋𐰃𐰠𐰏𐰀: 𐰴𐰍𐰣: 𐰃𐰠𐰭𐰀: 𐰋𐰃𐱅𐰃𐱅𐰓𐰢: 𐰋𐰤: 𐰋𐰃𐰠𐰏𐰀: 𐱃𐰆𐰣𐰪𐰸𐰸:
+1 hit in annotation-held translations (the urn is the original passage — nabu show <urn>)
+```
+
+**Verse, loans and reading level.** On the scanned Latin and Greek
+verse, `--meter H` keeps hexameter lines (`--meter-pattern` an exact
+scansion); on Coptic, `--loans grc` keeps passages carrying a word the
+corpus marks as borrowed from Greek; and for graded reading,
+`--charset CHARS` keeps only passages whose Han characters all fall
+inside a set you give — the characters a student has learned so far:
+
+```
+$ bin/nabu search arma --meter H --lang lat --limit 1
+urn:cts:latinLit:phi0550.phi001.perseus-lat1:5.1076 [lat]
+  et fremitum patulis sub naribus edit ad [arma],
+$ bin/nabu search --charset 天地玄黃宇宙洪荒日月盈昃辰宿列張 --lang lzh --min-chars 3 --limit 1
+urn:nabu:cbeta:X70n1397:0599b07  [lzh]  3 chars
+  地玄黃。
 ```
 
 **Fragment search** (`search --fuzzy FRAGMENT`) matches a damaged-text
@@ -144,29 +202,47 @@ the edition with its editorial brackets:
 $ bin/nabu search --fuzzy ']ανδρα μοι εν['
 urn:nabu:ddbdp:bgu:6:1470:ctr:6 [grc]
   μαρτυροι. [ανδρα μοι εν]νεπε μουσα πολυτρο
-1 hit (fuzzy substring; highlights are diacritic-folded)
-fuzzy index covers: oracc, papyri-ddbdp
+urn:nabu:elephantine:016317:concave.6 [grc]
+  μαρτυροι. [ανδρα μοι εν]νεπε μουσα πολυτρο-
+2 hits (fuzzy substring; highlights are diacritic-folded)
+fuzzy index covers: edb, edcs, edh, edr, elephantine, latinnow, open-etruscan, oracc, papyri-ddbdp
 ```
 
 — BGU 6.1470, a Hellenistic writing exercise breaking off mid-word through
-the opening line of the *Odyssey*. The character-trigram index behind this
-is scoped to the documentary shelves, where fragment search earns its
-cost; the scope has grown in waves — the Heidelberg inscriptions joined
-13 July 2026, Italy's EDR and the Elephantine archives 28 July 2026, the
-Etruscan inscriptions after them — and the production index covers
-3,988,867 passages across the papyri, cuneiform, and inscription shelves
-as of 16 October 2026.
+the opening line of the *Odyssey*, found twice: in the papyri and again in
+the Elephantine archive's record of the same sherd (live run of 24
+December 2026). The character-trigram index behind this is scoped to the
+documentary shelves, where fragment search earns its cost — the papyri,
+the cuneiform tablets and the inscription databases, the last line of
+every answer naming them.
 
 **Concordance** (`nabu concord QUERY`) prints classic keyword-in-context
 lines, column-aligned in the pristine (accented) text and in corpus order —
 for scanning usage rather than ranking relevance:
 
 ```
-$ bin/nabu concord --lemma virtus --width 30
-…vetii quoque reliquos Gallos virtute praecedunt, quod fere cotidi…  urn:nabu:proiel:caes-gal:52552 [lat]
-…i populi Romani et pristinae virtutis Helvetiorum.                   urn:nabu:proiel:caes-gal:52635 [lat]
-…b eam rem aut suae magnopere virtuti tribueret aut ipsos despicer…  urn:nabu:proiel:caes-gal:52636 [lat]
-…
+$ bin/nabu concord --lemma virtus --width 30 --limit 3
+…cipere gloriam et honorem et virtutem quia tu creasti omnia et pro…  urn:cts:greekLit:tlg0031.tlg027.perseus-lat1.tb:113 [lat]
+…nus qui occisus est accipere virtutem et divinitatem et sapientiam…  urn:cts:greekLit:tlg0031.tlg027.perseus-lat1.tb:129 [lat]
+… gratiarum actio et honor et virtus et fortitudo Deo nostro in s…  urn:cts:greekLit:tlg0031.tlg027.perseus-lat1.tb:183 [lat]
+note: the lines come from the first 2,000 matches in corpus order
+3 lines of 6,835 matching passages (KWIC; keyword in pristine text; corpus order)
+```
+
+The last line gives the total of matching passages — exact, or stated as
+"at least" where only a bounded count is possible. `--sort` orders the
+lines by the first or second word before or after the keyword (`left1`,
+`right2` …), by date or by source; `--sample N --seed S` draws N lines at
+random, the same seed giving the same lines; and `--out FILE` writes every
+line read to CSV or JSONL with a manifest of the query and filters beside
+it:
+
+```
+$ bin/nabu concord virtutem --source perseus-latin --sort left1 --sample 3 --seed 7 --width 25
+… gradum obtinuit. cuius uirtutem iniuriae non fregerunt,…  urn:cts:latinLit:phi1038.phi001.perseus-lat1:7.5.3 [lat]
+…electione uterentur, hi virtutem ipsam sustulerunt.        urn:cts:latinLit:phi0474.phi048.perseus-lat2:3.12 [lat]
+…nt, omnia, quae praeter virtutem ipsam viderant, abiecer…  urn:cts:latinLit:phi0474.phi048.perseus-lat1:4.42 [lat]
+3 lines sampled (seed 7) of 703 matching passages (KWIC; keyword in pristine text; sorted by left1 (before the keyword))
 ```
 
 **The attic** (`search --withdrawn TERM`, September 2026) searches what
@@ -188,14 +264,22 @@ stems:
 
 ```
 $ bin/nabu search --lemma λέγω --limit 3
-urn:nabu:proiel:chron:108755 [grc]  λέγω → ῥηθέντος  (lay)
-  ὅ περ ἦν καὶ αἴτιον τοῦ μὴ ἐλθεῖν τὸν γενήσαντά με εἰς τὸν Μορέαν μετὰ τοῦ αὐθεντοπούλου κὺρ Θωμᾶ εἰ…
-urn:nabu:proiel:chron:121080 [grc]  λέγω → εἶπον, εἰπὲ  (lay)
-  Πολλῶν οὖν λόγων δαπανηθέντων, τέλος ἐστάλησαν πρὸς τὸν ἄνθρωπον δύο τῶν κελλιωτῶν καὶ συντρόφων μου…
-urn:nabu:proiel:chron:121083 [grc]  λέγω → εἴπω  (lay)
-  Ἐγὼ δὲ νὰ ἀκούω παρὰ μὲν τῶν, ὅτι καλή ἐστι, παρὰ δὲ τῶν, ὅτι οὐ καλή, διὰ τὶ νὰ μηδὲν εἴπω·
+urn:nabu:glaux:0003-001:21371 [grc]  λέγω → εἰπεῖν  (lay)
+  κίνησις γὰρ αὕτη μεγίστη δὴ τοῖς Ἕλλησιν ἐγένετο καὶ μέρει τινὶ τῶν βαρβάρων, ὡς δὲ εἰπεῖν καὶ ἐπὶ π…
+urn:nabu:glaux:0003-001:21385 [grc]  λέγω → εἴρηκε  (lay)
+  οὐ μὴν οὐ -δὲ βαρβάρους εἴρηκε διὰ τὸ μη -δὲ Ἕλληνάς πω, ὡς ἐμοὶ δοκεῖ, ἀντίπαλον ἐς ἓν ὄνομα ἀποκεκ…
+urn:nabu:glaux:0003-001:21415 [grc]  λέγω → λέγουσι  (lay)
+  λέγουσι δὲ καὶ οἱ τὰ σαφέστατα Πελοποννησίων μνήμῃ παρὰ τῶν πρότερον δεδεγμένοι Πέλοπά τε πρῶτον πλή…
 3 hits (exact lemma match; text is pristine)
 ```
+
+— Thucydides' first book, the suppletive εἰπεῖν and εἴρηκε answering to
+λέγω (live run of 24 December 2026). The same query works wherever a
+lemma layer exists: since December 2026 that includes early-modern
+French (`search --lemma aimer --source freem` finds Corneille's *aime*
+and *aimé*), Classical Tibetan, the eight imperial waka anthologies
+(`search --lemma 花 --source hachidaishu`), Middle High German and
+Classical Syriac.
 
 The coverage comes in two honestly separated tiers:
 **{{ census.gold_lemmas_m }} million gold annotations** in
@@ -210,7 +294,16 @@ honesty rules are written up in
 [lemma enrichment](https://github.com/arvicco/nabu/blob/main/docs/lemma-enrichment.md).
 A morphology filter (`--morph case=gen,number=pl`, in Universal
 Dependencies vocabulary) restricts hits to attestations with the stated
-gold morphology.
+gold morphology, and where a corpus glosses its words, `--gloss WORD`
+keeps the attestations whose gloss carries the word — the Hebrew מלך
+where the gloss says *king*:
+
+```
+$ bin/nabu search --lemma מֶלֶךְ --gloss king --source bhsa --limit 1
+urn:nabu:bhsa:1chr:1.43 [hbo]  מלך → מְּלָכִ֗ים, מָלְכוּ֙, מְלָךְ, מֶ֖לֶךְ  (…)  ‘king; be king’
+  וְאֵלֶּה הַמְּלָכִים אֲשֶׁר מָלְכוּ בְּאֶרֶץ אֱדֹום לִפְנֵי מְלָךְ־מֶלֶךְ לִבְנֵי יִשְׂרָאֵ…
+1 hit (exact lemma match; text is pristine)
+```
 
 **Attestation profiles** (`nabu lemma FORM --language CODE`, October
 2026) answer the diachronic question from precompiled rollups,
@@ -223,10 +316,48 @@ denominator printed next to it, and the same again by language stage
 (Koine, Classical Latin…) — so a century the library holds much of
 never reads as a century that used the word more; the card states what
 it counts as a word and how much of the language is dated
-(December 2026; the assistant reads it as `nabu_lemma`). The same rollups serve `nabu lang CODE --curve`
+(December 2026; the assistant reads it as `nabu_lemma`). `--earliest N`
+lists the N earliest attesting passages instead, each with its date and
+the kind of date it is. The same rollups serve `nabu lang CODE --curve`
 (a language's attestation curve across the centuries) and
 `nabu lang --mixing` (the multilingual-documents census) — the
 demography questions as desk commands.
+
+**From a form to its lemma.** Given a word that is not a dictionary form
+but an inflected one, `nabu lemma` says which lemmas it is a form of,
+with the passages spelling it that way and the command for the lemma's
+card; an ambiguous form lists every candidate:
+
+```
+$ bin/nabu lemma tulit --lang lat
+lemma tulit [lat]: not a lemma — tulit is a form of:
+  fero   695 passages spelled tulit · the lemma: 7,860 attestations [lat] (3,753 gold · 4,107 silver) · from digiliblt, lasla, ud
+  …
+  the lemma's card: nabu lemma fero --lang lat
+```
+
+**Names across their forms** (`nabu entity NAME`) counts every passage
+that names a person or place, exactly: the names an edition marks, every
+passage whose lemma layer carries the name in any case, and the other
+texts by the name's attested forms, a passage found twice counted once.
+The answer states what it cannot cover — a text with no lemma layer that
+uses an unlisted form, the name in another language (`--also croesus`
+adds it), a mention without the name:
+
+```
+$ bin/nabu entity Κροῖσος --limit 3
+entity "Κροῖσος": 2,523 passages name it (exact count, 618 documents)
+  marked by an edition  2 passages
+  by lemma              1,214 passages in 6 lemmatized sources, any form
+  by listed form        2,523 passages, whole words, case and accents folded
+  …
+```
+
+**Word senses** (`nabu sense TERM`) finds passages by the sense their
+words are annotated with, where a corpus records senses — the Digital
+Corpus of Sanskrit's tokens cite WordNet-shaped sense ids, so `nabu sense
+finger` keeps the finger of the hand apart from the finger as a measure
+of length (two senses, 320 passages between them, 24 December 2026).
 
 **Semantic search** (`search --similar URN`, September 2026) finds
 passages by *meaning*: anchor on any passage of the literary core and
@@ -234,8 +365,8 @@ get its nearest same-language neighbors — the same line in another held
 edition, a quotation drifted by memory, a paraphrase — ranked and
 banded *close / near / loose*, with the model named so a statistical
 match is never mistaken for a curated alignment. Behind it is a local
-vector store the owner builds once with `nabu embed` (fully on-box; no
-text leaves the machine) and tops up incrementally after every sync.
+vector store you build once with `nabu embed` (fully on your machine; no
+text leaves it) and top up incrementally after every sync.
 The plain-language write-up — what embedding is, what it can and cannot
 answer — is
 [embed.md](https://github.com/arvicco/nabu/blob/main/docs/embed.md).
@@ -264,10 +395,13 @@ urn:cts:greekLit:tlg0012.tlg001.perseus-grc2 — Iliad [grc]
 ```
 
 **Alignment** (`nabu align REF`) renders one citation across every witness
-of a registered work — the parallel New Testament (up to fifteen
-registered witnesses, the Sahidic and Bohairic Coptic among them since
-13 July 2026) and the Septuagint ↔ Vulgate ↔ English Old Testament ship as
-flagships; a full example opens the [Home]({{ '/' | relative_url }}) page.
+of a registered work — the parallel New Testament (the Greek editions and
+the Greek manuscripts transcribed one by one, Latin, Gothic, Armenian,
+Old Church Slavonic, Old English, Coptic, Syriac, the medieval Castilian
+Bibles and English) and the Septuagint ↔ Vulgate ↔ English Old Testament
+ship as flagships; the first line says how many of the registered
+witnesses attest the reference, and a full example opens the
+[Home]({{ '/' | relative_url }}) page.
 
 **Collation** (`align REF --collate`) turns the aligned witnesses into a
 compact apparatus: a base reading with per-witness divergences, computed
@@ -283,6 +417,24 @@ Cyrillic and a Latin-transliteration witness can be mechanically collated.
 ```
 $ bin/nabu align "MARK 2.3" --collate --base zographensis
 ```
+
+**Citation** (`nabu cite URN`) prints a passage or a whole document as a
+citation — author and title, the source's own licence wording and credit
+line, the upstream revision, a hash of the text, and the *library state*
+it came from, so a reader can tell whether their library holds the same
+text — in plain text, BibTeX (`--format bibtex`) or CSL-JSON:
+
+```
+$ bin/nabu cite urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1
+Homer. Iliad. urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1 (passage, revision 1).
+Perseus Digital Library — canonical Greek literature (perseus-greek), https://github.com/PerseusDL/canonical-greekLit — upstream pin daa9bbe6fd77, last synced 2026-12-12 (retrieval date not recorded).
+Licence: CC BY-SA 4.0 [attribution]
+…
+```
+
+`nabu changelog SOURCE` lists what each sync of a source added, revised
+and withdrew, newest first, so a change between two citations can be
+dated.
 
 **Export** (`nabu export --format plain|jsonl`) streams the corpus out
 with language and license filters — the exit format, so the collection is
@@ -323,6 +475,20 @@ resolved citations (in this corpus — nabu show <urn>):
   A. Ag. 701 → urn:cts:greekLit:tlg0085.tlg005.1st1K-grc1:701
   …
 ```
+
+When more than one dictionary holds the word, an overview line per
+dictionary leads, and the standard dictionary of the language comes
+first. After the entries, `define` follows the word into the
+dictionaries of its earlier and later stages, joined only by the
+etymologies and descendant lists the dictionaries themselves state:
+`define cyning --lang ang` ends with Middle English *king* in Mayhew and
+Skeat, the Middle English Dictionary and Wiktionary, then the early
+modern English word-books. Two other doors lead in: `--meaning WORD
+--lang CODE` looks up by meaning (`define --meaning anger --lang grc`
+lists the Greek headwords defined as *anger* — χόλος, σκυσμός and over a
+hundred more, those defined as the word first, then those among whose
+senses it stands, then mentions), and `--root` looks an Arabic root up in
+Lane's *Lexicon* in Arabic script, Buckwalter or DMG transliteration.
 
 **Etymology** (`nabu etym LEMMA`) walks an attested lemma to the
 reconstructions that name it among their descendants, then up the
@@ -511,12 +677,15 @@ peaks in the second century CE.
 ## Ask your model
 
 Everything above is also available *in conversation*: the library ships
-a read-only [MCP server](https://github.com/arvicco/nabu/blob/main/docs/mcp.md)
+a read-only [MCP server]({{ '/mcp/' | relative_url }})
 (`bin/nabu mcp`) exposing {{ site.data.mcp.tool_count }} tools — {% for tool in site.data.mcp.tools %}{% if forloop.last %}and {% endif %}`{{ tool.name }}`{% unless forloop.last %}, {% endunless %}{% endfor %}
 ([what each one does]({{ '/mcp/#the-tools' | relative_url }})) — so an AI assistant wired
 to your library can search, cite, align, and etymologize over it
-mid-discussion. Registration for Claude Code and Claude Desktop is in
-the [server documentation](https://github.com/arvicco/nabu/blob/main/docs/mcp.md);
+mid-discussion. The [MCP page]({{ '/mcp/' | relative_url }}) runs a
+demo of it in one command; wiring it to your own full library (Claude
+Code finds it by itself in the checkout; Claude Desktop and other
+clients take one entry) is in the repository's
+[server documentation](https://github.com/arvicco/nabu/blob/main/docs/mcp.md);
 restricted material is excluded by default, license classes ride every
 payload, and nothing is ever written. The command-line search modes
 travel with it: `nabu_search` takes the `lect` historical-stage filter
@@ -534,9 +703,11 @@ against this library before it was written down; nothing is invented.
   Empiricus (seven loci) sharing μῆνιν ἄειδε, each with the matched
   phrase and a urn `nabu_show` opens in pristine text.
 - **“Show me MARK 2.3 in every witness.”** — `nabu_align` returns
-  fourteen columns at once: Greek, Latin, Gothic, Armenian, four Old
-  Church Slavonic codices, Old English, Sahidic Coptic, English.
-  `collate: true` turns them into an apparatus.
+  every witness that attests the verse at once: the Greek editions and
+  manuscripts, Latin, Gothic, Armenian, the Old Church Slavonic codices,
+  Old English, Sahidic and Bohairic Coptic, Syriac, the medieval
+  Castilian Bibles, English. `collate: true` turns them into an
+  apparatus.
 - **“Where does Gothic *guþ* come from?”** — `nabu_etym` walks it to
   Proto-Germanic *\*gudą* (64 cognates, nine attested here with counts)
   and the PIE ancestors above it.
@@ -556,16 +727,17 @@ typed syllabified, Old Japanese romanized) — on its
 **Silver dates** (`nabu silver-dates`, October 2026) give
 machine-suggested datings the same honest home machine lemmas have: a
 local shelf written only through its gateway, projected into the
-timeline as visibly-flagged *silver* rows only when the owner arms the
-gate — never mixed into any surface that promises upstream dates, and
+timeline as visibly-flagged *silver* rows only when you choose to
+project them — never mixed into any surface that promises upstream dates, and
 outranked by any upstream date wherever one exists.
 
 **Lect rulings** (`nabu lect …`, added 4 August 2026) manage the layer beneath language
 codes: which historical stage of a language a document actually
 attests, in [nabu-lects](https://arvicco.github.io/nabu-lects)
-identifiers (`lat:med`, `akk:ob`, `grc:koi`). Assignments live in
-their own journal (`db/lects.sqlite3`) that survives `nabu rebuild`
-and rides backups, at three grains: `lect assign URN LECT` records a
+identifiers (`lat:med`, `akk:ob`, `grc:koi`). Hand rulings are kept as
+plain YAML among your own settings (`local/config/lect_rulings.yml`),
+which backups carry; the journal the tools read is derived from them
+and the rules at every rebuild. Assignments come at three grains: `lect assign URN LECT` records a
 single ruling; `lect apply-rules` compiles the ratified facet rules
 (a CDLI period label, an AES corpus slice, a DCS Vedic school tag
 names the stage of every document carrying it); `lect infer-dates`
@@ -588,7 +760,7 @@ $ bin/nabu lect check-dates
 ```
 
 **Enrichment campaigns** (`nabu embed`, `nabu lemma-enrich`) are the two
-owner-fired long runs that grow the layers above: `nabu embed` builds
+long runs you start yourself to grow the layers above: `nabu embed` builds
 and incrementally maintains the semantic-vector store behind
 `search --similar`, and `nabu lemma-enrich` runs the local lemmatizer
 over a language's uncovered passages to grow the silver tier. Both are
@@ -726,9 +898,9 @@ upstream-deleted files, the configuration, your own shelves and the run
 history — to the external drive named in `local/config/settings.yml`
 (or `--to PATH`), one line per folder and a summary. When the drive is
 not mounted it refuses with exit 1 rather than fill the internal disk.
-The derived database is never backed up (a restore rebuilds it), and
-neither are the semantic-search vectors (`nabu embed` makes them again;
-the drive transfer above carries them).
+The derived database is never backed up (a restore rebuilds it); the
+semantic-search vectors, which no rebuild makes, live with your own
+shelves and are carried with them.
 
 ```
 $ bundle exec rake ops:drill

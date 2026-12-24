@@ -142,11 +142,13 @@ module Nabu
       def attestation_index(catalog)
         languages = catalog[:dictionary_reflexes].exclude(language: nil).distinct.select_map(:language)
         rollup = :lemma_rollup
-        catalog[rollup]
-          .join(:sources, id: Sequel[rollup][:source_id])
+        # A layer's cell (RollupSlice.with_layer) screens by its own licence.
+        joined = catalog[rollup].join(:sources, id: Sequel[rollup][:source_id])
+        dataset, license_class, = RollupSlice.with_layer(catalog, joined, rollup)
+        dataset
           .where(Sequel[rollup][:grade] => GOLD_GRADE, Sequel[rollup][:language] => languages)
-          .group(Sequel[rollup][:language], Sequel[rollup][:lemma], Sequel[:sources][:license_class])
-          .select(Sequel[rollup][:language], Sequel[rollup][:lemma], Sequel[:sources][:license_class],
+          .group(Sequel[rollup][:language], Sequel[rollup][:lemma], license_class)
+          .select(Sequel[rollup][:language], Sequel[rollup][:lemma], license_class.as(:license_class),
                   Sequel.function(:sum, Sequel[rollup][:occurrences_once]).as(:occurrences))
           .each_with_object({}) do |row, index|
             counts = (index[[row[:language], row[:lemma]].join(KEY_SEPARATOR)] ||= [0, 0])

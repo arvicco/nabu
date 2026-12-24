@@ -944,5 +944,26 @@ module Query
       row = page("Belgae", width: 10).rows.first
       assert row.left.end_with?("hic "), "the first occurrence, near the start: #{row.left.inspect}"
     end
+
+    # A non-commercial lemma layer's row on an open passage (Store::LemmaLayers):
+    # the concordance labels it by the ROW's licence, keeps it out of the
+    # open view and out of a page that holds nc back.
+    def test_a_layer_row_carries_its_own_licence_into_the_concordance
+      nc = Nabu::Store::Source.create(slug: "layer", name: "Layer", adapter_class: "TestAdapter",
+                                      license_class: "nc")
+      doc = make_document(urn: "urn:sc:dhp", title: "Dhammapada", language: "pli")
+      passage = make_passage(doc, urn: "urn:sc:dhp21:1", text: "Appamādo amatapadaṁ,", sequence: 0,
+                                  language: "pli")
+      rebuild!
+      LemmaLayerRows.plant(@fulltext, passage, lemma: "appamāda", form: "Appamādo", layer: nc)
+
+      rows = concord(lemma: "appamāda")
+      assert_equal([%w[urn:sc:dhp21:1 nc]], rows.map { |row| [row.urn, row.license_class] })
+      assert_equal "Appamādo", rows.first.keyword
+      assert_empty concord(lemma: "appamāda", license: "open")
+      held = Nabu::Query::Concord.new(catalog: @catalog, fulltext: @fulltext)
+                                 .page(lemma: "appamāda", hold_out: ["nc"])
+      assert_empty held.rows
+    end
   end
 end

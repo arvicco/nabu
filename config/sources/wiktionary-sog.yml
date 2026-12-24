@@ -1,0 +1,19 @@
+wiktionary-sog:   # 02-sources row 723
+  adapter: Nabu::Adapters::WiktionarySog
+  adopted: "2026-12-24"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [iranian]
+  wired: true   # first sync verified 2026-12-24: 35 entries
+                 # EXPECT 1 dictionary doc → 35 entries / 339 reflex rows (36
+                 # etymon + 303 descendant), 0 glossless, 0 headwordless skips (dry
+                 # parse 2026-12-24 of the sog split of the 2026-10-30 extraction).
+                 # None of the records is form-of only. Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Sogdian entries (lang_code sog, stored sog): the
+  # library's first Sogdian dictionary rows: lemmas in the Sogdian, Syriac and
+  # Manichaean scripts with Bactrian, Syriac and Proto-Iranian etymons and
+  # descendant trees into Old Uyghur and the Turkic languages. Beside it: the
+  # Proto-Iranian shelf (wiktionary-ira-pro) one rung above. The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

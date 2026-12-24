@@ -28,7 +28,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `erab` | ERAB — Eesti regilaulude andmebaas (the Estonian runosong database) | research_private |
 | `erzya-nt-1821` | Erzya New Testament 1821–1827 (EMERALD) | attribution |
 | `giellalt-corpus` | GiellaLT corpora — Sámi, Meänkieli and Kven text (Giellatekno and Divvun) | attribution |
-| `giellalt-dicts` | GiellaLT dictionaries — Livonian, Votic, Veps and Livvi (UiT Giellatekno/Divvun) | attribution |
+| `giellalt-dicts` | GiellaLT dictionaries — Livonian, Votic, Veps, Livvi, Komi, Udmurt, Erzya, Moksha, Mari and the Saami languages (UiT Giellatekno/Divvun) | attribution |
 | `hgds` | HGDS — the Old Hungarian codices (Hungarian Generative Diachronic Syntax, via HistCorp) | attribution |
 | `inel-enets` | INEL Enets Corpus (Universität Hamburg) | nc |
 | `inel-kamas` | INEL Kamas Corpus (Universität Hamburg) | nc |

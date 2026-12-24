@@ -220,7 +220,7 @@ class ReconstructionBookTest < Minitest::Test
   def test_public_clone_render_covers_the_exception_classes_and_hides_blocked_ones
     listed = listed_slugs(rendered)
     assert_empty tracked_input_listed - listed
-    assert_includes rendered, "plus 13 not listed"
+    assert_includes rendered, "plus 14 not listed"
   end
 
   def test_render_lists_tool_tasks_and_tool_recipes_but_no_source_recipe_as_a_tool

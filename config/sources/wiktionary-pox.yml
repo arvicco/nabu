@@ -1,0 +1,19 @@
+wiktionary-pox:   # 02-sources row 725
+  adapter: Nabu::Adapters::WiktionaryPox
+  adopted: "2026-12-24"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [slavic]
+  wired: true   # first sync verified 2026-12-24: 613 entries
+                 # EXPECT 1 dictionary doc → 613 entries / 234 reflex rows (233
+                 # etymon + 1 descendant), 1 glossless, 0 headwordless skips (dry
+                 # parse 2026-12-24 of the pox split of the 2026-10-30 extraction).
+                 # 27 of the records are form-of only; the family rule loads them.
+                 # Upstream advertises "606 distinct words".
+  # English Wiktionary's Polabian entries (lang_code pox, stored pox): the
+  # library's first Polabian dictionary: the vocabulary of the Slavic language
+  # of the Wendland, recorded 1650–1756, with Proto-Slavic etymons and the Low
+  # German loans. Beside it: the Old Polish and Slovincian shelves
+  # (wiktionary-zlw-opl, wiktionary-zlw-slv). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own); CC
+  # BY-SA + GFDL → attribution.
+  sync_policy: manual

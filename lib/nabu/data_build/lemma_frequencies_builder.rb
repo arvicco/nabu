@@ -121,17 +121,19 @@ module Nabu
         rollup = :lemma_rollup
         century = RollupSlice.century_expression(rollup)
         basis = RollupSlice.basis_expression(rollup)
-        catalog[rollup]
-          .join(:sources, id: Sequel[rollup][:source_id])
+        # A layer's cell (RollupSlice.with_layer) screens by its own licence
+        # and is credited to the layer.
+        joined = catalog[rollup].join(:sources, id: Sequel[rollup][:source_id])
+        dataset, license_class, slug = RollupSlice.with_layer(catalog, joined, rollup)
+        dataset
           .where(Sequel[rollup][:grade] => GOLD_GRADE)
-          .group(Sequel[rollup][:language], Sequel[rollup][:lemma], century, basis,
-                 Sequel[:sources][:slug], Sequel[:sources][:license_class])
+          .group(Sequel[rollup][:language], Sequel[rollup][:lemma], century, basis, slug, license_class)
           .select(Sequel[rollup][:lemma], Sequel[rollup][:language], century.as(:century),
-                  basis.as(:basis), Sequel[:sources][:slug], Sequel[:sources][:license_class],
+                  basis.as(:basis), slug.as(:slug), license_class.as(:license_class),
                   Sequel.function(:sum, Sequel[rollup][:occurrences]).as(:all_occurrences),
                   Sequel.function(:sum, Sequel[rollup][:occurrences_once]).as(:occurrences),
                   Sequel.function(:sum, Sequel[rollup][:documents_once]).as(:documents))
-          .order(Sequel[rollup][:language], Sequel[rollup][:lemma], century, basis, Sequel[:sources][:slug])
+          .order(Sequel[rollup][:language], Sequel[rollup][:lemma], century, basis, slug)
       end
 
       # The ID keys on a lemma DIGEST: a folded lemma is mostly non-ASCII

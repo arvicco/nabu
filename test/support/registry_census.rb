@@ -48,12 +48,17 @@ module Nabu
     # Hungarian stages and eleven more ladder rungs: 381 → 453 anchors,
     # 207 → 232 stages, 51 → 66 varieties, 320 → 348 codemap; the same
     # day's twenty-first cut carried the Baltic German variety de/balt and
-    # its de-bal codemap row: 66 → 67 varieties, 348 → 349 codemap).
+    # its de-bal codemap row: 66 → 67 varieties, 348 → 349 codemap; the
+    # 2026-12-24 twenty-second cut carried the held-codes package — Late
+    # Cornish, Turkish, the Lechitic remnants, Koryak, the Nivkh dialects,
+    # four proto stages, Algic, Warao and the northern Peru families and
+    # isolates: 453 → 504 anchors, 232 → 239 stages, 67 → 70 varieties,
+    # 349 → 360 codemap).
     module RegistryCensus
-      ANCHORS = 453
-      STAGES = 232
-      VARIETIES = 67
-      CODEMAP_ROWS = 349
+      ANCHORS = 504
+      STAGES = 239
+      VARIETIES = 70
+      CODEMAP_ROWS = 360
 
       # The one-line census rendering shared by status/list surfaces.
       LINE = [

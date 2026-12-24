@@ -42,6 +42,21 @@ module Nabu
     # skip BY RULE (DocumentSkipped, counted as skipped_by_rule) after the
     # gold gate; an undeclared file still quarantines at the gate first.
     #
+    # == Split sentences (merge, never quarantine)
+    #
+    # 43 declared gold chapters (census 2026-12-24: 37 Nibandhasaṃgraha,
+    # one each of Baudhāyana-, Vaikhānasa- and Vasiṣṭhadharmasūtra,
+    # Harivaṃśa, Nirukta, Vaitānasūtra) export one sentence as several
+    # blocks under the SAME sent_id, each repeating the sentence's `# text`
+    # and carrying part of its tokens (308 repeated groups, 1,028 sentences,
+    # 7,563 lemmatized tokens). The blocks merge into one passage: the
+    # first block's comments, every block's token rows in file order
+    # (upstream's token ids kept verbatim, so they repeat within the
+    # passage); the document records "merged_sent_ids". Repeats whose
+    # `# text` differ would not be one sentence — not merged, and the
+    # duplicate urn still quarantines. Chapters without repeats parse
+    # straight from the file, unchanged.
+    #
     # == Identity (FROZEN minting)
     #
     # One document per chapter FILE — the corpus's own unit (`each chapter
@@ -148,12 +163,16 @@ module Nabu
       def parse(document_ref)
         info = document_ref.metadata["chapter_info"]
         gate_gold!(document_ref, info)
-        skip_header_only!(document_ref)
+        lines = SourceRead.utf8_lines(document_ref.path, label: "dcs").to_a
+        skip_header_only!(document_ref, lines)
+        merged_io, merged_ids = merge_split_sentences(lines)
+        metadata = document_metadata(info)
+        metadata["merged_sent_ids"] = merged_ids if merged_ids
         ConlluParser.new.parse(
-          document_ref.path,
-          urn: document_ref.id, language: LANGUAGE,
+          merged_io || document_ref.path,
+          urn: document_ref.id, language: LANGUAGE, canonical_path: document_ref.path,
           title: "#{info.fetch('text')} — #{info.fetch('chapter')}",
-          metadata: document_metadata(info)
+          metadata: metadata
         )
       rescue Nabu::ValidationError => e
         raise ParseError, "#{document_ref.path}: #{e.message}"
@@ -233,13 +252,48 @@ module Nabu
       # is upstream's empty chapter: skipped BY RULE, never quarantined
       # (class note). Any other line — a `# sent_id` comment, a token row —
       # leaves the file to the parser, so a real defect still quarantines.
-      def skip_header_only!(document_ref)
-        body = SourceRead.utf8_lines(document_ref.path, label: "dcs").reject do |line|
+      def skip_header_only!(document_ref, lines)
+        body = lines.reject do |line|
           line.strip.empty? || line.start_with?("##")
         end
         return unless body.empty?
 
         raise DocumentSkipped.new("#{document_ref.path}: #{HEADER_ONLY_REASON}", reason: HEADER_ONLY_REASON)
+      end
+
+      # [merged CoNLL-U as a StringIO, the repeated sent_ids] when the
+      # chapter's export split a sentence into several blocks under one
+      # sent_id (class note, "Split sentences"), else nil. The first
+      # block keeps its comments; the later blocks' token rows append to it
+      # in file order. Blocks repeating a sent_id with a DIFFERENT `# text`
+      # are not one sentence: no merge, and the duplicate urn quarantines.
+      def merge_split_sentences(lines)
+        blocks = lines.slice_when { |a, b| a.strip.empty? != b.strip.empty? }
+                      .reject { |chunk| chunk.first.strip.empty? }
+        ids = blocks.map { |block| block_comment(block, "sent_id") }
+        repeated = ids.tally.select { |id, count| id && count > 1 }.keys
+        return nil if repeated.empty?
+
+        merged = {}
+        blocks.each_with_index do |block, index|
+          id = ids[index] || "#{SPLIT_ANONYMOUS}#{index}"
+          if (head = merged[id])
+            return nil unless block_comment(head, "text") == block_comment(block, "text")
+
+            head.concat(block.reject { |line| line.start_with?("#") })
+          else
+            merged[id] = block.dup
+          end
+        end
+        [StringIO.new(merged.values.map(&:join).join("\n")), repeated.sort_by { |id| ids.index(id) }]
+      end
+
+      SPLIT_ANONYMOUS = "\0block:"
+      private_constant :SPLIT_ANONYMOUS
+
+      def block_comment(block, key)
+        prefix = "# #{key} = "
+        block.find { |line| line.start_with?(prefix) }&.chomp&.delete_prefix(prefix)
       end
 
       def document_metadata(info)

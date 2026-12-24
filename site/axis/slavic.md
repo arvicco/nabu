@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 50 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 52 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
@@ -62,15 +62,17 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `vuk-danicic` | texts | open | wired · manual | 66 docs / 31,102 passages |
 | `wiktionary-cu` | dictionary | attribution | wired · manual | 4,615 entries |
 | `wiktionary-orv` | dictionary | attribution | wired · manual | 901 entries |
+| `wiktionary-pox` | dictionary | attribution | wired · manual | 613 entries |
 | `wiktionary-sh` | dictionary | attribution | wired · manual | 70,466 entries |
 | `wiktionary-zle-ort` | dictionary | attribution | wired · manual | 707 entries |
 | `wiktionary-zlw-ocs` | dictionary | attribution | wired · manual | 4,305 entries |
 | `wiktionary-zlw-opl` | dictionary | attribution | wired · manual | 3,353 entries |
 | `wiktionary-zlw-osk` | dictionary | attribution | wired · manual | 517 entries |
+| `wiktionary-zlw-slv` | dictionary | attribution | wired · manual | 1,041 entries |
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `sl` 142,058 · `srp` 75,110 · `be` 35,159 · `pol` 6,942 · `chu` 5,085 · `zlw-ocs` 4,305 · `zlw-opl` 3,353 · `orv` 3,201 · `hrv` 2,324 · `pl` 2,091 … and 22 more (`nabu axis slavic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `sl` 142,058 · `srp` 75,110 · `be` 35,159 · `pol` 6,942 · `chu` 5,085 · `zlw-ocs` 4,305 · `zlw-opl` 3,353 · `orv` 3,201 · `hrv` 2,324 · `pl` 2,091 … and 24 more (`nabu axis slavic` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 · `frm` 4 … and 36 more (`nabu axis slavic` lists all).
 

@@ -1,0 +1,38 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Six whole zip members of CIE-I_tit.1_474_epidoc_xml.zip (Zenodo record
+# 25460388, sha256
+# c0426b44bebc0114ca7aa2c54b84e5a5b6eb60595792a663a1b035608903f83e),
+# extracted byte-for-byte uncut on 2026-12-24 (the zip's epidoc_xml/ root
+# dropped). A raw GET of the url returns the whole zip, not the member, so
+# the entries are whole: false — fetched for URL-liveness only, never
+# byte-compared (the EDR precedent).
+source: etrulab
+adapter_test:
+retrieved: '2026-12-24'
+files:
+- path: CIE_3.xml
+  url: https://zenodo.org/api/records/25460388/files/CIE-I_tit.1_474_epidoc_xml.zip/content
+  whole: false
+  trim: whole zip member epidoc_xml/CIE_3.xml (Fiesole stone block, face-break milestones), kept byte-for-byte uncut
+- path: CIE_27.xml
+  url: https://zenodo.org/api/records/25460388/files/CIE-I_tit.1_474_epidoc_xml.zip/content
+  whole: false
+  trim: whole zip member epidoc_xml/CIE_27.xml (an apparatus alternative), kept byte-for-byte uncut
+- path: CIE_88.xml
+  url: https://zenodo.org/api/records/25460388/files/CIE-I_tit.1_474_epidoc_xml.zip/content
+  whole: false
+  trim: whole zip member epidoc_xml/CIE_88.xml (a two-sided ossuary), kept byte-for-byte uncut
+- path: CIE_116.xml
+  url: https://zenodo.org/api/records/25460388/files/CIE-I_tit.1_474_epidoc_xml.zip/content
+  whole: false
+  trim: whole zip member epidoc_xml/CIE_116.xml (a Latin epitaph), kept byte-for-byte uncut
+- path: CIE_169.xml
+  url: https://zenodo.org/api/records/25460388/files/CIE-I_tit.1_474_epidoc_xml.zip/content
+  whole: false
+  trim: whole zip member epidoc_xml/CIE_169.xml (a forgery), kept byte-for-byte uncut
+- path: CIE_272.xml
+  url: https://zenodo.org/api/records/25460388/files/CIE-I_tit.1_474_epidoc_xml.zip/content
+  whole: false
+  trim: whole zip member epidoc_xml/CIE_272.xml (a Latin–Etruscan bilingual), kept byte-for-byte uncut

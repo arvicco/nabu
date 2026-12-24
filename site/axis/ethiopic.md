@@ -28,13 +28,13 @@ A source wears every desk it serves — these eight answer this desk. Holdings a
 | `betamasaheft-manuscripts` | texts | attribution | wired · manual | 20,553 docs / 23,494 passages |
 | `betamasaheft-works` | texts | attribution | wired · auto | 3,825 docs / 66,940 passages |
 | `dillmann` | dictionary | nc | wired · manual | 13,727 entries |
-| `hmml-reading-room` | texts | attribution | wired · manual | 18,892 docs / 11,196 passages |
+| `hmml-reading-room` | texts | attribution | wired · manual | 18,892 docs / 11,211 passages |
 | `theot` | texts | research_private | wired · manual | 170 docs / 31,558 passages |
 | `traces` | texts | nc | wired · manual | 15 docs / 75,436 passages |
 | `wiktionary-gez` | dictionary | attribution | wired · manual | 527 entries |
 | `wiktionary-xsa` | dictionary | attribution | wired · manual | 321 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `gez` 43,214 · `syc` 8,212 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `xsa` 321 · `tir` 8 · `tig` 2 · `heb` 1.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `gez` 43,214 · `syc` 8,200 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `xsa` 321 · `tir` 8 · `ota-Syrc` 6 · `ota` 4 · `tig` 2 … and 2 more (`nabu axis ethiopic` lists all).
 
 ## The desk's instruments
 

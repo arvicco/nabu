@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?xml-stylesheet media="screen"              title="Dictionary view"   href="../../giella-core/dicts/scripts/gt_dictionary_XXE.css"     type="text/css"?>
+<?xml-stylesheet media="screen"              title="Hierarchical view" href="../../giella-core/dicts/scripts/gt_dictionary_XXE_alt.css" type="text/css" alternate="yes" ?>
+<?xml-stylesheet media="print,tv,projection" title="Dictionary view"   href="../../giella-core/dicts/scripts/gt_dictionary.css"         type="text/css"?>
+<?xml-stylesheet media="print,tv,projection" title="Hierarchical view" href="../../giella-core/dicts/scripts/gt_dictionary_alt.css"     type="text/css" alternate="yes" ?>
+<!DOCTYPE r PUBLIC "-//DivvunGiellatekno//DTD Dictionaries//Multilingual" "../dtd/smenob.dtd">
+<r xmlns:xhtml="http://www.w3.org/1999/xhtml" id="smenob" xml:lang="sme">
+  <lics xmlns:xhtml="http://www.w3.org/1999/xhtml" xml:space="preserve">
+    <lic xml:lang="en">
+This code is made available under a Creative Commons Attribution license
+<a>http://creativecommons.org/licenses/by/3.0/no/deed.en</a>.
+
+You are free to copy, distribute and adapt the work, as long as you always give
+proper attribution using the attribution text below.
+
+For the full license text, see the link above.</lic>
+    <ref>Work by Nils Jernsletten, Giellatekno and Divvun at UiT,
+          and members of the language communities. Source code
+          available at <a>https://github.com/giellalt/dict-sme-nob/</a>.</ref>
+    <sourcenote>
+     THIS TEXT IS THE ORIGINAL SOURCE CODE. This is NOT a fully styled and
+     published dictionary. As such it can and
+     will contain unfinished entries, unpublished entries, entries with
+     objectionable translations, etc. If you find any errors or want to add more
+     words, download the file, edit it, and send it back to
+     <a>mailto:feedback@divvun.no</a> and <a>mailto:giellatekno@uit.no</a>.
+     Please also note that the entries are not necessarily sorted,
+     or could be wrongly sorted.
+     </sourcenote>
+  </lics>
+  <e>
+    <lg freq="1">
+      <l pos="N" type="Prop" nr="Pl" sem_type="Obj">Ruossanásttit</l>
+    </lg>
+    <mg>
+      <tg xml:lang="nob">
+        <re>stjernebilde</re>
+        <t pos="N" type="Prop" sem_type="Obj">Nordkorset</t>
+      </tg>
+    </mg>
+  </e>
+  <e>
+    <lg freq="1">
+      <l pos="N" type="Prop" nr="Pl" sem_type="Obj">Gállábártnit</l>
+      <algu lekseemi_id="27520" sanue_id="60317"/>
+    </lg>
+    <mg>
+      <tg xml:lang="nob">
+        <re>stjernebilde</re>
+        <t pos="N" type="Prop" sem_type="Obj">Orions belte</t>
+      </tg>
+    </mg>
+  </e>
+</r>

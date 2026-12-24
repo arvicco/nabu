@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet title="Dictionary view" media="screen,tv,projection" href="../../scripts/gt_dictionary.css" type="text/css"?>
+<?xml-stylesheet alternate="yes" title="Hierarchical view" media="screen,tv,projection" href="../../scripts/gt_dictionary_alt.css" type="text/css"?>
+<!DOCTYPE r SYSTEM "../dtd/smeeng.dtd">
+<r id="smeeng" xml:lang="sme">
+  <e>
+    <lg>
+     <l pos="Xxx">Boahji</l>
+    </lg>
+    <mg>
+     <tg xml:lang="eng">
+      <t pos="Xxx">pole-star</t>
+     </tg>
+    </mg>
+  </e>
+  <e>
+    <lg>
+     <l pos="Xxx">Duiska</l>
+    </lg>
+    <mg>
+     <tg xml:lang="eng">
+      <t pos="Xxx">Germany</t>
+     </tg>
+    </mg>
+  </e>
+  <e>
+    <lg>
+     <l pos="Xxx">Dánmárku</l>
+    </lg>
+    <mg>
+     <tg xml:lang="eng">
+      <t pos="Xxx">Denmark</t>
+     </tg>
+    </mg>
+  </e>
+</r>

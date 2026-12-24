@@ -9,9 +9,9 @@ sources:
     lect: {posture: identity, note: "qwm — the adapter maps the upstream Cuman row (229
         reflexes, no ISO upstream) to qwm, the registry's Cuman anchor (minted 2026-11-28 under
         trk-kip). trk — the registry's Turkic family anchor (no reconstructed variety, so
-        trk:pro is not claimed); the Old Turkic row on upstream's ISO oui (the registry's Old
-        Uyghur under otk — upstream names it Old Turkic, sourced from Clauson's
-        pre-13th-century dictionary; the otk/oui refinement is left to the registry); the
+        trk:pro is not claimed); otk — the adapter maps the Old Turkic row (upstream ISO oui,
+        Old Uighur) to otk, the registry's Old Turkic anchor: upstream names it Old Turkic,
+        sourced from Clauson's pre-13th-century dictionary; the
         modern Turkic ISO codes bare (no registry nodes); the five ISO-less varieties
         display-only"}
     dating: {posture: undatable, note: "a reference dataset (Savelyev & Robbeets 2020) — no

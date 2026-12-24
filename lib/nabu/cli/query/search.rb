@@ -290,20 +290,32 @@ module Nabu
       scopes to them, --lang grc keeps them out. `show <hit> --parallel`
       jumps from either side to the aligned line in the other.
 
-      TRANSLATIONS (--translations): search the translations a source keeps
-      INSIDE its passages' annotations rather than as sibling documents —
+      TRANSLATIONS (--translations): search the translations and get the
+      ORIGINALS back, from both shapes a translation is held in. (1) The
+      translations a source keeps INSIDE its passages' annotations —
       Coptic SCRIPTORIUM's English (and Arabic/German), CDLI's and eBL's ATF
       #tr lines, the German word glosses of the glossed Hittite corpus,
       CorPH, the UD treebanks' sentence translations, Tamilex, the Old Dutch
       corpus, St Gall Priscian, ACLT, DiCCAS, Guaman Poma, the Middle Korean
-      shelf's modern rendering. Each hit is the ORIGINAL passage (its urn
-      and language), with the matched rendering and the original text under
-      it — `nabu show <urn>` opens the text itself. Words AND together,
-      "double quotes" make a phrase, word* a prefix; matching is diacritic-
-      and case-insensitive. --lang filters on the ORIGINAL's language.
+      shelf's modern rendering. (2) The translations held as SIBLING
+      EDITIONS (registry `translations: true`: the Perseus English beside
+      the Greek and Latin, the -en/-it/-de editions of the inscription and
+      papyrus corpora): the matching translation line is paired with the
+      original passage it aligns to — the pairing `show --parallel` draws —
+      and shown with its urn and the span of the original it covers (a
+      prose card covers many lines; a verse translation its own verse).
+      Each hit is the ORIGINAL passage (its urn and language), with the
+      matched rendering and the original text under it — `nabu show <urn>`
+      opens the text itself. Words AND together, "double quotes" make a
+      phrase, word* a prefix; matching is diacritic- and case-insensitive.
+      --lang filters on the ORIGINAL's language (give it: without it a
+      sibling edition's original is the work's own document, or for the
+      Perseus works the source's main language). --limit caps each lane.
       Composes with --lang/--source/--axis/--license/--limit only. Every
-      render names the sources the index covers; the lane is built by the
-      reference rebuild (or `bundle exec rake index:translations`).
+      render names what each lane covers; the annotation lane is built by
+      the reference rebuild (or `bundle exec rake index:translations`) —
+      unbuilt, it is a note while the editions lane answers from the main
+      index.
 
       ANNOTATIONS (--annotations): search the passage-grain text layers a
       source keeps in its annotations, declared per source — Cantus'
@@ -327,6 +339,9 @@ module Nabu
         nabu search "rich-haired" --lang eng       # the ingested translations
         nabu search --translations "save my soul"  # the Coptic passages whose
                                                    #   English rendering says so
+        nabu search wrath --translations --lang grc
+                                                   # the Greek lines whose English
+                                                   #   edition says "wrath"
         nabu search --translations wettergott --source hittite-glossed
                                                    # Hittite lines glossed "storm-god"
         nabu search --annotations praesul          # chants whose standardized text
@@ -488,9 +503,10 @@ module Nabu
     option :fuzzy, type: :boolean, default: false,
                    desc: "Substring/fragment search over the documentary trigram index (]μηνιν αει[)"
     option :translations, type: :boolean, default: false,
-                          desc: "Search the translations held in passage ANNOTATIONS (coptic, cdli/ebl #tr, " \
-                                "hittite-glossed trans_de, corph, …); hits are the original passages — " \
-                                "composes with --lang/--source/--axis/--license/--limit only"
+                          desc: "Search the translations — held in passage ANNOTATIONS (coptic, cdli/ebl #tr, " \
+                                "hittite-glossed trans_de, corph, …) and as SIBLING EDITIONS (the Perseus " \
+                                "English, the -en editions); hits are the original passages, --lang their " \
+                                "language — composes with --lang/--source/--axis/--license/--limit only"
     option :annotations, type: :boolean, default: false,
                          desc: "Search the DECLARED annotation layers (standardized/regularized spellings, readings, " \
                                "margin notes, footnotes, editors' notes); hits are the passages themselves — " \
@@ -1834,41 +1850,105 @@ module Nabu
 
         validate_source!(catalog, options[:source])
         axis_names, axis_slugs = axis_membership(command: "search", config: config)
+        filters = { lang: options[:lang], license: options[:license], source: options[:source],
+                    sources: axis_slugs, limit: options[:limit].to_i }
         searcher = Nabu::Query::TranslationSearch.new(catalog: catalog, fulltext: fulltext)
-        results = searcher.run(query, lang: options[:lang], license: options[:license], source: options[:source],
-                                      sources: axis_slugs, limit: options[:limit].to_i)
-        print_translation_results(results, scope: searcher.scope, axis: axis_names,
-                                           incomplete: searcher.incomplete_hint)
+        editions = Nabu::Query::SiblingTranslationSearch.new(
+          catalog: catalog, fulltext: fulltext, translation_sources: translation_source_slugs(config)
+        )
+        edition_scope = editions.scope(lang: filters[:lang], source: filters[:source], sources: axis_slugs)
+        lane_missing = nil
+        results = begin
+          searcher.run(query, **filters)
+        rescue Nabu::Query::TranslationSearch::IndexMissing => e
+          raise Thor::Error, "search: #{e.message}" if edition_scope.empty?
+
+          lane_missing = e.message
+          []
+        end
+        edition_results = editions.run(query, **filters)
+        print_translation_results(results, scope: lane_missing ? nil : searcher.scope, axis: axis_names,
+                                           incomplete: searcher.incomplete_hint, lane_missing: lane_missing)
+        print_edition_lane(edition_results, scope: edition_scope, axis: axis_names,
+                                            notes: [editions.incomplete_hint, editions.rank_note].compact)
+        print_search_credits(results + edition_results)
         print_display_footer
-      rescue Nabu::Query::TranslationSearch::IndexMissing => e
-        raise Thor::Error, "search: #{e.message}"
       ensure
         catalog&.disconnect
         fulltext&.disconnect
       end
 
-      # Render translations hits: the ORIGINAL passage (urn + [language]),
-      # the matched rendering under its annotation key with the term
-      # bracketed, the original's leading text; then the footer, the
-      # credits, and ONE scope line naming what the lane covers (the
-      # fuzzy-lane honesty rule — a miss explains itself).
-      def print_translation_results(results, scope:, axis: nil, incomplete: nil)
-        if results.empty?
-          say "no matches"
-        else
-          results.each do |result|
-            say "#{result.urn}#{" [#{result.language}]" if result.language}" \
-                "#{"  — #{result.document_title}" if result.document_title}"
-            say "  #{result.layer}: #{display_layer(result.snippet, nil)}"
-            say "  original: #{display_snippet(truncate_line(result.text), result.language)}"
-          end
+      # The registry slugs whose sibling editions are translations
+      # (`translations: true`) — the editions lane's source set.
+      def translation_source_slugs(config)
+        slugs = []
+        Nabu::SourceRegistry.load(config.sources_path).each_source do |entry|
+          slugs << entry.slug if entry.translations
+        end
+        slugs
+      end
+
+      # Render the annotation lane's hits: the ORIGINAL passage (urn +
+      # [language]), the matched rendering under its annotation key with
+      # the term bracketed, the original's leading text; then the footer and
+      # ONE scope line naming what the lane covers (the fuzzy-lane honesty
+      # rule — a miss explains itself), or the absent lane's build hint.
+      # "no matches" is printed by the editions lane, which knows whether
+      # either lane found anything.
+      def print_translation_results(results, scope:, axis: nil, incomplete: nil, lane_missing: nil)
+        @translation_lane_hits = results.size
+        results.each do |result|
+          say "#{result.urn}#{" [#{result.language}]" if result.language}" \
+              "#{"  — #{result.document_title}" if result.document_title}"
+          say "  #{result.layer}: #{display_layer(result.snippet, nil)}"
+          say "  original: #{display_snippet(truncate_line(result.text), result.language)}"
+        end
+        unless results.empty?
           say "#{results.size} #{results.size == 1 ? 'hit' : 'hits'} in annotation-held translations " \
               "(the urn is the original passage — nabu show <urn>)#{facet_footer(nil, axis: axis)}"
-          print_search_credits(results)
         end
         say "note: #{incomplete}" if incomplete
+        return say("note: #{lane_missing}") if lane_missing
+
         covered = scope.map { |slug, passages| "#{slug} #{passages}" }.join(" · ")
         say "translations index covers: #{covered.empty? ? 'no sources' : covered}"
+      end
+
+      # Render the sibling-editions lane's hits: the ORIGINAL passage, the
+      # matching translation line under its language with the term
+      # bracketed, the line's urn and the span of the original it covers
+      # (as show --parallel labels it), the original's leading text; then
+      # the footer, the lane's notes and its scope line — each searched
+      # source with its translation documents.
+      def print_edition_lane(results, scope:, axis:, notes:)
+        say "no matches" if results.empty? && @translation_lane_hits.to_i.zero?
+        results.each do |result|
+          say "#{result.urn} [#{result.language}]#{"  — #{result.document_title}" if result.document_title}"
+          say "  #{result.translation_language}: #{display_layer(result.snippet, nil)}"
+          say "  from: #{result.translation_urn} · covers #{edition_span(result)}"
+          say "  original: #{display_snippet(truncate_line(result.text), result.language)}"
+        end
+        unless results.empty?
+          say "#{results.size} #{results.size == 1 ? 'hit' : 'hits'} in sibling translation editions " \
+              "(the urn is the original passage — nabu show <urn> --parallel " \
+              "#{results.first.translation_language} sets it beside the translation)" \
+              "#{facet_footer(nil, axis: axis)}"
+          notes.each { |line| say "note: #{line}" }
+        end
+        say "sibling translation editions searched: #{edition_scope_line(scope)}"
+      end
+
+      def edition_span(result)
+        return "#{result.covers_first} onward" if result.covers_last.nil?
+        return result.covers_first if result.covers_last == result.covers_first
+
+        "#{result.covers_first}–#{result.covers_last}"
+      end
+
+      def edition_scope_line(scope)
+        return (options[:lang] ? "none for this language" : "no sources") if scope.empty?
+
+        scope.map { |slug, documents| documents ? "#{slug} #{documents}" : slug }.join(" · ")
       end
 
       # search --annotations QUERY: the declared annotation layers lane

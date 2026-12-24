@@ -1,0 +1,10 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: late-han-transcriptions
+adapter_test: null
+retrieved: 2026-12-24
+files:
+  - path: chinese_transcription_of_buddhist_terms_late_han + gandhari IPA + OC.csv
+    url: https://zenodo.org/api/records/14885154/files/chinese_transcription_of_buddhist_terms_late_han%20%2B%20gandhari%20IPA%20%2B%20OC.csv/content
+    whole: false
+    trim: upstream lines 1-2, 4-5, 25, 77-78, 137, 145, 283, 304-305, 364, 410, in order

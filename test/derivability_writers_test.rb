@@ -438,6 +438,11 @@ class DerivabilityWritersTest < Minitest::Test
   # rail — the hab_edoc_fetch law kind; adapters/ecg likewise writes its
   # list page (browse.html) and the fetched records (xml/<id>.xml), each
   # tmp then rename, into canonical/ecg/ on the same rail.
+  # adapters/marcion_crum moves the two members it extracts from the
+  # fetched archive (the Crum dump, decompressed, and the licence text)
+  # out of a private temp dir into canonical/marcion-crum/crum/ inside
+  # Adapter#fetch — its declared materialized path, a pure function of
+  # the sha-pinned archive; the Adapter#fetch law kind.
   # adapters/nytud_uralic writes each collection's directory listing
   # (<collection>/listing.html) and the merged text files it names, each
   # tmp then rename, into canonical/nytud-uralic/ inside Adapter#fetch —
@@ -496,8 +501,18 @@ class DerivabilityWritersTest < Minitest::Test
   # from rubygems.org and checked against Gemfile.lock — the
   # runner/caller-named-output law kind: a build product CI attaches to a
   # release, nothing under db/ or the three permanent folders, never read
-  # back as state.
+  # back as state. adapters/gutorglyn writes canonical/gutorglyn/map/
+  # (the title list) and poems/<id>.html (tmp+rename, never deleted)
+  # inside Adapter#fetch and its paced crawl — the cantigas_fetch crawl law
+  # kind. adapters/proofread_index_dictionary writes the index listing,
+  # one revid-pinned page envelope per body page (tmp+rename) and its
+  # state pin under canonical/<slug>/ inside Adapter#fetch — the
+  # wiki_fetch law kind. fetch/alim_fetch writes canonical/alim/records/
+  # through a staging tree swapped in whole, attic copies of upstream
+  # deletions under canonical/alim/.attic/ with their manifest, and its
+  # ledger, inside Adapter#fetch — the aio_fetch law kind.
   WRITER_ALLOWLIST = %w[
+    nabu/adapters/gutorglyn.rb nabu/adapters/proofread_index_dictionary.rb nabu/fetch/alim_fetch.rb
     nabu/cli/query/concord.rb
     nabu/ops/windows_gems.rb
     nabu/backup/generations.rb
@@ -533,7 +548,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/openampd.rb nabu/adapters/cab_manuscripts.rb nabu/adapters/digital_mishnah_tosefta.rb
     nabu/adapters/ecg.rb nabu/adapters/nytud_uralic.rb
     nabu/adapters/corpus_coranicum_clone.rb
-    nabu/adapters/mitra_parallel.rb
+    nabu/adapters/mitra_parallel.rb nabu/adapters/marcion_crum.rb
     nabu/adapters/wiktextract.rb nabu/adapters/wiktextract_shelf.rb
     nabu/adapters/sefaria_lexicon.rb nabu/fetch/sefaria_lexicon_fetch.rb
     nabu/fetch/sefaria_fetch.rb nabu/fetch/titus_fetch.rb nabu/url_download.rb

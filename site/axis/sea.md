@@ -21,7 +21,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these fourteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these fifteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
@@ -31,6 +31,7 @@ A source wears every desk it serves — these fourteen answer this desk. Holding
 | `dharma-khmer` | texts | attribution | wired · auto | 1,334 docs / 55,863 passages |
 | `dharma-nusantara` | texts | attribution | wired · auto | 308 docs / 6,252 passages |
 | `dharma-pyu` | texts | attribution | wired · auto | 145 docs / 629 passages |
+| `jenner-khmer` | dictionary | attribution | wired · manual | 9,431 entries |
 | `jv-wikisource` | texts | attribution | wired · manual | 36 docs / 2,855 passages |
 | `ms-wikisource` | texts | attribution | wired · manual | 64 docs / 5,081 passages |
 | `obi-burmese` | texts | attribution | wired · manual | 1,121 docs / 25,238 passages |
@@ -40,7 +41,7 @@ A source wears every desk it serves — these fourteen answer this desk. Holding
 | `wiktionary-okz` | dictionary | attribution | wired · manual | 510 entries |
 | `wiktionary-poz-pro` | dictionary | attribution | wired · manual | 741 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `kaw` 3,633 · `obr` 1,121 · `okz-Latn` 880 · `poz-pro` 741 · `kaw-Bali` 701 · `ban-Bali` 542 · `okz` 510 · `san-Latn` 496 · `kaw-Latn` 276 · `pyx-Latn` 124 … and 19 more (`nabu axis sea` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `okz` 9,941 · `kaw` 3,633 · `obr` 1,121 · `okz-Latn` 880 · `poz-pro` 741 · `kaw-Bali` 701 · `ban-Bali` 542 · `san-Latn` 496 · `kaw-Latn` 276 · `pyx-Latn` 124 … and 19 more (`nabu axis sea` lists all).
 
 ## The desk's instruments
 

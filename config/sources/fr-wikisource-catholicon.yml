@@ -1,0 +1,16 @@
+fr-wikisource-catholicon:
+  adapter: Nabu::Adapters::FrWikisourceCatholicon
+  adopted: "2026-12-24"
+  axes: [celtic]
+  wired: true   # first sync verified 2026-12-24: 1,665 entries (197 pages skipped by rule)
+  sync_policy: manual
+  # Lagadeuc's Catholicon (Tréguier 1499) — Breton–French–Latin, the
+  # first dictionary of Breton — in Le Men's edition (Lorient 1867), on
+  # French Wikisource: the scan Index "Livre:Lagadeuc - Catholicon,
+  # 1867.djvu", read through api.php (the proofreadpagesinindex listing,
+  # then the body pages by pageid in batches of 50). Census 2026-12-24:
+  # 270 Index pages; body 23–247 (225 pages): 11 validated, 65 proofread,
+  # 149 not proofread → 76 admitted at the proofread floor, 3 of them
+  # the Latin prologue (no entry). Entries one per small-caps paragraph,
+  # language xbm (Middle Breton). Texts PD; transcription layer CC BY-SA →
+  # attribution. Family wikisource-proofread.

@@ -46,14 +46,16 @@ module Nabu
     # syr → syc (Classical Syriac; the codemap's own syr → syc row), the
     # script riding the passage annotation `script`. Arabic in Syriac
     # script (Garshuni: ar, ar-Syrc, ar-Syrn on a Syriac-script unit) →
-    # ara-Syrc, the hmml-reading-room tag. The description languages (en,
+    # ara-Syrc, the hmml-reading-room tag; Turkish in Syriac script
+    # (tr-Syrc, tr-Syrn on a Syriac-script unit) → ota-Syrc, Ottoman
+    # Turkish in Syriac script (Wright's holdings all predate 1928; the
+    # source override puts it on ota~syrc). The description languages (en,
     # la, fr, de, it, und, mul) on Syriac-script text mislabel it and read
     # as syc — unless the unit's Latin letters match or outnumber its
     # Syriac ones (an English rendering quoting a Syriac word: the
-    # cataloguer's prose, not taken). Any other tag on Syriac-script text — Turkish in Syriac
-    # script (tr-Syrc, tr-Syrn), Greek, Armenian, Christian Palestinian
-    # Aramaic — has no registry node to stand on: the unit skips by rule,
-    # named in metadata skipped_units.
+    # cataloguer's prose, not taken). Any other tag on Syriac-script text —
+    # Greek, Armenian, Christian Palestinian Aramaic — has no registry node
+    # to stand on: the unit skips by rule, named in metadata skipped_units.
     #
     # The hands' scripts (handNote/@script, the same tags) ride metadata
     # hands and scripts, and the script facet by name.
@@ -112,6 +114,10 @@ module Nabu
       DEFAULT_TAG = "syr"
       SYRIAC_CODE = "syc"
       GARSHUNI_CODE = "ara-Syrc"
+      # Turkish in Syriac script: every text Wright catalogued (1870–72)
+      # predates the 1928 alphabet law, so it is Ottoman Turkish.
+      TURKISH_GARSHUNI_BASES = %w[tr].freeze
+      TURKISH_GARSHUNI_CODE = "ota-Syrc"
 
       PLAUSIBLE_YEARS = (1..2100)
       ISO_YEAR = /\A(\d{1,4})(?:-\d{2}(?:-\d{2})?)?\z/
@@ -200,6 +206,7 @@ module Nabu
         base, script = tag.split("-", 2)
         return SYRIAC_CODE if base == "syr"
         return GARSHUNI_CODE if GARSHUNI_BASES.include?(base) && (script.nil? || script.start_with?("Syr"))
+        return TURKISH_GARSHUNI_CODE if TURKISH_GARSHUNI_BASES.include?(base) && script&.start_with?("Syr")
         return SYRIAC_CODE if DESCRIPTION_LANGUAGES.include?(base) && script.nil?
 
         nil

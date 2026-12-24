@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: sea
   origin: generated
-  sources: "ban-wikisource dharma-campa dharma-javanese-texts dharma-khmer dharma-nusantara dharma-pyu jv-wikisource ms-wikisource obi-burmese ojw su-wikisource th-wikisource wiktionary-okz wiktionary-poz-pro"
+  sources: "ban-wikisource dharma-campa dharma-javanese-texts dharma-khmer dharma-nusantara dharma-pyu jenner-khmer jv-wikisource ms-wikisource obi-burmese ojw su-wikisource th-wikisource wiktionary-okz wiktionary-poz-pro"
 ---
 
 # The Southeast Asianist — the `sea` desk
@@ -29,6 +29,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `dharma-khmer` | DHARMA Corpus des inscriptions khmères (Old Khmer epigraphy) | attribution |
 | `dharma-nusantara` | DHARMA Nusantara epigraphy (Old Javanese/Malay/Sundanese charters) | attribution |
 | `dharma-pyu` | DHARMA Corpus of Pyu Inscriptions | attribution |
+| `jenner-khmer` | Jenner, Dictionaries of Pre-Angkorian and Angkorian Khmer (Pacific Linguistics 597, 598) | attribution |
 | `jv-wikisource` | Javanese Wikisource — the dated 19th-century cone (manuscripts and prints to 1900) | attribution |
 | `ms-wikisource` | Malay Wikisource — the Jawi manuscript cone (Leiden · BL · BnF · KITLV manuscripts) | attribution |
 | `obi-burmese` | OBI — Structured Corpus of Old Burmese Stone Inscriptions | attribution |

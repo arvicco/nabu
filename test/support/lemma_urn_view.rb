@@ -5,6 +5,8 @@
 # read it by urn; this view joins each row to its passage urn through the
 # catalog (the two-step id join — no ATTACH) into a scratch in-memory
 # table, so those assertions keep their urn-shaped dataset reads verbatim.
+# It carries every column the live table may carry (layer_source_id
+# included), so the rows copy across whatever shape the index was built in.
 module LemmaUrnView
   module_function
 
@@ -21,6 +23,7 @@ module LemmaUrnView
       String :surface_forms
       String :tier
       Integer :tokens
+      Integer :layer_source_id
     end
     view[:passage_lemmas].multi_insert(rows.map { |row| row.merge(urn: urns[row.fetch(:passage_id)]) })
     view[:passage_lemmas]

@@ -1,0 +1,22 @@
+jenner-khmer:
+  adapter: Nabu::Adapters::JennerKhmer
+  adopted: "2026-12-24"
+  axes: [sea]
+  wired: true   # first sync verified 2026-12-24: 9,431 entries
+                # docs → 9,431 okz entries (jenner-preangkorian 4,420 ·
+                # jenner-angkorian 5,011), 0 errored, 51 front-matter pages
+                # skipped by rule (28 + 23); eyeball nabu define kaṅsatāla
+                # (both shelves; its K.389B:15 attestation resolves into the
+                # held dharma-khmer inscription) and nabu define ka --lang okz.
+  # P. N. Jenner, A Dictionary of Pre-Angkorian Khmer and A Dictionary of
+  # Angkorian Khmer (Pacific Linguistics 597, 598; ANU, 2009): the lexicon
+  # of the Old Khmer inscriptions, 7th–14th c. — each word with its
+  # pronunciation, etymology, senses, every attestation by K-number with
+  # date, and translated quotations. Two PDFs from ANU Open Research
+  # (sha-pinned, a real text layer, diacritics whole) read by the new
+  # jenner-stext family; one shelf per book, language okz; attestations
+  # cite the held DHARMA inscriptions (urn:nabu:dharma-khmer:INSCIK…).
+  # LICENCE: the records state "CC BY-SA 4.0" and "Released under Creative
+  # Commons License (Attribution 4.0 International)" → taken as BY-SA, the
+  # narrower → attribution. Published books → manual; drift is a re-pin.
+  sync_policy: manual

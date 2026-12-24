@@ -9,7 +9,7 @@ wiktionary-ckt:   # 02-sources row 646
                  # (dry parse 2026-12-23 of the ckt split of the 2026-10-30
                  # extraction). Upstream advertises no per-language page (below
                  # kaikki's listing threshold).
-  # English Wiktionary's test_the_second_entry_reads_with_its_gloss entries
+  # English Wiktionary's Chukchi entries
   # (lang_code ckt, stored ckt): the library's first Chukchi dictionary rows:
   # a modern lexicon of the Chukotko-Kamchatkan language of Chukotka. Beside
   # it: no Chukotko-Kamchatkan material is held. The WiktionaryKaikki mold on

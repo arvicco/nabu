@@ -111,11 +111,16 @@ class BlSyriacManuscriptsTest < Minitest::Test
     assert_equal "syr-Syrn", incipit.annotations["lang_tag"]
   end
 
-  def test_turkish_in_syriac_script_skips_by_rule_and_is_named
+  # Turkish in Syriac script (Turkish Garshuni) in Wright's catalogue
+  # (1870–72) predates the 1928 alphabet law, so it is Ottoman Turkish in
+  # Syriac script — the registry's ota~syrc, through the ota-Syrc tag.
+  def test_turkish_in_syriac_script_is_ottoman_in_syriac_script
     document = parse(GRAMMAR)
-    assert_equal [{ "unit" => "addition6.quote", "language" => "tr-Syrn",
-                    "reason" => "no lect node for the language" }], document.metadata["skipped_units"]
-    refute(document.any? { |p| p.urn.end_with?("addition6.quote") })
+    assert_nil document.metadata["skipped_units"]
+    note = passage(GRAMMAR, "addition6.quote")
+    assert_equal "ota-Syrc", note.language
+    assert_equal "tr-Syrn", note.annotations["lang_tag"]
+    assert_equal "east-syriac", note.annotations["script"]
   end
 
   def test_garshuni_is_stored_as_arabic_in_syriac_script

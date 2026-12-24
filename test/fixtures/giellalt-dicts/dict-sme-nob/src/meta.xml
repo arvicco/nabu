@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dictmeta
+  PUBLIC "-//DivvunGiellatekno//DTD Dictionaries//Multilingual" "../dtd/meta.dtd">
+<!-- Contains technical, language independent info used by Risten2 -->
+<dictmeta>
+
+  <!-- The ID string for the dictionary -->
+  <id>gtsmenob</id>
+
+  <!-- The natural language name(s) for the dictionary -->
+  <name xml:lang="no">Nordsamisk-norsk ordbok</name>
+  <name xml:lang="se">Davvisámi-dáru sátnegirji</name>
+  <name xml:lang="sv">Nordsamisk-norsk ordbok</name>
+  <name xml:lang="sma">Noerhtesaemien-daaroen baakoegærja</name>
+  <name xml:lang="smj">Nuorttasáme-dárro báhkogirjje</name>
+
+
+  <!-- Whether the dictionary should be publicly visible or not: -->
+  <public>yes</public>
+
+  <!-- License and copyright: -->
+  <license>
+    This code is made available under a Creative Commons Attribution license
+    <a>http://creativecommons.org/licenses/by/3.0/no/deed.en</a>.
+
+    You are free to copy, distribute and adapt the work, as long as you always
+    give proper attribution using the attribution text below.
+
+    For the full license text, see the link above.
+  </license>
+  <copyright>Uspesifisert</copyright>
+
+  <!-- Short, free description -->
+  <description xml:lang="no">
+    <p>Ordboka er utvikla av Giellatekno og Divvun ved UiT Norges arktiske
+    universitet, med utgangspunkt i Nils Jernslettens ordbok (med forfatterens
+    tillatelse). Den er seinere blitt utvidet gjennom flere prosjekter.</p>
+  </description>
+
+  <description xml:lang="se">
+    <p>Sátnegirjji leat Giellatekno ja Divvun buvttadan UiT Norgga árktalaš
+    universitehtas ja dat vuođđuduvva Nils Jernsletten sátnegirjái (čálli lobiin). Dan leat
+    maŋŋelot viiddidan eará prošeavttain.</p>
+  </description>
+
+  <description xml:lang="sma">
+    <p>Giellatekno jïh Divvun UIT Norgga árktalaš univeristehtesne leah dam baakoegærjam dorjeme. Baakoegærjan aalkoe lij Nils Jernsletten baakoegærja (Tjaelije lea jïjtje luhpiem vadteme). Dan mænngan lea baakoegærjam ovmessie prosjeekti tjïrrh vijriedovveme .</p>
+  </description>
+
+  <description xml:lang="smj">
+    <p>Báhkogirjje åvddånahtedum Giellateknos ja Divvunis Vuona arktalasj universitehtan, vuodon dán bargguj la Nils Jernslettena báhkogirjje (tjálle dåhkkidimijn). Dán maŋŋela la báhkogirjje vijdeduvvam ietjá prosjevtaj baktu.</p>
+  </description>
+
+  <!-- List of languages supported by the dictionary. -->
+  <!-- Each language is identified with ISO 639-2 three-letter codes. -->
+  <!-- Only one source language allowed, but multiple target languages are ok. -->
+  <langs>
+    <srclang>sme</srclang>
+    <trglang>nob</trglang>
+  </langs>
+</dictmeta>

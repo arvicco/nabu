@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="CIE_88">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>CIE 88 (Corpus Inscriptionum Etruscarum, Vol. I)</title>
+        <respStmt>
+          <resp>Original printed edition (Corpus Inscriptionum Etruscarum, Vol. I, 1893–1902)</resp>
+          <persName xml:id="pauli">C. Pauli</persName>
+        </respStmt>
+        <respStmt>
+          <resp>Manual audit of epigraphic transcription and cropped facsimile against CIE Vol. I</resp>
+          <persName xml:id="human-audit" ref="https://orcid.org/0009-0006-1493-9002">Francesca Ribezzi</persName>
+        </respStmt>
+        <respStmt>
+          <resp>Automated layout parsing, 400 DPI visual verification, machine-assisted extraction of descriptive/bibliographic metadata (pending manual review), and deterministic TEI/EpiDoc XML serialization</resp>
+          <name xml:id="etrulab-pipeline">EtruLab Vision Verification Pipeline</name>
+        </respStmt>
+        <respStmt>
+          <resp>Automated 400 DPI visual transcription verification against CIE Vol. I plates</resp>
+          <name xml:id="vision-verification">EtruLab Vision Verification Pipeline (Stage 2)</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <authority>EtruLab</authority>
+        <idno type="filename">CIE_88</idno>
+        <availability>
+          <licence target="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</licence>
+          <p>Original structured metadata, English summaries, and TEI/EpiDoc XML encodings are licensed under CC BY 4.0; source epigraphic texts and printed facsimiles from C. Pauli, Corpus Inscriptionum Etruscarum, Vol. I (1893–1902), are in the Public Domain.</p>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <repository>Guarnacci Museum, Volterra (no. 22)</repository>
+            <idno type="CIE">88</idno>
+          </msIdentifier>
+          <physDesc>
+            <objectDesc>
+              <supportDesc>
+                <support>
+                  <objectType>Ossuary</objectType>
+                  <material>Alabaster (alabastrite stone)</material>
+                  <dimensions>
+                    <dim>0.350 × 0.090 × 0.250 m; Letter height: 0.029 m</dim>
+                  </dimensions>
+                </support>
+              </supportDesc>
+            </objectDesc>
+          </physDesc>
+          <history>
+            <origin>
+              <origPlace>Volterra (originis Volaterranae)</origPlace>
+            </origin>
+          </history>
+        </msDesc>
+        <bibl type="source"><author ref="#pauli">C. Pauli</author>, <title>Corpus Inscriptionum Etruscarum</title>, Vol. I (<pubPlace>Leipzig</pubPlace>, <date>1893–1902</date>), <biblScope unit="entry">CIE 88</biblScope>.</bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p>Normalized from C. Pauli, Corpus Inscriptionum Etruscarum, Vol. I (1893–1902), following the Prooemium conventions. Single bar '|' is mapped to &lt;lb/&gt;. Pauli's double bar '||'—which denotes a transition across support faces, corners, or folds of the inscribed surface rather than an incised double vertical stroke—is mapped to &lt;div type='textpart' subtype='side'&gt; when separating distinct faces, or to inline &lt;milestone unit='face' n='...'/&gt; (with break='no' when splitting a word) inside continuous multi-face blocks and already-labeled textparts; labeled multi-part entries ('a)'/'b)', 'a.'/'b.', 'A.'/'B.') are mapped to &lt;div type='textpart' subtype='section|column'&gt;. Underdotted letters are mapped to &lt;unclear&gt;, ligatures (U+0361) to &lt;hi rend='ligature'&gt;, square brackets '[ ]' to &lt;supplied reason='lost'&gt;, unbracketed baseline lacuna dots to &lt;gap reason='lost'&gt;, and vestigia '+' to &lt;gap reason='illegible'&gt;. Parenthesized editorially supplied interpuncts ('(·)'/'(:)'/'(⋮)') and word-initial omitted letters are mapped to &lt;supplied reason='omitted'&gt;; inline editorial alternatives '(aut ...)', '(sive ...)', '(= ...)' are moved to &lt;div type='apparatus'&gt;; standalone editorial doubt '(?)' is encoded as &lt;note type='editorial'&gt;(?)&lt;/note&gt;; and literal '?' and '/' signs printed by Pauli are preserved verbatim. OCR artifacts ('■' and inter-word '-') are normalized to single middle-dot interpuncts '·', while original middle-dot interpuncts (including sequences of two middle dots) and volume grapheme choices (e.g. s/ś) are preserved; whitespace around interpunct &lt;g&gt; elements is normalized in the XML edition for readability. Abbreviations (including Latin abbreviations such as 'a.' and 'ann.') and numerals are not automatically expanded, and ancient dates absent from Pauli are not supplied. Epigraphic transcriptions and cropped facsimiles have undergone manual audit against CIE Vol. I, whereas msDesc descriptive metadata, English commentary (paraphrasing Pauli's Latin apparatus), and bibliography are machine-assisted (LLM-extracted) and pending systematic manual review. In the EtruLab production workflow, Stage 1 layout extraction is followed by Stage 2 automated 400 DPI visual verification, manual human audit of transcriptions and facsimiles, and deterministic EpiDoc XML serialization. Whitespace around '||' in the source transcription encodes word division: adjacency (no surrounding spaces) indicates a word split across the face break (break='no'), whereas surrounding spaces separate distinct words; for records not individually checked for this feature, adjacency is the default produced by the transcription pipeline.</p>
+      </editorialDecl>
+    </encodingDesc>
+    <revisionDesc>
+      <change when="2026-12-20" who="#etrulab-pipeline">Deterministic TEI P5 / EpiDoc XML serialization and RelaxNG validation from audited transcription and machine-assisted metadata.</change>
+      <change who="#human-audit" when="2026-12-20">Added editorial word-division spacing around face break (a·pecni || ril·LIII·leine) separating the gentilicium from the age formula 'ril'.</change>
+      <change who="#human-audit" status="verified" when="2026-12-15">Manual audit of the epigraphic transcription and cropped facsimile against C. Pauli, CIE Vol. I (msDesc metadata, English commentary, and bibliography remain AI-extracted and pending manual review).</change>
+      <change who="#vision-verification" status="corrected">Visual check: Replaced OCR artifacts '-' and '■' with interpuncts '·' and removed spurious spaces (date not recorded).</change>
+    </revisionDesc>
+  </teiHeader>
+  <facsimile>
+    <surface type="printed-source">
+      <desc>Cropped facsimile detail from C. Pauli, Corpus Inscriptionum Etruscarum, Vol. I (1893–1902), entry CIE 88 (printed source, not a photograph of the monument).</desc>
+      <graphic url="https://etrulab.org/images/CIE-I_tit.1_474/inscription_88.webp" mimeType="image/webp" />
+      <graphic url="https://etrulab.org/images/CIE-I_tit.1_474/inscription_88_2.webp" mimeType="image/webp" />
+    </surface>
+  </facsimile>
+  <text>
+    <body>
+      <div type="edition" xml:space="preserve" xml:lang="ett">
+        <div type="textpart" subtype="side" n="a">
+          <ab><lb n="1" />a <g type="interpunct">·</g> pecni</ab>
+        </div>
+        <div type="textpart" subtype="side" n="b">
+          <ab><lb n="1" />ril <g type="interpunct">·</g> LIII <g type="interpunct">·</g> leine</ab>
+        </div>
+      </div>
+      <div type="commentary" xml:lang="en">
+        <p>Alabaster ossuary, illustrated by Inghirami and Fabretti. Letters are inscribed on the lid rim ('a·pecni') and on the front of the chest ('ril·LIII·leine') and painted red. Of Volterran origin; formerly in the Franceschini Museum at Volterra, then in the Guarnacci Museum (no. 22). Examined by Pauli from a paper squeeze.</p>
+      </div>
+      <div type="bibliography">
+        <listBibl>
+          <bibl>Cod. Marucell. A. CXCVIII</bibl>
+          <bibl>Passeri Paralip. 223</bibl>
+          <bibl>Lanzi II 458 = 387 no. 455</bibl>
+          <bibl>Uhden Sched. Uhden.</bibl>
+          <bibl>Inghirami Mon. etr. tom. I 2 (= vol. II) 409 tav. LI; Storia della Tosc. tav. LXVII 1</bibl>
+          <bibl>C. O. Müller Denk. d. alt. Kunst 1 taf. LXII no. 314</bibl>
+          <bibl>Fabretti no. 333 tab. XXV</bibl>
+          <bibl>Deecke Etr. Fo. III 69 no. 44</bibl>
+        </listBibl>
+      </div>
+    </body>
+  </text>
+</TEI>

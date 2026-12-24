@@ -99,6 +99,7 @@ class SourcesRowReferencesTest < Minitest::Test
     "titus-khotanese" => "TITUS Corpus of Khotanese Saka Texts",
     "titus-manichaica" => "TITUS Manichaica",
     "titus-old-albanian" => "TITUS Old Albanian Texts",
+    "titus-old-church-slavonic" => "TITUS Old Church Slavonic Texts",
     "titus-old-frisian" => "TITUS Old Frisian Texts",
     "titus-old-lithuanian" => "TITUS Old Lithuanian Texts",
     "titus-old-prussian" => "TITUS Old Prussian Corpus",

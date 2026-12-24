@@ -9,7 +9,7 @@ wiktionary-poz-pro:   # 02-sources row 626
                  # skips (dry parse 2026-12-23 of the poz-pro split of the
                  # 2026-10-30 extraction). Upstream advertises "685 distinct
                  # words".
-  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # English Wiktionary's Proto-Malayo-Polynesian entries
   # (lang_code poz-pro, stored poz-pro): a Proto-Malayo-Polynesian
   # reconstruction shelf: reconstructed headwords with Proto-Austronesian
   # etymons and descendant trees into the Malayo-Polynesian languages of

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE r SYSTEM "../dtd/engmyv.dtd">
+<r id="engmyv" xml:lang="eng">
+<e><lg><l pos="CC">and</l></lg><mg><tg xml:lang="myv"><t pos="CC">ды</t><t pos="CC">и</t></tg><xg><x>mother and father </x><xt xml:lang="myv">тетят-ават</xt></xg></mg></e>
+<e><lg><l pos="CC">as ... as ...</l></lg><mg><tg xml:lang="myv"><t pos="CC">истямо... кода</t></tg></mg></e>
+<e><lg><l pos="CC">but</l></lg><mg><tg xml:lang="myv"><t pos="CC">ансяк</t><t pos="CC">ды</t><t pos="CC">но</t><t pos="CC">а</t></tg></mg></e>
+</r>

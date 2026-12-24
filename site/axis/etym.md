@@ -58,7 +58,7 @@ A source wears every desk it serves — these 83 answer this desk. Holdings are 
 | `wiktionary-eu` | dictionary | attribution | wired · manual | 18,747 entries |
 | `wiktionary-euq-pro` | dictionary | attribution | wired · manual | 230 entries |
 | `wiktionary-hai` | dictionary | attribution | wired · manual | 204 entries |
-| `wiktionary-hu` | dictionary | attribution | wired · manual | 78,895 entries |
+| `wiktionary-hu` | dictionary | attribution | wired · manual | 41,759 entries |
 | `wiktionary-ira-pro` | dictionary | attribution | wired · manual | 415 entries |
 | `wiktionary-itl` | dictionary | attribution | wired · manual | 267 entries |
 | `wiktionary-jpx-pro` | dictionary | attribution | wired · manual | 470 entries |
@@ -103,7 +103,7 @@ A source wears every desk it serves — these 83 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `xcl` 94,608 · `hun` 78,895 · `ine` 19,815 · `eus` 18,747 · `rus` 18,239 · `tbq` 12,950 · `map` 10,857 · `ine-pro` 9,140 · `tut` 8,929 · `gem-pro` 7,743 … and 124 more (`nabu axis etym` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `xcl` 94,608 · `hun` 41,759 · `ine` 19,815 · `eus` 18,747 · `rus` 18,239 · `tbq` 12,950 · `map` 10,857 · `ine-pro` 9,140 · `tut` 8,929 · `gem-pro` 7,743 … and 124 more (`nabu axis etym` lists all).
 
 **Carried in by multilingual packs** (`wiktionary-recon`, `wold` — whole-source members whose other languages ride along, as of 24 December 2026): `zho` 327,296 · `sga` 6,688 · `gmw-pro` 5,578 · `sla-pro` 5,461 · `mnc` 2,577 … and 52 more (`nabu axis etym` lists all).
 

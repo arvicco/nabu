@@ -8,7 +8,7 @@ wiktionary-arn:   # 02-sources row 637
                  # etymon + 22 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-23 of the arn split of the 2026-10-30
                  # extraction). Upstream advertises "876 distinct words".
-  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # English Wiktionary's Mapudungun entries
   # (lang_code arn, stored arn): the library's first Mapudungun dictionary: a
   # modern lexicon of the isolate of Chile and Argentina, with the Spanish
   # loan edges. Beside it: no Mapudungun material is held. The

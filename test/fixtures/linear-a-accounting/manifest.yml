@@ -1,0 +1,51 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: linear-a-accounting
+# adapter_test is null: the files are trimmed members of one zip.
+adapter_test: null
+retrieved: "2026-12-24"
+files:
+  - path: README.upstream.md
+    refetchable: false
+    provenance: local-trim
+    reason: the zip's README.md, whole, renamed (a member of the zip, not separately fetchable)
+  - path: data/documents.csv
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/claims.csv
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/totals.csv
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/fragments.csv
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/mentions.csv
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/contested.csv
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/sources.csv
+    refetchable: false
+    provenance: local-trim
+    reason: a member of the zip, whole
+  - path: data/claims_out_of_scope.csv
+    refetchable: false
+    provenance: local-trim
+    reason: the rejected-grain specimen, its first row (README.md)
+  - path: data/sigla_cc-by-nc-sa/LICENSE.md
+    refetchable: false
+    provenance: local-trim
+    reason: the rejected-grain specimen, whole
+  - path: scripts/run_all.sh
+    refetchable: false
+    provenance: local-trim
+    reason: the rejected-grain specimen, whole

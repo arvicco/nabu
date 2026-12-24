@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: tibetan
   origin: hand-tuned
-  sources: "actib bdrc-transcriptions bialek-annals classical-tibetan derge-kangyur derge-tengyur e84000 jaschke-1881 lotsawa-house mitra-parallel monlam-lexicon mvp nabu-data old-tibetan otdo rkts-kanjur soas-tibetan tibetan-verbs wiktionary-bo"
+  sources: "actib bdrc-transcriptions bialek-annals classical-tibetan derge-kangyur derge-tengyur e84000 hill-verb-stems jaschke-1881 lotsawa-house mitra-parallel monlam-lexicon mvp nabu-data old-tibetan otdo rkts-kanjur soas-tibetan tibetan-verbs wiktionary-bo"
 ---
 
 # The Tibetologist — the `tibetan` desk
@@ -30,6 +30,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `derge-kangyur` | Digital Derge Kangyur (Esukhia/Barom proofreading of the UVA-SOAS 2013 eKangyur) | open |
 | `derge-tengyur` | Digital Derge Tengyur (Esukhia/Barom Theksum Choling faithful copy of the Derge edition) | open |
 | `e84000` | 84000 — Translating the Words of the Buddha (English Kangyur translations) | nc |
+| `hill-verb-stems` | Hill, Lexicon of Tibetan Verb Stems (tibetan-nlp digital version) | attribution |
 | `jaschke-1881` | Jäschke, A Tibetan-English Dictionary (London 1881; archive.org scan) | open |
 | `lotsawa-house` | Lotsawa House — Tibetan Buddhist texts and translations | nc |
 | `mitra-parallel` | MITRA-parallel — Sanskrit–Tibetan–Chinese aligned Buddhist corpus (Dharmamitra, v3) | nc |

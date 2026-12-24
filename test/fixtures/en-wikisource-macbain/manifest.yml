@@ -1,0 +1,50 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+# Envelopes are the adapter's own on-disk shape around api.php captures —
+# no per-file raw GET URL exists for the envelope form.
+source: en-wikisource-macbain
+adapter_test:
+retrieved: "2026-12-24"
+files:
+  - path: index.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (the proofreadpagesinindex listing) wrapped in the adapter's shape — re-cut per README
+    copied: "2026-12-24"
+    whole: true
+    trim: none
+  - path: pages/69.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (the revision capture) wrapped in the adapter's shape — re-cut per README
+    copied: "2026-12-24"
+    whole: true
+    trim: none
+  - path: pages/123.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (the revision capture) wrapped in the adapter's shape — re-cut per README
+    copied: "2026-12-24"
+    whole: true
+    trim: none
+  - path: pages/124.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (the revision capture) wrapped in the adapter's shape — re-cut per README
+    copied: "2026-12-24"
+    whole: true
+    trim: none
+  - path: pages/203.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (the revision capture) wrapped in the adapter's shape — re-cut per README
+    copied: "2026-12-24"
+    whole: true
+    trim: none
+  - path: pages/459.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (the revision capture) wrapped in the adapter's shape — re-cut per README
+    copied: "2026-12-24"
+    whole: true
+    trim: none

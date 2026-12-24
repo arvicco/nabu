@@ -117,6 +117,17 @@ sources:
     entries_display: '0'
     holdings: 4,002 documents / 67,429 passages
     canonical_display: 73 MB
+  alim:
+    name: ALIM — Archivio della Latinità Italiana del Medioevo
+    license_class: nc
+    documents: 7405
+    documents_display: '7,405'
+    passages: 343592
+    passages_display: '343,592'
+    entries: 0
+    entries_display: '0'
+    holdings: 7,405 documents / 343,592 passages
+    canonical_display: 96 MB
   altaica-shm:
     name: Street's Text of the Secret History of the Mongols (Monumenta Altaica)
     license_class: attribution
@@ -530,11 +541,11 @@ sources:
     license_class: attribution
     documents: 577
     documents_display: '577'
-    passages: 15489
-    passages_display: '15,489'
+    passages: 15490
+    passages_display: '15,490'
     entries: 0
     entries_display: '0'
-    holdings: 577 documents / 15,489 passages
+    holdings: 577 documents / 15,490 passages
     canonical_display: 29 MB
   blbooks:
     name: British Library Digitised Books c.1510–c.1900 — OCR text (pre-1800 cone)
@@ -983,6 +994,17 @@ sources:
     entries_display: '0'
     holdings: 89 documents / 5,745 passages
     canonical_display: 3 MB
+  cremma-medieval:
+    name: CREMMA Medieval — Old French manuscript transcriptions, 13th–15th c. (CremmaLab)
+    license_class: attribution
+    documents: 14
+    documents_display: '14'
+    passages: 22843
+    passages_display: '22,843'
+    entries: 0
+    entries_display: '0'
+    holdings: 14 documents / 22,843 passages
+    canonical_display: 21 MB
   croala:
     name: Croatiae auctores Latini — CroALa (Jovanović, ed.)
     license_class: attribution
@@ -1111,14 +1133,14 @@ sources:
   dbbe:
     name: Database of Byzantine Book Epigrams (DBBE, Ghent University) — archive
     license_class: open
-    documents: 20658
-    documents_display: '20,658'
-    passages: 91755
-    passages_display: '91,755'
+    documents: 20728
+    documents_display: '20,728'
+    passages: 91942
+    passages_display: '91,942'
     entries: 0
     entries_display: '0'
-    holdings: 20,658 documents / 91,755 passages
-    canonical_display: 57 MB
+    holdings: 20,728 documents / 91,942 passages
+    canonical_display: 53 MB
   dbnl:
     name: DBNL — Digitale Bibliotheek voor de Nederlandse Letteren, public-domain
       collection (KB)
@@ -1134,13 +1156,13 @@ sources:
   dcs:
     name: Digital Corpus of Sanskrit (DCS) — gold lemmatized CoNLL-U
     license_class: attribution
-    documents: 15900
-    documents_display: '15,900'
-    passages: 769373
-    passages_display: '769,373'
+    documents: 15943
+    documents_display: '15,943'
+    passages: 770401
+    passages_display: '770,401'
     entries: 300763
     entries_display: '300,763'
-    holdings: 15,900 documents / 769,373 passages · 300,763 entries
+    holdings: 15,943 documents / 770,401 passages · 300,763 entries
     canonical_display: 1.5 GB
   delpher-newspapers:
     name: Delpher open newspaper archive 1618–1879 (KB, Nationale Bibliotheek van
@@ -1770,6 +1792,18 @@ sources:
     entries_display: '0'
     holdings: 100 documents / 196 passages
     canonical_display: 3 MB
+  en-wikisource-macbain:
+    name: English Wikisource — MacBain's Etymological Dictionary of the Gaelic Language
+      (1911)
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 2828
+    entries_display: '2,828'
+    holdings: 2,828 entries
+    canonical_display: 2 MB
   eng-web:
     name: World English Bible (eBible.org, via open-bibles)
     license_class: open
@@ -1781,6 +1815,18 @@ sources:
     entries_display: '0'
     holdings: 84 documents / 37,624 passages
     canonical_display: 357 MB
+  engishiki:
+    name: Engishiki (延喜式) — the critical text of the National Museum of Japanese History,
+      with translations
+    license_class: attribution
+    documents: 30
+    documents_display: '30'
+    passages: 2326
+    passages_display: '2,326'
+    entries: 0
+    entries_display: '0'
+    holdings: 30 documents / 2,326 passages
+    canonical_display: 70 MB
   ennius:
     name: Quintus Ennius opera omnia (CIRCSE, LiLa)
     license_class: nc
@@ -1795,13 +1841,13 @@ sources:
   erab:
     name: ERAB — Eesti regilaulude andmebaas (the Estonian runosong database)
     license_class: research_private
-    documents: 108947
-    documents_display: '108,947'
-    passages: 2074187
-    passages_display: '2,074,187'
+    documents: 108966
+    documents_display: '108,966'
+    passages: 2074676
+    passages_display: '2,074,676'
     entries: 0
     entries_display: '0'
-    holdings: 108,947 documents / 2,074,187 passages
+    holdings: 108,966 documents / 2,074,676 passages
     canonical_display: 258 MB
   erzya-nt-1821:
     name: Erzya New Testament 1821–1827 (EMERALD)
@@ -1860,6 +1906,18 @@ sources:
     entries_display: '0'
     holdings: 775 documents / 42,577 passages
     canonical_display: 23 MB
+  etrulab:
+    name: EtruLab Pilot Corpus — CIE Vol. I nos. 1–474 in EpiDoc (Francesca Ribezzi,
+      EtruLab)
+    license_class: attribution
+    documents: 425
+    documents_display: '425'
+    passages: 721
+    passages_display: '721'
+    entries: 0
+    entries_display: '0'
+    holdings: 425 documents / 721 passages
+    canonical_display: 4 MB
   etruscan-loans:
     name: Etruscan → Latin loans — en.wiktionary curation
     license_class: attribution
@@ -1939,6 +1997,17 @@ sources:
     entries_display: '0'
     holdings: 155 documents / 170,872 passages
     canonical_display: 26 MB
+  fr-wikisource-catholicon:
+    name: French Wikisource — Lagadeuc's Catholicon (1499), Le Men's edition (1867)
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 1665
+    entries_display: '1,665'
+    holdings: 1,665 entries
+    canonical_display: "<1 MB"
   freem:
     name: FreEM LPM — lemmatized corpora of early-modern French (Presto, CornMol,
       SETAF, Gallicorpora)
@@ -2043,16 +2112,17 @@ sources:
     holdings: 23,213 documents / 1,395,421 passages
     canonical_display: 401 MB
   giellalt-dicts:
-    name: GiellaLT dictionaries — Livonian, Votic, Veps and Livvi (UiT Giellatekno/Divvun)
+    name: GiellaLT dictionaries — Livonian, Votic, Veps, Livvi, Komi, Udmurt, Erzya,
+      Moksha, Mari and the Saami languages (UiT Giellatekno/Divvun)
     license_class: attribution
     documents: 0
     documents_display: '0'
     passages: 0
     passages_display: '0'
-    entries: 64169
-    entries_display: '64,169'
-    holdings: 64,169 entries
-    canonical_display: 23 MB
+    entries: 691865
+    entries_display: '691,865'
+    holdings: 691,865 entries
+    canonical_display: 291 MB
   glaux:
     name: GLAUx — the Greek Language Automated (Keersmaekers)
     license_class: attribution
@@ -2327,6 +2397,17 @@ sources:
     entries_display: '0'
     holdings: 47 documents / 301,647 passages
     canonical_display: 66 MB
+  hill-verb-stems:
+    name: Hill, Lexicon of Tibetan Verb Stems (tibetan-nlp digital version)
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 1910
+    entries_display: '1,910'
+    holdings: 1,910 entries
+    canonical_display: 3 MB
   hittite-glossed:
     name: Glossed Hittite Texts with German Translation (Zenodo)
     license_class: open
@@ -2343,11 +2424,11 @@ sources:
     license_class: attribution
     documents: 18892
     documents_display: '18,892'
-    passages: 11196
-    passages_display: '11,196'
+    passages: 11211
+    passages_display: '11,211'
     entries: 0
     entries_display: '0'
-    holdings: 18,892 documents / 11,196 passages
+    holdings: 18,892 documents / 11,211 passages
     canonical_display: 110 MB
   honkoku:
     name: みんなで翻刻 honkoku-data — citizen transcriptions of premodern Japanese documents
@@ -2642,6 +2723,18 @@ sources:
     entries_display: '32,512'
     holdings: 32,512 entries
     canonical_display: "<1 MB"
+  jenner-khmer:
+    name: Jenner, Dictionaries of Pre-Angkorian and Angkorian Khmer (Pacific Linguistics
+      597, 598)
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 9431
+    entries_display: '9,431'
+    holdings: 9,431 entries
+    canonical_display: 10 MB
   josephus-latin:
     name: The Latin Josephus — Antiquitates, Bellum, Contra Apionem, De excidio (latinjosephus.org
       v3.0)
@@ -2896,6 +2989,17 @@ sources:
     entries_display: '0'
     holdings: 242 documents / 95,974 passages
     canonical_display: 586 MB
+  late-han-transcriptions:
+    name: Baley, Chinese Transcription of Buddhist Terms in the Late Hàn Dynasty (dataset)
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 409
+    entries_display: '409'
+    holdings: 409 entries
+    canonical_display: "<1 MB"
   latin-wordnet-circse:
     name: 'Latin WordNet — CIRCSE revision (LiLa: Linking Latin)'
     license_class: nc
@@ -3009,6 +3113,17 @@ sources:
     entries_display: '627'
     holdings: 627 entries
     canonical_display: 3 MB
+  linear-a-accounting:
+    name: An accounting edition of the Linear A administrative documents (Goi, v0.3)
+    license_class: attribution
+    documents: 1418
+    documents_display: '1,418'
+    passages: 2376
+    passages_display: '2,376'
+    entries: 0
+    entries_display: '0'
+    holdings: 1,418 documents / 2,376 passages
+    canonical_display: 4 MB
   litopys:
     name: 'Izbornyk (litopys.org.ua) — the PD-edition subset: the Ipatiev chronicle
       + glossaries'
@@ -3066,6 +3181,17 @@ sources:
     entries_display: '0'
     holdings: 519 documents / 9,227 passages
     canonical_display: 40 MB
+  llyfr-ancr:
+    name: Llyfr Ancr Llanddewibrefi — Jesus College MS 119, PoS-tagged (Marburg)
+    license_class: attribution
+    documents: 16
+    documents_display: '16'
+    passages: 4276
+    passages_display: '4,276'
+    entries: 0
+    entries_display: '0'
+    holdings: 16 documents / 4,276 passages
+    canonical_display: "<1 MB"
   lnb-newspapers:
     name: Baltic German newspapers of Riga and Libau, 1802–1939 (National Library
       of Latvia)
@@ -3192,6 +3318,17 @@ sources:
     entries_display: '0'
     holdings: 452 documents / 29,337 passages
     canonical_display: 24 MB
+  marcion-crum:
+    name: Crum's Coptic Dictionary (Marcion data, M. Konvička)
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 11537
+    entries_display: '11,537'
+    holdings: 11,537 entries
+    canonical_display: 175 MB
   matenagirk:
     name: Digital Matenagirk Hayots — fifth-century Classical Armenian authors (OCR,
       lemmatized)
@@ -3342,6 +3479,17 @@ sources:
     entries_display: '0'
     holdings: 7 documents / 20,308 passages
     canonical_display: 58 MB
+  meroitic-griffith:
+    name: Meroitic inscriptions in Griffith's editions (1911–1925), machine-transcribed
+    license_class: attribution
+    documents: 396
+    documents_display: '396'
+    passages: 467
+    passages_display: '467'
+    entries: 0
+    entries_display: '0'
+    holdings: 396 documents / 467 passages
+    canonical_display: 1 MB
   mhdbdb:
     name: MHDBDB — Mittelhochdeutsche Begriffsdatenbank (Salzburg), TEI-XML repository
       v1.1.0
@@ -3824,14 +3972,14 @@ sources:
   oracc:
     name: ORACC — Open Richly Annotated Cuneiform Corpus
     license_class: open
-    documents: 130607
-    documents_display: '130,607'
-    passages: 2034727
-    passages_display: '2,034,727'
-    entries: 253383
-    entries_display: '253,383'
-    holdings: 130,607 documents / 2,034,727 passages · 253,383 entries
-    canonical_display: 19 GB
+    documents: 141993
+    documents_display: '141,993'
+    passages: 2235206
+    passages_display: '2,235,206'
+    entries: 280190
+    entries_display: '280,190'
+    holdings: 141,993 documents / 2,235,206 passages · 280,190 entries
+    canonical_display: 20 GB
   osbct:
     name: Sixth Buddhist Council Tipiṭaka (Chaṭṭhasaṅgītipiṭaka) — Unicode corpus
       (IEBH / BTHAR)
@@ -3935,6 +4083,17 @@ sources:
     entries_display: '0'
     holdings: 114 documents / 2,373 passages
     canonical_display: 2 MB
+  parsipy-stems:
+    name: ParsiPy Middle Persian stem table (OpenSciLab) — stems and Pahlavi spellings
+    license_class: open
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 9717
+    entries_display: '9,717'
+    holdings: 9,717 entries
+    canonical_display: "<1 MB"
   paths-colophons:
     name: PAThs colophons — Coptic manuscript colophons with persons, places and roles
       tagged
@@ -4161,6 +4320,18 @@ sources:
     entries_display: '0'
     holdings: 31 documents / 2,939 passages
     canonical_display: 36 MB
+  prakrit-lexicons:
+    name: Prakrit Lexicons (A. Ollett) — Bollée's Bṛhatkalpabhāṣya glossary and Trivikrama's
+      dēśya words
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 5932
+    entries_display: '5,932'
+    holdings: 5,932 entries
+    canonical_display: 9 MB
   prakrit-texts:
     name: Prakrit Digital Texts Project — Prakrit literature in TEI (A. Ollett)
     license_class: attribution
@@ -5838,9 +6009,9 @@ sources:
     documents_display: '0'
     passages: 0
     passages_display: '0'
-    entries: 78895
-    entries_display: '78,895'
-    holdings: 78,895 entries
+    entries: 41759
+    entries_display: '41,759'
+    holdings: 41,759 entries
     canonical_display: "<1 MB"
   wiktionary-ira-pro:
     name: Wiktionary Proto-Iranian — kaikki.org machine-readable extract
@@ -5907,6 +6078,17 @@ sources:
     entries: 993
     entries_display: '993'
     holdings: 993 entries
+    canonical_display: "<1 MB"
+  wiktionary-kho:
+    name: Wiktionary Khotanese — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 29
+    entries_display: '29'
+    holdings: 29 entries
     canonical_display: "<1 MB"
   wiktionary-kn:
     name: Wiktionary Kannada — kaikki.org machine-readable extract
@@ -6072,6 +6254,17 @@ sources:
     entries: 1071
     entries_display: '1,071'
     holdings: 1,071 entries
+    canonical_display: "<1 MB"
+  wiktionary-myz:
+    name: Wiktionary Classical Mandaic — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 174
+    entries_display: '174'
+    holdings: 174 entries
     canonical_display: "<1 MB"
   wiktionary-nci:
     name: Wiktionary Classical Nahuatl — kaikki.org machine-readable extract
@@ -6249,6 +6442,17 @@ sources:
     entries_display: '587'
     holdings: 587 entries
     canonical_display: "<1 MB"
+  wiktionary-phn:
+    name: Wiktionary Phoenician — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 193
+    entries_display: '193'
+    holdings: 193 entries
+    canonical_display: "<1 MB"
   wiktionary-pi:
     name: Wiktionary Pali — kaikki.org machine-readable extract
     license_class: attribution
@@ -6259,6 +6463,17 @@ sources:
     entries: 10706
     entries_display: '10,706'
     holdings: 10,706 entries
+    canonical_display: "<1 MB"
+  wiktionary-pox:
+    name: Wiktionary Polabian — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 613
+    entries_display: '613'
+    holdings: 613 entries
     canonical_display: "<1 MB"
   wiktionary-poz-pro:
     name: Wiktionary Proto-Malayo-Polynesian — kaikki.org machine-readable extract
@@ -6472,6 +6687,17 @@ sources:
     entries_display: '635'
     holdings: 635 entries
     canonical_display: "<1 MB"
+  wiktionary-sog:
+    name: Wiktionary Sogdian — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 35
+    entries_display: '35'
+    holdings: 35 entries
+    canonical_display: "<1 MB"
   wiktionary-sux:
     name: Wiktionary Sumerian — kaikki.org machine-readable extract
     license_class: attribution
@@ -6659,6 +6885,50 @@ sources:
     entries_display: '614'
     holdings: 614 entries
     canonical_display: "<1 MB"
+  wiktionary-xbc:
+    name: Wiktionary Bactrian — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 168
+    entries_display: '168'
+    holdings: 168 entries
+    canonical_display: "<1 MB"
+  wiktionary-xlc:
+    name: Wiktionary Lycian — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 47
+    entries_display: '47'
+    holdings: 47 entries
+    canonical_display: "<1 MB"
+  wiktionary-xlu:
+    name: Wiktionary Luwian — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 85
+    entries_display: '85'
+    holdings: 85 entries
+    canonical_display: "<1 MB"
+  wiktionary-xng:
+    name: Wiktionary Middle Mongol — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 397
+    entries_display: '397'
+    holdings: 397 entries
+    canonical_display: "<1 MB"
   wiktionary-xpm:
     name: Wiktionary Pumpokol — kaikki.org machine-readable extract
     license_class: attribution
@@ -6669,6 +6939,28 @@ sources:
     entries: 141
     entries_display: '141'
     holdings: 141 entries
+    canonical_display: "<1 MB"
+  wiktionary-xpr:
+    name: Wiktionary Parthian — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 59
+    entries_display: '59'
+    holdings: 59 entries
+    canonical_display: "<1 MB"
+  wiktionary-xpu:
+    name: Wiktionary Punic — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 119
+    entries_display: '119'
+    holdings: 119 entries
     canonical_display: "<1 MB"
   wiktionary-xsa:
     name: Wiktionary Sabaean — kaikki.org machine-readable extract
@@ -6779,6 +7071,17 @@ sources:
     entries: 517
     entries_display: '517'
     holdings: 517 entries
+    canonical_display: "<1 MB"
+  wiktionary-zlw-slv:
+    name: Wiktionary Slovincian — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 1041
+    entries_display: '1,041'
+    holdings: 1,041 entries
     canonical_display: "<1 MB"
   wilkens-oui:
     name: Wilkens — Handwörterbuch des Altuigurischen (Old Uyghur–German–Turkish,
@@ -6913,11 +7216,11 @@ shelves:
     - suda-translations
     - cllg-sc
     - dbbe
-    documents: 22569
-    documents_display: '22,569'
-    passages: 522479
-    passages_display: '522,479'
-    size_display: 22,569 / 522,479
+    documents: 22639
+    documents_display: '22,639'
+    passages: 522666
+    passages_display: '522,666'
+    size_display: 22,639 / 522,666
   greek-silver:
     sources:
     - diorisis
@@ -6963,9 +7266,11 @@ shelves:
     - openmgh
     - formulae-open
     - llct1
+    - alim
     - croala
     - corpus-corporum
     - bfm
+    - cremma-medieval
     - mcvf-ppchf
     - geste
     - theatre-classique
@@ -6987,11 +7292,11 @@ shelves:
     - wellcome
     - e-rara
     - comma
-    documents: 77905
-    documents_display: '77,905'
-    passages: 16832311
-    passages_display: '16,832,311'
-    size_display: 77,905 / 16,832,311
+    documents: 85324
+    documents_display: '85,324'
+    passages: 17198746
+    passages_display: '17,198,746'
+    size_display: 85,324 / 17,198,746
   papyri:
     sources:
     - papyri-ddbdp
@@ -7072,11 +7377,12 @@ shelves:
     - manx-texts
     - wurzburg-glosses
     - early-irish-glossaries
-    documents: 5795
-    documents_display: '5,795'
-    passages: 272199
-    passages_display: '272,199'
-    size_display: 5,795 / 272,199
+    - llyfr-ancr
+    documents: 5811
+    documents_display: '5,811'
+    passages: 276475
+    passages_display: '276,475'
+    size_display: 5,811 / 276,475
   coptic:
     sources:
     - coptic-scriptorium
@@ -7108,11 +7414,11 @@ shelves:
     - osbct
     - tipitaka-lk
     - dsbc
-    documents: 29526
-    documents_display: '29,526'
-    passages: 2608853
-    passages_display: '2,608,853'
-    size_display: 29,526 / 2,608,853
+    documents: 29569
+    documents_display: '29,569'
+    passages: 2609881
+    passages_display: '2,609,881'
+    size_display: 29,569 / 2,609,881
   south-asia:
     sources:
     - dharma-tamil
@@ -7147,11 +7453,11 @@ shelves:
   cuneiform:
     sources:
     - oracc
-    documents: 130607
-    documents_display: '130,607'
-    passages: 2034727
-    passages_display: '2,034,727'
-    size_display: 130,607 / 2,034,727
+    documents: 141993
+    documents_display: '141,993'
+    passages: 2235206
+    passages_display: '2,235,206'
+    size_display: 141,993 / 2,235,206
   ancient-near-east:
     sources:
     - tlhdig
@@ -7174,9 +7480,9 @@ shelves:
     - ociana
     documents: 471776
     documents_display: '471,776'
-    passages: 3378136
-    passages_display: '3,378,136'
-    size_display: 471,776 / 3,378,136
+    passages: 3378152
+    passages_display: '3,378,152'
+    size_display: 471,776 / 3,378,152
   ugarit:
     sources:
     - rsti
@@ -7268,11 +7574,12 @@ shelves:
     - tla-hf
     - pnm
     - drat
-    documents: 45184
-    documents_display: '45,184'
-    passages: 322428
-    passages_display: '322,428'
-    size_display: 45,184 / 322,428
+    - meroitic-griffith
+    documents: 45580
+    documents_display: '45,580'
+    passages: 322895
+    passages_display: '322,895'
+    size_display: 45,580 / 322,895
   ethiopic:
     sources:
     - betamasaheft-works
@@ -7292,21 +7599,23 @@ shelves:
     - tir
     - lexlep
     - isicily
-    documents: 20745
-    documents_display: '20,745'
-    passages: 33693
-    passages_display: '33,693'
-    size_display: 20,745 / 33,693
+    - etrulab
+    documents: 21170
+    documents_display: '21,170'
+    passages: 34414
+    passages_display: '34,414'
+    size_display: 21,170 / 34,414
   aegean:
     sources:
     - damos
     - sigla
+    - linear-a-accounting
     - ig-cyprus
-    documents: 7659
-    documents_display: '7,659'
-    passages: 19198
-    passages_display: '19,198'
-    size_display: 7,659 / 19,198
+    documents: 9077
+    documents_display: '9,077'
+    passages: 21574
+    passages_display: '21,574'
+    size_display: 9,077 / 21,574
   biblical-editions:
     sources:
     - vulgate
@@ -7425,11 +7734,11 @@ shelves:
     - inel-selkup
     - mordvin-folk-poetry
     - erzya-nt-1821
-    documents: 230383
-    documents_display: '230,383'
-    passages: 6651562
-    passages_display: '6,651,562'
-    size_display: 230,383 / 6,651,562
+    documents: 230402
+    documents_display: '230,402'
+    passages: 6652051
+    passages_display: '6,652,051'
+    size_display: 230,402 / 6,652,051
   chinese:
     sources:
     - kanripo
@@ -7491,13 +7800,14 @@ shelves:
     - kokubunken
     - kouigenji
     - hachidaishu
+    - engishiki
     - ninjal-textdb
     - oncoj
-    documents: 102508
-    documents_display: '102,508'
-    passages: 7376421
-    passages_display: '7,376,421'
-    size_display: 102,508 / 7,376,421
+    documents: 102538
+    documents_display: '102,538'
+    passages: 7378747
+    passages_display: '7,378,747'
+    size_display: 102,538 / 7,378,747
   southeast-asia:
     sources:
     - dharma-khmer
@@ -7601,6 +7911,6 @@ shelves:
     passages_display: '4,789'
     size_display: 69 / 4,789
 disk:
-  canonical_display: 218 GB
-  derived_display: 281 GB
+  canonical_display: 220 GB
+  derived_display: 282 GB
   starter_display: 779 MB

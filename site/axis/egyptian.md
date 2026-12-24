@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these sixteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
@@ -26,6 +26,8 @@ A source wears every desk it serves — these sixteen answer this desk. Holdings
 | `elephantine` | papyri & ostraca | attribution | wired · manual | 15,539 docs / 69,350 passages |
 | `jsesh-signs` | feature module | attribution | wired · manual | hieroglyph sign data — variants, values and tags on the sign card |
 | `kyprianos` | texts | attribution | wired · manual | 1,766 docs / 13,428 passages |
+| `marcion-crum` | dictionary | attribution | wired · manual | 11,537 entries |
+| `meroitic-griffith` | inscriptions | attribution | wired · frozen | 396 docs / 467 passages |
 | `paths-colophons` | texts | nc | wired · manual | 263 docs / 271 passages |
 | `pathyris-topography` | texts | attribution | wired · manual | 82 docs / 374 passages |
 | `pnm` | texts | attribution | wired · manual | 18,666 docs / 60,478 passages |
@@ -34,7 +36,7 @@ A source wears every desk it serves — these sixteen answer this desk. Holdings
 | `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
 | `unikemet` | feature module | open | wired · manual | Egyptian hieroglyph sign spine behind nabu char |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `egy` 69,945 · `cop` 13,495 · `ger` 12,985 · `eng` 5,214 · `grc` 4,105 · `egy-Egyd` 1,483 · `arc` 1,216 · `ara` 967 · `und` 168 · `phn` 94 … and 6 more (`nabu axis egyptian` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `egy` 69,945 · `cop` 25,032 · `ger` 12,985 · `eng` 5,214 · `grc` 4,105 · `egy-Egyd` 1,483 · `arc` 1,216 · `ara` 967 · `xmr` 409 · `und` 168 … and 6 more (`nabu axis egyptian` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 39 more (`nabu axis egyptian` lists all).
 

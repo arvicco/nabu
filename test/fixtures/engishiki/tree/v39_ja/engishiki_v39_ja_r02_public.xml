@@ -1,0 +1,302 @@
+<?xml version='1.0' encoding='utf-8'?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>延喜式ファイル</title>
+        <author>国立歴史民俗博物館</author>
+        <respStmt>
+          <resp>校訂・現代語訳・プロジェクトリーダー</resp>
+          <persName ref="http://viaf.org/viaf/15166714142126882954">神戸航介</persName>
+          <note>「延喜式のデジタル技術による汎用化」（2022～）の代表代理（2025）・責任者（2026～）・『延喜式』テクスト本文の校訂（巻11「太政官」巻22「民部省上」巻23「民部省下」巻25「主計寮下」巻27「主税寮下」）および現代語訳（巻11「太政官」巻22「民部省上」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>プロジェクト副リーダー・システム管理</resp>
+          <persName ref="http://viaf.org/viaf/159687464">後藤真</persName>
+          <note>プロジェクトマネジメント・史料閲覧ビューアのシステム管理</note>
+        </respStmt>
+        <respStmt>
+          <resp>TEI構造化・データ管理</resp>
+          <persName ref="http://viaf.org/viaf/3162902777677782216">小風尚樹</persName>
+          <note>テクストマークアップのモデル考察・共同作業のデータ管理</note>
+        </respStmt>
+        <respStmt>
+          <resp>閲覧ビューアの開発</resp>
+          <persName ref="http://viaf.org/viaf/31159697771003312807">中村覚</persName>
+          <note>TEIおよびIIIF準拠の史料閲覧ビューアの開発</note>
+        </respStmt>
+        <respStmt>
+          <resp>マークアップ・データ管理・システム検証</resp>
+          <persName>渡辺美紗子</persName>
+          <note>校訂文テクスト基礎データの整理・TEIマークアップデータの作成（公開中の校訂文・現代語訳・英訳のデータ全般）</note>
+        </respStmt>
+        <respStmt>
+          <resp>マークアップ・データ処理自動化・データ管理・システム検証</resp>
+          <persName>戸村美月</persName>
+          <note>校訂文テクスト基礎データの整理・TEIマークアップデータの作成（公開中の校訂文・現代語訳・英訳のデータ全般）</note>
+        </respStmt>
+        <respStmt>
+          <resp>マークアップ・データ処理自動化</resp>
+          <persName ref="http://viaf.org/viaf/19166357045306640277">小風綾乃</persName>
+          <note>TEIファイルとIIIF画像の紐づけ作業・Pythonによる各種データ作成作業の自動化</note>
+        </respStmt>
+        <respStmt>
+          <resp>モデル設計・講習会実施</resp>
+          <persName ref="http://viaf.org/viaf/252742522">永崎研宣</persName>
+          <note>TEIマークアップのモデル検討・TEI講習会の実施</note>
+        </respStmt>
+        <respStmt>
+          <resp>プロジェクト旧リーダー・校訂・現代語訳</resp>
+          <persName ref="http://viaf.org/viaf/14726824">小倉慈司</persName>
+          <note>「古代の百科全書『延喜式』の多分野協働研究」（2016～2021）・「延喜式のデジタル技術による汎用化」（2022～）の責任者（2022～2024）、『延喜式』の書誌学的情報の検討、『延喜式』テクスト本文の校訂（巻5「斎宮寮」巻8「祝詞」巻9「神名上」巻10「神名下」巻17「内匠寮」）、『延喜式』テクストの現代語訳（巻9「神名上」巻10「神名下」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>プロジェクト旧リーダー</resp>
+          <persName ref="http://viaf.org/viaf/113471616">三上喜孝</persName>
+          <note>「延喜式のデジタル技術による汎用化」（2022～）の責任者（2025）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂</resp>
+          <persName
+            ref="http://viaf.org/viaf/29168734579865262687 http://viaf.org/viaf/20165392564921252049"
+            >井上正望</persName>
+          <note>『延喜式』テクスト本文の校訂（巻29「刑部省・判事・囚獄司」巻41「弾正台」巻42「左右京職・東西市司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・現代語訳</resp>
+          <persName>小川宏和</persName>
+          <note>『延喜式』テクスト本文の校訂（巻32「大膳職上」巻39「正親司・内膳司」）および現代語訳（巻39「内膳司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName>河合佐知子</persName>
+          <note>『延喜式』テクストの英訳（巻39「正親司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・現代語訳・語彙解説</resp>
+          <persName ref="http://viaf.org/viaf/33161816291427721819">清武雄二</persName>
+          <note>『延喜式』の書誌学的情報の検討、『延喜式』テクスト本文の校訂（巻24「主計寮上」）および現代語訳（巻24「主計寮上」巻32「大膳職上」巻39「内膳司」）・語彙解説の執筆</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂</resp>
+          <persName>小山大貴</persName>
+          <note>『延喜式』テクスト本文の校訂（巻36「主殿寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・現代語訳</resp>
+          <persName>古田一史</persName>
+          <note>『延喜式』テクスト本文の校訂（巻37「典薬寮」）および現代語訳（巻17「内匠寮」巻39「正親司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>現代語訳</resp>
+          <persName>堀部猛</persName>
+          <note>『延喜式』テクストの現代語訳（巻17「内匠寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・校訂管理・データ整理・システム検証</resp>
+          <persName ref="http://viaf.org/viaf/249148933791454302260">三輪仁美</persName>
+          <note>『延喜式』テクスト本文の校訂（巻14「縫殿寮」巻21「治部省・雅楽寮・玄蕃寮・諸陵寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName ref="http://viaf.org/viaf/186152636097020050077">山口えり</persName>
+          <note>『延喜式』テクストの英訳</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName>Alessandro Poletto</persName>
+          <note>『延喜式』テクストの英訳（巻37「典薬寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName>Emily Warren</persName>
+          <note>『延喜式』テクストの英訳（巻39「内膳司」）</note>
+        </respStmt>
+        <funder> 人間文化研究機構広領域連携型基幹研究プロジェクト「異分野融合による「総合書物学」の構築」歴博ユニット「古代の百科全書『延喜式』の多分野協働研究」（研究代表：小倉慈司） </funder>
+        <funder>
+          人間文化研究機構広領域連携型基幹研究プロジェクト「異分野融合による総合書物学の拡張的研究」歴博ユニット「延喜式のデジタル技術による汎用化」（研究代表：小倉慈司（2022～2024）、三上喜孝（2025）、神戸航介（2026～）） </funder>
+        <funder> 科研費基盤研究（B）「史料学的検討を重視した『延喜式』の基礎的研究」（研究代表：小倉慈司） </funder>
+        <funder> 科研費基盤研究（B）「格・式研究を踏まえた日本古代社会像の再構築」（研究代表：小倉慈司） </funder>
+        <funder> 学術変革領域研究（A）「歴史情報学の創成」（領域代表）内 計画研究「TEIを中心とした高度な歴史テキスト構築」（研究代表：小風尚樹） </funder>
+        <principal>後藤真</principal>
+      </titleStmt>
+      <publicationStmt>
+        <authority> 国立歴史民俗博物館 </authority>
+        <distributor> 国立歴史民俗博物館メタ資料学研究センター </distributor>
+        <publisher> 国立歴史民俗博物館メタ資料学研究センター </publisher>
+        <idno type="PID"/>
+        <availability status="free">
+          <p>本データは国立歴史民俗博物館の利用規定に基づき公開されています。</p>
+          <licence target="https://creativecommons.org/licenses/by/4.0/">この作品はクリエイティブ・コモンズ 表示 4.0 国際
+            ライセンス（CC BY 4.0）の下に提供されています。</licence>
+        </availability>
+        <date when="2020-03-31">31 March 2020</date>
+      </publicationStmt>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div ana="正親・内膳" n="39" type="巻" xml:id="volume39">
+        <div type="首題" xml:id="shudai39">
+          <p xml:id="shudai3901"> 延喜式巻第三十九〈正親 内膳〉 </p>
+        </div>
+        <div ana="正親" corresp="engishiki_v39.xml#protocol391 engishiki_v39_en.xml#protocol391"
+          n="39-1" type="式" xml:id="protocol391">
+          <div type="式題" xml:id="shikidai391">
+            <p xml:id="shikidai39101"> 正親司 </p>
+          </div>
+          <div ana="正親" corresp="engishiki_v39.xml#article391001 engishiki_v39_en.xml#article391001"
+            n="39-1.1" type="条" xml:id="article391001">
+            <head ana="諸王年満"/>
+            <note type="summary"> 衣替え手当ての受給年齢に達する皇族への支給開始手続きに関する規定 </note>
+            <p ana="項" corresp="engishiki_v39.xml#item39100101 engishiki_v39_en.xml#item39100101"
+              xml:id="item39100101"> 皇族の年齢が数えで十二歳に達したら、十二月に <ruby>
+                <rb> 京職 </rb>
+                <rt place="right"> きょうしき </rt>
+              </ruby> が <ruby>
+                <rb> 宮内省 </rb>
+                <rt place="right"> くないしょう </rt>
+              </ruby> に通知し、宮内省は京職の通知書類を <ruby>
+                <rb> 正親司 </rb>
+                <rt place="right"> せいしんし </rt>
+              </ruby> に下して正親司が保管する皇族の台帳と照合させよ。正親司はこの作業が終わったら通知書類を宮内省に送れ。翌年正月に <ruby>
+                <rb> 太政官 </rb>
+                <rt> だいじょうかん </rt>
+              </ruby> の通達を受領してから、衣替え手当ての支給を開始せよ。 </p>
+          </div>
+          <div ana="正親" corresp="engishiki_v39.xml#article391002 engishiki_v39_en.xml#article391002"
+            n="39-1.2" type="条" xml:id="article391002">
+            <head ana="王定"/>
+            <note type="summary"> 衣替え手当てを支給する皇族の定員に関する規定 </note>
+            <p ana="項" corresp="engishiki_v39.xml#item39100201 engishiki_v39_en.xml#item39100201"
+              xml:id="item39100201">
+              衣替え手当てを支給する皇族の定員は四二九人とし、死亡による欠員が出たら順次補え。ただし臣籍降下による欠員は代わりの者を補うことはせず、ただちに定員を削減せよ。 </p>
+          </div>
+          <div ana="正親" corresp="engishiki_v39.xml#article391005 engishiki_v39_en.xml#article391005"
+            n="39-1.5" type="条" xml:id="article391005">
+            <head ana="女王禄"/>
+            <note type="summary"> 正月八日に女性皇族への給与を支給する儀式の次第 </note>
+            <p ana="項" corresp="engishiki_v39.xml#item39100501 engishiki_v39_en.xml#item39100501"
+              xml:id="item39100501"> 正月八日に給与を女性皇族に支給せよ。担当官司は座を <ruby>
+                <rb> 紫宸殿 </rb>
+                <rt place="right"> ししんでん </rt>
+              </ruby> の南庭に設営し、仮設屋舎二棟を <ruby>
+                <rb> 安福殿 </rb>
+                <rt place="right"> あんぷくでん </rt>
+              </ruby> の前に立て、給付物を紫宸殿南庭に常設されている標識の南に積み、また紫宸殿上の設営にも奉仕せよ。天皇が紫宸殿に出御したら、 <ruby>
+                <rb> 内侍 </rb>
+                <rt place="right"> ないし </rt>
+              </ruby> は女官を率いて座に着け。 <ruby>
+                <rb> 正親司 </rb>
+                <rt place="right"> せいしんし </rt>
+              </ruby> の官人は対象の女性皇族を引率し <ruby>
+                <rb> 月華門 </rb>
+                <rt place="right"> げっかもん </rt>
+              </ruby> から参入せよ。女性皇族は仮設屋舎の座に着き〈年齢にかかわらず世代を順番の基準とする〉、次に正親司の官人はみなともに速やかに移動し安福殿前庭の座に着け。 <ruby>
+                <rb> 佑 </rb>
+                <rt place="right"> じょう </rt>
+              </ruby>
+              一人が名簿をとり、「某の親王の子孫」と唱えよ。該当の女性皇族は立ち上がり応答して、紫宸殿南庭の座に着け。着座し終えたら名簿をとり一人一人名を呼べ。呼ばれた女性皇族は応答し、進み出て給付物を受け取り退出せよ。以下の者も同様にせよ。その給付額は、人ごとに絹二疋、 <ruby>
+                <rb> 真綿 </rb>
+                <rt place="right"> まわた </rt>
+              </ruby> 六 <ruby>
+                <rb> 屯 </rb>
+                <rt place="right"> とん </rt>
+              </ruby> 〈十一月の <ruby>
+                <rb> 新嘗会 </rb>
+                <rt place="right"> しんじょうえ </rt>
+              </ruby> の下賜品も同様にする〉。 </p>
+          </div>
+        </div>
+        <div ana="内膳" corresp="engishiki_v39.xml#protocol392 engishiki_v39_en.xml#protocol392"
+          n="39-2" type="式" xml:id="protocol392">
+          <div type="式題" xml:id="shikidai392">
+            <p xml:id="shikidai39201"> 内膳司 </p>
+          </div>
+          <div ana="内膳"
+            corresp="engishiki_v39-2.xml#article392001 engishiki_v39-2_en.xml#article392001"
+            n="39-2.1" type="条" xml:id="article392001">
+            <head ana="春日春祭"/>
+            <note type="summary"> 春日祭に従事する内膳司官人等の着衣の材料とその手配等の規定 </note>
+            <p ana="項" corresp="engishiki_v39.xml#item39200101 engishiki_v39_en.xml#item39200101"
+              xml:id="item39200101"><ruby>
+                <rb> 春日祭 </rb>
+                <rt place="right"> かすがさい </rt>
+              </ruby> の春の祭 <lb/>
+              <ruby>
+                <rb> 絁 </rb>
+                <rt place="right"> あしぎぬ </rt>
+              </ruby> 一疋、 <ruby>
+                <rb> 真綿 </rb>
+                <rt place="right"> まわた </rt>
+              </ruby> 二 <ruby>
+                <rb> 屯 </rb>
+                <rt place="right"> とん </rt>
+              </ruby> 〈内膳司の官人一人分の位階ごとに決められた色の装束の材料〉、 <ruby>
+                <rb> 調布 </rb>
+                <rt place="right"> ちょうふ </rt>
+              </ruby> 四 <ruby>
+                <rb> 端 </rb>
+                <rt place="right"> たん </rt>
+              </ruby> 〈調理担当の膳部八人分が着用する <ruby>
+                <rb> 単 </rb>
+                <rt place="right"> ひとえ </rt>
+              </ruby> の上衣の材料、一人あたり二丈一尺〉、紅花一斤〈膳部の単の上衣を染める材料〉、紺色の布一端〈女性用務員が着用する <ruby>
+                <rb> 裳 </rb>
+                <rt place="right"> も </rt>
+              </ruby> の材料〉、 <ruby>
+                <rb> 商布 </rb>
+                <rt place="right"> しょうふ </rt>
+              </ruby> 六端〈四端は男性用務員と運搬人それぞれ二人が着用する単の上衣の材料、二 <ruby>
+                <rb> 段 </rb>
+                <rt place="right"> たん </rt>
+              </ruby> は膳部と女性用務員が用いる手ぬぐいの材料〉。 <lb/>
+              <seg rendition="#indent"> 以上の物品は事前に <ruby>
+                  <rb> 宮内省 </rb>
+                  <rt place="right"> くないしょう </rt>
+                </ruby> を通して申請し、 <ruby>
+                  <rb> 大蔵省 </rb>
+                  <rt place="right"> おおくらしょう </rt>
+                </ruby> より受け取れ〈ただし神への供物については <ruby>
+                  <rb> 神祇式 </rb>
+                  <rt place="right"> じんぎしき </rt>
+                </ruby> を参照〉。 <ruby>
+                  <rb> 内膳司 </rb>
+                  <rt place="right"> ないぜんし </rt>
+                </ruby> の官人は <ruby>
+                  <rb> 膳部 </rb>
+                  <rt place="right"> かしわで </rt>
+                </ruby> と男性用務員を引率して現地に向かい、職務を遂行せよ。秋の祭もこれに準じよ〈運搬人については状況に応じて宮内省に申請する〉。 </seg>
+            </p>
+          </div>
+          <div ana="内膳"
+            corresp="engishiki_v39-2.xml#article392002 engishiki_v39-2_en.xml#article392002"
+            n="39-2.2" type="条" xml:id="article392002">
+            <head ana="大原野祭"/>
+            <note type="summary"> 大原野祭で用いる物品とその手配等の規定 </note>
+            <p ana="項" corresp="engishiki_v39.xml#item39200201 engishiki_v39_en.xml#item39200201"
+              xml:id="item39200201">
+              <ruby>
+                <rb> 大原野祭 </rb>
+                <rt place="right"> おおはらのさい </rt>
+              </ruby>
+              <lb/>
+              <seg rendition="#indent"> 大原野祭で用いる物品とその手配等はすべて <ruby>
+                  <rb> 春日祭 </rb>
+                  <rt place="right"> かすがさい </rt>
+                </ruby> と同じにせよ。 </seg>
+            </p>
+          </div>
+        </div>
+        <div type="尾題" xml:id="bidai39">
+          <p xml:id="bidai3901"> 延喜式巻第三九 </p>
+        </div>
+        <div type="本奥書" xml:id="okugaki39">
+          <p xml:id="okugaki3901"/>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>

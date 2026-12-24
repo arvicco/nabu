@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?> <r id="kpvrus" xml:lang="kpv" version="1.8.12">
+<e>
+   <lg t1="Б" t2="О" t3="К" uri="2483-boksh-n" id="2483"><l>бокшӧн</l>
+       <l_var type="molodtsov-cyr">бокшӧн</l_var>
+   </lg>
+   <mg relId="0"> <sg><s s_type="see">бокша Ⅱ</s></sg>
+     <tg xml:lang="rus">
+       <t></t>
+     </tg>
+   </mg>
+   <mg relId="1">
+     <tg xml:lang="rus">
+       <t>накренившись</t>
+     </tg>
+     <xg>
+       <x>вертолёт бокшӧн лэччис</x>
+       <xt xml:lang="rus">вертолёт снижался накренившись</xt>
+     </xg>
+   </mg>
+   <mg relId="2">
+     <tg xml:lang="rus">
+       <t>набок</t>
+     </tg>
+     <xg>
+       <x>бокшӧн копыртіс юрсӧ</x>
+       <xt xml:lang="rus">склонил голову набок</xt>
+     </xg>
+   </mg>
+</e>
+</r> 

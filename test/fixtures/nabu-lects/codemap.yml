@@ -56,6 +56,16 @@ map:
   arm:     hy   # the 639-2/B bibliographic spelling (hye is the /T twin)
   oss:     os
   hau:     ha
+  tur:     tr   # 2026-12-24, with the tr anchor
+  # North Sámi is the one anchor the registry keys on its 639-3 code
+  # (sme, carrying wikt: se); the 639-1 spelling, which Wiktionary uses
+  # as its language code, folds onto it (2026-12-24)
+  se:      sme
+  # Wiktionary codes the whole Purépecha language pua; ISO 639-3 splits
+  # it into tsz and pua (Western Highland). The registry's tsz anchor
+  # names the whole language, so pua folds here under either reading —
+  # coarse for ISO's narrower pua (2026-12-24)
+  pua:     tsz
   wol:     wo
   swa:     sw
   kor:     ko
@@ -303,6 +313,9 @@ map:
   # Wiktionary's etymology-only Baltic German (parent de) onto de's
   # regional variety (2026-12-23; the grc-att shape)
   de-bal:  de/balt
+  # Wiktionary's etymology-only Early New High German (parent de,
+  # ancestor gmh) onto the de stage it names (2026-12-24)
+  de-ear:  de:early
 
   # Chinese: two stages and the register ISO coded as their sibling
   och:     zho:old
@@ -452,6 +465,17 @@ map:
   syd-pro:     syd:pro
   bnt-pro:     bnt:pro
   jpx-ryu-pro: jpx-ryu:pro
+  # 2026-12-24: the proto stages minted for the held Wiktionary
+  # etymology lines and the northern Peru wordlist
+  afa-pro:     afa:pro
+  sem-pro:     sem:pro
+  aav-pro:     aav:pro
+  # Proto-Mon-Khmer: Mon-Khmer is not a clade (Sidwell 2009), its proto
+  # is the family's own, and Wiktionary is merging mkh-pro into aav-pro
+  mkh-pro:     aav:pro
+  alg-pro:     alg:pro
+  awd-pro:     awd:pro
+  sai-bor-pro: sai-bor:pro
 
   # The script-suffix suite (P61): BCP-47-style tags whose script subtag
   # is used per the standard's own semantics -- it describes the CONTENT.

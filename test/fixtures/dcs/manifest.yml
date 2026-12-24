@@ -65,3 +65,9 @@ files:
     reason: copied whole from the canonical clone's working tree; a declared chapter file with no
       sentence block (the quarantine review 2026-11-13 header-only shape)
     canonical: "canonical/dcs/dcs/data/conllu/files/Bhāgavatapurāṇa/Bhāgavatapurāṇa-0088-BhāgPur, 4, 28-9000.conllu"
+  - path: "split-sentences/Nibandhasaṃgraha-0068-NiSaṃ zu Su, Sū., 1, 25.1-2544.conllu"
+    refetchable: false
+    provenance: local-trim
+    reason: copied whole from the canonical clone's working tree; a declared gold chapter whose
+      export splits sentences into several blocks under one sent_id (the 2026-12-24 split-sentence shape)
+    canonical: "canonical/dcs/dcs/data/conllu/files/Nibandhasaṃgraha/Nibandhasaṃgraha-0068-NiSaṃ zu Su, Sū., 1, 25.1-2544.conllu"

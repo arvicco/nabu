@@ -1,0 +1,46 @@
+{
+ "type": "metadata",
+ "project": "epsd2/admin/oakk",
+ "source": "http://oracc.org/epsd2/admin/oakk",
+ "license": "This data is released under the CC0 license",
+ "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "more-info": "http://oracc.org/doc/opendata/",
+ "UTC-timestamp": "2022-12-07T11:48:15",
+ "config": {
+  "pathname": "epsd2/admin/oakk",
+  "name": "CDLI/ePSD2 Old Akkadian Administrative Corpus",
+  "abbrev": "epsd2/admin/oakk",
+  "project-type": "corpus",
+  "blurb": "",
+  "public": "",
+  "options": {
+   "g2": "yes",
+   "v2": "yes",
+   "cbd-oid": "yes",
+   "json-mode": "manual",
+   "atf-flags": "8",
+   "build-approved-policy": "atf",
+   "catalog-build-policy": "auto",
+   "cbd-mode": "dynamic",
+   "%sux": ". epsd2/names epsd2/admin/names epsd2",
+   "cbd-no-harvest": "epsd2 epsd2/admin/ur3 epsd2/admin/names epsd2/names",
+   "sum-alias": "yes",
+   "fuzzy-alias": "yes",
+   "lem-simplify": "yes"
+  }
+ },
+ "formats": {
+  "atf": [
+   "P214726",
+   "P342652"
+  ],
+  "lem": [
+   "P214726",
+   "P342652"
+  ],
+  "xtf": [
+   "P214726",
+   "P342652"
+  ]
+ }
+}

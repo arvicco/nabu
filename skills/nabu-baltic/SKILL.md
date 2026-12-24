@@ -26,7 +26,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `agricola` | The Morpho-Syntactic Database of Mikael Agricola's Works (Turku and Kotus, via Kielipankki Korp) | research_private |
 | `digar-corpora` | DIGAR corpus of freely usable publications (National Library of Estonia) | attribution |
 | `erab` | ERAB — Eesti regilaulude andmebaas (the Estonian runosong database) | research_private |
-| `giellalt-dicts` | GiellaLT dictionaries — Livonian, Votic, Veps and Livvi (UiT Giellatekno/Divvun) | attribution |
+| `giellalt-dicts` | GiellaLT dictionaries — Livonian, Votic, Veps, Livvi, Komi, Udmurt, Erzya, Moksha, Mari and the Saami languages (UiT Giellatekno/Divvun) | attribution |
 | `liv4ever` | liv4ever — the Livonian parallel corpus (tartuNLP) | nc |
 | `senie` | SENIE — the Corpus of Early Written Latvian (AiLab IMCS UL / Latvian Language Institute, University of Latvia) | attribution |
 | `skvr` | SKVR — Suomen Kansan Vanhat Runot (the Old Poems of the Finnish People) | attribution |

@@ -9,7 +9,7 @@ wiktionary-hai:   # 02-sources row 644
                  # (dry parse 2026-12-23 of the hai split of the 2026-10-30
                  # extraction). Upstream advertises no per-language page (below
                  # kaikki's listing threshold).
-  # English Wiktionary's test_the_second_entry_reads_with_its_gloss entries
+  # English Wiktionary's Haida entries
   # (lang_code hai, stored hai): the library's first Haida dictionary rows: a
   # modern lexicon of the isolate of Haida Gwaii. Beside it: no Haida material
   # is held. The WiktionaryKaikki mold on the wiktextract route (the split of

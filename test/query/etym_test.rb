@@ -597,15 +597,18 @@ module Query
     # a half-composed name. (The original exemplar was got — minted by the
     # P59 ISO-parentage wave; fi stood in next and was minted by the
     # Baltic–Finnic–Basque package (fixture re-cut 2026-10-22); se
-    # (Northern Sami — outside every focus axis), the *raidō borrowing
-    # ráidu in the same gem-pro fixture entry, now stands in. If a future
-    # wave mints se too, pick the next honest miss from the entry.)
+    # (Northern Sami), the *raidō borrowing ráidu, stood in until the Sami
+    # anchors were minted (it resolves to sme). gmq-ogt (Old Gutnish) raiþ,
+    # in the same gem-pro fixture entry, is the one code there the registry
+    # mirror still lacks and now stands in. If a future wave mints it too,
+    # pick the next honest miss from the entry.)
     def test_result_lect_fields_are_nil_when_the_resolved_code_has_no_registry_entry
-      make_gold_passages(language: "se", lemma: "ráidu", form: "ráidu")
+      make_gold_passages(language: "gmq-ogt", lemma: "raiþ", form: "raiþ")
       rebuild!
-      raidu = etym_with_lects("ráidu", lang: "se").first
-      assert_nil raidu.matched_reflex.lect_id, "se is not a minted lects.yml anchor — an honest miss"
-      assert_nil raidu.matched_reflex.lect_name
+      raith = etym_with_lects("raiþ", lang: "gmq-ogt").first
+      refute_nil raith, "the gem-pro fixture entry names gmq-ogt raiþ as a reflex of *raidō"
+      assert_nil raith.matched_reflex.lect_id, "gmq-ogt is not a minted lects.yml anchor — an honest miss"
+      assert_nil raith.matched_reflex.lect_name
     end
   end
 end

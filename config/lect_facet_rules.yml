@@ -1223,6 +1223,22 @@ rules:
       "Central": "sel/cen"
       "Southern": "sel/sou"
 
+  # ── The Nivkh dialects (nabu-lects 2026-12-24 minted the three varieties
+  # a glossed Nivkh corpus names). The corpus labels each text's dialect in
+  # Russian: Амурский (Amur, 21 texts), Сахалинский (East Sakhalin, 11) and
+  # Шмидтовский (Schmidt, the North Sakhalin dialect, 2) — upstream's own
+  # metadata transcribed onto the registry's niv/amur, niv/sakh and
+  # niv/schm, whose notes name this corpus as their consumer.
+  - id: niv-dialect
+    tier: certain
+    sources: [nivkh-corpus]
+    code: niv
+    facet: dialect
+    map:
+      "Амурский": "niv/amur"
+      "Сахалинский": "niv/sakh"
+      "Шмидтовский": "niv/schm"
+
 # ── The dictionary SHELF grain (Nabu::LectShelfDates). Dictionary lect
 # resolution otherwise runs at (shelf language, source) grain only, so a
 # source holding shelves from several centuries cannot be staged by one

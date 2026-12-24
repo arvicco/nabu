@@ -259,7 +259,18 @@ composition sets; any other arg is refused naming the clash):
   (its annotation key path) with a bracketed `snippet` of it; `coverage`
   lists `{source, passages}` per indexed source. Composes with lang (the
   original's language)/license/limit. An unbuilt lane answers the build hint
-  (`rake index:translations`).
+  (`rake index:translations`). The same call searches the translations held
+  as SIBLING EDITIONS (`Query::SiblingTranslationSearch`, added 2026-12-24,
+  additive keys): `edition_matches` are the ORIGINAL passages each matching
+  translation line aligns to — the pairing nabu_show `parallel` draws — each
+  with `translation_urn`, `translation_language`, a bracketed `snippet` of
+  the line and `covers_first`/`covers_last` (the span of the original the
+  line covers; `covers_last` null when the bounded look-ahead was cut);
+  `edition_note` counts them; `edition_coverage` lists
+  `{source, translation_documents}` per searched source (the count only when
+  `lang` names the original's language). With the editions lane able to
+  answer, an unbuilt annotation lane is a present-only `lane_missing` note
+  beside the matches instead of the whole answer.
 - `annotations: true` (bump 2026-11-07) — `search --annotations`
   (`Query::AnnotationSearch`): `query` (words AND, "phrase", prefix*) over
   the searchable text layers declared per source in `Nabu::AnnotationKeys`

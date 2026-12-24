@@ -1,0 +1,55 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: meroitic-griffith
+# adapter_test is null: the rows are documented line trims.
+adapter_test: null
+retrieved: "2026-12-24"
+files:
+  - path: tree/mi1a/griffith_mi1a.jsonl
+    url: https://raw.githubusercontent.com/MikeKovetsky/meroitic/145af0836c071e7c9796d37d4b36add00d347c8a/data/expansion/griffith_mi1a.jsonl
+    whole: false
+    trim: the rows of Griffith nos. 3 and 6, verbatim
+  - path: tree/mi1b/griffith_mi1b.jsonl
+    url: https://raw.githubusercontent.com/MikeKovetsky/meroitic/145af0836c071e7c9796d37d4b36add00d347c8a/data/expansion/griffith_mi1b.jsonl
+    whole: false
+    trim: the row of no. 39, verbatim
+  - path: tree/mi2a/griffith_mi2a.jsonl
+    url: https://raw.githubusercontent.com/MikeKovetsky/meroitic/145af0836c071e7c9796d37d4b36add00d347c8a/data/expansion/griffith_mi2a.jsonl
+    whole: false
+    trim: the rows of REM 0091a and 0091c, verbatim
+  - path: tree/mi2b/griffith_mi2b.jsonl
+    url: https://raw.githubusercontent.com/MikeKovetsky/meroitic/145af0836c071e7c9796d37d4b36add00d347c8a/data/expansion/griffith_mi2b.jsonl
+    whole: false
+    trim: the rows of nos. 131 and 133 (site "Not stated"), verbatim
+  - path: tree/meroe/griffith_meroe.jsonl
+    url: https://raw.githubusercontent.com/MikeKovetsky/meroitic/145af0836c071e7c9796d37d4b36add00d347c8a/data/expansion/griffith_meroe.jsonl
+    whole: false
+    trim: the rows of nos. 23 and 24, verbatim
+  - path: tree/karanog/griffith_karanog.jsonl
+    url: https://raw.githubusercontent.com/MikeKovetsky/meroitic/145af0836c071e7c9796d37d4b36add00d347c8a/data/expansion/karanog/griffith_karanog.jsonl
+    whole: false
+    trim: the rows of Karanòg 1 and Shablûl 1, verbatim
+  - path: tree/jea4/griffith_jea4.jsonl
+    url: https://raw.githubusercontent.com/MikeKovetsky/meroitic/145af0836c071e7c9796d37d4b36add00d347c8a/data/expansion/jea/griffith_jea4.jsonl
+    whole: true
+  - path: tree/jea11/griffith_jea11.jsonl
+    url: https://raw.githubusercontent.com/MikeKovetsky/meroitic/145af0836c071e7c9796d37d4b36add00d347c8a/data/expansion/jea/griffith_jea11.jsonl
+    whole: false
+    trim: the rows of F.O. 1 and B.O. 1, verbatim
+  - path: tree/faras/griffith_faras.jsonl
+    url: https://raw.githubusercontent.com/MikeKovetsky/meroitic/145af0836c071e7c9796d37d4b36add00d347c8a/data/expansion/faras/griffith_faras.jsonl
+    whole: false
+    trim: the rows of Faras 1 and 44, verbatim
+  - path: tree/index/inscriptions.jsonl
+    url: https://raw.githubusercontent.com/MikeKovetsky/meroitic/145af0836c071e7c9796d37d4b36add00d347c8a/data/inscriptions.jsonl
+    whole: false
+    trim: >-
+      the 16 catalogue rows whose open reading is a fixture row, and the first row with no open
+      reading (REM 0047A), verbatim
+  - path: tree/licence/LICENSE-DATA.md
+    url: https://raw.githubusercontent.com/MikeKovetsky/meroitic/145af0836c071e7c9796d37d4b36add00d347c8a/LICENSE-DATA.md
+    whole: true
+  - path: tree/pilot/pilot.jsonl
+    url: https://raw.githubusercontent.com/MikeKovetsky/meroitic/145af0836c071e7c9796d37d4b36add00d347c8a/data/expansion/pilot.jsonl
+    whole: false
+    trim: its fifth row (Kar. 1, no FHN text) — the rejected grain's specimen

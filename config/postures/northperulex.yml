@@ -2,13 +2,11 @@ sources:
   northperulex:
     kind: {posture: unclassified, note: "a dictionary shelf — basic-vocabulary cognate sets;
         kind folds documents only"}
-    lect: {posture: pending, note: "candidate: a nabu-lects package minting the shelf language
-        sai (ISO 639-5, South American Indian languages) and the isolate anchors the members
-        name — ura Urarina, omu Omurano, ash Tequiraca (Aewa), auc Waorani, cbu
-        Candoshi-Shapra, myr Muniche, trr Taushiro, caz Canichana — beside the family members
-        (ame, rgr, boa, bmr, jeb, cbt, acu, hub, jiv, agr, oca, hto, huu, hux, yad, yme, tca,
-        anb, zro, iqu, arl). Until then the ISO codes ride bare, the six Glottocode-only rows
-        stay display-only and Proto-Bora-Muinane wears its namespaced code"}
+    lect: {posture: identity, note: "the members on their own codes, each a registry node since the
+        2026-12-24 northern Peru package: the ISO codes bare, the six Glottocode-only rows on
+        sai-coe, sai-and, hib, sai-peb, sai-yri and sai-bor-pro (→ sai-bor:pro) by the adapter's
+        varieties map. The shelf language sai (ISO 639-5, South American Indian languages) is
+        declared coarse: the registry does not mint it — a geographic collection, not a clade"}
     dating: {posture: undatable, note: "a reference dataset (NorthPeruLex) — no dates"}
     places: {posture: unplaced, note: "variety coordinates are doculect reference points, not
         findspots — no place claim at dictionary grain"}

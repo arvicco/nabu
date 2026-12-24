@@ -121,8 +121,8 @@ class LexibankDatasetsAltaicTest < Minitest::Test
     assert_equal %w[qwm qwm birla], [cuman.lang_code, cuman.language, cuman.word],
                  "upstream gives the Cuman row no code; its own name is ISO qwm"
     old_turkic = by_name(with)["Old Turkic"]
-    assert_equal %w[oui oui birle], [old_turkic.lang_code, old_turkic.language, old_turkic.word],
-                 "upstream's ISO rides verbatim"
+    assert_equal %w[otk otk birle], [old_turkic.lang_code, old_turkic.language, old_turkic.word],
+                 "upstream names the row Old Turkic (Clauson's pre-13th-century Turkic) over ISO oui"
     assert_includes with.body, "root: birle"
   end
 
@@ -155,7 +155,7 @@ class LexibankDatasetsAltaicTest < Minitest::Test
     with = set(Nabu::Adapters::Robbeetstriangulation, "3152")
     cuman = by_name(with)["CodexCumanicus"]
     assert_equal %w[qwm qwm birla], [cuman.lang_code, cuman.language, cuman.word]
-    assert_equal "oui", by_name(with)["OldTurkic"].language
+    assert_equal(%w[otk otk], by_name(with)["OldTurkic"].then { |r| [r.lang_code, r.language] })
   end
 
   # --- loader round trip -------------------------------------------------------------------

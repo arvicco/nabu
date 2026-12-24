@@ -1,0 +1,23 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md. Every file is whole, so the adapter
+# test re-runs against fresh copies.
+source: llyfr-ancr
+adapter_test: test/adapters/llyfr_ancr_test.rb
+retrieved: "2026-12-24"
+files:
+  - path: Luc1.txt
+    url: https://open.uni-marburg.de/server/api/core/bitstreams/b76da9ad-8671-446b-a97c-f84feaf48841/content
+    whole: true
+    trim: none
+  - path: Rhinweddau.txt
+    url: https://open.uni-marburg.de/server/api/core/bitstreams/b62437dc-81cb-43d7-98fd-cd8023cb6f42/content
+    whole: true
+    trim: none
+  - path: Trindod.txt
+    url: https://open.uni-marburg.de/server/api/core/bitstreams/70e3edf0-7398-4eb0-a6df-7ec54c165012/content
+    whole: true
+    trim: none
+  - path: readme_marburg.pdf
+    url: https://open.uni-marburg.de/server/api/core/bitstreams/a1f0f9c1-7f4c-4508-9e37-342988ce6502/content
+    whole: true
+    trim: none

@@ -14,16 +14,24 @@ per line (a word × part of speech × etymology section). The wiktextract
 module splits it by `lang_code`; this shelf reads the `hu` split as its
 ONE document (a dictionary shelf) and each record as an entry. Records of
 other languages are not this shelf's grain (they route to their own
-shelves or nowhere); there is no rejected grain inside the split.
+shelves or nowhere).
+
+Inside the split, one grain is REJECTED by rule: the form-of-only record
+(an inflected form whose every sense carries `form_of` → its lemma) —
+37,136 of the 78,895 Hungarian records. The shelf opts into the family's
+form-of rule, counts them as skipped by rule with one aggregated note and
+mints none. A record mixing lemma and form-of senses is kept whole.
 
 ## Cut
 
-2 complete JSONL lines, byte-verbatim in dump order: lines 65 and 141 of the
-`hu` split — the records whose `word` is mi · bakter, chosen by rule:
-the first record under 6,000 bytes with a gloss and an inherited, derived
-or borrowed etymon, and the first other record under 15,000 bytes with a
-worded descendant (a missing role falls back to the next glossed record
-under 6,000 bytes).
+3 complete JSONL lines, byte-verbatim in dump order: lines 65, 141 and 492
+of the `hu` split — the records whose `word` is mi · bakter · mik, chosen
+by rule: the first record under 6,000 bytes with a gloss and an inherited,
+derived or borrowed etymon, the first other record under 15,000 bytes with
+a worded descendant (a missing role falls back to the next glossed record
+under 6,000 bytes), and the first form-of-only record of the first lemma
+(`mik`, pronoun, "nominative plural of mi" — the rejected-grain specimen,
+added 2026-12-24).
 
 ## Refresh
 

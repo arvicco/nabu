@@ -54,5 +54,5 @@ Wright's `<foreign>` glosses inside his English prose are not taken.
   date to test the Seleucid and the Hijri conversions.
 - `data/tei/1145.xml` — London, BL, Add. 25876: the Syriac grammars in
   East Syriac (`syr-Syrn`) rubrics and incipits, and an addition quoting
-  Turkish in Syriac script (`tr-Syrn`) — skipped by rule, named.
+  Turkish in Syriac script (`tr-Syrn`) — taken as `ota-Syrc` (Ottoman Turkish in Syriac script; since 2026-12-24, skipped by rule before).
 - `data/tei/BL-data.xpr` — the rejected grain.

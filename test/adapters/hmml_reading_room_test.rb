@@ -115,6 +115,32 @@ module Adapters
       assert_equal "syc", doc(123_348).passages.first.language
     end
 
+    # Turkish items (the registry's tr node, 2026-12-24): Ottoman Turkish in
+    # Arabic script → ota, Turkish in Latin script → tr, and Turkish
+    # Garshuni by its part's date — wholly before the alphabet law of 1928
+    # Ottoman in Syriac script, wholly after it Turkish in Syriac script; a
+    # date straddling 1928 or none at all claims neither and skips by rule.
+    def test_turkish_items_take_ottoman_or_turkish_by_script_and_date
+      tag = ->(names, incipit, from = nil, to = nil) { Nabu::Adapters::HmmlReadingRoom.incipit_tag(names, incipit, from: from, to: to) }
+      garshuni = "ܒܝܠܡܙܡܝ ܣܢܙ ܐܝ"
+      assert_equal "ota-Syrc", tag.call(["Turkish Garshuni"], garshuni, 1849, 1849)
+      assert_equal "ota-Syrc", tag.call(["Turkish Garshuni"], garshuni, 1800, 1928)
+      assert_equal "tr-Syrc", tag.call(["Turkish Garshuni"], garshuni, 1949, 1949)
+      assert_nil tag.call(["Turkish Garshuni"], garshuni, 1900, 2000)
+      assert_nil tag.call(["Turkish Garshuni"], garshuni)
+      assert_equal "ota", tag.call(["Turkish (Ottoman)"], "قالق يا عزيز صوي سندن", 1719, 1719)
+      assert_equal "tr", tag.call(["Turkish"], "Bir varmış bir yokmuş", 1960, 1960)
+      assert_nil tag.call(["Turkish (Ottoman)", "French"], "Acte de Naissance & de Baptême", 1926, 1933)
+      assert_equal "syc", tag.call(["Syriac", "Turkish Garshuni"], garshuni, 1600, 1700), "the first mapped name wins"
+    end
+
+    def test_the_turkish_garshuni_tags_resolve_to_the_script_lects
+      rows = YAML.safe_load_file(File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_overrides.yml"))
+                 .dig("sources", "hmml-reading-room")
+      assert_equal "ota~syrc", rows.dig("ota-Syrc", "lect")
+      assert_equal "tr~syrc", rows.dig("tr-Syrc", "lect")
+    end
+
     def test_neo_aramaic_incipit_skips_by_rule_and_is_named
       d = doc(128_042)
       assert_equal %W[#{URN}:128042:1.1 #{URN}:128042:1.2], d.passages.map(&:urn)

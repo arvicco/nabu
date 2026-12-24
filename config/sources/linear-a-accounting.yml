@@ -1,0 +1,18 @@
+linear-a-accounting:
+  adapter: Nabu::Adapters::LinearAAccounting
+  adopted: "2026-12-24"
+  axes: [epigraphy, classical]
+  wired: true   # first sync verified 2026-12-24: 1,418 documents / 2,376 passages
+                 # (1,418 summaries + 958 claims), 6 rejected grains skipped by rule.
+                 # One sha256-pinned zip (445,382 bytes) from Zenodo record 25114361.
+  sync_policy: manual
+  # Gabriele Goi's accounting edition of the Linear A administrative
+  # documents, v0.3 (Zenodo 25114361, 2026-12-12; "a preview" by its own
+  # word): per document, the English accounting summary, the scholars'
+  # statements paraphrased with author and page (958), three typologies,
+  # the arithmetic check of every stated total under four sets of fraction
+  # values, the broken words. A source of its own, not a layer on sigla:
+  # only 585 of its 1,418 records find a held SigLA document (716 of
+  # sigla's 787 have a record); the GORILA siglum and face ids ride every
+  # record. LICENSE: the record's cc-by-4.0 (the SigLA-derived nc folder is
+  # not taken) → attribution.

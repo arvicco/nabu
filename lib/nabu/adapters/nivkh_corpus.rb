@@ -70,8 +70,9 @@ module Nabu
     # corpus writes a bare year, so every date is a one-year envelope with
     # the string as raw. genre: the corpus's Russian label as the genre
     # facet (folded in config/kind_map.yml). dialect (Amur, Sakhalin,
-    # Schmidt) rides metadata — the registry's niv carries no dialect
-    # varieties. No place fields.
+    # Schmidt) rides metadata and the dialect facet, which the niv-dialect
+    # rule (config/lect_facet_rules.yml) maps onto the registry's three
+    # Nivkh varieties. No place fields.
     class NivkhCorpus < Nabu::Adapter
       RELEASE_TAG = "data-v3"
       RELEASE_URL = "https://github.com/lunadunkel/NivkhCorpus/releases/download/#{RELEASE_TAG}/data.zip".freeze
@@ -210,7 +211,8 @@ module Nabu
                    .reject { |_key, value| value.nil? || value.empty? }
         date = date_for(header["date"].to_s.strip)
         meta["date"] = date if date
-        meta["facets"] = { "genre" => { "value" => meta["genre"] } } if meta["genre"]
+        facets = { "genre" => meta["genre"], "dialect" => meta["dialect"] }.compact
+        meta["facets"] = facets.transform_values { |value| { "value" => value } } unless facets.empty?
         meta
       end
 

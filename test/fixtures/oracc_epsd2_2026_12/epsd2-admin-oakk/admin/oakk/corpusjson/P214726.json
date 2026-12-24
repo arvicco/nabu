@@ -1,0 +1,311 @@
+{
+  "type": "cdl",
+  "project": "epsd2/admin/oakk",
+  "source": "http://oracc.org/epsd2/admin/oakk",
+  "license": "This data is released under the CC0 license",
+  "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "more-info": "http://oracc.org/doc/opendata/",
+  "UTC-timestamp": "2022-12-07T11:32:51",
+  "textid": "P214726",
+  "cdl": [
+    {
+      "node": "c",
+      "type": "text",
+      "id": "P214726.U0",
+      "cdl": [
+        {
+          "node": "d",
+          "subtype": "tablet",
+          "type": "object",
+          "ref": "P214726.x2421.1",
+          "label": "x2421"
+        },
+        {
+          "node": "d",
+          "subtype": "obverse",
+          "type": "surface",
+          "ref": "P214726.o.2",
+          "label": "o"
+        },
+        {
+          "node": "c",
+          "type": "discourse",
+          "subtype": "body",
+          "id": "P214726.U1",
+          "cdl": [
+            {
+              "node": "c",
+              "type": "sentence",
+              "implicit": "yes",
+              "id": "P214726.U2",
+              "label": "o 1 - o 5",
+              "cdl": [
+                {
+                  "node": "d",
+                  "type": "line-start",
+                  "ref": "P214726.3",
+                  "n": "1",
+                  "label": "o 1"
+                },
+                {
+                  "node": "l",
+                  "frag": "nig₂-ka₉",
+                  "id": "P214726.l0ea6c",
+                  "ref": "P214726.3.1",
+                  "inst": "niŋkas[account]",
+                  "sig": "@epsd2/admin/oakk%sux:nig₂-ka₉=niŋkas[account//account]N'N$niŋkas/niŋ₂-kas₇#~",
+                  "f": {
+                    "lang": "sux",
+                    "form": "nig₂-ka₉",
+                    "gdl": [
+                      {
+                        "v": "nig₂",
+                        "id": "P214726.3.1.0",
+                        "delim": "-"
+                      },
+                      {
+                        "v": "ka₉",
+                        "id": "P214726.3.1.1"
+                      }
+                    ],
+                    "cf": "niŋkas",
+                    "gw": "account",
+                    "sense": "account",
+                    "norm0": "niŋkas",
+                    "pos": "N",
+                    "epos": "N",
+                    "base": "niŋ₂-kas₇",
+                    "morph": "~"
+                  },
+                  "props": [
+                    {
+                      "name": "field",
+                      "group": "env",
+                      "ngram": "-1",
+                      "ref": "P214726.3.1"
+                    },
+                    {
+                      "name": "discourse",
+                      "group": "env",
+                      "value": "body",
+                      "ngram": "-1",
+                      "ref": "P214726.3.1"
+                    }
+                  ]
+                },
+                {
+                  "node": "d",
+                  "type": "line-start",
+                  "ref": "P214726.4",
+                  "n": "2",
+                  "label": "o 2"
+                },
+                {
+                  "node": "l",
+                  "frag": "udu",
+                  "id": "P214726.l0ea6d",
+                  "ref": "P214726.4.1",
+                  "inst": "udu[sheep]",
+                  "sig": "@epsd2/admin/oakk%sux:udu=udu[sheep//sheep]N'N$udu/udu#~",
+                  "f": {
+                    "lang": "sux",
+                    "form": "udu",
+                    "gdl": [
+                      {
+                        "v": "udu",
+                        "id": "P214726.4.1.0"
+                      }
+                    ],
+                    "cf": "udu",
+                    "gw": "sheep",
+                    "sense": "sheep",
+                    "norm0": "udu",
+                    "pos": "N",
+                    "epos": "N",
+                    "base": "udu",
+                    "morph": "~"
+                  },
+                  "props": [
+                    {
+                      "name": "field",
+                      "group": "env",
+                      "ngram": "-1",
+                      "ref": "P214726.4.1"
+                    },
+                    {
+                      "name": "discourse",
+                      "group": "env",
+                      "value": "body",
+                      "ngram": "-1",
+                      "ref": "P214726.4.1"
+                    }
+                  ]
+                },
+                {
+                  "node": "d",
+                  "type": "line-start",
+                  "ref": "P214726.5",
+                  "n": "3",
+                  "label": "o 3"
+                },
+                {
+                  "node": "l",
+                  "frag": "geštin",
+                  "id": "P214726.l0ea6e",
+                  "ref": "P214726.5.1",
+                  "inst": "ŋeštin[vine]",
+                  "sig": "@epsd2/admin/oakk%sux:geštin=ŋeštin[vine//vine, grapevine]N'N$ŋeštin/ŋeštin#~",
+                  "f": {
+                    "lang": "sux",
+                    "form": "geštin",
+                    "gdl": [
+                      {
+                        "v": "geštin",
+                        "id": "P214726.5.1.0"
+                      }
+                    ],
+                    "cf": "ŋeštin",
+                    "gw": "vine",
+                    "sense": "vine, grapevine",
+                    "norm0": "ŋeštin",
+                    "pos": "N",
+                    "epos": "N",
+                    "base": "ŋeštin",
+                    "morph": "~"
+                  },
+                  "props": [
+                    {
+                      "name": "field",
+                      "group": "env",
+                      "ngram": "-1",
+                      "ref": "P214726.5.1"
+                    },
+                    {
+                      "name": "discourse",
+                      "group": "env",
+                      "value": "body",
+                      "ngram": "-1",
+                      "ref": "P214726.5.1"
+                    }
+                  ]
+                },
+                {
+                  "node": "d",
+                  "type": "line-start",
+                  "ref": "P214726.6",
+                  "n": "4",
+                  "label": "o 4"
+                },
+                {
+                  "node": "l",
+                  "frag": "lal₃",
+                  "id": "P214726.l0ea6f",
+                  "ref": "P214726.6.1",
+                  "inst": "lal[syrup]",
+                  "sig": "@epsd2/admin/oakk%sux:lal₃=lal[syrup//syrup]N'N$lal/lal₃#~",
+                  "f": {
+                    "lang": "sux",
+                    "form": "lal₃",
+                    "gdl": [
+                      {
+                        "v": "lal₃",
+                        "id": "P214726.6.1.0"
+                      }
+                    ],
+                    "cf": "lal",
+                    "gw": "syrup",
+                    "sense": "syrup",
+                    "norm0": "lal",
+                    "pos": "N",
+                    "epos": "N",
+                    "base": "lal₃",
+                    "morph": "~"
+                  },
+                  "props": [
+                    {
+                      "name": "field",
+                      "group": "env",
+                      "ngram": "-1",
+                      "ref": "P214726.6.1"
+                    },
+                    {
+                      "name": "discourse",
+                      "group": "env",
+                      "value": "body",
+                      "ngram": "-1",
+                      "ref": "P214726.6.1"
+                    }
+                  ]
+                },
+                {
+                  "node": "d",
+                  "type": "line-start",
+                  "ref": "P214726.7",
+                  "n": "5",
+                  "label": "o 5"
+                },
+                {
+                  "node": "l",
+                  "frag": "ku₆",
+                  "id": "P214726.l0ea70",
+                  "ref": "P214726.7.1",
+                  "inst": "kud[fish]",
+                  "sig": "@epsd2/admin/oakk%sux:ku₆=kud[fish//fish]N'N$kud/ku₆#~",
+                  "f": {
+                    "lang": "sux",
+                    "form": "ku₆",
+                    "gdl": [
+                      {
+                        "v": "ku₆",
+                        "id": "P214726.7.1.0"
+                      }
+                    ],
+                    "cf": "kud",
+                    "gw": "fish",
+                    "sense": "fish",
+                    "norm0": "kud",
+                    "pos": "N",
+                    "epos": "N",
+                    "base": "ku₆",
+                    "morph": "~"
+                  },
+                  "props": [
+                    {
+                      "name": "field",
+                      "group": "env",
+                      "ngram": "-1",
+                      "ref": "P214726.7.1"
+                    },
+                    {
+                      "name": "discourse",
+                      "group": "env",
+                      "value": "body",
+                      "ngram": "-1",
+                      "ref": "P214726.7.1"
+                    }
+                  ]
+                },
+                {
+                  "node": "d",
+                  "subtype": "reverse",
+                  "type": "surface",
+                  "ref": "P214726.r.8",
+                  "label": "r"
+                },
+                {
+                  "node": "d",
+                  "type": "nonx",
+                  "ref": "P214726.9",
+                  "strict": "1",
+                  "extent": "n",
+                  "scope": "space",
+                  "state": "blank"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

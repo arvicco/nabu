@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "sentence_lines_parser"
+require_relative "source_read"
 require_relative "../fetch/zip_fetch"
 
 module Nabu
@@ -38,10 +39,10 @@ module Nabu
     #       per line by HistCorp's UDPipe run: derived from txt, a
     #       discovery skip by rule.
     #   anno/<date>-<sigle>_conll.txt  5 — CoNLL-U lemma/POS/morphology
-    #       for five codices, segmented into ~3x more sentences than the
-    #       txt lines (Könyvecse: 1,811 vs 575), so it does not align to
-    #       the passages; a discovery skip by rule (the lemma layer rides
-    #       the Old Hungarian Corpus's per-text tsv instead, declared).
+    #       for five codices (JokK, MunchK, FestK, GuaryK, Könyvecse),
+    #       segmented into clauses (~3x the txt lines: Könyvecse 1,811 vs
+    #       575). A LAYER of its codex (annotation "tokens"), aligned to
+    #       the lines by form — see "The lemma layer" below.
     #   norm/experiments/  21 — HistCorp's spelling-normalization
     #       train/dev/test splits (Pettersson et al. 2014): an NLP
     #       experiment set, not text; skipped by rule.
@@ -52,8 +53,11 @@ module Nabu
     # codex corpus (the readme's 50 is not reproduced by any grain of the
     # zip); the 47 headers' word counts sum to exactly 2,217,071. Dry
     # parse of the whole zip 2026-12-23: 47 documents / 301,647 passages,
-    # 13,985 carrying the normalized layer (11 codices), 0 errors; 73
-    # rule skips (47 tok, 5 anno, 21 experiments), 0 unrecognized.
+    # 13,985 carrying the normalized layer (11 codices), 0 errors; 68
+    # rule skips (47 tok, 21 experiments), 0 unrecognized. With the lemma
+    # layer (dry parse 2026-12-24): 8,693 passages of the five anno
+    # codices carry 144,152 tokens, 141,907 of them lemmatized; all five
+    # align completely.
     #
     # == Identity
     #
@@ -86,6 +90,22 @@ module Nabu
     # normalization to its neighbour is worse than none; the document
     # records "normalized_skipped" with both counts.
     #
+    # == The lemma layer
+    #
+    # Each anno token (form, lemma, UPOS, the project's own tag as xpos,
+    # UD features; HEAD/DEPREL are "_" throughout, so no tree) rides the
+    # txt line its form falls in: both sides are compared as one
+    # whitespace-free character stream ("el_mennÿetek" = "el mennÿetek"),
+    # stepping over brace groups the anno lacks (folio loci, the Munich
+    # Codex's {ó9vb}). The editors' supplied punctuation (form "_", lemma
+    # "," "." …) is not text and is dropped. One token that fails to match
+    # drops the codex's whole layer, recorded as "lemma_layer_skipped".
+    # Tier: the corpus describes lemma and analysis as "based on
+    # disambiguated morphological analysis", the analysis automatic and
+    # the disambiguation "semi-automatic" (omagyarkorpusz.nytud.hu/
+    # en-descr.html, read 2026-12-24); no hand check is stated → the
+    # registry row declares lemma_tier silver.
+    #
     # == Axes
     #
     # Date: the header's printedDate (the manuscript's date as the project
@@ -115,12 +135,23 @@ module Nabu
       TXT_SUFFIX = "_orig.txt"
       NORM_SUFFIX = "_norm.txt"
 
+      ANNO_DIR = File.join("HGDS", "anno")
+      ANNO_SUFFIX = "_conll.txt"
+
       # The grains read for nothing, each a counted discovery skip.
       SKIPPED_GRAINS = {
         File.join("HGDS", "tok", "*") => "tok — the txt re-cut one token per line (derived)",
-        File.join("HGDS", "anno", "*") => "anno — CoNLL-U for five codices, not aligned to the sentences",
         File.join("HGDS", "norm", "experiments", "*") => "norm/experiments — normalization train/dev/test splits"
       }.freeze
+
+      # The anno columns carried per token (CoNLL-U ID/HEAD/DEPREL/DEPS/MISC
+      # are "_" on every row of the five files — no tree to carry).
+      ANNO_KEYS = { 1 => "form", 2 => "lemma", 3 => "upos", 4 => "xpos", 5 => "feats" }.freeze
+
+      # A brace group the project's transcription carries and the anno does
+      # not: folio loci ({12r}) and the Munich Codex's other marks ({ó9vb},
+      # {,}, {i}). Stepped over only where the anno's next form fails to match.
+      BRACE_GROUP = /\A\{[^{}]*\}/
 
       # file stem: "<date>-<sigle>_orig.txt"; the sigle is the last
       # hyphen-free run (dates carry hyphens: "1492-1494-FestK").
@@ -232,10 +263,11 @@ module Nabu
         sigle = document_ref.metadata.fetch("sigle") { STEM.match(stem)[:sigle] }
         header, sentences = read(document_ref.path)
         normalized, norm_note = normalized_layer(document_ref.path, stem, sentences.size)
+        tokens, lemma_note = lemma_layer(document_ref.path, stem, sentences)
         document = Nabu::Document.new(
           urn: document_ref.id, language: LANGUAGE, canonical_path: document_ref.path,
           title: TITLE_ERRATA.fetch(sigle, header["title"] || sigle),
-          metadata: metadata_for(header, sigle, stem, norm_note)
+          metadata: metadata_for(header, sigle, stem, norm_note).merge(lemma_note || {})
         )
         locus = nil
         sentences.each_with_index do |(number, text), index|
@@ -247,6 +279,7 @@ module Nabu
           annotations["folio_breaks"] = breaks unless breaks.empty?
           # a normalized Latin rubric is a bare "." — no letter, no layer
           annotations["normalized"] = normalized[index] if normalized&.[](index)&.match?(/\p{L}/)
+          annotations["tokens"] = tokens[index] if tokens && !tokens[index].empty?
           locus = loci.last || locus
           document << Nabu::Passage.new(urn: "#{document_ref.id}:#{number}", language: LANGUAGE,
                                         text: Normalize.nfc(text.strip), sequence: index,
@@ -292,6 +325,77 @@ module Nabu
 
         [norm.map { |_number, text| Normalize.nfc(text.strip) }, nil]
       end
+
+      # [per-sentence token lists or nil, the document metadata note or nil].
+      # The anno file's own sentences are clause-sized (about three to a txt
+      # line), so its tokens are aligned to the txt lines by their forms:
+      # both sides are walked as one whitespace-free character stream and
+      # each token rides the line its first character falls in. Editor-
+      # supplied punctuation (form "_") is not text and is dropped; a brace
+      # group the anno lacks is stepped over. Any token that fails to match
+      # drops the whole layer for the codex (a misattached lemma is worse
+      # than none) and the note says so.
+      def lemma_layer(txt_path, stem, sentences)
+        anno_path = File.join(File.dirname(txt_path), "..", "anno", "#{stem}#{ANNO_SUFFIX}")
+        return [nil, nil] unless File.file?(anno_path)
+
+        file = File.join(ANNO_DIR, "#{stem}#{ANNO_SUFFIX}")
+        tokens = align_anno(anno_tokens(anno_path), sentences)
+        unless tokens
+          return [nil, { "lemma_layer_skipped" => {
+            "file" => file, "reason" => "the anno forms do not align with the txt lines — the layer would misattach"
+          } }]
+        end
+
+        count = tokens.sum(&:size)
+        lemmas = tokens.sum { |line| line.count { |token| token.key?("lemma") } }
+        [tokens, { "lemma_layer" => { "file" => file, "tokens" => count, "lemmas" => lemmas } }]
+      end
+
+      def anno_tokens(path)
+        out = []
+        SourceRead.utf8_lines(path, label: "hgds anno") do |line|
+          next if line.start_with?("#") || line.strip.empty?
+
+          columns = line.chomp.split("\t")
+          next if columns[1].nil? || columns[1] == "_"
+
+          out << ANNO_KEYS.each_with_object({}) do |(index, key), token|
+            value = columns[index]
+            token[key] = Normalize.nfc(value) unless value.nil? || value.empty? || value == "_"
+          end
+        end
+        out
+      end
+
+      # [[token, …] per sentence] or nil when any token fails to match.
+      def align_anno(tokens, sentences)
+        stream = +""
+        owner = []
+        sentences.each_with_index do |(_number, text), index|
+          key = align_key(Normalize.nfc(text))
+          stream << key
+          owner.concat([index] * key.size)
+        end
+        lines = Array.new(sentences.size) { [] }
+        pos = 0
+        tokens.each do |token|
+          key = align_key(token["form"])
+          return nil if key.empty?
+
+          while stream[pos, key.size] != key && (brace = BRACE_GROUP.match(stream[pos, 64]))
+            pos += brace[0].size
+          end
+          return nil unless stream[pos, key.size] == key
+
+          lines[owner[pos]] << token
+          pos += key.size
+        end
+        # every letter of the codex accounted for (only brace groups may remain)
+        stream[pos..].gsub(/\{[^{}]*\}/, "").empty? ? lines : nil
+      end
+
+      def align_key(text) = text.gsub(/[\s_]/, "")
 
       def metadata_for(header, sigle, stem, norm_note)
         meta = { "sigle" => sigle, "file_stem" => stem }

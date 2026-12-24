@@ -45,9 +45,13 @@ module Nabu
     #
     # - Syriac-script quotations only (syc, and Garshuni as ara-Syrc). The
     #   Arabic-, Greek- and Armenian-script quotations the records carry
-    #   are not taken; Turkish in Syriac script (tr-Syrc, tr-Syrn) and the
+    #   are not taken; Turkish in Syriac script (tr-Syrc, tr-Syrn) is
+    #   taken as ota-Syrc (Ottoman: Wright's holdings predate 1928); the
     #   other tags without a registry node skip by rule, named per
-    #   document.
+    #   document. One Turkish note (Add. 18,714, record 1115) is tagged
+    #   tr-Syrc upstream but written in Arabic script, nested inside a
+    #   Garshuni quotation: it rides that quotation's text (an upstream
+    #   note).
     # - Wright's short Syriac glosses inside his English prose (<foreign>)
     #   are not quotations and are not taken.
     # - Only origDate dates the document; the dates inside hand

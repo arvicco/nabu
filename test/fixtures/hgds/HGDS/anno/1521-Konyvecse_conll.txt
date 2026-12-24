@@ -58,3 +58,67 @@
 1	elso̗	egy	ADJ	Q.Ord	Case=Nom|Degree=Pos|NumType=Ord|Number=Sing	_	_	_	_
 2	Capitulum	kapitulum	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
 
+1	En	én	PRON	N:Pro.S1	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+2	valaztalak	választ	VERB	V.S1.Obj2	Definite=2|Mood=Ind|Number=Sing|Person=1|Tense=Pres|Voice=Act	_	_	_	_
+3	tẃto̗keth	ti	PRON	N:Pro.P2.Acc	Case=Acc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+4	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	es	és	CONJ	C	_	_	_	_	_
+2	zerzelek	szerez	VERB	V.S1.Obj2	Definite=2|Mood=Ind|Number=Sing|Person=1|Tense=Pres|Voice=Act	_	_	_	_
+3	tẃto̗keth	ti	PRON	N:Pro.P2.Acc	Case=Acc|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+4	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	hoǵh	hogy	SCONJ	C	_	_	_	_	_
+2	el_mennÿetek	elmegy	VERB	VPfx.V.Subj.P2	Definite=Indef|Mood=Imp|Number=Plur|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+3	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	es	és	CONJ	C	_	_	_	_	_
+2	gÿẃmo̗lćz(e)o̗th	gyümölcs	NOUN	N.Acc	Case=Acc|Number=Sing	_	_	_	_
+3	hozÿatok	hoz	VERB	V.Subj.P2	Definite=Indef|Mood=Imp|Number=Plur|Person=2|Tense=Pres|Voice=Act	_	_	_	_
+4	_	,	PUNCT	PUNCT	_	_	_	_	_
+
+1	es	és	CONJ	C	_	_	_	_	_
+2	az	az	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+3	tẃ	ti	PRON	N:Pro.P2.Nom_gen	Case=Nom|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+4	gÿẃmo̗lćzo̗to̗k	gyümölcs	NOUN	N.PxP2	Case=Nom|Number=Sing|Number[psor]=Plur|Person[psor]=2	_	_	_	_
+5	megh_maraggÿon	megmarad	VERB	VPfx.V.Subj.S3	Definite=Indef|Mood=Imp|Number=Sing|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+6	:	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	Ez	ez	DET	Det:Pro	PronType=Dem|_	_	_	_	_
+2	aldot	áldott	ADJ	Adj	Case=Nom|Degree=Pos|Number=Sing	_	_	_	_
+3	zenth	szent	ADJ	Adj	Case=Nom|Degree=Pos|Number=Sing	_	_	_	_
+4	ÿgeek	ige	NOUN	N.Pl	Case=Nom|Number=Plur	_	_	_	_
+5	megh	meg	ADP	VPfx	_	_	_	_	_
+6	vadnak	van	VERB	V.P3	Definite=Indef|Mood=Ind|Number=Plur|Person=3|Tense=Pres|Voice=Act	_	_	_	_
+7	ÿrwan	írván	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+8	zent	Szent	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+9	ÿanos	János	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+10	ewangelÿstanak	evangélista	NOUN	N.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+11	ewangelÿomÿ	evangéliumi	ADJ	Adj	Case=Nom|Degree=Pos|Number=Sing	_	_	_	_
+12	ko̗ńwenek	könyv	NOUN	N.PxS3.Dat_gen	Case=Dat|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+13	tÿzen_o̗to̗d	tizenöt	ADJ	Q.Ord=Vd	Case=Nom|Degree=Pos|NumType=Ord|Number=Sing	_	_	_	_
+14	rezeben	rész	NOUN	N.PxS3.Ine	Case=Ine|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+15	:	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	monda	mond	VERB	V.Ipf.S3.Def	Definite=Def|Mood=Ind|Number=Sing|Person=3|Tense=Imp|Voice=Act	_	_	_	_
+2	vrunk	Úr	PROPN	N:P.PxP1	Case=Nom|Number=Sing|Number[psor]=Plur|Person[psor]=1	_	_	_	_
+3	ÿesus	Jézus	PROPN	N:P	Case=Nom|Number=Sing	_	_	_	_
+4	az	az	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+5	o̗	ő	PRON	N:Pro.S3	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+6	zereto̗	szeret	ADJ	V.PartPrs	Case=Nom|Degree=Pos|Number=Sing|VerbForm=Part:Pres	_	_	_	_
+7	baratÿnak	barát	NOUN	N.PxS3.Pl=i.Dat	Case=Dat|Number=Plur|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+8	az	az	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+9	zenth	szent	ADJ	Adj	Case=Nom|Degree=Pos|Number=Sing	_	_	_	_
+10	apostoloknak	apostol	NOUN	N.Pl.Dat	Case=Dat|Number=Plur	_	_	_	_
+11	ÿelentwen	jelentvén	ADV	V.PartAdv=vÁn	VerbForm=Trans	_	_	_	_
+12	az	az	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+13	o̗	ő	PRON	N:Pro.S3.Nom_gen	Case=Nom|Number=Sing|Person=3|PronType=Prs	_	_	_	_
+14	naǵh	nagy	ADJ	Adj	Case=Nom|Degree=Pos|Number=Sing	_	_	_	_
+15	meltosagokath	méltóság	NOUN	N.PxP3.Acc	Case=Acc|Number=Sing|Number[psor]=Plur|Person[psor]=3	_	_	_	_
+16	:	_	X	_	_	_	_	_	_
+17	es	és	CONJ	C	_	_	_	_	_
+18	malaztÿok-@@nak	malaszt	NOUN	N.PxP3.Dat_gen	Case=Dat|Number=Sing|Number[psor]=Plur|Person[psor]=3	_	_	_	_
+19	to̗kelletes	tökéletes	ADJ	Adj	Case=Nom|Degree=Pos|Number=Sing	_	_	_	_
+20	voltath	volta	NOUN	N.PxS3.Acc	Case=Acc|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+21	:	.	PUNCT	PUNCT	_	_	_	_	_
+

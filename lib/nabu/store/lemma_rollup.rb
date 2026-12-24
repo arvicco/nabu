@@ -99,7 +99,7 @@ module Nabu
       # The insert column lists, in projection order (named, never read off
       # the dataset — Dataset#columns would execute the grouped query).
       COLUMNS = {
-        LEMMA_TABLE => %i[lemma language century basis stage grade source_id occurrences documents
+        LEMMA_TABLE => %i[lemma language century basis stage grade source_id layer_source_id occurrences documents
                           occurrences_once documents_once tokens],
         CURVE_TABLE => %i[language century basis source_id documents passages],
         MIX_TABLE => %i[document_id source_id urn languages language_count switches]
@@ -213,6 +213,7 @@ module Nabu
         rollup = rollup.where(source_id: source_id) if source_id
         once = lemma_columns(catalog).include?(:occurrences_once)
         keys = %i[language century basis stage grade source_id]
+        keys << :layer_source_id if layered?(catalog, DENOMINATOR_TABLE)
         dataset = rollup.group(*keys).select(*keys, Sequel.function(:sum, :occurrences).as(:attestations))
         columns = keys + [:attestations]
         if once
@@ -346,6 +347,12 @@ module Nabu
           keys << stage_expression(lemmas, documents).as(:stage)
         end
         keys += [lemmas[:tier].as(:grade), documents[:source_id]]
+        # The asserting layer (migration 069; Store::LemmaLayers): NULL for
+        # the passage's own rows, and on an index built before the column.
+        if layered?(catalog, LEMMA_TABLE)
+          keys << (lemma_layers?(catalog) ? lemmas[LemmaLayers::COLUMN] : Sequel.cast(nil, Integer))
+                  .as(:layer_source_id)
+        end
         grouped = ds.where(lemmas[:tier] => GRADES, passages[:withdrawn] => false, documents[:withdrawn] => false)
                     .group(*keys.map { |key| key.is_a?(Sequel::SQL::AliasedExpression) ? key.expression : key })
                     .select(*keys, Sequel.function(:count).*.as(:occurrences),
@@ -371,6 +378,17 @@ module Nabu
       def complete_sum(column)
         complete = { Sequel.function(:count, column) => Sequel.function(:count).* }
         Sequel.case([[complete, Sequel.function(:sum, column)]], nil)
+      end
+
+      # The layer column arrives on lemma_rollup/lemma_denominators with
+      # migration 069.
+      def layered?(catalog, table)
+        catalog.schema(table).any? { |column, _| column == :layer_source_id }
+      end
+
+      # Whether the attached lemma index carries the layer column.
+      def lemma_layers?(catalog)
+        catalog[Sequel[FULLTEXT_ALIAS][Indexer::LEMMA_TABLE]].columns.include?(LemmaLayers::COLUMN)
       end
 
       # The tokens column arrives on lemma_rollup with migration 068.
@@ -401,6 +419,7 @@ module Nabu
         columns -= %i[occurrences_once documents_once] unless SameSentenceLinks.available?(catalog)
         columns -= [:stage] unless staged?(catalog)
         columns -= [:tokens] unless tokened?(catalog)
+        columns -= [:layer_source_id] unless layered?(catalog, LEMMA_TABLE)
         columns
       end
 
@@ -522,7 +541,7 @@ module Nabu
                            :curve_dataset, :lemma_dataset, :lemma_columns, :live_passages, :with_dates, :replace!,
                            :replace_lemmas!, :attachable?, :lemma_source?, :require_v2_attached_lemmas!, :clock,
                            :replace_denominators!, :stage_expression, :staged?, :stage_documents!,
-                           :complete_sum, :tokened?, :lemma_tokens?
+                           :complete_sum, :tokened?, :lemma_tokens?, :layered?, :lemma_layers?
     end
   end
 end

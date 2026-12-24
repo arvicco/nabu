@@ -1,0 +1,19 @@
+sources:
+  engishiki:
+    # kind: machine-postured — config/kind_map.yml source_kind legal/law.
+    lect: {posture: codemap, note: "lzh → zho/lit: the critical text is kanbun, Literary Chinese as the Heian
+        court wrote it (the register the hanmun and kanripo shelves ride). The registry has no node for
+        Literary Chinese written in Japan, nor a stage to compose with it — named, not minted. The -ja
+        translation is Modern Japanese (bare jpn: a translation carries no date to stage by), the -en
+        translation English"}
+    dating: {posture: dated, note: "each book of the critical text by the compilation, 905–927 (ordered in
+        Engi 5, presented in Enchō 5 by Fujiwara no Tadahira), class composition — the code as a made
+        work, not each article's older law; the promulgation of 967 is noted in the raw. Translations
+        carry no date"}
+    places: {posture: unplaced, note: "a code of the court at Heian-kyō, with no findspot or place of
+        writing in the files. The <placeName> tags (provinces, districts, stations; 95 in book 39, 209
+        in book 24) ride a per-passage 'places' annotation keyed by the place register's id, projected
+        as the passage place facet — mentions, never a document place (the hachidaishu precedent)"}
+    script: {posture: implied, note: "the critical text in kanji with the interlinear notes in 〈 〉 as the
+        edition prints them; the Japanese translation in kanji-kana with its ruby readings riding as an
+        annotation"}

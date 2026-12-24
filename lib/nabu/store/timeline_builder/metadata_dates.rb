@@ -97,6 +97,9 @@ module Nabu
           #                       and the translation rows when it carries them (owner-ruled
           #                       2026-11-03: a translation rows when it is the work's only
           #                       held document; TRANSLATION_ROWS below)
+          "alim" => :structured, # a charter's own year / year pair (no class); a work's
+          #                        century envelope (class composition); place = the
+          #                        charter's place of issue verbatim ("Avellino (AV)")
           "analecta-hymnica" => :structured, # each volume's print year, class "edition" (the hymns
           #                                    are medieval; the imprint rides "imprint" — no place)
           "aozora" => :structured, # the index's 初出 first publication (class composition),
@@ -192,6 +195,9 @@ module Nabu
           "cometa" => :structured, # each manuscript's copying date as its holding library's
           #                          catalogue words it (no class); orig_place where the
           #                          catalogue states an origin (6 of 17)
+          "cremma-medieval" => :structured, # each manuscript's copying century from the
+          #                                   repository's corpus table (no class); the
+          #                                   holding library rides metadata only — no place
           "corpus-coranicum" => :work_era, # the Qurʾān's attributed proclamation era, 610–632
           #                                  (config/work_eras.yml, keyed on metadata "work");
           #                                  the 1924 edition_year is edition-class, not rowed
@@ -296,6 +302,9 @@ module Nabu
           #                                        translation's text (no class); no place claim
           "eltec-srp" => :structured, # P117-2: the firstEdition's typed years, place
           #                             = its pubPlace (publication place)
+          "engishiki" => :structured, # each book's composition, the compilation ordered in Engi 5
+          #                             (905) and presented in Enchō 5 (927), class composition;
+          #                             no place
           "ennius" => :structured, # every fragment's author, Ennius (239–169 BCE) — his life
           #                          as the works' composition envelope (class composition)
           "emmo" => :structured, # the Folger catalogue's per-manuscript date (class
@@ -313,6 +322,8 @@ module Nabu
           "etcbc-targum" => :place_only, # P153: the Genizah texts' findspot ("Cairo Genizah");
           #                                no date field upstream (edition years ride
           #                                base_edition, never a date)
+          "etrulab" => :place_only, # no date upstream ("Not specified" on every record); place =
+          #                           the origPlace find region as the record states it
           "evans-tcp" => :structured, # the BIBLFULL imprint envelope (the eebo-tcp lane)
           "extrabiblical" => :work_era, # each ETCBC book's attributed era (config/work_eras.yml,
           #                               keyed on metadata "book"); place = the find-site hash
@@ -351,6 +362,8 @@ module Nabu
           "gu-wikisource" => :edition_year_text, # P120-3: the scan Index's verbatim
           #                                         વર્ષ= print year (date_class edition)
           "guaman-poma" => :structured,
+          "gutorglyn" => :structured, # the editors' Date note per poem: its fifteenth-century
+          #                             years as the envelope, class composition; no place claim
           "hachidaishu" => :work_era, # each imperial anthology's compilation, from the order to
           #                             the presentation (config/work_eras.yml, keyed on metadata
           #                             "anthology"); the poems inside are older — the anthology's
@@ -445,6 +458,8 @@ module Nabu
           "llct1" => :structured, # P164: every charter's own year (714–869) — an
           #                         original's artifact year (no class), a copy's act year
           #                         (class composition); place = the place of issue verbatim
+          "llyfr-ancr" => :structured, # the manuscript's colophon year 1346 on every text (the
+          #                              copy, no class); place = Llanddewi Brefi, its place of writing
           "lnb-newspapers" => :structured, # the issue's year from its file name (no class — the
           #                                  print IS the publication; the archive names no day);
           #                                  place = the header's publicationPlace (Riga, Libau)
@@ -478,6 +493,8 @@ module Nabu
           #                        admits no reprints), one-year envelope, no class; no place
           #                        column (the publisher rides raw)
           "menota" => :structured,
+          "meroitic-griffith" => :place_only, # Griffith's site for each inscription, verbatim;
+          #                                     upstream carries no date
           "mhdbdb" => :structured, # the project's own composition dates (the header's
           #                          "Entstanden …" note, else its working table's "Datum
           #                          von/bis"), else the edition's imprint year (class edition);

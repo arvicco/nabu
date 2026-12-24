@@ -64,14 +64,14 @@ classes are the gate that decides what may pass.
 Every live public source has a row here — all {{ census.live_sources }}
 of them as of {{ census.as_of }}, listed alphabetically by source id, with
 sibling shelves from one upstream (a corpus and its lexicon, say) sharing a
-row. The table is generated from the source registry at every
-development gate, so a newly synchronized source appears without anyone
+row. The table is generated from the source registry whenever the site
+is refreshed, so a newly synchronized source appears without anyone
 remembering to add it; a row whose description has not yet been written
 says so plainly and carries the source's own name, upstream link and
 license class until it is. The counts in a contents line are those of the
 source's first synchronization (dated where shown), while the holdings
-column is the live catalog's own count, regenerated at every development
-gate (last read {{ site.data.sources.as_of }}). Each row is linkable by its
+column is the live catalog's own count, regenerated at every refresh
+of the site (last read {{ site.data.sources.as_of }}). Each row is linkable by its
 source id — `/sources/#src-oracc`. The same sources grouped by research desk —
 each desk's member shelves, license mix and sync status on one page —
 appear on the [research desks]({{ '/axis/' | relative_url }}), and the
@@ -96,21 +96,22 @@ library's shelves for authored and acquired material, synchronized by
 re-scanning local files rather than fetching. The language-dossier shelf
 (`local-language`) carries the library's own per-language curation, one
 Markdown dossier per language code. The local-library shelf
-(`local-library`) files the owner's PDFs, scans, and offprints through
+(`local-library`) files your own PDFs, scans, and offprints through
 the `nabu ingest` command (which also accepts http(s) URLs, downloading
 first and recording the address in the manifest); everything on it
 defaults to the `research_private` class — catalogued and searchable
 locally, never served or redistributed. The source-dossier shelf
 (`local-source`) carries a curated description of every registered
 source, served on the `nabu list` census. The notes shelf
-(`local-notes`) records the owner's annotations on any citable URN
+(`local-notes`) records your own annotations on any citable URN
 through `nabu note`. The lemma shelf (`local-lemmas`) keeps the raw
 output of the local lemmatization campaigns (`nabu lemma-enrich`) — hours
 of computation that cannot be re-derived for free, projected from there
-into the silver lemma tier. What these shelves hold is, by design, the owner's
-private business — their contents and counts appear nowhere public.
+into the silver lemma tier. What these shelves hold is, by design, private to the library's
+keeper — the reference library's contents and counts appear nowhere
+public.
 Licenses on
-these shelves belong to whatever the owner files there; the class system
+these shelves belong to whatever you file there; the class system
 above is the gate that keeps restricted personal material private.
 
 ## Acknowledgements
@@ -159,7 +160,13 @@ and the Luwian corpus team; Michael Streck and Nathan Wasserman's SEAL;
 the Bulgarian Academy of Sciences' Scripta Bulgarica; ZRC SAZU and
 CLARIN.SI for the Slovenian prose corpora; the Ticha project at
 Haverford College; the Royal Danish Library's Guaman Poma edition; the
-nk2028 group's rime-book editions; and
+nk2028 group's rime-book editions; the Finnish Literature Society, the
+Estonian Literary Museum, the Institute for the Languages of Finland,
+Giellatekno and Divvun, and the Hungarian Generative Diachronic Syntax
+project; the FreEM and Presto teams and the editors of MCVF and the
+Penn-BFM corpus; the editors of the Classical Tibetan Corpus and Joanna
+Bialek; Hilofumi Yamamoto and Bor Hodošček for the Hachidaishū; NINJAL;
+Beth Mardutho, whose SEDRA lemmatizes the Classical Syriac; and
 Uppsala University's Samnordisk runtextdatabas — this library is *based
 on the Scandinavian Runic-text Database*, as its Open Database License
 asks to be said. Users of

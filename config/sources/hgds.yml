@@ -4,6 +4,11 @@ hgds:
   axes: [uralic]
   wired: true   # first sync verified 2026-12-23
   sync_policy: manual
+  # The anno layer (lemma, UPOS, project tag, features; five codices) comes
+  # from automatic analysis of the normalized form and "semi-automatic
+  # disambiguation" (omagyarkorpusz.nytud.hu/en-descr.html, read
+  # 2026-12-24); nothing upstream says it was checked by hand → silver.
+  lemma_tier: silver
   # The Old Hungarian codices (1440–1539) of the Hungarian Generative
   # Diachronic Syntax project (Research Institute for Linguistics, Budapest),
   # as packaged by HistCorp: Zenodo 10.5281/zenodo.10017218, the member

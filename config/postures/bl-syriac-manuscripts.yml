@@ -1,13 +1,8 @@
 sources:
   bl-syriac-manuscripts:
     # kind: machine-postured — the bl-syriac-manuscripts Wright-taxonomy fold in kind_map.yml.
-    lect: {posture: identity, note: "per-quotation tags on held nodes: syc for every syr tag
-        (syr, syr-Syre Estrangela, syr-Syrj Serto, syr-Syrn East Syriac, syr-x-syrm Melkite —
-        the script rides the passage annotation), ara-Syrc for Garshuni (ar, ar-Syrc, ar-Syrn on
-        Syriac-script text; the hmml-reading-room tag); description languages (en, la, fr, de,
-        it, und, mul) on Syriac-script text read as syc. Turkish in Syriac script (tr-Syrc,
-        tr-Syrn) and other tags without a registry node skip by rule, named per document.
-        Declared coarse: no stages"}
+    # lect: machine-postured by the ota-Syrc row in lect_overrides.yml (its comment
+    # carries the collection's whole lect reading).
     dating: {posture: dated, note: "registered bl-syriac-manuscripts => :structured in
         Store::TimelineBuilder::MetadataDates::SHAPES — each record's origDate envelope over its
         msParts (Gregorian when / notBefore / notAfter; an origin dated only by a Seleucid AG or

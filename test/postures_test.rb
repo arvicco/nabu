@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 391, lect.size,
+    assert_equal 410, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -702,7 +702,27 @@ class PosturesTest < Minitest::Test
                  "Komi-Permyak, South and Ume Sámi, Hill Mari, Nganasan — identity; Central Mansi — " \
                  "codemap): 383→390; " \
                  "hachidaishu ADDED — dates (jpn, the eight " \
-                 "anthologies staged by their compilation envelopes through the date band): 390→391"
+                 "anthologies staged by their compilation envelopes through the date band): 390→391; " \
+                 "etrulab ADDED — identity (ett, lat for the Latin epitaphs): 391→392; " \
+                 "linear-a-accounting ADDED — identity eng (the edition's English records): 392→393; " \
+                 "llyfr-ancr ADDED — identity wlm: 393→394; " \
+                 "gutorglyn ADDED — identity wlm: 394→395; " \
+                 "meroitic-griffith ADDED — identity xmr: 395→396; " \
+                 "engishiki ADDED — codemap (kanbun, lzh → zho/lit): 396→397; " \
+                 "titus-old-church-slavonic ADDED — identity chu (the Kiev and Prague leaves): 397→398; " \
+                 "alim ADDED — dates (bare lat; the charters' years, the works' centuries → lat:med): 398→399; " \
+                 "marcion-crum ADDED — identity cop (Crum's dialect sigla mined per entry): 399→400; " \
+                 "jenner-khmer ADDED — identity okz (the two books split the period by shelf): 400→401; " \
+                 "twelve Wiktionary shelves ADDED (Middle Mongol, Phoenician, Punic, Bactrian, " \
+                 "Luwian, Classical Mandaic, Parthian, Lycian, Sogdian, Khotanese, Polabian, " \
+                 "Slovincian — identity): 401→413; " \
+                 "kw-wikisource RETIRED (machine-postured by the kw → kw:late override): 413→412; " \
+                 "nivkh-corpus RETIRED (machine-postured by the niv-dialect rule): 412→411; " \
+                 "hmml-reading-room RETIRED (machine-postured by its ota-Syrc / tr-Syrc " \
+                 "override rows): 411→410; " \
+                 "bl-syriac-manuscripts RETIRED (machine-postured by its ota-Syrc override row): 410→409; " \
+                 "cremma-medieval ADDED — dates (fro for the 13th–14th-c. manuscripts, frm for the " \
+                 "15th, by the README's century per manuscript): 409→410"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -973,6 +993,33 @@ class PosturesTest < Minitest::Test
     # row onto mns/cen: 58→59.
     # hachidaishu joins dates (jpn; jpn:emj for the six Heian anthologies,
     # jpn:lmj for the Shinkokinshū, the Senzaishū's 1183–1188 bare): 56→57.
-    assert_equal({ "dates" => 57, "codemap" => 59, "identity" => 273, "pending" => 2 }, by_posture)
+    # etrulab joins identity (ett; lat for the 20 Latin epitaphs): 273→274.
+    # linear-a-accounting joins identity (eng, the edition's English records): 274→275.
+    # llyfr-ancr joins identity (wlm, Middle Welsh): 275→276.
+    # gutorglyn joins identity (wlm, fifteenth-century verse): 276→277.
+    # meroitic-griffith joins identity (xmr, the registry anchor): 277→278.
+    # engishiki joins codemap (lzh → zho/lit, the kanripo precedent): 59→60.
+    # titus-old-church-slavonic joins identity (bare chu; the Prague leaves'
+    # Czech recension unminted, declared coarse): 273→274.
+    # alim joins dates (bare lat; the charters' own years and the works'
+    # centuries band onto lat:med): 57→58.
+    # marcion-crum joins identity (cop; Crum's dialect sigla ride each entry
+    # onto the registry's Coptic dialect nodes): 279→280.
+    # jenner-khmer joins identity (okz, the bare Old Khmer anchor; the
+    # pre-Angkorian / Angkorian split rides the two shelves): 280→281.
+    # Twelve Wiktionary shelves join identity on their registry anchors (xng,
+    # phn, xpu, xbc, xlu, myz, xpr, xlc, sog, kho, pox, zlw-slv): 281→293.
+    # kw-wikisource leaves identity (machine-postured by its kw → kw:late
+    # override): 293→292. northperulex moves pending → identity once its
+    # members' registry nodes exist (the shelf language sai declared
+    # coarse): identity 292→293, pending 2→1.
+    # nivkh-corpus leaves identity (machine-postured by the niv-dialect
+    # rule onto the three Nivkh varieties): 293→292.
+    # hmml-reading-room leaves identity (machine-postured by the ota-Syrc
+    # and tr-Syrc override rows of its Turkish Garshuni items): 292→291.
+    # bl-syriac-manuscripts leaves identity (machine-postured by the
+    # ota-Syrc override row of its Turkish Garshuni quotation): 291→290.
+    # cremma-medieval joins dates (fro/frm per manuscript by its century): 58→59.
+    assert_equal({ "dates" => 59, "codemap" => 60, "identity" => 290, "pending" => 1 }, by_posture)
   end
 end

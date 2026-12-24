@@ -65,6 +65,7 @@ kinds:
   edcs: inscriptions
   ociana: inscriptions
   elephantine: papyri & ostraca
+  meroitic-griffith: inscriptions
   # cuneiform tablet corpora
   tlhdig: tablets
   oracc: tablets
@@ -383,7 +384,7 @@ biblical:
       `search --loans grc` keeps only passages carrying Greek loanwords.
   recipes:
     - cmd: 'nabu align "MARK 2.3"'
-      note: the New Testament verse across up to fifteen witnesses
+      note: the New Testament verse across every witness that attests it
     - cmd: 'nabu align "GEN 1.1"'
       note: Masoretic, LXX, Vulgate, WEB, Targum and Peshitta together
     - cmd: 'nabu align "PSA 22.1"'

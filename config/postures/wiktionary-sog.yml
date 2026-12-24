@@ -1,0 +1,9 @@
+sources:
+  wiktionary-sog:
+    kind: {posture: unclassified}
+    lect: {posture: identity, note: "sog, the registry anchor; one code for the whole shelf, no stage claimed"}
+    dating: {posture: undatable, note: "a dictionary shelf — Wiktionary entries carry no
+        attestation dates as fields; quotation years, where present, ride entry bodies"}
+    places: {posture: unplaced, note: "a dictionary shelf — no document place; place-name
+        entries ride as entries"}
+    script: {posture: mixed, note: "measured over the split's headwords: Syriac 13, Sogdian 12, Manichaean 8, Old Sogdian 2"}

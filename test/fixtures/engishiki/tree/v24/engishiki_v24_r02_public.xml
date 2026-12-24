@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>延喜式ファイル</title>
+        <author>国立歴史民俗博物館</author>
+        <respStmt>
+          <resp>校訂・現代語訳・プロジェクトリーダー</resp>
+          <persName ref="http://viaf.org/viaf/15166714142126882954">神戸航介</persName>
+          <note>「延喜式のデジタル技術による汎用化」（2022～）の代表代理（2025）・責任者（2026～）・『延喜式』テクスト本文の校訂（巻11「太政官」巻22「民部省上」巻23「民部省下」巻25「主計寮下」巻27「主税寮下」）および現代語訳（巻11「太政官」巻22「民部省上」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>プロジェクト副リーダー・システム管理</resp>
+          <persName ref="http://viaf.org/viaf/159687464">後藤真</persName>
+          <note>プロジェクトマネジメント・史料閲覧ビューアのシステム管理</note>
+        </respStmt>
+        <respStmt>
+          <resp>TEI構造化・データ管理</resp>
+          <persName ref="http://viaf.org/viaf/3162902777677782216">小風尚樹</persName>
+          <note>テクストマークアップのモデル考察・共同作業のデータ管理</note>
+        </respStmt>
+        <respStmt>
+          <resp>閲覧ビューアの開発</resp>
+          <persName ref="http://viaf.org/viaf/31159697771003312807">中村覚</persName>
+          <note>TEIおよびIIIF準拠の史料閲覧ビューアの開発</note>
+        </respStmt>
+        <respStmt>
+          <resp>マークアップ・データ管理・システム検証</resp>
+          <persName>渡辺美紗子</persName>
+          <note>校訂文テクスト基礎データの整理・TEIマークアップデータの作成（公開中の校訂文・現代語訳・英訳のデータ全般）</note>
+        </respStmt>
+        <respStmt>
+          <resp>マークアップ・データ処理自動化・データ管理・システム検証</resp>
+          <persName>戸村美月</persName>
+          <note>校訂文テクスト基礎データの整理・TEIマークアップデータの作成（公開中の校訂文・現代語訳・英訳のデータ全般）</note>
+        </respStmt>
+        <respStmt>
+          <resp>マークアップ・データ処理自動化</resp>
+          <persName ref="http://viaf.org/viaf/19166357045306640277">小風綾乃</persName>
+          <note>TEIファイルとIIIF画像の紐づけ作業・Pythonによる各種データ作成作業の自動化</note>
+        </respStmt>
+        <respStmt>
+          <resp>モデル設計・講習会実施</resp>
+          <persName ref="http://viaf.org/viaf/252742522">永崎研宣</persName>
+          <note>TEIマークアップのモデル検討・TEI講習会の実施</note>
+        </respStmt>
+        <respStmt>
+          <resp>プロジェクト旧リーダー・校訂・現代語訳</resp>
+          <persName ref="http://viaf.org/viaf/14726824">小倉慈司</persName>
+          <note>「古代の百科全書『延喜式』の多分野協働研究」（2016～2021）・「延喜式のデジタル技術による汎用化」（2022～）の責任者（2022～2024）、『延喜式』の書誌学的情報の検討、『延喜式』テクスト本文の校訂（巻5「斎宮寮」巻8「祝詞」巻9「神名上」巻10「神名下」巻17「内匠寮」）、『延喜式』テクストの現代語訳（巻9「神名上」巻10「神名下」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>プロジェクト旧リーダー</resp>
+          <persName ref="http://viaf.org/viaf/113471616">三上喜孝</persName>
+          <note>「延喜式のデジタル技術による汎用化」（2022～）の責任者（2025）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂</resp>
+          <persName
+            ref="http://viaf.org/viaf/29168734579865262687 http://viaf.org/viaf/20165392564921252049"
+            >井上正望</persName>
+          <note>『延喜式』テクスト本文の校訂（巻29「刑部省・判事・囚獄司」巻41「弾正台」巻42「左右京職・東西市司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・現代語訳</resp>
+          <persName>小川宏和</persName>
+          <note>『延喜式』テクスト本文の校訂（巻32「大膳職上」巻39「正親司・内膳司」）および現代語訳（巻39「内膳司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName>河合佐知子</persName>
+          <note>『延喜式』テクストの英訳（巻39「正親司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・現代語訳・語彙解説</resp>
+          <persName ref="http://viaf.org/viaf/33161816291427721819">清武雄二</persName>
+          <note>『延喜式』の書誌学的情報の検討、『延喜式』テクスト本文の校訂（巻24「主計寮上」）および現代語訳（巻24「主計寮上」巻32「大膳職上」巻39「内膳司」）・語彙解説の執筆</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂</resp>
+          <persName>小山大貴</persName>
+          <note>『延喜式』テクスト本文の校訂（巻36「主殿寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・現代語訳</resp>
+          <persName>古田一史</persName>
+          <note>『延喜式』テクスト本文の校訂（巻37「典薬寮」）および現代語訳（巻17「内匠寮」巻39「正親司」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>現代語訳</resp>
+          <persName>堀部猛</persName>
+          <note>『延喜式』テクストの現代語訳（巻17「内匠寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>校訂・校訂管理・データ整理・システム検証</resp>
+          <persName ref="http://viaf.org/viaf/249148933791454302260">三輪仁美</persName>
+          <note>『延喜式』テクスト本文の校訂（巻14「縫殿寮」巻21「治部省・雅楽寮・玄蕃寮・諸陵寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName ref="http://viaf.org/viaf/186152636097020050077">山口えり</persName>
+          <note>『延喜式』テクストの英訳</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName>Alessandro Poletto</persName>
+          <note>『延喜式』テクストの英訳（巻37「典薬寮」）</note>
+        </respStmt>
+        <respStmt>
+          <resp>英訳</resp>
+          <persName>Emily Warren</persName>
+          <note>『延喜式』テクストの英訳（巻39「内膳司」）</note>
+        </respStmt>
+        <funder> 人間文化研究機構広領域連携型基幹研究プロジェクト「異分野融合による「総合書物学」の構築」歴博ユニット「古代の百科全書『延喜式』の多分野協働研究」（研究代表：小倉慈司） </funder>
+        <funder>
+          人間文化研究機構広領域連携型基幹研究プロジェクト「異分野融合による総合書物学の拡張的研究」歴博ユニット「延喜式のデジタル技術による汎用化」（研究代表：小倉慈司（2022～2024）、三上喜孝（2025）、神戸航介（2026～）） </funder>
+        <funder> 科研費基盤研究（B）「史料学的検討を重視した『延喜式』の基礎的研究」（研究代表：小倉慈司） </funder>
+        <funder> 科研費基盤研究（B）「格・式研究を踏まえた日本古代社会像の再構築」（研究代表：小倉慈司） </funder>
+        <funder> 学術変革領域研究（A）「歴史情報学の創成」（領域代表）内 計画研究「TEIを中心とした高度な歴史テキスト構築」（研究代表：小風尚樹） </funder>
+        <principal>後藤真</principal>
+      </titleStmt>
+      <publicationStmt>
+        <authority> 国立歴史民俗博物館 </authority>
+        <distributor> 国立歴史民俗博物館メタ資料学研究センター </distributor>
+        <publisher> 国立歴史民俗博物館メタ資料学研究センター </publisher>
+        <idno type="PID"/>
+        <availability status="free">
+          <p>本データは国立歴史民俗博物館の利用規定に基づき公開されています。</p>
+          <licence target="https://creativecommons.org/licenses/by/4.0/">この作品はクリエイティブ・コモンズ 表示 4.0 国際
+            ライセンス（CC BY 4.0）の下に提供されています。</licence>
+        </availability>
+        <date when="2020-03-31">31 March 2020</date>
+      </publicationStmt>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div ana="主計上" n="24" type="巻" xml:id="volume24">
+        <pb
+          facs="https://iiif.rekihaku.ac.jp/fcgi-bin/iipsrv.fcgi?IIIF=engishiki/H-743-74-24/00002.tif/full/max/0/default.jpg"/>
+        <div type="首題" xml:id="shudai24">
+          <p xml:id="shudai2401"> 延喜式巻第廿四 </p>
+        </div>
+        <div ana="主計上" corresp="engishiki_v24_en.xml#protocol241 engishiki_v24_ja.xml#protocol241"
+          n="24" type="式" xml:id="protocol241">
+          <div type="式題" xml:id="shikidai241">
+            <p xml:id="shikidai24101"><orgName corresp="#主計寮"> 主計 </orgName> 上 </p>
+          </div>
+          <pb
+            facs="https://iiif.rekihaku.ac.jp/fcgi-bin/iipsrv.fcgi?IIIF=engishiki/H-743-74-24/00012.tif/full/max/0/default.jpg"/>
+          <pb
+            facs="https://iiif.rekihaku.ac.jp/fcgi-bin/iipsrv.fcgi?IIIF=engishiki/H-743-74-24/00013.tif/full/max/0/default.jpg"/>
+          <pb
+            facs="https://iiif.rekihaku.ac.jp/fcgi-bin/iipsrv.fcgi?IIIF=engishiki/H-743-74-24/00015.tif/full/max/0/default.jpg"/>
+          <div ana="主計上"
+            corresp="engishiki_v24_en.xml#article241018 engishiki_v24_ja.xml#article241018"
+            n="24.18" type="条" xml:id="article241018">
+            <head ana="遠江国"/>
+            <p ana="項" corresp="engishiki_v24_en.xml#item24101801 engishiki_v24_ja.xml#item24101801"
+              xml:id="item24101801"><placeName corresp="#遠江国"> 遠江国 </placeName> 〈行程、上十五日、下八日、〉 <pb
+                facs="https://iiif.rekihaku.ac.jp/fcgi-bin/iipsrv.fcgi?IIIF=engishiki/H-743-74-24/00016.tif/full/max/0/default.jpg"/>
+              <lb/> 調、 <measure ana="#調" commodity="#noun04040403" corresp="#遠江国" type="actual"> 一窠綾
+                  <measure quantity="13"> 十三 <unit unitRef="#疋"> 疋 </unit>
+                </measure>
+              </measure> 、 <measure ana="#調" commodity="#noun04040404" corresp="#遠江国" type="actual">
+                二窠綾 <measure quantity="8"> 八 <unit unitRef="#疋"> 疋 </unit>
+                </measure>
+              </measure> 、 <measure ana="#調" commodity="#noun04040405" corresp="#遠江国" type="actual">
+                三窠綾 <measure quantity="20"> 廿 <unit unitRef="#疋"> 疋 </unit>
+                </measure>
+              </measure> 、 <measure ana="#調" commodity="#noun04040406" corresp="#遠江国" type="actual">
+                七窠綾 <measure quantity="25"> 廿五 <unit unitRef="#疋"> 疋 </unit>
+                </measure>
+              </measure> 、 <measure ana="#調" commodity="#noun04040408" corresp="#遠江国" type="actual">
+                小鸚鵡綾 <measure quantity="27"> 廿七 <unit unitRef="#疋"> 疋 </unit>
+                </measure>
+              </measure> 、 <measure ana="#調" commodity="#noun04040409" corresp="#遠江国" type="actual">
+                薔薇綾 <measure quantity="24"> 廿四 <unit unitRef="#疋"> 疋 </unit>
+                </measure>
+              </measure> 、 <measure ana="#調" commodity="#noun04040414" corresp="#遠江国" type="actual">
+                瓜核綾白 <measure quantity="10"> 十 <unit unitRef="#疋"> 疋 </unit>
+                </measure>
+              </measure> 、 <measure ana="#調" commodity="#noun04040415" corresp="#遠江国" type="actual">
+                赤 <measure quantity="20"> 廿 <unit unitRef="#疋"> 疋 </unit>
+                </measure>
+              </measure> 、 <measure ana="#調" commodity="#noun04040424" corresp="#遠江国" type="actual">
+                呉服綾白 <measure quantity="20"> 廿 <unit unitRef="#疋"> 疋 </unit>
+                </measure>
+              </measure> ・ <measure ana="#調" commodity="#noun04040425" corresp="#遠江国" type="actual">
+                赤 <measure quantity="15"> 十五 <unit unitRef="#疋"> 疋 </unit>
+                </measure>
+              </measure> 、 <measure ana="#調" commodity="#noun04040504" corresp="#遠江国" type="actual">
+                御襪料白絹 <measure quantity="12"> 十二 <unit unitRef="#疋"> 疋 </unit>
+                </measure>
+              </measure> 、 <measure ana="#調" commodity="#noun04041002" corresp="#遠江国" type="actual">
+                緋帛 <measure quantity="40"> 卌 <unit unitRef="#疋"> 疋 </unit>
+                </measure>
+              </measure> 、 <measure ana="#調" commodity="#noun04041003" corresp="#遠江国" type="actual">
+                縹帛 <measure quantity="15"> 十五 <unit unitRef="#疋"> 疋 </unit>
+                </measure>
+              </measure> 、 <measure ana="#調" commodity="#noun04041004" corresp="#遠江国" type="actual">
+                橡帛 <measure quantity="25"> 廿五 <unit unitRef="#疋"> 疋 </unit>
+                </measure>
+              </measure> 、 <measure ana="#調" commodity="#noun04040802" corresp="#遠江国" type="actual">
+                貲布 <measure quantity="12"> 十二 <unit unitRef="#端_調布"> 端 </unit>
+                </measure>
+              </measure> 、自余輸 <measure ana="#調" commodity="#noun04040501" corresp="#遠江国"
+                type="actual" xml:id="measure2410180101"> 絹 </measure> 、 <note
+                target="#measure2410180101"> 〈但山香郡調・庸輸<measure ana="#調 #庸" commodity="#noun04040101"
+                  >布</measure>、〉 </note>
+              <lb/> 庸、 <measure ana="#庸" commodity="#noun05010103" corresp="#遠江国" type="actual"
+                  ><measure xml:id="measure2410180102"> 韓櫃 <measure quantity="20"> 廿 <unit
+                      unitRef="#合_set"> 合 </unit>
+                  </measure>
+                </measure> 、 <note target="#measure2410180102"> 〈 <measure ana="#庸"
+                    commodity="#noun05010106" type="supplement"> 塗漆著鎖 <measure quantity="10"> 十
+                        <unit unitRef="#合_set"> 合 </unit>
+                    </measure>
+                  </measure> 、 <measure ana="#庸" commodity="#noun05010104" type="supplement"> 白木
+                      <measure quantity="10"> 十 <unit unitRef="#合_set"> 合 </unit>
+                    </measure>
+                  </measure> 、〉 </note>
+              </measure> 自余輸 <measure ana="#庸" commodity="#noun04050000" corresp="#遠江国"
+                type="actual"> 糸 </measure> 、 <lb/> 中男作物、 <measure ana="#中男作物"
+                commodity="#noun04020000" corresp="#遠江国" type="actual"> 木綿 </measure> 、 <measure
+                ana="#中男作物" commodity="#noun03020208" corresp="#遠江国" type="actual"> 胡麻油 </measure> 、
+                <measure ana="#中男作物" commodity="#noun01011702" corresp="#遠江国" type="actual"><anchor
+                  xml:id="app2410180101"/> 与理等 <anchor xml:id="app2410180101e"/> 腊 </measure> 、 </p>
+            <app from="#app2410180101" to="#app2410180101e">
+              <lem wit="#土本 #近本 #壬本 #京博本 #島原本 #藤波本 #貞享本 #玄梁本 #泉亭本 #享保版本"> 与理等 </lem>
+              <note> 与理等　訳注本は本式4中男作物条により、この下に「魚」を意補する。 </note>
+            </app>
+          </div>
+          <pb
+            facs="https://iiif.rekihaku.ac.jp/fcgi-bin/iipsrv.fcgi?IIIF=engishiki/H-743-74-24/00030.tif/full/max/0/default.jpg"/>
+          <pb
+            facs="https://iiif.rekihaku.ac.jp/fcgi-bin/iipsrv.fcgi?IIIF=engishiki/H-743-74-24/00037.tif/full/max/0/default.jpg"/>
+          <div ana="主計上"
+            corresp="engishiki_v24_en.xml#article241076 engishiki_v24_ja.xml#article241076"
+            n="24.76" type="条" xml:id="article241076">
+            <head ana="対馬島"/>
+            <p ana="項" corresp="engishiki_v24_en.xml#item24107601 engishiki_v24_ja.xml#item24107601"
+              xml:id="item24107601"><placeName corresp="#対馬島"> 対馬 <anchor xml:id="app2410760101"/> 島
+                  <anchor xml:id="app2410760101e"/>
+              </placeName> 〈海路、行程四日、〉 <lb/> 調、 <measure ana="#調" commodity="#noun08020000"
+                corresp="#対馬島" type="actual"> 銀 </measure> 、 </p>
+            <app from="#app2410760101" to="#app2410760101e">
+              <lem wit="#土本 #近本 #京博本 #島原本 #藤波本 #貞享本 #玄梁本 #泉亭本 #享保版本"> 島 </lem>
+              <rdg wit="#壬本"/>
+            </app>
+          </div>
+        </div>
+        <div type="尾題" xml:id="bidai24">
+          <p xml:id="bidai2401"> 延喜式巻第廿四 </p>
+        </div>
+        <div type="本奥書" xml:id="okugaki24">
+          <p xml:id="okugaki2401">
+            <table rendition="#indent3">
+              <row>
+                <cell> 延長五年十二月廿六日 </cell>
+                <cell> 外従五位下行左大史臣阿刀宿禰忠行 </cell>
+              </row>
+              <row>
+                <cell/>
+                <cell> 従五位上行勘解由次官兼大外記 <placeName corresp="#紀伊国"> 紀伊 </placeName> 権介臣伴宿禰久永 </cell>
+              </row>
+              <row>
+                <cell/>
+                <cell> 従四位上行 <orgName corresp="#神祇官"> 神祇 </orgName> 伯臣大中臣朝臣安則 </cell>
+              </row>
+              <row>
+                <cell/>
+                <cell> 大納言正 <anchor xml:id="app2499990101"/> 三 <anchor xml:id="app2499990101e"/> 位兼行
+                    <orgName corresp="#民部省"> 民部 </orgName> 卿臣藤原朝臣清貫 </cell>
+              </row>
+              <row>
+                <cell/>
+                <cell> 左大臣正二位兼行 <orgName corresp="#近衛府"> 左近衛 </orgName> 大将皇太子傅臣藤原朝臣忠平 </cell>
+              </row>
+            </table>
+          </p>
+          <app from="#app2499990101" to="#app2499990101e">
+            <lem wit="#近本 #壬本 #京博本 #島原本 #貞享本 #玄梁本"> 三 </lem>
+            <rdg wit="#土本 #藤波本 #泉亭本"> 二 </rdg>
+            <rdg wit="#享保版本"/>
+            <note> 三　土本「二」。近本・壬本・京博本により改める。 </note>
+          </app>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>

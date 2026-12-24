@@ -699,6 +699,7 @@ module Nabu
         reflexes_changed: entry.adapter_class.content_kind == :dictionary,
         sign_list: Nabu::SignList.load_default(config: @config),
         progress: progress,
+        lemma_layers: Store::LemmaLayers.load(@config.canonical_dir),
         # The cjk lane refresh after the replays rebuilds a flagged
         # replayed source's lane whole — an append here would be paid twice.
         cjk_append: false
@@ -787,6 +788,7 @@ module Nabu
                                 fuzzy_slugs: @registry.fuzzy_slugs, cjk_slugs: @registry.cjk_slugs,
                                 lemma_tiers: @registry.lemma_tiers,
                                 sign_list: Nabu::SignList.load_default(config: @config),
+                                lemma_layers: Store::LemmaLayers.load(@config.canonical_dir),
                                 progress: progress, narrate: true).tap { Store::SourceAggregates.index_rebuilt!(db) }
       end
     end

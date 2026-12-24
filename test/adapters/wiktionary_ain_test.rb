@@ -2,7 +2,7 @@
 
 require "test_helper"
 
-# Wiktionary-test_a_descendant_tree_mints_its_reflex: the lang_code "ain" split
+# Wiktionary-Ainu: the lang_code "ain" split
 # of kaikki's wiktextract extraction on the shared WiktionaryKaikki base.
 # Trimmed-real fixture: 2 raw-dump records (sake · ラッコ), selected by rule
 # (README). Stored code ain.

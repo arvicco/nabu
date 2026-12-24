@@ -1,0 +1,21 @@
+Pvmp//NUM rinwed//N offerenn/N sul//N ynt/BEPI-3PL y/D rei/Q hynn/DEM ./PUNC <utt>
+kynntaf/ADJS ohonunt/P-3PL yw/BEPI-3SG ./PUNC bot/BOD yn/PRED hwy/ADJR dy/PRO-G hoedyl/N aruod/P pob/Q offeren//N vyth/ADV a/PCL warandewych//VBPS-2SG ./PUNC <utt>
+Eil/ADJNUM yw/BEPI-3SG ./PUNC madev//VN dy/PRO-G uwyt/N amryt//ADJ o/P r/D Sul/N y/P-PRO-G gilyd/REFL ./PUNC <utt>
+Trydyd/ADJNUM yw/BEPI-3SG ./PUNC madev//VN dy/PRO-G #van//ADJ pechodev//NPL o/P r/D Sul/N y/P-PRO-G gilyd/REFL ./PUNC <utt>
+Pedweryd//ADJNUM yw/BEPI-3SG ./PUNC a/PCL gerdych//VBPS-2SG y/P gyrchu/VN offeren//N sul//N bot/BOD yn/PRED gystal/ADJQ itt/P-2SG a/P phei/C as/PRO-A roditt//VBAS-4 o/P dref/N dy/PRO-G tat/N yn/PRED dirdawn//N y/P duw/N ./PUNC <utt>
+Pymet//ADJNUM yw/BEPI-3SG ot/C a/VBPI-3SG dyn/N y/P r/D purdan/N gorffwys/N a/PCL geiff/HVPI-3SG yn/PRED gyhyt/ADJQ a/P phob/Q offeren//N a/PCL warandao//VBPS-3SG ./PUNC <utt>
+Rinwedev//NPL gwelet/VN corff//N crist//NPR yw/BEPI-3SG y/D rei/Q hynn/DEM ./PUNC <utt>
+pann/CONJ ganer/VBPS-4 offeren//N ./PUNC madev//VN it/P-2SG dy/PRO-G vwyt/N amryt//ADJ y/D dyd/N y/PCL-PRO-A gwelych/VBPS-2SG ./PUNC <utt>
+Dy/PRO-G ymadrodyon/NPL diffrwyth/ADJ ny/PCL-NEG choffeir//VBPI-4 yt/P-2SG ./PUNC <utt>
+Anudonev//NPL annwybot//ADJ ny/PCL-NEG th/PRO-A gerydir//VBPI-4 ohonunt/P-3PL ./PUNC <utt>
+Ny/PCL-NEG daw/VBPI-3SG aghev/N deissyuyt/ADJ yt/P-2SG y/D dyd/N hwnnw/DEM ./PUNC <utt>
+Or//C bydy/BEF-2SG varw/ADJ y/D dyd/N y/PCL-PRO-A gwelych/VBPS-2SG breint/N kymunawl//ADJ a/PCL vyd/BEF-3SG arnat/P-2SG y/D dyd/N hwnnw/DEM ./PUNC a/CONJ hynny/DEM achos/P kymryt/VN y/D bara/N offeren//N ./PUNC <utt>
+Tra/CONJ werendewych//VBPS-2SG offerenn/N sul//N ny/PCL-NEG hennhey//VBPI-2SG kyhyt/ADJQ a/P hynny/DEM ./PUNC <utt>
+Pob/Q cam/N a/PCL gerdych//VBPS-2SG y/P gyrchv//VN dy/PRO-G offerenn/N sul//N ./PUNC aghel//N a/PCL e/PRO-A kyfurif//VBPI-3SG yt/P-2SG ./PUNC <utt>
+ac/CONJ am/P bop/Q cam/N gobrwy//N a/PCL geffy/HVPI-2SG ./PUNC <utt>
+Ny/PCL-NEG thric/VBPI-3SG dryc//ADJ yspryt//N ygyt/PSUB a/PSUB thi/PRO y/CONJSUB tra/CONJSUB vych/BEPS-2SG yn/PROGR kyrchv//VN offeren//N sul//N ./PUNC <utt>
+O/P th/PRO-G ogyuarch//VN dyssul//N a/PCL th/PRO-A ovynnhaf//VBPI-1SG ar/P dy/PRO-G uvl//N ./PUNC py/WD wnaf/DOPI-1SG am/P offeren/N sul/N ./PUNC <utt>
+Offeren//NPR sul/N os/C keed//HVD-4 ./PUNC trwy/P ffyd/N a/CONJ chret/N a/CONJ chreuyd//N ./PUNC gwyn/ADJ y/PRO-G vyt/N dy/PRO-G gyweithyd/N ./PUNC <utt>
+O/P th/PRO-G ogyfuarch//VN #o/P difuri//ADJ ./PUNC a/PCL th/PRO-A ovynnhaf//VBPI-1SG trwy/P deithi//NPL ./PUNC py/WD wnnaf//DOPI-1SG o/C bydaf/BEF-1SG hebdi//P-3SGF ./PUNC <utt>
+O/C bydy/BEF-2SG hebdi//P-3SGF heb/P lauur/N arnnat//P-1SG heb/P anghen//N ./PUNC hyt/P yr/D wythnos/N na/PCL-NEG chward//VBI-2SG wen/N ./PUNC <utt>
+

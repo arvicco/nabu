@@ -1,0 +1,32 @@
+Rybud/N gabriel/NPR angel/N at/P veir/NPR yw/BEPI-3SG hwnn/DEM pann/CONJ disgynnawd//VBD-3SG iessu/NPR grist/NPR yn/P y/PRO-G bru/N hi/PRO ./PUNC <utt>
+EF//PROX #annvonet//VBD-4 Gabriel//NPR angel/N ygann//P duw/N y/P dinas/N o/P alilea//NPR yr/D hwnn/DEM a/PCL oes/BEPI-3SG y/PRO-G enw/N nazared//N at/P wyry/N ./PUNC briawt/ADJ y/P wr/N yr/D hwnn/DEM a/PCL oed/BEAI-3SG y/PRO-G enw/N Joseph//NPR o/P lwyth//N dauid//NPR ./PUNC Sef/SEF yw/BEPI-3SG hynny/DEM o/P tylwyth/N dauid//NPR ./PUNC <utt>
+Ac/CONJ enw/N y/D vorwyn/N oed/BEAI-3SG veir/NPR ./PUNC <utt>
+A/CONJ mynet/VN ymywn/ADV a/PCL oruc/DOD-3SG yr/D angel/N attei/P-3SGF ./PUNC A/CONJ dywedut/VN ./PUNC <utt>
+henpych/VBPS-2SG gwell/ADJR gyfulawnn/ADJ o/P rat/N <utt>
+y/PCL mae/BEPI-3SG yr/D arglwyd/N ygyt/PSUB a/PSUB thi/PRO ./PUNC <utt>
+benndigedic//ADJ wyt/BEPI-2SG ti/PRO yn/P y/D gwraged/NPL ./PUNC <utt>
+Mal/CONJ y/PCL kiglev//VBD-3SG hi/PRO ./PUNC hitheu/PROC a/PCL gynnhyruawd//VBD-3SG yn/P y/PRO-G ymadrawd/N ef/PRO ./PUNC <utt>
+Ac/CONJ a/PCL vedylyawd//VBD-3SG py/WD ryw/N annerch/N oed/BEAI-3SG honno/DEM ./PUNC <utt>
+A/CONJ r/D angel/N a/PCL dywat/VBD-3SG vrthi/P-3SGF ./PUNC <utt>
+nac/PCL-NEG ofuynnha//VBI-2SG di/PRO veir/NPR ./PUNC <utt>
+ti/PRO a/PCL geueist/HVD-2SG rat/N ygann//P duw/N ./PUNC <utt>
+A/CONJ llyma/DEM yd/PCL aruolly//VBPI-2SG ti/PRO y/P th/PRO-G vru//N vab/N ./PUNC <utt>
+A/CONJ #th/PRO a/PCL elwy//VBPI-2SG y/PRO-G enw/N iessu/NPR <utt>
+yr/D hwnn/DEM a/PCL uyd/BEF-3SG mawr/ADJ <utt>
+a/CONJ mab/N y/D goruchaf//ADJS y/PCL gelwir/VBPI-4 ./PUNC <utt>
+Ac/CONJ ef/PROX a/PCL ryd/VBPI-3SG idaw/P-3SGM arglwyd/N duw/N eistedua/N dauid//NPR y/PRO-G dat/N ./PUNC <utt>
+Ac/CONJ a/PCL wledycha/VBPI-3SG yn/P ty/N iago//NPR tragywydawl/ADJ ./PUNC <utt>
+ac/CONJ ny/PCL-NEG byd/BEF-3SG diwed/N ./PUNC ar/P y/PRO-G teyrnnas/N ef/PRO ./PUNC <utt>
+A/CONJ dywedut/VN a/PCL oruc/DOD-3SG meir/NPR vrth/P yr/D angel/N ./PUNC <utt>
+Py/WD vod/N y/PCL byd/BEF-3SG hynny/DEM ./PUNC kanny/CONJ-PCL-NEG chytssynnyaf//VBPI-1SG a/P chyt/N gwr/N ./PUNC <utt>
+a/CONJ r/D angel/N a/PCL dywat/VBD-3SG yn/PROGR atteb/VN idi/P-2SG ./PUNC <utt>
+yr/D yspryt/N glan/ADJ ody//PSUB arnati//PSUB-2SG a/PCL daw/VBPI-3SG ynot/P-2SG ./PUNC <utt>
+A/CONJ grym/N y/D goruchaf//ADJS a/PCL uyd/BEF-3SG gyscawt/N ac/CONJ amdiffyn//N yti/P-2SG rac/P pob/Q pechawt/N ./PUNC <utt>
+A/CONJ r/D sant/N a/PCL enir/VBPI-4 ohonat/P-2SG ti/PRO a/PCL elwir/VBPI-4 mab/N duw/N ./PUNC <utt>
+A/CONJ llyma/DEM elizabeth//NPR dy/PRO-G gares//N ti/PRO ./PUNC hi/PRO a/PCL aruolles//VBD-3SG mab/N yn/P y/PRO-G heneint/N ./PUNC <utt>
+a/CONJ hwnn/DEM yw/BEPI-3SG y/D #chwet//ADJNUM mis/N #y/P r/D honn/DEM a/PCL elwir/VBPI-4 anvab//ADJ ./PUNC <utt>
+kannys/CONJ pob/Q ryw/N beth/N o/P r/DEM a/PCL allo/VBPS-3SG bot/BOD yn/PRED eir/N gwir/ADJ a/PCL dichawn/VBPI-3SG duw/N ./PUNC <utt>
+a/CONJ dywedut/VN a/PCL oruc/DOD-3SG meir/NPR vrth/P yr/D angel/N ./PUNC <utt>
+llyma/DEM lawuorwyn//N yr/D arglwyd/N ./PUNC <utt>
+bit/BEI-3SG ymi/P-1SG herwyd/P dy/PRO-G eir/N di/PRO ./PUNC <utt>
+ameN//INTJ ./PUNC <utt>

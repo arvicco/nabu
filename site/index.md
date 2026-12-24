@@ -25,9 +25,10 @@ tablets, three millennia of Egyptian sentences, the Masoretic Hebrew Bible
 with its Targums and Peshitta, the Hittite tablet corpus, the universal
 CDLI catalog of cuneiform, the Ugaritic tablets, a millennium of Syriac,
 the inscriptions of pre-Roman Italy and Sicily, the New
-Testament in up to fifteen parallel witnesses, the
-complete corpus of Old English poetry and the first printed books in
-English, the classical Chinese library with
+Testament in its editions, manuscripts and early versions side by side,
+the complete corpus of Old English poetry and the first printed books in
+English, French from the *Chanson de Roland* to the *Encyclopédie*
+parsed and lemmatized, the classical Chinese library with
 the Buddhist canon, the Korean dynastic records, the Islamicate library
 in Arabic and Persian, the Tibetan Buddhist canon, the inscriptions of
 Southeast Asia and the palm-leaf lontars of Bali, the stone record of
@@ -36,13 +37,15 @@ Gurmukhī scripture of the Sikh canon, the Middle Iranian, Tocharian
 and Turkic manuscripts of the Silk
 Road, the medieval lyric of Galicia, the Japanese classical and
 public-domain libraries, the Slavic shelves from Old Church Slavonic to
-the Balkan oral epic, the runestones of Scandinavia, and the colonial
+the Balkan oral epic, the runestones of Scandinavia, the Uralic languages
+from the Old Hungarian codices and the Finnic and Estonian runosongs to
+the Sámi and Samoyedic record, and the colonial
 record of the indigenous Americas — into a single library on the
 scholar's own disk. Everything is stored as plain files plus SQLite: it is
 searchable by word or by dictionary lemma, citable to the exact verse or
 tablet line, explicit about every text's license, and rebuildable from its
 canonical sources at any time. Because the library also exposes a read-only
-[Model Context Protocol server](https://github.com/arvicco/nabu/blob/main/docs/mcp.md),
+[Model Context Protocol server]({{ '/mcp/' | relative_url }}),
 the AI assistants a researcher already uses can search, quote, and cite the
 whole collection while remaining structurally unable to alter a letter of it.
 
@@ -118,17 +121,19 @@ where every wave is told and dated:
 
 ## A single verse, many witnesses
 
-One illustration, pasted from a live run (12 July 2026; trimmed lines are
-marked). A single Gospel citation rendered across the aligned witnesses —
-Greek, Latin, Gothic, Old Church Slavonic, Old English, and more — each
-carrying its license label. Since this run, the Sahidic and Bohairic
-Coptic New Testaments have joined the hub (13 July 2026), bringing the
-registered witnesses to fifteen:
+One illustration, pasted from a live run (24 December 2026; trimmed lines
+are marked). A single Gospel citation rendered across the aligned
+witnesses — Greek editions and manuscripts, Latin, Gothic, Old Church
+Slavonic, Old English, Coptic, Syriac, medieval Castilian and more — each
+carrying its license label. The first line counts the registered
+witnesses that attest this verse; a manuscript that breaks off before
+it, or a witness to one epistle only, is named as not attesting it:
 
 ```
 $ bin/nabu align "MARK 2.3"
 MARK 2.3 — New Testament (parallel witnesses)
-  13 of 13 witnesses attest this ref
+  30 of 375 witnesses attest this ref
+  not attested at this ref: CNTR P1, CNTR P4, CNTR P5, … (the witnesses without Mark 2.3 trimmed)
 
 greek-nt — The Greek New Testament [grc]   license: nc
   urn:nabu:proiel:greek-nt:6563
@@ -154,7 +159,22 @@ WEB (English) — Mark [eng]   license: open
   urn:nabu:eng-web:mrk:2.3
     Four people came, carrying a paralytic to him.
 
-… (Armenian, SBLGNT, Clementine Vulgate, and the four CCMH OCS witnesses trimmed)
+… (Armenian, SBLGNT, the Clementine Vulgate, the four CCMH OCS codices, the Coptic and Church Slavonic Bibles, the TAGNT, Byzantine and Tischendorf texts trimmed)
+
+SyrNT (Syriac, SEDRA) — Mark [syc]   license: nc
+  urn:nabu:etcbc-syrnt:mark:2.3
+    ܘܐܬܘ ܠܘܬܗ ܘܐܝܬܝܘ ܠܗ ܡܫܪܝܐ ܟܕ ܫܩܝܠܝܢ ܠܗ ܒܝܬ ܐܪܒܥܐ
+
+CNTR 01 — GA 01 [grc]   license: attribution
+  urn:nabu:cntr:01:mark.2.3
+    και ερχονται φερο¯τεσ προσ αυτον παραλυτικον αιρομενον υπο δ
+
+… (Streitberg's Gothic, Papyrus 88, Codex Alexandrinus, Vaticanus, Ephraemi, Bezae and the Freer Gospels trimmed)
+
+Biblia Medieval Escorial I.i.6 (E6) — Escorial I.i.6 (E6) — Marcos [osp]   license: attribution
+  urn:nabu:biblia-medieval:e6:mrk:2.3
+    E troxieron le un paralitico | q<ue>l trayen quatro ombres.
+…
 ```
 
 Every result is a resolvable citation — a stable URN pointing into the local
@@ -188,10 +208,9 @@ surface carries its license class.
   collections, periods, sizes, licenses.
 - [Tools]({{ '/tools/' | relative_url }}) — the command-line instruments,
   organized by scholarly task.
-- [Examples]({{ '/examples/' | relative_url }}) — worked walk-throughs for a
-  classicist, a Latinist, a papyrologist, a sinologist, a slavist, a
-  comparativist, an Old English scholar, an assyriologist, a
-  hittitologist, a biblical scholar, an egyptologist, a student of
-  pre-Roman Italy, a Hebraist, and a southeast asianist.
+- [Examples]({{ '/examples/' | relative_url }}) — worked walk-throughs by
+  discipline, from the classicist, the papyrologist and the
+  assyriologist to the sinologist, the Turkologist and the Uralicist,
+  each a real session with live output.
 - [About]({{ '/about/' | relative_url }}) — what this project is, who it is
   for, and how it is built.

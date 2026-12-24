@@ -1,0 +1,27 @@
+titus-old-church-slavonic:   # 02-sources row 711
+  adapter: Nabu::Adapters::TitusOldChurchSlavonic
+  adopted: "2026-12-24"
+  axes: [slavic]  # two of the oldest Glagolitic witnesses, beside the held canonical OCS codices
+  # Grant-gated PRIVATE research material, the titus-avestan posture verbatim
+  # (the fetch right is not conveyed by a clone):
+  availability: blocked
+  wired: false
+  # TITUS Old Church Slavonic texts (titus.uni-frankfurt.de/texte/etcs/slav/aksl/):
+  # the Kiev Folia (the Kiev Missal) and the Prague Fragments, data entry J. Schaeken,
+  # diplomatic line-by-line after the facsimile editions — one leaf per page, one
+  # passage per manuscript line; the Cyrillic transliteration is the text, the
+  # Glagolitic rendering rides the `glagolitic` annotation. Language chu throughout.
+  # NOT walked: Assemanianus, Savvina kniga, Suprasliensis, Marianus, Zographensis
+  # (the same Helsinki data entry the ccmh source holds) and the Vitae (robots-barred path).
+  # EXPECTED FIRST SYNC: 9 pages (kievf001–007, pragl001–002) → 9 documents; crawl
+  # ≈ 25 s at the polite 2 s pace (11 GETs: 2 framesets + 9 pages, ~0.3 MB).
+  sync_policy: manual
+  grant_required: true
+  grant:
+    terms: >-
+      the TITUS family terms: one retrieval per corpus, local personal research use
+      only, no redistribution; TITUS and the editors credited wherever displayed
+    request_hint: >-
+      Contact TITUS (titus.uni-frankfurt.de) for a license grant, and promise
+      to credit TITUS and the editors (data entry J. Schaeken) wherever any
+      text is displayed.

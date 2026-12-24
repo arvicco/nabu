@@ -39,6 +39,45 @@ sources:
       "Milestone": boundary/milestone            # 1
       "Graffito": mark/graffito                  # 1 ("Graffito?" — the global ? strip)
       "Topos-inscription": mark/ownership        # 1 — a reserved-place mark (the edh seat fold)
+  alim:               # the record's own genre label (book_type_s, else genere_s; the charters
+    #                   carry the archive's section name). Counts = the 2026-12-24 metadata
+    #                   census of all 7,439 records (works 785, 6 labelless; charters 6,654).
+    metadata: genre
+    map:
+      "Fonti documentarie": legal            # 6,654 — the charters: sales, gifts, leases, wills,
+      #                                        placita, privileges of the southern editions
+      "Epistolografia": letter               # 453 — letters and letter collections
+      "Storiografia": historiography         # 83 — chronicles, annals, histories
+      "Agiografia": hagiography              # 54 — saints' lives, passions, miracles
+      "Retorica": scholarly                  # 44 — the artes dictandi and rhetorical treatises
+      "Teologia": theology                   # 21
+      "Poesia lirica": literary/poetry       # 20
+      "Poesia Lirica": literary/poetry       # 1
+      "Poesia": literary/poetry              # 1
+      "Poesia bucolica": literary/poetry     # 2 — the eclogues
+      "Poesia epica": literary/narrative     # 7 — epic narrative verse
+      "Favolistica": literary/narrative      # 6 — fables
+      "Commedia": literary/drama             # 4 — the humanist comedies
+      "Trattatistica": scholarly             # 13 — learned treatises
+      "Scienze naturali": scholarly          # 3
+      "Medicina": scholarly/medicine         # 8
+      "Grammatica": lexical/grammar          # 13
+      "Diritto": legal/law                   # 11
+      "Regola": legal/law                    # 4 — monastic and mendicant rules: the
+      #                                        normative law of a community
+      "Filosofia": philosophy                # 7
+      "Omiletica": sermon                    # 4
+      "Oratoria": oratory                    # 1
+      "Invettiva": oratory                   # 1 — invective, speech composed to blame
+      "Liturgia": ritual/liturgy             # 1
+      "Commenti": exegesis                   # 2 — commentaries
+      "Escatologia": theology                # 1 — doctrine of the last things argued in prose
+      "Itinerari": literary/diary            # 4 — travel accounts
+      "Itinera et Relationes": literary/diary  # 1 — the missionary relationes
+      "Letteratura autobiografica": literary/diary  # 1
+      "Letteraria": literary                 # 4 — upstream's literary, not further classified
+      "Fonti Letterarie": literary           # 2 — the same, upstream's source-class label
+      "Fonti letterarie": literary           # 2
   cgpg:               # P160 — the carved work's Latin title, cut to ONE keyword head at parse
     #                   time (Adapters::CgpgTitleGenre: the earliest genre noun of the main
     #                   title; a fragment/excerpt/preface takes the genre of the work it is
@@ -2206,6 +2245,27 @@ sources:
     # as for the Divan below. A whole-source declaration, the parse-time
     # mapping call.
     source_kind: literary/poetry/lyric
+  engishiki:           # census 2026-12-24: 20 books of the critical text and their translations
+    # No genre field upstream. The source IS the Engishiki, the Heian
+    # court's code of procedures (shiki) that implements the ritsuryō
+    # statutes office by office — regulations with the force of law, so
+    # the law sub of the legal head (the statutes-realm fold). A
+    # whole-source declaration, the parse-time mapping call.
+    source_kind: legal/law
+  meroitic-griffith:   # census 2026-12-24: the project catalogue's class on the 396 open inscriptions
+    # The project's catalogue (data/inscriptions.jsonl) classes every
+    # inscription from Griffith's object description or its opening
+    # formula ("kind_by"); the class rides as the genre facet.
+    facet: genre
+    map:
+      "funerary": funerary                       # 243 — altars, stelae, offering tables; the Isis–Osiris invocation
+      "royal or temple (stela, wall, cartouche, label)": royal  # 74 — cartouches, temple walls and columns,
+      #                                            royal stelae (the Akinidad stela): rulers and temples speaking
+      "document (ostracon, papyrus, wood, vessel)": administrative  # 47 — 46 ostraca and an amphora: lists
+      #                                            of goods and numerals, the paperwork head, bare (no sub fits all)
+      "graffito": mark/graffito                  # 25 — rock and temple graffiti
+    deliberate:
+      "not known": "the catalogue's own unclassified class — no object or formula to class by (7)"
   perseus-farsilit:    # census 2026-12-20: 2 documents — the Divan of Hafez and its English translation
     # No genre field upstream. The source is one known work: the Divan is
     # chiefly ghazals, and the held Persian poetry source folds its ghazals
@@ -3025,6 +3085,30 @@ sources:
       # -- law
       "Les sentences arbitrales entre l’abbé de Saint-Géraud et les consuls de cette ville (1280 et 1298)": legal/court
       #   two arbitration awards between Aurillac's abbot and its consuls
+  cremma-medieval:    # the README's work for each of the 14 manuscript folders (metadata "works");
+    #                   12 titles, census of the tree 2026-12-24
+    metadata: works
+    map:
+      "Vie de saint Jérôme": hagiography/vita
+      "Vie de saint Lambert": hagiography/vita             # 2 — BnF fr. 411 and fr. 17229
+      "Li Seint Confessor": hagiography/vita               # Wauchier de Denain's prose collection of
+      #                                                      confessor saints' lives
+      "Chanson d'Otinel": literary/narrative/epic          # 2 — Bodmer 168, Reg. lat. 1616; the
+      #                                                      laisse-built chanson de geste
+      "Énéide": literary/narrative/epic                    # the Aeneid in French verse
+      "Les Sept Sages": literary/narrative/tale            # the frame-tale of the Seven Sages
+      "Manuscrit du Roi": literary/poetry/lyric            # the trouvère songbook
+      "L'Image du monde": scholarly                        # Gossouin's verse encyclopedia of the
+      #                                                      world (the "Encyclopedic work" fold)
+      "Bestiaire": scholarly                               # the beasts' natures and their moral —
+      #                                                      learned natural lore, the encyclopedic fold
+      "Le Livre de l'enseignement des roys et des princes": literary/wisdom  # a mirror for
+      #                                                      princes — instruction literature (the
+      #                                                      Kudatku Bilik fold)
+      "Examens moraux": theology/treatise                  # moral examination in prose, exempla
+      #                                                      of the saints for self-scrutiny
+      "Pèlerinage de mademoiselle Sapience": literary/narrative  # Wisdom's pilgrimage to the Holy
+      #                                                      Land, an allegorical narrative
   vulgate:
     source_kind: scripture
   prague-bible-1488:
@@ -4911,6 +4995,11 @@ sources:
       Fr.Riim: literary/poetry    # Thet Freske Riim — the rhymed Frisian history
       Skelt.Riucht: legal/law     # the Skeltana Riucht (the schout's law)
       brokmrx: legal/law          # the Brokmer Recht — the law book of the Brokmerland
+  titus-old-church-slavonic:  # census 2026-12-24: two editions, one work each
+    metadata: work            # the page's edition id (TitusLevelsAdapter#work_for)
+    map:
+      kievfol: ritual/liturgy   # the Kiev Missal — Mass prayers of a Roman-rite sacramentary
+      praglist: hymn-prayer/hymn  # the Prague Fragments — Byzantine-rite hymns (Good Friday, Oktoechos)
   titus-old-lithuanian:  # census 2026-11-12: eleven editions (texte2.htm), one work each
     metadata: work       # the page's edition id (TitusLevelsAdapter#work_for)
     map:
@@ -7206,3 +7295,43 @@ sources:
     map:
       "annals": historiography/annals            # 1 — the Old Tibetan Annals I, year-by-year
       #                                            entries of the court from 650 to 747
+  linear-a-accounting:
+    source_kind: scholarly/commentary   # every record is the edition's commentary on one Linear A
+    #                                     document: summary, paraphrased scholarly claims, the
+    #                                     arithmetic check — never the document's own text
+  llyfr-ancr:         # census 2026-12-24: 16 texts of Jesus College MS 119; no genre field
+    #                   upstream — each text's title in the readme's table (Luft 2013's
+    #                   titles) is the label, folded title by title (the cgpg stance)
+    facet: genre
+    map:
+      "Ystoria Lucidar": theology/erotapokriseis # 1 — the Welsh Elucidarium of Honorius, the disciple's
+      #                                            questions on doctrine and the master's answers
+      "Ystoria Adrian ac Ipotis": theology/erotapokriseis # 1 — the emperor's questions to the child
+      #                                            Ipotis and his answers on creation and the faith
+      "Ymborth yr Enaid": theology/treatise      # 1 — the Food of the Soul, a treatise on the
+      #                                            contemplative life
+      "Y Drindod yn un Duw": theology/treatise   # 1 — a short treatise on the Trinity in one God
+      "Buchedd Dewi": hagiography/vita           # 1 — the Life of St David
+      "Buchedd Beuno": hagiography/vita          # 1 — the Life of St Beuno
+      "Marwolaeth Mair": hagiography             # 1 — the death and assumption of the Virgin (the
+      #                                            Transitus tradition), a narrative of a holy person
+      "Credo Athanasius": catechesis             # 1 — the Athanasian Creed, a confession of faith
+      "Pa ddelw y dylai dyn gredu y Dduw": catechesis # 1 — how one should believe in God, the
+      #                                            articles of the faith taught
+      "Rhinweddau Gwrando Offeren + Rhinweddau Gweled Corff Crist": catechesis # 1 — the virtues of
+      #                                            hearing Mass and of seeing the Host, lay instruction
+      "Pwyll y Pader o ddull Hu Sant": exegesis  # 1 — the meaning of the Paternoster after Hugh of
+      #                                            St Victor, commentary on a scriptural text
+      "Breuddwyd Pawl": revelation/apocalypse    # 1 — the Vision of Paul, the tour of the pains of hell
+      "Epistol y Sul": revelation                # 1 — the Sunday Letter, said to have fallen from heaven
+      "Rhybudd Gabriel": scripture               # 1 — the Annunciation, Luke 1 in Welsh
+      "Efengyl Ieuan": scripture                 # 1 — the opening of the Gospel of John in Welsh
+      "Gwlad Ieuan Fendigaid": letter/literary   # 1 — the Letter of Prester John on the marvels of
+      #                                            his land, a literary letter
+  gutorglyn:          # census 2026-12-24: the title list's 135 poems, no genre field upstream
+    # Every item is a poem: Guto'r Glyn's cywyddau, awdlau and englynion and
+    # the poems of the exchanges. The titles name the occasion (Moliant 53,
+    # Marwnad 16, Gofyn 11, Dychan 8, Diolch 7 …), not a field; folding those
+    # heads onto praise and the other sub-classes needs the full census after
+    # the crawl. A whole-source declaration, the parse-time mapping call.
+    source_kind: literary/poetry

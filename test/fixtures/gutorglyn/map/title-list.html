@@ -1,0 +1,601 @@
+
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>Gutor Glyn.net</title>
+		<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+		<meta name="viewport" content="width=device-width, maximum-scale=1.0, minimum-scale=1.0, initial-scale=1">
+
+
+<!-- For mobile displays -->
+<!--<link rel="stylesheet" type="text/css"
+	href="/static/blueprint/mobile.css" media="screen, projection" />  -->
+
+<!-- For desktop displays -->
+
+<!--[if lt IE 8]>        
+        	<link rel="stylesheet" href="/static/blueprint/ie.css" type="text/css" media="screen, projection">       
+        <![endif]-->
+<link rel="stylesheet"
+	href="//code.jquery.com/ui/1.8.16/themes/smoothness/jquery-ui.css" />
+<link type="text/css" rel="stylesheet"
+	href="/static/blueprint/screen.css" />
+<link type="text/css" rel="stylesheet"
+	href="/static/css/jquery-ui-1.8.16.custom.css" />
+<link type="text/css" rel="stylesheet"
+	href="/static/css/gutorglyn.css"/>
+
+<!-- <link type="text/css" rel="alternate stylesheet"
+	href="/static/css/white.css" title="white" media="screen, projection" /> -->	
+<link type="text/css" rel="alternate stylesheet"
+	href="/static/css/old-paper.css" title="old paper" media="screen, projection" />
+<!-- <link type="text/css" rel="alternate stylesheet"
+	href="/static/css/green.css" title="green" media="screen, projection" />	  -->		
+<link type="text/css" rel="stylesheet"
+	href="/static/css/new.css" title="new" media="screen, projection" />	
+
+<link type="text/css" rel="stylesheet"
+	href="/static/css/slidingpanel.css" media="screen, projection" />
+<link type="text/css" rel="stylesheet"
+	href="/static/css/slidingpanel2.css" media="screen, projection" />
+<link type="text/css" rel="stylesheet"
+	href="/static/css/print.css" media="print" />
+<link type="text/css" rel="stylesheet"
+	href="/static/css/css-menu/css-menu.css" media="screen" />	
+	
+<link href="/static/css/jplayer/skin/premium-pixels/premium-pixels.css" rel="stylesheet" type="text/css" />
+ 
+<script type="text/javascript"
+	src="//code.jquery.com/jquery-1.7.2.min.js"></script>
+<script type="text/javascript"
+	src="/static/js/jquery-ui-1.8.16.custom.min.js"></script>
+<script type="text/javascript" src="/static/js/gutor.js"></script>
+<script type="text/javascript" src="/static/js/jquery-gutor.js"></script>
+<script type="text/javascript" src="/static/js/raphael-min.js"></script>
+
+<script type="text/javascript" src="/static/js/vocab.js"></script>
+<script type="text/javascript" src="/static/js/jquery.tinycarousel.js"></script>
+<script type="text/javascript" src="/static/js/DoubleTapToGo.js"></script>
+<script type="text/javascript" src="/static/js/jQuery.jPlayer.2.5.0/jquery.jplayer.min.js"></script>
+<script type="text/javascript" src="/static/js/css-menu/ccs-menu_jquery.js"></script> 
+
+<!-- google-analytics -->
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H64CY05ZQ0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-H64CY05ZQ0');
+</script>
+
+<!-- google-analytics End -->
+
+
+
+
+</head>
+<body>
+	<div class="container">
+		
+
+<!-- Black Bar -->
+<div class="span-24 last" id="black-bar">
+    <form method="GET" action="/gutorglyn/poem" id="poem-select">
+ 
+ <!-- Poem Dropdown Menu -->
+<select id="poem-selection" name="poem-selection"></select>
+<!-- Poem Dropdown Menu End -->
+
+<!-- First Line Dropdown Menu -->
+
+
+
+
+<select id="first-line" name="first-line">
+    <option id="first-line-dropdown" value="#">Dewis llinell gyntaf...</option>
+    <option value="056">A adeilo hudoliaeth,</option>
+    <option value="022">A oes unplas yn siampler?</option>
+    <option value="121">Adda Fras, wylwas, a elwyn' &ndash; yn fardd,</option>
+    <option value="007">Af &acirc; mawl a fo melys</option>
+    <option value="124">Afanc, rhyw forgranc rhefrgrin &ndash; rhumenwynt,</option>
+    <option value="086">Af dduw Sul, foddus aelwyd,</option>    
+    <option value="023">Ai gwledd a wnaeth f'arglwyddwawr</option>
+    <option value="005">ArglwyddRys, eryr gwleddrym,</option>
+    <option value="078">Arglwyddwedd ar goel addas,</option>
+    <option value="079">Awst y llas fy nghastell i,</option>
+    <option value="051">Bron draw biau'r enw a drig,</option>
+    <option value="032">Brysiaf, lle mae browysedd,</option>
+    <option value="040">Caewyd deurudd caterwen,</option>
+    <option value="014">Caraf urddol Caerfyrddin,</option>
+    <option value="008">Cerais y mab &acirc;'r corun,</option>
+    <option value="075">Cwncwerwyr oedd y gw&ycirc;r gynt,</option>
+    <option value="083">Chwerddais am ben Sais o'r sir,</option>
+    <option value="013">Dafydd, brydydd a brawdwr,</option> 
+    <option value="068">Dafydd fab, difudd ei fod,</option>         
+    <option value="017">Dafydd Mathau, bendefig,</option>
+    <option value="090">Dafydd o braffwydd Broffwyd</option>
+    <option value="037">Dafydd, mae'r beirdd yn dyfod,</option>
+    <option value="018a">Darogan fydd a ganwyf,</option>
+    <option value="028">Dau dir, ni newidiwyd un,</option>
+    <option value="024">Dawns o Bowls! Doe'n ysbeiliwyd,</option>
+    <option value="123">Deffro Twm gidwm, gedyrn &ndash; dy ddannedd,</option>
+    <option value="109">Deliais, o glwyf a dolur</option>
+    <option value="044">Deubeth a red drwy'r gwledydd,</option>
+    <option value="062">Dilyd henw deiliad hynwyf,</option>
+    <option value="045">Diwedd hen fu 'r fargen fau,</option>
+    <option value="036">Doe darfu'r Deau derfyn,</option>
+    <option value="084">Duw a roes ym o dir saint</option>    
+    <option value="052">Duw Rh&ecirc;n dug Edwart Frenin,</option>
+    <option value="042">Dwfr Alwen doe fu'r wylaw,</option>
+    <option value="073">Dyn traws f&ucirc;m yn dwyn tros f&ocirc;r</option>
+    <option value="009">Dyn wyf doe a anafwyd,</option>
+    <option value="046b">Eich rhybudd 'r ydwy', &acirc; chribau &ndash; rhedyn</option>
+    <option value="053">Elen aur llen o'r Llannerch</option>
+    <option value="041">Er treulio punt yn Llundain,</option>
+    <option value="018">Ewch yn iach, ni chwenychaf</option>
+    <option value="046a">Fy nhad oedd gachiad, guchiau &ndash; tylluan,</option>
+    <option value="101a">Gutun y Glyn, a fu glaf,</option>
+    <option value="101">Gwae a gynhaliodd i gyd</option>
+    <option value="119">Gwae'r gwan dau oedran nid edrych, &ndash; ni chwardd,</option>
+    <option value="016">Gwn waith, o gariad gwen &wcirc;yl,</option>
+    <option value="122">Gwylliad, grym eirchiad, gorau marchog &ndash; gynt</option>
+    <option value="026">Gynt y rhoed yn gynta' rhan</option>
+    <option value="107">Hawdd fyd heddiw i fwydau,</option>
+    <option value="092">Hywel, ni chysgaf haeach,</option>
+    <option value="071">I Gelli-wig ac i'w llys</option>
+    <option value="089">I gilio rhag ei elyn</option>
+    <option value="038">Iechyd i &wcirc;r uchod &ecirc;l</option>
+    <option value="085">Iolo, tuthiodd at Ithael,</option>
+    <option value="012">Llawen wyf i'm plwyf a'm plas &ndash; diofal,</option>
+    <option value="104">Llawer nos, llew'r Waun Isaf,</option>
+    <option value="033">Lle nid da lliw onid du,</option>
+    <option value="111">Llwyddiant i'r tenant a'r tai &ndash; a'r wengaer</option>
+    <option value="105">Llydan oedd gastell Edwart</option>
+    <option value="113">Llys rydd ym y sydd, ansoddau &ndash; llu dalm,</option>
+    <option value="064">Llywygais garllaw eigion,</option>
+    <option value="082">Mae arch yn Ystrad Marchell</option>
+    <option value="120">Mae arofyn am ryfel</option>
+    <option value="098">Mae ceidwad i'n gwlad a'n gwledd,</option>
+    <option value="034">Mae dawn Duw i'm dyn diwael,</option>
+    <option value="115">Mae deusant i'm dewisaw,</option>
+    <option value="110">Mae eryr ar holl w&ycirc;r ll&ecirc;n</option>
+    <option value="055">Mae gwahawdd ym a gohir</option>
+    <option value="063">Mae heddiw ym wahoddion</option>
+    <option value="081">Mae i'm cefn er ys pythefnos</option>
+    <option value="065">Mae llef oer, mae llifeiriaint</option>
+    <option value="116">Mae poen ym a hap ennyd,</option>
+    <option value="059">Mae un ceidwad mewn cadair</option>
+    <option value="118">Mae un cun yma i'n cynnal,</option>
+    <option value="117">Mae'r henwyr? Ai meirw'r rheini?</option>
+    <option value="029">Mae'r tarw mawr o'r Mortmeriaid?</option>
+    <option value="054">Marw Dafydd y sydd fal saeth &ndash; i'm esgyrn</option>
+    <option value="049">Mawr fu Hywel a Meurig</option>
+    <option value="050">Mawr fu'r cri am y Trihael,</option>
+    <option value="020">Mawr yw dysg (yno mae'r da)</option>
+    <option value="087">Mawr yw'r gair am y teirodd,</option>
+    <option value="077">Mi a euthum i 'Mwythig</option>
+    <option value="047">Mi a welais, mau wylaw,</option>
+    <option value="060">Milwr a g&acirc;r moli'r gw&ycirc;dd,</option>
+    <option value="088">Mis drwg a fu 'm Mhowys draw,</option>
+    <option value="039">Mredudd, ai yma'r ydwyd?</option>
+    <option value="058">Mynnwn 'y mod mewn un man,</option>
+    <option value="080">Ni chair ustus na Christiawn</option>
+    <option value="093">Ni fynnaf ataf llei notier &ndash; gywely,</option>
+    <option value="095">Ni phery stad na phwrs dyn</option>
+    <option value="068b">'N&ocirc;l bwrw trosol, peri trwsio &ndash; 'i ddorglwyd</option>    
+    <option value="046">Och w&ycirc;r, a glywsoch, werin, &ndash; y damwain,</option>
+    <option value="114">Oed trywyr yt, Trahaearn,</option>
+    <option value="001">Oer oedd weled urddolion</option>
+    <option value="108">Ordain ar y deon wyf,</option>
+    <option value="003">Pan sonier i'n amser ni</option>
+    <option value="097">Pererin piau'r awron</option>
+    <option value="043">Prelad ar ein gwlad o Glwyd &ndash; i Ddyfrdwy,</option>
+	<option value="070">Pwy'r mab ll&ecirc;n p&ecirc;r ym mhob llys?</option>    
+    <option value="074">Pwy sy geidwad teirgwlad hy,</option>    
+    <option value="100">Rhobert, uwch rhiwiau Aber,</option>
+    <option value="015">Rhoist, lew, win a rhost lawer,</option>    
+    <option value="061">Rhoi t&ycirc;'r wyf fry ar y fron,</option>
+    <option value="020a">Rhyfedd ydiw arfeddyd</option>
+    <option value="106">Sain Cristoffr a fu'n offrwm</option>
+    <option value="019">S&acirc;l rhugl yn seiliaw Rhaglan,</option>    
+    <option value="011">Seythydd wyf, od ymsaethaf</option>
+    <option value="031">Siancyn, wayw ennyn annwyd,</option>
+    <option value="099">Sieffrai, a yf osai Ffrainc,</option>
+    <option value="044a">Sulien a'th geidw, Syr Bened,</option>
+    <option value="067">Sywidw Asaf ydwyd,</option>
+    <option value="025">Tair blynedd rhyfedd fu'r rhain:</option>
+    <option value="004">Teimlwr gw&ycirc;r, teml i&ocirc;r gwiwrent,</option>        
+    <option value="030">Tlos fu anrheg Taliesin,</option>
+    <option value="021">Tri llu aeth i Gymru gynt,</option>
+    <option value="125">Tri llu, oergwymp tra llwyrgoll,</option>
+    <option value="065a">Tristach yw Cymry trostyn',</option>
+    <option value="027">Tyfodd g&wcirc;r at Dafydd Gam</option>
+    <option value="096">Tyfodd un o blant difeth</option>
+    <option value="072">Wylofus wyf fal afon,</option>
+    <option value="035">Y du hydr o'r Deheudir,</option>
+    <option value="068a">Y dyn a sigwyd ei au</option>
+    <option value="091">Y g&wcirc;r ar war y garreg</option>
+    <option value="057">Y g&wcirc;r mawr a egyr M&ocirc;n</option>
+    <option value="069">Y Grog i bob dyn o gred</option>   
+    <option value="048">Y gwrda o gywirdeb</option>     
+    <option value="112">'Y nghred, pei gallwn redeg</option>    
+    <option value="094">Y llwyn gwydr yn Llangedwyn,</option>
+    <option value="006">Y mae dolur i'm dilyn,</option>
+    <option value="002">Y mae glaw am a glywais</option>
+    <option value="010">Y mae g&wcirc;r ym i'w garu,</option>
+    <option value="066">Y mae llwdn yma llednoeth</option>
+    <option value="076">Yn dripheth y'th wn&acirc;nt, Ruffudd,</option>
+    <option value="126">Yn iach, awen na chywydd!</option>
+    <option value="102">Yn ieuanc b&ucirc;m flaeneuwr,</option>
+    <option value="103">Yr eryrod arwraidd,</option>
+</select>
+
+
+
+
+
+<!-- First Line Menu End -->               
+             
+    </form>
+    <form method="GET" action="/gutorglyn/search/" onsubmit="return validateTopSearchBox()">
+        <label id="search-for" for="searchVal">&nbsp;&nbsp;Chwilio am 
+        </label>
+        <input type="text" name="searchVal" title="search" id="searchVal" class="top-search-box"/>
+        <input type="hidden" name="per-page"  id="per-page" value="10"/>
+        <input type="hidden" name="page-start"  id="page-start" value="0"/>
+        <input type="hidden" name="search-option"  id="search-option" value="ignore-diacritics"/>  
+        <input type="submit" id="search-button" value="Chwilio">
+    	<a id="advanced-search-link-top" href="/gutorglyn/search-start">Chwilio uwch</a>
+	    <button class="show-menu"></button>
+    </form>
+    <span class="top-links">
+		<a href="#" class="language-switch"></a>&nbsp;
+	</span>
+</div>
+<!-- Black Bar End -->
+
+<script type="text/javascript" src="/static/js/black-bar.js"></script>
+
+
+
+
+
+
+		<div class="span-10 last">
+			<a href="/gutorglyn/index"><img id="gg-logo" alt="guto'r glyn.net"
+				src="/static/img/logo/gg-logo-1.png"></a>
+		</div>
+		
+
+
+<!-- Top Nav links -->
+<div class="span-24 last">
+	<div id="menu-button">Cynnwys</div>
+	<div id='cssmenu'>
+		<ul>
+			<li><a href="/"><span>Cartref</span></a></li>
+			<li class='has-sub'><a href="#"><span>Y Golygiad</span></a>
+				<ul>
+					<li><a href="/gutorglyn/poem/"><span>Y Cerddi</span></a></li>
+					<li><a href="/gutorglyn/title-list"><span>Rhestr Teitlau</span></a></li>
+					<li><a href="/gutorglyn/patron-list"><span>Noddwyr a Beirdd</span></a></li>
+					<li><a href="/gutorglyn/get-personal-names"><span>Enwau Personol</span></a></li>
+	                <li><a href="/gutorglyn/get-place-names"><span>Enwau Lleoedd</span></a></li>                
+					<li><a href="/gutorglyn/get-manuscripts/"><span>Llawysgrifau a Cherddi</span></a></li>
+				</ul>
+			</li>
+			<li class="has-sub"><a href="#"><span>Adnoddau</span></a>
+	            <ul>
+	                <li><a href="/gutorglyn/biog"><span>Bywgraffiad</span></a></li>
+	                <li><a href="/gutorglyn/about"><span>Am y prosiect</span></a></li>
+	                <li><a href="/gutorglyn/guidelines"><span>Canllawiau</span></a></li>
+	                <li class="has-sub">
+	                	<a href="#"><span><span>Perfformiadau</span></span></a>
+	                	<ul>
+	                		<li><a href="/gutorglyn/drwm"><span>Y Gerdd a’r Gân</span></a></li>
+	                	</ul>
+	                </li>
+	                <li class="has-sub">
+	                	<a href="#"><span>Cyhoeddiadau</span></a>
+	                	<ul>
+	                		<li><a href="/gutorglyn/essays"><span>Gwalch Cywyddau Gwŷr</span></a></li>
+	                	</ul>
+	                </li>	                
+	                <li class="has-sub">
+	                	<a href="#"><span>Erthyglau</span></a>
+	                	<ul>
+	                		<li><a href="/gutorglyn/tuchwith"><span>Golygu Digidol</span></a></li>
+							<li><a href="/gutorglyn/musical-companions"><span>Cyfeillion Cerddorol</span></a></li>
+	                	</ul>               	
+	                </li>
+	            </ul>			
+			</li>
+			<li class='last'><a href="/gutoswales/cy/index.php"><span>Cymru Guto</span></a></li>
+		</ul>
+	</div>
+</div>
+
+<!-- Top Nav links End-->
+
+
+
+
+		<div class="prepend-2 span-20 title-holder">
+		
+
+<hr class="space">
+<div class="span-22">
+<h2>Rhestr o Deitlau</h2>
+</div>
+<div class="span-22 search-group">
+<p>Defnyddiwch y blwch isod i ddod o hyd i deitlau cerddi. Teipiwch o leiaf tair llythyren o unrhyw le yn y teitl.</p>
+  <form name="search_form" id="searchForm" method="GET" action="/gutorglyn/get-poem">
+   <label for="searchVal">Dod o hyd i deitl: </label>
+   <input type="text" id="search-title" name="search-title" />
+  </form>
+</div>
+<hr class="space"/>
+<div class="span-22 title-list">
+
+    <a href="/gutorglyn/poem/?poem-selection=001">1 - Moliant i Syr Rhisiart Gethin ap Rhys Gethin o Fuellt, capten
+        Mantes yn Ffrainc</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=002">2 - Dathlu rhyddid Syr Rhisiart Gethin ap Rhys Gethin o Fuellt, capten
+        Mantes yn Ffrainc</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=003">3 - Moliant i Fathau Goch o Faelor</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=004">4 - Brwydr y beirdd yn erbyn gwin Tomas ap Watgyn o Landdewi
+        Rhydderch</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=005">5 - Salwch yr Abad Rhys ap Dafydd o Ystrad-fflur</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=006">6 - Cwyn am absenoldeb yr Abad Rhys ap Dafydd o Ystrad-fflur</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=007">7 - Moliant i'r Abad Rhys ap Dafydd o Ystrad-fflur</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=008">8 - Awdl foliant i'r Abad Rhys ap Dafydd o Ystrad-fflur</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=009">9 - Marwnad yr Abad Rhys ap Dafydd o Ystrad-fflur</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=010">10 - Moliant i Hywel ap Llywelyn Fychan o Lyn Aeron</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=011">11 - Moliant i Rys ap Dafydd o Uwch Aeron</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=012">12 - Awdl foliant i Ddafydd ap Tomas o Flaen-tren</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=013">13 - Moliant i Ddafydd ap Tomas o Flaen-tren</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=014">14 - Moliant i Syr Rhys ap Tomas o Abermarlais</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=015">15 - Moliant i Rys ap Siancyn o Lyn-nedd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=016">16 - Moliant i Syr Wiliam, offeiriad Merthyr Tudful</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=017">17 - Moliant i Ddafydd Mathau o Landaf</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=018a">18a - Hywel Dafi yn cyhuddo Guto'r Glyn o ganu celwydd o flaen Morgan
+        ap Rhosier o Wynll&wcirc;g</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=018">18 - Ateb cyhuddiad Hywel Dafi ei fod yn wenieithiwr</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=019">19 - Moliant i Syr Wiliam ap Tomas o Raglan</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=020a">20a - Ateb Hywel Dafi</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=020">20 - Ymryson Guto'r Glyn a Hywel Dafi yn llys Syr Wiliam
+        Herbert</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=021">21 - Moliant i Wiliam Herbert o Raglan, iarll cyntaf Penfro, ar
+        &ocirc;l cipio castell Harlech, 1468</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=022">22 - Moliant i Golbrwg, cartref Syr Rhisiart Herbert</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=023">23 - Moliant i Wiliam Herbert o Raglan, iarll cyntaf Penfro</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=024">24 - Marwnad Wiliam Herbert o Raglan, iarll cyntaf Penfro</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=025">25 - Annog Wiliam Herbert, ail iarll Penfro, i ddial ei dad</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=026">26 - Cysuro Ann Herbert, iarlles Penfro, ar &ocirc;l marwolaeth ei
+        g&wcirc;r</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=027">27 - Moliant i Syr Water Herbert</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=028">28 - Moliant i Wiliam Herbert o Benfro a Llanfihangel Troddi</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=029">29 - Annog Edward IV i adfer trefn yng Nghymru</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=030">30 - Moliant i Phylib ap Gwilym Llwyd o Drefgwnter</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=031">31 - Moliant i Siancyn Hafart o Aberhonddu</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=032">32 - Ymweld &acirc; Harri Gruffudd o'r Cwrtnewydd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=033">33 - Moliant i wallt du Harri Gruffudd o'r Cwrtnewydd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=034">34 - Ymrafael Harri Gruffudd o'r Cwrtnewydd ac Ieuan Gethin am serch
+        Gwladus o Lyn-nedd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=035">35 - Cybydd-dod Harri Gruffudd o'r Cwrtnewydd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=036">36 - Marwnad Harri Gruffudd o'r Cwrtnewydd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=037">37 - Moliant i Ddafydd Llwyd ap Dafydd o'r Drenewydd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=038">38 - Moliant i'r Faenor, cartref Edward ap Hywel a Gwenll&iuml;an
+        ferch Rhys</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=039">39 - Gofyn march gan Faredudd ab Ifan Fychan o Gedewain ar ran
+        Rheinallt ap Rhys Gruffudd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=040">40 - Marwnad Hywel ab Owain o Lanbryn-mair</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=041">41 - Moliant i law arian Si&ocirc;n Dafi</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=042">42 - Marwnad Einion ap Gruffudd o Lechwedd Ystrad</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=043">43 - Awdl foliant i Syr Bened, person Corwen</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=044a">44a - Ymateb Tudur Penllyn i Guto'r Glyn a'i gyngor i Syr
+        Bened</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=044">44 - Porthmona</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=045">45 - Ymateb Guto'r Glyn i Dudur Penllyn</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=046a">46a - Dychan gan Ieuan ap Tudur Penllyn i Dudur Penllyn</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=046b">46b - Ateb Tudur Penllyn i'r beirdd a'i testuniodd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=046">46 - Ymateb Guto'r Glyn i Ieuan ap Tudur Penllyn</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=047">47 - Marwnad Syr Bened, person Corwen</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=048">48 - Moliant i Ieuan ab Einion ac Angharad ferch Dafydd o'r Cryniarth
+        a'u hwyth plentyn</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=049">49 - Moliant i Feurig Fychan ap Hywel Selau o Nannau, ei wraig
+        Angharad ferch Dafydd, eu mab Dafydd a'i wraig yntau Elen ferch Hywel</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=050">50 - Marwnad Meurig Fychan ap Hywel Selau a'i wraig Angharad ferch
+        Dafydd o Nannau</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=051">51 - Diolch i Ddafydd ap Meurig Fychan ac Elen ferch Hywel o Nannau am
+        farch</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=052">52 - Marwnad Gruffudd Fychan ap Gruffudd o Gorsygedol</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=053">53 - Gofyn ffaling gan Elen ferch Robert Pilstwn o'r
+        Llannerch</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=054">54 - Englynion marwnad Dafydd Nanmor ac Ieuan Deulwyn</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=055">55 - Moliant i Wiliam ap Gruffudd o Gochwillan</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=056">56 -Moliant i Wiliam Fychan ap Gwilym o'r Penrhyn</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=057">57 - Moliant i Wiliam Fychan ap Gwilym o'r Penrhyn a thair ardal ei
+        awdurdod</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=058">58 - Diolch i Risiart Cyffin ab Ieuan Llwyd, deon Bangor, am
+        bwrs</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=059">59 - Diolch i Risiart Cyffin ab Ieuan Llwyd, deon Bangor, am
+        baderau</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=060">60 - Gofyn gwalch gan Huw Bwlclai ap Wiliam Bwlclai o Fiwmares ar ran
+        Rhisiart Cyffin ab Ieuan Llwyd, deon Bangor</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=061">61 -Gofyn teils gan Risiart Cyffin ab Ieuan Llwyd, deon Bangor, ar ran
+        Syr Gruffudd ab Einion o Henllan</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=062">62 - Moliant i Ddafydd ap Gwilym o Lwydiarth</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=063">63 - Moliant i bum mab Llywelyn ap Hwlcyn o F&ocirc;n</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=064">64 - Moliant i Huw Lewys ap Llywelyn o Brysaeddfed pan fu bron &acirc;
+        boddi</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=065a">65a - Dychan gan Lywelyn ap Gutun i Guto'r Glyn pan haerwyd ei
+        foddi</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=065">65 - Ateb i ddychan Llywelyn ap Gutun</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=066">66 - Dychan i Ddafydd ab Edmwnd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=067">67 - Dychan i Ddafydd ab Edmwnd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=068a">68a - Dychan i geilliau Guto'r Glyn gan Ddafydd ab Edmwnd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=068b">68b - Dychan gan Ddafydd ab Edmwnd i Guto'r Glyn</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=068">68 - Dychan i gal Dafydd ab Edmwnd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=069">69 - Ymbil &acirc;'r Grog yng Nghaer ar ran Dafydd ab Ieuan</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=070">70 - Moliant i Syr Hywel ap Dai o Laneurgain</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=071">71 - Moliant i Domas Salbri ap Harri Salbri o Leweni a'i
+        dylwyth</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=072">72 - Marwnad Si&ocirc;n ap Madog Pilstwn o Hafod-y-wern</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=073">73 - Gofyn saeled gan Wiliam Rodn ap Richard Rodn o Holt ar ran Dafydd
+        Bromffild o Fers</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=074">74 - Moliant i Rosier ap Si&ocirc;n Pilstwn o Emral</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=075">75 - Moliant i Si&ocirc;n Hanmer ap Si&ocirc;n Hanmer o Halchdyn a'r
+        Llai</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=076">76 - Gofyn cyllell hela gan Rruffudd ap Rhys o I&acirc;l ar ran
+        Si&ocirc;n Hanmer ap Si&ocirc;n Hanmer o Halchdyn a'r Llai</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=077">77 - Moliant i'r Abad Tomas o Amwythig</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=078">78 - Moliant i Si&ocirc;n Talbod, trydydd iarll Amwythig</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=079">79 - Moliant i Syr Rosier Cinast ap Gruffudd o'r Cnwcin</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=080">80 - Moliant i Syr Si&ocirc;n Bwrch ap Huw Bwrch o'r Drefrudd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=081">81 - Diolch i Si&acirc;n Bwrch ferch William Clopton o'r Drefrudd am
+        ei gofal</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=082">82 - Marwnad Llywelyn ab y Moel</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=083">83 - Moliant i Ruffudd Fychan ap Gruffudd Deuddwr o'r
+        Collfryn</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=084">84 - Moliant i Syr Si&ocirc;n Mechain, person Llandrinio</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=085">85 - Moliant i d&ycirc; newydd Syr Si&ocirc;n Mechain, person
+        Llandrinio</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=086">86 - Moliant i Ddafydd Llwyd ap Gruffudd o Abertanad</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=087">87 - Diolch i Gatrin ferch Maredudd o Abertanad a'i g&wcirc;r, Dafydd
+        Llwyd ap Gruffudd, am bwrs</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=088">88 - Marwnad Gweurful ferch Madog o Abertanad</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=089">89 - Marwnad Dafydd Llwyd ap Gruffudd o Abertanad</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=090">90 - Ar achlysur ailadeiladu t&ycirc; Hywel ab Ieuan Fychan ym
+        Moeliwrch</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=091">91 - Moliant i Hywel ab Ieuan Fychan o Foeliwrch</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=092">92 - I iach&aacute;u glin Hywel ab Ieuan Fychan o Foeliwrch</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=093">93 - Englynion ymryson rhwng Ieuan ap Gruffudd Leiaf a Guto'r
+        Glyn</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=094">94 - Moliant i Ddafydd Cyffin ab Iolyn o Langedwyn</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=095">95 - Moliant i Faredudd ap Hywel o Groesoswallt</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=096">96 - Moliant i Sieffrai Cyffin ap Morus o Groesoswallt</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=097">97 - Moliant i Sieffrai Cyffin ap Morus o Groesoswallt a'i wraig,
+        Si&acirc;n ferch Lawrence Stanstry</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=098">98 - Gofyn brigawn gan Sieffrai Cyffin ap Morus o Groesoswallt ar ran
+        Dafydd Llwyd ap Gruffudd o Abertanad</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=099">99 - Gofyn corn hela gan Sieffrai Cyffin ap Morus o Groesoswallt ar
+        ran Si&ocirc;n Eutun ap Si&acirc;ms Eutun o Barc Eutun</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=100">100 - Gofyn dau filgi gan Robert ab Ieuan Fychan o Goetmor ar ran
+        Sieffrai Cyffin ap Morus o Groesoswallt</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=101a">101a - Dychan gan Syr Rhys i Guto'r Glyn ac yntau gartref yn glaf y
+        Nadolig</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=101">101 - Ateb i ddychan Syr Rhys</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=102">102 - Moliant i Groesoswallt</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=103">103 - Moliant i feibion Edward ap Dafydd o Fryncunallt</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=104">104 - Marwnad Edward ap Dafydd o Fryncunallt</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=105">105 - Marwnad Robert Trefor ab Edward o Fryncunallt</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=106">106 - I gymodi ag Ieuan Fychan ab Ieuan o Bengwern</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=107">107 - Moliant i Si&ocirc;n Edward o Blasnewydd a'i wraig, Gwenhwyfar
+        ferch Elis Eutun </a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=108">108 - Gofyn wyth ych ar ran Rhisiart Cyffin ab Ieuan Llwyd, deon
+        Bangor</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=109">109 - Diolch i'r Abad Dafydd ab Ieuan o Lyn-y-groes a Rhisiart Cyffin
+        ab Ieuan Llwyd, deon Bangor, am wella briw</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=110">110 - Diolch i'r Abad Dafydd ab Ieuan o Lyn-y-groes am fwcled</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=111">111 - Awdl foliant i'r Abad Dafydd ab Ieuan o Lyn-y-groes</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=112">112 - Moliant i'r Abad Dafydd ab Ieuan o Lyn-y-groes</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=113">113 - Awdl foliant i'r Abad Dafydd ab Ieuan o Lyn-y-groes</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=114">114 - Gofyn i Drahaearn ab Ieuan o Ben-rhos am gael benthyg Llyfr y
+        Greal ar ran Abad Dafydd ab Ieuan o Lyn-y-groes</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=115">115 - Moliant i'r Abad Dafydd ab Owain o Ystrad Marchell</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=116">116 - Guto'r Glyn yn amddiffyn ei le yng Nglyn-y-groes</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=117">117 - Moliant i'r Abad Dafydd ab Ieuan o Lyn-y-groes</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=118">118 - Myfyrdod diwedd oes</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=119">119 - Ei englyn olaf</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=120">120 - Cowydd gan Guto Powys i ofyn llurig gan Si&ocirc;n Abral o'r Gilwch,
+        swydd Henffordd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=121">121 - Gosteg o englynion ansicr eu hawduraeth ynghylch dagr a roddodd
+        Tudur Aled i Hywel Grythor</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=122">122 - Gosteg o englynion ansicr eu hawduraeth i annog Rhys Grythor i
+        ofyn ffaling gan yr Abad Dafydd o Faenan</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=123">123 - Englyn ansicr ei awduraeth i was y bardd a oedd yn rhincian
+        dannedd yn ei gwsg</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=124">124 - Englyn ansicr ei awduraeth i rywun a rechodd</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=125">125 - Marwnad ddienw i Syr Wiliam ap Tomas o Raglan</a><br/>
+    <a href="/gutorglyn/poem/?poem-selection=126">126 - Marwnad Guto'r Glyn gan Gutun Owain</a><br/>
+    <br/>
+    <br/>
+
+</div>
+
+<script>
+ $(document).ready(function() {	
+ var myArr = [];
+
+ $.ajax({
+   type: "GET",
+   url: "/static/docs/titles.xml",
+   dataType: "xml",
+   success: parseXml,
+   complete: setupAC,
+   failure: function(data) {
+     alert("XML File could not be found");
+   }
+ });
+
+ function parseXml(xml)
+ {
+   $(xml).find("option").each(function()
+   {
+     myArr.push($(this).text());
+   });
+ }
+
+ function setupAC() {
+   $("input#search-title").autocomplete({
+   source: myArr,
+   minLength: 3,
+   select: function(event, ui) {
+     $("input#search-title").val(ui.item.value);
+     $("#searchForm").submit();
+   },
+   open: function() { 
+       $('.ui-menu')
+           .width(650);
+   } 
+  });
+ }  
+});
+</script>
+<hr class="space">
+<hr class="space">
+
+		</div>
+
+	
+
+<div class="span-24 last" id="footer">
+	<div id="hidden-length-alert-text">Gwall: Hyd y term chwilio annilys, rhaid iddo fod yn 4 neu ragor o nodau </div>
+	<div class="span-24 last" id="funding-logos">
+		<a href="http://www.llgc.org.uk/"><img src="/static/img/logo/glw-logo.gif" alt="GLW Logo"></a>&nbsp;&nbsp;&nbsp;
+		<a href="http://www.wales.ac.uk/en/CentreforAdvancedWelshCelticStudies/IntroductiontotheCentre.aspx"><img src="/static/img/logo/uw-logo.png" alt="University of Wales Logo"></a>&nbsp;&nbsp;&nbsp;	
+		<a href="http://www.ahrc.ac.uk"><img src="/static/img/logo/ahrc-small.png" alt="AHRC Logo"></a>
+		<a href="http://www.swansea.ac.uk"><img src="/static/img/logo/su_logo.png" alt="Swansea University Logo"></a>&nbsp;&nbsp;		
+		<a href="http://www.rcahmw.gov.uk/"><img src="/static/img/logo/RCAHMW_logo_web.png" alt="RCAHMW Logo"></a>
+	</div>
+	<div class="span-24 last" id="copyright">&copy;<a href="http://www.wales.ac.uk/cy/YGanolfanGeltaidd/CyflwyniadGanolfan.aspx">2013 Canolfan Uwchefrydiau Cymreig a Cheltaidd</a>
+	</div>
+	<div class="span-24 last">
+		<hr class="space" />
+	</div>
+</div>
+
+   
+	</div>
+	<!-- Container End --> 
+	<script>
+	$( function()
+	{
+		$( '#nav li:has(ul)' ).doubleTapToGo();
+	});
+	</script>
+   </body>
+</html>

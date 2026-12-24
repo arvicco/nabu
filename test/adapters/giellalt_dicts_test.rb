@@ -43,13 +43,30 @@ class GiellaltDictsTest < Minitest::Test
 
   # --- discover --------------------------------------------------------------
 
+  # The pairs of the Permic, Mordvin and Mari languages and of the Saami
+  # languages (added 2026-12-24): each repository's LICENSE is the CC BY 4.0
+  # legal code and its README states the CC BY 4.0 licence (read 2026-12-24).
+  EASTERN_AND_SAAMI = %w[
+    kpv-rus rus-kpv kpv-koi kpv-udm udm-fin fin-udm est-udm hun-udm udm-hun myv-deu deu-myv eng-myv
+    est-myv mdf-rus rus-mdf rus-myv mdf-eng mdf-myv myv-mdf mhr-rus mrj-rus mhr-mrj mrj-mhr
+    sme-nob nob-sme fin-sme fin-smn sma-fin sma-mul sma-sme sma-swe sme-eng sme-fin sme-sma sme-smj
+    sme-smn smj-sme smn-fin smn-sme sms-mul swe-sma nob-sma nob-smj nob-sms sjd-sjt
+  ].freeze
+
+  # Left out: no licence stated (GitHub NOASSERTION, no LICENSE file), or no
+  # dictionary file in src/ (only a README and LICENSE).
+  LEFT_OUT = %w[
+    fin-sms sjd-rus sjd-mul sje-mul koi-kpv udm-kpv myv-eng myv-est
+    sme-spa smj-nob smj-nob-x-habmer sme-fin-x-vest fin-sme-x-vest
+  ].freeze
+
   def test_discover_takes_src_and_inc_xml_of_every_listed_repository
     ids = adapter.discover(FIXTURES).map(&:id)
     assert_equal %w[
       giellalt-lav-liv:particles_lavliv giellalt-fin-liv:N_finliv giellalt-vot-rus:Num_votrus
       giellalt-rus-vot:CC_rusvot giellalt-rus-vep:V_rusvep giellalt-olo-rus:Num_olorus
       giellalt-rus-olo:misc_incoming_rusolo giellalt-rus-olo:A_rusolo
-    ], ids
+    ], ids.first(8)
     assert_equal ids.uniq, ids
     assert(adapter.discover(FIXTURES).all? { |ref| ref.source_id == "giellalt-dicts" })
   end
@@ -61,6 +78,51 @@ class GiellaltDictsTest < Minitest::Test
     assert File.file?(File.join(FIXTURES, "dict-lav-liv", "README.md"))
     paths = adapter.discover(FIXTURES).map(&:path)
     refute(paths.any? { |p| p.end_with?(".dtd", ".md") })
+  end
+
+  def test_the_eastern_and_saami_repositories_are_listed_one_shelf_each
+    repos = Nabu::Adapters::GiellaltDicts::REPOS
+    EASTERN_AND_SAAMI.each do |pair|
+      spec = repos.fetch("dict-#{pair}")
+      from, to = pair.split("-", 2)
+      assert_equal "giellalt-#{pair}", spec.slug
+      assert_equal from, spec.language, "#{pair}: the shelf keeps upstream's direction"
+      assert_equal to, spec.equivalents_language
+      assert_equal :native, spec.mode
+    end
+    LEFT_OUT.each { |pair| refute repos.key?("dict-#{pair}"), pair }
+    assert_equal 7 + EASTERN_AND_SAAMI.size, repos.size
+  end
+
+  def test_every_new_repository_yields_its_src_fixture_and_nothing_else
+    by_repo = adapter.discover(FIXTURES).group_by { |ref| ref.metadata.fetch("repo") }
+    EASTERN_AND_SAAMI.each do |pair|
+      refs = by_repo.fetch("dict-#{pair}") { flunk "no fixture document for dict-#{pair}" }
+      assert(refs.all? { |ref| File.basename(File.dirname(ref.path)) == "src" }, pair)
+    end
+  end
+
+  def test_the_new_repositories_leave_inc_and_the_meta_file_unread
+    # inc/ of these repositories holds unsorted incoming material (raw
+    # exports, some not well-formed); src/meta.xml is the dictionary's
+    # site metadata. One specimen of each is pinned beside the taken files.
+    assert File.file?(File.join(FIXTURES, "dict-kpv-rus", "inc", "Other_kpvrus.xml"))
+    assert File.file?(File.join(FIXTURES, "dict-sme-nob", "src", "meta.xml"))
+    paths = adapter.discover(FIXTURES).map(&:path)
+    refute(paths.any? { |p| p.end_with?("/dict-kpv-rus/inc/Other_kpvrus.xml", "/meta.xml") })
+  end
+
+  def test_the_sparse_cone_fetches_inc_only_where_it_is_read
+    klass = Nabu::Adapters::GiellaltDicts
+    assert_includes klass.sparse_for("dict-rus-vep"), "/inc/*.xml"
+    refute_includes klass.sparse_for("dict-kpv-rus"), "/inc/*.xml"
+    assert_includes klass.sparse_for("dict-kpv-rus"), "/src/*.xml"
+  end
+
+  def test_a_saami_entry_reads_in_upstreams_direction
+    star = entry("giellalt-sme-eng", "X_smeeng:Boahji")
+    assert_equal "pole-star", star.gloss
+    assert_equal "sme", star.language
   end
 
   def test_discovery_skips_are_counted_and_none_in_the_fixtures
@@ -88,10 +150,12 @@ class GiellaltDictsTest < Minitest::Test
 
   def test_each_repository_is_one_shelf_with_its_language
     by_slug = documents.group_by(&:slug).transform_values { |docs| docs.map(&:language).uniq }
-    assert_equal({ "giellalt-lav-liv" => ["liv"], "giellalt-fin-liv" => ["liv"],
-                   "giellalt-vot-rus" => ["vot"], "giellalt-rus-vot" => ["rus"],
-                   "giellalt-rus-vep" => ["rus"], "giellalt-olo-rus" => ["olo"],
-                   "giellalt-rus-olo" => ["rus"] }, by_slug)
+    expected = { "giellalt-lav-liv" => ["liv"], "giellalt-fin-liv" => ["liv"],
+                 "giellalt-vot-rus" => ["vot"], "giellalt-rus-vot" => ["rus"],
+                 "giellalt-rus-vep" => ["rus"], "giellalt-olo-rus" => ["olo"],
+                 "giellalt-rus-olo" => ["rus"] }
+    EASTERN_AND_SAAMI.each { |pair| expected["giellalt-#{pair}"] = [pair.split("-").first] }
+    assert_equal expected, by_slug
   end
 
   def test_native_entries_keep_upstreams_direction

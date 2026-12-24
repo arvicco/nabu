@@ -1,0 +1,12 @@
+sources:
+  late-han-transcriptions:
+    # lect: machine-postured — the zho → zho:lhan row in config/lect_overrides.yml.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; a word list of Chinese transcriptions of Indic Buddhist terms"}
+    dating: {posture: undatable, note: "a dictionary shelf — the file carries no dates; the Late
+        Han period rides the zho:lhan lect"}
+    places: {posture: unplaced, note: "a dictionary shelf — place names are entries (天竺,
+        乾陀羅), never a document place"}
+    script: {posture: implied, note: "Chinese characters as found in the Taishō and the Kongō-ji
+        manuscripts, the language's written norm; reconstructions in IPA-style notation, Indic
+        words romanized"}

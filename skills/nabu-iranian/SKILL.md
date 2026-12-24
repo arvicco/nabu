@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: iranian
   origin: generated
-  sources: "bartholomae cab-corpus cab-manuscripts cdli ganjoor iedc openampd oracc perseus-farsilit shkz skjaervo-khotanese wiktionary-fa wiktionary-ira-pro wiktionary-peo"
+  sources: "bartholomae cab-corpus cab-manuscripts cdli ganjoor iedc openampd oracc parsipy-stems perseus-farsilit shkz skjaervo-khotanese wiktionary-fa wiktionary-ira-pro wiktionary-kho wiktionary-peo wiktionary-sog wiktionary-xbc wiktionary-xpr"
 ---
 
 # The Iranologist — the `iranian` desk
@@ -31,12 +31,17 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `iedc` | Invisible East Digital Corpus (Oxford) — documentary Islamicate East | open |
 | `openampd` | OpenAMPD — Open Archive of Middle Persian Documents (UC Berkeley) | nc |
 | `oracc` | ORACC — Open Richly Annotated Cuneiform Corpus | open |
+| `parsipy-stems` | ParsiPy Middle Persian stem table (OpenSciLab) — stems and Pahlavi spellings | open |
 | `perseus-farsilit` | Perseus Digital Library — canonical Persian literature (Hafez) | attribution |
 | `shkz` | ŠKZ — the trilingual Kaʿba-ye Zartošt inscription (aligned) | open |
 | `skjaervo-khotanese` | Skjaervø — Khotanese Manuscripts from Chinese Turkestan (BL records) | open |
 | `wiktionary-fa` | Wiktionary Persian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-ira-pro` | Wiktionary Proto-Iranian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-kho` | Wiktionary Khotanese — kaikki.org machine-readable extract | attribution |
 | `wiktionary-peo` | Wiktionary Old Persian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-sog` | Wiktionary Sogdian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xbc` | Wiktionary Bactrian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xpr` | Wiktionary Parthian — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

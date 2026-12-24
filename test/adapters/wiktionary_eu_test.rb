@@ -2,7 +2,7 @@
 
 require "test_helper"
 
-# Wiktionary-test_a_descendant_tree_mints_its_reflex: the lang_code "eu" split
+# Wiktionary-Basque: the lang_code "eu" split
 # of kaikki's wiktextract extraction on the shared WiktionaryKaikki base.
 # Trimmed-real fixture: 2 raw-dump records (radio · su), selected by rule
 # (README). Stored code eus.

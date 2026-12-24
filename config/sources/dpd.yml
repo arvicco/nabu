@@ -8,5 +8,6 @@ dpd:   # P154, 02-sources row 367
   # tipitaka-lk) — the library's first Pāḷi dictionary: meaning, grammar,
   # root (37,132), construction and the Sanskrit parallel per headword.
   # New family dpd-txt; entry id = the DPD id. CC BY-NC-SA 4.0 (LICENSE)
-  # → nc (MCP-excluded by class). Latest-release URL, ZipFetch.
+  # → nc (the assistant serves it: its tools withhold only the
+  # research_private and restricted classes). Latest-release URL, ZipFetch.
   sync_policy: manual

@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dictionary>
+    <div>
+        <head>
+            <orth>ka</orth>
+        </head>
+
+
+        <entry>
+            <headword>
+                <orth>kum</orth>
+            </headword>
+            <wrI>
+                <label>Present:</label>
+                <orth>kum</orth>
+                <ref>DS.</ref>
+            </wrI>
+            <wrII>
+                <label>Past:</label>
+                <orth>kum</orth>
+                <ref>[DS].</ref>
+            </wrII>
+            <wrIII>
+                <label>Future:</label>
+                <orth>kum</orth>
+                <ref>[DS].</ref>
+            </wrIII>
+            <transitivity>
+                <label>Intransitive: </label>
+                <ref>DS.</ref>
+            </transitivity>
+            <trans>
+                <label>Meaning:</label> (archaic) To die <ref>DS.</ref>
+            </trans>
+            <note>
+                <label>Note:</label> Compare <orth>'gum</orth>.</note>
+        </entry>
+
+        <entry>
+            <headword>
+                <orth>ker</orth>
+            </headword>
+            <wrI>
+                <label>Present:</label>
+                <orth>ker</orth>
+                <ref>CD, DK, DS, TC.</ref>
+            </wrI>
+            <wrII>
+                <label>Past:</label>
+                <orth>kerd</orth>
+                <ref>DK,  .</ref>
+                <orth>ker</orth>
+                <ref>[DS], TC.</ref>
+            </wrII>
+            <wrIII>
+                <label>Future:</label>
+                <orth>ker</orth>
+                <ref>DK, TC, [DS].</ref>
+            </wrIII>
+            <wrIV>
+                <label>Imperative:</label>
+                <orth>kerd</orth>
+                <ref>DK.</ref>
+                <dash/>
+                <ref>TC.</ref>
+            </wrIV>
+            <volition>
+                <label>Involuntary:</label>
+                <ref>TC.</ref>
+                <label>Voluntary:</label>
+                <ref>(Hoshi 2003).</ref>
+            </volition>
+            <transitivity>
+                <label>Intransitive:</label>
+                <ref>DS, TC.</ref>
+            </transitivity>
+            <syntax>
+                <label>Syntax: </label>[Abs. Obl.] <ref>(Hackett 2003).</ref>
+            </syntax>
+            <trans>
+                <label>Meaning:</label> To erect, to point a finger toward the sky <ref>DK.</ref>  To raise, lift up <ref>CD.</ref>  To raise up (e.g. a finger) <ref>DS.</ref> To arise, get up <ref>TC.</ref>
+            </trans>
+        </entry>
+
+        <entry>
+            <headword>
+                <orth>krang</orth>
+            </headword>
+            <auxillary>
+                <label>Auxiliary: </label>
+                <orth>krang</orth>
+                <ref>(Gyurme 1992: 150-152), (&#7748;ag dba&#7749; tshul khrims 1997).</ref>
+            </auxillary>
+            <function>
+                <label>Function:</label>  (archaic, main verb un-negated) Signifies the successful execution of an action <ref>(Gyurme 1992: 150-152).</ref>(archaic) A question word similar to <orth>gam</orth>, <orth>ngam</orth>, &amp;c.<ref> (&#7748;ag dba&#7749; tshul khrims 1997).</ref>
+            </function>
+            <note>
+                <label>Note:</label> Compare <orth>grang</orth>
+                <sub>2</sub>.</note>
+        </entry>
+        <entry>
+            <headword>
+                <orth>klan</orth>
+            </headword>
+            <wrI>
+                <label>Present:</label>
+                <orth>klan</orth>
+                <ref>[CD], DS, TC.</ref>
+            </wrI>
+            <wrII>
+                <label>Past:</label>
+                <orth>klan</orth>
+                <ref>[DS].</ref>
+            </wrII>
+            <wrIII>
+                <label>Future:</label>
+                <orth>klan</orth>
+                <ref>[CD], [DS].</ref>
+            </wrIII>
+            <transitivity>
+                <label>Transitive:</label>
+                <ref>DS, (Skorupski 2001).</ref>
+            </transitivity>
+            <trans>
+                <label>Meaning:</label>  1. To wreak revenge for. [2. To mend, to patch] <ref>CD.</ref> 1. To avenge, to take revenge. 2. To answer, counter <ref>DS.</ref> (archaic) To answer, counter <ref>TC.</ref>
+            </trans>
+        </entry>
+        <entry>
+            <headword>
+                <orth>klas</orth>
+            </headword>
+            <wrI>
+                <label>Present:</label>
+                <orth>klas</orth>
+                <ref>(Li &amp; Coblin 1987), [TC], (&#7748;ag dba&#7749; tshul khrims 1997).</ref>
+            </wrI>
+            <trans>
+                <label>Meaning:</label> To be beyond, further than <ref>(Li &amp; Coblin 1987).</ref> 1. To forget. 2. To arrive at the depths, meet the limit. 3. To understand <ref>(&#7748;ag dba&#7749; tshul khrims 1997).</ref>
+            </trans>
+            <note>
+                <label>Note:</label>
+                <ref>CD, DS, TC</ref> prefer to see this as an adjective.</note>
+        </entry>
+        <entry>
+            <headword>
+                <orth>klub</orth>
+                <sub>1</sub>
+            </headword>
+            <wrI>
+                <label>Present:</label>
+                <orth>klub</orth>
+                <ref>CD, DK.</ref>
+            </wrI>
+            <wrII>
+                <label>Past:</label>
+                <orth>klubs</orth>
+                <ref>CD, DK.</ref>
+            </wrII>
+            <wrIII>
+                <label>Future:</label>
+                <orth>klub</orth>
+                <ref>DK.</ref>
+            </wrIII>
+            <wrIV>
+                <label>Imperative:</label>
+                <orth>klubs</orth>
+                <ref>DK.</ref>
+            </wrIV>
+            <causation>
+                <label>Causative of:</label>
+                <orth>lhub pa</orth>
+                <ref>(Chang 1971: iv.13).</ref>
+            </causation>
+            <trans>
+                <label>Meaning:</label> To cover the body with ornaments (Jä), to put on luxuriously (Cs), to set up a tent <ref>CD.</ref>  To put on; to wear <ref>DK.</ref>
+            </trans>
+            <note>
+                <label>Note:</label> Root given as klub &lt; *s-'-lhub, *b-lhub? <ref>(Chang 1971: iv.12).</ref>
+            </note>
+        </entry>
+        <entry>
+            <headword>
+                <orth>klub</orth>
+                <sub>2</sub>
+            </headword>
+            <wrI>
+                <label>Present:</label>
+                <orth>klubs</orth>
+                <ref>LZ.</ref>
+                <orth>klub</orth>
+                <ref>DK, DS, TC.</ref>
+            </wrI>
+            <wrII>
+                <label>Past:</label>
+                <orth>blubs</orth>
+                <ref>(see note).</ref>
+                <orth>bklubs</orth>
+                <ref>LZ, DK, DS, TC.</ref>
+            </wrII>
+            <wrIII>
+                <label>Future:</label>
+                <orth>klubs</orth>
+                <ref>LZ.</ref>
+                <orth>bklub</orth>
+                <ref>DK, DS, TC.</ref>
+            </wrIII>
+            <wrIV>
+                <label>Imperative:</label>*<orth>lhubs</orth>
+                <ref>(see note).</ref>
+                <orth>klubs</orth>
+                <ref>LZ, DK, DS, TC.</ref>
+            </wrIV>
+            <volition>
+                <label>Voluntary:</label>
+                <ref> DS, TC.</ref>
+            </volition>
+            <transitivity>
+                <label>Transitive:</label>
+                <ref>DS, TC.</ref>
+            </transitivity>
+            <syntax>
+                <label>Syntax: </label>[Erg. Abs.] <ref>(Hackett 2003).</ref>
+            </syntax>
+            <causation>
+                <label>Causative of:</label>
+                <orth>lhub pa</orth>
+                <ref>[Chang 1971: iv.13].</ref>
+            </causation>
+            <example>
+                <label>Characteristic Example:</label>
+                <orth>na bza' sogs</orth>
+                <ref>LZ.</ref>
+            </example>
+            <trans>
+                <label>Meaning:</label> To adorn, put on another person; to make someone put on <ref>DK.</ref> To ornament, put on clothes <ref>DS.</ref> 1. To wear.  2. To adorn, decorate <ref>TC.</ref>
+            </trans>
+            <note>
+                <label>Note:</label> Root given as g + lhub <ref>(Hahn 1999).</ref>
+            </note>
+            <note>
+                <label>Note:</label> For the form <orth>blubs</orth> (a. 1680) see <ref>(Eimer 1987), (Hahn 1999).</ref>  suggests the inflection <orth>klub</orth>, <orth>blubs</orth>, *<orth>klub</orth>, *<orth>lhubs</orth>; for the imperative he compares <orth>lhab lhub</orth> 'excessively bedecked'.</note>
+        </entry>
+        <entry>
+            <headword>
+                <orth>klog</orth>
+            </headword>
+            <wrI>
+                <label>Present:</label>
+                <orth>klog</orth>
+                <ref>KY<sub>T</sub>, KY<sub>N</sub>, TD, LZ, CD, ND, DK, DS, TC.</ref>
+            </wrI>
+            <wrII>
+                <label>Past:</label>
+                <orth>blags</orth>
+                <ref>(see note).</ref>
+                <orth>bklags</orth>
+                <ref>KY<sub>T</sub>, KY<sub>N</sub>, TD, LZ, CD, ND, DK, DS, TC.</ref>
+                <orth>klags</orth>
+                <ref>CD.</ref>
+            </wrII>
+            <wrIII>
+                <label>Future:</label>
+                <orth>bklag</orth>
+                <ref>KY<sub>T</sub>, KY<sub>N</sub>, TD,<footnote> TD has <orth>bkrag bya</orth> as the future, but this is obviously a mistake. </footnote> LZ, CD, ND, DK, DS, TC.</ref>
+                <orth>klag</orth>
+                <ref>CD.</ref>
+            </wrIII>
+            <wrIV>
+                <label>Imperative:</label>
+                <orth>klogs</orth>
+                <ref>KY<sub>T</sub>, KY<sub>N</sub>, TD, LZ, CD, ND, DK, DS, TC.</ref>
+                <orth>lhogs</orth>
+                <ref>(KY<sub>N</sub>), (ND).</ref>
+            </wrIV>
+            <volition>
+                <label>Voluntary:</label>
+                <ref>KY<sub>T</sub>, KY<sub>N</sub>, TD, CD, ND, DS, TC, (Tournadre &amp; Dorje 2003: 117), (Hoshi 2003).</ref>
+            </volition>
+            <transitivity>
+                <label>Transitive:</label>
+                <ref>DS, TC.</ref>
+            </transitivity>
+            <syntax>
+                <label>Syntax:</label> [Erg. Abs.] <ref>(Tournadre &amp; Dorje 2003: 117), (Hackett 2003).</ref>
+            </syntax>
+            <example>
+                <label>Characteristic Example:</label>
+                <orth>mdo snga sogs</orth>
+                <ref>TD.</ref>
+                <orth>bka' bstan dang yi ge sogs</orth>
+                <ref>LZ.</ref>
+                <orth>yi ge</orth>
+                <ref>ND.</ref>
+            </example>
+            <trans>
+                <label>Meaning:</label> To read <ref>CD, DK.</ref> To read aloud <ref>DS, TC .</ref>
+            </trans>
+            <note>
+                <label>Note:</label> Root given as klag &lt; *s-'-lhag <ref>(Chang 1971: iv.12)</ref>, *g + lhag <ref>(Hahn 1999).</ref> The form <orth>blags</orth> was first noted by <ref>(Nobel 1955)</ref>, it is discussed in <ref>(de Jong 1974) </ref> who finds the forms <orth>p+lags</orth>, <orth>ph+lags</orth>, and <orth>p+lhags</orth> as well. Further examples are collected by <ref>(Stein 1983: 161-162)</ref>. <ref>(Hahn 1999)</ref> suggests the inflection <orth>klog</orth>, <orth>blags</orth>, <orth>klag</orth>, <orth>lhogs</orth>.</note>
+        </entry>
+        <entry>
+            <headword>
+                <orth>skyel</orth>
+            </headword>
+            <wrI>
+                <label>Present:</label>
+                <orth>skyeld</orth>
+                <ref>LZ, ND.</ref>
+                <orth>skyel</orth>
+                <ref>CD, DK, DS, TC.</ref>
+            </wrI>
+            <wrII>
+                <label>Past:</label>
+                <orth>bskyald</orth>
+                <ref>LZ, ND<sub>B</sub>,</ref>
+
+                <footnote>
+                    <ref>ND<sub>B</sub>
+                    </ref> seems to have <orth>bskyamd</orth> which must be in fact <orth>bskyald</orth>. ND<sub>A</sub> has <orth>bskyal</orth>.</footnote>
+
+                <ref>DK.</ref>
+                <orth>bskyal</orth>
+                <ref>CD, ND<sub>A</sub>, DS, TC.</ref>
+            </wrII>
+            <wrIII>
+                <label>Future:</label>
+                <orth>bskyal</orth>
+                <ref>LZ, CD, ND, DK, DS, TC.</ref>
+            </wrIII>
+            <wrIV>
+                <label>Imperative:</label>
+                <orth>skyold</orth>
+                <ref>LZ, ND, DK.</ref>
+                <orth>skyol</orth>
+                <ref> CD, (DK), DS, TC.</ref>
+            </wrIV>
+            <volition>
+                <label>Voluntary:</label>
+                <ref>LZ, ND, CD, DK, DS, TC, (Hoshi 2003).</ref>
+            </volition>
+            <transitivity>
+                <label>Transitive:</label>
+                <ref>DS, TC.</ref>
+            </transitivity>
+            <syntax>
+                <label>Syntax: </label>[Erg. Abs.] <ref>(Hackett 2003).</ref>
+            </syntax>
+            <example>
+                <label>Characteristic Example:</label>
+                <orth>gto mdos sogs</orth>
+                <ref>LZ.</ref>
+                <orth>gnas su</orth>
+                <ref>ND.</ref>
+            </example>
+            <trans>
+                <label>Meaning:</label> 1. To carry, to take away. 2. To send. 3. To risk, to stake (one's life). 4. To use, to employ <ref>CD.</ref> To deliver a person or thing; to see off, to kiss; to lose; to vow; to accomplish <ref>DK.</ref> 1. To go from one place to another place accompanying another person in order to show love, to protect, or supervise. 2. To raise a thing from one place to another place. 3.  To use, employ. 4. To finish, perfect <ref>DS.</ref> 1. To escort, to see off. 2. To send, transport, deliver, 3. To do, to apply. 4. To pass, spend (of time) <ref>TC.</ref>
+            </trans>
+            <note>
+                <label>Note:</label> Root given as skyal.</note>
+            <note>
+                <label>Note:</label> Compare <orth>'khyol</orth>.</note>
+        </entry>
+        <entry>
+            <headword>
+                <orth>skyel</orth>
+            </headword>
+            <wrI>
+                <label>Present:</label>
+                <orth>skyel</orth>
+                <ref>CD.</ref>
+            </wrI>
+            <wrII>
+                <label>Past:</label>
+                <orth>bskyel</orth>
+                <ref>CD.</ref>
+            </wrII>
+            <wrIII>
+                <label>Future:</label>
+                <orth>bskyel</orth>
+                <ref>CD.</ref>
+            </wrIII>
+            <wrIV>
+                <label>Imperative: </label>
+                <orth>skyol</orth>
+                <ref>CD.</ref>
+            </wrIV>
+            <volition>
+                <label>Involuntary: </label>
+                <ref>TC.</ref>
+            </volition>
+            <transitivity>
+                <label>Intransitive: </label>
+                <ref>DS, TC.</ref>
+            </transitivity>
+            <trans>
+                <label>Meaning:</label> To conduct, accompany <ref>CD.</ref>
+            </trans>
+        </entry>
+    </div>
+    <div>
+        <head>
+            <orth>kha</orth>
+        </head>
+            <entry>
+                <headword>
+                    <orth>snyom</orth>(<orth>s</orth>)</headword>
+                <wrI>
+                    <label>Present:</label>
+                    <orth>snyoms</orth>
+                    <ref>LZ, CD, DK.</ref>
+                    <orth>snyom</orth>
+                    <ref> ND, DS, TC.</ref>
+                </wrI>
+                <wrII>
+                    <label>Past:</label>
+                    <orth>bsnyams</orth>
+                    <ref>LZ, ND, DK, DS, TC.</ref>
+                    <orth>bsnyoms</orth>
+                    <ref> CD.</ref>
+                </wrII>
+                <wrIII>
+                    <label>Future:</label>
+                    <orth>bsnyam</orth>
+                    <ref>LZ, ND, DK, DS, TC.</ref>
+                    <orth>bsnyom</orth>
+                    <ref> CD.</ref>
+                </wrIII>
+                <wrIV>
+                    <label>Imperative: </label>
+                    <orth>snyoms</orth>
+                    <ref>LZ, ND, DK, DS, TC.</ref>
+                </wrIV>
+                <volition>
+                    <label>Voluntary: </label>
+                    <ref>ND, DS, TC, (Hoshi 2003).</ref>
+                </volition>
+                <transitivity>
+                    <label>Transitive: </label>
+                    <ref>DS, TC.</ref>
+                </transitivity>
+                <syntax>
+                    <label>Syntax:</label> [Erg. Abs.]<ref>(Hackett 2003).</ref>
+                </syntax>
+                <causation>
+                    <label>Causative of:</label>
+                    <orth>mnyam</orth>
+                    <ref>(Beyer 1992: 117 n. 13).</ref>
+                </causation>
+                <example>
+                    <label>Characteristic Example:</label>
+                    <orth>mtho dman sogs</orth>
+                    <ref> LZ.</ref>
+                    <orth>che chung</orth>
+                    <ref> ND.</ref>
+                </example>
+                <trans>
+                    <label>Meaning:</label> 1. To make even, to level. 2. To equalize (different things), to arrange uniformly <ref>CD.</ref> To equalize <ref>DK.</ref> 1. To make what is uneven even, to plane. 2. To make of equal measure, equalize <ref>DS.</ref> To equalize, to regulate, to make even, to make level, to balance <ref>TC.</ref>
+                </trans>
+            </entry>
+            <headword>
+                <orth>'dring</orth>
+            </headword>
+            <wrI>
+                <label>Present:</label>
+                <orth>'dring</orth>
+                <ref>(Li  1959).</ref>
+            </wrI>
+            <wrII>
+                <label>Past:</label>
+                <orth>rings</orth>
+                <ref>(Li 1959).</ref>
+            </wrII>
+            <causation>
+                <label>Resultative of: </label>
+                <orth>sring</orth>.</causation>
+            <denominative>
+                <label>Denominative of:</label>
+                <orth>ring</orth> 'long' <ref>(Li 1959).</ref>
+            </denominative>
+            <trans>
+                <label>Meaning:</label> 1. To be distant. 2. (<orth>glo ba</orth> ~) To be disloyal <ref>(Li 1959).</ref>
+            </trans>
+        </div>
+        <entry>
+            <headword>
+                <orth>'drid</orth>
+            </headword>
+            <wrI>
+                <label>Present:</label>
+                <orth>'drid</orth>
+                <ref>LZ, CD, DK, TC.</ref>
+                <orth>'brid</orth>
+                <ref> LZ, CD, ND, DK, DS, (TC).</ref>
+            </wrI>
+            <wrII>
+                <label>Past:</label>
+                <orth>drid</orth>
+                <ref>LZ, DK.</ref>
+                <orth>brid</orth>
+                <ref> LZ, CD, ND, DK, DS, TC.</ref>
+            </wrII>
+            <wrIII>
+                <label>Future:</label>
+                <orth>drid</orth>
+                <ref>LZ, DK.</ref>
+                <orth>brid</orth>
+                <ref> LZ, ND, DK, DS, TC.</ref>
+            </wrIII>
+            <wrIV>
+                <label>Imperative: </label>
+                <orth>drid</orth>
+                <ref>LZ.</ref>
+                <orth>brid</orth>
+                <ref> LZ, ND, DS, TC.</ref>
+                <orth>'brid</orth>
+                <ref>DK.</ref>
+            </wrIV>
+            <volition>
+                <label>Voluntary: </label>
+                <ref>TC.</ref>
+            </volition>
+            <transitivity>
+                <label>Transitive: </label>
+                <ref>TC.</ref>
+            </transitivity>
+            <example>
+                <label>Characteristic Example:</label>
+                <orth>sgyu thabs sogs kyis</orth>
+                <ref>(<orth>'drid</orth>) LZ.</ref>
+                <orth>sgyu thabs kyis</orth>
+                <ref>(<orth>'brid</orth>) LZ.</ref>
+                <orth>bslu ba'i</orth>
+                <ref>ND.</ref>
+            </example>
+            <trans>
+                <label>Meaning:</label> To entrap, delude, deceive, beguile, impose on <ref>CD.</ref> To deceive, to delude <ref>DK.</ref> To interest hither through deceptive means or objects <ref>DS.</ref> To deceive <ref>TC.</ref>
+            </trans>
+        </entry>
+            <div>
+                <head>
+                    <orth>a</orth>
+                </head>
+            </div>
+        </dictionary>

@@ -338,10 +338,12 @@ module Store
       refute_includes lemmas.columns, :urn
       assert_nil Nabu::Store::Indexer.require_v2_lemmas!(@fulltext), "the v2 guard passes a fresh table"
       indexed = @fulltext.indexes(:passage_lemmas).values.map { |i| i[:columns] }
-      # The lemma key is the postings index (lemma, tier, passage, language).
-      assert_equal [%i[language], %i[lemma_folded tier passage_id language], %i[passage_id]], indexed.sort
-      assert_equal "v2-passage-keyed", Nabu::Store::Indexer::STAGE_VERSIONS.fetch("fts_lemma"),
-                   "the narrowing is a derivation change: a v1-stamped index reads stale"
+      # The lemma key is the postings index (lemma, tier, passage, language,
+      # asserting layer).
+      assert_equal [%i[language], %i[lemma_folded tier passage_id language layer_source_id], %i[passage_id]],
+                   indexed.sort
+      assert_equal "v3-layer-source", Nabu::Store::Indexer::STAGE_VERSIONS.fetch("fts_lemma"),
+                   "the layer column is a derivation change: a v2-stamped index reads stale"
     end
 
     # The v1 lemma shape (urn column + urn index) is retired ahead of the
@@ -556,6 +558,23 @@ module Store
                    "Abegg's lex (homograph suffix stripped) and the crosswalk fold together; " \
                    "'#'-placeholder lexemes mint nothing"
       assert_equal "אֵת", lemmas.where(lemma_folded: "את").get(:lemma_raw)
+    end
+
+    # The Syriac New Testament (etcbc-syrnt) names its hand-checked SEDRA
+    # lexeme "lexeme" (the real fixture tokens of 3 John 1:1): gold rows.
+    def test_etcbc_syrnt_lexemes_mint_gold_lemma_rows
+      doc = make_document(urn: "urn:d:syrnt", source: make_slug_source("etcbc-syrnt"))
+      make_passage(doc, urn: "urn:d:syrnt:1", text_normalized: "x", sequence: 0, language: "syc",
+                        annotations: { "tokens" => [
+                          { "form" => "ܩܫܝܫܐ", "word_etcbc" => "QCJC>", "lexeme" => "ܩܫܝܫܐ",
+                            "lexeme_etcbc" => "QCJC>" },
+                          { "form" => "ܠܓܐܝܘܣ", "lexeme" => "ܓܐܝܘܣ", "prefix" => "ܠ" }
+                        ] })
+      rebuild!
+
+      assert_equal %w[ܓܐܝܘܣ ܩܫܝܫܐ], lemmas.order(:lemma_raw).select_map(:lemma_raw)
+      assert_equal %w[gold], lemmas.select_map(:tier).uniq
+      assert_equal "ܠܓܐܝܘܣ", lemmas.where(lemma_raw: "ܓܐܝܘܣ").get(:surface_forms)
     end
 
     def test_registered_sources_never_read_the_default_lemma_key

@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?xml-stylesheet title="Dictionary view" media="screen,tv,projection" href="../../scripts/gt_dictionary.css" type="text/css"?>
+<?xml-stylesheet alternate="yes" title="Hierarchical view" media="screen,tv,projection" href="../../scripts/gt_dictionary_alt.css" type="text/css"?>
+<!DOCTYPE r SYSTEM "../dtd/smafin.dtd">
+<r xmlns:xhtml="http://www.w3.org/1999/xhtml" id="smafin" xml:lang="sma">
+   <e>
+      <lg>
+         <l pos="Prop">Dearna</l>
+      </lg>
+      <mg>
+         <tg xml:lang="fin">
+            <t pos="Prop">Tärnaby</t>
+         </tg>
+      </mg>
+   </e>
+   <e>
+      <lg>
+         <l pos="Prop">Faepmie</l>
+      </lg>
+      <mg>
+         <tg xml:lang="fin">
+            <re>Ruotsissa</re>
+            <t pos="Prop">Fatmomakke</t>
+         </tg>
+      </mg>
+   </e>
+   <e>
+      <lg>
+         <l pos="Prop">Nöörje</l>
+      </lg>
+      <mg>
+         <tg xml:lang="fin">
+            <t pos="Prop">Norja</t>
+         </tg>
+      </mg>
+   </e>
+</r>

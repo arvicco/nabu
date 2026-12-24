@@ -11,5 +11,5 @@ files:
       top-level lang_code filter; a whole-file GET for liveness would
       download the whole extraction
     trim: >-
-      the 2 complete JSONL lines with word in {mi, bakter},
-      byte-verbatim in dump order (lines 65 and 141 of the hu split)
+      the 3 complete JSONL lines with word in {mi, bakter, mik},
+      byte-verbatim in dump order (lines 65, 141 and 492 of the hu split)

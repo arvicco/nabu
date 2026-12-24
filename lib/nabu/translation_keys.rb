@@ -63,6 +63,9 @@ module Nabu
   #                                          translation_ja (the Kolyma Yukaghir
   #                                          sentences' three renderings; adapter
   #                                          dry parse 2026-12-23, pre-sync)
+  #   gutorglyn           pre-crawl         translation (the edition's English,
+  #                                          line for line; 102 / 102 in the two
+  #                                          fixture poems, 2026-12-24)
   #   nivkh-corpus         1,940 / 1,941    russian_text (each Nivkh sentence's
   #                                          Russian translation; adapter dry
   #                                          parse 2026-12-23, pre-sync)
@@ -105,9 +108,11 @@ module Nabu
     # (the ATF "tr" lane keyed by language code; the CoNLL-U sentence-
     # comment "translations" whitelist) — every sub-key is a layer except
     # +exclude+d ones. +reject+: a placeholder pattern whose matches mint
-    # nothing (upstream's "still to translate" markers).
-    Spec = Data.define(:key, :nested, :exclude, :reject) do
-      def initialize(key:, nested: false, exclude: [].freeze, reject: nil) = super
+    # nothing (upstream's "still to translate" markers). +list+: the value
+    # is an array of translation strings (one per sentence beginning on the
+    # passage), read as one layer, space-joined.
+    Spec = Data.define(:key, :nested, :exclude, :reject, :list) do
+      def initialize(key:, nested: false, exclude: [].freeze, reject: nil, list: false) = super
     end
 
     # "[nog vertalen]" (331 live), "[nog te vertalen]", "[nog toevoegen]",
@@ -121,6 +126,7 @@ module Nabu
 
     REGISTRY = {
       "aclt" => [Spec.new(key: "gloss")],
+      "bialek-annals" => [Spec.new(key: "translation", list: true)],
       "cdli" => [ATF_TR],
       "coptic-scriptorium" => %w[translation translation_ar translation_de translation_horner]
                               .map { |key| Spec.new(key: key) },
@@ -130,6 +136,7 @@ module Nabu
       "diccas" => [Spec.new(key: "gloss_en")],
       "ebl" => [ATF_TR],
       "guaman-poma" => [Spec.new(key: "translation")],
+      "gutorglyn" => [Spec.new(key: "translation")],
       "ocp" => [Spec.new(key: "translation"), Spec.new(key: "translation_fr")],
       "openampd" => [Spec.new(key: "translation")],
       "nytud-uralic" => %w[translation_en translation_hu translation_de translation_ru]
@@ -199,6 +206,7 @@ module Nabu
           layer("#{spec.key}.#{sub}", text, spec)
         end
       else
+        value = value.grep(String).join(" ") if spec.list && value.is_a?(Array)
         [layer(spec.key, value, spec)].compact
       end
     end

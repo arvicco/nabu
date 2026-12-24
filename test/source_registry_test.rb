@@ -1247,8 +1247,9 @@ class SourceRegistryTest < Minitest::Test
     assert_includes registry["oracc"].axes, "iranian", "ORACC's ario = Old Persian Achaemenid trilinguals"
     assert_includes registry["cdli"].axes, "iranian", "CDLI catalogs Old Persian (peo) Achaemenid trilinguals"
     assert_includes registry["oracc"].axes, "cuneiform", "still whole-source on the tablet desk"
-    assert_equal %w[bartholomae cab-corpus cab-manuscripts cdli ganjoor iedc openampd oracc perseus-farsilit
-                    shkz skjaervo-khotanese wiktionary-fa wiktionary-ira-pro wiktionary-peo],
+    assert_equal %w[bartholomae cab-corpus cab-manuscripts cdli ganjoor iedc openampd oracc parsipy-stems
+                    perseus-farsilit shkz skjaervo-khotanese wiktionary-fa wiktionary-ira-pro wiktionary-kho
+                    wiktionary-peo wiktionary-sog wiktionary-xbc wiktionary-xpr],
                  registry.public_axis_members("iranian"),
                  "the public iranian shelves, in registry order (the blocked Avesta is not advertised)"
     assert_equal %w[titus-avestan titus-bactrian titus-khotanese titus-manichaica titus-pahlavi
@@ -1263,8 +1264,8 @@ class SourceRegistryTest < Minitest::Test
     assert_equal %w[titus-khotanese titus-tocharian-a titus-tocharian-b], registry.blocked_axis_members("buddhist"),
                  "the grant-gated TITUS Buddhist corpora ride buddhist, excluded from the public listing"
     assert_equal %w[bdrc-transcriptions bhsd cbeta derge-kangyur derge-tengyur dpd dsbc e84000 gretil
-                    lotsawa-house mitra-parallel mvp osbct pali-canon-lemmas ptg pts-ped rkts-kanjur sarit suttacentral
-                    tipitaka-lk],
+                    late-han-transcriptions lotsawa-house mitra-parallel mvp osbct pali-canon-lemmas ptg pts-ped
+                    rkts-kanjur sarit suttacentral tipitaka-lk],
                  registry.public_axis_members("buddhist").sort
   end
 
@@ -1699,7 +1700,8 @@ class SourceRegistryTest < Minitest::Test
                                          provenance_path: false)
     gated = registry.each_source.select(&:grant_required?)
     assert_equal %w[aclt bokselskap ceipp-rongorongo lnb-newspapers niupepa starling titus-avestan titus-bactrian
-                    titus-khotanese titus-manichaica titus-old-albanian titus-old-frisian titus-old-lithuanian
+                    titus-khotanese titus-manichaica titus-old-albanian titus-old-church-slavonic titus-old-frisian
+                    titus-old-lithuanian
                     titus-old-prussian titus-osco-umbrian titus-pahlavi titus-sogdian titus-tocharian-a
                     titus-tocharian-b], gated.map(&:slug).sort
     gated.each do |entry|

@@ -1,0 +1,21 @@
+prakrit-lexicons:
+  adapter: Nabu::Adapters::PrakritLexicons
+  adopted: "2026-12-24"
+  axes: [indic]
+  wired: true   # first sync verified 2026-12-24: 5,932 entries (5,085 + 847)
+  sync_policy: manual
+  # Andrew Ollett's Prakrit Lexicons (github.com/aso2101/prakrit_lexicons;
+  # README: "The texts are made available under a CC 4.0 BY-SA license
+  # unless stated otherwise.") — the library's first Prakrit dictionary
+  # entries, two shelves, language pra: bollee-bkbh (Willem Bollée's
+  # glossary of selected words of the Bṛhatkalpabhāṣya, 1998: Prakrit
+  # lemma, Sanskrit equivalent, the verses citing it) read by a tolerant
+  # reader that takes only the row-shaped lines of the half-converted file
+  # and counts the rest; trivikrama-desya (the dēśya words of Trivikrama's
+  # Prākṛtānuśāsana 3.4.72, with Sanskrit glosses and Dēśīnāmamālā
+  # references). The Dēśīnāmamālā and the Pāiyalacchī in the same
+  # repository are running text without entry markup and are already held
+  # as prakrit-texts documents. One git clone, ~3.8 MB.
+  # EXPECTED FIRST SYNC (census at HEAD 625630477): bollee-bkbh 5,085
+  # entries (1,248 lines left unread), trivikrama-desya 847 entries;
+  # 11 files skipped by rule.

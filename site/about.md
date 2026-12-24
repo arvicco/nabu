@@ -27,7 +27,7 @@ a project whose founding dream included holding the tablets themselves
 
 ## The project family
 
-Nabu is the eldest of five siblings, each with one job; where a sibling
+Nabu is the eldest of six siblings, each with one job; where a sibling
 produces something the library can use, Nabu consumes it back as an
 ordinary optional module — the same ingestion door every external source
 walks through.
@@ -36,7 +36,8 @@ walks through.
   canonical texts, the catalog, the query tools, this site.
 - **[nabu-data](https://github.com/arvicco/nabu-data)** (the **Data ↗**
   link above) — the publishing arm: **twenty-five datasets** as of its
-  v1.3.0 release (September 2026), from form-to-lemma tables and
+  v1.4.0 release (October 2026), with more prepared since, from
+  form-to-lemma tables and
   orthography folds to metrical
   scansions, a Tibetan segmentation layer, the cuneiform value-to-sign
   table, the re-publications (stable anchors for ACTib's segmented
@@ -79,6 +80,12 @@ walks through.
   teaches the scripts, consuming the library's sign-resolution contract
   for its reading panels — and its curated course overlay rides back
   onto the library's hieroglyph cards.
+- **[nabu-skill](https://github.com/arvicco/nabu-skill)** — a published
+  Agent Skill: instructions that teach an AI assistant to work with a
+  Nabu library through its read-only MCP server — how to drive each
+  tool, what each license class allows when quoting, and the library's
+  honest limits. It holds guidance only: no data, and nothing flows
+  back into the library.
 
 ## Why it exists
 
@@ -140,13 +147,17 @@ and October 2026 added the research-export surface (`nabu export`,
 every table shipped with a license manifest), lemma attestation
 profiles from precompiled rollups (`nabu lemma`), and a parallel
 shelf for machine-suggested *datings* under the same silver
-discipline (`nabu silver-dates`).
+discipline (`nabu silver-dates`). December 2026 brought citations with
+the library state they came from (`nabu cite`), names counted across
+their forms (`nabu entity`), and dictionary-lookup lemmas for languages
+no model covers, Classical Syriac first.
 What still waits — on local inference hardware and on demand — is
 on-demand glossing and text recognition for image-only scans; no paid
 cloud service is ever a runtime requirement.
-A public read-only query endpoint is a distant possibility for which the
-MCP server is the rehearsal: the tool contract that would face outward
-runs locally first, against the real corpus, under the same license gates.
+A public read-only query endpoint over the whole library is a distant
+possibility; the [MCP demo]({{ '/mcp/' | relative_url }}), an open
+slice of the library anyone can run or host, is its rehearsal: the tool
+contract that would face outward, under the same license gates.
 The register of candidate capabilities, each argued with the case against,
 is
 [docs/history/improvements.md](https://github.com/arvicco/nabu/blob/main/docs/history/improvements.md).
@@ -184,7 +195,7 @@ Anything else fits a
 [new issue](https://github.com/arvicco/nabu/issues/new/choose) of any
 shape.
 
-**Cite it:** concept DOI [10.5281/zenodo.21361956](https://doi.org/10.5281/zenodo.21361956), which always resolves to the latest release (v1.6.0, September 2026, as of this writing; v1.0.0 is [10.5281/zenodo.21361957](https://doi.org/10.5281/zenodo.21361957)); see the FAQ for the full citation form.
+**Cite it:** concept DOI [10.5281/zenodo.21361956](https://doi.org/10.5281/zenodo.21361956), which always resolves to the latest release (v{{ site.data.mcp.version }} at the last refresh of this site; v1.0.0 is [10.5281/zenodo.21361957](https://doi.org/10.5281/zenodo.21361957)); see the FAQ for the full citation form.
 
 ## Contact
 

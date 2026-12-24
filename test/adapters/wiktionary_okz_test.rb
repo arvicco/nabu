@@ -2,7 +2,7 @@
 
 require "test_helper"
 
-# Wiktionary-test_a_descendant_tree_mints_its_reflex: the lang_code "okz" split
+# Wiktionary-Old Khmer: the lang_code "okz" split
 # of kaikki's wiktextract extraction on the shared WiktionaryKaikki base.
 # Trimmed-real fixture: 2 raw-dump records (នគរ · អាទិត្យ), selected by rule
 # (README). Stored code okz.

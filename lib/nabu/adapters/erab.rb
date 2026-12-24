@@ -48,7 +48,8 @@ module Nabu
     # == What one item yields
     #
     # urn:nabu:erab:<nro> (the archive id: collection prefix + numbers,
-    # eksc02270001 = EKS c 227 (1)), titled by the archive reference with
+    # eksc02270001 = EKS c 227 (1); an irregular id keyed by document_key),
+    # titled by the archive reference with
     # the unified song type ("EKS c 227 (1): Lauliku vaev"). One passage per
     # text line, in order: verse lines, headings (CPT, the manuscript's
     # song-group headings LRYHM), prose (L) and the in-text remarks (REF —
@@ -86,15 +87,22 @@ module Nabu
     #
     # == Reconciliation
     #
-    # Upstream advertises 108,969 texts; the whole-tree count (parsed +
-    # skipped by rule) is reconciled at the first real sync.
+    # Upstream advertises 108,969 texts; the held tree (2026-12-24) reads
+    # 108,966 taken (19 of them under an irregular id, NRO below) and 3
+    # textless items skipped by rule — 0 unrecognized.
     class Erab < Nabu::Adapter
       REPO_URL = "https://github.com/rahvaluule/erab"
       URN_PREFIX = "urn:nabu:erab:"
       TAKEN_DIR = "xml_koll"
       NORMALIZED_DIR = "xml"
       CSV_DIR = "csv"
-      NRO = /\A[A-Za-z]+[A-Za-z0-9]*\z/
+      # An item id: the collection prefix, then the number. Besides the plain
+      # form, the files carry 19 ids of irregular form (read 2026-12-24):
+      # joined items ("e0001422406-7", "era218100091-12"), a dot
+      # ("era2166.00510027"), and a comma, space or "?" left inside the
+      # number ("estk0803512, 4", "estk 803540005", "estk100355000?").
+      NRO = /\A[A-Za-z]+[A-Za-z0-9 .,?-]*[A-Za-z0-9?]\z/
+      KEY_JUNK = /[^A-Za-z0-9.-]+/
       DEFAULT_GENRE = "regilaul"
       UNKNOWN_PLACE = "-1"
 
@@ -125,6 +133,16 @@ module Nabu
         MANIFEST
       end
 
+      # Whether +nro+ is an item id the adapter takes (NRO above).
+      def self.taken_id?(nro) = NRO.match?(nro.to_s)
+
+      # The document key under urn:nabu:erab: — the id itself, with every run
+      # of characters other than letters, digits, "." and "-" turned to "_"
+      # and a trailing one dropped ("estk0803512, 4" → estk0803512_4,
+      # "estk100355000?" → estk100355000). No such key collides with a plain
+      # id of the held tree.
+      def self.document_key(nro) = nro.gsub(KEY_JUNK, "_").delete_suffix("_")
+
       def initialize
         super
         @items = {}
@@ -135,9 +153,10 @@ module Nabu
         return enum_for(:discover, workdir) unless block
 
         each_item(workdir) do |item, path|
-          next unless NRO.match?(item.nro) && textful?(item)
+          next unless self.class.taken_id?(item.nro) && textful?(item)
 
-          yield Nabu::DocumentRef.new(source_id: manifest.id, id: "#{URN_PREFIX}#{item.nro}", path: path,
+          yield Nabu::DocumentRef.new(source_id: manifest.id, id: "#{URN_PREFIX}#{self.class.document_key(item.nro)}",
+                                      path: path,
                                       metadata: { "nro" => item.nro })
         end
       end
@@ -147,7 +166,7 @@ module Nabu
         unrecognized = 0
         notes = []
         each_item(workdir) do |item, path|
-          if !NRO.match?(item.nro)
+          if !self.class.taken_id?(item.nro)
             unrecognized += 1
             notes << "#{File.basename(path)} #{item.nro.inspect}: unrecognized item id"
           elsif !textful?(item)

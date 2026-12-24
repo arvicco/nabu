@@ -98,6 +98,24 @@ class LemmaFrequenciesBuilderTest < Minitest::Test
     end
   end
 
+  # A lemma layer's gold cell (lemma_rollup.layer_source_id, migration 069):
+  # a non-commercial layer's attestations on an attribution source's
+  # passages screen out by the layer's licence — never published as the
+  # passage source's — and are censused as nc.
+  def test_a_layer_cell_screens_by_the_layers_own_licence
+    layer = source("pali-layer", "nc")
+    @catalog[:lemma_rollup].insert(lemma: "deva", language: "san", century: -2, basis: "composition",
+                                   grade: "gold", source_id: @dcs.id, layer_source_id: layer.id, occurrences: 900,
+                                   documents: 9, occurrences_once: 900, documents_once: 9)
+    Dir.mktmpdir do |dir|
+      result = build!(dir)
+      deva = table(dir).find { |row| row["Lemma"] == "deva" && row["Century"] == "-2" }
+      assert_equal %w[40 7 dcs], deva.values_at("Occurrences", "Documents", "Source"),
+                   "the layer's 900 never ride out under the passage source's attribution licence"
+      assert_equal 970, result.evaluation["excluded_occurrences"]["nc"]
+    end
+  end
+
   def test_a_silver_estimate_century_is_never_published
     Dir.mktmpdir do |dir|
       build!(dir)

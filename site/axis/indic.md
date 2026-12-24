@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 49 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 50 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@ A source wears every desk it serves — these 49 answer this desk. Holdings are 
 | `ap90` | dictionary | nc | wired · manual | 34,882 entries |
 | `bhsd` | dictionary | nc | wired · manual | 17,839 entries |
 | `dacon` | texts | attribution | wired · manual | 4 docs / 977 passages |
-| `dcs` | treebank | attribution | wired · auto | 15,900 docs / 769,373 passages / 300,763 entries |
+| `dcs` | treebank | attribution | wired · auto | 15,943 docs / 770,401 passages / 300,763 entries |
 | `dharma-deccan` | texts | attribution | wired · auto | 1,711 docs / 28,391 passages |
 | `dharma-mdt` | texts | attribution | wired · auto | 734 docs |
 | `dharma-tamil` | texts | attribution | wired · auto | 1,275 docs / 18,133 passages |
@@ -40,6 +40,7 @@ A source wears every desk it serves — these 49 answer this desk. Holdings are 
 | `osbct` | texts | nc | wired · frozen | 118 docs / 89,512 passages |
 | `pali-canon-lemmas` | feature module | nc | not yet wired | lemma layer — DPD lemmas and gold judgments on the SuttaCentral Pāli canon |
 | `paramara` | texts | attribution | wired · manual | 114 docs / 2,373 passages |
+| `prakrit-lexicons` | dictionary | attribution | wired · manual | 5,932 entries |
 | `prakrit-texts` | texts | attribution | wired · auto | 31 docs / 36,391 passages |
 | `pts-ped` | dictionary | nc | wired · frozen | 15,654 entries |
 | `pw` | dictionary | nc | wired · manual | 170,556 entries |
@@ -67,7 +68,7 @@ A source wears every desk it serves — these 49 answer this desk. Holdings are 
 | `wiktionary-ta` | dictionary | attribution | wired · manual | 13,855 entries |
 | `wiktionary-te` | dictionary | attribution | wired · manual | 23,325 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `san` 982,737 · `pli` 123,815 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 18,619 · `tam` 14,610 · `mal` 11,505 · `lzh` 6,657 · `xct` 5,986 · `tel-Latn` 5,104 … and 33 more (`nabu axis indic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `san` 982,780 · `pli` 123,815 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 18,619 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,657 · `xct` 5,986 … and 33 more (`nabu axis indic` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
 

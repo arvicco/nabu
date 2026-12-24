@@ -65,7 +65,10 @@ module Nabu
         "tlhdig" => Field.new(key: "gloss", language: "de"),
         "ceipom" => Field.new(key: "meaning", language: "en"),
         "macula-greek" => Field.new(key: "english", language: "en"),
-        "rea" => Field.new(key: "gloss", language: "de")
+        "rea" => Field.new(key: "gloss", language: "de"),
+        # Joanna Bialek's English gloss of every word of the Old Tibetan
+        # Annals ("to revolt"), lexical, on 3,017 tokens.
+        "bialek-annals" => Field.new(key: "gloss", language: "en")
       }.freeze
 
       module_function

@@ -1,0 +1,21 @@
+wiktionary-xng:   # 02-sources row 715
+  adapter: Nabu::Adapters::WiktionaryXng
+  adopted: "2026-12-24"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [mongolic]
+  wired: true   # first sync verified 2026-12-24: 397 entries
+                 # EXPECT 1 dictionary doc → 397 entries / 1,188 reflex rows (113
+                 # etymon + 1,075 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-24 of the xng split of the 2026-10-30
+                 # extraction). 7 of the records are form-of only; the family rule
+                 # loads them. Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Middle Mongol entries (lang_code xng, stored xng): the
+  # library's first Middle Mongol dictionary rows: lemmas of the Secret History
+  # era in 'Phags-pa, Uyghur-Mongolian, Chinese-transcription and Arabic-script
+  # spellings, with Proto-Mongolic etymons and descendant trees into the modern
+  # Mongolic languages. Beside it: the Secret History editions (altaica-shm,
+  # shiratori-shm). The WiktionaryKaikki mold on the wiktextract route (the
+  # split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

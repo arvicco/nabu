@@ -98,7 +98,7 @@ nabu search WORD --axis biblical   # a query scoped to this desk's shelves
 This desk's own surfaces:
 
 ```
-nabu align "MARK 2.3"                 # the New Testament verse across up to fifteen witnesses
+nabu align "MARK 2.3"                 # the New Testament verse across every witness that attests it
 nabu align "GEN 1.1"                  # Masoretic, LXX, Vulgate, WEB, Targum and Peshitta together
 nabu align "PSA 22.1"                 # the Greek psalm number, remapped to the Masoretic witnesses
 nabu search ⲛⲟⲩⲧⲉ --lang cop --loans grc  # Coptic passages that carry a Greek loanword

@@ -1,0 +1,22 @@
+marcion-crum:
+  adapter: Nabu::Adapters::MarcionCrum
+  adopted: "2026-12-24"
+  axes: [egyptian]
+  wired: true   # first sync verified 2026-12-24: 11,537 entries
+                # doc → 11,537 cop entries (3,357 articles + 8,180 derivatives),
+                # 0 errored, 799 skipped by rule (the licence text, the
+                # archive, 797 section headers); eyeball nabu define ⲟⲩⲟⲉⲓⲛ
+                # --dictionary crum and nabu define ⲣⲉϥⲥⲱⲧⲉ --dictionary crum.
+  # W. E. Crum, A Coptic Dictionary (Oxford 1939), as keyed by Milan
+  # Konvička in Marcion (marcion.sourceforge.net): every article with its
+  # dialect forms, English senses, Greek equivalents and Crum's page and
+  # column, and every derivative filed under it — the standard Coptic
+  # dictionary beside the CCL (which cites it as "CD"). One archive
+  # (marcion-1.8.3-2-src+data.tar.bz2, 179 MB, sha-pinned); fetch extracts
+  # Marcion's backup dump of the two tables. LICENCE: GPL v2 (SourceForge
+  # project page and every source header: "either version 2 of the
+  # License, or (at your option) any later version") → attribution, the
+  # ponomar precedent for GPL data. Language cop; the dialect sigla ride
+  # per entry onto the registry's Coptic nodes. The release is the
+  # program's last (2016) → manual; drift is an owner re-pin.
+  sync_policy: manual

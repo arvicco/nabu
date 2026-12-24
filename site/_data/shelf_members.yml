@@ -32,9 +32,11 @@ latin-romance:
   - openmgh
   - formulae-open
   - llct1
+  - alim
   - croala
   - corpus-corporum
   - bfm
+  - cremma-medieval
   - mcvf-ppchf
   - geste
   - theatre-classique
@@ -63,7 +65,7 @@ armenian-inscriptions: [armepic, calfa-inscriptions]
 georgian-inscriptions: [ecg]
 classical-armenian: [arak29-bible, matenagirk]
 inscriptions-of-italy: [edr]
-celtic: [corph, pomic, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, kw-wikisource, manx-texts, wurzburg-glosses, early-irish-glossaries]
+celtic: [corph, pomic, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, kw-wikisource, manx-texts, wurzburg-glosses, early-irish-glossaries, llyfr-ancr]
 coptic: [coptic-scriptorium, kyprianos, paths-colophons, sheneset]
 sanskrit: [gretil, vedaweb, ambuda]
 indic-expansion: [sarit, suttacentral, dcs, dacon, gretil-legacy, osbct, tipitaka-lk, dsbc]
@@ -108,10 +110,10 @@ elephantine: [elephantine]
 arabic-persian: [openiti, ganjoor, diccas, corpus-coranicum, quranic-corpus, corpus-coranicum-manuscripts, corpus-coranicum-variants, tanzil]
 iranian-silk-road: [iedc, skjaervo-khotanese, shkz, perseus-farsilit, cab-corpus, cab-manuscripts, openampd]
 turkic-mongolic: [atmo, altaica-shm, mnc-wikisource, shiratori-shm, mongolic-pd, tr-wikisource, turkic-pd, makhzan, ottoman-ocr, belgu]
-egyptian: [aes, tla-hf, pnm, drat]
+egyptian: [aes, tla-hf, pnm, drat, meroitic-griffith]
 ethiopic: [betamasaheft-works, traces, theot, betamasaheft-manuscripts]
-pre-roman-italy: [ceipom, itant, open-etruscan, tir, lexlep, isicily]
-aegean: [damos, sigla, ig-cyprus]
+pre-roman-italy: [ceipom, itant, open-etruscan, tir, lexlep, isicily, etrulab]
+aegean: [damos, sigla, linear-a-accounting, ig-cyprus]
 biblical-editions: [vulgate, sblgnt, stepbible-tagnt, opengnt, macula-greek, cntr, eng-web, ebible-pacific, igntp, ocp, rp-byzantine, tischendorf]
 old-english: [aspr, perseus-anglit, doec]
 middle-early-modern-english: [cme, eebo-tcp, evans-tcp, ecco-tcp, emmo, stationers-register, statutes-realm, blbooks, helsinki]
@@ -198,7 +200,7 @@ tibetan:
   - bialek-annals
   - jaschke-1881
   - rkts-kanjur
-japanese: [aozora, ndl-kotenseki, honkoku, ja-wikisource, kokubunken, kouigenji, hachidaishu, ninjal-textdb, oncoj]
+japanese: [aozora, ndl-kotenseki, honkoku, ja-wikisource, kokubunken, kouigenji, hachidaishu, engishiki, ninjal-textdb, oncoj]
 southeast-asia:
   - dharma-khmer
   - dharma-campa

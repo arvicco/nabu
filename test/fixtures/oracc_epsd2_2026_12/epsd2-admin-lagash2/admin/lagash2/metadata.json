@@ -1,0 +1,42 @@
+{
+ "type": "metadata",
+ "project": "epsd2/admin/lagash2",
+ "source": "http://oracc.org/epsd2/admin/lagash2",
+ "license": "This data is released under the CC0 license",
+ "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "more-info": "http://oracc.org/doc/opendata/",
+ "UTC-timestamp": "2022-12-07T16:07:42",
+ "config": {
+  "pathname": "epsd2/admin/lagash2",
+  "name": "CDLI/ePSD2 Lagash II Economic Corpus",
+  "abbrev": "epsd2/admin/lagash2",
+  "project-type": "corpus",
+  "blurb": "",
+  "public": "",
+  "options": {
+   "g2": "yes",
+   "v2": "yes",
+   "cbd-oid": "yes",
+   "json-mode": "manual",
+   "atf-flags": "8",
+   "build-approved-policy": "atf",
+   "catalog-build-policy": "auto",
+   "cbd-mode": "static",
+   "%sux": ". epsd2/admin/ur3 epsd2 epsd2/admin/names epsd2/names",
+   "sum-alias": "yes",
+   "fuzzy-alias": "yes",
+   "lem-simplify": "yes"
+  }
+ },
+ "formats": {
+  "atf": [
+   "P379646"
+  ],
+  "lem": [
+   "P379646"
+  ],
+  "xtf": [
+   "P379646"
+  ]
+ }
+}

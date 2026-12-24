@@ -96,3 +96,15 @@ line numbers are commit-bound).
   now SKIPPED BY RULE as a header-only chapter. Kept outside `files/`
   so discovery over the main fixture tree is unchanged; the test builds
   its ref with the declaration's values verbatim.
+
+## Split-sentence chapter file (added 2026-12-24, copied whole from the owner's live canonical)
+
+- `split-sentences/Nibandhasaṃgraha-0068-NiSaṃ zu Su, Sū., 1, 25.1-2544.conllu`
+  (4,985 B) — upstream path `files/Nibandhasaṃgraha/` + this name;
+  declared in `lookup/chapter-info.xml` (textId 6, chapterId 2544,
+  chapterPosition -1, dcsTimeSlot 4, gold morpho-syntax + lexicon). Six
+  blocks, four sent_ids: 17013 and 17016 each appear twice, every
+  repeat carrying the same `# text` and part of the sentence's tokens.
+  One of 43 such chapters at the 2026-12-24 census, all formerly
+  quarantined as "duplicate passage urn"; the smallest. Kept outside
+  `files/` like the header-only specimen.

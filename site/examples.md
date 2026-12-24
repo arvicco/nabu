@@ -6,13 +6,14 @@ description: >-
   papyrology, Slavic philology, comparative linguistics, Assyriology,
   Hittitology, Egyptology, sinology, medieval Latin, Old English,
   Hebrew and biblical studies, Southeast Asian epigraphy, Byzantine book
-  epigrams, Arabic lexicography, the inscriptions of the German lands, Turkology
-  and the oldest Germanic languages.
+  epigrams, Arabic lexicography, the inscriptions of the German lands, Turkology,
+  the oldest Germanic languages, Old Norse and the Uralic languages.
 ---
 
 {% assign census = site.data.census -%}
+{% assign src = site.data.sources.sources -%}
 Worked walk-throughs, one per discipline, using real commands and output
-from live runs between July and November 2026 (each section notes its
+from live runs between July and December 2026 (each section notes its
 date where it matters). Nothing below is a mock-up; trims are marked
 with ellipses. Each discipline is also a **research desk** — one of the
 {{ census.desks }} [desks]({{ '/axis/' | relative_url }}), where that
@@ -28,18 +29,26 @@ Latin editions on the desk, 872 of them with aligned English translations —
 appears on the [Tools]({{ '/tools/' | relative_url }}) page). Proximity
 search supports collocation questions in the manner of the TLG interface,
 and is aware of lemmas, so suppletive paradigms do not escape it. A simple
-example — where does λόγος stand within five words of θεός?
+example — where does λόγος stand within five words of θεός? (live run of
+24 December 2026)
 
 ```
-$ bin/nabu search λόγος --near θεός --window 5 --lang grc
-urn:nabu:ddbdp:p.oxy:8:1151:18   [θεοσ] ην ο [λογοσ].          ← a papyrus amulet…
-urn:cts:…:tlg0031.tlg004…:1.1    …και [θεοσ] ην ο [λογοσ].     ← …quoting John 1:1
+$ bin/nabu search λόγος --near θεός --window 5 --lang grc --limit 3
+urn:nabu:glaux:2042-005:1090084 [grc]
+  οὐ γὰρ ἐν τῇ ἐπινοίᾳ τῇ [λόγος] ἐστὶν ἡ [θεός], οὐ -δὲ ἐν τῇ θεὸς ἡ λόγος.
+urn:nabu:glaux:2042-005:1090947 [grc]
+  …τηρήκαμεν ἐξετάζοντες τί διαφέρει τὸ" ὁ [θεός]" τοῦ" θεός" καὶ" ὁ [λόγος]" τοῦ" λόγος".
+urn:cts:greekLit:tlg2934.tlg007.cllg-grc1:73 [grc]
+  Εἰ ὁ [θεὸς] [λόγος] καὶ ὁ πατὴρ κατά τί εἰσι δύο, ἡ δὲ σὰρξ…
+3 hits (both terms bracketed; snippet shows the text as stored)
 ```
 
-The first hit is not a literary text at all: it is a Christian amulet from
-Oxyrhynchus quoting the opening of John — the kind of cross-shelf find
-(papyri beside literature in a single index) that motivated the library's
-design.
+The first two hits are Origen's commentary on John, weighing ὁ θεός
+against θεός and ὁ λόγος against λόγος — read here in GLAUx's
+machine-lemmatized edition of the canon — and the third is John of
+Damascus *Against the Jacobites*: the prologue's two words followed
+across six centuries of argument about them, in a single query over
+every Greek shelf.
 
 ## For the Latinist, across a millennium and three tiers
 
@@ -88,21 +97,28 @@ urn:nabu:corpus-corporum:9349:d142.p1 [lat]
 
 *The [Epigraphy desk]({{ '/axis/epigraphy/' | relative_url }}) — papyri, stones and sherds.*
 
-The library holds 64,096 documents of the Duke Databank of Documentary
-Papyri (as of 16 October 2026), with the Leiden editorial conventions preserved. Fragment search is
+The library holds {{ src["papyri-ddbdp"].documents_display }} documents of
+the Duke Databank of Documentary Papyri and the papyri.info literary
+papyri (as of {{ site.data.sources.as_of }}), with the Leiden editorial
+conventions preserved. Fragment search is
 built for damaged texts: type the line as the edition prints it, brackets
-and all, and the trigram index matches it inside words:
+and all, and the trigram index matches it inside words (live run of 24
+December 2026):
 
 ```
 $ bin/nabu search --fuzzy ']ανδρα μοι εν['
 urn:nabu:ddbdp:bgu:6:1470:ctr:6 [grc]
   μαρτυροι. [ανδρα μοι εν]νεπε μουσα πολυτρο
-1 hit (fuzzy substring; highlights are diacritic-folded)
-fuzzy index covers: oracc, papyri-ddbdp
+urn:nabu:elephantine:016317:concave.6 [grc]
+  μαρτυροι. [ανδρα μοι εν]νεπε μουσα πολυτρο-
+2 hits (fuzzy substring; highlights are diacritic-folded)
+fuzzy index covers: edb, edcs, edh, edr, elephantine, latinnow, open-etruscan, oracc, papyri-ddbdp
 ```
 
 — BGU 6.1470, a Hellenistic writing exercise that breaks off mid-word
-through the *Odyssey*'s opening line (…Μοῦσα πολύτρο[πον). Since the papyri
+through the *Odyssey*'s opening line (…Μοῦσα πολύτρο[πον), found once in
+the papyri and again in the Elephantine archive's record of the same
+sherd. Since the papyri
 carry HGV dating and provenance, chronological and geographic filters
 compose with any search: `search 'στρατηγ*' --from 101 --to 300 --place
 oxyrhynch%` scopes to the Oxyrhynchite strategoi of the second and third
@@ -278,8 +294,9 @@ are all on the shelves.
 
 *The [Cuneiform desk]({{ '/axis/cuneiform/' | relative_url }}).*
 
-The cuneiform shelf now holds 118,367 ORACC documents (CC0, as of 11
-October 2026) across more than a hundred projects — the complete State
+The cuneiform shelf now holds {{ src.oracc.documents_display }} ORACC
+documents (CC0, as of {{ site.data.sources.as_of }}) across more than a
+hundred projects — the complete State
 Archives of Assyria, the ePSD2 corpora with the Ur III administrative
 mass, the Achaemenid trilinguals, and the Oracc CC0 project pack — with upstream
 gold lemmatization feeding `search --lemma` for Akkadian and Sumerian.
@@ -345,20 +362,24 @@ Both runs are pasted live (19 July 2026, trimmed lines marked).
 
 *The [Biblical desk]({{ '/axis/biblical/' | relative_url }}) — one text across every witness language.*
 
-The New Testament is held in up to fifteen registered witnesses — two
-Greek editions, two Latin, Gothic, Classical Armenian, five Old Church
-Slavonic manuscript editions, Old English, English, and (since 13 July
-2026) Sahidic and Bohairic Coptic — and one command renders any verse
-across all of them, each row carrying its license label (the run below
-predates the two Coptic witnesses; the full output opens the
-[Home]({{ '/' | relative_url }}) page):
+The New Testament is held in its critical and Byzantine editions, in the
+Greek manuscripts transcribed one by one, and in the early versions —
+Latin, Gothic, Classical Armenian, the Old Church Slavonic codices, Old
+English, Sahidic and Bohairic Coptic, Syriac — down to the medieval
+Castilian Bibles and English, and one command renders any verse across
+every witness that attests it, each row carrying its license label (a
+fuller run opens the [Home]({{ '/' | relative_url }}) page):
 
 ```
 $ bin/nabu align "MARK 2.3"
 MARK 2.3 — New Testament (parallel witnesses)
-  13 of 13 witnesses attest this ref
+  30 of 375 witnesses attest this ref
 …
 ```
+
+(live run of 24 December 2026; the witnesses that lack the verse — papyri
+and manuscripts that do not contain Mark, the manuscripts of Ephesians — are
+named on the line after the count).
 
 The Old Testament axis grew its Hebrew legs on 18 July 2026: `align
 "GEN 1.1"` now renders the Masoretic text (byte-verbatim Leningrad Codex,
@@ -541,10 +562,12 @@ $ bin/nabu show urn:nabu:oshb:gen:1.1
 $ bin/nabu align "GEN 1.1"              # seven witnesses: MT ×2, LXX, Vulgate, English, Onkelos, Peshitta
 ```
 
-A note on scope: the library today serves the Hebrew Bible and Second
-Temple corpora. Rabbinic literature proper — Mishnah, Talmud, midrash —
-is a planned campaign of its own; the Targum shelf and the Jastrow
-dictionary scans are its first bridgeheads.
+Rabbinic literature stands beside the Bible: Sefaria's library, the
+Babylonian Talmud fully pointed by Dicta, the Mishnah and Tosefta read
+from their manuscripts by the Digital Mishnah Project, the Cairo
+Geniza's documents and a shelf of printed responsa, with Jastrow's
+dictionary of the Targumim, Talmud and Midrash entry by entry on the
+reference shelf.
 
 ## For the southeast asianist
 
@@ -821,6 +844,53 @@ urn:nabu:adl:bang05val:225.1 [da]
   [Der] er et yndigt Land,
 ```
 
+## For the Uralicist
+
+*The [Uralic desk]({{ '/axis/uralic/' | relative_url }}); live run of 24 December 2026.*
+
+The Finnic oral poetry is held as its collectors wrote it down: the
+Finnish Literature Society's *Old Poems of the Finnish People*, line by
+line, each text with its year, parish, collector and song types. The
+epithet formula *vaka vanha Väinämöinen*, "steadfast old Väinämöinen",
+familiar from the Kalevala, is a phrase search, and `--count` says how
+many recorded lines carry it:
+
+```
+$ bin/nabu search "vaka vanha väinämöinen" --source skvr --limit 2
+urn:nabu:skvr:01102611:69 [krl]
+  [Vaka] Vanha Väinämöinen
+urn:nabu:skvr:01100160:19 [krl]
+  [Vaka] vanha Väinämöinen
+2 hits (snippet shows the text as stored; matching is fold-aware)
+$ bin/nabu search "vaka vanha väinämöinen" --source skvr --count
+144 passages match (every match counted under the filters)
+```
+
+One song opened whole — a Viena Karelian fragment of Väinämöinen's
+birth song, the episode in which he is shot from his horse, written down
+at Jyskyjärvi in 1889:
+
+```
+$ bin/nabu show urn:nabu:skvr:01100160
+urn:nabu:skvr:01100160 — SKVR I1 16: Kappale Väinämöisen syntymärunosta [krl]
+  source: skvr   license: attribution   revision: 1
+  date: 1889 CE · Jyskyjärvi
+  facets: collector=Meriläinen, Heikki · parish=Jyskyjärvi · region=Viena · song_type=Maailmansyntyruno · …
+  passages (42):
+    :1  Kappale Väinämöisen syntymärunosta.
+    :2  Kohti karvalle piteli,
+    :3  Karvalle ei koskettanut,
+…
+```
+
+The same desk holds the Estonian runosongs of the Estonian Literary
+Museum with the archive's normalized line beside each recorded one, the
+Old Hungarian codices, Agricola's Finnish word by word, the Sámi
+corpora of GiellaLT, the Samoyedic field recordings glossed morpheme by
+morpheme, and the comparative shelves — UraLex's cognate sets and the
+reconstructed vocabularies of Proto-Uralic, Proto-Finnic and
+Proto-Saami.
+
 ## Typing a citation loosely
 
 A citation typed from memory rarely arrives clean. `clarify` resolves
@@ -848,9 +918,9 @@ the same line, a quotation drifted by memory, a paraphrase — ranked and
 banded *close / near / loose*, with the embedding model named on every
 page so a statistical match is never mistaken for a curated alignment.
 The same lane serves AI conversation through the MCP server's
-`similar_to` parameter. It runs on a local vector store the owner builds
-once with `nabu embed` and tops up incrementally after every sync; no
-text ever leaves the machine. Anchor on the first line of the *Aeneid*:
+`similar_to` parameter. It runs on a local vector store you build once
+with `nabu embed` and top up incrementally after every sync; no text
+ever leaves your machine. Anchor on the first line of the *Aeneid*:
 
 ```
 $ bin/nabu search --similar urn:cts:latinLit:phi0690.phi003.perseus-lat2:1.1 --limit 5
@@ -928,6 +998,6 @@ license classes, and lect filters above.
 These walk-throughs sample the disciplines the library serves; they are not
 the whole of it. The desk index at [Research desks]({{ '/axis/' | relative_url }})
 covers all {{ census.desks }} — the Indologist, the Koreanist, the
-Tibetologist, the Iranologist, the Turkologist, the Mongolist and the
-Americanist among those with no walk-through above — each with its own
+Tibetologist, the Iranologist, the Mongolist and the Americanist among
+those with no walk-through above — each with its own
 member shelves, instruments and CLI recipes.

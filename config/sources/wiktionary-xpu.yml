@@ -1,0 +1,19 @@
+wiktionary-xpu:   # 02-sources row 717
+  adapter: Nabu::Adapters::WiktionaryXpu
+  adopted: "2026-12-24"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [epigraphy]
+  wired: true   # first sync verified 2026-12-24: 119 entries
+                 # EXPECT 1 dictionary doc → 119 entries / 163 reflex rows (107
+                 # etymon + 56 descendant), 0 glossless, 0 headwordless skips (dry
+                 # parse 2026-12-24 of the xpu split of the 2026-10-30 extraction).
+                 # 3 of the records are form-of only; the family rule loads them.
+                 # Upstream advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Punic entries (lang_code xpu, stored xpu): the
+  # library's first Punic dictionary rows: lemmas of the western Phoenician
+  # inscriptions with Phoenician and Proto-Semitic etymons. Beside it: the
+  # Phoenician shelf (wiktionary-phn). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own); CC
+  # BY-SA + GFDL → attribution.
+  sync_policy: manual

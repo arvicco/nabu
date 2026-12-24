@@ -9,7 +9,7 @@ wiktionary-sms:   # 02-sources row 657
                  # (dry parse 2026-12-23 of the sms split of the 2026-10-30
                  # extraction). 23 of the records are form-of only; the family
                  # rule loads them. Upstream advertises "625 distinct words".
-  # English Wiktionary's test_the_second_entry_reads_with_its_gloss entries
+  # English Wiktionary's Skolt Sami entries
   # (lang_code sms, stored sms): the library's first Skolt Sámi dictionary:
   # lemmas with Proto-Samic etymons. Beside it: the Proto-Samic shelf
   # (wiktionary-smi-pro) sits one rung above. The WiktionaryKaikki mold on the

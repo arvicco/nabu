@@ -390,6 +390,7 @@ module Nabu
                                         progress: progress,
                                         lemma_shelf: lemma_shelf,
                                         lemma_filter_slugs: @registry.lemma_filter_slugs,
+                                        lemma_layers: Store::LemmaLayers.load(@config.canonical_dir),
                                         narrate: true)
       # Migration 054: every live passage is indexed now — the O(1)
       # accounting rows take their fulltext membership from the counts the

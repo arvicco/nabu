@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?xml-stylesheet media="screen"              title="Dictionary view"   href="../../giella-core/dicts/scripts/gt_dictionary_XXE.css"     type="text/css"?>
+<?xml-stylesheet media="screen"              title="Hierarchical view" href="../../giella-core/dicts/scripts/gt_dictionary_XXE_alt.css" type="text/css" alternate="yes" ?>
+<?xml-stylesheet media="print,tv,projection" title="Dictionary view"   href="../../giella-core/dicts/scripts/gt_dictionary.css"         type="text/css"?>
+<?xml-stylesheet media="print,tv,projection" title="Hierarchical view" href="../../giella-core/dicts/scripts/gt_dictionary_alt.css"     type="text/css" alternate="yes" ?>
+<!DOCTYPE r SYSTEM "../dtd/nobsmj.dtd">
+<r xmlns:xhtml="http://www.w3.org/1999/xhtml" id="nobsmj" xml:lang="nob">
+  <e>
+    <lg>
+      <l pos="A" src="fad">ideell</l>
+    </lg>
+    <mg>
+      <tg xml:lang="smj">
+        <t pos="A">ideálla</t>
+      </tg>
+    </mg>
+  </e>
+  <e>
+    <lg>
+      <l pos="A" src="fad">fast</l>
+    </lg>
+    <mg>
+      <tg xml:lang="smj">
+        <t pos="A">fássta</t>
+      </tg>
+    </mg>
+  </e>
+  <e>
+    <lg>
+      <l pos="A" src="fad">treg</l>
+    </lg>
+    <mg>
+      <tg xml:lang="smj">
+        <t pos="A">njoahtse</t>
+      </tg>
+    </mg>
+  </e>
+</r>

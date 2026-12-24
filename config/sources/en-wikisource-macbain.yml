@@ -1,0 +1,16 @@
+en-wikisource-macbain:
+  adapter: Nabu::Adapters::EnWikisourceMacbain
+  adopted: "2026-12-24"
+  axes: [celtic]
+  wired: true   # first sync verified 2026-12-24: 2,828 entries (351 pages skipped by rule)
+  sync_policy: manual
+  # MacBain, An Etymological Dictionary of the Gaelic Language (2nd ed.,
+  # Stirling 1911), on English Wikisource: the scan Index "Index:Alexander
+  # Macbain - An Etymological Dictionary of the Gaelic Language.djvu",
+  # read through api.php (the proofreadpagesinindex listing, then the
+  # body pages by pageid in batches of 50). Census 2026-12-24: 494 Index
+  # pages; body 69–460 (A–U and the supplementary words, 392 pages):
+  # 4 validated, 139 proofread, 249 not proofread → 143 admitted at the
+  # proofread floor. Entries keyed by upstream's anchors, language gla
+  # (the registry anchors gd). Text PD; transcription layer CC BY-SA →
+  # attribution. Family wikisource-proofread.

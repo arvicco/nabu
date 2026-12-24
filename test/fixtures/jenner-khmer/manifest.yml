@@ -1,0 +1,26 @@
+# Nabu fixture manifest (the fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The PDFs are `mutool merge` page trims and the stext files are recorded
+# extractions of those trims, so a fresh GET (the whole book) is fetched
+# for URL-liveness only, never byte-compared.
+source: jenner-khmer
+adapter_test: null
+retrieved: "2026-12-24"
+files:
+  - path: pl597/597 Jenner.pdf
+    url: https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/61e1ea15-abb9-420d-b52f-b0f9bf807925/content
+    whole: false
+    trim: mutool merge of PDF pages 4, 29-31 (of 648)
+  - path: pl598/598 Jenner.pdf
+    url: https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/7969050b-1ebc-4f1e-8125-9942742eb332/content
+    whole: false
+    trim: mutool merge of PDF pages 24, 25, 312, 801 (of 801)
+  - path: pl597.stext.xml.gz
+    url: https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/61e1ea15-abb9-420d-b52f-b0f9bf807925/content
+    whole: false
+    trim: mutool draw -F stext of the pl597 trim, gzipped (a recorded extraction)
+  - path: pl598.stext.xml.gz
+    url: https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/7969050b-1ebc-4f1e-8125-9942742eb332/content
+    whole: false
+    trim: mutool draw -F stext of the pl598 trim, gzipped (a recorded extraction)

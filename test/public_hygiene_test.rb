@@ -262,6 +262,20 @@ class PublicHygieneTest < Minitest::Test
   UPSTREAM_HOME_PATHS = {
     "test/fixtures/giellalt-dicts/dict-olo-rus/src/Num_olorus.xml" =>
       "upstream's schema location: the dictionary author's working path, as GiellaLT ships it",
+    "test/fixtures/giellalt-dicts/dict-deu-myv/src/CS_deumyv.xml" =>
+      "upstream's schema location: the dictionary author's working path, as GiellaLT ships it",
+    "test/fixtures/giellalt-dicts/dict-hun-udm/src/Num_hunudm.xml" =>
+      "upstream's schema location: the dictionary author's working path, as GiellaLT ships it",
+    "test/fixtures/giellalt-dicts/dict-kpv-koi/src/Num_kpvkoi.xml" =>
+      "upstream's schema location: the dictionary author's working path, as GiellaLT ships it",
+    "test/fixtures/giellalt-dicts/dict-kpv-udm/src/CS_kpvudm.xml" =>
+      "upstream's schema location: the dictionary author's working path, as GiellaLT ships it",
+    "test/fixtures/giellalt-dicts/dict-mdf-myv/src/CC_mdfmyv.xml" =>
+      "upstream's schema location: the dictionary author's working path, as GiellaLT ships it",
+    "test/fixtures/giellalt-dicts/dict-mrj-mhr/src/N_Prop_mrjmhr.xml" =>
+      "upstream's schema location: the dictionary author's working path, as GiellaLT ships it",
+    "test/fixtures/giellalt-dicts/dict-nob-sms/src/V_Copula_nobsms.xml" =>
+      "upstream's schema location: the dictionary author's working path, as GiellaLT ships it",
     "test/fixtures/giellalt-corpus/corpus-fit/converted/news/haparandabladet/tyst_protest_mot_bomber_6.5.pdf.xml" =>
       "upstream's origFileName header: the converter's working path, as GiellaLT ships it",
     "test/fixtures/oracc/html-en/rimanum/P405134.html" => "Oracc's server config path, in every rendered page",

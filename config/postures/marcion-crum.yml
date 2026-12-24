@@ -1,0 +1,21 @@
+sources:
+  marcion-crum:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Crum's is a dictionary by its own title"}
+    lect: {posture: identity, note: "cop — the shelf's language is Coptic as a whole, the
+        dictionary covering every dialect. The dialect is mined PER ENTRY: Crum's sigla ride the
+        annotations (dialects) with their registry nodes (lects): S, Sa, Sf → cop/sah; A →
+        cop/akh; sA (Crum's A2) → cop/lyc; B → cop/boh; F, Fb → cop/fay; O → cop:old. NH marks
+        forms Marcion adds from the Nag Hammadi codices — a corpus, not a dialect, mapped to
+        nothing; cop/oxy (Mesokemic) is never cited, Crum predating its discovery. A row without
+        sigla inherits its article's and claims none"}
+    dating: {posture: undatable, note: "a dictionary shelf — the entries carry no dates; the
+        dialect sigla are regional, not periods, and Crum's 1939 publication is edition-class,
+        which the inference law excludes"}
+    places: {posture: unplaced, note: "the dialects are regional (Upper Egypt, the Delta, the
+        Fayyum) but the asset names no place per entry; the regional reading lives on the
+        registry's dialect nodes, never a document place"}
+    script: {posture: implied, note: "Coptic script throughout (forms and the Coptic words cited
+        in senses), rendered from Marcion's Latin transliteration by its own table (CTranslit::lat
+        → copt); Greek equivalents in Greek script without accents (Marcion keys none); English
+        senses"}

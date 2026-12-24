@@ -1,0 +1,51 @@
+{
+ "type": "metadata",
+ "project": "epsd2/earlylit",
+ "source": "http://oracc.org/epsd2/earlylit",
+ "license": "This data is released under the CC0 license",
+ "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "more-info": "http://oracc.org/doc/opendata/",
+ "UTC-timestamp": "2022-12-07T16:16:59",
+ "config": {
+  "pathname": "epsd2/earlylit",
+  "name": "epsd2/Early Sumerian Literature",
+  "abbrev": "epsd2/earlylit",
+  "project-type": "corpus",
+  "blurb": "",
+  "public": "",
+  "options": {
+   "%sux": ". epsd2 epsd2/names",
+   "cbd-oid": "yes",
+   "build-approved-policy": "atf",
+   "catalog-build-policy": "auto",
+   "cbd-article-summaries": "yes",
+   "cbd-bases-table": "yes",
+   "cbd-forms-inline": "no",
+   "cbd-forms-table": "yes",
+   "cbd-mode": "static",
+   "cbd-no-harvest": "epsd2 epsd2/emesal epsd2/names",
+   "cbd-post-process": "epsd2-epadify.plx",
+   "cbd-usages": "yes",
+   "cbd-with-all": "yes",
+   "cbd-super-list": "sux",
+   "l2-quick-freqs": "yes",
+   "sum-alias": "yes",
+   "lem-simplify": "yes",
+   "fuzzy-alias": "yes",
+   "super-merge": "no",
+   "json-mode": "manual"
+  }
+ },
+ "formats": {
+  "atf": [
+   "P342652"
+  ],
+  "lem": [
+   "P342652"
+  ],
+  "tr-en": [],
+  "xtf": [
+   "P342652"
+  ]
+ }
+}

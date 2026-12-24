@@ -868,7 +868,7 @@ sources:
     # hypothesis — no tut:pro claimed), qwm for the Codex Cumanicus row
     # (the Cuman anchor), xng for both Middle Mongolian rows, ojp/mnc/jpn
     # on their anchors, kor through the codemap to ko, the Old Turkic row
-    # on upstream's oui (the otk/oui refinement left to the registry),
+    # on otk by the adapter's varieties map (upstream's ISO oui, 2026-12-24),
     # the modern Turkic/Mongolic/Tungusic/Ryukyuan codes bare and the 22
     # ISO-less varieties display-only.
     okm: { lect: "okm:lmk", tier: certain }
@@ -1035,3 +1035,50 @@ sources:
     # de:new closes at 1900. Tier certain: the source is the variety's own
     # named consumer.
     de: { lect: "de/balt", tier: certain, stage_by_date: true }
+  late-han-transcriptions:
+    # Baley's dataset is by its title and content the Chinese
+    # transcriptions of Buddhist terms made in the Late Han by Ān Shìgāo,
+    # Kāng Mèngxiáng and Lokakṣema, each read against Schuessler's Late
+    # Han reconstruction — the material the registry's zho:lhan note names
+    # as that stage's evidence ("the Chinese transcriptions of the first
+    # Buddhist translations (An Shigao, Lokakṣema, from the mid-2nd c.)").
+    # The shelf stores the honest-coarse zho; this row transcribes the
+    # dataset's own period onto the existing stage. Tier certain.
+    zho: { lect: "zho:lhan", tier: certain }
+  kw-wikisource:
+    # The Cornish Wikisource cone codes kw on exactly the Late Cornish
+    # pieces (Lhuyd's preface and John of Chyannor 1707, Bodinar's letter
+    # 1776, the two Pryce pieces of 1698–1790): the adapter claims oco for
+    # the Vocabularium and cnx for the Middle Cornish works, so its kw is the
+    # registry's Late Cornish stage, which names this cone as its consumer
+    # (band 1575–1800; every kw piece is dated 1660–1790, inside it). Tier
+    # certain: the source is the stage's own named consumer.
+    kw: { lect: "kw:late", tier: certain }
+  hmml-reading-room:
+    # The vHMML catalogue's Turkish Garshuni items (Turkish in Syriac script,
+    # the Turkish-speaking Syriac Christians of south-eastern Anatolia,
+    # northern Syria and Iraq) are tagged by the adapter from each part's
+    # date against the alphabet law of 1928, as the registry's tr note
+    # rules: ota-Syrc (wholly up to 1928) is Ottoman Turkish in Syriac
+    # script, tr-Syrc (wholly after) Turkish in Syriac script — the script
+    # on the ~ axis, the ara-Syrc → ara~syrc codemap shape. Tier certain:
+    # the catalogue item is the tr note's named consumer. The rest of the
+    # catalogue resolves through the codemap: syc, gez, amh, ara (→ ar),
+    # ara-Syrc (→ ara~syrc), ota and tr bare; the cataloguer's language is
+    # the claim (an item catalogued Syriac whose incipit reads as Garshuni
+    # stays syc, declared coarse); Neo-Aramaic, Kurdish Garshuni and the
+    # straddling Turkish Garshuni skip by rule, named per document.
+    ota-Syrc: { lect: "ota~syrc", tier: certain }
+    tr-Syrc: { lect: "tr~syrc", tier: certain }
+  bl-syriac-manuscripts:
+    # The British Library's Syriac manuscripts (the Digital Wright): every
+    # quotation tag on a held node — syc for every syr tag (Estrangela,
+    # Serto, East Syriac and Melkite on the script annotation), ara-Syrc for
+    # Garshuni (→ ara~syrc by the codemap), the description languages on
+    # Syriac-script text as syc. Turkish in Syriac script (tr-Syrc, tr-Syrn:
+    # one quotation today, Add. 25,876) is Ottoman Turkish: Wright
+    # catalogued the collection in 1870–72, before the 1928 alphabet law
+    # the registry's tr note sets as the seam, so the adapter tags it
+    # ota-Syrc and this row puts it on ota~syrc. Tier certain. Declared
+    # coarse: no stages.
+    ota-Syrc: { lect: "ota~syrc", tier: certain }

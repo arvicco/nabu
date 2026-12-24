@@ -2,6 +2,7 @@
 
 require_relative "catalog_join"
 require_relative "lect_filter"
+require_relative "lemma_layers"
 require_relative "../store/lemma_frequencies"
 
 module Nabu
@@ -137,6 +138,7 @@ module Nabu
         langs = validate_langs(langs)
         target_work, query, hits = resolve_target(target.to_s.strip, work)
         documents = witness_documents(hits, exclude_license)
+        @exclude_license = exclude_license
         documents = lect_scope_witnesses(documents, lect) if lect
         hits = hits.select { |hit| documents.key?(hit.fetch(:document_urn)) }
         groups, suppressed = build_groups(hits, documents, langs: langs, all: all)
@@ -312,6 +314,9 @@ module Nabu
           urn_of = @catalog[:passages].where(urn: batch).select_hash(:id, :urn)
           dataset = gold_lemma_rows.where(passage_id: urn_of.keys)
           dataset = dataset.where(language: langs) if langs
+          # A lemma layer's row held out by its OWN licence (LemmaLayers):
+          # the witness documents are screened by theirs above.
+          dataset = layers.screen(dataset, exclude: Array(@exclude_license))
           dataset.select(:passage_id, :language, :lemma_folded, :lemma_raw, :surface_forms)
                  .each { |row| rows[urn_of.fetch(row.fetch(:passage_id))] << row }
         end
@@ -424,6 +429,10 @@ module Nabu
       # The gold-tier lemma dataset (class note; P26-4). A pre-tier index
       # has no tier column — and no silver rows — so the unfiltered dataset
       # is the same gold-only set (the borrowed_column? precedent).
+      def layers
+        @layers ||= LemmaLayers.new(catalog: @catalog, fulltext: @fulltext)
+      end
+
       def gold_lemma_rows
         dataset = @fulltext[Store::Indexer::LEMMA_TABLE]
         return dataset unless tier_column?

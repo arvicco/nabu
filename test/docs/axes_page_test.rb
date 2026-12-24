@@ -47,34 +47,61 @@ class AxesPageTest < Minitest::Test
                  "the ### desk headings must be exactly the AxisRegistry names, in ratified (file) order"
   end
 
+  # Every desk is checked before the test fails: one stale desk must not
+  # hide the others, so each mismatch is collected and all are reported.
   def test_each_desk_pins_persona_desc_and_members_to_the_registry
     blocks = parsed_blocks.to_h { |name, body| [name.strip, body] }
+    problems = registry.axes.each_axis.flat_map { |axis| desk_problems(axis, blocks[axis.name]) }
+    assert problems.empty?, "docs/axes.md drifted from the registry in #{problems.size} place(s):\n" \
+                            "#{problems.join("\n")}"
+  end
 
-    registry.axes.each_axis do |axis|
-      body = blocks.fetch(axis.name) { flunk "docs/axes.md has no '### #{axis.name}' block" }
+  def test_a_stale_desk_does_not_hide_the_others
+    axes = registry.axes.each_axis.first(2)
+    blocks = axes.to_h { |axis| [axis.name, "> #{axis.persona}\n\n#{axis.desc}\n\n**Members** (0):\n"] }
+    stale = axes.reject { |axis| registry.public_axis_members(axis.name).empty? }
+    assert_equal 2, stale.size, "both sampled desks hold members, so both blocks are stale"
+    problems = axes.flat_map { |axis| desk_problems(axis, blocks[axis.name]) }
+    stale.each { |axis| assert(problems.any? { |p| p.start_with?("#{axis.name}: the member slug list") }) }
+  end
 
-      persona = body[/^> (.+)$/, 1]
-      assert_equal axis.persona, persona&.strip,
-                   "#{axis.name}: the persona blockquote must be VERBATIM from config/axes.yml"
+  private
 
-      members_line = body[/^\*\*Members\*\*[^:\n]*:(.+)$/, 1]
-      refute_nil members_line, "#{axis.name}: expected a '**Members** (N): …' line"
-      page_slugs = members_line.scan(/`([^`]+)`/).flatten
-      assert_equal registry.public_axis_members(axis.name), page_slugs,
-                   "#{axis.name}: the member slug list must equal SourceRegistry#public_axis_members " \
-                   "(blocked grant-gated rows are not advertised publicly), in order"
+  # The mismatches of one desk block against the registry, as messages.
+  def desk_problems(axis, body)
+    return ["docs/axes.md has no '### #{axis.name}' block"] if body.nil?
 
-      count = body[/^\*\*Members\*\*\s*\((\d+)\):/, 1]
-      assert_equal registry.public_axis_members(axis.name).size.to_s, count,
-                   "#{axis.name}: the '(N)' member count must match the (public) slug list"
-
-      # The desc paragraph: the block's one content line that is neither the
-      # persona blockquote nor the Members line — pinned verbatim.
-      desc = body.lines.map(&:chomp).reject do |line|
-        line.strip.empty? || line.start_with?(">") || line.start_with?("**Members**")
-      end
-      assert_equal [axis.desc], desc,
-                   "#{axis.name}: the membership-rationale paragraph must be VERBATIM from config/axes.yml"
+    problems = []
+    persona = body[/^> (.+)$/, 1]
+    unless axis.persona == persona&.strip
+      problems << "#{axis.name}: the persona blockquote must be VERBATIM from config/axes.yml"
     end
+
+    members_line = body[/^\*\*Members\*\*[^:\n]*:(.*)$/, 1]
+    return problems << "#{axis.name}: expected a '**Members** (N): …' line" if members_line.nil?
+
+    expected = registry.public_axis_members(axis.name)
+    page_slugs = members_line.scan(/`([^`]+)`/).flatten
+    unless expected == page_slugs
+      problems << "#{axis.name}: the member slug list must equal SourceRegistry#public_axis_members " \
+                  "(blocked grant-gated rows are not advertised publicly), in order — missing " \
+                  "#{(expected - page_slugs).inspect}, extra #{(page_slugs - expected).inspect}"
+    end
+
+    count = body[/^\*\*Members\*\*\s*\((\d+)\):/, 1]
+    unless expected.size.to_s == count
+      problems << "#{axis.name}: the '(N)' member count must match the (public) slug list " \
+                  "(#{expected.size}, the page says #{count.inspect})"
+    end
+
+    # The desc paragraph: the block's one content line that is neither the
+    # persona blockquote nor the Members line — pinned verbatim.
+    desc = body.lines.map(&:chomp).reject do |line|
+      line.strip.empty? || line.start_with?(">") || line.start_with?("**Members**")
+    end
+    unless [axis.desc] == desc
+      problems << "#{axis.name}: the membership-rationale paragraph must be VERBATIM from config/axes.yml"
+    end
+    problems
   end
 end

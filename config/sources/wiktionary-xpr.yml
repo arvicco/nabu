@@ -1,0 +1,18 @@
+wiktionary-xpr:   # 02-sources row 721
+  adapter: Nabu::Adapters::WiktionaryXpr
+  adopted: "2026-12-24"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [iranian]
+  wired: true   # first sync verified 2026-12-24: 59 entries
+                 # EXPECT 1 dictionary doc → 59 entries / 202 reflex rows (31
+                 # etymon + 171 descendant), 0 glossless, 0 headwordless skips (dry
+                 # parse 2026-12-24 of the xpr split of the 2026-10-30 extraction).
+                 # None of the records is form-of only. Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Parthian entries (lang_code xpr, stored xpr): the
+  # library's first Parthian dictionary rows: lemmas of the Arsacid inscriptions
+  # and the Manichaean texts, with descendant trees into Armenian and Middle
+  # Persian. Beside it: the Proto-Iranian shelf (wiktionary-ira-pro) one rung
+  # above. The WiktionaryKaikki mold on the wiktextract route (the split of the
+  # shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

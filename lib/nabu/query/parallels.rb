@@ -3,6 +3,7 @@
 require_relative "../normalize"
 require_relative "catalog_join"
 require_relative "lect_filter"
+require_relative "lemma_layers"
 require_relative "grams"
 require_relative "search"
 
@@ -415,11 +416,14 @@ module Nabu
         return [] if rare.size < 2
 
         weights = rare.transform_values { |df| 1.0 / df }
-        rows = @fulltext[Store::Indexer::LEMMA_TABLE]
-               .where(lemma_folded: rare.keys)
-               .exclude(passage_id: anchor.fetch(:passage_id))
-               .select(:passage_id, :lemma_folded, :lemma_raw)
-               .all
+        # Under a licence, a lemma layer's rows of another class never echo
+        # (LemmaLayers — a row carries its asserting source's licence).
+        rows = LemmaLayers.new(catalog: @catalog, fulltext: @fulltext)
+                          .screen(@fulltext[Store::Indexer::LEMMA_TABLE], license: license)
+                          .where(lemma_folded: rare.keys)
+                          .exclude(passage_id: anchor.fetch(:passage_id))
+                          .select(:passage_id, :lemma_folded, :lemma_raw)
+                          .all
         assemble_echoes(rows, weights, anchor: anchor, lang: lang, license: license, limit: limit,
                                        scope: scope)
       end

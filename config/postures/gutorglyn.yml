@@ -1,0 +1,17 @@
+sources:
+  gutorglyn:
+    # kind machine-postured — kind_map.yml source_kind literary/poetry.
+    lect: {posture: identity, note: "wlm — fifteenth-century Welsh court poetry falls inside
+        Middle Welsh on the registry's own bands (cy:emod opens at 1500). The edition prints
+        the poems in standardized modern orthography while keeping the poets' forms, mutations
+        and cynghanedd: Middle Welsh language in modern spelling, declared here"}
+    dating: {posture: partial, note: "each poem's English Date note: the fifteenth-century
+        years it names (1400–1510; '1440–50' expands) give the envelope, class composition,
+        the note verbatim as raw; a note naming no such year dates nothing (kept as
+        date_note). :structured"}
+    places: {posture: unplaced, note: "no place of composition is claimed. The names the
+        edition links inside each line (the site's place and person indexes) ride per-passage
+        'places' and 'persons' mentions as {value, ref}, projected as passage facets —
+        mentions, never a document place"}
+    script: {posture: implied, note: "Latin script in the edition's standardized modern Welsh
+        orthography (ŵ, ŷ, the apostrophe of elision)"}

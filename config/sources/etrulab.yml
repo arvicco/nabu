@@ -1,0 +1,15 @@
+etrulab:   # 02-sources row 698
+  adapter: Nabu::Adapters::Etrulab
+  adopted: "2026-12-24"
+  axes: [epigraphy, classical]
+  wired: true   # first sync verified 2026-12-24: 425 documents / 721 passages.
+                 # One 1.4 MB Zenodo download (sha256-pinned); 313 of the 425
+                 # records are also held in open-etruscan (distinct editions, both kept).
+  # EtruLab Pilot Corpus — EpiDoc editions of Pauli's Corpus Inscriptionum
+  # Etruscarum Vol. I nos. 1–474 (Zenodo 10.5281/zenodo.25460388, v0.1.1;
+  # cc-by-4.0 → attribution). Model-read from the plates, every
+  # transcription checked by hand; the descriptive metadata model-extracted.
+  # Line passages; object/material facets, the find region, the CIE number
+  # and the open-etruscan counterpart (reference edges, producer etrulab).
+  # Zenodo records are immutable → pinned, manual.
+  sync_policy: manual

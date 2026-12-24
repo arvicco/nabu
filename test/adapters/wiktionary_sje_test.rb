@@ -2,7 +2,7 @@
 
 require "test_helper"
 
-# Wiktionary-test_the_second_entry_reads_with_its_gloss: the lang_code "sje"
+# Wiktionary-Pite Sami: the lang_code "sje"
 # split of kaikki's wiktextract extraction on the shared WiktionaryKaikki base.
 # Trimmed-real fixture: 2 raw-dump records (dat · du), selected by rule
 # (README). Stored code sje.

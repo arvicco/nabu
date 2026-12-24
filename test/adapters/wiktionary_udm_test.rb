@@ -2,7 +2,7 @@
 
 require "test_helper"
 
-# Wiktionary-test_a_descendant_tree_mints_its_reflex: the lang_code "udm" split
+# Wiktionary-Udmurt: the lang_code "udm" split
 # of kaikki's wiktextract extraction on the shared WiktionaryKaikki base.
 # Trimmed-real fixture: 2 raw-dump records (а · удмурт), selected by rule
 # (README). Stored code udm.

@@ -1,0 +1,9 @@
+sources:
+  wiktionary-myz:
+    kind: {posture: unclassified}
+    lect: {posture: identity, note: "myz, the registry anchor; one code for the whole shelf, no stage claimed"}
+    dating: {posture: undatable, note: "a dictionary shelf — Wiktionary entries carry no
+        attestation dates as fields; quotation years, where present, ride entry bodies"}
+    places: {posture: unplaced, note: "a dictionary shelf — no document place; place-name
+        entries ride as entries"}
+    script: {posture: implied, note: "Mandaic script headwords (U+0840 block)"}

@@ -240,6 +240,8 @@ module Nabu
       "csel" => [Spec.new(key: "notes", field: "text", fold: :generic)],
       "ja-wikisource" => [Spec.new(key: "kundoku", fold: "jpn"), Spec.new(key: "kana", fold: "jpn")],
       "aozora" => [Spec.new(key: "ruby", field: "reading")],
+      "bialek-annals" => [Spec.new(key: "transliteration", fold: :generic),
+                          Spec.new(key: "diplomatic", fold: :generic)],
       "ko-wikisource-mk" => [Spec.new(key: "reading", fold: "kor")],
       "stgall-priscian" => [Spec.new(key: "priscian", fold: "lat")],
       "wurzburg-glosses" => [Spec.new(key: "latin_text", fold: "lat")],

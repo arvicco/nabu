@@ -1,0 +1,20 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md. The pages are whole, but a live site
+# page can change between reads (the poem selector, the footer), so the adapter
+# test is not re-run against fresh copies.
+source: gutorglyn
+adapter_test: null
+retrieved: "2026-12-24"
+files:
+  - path: map/title-list.html
+    url: https://www.gutorglyn.net/gutorglyn/title-list
+    whole: true
+    trim: none
+  - path: poems/003.html
+    url: https://www.gutorglyn.net/gutorglyn/poem/?poem-selection=003
+    whole: true
+    trim: none
+  - path: poems/046a.html
+    url: https://www.gutorglyn.net/gutorglyn/poem/?poem-selection=046a
+    whole: true
+    trim: none

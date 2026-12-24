@@ -1,0 +1,15 @@
+sources:
+  etrulab:
+    kind: {posture: unclassified, note: "no genre field upstream; the object_type facet holds the
+        object (Ossuary, Ossuary lid, Tile, Cippus …) — a funerary reading of it would be a
+        curation of the object, never upstream's typed claim"}
+    lect: {posture: identity, note: "ett on 404 records (the three bilinguals' Latin half is not
+        separately tagged — declared coarse), lat on 20 (la), und on one forgery Pauli printed in no
+        language; no Etruscan stages exist"}
+    dating: {posture: undatable, note: "every record's date is 'Not specified' upstream; the
+        provenance date is the find year, never the inscription's"}
+    places: {posture: named, note: "the origPlace find region as the record states it (prose,
+        e.g. 'Volterra (Volaterrae)', cert low where marked) on all 425; no gazetteer id; the
+        holding collection rides 'repository'"}
+    script: {posture: implied, note: "Pauli's Latin-letter transliteration of the Etruscan
+        alphabet (ś, χ, θ, φ; underdots read as unclear)"}

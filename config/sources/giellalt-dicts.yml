@@ -14,7 +14,15 @@ giellalt-dicts:
   # giellalt-rus-vot, giellalt-rus-vep, giellalt-rus-olo (rus, upstream's
   # direction). FETCH: one sparse GitFetch per repository into
   # canonical/giellalt-dicts/<repo>/ (src/*.xml, inc/*.xml, LICENSE,
-  # README), one breaker over all; seven repositories, ~20 MB of XML.
+  # README; inc/ only for the first seven), one breaker over all; 52
+  # repositories, ~250 MB of XML (the first seven ~20 MB).
   # EXPECTED FIRST SYNC (census 2026-12-23): 64,169 entries in 72 files —
   # lav-liv 11,165 · fin-liv 17,708 · vot-rus 987 · rus-vot 984 ·
   # rus-vep 2,191 · olo-rus 13,384 · rus-olo 17,750; 0 skipped.
+  # ADDED 2026-12-24, awaiting the sync that fetches them: 45 repositories of
+  # the Permic, Mordvin, Mari and Saami languages (the adapter's REPOS table;
+  # each LICENSE the CC BY 4.0 legal code, read 2026-12-24), src/ only.
+  # EXPECTED after that sync (census 2026-12-24): 691,865 entries in 590
+  # files — the seven above unchanged, the Permic/Mordvin/Mari pairs 295,234
+  # in 290, the Saami pairs 332,462 in 228; 3 headwordless entries skipped
+  # by rule (mdf-eng 2, sma-fin 1).

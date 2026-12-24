@@ -2,7 +2,7 @@
 
 require "test_helper"
 
-# Wiktionary-test_a_descendant_tree_mints_its_reflex: the lang_code "syd-pro"
+# Wiktionary-Proto-Samoyedic: the lang_code "syd-pro"
 # split of kaikki's wiktextract extraction on the shared WiktionaryKaikki base.
 # Trimmed-real fixture: 2 raw-dump records (pajmå · lë), selected by rule
 # (README). Stored code syd-pro.
