@@ -35,11 +35,12 @@ module Nabu
     #   modern language) → okm, the registry's Middle Korean anchor (the
     #   okm → okm:lmk row in config/lect_overrides.yml stages it on the
     #   variety's own "Late Middle Korean" name).
-    #   Every other ISO rides verbatim, including both Old Turkic rows'
-    #   oui (ISO's Old Uighur, which the registry carries as Old Uyghur
-    #   under otk) although both bundles name the variety "Old Turkic" and
-    #   Savelyev sources it from Clauson's pre-13th-century dictionary —
-    #   the otk/oui refinement is a registry call, never guessed here.
+    #   Both Old Turkic rows → otk: upstream tags them ISO oui (Old
+    #   Uighur) on Glottolog oldu1238, but both bundles name the variety
+    #   "Old Turkic" and Savelyev sources it from Clauson's dictionary of
+    #   pre-13th-century Turkic, the runiform and early Uyghur-script
+    #   language the registry's otk anchor names (lect-scope review,
+    #   2026-12-24). Every other ISO rides verbatim.
 
     # Savelyev & Robbeets 2020 — 32 Turkic varieties × 254 concepts, 905
     # expert cognate sets (245 singletons), Old Turkic (Clauson 1972) and
@@ -69,7 +70,7 @@ module Nabu
           sha256: "2c40fe6d59db3acbd452756671b993569ac4090b2d380f209e10190cdaf6a440"
         ),
         word_from: :value,
-        varieties: { "CodexCumanicus" => "qwm" },
+        varieties: { "CodexCumanicus" => "qwm", "OldUyghur" => "otk" },
         judgment_notes: { "Root" => "root" },
         rejected_grains: {
           "raw" => "upstream's pre-CLDF source alignment table and bibliography",
@@ -120,6 +121,7 @@ module Nabu
         word_from: :value,
         varieties: {
           "LateMiddleKorean" => "okm",
+          "OldTurkic" => "otk",
           "MiddleMongolianSecretHistory" => "xng",
           "MiddleMongolianMuqaddimataladab" => "xng"
         },

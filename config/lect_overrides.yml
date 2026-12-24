@@ -868,7 +868,7 @@ sources:
     # hypothesis — no tut:pro claimed), qwm for the Codex Cumanicus row
     # (the Cuman anchor), xng for both Middle Mongolian rows, ojp/mnc/jpn
     # on their anchors, kor through the codemap to ko, the Old Turkic row
-    # on upstream's oui (the otk/oui refinement left to the registry),
+    # on otk by the adapter's varieties map (upstream's ISO oui, 2026-12-24),
     # the modern Turkic/Mongolic/Tungusic/Ryukyuan codes bare and the 22
     # ISO-less varieties display-only.
     okm: { lect: "okm:lmk", tier: certain }
