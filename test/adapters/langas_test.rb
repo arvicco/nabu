@@ -238,6 +238,21 @@ module Adapters
       end
     end
 
+    # A 200 that carries no JSON at all (a maintenance or error page) is
+    # no answer about the record: not served, asked again, never ledgered
+    # for good.
+    def test_a_record_answering_a_page_with_no_json_is_not_served_and_asked_again
+      stub_api
+      stub_request(:get, "#{L::API_URL}?fiche_document=1").to_return(status: 200, body: "<html>Maintenance</html>")
+      Dir.mktmpdir do |dir|
+        quiet_adapter(slice: 3).fetch(dir)
+        ledger = JSON.parse(File.read(File.join(dir, L::LEDGER_FILE)))
+        assert(L::LEDGER_CLASSES.none? { |klass| ledger.fetch(klass).include?("1") }, ledger.inspect)
+        assert_equal 200, ledger.dig(Nabu::PacedCrawl::UNSERVED, "1", "http_status")
+        refute Dir.exist?(File.join(dir, "docs", "1"))
+      end
+    end
+
     def test_a_listing_short_of_its_count_is_refused_as_truncated
       counts = raw("canonical", "map", "corpus-count.json").sub('"cpt":"6"', '"cpt":"7"')
       stub_api(counts: counts, stand_in: nil)
@@ -400,7 +415,8 @@ module Adapters
         when :denied then { status: 403, body: PacedCrawlConformance::PC_REFUSAL_BODY }
         when :empty then { status: 200, body: empty }
         when :timeout then raise Net::ReadTimeout
-        when :fatal then { status: 500, body: "server error" }
+        when :unserved then { status: 500, body: "server error" }
+        when :fatal then raise Errno::ECONNRESET
         end
       end
       write_listing(dir, ids)

@@ -24,6 +24,13 @@ require "json"
 class NiupepaTest < Minitest::Test
   include StoreTestDB
   include AdapterConformance
+  include PacedCrawlUnservedWiring
+
+  # The unserved law over the lane's real engine (PacedCrawlUnservedWiring).
+  def pcu_lane(dir)
+    lane = adapter
+    [lane.paced_crawls(dir).values.first, ->(id) { lane.send(:issue_path, dir, id) }]
+  end
 
   SLUG = "niupepa"
   ADAPTER = Nabu::Adapters::Niupepa

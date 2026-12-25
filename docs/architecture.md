@@ -3871,8 +3871,13 @@ three lambdas: `universe` (the ordered census ids — order IS crawl order),
 `held` (id → payload already on disk) and `fetch_one` (id → an `Outcome`
 of `:ok` / `:denied` / `:empty` / `:timeout` with its evidence,
 `{http_status:, body_head:}`; `:ok` means the lambda stored the payload).
-A non-terminal failure (5xx, network) raises out of `fetch_one` and aborts
-the slice; the crawl is resumable.
+One id upstream cannot serve now is not a failure of the read (THE
+UNSERVED RULE, below): `fetch_one` answers `:unserved`, or raises a
+FetchError naming a per-item HTTP 5xx / 404 / 410, or a ParseError for a
+body that will not read. Any other non-terminal failure (a refusal the
+lane leaves unmapped, a 429, the network, anything outside `fetch_one`
+such as the index) raises out and aborts the slice; the crawl is
+resumable.
 
 **What the engine owns.** `Engine#slice!` selects universe − held −
 ledgered in census order, re-checking `held` at fetch time; spends ONE
@@ -3988,16 +3993,13 @@ the one-id `fetch_one` contract does not model. Since then:
   empty; a 429 stops the slice and the notes carry the offline diagnosis.
 - damos — the `ITEM_CRAWL` lane, `.damos-crawl.json` (the pre-engine flat
   ledger reads and writes back byte for byte); its fourth class,
-  `server-error` (a lone persistent 5xx — upstream's answer for a missing
-  id), rides as a `subclass` of the timeout class, so it keeps the
-  retry-with-backoff policy. It is the first lane to arm the outage
-  breaker (`outage_statuses: [:timeout]`, `outage_run: 3`, replacing its
-  hand-rolled `OUTAGE_RUN`); a tripped breaker still aborts the sync. The
-  breaker's law changes one thing: a sub-threshold staged run still open
-  at slice end stays unledgered and is re-asked (the hand-rolled crawl
-  committed it), so a genuinely bad id at the very end of the cone is
-  re-asked every run and a chained run stops on the zero-yield budget
-  instead of reporting cone-exhausted.
+  `server-error`, once held a lone persistent 5xx (upstream's answer for
+  a missing id) for good; it is now the lane's `unserved_from` class, its
+  ids handed to the engine's unserved record. It is the first lane to arm
+  the outage breaker (`outage_statuses: [:timeout]`, `outage_run: 3`,
+  replacing its hand-rolled `OUTAGE_RUN`); a tripped breaker still aborts
+  the sync. A sub-threshold staged timeout run still open at slice end
+  stays unledgered and is re-asked (the hand-rolled crawl committed it).
 - korpus16 — the `PAGE_CRAWL` lane, `.korpus16-crawl.json`: one id per
   reading page, the bare book id being its page 1 (the sizing request)
   and `<book>:<n>` the pages its pager names once page 1 is held, so the
@@ -4069,6 +4071,31 @@ migrations above are their first riders):
   A run still staged when the slice ends (budget spent, or a halt) stays
   unledgered too and the report names it (`OUTAGE STAGE: …`); a kill
   mid-stage loses only the staged items.
+- **The unserved rule.** One id upstream cannot serve now never stops a
+  read: a `:unserved` answer, or what `fetch_one` raised for that id (a
+  FetchError naming HTTP 5xx / 404 / 410 — `PacedCrawl.unservable_status`
+  reads RedirectFollow's words — or a ParseError), is asked once more
+  after the lane's delay, then RECORDED in the engine's own ledger
+  section `unserved` (`{id => {http_status, at, since, note}}`, outside
+  every codec; old readers pass it through) and the read goes on. It is
+  no verdict: the FIRST slice of every engine (the next sync, the next
+  crawl run) hands every recorded id back to selection, and a second
+  failure keeps the first date and counts toward no breaker. A 200 that
+  is not the page (no text block, no payload) belongs here, never in a
+  class ledgered for good. Fresh unservable ids are staged like outage
+  answers (committed when a later id answers, or at the slice's end);
+  `UNSERVED_RUN` (3) of them with no live answer between, or more than
+  `UNSERVED_MAX` (5) in one slice, end the slice as an outage abort with
+  the staged run dropped unrecorded — the thresholds the two readers
+  mended per lane before the rule used. A lane's older `server-error`
+  class is named in `Spec#unserved_from`: its ids read as recorded and
+  the class reads empty. The record counts in the reconciliation (the
+  breakdown shows `unserved n`), the report names it (`NOT SERVED
+  upstream: …`), and an `upstream-refusing` slice hands its records back
+  with its refusals. Proved for every paced lane by the conformance
+  suite's UNSERVED LAW (`test/support/paced_crawl_unserved_law.rb`; a
+  lane outside the full suite runs it over its real engine through
+  `PacedCrawlUnservedWiring`).
 
 The conformance suite carries a CODEC LAW (every lane; the flat default
 satisfies it — and every pin reads the ledger through the lane's codec,
@@ -4115,8 +4142,10 @@ cone's end). Slices run back to back until the cone ends (every lane
 upstream clean stop, outage abort or whole-site block (an
 `upstream-refusing` slice — the block rule above), a stop request, or a
 fatal error. A
-TRANSIENT upstream failure (a FetchError carrying a non-429 HTTP 5xx or a
-timeout/reset/refused transport error — `Trickle.transient?`) is not
+TRANSIENT upstream failure (a FetchError carrying a non-429 HTTP 5xx
+outside one item — a per-item 5xx is the engine's unserved rule and never
+reaches the runner — or a timeout/reset/refused transport error —
+`Trickle.transient?`) is not
 fatal: the runner waits a backoff (60 s doubling to a 15-min cap, reset by
 any answered request) and resumes the same lane, ten consecutive failures
 ending the run fatally; a 429 stays fatal at once. A crawl under an

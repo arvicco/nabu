@@ -31,6 +31,13 @@ require "json"
 class Arak29BibleTest < Minitest::Test
   include StoreTestDB
   include AdapterConformance
+  include PacedCrawlUnservedWiring
+
+  # The unserved law over the lane's real engine (PacedCrawlUnservedWiring).
+  def pcu_lane(dir)
+    lane = adapter
+    [lane.paced_crawls(dir).values.first, ->(id) { lane.send(:page_path, dir, id) }]
+  end
 
   SLUG = "arak29-bible"
   ADAPTER = Nabu::Adapters::Arak29Bible
@@ -288,11 +295,14 @@ class Arak29BibleTest < Minitest::Test
       ledger = JSON.parse(File.read(File.join(dir, ".arak29-bible-crawl.json")))
       assert_equal %w[t3Kings_1.htm tFootnotes_Tob.htm tTob_1.htm], ledger["denied"].sort
       assert_equal ["tFootnotes_3Kings.htm"], ledger["no-text"], "a 200 that is no note page"
-      assert_equal ["tPhilem_1.htm"], ledger["server-error"]
+      assert_empty ledger["server-error"]
+      assert_equal 503, ledger.dig(Nabu::PacedCrawl::UNSERVED, "tPhilem_1.htm", "http_status"),
+                   "a persistent 5xx: recorded not served, asked again at the next sync"
       assert_match(/index: 8 books, 10 chapter pages \+ 7 note pages/, report.notes)
       assert_equal %w[gen exod esth ps john].map { |osis| "#{URN}#{osis}" }, adapter.discover(dir).map(&:id),
                    "a book no chapter page of which was served mints nothing"
-      assert_match(/Philem: no chapter page served/, adapter.discovery_skips(dir).notes.join("\n"))
+      assert_match(/Philem: awaiting the crawl — 1 of 2 pages held/, adapter.discovery_skips(dir).notes.join("\n"),
+                   "a page not served is asked again: its book waits, it is not refused")
     end
   end
 

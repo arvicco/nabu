@@ -239,14 +239,19 @@ module Adapters
       end
     end
 
-    def test_a_page_without_text_blocks_is_ledgered_empty_not_stored
+    # A 200 without a text block may be the site's failure half-rendered:
+    # never ledgered empty for good — not served, asked again next sync.
+    def test_a_page_without_text_blocks_is_not_served_and_asked_again
       stub_library
       stub_request(:get, TEXT).to_return(status: 200, body: "<html><body>no such volume</body></html>")
       Dir.mktmpdir do |dir|
         quiet_adapter(slice: 1).fetch(dir)
         refute Dir.exist?(File.join(dir, "texts"))
         ledger = JSON.parse(File.read(File.join(dir, T::LEDGER_FILE)))
-        assert_equal ["1183"], ledger.fetch("empty")
+        refute ledger.key?("empty"), "the lane has no class that would hold it for good"
+        assert_equal 200, ledger.dig(Nabu::PacedCrawl::UNSERVED, "1183", "http_status")
+        assert_includes quiet_adapter.discovery_skips(dir).notes.join("\n"), "v1183: Akṣayamatinirdeśa — not served " \
+                                                                             "upstream (no text block at the read of"
       end
     end
 
@@ -275,14 +280,16 @@ module Adapters
       Dir.mktmpdir do |dir|
         lines = []
         quiet_adapter.fetch(dir, progress: ->(line) { lines << line })
-        assert_equal T::TIMEOUT_ATTEMPTS, asked.count("1119"), "a server error is retried, then given up"
-        assert_equal 95 + T::TIMEOUT_ATTEMPTS - 1, asked.size, "the read goes on past the failing text"
+        assert_equal 2, asked.count("1119"), "a server error is asked once more, then recorded"
+        assert_equal 95 + 1, asked.size, "the read goes on past the failing text"
         refute File.exist?(File.join(dir, "texts", "1119.html")), "an unserved text is not held"
-        assert_equal ["1119"], ledger_of(dir).fetch(T::SERVER_ERROR)
+        assert_equal ["1119"], ledger_of(dir).fetch(Nabu::PacedCrawl::UNSERVED).keys
+        assert_empty ledger_of(dir).fetch(T::SERVER_ERROR)
         assert(lines.any? { |line| line.include?("1119") && line.include?("HTTP 500") }, lines.join)
 
         skips = quiet_adapter.discovery_skips(dir)
-        note = "v1119: Asaṅga: Abhidharmasamuccaya — not served upstream (HTTP 500 at the last read); " \
+        today = Time.now.utc.strftime("%Y-%m-%d")
+        note = "v1119: Asaṅga: Abhidharmasamuccaya — not served upstream (HTTP 500 at the read of #{today}); " \
                "asked again at the next sync"
         assert_includes skips.notes, note
         assert_equal 0, skips.unrecognized
@@ -303,7 +310,7 @@ module Adapters
         assert_empty asked, "neither a held text nor a ledgered refusal is asked again"
         assert_requested :get, format(T::TEXT_URL, "1119"), times: 1
         assert File.file?(File.join(dir, "texts", "1119.html"))
-        assert_empty ledger_of(dir).fetch(T::SERVER_ERROR)
+        refute ledger_of(dir).key?(Nabu::PacedCrawl::UNSERVED), "served at last: the record is gone"
         refute_nil report.sha
         diagnosis = quiet_adapter.text_crawl(dir).diagnose
         assert_equal 95, diagnosis.census
@@ -318,8 +325,32 @@ module Adapters
         quiet_adapter.fetch(dir)
         diagnosis = quiet_adapter.text_crawl(dir).diagnose
         assert_equal 95, diagnosis.census
-        assert_equal 1, diagnosis.ledgered_counts.fetch(T::SERVER_ERROR)
+        assert_equal 1, diagnosis.ledgered_counts.fetch(Nabu::PacedCrawl::UNSERVED)
         assert_predicate diagnosis, :reconciles?
+      end
+    end
+
+    # The ledger the lane wrote before the engine's unserved record: its
+    # server-error texts are asked again at the next sync, together and
+    # without tripping the run breaker, and recorded anew if still unserved.
+    def test_texts_ledgered_server_error_by_the_older_reader_are_asked_again
+      stub_library
+      Dir.mktmpdir do |dir|
+        stub_texts
+        quiet_adapter.fetch(dir)
+        denied = ledger_of(dir).fetch("denied")
+        unserved = denied.first(3)
+        old = { "denied" => denied - unserved, "empty" => [], "timeout-stuck" => [], "server-error" => unserved }
+        File.write(File.join(dir, T::LEDGER_FILE), JSON.generate(old))
+        WebMock.reset!
+        stub_library
+        asked = []
+        stub_texts(unserved.to_h { |vid| [vid, 500] }, asked: asked)
+        quiet_adapter.fetch(dir)
+        assert_equal [2, 2, 2], unserved.map { |vid| asked.count(vid) }, "each asked again, and once more"
+        ledger = ledger_of(dir)
+        assert_empty ledger.fetch(T::SERVER_ERROR)
+        assert_equal unserved.sort, ledger.fetch(Nabu::PacedCrawl::UNSERVED).keys
       end
     end
 
@@ -327,11 +358,13 @@ module Adapters
       stub_library
       census = T.library_census(raw("map", "library.html")).map { |e| e[:vid] } - T::REJECTED.keys
       # Alternate 500s with 404s, so no run is long enough to trip the outage breaker.
-      failing = census.each_slice(2).map(&:first).first(T::MAX_UNSERVED + 1)
+      failing = census.each_slice(2).map(&:first).first(Nabu::PacedCrawl::UNSERVED_MAX + 1)
       stub_texts(failing.to_h { |vid| [vid, 500] })
       Dir.mktmpdir do |dir|
         error = assert_raises(Nabu::FetchError) { quiet_adapter.fetch(dir) }
-        assert_includes error.message, "#{T::MAX_UNSERVED + 1} texts answered a server error"
+        assert_includes error.message, "crawl aborted — upstream outage"
+        assert_equal failing.first(Nabu::PacedCrawl::UNSERVED_MAX).sort,
+                     ledger_of(dir).fetch(Nabu::PacedCrawl::UNSERVED).keys.sort
       end
     end
 
@@ -371,16 +404,19 @@ module Adapters
         case script.call(vid_of(request))
         when :ok then { status: 200, body: raw("texts", "843.html") }
         when :denied then { status: 403, body: PacedCrawlConformance::PC_REFUSAL_BODY }
-        when :empty then { status: 200, body: "<html><body></body></html>" }
         when :timeout then raise Net::ReadTimeout
-        # A 5xx on one text is that text's server error (ledgered, asked
-        # again next sync); the fatal answer here is a 429.
+        # A 5xx on one text is the engine's unserved rule; the fatal answer
+        # here is a 429.
+        when :unserved then { status: 500, body: "" }
         when :fatal then { status: 429, body: "Too Many Requests" }
         end
       end
       write_library(dir, ids)
       quiet_adapter(slice: slice).text_crawl(dir)
     end
+
+    # The lane has no empty verdict: a 200 without a text block is not served.
+    def paced_crawl_empty_answer? = false
 
     def paced_crawl_hold!(dir, id)
       FileUtils.mkdir_p(File.join(dir, "texts"))

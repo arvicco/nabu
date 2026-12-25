@@ -36,7 +36,8 @@ module Adapters
         when :denied then { status: 403, body: "This PID is not allowed" }
         when :empty then { status: 200, body: '{"list":[]}' }
         when :timeout then raise Net::ReadTimeout
-        when :fatal then { status: 500, body: "" }
+        when :unserved then { status: 500, body: "" }
+        when :fatal then raise Errno::ECONNRESET
         end
       end
       quiet_adapter(slice: slice).book_crawl(dir)
@@ -289,10 +290,21 @@ module Adapters
     end
 
     def test_a_non_timeout_transport_failure_stays_fatal
-      stub_request(:get, format(BOOK, "2")).to_return(status: 500)
+      stub_request(:get, format(BOOK, "2")).to_raise(Errno::ECONNRESET)
       Dir.mktmpdir do |dir|
         write_census(dir, %w[2])
         assert_raises(Nabu::FetchError) { quiet_adapter.book_crawl(dir).slice! }
+      end
+    end
+
+    def test_a_server_error_on_one_book_is_recorded_not_served_and_the_read_goes_on
+      stub_request(:get, format(BOOK, "2")).to_return(status: 500)
+      Dir.mktmpdir do |dir|
+        write_census(dir, %w[2])
+        crawl = quiet_adapter.book_crawl(dir)
+        crawl.slice!
+        assert_requested :get, format(BOOK, "2"), times: 2
+        assert_equal 500, crawl.unserved.dig("2", "http_status")
       end
     end
 

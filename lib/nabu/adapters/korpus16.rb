@@ -120,8 +120,10 @@ module Nabu
     # book — it never sizes), a 200 that is no reading page "not-reading",
     # a page timing out timeout_attempts times "timeout-stuck". A 429 is
     # the clean stop (Outcome.halt): the slice ends, the page stays
-    # selectable, the next sync resumes there. A 5xx retries RETRIES
-    # times with backoff, then aborts the sync. The ledger keeps the shape
+    # selectable, the next sync resumes there. A 5xx on the index or the
+    # portal pages retries RETRIES times with backoff, then aborts the
+    # sync; a 5xx on one reading page is the engine's unserved rule (asked
+    # once more, recorded, the read goes on). The ledger keeps the shape
     # the hand-rolled crawl wrote — refused books and refused pages per
     # book — through LedgerCodec, the new classes beside it. Pages land as
     # the raw bytes upstream served (~16 KB each, ~210 MB for the corpus).
@@ -489,7 +491,7 @@ module Nabu
         book = index_books(workdir).find { |listed| listed.id == book_id } or
           raise FetchError, "korpus16: #{id} names a book the index does not list"
         response = get_with_retries!(format(PAGE_URL, id: book.id, slug: book.slug, page: page),
-                                     accept: [200, *REFUSED_STATUSES, RATE_LIMITED], timeouts: false)
+                                     accept: [200, *REFUSED_STATUSES, RATE_LIMITED], timeouts: false, attempts: 1)
         return rate_limited(response) if response.status == RATE_LIMITED
         return page_outcome(:denied, response) if REFUSED_STATUSES.include?(response.status)
 
@@ -515,16 +517,18 @@ module Nabu
         Nabu::PacedCrawl::Outcome.from_body(status, http_status: response.status, body: utf8_body(response))
       end
 
-      # A 5xx (or any non-accepted answer) is retried RETRIES times with
+      # A 5xx (or any non-accepted answer) is retried +attempts+ times with
       # backoff; +timeouts+ false hands a transport timeout straight up
-      # (the page lane's timeout policy is the engine's).
-      def get_with_retries!(url, accept:, timeouts: true)
+      # (the page lane's timeout policy is the engine's). A page asks once
+      # (attempts 1): a 5xx on one page is the engine's unserved rule —
+      # asked once more, then recorded and the read goes on.
+      def get_with_retries!(url, accept:, timeouts: true, attempts: RETRIES)
         attempt = 0
         begin
           attempt += 1
           get!(url, accept: accept)
         rescue Nabu::FetchError => e
-          raise if attempt >= RETRIES || (!timeouts && e.message.match?(TIMEOUT_PATTERN))
+          raise if attempt >= attempts || (!timeouts && e.message.match?(TIMEOUT_PATTERN))
 
           pause = @backoff * (2**(attempt - 1))
           sleep(pause) if pause.positive?

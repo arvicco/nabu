@@ -111,10 +111,13 @@ module Nabu
     # issues/<oid>.xml on disk. Ledgered in .niupepa-crawl.json and never
     # retried: 403/404 or an answer that is not this issue's page XML
     # ("denied"), an issue with no page text ("no-text"), an issue that
-    # times out TIMEOUT_ATTEMPTS times ("timeout-stuck") or answers 5xx as
-    # often ("server-error", a subclass of the timeout class). The outage
+    # times out TIMEOUT_ATTEMPTS times ("timeout-stuck"). An issue that
+    # answers 5xx is the engine's unserved rule: asked once more, recorded
+    # with status and date, asked again at the next sync (the old
+    # "server-error" class hands its ids to that record). The outage
     # breaker (the damos shape) aborts a slice after OUTAGE_RUN
-    # consecutive timeouts/5xx with the run unledgered.
+    # consecutive timeouts with the run unledgered; the unserved rule has
+    # its own run.
     #
     # == Text and language
     #
@@ -181,7 +184,7 @@ module Nabu
       ISSUE_CRAWL = Nabu::PacedCrawl::Spec.new(
         name: "issues", ledger_file: LEDGER_FILE,
         classes: { denied: "denied", empty: NO_TEXT, timeout: STUCK },
-        subclasses: { timeout: [SERVER_ERROR] },
+        subclasses: { timeout: [SERVER_ERROR] }, unserved_from: [SERVER_ERROR],
         delay: DELAY, slice: SLICE, timeout_attempts: TIMEOUT_ATTEMPTS, timeout_backoff: TIMEOUT_BACKOFF,
         outage_statuses: [:timeout], outage_run: OUTAGE_RUN,
         schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: 3)
@@ -442,8 +445,8 @@ module Nabu
 
       # One GET → a PacedCrawl::Outcome: :ok (the issue held), :denied
       # (403/404, or a 200 that is not this issue's page XML), :empty (no
-      # page carries text), :timeout (transport timeout, or the
-      # server-error subclass for a 5xx). A held issue (the engine's
+      # page carries text), :timeout (transport timeout), :unserved (a
+      # 5xx). A held issue (the engine's
       # re-probe) is never overwritten.
       def fetch_issue!(workdir, id)
         response, = Nabu::RedirectFollow.get(
@@ -452,7 +455,7 @@ module Nabu
                                  headers: { "User-Agent" => Nabu::WikiFetch::USER_AGENT }
         )
         return outcome(:denied, response) if DENIED_STATUSES.include?(response.status)
-        return outcome(:timeout, response, ledger_class: SERVER_ERROR) if SERVER_ERRORS.include?(response.status)
+        return outcome(:unserved, response) if SERVER_ERRORS.include?(response.status)
 
         body = response.body.to_s
         verdict = issue_verdict(body, id)

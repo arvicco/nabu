@@ -463,7 +463,8 @@ class CeltTest < Minitest::Test
       when :denied then { status: 403, body: PacedCrawlConformance::PC_REFUSAL_BODY }
       when :empty then { status: 200, body: "<html><body>maintenance</body></html>" }
       when :timeout then raise Net::ReadTimeout
-      when :fatal then { status: 500, body: "server error" }
+      when :unserved then { status: 500, body: "server error" }
+      when :fatal then raise Errno::ECONNRESET
       end
     end
     rows = ids.map { |id| %(<tr><td>t</td><td><a href="http://www.ucc.ie/celt/texts/xml/#{id}.xml">XML</a></td></tr>) }

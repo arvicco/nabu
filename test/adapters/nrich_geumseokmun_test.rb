@@ -22,6 +22,13 @@ require "zlib"
 class NrichGeumseokmunTest < Minitest::Test
   include StoreTestDB
   include AdapterConformance
+  include PacedCrawlUnservedWiring
+
+  # The unserved law over the lane's real engine (PacedCrawlUnservedWiring).
+  def pcu_lane(dir)
+    lane = adapter
+    [lane.paced_crawls(dir).values.first, ->(id) { lane.send(:page_path, dir, id) }]
+  end
 
   SLUG = "nrich-geumseokmun"
   ADAPTER = Nabu::Adapters::NrichGeumseokmun

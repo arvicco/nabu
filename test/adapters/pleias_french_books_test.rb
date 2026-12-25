@@ -166,7 +166,8 @@ class PleiasFrenchBooksTest < Minitest::Test
       when :denied then { status: 403, body: PacedCrawlConformance::PC_REFUSAL_BODY }
       when :empty then { status: 200, body: empty }
       when :timeout then raise Net::ReadTimeout
-      when :fatal then { status: 500, body: "internal error" }
+      when :unserved then { status: 500, body: "internal error" }
+      when :fatal then raise Errno::ECONNRESET
       end
     end
     adapter(slice: slice).shard_crawl(dir)

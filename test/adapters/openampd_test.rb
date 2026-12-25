@@ -192,7 +192,8 @@ module Adapters
         when :denied then { status: 403, body: PacedCrawlConformance::PC_REFUSAL_BODY }
         when :empty then { status: 200, body: "<TEI xmlns=\"http://www.tei-c.org/ns/1.0\"><text/></TEI>" }
         when :timeout then raise Net::ReadTimeout
-        when :fatal then { status: 500, body: "server error" }
+        when :unserved then { status: 500, body: "server error" }
+        when :fatal then raise Errno::ECONNRESET
         end
       end
       write_listing(dir, ids)

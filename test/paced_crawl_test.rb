@@ -38,7 +38,8 @@ class PacedCrawlTest < Minitest::Test
         when :empty then PC::Outcome.from_body(:empty, http_status: 200, body: '{"list":[]}')
         when :timeout then PC::Outcome.new(status: :timeout)
         when :halt then PC::Outcome.halt(reason: "quota floor", evidence: { http_status: 200, remaining: 3 })
-        when :fatal then raise Nabu::FetchError, "HTTP 500 for #{id}"
+        when :fatal then raise Nabu::FetchError, "transport error for #{id}: Connection reset by peer"
+        when :unserved then raise Nabu::FetchError, "HTTP 500 for #{id}"
         end
       end,
       **
@@ -697,6 +698,122 @@ class PacedCrawlTest < Minitest::Test
     assert outcome.body_head.start_with?("This PID is not allowed"), "whitespace collapsed"
     assert_equal "ab", PC.body_head("ab\xE3\x81".b), "a byte cut mid-character is scrubbed, never raised on"
   end
+
+  # ── THE UNSERVED RULE, engine-only pins ──
+
+  def raising_engine(dir, errors, slice: 12)
+    store = stores[dir]
+    asked = []
+    engine = PC::Engine.new(
+      spec: spec(slice: slice), dir: dir, universe: -> { PC_IDS }, held: ->(id) { store.include?(id) },
+      sleeper: ->(_) {},
+      fetch_one: lambda do |id|
+        asked << id
+        raise errors[id] if errors.key?(id)
+
+        (store << id) && PC::Outcome.from_body(:ok, http_status: 200, body: "{}")
+      end
+    )
+    [engine, asked]
+  end
+
+  def test_redirect_follows_own_words_name_the_status
+    stubs = Faraday::Adapter::Test::Stubs.new { |stub| stub.get("/x") { [502, {}, "Bad Gateway"] } }
+    http = Faraday.new { |builder| builder.adapter(:test, stubs) }
+    error = assert_raises(Nabu::FetchError) do
+      Nabu::RedirectFollow.get("https://example.org/x", http: http, error: Nabu::FetchError)
+    end
+    assert_equal 502, PC.unservable_status(error)
+    assert_equal 404, PC.unservable_status(Nabu::FetchError.new("lane: HTTP 404 for https://e.org/a"))
+    assert_nil PC.unservable_status(Nabu::FetchError.new("HTTP 403 for https://e.org/a")), "a refusal stops"
+    assert_nil PC.unservable_status(Nabu::FetchError.new("HTTP 429 for https://e.org/a")), "a rate limit stops"
+    assert_nil PC.unservable_status(Nabu::FetchError.new("transport error for https://e.org/a: reset"))
+    assert_nil PC.unservable_status(Nabu::Error.new("HTTP 500 for https://e.org/a")), "a fetch error only"
+  end
+
+  def test_a_404_or_an_unparsable_body_on_one_id_is_recorded_and_the_read_goes_on
+    Dir.mktmpdir do |dir|
+      errors = { "102" => Nabu::FetchError.new("HTTP 404 for https://e.org/102"),
+                 "105" => Nabu::ParseError.new("record 105: unexpected token at '\"Alegor'") }
+      engine, asked = raising_engine(dir, errors)
+      report = engine.slice!
+      assert_equal 10, report.ok
+      assert_equal [2, 2], [asked.count("102"), asked.count("105")]
+      assert_equal 404, engine.unserved.dig("102", "http_status")
+      refute engine.unserved.fetch("105").key?("http_status"), "an unreadable body has no status to record"
+      assert_match(/unexpected token/, engine.unserved.dig("105", "note"))
+      assert_match(/NOT SERVED upstream: 102 HTTP 404; 105 unreadable/, report.lines.join("\n"))
+      on_disk = JSON.parse(File.read(engine.ledger_path))
+      assert_equal %w[102 105], on_disk.fetch(PC::UNSERVED).keys, "the engine's own section, beside the classes"
+      assert_equal %w[denied empty timeout-stuck], spec.class_names, "no lane class was added"
+    end
+  end
+
+  def test_a_refusal_a_rate_limit_or_a_lost_connection_still_stops_the_read
+    ["HTTP 403 for https://e.org/103", "HTTP 429 for https://e.org/103",
+     "transport error for https://e.org/103: Connection reset by peer"].each do |message|
+      Dir.mktmpdir do |dir|
+        engine, asked = raising_engine(dir, { "103" => Nabu::FetchError.new(message) })
+        error = assert_raises(Nabu::FetchError) { engine.slice! }
+        assert_equal message, error.message
+        assert_equal 1, asked.count("103"), "no second ask of a refusal"
+        assert_empty engine.unserved
+      end
+    end
+  end
+
+  def test_a_record_a_whole_site_block_made_is_handed_back
+    Dir.mktmpdir do |dir|
+      stores[dir] << "101"
+      down = PC_IDS.to_h { |id| [id, Nabu::FetchError.new("HTTP 503 for https://e.org/#{id}")] }
+      engine, asked = raising_engine(dir, down, slice: 2)
+      report = engine.slice!
+      assert_equal %w[102 102 103 103 101], asked, "two ids asked twice each, then the held id re-probed"
+      assert_equal :upstream_refusing, report.classification, "a held id unservable too: the site, not the ids"
+      assert_equal 2, report.handed_back
+      assert_empty engine.unserved, "the records the outage made are handed back"
+      assert_empty report.unserved
+      assert_equal "102", engine.diagnose.frontier, "the next slice asks them again"
+    end
+  end
+
+  def test_a_slice_ending_on_unservable_ids_records_them
+    Dir.mktmpdir do |dir|
+      engine, = raising_engine(dir, { "102" => Nabu::FetchError.new("HTTP 500 for https://e.org/102"),
+                                      "103" => Nabu::FetchError.new("HTTP 500 for https://e.org/103") }, slice: 3)
+      report = engine.slice!
+      assert_equal :yield, report.classification
+      assert_equal %w[102 103], engine.unserved.keys, "staged at the slice's end: recorded, asked again next sync"
+      assert_predicate report, :reconciles?
+    end
+  end
+
+  def test_a_lanes_old_server_error_class_hands_its_ids_to_the_unserved_record
+    Dir.mktmpdir do |dir|
+      old = spec(slice: 12).with(subclasses: { timeout: ["server-error"] }, unserved_from: ["server-error"])
+      File.write(File.join(dir, old.ledger_file),
+                 JSON.generate("denied" => [], "empty" => [], "timeout-stuck" => [], "server-error" => %w[102 103 104]))
+      stores[dir].merge(PC_IDS - %w[102 103 104])
+      asked, script = pc_upstream(%w[102 103 104].to_h { |id| [id, :unserved] })
+      engine = fake_engine(dir: dir, ids: PC_IDS, script: script, spec: old)
+      assert_equal %w[102 103 104], engine.unserved.keys, "read as recorded before"
+      report = engine.slice!
+      refute_predicate report, :outage_aborted?, "three asked again in a row are no run"
+      assert_equal([2, 2, 2], %w[102 103 104].map { |id| asked.count(id) })
+      assert_empty engine.ledger.fetch("server-error")
+      assert_equal [], JSON.parse(File.read(engine.ledger_path)).fetch("server-error"), "the old class empties"
+      assert_equal %w[102 103 104], engine.unserved.keys
+      assert_raises(ArgumentError) { spec.with(unserved_from: ["nope"]) }
+    end
+  end
+
+  def test_the_engine_owns_the_unserved_name
+    assert_raises(ArgumentError) { spec.with(classes: { denied: PC::UNSERVED }) }
+    assert_raises(ArgumentError) { spec.with(subclasses: { denied: [PC::UNSERVED] }) }
+    unserved = PC::Outcome.from_body(:unserved, http_status: 500, body: "")
+    assert_predicate unserved, :unserved?
+    assert_raises(ArgumentError) { PC::Outcome.new(status: :unserved, ledger_class: "x") }
+  end
 end
 
 # The whole conformance suite again over a lane that declares the outage
@@ -725,7 +842,8 @@ class PacedCrawlOutageLaneTest < Minitest::Test
         when :denied then PC::Outcome.from_body(:denied, http_status: 403, body: PC_REFUSAL_BODY)
         when :empty then PC::Outcome.from_body(:empty, http_status: 200, body: "{}")
         when :timeout then PC::Outcome.new(status: :timeout)
-        when :fatal then raise Nabu::FetchError, "HTTP 500 for #{id}"
+        when :fatal then raise Nabu::FetchError, "transport error for #{id}: Connection reset by peer"
+        when :unserved then raise Nabu::FetchError, "HTTP 500 for #{id}"
         end
       end
     )

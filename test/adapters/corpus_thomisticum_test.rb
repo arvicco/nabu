@@ -25,6 +25,7 @@ module Adapters
   # book on the Sentences (a twin of a held book, skipped by rule).
   class CorpusThomisticumTest < Minitest::Test
     include AdapterConformance
+    include PacedCrawlUnservedWiring
     include StoreTestDB
 
     SLUG = "corpus-thomisticum"
@@ -38,6 +39,13 @@ module Adapters
     TANTO = "#{PREFIX}xtv".freeze
 
     def adapter(**) = Nabu::Adapters::CorpusThomisticum.new(**)
+
+    # The unserved law over the lane's real engine (PacedCrawlUnservedWiring).
+    def pcu_lane(dir)
+      lane = adapter
+      [lane.paced_crawls(dir).values.first, ->(id) { lane.send(:page_path, dir, id) }]
+    end
+
     def conformance_adapter = Nabu::Adapters::CorpusThomisticum.new
     def conformance_expected_source_id = SLUG
 

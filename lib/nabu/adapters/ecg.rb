@@ -68,7 +68,9 @@ module Nabu
     # yet held or ledgered, in list order — two when the three-digit
     # spelling is asked too. A body that is not a TEI record (the home page)
     # is no record; 403/404/410 are refusals; a timeout after the retries
-    # is ledgered timeout-stuck; a 5xx stops the slice (resumable). DELAY 3 s (no robots.txt is
+    # is ledgered timeout-stuck; a 5xx on one record is the engine's
+    # unserved rule (asked once more, recorded, asked again at the next
+    # sync). DELAY 3 s (no robots.txt is
     # served, so no stated delay), SLICE 260: about 520 requests, two syncs
     # of about 14 minutes each.
     class Ecg < Nabu::Adapter
@@ -319,8 +321,9 @@ module Nabu
 
       # One id → a PacedCrawl::Outcome: :ok (a TEI record held under the
       # list id), :denied (a refusal), :empty (no spelling serves a record),
-      # :timeout (a transport timeout). Any other answer (a 5xx) raises: the
-      # slice stops, the ledger keeps what it learned, the next sync resumes.
+      # :timeout (a transport timeout). Any other answer raises: a 5xx is
+      # read by the engine as this record not served (PacedCrawl::UNSERVED);
+      # anything else stops the slice, the next sync resumes.
       def fetch_record!(workdir, id)
         response = nil
         self.class.spellings(id).each_with_index do |spelling, index|

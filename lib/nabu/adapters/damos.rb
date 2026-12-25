@@ -40,15 +40,16 @@ module Nabu
     # pre-engine shape reads and writes back unchanged, the engine's
     # last_slice beside it) and never retried: 403/404 or a non-JSON
     # answer ("denied"), a record with no transliteration ("empty"), an
-    # item that times out TIMEOUT_ATTEMPTS times ("timeout-stuck"), and
-    # an item that answers 5xx as often ("server-error", a subclass of
-    # the timeout class, retried with the same backoff — upstream
-    # answers a missing id with HTTP 500, probed 2026-10-18, so a lone
-    # persistent 500 is a bad id, not an outage). Any other failure
-    # stays fatal (the crawl is resumable).
+    # item that times out TIMEOUT_ATTEMPTS times ("timeout-stuck"). An
+    # item that answers 5xx is the engine's unserved rule (PacedCrawl::
+    # UNSERVED): asked once more, recorded with status and date, asked
+    # again at the next sync — upstream answers a missing id with HTTP
+    # 500, probed 2026-10-18, so a lone persistent 500 is a bad id, not an
+    # outage; the old "server-error" class hands its ids to that record.
+    # Any other failure stays fatal (the crawl is resumable).
     #
     # THE OUTAGE BREAKER is the engine's (outage_statuses [:timeout],
-    # outage_run OUTAGE_RUN): a timeout or 5xx answer is STAGED off the
+    # outage_run OUTAGE_RUN): a timeout answer is STAGED off the
     # ledger and commits only when a later id answers otherwise;
     # OUTAGE_RUN consecutive staged answers abort the slice with the run
     # dropped unledgered (the next sync re-asks it), and the sync then
@@ -108,8 +109,8 @@ module Nabu
       # four slices.
       SLICE = 1_500
 
-      # Attempts on ONE item that times out or answers 5xx before it is
-      # ledgered; the backoff (seconds) doubles between attempts.
+      # Attempts on ONE item that times out before it is ledgered; the
+      # backoff (seconds) doubles between attempts.
       TIMEOUT_ATTEMPTS = 3
       TIMEOUT_BACKOFF = 5.0
       # Consecutive failed ids that mean upstream is down, not the ids.
@@ -125,7 +126,7 @@ module Nabu
       ITEM_CRAWL = Nabu::PacedCrawl::Spec.new(
         name: "items", ledger_file: LEDGER_FILE,
         classes: { denied: "denied", empty: "empty", timeout: STUCK },
-        subclasses: { timeout: [SERVER_ERROR] },
+        subclasses: { timeout: [SERVER_ERROR] }, unserved_from: [SERVER_ERROR],
         delay: DELAY, slice: SLICE, timeout_attempts: TIMEOUT_ATTEMPTS, timeout_backoff: TIMEOUT_BACKOFF,
         outage_statuses: [:timeout], outage_run: OUTAGE_RUN,
         schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: 3)
@@ -133,7 +134,7 @@ module Nabu
       # The ledger classes, in the on-disk order the crawl identity hashes.
       LEDGER_CLASSES = ITEM_CRAWL.class_names.freeze
       # The answers an item GET takes as terminal, accepted so their bodies
-      # ride as evidence: 403/404 (denied) and any 5xx (server-error).
+      # ride as evidence: 403/404 (denied) and any 5xx (not served).
       # Every other non-200 stays fatal.
       DENIED_STATUSES = [403, 404].freeze
       SERVER_ERRORS = (500..599).to_a.freeze
@@ -339,8 +340,8 @@ module Nabu
       # One GET → a PacedCrawl::Outcome (the engine paces, retries, stages
       # and ledgers): :ok (the item held), :denied (403/404, or a 200 that
       # is no item record), :empty (no transliteration), :timeout (a
-      # transport timeout, or the server-error subclass for a 5xx — both
-      # outage-staged). Any other failure raises. An already-held item (the
+      # transport timeout, outage-staged), :unserved (a 5xx — the engine's
+      # unserved rule). Any other failure raises. An already-held item (the
       # engine's held-id re-probe) is never overwritten: the probe answers
       # liveness, canonical stays.
       def fetch_item!(workdir, id)
@@ -350,7 +351,7 @@ module Nabu
                                 headers: { "User-Agent" => Nabu::WikiFetch::USER_AGENT }
         )
         return item_outcome(:denied, response) if DENIED_STATUSES.include?(response.status)
-        return item_outcome(:timeout, response, ledger_class: SERVER_ERROR) if SERVER_ERRORS.include?(response.status)
+        return item_outcome(:unserved, response) if SERVER_ERRORS.include?(response.status)
 
         body = response.body.to_s
         verdict = item_verdict(body)

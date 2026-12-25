@@ -113,8 +113,10 @@ module Nabu
     # lane paces at DELAY = 5 s. Ledgered in .nrich-geumseokmun-crawl.json
     # and never re-asked: 403/404/410 ("denied"), a page that is not a
     # record page — the portal redirects an unknown id to its search page —
-    # ("no-record"), a timeout or 5xx after the retries ("timeout-stuck" /
-    # "server-error"). A held page is never re-fetched: to take a revised
+    # ("no-record"), a timeout after the retries ("timeout-stuck"). A 5xx
+    # is the engine's unserved rule: asked once more, recorded with status
+    # and date, asked again at the next sync (the old "server-error" class
+    # hands its ids to that record). A held page is never re-fetched: to take a revised
     # record, delete its file.
     #
     # == Documents and passages
@@ -223,7 +225,7 @@ module Nabu
       PAGE_CRAWL = Nabu::PacedCrawl::Spec.new(
         name: "pages", ledger_file: LEDGER_FILE,
         classes: { denied: "denied", empty: NO_RECORD, timeout: STUCK },
-        subclasses: { timeout: [SERVER_ERROR] },
+        subclasses: { timeout: [SERVER_ERROR] }, unserved_from: [SERVER_ERROR],
         delay: DELAY, slice: SLICE, timeout_attempts: TIMEOUT_ATTEMPTS, timeout_backoff: TIMEOUT_BACKOFF,
         outage_statuses: [:timeout], outage_run: OUTAGE_RUN,
         schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 4, stop_after_zero_slices: 1)
@@ -619,7 +621,7 @@ module Nabu
 
       # One GET → a PacedCrawl::Outcome: :ok (the page held), :denied (a
       # refusal), :empty (not a record page — no-record), :timeout
-      # (transport timeout, or a 5xx — server-error).
+      # (transport timeout), :unserved (a 5xx).
       def fetch_page!(workdir, id)
         response, = Nabu::RedirectFollow.get(
           format(PAGE_URL, id), http: @http, error: Nabu::FetchError,
@@ -627,7 +629,7 @@ module Nabu
                                 headers: { "User-Agent" => @user_agent }
         )
         return outcome(:denied, response) if DENIED_STATUSES.include?(response.status)
-        return outcome(:timeout, response, ledger_class: SERVER_ERROR) if SERVER_ERRORS.include?(response.status)
+        return outcome(:unserved, response) if SERVER_ERRORS.include?(response.status)
 
         body = response.body.to_s.b
         return outcome(:empty, response) unless body.include?(RECORD_MARK)

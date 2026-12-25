@@ -410,7 +410,10 @@ module Nabu
 
       # One record → an Outcome: :ok (all three answers held), :empty (the
       # catalogue record or the segments answer {"data":[]}), :denied
-      # (403/404, or a 200 with no JSON), :timeout. Any other failure raises.
+      # (403/404), :unserved (a 200 with no JSON — a maintenance or error
+      # page, no answer about the record), :timeout. A 5xx on one record is
+      # raised and read by the engine as not served (PacedCrawl::UNSERVED);
+      # any other failure stops the read.
       def fetch_record!(workdir, id)
         bodies = {}
         response = nil
@@ -422,7 +425,7 @@ module Nabu
           return outcome(:denied, response) if DENIED_STATUSES.include?(response.status)
 
           body = response.body.to_s
-          return outcome(:denied, response) unless body.b.include?(PAYLOAD_START.b)
+          return outcome(:unserved, response) unless body.b.include?(PAYLOAD_START.b)
           return outcome(:empty, response) if file != "author.json" && answers_no_data?(body)
 
           bodies[file] = body

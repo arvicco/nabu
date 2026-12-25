@@ -189,7 +189,8 @@ module Adapters
         when :denied then { status: 403, body: PacedCrawlConformance::PC_REFUSAL_BODY }
         when :empty then { status: 200, body: home_page }
         when :timeout then raise Net::ReadTimeout
-        when :fatal then { status: 500, body: "server error" }
+        when :unserved then { status: 500, body: "server error" }
+        when :fatal then raise Errno::ECONNRESET
         end
       end
       articles = ids.map { |id| %(<article class="inscription-item" data-id="#{id}"></article>) }.join

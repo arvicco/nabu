@@ -41,7 +41,8 @@ module Adapters
         when :denied then { status: 403, body: PacedCrawlConformance::PC_REFUSAL_BODY }
         when :empty then { status: 200, body: "" }
         when :timeout then raise Net::ReadTimeout
-        when :fatal then { status: 500, body: "" }
+        when :unserved then { status: 500, body: "" }
+        when :fatal then raise Errno::ECONNRESET
         end
       end
       Adapter.new(delay: 0, backoff: 0, slice: slice, seeds: seed_only("bsb00078189"))
