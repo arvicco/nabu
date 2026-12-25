@@ -41,11 +41,11 @@ module Nabu
   # ladder, never an undated or already-refined shelf) climbs the
   # registry's descent edges (Nabu::Lects#parent_of) to the NEAREST
   # ancestor whose band contains the hull: LEME's 1477–1499 English lexicons fall below en:early and
-  # land on enm [1100, 1500]; its pre-1600 French ones on frm [1400, 1600].
+  # land on enm [1100, 1500]; its pre-1600 French ones on frm [1330, 1600].
   # An ancestor's candidates are its attested banded stages when it has
   # any, else its own anchor-level band (enm/frm/fro/ang carry theirs
   # bare). Tie-break: parent: is a single edge, so the walk is a chain and
-  # nearest-first decides a shared edge year (1400 is in both frm and fro
+  # nearest-first decides a shared edge year (1330 is in both frm and fro
   # → frm); an ancestor none of whose bands contains the hull is passed
   # over (an ancestor with SEVERAL containing bands ends the walk bare —
   # the ambiguity is not ours to resolve). The walk STOPS at the

@@ -114,8 +114,9 @@ module Nabu
     #   it names exactly one; several codes → the text class (Latin or
     #   French) when it names one, else lat when listed, else the first.
     #   lat stays lat (date-band inference stages it by the witness date);
-    #   French rides fro (closing by 1400), frm (inside 1400–1600) or, for
-    #   an envelope straddling 1400, fro — the registry's parent of frm.
+    #   French rides fro (closing by 1330), frm (inside 1330–1600) or, for
+    #   an envelope straddling 1330, fro — the registry's parent of frm
+    #   (the nabu-lects seam: fro [842, 1330], frm [1330, 1600]).
     class Comma < Nabu::Adapter
       SLUG = "comma"
       URN_PREFIX = "urn:nabu:comma:"
@@ -239,16 +240,20 @@ module Nabu
         code.to_s.match?(/\A[a-z]{3}\z/) ? code : "und"
       end
 
-      # fro closing by 1400, frm inside [1400, 1600], an envelope straddling
-      # 1400 (or undated) the ancestor fro; one opening after 1600 (none in
-      # a corpus that closes at 1600) the bare fra.
+      # fro closing by 1330, frm inside [1330, 1600], an envelope straddling
+      # 1330 (or undated) the ancestor fro; one opening after 1600 (none in
+      # a corpus that closes at 1600) the bare fra. The seams are the
+      # registry's bands (nabu-lects fro [842, 1330], frm [1330, 1600]).
+      MIDDLE_FRENCH_FROM = 1330
+      FRENCH_FROM = 1600
+
       def self.french(envelope)
         not_before, not_after = envelope
         not_after ||= not_before
-        return "fro" if not_before.nil? || not_after <= 1400
-        return "frm" if not_before >= 1400 && not_after <= 1600
+        return "fro" if not_before.nil? || not_after <= MIDDLE_FRENCH_FROM
+        return "frm" if not_before >= MIDDLE_FRENCH_FROM && not_after <= FRENCH_FROM
 
-        not_before < 1400 ? "fro" : "fra"
+        not_before < MIDDLE_FRENCH_FROM ? "fro" : "fra"
       end
 
       # [holding place, holding library] from the shelfmark's head ("City.

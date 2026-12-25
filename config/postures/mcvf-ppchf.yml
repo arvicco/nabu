@@ -4,11 +4,10 @@ sources:
     # name's form letter (verse folds to literary/poetry; prose is a form, not
     # a kind — reviewed as deliberate).
     lect: {posture: identity, note: "the code IS the claim, chosen per text from the registry band
-        its file-name date falls in — fro to 1399, frm 1400–1599, fr from 1600 (nabu-lects fro
-        [842, 1400], frm [1400, 1600]); census of the tree at 9ee148c0: 33 fro · 7 frm · 0 fr.
-        The French philological seam (Middle French from c. 1330–1350) would move Froissart's
-        eight volumes, the Prise d'Alexandrie and Perceforest to frm — the registry's seam
-        governs, the gap is stated"}
+        its file-name date falls in — fro to 1329, frm 1330–1599, fr from 1600 (nabu-lects fro
+        [842, 1330], frm [1330, 1600], the seam of French historical linguistics); census of the
+        tree at 9ee148c0: 23 fro · 17 frm · 0 fr — Froissart's eight volumes, the Prise
+        d'Alexandrie and the Perceforest are Middle French, as they are to their editors"}
     dating: {posture: dated, note: "all 40 texts: the file-name date — upstream's \"date of
         composition (or best estimate)\", x = the decade (116x → 1160–1169) — as a :structured
         envelope, class composition; the sources pages' Date of composition / Date of manuscript

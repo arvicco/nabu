@@ -95,6 +95,9 @@ module Nabu
       HTML_DIRNAME = "published"
       LEDGER_FILE = ".celt-crawl.json"
       URN_PREFIX = "urn:nabu:celt:"
+      # The registry's Old/Middle French seam (nabu-lects fro [842, 1330],
+      # frm [1330, 1600]).
+      MIDDLE_FRENCH_FROM = 1330
       # const: crawl politeness pause, not a corpus claim.
       DELAY = 5.0
       # The whole cone (505) in one slice.
@@ -317,7 +320,7 @@ module Nabu
         return "xno" if line.match?(/Anglo-Norman|Norman-French/i)
         return "fr" unless from
 
-        if from < 1400 then "fro"
+        if from < MIDDLE_FRENCH_FROM then "fro"
         elsif from < 1600 then "frm"
         else "fr"
         end

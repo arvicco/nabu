@@ -85,7 +85,7 @@ module Nabu
     # multi-volume sets: "1633-1742", "1667-1793"); 16 reversed ranges
     # ("1890-1889"). 6,477 + 282,992 + 92 + 16 = 289,577. Why 1699: the
     # cone holds the whole Middle French print era and the grand siècle
-    # (the registry's frm [1400, 1600] and fr:cls [1600, 1789] up to
+    # (the registry's frm [1330, 1600] and fr:cls [1600, 1789] up to
     # Louis XIV's last decade) at a phase-sized document count, where
     # ≤1749 doubles it (13,250) and ≤1799 is 35,110 books / 11.1 G
     # characters. Widening is one CONE line — but the texts are re-streamed

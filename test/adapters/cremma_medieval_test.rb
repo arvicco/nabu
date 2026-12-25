@@ -105,6 +105,14 @@ module Adapters
       assert_equal({ "fro" => 12, "frm" => 2 }, dates)
     end
 
+    def test_the_copying_date_stages_french_at_the_registry_seam
+      assert_equal "fro", ADAPTER.language_for("not_before" => 1301, "not_after" => 1400),
+                   "the 14th century straddles the 1330 seam: the ancestor fro"
+      assert_equal "frm", ADAPTER.language_for("not_before" => 1330, "not_after" => 1400)
+      assert_equal "frm", ADAPTER.language_for("not_before" => 1401, "not_after" => 1500)
+      assert_equal "fro", ADAPTER.language_for("not_before" => 1201, "not_after" => 1300)
+    end
+
     def test_fetch_is_a_sparse_clone_of_the_transcribed_pages_only
       calls = []
       adapter = ADAPTER.new

@@ -1281,7 +1281,7 @@ dictionary_date_bands:
   # (1611) and Solleysel (1696), 24,543 entries, stage fr:cls
   # [1600, 1789]; the four pre-1600 French shelves (Caxton 1480, Barclay
   # 1521, L. H. 1571, Hollyband 1593 — 35,267 entries) fall below fr:cls's
-  # floor and reach fr's parent frm [1400, 1600] by the fallback. lat
+  # floor and reach fr's parent frm [1330, 1600] by the fallback. lat
   # stays OUT deliberately: a Latin dictionary's headwords are the
   # language DESCRIBED, often classical — the compiler's year dates his
   # English glosses, so Thomas Thomas's classical Latin must never become

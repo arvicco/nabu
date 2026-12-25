@@ -116,6 +116,8 @@ class CeltTest < Minitest::Test
     assert_equal "en", code.call("en", 1652)
     assert_equal "xno", code.call("fr", 1200, "Whole text is in Anglo-Norman French.")
     assert_equal "frm", code.call("fr", 1550)
+    assert_equal "frm", code.call("fr", 1330), "the registry's Old/Middle French seam"
+    assert_equal "fro", code.call("fr", 1329)
     assert_equal "pro", code.call("oc", 1398)
     assert_equal "es", code.call("es", 1588)
     assert_equal "it", code.call("it", 1669)
