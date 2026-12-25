@@ -199,6 +199,11 @@ module UI
       assert_equal false, body.dig("version", "stale")
     end
 
+    def test_about_names_the_held_out_licence_classes_from_the_tool_layer
+      body = json_body(app.call(get("/api/about")))
+      assert_equal Nabu::MCP::Tools::EXCLUDED_LICENSE_CLASSES, body.fetch("withheld_classes")
+    end
+
     def test_a_newer_program_on_disk_is_said
       Dir.mktmpdir do |dir|
         path = File.join(dir, "version.rb")

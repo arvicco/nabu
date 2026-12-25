@@ -22,10 +22,6 @@ module Site
     READER = %w[search show define etym cognates concord align parallels cite lemma entity sense
                 signs char place list status export server].freeze
 
-    # Commands the table may name before they reach this branch's CLI: the
-    # browser front end is built beside this page.
-    FORTHCOMING = %w[server].freeze
-
     # Thor's own commands, listed by every help.
     BUILT_INS = %w[help tree].freeze
 
@@ -88,7 +84,7 @@ module Site
     end
 
     def test_the_table_names_only_real_commands
-      unknown = table_commands - help_commands - FORTHCOMING
+      unknown = table_commands - help_commands
       assert_empty unknown, "the Tools table names commands the CLI does not have: #{unknown.join(', ')}"
     end
 

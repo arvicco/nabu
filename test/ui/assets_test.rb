@@ -66,6 +66,28 @@ module UI
       assert_includes js, "U+"
     end
 
+    # The read screen draws the show tool's record keys as the tool emits
+    # them (author, license, upstream {url, pins}, works[].others) and no
+    # key name that no tool emits.
+    def test_the_read_screen_reads_the_show_tools_real_record_keys
+      js = read("app.js")
+      %w[data.author data.license data.upstream .pins works_note others_total withheld_classes].each do |key|
+        assert_includes js, key
+      end
+      %w[other_copies license_name upstream_version upstream_pin source_name].each do |guess|
+        refute_includes js, guess, "no tool emits #{guess}"
+      end
+      refute_match(/pick\(data, "copies"/, js)
+      refute_match(/pick\(data, "upstream_url"/, js)
+    end
+
+    # A holding of a held-out class is listed as text, never as a link into
+    # the read screen (which would only answer that it is withheld).
+    def test_a_held_out_holding_is_not_a_link
+      js = read("app.js")
+      assert_match(/withheld\.has\(other\.license_class\)/, js)
+    end
+
     def test_no_font_is_bundled
       refute(files.any? { |name| name.match?(/\.(woff2?|ttf|otf)\z/i) })
       refute_match(/@font-face/, read("app.css"))

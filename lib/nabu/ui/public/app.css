@@ -82,3 +82,4 @@ dl.codes { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px;
 dl.codes dt { color: var(--mute); }
 dl.codes dd { margin: 0; }
 .foot { max-width: 900px; margin: 0 auto; padding: 16px; font-size: .8em; color: var(--mute); }
+.licence-text { overflow-wrap: anywhere; white-space: normal; }

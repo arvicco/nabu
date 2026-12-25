@@ -28,7 +28,8 @@ module Nabu
     #   arguments in ENDPOINTS pass; anything else is a 400 naming it, so
     #   `include_restricted` can never travel from a browser.
     # - GET /api/about — the running version, the version on disk, the
-    #   bind, and the library state the server started on.
+    #   bind, the library state the server started on, and the held-out
+    #   licence classes (MCP::Tools::EXCLUDED_LICENSE_CLASSES).
     #
     # == What it refuses
     #
@@ -136,7 +137,10 @@ module Nabu
       def about(request)
         return text(405, "method not allowed", "Allow" => "GET") unless request.verb == "GET"
 
-        json(200, { version: version, library: library, bind: @bind })
+        # withheld_classes: the tool layer's held-out licence classes, so a
+        # page lists such a holding as text, never as a link it cannot open.
+        json(200, { version: version, library: library, bind: @bind,
+                    withheld_classes: MCP::Tools::EXCLUDED_LICENSE_CLASSES })
       end
 
       # The tool's answer for a page: +data+ is the parsed JSON when the
