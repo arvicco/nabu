@@ -737,7 +737,7 @@ class PosturesTest < Minitest::Test
                  "brinton ADDED — identity (nci, cak, yua, nah per book): 415→416; " \
                  "neopunic-jongeling ADDED — pending on a Neo-Punic stage under xpu: 414→415; " \
                  "e-ndp ADDED — dates (bare lat; each register's span → lat:med): 414→415; " \
-                 "castilian-htr ADDED — identity osp: 415→416"
+                 "castilian-htr ADDED — identity osp: 415→416; " \
                  "oedt ADDED — identity ang (the Old English treebank): 414→415"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
