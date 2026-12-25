@@ -2119,7 +2119,8 @@ end
 # CHANGED row).
 namespace :acquisition do
   desc "Probe the acquisition plan's park/re-check URLs (.docs/acquisition/probes.yml rows: " \
-       "name, url, expect = status code | any | body substring, note) + the held-vs-searchable delta"
+       "name, url, expect = status code | any | body substring, note, timeout = optional seconds) " \
+       "+ the held-vs-searchable delta"
   task :probe do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"

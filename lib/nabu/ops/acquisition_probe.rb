@@ -22,7 +22,14 @@ module Nabu
     #                                               # (any HTTP answer), or a
     #                                               # substring of the body
     #     note: "LNB file host — dead 2026-11-23"   # printed beside the state
+    #     timeout: 45                               # optional: this row's
+    #                                               # per-request timeout in
+    #                                               # seconds (default TIMEOUT_S)
     #
+    # A row's own timeout is for a slow host that answers in the end — a
+    # web-archive capture that takes some 10 s to redirect to its
+    # neighbouring capture and 20 s more to serve it timed out under the
+    # default, read as a dead route when it was only a slow one.
     # One request per row, a short timeout, NEVER a retry (a probe reports
     # state; it does not try to change it), at most MAX_REDIRECTS redirect
     # hops followed. A status/any expectation asks HEAD (falling back to one
@@ -41,7 +48,7 @@ module Nabu
       METHOD_REFUSED = [405, 501].freeze
       USER_AGENT = "nabu-acquisition-probe (+https://github.com/arvicco/nabu)"
 
-      Row = Data.define(:name, :url, :expect, :note) do
+      Row = Data.define(:name, :url, :expect, :note, :timeout) do
         def status_expectation? = expect.is_a?(Integer) || expect == "any"
 
         def describe = expect.is_a?(Integer) || expect == "any" ? expect.to_s : expect.inspect
@@ -87,7 +94,8 @@ module Nabu
           raise Invalid, "#{path}: row #{index + 1} needs a name and an http(s) url" if
             name.empty? || !url.match?(%r{\Ahttps?://})
 
-          Row.new(name: name, url: url, expect: expectation(raw["expect"]), note: raw["note"].to_s)
+          Row.new(name: name, url: url, expect: expectation(raw["expect"]), note: raw["note"].to_s,
+                  timeout: row_timeout(raw["timeout"], path, index))
         end
       end
 
@@ -99,6 +107,15 @@ module Nabu
         end
       end
       private_class_method :expectation
+
+      # nil (the client default) or a positive whole number of seconds.
+      def self.row_timeout(value, path, index)
+        return nil if value.nil?
+        return value if value.is_a?(Integer) && value.positive?
+
+        raise Invalid, "#{path}: row #{index + 1} timeout must be a positive whole number of seconds"
+      end
+      private_class_method :row_timeout
 
       def initialize(rows:, http: nil, out: $stdout)
         @rows = rows
@@ -183,8 +200,9 @@ module Nabu
 
       def ask(row)
         verb = row.status_expectation? ? :head : :get
-        response, hops = follow(verb, row.url)
-        response, hops = follow(:get, row.url) if verb == :head && METHOD_REFUSED.include?(response.status)
+        response, hops = follow(verb, row.url, row.timeout)
+        response, hops = follow(:get, row.url, row.timeout) if verb == :head &&
+                                                               METHOD_REFUSED.include?(response.status)
         Answer.new(status: response.status, error: nil, body: verb == :get ? response.body : nil, hops: hops)
       rescue Faraday::Error, URI::Error => e
         Answer.new(status: nil, error: "#{e.class.name.split('::').last}: #{e.message}", body: nil, hops: 0)
@@ -192,10 +210,14 @@ module Nabu
 
       # [final response, redirect hops]; a redirect past MAX_REDIRECTS is
       # reported as that redirect's own status.
-      def follow(verb, url)
+      # +timeout+: the row's own per-request seconds, set on every hop
+      # (nil keeps the client default).
+      def follow(verb, url, timeout = nil)
         hops = 0
         loop do
-          response = @http.public_send(verb, url)
+          response = @http.public_send(verb, url) do |request|
+            request.options.timeout = request.options.open_timeout = timeout if timeout
+          end
           location = response.headers["location"].to_s
           return [response, hops] unless REDIRECTS.include?(response.status) && !location.empty? &&
                                          hops < MAX_REDIRECTS
