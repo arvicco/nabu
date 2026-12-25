@@ -129,11 +129,9 @@ module Nabu
 
       # The notes/witness and reference sections, and the misspelt "see
       # also" heading one page writes (စကား + ZWNJ + ေ, verbatim — the
-      # escape keeps the invisible joiner visible, hence no %w).
-      # rubocop:disable Style/WordArray
-      APPARATUS_HEADINGS_MY = ["မှတ်ချက်", "မှတ်ချက်များ", "ကိုးကား", "ကိုးကားချက်", "ကိုးကားချက်များ",
-                               "စကား\u200cေ"].freeze
-      # rubocop:enable Style/WordArray
+      # escape keeps the invisible joiner visible, hence its own push).
+      APPARATUS_HEADINGS_MY = "မှတ်ချက်|မှတ်ချက်များ|ကိုးကား|ကိုးကားချက်|ကိုးကားချက်များ"
+                              .split("|").push("စကား\u200cေ").freeze
       BURMESE_DIGITS = "၀၁၂၃၄၅၆၇၈၉"
       ERA_MARK = /သက္ကရာဇ်|သကရာဇ်|ကောဇာ/
       APPROXIMATE = /ခန့်|ကျော်|လောက်|\?/
