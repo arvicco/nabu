@@ -526,6 +526,9 @@ module Nabu
           "mordvin-folk-poetry" => :compact_date_keys, # the song header's datefrom/dateto (the
           #                                              recording; vol. V's recording_time read
           #                                              to its year); place = the singer's locale
+          "my-wikisource" => :structured, # the page's period category as its dynastic span, or the
+          #                                 header year= when it states one exact year inside it
+          #                                 (Burmese era via config/eras.yml); class composition
           "mqdq" => :structured, # the header's era code → the class's signed-year envelope (class
           #                        composition, the author's era); no place claim
           "ms-wikisource" => :structured, # P120-3: the manuscript's stated date (header

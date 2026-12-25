@@ -238,6 +238,7 @@ class PosturesTest < Minitest::Test
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
     assert_equal 418, lect.size,
+    assert_equal 415, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -730,6 +731,7 @@ class PosturesTest < Minitest::Test
                  "else de staged onto de:early): 413→414; " \
                  "four HTRomance sets ADDED — dates (htromance-french fro/frm by century, htromance-latin " \
                  "bare lat, htromance-spain osp/es/ca/an and htromance-italian it/vec per manuscript): 414→418"
+                 "my-wikisource ADDED — identity (obr for Pagan/Pinya/Ava, my after): 414→415"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1043,5 +1045,7 @@ class PosturesTest < Minitest::Test
     # The four HTRomance sets join dates (each manuscript's century; Spain and
     # Italy each manuscript's own language): 62→66.
     assert_equal({ "dates" => 66, "codemap" => 60, "identity" => 291, "pending" => 1 }, by_posture)
+    # my-wikisource joins identity (obr for Pagan/Pinya/Ava, my after, by period): 291→292.
+    assert_equal({ "dates" => 62, "codemap" => 60, "identity" => 292, "pending" => 1 }, by_posture)
   end
 end

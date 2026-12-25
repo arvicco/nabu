@@ -3299,6 +3299,51 @@ sources:
       "song": literary/poetry/lyric              # 1 — Delkiow Sevi, a folk song
       "certificate": letter/official             # 1 — a parson's certificate of banns to another,
       #                                            in verse: the official letter is its function
+  my-wikisource:      # the page's most specific verse-form category, upstream's Burmese label verbatim
+    #                   (MyWikisource::GENRES); counts = the 325 admitted pages, census 2026-12-25.
+    #                   The ချင်း (chin, "song") families are the sung lyric forms of the court and
+    #                   the village; the named exceptions are glossed on their lines.
+    metadata: genre
+    map:
+      "တေးထပ်": literary/poetry/lyric           # 86 — tedat, the short court song
+      "လေးချိုး": literary/poetry/lyric         # 43 — lay-chyo, the four-section song
+      "လေးချိုးကြီး": literary/poetry/lyric     # 1
+      "လွမ်းချင်း": literary/poetry/love        # 35 — lwan-chin, songs of longing for the beloved
+      "ရတု": literary/poetry/lyric               # 26 — yadu, the seasonal lyric in three stanzas
+      "မင်စာ": dedicatory                        # 24 — ink inscriptions painted on Bagan temple walls:
+      #                                            the donors' records of the building and its gifts
+      "လူးတား": literary/poetry/lyric           # 15 — luta, the month songs of the twelve seasons
+      "ဒွေးချိုး": literary/poetry/lyric        # 13 — dwe-chyo, the two-section song
+      "လင်္ကာ": literary/poetry                  # 12 — linka, verse in general (didactic, elegiac)
+      "မေတ္တာစာ": letter/literary                # 7 — myitta-sa, the letter in verse
+      "တျာချင်း": literary/poetry/lyric         # 7 — tya-chin, the boat and court song
+      "တျာဘွဲ့သီချင်း": literary/poetry/lyric   # 1
+      "တမ်းချင်း": literary/poetry/lyric        # 6 — tam-chin
+      "အဲချင်း": literary/poetry/lyric          # 4 — e-chin, the cradle song for a royal child
+      "အိုင်ချင်း": literary/poetry/lyric       # 4 — aing-chin, the women's dance song
+      "ပတ်ပျိုး": literary/poetry/lyric         # 4 — patpyo, the classical song with the drum circle
+      "ဒုံးချင်း": literary/poetry/lyric        # 4 — don-chin, the dance song
+      "ရကန်": literary/poetry                    # 4 — yagan, the alphabetic stanza poem
+      "အန်ချင်း": literary/poetry/lyric         # 3 — an-chin
+      "ဘောလယ်": literary/poetry/lyric           # 3 — bawle, the lament song of the court
+      "ညည်းချင်း": literary/poetry/lyric        # 3 — nyi-chin, the plaint
+      "ကာချင်း": literary/poetry/praise          # 2 — ka-chin, the martial song praising the king
+      "မော်ကွန်း": literary/poetry/praise        # 2 — mawgun, the verse record of a royal deed
+      "ဧချင်း": literary/poetry/praise           # 2 — eigyin, the royal cradle song reciting the lineage
+      "ပျို့": literary/poetry                   # 2 — pyo, the long verse homily on a Jātaka or on conduct
+      "ကောက်စိုက်တေး": literary/poetry/lyric    # 2 — the rice-planting song
+      "ကျောက်စာများ": dedicatory                 # 3 — the later stone inscriptions (Nyaungyan, Konbaung):
+      #                                            the donors' records of their gifts
+      "ကျောက်စာ": dedicatory                     # 0 — the same stone-inscription category, singular
+      "အုတ်ခွက်စာ": dedicatory/votive            # 1 — the inscribed votive tablet of Chitsagon
+      "သီချင်းခန့်": literary/poetry/lyric      # 1 — thachin-gan, the classical song
+      "ငိုချင်း": literary/poetry/lyric         # 1 — the weeping song
+      "ခွန်းထောက်": literary/poetry              # 1
+      "သာချင်း": literary/poetry/lyric          # 1
+      "ဗုံကြီးသံ": literary/poetry/lyric        # 0 — the big-drum song (behind a more specific form)
+      "မြန်မာမဟာဂီတ": literary/poetry/lyric     # 0 — the Mahagita classical song (behind a more specific form)
+      "မြန်မာကဗျာများ": literary/poetry          # 0 — "Burmese poems", the generic label (behind a form)
+      "ကဗျာ": literary/poetry                    # 0 — "poem"
   shiratori-shm:
     source_kind: historiography/chronicle   # P164: the Secret History of the Mongols — the
     #                                         Chinggisid house's chronicle, Shiratori's edition

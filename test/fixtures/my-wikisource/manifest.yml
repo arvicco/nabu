@@ -1,0 +1,50 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+# Envelopes are the adapter's own on-disk shape around api.php captures —
+# no per-file raw GET URL exists for the envelope form.
+source: my-wikisource
+adapter_test:
+retrieved: "2026-12-25"
+files:
+  - path: pages/4185.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture wrapped in the adapter envelope — re-cut per README
+    copied: "2026-12-25"
+    whole: true
+    trim: none
+  - path: pages/1078.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture wrapped in the adapter envelope — re-cut per README
+    copied: "2026-12-25"
+    whole: true
+    trim: none
+  - path: pages/3170.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture wrapped in the adapter envelope — re-cut per README
+    copied: "2026-12-25"
+    whole: false
+    trim: to the first 13 + last 12 lines
+  - path: pages/1056.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture wrapped in the adapter envelope — re-cut per README
+    copied: "2026-12-25"
+    whole: true
+    trim: none
+  - path: pages/863.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture wrapped in the adapter envelope — re-cut per README
+    copied: "2026-12-25"
+    whole: true
+    trim: none
+  - path: pages/858.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture wrapped in the adapter envelope — re-cut per README
+    copied: "2026-12-25"
+    whole: false
+    trim: to the first 24 + last 8 lines

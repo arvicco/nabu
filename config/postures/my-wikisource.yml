@@ -1,0 +1,14 @@
+sources:
+  my-wikisource:
+    # kind: machine-postured — kind_map.yml metadata genre fold (the page's verse-form category).
+    lect: {posture: identity, note: "by the page's period category: obr (Old Burmese) for Pagan,
+        Pinya and Ava; my for Taungoo, Nyaungyan and Konbaung. my has no stages in the registry:
+        a Middle Burmese stage (the Taungoo and Nyaungyan works) is the named candidate, not
+        claimed"}
+    dating: {posture: dated, note: "the period category as its dynastic span (class composition),
+        or the header year= when it states one exact year inside the period — the Burmese era
+        (သက္ကရာဇ်) through config/eras.yml, a bare year as CE or the Burmese era when that lands
+        inside; approximate years not read, the stated value kept in year_stated — :structured"}
+    places: {posture: unplaced, note: "the pages carry no place field; the ink-inscription titles
+        name Bagan temples in prose only — a curated place rider is a future look"}
+    script: {posture: implied, note: "Myanmar script (Unicode), Old Burmese spellings verbatim"}
