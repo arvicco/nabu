@@ -270,6 +270,7 @@ The indigenous-Americas lane, colonial-era first: Ticha's Valley Zapotec TEI (CÃ
 
 **Members** (10): `guaman-poma`, `kaufman-pmed`, `langas`, `northperulex`, `ticha`, `ud`, `wiktionary-arn`, `wiktionary-hai`, `wiktionary-nci`, `wiktionary-tpw`
 **Members** (10): `guaman-poma`, `kaufman-pmed`, `northperulex`, `popolwuj`, `ticha`, `ud`, `wiktionary-arn`, `wiktionary-hai`, `wiktionary-nci`, `wiktionary-tpw`
+**Members** (11): `brinton`, `guaman-poma`, `kaufman-pmed`, `northperulex`, `popolwuj`, `ticha`, `ud`, `wiktionary-arn`, `wiktionary-hai`, `wiktionary-nci`, `wiktionary-tpw`
 
 ### africa
 

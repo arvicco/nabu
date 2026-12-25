@@ -1,0 +1,30 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: brinton
+adapter_test: null
+retrieved: "2026-12-25"
+files:
+  - path: 14993/14993-h.htm
+    url: https://gutenberg.pglaf.org/1/4/9/9/14993/14993-h/14993-h.htm
+    whole: false
+    trim: "lines 1-147, 438-722, 3700-4081 (hymns I and II)"
+  - path: 12219/12219-h.htm
+    url: https://gutenberg.pglaf.org/1/2/2/1/12219/12219-h/12219-h.htm
+    whole: false
+    trim: "lines 1-80, 1387-1658, 4441-4443, 7785-7787 (songs I and II)"
+  - path: 20775/20775-h.htm
+    url: https://gutenberg.pglaf.org/2/0/7/7/20775/20775-h/20775-h.htm
+    whole: false
+    trim: "lines 1-125, 2238-2301, 3122-3142, 5927, 8427-8795 (paragraphs 1-3, a section head, 30)"
+  - path: 20205/20205-h.htm
+    url: https://gutenberg.pglaf.org/2/0/2/0/20205/20205-h/20205-h.htm
+    whole: false
+    trim: "lines 1-160, 3366-3485, 3572-3593, 5287-5292, 5316-5389, 5657-5729, 9775-10140 (Mani 1-3, Chumayel intro and 1)"
+  - path: 40559/40559-h.htm
+    url: https://gutenberg.pglaf.org/4/0/5/5/40559/40559-h/40559-h.htm
+    whole: false
+    trim: "lines 1-156, 2002-2176, 5137, 6597-6600 (pages 6-9)"
+  - path: 40559/40559-0.txt
+    url: https://gutenberg.pglaf.org/4/0/5/5/40559/40559-0.txt
+    whole: false
+    trim: "first 2,457 bytes (the rejected plain-text twin, pinned as the specimen)"

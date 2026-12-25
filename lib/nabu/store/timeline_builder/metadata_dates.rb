@@ -157,6 +157,9 @@ module Nabu
           #                              source edition's year(s) (class edition); no place field
           "br-wikisource" => :edition_year_text, # P140: the scan Index Year= print year
           #                                         (≤ 1900, the dated cone; date_class edition)
+          "brinton" => :structured, # each Brinton text's own era (the Cakchiquel annals'
+          #                           composition 1571–1604; the hymns', songs' and chronicles'
+          #                           written record, class artifact; raw says which)
           "bu-ajami" => :structured, # P124-1: a typed source-reference year or a date the item
           #                            page states (authorship eras class "composition");
           #                            place = the manuscript's Provenance

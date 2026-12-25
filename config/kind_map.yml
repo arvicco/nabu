@@ -7619,3 +7619,13 @@ sources:
     # that ends as a dynastic history. Myth is the head the work is read by;
     # a whole-source declaration, the parse-time mapping call.
     source_kind: literary/narrative/myth
+  brinton:            # each book's genre, set by the adapter (metadata genre); census
+    #                   2026-12-25 of the five books: 20 hymns, 27 songs, 1 annals, 6
+    #                   chronicles, 1 play (the English siblings carry the same value)
+    metadata: genre
+    map:
+      "hymns": hymn-prayer/hymn          # 20 — the Rig Veda Americanus: sacred hymns to the gods
+      "songs": literary/poetry           # 27 — the Cantares Mexicanos: lyric songs
+      "annals": historiography/annals    # 1 — the Annals of the Cakchiquels, a year-count record
+      "chronicles": historiography/chronicle  # 6 — the katun chronicles and Nakuk Pech's
+      "drama": literary/drama            # 1 — the Güegüence, a comedy ballet

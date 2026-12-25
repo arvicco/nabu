@@ -1,0 +1,21 @@
+sources:
+  brinton:
+    # kind machine-postured — kind_map.yml metadata genre fold.
+    lect: {posture: identity, note: "per book, the bare codes as the claims: nci (Classical
+        Nahuatl — the Rig Veda hymns and gloss, the Cantares songs), cak (the Annals of the
+        Cakchiquels), yua (the Maya Chronicles, colonial Yucatec), nah (the Güegüence, the
+        Nahuatl-Spanish of colonial Nicaragua: Brinton's 'jargon', no single-language code
+        fits, so the collective Nahuatl code, codemap → azc-nah). The registry holds nci but
+        no Kaqchikel or Yucatec node (cak, yua under myn are the candidate mints). The English
+        siblings are Brinton's 1880s translation, eng"}
+    dating: {posture: dated, note: "each book's era as Brinton states it: the Annals composed
+        1571–1604 and the Güegüence 1524–1730 (class composition), Nakuk Pech's chronicle about
+        1562 (composition), the hymns 1558–1577, the songs 1550–1600 and the Chilam Balam
+        chronicles 1550–1800 as their written record (class artifact); the raw says which.
+        The print years (1882–1890) ride the title only. :structured"}
+    places: {posture: unplaced, note: "no structured place: the books name Sololá, Chicxulub,
+        Mani, Tizimin and Chumayel in Brinton's prose and titles only; the chronicle names
+        (maya.mani …) say which Book of Chilam Balam, not a findspot"}
+    script: {posture: implied, note: "Latin script in each colonial orthography as Brinton
+        printed it; the Annals' Parra letters (printed as images in the Gutenberg edition) read
+        as ꜭ, ꜫ, ꜯ, ꜩ; the Maya Chronicles' ɔ and ħ kept"}
