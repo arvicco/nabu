@@ -3,15 +3,15 @@
 - slug: classical
   persona: The Classicist
   blurb: Greek and Latin letters read whole, Homer to the late grammarians
-  members: 65
+  members: 66
 - slug: romance
   persona: The Romanist
   blurb: the Latin-to-vernacular continuum, charter Latin to Roland to the troubadours
-  members: 60
+  members: 66
 - slug: epigraphy
   persona: The Papyrologist-Epigraphist
   blurb: reads what survives on stone, sherd, papyrus and tablet, lacunae and all
-  members: 61
+  members: 62
 - slug: slavic
   persona: The Slavicist
   blurb: Cyril and Methodius to the damaskini, canon to vernacular
@@ -20,7 +20,7 @@
   persona: The Germanicist
   blurb: Gothic and Old English to the Norse sagas and the runestones, the word-hoard
     of all three branches
-  members: 81
+  members: 82
 - slug: celtic
   persona: The Celticist
   blurb: from Lepontic stones to the Old Irish glossators
@@ -73,7 +73,7 @@
 - slug: indic
   persona: The Indologist
   blurb: Veda to sastra, the Sanskrit library and its instruments
-  members: 51
+  members: 52
 - slug: buddhist
   persona: The Buddhologist
   blurb: the dharma across the Pali, Sanskrit, Chinese and Tibetan canons
@@ -90,7 +90,7 @@
   persona: The Southeast Asianist
   blurb: 'the Indic cosmopolis at its eastern edge: Sanskrit charters beside the vernaculars
     they seeded'
-  members: 15
+  members: 16
 - slug: sinitic
   persona: The Sinologist
   blurb: the classical Chinese written world and its phonological deep past
@@ -112,7 +112,7 @@
   persona: The Americanist
   blurb: the colonial record of the indigenous Americas, Zapotec testaments to the
     Andean chronicle
-  members: 9
+  members: 12
 - slug: africa
   persona: The Africanist
   blurb: Ajami manuscripts beyond the Nile–Ethiopia axis, Hausa praise poems to Wolof

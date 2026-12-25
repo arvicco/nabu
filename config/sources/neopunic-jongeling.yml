@@ -4,7 +4,7 @@ neopunic-jongeling:   # 02-sources row 742xx
   # epigraphy: inscriptions at the object grain — votive stelae, epitaphs,
   # building and dedication texts, each with its site.
   axes: [epigraphy]
-  wired: false   # awaiting its first sync. EXPECT (dry parse of the pages read
+  wired: true   # first sync verified 2026-12-25: 593 documents / 1,741 passages (43 skipped by rule)
                  # 2026-12-25): 636 texts on 13 country pages = 593 documents /
                  # 1,741 passages (xpu 1,698 · lat 28 · nxm 11 · xpu-Grek 3 · grc 1)
                  # + 43 skipped by rule (11 twins of held IRT editions, 10 edition

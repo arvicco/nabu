@@ -593,6 +593,18 @@ sources:
     entries_display: '0'
     holdings: 3,155 documents / 137,115 passages
     canonical_display: 58 MB
+  brinton:
+    name: Brinton's Library of Aboriginal American Literature — Nahuatl, Kaqchikel
+      and Yucatec Maya texts
+    license_class: open
+    documents: 110
+    documents_display: '110'
+    passages: 2067
+    passages_display: '2,067'
+    entries: 0
+    entries_display: '0'
+    holdings: 110 documents / 2,067 passages
+    canonical_display: 2 MB
   bu-ajami:
     name: 'African Ajami Library — NEH Ajami collection (Boston University): Hausa,
       Mandinka, Fula and Wolof manuscripts in romanized transcription'
@@ -675,6 +687,18 @@ sources:
     entries_display: '0'
     holdings: 156,519 documents / 156,519 passages
     canonical_display: 113 MB
+  castilian-htr:
+    name: Late medieval Castilian HTR ground truth — the Regimiento de los príncipes
+      and twenty other books, 14th–15th c.
+    license_class: nc
+    documents: 31
+    documents_display: '31'
+    passages: 29075
+    passages_display: '29,075'
+    entries: 0
+    entries_display: '0'
+    holdings: 31 documents / 29,075 passages
+    canonical_display: 16 MB
   cbeta:
     name: CBETA — Chinese Buddhist Electronic Text Archive (Taishō, Xuzangjing, Koreana,
       Jiaxing, Nanchuan + the historical canon editions; TEI P5)
@@ -745,6 +769,18 @@ sources:
     entries_display: '0'
     holdings: 25 documents / 314 passages
     canonical_display: 5 MB
+  celt:
+    name: CELT — Corpus of Electronic Texts (University College Cork), the texts composed
+      before 1700
+    license_class: research_private
+    documents: 491
+    documents_display: '491'
+    passages: 123564
+    passages_display: '123,564'
+    entries: 0
+    entries_display: '0'
+    holdings: 491 documents / 123,564 passages
+    canonical_display: 64 MB
   cgpg:
     name: CGPG — Calfa/GREgORI Patrologia Graeca (OCR, lemmatized)
     license_class: attribution
@@ -994,6 +1030,18 @@ sources:
     entries_display: '0'
     holdings: 89 documents / 5,745 passages
     canonical_display: 3 MB
+  corpus-thomisticum:
+    name: Corpus Thomisticum — the complete works of Thomas Aquinas (Enrique Alarcón's
+      edition)
+    license_class: research_private
+    documents: 226
+    documents_display: '226'
+    passages: 79967
+    passages_display: '79,967'
+    entries: 0
+    entries_display: '0'
+    holdings: 226 documents / 79,967 passages
+    canonical_display: 94 MB
   cremma-medieval:
     name: CREMMA Medieval — Old French manuscript transcriptions, 13th–15th c. (CremmaLab)
     license_class: attribution
@@ -1574,6 +1622,18 @@ sources:
     entries_display: '2,388'
     holdings: 2,388 entries
     canonical_display: 2 MB
+  e-ndp:
+    name: e-NDP — the chapter registers of Notre-Dame of Paris, 1326–1504 (PAGE ground
+      truth)
+    license_class: attribution
+    documents: 25
+    documents_display: '25'
+    passages: 33767
+    passages_display: '33,767'
+    entries: 0
+    entries_display: '0'
+    holdings: 25 documents / 33,767 passages
+    canonical_display: 26 MB
   e-rara:
     name: e-rara — pre-1800 Latin and Greek prints from Swiss libraries, OCR full
       text (ETH Library Zurich)
@@ -2477,6 +2537,51 @@ sources:
     entries_display: '0'
     holdings: 644 documents / 9,757 passages
     canonical_display: 323 MB
+  htromance-french:
+    name: HTRomance — medieval French manuscript transcriptions, 13th–16th c.
+    license_class: attribution
+    documents: 33
+    documents_display: '33'
+    passages: 10430
+    passages_display: '10,430'
+    entries: 0
+    entries_display: '0'
+    holdings: 33 documents / 10,430 passages
+    canonical_display: 13 MB
+  htromance-italian:
+    name: HTRomance — medieval Italian manuscript transcriptions, 14th–16th c.
+    license_class: attribution
+    documents: 11
+    documents_display: '11'
+    passages: 2956
+    passages_display: '2,956'
+    entries: 0
+    entries_display: '0'
+    holdings: 11 documents / 2,956 passages
+    canonical_display: 4 MB
+  htromance-latin:
+    name: HTRomance — medieval Latin manuscript transcriptions, 9th–16th c.
+    license_class: attribution
+    documents: 27
+    documents_display: '27'
+    passages: 8812
+    passages_display: '8,812'
+    entries: 0
+    entries_display: '0'
+    holdings: 27 documents / 8,812 passages
+    canonical_display: 11 MB
+  htromance-spain:
+    name: HTRomance — medieval Iberian manuscript transcriptions (Castilian, Catalan,
+      Navarrese), 13th–16th c.
+    license_class: attribution
+    documents: 15
+    documents_display: '15'
+    passages: 4499
+    passages_display: '4,499'
+    entries: 0
+    entries_display: '0'
+    holdings: 15 documents / 4,499 passages
+    canonical_display: 6 MB
   ibsen-skrifter:
     name: Henrik Ibsens skrifter — Ibsen's plays, poems and letters
     license_class: nc
@@ -2990,6 +3095,18 @@ sources:
     entries_display: '48,795'
     holdings: 48,795 entries
     canonical_display: 95 MB
+  langas:
+    name: 'LANGAS — Lenguas generales de América del Sur: colonial Quechua, Guaraní
+      and Tupi (CNRS)'
+    license_class: nc
+    documents: 116
+    documents_display: '116'
+    passages: 43413
+    passages_display: '43,413'
+    entries: 0
+    entries_display: '0'
+    holdings: 116 documents / 43,413 passages
+    canonical_display: 22 MB
   larth-etp:
     name: Larth ETP glossary — Etruscan vocabulary with POS and translations
     license_class: attribution
@@ -3020,9 +3137,9 @@ sources:
     documents_display: '0'
     passages: 0
     passages_display: '0'
-    entries: 409
-    entries_display: '409'
-    holdings: 409 entries
+    entries: 644
+    entries_display: '644'
+    holdings: 644 entries
     canonical_display: "<1 MB"
   latin-wordnet-circse:
     name: 'Latin WordNet — CIRCSE revision (LiLa: Linking Latin)'
@@ -3652,6 +3769,17 @@ sources:
     entries_display: '193,890'
     holdings: 193,890 entries
     canonical_display: 11 MB
+  my-wikisource:
+    name: Burmese Wikisource — Burmese literature by period, Pagan to Konbaung
+    license_class: attribution
+    documents: 324
+    documents_display: '324'
+    passages: 5456
+    passages_display: '5,456'
+    entries: 0
+    entries_display: '0'
+    holdings: 324 documents / 5,456 passages
+    canonical_display: 4 MB
   nb-no:
     name: Nasjonalbiblioteket — public-domain books, page OCR (National Library of
       Norway)
@@ -3675,6 +3803,17 @@ sources:
     entries_display: '0'
     holdings: 73,090 documents / 4,069,077 passages
     canonical_display: 20 GB
+  neopunic-jongeling:
+    name: Neo-Punic inscriptions (K. Jongeling, punic.co.uk)
+    license_class: attribution
+    documents: 593
+    documents_display: '593'
+    passages: 1741
+    passages_display: '1,741'
+    entries: 0
+    entries_display: '0'
+    holdings: 593 documents / 1,741 passages
+    canonical_display: "<1 MB"
   ninjal-textdb:
     name: NINJAL Text Data Sets for Research on the History of Japanese — the Kirishitan
       materials
@@ -3814,6 +3953,18 @@ sources:
     entries_display: '0'
     holdings: 144 documents / 15,202 passages
     canonical_display: 80 MB
+  oedt:
+    name: Old English Dependency Treebank (OEDT) — Nerthus Project, Universidad de
+      La Rioja
+    license_class: attribution
+    documents: 9
+    documents_display: '9'
+    passages: 2813
+    passages_display: '2,813'
+    entries: 0
+    entries_display: '0'
+    holdings: 9 documents / 2,813 passages
+    canonical_display: 6 MB
   ogham:
     name: OG(H)AM — Ogham in 3D v2.0 (DIAS / Maynooth)
     license_class: nc
@@ -4322,6 +4473,18 @@ sources:
     entries_display: '0'
     holdings: 246 documents / 246 passages
     canonical_display: 7 MB
+  popolwuj:
+    name: Popol Wuj — the K'iche' text and Ximénez's Spanish (Multepal TEI of Newberry
+      Ayer MS 1515)
+    license_class: attribution
+    documents: 2
+    documents_display: '2'
+    passages: 293
+    passages_display: '293'
+    entries: 0
+    entries_display: '0'
+    holdings: 2 documents / 293 passages
+    canonical_display: 1 MB
   ppchy:
     name: PPCHY — Penn Parsed Corpus of Historical Yiddish (Santorini)
     license_class: nc
@@ -5549,6 +5712,17 @@ sources:
     entries_display: '0'
     holdings: 1,028 documents / 10,552 passages
     canonical_display: 228 MB
+  vedic-prose-corpus:
+    name: Vedic Prose Corpus — Hellwig, Sellmer and Amano, with automatic lemmas
+    license_class: nc
+    documents: 115
+    documents_display: '115'
+    passages: 411325
+    passages_display: '411,325'
+    entries: 0
+    entries_display: '0'
+    holdings: 115 documents / 411,325 passages
+    canonical_display: 100 MB
   viet-wikisource:
     name: Đại Việt classical shelf — 大越史記全書 + chữ Hán showpieces (Wikisource)
     license_class: attribution
@@ -7293,6 +7467,13 @@ shelves:
     size_display: 179,970 / 407,609
   latin-romance:
     sources:
+    - htromance-french
+    - htromance-latin
+    - htromance-spain
+    - htromance-italian
+    - e-ndp
+    - castilian-htr
+    - corpus-thomisticum
     - digiliblt
     - csel
     - digiliblt-tei
@@ -7329,11 +7510,11 @@ shelves:
     - wellcome
     - e-rara
     - comma
-    documents: 85331
-    documents_display: '85,331'
-    passages: 17200018
-    passages_display: '17,200,018'
-    size_display: 85,331 / 17,200,018
+    documents: 85699
+    documents_display: '85,699'
+    passages: 17369524
+    passages_display: '17,369,524'
+    size_display: 85,699 / 17,369,524
   papyri:
     sources:
     - papyri-ddbdp
@@ -7416,11 +7597,12 @@ shelves:
     - early-irish-glossaries
     - llyfr-ancr
     - gutorglyn
-    documents: 5946
-    documents_display: '5,946'
-    passages: 284725
-    passages_display: '284,725'
-    size_display: 5,946 / 284,725
+    - celt
+    documents: 6437
+    documents_display: '6,437'
+    passages: 408289
+    passages_display: '408,289'
+    size_display: 6,437 / 408,289
   coptic:
     sources:
     - coptic-scriptorium
@@ -7459,6 +7641,7 @@ shelves:
     size_display: 29,569 / 2,609,881
   south-asia:
     sources:
+    - vedic-prose-corpus
     - dharma-tamil
     - dharma-deccan
     - dharma-mdt
@@ -7472,11 +7655,11 @@ shelves:
     - shabados
     - gu-wikisource
     - te-wikisource
-    documents: 32670
-    documents_display: '32,670'
-    passages: 2011439
-    passages_display: '2,011,439'
-    size_display: 32,670 / 2,011,439
+    documents: 32785
+    documents_display: '32,785'
+    passages: 2422764
+    passages_display: '2,422,764'
+    size_display: 32,785 / 2,422,764
   treebanks:
     sources:
     - proiel
@@ -7498,6 +7681,7 @@ shelves:
     size_display: 141,993 / 2,235,206
   ancient-near-east:
     sources:
+    - neopunic-jongeling
     - tlhdig
     - hittite-glossed
     - aclt
@@ -7516,11 +7700,11 @@ shelves:
     - hmml-reading-room
     - bl-syriac-manuscripts
     - ociana
-    documents: 471776
-    documents_display: '471,776'
-    passages: 3378152
-    passages_display: '3,378,152'
-    size_display: 471,776 / 3,378,152
+    documents: 472369
+    documents_display: '472,369'
+    passages: 3379893
+    passages_display: '3,379,893'
+    size_display: 472,369 / 3,379,893
   ugarit:
     sources:
     - rsti
@@ -7848,6 +8032,7 @@ shelves:
     size_display: 102,538 / 7,378,747
   southeast-asia:
     sources:
+    - my-wikisource
     - dharma-khmer
     - dharma-campa
     - dharma-pyu
@@ -7859,13 +8044,14 @@ shelves:
     - su-wikisource
     - ms-wikisource
     - th-wikisource
-    documents: 4653
-    documents_display: '4,653'
-    passages: 211517
-    passages_display: '211,517'
-    size_display: 4,653 / 211,517
+    documents: 4977
+    documents_display: '4,977'
+    passages: 216973
+    passages_display: '216,973'
+    size_display: 4,977 / 216,973
   germanic:
     sources:
+    - oedt
     - koenigsfelden
     - menotec
     - menota
@@ -7907,11 +8093,11 @@ shelves:
     - farpahc
     - oic-htr
     - lnb-newspapers
-    documents: 136322
-    documents_display: '136,322'
-    passages: 8870465
-    passages_display: '8,870,465'
-    size_display: 136,322 / 8,870,465
+    documents: 136331
+    documents_display: '136,331'
+    passages: 8873278
+    passages_display: '8,873,278'
+    size_display: 136,331 / 8,873,278
   africa:
     sources:
     - africa-pd
@@ -7926,11 +8112,14 @@ shelves:
     sources:
     - ticha
     - guaman-poma
-    documents: 1282
-    documents_display: '1,282'
-    passages: 7014
-    passages_display: '7,014'
-    size_display: 1,282 / 7,014
+    - langas
+    - popolwuj
+    - brinton
+    documents: 1510
+    documents_display: '1,510'
+    passages: 52787
+    passages_display: '52,787'
+    size_display: 1,510 / 52,787
   pacific:
     sources:
     - niupepa
@@ -7951,5 +8140,5 @@ shelves:
     size_display: 69 / 4,789
 disk:
   canonical_display: 221 GB
-  derived_display: 284 GB
+  derived_display: 285 GB
   starter_display: 779 MB

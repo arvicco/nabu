@@ -2,7 +2,7 @@ my-wikisource:
   adapter: Nabu::Adapters::MyWikisource
   adopted: "2026-12-25"
   axes: [sea]
-  wired: false   # built; awaiting the first sync
+  wired: true   # first sync verified 2026-12-25: 324 documents / 5,456 passages (202 skipped by rule)
   sync_policy: manual
   # The Burmese Wikisource through its six historic period categories
   # (Pagan, Pinya, Ava, Taungoo, Nyaungyan, Konbaung): court and popular

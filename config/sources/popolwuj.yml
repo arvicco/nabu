@@ -4,7 +4,7 @@ popolwuj:
   # americas: the first K'iche' text and the first Maya literary text held.
   axes: [americas]
   siblings: ["-es"]  # Ximénez's Spanish column beside the K'iche' text, the same paragraph keys
-  wired: false   # awaiting the first sync: a blobless sparse clone of one 810 KB file from
+  wired: true   # first sync verified 2026-12-25: 2 documents / 293 passages
                  # github.com/Multepal/popolwuj-original (commit b97020ee7ae2). EXPECT 2 documents
                  # (urn:nabu:popolwuj:ximenez quc + …:ximenez-es spa) / 293 passages (155 K'iche'
                  # paragraphs + 138 Spanish), 0 errored, 0 skipped; eyeball

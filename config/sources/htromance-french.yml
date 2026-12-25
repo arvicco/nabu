@@ -2,7 +2,7 @@ htromance-french:   # 02-sources row 734
   adapter: Nabu::Adapters::HtromanceFrench
   adopted: "2026-12-25"
   axes: [romance]
-  wired: false
+  wired: true   # first sync verified 2026-12-25: 33 documents / 10,430 passages
   # EXPECT (dry parse of the full tree at main, 2026-12-25): 33 documents
   # (the README table's folders) / 10430 passages over 138 pages — the
   # repository's htr-united.yml says 10769 lines; 339 are empty and mint

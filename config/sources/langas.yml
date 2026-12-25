@@ -3,7 +3,7 @@ langas:
   adopted: "2026-12-25"
   # americas: the first Classical Quechua, Old Guaraní and Tupi text held.
   axes: [americas]
-  wired: false   # awaiting the first crawl
+  wired: true   # first sync verified 2026-12-25: 116 documents / 43,413 passages (1 quarantined)
   # LANGAS — Lenguas generales de América del Sur (CNRS, langas.cnrs.fr,
   # from 2012): colonial and early republican documents in Quechua (31:
   # the Huarochirí manuscript of 1608, the Third Council's sermons, Oré,

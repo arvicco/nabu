@@ -2,7 +2,7 @@ oedt:
   adapter: Nabu::Adapters::Oedt
   adopted: "2026-12-25"
   axes: [germanic]
-  wired: false  # until the verified first sync. Expected: 9 documents / about 2,800 ang passages
+  wired: true   # first sync verified 2026-12-25: 9 documents / 2,813 passages
                 # (2,807 sentences less identical repeats), 54,448 gold-lemma tokens.
   # The Old English Dependency Treebank of the Nerthus Project, Universidad de La Rioja
   # (huggingface.co/datasets/Nerthus-Project/UD_Old_English-OEDT): about 55,000 words of Old

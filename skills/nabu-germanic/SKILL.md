@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: germanic
   origin: generated
-  sources: "adl aspr blbooks bokselskap bosworth-toller clark-hall cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc doec dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fritzner fsv-lexica grand-tour hab-edoc helipad helsinki ibsen-skrifter icepahc ipchg iswoc kalkar koenigsfelden leme lnb-newspapers luebben-walther mayhew-skeat med-headwords memo menota menotec mhdbdb nb-no nysvenska oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus sdhk sks stationers-register statutes-realm transcriboquest-2025 ud wellcome wiktionary-ang wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-goh wiktionary-got wiktionary-non wiktionary-odt wiktionary-ofs wiktionary-osx wiktionary-sco wulfila ycoe ycoep zoega"
+  sources: "adl aspr blbooks bokselskap bosworth-toller clark-hall cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc doec dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fritzner fsv-lexica grand-tour hab-edoc helipad helsinki ibsen-skrifter icepahc ipchg iswoc kalkar koenigsfelden leme lnb-newspapers luebben-walther mayhew-skeat med-headwords memo menota menotec mhdbdb nb-no nysvenska oedt oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus sdhk sks stationers-register statutes-realm transcriboquest-2025 ud wellcome wiktionary-ang wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-goh wiktionary-got wiktionary-non wiktionary-odt wiktionary-ofs wiktionary-osx wiktionary-sco wulfila ycoe ycoep zoega"
 ---
 
 # The Germanicist — the `germanic` desk
@@ -68,6 +68,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `mhdbdb` | MHDBDB — Mittelhochdeutsche Begriffsdatenbank (Salzburg), TEI-XML repository v1.1.0 | nc |
 | `nb-no` | Nasjonalbiblioteket — public-domain books, page OCR (National Library of Norway) | open |
 | `nysvenska` | Early Modern Swedish — Språkbanken Text's historical corpora (Vasa letters, chronicles, Bellman, the 1734 law) | attribution |
+| `oedt` | Old English Dependency Treebank (OEDT) — Nerthus Project, Universidad de La Rioja | attribution |
 | `oic-htr` | OICEN corpus — Old Icelandic/Norse parchment manuscripts 1150–1450 (HTR) | attribution |
 | `pceec2` | PCEEC2 — Parsed Corpus of Early English Correspondence, second edition | nc |
 | `pcmep` | PCMEP — Parsed Corpus of Middle English Poetry (Zimmermann) | research_private |

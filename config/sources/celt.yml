@@ -3,7 +3,7 @@ celt:
   adopted: "2026-12-25"
   # celtic: the Irish text mass, Old Irish to Early Modern Irish, and the Hiberno-Latin.
   axes: [celtic]
-  wired: false   # first read 2026-12-25: 493 of 505 held, 12 ledgered denied. The next sync
+  wired: true   # first sync verified 2026-12-25: 491 documents / 123,564 passages (5 quarantined, 8 skipped by rule)
                  # re-asks the 12 once (11 served under texts/xml/): EXPECT held 504, 1 denied
                  # (I100078, HTML only); 496 documents, 491 loaded, 5 quarantined (&yogh;,
                  # &etilde;, &iacugr; ×2, O100079A served truncated), 8 skipped

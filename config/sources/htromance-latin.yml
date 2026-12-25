@@ -2,7 +2,7 @@ htromance-latin:   # 02-sources row 735
   adapter: Nabu::Adapters::HtromanceLatin
   adopted: "2026-12-25"
   axes: [classical, romance]   # Latin manuscripts: the continuum's Latin side (the corpus-thomisticum precedent)
-  wired: false
+  wired: true   # first sync verified 2026-12-25: 27 documents / 8,812 passages
   # EXPECT (dry parse of the full tree at main, 2026-12-25): 27 documents
   # (the README table's folders) / 8812 passages over 140 pages — the
   # repository's htr-united.yml says 9008 lines; 196 are empty and mint

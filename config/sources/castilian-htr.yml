@@ -3,7 +3,7 @@ castilian-htr:
   adopted: "2026-12-25"
   # romance: Old Castilian manuscripts and an incunable, 14th-15th c.
   axes: [romance]
-  wired: false
+  wired: true   # first sync verified 2026-12-25: 31 documents / 29,075 passages
   # EXPECT (the data paper's tables against the zip's directory, 2026-12-25):
   # 31 documents (11 witnesses of the Regimiento de los príncipes + 20
   # out-of-domain texts) over 347 ALTO pages (318 + 29); about 29,000

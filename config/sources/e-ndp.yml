@@ -4,7 +4,7 @@ e-ndp:
   # romance: the Latin chapter registers of Paris (the Latin-to-vernacular
   # continuum; a little French in formulae and notes).
   axes: [romance]
-  wired: false
+  wired: true   # first sync verified 2026-12-25: 25 documents / 33,767 passages
   # EXPECT (dry parse of the 512 PAGE files read by Range, 2026-12-25): 25
   # documents (the record's 26 registers less LL 120, of which the deposit
   # holds no page) / 33,767 passages over 512 pages — the record: 512 pages,

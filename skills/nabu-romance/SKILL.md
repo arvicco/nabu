@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: romance
   origin: generated
-  sources: "alim analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba cantigas cantus cometa comma corpus-corporum cremma-medieval croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-rara formulae-open freem geste gregobase hab-edoc hrcak-marulana josephus-latin koenigsfelden littre llct1 lo-congres mazarinades mcvf-ppchf meloniromance memis nb-no noscemus openmgh osta pleias-french-books saenkoromance salom sdhk socinian-letters theatre-classique transcriboquest-2025 typikon-bible ud wellcome wiktionary-ca wiktionary-eu wiktionary-frm wiktionary-fro wiktionary-oc wiktionary-osp wiktionary-pro"
+  sources: "alim analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba cantigas cantus castilian-htr cometa comma corpus-corporum corpus-thomisticum cremma-medieval croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-ndp e-rara formulae-open freem geste gregobase hab-edoc hrcak-marulana htromance-french htromance-italian htromance-latin htromance-spain josephus-latin koenigsfelden littre llct1 lo-congres mazarinades mcvf-ppchf meloniromance memis nb-no noscemus openmgh osta pleias-french-books saenkoromance salom sdhk socinian-letters theatre-classique transcriboquest-2025 typikon-bible ud wellcome wiktionary-ca wiktionary-eu wiktionary-frm wiktionary-fro wiktionary-oc wiktionary-osp wiktionary-pro"
 ---
 
 # The Romanist — the `romance` desk
@@ -32,9 +32,11 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `bim-sahcoba` | BIM/SAHCOBA — Syntactically Annotated Historical Corpus in Basque (HiTZ, University of the Basque Country) | attribution |
 | `cantigas` | Cantigas Medievais Galego-Portuguesas (Projeto Littera) | attribution |
 | `cantus` | Cantus Database — inventories of chant in medieval manuscripts | nc |
+| `castilian-htr` | Late medieval Castilian HTR ground truth — the Regimiento de los príncipes and twenty other books, 14th–15th c. | nc |
 | `cometa` | COMETA — Corpus de l'occitan médiéval comparatif et annoté: Provence et Languedoc (Wiedner) | attribution |
 | `comma` | CoMMA — HTR of medieval Latin and Old French manuscripts (declared sample) | attribution |
 | `corpus-corporum` | Corpus Córporum — Patrologia Latina (mlat.uzh.ch, Univ. of Zurich) | nc |
+| `corpus-thomisticum` | Corpus Thomisticum — the complete works of Thomas Aquinas (Enrique Alarcón's edition) | research_private |
 | `cremma-medieval` | CREMMA Medieval — Old French manuscript transcriptions, 13th–15th c. (CremmaLab) | attribution |
 | `croala` | Croatiae auctores Latini — CroALa (Jovanović, ed.) | attribution |
 | `ctilc` | CTILC public-domain works slice — Corpus Textual Informatitzat de la Llengua Catalana (IEC) | attribution |
@@ -45,6 +47,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `disco` | DISCO — Diachronic Spanish Sonnet Corpus (Ruiz Fabo et al., v5.0) | attribution |
 | `divinum-officium` | Divinum Officium — the Tridentine Latin Office and Mass (Breviarium and Missale Romanum) | open |
 | `ducange` | Du Cange, Glossarium mediae et infimae latinitatis (École nationale des chartes TEI) | nc |
+| `e-ndp` | e-NDP — the chapter registers of Notre-Dame of Paris, 1326–1504 (PAGE ground truth) | attribution |
 | `e-rara` | e-rara — pre-1800 Latin and Greek prints from Swiss libraries, OCR full text (ETH Library Zurich) | research_private |
 | `formulae-open` | Formulae – Litterae – Chartae: formulae-open (early medieval charters) | attribution |
 | `freem` | FreEM LPM — lemmatized corpora of early-modern French (Presto, CornMol, SETAF, Gallicorpora) | nc |
@@ -52,6 +55,10 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `gregobase` | GregoBase — a database of Gregorian scores (gregobase.selapa.net) | open |
 | `hab-edoc` | Herzog August Bibliothek Wolfenbüttel — digital editions (Editiones Electronicae Guelferbytanae, Wolfenbütteler Digitale Editionen) | attribution |
 | `hrcak-marulana` | Colloquia Maruliana — the journal of Marulić studies (Marulianum, Split), full text from Hrčak: scholarship on Marko Marulić and the Croatian humanists, Latin and Croatian text editions | attribution |
+| `htromance-french` | HTRomance — medieval French manuscript transcriptions, 13th–16th c. | attribution |
+| `htromance-italian` | HTRomance — medieval Italian manuscript transcriptions, 14th–16th c. | attribution |
+| `htromance-latin` | HTRomance — medieval Latin manuscript transcriptions, 9th–16th c. | attribution |
+| `htromance-spain` | HTRomance — medieval Iberian manuscript transcriptions (Castilian, Catalan, Navarrese), 13th–16th c. | attribution |
 | `josephus-latin` | The Latin Josephus — Antiquitates, Bellum, Contra Apionem, De excidio (latinjosephus.org v3.0) | attribution |
 | `koenigsfelden` | Königsfelden — charters and cartularies of the abbey and bailiwick, 1270–1659 (PAGE ground truth) | attribution |
 | `littre` | Littré, Dictionnaire de la langue française (1863–1877) — oeuvres/littre TEI | attribution |

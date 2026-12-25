@@ -9,7 +9,7 @@ vedic-prose-corpus:
   translations: true  # 57 line-aligned English renderings keyed by the text's own citations
                       # (49 labelled "mt" + 8 named: Caland ×5, Keith, Oldenberg ×2); the three
                       # commentary renderings are keyed by mūla line and skip by rule.
-  wired: false  # until the verified first sync. Expected: 115 documents (58 texts + 57
+  wired: true   # first sync verified 2026-12-25: 115 documents / 411,325 passages
                 # renderings) / 223,397 san passages, 221,314 of them with lemmas
                 # (1,785,525 silver lemma tokens), plus the English passages.
   # Oliver Hellwig's Vedic Prose Corpus (github.com/OliverHellwig/sanskrit, corpus/VPC; with

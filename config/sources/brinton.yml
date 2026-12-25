@@ -5,7 +5,7 @@ brinton:
   # Nahuatl hymns, songs and play held.
   axes: [americas]
   siblings: ["-en"]  # Brinton's English beside each native unit, the same passage keys
-  wired: false   # awaiting the first sync: five GETs from the Project Gutenberg mirror
+  wired: true   # first sync verified 2026-12-25: 110 documents / 2,067 passages
                  # gutenberg.pglaf.org (about 2.2 MB, 2 s apart). EXPECT 110 documents (55 native
                  # units + 55 English siblings) / 2,067 passages — native 1,075 (nci 421: 112 Rig Veda
                  # verses + 83 gloss verses + 226 song stanzas; cak 229; yua 111; nah 314), English

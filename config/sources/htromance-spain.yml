@@ -2,7 +2,7 @@ htromance-spain:   # 02-sources row 736
   adapter: Nabu::Adapters::HtromanceSpain
   adopted: "2026-12-25"
   axes: [romance]
-  wired: false
+  wired: true   # first sync verified 2026-12-25: 15 documents / 4,499 passages
   # EXPECT (dry parse of the full tree at main, 2026-12-25): 15 documents
   # (the README table's folders) / 4499 passages over 86 pages — the
   # repository's htr-united.yml says 4504 lines; 5 are empty and mint

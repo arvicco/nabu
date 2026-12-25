@@ -2,7 +2,7 @@ htromance-italian:   # 02-sources row 737
   adapter: Nabu::Adapters::HtromanceItalian
   adopted: "2026-12-25"
   axes: [romance]
-  wired: false
+  wired: true   # first sync verified 2026-12-25: 11 documents / 2,956 passages
   # EXPECT (dry parse of the full tree at main, 2026-12-25): 11 documents
   # (the README table's folders) / 2956 passages over 61 pages — the
   # repository's htr-united.yml says 2956 lines; 0 are empty and mint
