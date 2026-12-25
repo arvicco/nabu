@@ -1,0 +1,56 @@
+# frozen_string_literal: true
+
+require "test_helper"
+
+# Nabu::LemmaKeys' fold of a lemma into its index key — the one fold both
+# sides of the lemma index read (the stored key, Store::Indexer; the query,
+# Query::LemmaSearch). The Tibetan lemmas are the Classical Tibetan
+# Corpus's own (test/fixtures/classical-tibetan: འགྲོ་ is the lemma of
+# སོང་བ་ in mila:011a, དུ་√case of ར་ in bu_ston:001a).
+class LemmaKeysTest < Minitest::Test
+  def key_form(lemma) = Nabu::LemmaKeys.key_form(lemma)
+
+  def fold(lemma, language: "xct") = Nabu::LemmaKeys.fold(lemma, language: language)
+
+  # -- the Tibetan citation form ---------------------------------------------
+
+  def test_a_final_tsheg_is_not_part_of_the_key
+    assert_equal "འགྲོ", key_form("འགྲོ་")
+    assert_equal "འགྲོ", key_form("འགྲོ")
+    assert_equal "འགྲོ་དོན", key_form("འགྲོ་དོན་"), "only the closing tsheg goes; inner ones stay"
+    assert_equal fold("འགྲོ"), fold("འགྲོ་"), "typed with or without the tsheg, one key"
+  end
+
+  def test_other_scripts_keep_their_lemma_whole
+    assert_equal "√gam", key_form("√gam"), "a Sanskrit root lemma is the lemma itself"
+    assert_equal "λέγω", key_form("λέγω")
+    assert_equal "", key_form("")
+  end
+
+  def test_fold_is_the_search_form_of_the_key
+    assert_equal Nabu::Normalize.search_form("λέγω", language: "grc"), fold("λέγω", language: "grc")
+    assert_equal Nabu::Normalize.search_form("འགྲོ", language: "xct"), fold("འགྲོ་")
+  end
+
+  # -- the query side ----------------------------------------------------------
+
+  def test_query_variants_lead_with_the_typed_forms_generic_fold
+    assert_equal Nabu::Normalize.query_forms("λέγω"), Nabu::LemmaKeys.query_variants("λέγω"),
+                 "a lemma outside Tibetan folds exactly as before"
+    assert_equal Nabu::Normalize.query_forms("འགྲོ").first, Nabu::LemmaKeys.query_variants("འགྲོ").first
+  end
+
+  # An index built before the key fold stores the tsheg-closed lemma; one
+  # built after stores the bare one. A query typed either way reaches both.
+  def test_query_variants_reach_the_key_with_and_without_the_tsheg
+    stored_before = Nabu::Normalize.search_form("འགྲོ་", language: "xct")
+    stored_after = fold("འགྲོ་")
+    refute_equal stored_before, stored_after
+
+    %w[འགྲོ འགྲོ་].each do |typed|
+      variants = Nabu::LemmaKeys.query_variants(typed)
+      assert_includes variants, stored_before, "#{typed} reaches the index as it is today"
+      assert_includes variants, stored_after, "#{typed} reaches the index after the next rebuild"
+    end
+  end
+end

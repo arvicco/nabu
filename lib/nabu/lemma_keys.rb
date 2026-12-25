@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "normalize"
+
 module Nabu
   # The per-source lemma-key registry (P118-R4 S1). The lemma index
   # (Store::Indexer, passage_lemmas) reads a token's dictionary form from
@@ -66,5 +68,41 @@ module Nabu
 
     # The cheap substring probe the indexer runs before a JSON parse.
     def probe?(json, spec) = spec.keys.any? { |key| json.include?("\"#{key}\"") }
+
+    # == The key fold (both sides of the lemma index)
+    #
+    # A lemma's index key is the search form of its KEY FORM: the lemma
+    # minus what is spelling around the word rather than the word. Tibetan
+    # writes the intersyllabic tsheg after every syllable, the last one
+    # included, so the Tibetan lemma sources (classical-tibetan, the Old
+    # Tibetan layer) store འགྲོ་ where a reader types the citation form འགྲོ:
+    # the closing tsheg (or its non-breaking twin) is not part of the key.
+    # Inner tshegs separate syllables and stay. Every other script's lemma
+    # is its own key form, byte for byte.
+    TSHEGS = "་༌"
+    FINAL_TSHEG = /(?<=\p{Tibetan})[#{TSHEGS}]+\z/
+
+    # +lemma+ without the spelling the key leaves out (FINAL_TSHEG).
+    def key_form(lemma)
+      lemma.to_s.sub(FINAL_TSHEG, "")
+    end
+
+    # The stored key of +lemma+ in a passage of +language+.
+    def fold(lemma, language:)
+      Normalize.search_form(key_form(lemma), language: language)
+    end
+
+    # The query side: Normalize.query_forms of the lemma as typed (its
+    # generic fold first, as every reader expects), of its key form — the
+    # key an index built with #fold stores — and, for a Tibetan lemma, of
+    # its tsheg-closed form, the key an index built before #fold stores.
+    # So a lemma typed with or without its tsheg finds its rows on either.
+    def query_variants(lemma)
+      typed = lemma.to_s
+      bare = key_form(typed)
+      forms = [typed, bare]
+      forms << "#{bare}་" if bare.match?(/\p{Tibetan}\z/)
+      forms.uniq.flat_map { |form| Normalize.query_forms(form) }.uniq
+    end
   end
 end

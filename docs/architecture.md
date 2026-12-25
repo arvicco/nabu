@@ -702,6 +702,12 @@ one range per (tier, folded variant), each already in passage order, so a
 page reads only its own rows and the candidate reads (passage id + tier,
 the language conjunct) are index-only. A file still carrying the old index
 is served by the old single ordered query (`Indexer.lemma_postings_index?`).
+The key is `LemmaKeys.fold` — the lemma's search form after the spelling
+around the word is taken off (a Tibetan lemma's closing tsheg: འགྲོ་ is
+keyed as འགྲོ) — and every lemma reader folds the query through
+`LemmaKeys.query_variants`, the typed form, the key form and (for Tibetan)
+the tsheg-closed form, so a query reaches an index built before the fold
+and one built after it alike.
 `place_index` (P45-6) is the third — the Pleiades gazetteer dump derived into
 catalog tables at sync/rebuild time, retiring the P44-2 per-invocation dump
 load (4.7 s / 3.7 GB RSS → 4 ms per place lookup).

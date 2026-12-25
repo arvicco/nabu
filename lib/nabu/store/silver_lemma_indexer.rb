@@ -227,7 +227,7 @@ module Nabu
       end
 
       # One record's tier-silver rows: group tokens by FOLDED lemma
-      # (Normalize.search_form — the same fold-both-sides contract as the
+      # (LemmaKeys.fold — the same fold-both-sides contract as the
       # annotation pass), one row per (passage, folded lemma), distinct
       # surface forms in first-seen order. Lemma-less tokens contribute
       # nothing; the dictionary filter (when armed) drops unattested
@@ -249,7 +249,7 @@ module Nabu
         record.tokens.each_with_object({}) do |(form, lemma, _upos), grouped|
           next if lemma.nil? || lemma.empty?
 
-          folded = Normalize.search_form(lemma, language: record.language)
+          folded = LemmaKeys.fold(lemma, language: record.language)
           entry = grouped[folded] ||= { raw: lemma, forms: [], tokens: 0 }
           entry[:tokens] += 1 if Indexer.word_token?(lemma)
           entry[:forms] << form if form && !form.empty? && !entry[:forms].include?(form)
@@ -259,7 +259,7 @@ module Nabu
       # A lemma that folds identically to one of its own surface forms:
       # surface search already reaches it, so keeping it risks nothing.
       def identity_lemma?(folded, entry, language)
-        entry[:forms].any? { |form| Normalize.search_form(form, language: language) == folded }
+        entry[:forms].any? { |form| LemmaKeys.fold(form, language: language) == folded }
       end
 
       # The folded headword set confirming lemmas for +language+, or nil

@@ -833,6 +833,40 @@ module Query
                    "a plain page keeps hit order (the scan is the walk that promises an order)"
     end
 
+    # -- the Tibetan citation form (LemmaKeys.query_variants) ----------------
+
+    # The Classical Tibetan Corpus's own sentence (mila:011a): སོང་བ་ is
+    # lemmatized འགྲོ་, the closing tsheg included.
+    def seed_tibetan_going
+      source = Nabu::Store::Source.create(slug: "classical-tibetan", name: "CTC", adapter_class: "TestAdapter",
+                                          license_class: "attribution")
+      doc = make_document(urn: "urn:d:xct", source: source, title: "mila", language: "xct")
+      make_passage(doc, urn: "urn:d:xct:011a:T1", text: "ཕག་ཏུ་སོག་གིན་ཡོད་པ་ཡང་མང་རབ་ཏུ་སོང་བ་ལ་", sequence: 0,
+                        language: "xct", lemmas: [%w[འགྲོ་ སོང་བ་]])
+      rebuild!
+    end
+
+    def test_a_tibetan_lemma_is_found_typed_with_or_without_its_tsheg
+      seed_tibetan_going
+
+      %w[འགྲོ འགྲོ་].each do |typed|
+        assert_equal %w[urn:d:xct:011a:T1], search(typed).map(&:urn), "#{typed} finds the past stem's line"
+        assert_equal 1, Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext).count(typed)
+      end
+    end
+
+    # The live index was built before the key fold: its Tibetan keys keep
+    # the tsheg. A query typed without it must reach them until the next
+    # rebuild re-keys them.
+    def test_a_bare_tibetan_lemma_reaches_an_index_keyed_with_the_tsheg
+      seed_tibetan_going
+      @fulltext[Nabu::Store::Indexer::LEMMA_TABLE]
+        .update(lemma_folded: Nabu::Normalize.search_form("འགྲོ་", language: "xct"))
+
+      assert_equal %w[urn:d:xct:011a:T1], search("འགྲོ").map(&:urn)
+      assert_equal %w[urn:d:xct:011a:T1], search("འགྲོ", source: "classical-tibetan", walk_ceiling: nil).map(&:urn)
+    end
+
     def test_count_totals_the_attestations_under_the_filters
       seed_window_exhausting_lemmas(open_rows: 25)
 

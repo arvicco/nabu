@@ -128,7 +128,7 @@ module Nabu
         counts = Hash.new(0)
         pending = []
         # One fold per distinct headword (153,715 of them over 2.85M tokens).
-        fold = Hash.new { |memo, lemma| memo[lemma] = Normalize.search_form(lemma, language: layer.language) }
+        fold = Hash.new { |memo, lemma| memo[lemma] = LemmaKeys.fold(lemma, language: layer.language) }
         reader.each_segment do |segment|
           passage = held[segment.id] or next
           alignment = reader.align(segment, passage.fetch(:text), gold_items: {})

@@ -182,7 +182,7 @@ module Nabu
         raise Nabu::Error, "sort: the lemma order is #{SORTS.join(' or ')} — got #{sort.inspect}" if
           sort && !SORTS.include?(sort)
 
-        variants = Nabu::Normalize.query_forms(lemma.to_s)
+        variants = Nabu::LemmaKeys.query_variants(lemma)
         return [] if variants.first.strip.empty? # generic form first; extras never add characters
 
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
@@ -248,7 +248,7 @@ module Nabu
                 morph: nil, gloss: nil, from: nil, to: nil, place: nil, facets: nil, lect: nil, script: nil,
                 within: nil, date_basis: nil)
         reset_run
-        variants = Nabu::Normalize.query_forms(lemma.to_s)
+        variants = Nabu::LemmaKeys.query_variants(lemma)
         return 0 if variants.first.strip.empty?
 
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
@@ -284,7 +284,7 @@ module Nabu
                         from: nil, to: nil, place: nil, facets: nil, lect: nil, script: nil, within: nil,
                         date_basis: nil)
         reset_run
-        variants = Nabu::Normalize.query_forms(lemma.to_s)
+        variants = Nabu::LemmaKeys.query_variants(lemma)
         return 0 if variants.first.strip.empty?
 
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
@@ -950,7 +950,7 @@ module Nabu
 
       def lemma_in?(token, variant_set, language, spec)
         LemmaKeys.lemmas(token, spec).any? do |lemma|
-          variant_set.include?(Nabu::Normalize.search_form(lemma, language: language))
+          variant_set.include?(Nabu::LemmaKeys.fold(lemma, language: language))
         end
       end
 
