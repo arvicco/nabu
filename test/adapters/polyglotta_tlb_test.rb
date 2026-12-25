@@ -250,6 +250,107 @@ module Adapters
       end
     end
 
+    # --- a text the site cannot serve (a 5xx on one full-text page) ----------
+
+    # The fixtures' texts answer 200, every other text 404; +answers+
+    # overrides per vid ({vid => status}). Every ask is recorded.
+    def stub_texts(answers = {}, asked: [])
+      stub_request(:get, TEXT).to_return do |request|
+        vid = vid_of(request)
+        asked << vid
+        path = File.join(FIXTURES, "texts", "#{vid}.html")
+        if answers.key?(vid) then { status: answers.fetch(vid), body: "" }
+        elsif File.file?(path) then { status: 200, body: File.binread(path) }
+        else { status: 404, body: "Not Found" }
+        end
+      end
+    end
+
+    def ledger_of(dir) = JSON.parse(File.read(File.join(dir, T::LEDGER_FILE)))
+
+    def test_a_text_answering_a_server_error_is_retried_then_skipped_and_the_read_goes_on
+      stub_library
+      asked = []
+      stub_texts({ "1119" => 500 }, asked: asked)
+      Dir.mktmpdir do |dir|
+        lines = []
+        quiet_adapter.fetch(dir, progress: ->(line) { lines << line })
+        assert_equal T::TIMEOUT_ATTEMPTS, asked.count("1119"), "a server error is retried, then given up"
+        assert_equal 95 + T::TIMEOUT_ATTEMPTS - 1, asked.size, "the read goes on past the failing text"
+        refute File.exist?(File.join(dir, "texts", "1119.html")), "an unserved text is not held"
+        assert_equal ["1119"], ledger_of(dir).fetch(T::SERVER_ERROR)
+        assert(lines.any? { |line| line.include?("1119") && line.include?("HTTP 500") }, lines.join)
+
+        skips = quiet_adapter.discovery_skips(dir)
+        note = "v1119: Asaṅga: Abhidharmasamuccaya — not served upstream (HTTP 500 at the last read); " \
+               "asked again at the next sync"
+        assert_includes skips.notes, note
+        assert_equal 0, skips.unrecognized
+      end
+    end
+
+    def test_the_next_sync_asks_the_unserved_text_again_and_nothing_held
+      stub_library
+      Dir.mktmpdir do |dir|
+        stub_texts({ "1119" => 503 })
+        quiet_adapter.fetch(dir)
+        WebMock.reset!
+        stub_library
+        asked = []
+        stub_texts(asked: asked)
+        stub_request(:get, format(T::TEXT_URL, "1119")).to_return(status: 200, body: raw("texts", "843.html"))
+        report = quiet_adapter.fetch(dir)
+        assert_empty asked, "neither a held text nor a ledgered refusal is asked again"
+        assert_requested :get, format(T::TEXT_URL, "1119"), times: 1
+        assert File.file?(File.join(dir, "texts", "1119.html"))
+        assert_empty ledger_of(dir).fetch(T::SERVER_ERROR)
+        refute_nil report.sha
+        diagnosis = quiet_adapter.text_crawl(dir).diagnose
+        assert_equal 95, diagnosis.census
+        assert_predicate diagnosis, :reconciles?
+      end
+    end
+
+    def test_the_crawl_census_reconciles_with_an_unserved_text
+      stub_library
+      stub_texts({ "1119" => 500 })
+      Dir.mktmpdir do |dir|
+        quiet_adapter.fetch(dir)
+        diagnosis = quiet_adapter.text_crawl(dir).diagnose
+        assert_equal 95, diagnosis.census
+        assert_equal 1, diagnosis.ledgered_counts.fetch(T::SERVER_ERROR)
+        assert_predicate diagnosis, :reconciles?
+      end
+    end
+
+    def test_more_than_a_few_unserved_texts_stop_the_read
+      stub_library
+      census = T.library_census(raw("map", "library.html")).map { |e| e[:vid] } - T::REJECTED.keys
+      # Alternate 500s with 404s, so no run is long enough to trip the outage breaker.
+      failing = census.each_slice(2).map(&:first).first(T::MAX_UNSERVED + 1)
+      stub_texts(failing.to_h { |vid| [vid, 500] })
+      Dir.mktmpdir do |dir|
+        error = assert_raises(Nabu::FetchError) { quiet_adapter.fetch(dir) }
+        assert_includes error.message, "#{T::MAX_UNSERVED + 1} texts answered a server error"
+      end
+    end
+
+    def test_a_server_error_on_the_library_page_stops_the_read
+      stub_request(:get, T::LIBRARY_URL).to_return(status: 500, body: "")
+      Dir.mktmpdir do |dir|
+        assert_raises(Nabu::FetchError) { quiet_adapter.fetch(dir) }
+      end
+    end
+
+    def test_a_429_on_a_text_stops_the_read
+      stub_library
+      stub_texts({ "1119" => 429 })
+      Dir.mktmpdir do |dir|
+        assert_raises(Nabu::FetchError) { quiet_adapter.fetch(dir) }
+        assert File.file?(File.join(dir, "texts", "1183.html")), "what came before stays held"
+      end
+    end
+
     def test_the_lane_keeps_its_declared_etiquette
       lane = T::TEXT_CRAWL
       assert_equal ["texts", ".polyglotta-tlb-crawl.json", 5.0, 100],
@@ -272,7 +373,9 @@ module Adapters
         when :denied then { status: 403, body: PacedCrawlConformance::PC_REFUSAL_BODY }
         when :empty then { status: 200, body: "<html><body></body></html>" }
         when :timeout then raise Net::ReadTimeout
-        when :fatal then { status: 500, body: "server error" }
+        # A 5xx on one text is that text's server error (ledgered, asked
+        # again next sync); the fatal answer here is a 429.
+        when :fatal then { status: 429, body: "Too Many Requests" }
         end
       end
       write_library(dir, ids)
