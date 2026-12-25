@@ -187,6 +187,24 @@ module Adapters
       end
     end
 
+    # A crawl of a never-synced tree fetches its own list (the census
+    # bibliography, derived to its table; no book), so a crawl start never
+    # needs a sync first.
+    def test_the_crawl_list_hook_downloads_the_census_once
+      download = stub_request(:get, Nabu::Adapters::NdlKotenseki::CENSUS_URL).to_return(status: 200, body: "xlsx")
+      crawler = quiet_adapter
+      test = self
+      crawler.define_singleton_method(:derive_census!) { |_xlsx, tsv| test.write_census(File.dirname(tsv), %w[1 2 3]) }
+      Dir.mktmpdir do |dir|
+        assert Nabu::PacedCrawl.seeds_census?(crawler)
+        assert_equal "census: 3 book(s)", crawler.ensure_crawl_census!(dir)
+        refute crawler.paced_crawls(dir).values.any?(&:universe_empty?)
+        assert_nil crawler.ensure_crawl_census!(dir), "a held list is not fetched again"
+        assert_requested download, times: 1
+        refute Dir.exist?(File.join(dir, "books")), "the hook fetches no book"
+      end
+    end
+
     def test_book_slice_tallies_denied_pids_into_the_ledger
       adapter = quiet_adapter
       def adapter.fetch_book!(_workdir, pid)

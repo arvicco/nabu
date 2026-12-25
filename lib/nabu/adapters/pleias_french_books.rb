@@ -270,6 +270,20 @@ module Nabu
         { SHARD_CRAWL.name => shard_crawl(workdir, progress: progress) }
       end
 
+      # The crawl-list hook (PacedCrawl.seeds_census?): a crawl started on
+      # a never-synced tree fetches the dataset's shard listing (the tree and the card) first; a held list is left to
+      # the syncs. The list's note, or nil when it was held.
+      def ensure_crawl_census!(workdir, progress: nil)
+        return nil if File.file?(File.join(workdir, Nabu::PleiasShardFetch::TREE_FILE))
+
+        FileUtils.mkdir_p(workdir)
+        fetcher = shards(workdir)
+        fetcher.refresh_listing!
+        note = "shard listing: #{fetcher.tree.size} shard(s)"
+        progress&.call("#{note}\n")
+        note
+      end
+
       # The shard lane's engine over +workdir+ (SHARD_CRAWL retuned by
       # this instance's knobs). Public so an offline surface can #diagnose
       # the crawl without crawling.

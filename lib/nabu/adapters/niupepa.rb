@@ -294,6 +294,15 @@ module Nabu
         { ISSUE_CRAWL.name => issue_crawl(workdir, progress: progress) }
       end
 
+      # The crawl-list hook (PacedCrawl.seeds_census?): a crawl started on
+      # a never-synced tree fetches the series page and the listings not held first; a held list is left to
+      # the syncs. The list's note, or nil when it was held.
+      def ensure_crawl_census!(workdir, progress: nil)
+        FileUtils.mkdir_p(workdir)
+        note = ensure_census!(workdir, progress)
+        note.end_with?("held census reused") ? nil : note
+      end
+
       # The issue lane's engine over +workdir+: the held census's issues in
       # order, held = issues/<oid>.xml, one paced GET per issue.
       def issue_crawl(workdir, progress: nil)

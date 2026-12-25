@@ -203,6 +203,19 @@ module Nabu
         { ITEM_CRAWL.name => item_crawl(workdir, progress: progress) }
       end
 
+      # The crawl-list hook (PacedCrawl.seeds_census?): a crawl started on
+      # a never-synced tree fetches the listing (one POST, defended as #fetch defends it) first; a held list is left to
+      # the syncs. The list's note, or nil when it was held.
+      def ensure_crawl_census!(workdir, progress: nil)
+        return nil if File.file?(listing_path(workdir))
+
+        FileUtils.mkdir_p(workdir)
+        body = post_listing!(progress)
+        listing_ids(body) # the truncation defense, before the listing lands
+        write_listing!(workdir, body)
+        "listing: #{held_listing_ids(workdir).size} id(s)"
+      end
+
       # The item lane's engine over +workdir+ (ITEM_CRAWL retuned by this
       # instance's knobs): the held listing's ids ascending, held =
       # items/<id>.json on disk, one paced GET per id. Public so an offline

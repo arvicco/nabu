@@ -256,6 +256,18 @@ module Nabu
         { "books" => book_crawl(workdir, progress: progress) }
       end
 
+      # The crawl-list hook (PacedCrawl.seeds_census?): a crawl started on
+      # a never-synced tree fetches the census bibliography (one download)
+      # and derives its table first; a held list is left to the syncs. The list's note, or nil when it was held.
+      def ensure_crawl_census!(workdir, progress: nil)
+        return nil if File.file?(File.join(workdir, CENSUS_XLSX)) && File.file?(File.join(workdir, CENSUS_TSV)) &&
+                      census_current?(File.join(workdir, CENSUS_TSV))
+
+        FileUtils.mkdir_p(workdir)
+        ensure_census!(workdir, progress)
+        "census: #{census_pids(workdir).size} book(s)"
+      end
+
       def book_crawl(workdir, progress: nil)
         Nabu::PacedCrawl::Engine.new(
           spec: BOOK_CRAWL.with(delay: @delay, slice: @slice, timeout_backoff: @timeout_backoff),

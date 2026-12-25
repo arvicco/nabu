@@ -334,6 +334,23 @@ module Adapters
       end
     end
 
+    # A crawl of a never-synced tree fetches its own list (the catalogue
+    # snapshot, derived to the census; no zip), so a crawl start never
+    # needs a sync first.
+    def test_the_crawl_list_hook_downloads_the_snapshot_once
+      body = File.binread(File.join(FIXTURES, "works.json.gz"))
+      snapshot = stub_request(:get, CENSUS).to_return(status: 200, body: body, headers: { "ETag" => '"abc"' })
+      Dir.mktmpdir do |dir|
+        crawler = quiet_adapter
+        assert Nabu::PacedCrawl.seeds_census?(crawler)
+        assert_match(/\Acensus: \d+ record\(s\)\z/, crawler.ensure_crawl_census!(dir))
+        refute crawler.paced_crawls(dir).values.any?(&:universe_empty?)
+        assert_nil crawler.ensure_crawl_census!(dir), "a held list is not fetched again"
+        assert_requested snapshot, times: 1
+        refute Dir.exist?(File.join(dir, "zips")), "the hook fetches no zip"
+      end
+    end
+
     def test_a_fresh_snapshot_is_not_refetched_and_a_stale_one_revalidates_on_its_etag
       Dir.mktmpdir do |dir|
         FileUtils.cp(File.join(FIXTURES, "works.json.gz"), dir)

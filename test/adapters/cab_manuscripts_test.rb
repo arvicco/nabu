@@ -142,6 +142,26 @@ module Adapters
       end
     end
 
+    # A crawl of a never-synced tree fetches its own list (the ceremony
+    # listings, no manuscript), so a crawl start never needs a sync first.
+    def test_the_crawl_list_hook_fetches_the_listings_once
+      (C::CEREMONIES.keys - %w[yasna vishtasp]).each do |type|
+        stub_request(:get, format(LISTING, type)).to_return(status: 200, body: "<div/>")
+      end
+      stub_request(:get, format(LISTING, "yasna")).to_return(status: 200, body: listing("yasna"))
+      stub_request(:get, format(LISTING, "vishtasp")).to_return(status: 200, body: listing("vishtasp"))
+      Dir.mktmpdir do |dir|
+        crawler = quiet_adapter
+        assert Nabu::PacedCrawl.seeds_census?(crawler)
+        assert crawler.paced_crawls(dir).values.all?(&:universe_empty?)
+        assert_equal "listing: 34 id(s)", crawler.ensure_crawl_census!(dir)
+        refute crawler.paced_crawls(dir).values.any?(&:universe_empty?)
+        assert_nil crawler.ensure_crawl_census!(dir), "a held list is not fetched again"
+        assert_requested :get, format(LISTING, "yasna"), times: 1
+        refute Dir.exist?(File.join(dir, "manuscripts")), "the hook fetches no manuscript"
+      end
+    end
+
     def test_every_listing_empty_is_refused
       C::CEREMONIES.each_key { |type| stub_request(:get, format(LISTING, type)).to_return(status: 200, body: "<div/>") }
       Dir.mktmpdir do |dir|

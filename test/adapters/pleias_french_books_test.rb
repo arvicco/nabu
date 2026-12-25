@@ -51,6 +51,22 @@ class PleiasFrenchBooksTest < Minitest::Test
     end
   end
 
+  # A crawl of a never-synced tree fetches its own list (the shard
+  # listing and the card, no shard), so a crawl start never needs a sync.
+  def test_the_crawl_list_hook_fetches_the_shard_listing_once
+    stub_upstream
+    Dir.mktmpdir do |dir|
+      crawler = adapter
+      assert Nabu::PacedCrawl.seeds_census?(crawler)
+      assert crawler.paced_crawls(dir).values.all?(&:universe_empty?)
+      assert_match(/\Ashard listing: \d+ shard\(s\)\z/, crawler.ensure_crawl_census!(dir))
+      refute adapter.paced_crawls(dir).values.any?(&:universe_empty?)
+      assert_nil crawler.ensure_crawl_census!(dir), "a held list is not fetched again"
+      assert_requested :get, ADAPTER::TREE_URL, times: 1
+      assert_not_requested :get, format(ADAPTER::RESOLVE_URL, "gallica_mono_1.parquet")
+    end
+  end
+
   def materialized_files(dir)
     Dir.glob("**/*", File::FNM_DOTMATCH, base: dir).reject do |rel|
       File.directory?(File.join(dir, rel)) || rel.start_with?("fetch/", "README.md", "manifest.yml") || rel == ADAPTER::LEDGER_FILE

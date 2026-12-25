@@ -172,6 +172,22 @@ module Adapters
         .to_return(status: status, body: body, headers: { "x-ratelimit-remaining" => remaining })
     end
 
+    # A crawl of a never-synced tree fetches its own list (each seed's
+    # manifest, no page), so a crawl start never needs a sync first.
+    def test_the_crawl_list_hook_fetches_the_manifests_once
+      manifest = stub_manifest("bsb00078189")
+      Dir.mktmpdir do |dir|
+        crawler = Adapter.new(delay: 0, seeds: seed_only("bsb00078189"))
+        assert Nabu::PacedCrawl.seeds_census?(crawler)
+        assert crawler.paced_crawls(dir).values.all?(&:universe_empty?)
+        assert_equal "manifests: 1 fetched (bsb00078189)", crawler.ensure_crawl_census!(dir)
+        refute crawler.paced_crawls(dir).values.any?(&:universe_empty?)
+        assert_nil crawler.ensure_crawl_census!(dir), "a held list is not fetched again"
+        assert_requested manifest, times: 1
+        refute Dir.exist?(File.join(dir, "bsb00078189", "hocr")), "the hook fetches no page"
+      end
+    end
+
     def test_fetch_crawls_missing_pages_and_resumes_after_the_slice
       stub_manifest("bsb00078189")
       [1, 79, 80].each { |page| stub_page("bsb00078189", page) }
