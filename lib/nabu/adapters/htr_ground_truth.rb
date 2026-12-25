@@ -60,9 +60,10 @@ module Nabu
       # One zip of a deposit: its files-API URL, the workdir subdirectory
       # it lands in (nil = the workdir), the member filter (the path inside
       # the zip, the single top directory removed) and the pinned sha256
-      # of its central directory (nil = unpinned).
-      ZipSpec = Data.define(:url, :subdir, :select, :directory_sha256) do
-        def initialize(url:, select:, subdir: nil, directory_sha256: nil)
+      # of its central directory (nil = unpinned); coalesce: read each run
+      # of adjacent kept members with one Range request (ZipRangeFetch).
+      ZipSpec = Data.define(:url, :subdir, :select, :directory_sha256, :coalesce) do
+        def initialize(url:, select:, subdir: nil, directory_sha256: nil, coalesce: false)
           super
         end
       end
@@ -177,7 +178,8 @@ module Nabu
         fetches = zips.map do |zip|
           dir = zip.subdir ? File.join(workdir, zip.subdir) : workdir
           fetch = @range_fetch.call(url: zip.url, dir: dir, attic_dir: File.join(dir, ATTIC_DIRNAME),
-                                    select: zip.select, http: self.class.zenodo_http, progress: progress)
+                                    select: zip.select, http: self.class.zenodo_http, progress: progress,
+                                    coalesce: zip.coalesce)
           fetch.prepare!
           verify_directory!(zip, fetch.result.sha)
           fetch

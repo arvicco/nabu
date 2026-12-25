@@ -108,6 +108,35 @@ class ZipRangeFetchTest < Minitest::Test
     end
   end
 
+  # Coalescing (opt-in): kept members that lie back to back in the archive
+  # are read with ONE Range request per run — LICENSE.md alone (build_media.py
+  # follows it, excluded), then the five dataset members in a row — and an
+  # excluded member's bytes are still never requested.
+  def test_coalescing_reads_each_run_of_adjacent_kept_members_in_one_request
+    stub_ranged
+    Dir.mktmpdir do |dir|
+      result = sync(dir, coalesce: true)
+      assert_equal 6, result.kept
+      assert_equal 3 + 2, @ranges.size, "size probe, tail, directory, then one read per run of adjacent members"
+      tsinghua = JSON.parse(File.read(File.join(dir, "dataset/tsinghua/transcription.json")))
+      assert_equal "tsinghua", tsinghua["witness_id"]
+      entries = Nabu::ZipReader.new(ZIP).entries.reject { |entry| entry.name.end_with?("/") }
+      entries.reject { |entry| KEEP.call(entry.name.sub(%r{\A[^/]+/}, "")) }.each do |entry|
+        data_start = entry.local_header_offset + 30
+        refute(@ranges.any? { |first, last| first <= data_start + 1 && last >= data_start + entry.compressed_size - 1 },
+               "#{entry.name}'s bytes were requested")
+      end
+    end
+  end
+
+  def test_a_coalesced_run_is_cut_at_the_byte_cap
+    stub_ranged
+    Dir.mktmpdir do |dir|
+      result = sync(dir, coalesce: true, coalesce_max_bytes: 1)
+      assert_equal 3 + result.kept, @ranges.size, "a cap below any member reads one member per request"
+    end
+  end
+
   def test_progress_names_the_members_read_so_far
     stub_ranged
     lines = []
