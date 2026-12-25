@@ -1081,3 +1081,20 @@ sources:
     # translations keep their own codes. Tier certain: the source is the
     # variety's own named consumer.
     lzh: { lect: "zho/kanbun", tier: certain }
+
+# ── The dictionary-SHELF grain (2026-12-25): per-shelf rows keyed by the
+# dictionary slug, for a source whose shelves of ONE code are different
+# lects. A shelf row outranks its source's row (Nabu::Lects#shelf_resolution,
+# read by Store::DictionaryStats). Same row shape as above.
+shelves:
+  jenner-preangkorian:
+    # Jenner's "A Dictionary of Pre-Angkorian Khmer" (Pacific Linguistics
+    # 597, 2009) is by its title the lexicon of the pre-Angkorian
+    # inscriptions; the registry's okz:pre stage [611, 802] names this book
+    # as its consumer. Tier certain: the book's own scope is the stage.
+    okz: { lect: "okz:pre", tier: certain }
+  jenner-angkorian:
+    # Jenner's "A Dictionary of Angkorian Khmer" (Pacific Linguistics 598,
+    # 2009): the Angkorian inscriptions, the registry's okz:ang stage
+    # [802, 1431], which names this book as its consumer. Tier certain.
+    okz: { lect: "okz:ang", tier: certain }

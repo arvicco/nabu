@@ -9,9 +9,10 @@ module Nabu
     # cards, the site desks) answers from the GROUP without scanning the
     # entries (the desk-commands law: cards touch only precompiled data).
     #
-    # Resolution runs the registry's own ladder (per-source override >
-    # codemap > identity) and then requires the resolved id to be a node
-    # the registry actually defines: a code the registry cannot place
+    # Resolution runs the registry's own ladder (per-shelf override >
+    # per-source override > codemap > identity) and then requires the
+    # resolved id to be a node the registry actually defines: a code the
+    # registry cannot place
     # (oracc's akk-x-* periods before their mint) stays NULL — the
     # censused-UNRESOLVED posture, honest and never silently invented.
     # No registry at all (a clone without the nabu-lects module) writes
@@ -83,7 +84,7 @@ module Nabu
                .map do |dict|
                  { dictionary_id: dict[:dictionary_id], slug: dict[:slug],
                    source_id: dict[:source_id], language: dict[:language],
-                   lect: resolved_node(lects, dict[:language], dict[:source_slug]),
+                   lect: resolved_node(lects, dict[:language], dict[:source_slug], dict[:slug]),
                    entries: counts.fetch(dict[:dictionary_id], 0) }
                end
         stamp_shelf_stages!(catalog, rows, lects, dictionaries, shelf_dates)
@@ -92,11 +93,13 @@ module Nabu
       end
 
       # The resolved id only counts when the registry DEFINES it (an
-      # identity resolution of an unregistered code is not a node).
-      def resolved_node(lects, language, source_slug)
+      # identity resolution of an unregistered code is not a node). A shelf
+      # row of the overrides file (shelves:, keyed by dictionary slug)
+      # outranks the source's row (Nabu::Lects#shelf_resolution).
+      def resolved_node(lects, language, source_slug, shelf_slug)
         return nil unless lects
 
-        id = lects.resolve(language, source: source_slug)
+        id = lects.shelf_resolution(language, shelf: shelf_slug, source: source_slug).id
         lects.lect(id) ? id : nil
       end
 

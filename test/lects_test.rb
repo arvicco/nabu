@@ -230,6 +230,30 @@ class LectsTest < Minitest::Test
     assert_equal "san", lects.resolve("san", source: "mw"), "other Sanskrit shelves stay bare san"
   end
 
+  # The dictionary-shelf grain (shelves: in the overrides file): a source
+  # whose shelves of ONE code are different stages names each shelf.
+  def test_shelf_resolution_reads_the_shelf_row_before_the_source
+    resolution = lects.shelf_resolution("okz", shelf: "jenner-preangkorian", source: "jenner-khmer")
+    assert_equal ["okz:pre", "override:jenner-preangkorian"], [resolution.id, resolution.basis]
+    assert_equal "okz:ang", lects.shelf_resolution("okz", shelf: "jenner-angkorian", source: "jenner-khmer").id
+    assert_equal "zho:lhan", lects.shelf_resolution("zho", shelf: "late-han-transcriptions",
+                                                           source: "late-han-transcriptions").id,
+                 "a shelf without its own row falls through to the source row"
+    assert_equal "okz", Nabu::Lects.load(FIXTURES).shelf_resolution("okz", shelf: "jenner-angkorian",
+                                                                           source: "jenner-khmer").id,
+                 "no overrides file, no shelf row"
+  end
+
+  def test_shelf_rows_merge_across_the_overlay_pair
+    Dir.mktmpdir do |dir|
+      local = File.join(dir, "lect_overrides.yml")
+      File.write(local, "shelves:\n  jenner-angkorian:\n    okz: okz\n")
+      merged = Nabu::Lects.load(FIXTURES, overrides_path: [LECT_OVERRIDES_PATH, local])
+      assert_equal "okz", merged.shelf_resolution("okz", shelf: "jenner-angkorian", source: "jenner-khmer").id
+      assert_equal "okz:pre", merged.shelf_resolution("okz", shelf: "jenner-preangkorian", source: "jenner-khmer").id
+    end
+  end
+
   def test_resolve_without_an_overrides_path_never_applies_any_override
     bare = Nabu::Lects.load(FIXTURES)
     assert_equal "lat/vul", bare.resolve("la-vul", source: "derom"),

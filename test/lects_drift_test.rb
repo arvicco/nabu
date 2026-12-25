@@ -76,6 +76,19 @@ class LectsDriftTest < Minitest::Test
     end
   end
 
+  # The shelf grain (shelves:, keyed by dictionary slug) is held to the same
+  # law: every target a node the registry defines.
+  def test_every_shelf_override_target_is_a_registry_node
+    shelves = YAML.safe_load_file(LECT_OVERRIDES_PATH).fetch("shelves", {})
+    refute_empty shelves
+    shelves.each do |shelf, rows|
+      rows.each_key do |code|
+        id = lects.shelf_resolution(code, shelf: shelf).id
+        refute_nil lects.lect(id), "shelf #{shelf}: #{code} → #{id} is not a registry node"
+      end
+    end
+  end
+
   # The surface-script claim rides the same override grain as the ~latn
   # rows: tipitaka.lk holds its Pāli in Sinhala letters (the Buddha
   # Jayanti print), so the source's pli resolves to pli~sinh — a script
