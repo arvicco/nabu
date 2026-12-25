@@ -1,4 +1,4 @@
-koenigsfelden:   # 02-sources row 730
+koenigsfelden:   # 02-sources row 733
   adapter: Nabu::Adapters::Koenigsfelden
   adopted: "2026-12-25"
   # romance: the Latin charters (the Latin-to-vernacular continuum);
