@@ -5,6 +5,7 @@ require "time"
 
 require_relative "../errors"
 require_relative "../eta"
+require_relative "../paced_crawl"
 require_relative "../store/stage_timings"
 
 module Nabu
@@ -448,13 +449,21 @@ module Nabu
       end
 
       # A crawl: per lane, remaining × the per-item pace of its last slice
-      # (elapsed / requests), else × its declared delay. +lanes+: [{name:,
-      # remaining:, elapsed:, requests:, delay:}]. No lane with a known
-      # remaining = no price (it always asks).
+      # (elapsed / requests), else × its declared delay — a lane never
+      # sliced counts its remaining from its held list (+listed+), so a
+      # read of known size is priced pages × delay. +lanes+: [{name:,
+      # remaining:, elapsed:, requests:, delay:, listed:, unlisted:}]. No
+      # lane with a known remaining = no price (it always asks).
       def crawl(slug:, lanes:)
         known = lanes.reject { |lane| lane[:remaining].nil? }
         if known.empty?
-          return Price.new(seconds: nil, note: "crawl: no lane's remaining is on record — asked whatever its size",
+          note = if lanes.any? && lanes.all? { |lane| lane[:unlisted] }
+                   "crawl: its list is not held: a start fetches it first (one request) and prices it — " \
+                     "no price until then"
+                 else
+                   "crawl: no lane's remaining is on record — asked whatever its size"
+                 end
+          return Price.new(seconds: nil, note: note,
                            changes: { "note" => "fetches into canonical/#{slug}; nothing loads by itself" })
         end
 
@@ -462,6 +471,7 @@ module Nabu
           pace = lane[:requests].to_i.positive? ? lane[:elapsed].to_f / lane[:requests] : nil
           per = pace || lane[:delay].to_f
           words = pace ? "#{format('%.2f', pace)} s/item (its last slice)" : "#{format('%g', per)} s declared delay"
+          words += " (the held list)" if lane[:listed]
           [lane[:remaining] * per, "#{lane[:name]} #{commas(lane[:remaining])} × #{words}"]
         end
         unknown = lanes.size - known.size
@@ -693,20 +703,34 @@ module Nabu
           catalog&.disconnect
         end
 
-        # The crawl lanes' last slices, from the crawl ledgers alone.
+        # The crawl lanes' last slices, from the crawl ledgers; a lane with
+        # no slice on record is counted from its held list, read offline
+        # (+listed+: the remaining is the list's ids neither held nor
+        # ledgered). A lane holding no list whose adapter fetches one at
+        # crawl start is +unlisted+ (the start fetches it, then prices it).
         def default_lanes(slug)
           entry = @registry[slug] or return []
           adapter = entry.build_adapter
           return [] unless adapter.respond_to?(:paced_crawls)
 
+          seeds = Nabu::PacedCrawl.seeds_census?(adapter)
           adapter.paced_crawls(File.join(@config.canonical_dir, slug)).map do |name, engine|
             slice = engine.last_slice
             slice = {} unless slice.is_a?(Hash)
-            { name: name.to_s, remaining: slice.dig("remaining", "after"), elapsed: slice["elapsed"],
-              requests: slice["requests"], delay: engine.spec.delay }
+            lane = { name: name.to_s, remaining: slice.dig("remaining", "after"), elapsed: slice["elapsed"],
+                     requests: slice["requests"], delay: engine.spec.delay }
+            lane[:remaining].nil? ? lane.merge(listed_remaining(engine, seeds)) : lane
           end
         rescue Nabu::Error, JSON::ParserError
           []
+        end
+
+        def listed_remaining(engine, seeds)
+          return { unlisted: seeds } if engine.universe_empty?
+
+          { remaining: engine.diagnose.remaining_count, listed: true, elapsed: nil, requests: nil }
+        rescue SystemCallError
+          { unlisted: seeds }
         end
 
         def default_census(kind, _scope)

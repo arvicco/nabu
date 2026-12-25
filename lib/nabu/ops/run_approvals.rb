@@ -670,7 +670,8 @@ module Nabu
       def self.on_yes(kind, scope)
         start = case kind
                 when "load" then "`sync #{scope} --parse-only`"
-                when "crawl" then "the crawl of #{scope} at its declared pace"
+                when "crawl"
+                  "the crawl of #{scope} at its declared pace (it fetches its list of pages first when none is held)"
                 else "`#{kind} #{scope}`"
                 end
         "starts at once: #{start}; the log path is printed; the alarm rings when it ends"
