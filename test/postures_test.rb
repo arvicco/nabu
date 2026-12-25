@@ -237,8 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 425, lect.size,
-    assert_equal 415, lect.size,
+    assert_equal 426, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -1059,8 +1058,7 @@ class PosturesTest < Minitest::Test
     # neopunic-jongeling joins pending on a Neo-Punic stage under xpu: 1→2.
     # e-ndp joins dates (bare lat staged by each register's span): 62→63.
     # castilian-htr joins identity (osp, Old Castilian manuscripts and an incunable): 291→292.
-    assert_equal({ "dates" => 67, "codemap" => 61, "identity" => 294, "pending" => 3 }, by_posture)
     # oedt joins identity (ang, the Old English dependency treebank): 291→292.
-    assert_equal({ "dates" => 62, "codemap" => 60, "identity" => 292, "pending" => 1 }, by_posture)
+    assert_equal({ "dates" => 67, "codemap" => 61, "identity" => 295, "pending" => 3 }, by_posture)
   end
 end
