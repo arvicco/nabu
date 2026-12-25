@@ -142,6 +142,61 @@ module Nabu
       raise Error.new("command not found: #{argv.first} (#{e.message})", status: nil, stderr: "")
     end
 
+    # A long-lived child for the length of the block (the scenario runner's
+    # front-end server): +argv+ runs in its own process group with stdout
+    # and stderr merged; the block receives a Background session to read
+    # its lines with a wait, and when the block ends — normally or by an
+    # exception — the group is sent TERM and then KILL. Returns the block's
+    # value; only a program that cannot be spawned raises.
+    def self.background(*argv, env: {}, chdir: nil)
+      raise ArgumentError, "Shell.background requires a command" if argv.empty?
+      raise ArgumentError, "Shell.background requires a block" unless block_given?
+
+      opts = { pgroup: true }
+      opts[:chdir] = chdir if chdir
+      Open3.popen2e(forced_env(argv).merge(env), *argv, **opts) do |stdin, out, waiter|
+        stdin.close
+        session = Background.new(out: out, pid: waiter.pid)
+        begin
+          yield session
+        ensure
+          kill_group(waiter) if waiter.alive?
+          session.close
+        end
+      end
+    rescue Errno::ENOENT => e
+      raise Error.new("command not found: #{argv.first} (#{e.message})", status: nil, stderr: "")
+    end
+
+    # The reading end of a background child: its merged output, drained
+    # line by line on a thread (so the child never blocks on a full pipe).
+    class Background
+      attr_reader :pid
+
+      def initialize(out:, pid:)
+        @pid = pid
+        @out = out
+        @lines = Queue.new
+        @reader = Thread.new do
+          out.each_line { |line| @lines << line.dup.force_encoding(Encoding::UTF_8).scrub("�").chomp }
+        rescue IOError
+          nil # closed under us at the stop
+        ensure
+          @lines.close
+        end
+      end
+
+      # The next line, or nil when none arrives within +within+ seconds or
+      # the child has ended.
+      def read_line(within:)
+        @lines.pop(timeout: within)
+      end
+
+      def close
+        @reader.join(KILL_GRACE_S) || @out.close
+      end
+    end
+
     def self.kill_group(waiter)
       %w[TERM KILL].each do |signal|
         Process.kill(signal, -waiter.pid)

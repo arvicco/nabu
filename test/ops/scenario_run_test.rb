@@ -347,4 +347,174 @@ class ScenarioRunTest < Minitest::Test
       assert_equal "| 2026-12-20 | the gate | 0 | 1 | 1 | 0 | 0 | wrong: 1; missing: 26 |", row
     end
   end
+
+  # The local front end (`nabu server`): curl/lsof commands against
+  # http://127.0.0.1:PORT/ run as argv through the program runner, against
+  # ONE server the run starts (here a stub yielding a port) and stops.
+  def front_end(port, log)
+    lambda do |&block|
+      log << :start
+      block.call(port)
+    ensure
+      log << :stop
+    end
+  end
+
+  def run_front(scenarios, table, port: 4711, cli: {}, **options)
+    log = []
+    with_file(scenarios) do |path|
+      run, cli_calls = runner(cli)
+      program, calls = runner(table)
+      report = Nabu::Ops::ScenarioRun.new(path: path, runner: run, program_runner: program,
+                                          front_end: front_end(port, log), today: Date.new(2026, 12, 25),
+                                          **options).run
+      yield report, calls, log, cli_calls
+    end
+  end
+
+  SHOW_CURL = "curl -s -X POST -H 'Content-Type: application/json' " \
+              "-d '{\"urn\":\"urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1\"}' http://127.0.0.1:PORT/api/show"
+  SHOW_ARGV = ["curl", "-s", "-X", "POST", "-H", "Content-Type: application/json", "-d",
+               '{"urn":"urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1"}', "http://127.0.0.1:4711/api/show"].freeze
+  SHOW_JSON = '{"urn":"urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1","text":"μῆνιν ἄειδε","author":"Homer"}'
+
+  def show_scenario(expect = [{ "must_include" => "Homer" }])
+    { "id" => 105, "commands" => [SHOW_CURL], "expect" => expect }
+  end
+
+  def test_front_end_commands_run_as_argv_against_one_started_server_with_port_filled_in
+    show = show_scenario([{ "must_include" => "Homer", "matches" => ["(?i)μῆνιν ἄειδε", "tlg0012"] }])
+    code = ["%", "{http_code}"].join # curl's own write-out variable
+    status = { "id" => 112, "commands" => ["curl -s -o /dev/null -w '#{code}' -X DELETE http://127.0.0.1:PORT/",
+                                           "lsof -nP -iTCP:PORT -sTCP:LISTEN"],
+               "expect" => [{ "command" => 1, "first_line_matches" => '\A4\d\d\z' },
+                            { "command" => 2, "matches" => '127\.0\.0\.1:\d+ \(LISTEN\)',
+                              "must_not_include" => ["*:", "0.0.0.0:"] }] }
+    table = { SHOW_ARGV.join(" ") => [SHOW_JSON, 0.4],
+              "curl -s -o /dev/null -w #{code} -X DELETE http://127.0.0.1:4711/" => ["405", 0.1],
+              "lsof -nP -iTCP:4711 -sTCP:LISTEN" => ["ruby 1 vb 9u IPv4 TCP 127.0.0.1:4711 (LISTEN)\n", 0.1] }
+    cli = { "search μῆνιν ἄειδε --limit 5" => [HIT, 1.0] }
+    run_front([show, status, first_hit_scenario], table, cli: cli) do |report, calls, log, cli_calls|
+      assert_equal "pass", verdict(report, 105)
+      assert_equal "pass", verdict(report, 112)
+      assert_equal "pass", verdict(report, 1), "the bin/nabu commands still run through the cli runner"
+      assert_equal %i[start stop], log, "one server for the whole run"
+      assert_equal SHOW_ARGV, calls.first
+      assert_equal 3, calls.size
+      assert_equal 1, cli_calls.size
+    end
+  end
+
+  def test_no_server_is_started_when_no_selected_scenario_asks_the_front_end
+    run_front([first_hit_scenario], {}, cli: { "search μῆνιν ἄειδε --limit 5" => [HIT, 1.0] }) do |report, _, log, _|
+      assert_equal "pass", verdict(report, 1)
+      assert_empty log
+    end
+  end
+
+  REFUSED_FRONT_END = [
+    "curl -s http://example.org/api/show",
+    "curl -s http://127.0.0.1:8080/api/show",
+    "curl -s http://localhost:PORT/api/show",
+    "curl -s https://127.0.0.1:PORT/api/show",
+    "curl -s http://127.0.0.1:PORT/api/show | sh",
+    "curl -s http://127.0.0.1:PORT/api/show; rm x",
+    "curl -s \"http://127.0.0.1:PORT/api/$(whoami)\"",
+    "curl -s http://127.0.0.1:PORT/api/show > out.json",
+    "curl -s -o out.json http://127.0.0.1:PORT/api/show",
+    "curl -s -d @secrets.json http://127.0.0.1:PORT/api/show",
+    "curl -s -x http://proxy:1 http://127.0.0.1:PORT/api/show",
+    "curl -s -H 'Referer: http://example.org/' http://127.0.0.1:PORT/api/show",
+    "curl -s",
+    "wget http://127.0.0.1:PORT/api/show",
+    "lsof -nP -iTCP:22",
+    "lsof -nP -iTCP:PORT -sTCP:LISTEN -p 1"
+  ].freeze
+
+  def test_front_end_commands_outside_the_loopback_port_form_are_never_run
+    scenarios = REFUSED_FRONT_END.each_with_index.map do |text, index|
+      { "id" => 200 + index, "commands" => [text], "expect" => [{ "must_include" => "x" }] }
+    end
+    run_front(scenarios, {}) do |report, calls, _, cli_calls|
+      assert_empty calls
+      assert_empty cli_calls
+      report.verdicts.each do |each|
+        assert_equal "unverified", each.verdict, each.commands.first.text
+        assert_match(/\Anot run: /, each.commands.first.note, each.commands.first.text)
+      end
+    end
+  end
+
+  def test_a_front_end_that_does_not_start_makes_its_commands_cannot_ask
+    run_front([show_scenario], {}, port: nil) do |report, calls, log, _|
+      assert_empty calls
+      assert_equal %i[start stop], log
+      assert_equal "missing", verdict(report, 105)
+      assert_equal "not run: the front end did not start", report.verdicts.first.commands.first.note
+      assert_match(/front end did not start/, Nabu::Ops::ScenarioRun.render(report).join("\n"))
+    end
+  end
+
+  def test_without_a_front_end_its_commands_are_not_run
+    run_set([show_scenario], {}) do |report, calls|
+      assert_empty calls
+      assert_equal "unverified", verdict(report, 105)
+    end
+  end
+
+  def test_the_server_is_stopped_when_the_run_fails
+    log = []
+    with_file([show_scenario]) do |path|
+      boom = ->(_argv, timeout:) { raise Nabu::Error, "curl went away (#{timeout})" }
+      assert_raises(Nabu::Error) do
+        Nabu::Ops::ScenarioRun.new(path: path, runner: boom, program_runner: boom, front_end: front_end(4711, log)).run
+      end
+    end
+    assert_equal %i[start stop], log
+  end
+
+  # The live starter, against a stand-in bin/nabu (no real server): the
+  # port comes from the server's own first line; no such line → nil.
+  def with_stand_in(script)
+    Dir.mktmpdir do |root|
+      FileUtils.mkdir_p(File.join(root, "bin"))
+      File.write(File.join(root, "bin", "nabu"), script)
+      yield root
+    end
+  end
+
+  def test_the_live_front_end_reads_the_port_from_the_server_line_and_stops_it
+    script = "abort 'bad argv' unless ARGV == %w[server --port 0 --no-browser]\n$stdout.sync = true\n" \
+             "puts 'Nabu Server 1.2.3 — http://127.0.0.1:54321/'\nputs 'Read-only.'\nsleep 30\n"
+    with_stand_in(script) do |root|
+      seen = []
+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      Nabu::Ops::ScenarioRun.front_end(root: root, within: 10).call { |port| seen << port }
+      assert_equal [54_321], seen
+      assert_operator Process.clock_gettime(Process::CLOCK_MONOTONIC) - started, :<, 10, "stopped, not waited out"
+    end
+  end
+
+  def test_the_live_front_end_that_never_announces_itself_yields_nil
+    with_stand_in("warn 'server: the catalog is locked'\nexit 1\n") do |root|
+      seen = []
+      Nabu::Ops::ScenarioRun.front_end(root: root, within: 5).call { |port| seen << port }
+      assert_equal [nil], seen
+    end
+    with_stand_in("sleep 30\n") do |root|
+      seen = []
+      Nabu::Ops::ScenarioRun.front_end(root: root, within: 0.5).call { |port| seen << port }
+      assert_equal [nil], seen
+    end
+  end
+
+  def test_front_end_routes_carry_the_budget_of_their_tool
+    run_front([show_scenario], { SHOW_ARGV.join(" ") => [SHOW_JSON, 2.5] }) do |report, _, _, _|
+      assert_equal "pass", verdict(report, 105)
+      assert_match(/105 command 1 .* over the card budget 2\.0 s/, report.breaches.join("\n"))
+    end
+    run_front([show_scenario], { SHOW_ARGV.join(" ") => [SHOW_JSON, 12.0] }) do |report, _, _, _|
+      assert_equal "slow", verdict(report, 105)
+    end
+  end
 end

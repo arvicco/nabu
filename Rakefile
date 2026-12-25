@@ -1267,6 +1267,9 @@ end
 # overrides the default path, and an absent file skips. SCENARIOS_OUT (a
 # directory, or a file path) writes the dated tally; SCENARIOS_GATE names
 # the gate in its board row; SCENARIOS_TIMEOUT sets the per-command kill.
+# Scenarios that ask the local front end (curl/lsof at
+# http://127.0.0.1:PORT/) run against one `bin/nabu server --port 0
+# --no-browser` the task starts for the run and stops at its end.
 # Exit 1 when a scenario recorded as passing no longer passes.
 namespace :scenarios do
   desc "Gate instrument: run the task scenarios against the live library and print the tally " \
@@ -1279,7 +1282,9 @@ namespace :scenarios do
     timeout = Float(ENV.fetch("SCENARIOS_TIMEOUT", Nabu::Ops::ScenarioRun::TIMEOUT_S))
     report = Nabu::Ops::ScenarioRun.new(
       path: path, ids: ids, timeout: timeout, progress: ->(line) { puts line },
-      runner: Nabu::Ops::ScenarioRun.cli_runner(root: __dir__)
+      runner: Nabu::Ops::ScenarioRun.cli_runner(root: __dir__),
+      program_runner: Nabu::Ops::ScenarioRun.program_runner(root: __dir__),
+      front_end: Nabu::Ops::ScenarioRun.front_end(root: __dir__)
     ).run
     Nabu::Ops::ScenarioRun.render(report).each { |line| puts line }
     next if report.skipped
