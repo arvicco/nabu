@@ -643,6 +643,31 @@ class DerivationFingerprintTest < Minitest::Test
     end
   end
 
+  # The lemma-key registry and fold (lemma_keys.rb) shape only
+  # passage_lemmas rows: an edit to it re-derives the index, never a
+  # catalog stamp.
+  def test_the_lemma_key_registry_is_index_core
+    assert_includes Nabu::DerivationFingerprint::INDEX_FILES, "lemma_keys.rb"
+    before_parser = computer.for_source(entry).parser_digest
+    before_index = Nabu::DerivationFingerprint.index_core_digest
+    with_changed_index_file("lemma_keys.rb") do
+      refute_equal before_index, Nabu::DerivationFingerprint.index_core_digest
+      assert_equal before_parser, computer(fresh: true).for_source(entry).parser_digest
+    end
+  end
+
+  # A lemma layer's projection reads its layer's own read seam (the Pāli
+  # layer: adapters/pali_lemma_layer.rb): every file the layer registry
+  # requires is index code, so an edit to a seam re-derives the index.
+  def test_the_lemma_layers_read_seams_are_covered_by_the_index_digest
+    files = Nabu::DerivationFingerprint.index_files
+    assert(files.any? { |file| file.end_with?("adapters/pali_lemma_layer.rb") })
+    before_index = Nabu::DerivationFingerprint.index_core_digest
+    with_changed_index_file("pali_lemma_layer.rb") do
+      refute_equal before_index, Nabu::DerivationFingerprint.index_core_digest
+    end
+  end
+
   # Read-only gauge code (fts_structure.rb) derives nothing on either side
   # — plain exclusion, no covering digest owed.
   def test_the_structure_gauge_is_plainly_excluded
