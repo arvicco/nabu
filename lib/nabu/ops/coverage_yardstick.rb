@@ -6,6 +6,7 @@ require "fileutils"
 require "json"
 require "yaml"
 require_relative "../lects"
+require_relative "../query/dictionary_pointers"
 
 module Nabu
   module Ops
@@ -59,6 +60,15 @@ module Nabu
     # (named, not counted: the stage's share sits inside the anchor's
     # bulk).
     #
+    # == A dictionary filed under another code
+    #
+    # A held language with no dictionary of its own that a dictionary filed
+    # under another code answers for (config/dictionary_pointers.yml — the
+    # Ebla glossary, which Oracc tags Early Akkadian, for Eblaite) is not
+    # listed as text without a dictionary: it has its own list, which names
+    # the dictionary. Its entry count stays zero — the dictionary is
+    # counted under the code it is filed under.
+    #
     # Gold and silver lemmas are distinct lemmas per catalog code and grade,
     # summed over the codes placed on one language (two codes of one
     # language may count a lemma twice).
@@ -86,7 +96,9 @@ module Nabu
       STATUS_WORDS = { held: "held as text", dictionary_only: "dictionary only", nothing: "nothing held" }.freeze
 
       Language = Data.define(:iso, :name, :type, :codes, :passages, :documents, :entries, :gold, :silver,
-                             :earliest, :latest) do
+                             :earliest, :latest, :pointed) do
+        def initialize(pointed: [], **) = super
+
         def status
           return :held if passages.positive?
 
@@ -103,11 +115,14 @@ module Nabu
         def list(kind)
           case kind
           when :held, :dictionary_only, :nothing then historical.select { |row| row.status == kind }
-          when :text_only then historical.select { |row| row.status == :held && row.entries.zero? }
+          when :text_only then historical.select { |row| text_without_dictionary?(row) && row.pointed.empty? }
+          when :pointed then historical.select { |row| text_without_dictionary?(row) && row.pointed.any? }
           when :small then historical.select { |row| row.status == :held && row.passages < SMALL }
           else raise ArgumentError, "unknown list #{kind}"
           end
         end
+
+        def text_without_dictionary?(row) = row.status == :held && row.entries.zero?
       end
 
       Run = Data.define(:path, :summary, :previous_date)
@@ -128,11 +143,13 @@ module Nabu
         end
       end
 
-      def initialize(catalog:, iso_path:, lects: nil, stage_isos: {}, today: Date.today)
+      def initialize(catalog:, iso_path:, lects: nil, stage_isos: {}, today: Date.today,
+                     pointers: Nabu::Query::DictionaryPointers.default)
         @catalog = catalog
         @iso_path = iso_path
         @lects = lects
         @stage_isos = stage_isos
+        @pointers = pointers
         @today = today
       end
 
@@ -256,7 +273,16 @@ module Nabu
         Language.new(iso: iso, name: row[:name], type: row[:type], codes: codes.keys.sort,
                      passages: sums[:passages], documents: sums[:documents], entries: sums[:entries],
                      gold: sums[:gold], silver: sums[:silver],
-                     earliest: sums[:centuries].min, latest: sums[:centuries].max)
+                     earliest: sums[:centuries].min, latest: sums[:centuries].max,
+                     pointed: pointed(iso))
+      end
+
+      # The dictionaries filed under another code that answer for +iso+
+      # (config/dictionary_pointers.yml), "slug (n entries)" each.
+      def pointed(iso)
+        return [] unless @pointers
+
+        @pointers.targets(@catalog, iso).map { |target| "#{target.slug} (#{number(target.entries)} entries)" }
       end
 
       # {iso => sums}: one pass over each derived table's rows.
@@ -528,6 +554,11 @@ module Nabu
           out << "" << "## #{title} (#{rows.size})" << ""
           out << rows.map { |row| "#{row.iso} #{row.name} (#{number(row.passages)} / #{number(row.entries)})" }
                      .join(" · ")
+        end
+        pointed = result.list(:pointed)
+        out << "" << "## Text, dictionary filed under another code (#{pointed.size})" << ""
+        pointed.each do |row|
+          out << "- #{row.iso} #{row.name} (#{number(row.passages)}) → #{row.pointed.join(', ')}"
         end
         out << "" << "## Held under a parent code (#{result.under_parent.size})" << ""
         result.under_parent.each do |row|

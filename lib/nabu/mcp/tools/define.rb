@@ -125,6 +125,11 @@ module Nabu
         return define_root(catalog, root, args) if root
 
         if lang && (langs = define_langs).any? && !langs.include?(lang)
+          # A language served by a dictionary filed under another code
+          # (config/dictionary_pointers.yml) is pointed to it.
+          pointer = Nabu::Query::DictionaryPointers.default.line(catalog, lang, open_with: "dictionary=")
+          raise InvalidArguments, pointer if pointer
+
           raise InvalidArguments, "lang must be one of #{langs.join(', ')} " \
                                   "(the dictionary shelves this catalog holds)"
         end

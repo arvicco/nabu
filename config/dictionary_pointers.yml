@@ -1,0 +1,29 @@
+# Dictionary pointers: a language that holds no dictionary of its own,
+# whose reader is served by a dictionary the library files under ANOTHER
+# code because upstream tags it so (Query::DictionaryPointers). Where a
+# reader meets "no dictionary for this language" — `define --lang`, the
+# MCP nabu_define `lang`, the language card, the coverage yardstick's
+# "text, no dictionary" list — the pointer names the dictionary instead.
+#
+# A pointer never moves a dictionary: the dictionary stays under the code
+# upstream gives it, and its lect is untouched. A target the catalog does
+# not hold is skipped at lookup (the pointer then says nothing).
+#
+# Each entry: the language code the reader asks with → the dictionary
+# slugs that answer for it, and one line saying why they are filed
+# elsewhere (shown to the reader).
+pointers:
+  xeb:
+    name: Eblaite
+    dictionaries: [oracc-dcclt-ebla-akk-x-earakk]
+    # Ruled 2026-12-25: the glossary of the Ebla lexical lists (DCCLT,
+    # Oracc) carries Oracc's own tag for Early Akkadian (akk-x-earakk),
+    # links to the Akkadian glossary, and the registry maps it to the
+    # early Akkadian stage; nothing upstream calls it Eblaite, and the
+    # classification of Eblaite (an East Semitic language beside Akkadian,
+    # or a form of early Akkadian) is disputed. The library follows the
+    # upstream tag and points the Eblaite reader to it. No open Eblaite
+    # dictionary exists (checked 2026-12-24).
+    note: >-
+      the Ebla lexical lists' glossary is filed under Early Akkadian
+      (akk-x-earakk), as Oracc tags it

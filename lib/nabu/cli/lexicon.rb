@@ -323,6 +323,11 @@ module Nabu
         @shelf_summary += "; entry facets #{facets.map { |name, pattern| "#{name}=#{pattern}" }.join(', ')}"
       end
       if options[:lang] && !Nabu::Query::DictionaryLanguage.held?(catalog, options[:lang], shelf_langs)
+        # A language served by a dictionary filed under another code
+        # (config/dictionary_pointers.yml) is pointed to it.
+        pointer = Nabu::Query::DictionaryPointers.default.line(catalog, options[:lang])
+        raise Thor::Error, "define: #{pointer}" if pointer
+
         raise Thor::Error, "define: --lang must name a language the shelf can answer " \
                            "(#{shelf_langs.join(', ')}; spelling variants and entry-level " \
                            "languages fold)"
