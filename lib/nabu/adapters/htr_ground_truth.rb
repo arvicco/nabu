@@ -61,15 +61,20 @@ module Nabu
       # it lands in (nil = the workdir), the member filter (the path inside
       # the zip, the single top directory removed) and the pinned sha256
       # of its central directory (nil = unpinned); coalesce: read each run
-      # of adjacent kept members with one Range request (ZipRangeFetch).
-      ZipSpec = Data.define(:url, :subdir, :select, :directory_sha256, :coalesce) do
-        def initialize(url:, select:, subdir: nil, directory_sha256: nil, coalesce: false)
+      # of adjacent kept members with one Range request (ZipRangeFetch);
+      # pace_seconds: the least time between two of its requests.
+      ZipSpec = Data.define(:url, :subdir, :select, :directory_sha256, :coalesce, :pace_seconds) do
+        def initialize(url:, select:, subdir: nil, directory_sha256: nil, coalesce: false, pace_seconds: 0)
           super
         end
       end
 
       # The connection for Zenodo's files API: ZipRangeFetch's timeouts and
       # certificate store, with the house agent string.
+      # Seconds between two requests to Zenodo, which answers bursts from one
+      # address as "unusual traffic" (403 with a challenge).
+      ZENODO_PACE_SECONDS = 10
+
       def self.zenodo_http
         @zenodo_http ||= Faraday.new(
           ssl: { verify: true, cert_store: Nabu::ZipFetch.extra_cert_store },
@@ -179,7 +184,7 @@ module Nabu
           dir = zip.subdir ? File.join(workdir, zip.subdir) : workdir
           fetch = @range_fetch.call(url: zip.url, dir: dir, attic_dir: File.join(dir, ATTIC_DIRNAME),
                                     select: zip.select, http: self.class.zenodo_http, progress: progress,
-                                    coalesce: zip.coalesce)
+                                    coalesce: zip.coalesce, pace_seconds: zip.pace_seconds)
           fetch.prepare!
           verify_directory!(zip, fetch.result.sha)
           fetch

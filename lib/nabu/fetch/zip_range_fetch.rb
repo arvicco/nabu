@@ -60,6 +60,11 @@ module Nabu
   # while the next kept member's local header begins exactly where the
   # previous member's span ends (so no excluded byte is ever requested)
   # and while the run's span stays within coalesce_max_bytes.
+  #
+  # == Pacing (opt-in, pace_seconds:)
+  #
+  # A host that answers a burst of requests as unusual traffic (Zenodo)
+  # gets at least pace_seconds between the starts of two reads.
   class ZipRangeFetch
     class Error < Nabu::Error; end
 
@@ -118,7 +123,7 @@ module Nabu
 
     def initialize(url:, dir:, attic_dir:, select:, http: self.class.default_http, progress: nil,
                    progress_every: PROGRESS_EVERY, sleeper: SLEEPER, clock: CLOCK,
-                   coalesce: false, coalesce_max_bytes: COALESCE_MAX_BYTES)
+                   coalesce: false, coalesce_max_bytes: COALESCE_MAX_BYTES, pace_seconds: 0)
       @url = url
       @dir = dir
       @attic_dir = attic_dir
@@ -130,6 +135,8 @@ module Nabu
       @clock = clock
       @coalesce = coalesce
       @coalesce_max_bytes = coalesce_max_bytes
+      @pace_seconds = pace_seconds
+      @last_request_at = nil
       @resolved = nil
       @kept = {}
       @doomed = []
@@ -329,6 +336,7 @@ module Nabu
     # Bytes first..last of the archive: bounded retries of a transport
     # failure or 5xx; the error names the URL and the range.
     def ranged(first, last)
+      pace!
       span = "bytes=#{first}-#{last}"
       attempt = 1
       begin
@@ -341,6 +349,17 @@ module Nabu
         retry
       end
       [response.body.to_s.b, response.headers]
+    end
+
+    # At least pace_seconds between the starts of two reads (off at 0).
+    def pace!
+      return unless @pace_seconds.positive?
+
+      if @last_request_at
+        wait = @pace_seconds - (@clock.call - @last_request_at)
+        @sleeper.call(wait) if wait.positive?
+      end
+      @last_request_at = @clock.call
     end
 
     # One Range answer that is a 206 — through the fresh redirect target

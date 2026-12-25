@@ -207,7 +207,8 @@ module Nabu
       def fetch(workdir, progress: nil, force: false)
         range_fetch!(workdir, progress: progress, force: force,
                               zips: [ZipSpec.new(url: ZIP_URL, select: ->(rel) { self.class.keep?(rel) },
-                                                 directory_sha256: DIRECTORY_SHA256, coalesce: true)])
+                                                 directory_sha256: DIRECTORY_SHA256, coalesce: true,
+                                                 pace_seconds: ZENODO_PACE_SECONDS)])
       end
 
       private

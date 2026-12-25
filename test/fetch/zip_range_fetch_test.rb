@@ -137,6 +137,26 @@ class ZipRangeFetchTest < Minitest::Test
     end
   end
 
+  # Pacing (opt-in): a host that answers bursts as unusual traffic gets at
+  # least pace_seconds between the starts of two requests.
+  def test_pacing_spaces_every_request_after_the_first
+    stub_ranged
+    pauses = []
+    now = 100.0
+    Dir.mktmpdir do |dir|
+      sync(dir, pace_seconds: 10, sleeper: ->(seconds) { pauses << seconds }, clock: -> { now += 1 })
+    end
+    assert_equal @ranges.size - 1, pauses.size, "every request but the first waits"
+    assert(pauses.all? { |seconds| seconds.positive? && seconds <= 10 })
+  end
+
+  def test_no_pacing_by_default
+    stub_ranged
+    pauses = []
+    Dir.mktmpdir { |dir| sync(dir, sleeper: ->(seconds) { pauses << seconds }) }
+    assert_empty pauses
+  end
+
   def test_progress_names_the_members_read_so_far
     stub_ranged
     lines = []

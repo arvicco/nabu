@@ -145,6 +145,7 @@ module Adapters
       end
       assert_equal([ADAPTER::ZIP_URL], calls.map { |c| c[:url] })
       assert calls.first[:coalesce]
+      assert_equal 10, calls.first[:pace_seconds], "Zenodo: one request at a time, 10 seconds apart"
       assert_equal Nabu::WikiFetch::USER_AGENT, calls.first[:http].headers["User-Agent"]
     end
 
