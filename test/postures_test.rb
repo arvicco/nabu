@@ -240,6 +240,7 @@ class PosturesTest < Minitest::Test
     assert_equal 425, lect.size,
     assert_equal 428, lect.size,
     assert_equal 430, lect.size,
+    assert_equal 427, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -747,6 +748,7 @@ class PosturesTest < Minitest::Test
                  "iforal, gallicorpora-manuscripts, gallicorpora-incunabula and cremma-medii-aevi ADDED — " \
                  "dates (iforal lat, or roa-opt/pt per charter by its year; the two Gallicorpora sets " \
                  "fro/frm by each item's date; cremma-medii-aevi bare lat): 426→430"
+                 "polyglotta-tlb ADDED — codemap (the aligned Buddhist versions by column): 426→427"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1077,5 +1079,7 @@ class PosturesTest < Minitest::Test
     # ciham-liber and ciham-fabliaux join dates (each manuscript's century): 67→69.
     assert_equal({ "dates" => 69, "codemap" => 61, "identity" => 295, "pending" => 3 }, by_posture)
     assert_equal({ "dates" => 71, "codemap" => 61, "identity" => 295, "pending" => 3 }, by_posture)
+    # polyglotta-tlb joins codemap (san-Latn, xct-Latn, lzh → zho/lit by column): 61→62.
+    assert_equal({ "dates" => 67, "codemap" => 62, "identity" => 295, "pending" => 3 }, by_posture)
   end
 end

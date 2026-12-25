@@ -7762,3 +7762,112 @@ sources:
       "Gramm.": exegesis             # 2 — Donatus' commentary on Terence: commentary on a classic
       "Eccl.": hymn-prayer           # 3 — a Book of Hours, the penitential psalms (Psalm 6) and an
       #                                Annunciation text: books of prayer and devotion
+  polyglotta-tlb:     # each text's work, set by the adapter from the library page's title (metadata
+    #                   work: the title after an author or collection prefix); census 2026-12-25 of
+    #                   the 95 crawled titles. Every version of a text carries its work's value.
+    #                   The śāstras follow the house Buddhist-treatise fold (gretil's "Śāstra --
+    #                   Philosophy -- Buddhist": literary/wisdom).
+    metadata: work
+    map:
+      # -- sūtras and the Vinaya: the canon (the cbeta scripture head)
+      "Akṣayamatinirdeśa": scripture
+      "Daśabhūmikasūtra": scripture
+      "Gaṇḍavyūhasūtra": scripture
+      "Proto-BA (Buddhanāmanirdeśa)": scripture
+      "Bhaiṣajyagurupūrvapraṇidhānasūtra": scripture
+      "Bodhisatvacaryānirdeśa": scripture
+      "Brahmaśrīvyākaraṇa": scripture
+      "Buddhāvataṃsaka": scripture
+      "Dhammapada": scripture
+      "Dīrghāgama, sūtras no. 35-41": scripture
+      "Gaganagañjaparipṛcchā": scripture
+      "Khaḍgaviṣāṇasūtra": scripture
+      "Laṅkāvatārasūtra": scripture
+      "Maitreyavyākaraṇa": scripture
+      "Mañjuśrīvikrīḍitasūtra": scripture
+      "Nirvikalpapraveśadhāraṇī": scripture
+      "Aṣṭasāhasrikā Prajñāpāramitā": scripture
+      "Prajñāpāramitāhṛdaya": scripture
+      "Ratnaguṇasaṃcayagāthā": scripture
+      "Vajracchedikā Prajñāpāramitā": scripture
+      "Prajñāpāramitā": scripture
+      "Pratyutpannabuddhasamādhisūtra": scripture
+      "Ratnakūṭa": scripture
+      "Bodhisatvapiṭaka": scripture
+      "Bodhisatvapiṭaka, BMSC IV, Tibetan": scripture
+      "Gaṅgottaraparipṛcchā": scripture
+      "Kāśyapaparivarta": scripture
+      "Saddharmapuṇḍarīka": scripture
+      "Saṅghabhedavastu": scripture
+      "Sarvadharmāpravṛttinirdeśa": scripture
+      "Tathāgatagarbhasūtra": scripture
+      "Udānavarga": scripture                # the Sarvāstivāda verse collection, the Dhammapada's twin
+      "Vimalakīrtinirdeśa": scripture
+      # the Mūlasarvāstivāda Vinaya, section by section (prefix MSV): canonical monastic law
+      "Mūlasarvāstivādavinaya": scripture
+      "Vinayavastūddāna": scripture
+      "Pravrajyāvastu": scripture
+      "Poṣadhavastu": scripture
+      "Pravāraṇāvastu": scripture
+      "Varṣāvastu": scripture
+      "Carmavastu": scripture
+      "Bhaiṣajyavastu": scripture
+      "Cīvaravastu": scripture
+      "Kaṭhinavastu": scripture
+      "Kośāmbakavastu": scripture
+      "Karmavastu": scripture
+      "Pāṇḍulohitakavastu": scripture
+      "Pudgalavastu": scripture
+      "Pārivāsikavastu": scripture
+      "Poṣadhasthāpanavastu": scripture
+      "Śayanāsanavastu": scripture
+      "Adhikaraṇavastu": scripture
+      "Saṃghabhedavastu": scripture
+      "Prātimokṣasūtra": scripture
+      "Vinayavibhaṅga": scripture
+      "Bhikṣuṇīprātimokṣa": scripture
+      "Bhikṣuṇīvibhaṅga": scripture
+      "Kṣudrakavastu": scripture
+      "Uttaragrantha 1": scripture
+      "Uttaragrantha 2": scripture
+      "Upāliparipṛcchā": scripture
+      "Vinītakā": scripture
+      "Ekottara": scripture
+      "Pañcaka": scripture
+      "Ṣoḍaśaka": scripture
+      "Nidāna": scripture
+      "Muktaka": scripture
+      "Kathāvastu": scripture
+      "Māṇavikā": scripture
+      "Mātṛkā": scripture
+      "Conclusion": scripture
+      # -- the treatises (author-prefixed): Abhidharma, Madhyamaka, Yogācāra, the bodhisattva path
+      "Abhidharmasamuccaya": literary/wisdom
+      "Mahāyānasūtrālaṃkāra": literary/wisdom
+      "Ratnagotravibhāga": literary/wisdom
+      "Madhyamakāvatāra": literary/wisdom
+      "Mūlamadhyamakakārikā": literary/wisdom
+      "Ratnāvalī": literary/wisdom           # Nāgārjuna's verse advice to a king on the path
+      "Vigrahavyāvartanīvṛtti": literary/wisdom
+      "Abhidharmakośabhāṣya": literary/wisdom
+      "Triṃśikāvijñapti": literary/wisdom
+      "Bodhicaryāvatāra": literary/wisdom
+      "Triśatikāyāḥ Prajñāpāramitāyāḥ Kārikāsaptatiḥ": exegesis  # verses on the Vajracchedikā
+      "Vinayasaṃgraha": exegesis             # Viśeṣamitra's digest of the Vinaya
+      # -- poetry, praise, rite, story, words
+      "Buddhacarita": literary/poetry        # Aśvaghoṣa's court epic of the Buddha's life
+      "Saundarananda": literary/poetry       # Aśvaghoṣa's court epic of Nanda's conversion
+      "Śatapañcāśatka": hymn-prayer/hymn     # Mātṛceṭa's hymn of 150 verses
+      "Varṇārhavarṇastotra": hymn-prayer/hymn
+      "Tārānamaskāraikaviṃśatistotra": hymn-prayer/hymn  # the twenty-one praises of Tārā
+      "Drāmiḍāvidyārājā": magic/incantation  # a spell-text (vidyārāja)
+      "Caṇḍamahāroṣaṇatantra": ritual        # a yoginī tantra: the deity's rites and practice
+      "Suvarṇavarṇāvadāna": literary/narrative  # an avadāna, a tale of a past deed
+      "TYKYN": literary/narrative            # the Uyghur tale of the good and the bad prince
+      "Mahāvyutpatti with sGra sbyor bam po gñis pa": lexical/glossary  # the Sanskrit–Tibetan
+      #                                       translation glossary of the ninth century
+    deliberate:
+      "Brāhmī": "a fragment collection by script (the Schøyen Brāhmī manuscripts), not a kind — the
+        fragments span sūtra, Vinaya and Abhidharma"
+      "Brāhmī, published": "the same collection's published fragments, not a kind"
+      "Khāroṣṭhī": "the Schøyen Khāroṣṭhī fragments, a script collection, not a kind"

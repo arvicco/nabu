@@ -525,9 +525,12 @@ class DerivabilityWritersTest < Minitest::Test
   # the canonical gateway law kind. adapters/langas writes canonical/
   # langas/map/ (the corpus count and lists) and docs/<id>/ (the record's
   # three answers, tmp+rename, never deleted) inside Adapter#fetch and its
-  # paced crawl — the gutorglyn law kind.
+  # paced crawl — the gutorglyn law kind. adapters/polyglotta_tlb writes
+  # canonical/polyglotta-tlb/map/ (the library page) and texts/<vid>.html
+  # (tmp+rename, never deleted) inside Adapter#fetch and its paced crawl —
+  # the corpus_thomisticum law kind.
   WRITER_ALLOWLIST = %w[
-    nabu/adapters/langas.rb
+    nabu/adapters/langas.rb nabu/adapters/polyglotta_tlb.rb
     nabu/adapters/gutorglyn.rb nabu/adapters/proofread_index_dictionary.rb nabu/fetch/alim_fetch.rb
     nabu/adapters/rhyddiaith.rb
     nabu/adapters/corpus_thomisticum.rb

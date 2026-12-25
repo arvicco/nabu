@@ -1,0 +1,714 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Bibliotheca Polyglotta</title>
+	<link rel='stylesheet' type='text/css' href='css/bp.css'>
+	<link rel='stylesheet' type='text/css' href='css/diac_doc.css'>
+
+	<link rel='stylesheet' type='text/css' href='css/imageGallery.css'>
+	<link rel='stylesheet' type='text/css' href='css/ss.css'>
+	      <link rel='stylesheet' type='text/css' href='css/tree_menu.css'>
+	<script type="text/javascript" src="jquery-3.7.1.min.js"></script>
+	<!--  <script type="text/javascript" src="js/jqModal.js"></script>-->
+	<script type="text/javascript" src="js/common.js"></script>
+	<script type="text/javascript" src="js/tree_menu.js"></script>
+	<!-- <script src="js/analytics_tracking.js" type="text/javascript"></script> -->
+
+
+	<!-- <script type="text/javascript" src="js/popupDivhandling.js"></script> -->
+	<!--  <script type="text/javascript" src="jquery-latest.js"></script>
+<script type="text/javascript" src="js/jquery-imagegallery.js"></script>-->
+</head><!-- Analytics tracking check, host: polyglotta.uio.no --><script>
+    window.gaMeasurementId = "G-7EBB0712ZL";
+    window.humitConsentAssetId = "15191";
+</script>
+<script src="https://api.hf.uio.no/dam/getfile/15192/"></script>
+<script src="/analytics.js?v=1796828697"></script>
+<body><div class='banner'></div><!-- banner --><div class='uiologo'>
+<a href='http://www.hf.uio.no/'><img src='hfe.png' border='0'></a></div><!-- uiologo --><div class='clear'></div>
+<div class='smule_tittel'>
+<div class='brodsmuleboks'>You are here: <a href='/index.php' accesskey='1'> BP HOME</a> >  <a href='/index.php?page=library&amp;bid=2' accesskey='1'>TLB</a> > <a href='/index.php?page=volume&amp;vid=1183' accesskey='1'>Akṣayamatinirdeśa</a> > fulltext</div><div class='clear'></div>
+<div class='headline'>Akṣayamatinirdeśa<div class='clear'></div></div><!-- headline -->
+</div><!-- smule_tittel -->
+<!--<div>-->
+
+<h2 class="trigger" id="tr_lang"><a href="#">Choose languages</a></h2>
+<h2 class="trigger" id="tr_img"><a href="#">Choose images, etc.</a></h2>
+
+
+<div id="toggle_container_lan">
+
+	<form id="tr" name="Sprakvalg2" action="inc/set_cookie_lan.php" method="POST">
+
+		<div style="float:left; width:auto; text-align:left; margin-left:20px;">
+			<h5>Choose languages</h5>
+			<ul>
+				<input value="Choose all" type="button" onClick="markAll('tr')"><input value="Uncheck all" type="button" onClick="markNone('tr')">
+
+				<li class="tip" title="Checkbox :: Enable text"><label class="f1_checkbox"><input type="checkbox" name="spraak_valg_ct_1183[6886]" value="6886" id="lancheckbox" checked >Tibetan: Tib: Braarvig (1993)</label></li><li class="tip" title="Checkbox :: Enable text"><label class="f1_checkbox"><input type="checkbox" name="spraak_valg_ct_1183[6334]" value="6334" id="lancheckbox" checked >Sanskrit: San rec: Braarvig (1993)</label></li><li class="tip" title="Checkbox :: Enable text"><label class="f1_checkbox"><input type="checkbox" name="spraak_valg_ct_1183[6335]" value="6335" id="lancheckbox" checked >English: Eng:</label></li><li class="tip" title="Checkbox :: Enable text"><label class="f1_checkbox"><input type="checkbox" name="spraak_valg_ct_1183[6534]" value="6534" id="lancheckbox" checked >Tibetan: Tib ṭīkā:</label></li><li class="tip" title="Checkbox :: Enable text"><label class="f1_checkbox"><input type="checkbox" name="spraak_valg_ct_1183[6337]" value="6337" id="lancheckbox" checked >Chinese: Chi: T. 403, 竺法護 Zhu Fahu, Dharmarakṣa</label></li><li class="tip" title="Checkbox :: Enable text"><label class="f1_checkbox"><input type="checkbox" name="spraak_valg_ct_1183[6338]" value="6338" id="lancheckbox" checked >Chinese: Chi: T. 397(13), 智嚴 Zhiyan & 寶雲 Baoyun</label></li>				<div style="clear:both"></div>
+				<input type='submit' name='set_cookie' value='Save view'>
+				<div style="clear:both"></div>
+
+			</ul>
+			<input type="hidden" name="vid" value="1183">
+			<input type="hidden" name="page" value="fulltext">
+	</form>
+</div>
+</div>
+
+<div id="toggle_container_img">
+	<form id="tr" name="Sprakvalg2" action="inc/set_cookie_img.php" method="POST">
+
+		<div style="float:left; width:auto; text-align: left;">
+			<h5>Choose display</h5>
+			<ul>
+				
+				<li>
+					<input type='checkbox' name='bilder' checked="checked"> Enable images
+				</li>
+				<li>
+					<input type='checkbox' onclick="onOffCheckbox();" name='fotnoter' checked="checked"> Enable footnotes
+					<div id="pff" style="display:block">
+						<ul>
+							<li><input type='radio' name='fotnote_valg' value='show_a' checked> Show all footnotes</li>
+							<li><input type='radio' name='fotnote_valg' value='show_h'  > Minimize footnotes</li>
+						</ul>
+				</li>
+
+		</div>
+		<div style="float:left; width:20em; text-align: left; margin-left:120px ">
+			<div style="clear:both"></div>
+			<input type='submit' name='set_cookie' value='Save view'>
+			<div style="clear:both"></div>
+		</div>
+
+		</ul>
+		<input type="hidden" name="vid" value="1183">
+		<input type="hidden" name="page" value="fulltext">
+	</form>
+</div>
+
+
+
+
+</div>
+</div>
+
+<div class='sok'><form name='Sok' id='FormBlock' action='/index.php' method='get'>
+<input type='hidden' name='page' value='search'>
+<input type='hidden' name='bid' value='2'>
+<input type='hidden' name='vid' value='1183'>
+<div class='sokeboks' style='float: right;'>
+<input name='sokefelt' id='sokeboks' type='text' size='30' value=''>
+<input type='submit' name='Sok' value='Search' id='nsubmit'>
+<div class='clear'></div><a class="diacbutton" id="diacbutton" href="#">Diacritica</a><a id="diac2button" class="diac2button"  href="#">Diacritica-help</a><a class="s2button" href="https://wiki.uio.no/hf/dmlf/index.php/Kategori:Polyglotta:Documentation:SearchHelp">Search-help</a><div class='diacritical' id='diacritical_sign'><div style="text-align: left; ">
+<table class = 'diacritica' width="200" border="1" cellpadding="1" cellspacing="1" id="diacritical">
+    <tbody>
+        <tr>
+            <td style="text-align: center; ">ā</td>
+            <td style="text-align: center; ">ī</td>
+            <td style="text-align: center; ">ū</td>
+            <td style="text-align: center; ">ṛ</td>
+            <td style="text-align: center; ">ṝ</td>
+            <td style="text-align: center; ">ḷ</td>
+        </tr>
+        <tr>
+            <td style="text-align: center; ">ḹ</td>
+            <td style="text-align: center; ">&rsquo;</td>
+            <td style="text-align: center; ">ṃ</td>
+            <td style="text-align: center; ">ḥ</td>
+            <td style="text-align: center; ">ṅ</td>
+            <td style="text-align: center; ">&ntilde;</td>
+        </tr>
+        <tr>
+            <td style="text-align: center; ">ṭ</td>
+            <td style="text-align: center; ">ḍ</td>
+            <td style="text-align: center; ">ṇ</td>
+            <td style="text-align: center; ">ṣ</td>
+            <td style="text-align: center; ">ś</td>
+            <td style="text-align: center; ">ź</td>
+        </tr>
+        <tr>
+            <td style="text-align: center; ">&scaron;</td>
+            <td style="text-align: center; ">č</td>
+            <td style="text-align: center; ">ǰ</td>
+            <td style="text-align: center; ">&gamma;</td>
+            <td style="text-align: center; ">&nbsp;</td>
+            <td style="text-align: center; ">&nbsp;</td>
+        </tr>
+    </tbody>
+</table>
+</div></div><!-- diacritical --><div id="ex3a" class="jqmDialog"><div>
+	<span style="font-size:12px;">Note on the transliteration:</span></div>
+<div>
+	<span style="font-size:12px;">The transliteration system of the BP/TLB is based on the Unicode/UTF-8 system. However, there may be difficulties with some of the letters &ndash; particularly on PC/Windows-based systems, but not so much on the Mac. We have chosen the most accepted older and traditional systems of transliteration against, e.g, Wylie for Tibetan, since with Unicode it is possible, in Sanskrit and Tibetan, etc., to represent one sound with one letter in almost all the cases (excepting Sanskrit and Tibetan aspirated letters, and Tibetan tsa, tsha, dza). We thus do not use the Wylie system which widely employs two letters for one sound (ng, ny, sh, zh etc.).</span></div>
+<div>
+	&nbsp;</div>
+<div>
+	<span style="font-size:12px;">Important:</span></div>
+<div>
+	<span style="font-size:12px;">We ask you in particular to note the use of the &rsquo; apostrophe and not the &#39; representing the avagrāha in Sanskrit, and most important the &rsquo;a-chuṅ in Tibetan. On the Mac the &rsquo; is Alt-M.</span></div>
+<div>
+	&nbsp;</div>
+<div>
+	<span style="font-size:12px;">If you cannot find the letters on your key-board, you may click on the link &quot;Diacritica&quot; to access it for your search.</span></div>
+</div><!-- diacritical_doc --><div class='clear'></div><select name='searchmode'><option selected value='phrase'>Search for exact phrase</option>
+<option  value='phraseregex'>Search for exact phrase (regex)</option>
+<option  value='word'>Search for every word in one record</option>
+<option  value='free'>Search for every word fragment in one record</option>
+</select>
+<select name='context'>
+<option value="a"> Search in all libraries</option><option selected value="bTLB">Search in TLB</option><option selected value="v1183">Search in Akṣayamatinirdeśa</option></select><div class='clear'></div><a class='sbutton' href='/index.php?page=asearch&amp;bid=2&amp;1183'>Choose specific texts..</a><div class='clear'></div></div></form></div><!-- sok --><div class='clear'></div><!-- clear --><div id='dcr' class='divControlRead'><div class='venstrefulltekstfelt'><div class='bverknavn'><a href='/index.php?page=volume&amp;vid=1183'>Akṣayamatinirdeśa</a></div><table class="tlvl2">
+					<tr>
+						<td bgcolor="#ffffff"> &nbsp; &nbsp;
+						<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_7627.Verses41-58" border=0 hspace=2>
+						<a href="/index.php?page=fulltext&amp;view=fulltext&amp;vid=1183" class="ajax_tree0">Complete text</a>
+						</td>
+					</tr>
+				  </table><input type="hidden" name="tree_top_options" id="tree_top_options" value="155078.Title|155079.I.Nidāna|155080.II.Upodghāta|155081.III.Dharmamūla|155082.1stakṣaya:Cittotpāda|155083.IV.Tatphala|155084.2ndakṣaya:Āshaya|155085.3rdakṣaya:Prayoga|155086.4thakṣaya:Adhyāshaya|155087.V.Svaparārthakriyā|155088.5thakṣaya:Dāna|155089.6thakṣaya:Śīla|155090.7thakṣaya:Kṣānti|155091.8thakṣaya:Vīrya|155092.9thakṣaya:Dhyāna|155093.10thakṣaya:Prajnyā|155094.VI.Kṛpā|155095.11thakṣaya:Maitrī|155096.12thakṣaya:Karuṇā|155097.13thakṣaya:Muditā|155098.14thakṣaya:Upekṣā|155099.VII.Pariṣkāra|155100.15thaksaya:Divyacakṣuḥ|155101.16thaksaya:Divyashrotra|155102.17thakṣaya:Paracittajnyāna|155103.18thaksaya:Pūrvanivāsānusmṛti|155104.19thaksaya:Ṛddhividhijnyāna_abhijnyā|155105.VIII.Paripākabala|155106.20th-23rdaksaya:Saṃgrahavastu|155107.IX.Nirdeshabalaprāpti|155108.24thaksaya:Arthapratisaṃvid|155109.25thaksaya:Dharmapratisaṃvid|155110.26thaksaya:Niruktipratisaṃvid|155111.27thaksaya:Pratibhānapratisaṃvid|155112.X.Tadupāyajnyāna|155113.28thakṣaya:Arthapratisaraṇa|155114.29thakṣaya:Jnyānapratisaraṇa|155115.30thakṣaya:Nītārthasūtrapratisaraṇa|155116.31thakṣaya:Dharmatāpratisaraṇa|155117.XI.Saṃbhāramārga|155118.32ndakṣaya:Puṇyasaṃbhāra|155119.33rdakṣaya:Jnyānasaṃbhāra|155120.XII.Prayogamārga|155121.34thakṣaya:Kāyasmṛtyupasthāna|155122.35thakṣaya:Vedanāsmṛtyupasthāna|155123.36thakṣaya:Cittasmṛtyupasthāna|155124.37thakṣaya:Kāyasmṛtyupasthāna|155125.38th-41stakṣaya:Catuḥsamyakprahāṇa|155126.42nd-45thakṣaya:Caturṛddhipāda|155127.45th-50thakṣaya:Panyca_indriya|155128.51st-55thakṣaya:Panycabala|155129.XIII.Darshanamārga|155130.56th-62ndakṣaya:Saptabodhyangga|155131.XIV.Bhāvanāmārga|155132.63rd-70thakṣaya:Āryāṣṭānggamārga|155133.XV.Tatprayoga|155134.71stakṣaya:Śamatha|155135.72ndakṣaya:Vipashyanā|155136.XVI.Vyākaraṇaprāpti|155137.73rdakṣaya:Dhāraṇī|155138.74thakṣaya:Pratibhāna|155139.XVII.Tatprāptivyavasthāpanā|155140.75th–78thakṣaya:Dharmoddāna|155141.XVIII.Pratyekabodhi|155142.79thakṣaya:EkāyanoMārgaḥ|155143.XIX.Dharmacakrapravartana|155144.80thakṣaya:Upāya|155145.XX.Parindanā|">
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155078.Title" border=0 hspace=2><a id="href_155078.Title" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880133" class="ajax_tree0">Title
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155079.I.Nidāna" border=0 hspace=2><a id="href_155079.I.Nidāna" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880134" class="ajax_tree0">I. Nidāna
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155080.II.Upodghāta" border=0 hspace=2><a id="href_155080.II.Upodghāta" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880140" class="ajax_tree0">II. Upodghāta
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155081.III.Dharmamūla" border=0 hspace=2><a id="href_155081.III.Dharmamūla" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880200" class="ajax_tree0">III. Dharmamūla
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155082.1stakṣaya:Cittotpāda" border=0 hspace=2><a id="href_155082.1stakṣaya:Cittotpāda" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880202" class="ajax_tree0">1st akṣaya: Cittotpāda
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155083.IV.Tatphala" border=0 hspace=2><a id="href_155083.IV.Tatphala" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880215" class="ajax_tree0">IV. Tatphala
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155084.2ndakṣaya:Āshaya" border=0 hspace=2><a id="href_155084.2ndakṣaya:Āshaya" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880216" class="ajax_tree0">2nd akṣaya: Āshaya
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155085.3rdakṣaya:Prayoga" border=0 hspace=2><a id="href_155085.3rdakṣaya:Prayoga" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880227" class="ajax_tree0">3rd akṣaya: Prayoga
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155086.4thakṣaya:Adhyāshaya" border=0 hspace=2><a id="href_155086.4thakṣaya:Adhyāshaya" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880248" class="ajax_tree0">4th akṣaya: Adhyāshaya
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155087.V.Svaparārthakriyā" border=0 hspace=2><a id="href_155087.V.Svaparārthakriyā" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880254" class="ajax_tree0">V. Svaparārthakriyā
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155088.5thakṣaya:Dāna" border=0 hspace=2><a id="href_155088.5thakṣaya:Dāna" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880255" class="ajax_tree0">5th akṣaya: Dāna
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155089.6thakṣaya:Śīla" border=0 hspace=2><a id="href_155089.6thakṣaya:Śīla" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880263" class="ajax_tree0">6th akṣaya: Śīla
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155090.7thakṣaya:Kṣānti" border=0 hspace=2><a id="href_155090.7thakṣaya:Kṣānti" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880274" class="ajax_tree0">7th akṣaya: Kṣānti
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155091.8thakṣaya:Vīrya" border=0 hspace=2><a id="href_155091.8thakṣaya:Vīrya" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880301" class="ajax_tree0">8th akṣaya: Vīrya
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155092.9thakṣaya:Dhyāna" border=0 hspace=2><a id="href_155092.9thakṣaya:Dhyāna" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880368" class="ajax_tree0">9th akṣaya: Dhyāna
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155093.10thakṣaya:Prajnyā" border=0 hspace=2><a id="href_155093.10thakṣaya:Prajnyā" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880418" class="ajax_tree0">10th akṣaya: Prajnyā
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155094.VI.Kṛpā" border=0 hspace=2><a id="href_155094.VI.Kṛpā" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880567" class="ajax_tree0">VI. Kṛpā
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155095.11thakṣaya:Maitrī" border=0 hspace=2><a id="href_155095.11thakṣaya:Maitrī" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880568" class="ajax_tree0">11th akṣaya: Maitrī
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155096.12thakṣaya:Karuṇā" border=0 hspace=2><a id="href_155096.12thakṣaya:Karuṇā" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880594" class="ajax_tree0">12th akṣaya: Karuṇā
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155097.13thakṣaya:Muditā" border=0 hspace=2><a id="href_155097.13thakṣaya:Muditā" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880603" class="ajax_tree0">13th akṣaya: Muditā
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155098.14thakṣaya:Upekṣā" border=0 hspace=2><a id="href_155098.14thakṣaya:Upekṣā" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880609" class="ajax_tree0">14th akṣaya: Upekṣā
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155099.VII.Pariṣkāra" border=0 hspace=2><a id="href_155099.VII.Pariṣkāra" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880628" class="ajax_tree0">VII. Pariṣkāra
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155100.15thaksaya:Divyacakṣuḥ" border=0 hspace=2><a id="href_155100.15thaksaya:Divyacakṣuḥ" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880630" class="ajax_tree0">15th aksaya: Divyacakṣuḥ
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155101.16thaksaya:Divyashrotra" border=0 hspace=2><a id="href_155101.16thaksaya:Divyashrotra" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880640" class="ajax_tree0">16th aksaya: Divyashrotra
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155102.17thakṣaya:Paracittajnyāna" border=0 hspace=2><a id="href_155102.17thakṣaya:Paracittajnyāna" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880655" class="ajax_tree0">17th akṣaya: Paracittajnyāna
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155103.18thaksaya:Pūrvanivāsānusmṛti" border=0 hspace=2><a id="href_155103.18thaksaya:Pūrvanivāsānusmṛti" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880667" class="ajax_tree0">18th aksaya: Pūrvanivāsānusmṛti
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155104.19thaksaya:Ṛddhividhijnyāna_abhijnyā" border=0 hspace=2><a id="href_155104.19thaksaya:Ṛddhividhijnyāna_abhijnyā" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880675" class="ajax_tree0">19th aksaya: Ṛddhividhijnyāna_abhijnyā
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155105.VIII.Paripākabala" border=0 hspace=2><a id="href_155105.VIII.Paripākabala" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880686" class="ajax_tree0">VIII. Paripākabala
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155106.20th-23rdaksaya:Saṃgrahavastu" border=0 hspace=2><a id="href_155106.20th-23rdaksaya:Saṃgrahavastu" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880687" class="ajax_tree0">20th-23rd aksaya: Saṃgrahavastu
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155107.IX.Nirdeshabalaprāpti" border=0 hspace=2><a id="href_155107.IX.Nirdeshabalaprāpti" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880702" class="ajax_tree0">IX. Nirdeshabalaprāpti
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155108.24thaksaya:Arthapratisaṃvid" border=0 hspace=2><a id="href_155108.24thaksaya:Arthapratisaṃvid" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880704" class="ajax_tree0">24th aksaya: Arthapratisaṃvid
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155109.25thaksaya:Dharmapratisaṃvid" border=0 hspace=2><a id="href_155109.25thaksaya:Dharmapratisaṃvid" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880712" class="ajax_tree0">25th aksaya: Dharmapratisaṃvid
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155110.26thaksaya:Niruktipratisaṃvid" border=0 hspace=2><a id="href_155110.26thaksaya:Niruktipratisaṃvid" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880718" class="ajax_tree0">26th aksaya: Niruktipratisaṃvid
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155111.27thaksaya:Pratibhānapratisaṃvid" border=0 hspace=2><a id="href_155111.27thaksaya:Pratibhānapratisaṃvid" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880725" class="ajax_tree0">27th aksaya: Pratibhānapratisaṃvid
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155112.X.Tadupāyajnyāna" border=0 hspace=2><a id="href_155112.X.Tadupāyajnyāna" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880733" class="ajax_tree0">X. Tadupāyajnyāna
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155113.28thakṣaya:Arthapratisaraṇa" border=0 hspace=2><a id="href_155113.28thakṣaya:Arthapratisaraṇa" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880735" class="ajax_tree0">28th akṣaya: Arthapratisaraṇa
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155114.29thakṣaya:Jnyānapratisaraṇa" border=0 hspace=2><a id="href_155114.29thakṣaya:Jnyānapratisaraṇa" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880758" class="ajax_tree0">29th akṣaya: Jnyānapratisaraṇa
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155115.30thakṣaya:Nītārthasūtrapratisaraṇa" border=0 hspace=2><a id="href_155115.30thakṣaya:Nītārthasūtrapratisaraṇa" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880767" class="ajax_tree0">30th akṣaya: Nītārthasūtrapratisaraṇa
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155116.31thakṣaya:Dharmatāpratisaraṇa" border=0 hspace=2><a id="href_155116.31thakṣaya:Dharmatāpratisaraṇa" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880778" class="ajax_tree0">31th akṣaya: Dharmatāpratisaraṇa
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155117.XI.Saṃbhāramārga" border=0 hspace=2><a id="href_155117.XI.Saṃbhāramārga" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880788" class="ajax_tree0">XI. Saṃbhāramārga
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155118.32ndakṣaya:Puṇyasaṃbhāra" border=0 hspace=2><a id="href_155118.32ndakṣaya:Puṇyasaṃbhāra" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880790" class="ajax_tree0">32nd akṣaya: Puṇyasaṃbhāra
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155119.33rdakṣaya:Jnyānasaṃbhāra" border=0 hspace=2><a id="href_155119.33rdakṣaya:Jnyānasaṃbhāra" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880793" class="ajax_tree0">33rd akṣaya: Jnyānasaṃbhāra
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155120.XII.Prayogamārga" border=0 hspace=2><a id="href_155120.XII.Prayogamārga" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880817" class="ajax_tree0">XII. Prayogamārga
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155121.34thakṣaya:Kāyasmṛtyupasthāna" border=0 hspace=2><a id="href_155121.34thakṣaya:Kāyasmṛtyupasthāna" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880821" class="ajax_tree0">34th akṣaya: Kāyasmṛtyupasthāna
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155122.35thakṣaya:Vedanāsmṛtyupasthāna" border=0 hspace=2><a id="href_155122.35thakṣaya:Vedanāsmṛtyupasthāna" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880829" class="ajax_tree0">35th akṣaya: Vedanāsmṛtyupasthāna
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155123.36thakṣaya:Cittasmṛtyupasthāna" border=0 hspace=2><a id="href_155123.36thakṣaya:Cittasmṛtyupasthāna" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880838" class="ajax_tree0">36th akṣaya: Cittasmṛtyupasthāna
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155124.37thakṣaya:Kāyasmṛtyupasthāna" border=0 hspace=2><a id="href_155124.37thakṣaya:Kāyasmṛtyupasthāna" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880856" class="ajax_tree0">37th akṣaya: Kāyasmṛtyupasthāna
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155125.38th-41stakṣaya:Catuḥsamyakprahāṇa" border=0 hspace=2><a id="href_155125.38th-41stakṣaya:Catuḥsamyakprahāṇa" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880873" class="ajax_tree0">38th-41st akṣaya: Catuḥsamyakprahāṇa
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155126.42nd-45thakṣaya:Caturṛddhipāda" border=0 hspace=2><a id="href_155126.42nd-45thakṣaya:Caturṛddhipāda" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880899" class="ajax_tree0">42nd-45th akṣaya: Caturṛddhipāda
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155127.45th-50thakṣaya:Panyca_indriya" border=0 hspace=2><a id="href_155127.45th-50thakṣaya:Panyca_indriya" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880909" class="ajax_tree0">45th-50th akṣaya: Panyca_indriya
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155128.51st-55thakṣaya:Panycabala" border=0 hspace=2><a id="href_155128.51st-55thakṣaya:Panycabala" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880928" class="ajax_tree0">51st-55th akṣaya: Panycabala
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155129.XIII.Darshanamārga" border=0 hspace=2><a id="href_155129.XIII.Darshanamārga" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880947" class="ajax_tree0">XIII. Darshanamārga
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155130.56th-62ndakṣaya:Saptabodhyangga" border=0 hspace=2><a id="href_155130.56th-62ndakṣaya:Saptabodhyangga" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880948" class="ajax_tree0">56th-62nd akṣaya: Saptabodhyangga
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155131.XIV.Bhāvanāmārga" border=0 hspace=2><a id="href_155131.XIV.Bhāvanāmārga" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880973" class="ajax_tree0">XIV. Bhāvanāmārga
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155132.63rd-70thakṣaya:Āryāṣṭānggamārga" border=0 hspace=2><a id="href_155132.63rd-70thakṣaya:Āryāṣṭānggamārga" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880974" class="ajax_tree0">63rd-70th akṣaya: Āryāṣṭānggamārga
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155133.XV.Tatprayoga" border=0 hspace=2><a id="href_155133.XV.Tatprayoga" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880996" class="ajax_tree0">XV. Tatprayoga
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155134.71stakṣaya:Śamatha" border=0 hspace=2><a id="href_155134.71stakṣaya:Śamatha" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=880998" class="ajax_tree0">71st akṣaya: Śamatha
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155135.72ndakṣaya:Vipashyanā" border=0 hspace=2><a id="href_155135.72ndakṣaya:Vipashyanā" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=881004" class="ajax_tree0">72nd akṣaya: Vipashyanā
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155136.XVI.Vyākaraṇaprāpti" border=0 hspace=2><a id="href_155136.XVI.Vyākaraṇaprāpti" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=881011" class="ajax_tree0">XVI. Vyākaraṇaprāpti
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155137.73rdakṣaya:Dhāraṇī" border=0 hspace=2><a id="href_155137.73rdakṣaya:Dhāraṇī" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=881013" class="ajax_tree0">73rd akṣaya: Dhāraṇī
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155138.74thakṣaya:Pratibhāna" border=0 hspace=2><a id="href_155138.74thakṣaya:Pratibhāna" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=881016" class="ajax_tree0">74th akṣaya: Pratibhāna
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155139.XVII.Tatprāptivyavasthāpanā" border=0 hspace=2><a id="href_155139.XVII.Tatprāptivyavasthāpanā" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=881023" class="ajax_tree0">XVII. Tatprāptivyavasthāpanā
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155140.75th–78thakṣaya:Dharmoddāna" border=0 hspace=2><a id="href_155140.75th–78thakṣaya:Dharmoddāna" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=881024" class="ajax_tree0">75th – 78th akṣaya: Dharmoddāna
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155141.XVIII.Pratyekabodhi" border=0 hspace=2><a id="href_155141.XVIII.Pratyekabodhi" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=881041" class="ajax_tree0">XVIII. Pratyekabodhi
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155142.79thakṣaya:EkāyanoMārgaḥ" border=0 hspace=2><a id="href_155142.79thakṣaya:EkāyanoMārgaḥ" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=881042" class="ajax_tree0">79th akṣaya: Ekāyano Mārgaḥ
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155143.XIX.Dharmacakrapravartana" border=0 hspace=2><a id="href_155143.XIX.Dharmacakrapravartana" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=881050" class="ajax_tree0">XIX. Dharmacakrapravartana
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155144.80thakṣaya:Upāya" border=0 hspace=2><a id="href_155144.80thakṣaya:Upāya" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=881051" class="ajax_tree0">80th akṣaya: Upāya
+</td></tr></table>
+<table class="tlvl2"><tr><td bgcolor="#ffffff">
+<img src="./application/class/images/expanded.gif" alt="Click to Expand/Collapse Option" title="Click to Expand/Collapse Option" id="expand_155145.XX.Parindanā" border=0 hspace=2><a id="href_155145.XX.Parindanā" href="/index.php?page=fulltext&amp;vid=1183&amp;view=fulltext&amp;level=1&amp;cid=881058" class="ajax_tree0">XX. Parindanā
+</td></tr></table>
+<script language=javascript>test(null)</script><div class='bverknavn'><a href='/index.php?page=library&amp;bid=2'>Back to library</a></div></div><!-- venstrefulltekstfelt --><div class="clear"></div><!-- clear --><div id="nav-menu"><ul>
+  		  <li  id="nav-1"><a class="tabValgt" href="/index.php?page=record&amp;view=record&amp;vid=1183&amp;mid=2000424">Sentence by sentence view</a></li>
+  		  <li  id="nav-2"><a  href="/index.php?page=fulltext&amp;view=fulltext&amp;vid=1183&amp;cid=&amp;mid=2000424">Continuous text view</a></li>
+ 		  <li  id="nav-3"><a  href="/index.php?page=fulltext&amp;view=fulltext&amp;vid=1183&amp;cid=&amp;mid=2000424">View in admin</a></li></ul></div><div class='clear'></div><!-- clear -->        <script language="javascript" type="text/javascript">
+            var kilderef = '';
+            var tekstid = 0;
+            var tekstid_bilder = 0;
+            var filsti = '';
+            var thumbnail = '';
+        </script>
+        <div class='infofulltekstfelt'>
+            <div class="BolkContainer"><!-- BolkContainer start (171) -->
+                                    <div class="textvar" style="width:15.666666666667%;">
+                        <span><a href='/index.php?page=source&amp;mid=2000424&amp;tvid=6886&amp;kid=3151'>Tib: Braarvig (1993) 1,1-6 - 159</a></span>
+                    </div>
+                                    <div class="textvar" style="width:15.666666666667%;">
+                        <span><a href='/index.php?page=source&amp;mid=2000424&amp;tvid=6334&amp;kid=3152'>San rec: Braarvig (1993) 3 - </a></span>
+                    </div>
+                                    <div class="textvar" style="width:15.666666666667%;">
+                        <span><a href='/index.php?page=source&amp;mid=2000424&amp;tvid=6335&amp;kid=3154'>Eng: 1 - 591</a></span>
+                    </div>
+                                    <div class="textvar" style="width:15.666666666667%;">
+                        <span><a href='/index.php?page=source&amp;mid=2000424&amp;tvid=6534&amp;kid=3153'>Tib ṭīkā: 1a1-3a7 - 269a6-7</a></span>
+                    </div>
+                                    <div class="textvar" style="width:15.666666666667%;">
+                        <span><a href='/index.php?page=source&amp;mid=2000424&amp;tvid=6337&amp;kid=3156'>Chi: T. 403, 竺法護 Zhu Fahu, Dharmarakṣa 583a3-5 - </a></span>
+                    </div>
+                                    <div class="textvar" style="width:15.666666666667%;">
+                        <span><a href='/index.php?page=source&amp;mid=2000424&amp;tvid=6338&amp;kid=3157'>Chi: T. 397(13), 智嚴 Zhiyan & 寶雲 Baoyun 184a16-19 - </a></span>
+                    </div>
+                                <div class="clear"></div>
+            </div>
+            <div class='BolkContainer'><!-- BolkContainer start (219) --><div class='textvar' style='width:15.666666666667%;'><div class='Tibetan'><div class='kilderef' id='10113940'></div><div class='clear'></div><span id='10113940bi' class='paragraph'>
+							rgya gar skad du: <i>āryākṣayamatinirdeśa nāma mahāyānasūtra</i>. bod skad du: <i>’phags pa blo gros mi zad pas bstan pa zhes bya ba theg pa chen po’i mdo</i>. bam po dang po: sangs rgyas dang byang chub sems dpa’ dang ’phags pa nyan thos dang rang sangs rgyas thams cad la phyag ’tshal lo.&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Sanskrit'><div class='kilderef' id='8992331'></div><div class='clear'></div><span id='8992331bi' class='paragraph'>
+							Akṣayamatinirdeśa;&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='English'><div class='kilderef' id='8995613'></div><div class='clear'></div><span id='8995613bi' class='paragraph'>
+							The Akṣayamatinirdeśa. A translation in the light of the Akṣayamatinirdeśaṭīkā&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Tibetan'><div class='kilderef' id='9633614'></div><div class='clear'></div><span id='9633614bi' class='paragraph'>
+							rgya gar skad du: <b>ārya akṣa ya ma ti nirde śa ṭī kā</b>, bod skad du: <b>’phags pa blo gros mi zad pas bstan pa rgya cher ’grel pa</b>.<br />tshig gi mnga’ bdag ’jam dpal gzhon nur gyur pa la phyag ’tshal lo.<br />ston pa’i gtso bo sangs rgyas bcom ldan dang, bstan pa ’jug byung dam pa’i chos mchog dang, ’chad du ’jug dang ’chad pa ’khor gyi gtso, shā ri’i bu dang blo gros mi zad dang, gzhan yang mtshan smos ’di dag gis mtshon pa’i, ’gro ba gsum gyi bla ma dkon mchog gsum, phyogs dus kun na bzhugs pa ma lus la, spyi bo sa la gtugs te phyag ’tshal nas, spyod pa gang gis ’phags rnams nges ’byung tshul, thabs mkhas ’dus pa chen po nges pa ’di, bdag pas blo zhan rnams la phan gdags phyir, bla ma’i lung las brten te tshig tsam dbye.<br />’di la dgos pa dang, brjod par bya ba dang, ’brel pa dang, bsdus pa’i don dang, tshig gi don rnam pa ’di lngas bshad par bya’o. de la mdo sde’i dgos pa ni mi gnas pa’i mya ngan las ’das pa ste, de thabs ’dis thob par byed pa’i phyir ro. brjod par bya ba ni mi zad pa brgyad cu ste: de la mi zad pa brgyad cu ni sems bskyed pa dang, bsam pa dang, sbyor ba dang, lhag pa’i bsam pa dang, pha rol tu phyin pa drug dang, tshad med pa bzhi dang, mngon par shes pa lnga dang, bsdu ba’i dngos po bzhi dang, so so yang dag par rig pa bzhi dang, rton pa bzhi dang, bsod nams kyi tshogs dang, ye shes kyi tshogs dang, byang chub kyi phyogs sum cu rtsa bdun dang, zhi gnas dang, lhag mthong dang, gzungs dang, spobs pa dang, chos kyi mdo bzhi dang, bgrod pa gcig gi lam du gyur pa dang, thabs la mkhas pa’o. ’brel pa ni de gnyis ’brel pa ste, thabs dang thabs can du gyur pa’i phyir ro. bsdus pa’i don ni rnam pa bcu dgu ste: gleng gzhi dang, gleng bslang ba dang, chos rnams kyi gzhi dang, de’i ’bras bu dang, bdag dang gzhan gyi don byed pa dang, snying brtse ba dang, yo byad dang, yongs su smin par bya ba’i mthu dang, bstan par bya ba’i mthu ’thob pa dang, de’i thabs shes pa dang, tshogs kyi lam dang, sbyor ba’i lam dang, mthong ba’i lam dang, sgom pa’i lam dang, der sbyor bar byed pa dang, lung bstan pa thob pa dang, de thob par bya ba rnam par gzhag pa dang, rang byang chub dang, chos kyi ’khor lo bskor ba ste; de la bsdus pa’i don bstan pa ni mdo sde’i don bde bar zin par bya ba’i phyir ro. de la ’di skad bdag gis thos pa zhes bya ba nas brtsams te, tshad med brjod du med pa’i byang chub sems dpa’ dang thabs gcig go zhes bya ba yan chad kyis gleng gzhi bstan to, de nas bcom ldan ’das byang chub sems dpa’i spyod pa la ’jug pa zhes bya ba nas brtsams te, chos nyan pa’i phyir ’dus so zhes bya ba yan chad kyis gleng bslang ba bstan to, de nas tshe dang ldan pa sha ra dva ti’i bus zhes bya ba nas brtsams te, ’di ni byang chub sems dpa’ rnams kyi sems mi zad pa’o zhes bya ba yan chad kyis chos rnams kyi gzhi bstan to, gzhan yang sha ra dva ti’i bu byang chub sems dpa’ rnams kyi bsam pa mi zad pa zhes bya ba nas brtsams te, ’di ni lhag pa’i bsam pa mi zad pa’o zhes bya ba yan chad bsam pa dang, sbyor ba dang, lhag pa’i bsam pa gsum gyis de’i ’bras bu bstan to, de nas tshe dang ldan pa sha ra dva ti’i bus zhes bya ba nas brtsams te, sngon gyi sbyangs pa byas pa stong phrag sum cu rtsa gnyis mi skye ba’i chos la bzod pa thob pa yan chad pha rol tu phyin pa drug gis bdag dang gzhan gyi don byed pa bstan to, de nas byang chub sems dpa’ blo gros mi zad pas zhes bya ba nas brtsams te, btsun pa sha ra dva ti’i bu byang chub sems dpa’ rnams kyi btang snyoms mi zad pa zhes bya ba yan chad kyis snying brtse bstan to, gzhan yang btsun pa sha ra dva ti’i bu zhes bya ba nas brtsams te, byang chub sems dpa’ rnams kyi mngon par shes pa lnga mi zad pa zhes bya ba yan chad kyis yo byad (4a) bstan to, gzhan yang btsun pa sha ra dva ti’i bu zhes bya ba nas brtsams te, bsdu ba’i dngos po bzhi mi zad pa zhes bya ba yan chad kyis yongs su smin par bya ba’i mthu bstan to, gzhan yang btsun pa sha ra dva ti’i bu zhes bya ba nas brtsams te, so so yang dag par rig pa bzhi mi zad pa zhes bya ba yan chad kyis bstan par bya ba’i mthu ’thob pa bstan to, gzhan yang btsun pa sha ra dva ti’i bu zhes bya ba nas brtsams te, rton pa bzhi mi zad pa zhes bya ba yan chad kyis de’i thabs shes pa bstan to, gzhan yang btsun pa sha ra dva ti’i bu zhes bya ba nas brtsams te, bsod nams dang ye shes kyi tshogs mi zad pa’o zhes bya ba yan chad kyis tshogs kyi lam bstan to, btsun pa sha ra dva ti’i bu zhes bya ba nas brtsams te, ’di dag ni byang chub sems dpa’ rnams kyi stobs mi zad pa’o zhes bya ba yan chad kyis sbyor ba’i lam bstan to, gzhan yang btsun pa sha ra dva ti’i bu zhes bya ba nas brtsams te, byang chub kyi yan lag bdun no zhes bya ba yan chad kyis mthong ba’i lam bstan to, gzhan yang btsun pa sha ra dva ti’i bu zhes bya ba nas brtsams te, lam mi zad pa’o zhes bya ba yan chad kyis sgom pa’i lam bstan to, gzhan yang btsun pa sha ra dva ti’i bu zhes bya ba nas brtsams te, zhi gnas dang lhag mthong mi zad pa’o zhes bya ba yan chad kyis der sbyor bar byed pa bstan to, gzhan yang btsun pa sha ra dva ti’i bu zhes bya ba nas brtsams te, gzungs dang spobs pa mi zad pa zhes bya ba yan chad kyis lung bstan pa thob pa bstan to, gzhan yang btsun pa sha ra dva ti’i bu zhes bya ba nas brtsams te, chos kyi mdo bzhi mi zad pa zhes bya ba yan chad kyis de thob pa rnam par gzhag pa  bstan to, gzhan yang btsun pa sha ra dva ti’i bu zhes bya ba nas brtsams te, bgrod pa gcig pa’i lam mi zad pa zhes bya ba yan chad kyis rang byang chub bstan to, gzhan yang btsun pa sha ra dva ti’i bu zhes bya ba nas brtsams te, thabs mi zad pa zhes bya ba yan chad kyis chos kyi ’khor lo rab tu bskor ba bstan to.<br />tshig gi don ni bsdus pa’i don rig par bya ba’i phyir te, ’di skad bdag gis thos pa dus gcig na zhes bya ba la sogs pa’i don rgyas par ston pa gang yin pa’o.&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Chinese'><div class='kilderef' id='9002177'></div><div class='clear'></div><span id='9002177bi' class='paragraph'>
+							阿差末菩薩經卷第一西晉月氏國三藏竺法護譯&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Chinese'><div class='kilderef' id='9005459'></div><div class='clear'></div><span id='9005459bi' class='paragraph'>
+							大方等大集經卷第二十七宋涼州沙門智嚴共寶雲譯無盡意菩薩品第十二之一&nbsp;</span></div></div><div class='clear'></div></div><div class='clear'></div><div class='BolkContainer'><!-- BolkContainer start (219) --><div class='textvar' style='width:15.666666666667%;'><div class='Tibetan'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "10113940";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='10113941'></div><div class='clear'></div><span id='10113941bi' class='paragraph'>
+							&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Sanskrit'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "8992331";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='8992332'></div><div class='clear'></div><span id='8992332bi' class='paragraph'>
+							I. Nidāna;&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='English'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "8995613";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='8995614'></div><div class='clear'></div><span id='8995614bi' class='paragraph'>
+							I. The Occasion&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Tibetan'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "9633614";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='9633615'></div><div class='clear'></div><span id='9633615bi' class='paragraph'>
+							nidāna: de la gleng gzhi ni mdo sde ’byung ba’i rgyu ste, yang dag par sdud par mdzad pa rnams kyis yid ches par bya ba’i phyir thams cad du smos so. de’ang 1. gnas dang, 2. ston pa dang, 3. ’khor phun sum tshogs pas rab tu phye ba ste, gnas gang na, gang zhig, su dag dang thabs cig tu bzhugs nas chos kyi rnam grangs ’di bshad ces sbyar ro. de la 1. gnas ni <b>yon tan thams cad kyi tshogs dpag tu med pa</b> zhes bya ba’i bar gyis bstan, 2. ston pa ni <b>sangs rgyas kyi mdzad pa lhun gyis grub pa rgyun mi ’chad</b> ces bya ba’i bar gyis bstan, 3. ’khor ni <b>brjod du med pa’i byang chub sems dpa’</b> zhes bya ba’i bar gyis bstan to - "The occasion (nidāna) is the cause (hetu) of the sūtra’s origination, and those who recite the canon (saṃgītikāra) always mention it to produce faith. ..."&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Chinese'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "9002177";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='9002178'></div><div class='clear'></div><span id='9002178bi' class='paragraph'>
+							&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Chinese'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "9005459";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='9005460'></div><div class='clear'></div><span id='9005460bi' class='paragraph'>
+							&nbsp;</span></div></div><div class='clear'></div></div><div class='clear'></div><div class='BolkContainer'><!-- BolkContainer start (219) --><div class='textvar' style='width:15.666666666667%;'><div class='Tibetan'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "10113941";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='10113942'></div><div class='clear'></div><span id='10113942bi' class='paragraph'>
+							’di skad bdag gis thos pa dus gcig na&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Sanskrit'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "8992332";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='8992333'></div><div class='clear'></div><span id='8992333bi' class='paragraph'>
+							evaṃ mayā śrutam ekasmin samaye;&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='English'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "8995614";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='8995615'></div><div class='clear'></div><span id='8995615bi' class='paragraph'>
+							Thus I once heard:&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Tibetan'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "9633615";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='9633616'></div><div class='clear'></div><span id='9633616bi' class='paragraph'>
+							de la <b>’di skad bdag gis thos pa dus gcig na</b> zhes bya ba la sogs pa ni ’phags pa sdud pa mdzad pa rnams kyi tshig ste; <b>’di skad</b> ces bya ba ni mdo sde ’di las mi zad pa brgyad cu zhig ’og nas ’byung ba la bya’o; <b>bdag gis thos pa</b> zhes bya ba ni gzhan las nyid gtam du thos ni ma yin gyis sdud pa mdzad pa nyid kyis bcom ldan ’das las mngon sum du rna ba’i dbang pos thos pa la bya’o; <b>dus gcig na</b> zhes bya ba ni de bzhin gshegs pa skye bo mang po’i don la, dus gzhan dag tu ni mdo sde ’chad cing sems can gyi don gzhan mdzad pas mdo sde ’di dus gcig cig tu bshad do zhes bya ba’i tha tshig go; rnam pa gnyis su sdud par mdzad pa nyid dus gzhan dag tu chos gzhan mnyan nas dus gcig cig tu mdo sde ’di lan  cig mnyan pa la’ang bya ste, dus gcig lan cig mnyan pa des sdud par mdzad pa nyid mang du thos pa dang thos pa ’dzin pa yin par yang zhar la bstan to.&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Chinese'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "9002178";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='9002179'></div><div class='clear'></div><span id='9002179bi' class='paragraph'>
+							聞如是一時&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Chinese'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "9005460";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='9005461'></div><div class='clear'></div><span id='9005461bi' class='paragraph'>
+							如是我聞一時&nbsp;</span></div></div><div class='clear'></div></div><div class='clear'></div><div class='BolkContainer'><!-- BolkContainer start (219) --><div class='textvar' style='width:15.666666666667%;'><div class='Tibetan'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "10113942";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='10113943'></div><div class='clear'></div><span id='10113943bi' class='paragraph'>
+							bcom ldan ’das rgyal po’i khab na ... bzhugs te&nbsp;</span><span id='10113944bi' class='paragraph'>
+					de bzhin gshegs pa’i spyod yul&nbsp;</span><span id='10113945bi' class='paragraph'>
+					rin po che bkod pa’i ’khor gyi khyams&nbsp;</span><span id='10113946bi' class='paragraph'>
+					de bzhin gshegs pa thams cad kyi gnas&nbsp;</span><span id='10113947bi' class='paragraph'>
+					bsod nams chen po’i rgyan gyi tshogs bsags pa&nbsp;</span><span id='10113948bi' class='paragraph'>
+					spyod pa chen po’i rgyu ’thun pa, sangs rgyas thams cad kyi chos rnam par smin pas mngon par grub pa&nbsp;</span><span id='10113949bi' class='paragraph'>
+					byang chub sems dpa’ chen po’i gnas&nbsp;</span><span id='10113950bi' class='paragraph'>
+					chos kyi dbyings mtha’ yas par bstan pa&nbsp;</span><span id='10113951bi' class='paragraph'>
+					de bzhin gshegs pa’i rnam par sprul pa’i byin gyi rlabs&nbsp;</span><span id='10113952bi' class='paragraph'>
+					chags pa med pa’i spyod yul gyi ye shes la ’jug pa&nbsp;</span><span id='10113953bi' class='paragraph'>
+					dga’ ba chen po yang dag par skyed pa&nbsp;</span><span id='10113954bi' class='paragraph'>
+					dran pa dang blo gros dang rtogs pa la ’jug pa&nbsp;</span><span id='10113955bi' class='paragraph'>
+					kun nas ma smad pa&nbsp;</span><span id='10113956bi' class='paragraph'>
+					ye shes rnam par dpyod pa&nbsp;</span><span id='10113957bi' class='paragraph'>
+					de la ma chags pa’i rtogs pa la ’jug pa&nbsp;</span><span id='10113958bi' class='paragraph'>
+					phyi ma’i mtha’i bskal par mngon par bstod pa&nbsp;</span><span id='10113959bi' class='paragraph'>
+					yon tan thams cad kyi tshogs dpag tu med pa na bzhugs te&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Sanskrit'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "8992333";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='8992334'></div><div class='clear'></div><span id='8992334bi' class='paragraph'>
+							bhagavān rājagṛhe viharati sma;&nbsp;</span><span id='8992335bi' class='paragraph'>
+					tathāgatagocare;&nbsp;</span><span id='8992336bi' class='paragraph'>
+					ratnavyūhamaṇḍalamāḍe;&nbsp;</span><span id='8992337bi' class='paragraph'>
+					sarvatathāgataniveśane;&nbsp;</span><span id='8992338bi' class='paragraph'>
+					mahāpuṇyālaṃkārasaṃbhāropacaye;&nbsp;</span><span id='8992339bi' class='paragraph'>
+					mahācaryāniṣyande sarvabuddhadharmavipākābhinirvṛtte;&nbsp;</span><span id='8992340bi' class='paragraph'>
+					mahābodhisattvabhavane;&nbsp;</span><span id='8992341bi' class='paragraph'>
+					anantadharmadhātusaṃdarśane;&nbsp;</span><span id='8992342bi' class='paragraph'>
+					tathāgatavikurvāṇādhiṣṭhāne;&nbsp;</span><span id='8992343bi' class='paragraph'>
+					asaṅgagocarajñānapraveśe;&nbsp;</span><span id='8992344bi' class='paragraph'>
+					mahāmuditāsamudaye;&nbsp;</span><span id='8992345bi' class='paragraph'>
+					smṛtimatigatipraveśe;&nbsp;</span><span id='8992346bi' class='paragraph'>
+					’nānindite;&nbsp;</span><span id='8992347bi' class='paragraph'>
+					jñānavyavacāre;&nbsp;</span><span id='8992348bi' class='paragraph'>
+					’tanmayāvabodhapraveśe;&nbsp;</span><span id='8992349bi' class='paragraph'>
+					’parāntakalpābhiṣṭute;&nbsp;</span><span id='8992350bi' class='paragraph'>
+					sarvaguṇāprameyasaṃcaye;&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='English'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "8995615";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='8995616'></div><div class='clear'></div><span id='8995616bi' class='paragraph'>
+							a) [Qualities of the place (sthānasaṃpad):] The Lord was staying in Rājagṛha [House of the King, the great town of Rājagṛha, or, in the highest meaning (paramārthatas), the place of the Awakened Lord who is the king of religion (dharmarāja), namely the pure sphere of all moments of existence (viśuddhadharmadhātu) ], [that house (gṛha) has seven characteristics, namely 1. profoundness (gaṃbhīralakṣaṇa), in being]&nbsp;</span><span id='8995617bi' class='paragraph'>
+					the place of the Tathāgatas [uninterrupted by objects and forms (ālambanākārāparicchinna) like the sphere of empty space (ākāśadhātu) ]&nbsp;</span><span id='8995618bi' class='paragraph'>
+					a round citadel adorned with jewels [which are the qualities of a Buddha, or the outcome of his powers]&nbsp;</span><span id='8995619bi' class='paragraph'>
+					[3. being adopted (parigṛhītalakṣaṇa), that is, blessed by the presence of the Tathāgatas, and thus] the dwelling place of all the Tathāgatas&nbsp;</span><span id='8995620bi' class='paragraph'>
+					[and 4. the quality of cause (hetusaṃpallakṣaṇa) being] the great accumulation of the adornments of merit [and knowledge immeasurable, which is cause of the sphere of all moments of existence (dharmadhātu) ]&nbsp;</span><span id='8995621bi' class='paragraph'>
+					[5. the quality of fruit (phalasaṃpallakṣaṇa) being] the outcome of great practice, and produced through maturation of all the qualities of a Buddha&nbsp;</span><span id='8995622bi' class='paragraph'>
+					and [6. spaciousness (vistīrṇalakṣaṇa) as it is] the home of the great bodhisattvas&nbsp;</span><span id='8995623bi' class='paragraph'>
+					[and 7. the quality of magic (ṛddhisaṃpallakṣaṇa) ] displaying infinitely the sphere of all moments of existence;&nbsp;</span><span id='8995624bi' class='paragraph'>
+					[that magic being of nine kinds: (a) the magic of appearance and change (nirmāṇapariṇāmarddhi):] blessed with the presence of the magic of the Tathāgatas [thus making the inexistent exist, and changing base things like stone and wood into precious things like gold, silver and jewels) ];&nbsp;</span><span id='8995625bi' class='paragraph'>
+					[ (b) the magic of being the basis of no vices (niṣkleśāśrayarddhi):] the way into the field [namely the sphere of all moments of existence (dharmadhātu) ] through unattached knowledge;&nbsp;</span><span id='8995626bi' class='paragraph'>
+					[ (c) the magic of splendour (prabhāsvararddhi):] the source of great happiness [producing joy in living beings];&nbsp;</span><span id='8995627bi' class='paragraph'>
+					[ (d) the magic of not being mistaken (aviparyāsarddhi):] the way into recollection, intelligence and understanding [of religion];&nbsp;</span><span id='8995628bi' class='paragraph'>
+					(e) the magic of beauty (śobhanarddhi) never to be derided [by anyone]&nbsp;</span><span id='8995629bi' class='paragraph'>
+					[ (f) the magic of the intention to teach disciples according to their individual needs (prayojanarddhi):] consideration through wisdom;&nbsp;</span><span id='8995630bi' class='paragraph'>
+					[and (g) the magic of enjoying the religion of the great way (mahāyānadharmaparibhogarddhi):] the way into understanding not attached to that [viz. the activity of the above-mentioned wisdom, nor to the activity of worldly knowledge (lokajñānavicāra) ];&nbsp;</span><span id='8995631bi' class='paragraph'>
+					[ (i) the magic of continuity (apratiprasrabdharddhi):] to be praised through future world-ages [never being bereft of that kind of magic];&nbsp;</span><span id='8995632bi' class='paragraph'>
+					[ (h) the magic accompanied by joy (sukhasaṃpannarddhi):] an immeasurable multitude of all good qualities [the worldly and unworldly qualities like recollection (smṛti), etc., the wings of awakening (bodhipakṣika), the powers and intrepidities (balavaiśāradya), etc., the qualities of the Buddhas].&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Tibetan'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "9633616";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='9633617'></div><div class='clear'></div><span id='9633617bi' class='paragraph'>
+							Etymology of bhagavant as both bhagna- and bhaga-vant: <b>bcom ldan ’das</b> zhes bya ba ni bgegs bcom pa dang ldan pa la bya ste: bgegs kyang ’dir bla na med pa’i byang chub thob pa la bar du gcod par byed pa bdud rnam pa bzhi la bya’o. bdud rnam pa bzhi ni lha’i bu’i bdud dang, nyon mongs pa’i bdud dang, phung po’i bdud dang, ’chi bdag gi bdud do. de la lha’i bu’i bdud ni byang chub kyi shing drung du byams pa’i ting nge ’dzin gyis bcom, nyon mongs pa’i bdud kyang byang chub mngon par rtogs pa’i tshe bcom, phung po’i bdud kyang byang chub mngon par rtogs pa’i tshe kun gzhi rnam par shes pa gnas yongs su gyur pas bcom, ’chi bdag gi bdud kyang grong khyer yangs pa can du mya ngan las ’da’ ba las mi ’da’ bar zla ba gsum du tshe’i ’du byed slar bsnur te; tshe la dbang thob pas ’chi bdag gi bdud kyang der bcom mo. yang na ’di la legs pa mnga’ bas bcom ldan ’das zhes bya ste, legs pa zhes bya ba ni dbang phyug dang, gzugs bzang ba dang, grags pa dang, dpal dang, ye shes dang, brtson ’grus rnams la bya ste, de la dbang phyug ni ’jig rten dang ’jig rten las ’das pa’i longs spyod bla na yod pa dang, bla na med pa dang ldan pa la bya’o; gzugs bzang ba ni skyes bu chen po’i mtshan sum cu rtsa gnyis dang dpe byad bzang po brgyad cu dang ldan pa’o; grags pa ni ’jig rten dang ’jig rten las ’das pa’i yon tan phun sum tshogs par phyogs thams cad du grags pa la bya’o; dpal ni bdag nyid kyi bsam pa yongs su rdzogs pa dang dpag bsam gyi shing dang yid bzhin gyi nor bu rin po che bzhin du sems can thams cad kyi dpal du gyur te, re ba yongs su rdzogs pa la bya’o; ye shes ni shes bya’i dngos po thams cad la ma chags shing thogs pa med par mkhyen pa la bya’o; brtson ’grus ni bskal pa grangs med pa gsum gyi bar du sems can gyi don mi gtong ba’i brtson ’grus dang ldan pa la bya’o.<br />Cf. Āloka p. 725-81:<br />kleshakarma tathā janma kleshajnyeyāvṛtī tathā<br />yena vaipākṣikā bhagnās teneha bhagavān smṛte //<br />ity ārṣoktyā nairuktavidhānena kleshādhikaṃ bhagnavān iti bhagavān. atha vā<br />aishvaryasya samagrasya rūpasya yashasaḥ shriyaḥ<br />jnyānasyātha prayatnasya ṣaṇṇāṃ bhaga iti shrutiḥ //<br />so ’syāstīti samagraishvaryādimān bhagavān viharati smeti saṃbandhaḥ.<br />Simonsson p. 266-68 has more on the subject.<br />ṭ. fol.4a5-7: <b>rgyal po’i khab</b> ces bya ba nas <b>yon tan thams cad kyi tshogs dpag tu med pa na bzhugs</b> zhes bya ba’i bar du bcom ldan ’das kyi gnas phun sum tshogs pa bstan te: de la <b>rgyal po’i khab</b> ces bya ba ni rgyal po’i khab kyi grong khyer chen po la bya’o. yang na rgyal po ni sangs rgyas bcom ldan ’das chos kyi rgyal po la bya’o, khab ni chos kyi rgyal po de bzhugs pa’i gnas la bya ste, de yang don dam par chos kyi dbyings rnam par dag pa nyid la bzhugs pas chos kyi dbyings nyid la bya’o. The ṭīkā understands the place of the Lord on two levels, it is the actual town of Rājagṛha where his body is, but as the Awakened he is also one with total or absolute reality. On viharati sma v. ṭ. fol. 5b7-6a1.<br />4a7-b1: khab de yang mtshan nyid rnam pa bdun gyis bstan te: 1) zab pa’i mtshan nyid dang, 2) rgya che ba’i mtshan nyid dang, 3) yongs su bzung ba’i mtshan nyid dang, 4) rgyu phun sum tshogs pa’i mtshan nyid dang, 5) ’bras bu phun sum tshogs pa’i mtshan nyid dang, 6) rgyas pa’i mtshan nyid dang, 7) rdzu ’phrul phun sum tshogs pa’i mtshan nyid do.&nbsp;</span><span id='9633618bi' class='paragraph'>
+					de la <b>de bzhin gshegs pa’i spyod yul</b> zhes bya bas zab pa’i mtshan nyid bstan te, de bzhin gshegs pa’i spyod yul ni nam mkha’i dbyings dang ’dra bar dmigs pa dang rnam pa yongs su ma chad pas zab bo. Cf. Rgvbh. p. 31: tathāgataviṣayo hi shāriputrāyam arthas tathāgatagocaraḥ.&nbsp;</span><span id='9633619bi' class='paragraph'>
+					<b>rin po che’i bkod pa’i ’khor gyi khyams</b> zhes bya bas rgya che ba’i mtshan nyid bstan te, stobs dang mi ’jigs pa la sogs pa sangs rgyas kyi chos rin po che rnams kyis spras shing brgyan pa’am, yang na de bzhin gshegs pa’i mthu las byung ba’i rin po che rnams kyi pho brang de spras pas na de skad ces bya’o. Cf. Rgvbh. p. 528: vipularatnavyūhamaṇḍalavyūhanivṛttitathāgatapariṣat...&nbsp;</span><span id='9633620bi' class='paragraph'>
+					<b>de bzhin gshegs pa thams cad kyi gnas</b> zhes bya bas yongs su bzung ba’i mtshan nyid bstan te, gnas de gzhan gyis bzung ba ma yin gyi, de bzhin gshegs pa’i zhabs kyis bcags shing byin gyis brlabs zhes bya ba’i tha tshig go.&nbsp;</span><span id='9633621bi' class='paragraph'>
+					<b>bsod nams chen po’i rgyan gyi tshogs bsags pa</b> zhes bya bas rgyu phun sum tshogs pa’i mtshan nyid bstan te, de bzhin gshegs pa’i gnas chos kyi dbyings de bsod nams dang ye shes kyi tshogs dpag tu med pa’i rgyu las byung ba zhes bya ba’i tha tshig ste, ye shes kyi tshogs dngos su ma smos kyang, chos kyi dbyings de bsod nams dang ye shes kyi tshogs gnyi ga yongs su rdzogs pa las thob pas na ye shes kyi tshogs kyang zlas bstan te, tshogs de gnyis byang chub chen po thob pa’i rgyan yin pa’i phyir ro. de la bsod nams dang ye shes kyi tshogs che ba yang gzhi dang, skyed pa dang, rang bzhin che ba’i phyir te; de la gzhi ni de bzhin gshegs pa’i sku’i phrin las so; skyed pa ni thugs kyi phrin las so; rang bzhin ni gsung gi phrin las te, sku dang thugs dang gsung khyad par can de lta bu las byung bas na chen po zhes bya’o.&nbsp;</span><span id='9633622bi' class='paragraph'>
+					<b>spyod pa chen po’i rgyu mthun pa</b> zhes bya ba dang <b>sangs rgyas thams cad kyi chos rnam par smin pas mngon par ’grub pa</b> zhes bya ba’i tha tshig ’di gnyis kyis ’bras bu phun sum tshogs pa’i mtshan nyid bstan te, de la spyod pa chen po zhes bya ba ni sa dang pha rol tu phyin pa la sogs pa’i spyod pa la bya ba’am, yang na sangs rgyas dang byang chub sems dpa’ chen po rnams kyi spyod pa yin pas na spyod pa chen po zhes bya ste; spyod pa de dag dang mthun pa’i ’bras bu la rgyu mthun pa zhes bya’o. sangs rgyas thams cad kyi chos zhes bya ba ni stobs dang mi ’jigs pa dang ma ’dres pa la sogs pa la bya’o. ci’i phyir sangs rgyas kyi chos zhes bya zhe na? nyan thos dang rang sangs rgyas la sogs pa dang thun mong ma yin pa’i phyir te, chos de dag gi rnam par smin pa las byung bas na rnam par smin pas mngon par grub pa zhes bya’o.&nbsp;</span><span id='9633623bi' class='paragraph'>
+					<b>byang chub sems dpa’ chen po’i gnas</b> zhes bya bas rgyas pa’i mtshan nyid bstan te, gnas de na byang chub sems dpa’ sa chen po la gnas pa rnams kyang bzhugs te, bcud kyis rgyas zhes bya ba’i tha tshig go.&nbsp;</span><span id='9633624bi' class='paragraph'>
+					<b>chos kyi dbyings mtha’ yas par bstan</b> zhes bya bas rdzu ’phrul phun sum tshogs pa’i mtshan nyid bstan te, rdzu ’phrul gyi mthus zag pa dang bcas pa dang zag pa med pa’i chos rnams so so yid bzhin du sbyar te bstan pa mtha’ yas pa la bya’o.&nbsp;</span><span id='9633625bi' class='paragraph'>
+					<b>de bzhin gshegs pa’i rnam par sprul pa’i byin gyi brlabs</b> zhes bya ba nas <b>yon tan thams cad kyi tshogs dpag tu med</b> ces bya ba’i bar gyis rdzu ’phrul de nyid las rnam pa dgur phye nas bstan te, dgu gang zhe na? 1) sprul pa dang sgyur ba’i rdzu ’phrul dang, 2) nyon mongs pa med pa’i gzhi’i rdzu ’phrul dang, 3) ’od gsal ba’i rdzu ’phrul dang, 4) phyin ci ma log pa’i rdzu ’phrul dang, 5) kun tu mdzes pa’i rdzu ’phrul dang, 6) dgos pa dang bcas pa’i rdzu ’phrul dang, 7) theg pa chen po’i chos la longs spyod pa’i rdzu ’phrul dang, 8) rgyun mi ’chad pa’i rdzu ’phrul dang, 9) bde ba dang ldan pa’i rdzu ’phrul te.<br />5a6-7: de la <b>de bzhin gshegs pa’i rnam par sprul pa’i byin gyi brlabs</b> zhes bya bas sprul pa dang sgyur ba’i rdzu ’phrul bstan te, de la sprul pa ni med pa las yod par sprul pa’o; sgyur ba ni rdo dang shing la sogs pa’i dngos po ngan pa las gser dang dngul dang rin po che la sogs par sgyur ba’o.&nbsp;</span><span id='9633626bi' class='paragraph'>
+					<b>chags pa med pa’i spyod yul gyi ye shes la ’jug pa</b> zhes bya bas nyon mongs pa med pa’i gzhi’i rdzu ’phrul bstan te, ’dod chags la sogs pa’i dri mas ma chags ma gos pa’i ye shes kyi chos kyi dbyings de la ’jug pa’i phyir ro.&nbsp;</span><span id='9633627bi' class='paragraph'>
+					<b>dga’ ba chen po yang dag par skyed pa</b> zhes bya bas ’od gsal ba’i rdzu ’phrul bstan te, ’od gsal ba’i rdzu ’phrul gyis sems can rnams dga’ bar ’gyur ba’i phyir ro.&nbsp;</span><span id='9633628bi' class='paragraph'>
+					<b>dran pa dang blo gros dang rtogs pa la ’jug pa</b> zhes bya bas phyin ci ma log pa’i rdzu ’phrul bstan te, dran pas dmigs pa la ma rmongs, blo gros kyis chos kyi don rtogs, rtogs pas chos kyi don de gtan la ’bebs shing dbang du gyur pas na phyin ci ma log pa’o.&nbsp;</span><span id='9633629bi' class='paragraph'>
+					<b>kun nas ma smad pa</b> zhes bya bas kun tu mdzes pa’i rdzu ’phrul bstan te, rdzu ’phrul gyi spyod lam la sogs pas mdzes pas gzhan gyis smad cing ’phyas gdags pa la sogs pa med pa’i don to.&nbsp;</span><span id='9633630bi' class='paragraph'>
+					<b>ye shes rnam par spyod pa</b> zhes bya bas dgos pa dang bcas pa’i rdzu ’phrul bstan te, ’jig rten dang ’jig rten las ’das pa’i ye shes rnam pa sna tshogs kyis so so’i skye bo dang ’phags pa rnams kyi don du gar rigs rigs su ston pa la bya’o.<br />Or, literally, "not consisting of that".&nbsp;</span><span id='9633631bi' class='paragraph'>
+					<b>ma chags pa’i rtogs pa la ’jug pa</b> zhes bya bas theg pa chen po’i chos la longs spyod pa’i rdzu ’phrul bstan te, <b>de</b> zhes bya bas ni gong du smos pa’i ye shes kyi spyod pa la bya ste, ’jig rten gyi ye shes rnam par spyod pa la ma chags pa’i rdzu ’phrul gyis theg pa chen po’i chos la longs spyod ces bya ba’i don to.&nbsp;</span><span id='9633632bi' class='paragraph'>
+					<b>phyi ma’i mtha’i bskal par mngon par bstod pa</b> zhes bya bas rgyun mi ’chad pa’i rdzu ’phrul bstan te, rdzu ’phrul de dang nam du yang mi ’bral bas rtag tu ldan par bsngags shing bshad ces bya ba’i tha tshig go.&nbsp;</span><span id='9633633bi' class='paragraph'>
+					<b>yon tan thams cad kyi tshogs dpag tu med pa</b> zhes bya bas bde ba dang ldan pa’i rdzu ’phrul bstan te, ’jig rten dang ’jig rten las ’das pa’i yon tan dran pa nye bar bzhag pa la sogs pa, byang chub kyi phyogs dang stobs dang mi ’jigs pa la sogs pa sangs rgyas kyi chos rnams kyi yon tan rnams dang ldan na bde ba phun sum tshogs pa’i phyir ro.<br /><small>5b7-6a1:</small> <b>bzhugs te</b> zhes bya ba ni gnas de lta bu na spyod lam bzhi’i tshul du bzhugs pa’am, tshad med bzhi’i tshul du bzhugs pa la bya’o.<br />Akṣ has this paragraph – as in several cases also the following paragraphs – in common with other chapters of Msp, cf. the introduction.&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Chinese'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "9002179";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='9002180'></div><div class='clear'></div><span id='9002180bi' class='paragraph'>
+							佛在&nbsp;</span><span id='9002181bi' class='paragraph'>
+					如來所遊居土&nbsp;</span><span id='9002182bi' class='paragraph'>
+					於寶嚴淨巍巍道場&nbsp;</span><span id='9002183bi' class='paragraph'>
+					悉是正覺之所建立&nbsp;</span><span id='9002184bi' class='paragraph'>
+					大德莊嚴&nbsp;</span><span id='9002185bi' class='paragraph'>
+					大德莊嚴而依積累神妙行業&nbsp;</span><span id='9002186bi' class='paragraph'>
+					成佛報應&nbsp;</span><span id='9002187bi' class='paragraph'>
+					&nbsp;</span><span id='9002188bi' class='paragraph'>
+					宣揚無量如來變化&nbsp;</span><span id='9002189bi' class='paragraph'>
+					入無底慧遊於殊勝&nbsp;</span><span id='9002190bi' class='paragraph'>
+					心懷悅豫&nbsp;</span><span id='9002191bi' class='paragraph'>
+					剖判普等&nbsp;</span><span id='9002192bi' class='paragraph'>
+					&nbsp;</span><span id='9002193bi' class='paragraph'>
+					所修聖行&nbsp;</span><span id='9002194bi' class='paragraph'>
+					諮嗟當來&nbsp;</span><span id='9002195bi' class='paragraph'>
+					無際功勳&nbsp;</span><span id='9002196bi' class='paragraph'>
+					名稱無限&nbsp;</span></div></div><div class='textvar' style='width:15.666666666667%;'><div class='Chinese'>                                <script language="javascript" type="text/javascript">
+                                    tekstid = "9005461";
+                                    kilderef = "";
+                                    $('#' + tekstid).text(kilderef);
+                                </script>
+                        <div class='kilderef' id='9005462'></div><div class='clear'></div><span id='9005462bi' class='paragraph'>
+							佛遊王舍城&nbsp;</span><span id='9005463bi' class='paragraph'>
+					如來行處&nbsp;</span><span id='9005464bi' class='paragraph'>
+					寶莊嚴堂&nbsp;</span><span id='9005465bi' class='paragraph'>
+					&nbsp;</span><span id='9005466bi' class='paragraph'>
+					是大功德之所修成&nbsp;</span><span id='9005467bi' class='paragraph'>
+					是大功德之所修成佛一切法本行果報&nbsp;</span><span id='9005468bi' class='paragraph'>
+					苞容無量諸菩薩眾&nbsp;</span><span id='9005469bi' class='paragraph'>
+					其所講宣悉是無量甚深之義&nbsp;</span><span id='9005470bi' class='paragraph'>
+					皆是如來神力護持&nbsp;</span><span id='9005471bi' class='paragraph'>
+					入無礙行微妙智門&nbsp;</span><span id='9005472bi' class='paragraph'>
+					其心歡喜&nbsp;</span><span id='9005473bi' class='paragraph'>
+					得念進意&nbsp;</span><span id='9005474bi' class='paragraph'>
+					&nbsp;</span><span id='9005475bi' class='paragraph'>
+					分別智慧&nbsp;</span><span id='9005476bi' class='paragraph'>
+					&nbsp;</span><span id='9005477bi' class='paragraph'>
+					盡未來世不可窮盡&nbsp;</span><span id='9005478bi' class='paragraph'>
+					&nbsp;</span></div></div><div class='clear'></div></div><div class='clear'></div><div class='BolkContainer'><!-- BolkContainer start (348) --><div class='textvar' style='width:15.666666666667%;'></div><div class='textvar' style='width:15.666666666667%;'></div><div class='textvar' style='width:15.666666666667%;'></div><div class='textvar' style='width:15.666666666667%;'></div><div class='textvar' style='width:15.666666666667%;'></div><div class='textvar' style='width:15.666666666667%;'></div></div><div class='clear'></div><div class="fontboks"><a onClick=onOffdiv('permlink') name="permlink" href="#permlink">Permanent link</a></div><div class='clear'></div><div class='perm_felt' id='permlink'>http://www2.hf.uio.no/common/apps/permlink/permlink.php?app=polyglotta&amp;context=ctext&amp;uid=6539feea-189e-11e4-856a-001cc4ddf0f4</div></div></div><!-- infofelt --></div><!-- divControl --><div class="clear"></div>
+<div style="clear:both"></div><div class="signatur"><div class="signatur_left">
+		<a href="https://wiki.uio.no/hf/dmlf/index.php/Kategori:Polyglotta:Documentation">Go to Wiki Documentation</a></br>Enhet: <a HREF=http://www.hf.uio.no>Det humanistiske fakultet</a> &nbsp; Utviklet av: <a href="http://www.hf.uio.no/tjenester/it">IT-seksjonen ved HF</a><br><a href="#" data-consent-action="show-settings">Cookie Settings</a> | <a href="#" data-consent-action="revoke">Revoke Consent</a></div><!--signatur_left -->
+		<div class="signatur_right"><a href="/admin/">Admin Pages</a></div>
+		<div style="clear:both"></div></div></body></html><SCRIPT LANGUAGE="JAVASCRIPT">
+    $("#tr_IA").click(function() {
+        if ($("#toggle_container_IA").is(':hidden'))
+            $("#toggle_container_IA").show();
+        else {
+            $("#toggle_container_IA").hide();
+        }
+        return false;
+    });
+
+    $("#tr_lang").click(function() {
+        if ($("#toggle_container_lan").is(':hidden'))
+            $("#toggle_container_lan").show();
+        else {
+            $("#toggle_container_lan").hide();
+        }
+        return false;
+    });
+
+    $("#tr_img").click(function() {
+        if ($("#toggle_container_img").is(':hidden'))
+            $("#toggle_container_img").show();
+        else {
+            $("#toggle_container_img").hide();
+        }
+        return false;
+    });
+
+    $("#diac2button").click(function() {
+        if ($("#ex3a").is(':hidden')) {
+            $("#ex3a").show();
+            $("#diac2button").html("Hide&#32Diacritica-help");
+        } else {
+            $("#ex3a").hide();
+            $("#diac2button").html("Diacritica-help");
+        }
+        return false;
+    });
+
+    $("#diacbutton").click(function() {
+        if ($("#diacritical_sign").is(':hidden')) {
+            $("#diacritical_sign").show();
+            $("#diacbutton").html("Hide&#32diacritica");
+        } else {
+            $("#diacritical_sign").hide();
+            $("#diacbutton").html("Diacritica");
+        }
+        return false;
+    });
+
+    $('#toggle_container_IA').click(function(e) {
+        e.stopPropagation();
+    });
+
+    $('#toggle_container_lan').click(function(e) {
+        e.stopPropagation();
+    });
+
+    $('#toggle_container_img').click(function(e) {
+        e.stopPropagation();
+    });
+
+    $('#ex3a').click(function(e) {
+        e.stopPropagation();
+    });
+
+    $('#diacritical_sign').click(function(e) {
+        e.stopPropagation();
+    });
+
+    //Kode for å sette inn diakritiske tegn
+    $('#diacritical > tbody > tr > td').click(function() {
+        //alert('red');
+        $("#sokeboks").val($("#sokeboks").val() + $(this).text());
+    });
+
+    $('.diac2button').text(($('.diacbutton').text() == 'Diacritica-help') ? 'Hide Diacritica-help' : 'Diacritica-help');
+
+    //Lukker alle åpnede pop'uper ved klikk på siden
+    $(document).click(function() {
+        $('#toggle_container_IA').hide();
+
+        $('#toggle_container_lan').hide();
+
+        $('#toggle_container_img').hide();
+
+        $('#diacritical_sign').hide();
+        $("#diacbutton").html("Diacritica");
+
+        $('#ex3a').hide();
+        $("#diac2button").html("Diacritica-help");
+    });
+</SCRIPT>

@@ -78,13 +78,14 @@ bin/nabu sync --axis classical,romance,epigraphy,slavic,germanic,celtic,italic,e
 
 `enable all` covers every ungated source. `sync --all` runs only the 23 automatic-policy sources: every manual- and frozen-policy source is skipped by it and comes back by name or by desk. Every wired source sits on at least one desk, so the desks together re-acquire the whole library (a source on several desks is visited by each). Syncing is network-bound: a single desk at a time is a fine grain for a staged restore.
 
-### Re-crawled on the paced rail — `rail_paced`, 18 sources
+### Re-crawled on the paced rail — `rail_paced`, 19 sources
 
 Each upstream is harvested by a polite paced crawl that resumes slice by slice: a full re-crawl is months-class wall clock. `rake rail:plan` prints the lanes and `rake rail:step[SLUG]` runs one yield-guarded slice; one slice proves the recipe, the rest is calendar time.
 
 `arak29-bible`, `cab-manuscripts`, `celt`, `corpus-thomisticum`, `damos`, `ecg`, `gutorglyn`,
 `hawramani-lexicon`, `korpus16`, `langas`, `mdz-protestant`, `ndl-kotenseki`,
-`nrich-geumseokmun`, `ntvmr`, `openampd`, `pleias-french-books`, `rhyddiaith`, `wellcome`.
+`nrich-geumseokmun`, `ntvmr`, `openampd`, `pleias-french-books`, `polyglotta-tlb`, `rhyddiaith`,
+`wellcome`.
 
 ### Re-acquired by a manual recipe — `manual`, 17 sources
 
