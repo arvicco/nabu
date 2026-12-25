@@ -111,7 +111,7 @@ module Nabu
           document_urn: result.document_urn, document_title: result.document_title,
           text: result.text, sequence: result.sequence, revision: result.revision,
           withdrawn: result.withdrawn,
-          provenance: result.provenance.map { |e| { event: e.event, tool: e.tool, at: e.at.to_s } }
+          provenance: result.provenance.map { |e| { event: e.event, tool: e.tool, at: e.date.to_s } }
         }.merge(credit_field(result)).merge(meter_field(result)).merge(findspot_field(result))
           .merge(lect_field(result)).merge(timeline_field(result))
       end

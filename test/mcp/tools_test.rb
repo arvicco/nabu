@@ -1375,6 +1375,17 @@ module MCP
       refute plain.key?("lect"), "no facet row means identity — the key never appears bare"
     end
 
+    def test_show_passage_provenance_stamps_are_utc_dates
+      seed_corpus
+      passage_id = @catalog[:passages].where(urn: "#{@grc.urn}:1.1").get(:id)
+      @catalog[:provenance].insert(event: "enriched", passage_id: passage_id, tool: "t",
+                                   at: Time.now)
+      shown = payload(call("nabu_show", { "urn" => "#{@grc.urn}:1.1" }))
+      stamps = shown.fetch("provenance").map { |event| event.fetch("at") }.reject(&:empty?)
+      refute_empty stamps
+      assert(stamps.all? { |at| at.match?(/\A\d{4}-\d{2}-\d{2}\z/) }, "a date, no hour, no zone: #{stamps}")
+    end
+
     # P81 U-5: the facet row's provenance basis rides as lect_basis, and a
     # ruling that STATES a below-certain tier merges the lect_certainty
     # object — certain and untiered bases add no certainty key (the

@@ -440,7 +440,7 @@ module Nabu
         passage.provenance.each do |event|
           # P112-2: an implicit "loaded" (no per-passage breadcrumb) may
           # carry no timestamp at all — render the event without one.
-          stamp = event.at ? "#{event.at}  " : ""
+          stamp = event.date ? "#{event.date}  " : ""
           say "    #{stamp}#{event.event}#{"  #{event.tool}" if event.tool}"
         end
       end

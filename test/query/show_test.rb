@@ -87,6 +87,14 @@ module Query
       assert_equal %w[loaded enriched], events.map(&:event)
     end
 
+    # A provenance stamp is a UTC date: the machine's zone (and the hour)
+    # never reaches a pasted transcript.
+    def test_provenance_date_is_the_utc_date_without_an_offset
+      late = Time.new(2026, 12, 21, 23, 30, 0, "-05:00") # 2026-12-22 04:30 UTC
+      assert_equal "2026-12-22", Nabu::Query::Show::ProvenanceEvent.new(event: "loaded", tool: "t", at: late).date
+      assert_nil Nabu::Query::Show::ProvenanceEvent.new(event: "loaded", tool: "t", at: nil).date
+    end
+
     # -- document ------------------------------------------------------------
 
     def test_document_urn_returns_header_and_ordered_passages

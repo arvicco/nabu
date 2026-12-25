@@ -8243,6 +8243,8 @@ class CLITest < Minitest::Test
       assert_match(/document: urn:nabu:test_adapter:one/, out)
       assert_match(/provenance:/, out)
       assert_match(/loaded/, out, "the loader's provenance event is listed")
+      assert_match(/^ {4}\d{4}-\d{2}-\d{2}  loaded/, out, "the provenance stamp is a date")
+      refute_match(/ [+-]\d{4}\b|\d{2}:\d{2}:\d{2}/, out, "no clock time and no zone offset")
     end
   end
 

@@ -32,7 +32,11 @@ module Nabu
     # depends on whichever db the global Store models are bound to.
     class Show
       # One provenance journal entry (architecture §5), chronological.
-      ProvenanceEvent = Data.define(:event, :tool, :at)
+      # #date is what readers print: the UTC date, never the machine's zone
+      # or the hour (a pasted transcript must not carry either).
+      ProvenanceEvent = Data.define(:event, :tool, :at) do
+        def date = at&.getutc&.strftime("%Y-%m-%d")
+      end
 
       # The document's timeline (P15-2), when it has one — shown by
       # `show` under the document/passage header. Signed historical years
