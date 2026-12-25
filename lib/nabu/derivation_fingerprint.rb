@@ -180,6 +180,7 @@ module Nabu
       store/indexer/clarify.rb
       store/alignment_indexer.rb store/lemma_frequencies.rb store/lemma_forms.rb
       store/reflex_roots_indexer.rb store/silver_lemma_indexer.rb store/lemma_layers.rb
+      store/gretil_lemma_projection.rb
       store/cjk_bigrams.rb store/index_delta.rb store/lanes.rb store/engine_intents.rb
       store/stale_aggregates.rb store/index_maintenance.rb
       store/translation_index.rb translation_keys.rb

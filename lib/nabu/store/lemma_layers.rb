@@ -3,6 +3,7 @@
 require_relative "../normalize"
 require_relative "../adapters/pali_lemma_layer"
 require_relative "dpd_form_layer"
+require_relative "gretil_lemma_projection"
 
 module Nabu
   module Store
@@ -38,6 +39,7 @@ module Nabu
       REGISTRY = {
         "pali-canon-lemmas" => { target: "suttacentral", language: "pli" },
         "dpd" => { target: "tipitaka-lk", language: "pli", projection: "DpdFormLayer" }
+        "gretil-lemmas" => { target: "gretil", language: "san-Latn", projection: GretilLemmaProjection }
       }.freeze
 
       Layer = Data.define(:slug, :target, :language, :dir)
@@ -114,6 +116,13 @@ module Nabu
             else
               apply_layer!(catalog, fulltext, layer, source_id, target_id, ids)
             end
+          # A registry row's own projection (its own file), else the Pāli one.
+          projection = REGISTRY.dig(layer.slug, :projection)
+          results[layer.slug] = if projection
+                                  projection.apply_layer!(catalog, fulltext, layer, source_id, target_id, ids)
+                                else
+                                  apply_layer!(catalog, fulltext, layer, source_id, target_id, ids)
+                                end
         end
       end
 
