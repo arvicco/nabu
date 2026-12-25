@@ -4400,7 +4400,16 @@ stage; it ran 3m59s). `Control#authorize!` prices the job now
 - *a first load* — parse (measured; else `--passages` × `load_p90`) +
   passages × `load_p50` + passages × `index_p75` + `analyze_p75`;
 - *a crawl* — per lane, the remaining items × the per-item pace of its
-  last slice (elapsed over requests), else × its declared delay;
+  last slice (elapsed over requests), else × its declared delay; a lane
+  never sliced counts its remaining from its held list, read offline
+  (pages × delay, "(the held list)"); a lane holding no list is unpriced
+  ("a start fetches it first … and prices it"). The loop's crawl start
+  is rehearsed before it is priced (`Control#rehearse_crawl!`): the
+  start's own refusals (suspended, parked, no list and no way to fetch
+  one) are raised first, and a missing list is fetched through the
+  adapter's crawl-list hook under the source's `FetchLock` — so no
+  request is filed for a crawl that cannot start, and a short read of a
+  never-synced source runs unasked;
 - *a command kind* — the ledger reader the command uses; else the count
   × the slowest recorded rate of the kind; else no price.
 
@@ -4522,7 +4531,11 @@ run card's result line). Four STATES and seven OUTCOMES:
 - *running* — a run began under it (`begin_run!`); a run that died may be
   restarted under it, charged as before.
 - *ended* — `succeeded` (the run ended finished, exit 0; a crawl only when
-  it reports its cone exhausted, short of it `stopped`), `failed` (exit not
+  it reports its cone exhausted, short of it `stopped`; or — an answered
+  card no run began under — a plain `bin/nabu sync SLUG` that finished
+  doing its job in full: a load when it loaded, a crawl when it fetched
+  and every lane reached its cone's end — `close_by_sync!`, the note
+  "done by bin/nabu sync SLUG … (no run under the card)"), `failed` (exit not
   0), `stopped` (a limit, a stop), `refused` (`no` to an asked card),
   `cancelled` (`no` to an answered or running card — a live run stops at
   its next progress check), `withdrawn` (`bin/nabu requests withdraw NAME
