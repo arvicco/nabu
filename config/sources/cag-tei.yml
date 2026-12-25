@@ -1,0 +1,20 @@
+cag-tei:
+  adapter: Nabu::Adapters::CagTei
+  adopted: "2026-12-25"
+  # classical: the Greek commentators on Aristotle, Aspasius to Sophonias.
+  axes: [classical]
+  wired: false   # awaiting the first sync: a full git clone of github.com/iwatanaoyay7/cag-tei
+                 # (v1.3.0, commit 523998adec6c; 138 MB on disk). EXPECT 59 documents / 474,127
+                 # passages (57 grc documents, 2 lat), 0 errored, the 2 provenance lists skipped
+                 # by rule; eyeball nabu show urn:cts:greekLit:tlg0732.tlg005.humanitext-grc1:17.5,
+                 # probe nabu search "ἔφασαν ἐνταῦθα τῷ Ἀριστοτέλει προκεῖσθαι" (Eustratius in
+                 # APo. II 1.10, held nowhere else), then flip.
+  # CAG-TEI — the Commentaria in Aristotelem Graeca (Berlin 1882–1909, CAG I–XXIII) in TEI P5,
+  # Tomomi Nakayama and Naoya Iwata (Nagoya University, Humanitext): 59 commentaries, one
+  # document each under its own CTS urn (…humanitext-grc1 / -lat1), passage = printed line
+  # cited <page>.<line>; the critical apparatus, Bekker references and older-edition
+  # references ride each line's annotations. Text machine-read by models and checked on the
+  # page images by the editors (text_nature corrected-ocr). 57 works are held in
+  # first1k-greek from the same edition without apparatus: taken as siblings, each naming
+  # its twin. LICENSE: CC BY 4.0 (transcription and encoding); the edition is public domain.
+  sync_policy: manual

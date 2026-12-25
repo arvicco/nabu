@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" version="4.12.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Michael, In librum de animalium incessu commentarium (CAG 22.2)</title>
+        <respStmt><resp>Responsible for the edition</resp><persName xml:id="NI" xml:lang="en">Naoya Iwata</persName></respStmt>
+        <respStmt><resp>Structuring of the text (division into chapters, sections and lemmata) and its review</resp><persName xml:id="TN" xml:lang="en">Tomomi Nakayama</persName></respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>Humanitext</publisher>
+        <availability><licence target="https://creativecommons.org/licenses/by/4.0/">Public domain source; transcription CC BY 4.0 (Humanitext)</licence></availability>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>Michael, In librum de animalium incessu commentarium. Commentaria in Aristotelem Graeca XXII.2, ed. M. Hayduck, Berlin: Reimer 1904, pp. 135–170. Scan: Internet Archive p1commentariaina22akaduoft (University of Toronto). Transcription: Humanitext OCR v2 (Gemini), 2026; structure: humanitext-cag-structuring.</bibl>
+        <bibl type="collation">First1KGreek tlg4034.tlg005.1st1K-grc1 (Open Greek and Latin Project, University of Leipzig; CC BY-SA 4.0), used only as a collation witness.</bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <refsDecl n="CTS">
+        <cRefPattern n="lemma" matchPattern="(.+)\.(.+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@subtype='chapter' and @n='$1']/tei:div[@subtype='lemma' and @n='$2'])"/>
+        <cRefPattern n="chapter" matchPattern="(.+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@subtype='chapter' and @n='$1'])"/>
+      </refsDecl>
+      <refsDecl n="page-line">
+        <cRefPattern n="page.line" matchPattern="(\w+)\.(\w+)" replacementPattern="#xpath(//tei:pb[@n='$1']/following::tei:lb[@n='$2'][1])">
+          <p>Citation by the page and line of the printed edition (CAG page.line, e.g. 105.17): the line with that number after the page break with that page number.</p>
+        </cRefPattern>
+      </refsDecl>
+      <editorialDecl>
+        <p>Text transcribed by OCR (Humanitext OCR v2, Gemini models) from the scans named in the source description.</p>
+        <p>Structure (div, quote, head): assigned automatically from printed cues (Bekker references before lemmata, section numbers, headings, book titles, lecture headings; in the paraphrases, Aristotle's chapters located from the running heads) and reviewed by the editors at every boundary that was not certain. In works divided into lectures (Πρᾶξις, Θεωρία) the lectures are divs; topic headings that run across lectures (e.g. Περὶ οὐσίας) are marked milestone[@unit='topic'] and kept as text.</p>
+        <p>Text: OCR of the page images (gemini-3-flash-preview; gemini-3.7-flash where it failed), collated word by word, page by page and in five-line blocks, with the First1KGreek transcription of the same edition (tlg4034.tlg005.1st1K-grc1). Lines on which the two disagreed, lines without a First1KGreek counterpart and lines containing a word form not attested in a Greek form lexicon (about two fifths of the lines) were read again from images of the single lines by a second model (gemini-3.8-flash); words still undecided were read line by line by a third model (gemini-3.1-pro-preview). A reading was adopted when the re-reading of the image agreed with it; the remaining words were decided on the page image by student assistants or by AI-assisted checking under the editor's supervision. Lines on which the OCR agreed word for word with First1KGreek and whose words are all attested were not re-read. No text was copied from First1KGreek (Open Greek and Latin Project, University of Leipzig; CC BY-SA 4.0): it served only as a collation witness, and every disagreement was decided from the page image of this edition. Spelling, accents and breathings follow the printed page: the models were instructed to transcribe exactly as printed and the checkers chose the printed form, but a normalised accentuation adopted by a model may occasionally remain. Later checks against the page images (line numbers, marginal references, signs and apparatus, omitted lines) are listed in the revision description.</p>
+        <p>Headings inside a div (sub-headings, closing formulas, labels of tables) are ab[@type='head']. The words of diagrams and tables are not body text: each diagram or table is given once as figure after the last body line printed before it (labels, trees and tables transcribed; pure geometry described in figDesc); where the edition counts the rows of a diagram or table as lines, those line numbers are not used by any lb.</p>
+        <p>Evident misprints of the printed edition, identified on the page image, are kept and given with the correct form as choice/sic/corr; mere variants of spelling or accentuation are left as printed. Misprinted numbers in milestones (Bekker references, old-edition page, folio, column and line numbers), which cannot carry choice/sic/corr, are given with the corrected value where the sequence of the numbers determines it. Where it does not, the printed number is kept (the Aldine line number 5 at p. 146.31).</p>
+        <p>Line breaks: one lb per printed line; @n is the line count of the CAG page (headings included), resynchronised on the printed marginal numbers of the left margin; lines the edition does not count carry lb without @n. Words hyphenated across lines are joined and the lb is placed at the following word boundary. pb/@facs points to the image of the page in the Internet Archive item named in the source description (BookReader page image; for pages supplied from another copy, that copy).</p>
+        <p>Critical-apparatus entries are attached to the line(s) they cite as note[@type='apparatus'] with @target on the lb (line level; the lemma words of an entry are not linked); entries that cannot be resolved remain as note[@type='footnote'] at the page end.</p>
+        <p>References in the margins to older editions or manuscripts are milestone[@type='alt-edition'] with @unit and @ed (the edition identified from the preface of the volume); CAG's repetition of the current old-edition page or folio beside the first line of each page is not encoded. Bekker references printed before lemmata are milestone[@unit='bekker']. Marginal digits fused into the text by OCR have been removed.</p>
+      </editorialDecl>
+    </encodingDesc>
+    <revisionDesc>
+      <change when="2026-09-15" who="#NI">OCR of the page images in text mode (gemini-3-flash-preview; gemini-3.7-flash where it failed); body lines aligned to the physical lines of the page image; physical lines left without an OCR line read again (31 lines recovered in the corpus).</change>
+      <change when="2026-09-24" who="#NI">Line numbers anchored on the printed marginal numerals; 75 doubtful pages of the corpus checked by eye.</change>
+      <change when="2026-09-25" who="#NI">Automatic division into chapters, sections and lemmata; 459 uncertain boundaries of the corpus reviewed (273 removed, 119 added).</change>
+      <change from="2026-09-26" to="2026-09-29" who="#NI">Line numbers verified against the printed marginal numerals of every page (67,352 of 70,149 numerals agreed); page-wide shifts corrected automatically (322 pages on 2026-09-26, 129 on 2026-09-28); 227 pages reviewed by student assistants (176 corrected).</change>
+      <change from="2026-09-30" to="2026-10-02" who="#NI">Text collated with First1KGreek where a First1KGreek file could be aligned by page and line, and re-read (Gemini Batch API): 156,504 lines of the corpus by gemini-3.8-flash, 21,570 lines by gemini-3.1-pro-preview; remaining words put on review sheets.</change>
+      <change from="2026-09-30" to="2026-10-12" who="#NI">Review sheets of the re-read words answered by student assistants; the remaining words decided on the page images.</change>
+      <change from="2026-10-01" to="2026-10-08" who="#TN">All uncertain structural boundaries reviewed; conventions of the pilot works applied (lectures, book titles, topic headings).</change>
+      <change when="2026-10-02" who="#NI">Evident misprints given as choice/sic/corr; headings inside divs as ab[@type='head'].</change>
+      <change when="2026-10-13" who="#NI">Margin references to older editions and manuscripts encoded as milestone[@type='alt-edition'][@ed], the editions identified from the prefaces; irregular sequences checked on the page images.</change>
+      <change from="2026-10-13" to="2026-10-14" who="#NI">Body text lost to the footnote and figure areas found by collation from the First1KGreek side and restored (about 2,300 lines in the corpus); passages missed by the OCR read again and inserted; restored and inserted lines checked again against the images.</change>
+      <change when="2026-10-14" who="#NI">Text of diagrams encoded as figure, and lemma Bekker references whose numbers the OCR had lost read from the images (where the work has them).</change>
+      <change when="2026-10-16" who="#NI">Line numbers of the 875 pages left by the verification checked on the images (248 of them also answered by student assistants), followed by a continuity check of every page; margin references to older editions checked on 2,237 page images (944 corrections).</change>
+      <change when="2026-10-17" who="#NI">Pages whose line numbering still had gaps or repeats checked on the images (355 pages); signs (〈 〉 [ ] † * — ( )) compared with First1KGreek and 445 pages checked on the images (313 corrections in the text, 523 in the apparatus); words hyphenated across lines joined; punctuation normalised.</change>
+      <change when="2026-10-20" who="#NI">Header revised (title, source description, editorial declaration, revision description); misprinted old-edition line numbers given with the corrected value where the sequence determines them; breathings and accents written as separate signs before capitals composed with the letter; missing elision marks after ἀλλ, κατ, καθ, ἐπ, δι etc. supplied in the text; numbers left at line starts removed or encoded as old-edition milestones (image checked); working row identifiers left in 37 lines removed (one line restored from the page image); words divided at a line end that had been joined to a word two lines down corrected; every body line without a line number checked on the page images (margin labels and folio marks read as lines dropped, duplicated rows removed, numbers given to lines the edition counts); numeral signs unified as ʹ (U+0374, stored in its NFC form U+02B9); line-number jumps, old-edition milestones without an edition name and notes suspected to hold body text checked on the page images; citation by printed page and line declared (refsDecl); line coordinates of the working files realigned on the marginal numerals; printers' signatures at the foot of the page removed from the apparatus; apparatus entries for two lines joined by et kept as one note pointing at both lines; page images linked from pb/@facs.</change>
+      <change when="2026-10-21" who="#NI">Old-edition line numbers checked on the page images where the sequence skipped a number (2,100 places in the corpus) and, page by page, where it was irregular (542 pages): numbers missed by the OCR added (549), milestones not printed on the page dropped (190; mostly the CAG's own left-margin numbers or line references of the apparatus taken for old-edition numbers), misplaced ones moved (69), misread values corrected (31), page numbers taken for line numbers made page milestones (8); the edition's own skips and out-of-order numbers left as printed, the line count printed beside the repeated page or folio at the head of a page not encoded (like the repetition).</change>
+      <change when="2026-10-23" who="#NI">Quotation marks made uniform: opening single and double quotation marks, printed in the edition in the reversed (high-reversed-9) form, are encoded as ‘ and “, closing ones as ’ and ”, single and double kept as printed; opening marks read by the OCR as straight quotes, low quotes or spacing breathings, and spacing breathings or quotation marks doubled before a capital that already bears its breathing, corrected.</change>
+      <change when="2026-11-05" who="#NI">Apparatus entries printed out of numerical order (e.g. 33 … 32) separated from the preceding entry; words hyphenated across lines joined in Latin text as in Greek; words mixing Greek and Latin letters (OCR errors, about 130, including manuscript sigla) corrected on the page images; marginal folio marks left in the text removed; validated against TEI P5 version 4.12.0 (recorded in TEI/@version).</change>
+      <change when="2026-11-05" who="#NI">Extent of the lemma quotations (quote[@type='lemma']) corrected: the automatic division had closed every lemma after its first printed line, leaving the remaining lines of lemmata printed over two or more lines at the head of the following paragraph. Candidates were found from the letter-spacing of the lines on the page images (lemmata are printed spaced) and from the line geometry (centred last line, indented paragraph start), and every candidate was decided on the page image (Claude work teams; about 7,700 places in the corpus); the lines so decided are now inside the quotation, with pb inside the quotation where a lemma runs on to the next page. Where the lemma runs on in the same line as the commentary (Stephanus in De interpretatione), the quotation ends after the last spaced word and the paragraph continues in the same line without a new lb; where no lemma is printed and the paraphrase follows the Bekker reference directly (Michael in De partibus animalium from p. 37), the quotation is dropped and the division kept; centred last lines the edition does not count are inside the quotation as unnumbered lines.</change>
+      <change when="2026-11-22" who="#NI">Readings questioned by the review of the translations collated on the page images (read independently, at least twice wherever the print does not have the proposed form, by a language model, Claude; the 28 places in all works that it could not settle were read by the editor): 5 errors of the transcription corrected; 3 evident misprints of the edition given as choice/sic/corr.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="edition" n="urn:cts:greekLit:tlg4034.tlg005.humanitext-grc1" xml:lang="grc">
+        <pb n="135" facs="https://archive.org/download/p1commentariaina22akaduoft/page/n346.jpg"/>
+        <div type="textpart" subtype="chapter" n="1">
+          <head><lb n="1" xml:id="p135-0"/>ΣΧΟΛΙΑ ΕΙΣ ΤΟ ΠΕΡΙ ΖΩΩΝ ΠΟΡΕΙΑΣ ΑΡΙΣΤΟΤΕΛΟΥΣ.<note type="apparatus" n="1" target="#p135-0">Ἀριστοτέλους om. S</note><milestone type="alt-edition" unit="folio" ed="Aldina 1527" n="176r"/></head>
+          <div type="textpart" subtype="lemma" n="0">
+            <p>
+              <lb n="2" xml:id="p135-1"/>Τῆς προκειμένης πραγματείας τῆς Περὶ ζῴων πορείας ἐπιγραφομένης
+              <lb n="3" xml:id="p135-2"/>τὸν σκοπὸν τίς ποτέ ἐστι καὶ περὶ τίνων ἐνταῦθα δεῖ διαλαβεῖν, αὐτὸς εὐθὺς<note type="apparatus" n="3" target="#p135-2">τίς τέ ἐστιν PR λαβεῖν PR</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="20"/>
+              <lb n="4" xml:id="p135-3"/>ἀρχόμενος τοῦ βιβλίου ἀνακηρύττει λέγων περὶ δὲ τῶν χρησίμων μορίων
+              <lb n="5" xml:id="p135-4"/>τοῖς ζῴοις πρὸς τὴν κατὰ τόπον κίνησιν ἐπισκεπτέον διὰ τίνα
+              <lb n="6" xml:id="p135-5"/>αἰτίαν ἕκαστον αὐτῶν τοιοῦτόν ἐστιν καὶ τίνος ἕνεκεν ὑπάρχει
+              <lb n="7" xml:id="p135-6"/>αὐτοῖς, ἔτι δὲ περὶ τῶν διαφορῶν τῶν πρὸς ἄλληλα τοῖς τοῦ
+              <lb n="8" xml:id="p135-7"/>αὐτοῦ καὶ ἑνὸς ζῴου μορίοις, καὶ πρὸς τὰ τῶν ἄλλων τῶν τῷ<note type="apparatus" n="8" target="#p135-7">ἑνὸς om. S</note>
+              <lb n="9" xml:id="p135-8"/>γένει, ἤτοι τῷ εἴδει διαφόρων. διαφέρει μὲν γὰρ πρὸς ἄλληλα τὰ μόρια
+              <lb n="10" xml:id="p135-9"/>τοῦ αὐτοῦ καὶ ἑνὸς τῷ ἀριθμῷ ζῴου, οἷον τοῦδε τοῦ ἵππου τῷ τὰ μὲν<note type="apparatus" n="10" target="#p135-9">τῷ (ante τὰ)] τὸ PR</note><note type="apparatus" n="10-11" target="#p135-9 #p135-10">μὲν πρόσθια σκέλη PR</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="25"/>
+              <lb n="11" xml:id="p135-10"/>ἐμπρόσθια σκέλη κάμπτειν πρὸς τὰ ὀπίσθια, τὰ δὲ ὀπίσθια πρὸς τὰ ἐμπρόσθια·
+              <lb n="12" xml:id="p135-11"/>τῶν δὲ διαφόρων τῷ εἴδει διαφέρουσι τὰ μόρια, ὅτι ἃ ἐπ’ ἀνθρώπου<note type="apparatus" n="12" target="#p135-11">ὃ] ὅπερ PR</note>
+              <lb n="13" xml:id="p135-12"/>χεῖρες, τοῦτο ἐπ’ ὄρνιθος πτέρυγες, ἐπὶ δὲ τῶν τετραπόδων τὰ ἐμπρόσθια
+              <lb n="14" xml:id="p135-13"/>σκέλη. καί εἰσιν αἱ χεῖρες καὶ αἱ πτέρυγες καὶ τὰ πρόσθια τῶν τετραπόδων<note type="apparatus" n="14" target="#p135-13">καὶ ante εἰσὶν om. PR ἐμπρόσθια a</note>
+              <lb n="15" xml:id="p135-14"/>σκέλη τῷ μὲν ἀνάλογον τὰ αὐτά, τῷ δ’ εἴδει ἕτερα. ἀλλὰ πῶς<note type="apparatus" n="15" target="#p135-14">ἀναλόγῳ PR</note>
+              <lb n="16" xml:id="p135-15"/>μὲν καὶ ποῦ τὴν κάμψιν τῶν σκελῶν ποιεῖται ἕκαστον τῶν ζῴων, μετ’
+              <lb n="17" xml:id="p135-16"/>ὀλίγον ἐροῦμεν, ἐπὰν καὶ αὐτὸς περὶ τούτων λέγῃ. ταῦτα δὲ εἰπὼν λέγει<note type="apparatus" n="17" target="#p135-16">ἐπειδὰν PR δὲ om. a</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="30"/>
+              <lb n="18" xml:id="p135-17"/>ὅτι ληπτέον καὶ κεφαλαιωδῶς θετέον πάντα τὰ προβλήματα, περὶ ὅσων
+              <lb n="19" xml:id="p135-18"/>μέλλει τὴν ἐπίσκεψιν ποιήσασθαι. φησὶ δὲ ὅτι τούτων ἓν μέν ἐστιν ἐν<note type="apparatus" n="19" target="#p135-18">μέλλομεν PR ποιήσεσθαι P μὲν ἓν coll. P</note>
+              <lb n="20" xml:id="p135-19"/>πόσοις ἐλαχίστοις σημείοις τὰ ζῷα κινεῖται· δείξει δὲ ὅτι τὰ ἔναιμα τέτρασιν<note type="apparatus" n="20" target="#p135-19">ante τέτρασιν add. ἐν a</note>
+              <lb n="21" xml:id="p135-20"/>ἐλαχίστοις, τὰ δ’ ἄναιμα πλείοσιν. σαφῆ δὲ τὰ ἑξῆς. τὸ δὲ ὁ μὲν γὰρ
+              <lb n="22" xml:id="p135-21"/>ἄνθρωπος περὶ τὴν περιφέρειαν κάμπτει τὸ σκέλος, ὁ δὲ ὄρνις
+              <lb n="23" xml:id="p135-22"/>ἐπὶ τὸ κοῖλον, ἀσαφὲς ὄντως ὂν καὶ αἰνίγματι ἐοικὸς οὕτως ἂν οἶμαι<note type="apparatus" n="23" target="#p135-22">ὄντος ὂν a</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="35"/>
+              <lb n="24" xml:id="p135-23"/>σαφὲς γένοιτο. νενοήσθω ἄνθρωπός τις ἐξ εὐθυωρίας καμφθεὶς εἰς κύκλον,<note type="apparatus" n="24" target="#p135-23">γένηται Sa τις om. a</note>
+              <lb n="25" xml:id="p135-24"/>ὥστε ἅπτεσθαι τῆς οἰκείας κεφαλῆς μετὰ τῶν δακτύλων τῶν οἰκείων ποδῶν,<note type="apparatus" n="25" target="#p135-24">δακτύλων τοῦ ποδὸς a</note>
+            </p>
+            <pb n="136" facs="https://archive.org/download/p1commentariaina22akaduoft/page/n347.jpg"/>
+            <p>
+              <lb n="1" xml:id="p136-0"/>καὶ εἶναι τοῦ ἐκ τῆς κάμψεως αὐτοῦ ἀποτελεσθέντος κύκλου τὴν μὲν κυρτὴν<note type="apparatus" n="1" target="#p136-0">ἀποτελεσθέντος] τεθέντος PR</note>
+              <lb n="2" xml:id="p136-1"/>περιφέρειαν τὸ ἰνίον, τὴν ῥάχιν πᾶσαν, τὰς γαστροκνημίας καὶ αὐτὰς τὰς<note type="apparatus" n="2" target="#p136-1">τήν τε ῥάχιν ἅπασαν PR γαστροκνήμας a</note>
+              <lb n="3" xml:id="p136-2"/>πτέρνας, τὴν δὲ κοίλην τὸ βρέγμα, τὰ στέρνα, τὰ ἐμπροσθοκνήμια ἄχρι<note type="apparatus" n="3" target="#p136-2">κοιλίαν CPR</note>
+              <lb n="4" xml:id="p136-3"/>τῶν δακτύλων τῶν ἑαυτοῦ ποδῶν. τοῦτ’ οὖν νενοήσθω καὶ ἐπὶ τῶν ὀρνίθων.
+              <lb n="5" xml:id="p136-4"/>εἰ δὴ ὁ ἄνθρωπος ὁ ἐξ εὐθείας εἰς κύκλον καμφθεὶς κάμψει τοὺς οἰκείους<note type="apparatus" n="5" target="#p136-4">ὁ ante ἐξ om. P</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="40"/>
+              <lb n="6" xml:id="p136-5"/>πόδας ὡς πεφύκασι κάμπτεσθαι, δῆλον ὅτι πρὸς τῇ ὀσφύϊ καὶ τῇ ῥάχει
+              <lb n="7" xml:id="p136-6"/>καμφθήσονται. πρὸς γὰρ τῇ ὀσφύϊ καὶ τῇ ῥάχει κάμπτονται κατὰ φύσιν<note type="apparatus" n="7" target="#p136-6">καμφθήσονται—ῥάχει (9) om. P</note>
+              <lb n="8" xml:id="p136-7"/>ἡμῶν καμπτόντων αὐτούς, ὥστε εἰ ὕπτιοι πεσόντες ἐπὶ πολὺ κάμψομεν<note type="apparatus" n="8" target="#p136-7">καμπτόντων] καμπτομένων PR ὥστε εἰ a, ex ὥστε οἱ corr. S: εἰ in lit. om. R¹: καὶ ὅταν PR² κάμψωμεν PR</note>
+              <lb n="9" xml:id="p136-8"/>αὐτούς, ἅπτονται αἱ πτέρναι τῆς ὀσφύος· ὥστε πρὸς αὐτῇ καὶ τῇ ῥάχει<note type="apparatus" n="9" target="#p136-8">τῇ om. PRS¹</note>
+              <lb n="10" xml:id="p136-9"/>ἡ κατὰ φύσιν κάμψις γίνεται τῶν ποδῶν. τὸ δὲ πρὸς τὴν ῥάχιν κάμπτειν<note type="apparatus" n="10" target="#p136-9">γίνεται om. Sa</note>
+              <lb n="11" xml:id="p136-10"/>ταὐτόν ἐστι τῷ πρὸς τὴν κυρτὴν περιφέρειαν τοῦ κύκλου κάμπτειν· τοῦτο<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="45"/>
+              <lb n="12" xml:id="p136-11"/>γὰρ καὶ αὐτὸς ἐδήλωσε διὰ τοῦ ὁ μὲν γὰρ ἄνθρωπος περὶ τὴν περιφέρειαν<note type="apparatus" n="12" target="#p136-11">καὶ om. PR μὲν γὰρ ὁ τοῦ coll. S</note>
+              <lb n="13" xml:id="p136-12"/>κάμπτει τὸ σκέλος. καὶ δεῖ ἐν τῇ τοιαύτῃ λέξει προσυπακούειν<note type="apparatus" n="13" target="#p136-12">τὰ σκέλη PR</note>
+              <lb n="14" xml:id="p136-13"/>τὸ τὴν κυρτήν, ἵν’ ᾖ τὸ πλῆρες ‘ὁ μὲν γὰρ ἄνθρωπος κάμπτει τὸ σκέλος
+              <lb n="15" xml:id="p136-14"/>περὶ τὴν κυρτὴν περιφέρειαν τοῦ ὑπὸ τῆς τοῦ σώματος αὐτοῦ κάμψεως<note type="apparatus" n="15" target="#p136-14">περὶ] πρὸς PR</note>
+              <lb n="16" xml:id="p136-15"/>γεγονότος κύκλου. ἐπὶ δὲ τοῦ ὄρνιθος, ἐπεὶ τὴν τῶν σκελῶν κάμψιν<note type="apparatus" n="16" target="#p136-15">ἐπὶ—ὄρνιθος] ὁ δὲ ὄρνις a ἐπειδὴ PR</note>
+              <lb n="17" xml:id="p136-16"/>οὗτος κατὰ φύσιν περὶ τὸ στῆθος ποιεῖται, καὶ οὐ περὶ τὴν ῥάχιν, δῆλον
+              <lb n="18" xml:id="p136-17"/>ὅτι περὶ τὴν κοίλην <milestone type="alt-edition" unit="folio" ed="Aldina 1527" n="176v"/> περιφέρειαν τοῦ ἐξ αὐτοῦ γεγονότος κύκλου τὴν
+              <lb n="19" xml:id="p136-18"/>τῶν σκελῶν κάμψιν ποιεῖται. τὸ γὰρ περὶ τὸ στῆθος ταὐτόν ἐστι τῷ περὶ<note type="apparatus" n="19" target="#p136-18">ποιεῖται] litt. ται del. S post στῆθος add. κάμπτειν PR</note>
+              <lb n="20" xml:id="p136-19"/>τὴν κοίλην περιφέρειαν τοῦ κύκλου κάμπτειν· τοῦτο γὰρ πάλιν ἐδήλωσε διὰ<note type="apparatus" n="20" target="#p136-19">γὰρ] δὲ a</note>
+              <lb n="21" xml:id="p136-20"/>τοῦ ὁ δ’ ὄρνις ἐπὶ τὸ κοῖλον. πάλιν ἁπτέσθω ἡ χεὶρ τῆς κεφαλῆς καὶ
+              <lb n="22" xml:id="p136-21"/>πεποιήσθω κύκλον κυρτὴν μὲν ἔχοντα περιφέρειαν τὸν ἀγκῶνα, καὶ πᾶν τὸ
+              <lb n="23" xml:id="p136-22"/>ἐκτὸς τῆς χειρὸς ἄχρι τῶν ὀνύχων, κοίλην δὲ πᾶν τὸ ἐντός· δῆλον δὴ ἐκ<note type="apparatus" n="23" target="#p136-22">ἐκτὸς] ἐκ PR δὴ] δὲ P</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="5"/>
+              <lb n="24" xml:id="p136-23"/>τῶν εἰρημένων ὅτι τὴν κατὰ φύσιν κάμψιν περὶ τὴν κοίλην τοῦ κύκλου
+              <lb n="25" xml:id="p136-24"/>ποιεῖται περιφέρειαν. ἁπτέσθω δὴ καὶ ἐπὶ τῶν τετραπόδων τῆς κεφαλῆς
+              <lb n="26" xml:id="p136-25"/>ὁ ἐμπρόσθιος πούς, καὶ γινέσθω κύκλος ἔχων τὸ μὲν πρόσθιον μέρος τοῦ
+              <lb n="27" xml:id="p136-26"/>ποδός, ὅπερ ἐπὶ ἀνθρώπου μόνου λέγεται ἐμπροσθοκνήμιον, κοίλην περιφέρειαν,
+              <lb n="28" xml:id="p136-27"/>τὸ δ’ ὀπίσθιον, ὅπερ πάλιν ἐπὶ ἀνθρώπου μόνου λέγεται γαστροκνήμιον,<note type="apparatus" n="28" target="#p136-27">ὄπισθεν a</note><note type="apparatus" n="28-29" target="#p136-27 #p136-28">γαστροκνήμιον λέγεται coll. PR</note>
+              <lb n="29" xml:id="p136-28"/>κυρτὴν περιφέρειαν· καὶ φανερὸν ἐκ τῶν εἰρημένων ὅτι οἱ πρόσθεν<note type="apparatus" n="29" target="#p136-28">ante κυρτὴν add. ἔχων τοῦτο PR</note><note type="apparatus" n="29-30" target="#p136-28 #p136-29">οἱ πρόσθιοι πόδες CPRa</note>
+              <lb n="30" xml:id="p136-29"/>πόδες ἐπὶ τὴν κυρτὴν περιφέρειαν τὴν κατὰ φύσιν κάμψιν ποιοῦνται.<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="10"/>
+              <lb n="31" xml:id="p136-30"/>πάλιν ἁπτέσθω ὁ ὄπισθεν ποὺς τῆς κεφαλῆς καὶ γινέσθω κύκλος ἔχων
+              <lb n="32" xml:id="p136-31"/>κυρτὴν μὲν περιφέρειαν τὴν ῥάχιν, κοίλην δὲ τὸ στῆθος καὶ τὰ ἑξῆς· δῆλον<note type="apparatus" n="32" target="#p136-31">ἐφεξῆς PR</note><note type="apparatus" n="32-33" target="#p136-31 #p136-32">δῆλον οὖν] οὖν om. S: καὶ δῆλον a</note>
+              <lb n="33" xml:id="p136-32"/>οὖν ὅτι τὴν κατὰ φύσιν κάμψιν ἐπὶ τὸ κοῖλον ποιεῖται. φανερὸν ἄρα ὅτι<note type="apparatus" n="33" target="#p136-32">κοῖλον] στῆθος Sa</note>
+            </p>
+            <pb n="137" facs="https://archive.org/download/p1commentariaina22akaduoft/page/n348.jpg"/>
+            <p>
+              <lb n="1" xml:id="p137-0"/>ἐναντίως ὁ ἄνθρωπος καὶ ὁ ὄρνις τὴν τῶν σκελῶν κάμψιν ποιοῦνται· ὁ μὲν<note type="apparatus" n="1" target="#p137-0">καὶ ὁ ὄρνις om. Sa ποιοῦνται] ποιεῖται S: ποιεῖται πρὸς τὸν ὄρνιν a</note>
+              <lb n="2" xml:id="p137-1"/>γὰρ ἄνθρωπος ἐπὶ τὴν κυρτὴν περιφέρειαν, ὁ δ’ ὄρνις ἐπὶ τὴν κοίλην.<note type="apparatus" n="2" target="#p137-1">ὄρνις περὶ τὴν PRa</note>
+              <lb n="3" xml:id="p137-2"/>ἐναντίως δὲ καὶ ὁ ἄνθρωπος τὰ σκέλη καὶ τὰς χεῖρας κάμπτει· τὰ μὲν<note type="apparatus" n="3" target="#p137-2">τὰς χεῖρας καὶ τὰ σκέλη coll. a</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="15"/>
+              <lb n="4" xml:id="p137-3"/>γὰρ σκέλη περὶ τὴν κυρτήν, τὰς δὲ χεῖρας περὶ τὴν κοίλην. καὶ μὲν δὴ
+              <lb n="5" xml:id="p137-4"/>τὰ τετράποδα τὰ μὲν πρόσθια σκέλη περὶ τὴν κυρτήν, τὰ δὲ ὀπίσθια περὶ
+              <lb n="6" xml:id="p137-5"/>τὴν κοίλην. τὰ δὲ τετράποδα, φησίν, ὅσα μὴ ζῳοτοκεῖ, οἷον σαῦραι καὶ<note type="apparatus" n="6" target="#p137-5">δὲ om. PRS καὶ om. PR</note>
+              <lb n="7" xml:id="p137-6"/>τὰ ὅμοια, εἰς τὰ πλάγια τὴν τῶν σκελῶν κάμψιν ποιεῖται, καὶ οὐχ ὡς τὰ<note type="apparatus" n="7" target="#p137-6">τὸ πλάγιον PR ποιοῦνται Sa ὥσπερ τὰ PR</note>
+              <lb n="8" xml:id="p137-7"/>τετράποδα καὶ ζῳοτόκα.
+            </p>
+          </div>
+          <div type="textpart" subtype="lemma" n="1">
+            <milestone unit="bekker" n="704b12"/>
+            <quote type="lemma">
+              <lb n="9" xml:id="p137-8"/>Ἀρχὴ δὲ τῆς σκέψεως προθεμένοις ὡς εἰώθαμεν χρῆσθαι<note type="apparatus" n="9" target="#p137-8">σκέψεως ex κάμψεως corr. R προθεμένοις PRS Arist. SU: ὑποθεμένοις a Arist. vulg. ὡς PRS Arist. SUY: οἷς recte a Arist. vulg.</note>
+              <lb n="10" xml:id="p137-9"/>πολλάκις.
+            </quote>
+            <p>
+              <lb n="11" xml:id="p137-10"/>Ἐκθέμενος τὰ πράγματα πάντα ὧν τὰς αἰτίας μέλλει ζητῆσαι, καὶ<note type="apparatus" n="11" target="#p137-10">πράγματα] προβλήματα PRa ζητήσειν a</note>
+              <lb n="12" xml:id="p137-11"/>εἰπὼν ὅτι μὲν οὖν οὕτω ταῦτα γίνεται, δῆλον ἐκ τῆς ἱστορίας τῆς φυσικῆς,<note type="apparatus" n="12" target="#p137-11">οὖν om. PRa</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="30"/>
+              <lb n="13" xml:id="p137-12"/>διὰ τί δὲ οὕτως ἔχουσι, τὰς αἰτίας νῦν ζητητέον’, φησὶν ὅτι ἀρχὴ δὲ καὶ
+              <lb n="14" xml:id="p137-13"/>ἀξίωμα καὶ κοινὴ ἡμῖν ἔννοια ἔστω τῆς σκέψεως, ἐπειδὴ περὶ τούτων προεθέμεθα
+              <lb n="15" xml:id="p137-14"/>λέγειν, ἔστω οὖν ἡμῖν ἀρχή, ἣν πολλάκις εἰώθαμεν λαμβάνειν πρὸς<note type="apparatus" n="15" target="#p137-14">εἰώθαμεν λαμβάνειν πολλάκις coll. PR: εἰώθαμεν πολλάκις λαμβάνειν coll. a</note>
+              <lb n="16" xml:id="p137-15"/>τὴν μέθοδον τὴν φυσικήν· αὕτη δὲ ἡ ἀρχή ἐστιν ὅτι οὐδὲν μάτην ἡ<note type="apparatus" n="16" target="#p137-15">αὐτὴ S ἡ ante ἀρχὴ om. PR</note>
+              <lb n="17" xml:id="p137-16"/>φύσις ποιεῖ. τὸ γὰρ λαβόντες τὰ τοῦτον ἔχοντα τὸν τρόπον ἐν<note type="apparatus" n="17" target="#p137-16">τοιοῦτον PR</note>
+              <lb n="18" xml:id="p137-17"/>ἅπασι τοῖς τῆς φύσεως ἔργοις ἴσον ἐστὶ τῷ ‘ἐν ἅπασι τοῖς φυσικοῖς
+              <lb n="19" xml:id="p137-18"/>ἔργοις τὰ ἑαυτῆς ἡ φύσις ἔργα δημιουργεῖ τοῦτον τὸν τρόπον, ἤγουν τὸν<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="35"/>
+              <lb n="20" xml:id="p137-19"/>ἐνδεχόμενον’. ἀεὶ γὰρ ἀπὸ τῶν ἐνδεχομένων περὶ ἕκαστον γένος ζῴου,
+              <lb n="21" xml:id="p137-20"/>τουτέστιν εἶδος ἢ ὑποκείμενον, τὸ ἄριστον καὶ τὸ ἁρμόζον τῇ ὑποκειμένῃ
+              <lb n="22" xml:id="p137-21"/>οὐσίᾳ καὶ τῷ εἴδει ποιεῖ. ὅτι δὲ τὸ ὑπὸ τῆς λέξεως τῆς ‘τὸ λαβεῖν τὰ
+              <lb n="23" xml:id="p137-22"/>τοῦτον ἔχοντα τὸν τρόπον’ δηλωτικόν ἐστι τοῦ ‘οὐδὲν ἡ φύσις μάτην
+              <lb n="24" xml:id="p137-23"/>ποιεῖ, ἀλλ’ ἀεὶ πολλῶν ἐνδεχομένων ἑκάστῳ τῶν ζῴων ὑπάρξειν τὸ ἄριστον
+              <lb n="25" xml:id="p137-24"/>προκρίνει’, ἐδήλωσε καὶ αὐτὸς εἰπὼν τούτων δὲ ἓν μέν ἐστιν ὅτι ἡ
+              <lb n="26" xml:id="p137-25"/>φύσις οὐθὲν μάτην ποιεῖ. εἰπὼν δὲ ὅτι ἀεὶ ἐκ τῶν ἐνδεχομένων τὸ<note type="apparatus" n="26" target="#p137-25">ποιεῖ om. PR δὲ om. PR</note>
+              <lb n="27" xml:id="p137-26"/>ἄριστον καὶ τὸ βέλτιον ποιεῖ, ἐπήγαγεν δι’ ὅπερ βέλτιον δή, οὕτω καὶ<note type="apparatus" n="27" target="#p137-26">δι’ ὅπερ βέλτιον] cf. Arist. PS: ante βέλτιον add. εἰ Arist. vulg. δὴ PRa corr. Arist. U: δεῖ S: ὡδὴ Arist. PS: ὡδί Arist. vulg.</note>
+              <lb n="28" xml:id="p137-27"/>ἔχει κατὰ φύσιν. ὑποστικτέον δὲ εἰς τὸ δή, καὶ οὕτως ἐπακτέον τὸ<note type="apparatus" n="28" target="#p137-27">ἔχειν PR τὸ ante οὕτω om. a</note>
+              <lb n="29" xml:id="p137-28"/>οὕτω καὶ ἔχει κατὰ φύσιν. ἀλλὰ καὶ τὸ δι’ ὅπερ οὐκ ἔστιν ἐπίρρημα,
+              <lb n="30" xml:id="p137-29"/>ἀλλὰ δύο μέρη λόγου. καὶ ἔστι τὸ λεγόμενον τοιοῦτον ‘καὶ ἔχει τὰ πράγματα
+              <lb n="31" xml:id="p137-30"/>κατὰ φύσιν διὰ τὸ βέλτιον, ὅπερ ἡ φύσις ἐκλέγεται’. τὰ δ’ ἑξῆς
+            </p>
+            <pb n="138" facs="https://archive.org/download/p1commentariaina22akaduoft/page/n349.jpg"/>
+            <p>
+              <lb n="1" xml:id="p138-0"/>σαφῆ. ὅτι δὲ πᾶσα κίνησις ὑπὸ τὴν ἕλξιν ἐστὶ καὶ τὴν ὦσιν, καὶ τί<note type="apparatus" n="1" target="#p138-0">δὲ om. PR τὴν post καὶ om. a</note><note type="apparatus" n="1-2" target="#p138-0 #p138-1">τί ἐστιν] τίς PRS</note>
+              <lb n="2" xml:id="p138-1"/>ἐστιν ἡ ἕλξις καὶ ὦσις, δέδεικται καὶ εἴρηται ἐν τῷ Η τῆς Φυσικῆς<note type="apparatus" n="2-3" target="#p138-1 #p138-2">ἐν τῷ Η τῆς Φυσικῆς ἀκροάσεως] c. 2</note>
+              <lb n="3" xml:id="p138-2"/>ἀκροάσεως.
+            </p>
+          </div>
+          <div type="textpart" subtype="lemma" n="2">
+            <milestone unit="bekker" n="705a3"/>
+            <quote type="lemma">
+              <lb n="4" xml:id="p138-3"/>Τῶν δὴ ζῴων ὅσα μεταβάλλει κατὰ τόπον.
+            </quote>
+            <p>
+              <lb n="5" xml:id="p138-4"/>Ἐκτίθεται τοὺς τρόπους, καθ’ οὓς ἡ κατὰ τόπον γίνεται μεταβολή,<milestone type="alt-edition" unit="folio" ed="Aldina 1527" n="177r"/>
+              <lb n="6" xml:id="p138-5"/>καί φησιν ὅτι ὅσα μὲν ἅλλεται, ταῦτα ἀθρόῳ καὶ ἅμα ὅλῳ τῷ σώματι<note type="apparatus" n="6" target="#p138-5">ὅλῳ ἅμα coll. PR: ἅμα om. a</note>
+              <lb n="7" xml:id="p138-6"/>μεταβάλλει, ἄλλα δ’ οὐχ οὕτως, ἀλλὰ μορίοις· προωθεῖ γὰρ τὸν ἔμπροσθεν
+              <lb n="8" xml:id="p138-7"/>πόδα, εἶτα τοῦτον ἀπερείσας ἐν τῷ ἐδάφει οὕτως ἕλκει τὸν λοιπόν, ἃ δὴ<note type="apparatus" n="8" target="#p138-7">ἕλκει] ἕλκω (ex ἕλκον) S</note>
+              <lb n="9" xml:id="p138-8"/>καὶ πορεύεσθαι λέγεται. ἄμφω δὲ καὶ τὰ ἁλλόμενα καὶ τὰ πορευόμενα<note type="apparatus" n="9" target="#p138-8">ἀμφότερα PR</note>
+              <lb n="10" xml:id="p138-9"/>κινεῖται πρὸς τὸ ὑποκείμενον· ὑπόκειται δὲ τοῖς μὲν πεζοῖς πρὸς τὴν<note type="apparatus" n="10" target="#p138-9">κινοῦνται PR</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="10"/>
+              <lb n="11" xml:id="p138-10"/>πορείαν ἢ τὴν ἅλσιν ἡ γῆ ἢ ξύλον ἢ πέτρα ἢ ἄλλο τι γεῶδες καὶ<note type="apparatus" n="11" target="#p138-10">ἢ γῆ a ξύλα a πέτραι PR</note>
+              <lb n="12" xml:id="p138-11"/>στερεόν, τοῖς δὲ ἐνύδροις ὕδωρ καὶ τοῖς πτηνοῖς ἀήρ. διόπερ ἐάν τε
+              <lb n="13" xml:id="p138-12"/>ὑποφέρηται τὸ ὑποκείμενον καὶ ἐκφεύγῃ, ὃ συμβαίνει ἐπί τινων, ψάμμου,<note type="apparatus" n="13" target="#p138-12">φεύγῃ PR</note><note type="apparatus" n="13 et 16" target="#p138-12 #p138-15">ὅπερ συμβαίνει PR 13. 14 ψάμμων καὶ κέγχρου καὶ καρύων PR</note>
+              <lb n="14" xml:id="p138-13"/>κέγχρου, καρύων καὶ ἄλλων πολλῶν, ἂν δὴ τοῦτο ὑποφέρηται καὶ θᾶττον
+              <lb n="15" xml:id="p138-14"/>ἐκφεύγῃ ἢ ὥστε ἀπερεῖσαι τοὺς πόδας τὸ ποιούμενον ἐπ’ αὐτοῦ τὴν κίνησιν,
+              <lb n="16" xml:id="p138-15"/>ἄν τε ὅλως μηδεμίαν ἔχῃ ἀντέρεισιν, ὃ συμβαίνει τοῖς πεζοῖς ἐπὶ τοῦ
+              <lb n="17" xml:id="p138-16"/>ὕδατος (οὐδὲν γὰρ αὐτῶν ἀπερεῖσαι τοὺς πόδας δύναται, ὥστε πορείαν<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="15"/>
+              <lb n="18" xml:id="p138-17"/>ποιήσασθαι ἐν τῷ ὕδατι, οὐδὲ εἰς ἅλω πλήρη κέγχρου χωρὶς ἀχύρου οὔσης<note type="apparatus" n="18" target="#p138-17">post οὔσης add. τῆς κέγχρου PR</note>
+              <lb n="19" xml:id="p138-18"/>ἡ βάδισις ῥᾳδία γίνεται, ἀλλὰ πάνυ δύσκολος καὶ χαλεπή, οὔτε μὴν εἰς<note type="apparatus" n="19" target="#p138-18">πάνυ] πάμπαν PR</note>
+              <lb n="20" xml:id="p138-19"/>ἑτέραν ἅλω πλήρη καρύων, διὰ τὸ τὴν κέγχρον καὶ τὰ κάρυα θᾶττον
+              <lb n="21" xml:id="p138-20"/>ἐκφεύγειν ἢ ὥστε ἀπέρεισιν ἐν αὐτοῖς τῶν βαδιζόντων γενέσθαι) ἂν δή,<note type="apparatus" n="21" target="#p138-20">εἰσφεύγειν S</note>
+              <lb n="22" xml:id="p138-21"/>ὡς εἴρηται, ὑποφέρηται τὸ ὑποκείμενον, ὃ γίνεται ἐπὶ τῆς ἅλω τῆς πλήρους<note type="apparatus" n="22 et 23" target="#p138-21 #p138-22">ὅπερ PR</note>
+              <lb n="23" xml:id="p138-22"/>καρύων ἢ κέγχρου, ἢ μηδεμίαν ἔχῃ ἀπέρεισιν, ὃ συμβαίνει τοῖς πεζοῖς<note type="apparatus" n="23" target="#p138-22">ἔχει Pa</note>
+              <lb n="24" xml:id="p138-23"/>ἐπὶ τοῦ ὕδατος, οὐδὲν οὔτε τῶν ἁλλομένων οὔτε τῶν πορευομένων ἐπί<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="20"/>
+              <lb n="25" xml:id="p138-24"/>τινος τούτων δύναται κινηθῆναι. εἰπὼν δὲ ὅτι ἐν ἀμφοτέραις ταῖς μεταβολαῖς<note type="apparatus" n="25" target="#p138-24">κινεῖσθαι a</note>
+              <lb n="26" xml:id="p138-25"/>ἀεὶ τὸ κινούμενον μεταβάλλει ἀποστηριζόμενον ἐπήγαγε καὶ γὰρ
+              <lb n="27" xml:id="p138-26"/>τὸ ἁλλόμενον καὶ πρὸς αὐτὸ ἀπερειδόμενον τὸ ἄνω, τουτέστι καὶ
+              <lb n="28" xml:id="p138-27"/>γὰρ τὸ ἁλλόμενον οὐ μόνον πρὸς τὸ ὑποκείμενον τοῖς ποσί (γενέσθω γὰρ
+              <lb n="29" xml:id="p138-28"/>τὸ λεγόμενον σαφὲς ἐπὶ τῶν πεζῶν καὶ ἐχόντων πόδας) οὐ μόνον οὖν τὸ
+              <lb n="30" xml:id="p138-29"/>ἁλλόμενον πρὸς τὸ ὑποκείμενον τοῖς ποσὶ τοὺς πόδας ἀπερειδόμενον τὴν
+              <lb n="31" xml:id="p138-30"/>ἅλσιν ποιεῖται, ἀλλὰ καὶ πρὸς αὐτὸ τὸ ἄνω, λέγων ἄνω τὰ ἀνώτερα μέρη.<note type="apparatus" n="31" target="#p138-30">ἀνωτέρω PRa</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="25"/>
+              <lb n="32" xml:id="p138-31"/>ἀπερείδεται γὰρ ὁ βραχίων πρὸς τὸν πῆχυν, ἀνώτερος ὢν τοῦ πήχεως,<note type="apparatus" n="32" target="#p138-31">ἀνωτέρω a</note>
+              <lb n="33" xml:id="p138-32"/>καὶ ὁ πῆχυς πρὸς τὸν καρπόν. αἱ δὲ ἀπερείσεις γίνονται πρὸς ταῖς καμπαῖς,
+            </p>
+            <pb n="139" facs="https://archive.org/download/p1commentariaina22akaduoft/page/n350.jpg"/>
+            <p>
+              <lb n="1" xml:id="p139-0"/>τοῦ μὲν βραχίονος πρὸς τῷ ἀγκῶνι, ὃς δὴ ἀγκὼν καὶ ὠλέκρανον<note type="apparatus" n="1" target="#p139-0">δὴ om. Sa</note>
+              <lb n="2" xml:id="p139-1"/>λέγεται· ἐν τῷ ἀγκῶνι οὖν τῆς κάμψεως τοῦ βραχίονος γινομένης, ἐν τούτῳ<note type="apparatus" n="2" target="#p139-1">ἡ κάμψις τοῦ βραχίονος γινομένη Sa</note>
+              <lb n="3" xml:id="p139-2"/>καὶ ἡ ἀπέρεισις αὐτοῦ. ὁ δὲ πῆχυς ἀπερείδεται ὅπου ὁ καρπὸς κάμπτει,
+              <lb n="4" xml:id="p139-3"/>ὁ δὲ καρπὸς ὅπου οἱ δάκτυλοι. ἀεὶ οὖν τὰ ἀνώτερα πρὸς τὰ κάτω τὴν<note type="apparatus" n="4" target="#p139-3">ἀνωτέρω PR</note>
+              <lb n="5" xml:id="p139-4"/>ἀντέρεισιν ποιεῖται καὶ ὅλως τὰ πιεζόμενα πρὸς τὰ πιέζοντα, λέγων πιέζον<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="30"/>
+              <lb n="6" xml:id="p139-5"/>τὸ ἀνώτερον καὶ ὑπερκείμενον, πιεζόμενον δὲ τὸ κάτω καὶ ὑποκείμενον.<note type="apparatus" n="6" target="#p139-5">ἀνωτέρω a</note>
+              <lb n="7" xml:id="p139-6"/>ὡς γὰρ οἱ πόδες βαδιζόντων ἡμῶν πιέζουσί τε καὶ θλίβουσιν ἐν ταῖς ἀπερείσεσι<note type="apparatus" n="7" target="#p139-6">ὥσπερ γὰρ PR</note>
+              <lb n="8" xml:id="p139-7"/>τὴν γῆν, οὕτω καὶ ὁ βραχίων τὸν πῆχυν ἐν τῇ ἅλσει καὶ ὁ πῆχυς<note type="apparatus" n="8" target="#p139-7">post βραχίων add. πιέζει τε καὶ θλίβει PR</note>
+              <lb n="9" xml:id="p139-8"/>τὸν καρπὸν καὶ ἡ ὀσφὺς τὸν μηρὸν καὶ οὗτος τὴν κνήμην. ὅτι δὲ πᾶσα
+              <lb n="10" xml:id="p139-9"/>κίνησις κατὰ ἀπέρεισιν γίνεται, σημεῖον τὸ καὶ τοὺς πεντάθλους μᾶλλον
+              <lb n="11" xml:id="p139-10"/>ἅλλεσθαι κατέχοντας τοὺς ἁλτῆρας, λέγων ἁλτῆρας τὰ ξύλινα σφαιρία, ἃ<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="35"/>
+              <lb n="12" xml:id="p139-11"/>κατέχουσιν ἐν ταῖς χερσίν, ἡνίκα ἅλλονται· γίνεται γὰρ κἀν τοῖς τοιούτοις<note type="apparatus" n="12" target="#p139-11">γὰρ] δὲ a</note>
+              <lb n="13" xml:id="p139-12"/>σφαιρίοις ἀντέρεισίς τις. καὶ οἱ θέοντες δὲ παρασείοντες τὰς χεῖρας θᾶττον<note type="apparatus" n="13" target="#p139-12">περισείοντες S</note>
+              <lb n="14" xml:id="p139-13"/>θέουσιν· ἐν γὰρ τῇ διατάσει γίνεταί τις ἀντέρεισις τῶν χειρῶν πρὸς τοὺς
+              <lb n="15" xml:id="p139-14"/>καρπούς. καὶ ἐπεὶ πᾶσα ἡ κατὰ τόπον μεταβολὴ κατὰ ἀπέρεισιν γίνεται,
+              <lb n="16" xml:id="p139-15"/>τοῦτο δὲ ταὐτόν ἐστι τῷ ἐκ πιέζοντος καὶ πιεζομένου, τοῦτο δὲ ταὐτόν<note type="apparatus" n="16" target="#p139-15">ἐκπιέζοντι καὶ πιεζομύν S</note>
+              <lb n="17" xml:id="p139-16"/>ἐστι τῷ ἐκ θλίβοντος καὶ θλιβομένου, ἀνάγκη τὸ κινούμενον ἐλαχίστοις<note type="apparatus" n="17" target="#p139-16">ἐκθλίβοντι καὶ θλιβομένω S</note>
+              <lb n="18" xml:id="p139-17"/>δυσὶ χρώμενον κινεῖσθαι, τουτέστιν ἀνάγκη τὸ κινούμενον ἐκ πιέζοντος καὶ<note type="apparatus" n="18" target="#p139-17">δυσὶ] τέτρασι a</note><note type="apparatus" n="18-19" target="#p139-17 #p139-18">ἐκπιέζοντι καὶ πιεζομένω καὶ θλίβοντι καὶ θλιβομένω S</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="40"/>
+              <lb n="19" xml:id="p139-18"/>πιεζομένου ἢ θλίβοντος καὶ θλιβομένου ποιεῖσθαι τὴν κατὰ τόπον μεταβολήν.<note type="apparatus" n="19" target="#p139-18">καὶ θλίβοντος a</note>
+              <lb n="20" xml:id="p139-19"/>ὅτι δ’ ἐκ θλίβοντος καὶ θλιβομένου γίνεται, δῆλον. ὅταν γὰρ ὁ
+              <lb n="21" xml:id="p139-20"/>Σωκράτης προωθήσῃ τὸν ἀριστερὸν φέρε εἰπεῖν πόδα καὶ ἀπερείσας αὐτὸν
+              <lb n="22" xml:id="p139-21"/>πρὸς τὴν γῆν ἕλκῃ τὸν δεξιόν, ὁ ἀριστερὸς πούς, ὃς καὶ μένει, ἀνέχει τε<note type="apparatus" n="22" target="#p139-21">τῇ γῇ a πούς] τότε a ὅστις PR</note>
+              <lb n="23" xml:id="p139-22"/>καὶ φέρει πρὸς τῷ δεξιῷ ποδὶ καὶ τὸ λοιπὸν ἅπαν σῶμα· τότε δὲ ἡνίκα<note type="apparatus" n="23" target="#p139-22">φέρει ex φέρη corr. R: φερ’ S: φέρεται a τότε—σῶμα (24) om. PR</note>
+              <lb n="24" xml:id="p139-23"/>φέρει τὸ λοιπὸν ἅπαν σῶμα, πιέζεταί τε καὶ θλίβεται ὑπ’ αὐτοῦ διὰ τὸ<note type="apparatus" n="24" target="#p139-23">φέρει scripsi: φέρεται Sa</note>
+              <lb n="25" xml:id="p139-24"/>φέρειν. ὁ δὲ δεξιός, ὃς καὶ αἴρεται, τείνεται τουτέστι προπέμπεται καὶ<note type="apparatus" n="25" target="#p139-24">φέρειν] φερ’ S: φέρεσθαι a ὅστις καὶ PR</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="45"/>
+              <lb n="26" xml:id="p139-25"/>προωθεῖται ὑπὸ τοῦ ἀριστεροῦ τοῦ φέροντος τὸ φορτίον· ἐπὰν δὲ προπεμφθῇ,<note type="apparatus" n="26" target="#p139-25">ἐπειδὰν PR</note>
+              <lb n="27" xml:id="p139-26"/>οὗτος μὲν γίνεται ὁ μένων καὶ φέρων τὸ λοιπὸν σῶμα, θλιβόμενός<note type="apparatus" n="27" target="#p139-26">post φέρων add. ἅπαν PR</note>
+              <lb n="28" xml:id="p139-27"/>τε καὶ προπέμπων τὸν ἀριστερόν, ὁ δ’ ἀριστερὸς γίνεται ὁ αἰρόμενός τε<note type="apparatus" n="28" target="#p139-27">τε utrumque om. PR</note>
+              <lb n="29" xml:id="p139-28"/>καὶ προπεμπόμενος. διόπερ οὐδὲν ἀμελές (λέγων ἀμελὲς τὸ μὴ ἔχον<note type="apparatus" n="29" target="#p139-28">ἀμελές] sic libri et Arist. PSU: ἀμερὲς Arist. vulg.</note>
+              <lb n="30" xml:id="p139-29"/>ὀργανικὰ πρὸς τὴν κίνησιν μέρη) διόπερ οὐδὲν μὴ ἔχον ὀργανικὰ πρὸς<note type="apparatus" n="30" target="#p139-29">ὀργανικὸν πρὸς τὴν κίνησιν μέρος S διόπερ οὐδὲν μὴ ἔχον—μέρη (31) in marg. P¹</note>
+              <lb n="31" xml:id="p139-30"/>τὴν κίνησιν μέρη δύναται κινηθῆναι οὕτως ὡς κινεῖται τὰ ἀπερειδόμενα
+            </p>
+            <pb n="140" facs="https://archive.org/download/p1commentariaina22akaduoft/page/n351.jpg"/>
+            <p>
+              <lb n="1" xml:id="p140-0"/>διὰ τῶν ὀργανικῶν μερῶν· οὐ γὰρ ἔχουσι τὰ ἀμελῆ διάληψιν (λέγων<note type="apparatus" n="1" target="#p140-0">λέγων — οὖν διάληψιν (2) om. P</note>
+              <lb n="2" xml:id="p140-1"/>διάληψιν τὴν διάρθρωσιν τῶν ὀργανικῶν μορίων) οὐκ ἔχουσιν οὖν διάληψιν,<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="51"/>
+              <lb n="3" xml:id="p140-2"/>ἵνα τὸ μὲν ποιῆσαι καὶ οἱονεὶ θλῖψαι δύνηται, τὸ δὲ παθεῖν καὶ θλιβῆναι.<note type="apparatus" n="3" target="#p140-2">δύνηται post ἵνα ponunt PR</note>
+              <lb n="4" xml:id="p140-3"/>τούτου γάρ ἐστι δηλωτικὸν τὸ οὐ γὰρ ἔχει τήν τε τοῦ πεισομένου<note type="apparatus" n="4" target="#p140-3">ἐστι om. S</note><note type="apparatus" n="4-5" target="#p140-3 #p140-4">τὴν τοῦ πεισομένου καὶ τοῦ Arist. vulg.</note>
+              <lb n="5" xml:id="p140-4"/>καὶ τὴν τοῦ ποιήσοντος ἐν αὐτῷ διάληψιν.
+            </p>
+          </div>
+          <div type="textpart" subtype="lemma" n="3">
+            <milestone unit="bekker" n="705a26"/>
+            <quote type="lemma">
+              <lb n="6" xml:id="p140-5"/>Ἐπεὶ δ’ εἰσὶν αἱ διαστάσεις τὸν ἀριθμὸν ἕξ. <milestone type="alt-edition" unit="folio" ed="Aldina 1527" n="177v"/>
+            </quote>
+            <p>
+              <lb n="7" xml:id="p140-6"/>Διὰ τούτων διορίζεται ποῖα τῶν ζώντων ἔχει τὰς ἓξ διαστάσεις, οἷον
+              <lb n="8" xml:id="p140-7"/>τὸ ἄνω καὶ κάτω, τὸ ἔμπροσθεν καὶ ὄπισθεν, τὸ δεξιὸν καὶ ἀριστερόν,<note type="apparatus" n="8" target="#p140-7">τὸ ἄνω τὸ κάτω PR καὶ τὸ ἀριστερόν PR</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="10"/>
+              <lb n="9" xml:id="p140-8"/>καὶ ποῖα τὰς τέσσαρας, καὶ ποῖα μόνας τὰς δύο, καί φησιν ὅτι ἐπεὶ ἕξ<note type="apparatus" n="9" target="#p140-8">ὅτι om. PR</note>
+              <lb n="10" xml:id="p140-9"/>εἰσὶν αἱ πᾶσαι διαστάσεις, τὸ μὲν ἄνω καὶ κάτω πάντα ἔχει τὰ ζῶντα.<note type="apparatus" n="10" target="#p140-9">εἰσὶν om. Sa</note>
+              <lb n="11" xml:id="p140-10"/>ἔστι γὰρ καὶ ἐν τοῖς φυτοῖς τὸ ἄνω καὶ κάτω· ἐπεὶ γὰρ ἄνω μὲν λέγομεν<note type="apparatus" n="11" target="#p140-10">ἐν τῷ φυτῷ S ἐπειδὴ PR λέγεται a</note>
+              <lb n="12" xml:id="p140-11"/>τὸ στόμα, δι’ οὗ εἴσεισιν ἡ τροφή, κάτω δὲ δι’ οὗ ἡ τῆς τροφῆς ἐξέρχεται
+              <lb n="13" xml:id="p140-12"/>περίττωσις, οὐδὲν δὲ τῶν ζώντων δύναται ζῆν ἄνευ τοῦ τρέφεσθαι, ἀνάγκη<note type="apparatus" n="13" target="#p140-12">τῶν ζώων a</note>
+              <lb n="14" xml:id="p140-13"/>πάντα τὰ ζῶντα ἔχειν τὸ ἄνω καὶ κάτω. διείληπται δὲ τὸ ἄνω καὶ κάτω
+              <lb n="15" xml:id="p140-14"/>ἐπὶ τῶν ἀνθρώπων καὶ πάντων ὅσα ὀρθοπεριπατητικά ἐστιν, οὐ μόνον τῷ<note type="apparatus" n="15" target="#p140-14">ὅσα om. S</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="15"/>
+              <lb n="16" xml:id="p140-15"/>ἔργῳ, ἀλλὰ καὶ τῇ θέσει τῇ γε πρὸς τὸν οὐρανὸν καὶ τὴν γῆν. τῷ μὲν<note type="apparatus" n="16" target="#p140-15">τῇ γῇ a</note>
+              <lb n="17" xml:id="p140-16"/>οὖν ἔργῳ ἄνω λέγεται τὸ στόμα διὰ τὴν εἰρημένην αἰτίαν· εἴρηται γὰρ ὅτι
+              <lb n="18" xml:id="p140-17"/>ἄνω λέγεται ἐκεῖνο τὸ μόριον, δι’ οὗ εἴσεισιν ἡ τροφή, εἴσεισι δὲ διὰ τοῦ
+              <lb n="19" xml:id="p140-18"/>στόματος. ἔχει οὖν τὴν ἄνω χώραν τὸ τῶν ἀνθρώπων στόμα οὐ μόνον<note type="apparatus" n="19" target="#p140-18">post στόμα add. διὰ δὲ τῆς τοῦ στόματος προσηγορίας συνεπινοεῖται καὶ ἡ κεφαλὴ πᾶσα· ἔχει οὖν τὸ τῶν ἀνθρώπων στόμα τὴν ἄνω χώραν PR</note>
+              <lb n="20" xml:id="p140-19"/>διὰ τὸ ἔργον αὐτοῦ, ἀλλὰ καὶ τῇ θέσει· κεῖται γὰρ πρὸς τὸ τοῦ παντὸς
+              <lb n="21" xml:id="p140-20"/>ἄνω. πρὸς γὰρ τὸν οὐρανὸν ἡ ξύμπασα κεφαλή, ἐν ᾗ τὸ στόμα ἐστὶ καὶ
+              <lb n="22" xml:id="p140-21"/>τὰ ὦτα καὶ οἱ ὀφθαλμοί, νεύει. τὸ μὲν οὖν τῶν ἀνθρώπων ἄνω, ἤτοι τὸ<note type="apparatus" n="22" target="#p140-21">οἱ om. a</note>
+              <lb n="23" xml:id="p140-22"/>στόμα καὶ ἡ πᾶσα κεφαλὴ καὶ τῷ ἔργῳ καὶ τῇ θέσει λέγεται ἄνω, τῶν<note type="apparatus" n="23" target="#p140-22">σύμπασα PR</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="20"/>
+              <lb n="24" xml:id="p140-23"/>δὲ τετραπόδων τῷ μὲν ἔργῳ λέγεται ἄνω, τῇ θέσει δ’ οὐδαμῶς· πρὸς γὰρ
+              <lb n="25" xml:id="p140-24"/>τὰ τοῦ παντὸς πλάγια ἡ κεφαλὴ τούτων καὶ τὸ στόμα τὴν θέσιν ἔχει. εἰ
+              <lb n="26" xml:id="p140-25"/>μὲν γὰρ φέρε εἰπεῖν ἢ κινεῖται ἀπὸ τῶν νοτίων πρὸς τὰ βόρεια ἢ καὶ
+              <lb n="27" xml:id="p140-26"/>ἵσταται βλέπων πρὸς αὐτὰ ὁ ἵππος ἢ βοῦς, πρὸς τὸ βόρειον ἔχει τὴν θέσιν<note type="apparatus" n="27" target="#p140-26">πρὸς αὐτὰ βλέπων coll. PRa ἢ ὁ βοῦς a</note>
+              <lb n="28" xml:id="p140-27"/>ἡ κεφαλὴ αὐτοῦ καὶ τὸ στόμα καὶ ἔτι μᾶλλον τὸ ἀναλογοῦν μέρος κορυφῇ·
+              <lb n="29" xml:id="p140-28"/>εἰ δὲ πρὸς τὸ ἀνατολικὸν κινεῖται, πρὸς αὐτὸ καὶ τὴν θέσιν ἔχει τὸ ἀναλογοῦν
+              <lb n="30" xml:id="p140-29"/>τῇ κορυφῇ μέρος καὶ ἡ λοιπὴ πᾶσα κεφαλή· ὁμοίως δὲ κἂν εἰ<note type="apparatus" n="30" target="#p140-29">post λοιπὴ add. δὲ R</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="25"/>
+              <lb n="31" xml:id="p140-30"/>πρὸς τὸ δυσμικὸν ἢ τὸ νότιον κινῆται ἢ ὁρᾷ. ὥστε κἀν τούτοις διὰ τὸ<note type="apparatus" n="31" target="#p140-30">κινεῖται PR καὶ ἐν τούτοις PR</note>
+              <lb n="32" xml:id="p140-31"/>ἔργον λέγεται τὸ στόμα αὐτῶν καὶ ἡ σὺν αὐτῷ νοουμένη κεφαλὴ ἄνω, τῇ<note type="apparatus" n="32" target="#p140-31">στόμα αὐτοῦ a</note>
+            </p>
+            <pb n="141" facs="https://archive.org/download/p1commentariaina22akaduoft/page/n352.jpg"/>
+            <p>
+              <lb n="1" xml:id="p141-0"/>θέσει δ’ οὔ. καὶ ἐπὶ τῶν φυτῶν ὁμοίως τῷ μὲν ἔργῳ (ὃ γὰρ ἐργάζεται<note type="apparatus" n="1" target="#p141-0">post φυτῶν add. δὲ PR γὰρ om. P</note>
+              <lb n="2" xml:id="p141-1"/>ἐπὶ τῶν ζῴων τὸ στόμα, τοῦτο ἐπὶ τῶν φυτῶν αἱ ῥίζαι) τῷ μὲν δὴ ἔργῳ
+              <lb n="3" xml:id="p141-2"/>λέγεται ἄνω, τῇ θέσει δ’ οὐκ ἔστι· μάλιστα γὰρ πρὸς τὸ τοῦ παντὸς κάτω<note type="apparatus" n="3" target="#p141-2">λέγονται PR δ’ οὐκέτι a: οὐδαμῶς PR</note>
+              <lb n="4" xml:id="p141-3"/>τὴν θέσιν ἔχουσιν· ἐν γὰρ τῇ γῇ τυγχάνουσιν ἐρριζωμέναι. διὸ καὶ αὐτὸς
+              <lb n="5" xml:id="p141-4"/>ἐπήγαγεν καίτοι δόξειέ γ’ ἂν ἐν τοῖς φυτοῖς οἰκεῖον εἶναι τὸ κάτω<note type="apparatus" n="5" target="#p141-4">δόξειεν ἂν τοῖς Arist.</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="30"/>
+              <lb n="6" xml:id="p141-5"/>μᾶλλον, εἰπὼν τὸ οἰκεῖον ἀντὶ τοῦ εἰπεῖν κρεῖττον καὶ κυριώτατον καὶ<note type="apparatus" n="6" target="#p141-5">εἰπεῖν om. PR</note><note type="apparatus" n="6-7" target="#p141-5 #p141-6">κυριώτερον καὶ ἀρχή a</note>
+              <lb n="7" xml:id="p141-6"/>ἀρχήν. ἐπεὶ γὰρ τὸ ἄνω κρεῖττον καὶ κυριώτατον τῶν κάτω καὶ πρὸς<note type="apparatus" n="7" target="#p141-6">ἐπειδὴ a post κάτω add. ἐστὶ PR</note>
+              <lb n="8" xml:id="p141-7"/>τούτῳ καὶ τῶν ἄλλων διαστάσεων ἀρχή (μὴ γὰρ ὄντος τοῦ ἄνω οὐδὲ τὸ<note type="apparatus" n="8" target="#p141-7">διαστημάτων a</note>
+              <lb n="9" xml:id="p141-8"/>κάτω ἔσται, εἰ δὲ μὴ τοῦτο, οὐδὲ τὸ δεξιὸν καὶ ἀριστερὸν καὶ τὰ λοιπὰ<note type="apparatus" n="9" target="#p141-8">ἔσται om. PRS δὲ om. PRS τοῦ δεξιοῦ καὶ ἀριστεροῦ καὶ τῶν λοιπῶν S</note>
+              <lb n="10" xml:id="p141-9"/>δύο) ἐπεὶ οὖν τὸ ἄνω κρεῖττον τῶν κάτω, κρίνεται δὲ τὸ ἄνω τῇ θέσει<note type="apparatus" n="10" target="#p141-9">δὲ] δὴ a</note>
+              <lb n="11" xml:id="p141-10"/>καὶ τῷ ἔργῳ ἤπερ τῷ ἔργῳ μόνῳ, τὰ δὲ φυτὰ τὸ ἄνω ἤτοι τὰς<note type="apparatus" n="11" target="#p141-10">ante ἤπερ add. μᾶλλον PR</note>
+              <lb n="12" xml:id="p141-11"/>ῥίζας ἔχουσι πρὸς τὸ τοῦ παντὸς κάτω τὴν γῆν, ἔμπαλιν δὲ τὸ κάτω ἤτοι<note type="apparatus" n="12" target="#p141-11">ἤτοι om. PR</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="35"/>
+              <lb n="13" xml:id="p141-12"/>τοὺς κλάδους πρὸς τὸ τοῦ παντὸς ἄνω ἤτοι τὸν οὐρανόν, εἴ τις μὴ τῇ
+              <lb n="14" xml:id="p141-13"/>θέσει βούλεται τὸ ἄνω ἀφορίζειν ἀλλὰ τῷ ἔργῳ, τῷ τοιούτῳ δόξειεν ἂν ἐν<note type="apparatus" n="14" target="#p141-13">ἐφορίζειν R</note>
+              <lb n="15" xml:id="p141-14"/>τοῖς φυτοῖς τὸ κάτω εἶναι μᾶλλον τὸ κρεῖττον καὶ οἰκεῖον. οὐκ ἔστι δὲ τὸ
+              <lb n="16" xml:id="p141-15"/>κάτω τὸ τῶν ῥιζῶν πλῆθος, ἀλλὰ μᾶλλον τὸ ἄνω, ἔμπαλιν δὲ οἱ κλάδοι
+              <lb n="17" xml:id="p141-16"/>τὸ κάτω, εἰ καὶ τῇ θέσει ἄνω εἰσίν. ἔχουσιν οὖν τὰ ζῷα καὶ φυτὰ τὸ
+              <lb n="18" xml:id="p141-17"/>ἄνω καὶ κάτω τῷ μὲν ἔργῳ ὁμοίως καὶ ἀδιαφόρως, τῇ θέσει δὲ τῇ πρὸς<note type="apparatus" n="18" target="#p141-17">ἀδιαφόρους Pa</note>
+              <lb n="19" xml:id="p141-18"/>τὸ πᾶν οὐχ ὁμοίως. ἔτι δὲ τὰ μὲν ζῶντα πάντα ἔχουσι τὸ ἄνω καὶ κάτω.<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="40"/>
+            </p>
+          </div>
+          <div type="textpart" subtype="lemma" n="4">
+            <milestone unit="bekker" n="705b8"/>
+            <quote type="lemma">
+              <lb n="20" xml:id="p141-19"/>Ὅσα δὲ μὴ μόνον ζῇ ἀλλὰ καὶ ζῷά ἐστι, τούτοις ὑπάρχει<note type="apparatus" n="20" target="#p141-19">τούτοις] τοῖς τοιούτοις Arist.</note>
+              <lb n="21" xml:id="p141-20"/>καὶ τὸ ἔμπροσθεν καὶ ὄπισθεν. <milestone type="alt-edition" unit="folio" ed="Aldina 1527" n="178r"/>
+            </quote>
+            <p>
+              <lb n="22" xml:id="p141-21"/>Καὶ τίνα τὰ ἔμπροσθεν καὶ τὰ ὄπισθεν, ἐπάγει. πάντα γὰρ τὰ ζῷα
+              <lb n="23" xml:id="p141-22"/>αἴσθησιν ἔχει· ἐφ’ ᾧ δ’ ἐστὶν ἡ αἴσθησις καὶ ὅθεν ἑκάστοις τὸ αἰσθάνεσθαι,<note type="apparatus" n="23" target="#p141-22">ἐφ’ ᾧ PRS Arist. S: ἐφ’ ὃ a Arist. vulg. post ὅθεν add. ἐστὶν PR</note>
+              <lb n="24" xml:id="p141-23"/>τοῦτ’ ἔστι τὸ ἔμπροσθεν, τὰ δ’ ἀντικείμενα τούτοις ὄπισθεν. ὅσα δὲ
+              <lb n="25" xml:id="p141-24"/>πρὸς τῷ αἰσθάνεσθαι καὶ τὴν κατὰ τόπον μεταβολὴν αὐτὰ δι’ ἑαυτῶν
+              <lb n="26" xml:id="p141-25"/>ποιεῖται, ἐν τούτοις πρὸς ταῖς λεχθείσαις διαστάσεσι διώρισται τὸ δεξιὸν<note type="apparatus" n="26" target="#p141-25">ποιεῖ a</note>
+              <lb n="27" xml:id="p141-26"/>καὶ τὸ ἀριστερὸν ἔργῳ μέν, οὐ μὴν καὶ τῇ θέσει· οὐ γὰρ κεῖται τὸ μὲν<note type="apparatus" n="27" target="#p141-26">ἔργῳ μὲν om. P</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="35"/>
+              <lb n="28" xml:id="p141-27"/>αὐτῶν ἄνω, τὸ δὲ κάτω. ἔργον δὲ τοῦ μὲν δεξιοῦ τὸ ἄρχεσθαι ἀπ’ αὐτοῦ<note type="apparatus" n="28" target="#p141-27">τὸ (post δεξιοῦ)] τοῦ R ἀπ’ αὐτῶν S</note>
+              <lb n="29" xml:id="p141-28"/>τὴν κίνησιν. ὅθεν γὰρ τοῦ σώματος ἡ τῆς κατὰ τόπον μεταβολῆς ἀρχὴ
+              <lb n="30" xml:id="p141-29"/>φύσει ὑπάρχει, τοῦτ’ ἔστι τὸ δεξιὸν ἑκάστου, τὸ δ’ ἀντικείμενον καὶ τούτῳ<note type="apparatus" n="30" target="#p141-29">ἑκάστω P ex ἑκάστων corr. R: ἑκάστων a</note>
+              <lb n="31" xml:id="p141-30"/>ἀκολουθοῦν ἀριστερόν. ἀλλ’ ὅτι μὲν πάντα, ὅσα τὴν κατὰ τόπον ποιεῖται<note type="apparatus" n="31" target="#p141-30">ἀλλ’ ὅτι— ἀριστερόν (32) in marg. adscr. P1</note>
+              <lb n="32" xml:id="p141-31"/>μεταβολήν, ἔχει τὸ δεξιὸν καὶ ἀριστερόν, καὶ ὅτι ἀρχὴ τῆς τοιαύτης μεταβολῆς
+            </p>
+            <pb n="142" facs="https://archive.org/download/p1commentariaina22akaduoft/page/n353.jpg"/>
+            <p>
+              <lb n="1" xml:id="p142-0"/>τὸ δεξιόν, καὶ εἴρηται καὶ ἔτι δειχθήσεται καὶ ἐνταῦθα καὶ ἐν τοῖς<note type="apparatus" n="1-2" target="#p142-0 #p142-1">ἐν τοῖς Περὶ ζῴων κινήσεως] cf. c. 9</note>
+              <lb n="2" xml:id="p142-1"/>Περὶ ζῴων κινήσεως. ὅτι μὲν οὖν ταῦτα ἔχει τὸ δεξιὸν καὶ τὸ ἀριστερόν,<note type="apparatus" n="2" target="#p142-1">τὸ post καὶ om. PRa</note>
+              <lb n="3" xml:id="p142-2"/>εἴρηται· διήρθρωται δὲ τοῖς μὲν μᾶλλον, τοῖς δ’ ἧττον. ὅσα μὲν γὰρ<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="40"/>
+              <lb n="4" xml:id="p142-3"/>ὀργανικοῖς μέρεσι χρώμενα, οἷον ποσί, πτέρυξιν ἤ τισιν ἄλλοις, κατὰ τόπον<note type="apparatus" n="4" target="#p142-3">χρώμενον a post ἄλλοις add. καὶ a</note>
+              <lb n="5" xml:id="p142-4"/>ποιεῖται μεταβολήν, ἐν τούτοις μᾶλλον διήρθρωται καὶ γνώριμόν ἐστι
+              <lb n="6" xml:id="p142-5"/>μᾶλλον τὸ λεχθέν, λέγων λεχθὲν τὸ δεξιὸν καὶ τὸ ἀριστερόν· ὅσα δ’<note type="apparatus" n="6" target="#p142-5">ἀριστερὸν καὶ τὸ δεξιόν coll. PRa</note>
+              <lb n="7" xml:id="p142-6"/>ὀργανικὰ μὲν οὐκ ἔχει μέρη, αὐτῷ δὲ τῷ σώματι διαλήψεις καὶ οἷον διαρθρώσεις
+              <lb n="8" xml:id="p142-7"/>ὀργανικῶν μερῶν ποιούμενα προέρχεται (αἱ γὰρ καμπαί, δι’ ὧν
+              <lb n="9" xml:id="p142-8"/>οἱ ὄφεις τὴν κατὰ τόπον, ὡς ἐρεῖ προϊών, ποιοῦνται μεταβολήν, τὴν τῶν<note type="apparatus" n="9" target="#p142-8">ἐρεῖ] c. 7 προελθὼν PR</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="45"/>
+              <lb n="10" xml:id="p142-9"/>ὀργανικῶν μερῶν χρείαν ἀποπληροῦσι), τὰ μὲν δὴ μὴ ἔχοντα ὀργανικὰ
+              <lb n="11" xml:id="p142-10"/>μέρη, ὑπάρχει μὲν καὶ ἐν τούτοις τὸ δεξιὸν καὶ τὸ ἀριστερόν, οὐ μὴν διασεσάφηταί<note type="apparatus" n="11" target="#p142-10">τὸ post καὶ om. PRa</note><note type="apparatus" n="11-12" target="#p142-10 #p142-11">διασεσάφηταί a Arist.: διασεσάφησταί P: διασαφήσεταί R: διεσάφηταί S</note>
+              <lb n="12" xml:id="p142-11"/>γε καὶ διάδηλα ὁμοίως τυγχάνουσι τοῖς ἔχουσι τὰ ὀργανικὰ
+              <lb n="13" xml:id="p142-12"/>μέρη. εἰπὼν δὲ ὅτι τὸ δεξιόν ἐστιν ὅθεν ἡ ἀρχὴ τῆς κινήσεως, πιστοῦται<note type="apparatus" n="13" target="#p142-12">τὸ om. PR post ὅθεν add. ἐστὶν PR</note>
+              <lb n="14" xml:id="p142-13"/>τοῦτο καὶ ἀπὸ τοῦ τὰ φορτία ἐν τοῖς ἀριστεροῖς φέρειν, ἵν’ ᾖ τὰ δεξιὰ
+              <lb n="15" xml:id="p142-14"/>ἀπολελυμένα τὰ μέλλοντα τῆς κινήσεως ἄρχεσθαι, καὶ ἀπὸ τοῦ ῥᾷον ἀσκωλιάζειν<note type="apparatus" n="15" target="#p142-14">ἄρξασθαι PR</note>
+              <lb n="16" xml:id="p142-15"/>ἐν τοῖς ἀριστεροῖς. ὁ γὰρ τὸν ἀριστερὸν πόδα χωλεύων ῥᾷον
+              <lb n="17" xml:id="p142-16"/>βαδίζει τοῦ τὸν δεξιὸν χωλεύοντος· διὰ γὰρ τὸ ἄρχειν τῆς κινήσεως τὰ<note type="apparatus" n="17" target="#p142-16">χωλεύσαντος Sa</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="50"/>
+              <lb n="18" xml:id="p142-17"/>δεξιά, ἐπὰν πάθῃ, πάμπαν κακῶς τὸ οἰκεῖον ἐκπληροῖ ἔργον, τὰ δ’ ἀριστερὰ<note type="apparatus" n="18" target="#p142-17">ἐπειδὰν PR πάθοιεν PRS ἔργον ἐκπληροῖ coll. PR</note>
+              <lb n="19" xml:id="p142-18"/>διὰ τὸ πεφυκέναι ἀκολουθεῖν τοῖς δεξιοῖς οὐ πάνυ κακῶς, ἀλλὰ μετρίως<note type="apparatus" n="19" target="#p142-18">πάνυ] πάμπαν a</note>
+              <lb n="20" xml:id="p142-19"/>κακῶς τὸ ἑαυτῶν ἀποπληροῦσιν ἔργον. πιστοῦται δὲ τὸ εἶναι τὴν τῆς κινήσεως
+              <lb n="21" xml:id="p142-20"/>ἀρχὴν ἀπὸ τῶν δεξιῶν καὶ ἀπὸ τοῦ προβάλλειν καὶ προτιθέναι τοὺς<note type="apparatus" n="21-22" target="#p142-20 #p142-21">τὸν ἀριστερὸν πόδα a</note>
+              <lb n="22" xml:id="p142-21"/>ἀριστεροὺς πόδας κατὰ τὸν καιρὸν τοῦ δρόμου, ὡς ἀρξαμένων τῆς κινήσεως<note type="apparatus" n="22" target="#p142-21">ἀρξομένων Sa</note>
+              <lb n="23" xml:id="p142-22"/>τῶν δεξιῶν. ταῦτα εἰπὼν λέγει ὅτι τὰ δεξιὰ πᾶσι ταὐτά ἐστιν. οὐ γὰρ
+              <lb n="24" xml:id="p142-23"/>ἄλλοις μέν εἰσι τὰ δεξιὰ ὅθεν ἄρχονται <milestone type="alt-edition" unit="folio" ed="Aldina 1527" n="178v"/> τῆς κινήσεως, ἄλλοις δ’ ἄλλοθεν,
+              <lb n="25" xml:id="p142-24"/>ἀλλ’ ἐπὶ πάντων τὸ τῆς κινήσεως ἄρχον καὶ λέγεται καὶ ἔστι δεξιόν. ἐπεὶ<note type="apparatus" n="25" target="#p142-24">ἄρχον om. S: ἀρχόμενον a</note>
+              <lb n="26" xml:id="p142-25"/>δὲ τὰ στρομβώδη, ἤγουν τὰ στρογγύλα τῶν ὀστρακοδέρμων ἀπὸ παντὸς
+              <lb n="27" xml:id="p142-26"/>μέρους ἑαυτῶν τὴν ἀρχὴν τῆς κινήσεως ποιεῖται, πλὴν τῆς ἑλίκης (οὔτε
+              <lb n="28" xml:id="p142-27"/>γὰρ ἀπ’ αὐτῆς οὔτ’ ἐπὶ ταύτην κινεῖται, ἀλλ’ ἀπὸ τῶν καταντικρὺ τῆς<note type="apparatus" n="28" target="#p142-27">ἐπὶ ταύτης S</note>
+              <lb n="29" xml:id="p142-28"/>ἑλίκης καὶ ἐπὶ ταῦτα τὴν κίνησιν ποιεῖται), ἐπεὶ οὖν ἀπὸ παντὸς μέρους<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="5"/>
+              <lb n="30" xml:id="p142-29"/>κινεῖται πλὴν τῆς ἑλίκης, ἡ δὲ ἑλίκη πρὸς τὸ ὅλον ὄστρακον οὐδέν ἐστι,
+              <lb n="31" xml:id="p142-30"/>ῥητέον δεξιὰ πάντα τὰ τῶν στρομβοειδῶν καὶ στρογγύλων μέρη. ταῦτα
+              <lb n="32" xml:id="p142-31"/>εἰπὼν λέγει ὅτι μάλιστα τῶν ἄλλων ζῴων ὁ ἄνθρωπος ἔχει τὰ ἀριστερὰ
+              <lb n="33" xml:id="p142-32"/>ἀπολελυμένα, τουτέστι διηρθρωμένα καὶ μεγάλην ἔχοντα πρὸς τὰ δεξιὰ
+              <lb n="34" xml:id="p142-33"/>διαφοράν, διὰ τὸ κατὰ φύσιν ἔχειν μάλιστα τῶν ζῴων. φύσει γὰρ τὸ ἄνω
+              <lb n="35" xml:id="p142-34"/>ἡμῖν πρὸς τὸ τοῦ παντὸς ἄνω καὶ τὸ κάτω ὁμοίως πρὸς τὸ κάτω, διότι καὶ<note type="apparatus" n="35" target="#p142-34">περὶ τὸ κάτω R2</note>
+            </p>
+            <pb n="143" facs="https://archive.org/download/p1commentariaina22akaduoft/page/n354.jpg"/>
+            <p>
+              <lb n="1" xml:id="p143-0"/>φύσει ὀρθὸς ὁ ἄνθρωπος. ταῦτα εἰπὼν λέγει, ὅσοις μὲν ἄλλο ἐστὶ τὸ<note type="apparatus" n="1" target="#p143-0">post ὀρθὸς add. ἐστὶν PR, item v.</note>
+              <lb n="2" xml:id="p143-1"/>ἄνω καὶ ἄλλο τὸ ἔμπροσθεν, καὶ διώρισται καὶ κεχώρισται ταῦτα ἀπ’<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="11"/>
+              <lb n="3" xml:id="p143-2"/>ἀλλήλων, ὡς ἐπ’ ἀνθρώπων καὶ ὀρνίθων (ἐπὶ τούτων γὰρ ἄλλο μὲν τὸ<note type="apparatus" n="3" target="#p143-2">post μὲν</note><note type="apparatus" n="3" target="#p143-2">ὥσπερ ἐπὶ ἀνθρώπων PR τούτοις S</note>
+              <lb n="4" xml:id="p143-3"/>ἄνω, ἄλλο δὲ τὸ ἔμπροσθεν), ὅσοις οὖν κεχώρισται ταῦτα ἀπ’ ἀλλήλων,
+              <lb n="5" xml:id="p143-4"/>ταῦτα πάντα τὰ ζῷα δίποδά ἐστιν. ἐπεὶ δέ, ὡς δείξει, πάντα τὰ κινούμενα
+              <lb n="6" xml:id="p143-5"/>ἐλαχίστοις τέτρασι σημείοις κινεῖται, λέγει ὅτι τῶν τεσσάρων<note type="apparatus" n="6" target="#p143-5">post τῶν add. δὲ PR</note>
+              <lb n="7" xml:id="p143-6"/>σημείων ἀντὶ τῶν λοιπῶν δύο οἱ μὲν ὄρνιθες τὰς πτέρυγας ὡς οἱ ἄνθρωποι
+              <lb n="8" xml:id="p143-7"/>τοὺς βραχίονας ἔχουσιν. ὅσα μὲν οὖν, ὡς εἴρηται, κεχωρισμένα ἔχουσιν<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="15"/>
+              <lb n="9" xml:id="p143-8"/>ἀπ’ ἀλλήλων τὰ ἄνω καὶ τὰ ἔμπροσθεν, δίποδά ἐστιν· ὅσα δὲ οὐ κεχωρισμένα,
+              <lb n="10" xml:id="p143-9"/>ἀλλὰ τὰ αὐτὰ ἔχει καὶ πρόσθεν καὶ ἄνω * * τῶν γὰρ ἵππων καὶ<note type="apparatus" n="10" target="#p143-9">ἔμπροσθεν PR lacunam indicavi; addendum ex Aristotele τετράποδα καὶ πολύποδα καὶ ἄποδα</note>
+              <lb n="11" xml:id="p143-10"/>βοῶν καὶ τῶν λοιπῶν τετραπόδων οἱ ἐμπρόσθιοι πόδες καὶ ἀντὶ ἄνω καὶ<note type="apparatus" n="11" target="#p143-10">post οἱ add. μὲν a ἔμπροσθεν πόδες a</note>
+              <lb n="12" xml:id="p143-11"/>ἀντὶ πρόσθεν εἰσίν. ὃ γὰρ ἐπὶ ἀνθρώπου κάτω, ἔστι δὲ ἐπὶ τούτου κάτω<note type="apparatus" n="12" target="#p143-11">πρόσθεν] προσθίων a</note>
+              <lb n="13" xml:id="p143-12"/>οἱ πόδες, τοῦτο καὶ ἐπὶ τῶν τετραπόδων, καὶ ἔστιν αὐτοῖς τὸ κάτω οἱ
+              <lb n="14" xml:id="p143-13"/>ὄπισθεν πόδες· ὃ δὲ ἐπὶ ἀνθρώπου ἄνω, ἔστι δὲ αἱ χεῖρες διὰ τὸ πλησιάζειν<note type="apparatus" n="14" target="#p143-13">ὀπίσθιοι a post ἔστι δὲ add. ἐπὶ ἀνοῦ ἄνω P, eademque R praeterquam quod τὸ ἄνω habet</note>
+              <lb n="15" xml:id="p143-14"/>τῷ αὐχένι, τοῦτο ἐπὶ τῶν τετραπόδων οἱ πρόσθιοι πόδες. τὸ αὐτὸ<note type="apparatus" n="15" target="#p143-14">post αὐχένι add. ὃ οὖν ἐπὶ ἀνοῦ χεῖρες καὶ ἄνω PR post τετραπόδων add. ἐστί PR</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="20"/>
+              <lb n="16" xml:id="p143-15"/>ἄρα καὶ ἄνω καὶ πρόσθεν ἐπὶ τῶν τετραπόδων, καὶ οὐ διώρισται ἀπ’ ἀλλήλων.<note type="apparatus" n="16" target="#p143-15">οὐ om. RS</note>
+              <lb n="17" xml:id="p143-16"/>ἄλλως τε τὸ μὲν τῶν ἀνθρώπων ἄνω οἷον ἡ κορυφὴ πρὸς τὸ τοῦ<note type="apparatus" n="17" target="#p143-16">πρὸς τῶ PRA</note>
+              <lb n="18" xml:id="p143-17"/>παντὸς ἄνω ἐστὶ τὸν οὐρανόν· τὸ γὰρ κατὰ κορυφὴν ἡμῶν λεγόμενον<note type="apparatus" n="18" target="#p143-17">post ἐστὶ add. οἷον PR τὸν οὐρανόν scripsi: τῷ οὐρανῶ libri</note>
+              <lb n="19" xml:id="p143-18"/>σημεῖον μέρος τοῦ οὐρανοῦ· τὸ δὲ πρόσθεν (λέγεται δὲ πρόσθεν ἐν ᾧ αἱ<note type="apparatus" n="19" target="#p143-18">post μέρος add. ἐστὶ PR οὐρανοῦ] ἀνοῦ S</note>
+              <lb n="20" xml:id="p143-19"/>αἰσθήσεις) τοῦτο οὖν τὸ πρόσθεν εἰς τὰ τοῦ παντὸς πλάγια· ἢ γὰρ πρὸς
+              <lb n="21" xml:id="p143-20"/>ἀνατολὰς ἢ πρὸς δυσμὰς ἢ πρὸς νότον ἢ πρὸς βορρᾶν, ἢ ἔνθα ἂν τύχῃ<note type="apparatus" n="21" target="#p143-20">ἀνατολὴν PRa δύσιν PRa</note>
+              <lb n="22" xml:id="p143-21"/>ὁ ἄνθρωπος βλέπων. τοῦ δὲ ἵππου καὶ ἡ κορυφὴ καὶ αἱ αἰσθήσεις πρὸς<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="25"/>
+              <lb n="23" xml:id="p143-22"/>τοῖς τοῦ παντός εἰσι πλαγίοις· δῆλον 〈οὖν〉 ὅτι ἐν τῷ αὐτῷ ἔχουσι τὸ ἄνω<note type="apparatus" n="23" target="#p143-22">οὖν addidi post ἔχουσι add. καὶ PR</note>
+              <lb n="24" xml:id="p143-23"/>καὶ τὸ πρόσθεν. καὶ εἰσί, φησί, ταῦτα πάντα τὰ ἐπὶ τὸ αὐτὸ ἔχοντα<note type="apparatus" n="24" target="#p143-23">καὶ εἰσὶ — ταῦτα] ταῦτα δὴ a</note>
+              <lb n="25" xml:id="p143-24"/>τὸ ἄνω καὶ τὸ πρόσθεν τετράποδα καὶ πολύποδα καὶ ἄποδα. ὁρίζεται<note type="apparatus" n="25" target="#p143-24">post ἄποδα add. εἰσίν a</note>
+              <lb n="26" xml:id="p143-25"/>δὲ καὶ τὸν πόδα καὶ λέγει αὐτὸν ὠνομάσθαι ἀπὸ τοῦ πέδου. τὰ δὲ
+              <lb n="27" xml:id="p143-26"/>μαλάκια, φησίν, ἐπὶ τὸ αὐτὸ ἔχει τὸ πρόσθεν καὶ ὄπισθεν· συνήχθη γὰρ
+              <lb n="28" xml:id="p143-27"/>τὰ ὄπισθεν πρὸς τὰ ἔμπροσθεν, καὶ γέγονεν οἱονεὶ κύκλος, ὡς εἴρηται καὶ<note type="apparatus" n="28" target="#p143-27">ὥσπερ PR</note>
+              <lb n="29" xml:id="p143-28"/>ἐν τοῖς Περὶ ζῴων μορίων. λέγει δὲ καὶ τὰ μὲν δίποδα ἔχειν τὸ ἄνω<note type="apparatus" n="29" target="#p143-28">ἐν τοῖς Περὶ ζῴων μορίων] Δ 9 p. 684 b 14</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="30"/>
+              <lb n="30" xml:id="p143-29"/>πρὸς τὸ τοῦ ὅλου ἄνω, τὰ δὲ πολύποδα καὶ ἄποδα πρὸς τὸ μέσον, ἤγουν
+              <lb n="31" xml:id="p143-30"/>πρὸς τὰ πλάγια τοῦ παντός, οἷον ἀνατολὴν ἢ δύσιν ἢ ἄρκτον ἢ ἄλλο τι<note type="apparatus" n="31" target="#p143-30">τὸ πλάγιον P</note>
+              <lb n="32" xml:id="p143-31"/>τῶν τοιούτων. τὰ δὲ φυτὰ ἔχει τὸ ἄνω πρὸς τὴν γῆν, διότι εἰσὶν ἀκίνητα
+            </p>
+            <pb n="144" facs="https://archive.org/download/p1commentariaina22akaduoft/page/n355.jpg"/>
+            <p>
+              <lb n="1" xml:id="p144-0"/>καὶ ὅτι ἡ τροφὴ ἐκ τῶν ἄνω εἴσεισιν, ἔστι δὲ αὐτοῖς ἡ τροφὴ ἐκ τῆς γῆς.<note type="apparatus" n="1" target="#p144-0">ἔστι om. a ἐκ τῆς γῆς ἡ τροφή coll. a</note>
+              <lb n="2" xml:id="p144-1"/>τὰ δὲ τετράποδα ἔχει τὸ ἄνω πρὸς τὸ μέσον, διότι οὐκ ὀρθά ἐστιν, οἱ δ’<note type="apparatus" n="2" target="#p144-1">πρὸς τὸ μέσον om. PRS</note>
+              <lb n="3" xml:id="p144-2"/>ἄνθρωποι πρὸς τὸ ἄνω, διότι ὀρθοί. ἀλλὰ μὴν καὶ αἱ ἀρχαί, ὡς ἐν τῷ<note type="apparatus" n="3-4" target="#p144-2 #p144-3">ἐν τῷ Περὶ οὐρανοῦ] Β 2</note><note type="apparatus" n="3" target="#p144-2">ἐν τῇ PR: ἐν τοῖς a</note>
+              <lb n="4" xml:id="p144-3"/>Περὶ οὐρανοῦ εἴρηται, εὐλόγως εἰσὶν ἀπὸ τῶν ἄνω καὶ πρόσθεν καὶ δεξιῶν,<note type="apparatus" n="4" target="#p144-3">οὐρανῶν PR προσθίων a</note>
+              <lb n="5" xml:id="p144-4"/>διότι ἡ ἀρχὴ τίμιον, καὶ τὸ ἄνω καὶ πρόσθεν καὶ δεξιὸν τίμιον, ὥστε ὡς<note type="apparatus" n="5" target="#p144-4">τίμιον ὅτι τὸ ἄνω PR post ὥστε add. καὶ a</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="40"/>
+              <lb n="6" xml:id="p144-5"/>μὲν ἀρχαὶ τίμια τὸ δεξιὸν καὶ ἄνω καὶ πρόσθεν, καὶ ὡς τίμια ἀρχαί.<note type="apparatus" n="6" target="#p144-5">μὲν om. a</note>
+              <lb n="7" xml:id="p144-6"/>ἀρχὴ δὲ τὸ μὲν ἄνω αὐξήσεως, τὸ δὲ δεξιὸν τῆς κατὰ τόπον μεταβολῆς,<note type="apparatus" n="7" target="#p144-6">δὲ post τὸ om. PR</note>
+              <lb n="8" xml:id="p144-7"/>τὸ δὲ πρόσθεν τῶν αἰσθήσεων.
+            </p>
+          </div>
+          <div type="textpart" subtype="lemma" n="5">
+            <milestone unit="bekker" n="706b18"/>
+            <quote type="lemma">
+              <lb n="9" xml:id="p144-8"/>Ἐπεὶ δ’ ἀνάγκη παντὸς συνεχοῦς.
+            </quote>
+            <p>
+              <lb n="10" xml:id="p144-9"/>Τὸ προκείμενόν ἐστι δεῖξαι ὅτι πάντα τὰ ἔναιμα τέτρασι σημείοις
+              <lb n="11" xml:id="p144-10"/>κινεῖται. πρότερον δὲ προδιορίζεται ὅτι ἐν ἑκάστῳ μέρει, δι’ οὗ ὡς ὑπὸ<note type="apparatus" n="11" target="#p144-10">διορίζεται a</note><note type="apparatus" n="11-12" target="#p144-10 #p144-11">δι’ οὗ—μέρη post ψυχικὴ (12) ponunt, deinde vv. δύναμις—ψυχικὴ repetunt PR, sed del. haec omnia alio atr. P</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="45"/>
+              <lb n="12" xml:id="p144-11"/>κόλλης συνεχίζονται τὰ ὀργανικὰ μέρη, δύναμίς τις ἔνεστι ψυχικὴ ὡς
+              <lb n="13" xml:id="p144-12"/>ἀρχὴ καὶ αἰτία αὐτοῖς οὖσα τοῦ κινεῖσθαι. αὗται δὲ πάλιν αἱ ψυχικαὶ
+              <lb n="14" xml:id="p144-13"/>δυνάμεις καὶ ἀρχαὶ ἀνάγονται ὑπὸ μίαν τινὰ ἀρχήν, λέγω δὴ τὴν ἐν τῇ
+              <lb n="15" xml:id="p144-14"/>καρδίᾳ ἀρχὴν καὶ ψυχήν, ἀφ’ ἧς ὡς ἀπὸ κοινῆς ἀρχῆς καὶ ῥίζης καὶ
+              <lb n="16" xml:id="p144-15"/>μητρὸς διαδίδονται πρὸς τοὺς τόπους, ὑφ’ ὧν συνάπτονται πρὸς τὰ ὀργανικὰ<note type="apparatus" n="16" target="#p144-15">διαδίδοται PR τοὺς τόπους] τὰ τόπια PR: μόρια supr. v. P πρὸς ante τὰ om. PR</note>
+              <lb n="17" xml:id="p144-16"/>μόρια, ἵνα κινῶσιν αὐτὰ αἱ ψυχικαὶ δυνάμεις. ὅτι δ’ εἰσὶ μόριά τινα, ὑφ’
+              <lb n="18" xml:id="p144-17"/>ὧν ἑνοῦται καὶ συνεχίζεται τὰ ὀργανικὰ μέρη, δῆλον ἐκ τῆς Περὶ τὰ ζῷα<note type="apparatus" n="18-19" target="#p144-17 #p144-18">ἐκ τῆς—ἀνατομῶν] cf. Hist. anim. Γ 7, Bonitz Ind. Arist. p. 104 a 4 sqq.</note><note type="apparatus" n="18" target="#p144-17">περὶ τῶν ζώων S: περὶ ζώων a</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="50"/>
+              <lb n="19" xml:id="p144-18"/>ἱστορίας καὶ τῶν ἀνατομῶν. αἱ γὰρ ὠμοπλάται καὶ οἱ μηροὶ πρός τινας<note type="apparatus" n="19-20" target="#p144-18 #p144-19">πρός τινα κοινὸν ὅρον Sa</note>
+              <lb n="20" xml:id="p144-19"/>κοινοὺς ὅρους συνάπτουσι, καὶ τὰ ἄλλα πάντα· καὶ αἱ μὲν ψυχικαὶ δυνάμεις
+              <lb n="21" xml:id="p144-20"/>αἱ κινητικαὶ τῶν ὀργανικῶν μερῶν ἐνιδρυμέναι εἰσὶν ἐν οἷς τὰ ὀργανικὰ<note type="apparatus" n="21" target="#p144-20">αἱ] καὶ a</note>
+              <lb n="22" xml:id="p144-21"/>μέρη ὡς πρός τινας κοινοὺς ὅρους συνάπτουσιν, ἡ δὲ ψυχή, πρὸς ἣν
+              <lb n="23" xml:id="p144-22"/>ὡς κοινὴν ἀρχὴν ἀνάγονται καὶ ῥίζαν, ἐν τῇ καρδίᾳ· ἐν ταύτῃ γὰρ ἐνίδρυται.
+              <lb n="24" xml:id="p144-23"/>καὶ ἔχει ὡς μὲν ἡ ψυχὴ πρὸς τὰς ἀπ’ αὐτῆς δυνάμεις, οὕτως ἡ καρδία<milestone type="alt-edition" unit="folio" ed="Aldina 1527" n="179r"/>
+              <lb n="25" xml:id="p144-24"/>πρὸς τὰ ἐν οἷς εἰσιν αὗται μόρια. τῶν νεύρων γὰρ ἀρχὴ ἡ καρδία κατ’<note type="apparatus" n="25-26" target="#p144-24 #p144-25">κατ’ αὐτὸν] cf. Hist. anim. Γ 5 p. 515 a 28</note>
+              <lb n="26" xml:id="p144-25"/>αὐτόν· διὰ τῶν νεύρων δὲ ἡ κίνησις. προδιορίζεται δὲ ταῦτα, ἐπεὶ συμβάλλεται<note type="apparatus" n="26" target="#p144-25">προσδιορίζεται PR</note>
+              <lb n="27" xml:id="p144-26"/>αὐτῷ πρὸς τὸ δεῖξαι ὅτι τέτρασι σημείοις τὰ ἔναιμα κινεῖται.
+              <lb n="28" xml:id="p144-27"/>ταῦτα μὲν οὖν προειρήσθω χάριν σαφηνείας τῶν μελλόντων λέγεσθαι. λέγει
+              <lb n="29" xml:id="p144-28"/>δὴ ὅτι ἐπεὶ ἀναγκαῖόν ἐστι παντὸς συνεχοῦς πράγματος, ὅλου μὲν δυναμένου<note type="apparatus" n="29" target="#p144-28">δὴ] δὲ P ex δὴ corr. R ἐστι om. PR συνεχῶς a</note>
+              <lb n="30" xml:id="p144-29"/>τοῦ συνεχοῦς κινεῖσθαι, ἐν δὲ τῷ κινεῖσθαι τὸ μὲν αὐτοῦ ἠρεμεῖν τὸ<note type="apparatus" n="30" target="#p144-29">ἠρεμεῖ a</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="5"/>
+              <lb n="31" xml:id="p144-30"/>δὲ κινεῖσθαι (ἀεὶ γὰρ ἐφ’ ἡμῶν ὁ μὲν εἷς τῶν ποδῶν ἠρεμεῖ, θάτερος δὲ<note type="apparatus" n="31" target="#p144-30">κινεῖται a ἡμῖν PR</note>
+            </p>
+            <pb n="145" facs="https://archive.org/download/p1commentariaina22akaduoft/page/n356.jpg"/>
+            <p>
+              <lb n="1" xml:id="p145-0"/>κινεῖται, εἶτα ἠρεμεῖ μὲν οὗτος, θάτερος δὲ προωθεῖται καὶ κινεῖται·)
+              <lb n="2" xml:id="p145-1"/>ἐπεὶ οὖν ἀνάγκη ἐπὶ τοῦ τοιούτου συνεχοῦς σώματος εἶναι τὸ κοινόν,
+              <lb n="3" xml:id="p145-2"/>καθ’ ὃ ὥσπερ ὑπό τινος κοινοῦ ὅρου συνεχίζονται ταῦτα τὰ μόρια, τουτέστι
+              <lb n="4" xml:id="p145-3"/>τὰ ὀργανικά, δι’ ὧν τὴν κίνησιν πάντα τὰ κινούμενα δι’ ὀργάνων<note type="apparatus" n="4-5" target="#p145-3 #p145-4">post ὀργάνων add. καὶ a</note>
+              <lb n="5" xml:id="p145-4"/>τὴν κατὰ τόπον ποιεῖται μεταβολήν, καὶ πρὸς τούτῳ ἐπεὶ ἐνταῦθα<note type="apparatus" n="5-6" target="#p145-4 #p145-5">ἀναγκαῖόν ἐστιν ἐνταῦθα coll. PR</note>
+              <lb n="6" xml:id="p145-5"/>ἀναγκαῖόν ἐστι, τουτέστιν ἐν τῷ κοινῷ, ὑφ’ οὗ <choice><sic>συνεχίζονταί</sic><corr>συνεχίζονται</corr></choice> τὰ ὀργανικὰ<note type="apparatus" n="6" target="#p145-5">κοινῷ ὑφ’ οὗ in lit. P</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="10"/>
+              <lb n="7" xml:id="p145-6"/>δι’ ὧν, ὡς εἴρηται, ἡ κίνησις γίνεται, εἶναι δύναμίν τινα ψυχικὴν<note type="apparatus" n="7" target="#p145-6">ψυχική a</note>
+              <lb n="8" xml:id="p145-7"/>καὶ ἀρχὴν τῆς ἑκάστου τῶν ὀργανικῶν μερῶν κινήσεως, ὁμοίως δὲ καὶ
+              <lb n="9" xml:id="p145-8"/>στάσεως (τὸ γὰρ αἴτιον τοῦ κινεῖσθαι τοῦτό ἐστι καὶ τοῦ ἵστασθαι), ἐπεὶ
+              <lb n="10" xml:id="p145-9"/>οὖν ἀνάγκη ὑπάρχειν τὸ κοινὸν καὶ ἐν τῷ κοινῷ εἶναι ἀρχὴν καὶ αἰτίαν
+              <lb n="11" xml:id="p145-10"/>τῆς τε κινήσεως καὶ στάσεως, φανερὸν ὅτι καθ’ ὅσας τῶν λεχθεισῶν ἀντιθέσεων,
+              <lb n="12" xml:id="p145-11"/>τῆς τε ἄνω καὶ κάτω καὶ ἔμπροσθεν καὶ ὄπισθεν καὶ δεξιοῦ καὶ
+              <lb n="13" xml:id="p145-12"/>ἀριστεροῦ, ἰδία ὑπάρχει κίνησις (ἄλλη γὰρ κίνησις ἡ τοῦ ἄνω καὶ κάτω<note type="apparatus" n="13" target="#p145-12">ἡ om. Sa</note><milestone type="alt-edition" unit="line" ed="Aldina 1527" n="15"/>
+              <lb n="14" xml:id="p145-13"/>καὶ ἄλλαι αἱ τῶν λοιπῶν δύο ἀντιθέσεων) φανερὸν οὖν ὅτι ταῦτα πάντα
+              <lb n="15" xml:id="p145-14"/>τὰ μέρη, ἐν οἷς θεωροῦνται αἱ λεχθεῖσαι ἀντιθέσεις, κοινὴν αἰτίαν καὶ<note type="apparatus" n="15" target="#p145-14">κοινὸν αἴτιον a</note><note type="apparatus" n="15-16" target="#p145-14 #p145-15">ἀρχὴν καὶ αἰτίαν coll. PR</note>
+              <lb n="16" xml:id="p145-15"/>ἀρχὴν τοῦ κινεῖσθαι ἔχει κατὰ τὴν τῶν εἰρημένων μερῶν σύμφυσιν,<note type="apparatus" n="16" target="#p145-15">κατὰ τὴν libri et Arist. P: κατὰ om. Arist. vulg.</note>
+              <lb n="17" xml:id="p145-16"/>λέγων σύμφυσιν τὰ νεῦρα καθ’ ἃ συνεχίζονται. εἰπὼν δὲ ὅτι κατὰ τὴν
+              <lb n="18" xml:id="p145-17"/>τῶν εἰρημένων μερῶν σύμφυσιν, τίνα ἐστὶ τὰ εἰρημένα μέρη σαφηνίζων
+              <lb n="19" xml:id="p145-18"/>ἐπήγαγε λέγω δὲ τῶν δεξιῶν καὶ τῶν ἀριστερῶν. ἀλλ’ ἡ μὲν τῶν<note type="apparatus" n="19" target="#p145-18">καὶ τῶν ἀριστερῶν libri et Arist. SU: τῶν om. Arist. vulg.</note>
+              <lb n="20" xml:id="p145-19"/>λεγομένων διάνοια, οἶμαι, τοιαύτη· κατὰ δὲ τὴν λέξιν τὴν ᾗ ἄμφω κινεῖται<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="20"/>
+              <lb n="21" xml:id="p145-20"/>τὰς ἐναντίας κινήσεις τὸ λεγόμενον ἴσον ἐστὶ τῷ ὅπου ἂν πεφύκῃ<note type="apparatus" n="21" target="#p145-20">πέφυκε PR</note>
+              <lb n="22" xml:id="p145-21"/>τὸ κινούμενον κινεῖσθαι, εἴτε ἐν ἀέρι εἴτε ἐν ὕδατι εἴτε ἐν γῇ, ἑστῶτος<note type="apparatus" n="22" target="#p145-21">γῇ] ἀέρι PR</note>
+              <lb n="23" xml:id="p145-22"/>θατέρου κινουμένου δὲ θατέρου τὴν κίνησιν ποιεῖται. τῷ δὲ ᾗ ἄμφω<note type="apparatus" n="23" target="#p145-22">ᾗ ἄμφω R</note>
+              <lb n="24" xml:id="p145-23"/>κινεῖται πρόσκειται τὸ τὰς ἐναντίας κινήσεις πάνυ καλῶς· ὃ γὰρ δύναται
+              <lb n="25" xml:id="p145-24"/>ἄνω κινεῖσθαι, τοῦτο καὶ κάτω. ἀλλὰ καὶ ἀντὶ τοῦ εἰπεῖν πληθυντικῶς
+              <lb n="26" xml:id="p145-25"/>‘ἐπεὶ δ’ ἀνάγκη εἶναι τὰ κοινά, καθ’ ἃ συνεχῆ ταῦτ’ ἐστὶν ἀλλήλοις’,<note type="apparatus" n="26" target="#p145-25">δ’ οὐκ ἀνάγκη S</note>
+              <lb n="27" xml:id="p145-26"/>ἑνικῶς αὐτὸ ἀπήγγειλεν εἰπὼν ‘ἐπεὶ δ’ ἀνάγκη εἶναι τὸ κοινόν, καθ’ ὃ συνεχῆ<milestone type="alt-edition" unit="line" ed="Aldina 1527" n="25"/>
+              <lb n="28" xml:id="p145-27"/>ταῦτ’ ἐστί’, καὶ διὰ τοῦτο ἀντὶ τοῦ εἰπεῖν ‘καὶ ἐνταῦθα ὑπάρχειν τὰς
+              <lb n="29" xml:id="p145-28"/>ἀρχὰς’ εἴρηκε ‘τὴν ἀρχὴν’ ἑνικῶς. ἢ προσυπακουστέον ‘τὸ ἐν ἑκάστῃ’, καὶ<note type="apparatus" n="29" target="#p145-28">τὸ] τοῦ PR</note>
+              <lb n="30" xml:id="p145-29"/>εἴη ἂν τοιοῦτον ‘ἐπεὶ δ’ ἀνάγκη ἐν ἑκάστῃ συζυγίᾳ τῶν ὀργανικῶν μερῶν
+              <lb n="31" xml:id="p145-30"/>εἶναί τι τὸ κοινόν’, καὶ τὰ ἑξῆς.
+            </p>
+          </div>
+          
+          <pb n="147" facs="https://archive.org/download/p1commentariaina22akaduoft/page/n358.jpg"/>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>

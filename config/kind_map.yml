@@ -7871,3 +7871,11 @@ sources:
         fragments span sūtra, Vinaya and Abhidharma"
       "Brāhmī, published": "the same collection's published fragments, not a kind"
       "Khāroṣṭhī": "the Schøyen Khāroṣṭhī fragments, a script collection, not a kind"
+  cag-tei:            # 59 commentaries, census 2026-12-25 (CAG I–XXIII)
+    # The Commentaria in Aristotelem Graeca are the Greek commentaries,
+    # paraphrases and school introductions on Aristotle (and on Porphyry's
+    # Isagoge): the house class for commentary on the classics, not exegesis
+    # (which is for scripture). Porphyry's Isagoge itself and the two
+    # Prolegomena are introductions read inside the same commentary course —
+    # declared coarse with them; a whole-source declaration.
+    source_kind: scholarly/commentary

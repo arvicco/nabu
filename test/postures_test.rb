@@ -749,6 +749,7 @@ class PosturesTest < Minitest::Test
                  "dates (iforal lat, or roa-opt/pt per charter by its year; the two Gallicorpora sets " \
                  "fro/frm by each item's date; cremma-medii-aevi bare lat): 426→430"
                  "polyglotta-tlb ADDED — codemap (the aligned Buddhist versions by column): 426→427"
+                 "cag-tei ADDED — dates (grc koi/byz by the commentator's era): 426→427"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1081,5 +1082,7 @@ class PosturesTest < Minitest::Test
     assert_equal({ "dates" => 71, "codemap" => 61, "identity" => 295, "pending" => 3 }, by_posture)
     # polyglotta-tlb joins codemap (san-Latn, xct-Latn, lzh → zho/lit by column): 61→62.
     assert_equal({ "dates" => 67, "codemap" => 62, "identity" => 295, "pending" => 3 }, by_posture)
+    # cag-tei joins dates (grc staged koi/byz by each commentator's era): 67→68.
+    assert_equal({ "dates" => 68, "codemap" => 61, "identity" => 295, "pending" => 3 }, by_posture)
   end
 end

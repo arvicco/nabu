@@ -163,6 +163,10 @@ module Nabu
           "bu-ajami" => :structured, # P124-1: a typed source-reference year or a date the item
           #                            page states (authorship eras class "composition");
           #                            place = the manuscript's Provenance
+          "cag-tei" => :structured, # each commentary's attributed composition era (the
+          #                           commentator's working years, class composition; the two
+          #                           Latin versions their printing, class edition); the
+          #                           Berlin edition's year rides edition_year only
           "calfa-inscriptions" => :structured, # the Divan editors' AD conversions in the
           #                                      transcription (one envelope, earliest–latest);
           #                                      place = the volume's region (PLACE_KEYS)
