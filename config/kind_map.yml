@@ -3098,6 +3098,10 @@ sources:
       "Legend om S. Barbara": hagiography/martyrdom        # the virgin martyr's passion
       "Der Heiligen Leben (Sommerteil)": hagiography       # the German legendary, summer half
       "Amra Coluim Chille": literary/poetry/praise         # Dallán Forgaill's elegy on Colum Cille
+  koenigsfelden:
+    source_kind: legal   # every document is a charter of the abbey (sales, fiefs, privileges,
+    #                      vidimus, wills) or a cartulary of charter copies; the bare head
+    #                      (the old-serbian-diac charter precedent), the instruments mixed
   cremma-medieval:    # the README's work for each of the 14 manuscript folders (metadata "works");
     #                   12 titles, census of the tree 2026-12-24
     metadata: works

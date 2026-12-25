@@ -203,6 +203,9 @@ module Nabu
           "transcriboquest-2025" => :structured, # each manuscript's copying date from the
           #                                        deposit's README table (a year, span or
           #                                        century; no class); holdings ride metadata only
+          "koenigsfelden" => :structured, # each charter's TEI origDate (no class); cartulary
+          #                                 AA/0428 its Transkribus created range; the other two
+          #                                 undated; origPlace rides orig_place
           "corpus-coranicum" => :work_era, # the Qurʾān's attributed proclamation era, 610–632
           #                                  (config/work_eras.yml, keyed on metadata "work");
           #                                  the 1924 edition_year is edition-class, not rowed

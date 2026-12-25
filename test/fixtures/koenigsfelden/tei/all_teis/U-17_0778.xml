@@ -1,0 +1,222 @@
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>StAAG U.17/0778</title>
+        <respStmt>
+          <persName ref="ch">Dr. Colette Halter-Pernet</persName>
+          <resp key="transcript"/>
+        </respStmt>
+        <respStmt>
+          <persName ref="sste">Sabine Stettler</persName>
+          <resp key="transcript">Kollation</resp>
+        </respStmt>
+        <respStmt>
+          <persName ref="mn">Michael Nadig</persName>
+          <resp key="tagging"/>
+        </respStmt>
+        <respStmt>
+          <persName ref=""/>
+          <resp key="tagging">Abschlusskollation</resp>
+        </respStmt>
+        <respStmt>
+          <persName ref=""/>
+          <resp key="">Qualitätskontrolle</resp>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <date type="electronic" when="2021-08-31"/>
+      </publicationStmt>
+      <seriesStmt>
+        <title>Editionsprojekt «Die Urkunden und Akten des Klosters und der Hofmeisterei Königsfelden (1300–1658)»</title>
+        <respStmt>
+          <persName>Prof. Dr. Simon Teuscher</persName>
+          <resp>Editor</resp>
+        </respStmt>
+      </seriesStmt>
+      <sourceDesc>
+        <listWit>
+          <witness>
+            <msDesc>
+              <msIdentifier>
+                <idno n="">StAAG U.17/0778</idno>
+                <altIdentifier>
+                  <idno type="short">StAAG U.17/0778</idno>
+                </altIdentifier>
+              </msIdentifier>
+              <msContents>
+                <summary source="Editionsprojekt">Heinrich Belinger beurkundet, dass er von Hans Christen, anstelle Apollonias von Hohenberg, Äbtissin, und des Klosters Königsfelden, ein Lehen erhalten hat, das er zuhanden des Spitals Bremgarten inne hat.</summary>
+                <msItem>
+                  <textLang>Frühneuhochdeutsch</textLang>
+                  <note>Recto: Eigenheiten des Schreibers (ui Kombination).</note>
+                </msItem>
+              </msContents>
+              <physDesc>
+                <objectDesc>
+                  <supportDesc>
+                    <support>
+                      <material>Pergament</material>
+                    </support>
+                    <extent>
+                      <dimensions type="leaves">
+                        <width unit="cm" quantity="22.7"/>
+                        <height unit="cm" quantity="13.4"/>
+                      </dimensions>
+                      <dimensions type="plica">
+                        <width unit="cm" quantity="0.0"/>
+                      </dimensions>
+                    </extent>
+                    <condition/>
+                  </supportDesc>
+                </objectDesc>
+              </physDesc>
+              <history>
+                <origin>
+                  <origDate calendar="Julian" when="1476-02-24">24. Februar 1476</origDate>
+                  <origPlace ref="">o.O.</origPlace>
+                </origin>
+              </history>
+              <additional>
+                <listBibl>
+                  <head/>
+                  <bibl/>
+                </listBibl>
+              </additional>
+            </msDesc>
+          </witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <classDecl>
+        <taxonomy/>
+      </classDecl>
+      <editorialDecl>Das Dokument wurde nach Transkriptions- und Auszeichnungsrichtlinien in Anlehnung an die Vorschriften der <ref target="https://www.ssrq-sds-fds.ch/wiki/">Schweizerischen Rechtsquellenstiftung</ref> bearbeitet. Abweichungen wurden dokumentiert.</editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <textClass>
+        <keywords>
+          <term>Lehen</term>
+        </keywords>
+      </textClass>
+      <particDesc>
+        <listPerson/>
+        <listOrg/>
+      </particDesc>
+      <settingDesc>
+        <listPlace/>
+      </settingDesc>
+    </profileDesc>
+  </teiHeader>
+<facsimile>
+    <surface ulx="0" uly="0" lrx="7360" lry="4912" xml:id="facs_1">
+      <graphic url="U-17_0778_r.jpg" width="7360" height="4912"/>
+      <zone points="859,544 5245,541 5245,2787 859,2790" rendition="TextRegion" xml:id="facs_1_region_1523475876652_23">
+        <zone points="858,732 1063,728 1269,726 1474,726 1680,725 1886,726 2091,726 2297,728 2502,730 2708,732 2914,736 3119,738 3325,742 3530,746 3736,748 3942,752 4147,756 4353,758 4558,762 4764,764 4970,766 4970,687 4764,685 4558,683 4353,679 4147,677 3942,673 3736,669 3530,667 3325,663 3119,659 2914,657 2708,653 2502,651 2297,649 2091,647 1886,647 1680,646 1474,647 1269,647 1063,649 858,653" rendition="Line" xml:id="facs_1_region_1523475876652_23l2"/>
+        <zone points="994,880 1197,878 1400,874 1603,872 1807,872 2010,872 2213,872 2417,874 2620,876 2823,878 3027,880 3230,882 3433,884 3636,886 3840,888 4043,891 4246,892 4450,894 4653,896 4856,896 5060,896 5060,817 4856,817 4653,817 4450,815 4246,813 4043,812 3840,809 3636,807 3433,805 3230,803 3027,801 2823,799 2620,797 2417,795 2213,793 2010,793 1807,793 1603,793 1400,795 1197,799 994,801" rendition="Line" xml:id="facs_1_region_1523475876652_23l3"/>
+        <zone points="1054,1012 1256,1008 1458,1006 1660,1004 1862,1002 2064,1002 2266,1000 2468,1001 2670,1002 2872,1002 3075,1004 3277,1006 3479,1008 3681,1010 3883,1011 4085,1014 4287,1016 4489,1018 4691,1020 4893,1022 5096,1022 5096,943 4893,943 4691,941 4489,939 4287,937 4085,935 3883,932 3681,931 3479,929 3277,927 3075,925 2872,923 2670,923 2468,922 2266,921 2064,923 1862,923 1660,925 1458,927 1256,929 1054,933" rendition="Line" xml:id="facs_1_region_1523475876652_23l4"/>
+        <zone points="1064,1150 1263,1148 1463,1144 1663,1142 1863,1142 2063,1140 2263,1140 2463,1140 2663,1140 2863,1142 3063,1144 3262,1146 3462,1148 3662,1150 3862,1154 4062,1157 4262,1160 4462,1164 4662,1168 4862,1172 5062,1176 5062,1097 4862,1093 4662,1089 4462,1085 4262,1081 4062,1078 3862,1075 3662,1071 3462,1069 3262,1067 3063,1065 2863,1063 2663,1061 2463,1061 2263,1061 2063,1061 1863,1063 1663,1063 1463,1065 1263,1069 1064,1071" rendition="Line" xml:id="facs_1_region_1523475876652_23l5"/>
+        <zone points="1122,1276 1319,1274 1516,1272 1713,1270 1911,1270 2108,1270 2305,1270 2503,1270 2700,1270 2897,1270 3095,1272 3292,1273 3489,1275 3686,1277 3884,1280 4081,1282 4278,1285 4476,1288 4673,1292 4870,1296 5068,1300 5068,1221 4870,1217 4673,1213 4476,1209 4278,1206 4081,1203 3884,1201 3686,1198 3489,1196 3292,1194 3095,1193 2897,1191 2700,1191 2503,1191 2305,1191 2108,1191 1911,1191 1713,1191 1516,1193 1319,1195 1122,1197" rendition="Line" xml:id="facs_1_region_1523475876652_23l6"/>
+        <zone points="1076,1401 1271,1395 1467,1391 1663,1387 1859,1385 2055,1383 2251,1381 2447,1381 2643,1381 2839,1383 3035,1383 3230,1385 3426,1387 3622,1391 3818,1393 4014,1397 4210,1401 4406,1404 4602,1407 4798,1411 4994,1415 4994,1375 4798,1371 4602,1367 4406,1364 4210,1361 4014,1357 3818,1353 3622,1351 3426,1347 3230,1345 3035,1343 2839,1343 2643,1341 2447,1341 2251,1341 2055,1343 1859,1345 1663,1347 1467,1351 1271,1355 1076,1361" rendition="Line" xml:id="facs_1_region_1523475876652_23l7"/>
+        <zone points="1081,1480 3359,1483 3359,1533 1081,1530" rendition="Line" xml:id="facs_1_line_1540278172255_1"/>
+        <zone points="3360,1466 3385,1454 3410,1447 3435,1444 3460,1446 3486,1448 3486,1406 3460,1404 3435,1402 3410,1405 3385,1412 3360,1424" rendition="Line" xml:id="facs_1_region_1523475876652_23l8"/>
+        <zone points="3408,1480 5018,1494 5018,1544 3408,1530" rendition="Line" xml:id="facs_1_line_1540278193272_3"/>
+        <zone points="864,1722 1071,1714 1278,1706 1486,1700 1693,1694 1901,1690 2108,1688 2315,1686 2523,1684 2730,1684 2938,1684 3145,1684 3352,1686 3560,1688 3767,1690 3975,1692 4182,1694 4389,1696 4597,1700 4804,1702 5012,1704 5012,1625 4804,1623 4597,1621 4389,1617 4182,1615 3975,1613 3767,1611 3560,1609 3352,1607 3145,1605 2938,1605 2730,1605 2523,1605 2315,1607 2108,1609 1901,1611 1693,1615 1486,1621 1278,1627 1071,1635 864,1643" rendition="Line" xml:id="facs_1_region_1523475876652_23l10"/>
+        <zone points="1156,1836 1347,1829 1538,1824 1730,1818 1921,1816 2113,1812 2304,1810 2495,1810 2687,1810 2878,1810 3070,1812 3261,1814 3452,1816 3644,1818 3835,1820 4027,1824 4218,1826 4409,1830 4601,1832 4792,1836 4984,1838 4984,1759 4792,1757 4601,1753 4409,1751 4218,1747 4027,1745 3835,1741 3644,1739 3452,1737 3261,1735 3070,1733 2878,1731 2687,1731 2495,1731 2304,1731 2113,1733 1921,1737 1730,1739 1538,1745 1347,1750 1156,1757" rendition="Line" xml:id="facs_1_region_1523475876652_23l11"/>
+        <zone points="1126,1986 1321,1976 1517,1966 1713,1958 1908,1952 2104,1948 2300,1946 2495,1944 2691,1944 2887,1944 3083,1944 3278,1946 3474,1948 3670,1950 3865,1952 4061,1954 4257,1956 4452,1958 4648,1958 4844,1956 5040,1956 5040,1877 4844,1877 4648,1879 4452,1879 4257,1877 4061,1875 3865,1873 3670,1871 3474,1869 3278,1867 3083,1865 2887,1865 2691,1865 2495,1865 2300,1867 2104,1869 1908,1873 1713,1879 1517,1887 1321,1897 1126,1907" rendition="Line" xml:id="facs_1_region_1523475876652_23l12"/>
+        <zone points="1160,2118 1353,2108 1546,2100 1739,2094 1932,2087 2126,2082 2319,2080 2512,2076 2705,2074 2898,2074 3092,2074 3285,2074 3478,2074 3671,2075 3864,2076 4058,2078 4251,2079 4444,2080 4637,2082 4830,2084 5024,2084 5024,2005 4830,2005 4637,2003 4444,2001 4251,2000 4058,1999 3864,1997 3671,1996 3478,1995 3285,1995 3092,1995 2898,1995 2705,1995 2512,1997 2319,2001 2126,2003 1932,2008 1739,2015 1546,2021 1353,2029 1160,2039" rendition="Line" xml:id="facs_1_region_1523475876652_23l13"/>
+        <zone points="1102,2242 1297,2233 1493,2224 1688,2216 1884,2210 2079,2204 2275,2198 2470,2194 2666,2192 2861,2190 3057,2188 3252,2188 3448,2188 3643,2188 3839,2190 4034,2192 4230,2196 4425,2200 4621,2203 4816,2208 5012,2214 5012,2135 4816,2129 4621,2124 4425,2121 4230,2117 4034,2113 3839,2111 3643,2109 3448,2109 3252,2109 3057,2109 2861,2111 2666,2113 2470,2115 2275,2119 2079,2125 1884,2131 1688,2137 1493,2145 1297,2154 1102,2163" rendition="Line" xml:id="facs_1_region_1523475876652_23l14"/>
+        <zone points="1160,2352 1353,2342 1546,2334 1739,2327 1932,2320 2126,2314 2319,2310 2512,2305 2705,2302 2898,2300 3092,2298 3285,2296 3478,2296 3671,2296 3864,2296 4058,2298 4251,2300 4444,2302 4637,2304 4830,2307 5024,2310 5024,2231 4830,2228 4637,2225 4444,2223 4251,2221 4058,2219 3864,2217 3671,2217 3478,2217 3285,2217 3092,2219 2898,2221 2705,2223 2512,2226 2319,2231 2126,2235 1932,2241 1739,2248 1546,2255 1353,2263 1160,2273" rendition="Line" xml:id="facs_1_region_1523475876652_23l15"/>
+        <zone points="1156,2460 1347,2452 1539,2444 1731,2436 1923,2430 2115,2424 2307,2418 2499,2414 2691,2410 2883,2406 3075,2402 3266,2400 3458,2400 3650,2398 3842,2398 4034,2400 4226,2402 4418,2406 4610,2410 4802,2414 4994,2422 4994,2350 4802,2342 4610,2338 4418,2334 4226,2330 4034,2328 3842,2326 3650,2326 3458,2328 3266,2328 3075,2330 2883,2334 2691,2338 2499,2342 2307,2346 2115,2352 1923,2358 1731,2364 1539,2372 1347,2380 1156,2388" rendition="Line" xml:id="facs_1_region_1523475876652_23l16"/>
+        <zone points="1156,2580 1347,2566 1539,2555 1730,2546 1922,2537 2114,2530 2305,2524 2497,2520 2688,2516 2880,2514 3072,2512 3263,2512 3455,2512 3646,2512 3838,2512 4030,2514 4221,2515 4413,2516 4604,2518 4796,2520 4988,2520 4988,2448 4796,2448 4604,2446 4413,2444 4221,2443 4030,2442 3838,2440 3646,2440 3455,2440 3263,2440 3072,2440 2880,2442 2688,2444 2497,2448 2305,2452 2114,2458 1922,2465 1730,2474 1539,2483 1347,2494 1156,2508" rendition="Line" xml:id="facs_1_region_1523475876652_23l17"/>
+        <zone points="1162,2694 1323,2686 1485,2677 1646,2670 1808,2664 1969,2657 2131,2652 2292,2648 2454,2642 2615,2640 2777,2636 2938,2633 3100,2630 3261,2628 3423,2628 3584,2626 3746,2626 3907,2626 4069,2626 4230,2626 4392,2626 4392,2547 4230,2547 4069,2547 3907,2547 3746,2547 3584,2547 3423,2549 3261,2549 3100,2551 2938,2554 2777,2557 2615,2561 2454,2563 2292,2569 2131,2573 1969,2578 1808,2585 1646,2591 1485,2598 1323,2607 1162,2615" rendition="Line" xml:id="facs_1_region_1523475876652_23l18"/>
+      </zone>
+    </surface>
+    <surface ulx="0" uly="0" lrx="6864" lry="4810" xml:id="facs_2">
+      <graphic url="U-17_0778_v.jpg" width="6864" height="4810"/>
+      <zone points="1666,1768 2404,1768 2404,1490 1666,1490" rendition="TextRegion" xml:id="facs_2_region_1565523774399_2800" subtype="Dorsual_Sigle">
+        <zone points="1693,1677 2377,1670 2377,1720 1693,1727" rendition="Line" xml:id="facs_2_line_1565523784311_2811"/>
+      </zone>
+      <zone points="1529,1231 2545,1231 2545,669 1529,669" rendition="TextRegion" xml:id="facs_2_region_1565523777595_2803" subtype="Sammelschicht_vor">
+        <zone points="1750,820 2491,759 2495,809 1754,870" rendition="Line" xml:id="facs_2_line_1565523810464_2825"/>
+        <zone points="1625,1022 2480,938 2484,988 1629,1072" rendition="Line" xml:id="facs_2_line_1565523812942_2830"/>
+      </zone>
+      <zone points="3354,1954 3560,1954 3560,1646 3354,1646" rendition="TextRegion" xml:id="facs_2_region_1565523822609_2837" subtype="Sammelschicht_vor">
+        <zone points="3454,1926 3462,1664 3512,1665 3504,1927" rendition="Line" xml:id="facs_2_line_1565523825644_2840"/>
+      </zone>
+      <zone points="3632,1665 3332,1665 3332,692 3632,692" rendition="TextRegion" xml:id="facs_2_region_1565523830142_2845" subtype="Sammelschicht_vor">
+        <zone points="3458,1636 3435,735 3485,734 3508,1635" rendition="Line" xml:id="facs_2_line_1565523834057_2848"/>
+      </zone>
+      <zone points="548,1758 788,1758 788,781 548,781" rendition="TextRegion" xml:id="facs_2_region_1565523736506_2758" subtype="Sammelschicht_vor">
+        <zone points="674,1731 598,819 648,815 724,1727" rendition="Line" xml:id="facs_2_line_1565523739589_2761"/>
+      </zone>
+      <zone points="1936,1513 2119,1513 2119,1338 1936,1338" rendition="TextRegion" xml:id="facs_2_region_1565523770812_2797" subtype="Zahl">
+        <zone points="1983,1426 2120,1430 2119,1480 1982,1476" rendition="Line" xml:id="facs_2_line_1565523794003_2817"/>
+      </zone>
+      <zone points="2655,1289 3373,1289 3373,646 2655,646" rendition="TextRegion" xml:id="facs_2_region_1565523747173_2768" subtype="Datierung_Urkunde">
+        <zone points="2814,779 3297,779 3297,829 2814,829" rendition="Line" xml:id="facs_2_line_1565523759304_2779"/>
+        <zone points="2849,1042 3240,1039 3240,1089 2849,1092" rendition="Line" xml:id="facs_2_line_1565523760962_2784"/>
+        <zone points="2963,1206 3073,1206 3073,1256 2963,1256" rendition="Line" xml:id="facs_2_line_1565523762747_2789"/>
+      </zone>
+      <zone points="1815,1338 2290,1338 2290,1125 1815,1125" rendition="TextRegion" xml:id="facs_2_region_1565523769085_2794" subtype="Dorsual_Jahreszahl-Vier">
+        <zone points="1850,1270 2188,1248 2191,1298 1853,1320" rendition="Line" xml:id="facs_2_line_1565523780781_2806"/>
+      </zone>
+      <zone points="1495,791 2902,791 2902,437 1495,437" rendition="TextRegion" xml:id="facs_2_region_1565523750801_2771" subtype="Dorsual_StAAG">
+        <zone points="1557,613 2285,571 2500,617 2910,620 2910,670 2494,667 2282,621 1560,663" rendition="Line" xml:id="facs_2_line_1565523757433_2774"/>
+      </zone>
+      <zone points="1954,2237 2711,2237 2711,1797 1954,1797" rendition="TextRegion" xml:id="facs_2_region_1565524116218_2898" subtype="Dorsual_StAAG-Stempel">
+        <zone points="1986,1960 2645,1944 2646,1994 1987,2010" rendition="Line" xml:id="facs_2_line_1565524120236_2901"/>
+        <zone points="2059,2106 2572,2090 2573,2140 2060,2156" rendition="Line" xml:id="facs_2_line_1565524122153_2906"/>
+      </zone>
+    </surface>
+  </facsimile>
+  <text>
+    <body>
+      <pb facs="#facs_1" n="recto" xml:id="img_0001" source="U-17_0778_r"/>
+      <p facs="#facs_1_region_1523475876652_23">
+        <lb facs="#facs_1_region_1523475876652_23l2" n="N001"/>Ich<reg>,</reg> <persName ref="per012025">Heinrich Bellinger<reg>,</reg> burger und des ratz ze Bremgarten und spittalmeister da selbs</persName><reg>,</reg> bekenn und ver<reg type="hyphen">-</reg>
+        <lb facs="#facs_1_region_1523475876652_23l3" n="N002" break="no"/>gich ofenlich mit disem brief<reg>,</reg> das ich von dem <persName ref="per011922">ersamen beschie<choice><abbr>de</abbr><expan>den</expan></choice>̄ Hansen Kristen</persName><reg>,</reg> der <persName ref="per007183">hochwirdigen<reg>,</reg>
+        <lb facs="#facs_1_region_1523475876652_23l4" n="N003"/>wol gebornnen froͧwen Apalonia<reg>,</reg> grefin von Hachenberg<reg>,</reg> eptissin</persName><reg>,</reg> und <orgName ref="org002627">gemeiner covent froͧwen ze Kuing<reg type="hyphen">-</reg>
+        <lb facs="#facs_1_region_1523475876652_23l5" n="N004" break="no"/>sfelden</orgName> hofmeister<reg>,</reg> zuͦ rechtem manlechen enpfangen han nach mannlechens und lantz recht<reg>,</reg> sitt
+        <lb facs="#facs_1_region_1523475876652_23l6" n="N005"/>und gewonhiet <measure quantity="2" unit="Juchart">zwͦ juchert ackren</measure><reg>,</reg> ligend uf der <placeName ref="loc009872">Nidren Ebni</placeName><reg>,</reg> ob der <placeName ref="loc009888">Sunder siechen hus</placeName><reg>,</reg> zwischend
+        <lb facs="#facs_1_region_1523475876652_23l7" n="N006"/><persName ref="per011932">Henslis Retzers</persName> und <persName ref="per011933">Uͦlis Foͤgellis</persName> ackren<reg>,</reg> die inn ze haben nutzen und niessen<reg>,</reg> besettzen und en<reg type="hyphen">-</reg>
+        <lb facs="#facs_1_line_1540278172255_1" n="N007" break="no"/>zetzen<reg>,</reg> alles nach im halt eis versigleten gebnen briefs<reg>,</reg>
+        <lb facs="#facs_1_region_1523475876652_23l8" n="N008"/><add place="above">den</add>
+        <lb facs="#facs_1_line_1540278193272_3" n="N009"/>ich von im dar umb inn hab<reg>,</reg> ze handen
+        <lb facs="#facs_1_region_1523475876652_23l10" n="N010"/>des gemelten <orgName ref="org004615">spittals</orgName><reg>.</reg> ich<reg>,</reg> obge<choice><abbr>nāt</abbr><expan>nant</expan></choice> spittal meister<reg>,</reg> vergich oͧch und bekenn<reg>,</reg> das ich und min
+        <lb facs="#facs_1_region_1523475876652_23l11" n="N011"/>nach komen an des spittals ampt sollen und wellen minen gnedigen froͧwen und je einem
+        <lb facs="#facs_1_region_1523475876652_23l12" n="N012"/>hofmeister<reg>,</reg> wer der je zuͦ zitten ist<reg>,</reg> von der lechnen wegen dienstig<reg>,</reg> gewertig und gehorsam
+        <lb facs="#facs_1_region_1523475876652_23l13" n="N013"/>zesind und alles das ze tuͦnd<reg>,</reg> das ein man sinen lechen herren und obren schuldig ze tuͦnd<reg>,</reg>
+        <lb facs="#facs_1_region_1523475876652_23l14" n="N014"/>dis alles ich<reg>,</reg> obe<choice><abbr>nāt</abbr><expan>nant</expan></choice> spitalmeis<choice><abbr>t₎</abbr><expan>ter</expan></choice><reg>,</reg> fuir mich gelopt und geschworn han<reg>,</reg> doch minen gnedigen froͧ<reg type="hyphen">-</reg>
+        <lb facs="#facs_1_region_1523475876652_23l15" n="N015" break="no"/>wen an ir mannschaft und lechnen anne schaden<reg>.</reg> und des zuͦ merer sicherhiet aller obgeschrib<reg type="hyphen">-</reg>
+        <lb facs="#facs_1_region_1523475876652_23l16" n="N016" break="no"/>nen dingen mich und den obgeschribnen <orgName ref="org004615">spittal</orgName> hie mit ze besage hab ich<reg>,</reg> obge<choice><abbr>nāt</abbr><expan>nants</expan></choice> spittal<reg type="hyphen">-</reg>
+        <lb facs="#facs_1_region_1523475876652_23l17" n="N017" break="no"/>meis<choice><abbr>t₎</abbr><expan>ter</expan></choice><reg>,</reg> <persName ref="per012025">Heinrich Bellinger</persName><reg>,</reg> min eigen insigel gehenckt an disen brief<reg>,</reg> mir und minen er<reg type="hyphen">-</reg>
+        <lb facs="#facs_1_region_1523475876652_23l18" n="N018" break="no"/>ben anne schaden<reg>,</reg> der ge<choice><abbr>bē</abbr><expan>ben</expan></choice> ist an <date when="1476-02-24">sant Matis aben annͦ <choice><abbr>ꝫ</abbr><expan>et</expan></choice><choice><abbr>cꝭ</abbr><expan> cetera</expan></choice> im lxxvi jar</date><reg>.</reg></p>
+      <pb facs="#facs_2" n="verso" xml:id="img_0002" source="U-17_0778_v"/>
+      <p facs="#facs_2_region_1565523774399_2800" rend="dorsual_22_sigle">
+        <lb facs="#facs_2_line_1565523784311_2811" n="N001"/>K <reg type="star">✳</reg> T <reg type="star">✳</reg> 14 <reg type="star">✳</reg></p>
+      <p facs="#facs_2_region_1565523777595_2803" rend="dorsual_23_sammelschicht_vor">
+        <lb facs="#facs_2_line_1565523810464_2825" n="N001"/>Bremgar<choice><abbr>t₎</abbr><expan>ten</expan></choice>
+        <lb facs="#facs_2_line_1565523812942_2830" n="N002"/>der spittall</p>
+      <p facs="#facs_2_region_1565523822609_2837" rend="dorsual_23_sammelschicht_vor">
+        <lb facs="#facs_2_line_1565523825644_2840" n="N001"/>spittal</p>
+      <p facs="#facs_2_region_1565523830142_2845" rend="dorsual_23_sammelschicht_vor">
+        <lb facs="#facs_2_line_1565523834057_2848" n="N001"/>zuͦ Braͤm<choice><abbr>gā</abbr><expan>gar</expan></choice><choice><abbr>t₎</abbr><expan>ten</expan></choice></p>
+      <p facs="#facs_2_region_1565523736506_2758" rend="dorsual_23_sammelschicht_vor">
+        <lb facs="#facs_2_line_1565523739589_2761" n="N001"/>Heinrich Bollinger</p>
+      <p facs="#facs_2_region_1565523770812_2797" rend="dorsual_25_zahl">
+        <lb facs="#facs_2_line_1565523794003_2817" n="N001"/>9 <reg type="star">✳</reg></p>
+      <p facs="#facs_2_region_1565523747173_2768" rend="dorsual_28_datierung_urkunde">
+        <lb facs="#facs_2_line_1565523759304_2779" n="N001"/>Martini
+        <lb facs="#facs_2_line_1565523760962_2784" n="N002"/>1476 <reg>.</reg>
+        <lb facs="#facs_2_line_1565523762747_2789" n="N003"/><unclear><reg type="star">✳</reg></unclear></p>
+      <p facs="#facs_2_region_1565523769085_2794" rend="dorsual_30_jahreszahl_4">
+        <lb facs="#facs_2_line_1565523780781_2806" n="N001"/>1476 <reg type="star">✳</reg></p>
+      <p facs="#facs_2_region_1565523750801_2771" rend="dorsual_31_staag">
+        <lb facs="#facs_2_line_1565523757433_2774" n="N001"/><choice><abbr>Konigsf<reg>.</reg></abbr><expan>Königsfelden</expan></choice> 778</p>
+      <p facs="#facs_2_region_1565524116218_2898" rend="dorsual_32_staag_stempel">
+        <lb facs="#facs_2_line_1565524120236_2901" n="N001"/>Staatsarchiv
+        <lb facs="#facs_2_line_1565524122153_2906" n="N002"/>AARGAU</p>
+    </body>
+  </text>
+</TEI>

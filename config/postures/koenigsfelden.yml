@@ -1,0 +1,25 @@
+sources:
+  koenigsfelden:
+    # kind: machine-postured — kind_map.yml's source_kind legal (every document is
+    # a charter or a cartulary of charter copies).
+    lect: {posture: dates, note: "per charter from the edition's TEI textLang: Latein → lat,
+        staged by the charter's date onto lat:med / lat:ren / lat:new by the date band; the
+        edition's German (labelled Frühneuhochdeutsch throughout) → gmh when the charter is
+        dated before 1350, else de, staged onto de:early by the date band (a charter of
+        1650-1659 stays bare de on the shared edge). A cartulary line takes the language of
+        the copy whose TEI cites it, the German of the 1335-1336 volume AA/0428 gmh, of the
+        two undated volumes bare de. Declared coarse: the 5 charters in Latin and German ride
+        the German code; dorsal notes, archive stamps and later archivists' notes ride their
+        document's language (filter by block_type); the Alemannic of the Aargau is not told
+        apart (no registry node)"}
+    dating: {posture: dated, note: "1,097 of 1,099: each charter's TEI origDate (@when, or
+        @from/@to, @notBefore/@notAfter; Julian as the edition gives it), 1270-1659, 892
+        ending before 1500; the cartulary AA/0428 its Transkribus document record's created
+        range 1335-1336; AA/0428a and AA/0429 state no date and are undated (their copies'
+        charter dates ride copied_charters, never a date). :structured, no class"}
+    places: {posture: named, note: "458 charters: the TEI origPlace (Brugg, Königsfelden,
+        Baden, Wien, Konstanz …; 78 distinct) → orig_place; 'o.O.' (ohne Ort) and empty names
+        mint nothing; the Staatsarchiv Aargau rides repository/holding_place — metadata only"}
+    script: {posture: implied, note: "Latin script in Gothic charter and book hands and later
+        Kurrent, transcribed character-true by hand: superscript letters combined (oͤ, uͦ),
+        abbreviations not expanded (MUFI signs, ꝫ, ꝑ), the edition's ✳ separators kept"}

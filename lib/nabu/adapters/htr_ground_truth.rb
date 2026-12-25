@@ -40,7 +40,11 @@ module Nabu
     #   #census(workdir) → Census: pages {key => [PageFile …] in order},
     #                by_rule [notes], strays [notes]
     #   #fetch
-    # and may override #page_language (a per-page language upstream states).
+    # and may override #page_language (a per-page language upstream states),
+    # #manuscripts(workdir) (a table read from the fetched tree instead of
+    # the MANUSCRIPTS constant — a set of a thousand charters) and
+    # #line_facts(manuscript, page, line) (a PAGE line's own language and
+    # extra annotations, where upstream states them line by line).
     #
     # == Zenodo deposits: the transcriptions out of a zip, by Range
     #
@@ -119,7 +123,7 @@ module Nabu
         return enum_for(:discover, workdir) unless block
 
         pages = census(workdir).pages
-        self.class::MANUSCRIPTS.select { |m| pages[m.key]&.any? }.map do |manuscript|
+        manuscripts(workdir).select { |m| pages[m.key]&.any? }.map do |manuscript|
           Nabu::DocumentRef.new(source_id: manifest.id, id: "#{self.class.urn_prefix}#{manuscript.key}",
                                 path: File.expand_path(workdir), metadata: { "manuscript" => manuscript.key })
         end.sort_by(&:id).each(&block)
@@ -133,7 +137,7 @@ module Nabu
 
       def parse(document_ref)
         key = document_ref.metadata.fetch("manuscript")
-        manuscript = self.class::MANUSCRIPTS.find { |m| m.key == key } or
+        manuscript = manuscripts(document_ref.path).find { |m| m.key == key } or
           raise Nabu::ParseError, "#{document_ref.id}: no manuscript #{key.inspect} in the table"
         pages = census(document_ref.path).pages.fetch(key)
         document = Nabu::Document.new(urn: document_ref.id, language: manuscript.language,
@@ -151,6 +155,14 @@ module Nabu
       # The per-page language: the manuscript's unless a subclass reads one
       # upstream states on the page.
       def page_language(manuscript, _page) = manuscript.language
+
+      # The manuscript table: the subclass's constant unless it reads one
+      # from the fetched tree.
+      def manuscripts(_workdir) = self.class::MANUSCRIPTS
+
+      # A PAGE line's own facts: [language or nil (the page's), extra
+      # annotations]. None unless a subclass reads them upstream.
+      def line_facts(_manuscript, _page, _line) = [nil, {}]
 
       # What the set's text is (riding metadata "transcription").
       def transcription = self.class::TRANSCRIPTION
@@ -248,9 +260,11 @@ module Nabu
           region.lines.each_with_index do |line, line_ordinal|
             next if line.text.strip.empty?
 
-            append(document, "#{key}.r#{region_ordinal + 1}.l#{line_ordinal + 1}", line.text, language,
-                   "page" => page.label, "line_id" => line.id, "block_id" => region.id,
-                   "block_type" => region.type)
+            line_language, extra = line_facts(manuscript, page, line)
+            append(document, "#{key}.r#{region_ordinal + 1}.l#{line_ordinal + 1}", line.text,
+                   line_language || language,
+                   { "page" => page.label, "line_id" => line.id, "block_id" => region.id,
+                     "block_type" => region.type }.merge(extra))
           end
         end
       end

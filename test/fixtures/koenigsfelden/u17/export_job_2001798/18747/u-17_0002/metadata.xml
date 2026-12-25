@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<trpDocMetadata>
+    <docId>18747</docId>
+    <title>u-17_0002</title>
+    <uploadTimestamp>1493901982095</uploadTimestamp>
+    <scriptType>GOTHIC</scriptType>
+    <uploader>lukasdaniel.barwitzki@uzh.ch</uploader>
+    <uploaderId>6201</uploaderId>
+    <nrOfPages>2</nrOfPages>
+    <pageId>469309</pageId>
+    <url>https://files.transkribus.eu/Get?id=ZMZZOLUFPJLBFBBRIISDOTRZ&amp;fileType=view</url>
+    <thumbUrl>https://files.transkribus.eu/Get?id=ZMZZOLUFPJLBFBBRIISDOTRZ&amp;fileType=thumb</thumbUrl>
+    <status>0</status>
+    <fimgStoreColl>TrpDoc_DEA_18747</fimgStoreColl>
+    <createdFromTimestamp>0</createdFromTimestamp>
+    <createdToTimestamp>0</createdToTimestamp>
+    <origDocId>0</origDocId>
+    <collectionList>
+        <colList>
+            <colId>53439</colId>
+            <colName>Königsfelden_ALL_inclusive_nur-softcopy</colName>
+            <description>created by tobias.hodel@uzh.ch</description>
+            <crowdsourcing>false</crowdsourcing>
+            <elearning>false</elearning>
+            <nrOfDocuments>0</nrOfDocuments>
+        </colList>
+        <colList>
+            <colId>5655</colId>
+            <colName>Königsfelden Latein 1 (bis u.17/0141)</colName>
+            <description>created by tobias.hodel@uzh.ch</description>
+            <crowdsourcing>false</crowdsourcing>
+            <elearning>false</elearning>
+            <nrOfDocuments>0</nrOfDocuments>
+        </colList>
+    </collectionList>
+</trpDocMetadata>

@@ -1,0 +1,231 @@
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>StAAG U.17/0409</title>
+        <respStmt>
+          <persName ref="aut.">Maschinell</persName>
+          <resp key="transcript"/>
+        </respStmt>
+        <respStmt>
+          <persName ref="sste">Sabine Stettler</persName>
+          <resp key="transcript">Kollation</resp>
+        </respStmt>
+        <respStmt>
+          <persName ref="sste">Sabine Stettler</persName>
+          <resp key="tagging"/>
+        </respStmt>
+        <respStmt>
+          <persName ref=""/>
+          <resp key="tagging">Abschlusskollation</resp>
+        </respStmt>
+        <respStmt>
+          <persName ref=""/>
+          <resp key="">Qualitätskontrolle</resp>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <date type="electronic" when="2021-08-31"/>
+      </publicationStmt>
+      <seriesStmt>
+        <title>Editionsprojekt «Die Urkunden und Akten des Klosters und der Hofmeisterei Königsfelden (1300–1658)»</title>
+        <respStmt>
+          <persName>Prof. Dr. Simon Teuscher</persName>
+          <resp>Editor</resp>
+        </respStmt>
+      </seriesStmt>
+      <sourceDesc>
+        <listWit>
+          <witness>
+            <msDesc>
+              <msIdentifier>
+                <idno n="">StAAG U.17/0409</idno>
+                <altIdentifier>
+                  <idno type="short">StAAG U.17/0409</idno>
+                </altIdentifier>
+              </msIdentifier>
+              <msContents>
+                <summary source="Boner">Ruedi von Rüs, mit Frau und zwei Söhnen, verkauft dem Hans Forster zu Windisch den sechzehnten Teil des Fahrs zu Windisch an der Reuss, Lehen von der Herrschaft Österreich, um 45 Pfund Pfennige.</summary>
+                <msItem>
+                  <textLang>Frühneuhochdeutsch</textLang>
+                </msItem>
+              </msContents>
+              <physDesc>
+                <objectDesc>
+                  <supportDesc>
+                    <support>
+                      <material>Pergament</material>
+                    </support>
+                    <extent>
+                      <dimensions type="leaves">
+                        <width unit="cm" quantity="32.7"/>
+                        <height unit="cm" quantity="18.2"/>
+                      </dimensions>
+                      <dimensions type="plica">
+                        <width unit="cm" quantity="1.9"/>
+                      </dimensions>
+                    </extent>
+                    <condition/>
+                  </supportDesc>
+                </objectDesc>
+              </physDesc>
+              <history>
+                <origin>
+                  <origDate calendar="Julian" when="1387-10-19">19. Oktober 1387</origDate>
+                  <origPlace ref=""/>
+                </origin>
+              </history>
+              <additional>
+                <listBibl>
+                  <head/>
+                  <bibl/>
+                </listBibl>
+              </additional>
+            </msDesc>
+          </witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <classDecl>
+        <taxonomy/>
+      </classDecl>
+      <editorialDecl>Das Dokument wurde nach Transkriptions- und Auszeichnungsrichtlinien in Anlehnung an die Vorschriften der <ref target="https://www.ssrq-sds-fds.ch/wiki/">Schweizerischen Rechtsquellenstiftung</ref> bearbeitet. Abweichungen wurden dokumentiert.</editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <textClass>
+        <keywords>
+          <term>Kaufgeschäft</term>
+          <term>Fähre</term>
+        </keywords>
+      </textClass>
+      <particDesc>
+        <listPerson/>
+        <listOrg/>
+      </particDesc>
+      <settingDesc>
+        <listPlace/>
+      </settingDesc>
+    </profileDesc>
+  </teiHeader>
+<facsimile>
+    <surface ulx="0" uly="0" lrx="7360" lry="4912" xml:id="facs_1">
+      <graphic url="U-17_0409_r.jpg" width="7360" height="4912"/>
+      <zone points="1264,744 5432,744 5432,2823 1264,2823" rendition="TextRegion" xml:id="facs_1_region_1593464720538_240">
+        <zone points="1385,997 5278,915 5096,788 1382,832" rendition="Line" xml:id="facs_1_region_1593464720538_240l1"/>
+        <zone points="1430,1049 5300,968 1429,986" rendition="Line" xml:id="facs_1_region_1593464720538_240l2"/>
+        <zone points="1422,1121 5017,1109 5291,978 1421,1044" rendition="Line" xml:id="facs_1_region_1593464720538_240l3"/>
+        <zone points="1447,1209 5056,1180 5282,1065 1446,1131" rendition="Line" xml:id="facs_1_region_1593464720538_240l4"/>
+        <zone points="1437,1283 5268,1250 5267,1143 1436,1201" rendition="Line" xml:id="facs_1_region_1593464720538_240l5"/>
+        <zone points="1436,1348 5306,1309 1436,1304" rendition="Line" xml:id="facs_1_region_1593464720538_240l6"/>
+        <zone points="1428,1454 5313,1405 5214,1294 1427,1357" rendition="Line" xml:id="facs_1_region_1593464720538_240l7"/>
+        <zone points="1428,1513 5337,1495 5336,1388 1427,1441" rendition="Line" xml:id="facs_1_region_1593464720538_240l8"/>
+        <zone points="1440,1619 5324,1515 1439,1517" rendition="Line" xml:id="facs_1_region_1593464720538_240l9"/>
+        <zone points="1447,1675 5332,1638 5330,1517 1446,1607" rendition="Line" xml:id="facs_1_region_1593464720538_240l10"/>
+        <zone points="1437,1758 5293,1734 5321,1637 1436,1671" rendition="Line" xml:id="facs_1_region_1593464720538_240l11"/>
+        <zone points="1452,1830 5317,1813 5360,1706 1451,1748" rendition="Line" xml:id="facs_1_region_1593464720538_240l12"/>
+        <zone points="1431,1905 5350,1905 4845,1782 1430,1837" rendition="Line" xml:id="facs_1_region_1593464720538_240l13"/>
+        <zone points="1435,1997 5291,1902 1435,1905" rendition="Line" xml:id="facs_1_region_1593464720538_240l14"/>
+        <zone points="1426,2065 5306,2063 4390,1942 1426,1992" rendition="Line" xml:id="facs_1_region_1593464720538_240l15"/>
+        <zone points="1416,2150 5281,2077 1415,2077" rendition="Line" xml:id="facs_1_region_1593464720538_240l16"/>
+        <zone points="1412,2247 5170,2238 5330,2131 1411,2135" rendition="Line" xml:id="facs_1_region_1593464720538_240l17"/>
+        <zone points="1426,2313 5310,2236 1425,2226" rendition="Line" xml:id="facs_1_region_1593464720538_240l18"/>
+        <zone points="1406,2391 5204,2408 5300,2276 1406,2314" rendition="Line" xml:id="facs_1_region_1593464720538_240l19"/>
+        <zone points="1428,2483 5264,2457 1428,2391" rendition="Line" xml:id="facs_1_region_1593464720538_240l20"/>
+        <zone points="1416,2549 5276,2593 5339,2457 1416,2491" rendition="Line" xml:id="facs_1_region_1593464720538_240l21"/>
+        <zone points="1414,2645 5318,2650 1414,2548" rendition="Line" xml:id="facs_1_region_1593464720538_240l22"/>
+        <zone points="1420,2732 1531,2756 1652,2723 1778,2762 1831,2719 1885,2758 1962,2724 2277,2740 2277,2628 2243,2618 2205,2657 2132,2637 2006,2671 1943,2637 1846,2661 1633,2636 1560,2665 1420,2630" rendition="Line" xml:id="facs_1_region_1593464720538_240l23"/>
+      </zone>
+    </surface>
+    <surface ulx="0" uly="0" lrx="7360" lry="4912" xml:id="facs_2">
+      <graphic url="U-17_0409_v.jpg" width="7360" height="4912"/>
+      <zone points="3150,617 4352,617 4352,1030 3150,1030" rendition="TextRegion" xml:id="facs_2_region_1531983955330_29" subtype="Fricker">
+        <zone points="3209,659 4292,657 4292,707 3209,709" rendition="Line" xml:id="facs_2_line_1531983960562_30"/>
+        <zone points="3229,709 4283,706 4283,756 3229,759" rendition="Line" xml:id="facs_2_line_1531983962829_31"/>
+        <zone points="3256,764 4269,767 4269,817 3256,814" rendition="Line" xml:id="facs_2_line_1531983965132_32"/>
+        <zone points="3247,811 4275,820 4275,870 3247,861" rendition="Line" xml:id="facs_2_line_1531983967321_33"/>
+        <zone points="3259,872 4336,878 4336,928 3259,922" rendition="Line" xml:id="facs_2_line_1531983969417_34"/>
+        <zone points="3279,937 4045,914 4046,964 3280,987" rendition="Line" xml:id="facs_2_line_1531983971771_35"/>
+      </zone>
+      <zone points="2841,1448 3769,1448 3769,1809 2841,1809" rendition="TextRegion" xml:id="facs_2_region_1531983935300_23" subtype="Dorsual_Textualis">
+        <zone points="3082,1583 3686,1573 3687,1623 3083,1633" rendition="Line" xml:id="facs_2_line_1531983938389_24"/>
+        <zone points="2921,1728 3736,1697 3738,1747 2923,1778" rendition="Line" xml:id="facs_2_line_1531983940381_25"/>
+      </zone>
+      <zone points="2805,1092 3872,1092 3872,1370 2805,1370" rendition="TextRegion" xml:id="facs_2_region_1531983946388_26" subtype="Dorsual_Regesta">
+        <zone points="2891,1201 3835,1176 3836,1226 2892,1251" rendition="Line" xml:id="facs_2_line_1531983949645_27"/>
+        <zone points="2897,1299 3794,1274 3795,1324 2898,1349" rendition="Line" xml:id="facs_2_line_1531983951930_28"/>
+      </zone>
+      <zone points="3769,1138 4264,1138 4264,1618 3769,1618" rendition="TextRegion" xml:id="facs_2_region_1531983926602_20" subtype="Dorsual_Sigle">
+        <zone points="3827,1299 4075,1305 4074,1355 3826,1349" rendition="Line" xml:id="facs_2_line_1531983929634_21"/>
+        <zone points="3803,1511 4237,1490 4239,1540 3805,1561" rendition="Line" xml:id="facs_2_line_1531983931263_22"/>
+      </zone>
+      <zone points="5102,1353 4788,1353 4788,2712 5102,2712" rendition="TextRegion" xml:id="facs_2_region_1531984537719_36" subtype="Sammelschicht_vor">
+        <zone points="5001,1407 5021,2642 4971,2643 4951,1408" rendition="Line" xml:id="facs_2_line_1531984546379_37"/>
+        <zone points="4940,1429 4971,2436 4921,2437 4890,1430" rendition="Line" xml:id="facs_2_line_1531984549911_38"/>
+        <zone points="4870,1504 4894,2310 4844,2311 4820,1505" rendition="Line" xml:id="facs_2_line_1531984553002_39"/>
+      </zone>
+      <zone points="1546,576 2738,576 2738,932 1546,932" rendition="TextRegion" xml:id="facs_2_region_1531983911652_15" subtype="Dorsual_StAAG">
+        <zone points="1567,748 2712,753 2712,803 1567,798" rendition="Line" xml:id="facs_2_line_1531983914497_16"/>
+      </zone>
+      <zone points="2052,1489 2640,1489 2640,1819 2052,1819" rendition="TextRegion" xml:id="facs_2_region_1531983917767_17" subtype="Dorsual_StAAG-Stempel">
+        <zone points="2119,1604 2609,1604 2609,1654 2119,1654" rendition="Line" xml:id="facs_2_line_1531983921282_18"/>
+        <zone points="2136,1681 2554,1702 2552,1752 2134,1731" rendition="Line" xml:id="facs_2_line_1531983923177_19"/>
+      </zone>
+    </surface>
+  </facsimile>
+  <text>
+    <body>
+      <pb facs="#facs_1" n="recto" xml:id="img_0001" source="U-17_0409_r"/>
+      <p facs="#facs_1_region_1593464720538_240">
+        <lb facs="#facs_1_region_1593464720538_240l1" n="N001"/>Allen den<reg>,</reg> die disen brief an sehent <choice><abbr>odˀ</abbr><expan>oder</expan></choice> hoͤrent besen<reg>,</reg> kùnd ich<reg>,</reg> <persName ref="per028476">Ruͦdolf Le<choice><abbr>dˀ</abbr><expan>der</expan></choice><reg>,</reg> vogt ze Gebistorf</persName><reg>,</reg> dz ich offenlich ze gerichte sas ze <placeName ref="loc009219">Gebistorf</placeName> in dem dorfe
+        <lb facs="#facs_1_region_1593464720538_240l2" n="N002"/>an off<choice><abbr>nˀ</abbr><expan>ner</expan></choice><reg>,</reg> fry<choice><abbr>gˀ</abbr><expan>ger</expan></choice> strasse<reg>,</reg> <choice><abbr>vō</abbr><expan>von</expan></choice> heisens wegen <persName ref="per028542">juncher Lùtoldes zuͦ dem Tor<reg>,</reg> un<choice><abbr>dˀ</abbr><expan>der</expan></choice>vogtes ze Baden</persName> zuͦ den ziten<reg>,</reg> <choice><abbr>un̄</abbr><expan>und</expan></choice> an stat <choice><abbr>dˀ</abbr><expan>der</expan></choice> <orgName ref="org000088">durchlùchten fùrsten<reg>,</reg> der
+        <lb facs="#facs_1_region_1593464720538_240l3" n="N003"/>herzogen <choice><abbr>vō</abbr><expan>von</expan></choice> Oͤsterich</orgName><reg>,</reg> un<choice><abbr>sˀ</abbr><expan>ser</expan></choice> gnaͤdigen <choice><abbr>hˀ</abbr><expan>her</expan></choice>ren<reg>,</reg> da fùr mich kament in offen<reg>,</reg> verbanne gericht <persName ref="per028503">Ruͤdi <choice><abbr>vō</abbr><expan>von</expan></choice> Rùs</persName> mit <persName ref="per028504">Adelheiten</persName><reg>,</reg> si<choice><abbr>nˀ</abbr><expan>ner</expan></choice> elichen wirtin<reg>,</reg>
+        <lb facs="#facs_1_region_1593464720538_240l4" n="N004"/><choice><abbr>un̄</abbr><expan>und</expan></choice> mit <persName ref="per028543">Hans</persName> <choice><abbr>un̄</abbr><expan>und</expan></choice> <persName ref="per028544">Chuͤnin</persName><reg>,</reg> iro bei<choice><abbr>dˀ</abbr><expan>der</expan></choice> elichen kint<reg>,</reg> zuͦ einem teil <choice><abbr>un̄</abbr><expan>und</expan></choice> <persName ref="per024834">Hans Fors<choice><abbr>tˀ</abbr><expan>ter</expan></choice></persName><reg>,</reg> gesessen oben in dem dorf ze <placeName ref="loc005974">Windisch</placeName><reg>.</reg> <choice><abbr>un̄</abbr><expan>und</expan></choice> offenbart <choice><abbr>dˀ</abbr><expan>der</expan></choice> vorgenat
+        <lb facs="#facs_1_region_1593464720538_240l5" n="N005"/><persName ref="per028503">Ruͤdi <choice><abbr>vō</abbr><expan>von</expan></choice> Rùs</persName><reg>,</reg> <persName ref="per028504">Adelheit</persName><reg>,</reg> sin eliche wirtin<reg>,</reg> <choice><abbr>un̄</abbr><expan>und</expan></choice> iro kint<reg>,</reg> dz si recht <choice><abbr>un̄</abbr><expan>und</expan></choice> redlich ze koͧffen geben hàt eines rechten<reg>,</reg> redlichen koͧffes unwi<choice><abbr>dˀ</abbr><expan>der</expan></choice> ruͤflich
+        <lb facs="#facs_1_region_1593464720538_240l6" n="N006"/>iro <choice><abbr>un̄</abbr><expan>und</expan></choice> menlichs einen sechzehenden teil des <placeName ref="loc009245">vares ze Windisch</placeName><reg>,</reg> an <choice><abbr>dˀ</abbr><expan>der</expan></choice> <placeName ref="loc001093">Rùs</placeName><reg>,</reg> <choice><abbr>dˀ</abbr><expan>der</expan></choice> iro recht erb <choice><abbr>wˀe</abbr><expan>were</expan></choice> <choice><abbr>vō</abbr><expan>von</expan></choice> <choice><abbr>dˀ</abbr><expan>der</expan></choice> egenan<choice><abbr>tē</abbr><expan>ten</expan></choice> ùnser <orgName ref="org000088">herschaft <choice><abbr>vō</abbr><expan>von</expan></choice> Oͤs<choice><abbr>tˀ</abbr><expan>ter</expan></choice>rich</orgName><reg>,</reg> dem
+        <lb facs="#facs_1_region_1593464720538_240l7" n="N007"/><choice><abbr>egen̄</abbr><expan>egenanten</expan></choice> <persName ref="per024834">Hansen Fors<choice><abbr>tˀ</abbr><expan>ter</expan></choice></persName> <choice><abbr>un̄</abbr><expan>und</expan></choice> sinen erben<reg>,</reg> ob er en<choice><abbr>wˀe</abbr><expan>were</expan></choice><reg>,</reg> umb <measure>fùnf <choice><abbr>un̄</abbr><expan>und</expan></choice> fierzig phunt phen<choice><abbr>nīg</abbr><expan>ning</expan></choice><reg>,</reg> die do ze maͤl geng <choice><abbr>un̄</abbr><expan>und</expan></choice> geb warent</measure><reg>,</reg> dero wir gar <choice><abbr>un̄</abbr><expan>und</expan></choice> gentzklich
+        <lb facs="#facs_1_region_1593464720538_240l8" n="N008"/>ge<choice><abbr>wˀt</abbr><expan>wert</expan></choice> <choice><abbr>un̄</abbr><expan>und</expan></choice> bezalt sint<reg>,</reg> <choice><abbr>un̄</abbr><expan>und</expan></choice> batent inen die vor<choice><abbr>gn̄</abbr><expan>genanten</expan></choice> <persName ref="per028503">Ruͤdi <choice><abbr>vō</abbr><expan>von</expan></choice> Rùs</persName><reg>,</reg> <persName ref="per028504">Adelheit</persName><reg>,</reg> sin eliche wirtin<reg>,</reg> <choice><abbr>un̄</abbr><expan>und</expan></choice> ir bei<choice><abbr>dˀ</abbr><expan>der</expan></choice> kint ze erfarent an ei<choice><abbr>nˀ</abbr><expan>ner</expan></choice> urteil<reg>,</reg> wie si den vor<choice><abbr>gn̄</abbr><expan>genanten</expan></choice>
+        <lb facs="#facs_1_region_1593464720538_240l9" n="N009"/><persName ref="per024834">Hansen Vorster</persName> <choice><abbr>un̄</abbr><expan>und</expan></choice> sin erben besorgen soͤltent<reg>,</reg> dz si daran habent <choice><abbr>wˀent</abbr><expan>werent</expan></choice><reg>.</reg> do fragt ich<reg>,</reg> obgenan<choice><abbr>tˀ</abbr><expan>ter</expan></choice> <persName ref="per028476">Le<choice><abbr>dˀ</abbr><expan>der</expan></choice><reg>,</reg> vogt</persName><reg>,</reg> umb uff den eid<reg>,</reg> do wart mit einhelli<choice><abbr>gˀ</abbr><expan>ger</expan></choice>
+        <lb facs="#facs_1_region_1593464720538_240l10" n="N010"/>urteil erteilt<reg>,</reg> dz die <choice><abbr>egen̄</abbr><expan>egenanten</expan></choice> <persName ref="per028503">Ruͤdi</persName><reg>,</reg> <persName ref="per028504">Adelheit</persName><reg>,</reg> sin wip<reg>,</reg> <persName ref="per028543">Hans</persName> <choice><abbr>un̄</abbr><expan>und</expan></choice> <persName ref="per028544">Chuͦni</persName><reg>,</reg> iro kind<reg>,</reg> dar gie<choice><abbr>g₎</abbr><expan>gen</expan></choice> <choice><abbr>ūn</abbr><expan>und</expan></choice> sich erzigen <choice><abbr>un̄</abbr><expan>und</expan></choice> uf geben den vorbe<choice><abbr>nē</abbr><expan>nemp</expan></choice>ten sechzehenden teil
+        <lb facs="#facs_1_region_1593464720538_240l11" n="N011"/>an min hant<reg>,</reg> dz si oͧch getan hant<reg>,</reg> <choice><abbr>un̄</abbr><expan>und</expan></choice> gaben uf <choice><abbr>un̄</abbr><expan>und</expan></choice> entzigen sich an min hant des jetz<choice><abbr>gen̄</abbr><expan>genanten</expan></choice> sechzehenden teil des vares fùr sich selber <reg type="star">✳</reg> <choice><abbr>un̄</abbr><expan>und</expan></choice> alle
+        <lb facs="#facs_1_region_1593464720538_240l12" n="N012"/>ir erben <choice><abbr>un̄</abbr><expan>und</expan></choice> nachkomen al<choice><abbr>lˀ</abbr><expan>ler</expan></choice> <choice><abbr>dˀ</abbr><expan>der</expan></choice> rechten<reg>,</reg> so er <choice><abbr>odˀ</abbr><expan>oder</expan></choice> sin erben dar an habent <choice><abbr>wˀen</abbr><expan>weren</expan></choice><reg>,</reg> <choice><abbr>un̄</abbr><expan>und</expan></choice> batent mich es ze lichen un ze geben dem vor<choice><abbr>gen̄</abbr><expan>genanten</expan></choice> <persName ref="per024834">Hansen Vors<choice><abbr>tˀ</abbr><expan>ter</expan></choice></persName>
+        <lb facs="#facs_1_region_1593464720538_240l13" n="N013"/><choice><abbr>un̄</abbr><expan>und</expan></choice> sinen erben<reg>,</reg> dz oͧch ich<reg>,</reg> vorgenan<choice><abbr>tˀ</abbr><expan>ter</expan></choice> vogt<reg>,</reg> getan han<reg>,</reg> als urteil gab<reg>.</reg> oͧch erzigen sich die <choice><abbr>egēn</abbr><expan>egenanten</expan></choice> <persName ref="per028503">Ruͤdi</persName><reg>,</reg> <persName ref="per028504">Adelheit</persName><reg>,</reg> sin wip<reg>,</reg> <choice><abbr>un̄</abbr><expan>und</expan></choice> iro kind al<choice><abbr>lˀ</abbr><expan>ler</expan></choice> <choice><abbr>dˀ</abbr><expan>der</expan></choice> rech<choice><abbr>tūg</abbr><expan>tung</expan></choice><reg>,</reg>
+        <lb facs="#facs_1_region_1593464720538_240l14" n="N014"/>fryheit <choice><abbr>dˀ</abbr><expan>der</expan></choice> stett <choice><abbr>un̄</abbr><expan>und</expan></choice> des landes un lobten oͧch des koͧffes recht <choice><abbr>wˀ</abbr><expan>wer</expan></choice> ze sint an allen den stetten<reg>,</reg> da sin<reg>,</reg> <choice><abbr>dˀ</abbr><expan>der</expan></choice> vor<choice><abbr>gēn</abbr><expan>genante</expan></choice> <persName ref="per024834">Hans Vors<choice><abbr>tˀ</abbr><expan>ter</expan></choice></persName><reg>,</reg> <choice><abbr>odˀ</abbr><expan>oder</expan></choice> sin erben be<reg type="hyphen">-</reg>
+        <lb facs="#facs_1_region_1593464720538_240l15" n="N015" break="no"/>doͤrften<reg>,</reg> wie dik <choice><abbr>un̄</abbr><expan>und</expan></choice> wie vil dz beschech an ge<choice><abbr>vˀd</abbr><expan>verd</expan></choice><reg>.</reg> da fragt ich <choice><abbr>abˀ</abbr><expan>aber</expan></choice><reg>,</reg> wz recht <choice><abbr>wˀe</abbr><expan>were</expan></choice><reg>.</reg> do wart <choice><abbr>abˀ</abbr><expan>aber</expan></choice> einhelklich erteilt uff eid<reg>,</reg> dz dz uf geben <choice><abbr>un̄</abbr><expan>und</expan></choice> enph<reg type="hyphen">-</reg>
+        <lb facs="#facs_1_region_1593464720538_240l16" n="N016" break="no"/>achen beschehen <choice><abbr>wˀe</abbr><expan>were</expan></choice><reg>,</reg> dz es kraft <choice><abbr>un̄</abbr><expan>und</expan></choice> macht haben soͤlt nu <choice><abbr>un̄</abbr><expan>und</expan></choice> <choice><abbr>hˀ</abbr><expan>her</expan></choice> nach<reg>.</reg> oͧch lobt <choice><abbr>dˀ</abbr><expan>der</expan></choice> vor<choice><abbr>gēn</abbr><expan>genanten</expan></choice> <persName ref="per028503">Ruͤdi</persName><reg>,</reg> <persName ref="per028504">Adelheit</persName><reg>,</reg> sin wip<reg>,</reg> <persName ref="per028543">Hans</persName> <choice><abbr>un̄</abbr><expan>und</expan></choice> <persName ref="per028544">Chuͤni</persName><reg>,</reg> iro kint<reg>,</reg>
+        <lb facs="#facs_1_region_1593464720538_240l17" n="N017"/>wi<choice><abbr>dˀ</abbr><expan>der</expan></choice> disen koͧf nie<choice><abbr>mˀ</abbr><expan>mer</expan></choice> me ze reden noch ze tuͦn<reg>,</reg> we<choice><abbr>dˀ</abbr><expan>der</expan></choice> mit geistlichem noch weltlichem gericht<reg>,</reg> noch an gericht<reg>,</reg> noch schaffen<reg>,</reg> noch gehellen
+        <lb facs="#facs_1_region_1593464720538_240l18" n="N018"/>ze tuͦn by guͦten<reg>,</reg> <choice><abbr>tͧwen</abbr><expan>truwen</expan></choice> an ge<choice><abbr>vˀd</abbr><expan>verd</expan></choice><reg>.</reg> dar umb batent si ze beiden siten einen brief <choice><abbr>vō</abbr><expan>von</expan></choice> dem gericht ze geben<reg>,</reg> <choice><abbr>dˀ</abbr><expan>der</expan></choice> wart inen einhelklich erteilt<reg>.</reg>
+        <lb facs="#facs_1_region_1593464720538_240l19" n="N019"/>do fragt ich<reg>,</reg> obgenan<choice><abbr>tˀ</abbr><expan>ter</expan></choice> <persName ref="per028476">Ruͦdolf Le<choice><abbr>dˀ</abbr><expan>der</expan></choice></persName><reg>,</reg> <choice><abbr>wˀ</abbr><expan>wer</expan></choice> den brief <choice><abbr>vō</abbr><expan>von</expan></choice> recht besigeln soͤlt<reg>,</reg> si<choice><abbr>dˀ</abbr><expan>der</expan></choice> ich eygen ingesigels nùt hett<reg>.</reg> do wart erteilt<reg>,</reg> dz inn <choice><abbr>dˀ</abbr><expan>der</expan></choice> ob<choice><abbr>gen̄</abbr><expan>genanten</expan></choice>
+        <lb facs="#facs_1_region_1593464720538_240l20" n="N020"/><persName ref="per028542">jun<choice><abbr>chˀ</abbr><expan>cher</expan></choice> Lùtold zem Tor<reg>,</reg> un<choice><abbr>dˀ</abbr><expan>der</expan></choice>vogt</persName><reg>,</reg> besigeln soͤlt<reg>.</reg> ich<reg>,</reg> jetzgenan<choice><abbr>tˀ</abbr><expan>ter</expan></choice> <persName ref="per028542">Lùtold zem Tor</persName><reg>,</reg> tuͦn kunt<reg>,</reg> dz ich dem <persName ref="per024834">er<choice><abbr>bˀn</abbr><expan>bern</expan></choice> knecht Hansen Vors<choice><abbr>tˀ</abbr><expan>ter</expan></choice></persName> <choice><abbr>un̄</abbr><expan>und</expan></choice> sinen
+        <lb facs="#facs_1_region_1593464720538_240l21" n="N021"/>erben disen brief besigelt han mit minem eygen anhangenden ingesigel <choice><abbr>vō</abbr><expan>von</expan></choice> des gerichtes wegen <choice><abbr>un̄</abbr><expan>und</expan></choice> bett <persName ref="per028503">Ruͤdis</persName> un <persName ref="per028504">Adelheit <choice><abbr>vō</abbr><expan>von</expan></choice> Rùs</persName>
+        <lb facs="#facs_1_region_1593464720538_240l22" n="N022"/><choice><abbr>un̄</abbr><expan>und</expan></choice> ir kinden<reg>,</reg> der geben ist an dem <date when="1387-10-19">naͤchsten samstag nach sant Gallen tag<reg>,</reg> des jares<reg>,</reg> do man zalt <choice><abbr>vō</abbr><expan>von</expan></choice> gotz gebùrt drùzechen hun<reg type="hyphen">-</reg>
+        <lb facs="#facs_1_region_1593464720538_240l23" n="N023" break="no"/>dert achzig <choice><abbr>un̄</abbr><expan>und</expan></choice> sibenden jare</date><reg>.</reg></p>
+      <pb facs="#facs_2" n="verso" xml:id="img_0002" source="U-17_0409_v"/>
+      <p facs="#facs_2_region_1531983955330_29" rend="dorsual_12_fricker">
+        <lb facs="#facs_2_line_1531983960562_30" n="N001"/>diser brief wist <choice><abbr>ub̄</abbr><expan>uber</expan></choice> ein xvj teil des vars
+        <lb facs="#facs_2_line_1531983962829_31" n="N002"/>der die Vorster von Ruͤdin von Rùs ankomet
+        <lb facs="#facs_2_line_1531983965132_32" n="N003"/>und ist hiebi von wegen der v guldin geltz
+        <lb facs="#facs_2_line_1531983967321_33" n="N004"/>und ouch des ewigen mùtt kernengeltz so dz
+        <lb facs="#facs_2_line_1531983969417_34" n="N005"/>jarzitampt uff dem <choice><abbr>un̄</abbr><expan>und</expan></choice> an<choice><abbr>dnˀ</abbr><expan>dern</expan></choice> tei<choice><abbr>ln̄</abbr><expan>len</expan></choice> des vars
+        <lb facs="#facs_2_line_1531983971771_35" n="N006"/>hat <reg type="star">✳</reg> nach <choice><abbr>in̄</abbr><expan>inn</expan></choice>halt ir briefen hiebi</p>
+      <p facs="#facs_2_region_1531983935300_23" rend="dorsual_15_textualis">
+        <lb facs="#facs_2_line_1531983938389_24" n="N001"/>Windisch viij
+        <lb facs="#facs_2_line_1531983940381_25" n="N002"/>umb das far <choice><abbr>ꝫ</abbr><expan>et</expan></choice><choice><abbr>c̄</abbr><expan> cetera</expan></choice> xvj teil</p>
+      <p facs="#facs_2_region_1531983946388_26" rend="dorsual_20_regesta">
+        <lb facs="#facs_2_line_1531983949645_27" n="N001"/>koùf<choice><abbr>f₎</abbr><expan>fen</expan></choice> <choice><abbr>br₎</abbr><expan>brie</expan></choice> <choice><abbr>um̄</abbr><expan>umb</expan></choice> den xvj teil
+        <lb facs="#facs_2_line_1531983951930_28" n="N002"/>des fars zuͦ Windisch</p>
+      <p facs="#facs_2_region_1531983926602_20" rend="dorsual_22_sigle">
+        <lb facs="#facs_2_line_1531983929634_21" n="N001"/>K
+        <lb facs="#facs_2_line_1531983931263_22" n="N002"/>D <reg type="star">✳</reg> 36 <reg type="star">✳</reg></p>
+      <p facs="#facs_2_region_1531984537719_36" rend="dorsual_23_sammelschicht_vor">
+        <lb facs="#facs_2_line_1531984546379_37" n="N001"/>das ist der brief ûber dz far
+        <lb facs="#facs_2_line_1531984549911_38" n="N002"/>das der Forster <choice><abbr>vˀ</abbr><expan>ver</expan></choice>sètzt hat und <choice><abbr>vˀ</abbr><expan>ver</expan></choice>koͧft
+        <lb facs="#facs_2_line_1531984553002_39" n="N003"/><choice><abbr>ub̄</abbr><expan>uber</expan></choice> <choice><abbr>dē</abbr><expan>den</expan></choice> mùt <choice><abbr>kˀ</abbr><expan>kernen</expan></choice><choice><abbr>nē</abbr><expan>nen</expan></choice> geltz</p>
+      <p facs="#facs_2_region_1531983911652_15" rend="dorsual_31_staag">
+        <lb facs="#facs_2_line_1531983914497_16" n="N001"/><choice><abbr>Königsf<reg>.</reg></abbr><expan>Königsfelden</expan></choice> 409</p>
+      <p facs="#facs_2_region_1531983917767_17" rend="dorsual_32_staag_stempel">
+        <lb facs="#facs_2_line_1531983921282_18" n="N001"/>Staatsarchiv
+        <lb facs="#facs_2_line_1531983923177_19" n="N002"/>AARGAU</p>
+    </body>
+  </text>
+</TEI>

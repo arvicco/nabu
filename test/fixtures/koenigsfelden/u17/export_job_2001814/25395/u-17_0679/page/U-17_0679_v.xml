@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>TRP</Creator>
+        <Created>2017-08-29T11:41:19.458+02:00</Created>
+        <LastChange>2020-08-04T13:01:39.303+02:00</LastChange>
+        <TranskribusMetadata docId="25395" pageId="709803" pageNr="2" tsid="36044841" status="IN_PROGRESS" userId="6767" imgUrl="https://files.transkribus.eu/Get?id=WASOSSCJFKLCSQKGSZCUDMYF&amp;fileType=view" xmlUrl="https://files.transkribus.eu/Get?id=MVNRREDSMBLEKAUADYQQZQQX" imageId="553812"/>
+    </Metadata>
+    <Page imageFilename="U-17_0679_v.jpg" imageWidth="7360" imageHeight="4912">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1628261038584" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="region_1594390912915_347"/>
+                <RegionRefIndexed index="1" regionRef="region_1594390920049_355"/>
+                <RegionRefIndexed index="2" regionRef="region_1594390925708_363"/>
+                <RegionRefIndexed index="3" regionRef="region_1594390994998_387"/>
+                <RegionRefIndexed index="4" regionRef="region_1594391000992_395"/>
+                <RegionRefIndexed index="5" regionRef="region_1594390947553_379"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion id="region_1594390912915_347" custom="readingOrder {index:0;} structure {type:Dorsual_StAAG;}">
+            <Coords points="2643,732 4002,732 4002,1146 2643,1146"/>
+            <TextLine id="line_1594390916335_350" custom="readingOrder {index:0;} abbrev {offset:0; length:8;expansion:Königsfelden;}">
+                <Coords points="2692,955 3951,930 3952,980 2693,1005"/>
+                <Baseline points="2693,1000 3952,975"/>
+                <TextEquiv>
+                    <Unicode>Konigsf. 679</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Konigsf. 679</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="region_1594390920049_355" custom="readingOrder {index:1;} structure {type:Datierung_Urkunde;}">
+            <Coords points="2923,1575 3596,1575 3596,958 2923,958"/>
+            <TextLine id="line_1594390923009_358" custom="readingOrder {index:0;} unclear {offset:0; length:6;}">
+                <Coords points="2981,1204 3550,1204 3550,1254 2981,1254"/>
+                <Baseline points="2981,1230 3550,1230"/>
+                <TextEquiv>
+                    <Unicode>sthoià</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1594390938594_373" custom="readingOrder {index:1;} unclear {offset:0; length:1;}">
+                <Coords points="3185,1495 3333,1499 3332,1549 3184,1545"/>
+                <Baseline points="3184,1540 3332,1544"/>
+                <TextEquiv>
+                    <Unicode>✳</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>sthoià
+✳</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="region_1594390925708_363" custom="readingOrder {index:2;} structure {type:Dorsual_Jahreszahl-Vier;}">
+            <Coords points="2942,1542 3553,1542 3553,1178 2942,1178"/>
+            <TextLine id="line_1594390928426_366" custom="readingOrder {index:0;} hi {offset:1; length:3;rend:underline;}">
+                <Coords points="3055,1454 3519,1353 3530,1402 3066,1503"/>
+                <Baseline points="3065,1498 3529,1397"/>
+                <TextEquiv>
+                    <Unicode>1400 .</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>1400 .</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="region_1594390994998_387" custom="readingOrder {index:3;} structure {type:Dorsual_Sigle;}">
+            <Coords points="3102,2131 4012,2131 4012,2472 3102,2472"/>
+            <TextLine id="line_1594390998493_390" custom="readingOrder {index:0;}">
+                <Coords points="3182,2341 3948,2341 3948,2391 3182,2391"/>
+                <Baseline points="3182,2386 3948,2386"/>
+                <TextEquiv>
+                    <Unicode>K ✳ T ✳ 70 ✳</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>K ✳ T ✳ 70 ✳</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="region_1594391000992_395" custom="readingOrder {index:4;} structure {type:Dorsual_StAAG-Stempel;}">
+            <Coords points="2916,2440 3836,2440 3836,2956 2916,2956"/>
+            <TextLine id="line_1594391003986_398" custom="readingOrder {index:0;}">
+                <Coords points="3012,2671 3767,2666 3767,2716 3012,2721"/>
+                <Baseline points="3012,2716 3767,2711"/>
+                <TextEquiv>
+                    <Unicode>Staatsarchiv</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1594391005491_403" custom="readingOrder {index:1;}">
+                <Coords points="3084,2836 3670,2815 3672,2865 3086,2886"/>
+                <Baseline points="3086,2881 3672,2860"/>
+                <TextEquiv>
+                    <Unicode>AARGAU</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Staatsarchiv
+AARGAU</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="region_1594390947553_379" custom="readingOrder {index:5;} structure {type:Dorsual_Regesta;}">
+            <Coords points="4630,2499 5157,2499 5157,1738 4630,1738"/>
+            <TextLine id="line_1594390950530_382" custom="readingOrder {index:0;}">
+                <Coords points="5006,2395 4985,1900 5035,1898 5056,2393"/>
+                <Baseline points="5051,2393 5030,1898"/>
+                <TextEquiv>
+                    <Unicode>unùtz</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>unùtz</Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>

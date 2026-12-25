@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>TRP</Creator>
+        <Created>2018-01-29T12:18:05.057+01:00</Created>
+        <LastChange>2021-02-22T11:59:18.082+01:00</LastChange>
+        <TranskribusMetadata docId="36936" pageId="1234670" pageNr="2" tsid="52904987" status="IN_PROGRESS" userId="24973" imgUrl="https://files.transkribus.eu/Get?id=VRJDMTHKVUAHAQGRDLHSQBKA&amp;fileType=view" xmlUrl="https://files.transkribus.eu/Get?id=VKAIHWSVWLQKALHXTXJOOJEE" imageId="846559"/>
+    </Metadata>
+    <Page imageFilename="U-17_0409_v.jpg" imageWidth="7360" imageHeight="4912">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1628260934570" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="region_1531983911652_15"/>
+                <RegionRefIndexed index="1" regionRef="region_1531983955330_29"/>
+                <RegionRefIndexed index="2" regionRef="region_1531983946388_26"/>
+                <RegionRefIndexed index="3" regionRef="region_1531983926602_20"/>
+                <RegionRefIndexed index="4" regionRef="region_1531984537719_36"/>
+                <RegionRefIndexed index="5" regionRef="region_1531983935300_23"/>
+                <RegionRefIndexed index="6" regionRef="region_1531983917767_17"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion id="region_1531983911652_15" custom="readingOrder {index:0;} structure {type:Dorsual_StAAG;}">
+            <Coords points="1546,576 2738,576 2738,932 1546,932"/>
+            <TextLine id="line_1531983914497_16" custom="readingOrder {index:0;} abbrev {offset:0; length:8;expansion:Königsfelden;}">
+                <Coords points="1567,748 2712,753 2712,803 1567,798"/>
+                <Baseline points="1567,793 2712,798"/>
+                <TextEquiv>
+                    <Unicode>Königsf. 409</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Königsf. 409</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="region_1531983955330_29" custom="readingOrder {index:1;} structure {type:Fricker;}">
+            <Coords points="3150,617 4352,617 4352,1030 3150,1030"/>
+            <TextLine id="line_1531983960562_30" custom="readingOrder {index:0;} abbrev {offset:17; length:3;expansion:uber;}">
+                <Coords points="3209,659 4292,657 4292,707 3209,709"/>
+                <Baseline points="3209,704 4292,702"/>
+                <TextEquiv>
+                    <Unicode>diser brief wist ub̄ ein xvj teil des vars</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1531983962829_31" custom="readingOrder {index:1;}">
+                <Coords points="3229,709 4283,706 4283,756 3229,759"/>
+                <Baseline points="3229,754 4283,751"/>
+                <TextEquiv>
+                    <Unicode>der die Vorster von Ruͤdin von Rùs ankomet</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1531983965132_32" custom="readingOrder {index:2;}">
+                <Coords points="3256,764 4269,767 4269,817 3256,814"/>
+                <Baseline points="3256,809 4269,812"/>
+                <TextEquiv>
+                    <Unicode>und ist hiebi von wegen der v guldin geltz</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1531983967321_33" custom="readingOrder {index:3;}">
+                <Coords points="3247,811 4275,820 4275,870 3247,861"/>
+                <Baseline points="3247,856 4299,867"/>
+                <TextEquiv>
+                    <Unicode>und ouch des ewigen mùtt kernengeltz so dz</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1531983969417_34" custom="readingOrder {index:4;} abbrev {offset:19; length:3;expansion:und;} abbrev {offset:25; length:3;expansion:dern;} abbrev {offset:32; length:3;expansion:len;}">
+                <Coords points="3259,872 4336,878 4336,928 3259,922"/>
+                <Baseline points="3259,917 4336,923"/>
+                <TextEquiv>
+                    <Unicode>jarzitampt uff dem un̄ andnˀ teiln̄ des vars</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1531983971771_35" custom="readingOrder {index:5;} abbrev {offset:11; length:3;expansion:inn;}">
+                <Coords points="3279,937 4045,914 4046,964 3280,987"/>
+                <Baseline points="3270,984 4036,961"/>
+                <TextEquiv>
+                    <Unicode>hat ✳ nach in̄halt ir briefen hiebi</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>diser brief wist ub̄ ein xvj teil des vars
+der die Vorster von Ruͤdin von Rùs ankomet
+und ist hiebi von wegen der v guldin geltz
+und ouch des ewigen mùtt kernengeltz so dz
+jarzitampt uff dem un̄ andnˀ teiln̄ des vars
+hat ✳ nach in̄halt ir briefen hiebi</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="region_1531983946388_26" custom="readingOrder {index:2;} structure {type:Dorsual_Regesta;}">
+            <Coords points="2805,1092 3872,1092 3872,1370 2805,1370"/>
+            <TextLine id="line_1531983949645_27" custom="readingOrder {index:0;} abbrev {offset:4; length:2;expansion:fen;} abbrev {offset:7; length:3;expansion:brie;} abbrev {offset:11; length:3;expansion:umb;}">
+                <Coords points="2891,1201 3835,1176 3836,1226 2892,1251"/>
+                <Baseline points="2814,1247 3836,1221"/>
+                <TextEquiv>
+                    <Unicode>koùff₎ br₎ um̄ den xvj teil</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1531983951930_28" custom="readingOrder {index:1;}">
+                <Coords points="2897,1299 3794,1274 3795,1324 2898,1349"/>
+                <Baseline points="2898,1344 3795,1319"/>
+                <TextEquiv>
+                    <Unicode>des fars zuͦ Windisch</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>koùff₎ br₎ um̄ den xvj teil
+des fars zuͦ Windisch</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="region_1531983926602_20" custom="readingOrder {index:3;} structure {type:Dorsual_Sigle;}">
+            <Coords points="3769,1138 4264,1138 4264,1618 3769,1618"/>
+            <TextLine id="line_1531983929634_21" custom="readingOrder {index:0;}">
+                <Coords points="3827,1299 4075,1305 4074,1355 3826,1349"/>
+                <Baseline points="3826,1344 4074,1350"/>
+                <TextEquiv>
+                    <Unicode>K</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1531983931263_22" custom="readingOrder {index:1;}">
+                <Coords points="3803,1511 4237,1490 4239,1540 3805,1561"/>
+                <Baseline points="3805,1556 4239,1535"/>
+                <TextEquiv>
+                    <Unicode>D ✳ 36 ✳</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>K
+D ✳ 36 ✳</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="region_1531984537719_36" custom="readingOrder {index:4;} structure {type:Unsicher;}">
+            <Coords points="5102,1353 4788,1353 4788,2712 5102,2712"/>
+            <TextLine id="line_1531984546379_37" custom="readingOrder {index:0;}">
+                <Coords points="5001,1407 5021,2642 4971,2643 4951,1408"/>
+                <Baseline points="4956,1408 4976,2643"/>
+                <TextEquiv>
+                    <Unicode>das ist der brief ûber dz far</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1531984549911_38" custom="readingOrder {index:1;} abbrev {offset:16; length:2;expansion:ver;} abbrev {offset:32; length:2;expansion:ver;}">
+                <Coords points="4940,1429 4971,2436 4921,2437 4890,1430"/>
+                <Baseline points="4895,1430 4926,2437"/>
+                <TextEquiv>
+                    <Unicode>das der Forster vˀsètzt hat und vˀkoͧft</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1531984553002_39" custom="readingOrder {index:2;} abbrev {offset:0; length:3;expansion:uber;} abbrev {offset:4; length:3;expansion:den;} abbrev {offset:12; length:2;expansion:kernen;} abbrev {offset:14; length:3;expansion:nen;}">
+                <Coords points="4870,1504 4894,2310 4844,2311 4820,1505"/>
+                <Baseline points="4825,1505 4849,2311"/>
+                <TextEquiv>
+                    <Unicode>ub̄ dē mùt kˀnē geltz</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>das ist der brief ûber dz far
+das der Forster vˀsètzt hat und vˀkoͧft
+ub̄ dē mùt kˀnē geltz</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="region_1531983935300_23" custom="readingOrder {index:5;} structure {type:Dorsual_Textualis;}">
+            <Coords points="2841,1448 3769,1448 3769,1809 2841,1809"/>
+            <TextLine id="line_1531983938389_24" custom="readingOrder {index:0;}">
+                <Coords points="3082,1583 3686,1573 3687,1623 3083,1633"/>
+                <Baseline points="3083,1628 3687,1618"/>
+                <TextEquiv>
+                    <Unicode>Windisch viij</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1531983940381_25" custom="readingOrder {index:1;} abbrev {offset:12; length:1;expansion:et;} abbrev {offset:13; length:2;expansion:\u0020cetera;}">
+                <Coords points="2921,1728 3736,1697 3738,1747 2923,1778"/>
+                <Baseline points="2923,1773 3738,1742"/>
+                <TextEquiv>
+                    <Unicode>umb das far ꝫc̄ xvj teil</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Windisch viij
+umb das far ꝫc̄ xvj teil</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="region_1531983917767_17" custom="readingOrder {index:6;} structure {type:Dorsual_StAAG-Stempel;}">
+            <Coords points="2052,1489 2640,1489 2640,1819 2052,1819"/>
+            <TextLine id="line_1531983921282_18" custom="readingOrder {index:0;}">
+                <Coords points="2119,1604 2609,1604 2609,1654 2119,1654"/>
+                <Baseline points="2119,1649 2609,1649"/>
+                <TextEquiv>
+                    <Unicode>Staatsarchiv</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1531983923177_19" custom="readingOrder {index:1;}">
+                <Coords points="2136,1681 2554,1702 2552,1752 2134,1731"/>
+                <Baseline points="2134,1726 2552,1747"/>
+                <TextEquiv>
+                    <Unicode>AARGAU</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Staatsarchiv
+AARGAU</Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>

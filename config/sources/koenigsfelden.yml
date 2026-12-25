@@ -1,0 +1,31 @@
+koenigsfelden:   # 02-sources row 730
+  adapter: Nabu::Adapters::Koenigsfelden
+  adopted: "2026-12-25"
+  # romance: the Latin charters (the Latin-to-vernacular continuum);
+  # germanic: the Middle High and Early New High German charters and copies.
+  axes: [romance, germanic]
+  wired: false
+  # EXPECT (dry parse of the three zips fetched whole, 2026-12-25): 1,099
+  # documents (1,096 TEI-backed charter folders + the 3 cartularies) /
+  # 59,463 passages over 3,365 pages (the HTR-United catalogue: about
+  # 60,000 lines; non-empty TextLines 48,940 charters + 10,526 cartularies);
+  # 1,097 dated (AA/0428a and AA/0429 undated); languages de 39,537, gmh
+  # 13,343, lat 6,583 passages; 6,339 skipped by rule (1,551 TEI, 1,552
+  # __MACOSX forks, 1,317 metadata.xml, 1,317 mets.xml, 31 export logs, 259
+  # pages of the 64 TEI-less charter folders, 178 pages of second exports,
+  # the older Transkribus documents and the 4 training-set members), 0
+  # unrecognized. Two CP437-named pages of U.17/0329 are skipped loudly by
+  # the fetch's unzip salvage. Eyeball nabu show urn:nabu:koenigsfelden:u-17-0002,
+  # probe nabu search "swester beholfen" (→ …:aa-0428:122v.r1.l1).
+  sync_policy: manual   # a versioned Zenodo deposit; the zip sha256 pins fail loudly on change
+  # Charters and Records of Königsfelden Abbey and Bailiwick (1308-1662)
+  # (Zenodo 5179361, doi:10.5281/zenodo.5179361; Halter-Pernet, Teuscher,
+  # Hodel et al., University of Zurich with the Staatsarchiv Aargau): the
+  # Transkribus PAGE lines of the abbey's single-sheet charters (StAAG
+  # U.17, 1270–1659) and of three cartularies (AA/0428, AA/0428a, AA/0429),
+  # keyed by hand for the scholarly edition; each charter's date, place,
+  # language and summary from the edition's TEI. Three XML zips fetched
+  # whole (48.5 MB); the 21 GB image zip is never touched. Document =
+  # charter or cartulary, passage = line. LICENCE: the record's licence
+  # field cc-by-4.0 ("The textual data is licensed under a CC-BY 4.0
+  # International license") → attribution.
