@@ -12,7 +12,7 @@
 # ride the reference shelf, whose row reads the census entry total instead.
 ---
 classical-greek: [perseus-greek, cllg-freed, dfhg]
-post-classical-greek: [first1k-greek, pta, cgpg, hexapla, suda-translations, cllg-sc, dbbe]
+post-classical-greek: [first1k-greek, pta, cgpg, hexapla, suda-translations, cllg-sc, dbbe, cag-tei]
 greek-silver: [diorisis, glaux]
 classical-latin: [perseus-latin, lasla, mqdq, perseus-latin-treebank, ennius]
 liturgy-chant:
@@ -29,6 +29,13 @@ latin-romance:
   - htromance-italian
   - e-ndp
   - castilian-htr
+  - iforal
+  - gallicorpora-manuscripts
+  - gallicorpora-incunabula
+  - cremma-medii-aevi
+  - ciham-liber
+  - ciham-fabliaux
+  - capitularia
   - corpus-thomisticum
   - digiliblt
   - csel
@@ -201,6 +208,7 @@ tibetan:
   - derge-tengyur
   - e84000
   - mitra-parallel
+  - polyglotta-tlb
   - lotsawa-house
   - bdrc-transcriptions
   - otdo

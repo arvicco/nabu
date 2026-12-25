@@ -7554,11 +7554,12 @@ shelves:
     - suda-translations
     - cllg-sc
     - dbbe
-    documents: 22639
-    documents_display: '22,639'
-    passages: 522666
-    passages_display: '522,666'
-    size_display: 22,639 / 522,666
+    - cag-tei
+    documents: 22698
+    documents_display: '22,698'
+    passages: 996793
+    passages_display: '996,793'
+    size_display: 22,698 / 996,793
   greek-silver:
     sources:
     - diorisis
@@ -7601,6 +7602,13 @@ shelves:
     - htromance-italian
     - e-ndp
     - castilian-htr
+    - iforal
+    - gallicorpora-manuscripts
+    - gallicorpora-incunabula
+    - cremma-medii-aevi
+    - ciham-liber
+    - ciham-fabliaux
+    - capitularia
     - corpus-thomisticum
     - digiliblt
     - csel
@@ -7638,11 +7646,11 @@ shelves:
     - wellcome
     - e-rara
     - comma
-    documents: 85699
-    documents_display: '85,699'
-    passages: 17369524
-    passages_display: '17,369,524'
-    size_display: 85,699 / 17,369,524
+    documents: 86234
+    documents_display: '86,234'
+    passages: 17422391
+    passages_display: '17,422,391'
+    size_display: 86,234 / 17,422,391
   papyri:
     sources:
     - papyri-ddbdp
@@ -8127,6 +8135,7 @@ shelves:
     - derge-tengyur
     - e84000
     - mitra-parallel
+    - polyglotta-tlb
     - lotsawa-house
     - bdrc-transcriptions
     - otdo
@@ -8136,11 +8145,11 @@ shelves:
     - bialek-annals
     - jaschke-1881
     - rkts-kanjur
-    documents: 31707
-    documents_display: '31,707'
-    passages: 6603752
-    passages_display: '6,603,752'
-    size_display: 31,707 / 6,603,752
+    documents: 31945
+    documents_display: '31,945'
+    passages: 6738491
+    passages_display: '6,738,491'
+    size_display: 31,945 / 6,738,491
   japanese:
     sources:
     - aozora
