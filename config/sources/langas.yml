@@ -1,0 +1,33 @@
+langas:
+  adapter: Nabu::Adapters::Langas
+  adopted: "2026-12-25"
+  # americas: the first Classical Quechua, Old Guaraní and Tupi text held.
+  axes: [americas]
+  wired: false   # awaiting the first crawl
+  # LANGAS — Lenguas generales de América del Sur (CNRS, langas.cnrs.fr,
+  # from 2012): colonial and early republican documents in Quechua (31:
+  # the Huarochirí manuscript of 1608, the Third Council's sermons, Oré,
+  # Ávila, Avendaño, Espinosa Medrano, the vocabularies of 1560, 1586 and
+  # 1608, the independence proclamations), Guaraní (81: Ruiz de Montoya's
+  # Tesoro of 1639 and the letters of the mission towns' cabildos and
+  # caciques, 1630–1813) and Tupi (6: Thevet, the Oxford manuscript of
+  # 1591, Araújo, Oré), 1560–1823. Document = record
+  # (urn:nabu:langas:<id>), passage = segment; the paleographic
+  # transcription is the text (the normalised transliteration where a
+  # record has none, declared per passage), the transliteration, the
+  # period European-language version and the modern translation ride as
+  # layers. Family langas-json.
+  # FETCH: the paced-crawl rail over the site's JSON interface — the
+  # census (corpus count + 4 lists = 5 GETs) into map/, then the
+  # "documents" lane, three GETs per record (catalogue record, author
+  # record, segments) into docs/<id>/: 5 + 3 × 118 = 359 requests at
+  # 2 s, about 12 minutes, one slice.
+  # LICENCE: the site's sidebar badge, read 2026-12-25 — "Creative
+  # Commons license" linking creativecommons.org/licenses/by-nc-sa/2.0/fr/
+  # → nc.
+  # EXPECT: 118 records (guarani 81, quechua 31, tupi 6 — the corpus
+  # count; aymara 0). Probe `nabu search "Yanañamca"` (the Huarochirí
+  # manuscript, ch. 1) and `nabu search "oroñemondĭy"` (the cabildo
+  # letter of Concepción, 1753).
+  sync_policy: manual   # an edition project, grown by hand; re-crawl on a phase's word
+  index_policy: inline   # inline because: a complete, slice-sized corpus (118 records, one slice) far under the in-place row budget

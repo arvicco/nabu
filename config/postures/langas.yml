@@ -1,0 +1,23 @@
+sources:
+  langas:
+    # kind: machine-postured (config/kind_map.yml folds the record's document type,
+    # all fourteen labels of upstream's own list).
+    lect: {posture: pending, note: "candidate: a Classical Quechua node qwc (ISO 639-3, the
+        colonial written Quechua — the Huarochirí manuscript, the Third Council, the
+        vocabularies of 1560–1608, the independence proclamations of 1810–23 written in its
+        norm) under a Quechuan family anchor; until it is minted the Quechua corpus stays
+        bare qwc. The other two corpora need nothing new: the Guaraní records claim bare gn
+        and the date band stages every dated record of 1600–1800 onto gn:old (the
+        guaraní jesuítico convention; the letters of 1810–13 stay bare gn, honestly); the Tupi
+        records claim tpn (Tupinambá, the registry's Old Tupi anchor)"}
+    dating: {posture: dated, note: "each record's year of writing (sp_date_ecriture; else the
+        year of its date of issue or publication) as a one-year envelope, raw = the date of
+        issue when the record states it (\"1753.07.20\"); upstream's prose qualifier
+        (\"Antérieur à 1591\") rides comment. :structured"}
+    places: {posture: named, note: "the place of writing (else of issue) as the record names it,
+        verbatim (Concepcion, São Vicente, Paris); the recipient's destination and the
+        printed books' place of publication ride beside, never as origin"}
+    script: {posture: implied, note: "Latin script in the documents' own colonial spellings
+        (the paleographic transcription: ȃ, ĭ, ȇ, a᷄ and the like as printed or written); where
+        a record has no paleography the editors' normalised transliteration is the text
+        (Taylor's ŝ, ĉ for the Huarochirí manuscript), declared per passage as text_layer"}

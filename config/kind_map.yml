@@ -3540,6 +3540,33 @@ sources:
       "čak": legal                        # Berk. 22 — Pahlavi čak, a sealed written bond or
       #                                     order (MacKenzie: "bond, (legal) document"); the
       #                                     document kind, not one of its subs
+  langas:             # the record's document type (type_document_id_label): upstream's closed
+    #                   list of fourteen French labels (getdoctypelist, read 2026-12-25), all
+    #                   mapped; the census of held records lands with the first crawl
+    facet: genre
+    map:
+      "Vocabulaires et dictionnaires": lexical/word-list   # Santo Tomás 1560, the Vocabulario 1586,
+      #                                                      González Holguín 1608, Montoya's Tesoro
+      "Grammaires et méthodes de langue": lexical/grammar
+      "Catéchismes": catechesis                 # the catechisms and doctrinas (Araújo, the Oxford
+      #                                           manuscript); Thevet's printed prayers are filed here too
+      "Sermons et autres supports de prédication": sermon   # the Third Council's sermons, Oré, Avendaño
+      "exempla et hagiographies": hagiography   # the label pairs exempla with saints' lives; the
+      #                                           saints' lives are the kind it names
+      "Rituels, Manuels de confession, Manuels d'administration d'autres sacrements et sacramentaux": ritual/liturgy
+      #                                           the manuals of the sacraments (Oré's Rituale 1607)
+      "Manuels de dévotion et de vie chrétienne": hymn-prayer   # devotional manuals: prayers and
+      #                                           exercises (the Quincenario to Our Lady of Mercy)
+      "Chants et poésie": literary/poetry
+      "Théâtre": literary/drama                 # Espinosa Medrano's autos, Usca Paucar
+      "Histoire et chroniques": historiography
+      "Traités (arts et science)": scholarly
+      "Textes politiques et juridiques": legal  # decrees, proclamations, acts of independence
+      "Correspondance, testaments et pétitions": letter   # overwhelmingly the cabildo and cacique
+      #                                           letters; upstream files the Huarochirí manuscript
+      #                                           here too (its record's own label, taken as given)
+    deliberate:
+      "Autre": "upstream's own 'other' — no kind stated"
   cab-manuscripts:     # the ceremony facet: every manuscript is one ceremony's liturgical manuscript
     facet: ceremony
     map:

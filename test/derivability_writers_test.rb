@@ -522,8 +522,12 @@ class DerivabilityWritersTest < Minitest::Test
   # Dictionary's form table into canonical/dpd/forms/dpd-forms.tsv.gz
   # (a sibling .partial moved into place) for the dpd adapter's #fetch
   # only, from the pinned release archive — a declared materialization,
-  # the canonical gateway law kind.
+  # the canonical gateway law kind. adapters/langas writes canonical/
+  # langas/map/ (the corpus count and lists) and docs/<id>/ (the record's
+  # three answers, tmp+rename, never deleted) inside Adapter#fetch and its
+  # paced crawl — the gutorglyn law kind.
   WRITER_ALLOWLIST = %w[
+    nabu/adapters/langas.rb
     nabu/adapters/gutorglyn.rb nabu/adapters/proofread_index_dictionary.rb nabu/fetch/alim_fetch.rb
     nabu/adapters/rhyddiaith.rb
     nabu/adapters/corpus_thomisticum.rb

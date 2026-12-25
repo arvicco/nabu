@@ -467,6 +467,10 @@ module Nabu
           #                           no class — when the telling was recorded), widened to the
           #                           session year its id names where the two disagree; place =
           #                           the village (Kolymskoe, Nelemnoe)
+          "langas" => :structured, # each record's year of writing (else the year of its date of
+          #                          issue or publication; no class — the document's own date),
+          #                          raw = the date of issue when stated ("1753.07.20"); place =
+          #                          the place of writing as the record names it (Concepcion)
           "latinnow" => :structured, # each inscribed object's date_range_start/end (signed
           #                            years, 0/0 = no date; "cert" uncertain); place = the
           #                            place name + the joined Pleiades/TM/GeoNames/Wikidata
