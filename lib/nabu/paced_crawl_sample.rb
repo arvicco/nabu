@@ -1,0 +1,141 @@
+# frozen_string_literal: true
+
+require_relative "errors"
+require_relative "paced_crawl"
+
+module Nabu
+  module PacedCrawl
+    # THE WIDER SAMPLE before a long read is asked (architecture §19): a
+    # source's fixtures are a few items, and a long read built on them
+    # alone has stopped on what they did not carry (character names no
+    # fixture used, one item the server could not build). Before the read
+    # is put to the owner, every EVERY-th listed item not yet held — at
+    # most CAP, the stride widened so they spread over the whole list — is
+    # asked through each lane's REAL fetch_one at the lane's own delay
+    # (Engine#ask_one: nothing ledgered), and every body it stored is
+    # parsed by the adapter. Every stop is reported: an item not served,
+    # a lane verdict (refused, empty), a body the parser cannot read. A
+    # refusal or anything else that would stop a read ends the sample and
+    # is its last stop. A served body stays held, so the read does not ask
+    # for it again.
+    class Sample
+      # const: every twentieth listed item — the measure the first CELT
+      # read's quarantine set for a sample wider than the fixtures
+      EVERY = 20
+      # const: at most this many items asked in one sample (politeness: a
+      # sample costs at most CAP requests, and their retries, at the lane's
+      # delay)
+      CAP = 40
+      # const: stops quoted in the one-line report (the rest are counted)
+      SHOWN = 8
+
+      Stop = Data.define(:order, :id, :what)
+
+      Result = Data.define(:every, :listed, :asked, :served, :parsed, :stops, :ended) do
+        def line
+          head = "every #{ordinal(every)} of #{listed} listed not yet held: #{asked} asked, #{served} served, " \
+                 "#{parsed} parsed"
+          return "#{head}; nothing stopped" if stops.empty? && ended.nil?
+
+          shown = stops.sort_by(&:order).first(SHOWN).map { |stop| "#{stop.id} #{stop.what}" }
+          shown << "… #{stops.size - SHOWN} more" if stops.size > SHOWN
+          text = "#{head}; #{stops.size} stop(s): #{shown.join('; ')}"
+          ended ? "#{text}; sample ended: #{ended}" : text
+        end
+
+        private
+
+        def ordinal(number)
+          suffix = (11..13).cover?(number % 100) ? "th" : { 1 => "st", 2 => "nd", 3 => "rd" }.fetch(number % 10, "th")
+          "#{number}#{suffix}"
+        end
+      end
+
+      # Every EVERY-th of +ids+ (the EVERY-th, the 2×EVERY-th, …), the
+      # stride widened so at most +cap+ are taken; a list shorter than the
+      # stride gives its middle item.
+      def self.pick(ids, every: EVERY, cap: CAP)
+        return [] if ids.empty?
+
+        stride = [every, (ids.size.to_f / cap).ceil].max
+        return [ids[ids.size / 2]] if ids.size < stride
+
+        (stride - 1).step(ids.size - 1, stride).map { |index| ids[index] }.first(cap)
+      end
+
+      def initialize(adapter:, workdir:, every: EVERY, cap: CAP, progress: nil)
+        @adapter = adapter
+        @workdir = workdir
+        @every = every
+        @cap = cap
+        @progress = progress
+      end
+
+      def run!
+        stops = []
+        tally = { listed: 0, asked: 0, served: 0, stride: @every }
+        before = files
+        ended = ask_lanes(tally, stops)
+        parsed = parse_fresh(files - before, stops)
+        Result.new(every: tally[:stride], listed: tally[:listed], asked: tally[:asked], served: tally[:served],
+                   parsed: parsed, stops: stops, ended: ended)
+      end
+
+      private
+
+      # The lanes' picks asked in turn; the message of what ended the
+      # sample early, or nil.
+      def ask_lanes(tally, stops)
+        @adapter.paced_crawls(@workdir, progress: @progress).each_value do |engine|
+          ids = engine.selectable
+          picks = self.class.pick(ids, every: @every, cap: @cap)
+          tally[:listed] += ids.size
+          tally[:stride] = [tally[:stride], (ids.size.to_f / @cap).ceil].max
+          picks.each do |id|
+            tally[:asked] += 1
+            outcome = engine.ask_one(id)
+            next tally[:served] += 1 if outcome.ok?
+
+            stops << Stop.new(order: @order = (@order || 0) + 1, id: id, what: verdict(outcome))
+          end
+        end
+        nil
+      rescue Nabu::Error => e
+        e.message
+      end
+
+      def verdict(outcome)
+        status = outcome.http_status ? " (HTTP #{outcome.http_status})" : ""
+        return "not served#{status}" if outcome.unserved?
+        return "stopped the read: #{outcome.reason}" if outcome.halt?
+
+        "#{outcome.status}#{status}"
+      end
+
+      # Every document whose file the sample stored, parsed; the count
+      # that parsed.
+      def parse_fresh(fresh, stops)
+        return 0 if fresh.empty? || !@adapter.respond_to?(:discover)
+
+        fresh = fresh.to_set
+        @adapter.discover(@workdir).count do |ref|
+          next false unless fresh?(ref, fresh)
+
+          @adapter.parse(ref)
+          true
+        rescue Nabu::ParseError, Nabu::ValidationError => e
+          stops << Stop.new(order: @order = (@order || 0) + 1, id: ref.id,
+                            what: e.message.delete_prefix("#{ref.id}: ").delete_prefix("#{ref.id} "))
+          false
+        end
+      end
+
+      def fresh?(ref, fresh)
+        path = File.expand_path(ref.path.to_s)
+        fresh.include?(path) || (File.directory?(path) && fresh.any? { |file| file.start_with?("#{path}/") })
+      end
+
+      def files = Dir.glob(File.join(File.expand_path(@workdir), "**", "*")).select { |path| File.file?(path) }
+    end
+  end
+end

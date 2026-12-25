@@ -4096,6 +4096,16 @@ migrations above are their first riders):
   suite's UNSERVED LAW (`test/support/paced_crawl_unserved_law.rb`; a
   lane outside the full suite runs it over its real engine through
   `PacedCrawlUnservedWiring`).
+- **The wider sample.** Before a long read is asked, `PacedCrawl::Sample`
+  asks every 20th listed id not yet held (at most 40, the stride widened
+  to spread them over the list) through each lane's real `fetch_one` at
+  its delay (`Engine#ask_one`: retried as a slice retries, ledgered
+  nowhere), parses every body it stored through the adapter, and reports
+  each stop on one line (an id not served, a lane verdict, a ParseError);
+  a refusal ends it. A served body stays held. A loop crawl start priced
+  over the ask line takes it before it files the request, and the line
+  rides the card (`sample`, rendered `Sample before the read`);
+  `rake "trickle:sample[SLUG]"` takes it alone.
 
 The conformance suite carries a CODEC LAW (every lane; the flat default
 satisfies it — and every pin reads the ledger through the lane's codec,

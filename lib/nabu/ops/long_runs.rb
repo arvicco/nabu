@@ -6,6 +6,7 @@ require "time"
 require_relative "../errors"
 require_relative "../duration_format"
 require_relative "../process_probe"
+require_relative "../paced_crawl_sample"
 require_relative "run_cards"
 require_relative "run_admission"
 require_relative "run_approvals"
@@ -1130,6 +1131,14 @@ module Nabu
           end
         end
 
+        # `rake trickle:sample[slug]`: THE WIDER SAMPLE alone (the one call
+        # a lane runs before its long read is handed on) — its one-line
+        # report. Its list must be held (a sync or a crawl start fetches it).
+        def sample!(scope)
+          slug = resolve_scope("crawl", scope)
+          sample_crawl(slug)
+        end
+
         # `nabu yes NAME`: the owner's answered request +record+ (a
         # RunApprovals::Card, answered — or running with no live run, the
         # restart after a death) starts at once through the kind's own
@@ -1413,7 +1422,29 @@ module Nabu
 
           missing!(kind, scope, request, price, decision)
           limit, reason = limit_now(kind, scope, price, request)
-          file_request!(kind, scope, request, price: price, decision: decision, limit: limit, reason: reason)
+          sample = sample_crawl(scope) if kind == "crawl" && fresh_request?(kind, scope)
+          file_request!(kind, scope, request, price: price, decision: decision, limit: limit, reason: reason,
+                                              sample: sample)
+        end
+
+        # No open card asks this job yet (a repeat start re-files nothing,
+        # so it samples nothing).
+        def fresh_request?(kind, scope)
+          @approvals.all.none? { |card| !card.ended? && card.kind == kind && card.scope == scope.to_s }
+        end
+
+        # THE WIDER SAMPLE before a long read is asked (PacedCrawl::Sample),
+        # its one-line report for the card; under the fetch lock, since a
+        # served body is stored where the read would store it.
+        def sample_crawl(slug)
+          adapter, canonical = crawl_adapter!(@registry[slug])
+          result = FetchLock.hold(canonical_dir: @config.canonical_dir, slug: slug) do
+            PacedCrawl::Sample.new(adapter: adapter, workdir: canonical).run!
+          end
+          @out.puts("#{slug}: wider sample before the read — #{result.line}")
+          result.line
+        rescue FetchLock::AlreadyHeld => e
+          "not taken: #{e.message}"
         end
 
         # The job's price now (RunPricing — never a caller's guess); a load
@@ -1480,8 +1511,8 @@ module Nabu
         # its basis, the limit and why it is asked (the open one of the
         # same kind and scope named instead); always raises — the run does
         # not start (what the request needs is checked first, missing!).
-        def file_request!(kind, scope, request, price:, decision:, limit:, reason:)
-          card, fresh = request_record!(kind, scope, request, price, decision, limit, reason)
+        def file_request!(kind, scope, request, price:, decision:, limit:, reason:, sample: nil)
+          card, fresh = request_record!(kind, scope, request, price, decision, limit, reason, sample)
           answer = "the owner answers at a terminal: bin/nabu yes #{card.name} (or bin/nabu no #{card.name})"
           unless fresh
             raise Requested, "not started — #{kind} #{scope} is already asked as #{card.name} " \
@@ -1493,7 +1524,7 @@ module Nabu
                            "#{card.limits.render} — #{card.limit_reason}; #{decision.why}; #{answer}"
         end
 
-        def request_record!(kind, scope, request, price, decision, limit, reason)
+        def request_record!(kind, scope, request, price, decision, limit, reason, sample = nil)
           at = Time.now.utc
           fields = RunPricing.card_fields(price: price, decision: decision, limit: limit, limit_reason: reason, at: at,
                                           asked: false)
@@ -1505,7 +1536,8 @@ module Nabu
                               estimate_seconds: fields["estimate_seconds"], basis: fields["basis"],
                               limit_seconds: limit, limit_reason: reason, limits: limits,
                               queue_row: request.queue_row, decision: request.decision,
-                              basket: basket_name(request.basket, at), priced: fields["priced"], terminal: @terminal)
+                              basket: basket_name(request.basket, at), priced: fields["priced"], terminal: @terminal,
+                              sample: sample)
         rescue RunApprovals::Refused => e
           raise Refused, "#{no_approval(kind, scope)} — the request could not be filed: #{e.message}"
         end

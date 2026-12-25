@@ -68,7 +68,7 @@ module Nabu
           "answered_at" => card.answer&.at&.iso8601, "ended_at" => card.ended_at&.iso8601,
           "outcome_note" => card.outcome_note, "used" => card.used, "result" => card.result,
           "runs" => card.runs.map { |entry| { "id" => entry.id, "ending" => entry.ending, "log" => entry.log } },
-          "reconstructed" => card.reconstructed, "path" => card.path }
+          "reconstructed" => card.reconstructed, "path" => card.path, "sample" => card.sample }
       end
 
       # "3h", "13m29s", "2h26m" (Eta's coarse form); "—" for nil.
@@ -137,6 +137,7 @@ module Nabu
         lines << item("What it changes", changes(card.changes))
         lines << item("Estimate", estimate(card))
         lines << item("Limit", "#{RunRequests.span(card.limit_in_force)} — #{limit_reason(card)}")
+        lines << item("Sample before the read", card.sample) if card.sample
         lines.concat(state_items(card))
         lines
       end

@@ -101,7 +101,7 @@ module Nabu
       # Every field of a card, in the order a file carries them.
       FIELDS = %w[id name number kind scope basket what why_asked changes estimate_seconds basis limit_seconds
                   limit_reason limits on_yes on_no follows queue_row decision asked answer priced whole runs ended_at
-                  outcome outcome_note used result reconstructed].freeze
+                  outcome outcome_note used result reconstructed sample].freeze
       NAME = /\A[a-z0-9][a-z0-9-]*\z/
       MONOTONIC = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
 
@@ -174,7 +174,11 @@ module Nabu
       Card = Data.define(:id, :name, :number, :kind, :scope, :basket, :what, :why_asked, :changes,
                          :estimate_seconds, :basis, :limit_seconds, :limit_reason, :extra_limits, :on_yes, :on_no,
                          :follows, :queue_row, :decision, :asked, :answer, :priced, :whole, :runs, :ended_at, :outcome,
-                         :outcome_note, :used, :result, :reconstructed, :path) do
+                         :outcome_note, :used, :result, :reconstructed, :path, :sample) do
+        # +sample+: a crawl request's wider sample before the read
+        # (PacedCrawl::Sample#line), nil on every other card.
+        def initialize(sample: nil, **rest) = super
+
         def ended? = !outcome.nil?
         def asked? = !ended? && answer.nil?
         def answered? = !ended? && !answer.nil? && runs.empty?
@@ -270,7 +274,7 @@ module Nabu
       # the kind meters them. Returns [card, new?].
       def request!(kind:, scope:, what:, follows:, why_asked:, changes:, estimate_seconds:, basis:, limit_seconds:,
                    limit_reason:, limits: nil, queue_row: nil, decision: nil, basket: nil, priced: nil,
-                   terminal: false, by: "loop")
+                   terminal: false, by: "loop", sample: nil)
         fields = { "what" => what, "follows" => follows, "why_asked" => why_asked, "changes" => changes,
                    "basis" => basis, "limit_reason" => limit_reason }
         validate_request!(kind, scope, fields, estimate_seconds, limit_seconds, limits, basket)
@@ -286,7 +290,7 @@ module Nabu
           data.merge!("number" => next_number, "basket" => basket, "estimate_seconds" => estimate_seconds&.to_f,
                       "limit_seconds" => limit_seconds.to_f, "limits" => limits&.extra,
                       "on_yes" => self.class.on_yes(kind, scope), "on_no" => self.class.on_no(kind, queue_row),
-                      "queue_row" => queue_row, "decision" => decision,
+                      "queue_row" => queue_row, "decision" => decision, "sample" => sample && one_line(sample),
                       "asked" => { "by" => by, "terminal" => terminal, "at" => at.iso8601 },
                       "priced" => priced || { "at" => at.iso8601, "rule_version" => nil, "under_line" => nil })
           write(name, data)
@@ -1019,7 +1023,8 @@ module Nabu
                  asked: Origin.from_h(data["asked"]), answer: answer_from(data["answer"]), priced: data["priced"],
                  whole: whole_from(data["whole"]), runs: data["runs"].map { |raw| entry_from(raw) },
                  ended_at: time(data["ended_at"]), outcome: data["outcome"], outcome_note: data["outcome_note"],
-                 used: data["used"], result: data["result"], reconstructed: data["reconstructed"], path: where)
+                 used: data["used"], result: data["result"], reconstructed: data["reconstructed"], path: where,
+                 sample: data["sample"])
       rescue KeyError, ArgumentError, TypeError, NoMethodError => e
         raise Error, "run request #{where}: #{e.class}: #{e.message}"
       end

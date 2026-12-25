@@ -2234,6 +2234,15 @@ namespace :trickle do
     abort "trickle:start refused — #{e.message}"
   end
 
+  desc "Ask every 20th listed item of SOURCE not yet held (at most 40, at its pace) and parse " \
+       "what comes back; print what stops (trickle:sample[slug])"
+  task :sample, %i[slug] do |_t, args|
+    slug, _registry, control = trickle_setup.call(args, "sample")
+    control.sample!(slug)
+  rescue Nabu::Ops::LongRuns::Refused => e
+    abort "trickle:sample refused — #{e.message}"
+  end
+
   desc "Ask SOURCE's trickle to stop after its current request (trickle:stop[slug]; idempotent)"
   task :stop, %i[slug] do |_t, args|
     slug, _registry, control = trickle_setup.call(args, "stop")

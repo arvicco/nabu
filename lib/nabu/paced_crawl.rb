@@ -733,6 +733,20 @@ module Nabu
       # offline — no held? scan.
       def universe_empty? = @universe.call.empty?
 
+      # The ids a slice would select now (universe − held − ledgered, in
+      # census order), read offline — no request.
+      def selectable
+        load_ledger!
+        scan.selectable
+      end
+
+      # ONE id asked through the lane's fetch_one at its pace, retried as a
+      # slice retries (timeouts; an unservable answer once more), recorded
+      # nowhere (no ledger, no report): the wider sample before a long read
+      # (PacedCrawl::Sample). An :ok answer stored its payload as any slice
+      # would.
+      def ask_one(id) = fetch_with_retries(id.to_s)
+
       # Every request this engine has made (slices and probes alike).
       attr_reader :requests
       # The lane's declared one-time Releases.
