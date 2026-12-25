@@ -314,7 +314,7 @@ module Nabu
       end
 
       def last_change(path)
-        File.open(path, "rb") { |io| io.read(2048) }.to_s[%r{<LastChange>([^<]+)</LastChange>}, 1]
+        SourceRead.binary_file(path) { |io| io.read(2048) }.to_s[%r{<LastChange>([^<]+)</LastChange>}, 1]
       end
 
       # The page label without the folder's own prefix: "U-17_0778_r" → "r",

@@ -496,7 +496,7 @@ module Nabu
         path = File.join(workdir, LEDGER_FILE)
         return Set.new unless File.file?(path)
 
-        raw = JSON.parse(File.read(path))
+        raw = JSON.parse(read(path))
         LEDGER_CLASSES.flat_map { |key| Array(raw[key]) }.to_set
       end
 
