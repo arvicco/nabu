@@ -1074,7 +1074,8 @@ class PosturesTest < Minitest::Test
     # cak:col, yua:col, my:mid and my:mod reached by each work's date);
     # neopunic-jongeling leaves pending (machine-postured by its xpu →
     # xpu:neo override): dates 67→71, identity 295→292, pending 3→1.
-    # ciham-liber and ciham-fabliaux join dates (each manuscript's century), with iforal, the two Gallicorpora sets and cremma-medii-aevi: 71→77.
+    # ciham-liber and ciham-fabliaux join dates (each manuscript's century), with
+    # iforal, the two Gallicorpora sets and cremma-medii-aevi: 71→77.
     # polyglotta-tlb joins codemap (san-Latn, xct-Latn, lzh → zho/lit by column): 61→62.
     # cag-tei joins dates (grc staged koi/byz by each commentator's era): 77→78.
     # shorto-mkcd joins codemap (mkh-pro → aav:pro, Shorto's Proto-Mon-Khmer): 62→63.
