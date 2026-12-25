@@ -419,6 +419,27 @@ rules:
       "black yv": "san:ved"
       "white yv": "san:ved"
 
+  # The Vedic Prose Corpus's own section folders (the genre facet): the
+  # readme defines the corpus as "the collection of post-Saṃhitā texts that
+  # discuss the performance and significance of Vedic sacrifice" — every
+  # text of the seven Vedic sections IS Vedic Sanskrit. The two commentary
+  # sections (Gṛhya and Śrauta commentaries: Dārila, Keśava, Devapāla,
+  # Dhanvin, Bhavatrāta, Agnisvāmin, Varadattasuta — classical authors)
+  # are deliberately unmapped and stay bare san.
+  - id: vpc-section
+    tier: certain
+    sources: [vedic-prose-corpus]
+    code: san
+    facet: genre
+    map:
+      "Aranyaka texts": "san:ved"
+      "Brahmana texts": "san:ved"
+      "Dharmasutra texts": "san:ved"
+      "Grhya texts": "san:ved"
+      "Srauta texts": "san:ved"
+      "Sulba texts": "san:ved"
+      "Upanisad texts": "san:ved"
+
   # ── D59-b (2026-08-06): the Sefaria Aramaic split by subshelf. The 215
   # arc docs divide cleanly: the Talmud side (six sedarim + the minor
   # tractates, 162 docs) is Jewish Literary/Babylonian Aramaic → arc:mid;

@@ -3407,6 +3407,22 @@ sources:
     source_kind: hymn-prayer/hymn   # the Rigveda: 1,028 hymns, each addressed to its deity
     #                                 (upstream's own addressee per hymn) — hymns by form;
     #                                 its later scriptural standing is reception, not genre
+  vedic-prose-corpus:  # census 2026-12-25: the 58 texts' nine section folders (the genre facet;
+    #                     the English siblings carry none)
+    facet: genre
+    map:
+      "Brahmana texts": scripture        # 11 — the Brāhmaṇas and the prose Saṃhitās of the Black
+      #                                    Yajurveda (KS, MS, TS): śruti, the revealed canon
+      "Aranyaka texts": scripture        # 3 — the Āraṇyakas, śruti
+      "Upanisad texts": scripture        # 1 — the Maitri Upaniṣad, śruti
+      "Srauta texts": ritual/liturgy     # 14 — the solemn-rite manuals: how each rite is performed
+      "Grhya texts": ritual/liturgy      # 17 — the domestic-rite manuals, the same form
+      "Dharmasutra texts": legal/law     # 4 — the law codes of the Vedic schools
+      "Sulba texts": scholarly/mathematics   # 1 — Baudhāyana's altar geometry
+      "Grhya commentaries": exegesis     # 3 — Dārila's and Keśava's on the Kauśikasūtra,
+      #                                    Devapāla's on the Kāṭhaka Gṛhyasūtra
+      "Srauta commentaries": exegesis    # 4 — Dhanvin, Bhavatrāta, Agnisvāmin, Varadattasuta
+      #                                    on their schools' Śrautasūtras
   stgall-priscian:
     source_kind: scholarly/commentary   # P126: the glosses ARE a commentary on Priscian's
     #                                     grammar (Hofman's edition title: "The Sankt Gall

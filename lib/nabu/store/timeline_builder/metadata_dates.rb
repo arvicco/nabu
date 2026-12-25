@@ -807,6 +807,9 @@ module Nabu
           #                        dropped at parse); place = the origin placeName + its Pleiades id
           "vakk" => :structured, # the text list's year ("1535", "1485-1495"); the court
           #                        protocols place at their Vald (the sitting commune)
+          "vedic-prose-corpus" => :structured, # the corpus readme's "first millennium BCE" on the
+          #                                      seven Vedic sections (class composition); the
+          #                                      commentaries and the English siblings carry none
           "viet-wikisource" => :structured,
           "vks" => :structured, # the Korp text elements' text_datefrom/text_dateto, the file's
           #                       envelope (collection files carry per-passage years too)

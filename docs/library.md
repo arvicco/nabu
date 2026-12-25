@@ -4022,6 +4022,15 @@ automatic lemmatization of 254 GRETIL texts, laid as silver lemmas on
 the held passages of the same works wherever a line is found in the held
 text; it adds no text. Treated like GRETIL, for non-commercial use.
 
+**Vedic prose, sentence by sentence.** **`vedic-prose-corpus`** — the
+Vedic Prose Corpus of Oliver Hellwig, Sven Sellmer and Kyoko Amano: the
+Brāhmaṇas, the prose Saṃhitās of the Black Yajurveda, the Āraṇyakas, the
+ritual and law sūtras, the Maitri Upaniṣad and seven commentaries on the
+sūtras, 58 texts cut one sentence to a line under their own citations,
+each line with its automatic lemmas, and English renderings beside most
+of them. Forty-nine of the works are also in the gold DCS, in another
+edition; the rest are new. Treated like GRETIL, for non-commercial use.
+
 **More Wiktionary shelves.** Welsh and Irish (`wiktionary-cy`,
 `wiktionary-ga`); Ge'ez and Sabaean (`wiktionary-gez`, `wiktionary-xsa`);
 Old Khmer (`wiktionary-okz`); and the reconstructed Proto-Bantu,

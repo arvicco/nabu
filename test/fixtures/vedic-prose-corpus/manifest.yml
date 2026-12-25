@@ -1,0 +1,69 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Most entries are documented trims of files in the git repo (a fresh raw
+# fetch returns the FULL file), so adapter_test stays null.
+source: vedic-prose-corpus
+adapter_test:
+retrieved: 2026-12-25
+files:
+  - path: tree/corpus/VPC/Brahmana texts/PB.txt
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/VPC/Brahmana%20texts/PB.txt
+    whole: false
+    trim: the header plus content lines 1,233-1,248 of 3,564, bytes verbatim
+  - path: tree/corpus/VPC/Brahmana texts/corpus/PB.json
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/VPC/Brahmana%20texts/corpus/PB.json
+    whole: false
+    trim: the header fields plus lemma lines 1,233-1,246 of 3,562, re-serialized compactly (upstream's style)
+  - path: tree/corpus/VPC/Brahmana texts/translation/PB-Caland.txt
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/VPC/Brahmana%20texts/translation/PB-Caland.txt
+    whole: false
+    trim: the first 5 of 750 lines, bytes verbatim
+  - path: tree/corpus/VPC/Brahmana texts/translation/PB-mt.txt
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/VPC/Brahmana%20texts/translation/PB-mt.txt
+    whole: false
+    trim: the lines carrying the text window's citations, bytes verbatim
+  - path: tree/corpus/VPC/Grhya commentaries/KauśS-Dārila.txt
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/VPC/Grhya%20commentaries/Kau%C5%9BS-D%C4%81rila.txt
+    whole: false
+    trim: the header plus the first 8 of 1,243 content lines, bytes verbatim
+  - path: tree/corpus/VPC/Grhya commentaries/corpus/KauśS-Dārila.json
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/VPC/Grhya%20commentaries/corpus/Kau%C5%9BS-D%C4%81rila.json
+    whole: false
+    trim: the header fields plus the first 8 of 1,243 lemma lines, re-serialized compactly
+  - path: tree/corpus/VPC/Grhya commentaries/translation/KauśS-Dārila-mt.txt
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/VPC/Grhya%20commentaries/translation/Kau%C5%9BS-D%C4%81rila-mt.txt
+    whole: false
+    trim: the first 4 of 245 lines, bytes verbatim — the rejected commentary-rendering specimen
+  - path: tree/corpus/VPC/Grhya texts/corpus/ĀpGS.json
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/VPC/Grhya%20texts/corpus/%C4%80pGS.json
+    whole: false
+    trim: the header fields plus the first 11 of 378 lemma lines, re-serialized compactly
+  - path: tree/corpus/VPC/Grhya texts/translation/ĀpGS-Oldenberg.txt
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/VPC/Grhya%20texts/translation/%C4%80pGS-Oldenberg.txt
+    whole: false
+    trim: the first 10 of 377 lines, bytes verbatim
+  - path: tree/corpus/VPC/Grhya texts/translation/ĀpGS-mt.txt
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/VPC/Grhya%20texts/translation/%C4%80pGS-mt.txt
+    whole: false
+    trim: the first 10 of 688 lines, bytes verbatim
+  - path: tree/corpus/VPC/Grhya texts/ĀpGS.txt
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/VPC/Grhya%20texts/%C4%80pGS.txt
+    whole: false
+    trim: the header plus the first 11 of 378 content lines, bytes verbatim
+  - path: tree/corpus/VPC/Upanisad texts/MaitrU.txt
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/VPC/Upanisad%20texts/MaitrU.txt
+    whole: false
+    trim: the header plus the first 8 of 279 content lines, bytes verbatim
+  - path: tree/corpus/VPC/Upanisad texts/corpus/MaitrU.json
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/VPC/Upanisad%20texts/corpus/MaitrU.json
+    whole: false
+    trim: the header fields plus the first 8 of 279 lemma lines, re-serialized compactly
+  - path: tree/corpus/VPC/readme.md
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/VPC/readme.md
+    whole: true
+    trim: none
+  - path: tree/corpus/readme.md
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/readme.md
+    whole: true
+    trim: none

@@ -1,0 +1,13 @@
+sources:
+  vedic-prose-corpus:
+    # kind: config/kind_map.yml folds the nine section folders (the genre facet).
+    # lect: config/lect_facet_rules.yml vpc-section — the seven Vedic sections on san:ved;
+    # the two commentary sections stay bare san (classical authors).
+    dating: {posture: dated, note: "the corpus readme's own dating of Vedic prose — \"primary
+        historical sources for South Asia in the first millennium BCE\" — on the 51 texts of the
+        seven Vedic sections as an attributed composition era (-1000 to -1, class composition);
+        the text headers carry no date and the 7 commentaries none; the English siblings never
+        row"}
+    places: {posture: unplaced, note: "no origin place anywhere upstream: the headers name the
+        edition and the data entry only"}
+    script: {posture: implied}

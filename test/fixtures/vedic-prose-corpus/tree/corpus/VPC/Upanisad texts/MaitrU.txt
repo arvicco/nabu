@@ -1,0 +1,15 @@
+#Text:Maitryupaniṣad
+#Edition:Cowell
+#Data entry:Oliver Hellwig
+#Notes:External Sandhis resolved where possible. Subnumbering of lines (1.1.2, 1.1.3 etc.) derived from dandas in Cowell's edition. Metrical lines retain their inner dandas.
+
+
+
+1.1.1	brahmayajñā vā eṣa yat pūrveṣāṃ cayanam
+1.1.2	tasmād yajamānaś citvaitān agnīn ātmānam abhidhyāyet
+1.1.3	sa pūrṇaḥ khalu vā addhāvikalaḥ sampadyate yajñaḥ
+1.1.4	kaḥ so 'bhidhyeyo 'yaṃ yaḥ prāṇākhyaḥ
+1.1.5	tasyopākhyānam
+1.2.1	bṛhadratho vai nāma rājā virājye putraṃ nidhāpayitvedam aśāśvataṃ manyamānaḥ śarīraṃ vairāgyam upeto 'raṇyaṃ nirjagāma
+1.2.2	sa tatra paramaṃ tapa āsthāyādityam udīkṣamāṇa ūrdhvabāhus tiṣṭhati
+1.2.3	ante sahasrāhasyāntikam ājagāmāgnir ivādhūmakas tejasā nirdahann ivātmavidbhagavāñchākāyanyaḥ

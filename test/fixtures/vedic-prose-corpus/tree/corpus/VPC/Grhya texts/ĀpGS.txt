@@ -1,0 +1,16 @@
+#Text:Āpastambagṛhyasūtra
+#Edition:Sastri (DCS version)
+
+
+
+1.1	atha karmāṇy ācārād yāni gṛhyante
+1.2	udagayanapūrvapakṣāhaḥpuṇyāheṣu kāryāṇi
+1.3	yajñopavītinā
+1.4	pradakṣiṇam
+1.5	purastād udag vopakramaḥ
+1.6	tathāpavargaḥ
+1.7	aparapakṣe pitryāṇi
+1.8	prācīnāvītinā
+1.9	prasavyam
+1.1	dakṣiṇato 'pavargaḥ
+1.11	nimittāvekṣāṇi naimittikāni
