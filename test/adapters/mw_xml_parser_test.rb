@@ -85,6 +85,17 @@ module Adapters
       assert_nil entry("87").gloss
     end
 
+    # 1. dharma (L 99903, gloss-slice.xml): the leading grammatical note
+    # carries a citation ("the older form of the RV. is dharman"). A
+    # citation INSIDE the open leading parenthesis does not end the gloss;
+    # the whole note is stripped and the first sense is the gloss.
+    def test_a_citation_inside_the_leading_note_does_not_cut_the_gloss
+      path = File.join(Nabu::TestSupport.fixtures("mw"), "gloss-slice.xml")
+      dharma = Nabu::Adapters::MwXmlParser.new.entries(File.foreach(path)).first
+      assert_equal "99903", dharma.entry_id
+      assert_equal "that which is established or firm, steadfast decree, statute, ordinance, law", dharma.gloss
+    end
+
     # -- the grammar apparatus ----------------------------------------------------
 
     def test_gender_apparatus_decodes_with_feminine_stem_suffix

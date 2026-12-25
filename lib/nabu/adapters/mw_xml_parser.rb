@@ -215,20 +215,33 @@ module Nabu
 
       # Nominal records: skip the leading headword echo / homonym digit /
       # gender label, collect until the first citation, then strip a leading
-      # parenthetical etymology.
+      # parenthetical etymology. A citation INSIDE that still-open leading
+      # parenthesis (1. dharma: "(rarely n. …; the older form of the RV. is
+      # dharman, q.v.) that which is established …") is part of what the
+      # strip removes, not the end of the gloss.
       def nominal_gloss(body)
         at_start = true
+        taken = +""
         text = collect_gloss(body) do |child|
           if child.element? && %w[s hom lex].include?(child.name) && at_start
             :skip
           elsif child.element? && child.name == "ls"
-            :stop
+            leading_note_open?(taken) ? :take : :stop
           else
             at_start = false if child.element? || (child.text? && !child.text.strip.empty?)
+            taken << child.text
             :take
           end
         end
-        text && strip_leading_parenthetical(text)
+        return nil if text.nil?
+        return text unless text.start_with?("(")
+
+        # The note's own closing punctuation (". N. of a Ṛṣi …") is not gloss.
+        strip_leading_parenthetical(text).sub(/\A[\s,.;:]+/, "")
+      end
+
+      def leading_note_open?(taken)
+        taken.lstrip.start_with?("(") && taken.count("(") > taken.count(")")
       end
 
       # -- citations -------------------------------------------------------------
