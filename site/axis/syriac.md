@@ -9,7 +9,7 @@ description: >-
 
 The Syriac language desk: the ETCBC Peshitta and the Digital Syriac Corpus, riding beside the biblical hat by design.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 25 December 2026)</span>: Digital Syriac Corpus (srophe, 632 TEI documents) (`syriac-corpus`) · Sedra (`sedra`) · Peshitta OT incl. deuterocanon (ETCBC, Text-Fabric tf/0.2) (`peshitta`) · Syriac HTR ground truth (`syriac-htr-gt`) · ETCBC Syriac Corpus (`etcbc-syriac`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: Digital Syriac Corpus (srophe, 632 TEI documents) (`syriac-corpus`) · Sedra (`sedra`) · Peshitta OT incl. deuterocanon (ETCBC, Text-Fabric tf/0.2) (`peshitta`) · Syriac HTR ground truth (`syriac-htr-gt`) · ETCBC Syriac Corpus (`etcbc-syriac`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -54,7 +54,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these ten answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
 | `bl-syriac-manuscripts` | texts | attribution | 577 docs / 15,490 passages |
 | `etcbc-syriac` | texts | nc | 31 docs / 18,132 passages |
@@ -67,7 +67,7 @@ A source wears every desk it serves — these ten answer this desk. Holdings are
 | `syriaca` | feature module | attribution | Syriac authority records — places, persons and works |
 | `wiktionary-syc` | dictionary | attribution | 3,911 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `syc` 49,604 · `gez` 6,945 · `ara-Syrc` 2,598 · `ara` 797 · `amh` 343 · `ota-Syrc` 6 · `ota` 4 · `tr-Syrc` 2.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `syc` 49,604 · `gez` 6,945 · `ara-Syrc` 2,598 · `ara` 797 · `amh` 343 · `ota-Syrc` 6 · `ota` 4 · `tr-Syrc` 2.
 
 ## Terminal setup
 

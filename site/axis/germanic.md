@@ -93,7 +93,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 82 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
 | `adl` | texts | open | 161 docs / 520,701 passages |
 | `aspr` | texts | attribution | 349 docs / 30,550 passages |
@@ -180,9 +180,9 @@ A source wears every desk it serves — these 82 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `en` 605,341 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 59 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `en` 605,341 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 59 more (`nabu axis germanic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
 
 ## Terminal setup
 

@@ -18,7 +18,7 @@ of the Achaemenid royal inscriptions, riding the shared cuneiform corpora
 (ORACC's `ario`, the CDLI catalog) whole — only their Old Persian column is
 Iranian.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 25 December 2026)</span>: ORACC (`oracc`) · CDLI (`cdli`) · Ganjoor (`ganjoor`) · CAB manuscript transliterations (`cab-manuscripts`) · Wiktionary Persian (`wiktionary-fa`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: ORACC (`oracc`) · CDLI (`cdli`) · Ganjoor (`ganjoor`) · CAB manuscript transliterations (`cab-manuscripts`) · Wiktionary Persian (`wiktionary-fa`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -71,7 +71,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these nineteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
 | `bartholomae` | dictionary | nc | 7,959 entries |
 | `cab-corpus` | texts | nc | 58 docs / 17,175 passages |
@@ -95,7 +95,7 @@ A source wears every desk it serves — these nineteen answer this desk. Holding
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `sux` 289,202 · `akk` 177,002 · `fas` 146,364 · `qpn` 102,789 · `und` 74,258 · `akk-x-stdbab` 27,276 · `eng` 20,279 · `akk-x-neoass` 19,031 · `hit` 14,678 · `pal` 10,031 … and 46 more (`nabu axis iranian` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `sux` 289,202 · `akk` 177,002 · `fas` 146,364 · `qpn` 102,789 · `und` 74,258 · `akk-x-stdbab` 27,276 · `eng` 20,279 · `akk-x-neoass` 19,031 · `hit` 14,678 · `pal` 10,031 … and 46 more (`nabu axis iranian` lists all).
 
 ## Terminal setup
 
