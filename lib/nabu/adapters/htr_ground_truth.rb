@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "digest"
+
 require_relative "page_xml_parser"
 require_relative "alto_parser"
 require_relative "source_read"
@@ -39,7 +41,44 @@ module Nabu
     #                by_rule [notes], strays [notes]
     #   #fetch
     # and may override #page_language (a per-page language upstream states).
+    #
+    # == Zenodo deposits: the transcriptions out of a zip, by Range
+    #
+    # A set deposited on Zenodo ships its pages inside one or more zips
+    # whose bulk is the page images. #range_fetch! reads each zip the
+    # Nabu::ZipRangeFetch way — its directory, then only the members the
+    # spec's select keeps — so no image byte is ever requested; each zip
+    # lands in its own subdirectory (or the workdir), its directory sha256
+    # pinned when the subclass states it (a changed deposit is a loud
+    # failure). Zenodo refuses a request with no agent name as "unusual
+    # traffic", so every read carries the house agent string.
     class HtrGroundTruth < Nabu::Adapter
+      # One zip of a deposit: its files-API URL, the workdir subdirectory
+      # it lands in (nil = the workdir), the member filter (the path inside
+      # the zip, the single top directory removed) and the pinned sha256
+      # of its central directory (nil = unpinned).
+      ZipSpec = Data.define(:url, :subdir, :select, :directory_sha256) do
+        def initialize(url:, select:, subdir: nil, directory_sha256: nil)
+          super
+        end
+      end
+
+      # The connection for Zenodo's files API: ZipRangeFetch's timeouts and
+      # certificate store, with the house agent string.
+      def self.zenodo_http
+        @zenodo_http ||= Faraday.new(
+          ssl: { verify: true, cert_store: Nabu::ZipFetch.extra_cert_store },
+          request: { open_timeout: Nabu::ZipRangeFetch::OPEN_TIMEOUT, read_timeout: Nabu::ZipRangeFetch::READ_TIMEOUT,
+                     write_timeout: Nabu::ZipRangeFetch::READ_TIMEOUT },
+          headers: { "User-Agent" => Nabu::WikiFetch::USER_AGENT }
+        )
+      end
+
+      def initialize(range_fetch: ->(**kwargs) { Nabu::ZipRangeFetch.new(**kwargs) })
+        super()
+        @range_fetch = range_fetch
+      end
+
       # key: the urn segment; shelfmark/repository/holding_place: the
       # present holding (metadata, never a place claim); orig_place: an
       # origin upstream or the holding catalogue states; title: the display
@@ -117,6 +156,43 @@ module Nabu
       def transcription = self.class::TRANSCRIPTION
 
       private
+
+      # Every zip of +zips+ read by Range (class note): all directories and
+      # members first, the mass-deletion breaker over everything the reads
+      # would remove, then the writes. The fetch sha is the sha256 of the
+      # directory shas in spec order.
+      def range_fetch!(workdir, zips:, progress: nil, force: false)
+        fetches = zips.map do |zip|
+          dir = zip.subdir ? File.join(workdir, zip.subdir) : workdir
+          fetch = @range_fetch.call(url: zip.url, dir: dir, attic_dir: File.join(dir, ATTIC_DIRNAME),
+                                    select: zip.select, http: self.class.zenodo_http, progress: progress)
+          fetch.prepare!
+          verify_directory!(zip, fetch.result.sha)
+          fetch
+        end
+        guard_mass_deletion!(workdir, fetches.reject(&:not_modified?).flat_map(&:doomed_paths), force: force)
+        fetches.each(&:complete!)
+        results = fetches.map(&:result)
+        Nabu::FetchReport.new(
+          sha: Digest::SHA256.hexdigest(results.map(&:sha).join("\n")), fetched_at: Time.now,
+          notes: [range_note(results), attic_notes(results.flat_map(&:atticked))].compact.join("; ")
+        )
+      rescue Nabu::ZipRangeFetch::Error => e
+        raise Nabu::FetchError, "#{manifest.id} fetch failed into #{workdir}: #{e.message}"
+      end
+
+      def verify_directory!(zip, sha)
+        return if zip.directory_sha256.nil? || zip.directory_sha256 == sha
+
+        raise Nabu::FetchError, "#{manifest.id}: #{zip.url}: the zip's directory sha256 is #{sha}, pinned " \
+                                "#{zip.directory_sha256} — the deposit changed; re-read it before fetching"
+      end
+
+      def range_note(results)
+        return "not modified (directory pins, every kept member on disk)" if results.all?(&:not_modified)
+
+        "#{results.sum(&:kept)} members kept by Range, #{results.sum(&:skipped)} never read"
+      end
 
       def census(workdir)
         @censuses ||= {}

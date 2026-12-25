@@ -3085,6 +3085,19 @@ sources:
       # -- law
       "Les sentences arbitrales entre l’abbé de Saint-Géraud et les consuls de cette ville (1280 et 1298)": legal/court
       #   two arbitration awards between Aurillac's abbot and its consuls
+  transcriboquest-2025:  # the README table's text for each of the 7 manuscript folders (metadata
+    #                      "works"); 7 titles, read 2026-12-25
+    metadata: works
+    map:
+      "Décadas de Tito Livio": historiography              # Ayala's Castilian Livy (from Bersuire)
+      "Les Faits et Dits mémorables de Valère le Grant": historiography  # Valerius Maximus's
+      #                                                      historical exempla, in French
+      "La Conception Nostre Dame": hagiography             # the Marian legend of the Virgin's
+      #                                                      conception and life, in verse
+      "Legenda aurea": hagiography                         # Jacobus de Voragine's legendary, Castilian
+      "Legend om S. Barbara": hagiography/martyrdom        # the virgin martyr's passion
+      "Der Heiligen Leben (Sommerteil)": hagiography       # the German legendary, summer half
+      "Amra Coluim Chille": literary/poetry/praise         # Dallán Forgaill's elegy on Colum Cille
   cremma-medieval:    # the README's work for each of the 14 manuscript folders (metadata "works");
     #                   12 titles, census of the tree 2026-12-24
     metadata: works

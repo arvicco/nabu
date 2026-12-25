@@ -198,6 +198,9 @@ module Nabu
           "cremma-medieval" => :structured, # each manuscript's copying century from the
           #                                   repository's corpus table (no class); the
           #                                   holding library rides metadata only — no place
+          "transcriboquest-2025" => :structured, # each manuscript's copying date from the
+          #                                        deposit's README table (a year, span or
+          #                                        century; no class); holdings ride metadata only
           "corpus-coranicum" => :work_era, # the Qurʾān's attributed proclamation era, 610–632
           #                                  (config/work_eras.yml, keyed on metadata "work");
           #                                  the 1924 edition_year is edition-class, not rowed
