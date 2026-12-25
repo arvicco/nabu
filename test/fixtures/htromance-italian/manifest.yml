@@ -1,0 +1,23 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Every file is a whole, byte-identical
+# copy of the raw GitHub URL of its path (repo/ stripped) on branch main.
+source: htromance-italian
+adapter_test: test/adapters/htromance_test.rb
+retrieved: '2026-12-25'
+files:
+- path: repo/README.md
+  url: https://raw.githubusercontent.com/HTRomance-Project/medieval-italian/main/README.md
+  whole: true
+  trim: none
+- path: repo/data/bnf-it-912/btv1b52501692k_f14.xml
+  url: https://raw.githubusercontent.com/HTRomance-Project/medieval-italian/main/data/bnf-it-912/btv1b52501692k_f14.xml
+  whole: true
+  trim: none
+- path: repo/data/bnf-it-912/btv1b52501692k_f14.chocomufin.xml
+  url: https://raw.githubusercontent.com/HTRomance-Project/medieval-italian/main/data/bnf-it-912/btv1b52501692k_f14.chocomufin.xml
+  whole: true
+  trim: none
+- path: repo/data/bnf-it-1534/btv1b52504356m_f106.xml
+  url: https://raw.githubusercontent.com/HTRomance-Project/medieval-italian/main/data/bnf-it-1534/btv1b52504356m_f106.xml
+  whole: true
+  trim: none

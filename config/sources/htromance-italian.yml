@@ -1,0 +1,19 @@
+htromance-italian:   # 02-sources row 944
+  adapter: Nabu::Adapters::HtromanceItalian
+  adopted: "2026-12-25"
+  axes: [romance]
+  wired: false
+  # EXPECT (dry parse of the full tree at main, 2026-12-25): 11 documents
+  # (the README table's folders) / 2956 passages over 61 pages — the
+  # repository's htr-united.yml says 2956 lines; 0 are empty and mint
+  # nothing; 0 unrecognized. Sparse clone 4.0 MB. Eyeball nabu show
+  # urn:nabu:htromance-italian:bnf-it-79, probe nabu search "Vſanſe di tome"
+  # (→ …:bnf-it-912:btv1b52501692k-f14.l2).
+  sync_policy: manual   # a training set, revised in releases
+  # HTRomance (github.com/HTRomance-Project/medieval-italian): hand-keyed, graphemic
+  # transcriptions (abbreviations kept) of Italian and Venetian manuscripts, 14th–16th c., about ten columns per
+  # manuscript, aligned to the page images in eScriptorium. A sparse git
+  # clone of README.md (its corpus table is the manuscript table) and
+  # data/*/*.xml (ALTO v4) without the images and the CI's .chocomufin.xml
+  # copies. Document = manuscript, passage = line (<page>.l<n>).
+  # LICENCE: the repository's htr-united.yml "CC-BY 4.0" → attribution.

@@ -1,0 +1,16 @@
+sources:
+  htromance-french:
+    # kind: machine-postured — kind_map.yml folds each manuscript's work and genre
+    # (metadata "works" / "genre", the README table's Content and Genre columns).
+    lect: {posture: dates, note: "each manuscript's century from the README's corpus table: the
+        27 of the 13th and 14th c. ride fro, the 6 of the 15th and 16th frm — the house rule of
+        cremma-medieval (the copy's date dates the language of the copy); a 14th-c. copy after
+        the 1330 seam rides fro, declared coarse. Anglo-Norman and regional scriptae are not
+        told apart upstream"}
+    dating: {posture: dated, note: "33 of 33: the copying century the README's corpus table gives
+        each manuscript (13th–16th → 1201-1300 … 1501-1600; :structured lane, no class)"}
+    places: {posture: unplaced, note: "no origin is stated; the holding library (BnF, Paris) rides
+        shelfmark/repository/holding_place — metadata only, never a place claim"}
+    script: {posture: implied, note: "Latin script in Gothic and later book hands, transcribed
+        graphemically by hand (CREMMA guidelines): abbreviation marks and MUFI signs kept, u/v and
+        i/j not distinguished"}

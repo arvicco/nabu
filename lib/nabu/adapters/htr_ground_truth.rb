@@ -269,9 +269,15 @@ module Nabu
         end
       end
 
+      # A line that folds to nothing in the search form (a lone abbreviation
+      # mark, an interlinear ̾ keyed on its own line) keeps its raw text as
+      # its search form: text_normalized is never empty (the hsms rule).
       def append(document, citation, text, language, annotations)
+        nfc = Normalize.nfc(text)
+        folded = Normalize.search_form(nfc, language: language)
         document << Nabu::Passage.new(urn: "#{document.urn}:#{citation}", language: language,
-                                      text: Normalize.nfc(text), sequence: document.size,
+                                      text: nfc, sequence: document.size,
+                                      text_normalized: folded.empty? ? nfc : nil,
                                       annotations: annotations.compact)
       end
     end

@@ -200,6 +200,12 @@ module Nabu
           "cremma-medieval" => :structured, # each manuscript's copying century from the
           #                                   repository's corpus table (no class); the
           #                                   holding library rides metadata only — no place
+          "htromance-french" => :structured, # each manuscript's copying century from the
+          #                                    repository README's corpus table (no class);
+          #                                    the holding library rides metadata only
+          "htromance-latin" => :structured, # likewise (the HTRomance README table)
+          "htromance-spain" => :structured, # likewise
+          "htromance-italian" => :structured, # likewise
           "transcriboquest-2025" => :structured, # each manuscript's copying date from the
           #                                        deposit's README table (a year, span or
           #                                        century; no class); holdings ride metadata only

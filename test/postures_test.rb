@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 414, lect.size,
+    assert_equal 418, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -727,7 +727,9 @@ class PosturesTest < Minitest::Test
                  "celt ADDED — dates (the Irish anchor per header; la/en/fr banded by the dates): 411→412; " \
                  "rhyddiaith ADDED — identity wlm: 412→413; " \
                  "koenigsfelden ADDED — dates (lat staged by each charter's date; the German gmh before 1350, " \
-                 "else de staged onto de:early): 413→414"
+                 "else de staged onto de:early): 413→414; " \
+                 "four HTRomance sets ADDED — dates (htromance-french fro/frm by century, htromance-latin " \
+                 "bare lat, htromance-spain osp/es/ca/an and htromance-italian it/vec per manuscript): 414→418"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1038,5 +1040,8 @@ class PosturesTest < Minitest::Test
     # their Turkish Garshuni overrides retire onto the codemap rows: codemap
     # 60→59→61.
     assert_equal({ "dates" => 62, "codemap" => 61, "identity" => 290, "pending" => 1 }, by_posture)
+    # The four HTRomance sets join dates (each manuscript's century; Spain and
+    # Italy each manuscript's own language): 62→66.
+    assert_equal({ "dates" => 66, "codemap" => 60, "identity" => 291, "pending" => 1 }, by_posture)
   end
 end

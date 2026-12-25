@@ -1,0 +1,11 @@
+sources:
+  htromance-latin:
+    # kind: machine-postured — kind_map.yml folds each manuscript's work and genre.
+    lect: {posture: dates, note: "bare lat for all 27 manuscripts, staged by each manuscript's
+        copying century onto lat:med / lat:ren / lat:new by the date band (9th–16th c.)"}
+    dating: {posture: dated, note: "27 of 27: the copying century from the README's corpus table
+        (9th–16th; :structured lane, no class)"}
+    places: {posture: unplaced, note: "no origin is stated; the holding library (BnF, Paris) rides
+        metadata only"}
+    script: {posture: implied, note: "Latin script from Caroline minuscule to humanist hands,
+        transcribed graphemically by hand: abbreviations kept as signs"}

@@ -1,0 +1,19 @@
+htromance-french:   # 02-sources row 941
+  adapter: Nabu::Adapters::HtromanceFrench
+  adopted: "2026-12-25"
+  axes: [romance]
+  wired: false
+  # EXPECT (dry parse of the full tree at main, 2026-12-25): 33 documents
+  # (the README table's folders) / 10430 passages over 138 pages — the
+  # repository's htr-united.yml says 10769 lines; 339 are empty and mint
+  # nothing; 0 unrecognized. Sparse clone 13 MB. Eyeball nabu show
+  # urn:nabu:htromance-french:bnf-fr-23117, probe nabu search "Adis souloient les merueilles"
+  # (→ …:bnf-arsenal-ms-3525:btv1b550008195-f180.l1).
+  sync_policy: manual   # a training set, revised in releases
+  # HTRomance (github.com/HTRomance-Project/medieval-french): hand-keyed, graphemic
+  # transcriptions (abbreviations kept) of Old and Middle French manuscripts, 13th–16th c., about ten columns per
+  # manuscript, aligned to the page images in eScriptorium. A sparse git
+  # clone of README.md (its corpus table is the manuscript table) and
+  # data/*/*.xml (ALTO v4) without the images and the CI's .chocomufin.xml
+  # copies. Document = manuscript, passage = line (<page>.l<n>).
+  # LICENCE: the repository's htr-united.yml "CC-BY 4.0" → attribution.

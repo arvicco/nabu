@@ -3102,6 +3102,107 @@ sources:
     source_kind: legal   # every document is a charter of the abbey (sales, fiefs, privileges,
     #                      vidimus, wills) or a cartulary of charter copies; the bare head
     #                      (the old-serbian-diac charter precedent), the instruments mixed
+  htromance-french:   # the README table's Content (metadata "works") and Genre ("genre") for the
+    #                   33 manuscript folders; 31 titles + 1 genre, read 2026-12-25
+    metadata: [works, genre]
+    map:
+      "Vie de saint Alexis": hagiography/vita              # 2 — NAF 23686 (prose), fr. 1881 (verse)
+      "Vie de saint Martin": hagiography/vita              # 2 — fr. 23117, fr. 6447
+      "Legendier": hagiography                             # a legendary: saints' lives collected
+      "Garin le Loherain": literary/narrative/epic         # the Lorraine cycle chanson de geste
+      "Garin le lorrain": literary/narrative/epic          # its 15th-c. prose copy (Arsenal 3346)
+      "Fierabras": literary/narrative/epic
+      "Roman d'Aspremont": literary/narrative/epic         # a chanson de geste despite the name
+      "Chevalier du cygne": literary/narrative/epic        # the crusade cycle
+      "Roman de Troie": literary/narrative                 # Benoît's verse romance of antiquity
+      "Roman de Tristan": literary/narrative               # the prose Tristan
+      "Estoire du Roman del Saint Graal": literary/narrative  # the Vulgate Grail romance
+      "Roman du comte d’Artois.": literary/narrative       # 15th-c. prose romance
+      "roman": literary/narrative                          # 2 — upstream's own bare label
+      "Le Meunier d'Arleux": literary/narrative/tale       # fabliau
+      "Testament de l'âne": literary/narrative/tale        # Rutebeuf's fabliau
+      "Li Fabliaus des Treces": literary/narrative/tale
+      "Le sacristain": literary/narrative/tale             # fabliau
+      "La Mal Honte": literary/narrative/tale              # fabliau
+      "C'est li Romanz des Braies": literary/narrative/tale  # fabliau
+      "Le chansonnier de saint Germain": literary/poetry/lyric  # trouvère songbook
+      "chansonnier de Noailles _ Chanson d'amour d'Adam le bossu": literary/poetry/lyric
+      "chanson": literary/poetry/lyric
+      "Dit des trois Dames de Paris": literary/poetry      # Watriquet's dit, in verse
+      "Mémoires de saint Louis": literary/diary/memoir     # Joinville
+      "Mémoires de Froissart": historiography/chronicle    # Froissart's Chroniques
+      "Image du monde": scholarly                          # Gossouin's encyclopedia (the cremma fold)
+      "Art de Dictier": literary/essay/criticism           # Deschamps's art of poetry
+      "Gaston Phébus, Livre de chasse": scholarly          # the hunting treatise
+      "Simon de Phares, Recueil des plus celebres astrologues": divination/astrology  # a history
+      #                                                      of astrologers in defence of the art
+      "Epitre de Juvénal des ursins": letter/official      # Jean Juvénal des Ursins's political epistle
+      "Le formulaire d'Odart Morchesne": administrative    # the royal chancery's formulary of acts
+      "Narratives": literary/narrative                     # the table's Genre column (4)
+  htromance-latin:    # the README table's Content ("works", split at ";") and Genre ("genre") for
+    #                   the 27 manuscript folders; 10 have no work, only the genre, read 2026-12-25
+    metadata: [works, genre]
+    map:
+      "Historiarum Libri Quatuor, Nithard": historiography
+      "Gregorius Magnus, Homiliae in Ezechielem, 2, HOMILIA II": sermon/homily
+      "Chartularium Abbatiæ Beatæ Mariæ": legal            # a cartulary of charters
+      "Charte de Renaud Musavène (f42v)": legal            # the five fragments of BnF lat. 5657's charter
+      "Don d'une maison par Mathieu II (f36v)": legal/contract  #   list, split at ";" (gifts, grants)
+      "Philippe de Beaumont & Don de la mairie de Champagne par Jehan (f37r)": legal/contract
+      "Don d'Hémery Aladent (fin), (?), Bouchard VI de Montmorency (46v)": legal/contract
+      "Le Culte de Saint Guillaume établi à Pontoise, Concession par l'abbé de S. Denis du fief de Teleuse (f47r)": legal
+      "Ovid. met. XI, 671sqq": literary/poetry             # Metamorphoses
+      "Ovide, Les Métamorphoses": literary/poetry          # the same work (Arsenal 1046)
+      "Arist. Latin. - Metaphysica I, 3sqq": philosophy/treatise  # the Latin Aristotle
+      "Flor. Gall.": literary                              # the Florilegium Gallicum, an anthology
+      #                                                      of classical excerpts
+      "Collatio Alexandri et Dindimi": letter/literary     # the Alexander–Dindimus correspondence
+      "Albumasar, Tractatus revolutione annorum mundi (De Experimentis)": divination/astrology
+      "Albumasar, Flores": divination/astrology
+      "Almagesti Minor": scholarly/astronomy
+      "Catull.": literary/poetry
+      "Legenda aurea, De sancto Petro martyre, De sancto Philippo apostolo, De sancto Iacobo apostolo": hagiography
+      "Quintilien, Inst. 11.2.44 seq": scholarly           # the Institutio oratoria (rhetoric)
+      "Vita Gengulfi": hagiography/vita
+      "Carmina Varia": literary/poetry                     # "Carmina Varia (?)" — the global (?) strip
+      "Tusculanarum quaestionum libri quinque": philosophy/dialogue
+      "Narratives": literary/narrative                     # the Genre column: 9
+      "Poetry": literary/poetry                            # 6
+      "Treatises": scholarly                               # 9 — learned prose (the encyclopedic fold)
+      "Documents of practice": legal                       # 3 — charters and cartularies
+  htromance-spain:    # the README table's Content ("works") for the 15 manuscript folders, read
+    #                   2026-12-25
+    metadata: works
+    map:
+      "Fuero Juzgo": legal/law                             # the Castilian Liber Iudiciorum
+      "Documents relatifs à l'hôpital de Burgos": legal    # the Hospital del Rey's charters
+      "Libro del caballero Zifar": literary/narrative      # the chivalric romance
+      "Canon d'Avicenne": scholarly/medicine               # in Catalan
+      "Légende dorée": hagiography                         # in Catalan
+      "Fors de Navarre": legal/law
+      "Siete Partidas": legal/law
+      "El linaje donde bienen fijos e fijas de don fray Fernand Perez de Ayala": historiography  # a genealogy
+      "Ordinacions fetes per lo molt alt senyor en P[ere]": legal/law  # Peter III's court ordinances
+      "Laberinto de Fortuna et gloses": [literary/poetry, scholarly/commentary]  # Mena with glosses
+      "Suma de los reyes de España": historiography/chronicle
+      "Bursario": letter/literary                          # Rodríguez del Padrón's Heroides in Castilian
+      "Dialogos de los grados de perfecion..": theology/treatise  # spiritual dialogues, 16th c.
+      "Ordonnances des consuls de la mer": legal/law       # the Consolat de mar
+      "Chansonnier catalan": literary/poetry/lyric
+  htromance-italian:  # the README table's Content ("works") for the 11 manuscript folders, read
+    #                   2026-12-25
+    metadata: works
+    map:
+      "Boccaccio, Filocolo": literary/narrative            # prose romance
+      "Dante, La divina commedia": literary/poetry         # 2 — it. 79, it. 70
+      "Virgilio, Eneide (volgarizzamento)": literary/narrative/epic  # the Aeneid in Italian prose
+      "Marco Polo, Il Milione": literary/diary/travelogue
+      "Cataloghi di prezzi delle merci": administrative/list  # Venetian merchandise price lists
+      "Dandolo, Cronica": historiography/chronicle
+      "El Sinibaldo": literary/poetry                      # a verse narrative in ottave
+      "Boccaccio, Teseida": literary/narrative/epic
+      "Vita di Cola di Rienzo (et alia)": historiography   # the Roman chronicle's life of Cola
+      "G.B. Strozzi, Rime": literary/poetry/lyric
   cremma-medieval:    # the README's work for each of the 14 manuscript folders (metadata "works");
     #                   12 titles, census of the tree 2026-12-24
     metadata: works
