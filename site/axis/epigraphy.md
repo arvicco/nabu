@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 62 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 63 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
@@ -61,6 +61,7 @@ A source wears every desk it serves — these 62 answer this desk. Holdings are 
 | `open-etruscan` | inscriptions | attribution | wired · frozen | 8,047 docs / 8,047 passages |
 | `papygreek` | texts | attribution | wired · manual | 558 docs / 4,554 passages |
 | `papyri-ddbdp` | papyri | attribution | wired · auto | 72,414 docs / 1,129,775 passages |
+| `papyri-wl` | dictionary | attribution | wired · manual | 38,606 entries |
 | `paramara` | texts | attribution | wired · manual | 114 docs / 2,373 passages |
 | `pathyris-topography` | texts | attribution | wired · manual | 82 docs / 374 passages |
 | `pgp-geniza` | texts | nc | wired · manual | 9,848 docs / 303,860 passages |
@@ -80,7 +81,7 @@ A source wears every desk it serves — these 62 answer this desk. Holdings are 
 | `wiktionary-phn` | dictionary | attribution | wired · manual | 193 entries |
 | `wiktionary-xpu` | dictionary | attribution | wired · manual | 119 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `lat` 768,176 · `grc` 103,977 · `xna` 36,758 · `eng` 34,002 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,706 · `xcl` 7,159 · `ett` 6,717 · `lzh` 6,284 … and 117 more (`nabu axis epigraphy` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `lat` 770,566 · `grc` 140,193 · `xna` 36,758 · `eng` 34,002 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,706 · `xcl` 7,159 · `ett` 6,717 · `lzh` 6,284 … and 117 more (`nabu axis epigraphy` lists all).
 
 ## The desk's instruments
 

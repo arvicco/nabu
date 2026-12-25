@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" version="4.12.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Themistius, In Aristotelis Metaphysicorum Librum Λ Paraphrasis (latine expressa) (CAG 05.5)</title>
+        <respStmt><resp>Responsible for the edition</resp><persName xml:id="NI" xml:lang="en">Naoya Iwata</persName></respStmt>
+        <respStmt><resp>Structuring of the text (division into chapters, sections and lemmata) and its review</resp><persName xml:id="TN" xml:lang="en">Tomomi Nakayama</persName></respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>Humanitext</publisher>
+        <availability><licence target="https://creativecommons.org/licenses/by/4.0/">Public domain source; transcription CC BY 4.0 (Humanitext)</licence></availability>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>Themistius, In Aristotelis Metaphysicorum Librum Λ Paraphrasis (latine expressa). Commentaria in Aristotelem Graeca V.5, ed. S. Landauer, Berlin: Reimer 1903, pp. 1–39. Scan: Internet Archive commentariaina05pt46akaduoft (University of Toronto). Transcription: Humanitext OCR v2 (Gemini), 2026; structure: humanitext-cag-structuring.</bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <refsDecl n="CTS">
+        <cRefPattern n="section" matchPattern="(.+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@subtype='section' and @n='$1'])"/>
+      </refsDecl>
+      <refsDecl n="page-line">
+        <cRefPattern n="page.line" matchPattern="(\w+)\.(\w+)" replacementPattern="#xpath(//tei:pb[@n='$1']/following::tei:lb[@n='$2'][1])">
+          <p>Citation by the page and line of the printed edition (CAG page.line, e.g. 105.17): the line with that number after the page break with that page number.</p>
+        </cRefPattern>
+      </refsDecl>
+      <editorialDecl>
+        <p>Text transcribed by OCR (Humanitext OCR v2, Gemini models) from the scans named in the source description.</p>
+        <p>Structure (div, quote, head): transferred from a manual division of this work into chapters, sections and lemmata made by Tomomi Nakayama on a TEI file of the work derived from First1KGreek; only the positions of the divisions, the extent of the lemma quotations and the Bekker references were taken over and aligned to the OCR lines by page and opening words, and the result was reviewed in four rounds (2026-08-28 to 2026-09-29).</p>
+        <p>Text: OCR of the page images with line coordinates (gemini-3-flash-preview; gemini-3.7-flash where it failed; damaged pages transcribed again). The review rounds concerned the structure, the line numbers and the placement of the apparatus, not the wording. The Latin text was neither collated nor re-read by a model; it is the OCR, with damaged pages transcribed again. Spelling follows the printed page. Later checks are listed in the revision description.</p>
+        <p>Headings inside a div (sub-headings, closing formulas, labels of tables) are ab[@type='head']. The words of diagrams and tables are not body text: each diagram or table is given once as figure after the last body line printed before it (labels, trees and tables transcribed; pure geometry described in figDesc); where the edition counts the rows of a diagram or table as lines, those line numbers are not used by any lb.</p>
+        <p>Evident misprints of the printed edition, identified on the page image, are kept and given with the correct form as choice/sic/corr; mere variants of spelling or accentuation are left as printed. Misprinted numbers in milestones (Bekker references, old-edition page, folio, column and line numbers), which cannot carry choice/sic/corr, are given with the corrected value where the sequence of the numbers determines it.</p>
+        <p>Line breaks: one lb per printed line; @n is the line count of the CAG page (headings included), resynchronised on the printed marginal numbers of the left margin; lines the edition does not count carry lb without @n. Words hyphenated across lines are joined and the lb is placed at the following word boundary. pb/@facs points to the image of the page in the Internet Archive item named in the source description (BookReader page image; for pages supplied from another copy, that copy).</p>
+        <p>Critical-apparatus entries are attached to the line(s) they cite as note[@type='apparatus'] with @target on the lb (line level; the lemma words of an entry are not linked); entries that cannot be resolved remain as note[@type='footnote'] at the page end.</p>
+        <p>References in the margins to older editions or manuscripts are milestone[@type='alt-edition'] with @unit and @ed (the edition identified from the preface of the volume); CAG's repetition of the current old-edition page or folio beside the first line of each page is not encoded. Bekker references printed before lemmata are milestone[@unit='bekker']. Marginal digits fused into the text by OCR have been removed.</p>
+      </editorialDecl>
+    </encodingDesc>
+    <revisionDesc>
+      <change when="2026-08-27" who="#NI">OCR of the page images with line coordinates (gemini-3-flash-preview; gemini-3.7-flash where it failed); division of the text transferred onto the OCR lines.</change>
+      <change from="2026-08-28" to="2026-09-29" who="#TN">Four review rounds of the structure, line numbers and apparatus placement; damaged pages transcribed again; lines dropped by the OCR inserted.</change>
+      <change when="2026-09-24" who="#NI">Line numbers recounted from the printed marginal numerals in OCR reading order.</change>
+      <change when="2026-10-13" who="#NI">Margin references to older editions encoded as milestone[@type='alt-edition'][@ed] and checked on the images.</change>
+      <change when="2026-10-17" who="#NI">Words hyphenated across lines joined; punctuation normalised; review closed.</change>
+      <change when="2026-10-20" who="#NI">Header revised (title, source description, editorial declaration, revision description); supplement brackets normalised to 〈 〉; breathings and accents written as separate signs before capitals composed with the letter; missing elision marks after ἀλλ, κατ, καθ, ἐπ, δι etc. supplied in the text; numbers left at line starts removed or encoded as old-edition milestones (image checked); words divided at a line end that had been joined to a word two lines down corrected; every body line without a line number checked on the page images (margin labels and folio marks read as lines dropped, duplicated rows removed, a missing line restored, numbers given to lines the edition counts); numeral signs unified as ʹ (U+0374, stored in its NFC form U+02B9); line-number jumps, old-edition milestones without an edition name and notes suspected to hold body text checked on the page images; citation by printed page and line declared (refsDecl); raised dots read as apostrophes corrected (checked on the page images); line coordinates of the working files realigned on the marginal numerals; printers' signatures at the foot of the page removed from the apparatus; apparatus entries for two lines joined by et kept as one note pointing at both lines; text of diagrams and tables encoded as figure (18 pages checked on the images); page images linked from pb/@facs.</change>
+      <change when="2026-10-21" who="#NI">Old-edition line numbers checked on the page images where the sequence skipped a number (2,100 places in the corpus) and, page by page, where it was irregular (542 pages): numbers missed by the OCR added (549), milestones not printed on the page dropped (190; mostly the CAG's own left-margin numbers or line references of the apparatus taken for old-edition numbers), misplaced ones moved (69), misread values corrected (31), page numbers taken for line numbers made page milestones (8); the edition's own skips and out-of-order numbers left as printed, the line count printed beside the repeated page or folio at the head of a page not encoded (like the repetition).</change>
+      <change when="2026-10-23" who="#NI">Quotation marks made uniform: opening single and double quotation marks, printed in the edition in the reversed (high-reversed-9) form, are encoded as ‘ and “, closing ones as ’ and ”, single and double kept as printed; opening marks read by the OCR as straight quotes, low quotes or spacing breathings, and spacing breathings or quotation marks doubled before a capital that already bears its breathing, corrected.</change>
+      <change when="2026-11-05" who="#NI">Apparatus entries printed out of numerical order (e.g. 33 … 32) separated from the preceding entry; words hyphenated across lines joined in Latin text as in Greek; words mixing Greek and Latin letters (OCR errors, about 130, including manuscript sigla) corrected on the page images; marginal folio marks left in the text removed; validated against TEI P5 version 4.12.0 (recorded in TEI/@version).</change>
+      <change when="2026-11-05" who="#NI">Extent of the lemma quotations (quote[@type='lemma']) checked on the page images: lemmata closed before their last printed line (the quotation was closed when the collation text was covered, so a short centred last line could be left out) extended; abbreviated lemmata (Ἀλλὰ … γένη.) whose quotation had taken in the first line of the commentary shortened (11 places in the pilot works); candidates found from the letter-spacing of the lines on the page images and the line geometry and decided on the page images (Claude work teams).</change>
+      <change when="2026-11-22" who="#NI">Readings questioned by the review of the translations collated on the page images (read independently, at least twice wherever the print does not have the proposed form, by a language model, Claude; the 28 places in all works that it could not settle were read by the editor): 1 error of the transcription corrected; 2 evident misprints of the edition given as choice/sic/corr; 1 evident misprint of the edition in a word broken at the line end (which cannot carry choice/sic/corr) corrected in the text.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="edition" n="urn:cts:greekLit:tlg2001.tlg044.humanitext-lat1" xml:lang="lat">
+        <pb n="1" facs="https://archive.org/download/commentariaina05pt46akaduoft/page/n458.jpg"/>
+        <head><lb n="1" xml:id="p1-0"/>THEMISTII
+<lb n="2" xml:id="p1-1"/>PARAPHRASIS IN METAPHYSICORUM
+<lb n="3" xml:id="p1-2"/>LIBRUM A.
+<lb xml:id="p1-3"/>Versio Finzii</head>
+        <div type="textpart" subtype="section" n="1">
+          <p>
+            <lb n="4" xml:id="p1-4"/>Ens pluribus modis dicitur; nos autem, dum entis principia inquirere
+            <lb n="5" xml:id="p1-5"/>volumus, substantiae dumtaxat principia investigare volumus.
+            <lb n="6" xml:id="p1-6"/>nam hoc nomen substantiae magis debetur quam omnibus,
+            <lb n="7" xml:id="p1-7"/>quae existunt. sive enim universum in unum sit redactum, ut membra<note type="apparatus" n="7" target="#p1-7">sive-figuras (19) laudatur ab Av. p. 291 C sq. et Av. Fr. 57</note>
+            <lb n="8" xml:id="p1-8"/>in corpore humano et partes in plantae corpore in unitatem coalescunt,
+            <lb n="9" xml:id="p1-9"/>sive ex rebus sit compositum, quae se invicem tangant, ut
+            <lb n="10" xml:id="p1-10"/>domus et navis, sive coniunctum sit ex segregatis, ut exercitus et<note type="apparatus" n="10" target="#p1-10">segregatis] separatis et dispersis FCO</note>
+            <lb n="11" xml:id="p1-11"/>civitas: princeps omnium ipsius partium substantia est obtinetque
+            <lb n="12" xml:id="p1-12"/>eundem in universo locum, quem obtinet cor in animalium
+            <lb n="13" xml:id="p1-13"/>corpore. sin autem nullo horum modorum fuerit eius constitutio,<note type="apparatus" n="13" target="#p1-13">eius constitutio om. F Av. lat.</note>
+            <lb n="14" xml:id="p1-14"/>sed sicut in numero unum prius est, deinde duo, deinde tria, aut
+            <lb n="15" xml:id="p1-15"/>sicut in figuris rectarum linearum triangulus prior est, deinde
+            <lb n="16" xml:id="p1-16"/>quadrangulus: sic etiam substantia invenitur prima, deinde<note type="apparatus" n="16" target="#p1-16">etiam incertum</note>
+            <lb n="17" xml:id="p1-17"/>qualitas et quantitas et reliqua. nam substantia omnibus iis, quae<note type="apparatus" n="17" target="#p1-17">et] tum F Aristotelem imitatus; quantitas (et) qualitas Av. lat. F inverso ordine</note>
+            <lb n="18" xml:id="p1-18"/>subsequuntur, antecedit, ut unitas ceteros numeros et triangulus ceteras
+            <lb n="19" xml:id="p1-19"/>praecedit figuras. non enim omnia genera una et eadem ratione entia
+            <lb n="20" xml:id="p1-20"/>dicuntur; sed inter illa dignior est hoc nomine substantia, cetera<note type="apparatus" n="20" target="#p1-20">cetera] fort. τἆλλα Arist. 22</note>
+            <lb n="21" xml:id="p1-21"/>autem esse dicimus, propterea quod substantiae insunt; eius namque
+            <lb n="22" xml:id="p1-22"/>aut quantitates sunt aut qualitates aut motus aut similia ac
+            <lb n="23" xml:id="p1-23"/>entitatem participant, quia ad substantiam referuntur. porro si alia
+            <lb n="24" xml:id="p1-24"/>genera dictionibus, quibus esse significatur, nuncupamus, nemo miretur,
+            <lb n="25" xml:id="p1-25"/>cum nos illas dictiones 〈re vera〉 de substantia solum adhibeamus.
+            <lb n="26" xml:id="p1-26"/>e.g. cum dicimus ‘hoc lignum album est’, illud ‘album est’ esse quidem
+            <lb n="27" xml:id="p1-27"/>significat, sed verbum non albedini, sed ligno ipsi adaptatur. et<note type="apparatus" n="27-28" target="#p1-27 #p1-28">et pari modo] fort. ἧ καὶ Arist. 22</note>
+            <lb n="28" xml:id="p1-28"/>pari modo cognata his adhibemus, cum negamus quaedam
+          </p>
+          <pb n="2" facs="https://archive.org/download/commentariaina05pt46akaduoft/page/n459.jpg"/>
+          <p>
+            <lb n="1" xml:id="p2-0"/>accidentia, immo vero cum affirmamus. adhibemus enim talia<note type="apparatus" n="1" target="#p2-0">adhibemus—rectum (3) om. F</note>
+            <lb n="2" xml:id="p2-1"/>e. g. de eo, quod non est album, dicendo ‘hoc est non-album’ et de eo,
+            <lb n="3" xml:id="p2-2"/>quod non est rectum, dicendo ‘hoc est non-rectum’. sicut autem cum
+            <lb n="4" xml:id="p2-3"/>dicimus ‘lignum est non-rectum’, illud non-rectum ligno ipsi adscribitur,
+            <lb n="5" xml:id="p2-4"/>ita cum lignum rectum esse dicimus, hoc esse de ligno tantum<note type="apparatus" n="5" target="#p2-4">ita—adhibemus (6) om. C</note>
+            <lb n="6" xml:id="p2-5"/>adhibemus. nam impossibile est accidentia ulla vel cogitatione a<note type="apparatus" n="6 et 11" target="#p2-5 #p2-10">nam] fort. et 11 pereunt] permutantur BF</note>
+            <lb n="7" xml:id="p2-6"/>substantia separari, eo minus re ipsa, cum tamen substantia ab universitate
+            <lb n="8" xml:id="p2-7"/>ceterorum generum segregari possit; non quod sensibilis
+            <lb n="9" xml:id="p2-8"/>substantia ullo pacto prorsus ab accidentibus seiuncta sit, sed substantia
+            <lb n="10" xml:id="p2-9"/>una et eadem numero manet, accidentibus minime iisdem
+            <lb n="11" xml:id="p2-10"/>numero manentibus; quin immo pereunt et adventant alternatim,
+            <lb n="12" xml:id="p2-11"/>oriuntur alia et alia intereunt. huius modi sunt quantitates, qualitates,
+            <lb n="13" xml:id="p2-12"/>actiones, passiones, loca, tempora hisque generibus finitima,
+            <lb n="14" xml:id="p2-13"/>quorum tamen omnium generum <milestone type="alt-edition" unit="folio" ed="Finzi 1558" n="2"/> initium, fundamentum, elementum
+            <lb n="15" xml:id="p2-14"/>substantia est.
+            <lb n="16" xml:id="p2-15"/>Huius dicti veritatem veteres quoque testantur. eorum enim, quae
+            <lb n="17" xml:id="p2-16"/>sunt, principia et fundamenta et elementa quaerentes substantiae
+            <lb n="18" xml:id="p2-17"/>principia et initia indagantur, non qualitatum, quantitatum
+            <lb n="19" xml:id="p2-18"/>aliorumque huiuscemodi. ex quo iam perspicuum fit discrimen inter
+            <lb n="20" xml:id="p2-19"/>has duas quaestiones, i. e. inter quaestionem de generibus entium, quot
+            <lb n="21" xml:id="p2-20"/>sint, et quaestionem, quot sint initia entium. nam substantia tantum
+            <lb n="22" xml:id="p2-21"/>initia habet et cuiusque substantiae initia quaeruntur, quatenus est
+            <lb n="23" xml:id="p2-22"/>una numero; genera vero in mente tantum existunt perceptis
+            <lb n="24" xml:id="p2-23"/>singularibus in ea repositis, quorum unumquodque est sicut aliud.
+            <lb n="25" xml:id="p2-24"/>qui igitur hac aetate sunt, quippe qui sint in disserendi<note type="apparatus" n="25" target="#p2-24">qui—sunt] isti autem AB</note>
+            <lb n="26" xml:id="p2-25"/>facultate exercitati, universalibus tribuendam substantiae
+            <lb n="27" xml:id="p2-26"/>dignitatem magis quam singularibus dicunt, immo universalia
+            <lb n="28" xml:id="p2-27"/>quasi principia singularium ponunt; nam hominem universalem
+            <lb n="29" xml:id="p2-28"/>principium dicunt Socratis et Platonis et equum universalem huius
+            <lb n="30" xml:id="p2-29"/>et illius equi. antiquiores vero magis sensum sectabantur
+            <lb n="31" xml:id="p2-30"/>— philosophia namque tunc temporis proxime orta fuerat — et singularia
+            <lb n="32" xml:id="p2-31"/>digniora substantiae principia esse putabant. idcirco cum
+            <lb n="33" xml:id="p2-32"/>terram, ignem, aquam, aerem initium substantiae dicerent, non
+            <lb n="34" xml:id="p2-33"/>tamen terram universalem aut ignem universalem aut alia universalia
+            <lb n="35" xml:id="p2-34"/>elementa esse aiebant eorum, quae sunt, sed ne corpus
+            <lb n="36" xml:id="p2-35"/>quidem commune huius terrae, huius ignis, huius aquae, huius
+            <lb n="37" xml:id="p2-36"/>aeris elementum esse asseverabant. saepius vero utra nam harum
+            <lb n="38" xml:id="p2-37"/>sectarum rectius sentiat, disputavimus: eane quae universalia
+            <lb n="39" xml:id="p2-38"/>ponit priora, an quae particularia. sed eorum opiniones quamvis
+            <lb n="40" xml:id="p2-39"/>refutaverimus (??), nihil tamen prohibet nos de hoc edisserere.<note type="apparatus" n="40" target="#p2-39">refutaverimus CF: bene consideraverimus ABD; fort. vertendum: (opiniones) cum bene consideraverimus, nemo prohibet de hoc] scilicet de substantia</note>
+          </p>
+          <pb n="3" facs="https://archive.org/download/commentariaina05pt46akaduoft/page/n460.jpg"/>
+          <p>
+            <lb n="1" xml:id="p3-0"/>nunc vero iam expresse meminimus inquirentem principia eorum,<note type="apparatus" n="1" target="#p3-0">nunc om. AD</note>
+            <lb n="2" xml:id="p3-1"/>quae sunt, necessario principia substantiae inquirere.
+            <lb n="3" xml:id="p3-2"/>Substantiae autem universae sunt tres, quarum duas omnes<note type="apparatus" n="3" target="#p3-2">quarum et sq.] dictio ἣν πάντες ὁμολογοῦσιν ut in priore Alexandri interpretatione ad utrumque pertinet rerum sensibilium genus</note>
+            <lb n="4" xml:id="p3-3"/>homines fatentur — quoniam sensibiles sunt, subiectae sensui
+            <lb n="5" xml:id="p3-4"/>visus — harum altera est perpetua, altera mutabilis. perpetua<note type="apparatus" n="5" target="#p3-4">altera (alt.)—est (6) om. F: perpet. (alt.) — est om. C quoque: ambo legunt substantia nimirum corporum caelestium post perpetua (pr.)</note>
+            <lb n="6" xml:id="p3-5"/>autem est substantia corporum caelestium, corruptibilis vero<note type="apparatus" n="6" target="#p3-5">corruptibilis vero] alia corr. et est F</note>
+            <lb n="7" xml:id="p3-6"/>substantia humi degentium, plantarum inquam et animalium.
+            <lb n="8" xml:id="p3-7"/>atque huius tantum substantiae elementa et fundamenta in<note type="apparatus" n="8" target="#p3-7">huius et sq.] ἧς ἀνάγκη τὰ στοιχεῖα λαβεῖν ad genus mutabile tantum referri videtur</note>
+            <lb n="9" xml:id="p3-8"/>praecedentibus sermonibus sumuntur. palam est autem ex multis
+            <lb n="10" xml:id="p3-9"/>constare, nempe ex igne, terra et duobus reliquis et ex aliis praeterea
+            <lb n="11" xml:id="p3-10"/>cum simplicioribus tum numero paucioribus, aut saltem ex una re<note type="apparatus" n="11" target="#p3-10">saltem AF: (ex una re) simplicissima BC</note>
+            <lb n="12" xml:id="p3-11"/>tantum, quae quandoque extenditur et est mollis, quandoque vero concrescit
+            <lb n="13" xml:id="p3-12"/>et induratur. atque hae quidem sunt duae substantiae ex<note type="apparatus" n="13" target="#p3-12">ex—existit (14) om. F</note>
+            <lb n="14" xml:id="p3-13"/>illis tribus, praeter quas nulla substantia existit. tertia autem substantia
+            <lb n="15" xml:id="p3-14"/>immobilis est, aeterna et sempiterna omnisque mutationis expers.
+            <lb n="16" xml:id="p3-15"/>neque enim mutatur ut ea, quae in terris sunt, plantae inquam et
+            <lb n="17" xml:id="p3-16"/>animalia, quae vel ex universa sui natura exeunt et corrumpuntur,
+            <lb n="18" xml:id="p3-17"/>neque mutationem localem subit, quam solam corpora haec cum
+            <lb n="19" xml:id="p3-18"/>caelestibus communem habent. nam quamvis corpora caelestia
+            <lb n="20" xml:id="p3-19"/>variis temporibus nequeant dispositionibus suis mutari, attamen non<note type="apparatus" n="20" target="#p3-19">dispositionibus suis] forma et specie sua F</note>
+            <lb n="21" xml:id="p3-20"/>dedecet ea diversis temporibus diversos variare locos, et super hoc
+            <lb n="22" xml:id="p3-21"/>aedificata est naturae facultas; at substantia, quae immobilis est et
+            <lb n="23" xml:id="p3-22"/>cui nihil miscetur corporei, immutabilis est omnino. quapropter
+            <lb n="24" xml:id="p3-23"/>separata esse dicitur a sensibili substantia. atqui certe non loco;
+            <lb n="25" xml:id="p3-24"/>nam falsum est dicere loco separari substantiam locum penitus non
+            <lb n="26" xml:id="p3-25"/>habentem et ab extremitatibus corporum non ambitam, quibus
+            <lb n="27" xml:id="p3-26"/>ambiuntur omnia, quae loco continentur; sed a sensibili separatam
+            <lb n="28" xml:id="p3-27"/>dicentes nihil nisi quandam inter eas diversitatem ostendimus.
+            <lb n="29" xml:id="p3-28"/>inspicientes enim unam earum immobilem atque immutabilem penitus<note type="apparatus" n="29" target="#p3-28">atque immutabilem om. AF</note>
+            <lb n="30" xml:id="p3-29"/>esse nec ab alio nec a se ipsa omnino mutari, postmodum<note type="apparatus" n="30" target="#p3-29">nec—mutari om. A</note>
+            <lb n="31" xml:id="p3-30"/>invenientes haec omnia sensibili substantiae alio et alio modo inesse:
+            <lb n="32" xml:id="p3-31"/>iure et merito a sensibili substantia separatam esse intellegibilem
+            <lb n="33" xml:id="p3-32"/>asserimus, adeo ut nihil ipsis commune sit, neque quod ad naturam
+            <lb n="34" xml:id="p3-33"/>neque quod ad novationem ullam pertineat. de hac igitur prima
+            <lb n="35" xml:id="p3-34"/>et immobili substantia hoc sermone tractaturi sumus et, quae de ea
+            <lb n="36" xml:id="p3-35"/>opinati fuerint antiqui, narraturi. nam alii dividebant <milestone type="alt-edition" unit="folio" ed="Finzi 1558" n="3"/> hanc primam<note type="apparatus" n="36" target="#p3-35">nam] ad verbum: quae autem illi sunt opinati, haec sunt</note>
+          </p>
+          <pb n="4" facs="https://archive.org/download/commentariaina05pt46akaduoft/page/n461.jpg"/>
+          <p>
+            <lb n="1" xml:id="p4-0"/>substantiam in duas partes, alii unam statuebant naturam.
+            <lb n="2" xml:id="p4-1"/>dividentes ponebant formas dimensionesque mathematicas
+            <lb n="3" xml:id="p4-2"/>priores substantias quam sensibiles, et illas quidem harum initia;
+            <lb n="4" xml:id="p4-3"/>dicentes vero intellegibilem substantiam esse unam, mathematicas<note type="apparatus" n="4" target="#p4-3">dicentes codd. F; at ponebat (5) codd.</note>
+            <lb n="5" xml:id="p4-4"/>dimensiones ipsas esse substantias ponebant formamque
+            <lb n="6" xml:id="p4-5"/>reiciebant. porro sensibilis substantia naturali scientia indiget;<note type="apparatus" n="6" target="#p4-5">reiciebant F; ABD corrupti</note>
+            <lb n="7" xml:id="p4-6"/>haec enim substantia ex motu omnino non evadit; altera vero<note type="apparatus" n="7" target="#p4-6">omnino] secundum omnes eius partes F</note>
+            <lb n="8" xml:id="p4-7"/>substantia ad aliam scientiam eamque nobiliorem quam sit scientia
+            <lb n="9" xml:id="p4-8"/>naturalis spectare videtur, cum nihil sit commune ipsis neque in generatione<note type="apparatus" n="9" target="#p4-8">cum nihil . . nec (10)] cf. Alex. 671,15 ἒπειδὴ οὐδαμῶς κατ’ οὐδὲν ἡ αἰσθητὴ οὐσία κοινωνεῖ τῇ νοητῇ, οὐδὲ ἔστι τις αὐταῖς ἀρχὴ κοινή</note>
+            <lb n="10" xml:id="p4-9"/>ulla neque in loco neque in augmento neque in decremento nec
+            <lb n="11" xml:id="p4-10"/>commune principium habeant, a quo producantur. nam prior
+            <lb n="12" xml:id="p4-11"/>nullum habet principium, secundae vero principium est ipsa substantia
+            <lb n="13" xml:id="p4-12"/>prima. neque eadem cognitione apprehenduntur; altera
+            <lb n="14" xml:id="p4-13"/>enim sensibilis est, altera intellegibilis. rursus immutabilis immobilisque
+            <lb n="15" xml:id="p4-14"/>substantia natura prior est mutabili substantia, quae
+            <lb n="16" xml:id="p4-15"/>perinde atque res labiles fluit. at quia ea, quae insunt nobis, maxima
+            <lb n="17" xml:id="p4-16"/>ex parte a sensibili substantia terminantur, ideo prius de ea loqui
+            <lb n="18" xml:id="p4-17"/>consuevimus; finitima enim nobis est et quam simillima nostri.
+            <lb n="19" xml:id="p4-18"/>Et de ea in iis, quae de natura sunt, amplissime tradidimus<note type="apparatus" n="19" target="#p4-18">de natura] lib. A cap. 5 p. 188 a</note>
+            <lb n="20" xml:id="p4-19"/>et declaravimus nullam sensibilem substantiam ex mutatione evadere
+            <lb n="21" xml:id="p4-20"/>posse mutationemque ex contrariis fieri; sed nullam
+            <lb n="22" xml:id="p4-21"/>mutationem ex omnibus contrariis, sed ex similibus tantum ac
+            <lb n="23" xml:id="p4-22"/>proximis. nam fit album ex non-albo, non tamen ex omni nonalbo,
+            <lb n="24" xml:id="p4-23"/>non enim ex voce, tametsi vox non-alba sit, sed ex nigro
+          </p>
+        </div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+      </div>
+    </body>
+  </text>
+</TEI>

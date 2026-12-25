@@ -1,0 +1,17 @@
+sources:
+  gallicorpora-manuscripts:
+    # kind: machine-postured — kind_map.yml folds each manuscript's title (metadata "works",
+    # the BnF catalogue's title in the TEI header).
+    lect: {posture: dates, note: "each manuscript's catalogue date dates the language of the copy
+        (the cremma-medieval rule over the registry's 1330 seam): fr. 1376 (1285–1315) fro, the
+        other nine dated ones frm; fr. 185, undated, rides frm — the language the set's own
+        htr-united.yml names. Regional scriptae are not told apart, declared coarse"}
+    dating: {posture: dated, note: "10 of 11: the TEI header's sourceDesc/bibl/date, the BnF
+        catalogue's (1401-1500, 1285-1315, 1399-1402, 1501-1600 …; :structured lane, no class);
+        fr. 185's catalogue record was not found by the project's harvester — undated, never the
+        set's century"}
+    places: {posture: unplaced, note: "no origin is stated: the headers' place fields read 'not
+        found'; the holding library (BnF, Paris) rides repository/holding_place — metadata only"}
+    script: {posture: implied, note: "Latin script in Gothic bastarda and book hands, transcribed
+        graphemically by hand (CREMMALAB norms): abbreviations kept as signs, u/v and i/j not
+        distinguished"}

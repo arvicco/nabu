@@ -678,17 +678,28 @@ module Nabu
         end
 
         searcher = Nabu::Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
-        hits = searcher.run(result.form, lang: result.language, limit: limit, sort: :date)
+        hits = searcher.run(result.form, lang: earliest_language(result), limit: limit, sort: :date)
         say "  earliest #{hits.size} attesting #{hits.size == 1 ? 'passage' : 'passages'}, oldest first:"
         hits.each do |hit|
           tier = hit.tier == "gold" ? "" : " [#{hit.tier}]"
           say "  #{hit.urn}#{" [#{hit.language}]" if hit.language}#{tier}  #{earliest_date(hit.date)}  " \
               "#{hit.lemma} → #{hit.surface_forms}"
-          say "    #{display_text(truncate_line(hit.text), hit.language)}"
+          say "    #{display_snippet(Nabu::Query::LemmaSnippet.render(hit.text, hit.surface_forms), hit.language)}"
         end
         print_earliest_footer(hits, searcher.undated_count)
       ensure
         fulltext&.disconnect
+      end
+
+      # The language the earliest passages keep to: the asked one, else —
+      # when the typed script decided the card (Query::LemmaKeyScope: a
+      # Tibetan-script lemma is a Tibetan word) and the card holds one
+      # language — that language, so the passages match the card.
+      def earliest_language(result)
+        return result.language if result.language
+        return nil unless Nabu::Query::LemmaKeyScope.languages(result.form)
+
+        result.languages.first if result.languages.one?
       end
 
       def earliest_date(date)

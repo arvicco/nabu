@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: epigraphy
   origin: hand-tuned
-  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc ecg edb edcs edh edr elephantine etrulab extrabiblical ig-cyprus iip ircyr irt isicily itant kyprianos latinnow lexlep lexlep-words linear-a-accounting memis meroitic-griffith nabu-places neopunic-jongeling nrich-geumseokmun obi-burmese ociana ogham open-etruscan papygreek papyri-ddbdp paramara pathyris-topography pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tlhdig trismegistos trismegistos-geo ucd usep wiktionary-phn wiktionary-xpu"
+  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc ecg edb edcs edh edr elephantine etrulab extrabiblical ig-cyprus iip ircyr irt isicily itant kyprianos latinnow lexlep lexlep-words linear-a-accounting memis meroitic-griffith nabu-places neopunic-jongeling nrich-geumseokmun obi-burmese ociana ogham open-etruscan papygreek papyri-ddbdp papyri-wl paramara pathyris-topography pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tlhdig trismegistos trismegistos-geo ucd usep wiktionary-phn wiktionary-xpu"
 ---
 
 # The Papyrologist-Epigraphist — the `epigraphy` desk
@@ -67,6 +67,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `open-etruscan` | OpenEtruscan — Etruscan Machine Learning Corpus (Zenodo 20075836) | attribution |
 | `papygreek` | PapyGreek Treebanks — Greek documentary papyri (orig and reg layers) | attribution |
 | `papyri-ddbdp` | Papyri.info — Duke Databank of Documentary Papyri + Digital Corpus of Literary Papyri | attribution |
+| `papyri-wl` | Papyri-Wörterlisten (D. Hagedorn and K. Maresch, Cologne) — Greek and Latin word lists of the documentary papyri | attribution |
 | `paramara` | Paramāra epigraphy — the Siddham network's Zenodo community (PennGlobal PMR texts) | attribution |
 | `pathyris-topography` | Pathyris Topography Database — quarters, streets and houses of Ptolemaic Pathyris in Greek and Demotic documents | attribution |
 | `pgp-geniza` | Princeton Geniza Project — documentary Geniza editions and translations (pgp-metadata) | nc |

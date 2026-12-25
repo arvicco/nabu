@@ -22,7 +22,8 @@ module Nabu
     # - else "not attested".
     # Witnesses (papyri, tablets) cite their own lines, not the work's, and
     # are not aligned. Single citations only; a range over a held work is a
-    # caller error for now.
+    # caller error for now, and a hyphenated citation that is neither held
+    # nor a range of two citations is no such passage.
     class WorkAlign
       Error = Align::Error
 
@@ -44,18 +45,35 @@ module Nabu
         target, cite = resolve(ref.to_s.strip, work)
         return nil if target.nil?
 
-        if cite.include?("-")
-          raise Error, "#{target.title} #{cite}: a citation range over a held work is not supported — " \
-                       "give one citation"
-        end
-
         holdings = @works.holdings(target.id).reject { |holding| holding.role == "witness" }
+        refuse_hyphen!(target, cite, holdings) if cite.include?("-") && !held_citation?(holdings, cite)
+
         label = "#{target.title} #{cite}"
         Align::Result.new(work: target.key, title: "#{target.title} (#{target.key})", ref: label,
                           witnesses: columns(holdings, cite, label))
       end
 
       private
+
+      # A hyphen in a citation no holding carries is either a range of two
+      # citations (not supported over a held work) or no citation at all:
+      # the work has no such passage ("999-").
+      def refuse_hyphen!(target, cite, holdings)
+        ends = cite.split("-", -1)
+        if ends.size == 2 && ends.all? { |part| part.match?(CITATION) }
+          raise Error, "#{target.title} #{cite}: a citation range over a held work is not supported — " \
+                       "give one citation"
+        end
+
+        raise Error, "#{target.title} #{cite}: no such passage — no holding of the work " \
+                     "(#{holdings.map(&:urn).join(', ')}) carries that citation"
+      end
+
+      # A citation that itself carries a hyphen ("1.5-6") and is held.
+      def held_citation?(holdings, cite)
+        urns = holdings.map { |holding| "#{holding.urn}:#{cite}" }
+        @catalog[:passages].where(urn: urns, withdrawn: false).any?
+      end
 
       def resolve(ref, work)
         return pivot(ref) if ref.start_with?("urn:") && work.nil?

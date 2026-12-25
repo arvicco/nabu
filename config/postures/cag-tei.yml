@@ -1,0 +1,18 @@
+sources:
+  cag-tei:
+    # kind machine-postured — kind_map.yml source_kind scholarly/commentary.
+    lect: {posture: dates, note: "grc (57 documents) and lat (the two Latin versions of
+        Themistius); the grc documents stage by the date band from their attributed
+        composition era — Aspasius, Alexander and Porphyry grc:koi, the late antique and
+        Byzantine commentators grc:byz; the seven anonymous or pseudepigraphic works whose
+        date the handbooks leave open stay bare grc. 75 Latin lines inside Greek files
+        (Moerbeke's Latin in Simplicius on De caelo, Latin titles) are passage-language lat"}
+    dating: {posture: partial, note: "52 of 59 documents carry the commentator's attributed
+        composition era (class composition, the adapter's ERAS table read from the standard
+        handbooks; the two Latin versions their sixteenth-century printing, class edition);
+        7 anonymous or pseudepigraphic works stay undated. The Berlin edition's year rides
+        metadata edition_year only. :structured"}
+    places: {posture: unplaced, note: "the files name only the printing of the Berlin
+        edition (Reimer) and the scans; no place of composition is carried"}
+    script: {posture: implied, note: "polytonic Greek and Latin as printed, NFC; numeral
+        signs as U+02B9"}

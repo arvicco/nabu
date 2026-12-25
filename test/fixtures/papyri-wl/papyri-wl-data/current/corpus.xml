@@ -1,0 +1,57 @@
+<teiCorpus xmlns="http://www.tei-c.org/ns/1.0"
+           xmlns:ckbk="http://www.oreilly.com/xsltckbk"
+           xmlns:pwl="http://papyri.uni-koeln.de/papyri-woerterlisten"
+           xmlns:xi="http://www.w3.org/2001/XInclude">
+   <teiHeader type="text" xml:lang="de">
+      <fileDesc>
+         <titleStmt>
+            <title>Papyri-Wörterlisten</title>
+            <respStmt>
+               <resp>kompiliert von</resp>
+               <name>
+                  <persName>Dieter Hagedorn†</persName> und <persName>Klaus Maresch</persName>
+               </name>
+            </respStmt>
+         </titleStmt>
+         <editionStmt>
+            <edition n="v28">
+               <name>28. Version</name>
+               <date>11.12.2025</date>
+            </edition>
+         </editionStmt>
+         <publicationStmt>
+            <publisher>Universität zu Köln, Klaus Maresch</publisher>
+            <pubPlace>Köln</pubPlace>
+            <date when="2026-11-20">20. November 2026</date>
+            <availability>
+               <licence target="https://creativecommons.org/licenses/by/4.0/"
+                        notBefore="2017-01-01">
+                  <p>Dieses Dokument wurde unter der <ref type="license" target="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 Unported-Lizenz (CC BY 4.0)</ref> veröffentlicht.</p>
+                  <p>Die Lizenz wurde per 1. Januar 2017 hinzugefügt.</p>
+               </licence>
+            </availability>
+         </publicationStmt>
+      </fileDesc>
+   </teiHeader>
+   <xi:include href="grc/general/wl-grc-00001.xml"/>
+   <xi:include href="grc/general/wl-grc-00010.xml"/>
+   <xi:include href="grc/general/wl-grc-00018.xml"/>
+   <xi:include href="grc/general/wl-grc-00047.xml"/>
+   <xi:include href="grc/general/wl-grc-00050.xml"/>
+   <xi:include href="grc/general/wl-grc-00652.xml"/>
+   <xi:include href="grc/general/wl-grc-00959.xml"/>
+   <xi:include href="grc/general/wl-grc-03177.xml"/>
+   <xi:include href="grc/general/wl-grc-11842.xml"/>
+   <xi:include href="grc/geography/wl-grc-13003.xml"/>
+   <xi:include href="grc/monthsDays/wl-grc-16741.xml"/>
+   <xi:include href="grc/persons/wl-grc-21565.xml"/>
+   <xi:include href="grc/persons/wl-grc-29313.xml"/>
+   <xi:include href="grc/religion/wl-grc-29333.xml"/>
+   <xi:include href="grc/general/wl-grc-35712.xml"/>
+   <xi:include href="la/monthsDays/wl-la-00002.xml"/>
+   <xi:include href="la/persons/wl-la-00023.xml"/>
+   <xi:include href="la/geography/wl-la-00616.xml"/>
+   <xi:include href="la/religion/wl-la-00672.xml"/>
+   <xi:include href="la/general/wl-la-00767.xml"/>
+   <xi:include href="la/general/wl-la-01953.xml"/>
+</teiCorpus>

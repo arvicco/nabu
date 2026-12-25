@@ -107,3 +107,16 @@ records still follow their own main record.
 | L 101471 (+ H3A 101472) / L 101473 | an entry whose only citation is an entry-opening `ib.` right after another entry's `MBh.` |
 | L 150479 √bhāṣ (genuineroot) + H2 150480, 150481 (+ A 150482-3, B 150484), H3 150484.1, H2 150485, then H1 2. bhāṣ L 150550 | MW's printed root family (H2 derivatives under the H1 root until the next H1); the phw tie whose parent record (L 150484, an H2B gender block) is a CONTINUATION of entry 150481 |
 | L 182753 √lī (genuineroot) + H2 L 182789 | the root the prefixed verb resolves to, with one printed derivative |
+
+## `gloss-slice.xml` — the leading-note gloss slice (1 record)
+
+A fourth separate slice (not named `mw.xml`, so `discover` never picks it up)
+cut 2026-12-25 from the same upstream `xml/mw.xml` (sha256 `1e1932ce…7558b9`,
+inside the zip canonical holds): the upstream frame lines 1-4 and the closing
+`</mw>`, plus one record line, byte-verbatim (upstream line 109388).
+
+Recipe: `unzip -p mwxml.zip xml/mw.xml > mw.xml; { sed -n 1,4p mw.xml; sed -n 109388p mw.xml; tail -1 mw.xml; } > gloss-slice.xml`
+
+| Record | Why |
+|---|---|
+| L 99903 1. dharma | the leading grammatical note carries a citation inside it ("(rarely n. g. ardharcādi; the older form of the `<ls>RV.</ls>` is dharman, q.v.)"): the citation inside the open note must not cut the gloss, which is the first sense after the note |

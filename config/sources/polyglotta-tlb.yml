@@ -1,0 +1,19 @@
+polyglotta-tlb:   # 02-sources row 755
+  adapter: Nabu::Adapters::PolyglottaTlb
+  adopted: "2026-12-25"
+  axes: [buddhist, indic, tibetan, sinitic]
+  siblings: ["-[a-z]{3}[0-9]+"]  # stems are v<vid> (digits only), so the version tail
+                                 # (-san1, -xct2, -lzh7, -oui1 …) is the only "-" run:
+                                 # show --parallel pairs a text's versions by sentence number.
+  index_policy: inline   # inline because: one slice of 96 requests, a complete corpus loaded at its end
+  wired: true   # first sync verified 2026-12-25: 238 documents / 134,739 passages from 92 of 95 texts (three answered a server error upstream and are asked again at the next sync)
+  # The Thesaurus Literaturae Buddhicae of the Bibliotheca Polyglotta
+  # (polyglotta.uio.no, University of Oslo, ed. Jens Braarvig): Buddhist texts
+  # aligned sentence by sentence in Sanskrit, Tibetan, Chinese (and Uyghur),
+  # one full-text page per text. Document = one version (a column), passage =
+  # one sentence keyed by the number the versions share. English, French …
+  # columns are modern and left out; "San rec" reconstructions and Comments
+  # columns skip by rule. Terms on the library page: "Any fair use of the texts
+  # is allowed under general Open Access conditions" (copyright Jens Braarvig
+  # and the Norwegian Institute of Philology) → attribution.
+  sync_policy: manual

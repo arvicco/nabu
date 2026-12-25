@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: classical
   origin: hand-tuned
-  sources: "abbott-smith aio analecta-hymnica ashli bailly cgpg cllg-freed cllg-sc comma corpus-corporum corpus-thomisticum croala csel damos dbbe dbbe-gold dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius etrulab first1k-greek formulae-open georges glaux glossga glt htromance-latin hypotactic ig-cyprus ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila linear-a-accounting matenagirk mqdq noscemus openmgh papygreek pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla stepbible-lexicons suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
+  sources: "abbott-smith aio analecta-hymnica ashli bailly cag-tei capitularia cgpg ciham-liber cllg-freed cllg-sc comma corpus-corporum corpus-thomisticum cremma-medii-aevi croala csel damos dbbe dbbe-gold dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius etrulab first1k-greek formulae-open georges glaux glossga glt htromance-latin hypotactic ig-cyprus ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila linear-a-accounting matenagirk mqdq noscemus openmgh papygreek papyri-wl pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla stepbible-lexicons suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
 ---
 
 # The Classicist — the `classical` desk
@@ -28,12 +28,16 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `analecta-hymnica` | Analecta Hymnica Medii Aevi, Bd. 1–55 (Dreves, Blume, Bannister; archive.org scans, uncorrected OCR) | open |
 | `ashli` | AshLI — Ashmolean Latin Inscriptions (Alison E. Cooley, University of Warwick) | attribution |
 | `bailly` | Bailly, Dictionnaire grec-français (Bailly 2020, Gréco et al.) — latin-dict StarDict build | nc |
+| `cag-tei` | CAG-TEI — the Commentaria in Aristotelem Graeca in TEI (Nagoya University / Humanitext) | attribution |
+| `capitularia` | Capitularia — the edition of the Frankish capitularies (Cologne): the Boretius–Krause text and the manuscript transcriptions | nc |
 | `cgpg` | CGPG — Calfa/GREgORI Patrologia Graeca (OCR, lemmatized) | attribution |
+| `ciham-liber` | CIHAM-HTR Liber — Bersuire's French Livy and Trevet's commentary, manuscript transcriptions, 14th–15th c. | attribution |
 | `cllg-freed` | CLLG Freed Corpus (Inria) — the TLG canon as TEI | attribution |
 | `cllg-sc` | CLLG Sources Chrétiennes (Inria) — Greek and Latin patristic editions | attribution |
 | `comma` | CoMMA — HTR of medieval Latin and Old French manuscripts (declared sample) | attribution |
 | `corpus-corporum` | Corpus Córporum — Patrologia Latina (mlat.uzh.ch, Univ. of Zurich) | nc |
 | `corpus-thomisticum` | Corpus Thomisticum — the complete works of Thomas Aquinas (Enrique Alarcón's edition) | research_private |
+| `cremma-medii-aevi` | CREMMA Medii Aevi — Latin manuscript transcriptions, 12th–16th c. | attribution |
 | `croala` | Croatiae auctores Latini — CroALa (Jovanović, ed.) | attribution |
 | `csel` | Open Greek and Latin — Corpus Scriptorum Ecclesiasticorum Latinorum (CSEL) | attribution |
 | `damos` | DĀMOS — Database of Mycenaean at Oslo (the Linear B corpus) | nc |
@@ -73,6 +77,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `noscemus` | NOSCEMUS Digital Sourcebook — early modern scientific Latin (Transkribus HTR) | attribution |
 | `openmgh` | openMGH — Monumenta Germaniae Historica editions (MGH / BSB, digital MGH) | attribution |
 | `papygreek` | PapyGreek Treebanks — Greek documentary papyri (orig and reg layers) | attribution |
+| `papyri-wl` | Papyri-Wörterlisten (D. Hagedorn and K. Maresch, Cologne) — Greek and Latin word lists of the documentary papyri | attribution |
 | `pdlrefwk` | Perseus reference works — Middle Liddell + Smith's Antiquities, Geography and Biography | attribution |
 | `pedecerto` | Pedecerto — Digital Latin Metre (Udine/Ca' Foscari): hexameter + verse scansions | nc |
 | `perseus-greek` | Perseus Digital Library — canonical Greek literature | attribution |

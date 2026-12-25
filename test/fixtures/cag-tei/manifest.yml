@@ -1,0 +1,30 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: cag-tei
+adapter_test: null
+retrieved: "2026-12-25"
+files:
+  - path: LICENSE
+    url: https://raw.githubusercontent.com/iwatanaoyay7/cag-tei/523998adec6cfc398acce773c9eb1f176fbddbd5/LICENSE
+    whole: true
+    trim: none
+  - path: metadata/works.tsv
+    url: https://raw.githubusercontent.com/iwatanaoyay7/cag-tei/523998adec6cfc398acce773c9eb1f176fbddbd5/metadata/works.tsv
+    whole: false
+    trim: "the header row and the three rows of the fixture's files"
+  - path: provenance/cag-21-2-bracketed-folios-2026-12-03.tsv
+    url: https://raw.githubusercontent.com/iwatanaoyay7/cag-tei/523998adec6cfc398acce773c9eb1f176fbddbd5/provenance/cag-21-2-bracketed-folios-2026-12-03.tsv
+    whole: false
+    trim: "the header row and the first three rows (a rejected grain's specimen)"
+  - path: tei/tlg4026/tlg003/tlg4026.tlg003.humanitext-grc1.xml
+    url: https://raw.githubusercontent.com/iwatanaoyay7/cag-tei/523998adec6cfc398acce773c9eb1f176fbddbd5/tei/tlg4026/tlg003/tlg4026.tlg003.humanitext-grc1.xml
+    whole: false
+    trim: "nothing removed; re-serialized through Nokogiri (one byte longer)"
+  - path: tei/tlg2001/tlg044/tlg2001.tlg044.humanitext-lat1.xml
+    url: https://raw.githubusercontent.com/iwatanaoyay7/cag-tei/523998adec6cfc398acce773c9eb1f176fbddbd5/tei/tlg2001/tlg044/tlg2001.tlg044.humanitext-lat1.xml
+    whole: false
+    trim: "section divisions 2 onward removed (section 1, pages 1-4, and the head kept); re-serialized through Nokogiri"
+  - path: tei/tlg4034/tlg005/tlg4034.tlg005.humanitext-grc1.xml
+    url: https://raw.githubusercontent.com/iwatanaoyay7/cag-tei/523998adec6cfc398acce773c9eb1f176fbddbd5/tei/tlg4034/tlg005/tlg4034.tlg005.humanitext-grc1.xml
+    whole: false
+    trim: "lemma divisions 6 onward removed (lemmata 0-5, pages 135-146, kept); re-serialized through Nokogiri"

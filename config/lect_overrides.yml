@@ -66,6 +66,16 @@ sources:
     # liturgical register (lat/ecc) is not claimed — a refinement for a
     # ruling, not a transcription.
     lat: { lect: "lat:med", tier: approximation }
+  capitularia:
+    # The edition of the Frankish capitularies: royal decrees of 507 to the
+    # late ninth century and the manuscripts of the 8th–12th c. that carry
+    # them — the registry's lat:med node (the openmgh shape), transcribed
+    # from the edition's own scope. Tier APPROXIMATION: the Merovingian
+    # decrees of 507–596 (BK 1–9) fall before the stage band's 600, and 16
+    # witnesses are copies of the 15th–18th c. The row also keeps date-band
+    # inference off those late copy dates, which would stage the Carolingian
+    # text to lat:ren / lat:new.
+    lat: { lect: "lat:med", tier: approximation }
   vulgate:
     # Jerome — certain.
     lat: { lect: "lat:late/ecc", tier: certain }
@@ -180,6 +190,15 @@ sources:
     # The PapyGreek Treebanks: Greek documentary papyri and ostraca,
     # ca. 300 BCE–700 CE — the papyri-ddbdp reading of the same documents
     # (approximation: the late Roman and Byzantine tail is post-Koine).
+    grc: { lect: "grc:koi", tier: approximation }
+  papyri-wl:
+    # The Papyri-Wörterlisten's Greek shelf: the words and names of the
+    # indexes of documentary papyri and ostraca from Egypt, c. 300 BCE–
+    # 700 CE (the list's own about page) — the papyri-ddbdp reading
+    # (approximation: the late Roman and Byzantine tail is post-Koine; no
+    # entry dates itself). The Latin shelf keeps its bare lat anchor: the
+    # Latin papyri run from Augustus to the 7th c., across lat:cla and
+    # lat:late, with no per-entry date.
     grc: { lect: "grc:koi", tier: approximation }
   mtaac:
     # The MTAAC gold corpus: Sumerian texts "from the Ur III corpus" (its
@@ -1081,6 +1100,17 @@ sources:
     # translations keep their own codes. Tier certain: the source is the
     # variety's own named consumer.
     lzh: { lect: "zho/kanbun", tier: certain }
+  neopunic-jongeling:
+    # Jongeling's Neo-Punic inscriptions are by their own title and scope
+    # the Punic written after the fall of Carthage in the Neo-Punic script
+    # (the Handbook of Neo-Punic Inscriptions, 2008); the registry's
+    # xpu:neo stage [-146, 450] names this Handbook as its corpus. The
+    # pages carry no date, so no date band can reach them: this row
+    # transcribes the corpus's own definition onto the stage. The G-series
+    # Punic in Greek letters keeps its surface. The Libyan lines ride nxm,
+    # the registry's Numidian node, unchanged. Tier certain.
+    xpu: { lect: "xpu:neo", tier: certain }
+    xpu-Grek: { lect: "xpu:neo~grek", tier: certain }
 
 # ── The dictionary-SHELF grain (2026-12-25): per-shelf rows keyed by the
 # dictionary slug, for a source whose shelves of ONE code are different

@@ -1,0 +1,21 @@
+cremma-medii-aevi:   # 02-sources row 754
+  adapter: Nabu::Adapters::CremmaMediiAevi
+  adopted: "2026-12-25"
+  axes: [classical, romance]   # Latin manuscripts: the continuum's Latin side (the htromance-latin precedent)
+  wired: true   # first sync verified 2026-12-25: 21 documents / 6,811 passages
+  # EXPECT (dry parse of the full tree at main 29252596, 2026-12-25): 21 documents
+  # (the data registry's folders) / 6,811 passages over 120 pages — the README and
+  # htr-united.yml say 7,274 lines over 121 files, exact: 463 lines are empty
+  # (partly transcribed pages) and mint nothing; 1 page skipped by rule (layout
+  # only, Laur. Plut. 53.09 view 0397), 0 unrecognized. All lat, all dated
+  # (1100–1599), 13 with an origin. Sparse clone about 10 MB. Eyeball nabu show
+  # urn:nabu:cremma-medii-aevi:latin8236, probe nabu search
+  # "utraq posuit nunc in moetum" (→ …:laurentianuspluteus53-09:plut-53-09-0394.l3).
+  sync_policy: manual   # a training set, revised in releases
+  # CREMMA Medii Aevi (github.com/HTR-United/CREMMA-Medieval-LAT; Clérice,
+  # Vlachou-Efstathiou, Chagué, JOHD 2023, doi:10.5334/johd.97): hand-keyed graphemic
+  # transcriptions of 21 Latin manuscripts of the 12th–16th c. — medicine, classical
+  # poetry, scholastic theology, devotion. A sparse git clone of data-registry.csv
+  # (the manuscript table) and data/*/*.xml (ALTO v4) without images, .txt or the
+  # CI's .chocomufin.xml copies. Document = manuscript, passage = line. LICENCE:
+  # htr-united.yml "CC-BY 4.0" → attribution.

@@ -1,0 +1,19 @@
+gallicorpora-incunabula:   # 02-sources row 753
+  adapter: Nabu::Adapters::GallicorporaIncunabula
+  adopted: "2026-12-25"
+  axes: [romance]
+  wired: true   # first sync verified 2026-12-25: 13 documents / 7,607 passages
+  # EXPECT (dry parse of the full tree at main 6e050f91, 2026-12-25): 13 documents
+  # (the items with a TEI header) / 7,607 passages over 149 pages — the
+  # repository's htr-united.yml says 7,608 lines over 149 files, exact (1 empty
+  # line mints nothing); 0 skipped by rule, 0 unrecognized. All frm; 12 dated
+  # (1483–1525), 9 with a place of printing. Sparse clone about 15 MB. Eyeball nabu
+  # show urn:nabu:gallicorpora-incunabula:bpt6k8713143m, probe nabu search
+  # "Uicunques uouldra scauoir listoire des quatre" (→ …:bpt6k1521441j:bpt6k1521441j-f8.l4).
+  sync_policy: manual   # a training set, revised in releases
+  # Gallicorpora (github.com/Gallicorpora/HTR-incunable-15e-siecle): hand-keyed,
+  # graphemic transcriptions of thirteen French prints of the BnF, 1483–1525 (Vérard's
+  # Paris editions, Lyon, Tours, Nantes), aligned in eScriptorium. Same layout and
+  # cone as gallicorpora-manuscripts. Document = print, passage = line. LICENCE:
+  # LICENSE CC0 1.0, but htr-united.yml and every TEI header CC BY 4.0 → the
+  # stricter, attribution.

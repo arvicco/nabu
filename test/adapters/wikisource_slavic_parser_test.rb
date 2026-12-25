@@ -18,8 +18,8 @@ module Adapters
                  apparatus_headings: Nabu::Adapters::SlavicWikisource::APPARATUS_HEADINGS)
     end
 
-    def wikitext(slug, pageid)
-      path = File.join(Nabu::TestSupport.fixtures(slug), "pages", "#{pageid}.json")
+    def wikitext(slug, pageid, dir: "pages")
+      path = File.join(Nabu::TestSupport.fixtures(slug), dir, "#{pageid}.json")
       JSON.parse(File.read(path)).fetch("wikitext")
     end
 
@@ -74,6 +74,19 @@ module Adapters
       refute(result.passages.any?(&:verse))
       assert result.passages.first.text.start_with?("Zemlja ima dvojno gibanje")
       assert_equal "Venceslav Bril", result.header.fetch("avtor")
+    end
+
+    # MediaWiki opens a new block at every heading line; a page that writes
+    # an act heading, a stage direction and a scene heading with no blank
+    # line between them kept only the last heading for the whole block and
+    # merged the stage direction into the scene's first speech.
+    def test_a_heading_inside_a_block_opens_its_own_section
+      result = parser("naslov-mp").parse(wikitext("sl-wikisource", 31_452, dir: "parser-pages"))
+      by_text = result.passages.to_h { |p| [p.text, p.section] }
+      assert_equal "Drugo dejanje", by_text.fetch("(Ista oprava.)")
+      opening = result.passages.find { |p| p.text.start_with?("Vijola (sedi pri mizi") }
+      assert_equal "Prvi prizor.", opening&.section
+      assert_nil by_text.fetch("(Zavesa pade.)"), "the text above the first heading keeps no section"
     end
 
     def test_link_list_items_count_as_index_items

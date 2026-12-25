@@ -8,6 +8,7 @@ require_relative "../store/loan_index"
 require_relative "../tibetan_words"
 require_relative "../adapters/buckwalter"
 require_relative "catalog_join"
+require_relative "colonial_spelling"
 require_relative "lect_filter"
 require_relative "stored_snippet"
 require_relative "term_frequency"
@@ -743,11 +744,33 @@ module Nabu
       # query needs no variant: the shelf's form is already Arabic.
       def query_variants(query, lang:, source:, sources:)
         variants = Nabu::Normalize.query_forms(query.to_s, language: lang)
+        variants = colonial_variants(variants, query, lang: lang, source: source, sources: sources)
         return variants unless buckwalter_scope?(lang, source, sources)
 
         reading = Nabu::Normalize.search_form(Nabu::Adapters::Buckwalter.to_arabic(query.to_s),
                                               language: BUCKWALTER_LANGUAGE)
         reading.strip.empty? ? variants : (variants | [reading])
+      end
+
+      # The colonial-spelling readings (Query::ColonialSpelling), appended
+      # after the fold union and ONLY in their scopes: a search confined
+      # to the Parra-letter shelves (popolwuj, brinton; --lang quc/cak)
+      # also reads the standard letters as Ꜩ ꜯ ꜫ ꜭ; one confined to LANGAS
+      # (--lang qwc) also reads colonial Quechua spelling as the editors'
+      # transliteration, keeping only spellings the index holds.
+      def colonial_variants(variants, query, lang:, source:, sources:)
+        scope = { lang: lang, source: source, sources: sources }
+        if ColonialSpelling.parra_scope?(**scope)
+          variants |= ColonialSpelling.parra_forms(query).flat_map do |form|
+            Nabu::Normalize.query_forms(form, language: lang)
+          end
+        end
+        if ColonialSpelling.quechua_scope?(**scope)
+          variants |= ColonialSpelling.quechua_forms(query, frequencies: lambda { |terms|
+            @term_frequency.document_frequencies(terms) if @term_frequency.respond_to?(:document_frequencies)
+          })
+        end
+        variants
       end
 
       def buckwalter_scope?(lang, source, sources)

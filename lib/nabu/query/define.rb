@@ -12,6 +12,7 @@ require_relative "../facet_map"
 require_relative "language_aliases"
 require_relative "define_ranking"
 require_relative "form_tables"
+require_relative "gloss_mend"
 
 module Nabu
   module Query
@@ -389,7 +390,7 @@ module Nabu
         # limit: nil = every matching shelf (P34-r2 — the CLI fetches all and
         # caps at render so truncation can announce itself honestly).
         dataset = dataset.limit(limit) if limit
-        dataset.select(*entry_columns).all
+        dataset.select(*entry_columns).all.map { |row| row.merge(gloss: GlossMend.mend(row[:gloss], row[:body])) }
       end
 
       # The entry-facet filter: entries carrying a value under +facet+ whose
@@ -473,17 +474,34 @@ module Nabu
       end
 
       def gloss_rows(folded_keys, language)
-        @catalog[:dictionary_entries]
-          .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
-          .where(Sequel[:dictionary_entries][:headword_folded] => folded_keys,
-                 Sequel[:dictionary_entries][:withdrawn] => false)
-          .where(DictionaryLanguage.filter(@catalog, language))
-          .exclude(Sequel[:dictionary_entries][:gloss] => nil)
-          .select(Sequel[:dictionary_entries][:id].as(:entry_row_id), Sequel[:dictionary_entries][:headword_folded],
-                  Sequel[:dictionary_entries][:headword], Sequel[:dictionary_entries][:entry_id],
-                  Sequel[:dictionary_entries][:key_raw], Sequel[:dictionary_entries][:gloss],
-                  Sequel[:dictionaries][:slug].as(:dictionary_slug), Sequel[:dictionaries][:language])
-          .all
+        dataset = @catalog[:dictionary_entries]
+                  .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
+                  .where(Sequel[:dictionary_entries][:headword_folded] => folded_keys,
+                         Sequel[:dictionary_entries][:withdrawn] => false)
+                  .where(DictionaryLanguage.filter(@catalog, language))
+                  .exclude(Sequel[:dictionary_entries][:gloss] => nil)
+        rows = dataset.select(Sequel[:dictionary_entries][:id].as(:entry_row_id),
+                              Sequel[:dictionary_entries][:headword_folded],
+                              Sequel[:dictionary_entries][:headword], Sequel[:dictionary_entries][:entry_id],
+                              Sequel[:dictionary_entries][:key_raw], Sequel[:dictionary_entries][:gloss],
+                              Sequel[:dictionaries][:slug].as(:dictionary_slug), Sequel[:dictionaries][:language])
+                      .all
+        mend_cut_notes(rows)
+      end
+
+      # A gloss laid cut inside its entry's leading note (GlossMend) is read
+      # again from the entry's body; only those rows' bodies are fetched.
+      def mend_cut_notes(rows)
+        cut = rows.select { |row| GlossMend.cut_note?(row[:gloss]) }
+        return rows if cut.empty?
+
+        bodies = @catalog[:dictionary_entries].where(id: cut.map { |row| row.fetch(:entry_row_id) })
+                                              .select_hash(:id, :body)
+        rows.map do |row|
+          next row unless GlossMend.cut_note?(row[:gloss])
+
+          row.merge(gloss: GlossMend.mend(row[:gloss], bodies[row.fetch(:entry_row_id)]))
+        end
       end
 
       def build_result(row, via_lila: nil)

@@ -50,9 +50,27 @@ module Adapters
       assert_equal "obr", doc(4185).language, "Pagan: Old Burmese"
       assert_equal "obr", doc(1078).language, "Pinya: Old Burmese"
       assert_equal "obr", doc(3170).language, "Ava: Old Burmese, to the 16th century"
-      assert_equal "my", doc(1056).language, "Taungoo: Burmese (Middle Burmese is the unminted candidate)"
+      assert_equal "my", doc(1056).language, "Taungoo, dated only by the period that straddles 1555: Burmese"
       assert_equal "my", doc(863).language
       assert(doc(4185).passages.all? { |p| p.language == "obr" })
+    end
+
+    # Old Burmese runs to the fall of Ava (1555): a Taungoo work whose own
+    # year falls before it is Old Burmese, one after it Burmese (staged by
+    # the date band onto Middle Burmese).
+    def test_a_taungoo_year_before_1555_is_old_burmese
+      envelope = JSON.parse(File.read(File.join(FIXTURES, "pages", "1056.json")))
+      Dir.mktmpdir do |dir|
+        FileUtils.mkdir_p(File.join(dir, "pages"))
+        { "1530" => "obr", "1580" => "my" }.each do |year, lect|
+          page = envelope.merge("wikitext" => envelope["wikitext"].sub(/\| year\s*= *\n/, "| year = #{year}\n"))
+          File.write(File.join(dir, "pages", "1056.json"), JSON.generate(page))
+          fresh = Nabu::Adapters::MyWikisource.new(delay: 0) # the parse memo is per page id
+          parsed = fresh.parse(fresh.discover(dir).first)
+          assert_equal [year.to_i, year.to_i], parsed.metadata["date"].values_at("not_before", "not_after")
+          assert_equal lect, parsed.language, "Taungoo year #{year}"
+        end
+      end
     end
 
     def test_period_band_dates_an_undated_work

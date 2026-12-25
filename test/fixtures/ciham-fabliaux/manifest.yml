@@ -1,0 +1,19 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Every file is a whole, byte-identical
+# copy of the raw GitHub URL of its path (repo/ stripped) on branch master.
+source: ciham-fabliaux
+adapter_test: test/adapters/ciham_htr_test.rb
+retrieved: '2026-12-25'
+files:
+- path: repo/README.md
+  url: 'https://raw.githubusercontent.com/CIHAM-HTR/Fabliaux/master/README.md'
+  whole: true
+  trim: none
+- path: repo/data/bern_354/e-codices_bbb-0354_146v_max.mufichecker.xml
+  url: 'https://raw.githubusercontent.com/CIHAM-HTR/Fabliaux/master/data/bern_354/e-codices_bbb-0354_146v_max.mufichecker.xml'
+  whole: true
+  trim: none
+- path: 'repo/data/bnf_fr_837/Recueil_de_fabliaux_dits_contes_[...]Hugues_Piaucelle_btv1b55013464t_142.mufichecker.xml'
+  url: 'https://raw.githubusercontent.com/CIHAM-HTR/Fabliaux/master/data/bnf_fr_837/Recueil_de_fabliaux_dits_contes_[...]Hugues_Piaucelle_btv1b55013464t_142.mufichecker.xml'
+  whole: true
+  trim: none

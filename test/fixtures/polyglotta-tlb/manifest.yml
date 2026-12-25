@@ -1,0 +1,34 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: polyglotta-tlb
+adapter_test: null
+retrieved: 2026-12-25
+files:
+  - path: map/library.html
+    url: https://polyglotta.uio.no/index.php?page=library&bid=2
+    whole: true
+    trim: none
+  - path: texts/1175.html
+    url: https://polyglotta.uio.no/index.php?page=fulltext&vid=1175&view=fulltext
+    whole: false
+    trim: the header block, the first eight content blocks and the last, byte-level
+  - path: texts/1183.html
+    url: https://polyglotta.uio.no/index.php?page=fulltext&vid=1183&view=fulltext
+    whole: false
+    trim: the header block, the first four content blocks and the last, byte-level
+  - path: texts/843.html
+    url: https://polyglotta.uio.no/index.php?page=fulltext&vid=843&view=fulltext
+    whole: true
+    trim: none
+  - path: texts/339.html
+    url: https://polyglotta.uio.no/index.php?page=fulltext&vid=339&view=fulltext
+    whole: false
+    trim: the first three content blocks and the last (no header block), byte-level
+  - path: texts/427.html
+    url: https://polyglotta.uio.no/index.php?page=fulltext&vid=427&view=fulltext
+    whole: false
+    trim: the header block, the first three content blocks and the last, byte-level
+  - path: texts/975.html
+    url: https://polyglotta.uio.no/index.php?page=fulltext&vid=975&view=fulltext
+    whole: false
+    trim: the header block, the first two content blocks and the last, byte-level — the rejected grammar's specimen

@@ -1,0 +1,28 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Raw GitHub URLs of each path (repo/
+# stripped) on branch main. The TEI files are trimmed to their header, so the
+# adapter test is not re-run against fresh copies.
+source: gallicorpora-manuscripts
+adapter_test: null
+retrieved: '2026-12-25'
+files:
+- path: repo/data/btv1b10549431k.xml
+  url: https://raw.githubusercontent.com/Gallicorpora/HTR-MSS-15e-Siecle/main/data/btv1b10549431k.xml
+  whole: false
+  trim: everything through </teiHeader>, then </TEI> — the header the adapter reads
+- path: repo/data/btv1b10549431k/btv1b10549431k_f197.xml
+  url: https://raw.githubusercontent.com/Gallicorpora/HTR-MSS-15e-Siecle/main/data/btv1b10549431k/btv1b10549431k_f197.xml
+  whole: true
+  trim: none
+- path: repo/data/btv1b10549431k/btv1b10549431k_f197.chocomufin.xml
+  url: https://raw.githubusercontent.com/Gallicorpora/HTR-MSS-15e-Siecle/main/data/btv1b10549431k/btv1b10549431k_f197.chocomufin.xml
+  whole: true
+  trim: none
+- path: repo/data/btv1b84260029.xml
+  url: https://raw.githubusercontent.com/Gallicorpora/HTR-MSS-15e-Siecle/main/data/btv1b84260029.xml
+  whole: false
+  trim: everything through </teiHeader>, then </TEI> — the header the adapter reads
+- path: repo/data/btv1b84260029/btv1b84260029_f271.xml
+  url: https://raw.githubusercontent.com/Gallicorpora/HTR-MSS-15e-Siecle/main/data/btv1b84260029/btv1b84260029_f271.xml
+  whole: true
+  trim: none

@@ -1,0 +1,18 @@
+# Nabu fixture manifest (the fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The PDF is a `mutool merge` page trim and the stext file is the recorded
+# extraction of that trim, so a fresh GET (the whole book) is fetched for
+# URL-liveness only, never byte-compared.
+source: shorto-mkcd
+adapter_test: null
+retrieved: "2026-12-25"
+files:
+  - path: pl579/579_Shorto.pdf
+    url: https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/e26ff727-6a02-4f3b-8436-66b3d992cda6/content
+    whole: false
+    trim: mutool merge of PDF pages 1, 115, 116, 126, 140, 232, 344, 577, 578, 605, 617, 618, 646 (of 1288)
+  - path: pl579.stext.xml.gz
+    url: https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/e26ff727-6a02-4f3b-8436-66b3d992cda6/content
+    whole: false
+    trim: mutool draw -F stext of the pl579 trim, gzipped (a recorded extraction)

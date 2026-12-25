@@ -21,7 +21,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these twenty answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty-one answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
@@ -41,12 +41,13 @@ A source wears every desk it serves — these twenty answer this desk. Holdings 
 | `nabu-data` | feature module | attribution | wired · manual | the library's own published datasets, read back (form-to-lemma tables) |
 | `old-tibetan` | texts | attribution | wired · manual | 3 docs / 2,669 passages |
 | `otdo` | texts | attribution | wired · manual | 413 docs / 13,593 passages |
+| `polyglotta-tlb` | texts | attribution | wired · manual | 238 docs / 134,739 passages |
 | `rkts-kanjur` | texts | attribution | wired · manual | 1,914 docs / 1,182,652 passages |
 | `soas-tibetan` | texts | attribution | wired · manual | 4 docs / 991 passages |
 | `tibetan-verbs` | dictionary | open | wired · manual | 2,491 entries |
 | `wiktionary-bo` | dictionary | attribution | wired · manual | 3,651 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `bod` 455,971 · `xct` 74,684 · `san` 13,206 · `lzh` 6,360 · `eng` 3,056 · `otb` 411 · `en` 388 · `xzh` 5.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `bod` 455,971 · `xct` 74,684 · `san` 13,206 · `lzh` 6,443 · `eng` 3,058 · `otb` 411 · `en` 388 · `xct-Latn` 90 · `san-Latn` 59 · `xzh` 5 … and 2 more (`nabu axis tibetan` lists all).
 
 **Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 25 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `cmn` 196 · `por` 142 … and 2 more (`nabu axis tibetan` lists all).
 

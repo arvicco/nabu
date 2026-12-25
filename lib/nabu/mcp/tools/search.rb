@@ -1180,7 +1180,11 @@ module Nabu
           # tier (P26-0, P34-3): present only on NON-gold hits — the CLI
           # mirror (silver/equivalence labeled per hit, gold unlabeled as
           # ever).
+          # snippet: the stored text around the token carrying the lemma,
+          # the token bracketed (Query::LemmaSnippet) — +text+ opens the
+          # passage and may not reach the word.
           lemma_hit = base.merge(lemma: result.lemma, surface_forms: result.surface_forms,
+                                 snippet: Query::LemmaSnippet.render(result.text, result.surface_forms),
                                  gloss: result.gloss)
           lemma_hit = lemma_hit.merge(tier: result.tier) unless result.tier == "gold"
           # token_gloss: upstream's own token-level gloss, present only for a
@@ -1192,7 +1196,12 @@ module Nabu
           lemma_hit = lemma_hit.merge(date: date_payload(result.date)) if result.date
           result.morph ? lemma_hit.merge(morph: result.morph) : lemma_hit
         else
-          base.merge(snippet: result.snippet)
+          # reading: present only on a hit held in Parra's colonial Mayan
+          # letters — the snippet spelled out in the standard letters (the
+          # CLI's "in standard letters" line).
+          reading = Nabu::Query::ColonialSpelling.parra_reading(result.snippet)
+          hit = base.merge(snippet: result.snippet)
+          reading ? hit.merge(reading: reading) : hit
         end
       end
 

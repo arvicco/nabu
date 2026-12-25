@@ -32,6 +32,8 @@ class SourcesRowReferencesTest < Minitest::Test
     "calfa-inscriptions" => "Corpus Inscriptionum Armenicarum",
     "calfa-lexicon" => "Calfa",
     "ceipp-rongorongo" => "CEIPP rongorongo corpus",
+    "ciham-fabliaux" => "CIHAM-HTR Fabliaux",
+    "ciham-liber" => "CIHAM-HTR Liber",
     "cllg-freed" => "CLLG Freed Corpus",
     "cllg-sc" => "CLLG Sources Chrétiennes",
     "corpus-coranicum-manuscripts" => "Qurʾān manuscript transcriptions",

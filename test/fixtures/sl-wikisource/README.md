@@ -13,6 +13,17 @@ per censused page class:
 - `22746.json` — Kdor drugim jamo koplje sam vanjo pade (Dela leta 1892) — <poem> with ':'-indented lines, izdano with {{mp}}; TRIMMED to the first 25 + last 8 lines (the <poem> closes).
 - `37864.json` — Afričanka (Dela leta 1895, Kategorija:Prevodi) — a translation: skip by rule; TRIMMED to the first 15 + last 6 lines.
 
+Beside the adapter's pages, one envelope for the shared parser's own test
+(outside `pages/`, so the adapter never discovers it):
+
+- `parser-pages/31452.json` — Prepozno (Slovenska Talija, Dela leta 1886;
+  revid 155147), copied 2026-12-25 from the box's synced asset: the second
+  act opens with "==Drugo dejanje==", a stage direction and
+  "===Prvi prizor.===" on consecutive lines, no blank line between —
+  the real bytes of the stacked-heading shape. TRIMMED to the first 9
+  lines (the header), the 11 lines from "(Zavesa pade.)" on, and the last
+  5 lines.
+
 Re-cut: fetch each title's current revision + categories via api.php,
 wrap it with the adapter's write_envelope! (cone label as noted above) and
 re-apply the stated line trims.

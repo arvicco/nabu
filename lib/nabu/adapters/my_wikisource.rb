@@ -57,10 +57,14 @@ module Nabu
     # approximate (ခန့် about, ကျော် more than) is not read. The stated
     # value rides verbatim in "year_stated" whatever is read.
     #
-    # Language: obr for the Pagan, Pinya and Ava periods (Old Burmese, to
-    # the 16th century); my for Taungoo, Nyaungyan and Konbaung. The
-    # registry's my has no stages: Middle Burmese (the Taungoo and
-    # Nyaungyan works) is the named candidate, never claimed here.
+    # Language: obr for the Pagan, Pinya and Ava periods (Old Burmese,
+    # whose registry band runs to the fall of Ava, 1555); my for Taungoo,
+    # Nyaungyan and Konbaung, except a work whose own year falls before
+    # 1555 (OLD_BURMESE_END), which is Old Burmese whatever its period. The
+    # registry stages my as Middle (1555–1752) and Modern Burmese (from
+    # 1752): date-band inference stages each my work by its date; a
+    # Taungoo work dated only by its period (1510–1599) straddles the seam
+    # and stays bare my.
     #
     # Author: the header's author= (override_author= when set). Genre:
     # the page's most specific verse-form category (GENRES, upstream's
@@ -91,6 +95,10 @@ module Nabu
         Period.new(category: "ညောင်ရမ်းခေတ်", name: "Nyaungyan", not_before: 1599, not_after: 1752, lect: "my"),
         Period.new(category: "ကုန်းဘောင်ခေတ်", name: "Konbaung", not_before: 1752, not_after: 1885, lect: "my")
       ].freeze
+
+      # The last year of Old Burmese, the registry's obr band end (the fall
+      # of Ava to Taungoo, 1555): a work dated wholly before it is obr.
+      OLD_BURMESE_END = 1555
 
       CONE = PERIODS.map do |period|
         Cone.new(category: "Category:#{period.category}", depth: 0, label: period.category)
@@ -182,18 +190,11 @@ module Nabu
                                                apparatus_headings: APPARATUS_HEADINGS + APPARATUS_HEADINGS_MY)
       end
 
-      # A heading line always opens a new block in MediaWiki; the shared
-      # parser splits blocks at blank lines only and hoists every heading
-      # of a block onto its text (the last one wins), so the ratu pages
-      # that write "===N===" straight above each quotation lost all but
-      # the last section. A blank line around every heading restores the
-      # wiki's own blocks before the parse.
+      # The ratu pages write "===N===" straight above each quotation; the
+      # shared parser opens a block at every heading line, as MediaWiki does.
       def parsed(envelope)
         pageid = envelope.fetch("pageid")
-        unless @parsed&.first == pageid
-          wikitext = envelope.fetch("wikitext").gsub(/^(={2,6}[^\n]*={2,6})[ \t]*$/) { "\n#{::Regexp.last_match(1)}\n" }
-          @parsed = [pageid, parser.parse(wikitext)]
-        end
+        @parsed = [pageid, parser.parse(envelope.fetch("wikitext"))] unless @parsed&.first == pageid
         @parsed.last
       end
 
@@ -213,8 +214,14 @@ module Nabu
         nil
       end
 
-      def language_for(envelope, _result)
-        periods_of(envelope).first&.lect || LANGUAGE
+      def language_for(envelope, result)
+        period = periods_of(envelope).first
+        return LANGUAGE unless period
+
+        span = stated_year(header_value(result.header, %w[year]), period)
+        return "obr" if span && span.last < OLD_BURMESE_END
+
+        period.lect
       end
 
       def extra_metadata(envelope, result)

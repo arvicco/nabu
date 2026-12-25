@@ -341,6 +341,23 @@ class LectDatesTest < Minitest::Test
     end
   end
 
+  # The 2026-12-25 ladders reach held works through their own dates: the
+  # Popol Wuj's composition, the Annals of the Kaqchikels and the Maya
+  # chronicles onto the colonial Mayan stages, the Venetian manuscripts onto
+  # Old Venetian, the Burmese works onto Middle and Modern Burmese; a
+  # Taungoo work dated only by its period (1510–1599) straddles the 1555
+  # seam and stays bare.
+  def test_the_colonial_and_burmese_ladders_stage_held_works_by_their_dates
+    assert_equal "quc:col", dates.infer(code: "quc", source: "popolwuj", not_before: 1554, not_after: 1558)
+    assert_equal "cak:col", dates.infer(code: "cak", source: "brinton", not_before: 1571, not_after: 1604)
+    assert_equal "yua:col", dates.infer(code: "yua", source: "brinton", not_before: 1550, not_after: 1800)
+    assert_equal "vec:old", dates.infer(code: "vec", source: "htromance-italian", not_before: 1400, not_after: 1499)
+    assert_equal "my:mid", dates.infer(code: "my", source: "my-wikisource", not_before: 1599, not_after: 1752)
+    assert_equal "my:mod", dates.infer(code: "my", source: "my-wikisource", not_before: 1781, not_after: 1781)
+    assert_equal :spans_bands, dates.infer(code: "my", source: "my-wikisource", not_before: 1510, not_after: 1599)
+    assert_equal "gn:old", dates.infer(code: "gn", source: "langas", not_before: 1753, not_after: 1753)
+  end
+
   # The wipe class, caught live 2026-10-19: a per-source apply used to
   # supersede the WHOLE inference basis, so the second source's run
   # deleted the first source's 45,869 freshly-journaled rows.

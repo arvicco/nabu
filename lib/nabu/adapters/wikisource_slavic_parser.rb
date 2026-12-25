@@ -73,6 +73,7 @@ module Nabu
       HEADING_MARK = "\u0003"
 
       HEADING = /\A(={2,6})\s*(.*?)\s*\1\s*\z/
+      HEADING_LINE = /^(={2,6}[^\n]*={2,6})[ \t]*$/
 
       MEDIA_PREFIX = /\[\[\s*(?:category|kategorija|категорија|категория|file|image|slika|datoteka|
                        датотека|слика|файл|изображение|media)\s*:/xi
@@ -290,7 +291,13 @@ module Nabu
         state[:heading_run] = true
       end
 
+      # A heading line always opens a new block in MediaWiki, blank line or
+      # not: pages that stack "== Act ==", a stage direction and "=== Scene
+      # ===" line on line would otherwise hoist every heading of the block
+      # onto its text (the last one winning). Prose only — a heading inside
+      # a <poem> is not one.
       def prose_block!(state, chunk)
+        chunk = chunk.gsub(HEADING_LINE) { "\n#{::Regexp.last_match(1)}\n" }
         chunk.split(/\n[ \t]*\n/).each do |block|
           lines = block.split("\n").map(&:rstrip).reject { |line| line.strip.empty? }
           next if lines.empty?

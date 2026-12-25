@@ -1,0 +1,15 @@
+sources:
+  ciham-fabliaux:
+    # kind: machine-postured — kind_map.yml declares the whole source (every manuscript is
+    # sampled for one or two fabliaux; the README's Type column is "Fabliau" throughout).
+    lect: {posture: dates, note: "fro for all five manuscripts (13th and 14th c., the README's
+        Data List and htr-united.yml \"fro\"); the house rule of cremma-medieval puts a
+        13th–14th-c. copy on fro. Picard and Anglo-Norman scriptae are not told apart upstream,
+        declared coarse"}
+    dating: {posture: dated, note: "5 of 5: the copying century the README's Data List gives each
+        manuscript (13th, 14th → 1201-1300, 1301-1400; :structured lane, no class)"}
+    places: {posture: unplaced, note: "no origin is stated; the holding library (BnF and the
+        Mazarine in Paris, the Burgerbibliothek in Bern) rides shelfmark/repository/holding_place —
+        metadata only, never a place claim"}
+    script: {posture: implied, note: "Latin script in Gothic book hands, transcribed graphemically
+        by hand (CREMMA guidelines): abbreviation marks and MUFI signs kept"}

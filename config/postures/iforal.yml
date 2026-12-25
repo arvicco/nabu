@@ -1,0 +1,19 @@
+sources:
+  iforal:
+    # kind: machine-postured — kind_map.yml's source_kind legal (every document is a charter).
+    lect: {posture: dates, note: "per charter, read off its lines (the adapter's CHARTERS table):
+        Latin → bare lat, staged lat:med by the charter's year (50); Portuguese before 1400 →
+        roa-opt, Old Galician-Portuguese — the registry's own rule that a pre-1400 Portuguese claim
+        belongs to the roa-opt node (11); from 1400 → pt (6). Declared coarse: a charter rides its
+        majority language — a later copy's Portuguese rubric on a Latin charter and the Latin
+        charter inside a Portuguese instrument (Guarda 1411, Salvaterra 1475) ride the charter's
+        code; no Middle Portuguese stage exists in the registry"}
+    dating: {posture: dated, note: "67 of 67: the year of each folder name (foral_de_guarda_1217 →
+        1217) — the act's year as the project files it, a one-year envelope (:structured lane, no
+        class); the copy's own date is not stated"}
+    places: {posture: named, note: "67 of 67: the place of the folder name — the town the charter is
+        granted to — rides metadata place (place_country Portugal), spelled as the project's
+        own document list spells it (33 places: Guarda, Évora, Santarém, Guardão, Monção …);
+        not orig_place: where the charter was issued is not in the folder name"}
+    script: {posture: implied, note: "Latin script in Gothic charter and register hands,
+        transcribed by hand with the abbreviations unexpanded (ꝰ, ⁊, macrons, superscripts)"}

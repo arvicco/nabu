@@ -21,7 +21,7 @@ letters, then the Wellcome Collection's and e-rara's early printed
 books, both now held whole) fourth, Japanese (`jpn` 7.20M — Aozora
 joined by the NDL classical-book OCR and the Honkoku citizen
 transcriptions) fifth,
-Ancient Greek (`grc` 4.85M — the CLLG wave freed the TLG E canon)
+Ancient Greek (`grc` 5.65M — the CLLG wave freed the TLG E canon)
 sixth, French (`fr` 4.10M — every French spelling folded onto the one
 code) seventh, and Sumerian (`sux` 3.04M) eighth.
 Below them the seven-figure floor has widened: Korean-tradition
@@ -174,7 +174,7 @@ module if used), the old `-pro`-suffix string test, the old bracket names.
 | Code | Language | One sentence |
 |---|---|---|
 | `lzh` | Literary Chinese | The library's third-largest language (20.6M passages, 2026-10-22) — the Kanripo classical-Chinese repository and the CBETA Buddhist canon (Taishō + Xuzangjing), plus the HDIC Heian-period character-dictionary line — and now the hanmun written tradition beyond China: Korea's dynastic records (the sillok, the Royal Secretariat's daily registers, the Goryeo histories, the ITKC classics) and Đại Việt's annals, the Korean wave's first syncs landed 2026-08-18/19. Since P37-2, traditional/simplified/z-variant spellings fold to one search skeleton (conventions §9). |
-| `grc` | Ancient Greek | The second *Western* language (EEBO's English ahead) — fifth overall at 4.78M passages (2026-11-12, the CLLG wave) — Homer through the papyri and the freed TLG canon to Swete's Septuagint, both Greek NTs, and the EDH bilinguals, polytonic. |
+| `grc` | Ancient Greek | The second *Western* language (EEBO's English ahead) — fifth overall at 5.65M passages (2026-12-25, with the Aristotle commentators line by line) — Homer through the papyri and the freed TLG canon to Swete's Septuagint, both Greek NTs, and the EDH bilinguals, polytonic. |
 | `sux` | Sumerian | The language isolate of the earliest written literature, from Ur III royal inscriptions to the great lexical lists — 3.04M passages, the largest cuneiform language. |
 | `akk` | Akkadian | East Semitic language of Babylon and Assyria, held in transliteration with ORACC's gold lemmas (SAA letters, omens, royal inscriptions) — joined at scale by the CDLI and eBL fragment shelves, and since 2026-08-18 by the Achemenet archives: 2,774 Achaemenid-period legal/administrative texts and letters (Murašû, Eanna, Sippar), silver-lemmatized with English glosses. |
 | `san-Latn` | Sanskrit (IAST romanization) | The GRETIL, SARIT, and DCS shelves — Vedas to early-modern śāstra — stored in the international transliteration scheme with accents preserved (0.87M passages). |

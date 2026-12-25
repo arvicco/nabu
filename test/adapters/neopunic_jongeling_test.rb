@@ -126,6 +126,20 @@ class NeopunicJongelingTest < Minitest::Test
     assert_equal ["nxm"], document("constantine-n-26").map(&:language)
   end
 
+  # The corpus is Jongeling's Handbook of Neo-Punic Inscriptions: its own
+  # scope is the Punic written after the fall of Carthage, so the source's
+  # Punic resolves onto the registry's Neo-Punic stage (the Greek-letter
+  # G-series keeps its surface), and the Libyan lines' nxm is the
+  # registry's Numidian node.
+  def test_the_punic_resolves_onto_neo_punic_and_the_libyan_onto_numidian
+    lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"),
+                             overrides_path: File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_overrides.yml"))
+    assert_equal "xpu:neo", lects.resolve("xpu", source: "neopunic-jongeling")
+    assert_equal "xpu:neo~grek", lects.resolve("xpu-Grek", source: "neopunic-jongeling")
+    assert_equal "nxm", lects.resolve("nxm", source: "neopunic-jongeling")
+    refute_nil lects.lect("nxm"), "Numidian is a registry node"
+  end
+
   # The one stray byte of the Tunisian page is IBM437 (DOS) Ç — the letter
   # the Algerian page writes as &Ccedil; in the same Libyan formula.
   def test_a_non_utf8_page_reads_as_ibm437

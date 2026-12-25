@@ -617,6 +617,57 @@ anchors:
                         1525 Bembo cut is the other school, recorded not
                         followed"}
 
+  vec:
+    name: Venetian
+    parent: roa
+    glottocode: vene1258
+    band: [1200, null]
+    band_note: "the written record: the first Venetian documents of the
+                13th c. (Stussi, Testi veneziani del
+                Duecento e dei primi del Trecento, 1965) open it; the
+                language is living"
+    note: "ISO 639-3 vec (individual, living); Wiktionary vec
+           'Venetan' (family roa-iwr, ancestor vec-old). The Romance
+           language of Venice and the Veneto, written continuously
+           since the 13th c.: the language of the Republic's chancery
+           beside Latin and Tuscan, of its merchants' letters, account
+           books and tariffs, and of a dialect literature from
+           Ruzante and Calmo to Goldoni; carried as a koine of trade
+           down the Adriatic and into the Levant (the Venetian of the
+           Dalmatian towns, of Crete and of the Ionian islands).
+           Classification: Glottolog files it in Italo-Dalmatian under
+           Dalmatian Romance (dalm1244), Wiktionary in Italo-Western
+           Romance, and the Italian dialectological tradition among the
+           northern dialects beside, but apart from, Gallo-Italic
+           (Pellegrini's Carta dei dialetti d'Italia, 1977); none of
+           those intermediates is coded here, so the edge is the flat
+           roa the other Romance anchors take. Periodization: the
+           Venetian philological tradition's veneziano antico, staged
+           below, then the language of the Renaissance and after
+           (Tomasin, Storia linguistica di Venezia, 2010; Ferguson, A
+           Linguistic History of Venice, 2007), the bare anchor's open
+           end. Consumers: two Venetian manuscripts of the Bibliothèque
+           nationale in a handwritten-text-recognition ground-truth
+           set — a Venetian chronicle derived from Andrea Dandolo's
+           and a book of merchants' price lists"
+    stages:
+      old: {name: Old Venetian, band: [1200, 1500], ord: 10, wikt: vec-old,
+            band_note: "veneziano antico as the editors of the early
+                        texts delimit it (Stussi 1965; Tomasin 2010):
+                        from the 13th-c. documents to the
+                        end of the 15th c., where the Renaissance
+                        language of the printing house and the theatre
+                        begins; approximate",
+            note: "the Venetian of the Republic's medieval documents —
+                   wills, notarial acts and the merchants' letters and
+                   accounts Stussi edited (13th and early 14th c.), the
+                   court record of Lio Mazor
+                   (1312–14), the Zibaldone da Canal, the chronicles in
+                   the vernacular, the Tuscanizing literary Venetian of
+                   the 14th c. — with its own spelling of the sibilants
+                   (z, ç, and x for the voiced one). Reference: Stussi
+                   (1965); Ferguson (2007)"}
+
   # ── Greek ──────────────────────────────────────────────────────────────────
 
   grk:
@@ -2108,6 +2159,73 @@ anchors:
                    shelves (Arabic 352, Akkadian 222, Syriac 120,
                    Ge'ez 109, Ancient South Arabian 102, Aramaic 92;
                    censused 2026-12-24)"}
+
+  ber:
+    name: Berber
+    kind: family
+    parent: afa
+    glottocode: berb1260
+    note: "ISO 639-5 ber; Wiktionary ber (alias Tamazight, family
+           afa); Glottolog berb1260 under Afro-Asiatic. Some twenty-five
+           closely related languages from Siwa in Egypt to the Atlantic
+           and from the Mediterranean to the Sahel: Kabyle, the
+           Tamazight of the Atlas, Tashelhiyt, Tarifit, the Zenati
+           languages, the Tuareg languages, Zenaga, and the extinct
+           Guanche of the Canaries, whose Berber affiliation rests on a
+           few hundred recorded words. The internal classification
+           (Kossmann, in The Afroasiatic Languages, 2012, and Berber
+           Subclassification, 2020) is a dialect continuum with Tuareg,
+           Zenaga and the eastern oasis languages as its outliers; no
+           branch carries a standard code the registry holds, so the
+           subgroups stay prose. Writing: the Libyco-Berber alphabet of
+           antiquity (nxm), its Saharan descendant Tifinagh among the
+           Tuareg, Berber in Arabic script from the medieval Ibadi and
+           Almohad religious literature, in Latin letters since the
+           19th c. Consumer at family grain: the Libyan lines of the
+           held Neo-Punic bilinguals, under nxm"
+    stages:
+      pro: {name: Proto-Berber, mode: reconstructed, ord: 5, wikt: ber-pro,
+            note: "the common ancestor of the modern Berber languages,
+                   reconstructed by Prasse (Manuel de grammaire
+                   touarègue, 1972–74) and Kossmann (Essai sur la
+                   phonologie du proto-berbère, 1999); placed by most
+                   in the late first millennium BCE or later, since the
+                   modern languages are close-knit, which makes the
+                   Libyco-Berber inscriptions roughly contemporary with
+                   it rather than its descendants. No consumer holds a
+                   reconstruction corpus"}
+
+  nxm:
+    name: Numidian
+    parent: ber
+    glottocode: numi1241
+    band: [-200, 300]
+    band_note: "the datable Eastern Libyco-Berber record, approximate:
+                the Libyan–Punic dedication of Massinissa's temple at
+                Dougga (139/138 BCE, Micipsa's tenth year) opens the
+                dated record;
+                the funerary stelae of Numidia and Africa Proconsularis
+                run through the Roman period (Chabot, Recueil des
+                inscriptions libyques, 1940)"
+    note: "ISO 639-3 nxm (individual, ancient); Wiktionary nxm.
+           Libyco-Berber, the language of the inscriptions in the
+           Eastern Libyan alphabet — some 1,200 funerary stelae and a
+           handful of royal and civic bilinguals with Punic or Latin
+           from Numidia (the Medjerda and Constantine regions), the
+           texts Chabot collected (RIL, 1940). The script is a
+           consonantal alphabet written mostly in vertical columns;
+           the Western Libyan alphabet of Mauretania is less
+           understood. Parent ber: the few secure readings — GLD
+           'king' (Berber agellid) and the Berber-shaped personal
+           names and titles of the Dougga bilinguals — are
+           Berber, and Kossmann and Galand read the language as an
+           early Berber language, though not the ancestor of any one
+           modern Berber language. Glottolog files Numidian as
+           unclassified (uncl1493) and Wiktionary hangs it on afa
+           directly; both readings are recorded here, the edge
+           follows the Berber reading. Consumers: the Libyan lines of
+           the held Neo-Punic bilinguals (Jongeling's corpus, 11
+           passages)"
 
   # ── Aramaic and Hebrew ─────────────────────────────────────────────────────
 
@@ -5489,16 +5607,98 @@ anchors:
   phn:
     name: Phoenician
     parent: sem
-    note: "Canaanite, Northwest Semitic; the language of Tyre, Sidon and
-           Byblos and of the first alphabet's spread; Punic (xpu) is its
-           western descendant"
+    glottocode: phoe1239
+    band: [-1050, 0]
+    band_note: "the homeland and eastern record, approximate — from the
+                Byblian royal inscriptions of the late 11th–10th c. BCE
+                (Ahiram, Yehimilk) to the last Levantine and Cypriot
+                inscriptions around the turn of the era, when Aramaic
+                and Greek had displaced it in the east (Friedrich &
+                Röllig, Phönizisch-punische Grammatik, 3rd ed. 1999)"
+    note: "ISO 639-3 phn (individual, ancient); Wiktionary phn.
+           Canaanite, Northwest Semitic: the language of Tyre, Sidon
+           and Byblos and of the 22-letter consonantal alphabet whose
+           spread gave Greek, Aramaic and the Old Italic scripts their
+           letters. Glottolog files it under Phoenician-Punic
+           (phoe1238) beside Punic, within Ugaritic-Canaanite; the
+           registry claims the sem edge and keeps the Canaanite
+           grouping as prose. The eastern dialects — Byblian, the
+           Tyro-Sidonian standard, Cypriot Phoenician — are dialect
+           divisions of one period, not stages. Its western
+           continuation is Punic (xpu), the Phoenician of Carthage and
+           the colonies, whose ladder runs on to Neo-Punic and its
+           Latin-letter writing. Reference works: Friedrich & Röllig
+           (1999), Krahmalkov's Phoenician-Punic Dictionary (2000) and
+           Grammar (2001), Segert's Grammar of Phoenician and Punic
+           (1976). Consumers: the held Wiktionary Phoenician shelf"
 
   xpu:
     name: Punic
     parent: phn
-    note: "the Phoenician of the western colonies, Carthage above all;
-           attested to late antiquity (Neo-Punic, and Latino-Punic in
-           Tripolitania)"
+    glottocode: puni1241
+    band: [-600, 450]
+    band_note: "from the emergence of a distinct Carthaginian written
+                norm in the 6th c. BCE to the last witnesses of the
+                spoken language about 400 CE (Augustine's 'Punic'
+                peasants of the Hippo hinterland), approximate; the two
+                stages below divide it at 146 BCE"
+    note: "ISO 639-3 xpu (individual, ancient); Glottolog puni1241
+           under Phoenician-Punic (phoe1238). The Phoenician of
+           Carthage and the western colonies (Sardinia, Sicily, Malta,
+           Ibiza, the African coast), which carried on after the fall of
+           Carthage as the language of the Numidian and Mauretanian
+           kingdoms and of the Roman African towns. The periodization
+           followed is Friedrich & Röllig's (Phönizisch-punische
+           Grammatik, 1999) and Jongeling's (Handbook of Neo-Punic
+           Inscriptions, 2008): Punic, then Neo-Punic from the
+           destruction of Carthage in 146 BCE; Krahmalkov (2001) calls
+           the second period Late Punic, as do Jongeling & Kerr (Late
+           Punic Epigraphy, 2005), who take in under that name both the
+           Neo-Punic-script texts and the Latino-Punic ones. Latino-
+           Punic — Punic written in the Latin alphabet in Tripolitania
+           and Numidia, 1st–4th c. CE (Kerr, Latino-Punic Epigraphy,
+           2010) — is the language of the Neo-Punic period in another
+           script, not a further period, so it is no rung: it composes
+           as xpu:neo~latn (the codemap row xpu-Latn → xpu~latn), and
+           Punic in Greek letters as xpu~grek. Consumers: the Jongeling
+           Neo-Punic inscriptions (1,698 Neo-Punic passages), the
+           Inscriptions of Roman Tripolitania (Neo-Punic textparts and
+           69 Latino-Punic records), the held Wiktionary Punic shelf"
+    stages:
+      cla: {name: Classical Punic, band: [-600, -146], ord: 10,
+            band_note: "from the 6th-c. BCE Carthaginian norm to the
+                        destruction of Carthage (146 BCE), approximate
+                        (Friedrich & Röllig 1999; Krahmalkov 2001)",
+            note: "the field calls it plainly Punic (Punisch, punico);
+                   the registry's name marks the contrast with the
+                   Neo-Punic that follows. The Punic of Carthage at its
+                   height and of its colonies: the tens of thousands of
+                   votive stelae of the Carthage tophet (CIS I), the
+                   Marseille sacrificial tariff, the Punic speech of
+                   Plautus's Poenulus; written in the Punic monumental script,
+                   with the matres lectionis still sparse"}
+      neo: {name: Neo-Punic, band: [-146, 450], ord: 20,
+            band_note: "from the destruction of Carthage (146 BCE), the
+                        convention of Friedrich & Röllig (1999) and
+                        Jongeling (2008) — the cursive Neo-Punic script
+                        itself forms in the 2nd c. BCE — to the end of
+                        the record: the Neo-Punic-script inscriptions run
+                        into the 3rd c. CE, the Latin-letter Latino-
+                        Punic texts of Tripolitania to the 4th, and
+                        Augustine still hears the spoken language about
+                        400; approximate",
+            note: "Late Punic in Krahmalkov's and Jongeling & Kerr's
+                   naming. The Punic of the Numidian kingdoms and Roman
+                   Africa — Lepcis Magna, Mactar, Cirta, Sabratha, the
+                   Tripolitanian hinterland — written in the cursive
+                   Neo-Punic script with its free use of the gutturals
+                   as vowel letters, then in Latin letters (Latino-
+                   Punic, the ~latn script of this stage); civic
+                   building and dedication texts, often bilingual with
+                   Latin (and with Libyan, nxm, in Numidia), votive and
+                   funerary stelae. Corpus: Jongeling's Handbook (2008),
+                   the Inscriptions of Roman Tripolitania (IRT 2021),
+                   Kerr (2010)"}
 
   dra:
     name: Dravidian
@@ -6881,33 +7081,89 @@ anchors:
     name: Old Burmese
     parent: tbq-brm
     glottocode: oldb1235
-    note: "Lolo-Burmese, Burmish; the ancestor of Burmese (my). Attested
-           from the Myazedi inscription (1112/1113 CE) through the Bagan
-           period. The Bagan stone inscriptions are the corpus, held in
-           Myanmar-script Unicode with transliteration"
+    band: [1035, 1555]
+    band_note: "Old Burmese 11th to 16th c., the three-period grid of
+                Herbert & Milner (1989) and Wheatley ('Burmese', in
+                Thurgood & LaPolla, The Sino-Tibetan Languages), with the
+                seams set on the dynastic years Burmese literary history
+                divides by: from the earliest dated evidence of the
+                script (1035; Aung-Thwin 2005 — the Myazedi inscription
+                of 1112/1113 is the oldest surviving original stone) to
+                the fall of Ava to the Toungoo king Bayinnaung (1555).
+                The Pagan, Pinya and Ava periods fall inside it"
+    note: "ISO 639-3 obr (individual, historical); Wiktionary obr, the
+           ancestor of my; Glottolog oldb1235 under Nuclear Mranmaic
+           (nucl1811), beside Burmese, Arakanese and Tavoyan.
+           Lolo-Burmese, Burmish; the ancestor of Burmese (my). The
+           language of the Pagan kingdom's stone and ink inscriptions —
+           temple dedications, land and slave endowments, curses on
+           their violators — and then of the Pinya, Sagaing and Ava
+           courts, whose verse (the pyo, the eigyin cradle songs, the
+           yadu) opens Burmese literature in the 15th c. Its spelling
+           keeps distinctions the later language merged: the medial
+           -l- (kl-, pl-) and finals that Middle Burmese reduces. The
+           Pagan
+           inscriptions (Luce and Pe Maung Tin's Inscriptions of Burma;
+           the Old Burmese Inscriptions database) are the corpus, held
+           in Myanmar-script Unicode with transliteration; the Pagan,
+           Pinya and Ava literary works of the Burmese Wikisource stage
+           here too"
 
   my:
     name: Burmese
     parent: obr
     glottocode: nucl1310
+    band: [1555, null]
+    band_note: "the language after Old Burmese, from the fall of Ava
+                (1555); living — staged below"
     note: "ISO 639-1 my (639-2/T and 639-3 mya, 639-2/B bur alias
-           here). Lolo-Burmese, Burmish; the continuation of Old
-           Burmese and the national language of Myanmar, written in
-           the Myanmar script, a Brahmi-derived script taken over in
-           the Bagan period. The written record is continuous from the
-           12th-c. inscriptions: after Old Burmese the handbooks
-           distinguish Middle Burmese (about the 16th to the 18th c.)
-           and Modern Burmese, without agreed boundary years, so no
-           stages are minted. The spelling is conservative — it keeps
-           the medials and final stops that the speech has merged or
-           reduced to a glottal stop — and a literary register stands
-           beside the colloquial one, differing mainly in its
-           particles. Arakanese, Tavoyan and Intha keep distinctions
-           the standard has lost. Consumers: etymology and cognate
-           lines only, no Burmese text — 989 Wiktionary lines under my
-           (loans from Pali and Sanskrit above all) and 371 under mya
-           in two Sino-Tibetan comparative datasets (censused
-           2026-12-18)"
+           here); Wiktionary my (family tbq-brm, ancestor obr);
+           Glottolog nucl1310. Lolo-Burmese, Burmish; the continuation
+           of Old Burmese and the national language of Myanmar,
+           written in the Myanmar script, a Brahmi-derived script
+           taken over in the Bagan period. The periodization followed
+           is Herbert & Milner's (1989) and Wheatley's (in Thurgood &
+           LaPolla, The Sino-Tibetan Languages): Old Burmese 11th–16th
+           c. (obr), Middle Burmese 16th–18th c., Modern Burmese from
+           the mid-18th c.; the handbooks give centuries, and the seams
+           here are the dynastic years Burmese literary history divides
+           by (Toungoo's taking of Ava, 1555; the founding of Konbaung,
+           1752). The spelling is conservative — it keeps the medials
+           and final stops that the speech has merged or reduced to a
+           glottal stop — and a literary register stands beside the
+           colloquial one, differing mainly in its particles.
+           Arakanese, Tavoyan and Intha keep distinctions the standard
+           has lost. Consumers: the Taungoo, Nyaungyan and Konbaung
+           works of the Burmese Wikisource; 989 Wiktionary etymology
+           lines under my (loans from Pali and Sanskrit above all) and
+           371 under mya in two Sino-Tibetan comparative datasets
+           (censused 2026-12-18)"
+    stages:
+      mid: {name: Middle Burmese, band: [1555, 1752], ord: 10,
+            band_note: "16th to 18th c. (Herbert & Milner 1989;
+                        Wheatley), the seams set on the Toungoo capture
+                        of Ava (1555) and the founding of the Konbaung
+                        dynasty (1752): the Toungoo and Restored Toungoo
+                        (Nyaungyan) periods",
+            note: "the Burmese of the Toungoo empire and the Nyaungyan
+                   restoration: the court verse of Nawade and Natshinnaung,
+                   the yadu and the linka, the chronicles that culminate
+                   in U Kala's Maha Yazawin (c. 1724), the law texts and
+                   the bilingual nissaya glosses of Pali. In this period
+                   the medial -l- merges with -y- and -r-, and the old
+                   finals begin to fall together, while the spelling stays
+                   on the Old Burmese model (Wheatley)"}
+      mod: {name: Modern Burmese, band: [1752, null], ord: 20,
+            band_note: "from the mid-18th c. (Herbert & Milner 1989;
+                        Wheatley), the seam set on the founding of the
+                        Konbaung dynasty (1752); open",
+            note: "the Burmese of the Konbaung court and after: the
+                   Konbaung chronicles (the Hmannan Yazawin, 1832), the
+                   court drama and the pyazat of U Pon Nya, the
+                   19th-c. prose; the spelling standardized by the
+                   Konbaung orthographies and the colonial-era
+                   dictionaries (Judson 1852), and the modern literary
+                   and colloquial registers"}
 
   txg:
     name: Tangut
@@ -10235,6 +10491,125 @@ anchors:
            and from Tessmann's 'Chibito' list (1930). Consumer: the
            held northern Peru wordlist (Tessmann's list, 20 forms)"
 
+  # ── Quechuan ────────────────────────────────────────────────────────────
+  # Tree read 2026-12-25 on Glottolog (quec1387; Classical Quechua
+  # clas1251 a direct child of Quechuan; Cusco Quechua cusc1236 under
+  # Southern Quechua quec1389) and Wiktionary (Module:families qwe;
+  # qwc and qu in family qwe; qwe-pro). Quechua I / Quechua II and their
+  # subgroups carry no ISO 639-5 or Wiktionary code and stay prose.
+
+  qwe:
+    name: Quechuan
+    kind: family
+    glottocode: quec1387
+    note: "ISO 639-5 qwe; Wiktionary qwe. Some 8 to 10 million
+           speakers in the Andes from southern Colombia to
+           north-western Argentina; ISO codes the modern varieties as
+           some 44 individual languages under the macrolanguage qu/que.
+           Classification after Torero (1964) and Parker (1963):
+           Quechua I (Waywash, central Peru: Áncash, Huánuco, Pasco,
+           Junín) against Quechua II (Wampuy) — IIA the northern
+           Peruvian highland varieties, IIB Ecuadorian Kichwa, the
+           Amazonian varieties and Colombian Inga, IIC Southern
+           Quechua (Ayacucho-Chanka, Cusco-Collao, Bolivian, Argentine
+           Santiagueño); Adelaar & Muysken (The Languages of the Andes,
+           2004) and Glottolog keep the I/II division with doubts on
+           the unity of II. None of the branches carries a standard
+           code, so they stay prose. No parent edge: the Quechumaran
+           hypothesis (a common origin with Aymaran) is unproven; the
+           shared vocabulary and structure are read as long contact.
+           Attestation begins with the Spanish conquest: Domingo de
+           Santo Tomás's grammar and vocabulary (1560), the Third
+           Council of Lima's trilingual catechisms (1584–85), the
+           Huarochirí manuscript (c. 1608) — the colonial written
+           language, qwc. The codes qu/que are not aliased onto this
+           node: ISO's macrolanguage is the whole family, while
+           Wiktionary's qu is a single 'Quechua' into which it merges
+           the varieties ISO splits (it has no quz or quy) and from
+           which it derives Kichwa (qwe-kch) — neither reading is a
+           node here"
+    stages:
+      pro: {name: Proto-Quechua, mode: reconstructed, ord: 5, wikt: qwe-pro,
+            note: "the common ancestor of Quechua I and II,
+                   reconstructed by Parker (1969–71) and Torero (1964;
+                   El quechua y la historia social andina, 1974), later
+                   by Cerrón-Palomino (Lingüística quechua, 1987);
+                   placed by Torero on the central Peruvian coast and
+                   highlands centuries before the Inka, whose late
+                   expansion spread a Quechua II variety, not the
+                   family. No consumer
+                   holds a reconstruction corpus"}
+
+  qwc:
+    name: Classical Quechua
+    parent: qwe
+    glottocode: clas1251
+    band: [1560, 1824]
+    band_note: "the colonial written language, approximate — from Santo
+                Tomás's Grammatica and Lexicon (Valladolid, 1560) to the
+                end of Spanish rule in Peru (Ayacucho, 1824); the
+                independence-era proclamations of 1810–23 still write
+                its norm. The norm's high period is 1584–1650, between
+                the Third Council and the last great pastoral works
+                (Durston, Pastoral Quechua, 2007)"
+    note: "ISO 639-3 qwc (individual, historical); Wiktionary qwc
+           (family qwe); Glottolog clas1251, placed directly under
+           Quechuan. The 'lengua general' of colonial Peru: the
+           Quechua the Church and the colonial state wrote, in
+           grammars, vocabularies, catechisms, sermons and confession
+           manuals, in native chronicles and petitions, and in the
+           18th-c. drama (Ollantay; Espinosa Medrano's autos). Its
+           norm was fixed by the Third Council of Lima (1582–83; the
+           Doctrina christiana y catecismo, 1584, and the Tercero
+           cathecismo, 1585) on the Quechua of Cuzco with concessions
+           to a pan-regional usage (Cerrón-Palomino 1987, 1992;
+           Durston 2007; Itier). It is not one dialect across its
+           band: Santo Tomás (1560) describes a central-coastal
+           variety (Torero's lengua general of the Chinchaysuyu,
+           Cerrón-Palomino's quechua costeño), and the Huarochirí
+           manuscript (c. 1608; Taylor 1987, Salomon & Urioste 1991)
+           writes the general language with central Peruvian features
+           — dialect differences the registry keeps as prose. Descent:
+           the Cuzco-based norm continues in Southern Quechua, above
+           all the Cusco-Collao variety (quz), the modern rung — the
+           reading of Mannheim (The Language of the Inka since the
+           European Invasion, 1991), who traces Cuzco Quechua's
+           sound changes through the colonial texts. Glottolog's flat
+           placement (a sister of the modern varieties) is recorded
+           here; the edge follows the philological reading. Periods
+           inside the band (Itier's high colonial and late colonial
+           Quechua) are named by the content of the literature, not
+           by agreed seams, and are not minted. Consumers: the
+           Quechua corpus of a colonial-documents edition (31
+           records: the Huarochirí manuscript, the Third Council's
+           sermons, Oré, Ávila, Avendaño, Espinosa Medrano, the
+           vocabularies of 1560, 1586 and 1608, the independence
+           proclamations); the Quechua passages of Guaman Poma's
+           Nueva corónica (1615), held under its Spanish code"
+
+  quz:
+    name: Cusco Quechua
+    parent: qwc
+    glottocode: cusc1236
+    band: [1824, null]
+    band_note: "the modern language after the colonial written norm,
+                the seam set at the end of Spanish rule (1824),
+                approximate; living"
+    note: "ISO 639-3 quz (individual, living), Cusco Quechua (Cusco-
+           Collao); Glottolog cusc1236 under Southern Quechua
+           (quec1389) > Cuscan Quechua; Wiktionary has no code of its
+           own for it (its qu merges the Quechua varieties). Quechua
+           IIC, spoken in the
+           departments of Cusco, Puno, Apurímac and Arequipa; it has
+           the aspirated and glottalized stops (ph, p', …) that
+           Ayacucho-Chanka (quy, its Southern Quechua sister,
+           unminted) lacks and that the colonial spelling marked only
+           unevenly. The modern rung of the
+           Classical Quechua ladder (Mannheim 1991): the 19th-c.
+           Cuzco literature (the drama and the yaraví), the 20th-c.
+           Cusco school and the Peruvian official alphabets of 1975
+           and 1985 write it. No consumer holds modern Cusco Quechua text"
+
   # ── Mayan ───────────────────────────────────────────────────────────────
   # Tree verified 2026-12-11 against Glottolog (maya1287 and its newick
   # export); Wiktionary codes against Module:families/data (myn is the
@@ -10271,8 +10646,9 @@ anchors:
            alphabetic writing begins with the mendicant grammars and the
            native-hand colonial texts (the Popol Vuh, the Annals of the
            Kaqchikels, the Books of Chilam Balam, the Calepino de Motul).
-           The modern languages stay unminted until a consumer holds
-           their text, kek excepted. Corpus: kaufman-pmed (the
+           Minted members: Q'eqchi' (kek), and K'iche' (quc),
+           Kaqchikel (cak) and Yucatec (yua) with their colonial
+           stages. Corpus: kaufman-pmed (the
            Preliminary Mayan Etymological Dictionary, 3,034 cognate sets
            over 129 varieties); wold-qeqchi"
     stages:
@@ -10337,6 +10713,137 @@ anchors:
            minted — no consumer holds colonial Q'eqchi' text. Corpus:
            wold-qeqchi (the World Loanword Database vocabulary, 1,995
            entries); kaufman-pmed (QEQ and its dialects)"
+
+  quc:
+    name: K'iche'
+    parent: myn
+    glottocode: kich1262
+    band: [1540, null]
+    band_note: "the alphabetic record: the Dominican mission's Latin-
+                letter K'iche' of the 1540s opens it; the language is
+                living"
+    note: "ISO 639-3 quc (individual, living); Wiktionary quc (family
+           myn); Glottolog kich1262 under Core Mayan > Quichean-Mamean
+           > Greater Quichean > Core Quichean > Quiche-Achi, none of
+           those branches coded (see myn). The largest Mayan language,
+           about a million speakers in the western highlands of
+           Guatemala (Quetzaltenango, Totonicapán, El Quiché, Sololá),
+           the language of the Postclassic kingdom of Q'umarkaj
+           (Utatlán). Its periodization is the colonial/modern
+           division of Mayan philology (Edmonson's Quiche-English
+           Dictionary, 1965; Christenson's Popol Vuh, 2003–04; Romero,
+           The Dialectology of Colonial K'iche', 2015): the colonial
+           language, staged below, then modern K'iche', the bare
+           anchor's open end. There is no glyphic K'iche' record — the
+           hieroglyphic texts (emy) are Ch'olan. Achi (acr), which
+           Glottolog groups with K'iche', is a sister, unminted.
+           Consumers: the Popol Wuj in Ximénez's copy (155 K'iche'
+           passages, the Multepal edition)"
+    stages:
+      col: {name: Colonial K'iche', band: [1540, 1821], ord: 10,
+            band_note: "the colonial division of Mayan philology, from
+                        the first Latin-letter K'iche' of the Dominican
+                        mission (Las Casas's Verapaz enterprise from 1537,
+                        Vico's Theologia Indorum c. 1553) to Guatemalan
+                        independence (1821), approximate; the Popol Wuj's
+                        composition (c. 1554–58) and the Título de
+                        Totonicapán (1554) fall early in it",
+            note: "Classical K'iche' in older usage (Edmonson). The
+                   K'iche' written by the native lords' scribes and the
+                   friars in the alphabet of Francisco de la Parra, with
+                   its special letters for the glottalized and uvular
+                   stops (ꜫ, ꜩ, ꜭ): the Popol Wuj, the títulos of the
+                   lineages (Totonicapán, the Nijaib and Tamub papers),
+                   the Dominican
+                   doctrinal literature (Vico), the artes and
+                   vocabularies of Basseta and Ximénez. Romero (2015)
+                   finds dialect differences already in the colonial
+                   documents. Ximénez's copy (1701–03) is the sole
+                   witness of the Popol Wuj"}
+
+  cak:
+    name: Kaqchikel
+    parent: myn
+    glottocode: kaqc1270
+    band: [1540, null]
+    band_note: "the alphabetic record: Kaqchikel in Latin letters from
+                the mid-16th c. opens it; the language is living"
+    note: "ISO 639-3 cak (individual, living); Wiktionary cak (family
+           myn); Glottolog kaqc1270 under Core Quichean >
+           Cakchiquel-Tzutujil > Kaqchikelic, uncoded branches (see
+           myn). Some half a million speakers in the central highlands
+           of Guatemala (Chimaltenango, Sacatepéquez, Sololá), the
+           language of the Postclassic kingdom of Iximche'. The
+           periodization is Maxwell & Hill's (Kaqchikel Chronicles,
+           2006): Colonial Kaqchikel, staged below, then modern
+           Kaqchikel, the bare anchor's open end — the colonial
+           language's grammar is described by Coto's Thesaurus
+           Verborum (c. 1650s) and the colonial artes. Tz'utujil
+           (tzj), its closest sister, is unminted. Consumers: the
+           Annals of the Cakchiquels in Brinton's edition (229
+           passages)"
+    stages:
+      col: {name: Colonial Kaqchikel, band: [1540, 1821], ord: 10,
+            band_note: "the colonial division of Mayan philology
+                        (Maxwell & Hill 2006), from the first Latin-
+                        letter Kaqchikel of the mid-16th c. to
+                        Guatemalan independence (1821), approximate; the
+                        Annals' entries (1571–1604, with later additions)
+                        fall early in it",
+            note: "the Kaqchikel of the lineage chronicles and the
+                   mission: the Annals of the Kaqchikels (Memorial de
+                   Sololá, Xajil chronicle) written from 1571 by
+                   Francisco Hernández Arana Xajilá and continued by
+                   Francisco Díaz Xebutá Queh to 1604, the títulos of the Xpantzay, the
+                   Franciscan doctrinal texts and Coto's Thesaurus
+                   Verborum; in the Parra alphabet like colonial
+                   K'iche'. Maxwell & Hill's edition sets the colonial
+                   text beside modern Kaqchikel"}
+
+  yua:
+    name: Yucatec Maya
+    parent: myn
+    glottocode: yuca1254
+    band: [1545, null]
+    band_note: "the alphabetic record: the Franciscan mission's Latin-
+                letter Maya from the 1540s opens it; the language is
+                living"
+    note: "ISO 639-3 yua (individual, living); Wiktionary yua (family
+           myn); Glottolog yuca1254 under Core Mayan > Yucatecan >
+           Nuclear Yucatecan > Yucatec-Lacandon, uncoded branches (see
+           myn). Some 800,000 speakers in the Yucatán peninsula
+           (Yucatán, Campeche, Quintana Roo, northern Belize).
+           Yucatecan branched early from Core Mayan; part of the
+           Postclassic codices' hieroglyphic text shows Yucatecan
+           features, but the glyphic record is filed under emy. The
+           periodization is the colonial/modern division of Mayan
+           philology (McQuown's 'Classical Yucatec', 1967; Smailus;
+           Restall, The Maya World, 1997; Bricker, Po'ot Yah & Dzul de
+           Po'ot, A Dictionary of the Maya Language, 1998): Colonial
+           Yucatec, staged below, then modern Yucatec, the bare
+           anchor's open end. Lacandon (lac), Itzaj (itz) and Mopan
+           (mop) are sisters, unminted. Consumers: the Maya
+           Chronicles in Brinton's edition (111 passages)"
+    stages:
+      col: {name: Colonial Yucatec, band: [1545, 1821], ord: 10,
+            band_note: "the colonial division of Mayan philology, from
+                        the Franciscan mission's first Latin-letter Maya
+                        (from 1545; Landa's alphabet of c. 1566) to
+                        Mexican independence (1821), approximate; the
+                        Books of Chilam Balam, compiled from older
+                        material and recopied into the 19th c., are its
+                        literary witnesses",
+            note: "Classical Yucatec in McQuown's naming. The Maya of
+                   the native notaries, the chroniclers and the
+                   friars: the Books of Chilam Balam (Chumayel, Tizimín,
+                   Maní, Kaua …), Nakuk Pech's chronicle of Chicxulub
+                   (c. 1562), the Titles of Ebtun, the thousands of
+                   notarial wills, petitions and land papers Restall
+                   studied, the Calepino de Motul (late 16th c.) and the
+                   Franciscan artes (Coronel 1620, San Buenaventura
+                   1684, Beltrán 1746); written in the Franciscan
+                   alphabet with its ɔ (tz') and the barred letters for
+                   the glottalized stops"}
 
   # ── Uto-Aztecan ─────────────────────────────────────────────────────────
   # Tree verified 2026-12-12 against Glottolog (utoa1244 > Southern
@@ -10423,10 +10930,26 @@ anchors:
            Chimalpahin's annals, the Huei tlamahuiçoltica (1649), and
            a mass of notarial and municipal documents. Glottolog files
            it under Central Nahuatl (cent2258); that subgroup is
-           uncoded, so the edge is azc-nah. The modern Central Nahuatl
-           dialects continue it; the descent stays prose until a
-           consumer holds their text. Corpus: the Wiktionary Classical
-           Nahuatl dictionary (4,651 words)"
+           uncoded, so the edge is azc-nah. Its ladder is this one
+           rung: before the conquest there is no alphabetic record (the
+           pictorial codices write names and dates), and no single
+           modern language continues it — Classical Nahuatl was the
+           urban koine of Tenochtitlan and Tlatelolco, formed from
+           several dialects (Canger, 'El nauatl urbano de
+           Tlatelolco/Tenochtitlan, resultado de convergencia entre
+           dialectos', 2011), and the
+           modern Central Nahuatl languages, nhn of Tlaxcala and Puebla
+           among them, stand beside it as sisters in Glottolog's Central
+           Nahuatl, not below it; minting one as its continuation would
+           assert a descent the field does not. Lockhart's three stages
+           (The Nahuas After the Conquest, 1992 — Spanish loans of
+           nouns only, then of verbs and particles, then of syntax)
+           are stages of contact that different regions reached at
+           different times, not periods of the language, and are not
+           minted. The ISO collective nah aliases onto the family
+           (azc-nah). Consumers: the Wiktionary Classical Nahuatl
+           dictionary (4,651 words); Brinton's Ancient Nahuatl Poetry
+           and Rig Veda Americanus (421 Nahuatl passages)"
 
   sio:
     name: Siouan
@@ -10517,12 +11040,14 @@ anchors:
            Wiktionary still files the same language as tpw 'Old Tupi' —
            both readings converge here, hence the codemap row tpw →
            tpn. Tupinikin (tpk) stays a separate ISO code, unfolded.
-           Its colonial descendants, the Língua Geral Paulista (extinct;
-           Glottolog files tpw as its dialect node tupi1274) and the
-           Língua Geral Amazônica, whose modern continuation is
-           Nheengatu (yrl), stay unminted until a consumer holds them;
-           that descent is a koiné story, recorded here, not an edge
-           yet. Attestation: José de Anchieta's Arte de grammatica da
+           Its colonial descendants are two lingue generali (Rodrigues,
+           'As línguas gerais sul-americanas', 1996): the Língua Geral
+           Paulista of the São Paulo bandeiras, extinct by the early
+           20th c. — the variety tpn/lgp below, since Glottolog files
+           it as a dialect node of this language (tupi1274) — and the
+           Língua Geral Amazônica of Maranhão and Pará, which
+           continues as Nheengatu (yrl, whose stage it is).
+           Attestation: José de Anchieta's Arte de grammatica da
            lingoa mais usada na costa do Brasil (Coimbra 1595); Antônio
            de Araújo's Catecismo na lingoa brasilica (Lisbon 1618); Luís
            Figueira's Arte da lingua brasilica (Lisbon 1621); the Tupi
@@ -10530,7 +11055,71 @@ anchors:
            from the Dutch war in Pernambuco); Bettendorf's Compendio da
            doutrina christãa (Lisbon 1687, Amazonian). Corpus: the UD
            Tupinambá-TuDeT treebank (581 sentences in the consuming
-           library's census)"
+           library's census); the Tupi records of a colonial-documents
+           edition (6)"
+    varieties:
+      lgp: {name: Língua Geral Paulista, kind: dialect, wikt: tpw-lgp,
+            note: "the Tupi lingua franca of colonial São Paulo and the
+                   bandeirantes, carried by them into Minas Gerais,
+                   Goiás and the south, grown from the Tupiniquim of the
+                   São Vicente coast in mestizo households; displaced
+                   by Portuguese through the 18th c. and extinct by the
+                   early 20th. Poorly recorded — a short 18th-c.
+                   vocabulary, place names and loanwords in Brazilian
+                   Portuguese (Rodrigues 1996; Navarro).
+                   Glottolog files it as the dialect tupi1274 of this
+                   language; a regional koine beside the coastal
+                   language rather than a period of it, hence a
+                   variety, not a rung"}
+
+  yrl:
+    name: Nheengatu
+    parent: tpn
+    glottocode: nhen1239
+    band: [1616, null]
+    band_note: "the Língua Geral Amazônica stage below opens it with the
+                Portuguese settlement of the Amazon (Belém, 1616);
+                living"
+    note: "ISO 639-3 yrl (individual, living); Wiktionary yrl (family
+           tup-gua, ancestor tpw — Old Tupi, tpn here); Glottolog
+           nhen1239. The descendant of the coastal Tupi of the Jesuit
+           grammars as it was carried into the Amazon by missionaries,
+           settlers and their native and mestizo households: the
+           Língua Geral Amazônica of the 17th and 18th c., staged
+           below, the general language of the Estado do Maranhão e
+           Grão-Pará, then Nheengatu ('good speech'), the name the
+           19th c. gave it — today spoken by some thousands on the
+           upper Rio Negro (São Gabriel da Cachoeira, co-official
+           there since 2002) and into Colombia and Venezuela, the
+           bare anchor's open end. The periodization follows Rodrigues
+           (1996), Freire (Da 'fala boa' ao português na Amazônia
+           brasileira, 2003; Rio Babel, 2004) and Navarro (Curso de
+           língua geral, 2011): the colonial general language, then
+           the 19th-c. contraction after the Pombaline Diretório
+           (1757) and the Cabanagem (1835–40) to the Rio Negro. Written
+           witnesses of the modern language: Seixas's Vocabulario da
+           lingua indigena geral (1853), Couto de Magalhães's O
+           Selvagem (1876), Stradelli's Vocabularios (1929). No
+           consumer holds Nheengatu text"
+    stages:
+      lga: {name: Língua Geral Amazônica, band: [1616, 1850], ord: 10,
+            wikt: tpw-lga,
+            band_note: "Rodrigues (1996) and Freire (2004), approximate:
+                        from the founding of Belém (1616) and the
+                        Jesuit missions of Maranhão and Pará to the
+                        mid-19th c., when the Cabanagem's aftermath and
+                        Portuguese's advance confined the language to
+                        the upper Amazon and the name nheengatu takes
+                        over (Seixas 1853)",
+            note: "the general language of colonial Amazonia, spoken by
+                   missionaries, settlers, soldiers and the mission
+                   villages, majority speech of the Estado do Grão-Pará
+                   until the Diretório's Portuguese-only policy (1757):
+                   the Jesuit catechisms and Bettendorf's Compendio
+                   (1687), the anonymous 18th-c. dictionaries and
+                   grammars of the língua geral. Its grammar has
+                   already simplified the Tupinambá verb and pronoun
+                   systems (Rodrigues; Navarro)"}
 
   gn:
     name: Guarani
@@ -10547,11 +11136,10 @@ anchors:
            (its nearest node, Paraguay-Brazil Guarani para1319, excludes
            the Bolivian members). gug gets NO alias row: Paraguayan
            Guaraní is one member, and folding it onto the macrolanguage
-           would blur a living standard the registry may later anchor;
-           identity leaves gug bare until a modern-Guarani consumer
-           arrives (it would then hang from gn and descend through
-           gn:old — see the stage's note). Subgrouping: Tupi-Guarani
-           subgroup I (Rodrigues & Cabral 2002)"
+           would blur a living standard; gug is anchored as its own
+           language, descending from gn:old (see the stage's note).
+           Subgrouping: Tupi-Guarani subgroup I (Rodrigues & Cabral
+           2002)"
     stages:
       old: {name: Old (Classical) Guaraní, band: [1600, 1800], ord: 10,
             wikt: gn-cls,
@@ -10571,16 +11159,44 @@ anchors:
                    Bolivian Chiriguano varieties) continue the precontact
                    continuum, not the mission norm. As a stage of the
                    macrolanguage anchor it is the time-slice of the
-                   lineage the written record follows; a future gug
-                   anchor declares its parent as gn:old (the
-                   most-specific rule), the other members gn bare.
+                   lineage the written record follows; the gug anchor
+                   declares its parent as gn:old (the most-specific
+                   rule), the other members would hang from gn bare.
                    Witnesses: Antonio Ruiz de Montoya's Tesoro de la
                    lengua guaraní (Madrid 1639), Arte y bocabulario and
                    Catecismo de la lengua guaraní (Madrid 1640); Paulo
                    Restivo's mission-press revisions of Montoya, the
-                   Vocabulario (1722) and the Arte (1724). Corpus: the UD Guarani-OldTuDeT
-                   treebank (59 sentences from Montoya and Restivo in
-                   the consuming library's census)"}
+                   Vocabulario (1722) and the Arte (1724). Corpus: the
+                   UD Guarani-OldTuDeT treebank (59 sentences from
+                   Montoya and Restivo in the consuming library's
+                   census); the Guaraní records of a colonial-documents
+                   edition (81: Montoya's Tesoro and the letters of the
+                   mission towns' cabildos)"}
+
+  gug:
+    name: Paraguayan Guaraní
+    parent: gn:old
+    glottocode: para1311
+    band: [1800, null]
+    band_note: "the language after the Jesuit-province norm, the seam
+                at the close of gn:old (1800), approximate; living"
+    note: "ISO 639-3 gug (individual, living, a member of the gn
+           macrolanguage); Wiktionary gug (ancestor gn-cls, gn:old
+           here); Glottolog para1311, which files Old Guarani
+           (oldp1258) as its dialect — the descent this edge states.
+           The Guaraní of Paraguay, spoken by most of the country's
+           population, co-official with Spanish since the 1992
+           constitution: the colonial and mission language of the
+           Paraná–Paraguay basin as it continued after the Jesuit
+           expulsion among the criollo and mestizo population, with
+           heavy Spanish contact (the mixed jopara register; Melià, La
+           lengua guaraní del Paraguay, 1992). Written witnesses: the
+           letters and proclamations of the independence period
+           (1810–13), the war press of the 1860s (Cabichu'í), the
+           20th-c. literature and the Academia de la Lengua Guaraní's
+           orthography. No consumer yet holds modern Guaraní text
+           under this code: the colonial-documents edition's letters
+           of 1810–13 ride the bare macrolanguage gn"
 
   nic:
     name: Niger–Congo

@@ -41,3 +41,10 @@ files:
     copied: "2026-10-10"
     whole: false
     trim: to the first 15 + last 6 lines
+  - path: parser-pages/31452.json
+    refetchable: false
+    provenance: local-trim
+    reason: the box's canonical envelope (revid 155147), cut for the shared parser's test — re-cut per README
+    copied: "2026-12-25"
+    whole: false
+    trim: the first 9 lines (the header), the 11 lines from "(Zavesa pade.)" to the second act's second speech, the last 5 lines

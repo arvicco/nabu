@@ -5,6 +5,7 @@ require_relative "../languages"
 require_relative "dictionary_language"
 require_relative "../timeline"
 require_relative "language_aliases"
+require_relative "lemma_key_scope"
 require_relative "../store/lemma_rollup"
 
 module Nabu
@@ -117,9 +118,8 @@ module Nabu
         return result.call(:absent) unless @catalog.table_exists?(Store::LemmaRollup::LEMMA_TABLE)
         return result.call(:unbuilt) if @catalog[Store::LemmaRollup::LEMMA_TABLE].empty?
 
-        keys = folded_keys(form, language)
-        rows = rollup_rows(keys, language)
-        dictionary = dictionary_links(keys, language)
+        rows = rollup_rows(form, language)
+        dictionary = dictionary_links(form, language)
         return result.call(:unattested, dictionary: dictionary) if rows.empty?
 
         languages = rows.map { |row| row[:language] }.uniq.sort
@@ -140,14 +140,10 @@ module Nabu
                    curve: [], sources: [], dictionary: dictionary, seconds: clock - started)
       end
 
-      def folded_keys(form, language)
-        keys = Nabu::Normalize.query_forms(form.to_s)
-        keys |= Nabu::Query::LanguageAliases.variants(language).map { |code| Nabu::Normalize.search_form(form, language: code) }
-        keys.map(&:strip).reject(&:empty?).uniq
-      end
-
-      def rollup_rows(keys, language)
-        ds = @catalog[Store::LemmaRollup::LEMMA_TABLE].where(lemma: keys)
+      # The folded keys, each scoped to its languages (Query::LemmaKeyScope):
+      # a Tibetan-script lemma's romanized key answers for Tibetan only.
+      def rollup_rows(form, language)
+        ds = @catalog[Store::LemmaRollup::LEMMA_TABLE].where(LemmaKeyScope.condition(form, language: language))
         ds = ds.where(language: Nabu::Query::LanguageAliases.variants(language)) if language
         ds.all
       end
@@ -253,19 +249,33 @@ module Nabu
 
       # The cheap dictionary hop: an indexed headword_folded equality, scoped
       # to the language's shelves when one was given. No shelf = no links.
-      def dictionary_links(keys, language)
+      # A key scoped to its languages (LemmaKeyScope) reaches only those
+      # languages' shelves.
+      def dictionary_links(form, language)
         return [] unless @catalog.table_exists?(:dictionary_entries)
 
         ds = @catalog[:dictionary_entries]
              .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
-             .where(Sequel[:dictionary_entries][:headword_folded] => keys,
-                    Sequel[:dictionary_entries][:withdrawn] => false)
+             .where(dictionary_keys(form, language))
+             .where(Sequel[:dictionary_entries][:withdrawn] => false)
         ds = ds.where(DictionaryLanguage.filter(@catalog, language)) if language
         ds.order(Sequel[:dictionaries][:slug], Sequel[:dictionary_entries][:entry_id])
           .limit(DICTIONARY_LIMIT)
           .select(Sequel[:dictionaries][:slug], Sequel[:dictionary_entries][:urn],
                   Sequel[:dictionary_entries][:headword], Sequel[:dictionary_entries][:gloss])
           .map { |row| DictionaryLink.new(**row) }
+      end
+
+      def dictionary_keys(form, language)
+        headword = Sequel[:dictionary_entries][:headword_folded]
+        clauses = LemmaKeyScope.keys(form, language: language).group_by { |_, scope| scope }.map do |scope, pairs|
+          keyed = { headword => pairs.map(&:first) }
+          next keyed unless scope
+
+          shelves = scope.map { |code| DictionaryLanguage.filter(@catalog, code) }.reduce { |a, b| Sequel.|(a, b) }
+          Sequel.&(keyed, shelves)
+        end
+        clauses.reduce { |left, right| Sequel.|(left, right) }
       end
 
       def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)

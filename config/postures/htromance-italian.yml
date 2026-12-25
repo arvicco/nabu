@@ -2,9 +2,10 @@ sources:
   htromance-italian:
     # kind: machine-postured — kind_map.yml folds each manuscript's work.
     lect: {posture: dates, note: "per manuscript, read off its transcribed lines: it for 9
-        (staged it:old by the date band), vec for the 2 Venetian manuscripts (it. 783 Dandolo,
-        it. 912 price lists) — vec has no registry node yet and rides bare until one is minted;
-        the Roman dialect of it. 820 rides it, declared coarse"}
+        (staged it:old by the date band where the century falls inside it), vec for the 2
+        Venetian manuscripts (it. 783 Dandolo, it. 912 price lists), staged vec:old (Old
+        Venetian, 1200–1500) by the date band; the Roman dialect of it. 820 rides it,
+        declared coarse"}
     dating: {posture: dated, note: "11 of 11: the copying century from the README's corpus table
         (14th–16th; :structured lane, no class)"}
     places: {posture: unplaced, note: "no origin is stated; the holding library (BnF, Paris) rides

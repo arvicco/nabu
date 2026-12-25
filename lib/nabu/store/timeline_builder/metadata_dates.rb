@@ -163,6 +163,10 @@ module Nabu
           "bu-ajami" => :structured, # P124-1: a typed source-reference year or a date the item
           #                            page states (authorship eras class "composition");
           #                            place = the manuscript's Provenance
+          "cag-tei" => :structured, # each commentary's attributed composition era (the
+          #                           commentator's working years, class composition; the two
+          #                           Latin versions their printing, class edition); the
+          #                           Berlin edition's year rides edition_year only
           "calfa-inscriptions" => :structured, # the Divan editors' AD conversions in the
           #                                      transcription (one envelope, earliest–latest);
           #                                      place = the volume's region (PLACE_KEYS)
@@ -200,6 +204,10 @@ module Nabu
           "cometa" => :structured, # each manuscript's copying date as its holding library's
           #                          catalogue words it (no class); orig_place where the
           #                          catalogue states an origin (6 of 17)
+          "capitularia" => :structured, # an edited capitulary: the envelope of every dating its
+          #                               register records (class composition); a manuscript
+          #                               witness: its description's copying date (no class),
+          #                               orig_place where the description states an origin
           "cremma-medieval" => :structured, # each manuscript's copying century from the
           #                                   repository's corpus table (no class); the
           #                                   holding library rides metadata only — no place
@@ -209,6 +217,17 @@ module Nabu
           "htromance-latin" => :structured, # likewise (the HTRomance README table)
           "htromance-spain" => :structured, # likewise
           "htromance-italian" => :structured, # likewise
+          "ciham-liber" => :structured, # each manuscript's copying century from the README's
+          #                               Data List (no class); holdings ride metadata only
+          "ciham-fabliaux" => :structured, # likewise
+          "iforal" => :structured, # each charter's year from its folder name (no class); the town
+          #                          granted the charter rides "place"
+          "gallicorpora-manuscripts" => :structured, # each manuscript's date from its TEI header
+          #                                            (the BnF catalogue's; no class)
+          "gallicorpora-incunabula" => :structured, # each print's year from its TEI header; the
+          #                                           place of printing rides orig_place
+          "cremma-medii-aevi" => :structured, # each manuscript's notBefore/notAfter from the
+          #                                     repository's data registry; its Origin → orig_place
           "transcriboquest-2025" => :structured, # each manuscript's copying date from the
           #                                        deposit's README table (a year, span or
           #                                        century; no class); holdings ride metadata only
@@ -554,8 +573,9 @@ module Nabu
           #                         imprint date where it differs), class edition; place =
           #                         the imprint place in the print's own form (Christianiae)
           "ndl-kotenseki" => :structured,
-          "neopunic-jongeling" => :place_only, # Jongeling's site heading for each text (country
-          #                                      only under an "OU" heading); the pages carry no date
+          "neopunic-jongeling" => :script_band, # the pages date no text: the Neo-Punic script
+          #                                       tradition's ruled span (precision era); place =
+          #                                       Jongeling's site heading (country only under "OU")
           "ninjal-textdb" => :structured, # each work page's Publication Date (1592/1593/1596,
           #                                 class edition); place = the title page's imprint
           #                                 (Collegio Amacuſa → Amakusa) on amhk/amis
@@ -649,6 +669,8 @@ module Nabu
           "pnm" => :structured, # the inscription's dating sort codes at dynasty grain (TLA
           #                       thesaurus bands; the label raw); place = the object's provenance,
           #                       else its production place, with WGS84/TM/Pleiades from PNM's places
+          "polyglotta-tlb" => :structured, # a version label's translation date ("(649CE)",
+          #                                  "286 A.D.", "(8-9th century)"), class composition
           "popolwuj" => :structured, # the K'iche' text's composition c. 1554–1558 (class
           #                            composition); the copy of 1701–1703 rides metadata only
           "ppchy" => :structured, # P152: each text's sources-page Date (a year, Approx., Between,

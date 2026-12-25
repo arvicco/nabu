@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 426, lect.size,
+    assert_equal 434, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -738,7 +738,16 @@ class PosturesTest < Minitest::Test
                  "neopunic-jongeling ADDED — pending on a Neo-Punic stage under xpu: 414→415; " \
                  "e-ndp ADDED — dates (bare lat; each register's span → lat:med): 414→415; " \
                  "castilian-htr ADDED — identity osp: 415→416; " \
-                 "oedt ADDED — identity ang (the Old English treebank): 414→415"
+                 "oedt ADDED — identity ang (the Old English treebank): 414→415; " \
+                 "neopunic-jongeling RETIRED (machine-postured by its xpu → xpu:neo override): 426→425; " \
+                 "ciham-liber ADDED — dates (fro/frm by century, bare lat for Trevet): 425→426; " \
+                 "ciham-fabliaux ADDED — dates (fro): 426→427; " \
+                 "iforal, gallicorpora-manuscripts, gallicorpora-incunabula and cremma-medii-aevi ADDED — " \
+                 "dates (iforal lat, or roa-opt/pt per charter by its year; the two Gallicorpora sets " \
+                 "fro/frm by each item's date; cremma-medii-aevi bare lat): 427→431; " \
+                 "polyglotta-tlb ADDED — codemap (the aligned Buddhist versions by column): 431→432; " \
+                 "cag-tei ADDED — dates (grc koi/byz by the commentator's era): 432→433; " \
+                 "shorto-mkcd ADDED — codemap (mkh-pro → aav:pro): 433→434"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1059,6 +1068,17 @@ class PosturesTest < Minitest::Test
     # e-ndp joins dates (bare lat staged by each register's span): 62→63.
     # castilian-htr joins identity (osp, Old Castilian manuscripts and an incunable): 291→292.
     # oedt joins identity (ang, the Old English dependency treebank): 291→292.
-    assert_equal({ "dates" => 67, "codemap" => 61, "identity" => 295, "pending" => 3 }, by_posture)
+    # The second 2026-12-25 registry package (whole ladders): langas moves
+    # pending → dates (qwc is now a node; gn staged onto gn:old by date);
+    # popolwuj, brinton and my-wikisource move identity → dates (quc:col,
+    # cak:col, yua:col, my:mid and my:mod reached by each work's date);
+    # neopunic-jongeling leaves pending (machine-postured by its xpu →
+    # xpu:neo override): dates 67→71, identity 295→292, pending 3→1.
+    # ciham-liber and ciham-fabliaux join dates (each manuscript's century), with
+    # iforal, the two Gallicorpora sets and cremma-medii-aevi: 71→77.
+    # polyglotta-tlb joins codemap (san-Latn, xct-Latn, lzh → zho/lit by column): 61→62.
+    # cag-tei joins dates (grc staged koi/byz by each commentator's era): 77→78.
+    # shorto-mkcd joins codemap (mkh-pro → aav:pro, Shorto's Proto-Mon-Khmer): 62→63.
+    assert_equal({ "dates" => 78, "codemap" => 63, "identity" => 292, "pending" => 1 }, by_posture)
   end
 end

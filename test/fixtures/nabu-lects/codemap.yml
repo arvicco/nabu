@@ -580,3 +580,15 @@ map:
   # catalogue, until now folded by per-collection overrides.
   ota-Syrc: "ota~syrc"  # Ottoman Turkish in Syriac script
   tr-Syrc: "tr~syrc"    # Turkish in Syriac script, after 1928
+  # The 2026-12-25 ladders package: Wiktionary codes onto the stages and
+  # varieties minted with Quechuan, Berber, Venetian and Nheengatu, each
+  # read that day on Module:languages/data/exceptional (qwe-pro,
+  # ber-pro) and Module:etymology_languages/data (vec-old, tpw-lga,
+  # tpw-lgp). qu/que stay unlisted: ISO's macrolanguage is the whole
+  # family, Wiktionary's qu one merged 'Quechua' (no quz, no quy), and
+  # no one target is true of the code (see qwe's note).
+  qwe-pro: qwe:pro
+  ber-pro: ber:pro
+  vec-old: vec:old    # Old Venetan, the veneziano antico
+  tpw-lga: yrl:lga    # Língua Geral Amazônica, Nheengatu's colonial stage
+  tpw-lgp: tpn/lgp    # Língua Geral Paulista, a variety of Old Tupi

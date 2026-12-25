@@ -21,7 +21,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these sixteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these seventeen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
@@ -37,12 +37,13 @@ A source wears every desk it serves — these sixteen answer this desk. Holdings
 | `my-wikisource` | texts | attribution | wired · manual | 324 docs / 5,456 passages |
 | `obi-burmese` | texts | attribution | wired · manual | 1,121 docs / 25,238 passages |
 | `ojw` | dictionary | attribution | wired · manual | 3,632 entries |
+| `shorto-mkcd` | dictionary | attribution | wired · manual | 3,001 entries |
 | `su-wikisource` | texts | attribution | wired · manual | 78 docs / 8,351 passages |
 | `th-wikisource` | texts | attribution | wired · manual | 92 docs / 11,006 passages |
 | `wiktionary-okz` | dictionary | attribution | wired · manual | 510 entries |
 | `wiktionary-poz-pro` | dictionary | attribution | wired · manual | 741 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `okz` 9,941 · `kaw` 3,633 · `obr` 1,163 · `okz-Latn` 880 · `poz-pro` 741 · `kaw-Bali` 701 · `ban-Bali` 542 · `san-Latn` 496 · `my` 282 · `kaw-Latn` 276 … and 20 more (`nabu axis sea` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `okz` 9,941 · `kaw` 3,633 · `mkh-pro` 3,001 · `obr` 1,163 · `okz-Latn` 880 · `poz-pro` 741 · `kaw-Bali` 701 · `ban-Bali` 542 · `san-Latn` 496 · `my` 282 … and 21 more (`nabu axis sea` lists all).
 
 ## The desk's instruments
 

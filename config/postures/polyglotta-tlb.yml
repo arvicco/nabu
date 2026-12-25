@@ -1,0 +1,19 @@
+sources:
+  polyglotta-tlb:
+    # kind: machine-postured (config/kind_map.yml folds metadata work, one line per title).
+    lect: {posture: codemap, note: "per version from the site's language class: Sanskrit →
+        san-Latn and Tibetan → xct-Latn (both romanized, the codemap's script rows), Chinese →
+        lzh (codemap zho/lit), Uighur → oui (bare: Old Uyghur, no stage below it), Pali →
+        pli-Latn. Deliberately coarse: the Sanskrit of the sūtras is largely Buddhist Hybrid
+        Sanskrit and the Tibetan spans the old (Dunhuang) and classical stages, but no column
+        says which — the Dunhuang versions are named only in the label"}
+    dating: {posture: partial, note: "a version label's own translation date — '(649CE)',
+        '(402-412CE)', '286 A.D.', '(8-9th century)' — as class composition, raw the matched
+        words; most Chinese versions carry their translator's date, the Sanskrit and Tibetan
+        rarely. An edition's year in the label (Vaidya (1961), Braarvig (1993)) dates the
+        edition, never the text, and mints nothing. :structured"}
+    places: {posture: unplaced, note: "no page names a place of composition or translation;
+        the labels name translators and canons (Kangyur, Taishō), not places"}
+    script: {posture: mixed, note: "Sanskrit and Tibetan in Latin transliteration (IAST and a
+        one-letter-per-sound Tibetan romanization with ṅ ñ ś ź ’, not Wylie), Chinese in Han
+        characters, Uyghur as a capital transliteration and a normalised Latin text"}

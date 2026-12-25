@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: sinitic
   origin: hand-tuned
-  sources: "babelstone-ids baley-manuscripts baxter-sagart cbdb cbeta chgis classical-modern hdic kanripo kr-gaiji late-han-transcriptions lzh-collection menggu-ziyun mitra-parallel obimd peirosst qieyun-restored sagartst shuowen suttacentral tianyige tls tshet-uinh ud unihan viet-wikisource wenhai wiktionary-recon wiktionary-sit-pro wiktionary-tyz wiktionary-vi wiktionary-za zh-wikisource zhangrgyalrong zhongyuan"
+  sources: "babelstone-ids baley-manuscripts baxter-sagart cbdb cbeta chgis classical-modern hdic kanripo kr-gaiji late-han-transcriptions lzh-collection menggu-ziyun mitra-parallel obimd peirosst polyglotta-tlb qieyun-restored sagartst shuowen suttacentral tianyige tls tshet-uinh ud unihan viet-wikisource wenhai wiktionary-recon wiktionary-sit-pro wiktionary-tyz wiktionary-vi wiktionary-za zh-wikisource zhangrgyalrong zhongyuan"
 ---
 
 # The Sinologist — the `sinitic` desk
@@ -39,6 +39,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `mitra-parallel` | MITRA-parallel — Sanskrit–Tibetan–Chinese aligned Buddhist corpus (Dharmamitra, v3) | nc |
 | `obimd` | OBIMD — Oracle Bone Inscriptions Multi-modal Dataset (KLOBIP) | attribution |
 | `peirosst` | Peiros 2004 Comparative Sino-Tibetan Wordlists (lexibank/peirosst CLDF) | nc |
+| `polyglotta-tlb` | Thesaurus Literaturae Buddhicae — Bibliotheca Polyglotta (University of Oslo) | attribution |
 | `qieyun-restored` | qieyun-restored — 切韻 Fujita restoration (nk2028) | attribution |
 | `sagartst` | Sagart et al. 2019 Sino-Tibetan Database of Lexical Cognates (lexibank/sagartst CLDF v2.1) | attribution |
 | `shuowen` | 說文解字 Shuowen Jiezi — the shuowen.org data repo | attribution |

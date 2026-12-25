@@ -22,7 +22,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 66 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 73 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
@@ -35,12 +35,16 @@ A source wears every desk it serves — these 66 answer this desk. Holdings are 
 | `bim-sahcoba` | texts | attribution | wired · manual | 15 docs / 19,361 passages |
 | `cantigas` | texts | attribution | wired · manual | 1,682 docs / 34,162 passages |
 | `cantus` | texts | nc | wired · manual | 156,519 docs / 156,519 passages |
+| `capitularia` | texts | nc | wired · manual | 414 docs / 18,645 passages |
 | `castilian-htr` | texts | nc | wired · manual | 31 docs / 29,075 passages |
+| `ciham-fabliaux` | texts | attribution | wired · manual | 5 docs / 2,070 passages |
+| `ciham-liber` | texts | attribution | wired · manual | 4 docs / 3,788 passages |
 | `cometa` | texts | attribution | wired · manual | 17 docs / 50,101 passages |
 | `comma` | texts | attribution | wired · manual | 200 docs / 97,216 passages |
 | `corpus-corporum` | texts | nc | wired · manual | 5,263 docs / 902,214 passages |
 | `corpus-thomisticum` | texts | research_private | wired · manual | 226 docs / 79,967 passages |
 | `cremma-medieval` | texts | attribution | wired · manual | 14 docs / 22,843 passages |
+| `cremma-medii-aevi` | texts | attribution | wired · manual | 21 docs / 6,811 passages |
 | `croala` | texts | attribution | wired · manual | 571 docs / 309,223 passages |
 | `ctilc` | texts | attribution | wired · manual | 967 docs / 256,685 passages |
 | `cv-sardinian` | texts | open | wired · manual | 1 docs / 5,237 passages |
@@ -54,6 +58,8 @@ A source wears every desk it serves — these 66 answer this desk. Holdings are 
 | `e-rara` | texts | research_private | wired · manual | 19,068 docs / 3,446,025 passages |
 | `formulae-open` | texts | attribution | wired · manual | 5,170 docs / 5,287 passages |
 | `freem` | texts | nc | wired · manual | 103 docs / 150,521 passages |
+| `gallicorpora-incunabula` | texts | attribution | wired · manual | 13 docs / 7,607 passages |
+| `gallicorpora-manuscripts` | texts | attribution | wired · manual | 11 docs / 5,937 passages |
 | `geste` | texts | attribution | wired · manual | 33 docs / 40,993 passages |
 | `gregobase` | texts | open | wired · manual | 18,422 docs / 20,810 passages |
 | `hab-edoc` | texts | attribution | wired · manual | 1,050 docs / 37,229 passages |
@@ -62,6 +68,7 @@ A source wears every desk it serves — these 66 answer this desk. Holdings are 
 | `htromance-italian` | texts | attribution | wired · manual | 11 docs / 2,956 passages |
 | `htromance-latin` | texts | attribution | wired · manual | 27 docs / 8,812 passages |
 | `htromance-spain` | texts | attribution | wired · manual | 15 docs / 4,499 passages |
+| `iforal` | texts | attribution | wired · manual | 67 docs / 8,009 passages |
 | `josephus-latin` | texts | attribution | wired · manual | 35 docs / 3,526 passages |
 | `koenigsfelden` | texts | attribution | wired · manual | 1,099 docs / 59,414 passages |
 | `littre` | dictionary | attribution | wired · manual | 78,483 entries |
@@ -93,7 +100,7 @@ A source wears every desk it serves — these 66 answer this desk. Holdings are 
 | `wiktionary-osp` | dictionary | attribution | wired · manual | 1,501 entries |
 | `wiktionary-pro` | dictionary | attribution | wired · manual | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `lat` 331,879 · `cat` 199,652 · `fra` 94,480 · `fro` 33,842 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,042 · `sv` 3,594 · `osp` 2,698 … and 54 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `lat` 332,366 · `cat` 199,652 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,698 … and 55 more (`nabu axis romance` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
 

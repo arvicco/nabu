@@ -1,0 +1,20 @@
+iforal:   # 02-sources row 751
+  adapter: Nabu::Adapters::Iforal
+  adopted: "2026-12-25"
+  # romance: Latin and Old Portuguese royal charters (the Latin-to-vernacular continuum).
+  axes: [romance]
+  wired: true   # first sync verified 2026-12-25: 67 documents / 8,009 passages
+  # EXPECT (dry parse of the full tree at main b09f7c75, 2026-12-25): 67 documents
+  # (the charter folders) / 8,009 passages over 180 pages — the dataset's
+  # HTR-United record says 8,009 lines, 180 files and 183 regions, all exact (no
+  # empty line); 0 skipped by rule, 0 unrecognized. Languages: lat 50, roa-opt 11,
+  # pt 6. Sparse clone about 8 MB. Eyeball nabu show urn:nabu:iforal:guarda-1411,
+  # probe nabu search "pelo porto da Verea" (→ …:teloes-de-aguiar-2-1255:1.r1.l3).
+  sync_policy: manual   # a training set, revised in releases
+  # iForal (github.com/Arch-W/iForal-Dataset; the iForal project, iforal.hypotheses.org):
+  # line transcriptions of 67 forais — Portuguese royal charters of 1217–1491 — in
+  # Latin and Portuguese, keyed by specialists and aligned to the page images by a
+  # non-specialist (the README's own warning). A sparse git clone of README.md and
+  # data/*/*.xml (PAGE) without the images. Document = charter, passage = line
+  # (<page>.r<r>.l<n>). LICENCE: none in the repository; the HTR-United catalogue's
+  # record "CC-BY 4.0" → attribution.

@@ -32,7 +32,11 @@ module Nabu
     # depends on whichever db the global Store models are bound to.
     class Show
       # One provenance journal entry (architecture §5), chronological.
-      ProvenanceEvent = Data.define(:event, :tool, :at)
+      # #date is what readers print: the UTC date, never the machine's zone
+      # or the hour (a pasted transcript must not carry either).
+      ProvenanceEvent = Data.define(:event, :tool, :at) do
+        def date = at&.getutc&.strftime("%Y-%m-%d")
+      end
 
       # The document's timeline (P15-2), when it has one — shown by
       # `show` under the document/passage header. Signed historical years
@@ -119,17 +123,28 @@ module Nabu
         def initialize(uncertain: false, **) = super
       end
 
+      # The card's "spelling:" line, by the parse-captured metadata
+      # text_layer (LANGAS: a record served only in its editors' normalised
+      # transliteration, or partly so); a document held in its own spelling
+      # carries none.
+      SPELLING_NOTES = {
+        "transliteration" => "the editors' normalised transliteration — the document's own spelling is not held",
+        "mixed" => "partly the editors' normalised transliteration, where the document's own spelling is not served"
+      }.freeze
+
       DocumentResult = Data.define(
         :urn, :title, :language, :source_slug, :license_class,
         :revision, :withdrawn, :retired_upstream, :passages, :timeline, :facets, :credit, :findspot,
-        :artifact, :withdrawn_reason, :withdrawn_at
+        :artifact, :withdrawn_reason, :withdrawn_at, :spelling
       ) do
         # withdrawn_reason/withdrawn_at (P93-2): WHY and WHEN a
         # withdrawn document left — nil on live rows, on pre-P93
         # withdrawals (honest absence), and on a catalog predating
         # migration 030.
+        # spelling: which layer of the text is held when it is not the
+        # document's own spelling (SPELLING_NOTES), else nil.
         def initialize(timeline: nil, facets: [], credit: nil, findspot: nil, artifact: nil,
-                       withdrawn_reason: nil, withdrawn_at: nil, **)
+                       withdrawn_reason: nil, withdrawn_at: nil, spelling: nil, **)
           super
         end
       end
@@ -425,8 +440,19 @@ module Nabu
           timeline: timeline_for(row.fetch(:document_id)),
           facets: facets_for(row.fetch(:document_id)), credit: row.fetch(:credit),
           findspot: findspot_for(row),
-          artifact: artifact_for(row.fetch(:document_id), row[:document_metadata_json])
+          artifact: artifact_for(row.fetch(:document_id), row[:document_metadata_json]),
+          spelling: spelling_for(row[:document_metadata_json])
         )
+      end
+
+      # The held text's layer, named on the card when it is not the
+      # document's own spelling (SPELLING_NOTES).
+      def spelling_for(metadata_json)
+        return nil if metadata_json.to_s.strip.empty?
+
+        SPELLING_NOTES[JSON.parse(metadata_json)["text_layer"]]
+      rescue JSON::ParserError
+        nil
       end
 
       # The artifact-script lane row (P61-3), or nil — absent lane, or a

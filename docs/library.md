@@ -4081,3 +4081,57 @@ Old Khmer (`wiktionary-okz`); and the reconstructed Proto-Bantu,
 Proto-Ryukyuan, Proto-Malayo-Polynesian and Proto-Sino-Tibetan
 (`wiktionary-bnt-pro`, `wiktionary-jpx-ryu-pro`, `wiktionary-poz-pro`,
 `wiktionary-sit-pro`). Community dictionaries; CC BY-SA and GFDL.
+
+**The Aristotle commentators, line by line.** **`cag-tei`** — the
+Commentaria in Aristotelem Graeca of the Prussian Academy (Berlin,
+1882–1909) in the TEI transcription of Tomomi Nakayama and Naoya Iwata:
+59 commentaries, paraphrases and school introductions from Aspasius and
+Alexander of Aphrodisias to Michael of Ephesus and Sophonias, every line
+cited by the edition's page and line, with the Berlin editors' critical
+apparatus, the Bekker references and the margin's references to older
+editions kept on the line. Read from the page images by machine and
+checked against them by its editors. Most of the commentaries are also
+held from First1KGreek in the same edition without apparatus; each names
+its twin. CC BY 4.0.
+
+**The Frankish capitularies.** **`capitularia`** — the Cologne edition
+of the decrees of the Merovingian and Carolingian kings: 262 capitularies
+in Boretius and Krause's text, and 152 manuscripts transcribed as they
+stand, each naming the capitularies it carries, with Mordek's date and
+origin for the manuscript. Free for non-commercial use.
+
+**Words of the papyri.** **`papyri-wl`** — the Papyri-Wörterlisten of
+Dieter Hagedorn and Klaus Maresch: 36,216 Greek and 2,390 Latin words,
+personal names, place names, months and religious terms from the indexes
+of the editions of documentary papyri and ostraca, each naming the
+volumes that index it. The lists give no meanings; they send the reader
+to the volume. CC BY 4.0.
+
+**Charters and more manuscripts, line by line.** **`iforal`** — 67
+forais, the royal charters of Portuguese towns, 1217–1491, in Latin and
+Old Portuguese, each with its year and town. **`gallicorpora-manuscripts`**
+and **`gallicorpora-incunabula`** — sample pages of eleven French
+manuscripts, most of the fifteenth century, and of thirteen French prints
+of 1483–1525. **`cremma-medii-aevi`** — sample pages of 21 Latin
+manuscripts of the 12th–16th centuries, keyed graphemically.
+**`ciham-liber`** — Pierre Bersuire's French Livy in two Paris
+manuscripts and Nicholas Trevet's Latin commentary in two Lisbon volumes.
+**`ciham-fabliaux`** — pages of five Old French fabliau manuscripts of
+the 13th and 14th centuries. All keyed by hand; CC BY 4.0.
+
+**Mon-Khmer, reconstructed.** **`shorto-mkcd`** — H. L. Shorto's
+Mon-Khmer Comparative Dictionary (Pacific Linguistics, 2006): 2,627
+Proto-Mon-Khmer roots with their meanings and their descendants in Old,
+Middle and Modern Mon and Khmer, Vietnamese, the Bahnaric, Katuic,
+Khmuic, Palaungic, Aslian and Nicobarese languages and Khasi; the Old Mon
+and Old Khmer forms join the held inscriptions. CC BY-SA 4.0.
+
+**Buddhist texts, sentence beside sentence.** **`polyglotta-tlb`** — the
+Thesaurus Literaturae Buddhicae of the Bibliotheca Polyglotta (Oslo,
+edited by Jens Braarvig): Mahāyāna sūtras, the Mūlasarvāstivāda Vinaya,
+treatises of Nāgārjuna, Asaṅga, Vasubandhu, Candrakīrti and Śāntideva,
+Aśvaghoṣa's epics, the Mahāvyutpatti and an Old Uyghur tale, each in its
+Sanskrit, Tibetan and Classical Chinese versions as documents of their
+own, aligned by the sentence number they share. Modern renderings are
+left out. Copyright Jens Braarvig and the Norwegian Institute of
+Philology; free for fair use with credit.

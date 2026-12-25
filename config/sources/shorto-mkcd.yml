@@ -1,0 +1,18 @@
+shorto-mkcd:
+  adapter: Nabu::Adapters::ShortoMkcd
+  adopted: "2026-12-25"
+  axes: [sea, etym]
+  wired: true   # first sync verified 2026-12-25: 3,001 entries
+  # H. L. Shorto, A Mon-Khmer Comparative Dictionary, ed. Paul Sidwell with
+  # Doug Cooper and Christian Bauer (Pacific Linguistics 579; ANU, 2006):
+  # the comparative lexicon of Mon-Khmer — numbered etyma of
+  # Proto-Mon-Khmer reconstructions with their reflexes in Old, Middle and
+  # Modern Mon, Old, Middle and Modern Khmer, Vietnamese and some 200
+  # languages and dialects, with Munda and Austronesian comparisons. One PDF
+  # from ANU Open Research (sha-pinned, a real text layer; the file carries
+  # the book twice, the second copy skipped by rule) read by the new
+  # shorto-stext family; shelf shorto-mkcd, language mkh-pro.
+  # LICENCE: the record states "CC BY-SA 4.0" and "Released under Creative
+  # Commons License (Attribution 4.0 International)" → taken as BY-SA, the
+  # narrower → attribution. A published book → manual; drift is a re-pin.
+  sync_policy: manual

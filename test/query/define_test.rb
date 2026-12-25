@@ -945,13 +945,13 @@ module Query
     # Rows below copy the live shelf's headwords, entry ids and glosses for
     # the lookups the rule was written against.
 
-    def shelf_entry(slug, headword, entry_id:, gloss: nil, language: "grc", title: slug)
+    def shelf_entry(slug, headword, entry_id:, gloss: nil, language: "grc", title: slug, body: nil)
       dict = @catalog[:dictionaries].where(slug: slug).get(:id) ||
              @catalog[:dictionaries].insert(source_id: @source.id, slug: slug, title: title, language: language)
       @catalog[:dictionary_entries].insert(
         dictionary_id: dict, urn: "urn:nabu:dict:#{slug}:#{entry_id}", entry_id: entry_id, key_raw: headword,
         headword: headword, headword_folded: Nabu::Normalize.search_form(headword, language: language),
-        gloss: gloss, body: "#{headword} #{gloss}", content_sha256: "x", revision: 1, withdrawn: false
+        gloss: gloss, body: body || "#{headword} #{gloss}", content_sha256: "x", revision: 1, withdrawn: false
       )
     end
 
@@ -1003,6 +1003,32 @@ module Query
       results = define("*bogъ", limit: nil)
       assert_equal(%w[bogъ:noun:2 bogъ:noun:1 bogъ:adj:3 Bogъ:name], results.map { |r| r.urn.split(":", 5).last })
       assert_equal 4, ids.size
+    end
+
+    # Scenario 80: the catalog's Monier-Williams gloss of 1. dharma was laid
+    # cut inside the entry's leading grammatical note ("(rarely n. g. …; the
+    # older form of the" — the parser stopped at the RV. citation inside
+    # it). A stored gloss that opens a note it never closes is not a
+    # meaning: the gloss shown is the entry's first sense after the note,
+    # read from the stored body (the real record's, parsed from
+    # gloss-slice.xml), so the reader answers before the shelf is re-laid.
+    def test_a_gloss_cut_inside_its_leading_note_reads_the_first_sense_from_the_body
+      path = File.join(Nabu::TestSupport.fixtures("mw"), "gloss-slice.xml")
+      parsed = Nabu::Adapters::MwXmlParser.new.entries(File.foreach(path)).first
+      shelf_entry("mw", "dharma", entry_id: "99903", language: "san", body: parsed.body,
+                                  gloss: "(rarely n. g. ardharcā̂di; the older form of the")
+      out = Nabu::Query::Define.new(catalog: @catalog).glosses([%w[dharma san]])
+      assert_equal "that which is established or firm, steadfast decree, statute, ordinance, law",
+                   out[%w[dharma san]]
+      card = define("dharma", lang: "san", limit: nil).first
+      assert_equal out[%w[dharma san]], card.gloss
+    end
+
+    # A cut note the body cannot mend glosses nothing: the next entry speaks.
+    def test_an_unmendable_cut_note_yields_to_the_next_glossed_entry
+      shelf_entry("mw", "dharma", entry_id: "1", language: "san", body: "dharma", gloss: "(rarely n. g. x")
+      shelf_entry("mw", "dharma", entry_id: "2", language: "san", gloss: "law, duty")
+      assert_equal "law, duty", Nabu::Query::Define.new(catalog: @catalog).glosses([%w[dharma san]])[%w[dharma san]]
     end
 
     # Scenario 36: the lemma-search gloss of cyning was Toller's supplement

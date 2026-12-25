@@ -152,6 +152,28 @@ class ArtifactScriptsTest < Minitest::Test
     assert_empty dupes, "duplicate source sections (YAML keeps only the last): #{dupes.join(', ')}"
   end
 
+  # The Digital Derge Kangyur and the SOAS Tibetan texts are held in
+  # Tibetan script (the adapters store upstream's Unicode Tibetan), so
+  # the artifact's script does not differ from the held surface and the
+  # lane carries no row for them: a row would make `nabu show` claim a
+  # Wylie romanization the reader never sees. Read from the fixtures'
+  # own parsed passages, not from a note.
+  def test_sources_held_in_tibetan_script_carry_no_artifact_row
+    shipped = YAML.safe_load_file(
+      File.join(Nabu::Config::PROJECT_ROOT, "config", "artifact_scripts.yml")
+    ).fetch("sources")
+    { "derge-kangyur" => Nabu::Adapters::DergeKangyur,
+      "soas-tibetan" => Nabu::Adapters::SoasTibetan }.each do |slug, klass|
+      adapter = klass.new
+      workdir = Nabu::TestSupport.fixtures(slug)
+      text = adapter.discover(workdir).flat_map { |ref| adapter.parse(ref).passages.map(&:text) }.join
+      letters = text.scan(/\p{L}/)
+      tibetan = letters.count { |char| char.match?(/\p{Tibetan}/) }
+      assert_operator tibetan, :>, letters.size * 0.99, "#{slug}: the held surface is Tibetan script"
+      assert_nil shipped[slug], "#{slug}: held in Tibetan script, so no artifact-script row"
+    end
+  end
+
   def test_elephantine_carries_both_its_rows
     shipped = YAML.safe_load_file(
       File.join(Nabu::Config::PROJECT_ROOT, "config", "artifact_scripts.yml")
