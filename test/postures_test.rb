@@ -734,6 +734,7 @@ class PosturesTest < Minitest::Test
                  "my-wikisource ADDED — identity (obr for Pagan/Pinya/Ava, my after): 414→415"
                  "langas ADDED — pending (the Quechua corpus waits on a qwc node; gn and tpn need nothing " \
                  "new): 414→415"
+                 "popolwuj ADDED — identity quc: 414→415"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1052,5 +1053,7 @@ class PosturesTest < Minitest::Test
     # langas joins pending (the Quechua corpus waits on a qwc node; its
     # Guaraní and Tupi records claim existing anchors): pending 1→2.
     assert_equal({ "dates" => 62, "codemap" => 60, "identity" => 291, "pending" => 2 }, by_posture)
+    # popolwuj joins identity (quc, the K'iche' text): 291→292.
+    assert_equal({ "dates" => 62, "codemap" => 60, "identity" => 292, "pending" => 1 }, by_posture)
   end
 end

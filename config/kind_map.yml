@@ -7612,3 +7612,10 @@ sources:
       "Religious": "a subject domain, not a kind — the site's label covers saints' lives, doctrinal
         treatises, scripture, creeds and visions alike (112 texts in 17 manuscripts); the
         per-title fold waits on the crawl's full list of titles"
+  popolwuj:           # one work, census 2026-12-25: the K'iche' text and its Spanish column
+    # The Popol Wuj tells the creation of the world and of people, the
+    # hero twins' contest with the lords of Xibalba, then the migrations and
+    # lineages of the K'iche' lords down to the 1550s: a sacred narrative
+    # that ends as a dynastic history. Myth is the head the work is read by;
+    # a whole-source declaration, the parse-time mapping call.
+    source_kind: literary/narrative/myth

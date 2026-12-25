@@ -1,0 +1,10 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: popolwuj
+adapter_test: null
+retrieved: "2026-12-25"
+files:
+  - path: xom-all-flat-mod-pnums.xml
+    url: https://raw.githubusercontent.com/Multepal/popolwuj-original/b97020ee7ae2c877e459dcdd3e3ca31162c3f740/xom-all-flat-mod-pnums.xml
+    whole: false
+    trim: "seven paragraphs per column kept (K'iche' p01, p02, p03, p16, p88 and the two unnumbered after p88; the Spanish paragraphs pointing at them); header and column divs intact; re-serialized through Nokogiri"

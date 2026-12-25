@@ -640,6 +640,8 @@ module Nabu
           "pnm" => :structured, # the inscription's dating sort codes at dynasty grain (TLA
           #                       thesaurus bands; the label raw); place = the object's provenance,
           #                       else its production place, with WGS84/TM/Pleiades from PNM's places
+          "popolwuj" => :structured, # the K'iche' text's composition c. 1554–1558 (class
+          #                            composition); the copy of 1701–1703 rides metadata only
           "ppchy" => :structured, # P152: each text's sources-page Date (a year, Approx., Between,
           #                         19xx, the court testimony's range); place = the dialect's
           #                         town/region localization (Regensburg, Cracow, Prague …)

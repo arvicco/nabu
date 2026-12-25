@@ -1,0 +1,17 @@
+sources:
+  popolwuj:
+    # kind machine-postured — kind_map.yml source_kind literary/narrative/myth.
+    lect: {posture: identity, note: "quc — the K'iche' of the mid-sixteenth-century highland
+        lords, in the Spanish-based alphabet of the friars (Parra's ꜫ for /q'/, ꜩ for /tz'/)
+        as Ximénez copied it. The bare code is the claim: the registry holds no K'iche' node
+        (quc, parent myn; a colonial stage is the candidate mint). Ximénez's Spanish column,
+        the -es sibling, is spa (early eighteenth-century Spanish, es unstaged there)"}
+    dating: {posture: dated, note: "the K'iche' text's composition c. 1554–1558 (class
+        composition; the last generation of lords it names), the copy of 1701–1703 in metadata;
+        the Spanish sibling 1701–1703. :structured"}
+    places: {posture: unplaced, note: "the file states no place of composition or copy (its
+        pubPlace lines name the holding library and Guatemala as publishers); the text's own
+        places are tagged inline as Multepal topics (rs ana, e.g. TINAMIT_K'ICHE') and ride
+        each paragraph's 'topics' annotation, never a document place"}
+    script: {posture: implied, note: "Latin script of the colonial K'iche' orthography with
+        Parra's letters ꜫ and ꜩ (Unicode Latin Extended-D) and ÿ, as the encoders give them"}
