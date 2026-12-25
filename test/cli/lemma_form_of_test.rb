@@ -75,6 +75,38 @@ module CLI
       end
     end
 
+    # ཆོས and a Latin "Chos" (and an Old High German kiosan spelled chos)
+    # share the folded key "chos": the card of the Tibetan-script lemma
+    # keeps to Tibetan, its also-a-form-of line and its earliest passages
+    # too.
+    def test_lemma_card_of_a_tibetan_script_lemma_keeps_to_tibetan
+      with_corpus do |config|
+        out, err, status = with_config(config) { run_cli(%w[lemma ཆོས]) }
+        assert_nil status, err
+        assert_match(/^lemma ཆོས \[xct\] — /, out)
+        refute_match(/kiosan|Chos|lat/, out)
+        earliest, err, status = with_config(config) { run_cli(%w[lemma ཆོས --earliest 5]) }
+        assert_nil status, err
+        assert_match(/urn:s:xct:1/, earliest)
+        refute_match(/urn:t:chos|Choum/, earliest)
+        latin, = with_config(config) { run_cli(%w[lemma chos]) }
+        assert_match(/\[lat, xct\]/, latin, "typed in Latin letters the key is no script claim")
+      end
+    end
+
+    # A lemma hit's snippet is a window of the stored text around the token
+    # that carries the lemma, the token bracketed — not the passage's
+    # opening, where the word may not stand at all.
+    def test_search_lemma_snippet_shows_and_marks_the_token
+      with_corpus do |config|
+        out, err, status = with_config(config) { run_cli(%w[search --lemma ཆོས --lang xct]) }
+        assert_nil status, err
+        hit = out.lines.drop_while { |line| !line.start_with?("urn:s:xct:1") }
+        assert_match(/\[ཆོས་\]དང་ལྡན་པ་/, hit[1], "the snippet line shows the token, bracketed")
+        assert_operator hit[1].length, :<=, 110
+      end
+    end
+
     private
 
     def with_corpus(form_index: true)
@@ -108,6 +140,10 @@ module CLI
       passage(document(silver, "urn:s:lat"), 1, [%w[fero tulit]])
       passage(document(silver, "urn:s:lat2"), 1, [%w[fert fert]])
       passage(document(gold, "urn:t:fin", language: "fin"), 1, [%w[tulla tulit]], language: "fin")
+      passage(document(silver, "urn:t:chos", language: "lat"), 1, [%w[Chos Choum]])
+      passage(document(gold, "urn:t:goh", language: "goh"), 1, [%w[kiosan chos]], language: "goh")
+      folio = "#{'བ་དང་། ' * 30}ཆོས་དང་ལྡན་པ་ #{'ཕྱི་དགྲ་དང་། ' * 10}"
+      passage(document(silver, "urn:s:xct", language: "xct"), 1, [%w[ཆོས ཆོས་]], language: "xct", text: folio)
     end
 
     def document(source, urn, language: "lat")
@@ -115,9 +151,8 @@ module CLI
                                    content_sha256: "x", revision: 1)
     end
 
-    def passage(doc, sequence, pairs, language: "lat")
+    def passage(doc, sequence, pairs, language: "lat", text: pairs.map(&:last).join(" "))
       tokens = pairs.map { |lemma, form| { "lemma" => lemma, "form" => form } }
-      text = pairs.map(&:last).join(" ")
       Nabu::Store::Passage.create(document_id: doc.id, urn: "#{doc.urn}:#{sequence}", sequence: sequence,
                                   language: language, text: text, text_normalized: text,
                                   annotations_json: JSON.generate({ "tokens" => tokens }),

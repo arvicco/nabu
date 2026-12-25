@@ -493,6 +493,7 @@ module MCP
       assert_equal "λέγω", hits.first.fetch("lemma")
       assert_equal "εἶπας", hits.first.fetch("surface_forms")
       assert_equal "open", hits.first.fetch("license_class")
+      assert_equal "σὺ δὲ [εἶπας].", hits.first.fetch("snippet"), "the token carrying the lemma, bracketed"
     end
 
     # A lemma layer's row (Store::LemmaLayers) carries the licence of the

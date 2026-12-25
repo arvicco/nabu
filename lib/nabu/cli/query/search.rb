@@ -2327,9 +2327,10 @@ module Nabu
       end
 
       # Render lemma hits: urn + language, the dictionary form with the surface
-      # form(s) that attest it, then the PRISTINE passage line (truncated) —
-      # the surface form already marks the match, so readability wins over a
-      # folded snippet here. Non-gold hits are labeled per hit — gold stays
+      # form(s) that attest it, then a window of the PRISTINE passage text
+      # around the token carrying the lemma, the token bracketed
+      # (Query::LemmaSnippet) — never a folded snippet, and never the
+      # passage's opening when the word stands further on. Non-gold hits are labeled per hit — gold stays
       # unlabeled, the pre-tier render exactly (P26-0 silver; P34-3
       # equivalence: a Latin key on a non-Latin passage, scholar-curated,
       # never attestation); the footer totals each non-gold share and names
@@ -2367,7 +2368,8 @@ module Nabu
           tier = result.tier == "gold" ? "" : " [#{result.tier}]"
           say "#{result.urn}#{" [#{result.language}]" if result.language}#{tier}#{lemma_hit_date(result.date)}  " \
               "#{result.lemma} → #{forms}#{gloss}#{token_gloss}#{morph}"
-          say "  #{display_text(truncate_line(result.text), result.language)}"
+          say "  #{display_snippet(Nabu::Query::LemmaSnippet.render(result.text, result.surface_forms),
+                                   result.language)}"
         end
         print_lemma_footer(results, axis: axis, incomplete: incomplete, place_note: place_note)
         return if undated.nil?
