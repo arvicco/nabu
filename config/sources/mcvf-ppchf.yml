@@ -19,7 +19,10 @@ mcvf-ppchf:
   # Morin, eds. 2021; Kroch & Santorini, eds. 2021;
   # github.com/beatrice57/mcvf-plus-ppchf): c. 1100–1590 (PPCHF from the
   # Strasbourg Oaths, 842), hand-corrected tags and hand-made constituency
-  # trees, no lemmas. penn-psd family, :ppchf profile. The 25 PPCHF files
+  # trees, no lemmas (search --lemma alone never returns its lines; with
+  # --near it can, because proximity expands the lemma to the surface forms
+  # OTHER sources attest — conquerre → cunquist from bfm and UD — and
+  # matches those words in this text). penn-psd family, :ppchf profile. The 25 PPCHF files
   # parsed over the Base de français médiéval's own editions are aligned
   # to the held bfm documents, never minted twice; MCVF 1.0 (2009) and the
   # annotation manual are rejected grains outside the sparse cone.
