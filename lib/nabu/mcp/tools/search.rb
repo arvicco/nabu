@@ -263,7 +263,9 @@ module Nabu
                                    "not with sense/similar_to." },
           scan: { type: "boolean", default: false,
                   description: "Filter-first walk (the CLI's search --scan): EVERY match of query " \
-                               "(or lemma) is walked in corpus order through the filters — " \
+                               "(or lemma) is walked in passage order (the order each source was " \
+                               "loaded; a lemma scan scoped to a per-book Bible edition reads its books " \
+                               "in the verse hub's order) through the filters — " \
                                "deterministic, never sampled, no ceiling. Needs a filter. Without it " \
                                "a filtered page is already completed by a bounded walk; use scan when " \
                                "the note says that walk stopped. Not with near/words." },
@@ -935,7 +937,10 @@ module Nabu
                           near: near, window: window, lang: lang, license: license, limit: limit,
                           source: source, sources: sources, **documents), searcher]
           elsif mode == :lemma
-            searcher = Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto)
+            # The scan walks a per-book edition in the verse hub's book order.
+            book_order = Query::BookOrder.from_registry(resolve(@alignments)) if scan
+            searcher = Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto,
+                                              book_order: book_order)
             walk = scan ? { walk_ceiling: nil } : {}
             [searcher.run(term, lang: lang, license: license, limit: limit, morph: morph, gloss: gloss,
                                 source: source, sources: sources, sort: sort, **documents, **walk), searcher]

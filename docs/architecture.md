@@ -2615,7 +2615,15 @@ a glob — no index by design), so the set costs a scan of the documents
 table on every query, where the walk costs only the term's own postings.
 `search --lemma` does the same over the lemma's attesting passage ids (an
 index-only read of the lemma postings index, one range per tier and folded
-variant, probed through the catalog filters a slice at a time), and `--lemma … --scan` lifts its ceiling. `search --count` totals
+variant, probed through the catalog filters a slice at a time), and `--lemma … --scan` lifts its ceiling. "Corpus order" is passage
+order — the order each source was loaded — which for an edition minted one
+document per book is the alphabetical order of the books' sigla. So
+`--lemma … --scan` scoped by `--source`/`--axis` to such an edition reads
+its books in the order the verse hub registers them for that edition
+(`Query::BookOrder` over config/alignments.yml: Old Testament, the psalms
+work, New Testament), books the hub does not name after them in passage
+order — query-side, nothing stored. Text `--scan` keeps passage order.
+`search --count` totals
 the matches under the filters exactly: one FTS count when nothing
 catalog-side is active, the full walk otherwise.
 

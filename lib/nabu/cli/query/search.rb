@@ -392,6 +392,17 @@ module Nabu
       place, kind, facets, lect, script) --lemma reads the filtered
       documents first and needs no walk.
 
+      SCAN ORDER (--scan): the walk is in passage order — the order each
+      source was loaded, which for most sources is its own document order but
+      for an edition minted one document per book follows the books' sigla
+      (Amos before Genesis). --lemma --scan scoped by --source/--axis to such
+      an edition reads its books in the order the verse hub
+      (config/alignments.yml) registers them for that edition — Old
+      Testament, then the hub's psalms, then the New — with every book the
+      hub does not name after them, in passage order; verified hits still
+      come before automatic ones. A source the hub does not order, and a
+      plain-text --scan, keep passage order.
+
       COUNT (--count): the total number of matching passages under the
       filters, every match counted, instead of a page — plain text search or
       --lemma (with --morph/--gloss too).
@@ -446,9 +457,10 @@ module Nabu
                           "find-locations, e.g. rundata): 59.86,17.64,50 keeps documents found " \
                           "within 50 km; coordinate-less documents fall out"
     option :scan, type: :boolean, default: false,
-                  desc: "Filter-first mode: walk EVERY match of the term (or --lemma) in corpus order " \
-                        "intersected with the active filters — deterministic, never sampled, no " \
-                        "ceiling; needs a term AND a filter"
+                  desc: "Filter-first mode: walk EVERY match of the term (or --lemma) intersected with " \
+                        "the active filters, in passage order (the order each source was loaded; --lemma: " \
+                        "the hub's book order for a per-book Bible edition, see SCAN ORDER) — " \
+                        "deterministic, never sampled, no ceiling; needs a term AND a filter"
     option :count, type: :boolean, default: false,
                    desc: "Print the total number of matching passages under the active filters " \
                          "(every match counted, never sampled) instead of a page; plain text search " \
@@ -2196,9 +2208,11 @@ module Nabu
 
         validate_source!(catalog, options[:source])
         axis_names, axis_slugs = axis_membership(command: "search", config: config)
+        # The scan walks a per-book edition in the verse hub's book order.
+        book_order = Nabu::Query::BookOrder.load(config.alignments_path) if scan
         searcher = Nabu::Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext,
                                                 lects: require_lects!(config, options[:lect]) || :auto,
-                                                places: lemma_places(config))
+                                                places: lemma_places(config), book_order: book_order)
         filters = { lang: options[:lang], license: options[:license], morph: options[:morph],
                     source: options[:source], sources: axis_slugs, gold_only: options[:gold_only],
                     loans: loans_filter, gloss: options[:gloss], **lemma_document_filters(catalog) }

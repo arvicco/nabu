@@ -778,6 +778,61 @@ module Query
       assert_nil query.incomplete_hint
     end
 
+    # -- the scan walks a per-book edition in its canonical book order ------
+
+    # The Peshitta is minted one document per book, addressed by sigla, and
+    # its documents load in siglum order (am before gn), so passage order
+    # reads Amos 1:2 before Genesis 1:3. Both verses are the held text.
+    def seed_peshitta_books
+      source = Nabu::Store::Source.create(slug: "peshitta", name: "Peshitta", adapter_class: "TestAdapter",
+                                          license_class: "open")
+      amos = make_document(urn: "urn:nabu:peshitta:am", source: source, title: "Amos", language: "syc")
+      genesis = make_document(urn: "urn:nabu:peshitta:gn", source: source, title: "Genesis", language: "syc")
+      kings = make_document(urn: "urn:nabu:peshitta:rg1", source: source, title: "Kings_1", language: "syc")
+      make_passage(amos, urn: "urn:nabu:peshitta:am:1.2", text: "ܘܐܡܪ ܡܪܝܐ ܡܢ ܨܗܝܘܢ ܢܢܗܡ", sequence: 0,
+                         language: "syc", lemmas: [%w[ܐܡܪ ܘܐܡܪ]])
+      make_passage(genesis, urn: "urn:nabu:peshitta:gn:1.3", text: "ܘܐܡܪ ܐܠܗܐ ܢܗܘܐ ܢܘܗܪܐ", sequence: 0,
+                            language: "syc", lemmas: [%w[ܐܡܪ ܘܐܡܪ]])
+      make_passage(genesis, urn: "urn:nabu:peshitta:gn:1.6", text: "ܘܐܡܪ ܐܠܗܐ ܢܗܘܐ ܪܩܝܥܐ", sequence: 1,
+                            language: "syc", lemmas: [%w[ܐܡܪ ܘܐܡܪ]])
+      make_passage(kings, urn: "urn:nabu:peshitta:rg1:1.1", text: "ܘܐܡܪܘ ܠܗ ܥܒܕܘܗܝ", sequence: 0,
+                          language: "syc", lemmas: [%w[ܐܡܪ ܘܐܡܪܘ]])
+      rebuild!
+    end
+
+    def peshitta_book_order
+      Nabu::Query::BookOrder.new({ "urn:nabu:peshitta:gn" => 0, "urn:nabu:peshitta:am" => 1 })
+    end
+
+    def test_the_scan_walks_a_per_book_edition_in_its_canonical_book_order
+      seed_peshitta_books
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext, book_order: peshitta_book_order)
+
+      assert_equal %w[urn:nabu:peshitta:gn:1.3 urn:nabu:peshitta:gn:1.6 urn:nabu:peshitta:am:1.2
+                      urn:nabu:peshitta:rg1:1.1],
+                   query.run("ܐܡܪ", source: "peshitta", limit: 10, walk_ceiling: nil).map(&:urn),
+                   "Genesis before Amos; a book the hub does not name follows the ranked books"
+      assert_equal %w[urn:nabu:peshitta:gn:1.3],
+                   query.run("ܐܡܪ", source: "peshitta", limit: 1, walk_ceiling: nil).map(&:urn),
+                   "the first attestation in the scan is the first of Genesis"
+    end
+
+    def test_without_a_book_order_the_scan_keeps_passage_order
+      seed_peshitta_books
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+
+      assert_equal "urn:nabu:peshitta:am:1.2",
+                   query.run("ܐܡܪ", source: "peshitta", limit: 1, walk_ceiling: nil).first.urn
+    end
+
+    def test_the_book_order_rides_only_the_scan
+      seed_peshitta_books
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext, book_order: peshitta_book_order)
+
+      assert_equal "urn:nabu:peshitta:am:1.2", query.run("ܐܡܪ", source: "peshitta", limit: 1).first.urn,
+                   "a plain page keeps hit order (the scan is the walk that promises an order)"
+    end
+
     def test_count_totals_the_attestations_under_the_filters
       seed_window_exhausting_lemmas(open_rows: 25)
 

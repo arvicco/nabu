@@ -5,6 +5,7 @@ require "json"
 require_relative "../lemma_keys"
 require_relative "../normalize"
 require_relative "../store/indexer"
+require_relative "book_order"
 require_relative "catalog_join"
 require_relative "document_filters"
 require_relative "lemma_documents"
@@ -123,13 +124,16 @@ module Nabu
       # a small slice). +lects+ is the `lect:` filter's resolution seam and
       # +places+ the `place:` name-resolution seam — Search's contract
       # (Search#initialize), so a lemma filter reads them exactly as text
-      # search does.
-      def initialize(catalog:, fulltext:, token_slice: TOKEN_SLICE, lects: :auto, places: nil)
+      # search does. +book_order+ (a BookOrder, or nil) orders the scan
+      # (#book_ordered_page): an edition minted one document per book is
+      # walked in the verse hub's book order, not its sigla's.
+      def initialize(catalog:, fulltext:, token_slice: TOKEN_SLICE, lects: :auto, places: nil, book_order: nil)
         @catalog = catalog
         @fulltext = fulltext
         @token_slice = token_slice
         @lects = lects
         @places = places
+        @book_order = book_order
         @layers = LemmaLayers.new(catalog: catalog, fulltext: fulltext)
       end
 
@@ -157,7 +161,9 @@ module Nabu
       # that word (TokenGlosses — whole-word, case-insensitive); it rides the
       # same lemma-anchored token pass as +morph+ and composes with it.
       # +walk_ceiling+ bounds the filtered walk (WALK_CEILING note); nil
-      # walks every attestation (`search --lemma … --scan`).
+      # walks every attestation (`search --lemma … --scan`); scoped to a
+      # source the verse hub orders by book, that walk reads its books in
+      # the hub's order (#book_ordered_page).
       #
       # The document filters compose with the lemma exactly as with text
       # search (CatalogJoin#visible_passages, one semantics): +from+/+to+
@@ -194,6 +200,11 @@ module Nabu
           # see #run_with_morph), so its pages are always complete.
           return run_with_morph(variants, token_filter, filters: filters, limit: limit, urn: urn,
                                                         gold_only: gold_only)
+        end
+        if walk_ceiling.nil? && urn.nil? && (ordered = book_ordered_sources(filters))
+          page, by_id = book_ordered_page(variants, filters, ordered, limit: limit, gold_only: gold_only)
+          results = page.map { |row| build_result(row, by_id.fetch(row.fetch(:passage_id))) }
+          return attach_glosses(attach_token_glosses(results, page, variants.to_set))
         end
         if urn.nil? && (document_filters?(filters) || license_document_first?(variants, filters, gold_only))
           page, by_id = scoped_page(variants, filters, limit: limit, gold_only: gold_only, ceiling: walk_ceiling)
@@ -560,6 +571,65 @@ module Nabu
                              "stopped — later attestations were not checked; --scan walks them all"
         end
         [page, page_hits(variants, page.map { |row| row.fetch(:passage_id) }, gold_only: gold_only)]
+      end
+
+      # The scan's scope among the sources the verse hub orders by book
+      # (BookOrder) — the --source and axis slugs it names — or nil: no
+      # book order, or a scan not scoped to such a source.
+      def book_ordered_sources(filters)
+        return nil if @book_order.nil? || @book_order.empty?
+
+        scope = [filters[:source], *Array(filters[:sources])].compact.map(&:to_s)
+        ordered = scope.select { |slug| @book_order.sources.include?(slug) }.uniq
+        ordered.empty? ? nil : ordered
+      end
+
+      # The scan's page when it is scoped to a source ordered by book: every
+      # attestation, tier first as always; within a tier, each such
+      # source's attestations gather where its first one stood and are read
+      # book by book in the hub's order (BookOrder#rank), passage order
+      # within a book; a book the hub does not name follows the ranked
+      # ones in passage order. Attestations in any other source keep hit
+      # order. Then the page fills through the catalog filters as the walk
+      # does (#fill_page). Returns [page rows, {passage_id => index row}].
+      def book_ordered_page(variants, filters, slugs, limit:, gold_only:)
+        columns = tier_column? ? %i[passage_id tier] : %i[passage_id]
+        languages = Nabu::Languages.code_variants(filters[:lang]) if filters[:lang]
+        postings = ordered_postings(variants, columns: columns, limit: nil, gold_only: gold_only,
+                                              languages: languages, distinct: true)
+                   .uniq { |row| row.fetch(:passage_id) }
+        placed = book_placements(postings.map { |row| row.fetch(:passage_id) }, slugs)
+        anchors = {}
+        keyed = postings.each_with_index.map do |row, index|
+          id = row.fetch(:passage_id)
+          tier = TIER_RANK.fetch(row[:tier], TIER_RANK.size)
+          source_id, rank = placed[id]
+          key = if source_id
+                  [tier, anchors[[source_id, tier]] ||= index, rank || Float::INFINITY, id]
+                else
+                  [tier, index, 0, id]
+                end
+          [key, id]
+        end
+        ids = keyed.sort_by(&:first).map(&:last)
+        page = fill_page(ids, filters, limit)
+        [page, page_hits(variants, page.map { |row| row.fetch(:passage_id) }, gold_only: gold_only)]
+      end
+
+      # {passage id => [source id, book rank or nil]} for the +ids+ that lie
+      # in the sources +slugs+, read a slice at a time.
+      def book_placements(ids, slugs)
+        source_ids = @catalog[:sources].where(slug: slugs).select_map(:id)
+        return {} if source_ids.empty?
+
+        ids.each_slice(WALK_SLICE).with_object({}) do |slice, placed|
+          @catalog[:passages].join(:documents, id: Sequel[:passages][:document_id])
+                             .where(Sequel[:passages][:id] => slice, Sequel[:documents][:source_id] => source_ids)
+                             .select(Sequel[:passages][:id], Sequel[:documents][:source_id], Sequel[:documents][:urn])
+                             .each do |row|
+            placed[row.fetch(:id)] = [row.fetch(:source_id), @book_order.rank(row.fetch(:urn))]
+          end
+        end
       end
 
       # Distinct attesting passage ids in hit order (#hit_order) — an
