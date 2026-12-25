@@ -836,6 +836,7 @@ language_notes(id, lang_code, kind[name|family|context|…], body, source,
 **The shipped model-driven lanes (P84-1, P93-4).** Two local-model lanes landed after this section was first designed, and both settled the bridge question the same way: ONE Python subprocess per campaign inside an owner-bootstrapped venv (`rake tools:stanza[<lang>]` / `rake tools:embed`), spoken to over a line protocol through `Shell.duplex` — no HTTP sidecar, no per-call spawning, Ruby stays the orchestrator, and the suite drives a fake worker over the identical protocol.
 
 - **Silver lemmatization** (`nabu lemma-enrich`, P84-1; [lemma-enrichment.md](lemma-enrichment.md)): a Stanza tagger fills the passages no gold annotation covers, wave 1 Latin; Classical Syriac's lane runs the SEDRA form resolver instead of a model, Classical Tibetan's lays ACTib's tags on the Kangyur with a lookup lemma (§16 shelf five). Its output is an ACQUISITION — JSONL shards on the `local-lemmas` shelf through `Nabu::LemmaShelf` (§16) — projected into `passage_lemmas` as tier `silver` only on request (`--index`/`--index-only`), never by a rebuild.
+- **Silver lemmatization** (`nabu lemma-enrich`, P84-1; [lemma-enrichment.md](lemma-enrichment.md)): a Stanza tagger fills the passages no gold annotation covers, wave 1 Latin; Classical Syriac's lane runs the SEDRA form resolver instead of a model (§16 shelf five). Its output is an ACQUISITION — JSONL shards on the `local-lemmas` shelf through `Nabu::LemmaShelf` (§16) — projected into `passage_lemmas` as tier `silver` only on request (`--index`/`--index-only`), never by a rebuild. A shelf record carrying a licence class (the SEDRA lane: nc) projects as a lemma-layer row of its asserting source (`layer_source_id`; §16, shelf five), so its licence is the row's own.
 - **Silver scansion** (`nabu scan-meter`, P152; §16 shelf eight): a rule-based syllabifier + quantitative scanner (`Nabu::Scansion`, no model, no lexicon) for Greek and Latin dactylic verse — hexameter and elegiac pentameter only — over the lines no gold meter covers. Its verdicts are HEAVY-derived under the cost law — JSONL shards on the `local-meter` shelf through `Nabu::MeterShelf` — and reach the meter layer (`enrichments`, kind `meter`, model `nabu-scan`, payload grade `silver`) only through the owner-armed projection, which then replays in every builder pass. Validated against the held pedecerto/hypotactic gold (§16).
 - **Semantic embeddings** (`nabu embed`, P93-4; [embed.md](embed.md)): `multilingual-e5-base` run locally over the `embed_index: true` literary core into `local/vectors.sqlite3` — the time-heavy instance store whose lifecycle §5 describes (keyed `(model, urn)` + text sha, rebuild-proof, delta-only). Same-language retrieval only; the gloss-vector half of the original design was not built.
 
@@ -3398,7 +3399,16 @@ cheap to re-derive (about two minutes for the whole language), but it rides
 the same shelf and the same owner-word projection so that one lane machine
 serves every silver lemma; its records carry `license_class: "nc"` (SEDRA is
 CC BY-NC 4.0), the one record field a model lane leaves unset (the shelf's
-own class). Hand-checked annotation wins by the insert-if-absent rule: a
+own class). The projection reads that class by the lemma layers' one
+mechanism (§5): a licensed record's rows name the source that asserted
+them in `layer_source_id` (the worker a record names maps to its source in
+`SilverLemmaIndexer::ASSERTING_SOURCES`: `sedra` → the catalog's `sedra`
+row, nc) and that source is listed in `passage_lemma_layers`, so every
+licence-aware reader reads them as nc on the open passages they lie on. A
+licensed record nothing can name — its source absent from the catalog or
+looser than the record's class, or a lemma table built before the column —
+is not projected (counted). The projection cache carries each row's class
+and worker (projection version v3-licence). Hand-checked annotation wins by the insert-if-absent rule: a
 passage that gains gold rows is skipped by the projection. When the shelf
 holds several lanes, `--index`/`--index-only` project the named lane alone
 (`LemmaShelf#lane`, a per-lane cache file beside the whole-shelf one) and

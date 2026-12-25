@@ -300,8 +300,11 @@ class LemmaEnrichTest < Minitest::Test
   # The shelved syc lane projects through the unchanged silver indexer:
   # one row per (passage, folded lemma), the ambiguous candidates each a
   # row, a lemma-less token none — and a lane-scoped view leaves the other
-  # lanes' records alone.
+  # lanes' records alone. Every row names SEDRA as the source that
+  # asserted it, so it reads as SEDRA's nc, never as the passage's own.
   def test_the_syc_lane_projects_into_silver_passage_lemmas
+    sedra = Nabu::Store::Source.create(slug: "sedra", name: "SEDRA", adapter_class: "TestAdapter",
+                                       license_class: "nc")
     verse = make_passage(urn: "urn:d:1:1", text: "ܡܢ ܒܢܝ ܘܢܕܘܪܘ", sequence: 0, language: "syc")
     make_passage(urn: "urn:d:1:2", text: "verba", sequence: 1)
     Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
@@ -314,6 +317,7 @@ class LemmaEnrichTest < Minitest::Test
     rows = @fulltext[Nabu::Store::Indexer::LEMMA_TABLE].where(tier: "silver").all
     assert_equal [verse.id], rows.map { |r| r[:passage_id] }.uniq
     assert_equal %w[ܒܢܝ ܒܪܐ ܡܢ], rows.map { |r| r[:lemma_raw] }.sort
+    assert_equal [sedra.id], rows.map { |r| r[:layer_source_id] }.uniq
   end
 
   # -- the Classical Tibetan lane: ACTib's tags through the anchor map ------

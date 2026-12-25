@@ -384,5 +384,111 @@ module Store
       assert_equal 1, @fulltext[:lemma_frequencies].where(lemma_folded: "frons", tier: "silver")
                                                    .get(:passage_count)
     end
+
+    # -- licensed shelf records: the row names its asserting source --------
+    # The Classical Syriac lane matches forms against SEDRA (CC BY-NC 4.0)
+    # and stamps its records license_class "nc". Projected onto an open
+    # passage, each row names SEDRA as the source that asserted it
+    # (layer_source_id, the lemma layers' column) and SEDRA is recorded
+    # among the index's layers, so every licence-aware reader reads the
+    # row as nc — never as the open passage's own.
+
+    def sedra!
+      Nabu::Store::Source.create(slug: "sedra", name: "SEDRA", adapter_class: "TestAdapter", license_class: "nc")
+    end
+
+    def shelve_licensed(urn:, tokens:, model: "sedra", license_class: "nc", language: "syc")
+      @shelf.append_batch!(language: language, records: [
+                             Nabu::LemmaShelf::Record.new(
+                               urn: urn, language: language, source: "edr", model: model,
+                               model_version: "5.0", package: "syc:consonantal-exact-all", tokens: tokens,
+                               generated_at: "2026-12-24T00:00:00Z", license_class: license_class
+                             )
+                           ])
+    end
+
+    SYRIAC = "ܘܡܠܟܐ ܕܘܝܕ"
+
+    def seed_syriac
+      doc = make_document
+      make_passage(doc, urn: "urn:d:1:1", language: "syc", text: SYRIAC)
+      make_passage(doc, urn: "urn:d:1:2", sequence: 1, language: "syc", text: SYRIAC)
+      rebuild_gold!
+    end
+
+    def layer_column(urn) = lemmas_of(urn).select_map(:layer_source_id).uniq
+
+    def test_a_licensed_record_names_its_asserting_source_on_every_row
+      sedra = sedra!
+      seed_syriac
+      shelve_licensed(urn: "urn:d:1:1", tokens: [%w[ܘܡܠܟܐ ܡܠܟܐ X], %w[ܕܘܝܕ ܕܘܝܕ X]])
+      shelve(urn: "urn:d:1:2", language: "syc", tokens: [%w[ܕܘܝܕ ܕܘܝܕ X]])
+
+      result = apply!
+      assert_equal 2, result.passages_indexed
+      assert_equal [sedra.id], layer_column("urn:d:1:1"), "the nc lane's rows name SEDRA"
+      assert_equal [nil], layer_column("urn:d:1:2"), "a record with no class stays the passage's own row"
+      assert_equal [sedra.id], Nabu::Store::LemmaLayers.layer_ids(@fulltext),
+                   "the index records SEDRA among its layers, so readers screen its rows"
+      layers = Nabu::Query::LemmaLayers.new(catalog: @catalog, fulltext: @fulltext)
+      assert_equal "nc", layers.row_class("open", layer_column("urn:d:1:1").first)
+    end
+
+    def test_the_cached_apply_names_the_asserting_source_too
+      sedra = sedra!
+      seed_syriac
+      shelve_licensed(urn: "urn:d:1:1", tokens: [%w[ܘܡܠܟܐ ܡܠܟܐ X]])
+      shelve(urn: "urn:d:1:2", language: "syc", tokens: [%w[ܕܘܝܕ ܕܘܝܕ X]])
+      cache = Nabu::Store::SilverLemmaCache.new(path: File.join(@tmpdir, "cache.sqlite3"))
+      cache.build!(shelf: @shelf)
+
+      result = Nabu::Store::SilverLemmaIndexer.apply_cached!(catalog: @catalog, fulltext: @fulltext, cache: cache)
+      assert_equal 2, result.passages_indexed
+      assert_equal [sedra.id], layer_column("urn:d:1:1")
+      assert_equal [nil], layer_column("urn:d:1:2")
+      assert_equal [sedra.id], Nabu::Store::LemmaLayers.layer_ids(@fulltext)
+    end
+
+    # Nothing to name the rows by — the asserting source has no catalog
+    # row, the worker maps to no source, or the source's class is looser
+    # than the record's: the record is not projected (an unnamed row would
+    # read as the open passage's own).
+    def test_a_licensed_record_whose_asserting_source_cannot_carry_its_class_is_not_projected
+      seed_syriac
+      shelve_licensed(urn: "urn:d:1:1", tokens: [%w[ܘܡܠܟܐ ܡܠܟܐ X]])
+      shelve_licensed(urn: "urn:d:1:2", tokens: [%w[ܕܘܝܕ ܕܘܝܕ X]], model: "mystery")
+
+      result = apply!
+      assert_equal 0, result.passages_indexed, "SEDRA is not in the catalog; mystery names no source"
+      assert_equal 2, result.skipped_licence
+      assert_empty lemmas.where(tier: "silver").all
+
+      Nabu::Store::Source.create(slug: "sedra", name: "SEDRA", adapter_class: "TestAdapter", license_class: "open")
+      assert_equal 0, apply!.passages_indexed, "a source looser than the record's class cannot carry it"
+    end
+
+    # A lemma table built before the column (the live file until the full
+    # rebuild) cannot name the asserting source: a licensed record is not
+    # projected there, an unlicensed one is, exactly as before.
+    def test_a_table_without_the_column_takes_no_licensed_rows
+      sedra!
+      seed_syriac
+      OldLemmaShape.downgrade!(@fulltext)
+      shelve_licensed(urn: "urn:d:1:1", tokens: [%w[ܘܡܠܟܐ ܡܠܟܐ X]])
+      shelve(urn: "urn:d:1:2", language: "syc", tokens: [%w[ܕܘܝܕ ܕܘܝܕ X]])
+
+      result = apply!
+      assert_equal 1, result.passages_indexed
+      assert_equal 1, result.skipped_licence
+      assert_empty lemmas_of("urn:d:1:1").all
+      assert_equal %w[silver], lemmas_of("urn:d:1:2").select_map(:tier)
+
+      cache = Nabu::Store::SilverLemmaCache.new(path: File.join(@tmpdir, "cache.sqlite3"))
+      cache.build!(shelf: @shelf)
+      lemmas.where(tier: "silver").delete
+      cached = Nabu::Store::SilverLemmaIndexer.apply_cached!(catalog: @catalog, fulltext: @fulltext, cache: cache)
+      assert_equal [1, 1], [cached.passages_indexed, cached.skipped_licence]
+      assert_empty lemmas_of("urn:d:1:1").all
+    end
   end
 end

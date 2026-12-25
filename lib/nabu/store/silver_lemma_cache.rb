@@ -26,7 +26,9 @@ module Nabu
       # Normalize.search_form, the grouping rule, or the identity-lemma
       # rule changes semantics; a stale version invalidates the cache.
       # v2-tokens: each row carries its running-word count (tokens).
-      PROJECTION_VERSION = "v2-tokens"
+      # v3-licence: a licensed lane's rows carry their record's licence
+      # class and worker (SilverLemmaIndexer names the asserting source).
+      PROJECTION_VERSION = "v3-licence"
 
       FILENAME = "silver-lemmas.sqlite3"
       BATCH = 5_000
@@ -75,6 +77,8 @@ module Nabu
           String :surface_forms
           Integer :identity, null: false
           Integer :tokens, null: false
+          String :license_class
+          String :worker
         end
         db.create_table(:meta) do
           String :shelf_fingerprint, null: false
@@ -154,7 +158,8 @@ module Nabu
           end
           { urn: record.urn, language: record.language, lemma_folded: folded,
             lemma_raw: entry[:raw], surface_forms: entry[:forms].join(", "),
-            identity: identity ? 1 : 0, tokens: entry[:tokens] }
+            identity: identity ? 1 : 0, tokens: entry[:tokens], license_class: record.license_class,
+            worker: (record.model if record.license_class) }
         end
       end
     end

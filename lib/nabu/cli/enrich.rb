@@ -421,7 +421,8 @@ module Nabu
               "(#{commas(result.rows_inserted)} silver rows) — skipped: " \
               "#{commas(result.skipped_covered)} already covered, " \
               "#{commas(result.skipped_missing)} missing/withdrawn, " \
-              "#{commas(result.skipped_mismatch)} language-drifted; " \
+              "#{commas(result.skipped_mismatch)} language-drifted, " \
+              "#{commas(result.skipped_licence)} licensed with no source to name; " \
               "#{commas(result.filtered_lemmas)} lemmas dictionary-filtered"
         ensure
           catalog.disconnect
