@@ -3932,12 +3932,13 @@ CC BY 4.0.
 Jehan Lagadeuc's *Catholicon* (compiled 1464, printed at Tréguier 1499),
 the first dictionary of Breton and of French, each Middle Breton word with
 its French gloss and Latin equivalent, in Le Men's edition (1867) as
-French Wikisource has proofread it. **`en-wikisource-macbain`** —
+French Wikisource has transcribed it. **`en-wikisource-macbain`** —
 Alexander MacBain's *Etymological Dictionary of the Gaelic Language* (2nd
 ed., 1911), the first historical dictionary of Scottish Gaelic, each word
 traced through Irish, Welsh, Breton and reconstructed Celtic to its
-Indo-European comparisons, from the pages proofread on English
-Wikisource. Both texts are in the public domain, the transcriptions CC
+Indo-European comparisons, as English Wikisource has transcribed it.
+Entries from pages not yet proofread there are marked so on the define
+card. Both texts are in the public domain, the transcriptions CC
 BY-SA. **`llyfr-ancr`** — the Book of the Anchorite of Llanddewi Brefi
 (Jesus College MS 119, written 1346): the Welsh *Elucidarium*, *Ymborth
 yr Enaid*, the lives of St David and St Beuno, the Vision of Paul, the

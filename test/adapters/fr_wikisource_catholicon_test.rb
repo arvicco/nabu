@@ -7,7 +7,7 @@ require "test_helper"
 # page listing of the Index (270 rows) and five real Page: envelopes —
 # the Latin prologue (23, proofread, no entry), the first entry page (26,
 # validated), two proofread entry pages (50, 51) and a not-proofread page
-# (75, the rejected specimen).
+# (75, read and marked with its text quality).
 class FrWikisourceCatholiconTest < Minitest::Test
   include StoreTestDB
   include ProofreadDictionaryChecks
@@ -16,13 +16,14 @@ class FrWikisourceCatholiconTest < Minitest::Test
   def proofread_slug = "fr-wikisource-catholicon"
   def proofread_language = "xbm"
   def proofread_api = "https://fr.wikisource.org/w/api.php"
-  def proofread_ref_pages = [26, 50, 51]
+  def proofread_ref_pages = [26, 50, 51, 75]
+  def proofread_unproofread_page = 75
   # 45 pages outside the body (1–22 front matter, 248–270 the colophon,
-  # errata and blanks, of the Index's 270), the not-proofread page 75,
-  # and the prologue page 23 that starts no entry.
-  def proofread_skips = 47
-  # 17 + 15 + 20 paragraphs opening on a small-caps head
-  def proofread_entry_count = 52
+  # errata and blanks, of the Index's 270) and the prologue page 23 that
+  # starts no entry.
+  def proofread_skips = 46
+  # 17 + 15 + 20 + 26 paragraphs opening on a small-caps head
+  def proofread_entry_count = 78
 
   def test_bleiz_reads_breton_french_latin
     bleiz = proofread_entry("50:Bleiz")
@@ -65,6 +66,15 @@ class FrWikisourceCatholiconTest < Minitest::Test
     assert_equal "26:A", first.entry_id
     assert_equal "A, cest la primiere lettre.", first.body
     refute(proofread_entries.any? { |entry| entry.body.include?("Incipit") })
+  end
+
+  # The not-proofread page reads as it stands, its reading errors kept
+  # (canonical means canonical) and the entry marked.
+  def test_a_not_proofread_entry_reads_as_it_stands_and_is_marked
+    entry = proofread_entry("75:Conestabl")
+    assert_equal "conestable", entry.gloss
+    assert_equal({ "page" => 75, "printed_page" => "53", "quality" => "not proofread",
+                   "text_nature" => "not-proofread", "latin" => "conestabularius" }, entry.annotations)
   end
 
   def test_the_prologue_page_is_skipped_as_starting_no_entry

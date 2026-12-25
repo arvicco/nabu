@@ -5,8 +5,10 @@ require "fileutils"
 
 # The shared checks for a dictionary shelf on the ProofreadIndexDictionary
 # base (fr-wikisource-catholicon, en-wikisource-macbain): one Wikisource
-# scan Index whose Page: namespace transcriptions are read page by page,
-# gated on the page's proofreading level. A dictionary shelf serves
+# scan Index whose Page: namespace transcriptions are read page by page
+# at every proofreading level that holds text (1–4; level 0, "without
+# text", is skipped), an entry from a page below "proofread" marked with
+# its text quality. A dictionary shelf serves
 # entries, not passages, so — the GutenbergDictionaryChecks stance — this
 # mirrors AdapterConformance for the dictionary shape: manifest and
 # licence, the page refs (nothing before a fetch), every rejected page
@@ -23,6 +25,8 @@ require "fileutils"
 #   proofread_ref_pages     -> the scan pages the fixture admits, in order
 #   proofread_skips         -> the expected skipped_by_rule count
 #   proofread_entry_count   -> the fixture's entry count
+#   proofread_unproofread_page -> a held not-proofread (level 1) page that
+#                              starts entries
 module ProofreadDictionaryChecks
   def proofread_fixtures = Nabu::TestSupport.fixtures(proofread_slug)
 
@@ -60,8 +64,8 @@ module ProofreadDictionaryChecks
     skips = proofread_adapter.discovery_skips(proofread_fixtures)
     assert_equal proofread_skips, skips.skipped_by_rule
     assert_equal 0, skips.unrecognized
-    assert(skips.notes.any? { |note| note.match?(/not proofread/) })
     assert(skips.notes.any? { |note| note.match?(/outside the dictionary body/) })
+    refute(skips.notes.any? { |note| note.match?(/not proofread/) }, "a not-proofread page is read, not skipped")
   end
 
   def test_parse_yields_dictionary_documents_in_the_shelf_language
@@ -85,19 +89,43 @@ module ProofreadDictionaryChecks
       end
       refute_empty entry.body
       refute_empty entry.headword_folded
-      assert_includes %w[proofread validated], entry.annotations["quality"]
+      assert_includes ["not proofread", "proofread", "validated"], entry.annotations["quality"]
       assert_kind_of Integer, entry.annotations["page"]
     end
   end
 
-  # A page below the proofreading floor never reaches parse, even when
-  # its envelope is held.
-  def test_a_held_page_below_the_floor_is_not_parsed
-    held = Dir.glob(File.join(proofread_fixtures, "pages", "*.json")).map { |path| File.basename(path, ".json").to_i }
-    refused = held - proofread_ref_pages
-    refute_empty refused
+  # The text quality a reader sees on the define card: an entry read
+  # from a page below "proofread" carries text_nature (projected as an
+  # entry facet, config/facet_map.yml); a proofread or validated entry
+  # carries none.
+  def test_an_entry_from_a_not_proofread_page_is_marked_with_its_text_quality
     entries = proofread_entries
-    refused.each { |n| refute(entries.any? { |entry| entry.annotations["page"] == n }) }
+    unproofread = entries.select { |entry| entry.annotations["page"] == proofread_unproofread_page }
+    refute_empty unproofread
+    unproofread.each do |entry|
+      assert_equal "not proofread", entry.annotations["quality"]
+      assert_equal "not-proofread", entry.annotations["text_nature"]
+    end
+    proofread = entries.select { |entry| %w[proofread validated].include?(entry.annotations["quality"]) }
+    refute_empty proofread
+    proofread.each { |entry| refute entry.annotations.key?("text_nature"), entry.entry_id }
+  end
+
+  def test_the_text_quality_mark_rides_the_define_card_as_an_entry_facet
+    map = Nabu::FacetMap.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "facet_map.yml"))
+    assert_equal({ "text_nature" => "text_nature" }, map.entry_fields_for(proofread_slug))
+  end
+
+  # A page without text (level 0) never reaches parse, even when its
+  # envelope is held; it is counted with its note.
+  def test_a_held_page_without_text_is_not_parsed
+    Dir.mktmpdir do |dir|
+      fixture_copy_with_quality(dir, proofread_unproofread_page, 0)
+      refute(proofread_entries(dir).any? { |entry| entry.annotations["page"] == proofread_unproofread_page })
+      skips = proofread_adapter.discovery_skips(dir)
+      assert_equal proofread_skips + 1, skips.skipped_by_rule
+      assert(skips.notes.any? { |note| note.match?(/\A1 body page\(s\) without text \(level 0\)/) })
+    end
   end
 
   def test_fetch_lists_the_index_then_reads_body_pages_by_pageid_and_skips_unchanged_ones

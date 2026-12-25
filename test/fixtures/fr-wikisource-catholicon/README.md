@@ -8,11 +8,13 @@ Retrieved 2026-12-24 through https://fr.wikisource.org/w/api.php.
 ## Delivery grains upstream serves
 
 - **The scan page** (Page: namespace, ns 104) — ACCEPTED: one document
-  per body page (scan pages 23–247) at proofreading level 3 (proofread)
-  or 4 (validated) that starts at least one entry.
-- **Body pages below the floor** (level 1 not proofread, 2 problematic,
-  0 without text) — held, skipped by rule. Specimen: `pages/75.json`
+  per body page (scan pages 23–247) at any proofreading level that holds
+  text (1 not proofread, 2 problematic, 3 proofread, 4 validated) that
+  starts at least one entry; entries from a page below 3 carry
+  `text_nature`. Specimen of a not-proofread page: `pages/75.json`
   (level 1).
+- **Body pages without text** (level 0) — skipped by rule; none in the
+  body today (the tests set a held page to 0).
 - **Admitted pages that start no entry** (the Latin prologue) — skipped
   by rule. Specimen: `pages/23.json`.
 - **Pages outside the body** (1–22 front matter, 248–270 colophon,
@@ -30,6 +32,6 @@ Retrieved 2026-12-24 through https://fr.wikisource.org/w/api.php.
   `prop=revisions` capture (content|ids|timestamp), wikitext
   byte-verbatim, untrimmed: 23 (prologue, proofread), 26 (the first entry
   page, validated — the incipit rubric and the letter heading A), 50 and
-  51 (proofread entry pages), 75 (not proofread — the rejected specimen).
+  51 (proofread entry pages), 75 (not proofread — read, its entries marked).
 
 Re-cut: the same two API calls for the listed pages.

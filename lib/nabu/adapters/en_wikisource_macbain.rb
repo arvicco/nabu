@@ -24,8 +24,9 @@ module Nabu
     # Gaelic Etymology and its supplement — running prose, not entries) and
     # 461–494 (the national, personal and surname lists, blanks).
     # Proofreading levels across the 392 body pages: 4 validated · 139
-    # proofread · 249 NOT proofread · 0 without text; 143 admitted at the
-    # floor (proofread or better).
+    # proofread · 249 NOT proofread · 0 without text; every level that
+    # holds text is read (the base's floor), the 249 not-proofread pages'
+    # entries marked text_nature "not-proofread" on the define card.
     #
     # == Entry shape
     #

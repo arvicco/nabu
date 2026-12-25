@@ -10,7 +10,8 @@ en-wikisource-macbain:
   # read through api.php (the proofreadpagesinindex listing, then the
   # body pages by pageid in batches of 50). Census 2026-12-24: 494 Index
   # pages; body 69–460 (A–U and the supplementary words, 392 pages):
-  # 4 validated, 139 proofread, 249 not proofread → 143 admitted at the
-  # proofread floor. Entries keyed by upstream's anchors, language gla
+  # 4 validated, 139 proofread, 249 not proofread → all 392 read (pages
+  # at any level that holds text; the 249's entries marked text_nature
+  # not-proofread). Entries keyed by upstream's anchors, language gla
   # (the registry anchors gd). Text PD; transcription layer CC BY-SA →
   # attribution. Family wikisource-proofread.

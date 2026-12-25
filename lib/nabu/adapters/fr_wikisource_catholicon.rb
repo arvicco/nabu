@@ -22,9 +22,11 @@ module Nabu
     # a blank) and 248–270 (the colophon of 1499, the closing verses, the
     # errata, blanks). Proofreading levels across the 225 body pages:
     # 11 validated · 65 proofread · 149 NOT proofread (the OCR layer,
-    # visibly faulty: "couceder", "concludcre") · 0 without text. At the
-    # floor (proofread or better) 76 pages are admitted; 3 of them are the
-    # prologue and start no entry.
+    # visibly faulty: "couceder", "concludcre") · 0 without text. Every
+    # level that holds text is read (the base's floor): 225 pages, 3 of
+    # them the prologue, starting no entry; the 149 not-proofread pages'
+    # entries carry text_nature "not-proofread", which the define card
+    # prints.
     #
     # == Entry shape
     #

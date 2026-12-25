@@ -45,20 +45,31 @@ module Nabu
     # == Grains
     #
     # The Index serves scan pages; the document is ONE BODY PAGE at or
-    # above QUALITY_FLOOR (3, "proofread"; 4 is "validated") that starts at
+    # above QUALITY_FLOOR (1, "not proofread" — the house rule for
+    # Wikisource takes a page at any level that holds text) that starts at
     # least one entry. Skipped by rule and counted: pages outside BODY
     # (front matter, prefaces, colophon, errata — listed in index.json,
-    # never read), body pages below the floor (0 without text, 1 not
-    # proofread, 2 problematic — held, never parsed), and admitted pages
-    # that start no entry (a prologue, a page wholly continuing the entry
-    # before it).
+    # never read), body pages without text (level 0 — held, never parsed),
+    # and admitted pages that start no entry (a prologue, a page wholly
+    # continuing the entry before it, an empty page).
+    #
+    # == Text quality
+    #
+    # Every entry carries its page's level as "quality". An entry read
+    # from a page below "proofread" (1 not proofread, 2 problematic) also
+    # carries "text_nature" (TEXT_NATURES: not-proofread / problematic) —
+    # the library's text-quality field, projected as an entry facet
+    # (config/facet_map.yml) so the define card prints it. The text stays
+    # as the page has it, reading errors and all: correction is an
+    # enrichment, never a parse step.
     #
     # == Entries across a page break
     #
     # An entry open at the foot of page n continues in the fragment page
     # n+1 opens with. When n+1 is admitted the fragment is joined to the
-    # entry and the entry carries the lower of the two levels; when n+1 is
-    # held but below the floor the entry ends where page n ends and says so
+    # entry and the entry carries the lower of the two levels (and that
+    # level's text-quality mark); when n+1 is held but without text the
+    # entry ends where page n ends and says so
     # ("continues_on_unread_page"). A fragment whose page n-1 is not
     # admitted has no head held and is dropped.
     class ProofreadIndexDictionary < Nabu::Adapter
@@ -68,7 +79,11 @@ module Nabu
       # const: ProofreadPage's own level scale (upstream spec)
       QUALITY_NAMES = { 0 => "without text", 1 => "not proofread", 2 => "problematic", 3 => "proofread",
                         4 => "validated" }.freeze
-      QUALITY_FLOOR = 3
+      QUALITY_FLOOR = 1
+      # The lowest level whose text a person has proofread; an entry below
+      # it is marked with its TEXT_NATURES label.
+      PROOFREAD_LEVEL = 3
+      TEXT_NATURES = { 1 => "not-proofread", 2 => "problematic" }.freeze
 
       PAGE_QUALITY = /<pagequality\s+level="(\d)"/
       NOINCLUDE = %r{<noinclude>.*?</noinclude>}m
@@ -185,7 +200,7 @@ module Nabu
         end
         QUALITY_NAMES.each do |level, name|
           count = counts[level]
-          notes << "#{count} body page(s) #{name} (level #{level}) — below the proofreading floor" if count.positive?
+          notes << "#{count} body page(s) #{name} (level #{level}) — no text to read" if count.positive?
         end
         notes << "#{counts[:no_entry]} page(s) start no entry" if counts[:no_entry].positive?
         Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: outside + counts.values.sum, notes: notes)
@@ -216,18 +231,25 @@ module Nabu
           fragment = split(following).fragment
           if fragment && admitted_level?(level(following))
             items = items[0...-1] + ["#{items.last}\n#{fragment}"]
-            tail = { "quality" => QUALITY_NAMES.fetch([level(envelope), level(following)].min) }
+            tail = quality_marks([level(envelope), level(following)].min)
           elsif fragment
             tail = { "continues_on_unread_page" => page + 1 }
           end
         end
-        context = { "page" => page, "printed_page" => printed_page(envelope["wikitext"]),
-                    "quality" => QUALITY_NAMES.fetch(level(envelope)) }.compact
+        context = { "page" => page, "printed_page" => printed_page(envelope["wikitext"]) }
+                  .merge(quality_marks(level(envelope))).compact
         seen = Hash.new(0)
         items.each_with_index.filter_map do |item, index|
           annotations = index == items.size - 1 ? context.merge(tail) : context
           build_entry(item, page: page, annotations: annotations, seen: seen)
         end
+      end
+
+      # The level's name, and below PROOFREAD_LEVEL its text-quality mark.
+      def quality_marks(level)
+        marks = { "quality" => QUALITY_NAMES.fetch(level) }
+        marks["text_nature"] = TEXT_NATURES.fetch(level) if level < PROOFREAD_LEVEL
+        marks
       end
 
       def split(envelope)

@@ -904,6 +904,13 @@ sources:
       #                         entries — derivatives mostly — carry none)
       dialects: dialect       # Crum's sigla verbatim, per entry: S 6,290 · B 5,159 · F 2,178 · A 1,976 ·
       #                         sA 1,491 · Sf 404 · O 285 · Sa 222 · NH 113 · Fb 2 (3,166 carry none)
+  fr-wikisource-catholicon:   # census 2026-12-24 over the Index listing (225 body pages: 76 proofread or validated, 149 not)
+    entry_fields:
+      text_nature: text_nature  # the entry's text quality, set only below "proofread": not-proofread (its
+      #                         page is at Wikisource level 1) · problematic (level 2) — the define card's mark
+  en-wikisource-macbain:      # census 2026-12-24 over the Index listing (392 body pages: 143 proofread or validated, 249 not)
+    entry_fields:
+      text_nature: text_nature  # as fr-wikisource-catholicon: not-proofread · problematic, else none
   okinawa-go-jiten:           # census 2026-12-23 over okinawa_01.xlsx (14,549 entries)
     entry_fields:
       pos: word_class         # 品詞 verbatim, 127 values, verb conjugation class included: 名 10,912 ·
