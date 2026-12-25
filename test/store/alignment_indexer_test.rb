@@ -208,6 +208,35 @@ module Store
       assert_equal ["LJE 5"], refs.select_map(:ref)
     end
 
+    # The Kokinshū reality: kokubunken cites its poems "n2" (and its kana
+    # preface "kana1-1"), hachidaishu cites them "2" — the same Shinpen
+    # kokka taikan numbers. A witness's cite_prefix: is stripped from the
+    # tail; a tail without it (the preface) yields no ref.
+    def test_cts_verse_strips_a_declared_cite_prefix_and_skips_tails_without_it
+      yaml = <<~YAML
+        kokinshu:
+          witnesses:
+            - label: hachidaishu
+              extractor: cts-verse
+              documents:
+                KOKIN: urn:nabu:hachidaishu:kokinshu
+            - label: kokubunken
+              extractor: cts-verse
+              cite_prefix: "n"
+              documents:
+                KOKIN: urn:nabu:kokubunken:kokin
+      YAML
+      hachidai = make_document(urn: "urn:nabu:hachidaishu:kokinshu")
+      make_verse(hachidai, urn: "urn:nabu:hachidaishu:kokinshu:2", sequence: 0)
+      kokin = make_document(urn: "urn:nabu:kokubunken:kokin")
+      make_verse(kokin, urn: "urn:nabu:kokubunken:kokin:kana1-1", sequence: 0)
+      make_verse(kokin, urn: "urn:nabu:kokubunken:kokin:n2", sequence: 1)
+
+      rebuild!(registry(yaml))
+      assert_equal [["KOKIN 2", "urn:nabu:hachidaishu:kokinshu"], ["KOKIN 2", "urn:nabu:kokubunken:kokin"]],
+                   refs.order(:document_urn).select_map(%i[ref document_urn])
+    end
+
     # -- numbering remap (P13-5): the Psalms versification divergence -----------
 
     NUMBERING_REGISTRY = <<~YAML

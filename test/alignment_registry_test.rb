@@ -705,6 +705,45 @@ class AlignmentRegistryTest < Minitest::Test
     assert_nil load_registry(VALID).work("nt").witnesses.first.numbering
   end
 
+  # -- cite_prefix: a witness citing its numbers behind a letter ---------------
+
+  def test_cite_prefix_is_read_and_absent_means_none
+    yaml = <<~YAML
+      kokinshu:
+        witnesses:
+          - label: kokubunken
+            extractor: cts-verse
+            cite_prefix: "n"
+            documents:
+              KOKIN: urn:nabu:kokubunken:kokin
+    YAML
+    assert_equal "n", load_registry(yaml).work("kokinshu").witnesses.first.cite_prefix
+    assert_nil load_registry(VALID).work("nt").witnesses.first.cite_prefix
+  end
+
+  def test_cite_prefix_must_be_a_non_empty_string
+    yaml = <<~YAML
+      kokinshu:
+        witnesses:
+          - label: kokubunken
+            extractor: cts-verse
+            cite_prefix: 7
+            documents:
+              KOKIN: urn:nabu:kokubunken:kokin
+    YAML
+    error = assert_raises(Nabu::ValidationError) { load_registry(yaml) }
+    assert_match(/cite_prefix/, error.message)
+  end
+
+  def test_shipped_registry_aligns_the_two_kokinshu_witnesses_by_poem_number
+    path = File.join(Nabu::Config::PROJECT_ROOT, "config", "alignments.yml")
+    work = Nabu::AlignmentRegistry.load(path).work("kokinshu")
+    refute_nil work
+    assert_equal [%w[urn:nabu:hachidaishu:kokinshu], %w[urn:nabu:kokubunken:kokin]],
+                 work.witnesses.map(&:document_urns)
+    assert_equal [nil, "n"], work.witnesses.map(&:cite_prefix)
+  end
+
   def test_numbering_needs_a_system_label_and_ranges
     yaml = <<~YAML
       psalms:

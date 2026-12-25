@@ -1167,6 +1167,13 @@ segments and `:b2` suffixes pass untouched. The fold is index-side only:
 passage urns keep upstream's spelling, and query refs arrive unpadded. The
 same fold carries the Bohairic OT column of the `ot` work.
 
+A third: a witness that writes letters before its numbers. kokubunken cites
+the Kokinshū's poems `n2` (its kana preface `kana1-1`), hachidaishu cites the
+same Shinpen kokka taikan numbers bare (`2`). The optional per-witness
+`cite_prefix:` (cts-verse) is stripped from the tail before the ref is built,
+and a tail without it yields no ref, so the `kokinshu` work aligns the two by
+poem number (`nabu align "KOKIN 2"`) and the preface stays out.
+
 **The work registry — any held work, not only the curated ones.** The
 alignment registry above is curated: three works, every witness declared.
 The library itself holds far more works several times over — the Iliad in

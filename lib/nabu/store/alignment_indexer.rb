@@ -184,6 +184,12 @@ module Nabu
         tail = passage_urn.delete_prefix("#{document_urn}:")
         return [] if tail == passage_urn || tail.empty?
 
+        if (prefix = witness.cite_prefix)
+          return [] unless tail.start_with?(prefix)
+
+          tail = tail.delete_prefix(prefix)
+        end
+
         tail = unpad_citation(tail)
         return [] if chapter_zero_apparatus?(tail)
 
