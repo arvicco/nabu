@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 412, lect.size,
+    assert_equal 413, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -724,8 +724,8 @@ class PosturesTest < Minitest::Test
                  "cremma-medieval ADDED — dates (fro for the 13th–14th-c. manuscripts, frm for the " \
                  "15th, by the README's century per manuscript): 409→410; " \
                  "corpus-thomisticum ADDED — dates (bare lat; Thomas's lifetime → lat:med): 410→411; " \
-                 "celt ADDED — dates (the Irish anchor per header; la/en/fr banded by the dates): 411→412"
-                 "rhyddiaith ADDED — identity wlm: 411→412"
+                 "celt ADDED — dates (the Irish anchor per header; la/en/fr banded by the dates): 411→412; " \
+                 "rhyddiaith ADDED — identity wlm: 412→413"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1027,8 +1027,7 @@ class PosturesTest < Minitest::Test
     # his lifetime, banded onto lat:med): 59→60.
     # celt joins dates (the Irish anchor per header; Latin, English and the
     # rest banded by each header's composition dates): 60→61.
-    assert_equal({ "dates" => 61, "codemap" => 60, "identity" => 290, "pending" => 1 }, by_posture)
     # rhyddiaith joins identity (wlm, Middle Welsh prose manuscripts): 290→291.
-    assert_equal({ "dates" => 60, "codemap" => 60, "identity" => 291, "pending" => 1 }, by_posture)
+    assert_equal({ "dates" => 61, "codemap" => 60, "identity" => 291, "pending" => 1 }, by_posture)
   end
 end
