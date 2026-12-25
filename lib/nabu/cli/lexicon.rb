@@ -30,7 +30,9 @@ module Nabu
       output folds those witnesses into one header line, named and grouped
       by reason ("not attested at this ref: …; not synced: …") — the range
       view's fold, so a hub of mostly-fragmentary manuscripts keeps its
-      attesting rows readable; --long lists every witness in full. Adding a
+      attesting rows readable. A long list names the first few, gives the
+      count and points at --long; --long lists every witness in full (on a
+      range, it names every absent witness). Adding a
       witness (say, the ISWOC Old English Mark) is a registry entry, not code.
 
       --work names the work explicitly. Without it, a ref resolves through
@@ -80,7 +82,8 @@ module Nabu
                         "against (default: the first witness in registry order)"
     option :long, type: :boolean, default: false,
                   desc: "Lift the #{Nabu::Query::Align::MAX_REFS}-ref range ceiling and render every ref " \
-                        "(compact clips a huge range by default); on a single ref, list every witness " \
+                        "(compact clips a huge range by default) and name every absent witness; on a " \
+                        "single ref, list every witness " \
                         "in full instead of folding the absent ones into one summary line; with " \
                         "--collate, also print each witness's full tokens instead of only its divergences"
     display_option
@@ -900,7 +903,7 @@ module Nabu
       # 189-manuscript nt hub is mostly absent at any verse); --long lists
       # every witness in full, misses and all.
       def print_align(result, long: false)
-        return print_align_range(result) if result.is_a?(Nabu::Query::Align::RangeResult)
+        return print_align_range(result, long: long) if result.is_a?(Nabu::Query::Align::RangeResult)
 
         attesting = result.witnesses.count { |witness| witness.status == :ok }
         say "#{result.ref} — #{result.title}"
@@ -919,10 +922,10 @@ module Nabu
       # legend (title/lang/license shown ONCE, not repeated per ref), then one
       # compact block per ref in document order — ref line, then one line per
       # witness (its text, or an honest not-attested/not-synced dash).
-      def print_align_range(result)
+      def print_align_range(result, long: false)
         say "#{result.query} — #{result.title}"
         say "  #{result.total} refs; witnesses: #{align_range_legend(result).join('; ')}"
-        say "  #{absent_range_summary(result.absent)}" unless result.absent.empty?
+        say "  #{absent_range_summary(result.absent, long: long)}" unless result.absent.empty?
         if result.truncated
           say "  showing first #{result.groups.size} of #{result.total} refs " \
               "(cap #{Nabu::Query::Align::MAX_REFS}) — narrow the range, or pass --long to render all"
@@ -935,16 +938,27 @@ module Nabu
       # readability fix. Partially-attested witnesses stay in the per-ref blocks.
       # +scope+ names the slice ("in this range"; the single-verse fold passes
       # "at this ref").
-      def absent_range_summary(absent, scope: "in this range")
+      # Unless +long+, each reason names at most Query::Align::ABSENT_NAMED
+      # witnesses and counts the rest; a capped line says how to see them all.
+      def absent_range_summary(absent, scope: "in this range", long: false)
         by_reason = absent.group_by(&:reason)
         parts = []
         if (rows = by_reason[:not_attested])
-          parts << "not attested #{scope}: #{rows.map(&:label).join(', ')}"
+          parts << "not attested #{scope}#{absent_named(rows, long)}"
         end
         if (rows = by_reason[:not_synced])
-          parts << "not synced: #{rows.map(&:label).join(', ')}"
+          parts << "not synced#{absent_named(rows, long)}"
         end
-        parts.join("; ")
+        capped = !long && by_reason.values.any? { |rows| rows.size > Nabu::Query::Align::ABSENT_NAMED }
+        "#{parts.join('; ')}#{' — pass --long to name every witness' if capped}"
+      end
+
+      def absent_named(rows, long)
+        cap = Nabu::Query::Align::ABSENT_NAMED
+        labels = rows.map(&:label)
+        return ": #{labels.join(', ')}" if long || labels.size <= cap
+
+        " (#{labels.size}): #{labels.first(cap).join(', ')} and #{labels.size - cap} more"
       end
 
       # One legend entry per witness (registry order): its language + license
