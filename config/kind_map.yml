@@ -3423,6 +3423,20 @@ sources:
       #                                    Devapāla's on the Kāṭhaka Gṛhyasūtra
       "Srauta commentaries": exegesis    # 4 — Dhanvin, Bhavatrāta, Agnisvāmin, Varadattasuta
       #                                    on their schools' Śrautasūtras
+  oedt:                # census 2026-12-25: the treebank's nine text divisions (metadata work)
+    metadata: work
+    map:
+      "oros": historiography          # the Old English Orosius, a universal history
+      "asca": historiography/annals   # the Anglo-Saxon Chronicle A, year by year
+      "asce": historiography/annals   # the Chronicle E (Peterborough)
+      "mark": scripture               # the West Saxon Gospel of Mark
+      "aehom1": sermon/homily         # Ælfric's Catholic Homilies, first series
+      "laws": legal/law               # the codes of Æthelberht, Hlothhere and Eadric, Wihtræd,
+      #                                 Alfred, Alfred–Guthrum, Edward–Guthrum, I–II Edward, I Æthelred
+      "beru": catechesis              # the Benedictine Rule: a monastic church order (the
+      #                                 pomic Tallaght precedent)
+      "boet": philosophy              # Boethius' Consolation of Philosophy, the Alfredian version
+      "mart": hagiography             # the Old English Martyrology: the saints of the year
   stgall-priscian:
     source_kind: scholarly/commentary   # P126: the glosses ARE a commentary on Priscian's
     #                                     grammar (Hofman's edition title: "The Sankt Gall

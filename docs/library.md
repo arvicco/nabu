@@ -3162,6 +3162,14 @@ Exodus, Cynewulf, the Exeter Book and the Battle of Brunanburh
 codes are decoded to þ, ð and æ. Held for private research under the
 Oxford Text Archive's Academic Use terms (no redistribution).
 
+**`oedt`** — the Old English Dependency Treebank of the Nerthus Project
+(Universidad de La Rioja): about 55,000 words of Old English prose in
+Universal Dependencies annotation — Orosius, Mark, Ælfric's Catholic
+Homilies I, the Chronicle A and E, the laws, the Benedictine Rule,
+Boethius and the Martyrology — every word with a lemma checked by hand
+and every sentence with its English. The same works are held whole in
+`ycoe` and `doec`; each text names them. CC BY-SA 4.0.
+
 **`doec`** — the Dictionary of Old English Corpus (Toronto, 2000, ed.
 Antonette diPaolo Healey): the electronic record of everything that
 survives in Old English, 3,037 texts in the editions the Healey–Venezky

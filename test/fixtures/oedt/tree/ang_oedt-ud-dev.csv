@@ -1,0 +1,143 @@
+﻿# sent_id = ASCA.YEAR0721.001.001;;;;;;;;;
+"# text = 721. Her Daniel ferde to Rome;";;;;;;;;;
+# text_en = 721. Here Daniel travelled to Rome.;;;;;;;;;
+1;721;721;NUM;numeral (cardinal);Uninflected=Yes;5;dep;_;SpaceAfter=No
+2;.;.;PUNCT;punctuation;Uninflected=Yes;1;punct;_;_
+3;Her;hēr;ADV;adverb;Uninflected=Yes;5;advmod;_;_
+4;Daniel;Daniel;PROPN;proper noun;Case=Nom|Number=Sing;5;nsubj;_;_
+5;ferde;fēran;VERB;main verb;Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin;0;root;_;_
+6;to;tō ‘to, into’ (PREP);ADP;adposition;Uninflected=Yes;7;case;_;_
+7;Rome;Rōm;PROPN;proper noun;Case=Dat|Number=Sing;5;obl:lmod;_;SpaceAfter=No
+8;";";";";PUNCT;punctuation;Uninflected=Yes;5;punct;_;_
+;;;;;;;;;
+# sent_id = ASCA.YEAR0721.001.002;;;;;;;;;
+# text = and ðy ilcan geare Ine ofslog Cynewulf.;;;;;;;;;
+# text_en = And the same year Ine killed Cynewulf.;;;;;;;;;
+1;and;and 'and' (CONJ);CCONJ;coordinating conjunction;Uninflected=Yes;6;cc;_;_
+2;ðy;se-sēo-ðæt (DEM);DET;demonstrative-article;Case=Ins|Gender=Neut|Number=Sing|PronType=DemArt;4;det;_;_
+3;ilcan;ilca 'same';ADJ;adjective;Case=Dat|Gender=Neut|Number=Sing;4;amod;_;_
+4;geare;gēar ;NOUN;common noun;Case=Dat|Gender=Neut|Number=Sing;6;obl:tmod;_;_
+5;Ine;Ine;PROPN;proper noun;Case=Nom|Number=Sing;6;nsubj;_;_
+6;ofslog;ofslēan;VERB;main verb;Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin;0;root;_;_
+7;Cynewulf;Cynewulf;PROPN;proper noun;Case=Acc|Number=Sing;6;obj;_;SpaceAfter=No
+8;.;.;PUNCT;punctuation;Uninflected=Yes;6;punct;_;_
+;;;;;;;;;
+# sent_id = LAWSAF.001.001.001.;;;;;;;;;
+# text = II. Æt ærestan we lærað, ðæt mæst ðearf is, ðæt æghwelc mon on his að and his wed wærlice healde.;;;;;;;;;
+# text_en = In the first place we enjoin you, as a matter of supreme importance, that every man shall abide carefully by his oath and his pledge.;;;;;;;;;
+1;II;II;NUM;numeral (cardinal);Uninflected=Yes;6;dep;_;SpaceAfter=No
+2;.;.;PUNCT;punctuation;Uninflected=Yes;1;punct;_;_
+3;Æt;æt ‘at, near’ (PREP);ADP;adposition;Uninflected=Yes;4;case;_;_
+4;ærestan;ǣr ‘early’;ADJ;adjective;Case=Dat|Degree=Sup|Number=Sing;6;obl:tmod;_;_
+5;we;we (PRON);PRON;pronoun;Case=Nom|Number=Plur|Person=1|PronType=Prs;6;nsubj;_;_
+6;lærað;lǣran(ge);VERB;main verb;Mood=Ind|Number=Plur|Tense=Pres|VerbForm=Fin;0;root;_;SpaceAfter=No
+7;,;,;PUNCT;punctuation;Uninflected=Yes;10;punct;_;_
+8;ðæt;ðæt ‘that, so that, in order that’ (CONJ);PRON;pronoun;Case=Nom|Gender=Neut|Number=Sing;10;nsubj;_;_
+9;mæst;micel ‘greatly’;ADV;adverb;Degree=Sup|Uninflected=Yes;10;advmod;_;_
+10;ðearf;ðearf ‘needful’;ADJ;adjective;Case=Nom|Gender=Neut|Number=Sing;23;acl:relcl;_;_
+11;is;bēon/wesan/sēon ‘to be’;AUX;auxiliary verb;Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin;10;cop;_;SpaceAfter=No
+12;,;,;PUNCT;punctuation;Uninflected=Yes;10;punct;_;_
+13;ðæt;ðæt ‘that, so that, in order that’ (CONJ);SCONJ;subordinating conjunction;Uninflected=Yes;23;mark;_;_
+14;æghwelc;ǣghwelc;DET;determiner;Case=Nom|Gender=Masc|Number=Sing;15;det;_;_
+15;mon;mann;NOUN;common noun;Case=Nom|Gender=Masc|Number=Sing;23;nsubj;_;_
+16;on;on ‘on, upon’ (PREP);ADP;adposition;Uninflected=Yes;18;case;_;_
+17;his;his (POSS);PRON;pronoun;Case=Acc|Number=Sing|Person=3|Poss=Yes|PronType=Prs;18;det:poss;_;_
+18;að;āð;NOUN;common noun;Case=Acc|Gender=Masc|Number=Sing;23;obl;_;_
+19;and;and 'and' (CONJ);CCONJ;coordinating conjunction;Uninflected=Yes;21;cc;_;_
+20;his;his (POSS);PRON;pronoun;Case=Acc|Number=Sing|Person=3|Poss=Yes|PronType=Prs;21;det:poss;_;_
+21;wed;wedd;NOUN;common noun;Case=Acc|Gender=Neut|Number=Sing;18;conj;_;_
+22;wærlice;wǣrlīce;ADV;adverb;Uninflected=Yes;23;advmod;_;_
+23;healde;healdan(ge);VERB;main verb;Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin;6;ccomp;_;SpaceAfter=No
+24;.;.;PUNCT;punctuation;Uninflected=Yes;23;punct;_;_
+;;;;;;;;;
+# sent_id = MARK.006.045.001.;;;;;;;;;
+"# text = Ða sona he nydde his leorningcnihtas on scyp stigan. Ðæt hi him beforan foron ofer ðæne muðan to bethsaida. oð he ðæt folc forlete;";;;;;;;;;
+# text_en = Then soon he urged his learning-knights to go up into the ship that they might go before him over the mouth to Bethsaida, while he let the folk go.;;;;;;;;;
+1;Ða;ðā ‘then’;ADV;adverb;Uninflected=Yes;4;advmod;_;_
+2;sona;sōna;ADV;adverb;Uninflected=Yes;4;advmod;_;_
+3;he;he (PRON);PRON;pronoun;Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs;4;nsubj;_;_
+4;nydde;nīedan;VERB;main verb;Mood=Ind|Number=Sing|Person=3|Tense=Pret|VerbForm=Fin;0;root;_;_
+5;his;his (POSS);PRON;pronoun;Case=Acc|Number=Plur|Person=3|Poss=Yes|PronType=Prs;6;det:poss;_;_
+6;leorningcnihtas;leorningcniht;NOUN;common noun;Case=Acc|Gender=Masc|Number=Plur;4;obj;_;_
+7;on;on ‘on, upon’ (PREP);ADP;adposition;Uninflected=Yes;8;case;_;_
+8;scyp;scip;NOUN;common noun;Case=Acc|Gender=Neut|Number=Sing;9;obl:lmod;_;_
+9;stigan;stīgan(ge);VERB;main verb;Uninflected=Yes|VerbForm=Inf;4;xcomp;_;SpaceAfter=No
+10;.;.;PUNCT;punctuation;Uninflected=Yes;9;punct;_;_
+11;Ðæt;ðæt ‘that, so that, in order that’ (CONJ);SCONJ;subordinating conjunction;Uninflected=Yes;15;mark;_;_
+12;hi;hīe (PRON);PRON;pronoun;Case=Nom|Number=Plur|Person=3|PronType=Prs;15;nsubj;_;_
+13;him;he (PRON);PRON;pronoun;Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs;15;obl;_;_
+14;beforan;beforan ‘before’ (PREP);ADP;adposition;Uninflected=Yes;13;case;_;_
+15;foron;faran(ge);VERB;main verb;Mood=Sub|Number=Plur|Tense=Past|VerbForm=Fin;4;advcl;_;_
+16;ofer;ofer ‘over’ (PREP);ADP;adposition;Uninflected=Yes;18;case;_;_
+17;ðæne;se-sēo-ðæt (DEM);DET;demonstrative-article;Case=Acc|Gender=Masc|Number=Sing|PronType=DemArt;18;det;_;_
+18;muðan;mūða;NOUN;common noun;Case=Acc|Gender=Masc|Number=Sing;15;obl:lmod;_;_
+19;to;tō ‘to, into’ (PREP);ADP;adposition;Uninflected=Yes;20;case;_;_
+20;bethsaida;Bethsaida;PROPN;proper noun;Case=Dat|Number=Sing;15;obl:lmod;_;SpaceAfter=No
+21;.;.;PUNCT;punctuation;Uninflected=Yes;15;punct;_;_
+22;oð;ōð (CONJ);SCONJ;subordinating conjunction;Uninflected=Yes;26;mark;_;_
+23;he;he (PRON);PRON;pronoun;Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs;26;nsubj;_;_
+24;ðæt;se-sēo-ðæt (DEM);DET;demonstrative-article;Case=Acc|Gender=Neut|Number=Sing|PronType=DemArt;25;det;_;_
+25;folc;folc ;NOUN;common noun;Case=Acc|Gender=Neut|Number=Sing;26;obj;_;_
+26;forlete;forlǣtan;VERB;main verb;Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin;4;advcl;_;SpaceAfter=No
+27;";";";";PUNCT;punctuation;Uninflected=Yes;26;punct;_;_
+;;;;;;;;;
+# sent_id = MARK.006.045.001.;;;;;;;;;
+"# text = Ða sona he nydde his leorningcnihtas on scyp stigan. Ðæt hi him beforan foron ofer ðæne muðan to bethsaida. oð he ðæt folc forlete;";;;;;;;;;
+# text_en = Then soon he urged his learning-knights to go up into the ship that they might go before him over the mouth to Bethsaida, while he let the folk go.;;;;;;;;;
+1;Ða;ðā ‘then’;ADV;adverb;Uninflected=Yes;4;advmod;_;_
+2;sona;sōna;ADV;adverb;Uninflected=Yes;4;advmod;_;_
+3;he;he (PRON);PRON;pronoun;Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs;4;nsubj;_;_
+4;nydde;nīedan;VERB;main verb;Mood=Ind|Number=Sing|Person=3|Tense=Pret|VerbForm=Fin;0;root;_;_
+5;his;his (POSS);PRON;pronoun;Case=Acc|Number=Plur|Person=3|Poss=Yes|PronType=Prs;6;det:poss;_;_
+6;leorningcnihtas;leorningcniht;NOUN;common noun;Case=Acc|Gender=Masc|Number=Plur;4;obj;_;_
+7;on;on ‘on, upon’ (PREP);ADP;adposition;Uninflected=Yes;8;case;_;_
+8;scyp;scip;NOUN;common noun;Case=Acc|Gender=Neut|Number=Sing;9;obl:lmod;_;_
+9;stigan;stīgan(ge);VERB;main verb;Uninflected=Yes|VerbForm=Inf;4;xcomp;_;SpaceAfter=No
+10;.;.;PUNCT;punctuation;Uninflected=Yes;9;punct;_;_
+11;Ðæt;ðæt ‘that, so that, in order that’ (CONJ);SCONJ;subordinating conjunction;Uninflected=Yes;15;mark;_;_
+12;hi;hīe (PRON);PRON;pronoun;Case=Nom|Number=Plur|Person=3|PronType=Prs;15;nsubj;_;_
+13;him;he (PRON);PRON;pronoun;Case=Dat|Gender=Masc|Number=Sing|Person=3|PronType=Prs;15;obl;_;_
+14;beforan;beforan ‘before’ (PREP);ADP;adposition;Uninflected=Yes;13;case;_;_
+15;foron;faran(ge);VERB;main verb;Mood=Sub|Number=Plur|Tense=Past|VerbForm=Fin;4;advcl;_;_
+16;ofer;ofer ‘over’ (PREP);ADP;adposition;Uninflected=Yes;18;case;_;_
+17;ðæne;se-sēo-ðæt (DEM);DET;demonstrative-article;Case=Acc|Gender=Masc|Number=Sing|PronType=DemArt;18;det;_;_
+18;muðan;mūða;NOUN;common noun;Case=Acc|Gender=Masc|Number=Sing;15;obl:lmod;_;_
+19;to;tō ‘to, into’ (PREP);ADP;adposition;Uninflected=Yes;20;case;_;_
+20;bethsaida;Bethsaida;PROPN;proper noun;Case=Dat|Number=Sing;15;obl:lmod;_;SpaceAfter=No
+21;.;.;PUNCT;punctuation;Uninflected=Yes;15;punct;_;_
+22;oð;ōð (CONJ);SCONJ;subordinating conjunction;Uninflected=Yes;26;mark;_;_
+23;he;he (PRON);PRON;pronoun;Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs;26;nsubj;_;_
+24;ðæt;se-sēo-ðæt (DEM);DET;demonstrative-article;Case=Acc|Gender=Neut|Number=Sing|PronType=DemArt;25;det;_;_
+25;folc;folc ;NOUN;common noun;Case=Acc|Gender=Neut|Number=Sing;26;obj;_;_
+26;forlete;forlǣtan;VERB;main verb;Mood=Sub|Number=Sing|Tense=Pres|VerbForm=Fin;4;advcl;_;SpaceAfter=No
+27;";";";";PUNCT;punctuation;Uninflected=Yes;26;punct;_;_
+;;;;;;;;;
+# sent_id = MART.038.013.001;;;;;;;;;
+"# text = ða ætywde sanctus Adrianus hire on ðæm slæpe ond cwæð hire to: wel ðu come, ac com to us on ece reste;";;;;;;;;;
+"# text_en = Then St. Adrianus appeared to her during her sleep and said to her: `Thou art welcome, but come to us for eternal rest;’";;;;;;;;;
+1;ða;ðā ‘then’;ADV;adverb;Uninflected=Yes;2;advmod;_;_
+2;ætywde;ætēowan;VERB;main-verb;Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin;0;root;_;_
+3;sanctus;sanctus/sancte/sancta;ADJ;adjective;Case=Nom|Gender=Masc|Number=Sing;4;amod;_;_
+4;Adrianus;Adrianus;PROPN;proper noun;Case=Nom|Gender=Masc|Number=Sing;2;nsubj;_;_
+5;hire;hēo;PRON;pronoun;Case=Dat|Gender=Fem|Number=Sing|Person=3|PronType=Prs;2;iobj;_;_
+6;on;on ‘on, upon’;ADP;adposition;Uninflected=Yes;8;case;_;_
+7;ðæm;se-sēo-ðæt;DET;demonstrative-article;Case=Dat|Gender=Masc|Number=Sing|PronType=Dem-Art;8;det;_;_
+8;slæpe;"slǣp ‘sleep; inactivity; death’";NOUN;common noun;Case=Dat|Gender=Masc|Number=Sing;2;obl;_;_
+9;ond;and 'and';CCONJ;cconj;Uninflected=Yes;10;cc;_;_
+10;cwæð;cweðan(ge);VERB;main-verb;Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin;2;conj;_;_
+11;hire;hēo;PRON;pronoun;Case=Dat|Gender=Fem|Number=Sing|Person=3|PronType=Prs;10;iobj;_;_
+12;to;tō ‘to, into’;ADP;adposition;Uninflected=Yes;11;case;_;SpaceAfter=No
+13;:;:;PUNCT;punctuation;Uninflected=Yes;10;punct;_;_
+14;wel;wel;ADV;adverb;Uninflected=Yes;16;advmod;_;_
+15;ðu;ðu;PRON;pronoun;Case=Nom|Number=Sing|Person=2|PronType=Prs;16;nsubj;_;_
+16;come;cuman(ge);VERB;main-verb;Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin;10;ccomp;_;SpaceAfter=No
+17;,;,;PUNCT;punctuation;Uninflected=Yes;19;punct;_;_
+18;ac;ac;CCONJ;cconj;Uninflected=Yes;19;cc;_;_
+19;com;cuman(ge);VERB;main-verb;Mood=Imp|Number=Sing;16;conj;_;_
+20;to;tō ‘to, into’;ADP;adposition;Uninflected=Yes;21;case;_;_
+21;us;we;PRON;pronoun;Case=Dat|Number=Plur|Person=1|PronType=Prs;19;obl;_;_
+22;on;on ‘on, upon’;ADP;adposition;Uninflected=Yes;24;case;_;_
+23;ece;ēce ‘perpetual’;ADJ;adjective;Case=Acc|Gender=Fem|Number=Sing;24;amod;_;_
+24;reste;"rest ‘rest, quiet, repose, sleep; grave’";NOUN;common noun;Case=Acc|Gender=Fem|Number=Sing;19;obl;_;SpaceAfter=No
+25;";";";";PUNCT;punctuation;Uninflected=Yes;19;punct;_;_
+;;;;;;;;;

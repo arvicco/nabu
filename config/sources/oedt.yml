@@ -1,0 +1,18 @@
+oedt:
+  adapter: Nabu::Adapters::Oedt
+  adopted: "2026-12-25"
+  axes: [germanic]
+  wired: false  # until the verified first sync. Expected: 9 documents / about 2,800 ang passages
+                # (2,807 sentences less identical repeats), 54,448 gold-lemma tokens.
+  # The Old English Dependency Treebank of the Nerthus Project, Universidad de La Rioja
+  # (huggingface.co/datasets/Nerthus-Project/UD_Old_English-OEDT): about 55,000 words of Old
+  # English prose in Universal Dependencies annotation — Orosius, Mark, Ælfric's Catholic
+  # Homilies I, the Chronicle A and E, the Laws, the Benedictine Rule, Boethius, the
+  # Martyrology — every sentence with its English. CoNLL-U rows shipped inside ";"-separated
+  # CSV, read through the shared conllu family; one document per text. Lemmas gold: the UD
+  # metadata "Lemmas: manual native", the card "a revised and expanded version of the manual
+  # annotation". Licence: the card's "License: CC BY-SA 4.0" → attribution. The same
+  # treebank's UD repository (UD_Old_English-OEDT) carries only the 25,000-word revised half,
+  # on its dev branch; the fuller Hugging Face set is taken. Every text names its held twins
+  # (ycoe, doec) in metadata twins.
+  sync_policy: manual

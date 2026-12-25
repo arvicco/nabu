@@ -1,0 +1,98 @@
+﻿# sent_id = ÆHOM1.001.041.001.;;;;;;;;;
+# text = And he beheold ða ealle his weorc ðe he geworhte, and hi wæron ealle swiðe gode.;;;;;;;;;
+# text_en = And he beheld then all his works that he had wrought, and they were all exceedingly good.;;;;;;;;;
+1;And;and 'and' (CONJ);CCONJ;coordinating conjunction;Uninflected=Yes;3;cc;_;_
+2;he;he (PRON);PRON;pronoun;Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs;3;nsubj;_;_
+3;beheold;behealdan;VERB;main verb;Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin;0;root;_;_
+4;ða;ðā ‘then’;ADV;adverb;Uninflected=Yes;3;advmod;_;_
+5;ealle;eall ‘all, every, entire’;DET;determiner;Case=Acc|Gender=Neut|Number=Plur;7;det;_;_
+6;his;his (POSS);PRON;pronoun;Case=Acc|Number=Plur|Person=3|Poss=Yes|PronType=Prs;7;det:poss;_;_
+7;weorc;weorc(ge);NOUN;common noun;Case=Acc|Gender=Neut|Number=Plur;3;obj;_;_
+8;ðe;ðe ‘that, who’ (PRON);PRON;pronoun;Invariable=Yes|PronType=Rel;10;obj;_;_
+9;he;he (PRON);PRON;pronoun;Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs;10;nsubj;_;_
+10;geworhte;wyrcan(ge);VERB;main verb;Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin;7;acl:relcl;_;SpaceAfter=No
+11;,;,;PUNCT;punctuation;Uninflected=Yes;17;punct;_;_
+12;and;and 'and' (CONJ);CCONJ;coordinating conjunction;Uninflected=Yes;17;cc;_;_
+13;hi;hīe (PRON);PRON;pronoun;Case=Nom|Number=Plur|Person=3|PronType=Prs;17;nsubj;_;_
+14;wæron;bēon/wesan/sēon ‘to be’;AUX;auxiliary verb;Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin;17;cop;_;_
+15;ealle;eall ‘all, every, entire’;DET;determiner;Case=Nom|Number=Plur;13;det;_;_
+16;swiðe;swīðe;ADV;adverb;Uninflected=Yes;17;advmod;_;_
+17;gode;gōd ‘good’;ADJ;adjective;Case=Nom|Number=Plur;3;conj;_;SpaceAfter=No
+18;.;.;PUNCT;punctuation;Uninflected=Yes;17;punct;_;_
+;;;;;;;;;
+# sent_id = ÆHOM1.001.042.001.;;;;;;;;;
+# text = Ealle ðing he geworhte buton ælcum antimbre.;;;;;;;;;
+# text_en = All things he wrought without any matter.;;;;;;;;;
+1;Ealle;eall ‘all, every, entire’;DET;determiner;Case=Acc|Gender=Neut|Number=Plur;2;det;_;_
+2;ðing;ðing;NOUN;common noun;Case=Acc|Gender=Neut|Number=Plur;4;obj;_;_
+3;he;he (PRON);PRON;pronoun;Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs;4;nsubj;_;_
+4;geworhte;wyrcan(Ge);VERB;main verb;Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin;0;root;_;_
+5;buton;būtan ‘out of’ (PREP);ADP;adposition;Uninflected=Yes;7;case;_;_
+6;ælcum;ǣlc ‘each’;DET;determiner;Case=Dat|Gender=Neut|Number=Sing;7;det;_;_
+7;antimbre;ontimber;NOUN;common noun;Case=Dat|Gender=Neut|Number=Sing;4;obl;_;SpaceAfter=No
+8;.;.;PUNCT;punctuation;Uninflected=Yes;4;punct;_;_
+;;;;;;;;;
+# sent_id = BOET.007.009.001;;;;;;;;;
+# text = Ic wende ðæt ic ðe geo gelæred hæfde ðæt ðu hi oncnawan cuðe, and ic wisse ðæt ðu hi onscunedest ða ða ðu hi hæfdest, ðeah ðu hiora bruce.;;;;;;;;;
+"# text_en = I thought that I had formerly instructed thee, so that thou mightest know them; and I knew that thou despisedst them when thou hadst them, though thou didst use them.";;;;;;;;;
+1;Ic;ic;PRON;pronoun;Case=Nom|Number=Sing|Person=1|PronType=Prs;2;nsubj;_;_
+2;wende;wēnan(ge);VERB;main-verb;Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin;0;root;_;_
+3;ðæt;ðæt ‘that, so that, in order that’;SCONJ;subordinating conjunction;Uninflected=Yes;7;mark;_;_
+4;ic;ic;PRON;pronoun;Case=Nom|Number=Sing|Person=1|PronType=Prs;7;nsubj;_;_
+5;ðe;ðu;PRON;pronoun;Case=Dat|Number=Sing|Person=2|PronType=Prs;7;obj;_;_
+6;geo;gēo;ADV;adverb;Uninflected=Yes;7;advmod;_;_
+7;gelæred;lǣran(ge);VERB;main-verb;Tense=Past|Uninflected=Yes|VerbForm=Part;2;ccomp;_;_
+8;hæfde;habban(ge);VERB;main-verb;Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin;7;aux;_;_
+9;ðæt;ðæt ‘that, so that, in order that’;SCONJ;subordinating conjunction;Uninflected=Yes;13;mark;_;_
+10;ðu;ðu;PRON;pronoun;Case=Nom|Number=Sing|Person=2|PronType=Prs;12;nsubj;_;_
+11;hi;hīe;PRON;pronoun;Case=Acc|Number=Plur|Person=3|PronType=Prs;12;obj;_;_
+12;oncnawan;oncnāwan;VERB;main-verb;Uninflected=Yes|VerbForm=Inf;7;advcl;_;_
+13;cuðe;cunnan(ge);AUX;auxiliary-verb;Mood=Sub|Number=Sing|Tense=Past|VerbForm=Fin;12;aux;_;SpaceAfter=No
+14;,;,;PUNCT;punctuation;Uninflected=Yes;17;punct;_;_
+15;and;and 'and';CCONJ;coordinating conjunction;Uninflected=Yes;17;cc;_;_
+16;ic;ic;PRON;pronoun;Case=Nom|Number=Sing|Person=1|PronType=Prs;17;nsubj;_;_
+17;wisse;witan(ge);VERB;main-verb;Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin;2;conj;_;_
+18;ðæt;ðæt ‘that, so that, in order that’;SCONJ;subordinating conjunction;Uninflected=Yes;21;mark;_;_
+19;ðu;ðu;PRON;pronoun;Case=Nom|Number=Sing|Person=2|PronType=Prs;21;nsubj;_;_
+20;hi;hīe;PRON;pronoun;Case=Acc|Number=Plur|Person=3|PronType=Prs;21;obj;_;_
+21;onscunedest;onscunian;VERB;main-verb;Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin;17;ccomp;_;_
+22;ða;ðā ‘then’;SCONJ;subordinating conjunction;Uninflected=Yes;26;mark;_;_
+23;ða;ðā ‘then’;SCONJ;subordinating conjunction;Uninflected=Yes;22;fixed;_;_
+24;ðu;ðu;PRON;pronoun;Case=Nom|Number=Sing|Person=2|PronType=Prs;26;nsubj;_;_
+25;hi;hīe;PRON;pronoun;Case=Acc|Number=Plur|Person=3|PronType=Prs;26;obj;_;_
+26;hæfdest;habbantge);VERB;main-verb;Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin;21;advcl;_;SpaceAfter=No
+27;,;,;PUNCT;punctuation;Uninflected=Yes;26;punct;_;_
+28;ðeah;ðēah ‘though’;SCONJ;subordinating conjunction;Uninflected=Yes;31;mark;_;_
+29;ðu;ðu;PRON;pronoun;Case=Nom|Number=Sing|Person=2|PronType=Prs;31;nsubj;_;_
+30;hiora;hīe;PRON;pronoun;Case=Gen|Number=Sing|Person=3|Poss=Yes|PronType=Prs;31;obj;_;_
+31;bruce;brūcan;VERB;main-verb;Mood=Sub|Number=Sing|Person=2|Tense=Past|VerbForm=Fin;21;advcl;_;SpaceAfter=No
+32;.;.;PUNCT;punctuation;Uninflected=Yes;31;punct;_;_
+;;;;;;;;;
+# sent_id = ASCE.YEAR0000.005.004;;;;;;;;;
+# text = ða noldon hi faron ofer ðone ford.;;;;;;;;;
+# text_en = they would not go over the ford.;;;;;;;;;
+1;ða;ðā ‘then’;ADV;adverb;Uninflected=Yes;4;advmod;_;_
+2;noldon;nyllan;AUX;main-verb;Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin;4;aux;_;_
+3;hi;hīe;PRON;pronoun;Case=Nom|Number=Plur|Person=3|PronType=Prs;4;nsubj;_;_
+4;faron;faran(ge);VERB;main-verb;Uninflected=Yes|VerbForm=Inf;0;root;_;_
+5;ofer;ofer ‘over’;ADP;adposition;Uninflected=Yes;7;case;_;_
+6;ðone;se-sēo-ðæt;DET;demonstrative-article;Case=Acc|Gender=Masc|Number=Sing|PronType=DemArt;7;det;_;_
+7;ford;ford ;NOUN;common noun;Case=Acc|Gender=Masc|Number=Sing;4;obl:lmod;_;SpaceAfter=No
+8;.;.;PUNCT;punctuation;Uninflected=Yes;4;punct;_;_
+;;;;;;;;;
+# sent_id = # sent_id = BERU.002.009.004;;;;;;;;;
+# text = Ðu soðlice hatodest rihte lare and awurpe mine word wiðæftan ðe.;;;;;;;;;
+# text_en = Truly you hate right teaching and cast away my words behind you.;;;;;;;;;
+1;Ðu;ðu;PRON;pronoun;Case=Nom|Number=Sing|Person=2|PronType=Prs;3;nsubj;_;_
+2;soðlice;sōðlīce;ADV;adverb;Uninflected=Yes;3;advmod;_;_
+3;hatodest;hātian;VERB;main-verb;Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin;0;root;_;_
+4;rihte;riht(ge) ‘straight’;ADJ;adjective;Case=Acc|Gender=Fem|Number=Sing;5;amod;_;_
+5;lare;lār;NOUN;common noun;Case=Acc|Gender=Fem|Number=Sing;3;obj;_;_
+6;and;and 'and';CCONJ;coordinating conjunction;Uninflected=Yes;7;cc;_;_
+7;awurpe;āweorpan;VERB;main-verb;Mood=Ind|Number=Past|Person=2|Tense=Pres|VerbForm=Fin;3;conj;_;_
+8;mine;mīn;PRON;pronoun;Case=Acc|Number=Plur|Person=1|Poss=Yes|PronType=Prs;9;det:poss;_;_
+9;word;"word ‘word, speech, sentence, statement; command, order; subject of talk, story, news, report; fame; promise; verb, (incarnate) word’";NOUN;common noun;Case=Acc|Gender=Neut|Number=plur;7;obj;_;_
+10;wiðæftan;wiðæftan ‘behind’;ADP;adposition;Uninflected=Yes;11;case;_;_
+11;ðe;ðe ‘that, who’;PRON;pronoun;Case=Acc, Dat|Number=Sing|Person=2|PronType=Prs;7;obl:lmod;_;SpaceAfter=No
+12;.;.;PUNCT;punctuation;Uninflected=Yes;7;punct;_;_
+;;;;;;;;;

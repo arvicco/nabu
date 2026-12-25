@@ -1,0 +1,126 @@
+﻿# sent_id = MARK.001.001.001.;;;;;;;;;
+# text = Her ys godspellys angyn Hælyndes cristes godes suna.;;;;;;;;;
+# text_en = HERE is the beginning of the good news of the Saviour Crist, God's son,;;;;;;;;;
+1;Her;hēr;ADV;adverb;Uninflected=Yes;0;root;_;_
+2;ys;bēon/wesan/sēon ‘to be’;AUX;auxiliary verb;Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin;1;cop;_;_
+3;godspellys;godspel ;NOUN;common noun;Case=Gen|Gender=Neut|Number=Sing;4;nmod;_;_
+4;angyn;anginn;NOUN;common noun;Case=Nom|Gender=Neut|Number=Sing;1;nsubj;_;_
+5;Hælyndes;hǣlend ;NOUN;common noun;Case=Gen|Gender=Masc|Number=Sing;3;nmod;_;_
+6;cristes;Crīst;PROPN;proper noun;Case=Gen|Gender=Masc|Number=Sing;5;flat;_;_
+7;godes;God;PROPN;proper noun;Case=Gen|Gender=Masc|Number=Sing;8;nmod;_;_
+8;suna;sunu;NOUN;common noun;Case=Gen|Gender=Masc|Number=Sing;5;appos;_;SpaceAfter=No
+9;.;.;PUNCT;punctuation;Uninflected=Yes;1;punct;_;_
+;;;;;;;;;
+# sent_id = MARK.001.002.001.;;;;;;;;;
+# text = Swa awriten is on ðæs witegan bec isaiam. nu ic asende minne engel beforan ðinre ansyne.;;;;;;;;;
+# text_en = as it is written in the book of the foreteller Isaias, Now! I send mine angel before thy face,;;;;;;;;;
+1;Swa;swā ‘so as, consequently’;ADV;adverb;Uninflected=Yes;2;advmod;_;_
+2;awriten;āwrītan;VERB;main verb;Tense=Past|Uninflected=Yes|VerbForm=Part;0;root;_;_
+3;is;bēon/wesan/sēon ‘to be’;AUX;auxiliary verb;Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin;2;aux:pass;_;_
+4;on;on ‘on, upon’ (PREP);ADP;adposition;Uninflected=Yes;7;case;_;_
+5;ðæs;se-sēo-ðæt (DEM);DET;demonstrative-article;Case=Gen|Gender=Masc|Number=Sing|PronType=DemArt;6;det;_;_
+6;witegan;wītega;NOUN;common noun;Case=Gen|Gender=Masc|Number=Sing;7;nmod;_;_
+7;bec;bōc ;NOUN;common noun;Case=Dat|Gender=Fem|Number=Sing;2;obl:lmod;_;_
+8;isaiam;Isaias;PROPN;proper noun;Case=Gen|Gender=Masc|Number=Sing;6;flat;_;SpaceAfter=No
+9;.;.;PUNCT;punctuation;Uninflected=Yes;2;punct;_;_
+10;nu;nū ‘now’;ADV;adverb;Uninflected=Yes;12;advmod;_;_
+11;ic;ic (PRON);PRON;pronoun;Case=Nom|Number=Sing|Person=1|PronType=Prs;12;nsubj;_;_
+12;asende;āsendan;VERB;main verb;Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin;2;csubj:pass;_;_
+13;minne;mīn (POSS);PRON;pronoun;Case=Acc|Number=Sing|Person=1|Poss=Yes|PronType=Prs;14;det:poss;_;_
+14;engel;engel ;NOUN;common noun;Case=Acc|Gender=Masc|Number=Sing;12;obj;_;_
+15;beforan;beforan ‘before’ (PREP);ADP;adposition;Uninflected=Yes;17;case;_;_
+16;ðinre;ðīn (POSS);PRON;pronoun;Case=Dat|Number=Sing|Person=2|Poss=Yes|PronType=Prs;17;det:poss;_;_
+17;ansyne;ansīen;NOUN;common noun;Case=Dat|Gender=Fem|Number=Sing;12;obl;_;SpaceAfter=No
+18;.;.;PUNCT;punctuation;Uninflected=Yes;12;punct;_;_
+;;;;;;;;;
+# sent_id = MARK.001.002.002.;;;;;;;;;
+# text = Se gegearwað ðinne weg beforan ðe.;;;;;;;;;
+# text_en = who maketh ready thy way before thee.;;;;;;;;;
+1;Se;se-sēo-ðæt (PRON);PRON;pronoun;Case=Nom|Gender=Masc|Number=Sing|PronType=DemArt;2;nsubj;_;_
+2;gegearwað;gierwan(ge);VERB;main verb;Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin;0;root;_;_
+3;ðinne;ðīn (POSS);PRON;pronoun;Case=Acc|Number=Sing|Person=2|Poss=Yes|PronType=Prs;4;det:poss;_;_
+4;weg;mīn (POSS);NOUN;common noun;Case=Acc|Gender=Masc|Number=Sing;2;obj;_;_
+5;beforan;beforan ‘before’ (PREP);ADP;adposition;Uninflected=Yes;6;case;_;_
+6;ðe;ðu (PRON);PRON;pronoun;Case=Dat|Number=Sing|Person=2|PronType=Prs;2;obl:tmod;_;SpaceAfter=No
+7;.;.;PUNCT;punctuation;Uninflected=Yes;2;punct;_;_
+;;;;;;;;;
+# sent_id = OROS.001.002.001.;;;;;;;;;
+# text = Asia is befangen mid Oceano ðæm garsecge suðan and norðan and eastan ,and swa ealne middangeard from ðæm eastdæle. ealfne behæfð.;;;;;;;;;
+"# text_en = Asia is encompassed by the ocean -the garsecg- on the south, north and east; and so, on the east part, contains one half of this mid-earth.";;;;;;;;;
+1;Asia;Asia;PROPN;proper noun;Case=Nom|Number=Sing;3;nsubj:pass;_;_
+2;is;bēon/wesan/sēon ‘to be’;AUX;auxiliary verb;Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin;3;aux:pass;_;_
+3;befangen;befōn;VERB;main verb;Tense=Past|Uninflected=Yes|VerbForm=Part;0;root;_;_
+4;mid;mid ‘with’ (PREP);ADP;adposition;Uninflected=Yes;7;case;_;_
+5;Oceano;Oceanus;PROPN;proper noun;Case=Dat|Number=Sing;7;flat;_;_
+6;ðæm;se-sēo-ðæt (DEM);DET;demonstrative-article;Case=Dat|Gender=Masc|Number=Sing|PronType=DemArt;7;det;_;_
+7;garsecge;gārsecg ;NOUN;common noun;Case=Dat|Gender=Masc|Number=Sing;3;obl:lmod;_;_
+8;suðan;sūðan;ADV;adverb;Uninflected=Yes;3;advmod;_;_
+9;and;and 'and' (CONJ);CCONJ;coordinating conjunction;Uninflected=Yes;10;cc;_;_
+10;norðan;norðan ‘from the north’;ADV;adverb;Uninflected=Yes;8;conj;_;_
+11;and;and 'and' (CONJ);CCONJ;coordinating conjunction;Uninflected=Yes;12;cc;_;_
+12;eastan;ēastan;ADV;adverb;Uninflected=Yes;8;conj;_;_
+13;,;,;PUNCT;punctuation;Uninflected=Yes;23;punct;_;SpaceAfter=No
+14;and;and 'and' (CONJ);CCONJ;coordinating conjunction;Uninflected=Yes;23;cc;_;_
+15;swa;swā ‘so as, consequently’;ADV;adverb;Uninflected=Yes;23;advmod;_;_
+16;ealne;eall ‘all, every, entire’;DET;determiner;Case=Acc|Gender=Masc|Number=Sing;17;det;_;_
+17;middangeard;middangeard;NOUN;common noun;Case=Acc|Gender=Masc|Number=Sing;23;obj;_;_
+18;from;"fram ‘from, by; since’ (PREP)";ADP;adposition;Uninflected=Yes;20;case;_;_
+19;ðæm;se-sēo-ðæt (DEM);DET;demonstrative-article;Case=Dat|Gender=Masc|Number=Sing|PronType=DemArt;20;det;_;_
+20;eastdæle;ēastdǣl ;NOUN;common noun;Case=Dat|Gender=Masc|Number=Sing;23;obl:lmod;_;SpaceAfter=No
+21;.;.;PUNCT;punctuation;Uninflected=Yes;20;punct;_;_
+22;ealfne;healf ‘half’;ADJ;adjective;Case=Acc|Gender=Masc|Number=Sing;17;amod;_;_
+23;behæfð;behabban;VERB;main verb;Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin;3;conj;_;SpaceAfter=No
+24;.;.;PUNCT;punctuation;Uninflected=Yes;23;punct;_;_
+;;;;;;;;;
+# sent_id = OROS.001.029.001.;;;;;;;;;
+# text = Ondlong ðæs Readan Sæs, ðæs dæles ðe ðær norð scyt, ligeð ðæt land Arabia and Sabei, and Eudomane.;;;;;;;;;
+# text_en = Along the Red Sea, the part that shoots to the north, lies the country of Arabia and Saba, and Eudomane.;;;;;;;;;
+1;Ondlong;andlang ‘along’ (PREP);ADP;adposition;Uninflected=Yes;4;case;_;_
+2;ðæs;se-sēo-ðæt (DEM);DET;demonstrative-article;Case=Gen|Gender=Masc|Number=Sing|PronType=DemArt;4;det;_;_
+3;Readan;rēad;ADJ;adjective;Case=Gen|Gender=Masc|Number=Sing;4;amod;_;_
+4;Sæs;sǣ;NOUN;common noun;Case=Gen|Gender=Masc|Number=Sing;13;obl:lmod;_;SpaceAfter=No
+5;,;,;PUNCT;punctuation;Uninflected=Yes;11;punct;_;_
+6;ðæs;se-sēo-ðæt (DEM);DET;demonstrative-article;Case=Gen|Gender=Masc|Number=Sing|PronType=DemArt;7;det;_;_
+7;dæles;dǣl ;NOUN;common noun;Case=Gen|Gender=Masc|Number=Sing;4;parataxis;_;_
+8;ðe;ðe ‘that, who’ (PRON);PRON;pronoun;Invariable=Yes|PronType=Rel;11;nsubj;_;_
+9;ðær;ðǣr ‘there’;ADV;adverb;Uninflected=Yes;11;advmod;_;_
+10;norð;norð ‘in the north’;ADV;adverb;Uninflected=Yes;11;advmod;_;_
+11;scyt;scēotan(ge);VERB;main verb;Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin;7;acl:relcl;_;SpaceAfter=No
+12;,;,;PUNCT;punctuation;Uninflected=Yes;11;punct;_;_
+13;ligeð;licgan(ge);VERB;main verb;Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin;0;root;_;_
+14;ðæt;se-sēo-ðæt (DEM);DET;demonstrative-article;Case=Nom|Gender=Neut|Number=Sing|PronType=DemArt;15;det;_;_
+15;land;land;NOUN;common noun;Case=Nom|Gender=Neut|Number=Sing;13;nsubj;_;_
+16;Arabia;Arabia;PROPN;proper noun;Case=Nom|Number=Sing;15;flat;_;_
+17;and;and 'and' (CONJ);CCONJ;coordinating conjunction;Uninflected=Yes;18;cc;_;_
+18;Sabei;Sabei;PROPN;proper noun;Case=Nom|Number=Sing;16;conj;_;SpaceAfter=No
+19;,;,;PUNCT;punctuation;Uninflected=Yes;21;punct;_;_
+20;and;and 'and' (CONJ);CCONJ;coordinating conjunction;Uninflected=Yes;21;cc;_;_
+21;Eudomane;Eudomane;PROPN;proper noun;Case=Nom|Number=Sing;16;conj;_;SpaceAfter=No
+22;.;.;PUNCT;punctuation;Uninflected=Yes;13;punct;_;_
+;;;;;;;;;
+# sent_id = OROS.001.029.001.;;;;;;;;;
+# text = Ondlong ðæs Readan Sæs, ðæs dæles ðe ðær norð scyt, ligeð ðæt land Arabia and Sabei,and Eudomane.;;;;;;;;;
+# text_en = Along the Red Sea, the part that shoots to the north, lies the country of Arabia and Saba, and Eudomane.;;;;;;;;;
+1;Ondlong;andlang ‘along’ (PREP);ADP;adposition;Uninflected=Yes;4;case;_;_
+2;ðæs;se-sēo-ðæt (DEM);DET;demonstrative-article;Case=Gen|Gender=Masc|Number=Sing|PronType=DemArt;4;det;_;_
+3;Readan;rēad;ADJ;adjective;Case=Gen|Gender=Masc|Number=Sing;4;amod;_;_
+4;Sæs;sǣ;NOUN;common noun;Case=Gen|Gender=Masc|Number=Sing;13;obl:lmod;_;SpaceAfter=No
+5;,;,;PUNCT;punctuation;Uninflected=Yes;11;punct;_;_
+6;ðæs;se-sēo-ðæt (DEM);DET;demonstrative-article;Case=Gen|Gender=Masc|Number=Sing|PronType=DemArt;7;det;_;_
+7;dæles;dǣl ;NOUN;common noun;Case=Gen|Gender=Masc|Number=Sing;4;parataxis;_;_
+8;ðe;ðe ‘that, who’ (PRON);PRON;pronoun;Invariable=Yes|PronType=Rel;11;nsubj;_;_
+9;ðær;ðǣr ‘there’;ADV;adverb;Uninflected=Yes;11;advmod;_;_
+10;norð;norð ‘in the north’;ADV;adverb;Uninflected=Yes;11;advmod;_;_
+11;scyt;scēotan(ge);VERB;main verb;Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin;7;acl:relcl;_;SpaceAfter=No
+12;,;,;PUNCT;punctuation;Uninflected=Yes;11;punct;_;_
+13;ligeð;licgan(ge);VERB;main verb;Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin;0;root;_;_
+14;ðæt;se-sēo-ðæt (DEM);DET;demonstrative-article;Case=Nom|Gender=Neut|Number=Sing|PronType=DemArt;15;det;_;_
+15;land;land;NOUN;common noun;Case=Nom|Gender=Neut|Number=Sing;13;nsubj;_;_
+16;Arabia;Arabia;PROPN;proper noun;Case=Nom|Number=Sing;15;flat;_;_
+17;and;and 'and' (CONJ);CCONJ;coordinating conjunction;Uninflected=Yes;18;cc;_;_
+18;Sabei;Sabei;PROPN;proper noun;Case=Nom|Number=Sing;16;conj;_;SpaceAfter=No
+19;,;,;PUNCT;punctuation;Uninflected=Yes;21;punct;_;SpaceAfter=No
+20;and;and 'and' (CONJ);CCONJ;coordinating conjunction;Uninflected=Yes;21;cc;_;_
+21;Eudomane;Eudomane;PROPN;proper noun;Case=Nom|Number=Sing;16;conj;_;SpaceAfter=No
+22;.;.;PUNCT;punctuation;Uninflected=Yes;13;punct;_;_
+;;;;;;;;;
