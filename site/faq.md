@@ -21,7 +21,8 @@ built for scholars who want to hold their sources rather than query a
 service. It is a command-line pipeline and database, not a website or a
 reading application. What it is and why it exists is set out on
 [About]({{ '/about/' | relative_url }}); worked walk-throughs for scholarly
-personas from the classicist to the southeast asianist are on
+personas from the classicist to the southeast asianist stand on their
+desk pages and are listed on
 [Examples]({{ '/examples/' | relative_url }}), and
 the full set of {{ census.desks }} [research desks]({{ '/axis/' | relative_url }}) —
 one scholarly hat per field, each with its own shelves and recipes — is the

@@ -25,8 +25,8 @@ their licences and the commands that read them.</p>
 <section class="door">
 <p class="door-title">Try it without installing</p>
 <p>See what a search, a passage, a dictionary entry and a concordance
-look like in the <a href="{{ '/samples/' | relative_url }}">sample
-results</a>, or run the demo server with your AI assistant in one Docker
+look like on the <a href="{{ '/examples/' | relative_url }}">Examples</a>
+page, or run the demo server with your AI assistant in one Docker
 command on the <a href="{{ '/mcp/' | relative_url }}">Assistant</a>
 page.</p>
 </section>
@@ -221,9 +221,10 @@ surface carries its license class.
   collections, periods, sizes, licenses.
 - [Tools]({{ '/tools/' | relative_url }}) — the command-line instruments,
   organized by scholarly task.
-- [Examples]({{ '/examples/' | relative_url }}) — worked walk-throughs by
-  discipline, from the classicist, the papyrologist and the
-  assyriologist to the sinologist, the Turkologist and the Uralicist,
-  each a real session with live output.
+- [Examples]({{ '/examples/' | relative_url }}) — what the answers look
+  like: a search, a passage, a dictionary entry and a concordance set out
+  as they read, and a walk-through for each field, from the classicist
+  and the papyrologist to the Turkologist and the Uralicist, on its desk
+  page.
 - [About]({{ '/about/' | relative_url }}) — what this project is, who it is
   for, and how it is built.
