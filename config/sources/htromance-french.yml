@@ -1,4 +1,4 @@
-htromance-french:   # 02-sources row 941
+htromance-french:   # 02-sources row 734
   adapter: Nabu::Adapters::HtromanceFrench
   adopted: "2026-12-25"
   axes: [romance]

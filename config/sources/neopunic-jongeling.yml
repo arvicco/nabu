@@ -1,4 +1,4 @@
-neopunic-jongeling:   # 02-sources row 9xx
+neopunic-jongeling:   # 02-sources row 742xx
   adapter: Nabu::Adapters::NeopunicJongeling
   adopted: "2026-12-25"
   # epigraphy: inscriptions at the object grain — votive stelae, epitaphs,

@@ -1,4 +1,4 @@
-htromance-italian:   # 02-sources row 944
+htromance-italian:   # 02-sources row 737
   adapter: Nabu::Adapters::HtromanceItalian
   adopted: "2026-12-25"
   axes: [romance]

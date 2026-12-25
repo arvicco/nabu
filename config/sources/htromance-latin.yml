@@ -1,4 +1,4 @@
-htromance-latin:   # 02-sources row 942
+htromance-latin:   # 02-sources row 735
   adapter: Nabu::Adapters::HtromanceLatin
   adopted: "2026-12-25"
   axes: [classical, romance]   # Latin manuscripts: the continuum's Latin side (the corpus-thomisticum precedent)
