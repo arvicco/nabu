@@ -519,6 +519,28 @@ module MCP
       assert_equal([%w[urn:d:sc:2 research_private]], shown.map { |hit| hit.values_at("urn", "license_class") })
     end
 
+    # The count mode screens the layer rows by their own class like the
+    # page: a research_private layer's lemma on an open passage is not
+    # counted by default, and a passage the open text itself lemmatizes is
+    # — also where the private layer lemmatizes it too.
+    def test_search_lemma_count_screens_a_layer_row_by_its_own_licence
+      doc = make_document(urn: "urn:d:sc", title: "Dhammapada", language: "pli")
+      layered = make_passage(doc, urn: "urn:d:sc:1", text: "Pamādo maccuno padaṁ", sequence: 0, language: "pli")
+      both = make_passage(doc, urn: "urn:d:sc:2", text: "pamādo", sequence: 1, language: "pli",
+                               lemmas: [%w[pamāda pamādo]])
+      rebuild!
+      LemmaLayerRows.plant(@fulltext, layered, lemma: "pamāda", form: "Pamādo", layer: @private)
+      LemmaLayerRows.plant(@fulltext, both, lemma: "pamāda", form: "pamādo", layer: @private)
+
+      assert_equal 1, payload(call("nabu_search", { "lemma" => "pamāda", "count" => true })).fetch("count"),
+                   "the private layer's rows are held out of the count; the open passage's own row is not"
+      assert_equal 2, payload(call("nabu_search", { "lemma" => "pamāda", "count" => true,
+                                                    "include_restricted" => true })).fetch("count")
+      hits = payload(call("nabu_search", { "lemma" => "pamāda" })).fetch("matches")
+      assert_equal([%w[urn:d:sc:2 open]], hits.map { |hit| hit.values_at("urn", "license_class") },
+                   "the page shows the passage by its own open row")
+    end
+
     def test_search_lemma_hits_carry_their_dictionary_gloss
       doc = make_document(urn: "urn:d:tb", title: "Treebank")
       make_passage(doc, urn: "urn:d:tb:1", text: "σὺ δὲ εἶπας.", sequence: 0,

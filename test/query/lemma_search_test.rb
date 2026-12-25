@@ -974,5 +974,40 @@ module Query
       assert_equal 1, query.count("appamāda", license: "open")
       assert_equal 1, query.bounded_count("appamāda", ceiling: 100, license: "open")
     end
+
+    # `--license K` keeps the hits whose licence IS K, a layer row's
+    # licence being the stricter of its layer's and its passage's: the nc
+    # layer's lemma on the open passage is an nc hit, and the passage's own
+    # open row is not.
+    def test_the_licence_view_of_a_layer_class_reaches_its_rows_on_less_restricted_passages
+      seed_layered_pali
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+
+      hits = query.run("appamāda", license: "nc")
+      assert_equal %w[urn:sc:dhp21:1], hits.map(&:urn)
+      assert_equal %w[nc], hits.map(&:license_class)
+      assert_equal %w[urn:sc:dhp21:1], query.run("appamāda", license: "nc", source: "open", walk_ceiling: nil)
+                                            .map(&:urn), "the walk reaches it too"
+      assert_equal %w[urn:sc:dhp21:1], query.run("appamāda", license: "nc", sort: :date).map(&:urn),
+                   "and the date order"
+      assert_equal 1, query.count("appamāda", license: "nc")
+      assert_equal 1, query.bounded_count("appamāda", ceiling: 100, license: "nc")
+      assert_empty query.run("appamāda", license: "attribution"), "no row of this lemma is attribution"
+    end
+
+    # A passage of the layer's own class is admitted by its own class, and
+    # a passage stricter than the layer never becomes less strict.
+    def test_the_licence_view_never_lifts_a_passage_above_its_own_class
+      seed_layered_pali
+      restricted = Nabu::Store::Source.create(slug: "rs", name: "RS", adapter_class: "TestAdapter",
+                                              license_class: "restricted")
+      doc = make_document(urn: "urn:rs:1", source: restricted, language: "pli")
+      held = make_passage(doc, urn: "urn:rs:1:1", text: "appamādo", sequence: 0, language: "pli")
+      LemmaLayerRows.plant(@fulltext, held, lemma: "appamāda", form: "appamādo", layer: @nc, tier: "gold")
+
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+      assert_equal %w[urn:sc:dhp21:1], query.run("appamāda", license: "nc").map(&:urn)
+      assert_equal %w[urn:rs:1:1], query.run("appamāda", license: "restricted").map(&:urn)
+    end
   end
 end

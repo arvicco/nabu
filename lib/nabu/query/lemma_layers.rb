@@ -15,11 +15,13 @@ module Nabu
     # Every reader that filters or publishes lemma rows by licence decides
     # by that: under a licence filter (or a held-out list) the layer rows
     # whose layer class is not admitted are screened out at the index
-    # (#condition), and a hit's licence is #row_class. Conservative by
-    # construction: under `--license K` a layer row is shown only where its
-    # layer's class is K and its passage's is K too (the catalog filter);
-    # an nc layer row on an open passage is therefore reached by the
-    # unfiltered view, not by `--license nc`.
+    # (#condition), and a hit's licence is #row_class. `--license K` keeps
+    # the hits whose licence IS K: a passage of class K with its own rows
+    # or with layer rows no stricter than K (the catalog filter asks the
+    # passage for K), and a passage of a LESS restricted class that a layer
+    # of class K lemmatizes (#lift — the nc Pāli layer's lemma on the open
+    # SuttaCentral text is an nc hit). A passage stricter than K is never
+    # reached by K: a layer cannot loosen its passage.
     class LemmaLayers
       # Restriction order of the licence classes (the Validation list is
       # written least to most restricted); an unknown class sorts as the
@@ -65,11 +67,26 @@ module Nabu
       def condition(license: nil, exclude: [])
         return nil if classes.empty? || (license.nil? && Array(exclude).empty?)
 
-        allowed = classes.select { |_, klass| (license.nil? || klass == license) && !exclude.include?(klass) }.keys
+        allowed = classes.select do |_, klass|
+          (license.nil? || self.class.rank(klass) <= self.class.rank(license)) && !exclude.include?(klass)
+        end.keys
         return nil if allowed.size == classes.size
 
         column = Store::LemmaLayers::COLUMN
         Sequel.|({ column => nil }, { column => allowed })
+      end
+
+      # The view `--license +license+` adds beyond the passages of that
+      # class: [the ids of the layers of exactly that class, the classes
+      # less restricted than it] — the passages of those classes the layers
+      # lemmatize are hits of class +license+. nil when no layer holds
+      # that class (or nothing is less restricted).
+      def lift(license)
+        return nil if license.nil?
+
+        ids = classes.select { |_, klass| klass == license }.keys
+        lesser = ORDER.select { |klass| self.class.rank(klass) < self.class.rank(license) }
+        ids.empty? || lesser.empty? ? nil : [ids, lesser]
       end
 
       # Narrow a passage_lemmas +dataset+ by #condition.

@@ -413,7 +413,9 @@ module Nabu
     HELP
     option :lang, type: :string, desc: "Restrict to a passage language (e.g. grc, lat)"
     option :license, type: :string,
-                     desc: "Restrict to an exact license class (open, attribution, nc, …)"
+                     desc: "Restrict to an exact license class (open, attribution, nc, …); with --lemma, " \
+                           "the class of the lemma row — a lemma another source lays on a passage " \
+                           "(a lemma layer) carries the stricter of the two classes"
     option :source, type: :string, banner: "SLUG",
                     desc: "Restrict to one source (`nabu list` names the slugs)"
     option :axis, type: :string, banner: "NAME[,NAME...]",

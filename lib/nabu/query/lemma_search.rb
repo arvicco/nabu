@@ -160,8 +160,11 @@ module Nabu
       # present, keeps only attestations whose upstream token gloss contains
       # that word (TokenGlosses — whole-word, case-insensitive); it rides the
       # same lemma-anchored token pass as +morph+ and composes with it.
-      # +walk_ceiling+ bounds the filtered walk (WALK_CEILING note); nil
-      # walks every attestation (`search --lemma … --scan`); scoped to a
+      # +exclude+ (licence classes held out — the assistant's default view)
+      # screens the layer rows of those classes out at the index, so a
+      # passage is shown by a row it may show; the caller still drops the
+      # hits whose class is held out. +walk_ceiling+ bounds the filtered
+      # walk (WALK_CEILING note); nil walks every attestation (`search --lemma … --scan`); scoped to a
       # source the verse hub orders by book, that walk reads its books in
       # the hub's order (#book_ordered_page).
       #
@@ -177,7 +180,7 @@ module Nabu
       def run(lemma, lang: nil, license: nil, limit: 20, urn: nil, morph: nil, source: nil,
               sources: nil, gold_only: false, loans: nil, gloss: nil, walk_ceiling: WALK_CEILING,
               from: nil, to: nil, place: nil, facets: nil, lect: nil, script: nil, within: nil,
-              date_basis: nil, sort: nil)
+              date_basis: nil, sort: nil, exclude: [])
         reset_run
         raise Nabu::Error, "sort: the lemma order is #{SORTS.join(' or ')} — got #{sort.inspect}" if
           sort && !SORTS.include?(sort)
@@ -188,7 +191,7 @@ module Nabu
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
                                    from: from, to: to, place: place, facets: facets, lect: lect, script: script,
                                    within: within, date_basis: date_basis)
-        arm_layer_screen(filters)
+        arm_layer_screen(filters, variants, gold_only: gold_only, exclude: exclude)
         token_filter = token_filter(morph, gloss)
         if sort == :date
           return dated_page(variants, filters, limit: limit, gold_only: gold_only, token_filter: token_filter,
@@ -246,7 +249,7 @@ module Nabu
       # Unbounded by design — the reader asked for the total.
       def count(lemma, lang: nil, license: nil, source: nil, sources: nil, gold_only: false, loans: nil,
                 morph: nil, gloss: nil, from: nil, to: nil, place: nil, facets: nil, lect: nil, script: nil,
-                within: nil, date_basis: nil)
+                within: nil, date_basis: nil, exclude: [])
         reset_run
         variants = Nabu::LemmaKeys.query_variants(lemma)
         return 0 if variants.first.strip.empty?
@@ -254,14 +257,17 @@ module Nabu
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
                                    from: from, to: to, place: place, facets: facets, lect: lect, script: script,
                                    within: within, date_basis: date_basis)
-        arm_layer_screen(filters)
+        arm_layer_screen(filters, variants, gold_only: gold_only, exclude: exclude)
         token_filter = token_filter(morph, gloss)
-        return morph_results(variants, token_filter, urn: nil, gold_only: gold_only, filters: filters).size if
-          token_filter
+        if token_filter
+          return morph_results(variants, token_filter, urn: nil, gold_only: gold_only, filters: filters)
+                 .count { |hit| !exclude.include?(hit.license_class) }
+        end
 
         ids = (scoped_ids(variants, filters, gold_only: gold_only) if document_filters?(filters) || license)
         ids ||= attesting_ids(variants, gold_only: gold_only, lang: lang, ceiling: nil)
-        visible_count(ids, filters)
+        held_out = license ? 0 : exclude.sum { |klass| visible_count(ids, filters.merge(license: klass)) }
+        visible_count(ids, filters) - held_out
       end
 
       # #count's total, priced before it is paid: nil when the count would
@@ -290,7 +296,7 @@ module Nabu
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
                                    from: from, to: to, place: place, facets: facets, lect: lect, script: script,
                                    within: within, date_basis: date_basis)
-        arm_layer_screen(filters)
+        arm_layer_screen(filters, variants, gold_only: false)
         documentary = document_filters?(filters)
         return index_count(variants, lang) unless documentary || catalog_filters?(filters)
 
@@ -323,11 +329,48 @@ module Nabu
       end
 
       # The licence screen of the lemma layers (LemmaLayers): under a
-      # licence filter, the layer rows whose own class is not the one asked
-      # never become candidates — every index read below carries it. nil
-      # (no layers, or no licence) screens nothing.
-      def arm_layer_screen(filters)
-        @layer_screen = @layers.condition(license: filters[:license])
+      # licence filter, the layer rows stricter than the class asked never
+      # become candidates — every index read below carries it. nil (no
+      # layers, or no licence) screens nothing. And the lifted view
+      # (LemmaLayers#lift): the passages of a less restricted class that a
+      # layer of the asked class lemmatizes with this lemma are hits of that
+      # class — their ids, and the classes the catalog admits them under,
+      # ride every catalog judgment (#catalog_rows, #visible_count).
+      def arm_layer_screen(filters, variants, gold_only:, exclude: [])
+        @layer_screen = @layers.condition(license: filters[:license], exclude: Array(exclude))
+        layer_ids, lesser = @layers.lift(filters[:license])
+        @lift = nil
+        return unless layer_ids && layer_column?
+
+        dataset = @fulltext[Store::Indexer::LEMMA_TABLE].where(lemma_folded: variants,
+                                                               Store::LemmaLayers::COLUMN => layer_ids)
+        dataset = dataset.where(tier: Store::Indexer::GOLD_TIER) if gold_only && tier_column?
+        ids = dataset.distinct.select_map(:passage_id).to_set
+        @lift = { license: filters[:license], lesser: lesser, ids: ids } unless ids.empty?
+      end
+
+      # The lifted passages among +ids+ (#arm_layer_screen), [] when the
+      # run lifts none or +filters+ is not the licence view it armed.
+      def lifted(ids, filters)
+        return [] unless @lift && filters[:license] == @lift[:license]
+
+        ids.select { |id| @lift[:ids].include?(id) }
+      end
+
+      # The visible lifted passages among +ids+, under their own classes.
+      def lifted_count(ids, filters)
+        extra = lifted(ids, filters)
+        return 0 if extra.empty?
+
+        visible_passages(**filters, license: @lift[:lesser]).where(Sequel[:passages][:id] => extra).count
+      end
+
+      # CatalogJoin#catalog_rows plus the lifted passages admitted under
+      # their own, less restricted class.
+      def catalog_rows(passage_ids, **filters)
+        rows = super
+        extra = lifted(passage_ids, filters)
+        extra.empty? ? rows : rows + super(extra, **filters, license: @lift[:lesser])
       end
 
       # Whether the lemma table carries the layer column (a file built
@@ -345,6 +388,7 @@ module Nabu
         @undated_count = nil
         @crosswalk = nil # per-run lexeme memo — never stale across a rebuild
         @layer_screen = nil
+        @lift = nil
       end
 
       # The token-pass filter for +morph+ / +gloss+, or nil when neither is given.
@@ -358,7 +402,7 @@ module Nabu
       # at a time.
       def visible_count(ids, filters)
         ids.each_slice(WALK_SLICE).sum do |slice|
-          visible_passages(**filters).where(Sequel[:passages][:id] => slice).count
+          visible_passages(**filters).where(Sequel[:passages][:id] => slice).count + lifted_count(slice, filters)
         end
       end
 
@@ -397,7 +441,11 @@ module Nabu
         counted, others = postings.partition { |row| LemmaDocuments::ROLLUP_TIERS.include?(row[:tier]) }
         kept = documents_scope.passages_in(documents_scope.documents(sources, filters),
                                            counted.to_set { |row| row[:passage_id] })
-        [kept, others.to_set { |row| row[:passage_id] }, postings]
+        others = others.to_set { |row| row[:passage_id] }
+        # The lifted passages sit in documents of another class: the
+        # catalog judges them (#catalog_rows, #visible_count).
+        others |= @lift[:ids].reject { |id| kept.key?(id) } if @lift
+        [kept, others, postings]
       end
 
       # Whether every conjunct of +filters+ is answered at document grain
@@ -489,7 +537,8 @@ module Nabu
         sources = (documents_scope.sources(variants, languages: languages, gold_only: gold_only) if tier_column?)
         if sources
           others = tiers.reject { |_, tier| LemmaDocuments::ROLLUP_TIERS.include?(tier) }.keys
-          return documents_scope.documents(sources, filters) | documents_scope.documents_of(others, filters)
+          return documents_scope.documents(sources, filters) | documents_scope.documents_of(others, filters) |
+                 lifted_documents(filters)
         end
 
         ids = tiers.keys
@@ -498,7 +547,14 @@ module Nabu
           @incomplete_hint = "the date order read the documents of the first #{ceiling} attestations in " \
                              "passage order and stopped — later attestations were not dated"
         end
-        documents_scope.documents_of(ids, filters)
+        documents_scope.documents_of(ids, filters) | lifted_documents(filters)
+      end
+
+      # The documents of the lifted passages (#arm_layer_screen) under
+      # their own classes — [] when the run lifts none.
+      def lifted_documents(filters)
+        extra = lifted(@lift ? @lift[:ids].to_a : [], filters)
+        extra.empty? ? [] : documents_scope.documents_of(extra, filters.merge(license: @lift[:lesser]))
       end
 
       # One date slice's [passage id, hit] pairs, in the slice's order: the
@@ -892,11 +948,13 @@ module Nabu
       # lemma keys (LemmaKeys — bhsa/dss read their own lexeme fields) both
       # key on it.
       def annotated_catalog_rows(passage_ids, **filters)
-        visible_passages(**filters)
-          .where(Sequel[:passages][:id] => passage_ids)
-          .select(*catalog_columns, Sequel[:passages][:annotations_json].as(:annotations_json),
-                  Sequel[:sources][:slug].as(:source_slug))
-          .all
+        rows = visible_passages(**filters)
+               .where(Sequel[:passages][:id] => passage_ids)
+               .select(*catalog_columns, Sequel[:passages][:annotations_json].as(:annotations_json),
+                       Sequel[:sources][:slug].as(:source_slug))
+               .all
+        extra = lifted(passage_ids, filters)
+        extra.empty? ? rows : rows + annotated_catalog_rows(extra, **filters, license: @lift[:lesser])
       end
 
       # A morph hit for one candidate passage, or nil. Keeps the tokens whose
@@ -1006,6 +1064,13 @@ module Nabu
         results.map { |result| result.with(gloss: glosses[[result.lemma, result.language]]) }
       end
 
+      def hit_class(row, hit)
+        own = row.fetch(:license_class)
+        return @lift[:license] if @lift && @lift[:lesser].include?(own) && @lift[:ids].include?(row[:passage_id])
+
+        @layers.row_class(own, hit[Store::LemmaLayers::COLUMN])
+      end
+
       def build_result(row, hit)
         Result.new(
           urn: row.fetch(:urn),
@@ -1015,8 +1080,9 @@ module Nabu
           text: row.fetch(:text),
           document_title: row.fetch(:document_title),
           # The ROW's licence (LemmaLayers): a layer's lemma on this passage
-          # is the stricter of the two classes.
-          license_class: @layers.row_class(row.fetch(:license_class), hit[Store::LemmaLayers::COLUMN]),
+          # is the stricter of the two classes; a lifted passage is shown for
+          # its layer's lemma, so it is a hit of the class asked.
+          license_class: hit_class(row, hit),
           tier: hit[:tier] || Store::Indexer::GOLD_TIER
         )
       end
