@@ -4,6 +4,7 @@ require_relative "../normalize"
 require_relative "lemma_form_index"
 require_relative "../store/lemma_rollup"
 require_relative "language_aliases"
+require_relative "lemma_key_scope"
 require_relative "form_tables"
 
 module Nabu
@@ -93,7 +94,6 @@ module Nabu
 
       def run(form, language: nil)
         started = clock
-        keys = folded_keys(form, language)
         notes = []
         published = published_rows(form, language, notes)
         unless LemmaFormIndex.present?(@fulltext)
@@ -102,7 +102,7 @@ module Nabu
         end
 
         notes << STALE_NOTE unless Store::LemmaForms.usable?(@fulltext)
-        candidates = corpus_candidates(keys, language)
+        candidates = corpus_candidates(form, language)
         status = candidates.empty? && published.empty? ? :not_held : :ok
         result(status, form, language, candidates, published, notes, started)
       end
@@ -114,33 +114,47 @@ module Nabu
                    published: published, notes: notes, seconds: clock - started)
       end
 
-      def folded_keys(form, language)
-        keys = Nabu::Normalize.query_forms(form.to_s)
-        keys |= LanguageAliases.variants(language).map { |code| Nabu::Normalize.search_form(form, language: code) }
-        keys.map(&:strip).reject(&:empty?).uniq
-      end
+      # The folded keys group by their language scope (Query::LemmaKeyScope):
+      # a key only a script's transcode made (ཆོས → "chos") admits only the
+      # lemmas attested in that script's languages, and counts only those.
+      def corpus_candidates(form, language)
+        scoped = scoped_pairs(form, language)
+        return [] if scoped.empty?
 
-      def corpus_candidates(keys, language)
-        pairs = LemmaFormIndex.lemmas_of(@fulltext, keys)
-        return [] if pairs.empty?
-
-        rows = rollup_rows(pairs.map(&:first), language)
+        merged = scoped.group_by(&:first).map do |lemma, group|
+          [lemma, group.sum { |entry| entry[1] }, group.map(&:last).reduce { |a, b| a && b && (a | b) }]
+        end
+        merged.sort_by! { |lemma, passages, _| [-passages, lemma] }
+        rows = rollup_rows(merged.map(&:first), language && LanguageAliases.variants(language))
         by_lemma = rows.group_by { |row| row[:lemma] }
         slugs = source_slugs(rows)
-        kept = pairs.select { |lemma, _| language.nil? || by_lemma.key?(lemma) }
-        kept.first(MAX_CANDIDATES).map do |lemma, passages|
+        kept = merged.filter_map do |lemma, passages, scope|
           own = by_lemma.fetch(lemma, [])
-          Candidate.new(lemma: display_lemma(lemma), key: lemma, passages: passages,
+          own = own.select { |row| scope.include?(row[:language]) } if scope
+          next if (language || scope) && own.empty?
+
+          [lemma, passages, own, scope]
+        end
+        kept.first(MAX_CANDIDATES).map do |lemma, passages, own, scope|
+          languages = (own.map { |row| row[:language] }.uniq if scope)
+          Candidate.new(lemma: display_lemma(lemma, languages: languages), key: lemma, passages: passages,
                         attestations: attestations(own), sources: top_sources(own, slugs))
         end
       end
 
-      def rollup_rows(lemmas, language)
+      # [[lemma, passages, scope-or-nil]] off the form index, per key scope.
+      def scoped_pairs(form, language)
+        LemmaKeyScope.keys(form, language: language).group_by { |_, scope| scope }.flat_map do |scope, keys|
+          LemmaFormIndex.lemmas_of(@fulltext, keys.map(&:first)).map { |lemma, passages| [lemma, passages, scope] }
+        end
+      end
+
+      def rollup_rows(lemmas, languages)
         table = Store::LemmaRollup::LEMMA_TABLE
         return [] unless @catalog.table_exists?(table)
 
         ds = @catalog[table].where(lemma: lemmas)
-        ds = ds.where(language: LanguageAliases.variants(language)) if language
+        ds = ds.where(language: languages) if languages
         ds.group(:lemma, :language, :grade, :source_id)
           .select(:lemma, :language, :grade, :source_id, Sequel.function(:sum, :occurrences).as(:n))
           .all
@@ -166,12 +180,16 @@ module Nabu
       end
 
       # The lemma as the lemma index stores it unfolded (λέγω, not λεγω):
-      # the first row of its postings range — one indexed read.
-      def display_lemma(folded)
+      # the first row of its postings range — one indexed read; for a
+      # script-scoped candidate, the first row in its languages (ཅོས, not
+      # a Latin "cos" sharing the folded key).
+      def display_lemma(folded, languages: nil)
         table = Store::Indexer::LEMMA_TABLE
         return folded unless @fulltext.table_exists?(table)
 
-        @fulltext[table].where(lemma_folded: folded).get(:lemma_raw) || folded
+        ds = @fulltext[table].where(lemma_folded: folded)
+        ds = ds.where(language: languages) if languages
+        ds.get(:lemma_raw) || folded
       end
 
       # The published Sanskrit table, when its precompiled lane is fresh

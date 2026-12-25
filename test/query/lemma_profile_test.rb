@@ -158,5 +158,27 @@ module Query
       shares = profile.sources.to_h { |share| [share.slug, [share.gold, share.silver]] }
       assert_equal({ "perseus" => [5, 0], "layer" => [0, 7] }, shares)
     end
+
+    # A Tibetan-script lemma folds (through the EWTS transcode its index
+    # used) to the same Latin letters a Latin "Chos" folds to: the card of
+    # the Tibetan word keeps to the Tibetan rows; the romanized form typed
+    # in Latin letters still reaches both.
+    def test_a_tibetan_script_lemma_keeps_to_tibetan
+      chos = Nabu::Normalize.search_form("ཆོས", language: "xct")
+      assert_equal "chos", chos, "the premise: the Tibetan index key is the EWTS romanization"
+      insert = lambda do |language, occurrences|
+        @catalog[:lemma_rollup].insert(lemma: chos, language: language, century: nil, basis: nil, grade: "silver",
+                                       source_id: @source.id, occurrences: occurrences, documents: 1)
+      end
+      insert.call("xct", 80)
+      insert.call("lat", 1)
+      tibetan = Nabu::Query::LemmaProfile.new(catalog: @catalog).run("ཆོས")
+      assert_equal %w[xct], tibetan.languages
+      assert_equal(80, tibetan.curve.sum { |point| point.silver[:occurrences] })
+      latin = Nabu::Query::LemmaProfile.new(catalog: @catalog).run("chos")
+      assert_equal %w[lat xct], latin.languages, "typed in Latin letters, the key is no script claim"
+      asked = Nabu::Query::LemmaProfile.new(catalog: @catalog).run("ཆོས", language: "lat")
+      assert_equal :unattested, asked.status, "an explicit --lang still decides"
+    end
   end
 end

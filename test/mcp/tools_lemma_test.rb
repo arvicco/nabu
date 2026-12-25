@@ -69,6 +69,20 @@ module MCP
       assert_match(/builders:refresh/, body.fetch("note"))
     end
 
+    # The assistant's card of a Tibetan-script lemma keeps to Tibetan, as
+    # the command line's does: a Latin row on the shared romanized key
+    # "chos" stays out.
+    def test_a_tibetan_script_lemma_card_keeps_to_tibetan
+      key = Nabu::Normalize.search_form("ཆོས", language: "xct")
+      { "xct" => 80, "lat" => 1 }.each do |language, count|
+        @catalog[:lemma_rollup].insert(lemma: key, language: language, century: nil, basis: nil, grade: "silver",
+                                       source_id: @source.id, occurrences: count, documents: 1)
+      end
+      body = payload(call({ "lemma" => "ཆོས" }))
+      assert_equal [{ "source" => "perseus", "gold" => 0, "silver" => 80 }], body.fetch("sources")
+      refute_match(/"lat"/, JSON.generate(body))
+    end
+
     def test_a_lemma_is_required
       assert_raises(Nabu::MCP::Tools::InvalidArguments) { call({}) }
     end

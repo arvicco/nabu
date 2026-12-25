@@ -37,6 +37,23 @@ module Query
       end
     end
 
+    # ཆོས folds through the Tibetan index's EWTS transcode to "chos", the
+    # letters an Old High German kiosan is spelled with: a lemma typed in
+    # Tibetan script is a Tibetan word, so a lemma attested only outside
+    # the Tibetan languages is no candidate for it. Typed in Latin letters
+    # the spelling is no script claim and reaches both.
+    def test_a_tibetan_script_form_keeps_to_the_tibetan_languages
+      with_corpus do |catalog, fulltext|
+        tibetan = form_of(catalog, fulltext).run("ཆོས")
+        refute_includes tibetan.candidates.map(&:lemma), "kiosan"
+        assert_equal %w[ཅོས], tibetan.others.map(&:lemma),
+                     "the Tibetan ཅོས spelled ཆོས, named in its own script, not as the Latin cos"
+        assert_equal(%w[xct], tibetan.candidates.flat_map(&:languages).uniq)
+        latin = form_of(catalog, fulltext).run("chos").candidates.map(&:lemma)
+        assert_includes latin, "kiosan"
+      end
+    end
+
     def test_the_display_lemma_is_the_unfolded_one
       with_corpus do |catalog, fulltext|
         result = form_of(catalog, fulltext).run("ἔλεγε", language: "grc")
@@ -123,7 +140,9 @@ module Query
 
     # fero: two passages spelled tulit (one gold, one silver) + two gold
     # spelled fert; tollo: one passage spelled tulit; a Finnish-tagged
-    # tulla spelled tulit; a Greek λέγω spelled ἔλεγε.
+    # tulla spelled tulit; a Greek λέγω spelled ἔλεγε; a Tibetan ཆོས and
+    # an Old High German kiosan spelled chos (the same folded letters); a
+    # Tibetan ཅོས spelled ཆོས and a Latin cos (folded alike).
     def seed
       gold = Nabu::Store::Source.create(slug: "proiel", name: "PROIEL", adapter_class: "X", license_class: "open")
       silver = Nabu::Store::Source.create(slug: "silvery", name: "S", adapter_class: "X", license_class: "open")
@@ -134,6 +153,10 @@ module Query
       passage(document(silver, "urn:s:lat"), 1, [%w[fero tulit]])
       passage(document(gold, "urn:t:fin", language: "fin"), 1, [%w[tulla tulit]], language: "fin")
       passage(document(gold, "urn:t:grc", language: "grc"), 1, [%w[λέγω ἔλεγε]], language: "grc")
+      passage(document(gold, "urn:t:cos", language: "lat"), 1, [%w[cos cos]])
+      passage(document(silver, "urn:s:xct", language: "xct"), 1, [%w[ཆོས ཆོས]], language: "xct")
+      passage(document(silver, "urn:s:xct2", language: "xct"), 1, [%w[ཅོས ཆོས]], language: "xct")
+      passage(document(gold, "urn:t:goh", language: "goh"), 1, [%w[kiosan chos]], language: "goh")
     end
 
     def document(source, urn, language: "lat")
