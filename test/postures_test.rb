@@ -1084,5 +1084,7 @@ class PosturesTest < Minitest::Test
     assert_equal({ "dates" => 67, "codemap" => 62, "identity" => 295, "pending" => 3 }, by_posture)
     # cag-tei joins dates (grc staged koi/byz by each commentator's era): 67→68.
     assert_equal({ "dates" => 68, "codemap" => 61, "identity" => 295, "pending" => 3 }, by_posture)
+    # shorto-mkcd joins codemap (mkh-pro → aav:pro, Shorto's Proto-Mon-Khmer): 61→62.
+    assert_equal({ "dates" => 67, "codemap" => 62, "identity" => 295, "pending" => 3 }, by_posture)
   end
 end

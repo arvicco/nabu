@@ -1,0 +1,21 @@
+sources:
+  shorto-mkcd:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind axis
+        folds documents only; a comparative dictionary by its own title"}
+    lect: {posture: codemap, note: "mkh-pro → aav:pro through the codemap row of nabu-lects: the
+        registry holds Proto-Mon-Khmer as the Austroasiatic family's proto-stage (Mon-Khmer is not a
+        clade on current classification, and Wiktionary is merging mkh-pro into aav-pro), and the
+        stage's note names this book. The shelf code keeps Shorto's own label, Proto-Mon-Khmer; the
+        appendices' South Bahnaric and Palaungic sets are Proto-Mon-Khmer too (the editors' footnote)
+        and sit on the same code. Reflexes carry the registry's Old Mon (omx), Old Khmer (okz),
+        Middle Khmer (xhm), Khmer (khm) and Vietnamese (vie) and ISO 639-3 codes for the
+        well-identified modern languages; Middle Mon and the rest stay display-only
+        (shorto-mkcd-<name>)"}
+    dating: {posture: undatable, note: "a dictionary shelf — no document date; the reflexes are
+        staged by their language names (Old, Middle, Modern Mon; Old, Middle, Modern Khmer), not
+        dated, and the 2006 publication is edition-class, which the inference law excludes"}
+    places: {posture: unplaced, note: "a comparative dictionary — languages, not findspots; no place
+        claim at dictionary grain"}
+    script: {posture: implied, note: "Shorto's reconstruction notation and IPA for the modern
+        languages; Old Mon, Middle Mon and Khmer in the epigraphic transliteration (ṅ ñ ṁ ḥ ’);
+        Vietnamese in quốc ngữ; English glosses"}
