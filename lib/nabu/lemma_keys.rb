@@ -81,10 +81,18 @@ module Nabu
     # is its own key form, byte for byte.
     TSHEGS = "་༌"
     FINAL_TSHEG = /(?<=\p{Tibetan})[#{TSHEGS}]+\z/
+    # The Classical Tibetan Corpus marks the lemma of a grammatical
+    # morpheme with √ and a tag after the word (དུ་√case, ནས་√cv, ང་√p,
+    # གསུང་√1 — 376 lemmas over 141,816 rows, 2,081 more in the Old Tibetan
+    # layer, counted 2026-12-25): upstream's classification, not the word,
+    # so the key drops it (the raw lemma keeps it for display). Only after
+    # Tibetan: a Sanskrit root lemma (√gam) is the lemma itself.
+    ROOT_MARK = /(?<=\p{Tibetan})√[[:alnum:]]+[#{TSHEGS}]?\z/
 
-    # +lemma+ without the spelling the key leaves out (FINAL_TSHEG).
+    # +lemma+ without the spelling the key leaves out (ROOT_MARK, then
+    # FINAL_TSHEG).
     def key_form(lemma)
-      lemma.to_s.sub(FINAL_TSHEG, "")
+      lemma.to_s.sub(ROOT_MARK, "").sub(FINAL_TSHEG, "")
     end
 
     # The stored key of +lemma+ in a passage of +language+.

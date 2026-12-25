@@ -21,6 +21,16 @@ class LemmaKeysTest < Minitest::Test
     assert_equal fold("འགྲོ"), fold("འགྲོ་"), "typed with or without the tsheg, one key"
   end
 
+  # The Classical Tibetan Corpus marks its grammatical morphemes' lemmas
+  # with √ and a tag (དུ་√case, ནས་√cv, གསུང་√1 — upstream's marking, the
+  # tokens whose relation is `root`): the tag is not part of the word.
+  def test_upstreams_grammatical_marking_is_not_part_of_the_key
+    assert_equal "དུ", key_form("དུ་√case")
+    assert_equal "འང", key_form("འང་√cl་")
+    assert_equal "གསུང", key_form("གསུང་√1")
+    assert_equal fold("དུ"), fold("དུ་√case")
+  end
+
   def test_other_scripts_keep_their_lemma_whole
     assert_equal "√gam", key_form("√gam"), "a Sanskrit root lemma is the lemma itself"
     assert_equal "λέγω", key_form("λέγω")
@@ -52,5 +62,12 @@ class LemmaKeysTest < Minitest::Test
       assert_includes variants, stored_before, "#{typed} reaches the index as it is today"
       assert_includes variants, stored_after, "#{typed} reaches the index after the next rebuild"
     end
+  end
+
+  def test_query_variants_of_a_marked_lemma_reach_its_stored_key
+    variants = Nabu::LemmaKeys.query_variants("དུ")
+    assert_includes variants, fold("དུ་√case"), "after the next rebuild the bare form finds the marked lemma"
+    assert_includes Nabu::LemmaKeys.query_variants("དུ་√case"), fold("དུ"),
+                    "the marked lemma typed in full reaches the key the next rebuild writes"
   end
 end

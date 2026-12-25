@@ -704,7 +704,9 @@ the language conjunct) are index-only. A file still carrying the old index
 is served by the old single ordered query (`Indexer.lemma_postings_index?`).
 The key is `LemmaKeys.fold` — the lemma's search form after the spelling
 around the word is taken off (a Tibetan lemma's closing tsheg: འགྲོ་ is
-keyed as འགྲོ) — and every lemma reader folds the query through
+keyed as འགྲོ; and the Classical Tibetan Corpus's √-tag on a grammatical
+morpheme's lemma: དུ་√case is keyed as དུ, the raw lemma keeping the
+tag) — and every lemma reader folds the query through
 `LemmaKeys.query_variants`, the typed form, the key form and (for Tibetan)
 the tsheg-closed form, so a query reaches an index built before the fold
 and one built after it alike.
