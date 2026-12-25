@@ -93,16 +93,21 @@ module Nabu
         ["501–1000", 6..10], ["1001–1500", 11..15], ["1501–1800", 16..18], ["after 1800", 19..Float::INFINITY]
       ].freeze
       UNDATED = "undated"
-      STATUS_WORDS = { held: "held as text", dictionary_only: "dictionary only", nothing: "nothing held" }.freeze
+      STATUS_WORDS = { held: "held as text", dictionary_only: "dictionary only", records: "records, no text",
+                       nothing: "nothing held" }.freeze
 
       Language = Data.define(:iso, :name, :type, :codes, :passages, :documents, :entries, :gold, :silver,
                              :earliest, :latest, :pointed) do
         def initialize(pointed: [], **) = super
 
+        # :records — catalogue records held with no passage of text (two
+        # Carian records, eleven Qatabanian ones): something is held, so
+        # it is not "nothing held", yet no text is.
         def status
           return :held if passages.positive?
+          return :dictionary_only if entries.positive?
 
-          entries.positive? ? :dictionary_only : :nothing
+          documents.positive? ? :records : :nothing
         end
       end
 
@@ -114,7 +119,7 @@ module Nabu
                            :largest, :pin_note) do
         def list(kind)
           case kind
-          when :held, :dictionary_only, :nothing then historical.select { |row| row.status == kind }
+          when :held, :dictionary_only, :records, :nothing then historical.select { |row| row.status == kind }
           when :text_only then historical.select { |row| text_without_dictionary?(row) && row.pointed.empty? }
           when :pointed then historical.select { |row| text_without_dictionary?(row) && row.pointed.any? }
           when :small then historical.select { |row| row.status == :held && row.passages < SMALL }
@@ -393,8 +398,11 @@ module Nabu
         end
       end
 
-      # The registry node an ISO code names, when it is a node of another
-      # anchor: a stage's own iso field, or a codemap row to a stage.
+      # The registry node an ISO code names, when it is a node UNDER another
+      # anchor: a stage's own iso field, or a codemap row to a stage or
+      # variety. A codemap row to a bare anchor (omn → lab: Minoan is the
+      # language of the Linear A corpus) names a sibling, not a parent, and
+      # is not counted here.
       def registry_node(iso)
         return @stage_isos[iso] if @stage_isos.key?(iso)
 
@@ -402,7 +410,10 @@ module Nabu
         return nil unless resolution&.basis
 
         match = Nabu::Lects.parse_id(resolution.id)
-        match && match[:anchor] != iso ? resolution.id : nil
+        return nil unless match && match[:anchor] != iso
+        return nil if match[:stage].nil? && match[:variety].nil?
+
+        resolution.id
       end
 
       def largest(languages)
@@ -442,6 +453,7 @@ module Nabu
           "historical" => result.historical.size,
           "held" => result.list(:held).size,
           "dictionary_only" => result.list(:dictionary_only).size,
+          "records" => result.list(:records).size,
           "nothing" => result.list(:nothing).size,
           "under_parent" => result.under_parent.size,
           "small" => result.list(:small).size,
@@ -451,7 +463,7 @@ module Nabu
 
       HEADLINE_LABELS = {
         "historical" => "ISO 639-3 historical languages", "held" => "Held as text",
-        "dictionary_only" => "Dictionary only", "nothing" => "Nothing held",
+        "dictionary_only" => "Dictionary only", "records" => "Records, no text", "nothing" => "Nothing held",
         "under_parent" => "… of which held under a parent code", "small" => "Held, under 5,000 passages",
         "text_only" => "Text, no dictionary"
       }.freeze
@@ -548,12 +560,11 @@ module Nabu
       def render_lists(out, result)
         {
           "Dictionary only" => :dictionary_only, "Text only (no dictionary)" => :text_only,
-          "Held, under 5,000 passages" => :small, "Nothing held" => :nothing
+          "Held, under 5,000 passages" => :small, "Records, no text" => :records, "Nothing held" => :nothing
         }.each do |title, kind|
           rows = result.list(kind)
           out << "" << "## #{title} (#{rows.size})" << ""
-          out << rows.map { |row| "#{row.iso} #{row.name} (#{number(row.passages)} / #{number(row.entries)})" }
-                     .join(" · ")
+          out << rows.map { |row| list_entry(row, kind) }.join(" · ")
         end
         pointed = result.list(:pointed)
         out << "" << "## Text, dictionary filed under another code (#{pointed.size})" << ""
@@ -570,6 +581,11 @@ module Nabu
         result.largest.each do |row|
           out << "| #{row.iso} | #{row.name} | #{number(row.passages)} | #{number(row.gold)} | #{number(row.silver)} |"
         end
+      end
+
+      def list_entry(row, kind)
+        documents = kind == :records ? "; #{number(row.documents)} documents" : ""
+        "#{row.iso} #{row.name} (#{number(row.passages)} / #{number(row.entries)}#{documents})"
       end
 
       def render_totals(out, result)
