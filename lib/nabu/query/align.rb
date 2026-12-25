@@ -154,10 +154,48 @@ module Nabu
 
         held_work(ref, work) || result
       rescue Error => e
-        held_work(ref, work) || raise(e)
+        held_work(ref, work) || no_such_passage!(ref) || raise(e)
       end
 
       private
+
+      # A passage urn neither registry can align, refused as what it is
+      # when the catalog does not hold it: no such passage (naming the
+      # document it would belong to and that document's span), or a
+      # document urn where a passage is meant. A held passage that is
+      # simply not aligned keeps the registry's own answer (nil here).
+      def no_such_passage!(ref)
+        urn = ref.to_s.strip
+        return nil unless urn.start_with?("urn:")
+        return nil if @catalog[:passages].where(urn: urn).any?
+
+        document = @catalog[:documents].where(urn: urn).first
+        if document
+          raise Error, "#{urn} is a document, not a passage — give one of its passages " \
+                       "(#{passage_span(document)})"
+        end
+
+        holder = urn_prefixes(urn).lazy.filter_map { |prefix| @catalog[:documents].where(urn: prefix).first }.first
+        raise Error, "#{urn}: no such passage — not found in the catalog; check the urn" if holder.nil?
+
+        raise Error, "#{urn}: no such passage — #{holder[:urn]} holds #{passage_span(holder)}"
+      end
+
+      # urn:a:b:c:d → urn:a:b:c, urn:a:b (the document urns it may extend).
+      def urn_prefixes(urn)
+        parts = urn.split(":")
+        (parts.size - 1).downto(3).map { |size| parts.first(size).join(":") }
+      end
+
+      def passage_span(document)
+        passages = @catalog[:passages].where(document_id: document[:id], withdrawn: false)
+        count = passages.count
+        return "no passages" if count.zero?
+
+        first = passages.order(:sequence).get(:urn)
+        last = passages.reverse(:sequence).get(:urn)
+        "#{count} passage#{'s' unless count == 1}: #{first} … #{last}"
+      end
 
       def registry_run(ref, work:, long:)
         ensure_registry!

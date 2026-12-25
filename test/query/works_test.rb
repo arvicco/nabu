@@ -165,6 +165,45 @@ module Query
       assert_match(/no alignment works registered|not attested/, error.message)
     end
 
+    # Scenario 86: a passage urn the catalog does not hold is refused as
+    # what it is — no such passage — naming the document it would belong
+    # to, never as an unsupported citation range or an unregistered work.
+    def test_a_passage_urn_the_catalog_lacks_is_no_such_passage
+      error = assert_raises(Nabu::Query::Align::Error) { align("#{PERSEUS}:999.1") }
+      assert_match(/no such passage/i, error.message)
+      assert_includes error.message, PERSEUS
+      assert_includes error.message, "2 passages"
+      refute_match(/citation range|registered work/, error.message)
+    end
+
+    def test_a_urn_no_document_carries_is_no_such_passage_either
+      error = assert_raises(Nabu::Query::Align::Error) { align("urn:nabu:nowhere:x:1.1") }
+      assert_match(/no such passage/i, error.message)
+    end
+
+    def test_a_document_urn_asks_for_one_of_its_passages
+      error = assert_raises(Nabu::Query::Align::Error) { align(PERSEUS) }
+      assert_match(/is a document, not a passage/, error.message)
+      assert_includes error.message, "#{PERSEUS}:1.1"
+    end
+
+    # A hyphenated citation that is no range of two citations is a passage
+    # the work does not have; a true range keeps its own refusal.
+    def test_a_malformed_hyphenated_citation_is_no_such_passage
+      error = assert_raises(Nabu::Query::Align::Error) { align("999-", work: "Iliad") }
+      assert_match(/no such passage/i, error.message)
+      refute_match(/citation range/, error.message)
+      range = assert_raises(Nabu::Query::Align::Error) { align("1.1-1.2", work: "Iliad") }
+      assert_match(/citation range over a held work is not supported/, range.message)
+    end
+
+    # A citation that itself carries a hyphen and is held aligns as one ref.
+    def test_a_held_hyphenated_citation_aligns_as_one_passage
+      passage(Nabu::Store::Document.first(urn: PERSEUS), "1.5-6", "οἰωνοῖσί τε πᾶσι", sequence: 2)
+      result = align("#{PERSEUS}:1.5-6")
+      assert_equal ["#{PERSEUS}:1.5-6"], column(result, PERSEUS).sentences.map(&:urn)
+    end
+
     # -- search grouping -----------------------------------------------------
 
     def hit(urn)
