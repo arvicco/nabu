@@ -278,5 +278,13 @@ module Adapters
       assert_equal :per_phase, schedule.cadence
       assert_equal 2, schedule.slices_per_phase
     end
+
+    # The site's bytes are UTF-8 or ISO-8859-1: either decodes, none raises.
+    def test_a_page_reads_as_utf8_or_else_as_latin1
+      index = Nabu::Adapters::CorpusThomisticumIndex.new
+      assert_equal "caf\u00e9", index.latin1("caf\xC3\xA9".b)
+      assert_equal "caf\u00e9", index.latin1("caf\xE9".b)
+      assert_equal Encoding::UTF_8, index.latin1("caf\xE9".b).encoding
+    end
   end
 end

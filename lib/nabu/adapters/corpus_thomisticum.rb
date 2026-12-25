@@ -8,6 +8,7 @@ require_relative "corpus_thomisticum_parser"
 require_relative "../fetch/zip_fetch"
 require_relative "../redirect_follow"
 require_relative "../paced_crawl"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -242,7 +243,7 @@ module Nabu
         stems = meta.fetch("pages")
         dir = File.dirname(document_ref.path)
         parser = CorpusThomisticumPageParser.new
-        pages = stems.map { |stem| [stem, parser.document(File.binread(File.join(dir, "#{stem}.html")))] }
+        pages = stems.map { |stem| [stem, parser.document(page_bytes(File.join(dir, "#{stem}.html")))] }
         header = parser.header(pages.first.last)
         language = LANGUAGE_BY_STEM.fetch(stems.first, LANGUAGE)
         document = Nabu::Document.new(urn: document_ref.id, language: language,
@@ -256,9 +257,16 @@ module Nabu
 
       private
 
+      # A held page's raw bytes (all, or the first +limit+): the site's pages
+      # are ISO-8859-1 or UTF-8, decoded by the parser's total latin1 read,
+      # so no byte can raise.
+      def page_bytes(path, limit: nil)
+        SourceRead.binary_file(path) { |io| io.read(limit) }.to_s
+      end
+
       def census(workdir)
         path = index_path(workdir)
-        File.file?(path) ? CorpusThomisticumIndex.parse(File.binread(path)) : nil
+        File.file?(path) ? CorpusThomisticumIndex.parse(page_bytes(path)) : nil
       end
 
       # The held text pages grouped into works, in index order: the pages
@@ -273,7 +281,7 @@ module Nabu
         parser = CorpusThomisticumPageParser.new
         held = held_census.taken.select { |entry| File.file?(page_path(workdir, entry.stem)) }
         held.each_with_object([]) do |entry, works|
-          header = parser.header(parser.document(File.binread(page_path(workdir, entry.stem), HEADER_BYTES)))
+          header = parser.header(parser.document(page_bytes(page_path(workdir, entry.stem), limit: HEADER_BYTES)))
           split = entry.stem[SPLIT]
           signature = [header.author, header.work, split]
           if (open = works.find { |work| work[:signature] == signature })

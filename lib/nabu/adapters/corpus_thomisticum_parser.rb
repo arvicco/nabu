@@ -3,6 +3,7 @@
 require "nokogiri"
 
 require_relative "../normalize"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -60,9 +61,8 @@ module Nabu
 
       # The site's bytes are ISO-8859-1 (ASCII with entities in practice).
       def latin1(bytes)
-        text = bytes.dup.force_encoding(Encoding::UTF_8)
-        return text if text.valid_encoding?
-
+        SourceRead.utf8(bytes, label: "corpus-thomisticum page")
+      rescue Nabu::ParseError
         bytes.dup.force_encoding(Encoding::ISO_8859_1).encode(Encoding::UTF_8)
       end
 
