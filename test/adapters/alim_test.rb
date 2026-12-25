@@ -39,9 +39,23 @@ class AlimTest < Minitest::Test
     ids = @adapter.discover(FIXTURES).map(&:id).sort
     assert_equal %w[10015 11245 13585 188 20532 9924].map { "#{URN}:#{_1}" }.sort, ids
     skips = @adapter.discovery_skips(FIXTURES)
-    assert_equal 1, skips.skipped_by_rule
+    assert_equal 3, skips.skipped_by_rule, "the twin and the two records served without text"
     assert_equal 0, skips.unrecognized
     assert(skips.notes.any? { |note| note.include?("AgoraBook_316") && note.include?("corpus-corporum:10631") })
+  end
+
+  # Upstream serves a few records with no text at all: a work with no
+  # html_content_t field (AgoraBook_13317, Pier della Vigna, "De tua
+  # prudentia") and charters whose text_content_t is only whitespace
+  # (AgoraBook_12619, Codex diplomaticus Cavensis 9, no. 64). They are
+  # skipped by rule and named, never quarantined.
+  def test_records_served_without_text_skip_by_rule_and_are_named
+    ids = @adapter.discover(FIXTURES).map(&:id)
+    refute_includes ids, "#{URN}:13317"
+    refute_includes ids, "#{URN}:12619"
+    notes = @adapter.discovery_skips(FIXTURES).notes
+    assert_includes notes, "AgoraBook_13317: upstream serves the record without text"
+    assert_includes notes, "AgoraBook_12619: upstream serves the record without text"
   end
 
   def test_the_twin_table_names_a_held_urn_for_every_entry

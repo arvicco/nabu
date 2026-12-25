@@ -28,6 +28,11 @@ Rejected by rule: the 30 works already held as the same work by the same
 author (`Alim::TWINS`, each naming the held urn); specimen
 `records/works/AgoraBook_316.json` (Anselm, Proslogion — held as
 corpus-corporum 10631), asserted skipped and named in `discovery_skips`.
+Also rejected by rule: the records upstream serves without text (4 in the
+tree of 2026-12-24); specimens `records/works/AgoraBook_13317.json` (no
+`html_content_t` field) and `records/charters/AgoraBook_12619.json`
+(`text_content_t` only a newline), copied from the held canonical tree,
+asserted skipped and named.
 Not requested at all: a charter's `html_content_t`, which is the HTML of
 its whole edition volume repeated on every charter of the volume.
 
@@ -38,6 +43,8 @@ its whole edition volume repeated on every charter of the volume.
 | `works/AgoraBook_9924.json` | Thomasinus Armannini, *Microcosmus* — prose, 8 edition pages, headings glued to the text in `text_content_t` (why the HTML is taken); no period |
 | `works/AgoraBook_188.json` | *Carmen de Ambrosio grammatico* — rhythmic verse, 6 pages, the `[<PRE>]` residue, author "Anonimo", century XIII |
 | `works/AgoraBook_316.json` | Anselm, *Proslogion* — the TWIN specimen (skipped by rule) |
+| `works/AgoraBook_13317.json` | Pier della Vigna, *De tua prudentia* — served with no text field (skipped by rule) |
+| `charters/AgoraBook_12619.json` | Codex diplomaticus Cavensis 9, no. 64 — 1068, text only a newline (skipped by rule) |
 | `charters/AgoraBook_20532.json` | Codice diplomatico Verginiano 4, no. 360 — 1157, Avellino (AV), 55 lines |
 | `charters/AgoraBook_10015.json` | Regii Neapolitani Archivi Monumenta 1/1, no. 37 — "942-943", Napoli, print page numbers 131–137 in the text |
 | `charters/AgoraBook_13585.json` | Codice diplomatico Barese I, no. 65 — "1195, secondo l'anno romano", Palermo |
