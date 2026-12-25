@@ -217,6 +217,8 @@ module Nabu
           #                                 undated; origPlace rides orig_place
           "e-ndp" => :structured, # each chapter register's span from the project's volume
           #                         table (no class); orig_place Paris
+          "castilian-htr" => :structured, # each witness's 15th c. (the incunable 1494) and each
+          #                                 out-of-domain text's Table 7 date, from the data paper
           "corpus-coranicum" => :work_era, # the Qurʾān's attributed proclamation era, 610–632
           #                                  (config/work_eras.yml, keyed on metadata "work");
           #                                  the 1924 edition_year is edition-class, not rowed

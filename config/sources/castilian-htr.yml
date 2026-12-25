@@ -1,0 +1,27 @@
+castilian-htr:
+  adapter: Nabu::Adapters::CastilianHtr
+  adopted: "2026-12-25"
+  # romance: Old Castilian manuscripts and an incunable, 14th-15th c.
+  axes: [romance]
+  wired: false
+  # EXPECT (the data paper's tables against the zip's directory, 2026-12-25):
+  # 31 documents (11 witnesses of the Regimiento de los príncipes + 20
+  # out-of-domain texts) over 347 ALTO pages (318 + 29); about 29,000
+  # passages — Table 1: 27,593 in-domain lines; Table 7: 1,425 out-of-domain
+  # lines over 34 pages, the zip's 29 pages carrying more (the Ordenamiento
+  # 133 where the table says 68); all osp; 31 dated; 0 unrecognized; skipped
+  # by rule none (the .normalized.xml copies and the images are never
+  # fetched). Fetch: 3 structural + 26 coalesced Range reads (3.5 MB), ten
+  # seconds apart (about 5 minutes). Eyeball nabu show
+  # urn:nabu:castilian-htr:regimiento-m, probe nabu search "uesltal o juvenil"
+  # (→ …:tesoro:bodleian1.l1).
+  sync_policy: manual   # a versioned Zenodo deposit; the directory pin fails loudly on change
+  # Towards a general open dataset and model for late medieval Castilian
+  # text recognition (Zenodo 8406222 v2, doi:10.5281/zenodo.8406222;
+  # Matthias Gille Levenson; the data paper doi:10.46298/jdmdh.10416):
+  # allographetic hand-keyed ALTO pages of the Castilian Regimiento de los
+  # príncipes in ten 15th-c. manuscripts and the incunable of 1494, and of
+  # twenty other Castilian books of the 14th-15th c. One 2.1 GB zip read by
+  # Range: the ALTO pages only, never the images, models or graphematic
+  # copies. Document = witness or text, passage = line. LICENCE: the
+  # record's licence field cc-by-nc-sa-4.0 and text → nc.

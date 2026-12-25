@@ -3203,6 +3203,32 @@ sources:
       "Boccaccio, Teseida": literary/narrative/epic
       "Vita di Cola di Rienzo (et alia)": historiography   # the Roman chronicle's life of Cola
       "G.B. Strozzi, Rime": literary/poetry/lyric
+  castilian-htr:      # the data paper's title for each document (metadata "works"); 20 titles,
+    #                   read 2026-12-25 (the Regimiento's 11 witnesses share one)
+    metadata: works
+    map:
+      "Regimiento de los príncipes": philosophy/treatise   # the gloss of Giles of Rome's
+      #                                                      De regimine principum: practical philosophy
+      "Siete Partidas": legal/law                          # Alfonso X's law code
+      "Fuero Real": legal/law                              # Alfonso X's municipal code
+      "Ordenamiento de Alcalá": legal/law                  # the Cortes of Alcalá's ordinances, 1348
+      "Flores de las leyes": legal/law                     # a digest of procedural law
+      "Carta de privilegios otorgados a la ciudad de Sevilla": legal  # a privilege charter
+      "Liber Regum": historiography/king-list              # the genealogies of the kings
+      "Cronica de España": historiography/chronicle        # the Alfonsine Estoria de España
+      "Libro del Caballero Zifar": literary/narrative      # the chivalric romance
+      "Mocedades de Rodrigo": literary/narrative/epic      # the epic of the young Cid
+      "Calila e Dimna": literary/narrative/fable           # the Kalīla wa-Dimna fables
+      "Libro de las claras y virtuosas mugeres": literary/narrative  # Álvaro de Luna's lives of
+      #                                                      famous women
+      "Versos al rey D. Pedro del rabí don Sem Tob": literary/wisdom/proverbs  # the Proverbios morales
+      "Tesoreto": scholarly                                # Brunetto Latini's encyclopedic Tesoro
+      "Tratado de geografía": scholarly                    # a geographical treatise
+      "Libro de la montería de Alfonso XI": scholarly      # the royal treatise on hunting
+      "Confesional": catechesis                            # Alfonso de Madrigal's confession manual
+      "Morales de sant Gregorio": exegesis                 # Gregory's Moralia in Job
+      "Soliloquio de San Agustín": theology                # the (pseudo-)Augustinian soliloquies
+      "De vita beata": philosophy/treatise                 # Seneca's dialogue, Cartagena's version
   e-ndp:
     source_kind: administrative/register   # every document is a register of the chapter of
     #   Notre-Dame of Paris — the canons present at each session and its deliberations and

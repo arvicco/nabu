@@ -1,0 +1,38 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md:
+# every file is a whole, byte-identical member of the Zenodo deposit's zip,
+# read by HTTP Range — not re-fetchable by a plain GET.
+source: castilian-htr
+adapter_test:
+retrieved: "2026-12-25"
+files:
+  - path: corpus/in_domain/Esc_M/pg_12.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.8406222), read by Range — re-cut per README
+    whole: true
+    trim: none
+  - path: corpus/in_domain/Esc_M/pg_12.normalized.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.8406222), read by Range — the rejected graphematic-copy grain
+    whole: true
+    trim: none
+  - path: corpus/in_domain/Val_S/Hand_A/pg_1.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.8406222), read by Range — re-cut per README
+    whole: true
+    trim: none
+  - path: corpus/out_of_domain/bodleian1.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.8406222), read by Range — re-cut per README
+    whole: true
+    trim: none
+  - path: corpus/out_of_domain/bodleian2.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.8406222), read by Range — re-cut per README
+    whole: true
+    trim: none
+  - path: corpus/out_of_domain/calila_1.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.8406222), read by Range — re-cut per README
+    whole: true
+    trim: none

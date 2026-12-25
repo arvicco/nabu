@@ -241,6 +241,7 @@ class PosturesTest < Minitest::Test
     assert_equal 415, lect.size,
     assert_equal 416, lect.size,
     assert_equal 415, lect.size,
+    assert_equal 416, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -741,6 +742,8 @@ class PosturesTest < Minitest::Test
                  "brinton ADDED — identity (nci, cak, yua, nah per book): 415→416"
                  "neopunic-jongeling ADDED — pending on a Neo-Punic stage under xpu: 414→415"
                  "e-ndp ADDED — dates (bare lat; each register's span → lat:med): 414→415"
+                 "e-ndp ADDED — dates (bare lat; each register's span → lat:med): 414→415; " \
+                 "castilian-htr ADDED — identity osp: 415→416"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1065,6 +1068,7 @@ class PosturesTest < Minitest::Test
     # neopunic-jongeling joins pending on a Neo-Punic stage under xpu: 1→2.
     assert_equal({ "dates" => 62, "codemap" => 60, "identity" => 291, "pending" => 2 }, by_posture)
     # e-ndp joins dates (bare lat staged by each register's span): 62→63.
-    assert_equal({ "dates" => 63, "codemap" => 60, "identity" => 291, "pending" => 1 }, by_posture)
+    # castilian-htr joins identity (osp, Old Castilian manuscripts and an incunable): 291→292.
+    assert_equal({ "dates" => 63, "codemap" => 60, "identity" => 292, "pending" => 1 }, by_posture)
   end
 end
