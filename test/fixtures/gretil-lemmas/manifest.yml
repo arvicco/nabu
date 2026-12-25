@@ -1,0 +1,44 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Every file is whole and byte-identical to upstream at the pinned commit.
+source: gretil-lemmas
+adapter_test:
+retrieved: 2026-12-25
+files:
+  - path: corpus/readme.md
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/readme.md
+    whole: true
+    trim: none
+  - path: corpus/GRETIL/readme.md
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/GRETIL/readme.md
+    whole: true
+    trim: none
+  - path: corpus/GRETIL/sa_bAdarAyaNa-brahmasUtra.txt
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/GRETIL/sa_bAdarAyaNa-brahmasUtra.txt
+    whole: true
+    trim: none
+  - path: corpus/GRETIL/corpus/sa_bAdarAyaNa-brahmasUtra.json
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/GRETIL/corpus/sa_bAdarAyaNa-brahmasUtra.json
+    whole: true
+    trim: none
+  - path: corpus/GRETIL/sa_antarvyAptisamarthana.txt
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/GRETIL/sa_antarvyAptisamarthana.txt
+    whole: true
+    trim: none
+  - path: corpus/GRETIL/corpus/sa_antarvyAptisamarthana.json
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/GRETIL/corpus/sa_antarvyAptisamarthana.json
+    whole: true
+    trim: none
+  - path: corpus/GRETIL/sa_maitreyavyAkaraNa-C.txt
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/GRETIL/sa_maitreyavyAkaraNa-C.txt
+    whole: true
+    trim: none
+  - path: corpus/GRETIL/corpus/sa_maitreyavyAkaraNa-C.json
+    url: https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/corpus/GRETIL/corpus/sa_maitreyavyAkaraNa-C.json
+    whole: true
+    trim: none
+  - path: held/sa_antarvyAptisamarthana.xml
+    url: https://raw.githubusercontent.com/mmehner/gretil-corpus-tei/bf1ec8ec247fe59ae4fa48388e4f7cab59353016/sa_antarvyAptisamarthana.xml
+    whole: true
+    trim: none
