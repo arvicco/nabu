@@ -198,6 +198,35 @@ class LemmaCommandTest < Minitest::Test
     end
   end
 
+  # On a lemma table built before the asserting-source column (the live
+  # file until the full rebuild) a licensed lane projects nothing, and the
+  # command says why, that the rows already there stay, and what to re-run.
+  def test_lemma_enrich_index_only_on_an_old_shape_table_names_the_rebuild_and_keeps_the_rows
+    with_rollup_corpus do |config|
+      fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+      OldLemmaShape.downgrade!(fulltext)
+      before = fulltext[Nabu::Store::Indexer::LEMMA_TABLE].count
+      fulltext.disconnect
+      shelf = Nabu::LemmaShelf.new(dir: Nabu::LemmaShelf.dir(config))
+      shelf.append_batch!(language: "lat", records: [
+                            Nabu::LemmaShelf::Record.new(
+                              urn: "urn:t:plain:1", language: "lat", source: "proiel",
+                              model: "sedra", model_version: "5.0", package: "lat:test",
+                              tokens: [%w[hostes hostis NOUN]], generated_at: "2026-12-24T00:00:00Z",
+                              license_class: "nc"
+                            )
+                          ])
+      out, _err, status = with_config(config) { run_cli(%w[lemma-enrich lat --index-only]) }
+      assert_nil status
+      assert_match(/1 licensed with no source to name/, out)
+      assert_match(/predates the asserting-source column.*rows already projected are kept/m, out)
+      assert_match(/re-run `nabu lemma-enrich lat --index-only` after the full rebuild/, out)
+      fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+      assert_equal before, fulltext[Nabu::Store::Indexer::LEMMA_TABLE].count
+      fulltext.disconnect
+    end
+  end
+
   def test_lemma_enrich_index_only_refuses_a_lane_the_shelf_lacks
     with_rollup_corpus do |config|
       shelf = Nabu::LemmaShelf.new(dir: Nabu::LemmaShelf.dir(config))

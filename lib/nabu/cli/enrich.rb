@@ -424,11 +424,22 @@ module Nabu
               "#{commas(result.skipped_mismatch)} language-drifted, " \
               "#{commas(result.skipped_licence)} licensed with no source to name; " \
               "#{commas(result.filtered_lemmas)} lemmas dictionary-filtered"
+          say_old_lemma_shape(language) if result.skipped_licence.positive? &&
+                                           !Nabu::Store::LemmaLayers.column?(fulltext)
         ensure
           catalog.disconnect
           fulltext.disconnect
         end
         scoped ? refresh_lane_rollups(config, shelf, language) : refresh_lemma_rollup(config)
+      end
+
+      # A lemma table built before the asserting-source column cannot name
+      # a licensed lane's rows, so the projection refused them; nothing
+      # already in the table was touched (insert-if-absent).
+      def say_old_lemma_shape(language)
+        say "  the lemma table predates the asserting-source column (the next full rebuild adds it): " \
+            "licensed records were not projected; the rows already projected are kept as they are — " \
+            "re-run `nabu lemma-enrich #{language} --index-only` after the full rebuild"
       end
 
       # The scoped projection's cache: its own file per lane beside the
