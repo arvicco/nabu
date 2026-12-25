@@ -38,7 +38,7 @@ module Nabu
       # pattern — a second layer is a deliberate registration.
       REGISTRY = {
         "pali-canon-lemmas" => { target: "suttacentral", language: "pli" },
-        "dpd" => { target: "tipitaka-lk", language: "pli", projection: "DpdFormLayer" }
+        "dpd" => { target: "tipitaka-lk", language: "pli", projection: "DpdFormLayer" },
         "gretil-lemmas" => { target: "gretil", language: "san-Latn", projection: GretilLemmaProjection }
       }.freeze
 
@@ -105,24 +105,22 @@ module Nabu
           next if source_id.nil? || target_id.nil?
 
           progress&.stage("lemma layer: #{layer.slug} on #{layer.target}")
-          # A layer registered with its own projection (a module of Store,
-          # one file each) answers apply!(catalog:, fulltext:, layer:, …).
+          # A registry row may name its own projection (one file each): by
+          # constant name, answering apply!(catalog:, fulltext:, layer:, …),
+          # or as the module itself, answering apply_layer!(…). Else the
+          # Pāli one below.
           projection = REGISTRY.fetch(layer.slug)[:projection]
           results[layer.slug] =
-            if projection
+            case projection
+            when String
               Store.const_get(projection).apply!(catalog: catalog, fulltext: fulltext, layer: layer,
                                                  source_id: source_id, target_id: target_id, ids: ids,
                                                  progress: progress)
-            else
+            when nil
               apply_layer!(catalog, fulltext, layer, source_id, target_id, ids)
+            else
+              projection.apply_layer!(catalog, fulltext, layer, source_id, target_id, ids)
             end
-          # A registry row's own projection (its own file), else the Pāli one.
-          projection = REGISTRY.dig(layer.slug, :projection)
-          results[layer.slug] = if projection
-                                  projection.apply_layer!(catalog, fulltext, layer, source_id, target_id, ids)
-                                else
-                                  apply_layer!(catalog, fulltext, layer, source_id, target_id, ids)
-                                end
         end
       end
 
