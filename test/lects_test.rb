@@ -402,10 +402,11 @@ class LectsTest < Minitest::Test
   # --- #stages_of --------------------------------------------------------------
 
   # P58 rider (the owner's zho probe): registered varieties are ladder
-  # content too — zho/lit is the wenyan register, not "unstaged".
+  # content too — zho/lit is the wenyan register, not "unstaged"; zho/kanbun
+  # (Literary Chinese as written in Japan, 2026-12-25) follows it in file order.
   def test_varieties_of_returns_records_in_registry_order
     varieties = lects.varieties_of("zho")
-    assert_equal ["zho/lit"], varieties.map(&:id)
+    assert_equal ["zho/lit", "zho/kanbun"], varieties.map(&:id)
     assert_equal "lit", varieties.first.variety
   end
 

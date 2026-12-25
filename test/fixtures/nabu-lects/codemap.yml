@@ -570,3 +570,13 @@ map:
   mal-Latn: "ml~latn"   # romanized Malayalam (gretil-legacy, one Manipravalam text)
   sin-Latn: "si~latn"   # romanized Sinhala (sii-clean, one inscription)
   fra-Latn: "fr~latn"   # explicit-script French (dharma-tamil, one bilingual inscription)
+  # The 2026-12-25 script-suffix additions, same standard semantics:
+  # Turkish written in Syriac letters (Turkish Garshuni), the ara-Syrc
+  # shape. The BCP 47 language subtag carries the period, the alphabet
+  # law of 1 November 1928 being the seam the tr note sets: ota-Syrc is
+  # Ottoman Turkish in Syriac script, tr-Syrc the language after it.
+  # Consumers: the Turkish Garshuni items of a Syriac manuscript
+  # catalogue and one quotation in the British Library's Syriac
+  # catalogue, until now folded by per-collection overrides.
+  ota-Syrc: "ota~syrc"  # Ottoman Turkish in Syriac script
+  tr-Syrc: "tr~syrc"    # Turkish in Syriac script, after 1928
