@@ -1,4 +1,4 @@
-ciham-liber:   # 02-sources row 951
+ciham-liber:   # 02-sources row 747
   adapter: Nabu::Adapters::CihamLiber
   adopted: "2026-12-25"
   axes: [classical, romance]   # Bersuire's French Livy and Trevet's Latin commentary on it

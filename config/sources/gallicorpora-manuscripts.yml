@@ -1,4 +1,4 @@
-gallicorpora-manuscripts:   # 02-sources row 952
+gallicorpora-manuscripts:   # 02-sources row 752
   adapter: Nabu::Adapters::GallicorporaManuscripts
   adopted: "2026-12-25"
   axes: [romance]

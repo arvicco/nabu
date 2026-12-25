@@ -1,4 +1,4 @@
-polyglotta-tlb:   # 02-sources row 901
+polyglotta-tlb:   # 02-sources row 755
   adapter: Nabu::Adapters::PolyglottaTlb
   adopted: "2026-12-25"
   axes: [buddhist, indic, tibetan, sinitic]

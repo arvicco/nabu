@@ -1,4 +1,4 @@
-ciham-fabliaux:   # 02-sources row 952
+ciham-fabliaux:   # 02-sources row 748
   adapter: Nabu::Adapters::CihamFabliaux
   adopted: "2026-12-25"
   axes: [romance]

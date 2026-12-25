@@ -1,4 +1,4 @@
-cremma-medii-aevi:   # 02-sources row 954
+cremma-medii-aevi:   # 02-sources row 754
   adapter: Nabu::Adapters::CremmaMediiAevi
   adopted: "2026-12-25"
   axes: [classical, romance]   # Latin manuscripts: the continuum's Latin side (the htromance-latin precedent)

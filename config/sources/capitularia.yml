@@ -1,4 +1,4 @@
-capitularia:   # 02-sources row 951
+capitularia:   # 02-sources row 750
   adapter: Nabu::Adapters::Capitularia
   adopted: "2026-12-25"
   axes: [classical, romance]   # medieval Latin: the continuum's Latin side (the openmgh precedent)

@@ -1,4 +1,4 @@
-gallicorpora-incunabula:   # 02-sources row 953
+gallicorpora-incunabula:   # 02-sources row 753
   adapter: Nabu::Adapters::GallicorporaIncunabula
   adopted: "2026-12-25"
   axes: [romance]

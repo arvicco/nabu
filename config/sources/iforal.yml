@@ -1,4 +1,4 @@
-iforal:   # 02-sources row 951
+iforal:   # 02-sources row 751
   adapter: Nabu::Adapters::Iforal
   adopted: "2026-12-25"
   # romance: Latin and Old Portuguese royal charters (the Latin-to-vernacular continuum).
