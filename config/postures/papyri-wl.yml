@@ -1,0 +1,23 @@
+sources:
+  papyri-wl:
+    # lect: machine-postured — the papyri-wl row in config/lect_overrides.yml
+    # (grc → grc:koi for the Greek shelf, the papyri-ddbdp reading; the
+    # Latin shelf's lat rides its bare anchor, the identity claim).
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the Papyri-Wörterlisten are word lists of the indexes of
+        documentary papyri by their own title. The list's own five categories (general,
+        persons, geography, monthsDays, religion) ride every entry as the category facet"}
+    dating: {posture: undatable, note: "a dictionary shelf — the entries carry no date of the
+        words: the papyri the indexed volumes edit run c. 300 BCE–700 CE (the list's own
+        about page), but no entry dates its attestations, and the cited volumes' publication
+        years are edition-class, which the inference law excludes. The date a lemma entered
+        the lists (before 2016, or the conversion date) rides as the annotation added — the
+        compilers' record, never a text date"}
+    places: {posture: unplaced, note: "the place names of the papyri are entries of their own
+        (the geography category, 4,900 entries: villages, nomes, toparchies, cities); the
+        asset gives no place per entry or per attestation, so nothing is claimed as a
+        document place"}
+    script: {posture: implied, note: "Greek headwords in polytonic Greek script (Egyptian
+        names keep their Coptic letters ϣ ϩ ϫ ϭ, 85 occurrences), Latin headwords in Latin
+        script; incompletely preserved words keep the editors' brackets and underdots; the
+        volume sigla in Latin script"}

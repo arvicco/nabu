@@ -1,0 +1,22 @@
+papyri-wl:
+  adapter: Nabu::Adapters::PapyriWl
+  adopted: "2026-12-25"
+  axes: [epigraphy, classical]  # the papygreek precedent: documentary Greek of Egypt
+  wired: false   # EXPECT 10 dictionary docs (grc and la × general, persons,
+                 # geography, monthsDays, religion) → 38,606 entries = the
+                 # README's own count: papyri-wl (grc) 36,216 · papyri-wl-lat
+                 # (lat) 2,390; 0 errored; 3 skipped by rule (corpus.xml, the
+                 # README, the LICENSE). Eyeball nabu define ἀγγαρεία --lang grc
+                 # and nabu define annonarius --lang lat, then flip.
+  # The Papyri-Wörterlisten of Dieter Hagedorn and Klaus Maresch (Cologne,
+  # formerly Heidelberg): the words, personal names, place names, months and
+  # religious terms of the indexes of the Greek and Latin documentary papyri
+  # and ostraca published since about 1995, each with the volumes whose index
+  # lists it. github.com/cceh/papyri-wl-data, one TEI file per entry (28th
+  # version, dated 11.12.2025, converted 2026-11-20), sparse to current/ and
+  # the README. Licence, every file's teiHeader <licence>: "Dieses Dokument
+  # wurde unter der Creative Commons Attribution 4.0 Unported-Lizenz (CC BY
+  # 4.0) veröffentlicht." → attribution. Two shelves, Greek and Latin; the
+  # category rides every entry. Upstream issues a new version every year or
+  # two → manual.
+  sync_policy: manual

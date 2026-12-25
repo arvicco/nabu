@@ -1,0 +1,110 @@
+# Nabu fixture manifest (fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The clone's layout sits one level down in papyri-wl-data/ (upstream's own
+# README.md is at the repository root). The 21 entry files, the README and
+# the LICENSE are whole; current/corpus.xml is a line trim (fetched for
+# URL-liveness only). adapter_test is null: the trim's counts are pinned.
+source: papyri-wl
+adapter_test:
+retrieved: 2026-12-25
+files:
+  - path: papyri-wl-data/README.md
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/README.md
+    whole: true
+    trim: none (upstream's generated README — a rejected grain, read for the advertised count)
+  - path: papyri-wl-data/LICENSE
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/LICENSE
+    whole: true
+    trim: none (the CC BY 4.0 legal code — a rejected grain)
+  - path: papyri-wl-data/current/corpus.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/corpus.xml
+    whole: false
+    trim: >-
+      upstream lines verbatim: the teiCorpus opener, titleStmt and edition, the publicationStmt
+      with the licence, the closing header tags, the 21 xi:include lines of the fixture's entry
+      files, then the closing tag
+  - path: papyri-wl-data/current/grc/general/wl-grc-00001.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/grc/general/wl-grc-00001.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/grc/general/wl-grc-00010.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/grc/general/wl-grc-00010.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/grc/general/wl-grc-00018.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/grc/general/wl-grc-00018.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/grc/general/wl-grc-00047.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/grc/general/wl-grc-00047.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/grc/general/wl-grc-00050.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/grc/general/wl-grc-00050.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/grc/general/wl-grc-00652.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/grc/general/wl-grc-00652.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/grc/general/wl-grc-00959.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/grc/general/wl-grc-00959.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/grc/general/wl-grc-03177.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/grc/general/wl-grc-03177.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/grc/general/wl-grc-11842.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/grc/general/wl-grc-11842.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/grc/general/wl-grc-35712.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/grc/general/wl-grc-35712.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/grc/geography/wl-grc-13003.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/grc/geography/wl-grc-13003.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/grc/monthsDays/wl-grc-16741.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/grc/monthsDays/wl-grc-16741.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/grc/persons/wl-grc-21565.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/grc/persons/wl-grc-21565.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/grc/persons/wl-grc-29313.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/grc/persons/wl-grc-29313.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/grc/religion/wl-grc-29333.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/grc/religion/wl-grc-29333.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/la/general/wl-la-00767.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/la/general/wl-la-00767.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/la/general/wl-la-01953.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/la/general/wl-la-01953.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/la/geography/wl-la-00616.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/la/geography/wl-la-00616.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/la/monthsDays/wl-la-00002.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/la/monthsDays/wl-la-00002.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/la/persons/wl-la-00023.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/la/persons/wl-la-00023.xml
+    whole: true
+    trim: none
+  - path: papyri-wl-data/current/la/religion/wl-la-00672.xml
+    url: https://raw.githubusercontent.com/cceh/papyri-wl-data/master/current/la/religion/wl-la-00672.xml
+    whole: true
+    trim: none

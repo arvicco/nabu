@@ -181,6 +181,15 @@ sources:
     # ca. 300 BCE–700 CE — the papyri-ddbdp reading of the same documents
     # (approximation: the late Roman and Byzantine tail is post-Koine).
     grc: { lect: "grc:koi", tier: approximation }
+  papyri-wl:
+    # The Papyri-Wörterlisten's Greek shelf: the words and names of the
+    # indexes of documentary papyri and ostraca from Egypt, c. 300 BCE–
+    # 700 CE (the list's own about page) — the papyri-ddbdp reading
+    # (approximation: the late Roman and Byzantine tail is post-Koine; no
+    # entry dates itself). The Latin shelf keeps its bare lat anchor: the
+    # Latin papyri run from Augustus to the 7th c., across lat:cla and
+    # lat:late, with no per-entry date.
+    grc: { lect: "grc:koi", tier: approximation }
   mtaac:
     # The MTAAC gold corpus: Sumerian texts "from the Ur III corpus" (its
     # README, both halves). Approximation, not certain: by the CDLI
