@@ -299,6 +299,18 @@ periods:
                               'anyway uncertain' — a deliberately wide honest envelope"}
   "Mixed Safaitic/Hismaic": {band: [-100, 400],  basis: ana, note: the two traditions' envelope}
 
+  # -- The Neo-Punic script tradition (basis `punic`; neopunic-jongeling's
+  # per-record script field — every one of its 593 documents). Jongeling's
+  # pages date no text and the Handbook's per-text datings are not on the
+  # site; this row bands the cursive script the texts are written in — an
+  # attributed era claim (precision "era"), never a per-inscription date.
+  "Neo-Punic":             {band: [-200, 300],   basis: punic,
+                            note: "the conventional span of the Neo-Punic cursive: in use from the
+                              2nd c. BC, beside and then after the fall of Carthage (146 BC), to
+                              its last inscriptions in the 3rd c. AD (K. Jongeling and R. M. Kerr,
+                              Late Punic Epigraphy, Tübingen 2005; K. Jongeling, Handbook of
+                              Neo-Punic Inscriptions, Tübingen 2008) — declared coarse"}
+
   # -- The Digital Corpus of Sanskrit's composition time slots (the
   # dcsTimeSlot of lookup/chapter-info.xml, census 2026-10-19: slot 1 7,150
   # · 2 2,944 · 3 2,334 · 4 2,110 · 5 1,496 · None 17 chapters; asset

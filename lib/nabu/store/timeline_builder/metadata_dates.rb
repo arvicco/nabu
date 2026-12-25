@@ -569,8 +569,9 @@ module Nabu
           #                         imprint date where it differs), class edition; place =
           #                         the imprint place in the print's own form (Christianiae)
           "ndl-kotenseki" => :structured,
-          "neopunic-jongeling" => :place_only, # Jongeling's site heading for each text (country
-          #                                      only under an "OU" heading); the pages carry no date
+          "neopunic-jongeling" => :script_band, # the pages date no text: the Neo-Punic script
+          #                                       tradition's ruled span (precision era); place =
+          #                                       Jongeling's site heading (country only under "OU")
           "ninjal-textdb" => :structured, # each work page's Publication Date (1592/1593/1596,
           #                                 class edition); place = the title page's imprint
           #                                 (Collegio Amacuſa → Amakusa) on amhk/amis

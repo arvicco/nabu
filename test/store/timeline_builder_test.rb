@@ -553,6 +553,22 @@ module Store
                  "an uncensused siglum mints no place"
     end
 
+    # neopunic-jongeling: the pages date no text; every record is written
+    # in the Neo-Punic script, whose ruled tradition span is an attributed
+    # era claim, and the site heading still places it.
+    def test_metadata_dates_neopunic_inscriptions_band_by_their_script_tradition
+      seed_metadata_doc("neopunic-jongeling", "urn:nabu:neopunic-jongeling:libya:Lepcis-N1",
+                        { "script" => "Neo-Punic", "site" => "Lepcis Magna",
+                          "place" => { "ancient" => "Lepcis Magna", "country" => "Libya" } })
+      summary = build!
+      assert_equal 1, summary.metadata_dates.fetch("neopunic-jongeling")
+      row = timeline_for("urn:nabu:neopunic-jongeling:libya:Lepcis-N1")
+      assert_equal [-200, 300], [row[:not_before], row[:not_after]]
+      assert_equal "era", row[:precision], "a script-tradition span is an era claim"
+      assert_equal "Neo-Punic script tradition", row[:date_raw]
+      assert_equal "Lepcis Magna", row[:place_name], "the place lane still rides"
+    end
+
     # ociana: the place hash (site + region/country + the WGS84 pair) is a
     # place-only lane — findDate is the DISCOVERY date and never dates.
     def test_metadata_places_ociana_site_and_coordinates

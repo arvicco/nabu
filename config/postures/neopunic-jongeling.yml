@@ -9,10 +9,11 @@ sources:
         lᵓdn lbᶜl (to the lord Baal) votive, qbr / mṣbt / ᵓbn (tomb, stele, stone) funerary,
         building and dedication texts by their verbs — censused at the first sync. The pages
         carry no genre label of their own"}
-    dating: {posture: undatable, note: "the pages carry no date for any text: Jongeling gives the
-        texts 'without discussion', and the Handbook's datings are not on the site. The corpus
-        sits in the Neo-Punic script era (2nd c. BCE – 3rd c. CE), a band the period table does not
-        yet hold for a script tradition; regnal and suffete years inside a few texts are prose"}
+    dating: {posture: dated, note: "the pages carry no date for any text: Jongeling gives the
+        texts 'without discussion', and the Handbook's datings are not on the site. Every record
+        bands by its script tradition through config/period_bands.yml (the Neo-Punic row, 200 BC
+        – AD 300, precision era: an attributed span, never a per-inscription date); regnal and
+        suffete years inside a few texts are prose and stay unread"}
     places: {posture: named, note: "the site heading above each text, verbatim (Lepcis Magna,
         Hr. Maktar, Constantine, Holt …: 89 sites), with the country page it stands on; 'OU'
         headings (origin unknown) name the country only. No coordinates or gazetteer ids"}
