@@ -216,6 +216,14 @@ module Nabu
           "ciham-liber" => :structured, # each manuscript's copying century from the README's
           #                               Data List (no class); holdings ride metadata only
           "ciham-fabliaux" => :structured, # likewise
+          "iforal" => :structured, # each charter's year from its folder name (no class); the town
+          #                          granted the charter rides "place"
+          "gallicorpora-manuscripts" => :structured, # each manuscript's date from its TEI header
+          #                                            (the BnF catalogue's; no class)
+          "gallicorpora-incunabula" => :structured, # each print's year from its TEI header; the
+          #                                           place of printing rides orig_place
+          "cremma-medii-aevi" => :structured, # each manuscript's notBefore/notAfter from the
+          #                                     repository's data registry; its Origin → orig_place
           "transcriboquest-2025" => :structured, # each manuscript's copying date from the
           #                                        deposit's README table (a year, span or
           #                                        century; no class); holdings ride metadata only

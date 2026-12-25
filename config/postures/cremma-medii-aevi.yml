@@ -1,0 +1,17 @@
+sources:
+  cremma-medii-aevi:
+    # kind: machine-postured — kind_map.yml folds each manuscript's Type from the data registry
+    # (metadata "genre").
+    lect: {posture: dates, note: "bare lat for all 21 manuscripts (the record's language lat),
+        staged onto lat:med / lat:ren / lat:new by each manuscript's own date band (1100–1599)"}
+    dating: {posture: dated, note: "21 of 21: the data registry's notBefore/notAfter per
+        manuscript (1100-1199 … 1500-1599; Laur. Plut. 53.08 the single year 1459) — the copying
+        date (:structured lane, no class)"}
+    places: {posture: named, note: "13 of 21: the data registry's Origin — where the manuscript was
+        written, as its cited catalogue states (Southern France, Wettingen, Padoue/Bologne,
+        Naples/Florence, Bohemia, Milan, San Gimignano, Brügge, Bavaria …) → orig_place, the
+        catalogue URL riding origin_source; 'Not found' and 'N/A' mint nothing; the holding
+        library rides the shelfmark only"}
+    script: {posture: implied, note: "Latin script from Praegothica through Textualis, Hybrida and
+        Humanistica to a 16th-c. personal cursive — the registry's Script column per manuscript
+        (metadata script); transcribed graphemically by hand, abbreviations kept as signs"}

@@ -1,0 +1,22 @@
+gallicorpora-manuscripts:   # 02-sources row 952
+  adapter: Nabu::Adapters::GallicorporaManuscripts
+  adopted: "2026-12-25"
+  axes: [romance]
+  wired: false   # built; awaiting its first sync
+  # EXPECT (dry parse of the full tree at main 707a106f, 2026-12-25): 11 documents
+  # (the items with a TEI header) / 5,937 passages over 85 pages — the
+  # repository's htr-united.yml says 5,937 lines over 85 files, exact (no empty
+  # line); 0 skipped by rule, 0 unrecognized. Languages: frm 10, fro 1 (fr. 1376,
+  # 1285–1315); 10 dated, fr. 185 undated (its catalogue record not found). Sparse
+  # clone about 14 MB. Eyeball nabu show
+  # urn:nabu:gallicorpora-manuscripts:btv1b60001038, probe nabu search
+  # "pour efforcier creance" (→ …:btv1b84260029:btv1b84260029-f271.l3).
+  sync_policy: manual   # a training set, revised in releases
+  # Gallicorpora (github.com/Gallicorpora/HTR-MSS-15e-Siecle): hand-keyed, graphemic
+  # transcriptions (CREMMALAB norms) of eleven French manuscripts of the BnF, mostly of
+  # the 15th c., five to twenty pages each, aligned in eScriptorium. A sparse git
+  # clone of data/*.xml (TEI files read for their catalogue header only) and
+  # data/*/*.xml (ALTO v4) without images, the CI's .chocomufin.xml copies or the .txt
+  # copies. Document = manuscript, passage = line (<page>.l<n>). LICENCE: LICENSE
+  # CC0 1.0, but htr-united.yml and every TEI header CC BY 4.0 → the stricter,
+  # attribution.

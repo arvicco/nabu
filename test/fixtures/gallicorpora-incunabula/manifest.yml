@@ -1,0 +1,24 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Raw GitHub URLs of each path (repo/
+# stripped) on branch main. The TEI files are trimmed to their header, so the
+# adapter test is not re-run against fresh copies.
+source: gallicorpora-incunabula
+adapter_test: null
+retrieved: '2026-12-25'
+files:
+- path: repo/data/bpt6k1521441j.xml
+  url: https://raw.githubusercontent.com/Gallicorpora/HTR-incunable-15e-siecle/main/data/bpt6k1521441j.xml
+  whole: false
+  trim: everything through </teiHeader>, then </TEI> — the header the adapter reads
+- path: repo/data/bpt6k1521441j/bpt6k1521441j_f8.xml
+  url: https://raw.githubusercontent.com/Gallicorpora/HTR-incunable-15e-siecle/main/data/bpt6k1521441j/bpt6k1521441j_f8.xml
+  whole: true
+  trim: none
+- path: repo/data/btv1b8600164t.xml
+  url: https://raw.githubusercontent.com/Gallicorpora/HTR-incunable-15e-siecle/main/data/btv1b8600164t.xml
+  whole: false
+  trim: everything through </teiHeader>, then </TEI> — the header the adapter reads
+- path: repo/data/btv1b8600164t/btv1b8600164t_f9.xml
+  url: https://raw.githubusercontent.com/Gallicorpora/HTR-incunable-15e-siecle/main/data/btv1b8600164t/btv1b8600164t_f9.xml
+  whole: true
+  trim: none

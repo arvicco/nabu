@@ -7707,3 +7707,58 @@ sources:
     metadata: genre
     map:
       "capitulare": legal/law    # a royal decree in chapters: the Frankish kings' legislation
+  iforal:             # every document is a foral — a royal charter setting a town's law, dues and
+    #                   bounds — or a later confirmation or notarial copy of one (census 2026-12-25,
+    #                   67 charters); the bare head, the koenigsfelden charter precedent
+    source_kind: legal
+  gallicorpora-manuscripts:   # each manuscript's catalogue title (metadata "works", the TEI
+    #                           header's bibl/title, the incipit cut); 11 titles, read 2026-12-25
+    metadata: works
+    map:
+      "Chronique fabuleuse des règnes de Philippe-Auguste, de saint Louis et de Philippe le Hardi. (1180-1292.)": historiography/chronicle
+      "Aimon de Varennes, Florimont": literary/narrative          # verse romance (fr. 1376, split at ";")
+      "Chrétien de Troyes, Erec et Enide": literary/narrative     # its second work
+      "Guillaume Budé : De l'institution du prince": philosophy   # a mirror for princes: moral and
+      #                                                             political instruction in prose
+      "Christine de Pizan , Le livre de Christine [Recueil].": literary  # a collection of her works,
+      #                                                                    verse and prose
+      "Oeuvres de « CHRISTINE DE PIZAN , demoiselle ».": literary        # likewise (fr. 604)
+      "« La Legende des Sains » [de JACQUES DE VORAGINE], traduction de « JEHAN BELET ».": hagiography
+      "« La Vie des Sains ».": hagiography
+      "« Le Rommant Bertrand Du Guiesclin, jadis connestable de France ».": literary/narrative/epic  # Cuvelier's
+      #                                                                    chanson de geste on du Guesclin
+      "« Le Histore du bon roy Alixandre », mise en prose par « JOHANNES WAUQUELIN », et.": literary/narrative
+      "« Le Roment Berinus et Aigres son fils ».": literary/narrative    # prose romance
+      "« Le livre de Baudouyn, conte de Flandres et de Ferrant, filz au roy de Portugal, qui après fut conte de Flandres ».": literary/narrative
+  gallicorpora-incunabula:   # each print's catalogue title (metadata "works"); 13 titles, read
+    #                          2026-12-25
+    metadata: works
+    map:
+      "La vie et miracles de monseigneur saint Martin, translatee de latin en francoys": hagiography/vita
+      "Le grant Boèce, de Consolation": philosophy                 # the Consolation in French
+      "Les apologues et fables de Laurens valle": literary/narrative/fable
+      "[Les quatre fils Aymon]": literary/narrative/epic           # the Renaut de Montauban story
+      "Les regnars traversant les perilleuses voyes des folles fiances du monde, composees par Sebastien Brand , lequel composa la nef des folz ... et autres plusieurs choses composees par autres facteurs": literary  # moral satire, verse and prose
+      "Sensuivent les Menus propos Mère Sotte , nouvellement composez par Pierre Gringoire,... avec plusieurs addicions nouvelles, comme pourrez veoir cy-après.": literary/poetry
+      "La vie des saints en francoys [par Jacques de Voragine. Trad. Jean de Vignay. Éd. Jean Battalier]": hagiography
+      "Les lunettes des princes. Vingt-cinq ballades. Commémoration de la passion , par Jehan Meschinot...": literary/poetry
+      "Valentin et Orson": literary/narrative                      # prose romance
+      "Le livre des quenoilles": literary/narrative/tale           # the Évangiles des quenouilles
+      "L'Amoureux transi sans espoir nouvellement imprimé à Paris en la rue neufve Notre Dame à l'enseigne de l'escu de France": literary/poetry  # Jean Bouchet's verse
+      "Le Mirouer de la redemption de l'umain lignage...": theology  # the Speculum humanae
+      #                                                               salvationis in French
+      "L'Orloge de sapience [par Henri Suso], nouvellement imprimée à Paris": theology  # Suso's
+      #                                                               Horologium sapientiae
+  cremma-medii-aevi:   # the data registry's Type per manuscript (metadata "genre"); 21 manuscripts,
+    #                    read 2026-12-25 (the Content rides "works", unfolded)
+    metadata: genre
+    map:
+      "Medic.": scholarly/medicine   # 5 — De urinis, the De coitu tradition, De sterilitate, Galen;
+      #                                Egerton 821's Sortes sanctorum and charms ride along, coarse
+      "Lit.": literary               # 6 — Martial, the Priapea, Seneca's letters and Medea,
+      #                                Prudentius and Tibullus
+      "Schol.": theology             # 5 — Sentences commentaries (Rothwell, Wodeham ×2), Plaoul
+      #                                De fide, Abelard's Sic et non
+      "Gramm.": exegesis             # 2 — Donatus' commentary on Terence: commentary on a classic
+      "Eccl.": hymn-prayer           # 3 — a Book of Hours, the penitential psalms (Psalm 6) and an
+      #                                Annunciation text: books of prayer and devotion

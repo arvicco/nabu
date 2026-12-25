@@ -1,0 +1,16 @@
+sources:
+  gallicorpora-incunabula:
+    # kind: machine-postured — kind_map.yml folds each print's title (metadata "works").
+    lect: {posture: dates, note: "frm for all 13: each print's year (1483–1525) falls in the
+        registry's Middle French band, and the headers say 'français moyen'; the one undated
+        print (L'Amoureux transi, RES-YE-365) rides frm, the set's own htr-united.yml language"}
+    dating: {posture: dated, note: "12 of 13: the TEI header's sourceDesc/bibl/date, the BnF
+        catalogue's year of printing (1483, 1489, 1493 ×5, 1494, 1496, 1504 ×2, 1525; :structured
+        lane, no class); RES-YE-365 states none"}
+    places: {posture: named, note: "9 of 13: the TEI header's pubPlace — the place of printing
+        (Paris 5, Lyon 2, Tours, Nantes) → orig_place, the catalogue's supplied-place brackets
+        dropped ('[Lyon' → Lyon; the raw value rides imprint_place); the printer rides printer;
+        the holding library (BnF, Paris) rides metadata only"}
+    script: {posture: implied, note: "Latin script in Gothic bastarda and textura types,
+        transcribed graphemically by hand (CREMMALAB norms): abbreviations and long s kept, u/v
+        and i/j not distinguished"}
