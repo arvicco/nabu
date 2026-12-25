@@ -7335,3 +7335,46 @@ sources:
     # heads onto praise and the other sub-classes needs the full census after
     # the crawl. A whole-source declaration, the parse-time mapping call.
     source_kind: literary/poetry
+  corpus-thomisticum: # census 2026-12-25: the works index's group headings (iopera.html), carried as
+    #                   metadata genre: the bare SPAN.uno heading the page's link sits under — a
+    #                   genre in the shorter sections, the work itself in the opera maiora. Counts
+    #                   = taken text pages under each heading (624 in all).
+    metadata: genre
+    map:
+      "Scriptum super Sententiis": theology/treatise   # 79 — the commentary on Lombard's Sentences,
+      #                                                  read as quaestiones: doctrine argued
+      "Summa contra Gentiles": theology/apologetics    # 20 — the faith argued to those outside it
+      "Summa Theologiae": theology/treatise            # 87 — the pars pages
+      "Quaestiones disputatae": theology/treatise      # 48 — De veritate, De potentia, De malo …
+      "Quaestiones de quolibet": theology/treatise     # 12 — the quodlibetal disputations
+      "Quaestiones": theology/treatise                 # 2 — the probable and doubtful questions
+      "Opuscula philosophica": philosophy/treatise     # 40 — De ente et essentia and the like,
+      #                                                  with the falsely ascribed opuscula
+      "Opuscula theologica": theology/treatise         # 18
+      "Opuscula polemica pro mendicantibus": theology/polemic # 6 — the defences of the mendicants
+      "Censurae": theology/polemic                     # 3 — the expert opinions on doctrinal texts
+      "Rescripta": letter/official                     # 12 — replies to a petitioner's questions
+      "Responsiones": letter/official                  # 5 — the replies to the master general
+      "In Aristotelem": philosophy/commentary          # 58 — the Aristotle commentaries
+      "In neoplatonicos": philosophy/commentary        # 8 — the Liber de causis and Dionysius
+      "In Boethium": philosophy/commentary             # 3 — the Boethius commentaries
+      "Commentaria philosophica": philosophy/commentary # 10 — falsely ascribed
+      "Commentaria theologica": theology/treatise      # 1 — falsely ascribed
+      "In Vetus Testamentum": exegesis                 # 17
+      "In Novum Testamentum": exegesis                 # 26
+      "Commentaria cursoria": exegesis                 # 8
+      "Catena aurea": exegesis                         # 30 — the glossed gospels from the Fathers
+      "In Epistolas S. Pauli": exegesis                # 26
+      "Commentaria biblica": exegesis                  # 36 — falsely ascribed
+      "Concordantiae": theology/treatise               # 1 — the concordance of seeming contradictions
+      "Collationes": sermon                            # 6 — preached series (Credo, Pater, Ave)
+      "Sermones": sermon                               # 27
+      "Acta": administrative                           # 1 — the inventory of the castle of Traetto
+      "Opera collectiva": legal                        # 13 — chapter ordinances and the commission's
+      #                                                  opinion, made with others
+      "Reportationes Alberti Magni Super Dionysium": theology/treatise # 2 — fragments once edited as
+      #                                                  his own works
+      "Lectura Romana in primum Sententiarum Petri Lombardi": theology/treatise # 1
+      "Opera liturgica": ritual/liturgy                # 4 — the office and mass of Corpus Christi
+      "Preces": hymn-prayer                            # 12 — Adoro te devote and the prayers
+      "Carmina": literary/poetry                       # 2 — the verses falsely ascribed

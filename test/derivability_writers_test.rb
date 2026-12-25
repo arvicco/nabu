@@ -504,7 +504,9 @@ class DerivabilityWritersTest < Minitest::Test
   # back as state. adapters/gutorglyn writes canonical/gutorglyn/map/
   # (the title list) and poems/<id>.html (tmp+rename, never deleted)
   # inside Adapter#fetch and its paced crawl — the cantigas_fetch crawl law
-  # kind. adapters/proofread_index_dictionary writes the index listing,
+  # kind; adapters/corpus_thomisticum likewise writes canonical/
+  # corpus-thomisticum/map/ (the works index) and pages/<stem>.html
+  # (tmp+rename, never deleted). adapters/proofread_index_dictionary writes the index listing,
   # one revid-pinned page envelope per body page (tmp+rename) and its
   # state pin under canonical/<slug>/ inside Adapter#fetch — the
   # wiki_fetch law kind. fetch/alim_fetch writes canonical/alim/records/
@@ -513,6 +515,7 @@ class DerivabilityWritersTest < Minitest::Test
   # ledger, inside Adapter#fetch — the aio_fetch law kind.
   WRITER_ALLOWLIST = %w[
     nabu/adapters/gutorglyn.rb nabu/adapters/proofread_index_dictionary.rb nabu/fetch/alim_fetch.rb
+    nabu/adapters/corpus_thomisticum.rb
     nabu/cli/query/concord.rb
     nabu/ops/windows_gems.rb
     nabu/backup/generations.rb

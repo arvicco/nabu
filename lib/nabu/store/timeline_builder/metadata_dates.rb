@@ -213,6 +213,9 @@ module Nabu
           "corpus-oudfries" => :bounds_keys, # the WITNESS span (manuscript_year_*); the composition
           #                                    span rides metadata composition_* — not this row
           "corpus-oudnederlands" => :bounds_keys,
+          "corpus-thomisticum" => :structured, # the works the site gives to Thomas: his lifetime
+          #                                      1225–1274, class composition (the site has no
+          #                                      chronology); other hands undated; no place claim
           "croala" => :year_range,
           "cs-wikisource" => :edition_year_text,
           "csel" => :edition_year_text, # the Perseus family: the CSEL volume's imprint year (class

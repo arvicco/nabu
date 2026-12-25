@@ -1,0 +1,24 @@
+corpus-thomisticum:   # 02-sources row 728
+  adapter: Nabu::Adapters::CorpusThomisticum
+  adopted: "2026-12-25"
+  axes: [classical, romance]   # the continuum's Latin side, beside corpus-corporum (the croala precedent)
+  wired: false   # awaiting the first crawl: the index and 624 text pages (625 GETs, 3 s
+                 # apart) in two slices of about 16–20 minutes each (SLICE 320), about
+                 # 100–130 MB. EXPECT about 250 documents (the page headers group the 624
+                 # pages; the books 2 and 3 on the Sentences skip as twins of the held ALIM
+                 # copies), some 10 million words of Latin, 0 errored; discovery skips 41
+                 # index links by rule + 2 twins. Eyeball nabu show on the Summa prima pars
+                 # (urn:nabu:corpus-thomisticum:sth1:I.q.1.a.2.co), probe nabu search
+                 # "Utrum sacra doctrina sit scientia", then flip.
+  # Corpus Thomisticum (corpusthomisticum.org, ed. Enrique Alarcón, University
+  # of Navarra — Fundación Tomás de Aquino): the complete works of Thomas
+  # Aquinas, Busa's texts after the Leonine and Parma editions, with the works
+  # the site lists as probable, doubtful and falsely ascribed and the
+  # continuations by other hands. Document = a work as the page header names
+  # it; the Summa theologiae by pars, the Scriptum super Sententiis and the
+  # Summa contra Gentiles by book. Passage = one numbered paragraph, urn tail
+  # the site's citation (I.q.1.a.2.co), with the citation and the site's
+  # paragraph number. Footer "© 2019 Fundación Tomás de Aquino Iura omnia
+  # asservantur" → research_private.
+  sync_policy: manual
+  index_policy: deferred   # two crawl slices; the index runs once after the second (nabu index refresh)
