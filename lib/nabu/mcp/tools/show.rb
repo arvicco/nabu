@@ -5,6 +5,16 @@
 module Nabu
   module MCP
     class Tools
+      # The other holdings listed per work on nabu_show (the CLI work
+      # line's WORK_HOLDINGS_SHOWN), the works listed per document, and
+      # the upstream pins listed, each before an honest cut.
+      # const: a render cap, not a corpus census
+      SHOW_WORK_HOLDINGS_CAP = 8
+      # const: a render cap, not a corpus census
+      SHOW_WORKS_CAP = 8
+      # const: a render cap, not a corpus census
+      SHOW_UPSTREAM_PINS_CAP = 10
+
       SHOW_DESCRIPTION =
         "Read the nabu corpus by urn: one passage, a whole document, an inclusive range, or " \
         "a parallel-aligned translation. urn shapes — passage: " \
@@ -32,7 +42,14 @@ module Nabu
         "map resolving the ids against the sense shelf; a source with no ruled token senses " \
         "answers `senses_note` instead. The `findspot` block carries the gazetteer's " \
         "`attribution` (source, license, the place's upstream URI) — preserve it when quoting " \
-        "the place facts.".freeze
+        "the place facts. Passage, document and range payloads carry the record beside the " \
+        "text, each key present only when the fact is held: `author` (the document's author " \
+        "names, \" · \"-joined), `license` (the source's own licence wording — quote it with " \
+        "license_class; absent when the document's class is overridden), `upstream` ({url, " \
+        "pins: [{repo_url, sha, retrieved, basis}]} — where the text came from and which " \
+        "upstream version), and `works` (each work the document holds: key, title, its role, " \
+        "and the work's other holdings — editions, translations, excerpts, witnesses — capped " \
+        "at #{SHOW_WORK_HOLDINGS_CAP} with others_total and a note when cut).".freeze
 
       SHOW_SCHEMA = {
         type: "object",
@@ -92,6 +109,7 @@ module Nabu
                   # define payload shape (P22-2), license-withheld by the same rule.
                   when Query::Define::Result then define_payload(result)
                   end
+        payload = payload.merge(record_payload(catalog, result))
         payload = segmented_payload(query, result, payload) if args["segmented"] == true
         payload = senses_payload(catalog, result, payload) if args["senses"] == true
         # Owner notes ride BY DEFAULT (P24-1: "your own library metadata is
@@ -114,6 +132,78 @@ module Nabu
           provenance: result.provenance.map { |e| { event: e.event, tool: e.tool, at: e.date.to_s } }
         }.merge(credit_field(result)).merge(meter_field(result)).merge(findspot_field(result))
           .merge(lect_field(result)).merge(timeline_field(result))
+      end
+
+      # The record beside the text — the facts the CLI's show card and
+      # `nabu cite` print: author, the source's licence wording, the
+      # upstream address with its pins, the work's other holdings. Every
+      # key present-only (the empty-hash idiom), merged after the withhold
+      # gate. A dictionary entry carries none of them.
+      def record_payload(catalog, result)
+        return {} unless [Query::Show::PassageResult, Query::Show::DocumentResult,
+                          Query::Show::RangeResult].any? { |kind| result.is_a?(kind) }
+
+        record = {}
+        author = record_author(result)
+        record[:author] = author if author
+        record[:license] = result.license if result.license
+        upstream = upstream_block(catalog, result)
+        record[:upstream] = upstream if upstream
+        record.merge(works_block(catalog, result))
+      end
+
+      def record_author(result)
+        return result.author unless result.is_a?(Query::Show::DocumentResult)
+
+        names = result.facets.select { |facet| facet.facet == "author" }.map(&:value).uniq
+        names.empty? ? nil : names.join(" · ")
+      end
+
+      # {url, pins} — the source's upstream address and its pins with their
+      # retrieval dates (Query::UpstreamPins, the CLI's upstream line);
+      # nil when neither is recorded.
+      def upstream_block(catalog, result)
+        pins = Query::UpstreamPins.for_catalog_source(catalog, resolve(@ledger), result.source_slug)
+        return nil if result.upstream_url.nil? && pins.empty?
+
+        block = { url: result.upstream_url,
+                  pins: pins.first(SHOW_UPSTREAM_PINS_CAP).map do |pin|
+                    { repo_url: pin.repo_url, sha: pin.sha, retrieved: pin.retrieved&.iso8601,
+                      basis: pin.basis&.to_s }
+                  end }
+        block[:pins_total] = pins.size if pins.size > SHOW_UPSTREAM_PINS_CAP
+        block
+      end
+
+      # {works: [...]} — each work the document holds (Query::Works, the
+      # CLI's work line): key, title, this document's role, and the work's
+      # other live holdings in role order, capped with an honest note.
+      # {} for a document in no work or a catalog without the registry.
+      def works_block(catalog, result)
+        urn = result.is_a?(Query::Show::PassageResult) ? result.document_urn : result.urn
+        memberships = Query::Works.new(catalog: catalog).memberships(urn)
+        return {} if memberships.empty?
+
+        block = { works: memberships.first(SHOW_WORKS_CAP).map { |membership| work_entry(membership) } }
+        if memberships.size > SHOW_WORKS_CAP
+          block[:works_note] = "showing #{SHOW_WORKS_CAP} of #{memberships.size} works this document holds"
+        end
+        block
+      end
+
+      def work_entry(membership)
+        others = membership.others
+        entry = { key: membership.key, title: membership.title, role: membership.role,
+                  others: others.first(SHOW_WORK_HOLDINGS_CAP).map do |other|
+                    { urn: other.urn, title: other.title, language: other.language, source: other.source_slug,
+                      role: other.role, license_class: other.license_class }
+                  end,
+                  others_total: others.size }
+        if others.size > SHOW_WORK_HOLDINGS_CAP
+          entry[:note] = "showing #{SHOW_WORK_HOLDINGS_CAP} of #{others.size} other holdings " \
+                         "(editions first, then translations, excerpts, witnesses)"
+        end
+        entry
       end
 
       # The resolved lect (P59-3): merged only when the document carries a

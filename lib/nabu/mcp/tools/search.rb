@@ -1091,6 +1091,7 @@ module Nabu
 
         shown = results.first(limit)
         sources = sources_by_urn(catalog, shown.map(&:urn))
+        authors = Query::Show.authors_by_passage_urn(catalog, shown.map(&:urn))
         note = if results.size > limit
                  "more than #{limit} matches, showing #{limit} — raise limit " \
                    "(max #{SEARCH_MAX_LIMIT}) or refine"
@@ -1110,6 +1111,9 @@ module Nabu
         folded = groups.to_a.to_h { |group| [group.hit.urn, group.others.map(&:urn)] }
         matches = shown.map do |result|
           payload = match_payload(result, sources)
+          # author: present only when the hit's document names one (one
+          # read for the page — the show card's author line).
+          payload = payload.merge(author: authors[result.urn]) if authors[result.urn]
           also = folded[result.urn]
           also.nil? || also.empty? ? payload : payload.merge(also_held_in: also)
         end

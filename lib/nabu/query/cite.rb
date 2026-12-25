@@ -44,6 +44,15 @@ module Nabu
         end
       end
 
+      # #for_source for the catalogued source +slug+: its upstream url and
+      # mirrored last_sync_sha read from the catalog's sources row (the
+      # show card's upstream line and nabu_show's upstream block share it).
+      # +ledger+ may be nil (the catalog's mirrored sha then stands alone).
+      def for_catalog_source(catalog, ledger, slug)
+        source = catalog[:sources].where(slug: slug).select(:upstream_url, :last_sync_sha).first
+        for_source(ledger, slug, upstream_url: source&.dig(:upstream_url), fallback_sha: source&.dig(:last_sync_sha))
+      end
+
       def pin_rows(ledger, slug)
         return [] if ledger.nil? || !ledger.table_exists?(:pins)
 

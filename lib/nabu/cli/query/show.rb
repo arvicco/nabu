@@ -353,10 +353,7 @@ module Nabu
         return nil unless result.respond_to?(:source_slug) && result.source_slug
 
         ledger = File.exist?(config.history_path) ? Nabu::Store.connect(config.history_path, readonly: true) : nil
-        source = catalog[:sources].where(slug: result.source_slug).select(:upstream_url, :last_sync_sha).first
-        pins = Nabu::Query::UpstreamPins.for_source(ledger, result.source_slug,
-                                                    upstream_url: source&.dig(:upstream_url),
-                                                    fallback_sha: source&.dig(:last_sync_sha))
+        pins = Nabu::Query::UpstreamPins.for_catalog_source(catalog, ledger, result.source_slug)
         return nil if pins.empty?
 
         Nabu::Query::UpstreamPins.phrase(pins).delete_prefix("upstream ")
