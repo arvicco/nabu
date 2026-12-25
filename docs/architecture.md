@@ -52,6 +52,7 @@ nabu/
 │   ├── store/                   # Sequel models, loader, indexer, schema migrations
 │   ├── query/                   # FTS, concordance, alignment, etym, links
 │   ├── mcp/                     # MCP read-only surface: protocol core + tool table (P8-1)
+│   ├── ui/                      # Nabu Server: the reader's pages over the same tools (§9a)
 │   ├── health/                  # invariants, trend rules, remote probes
 │   ├── ops/                     # backup, drill, site-data projection
 │   ├── data_build/              # the nabu-data production rail (§17)
@@ -950,6 +951,50 @@ decision: the field moves fast, we keep control; the conformant core is
   (the mid-reindex window) → "index rebuilding — retry shortly", SQLITE_BUSY
   → brief retry then the same graceful shape. No write tools exist in this
   phase, deliberately.
+
+## 9a. Nabu Server — the reader's pages (`nabu server`)
+
+`bin/nabu server` serves a small set of pages, titled "Nabu Server", from the
+reader's own machine and opens them in the browser: search, read a passage
+with its source, licence and date (the translation beside it, the document
+around it, a ready citation), define a word, and the sign card. It is the
+reader-side twin of §9 and adds no engine of its own.
+
+- **Same server, same tools.** `lib/nabu/ui/app.rb` (`UI::App`) is a second
+  handler beside `MCP::HttpTransport` for the same standard-library
+  `MCP::HttpServer`; it calls the assistants' tool table (`MCP::Tools#call`,
+  built by the one `mcp_tools` builder) in the same process, so the pages
+  get exactly what an assistant gets: read-only handles, restricted classes
+  withheld, bounded answers, corpus states as notes. Endpoints: `POST
+  /api/search|show|define|char` (a JSON object of arguments; only the
+  reader's filters pass — `include_restricted` and every other argument are
+  a 400, so the browser can never ask for withheld text) and `GET
+  /api/about`. Each answer wraps the tool result as `{ok, data, note,
+  library, version}`.
+- **Pages.** `lib/nabu/ui/public/` holds `index.html`, `app.css`, `app.js` —
+  plain files, no build step, served by exact name (no path is joined onto
+  the folder). Screens are routed by the address after `#`, so a passage or
+  a search can be bookmarked. Library text is set as text, never as markup;
+  every passage carries `lang` and `dir="auto"` (right-to-left scripts run
+  their own way), the read screen has a vertical-writing switch, and the
+  sign card prints the code point and catalogue codes beside the glyph. No
+  font is bundled; the sign screen names the fonts that help.
+- **Guards.** Binds 127.0.0.1 by default (`UI::Launch`); `NABU_MCP_HOST` is
+  not read; another address needs `--bind` AND `--open-to-network`, and then
+  the first line states the risk. On a loopback bind the Host header must
+  be a loopback name (the DNS-rebinding guard); on every bind an Origin,
+  when sent, must be the server's own (loopback name and port). Only GET
+  and POST are answered. Every response carries `Content-Security-Policy:
+  default-src 'self'`, so the pages fetch nothing from the network.
+- **Staleness said, not hidden.** The server reads the library state
+  (`Ops::LibraryState`) when it starts; every tool answer carries the
+  current state in its `_meta`, and the page shows a line when the two
+  differ (a sync or rebuild under a running server). `/api/about` also
+  compares the running `Nabu::VERSION` with the version file on disk.
+- **Not yet.** No setup screens (choosing, fetching, progress): they write
+  to the library and get their own design. The read screen's "document
+  around it" lists the document's first lines; a passage-centred window
+  needs a context argument in the tool layer.
 
 ## 10. The alignment hub — one work across sources (P11-3)
 

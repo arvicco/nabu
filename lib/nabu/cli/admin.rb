@@ -226,7 +226,9 @@ module Nabu
       # The read-only tool layer every MCP transport serves — ONE builder, so
       # stdio and HTTP cannot drift apart (same openers, same watchdog, same
       # license etiquette).
-      def mcp_tools(config)
+      # +settle_vectors+ false (`nabu server`): skip the vectors-home move,
+      # the one step here that may touch the disk — the pages never write.
+      def mcp_tools(config, settle_vectors: true)
         registry = Nabu::SourceRegistry.load(config.sources_path)
         # Lazy, memoizing, read-only openers (Nabu::ReadonlyOpener — a
         # later sweep extracted the P8-2 plumbing): resolved on every tool call, so a
@@ -236,7 +238,7 @@ module Nabu
         # stale handles on IDLE sessions too — the P93 incident: a deleted
         # pre-rebuild catalog's 118 GB stayed pinned for days because the
         # per-call re-stat never ran without a call.
-        config.vectors_path # the store's first use: moves a db/ store home when nothing holds it
+        config.vectors_path if settle_vectors # the store's first use: moves a db/ store home when nothing holds it
         openers = {
           catalog: Nabu::ReadonlyOpener.new(config.catalog_path) do
             Nabu::Store.connect(config.catalog_path, readonly: true)
@@ -335,6 +337,101 @@ module Nabu
         raise Thor::Error, "mcp --http: #{e.message}"
       ensure
         listener&.close
+      end
+    end
+
+    desc "server", "Open the library in your web browser — Nabu Server (read-only, this computer only)"
+    long_desc <<~HELP, wrap: false
+      Start Nabu Server: pages served from this computer and opened in your
+      web browser, for reading the library without the command line —
+      search, read a passage with its source, licence and date, look a word
+      up in the dictionaries, and open a sign card (hieroglyph or
+      cuneiform). The pages call the same read-only tools the assistants
+      use (`nabu mcp`), in this process: every database is opened read-only,
+      restricted-licence texts are never shown, and the pages fetch nothing
+      from the network.
+
+      It listens on 127.0.0.1 (this computer only) on port #{Nabu::UI::Launch::DEFAULT_PORT}, or any
+      free port when that one is taken, prints the address and opens it in
+      the browser. Leave it running while you read; stop it with Ctrl-C. The
+      pages show the program's version, and say so when the library changes
+      under a server left running (a sync or rebuild) or a newer program is
+      on disk.
+
+      --bind with another address (0.0.0.0, a LAN address) lets OTHER
+      machines read these pages; it is refused unless --open-to-network is
+      given too, and the server then states the risk on its first line.
+      NABU_MCP_HOST is not read.
+
+      Examples:
+        nabu server                    # opens http://127.0.0.1:#{Nabu::UI::Launch::DEFAULT_PORT}/
+        nabu server --port 9000 --no-browser
+    HELP
+    option :port, type: :numeric, banner: "N",
+                  desc: "Port to listen on (default #{Nabu::UI::Launch::DEFAULT_PORT}, or any free one if " \
+                        "that is taken; 0 = any free port)"
+    option :browser, type: :boolean, default: true,
+                     desc: "Open the address in the web browser (--no-browser to only print it)"
+    option :bind, type: :string, banner: "ADDRESS",
+                  desc: "Listen on ADDRESS instead of #{Nabu::UI::Launch::DEFAULT_HOST} " \
+                        "(a non-local address needs --open-to-network)"
+    option :open_to_network, type: :boolean, default: false,
+                             desc: "Allow --bind to an address other machines can reach"
+    def server
+      host = Nabu::UI::Launch.bind_address(bind: options[:bind], open_to_network: options[:open_to_network])
+      config = Nabu::Config.load
+      listener = server_listen(host, options[:port])
+      port = listener.local_address.ip_port
+      url = Nabu::UI::Launch.address(host, port)
+      risk = Nabu::UI::Launch.risk_line(host)
+      warn(risk) if risk
+      app = Nabu::UI::App.new(tools: mcp_tools(config, settle_vectors: false), port: port, bind: host,
+                              allowed_hosts: Nabu::UI::Launch.allowed_hosts(host),
+                              started_state: server_library_state(config))
+      install_mcp_signal_traps
+      puts "Nabu Server #{Nabu::VERSION} — #{url}"
+      puts "Read-only. Stop it with Ctrl-C."
+      server_open_browser(url) if options[:browser]
+      Nabu::MCP::HttpServer.new(transport: app, log: $stderr).run(listener)
+    rescue Nabu::Error, SystemCallError => e
+      raise Thor::Error, "server: #{e.message}"
+    ensure
+      listener&.close
+    end
+
+    no_commands do
+      # The listener: an asked-for port exactly; the default port, or any
+      # free one when it is taken (said in one line).
+      def server_listen(host, port)
+        return Nabu::MCP::HttpServer.listen(host: host, port: port) unless port.nil?
+
+        begin
+          Nabu::MCP::HttpServer.listen(host: host, port: Nabu::UI::Launch::DEFAULT_PORT)
+        rescue Errno::EADDRINUSE
+          puts "port #{Nabu::UI::Launch::DEFAULT_PORT} is taken — using a free one"
+          Nabu::MCP::HttpServer.listen(host: host, port: 0)
+        end
+      end
+
+      # The library state the server starts on (read-only), so the pages can
+      # say when it changes; nil when there is no catalog yet.
+      def server_library_state(config)
+        return nil unless File.exist?(config.catalog_path)
+
+        catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
+        ledger = Nabu::Store.connect(config.history_path, readonly: true) if File.exist?(config.history_path)
+        Nabu::Ops::LibraryState.current(catalog: catalog, ledger: ledger)&.id
+      rescue Sequel::DatabaseError
+        nil
+      ensure
+        catalog&.disconnect
+        ledger&.disconnect
+      end
+
+      def server_open_browser(url)
+        Nabu::Shell.run(*Nabu::UI::Launch.browser_command(url))
+      rescue Nabu::Error => e
+        puts "could not open a browser (#{e.message.lines.first&.strip}) — open #{url} yourself"
       end
     end
 

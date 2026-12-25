@@ -19,7 +19,9 @@ name: Windows install
 #                    over the network (cv-sardinian: one CC0 text file of
 #                    ~260 kB; the first sync also brings the core set,
 #                    Pleiades' ~137 MB dump the largest part), one search
-#                    that must find a known word, and status
+#                    that must find a known word, status, and Nabu
+#                    Server started, its page fetched and the same word
+#                    searched over HTTP
 #
 # The offline route (the same section, "Without rubygems.org"), for a
 # reader whose connection cannot reach rubygems.org:
@@ -107,6 +109,34 @@ jobs:
           }
       - name: ruby bin/nabu status
         run: ruby bin/nabu status
+      # The reader's pages: start the server, fetch the search page and one
+      # search over HTTP, stop it.
+      - name: ruby bin/nabu server (the search page answers)
+        run: |
+          $server = Start-Process -FilePath ruby -ArgumentList "bin/nabu", "server", "--port", "8790", "--no-browser" `
+            -PassThru -NoNewWindow -RedirectStandardOutput server.out -RedirectStandardError server.err
+          try {
+            $page = $null
+            for ($i = 0; $i -lt 60 -and $null -eq $page; $i++) {
+              Start-Sleep -Seconds 1
+              try { $page = Invoke-WebRequest -UseBasicParsing -Uri http://127.0.0.1:8790/ } catch { }
+            }
+            if ($null -eq $page) {
+              Write-Output "the server never answered"
+              Get-Content server.out, server.err
+              exit 1
+            }
+            if ($page.Content -notmatch '<title>Nabu Server</title>') { Write-Output "not the Nabu Server page"; exit 1 }
+            $answer = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8790/api/search `
+              -ContentType 'application/json' -Body '{"query":"Sardigna","limit":3}'
+            $answer | ConvertTo-Json -Depth 6
+            if (-not ($answer.data.matches | Where-Object { $_.urn -like 'urn:nabu:cv-sardinian:*' })) {
+              Write-Output "the search page's endpoint found no cv-sardinian passage"
+              exit 1
+            }
+          } finally {
+            Stop-Process -Id $server.Id -Force
+          }
       # What a person's disk holds after this first use (the Windows
       # section's sizes come from here).
       - name: Sizes on disk
