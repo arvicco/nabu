@@ -104,3 +104,15 @@ files:
     url: https://langas.cnrs.fr/script/langasAPI.php?fiche_document=9999
     whole: true
     trim: none
+  - path: api/fiche-document-73.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_document=73
+    whole: true
+    trim: none
+  - path: api/fiche-auteur-73.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_auteur=73
+    whole: true
+    trim: none
+  - path: api/extraits-73.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?extraits=73
+    whole: true
+    trim: none

@@ -269,6 +269,114 @@ module Adapters
       Dir.mktmpdir { |dir| assert_equal ["documents"], quiet_adapter.paced_crawls(dir).keys }
     end
 
+    # -- record 73: upstream's unescaped quotation mark -----------------------
+
+    # Record 73's catalogue record, as served: su_titre_complet opens on a
+    # bare quotation mark — ""Alegoría del jaguarete y del mba'e mymba
+    # miri", in DE LA DIFERENCIA…" — so the body is not JSON.
+    def bad_record = raw("api", "fiche-document-73.json")
+
+    def test_record_73_as_served_is_not_json
+      assert_includes bad_record, %("su_titre_complet":""Alegoría del jaguarete y del mba'e mymba miri", in DE).b
+      start = bad_record.index('{"data"')
+      assert_raises(JSON::ParserError) { JSON.parse(bad_record[start..].force_encoding("UTF-8")) }
+    end
+
+    # The narrow repair: in the single-line payload, a quotation mark inside
+    # a string that is not followed by JSON structure is escaped; the
+    # repaired body must parse and every key stay an upstream field name.
+    def test_the_unescaped_quote_is_repaired_exactly
+      start = bad_record.index('{"data"')
+      repaired = L.repair_bare_quotes(bad_record[start..].force_encoding("UTF-8"))
+      record = JSON.parse(repaired, allow_duplicate_key: true)["data"].first
+      assert_equal %("Alegoría del jaguarete y del mba'e mymba miri", in DE LA DIFERENCIA/ ENTRELO TEMPORAL ) +
+                   "YETERNO CRISOL DE DESENGANOS; CONLA MEMORIA DELA ETERNIDAD", record["su_titre_complet"]
+      assert_equal "De la diferencia entre lo temporal y lo eterno", record["sp_titre_court"]
+      assert_equal "guarani", record["corpus_langue"]
+      assert_equal 76, record.size, "upstream's 76 fields (three served twice)"
+    end
+
+    def test_a_body_the_rule_cannot_repair_is_left_unrepaired
+      assert_nil L.repair_bare_quotes('{"data":[{"a":"b"')
+      assert_nil L.repair_bare_quotes(%({"data":[{"a":"x", "b c":"y"}]})), "a key that is no field name"
+    end
+
+    # The crawl stores the body verbatim and goes on; record 73's segments
+    # answer {"data":[]}, so the record is ledgered empty, like any other.
+    def test_record_73_does_not_abort_the_crawl
+      stub_record73(extracts: raw("api", "extraits-73.json"))
+      Dir.mktmpdir do |dir|
+        quiet_adapter.fetch(dir)
+        ledger = JSON.parse(File.read(File.join(dir, L::LEDGER_FILE)))
+        assert_includes ledger["empty"], "73"
+        assert_equal 117, Dir.children(File.join(dir, "docs")).size
+      end
+    end
+
+    # Had record 73 carried segments: held verbatim, repaired at parse.
+    def test_a_held_record_with_the_unescaped_quote_is_repaired_at_parse
+      stub_record73(extracts: raw("canonical", "docs", "10", "extracts.json"))
+      Dir.mktmpdir do |dir|
+        quiet_adapter.fetch(dir)
+        assert_equal bad_record, File.binread(File.join(dir, "docs", "73", "document.json")), "kept verbatim"
+        ref = quiet_adapter.discover(dir).find { |r| r.id == "urn:nabu:langas:73" } || flunk("73 not discovered")
+        document = quiet_adapter.parse(ref)
+        assert_equal "De la diferencia entre lo temporal y lo eterno", document.title
+        assert document.metadata["title_full"].start_with?("\"Alegoría del jaguarete y del mba'e mymba miri\", in")
+        assert_equal "Loreto", document.metadata["place"]
+        assert_equal "Serrano, Ioseph", document.metadata["author"]
+      end
+    end
+
+    # A body no rule repairs is still held (the crawl reconciles), and its
+    # one document is quarantined at parse.
+    def test_an_unreadable_record_is_held_and_quarantined_at_parse
+      truncated = bad_record[0, bad_record.index("sp_lieu_ecriture")]
+      stub_record73(document: truncated, extracts: raw("canonical", "docs", "10", "extracts.json"))
+      Dir.mktmpdir do |dir|
+        quiet_adapter.fetch(dir)
+        assert_equal truncated, File.binread(File.join(dir, "docs", "73", "document.json"))
+        ref = quiet_adapter.discover(dir).find { |r| r.id == "urn:nabu:langas:73" } || flunk("73 not discovered")
+        error = assert_raises(Nabu::ParseError) { quiet_adapter.parse(ref) }
+        assert_match(/not JSON/, error.message)
+      end
+    end
+
+    # The census stays strict: a count that is not JSON aborts the sync.
+    def test_a_census_that_is_not_json_is_a_fetch_error
+      counts = raw("canonical", "map", "corpus-count.json").sub('"langue":"', '"langue":""')
+      stub_api(counts: counts, stand_in: nil)
+      Dir.mktmpdir do |dir|
+        error = assert_raises(Nabu::FetchError) { quiet_adapter.fetch(dir) }
+        assert_match(/corpus count is not JSON/, error.message)
+        refute Dir.exist?(File.join(dir, "map"))
+      end
+    end
+
+    # The resumed sync: the records already held are never asked for again;
+    # the census (1 + 4) and three GETs per record not held.
+    def test_a_second_sync_resumes_after_the_held_records
+      stub_api
+      held = (1..40).map(&:to_s) + %w[71 72]
+      Dir.mktmpdir do |dir|
+        held.each { |id| paced_crawl_hold!(File.join(dir), id) }
+        quiet_adapter.fetch(dir)
+        held.each { |id| assert_not_requested :get, "#{API}?fiche_document=#{id}" }
+        assert_requested :get, "#{API}?fiche_document=73", times: 1
+        assert_requested :get, REQUEST, times: 5 + (3 * (118 - held.size))
+        assert_equal 118, Dir.children(File.join(dir, "docs")).size
+      end
+    end
+
+    def stub_record73(extracts:, document: bad_record)
+      answers = { "fiche_document" => document, "fiche_auteur" => raw("api", "fiche-auteur-73.json"),
+                  "extraits" => extracts }
+      stub_api
+      stub_request(:get, /\?(fiche_document|fiche_auteur|extraits)=73\z/).to_return do |request|
+        { status: 200, body: answers.fetch(request.uri.query.split("=").first) }
+      end
+    end
+
     # -- the paced-crawl conformance hooks -----------------------------------
 
     def write_listing(dir, ids)

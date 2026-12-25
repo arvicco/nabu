@@ -84,7 +84,13 @@ module Nabu
     #
     # One sync takes the census (1 + 4 GETs), then runs the "documents"
     # lane: per record not yet held, three GETs DELAY apart. 5 + 3 × 118 =
-    # 359 requests at 2 s, about 12 minutes, one slice.
+    # 359 requests at 2 s, about 12 minutes, one slice. The census is
+    # strict (a list or count that is not JSON is a FetchError); a record's
+    # answers are stored verbatim whatever they hold — only {"data":[]}
+    # ledgers it empty — and whether a stored answer can be read is the
+    # parser's question (repaired by the narrow rule below, or a
+    # ParseError that quarantines that one document). A resumed sync asks
+    # nothing of the records already held.
     class Langas < Nabu::Adapter
       SLUG = "langas"
       API_URL = "https://langas.cnrs.fr/script/langasAPI.php"
@@ -192,6 +198,60 @@ module Nabu
         Dir.glob(File.join(workdir, MAP_DIRNAME, "corpus-*.json"))
            .filter_map { |path| (n = File.basename(path)[CORPUS_FILE, 1]) && [Integer(n, 10), path] }
            .sort.flat_map { |_, path| SourceRead.binary_file(path, &:read).scan(LISTED_ID).flatten }.uniq
+      end
+
+      # Upstream defect (record 73, 2026-12-25): a string value carrying a
+      # bare quotation mark — "su_titre_complet":""Alegoría del jaguarete y
+      # del mba'e mymba miri", in DE LA DIFERENCIA…" — so the answer is not
+      # JSON. The narrow repair, for a single-line payload only: inside a
+      # string, a quotation mark closes it only when JSON structure follows
+      # (":" ; "}" or "]" ; "," and then a field name and ":" or "{");
+      # any other one is escaped. The repair stands only if the result
+      # parses and every key of every record is still a field name
+      # (identifier-shaped); else nil, and the record is quarantined.
+      CLOSER = /\G\s*(?::|[}\]]|,\s*(?:"[A-Za-z_]\w*"\s*:|\{))/
+      FIELD_NAME = /\A[A-Za-z_]\w*\z/
+      # Every catalogue record serves three fields twice, with the same
+      # value (sp_titre_complet, sp_date_ecriture, corpus_id).
+      SERVED_TWICE = { allow_duplicate_key: true }.freeze
+
+      def self.repair_bare_quotes(json)
+        return nil if json.strip.include?("\n")
+
+        out = +""
+        inside = false
+        repairs = 0
+        index = 0
+        while index < json.length
+          char = json[index]
+          if inside && char == "\\"
+            out << json[index, 2]
+            index += 2
+            next
+          elsif inside && char == '"' && !json.match?(CLOSER, index + 1)
+            out << '\\"'
+            repairs += 1
+          else
+            inside = !inside if char == '"'
+            out << char
+          end
+          index += 1
+        end
+        return nil if repairs.zero?
+
+        records = Array(JSON.parse(out, **SERVED_TWICE)["data"])
+        records.all? { |r| r.is_a?(Hash) && r.keys.all? { |k| k.match?(FIELD_NAME) } } ? out : nil
+      rescue JSON::ParserError
+        nil
+      end
+
+      # The {"data": […]} array of a held or fetched record answer: strict
+      # JSON, else the narrow repair above, else the parser's own error.
+      def self.record_data(json)
+        Array(JSON.parse(json, **SERVED_TWICE)["data"])
+      rescue JSON::ParserError
+        repaired = repair_bare_quotes(json) or raise
+        Array(JSON.parse(repaired, **SERVED_TWICE)["data"])
       end
 
       def initialize(delay: DELAY, slice: SLICE, http: Nabu::ZipFetch.default_http,
@@ -363,7 +423,7 @@ module Nabu
 
           body = response.body.to_s
           return outcome(:denied, response) unless body.b.include?(PAYLOAD_START.b)
-          return outcome(:empty, response) if file != "author.json" && data_of(body, "record #{id}").empty?
+          return outcome(:empty, response) if file != "author.json" && answers_no_data?(body)
 
           bodies[file] = body
         end
@@ -373,6 +433,16 @@ module Nabu
         raise unless e.message.match?(TIMEOUT_PATTERN)
 
         Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+      end
+
+      # Does a record answer hold {"data":[]}? A body that is not JSON
+      # holds something: it is stored verbatim, and whether it can be read
+      # is the parser's question (one record never aborts the crawl).
+      def answers_no_data?(body)
+        start = body.b.index(PAYLOAD_START.b)
+        self.class.record_data(body.b[start..].force_encoding(Encoding::UTF_8).scrub("")).empty?
+      rescue JSON::ParserError
+        false
       end
 
       def outcome(status, response)
@@ -442,7 +512,7 @@ module Nabu
                  SourceRead.utf8(json,
                                  label: "#{SLUG}: #{path}")
                end
-        Array(JSON.parse(text)["data"])
+        self.class.record_data(text)
       end
 
       # Upstream HTML → plain text: markup out (a break is a space),

@@ -48,6 +48,14 @@ Every answer begins with a PHP deprecation warning in HTML before its JSON
     record's segments. Pinned: `api/extrait-1694.json` (segment 1 of 50).
   - An id upstream does not hold answers `{"data":[]}` with HTTP 200 (the
     crawl ledgers it as empty). Pinned: `api/fiche-document-9999.json`.
+  - Record 73 (Serrano, *De la diferencia entre lo temporal y lo eterno*,
+    Loreto 1705, Guaraní), retrieved 2026-12-25: `api/fiche-document-73.json`,
+    `api/fiche-auteur-73.json`, `api/extraits-73.json`, whole. Its segments
+    answer `{"data":[]}` (the crawl ledgers it empty), and its catalogue
+    record is not JSON: `su_titre_complet` opens on a bare quotation mark,
+    `""Alegoría del jaguarete y del mba'e mymba miri", in DE LA …"`. The
+    pin for the adapter's narrow quote repair and for "one record's broken
+    body never aborts the crawl".
   - `script/search.php` — the site's query interface, not a delivery of
     records; not taken.
   - A record whose segments carry text in neither the paleography nor the
