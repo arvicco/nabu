@@ -490,5 +490,27 @@ module Store
       assert_equal [1, 1], [cached.passages_indexed, cached.skipped_licence]
       assert_empty lemmas_of("urn:d:1:1").all
     end
+
+    # The live file before the full rebuild: a licensed lane projected
+    # there by code that predated the licence rule left unnamed rows. A
+    # re-projection on that old-shape table never removes them — the
+    # passage reads covered and is skipped whole, as every covered passage.
+    def test_an_old_shape_table_keeps_the_licensed_rows_already_projected
+      sedra!
+      seed_syriac
+      OldLemmaShape.downgrade!(@fulltext)
+      passage_id = @catalog[:passages].where(urn: "urn:d:1:1").get(:id)
+      lemmas.insert(lemma_folded: "ܡܠܟܐ", lemma_raw: "ܡܠܟܐ", passage_id: passage_id, language: "syc",
+                    surface_forms: "ܘܡܠܟܐ", tier: "silver")
+      shelve_licensed(urn: "urn:d:1:1", tokens: [%w[ܘܡܠܟܐ ܡܠܟܐ X]])
+      cache = Nabu::Store::SilverLemmaCache.new(path: File.join(@tmpdir, "cache.sqlite3"))
+      cache.build!(shelf: @shelf)
+
+      [apply!, Nabu::Store::SilverLemmaIndexer.apply_cached!(catalog: @catalog, fulltext: @fulltext, cache: cache)]
+        .each do |result|
+          assert_equal [0, 1, 0], [result.passages_indexed, result.skipped_covered, result.skipped_licence]
+          assert_equal %w[ܡܠܟܐ], lemmas_of("urn:d:1:1").select_map(:lemma_raw), "the live row stays"
+        end
+    end
   end
 end

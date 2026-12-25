@@ -54,8 +54,11 @@ module Nabu
       BATCH = 1_000
 
       # Licensed workers → the catalog source whose release they read
-      # (script/sedra_lemma_worker.rb announces worker "sedra").
-      ASSERTING_SOURCES = { "sedra" => "sedra" }.freeze
+      # (script/sedra_lemma_worker.rb announces worker "sedra", SEDRA's nc;
+      # script/actib_lemma_worker.rb worker "actib", ACTib's attribution —
+      # its tags are what the Classical Tibetan lane lays on the open Derge
+      # Kangyur).
+      ASSERTING_SOURCES = { "sedra" => "sedra", "actib" => "actib" }.freeze
 
       # The confirmation dictionary per language lane (see class note).
       DICTIONARY_SLUGS = { "lat" => %w[lewis-short] }.freeze

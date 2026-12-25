@@ -406,16 +406,25 @@ class LemmaEnrichTest < Minitest::Test
     assert_includes first.tokens, ["རྒྱ་གར་", "རྒྱ་གར", "n.prop"]
   end
 
+  # The ACTib records carry ACTib's class (attribution), stricter than the
+  # open Kangyur's, so every row names the held actib source as the one
+  # that asserted it — the same mechanism as the SEDRA lane.
   def test_the_xct_lane_projects_lemmas_without_a_final_tsheg
+    actib = Nabu::Store::Source.create(slug: "actib", name: "ACTib", adapter_class: "TestAdapter",
+                                       license_class: "attribution")
     rows = kangyur_passages
     Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
     xct_enricher.run!
 
     result = Nabu::Store::SilverLemmaIndexer.apply!(catalog: @catalog, fulltext: @fulltext, shelf: @shelf.lane("xct"))
     assert_equal 13, result.passages_indexed
+    assert_equal 0, result.skipped_licence
     lemmas = @fulltext[Nabu::Store::Indexer::LEMMA_TABLE].where(passage_id: rows.first.id).select_map(:lemma_raw)
     assert_includes lemmas, "རྒྱ་གར"
     assert_includes lemmas, "དུ་√case"
     refute(lemmas.any? { |lemma| lemma.end_with?("་") })
+    silver = @fulltext[Nabu::Store::Indexer::LEMMA_TABLE].where(tier: "silver", language: "xct")
+    layer_ids = silver.distinct.select_map(:layer_source_id)
+    assert_equal [actib.id], layer_ids
   end
 end
