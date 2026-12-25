@@ -207,10 +207,10 @@ class VedicProseCorpusTest < Minitest::Test
 
   # -- registry ---------------------------------------------------------------------
 
-  def test_registry_row_carries_the_posture
+  def test_registry_row_is_wired_and_carries_the_posture
     entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))["vedic-prose-corpus"]
     refute_nil entry
-    refute entry.wired, "wired only after the verified first sync"
+    assert entry.wired, "wired after the verified first sync"
     assert_equal "silver", entry.lemma_tier
     assert entry.translations
     assert_equal "nc", entry.manifest.license_class

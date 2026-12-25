@@ -142,10 +142,10 @@ class OedtTest < Minitest::Test
     end
   end
 
-  def test_registry_row
+  def test_registry_row_is_wired
     entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))["oedt"]
     refute_nil entry
-    refute entry.wired
+    assert entry.wired, "wired after the verified first sync"
     assert_equal "gold", entry.lemma_tier
     assert_equal "attribution", entry.manifest.license_class
     assert_match(/CC BY-SA 4\.0/, entry.manifest.license)
