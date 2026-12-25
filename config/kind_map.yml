@@ -7701,3 +7701,9 @@ sources:
       "annals": historiography/annals    # 1 — the Annals of the Cakchiquels, a year-count record
       "chronicles": historiography/chronicle  # 6 — the katun chronicles and Nakuk Pech's
       "drama": literary/drama            # 1 — the Güegüence, a comedy ballet
+  capitularia:        # upstream's own unit name for a capitulary (milestone unit="capitulare"),
+    #                   carried by every document: 262 edited capitularies and 152 manuscript
+    #                   witnesses, whose taken text is the capitularies they carry (dry parse 2026-12-25)
+    metadata: genre
+    map:
+      "capitulare": legal/law    # a royal decree in chapters: the Frankish kings' legislation

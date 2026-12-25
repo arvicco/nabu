@@ -1,0 +1,59 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Every file is a copy of the raw GitHub URL
+# of its path (repo/ stripped) on branch master; the edition file is a trim.
+source: capitularia
+adapter_test: null
+retrieved: '2026-12-25'
+files:
+- path: repo/capit/ldf/bk-nr-156.xml
+  url: https://raw.githubusercontent.com/cceh/capitularia/master/capit/ldf/bk-nr-156.xml
+  whole: true
+  trim: none
+- path: repo/capit/lists/mysql_list.xml
+  url: https://raw.githubusercontent.com/cceh/capitularia/master/capit/lists/mysql_list.xml
+  whole: true
+  trim: none
+- path: repo/capit/pre814/bk-nr-001.xml
+  url: https://raw.githubusercontent.com/cceh/capitularia/master/capit/pre814/bk-nr-001.xml
+  whole: true
+  trim: none
+- path: repo/capit/pre814/bk-nr-013.xml
+  url: https://raw.githubusercontent.com/cceh/capitularia/master/capit/pre814/bk-nr-013.xml
+  whole: true
+  trim: none
+- path: repo/capit/pre814/bk-nr-068.xml
+  url: https://raw.githubusercontent.com/cceh/capitularia/master/capit/pre814/bk-nr-068.xml
+  whole: true
+  trim: none
+- path: repo/capit/pre814/bk-nr-077.xml
+  url: https://raw.githubusercontent.com/cceh/capitularia/master/capit/pre814/bk-nr-077.xml
+  whole: true
+  trim: none
+- path: repo/capit/pre814/bk-nr-127.xml
+  url: https://raw.githubusercontent.com/cceh/capitularia/master/capit/pre814/bk-nr-127.xml
+  whole: true
+  trim: none
+- path: repo/mss/bamberg-sb-can-12.xml
+  url: https://raw.githubusercontent.com/cceh/capitularia/master/mss/bamberg-sb-can-12.xml
+  whole: true
+  trim: none
+- path: repo/mss/bk-textzeuge.xml
+  url: https://raw.githubusercontent.com/cceh/capitularia/master/mss/bk-textzeuge.xml
+  whole: false
+  trim: byte-verbatim line ranges (README.md) — six capitularies, one commented-out capitulary, the closing tags
+- path: repo/mss/montserrat-bdm-995.xml
+  url: https://raw.githubusercontent.com/cceh/capitularia/master/mss/montserrat-bdm-995.xml
+  whole: true
+  trim: none
+- path: repo/mss/paris-bn-lat-1458.xml
+  url: https://raw.githubusercontent.com/cceh/capitularia/master/mss/paris-bn-lat-1458.xml
+  whole: true
+  trim: none
+- path: repo/mss/paris-bn-lat-3851.xml
+  url: https://raw.githubusercontent.com/cceh/capitularia/master/mss/paris-bn-lat-3851.xml
+  whole: true
+  trim: none
+- path: repo/mss/vatikan-bav-reg-lat-1041.xml
+  url: https://raw.githubusercontent.com/cceh/capitularia/master/mss/vatikan-bav-reg-lat-1041.xml
+  whole: true
+  trim: none

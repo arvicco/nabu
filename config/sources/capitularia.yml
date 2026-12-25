@@ -1,0 +1,21 @@
+capitularia:   # 02-sources row 951
+  adapter: Nabu::Adapters::Capitularia
+  adopted: "2026-12-25"
+  axes: [classical, romance]   # medieval Latin: the continuum's Latin side (the openmgh precedent)
+  wired: false
+  # EXPECT (dry parse of the tree at master, 2026-12-25): 414 documents /
+  # 18,645 passages — 262 edited capitularies (the Boretius–Krause text,
+  # 6,041 chapters and rubrics) and 152 manuscript witnesses (12,604
+  # transcribed chapters and rubrics); 536 files skipped by rule (191
+  # manuscript descriptions without a transcription, 342 register pages, 3
+  # register lists), 0 unrecognized. Sparse clone of mss/*.xml and
+  # capit/*/*.xml, 689 files, about 27 MB. Eyeball nabu show
+  # urn:nabu:capitularia:bk-nr-077 and urn:nabu:capitularia:bamberg-sb-can-12;
+  # probe nabu search "Enuntiante fama quod actum fuerit" (→ …:bk-nr-001:1).
+  sync_policy: manual   # an edition in progress, revised in place
+  # Capitularia (github.com/cceh/capitularia; capitularia.uni-koeln.de): the
+  # Frankish capitularies as the Boretius–Krause text and as the project's
+  # transcriptions of their manuscripts, with Mordek's descriptions.
+  # LICENCE: every file's availability "frei zugänglich und
+  # nicht-kommerziell" → nc (the site notice states CC BY-SA 4.0; the
+  # in-file statement governs the files).

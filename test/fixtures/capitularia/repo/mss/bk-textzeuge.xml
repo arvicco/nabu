@@ -1,0 +1,501 @@
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+
+        <teiHeader>
+                <fileDesc>
+                        <titleStmt>
+                                <title type="main" xml:lang="ger">Boretius Krause
+                                        Superstruktur</title>
+                        </titleStmt>
+                        <publicationStmt>
+                                <p/>
+                        </publicationStmt>
+                        <sourceDesc>
+                                <p/>
+                        </sourceDesc>
+                </fileDesc>
+
+                <encodingDesc>
+                        <editorialDecl>
+                                <p>Auszeichnungsregeln:</p>
+                                <p>Allgemeines: Der Text aus der BK-Edition wird ausgezeichnet mit
+                                        ab's, die mit einer xml:id versehen werden und entweder ein
+                                        @type="meta-text" (für Überschriften, Rubriken) oder
+                                        @type="text" (für den Text der einzelnen Kapitel) erhalten.
+                                        Zusätzlich wird mit @corresp auf die BK-Edition
+                                        verwiesen.</p>
+                                <p>Kapitularien: Der Anfang eines neuen Kapitulars wird jeweils
+                                        markiert mit einem milestone n="BK.[Nr.]"
+                                        unit="capitulare".</p>
+                                <p>Überschrift eines Kapitulars: bkab
+                                        xml:id="BK_TXT.[Nr.]_inscriptio"
+                                        corresp="BK.[Nr.]_inscriptio" type="meta-text". Bei mehreren
+                                        Überschriften ergänzen um "_inscriptio_1", "_inscriptio_2"
+                                        etc.</p>
+                                <p>Überschrift eines Kapitels: ab
+                                        xml:id="BK_TXT.[Nr.]_[Kapitelnr.]_inscriptio"
+                                        corresp="BK.[Nr.]_[Kapitelnr.]_inscriptio"
+                                        type="meta-text".</p>
+                                <p>Text eines Kapitels: ab xml:id="BK_TXT.[Nr.]_[Kapitelnr.]"
+                                        corresp="BK.[Nr.]_[Kapitelnr.]" type="text".</p>
+                                <p>Ist der Text eines Kapitulars nicht in Kapitel eingeteilt, dann
+                                        wird der gesamte Textblock mit ab xml:id="BK_TXT.[Nr.]"
+                                        corresp="BK.[Nr.]" type="text" ausgezeichnet.</p>
+                                <p>Hat ein Textteil/Abschnitt eines ansonsten durchnummerierten
+                                        Kapitulars keine Kapitelnummer - i.d.R. Einleitungen oder
+                                        Schlussworte - , lautet die Benennung ab
+                                        xml:id="BK_TXT.[Nr.]_prolog" (wenn er am Anfang steht) bzw.
+                                        "_epilog" (wenn er am Ende steht). - Präzedenzfall für ein
+                                        Kapitular, das sowohl einen Epilog für einen Unterabschnitt
+                                        hat wie auch einen Epilog zum Gesamtkapitular: BK 205
+                                        (BK.205_a_epilog und BK.205_epilog).</p>
+                                <p>Bei Boretius in zwei verschiedenen Textfassungen edierte
+                                        Kapitularien/Abschnitte erhalten den Benennungszusatz "_A",
+                                        "_B" etc.; separate (etwa durch Trennstrich abgetrennte)
+                                        Abschnitte, z.Tl. mit neu einsetzender Zählung, werden mit
+                                        dem Zusatz "_a", "_b" etc. benannt (z.B. die Admonitiones
+                                        oder Adnuntiationes in den Kapitularien Karls des
+                                        Kahlen).</p>
+                                <p>Präzendenzfall BK 258: Ab c. 6 ist der Editionstext in eine A-
+                                        und B-Fassung unterteilt; wir haben hier wie bei BK 20 a/b
+                                        zwei komplette A/B-Fassungen mit allen Kapiteln hergestellt.
+                                </p>
+                        </editorialDecl>
+                        <!-- ah: Bis BK 45 alles eingetragen -->
+                        <!-- bm: Um aus dieser Datei die neue Superstruktur zu generieren, folgendes umwandeln:
+           a) xml:id: "_TXT" löschen b) corresps löschen d) vor jedes Kapitular/Kapitel, wo noch nicht
+           vorhanden, ein leeres meta-text-Element mit der Erweiterung "_inscriptio" hinzufügen
+           c) Capitulationes hinzufügen -->
+                </encodingDesc>
+        </teiHeader>
+
+        <text>
+                <body>
+                        <milestone n="BK.1" unit="capitulare"/>
+                        <ab xml:id="BK_TXT.1_prolog" corresp="BK.1_prolog" type="text">Dominis
+                                sanctis et apostolica sede dignissimis episcopis Chlothovechus
+                                rex.</ab>
+                        <ab xml:id="BK_TXT.1" corresp="BK.1" type="text">Enuntiante fama quod actum
+                                fuerit vel praeceptum omni exercitui nostro, priusquam in patria
+                                Gotorum ingrederemur, beatitudini vestrae praeterire non potuit. In
+                                primo quoque de ministerio ecclesiarum omnium praecepimus, ut nullus
+                                ad subripiendum in aliquo conaretur, neque de sanctimunialibus neque
+                                de viduis que se in religione domini devotas esse probarentur;
+                                simili condicione et de clericis vel filiis supradictorum, tam
+                                clericorum quam viduarum, qui cum illis in domu ipsorum consistere
+                                videbantur; idem et de servis ecclesiarum, quos de ecclesiis tractos
+                                per episcoporum sacramenta constiterit, praeceptum est observare, ut
+                                nullus ex ipsis aliqua violentia vel damnum pateretur. Quod ita ad
+                                integrum agnuscendum, ut ex his supradictis si aliquis vim
+                                captivitatis pertulisset, sive in ecclesiis sive extra ecclesia,
+                                omnino sine aliqua dilatione reddendos esse praecipiamus. De
+                                caeteris quidem captivis laicis qui extra pace sunt captivati et
+                                fuerint adprobati, apostolia cui volueritis arbitrii vestri est non
+                                negandum. Nam de his qui in pace nostra tam clerici quam laici
+                                subrepti fuissent, si veraciter agnoscitis vestras epistulas de
+                                anulo vestro infra signatas, sic ad nos omnimodis dirigantur et a
+                                parte nostra praeceptionem latam noveritis esse firmandam. Sic tamen
+                                populus noster petit, ut, cuicumque epistulas vestras praestare
+                                fueritis dignati, cum sacramentum per Deum et benedictione vestra
+                                dicere non tardetis, rem istam quae poscitur veram esse: quia
+                                multorum varietates vel falsitates inventae sunt ut conpraehendatur,
+                                sicut scriptum est: 'Perit iustus cum impio'. Orate pro me, domini
+                                sancti et apostolica sede dignissimi papae.</ab>
+                        <milestone n="BK.13" unit="capitulare"/>
+                        <ab xml:id="BK_TXT.13_1_inscriptio" corresp="BK.13_1_inscriptio"
+                                type="meta-text">Capitulo primo. De incestis. </ab>
+                        <ab xml:id="BK_TXT.13_1" corresp="BK.13_1" type="text">Si homo incestum
+                                commiserit de istis causis, de Deo sacrata, aut commatre sua, aut
+                                cum matrina sua spiritali de fonte et confirmatione episcopi, aut
+                                cum matre et filia, aut cum duabus sororibus, aut cum fratris filia
+                                aut sororis filia, aut nepta, aut cum consobrina atque subrina, aut
+                                cum amita vel matertera: de istis capitulis pecuniam suam perdat, si
+                                habet; et si emendare se noluerit, nullus eum recipiat nec cibum ei
+                                donet. Et si fecerit, LX solidos domno regi componat, usque dum se
+                                ipse homo correxerit. Et si pecuniam non habet, si liber est,
+                                mittatur in carcere usque ad satisfactionem. Si servus aut libertus
+                                est, vapuletur plagis multis; et si dominus suus permiserit eum
+                                amplius in tale scelus cadere, ipsos LX solidos domno rege
+                                componat.</ab>
+                        <ab type="meta-text" corresp="BK.13_2_inscriptio"
+                                xml:id="BK_TXT.13_2_inscriptio">2.</ab>
+                        <ab xml:id="BK_TXT.13_2" corresp="BK.13_2" type="text">De ecclesiasticis
+                                vero, si bona persona fuerit, perdat honorem suum; minores vero
+                                vapulentur aut in carcerem recludantur.</ab>
+                        <ab type="meta-text" corresp="BK.13_3_inscriptio"
+                                xml:id="BK_TXT.13_3_inscriptio">3.</ab>
+                        <ab xml:id="BK_TXT.13_3" corresp="BK.13_3" type="text">De presbyteris et
+                                clericis sic ordinamus, ut archidiaconus episcopi eos ad synodum
+                                commoneat una cum comite. Et si quis contempserit, comes eum
+                                distringere faciat, ut ipse presbyter aut defensor suus LX solidos
+                                componat, et ad synodum eat. Et episcopus ipsum presbyterum a,ut
+                                clericum iuxta canonicam auctoritatem deiudicare faciat. Solidi vero
+                                LX de ipsa causa in sacello regis veniant. Etsi aliquis per
+                                violentiam presbyterum aut clericum aut incestuosum contradixerit,
+                                tunc comes ipsam personam per fideiussores positam ante regem faciat
+                                una cum misso episcopi venire; et domnus rex distringat, ut ceteri
+                                emendentur.</ab>
+                        <ab type="meta-text" corresp="BK.13_4_inscriptio"
+                                xml:id="BK_TXT.13_4_inscriptio">4.</ab>
+                        <ab xml:id="BK_TXT.13_4" corresp="BK.13_4" type="text">De theloneis vero sic
+                                ordinamus, ut nullus de victualia et carralia, quod absque negotio
+                                est, theloneum praehendat; de saumis similiter, ubicumque vadunt. Et
+                                de peregrinos similiter constituimus qui propter Deum ad Romam vel
+                                alicubi vadunt, ut ipsos per nullam occasionem ad pontes vel ad
+                                exclusas aut navigio non deteneatis, nec propter scrippa sua ullo
+                                peregrino calumpniam faciatis, nec ullum theloneum eis tollatis. Et
+                                si aliquis hoc fecerit, qualiscumque homo hoc comprobaverit, de LX
+                                solidis triginta illi concedimus, et illi alii in sacello regis
+                                veniant.</ab>
+                        <ab type="meta-text" corresp="BK.13_5_inscriptio"
+                                xml:id="BK_TXT.13_5_inscriptio">5.</ab>
+                        <ab xml:id="BK_TXT.13_5" corresp="BK.13_5" type="text">De moneta
+                                constituimus, ut amplius non habeat in libra pensante nisi XXII
+                                solidos, et de ipsis XXII solidis monetarius accipiat solidum I, et
+                                illos alios domino cuius sunt reddat.</ab>
+                        <ab type="meta-text" corresp="BK.13_6_inscriptio"
+                                xml:id="BK_TXT.13_6_inscriptio">6.</ab>
+                        <ab xml:id="BK_TXT.13_6" corresp="BK.13_6" type="text">Ut emunitates
+                                conservatae sint.</ab>
+                        <ab type="meta-text" corresp="BK.13_7_inscriptio"
+                                xml:id="BK_TXT.13_7_inscriptio">7.</ab>
+                        <ab xml:id="BK_TXT.13_7" corresp="BK.13_7" type="text">De iusticia facienda.
+                                Ut omnes iusticiam faciant, tam publici quam ecclesiastici. Et si
+                                aliquis homo ad palacium venerit pro causa sua, et antea ad illum
+                                comitem non innotuerit in mallo ante racemburgiis, aut de causa sua
+                                ante comite in mallo fuit ante racemburgiis, et hoc sustinere
+                                noluerit quod ipsi ei legitime iudicaverint: si pro ipsis causis ad
+                                palacium venerit, vapuletur; et si maior persona fuerit, in regis
+                                arbitrium erit. Et si reclamaverit quod legem ei non iudicassent,
+                                tunc licenciam habeat ad palacium venire pro ipsa causa. Et si ipsos
+                                convincere potuerit quod legem ei non iudicassent, secundum legem
+                                contra ipsum emendare faciat. Et si comes vel racemburgii eum
+                                convincere potuerint quod legem ei iudicassent, et ipse hoc recipere
+                                noluerit, hoc contra ipsos emendare faciat. Similiter de
+                                ecclesiasticis, si ad palatium venerint de eorum causa sibi
+                                reclamare super eorum seniore, vapulentur, nisi senior suus pro sua
+                                causa transmiserit.</ab>
+                        <milestone n="BK.68" unit="capitulare"/>
+                        <ab xml:id="BK_TXT.68_inscriptio" corresp="BK.68_inscriptio"
+                                type="meta-text">Capitula quae ad legem Baivariorum domnus Karolus
+                                serenissimus imperator addere iussit, ut bannum ipsius quislibet
+                                inruperit conponere debeat.</ab>
+                        <ab xml:id="BK_TXT.68_1" corresp="BK.68_1" type="text">Ut aecclesia, viduae,
+                                orfani vel minus potentes pacem rectam habeant; et ubicunque fuerit
+                                infractum. sexaginta solidis conponatur.</ab>
+                        <ab type="meta-text" corresp="BK.68_2_inscriptio"
+                                xml:id="BK_TXT.68_2_inscriptio">2.</ab>
+                        <ab xml:id="BK_TXT.68_2" corresp="BK.68_2" type="text">Ut raptum vel vim per
+                                collecta hominum et incendia infra patriam nemo facere praesumat; et
+                                qui hoc commiserit, sexaginta solidos in bannum nostrum
+                                conponat.</ab>
+                        <ab type="meta-text" corresp="BK.68_3_inscriptio"
+                                xml:id="BK_TXT.68_3_inscriptio">3.</ab>
+                        <ab xml:id="BK_TXT.68_3" corresp="BK.68_3" type="text">Similiter et qui
+                                iussionem regiam in hoste bannitus inruperit. Haec octo capitula in
+                                assiduitate; reliqua autem reservata sunt regibus, ut ipsi
+                                potestatem habeant nominativae demandare, unde exire debent.</ab>
+                        <ab type="meta-text" corresp="BK.68_4_inscriptio"
+                                xml:id="BK_TXT.68_4_inscriptio">4.</ab>
+                        <ab xml:id="BK_TXT.68_4" corresp="BK.68_4" type="text">De denarialibus, ut
+                                si quis eos occiderit regi conponantur.</ab>
+                        <ab type="meta-text" corresp="BK.68_5_inscriptio"
+                                xml:id="BK_TXT.68_5_inscriptio">5.</ab>
+                        <ab xml:id="BK_TXT.68_5" corresp="BK.68_5" type="text">Similiter de his qui
+                                per cartam in ecclesia iuxta altare dimissi sunt liberi, cum
+                                quadraginta solidis regi conponantur.</ab>
+                        <ab type="meta-text" corresp="BK.68_6_inscriptio"
+                                xml:id="BK_TXT.68_6_inscriptio">6.</ab>
+                        <ab xml:id="BK_TXT.68_6" corresp="BK.68_6" type="text">Hi vero qui per
+                                cartam ingenuitatis dimissi sunt liberi, ubi nullum patrocinium et
+                                defensionem non elegerint, similiter regi conponantur quadraginta
+                                solidis.</ab>
+                        <ab type="meta-text" corresp="BK.68_7_inscriptio"
+                                xml:id="BK_TXT.68_7_inscriptio">7.</ab>
+                        <ab xml:id="BK_TXT.68_7" corresp="BK.68_7" type="text">Ut clericum nemo
+                                recipere audeat sine consensu episcopi sui; et si eum aliquis
+                                acceptum habet, quando licentia ipsius episcopi fuerit, aliter non
+                                faciat nisi eum eius praesentiae perserutandum si dignus fuerit
+                                deducatur.</ab>
+                        <milestone n="BK.77" unit="capitulare"/>
+                        <ab xml:id="BK_TXT.77_prolog" corresp="BK.77_prolog" type="text"> Karolus
+                                serenissimus imperator augustus, a Deo coronatus, magnus et
+                                pacificus, cum episcopis, abbatibus, comitibus, ducibus omnibusque
+                                fidelibus christianae ecclesiae cum consensu consilioque constituit
+                                ex lege Salica, Romana atque Gombata capitula ista in palatio Aquis,
+                                ut unusquisque fidelis iustitias ita faceret: qui et ipse manu
+                                propria firmavit capitula ista, ut omnes fideles manu roborare
+                                studuissent.</ab>
+                        <ab xml:id="BK_TXT.77_1_inscriptio" corresp="BK.77_1_inscriptio"
+                                type="meta-text">1.</ab>
+                        <ab xml:id="BK_TXT.77_1" corresp="BK.77_1" type="text">Ut episcopi
+                                circumeant parrochias sibi commissas et ibi inquirendi studium
+                                habeant de incestu, de patricidiis, fratricidiis, adulteriis,
+                                cenodoxiis et alia mala quae contraria sunt Deo, quae in sacris
+                                scripturis leguntur quae christiani devitare debent. Et infra
+                                illorum parrochias ecclesiae, cui necesse est, emendandi curam
+                                habeant; similiter nostras a nobis in beneficio datas quam et
+                                aliorum, ubi reliquiae praeesse videntur. Et ut monachi per verbum
+                                episcopi et per regimen abbatis et per bona illorum exempla
+                                regulariter vivant, prout loca locata sunt. Et ut praepositus et hi
+                                qui foras monasteria sunt, ne venatores habeant; quia iam frequenter
+                                iussimus, ne monachi foras monasterio habitassent.</ab>
+                        <ab xml:id="BK_TXT.77_2_inscriptio" corresp="BK.77_2_inscriptio"
+                                type="meta-text">2.</ab>
+                        <ab xml:id="BK_TXT.77_2" corresp="BK.77_2" type="text">Ut ecclesiae, viduae,
+                                pupilli per bannum regis pacem habeant. Sin aliter, in praesentia
+                                nostra hoc veniat, si fieri potest; sin autem, missi nostri
+                                investigent illud quomodo gestum sit.</ab>
+                        <ab xml:id="BK_TXT.77_3_inscriptio" corresp="BK.77_3_inscriptio"
+                                type="meta-text">3.</ab>
+                        <ab xml:id="BK_TXT.77_3" corresp="BK.77_3" type="text">Ut iumenta pacem
+                                habeant similiter per bannum regis.</ab>
+                        <ab xml:id="BK_TXT.77_4_inscriptio" corresp="BK.77_4_inscriptio"
+                                type="meta-text">4.</ab>
+                        <ab xml:id="BK_TXT.77_4" corresp="BK.77_4" type="text">Ut hi qui beneficium
+                                nostrum habent bene illud inmeliorare in omni re studeant; et ut
+                                missi nostri hoc sciant.</ab>
+                        <ab xml:id="BK_TXT.77_5_inscriptio" corresp="BK.77_5_inscriptio"
+                                type="meta-text">5.</ab>
+                        <ab xml:id="BK_TXT.77_5" corresp="BK.77_5" type="text">Ut vicarii nostri vel
+                                centenarii a servo regis mancipia ne emant. Et ut ipsi vicarii de
+                                hereditate, foris heredibus si extiterit, ad opus nostrum
+                                recipiatur, ne illud fraudetur.</ab>
+                        <ab xml:id="BK_TXT.77_6_inscriptio" corresp="BK.77_6_inscriptio"
+                                type="meta-text">6.</ab>
+                        <ab xml:id="BK_TXT.77_6" corresp="BK.77_6" type="text">De his qui a
+                                litterarum conscriptione ingenui fuerint, si sine traditione mortui
+                                fuerint, hereditas eorum ad opus nostrum recipiatur; nec comis nec
+                                vicarius illud sibi societ, sed ad opus nostrum revocetur. Similiter
+                                volumus ut banni nostri de illis unde censa exigunt, ut ipsa censa
+                                ad nostrum opus vel ubi nos iubemus veniant.</ab>
+                        <ab xml:id="BK_TXT.77_7_inscriptio" corresp="BK.77_7_inscriptio"
+                                type="meta-text">7.</ab>
+                        <ab xml:id="BK_TXT.77_7" corresp="BK.77_7" type="text">De hereditate inter
+                                heredes, si contentiose egerint, et rex missum suum ad illam
+                                divisionem transmiserit, decimum mancipium et decimam virgam
+                                hereditatis fisco regis detur.</ab>
+                        <ab xml:id="BK_TXT.77_8_inscriptio" corresp="BK.77_8_inscriptio"
+                                type="meta-text">8.</ab>
+                        <ab xml:id="BK_TXT.77_8" corresp="BK.77_8" type="text">Ut vicarii luparios
+                                habeant, unusquisque in suo ministerio duos; et ipse de hoste
+                                pergendi et de placito comitis vel vicarii ne custodiat, nisi clamor
+                                super eum eveniat. Et ipsi certare studeant de hoc ut profectum
+                                exinde habeant, et ipsae pelles luporum ad nostrum opus dentur. Et
+                                unusquisque de his qui in illo ministerio placitum custodiunt dentur
+                                eis modium unum de annona.</ab>
+                        <ab xml:id="BK_TXT.77_9_inscriptio" corresp="BK.77_9_inscriptio"
+                                type="meta-text">9.</ab>
+                        <ab xml:id="BK_TXT.77_9" corresp="BK.77_9" type="text">De hoste pergendi, ut
+                                comiti in suo comitatu per bannum unumquemque hominem per sexaginta
+                                solidos in hostem pergere bannire studeat, ut ad placitum
+                                denuntiatum ad illum locum ubi iubetur veniant Et ipse comis
+                                praevideat quomodo sint parati, id est lanceam, scutum et arcum cum
+                                duas cordas, sagittas duodecim. De his uterque habeant Et episcopi,
+                                comites, abbates hos homines habeant qui hoc bene praevideant et ad
+                                diem denuntiati placiti veniant et ibi ostendant quomodo sint
+                                parati. Habeant loricas vel galeas et temporalem hostem, id est
+                                aestivo tempore.</ab>
+                        <ab xml:id="BK_TXT.77_10_inscriptio" corresp="BK.77_10_inscriptio"
+                                type="meta-text">10.</ab>
+                        <ab xml:id="BK_TXT.77_10" corresp="BK.77_10" type="text">Ut regis spensa in
+                                carra ducatur, simul episcoporum, comitum, abbatum et optimatum
+                                regis: farinam, vinum, baccones et victum abundanter, molas,
+                                dolatorias, secures, taretros, fundibulas, et illos homines qui
+                                exinde bene sciant iactare. Et marscalci regis adducant eis petras
+                                in saumas viginti, si opus est. Et unusquisque hostiliter sit
+                                paratus, et omnia utensilia sufficienter habeant. Et unusquisque
+                                comis duas partes de herba in suo comitatu defendat ad opus illius
+                                hostis, et habeat pontes bonos, naves bonas.</ab>
+                        <ab xml:id="BK_TXT.77_11_inscriptio" corresp="BK.77_11_inscriptio"
+                                type="meta-text">11.</ab>
+                        <ab xml:id="BK_TXT.77_11" corresp="BK.77_11" type="text">Ut comites,
+                                unusquisque in suo comitatu, carcerem habeant; et iudices atque
+                                vicarii patibulos habeant.</ab>
+                        <ab xml:id="BK_TXT.77_12_inscriptio" corresp="BK.77_12_inscriptio"
+                                type="meta-text">12.</ab>
+                        <ab xml:id="BK_TXT.77_12" corresp="BK.77_12" type="text">Ut homines boni
+                                generis, qui infra comitatum inique vel iniuste agunt, in praesentia
+                                regis ducantur; et rex super eos districtionem faciat carcerandi,
+                                exiliandi usque ad emendationem illorum.</ab>
+                        <ab xml:id="BK_TXT.77_13_inscriptio" corresp="BK.77_13_inscriptio"
+                                type="meta-text">13.</ab>
+                        <ab xml:id="BK_TXT.77_13" corresp="BK.77_13" type="text">Ut vicarii munera
+                                ne accipiant pro illos latrones, qui ante comite iudicati fuerint ad
+                                mortem; quod si hoc perpetraverint, tale iudicium sustineant, sicut
+                                et latro iudicatus fuit; quia postquam scabini eum diiudicaverint,
+                                non est licentia comitis vel vicarii ei vitam concedere. Sed si
+                                bannus ei iudicatus fuerit, et banno peracto, stet in eo interim,
+                                usquedum comiti et eo qui clamorem vel causam ad eum habuit, et tunc
+                                sit foris banno.</ab>
+                        <ab xml:id="BK_TXT.77_14_inscriptio" corresp="BK.77_14_inscriptio"
+                                type="meta-text">14.</ab>
+                        <ab xml:id="BK_TXT.77_14" corresp="BK.77_14" type="text">Ut episcopi et
+                                abbates advocatos habeant, et ipsi habeant in illo comitata propriam
+                                hereditatem; et ut ipsi recti et boni sint et habeant voluntatem
+                                recte et iuste causas perficere.</ab>
+                        <ab xml:id="BK_TXT.77_15_inscriptio" corresp="BK.77_15_inscriptio"
+                                type="meta-text">15.</ab>
+                        <ab xml:id="BK_TXT.77_15" corresp="BK.77_15" type="text">Ut vicarii eos qui
+                                pro furto se in servitio tradere cupiunt non consentiant, sed
+                                secundum iustum iudicium terminetur.</ab>
+                        <ab xml:id="BK_TXT.77_16_inscriptio" corresp="BK.77_16_inscriptio"
+                                type="meta-text">16.</ab>
+                        <ab xml:id="BK_TXT.77_16" corresp="BK.77_16" type="text">Quod nullus
+                                seniorem suum dimittat postquam ab eo acciperit valente solido uno,
+                                excepto si eum vult occidere aut cum baculo caedere vel uxorem aut
+                                filiam maculare seu hereditatem ei tollere.</ab>
+                        <ab xml:id="BK_TXT.77_17_inscriptio" corresp="BK.77_17_inscriptio"
+                                type="meta-text">17.</ab>
+                        <ab xml:id="BK_TXT.77_17" corresp="BK.77_17" type="text">Quod nullus in
+                                hoste baculum habeat sed arcum.</ab>
+                        <ab xml:id="BK_TXT.77_18_inscriptio" corresp="BK.77_18_inscriptio"
+                                type="meta-text">18.</ab>
+                        <ab xml:id="BK_TXT.77_18" corresp="BK.77_18" type="text">De forestis, ut
+                                forestarii bene illas defendant, simul et custodiant bestias et
+                                pisces. Et si rex alicui intus foreste feramen unum aut magis
+                                dederit, amplius ne prendat quam illi datum sit.</ab>
+                        <ab xml:id="BK_TXT.77_19_inscriptio" corresp="BK.77_19_inscriptio"
+                                type="meta-text">19.</ab>
+                        <ab xml:id="BK_TXT.77_19" corresp="BK.77_19" type="text">Ut vilicus bonus,
+                                sapiens et prudens in opus nostrum eligatur, qui sciat rationem
+                                misso nostro reddere et servitium perficere, prout loca locata sunt,
+                                aedificia emendent, nutriant porcos, iumenta, animalia, ortos, apes,
+                                aucas, pullos, vivaria cum pisces, vennas, molina, stirpes, terram
+                                aratoriam studeant femare; in forestis mansum regale, et ibi vivaria
+                                cum pisces, et homines ibi maneant. Et plantent vineas, faciant
+                                pomaria, et ubicumque inveniunt utiles homines, detur illis silva ad
+                                stirpandum, ut nostrum servitium inmelioretur. Et ut feminae
+                                nostrae, quae ad opus nostrum sunt servientes, habeant ex partibus
+                                nostris lanam et linum, et faciant sarciles et camisiles, et
+                                perveniant ad cameram nostram per rationem per vilicis nostris aut a
+                                missis eius a se transmissis.</ab>
+                        <ab xml:id="BK_TXT.77_20_inscriptio" corresp="BK.77_20_inscriptio"
+                                type="meta-text">20.</ab>
+                        <ab xml:id="BK_TXT.77_20" corresp="BK.77_20" type="text">Et si quis de
+                                fidelibus nostris contra adversarium suum pugnam aut aliquod
+                                certamen agere voluit, et convocavit ad se aliquem de conparis suis
+                                ut ei adiutorium praebuisset, et ille noluit et exinde neglegens
+                                permansit, ipsum beneficium quod habuit auferatur ab eo et detur ei
+                                qui in stabilitate et fidelitate sua permansit.</ab>
+                        <milestone n="BK.127" unit="capitulare"/>
+                        <ab xml:id="BK_TXT.127_prolog" corresp="BK.127_prolog" type="text"> In Dei
+                                nomine. Rihcolfus misericordia Dei archiepiscopus Eginoni episcopo
+                                salutem. </ab>
+                        <ab xml:id="BK_TXT.127" corresp="BK.127" type="text"> Notum sit fraternitati
+                                tuae, quia domnus imperator nos admonuit, sicut sepius in conventu
+                                conciliorum...., ut omni tempore Dei omnipotentis misericordiam
+                                humiliter depraecare debeamus pro communi salute quandocumque
+                                necessitas conpellit, ut unusquisque per suam parrochiam triduanum
+                                ieiunium fecissent et rogassent Deum omnipotentem, ut omnibus suis
+                                fidelibus christianis dedisset suam gratiam et sanitatem corporis et
+                                animae, et ut ab omnibus tribulationibus quae pro peccatis nostris
+                                assidue crescunt et... tam in hominibus quamque et in animalibus, in
+                                omnibus nobis adiuvasset. Ideoque nostra parvitas... iussionem domni
+                                imperatoris.. ut V. Idus Decembres, IV. Idus et III. Idus, quod
+                                evenit secunda feria... ut omnes, quos senectus vel infirmitas sive
+                                infantia non prohibet, ieiunent usque ad horam... abstineant se a
+                                carne et vino et a cervisa, milschida et medo; et si aliquis propter
+                                causam infirmitatis ...... unusquisque maiores donet in unoquoque
+                                die solidum unum, mediocres denarios sex, pauperes... secundum suam
+                                possibilitatem elimosinas faciant. Presbiteri vero unusquisque in
+                                illis tribus diebus... clerici et nonnanes qui psalmos sciunt, L
+                                psalmos in unoquoque die cantet, et cum c......... superius diximus
+                                ut Deus ....... </ab>
+                        <milestone n="BK.156" unit="capitulare"/>
+                        <ab xml:id="BK_TXT.156_1" corresp="BK.156_1" type="text">Qui sponsam alienam
+                                ipsa non consentiente rapuerit, licet cum ea concubuerit, reddat eam
+                                ei cuius sponsa est, et is ducat eam si velit, quia vim passa pocius
+                                quam violata videtur. Quodsi eam ducere noluerit, accipiat alteram
+                                feminam; tamen si et ipsa nubere voluerit, excepto raptore, cui
+                                voluerit alteri legitime copuletur, raptor vero adulterii crimine
+                                reus teneatur. Quodsi et ipsa consensit, similiter ut raptor a
+                                nuptiis in ulterius proibeatur; et is qui eam accepturus erat aliam
+                                quam voluerit accipiat.</ab>
+                        <ab type="meta-text" corresp="BK.156_2_inscriptio"
+                                xml:id="BK_TXT.156_2_inscriptio">2.</ab>
+                        <ab xml:id="BK_TXT.156_2" corresp="BK.156_2" type="text">Homo de statu suo
+                                pulsatus, si is qui eum pulsat ad convincendum illum procinctum
+                                habuerit, adhibeat sibi octo coniuratores legitimos ex ea parte unde
+                                pulsatur, sive illa paterna sive materna sit, et quatuor aliunde non
+                                minus legitimos, et iurando vindicet libertatem suam. Quodsi
+                                procinctus defuerit, adsumat undecumque XII liberos homines et
+                                iurando ingenuitatem suam defendat.</ab>
+                        <ab type="meta-text" corresp="BK.156_3_inscriptio"
+                                xml:id="BK_TXT.156_3_inscriptio">3.</ab>
+                        <ab xml:id="BK_TXT.156_3" corresp="BK.156_3" type="text">Omnis controversia
+                                coram centenario definiri potest, excepto redditione terrae et
+                                mancipiorum, quae nonnisi coram comite fieri potest.</ab>
+                        <!-- BK 171 auskommentieren! -->
+
+                        <!-- BK 171 <milestone n="BK.171" unit="capitulare"/>
+                                <ab xml:id="BK_TXT.171_prolog" corresp="BK.171_prolog"
+                                type="text">Anno incarnationis Domini nostri Iesu Christi DCCCXVII. Hludowicus
+                        serenissimus augustus, divina ordinante providentia, conventum fecit apud
+                        Aquis sedem regiam episcoporam, abbatum seu totius senatus Francorum; ubi
+                        inter ceteras dispositiones imperii statuit atque constitutum scribere
+                        fecit, quae monasteria in regno vel imperio suo dona et militiam facere
+                        possunt, quae sola dona sine militia, quae vero nec dona nec militiam sed
+                        solas orationes pro salute imperatoris vel filiorum eius et stabilitate
+                        imperii.</ab> <ab xml:id="BK_TXT.171_inscriptio_1" corresp="BK.171_inscriptio_1"
+                                type="meta-text">Haec sunt quae dona et militiam facere debent,
+                                numero XIIII.</ab> Monasterium sancti Benedicti. Monasterium
+                        Ferrarias. Monasterium Nigelli. Monasterium sanctae crucis. Monasterium
+                        Corbeia. Monasterium sanctae Marie Suessionis. Monasterium Stabulaus.
+                        Monasterium Flaviniacum. Monasterium sancti Eugendi. Monasterium Novalicium.
+                                <ab xml:id="BK_TXT.171_inscriptio_1.1"
+                                corresp="BK.171_inscriptio_1.1" type="meta-text">Ultra Rhenum.</ab>
+                        Monasterium sancti Nazarii. Monasterium Offunwilarii. In Bavaria.
+                        Monasterium Mananseo. Monasterium Tegerinseo. <ab
+                                xml:id="BK_TXT.171_inscriptio_2" corresp="BK.171_inscriptio_2"
+                                type="meta-text">Haec sunt quae tantum dona dare debent sine
+                                militia, numero XVI.</ab> Monasterium sancti Michaelis Maresci
+                        primi. Monasterium Balma. Monasterium sancti Sequani. Monasterium Natradis.
+                                <ab xml:id="BK_TXT.170_inscriptio_2.1"
+                                corresp="BK.170_inscriptio_2.1" type="meta-text">Ultra Rhenum.</ab>
+                        Monasterium Suarizaha. Monasterium sancti Bonifacii. Monasterium sancti
+                        Wigberti. <ab xml:id="BK_TXT.171_inscriptio_2.2"
+                                corresp="BK.171_inscriptio_2.2" type="meta-text">In Alamannia.</ab>
+                        Monasterium Elehenwanc. Monasterium Fiuhctinwanc. Monasterium Nazaruda.
+                        Monasterium Campita. <ab xml:id="BK_TXT.171_inscriptio_2.3"
+                                corresp="BK.171_inscriptio_2.3" type="meta-text">In Bavaria.</ab>
+                        Monasterium Altemburc. Monasterium Altahe. Monasterium Cremisa. Monasterium
+                        Mathaseo. Monasterium Buria. <ab xml:id="BK_TXT.171_inscriptio_3"
+                                corresp="BK.171_inscriptio_3" type="meta-text">Haec sunt quae nec
+                                dona nec militiam dare debent, sed solas orationes pro salute
+                                imperatoris vel filiorum eius et stabilitate imperii, numero
+                                XVIII.</ab> Monasterium Melaredum. Monasterium Fossatus. Monasterium
+                        Luda. Monasterium sancti Gregorii. Monasterium sancti Mauri. Monasterium
+                        Eborreheim. 'Monasterium Clinga. Monasterium Saviniciaco. Monasterium
+                        Crudatis. Monasterium Dusera. Monasterium Lorwim. <ab
+                                xml:id="BK_TXT.171_inscriptio_3.1" corresp="BK.171_inscriptio_3.1"
+                                type="meta-text">Ultra Rhenum.</ab> Monasterium Scewanc. Monasterium
+                        Sculturbura. <ab xml:id="BK_TXT.171_inscriptio_3.2"
+                                corresp="BK.171_inscriptio_3.2" type="meta-text">In Bavaria.</ab>
+                        Monasterium Berch. Monasterium Methema. Monasterium Sconenauva. Monasterium
+                        Moseburch. Monasterium Weizzenbrunno. <ab xml:id="BK_TXT.171_inscriptio_3.3"
+                                corresp="BK.171_inscriptio_3.3" type="meta-text">In Aquitania.</ab>
+                        Monasterium sancti Philiberti. Monasterium sancti Maxentii. Monasterium
+                        Carroffinii. Monasterium Brantosmurii. Monasterium sancti Savini.
+                        Monasterium sanctae crucis puellarum. Monasterium sanctae Mariae in
+                        Lemovicas. Monasterium Mastracurii. Monasterium Menadinii. Monasterium
+                        Magnilocum. Monasterium Conquas. Monasterium sancti Antonii. Monasterium
+                        Musciacum. <ab xml:id="BK_TXT.171_inscriptio_3.4"
+                                corresp="BK.171_inscriptio_3.4" type="meta-text">In Septimania.</ab>
+                        Monasterium sancti Aegidii in valle Flaviana. Monasterium Psalmodium.
+                        Monasterium Anianum. Monasterium sancti Tiberii. Monasterium Villamagna.
+                        Monasterium sancti Petri in Lunate. Monasterium Caunas. Monasterium
+                        Castrelli malasci. Monasterium sanctae Mariae Capariensis. Monasterium
+                        sanctae Mariae ad Orubionem. Monasterium sancti Laurentii. Monasterium
+                        sanctae Eugeniae. Monasterium sancti Hilarii. Monasterium Valle Asperii. <ab
+                                xml:id="BK_TXT.171_inscriptio_3.5" corresp="BK.171_inscriptio_3.5"
+                                type="meta-text">In Tolosano.</ab> Monasterium sancti Papuli.
+                        Monasterium Suricinium. Monasterium Asilo. Monasterium Venercha. <ab
+                                xml:id="BK_TXT.171_inscriptio_3.6" corresp="BK.171_inscriptio_3.6"
+                                type="meta-text">In Wasconia.</ab> Monasterium Cella fraxilii.
+                        Monasterium Cimorra. Monasterium Piciano. Monasterium Altum fragitum.
+                        Monasterium sancti Savini. Hic praedictis monasteriis praefatus imperator,
+                        sicut supradictum est, statutum scribi fecit atque manu sua firmavit et
+                        anulo suo imperiali sigillare fecit. -->
+                </body>
+        </text>
+</TEI>

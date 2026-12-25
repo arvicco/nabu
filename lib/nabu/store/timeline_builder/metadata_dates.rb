@@ -200,6 +200,10 @@ module Nabu
           "cometa" => :structured, # each manuscript's copying date as its holding library's
           #                          catalogue words it (no class); orig_place where the
           #                          catalogue states an origin (6 of 17)
+          "capitularia" => :structured, # an edited capitulary: the envelope of every dating its
+          #                               register records (class composition); a manuscript
+          #                               witness: its description's copying date (no class),
+          #                               orig_place where the description states an origin
           "cremma-medieval" => :structured, # each manuscript's copying century from the
           #                                   repository's corpus table (no class); the
           #                                   holding library rides metadata only — no place

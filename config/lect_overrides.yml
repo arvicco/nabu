@@ -66,6 +66,16 @@ sources:
     # liturgical register (lat/ecc) is not claimed — a refinement for a
     # ruling, not a transcription.
     lat: { lect: "lat:med", tier: approximation }
+  capitularia:
+    # The edition of the Frankish capitularies: royal decrees of 507 to the
+    # late ninth century and the manuscripts of the 8th–12th c. that carry
+    # them — the registry's lat:med node (the openmgh shape), transcribed
+    # from the edition's own scope. Tier APPROXIMATION: the Merovingian
+    # decrees of 507–596 (BK 1–9) fall before the stage band's 600, and 16
+    # witnesses are copies of the 15th–18th c. The row also keeps date-band
+    # inference off those late copy dates, which would stage the Carolingian
+    # text to lat:ren / lat:new.
+    lat: { lect: "lat:med", tier: approximation }
   vulgate:
     # Jerome — certain.
     lat: { lect: "lat:late/ecc", tier: certain }

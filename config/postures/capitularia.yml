@@ -1,0 +1,18 @@
+sources:
+  capitularia:
+    # kind: machine-postured — kind_map.yml folds the genre "capitulare" to legal/law.
+    # lect: machine-postured — lect_overrides.yml lat → lat:med (approximation).
+    dating: {posture: dated, note: "two lanes, :structured. Each edited capitulary (261 of 262):
+        the envelope of every dating its register page records, earliest bound to latest
+        (BK 77: Baluze 813, Pertz 813, Boretius/Krause 801–813, Ganshof and Mordek 802–803 →
+        801–813), each authority's label in the raw, class composition. Each manuscript witness
+        (149 of 152): the description's first dated origDate (Mordek's), the copying date, no
+        class; a multi-part manuscript spans its parts' first datings; later datings by other
+        scholars ride the raw"}
+    places: {posture: named, note: "the witness descriptions' origPlace texts verbatim, joined
+        (139 of 152: 'Frankreich (Oberitalien?, Rätien?) (Hoffmann)', 'wohl Süddeutschland') →
+        orig_place; the holding library rides settlement/repository, metadata only; the edited
+        capitularies claim no place (the register's places are in its German prose)"}
+    script: {posture: implied, note: "Latin script: the edition in normalized print orthography;
+        the witnesses transcribed by hand from Caroline and later hands, read with the
+        abbreviations expanded and the scribes' spelling kept"}
