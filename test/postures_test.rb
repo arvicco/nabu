@@ -740,6 +740,7 @@ class PosturesTest < Minitest::Test
                  "popolwuj ADDED — identity quc: 414→415; " \
                  "brinton ADDED — identity (nci, cak, yua, nah per book): 415→416"
                  "neopunic-jongeling ADDED — pending on a Neo-Punic stage under xpu: 414→415"
+                 "e-ndp ADDED — dates (bare lat; each register's span → lat:med): 414→415"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1063,5 +1064,7 @@ class PosturesTest < Minitest::Test
     assert_equal({ "dates" => 62, "codemap" => 60, "identity" => 293, "pending" => 1 }, by_posture)
     # neopunic-jongeling joins pending on a Neo-Punic stage under xpu: 1→2.
     assert_equal({ "dates" => 62, "codemap" => 60, "identity" => 291, "pending" => 2 }, by_posture)
+    # e-ndp joins dates (bare lat staged by each register's span): 62→63.
+    assert_equal({ "dates" => 63, "codemap" => 60, "identity" => 291, "pending" => 1 }, by_posture)
   end
 end

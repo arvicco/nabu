@@ -3203,6 +3203,10 @@ sources:
       "Boccaccio, Teseida": literary/narrative/epic
       "Vita di Cola di Rienzo (et alia)": historiography   # the Roman chronicle's life of Cola
       "G.B. Strozzi, Rime": literary/poetry/lyric
+  e-ndp:
+    source_kind: administrative/register   # every document is a register of the chapter of
+    #   Notre-Dame of Paris — the canons present at each session and its deliberations and
+    #   decisions, kept by the chapter's notary: the ruled register sub exactly
   cremma-medieval:    # the README's work for each of the 14 manuscript folders (metadata "works");
     #                   12 titles, census of the tree 2026-12-24
     metadata: works

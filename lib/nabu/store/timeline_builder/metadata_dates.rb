@@ -215,6 +215,8 @@ module Nabu
           "koenigsfelden" => :structured, # each charter's TEI origDate (no class); cartulary
           #                                 AA/0428 its Transkribus created range; the other two
           #                                 undated; origPlace rides orig_place
+          "e-ndp" => :structured, # each chapter register's span from the project's volume
+          #                         table (no class); orig_place Paris
           "corpus-coranicum" => :work_era, # the Qurʾān's attributed proclamation era, 610–632
           #                                  (config/work_eras.yml, keyed on metadata "work");
           #                                  the 1924 edition_year is edition-class, not rowed

@@ -1,0 +1,874 @@
+<?xml version="1.0" encoding="UTF-8"  standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15/pagecontent.xsd">
+  <Metadata>
+	<Creator>escriptorium</Creator>
+	<Created>2022-09-27T15:07:41.354384+00:00</Created>
+        <LastChange>2022-09-27T15:07:41.354426+00:00</LastChange>
+
+  </Metadata>
+  <Page imageFilename="0003_Main_frame.jpg" imageWidth="5051" imageHeight="3456">
+
+    
+    <TextRegion id="eSc_textblock_3218e0c7"  custom="structure {type:Date;}">
+      <Coords points="410,394 427,114 596,87 630,88 2543,169 2561,409"/>
+      
+    </TextRegion>
+    
+    <TextRegion id="eSc_textblock_d0461fde"  custom="structure {type:Date;}">
+      <Coords points="2663,467 2616,242 2620,180 2624,118 2755,70 2793,70 2951,103 3014,122 3404,236 4886,226 4879,486 2733,468"/>
+      
+    </TextRegion>
+    
+    <TextRegion id="eSc_textblock_4fda7123"  custom="structure {type:liste;}">
+      <Coords points="2665,2008 2665,464 3308,464 3308,2008"/>
+      
+    </TextRegion>
+    
+    <TextRegion id="eSc_textblock_53edecb2"  custom="structure {type:block;}">
+      <Coords points="3320,1489 3303,950 4902,956 4902,1489"/>
+      
+    </TextRegion>
+    
+    <TextRegion id="eSc_textblock_907168dc"  custom="structure {type:block;}">
+      <Coords points="3350,907 3350,502 4864,502 4864,907"/>
+      
+    </TextRegion>
+    
+    <TextRegion id="eSc_textblock_ce89192b"  custom="structure {type:liste;}">
+      <Coords points="466,1951 481,400 1120,396 1116,1951"/>
+      
+    </TextRegion>
+    
+    <TextRegion id="eSc_textblock_8ac8034d"  custom="structure {type:block;}">
+      <Coords points="1120,2190 1120,399 2570,399 2570,2190"/>
+      
+    </TextRegion>
+    
+    <TextRegion id="eSc_textblock_b96e60c5"  custom="structure {type:Date;}">
+      <Coords points="3214,210 3214,70 4311,70 4311,210"/>
+      
+    </TextRegion>
+    
+    <TextRegion id="eSc_textblock_74f136e3"  custom="structure {type:numérotation;}">
+      <Coords points="4421,195 4421,89 4875,89 4875,195"/>
+      
+    </TextRegion>
+    
+
+    
+    <TextRegion id="eSc_dummyblock_">
+    
+    
+      <TextLine id="r1l1" >
+        <Coords points="759,398 785,376 844,392 890,374 1012,407 1051,377 1112,398 1170,375 1222,411 1475,390 1556,406 1653,375 1850,399 1947,376 1970,398 2035,382 2077,399 2099,381 2140,395 2308,354 2352,358 2381,384 2418,376 2447,393 2474,371 2530,392 2528,253 2350,278 2319,300 2151,280 2073,301 1994,261 1887,277 1804,261 1693,312 1554,297 1518,324 1422,269 1349,307 1298,293 1252,333 1032,272 940,298 915,284 891,306 830,300 801,322 676,227 587,232 588,382"/>
+        <Baseline points="682,374 2518,342"/>
+        <TextEquiv>
+          <Unicode>Anno predicto die veneris xxviiia Junii quarta capituli generalis presentibus dominis capitulantibus</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l2" >
+        <Coords points="587,440 623,425 665,451 724,437 817,455 853,442 852,398 586,387 587,440"/>
+        <Baseline points="600,436 840,432"/>
+        <TextEquiv>
+          <Unicode>P. Decano</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l3" >
+        <Coords points="579,495 573,432 763,437 867,414 875,486 873,512 576,504"/>
+        <Baseline points="581,496 878,488"/>
+        <TextEquiv>
+          <Unicode>H. Cantore</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l5" >
+        <Coords points="1159,522 1296,504 1325,529 1408,523 1479,495 1513,520 1549,501 1583,528 1613,507 1647,522 1691,505 1961,519 1998,498 2027,525 2346,513 2426,555 2458,527 2521,547 2522,462 2478,478 2379,421 2308,415 2227,462 2130,439 2040,472 2011,452 1954,465 1880,423 1818,441 1658,427 1560,462 1526,432 1472,444 1441,416 1358,400 1266,419 1217,406 1161,436 1159,522"/>
+        <Baseline points="1172,498 2508,516"/>
+        <TextEquiv>
+          <Unicode>Deliberatum est quod Guillelmus Aufert celebret de cetero missas regis</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l6" >
+        <Coords points="632,574 719,569 751,591 785,567 807,584 849,571 892,603 929,591 929,525 841,525 783,493 746,520 678,501 632,520 632,574"/>
+        <Baseline points="644,560 916,556"/>
+        <TextEquiv>
+          <Unicode>G. Archidiacono ecclesie</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l7" >
+        <Coords points="1170,599 1294,583 1496,606 1570,584 1615,610 1750,587 1778,565 1915,618 2067,584 2178,611 2216,581 2412,628 2481,613 2482,554 2394,564 2310,537 2241,554 2174,513 2125,527 2101,511 2020,524 1877,505 1822,533 1779,509 1711,505 1649,528 1618,507 1581,528 1550,500 1513,519 1477,496 1408,523 1316,525 1289,505 1260,526 1172,521 1170,599"/>
+        <Baseline points="1184,556 1634,556 2470,592"/>
+        <TextEquiv>
+          <Unicode>ad altare sancti Sebastiani loco domini Johannis la Buffe inde amoti</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l8" >
+        <Coords points="606,629 665,635 688,658 748,636 827,658 865,634 908,636 961,674 1020,649 1051,670 1088,663 1090,593 940,578 915,595 786,566 751,592 655,569 608,573 606,629"/>
+        <Baseline points="620,622 1076,634"/>
+        <TextEquiv>
+          <Unicode>P. Archidiacono Brie infirmo</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l9" >
+        <Coords points="598,699 848,709 885,695 887,632 833,653 750,639 701,655 677,630 616,626 599,631 598,699"/>
+        <Baseline points="610,674 874,684"/>
+        <TextEquiv>
+          <Unicode>Sy. Succentore</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l11" >
+        <Coords points="614,769 653,743 721,774 758,746 808,777 897,767 898,701 799,698 766,715 687,693 616,698 614,769"/>
+        <Baseline points="628,738 884,750"/>
+        <TextEquiv>
+          <Unicode>J. de Pompadorio</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l10" >
+        <Coords points="1167,721 1213,731 1428,690 1505,743 1544,728 1622,747 1681,713 1710,736 1774,702 1812,737 1864,701 1910,724 1964,710 2021,750 2117,702 2168,701 2216,750 2290,705 2319,725 2366,706 2468,734 2521,725 2523,613 2472,610 2327,657 2303,637 2262,639 2154,666 2123,642 2101,656 2067,636 2035,650 1982,632 1908,661 1843,618 1772,634 1743,612 1687,626 1658,603 1575,627 1495,601 1383,614 1351,594 1300,615 1200,592 1168,601 1167,721"/>
+        <Baseline points="1178,696 1710,688 2510,710"/>
+        <TextEquiv>
+          <Unicode>Ordinatum et statutum est quod amodo fiant distribuciones in ecclesia</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l13" >
+        <Coords points="809,807 888,834 890,771 787,780 752,752 715,768 686,743 642,744 620,750 618,814"/>
+        <Baseline points="630,800 876,806"/>
+        <TextEquiv>
+          <Unicode>G. de Veraco</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l12" >
+        <Coords points="1188,783 1434,770 1541,811 1714,775 1770,795 1817,777 1894,792 1987,777 2011,794 2060,776 2135,806 2184,785 2235,803 2336,783 2462,819 2528,808 2529,723 2363,744 2271,709 2205,747 2173,717 2137,738 2071,725 2032,741 1998,714 1956,742 1864,702 1815,737 1759,705 1710,736 1679,716 1639,742 1505,740 1479,722 1428,733 1391,711 1359,730 1326,710 1301,729 1189,724 1188,783"/>
+        <Baseline points="1200,766 2516,786"/>
+        <TextEquiv>
+          <Unicode>sancti Mederici parisiensis modo et forma contentis in litteris ordinacionis</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l15" >
+        <Coords points="613,852 610,800 861,797 864,861 858,892 752,872 610,875"/>
+        <Baseline points="616,854 865,862"/>
+        <TextEquiv>
+          <Unicode>L. de Mongeria</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l14" >
+        <Coords points="1195,863 1255,873 1380,852 1433,880 1455,863 1528,871 1568,845 1660,843 1743,883 1840,862 1896,885 1930,858 1964,873 2025,857 2252,888 2274,881 2275,798 2185,785 2136,807 2038,774 2002,796 1922,778 1851,806 1817,777 1763,796 1705,775 1639,804 1544,810 1427,770 1385,804 1266,783 1241,805 1195,807 1195,863"/>
+        <Baseline points="1206,836 2262,840"/>
+        <TextEquiv>
+          <Unicode>et statuti predictorum in ultimo folio presentis libri scriptis</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l16" >
+        <Coords points="561,910 558,855 749,849 752,849 752,849 849,869 849,918 847,930 769,947 769,947 769,947 766,947 766,947 766,947 763,947 711,930 708,930 558,930"/>
+        <Baseline points="564,912 851,920"/>
+        <TextEquiv>
+          <Unicode>J. de Karolay</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l17" >
+        <Coords points="773,998 801,1011 804,948 715,922 682,937 600,924 575,932 573,983"/>
+        <Baseline points="586,968 790,976"/>
+        <TextEquiv>
+          <Unicode>P. Prepositi</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l19" >
+        <Coords points="550,1028 550,979 720,990 720,1031 717,1054 547,1054"/>
+        <Baseline points="552,1029 723,1032"/>
+        <TextEquiv>
+          <Unicode>J. Hue</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l18" >
+        <Coords points="1229,1051 1293,1023 1429,1046 1485,1035 1550,1061 1636,1031 1696,1076 1733,1048 1760,1068 1842,1070 1880,1037 1914,1037 1962,1073 1992,1044 2070,1043 2098,1064 2148,1050 2188,1075 2216,1056 2252,1077 2345,1045 2383,1070 2440,1062 2488,1092 2525,1083 2527,981 2474,965 2414,1010 2383,990 2343,967 2296,960 2181,987 2110,998 1986,964 1908,972 1865,951 1698,994 1599,930 1546,929 1494,962 1421,943 1364,984 1170,855 1189,989 1165,984 1163,1045"/>
+        <Baseline points="1176,1014 2512,1050"/>
+        <TextEquiv>
+          <Unicode>Hodie magister Johannes de Pompedorio summavit magistrum Guillelmum Fedelli</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l20" >
+        <Coords points="578,1122 613,1110 651,1137 683,1105 786,1098 786,1040 752,1032 696,1059 669,1042 642,1063 618,1041 579,1051 578,1122"/>
+        <Baseline points="590,1092 774,1092"/>
+        <TextEquiv>
+          <Unicode>P. Forteti</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l21" >
+        <Coords points="1181,1121 1271,1131 1374,1095 1468,1137 1542,1095 1636,1141 1751,1110 1962,1150 2126,1154 2163,1126 2251,1121 2289,1147 2356,1122 2496,1145 2499,1057 2405,1079 2309,1045 2225,1082 2167,1065 2108,1081 2031,1054 1967,1075 1926,1039 1880,1036 1845,1066 1724,1053 1696,1070 1668,1042 1638,1061 1578,1044 1521,1060 1500,1037 1461,1053 1264,1021 1229,1052 1183,1044 1181,1121"/>
+        <Baseline points="1194,1086 2484,1114"/>
+        <TextEquiv>
+          <Unicode>de faciendo fieri reparaciones in Ytevilla prout ad hoc tenetur</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l22" >
+        <Coords points="585,1168 714,1158 792,1185 821,1160 897,1160 897,1082 843,1063 804,1102 741,1119 682,1105 655,1122 624,1105 585,1122 585,1168"/>
+        <Baseline points="596,1154 884,1154"/>
+        <TextEquiv>
+          <Unicode>R. de Putheolis</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l23" >
+        <Coords points="575,1198 694,1233 848,1229 847,1173 816,1169 789,1184 735,1160 574,1161 575,1198"/>
+        <Baseline points="586,1216 836,1214"/>
+        <TextEquiv>
+          <Unicode>J. de Bordis</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l25" >
+        <Coords points="573,1280 602,1298 692,1282 736,1308 778,1284 802,1304 836,1280 902,1289 903,1242 845,1224 822,1241 747,1223 611,1232 591,1212 574,1217 573,1280"/>
+        <Baseline points="586,1268 890,1276"/>
+        <TextEquiv>
+          <Unicode>T. de Sancto Petro</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l24" >
+        <Coords points="1286,1273 1335,1242 1429,1286 1498,1243 1525,1261 1693,1271 1781,1256 1839,1279 1902,1261 2218,1304 2285,1259 2374,1309 2430,1310 2458,1287 2481,1311 2503,1305 2529,1180 2440,1172 2391,1217 2321,1182 2262,1214 2228,1197 2152,1232 2079,1213 1964,1230 1846,1172 1804,1193 1751,1175 1660,1205 1578,1174 1497,1207 1463,1191 1450,1203 1388,1163 1222,1187 1188,1157 1166,1164 1164,1254"/>
+        <Baseline points="1176,1238 2492,1262"/>
+        <TextEquiv>
+          <Unicode>Magister N. de Ordeomonte hodie tradidit xxv librum parisiensium</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l27" >
+        <Coords points="587,1327 584,1287 881,1275 884,1327 884,1350 587,1353"/>
+        <Baseline points="590,1328 885,1329"/>
+        <TextEquiv>
+          <Unicode>N. Chaudart</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l26" >
+        <Coords points="1185,1338 1451,1313 1615,1363 1707,1320 1743,1336 1770,1325 1815,1363 1855,1335 1939,1365 2092,1339 2122,1372 2161,1376 2194,1350 2222,1371 2317,1382 2362,1342 2404,1387 2446,1394 2510,1374 2512,1296 2395,1319 2267,1270 2198,1304 1899,1261 1828,1288 1790,1257 1692,1271 1507,1250 1430,1286 1380,1264 1348,1283 1212,1256 1188,1257 1185,1338"/>
+        <Baseline points="1198,1308 2498,1352"/>
+        <TextEquiv>
+          <Unicode>sibi tradite in custodia de prebenda foranea qui nunc est magistri Ro</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l29" >
+        <Coords points="576,1388 687,1410 722,1394 819,1405 862,1434 894,1428 897,1345 779,1360 612,1344 577,1349 576,1388"/>
+        <Baseline points="588,1382 882,1396"/>
+        <TextEquiv>
+          <Unicode>N. de Ordeomonte</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l28" >
+        <Coords points="1187,1405 1269,1417 1373,1391 1428,1416 1504,1394 1554,1427 1662,1413 1749,1432 1821,1402 1934,1437 2021,1395 2167,1399 2213,1420 2291,1412 2319,1442 2361,1416 2395,1420 2397,1347 2358,1341 2318,1376 2285,1346 2229,1369 2083,1338 1902,1361 1857,1335 1827,1359 1771,1325 1691,1323 1578,1355 1452,1315 1345,1317 1271,1347 1228,1326 1189,1335 1187,1405"/>
+        <Baseline points="1200,1370 2384,1406"/>
+        <TextEquiv>
+          <Unicode>berti de Dangello qui preesse fuit distribute inter dominos capituli</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l30" >
+        <Coords points="588,1466 785,1464 785,1401 734,1418 710,1398 685,1410 588,1388 588,1466"/>
+        <Baseline points="600,1442 772,1446"/>
+        <TextEquiv>
+          <Unicode>J. Voignon</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l31" >
+        <Coords points="579,1513 630,1503 685,1535 729,1530 756,1522 759,1461 683,1467 655,1449 613,1464 582,1447 579,1513"/>
+        <Baseline points="592,1494 744,1502"/>
+        <TextEquiv>
+          <Unicode>Ja. Cosson</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l33" >
+        <Coords points="581,1583 631,1556 749,1583 772,1576 774,1525 584,1510 581,1583"/>
+        <Baseline points="594,1556 760,1562"/>
+        <TextEquiv>
+          <Unicode>T. Hocie</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l32" >
+        <Coords points="1168,1537 1195,1527 1224,1549 1344,1509 1480,1545 1595,1507 1680,1560 1761,1519 1839,1523 1889,1560 1948,1521 2038,1540 2070,1525 2128,1565 2238,1525 2275,1525 2325,1558 2365,1526 2437,1566 2484,1567 2520,1560 2522,1455 2488,1438 2414,1464 2293,1447 2197,1471 2088,1452 2031,1486 1944,1490 1878,1486 1837,1459 1800,1478 1718,1450 1671,1465 1637,1440 1593,1456 1537,1439 1493,1450 1455,1428 1435,1447 1399,1434 1345,1451 1189,1422 1170,1429 1168,1537"/>
+        <Baseline points="1180,1512 2508,1520"/>
+        <TextEquiv>
+          <Unicode>Ordinatum est quod chassa antiqua que est in thesauro pona</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l35" >
+        <Coords points="579,1628 745,1638 766,1628 767,1577 664,1579 628,1557 579,1581 579,1628"/>
+        <Baseline points="590,1620 754,1620"/>
+        <TextEquiv>
+          <Unicode>G. Fedelli</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l34" >
+        <Coords points="1175,1578 1272,1579 1326,1611 1416,1585 1528,1624 1582,1598 1657,1598 1698,1623 1762,1626 1837,1592 1937,1624 2005,1620 2047,1596 2115,1628 2278,1629 2322,1609 2323,1546 2274,1524 2206,1538 2130,1523 2113,1540 1967,1524 1903,1544 1760,1528 1679,1552 1631,1527 1604,1539 1563,1510 1460,1548 1334,1509 1280,1542 1175,1530 1175,1578"/>
+        <Baseline points="1188,1570 2310,1584"/>
+        <TextEquiv>
+          <Unicode>tur in uno coffro et conservetur ibidem in ipso coffro</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l36" >
+        <Coords points="571,1678 623,1704 693,1688 725,1717 769,1682 830,1700 849,1693 848,1615 823,1610 758,1646 726,1624 629,1628 571,1642 571,1678"/>
+        <Baseline points="584,1678 836,1678"/>
+        <TextEquiv>
+          <Unicode>P. Decano</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l37" >
+        <Coords points="582,1764 646,1744 686,1764 734,1739 765,1754 766,1696 584,1691 582,1764"/>
+        <Baseline points="594,1728 754,1732"/>
+        <TextEquiv>
+          <Unicode>Ph. de Salione</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l39" >
+        <Coords points="557,1782 726,1816 796,1790 898,1805 897,1749 844,1752 814,1726 761,1761 739,1742 695,1755 556,1729 557,1782"/>
+        <Baseline points="570,1782 886,1776"/>
+        <TextEquiv>
+          <Unicode>L. de Maignaco</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l38" >
+        <Coords points="1135,1745 1135,1635 1331,1635 1331,1635 1331,1635 1334,1635 1334,1635 1334,1635 1336,1635 1336,1638 1339,1641 1391,1687 1455,1702 1553,1702 1587,1676 1590,1676 1590,1676 1590,1676 1593,1676 1593,1676 1593,1676 1596,1676 1596,1676 1728,1693 1769,1676 1769,1676 1772,1676 1772,1676 1772,1676 1774,1676 1774,1676 1774,1676 1777,1676 1777,1676 1777,1676 1780,1676 1812,1699 1849,1679 1849,1679 1849,1679 1852,1679 1852,1679 1855,1679 1855,1679 1855,1679 1921,1693 1950,1676 1953,1676 1953,1676 1956,1676 1956,1676 1956,1676 1959,1676 1959,1676 1962,1676 1962,1676 2005,1693 2071,1661 2123,1635 2123,1635 2123,1635 2126,1635 2126,1635 2129,1635 2129,1635 2132,1635 2132,1635 2209,1664 2270,1687 2313,1676 2316,1676 2316,1676 2319,1676 2319,1676 2483,1699 2515,1673 2524,1745 2524,1762 2331,1779 2328,1779 2328,1779 2328,1779 2325,1779 2325,1779 2325,1779 2322,1779 2307,1768 2287,1782 2284,1782 2284,1782 2284,1782 2282,1782 2282,1782 2282,1782 2279,1782 2279,1782 2276,1782 2276,1782 2276,1782 2273,1782 2247,1765 2247,1765 2241,1765 2120,1782 2120,1782 2117,1782 2117,1782 2114,1782 2114,1782 2068,1765 2065,1765 1797,1765 1789,1768 1740,1782 1737,1782 1737,1782 1737,1782 1734,1782 1132,1768"/>
+        <Baseline points="1136,1746 2526,1746"/>
+        <TextEquiv>
+          <Unicode>Viso raporto magistri Remondi de Templo lathomi jurati</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l41" >
+        <Coords points="606,1830 703,1856 796,1840 860,1892 885,1878 938,1895 1024,1871 1027,1783 986,1777 948,1807 947,1703 878,1804 790,1791 770,1810 749,1792 619,1809 571,1792 569,1848"/>
+        <Baseline points="582,1836 1012,1850"/>
+        <TextEquiv>
+          <Unicode>R. de Lorriaco pro presente</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l40" >
+        <Coords points="1162,1841 1216,1846 1306,1809 1411,1851 1537,1859 1603,1834 1649,1854 1735,1817 1827,1835 1888,1820 1922,1849 2124,1815 2212,1825 2232,1845 2268,1823 2312,1845 2368,1826 2424,1845 2517,1811 2517,1755 2473,1748 2397,1772 2341,1757 2280,1789 2183,1762 2103,1786 2071,1754 2025,1786 1944,1776 1917,1791 1800,1754 1535,1785 1450,1756 1372,1785 1289,1761 1267,1773 1245,1751 1218,1778 1162,1780 1162,1841"/>
+        <Baseline points="1174,1814 2504,1812"/>
+        <TextEquiv>
+          <Unicode>parisiensis continente quod reparaciones duorum molendinorum prebendarum</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l42" >
+        <Coords points="550,1924 652,1896 696,1920 723,1906 825,1922 825,1849 550,1841 550,1924"/>
+        <Baseline points="562,1882 812,1880"/>
+        <TextEquiv>
+          <Unicode>Ph. de Salione</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l43" >
+        <Coords points="1170,1912 1236,1931 1316,1888 1435,1907 1459,1892 1503,1918 1559,1886 1691,1912 1822,1889 1913,1925 1983,1892 2098,1911 2137,1886 2229,1905 2280,1882 2332,1884 2356,1908 2397,1891 2432,1913 2509,1873 2509,1819 2304,1838 2260,1817 2231,1844 2209,1824 2180,1839 2060,1818 2034,1845 1922,1854 1844,1823 1817,1840 1768,1821 1734,1851 1671,1839 1639,1854 1603,1835 1559,1857 1430,1858 1391,1834 1349,1854 1300,1811 1215,1846 1169,1836 1170,1912"/>
+        <Baseline points="1182,1882 2498,1868"/>
+        <TextEquiv>
+          <Unicode>Rosayo olim taxate ad xl l. xiiii s. videlicet die jovis</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l45" >
+        <Coords points="1199,1967 1299,2006 1348,1981 1380,2003 1450,1963 1518,1991 1579,1958 1774,1970 1815,1952 1842,1973 1910,1967 2040,1995 2168,1949 2195,1973 2232,1960 2291,1988 2317,1963 2436,1939 2504,1948 2503,1887 2353,1912 2318,1888 2282,1913 2140,1893 2038,1914 2011,1890 1931,1930 1866,1909 1785,1900 1719,1902 1551,1898 1486,1933 1422,1900 1322,1887 1271,1924 1156,1914 1158,1987"/>
+        <Baseline points="1170,1954 1897,1954 2492,1932"/>
+        <TextEquiv>
+          <Unicode>augusti anni millesimi CCCmi nonagesimi primi fuerunt bene et ..</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l46" >
+        <Coords points="1171,2067 1208,2052 1315,2063 1366,2038 1435,2073 1563,2018 1673,2062 1731,2037 1846,2055 1892,2030 1965,2044 2004,2026 2043,2050 2131,2056 2175,2034 2251,2059 2306,2029 2448,2052 2518,2012 2517,1946 2398,1945 2291,1986 2166,1946 2123,1983 2050,1994 1945,1973 1845,1992 1745,1964 1687,1975 1659,1955 1580,2000 1536,1982 1487,1999 1453,1966 1394,1996 1334,1992 1301,1965 1275,1988 1226,1991 1189,1967 1170,1974 1171,2067"/>
+        <Baseline points="1184,2028 2109,2022 2506,2000"/>
+        <TextEquiv>
+          <Unicode>facte et perfecte capitulum quictavit dictos prebendarios etc de</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r1l47" >
+        <Coords points="1145,2144 1277,2160 1349,2120 1408,2130 1432,2154 1571,2143 1571,2046 1529,2043 1481,2078 1337,2052 1230,2072 1169,2058 1144,2070 1145,2144"/>
+        <Baseline points="1156,2120 1558,2114"/>
+        <TextEquiv>
+          <Unicode>reparacionibus etc</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l3" >
+        <Coords points="3258,179 3323,218 3691,218 3695,97 3541,105 3493,59 3380,110 3332,82 3288,85 3261,94 3258,179"/>
+        <Baseline points="3270,198 3678,208"/>
+        <TextEquiv>
+          <Unicode>Julius</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l2" >
+        <Coords points="3898,195 3966,210 4032,187 4086,217 4120,190 4159,215 4196,181 4244,201 4246,89 4160,115 4126,98 4060,104 4009,133 3977,113 3955,125 3900,85 3898,195"/>
+        <Baseline points="3912,170 4232,176"/>
+        <TextEquiv>
+          <Unicode>nonagesimo secundo</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l1" >
+        <Coords points="4666,188 4729,197 4738,103 4676,91 4666,188"/>
+        <Baseline points="4680,166 4720,170"/>
+        <TextEquiv>
+          <Unicode>3</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l4" >
+        <Coords points="2944,412 2988,390 3074,402 3105,381 3151,410 3205,369 3346,396 3398,379 3507,421 3539,401 3580,428 3658,387 3685,402 3707,380 3780,397 3797,382 3819,395 3936,378 3990,412 4036,415 4104,378 4211,400 4250,376 4333,376 4384,411 4535,382 4655,404 4735,392 4767,419 4794,414 4794,331 4713,358 4677,324 4621,309 4538,355 4460,304 4343,340 4251,293 4182,342 4099,303 4048,342 3990,307 3958,336 3917,322 3878,339 3778,299 3758,317 3654,321 3588,292 3538,298 3337,238 3264,296 3210,313 3123,283 2823,97 2741,250 2735,350 2823,395"/>
+        <Baseline points="2834,384 4002,374 4782,390"/>
+        <TextEquiv>
+          <Unicode>Anno predicto die lune post festum sanctorum Petri et Pauli apostolorum quincta et ultima</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l5" >
+        <Coords points="2818,490 3016,465 3060,499 3096,477 3184,481 3242,450 3308,474 3330,461 3376,498 3437,471 3479,488 3554,456 3617,482 3649,467 3761,496 3812,479 3973,495 4058,441 4117,475 4156,453 4334,467 4392,452 4434,493 4475,493 4543,456 4646,480 4645,395 4535,381 4355,408 4324,379 4250,377 4214,399 4090,380 4017,407 3936,376 3822,394 3707,379 3688,399 3583,419 3495,392 3466,410 3410,383 3352,410 3312,381 3210,374 3152,408 3101,379 3037,424 3003,402 2918,414 2818,393 2818,490"/>
+        <Baseline points="2830,454 3822,438 4634,450"/>
+        <TextEquiv>
+          <Unicode>die capituli generalis prima mensis julii presentibus dominis capitulantibus</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l7" >
+        <Coords points="2822,615 2848,595 2912,594 2978,616 2989,556 2884,541 2865,556 2811,532 2763,552 2763,600"/>
+        <Baseline points="2774,586 2966,586"/>
+        <TextEquiv>
+          <Unicode>H. Cantore</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l6" >
+        <Coords points="2810,572 2893,534 3032,536 3072,518 3071,496 3000,465 2971,496 2900,470 2845,484 2805,502 2810,572"/>
+        <Baseline points="2820,540 3060,524"/>
+        <TextEquiv>
+          <Unicode>P. decano</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l8" >
+        <Coords points="2880,670 2975,645 3034,668 3060,650 3133,658 3150,647 3163,579 3046,597 3000,583 2959,616 2937,597 2859,599 2801,616 2802,662"/>
+        <Baseline points="2814,650 3138,638"/>
+        <TextEquiv>
+          <Unicode>G. Archidiacono ecclesie</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l9" >
+        <Coords points="3391,650 3385,544 3430,511 3463,514 3463,517 3466,514 3490,489 3481,517 3509,517 3564,587 3667,584 3716,552 3731,541 3734,541 3737,541 3829,538 3832,538 3935,558 4071,587 4140,587 4163,564 4189,541 4189,538 4192,538 4195,538 4198,538 4267,544 4270,544 4273,544 4310,570 4319,573 4353,570 4457,558 4460,558 4463,558 4466,558 4466,561 4480,573 4489,581 4711,581 4746,639 4716,656 4572,679 4569,679 4566,679 4520,665 4451,679 4448,679 4445,679 4419,665 4411,659 4402,665 4385,679 4382,679 4379,679 4379,682 4296,682 4293,679 4241,668 4206,662 4180,671 4146,682 4143,682 4140,682 4062,673 3973,662 3938,676 3924,682 3921,682 3918,682 3915,682 3904,676 3875,662 3846,679 3832,685 3829,685 3826,685 3786,679 3691,665 3518,685 3515,685 3512,685 3509,685 3472,665 3394,688"/>
+        <Baseline points="3393,652 4720,644"/>
+        <TextEquiv>
+          <Unicode>Raouletus Haye juravit exercere officium sergenterie de</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l10" >
+        <Coords points="2775,719 2873,739 2925,713 2965,736 2991,711 3016,723 3115,701 3170,736 3240,710 3279,716 3277,655 3177,643 3034,669 2973,646 2934,674 2792,653 2773,656 2775,719"/>
+        <Baseline points="2786,710 3266,692"/>
+        <TextEquiv>
+          <Unicode>P. Archidiacono Brie Infirmo</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l12" >
+        <Coords points="2777,751 2786,699 2794,711 3057,699 3059,754 3057,774 2947,774 2941,777 2910,792 2910,792 2910,792 2907,792 2907,792 2907,792 2904,792 2771,780"/>
+        <Baseline points="2780,752 3062,756"/>
+        <TextEquiv>
+          <Unicode>Sy. Succentore</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l11" >
+        <Coords points="3446,753 3607,735 3653,766 3738,741 3768,765 3865,743 3911,759 3955,735 3984,751 3999,737 4036,773 4084,731 4194,742 4220,728 4301,759 4340,734 4449,733 4511,764 4598,730 4742,731 4741,668 4690,653 4634,671 4607,654 4454,689 4412,653 4342,695 4271,671 4230,696 4162,679 4128,697 4064,651 4018,678 4003,666 3930,693 3903,672 3857,699 3759,648 3723,683 3633,679 3604,701 3548,701 3487,653 3445,673 3446,753"/>
+        <Baseline points="3458,732 4730,720"/>
+        <TextEquiv>
+          <Unicode>Vernoto / et fuit factus serviens ibidem et fuit institutus</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l14" >
+        <Coords points="2786,809 2783,760 3071,760 3077,806 3071,843 2783,829"/>
+        <Baseline points="2789,812 3080,809"/>
+        <TextEquiv>
+          <Unicode>J. de Pompedorio</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l13" >
+        <Coords points="3427,845 3498,851 3643,805 3663,820 3697,807 3775,845 3924,831 3967,808 4043,844 4097,843 4199,793 4311,811 4353,840 4438,810 4601,832 4659,799 4725,811 4740,796 4793,822 4793,756 4717,755 4666,726 4510,762 4395,732 4293,765 4220,727 4193,742 4083,731 4040,769 4008,742 3913,758 3864,742 3769,765 3694,746 3655,766 3613,738 3560,770 3499,751 3470,771 3426,762 3427,845"/>
+        <Baseline points="3438,810 4782,790"/>
+        <TextEquiv>
+          <Unicode>procurator ad regendum hospicium loco deffuncti Gileti Blondeau</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l15" >
+        <Coords points="2759,883 2983,894 3085,858 3085,836 3029,822 2992,843 2946,821 2907,851 2789,780 2758,785 2759,883"/>
+        <Baseline points="2772,868 3072,866"/>
+        <TextEquiv>
+          <Unicode>N. Chaudart</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l16" >
+        <Coords points="2777,933 2768,878 3091,875 3100,915 3100,959 2777,967"/>
+        <Baseline points="2778,934 3102,917"/>
+        <TextEquiv>
+          <Unicode>Ar. Jausserandi</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l17" >
+        <Coords points="2772,1027 2885,1006 3033,1028 3102,1002 3099,941 3027,967 2982,945 2910,963 2855,940 2832,963 2769,974 2772,1027"/>
+        <Baseline points="2782,1006 3090,986"/>
+        <TextEquiv>
+          <Unicode>B. de Thierno</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l19" >
+        <Coords points="2766,1059 2757,1013 2990,999 2999,1051 2993,1074 2763,1071"/>
+        <Baseline points="2768,1060 3000,1052"/>
+        <TextEquiv>
+          <Unicode>P. Forteti</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l21" >
+        <Coords points="2768,1126 2834,1136 2885,1118 2998,1157 3068,1121 3066,1041 3020,1042 2977,1084 2767,1070 2768,1126"/>
+        <Baseline points="2780,1120 3056,1112"/>
+        <TextEquiv>
+          <Unicode>L. de Mongeria</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l18" >
+        <Coords points="3326,1018 3440,993 3584,1013 3636,987 3639,987 3763,984 3765,984 3768,984 3840,1008 3895,990 3898,990 3901,990 3904,990 3907,990 3927,1005 4105,1002 4152,973 4154,973 4157,973 4160,973 4180,973 4440,990 4638,961 4667,959 4670,959 4673,959 4679,961 4713,982 4751,959 4765,1031 4762,1074 4610,1100 4607,1100 4604,1100 4575,1082 4561,1077 4552,1085 4543,1097 4541,1097 4541,1100 4538,1100 4535,1100 4486,1103 4483,1103 4480,1103 4443,1091 4388,1071 4342,1094 4319,1105 4316,1105 4313,1105 4310,1105 4281,1097 4255,1088 4247,1100 4241,1108 4238,1108 4238,1111 4235,1111 4232,1111 4232,1114 4128,1114 4126,1111 4123,1111 4120,1111 4111,1105 4068,1080 3852,1082 3809,1117 3806,1123 3803,1123 3800,1123 3797,1123 3794,1123 3786,1120 3711,1091 3639,1126 3633,1128 3630,1128 3627,1128 3624,1128 3618,1128 3529,1103 3397,1152"/>
+        <Baseline points="3448,1076 4384,1054 4766,1032"/>
+        <TextEquiv>
+          <Unicode>Juravit ille qui ordinatus est pro organis in forma consueta</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l22" >
+        <Coords points="2745,1193 2911,1212 2971,1191 2970,1123 2795,1133 2743,1103 2745,1193"/>
+        <Baseline points="2756,1174 2960,1174"/>
+        <TextEquiv>
+          <Unicode>P. Prepositi</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l24" >
+        <Coords points="2778,1263 2809,1245 2906,1250 2905,1199 2874,1212 2849,1188 2776,1192 2778,1263"/>
+        <Baseline points="2790,1232 2894,1232"/>
+        <TextEquiv>
+          <Unicode>J. Hue</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l23" >
+        <Coords points="3396,1230 3659,1194 3683,1211 3788,1199 3942,1227 4039,1193 4129,1188 4252,1225 4287,1192 4342,1223 4377,1190 4529,1221 4606,1175 4672,1193 4787,1176 4785,1112 4495,1109 4447,1135 4388,1131 4344,1103 4286,1131 4239,1113 4162,1151 4110,1128 3987,1145 3898,1106 3845,1134 3801,1111 3721,1127 3671,1102 3623,1130 3547,1114 3395,1154 3396,1230"/>
+        <Baseline points="3408,1196 4774,1166"/>
+        <TextEquiv>
+          <Unicode>Dominus Laurentius Pocouleti receptus est vicarius</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l26" >
+        <Coords points="2751,1312 2829,1292 2866,1312 3085,1298 3085,1220 2985,1229 2934,1259 2824,1246 2751,1266 2751,1312"/>
+        <Baseline points="2764,1286 3072,1290"/>
+        <TextEquiv>
+          <Unicode>R. de Putheolis</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l25" >
+        <Coords points="3442,1276 3489,1282 3530,1257 3557,1271 3739,1256 3805,1282 3844,1262 4005,1283 4083,1255 4158,1247 4227,1270 4316,1246 4410,1276 4465,1256 4544,1284 4587,1247 4653,1241 4753,1276 4794,1258 4793,1177 4649,1197 4535,1182 4450,1212 4377,1201 4343,1217 4289,1191 4253,1223 4123,1189 4043,1192 3943,1226 3802,1209 3775,1226 3663,1196 3617,1229 3585,1205 3524,1221 3497,1206 3441,1215 3442,1276"/>
+        <Baseline points="3454,1254 4782,1230"/>
+        <TextEquiv>
+          <Unicode>Sancti Mederici pro magistro Guillelmo Brunelli canonico Sancti Mederici</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l28" >
+        <Coords points="2781,1372 2816,1356 2884,1355 2939,1378 3018,1360 3019,1300 2963,1296 2926,1319 2907,1304 2783,1304 2781,1372"/>
+        <Baseline points="2794,1344 3006,1348"/>
+        <TextEquiv>
+          <Unicode>J. de Bordis</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l27" >
+        <Coords points="3474,1333 3532,1360 3571,1343 3605,1362 3637,1330 3666,1342 3686,1328 3756,1361 3829,1320 3893,1341 3973,1319 4136,1350 4168,1328 4210,1360 4317,1340 4414,1359 4458,1320 4509,1334 4648,1310 4702,1327 4701,1261 4614,1273 4580,1251 4519,1281 4448,1252 4409,1276 4302,1247 4219,1282 4153,1246 4027,1263 4000,1283 3924,1266 3798,1276 3783,1261 3693,1276 3637,1259 3571,1282 3525,1260 3474,1282 3474,1333"/>
+        <Baseline points="3486,1318 4690,1302"/>
+        <TextEquiv>
+          <Unicode>et fuit installatus in ecclesiis Parisiensi et Sancti Mederici</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l29" >
+        <Coords points="2802,1425 2853,1401 3065,1430 3089,1365 3022,1354 2983,1354 2951,1380 2820,1359 2754,1383 2753,1422"/>
+        <Baseline points="2766,1402 3054,1404"/>
+        <TextEquiv>
+          <Unicode>P. Cancellario</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l30" >
+        <Coords points="2764,1493 2883,1467 2919,1484 2965,1466 2990,1487 3068,1474 3090,1466 3089,1418 2892,1408 2853,1429 2789,1410 2763,1423 2764,1493"/>
+        <Baseline points="2776,1468 3078,1458"/>
+        <TextEquiv>
+          <Unicode>T. de Sancto Petro</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l31" >
+        <Coords points="2776,1536 2837,1509 2886,1532 2952,1520 2986,1535 3020,1518 3115,1543 3115,1474 2815,1473 2776,1482 2776,1536"/>
+        <Baseline points="2788,1510 3102,1516"/>
+        <TextEquiv>
+          <Unicode>N. de Ordeomonte</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l32" >
+        <Coords points="2780,1599 2844,1567 2899,1602 2978,1577 3043,1594 3045,1523 2782,1526 2780,1599"/>
+        <Baseline points="2792,1562 3032,1566"/>
+        <TextEquiv>
+          <Unicode>Ph. de Salione</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l33" >
+        <Coords points="2768,1637 2846,1638 2876,1662 2919,1639 2970,1643 2987,1637 2986,1579 2881,1591 2844,1567 2799,1603 2767,1603 2768,1637"/>
+        <Baseline points="2780,1632 2974,1626"/>
+        <TextEquiv>
+          <Unicode>G. Fedelli</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l34" >
+        <Coords points="2810,1706 2880,1684 2927,1715 2997,1696 3029,1707 3046,1690 3095,1703 3143,1685 3142,1636 3024,1622 2877,1663 2832,1639 2808,1650 2810,1706"/>
+        <Baseline points="2783,1680 3130,1678"/>
+        <TextEquiv>
+          <Unicode>J. de Guignicurte</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l35" >
+        <Coords points="2769,1751 2847,1742 2911,1773 2942,1750 2967,1774 3013,1776 3064,1738 3147,1749 3146,1690 3080,1709 3053,1692 2983,1706 2943,1682 2907,1707 2880,1688 2768,1688 2769,1751"/>
+        <Baseline points="2782,1738 3134,1730"/>
+        <TextEquiv>
+          <Unicode>L. de Maignaco</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l36" >
+        <Coords points="2768,1791 2768,1736 3111,1753 3137,1733 3137,1730 3140,1730 3140,1730 3140,1730 3140,1730 3143,1730 3143,1730 3146,1730 3241,1730 3241,1797 3238,1831 3100,1843 3097,1843 3097,1843 3097,1843 3094,1843 3094,1843 3094,1843 3057,1823 3034,1811 3002,1820 2970,1828 2967,1828 2967,1828 2964,1828 2964,1828 2964,1828 2962,1828 2962,1828 2930,1817 2907,1808 2766,1808"/>
+        <Baseline points="2770,1792 3243,1799"/>
+        <TextEquiv>
+          <Unicode>R. de Lorriaco pro presente</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    
+      <TextLine id="r2l38" >
+        <Coords points="2752,1884 2857,1872 2893,1891 2928,1871 2966,1895 3058,1900 3084,1879 3133,1879 3135,1828 3082,1830 3032,1796 2926,1815 2757,1784 2752,1884"/>
+        <Baseline points="2766,1844 3122,1860"/>
+        <TextEquiv>
+          <Unicode>J. de Soco pro presente</Unicode>
+        </TextEquiv>
+      </TextLine>
+
+    
+    </TextRegion>
+    
+  </Page>
+</PcGts>
