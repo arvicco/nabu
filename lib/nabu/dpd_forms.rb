@@ -3,10 +3,10 @@
 require "json"
 require "tmpdir"
 require "zlib"
-require "sequel"
 require_relative "errors"
 require_relative "normalize"
 require_relative "shell"
+require_relative "store"
 
 module Nabu
   # The Digital Pāḷi Dictionary's FORM TABLE — every inflected and sandhi
@@ -117,7 +117,7 @@ module Nabu
     # Build the table from a release database at +db_path+ (written to a
     # sibling temp file, then moved into place).
     def build!(db_path:, out_path:, archive_sha256:)
-      db = Sequel.sqlite(db_path, readonly: true)
+      db = Store.connect(db_path, readonly: true)
       release = db[:db_info].where(key: "dpd_release_version").get(:value).to_s
       headword = :lemma_1 # rubocop:disable Naming/VariableNumber -- upstream's column name
       lemmas = db[:dpd_headwords].select_hash(:id, headword).transform_values { |l| Normalize.nfc(l.sub(HOMONYM, "")) }
