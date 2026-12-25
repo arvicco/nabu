@@ -63,6 +63,18 @@ module Nabu
         nil
       end
 
+      # {term => document frequency} for +terms+ (index-folded words), or
+      # nil when the vocabulary cannot be consulted — the colonial-spelling
+      # reading keeps only the candidate spellings the index holds.
+      def document_frequencies(terms)
+        @fulltext.synchronize do
+          @fulltext.run(CREATE_VOCAB)
+          terms.to_h { |term| [term, document_frequency(term)] }
+        end
+      rescue Sequel::DatabaseError
+        nil
+      end
+
       private
 
       # min df across the variant's whitespace tokens (0 for an empty or

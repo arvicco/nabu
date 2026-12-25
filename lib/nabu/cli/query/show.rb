@@ -501,6 +501,7 @@ module Nabu
         print_timeline(document.timeline)
         print_findspot(document)
         print_artifact(document)
+        say "  spelling: #{document.spelling}" if document.spelling
         print_facets(document.facets, language: document.language)
         print_work_footer(catalog, document) if catalog
         say "  passages (#{document.passages.size}):"

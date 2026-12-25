@@ -1196,7 +1196,12 @@ module Nabu
           lemma_hit = lemma_hit.merge(date: date_payload(result.date)) if result.date
           result.morph ? lemma_hit.merge(morph: result.morph) : lemma_hit
         else
-          base.merge(snippet: result.snippet)
+          # reading: present only on a hit held in Parra's colonial Mayan
+          # letters — the snippet spelled out in the standard letters (the
+          # CLI's "in standard letters" line).
+          reading = Nabu::Query::ColonialSpelling.parra_reading(result.snippet)
+          hit = base.merge(snippet: result.snippet)
+          reading ? hit.merge(reading: reading) : hit
         end
       end
 

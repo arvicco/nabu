@@ -235,7 +235,13 @@ module Nabu
           revision: result.revision, withdrawn: result.withdrawn,
           retired_upstream: result.retired_upstream
         }.merge(credit_field(result)).merge(findspot_field(result)).merge(timeline_field(result))
-          .merge(kind_field(result))
+          .merge(kind_field(result)).merge(spelling_field(result))
+      end
+
+      # spelling: present only when the held text is not the document's
+      # own spelling (the CLI card's "spelling:" line).
+      def spelling_field(result)
+        result.respond_to?(:spelling) && result.spelling ? { spelling: result.spelling } : {}
       end
 
       # The kind axis (P100-5, mirroring the CLI's P99 kind line): merged only

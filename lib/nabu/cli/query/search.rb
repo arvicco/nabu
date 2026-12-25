@@ -1413,6 +1413,7 @@ module Nabu
         results.each do |result|
           say "#{result.urn}#{" [#{result.language}]" if result.language}"
           say "  #{display_snippet(result.snippet, result.language)}"
+          print_parra_reading(result)
           print_by_work_fold(folded[result.urn])
         end
         say "#{results.size} #{results.size == 1 ? 'hit' : 'hits'} " \
@@ -1503,6 +1504,15 @@ module Nabu
         return "from #{from}" if from
 
         "to #{to}"
+      end
+
+      # A hit held in Parra's colonial Mayan letters (Ꜩ ꜯ ꜫ ꜭ) carries one
+      # more line: the snippet with those letters spelled out in the
+      # standard letters (tz, tzʼ, qʼ, kʼ) — what a reader who typed the
+      # standard letters matched (Query::ColonialSpelling).
+      def print_parra_reading(result)
+        reading = Nabu::Query::ColonialSpelling.parra_reading(result.snippet)
+        say "  in standard letters: #{display_snippet(reading, result.language)}" if reading
       end
 
       # The footer clause naming what the snippet shows, per path. All three
