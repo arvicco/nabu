@@ -62,6 +62,9 @@ class AnnotationDeclarationsTest < Minitest::Test
                 "commentary" => [:generic, nil, "Vide fragm. 7 Hecataei Abderitae."] },
     "ocp" => { "variants" => [:passage, "text", "ἐπλήσθη"] },
     "openampd" => { "transliteration" => [:passage, nil, "hwlynˈ MN ẔK Y ʿL bwnˈ"] },
+    # The editors' normalised transliteration beside the paleographic
+    # transcription the passage carries — the passage's own language.
+    "langas" => { "transliteration" => [:passage, nil, "Ore pavẽ ngatu oroñemondýi guasu ete nde kuatia"] },
     "kytexts" => { "cyrillic" => [:passage, nil, "Оо мэт лэбиэ!"] },
     "skvr" => { "notes" => [:passage, nil, "#1† merehgi."] },
     "erab" => { "normalized" => [:passage, nil, "Kui on rehepeksijalle,"],
@@ -116,6 +119,7 @@ class AnnotationDeclarationsTest < Minitest::Test
     "dfhg" => rig(Nabu::Adapters::Dfhg, "dfhg"),
     "ocp" => rig(Nabu::Adapters::Ocp, "ocp"),
     "openampd" => rig(Nabu::Adapters::Openampd, "openampd", "canonical"),
+    "langas" => rig(Nabu::Adapters::Langas, "langas", "canonical"),
     "kytexts" => rig(Nabu::Adapters::Kytexts, "kytexts"),
     "skvr" => rig(Nabu::Adapters::Skvr, "skvr"),
     # No terms stated: ERAB's fixture lives in local/fixtures/erab/.
