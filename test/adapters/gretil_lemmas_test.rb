@@ -16,11 +16,11 @@ module Adapters
       Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     end
 
-    def test_registry_carries_an_unwired_module_row_on_gretil
+    def test_registry_carries_a_wired_module_row_on_gretil
       entry = registry["gretil-lemmas"]
       refute_nil entry, "gretil-lemmas must be registered in config/sources/"
       assert entry.feature_module?, "an annotation layer mints no documents: kind module"
-      refute entry.wired, "not wired until the first fetch is verified"
+      assert entry.wired, "wired after the verified first fetch"
       assert_equal "manual", entry.sync_policy
       assert_equal %w[gretil], entry.requires, "every row lies on a held gretil passage"
     end
