@@ -2,7 +2,7 @@ ciham-liber:   # 02-sources row 747
   adapter: Nabu::Adapters::CihamLiber
   adopted: "2026-12-25"
   axes: [classical, romance]   # Bersuire's French Livy and Trevet's Latin commentary on it
-  wired: false   # awaiting the first real sync
+  wired: true   # first sync verified 2026-12-25: 4 documents / 3,788 passages
   # EXPECT (dry parse of the full tree at main, commit c4d4d3e, 2026-12-25): 4 documents
   # (one per data/ folder: BnF NAF 27401, BnF fr. 263, Lisbon IL. 134 and IL. 135) /
   # 3788 passages over 37 pages — the repository's htr-united.yml says 3789 lines; 1 is

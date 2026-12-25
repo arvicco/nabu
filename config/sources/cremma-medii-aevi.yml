@@ -2,7 +2,7 @@ cremma-medii-aevi:   # 02-sources row 754
   adapter: Nabu::Adapters::CremmaMediiAevi
   adopted: "2026-12-25"
   axes: [classical, romance]   # Latin manuscripts: the continuum's Latin side (the htromance-latin precedent)
-  wired: false   # built; awaiting its first sync
+  wired: true   # first sync verified 2026-12-25: 21 documents / 6,811 passages
   # EXPECT (dry parse of the full tree at main 29252596, 2026-12-25): 21 documents
   # (the data registry's folders) / 6,811 passages over 120 pages — the README and
   # htr-united.yml say 7,274 lines over 121 files, exact: 463 lines are empty

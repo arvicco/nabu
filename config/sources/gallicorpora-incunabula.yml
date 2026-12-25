@@ -2,7 +2,7 @@ gallicorpora-incunabula:   # 02-sources row 753
   adapter: Nabu::Adapters::GallicorporaIncunabula
   adopted: "2026-12-25"
   axes: [romance]
-  wired: false   # built; awaiting its first sync
+  wired: true   # first sync verified 2026-12-25: 13 documents / 7,607 passages
   # EXPECT (dry parse of the full tree at main 6e050f91, 2026-12-25): 13 documents
   # (the items with a TEI header) / 7,607 passages over 149 pages — the
   # repository's htr-united.yml says 7,608 lines over 149 files, exact (1 empty

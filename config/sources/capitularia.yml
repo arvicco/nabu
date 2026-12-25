@@ -2,7 +2,7 @@ capitularia:   # 02-sources row 750
   adapter: Nabu::Adapters::Capitularia
   adopted: "2026-12-25"
   axes: [classical, romance]   # medieval Latin: the continuum's Latin side (the openmgh precedent)
-  wired: false
+  wired: true   # first sync verified 2026-12-25: 414 documents / 18,645 passages
   # EXPECT (dry parse of the tree at master, 2026-12-25): 414 documents /
   # 18,645 passages — 262 edited capitularies (the Boretius–Krause text,
   # 6,041 chapters and rubrics) and 152 manuscript witnesses (12,604

@@ -2,7 +2,7 @@ ciham-fabliaux:   # 02-sources row 748
   adapter: Nabu::Adapters::CihamFabliaux
   adopted: "2026-12-25"
   axes: [romance]
-  wired: false   # awaiting the first real sync
+  wired: true   # first sync verified 2026-12-25: 5 documents / 2,070 passages
   # EXPECT (dry parse of the full tree at master, commit 8df34b4, 2026-12-25): 5 documents
   # (one per data/ folder) / 2070 passages over 25 pages — the repository's htr-united.yml
   # says 2070 lines; none empty; 0 skipped, 0 unrecognized in the sparse clone (about 2 MB).

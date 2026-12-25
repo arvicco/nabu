@@ -3,7 +3,7 @@ iforal:   # 02-sources row 751
   adopted: "2026-12-25"
   # romance: Latin and Old Portuguese royal charters (the Latin-to-vernacular continuum).
   axes: [romance]
-  wired: false   # built; awaiting its first sync
+  wired: true   # first sync verified 2026-12-25: 67 documents / 8,009 passages
   # EXPECT (dry parse of the full tree at main b09f7c75, 2026-12-25): 67 documents
   # (the charter folders) / 8,009 passages over 180 pages — the dataset's
   # HTR-United record says 8,009 lines, 180 files and 183 regions, all exact (no

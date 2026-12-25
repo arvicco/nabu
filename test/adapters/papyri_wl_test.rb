@@ -230,11 +230,11 @@ class PapyriWlTest < Minitest::Test
     end
   end
 
-  def test_registry_row_exists_unwired_with_manual_sync_policy
+  def test_registry_row_exists_wired_with_manual_sync_policy
     row = Nabu::SourceRegistry.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "sources"))["papyri-wl"]
     refute_nil row
     assert_equal ADAPTER, row.adapter_class
     assert_equal "manual", row.sync_policy
-    refute row.wired
+    assert row.wired
   end
 end

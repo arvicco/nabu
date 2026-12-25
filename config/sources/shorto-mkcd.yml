@@ -2,12 +2,7 @@ shorto-mkcd:
   adapter: Nabu::Adapters::ShortoMkcd
   adopted: "2026-12-25"
   axes: [sea, etym]
-  wired: false  # awaiting the first sync: expect 3,001 entries in one shelf
-                # (2,627 etyma — Part 3's 2,260 with 538(I)/(II) and the
-                # lettered numbers, Appendix A 245, Appendix B 122 — and 374
-                # cross-reference entries from 301 pointer blocks), 18,795
-                # reflex rows; eyeball nabu define '*mat' (Old Mon mat,
-                # Vietnamese mặt) and nabu etym jeṅ --lang okz, then flip.
+  wired: true   # first sync verified 2026-12-25: 3,001 entries
   # H. L. Shorto, A Mon-Khmer Comparative Dictionary, ed. Paul Sidwell with
   # Doug Cooper and Christian Bauer (Pacific Linguistics 579; ANU, 2006):
   # the comparative lexicon of Mon-Khmer — numbered etyma of

@@ -65,12 +65,12 @@ class ShortoMkcdTest < Minitest::Test
     assert_equal :dictionary, KLASS.content_kind
   end
 
-  def test_registry_row_is_unwired_manual_on_the_southeast_asian_and_etymology_desks
+  def test_registry_row_is_wired_manual_on_the_southeast_asian_and_etymology_desks
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     row = registry["shorto-mkcd"]
     refute_nil row, "config/sources/ must register shorto-mkcd"
     assert_equal KLASS, row.adapter_class
-    refute row.wired, "wired only after the verified first sync"
+    assert row.wired, "wired after the verified first sync"
     assert_equal "manual", row.sync_policy
   end
 
