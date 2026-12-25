@@ -1,0 +1,22 @@
+sources:
+  celt:
+    # kind machine-postured — kind_map.yml facet keyword (the header's textClass terms).
+    lect: {posture: dates, note: "Irish is written onto the registry's own anchors at parse time from
+        each header's langUsage line for ga ('The text is in Middle Irish.' → mga; Old → sga;
+        Early Modern / Classical Modern → ghc); a line naming several stages, or none, takes the
+        stage whose band holds the composition envelope's midpoint. Latin stays bare la (→ lat),
+        English is enm before 1500 and en after, French xno when the header says Anglo-Norman,
+        else fro/frm by date: the date-band inference stages lat and en from each header's
+        composition dates. The editors' English (subtitles, supplied titles) inside a text in
+        another language is en"}
+    dating: {posture: dated, note: "each header's creation statement, class composition: its
+        <dateRange from/to> (min–max over several), else its <date> (@value or the year, a decade
+        '1840s' widening to ten years), else the years its prose names; the statement verbatim as
+        raw. :structured"}
+    places: {posture: unplaced, note: "no place of composition is claimed in the header. The names
+        CELT tags inside the text (<pn> places, <ps> persons, each with its regularized form) ride
+        per-passage 'places' and 'persons' mentions, projected as passage facets — mentions, never
+        a document place"}
+    script: {posture: implied, note: "Latin script; the Irish texts in the editions' normalized
+        transcription with the macron, the Tironian et ⁊ and the dotted consonants (ḟ ṡ ṁ) of the
+        manuscripts' lenition marks"}

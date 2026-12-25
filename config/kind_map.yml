@@ -7348,6 +7348,27 @@ sources:
     # heads onto praise and the other sub-classes needs the full census after
     # the crawl. A whole-source declaration, the parse-time mapping call.
     source_kind: literary/poetry
+  celt:               # pre-crawl: the textClass terms of the four fixture texts and of eleven headers
+    #                   read in the census (2026-12-24/25). CELT's keywords mix genre terms with
+    #                   form (prose), period (medieval, 17c) and topic (Ulster Cycle, a saint's or
+    #                   king's name): only the genre terms are ruled; the rest mint nothing
+    #                   (open vocabulary). The full term census lands with the first crawl
+    #                   (`nabu kind census --uncovered celt`).
+    facet: keyword
+    vocabulary: open
+    map:
+      "tale/saga": literary/narrative          # the sagas and tales (G301043)
+      "poetry": literary/poetry                # G400032, L400002, F250001-001
+      "annals": historiography                 # the annals (G100001A)
+      "histor": historiography                 # CELT's truncated "history" term (G100001A, F250001-001)
+      "history": historiography                # G100054
+      "historiography": historiography         # G100054 (Keating)
+      "Saint's Life": hagiography              # the Irish lives of saints (G201000)
+      "hymn": hymn-prayer/hymn                 # L400002, Cú Chuimne's hymn to Mary
+      "law": legal/law
+      "articles": legal/treaty                 # E650001-004: articles of surrender agreed between
+      #                                          two parties, the treaty sub-class
+      "survey": administrative/register        # E580000-001, the Desmond Survey: a land register
   corpus-thomisticum: # census 2026-12-25: the works index's group headings (iopera.html), carried as
     #                   metadata genre: the bare SPAN.uno heading the page's link sits under — a
     #                   genre in the shorter sections, the work itself in the opera maiora. Counts

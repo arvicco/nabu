@@ -228,6 +228,13 @@ sources:
     passage_fields: #           edition links in each line, {value, ref = its name-index URL}
       places: place           # place mentions (Normandi, Ffrainc, Allt-y-gwinau …)
       persons: person         # person mentions (Mathau Goch, Arthur …)
+  celt:                       # the four fixture texts 2026-12-25 (pre-crawl)
+    fields:
+      keywords: keyword       # the header's textClass terms verbatim (tale/saga, poetry, annals,
+      #                         histor, Ulster Cycle …) — folded onto the kind axis in kind_map.yml
+    passage_fields: #           the names CELT tags inside the text, {value, reg = the regularized form}
+      places: place           # <pn> place names (Doire, Connaght → Connaught …)
+      persons: person         # <ps> person names (Cholum Chille, Donogh O Harte …)
   # -- The places sweep (the mining law's places half; live census
   #    2026-10-21): regional classifications the place lane only reads as
   #    a fallback, faceted verbatim on every document that carries one.

@@ -169,6 +169,8 @@ module Nabu
           #                          place = the source's provenance (orders name no place)
           "cbeta" => :dynasty_band,
           "ccmh" => :bounds_keys,
+          "celt" => :structured, # each header's creation statement: its dateRange(s), else its date(s),
+          #                        else the years its prose names; class composition; no place claim
           "cgpg" => :structured, # P153: upstream's per-volume Dates label as a century envelope
           #                        (class composition); Pre-Nicaean volumes an open-start
           #                        envelope (not_after 325, Nicaea)
