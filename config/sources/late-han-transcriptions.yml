@@ -13,7 +13,8 @@ late-han-transcriptions:
   # IPA, Late Han / Old / Middle Chinese reconstructions, pinyin, passages
   # and glossary references. One zho shelf keyed by the Chinese word as
   # found in the corpus, one entry per row; lect zho:lhan by
-  # config/lect_overrides.yml. The Gāndhārī words ride in the entry body:
-  # the registry has no Gāndhārī node (pgd unminted).
+  # config/lect_overrides.yml. The Gāndhārī source words are a second
+  # shelf, late-han-gandhari (pgd, the registry's Gāndhārī node, minted
+  # 2026-12-25), one entry per row that names one.
   # EXPECTED FIRST SYNC: 409 entries (An Shigao 75, Kang Mengxiang 54,
-  # Lokakṣema 280).
+  # Lokakṣema 280); with the Gāndhārī shelf (2026-12-25) 409 + 235 = 644.
