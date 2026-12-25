@@ -57,12 +57,17 @@ module Nabu
     # kanbun and Czech-recension varieties, the Old Khmer stages, Gāndhārī,
     # the two Bavarian varieties, the Turkish Garshuni codemap rows and the
     # Old/Middle French seam at 1330: 504 → 505 anchors, 239 → 241 stages,
-    # 70 → 74 varieties, 360 → 362 codemap).
+    # 70 → 74 varieties, 360 → 362 codemap; the same day's twenty-fourth
+    # cut carried the whole ladders of the colonial American, Punic,
+    # Libyan, Venetian and Burmese texts — Quechua, K'iche', Kaqchikel,
+    # Yucatec, Punic stages, Berber and Numidian, Venetian, the Burmese
+    # bands, Guaraní, Nheengatu and the Língua Geral rungs: 505 → 516
+    # anchors, 241 → 252 stages, 74 → 75 varieties, 362 → 367 codemap).
     module RegistryCensus
-      ANCHORS = 505
-      STAGES = 241
-      VARIETIES = 74
-      CODEMAP_ROWS = 362
+      ANCHORS = 516
+      STAGES = 252
+      VARIETIES = 75
+      CODEMAP_ROWS = 367
 
       # The one-line census rendering shared by status/list surfaces.
       LINE = [

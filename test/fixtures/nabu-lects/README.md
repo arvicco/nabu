@@ -7,6 +7,20 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-12-25 (twenty-fourth cut)** — the second 2026-12-25
+  entry, whole ladders for newly held colonial American, Punic, Libyan,
+  Venetian and Burmese texts: qwe with qwe:pro, qwc Classical Quechua,
+  quz Cusco Quechua; quc, cak and yua with their colonial stages;
+  xpu:cla and xpu:neo; ber with ber:pro and nxm Numidian; vec with
+  vec:old; obr banded to 1555, my:mid and my:mod; gug, yrl with
+  yrl:lga, the variety tpn/lgp; codemap rows qwe-pro, ber-pro, vec-old,
+  tpw-lga, tpw-lgp. 505 → 516 anchors, 241 → 252 stages, 74 → 75
+  varieties, 362 → 367 codemap rows. Copied verbatim from
+  canonical/nabu-lects (commit `8c3ddcbeea97`, `main`). `lects.yml`
+  624,732 B, sha256
+  `cf73cd103e93f4aa35262a81cb02506e2d518bbafd2dfa965d4473f63428e0aa`;
+  `codemap.yml` 26,574 B, sha256
+  `545f3355d0c3bdc4ca7c739c996fb435092e829a7195e9ab65711490713b945b`.
 - **Retrieved 2026-12-25 (twenty-third cut)** — the 2026-12-25 entry:
   zho/kanbun (Literary Chinese as written in Japan), chu/cze (the Czech
   recension of Church Slavonic), the Old Khmer stages okz:pre and
