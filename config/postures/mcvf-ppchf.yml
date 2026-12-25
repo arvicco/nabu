@@ -12,9 +12,11 @@ sources:
     dating: {posture: dated, note: "all 40 texts: the file-name date — upstream's \"date of
         composition (or best estimate)\", x = the decade (116x → 1160–1169) — as a :structured
         envelope, class composition; the sources pages' Date of composition / Date of manuscript
-        prose rides verbatim. Declared coarse: the Valois letters' per-letter dates sit in
-        date_content CODE leaves on the code lane, not mined to the passage"}
+        prose rides verbatim. The Valois letters' own date markers (date_content, 132 letters)
+        date each letter's opening passage at passage grain (axis source mcvf-ppchf-letters;
+        131 bounded, the one marker reading l581 raw only)"}
     places: {posture: unplaced, note: "no sources-page record carries a place of writing; the
-        Valois letters' places ride only inside date_content CODE leaves (code lane, verbatim)"}
+        Valois letters' places (the date marker's last segment, 110 of 132) ride their opening
+        passage's timeline row as place_name, verbatim — not matched to the gazetteer"}
     script: {posture: implied, note: "Latin-script Old and Middle French in the editions'
         spelling (the Valois autographs diplomatic: \"jnantilhonme\", \"anvoiant\")"}

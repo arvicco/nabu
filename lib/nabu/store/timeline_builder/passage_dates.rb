@@ -46,7 +46,11 @@ module Nabu
           "kannada-texts" => { axis_source: "kannada-texts-inscriptions", key: "date", place_key: "place",
                                shape: :bounds },
           # The Manbun rōtō: each record's opening clause (ManrotoDates).
-          "manroto" => { axis_source: "manroto-records", key: "entry_date", shape: :year_in_force }
+          "manroto" => { axis_source: "manroto-records", key: "entry_date", shape: :year_in_force },
+          # The Valois letters (mcvf-ppchf): each letter's date marker, on
+          # its opening passage (McvfPpchf.letter_date).
+          "mcvf-ppchf" => { axis_source: "mcvf-ppchf-letters", key: "letter_date", place_key: "letter_place",
+                            shape: :bounds }
         }.freeze
 
         BATCH = 2_000

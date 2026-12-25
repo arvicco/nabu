@@ -161,6 +161,38 @@ class McvfPpchfTest < Minitest::Test
     assert_equal :structured, Nabu::Store::TimelineBuilder::MetadataDates::SHAPES["mcvf-ppchf"]
   end
 
+  # --- the Valois letters' own dates ------------------------------------------
+
+  def test_a_letter_s_date_marker_dates_its_opening_passage
+    passages = document(VALOIS)
+    opening = passages.first
+    assert_equal({ "not_before" => 1573, "not_after" => 1573, "raw" => "1573, [fin mai]" },
+                 opening.annotations.fetch("letter_date"))
+    assert_equal "A LUDOVIC DE GONZAGUE, DUC DE NEVERS", opening.annotations.fetch("letter_addressee")
+    refute opening.annotations.key?("letter_place"), "this letter's marker names no place"
+    assert(passages.drop(1).none? { |p| p.annotations.key?("letter_date") }, "one date per letter, on its opening")
+  end
+
+  def test_letter_dates_read_their_years_and_place_from_upstream_s_markers
+    date = ->(raw) { Nabu::Adapters::McvfPpchf.letter_date(raw) }
+    # Values verbatim from 158x-valois-autograph-mcvf-p.psd's date_content markers.
+    assert_equal [1574, 1574, "Lyon"], date.call("[1574,_fin_août-début_septembre,_Lyon]").values_at(0, 1, 2)
+    assert_equal [1578, 1579, nil], date.call("[1578,_automne-1579]").values_at(0, 1, 2)
+    assert_equal [1581, 1581, "Bordeaux"], date.call("1581,_[21_mars],_Bordeaux").values_at(0, 1, 2)
+    assert_equal [1581, 1581, "Cadillac"], date.call("[1581,_fin_février,_Cadillac]_I").values_at(0, 1, 2)
+    assert_equal [1578, 1578, "Le Port-Sainte-Marie"],
+                 date.call("[1578,_fin_de_l'année,_Le_Port-Sainte-Marie]").values_at(0, 1, 2)
+    assert_equal [1581, 1582, nil], date.call("[1581,_fin_de_l'année-début_1582]").values_at(0, 1, 2)
+    assert_equal [nil, nil, "Nérac"], date.call("[l581,_24-26_novembre,_Nérac]").values_at(0, 1, 2),
+                 "upstream's l581 is not read as a year: raw only, counted, never rowed"
+  end
+
+  def test_the_letter_dates_project_at_passage_grain
+    spec = Nabu::Store::TimelineBuilder::PassageDates::REGISTRY.fetch("mcvf-ppchf")
+    assert_equal({ axis_source: "mcvf-ppchf-letters", key: "letter_date", place_key: "letter_place",
+                   shape: :bounds }, spec)
+  end
+
   def test_a_psd_without_a_sources_record_falls_back_to_its_file_name
     Dir.mktmpdir do |work|
       dir = File.join(work, "data", "MCVF_2.0_2021", "parsed-files")
