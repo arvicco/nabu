@@ -22,6 +22,8 @@ module Nabu
     # rank; the walk reads it after the ranked books, in passage order.
     # Ranks compare only within one source.
     class BookOrder
+      # const: the hub's work ids in canon order (config/alignments.yml) — a
+      # reading-order rule, not a corpus claim
       WORK_SEQUENCE = %w[ot psalms nt].freeze
 
       # The book order of the registry at +path+ (a missing file orders
