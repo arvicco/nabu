@@ -125,6 +125,29 @@ module Nabu
       # The run-approval gateway over +local_dir+.
       def self.approvals(local_dir) = RunApprovals.new(dir: RunApprovals.dir(local_dir))
 
+      # The run-request kinds a finished plain sync of a source did IN
+      # FULL: "load" (its load ran — not --fetch-only) and "crawl" (it
+      # fetched, and every paced lane's last slice reached its cone's end,
+      # PacedCrawl.cone_done? — a slice short of it is not the crawl's job
+      # done). Read offline from the crawl ledgers.
+      def self.kinds_done_by_sync(adapter:, canonical:, parse_only:, fetch_only:)
+        kinds = fetch_only ? [] : ["load"]
+        return kinds if parse_only || !adapter.respond_to?(:paced_crawls)
+
+        lanes = adapter.paced_crawls(canonical).values
+        kinds << "crawl" if lanes.any? && lanes.all? { |lane| PacedCrawl.cone_done?(lane.last_slice) }
+        kinds
+      end
+
+      # A plain sync's close of the answered requests it did the job of
+      # (RunApprovals#close_by_sync!): the cards it ended.
+      def self.close_requests_done_by_sync(config:, entry:, parse_only:, fetch_only:, done:)
+        kinds = kinds_done_by_sync(adapter: entry.build_adapter, canonical: File.join(config.canonical_dir, entry.slug),
+                                   parse_only: parse_only, fetch_only: fetch_only)
+        gateway = RunApprovals.new(dir: RunApprovals.dir(config.local_dir))
+        kinds.flat_map { |kind| gateway.close_by_sync!(kind: kind, scope: entry.slug, done: done) }
+      end
+
       # The card id of the run this process is a step of (nil = none).
       def self.parent_id(env: ENV)
         value = env.fetch(PARENT_ENV, "").to_s.strip

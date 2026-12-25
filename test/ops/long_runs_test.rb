@@ -574,6 +574,26 @@ class LongRunsTest < Minitest::Test
     assert_match(/fetches its list of pages first when none is held/, Nabu::Ops::RunApprovals.on_yes("crawl", "alpha"))
   end
 
+  # What a finished plain sync did in full, as a run request names it: its
+  # load (unless it only fetched) and its crawl (it fetched, and every lane
+  # reached its cone's end — a slice short of it leaves the crawl asked).
+  def test_the_kinds_a_sync_did_in_full
+    lanes = lambda do |*slices|
+      adapter = Object.new
+      engines = slices.each_with_index.to_h { |slice, i| ["lane#{i}", Struct.new(:last_slice).new(slice)] }
+      adapter.define_singleton_method(:paced_crawls) { |_dir| engines }
+      adapter
+    end
+    done = { "census" => 135, "classification" => "cone_exhausted" }
+    short = { "census" => 135, "classification" => "slice_limit", "remaining" => { "after" => 35 } }
+    kinds = ->(adapter, **flags) { L.kinds_done_by_sync(adapter: adapter, canonical: @tmp, **flags) }
+    assert_equal %w[load crawl], kinds.call(lanes.call(done), parse_only: false, fetch_only: false)
+    assert_equal %w[crawl], kinds.call(lanes.call(done), parse_only: false, fetch_only: true)
+    assert_equal %w[load], kinds.call(lanes.call(done, short), parse_only: false, fetch_only: false)
+    assert_equal %w[load], kinds.call(lanes.call(done), parse_only: true, fetch_only: false), "no fetch, no crawl"
+    assert_equal %w[load], kinds.call(Object.new, parse_only: false, fetch_only: false), "not a paced source"
+  end
+
   # A crawl suspended by declaration is never started — by `runs start`
   # nor by the rake alias (which calls the same start) — and the refusal
   # reads the same declaration, in the same words, as the roster.

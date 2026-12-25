@@ -144,6 +144,30 @@ class RunApprovalsTest < Minitest::Test
                  outcomes)
   end
 
+  # A plain sync that did what an answered request describes ends it
+  # (succeeded, saying so) — the card never reads "not started" over a
+  # job that is done. Only answered cards of exactly that kind and scope;
+  # an asked card waits for its answer and a running one for its run.
+  def test_a_sync_that_did_the_job_closes_the_answered_card_and_nothing_else
+    done = answered(kind: "crawl", scope: "gutorglyn")
+    other_kind = answered(kind: "load", scope: "gutorglyn")
+    other_scope = answered(kind: "crawl", scope: "ecg")
+    asked = ask(kind: "crawl", scope: "korpus16").name
+    running = answered(kind: "crawl", scope: "damos")
+    @alive[11] = true
+    gateway.begin_run!(running, run_id: "r1", pid: 11)
+
+    closed = %w[gutorglyn korpus16 damos].flat_map do |scope|
+      gateway.close_by_sync!(kind: "crawl", scope: scope, done: "bin/nabu sync #{scope} on 2026-11-29")
+    end
+    assert_equal [done], closed.map(&:name)
+    card = gateway.find(done)
+    assert_equal ["ended", "succeeded", "done by bin/nabu sync gutorglyn on 2026-11-29 (no run under the card)"],
+                 [card.state, card.outcome, card.outcome_note]
+    assert_equal(%w[answered answered asked running],
+                 [other_kind, other_scope, asked, running].map { |name| gateway.find(name).state })
+  end
+
   def test_no_refuses_an_asked_card_and_cancels_an_answered_or_running_one_stopping_its_run
     asked = ask(scope: "erab")
     refused, verb = gateway.answer_no!(asked.name, started_by: "owner", terminal: true)

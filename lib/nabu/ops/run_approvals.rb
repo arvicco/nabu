@@ -312,6 +312,26 @@ module Nabu
         card_from(data)
       end
 
+      # A plain sync that did what an answered request of exactly +kind+
+      # and +scope+ describes (the caller decides that) ends it succeeded,
+      # +done+ naming the sync — no run began under it, so nothing is
+      # charged. Asked cards wait for their answer, running ones for their
+      # run. Anyone may (it only closes a job already done). Returns the
+      # cards it ended.
+      def close_by_sync!(kind:, scope:, done:)
+        all.select { |card| card.kind == kind && card.scope == scope.to_s && card.answered? }.filter_map do |card|
+          ended = false
+          data = locked(card.name, render: -> { ended }) do |fields|
+            next unless card_from(fields).answered?
+
+            end_fields!(fields, "succeeded", "done by #{one_line(done)} (no run under the card)")
+            write_used!(fields)
+            ended = true
+          end
+          card_from(data) if ended
+        end
+      end
+
       # The gate: every asked card expires (the loop files it again or
       # drops it with a reason), and the gate mark is written — "ended
       # since the last gate" and the phase tally count from it.
