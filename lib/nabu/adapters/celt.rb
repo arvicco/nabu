@@ -66,6 +66,20 @@ module Nabu
     # year-coded, so a held text whose header dates its composition to
     # 1700 or later is skipped at discovery ("composed-after-1700").
     #
+    # The first full read (2026-12-25), against the 505: 493 fetched at
+    # the linked url; 12 answered 404 there. Eleven of those (E560001-001,
+    # E570001-001, E590002, E610002, E610003, E650002-001, E670001-001,
+    # -002, -003, E690001-001, I100081) are served under texts/xml/ though
+    # the list links texts/ — #fetch_text! asks the sibling directory, and
+    # SIBLING_DIR_RELEASE hands the twelve back once; I100078 is served in
+    # neither directory (HTML only) and stays ledgered denied. Held 504.
+    # Eight held texts are skipped composed-after-1700 (G300014 18th–19th
+    # c., G301038 1715, G303025 1765, G307004 1899, G307006 1890, G308100
+    # late 18th c., G402579 1814, G405991 1728). 496 documents; 491 parse,
+    # five stop (the parser's class note: &yogh; G600005, &etilde; G301900,
+    # &iacugr; G600024 and L201080, and O100079A served cut short at 86,016
+    # bytes, mid-paragraph). 491 + 5 + 8 + 1 = 505.
+    #
     # == Licence (read 2026-12-25)
     #
     # The FAQ on copyright, verbatim: "All the texts can be searched, read on screen,
@@ -114,6 +128,14 @@ module Nabu
         schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 1, stop_after_zero_slices: 3)
       )
       LEDGER_CLASSES = TEXT_CRAWL.class_names.freeze
+      # The first read (2026-12-25) ledgered 12 texts denied: the list links
+      # them under texts/ and texts/ answers 404, while 11 are served under
+      # texts/xml/ (.fetch_text! now asks the sibling directory). This hands
+      # the twelve back once; I100078, served in neither, is ledgered again.
+      SIBLING_DIR_RELEASE = Nabu::PacedCrawl::Release.new(
+        name: "texts-xml-sibling-2026-12", ledger_class: "denied", select: ->(_id) { true },
+        note: "re-asking %<count>d text(s) ledgered denied before the texts/xml/ sibling was asked"
+      )
       DENIED_STATUSES = [403, 404, 410].freeze
       TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
       # const: the scope's period line, the row's ruling ("composed before 1700").
@@ -233,16 +255,19 @@ module Nabu
       # -- dates and languages (shared by discover and parse) -------------------
 
       # The creation statement's composition envelope: the stated
-      # <dateRange>s (min from … max to), else the <date>s, else the years
-      # the statement's prose names (decades "1840s" and centuries "12th
-      # century" widen). nil when nothing is stated.
+      # <dateRange>s (min from … max to; a range with no from/to by the
+      # years its own text names, "<dateRange>1501–1600</dateRange>"), else
+      # the <date>s, else the years the statement's prose names (decades
+      # "1840s" and centuries "12th century" widen). nil when nothing is
+      # stated.
       def self.envelope(creation)
         return nil unless creation
 
         ranges = Array(creation["ranges"]).filter_map do |range|
           from = year(range["from"])
-          to = year(range["to"]) || from
-          [from, to] if from
+          next years(range["text"]).minmax.compact.then { |pair| pair.empty? ? nil : pair } unless from
+
+          [from, year(range["to"]) || from]
         end
         bounds = ranges.flatten
         bounds = Array(creation["dates"]).flat_map { |date| years(date) } if bounds.empty?
@@ -269,17 +294,22 @@ module Nabu
 
       IRISH_STAGES = [["Early Modern", "ghc"], ["Classical Modern", "ghc"], ["Classical", "ghc"],
                       ["Old", "sga"], ["Middle", "mga"], ["Modern", "ga"]].freeze
-      private_constant :IRISH_STAGES
+      IRISH_STAGE_LABEL = /\b(?:#{IRISH_STAGES.map { |label, _| Regexp.escape(label) }.join('|')})\b/i
+      private_constant :IRISH_STAGES, :IRISH_STAGE_LABEL
 
       # The Irish anchor a text's Irish is written in: the one stage the
       # header's langUsage line for "ga" names ("The text is in Middle
       # Irish."); several named or none → the stage whose registry band
       # holds the envelope's midpoint (sga to 900, mga to 1200, ghc to
       # 1700); no date either → the first stage named, else bare ga.
+      # The header's spelling varies: "early Modern Irish", and "(Early)
+      # Modern Irish" — the editors' hedge on Early Modern, never the
+      # Modern Irish of after 1700.
       def self.irish_code(lang_usage, envelope)
         line = Array(lang_usage).find { |row| row["id"] == "ga" }&.fetch("text", nil).to_s
-        named = line.scan(Regexp.union(IRISH_STAGES.map(&:first))).map do |label|
-          IRISH_STAGES.find { |prefix, _| prefix == label }.last
+        line = line.gsub(/\(early\)\s+modern/i, "Early Modern")
+        named = line.scan(IRISH_STAGE_LABEL).map do |label|
+          IRISH_STAGES.find { |prefix, _| prefix.casecmp?(label) }.last
         end.uniq
         return named.first if named.size == 1
         return band_stage(envelope) if envelope
@@ -369,14 +399,17 @@ module Nabu
       end
 
       # The texts lane: the held list's in-scope ids in list order, held =
-      # texts/<id>.xml, one paced GET per id.
-      def text_crawl(workdir, progress: nil)
+      # texts/<id>.xml, one paced GET per id. Its one-time release runs with
+      # the lane's next slice (+releases+ is the lane's own; the shared
+      # engine conformance builds the lane without it).
+      def text_crawl(workdir, progress: nil, releases: [SIBLING_DIR_RELEASE])
         Nabu::PacedCrawl::Engine.new(
           spec: TEXT_CRAWL.with(delay: @delay, slice: @slice, timeout_backoff: @timeout_backoff),
           dir: workdir, progress: progress,
           universe: -> { held_census(workdir).map(&:id) },
           held: ->(id) { File.file?(text_path(workdir, id)) },
-          fetch_one: ->(id) { fetch_text!(workdir, id) }
+          fetch_one: ->(id) { fetch_text!(workdir, id) },
+          releases: releases
         )
       end
 
@@ -528,8 +561,9 @@ module Nabu
         return nil unless creation
 
         self.class.envelope(
-          "ranges" => creation.scan(/<dateRange\b[^>]*>/).map do |tag|
-            { "from" => tag[/\bfrom\s*=\s*"([^"]*)"/, 1], "to" => tag[/\bto\s*=\s*"([^"]*)"/, 1] }
+          "ranges" => creation.scan(%r{<dateRange\b([^>]*?)(?:/>|>(.*?)</dateRange>)}m).map do |attrs, text|
+            { "from" => attrs[/\bfrom\s*=\s*"([^"]*)"/, 1], "to" => attrs[/\bto\s*=\s*"([^"]*)"/, 1],
+              "text" => text.to_s.gsub(/<[^>]*>/, " ") }
           end,
           "dates" => creation.scan(%r{<date\b([^>]*)>(.*?)</date>}m).map do |attrs, text|
             attrs[/\bvalue\s*=\s*"([^"]*)"/, 1] || text
@@ -584,13 +618,19 @@ module Nabu
       end
 
       # One GET → an Outcome: :ok (a TEI file, stored byte for byte), :empty
-      # (a 200 that is no TEI file), :denied (403/404/410), :timeout.
+      # (a 200 that is no TEI file), :denied (403/404/410), :timeout. A 404
+      # at the listed url asks the sibling directory once, a pause later:
+      # the list links some masters under texts/ that are served under
+      # texts/xml/ (E560001-001 and ten more on 2026-12-25).
       def fetch_text!(workdir, id)
         url = held_census(workdir).find { |row| row.id == id }&.url
         raise FetchError, "#{SLUG}: #{id} is not in the held list" unless url
 
-        response, = Nabu::RedirectFollow.get(url, http: @http, error: Nabu::FetchError,
-                                                  accept: [200, *DENIED_STATUSES], headers: request_headers)
+        response = get_text(url)
+        if response.status == 404
+          sleep(@delay) if @delay.positive?
+          response = get_text(sibling_url(url))
+        end
         return outcome(:denied, response) if DENIED_STATUSES.include?(response.status)
 
         body = response.body.to_s
@@ -601,6 +641,15 @@ module Nabu
         raise unless e.message.match?(TIMEOUT_PATTERN)
 
         Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+      end
+
+      def get_text(url)
+        Nabu::RedirectFollow.get(url, http: @http, error: Nabu::FetchError,
+                                      accept: [200, *DENIED_STATUSES], headers: request_headers).first
+      end
+
+      def sibling_url(url)
+        url.include?("/texts/xml/") ? url.sub("/texts/xml/", "/texts/") : url.sub("/texts/", "/texts/xml/")
       end
 
       def outcome(status, response)

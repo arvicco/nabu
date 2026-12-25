@@ -88,6 +88,11 @@ class CeltTest < Minitest::Test
     assert_equal [1329, 1469], C.envelope("text" => "The Latin original was written between 1329 and 1334; " \
                                                     "the translation c. 1469")
     assert_equal [1101, 1200], C.envelope("text" => "12th century")
+    # G600013: "Irish translation: <dateRange exact="none">1501–1600</dateRange>
+    # English translation: <date>1928</date>" — the range states its years
+    # only as text, and a range outranks the dates.
+    assert_equal [1501, 1600], C.envelope("ranges" => [{ "text" => "1501–1600" }], "dates" => ["1928"])
+    assert_equal [1701, 1800], C.envelope("ranges" => [{ "text" => "late 18th century" }])
     assert_nil C.envelope("text" => "By unknown authors.")
     assert_nil C.envelope(nil)
   end
@@ -104,6 +109,10 @@ class CeltTest < Minitest::Test
     assert_equal "sga", C.irish_code(usage.call("The text is in Old and Middle Irish."), nil),
                  "several stages and no date: the first named"
     assert_equal "ga", C.irish_code([], nil)
+    assert_equal "ghc", C.irish_code(usage.call("The text and footnotes are in (Early) Modern Irish."), [1001, 1352]),
+                 "the editors' hedge on Early Modern (G600011), never post-1700 Modern Irish"
+    assert_equal "ghc", C.irish_code(usage.call("Over 99% of the text is in early Modern Irish."), [976, 1500])
+    assert_equal "ga", C.irish_code(usage.call("The text is in Modern Irish."), [1530, 1530])
   end
 
   def test_language_codes_by_language_and_period
@@ -294,6 +303,86 @@ class CeltTest < Minitest::Test
     db&.disconnect
   end
 
+  # --- the first full read's quarantine, as regressions (local cuts/) ---------------
+  #
+  # cuts/<id>.xml: the served prolog and header of a text with the body
+  # blocks that stopped it (README: each cut and its recipe).
+
+  # Each named character, with the authority the parser's table cites.
+  NAMED = {
+    "G100001A" => "Ninnidh mc. Setṅi.", # ndot: CELT method.html, the séimhiú dot-over
+    "G301900" => "DÍUDERC ṄDÉR", # Ndot
+    "G102900" => "Uí Chuirp a ro-ḟeas. Ar̄.", # rmacr: method.html, macrons on non-vowels
+    "G503000" => "Cīa līn ro-buī ạ glinn i n-glinn.", # aunderdot: G503000's own header
+    "G600011" => "✠ sator", # mcr: the HTML rendering's &#x2720;
+    "G800011A" => "᚜ᚁᚂᚃᚄᚅ ᚆ", # the Ogham letters + space mark, as rendered
+    "G103006" => "Cia mesam hi trebod?", # ISOnum quest
+    "G300011" => "trénfiru an ts˙idho", # ISOdia dot, the spacing dot above
+    "L201090" => "Θ", # ISOgrk1
+    "E580000-001" => "⅓", # ISOnum frac13
+    "G600005" => "K₂SO₄. Al₂(SO₄)₃. 24H₂O" # sub2 sub3 sub4
+  }.freeze
+
+  def test_the_named_characters_the_first_read_stopped_on_now_resolve
+    NAMED.each do |id, expected|
+      texts = parse_cut(id).passages.map(&:text)
+      assert(texts.any? { |text| text.include?(expected) }, "#{id}: #{expected}")
+    end
+    medicine = parse_cut("G600011").passages.map(&:text).join(" ")
+    assert_includes medicine, "℈"
+    assert_includes medicine, "℥"
+    variants = parse_cut("G103006").passages.flat_map { |passage| passage.annotations.fetch("variants", []) }
+    assert_includes variants, { "wit" => "L", "text" => "tairrseach (!)" }
+    assert(parse_cut("G103006").passages.any? { |passage| passage.text.include?("Dirna (.i. cloch) in Dagdai") })
+  end
+
+  def test_a_reference_inside_a_comment_is_not_text
+    bytes = File.binread(cut_path("G201015"))
+    assert_includes bytes, "<!--&supa;-->"
+    prepared = P.prepare(bytes, path: cut_path("G201015"))
+    assert_includes prepared, "<!--&supa;-->", "left as served inside the comment"
+    refute(parse_cut("G201015").passages.any? { |passage| passage.text.include?("supa") })
+  end
+
+  def test_the_markup_slips_are_mended_by_their_exact_bytes
+    assert_includes parse_cut("G600009C").passages.first.text, "atāit supositoria"
+    assert_includes parse_cut("G600030").passages.first.annotations.fetch("places"), { "value" => "Baibileoin" }
+    assert_includes parse_cut("G100056").passages.first.annotations.fetch("persons"),
+                    { "value" => "Damascenus", "reg" => "Johannes Damascenus" }
+    notes = parse_cut("E600001-030").passages.first.annotations.fetch("notes").map { |note| note["text"] }
+    assert(notes.any? { |text| text.include?("Anglo-Saxons to have derived their letters from the Irish") })
+    texts = parse_cut("G600021").passages
+    assert_includes texts.first.text, "as leor mar dosis"
+    assert_includes texts.last.annotations.fetch("notes").first["text"], "Ó Conchubhair"
+    assert_includes parse_cut("G300010").metadata.fetch("keywords"), "Giolla Riabach Ó Cléirigh"
+    assert parse_cut("E660001-001").passages.first.text.start_with?("Whereas an unnatural insurrection")
+    assert parse_cut("E670001-001").passages.first.text.start_with?("The great Case of Liberty of Conscience")
+    assert_equal %w[1.1 2.1 3.1], parse_cut("G301004").passages.map { |passage| passage.urn.split(":").last },
+                 "sections 1 and 2 closed before the next opens, never nested"
+  end
+
+  def test_a_creation_range_stated_as_text_dates_the_text_and_keeps_it_in_scope
+    document = parse_cut("G600013")
+    assert_equal [1501, 1600], document.metadata.fetch("date").values_at("not_before", "not_after")
+    assert_equal "ghc", document.language, "(Early) Modern Irish"
+    Dir.mktmpdir do |dir|
+      FileUtils.mkdir_p(File.join(dir, "texts"))
+      FileUtils.cp(cut_path("G600013"), File.join(dir, "texts", "G600013.xml"))
+      assert_equal ["urn:nabu:celt:G600013"], adapter.discover(dir).map(&:id)
+      assert_equal [], adapter.discovery_skips(dir).notes
+    end
+  end
+
+  # The names no authority establishes, and the one text served cut short:
+  # each still stops its text.
+  def test_what_still_stops_names_itself
+    { "G600005" => /unknown named entity &yogh;/, "G301900" => /unknown named entity &etilde;/,
+      "G600024" => /unknown named entity &iacugr;/, "O100079A" => /Premature end of data/ }.each do |id, message|
+      error = assert_raises(Nabu::ParseError, id) { parse_cut(id, dir: "stops") }
+      assert_match message, error.message
+    end
+  end
+
   # --- fetch: the list, then the paced texts lane (no network) -----------------------
 
   def test_fetch_reads_the_list_then_the_texts_it_scopes_in
@@ -318,6 +407,29 @@ class CeltTest < Minitest::Test
       ledger = JSON.parse(File.read(File.join(dir, C::LEDGER_FILE)))
       assert_equal ["L100015A"], ledger.fetch("denied")
     end
+  end
+
+  # The list links E560001-001 under texts/, which answers 404; the master
+  # is served under texts/xml/ (as for ten more on 2026-12-25). The twelve
+  # the first read ledgered denied are handed back once.
+  def test_a_404_asks_the_sibling_directory_and_the_first_reads_denials_are_released
+    require_fixtures!
+    row = %(<tr><td>t</td><td><a href="http://www.ucc.ie/celt/texts/E560001-001.xml">XML</a></td></tr>)
+    stub_request(:get, C::LIST_URL)
+      .to_return(status: 200, body: %(<p><font size="4">English Texts: 16th&ndash;18th Century</font></p>) \
+                                    "<table>#{row}</table>")
+    stub_request(:get, "https://celt.ucc.ie/texts/E560001-001.xml").to_return(status: 404, body: "Not Found")
+    stub_request(:get, "https://celt.ucc.ie/texts/xml/E560001-001.xml")
+      .to_return(status: 200, body: File.binread(File.join(tree, "texts", "E650001-004.xml")))
+    Dir.mktmpdir do |dir|
+      File.write(File.join(dir, C::LEDGER_FILE), JSON.generate("denied" => ["E560001-001"]))
+      quiet_adapter.fetch(dir)
+      assert File.file?(File.join(dir, "texts", "E560001-001.xml"))
+      ledger = JSON.parse(File.read(File.join(dir, C::LEDGER_FILE)))
+      assert_equal [], ledger.fetch("denied")
+      assert ledger.fetch("released").key?(C::SIBLING_DIR_RELEASE.name)
+    end
+    assert_requested(:get, "https://celt.ucc.ie/texts/xml/E560001-001.xml", times: 1)
   end
 
   def test_the_crawl_list_hook_fetches_the_list_once_and_no_text
@@ -358,7 +470,7 @@ class CeltTest < Minitest::Test
     FileUtils.mkdir_p(File.join(dir, "map"))
     File.write(File.join(dir, "map", "publishd.html"),
                %(<p><font size="4">Irish Texts: Narrative literature</font></p><table>#{rows.join}</table>))
-    quiet_adapter(slice: slice).text_crawl(dir)
+    quiet_adapter(slice: slice).text_crawl(dir, releases: [])
   end
 
   def paced_crawl_hold!(dir, id)
@@ -377,6 +489,16 @@ class CeltTest < Minitest::Test
     require_fixtures!
     ref = adapter.discover(tree).find { |candidate| candidate.id == urn } || flunk("no fixture ref #{urn}")
     adapter.parse(ref)
+  end
+
+  def cut_path(id, dir: "cuts")
+    require_fixtures!
+    File.join(Nabu::TestSupport.local_fixtures(SLUG), *(dir == "cuts" ? ["cuts"] : ["cuts", dir]), "#{id}.xml")
+  end
+
+  def parse_cut(id, dir: "cuts")
+    path = cut_path(id, dir: dir)
+    adapter.parse(Nabu::DocumentRef.new(source_id: SLUG, id: "urn:nabu:celt:#{id}", path: path, metadata: {}))
   end
 
   def require_fixtures!
