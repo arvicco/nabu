@@ -176,6 +176,8 @@ module Adapters
       end
       assert_equal([ADAPTER::ZIP_URL], calls.map { |c| c[:url] })
       assert_equal Nabu::WikiFetch::USER_AGENT, calls.first[:http].headers["User-Agent"]
+      assert_equal ADAPTER::ZENODO_PACE_SECONDS, calls.first[:pace_seconds], "Zenodo reads are spaced"
+      assert_operator calls.first[:pace_seconds], :>=, 10
     end
 
     def test_a_changed_deposit_directory_fails_loudly
