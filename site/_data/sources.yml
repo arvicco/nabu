@@ -1493,7 +1493,7 @@ sources:
     entries: 89860
     entries_display: '89,860'
     holdings: 89,860 entries
-    canonical_display: 213 MB
+    canonical_display: 212 MB
   drat:
     name: DRAT — the Database of Ritual and Alchemical Texts (Egypt, 2000 BCE–1100
       CE; version 1)
@@ -7415,11 +7415,12 @@ shelves:
     - wurzburg-glosses
     - early-irish-glossaries
     - llyfr-ancr
-    documents: 5811
-    documents_display: '5,811'
-    passages: 276475
-    passages_display: '276,475'
-    size_display: 5,811 / 276,475
+    - gutorglyn
+    documents: 5946
+    documents_display: '5,946'
+    passages: 284725
+    passages_display: '284,725'
+    size_display: 5,946 / 284,725
   coptic:
     sources:
     - coptic-scriptorium
