@@ -2,6 +2,7 @@
 
 require_relative "../normalize"
 require_relative "../adapters/pali_lemma_layer"
+require_relative "dpd_form_layer"
 
 module Nabu
   module Store
@@ -35,7 +36,8 @@ module Nabu
       # lies on, their urn prefix and language. Explicit, the LemmaKeys
       # pattern — a second layer is a deliberate registration.
       REGISTRY = {
-        "pali-canon-lemmas" => { target: "suttacentral", language: "pli" }
+        "pali-canon-lemmas" => { target: "suttacentral", language: "pli" },
+        "dpd" => { target: "tipitaka-lk", language: "pli", projection: "DpdFormLayer" }
       }.freeze
 
       Layer = Data.define(:slug, :target, :language, :dir)
@@ -101,7 +103,17 @@ module Nabu
           next if source_id.nil? || target_id.nil?
 
           progress&.stage("lemma layer: #{layer.slug} on #{layer.target}")
-          results[layer.slug] = apply_layer!(catalog, fulltext, layer, source_id, target_id, ids)
+          # A layer registered with its own projection (a module of Store,
+          # one file each) answers apply!(catalog:, fulltext:, layer:, …).
+          projection = REGISTRY.fetch(layer.slug)[:projection]
+          results[layer.slug] =
+            if projection
+              Store.const_get(projection).apply!(catalog: catalog, fulltext: fulltext, layer: layer,
+                                                 source_id: source_id, target_id: target_id, ids: ids,
+                                                 progress: progress)
+            else
+              apply_layer!(catalog, fulltext, layer, source_id, target_id, ids)
+            end
         end
       end
 
