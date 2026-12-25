@@ -650,6 +650,8 @@ module Nabu
           "ref" => :structured,
           "rem" => :structured,
           "ren" => :structured,
+          "rhyddiaith" => :structured, # each manuscript's Huws date band from the index (the copy,
+          #                              no class); no place claim
           "rkts-kanjur" => :structured, # each edition's block-carving years (Lhasa 1920–1934,
           #                               Lithang 1608–1623), date_class edition — the texts
           #                               themselves are 8th–14th-century translations, undated

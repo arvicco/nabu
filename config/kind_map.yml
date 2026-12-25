@@ -7412,3 +7412,26 @@ sources:
       "Opera liturgica": ritual/liturgy                # 4 — the office and mass of Corpus Christi
       "Preces": hymn-prayer                            # 12 — Adoro te devote and the prayers
       "Carmina": literary/poetry                       # 2 — the verses falsely ascribed
+  rhyddiaith:         # census 2026-12-25: the 56 crawled manuscripts' home pages list 379 texts,
+    #                   each with the site's genre in grey; the document (a manuscript) carries
+    #                   its texts' genres "; "-joined. Counts = texts / manuscripts.
+    metadata: genre
+    map:
+      "Law": legal/law                       # 27 / 18 — the Welsh lawbooks (Cyfraith Hywel), the
+      #                                        redactions of Iorwerth, Cyfnerth and Blegywryd
+      "History": historiography/chronicle    # 40 / 19 — Brut y Brenhinedd, Brut y Tywysogion and
+      #                                        the other histories, chronicle prose
+      "Genealogy": historiography            # 8 / 6 — lineages of saints and princes: writing the
+      #                                        past as descent (the house genealogy fold)
+      "Romance": literary/narrative          # 47 / 9 — the romances and the Charlemagne cycle
+      "Mabinogion": literary/narrative       # 25 / 6 — the Four Branches and the native tales
+      "Wisdom": literary/wisdom              # 30 / 9 — triads, proverbs, the sayings of the wise
+      "Medical": scholarly/medicine          # 58 / 4 — the physicians' recipes and treatises
+      "Natural History": scholarly           # 18 / 6 — lapidary, herbal and the properties of things
+      "Geography": scholarly                 # 12 / 6 — Delw y Byd (the Imago Mundi) and the
+      #                                        descriptions of lands; the house Geography fold
+      "Grammar": lexical/grammar             # 2 / 2 — the bardic grammar
+    deliberate:
+      "Religious": "a subject domain, not a kind — the site's label covers saints' lives, doctrinal
+        treatises, scripture, creeds and visions alike (112 texts in 17 manuscripts); the
+        per-title fold waits on the crawl's full list of titles"

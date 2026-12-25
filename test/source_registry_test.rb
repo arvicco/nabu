@@ -221,7 +221,8 @@ class SourceRegistryTest < Minitest::Test
     registry = Nabu::SourceRegistry.load(File.expand_path("../config/sources", __dir__))
     deferred = registry.each_source.select(&:index_deferred?).map(&:slug).sort
     assert_equal %w[bokselskap corpus-thomisticum dicta-library e-rara hawramani-lexicon lnb-newspapers
-                    ndl-kotenseki niupepa nrich-geumseokmun ntvmr pleias-french-books vnsk wellcome], deferred
+                    ndl-kotenseki niupepa nrich-geumseokmun ntvmr pleias-french-books rhyddiaith vnsk
+                    wellcome], deferred
   end
 
   def test_non_hash_entry_raises_naming_the_slug

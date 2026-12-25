@@ -1,0 +1,17 @@
+sources:
+  rhyddiaith:
+    # kind machine-postured — kind_map.yml folds the site's genre labels on each manuscript's texts.
+    lect: {posture: identity, note: "wlm — prose manuscripts written c.1275–c.1450, Middle
+        Welsh on the registry's own bands (cy:emod opens at 1500); no stage below wlm exists
+        to claim"}
+    dating: {posture: dated, note: "Daniel Huws's date band the index files each manuscript
+        under ('c.1275–c.1325 (saec. xiii/xiv)'); the band written as one year, 'c.1350
+        (saec. xivmed)', reads 1325–1375. The copy's date (no class), never the composition
+        of its texts. :structured"}
+    places: {posture: unplaced, note: "the site names no place of writing per manuscript;
+        the holding library (the TEI header's settlement and repository) rides metadata as
+        custody, never a place claim"}
+    script: {posture: qualified, note: "Latin script transcribed diplomatically: the scribes'
+        letter forms kept (ỽ, the insular w), their punctuation and word division, with the
+        edition's signs — '|' where the scribe joins what is now two words, '·' where he
+        parts one, '+' the editorial hyphen at a line's end"}

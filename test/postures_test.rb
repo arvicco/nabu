@@ -725,6 +725,7 @@ class PosturesTest < Minitest::Test
                  "15th, by the README's century per manuscript): 409→410; " \
                  "corpus-thomisticum ADDED — dates (bare lat; Thomas's lifetime → lat:med): 410→411; " \
                  "celt ADDED — dates (the Irish anchor per header; la/en/fr banded by the dates): 411→412"
+                 "rhyddiaith ADDED — identity wlm: 411→412"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1027,5 +1028,7 @@ class PosturesTest < Minitest::Test
     # celt joins dates (the Irish anchor per header; Latin, English and the
     # rest banded by each header's composition dates): 60→61.
     assert_equal({ "dates" => 61, "codemap" => 60, "identity" => 290, "pending" => 1 }, by_posture)
+    # rhyddiaith joins identity (wlm, Middle Welsh prose manuscripts): 290→291.
+    assert_equal({ "dates" => 60, "codemap" => 60, "identity" => 291, "pending" => 1 }, by_posture)
   end
 end
