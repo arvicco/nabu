@@ -137,11 +137,27 @@ module Nabu
     end
 
     # The explanatory abort text for a refusal or a no-TTY environment: the full
-    # notice plus the scaffold pointer — the on-ramp, never a bare wall.
+    # notice plus the scaffold pointer — the on-ramp, never a bare wall. The
+    # commands it names are the ones that WORK, in order: `sync` refuses a
+    # source that is not enabled before any grant, so `enable` always comes
+    # first — and for a private (blocked) source it is `enable` by slug that
+    # shows the terms and asks the typed word; a public grant source is asked
+    # by `sync` (test/grant_instruction_test.rb follows this text as printed).
     def self.abort_message(entry)
-      "#{notice(entry)}\n  " \
-        "Nothing was fetched. Re-run `nabu sync #{entry.slug}` on a terminal to review and type " \
-        "`#{TYPED_WORD}`, or pass --grant-acknowledged once you hold your own grant."
+      "#{notice(entry)}\n  Nothing was fetched. #{next_steps(entry)}"
+    end
+
+    # The ordered working commands to review the terms and fetch.
+    def self.next_steps(entry)
+      slug = entry.slug
+      if entry.blocked?
+        "Run `nabu enable #{slug}` on a terminal to review the terms and type `#{TYPED_WORD}`, " \
+          "then `nabu sync #{slug}` (or pass --grant-acknowledged to enable once you hold your own grant)."
+      else
+        "Run `nabu enable #{slug}` (a no-op if it is enabled already), then `nabu sync #{slug}` on a " \
+          "terminal to review the terms and type `#{TYPED_WORD}` (or pass --grant-acknowledged to sync " \
+          "once you hold your own grant)."
+      end
     end
 
     # The one honest line a batch (`sync --all`, axis expansion) prints for a
