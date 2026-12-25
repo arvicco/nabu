@@ -159,8 +159,8 @@ document is then catalogued, page-cited where it carries a text layer,
 and searchable beside the rest of the library. Everything on this shelf
 defaults to the strictest access class (`research_private`): it is never
 served to AI clients without an explicit opt-in and never redistributed.
-The command is described under Stewardship on
-[Tools]({{ '/tools/' | relative_url }}); for a *structured corpus* the
+The command is described under Your own shelves on
+[Running a library]({{ '/running/' | relative_url }}); for a *structured corpus* the
 better path is still a per-source adapter, per
 [CONTRIBUTING.md](https://github.com/arvicco/nabu/blob/main/CONTRIBUTING.md).
 

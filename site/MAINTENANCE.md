@@ -96,11 +96,16 @@ At **every phase gate**, alongside the README/library.md truthfulness pass
    library.md by hand.
 3. **New tools/flags**: tools.md gains or amends its subsection, with a
    real command (+ README-sourced output snippet where one exists — never
-   invent output). Its **Maintenance** section restates, in plain words,
-   the operator commands of docs/ops.md (the library transfer, backup,
-   sync cadence, rebuild, health checks, long runs, tool installs): a
-   change to any of those commands amends that section in the same
-   change as ops.md.
+   invent output), and a new reader command gets its row in the task
+   table that opens the page (task · command · assistant tool · an
+   example run on the live library). running.md ("Running a library")
+   restates, in plain words, the operator commands of docs/ops.md (the
+   library transfer, backup, sync cadence, rebuild, health checks, long
+   runs and run requests, the layers grown on the machine, tool
+   installs): a change to any of those commands amends that page in the
+   same change as ops.md. `test/site/tools_page_test.rb` fails when a
+   command `nabu --help` lists is named on neither page, or an assistant
+   tool is missing from the table.
 4. **License changes** (a license_watch alarm, a class change): the
    source's note in `site/_data/source_notes.yml` (then `rake
    site:sources`) updated immediately, not just at gates — same trigger rule as

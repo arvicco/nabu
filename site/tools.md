@@ -9,12 +9,43 @@ description: >-
 ---
 
 {% assign census = site.data.census -%}
-Nabu is operated from the command line (`bin/nabu`), and everything the
-command line can do for a reader, a connected AI assistant can do in
-conversation through the built-in read-only MCP server — see
-[Ask your model](#ask-your-model) below. The commands are grouped by
-scholarly task; every pasted example is a real command with output from
-live runs (trims marked with …).
+Nabu is operated from the command line (`bin/nabu`), and what the
+command line does for a reader a connected AI assistant does in
+conversation through the built-in read-only MCP server
+([Ask your model](#ask-your-model)). One row per task; each example was
+run on the live library on 25 December 2026 and answered as described.
+
+| Task | Command | Assistant tool | Example |
+|---|---|---|---|
+| Find a word or phrase | `nabu search QUERY` | `nabu_search` | `nabu search μηνιν --lang grc` — unaccented, it finds μῆνιν ἄειδε |
+| Count the matches exactly | `nabu search QUERY --count` | `nabu_search` | `nabu search manibus --lang lat --count` — every match counted, never sampled |
+| Find every form of a word | `nabu search --lemma FORM` | `nabu_search` | `nabu search --lemma λέγω` — εἰπεῖν and εἶπε under λέγω |
+| See a word in context | `nabu concord QUERY` | `nabu_concord` | `nabu concord virtutem --source perseus-latin` — keyword-in-context lines, Plautus first |
+| Read a passage | `nabu show URN` | `nabu_show` | `nabu show urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — the line, its licence and date, the work's other holdings |
+| Mend a reference | `nabu clarify QUERY` | `nabu_clarify` | `nabu clarify "Aenied 1.1"` — Aeneid 1.1, the misspelling named as a guess |
+| One verse in every witness | `nabu align REF` | `nabu_align` | `nabu align "MARK 2.3"` — Greek, Latin, Gothic, Armenian, Slavonic … |
+| Who quotes this passage | `nabu parallels URN` | `nabu_parallels` | `nabu parallels urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — the texts that quote μῆνιν ἄειδε |
+| The mined cross-references | `nabu links URN` | `nabu_links` | `nabu links urn:nabu:sblgnt:matt:4.4` — the verse's other editions and the patristic echoes |
+| Formulas and a text's vocabulary | `nabu formulas SCOPE` · `nabu vocab URN` | — | `nabu formulas aspr --min-count 5` — *saga hwæt ic hatte* among the Old English formulas |
+| Cite a passage | `nabu cite URN` · `nabu changelog SOURCE` | — | `nabu cite urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — licence, revision, text hash, library state |
+| Look a word up | `nabu define LEMMA` | `nabu_define` | `nabu define μῆνις` — LSJ first, its citations resolved to held passages |
+| Walk a word's etymology | `nabu etym LEMMA` | `nabu_etym` | `nabu etym богъ --lang chu` — \*bogъ, then \*bʰeh₂g- |
+| Cognates side by side | `nabu cognates TARGET` | `nabu_cognates` | `nabu cognates "LUKE 14.34" --langs got,chu` — Gothic *salt* beside Slavonic *солъ* |
+| A word's history | `nabu lemma FORM` | `nabu_lemma` | `nabu lemma tulit --lang lat` — a form of *fero*, with the card's command |
+| Names of people and places | `nabu entity NAME` · `nabu person NAME` | `nabu_entity` | `nabu entity Κροῖσος` — every passage naming Croesus, counted exactly |
+| Word senses | `nabu sense TERM` | — | `nabu sense finger` — the finger of the hand apart from the measure |
+| Signs and characters | `nabu char CHAR` · `nabu signs TEXT` · `nabu info QUERY` | `nabu_char` · `nabu_signs` | `nabu signs "lugal-e e2 mu-du3"` — sign by sign, 𒈗 𒂊 𒂍 𒈬 𒆕 |
+| An ancient place | `nabu place NAME` | `nabu_place` | `nabu place Segesta` — Pleiades 462487 and the holdings found there |
+| Languages, desks, kinds | `nabu language CODE` · `nabu axis NAME` · `nabu kind census` | — | `nabu language gkm` — Medieval Greek, its family and holdings |
+| What the library holds | `nabu list [SOURCE]` · `nabu status` | `nabu_status` | `nabu list sblgnt` — the shelf's card: licence, counts, dates |
+| Take data out | `nabu export` | — | `nabu export documents --source sblgnt --with-axes` — a table with its licence manifest; `export passages --stratum` draws a seeded sample |
+| Read in the browser | `nabu server` | — | `nabu server` — Nabu Server, a local front end: search, read, define, the sign card; for local installs only |
+| Ask an assistant | `nabu mcp` | every tool above | `nabu mcp` — the read-only server an assistant connects to ([Assistant]({{ '/mcp/' | relative_url }})) |
+
+Growing, syncing, backing up and rebuilding a copy of the library are
+on [Running a library]({{ '/running/' | relative_url }}). The sections
+below take the commands task by task, with real output from live runs
+(trims marked with …).
 
 ## Finding text
 
@@ -725,68 +756,7 @@ Each desk has its own examples — and its own conventions (Hittite is
 typed syllabified, Old Japanese romanized) — on its
 [axis page]({{ '/axis/' | relative_url }}) under **Ask your model**.
 
-## Stewardship
-
-**Silver dates** (`nabu silver-dates`, October 2026) give
-machine-suggested datings the same honest home machine lemmas have: a
-local shelf written only through its gateway, projected into the
-timeline as visibly-flagged *silver* rows only when you choose to
-project them — never mixed into any surface that promises upstream dates, and
-outranked by any upstream date wherever one exists.
-
-**Lect rulings** (`nabu lect …`, added 4 August 2026) manage the layer beneath language
-codes: which historical stage of a language a document actually
-attests, in [nabu-lects](https://arvicco.github.io/nabu-lects)
-identifiers (`lat:med`, `akk:ob`, `grc:koi`). Hand rulings are kept as
-plain YAML among your own settings (`local/config/lect_rulings.yml`),
-which backups carry; the journal the tools read is derived from them
-and the rules at every rebuild. Assignments come at three grains: `lect assign URN LECT` records a
-single ruling; `lect apply-rules` compiles the ratified facet rules
-(a CDLI period label, an AES corpus slice, a DCS Vedic school tag
-names the stage of every document carrying it); `lect infer-dates`
-assigns a stage when a document's date interval sits inside exactly
-one stage band — containment, never overlap, so an inscription dated
-across a stage boundary stays honestly unstaged. Both batch commands
-render a full census under `--dry-run` before anything is written,
-re-runs supersede only their own rows, and a hand ruling is never
-overwritten by a rule. `lect check-dates` audits the reverse
-direction: assignments whose document dates contradict the assigned
-stage's band. The resolved lect is materialized as an ordinary
-document facet, so `show` prints it, `search --lect` filters by it,
-and the `language` card's stage ladder counts by it.
-
-```
-$ bin/nabu lect assign urn:nabu:perseus-latin:phi0119.phi001 lat:arch --note "Plautus"
-$ bin/nabu lect apply-rules --dry-run
-$ bin/nabu lect infer-dates --source edh --dry-run
-$ bin/nabu lect check-dates
-```
-
-**Enrichment campaigns** (`nabu embed`, `nabu lemma-enrich`) are the two
-long runs you start yourself to grow the layers above: `nabu embed` builds
-and incrementally maintains the semantic-vector store behind
-`search --similar`, and `nabu lemma-enrich` runs the local lemmatizer
-over a language's uncovered passages to grow the silver tier. Both are
-census-first (an honest count and time estimate before anything runs),
-resumable at fine grain, and fully on-box; their tool stacks install
-with one idempotent command each (`rake tools:embed`,
-`rake tools:stanza[la]`). The plain-language write-ups:
-[embed.md](https://github.com/arvicco/nabu/blob/main/docs/embed.md) ·
-[lemma-enrichment.md](https://github.com/arvicco/nabu/blob/main/docs/lemma-enrichment.md).
-
-**Ingest** (`nabu ingest FILE...`) files your own material — scanned
-grammars, offprints, reading notes — into the local library shelf: the
-file is copied in (never moved), metadata candidates are derived
-mechanically (PDF metadata, filename heuristics, sha256) and confirmed
-interactively, with AI assistance (`--assist` pipes a brief to any
-suggester command and prefills the prompts), or scripted (`--yes` plus
-flags); the shelf then syncs and the new urn is printed. The command
-also accepts http(s) URLs, downloading first (redirects followed) and
-recording the given address in the manifest. Everything on
-this shelf defaults to the `research_private` license class — catalogued
-and searchable locally, never served or redistributed. The same command
-scaffolds a language dossier (`ingest --shelf language CODE`) or a
-source dossier (`ingest --shelf source SLUG`).
+## What is held
 
 **The content census** (`nabu list [SOURCE]`) is the what-is-held view
 beside `nabu status`'s sync-state view: bare, it prints one line per
@@ -805,13 +775,10 @@ $ bin/nabu list corph --documents --limit 10
 **Working by research desk.** The flat source list is also tagged into
 {{ census.desks }} [research desks]({{ '/axis/' | relative_url }}) (the CLI
 calls them axes) — scholarly hats such as the Classicist, the
-Assyriologist, the Sinologist. A
-source wears every desk it serves, and four surfaces read those tags:
-`nabu enable NAME` puts a desk's shelves in this box's profile (the first-time
-step — `sync` acquires only enabled sources), `nabu list --axis NAME` groups
-the census under a desk, `nabu search --axis NAME` scopes a query to a desk's
-shelves (the multi-source generalization of `--source`), `nabu sync NAME`
-syncs a desk's enabled members, and `nabu axis NAME` prints the desk card —
+Assyriologist, the Sinologist. A source wears every desk it serves:
+`nabu list --axis NAME` groups the census under a desk, `nabu search
+--axis NAME` scopes a query to a desk's shelves (the multi-source
+generalization of `--source`), and `nabu axis NAME` prints the desk card —
 members, live holdings, and gold coverage. Each desk's own page collects its
 shelves, instruments, CLI recipes and terminal setup.
 
@@ -820,22 +787,11 @@ $ bin/nabu axis celtic
 $ bin/nabu search μηνιν --axis celtic
 ```
 
-**Owner notes** (`nabu note URN [TEXT]`) record your own annotations —
-scholia of one's own — against any citable URN the corpus knows:
-documents, passages, ranges, or dictionary entries. The URN is resolved
-against the catalog before anything is written; the notes live as plain
-YAML on a local shelf, render wherever the target is shown (`show`,
-`define`, `links`), and are served to AI clients under the same
-withholding rules as their targets. A bare `nabu note URN` reads back
-what you said; `--list` enumerates.
-
-```
-$ bin/nabu note urn:nabu:ccmh:mar:mt "Collate against Jagić 1883 before citing."
-```
-
-The commands that keep the collection itself in order — syncing,
-health checks, rebuilds, backups, moving the library to another
-machine — are gathered under [Maintenance](#maintenance) below.
+Your own material — scanned grammars, offprints, notes against any
+passage — and the commands that keep the collection itself in order
+(enabling and syncing shelves, health checks, rebuilds, backups, moving
+the library to another machine, the long runs) are on
+[Running a library]({{ '/running/' | relative_url }}).
 
 These instruments read best in use. The
 [Examples]({{ '/examples/' | relative_url }}) put them in the hands of a
@@ -843,137 +799,3 @@ classicist, a papyrologist, an assyriologist and others — real sessions, end
 to end — and each [research desk]({{ '/axis/' | relative_url }}) then gathers
 the commands, shelves and terminal setup for one field.
 
-## Maintenance
-
-This section is for whoever runs a copy of the library. Each task is
-one command, run from the checkout; the full runbook — schedules, what
-each failure means, every flag — is the repository's
-[operations runbook](https://github.com/arvicco/nabu/blob/main/docs/ops.md).
-
-**Moving the whole library to another machine** goes on a carried
-drive. On the machine that holds the library, with the drive plugged
-in:
-
-```
-$ bin/nabu reconstruct backupset --whole --export /Volumes/Drive/nabu
-```
-
-It checks the drive first — a path that is not on a mounted drive, or
-a drive without room, is refused in one line before anything is
-copied — then copies every source, your own shelves and settings, the
-semantic-search vectors and your working notes, and writes beside them
-a record of every byte copied. One progress line shows the path, the
-bytes done of the total, the rate and the time left; for a large
-library this is hours. It ends by naming the folder it wrote and the
-command for the other machine. On the new machine, in a fresh clone of
-the repository with `bundle install` done and the drive plugged in:
-
-```
-$ bin/nabu reconstruct receive
-```
-
-No path is needed: it finds the copy on the mounted drive and names it
-in its first line (when the drives hold more than one copy it lists
-them and asks for one, e.g. `bin/nabu reconstruct receive
-/Volumes/Drive/nabu`). It checks the drive's copy against the record,
-copies it in, checks the copy again, and prints the three commands that remain — the tool
-install, the rebuild, and a final verify against the record — without
-running them. It stops with one line at the first problem: a checkout
-that already holds a library, a disk without room for the copy and the
-rebuild after it, a file that does not match its record. Interrupted,
-run it again and it continues. No source is fetched again on the new
-machine. The full procedure is §9b of the
-[operations runbook](https://github.com/arvicco/nabu/blob/main/docs/ops.md); the design is the
-[Reconstruction Book](https://github.com/arvicco/nabu/blob/main/docs/reconstruction.md).
-
-**Moving only some sources** is the same pair, narrowed with `--scope`
-(source names or a desk, comma-separated): `reconstruct backupset
---scope SLUG --export /Volumes/Drive/nabu` on one machine, `reconstruct
-receive --scope SLUG` on the other (it finds the copy of that scope on
-the mounted drive). The receive enables the sources and prints
-the command that loads each one (`bin/nabu runs start load SLUG`). A
-paced crawl carries on from the point the copy reached; never run the
-same crawl on both machines at once.
-
-**Backup, and proving it restores.** `bin/nabu backup` copies the
-permanent folders — the fetched sources with their attic of
-upstream-deleted files, the configuration, your own shelves and the run
-history — to the external drive named in `local/config/settings.yml`
-(or `--to PATH`), one line per folder and a summary. When the drive is
-not mounted it refuses with exit 1 rather than fill the internal disk.
-The derived database is never backed up (a restore rebuilds it); the
-semantic-search vectors, which no rebuild makes, live with your own
-shelves and are carried with them.
-
-```
-$ bundle exec rake ops:drill
-```
-
-proves the backup restores by doing it — back up, restore into a
-scratch folder, rebuild, verify, replay known queries — and ends
-`RESTORABLE` or `NOT RESTORABLE`. It rebuilds the whole library, so it
-takes hours. The fresh-machine steps are the
-[restore guide](https://github.com/arvicco/nabu/blob/main/docs/restore.md).
-
-**Keeping sources current.** `bin/nabu sync SOURCE` fetches a source
-and loads it; a desk name syncs the desk's enabled sources, and `--all`
-every enabled source on an automatic schedule. A sync never deletes:
-files upstream removed are kept in the source's attic and their
-documents marked withdrawn, and a sync that would withdraw more than a
-fifth of a source stops before changing anything. `bin/nabu status
---remote` first asks every upstream whether it has changed, so a sync is
-a choice made with the reason in view. On a new machine,
-`bin/nabu quickstart` syncs a starter shelf (four sources, about
-690 MB) and prints the first commands to try. The cadence — a nightly
-backup and verify, a weekly sync and health check — ships as macOS
-launchd templates in `ops/launchd/`, installed by hand when wanted
-(runbook §1–§4).
-
-**Rebuilding the derived database.** Everything under `db/` is derived
-from the fetched sources and the settings. `bin/nabu rebuild`
-regenerates it from scratch (a second rebuild of the same sources
-reproduces the passages byte for byte, by test) — hours on a large
-library — after first
-printing its price: the time summed from earlier runs, the disk space it
-needs against what is free, and any other process writing to the
-library. A disk shortfall or a running writer refuses before anything is
-deleted; `bin/nabu rebuild --dry-run` prints the price and changes
-nothing. `bin/nabu rebuild --incremental` keeps the database and redoes
-only the sources that changed; `--incremental --dry-run` lists them, one
-`clean` or `dirty` line per source. A change to the shared parsing code
-marks every source dirty, which makes the incremental as long as a full
-rebuild.
-
-**Checking health.** `bin/nabu status` prints one line per source:
-what is held and its last sync, flagging only what needs a look.
-`bin/nabu health` reads the run history and checks a set of invariants
-— failed or partial loads, quarantine jumps, a known query that stopped
-answering — and prints the findings only, with exit 1 on a serious one.
-`bin/nabu verify` re-parses every fetched file and compares it with
-what the database recorded, the check against disk rot and tampering;
-it reads every source, so it runs long, and lists any mismatch with
-exit 1. `bin/nabu index doctor` reports the search index: its segment
-counts against the engine's limit, and which state of each source the
-index serves. `bin/nabu reconstruct verify` probes the whole library
-against the published census — counts, every source present, one search
-probe per source.
-
-**What is running.** Long jobs — paced crawls of slow sources, loads,
-rebuilds, index work, the enrichment runs — each keep a run card.
-`bin/nabu runs` lists them, live first: state, duration, who started
-it, exit status; a run whose process vanished reads `died`, one past
-twice its announced time `overrun`. `bin/nabu runs roster` shows every
-paced crawl — held, remaining, what is not yet loaded, and the command
-to start or stop it. `bin/nabu runs start crawl SLUG` detaches a crawl
-that outlives the terminal and loads what it fetched by itself;
-`bin/nabu runs stop ID` stops a run; `bin/nabu runs watch` prints a line
-whenever a run changes state.
-
-**Installing the external tools.** Semantic search and machine
-lemmatization run on local Python tools, each installed by one rake
-task that is safe to repeat: `bundle exec rake tools:embed` (semantic
-search), `bundle exec rake "tools:stanza[la]"` (the lemmatizer, one
-language per run), `bundle exec rake tools:hooks` (the repository's git
-hooks), and `bundle exec rake tools:status` to see what is installed
-where. There is no other install route — never a list of shell steps to
-follow by hand.

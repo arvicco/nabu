@@ -363,6 +363,9 @@ redistributed by the tooling.
 
 The same walkthrough, kept in the repository alongside the code, is
 [docs/quickstart.md](https://github.com/arvicco/nabu/blob/main/docs/quickstart.md).
+Keeping the library current once it grows — syncs, backups, rebuilds,
+health checks, moving it to another machine — is on
+[Running a library]({{ '/running/' | relative_url }}).
 
 ## Your desk
 
