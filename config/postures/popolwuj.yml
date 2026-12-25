@@ -1,11 +1,11 @@
 sources:
   popolwuj:
     # kind machine-postured — kind_map.yml source_kind literary/narrative/myth.
-    lect: {posture: identity, note: "quc — the K'iche' of the mid-sixteenth-century highland
+    lect: {posture: dates, note: "quc — the K'iche' of the mid-sixteenth-century highland
         lords, in the Spanish-based alphabet of the friars (Parra's ꜫ for /q'/, ꜩ for /tz'/)
-        as Ximénez copied it. The bare code is the claim: the registry holds no K'iche' node
-        (quc, parent myn; a colonial stage is the candidate mint). Ximénez's Spanish column,
-        the -es sibling, is spa (early eighteenth-century Spanish, es unstaged there)"}
+        as Ximénez copied it; its composition date (1554–1558) stages it onto quc:col
+        (Colonial K'iche', 1540–1821) by the date band. Ximénez's Spanish column, the -es
+        sibling, is spa (early eighteenth-century Spanish, es unstaged there)"}
     dating: {posture: dated, note: "the K'iche' text's composition c. 1554–1558 (class
         composition; the last generation of lords it names), the copy of 1701–1703 in metadata;
         the Spanish sibling 1701–1703. :structured"}

@@ -2,14 +2,16 @@ sources:
   langas:
     # kind: machine-postured (config/kind_map.yml folds the record's document type,
     # all fourteen labels of upstream's own list).
-    lect: {posture: pending, note: "candidate: a Classical Quechua node qwc (ISO 639-3, the
-        colonial written Quechua — the Huarochirí manuscript, the Third Council, the
-        vocabularies of 1560–1608, the independence proclamations of 1810–23 written in its
-        norm) under a Quechuan family anchor; until it is minted the Quechua corpus stays
-        bare qwc. The other two corpora need nothing new: the Guaraní records claim bare gn
-        and the date band stages every dated record of 1600–1800 onto gn:old (the
-        guaraní jesuítico convention; the letters of 1810–13 stay bare gn, honestly); the Tupi
-        records claim tpn (Tupinambá, the registry's Old Tupi anchor)"}
+    lect: {posture: dates, note: "per corpus, the record's own corpus label: qwc for the 31
+        Quechua records (Classical Quechua, the registry node that names this edition as its
+        consumer; no stages), gn for the 79 Guaraní records, staged onto gn:old by each
+        record's year where it falls inside the stage's 1600–1800 band (67); the twelve records
+        of 1803–13 stay bare gn, as the registry's gug note itself states (no rule moves a
+        dated record across anchors, and their Misiones or Paraguayan reading is a ruling);
+        tpn for the six Tupi records (1575–1686: Thevet, Araújo's catechism and its 1686
+        re-edition, the Oxford manuscript, Oré) — the língua brasílica the registry's tpn note
+        names with this edition as consumer, none of them a Língua Geral text by its own
+        metadata"}
     dating: {posture: dated, note: "each record's year of writing (sp_date_ecriture; else the
         year of its date of issue or publication) as a one-year envelope, raw = the date of
         issue when the record states it (\"1753.07.20\"); upstream's prose qualifier

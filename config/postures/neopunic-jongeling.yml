@@ -1,11 +1,10 @@
 sources:
   neopunic-jongeling:
-    lect: {posture: pending, note: "candidate: a Neo-Punic stage under the xpu anchor (xpu:neo,
-        Punic after the fall of Carthage, the Neo-Punic script, 2nd c. BCE – 3rd c. CE), not yet in
-        the registry; until it is minted the documents carry the bare anchor xpu, whose note already
-        names Neo-Punic. The bilinguals' Latin (lat) and Greek (grc) lines ride their own codes; the
-        G-series text is Punic in Greek letters (xpu-Grek, the codemap row); the Libyan lines carry
-        nxm (Numidian), which the registry lacks"}
+    # lect: machine-postured — config/lect_overrides.yml puts the corpus's
+    # Punic on xpu:neo (the Handbook's own scope; the registry stage names
+    # it as its corpus) and the Greek-letter G-series on xpu:neo~grek; the
+    # bilinguals' Latin (lat) and Greek (grc) lines ride their own codes,
+    # the Libyan lines nxm, the registry's Numidian node.
     kind: {posture: pending, note: "candidate: a formula fold on the opening words — ndr (vow) and
         lᵓdn lbᶜl (to the lord Baal) votive, qbr / mṣbt / ᵓbn (tomb, stele, stone) funerary,
         building and dedication texts by their verbs — censused at the first sync. The pages
