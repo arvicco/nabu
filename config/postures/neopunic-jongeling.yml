@@ -1,0 +1,23 @@
+sources:
+  neopunic-jongeling:
+    lect: {posture: pending, note: "candidate: a Neo-Punic stage under the xpu anchor (xpu:neo,
+        Punic after the fall of Carthage, the Neo-Punic script, 2nd c. BCE – 3rd c. CE), not yet in
+        the registry; until it is minted the documents carry the bare anchor xpu, whose note already
+        names Neo-Punic. The bilinguals' Latin (lat) and Greek (grc) lines ride their own codes; the
+        G-series text is Punic in Greek letters (xpu-Grek, the codemap row); the Libyan lines carry
+        nxm (Numidian), which the registry lacks"}
+    kind: {posture: pending, note: "candidate: a formula fold on the opening words — ndr (vow) and
+        lᵓdn lbᶜl (to the lord Baal) votive, qbr / mṣbt / ᵓbn (tomb, stele, stone) funerary,
+        building and dedication texts by their verbs — censused at the first sync. The pages
+        carry no genre label of their own"}
+    dating: {posture: undatable, note: "the pages carry no date for any text: Jongeling gives the
+        texts 'without discussion', and the Handbook's datings are not on the site. The corpus
+        sits in the Neo-Punic script era (2nd c. BCE – 3rd c. CE), a band the period table does not
+        yet hold for a script tradition; regnal and suffete years inside a few texts are prose"}
+    places: {posture: named, note: "the site heading above each text, verbatim (Lepcis Magna,
+        Hr. Maktar, Constantine, Holt …: 89 sites), with the country page it stands on; 'OU'
+        headings (origin unknown) name the country only. No coordinates or gazetteer ids"}
+    script: {posture: mixed, note: "the Neo-Punic in Jongeling's Latin transliteration as his
+        own page script renders it (ṭ ḥ š ṣ, ᶜ for ʿayin, ᵓ for ʾalef), the Phoenician-block
+        letters beside each line as an annotation; the bilinguals' Latin and Libyan in Latin
+        capitals, their Greek in Greek letters"}
