@@ -504,15 +504,30 @@ class DerivabilityWritersTest < Minitest::Test
   # back as state. adapters/gutorglyn writes canonical/gutorglyn/map/
   # (the title list) and poems/<id>.html (tmp+rename, never deleted)
   # inside Adapter#fetch and its paced crawl — the cantigas_fetch crawl law
-  # kind. adapters/proofread_index_dictionary writes the index listing,
+  # kind; adapters/corpus_thomisticum likewise writes canonical/
+  # corpus-thomisticum/map/ (the works index) and pages/<stem>.html
+  # (tmp+rename, never deleted); adapters/rhyddiaith likewise writes
+  # canonical/rhyddiaith/map/ (the index, the project page) and
+  # manuscripts/<id>/ (home, TEI header, pages; tmp+rename, never
+  # deleted). adapters/proofread_index_dictionary writes the index listing,
   # one revid-pinned page envelope per body page (tmp+rename) and its
   # state pin under canonical/<slug>/ inside Adapter#fetch — the
   # wiki_fetch law kind. fetch/alim_fetch writes canonical/alim/records/
   # through a staging tree swapped in whole, attic copies of upstream
   # deletions under canonical/alim/.attic/ with their manifest, and its
   # ledger, inside Adapter#fetch — the aio_fetch law kind.
+  # adapters/celt writes canonical/celt/map/ (the text list) and
+  # texts/<id>.xml (tmp+rename, never deleted) inside Adapter#fetch —
+  # the corpus_thomisticum law kind. dpd_forms_build cuts the Digital Pali
+  # Dictionary's form table into canonical/dpd/forms/dpd-forms.tsv.gz
+  # (a sibling .partial moved into place) for the dpd adapter's #fetch
+  # only, from the pinned release archive — a declared materialization,
+  # the canonical gateway law kind.
   WRITER_ALLOWLIST = %w[
     nabu/adapters/gutorglyn.rb nabu/adapters/proofread_index_dictionary.rb nabu/fetch/alim_fetch.rb
+    nabu/adapters/rhyddiaith.rb
+    nabu/adapters/corpus_thomisticum.rb
+    nabu/adapters/celt.rb nabu/dpd_forms_build.rb
     nabu/cli/query/concord.rb
     nabu/ops/windows_gems.rb
     nabu/backup/generations.rb

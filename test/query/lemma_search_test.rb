@@ -778,6 +778,95 @@ module Query
       assert_nil query.incomplete_hint
     end
 
+    # -- the scan walks a per-book edition in its canonical book order ------
+
+    # The Peshitta is minted one document per book, addressed by sigla, and
+    # its documents load in siglum order (am before gn), so passage order
+    # reads Amos 1:2 before Genesis 1:3. Both verses are the held text.
+    def seed_peshitta_books
+      source = Nabu::Store::Source.create(slug: "peshitta", name: "Peshitta", adapter_class: "TestAdapter",
+                                          license_class: "open")
+      amos = make_document(urn: "urn:nabu:peshitta:am", source: source, title: "Amos", language: "syc")
+      genesis = make_document(urn: "urn:nabu:peshitta:gn", source: source, title: "Genesis", language: "syc")
+      kings = make_document(urn: "urn:nabu:peshitta:rg1", source: source, title: "Kings_1", language: "syc")
+      make_passage(amos, urn: "urn:nabu:peshitta:am:1.2", text: "ܘܐܡܪ ܡܪܝܐ ܡܢ ܨܗܝܘܢ ܢܢܗܡ", sequence: 0,
+                         language: "syc", lemmas: [%w[ܐܡܪ ܘܐܡܪ]])
+      make_passage(genesis, urn: "urn:nabu:peshitta:gn:1.3", text: "ܘܐܡܪ ܐܠܗܐ ܢܗܘܐ ܢܘܗܪܐ", sequence: 0,
+                            language: "syc", lemmas: [%w[ܐܡܪ ܘܐܡܪ]])
+      make_passage(genesis, urn: "urn:nabu:peshitta:gn:1.6", text: "ܘܐܡܪ ܐܠܗܐ ܢܗܘܐ ܪܩܝܥܐ", sequence: 1,
+                            language: "syc", lemmas: [%w[ܐܡܪ ܘܐܡܪ]])
+      make_passage(kings, urn: "urn:nabu:peshitta:rg1:1.1", text: "ܘܐܡܪܘ ܠܗ ܥܒܕܘܗܝ", sequence: 0,
+                          language: "syc", lemmas: [%w[ܐܡܪ ܘܐܡܪܘ]])
+      rebuild!
+    end
+
+    def peshitta_book_order
+      Nabu::Query::BookOrder.new({ "urn:nabu:peshitta:gn" => 0, "urn:nabu:peshitta:am" => 1 })
+    end
+
+    def test_the_scan_walks_a_per_book_edition_in_its_canonical_book_order
+      seed_peshitta_books
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext, book_order: peshitta_book_order)
+
+      assert_equal %w[urn:nabu:peshitta:gn:1.3 urn:nabu:peshitta:gn:1.6 urn:nabu:peshitta:am:1.2
+                      urn:nabu:peshitta:rg1:1.1],
+                   query.run("ܐܡܪ", source: "peshitta", limit: 10, walk_ceiling: nil).map(&:urn),
+                   "Genesis before Amos; a book the hub does not name follows the ranked books"
+      assert_equal %w[urn:nabu:peshitta:gn:1.3],
+                   query.run("ܐܡܪ", source: "peshitta", limit: 1, walk_ceiling: nil).map(&:urn),
+                   "the first attestation in the scan is the first of Genesis"
+    end
+
+    def test_without_a_book_order_the_scan_keeps_passage_order
+      seed_peshitta_books
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+
+      assert_equal "urn:nabu:peshitta:am:1.2",
+                   query.run("ܐܡܪ", source: "peshitta", limit: 1, walk_ceiling: nil).first.urn
+    end
+
+    def test_the_book_order_rides_only_the_scan
+      seed_peshitta_books
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext, book_order: peshitta_book_order)
+
+      assert_equal "urn:nabu:peshitta:am:1.2", query.run("ܐܡܪ", source: "peshitta", limit: 1).first.urn,
+                   "a plain page keeps hit order (the scan is the walk that promises an order)"
+    end
+
+    # -- the Tibetan citation form (LemmaKeys.query_variants) ----------------
+
+    # The Classical Tibetan Corpus's own sentence (mila:011a): སོང་བ་ is
+    # lemmatized འགྲོ་, the closing tsheg included.
+    def seed_tibetan_going
+      source = Nabu::Store::Source.create(slug: "classical-tibetan", name: "CTC", adapter_class: "TestAdapter",
+                                          license_class: "attribution")
+      doc = make_document(urn: "urn:d:xct", source: source, title: "mila", language: "xct")
+      make_passage(doc, urn: "urn:d:xct:011a:T1", text: "ཕག་ཏུ་སོག་གིན་ཡོད་པ་ཡང་མང་རབ་ཏུ་སོང་བ་ལ་", sequence: 0,
+                        language: "xct", lemmas: [%w[འགྲོ་ སོང་བ་]])
+      rebuild!
+    end
+
+    def test_a_tibetan_lemma_is_found_typed_with_or_without_its_tsheg
+      seed_tibetan_going
+
+      %w[འགྲོ འགྲོ་].each do |typed|
+        assert_equal %w[urn:d:xct:011a:T1], search(typed).map(&:urn), "#{typed} finds the past stem's line"
+        assert_equal 1, Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext).count(typed)
+      end
+    end
+
+    # The live index was built before the key fold: its Tibetan keys keep
+    # the tsheg. A query typed without it must reach them until the next
+    # rebuild re-keys them.
+    def test_a_bare_tibetan_lemma_reaches_an_index_keyed_with_the_tsheg
+      seed_tibetan_going
+      @fulltext[Nabu::Store::Indexer::LEMMA_TABLE]
+        .update(lemma_folded: Nabu::Normalize.search_form("འགྲོ་", language: "xct"))
+
+      assert_equal %w[urn:d:xct:011a:T1], search("འགྲོ").map(&:urn)
+      assert_equal %w[urn:d:xct:011a:T1], search("འགྲོ", source: "classical-tibetan", walk_ceiling: nil).map(&:urn)
+    end
+
     def test_count_totals_the_attestations_under_the_filters
       seed_window_exhausting_lemmas(open_rows: 25)
 
@@ -884,6 +973,41 @@ module Query
       assert_equal 2, query.count("appamāda")
       assert_equal 1, query.count("appamāda", license: "open")
       assert_equal 1, query.bounded_count("appamāda", ceiling: 100, license: "open")
+    end
+
+    # `--license K` keeps the hits whose licence IS K, a layer row's
+    # licence being the stricter of its layer's and its passage's: the nc
+    # layer's lemma on the open passage is an nc hit, and the passage's own
+    # open row is not.
+    def test_the_licence_view_of_a_layer_class_reaches_its_rows_on_less_restricted_passages
+      seed_layered_pali
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+
+      hits = query.run("appamāda", license: "nc")
+      assert_equal %w[urn:sc:dhp21:1], hits.map(&:urn)
+      assert_equal %w[nc], hits.map(&:license_class)
+      assert_equal %w[urn:sc:dhp21:1], query.run("appamāda", license: "nc", source: "open", walk_ceiling: nil)
+                                            .map(&:urn), "the walk reaches it too"
+      assert_equal %w[urn:sc:dhp21:1], query.run("appamāda", license: "nc", sort: :date).map(&:urn),
+                   "and the date order"
+      assert_equal 1, query.count("appamāda", license: "nc")
+      assert_equal 1, query.bounded_count("appamāda", ceiling: 100, license: "nc")
+      assert_empty query.run("appamāda", license: "attribution"), "no row of this lemma is attribution"
+    end
+
+    # A passage of the layer's own class is admitted by its own class, and
+    # a passage stricter than the layer never becomes less strict.
+    def test_the_licence_view_never_lifts_a_passage_above_its_own_class
+      seed_layered_pali
+      restricted = Nabu::Store::Source.create(slug: "rs", name: "RS", adapter_class: "TestAdapter",
+                                              license_class: "restricted")
+      doc = make_document(urn: "urn:rs:1", source: restricted, language: "pli")
+      held = make_passage(doc, urn: "urn:rs:1:1", text: "appamādo", sequence: 0, language: "pli")
+      LemmaLayerRows.plant(@fulltext, held, lemma: "appamāda", form: "appamādo", layer: @nc, tier: "gold")
+
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+      assert_equal %w[urn:sc:dhp21:1], query.run("appamāda", license: "nc").map(&:urn)
+      assert_equal %w[urn:rs:1:1], query.run("appamāda", license: "restricted").map(&:urn)
     end
   end
 end

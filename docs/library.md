@@ -3932,12 +3932,13 @@ CC BY 4.0.
 Jehan Lagadeuc's *Catholicon* (compiled 1464, printed at Tréguier 1499),
 the first dictionary of Breton and of French, each Middle Breton word with
 its French gloss and Latin equivalent, in Le Men's edition (1867) as
-French Wikisource has proofread it. **`en-wikisource-macbain`** —
+French Wikisource has transcribed it. **`en-wikisource-macbain`** —
 Alexander MacBain's *Etymological Dictionary of the Gaelic Language* (2nd
 ed., 1911), the first historical dictionary of Scottish Gaelic, each word
 traced through Irish, Welsh, Breton and reconstructed Celtic to its
-Indo-European comparisons, from the pages proofread on English
-Wikisource. Both texts are in the public domain, the transcriptions CC
+Indo-European comparisons, as English Wikisource has transcribed it.
+Entries from pages not yet proofread there are marked so on the define
+card. Both texts are in the public domain, the transcriptions CC
 BY-SA. **`llyfr-ancr`** — the Book of the Anchorite of Llanddewi Brefi
 (Jesus College MS 119, written 1346): the Welsh *Elucidarium*, *Ymborth
 yr Enaid*, the lives of St David and St Beuno, the Vision of Paul, the
@@ -3986,6 +3987,40 @@ royal texts from Naga, Philae and Gebel Barkal, the Great Stela of
 Amanirenas and Akinidad, graffiti and ostraca. A language model read
 Griffith's type and hand copies for Mike Kovetsky's Meroitic project and
 the reading was never proofread; cite Griffith. CC BY 4.0.
+
+**Medieval manuscripts and charters, line by line.** **`koenigsfelden`**
+— the charters and three cartularies of Königsfelden, the Habsburg
+double house of Poor Clares and Franciscans near Brugg, 1270–1659
+(Staatsarchiv Aargau), transcribed character-true for the University of
+Zurich edition; German and Latin, each charter with its date, place and
+summary. CC BY 4.0. **`transcriboquest-2025`** — pages of seven
+manuscripts in seven languages keyed by hand as handwriting-recognition
+ground truth: the Amra Coluim Chille of the Lebor na hUidre, an Old
+French Conception Nostre Dame, the French Valerius Maximus, the Old
+Swedish legend of St Barbara, two Old Castilian manuscripts and a
+Bavarian Der Heiligen Leben; the Irish page is an uncorrected machine
+reading. CC BY 4.0.
+
+**Irish, Welsh and scholastic Latin held for private research.**
+**`celt`** — the Corpus of Electronic Texts of University College Cork:
+the texts composed before 1700, above all the Irish — sagas of the
+Ulster and Finn cycles, the annals, law tracts, genealogies, saints'
+lives, bardic and religious verse — with the Hiberno-Latin of Patrick,
+Columbanus and Adomnán and English writing on Ireland; each text keyed
+from a named print edition. **`rhyddiaith`** — Welsh Prose 1300–1425
+(Cardiff): diplomatic transcriptions of the Middle Welsh prose
+manuscripts, among them the White Book of Rhydderch and the Red Book of
+Hergest, the lawbooks of Hywel Dda and the Bruts, line by line with page
+and column. **`corpus-thomisticum`** — the complete works of Thomas
+Aquinas in Enrique Alarcón's edition after the Leonine and Parma texts,
+with the works doubtfully or falsely ascribed to him marked as the
+editor judges them; every paragraph carries its standard citation. All
+three are held on their publishers' terms for private research.
+
+**Automatic Sanskrit lemmas.** **`gretil-lemmas`** — Oliver Hellwig's
+automatic lemmatization of 254 GRETIL texts, laid as silver lemmas on
+the held passages of the same works wherever a line is found in the held
+text; it adds no text. Treated like GRETIL, for non-commercial use.
 
 **More Wiktionary shelves.** Welsh and Irish (`wiktionary-cy`,
 `wiktionary-ga`); Ge'ez and Sabaean (`wiktionary-gez`, `wiktionary-xsa`);

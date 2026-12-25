@@ -503,6 +503,18 @@ module Nabu
         { "zips" => zip_crawl(workdir, progress: progress) }
       end
 
+      # The crawl-list hook (PacedCrawl.seeds_census?): a crawl started on
+      # a never-synced tree fetches the catalogue dump (one download) and
+      # derives its census first; a held list is left to the syncs. The list's note, or nil when it was held.
+      def ensure_crawl_census!(workdir, progress: nil)
+        return nil if File.file?(File.join(workdir, CENSUS_DUMP)) && File.file?(File.join(workdir, CENSUS_TSV))
+
+        FileUtils.mkdir_p(workdir)
+        ensure_census!(workdir, progress)
+        @census&.delete(workdir)
+        "census: #{census(workdir).size} record(s)"
+      end
+
       def zip_crawl(workdir, progress: nil)
         Nabu::PacedCrawl::Engine.new(
           spec: ZIP_CRAWL.with(delay: @delay, slice: @slice, timeout_backoff: @timeout_backoff),

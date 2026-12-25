@@ -1,0 +1,19 @@
+gretil-lemmas:
+  adapter: Nabu::Adapters::GretilLemmas
+  adopted: "2026-12-25"
+  kind: module   # annotation only: lemmas on the held gretil passages, zero document rows
+  function: "lemma layer — automatic lemmas on the GRETIL Sanskrit texts"   # the site's holdings cell (no numbers)
+  requires: [gretil]   # every row lies on a held gretil passage of the same work
+  axes: [indic]
+  wired: true   # first fetch verified 2026-12-25 at 8aeed5a1 (251 MB): a sparse cone of github.com/OliverHellwig/sanskrit
+                 # (corpus/GRETIL + corpus/readme.md, about 208 MB), census
+                 # at 8aeed5a1. The layer lands on the gretil passages at
+                 # the full index rebuild (Store::GretilLemmaProjection; each
+                 # line's text located in the held text), and again on every
+                 # gretil slice refresh.
+  # Oliver Hellwig's automatic lemmatization of 254 reformatted GRETIL texts
+  # (6,695,066 lemma tokens; "a fast lemmatizer trained with a mix of DCS
+  # and non-standard data", no accuracy figure stated). 246 files name a
+  # held gretil document. No licence stated for corpus/ → classed as the
+  # GRETIL texts it annotates: nc.
+  sync_policy: manual

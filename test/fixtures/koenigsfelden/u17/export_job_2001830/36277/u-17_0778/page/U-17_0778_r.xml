@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>prov=University of Rostock/Institute of Mathematics/CITlab/Tobias Gruening/tobias.gruening@uni-rostock.de:name=/net_tf/LA73_249_0mod360.pb:de.uro.citlab.module.la.core.CITlab_LA_ML:v=?0.1
+TRP</Creator>
+        <Created>2018-01-22T18:14:46.275+01:00</Created>
+        <LastChange>2021-02-22T12:41:30.000+01:00</LastChange>
+        <TranskribusMetadata docId="36277" pageId="1211389" pageNr="1" tsid="52911483" status="IN_PROGRESS" userId="24973" imgUrl="https://files.transkribus.eu/Get?id=LJCRIOJYZOEKRXKLTMDSSYLY&amp;fileType=view" xmlUrl="https://files.transkribus.eu/Get?id=GWWWFXMICUWCBBVVDGBWLNXV" imageId="827896"/>
+    </Metadata>
+    <Page imageFilename="U-17_0778_r.jpg" imageWidth="7360" imageHeight="4912">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1628261853209" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="region_1523475876652_23"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion orientation="0.0" id="region_1523475876652_23" custom="readingOrder {index:0;}">
+            <Coords points="859,544 5245,541 5245,2787 859,2790"/>
+            <TextLine id="region_1523475876652_23l2" custom="readingOrder {index:0;} person {offset:5; length:81;ref:per012025;}">
+                <Coords points="858,732 1063,728 1269,726 1474,726 1680,725 1886,726 2091,726 2297,728 2502,730 2708,732 2914,736 3119,738 3325,742 3530,746 3736,748 3942,752 4147,756 4353,758 4558,762 4764,764 4970,766 4970,687 4764,685 4558,683 4353,679 4147,677 3942,673 3736,669 3530,667 3325,663 3119,659 2914,657 2708,653 2502,651 2297,649 2091,647 1886,647 1680,646 1474,647 1269,647 1063,649 858,653"/>
+                <Baseline points="940,711 1063,702 1269,700 1474,700 1680,699 1886,700 2091,700 2297,702 2502,704 2708,706 2914,710 3119,712 3325,716 3530,720 3736,722 3942,726 4147,730 4353,732 4558,736 4764,738 4970,740"/>
+                <TextEquiv>
+                    <Unicode>Ich, Heinrich Bellinger, burger und des ratz ze Bremgarten und spittalmeister da selbs, bekenn und ver-</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1523475876652_23l3" custom="readingOrder {index:1;} person {offset:47; length:33;ref:per011922;} abbrev {offset:62; length:2;expansion:den;} person {offset:86; length:13; continued:true;ref:per007183;}">
+                <Coords points="994,880 1197,878 1400,874 1603,872 1807,872 2010,872 2213,872 2417,874 2620,876 2823,878 3027,880 3230,882 3433,884 3636,886 3840,888 4043,891 4246,892 4450,894 4653,896 4856,896 5060,896 5060,817 4856,817 4653,817 4450,815 4246,813 4043,812 3840,809 3636,807 3433,805 3230,803 3027,801 2823,799 2620,797 2417,795 2213,793 2010,793 1807,793 1603,793 1400,795 1197,799 994,801"/>
+                <Baseline points="994,854 1197,852 1400,848 1603,846 1807,846 2010,846 2213,846 2417,848 2620,850 2823,852 3027,854 3230,856 3433,858 3636,860 3840,862 4043,865 4246,866 4450,868 4653,870 4856,870 5060,870"/>
+                <TextEquiv>
+                    <Unicode>gich ofenlich mit disem brief, das ich von dem ersamen beschiedē Hansen Kristen, der hochwirdigen,</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1523475876652_23l4" custom="readingOrder {index:2;} person {offset:0; length:63; continued:true;ref:per007183;} organization {offset:69; length:33; continued:true;ref:org002627;}">
+                <Coords points="1054,1012 1256,1008 1458,1006 1660,1004 1862,1002 2064,1002 2266,1000 2468,1001 2670,1002 2872,1002 3075,1004 3277,1006 3479,1008 3681,1010 3883,1011 4085,1014 4287,1016 4489,1018 4691,1020 4893,1022 5096,1022 5096,943 4893,943 4691,941 4489,939 4287,937 4085,935 3883,932 3681,931 3479,929 3277,927 3075,925 2872,923 2670,923 2468,922 2266,921 2064,923 1862,923 1660,925 1458,927 1256,929 1054,933"/>
+                <Baseline points="1054,986 1256,982 1458,980 1660,978 1862,976 2064,976 2266,974 2468,975 2670,976 2872,976 3075,978 3277,980 3479,982 3681,984 3883,985 4085,988 4287,990 4489,992 4691,994 4893,996 5096,996"/>
+                <TextEquiv>
+                    <Unicode>wol gebornnen froͧwen Apalonia, grefin von Hachenberg, eptissin, und gemeiner covent froͧwen ze Kuing-</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1523475876652_23l5" custom="readingOrder {index:3;} organization {offset:0; length:7; continued:true;ref:org002627;}">
+                <Coords points="1064,1150 1263,1148 1463,1144 1663,1142 1863,1142 2063,1140 2263,1140 2463,1140 2663,1140 2863,1142 3063,1144 3262,1146 3462,1148 3662,1150 3862,1154 4062,1157 4262,1160 4462,1164 4662,1168 4862,1172 5062,1176 5062,1097 4862,1093 4662,1089 4462,1085 4262,1081 4062,1078 3862,1075 3662,1071 3462,1069 3262,1067 3063,1065 2863,1063 2663,1061 2463,1061 2263,1061 2063,1061 1863,1063 1663,1063 1463,1065 1263,1069 1064,1071"/>
+                <Baseline points="1064,1124 1263,1122 1463,1118 1663,1116 1863,1116 2063,1114 2263,1114 2463,1114 2663,1114 2863,1116 3063,1118 3262,1120 3462,1122 3662,1124 3862,1128 4062,1131 4262,1134 4462,1138 4662,1142 4862,1146 5062,1150"/>
+                <TextEquiv>
+                    <Unicode>sfelden hofmeister, zuͦ rechtem manlechen enpfangen han nach mannlechens und lantz recht, sitt</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1523475876652_23l6" custom="readingOrder {index:4;} measure {offset:14; length:18;quantity:2; unit:Juchart;} place {offset:48; length:11;ref:loc009872;} place {offset:68; length:18;ref:loc009888;}">
+                <Coords points="1122,1276 1319,1274 1516,1272 1713,1270 1911,1270 2108,1270 2305,1270 2503,1270 2700,1270 2897,1270 3095,1272 3292,1273 3489,1275 3686,1277 3884,1280 4081,1282 4278,1285 4476,1288 4673,1292 4870,1296 5068,1300 5068,1221 4870,1217 4673,1213 4476,1209 4278,1206 4081,1203 3884,1201 3686,1198 3489,1196 3292,1194 3095,1193 2897,1191 2700,1191 2503,1191 2305,1191 2108,1191 1911,1191 1713,1191 1516,1193 1319,1195 1122,1197"/>
+                <Baseline points="1063,1260 1260,1258 1516,1246 1713,1244 1911,1244 2108,1244 2305,1244 2503,1244 2700,1244 2897,1244 3095,1246 3292,1247 3489,1249 3686,1251 3884,1254 4081,1256 4278,1259 4476,1262 4673,1266 4870,1270 5068,1274"/>
+                <TextEquiv>
+                    <Unicode>und gewonhiet zwͦ juchert ackren, ligend uf der Nidren Ebni, ob der Sunder siechen hus, zwischend</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1523475876652_23l7" custom="readingOrder {index:5;} person {offset:0; length:15;ref:per011932;} person {offset:20; length:15;ref:per011933;}">
+                <Coords points="1076,1401 1271,1395 1467,1391 1663,1387 1859,1385 2055,1383 2251,1381 2447,1381 2643,1381 2839,1383 3035,1383 3230,1385 3426,1387 3622,1391 3818,1393 4014,1397 4210,1401 4406,1404 4602,1407 4798,1411 4994,1415 4994,1375 4798,1371 4602,1367 4406,1364 4210,1361 4014,1357 3818,1353 3622,1351 3426,1347 3230,1345 3035,1343 2839,1343 2643,1341 2447,1341 2251,1341 2055,1343 1859,1345 1663,1347 1467,1351 1271,1355 1076,1361"/>
+                <Baseline points="1076,1388 1271,1382 1467,1378 1663,1374 1859,1372 2055,1370 2251,1368 2447,1368 2643,1368 2839,1370 3035,1370 3230,1372 3426,1374 3622,1378 3818,1380 4014,1384 4210,1388 4406,1391 4602,1394 4798,1398 4994,1402"/>
+                <TextEquiv>
+                    <Unicode>Henslis Retzers und Uͦlis Foͤgellis ackren, die inn ze haben nutzen und niessen, besettzen und en-</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1540278172255_1" custom="readingOrder {index:6;}">
+                <Coords points="1081,1480 3359,1483 3359,1533 1081,1530"/>
+                <Baseline points="1081,1525 3359,1528"/>
+                <TextEquiv>
+                    <Unicode>zetzen, alles nach im halt eis versigleten gebnen briefs,</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1523475876652_23l8" custom="readingOrder {index:7;} add {offset:0; length:3;place:above;}">
+                <Coords points="3360,1466 3385,1454 3410,1447 3435,1444 3460,1446 3486,1448 3486,1406 3460,1404 3435,1402 3410,1405 3385,1412 3360,1424"/>
+                <Baseline points="3360,1452 3385,1440 3410,1433 3435,1430 3460,1432 3486,1434"/>
+                <TextEquiv>
+                    <Unicode>den</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1540278193272_3" custom="readingOrder {index:8;}">
+                <Coords points="3408,1480 5018,1494 5018,1544 3408,1530"/>
+                <Baseline points="3408,1525 5018,1539"/>
+                <TextEquiv>
+                    <Unicode>ich von im dar umb inn hab, ze handen</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1523475876652_23l10" custom="readingOrder {index:9;} organization {offset:13; length:8;ref:org004615;} abbrev {offset:32; length:4;expansion:nant;}">
+                <Coords points="864,1722 1071,1714 1278,1706 1486,1700 1693,1694 1901,1690 2108,1688 2315,1686 2523,1684 2730,1684 2938,1684 3145,1684 3352,1686 3560,1688 3767,1690 3975,1692 4182,1694 4389,1696 4597,1700 4804,1702 5012,1704 5012,1625 4804,1623 4597,1621 4389,1617 4182,1615 3975,1613 3767,1611 3560,1609 3352,1607 3145,1605 2938,1605 2730,1605 2523,1605 2315,1607 2108,1609 1901,1611 1693,1615 1486,1621 1278,1627 1071,1635 864,1643"/>
+                <Baseline points="1066,1690 1273,1682 1278,1680 1486,1674 1693,1668 1901,1664 2108,1662 2315,1660 2523,1658 2730,1658 2938,1658 3145,1658 3352,1660 3560,1662 3767,1664 3975,1666 4182,1668 4389,1670 4597,1674 4804,1676 5012,1678"/>
+                <TextEquiv>
+                    <Unicode>des gemelten spittals. ich, obgenāt spittal meister, vergich oͧch und bekenn, das ich und min</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1523475876652_23l11" custom="readingOrder {index:10;}">
+                <Coords points="1156,1836 1347,1829 1538,1824 1730,1818 1921,1816 2113,1812 2304,1810 2495,1810 2687,1810 2878,1810 3070,1812 3261,1814 3452,1816 3644,1818 3835,1820 4027,1824 4218,1826 4409,1830 4601,1832 4792,1836 4984,1838 4984,1759 4792,1757 4601,1753 4409,1751 4218,1747 4027,1745 3835,1741 3644,1739 3452,1737 3261,1735 3070,1733 2878,1731 2687,1731 2495,1731 2304,1731 2113,1733 1921,1737 1730,1739 1538,1745 1347,1750 1156,1757"/>
+                <Baseline points="1108,1812 1347,1803 1538,1798 1730,1792 1921,1790 2113,1786 2304,1784 2495,1784 2687,1784 2878,1784 3070,1786 3261,1788 3452,1790 3644,1792 3835,1794 4027,1798 4218,1800 4409,1804 4601,1806 4792,1810 4984,1812"/>
+                <TextEquiv>
+                    <Unicode>nach komen an des spittals ampt sollen und wellen minen gnedigen froͧwen und je einem</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1523475876652_23l12" custom="readingOrder {index:11;}">
+                <Coords points="1126,1986 1321,1976 1517,1966 1713,1958 1908,1952 2104,1948 2300,1946 2495,1944 2691,1944 2887,1944 3083,1944 3278,1946 3474,1948 3670,1950 3865,1952 4061,1954 4257,1956 4452,1958 4648,1958 4844,1956 5040,1956 5040,1877 4844,1877 4648,1879 4452,1879 4257,1877 4061,1875 3865,1873 3670,1871 3474,1869 3278,1867 3083,1865 2887,1865 2691,1865 2495,1865 2300,1867 2104,1869 1908,1873 1713,1879 1517,1887 1321,1897 1126,1907"/>
+                <Baseline points="1126,1960 1321,1950 1517,1940 1713,1932 1908,1926 2104,1922 2300,1920 2495,1918 2691,1918 2887,1918 3083,1918 3278,1920 3474,1922 3670,1924 3865,1926 4061,1928 4257,1930 4452,1932 4648,1932 4844,1930 5040,1930"/>
+                <TextEquiv>
+                    <Unicode>hofmeister, wer der je zuͦ zitten ist, von der lechnen wegen dienstig, gewertig und gehorsam</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1523475876652_23l13" custom="readingOrder {index:12;}">
+                <Coords points="1160,2118 1353,2108 1546,2100 1739,2094 1932,2087 2126,2082 2319,2080 2512,2076 2705,2074 2898,2074 3092,2074 3285,2074 3478,2074 3671,2075 3864,2076 4058,2078 4251,2079 4444,2080 4637,2082 4830,2084 5024,2084 5024,2005 4830,2005 4637,2003 4444,2001 4251,2000 4058,1999 3864,1997 3671,1996 3478,1995 3285,1995 3092,1995 2898,1995 2705,1995 2512,1997 2319,2001 2126,2003 1932,2008 1739,2015 1546,2021 1353,2029 1160,2039"/>
+                <Baseline points="1160,2092 1353,2082 1546,2074 1739,2068 1932,2061 2126,2056 2319,2054 2512,2050 2705,2048 2898,2048 3092,2048 3285,2048 3478,2048 3671,2049 3864,2050 4058,2052 4251,2053 4444,2054 4637,2056 4830,2058 5024,2058"/>
+                <TextEquiv>
+                    <Unicode>zesind und alles das ze tuͦnd, das ein man sinen lechen herren und obren schuldig ze tuͦnd,</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1523475876652_23l14" custom="readingOrder {index:13;} abbrev {offset:18; length:4;expansion:nant;} abbrev {offset:33; length:2;expansion:ter;}">
+                <Coords points="1102,2242 1297,2233 1493,2224 1688,2216 1884,2210 2079,2204 2275,2198 2470,2194 2666,2192 2861,2190 3057,2188 3252,2188 3448,2188 3643,2188 3839,2190 4034,2192 4230,2196 4425,2200 4621,2203 4816,2208 5012,2214 5012,2135 4816,2129 4621,2124 4425,2121 4230,2117 4034,2113 3839,2111 3643,2109 3448,2109 3252,2109 3057,2109 2861,2111 2666,2113 2470,2115 2275,2119 2079,2125 1884,2131 1688,2137 1493,2145 1297,2154 1102,2163"/>
+                <Baseline points="1102,2216 1297,2207 1493,2198 1688,2190 1884,2184 2079,2178 2275,2172 2470,2168 2666,2166 2861,2164 3057,2162 3252,2162 3448,2162 3643,2162 3839,2164 4034,2166 4230,2170 4425,2174 4621,2177 4816,2182 5012,2188"/>
+                <TextEquiv>
+                    <Unicode>dis alles ich, obenāt spitalmeist₎, fuir mich gelopt und geschworn han, doch minen gnedigen froͧ-</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1523475876652_23l15" custom="readingOrder {index:14;}">
+                <Coords points="1160,2352 1353,2342 1546,2334 1739,2327 1932,2320 2126,2314 2319,2310 2512,2305 2705,2302 2898,2300 3092,2298 3285,2296 3478,2296 3671,2296 3864,2296 4058,2298 4251,2300 4444,2302 4637,2304 4830,2307 5024,2310 5024,2231 4830,2228 4637,2225 4444,2223 4251,2221 4058,2219 3864,2217 3671,2217 3478,2217 3285,2217 3092,2219 2898,2221 2705,2223 2512,2226 2319,2231 2126,2235 1932,2241 1739,2248 1546,2255 1353,2263 1160,2273"/>
+                <Baseline points="1160,2326 1353,2316 1546,2308 1739,2301 1932,2294 2126,2288 2319,2284 2512,2279 2705,2276 2898,2274 3092,2272 3285,2270 3478,2270 3671,2270 3864,2270 4058,2272 4251,2274 4444,2276 4637,2278 4830,2281 5024,2284"/>
+                <TextEquiv>
+                    <Unicode>wen an ir mannschaft und lechnen anne schaden. und des zuͦ merer sicherhiet aller obgeschrib-</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1523475876652_23l16" custom="readingOrder {index:15;} organization {offset:38; length:7;ref:org004615;} abbrev {offset:77; length:4;expansion:nants;}">
+                <Coords points="1156,2460 1347,2452 1539,2444 1731,2436 1923,2430 2115,2424 2307,2418 2499,2414 2691,2410 2883,2406 3075,2402 3266,2400 3458,2400 3650,2398 3842,2398 4034,2400 4226,2402 4418,2406 4610,2410 4802,2414 4994,2422 4994,2350 4802,2342 4610,2338 4418,2334 4226,2330 4034,2328 3842,2326 3650,2326 3458,2328 3266,2328 3075,2330 2883,2334 2691,2338 2499,2342 2307,2346 2115,2352 1923,2358 1731,2364 1539,2372 1347,2380 1156,2388"/>
+                <Baseline points="1156,2436 1347,2428 1539,2420 1731,2412 1923,2406 2115,2400 2307,2394 2499,2390 2691,2386 2883,2382 3075,2378 3266,2376 3458,2376 3650,2374 3842,2374 4034,2376 4226,2378 4418,2382 4610,2386 4802,2390 4994,2398"/>
+                <TextEquiv>
+                    <Unicode>nen dingen mich und den obgeschribnen spittal hie mit ze besage hab ich, obgenāt spittal-</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1523475876652_23l17" custom="readingOrder {index:16;} abbrev {offset:4; length:2;expansion:ter;} person {offset:8; length:18;ref:per012025;}">
+                <Coords points="1156,2580 1347,2566 1539,2555 1730,2546 1922,2537 2114,2530 2305,2524 2497,2520 2688,2516 2880,2514 3072,2512 3263,2512 3455,2512 3646,2512 3838,2512 4030,2514 4221,2515 4413,2516 4604,2518 4796,2520 4988,2520 4988,2448 4796,2448 4604,2446 4413,2444 4221,2443 4030,2442 3838,2440 3646,2440 3455,2440 3263,2440 3072,2440 2880,2442 2688,2444 2497,2448 2305,2452 2114,2458 1922,2465 1730,2474 1539,2483 1347,2494 1156,2508"/>
+                <Baseline points="1156,2556 1347,2542 1539,2531 1730,2522 1922,2513 2114,2506 2305,2500 2497,2496 2688,2492 2880,2490 3072,2488 3263,2488 3455,2488 3646,2488 3838,2488 4030,2490 4221,2491 4413,2492 4604,2494 4796,2496 4988,2496"/>
+                <TextEquiv>
+                    <Unicode>meist₎, Heinrich Bellinger, min eigen insigel gehenckt an disen brief, mir und minen er-</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1523475876652_23l18" custom="readingOrder {index:17;} abbrev {offset:24; length:3;expansion:ben;} date {offset:35; length:37;year:1476; day:24; month:2;} abbrev {offset:56; length:1;expansion:et;} abbrev {offset:57; length:2;expansion:\u0020cetera;}">
+                <Coords points="1162,2694 1323,2686 1485,2677 1646,2670 1808,2664 1969,2657 2131,2652 2292,2648 2454,2642 2615,2640 2777,2636 2938,2633 3100,2630 3261,2628 3423,2628 3584,2626 3746,2626 3907,2626 4069,2626 4230,2626 4392,2626 4392,2547 4230,2547 4069,2547 3907,2547 3746,2547 3584,2547 3423,2549 3261,2549 3100,2551 2938,2554 2777,2557 2615,2561 2454,2563 2292,2569 2131,2573 1969,2578 1808,2585 1646,2591 1485,2598 1323,2607 1162,2615"/>
+                <Baseline points="1162,2668 1323,2660 1485,2651 1646,2644 1808,2638 1969,2631 2131,2626 2292,2622 2454,2616 2615,2614 2777,2610 2938,2607 3100,2604 3261,2602 3423,2602 3584,2600 3746,2600 3907,2600 4069,2600 4230,2600 4392,2600"/>
+                <TextEquiv>
+                    <Unicode>ben anne schaden, der gebē ist an sant Matis aben annͦ ꝫcꝭ im lxxvi jar.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Ich, Heinrich Bellinger, burger und des ratz ze Bremgarten und spittalmeister da selbs, bekenn und ver-
+gich ofenlich mit disem brief, das ich von dem ersamen beschiedē Hansen Kristen, der hochwirdigen,
+wol gebornnen froͧwen Apalonia, grefin von Hachenberg, eptissin, und gemeiner covent froͧwen ze Kuing-
+sfelden hofmeister, zuͦ rechtem manlechen enpfangen han nach mannlechens und lantz recht, sitt
+und gewonhiet zwͦ juchert ackren, ligend uf der Nidren Ebni, ob der Sunder siechen hus, zwischend
+Henslis Retzers und Uͦlis Foͤgellis ackren, die inn ze haben nutzen und niessen, besettzen und en-
+zetzen, alles nach im halt eis versigleten gebnen briefs,
+den
+ich von im dar umb inn hab, ze handen
+des gemelten spittals. ich, obgenāt spittal meister, vergich oͧch und bekenn, das ich und min
+nach komen an des spittals ampt sollen und wellen minen gnedigen froͧwen und je einem
+hofmeister, wer der je zuͦ zitten ist, von der lechnen wegen dienstig, gewertig und gehorsam
+zesind und alles das ze tuͦnd, das ein man sinen lechen herren und obren schuldig ze tuͦnd,
+dis alles ich, obenāt spitalmeist₎, fuir mich gelopt und geschworn han, doch minen gnedigen froͧ-
+wen an ir mannschaft und lechnen anne schaden. und des zuͦ merer sicherhiet aller obgeschrib-
+nen dingen mich und den obgeschribnen spittal hie mit ze besage hab ich, obgenāt spittal-
+meist₎, Heinrich Bellinger, min eigen insigel gehenckt an disen brief, mir und minen er-
+ben anne schaden, der gebē ist an sant Matis aben annͦ ꝫcꝭ im lxxvi jar.</Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>

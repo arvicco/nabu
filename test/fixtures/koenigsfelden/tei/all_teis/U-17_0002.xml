@@ -1,0 +1,272 @@
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>StAAG U.17/0002</title>
+        <respStmt>
+          <persName ref="ch">Dr. Colette Halter-Pernet</persName>
+          <resp key="transcript"/>
+        </respStmt>
+        <respStmt>
+          <persName ref="hm">Helena Müller</persName>
+          <resp key="transcript">Kollation</resp>
+        </respStmt>
+        <respStmt>
+          <persName ref="fh">Fabian Henggeler</persName>
+          <resp key="tagging"/>
+        </respStmt>
+        <respStmt>
+          <persName ref=""/>
+          <resp key="tagging">Abschlusskollation</resp>
+        </respStmt>
+        <respStmt>
+          <persName ref=""/>
+          <resp key="">Qualitätskontrolle</resp>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <date type="electronic" when="2021-08-31"/>
+      </publicationStmt>
+      <seriesStmt>
+        <title>Editionsprojekt «Die Urkunden und Akten des Klosters und der Hofmeisterei Königsfelden (1300–1658)»</title>
+        <respStmt>
+          <persName>Prof. Dr. Simon Teuscher</persName>
+          <resp>Editor</resp>
+        </respStmt>
+      </seriesStmt>
+      <sourceDesc>
+        <listWit>
+          <witness>
+            <msDesc>
+              <msIdentifier>
+                <idno n="">StAAG U.17/0002</idno>
+                <altIdentifier>
+                  <idno type="short">StAAG U.17/0002</idno>
+                </altIdentifier>
+              </msIdentifier>
+              <msContents>
+                <summary source="Boner">Konrad, Ulrich, Johannes und Wernher von Reitnau (Reitnowa), Gebrüder, verkaufen dem Arnold Trutman zu Beromünster den ihnen als Erblehen vom Stift Säckingen zustehenden Zehnten in den Dörfern Othmarsingen (Othwessingen), Hendschiken (Henschinchon) und Dottikon (Dothinchon) um 102 Pfund Pfennige. Zustimmung der Adelheid von Kaiserstuhl (Cheiserstuel), Chorfrau zu Säckingen, als Prokuratorin jenes Zehntens. Trutman hat dem Stift jährlich 10 Mütt Roggen Zins auszurichten.</summary>
+                <msItem>
+                  <textLang>Latein</textLang>
+                </msItem>
+              </msContents>
+              <physDesc>
+                <objectDesc>
+                  <supportDesc>
+                    <support>
+                      <material>Pergament</material>
+                    </support>
+                    <extent>
+                      <dimensions type="leaves">
+                        <width unit="cm" quantity="17.3"/>
+                        <height unit="cm" quantity="18.4"/>
+                      </dimensions>
+                      <dimensions type="plica">
+                        <width unit="cm" quantity="0.0"/>
+                      </dimensions>
+                    </extent>
+                    <condition/>
+                  </supportDesc>
+                </objectDesc>
+              </physDesc>
+              <history>
+                <origin>
+                  <origDate calendar="Julian" when="1291-03-24">24. März 1291</origDate>
+                  <origPlace ref="">Säckingen</origPlace>
+                </origin>
+              </history>
+              <additional>
+                <listBibl>
+                  <head/>
+                  <bibl/>
+                </listBibl>
+              </additional>
+            </msDesc>
+          </witness>
+          <witness copyOf="StAAG_U-17_0002">
+            <msDesc>
+              <msIdentifier corresp="KB_1-AA_0428">
+                <idno>StAAG AA/0428, fol. 17v-18r</idno>
+              </msIdentifier>
+            </msDesc>
+          </witness>
+          <witness copyOf="StAAG_U-17_0002">
+            <msDesc>
+              <msIdentifier corresp="KB_2-AA_0429">
+                <idno>StAAG AA/0429, fol. 209v-210v</idno>
+              </msIdentifier>
+            </msDesc>
+          </witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <classDecl>
+        <taxonomy/>
+      </classDecl>
+      <editorialDecl>Das Dokument wurde nach Transkriptions- und Auszeichnungsrichtlinien in Anlehnung an die Vorschriften der <ref target="https://www.ssrq-sds-fds.ch/wiki/">Schweizerischen Rechtsquellenstiftung</ref> bearbeitet. Abweichungen wurden dokumentiert.</editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <textClass>
+        <keywords>
+          <term>Kaufgeschäft</term>
+          <term>Zehnt</term>
+        </keywords>
+      </textClass>
+      <particDesc>
+        <listPerson/>
+        <listOrg/>
+      </particDesc>
+      <settingDesc>
+        <listPlace/>
+      </settingDesc>
+    </profileDesc>
+  </teiHeader>
+<facsimile>
+    <surface ulx="0" uly="0" lrx="4527" lry="5221" xml:id="facs_1">
+      <graphic url="U-17_0002_r.jpg" width="4527" height="5221"/>
+      <zone points="72,335 3063,301 3109,3021 118,3055" rendition="TextRegion" xml:id="facs_1_region_1494576134003_1">
+        <zone points="464,652 1175,600 1774,583 2246,605 2588,605 2935,616 3144,608 3146,658 2935,666 2587,655 2245,655 1774,633 1177,650 467,702" rendition="Line" xml:id="facs_1_line_1494576179500_3"/>
+        <zone points="473,731 1128,693 1683,671 2065,685 2361,685 2853,698 3177,687 3179,737 2853,748 2360,735 2064,735 1683,721 1130,743 476,781" rendition="Line" xml:id="facs_1_line_1494576194595_4"/>
+        <zone points="467,811 835,789 1284,770 1700,756 2111,767 2409,756 2794,778 3173,778 3173,828 2793,828 2409,806 2111,817 1700,806 1286,820 837,839 470,861" rendition="Line" xml:id="facs_1_line_1494576210571_5"/>
+        <zone points="465,890 1082,860 1749,843 2333,849 3188,863 2908,934 2053,920 1749,893 1084,910 467,940" rendition="Line" xml:id="facs_1_line_1494576228939_6"/>
+        <zone points="456,978 1124,936 1674,919 2468,926 3155,931 3155,981 2468,976 1674,969 1126,986 459,1028" rendition="Line" xml:id="facs_1_line_1494576274929_9"/>
+        <zone points="470,1068 1009,1031 1809,1004 2408,1004 3190,1006 3190,1056 2408,1054 1810,1054 1011,1081 473,1118" rendition="Line" xml:id="facs_1_line_1494576284073_10"/>
+        <zone points="465,1148 999,1113 1652,1096 2366,1073 3176,1091 3175,1141 2366,1123 1653,1146 1001,1163 468,1198" rendition="Line" xml:id="facs_1_line_1494576293162_11"/>
+        <zone points="468,1238 1192,1183 1787,1156 2273,1156 2734,1158 3156,1163 3155,1213 2734,1208 2273,1206 1788,1206 1195,1233 471,1288" rendition="Line" xml:id="facs_1_line_1494576374176_12"/>
+        <zone points="482,1332 751,1298 1168,1278 1529,1250 2004,1235 2348,1228 2744,1230 3159,1220 3160,1270 2744,1280 2348,1278 2005,1285 1531,1300 1171,1328 755,1348 489,1382" rendition="Line" xml:id="facs_1_line_1494576388631_13"/>
+        <zone points="616,1404 1022,1364 1493,1326 1933,1306 2294,1309 2740,1294 3285,1286 3286,1336 2741,1344 2295,1359 1934,1356 1496,1376 1026,1414 620,1454" rendition="Line" xml:id="facs_1_line_1494576398863_14"/>
+        <zone points="490,1512 990,1474 1504,1427 1970,1412 2400,1422 2818,1415 3150,1402 3152,1452 2819,1465 2400,1472 1970,1462 1507,1477 994,1524 493,1562" rendition="Line" xml:id="facs_1_line_1494576411192_15"/>
+        <zone points="490,1599 802,1579 1364,1546 1822,1504 2132,1517 2631,1509 3156,1494 3157,1544 2632,1559 2131,1567 1823,1554 1367,1596 805,1629 493,1649" rendition="Line" xml:id="facs_1_line_1494576424160_16"/>
+        <zone points="491,1696 900,1654 1304,1631 1802,1604 2375,1606 2708,1601 3149,1596 3150,1646 2709,1651 2375,1656 1803,1654 1307,1681 904,1704 497,1746" rendition="Line" xml:id="facs_1_line_1494576435775_17"/>
+        <zone points="498,1781 1368,1716 1721,1695 2270,1701 2635,1686 3146,1671 3147,1721 2637,1736 2271,1751 1722,1745 1371,1766 501,1831" rendition="Line" xml:id="facs_1_line_1494576475061_19"/>
+        <zone points="512,1868 1038,1821 1851,1774 2569,1766 3144,1757 3145,1807 2570,1816 1853,1824 1031,1866 506,1913" rendition="Line" xml:id="facs_1_line_1494576482941_20"/>
+        <zone points="505,1952 1023,1920 1566,1883 2319,1858 3144,1841 3145,1891 2320,1908 1568,1933 1026,1970 508,2002" rendition="Line" xml:id="facs_1_line_1494576491317_21"/>
+        <zone points="513,2042 1118,2008 2199,1969 3144,1946 3145,1996 2200,2019 1120,2058 516,2092" rendition="Line" xml:id="facs_1_line_1494576498510_22"/>
+        <zone points="509,2130 1153,2087 1910,2074 2439,2070 3125,2040 3127,2090 2440,2120 1911,2124 1155,2137 512,2180" rendition="Line" xml:id="facs_1_line_1494576508134_23"/>
+        <zone points="517,2207 1084,2188 1404,2168 1853,2177 2469,2168 3121,2145 3123,2195 2470,2218 1853,2227 1405,2218 1086,2238 519,2257" rendition="Line" xml:id="facs_1_line_1494576518222_24"/>
+        <zone points="540,2297 981,2278 1776,2252 2416,2269 3118,2252 3119,2302 2416,2319 1776,2302 983,2328 542,2347" rendition="Line" xml:id="facs_1_line_1494576528022_25"/>
+        <zone points="540,2393 1067,2370 1560,2353 1906,2340 2445,2359 2809,2327 3105,2344 3102,2394 2810,2377 2446,2409 1906,2390 1562,2403 1069,2420 542,2443" rendition="Line" xml:id="facs_1_line_1494576541501_26"/>
+        <zone points="539,2487 1076,2449 1524,2425 1828,2400 2075,2408 2556,2402 3085,2393 3086,2443 2557,2452 2075,2458 1829,2450 1527,2475 1079,2499 542,2537" rendition="Line" xml:id="facs_1_line_1494576555157_27"/>
+        <zone points="543,2582 1171,2539 1688,2505 2074,2500 2280,2502 2514,2511 3057,2507 3057,2557 2513,2561 2279,2552 2074,2550 1690,2555 1174,2589 546,2632" rendition="Line" xml:id="facs_1_line_1494576565965_28"/>
+        <zone points="570,2659 1116,2618 2178,2571 2580,2586 2758,2582 3047,2593 3045,2643 2758,2632 2580,2636 2178,2621 1119,2668 573,2709" rendition="Line" xml:id="facs_1_line_1494576579501_29"/>
+        <zone points="544,2789 1112,2725 1820,2691 3037,2678 3037,2728 1821,2741 1116,2775 550,2839" rendition="Line" xml:id="facs_1_line_1494576586725_30"/>
+        <zone points="551,2893 1133,2838 1137,2888 555,2943" rendition="Line" xml:id="facs_1_line_1494576598579_31"/>
+        <zone points="1540,2939 1678,2939 1678,2989 1540,2989" rendition="Line" xml:id="facs_1_line_1600347363332_224"/>
+      </zone>
+      <zone points="4511,3359 4507,3533 4504,3536 4448,3591 4445,3591 4112,3480 4111,3479 4109,3426 4065,2205 4022,656 4040,215 4042,214 4234,142 4237,141 4242,140 4248,140 4427,147 4428,148 4438,201 4462,1178 4467,1397 4511,3355" rendition="TextRegion" xml:id="facs_1_r4" subtype="marginalia"/>
+    </surface>
+    <surface ulx="0" uly="0" lrx="4494" lry="5282" xml:id="facs_2">
+      <graphic url="U-17_0002_v.jpg" width="4494" height="5282"/>
+      <zone points="1433,2866 2314,2866 2314,3014 1433,3014" rendition="TextRegion" xml:id="facs_2_region_1535630040187_72" subtype="uber_1">
+        <zone points="1442,2941 2305,2926 2306,2976 1443,2991" rendition="Line" xml:id="facs_2_line_1535630046899_73"/>
+      </zone>
+      <zone points="1376,1969 2443,1969 2443,2402 1376,2402" rendition="TextRegion" xml:id="facs_2_region_1535629979864_61" subtype="uber_3">
+        <zone points="1454,2089 2443,2085 2443,2135 1454,2139" rendition="Line" xml:id="facs_2_line_1535629984233_62"/>
+        <zone points="1472,2187 2373,2171 2374,2221 1473,2237" rendition="Line" xml:id="facs_2_line_1535629987086_63"/>
+        <zone points="1436,2331 2309,2305 2310,2355 1437,2381" rendition="Line" xml:id="facs_2_line_1535629991105_64"/>
+      </zone>
+      <zone points="2279,2234 2909,2234 2909,2416 2279,2416" rendition="TextRegion" xml:id="facs_2_region_1535629997060_65" subtype="Doppel">
+        <zone points="2306,2314 2881,2324 2880,2374 2305,2364" rendition="Line" xml:id="facs_2_line_1535630000542_66"/>
+      </zone>
+      <zone points="2631,2736 3052,2736 3052,3089 2631,3089" rendition="TextRegion" xml:id="facs_2_region_1535629941657_55" subtype="Brief">
+        <zone points="2656,2913 3032,2913 3032,2963 2656,2963" rendition="Line" xml:id="facs_2_line_1535629945292_56"/>
+      </zone>
+      <zone points="1939,2506 2466,2513 2466,2368 1939,2361" rendition="TextRegion" xml:id="facs_2_region_1535630011433_67" subtype="Dorsual_Regesta">
+        <zone points="1531,2425 2406,2430 2406,2480 1531,2475" rendition="Line" xml:id="facs_2_line_1535630014628_68"/>
+      </zone>
+      <zone points="1493,3046 2239,3046 2239,2367 1493,2367" rendition="TextRegion" xml:id="facs_2_region_1535630026629_69" subtype="Dorsual_Sigle">
+        <zone points="1750,2669 2061,2783 2044,2830 1733,2716" rendition="Line" xml:id="facs_2_line_1535630029682_70"/>
+        <zone points="1510,2986 1822,2986 2036,2945 2223,2912 2232,2961 2045,2994 1826,3036 1510,3036" rendition="Line" xml:id="facs_2_line_1535630035676_71"/>
+      </zone>
+      <zone points="199,645 701,645 701,1427 199,1427" rendition="TextRegion" xml:id="facs_2_region_1535629911144_50" subtype="Sammelschicht_vor">
+        <zone points="575,932 604,1313 554,1316 525,935" rendition="Line" xml:id="facs_2_line_1535629917178_51"/>
+        <zone points="476,747 512,1153 462,1157 426,751" rendition="Line" xml:id="facs_2_line_1535629919003_52"/>
+        <zone points="369,770 406,1359 356,1362 319,773" rendition="Line" xml:id="facs_2_line_1535629920875_53"/>
+        <zone points="268,769 299,1418 249,1420 218,771" rendition="Line" xml:id="facs_2_line_1535629922601_54"/>
+      </zone>
+      <zone points="1919,1909 2352,1909 2352,2024 1919,2024" rendition="TextRegion" xml:id="facs_2_region_1535629962038_59" subtype="Datierung_divers">
+        <zone points="1956,1957 2330,1953 2330,2003 1956,2007" rendition="Line" xml:id="facs_2_line_1535629968618_60"/>
+      </zone>
+      <zone points="1953,1821 2158,1821 2158,1964 1953,1964" rendition="TextRegion" xml:id="facs_2_region_1535629954441_57" subtype="Dorsual_Jahreszahl-Drei">
+        <zone points="1970,1895 2149,1885 2152,1935 1973,1945" rendition="Line" xml:id="facs_2_line_1535629957724_58"/>
+      </zone>
+      <zone points="1787,433 2748,433 2748,721 1787,721" rendition="TextRegion" xml:id="facs_2_region_1535629888649_45" subtype="Dorsual_StAAG">
+        <zone points="1803,572 2720,560 2721,610 1804,622" rendition="Line" xml:id="facs_2_line_1535629892538_46"/>
+      </zone>
+      <zone points="1196,1265 1932,1265 1932,1656 1196,1656" rendition="TextRegion" xml:id="facs_2_region_1535629899039_47" subtype="Dorsual_StAAG-Stempel">
+        <zone points="1276,1421 1867,1394 1869,1444 1278,1471" rendition="Line" xml:id="facs_2_line_1535629902128_48"/>
+        <zone points="1346,1524 1819,1503 1821,1553 1348,1574" rendition="Line" xml:id="facs_2_line_1535629903986_49"/>
+      </zone>
+      <zone points="1695,3064 2020,3064 2020,3283 1695,3283" rendition="TextRegion" xml:id="facs_2_region_1535630071006_74" subtype="Unleserlich">
+        <zone points="1723,3198 1964,3205 1963,3255 1722,3248" rendition="Line" xml:id="facs_2_line_1535630073893_75"/>
+      </zone>
+    </surface>
+  </facsimile>
+  <text>
+    <body>
+      <pb facs="#facs_1" n="recto" xml:id="img_0001" source="U-17_0002_r"/>
+      <p facs="#facs_1_region_1494576134003_1">
+        <lb facs="#facs_1_line_1494576179500_3" n="N001"/>Uni<choice><abbr>vˀ</abbr><expan>ver</expan></choice>sis <choice><abbr>ꝫ</abbr><expan>et</expan></choice> sin<choice><abbr>gl̄is</abbr><expan>gulis</expan></choice> <choice><abbr>p̄</abbr><expan>pre</expan></choice>sen<choice><abbr>tē</abbr><expan>tem</expan></choice> <choice><abbr>lr̄am</abbr><expan>litteram</expan></choice> in<choice><abbr>spͨ</abbr><expan>spec</expan></choice>turis <choice><abbr>vl̄</abbr><expan>vel</expan></choice> eti<choice><abbr>ā</abbr><expan>am</expan></choice> audi<choice><abbr>t̃ris</abbr><expan>turis</expan></choice> <reg type="star">✳</reg> nos <reg type="star">✳</reg> <persName ref="per013652"><choice><abbr>Chuͦn̄ꝝ<reg type="star">✳</reg></abbr><expan>Chuͦnradus</expan></choice></persName><reg>,</reg> <persName ref="per013653"><choice><abbr>Ul<reg type="star">✳</reg></abbr><expan>Ulricus</expan></choice></persName><reg>,</reg> <persName ref="per013655"><choice><abbr>Ioh̄es</abbr><expan>Iohannes</expan></choice></persName> <choice><abbr>ꝫ</abbr><expan>et</expan></choice> <reg type="star">✳</reg> <persName ref="per013657"><choice><abbr>Wˀnh̄<reg type="star">✳</reg></abbr><expan>Wernherus</expan></choice><reg>,</reg> <choice><abbr>frēs</abbr><expan>fratres</expan></choice>
+        <lb facs="#facs_1_line_1494576194595_4" n="N002"/><choice><abbr>c̃na</abbr><expan>carna</expan></choice>les <reg type="star">✳</reg> <choice><abbr>dc̄i</abbr><expan>dicti</expan></choice> de Reitnowa</persName><reg>,</reg> <reg type="star">✳</reg> sub<choice><abbr>scʼp</abbr><expan>scrip</expan></choice>to<choice><abbr>ꝝ</abbr><expan>rum</expan></choice> noti<choice><abbr>tiā</abbr><expan>tiam</expan></choice> <choice><abbr>cū</abbr><expan>cum</expan></choice> salute<reg>.</reg> <reg type="star">✳</reg> ne gesta <choice><abbr>vl̄</abbr><expan>vel</expan></choice> <choice><abbr>ꝯ</abbr><expan>con</expan></choice><choice><abbr>tc̃</abbr><expan>trac</expan></choice><choice><abbr>tꝰ</abbr><expan>tus</expan></choice> bone fidei <reg type="star">✳</reg> in<choice><abbr>tˀ</abbr><expan>ter</expan></choice> <choice><abbr>hoīes</abbr><expan>homines</expan></choice>
+        <lb facs="#facs_1_line_1494576210571_5" n="N003"/>initos prudentia mediante <reg type="star">✳</reg> longevo de<choice><abbr>c̃</abbr><expan>cur</expan></choice>su tem<choice><abbr>ꝑis</abbr><expan>poris</expan></choice> <reg type="star">✳</reg> <choice><abbr>ꝑ</abbr><expan>per</expan></choice> malici<choice><abbr>ā</abbr><expan>am</expan></choice> <choice><abbr>hōi</abbr><expan>homi</expan></choice><choice><abbr>nū</abbr><expan>num</expan></choice><reg>,</reg> <reg type="star">✳</reg> qui ad hanc ab <choice><abbr>īi</abbr><expan>ini</expan></choice>tio <choice><abbr>tꝑ̄is</abbr><expan>temporis</expan></choice>
+        <lb facs="#facs_1_line_1494576228939_6" n="N004"/>inclinan<choice><abbr>t̃</abbr><expan>tur</expan></choice><reg>,</reg> <reg type="star">✳</reg> valeant enervari<reg>,</reg> <reg type="star">✳</reg> expedit <choice><abbr>ip̄a</abbr><expan>ipsa</expan></choice> lit<choice><abbr>tˀa</abbr><expan>tera</expan></choice><choice><abbr>ꝝ</abbr><expan>rum</expan></choice> testi<choice><abbr>mōiis</abbr><expan>moniis</expan></choice> stabiliri<reg>.</reg> <reg type="star">✳</reg> no<choice><abbr>vˀint</abbr><expan>verint</expan></choice> <choice><abbr>ig̃</abbr><expan>igitur</expan></choice> uni<choice><abbr>vˀ</abbr><expan>ver</expan></choice>si <choice><abbr>ꝫ</abbr><expan>et</expan></choice>
+        <lb facs="#facs_1_line_1494576274929_9" n="N005"/>sin<choice><abbr>gl̄i</abbr><expan>guli</expan></choice><reg>,</reg> quo<choice><abbr>ꝝ</abbr><expan>rum</expan></choice> <choice><abbr>ītˀ</abbr><expan>inter</expan></choice>est <reg type="star">✳</reg> <choice><abbr>vl̄</abbr><expan>vel</expan></choice> <choice><abbr>ītˀ</abbr><expan>inter</expan></choice>erit<reg>,</reg> <reg type="star">✳</reg> <choice><abbr>ꝙ</abbr><expan>quod</expan></choice> nos <choice><abbr>p̄</abbr><expan>pre</expan></choice><choice><abbr>dc̄i</abbr><expan>dicti</expan></choice> <reg type="star">✳</reg> <persName ref="per013652"><choice><abbr>C<reg type="star">✳</reg></abbr><expan>Chuͦnradus</expan></choice></persName><reg>,</reg> <reg type="star">✳</reg> <persName ref="per013653"><choice><abbr>Ul<reg type="star">✳</reg></abbr><expan>Ulricus</expan></choice></persName><reg>,</reg> <reg type="star">✳</reg> <persName ref="per013655"><choice><abbr>Io<reg type="star">✳</reg></abbr><expan>Iohannes</expan></choice></persName> <reg type="star">✳</reg> <choice><abbr>ꝫ</abbr><expan>et</expan></choice> <persName ref="per013657"><choice><abbr>Wˀh̄<reg type="star">✳</reg></abbr><expan>Wernherus</expan></choice><reg>,</reg> <reg type="star">✳</reg> <choice><abbr>frēs</abbr><expan>fratres</expan></choice> <choice><abbr>dc̄i</abbr><expan>dicti</expan></choice> de Reitnowa</persName><reg>,</reg> <reg type="star">✳</reg> dis<choice><abbr>cˀ</abbr><expan>cre</expan></choice>to viro
+        <lb facs="#facs_1_line_1494576284073_10" n="N006"/><persName ref="per013587">Arnoldo <reg type="star">✳</reg> <choice><abbr>dc̄o</abbr><expan>dicto</expan></choice> <choice><abbr>T̃t</abbr><expan>Trut</expan></choice><choice><abbr>mā</abbr><expan>man</expan></choice><reg>,</reg> villano <reg type="star">✳</reg> seu oppidano <choice><abbr>Bˀo</abbr><expan>Bero</expan></choice><choice><abbr>nēn</abbr><expan>nensi</expan></choice></persName><reg>,</reg> <reg type="star">✳</reg> deci<choice><abbr>mā</abbr><expan>mam</expan></choice> in villis videli<choice><abbr>cƺ</abbr><expan>cet</expan></choice> in <placeName ref="loc010034">Othwessingen</placeName><reg>,</reg>
+        <lb facs="#facs_1_line_1494576293162_11" n="N007"/>in <placeName ref="loc009457">Henschin<choice><abbr>chō</abbr><expan>chon</expan></choice></placeName> <reg type="star">✳</reg> <choice><abbr>ꝫ</abbr><expan>et</expan></choice> in <placeName ref="loc009903">Dothin<choice><abbr>chō</abbr><expan>chon</expan></choice></placeName> <reg type="star">✳</reg> si<choice><abbr>tā</abbr><expan>tam</expan></choice><reg>,</reg> ad nos iure hereditario ab <orgName ref="org001209"><choice><abbr>eccā</abbr><expan>ecclesia</expan></choice> Seconi<choice><abbr>en̄</abbr><expan>ensi</expan></choice> <reg type="star">✳</reg> Con<choice><abbr>st̄</abbr><expan>stantiensis</expan></choice> <choice><abbr>dyoc̄</abbr><expan>dyocesis</expan></choice></orgName>
+        <lb facs="#facs_1_line_1494576374176_12" n="N008"/><choice><abbr>ꝑ</abbr><expan>per</expan></choice>ti<choice><abbr>nē</abbr><expan>nen</expan></choice>tem<reg>,</reg> <reg type="star">✳</reg> <choice><abbr>ꝓ</abbr><expan>pro</expan></choice> <measure>cen<choice><abbr>tū</abbr><expan>tum</expan></choice> <choice><abbr>ꝫ</abbr><expan>et</expan></choice> dua<choice><abbr>bƺ</abbr><expan>bus</expan></choice> <choice><abbr>lib̄</abbr><expan>libris</expan></choice> <choice><abbr>den̄</abbr><expan>denariorum</expan></choice></measure> usualis monete<reg>,</reg> quas libras <choice><abbr>den̄</abbr><expan>denariorum</expan></choice> <reg type="star">✳</reg> ad ple<choice><abbr>nū</abbr><expan>num</expan></choice> <choice><abbr>ꝫ</abbr><expan>et</expan></choice> in toto <choice><abbr>ꝓ</abbr><expan>pro</expan></choice><reg type="lb">¬</reg>
+        <lb facs="#facs_1_line_1494576388631_13" n="N009" break="no"/>fite<choice><abbr>m̃</abbr><expan>mur</expan></choice> nos <choice><abbr>p̄</abbr><expan>pre</expan></choice>senti<choice><abbr>bƺ</abbr><expan>bus</expan></choice> recepisse<reg>,</reg> <reg type="star">✳</reg> consensu <choice><abbr>ꝫ</abbr><expan>et</expan></choice> <choice><sic>assense</sic><corr>assensu</corr></choice> <reg type="star">✳</reg> <persName ref="per007137"><choice><abbr>hōn</abbr><expan>honorabilis</expan></choice> <choice><abbr>dn̄e</abbr><expan>domine</expan></choice> <reg type="star">✳</reg> Adel<choice><abbr>heī</abbr><expan>heidis</expan></choice> <reg type="star">✳</reg> <choice><abbr>dc̄e</abbr><expan>dicte</expan></choice> de Cheiserstuͦl<reg>,</reg> <choice><abbr>cān</abbr><expan>canonice</expan></choice>
+        <lb facs="#facs_1_line_1494576398863_14" n="N010"/>ec<choice><abbr>clīe</abbr><expan>clesie</expan></choice> Secuni<choice><abbr>en̄</abbr><expan>ensis</expan></choice></persName><reg>,</reg> <choice><abbr>tūc</abbr><expan>tunc</expan></choice> <choice><abbr>ꝓ</abbr><expan>pro</expan></choice><choice><abbr>c̃a</abbr><expan>cura</expan></choice>tricis eius<choice><abbr>dē</abbr><expan>dem</expan></choice> decime<reg>,</reg> <reg type="star">✳</reg> ex<choice><abbr>p̄s</abbr><expan>pres</expan></choice>so accedente<reg>,</reg> <reg type="star">✳</reg> ad cui<choice><abbr>ꝰ</abbr><expan>us</expan></choice> ma<choice><abbr>nū</abbr><expan>num</expan></choice> <choice><abbr>ipām</abbr><expan>ipsam</expan></choice> <choice><abbr>p̄</abbr><expan>pre</expan></choice><choice><abbr>dc̄am</abbr><expan>dictam</expan></choice>
+        <lb facs="#facs_1_line_1494576411192_15" n="N011"/>deci<choice><abbr>mā</abbr><expan>mam</expan></choice> resignavi<choice><abbr>mꝰ</abbr><expan>mus</expan></choice><reg>,</reg> <reg type="star">✳</reg> iusto vendi<choice><abbr>tōis</abbr><expan>tionis</expan></choice> titulo <choice><abbr>t̃</abbr><expan>tra</expan></choice>didi<choice><abbr>mꝰ</abbr><expan>mus</expan></choice> <choice><abbr>ꝫ</abbr><expan>et</expan></choice> <choice><abbr>p̄</abbr><expan>pre</expan></choice>senti<choice><abbr>bƺ</abbr><expan>bus</expan></choice> <choice><abbr>t̃</abbr><expan>tra</expan></choice>didi<choice><abbr>mꝰ</abbr><expan>mus</expan></choice> iure <choice><abbr>p̄</abbr><expan>pre</expan></choice><choice><abbr>h̄i</abbr><expan>habi</expan></choice>to <choice><abbr>heˀ</abbr><expan>here</expan></choice>ditario
+        <lb facs="#facs_1_line_1494576424160_16" n="N012"/>videli<choice><abbr>cƺ</abbr><expan>cet</expan></choice> possiden<choice><abbr>dā</abbr><expan>dam</expan></choice> <reg type="star">✳</reg> <choice><abbr>om̄e</abbr><expan>omne</expan></choice> ius<reg>,</reg> <reg type="star">✳</reg> <choice><abbr>ꝙ</abbr><expan>quod</expan></choice> <choice><abbr>nob̄</abbr><expan>nobis</expan></choice> <choice><abbr>vl̄</abbr><expan>vel</expan></choice> <choice><abbr>puˀis</abbr><expan>pueris</expan></choice> <choice><abbr>nr̄is</abbr><expan>nostris</expan></choice> seu <choice><abbr>ꝓ</abbr><expan>pro</expan></choice>li <choice><abbr>nr̄e</abbr><expan>nostre</expan></choice> <reg type="star">✳</reg> in <choice><abbr>dc̄a</abbr><expan>dicta</expan></choice> decima <choice><abbr>ꝯ</abbr><expan>com</expan></choice>petebat
+        <lb facs="#facs_1_line_1494576435775_17" n="N013"/><choice><abbr>vl̄</abbr><expan>vel</expan></choice> <choice><abbr>ꝯ</abbr><expan>com</expan></choice>pe<choice><abbr>tˀe</abbr><expan>tere</expan></choice> vide<choice><abbr>bã</abbr><expan>batur</expan></choice><reg>,</reg> <reg type="star">✳</reg> ad eun<choice><abbr>dē</abbr><expan>dem</expan></choice> <reg type="star">✳</reg> <persName ref="per013587"><choice><abbr>Ar<reg type="star">✳</reg></abbr><expan>Arnoldum</expan></choice></persName> uni<choice><abbr>vˀ</abbr><expan>ver</expan></choice>sali<choice><abbr>tˀ</abbr><expan>ter</expan></choice> <choice><abbr>ꝫ</abbr><expan>et</expan></choice> <choice><abbr>sp̄a</abbr><expan>specia</expan></choice>li<choice><abbr>tˀ</abbr><expan>ter</expan></choice> <choice><abbr>t̃ns</abbr><expan>trans</expan></choice>ferendo<reg>,</reg> <reg type="star">✳</reg> ita <choice><abbr>tam̄</abbr><expan>tamen</expan></choice><reg>,</reg> <reg type="star">✳</reg> <choice><abbr>ꝙ</abbr><expan>quod</expan></choice> <choice><abbr>dc̄s</abbr><expan>dictus</expan></choice> <reg type="star">✳</reg> <persName ref="per013587"><choice><abbr>Ar<reg type="star">✳</reg></abbr><expan>Arnoldus</expan></choice></persName> <choice><abbr>vl̄</abbr><expan>vel</expan></choice>
+        <lb facs="#facs_1_line_1494576475061_19" n="N014"/>qui<choice><abbr>cū</abbr><expan>cum</expan></choice><choice><abbr>qƺ</abbr><expan>que</expan></choice> suo<choice><abbr>ꝝ</abbr><expan>rum</expan></choice> <choice><abbr>heˀ</abbr><expan>here</expan></choice><choice><abbr>dū</abbr><expan>dum</expan></choice> sepe<choice><abbr>dc̄am</abbr><expan>dictam</expan></choice> deci<choice><abbr>mā</abbr><expan>mam</expan></choice> posse<choice><abbr>dˀit</abbr><expan>derit</expan></choice><reg>,</reg> sin<choice><abbr>gl̄is</abbr><expan>gulis</expan></choice> annis <reg type="star">✳</reg> <measure>decem <choice><abbr>mod̄</abbr><expan>modios</expan></choice> siliginis</measure> <choice><abbr>p̄</abbr><expan>pre</expan></choice><choice><abbr>dc̄e</abbr><expan>dicte</expan></choice>
+        <lb facs="#facs_1_line_1494576482941_20" n="N015"/><orgName ref="org001209"><choice><abbr>ecc̄e</abbr><expan>ecclesie</expan></choice> <choice><sic>Se<choice><abbr>cōi</abbr><expan>coni</expan></choice><choice><abbr>nēn</abbr><expan>nensis</expan></choice></sic><corr>Seconiensis</corr></choice></orgName> <reg type="star">✳</reg> <choice><abbr>nōie</abbr><expan>nomine</expan></choice> cen<choice><abbr>sꝰ</abbr><expan>sus</expan></choice> mensure Thuri<choice><abbr>cen̄</abbr><expan>censis</expan></choice> <reg type="star">✳</reg> sol<choice><abbr>vˀe</abbr><expan>vere</expan></choice> tenebi<choice><abbr>t̃</abbr><expan>tur</expan></choice> seu eti<choice><abbr>ā</abbr><expan>am</expan></choice> expedire<reg>.</reg> <choice><abbr>ꝓ</abbr><expan>pro</expan></choice>mit<reg type="lb">¬</reg>
+        <lb facs="#facs_1_line_1494576491317_21" n="N016" break="no"/>ti<choice><abbr>mꝰ</abbr><expan>mus</expan></choice> eti<choice><abbr>ā</abbr><expan>am</expan></choice> <choice><abbr>p̄</abbr><expan>pre</expan></choice>senti<choice><abbr>bƺ</abbr><expan>bus</expan></choice> <reg type="star">✳</reg> <choice><abbr>ꝓ</abbr><expan>pro</expan></choice> <choice><abbr>nob̄</abbr><expan>nobis</expan></choice> <choice><abbr>nr̄is</abbr><expan>nostris</expan></choice><choice><abbr>qƺ</abbr><expan>que</expan></choice> successori<choice><abbr>bƺ</abbr><expan>bus</expan></choice><reg>,</reg> <choice><abbr>qn̄</abbr><expan>quando</expan></choice><choice><abbr>cū</abbr><expan>cum</expan></choice><choice><abbr>qƺ</abbr><expan>que</expan></choice> <choice><abbr>ncc̄e</abbr><expan>necesse</expan></choice> <choice><abbr>fuˀit</abbr><expan>fuerit</expan></choice><reg>,</reg> <reg type="star">✳</reg> <choice><abbr>om̄i</abbr><expan>omni</expan></choice> loco <reg type="star">✳</reg> de <choice><abbr>dc̄a</abbr><expan>dicta</expan></choice> decima
+        <lb facs="#facs_1_line_1494576498510_22" n="N017"/><choice><abbr>ip̄i</abbr><expan>ipsi</expan></choice> <choice><abbr>vl̄</abbr><expan>vel</expan></choice> cui<choice><abbr>ꝰ</abbr><expan>us</expan></choice> <reg type="star">✳</reg> seu quo<choice><abbr>ꝝ</abbr><expan>rum</expan></choice> in<choice><abbr>tˀ</abbr><expan>ter</expan></choice>est <choice><abbr>vl̄</abbr><expan>vel</expan></choice> in<choice><abbr>tˀerit</abbr><expan>tererit</expan></choice> <choice><abbr>p̄</abbr><expan>pre</expan></choice>stare debi<choice><abbr>tā</abbr><expan>tam</expan></choice> <reg type="star">✳</reg> warandiam<reg>.</reg> <reg type="star">✳</reg> ut <choice><abbr>aut̄</abbr><expan>autem</expan></choice>
+        <lb facs="#facs_1_line_1494576508134_23" n="N018"/><del rend="strikethrough">decima</del> <choice><abbr>p̄</abbr><expan>pre</expan></choice><choice><abbr>dc̄a</abbr><expan>dicta</expan></choice> ven<choice><abbr>dt̄o</abbr><expan>ditio</expan></choice> in firmento sui roboris <choice><abbr>ꝑ</abbr><expan>per</expan></choice>petuo valeat <choice><abbr>ꝑ</abbr><expan>per</expan></choice>ma<choice><abbr>nˀe</abbr><expan>nere</expan></choice><reg>,</reg> <reg type="star">✳</reg> devotis
+        <lb facs="#facs_1_line_1494576518222_24" n="N019"/><choice><abbr>nr̄is</abbr><expan>nostris</expan></choice> peti<choice><abbr>tō</abbr><expan>tio</expan></choice>ni<choice><abbr>bƺ</abbr><expan>bus</expan></choice> <reg type="star">✳</reg> optinui<choice><abbr>mꝰ</abbr><expan>mus</expan></choice> <reg type="star">✳</reg> si<choice><abbr>gll̄o</abbr><expan>gillo</expan></choice> <orgName ref="org001209"><choice><abbr>capl̄i</abbr><expan>capituli</expan></choice> Secuni<choice><abbr>en̄</abbr><expan>ensis</expan></choice></orgName> <choice><abbr>ecc̄e</abbr><expan>ecclesie</expan></choice> <choice><abbr>dc̄e</abbr><expan>dicte</expan></choice> <choice><abbr>dyoc̄</abbr><expan>dyocesis</expan></choice> hoc in<choice><abbr>st̃m̄</abbr><expan>strumen</expan></choice><reg type="lb">¬</reg>
+        <lb facs="#facs_1_line_1494576528022_25" n="N020" break="no"/><choice><abbr>tū</abbr><expan>tum</expan></choice> seu <choice><abbr>p̄</abbr><expan>pre</expan></choice>sen<choice><abbr>tē</abbr><expan>tem</expan></choice> pagi<choice><abbr>nā</abbr><expan>nam</expan></choice> fideli<choice><abbr>tˀ</abbr><expan>ter</expan></choice><reg>.</reg> <reg type="star">✳</reg> testes rogati<reg>,</reg> <choice><abbr>q̄</abbr><expan>qui</expan></choice> resigna<choice><abbr>tōi</abbr><expan>tioni</expan></choice> ac <choice><abbr>ꝯ</abbr><expan>con</expan></choice>ces<choice><abbr>siōi</abbr><expan>sioni</expan></choice> in<choice><abbr>tˀ</abbr><expan>ter</expan></choice><choice><abbr>fuˀunt</abbr><expan>fuerunt</expan></choice>
+        <lb facs="#facs_1_line_1494576541501_26" n="N021"/><choice><abbr>sūt</abbr><expan>sunt</expan></choice> hii: <reg type="star">✳</reg> <persName ref="per013761">Gerun<choice><abbr>gꝰ</abbr><expan>gus</expan></choice><reg>,</reg> <reg type="star">✳</reg> dyaco<choice><abbr>nꝰ</abbr><expan>nus</expan></choice> <choice><abbr>Bˀon̄</abbr><expan>Beronensis</expan></choice></persName><reg>,</reg> <reg type="star">✳</reg> <persName ref="per027053">Io<choice><abbr>h̄es</abbr><expan>hannes</expan></choice> <reg type="star">✳</reg> de Urberch</persName><reg>,</reg> <reg type="star">✳</reg> <persName ref="per012943"><choice><abbr>R<reg type="star">✳</reg></abbr><expan>Ruodolfus</expan></choice> Sartor</persName><reg>,</reg> <reg type="star">✳</reg> <persName ref="per027054">Ernwi<choice><abbr>nꝰ</abbr><expan>nus</expan></choice></persName> <choice><abbr>ꝫ</abbr><expan>et</expan></choice> <reg type="star">✳</reg> <persName ref="per027055"><unclear alternative="Heinricus"><choice><abbr>H<reg type="star">✳</reg></abbr><expan>Heinricus</expan></choice></unclear>
+        <lb facs="#facs_1_line_1494576555157_27" n="N022"/>filius suus<reg>,</reg> cives <choice><sic><choice><abbr>Scuniēn</abbr><expan>Secunienses</expan></choice></sic><corr>Secunienses</corr></choice></persName><reg>.</reg> <reg type="star">✳</reg> nos <choice><abbr>caplm̄</abbr><expan>capitulum</expan></choice> <choice><abbr>an̄</abbr><expan>ante</expan></choice><choice><abbr>dc̄m</abbr><expan>dictum</expan></choice> in re<choice><abbr>ꝯg</abbr><expan>cog</expan></choice>ni<choice><abbr>tōm</abbr><expan>tionem</expan></choice> <choice><abbr>ꝫ</abbr><expan>et</expan></choice> rati<choice><abbr>h̄ito</abbr><expan>habitio</expan></choice>nem
+        <lb facs="#facs_1_line_1494576565965_28" n="N023"/><choice><abbr>om̄i</abbr><expan>omni</expan></choice><choice><abbr>ū</abbr><expan>um</expan></choice> <choice><abbr>p̄</abbr><expan>pre</expan></choice>misso<choice><abbr>ꝝ</abbr><expan>rum</expan></choice> ob <choice><abbr>ītˀ</abbr><expan>inter</expan></choice>ven<choice><abbr>tū</abbr><expan>tum</expan></choice> rogatu<choice><abbr>ū</abbr><expan>um</expan></choice> <choice><abbr>p̄</abbr><expan>pre</expan></choice>misso<choice><abbr>ꝝ</abbr><expan>rum</expan></choice> <choice><abbr>frm̄</abbr><expan>fratrum</expan></choice> scili<choice><abbr>cƺ</abbr><expan>cet</expan></choice> <reg type="star">✳</reg> <persName ref="per013652"><choice><abbr>C<reg type="star">✳</reg></abbr><expan>Chuͦnradi</expan></choice></persName><reg>,</reg> <persName ref="per013653"><choice><abbr>Ul<reg type="star">✳</reg></abbr><expan>Ulrici</expan></choice></persName><reg>,</reg> <persName ref="per013655"><choice><abbr>Io<reg type="star">✳</reg></abbr><expan>Iohannis</expan></choice></persName> <choice><abbr>ꝫ</abbr><expan>et</expan></choice> <reg type="star">✳</reg> <persName ref="per013657"><choice><abbr>Wˀ<reg type="star">✳</reg></abbr><expan>Wernheri</expan></choice></persName>
+        <lb facs="#facs_1_line_1494576579501_29" n="N024"/>devoto<choice><abbr>ꝝ</abbr><expan>rum</expan></choice> si<choice><abbr>gll̄m</abbr><expan>gillum</expan></choice> <choice><abbr>nr̄m</abbr><expan>nostrum</expan></choice> <choice><abbr>p̄</abbr><expan>pre</expan></choice>senti<choice><abbr>bƺ</abbr><expan>bus</expan></choice> duxi<choice><abbr>mꝰ</abbr><expan>mus</expan></choice> appen<choice><abbr>dn̄</abbr><expan>den</expan></choice><choice><abbr>dū</abbr><expan>dum</expan></choice><reg>.</reg> <reg type="star">✳</reg> da<choice><abbr>tū</abbr><expan>tum</expan></choice> <choice><abbr>ꝫ</abbr><expan>et</expan></choice> <unclear><choice><abbr>tˀacta</abbr><expan>tracta</expan></choice></unclear> <choice><abbr>sūt</abbr><expan>sunt</expan></choice> hec
+        <lb facs="#facs_1_line_1494576586725_30" n="N025"/><date when="1291-03-24">anno domini <reg type="star">✳</reg> mͦ <reg type="star">✳</reg> ccͦ <reg type="star">✳</reg> lxxxͦxiͦ in <placeName ref="loc000682">claustro Seconi<choice><abbr>en̄</abbr><expan>ensi</expan></choice></placeName> <reg type="star">✳</reg> viiij <reg type="star">✳</reg> <choice><abbr>kl̄</abbr><expan>kalendas</expan></choice> <choice><abbr>april̄</abbr><expan>aprilis</expan></choice><reg>,</reg>
+        <lb facs="#facs_1_line_1494576598579_31" n="N026"/>in<choice><abbr>dc̄o</abbr><expan>dictio</expan></choice>ne <reg type="star">✳</reg> iiij</date>̃<reg>.</reg> <reg type="star">✳</reg>
+        <lb facs="#facs_1_line_1600347363332_224" n="N027"/><unclear><reg type="star">✳</reg></unclear></p>
+      <p facs="#facs_1_r4"/>
+      <pb facs="#facs_2" n="verso" xml:id="img_0002" source="U-17_0002_v"/>
+      <p facs="#facs_2_region_1535630040187_72" rend="dorsual_02_uber_1">
+        <lb facs="#facs_2_line_1535630046899_73" n="N001"/>zehenten ze Henschi<choice><abbr>kū</abbr><expan>kun</expan></choice></p>
+      <p facs="#facs_2_region_1535629979864_61" rend="dorsual_05_uber_3">
+        <lb facs="#facs_2_line_1535629984233_62" n="N001"/>ùber der zehenden ze
+        <lb facs="#facs_2_line_1535629987086_63" n="N002"/>Tottiken ze Henschiken
+        <lb facs="#facs_2_line_1535629991105_64" n="N003"/>und ze Ottwissigen<reg type="star">✳</reg></p>
+      <p facs="#facs_2_region_1535629997060_65" rend="dorsual_06_doppel">
+        <lb facs="#facs_2_line_1535630000542_66" n="N001"/><choice><abbr>dˀ</abbr><expan>der</expan></choice> <reg type="star">✳</reg> iiij <reg type="star">✳</reg> convent <reg type="star">✳</reg></p>
+      <p facs="#facs_2_region_1535629941657_55" rend="dorsual_18_brief">
+        <lb facs="#facs_2_line_1535629945292_56" n="N001"/>4 <choice><abbr>br₎</abbr><expan>brief</expan></choice></p>
+      <p facs="#facs_2_region_1535630011433_67" rend="dorsual_20_regesta">
+        <lb facs="#facs_2_line_1535630014628_68" n="N001"/><damage agent="faded ink"><gap/> </damage> und ij <choice><abbr>lib̄</abbr><expan>pfund</expan></choice></p>
+      <p facs="#facs_2_region_1535630026629_69" rend="dorsual_22_sigle">
+        <lb facs="#facs_2_line_1535630029682_70" n="N001"/>K
+        <lb facs="#facs_2_line_1535630035676_71" n="N002"/>H 32</p>
+      <p facs="#facs_2_region_1535629911144_50" rend="dorsual_23_sammelschicht_vor">
+        <lb facs="#facs_2_line_1535629917178_51" n="N001"/>zenden
+        <lb facs="#facs_2_line_1535629919003_52" n="N002"/>Totte<choice><abbr>k₎</abbr><expan>ken</expan></choice>
+        <lb facs="#facs_2_line_1535629920875_53" n="N003"/>Hentschi<choice><abbr>k₎</abbr><expan>ken</expan></choice>
+        <lb facs="#facs_2_line_1535629922601_54" n="N004"/>Otmasingen</p>
+      <p facs="#facs_2_region_1535629962038_59" rend="dorsual_26_datierung_divers">
+        <lb facs="#facs_2_line_1535629968618_60" n="N001"/>9 <reg type="star">✳</reg> <choice><abbr>cal<reg type="star">✳</reg></abbr><expan>calendas</expan></choice> <choice><abbr>april<reg type="star">✳</reg></abbr><expan>aprilis</expan></choice></p>
+      <p facs="#facs_2_region_1535629954441_57" rend="dorsual_29_jahreszahl_3">
+        <lb facs="#facs_2_line_1535629957724_58" n="N001"/>291</p>
+      <p facs="#facs_2_region_1535629888649_45" rend="dorsual_31_staag">
+        <lb facs="#facs_2_line_1535629892538_46" n="N001"/><choice><abbr>Königsf<reg>.</reg></abbr><expan>Königsfelden</expan></choice> 2</p>
+      <p facs="#facs_2_region_1535629899039_47" rend="dorsual_32_staag_stempel">
+        <lb facs="#facs_2_line_1535629902128_48" n="N001"/>Staatsarchiv
+        <lb facs="#facs_2_line_1535629903986_49" n="N002"/>AARGAU</p>
+      <p facs="#facs_2_region_1535630071006_74" rend="dorsual_36_unleserlich">
+        <lb facs="#facs_2_line_1535630073893_75" n="N001"/><damage agent="faded ink"><gap/> </damage> <damage agent="faded ink"><gap/> </damage></p>
+    </body>
+  </text>
+</TEI>

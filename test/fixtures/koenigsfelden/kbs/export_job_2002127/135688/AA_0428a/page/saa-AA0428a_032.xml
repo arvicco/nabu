@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>prov=University of Rostock/Institute of Mathematics/CITlab|PLANET AI GmbH/Tobias Gruening/tobias.gruening@planet-ai.de:name=/net_tf/LA73_249_0mod360.pb:de.uros.citlab.segmentation.CITlab_LA_ML:v=2.6.6
+TRP</Creator>
+        <Created>2019-03-11T13:07:33.834+01:00</Created>
+        <LastChange>2021-03-19T09:06:29.740+01:00</LastChange>
+        <TranskribusMetadata docId="135688" pageId="5070365" pageNr="32" tsid="53901057" status="IN_PROGRESS" userId="6412" imgUrl="https://files.transkribus.eu/Get?id=HORPDKGARNNBKCDPQIWCSGTT&amp;fileType=view" xmlUrl="https://files.transkribus.eu/Get?id=SVDWPRBHLWYOCAWDOFDRGTWU" imageId="2968739"/>
+    </Metadata>
+    <Page imageFilename="saa-AA0428a_032.jpg" imageWidth="6132" imageHeight="8176">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1628274099667" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="region_1574279704020_523"/>
+                <RegionRefIndexed index="1" regionRef="region_1574279687854_511"/>
+                <RegionRefIndexed index="2" regionRef="region_1574279692635_514"/>
+                <RegionRefIndexed index="3" regionRef="region_1574279695598_517"/>
+                <RegionRefIndexed index="4" regionRef="region_1593415354138_712"/>
+                <RegionRefIndexed index="5" regionRef="region_1574279700272_520"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion id="region_1574279704020_523" custom="readingOrder {index:0;} structure {type:Nummerierung_Boner;}">
+            <Coords points="1032,7348 1513,7348 1513,7632 1032,7632"/>
+            <TextLine id="line_1582724665033_447" custom="readingOrder {index:0;}">
+                <Coords points="1087,7484 1355,7484 1355,7534 1087,7534"/>
+                <Baseline points="1087,7529 1355,7529"/>
+                <TextEquiv>
+                    <Unicode>32</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>32</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="region_1574279687854_511" custom="readingOrder {index:1;} structure {type:Nummerierung_Andere;}">
+            <Coords points="3315,579 3969,579 3969,818 3315,818"/>
+            <TextLine id="line_1582724634134_434" custom="readingOrder {index:0;}">
+                <Coords points="3523,697 3898,697 3898,747 3523,747"/>
+                <Baseline points="3523,742 3898,742"/>
+                <TextEquiv>
+                    <Unicode>xvj</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>xvj</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="region_1574279692635_514" custom="readingOrder {index:2;} structure {type:Paragraph;}">
+            <Coords points="1275,802 5610,802 5610,3049 1275,3049"/>
+        </TextRegion>
+        <TextRegion id="region_1574279695598_517" custom="readingOrder {index:3;} structure {type:Paratext;}">
+            <Coords points="2742,3017 4192,3017 4192,3432 2742,3432"/>
+            <TextLine id="line_1582724642030_439" custom="readingOrder {index:0;} abbrev {offset:0; length:4;expansion:Littera;} person {offset:5; length:13;ref:per022675;} abbrev {offset:7; length:4;expansion:hannis;} abbrev {offset:16; length:2;expansion:ger;}">
+                <Coords points="2851,3270 4091,3270 4091,3320 2851,3320"/>
+                <Baseline points="2851,3315 4091,3315"/>
+                <TextEquiv>
+                    <Unicode>Lr̄a Iohīs Efingˀ</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Lr̄a Iohīs Efingˀ</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion id="region_1593415354138_712" custom="readingOrder {index:4;} structure {type:Notiz_Andere;}">
+            <Coords points="4297,3065 5280,3065 5280,3351 4297,3351"/>
+            <TextLine id="line_1593415358039_715" custom="readingOrder {index:0;} abbrev {offset:0; length:3;expansion:nihil;}">
+                <Coords points="4374,3222 5111,3249 5109,3299 4372,3272"/>
+                <Baseline points="4370,3269 5107,3296"/>
+                <TextEquiv>
+                    <Unicode>nʼl ad nos</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>nʼl ad nos</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion orientation="0.0" id="region_1574279700272_520" custom="readingOrder {index:5;} structure {type:Paragraph;}">
+            <Coords points="1052,3432 5754,3432 5754,6954 1052,6954"/>
+            <TextLine id="region_1574279700272_520l2" custom="readingOrder {index:0;} abbrev {offset:39; length:3;expansion:oder;}">
+                <Coords points="1522,3775 1713,3760 1905,3745 2097,3734 2289,3725 2481,3719 2672,3714 2864,3711 3056,3709 3248,3711 3440,3712 3631,3715 3823,3719 4015,3723 4207,3729 4399,3734 4590,3741 4782,3746 4974,3753 5166,3759 5358,3763 5358,3621 5166,3617 4974,3611 4782,3604 4590,3599 4399,3592 4207,3587 4015,3581 3823,3577 3631,3573 3440,3570 3248,3569 3056,3567 2864,3569 2672,3572 2481,3577 2289,3583 2097,3592 1905,3603 1713,3618 1522,3633"/>
+                <Baseline points="1522,3728 1713,3713 1905,3698 2097,3687 2289,3678 2481,3672 2672,3667 2864,3664 3056,3662 3248,3664 3440,3665 3631,3668 3823,3672 4015,3676 4207,3682 4399,3687 4590,3694 4782,3699 4974,3706 5166,3712 5358,3716"/>
+                <TextEquiv>
+                    <Unicode>Allen den, die disen brieff an sechend odˀ hoͤrend lesen, kûnde ich,</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1574279700272_520l3" custom="readingOrder {index:1;} person {offset:0; length:39;ref:per003301;}">
+                <Coords points="1524,3975 1721,3958 1918,3944 2115,3934 2312,3926 2509,3920 2706,3917 2903,3915 3100,3915 3297,3916 3494,3919 3691,3921 3888,3925 4085,3929 4282,3932 4479,3936 4676,3939 4873,3941 5070,3941 5267,3941 5464,3939 5464,3797 5267,3799 5070,3799 4873,3799 4676,3797 4479,3794 4282,3790 4085,3787 3888,3783 3691,3779 3494,3777 3297,3774 3100,3773 2903,3773 2706,3775 2509,3778 2312,3784 2115,3792 1918,3802 1721,3816 1524,3833"/>
+                <Baseline points="1524,3928 1721,3911 1918,3897 2115,3887 2312,3879 2509,3873 2706,3870 2903,3868 3100,3868 3297,3869 3494,3872 3691,3874 3888,3878 4085,3882 4282,3885 4479,3889 4676,3892 4873,3894 5070,3894 5267,3894 5464,3892"/>
+                <TextEquiv>
+                    <Unicode>Heinrich Vinsler, schultheisse ze Brugg, dz ich offenlich ze gricht</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1574279700272_520l4" custom="readingOrder {index:2;} place {offset:8; length:5;ref:loc00019;} abbrev {offset:17; length:2;expansion:der;} organization {offset:51; length:20; continued:true;ref:org000088;}">
+                <Coords points="1430,4177 1630,4165 1831,4153 2031,4144 2232,4135 2433,4129 2633,4124 2834,4119 3034,4117 3235,4115 3436,4115 3636,4115 3837,4117 4037,4119 4238,4123 4439,4127 4639,4133 4840,4139 5040,4145 5241,4153 5442,4161 5442,4019 5241,4011 5040,4003 4840,3997 4639,3991 4439,3985 4238,3981 4037,3977 3837,3975 3636,3973 3436,3973 3235,3973 3034,3975 2834,3977 2633,3982 2433,3987 2232,3993 2031,4002 1831,4011 1630,4023 1430,4035"/>
+                <Baseline points="1430,4130 1630,4118 1831,4106 2031,4097 2232,4088 2433,4082 2633,4077 2834,4072 3034,4070 3235,4068 3436,4068 3636,4068 3837,4070 4037,4072 4238,4076 4439,4080 4639,4086 4840,4092 5040,4098 5241,4106 5442,4114"/>
+                <TextEquiv>
+                    <Unicode>sass ze Brugg in dˀ statt an offner strasse an der hochgebornen fùrsten</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1574279700272_520l5" custom="readingOrder {index:3;} organization {offset:0; length:56; continued:true;ref:org000088;} abbrev {offset:9; length:2;expansion:ner;} abbrev {offset:18; length:3;expansion:gen;} abbrev {offset:22; length:2;expansion:her;} abbrev {offset:39; length:3;expansion:gen;}">
+                <Coords points="1418,4359 1617,4348 1817,4339 2016,4332 2216,4327 2416,4323 2615,4319 2815,4319 3014,4319 3214,4319 3414,4321 3613,4323 3813,4327 4012,4331 4212,4335 4412,4339 4611,4343 4811,4347 5010,4351 5210,4355 5410,4357 5410,4215 5210,4213 5010,4209 4811,4205 4611,4201 4412,4197 4212,4193 4012,4189 3813,4185 3613,4181 3414,4179 3214,4177 3014,4177 2815,4177 2615,4177 2416,4181 2216,4185 2016,4190 1817,4197 1617,4206 1418,4217"/>
+                <Baseline points="1418,4312 1617,4301 1817,4292 2016,4285 2216,4280 2416,4276 2615,4272 2815,4272 3014,4272 3214,4272 3414,4274 3613,4276 3813,4280 4012,4284 4212,4288 4412,4292 4611,4296 4811,4300 5010,4304 5210,4308 5410,4310"/>
+                <TextEquiv>
+                    <Unicode>statt, minˀ gnaͤdign̄ hˀren, der hertzogn̄ von Oͤsterich, dz fùr mich kam</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1574279700272_520l6" custom="readingOrder {index:4;} person {offset:24; length:49; continued:true;ref:per022675;}">
+                <Coords points="1384,4531 1590,4527 1797,4523 2003,4519 2210,4517 2417,4513 2623,4511 2830,4511 3036,4511 3243,4511 3450,4511 3656,4513 3863,4517 4069,4521 4276,4527 4483,4533 4689,4543 4896,4551 5102,4563 5309,4576 5516,4591 5516,4468 5309,4453 5102,4440 4896,4428 4689,4420 4483,4410 4276,4404 4069,4398 3863,4394 3656,4390 3450,4388 3243,4388 3036,4388 2830,4388 2623,4388 2417,4390 2210,4394 2003,4396 1797,4400 1590,4404 1384,4408"/>
+                <Baseline points="1384,4490 1590,4486 1797,4482 2003,4478 2210,4476 2417,4472 2623,4470 2830,4470 3036,4470 3243,4470 3450,4470 3656,4472 3863,4476 4069,4480 4276,4486 4483,4492 4689,4502 4896,4510 5102,4522 5309,4535 5516,4550"/>
+                <TextEquiv>
+                    <Unicode>offenlich ingericht der erber, frome, bescheiden man Johans Efinger, bur-</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1574279700272_520l7" custom="readingOrder {index:5;} person {offset:0; length:12; continued:true;ref:per022675;} abbrev {offset:18; length:2;expansion:ver;}">
+                <Coords points="1388,4737 1593,4728 1799,4721 2005,4715 2211,4711 2417,4707 2622,4707 2828,4705 3034,4707 3240,4709 3446,4711 3651,4715 3857,4719 4063,4723 4269,4727 4475,4733 4680,4737 4886,4743 5092,4747 5298,4752 5504,4757 5504,4627 5298,4622 5092,4617 4886,4613 4680,4607 4475,4603 4269,4597 4063,4593 3857,4589 3651,4585 3446,4581 3240,4579 3034,4577 2828,4575 2622,4577 2417,4577 2211,4581 2005,4585 1799,4591 1593,4598 1388,4607"/>
+                <Baseline points="1388,4694 1593,4685 1799,4678 2005,4672 2211,4668 2417,4664 2622,4664 2828,4662 3034,4664 3240,4666 3446,4668 3651,4672 3857,4676 4063,4680 4269,4684 4475,4690 4680,4694 4886,4700 5092,4704 5298,4709 5504,4714"/>
+                <TextEquiv>
+                    <Unicode>ger ze Brugg, und vˀjach offenlich vor mir ingericht mit bedachtem</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1574279700272_520l8" custom="readingOrder {index:6;} abbrev {offset:31; length:2;expansion:ver;}">
+                <Coords points="1366,4961 1574,4944 1783,4930 1992,4921 2201,4915 2410,4911 2618,4909 2827,4909 3036,4911 3245,4915 3454,4921 3662,4926 3871,4933 4080,4938 4289,4943 4498,4948 4706,4951 4915,4955 5124,4955 5333,4953 5542,4949 5542,4807 5333,4811 5124,4813 4915,4813 4706,4809 4498,4806 4289,4801 4080,4796 3871,4791 3662,4784 3454,4779 3245,4773 3036,4769 2827,4767 2618,4767 2410,4769 2201,4773 1992,4779 1783,4788 1574,4802 1366,4819"/>
+                <Baseline points="1366,4914 1574,4897 1783,4883 1992,4874 2201,4868 2410,4864 2618,4862 2827,4862 3036,4864 3245,4868 3454,4874 3662,4879 3871,4886 4080,4891 4289,4896 4498,4901 4706,4904 4915,4908 5124,4908 5333,4906 5542,4902"/>
+                <TextEquiv>
+                    <Unicode>muͦte, dz er recht und redlich vˀkoͧfft und zekoͤfen hat gegeben der</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1574279700272_520l9" custom="readingOrder {index:7;} person {offset:0; length:40;ref:per022677;} abbrev {offset:2; length:3;expansion:bern;} abbrev {offset:14; length:3;expansion:den;} person {offset:42; length:33; continued:true;ref:per022676;}">
+                <Coords points="1388,5155 1597,5139 1807,5127 2016,5118 2226,5113 2436,5109 2645,5109 2855,5111 3064,5115 3274,5119 3484,5125 3693,5133 3903,5140 4112,5148 4322,5155 4532,5163 4741,5169 4951,5175 5160,5179 5370,5181 5580,5181 5580,5039 5370,5039 5160,5037 4951,5033 4741,5027 4532,5021 4322,5013 4112,5006 3903,4998 3693,4991 3484,4983 3274,4977 3064,4973 2855,4969 2645,4967 2436,4967 2226,4971 2016,4976 1807,4985 1597,4997 1388,5013"/>
+                <Baseline points="1388,5108 1597,5092 1807,5080 2016,5071 2226,5066 2436,5062 2645,5062 2855,5064 3064,5068 3274,5072 3484,5078 3693,5086 3903,5093 4112,5101 4322,5108 4532,5116 4741,5122 4951,5128 5160,5132 5370,5134 5580,5134"/>
+                <TextEquiv>
+                    <Unicode>erbˀn, bescheidn̄ frowen, frow Gerdruden, Ruͤdines, saͤligen, von Windesch,</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1574279700272_520l10" custom="readingOrder {index:8;} person {offset:0; length:10; continued:true;ref:per022676;} person {offset:33; length:7;ref:per022678;} measure {offset:55; length:13; continued:true;}">
+                <Coords points="1368,5367 1576,5346 1784,5329 1992,5317 2200,5307 2409,5301 2617,5299 2825,5299 3033,5301 3241,5304 3450,5309 3658,5317 3866,5325 4074,5333 4282,5342 4491,5351 4699,5361 4907,5368 5115,5376 5323,5381 5532,5385 5532,5243 5323,5239 5115,5234 4907,5226 4699,5219 4491,5209 4282,5200 4074,5191 3866,5183 3658,5175 3450,5167 3241,5162 3033,5159 2825,5157 2617,5157 2409,5159 2200,5165 1992,5175 1784,5187 1576,5204 1368,5225"/>
+                <Baseline points="1368,5320 1576,5299 1784,5282 1992,5270 2200,5260 2409,5254 2617,5252 2825,5252 3033,5254 3241,5257 3450,5262 3658,5270 3866,5278 4074,5286 4282,5295 4491,5304 4699,5314 4907,5321 5115,5329 5323,5334 5532,5338"/>
+                <TextEquiv>
+                    <Unicode>des wirtes, elichû hosfrowe, und Uͦlrich, iren kinden, sechs viertal</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1574279700272_520l11" custom="readingOrder {index:9;} measure {offset:0; length:13; continued:true;} person {offset:17; length:22;ref:per022679;} place {offset:64; length:5;ref:loc00019;}">
+                <Coords points="1424,5531 1626,5517 1829,5507 2031,5499 2234,5493 2437,5490 2639,5489 2842,5491 3044,5493 3247,5497 3450,5503 3652,5509 3855,5517 4057,5523 4260,5531 4463,5539 4665,5546 4868,5553 5070,5559 5273,5565 5476,5569 5476,5427 5273,5423 5070,5417 4868,5411 4665,5404 4463,5397 4260,5389 4057,5381 3855,5375 3652,5367 3450,5361 3247,5355 3044,5351 2842,5349 2639,5347 2437,5348 2234,5351 2031,5357 1829,5365 1626,5375 1424,5389"/>
+                <Baseline points="1424,5484 1626,5470 1829,5460 2031,5452 2234,5446 2437,5443 2639,5442 2842,5444 3044,5446 3247,5450 3450,5456 3652,5462 3855,5470 4057,5476 4260,5484 4463,5492 4665,5499 4868,5506 5070,5512 5273,5518 5476,5522"/>
+                <TextEquiv>
+                    <Unicode>kernen geltes ab Johans Tûgis, saͤligen, hus, dz gelegen ist ze Brugg</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1574279700272_520l12" custom="readingOrder {index:10;} abbrev {offset:3; length:2;expansion:der;} person {offset:25; length:13;ref:per016245;} abbrev {offset:35; length:3;expansion:ners;} abbrev {offset:46; length:2;expansion:der;} person {offset:57; length:9; continued:true;ref:per016960;}">
+                <Coords points="1362,5739 1564,5718 1766,5703 1968,5691 2170,5683 2372,5679 2574,5679 2776,5681 2978,5685 3180,5691 3382,5699 3584,5707 3786,5715 3988,5725 4190,5733 4392,5741 4594,5748 4796,5752 4998,5755 5200,5755 5402,5751 5402,5609 5200,5613 4998,5613 4796,5610 4594,5606 4392,5599 4190,5591 3988,5583 3786,5573 3584,5565 3382,5557 3180,5549 2978,5543 2776,5539 2574,5537 2372,5537 2170,5541 1968,5549 1766,5561 1564,5576 1362,5597"/>
+                <Baseline points="1362,5692 1564,5671 1766,5656 1968,5644 2170,5636 2372,5632 2574,5632 2776,5634 2978,5638 3180,5644 3382,5652 3584,5660 3786,5668 3988,5678 4190,5686 4392,5694 4594,5701 4796,5705 4998,5708 5200,5708 5402,5704"/>
+                <TextEquiv>
+                    <Unicode>in dˀ statt, ein halb an Ruͤdis Wagnˀs hus, andˀ halb an Uͦlriches</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1574279700272_520l13" custom="readingOrder {index:11;} person {offset:0; length:7; continued:true;ref:per016960;} measure {offset:17; length:47; continued:true;} abbrev {offset:45; length:4;expansion:ning;}">
+                <Coords points="1380,5897 1588,5886 1796,5878 2004,5873 2212,5869 2421,5869 2629,5871 2837,5873 3045,5878 3253,5885 3462,5890 3670,5897 3878,5905 4086,5913 4294,5920 4503,5927 4711,5931 4919,5935 5127,5939 5335,5939 5544,5937 5544,5795 5335,5797 5127,5797 4919,5793 4711,5789 4503,5785 4294,5778 4086,5771 3878,5763 3670,5755 3462,5748 3253,5743 3045,5736 2837,5731 2629,5729 2421,5727 2212,5727 2004,5731 1796,5736 1588,5744 1380,5755"/>
+                <Baseline points="1380,5850 1588,5839 1796,5831 2004,5826 2212,5822 2421,5822 2629,5824 2837,5826 3045,5831 3253,5838 3462,5843 3670,5850 3878,5858 4086,5866 4294,5873 4503,5880 4711,5884 4919,5888 5127,5892 5335,5892 5544,5890"/>
+                <TextEquiv>
+                    <Unicode>Hopphen hus, umb zwei und zwenitzig pfund pfenīg, die man nempt</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1574279700272_520l14" custom="readingOrder {index:12;} measure {offset:0; length:7; continued:true;}">
+                <Coords points="1456,6081 1653,6073 1851,6067 2049,6065 2247,6063 2445,6065 2642,6067 2840,6071 3038,6075 3236,6079 3434,6085 3631,6091 3829,6097 4027,6101 4225,6107 4423,6110 4620,6113 4818,6113 5016,6113 5214,6110 5412,6105 5412,5963 5214,5968 5016,5971 4818,5971 4620,5971 4423,5968 4225,5965 4027,5959 3829,5955 3631,5949 3434,5943 3236,5937 3038,5933 2840,5929 2642,5925 2445,5923 2247,5921 2049,5923 1851,5925 1653,5931 1456,5939"/>
+                <Baseline points="1456,6034 1653,6026 1851,6020 2049,6018 2247,6016 2445,6018 2642,6020 2840,6024 3038,6028 3236,6032 3434,6038 3631,6044 3829,6050 4027,6054 4225,6060 4423,6063 4620,6066 4818,6066 5016,6066 5214,6063 5412,6058"/>
+                <TextEquiv>
+                    <Unicode>stebler, dero er gar und gentzlich bericht und gewirt ist von iro</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1574279700272_520l15" custom="readingOrder {index:13;} abbrev {offset:15; length:3;expansion:min;} abbrev {offset:26; length:3;expansion:bern;}">
+                <Coords points="1346,6311 1547,6298 1749,6287 1950,6281 2152,6277 2354,6275 2555,6273 2757,6275 2958,6277 3160,6281 3362,6285 3563,6289 3765,6294 3966,6299 4168,6303 4370,6305 4571,6307 4773,6307 4974,6307 5176,6303 5378,6299 5378,6157 5176,6161 4974,6165 4773,6165 4571,6165 4370,6163 4168,6161 3966,6157 3765,6152 3563,6147 3362,6143 3160,6139 2958,6135 2757,6133 2555,6131 2354,6133 2152,6135 1950,6139 1749,6145 1547,6156 1346,6169"/>
+                <Baseline points="1346,6264 1547,6251 1749,6240 1950,6234 2152,6230 2354,6228 2555,6226 2757,6228 2958,6230 3160,6234 3362,6238 3563,6242 3765,6247 3966,6252 4168,6256 4370,6258 4571,6260 4773,6260 4974,6260 5176,6256 5378,6252"/>
+                <TextEquiv>
+                    <Unicode>und sy oͧch in mīen schinbˀn nûtze bekert und gewent hat, oͧch</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1574279700272_520l16" custom="readingOrder {index:14;} abbrev {offset:13; length:4;expansion:nante;} person {offset:18; length:12;ref:per022675;} abbrev {offset:38; length:4;expansion:nanten;} person {offset:43; length:14;ref:per022677;}">
+                <Coords points="1386,6509 1585,6500 1785,6493 1985,6489 2185,6485 2385,6481 2584,6481 2784,6481 2984,6481 3184,6483 3384,6485 3583,6487 3783,6489 3983,6491 4183,6493 4383,6495 4582,6497 4782,6499 4982,6499 5182,6497 5382,6495 5382,6353 5182,6355 4982,6357 4782,6357 4582,6355 4383,6353 4183,6351 3983,6349 3783,6347 3583,6345 3384,6343 3184,6341 2984,6339 2784,6339 2584,6339 2385,6339 2185,6343 1985,6347 1785,6351 1585,6358 1386,6367"/>
+                <Baseline points="1386,6462 1585,6453 1785,6446 1985,6442 2185,6438 2385,6434 2584,6434 2784,6434 2984,6434 3184,6436 3384,6438 3583,6440 3783,6442 3983,6444 4183,6446 4383,6448 4582,6450 4782,6452 4982,6452 5182,6450 5382,6448"/>
+                <TextEquiv>
+                    <Unicode>hett der obgenan̄ Hans Efinger der egenan̄ frow Gerdruden und</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1574279700272_520l17" custom="readingOrder {index:15;} person {offset:0; length:9;ref:per022678;} person {offset:25; length:33;ref:per013206;} abbrev {offset:54; length:4;expansion:torf;} abbrev {offset:60; length:4;expansion:irem;}">
+                <Coords points="1450,6703 1651,6696 1852,6691 2053,6685 2254,6682 2456,6679 2657,6677 2858,6677 3059,6677 3260,6679 3462,6679 3663,6681 3864,6683 4065,6685 4266,6687 4468,6689 4669,6691 4870,6691 5071,6693 5272,6693 5474,6693 5474,6551 5272,6551 5071,6551 4870,6549 4669,6549 4468,6547 4266,6545 4065,6543 3864,6541 3663,6539 3462,6537 3260,6537 3059,6535 2858,6535 2657,6535 2456,6537 2254,6540 2053,6543 1852,6549 1651,6554 1450,6561"/>
+                <Baseline points="1450,6656 1651,6649 1852,6644 2053,6638 2254,6635 2456,6632 2657,6630 2858,6630 3059,6630 3260,6632 3462,6632 3663,6634 3864,6636 4065,6638 4266,6640 4468,6642 4669,6644 4870,6644 5071,6646 5272,6646 5474,6646"/>
+                <TextEquiv>
+                    <Unicode>Uͦlrichen, iren sun, mit Heinrich Leinbach von Birmenstoˀf, irē bruͦder,</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Allen den, die disen brieff an sechend odˀ hoͤrend lesen, kûnde ich,
+Heinrich Vinsler, schultheisse ze Brugg, dz ich offenlich ze gricht
+sass ze Brugg in dˀ statt an offner strasse an der hochgebornen fùrsten
+statt, minˀ gnaͤdign̄ hˀren, der hertzogn̄ von Oͤsterich, dz fùr mich kam
+offenlich ingericht der erber, frome, bescheiden man Johans Efinger, bur-
+ger ze Brugg, und vˀjach offenlich vor mir ingericht mit bedachtem
+muͦte, dz er recht und redlich vˀkoͧfft und zekoͤfen hat gegeben der
+erbˀn, bescheidn̄ frowen, frow Gerdruden, Ruͤdines, saͤligen, von Windesch,
+des wirtes, elichû hosfrowe, und Uͦlrich, iren kinden, sechs viertal
+kernen geltes ab Johans Tûgis, saͤligen, hus, dz gelegen ist ze Brugg
+in dˀ statt, ein halb an Ruͤdis Wagnˀs hus, andˀ halb an Uͦlriches
+Hopphen hus, umb zwei und zwenitzig pfund pfenīg, die man nempt
+stebler, dero er gar und gentzlich bericht und gewirt ist von iro
+und sy oͧch in mīen schinbˀn nûtze bekert und gewent hat, oͧch
+hett der obgenan̄ Hans Efinger der egenan̄ frow Gerdruden und
+Uͦlrichen, iren sun, mit Heinrich Leinbach von Birmenstoˀf, irē bruͦder,</Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>

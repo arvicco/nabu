@@ -296,7 +296,9 @@ module Nabu
     #   ATTRIBUTE=value atoms, upstream's own inventory in
     #   doc/profil_annotation/Liste_morph.txt (145 distinct strings on
     #   94,108 of the gold files' 112,672 tokens, censused 2026-12-23).
-    #   PERS./NOMB./GENRE by identity; CAS is the Old French two-case
+    #   PERS./NOMB./GENRE by identity (PERS. 4/5/6, the plural persons
+    #   FreEM's files write — 3,835 tokens — name person 1/2/3; the number
+    #   stays NOMB.'s); CAS is the Old French two-case
     #   system — n (cas sujet) → nom 20,300, r (cas régime) → acc 38,969,
     #   i (the pronouns' régime indirect: li, lui, lor, cui) → dat 2,718;
     #   MODE ind/sub/imp/con (→ cnd); TEMPS pst/psp/fut/ipf → pres/past/
@@ -533,7 +535,8 @@ module Nabu
       # → dat. "x" (non applicable), PERS.=0 (the impersonal il — no person
       # to claim), DEGRE=- and MORPH=empty decode nothing.
       CATTEX_VALUES = {
-        "PERS." => ["person", { "1" => "1", "2" => "2", "3" => "3" }],
+        # 4/5/6 are the plural persons (FreEM's files; the number rides NOMB.).
+        "PERS." => ["person", { "1" => "1", "2" => "2", "3" => "3", "4" => "1", "5" => "2", "6" => "3" }],
         "NOMB." => ["number", { "s" => "sing", "p" => "plur" }],
         "GENRE" => ["gender", { "m" => "masc", "f" => "fem", "n" => "neut" }],
         "CAS" => ["case", { "n" => "nom", "r" => "acc", "i" => "dat" }],

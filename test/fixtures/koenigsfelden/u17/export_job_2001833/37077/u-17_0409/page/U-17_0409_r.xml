@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>TRP</Creator>
+        <Created>2018-01-29T12:18:04.705+01:00</Created>
+        <LastChange>2018-01-29T12:18:04.705+01:00</LastChange>
+        <TranskribusMetadata docId="37077" pageId="1235128" pageNr="1" tsid="1982398" status="NEW" userId="9583" imgUrl="https://files.transkribus.eu/Get?id=TGKAVVVJKAXJVRYPUAKIZBUL&amp;fileType=view" xmlUrl="https://files.transkribus.eu/Get?id=TYYVOWZCWSNEOLWCMITMNQHW" imageId="847017"/>
+    </Metadata>
+    <Page imageFilename="U-17_0409_r.jpg" imageWidth="7360" imageHeight="4912"/>
+</PcGts>

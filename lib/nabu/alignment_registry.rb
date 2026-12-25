@@ -76,7 +76,14 @@ module Nabu
     # maps witness book tokens into the work vocabulary, applied AFTER the
     # generic ref fold. +numbering+ (P13-5) is an optional versification remap
     # applied AFTER the book alias, on the leading psalm/chapter number.
-    Witness = Data.define(:documents, :extractor, :label, :books, :numbering) do
+    # +cite_prefix+ (cts-verse only) is a letter run the witness writes before
+    # its numbers in the passage-urn tail (kokubunken's Kokinshū "n2"):
+    # stripped before the ref is built, and a tail without it yields no ref.
+    Witness = Data.define(:documents, :extractor, :label, :books, :numbering, :cite_prefix) do
+      def initialize(documents:, extractor:, label:, books:, numbering:, cite_prefix: nil)
+        super
+      end
+
       def document_urns
         documents.keys
       end
@@ -240,10 +247,23 @@ module Nabu
         extractor: extractor,
         label: label,
         books: books!(work_id, label, config),
-        numbering: numbering!(work_id, label, config)
+        numbering: numbering!(work_id, label, config),
+        cite_prefix: cite_prefix!(work_id, label, config)
       )
     end
     private_class_method :build_multi_witness
+
+    def self.cite_prefix!(work_id, witness_name, config)
+      return nil unless config.key?("cite_prefix")
+
+      prefix = config["cite_prefix"]
+      return prefix if prefix.is_a?(String) && !prefix.strip.empty?
+
+      raise ValidationError,
+            "alignment work #{work_id.inspect}, witness #{witness_name}: cite_prefix must be a " \
+            "non-empty string, got #{prefix.inspect}"
+    end
+    private_class_method :cite_prefix!
 
     # The book-token => urn map, inverted into ordered {urn => TOKEN} with
     # tokens folded through the generic normal form (so `gen:` and `GEN:` key

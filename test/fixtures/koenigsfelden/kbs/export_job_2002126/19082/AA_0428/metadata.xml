@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<trpDocMetadata>
+    <docId>19082</docId>
+    <title>AA_0428</title>
+    <uploadTimestamp>1494530236637</uploadTimestamp>
+    <genre>Kopialbuch</genre>
+    <scriptType>HANDWRITTEN</scriptType>
+    <uploader>tobias.hodel@uzh.ch</uploader>
+    <uploaderId>537</uploaderId>
+    <nrOfPages>267</nrOfPages>
+    <pageId>495098</pageId>
+    <url>https://files.transkribus.eu/Get?id=DPQPZLRGEBLVHFVWVEUIUOKZ&amp;fileType=view</url>
+    <thumbUrl>https://files.transkribus.eu/Get?id=DPQPZLRGEBLVHFVWVEUIUOKZ&amp;fileType=thumb</thumbUrl>
+    <externalId>NA</externalId>
+    <authority>NA</authority>
+    <desc>Kopialbuch des Klosters Königsfelden (Klarissen und Franziskaner) mit Urkundenabschriften aus dem 13. und 14. Jahrhundert (Staatsarchiv des Kantons Aargau, AA/0428). &#13;
+Die Transkriptionen wurden zeichengetreu (mit kombinierten Buchstaben, bspw. oͤ) und ohne Auflösung von Abkürzungen vorgenommen.&#13;
+&#13;
+Online: http://e-codices.ch/en/list/one/saa/0428&#13;
+&#13;
+Gotische Buchminuskel, 2 oder 3 Hände.&#13;
+</desc>
+    <language>Latin</language>
+    <status>0</status>
+    <fimgStoreColl>TrpDoc_DEA_14831</fimgStoreColl>
+    <createdFromTimestamp>-20037974400000</createdFromTimestamp>
+    <createdToTimestamp>-19977321600000</createdToTimestamp>
+    <origDocId>0</origDocId>
+    <collectionList>
+        <colList>
+            <colId>6029</colId>
+            <colName>Königsfelden_Kopialbücher</colName>
+            <description>created by tobias.hodel@uzh.ch</description>
+            <crowdsourcing>false</crowdsourcing>
+            <elearning>false</elearning>
+            <nrOfDocuments>0</nrOfDocuments>
+        </colList>
+        <colList>
+            <colId>20790</colId>
+            <colName>Comb_Charter-Coll</colName>
+            <description>created by tobias.hodel@uzh.ch</description>
+            <crowdsourcing>false</crowdsourcing>
+            <elearning>false</elearning>
+            <nrOfDocuments>0</nrOfDocuments>
+        </colList>
+    </collectionList>
+</trpDocMetadata>

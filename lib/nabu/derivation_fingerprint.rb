@@ -166,14 +166,21 @@ module Nabu
     # (store/engine_intents.rb) only restores fts5 merge settings.
     # The indexer's partials (store/indexer/) are named one by one beside
     # store/indexer.rb, so every carved file stays under the index digest.
+    # The lemma-key registry and fold (lemma_keys.rb) shape only
+    # passage_lemmas rows (its other readers are query and export code).
+    # The lemma layers' read seams live under adapters/, which the index
+    # digest otherwise never sees: the adapter files LAYER_REGISTRY
+    # requires are added to it (#lemma_layer_seams), so a seam registered
+    # there is covered without being named here.
     INDEX_FILES = %w[
-      store/indexer.rb
+      store/indexer.rb lemma_keys.rb
       store/indexer/refresh.rb store/indexer/shadow.rb store/indexer/lanes.rb store/indexer/census.rb
       store/indexer/bulk_slice.rb store/indexer/governor.rb store/indexer/row_shas.rb
       store/indexer/char_postings.rb store/indexer/signs.rb store/indexer/stage_stamps.rb
       store/indexer/clarify.rb
       store/alignment_indexer.rb store/lemma_frequencies.rb store/lemma_forms.rb
       store/reflex_roots_indexer.rb store/silver_lemma_indexer.rb store/lemma_layers.rb
+      store/gretil_lemma_projection.rb
       store/cjk_bigrams.rb store/index_delta.rb store/lanes.rb store/engine_intents.rb
       store/stale_aggregates.rb store/index_maintenance.rb
       store/translation_index.rb translation_keys.rb
@@ -182,6 +189,10 @@ module Nabu
       store/gloss_line_index.rb gloss_lines.rb
       store/meaning_index.rb
     ].freeze
+
+    # The lemma-layer registry (Store::LemmaLayers), whose required read
+    # seams the index digest covers (#lemma_layer_seams).
+    LAYER_REGISTRY = "store/lemma_layers.rb"
 
     # The shared derivation core is EVERYTHING under lib/nabu/ except
     # adapters/ (covered per-source by the closure), normalize.rb (input 3),
@@ -548,9 +559,33 @@ module Nabu
       end
 
       # Every file the index digest covers (P112-4) — test-pinned against
-      # INDEX_FILES so nothing carved can escape coverage.
+      # INDEX_FILES so nothing carved can escape coverage — plus the lemma
+      # layers' read seams.
       def index_files
-        INDEX_FILES.map { |rel| File.join(LIB_DIR, rel) }
+        (INDEX_FILES.map { |rel| File.join(LIB_DIR, rel) } + lemma_layer_seams).uniq
+      end
+
+      # The adapter files the lemma-layer registry (LAYER_REGISTRY) reaches
+      # by require_relative, followed through the adapter files they
+      # require in turn: each layer's projection reads its source's tree
+      # through such a seam (the Pāli layer: adapters/pali_lemma_layer.rb),
+      # so the seam shapes index rows. Adapter code outside that closure is
+      # the per-source closures' business.
+      def lemma_layer_seams
+        adapters = File.join(LIB_DIR, "adapters") + File::SEPARATOR
+        seen = []
+        queue = [File.join(LIB_DIR, LAYER_REGISTRY)]
+        until queue.empty?
+          file = queue.shift
+          File.read(file).scan(/^\s*require_relative\s+["']([^"']+)["']/).flatten.each do |rel|
+            path = File.expand_path("#{rel.delete_suffix('.rb')}.rb", File.dirname(file))
+            next unless path.start_with?(adapters) && File.file?(path) && !seen.include?(path)
+
+            seen << path
+            queue << path
+          end
+        end
+        seen.sort
       end
 
       # The scoped identity of the fulltext-index code (P112-4) —

@@ -31,9 +31,34 @@ module Nabu
     # unconfirmed would be dishonest, so the filter degrades to a no-op.
     # The filter is index-time POLICY over raw shelf tokens: re-indexing
     # with a different rule never costs model compute again.
+    #
+    # == Licensed lanes (the asserting source)
+    #
+    # A lane whose lemmas come from a licensed resource stamps its records
+    # with that resource's class (the Classical Syriac lane: SEDRA, CC
+    # BY-NC 4.0, "nc"). Such a record's rows name the resource as the
+    # source that asserted them — passage_lemmas.layer_source_id, the
+    # column of the lemma layers (Store::LemmaLayers) — and the resource is
+    # recorded among the index's layers, so every licence-aware reader
+    # (Query::LemmaLayers) reads them by the stricter of the passage's and
+    # the resource's class: one mechanism for every row asserted by a
+    # source other than the passage's. The worker a record names maps to
+    # its resource in ASSERTING_SOURCES. A licensed record is NOT projected
+    # (counted skipped_licence) when nothing can carry its class: the
+    # worker maps to no source, the source has no catalog row, its catalog
+    # class is looser than the record's, or the lemma table predates the
+    # column (a file built before the layers, until the full rebuild) —
+    # an unnamed row would read as the open passage's own.
     module SilverLemmaIndexer
       TIER = "silver"
       BATCH = 1_000
+
+      # Licensed workers → the catalog source whose release they read
+      # (script/sedra_lemma_worker.rb announces worker "sedra", SEDRA's nc;
+      # script/actib_lemma_worker.rb worker "actib", ACTib's attribution —
+      # its tags are what the Classical Tibetan lane lays on the open Derge
+      # Kangyur).
+      ASSERTING_SOURCES = { "sedra" => "sedra", "actib" => "actib" }.freeze
 
       # The confirmation dictionary per language lane (see class note).
       DICTIONARY_SLUGS = { "lat" => %w[lewis-short] }.freeze
@@ -42,9 +67,10 @@ module Nabu
       # rows; skipped_covered = already lemma-covered (any tier);
       # skipped_missing = urn absent or withdrawn (either level);
       # skipped_mismatch = passage language drifted from the shelf claim;
-      # filtered_lemmas = distinct lemmas the dictionary filter dropped.
+      # filtered_lemmas = distinct lemmas the dictionary filter dropped;
+      # skipped_licence = licensed records nothing could name (class note).
       Result = Data.define(:passages_indexed, :rows_inserted, :skipped_covered,
-                           :skipped_missing, :skipped_mismatch, :filtered_lemmas)
+                           :skipped_missing, :skipped_mismatch, :filtered_lemmas, :skipped_licence)
 
       module_function
 
@@ -59,21 +85,20 @@ module Nabu
         counts = Hash.new(0)
         frequencies = Hash.new(0)
         forms = forms_tally(fulltext, update_frequencies)
+        asserting = asserting_resolver(catalog, fulltext)
         shelf.languages.each do |language|
           dictionary = dictionary_folded(catalog, language, dictionary_filter_slugs)
           each_batch(shelf, language, urns) do |batch|
-            apply_batch(catalog, fulltext, batch,
-                        counts: counts, frequencies: frequencies, forms: forms,
-                        dictionary: dictionary, filter_slugs: dictionary_filter_slugs)
+            apply_batch(catalog, fulltext, batch, asserting: asserting,
+                                                  counts: counts, frequencies: frequencies, forms: forms,
+                                                  dictionary: dictionary, filter_slugs: dictionary_filter_slugs)
             LemmaForms.flush!(fulltext, forms) if forms
             progress&.load_tick(counts[:passages_indexed], 0)
           end
         end
         upsert_frequencies(fulltext, frequencies) if update_frequencies
         LemmaForms.flush!(fulltext, forms, at: 0) if forms
-        Result.new(passages_indexed: counts[:passages_indexed], rows_inserted: counts[:rows_inserted],
-                   skipped_covered: counts[:skipped_covered], skipped_missing: counts[:skipped_missing],
-                   skipped_mismatch: counts[:skipped_mismatch], filtered_lemmas: counts[:filtered_lemmas])
+        result(counts)
       end
 
       # P87-2: apply from the PROJECTION CACHE — the fold/group work was
@@ -87,21 +112,54 @@ module Nabu
         frequencies = Hash.new(0)
         forms = forms_tally(fulltext, update_frequencies)
         dictionaries = {}
+        asserting = asserting_resolver(catalog, fulltext)
         cache.each_urn_batch do |rows|
-          apply_cached_batch(catalog, fulltext, rows,
-                             counts: counts, frequencies: frequencies, forms: forms,
-                             dictionaries: dictionaries, filter_slugs: dictionary_filter_slugs)
+          apply_cached_batch(catalog, fulltext, rows, asserting: asserting,
+                                                      counts: counts, frequencies: frequencies, forms: forms,
+                                                      dictionaries: dictionaries, filter_slugs: dictionary_filter_slugs)
           LemmaForms.flush!(fulltext, forms) if forms
           progress&.load_tick(counts[:passages_indexed], 0)
         end
         upsert_frequencies(fulltext, frequencies) if update_frequencies
         LemmaForms.flush!(fulltext, forms, at: 0) if forms
-        Result.new(passages_indexed: counts[:passages_indexed], rows_inserted: counts[:rows_inserted],
-                   skipped_covered: counts[:skipped_covered], skipped_missing: counts[:skipped_missing],
-                   skipped_mismatch: counts[:skipped_mismatch], filtered_lemmas: counts[:filtered_lemmas])
+        result(counts)
       end
 
-      def apply_cached_batch(catalog, fulltext, rows, counts:, frequencies:, forms:, dictionaries:,
+      def result(counts)
+        Result.new(passages_indexed: counts[:passages_indexed], rows_inserted: counts[:rows_inserted],
+                   skipped_covered: counts[:skipped_covered], skipped_missing: counts[:skipped_missing],
+                   skipped_mismatch: counts[:skipped_mismatch], filtered_lemmas: counts[:filtered_lemmas],
+                   skipped_licence: counts[:skipped_licence])
+      end
+
+      # { [worker, licence class] => the asserting source's catalog id, or
+      # nil when nothing can carry the class } (class note), memoized.
+      def asserting_resolver(catalog, fulltext)
+        column = LemmaLayers.column?(fulltext)
+        Hash.new do |memo, (worker, klass)|
+          slug = ASSERTING_SOURCES[worker]
+          row = (catalog[:sources].where(slug: slug).select(:id, :license_class).first if column && slug)
+          memo[[worker, klass]] = (row[:id] if row && licence_rank(row[:license_class]) >= licence_rank(klass))
+        end
+      end
+
+      # Restriction rank of a licence class (Validation's list runs least
+      # to most restricted; an unknown class ranks most restricted).
+      def licence_rank(klass)
+        Model::Validation::LICENSE_CLASSES.index(klass) || Model::Validation::LICENSE_CLASSES.size
+      end
+
+      # A record's asserting source: [:own, nil] for an unlicensed record
+      # (the passage's own row), [:named, id] for a licensed one that can
+      # be named, [:refused, nil] for one that cannot.
+      def assert_by(asserting, worker, klass)
+        return [:own, nil] if klass.nil?
+
+        id = asserting[[worker, klass]]
+        id ? [:named, id] : [:refused, nil]
+      end
+
+      def apply_cached_batch(catalog, fulltext, rows, asserting:, counts:, frequencies:, forms:, dictionaries:,
                              filter_slugs:)
         by_urn = rows.group_by { |row| row[:urn] }
         urns = by_urn.keys
@@ -117,6 +175,9 @@ module Nabu
           language = cache_rows.first[:language]
           next counts[:skipped_mismatch] += 1 if passage[:language] != language
 
+          verdict, layer_id = assert_by(asserting, cache_rows.first[:worker], cache_rows.first[:license_class])
+          next counts[:skipped_licence] += 1 if verdict == :refused
+
           filter = if filter_slugs.include?(passage[:slug])
                      dictionaries.fetch(language) do
                        dictionaries[language] = dictionary_folded(catalog, language, filter_slugs)
@@ -129,7 +190,8 @@ module Nabu
             end
             { lemma_folded: row[:lemma_folded], lemma_raw: row[:lemma_raw],
               passage_id: passage[:passage_id], language: row[:language],
-              surface_forms: row[:surface_forms], tier: TIER, tokens: row[:tokens] }
+              surface_forms: row[:surface_forms], tier: TIER, tokens: row[:tokens],
+              LemmaLayers::COLUMN => layer_id }
           end
           next if kept.empty?
 
@@ -169,7 +231,8 @@ module Nabu
         yield batch unless batch.empty?
       end
 
-      def apply_batch(catalog, fulltext, batch, counts:, frequencies:, forms:, dictionary:, filter_slugs:)
+      def apply_batch(catalog, fulltext, batch, asserting:, counts:, frequencies:, forms:, dictionary:,
+                      filter_slugs:)
         covered = covered_urns(catalog, fulltext, batch.map(&:urn))
         live = live_passages_by_urn(catalog, batch)
         rows = []
@@ -180,8 +243,11 @@ module Nabu
           next counts[:skipped_missing] += 1 if passage.nil?
           next counts[:skipped_mismatch] += 1 if passage[:language] != record.language
 
+          verdict, layer_id = assert_by(asserting, record.model, record.license_class)
+          next counts[:skipped_licence] += 1 if verdict == :refused
+
           filter = dictionary if filter_slugs.include?(passage[:slug])
-          record_rows = silver_rows(record, passage, dictionary: filter, counts: counts)
+          record_rows = silver_rows(record, passage, dictionary: filter, counts: counts, layer_id: layer_id)
           next if record_rows.empty?
 
           counts[:passages_indexed] += 1
@@ -193,11 +259,22 @@ module Nabu
       end
 
       # The rows into passage_lemmas, in one transaction; a table built
-      # before the tokens column takes them without it (the Indexer's
-      # feature detect).
+      # before the tokens column takes them without it, one built before
+      # the asserting-source column without that (it then holds no named
+      # row: assert_by refuses them) — the Indexer's feature detects. The
+      # asserting sources named are recorded among the index's layers.
       def insert!(fulltext, rows)
         rows.each { |row| row.delete(:tokens) } unless Indexer.lemma_tokens_column?(fulltext)
-        fulltext.transaction { rows.each_slice(BATCH) { |slice| fulltext[Indexer::LEMMA_TABLE].multi_insert(slice) } }
+        column = LemmaLayers.column?(fulltext)
+        rows.each { |row| row.delete(LemmaLayers::COLUMN) } unless column
+        named = column ? rows.filter_map { |row| row[LemmaLayers::COLUMN] }.uniq : []
+        fulltext.transaction do
+          rows.each_slice(BATCH) { |slice| fulltext[Indexer::LEMMA_TABLE].multi_insert(slice) }
+          unless named.empty?
+            LemmaLayers.create_table(fulltext)
+            named.each { |id| fulltext[LemmaLayers::LAYERS_TABLE].insert_conflict(:ignore).insert(source_id: id) }
+          end
+        end
       end
 
       # The +urns+ that already hold ANY lemma rows (the insert-if-absent
@@ -227,12 +304,12 @@ module Nabu
       end
 
       # One record's tier-silver rows: group tokens by FOLDED lemma
-      # (Normalize.search_form — the same fold-both-sides contract as the
+      # (LemmaKeys.fold — the same fold-both-sides contract as the
       # annotation pass), one row per (passage, folded lemma), distinct
       # surface forms in first-seen order. Lemma-less tokens contribute
       # nothing; the dictionary filter (when armed) drops unattested
       # non-identity lemmas.
-      def silver_rows(record, passage, dictionary:, counts:)
+      def silver_rows(record, passage, dictionary:, counts:, layer_id: nil)
         grouped = group_tokens(record)
         grouped.filter_map do |folded, entry|
           if dictionary && !dictionary.include?(folded) && !identity_lemma?(folded, entry, record.language)
@@ -241,7 +318,7 @@ module Nabu
           end
           { lemma_folded: folded, lemma_raw: entry[:raw], passage_id: passage[:passage_id],
             language: record.language, surface_forms: entry[:forms].join(", "), tier: TIER,
-            tokens: entry[:tokens] }
+            tokens: entry[:tokens], LemmaLayers::COLUMN => layer_id }
         end
       end
 
@@ -249,7 +326,7 @@ module Nabu
         record.tokens.each_with_object({}) do |(form, lemma, _upos), grouped|
           next if lemma.nil? || lemma.empty?
 
-          folded = Normalize.search_form(lemma, language: record.language)
+          folded = LemmaKeys.fold(lemma, language: record.language)
           entry = grouped[folded] ||= { raw: lemma, forms: [], tokens: 0 }
           entry[:tokens] += 1 if Indexer.word_token?(lemma)
           entry[:forms] << form if form && !form.empty? && !entry[:forms].include?(form)
@@ -259,7 +336,7 @@ module Nabu
       # A lemma that folds identically to one of its own surface forms:
       # surface search already reaches it, so keeping it risks nothing.
       def identity_lemma?(folded, entry, language)
-        entry[:forms].any? { |form| Normalize.search_form(form, language: language) == folded }
+        entry[:forms].any? { |form| LemmaKeys.fold(form, language: language) == folded }
       end
 
       # The folded headword set confirming lemmas for +language+, or nil

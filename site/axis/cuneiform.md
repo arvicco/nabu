@@ -15,7 +15,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
 | `achemenet` | texts | attribution | wired · manual | 2,774 docs / 2,774 passages |
 | `cdli` | tablet catalog | attribution | wired · manual | 353,156 docs / 2,186,961 passages |
@@ -36,9 +36,9 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 | `wiktionary-hit` | dictionary | attribution | wired · manual | 481 entries |
 | `wiktionary-sux` | dictionary | attribution | wired · manual | 2,499 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `sux` 296,770 · `akk` 204,381 · `qpn` 102,789 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,276 · `eng` 20,659 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `sux` 296,770 · `akk` 204,381 · `qpn` 102,789 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,276 · `eng` 20,659 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 38 more (`nabu axis cuneiform` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 38 more (`nabu axis cuneiform` lists all).
 
 ## The desk's instruments
 

@@ -3085,6 +3085,23 @@ sources:
       # -- law
       "Les sentences arbitrales entre l’abbé de Saint-Géraud et les consuls de cette ville (1280 et 1298)": legal/court
       #   two arbitration awards between Aurillac's abbot and its consuls
+  transcriboquest-2025:  # the README table's text for each of the 7 manuscript folders (metadata
+    #                      "works"); 7 titles, read 2026-12-25
+    metadata: works
+    map:
+      "Décadas de Tito Livio": historiography              # Ayala's Castilian Livy (from Bersuire)
+      "Les Faits et Dits mémorables de Valère le Grant": historiography  # Valerius Maximus's
+      #                                                      historical exempla, in French
+      "La Conception Nostre Dame": hagiography             # the Marian legend of the Virgin's
+      #                                                      conception and life, in verse
+      "Legenda aurea": hagiography                         # Jacobus de Voragine's legendary, Castilian
+      "Legend om S. Barbara": hagiography/martyrdom        # the virgin martyr's passion
+      "Der Heiligen Leben (Sommerteil)": hagiography       # the German legendary, summer half
+      "Amra Coluim Chille": literary/poetry/praise         # Dallán Forgaill's elegy on Colum Cille
+  koenigsfelden:
+    source_kind: legal   # every document is a charter of the abbey (sales, fiefs, privileges,
+    #                      vidimus, wills) or a cartulary of charter copies; the bare head
+    #                      (the old-serbian-diac charter precedent), the instruments mixed
   cremma-medieval:    # the README's work for each of the 14 manuscript folders (metadata "works");
     #                   12 titles, census of the tree 2026-12-24
     metadata: works
@@ -7335,3 +7352,90 @@ sources:
     # heads onto praise and the other sub-classes needs the full census after
     # the crawl. A whole-source declaration, the parse-time mapping call.
     source_kind: literary/poetry
+  celt:               # pre-crawl: the textClass terms of the four fixture texts and of eleven headers
+    #                   read in the census (2026-12-24/25). CELT's keywords mix genre terms with
+    #                   form (prose), period (medieval, 17c) and topic (Ulster Cycle, a saint's or
+    #                   king's name): only the genre terms are ruled; the rest mint nothing
+    #                   (open vocabulary). The full term census lands with the first crawl
+    #                   (`nabu kind census --uncovered celt`).
+    facet: keyword
+    vocabulary: open
+    map:
+      "tale/saga": literary/narrative          # the sagas and tales (G301043)
+      "poetry": literary/poetry                # G400032, L400002, F250001-001
+      "annals": historiography                 # the annals (G100001A)
+      "histor": historiography                 # CELT's truncated "history" term (G100001A, F250001-001)
+      "history": historiography                # G100054
+      "historiography": historiography         # G100054 (Keating)
+      "Saint's Life": hagiography              # the Irish lives of saints (G201000)
+      "hymn": hymn-prayer/hymn                 # L400002, Cú Chuimne's hymn to Mary
+      "law": legal/law
+      "articles": legal/treaty                 # E650001-004: articles of surrender agreed between
+      #                                          two parties, the treaty sub-class
+      "survey": administrative/register        # E580000-001, the Desmond Survey: a land register
+  corpus-thomisticum: # census 2026-12-25: the works index's group headings (iopera.html), carried as
+    #                   metadata genre: the bare SPAN.uno heading the page's link sits under — a
+    #                   genre in the shorter sections, the work itself in the opera maiora. Counts
+    #                   = taken text pages under each heading (624 in all).
+    metadata: genre
+    map:
+      "Scriptum super Sententiis": theology/treatise   # 79 — the commentary on Lombard's Sentences,
+      #                                                  read as quaestiones: doctrine argued
+      "Summa contra Gentiles": theology/apologetics    # 20 — the faith argued to those outside it
+      "Summa Theologiae": theology/treatise            # 87 — the pars pages
+      "Quaestiones disputatae": theology/treatise      # 48 — De veritate, De potentia, De malo …
+      "Quaestiones de quolibet": theology/treatise     # 12 — the quodlibetal disputations
+      "Quaestiones": theology/treatise                 # 2 — the probable and doubtful questions
+      "Opuscula philosophica": philosophy/treatise     # 40 — De ente et essentia and the like,
+      #                                                  with the falsely ascribed opuscula
+      "Opuscula theologica": theology/treatise         # 18
+      "Opuscula polemica pro mendicantibus": theology/polemic # 6 — the defences of the mendicants
+      "Censurae": theology/polemic                     # 3 — the expert opinions on doctrinal texts
+      "Rescripta": letter/official                     # 12 — replies to a petitioner's questions
+      "Responsiones": letter/official                  # 5 — the replies to the master general
+      "In Aristotelem": philosophy/commentary          # 58 — the Aristotle commentaries
+      "In neoplatonicos": philosophy/commentary        # 8 — the Liber de causis and Dionysius
+      "In Boethium": philosophy/commentary             # 3 — the Boethius commentaries
+      "Commentaria philosophica": philosophy/commentary # 10 — falsely ascribed
+      "Commentaria theologica": theology/treatise      # 1 — falsely ascribed
+      "In Vetus Testamentum": exegesis                 # 17
+      "In Novum Testamentum": exegesis                 # 26
+      "Commentaria cursoria": exegesis                 # 8
+      "Catena aurea": exegesis                         # 30 — the glossed gospels from the Fathers
+      "In Epistolas S. Pauli": exegesis                # 26
+      "Commentaria biblica": exegesis                  # 36 — falsely ascribed
+      "Concordantiae": theology/treatise               # 1 — the concordance of seeming contradictions
+      "Collationes": sermon                            # 6 — preached series (Credo, Pater, Ave)
+      "Sermones": sermon                               # 27
+      "Acta": administrative                           # 1 — the inventory of the castle of Traetto
+      "Opera collectiva": legal                        # 13 — chapter ordinances and the commission's
+      #                                                  opinion, made with others
+      "Reportationes Alberti Magni Super Dionysium": theology/treatise # 2 — fragments once edited as
+      #                                                  his own works
+      "Lectura Romana in primum Sententiarum Petri Lombardi": theology/treatise # 1
+      "Opera liturgica": ritual/liturgy                # 4 — the office and mass of Corpus Christi
+      "Preces": hymn-prayer                            # 12 — Adoro te devote and the prayers
+      "Carmina": literary/poetry                       # 2 — the verses falsely ascribed
+  rhyddiaith:         # census 2026-12-25: the 56 crawled manuscripts' home pages list 379 texts,
+    #                   each with the site's genre in grey; the document (a manuscript) carries
+    #                   its texts' genres "; "-joined. Counts = texts / manuscripts.
+    metadata: genre
+    map:
+      "Law": legal/law                       # 27 / 18 — the Welsh lawbooks (Cyfraith Hywel), the
+      #                                        redactions of Iorwerth, Cyfnerth and Blegywryd
+      "History": historiography/chronicle    # 40 / 19 — Brut y Brenhinedd, Brut y Tywysogion and
+      #                                        the other histories, chronicle prose
+      "Genealogy": historiography            # 8 / 6 — lineages of saints and princes: writing the
+      #                                        past as descent (the house genealogy fold)
+      "Romance": literary/narrative          # 47 / 9 — the romances and the Charlemagne cycle
+      "Mabinogion": literary/narrative       # 25 / 6 — the Four Branches and the native tales
+      "Wisdom": literary/wisdom              # 30 / 9 — triads, proverbs, the sayings of the wise
+      "Medical": scholarly/medicine          # 58 / 4 — the physicians' recipes and treatises
+      "Natural History": scholarly           # 18 / 6 — lapidary, herbal and the properties of things
+      "Geography": scholarly                 # 12 / 6 — Delw y Byd (the Imago Mundi) and the
+      #                                        descriptions of lands; the house Geography fold
+      "Grammar": lexical/grammar             # 2 / 2 — the bardic grammar
+    deliberate:
+      "Religious": "a subject domain, not a kind — the site's label covers saints' lives, doctrinal
+        treatises, scripture, creeds and visions alike (112 texts in 17 manuscripts); the
+        per-title fold waits on the crawl's full list of titles"

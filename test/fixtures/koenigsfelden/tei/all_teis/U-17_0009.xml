@@ -1,0 +1,217 @@
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>StAAG U.17/0009</title>
+        <respStmt>
+          <persName ref="sste">Sabine Stettler</persName>
+          <resp key="transcript"/>
+        </respStmt>
+        <respStmt>
+          <persName ref="ch">Dr. Colette Halter-Pernet</persName>
+          <resp key="transcript">Kollation</resp>
+        </respStmt>
+        <respStmt>
+          <persName ref="sste">Sabine Stettler</persName>
+          <resp key="tagging"/>
+        </respStmt>
+        <respStmt>
+          <persName ref=""/>
+          <resp key="tagging">Abschlusskollation</resp>
+        </respStmt>
+        <respStmt>
+          <persName ref=""/>
+          <resp key="">Qualitätskontrolle</resp>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <date type="electronic" when="2021-08-31"/>
+      </publicationStmt>
+      <seriesStmt>
+        <title>Editionsprojekt «Die Urkunden und Akten des Klosters und der Hofmeisterei Königsfelden (1300–1658)»</title>
+        <respStmt>
+          <persName>Prof. Dr. Simon Teuscher</persName>
+          <resp>Editor</resp>
+        </respStmt>
+      </seriesStmt>
+      <sourceDesc>
+        <listWit>
+          <witness>
+            <msDesc>
+              <msIdentifier>
+                <idno n="">StAAG U.17/0009</idno>
+                <altIdentifier>
+                  <idno type="short">StAAG U.17/0009</idno>
+                </altIdentifier>
+              </msIdentifier>
+              <msContents>
+                <summary source="Boner">Herzog Leopold I. von Österreich versetzt Pilgerin von Wagenberg, Kirchherrn zu Veltheim, für die 30 Mark Silbers, die er ihm "umb den dienst, den er tuͦn sol ùber daz gebirge", schuldet, 30 Stück Geldes, nämlich auf dem Hof zu Siggingen (Sickingen) 25 Mütt Kernen, auf den Huben daselbst 2 Mütt Kernen und von der Vogtei zu Hausen (Husen) 3 Mütt Kernen.</summary>
+                <msItem>
+                  <textLang>Frühneuhochdeutsch</textLang>
+                </msItem>
+              </msContents>
+              <physDesc>
+                <objectDesc>
+                  <supportDesc>
+                    <support>
+                      <material>Pergament</material>
+                    </support>
+                    <extent>
+                      <dimensions type="leaves">
+                        <width unit="cm" quantity="21.1"/>
+                        <height unit="cm" quantity="11.1"/>
+                      </dimensions>
+                      <dimensions type="plica">
+                        <width unit="cm" quantity="1.9"/>
+                      </dimensions>
+                    </extent>
+                    <condition/>
+                  </supportDesc>
+                </objectDesc>
+              </physDesc>
+              <history>
+                <origin>
+                  <origDate calendar="Julian" when="1310-04-25">25. April 1310</origDate>
+                  <origPlace ref="">Baden</origPlace>
+                </origin>
+              </history>
+              <additional>
+                <listBibl>
+                  <head/>
+                  <bibl/>
+                </listBibl>
+              </additional>
+            </msDesc>
+          </witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <classDecl>
+        <taxonomy/>
+      </classDecl>
+      <editorialDecl>Das Dokument wurde nach Transkriptions- und Auszeichnungsrichtlinien in Anlehnung an die Vorschriften der <ref target="https://www.ssrq-sds-fds.ch/wiki/">Schweizerischen Rechtsquellenstiftung</ref> bearbeitet. Abweichungen wurden dokumentiert.</editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <textClass>
+        <keywords>
+          <term>Schulden</term>
+          <term>Pfand</term>
+          <term>Dienst</term>
+        </keywords>
+      </textClass>
+      <particDesc>
+        <listPerson/>
+        <listOrg/>
+      </particDesc>
+      <settingDesc>
+        <listPlace/>
+      </settingDesc>
+    </profileDesc>
+  </teiHeader>
+<facsimile>
+    <surface ulx="0" uly="0" lrx="5946" lry="4612" xml:id="facs_1">
+      <graphic url="U-17_0009_r.jpg" width="5946" height="4612"/>
+      <zone points="400,544 4061,544 4061,2228 400,2228" rendition="TextRegion" xml:id="facs_1_region_1492770795075_211">
+        <zone points="526,729 3847,712 3847,762 526,779" rendition="Line" xml:id="facs_1_line_1492770800504_212"/>
+        <zone points="546,852 3898,813 3899,863 547,902" rendition="Line" xml:id="facs_1_line_1492770803691_213"/>
+        <zone points="496,969 3852,938 3852,988 496,1019" rendition="Line" xml:id="facs_1_line_1492770807025_214"/>
+        <zone points="561,1069 3921,1043 3921,1093 561,1119" rendition="Line" xml:id="facs_1_line_1492770810001_215"/>
+        <zone points="608,1186 3920,1138 3921,1188 609,1236" rendition="Line" xml:id="facs_1_line_1492770813338_216"/>
+        <zone points="560,1291 3899,1252 3900,1302 561,1341" rendition="Line" xml:id="facs_1_line_1492770818271_217"/>
+        <zone points="573,1387 3933,1339 3934,1389 574,1437" rendition="Line" xml:id="facs_1_line_1492770821771_218"/>
+        <zone points="547,1504 3968,1452 3969,1502 548,1554" rendition="Line" xml:id="facs_1_line_1492770825378_219"/>
+        <zone points="587,1604 3908,1574 3908,1624 587,1654" rendition="Line" xml:id="facs_1_line_1492770828748_220"/>
+        <zone points="565,1691 3943,1683 3943,1733 565,1741" rendition="Line" xml:id="facs_1_line_1492770831792_221"/>
+        <zone points="570,1804 3921,1778 3921,1828 570,1854" rendition="Line" xml:id="facs_1_line_1492770835241_222"/>
+        <zone points="595,1935 3960,1878 3961,1928 596,1985" rendition="Line" xml:id="facs_1_line_1492770839105_223"/>
+        <zone points="587,2018 3978,2013 3978,2063 587,2068" rendition="Line" xml:id="facs_1_line_1492770842668_224"/>
+        <zone points="596,2127 2933,2109 2933,2159 596,2177" rendition="Line" xml:id="facs_1_line_1492770845990_225"/>
+      </zone>
+    </surface>
+    <surface ulx="0" uly="0" lrx="5864" lry="4529" xml:id="facs_2">
+      <graphic url="U-17_0009_v.jpg" width="5864" height="4529"/>
+      <zone points="1347,512 3041,512 3041,1127 1347,1127" rendition="TextRegion" xml:id="facs_2_region_1533022794355_91" subtype="Latein_3">
+        <zone points="1407,754 2004,751 2352,832 3002,792 3005,842 2348,882 1998,801 1407,804" rendition="Line" xml:id="facs_2_line_1533022817618_93"/>
+        <zone points="1605,957 2836,916 2837,966 1606,1007" rendition="Line" xml:id="facs_2_line_1533022839851_95"/>
+        <zone points="2437,1023 2915,1038 2914,1088 2436,1073" rendition="Line" xml:id="facs_2_line_1533022857048_97"/>
+      </zone>
+      <zone points="1268,1483 3114,1483 3114,2449 1268,2449" rendition="TextRegion" xml:id="facs_2_region_1533022689608_76" subtype="Dorsual_Regesta">
+        <zone points="1429,1605 2976,1583 2977,1633 1430,1655" rendition="Line" xml:id="facs_2_line_1533022703751_77"/>
+        <zone points="1426,1737 2939,1784 2938,1834 1425,1787" rendition="Line" xml:id="facs_2_line_1533022705983_78"/>
+        <zone points="1383,1921 3049,1908 3049,1958 1383,1971" rendition="Line" xml:id="facs_2_line_1533022708237_79"/>
+        <zone points="1383,2062 3045,2071 3045,2121 1383,2112" rendition="Line" xml:id="facs_2_line_1533022710495_80"/>
+        <zone points="1317,2259 2342,2216 2970,2297 2963,2347 2340,2266 1319,2309" rendition="Line" xml:id="facs_2_line_1533022715240_81"/>
+      </zone>
+    <zone points="2130,1020 2887,1020 2887,1660 2130,1660" rendition="TextRegion" xml:id="facs_2_region_1533022656524_73" subtype="Dorsual_Sigle">
+        <zone points="2222,1251 2651,1251 2651,1301 2222,1301" rendition="Line" xml:id="facs_2_line_1533022659646_74"/>
+        <zone points="2148,1583 2882,1513 2886,1563 2152,1633" rendition="Line" xml:id="facs_2_line_1533022661633_75"/>
+      </zone>
+      <zone points="3222,924 4048,924 4043,598 3217,598" rendition="TextRegion" xml:id="facs_2_region_1533022735499_83" subtype="Datierung_Urkunde">
+        <zone points="3378,690 4008,710 4007,760 3377,740" rendition="Line" xml:id="facs_2_line_1533022743595_84"/>
+        <zone points="3610,847 3783,847 3783,897 3610,897" rendition="Line" xml:id="facs_2_line_1533024604845_98"/>
+      </zone>
+      <zone points="2189,486 2497,486 2497,623 2189,623" rendition="TextRegion" xml:id="facs_2_region_1533022641926_70" subtype="Dorsual_Jahreszahl-Vier">
+        <zone points="2241,533 2468,513 2472,563 2245,583" rendition="Line" xml:id="facs_2_line_1533022645923_71"/>
+      </zone>
+      <zone points="455,445 1336,445 1336,1023 455,1023" rendition="TextRegion" xml:id="facs_2_region_1533022759526_85" subtype="Dorsual_StAAG">
+        <zone points="498,555 1202,539 1203,589 499,605" rendition="Line" xml:id="facs_2_line_1533022762827_86"/>
+        <zone points="829,846 1145,846 1145,896 829,896" rendition="Line" xml:id="facs_2_line_1533022764043_87"/>
+      </zone>
+      <zone points="418,1249 1218,1249 1218,1659 418,1659" rendition="TextRegion" xml:id="facs_2_region_1533022769737_88" subtype="Dorsual_StAAG-Stempel">
+        <zone points="477,1401 1161,1375 1163,1425 479,1451" rendition="Line" xml:id="facs_2_line_1533022773141_89"/>
+        <zone points="552,1536 1078,1523 1079,1573 553,1586" rendition="Line" xml:id="facs_2_line_1533022775110_90"/>
+      </zone>
+      <zone points="3126,434 3921,434 3924,717 3129,717" rendition="TextRegion" xml:id="facs_2_region_1533022639600_69" subtype="StAAG_modern">
+        <zone points="3198,588 3893,588 3893,638 3198,638" rendition="Line" xml:id="facs_2_line_1533022647857_72"/>
+      </zone>
+      </surface>
+  </facsimile>
+  <text>
+    <body>
+      <pb facs="#facs_1" n="recto" xml:id="img_0001" source="U-17_0009_r"/>
+      <p facs="#facs_1_region_1492770795075_211">
+        <lb facs="#facs_1_line_1492770800504_212" n="N001"/>Wir<reg>,</reg> <persName ref="per000342">Lûpolt<reg>,</reg> von gotz gnaden <choice><abbr>hˀ</abbr><expan>her</expan></choice>zog ze Os<choice><abbr>tˀ</abbr><expan>ter</expan></choice>rich und ze Stir<reg>,</reg> grave ze Habs<choice><abbr>bgˀ</abbr><expan>burg</expan></choice> <reg type="star">✳</reg> und ze
+        <lb facs="#facs_1_line_1492770803691_213" n="N002"/>Ky<choice><abbr>bgˀ</abbr><expan>burg</expan></choice> <reg type="star">✳</reg> und lant<choice><abbr>g̃ve</abbr><expan>grave</expan></choice> in Elsazze</persName><reg>,</reg> <reg type="star">✳</reg> <choice><abbr>vˀ</abbr><expan>ver</expan></choice>jehen an disem gegen<choice><abbr>wˀ</abbr><expan>wer</expan></choice>tigen brieffe<reg>,</reg> daz wir <persName ref="per028212">Pil<choice><abbr>gˀin</abbr><expan>gerin</expan></choice> von
+        <lb facs="#facs_1_line_1492770807025_214" n="N003"/>Wagen<choice><abbr>bgˀ</abbr><expan>berg</expan></choice><reg>,</reg> kyrcherren ze Veltheim</persName><reg>,</reg> <reg type="star">✳</reg> umb den dienst<reg>,</reg> den er tuͦn sol ùber daz gebirge<reg>,</reg> schuldig
+        <lb facs="#facs_1_line_1492770810001_215" n="N004"/>sint beliben <measure>driszig mark sil<choice><abbr>bsˀ</abbr><expan>bers</expan></choice><reg>,</reg> genges und gebes <reg type="star">✳</reg> des gewihtes von Zùrich</measure><reg>.</reg> <reg type="star">✳</reg> und vùr die selben
+        <lb facs="#facs_1_line_1492770813338_216" n="N005"/><measure>driszig mark sil<choice><abbr>bsˀ</abbr><expan>bers</expan></choice></measure> haben wir im gesetzet <measure>driszig stucke geltes</measure> <reg type="star">✳</reg> uff dem guͦte<reg>,</reg> <reg type="star">✳</reg> daz hie nach
+        <lb facs="#facs_1_line_1492770818271_217" n="N006"/>gescriben ist<reg>,</reg> <reg type="star">✳</reg> also <reg type="star">✳</reg> daz der<reg>,</reg> <reg type="star">✳</reg> der denne da un<choice><abbr>sˀ</abbr><expan>ser</expan></choice> amptman ist<reg>,</reg> <reg type="star">✳</reg> da daz guͦt gelegen ist<reg>,</reg> <reg type="star">✳</reg> dem selben <persName ref="per028212">Pil<choice><abbr>gˀin</abbr><expan>gerin</expan></choice></persName>
+        <lb facs="#facs_1_line_1492770821771_218" n="N007"/><choice><abbr>odˀ</abbr><expan>oder</expan></choice> sinen erben <reg type="star">✳</reg> sol geben von dem guͦte <reg type="star">✳</reg> die <measure>driszig stucke <reg type="star">✳</reg> alle jar</measure> <reg type="star">✳</reg> als lange <reg type="star">✳</reg> untz daz <reg type="star">✳</reg> wir
+        <lb facs="#facs_1_line_1492770825378_219" n="N008"/><choice><abbr>odˀ</abbr><expan>oder</expan></choice> un<choice><abbr>seˀ</abbr><expan>sere</expan></choice> bruͦ<choice><abbr>deˀ</abbr><expan>dere</expan></choice> <reg type="star">✳</reg> <choice><abbr>odˀ</abbr><expan>oder</expan></choice> un<choice><abbr>seˀ</abbr><expan>sere</expan></choice> und un<choice><abbr>seˀ</abbr><expan>sere</expan></choice> bruͦ<choice><abbr>deˀ</abbr><expan>dere</expan></choice> erben <reg type="star">✳</reg> die <measure>driszig stùcke</measure> mit <measure>driszig marken sil<choice><abbr>bsˀ</abbr><expan>bers</expan></choice></measure>
+        <lb facs="#facs_1_line_1492770828748_220" n="N009"/>erlosen<reg>.</reg> <reg type="star">✳</reg> und die <measure>driszig <del rend="rubbing">mark</del> stùcke geltes</measure> <reg type="star">✳</reg> und der nutz sollent niht abegan an den <measure>driszig
+        <lb facs="#facs_1_line_1492770831792_221" n="N010"/>marken sil<choice><abbr>bsˀ</abbr><expan>bers</expan></choice></measure><reg>,</reg> <reg type="star">✳</reg> und ist dis das guͦt <reg type="star">✳</reg> uf dem hof ze <placeName ref="loc009309">Sickingen</placeName> <reg type="star">✳</reg> <measure>fùnf und zweinzig mut
+        <lb facs="#facs_1_line_1492770835241_222" n="N011"/><choice><abbr>kˀ</abbr><expan>ker</expan></choice>nen</measure><reg>,</reg> <reg type="star">✳</reg> uf den huͦben ze <placeName ref="loc009309">Sickingen</placeName> <measure>zwen mut <choice><abbr>kˀ</abbr><expan>ker</expan></choice>nen</measure> <reg type="star">✳</reg> und von der voge<choice><abbr>teiˀ</abbr><expan>teien</expan></choice> ze <placeName ref="loc008677">Husen</placeName> <measure>dri
+        <lb facs="#facs_1_line_1492770839105_223" n="N012"/>mut <choice><abbr>kˀ</abbr><expan>ker</expan></choice>nen</measure><reg>.</reg> <reg type="star">✳</reg> und ze einem urkùnde der vorgescriben dinge <reg type="star">✳</reg> han wir im geben disen brief<reg>,</reg> besi<reg type="lb">¬</reg>
+        <lb facs="#facs_1_line_1492770842668_224" n="N013" break="no"/>gelt mit un<choice><abbr>smˀ</abbr><expan>serm</expan></choice> ingesigel<reg>,</reg> <reg type="star">✳</reg> der ist geben ze <placeName ref="loc000020">Baden</placeName><reg>,</reg> <date when="1310-04-25">an sand Marcus tag<reg>,</reg> <reg type="star">✳</reg> do man zalte von gotz
+        <lb facs="#facs_1_line_1492770845990_225" n="N014"/>gebûrte dritzehenhun<choice><abbr>dtˀ</abbr><expan>dert</expan></choice> jar <reg type="star">✳</reg> und da nach in dem zehenden jar</date><reg>.</reg> <reg type="star">✳</reg></p>
+      <pb facs="#facs_2" n="verso" xml:id="img_0002" source="U-17_0009_v"/>
+      <p facs="#facs_2_region_1533022794355_91" rend="dorsual_19_latein_3">
+        <lb facs="#facs_2_line_1533022817618_93" n="N001"/><choice><abbr>lr̄a</abbr><expan>littera</expan></choice> A a Siggingenn
+        <lb facs="#facs_2_line_1533022839851_95" n="N002"/>4
+        <lb facs="#facs_2_line_1533022857048_97" n="N003"/>Hùsen</p>
+      <p facs="#facs_2_region_1533022689608_76" rend="dorsual_20_regesta">
+        <lb facs="#facs_2_line_1533022703751_77" n="N001"/>uff dem hoff ze Siggin<choice><abbr>g₎</abbr><expan>gen</expan></choice>
+        <lb facs="#facs_2_line_1533022705983_78" n="N002"/><damage agent="faded ink"><gap/> </damage>  xxv <choice><abbr>m<hi rend="sup">t</hi></abbr><expan>mütt</expan></choice>
+        <lb facs="#facs_2_line_1533022708237_79" n="N003"/>uff den hùben daselbs ij <choice><abbr>m<hi rend="sup">t</hi></abbr><expan>mütt</expan></choice>
+        <lb facs="#facs_2_line_1533022710495_80" n="N004"/>und uff der vogty <comment comment="Ergänzung zu den Angaben der vorhergehenden zwei Zeilen: &amp;quot;25 mütt kernen&amp;quot;, &amp;quot;2 mütt kernen&amp;quot;."><hi rend="separation"><choice><abbr>k₎</abbr><expan>kernen</expan></choice> <choice><abbr>k₎</abbr><expan>kernen</expan></choice></hi></comment>
+        <lb facs="#facs_2_line_1533022715240_81" n="N005"/>zuͦ Hùsen iij <choice><abbr>m<hi rend="sup">t</hi></abbr><expan>müt</expan></choice> <choice><abbr>k₎</abbr><expan>kernen</expan></choice></p>
+    <p facs="#facs_2_region_1533022656524_73" rend="dorsual_22_sigle">
+        <lb facs="#facs_2_line_1533022659646_74" n="N001"/><reg type="star">✳</reg> K <reg type="star">✳</reg>
+        <lb facs="#facs_2_line_1533022661633_75" n="N002"/><reg type="star">✳</reg> E 63 <reg type="star">✳</reg></p>
+      <p facs="#facs_2_region_1533022735499_83" rend="dorsual_28_datierung_urkunde">
+        <lb facs="#facs_2_line_1533022743595_84" n="N001"/>Marci 1310 <reg type="star">✳</reg>
+        <lb facs="#facs_2_line_1533024604845_98" n="N002"/><unclear><reg type="star">✳</reg></unclear></p>
+      <p facs="#facs_2_region_1533022641926_70" rend="dorsual_30_jahreszahl_4">
+        <lb facs="#facs_2_line_1533022645923_71" n="N001"/>1310</p>
+      <p facs="#facs_2_region_1533022759526_85" rend="dorsual_31_staag">
+        <lb facs="#facs_2_line_1533022762827_86" n="N001"/><choice><abbr>Königsf<reg>.</reg></abbr><expan>Königsfelden</expan></choice>
+        <lb facs="#facs_2_line_1533022764043_87" n="N002"/>9</p>
+      <p facs="#facs_2_region_1533022769737_88" rend="dorsual_32_staag_stempel">
+        <lb facs="#facs_2_line_1533022773141_89" n="N001"/>Staatsarchiv
+        <lb facs="#facs_2_line_1533022775110_90" n="N002"/>AARGAU</p>
+      <p facs="#facs_2_region_1533022639600_69" rend="dorsual_33_staag_modern">
+        <lb facs="#facs_2_line_1533022647857_72" n="N001"/><choice><abbr>Kgsf<reg>.</reg></abbr><expan>Königsfelden</expan></choice> 9 <reg>.</reg></p>
+      </body>
+  </text>
+</TEI>

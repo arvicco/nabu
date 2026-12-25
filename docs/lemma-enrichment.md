@@ -113,6 +113,18 @@ treebanked slice. After it, the whole Latin shelf answers:
   figure is a ceiling: on a sample of the Digital Syriac Corpus 82% of
   words find a SEDRA form at all. SEDRA's licence is non-commercial
   (CC BY-NC 4.0), and the lane's records say so.
+- **Classical Tibetan is ACTib's tagging, not ours.** `lemma-enrich xct`
+  reads the Derge Kangyur only. ACTib v2.0 (Meelen, Hill & Faggionato,
+  CC BY 4.0) segmented and part-of-speech tagged the eKangyur by machine
+  ("no manual correction was involved"; its method paper reports an
+  end-to-end accuracy of 91.99%). The lane joins ACTib's lines to the
+  held passages through Nabu's published anchor map and keeps a line only
+  when ACTib's words spell the passage exactly — 456,692 of the 458,972
+  passages; the rest, where ACTib's text differs or is absent, gain
+  nothing and are counted. Each word keeps ACTib's tag on the shelf; its
+  lemma is a lookup in the Classical Tibetan Corpus tables by word and
+  tag (that project's own rule), with no context, so a verb form two
+  verbs share keeps both. The final tsheg of a lemma is dropped.
 - **Cross-domain accuracy is the real number.** ~99% holds on
   classical-style text; medieval abbreviations, orthographic drift,
   and neo-Latin coinages pull the model down into the 75–89% band.
@@ -137,6 +149,10 @@ bin/nabu search --lemma rex --lang lat      # use it
 
 bin/nabu lemma-enrich syc --dry-run         # Syriac: census; no setup needed
 bin/nabu lemma-enrich syc --index           # the SEDRA lookup (minutes), then project the lane
+
+bin/nabu lemma-enrich xct --dry-run         # Tibetan: census; needs actib, nabu-data, classical-tibetan
+bin/nabu lemma-enrich xct                   # the ACTib join over the Kangyur (minutes)
+bin/nabu lemma-enrich xct --index-only      # project the lane into search
 ```
 
 The shelf lives under `local/shelves/local-lemmas/` beside the owner's

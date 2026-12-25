@@ -13,7 +13,10 @@ alim:   # 02-sources row 712
   # record (Nabu::AlimFetch). A work = one document, a page of its printed
   # edition = one passage; a charter = one document, a printed line = one
   # passage. 30 works already held as the same work by the same author
-  # (corpus-corporum, openmgh) skip by rule (Alim::TWINS).
+  # (corpus-corporum, openmgh) skip by rule (Alim::TWINS), and so do the 4
+  # records upstream serves without text (one work, three charters) — the
+  # four the first sync quarantined; a re-parse expects 7,405 documents,
+  # 34 skipped by rule, 0 quarantined.
   # EXPECTED FIRST SYNC: 7,439 records → 7,409 documents (755 works + 6,654
   # charters), 30 skipped by rule; 68 requests (2 counts + 32 works pages of 25 +
   # 34 charter pages of 200) at the 3 s pace — roughly 15–30 min, most of it

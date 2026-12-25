@@ -72,12 +72,15 @@ module Nabu
     #   away in its tokens column — the running words it stands for (every
     #   token of the lemma; punctuation counts 0) — which the lemma
     #   rollups sum into a rate per million words (Store::LemmaRollup).
-    # - lemma_folded is Normalize.search_form(lemma, passage language) — a
-    #   lemma is a dictionary form in language L, so the index side folds
-    #   exactly like text_normalized (grc λόγος → λογοσ), and the query side
-    #   matches the Normalize.query_forms union (Query::LemmaSearch), the same
-    #   fold-both-sides contract as P6-4. lemma_raw keeps the first-seen
-    #   upstream spelling for display.
+    # - lemma_folded is LemmaKeys.fold(lemma, passage language): the
+    #   Normalize.search_form of the lemma's key form — a lemma is a
+    #   dictionary form in language L, so the index side folds exactly like
+    #   text_normalized (grc λόγος → λογοσ), minus the spelling around the
+    #   word (a Tibetan lemma's closing tsheg) — and the query side matches
+    #   LemmaKeys.query_variants, the Normalize.query_forms union of the
+    #   typed and key forms (Query::LemmaSearch), the same fold-both-sides
+    #   contract as P6-4. lemma_raw keeps the first-seen upstream spelling
+    #   for display.
     # - Extraction: both parser families store token lists under the
     #   annotations "tokens" key with per-token "lemma"/"form" (CoNLL-U LEMMA
     #   column via ConlluParser; PROIEL/TOROT token/@lemma via ProielParser).
@@ -1386,7 +1389,7 @@ module Nabu
       # the lemma, word_token? only).
       def group_lemmas(tokens, language:, spec: LemmaKeys::DEFAULT)
         tokens.each_with_object({}) do |token, grouped|
-          LemmaKeys.lemmas(token, spec).map { |lemma| [lemma, Normalize.search_form(lemma, language: language)] }
+          LemmaKeys.lemmas(token, spec).map { |lemma| [lemma, LemmaKeys.fold(lemma, language: language)] }
                                        .uniq(&:last).each do |lemma, folded|
             entry = grouped[folded] ||= { raw: lemma, forms: [], tokens: 0 }
             entry[:tokens] += 1 if word_token?(lemma)

@@ -196,6 +196,21 @@ class NtvmrTest < Minitest::Test
 
   # --- fetch (WebMock, no network; the suspension lifted by knob) ------------------
 
+  # A crawl of a never-synced tree fetches its own list (the Liste, no
+  # transcript), so a crawl start never needs a sync first.
+  def test_the_crawl_list_hook_fetches_the_liste_once
+    Dir.mktmpdir do |dir|
+      liste = stub_liste
+      crawler = adapter
+      assert Nabu::PacedCrawl.seeds_census?(crawler)
+      assert_match(/\Acensus 24 Liste record\(s\).* — Liste fetched\z/, crawler.ensure_crawl_census!(dir))
+      refute crawler.paced_crawls(dir).values.any?(&:universe_empty?)
+      assert_nil crawler.ensure_crawl_census!(dir), "a held list is not fetched again"
+      assert_requested liste, times: 1
+      refute Dir.exist?(File.join(dir, "transcripts")), "the hook fetches no transcript"
+    end
+  end
+
   def test_fetch_censuses_then_crawls_one_slice_and_ledgers_the_classes
     Dir.mktmpdir do |dir|
       stub_liste

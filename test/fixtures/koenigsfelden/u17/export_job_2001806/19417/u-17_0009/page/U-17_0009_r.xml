@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>TRP</Creator>
+        <Created>2017-04-20T17:07:50.864+02:00</Created>
+        <LastChange>2021-01-12T19:52:07.397+01:00</LastChange>
+        <TranskribusMetadata docId="19417" pageId="516842" pageNr="1" tsid="51240262" status="IN_PROGRESS" userId="6202" imgUrl="https://files.transkribus.eu/Get?id=DIGNPTGRLYPZMOWUTFIXPGAD&amp;fileType=view" xmlUrl="https://files.transkribus.eu/Get?id=NFYDWLJYBIECAHKBAMRABIDE" imageId="390684"/>
+    </Metadata>
+    <Page imageFilename="U-17_0009_r.jpg" imageWidth="5946" imageHeight="4612">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1628260758625" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="region_1492770795075_211"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion id="region_1492770795075_211" custom="readingOrder {index:0;}">
+            <Coords points="400,544 4061,544 4061,2228 400,2228"/>
+            <TextLine id="line_1492770800504_212" custom="readingOrder {index:0;} person {offset:5; length:80; continued:true;ref:per000342;} abbrev {offset:29; length:2;expansion:her;} abbrev {offset:40; length:2;expansion:ter;} abbrev {offset:73; length:3;expansion:burg;}">
+                <Coords points="526,729 3847,712 3847,762 526,779"/>
+                <Baseline points="526,774 3847,757"/>
+                <TextEquiv>
+                    <Unicode>Wir, Lûpolt, von gotz gnaden hˀzog ze Ostˀrich und ze Stir, grave ze Habsbgˀ ✳ und ze</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1492770803691_213" custom="readingOrder {index:1;} person {offset:0; length:31; continued:true;ref:per000342;} abbrev {offset:2; length:3;expansion:burg;} abbrev {offset:16; length:4;expansion:grave;} abbrev {offset:35; length:2;expansion:ver;} abbrev {offset:57; length:2;expansion:wer;} person {offset:82; length:11; continued:true;ref:per028212;} abbrev {offset:85; length:4;expansion:gerin;}">
+                <Coords points="546,852 3898,813 3899,863 547,902"/>
+                <Baseline points="539,909 3891,870"/>
+                <TextEquiv>
+                    <Unicode>Kybgˀ ✳ und lantg̃ve in Elsazze, ✳ vˀjehen an disem gegenwˀtigen brieffe, daz wir Pilgˀin von</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1492770807025_214" custom="readingOrder {index:2;} person {offset:0; length:32; continued:true;ref:per028212;} abbrev {offset:5; length:3;expansion:berg;}">
+                <Coords points="496,969 3852,938 3852,988 496,1019"/>
+                <Baseline points="496,1014 3852,983"/>
+                <TextEquiv>
+                    <Unicode>Wagenbgˀ, kyrcherren ze Veltheim, ✳ umb den dienst, den er tuͦn sol ùber daz gebirge, schuldig</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1492770810001_215" custom="readingOrder {index:3;} measure {offset:13; length:63;} abbrev {offset:29; length:3;expansion:bers;}">
+                <Coords points="561,1069 3921,1043 3921,1093 561,1119"/>
+                <Baseline points="561,1114 3921,1088"/>
+                <TextEquiv>
+                    <Unicode>sint beliben driszig mark silbsˀ, genges und gebes ✳ des gewihtes von Zùrich. ✳ und vùr die selben</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1492770813338_216" custom="readingOrder {index:4;} measure {offset:0; length:19;} abbrev {offset:16; length:3;expansion:bers;} measure {offset:42; length:21;}">
+                <Coords points="608,1186 3920,1138 3921,1188 609,1236"/>
+                <Baseline points="609,1231 3921,1183"/>
+                <TextEquiv>
+                    <Unicode>driszig mark silbsˀ haben wir im gesetzet driszig stucke geltes ✳ uff dem guͦte, ✳ daz hie nach</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1492770818271_217" custom="readingOrder {index:5;} abbrev {offset:50; length:2;expansion:ser;} person {offset:106; length:7;ref:per028212;} abbrev {offset:109; length:4;expansion:gerin;}">
+                <Coords points="560,1291 3899,1252 3900,1302 561,1341"/>
+                <Baseline points="561,1336 3900,1297"/>
+                <TextEquiv>
+                    <Unicode>gescriben ist, ✳ also ✳ daz der, ✳ der denne da unsˀ amptman ist, ✳ da daz guͦt gelegen ist, ✳ dem selben Pilgˀin</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1492770821771_218" custom="readingOrder {index:6;} abbrev {offset:0; length:3;expansion:oder;} measure {offset:48; length:25;}">
+                <Coords points="573,1387 3933,1339 3934,1389 574,1437"/>
+                <Baseline points="574,1432 3934,1384"/>
+                <TextEquiv>
+                    <Unicode>odˀ sinen erben ✳ sol geben von dem guͦte ✳ die driszig stucke ✳ alle jar ✳ als lange ✳ untz daz ✳ wir</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1492770825378_219" custom="readingOrder {index:7;} abbrev {offset:0; length:3;expansion:oder;} abbrev {offset:6; length:3;expansion:sere;} abbrev {offset:14; length:3;expansion:dere;} abbrev {offset:20; length:3;expansion:oder;} abbrev {offset:26; length:3;expansion:sere;} abbrev {offset:36; length:3;expansion:sere;} abbrev {offset:44; length:3;expansion:dere;} measure {offset:60; length:14;} measure {offset:79; length:21;} abbrev {offset:97; length:3;expansion:bers;}">
+                <Coords points="547,1504 3968,1452 3969,1502 548,1554"/>
+                <Baseline points="548,1549 3969,1497"/>
+                <TextEquiv>
+                    <Unicode>odˀ unseˀ bruͦdeˀ ✳ odˀ unseˀ und unseˀ bruͦdeˀ erben ✳ die driszig stùcke mit driszig marken silbsˀ</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1492770828748_220" custom="readingOrder {index:8;} measure {offset:19; length:26;} del {offset:27; length:4;rend:rubbing;} measure {offset:88; length:7; continued:true;}">
+                <Coords points="587,1604 3908,1574 3908,1624 587,1654"/>
+                <Baseline points="587,1649 3908,1619"/>
+                <TextEquiv>
+                    <Unicode>erlosen. ✳ und die driszig mark stùcke geltes ✳ und der nutz sollent niht abegan an den driszig</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1492770831792_221" custom="readingOrder {index:9;} measure {offset:0; length:13; continued:true;} abbrev {offset:10; length:3;expansion:bers;} place {offset:54; length:9;ref:loc009309;} measure {offset:66; length:21; continued:true;}">
+                <Coords points="565,1691 3943,1683 3943,1733 565,1741"/>
+                <Baseline points="565,1736 3943,1728"/>
+                <TextEquiv>
+                    <Unicode>marken silbsˀ, ✳ und ist dis das guͦt ✳ uf dem hof ze Sickingen ✳ fùnf und zweinzig mut</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1492770835241_222" custom="readingOrder {index:10;} measure {offset:0; length:5; continued:true;} abbrev {offset:0; length:2;expansion:ker;} place {offset:26; length:9;ref:loc009309;} measure {offset:36; length:14;} abbrev {offset:45; length:2;expansion:ker;} abbrev {offset:69; length:4;expansion:teien;} place {offset:77; length:5;ref:loc008677;} measure {offset:83; length:3; continued:true;}">
+                <Coords points="570,1804 3921,1778 3921,1828 570,1854"/>
+                <Baseline points="570,1849 3921,1823"/>
+                <TextEquiv>
+                    <Unicode>kˀnen, ✳ uf den huͦben ze Sickingen zwen mut kˀnen ✳ und von der vogeteiˀ ze Husen dri</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1492770839105_223" custom="readingOrder {index:11;} measure {offset:0; length:9; continued:true;} abbrev {offset:4; length:2;expansion:ker;}">
+                <Coords points="595,1935 3960,1878 3961,1928 596,1985"/>
+                <Baseline points="596,1980 3961,1923"/>
+                <TextEquiv>
+                    <Unicode>mut kˀnen. ✳ und ze einem urkùnde der vorgescriben dinge ✳ han wir im geben disen brief, besi¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1492770842668_224" custom="readingOrder {index:12;} abbrev {offset:11; length:3;expansion:serm;} place {offset:45; length:5;ref:loc000020;} date {offset:52; length:43; continued:true;year:1310; day:25; month:4;}">
+                <Coords points="587,2018 3978,2013 3978,2063 587,2068"/>
+                <Baseline points="587,2063 3978,2058"/>
+                <TextEquiv>
+                    <Unicode>gelt mit unsmˀ ingesigel, ✳ der ist geben ze Baden, an sand Marcus tag, ✳ do man zalte von gotz</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1492770845990_225" custom="readingOrder {index:13;} date {offset:0; length:61; continued:true;year:1310; day:25; month:4;} abbrev {offset:20; length:3;expansion:dert;}">
+                <Coords points="596,2127 2933,2109 2933,2159 596,2177"/>
+                <Baseline points="596,2172 2933,2154"/>
+                <TextEquiv>
+                    <Unicode>gebûrte dritzehenhundtˀ jar ✳ und da nach in dem zehenden jar. ✳</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Wir, Lûpolt, von gotz gnaden hˀzog ze Ostˀrich und ze Stir, grave ze Habsbgˀ ✳ und ze
+Kybgˀ ✳ und lantg̃ve in Elsazze, ✳ vˀjehen an disem gegenwˀtigen brieffe, daz wir Pilgˀin von
+Wagenbgˀ, kyrcherren ze Veltheim, ✳ umb den dienst, den er tuͦn sol ùber daz gebirge, schuldig
+sint beliben driszig mark silbsˀ, genges und gebes ✳ des gewihtes von Zùrich. ✳ und vùr die selben
+driszig mark silbsˀ haben wir im gesetzet driszig stucke geltes ✳ uff dem guͦte, ✳ daz hie nach
+gescriben ist, ✳ also ✳ daz der, ✳ der denne da unsˀ amptman ist, ✳ da daz guͦt gelegen ist, ✳ dem selben Pilgˀin
+odˀ sinen erben ✳ sol geben von dem guͦte ✳ die driszig stucke ✳ alle jar ✳ als lange ✳ untz daz ✳ wir
+odˀ unseˀ bruͦdeˀ ✳ odˀ unseˀ und unseˀ bruͦdeˀ erben ✳ die driszig stùcke mit driszig marken silbsˀ
+erlosen. ✳ und die driszig mark stùcke geltes ✳ und der nutz sollent niht abegan an den driszig
+marken silbsˀ, ✳ und ist dis das guͦt ✳ uf dem hof ze Sickingen ✳ fùnf und zweinzig mut
+kˀnen, ✳ uf den huͦben ze Sickingen zwen mut kˀnen ✳ und von der vogeteiˀ ze Husen dri
+mut kˀnen. ✳ und ze einem urkùnde der vorgescriben dinge ✳ han wir im geben disen brief, besi¬
+gelt mit unsmˀ ingesigel, ✳ der ist geben ze Baden, an sand Marcus tag, ✳ do man zalte von gotz
+gebûrte dritzehenhundtˀ jar ✳ und da nach in dem zehenden jar. ✳</Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<trpDocMetadata>
+    <docId>115041</docId>
+    <title>TRAINING_TESTSET_Fricker_M3+</title>
+    <uploadTimestamp>1547395545424</uploadTimestamp>
+    <uploader>tobias.hodel@uzh.ch</uploader>
+    <uploaderId>537</uploaderId>
+    <nrOfPages>2</nrOfPages>
+    <status>0</status>
+    <fimgStoreColl>TrpDoc_DEA_115041</fimgStoreColl>
+    <origDocId>0</origDocId>
+    <collectionList>
+        <colList>
+            <colId>8648</colId>
+            <colName>Königsfelden Fricker</colName>
+            <description>created by sabine.stettler@uzh.ch</description>
+            <crowdsourcing>false</crowdsourcing>
+            <elearning>false</elearning>
+            <nrOfDocuments>0</nrOfDocuments>
+        </colList>
+    </collectionList>
+</trpDocMetadata>

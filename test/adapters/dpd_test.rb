@@ -82,4 +82,66 @@ class DpdTest < Minitest::Test
     assert_equal ADAPTER, entry.adapter_class
     assert_equal "manual", entry.sync_policy
   end
+
+  # -- fetch: the text export and the pinned form table -------------------------
+
+  FORMS_FIXTURE = File.join(Nabu::TestSupport.fixtures("dpd-forms"), "dpd.db.tar.xz")
+
+  def forms_body = File.binread(FORMS_FIXTURE)
+
+  def stub_release
+    Dir.mktmpdir do |tmp|
+      zip = File.join(tmp, "dpd-txt.zip")
+      Nabu::Shell.run("zip", "-q", zip, "dpd.txt", chdir: fixtures)
+      stub_request(:get, ADAPTER::ZIP_URL).to_return(status: 200, body: File.binread(zip))
+    end
+    stub_request(:get, Nabu::DpdForms::ARCHIVE_URL).to_return(status: 200, body: forms_body)
+  end
+
+  def pinned_adapter = ADAPTER.new(forms_sha256: Digest::SHA256.hexdigest(forms_body))
+
+  def test_fetch_lands_the_export_and_builds_the_form_table_beside_it
+    stub_release
+    Dir.mktmpdir do |dir|
+      report = pinned_adapter.fetch(dir)
+      assert File.file?(File.join(dir, "dpd.txt"))
+      assert File.file?(Nabu::DpdForms.archive_path(dir)), "the pinned archive is kept"
+      table = Nabu::DpdForms.table_path(dir)
+      assert_equal Digest::SHA256.hexdigest(forms_body), Nabu::DpdForms.header(table).fetch("archive_sha256")
+      assert_match(/forms v0\.4\.20261124: 65 forms/, report.notes)
+      assert_equal ["dpd:dpd.txt"], ADAPTER.new.discover(dir).map(&:id), "the form table is no document"
+    end
+  end
+
+  def test_a_second_fetch_keeps_the_form_table_and_never_downloads_it_again
+    stub_release
+    Dir.mktmpdir do |dir|
+      pinned_adapter.fetch(dir)
+      table = Nabu::DpdForms.table_path(dir)
+      before = File.binread(table)
+      pinned_adapter.fetch(dir)
+      assert_equal before, File.binread(table), "the export's zip sync leaves forms/ alone"
+      assert_requested :get, Nabu::DpdForms::ARCHIVE_URL, times: 1
+      refute Dir.exist?(File.join(dir, ADAPTER::ATTIC_DIRNAME, Nabu::DpdForms::DIRNAME))
+    end
+  end
+
+  def test_fetch_aborts_on_form_archive_drift_before_the_tree_changes
+    stub_release
+    Dir.mktmpdir do |dir|
+      error = assert_raises(Nabu::FetchError) { ADAPTER.new(forms_sha256: "0" * 64).fetch(dir) }
+      assert_match(/drifted.*re-pin/, error.message)
+      refute File.exist?(Nabu::DpdForms.archive_path(dir))
+      refute File.exist?(Nabu::DpdForms.table_path(dir))
+    end
+  end
+
+  def test_the_form_table_is_a_declared_materialization
+    assert_equal [Nabu::DpdForms::DIRNAME], ADAPTER.materialized_paths
+  end
+
+  def test_the_pin_is_the_release_asset_the_readme_records
+    assert_includes File.read(File.join(Nabu::TestSupport.fixtures("dpd-forms"), "README.md")),
+                    Nabu::DpdForms::ARCHIVE_SHA256
+  end
 end

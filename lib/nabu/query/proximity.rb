@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require_relative "../lemma_keys"
 require_relative "../normalize"
 require_relative "catalog_join"
 require_relative "document_filters"
@@ -200,7 +201,7 @@ module Nabu
       # fulltext file without the table, or with it flagged stale, takes
       # the live read below (every row of the lemma), exactly as before.
       def lemma_surface_forms(lemma)
-        variants = Nabu::Normalize.query_forms(lemma.to_s)
+        variants = Nabu::LemmaKeys.query_variants(lemma)
         return [] if variants.first.strip.empty?
 
         distinct = if Store::LemmaForms.usable?(@fulltext)

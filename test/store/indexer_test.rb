@@ -577,6 +577,34 @@ module Store
       assert_equal "ܠܓܐܝܘܣ", lemmas.where(lemma_raw: "ܓܐܝܘܣ").get(:surface_forms)
     end
 
+    # The Classical Tibetan Corpus writes its lemmas with the closing tsheg
+    # (mila:011a: སོང་བ་ under འགྲོ་); the key is the citation form without
+    # it, the raw lemma stays verbatim (LemmaKeys.fold).
+    def test_a_tibetan_lemma_is_keyed_without_its_closing_tsheg
+      doc = make_document(urn: "urn:d:xct", source: make_slug_source("classical-tibetan"))
+      make_passage(doc, urn: "urn:d:xct:1", text_normalized: "x", sequence: 0, language: "xct",
+                        annotations: { "tokens" => [{ "form" => "སོང་བ་", "lemma" => "འགྲོ་" }] })
+      rebuild!
+
+      row = lemmas.first
+      assert_equal Nabu::Normalize.search_form("འགྲོ", language: "xct"), row.fetch(:lemma_folded)
+      assert_equal "འགྲོ་", row.fetch(:lemma_raw)
+      assert_equal "སོང་བ་", row.fetch(:surface_forms)
+    end
+
+    # bu_ston:001a: the case particle ར་ is lemmatized དུ་√case — the key is
+    # the word, the raw lemma keeps upstream's marking.
+    def test_a_marked_tibetan_lemma_is_keyed_by_its_word
+      doc = make_document(urn: "urn:d:xct", source: make_slug_source("classical-tibetan"))
+      make_passage(doc, urn: "urn:d:xct:1", text_normalized: "x", sequence: 0, language: "xct",
+                        annotations: { "tokens" => [{ "form" => "ར་", "lemma" => "དུ་√case" }] })
+      rebuild!
+
+      row = lemmas.first
+      assert_equal Nabu::Normalize.search_form("དུ", language: "xct"), row.fetch(:lemma_folded)
+      assert_equal "དུ་√case", row.fetch(:lemma_raw)
+    end
+
     def test_registered_sources_never_read_the_default_lemma_key
       doc = make_document(urn: "urn:d:bhsa", source: make_slug_source("bhsa"))
       make_passage(doc, urn: "urn:d:bhsa:1", text_normalized: "x", sequence: 0, language: "hbo",

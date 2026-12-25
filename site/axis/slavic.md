@@ -15,7 +15,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these 52 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
 | `archiv-slav-phil` | texts | open | wired · manual | 33 docs / 22,348 passages |
 | `bg-wikisource` | texts | attribution | wired · manual | 26 docs / 220 passages |
@@ -72,9 +72,9 @@ A source wears every desk it serves — these 52 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `sl` 142,058 · `srp` 75,110 · `be` 35,159 · `pol` 6,942 · `chu` 5,085 · `zlw-ocs` 4,305 · `zlw-opl` 3,353 · `orv` 3,201 · `hrv` 2,324 · `pl` 2,091 … and 24 more (`nabu axis slavic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `sl` 142,058 · `srp` 75,110 · `be` 35,159 · `pol` 6,942 · `chu` 5,085 · `zlw-ocs` 4,305 · `zlw-opl` 3,353 · `orv` 3,201 · `hrv` 2,324 · `pl` 2,091 … and 24 more (`nabu axis slavic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 · `frm` 4 … and 36 more (`nabu axis slavic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 · `frm` 4 … and 36 more (`nabu axis slavic` lists all).
 
 ## The desk's instruments
 

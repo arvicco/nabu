@@ -7,8 +7,8 @@ require "test_helper"
 # the real page listing of the Index (494 rows) and five real Page:
 # envelopes — the first page of A (69, with the book's title block), the
 # pair 123→124 across which "buadhghallan" runs (proofread → validated),
-# a not-proofread page (203, the rejected specimen) and the first page of
-# the supplementary words (459).
+# a not-proofread page (203, read and marked with its text quality) and
+# the first page of the supplementary words (459).
 class EnWikisourceMacbainTest < Minitest::Test
   include StoreTestDB
   include ProofreadDictionaryChecks
@@ -17,12 +17,13 @@ class EnWikisourceMacbainTest < Minitest::Test
   def proofread_slug = "en-wikisource-macbain"
   def proofread_language = "gla"
   def proofread_api = "https://en.wikisource.org/w/api.php"
-  def proofread_ref_pages = [69, 123, 124, 459]
+  def proofread_ref_pages = [69, 123, 124, 203, 459]
+  def proofread_unproofread_page = 203
   # 102 pages outside the body (the front matter and Outlines 1–68, the
-  # name lists and blanks 461–494) and the not-proofread page 203.
-  def proofread_skips = 103
-  # 10 + 15 + 18 + 38 anchored entries
-  def proofread_entry_count = 81
+  # name lists and blanks 461–494).
+  def proofread_skips = 102
+  # 10 + 15 + 18 + 23 + 38 anchored entries
+  def proofread_entry_count = 104
 
   def test_bruith_reads_headword_gloss_and_etymology
     bruith = proofread_entry("bruith")
@@ -55,9 +56,21 @@ class EnWikisourceMacbainTest < Minitest::Test
     refute(proofread_entries.any? { |other| other.entry_id != "buadhghallan" && other.body.start_with?("reptile") })
   end
 
-  def test_an_entry_whose_continuation_is_on_a_page_below_the_floor_says_so
+  # Joined across the break with a not-proofread page, the entry takes
+  # that page's level and its text-quality mark.
+  def test_an_entry_continuing_on_a_not_proofread_page_is_joined_and_marked
     Dir.mktmpdir do |dir|
       fixture_copy_with_quality(dir, 124, 1)
+      entry = proofread_entry("buadhghallan", dir)
+      assert entry.body.end_with?("(Hend.).")
+      assert_equal({ "page" => 123, "printed_page" => "55", "quality" => "not proofread",
+                     "text_nature" => "not-proofread" }, entry.annotations)
+    end
+  end
+
+  def test_an_entry_whose_continuation_is_on_a_page_without_text_says_so
+    Dir.mktmpdir do |dir|
+      fixture_copy_with_quality(dir, 124, 0)
       entry = proofread_entry("buadhghallan", dir)
       assert entry.body.end_with?("from buaf, toad,")
       assert_equal 124, entry.annotations["continues_on_unread_page"]

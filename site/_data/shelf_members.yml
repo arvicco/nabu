@@ -37,6 +37,7 @@ latin-romance:
   - corpus-corporum
   - bfm
   - cremma-medieval
+  - transcriboquest-2025
   - mcvf-ppchf
   - geste
   - theatre-classique
@@ -65,7 +66,7 @@ armenian-inscriptions: [armepic, calfa-inscriptions]
 georgian-inscriptions: [ecg]
 classical-armenian: [arak29-bible, matenagirk]
 inscriptions-of-italy: [edr]
-celtic: [corph, pomic, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, kw-wikisource, manx-texts, wurzburg-glosses, early-irish-glossaries, llyfr-ancr]
+celtic: [corph, pomic, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, kw-wikisource, manx-texts, wurzburg-glosses, early-irish-glossaries, llyfr-ancr, gutorglyn]
 coptic: [coptic-scriptorium, kyprianos, paths-colophons, sheneset]
 sanskrit: [gretil, vedaweb, ambuda]
 indic-expansion: [sarit, suttacentral, dcs, dacon, gretil-legacy, osbct, tipitaka-lk, dsbc]
@@ -214,6 +215,7 @@ southeast-asia:
   - ms-wikisource
   - th-wikisource
 germanic:
+  - koenigsfelden
   - menotec
   - menota
   - fornsvenska

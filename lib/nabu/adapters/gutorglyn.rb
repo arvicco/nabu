@@ -138,6 +138,18 @@ module Nabu
         { POEM_CRAWL.name => poem_crawl(workdir, progress: progress) }
       end
 
+      # The crawl-list hook (PacedCrawl.seeds_census?): a crawl started on
+      # a never-synced tree fetches the title list first (one GET, defended
+      # as #fetch defends it); a held list is left to the syncs.
+      def ensure_crawl_census!(workdir, progress: nil)
+        return nil if File.file?(title_list_path(workdir))
+
+        FileUtils.mkdir_p(workdir)
+        note = "title list: #{write_title_list!(workdir).size} poem(s)"
+        progress&.call("#{note}\n")
+        note
+      end
+
       # The poems lane: the held title list's ids in list order, held =
       # poems/<id>.html, one paced GET per id.
       def poem_crawl(workdir, progress: nil)

@@ -169,6 +169,8 @@ module Nabu
           #                          place = the source's provenance (orders name no place)
           "cbeta" => :dynasty_band,
           "ccmh" => :bounds_keys,
+          "celt" => :structured, # each header's creation statement: its dateRange(s), else its date(s),
+          #                        else the years its prose names; class composition; no place claim
           "cgpg" => :structured, # P153: upstream's per-volume Dates label as a century envelope
           #                        (class composition); Pre-Nicaean volumes an open-start
           #                        envelope (not_after 325, Nicaea)
@@ -198,6 +200,12 @@ module Nabu
           "cremma-medieval" => :structured, # each manuscript's copying century from the
           #                                   repository's corpus table (no class); the
           #                                   holding library rides metadata only — no place
+          "transcriboquest-2025" => :structured, # each manuscript's copying date from the
+          #                                        deposit's README table (a year, span or
+          #                                        century; no class); holdings ride metadata only
+          "koenigsfelden" => :structured, # each charter's TEI origDate (no class); cartulary
+          #                                 AA/0428 its Transkribus created range; the other two
+          #                                 undated; origPlace rides orig_place
           "corpus-coranicum" => :work_era, # the Qurʾān's attributed proclamation era, 610–632
           #                                  (config/work_eras.yml, keyed on metadata "work");
           #                                  the 1924 edition_year is edition-class, not rowed
@@ -213,6 +221,9 @@ module Nabu
           "corpus-oudfries" => :bounds_keys, # the WITNESS span (manuscript_year_*); the composition
           #                                    span rides metadata composition_* — not this row
           "corpus-oudnederlands" => :bounds_keys,
+          "corpus-thomisticum" => :structured, # the works the site gives to Thomas: his lifetime
+          #                                      1225–1274, class composition (the site has no
+          #                                      chronology); other hands undated; no place claim
           "croala" => :year_range,
           "cs-wikisource" => :edition_year_text,
           "csel" => :edition_year_text, # the Perseus family: the CSEL volume's imprint year (class
@@ -642,6 +653,8 @@ module Nabu
           "ref" => :structured,
           "rem" => :structured,
           "ren" => :structured,
+          "rhyddiaith" => :structured, # each manuscript's Huws date band from the index (the copy,
+          #                              no class); no place claim
           "rkts-kanjur" => :structured, # each edition's block-carving years (Lhasa 1920–1934,
           #                               Lithang 1608–1623), date_class edition — the texts
           #                               themselves are 8th–14th-century translations, undated

@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>NCSR LayoutAnalysis, v0.2 (16_02_2015)
+NCSR LineSegmentationTool, v0.3.0 (17_3_2015)</Creator>
+        <Created>2017-05-04T02:48:59</Created>
+        <LastChange>2021-08-01T10:18:12.576+02:00</LastChange>
+        <TranskribusMetadata docId="18747" pageId="469309" pageNr="1" tsid="62074968" status="IN_PROGRESS" userId="6412" imgUrl="https://files.transkribus.eu/Get?id=ZMZZOLUFPJLBFBBRIISDOTRZ&amp;fileType=view" xmlUrl="https://files.transkribus.eu/Get?id=VTLNXURQYYILMWLHIIEYOHKC" imageId="396408"/>
+    </Metadata>
+    <Page imageFilename="U-17_0002_r.jpg" imageWidth="4527" imageHeight="5221">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1628260702617" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="region_1494576134003_1"/>
+                <RegionRefIndexed index="1" regionRef="r4"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion id="region_1494576134003_1" custom="readingOrder {index:0;}">
+            <Coords points="72,335 3063,301 3109,3021 118,3055"/>
+            <TextLine id="line_1494576179500_3" custom="readingOrder {index:0;} abbrev {offset:3; length:2;expansion:ver;} abbrev {offset:9; length:1;expansion:et;} abbrev {offset:14; length:5;expansion:gulis;} abbrev {offset:20; length:2;expansion:pre;} abbrev {offset:25; length:3;expansion:tem;} abbrev {offset:29; length:5;expansion:litteram;} abbrev {offset:37; length:3;expansion:spec;} abbrev {offset:46; length:3;expansion:vel;} abbrev {offset:53; length:2;expansion:am;} abbrev {offset:60; length:5;expansion:turis;} abbrev {offset:74; length:8;expansion:Chuͦnradus;} person {offset:74; length:8;ref:per013652;} abbrev {offset:84; length:3;expansion:Ulricus;} person {offset:84; length:3;ref:per013653;} abbrev {offset:89; length:6;expansion:Iohannes;} person {offset:89; length:6;ref:per013655;} abbrev {offset:96; length:1;expansion:et;} person {offset:100; length:13; continued:true;ref:per013657;} abbrev {offset:100; length:6;expansion:Wernherus;} abbrev {offset:108; length:5;expansion:fratres;}">
+                <Coords points="464,652 1175,600 1774,583 2246,605 2588,605 2935,616 3144,608 3146,658 2935,666 2587,655 2245,655 1774,633 1177,650 467,702"/>
+                <Baseline points="467,697 1177,645 1774,628 2245,650 2587,650 2935,661 3146,653"/>
+                <TextEquiv>
+                    <Unicode>Univˀsis ꝫ singl̄is p̄sentē lr̄am inspͨturis vl̄ etiā audit̃ris ✳ nos ✳ Chuͦn̄ꝝ✳, Ul✳, Ioh̄es ꝫ ✳ Wˀnh̄✳, frēs</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576194595_4" custom="readingOrder {index:1;} person {offset:0; length:26; continued:true;ref:per013657;} abbrev {offset:0; length:4;expansion:carna;} abbrev {offset:10; length:4;expansion:dicti;} abbrev {offset:33; length:4;expansion:scrip;} abbrev {offset:39; length:1;expansion:rum;} abbrev {offset:45; length:4;expansion:tiam;} abbrev {offset:50; length:3;expansion:cum;} abbrev {offset:73; length:3;expansion:vel;} abbrev {offset:77; length:1;expansion:con;} abbrev {offset:78; length:3;expansion:trac;} abbrev {offset:81; length:2;expansion:tus;} abbrev {offset:99; length:2;expansion:ter;} abbrev {offset:102; length:6;expansion:homines;}">
+                <Coords points="473,731 1128,693 1683,671 2065,685 2361,685 2853,698 3177,687 3179,737 2853,748 2360,735 2064,735 1683,721 1130,743 476,781"/>
+                <Baseline points="476,776 1130,738 1683,716 2064,730 2360,730 2853,743 3179,732"/>
+                <TextEquiv>
+                    <Unicode>c̃nales ✳ dc̄i de Reitnowa, ✳ subscʼptoꝝ notitiā cū salute. ✳ ne gesta vl̄ ꝯtc̃tꝰ bone fidei ✳ intˀ hoīes</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576210571_5" custom="readingOrder {index:2;} abbrev {offset:38; length:2;expansion:cur;} abbrev {offset:46; length:3;expansion:poris;} abbrev {offset:52; length:1;expansion:per;} abbrev {offset:60; length:2;expansion:am;} abbrev {offset:63; length:4;expansion:homi;} abbrev {offset:67; length:3;expansion:num;} abbrev {offset:89; length:3;expansion:ini;} abbrev {offset:96; length:5;expansion:temporis;}">
+                <Coords points="467,811 835,789 1284,770 1700,756 2111,767 2409,756 2794,778 3173,778 3173,828 2793,828 2409,806 2111,817 1700,806 1286,820 837,839 470,861"/>
+                <Baseline points="470,856 837,834 1286,815 1700,801 2111,812 2409,801 2793,823 3173,823"/>
+                <TextEquiv>
+                    <Unicode>initos prudentia mediante ✳ longevo dec̃su temꝑis ✳ ꝑ maliciā hōinū, ✳ qui ad hanc ab īitio tꝑ̄is</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576228939_6" custom="readingOrder {index:3;} abbrev {offset:8; length:2;expansion:tur;} abbrev {offset:42; length:4;expansion:ipsa;} abbrev {offset:50; length:3;expansion:tera;} abbrev {offset:53; length:1;expansion:rum;} abbrev {offset:60; length:6;expansion:moniis;} abbrev {offset:82; length:5;expansion:verint;} abbrev {offset:88; length:3;expansion:igitur;} abbrev {offset:95; length:2;expansion:ver;} abbrev {offset:100; length:1;expansion:et;}">
+                <Coords points="465,890 1082,860 1749,843 2333,849 3188,863 2908,934 2053,920 1749,893 1084,910 467,940"/>
+                <Baseline points="467,935 1084,905 1749,888 2332,894 3187,908"/>
+                <TextEquiv>
+                    <Unicode>inclinant̃, ✳ valeant enervari, ✳ expedit ip̄a littˀaꝝ testimōiis stabiliri. ✳ novˀint ig̃ univˀsi ꝫ</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576274929_9" custom="readingOrder {index:4;} abbrev {offset:3; length:4;expansion:guli;} abbrev {offset:12; length:1;expansion:rum;} abbrev {offset:14; length:4;expansion:inter;} abbrev {offset:24; length:3;expansion:vel;} abbrev {offset:28; length:4;expansion:inter;} abbrev {offset:40; length:1;expansion:quod;} abbrev {offset:46; length:2;expansion:pre;} abbrev {offset:48; length:4;expansion:dicti;} person {offset:55; length:2;ref:per013652;} abbrev {offset:55; length:2;expansion:Chuͦnradus;} abbrev {offset:61; length:3;expansion:Ulricus;} person {offset:61; length:3;ref:per013653;} abbrev {offset:68; length:3;expansion:Iohannes;} person {offset:68; length:3;ref:per013655;} abbrev {offset:74; length:1;expansion:et;} person {offset:76; length:31;ref:per013657;} abbrev {offset:76; length:5;expansion:Wernherus;} abbrev {offset:85; length:5;expansion:fratres;} abbrev {offset:91; length:4;expansion:dicti;} abbrev {offset:114; length:2;expansion:cre;}">
+                <Coords points="456,978 1124,936 1674,919 2468,926 3155,931 3155,981 2468,976 1674,969 1126,986 459,1028"/>
+                <Baseline points="471,1026 1138,984 1686,967 2480,974 3167,979"/>
+                <TextEquiv>
+                    <Unicode>singl̄i, quoꝝ ītˀest ✳ vl̄ ītˀerit, ✳ ꝙ nos p̄dc̄i ✳ C✳, ✳ Ul✳, ✳ Io✳ ✳ ꝫ Wˀh̄✳, ✳ frēs dc̄i de Reitnowa, ✳ discˀto viro</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576284073_10" custom="readingOrder {index:5;} person {offset:0; length:53;ref:per013587;} abbrev {offset:10; length:4;expansion:dicto;} abbrev {offset:15; length:3;expansion:Trut;} abbrev {offset:18; length:3;expansion:man;} abbrev {offset:46; length:3;expansion:Bero;} abbrev {offset:49; length:4;expansion:nensi;} abbrev {offset:61; length:3;expansion:mam;} abbrev {offset:81; length:2;expansion:cet;} place {offset:87; length:12;ref:loc010034;}">
+                <Coords points="470,1068 1009,1031 1809,1004 2408,1004 3190,1006 3190,1056 2408,1054 1810,1054 1011,1081 473,1118"/>
+                <Baseline points="473,1113 1011,1076 1810,1049 2408,1049 3190,1051"/>
+                <TextEquiv>
+                    <Unicode>Arnoldo ✳ dc̄o T̃tmā, villano ✳ seu oppidano Bˀonēn, ✳ decimā in villis videlicƺ in Othwessingen,</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576293162_11" custom="readingOrder {index:6;} place {offset:3; length:12;ref:loc009457;} abbrev {offset:11; length:4;expansion:chon;} abbrev {offset:18; length:1;expansion:et;} place {offset:23; length:10;ref:loc009903;} abbrev {offset:29; length:4;expansion:chon;} abbrev {offset:38; length:3;expansion:tam;} organization {offset:70; length:30;ref:org001209;} abbrev {offset:70; length:5;expansion:ecclesia;} abbrev {offset:82; length:3;expansion:ensi;} abbrev {offset:91; length:3;expansion:stantiensis;} abbrev {offset:95; length:5;expansion:dyocesis;}">
+                <Coords points="465,1148 999,1113 1652,1096 2366,1073 3176,1091 3175,1141 2366,1123 1653,1146 1001,1163 468,1198"/>
+                <Baseline points="468,1193 1001,1158 1653,1141 2366,1118 3175,1136"/>
+                <TextEquiv>
+                    <Unicode>in Henschinchō ✳ ꝫ in Dothinchō ✳ sitā, ad nos iure hereditario ab eccā Seconien̄ ✳ Const̄ dyoc̄</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576374176_12" custom="readingOrder {index:7;} abbrev {offset:0; length:1;expansion:per;} abbrev {offset:3; length:3;expansion:nen;} abbrev {offset:13; length:1;expansion:pro;} measure {offset:15; length:24;} abbrev {offset:18; length:3;expansion:tum;} abbrev {offset:22; length:1;expansion:et;} abbrev {offset:27; length:2;expansion:bus;} abbrev {offset:30; length:4;expansion:libris;} abbrev {offset:35; length:4;expansion:denariorum;} abbrev {offset:68; length:4;expansion:denariorum;} abbrev {offset:81; length:3;expansion:num;} abbrev {offset:85; length:1;expansion:et;} abbrev {offset:95; length:1;expansion:pro;}">
+                <Coords points="468,1238 1192,1183 1787,1156 2273,1156 2734,1158 3156,1163 3155,1213 2734,1208 2273,1206 1788,1206 1195,1233 471,1288"/>
+                <Baseline points="471,1283 1195,1228 1788,1201 2273,1201 2734,1203 3155,1208"/>
+                <TextEquiv>
+                    <Unicode>ꝑtinētem, ✳ ꝓ centū ꝫ duabƺ lib̄ den̄ usualis monete, quas libras den̄ ✳ ad plenū ꝫ in toto ꝓ¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576388631_13" custom="readingOrder {index:8;} abbrev {offset:4; length:2;expansion:mur;} abbrev {offset:11; length:2;expansion:pre;} abbrev {offset:18; length:2;expansion:bus;} abbrev {offset:43; length:1;expansion:et;} sic {offset:45; length:7;correction:assensu;} person {offset:55; length:49; continued:true;ref:per007137;} abbrev {offset:55; length:4;expansion:honorabilis;} abbrev {offset:60; length:4;expansion:domine;} abbrev {offset:71; length:4;expansion:heidis;} abbrev {offset:78; length:4;expansion:dicte;} abbrev {offset:100; length:4;expansion:canonice;}">
+                <Coords points="482,1332 751,1298 1168,1278 1529,1250 2004,1235 2348,1228 2744,1230 3159,1220 3160,1270 2744,1280 2348,1278 2005,1285 1531,1300 1171,1328 755,1348 489,1382"/>
+                <Baseline points="488,1377 755,1343 1171,1323 1531,1295 2005,1280 2348,1273 2744,1275 3160,1265"/>
+                <TextEquiv>
+                    <Unicode>fitem̃ nos p̄sentibƺ recepisse, ✳ consensu ꝫ assense ✳ hōn dn̄e ✳ Adelheī ✳ dc̄e de Cheiserstuͦl, cān</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576398863_14" custom="readingOrder {index:9;} person {offset:0; length:17; continued:true;ref:per007137;} abbrev {offset:2; length:5;expansion:clesie;} abbrev {offset:14; length:3;expansion:ensis;} abbrev {offset:19; length:4;expansion:tunc;} abbrev {offset:24; length:1;expansion:pro;} abbrev {offset:25; length:3;expansion:cura;} abbrev {offset:39; length:3;expansion:dem;} abbrev {offset:55; length:3;expansion:pres;} abbrev {offset:80; length:1;expansion:us;} abbrev {offset:84; length:3;expansion:num;} abbrev {offset:88; length:5;expansion:ipsam;} abbrev {offset:94; length:2;expansion:pre;} abbrev {offset:96; length:5;expansion:dictam;}">
+                <Coords points="616,1404 1022,1364 1493,1326 1933,1306 2294,1309 2740,1294 3285,1286 3286,1336 2741,1344 2295,1359 1934,1356 1496,1376 1026,1414 620,1454"/>
+                <Baseline points="491,1465 897,1425 1367,1387 1805,1367 2166,1370 2612,1355 3157,1347"/>
+                <TextEquiv>
+                    <Unicode>ecclīe Secunien̄, tūc ꝓc̃atricis eiusdē decime, ✳ exp̄sso accedente, ✳ ad cuiꝰ manū ipām p̄dc̄am</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576411192_15" custom="readingOrder {index:10;} abbrev {offset:4; length:3;expansion:mam;} abbrev {offset:17; length:2;expansion:mus;} abbrev {offset:34; length:5;expansion:tionis;} abbrev {offset:47; length:2;expansion:tra;} abbrev {offset:53; length:2;expansion:mus;} abbrev {offset:56; length:1;expansion:et;} abbrev {offset:58; length:2;expansion:pre;} abbrev {offset:65; length:2;expansion:bus;} abbrev {offset:68; length:2;expansion:tra;} abbrev {offset:74; length:2;expansion:mus;} abbrev {offset:82; length:2;expansion:pre;} abbrev {offset:84; length:3;expansion:habi;} abbrev {offset:90; length:3;expansion:here;}">
+                <Coords points="490,1512 990,1474 1504,1427 1970,1412 2400,1422 2818,1415 3150,1402 3152,1452 2819,1465 2400,1472 1970,1462 1507,1477 994,1524 493,1562"/>
+                <Baseline points="493,1557 994,1519 1507,1472 1970,1457 2400,1467 2819,1460 3152,1447"/>
+                <TextEquiv>
+                    <Unicode>decimā resignavimꝰ, ✳ iusto venditōis titulo t̃didimꝰ ꝫ p̄sentibƺ t̃didimꝰ iure p̄h̄ito heˀditario</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576424160_16" custom="readingOrder {index:11;} abbrev {offset:6; length:2;expansion:cet;} abbrev {offset:17; length:3;expansion:dam;} abbrev {offset:23; length:4;expansion:omne;} abbrev {offset:35; length:1;expansion:quod;} abbrev {offset:37; length:4;expansion:nobis;} abbrev {offset:42; length:3;expansion:vel;} abbrev {offset:46; length:5;expansion:pueris;} abbrev {offset:52; length:5;expansion:nostris;} abbrev {offset:62; length:1;expansion:pro;} abbrev {offset:66; length:4;expansion:nostre;} abbrev {offset:76; length:4;expansion:dicta;} abbrev {offset:88; length:1;expansion:com;}">
+                <Coords points="490,1599 802,1579 1364,1546 1822,1504 2132,1517 2631,1509 3156,1494 3157,1544 2632,1559 2131,1567 1823,1554 1367,1596 805,1629 493,1649"/>
+                <Baseline points="493,1644 805,1624 1367,1591 1823,1549 2131,1562 2632,1554 3157,1539"/>
+                <TextEquiv>
+                    <Unicode>videlicƺ possidendā ✳ om̄e ius, ✳ ꝙ nob̄ vl̄ puˀis nr̄is seu ꝓli nr̄e ✳ in dc̄a decima ꝯpetebat</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576435775_17" custom="readingOrder {index:12;} abbrev {offset:0; length:3;expansion:vel;} abbrev {offset:4; length:1;expansion:com;} abbrev {offset:7; length:3;expansion:tere;} abbrev {offset:15; length:3;expansion:batur;} abbrev {offset:28; length:3;expansion:dem;} abbrev {offset:34; length:3;expansion:Arnoldum;} person {offset:34; length:3;ref:per013587;} abbrev {offset:41; length:2;expansion:ver;} abbrev {offset:47; length:2;expansion:ter;} abbrev {offset:50; length:1;expansion:et;} abbrev {offset:52; length:4;expansion:specia;} abbrev {offset:58; length:2;expansion:ter;} abbrev {offset:61; length:4;expansion:trans;} abbrev {offset:80; length:4;expansion:tamen;} abbrev {offset:88; length:1;expansion:quod;} abbrev {offset:90; length:4;expansion:dictus;} abbrev {offset:97; length:3;expansion:Arnoldus;} person {offset:97; length:3;ref:per013587;} abbrev {offset:101; length:3;expansion:vel;}">
+                <Coords points="491,1696 900,1654 1304,1631 1802,1604 2375,1606 2708,1601 3149,1596 3150,1646 2709,1651 2375,1656 1803,1654 1307,1681 904,1704 497,1746"/>
+                <Baseline points="496,1741 904,1699 1307,1676 1803,1649 2375,1651 2709,1646 3150,1641"/>
+                <TextEquiv>
+                    <Unicode>vl̄ ꝯpetˀe videbã, ✳ ad eundē ✳ Ar✳ univˀsalitˀ ꝫ sp̄alitˀ t̃nsferendo, ✳ ita tam̄, ✳ ꝙ dc̄s ✳ Ar✳ vl̄</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576475061_19" custom="readingOrder {index:13;} abbrev {offset:3; length:3;expansion:cum;} abbrev {offset:6; length:2;expansion:que;} abbrev {offset:12; length:1;expansion:rum;} abbrev {offset:14; length:3;expansion:here;} abbrev {offset:17; length:3;expansion:dum;} abbrev {offset:25; length:5;expansion:dictam;} abbrev {offset:35; length:3;expansion:mam;} abbrev {offset:44; length:4;expansion:derit;} abbrev {offset:53; length:5;expansion:gulis;} measure {offset:67; length:20;} abbrev {offset:73; length:4;expansion:modios;} abbrev {offset:88; length:2;expansion:pre;} abbrev {offset:90; length:4;expansion:dicte;}">
+                <Coords points="498,1781 1368,1716 1721,1695 2270,1701 2635,1686 3146,1671 3147,1721 2637,1736 2271,1751 1722,1745 1371,1766 501,1831"/>
+                <Baseline points="501,1826 1371,1761 1722,1740 2271,1746 2637,1731 3147,1716"/>
+                <TextEquiv>
+                    <Unicode>quicūqƺ suoꝝ heˀdū sepedc̄am decimā possedˀit, singl̄is annis ✳ decem mod̄ siliginis p̄dc̄e</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576482941_20" custom="readingOrder {index:14;} organization {offset:0; length:16;ref:org001209;} abbrev {offset:0; length:5;expansion:ecclesie;} sic {offset:6; length:10;correction:Seconiensis;} abbrev {offset:8; length:4;expansion:coni;} abbrev {offset:12; length:4;expansion:nensis;} abbrev {offset:19; length:5;expansion:nomine;} abbrev {offset:28; length:2;expansion:sus;} abbrev {offset:44; length:4;expansion:censis;} abbrev {offset:54; length:3;expansion:vere;} abbrev {offset:64; length:2;expansion:tur;} abbrev {offset:74; length:2;expansion:am;} abbrev {offset:87; length:1;expansion:pro;}">
+                <Coords points="512,1868 1038,1821 1851,1774 2569,1766 3144,1757 3145,1807 2570,1816 1853,1824 1031,1866 506,1913"/>
+                <Baseline points="495,1911 1020,1864 1832,1817 2549,1809 3124,1800"/>
+                <TextEquiv>
+                    <Unicode>ecc̄e Secōinēn ✳ nōie censꝰ mensure Thuricen̄ ✳ solvˀe tenebit̃ seu etiā expedire. ꝓmit¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576491317_21" custom="readingOrder {index:15;} abbrev {offset:2; length:2;expansion:mus;} abbrev {offset:8; length:2;expansion:am;} abbrev {offset:11; length:2;expansion:pre;} abbrev {offset:18; length:2;expansion:bus;} abbrev {offset:23; length:1;expansion:pro;} abbrev {offset:25; length:4;expansion:nobis;} abbrev {offset:30; length:5;expansion:nostris;} abbrev {offset:35; length:2;expansion:que;} abbrev {offset:48; length:2;expansion:bus;} abbrev {offset:52; length:3;expansion:quando;} abbrev {offset:55; length:3;expansion:cum;} abbrev {offset:58; length:2;expansion:que;} abbrev {offset:61; length:5;expansion:necesse;} abbrev {offset:67; length:5;expansion:fuerit;} abbrev {offset:76; length:4;expansion:omni;} abbrev {offset:91; length:4;expansion:dicta;}">
+                <Coords points="505,1952 1023,1920 1566,1883 2319,1858 3144,1841 3145,1891 2320,1908 1568,1933 1026,1970 508,2002"/>
+                <Baseline points="499,2010 1017,1978 1568,1928 2320,1903 3145,1886"/>
+                <TextEquiv>
+                    <Unicode>timꝰ etiā p̄sentibƺ ✳ ꝓ nob̄ nr̄isqƺ successoribƺ, qn̄cūqƺ ncc̄e fuˀit, ✳ om̄i loco ✳ de dc̄a decima</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576498510_22" custom="readingOrder {index:16;} abbrev {offset:0; length:4;expansion:ipsi;} abbrev {offset:5; length:3;expansion:vel;} abbrev {offset:12; length:1;expansion:us;} abbrev {offset:23; length:1;expansion:rum;} abbrev {offset:27; length:2;expansion:ter;} abbrev {offset:33; length:3;expansion:vel;} abbrev {offset:39; length:6;expansion:tererit;} abbrev {offset:46; length:2;expansion:pre;} abbrev {offset:58; length:3;expansion:tam;} abbrev {offset:80; length:4;expansion:autem;}">
+                <Coords points="513,2042 1118,2008 2199,1969 3144,1946 3145,1996 2200,2019 1120,2058 516,2092"/>
+                <Baseline points="516,2087 1120,2053 2200,2014 3145,1991"/>
+                <TextEquiv>
+                    <Unicode>ip̄i vl̄ cuiꝰ ✳ seu quoꝝ intˀest vl̄ intˀerit p̄stare debitā ✳ warandiam. ✳ ut aut̄</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576508134_23" custom="readingOrder {index:17;} del {offset:0; length:6;rend:strikethrough;} abbrev {offset:7; length:2;expansion:pre;} abbrev {offset:9; length:4;expansion:dicta;} abbrev {offset:17; length:4;expansion:ditio;} abbrev {offset:46; length:1;expansion:per;} abbrev {offset:60; length:1;expansion:per;} abbrev {offset:63; length:3;expansion:nere;}">
+                <Coords points="509,2130 1153,2087 1910,2074 2439,2070 3125,2040 3127,2090 2440,2120 1911,2124 1155,2137 512,2180"/>
+                <Baseline points="512,2175 1155,2132 1911,2119 2440,2115 3127,2085"/>
+                <TextEquiv>
+                    <Unicode>decima p̄dc̄a vendt̄o in firmento sui roboris ꝑpetuo valeat ꝑmanˀe, ✳ devotis</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576518222_24" custom="readingOrder {index:18;} abbrev {offset:0; length:5;expansion:nostris;} abbrev {offset:10; length:3;expansion:tio;} abbrev {offset:15; length:2;expansion:bus;} abbrev {offset:27; length:2;expansion:mus;} abbrev {offset:34; length:5;expansion:gillo;} organization {offset:40; length:16;ref:org001209;} abbrev {offset:40; length:6;expansion:capituli;} abbrev {offset:53; length:3;expansion:ensis;} abbrev {offset:57; length:5;expansion:ecclesie;} abbrev {offset:63; length:4;expansion:dicte;} abbrev {offset:68; length:5;expansion:dyocesis;} abbrev {offset:80; length:5;expansion:strumen;}">
+                <Coords points="517,2207 1084,2188 1404,2168 1853,2177 2469,2168 3121,2145 3123,2195 2470,2218 1853,2227 1405,2218 1086,2238 519,2257"/>
+                <Baseline points="519,2252 1086,2233 1405,2213 1853,2222 2470,2213 3123,2190"/>
+                <TextEquiv>
+                    <Unicode>nr̄is petitōnibƺ ✳ optinuimꝰ ✳ sigll̄o capl̄i Secunien̄ ecc̄e dc̄e dyoc̄ hoc inst̃m̄¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576528022_25" custom="readingOrder {index:19;} abbrev {offset:0; length:3;expansion:tum;} abbrev {offset:8; length:2;expansion:pre;} abbrev {offset:13; length:3;expansion:tem;} abbrev {offset:21; length:3;expansion:nam;} abbrev {offset:31; length:2;expansion:ter;} abbrev {offset:52; length:2;expansion:qui;} abbrev {offset:62; length:4;expansion:tioni;} abbrev {offset:70; length:1;expansion:con;} abbrev {offset:74; length:5;expansion:sioni;} abbrev {offset:82; length:2;expansion:ter;} abbrev {offset:84; length:6;expansion:fuerunt;}">
+                <Coords points="540,2297 981,2278 1776,2252 2416,2269 3118,2252 3119,2302 2416,2319 1776,2302 983,2328 542,2347"/>
+                <Baseline points="542,2342 983,2323 1776,2297 2416,2314 3119,2297"/>
+                <TextEquiv>
+                    <Unicode>tū seu p̄sentē paginā fidelitˀ. ✳ testes rogati, q̄ resignatōi ac ꝯcessiōi intˀfuˀunt</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576541501_26" custom="readingOrder {index:20;} abbrev {offset:0; length:4;expansion:sunt;} person {offset:12; length:24;ref:per013761;} abbrev {offset:17; length:2;expansion:gus;} abbrev {offset:28; length:2;expansion:nus;} abbrev {offset:31; length:5;expansion:Beronensis;} person {offset:40; length:19;ref:per027053;} abbrev {offset:42; length:4;expansion:hannes;} person {offset:63; length:9;ref:per012943;} abbrev {offset:63; length:2;expansion:Ruodolfus;} person {offset:76; length:7;ref:per027054;} abbrev {offset:81; length:2;expansion:nus;} abbrev {offset:84; length:1;expansion:et;} person {offset:88; length:2; continued:true;ref:per027055;} abbrev {offset:88; length:2;expansion:Heinricus;} unclear {offset:88; length:2;alternative:Heinricus;}">
+                <Coords points="540,2393 1067,2370 1560,2353 1906,2340 2445,2359 2809,2327 3105,2344 3102,2394 2810,2377 2446,2409 1906,2390 1562,2403 1069,2420 542,2443"/>
+                <Baseline points="542,2438 1069,2415 1562,2398 1906,2385 2446,2404 2810,2372 3102,2389"/>
+                <TextEquiv>
+                    <Unicode>sūt hii: ✳ Gerungꝰ, ✳ dyaconꝰ Bˀon̄, ✳ Ioh̄es ✳ de Urberch, ✳ R✳ Sartor, ✳ Ernwinꝰ ꝫ ✳ H✳</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576555157_27" custom="readingOrder {index:21;} person {offset:0; length:27; continued:true;ref:per027055;} abbrev {offset:19; length:8;expansion:Secunienses;} sic {offset:19; length:8;correction:Secunienses;} abbrev {offset:35; length:6;expansion:capitulum;} abbrev {offset:42; length:3;expansion:ante;} abbrev {offset:45; length:4;expansion:dictum;} abbrev {offset:55; length:2;expansion:cog;} abbrev {offset:59; length:4;expansion:tionem;} abbrev {offset:64; length:1;expansion:et;} abbrev {offset:70; length:5;expansion:habitio;}">
+                <Coords points="539,2487 1076,2449 1524,2425 1828,2400 2075,2408 2556,2402 3085,2393 3086,2443 2557,2452 2075,2458 1829,2450 1527,2475 1079,2499 542,2537"/>
+                <Baseline points="536,2545 1073,2507 1521,2483 1823,2458 2069,2466 2551,2460 3080,2451"/>
+                <TextEquiv>
+                    <Unicode>filius suus, cives Scuniēn. ✳ nos caplm̄ an̄dc̄m in reꝯgnitōm ꝫ ratih̄itonem</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576565965_28" custom="readingOrder {index:22;} abbrev {offset:0; length:4;expansion:omni;} abbrev {offset:4; length:2;expansion:um;} abbrev {offset:7; length:2;expansion:pre;} abbrev {offset:14; length:1;expansion:rum;} abbrev {offset:19; length:4;expansion:inter;} abbrev {offset:26; length:3;expansion:tum;} abbrev {offset:36; length:2;expansion:um;} abbrev {offset:39; length:2;expansion:pre;} abbrev {offset:46; length:1;expansion:rum;} abbrev {offset:48; length:4;expansion:fratrum;} abbrev {offset:58; length:2;expansion:cet;} abbrev {offset:63; length:2;expansion:Chuͦnradi;} person {offset:63; length:2;ref:per013652;} abbrev {offset:67; length:3;expansion:Ulrici;} person {offset:67; length:3;ref:per013653;} abbrev {offset:72; length:3;expansion:Iohannis;} person {offset:72; length:3;ref:per013655;} abbrev {offset:76; length:1;expansion:et;} abbrev {offset:80; length:3;expansion:Wernheri;} person {offset:80; length:3;ref:per013657;}">
+                <Coords points="543,2582 1171,2539 1688,2505 2074,2500 2280,2502 2514,2511 3057,2507 3057,2557 2513,2561 2279,2552 2074,2550 1690,2555 1174,2589 546,2632"/>
+                <Baseline points="552,2630 1190,2586 1581,2562 1957,2546 2160,2558 2484,2547 3026,2557"/>
+                <TextEquiv>
+                    <Unicode>om̄iū p̄missoꝝ ob ītˀventū rogatuū p̄missoꝝ frm̄ scilicƺ ✳ C✳, Ul✳, Io✳ ꝫ ✳ Wˀ✳</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576579501_29" custom="readingOrder {index:23;} abbrev {offset:6; length:1;expansion:rum;} abbrev {offset:10; length:5;expansion:gillum;} abbrev {offset:16; length:4;expansion:nostrum;} abbrev {offset:21; length:2;expansion:pre;} abbrev {offset:28; length:2;expansion:bus;} abbrev {offset:35; length:2;expansion:mus;} abbrev {offset:43; length:3;expansion:den;} abbrev {offset:46; length:3;expansion:dum;} abbrev {offset:55; length:3;expansion:tum;} abbrev {offset:59; length:1;expansion:et;} abbrev {offset:61; length:6;expansion:tracta;} unclear {offset:61; length:6;} abbrev {offset:68; length:4;expansion:sunt;}">
+                <Coords points="570,2659 1116,2618 2178,2571 2580,2586 2758,2582 3047,2593 3045,2643 2758,2632 2580,2636 2178,2621 1119,2668 573,2709"/>
+                <Baseline points="574,2721 1120,2680 2179,2633 2581,2648 2759,2644 3046,2655"/>
+                <TextEquiv>
+                    <Unicode>devotoꝝ sigll̄m nr̄m p̄sentibƺ duximꝰ appendn̄dū. ✳ datū ꝫ tˀacta sūt hec</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576586725_30" custom="readingOrder {index:24;} date {offset:0; length:77; continued:true;year:1291; day:24; month:3;} place {offset:37; length:18;ref:loc000682;} abbrev {offset:52; length:3;expansion:ensi;} abbrev {offset:66; length:3;expansion:kalendas;} abbrev {offset:70; length:6;expansion:aprilis;}">
+                <Coords points="544,2789 1112,2725 1820,2691 3037,2678 3037,2728 1821,2741 1116,2775 550,2839"/>
+                <Baseline points="549,2834 1116,2770 1821,2736 3037,2723"/>
+                <TextEquiv>
+                    <Unicode>anno domini ✳ mͦ ✳ ccͦ ✳ lxxxͦxiͦ in claustro Seconien̄ ✳ viiij ✳ kl̄ april̄,</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1494576598579_31" custom="readingOrder {index:25;} date {offset:0; length:15; continued:true;year:1291; day:24; month:3;} abbrev {offset:2; length:4;expansion:dictio;}">
+                <Coords points="551,2893 1133,2838 1137,2888 555,2943"/>
+                <Baseline points="555,2938 1137,2883"/>
+                <TextEquiv>
+                    <Unicode>indc̄one ✳ iiij̃. ✳</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1600347363332_224" custom="readingOrder {index:26;} unclear {offset:0; length:1;}">
+                <Coords points="1540,2939 1678,2939 1678,2989 1540,2989"/>
+                <Baseline points="1540,2984 1678,2984"/>
+                <TextEquiv>
+                    <Unicode>✳</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Univˀsis ꝫ singl̄is p̄sentē lr̄am inspͨturis vl̄ etiā audit̃ris ✳ nos ✳ Chuͦn̄ꝝ✳, Ul✳, Ioh̄es ꝫ ✳ Wˀnh̄✳, frēs
+c̃nales ✳ dc̄i de Reitnowa, ✳ subscʼptoꝝ notitiā cū salute. ✳ ne gesta vl̄ ꝯtc̃tꝰ bone fidei ✳ intˀ hoīes
+initos prudentia mediante ✳ longevo dec̃su temꝑis ✳ ꝑ maliciā hōinū, ✳ qui ad hanc ab īitio tꝑ̄is
+inclinant̃, ✳ valeant enervari, ✳ expedit ip̄a littˀaꝝ testimōiis stabiliri. ✳ novˀint ig̃ univˀsi ꝫ
+singl̄i, quoꝝ ītˀest ✳ vl̄ ītˀerit, ✳ ꝙ nos p̄dc̄i ✳ C✳, ✳ Ul✳, ✳ Io✳ ✳ ꝫ Wˀh̄✳, ✳ frēs dc̄i de Reitnowa, ✳ discˀto viro
+Arnoldo ✳ dc̄o T̃tmā, villano ✳ seu oppidano Bˀonēn, ✳ decimā in villis videlicƺ in Othwessingen,
+in Henschinchō ✳ ꝫ in Dothinchō ✳ sitā, ad nos iure hereditario ab eccā Seconien̄ ✳ Const̄ dyoc̄
+ꝑtinētem, ✳ ꝓ centū ꝫ duabƺ lib̄ den̄ usualis monete, quas libras den̄ ✳ ad plenū ꝫ in toto ꝓ¬
+fitem̃ nos p̄sentibƺ recepisse, ✳ consensu ꝫ assense ✳ hōn dn̄e ✳ Adelheī ✳ dc̄e de Cheiserstuͦl, cān
+ecclīe Secunien̄, tūc ꝓc̃atricis eiusdē decime, ✳ exp̄sso accedente, ✳ ad cuiꝰ manū ipām p̄dc̄am
+decimā resignavimꝰ, ✳ iusto venditōis titulo t̃didimꝰ ꝫ p̄sentibƺ t̃didimꝰ iure p̄h̄ito heˀditario
+videlicƺ possidendā ✳ om̄e ius, ✳ ꝙ nob̄ vl̄ puˀis nr̄is seu ꝓli nr̄e ✳ in dc̄a decima ꝯpetebat
+vl̄ ꝯpetˀe videbã, ✳ ad eundē ✳ Ar✳ univˀsalitˀ ꝫ sp̄alitˀ t̃nsferendo, ✳ ita tam̄, ✳ ꝙ dc̄s ✳ Ar✳ vl̄
+quicūqƺ suoꝝ heˀdū sepedc̄am decimā possedˀit, singl̄is annis ✳ decem mod̄ siliginis p̄dc̄e
+ecc̄e Secōinēn ✳ nōie censꝰ mensure Thuricen̄ ✳ solvˀe tenebit̃ seu etiā expedire. ꝓmit¬
+timꝰ etiā p̄sentibƺ ✳ ꝓ nob̄ nr̄isqƺ successoribƺ, qn̄cūqƺ ncc̄e fuˀit, ✳ om̄i loco ✳ de dc̄a decima
+ip̄i vl̄ cuiꝰ ✳ seu quoꝝ intˀest vl̄ intˀerit p̄stare debitā ✳ warandiam. ✳ ut aut̄
+decima p̄dc̄a vendt̄o in firmento sui roboris ꝑpetuo valeat ꝑmanˀe, ✳ devotis
+nr̄is petitōnibƺ ✳ optinuimꝰ ✳ sigll̄o capl̄i Secunien̄ ecc̄e dc̄e dyoc̄ hoc inst̃m̄¬
+tū seu p̄sentē paginā fidelitˀ. ✳ testes rogati, q̄ resignatōi ac ꝯcessiōi intˀfuˀunt
+sūt hii: ✳ Gerungꝰ, ✳ dyaconꝰ Bˀon̄, ✳ Ioh̄es ✳ de Urberch, ✳ R✳ Sartor, ✳ Ernwinꝰ ꝫ ✳ H✳
+filius suus, cives Scuniēn. ✳ nos caplm̄ an̄dc̄m in reꝯgnitōm ꝫ ratih̄itonem
+om̄iū p̄missoꝝ ob ītˀventū rogatuū p̄missoꝝ frm̄ scilicƺ ✳ C✳, Ul✳, Io✳ ꝫ ✳ Wˀ✳
+devotoꝝ sigll̄m nr̄m p̄sentibƺ duximꝰ appendn̄dū. ✳ datū ꝫ tˀacta sūt hec
+anno domini ✳ mͦ ✳ ccͦ ✳ lxxxͦxiͦ in claustro Seconien̄ ✳ viiij ✳ kl̄ april̄,
+indc̄one ✳ iiij̃. ✳
+✳</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="marginalia" id="r4" custom="readingOrder {index:1;} structure {type:marginalia;}">
+            <Coords points="4511,3359 4507,3533 4504,3536 4448,3591 4445,3591 4112,3480 4111,3479 4109,3426 4065,2205 4022,656 4040,215 4042,214 4234,142 4237,141 4242,140 4248,140 4427,147 4428,148 4438,201 4462,1178 4467,1397 4511,3355"/>
+            <TextEquiv>
+                <Unicode></Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>

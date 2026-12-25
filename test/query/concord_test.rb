@@ -240,6 +240,46 @@ module Query
       assert_equal "σὺ δὲ ".rjust(6), rows.first.left
     end
 
+    # A lemma layer's token can be the word as resolved (λέγει) where the
+    # line as written carries editorial marks inside it (λέγ(ει), an
+    # abbreviation expanded in brackets). The verse is real: a Byzantine
+    # book epigram (DBBE occurrence 17332, verse 1). The keyword is the
+    # written word, marks and all, in the keyword column.
+    def test_lemma_mode_locates_a_form_written_with_editorial_marks_inside_it
+      doc = make_document(urn: "urn:d:dbbe", title: "Epigram")
+      make_passage(doc, urn: "urn:d:dbbe:1", text: "- ὀ ἀπό(στολος) λέγ(ει) -", sequence: 0,
+                        lemmas: [%w[ὁ ὀ], %w[ἀπόστολος ἀπόστολος], %w[λέγω λέγει]])
+      rebuild!
+
+      row = concord(nil, lemma: "λέγω", width: 16).first
+      assert_equal "λέγ(ει)", row.keyword, "the written word, its expansion brackets kept"
+      assert_equal "- ὀ ἀπό(στολος) ".rjust(16), row.left
+      assert_equal " -".ljust(16), row.right
+    end
+
+    # The same with a mark of a different kind: a verse divider inside a
+    # word (DBBE occurrence 17034, verse 5: ἰσχύ|ος).
+    def test_lemma_mode_locates_a_form_split_by_a_divider_mark
+      doc = make_document(urn: "urn:d:dbbe", title: "Epigram")
+      make_passage(doc, urn: "urn:d:dbbe:5", text: "ἢ μᾶλλον εἰπεῖν ἰσχύ|ος θείας ῥάβδον· |", sequence: 0,
+                        lemmas: [%w[ἰσχύς ἰσχύος]])
+      rebuild!
+
+      row = concord(nil, lemma: "ἰσχύς", width: 16).first
+      assert_equal "ἰσχύ|ος", row.keyword
+      assert_equal "ἢ μᾶλλον εἰπεῖν ", row.left
+    end
+
+    # A mark that only follows the word is not part of it.
+    def test_lemma_mode_keyword_does_not_swallow_a_trailing_mark
+      doc = make_document(urn: "urn:d:dbbe", title: "Epigram")
+      make_passage(doc, urn: "urn:d:dbbe:6", text: "κ(αὶ) τοῦ ἡλίου) φέρει", sequence: 0,
+                        lemmas: [%w[ἥλιος ἡλίου]])
+      rebuild!
+
+      assert_equal "ἡλίου", concord(nil, lemma: "ἥλιος", width: 16).first.keyword
+    end
+
     # -- P26-4: the lemma tier rides the row (concord is a formatter over
     # LemmaSearch, so it inherits the label; text mode claims no tier) -------
 

@@ -13,18 +13,19 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 28 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 31 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
 | `br-wikisource` | texts | attribution | wired · manual | 3,155 docs / 137,115 passages |
+| `celt` | texts | research_private | not yet wired | not synced yet |
 | `corph` | texts | attribution | wired · manual | 76 docs / 17,942 passages |
 | `cy-wikisource` | texts | attribution | wired · manual | 321 docs / 40,126 passages |
 | `early-irish-glossaries` | texts | attribution | wired · manual | 18 docs / 9,825 passages |
-| `en-wikisource-macbain` | dictionary | attribution | wired · manual | 2,828 entries |
-| `fr-wikisource-catholicon` | dictionary | attribution | wired · manual | 1,665 entries |
+| `en-wikisource-macbain` | dictionary | attribution | wired · manual | 7,671 entries |
+| `fr-wikisource-catholicon` | dictionary | attribution | wired · manual | 5,273 entries |
 | `gpc` | dictionary | attribution | wired · manual | 89,386 entries |
-| `gutorglyn` | texts | research_private | not yet wired | not synced yet |
+| `gutorglyn` | texts | research_private | wired · manual | 135 docs / 8,250 passages |
 | `kw-wikisource` | texts | attribution | wired · manual | 19 docs / 15,823 passages |
 | `lexlep` | inscriptions | nc | wired · manual | 494 docs / 570 passages |
 | `lexlep-words` | dictionary | nc | wired · manual | 627 entries |
@@ -32,8 +33,10 @@ A source wears every desk it serves — these 28 answer this desk. Holdings are 
 | `manx-texts` | texts | attribution | wired · manual | 452 docs / 29,337 passages |
 | `ogham` | inscriptions | nc | wired · manual | 873 docs / 1,053 passages |
 | `pomic` | texts | research_private | wired · frozen | 14 docs / 2,578 passages |
+| `rhyddiaith` | texts | research_private | not yet wired | not synced yet |
 | `riig` | inscriptions | attribution | wired · manual | 495 docs / 1,357 passages |
 | `stgall-priscian` | texts | attribution | wired · manual | 239 docs / 13,395 passages |
+| `transcriboquest-2025` | texts | attribution | wired · manual | 7 docs / 1,272 passages |
 | `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
 | `wiktionary-br` | dictionary | attribution | wired · manual | 2,336 entries |
 | `wiktionary-cel-bry-pro` | dictionary | attribution | wired · manual | 741 entries |
@@ -46,9 +49,9 @@ A source wears every desk it serves — these 28 answer this desk. Holdings are 
 | `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
 | `wurzburg-glosses` | texts | attribution | wired · manual | 133 docs / 3,648 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `cy` 89,386 · `gle` 38,990 · `cym` 28,922 · `gla` 21,099 · `cor` 8,121 · `sga` 7,001 · `bre` 5,491 · `glv` 3,627 · `xbm` 1,665 · `cel-pro` 1,613 … and 31 more (`nabu axis celtic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `cy` 89,386 · `gle` 38,990 · `cym` 28,922 · `gla` 25,942 · `cor` 8,121 · `sga` 7,001 · `bre` 5,491 · `xbm` 5,273 · `glv` 3,627 · `cel-pro` 1,613 … and 36 more (`nabu axis celtic` lists all).
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 24 December 2026): `zho` 327,296 · `xcl` 8,544 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 56 more (`nabu axis celtic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 25 December 2026): `zho` 327,296 · `xcl` 8,544 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 53 more (`nabu axis celtic` lists all).
 
 ## The desk's instruments
 

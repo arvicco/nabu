@@ -465,6 +465,135 @@ class LongRunsTest < Minitest::Test
     end
   end
 
+  # A never-synced paced source whose list hook writes +count+ ids into
+  # the tree (one "request", counted): the universe is what the tree holds.
+  class FileListLanes
+    LANE = Nabu::PacedCrawl::Spec.new(
+      name: "pages", ledger_file: ".pages.json", classes: { denied: "denied" }, delay: 3, slice: 500,
+      schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 1, stop_after_zero_slices: 3)
+    )
+
+    attr_reader :seeds
+
+    def initialize(count) = (@count = count) && (@seeds = 0)
+
+    def list(dir) = File.join(dir, "list.txt")
+
+    def paced_crawls(dir, progress: nil)
+      universe = -> { File.file?(list(dir)) ? File.readlines(list(dir), chomp: true) : [] }
+      { "pages" => Nabu::PacedCrawl::Engine.new(spec: LANE, dir: dir, progress: progress, universe: universe,
+                                                held: ->(_) { false }, fetch_one: ->(_) { raise "no network" }) }
+    end
+
+    def ensure_crawl_census!(dir, progress: nil) # rubocop:disable Lint/UnusedMethodArgument
+      return nil if File.file?(list(dir))
+
+      @seeds += 1
+      FileUtils.mkdir_p(dir)
+      File.write(list(dir), (1..@count).map { |n| format("%03d", n) }.join("\n"))
+      "list: #{@count} page(s)"
+    end
+  end
+
+  # The loop's crawl start over the box's own pricer (no ledger: a crawl is
+  # priced from its lanes alone).
+  def loop_crawl_start_with(adapter)
+    @registry["alpha"] = Entry.new("alpha", true, adapter)
+    spawned = []
+    trickle = lambda do |slug|
+      Nabu::Ops::Trickle::Control.new(paths: trickle_paths(slug), canonical_dir: @config.canonical_dir,
+                                      alive: ->(pid) { pid == 888 }, spawner: ->(**args) { (spawned << args) && 888 },
+                                      out: @out, sleeper: ->(_) {}, cards: cards)
+    end
+    pricer = Nabu::Ops::RunPricing::Pricer.new(config: @config, registry: @registry, ledger: -> {})
+    [loop_control(trickle: trickle, pricer: pricer, budget: Nabu::Ops::RunPricing::PHASE_BUDGET), spawned]
+  end
+
+  ASK = L::Request.new(what: "the paced read of alpha", follows: "nothing")
+
+  # The incident's read: 135 pages at 3 s, never synced. The loop's start
+  # fetches the list itself (one request), prices the read from it
+  # (pages × delay, under the half-hour line) and starts — nothing is asked.
+  def test_a_loop_crawl_of_a_never_synced_source_fetches_its_list_prices_it_and_starts_under_the_line
+    adapter = FileListLanes.new(135)
+    control, spawned = loop_crawl_start_with(adapter)
+    control.start!(kind: "crawl", scope: "alpha", request: ASK)
+    assert_equal 1, adapter.seeds, "the list was fetched once, before the price"
+    assert_equal 1, spawned.size, "under the line: the crawl started"
+    assert_empty approvals.all, "nothing was asked"
+    assert_match(/alpha: crawl list fetched — list: 135 page\(s\)/, @out.string)
+  end
+
+  # Over the line once its list is known: the request is filed with the
+  # price taken from the list, and the list is already held — a yes starts.
+  def test_a_crawl_over_the_line_is_asked_with_the_price_its_list_gives
+    adapter = FileListLanes.new(1_000)
+    control, spawned = loop_crawl_start_with(adapter)
+    assert_raises(L::Requested) { control.start!(kind: "crawl", scope: "alpha", request: ASK) }
+    card = approvals.all.first
+    assert_in_delta 3_000.0, card.estimate_seconds, 0.001, "1,000 pages × 3 s"
+    assert_match(/pages 1,000 × 3 s declared delay \(the held list\)/, card.basis)
+    assert_empty spawned
+    assert_equal 1, adapter.seeds
+  end
+
+  # A start that could not run is never filed as a request: a source with
+  # no list and no way to fetch one is refused before anything is asked.
+  def test_a_crawl_that_could_not_start_files_no_request
+    control, spawned = loop_crawl_start_with(ListLanes.new([]))
+    error = assert_raises(L::Refused) { control.start!(kind: "crawl", scope: "alpha", request: ASK) }
+    assert_match(/holds no crawl list/, error.message)
+    assert_empty approvals.all, "no card for a run that cannot start"
+    assert_empty spawned
+  end
+
+  # `runs price` stays read-only: a crawl whose list is not held fetches
+  # nothing and says what the start does first; a held list prices it.
+  def test_the_crawl_quote_reads_the_held_list_and_never_fetches
+    adapter = FileListLanes.new(135)
+    control, = loop_crawl_start_with(adapter)
+    before = control.quote(kind: "crawl", scope: "alpha")
+    assert_nil before[:price].seconds
+    assert_match(/its list is not held: a start fetches it first \(one request\) and prices it/,
+                 before[:price].note)
+    assert_equal 0, adapter.seeds
+    adapter.ensure_crawl_census!(File.join(@config.canonical_dir, "alpha"))
+    after = control.quote(kind: "crawl", scope: "alpha")
+    assert_in_delta 405.0, after[:price].seconds, 0.001, "135 pages × 3 s"
+    refute after[:decision].ask
+  end
+
+  # The owner's yes to a crawl of a never-synced source starts it at once:
+  # the start does not refuse for want of a list the runner fetches.
+  def test_a_yes_to_a_crawl_of_a_never_synced_source_starts_it
+    adapter = FileListLanes.new(1_000)
+    control, spawned = loop_crawl_start_with(adapter)
+    name = RunRequestSeed.answered!(approvals, kind: "crawl", scope: "alpha", hours: 3)
+    control.start_answered!(approvals.find(name))
+    assert_equal 1, spawned.size
+    assert_match(/fetches its list of pages first when none is held/, Nabu::Ops::RunApprovals.on_yes("crawl", "alpha"))
+  end
+
+  # What a finished plain sync did in full, as a run request names it: its
+  # load (unless it only fetched) and its crawl (it fetched, and every lane
+  # reached its cone's end — a slice short of it leaves the crawl asked).
+  def test_the_kinds_a_sync_did_in_full
+    lanes = lambda do |*slices|
+      adapter = Object.new
+      engines = slices.each_with_index.to_h { |slice, i| ["lane#{i}", Struct.new(:last_slice).new(slice)] }
+      adapter.define_singleton_method(:paced_crawls) { |_dir| engines }
+      adapter
+    end
+    done = { "census" => 135, "classification" => "cone_exhausted" }
+    short = { "census" => 135, "classification" => "slice_limit", "remaining" => { "after" => 35 } }
+    kinds = ->(adapter, **flags) { L.kinds_done_by_sync(adapter: adapter, canonical: @tmp, **flags) }
+    assert_equal %w[load crawl], kinds.call(lanes.call(done), parse_only: false, fetch_only: false)
+    assert_equal %w[crawl], kinds.call(lanes.call(done), parse_only: false, fetch_only: true)
+    assert_equal %w[load], kinds.call(lanes.call(done, short), parse_only: false, fetch_only: false)
+    assert_equal %w[load], kinds.call(lanes.call(done), parse_only: true, fetch_only: false), "no fetch, no crawl"
+    assert_equal %w[load], kinds.call(Object.new, parse_only: false, fetch_only: false), "not a paced source"
+  end
+
   # A crawl suspended by declaration is never started — by `runs start`
   # nor by the rake alias (which calls the same start) — and the refusal
   # reads the same declaration, in the same words, as the roster.
@@ -521,9 +650,10 @@ class LongRunsTest < Minitest::Test
   # `rake trickle:start[SLUG]` IS `nabu runs start crawl SLUG`: the same
   # Control#start! — scope check, starter rule, the crawl's checks — so no
   # crawl starts off the carded path. Shown over the real registry with a
-  # refusal that spawns nothing: the loop, holding no approval, is refused
-  # by the starter rule before the crawl's own checks are asked (one
-  # subprocess; a throwaway canonical/ and local/).
+  # refusal that spawns nothing: the loop's start is rehearsed before it is
+  # priced or asked, so the suspended crawl is refused by its declaration
+  # and no request is filed for it (one subprocess; a throwaway canonical/
+  # and local/).
   def test_the_rake_start_is_the_runs_start
     require "open3"
     require "yaml"
@@ -544,8 +674,9 @@ class LongRunsTest < Minitest::Test
                                        chdir: project)
 
     refute status.success?
-    assert_match(/trickle:start refused — #{L::OWNER_ONLY}; the loop starts one over the line only under the /, err)
+    assert_match(/trickle:start refused — #{slug} is suspended by declaration: /, err)
     refute_path_exists File.join(@config.local_dir, "trickle"), "nothing was spawned"
+    refute_path_exists Nabu::Ops::RunApprovals.dir(@config.local_dir), "nothing was asked"
   end
 
   # -- the load child's body ---------------------------------------------------

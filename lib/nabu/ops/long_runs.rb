@@ -125,6 +125,29 @@ module Nabu
       # The run-approval gateway over +local_dir+.
       def self.approvals(local_dir) = RunApprovals.new(dir: RunApprovals.dir(local_dir))
 
+      # The run-request kinds a finished plain sync of a source did IN
+      # FULL: "load" (its load ran — not --fetch-only) and "crawl" (it
+      # fetched, and every paced lane's last slice reached its cone's end,
+      # PacedCrawl.cone_done? — a slice short of it is not the crawl's job
+      # done). Read offline from the crawl ledgers.
+      def self.kinds_done_by_sync(adapter:, canonical:, parse_only:, fetch_only:)
+        kinds = fetch_only ? [] : ["load"]
+        return kinds if parse_only || !adapter.respond_to?(:paced_crawls)
+
+        lanes = adapter.paced_crawls(canonical).values
+        kinds << "crawl" if lanes.any? && lanes.all? { |lane| PacedCrawl.cone_done?(lane.last_slice) }
+        kinds
+      end
+
+      # A plain sync's close of the answered requests it did the job of
+      # (RunApprovals#close_by_sync!): the cards it ended.
+      def self.close_requests_done_by_sync(config:, entry:, parse_only:, fetch_only:, done:)
+        kinds = kinds_done_by_sync(adapter: entry.build_adapter, canonical: File.join(config.canonical_dir, entry.slug),
+                                   parse_only: parse_only, fetch_only: fetch_only)
+        gateway = RunApprovals.new(dir: RunApprovals.dir(config.local_dir))
+        kinds.flat_map { |kind| gateway.close_by_sync!(kind: kind, scope: entry.slug, done: done) }
+      end
+
       # The card id of the run this process is a step of (nil = none).
       def self.parent_id(env: ENV)
         value = env.fetch(PARENT_ENV, "").to_s.strip
@@ -1096,6 +1119,7 @@ module Nabu
             STARTABLE.include?(kind)
 
           scope = resolve_scope(kind, scope)
+          rehearse_crawl!(@registry[scope]) if kind == "crawl" && @started_by != "owner"
           grant = authorize!(kind, scope, request)
           approval = grant.is_a?(Unasked) ? nil : grant
           unasked = grant if grant.is_a?(Unasked)
@@ -1196,6 +1220,41 @@ module Nabu
         # the crawl's card records (default: who is calling) — a crawl a
         # transfer paused and restarts keeps its own card's starter.
         def start_crawl(entry, approval: nil, started_by: nil)
+          adapter, canonical = crawl_adapter!(entry)
+          fit!(approval, price: crawl_price(entry.slug), kind: "crawl", scope: entry.slug) if approval
+          engines = adapter.respond_to?(:paced_crawls) ? adapter.paced_crawls(canonical) : {}
+          refuse_listless!(entry.slug, adapter, engines)
+          trickle = @trickle.call(entry.slug)
+          trickle.start!(engines: engines, approval: approval&.id, started_by: started_by || @started_by)
+        rescue Trickle::Refused => e
+          raise Refused, e.message
+        end
+
+        # The loop's crawl start is rehearsed up to its first request
+        # BEFORE it is priced, so no request is ever filed for a crawl that
+        # could not start and a read is priced from its own list: the
+        # declared refusals (suspended, parked, no list and no way to
+        # fetch one) are raised here, and a source holding no list whose
+        # adapter can fetch one (PacedCrawl.seeds_census?) fetches it now
+        # — the same list fetch the runner makes before its first slice,
+        # under the source's FetchLock. A held list is left as it is.
+        def rehearse_crawl!(entry)
+          adapter, canonical = crawl_adapter!(entry)
+          engines = adapter.respond_to?(:paced_crawls) ? adapter.paced_crawls(canonical) : {}
+          return if engines.empty? || !engines.values.all?(&:universe_empty?)
+
+          refuse_listless!(entry.slug, adapter, engines)
+          note = FetchLock.hold(canonical_dir: @config.canonical_dir, slug: entry.slug) do
+            adapter.ensure_crawl_census!(canonical, progress: nil)
+          end
+          @out.puts("#{entry.slug}: crawl list fetched — #{note || 'already held'}")
+        rescue FetchLock::AlreadyHeld, Nabu::FetchError => e
+          raise Refused, "#{entry.slug}: the crawl cannot start — its list could not be fetched: #{e.message}"
+        end
+
+        # The crawl's adapter and tree, its declared suspension or parking
+        # refused before anything is built.
+        def crawl_adapter!(entry)
           adapter = entry.build_adapter
           reason = PacedCrawl.suspension(adapter.class)
           raise Refused, "#{entry.slug} is #{PacedCrawl.suspension_note(reason)}" if reason
@@ -1203,14 +1262,7 @@ module Nabu
           parked = PacedCrawl.parking(adapter.class)
           raise Refused, "#{entry.slug} is #{PacedCrawl.parked_note(parked)}" if parked
 
-          fit!(approval, price: crawl_price(entry.slug), kind: "crawl", scope: entry.slug) if approval
-          canonical = File.join(@config.canonical_dir, entry.slug)
-          engines = adapter.respond_to?(:paced_crawls) ? adapter.paced_crawls(canonical) : {}
-          refuse_listless!(entry.slug, adapter, engines)
-          trickle = @trickle.call(entry.slug)
-          trickle.start!(engines: engines, approval: approval&.id, started_by: started_by || @started_by)
-        rescue Trickle::Refused => e
-          raise Refused, e.message
+          [adapter, File.join(@config.canonical_dir, entry.slug)]
         end
 
         # A crawl needs a list to walk: a source holding none (every lane's

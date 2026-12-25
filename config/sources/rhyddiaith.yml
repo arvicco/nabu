@@ -1,0 +1,23 @@
+rhyddiaith:
+  adapter: Nabu::Adapters::Rhyddiaith
+  adopted: "2026-12-25"
+  # celtic: the Middle Welsh prose manuscripts, line by line.
+  axes: [celtic]
+  wired: false   # awaiting the paced read: 10,709 GETs 10 s apart (the robots crawl delay),
+                 # about 30 hours, ~180 MB, one hour (360 requests) per slice. EXPECT at the end
+                 # 56 documents, 0 errored, 1 skipped by rule (Jesus119, the twin of llyfr-ancr);
+                 # eyeball nabu show urn:nabu:rhyddiaith:Pen16i:5r:1, probe nabu search
+                 # "orchymyn y brenhin" (Pen47i 1:1), then flip.
+  # Welsh Prose 1300–1425 (Rhyddiaith Gymraeg 1300–1425; Luft, Thomas and
+  # Smith, School of Welsh, Cardiff University, 2013): diplomatic
+  # transcriptions keyed by hand of 57 manuscript units (54 manuscripts,
+  # three in parts), 2,802,992 words on 10,881 pages, c.1275–c.1450 — law,
+  # chronicles, tales and romances, religious, medical and bardic prose.
+  # Document = manuscript (urn:nabu:rhyddiaith:<id>), passage = one
+  # manuscript line with page, column and line (…:<id>:5ra:3). Project
+  # page: duplication "not permitted except that data may be duplicated for
+  # non-commercial research and educational purposes in print form" →
+  # research_private (taken for private research, owner ruling 2026-12-24).
+  # Dated by Daniel Huws's band per manuscript; language wlm.
+  sync_policy: manual
+  index_policy: deferred   # ~340k line passages arriving a slice at a time: the index runs once per wave

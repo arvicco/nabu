@@ -2,6 +2,8 @@
 
 require_relative "../normalize"
 require_relative "../adapters/pali_lemma_layer"
+require_relative "dpd_form_layer"
+require_relative "gretil_lemma_projection"
 
 module Nabu
   module Store
@@ -35,7 +37,9 @@ module Nabu
       # lies on, their urn prefix and language. Explicit, the LemmaKeys
       # pattern — a second layer is a deliberate registration.
       REGISTRY = {
-        "pali-canon-lemmas" => { target: "suttacentral", language: "pli" }
+        "pali-canon-lemmas" => { target: "suttacentral", language: "pli" },
+        "dpd" => { target: "tipitaka-lk", language: "pli", projection: "DpdFormLayer" },
+        "gretil-lemmas" => { target: "gretil", language: "san-Latn", projection: GretilLemmaProjection }
       }.freeze
 
       Layer = Data.define(:slug, :target, :language, :dir)
@@ -101,7 +105,22 @@ module Nabu
           next if source_id.nil? || target_id.nil?
 
           progress&.stage("lemma layer: #{layer.slug} on #{layer.target}")
-          results[layer.slug] = apply_layer!(catalog, fulltext, layer, source_id, target_id, ids)
+          # A registry row may name its own projection (one file each): by
+          # constant name, answering apply!(catalog:, fulltext:, layer:, …),
+          # or as the module itself, answering apply_layer!(…). Else the
+          # Pāli one below.
+          projection = REGISTRY.fetch(layer.slug)[:projection]
+          results[layer.slug] =
+            case projection
+            when String
+              Store.const_get(projection).apply!(catalog: catalog, fulltext: fulltext, layer: layer,
+                                                 source_id: source_id, target_id: target_id, ids: ids,
+                                                 progress: progress)
+            when nil
+              apply_layer!(catalog, fulltext, layer, source_id, target_id, ids)
+            else
+              projection.apply_layer!(catalog, fulltext, layer, source_id, target_id, ids)
+            end
         end
       end
 
@@ -128,7 +147,7 @@ module Nabu
         counts = Hash.new(0)
         pending = []
         # One fold per distinct headword (153,715 of them over 2.85M tokens).
-        fold = Hash.new { |memo, lemma| memo[lemma] = Normalize.search_form(lemma, language: layer.language) }
+        fold = Hash.new { |memo, lemma| memo[lemma] = LemmaKeys.fold(lemma, language: layer.language) }
         reader.each_segment do |segment|
           passage = held[segment.id] or next
           alignment = reader.align(segment, passage.fetch(:text), gold_items: {})

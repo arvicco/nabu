@@ -300,8 +300,11 @@ class LemmaEnrichTest < Minitest::Test
   # The shelved syc lane projects through the unchanged silver indexer:
   # one row per (passage, folded lemma), the ambiguous candidates each a
   # row, a lemma-less token none — and a lane-scoped view leaves the other
-  # lanes' records alone.
+  # lanes' records alone. Every row names SEDRA as the source that
+  # asserted it, so it reads as SEDRA's nc, never as the passage's own.
   def test_the_syc_lane_projects_into_silver_passage_lemmas
+    sedra = Nabu::Store::Source.create(slug: "sedra", name: "SEDRA", adapter_class: "TestAdapter",
+                                       license_class: "nc")
     verse = make_passage(urn: "urn:d:1:1", text: "ܡܢ ܒܢܝ ܘܢܕܘܪܘ", sequence: 0, language: "syc")
     make_passage(urn: "urn:d:1:2", text: "verba", sequence: 1)
     Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
@@ -314,5 +317,114 @@ class LemmaEnrichTest < Minitest::Test
     rows = @fulltext[Nabu::Store::Indexer::LEMMA_TABLE].where(tier: "silver").all
     assert_equal [verse.id], rows.map { |r| r[:passage_id] }.uniq
     assert_equal %w[ܒܢܝ ܒܪܐ ܡܢ], rows.map { |r| r[:lemma_raw] }.sort
+    assert_equal [sedra.id], rows.map { |r| r[:layer_source_id] }.uniq
+  end
+
+  # -- the Classical Tibetan lane: ACTib's tags through the anchor map ------
+
+  ACTIB_FIXTURE = File.expand_path("fixtures/actib-layer", __dir__)
+
+  # A canonical/-shaped root over the fixture's three trees.
+  def actib_canonical
+    root = File.join(@tmpdir, "canonical")
+    FileUtils.mkdir_p(File.join(root, "nabu-data"))
+    FileUtils.ln_s(File.join(ACTIB_FIXTURE, "actib"), File.join(root, "actib"))
+    FileUtils.ln_s(File.join(ACTIB_FIXTURE, "classical-tibetan"), File.join(root, "classical-tibetan"))
+    FileUtils.ln_s(File.join(ACTIB_FIXTURE, "nabu-data", "xct"), File.join(root, "nabu-data", "xct"))
+    root
+  end
+
+  def xct_enricher(**)
+    Nabu::LemmaEnrich.new(
+      catalog: @catalog, fulltext: @fulltext, shelf: @shelf, language: "xct",
+      worker_argv: Nabu::LemmaEnrich.worker_argv(language: "xct", canonical_dir: actib_canonical), **
+    )
+  end
+
+  # The fixture's held Kangyur passages (urn → text), as a derge-kangyur
+  # document, plus one xct passage of another source the lane must not read.
+  def kangyur_passages
+    kangyur = Nabu::Store::Source.create(slug: "derge-kangyur", name: "Derge Kangyur",
+                                         adapter_class: "TestAdapter", license_class: "open")
+    doc = Nabu::Store::Document.create(source_id: kangyur.id, urn: "urn:nabu:derge-kangyur:toh1-1", title: "t",
+                                       language: "xct", content_sha256: "x", revision: 1, withdrawn: false)
+    rows = File.readlines(File.join(ACTIB_FIXTURE, "passages.tsv"), chomp: true).each_with_index.map do |line, i|
+      urn, text = line.split("\t", 2)
+      Nabu::Store::Passage.create(document_id: doc.id, urn: urn, sequence: i, language: "xct", text: text,
+                                  text_normalized: text, content_sha_raw: "x", revision: 1, annotations_json: "{}")
+    end
+    make_passage(urn: "urn:d:1:1", text: "བོད་སྐད་དུ།", sequence: 0, language: "xct",
+                 annotations: { "tokens" => [{ "form" => "བོད་", "lemma" => "བོད་" }] })
+    rows
+  end
+
+  def xct_records
+    records = []
+    @shelf.each_record(language: "xct") { |r| records << r }
+    records
+  end
+
+  def test_tibetan_aliases_resolve_to_the_xct_lane
+    assert_equal "xct", Nabu::LemmaEnrich.resolve_language("tibetan")
+    assert_equal "xct", Nabu::LemmaEnrich.resolve_language("xct")
+  end
+
+  def test_the_xct_worker_is_the_actib_script_over_three_held_trees
+    argv = Nabu::LemmaEnrich.worker_argv(language: "xct", canonical_dir: "/c")
+    assert_equal [RbConfig.ruby, Nabu::LemmaEnrich::ACTIB_WORKER,
+                  "--actib-dir", "/c/actib", "--anchors-dir", "/c/nabu-data/xct/actib-anchors/anchors",
+                  "--lexicon-dir", "/c/classical-tibetan"], argv
+  end
+
+  def test_the_xct_census_counts_the_kangyur_only
+    kangyur_passages
+    Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+    census = xct_enricher.census
+    assert_equal 14, census.total, "the other source's xct passage is not the lane's"
+    assert_equal 0, census.covered, "nor are its lemma rows"
+    assert_equal 14, census.uncovered
+    assert_in_delta 14 / Nabu::LemmaEnrich.rate("xct"), census.eta_seconds, 1e-9
+  end
+
+  def test_the_xct_run_shelves_joined_passages_and_counts_the_rest
+    kangyur_passages
+    Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+
+    result = xct_enricher(batch_size: 5).run!
+    assert_equal 13, result.processed
+    assert_equal({ "parity" => 1 }, result.unjoined, "the anchor map's near row lands nothing")
+    assert_equal 0, result.skipped_empty
+    assert_equal "actib", result.model
+    assert_equal "2.0", result.model_version
+    assert_equal "xct:soas-tags+form-tag-lookup", result.package
+    records = xct_records
+    assert_equal 13, records.size
+    refute_includes records.map(&:urn), "urn:nabu:derge-kangyur:toh1-1:2b.1"
+    first = records.first
+    assert_equal "derge-kangyur", first.source
+    assert_equal "attribution", first.license_class, "ACTib and the lookup tables are CC BY"
+    assert_includes first.tokens, ["རྒྱ་གར་", "རྒྱ་གར", "n.prop"]
+  end
+
+  # The ACTib records carry ACTib's class (attribution), stricter than the
+  # open Kangyur's, so every row names the held actib source as the one
+  # that asserted it — the same mechanism as the SEDRA lane.
+  def test_the_xct_lane_projects_lemmas_without_a_final_tsheg
+    actib = Nabu::Store::Source.create(slug: "actib", name: "ACTib", adapter_class: "TestAdapter",
+                                       license_class: "attribution")
+    rows = kangyur_passages
+    Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+    xct_enricher.run!
+
+    result = Nabu::Store::SilverLemmaIndexer.apply!(catalog: @catalog, fulltext: @fulltext, shelf: @shelf.lane("xct"))
+    assert_equal 13, result.passages_indexed
+    assert_equal 0, result.skipped_licence
+    lemmas = @fulltext[Nabu::Store::Indexer::LEMMA_TABLE].where(passage_id: rows.first.id).select_map(:lemma_raw)
+    assert_includes lemmas, "རྒྱ་གར"
+    assert_includes lemmas, "དུ་√case"
+    refute(lemmas.any? { |lemma| lemma.end_with?("་") })
+    silver = @fulltext[Nabu::Store::Indexer::LEMMA_TABLE].where(tier: "silver", language: "xct")
+    layer_ids = silver.distinct.select_map(:layer_source_id)
+    assert_equal [actib.id], layer_ids
   end
 end

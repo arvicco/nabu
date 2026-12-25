@@ -60,10 +60,13 @@ Refusals (nothing is started; the command exits nonzero):
   cannot fetch one at crawl start …` — the source's list of ids (its
   census, index or manual-drop list) was never fetched and its adapter
   has no way to fetch it at crawl start; `bin/nabu sync <slug>` (or the
-  manual drop) brings it. A source whose list only its sync fetches but
-  whose adapter declares the crawl-list hook (arak29-bible,
-  nrich-geumseokmun) is NOT refused: the runner fetches the list before
-  its first slice (a `SEED` line in the log says what it fetched).
+  manual drop) brings it. Every paced source but e-rara (whose list is
+  the owner's manual drop) declares the crawl-list hook, so a crawl of a
+  never-synced source is NOT refused: the runner fetches the list before
+  its first slice (a `SEED` line in the log says what it fetched). A
+  start by the loop fetches it earlier, before the crawl is priced (one
+  line, `SLUG: crawl list fetched — …`), so the read is priced from its
+  own list and no run request is filed for a crawl that cannot start.
 - `a trickle of wellcome is already running (pid N) …` — one trickle per
   source; stop it first.
 - `a sync or rail step is fetching wellcome …` — a sync or rail step of

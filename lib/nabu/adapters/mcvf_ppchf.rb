@@ -109,10 +109,15 @@ module Nabu
     #   best estimate)", the corpus's own uniform claim per text — as a
     #   :structured envelope, class composition ("116x" → 1160–1169). The
     #   record's Date of composition and Date of manuscript prose ride
-    #   verbatim (date_composition, date_manuscript). Declared coarse: the
-    #   Valois letters (1573–1596 by the record) carry per-letter dates and
-    #   places only as date_content CODE leaves inside the trees, read
-    #   verbatim in the code lane, not mined to the passage.
+    #   verbatim (date_composition, date_manuscript). The Valois letters
+    #   (1573–1596 by the record) carry each letter's own date, place and
+    #   addressee in marker blocks before it (date_content /
+    #   addressee_content, 132 letters): mined onto the letter's OPENING
+    #   passage as letter_date {not_before, not_after, raw} (the years the
+    #   marker names; "[l581,…]", upstream's slip for a year, stays raw
+    #   only), letter_place (the marker's last segment when it names a
+    #   place) and letter_addressee, and projected at passage grain
+    #   (TimelineBuilder::PassageDates, axis source mcvf-ppchf-letters).
     # - Lect: the code of the registry band the file-name date falls in —
     #   fro to 1399, frm 1400–1599, fr from 1600 (nabu-lects: fro [842,
     #   1400], frm [1400, 1600], the ISO/MARC reference bands). The French
@@ -250,17 +255,62 @@ module Nabu
         match = STEM.match(meta.fetch("stem"))
         record = meta["record"] || {}
         metadata = document_metadata(meta.fetch("file"), match, record)
+        letters = letter_markers(document_ref.path)
         PennPsdParser.new.parse(
           document_ref.path, urn: document_ref.id, language: self.class.language_for(metadata["date"]["not_before"]),
-                             title: title_for(record, match), conventions: :ppchf, metadata: metadata
+                             title: title_for(record, match), conventions: :ppchf, metadata: metadata,
+                             annotate: (->(id) { letters.fetch(id, {}) } unless letters.empty?)
         )
       end
+
+      # A letter's date marker (date_content, verbatim) → [not_before,
+      # not_after, place, raw]: the years it names (none read → nil
+      # bounds), its last comma segment when that names a place (an
+      # upper-case word that is no date; a trailing letter numeral such as
+      # "_I" dropped), the marker with Penn's "_" read as a space.
+      def self.letter_date(value)
+        raw = value.tr("_", " ").strip
+        years = raw.scan(/(?<![\p{L}\d])1\d{3}(?!\d)/).map(&:to_i)
+        place = raw.delete("[]").split(",").drop(1).last.to_s.strip.sub(/\s+[IVX]+\z/, "")
+        place = nil unless place.match?(/\A\p{Lu}/) && !place.match?(/\d/)
+        [years.min, years.max, place, raw]
+      end
+
+      DATE_MARKER = /<date_content="([^"]*)"/
+      ADDRESSEE_MARKER = /<addressee_content="([^"]*)"/
+      TREE_ID = /\(ID ([^)\s]+)\)/
 
       def fetch(workdir, progress: nil, force: false)
         git_fetch!(repo_url: repo_url, workdir: workdir, progress: progress, force: force, sparse: SPARSE_PATHS)
       end
 
       private
+
+      # verbatim tree ID → the letter annotations of the first tree after
+      # each date marker ({} for a file without letters — every text but
+      # the Valois letters).
+      def letter_markers(path)
+        text = SourceRead.utf8_file(path, label: SLUG)
+        return {} unless text.include?("date_content")
+
+        pending = nil
+        text.each_line.with_object({}) do |line, out|
+          if (date = line[DATE_MARKER, 1])
+            pending = letter_annotations(date)
+          elsif pending && (addressee = line[ADDRESSEE_MARKER, 1])
+            pending["letter_addressee"] = addressee.tr("_", " ").strip
+          elsif pending && (id = line[TREE_ID, 1])
+            out[id] = pending
+            pending = nil
+          end
+        end
+      end
+
+      def letter_annotations(value)
+        low, high, place, raw = self.class.letter_date(value)
+        { "letter_date" => { "not_before" => low, "not_after" => high, "raw" => raw }.compact,
+          "letter_place" => place }.compact
+      end
 
       # Seam for tests (the house local-git pattern).
       def repo_url = REPO_URL

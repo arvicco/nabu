@@ -23,7 +23,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these eight answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
 | `betamasaheft-manuscripts` | texts | attribution | wired · manual | 20,553 docs / 23,494 passages |
 | `betamasaheft-works` | texts | attribution | wired · auto | 3,825 docs / 66,940 passages |
@@ -34,7 +34,7 @@ A source wears every desk it serves — these eight answer this desk. Holdings a
 | `wiktionary-gez` | dictionary | attribution | wired · manual | 527 entries |
 | `wiktionary-xsa` | dictionary | attribution | wired · manual | 321 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `gez` 43,214 · `syc` 8,200 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `xsa` 321 · `tir` 8 · `ota-Syrc` 6 · `ota` 4 · `tig` 2 … and 2 more (`nabu axis ethiopic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `gez` 43,214 · `syc` 8,200 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `xsa` 321 · `tir` 8 · `ota-Syrc` 6 · `ota` 4 · `tig` 2 … and 2 more (`nabu axis ethiopic` lists all).
 
 ## The desk's instruments
 

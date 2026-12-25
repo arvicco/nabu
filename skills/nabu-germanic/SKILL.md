@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: germanic
   origin: generated
-  sources: "adl aspr blbooks bokselskap bosworth-toller clark-hall cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc doec dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fritzner fsv-lexica grand-tour hab-edoc helipad helsinki ibsen-skrifter icepahc ipchg iswoc kalkar leme lnb-newspapers luebben-walther mayhew-skeat med-headwords memo menota menotec mhdbdb nb-no nysvenska oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus sdhk sks stationers-register statutes-realm ud wellcome wiktionary-ang wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-goh wiktionary-got wiktionary-non wiktionary-odt wiktionary-ofs wiktionary-osx wiktionary-sco wulfila ycoe ycoep zoega"
+  sources: "adl aspr blbooks bokselskap bosworth-toller clark-hall cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc doec dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fritzner fsv-lexica grand-tour hab-edoc helipad helsinki ibsen-skrifter icepahc ipchg iswoc kalkar koenigsfelden leme lnb-newspapers luebben-walther mayhew-skeat med-headwords memo menota menotec mhdbdb nb-no nysvenska oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus sdhk sks stationers-register statutes-realm transcriboquest-2025 ud wellcome wiktionary-ang wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-goh wiktionary-got wiktionary-non wiktionary-odt wiktionary-ofs wiktionary-osx wiktionary-sco wulfila ycoe ycoep zoega"
 ---
 
 # The Germanicist — the `germanic` desk
@@ -56,6 +56,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `ipchg` | IPCHG — Indiana Parsed Corpus of Historical (High) German | attribution |
 | `iswoc` | ISWOC Treebank — Old English texts | nc |
 | `kalkar` | Kalkar, Ordbog til det ældre danske Sprog (1881–1918) — stscoundrel OCR edition | attribution |
+| `koenigsfelden` | Königsfelden — charters and cartularies of the abbey and bailiwick, 1270–1659 (PAGE ground truth) | attribution |
 | `leme` | LEME — Lexicons of Early Modern English (University of Toronto), the LEME-XML texts on TSpace | attribution |
 | `lnb-newspapers` | Baltic German newspapers of Riga and Libau, 1802–1939 (National Library of Latvia) | attribution |
 | `luebben-walther` | Lübben & Walther — Mittelniederdeutsches Handwörterbuch (1888), Project Gutenberg | open |
@@ -84,6 +85,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `sks` | Søren Kierkegaards Skrifter — Kierkegaard's writings in the SKS edition (TEI) | open |
 | `stationers-register` | Stationers' Register Online — the copy entries of Registers A–D, 1557–1640 | attribution |
 | `statutes-realm` | Statutes of the Realm, vols 5–7 (1625–1701; Raithby, via British History Online) | open |
+| `transcriboquest-2025` | TranscriboQuest 2025 — medieval vernacular religious manuscripts, 11th–15th c. | attribution |
 | `ud` | Universal Dependencies treebanks | nc |
 | `wellcome` | Wellcome Collection — digitised printed books, OCR full text (pre-1800 cone) | open |
 | `wiktionary-ang` | Wiktionary Old English — kaikki.org machine-readable extract | attribution |

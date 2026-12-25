@@ -152,6 +152,17 @@ module Nabu
         { MANUSCRIPT_CRAWL.name => manuscript_crawl(workdir, progress: progress) }
       end
 
+      # The crawl-list hook (PacedCrawl.seeds_census?): a crawl started on
+      # a never-synced tree fetches the ceremony listings (one GET per ceremony) first; a held list is left to
+      # the syncs. The list's note, or nil when it was held.
+      def ensure_crawl_census!(workdir, progress: nil)
+        return nil if File.file?(listing_path(workdir))
+
+        FileUtils.mkdir_p(workdir)
+        write_listing!(workdir, walk_listings!(progress))
+        "listing: #{held_listing_ids(workdir).size} id(s)"
+      end
+
       # The manuscripts lane: the held listing's ids in listing order, held
       # = manuscripts/<type>/<number>.xml, one paced GET per id.
       def manuscript_crawl(workdir, progress: nil)

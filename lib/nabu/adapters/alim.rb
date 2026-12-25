@@ -44,8 +44,12 @@ module Nabu
     # each named in TWINS with the held urn; the overlap census of
     # 2026-12-24 (titles and authors of all 785 works against every held
     # Latin title, author-checked on each candidate) found 30, and no
-    # charter collection is held. EXPECTED FIRST SYNC: 7,439 records →
-    # 7,409 documents (755 works + 6,654 charters), 30 skipped by rule.
+    # charter collection is held. Skipped by rule too: the records upstream
+    # serves WITHOUT TEXT (a work with no html_content_t, a charter whose
+    # text_content_t is only whitespace) — 4 in the tree of 2026-12-24
+    # (AgoraBook_13317, 12619, 20801, 9330), which the first sync
+    # quarantined. RECONCILED: 7,439 records → 7,405 documents (754 works +
+    # 6,651 charters), 34 skipped by rule (30 twins, 4 without text).
     #
     # == Passages
     #
@@ -88,6 +92,7 @@ module Nabu
         Nabu::AlimFetch::Grain.new(name: "charters", filter: "isdocument_b:true",
                                    fields: META_FIELDS + %w[text_content_t], rows: 200)
       ].freeze
+      TEXT_FIELDS = { "works" => "html_content_t", "charters" => "text_content_t" }.freeze
 
       CHARTER_GENRE = "Fonti documentarie"
       NO_AUTHOR = /\Aanonim[oiu]s?\z/i
@@ -160,9 +165,10 @@ module Nabu
       end
 
       def discover(workdir)
+        textless = textless_ids(workdir)
         record_paths(workdir).filter_map do |grain, path|
           id = File.basename(path, ".json")
-          next if TWINS.key?(id)
+          next if TWINS.key?(id) || textless.include?(id)
 
           Nabu::DocumentRef.new(source_id: SLUG, id: "#{URN_PREFIX}#{id.delete_prefix('AgoraBook_')}",
                                 path: path, metadata: { "grain" => grain })
@@ -171,8 +177,11 @@ module Nabu
 
       def discovery_skips(workdir)
         twins = record_paths(workdir).map { |_, path| File.basename(path, ".json") }.select { TWINS.key?(_1) }
-        notes = twins.map { |id| "#{id}: twin of the held #{TWINS[id]}" }
-        Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: twins.size, unrecognized: 0, notes: notes)
+        textless = textless_ids(workdir)
+        notes = twins.map { |id| "#{id}: twin of the held #{TWINS[id]}" } +
+                textless.map { |id| "#{id}: upstream serves the record without text" }
+        Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: twins.size + textless.size, unrecognized: 0,
+                                          notes: notes)
       end
 
       def parse(document_ref)
@@ -256,6 +265,19 @@ module Nabu
           Dir.glob(File.join(workdir, Nabu::AlimFetch::RECORDS_DIR, grain.name, "*.json")).map do |path|
             [grain.name, path]
           end
+        end
+      end
+
+      # The record ids (twins aside) upstream serves with no text in the
+      # grain's text field — a work without html_content_t, a charter whose
+      # text_content_t is only whitespace. Read once per workdir (the whole
+      # tree parses in well under a second).
+      def textless_ids(workdir)
+        (@textless ||= {})[workdir.to_s] ||= record_paths(workdir).filter_map do |grain, path|
+          id = File.basename(path, ".json")
+          next if TWINS.key?(id)
+
+          id if read(path)[TEXT_FIELDS.fetch(grain)].to_s.strip.empty?
         end
       end
 

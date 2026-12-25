@@ -1,0 +1,170 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md:
+# every file is a whole, byte-identical member of one of the Zenodo record's
+# zips — not re-fetchable by a plain GET. The dot-file specimen
+# (tei/__MACOSX/all_teis/._U-17_0002.xml, the rejected archive-debris grain)
+# is not listed: the sentinel's file walk does not see dot-files.
+source: koenigsfelden
+adapter_test:
+retrieved: "2026-12-25"
+files:
+  - path: "kbs/export_job_2002126/19082/AA_0428/metadata.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "kbs/export_job_2002126/19082/AA_0428/page/saa-0428_122v.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "kbs/export_job_2002126/log.txt"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "kbs/export_job_2002127/135688/AA_0428a/metadata.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "kbs/export_job_2002127/135688/AA_0428a/page/saa-AA0428a_032.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "tei/all_teis/AA_0428_0102a.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "tei/all_teis/AA_0428a_0461.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "tei/all_teis/AA_0428a_L_0032.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "tei/all_teis/U-17_0002.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "tei/all_teis/U-17_0009.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "tei/all_teis/U-17_0409.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "tei/all_teis/U-17_0778.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001798/18747/u-17_0002/metadata.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001798/18747/u-17_0002/mets.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001798/18747/u-17_0002/page/U-17_0002_r.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001798/18747/u-17_0002/page/U-17_0002_v.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001798/log.txt"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001806/19417/u-17_0009/metadata.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001806/19417/u-17_0009/mets.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001806/19417/u-17_0009/page/U-17_0009_r.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001806/19417/u-17_0009/page/U-17_0009_v.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001806/36936/u-17_0409/metadata.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001806/36936/u-17_0409/page/U-17_0409_r.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001806/36936/u-17_0409/page/U-17_0409_v.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001814/25395/u-17_0679/page/U-17_0679_v.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001821/115041/TRAINING_TESTSET_Fricker_M3+/metadata.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001830/36277/u-17_0778/metadata.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001830/36277/u-17_0778/mets.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001830/36277/u-17_0778/page/U-17_0778_r.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001830/36277/u-17_0778/page/U-17_0778_v.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001833/36936/u-17_0409/page/U-17_0409_r.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none
+  - path: "u17/export_job_2001833/37077/u-17_0409/page/U-17_0409_r.xml"
+    refetchable: false
+    reason: a member of a Zenodo zip (10.5281/zenodo.5179361) — re-cut per README
+    whole: true
+    trim: none

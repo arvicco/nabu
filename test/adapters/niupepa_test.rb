@@ -205,6 +205,22 @@ class NiupepaTest < Minitest::Test
 
   # --- fetch (WebMock, no network) -----------------------------------------------
 
+  # A crawl of a never-synced tree fetches its own list (the series page
+  # and its listings, no issue), so a crawl start never needs a sync first.
+  def test_the_crawl_list_hook_fetches_the_census_once
+    Dir.mktmpdir do |dir|
+      stub_census
+      crawler = adapter
+      assert Nabu::PacedCrawl.seeds_census?(crawler)
+      assert crawler.paced_crawls(dir).values.all?(&:universe_empty?)
+      assert_match(/\Acensus 4 series .* — 5 census GET\(s\)\z/, crawler.ensure_crawl_census!(dir))
+      refute crawler.paced_crawls(dir).values.any?(&:universe_empty?)
+      assert_nil crawler.ensure_crawl_census!(dir), "a held list is not fetched again"
+      assert_requested :get, "#{BASE}/browse/CL1", times: 1
+      refute Dir.exist?(File.join(dir, "issues")), "the hook fetches no issue"
+    end
+  end
+
   def test_fetch_censuses_then_crawls_one_slice_and_ledgers_the_refusals
     Dir.mktmpdir do |dir|
       stub_census

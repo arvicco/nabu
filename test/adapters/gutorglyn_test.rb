@@ -141,6 +141,23 @@ class GutorglynTest < Minitest::Test
     end
   end
 
+  # A crawl of a never-synced tree fetches its own list (one GET), so a
+  # crawl start never needs a sync first.
+  def test_the_crawl_list_hook_fetches_the_title_list_once
+    stub_request(:get, Nabu::Adapters::Gutorglyn::TITLE_LIST_URL)
+      .to_return(status: 200, body: File.read(File.join(FIXTURES, "map", "title-list.html")))
+    Dir.mktmpdir do |dir|
+      crawler = adapter(delay: 0)
+      assert Nabu::PacedCrawl.seeds_census?(crawler)
+      assert crawler.paced_crawls(dir).values.all?(&:universe_empty?)
+      assert_equal "title list: 135 poem(s)", crawler.ensure_crawl_census!(dir)
+      refute crawler.paced_crawls(dir).values.any?(&:universe_empty?)
+      assert_nil crawler.ensure_crawl_census!(dir), "a held list is not fetched again"
+      assert_requested :get, Nabu::Adapters::Gutorglyn::TITLE_LIST_URL, times: 1
+      refute Dir.exist?(File.join(dir, "poems")), "the hook fetches no poem"
+    end
+  end
+
   def test_the_schedule_is_declared
     schedule = Nabu::Adapters::Gutorglyn::POEM_CRAWL.schedule
     assert_equal :per_phase, schedule.cadence

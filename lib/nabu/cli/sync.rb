@@ -601,9 +601,26 @@ module Nabu
         return unless entry&.source?
         return if enabled.include?(entry.slug)
 
-        raise Thor::Error,
-              "#{entry.slug} is not enabled on this box — enable it first: nabu enable #{entry.slug} " \
-              "(or re-derive already-synced data with nabu sync #{entry.slug} --parse-only)"
+        raise Thor::Error, not_enabled_message(entry)
+      end
+
+      # The refusal names the enable step; for a grant-gated source it also
+      # says where the grant terms come — read and followed as printed by
+      # test/grant_instruction_test.rb.
+      def not_enabled_message(entry)
+        slug = entry.slug
+        line = "#{slug} is not enabled on this box — enable it first: nabu enable #{slug}"
+        return "#{line} (or re-derive already-synced data with nabu sync #{slug} --parse-only)" \
+          unless entry.grant_required?
+
+        "#{line}\n  #{slug} is grant-gated: " +
+          if entry.blocked?
+            "`nabu enable #{slug}` on a terminal shows its grant terms and asks you to type " \
+              "`#{Nabu::GrantGate::TYPED_WORD}`; then `nabu sync #{slug}`."
+          else
+            "after `nabu enable #{slug}`, `nabu sync #{slug}` on a terminal shows its grant terms " \
+              "and asks you to type `#{Nabu::GrantGate::TYPED_WORD}`."
+          end
       end
 
       # sync <axis> / --axis a,b: expand each named axis to its members and
@@ -722,6 +739,25 @@ module Nabu
         print_analyzed(outcome.analyzed)
         print_citation_coverage(entry, db)
         run_review_hook(outcome, db, ledger) if options[:review]
+        close_requests_done(entry, config_for_runner(runner))
+      end
+
+      # A sync that did what an answered run request describes closes the
+      # card (Ops::LongRuns.close_requests_done_by_sync), one line each; a
+      # box with no run requests reads nothing. Never fails the sync.
+      def close_requests_done(entry, config)
+        return unless entry&.source? && config.respond_to?(:local_dir)
+
+        require_relative "../ops/long_runs"
+        return unless Dir.exist?(Nabu::Ops::RunApprovals.dir(config.local_dir))
+
+        flags = %i[parse_only fetch_only].select { |flag| options[flag] }.map { |flag| " --#{flag.to_s.tr('_', '-')}" }
+        done = "bin/nabu sync #{entry.slug}#{flags.join} on #{Time.now.utc.strftime('%Y-%m-%d')}"
+        Nabu::Ops::LongRuns.close_requests_done_by_sync(
+          config: config, entry: entry, parse_only: options[:parse_only], fetch_only: options[:fetch_only], done: done
+        ).each { |card| say "run request #{card.name} closed: this sync did its job (#{card.kind} #{card.scope})" }
+      rescue Nabu::Error, SystemCallError => e
+        say "run requests not checked: #{e.message}", :yellow
       end
 
       # The fetch-grant gate (P42-r1) for an EXPLICIT `sync <slug>`. A grant-

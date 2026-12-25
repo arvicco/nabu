@@ -1135,6 +1135,21 @@ module Query
                    MF.features(geste("me", "PROper", "PERS.=1|NOMB.=s|GENRE=x|CAS=i"), source: "freem"))
     end
 
+    # CATTEX writes the plural persons as 4, 5, 6 (1st, 2nd, 3rd plural) —
+    # 3,835 tokens of the held FreEM gold files (cornMol, presto_gold,
+    # setaf). The code names the person; the number stays NOMB.'s, which on
+    # a possessive is the possessed noun's ("nostre" PERS.=4|NOMB.=s).
+    def test_freem_cattex_plural_persons_name_their_person
+      assert_equal({ "person" => "1", "number" => "plur", "case" => "nom" },
+                   MF.features(geste("nous", "PROper", "PERS.=4|NOMB.=p|GENRE=x|CAS=n"), source: "freem"))
+      assert_equal({ "person" => "1", "number" => "sing", "gender" => "masc" },
+                   MF.features(geste("nostre", "DETpos", "PERS.=4|NOMB.=s|GENRE=m"), source: "freem"))
+      assert_equal "2", MF.features(geste("vous", "PROper", "PERS.=5|NOMB.=p|GENRE=x|CAS=n"),
+                                    source: "freem")["person"]
+      assert_equal({ "person" => "3", "number" => "plur", "gender" => "masc" },
+                   MF.features(geste("leurs", "DETpos", "PERS.=6|NOMB.=p|GENRE=m"), source: "freem"))
+    end
+
     def test_geste_cattex_residue_decodes_nothing
       assert_empty MF.features(geste("et", "CONcoo", "MORPH=empty"), source: "geste")
       assert_empty MF.features(geste("belement", "ADVgen", "DEGRE=-"), source: "geste")

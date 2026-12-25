@@ -1,0 +1,74 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# LOCAL-TRIM PROVENANCE. Every file was copied from the held canonical/
+# trees the Classical Tibetan silver-lemma lane reads (actib, nabu-data,
+# classical-tibetan) or read from the live catalog (passages.tsv), so
+# every entry is refetchable: false.
+source: actib-layer
+adapter_test:
+retrieved: 2026-12-25
+files:
+  - path: actib/pos/UT4CZ5369-I1KG9127-0000.txt
+    refetchable: false
+    provenance: local-trim
+    reason: lines of one volume file inside the ACTib SegPOS zip, copied from the held tree
+    canonical: canonical/actib/pos/UT4CZ5369-I1KG9127-0000.txt
+    upstream: https://zenodo.org/records/3951503
+    copied: 2026-12-25
+    whole: false
+    trim: lines 1-60 of 18,618 (pages p1-p3 and the head of p4)
+  - path: actib/pos/UT4CZ5369-I1KG9131-0000.txt
+    refetchable: false
+    provenance: local-trim
+    reason: lines of one volume file inside the ACTib SegPOS zip, copied from the held tree
+    canonical: canonical/actib/pos/UT4CZ5369-I1KG9131-0000.txt
+    upstream: https://zenodo.org/records/3951503
+    copied: 2026-12-25
+    whole: false
+    trim: lines 634-667 of 18,967 (page p22 and the head of p23)
+  - path: nabu-data/xct/actib-anchors/anchors/I1KG9127.csv
+    refetchable: false
+    provenance: local-trim
+    reason: rows of Nabu's own published anchor map, copied from the held nabu-data clone
+    canonical: canonical/nabu-data/xct/actib-anchors/anchors/I1KG9127.csv
+    upstream: https://github.com/arvicco/nabu-data
+    copied: 2026-12-25
+    whole: false
+    trim: the header and the rows of the trimmed passages
+  - path: nabu-data/xct/actib-anchors/anchors/I1KG9131.csv
+    refetchable: false
+    provenance: local-trim
+    reason: rows of Nabu's own published anchor map, copied from the held nabu-data clone
+    canonical: canonical/nabu-data/xct/actib-anchors/anchors/I1KG9131.csv
+    upstream: https://github.com/arvicco/nabu-data
+    copied: 2026-12-25
+    whole: false
+    trim: the header and the rows of the trimmed passages
+  - path: classical-tibetan/archive/nonverbs-with-lemmas.txt
+    refetchable: false
+    provenance: local-trim
+    reason: copied from the held Classical Tibetan Corpus clone
+    canonical: canonical/classical-tibetan/archive/nonverbs-with-lemmas.txt
+    upstream: https://github.com/tibetan-nlp/classical-tibetan-corpus
+    copied: 2026-12-25
+    whole: true
+    trim: none
+  - path: classical-tibetan/archive/verbs-with-lemmas.txt
+    refetchable: false
+    provenance: local-trim
+    reason: copied from the held Classical Tibetan Corpus clone
+    canonical: canonical/classical-tibetan/archive/verbs-with-lemmas.txt
+    upstream: https://github.com/tibetan-nlp/classical-tibetan-corpus
+    copied: 2026-12-25
+    whole: false
+    trim: the 92 rows whose form and tag occur in the pos trims, of 75,624
+  - path: passages.tsv
+    refetchable: false
+    provenance: local-trim
+    reason: the 14 anchored derge-kangyur passages as the live catalog holds them (urn, text)
+    canonical: db/catalog.sqlite3
+    upstream: https://github.com/Esukhia/derge-kangyur
+    copied: 2026-12-25
+    whole: false
+    trim: toh1-1 1b.1-2b.1 and toh2 11b.6-11b.7

@@ -1,0 +1,133 @@
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>StAAG AA/0428a, fol. 32-33</title>
+        <respStmt>
+          <persName ref="mn">Michael Nadig</persName>
+          <resp key="transcript"></resp>
+        </respStmt>
+        <respStmt>
+          <persName ref="sste">Sabine Stettler</persName>
+          <resp key="transcript">Kollation</resp>
+        </respStmt>
+        <respStmt>
+          <persName ref="sste">Sabine Stettler</persName>
+          <resp key="tagging"></resp>
+        </respStmt>
+        <respStmt>
+          <persName ref=""></persName>
+          <resp key="tagging">Abschlusskollation</resp>
+        </respStmt>
+        <respStmt>
+          <persName ref=""></persName>
+          <resp key="">Qualitätskontrolle</resp>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <date type="electronic" when="2021-08-31"/>
+      </publicationStmt>
+      <seriesStmt>
+        <title>Editionsprojekt «Die Urkunden und Akten des Klosters und der Hofmeisterei Königsfelden (1300–1658)»</title>
+        <respStmt>
+          <persName>Prof. Dr. Simon Teuscher</persName>
+          <resp>Editor</resp>
+        </respStmt>
+      </seriesStmt>
+      <sourceDesc>
+        <listWit>
+          <witness>
+            <msDesc>
+              <msIdentifier>
+                <idno n="0032">StAAG AA/0428a, fol. 32-33</idno>
+                <altIdentifier>
+                  <idno type="short">StAAG AA/0428a 32-33</idno>
+                </altIdentifier>
+              </msIdentifier>
+              <msContents>
+                <summary source="Editionsprojekt">Heinrich Vinsler, anstelle der Herzogen von Österreich zu Gericht, beurkundet, dass Johannes Effinger einen Zins ab Johannes Tûgis Haus in Brugg an Gertrud und Ulrich, ihr Sohn, verkauft hat.</summary>
+                <msItem>
+                  <filiation type="current">Abschrift aus Kopialbuch Ia, <idno xml:id="aa_0428a">StAAG AA/0428a, fol. 32-33</idno></filiation>
+                  <textLang>Frühneuhochdeutsch</textLang>
+                </msItem>
+              </msContents>
+              <physDesc>
+                <objectDesc>
+                  <supportDesc>
+                    <support>
+                      <material>Papier</material>
+                    </support>
+                    <extent>
+                      <dimensions type="leaves">
+                        <width unit="cm" quantity="23"/>
+                        <height unit="cm" quantity="29"/>
+                      </dimensions>
+                    </extent>
+                    <condition/>
+                  </supportDesc>
+                </objectDesc>
+              </physDesc>
+              <history>
+                <origin>
+                  <origDate calendar="Julian" when="1365-03-13">13. März 1365</origDate>
+                  <origPlace ref=""></origPlace>
+                </origin>
+              </history>
+              <additional>
+                <listBibl>
+                  <head/>
+                  <bibl/>
+                </listBibl>
+              </additional>
+            </msDesc>
+          </witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <classDecl>
+        <taxonomy/>
+      </classDecl>
+      <editorialDecl>Das Dokument wurde nach Transkriptions- und Auszeichnungsrichtlinien in Anlehnung an die Vorschriften der <ref target="https://www.ssrq-sds-fds.ch/wiki/">Schweizerischen Rechtsquellenstiftung</ref> bearbeitet. Abweichungen wurden dokumentiert.</editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <textClass>
+        <keywords>
+          <term>Abgabe</term>
+          <term>Kaufgeschäfgt</term>
+        </keywords>
+      </textClass>
+      <particDesc>
+        <listPerson/>
+        <listOrg/>
+      </particDesc>
+      <settingDesc>
+        <listPlace/>
+      </settingDesc>
+    </profileDesc>
+  </teiHeader>
+  <facsimile><surface ulx="0" uly="0" lrx="6132" lry="8176" xml:id="facs_32">
+      <graphic url="saa-AA0428a_032.jpg" width="6132" height="8176"/>
+      <zone points="3315,579 3969,579 3969,818 3315,818" rendition="TextRegion" xml:id="facs_32_region_1574279687854_511" subtype="Nummerierung_Andere">
+        <zone points="3523,697 3898,697 3898,747 3523,747" rendition="Line" xml:id="facs_32_line_1582724634134_434"/>
+      </zone>
+      <zone points="1275,802 5610,802 5610,3049 1275,3049" rendition="TextRegion" xml:id="facs_32_region_1574279692635_514" subtype="Paragraph"/>
+      </surface>
+    <surface ulx="0" uly="0" lrx="6132" lry="8176" xml:id="facs_33">
+      <graphic url="saa-AA0428a_033.jpg" width="6132" height="8176"/>
+      <zone points="4574,7370 5142,7370 5142,7742 4574,7742" rendition="TextRegion" xml:id="facs_33_region_1574279770774_547" subtype="Nummerierung_Boner">
+        <zone points="4780,7664 4808,7662 4837,7663 4866,7664 4894,7666 4923,7666 4952,7664 4952,7514 4923,7516 4894,7516 4866,7514 4837,7513 4808,7512 4780,7514" rendition="Line" xml:id="facs_33_region_1574279770774_547l1"/>
+      </zone>
+      </surface>
+    </facsimile>
+  <text>
+    <body><pb facs="#facs_32" n="fol. 32" xml:id="img_0032" source="saa-AA0428a_032"/>
+      <p facs="#facs_32_region_1574279687854_511" rend="Nummerierung_Andere" type="marginal">
+        <lb facs="#facs_32_line_1582724634134_434" n="N001"/>xvj</p>
+      <p facs="#facs_32_region_1574279692635_514"/>
+      <pb facs="#facs_33" n="fol. 33" xml:id="img_0033" source="saa-AA0428a_033"/>
+      <p facs="#facs_33_region_1574279770774_547" rend="Nummerierung_Boner" type="marginal">
+        <lb facs="#facs_33_region_1574279770774_547l1" n="N001"/>33</p>
+      </body>
+  </text>
+</TEI>

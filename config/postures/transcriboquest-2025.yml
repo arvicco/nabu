@@ -1,0 +1,16 @@
+sources:
+  transcriboquest-2025:
+    # lect: machine-postured — the sv → sv:old and de → de:early rows in
+    # config/lect_overrides.yml; fro, frm, mga and osp are the claim as they stand.
+    # kind: machine-postured — kind_map.yml folds each manuscript's work
+    # (metadata "works", the README table's own titles).
+    dating: {posture: dated, note: "7 of 7: the copying date the deposit's README table gives each
+        manuscript — a year (1401, 1433), a span (1251-1300, 1385-1400) or a century (13-14th c.,
+        15th c., 11-12th c.) → not_before/not_after; :structured lane, no class. The Irish row's
+        text date (8th/9th c.) is the work's, not the copy's, and rides the raw string only"}
+    places: {posture: unplaced, note: "no origin is stated in the deposit; the holding library and
+        its city ride shelfmark/repository/holding_place — metadata only, never a place claim"}
+    script: {posture: implied, note: "Latin script in Insular, Gothic and Bastarda hands, transcribed
+        graphemically by hand: abbreviations kept in MUFI, u/v and i/j normalized, every
+        s-allograph s; a small antiphon a̶ made for Old Swedish; each hand named per manuscript
+        in metadata script"}

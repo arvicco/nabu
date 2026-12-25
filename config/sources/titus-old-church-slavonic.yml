@@ -5,7 +5,7 @@ titus-old-church-slavonic:   # 02-sources row 711
   # Grant-gated PRIVATE research material, the titus-avestan posture verbatim
   # (the fetch right is not conveyed by a clone):
   availability: blocked
-  wired: false
+  wired: true    # first sync verified 2026-12-24: 9 documents / 410 passages, on census
   # TITUS Old Church Slavonic texts (titus.uni-frankfurt.de/texte/etcs/slav/aksl/):
   # the Kiev Folia (the Kiev Missal) and the Prague Fragments, data entry J. Schaeken,
   # diplomatic line-by-line after the facsimile editions — one leaf per page, one

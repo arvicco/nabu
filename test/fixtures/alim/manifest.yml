@@ -25,6 +25,15 @@ files:
     copied: "2026-12-24"
     whole: true
     trim: none
+  - path: records/charters/AgoraBook_12619.json
+    refetchable: false
+    provenance: local-trim
+    reason: one record as the fetch landed it in the held tree (text_content_t only a newline; skipped by rule)
+    canonical: canonical/alim/records/charters/AgoraBook_12619.json
+    upstream: https://solr.alim.unisi.it/solr/alim/select
+    copied: "2026-12-24"
+    whole: true
+    trim: none
   - path: records/charters/AgoraBook_13585.json
     refetchable: false
     provenance: api-recording
@@ -37,6 +46,15 @@ files:
     refetchable: false
     provenance: api-recording
     reason: one document of a recorded Solr select response (sf_unique_id:AgoraBook_20532, the charters field list)
+    upstream: https://solr.alim.unisi.it/solr/alim/select
+    copied: "2026-12-24"
+    whole: true
+    trim: none
+  - path: records/works/AgoraBook_13317.json
+    refetchable: false
+    provenance: local-trim
+    reason: one record as the fetch landed it in the held tree (no html_content_t field; skipped by rule)
+    canonical: canonical/alim/records/works/AgoraBook_13317.json
     upstream: https://solr.alim.unisi.it/solr/alim/select
     copied: "2026-12-24"
     whole: true

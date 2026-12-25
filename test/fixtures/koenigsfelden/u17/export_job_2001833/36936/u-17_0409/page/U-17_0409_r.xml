@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>prov=University of Rostock/Institute of Mathematics/CITlab|PLANET AI GmbH/Gundram Leifert/gundram.leifert@planet-ai.de:name=Charter Scripts XIII-XV_M1(htr_id=19872)::::v=2.6.6
+prov=University of Rostock/Institute of Mathematics/CITlab|PLANET AI GmbH/Tobias Gruening/tobias.gruening@planet-ai.de:name=de.uros.citlab.module.baseline2polygon.B2PSeamMultiOriented:v=2.6.6
+prov=University of Rostock/Institute of Mathematics/CITlab|PLANET AI GmbH/Tobias Gruening/tobias.gruening@planet-ai.de:name=/net_tf/LA73_249_0mod360.pb:de.uros.citlab.segmentation.CITlab_LA_ML:v=2.6.6
+TRP</Creator>
+        <Created>2018-01-29T12:18:04.705+01:00</Created>
+        <LastChange>2021-03-23T15:14:36.761+01:00</LastChange>
+        <TranskribusMetadata docId="36936" pageId="1234663" pageNr="1" tsid="54096595" status="IN_PROGRESS" userId="6412" imgUrl="https://files.transkribus.eu/Get?id=YPXPTFYJWCCOHNBBJHJUMDAW&amp;fileType=view" xmlUrl="https://files.transkribus.eu/Get?id=IBLBMUWZVXXTOGZPBJXNGIMJ" imageId="846552"/>
+    </Metadata>
+    <Page imageFilename="U-17_0409_r.jpg" imageWidth="7360" imageHeight="4912">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1628262117621" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="region_1593464720538_240"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion orientation="0.0" id="region_1593464720538_240" custom="readingOrder {index:0;}">
+            <Coords points="1264,744 5432,744 5432,2823 1264,2823"/>
+            <TextLine id="region_1593464720538_240l1" custom="readingOrder {index:0;} abbrev {offset:37; length:3;expansion:oder;} person {offset:66; length:31;ref:per028476;} abbrev {offset:76; length:2;expansion:der;} place {offset:135; length:9;ref:loc009219;}">
+                <Coords points="1385,997 5278,915 5096,788 1382,832"/>
+                <Baseline points="1408,950 1600,950 1792,950 1984,949 2177,948 2369,945 2561,942 2754,939 2946,936 3138,932 3331,928 3523,924 3715,918 3907,914 4100,910 4292,906 4484,902 4677,898 4869,894 5061,890 5254,888"/>
+                <TextEquiv>
+                    <Unicode>Allen den, die disen brief an sehent odˀ hoͤrent besen, kùnd ich, Ruͦdolf Ledˀ, vogt ze Gebistorf, dz ich offenlich ze gerichte sas ze Gebistorf in dem dorfe</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l2" custom="readingOrder {index:1;} abbrev {offset:6; length:2;expansion:ner;} abbrev {offset:13; length:2;expansion:ger;} abbrev {offset:25; length:3;expansion:von;} person {offset:43; length:49;ref:per028542;} abbrev {offset:75; length:2;expansion:der;} abbrev {offset:108; length:3;expansion:und;} abbrev {offset:120; length:2;expansion:der;} organization {offset:123; length:25; continued:true;ref:org000088;}">
+                <Coords points="1430,1049 5300,968 1429,986"/>
+                <Baseline points="1454,1028 1645,1024 1836,1022 2027,1020 2218,1016 2409,1014 2600,1010 2791,1008 2982,1006 3173,1002 3364,1000 3555,996 3746,994 3937,990 4128,988 4319,986 4510,982 4701,980 4892,976 5083,974 5274,970"/>
+                <TextEquiv>
+                    <Unicode>an offnˀ, frygˀ strasse, vō heisens wegen juncher Lùtoldes zuͦ dem Tor, undˀvogtes ze Baden zuͦ den ziten, un̄ an stat dˀ durchlùchten fùrsten, der</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l3" custom="readingOrder {index:2;} organization {offset:0; length:22; continued:true;ref:org000088;} abbrev {offset:9; length:3;expansion:von;} abbrev {offset:26; length:2;expansion:ser;} abbrev {offset:39; length:2;expansion:her;} person {offset:92; length:13;ref:per028503;} abbrev {offset:98; length:3;expansion:von;} person {offset:110; length:10;ref:per028504;} abbrev {offset:124; length:2;expansion:ner;}">
+                <Coords points="1422,1121 5017,1109 5291,978 1421,1044"/>
+                <Baseline points="1446,1112 1637,1108 1828,1102 2019,1099 2212,1100 2403,1096 2592,1087 2783,1083 2974,1080 3165,1076 3357,1074 3548,1070 3740,1075 3931,1071 4121,1062 4312,1060 4503,1058 4694,1056 4885,1056 5076,1054 5268,1054"/>
+                <TextEquiv>
+                    <Unicode>herzogen vō Oͤsterich, unsˀ gnaͤdigen hˀren, da fùr mich kament in offen, verbanne gericht Ruͤdi vō Rùs mit Adelheiten, sinˀ elichen wirtin,</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l4" custom="readingOrder {index:3;} abbrev {offset:0; length:3;expansion:und;} person {offset:8; length:4;ref:per028543;} abbrev {offset:13; length:3;expansion:und;} person {offset:17; length:7;ref:per028544;} abbrev {offset:33; length:2;expansion:der;} abbrev {offset:65; length:3;expansion:und;} person {offset:69; length:11;ref:per024834;} abbrev {offset:78; length:2;expansion:ter;} place {offset:111; length:8;ref:loc005974;} abbrev {offset:121; length:3;expansion:und;} abbrev {offset:135; length:2;expansion:der;}">
+                <Coords points="1447,1209 5056,1180 5282,1065 1446,1131"/>
+                <Baseline points="1470,1188 1659,1183 1849,1177 2034,1181 2224,1177 2417,1162 2607,1158 2796,1154 2986,1151 3175,1148 3365,1145 3554,1142 3744,1140 3933,1138 4123,1136 4312,1134 4502,1134 4691,1132 4881,1132 5070,1132 5260,1132"/>
+                <TextEquiv>
+                    <Unicode>un̄ mit Hans un̄ Chuͤnin, iro beidˀ elichen kint, zuͦ einem teil un̄ Hans Forstˀ, gesessen oben in dem dorf ze Windisch. un̄ offenbart dˀ vorgenat</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l5" custom="readingOrder {index:4;} person {offset:0; length:13;ref:per028503;} abbrev {offset:6; length:3;expansion:von;} person {offset:15; length:8;ref:per028504;} abbrev {offset:44; length:3;expansion:und;} abbrev {offset:70; length:3;expansion:und;} abbrev {offset:140; length:2;expansion:der;}">
+                <Coords points="1437,1283 5268,1250 5267,1143 1436,1201"/>
+                <Baseline points="1462,1262 1651,1256 1840,1251 2029,1246 2218,1242 2407,1238 2596,1233 2785,1230 2974,1226 3163,1223 3352,1220 3541,1218 3730,1216 3919,1214 4108,1212 4297,1210 4486,1210 4675,1210 4864,1210 5053,1210 5242,1210"/>
+                <TextEquiv>
+                    <Unicode>Ruͤdi vō Rùs, Adelheit, sin eliche wirtin, un̄ iro kint, dz si recht un̄ redlich ze koͧffen geben hàt eines rechten, redlichen koͧffes unwidˀ ruͤflich</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l6" custom="readingOrder {index:5;} abbrev {offset:4; length:3;expansion:und;} place {offset:45; length:17;ref:loc009245;} abbrev {offset:67; length:2;expansion:der;} place {offset:70; length:3;ref:loc001093;} abbrev {offset:75; length:2;expansion:der;} abbrev {offset:92; length:3;expansion:were;} abbrev {offset:96; length:3;expansion:von;} abbrev {offset:100; length:2;expansion:der;} abbrev {offset:109; length:3;expansion:ten;} organization {offset:119; length:23;ref:org000088;} abbrev {offset:129; length:3;expansion:von;} abbrev {offset:136; length:2;expansion:ter;}">
+                <Coords points="1436,1348 5306,1309 1436,1304"/>
+                <Baseline points="1460,1340 1651,1333 1842,1327 2033,1330 2224,1325 2415,1310 2606,1306 2797,1302 2988,1300 3179,1296 3371,1294 3562,1292 3753,1290 3944,1288 4135,1288 4326,1288 4517,1286 4708,1287 4899,1288 5090,1288 5282,1290"/>
+                <TextEquiv>
+                    <Unicode>iro un̄ menlichs einen sechzehenden teil des vares ze Windisch, an dˀ Rùs, dˀ iro recht erb wˀe vō dˀ egenantē ùnser herschaft vō Oͤstˀrich, dem</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l7" custom="readingOrder {index:6;} abbrev {offset:0; length:5;expansion:egenanten;} person {offset:6; length:13;ref:per024834;} abbrev {offset:17; length:2;expansion:ter;} abbrev {offset:20; length:3;expansion:und;} abbrev {offset:45; length:3;expansion:were;} measure {offset:54; length:67;} abbrev {offset:59; length:3;expansion:und;} abbrev {offset:81; length:4;expansion:ning;} abbrev {offset:107; length:3;expansion:und;} abbrev {offset:136; length:3;expansion:und;}">
+                <Coords points="1428,1454 5313,1405 5214,1294 1427,1357"/>
+                <Baseline points="1454,1412 1645,1406 1837,1400 2029,1408 2221,1403 2413,1385 2604,1380 2796,1376 2988,1372 3180,1368 3372,1366 3563,1362 3755,1362 3947,1360 4139,1358 4331,1358 4522,1358 4712,1369 4904,1371 5098,1364 5290,1366"/>
+                <TextEquiv>
+                    <Unicode>egen̄ Hansen Forstˀ un̄ sinen erben, ob er enwˀe, umb fùnf un̄ fierzig phunt phennīg, die do ze maͤl geng un̄ geb warent, dero wir gar un̄ gentzklich</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l8" custom="readingOrder {index:7;} abbrev {offset:2; length:3;expansion:wert;} abbrev {offset:6; length:3;expansion:und;} abbrev {offset:23; length:3;expansion:und;} abbrev {offset:46; length:3;expansion:genanten;} person {offset:50; length:13;ref:per028503;} abbrev {offset:56; length:3;expansion:von;} person {offset:65; length:8;ref:per028504;} abbrev {offset:94; length:3;expansion:und;} abbrev {offset:104; length:2;expansion:der;} abbrev {offset:129; length:2;expansion:ner;} abbrev {offset:154; length:3;expansion:genanten;}">
+                <Coords points="1428,1513 5337,1495 5336,1388 1427,1441"/>
+                <Baseline points="1454,1488 1647,1482 1840,1477 2033,1472 2226,1472 2419,1468 2612,1458 2805,1454 2998,1450 3191,1448 3384,1444 3577,1442 3770,1440 3963,1440 4156,1438 4349,1438 4542,1438 4735,1438 4928,1440 5121,1440 5314,1442"/>
+                <TextEquiv>
+                    <Unicode>gewˀt un̄ bezalt sint, un̄ batent inen die vorgn̄ Ruͤdi vō Rùs, Adelheit, sin eliche wirtin, un̄ ir beidˀ kint ze erfarent an einˀ urteil, wie si den vorgn̄</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l9" custom="readingOrder {index:8;} person {offset:0; length:14;ref:per024834;} abbrev {offset:15; length:3;expansion:und;} abbrev {offset:67; length:5;expansion:werent;} abbrev {offset:95; length:2;expansion:ter;} person {offset:98; length:10;ref:per028476;} abbrev {offset:100; length:2;expansion:der;} abbrev {offset:147; length:2;expansion:ger;}">
+                <Coords points="1440,1619 5324,1515 1439,1517"/>
+                <Baseline points="1462,1568 1653,1563 1845,1558 2037,1552 2229,1548 2421,1544 2612,1540 2804,1536 2996,1532 3188,1530 3380,1526 3571,1524 3763,1522 3955,1520 4147,1518 4339,1518 4530,1518 4722,1518 4914,1518 5106,1518 5298,1520"/>
+                <TextEquiv>
+                    <Unicode>Hansen Vorster un̄ sin erben besorgen soͤltent, dz si daran habent wˀent. do fragt ich, obgenantˀ Ledˀ, vogt, umb uff den eid, do wart mit einhelligˀ</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l10" custom="readingOrder {index:9;} abbrev {offset:23; length:5;expansion:egenanten;} person {offset:29; length:5;ref:per028503;} person {offset:36; length:8;ref:per028504;} person {offset:55; length:4;ref:per028543;} abbrev {offset:60; length:3;expansion:und;} person {offset:64; length:6;ref:per028544;} abbrev {offset:89; length:2;expansion:gen;} abbrev {offset:92; length:3;expansion:und;} abbrev {offset:109; length:3;expansion:und;} abbrev {offset:131; length:3;expansion:nemp;}">
+                <Coords points="1447,1675 5332,1638 5330,1517 1446,1607"/>
+                <Baseline points="1470,1648 1661,1644 1853,1638 2045,1639 2237,1635 2429,1626 2620,1622 2812,1618 3004,1614 3196,1612 3388,1609 3579,1612 3771,1611 3963,1604 4155,1604 4347,1602 4538,1604 4730,1604 4922,1606 5114,1608 5306,1610"/>
+                <TextEquiv>
+                    <Unicode>urteil erteilt, dz die egen̄ Ruͤdi, Adelheit, sin wip, Hans un̄ Chuͦni, iro kind, dar gieg₎ ūn sich erzigen un̄ uf geben den vorbenēten sechzehenden teil</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l11" custom="readingOrder {index:10;} abbrev {offset:36; length:3;expansion:und;} abbrev {offset:49; length:3;expansion:und;} abbrev {offset:87; length:4;expansion:genanten;} abbrev {offset:138; length:3;expansion:und;}">
+                <Coords points="1437,1758 5293,1734 5321,1637 1436,1671"/>
+                <Baseline points="1462,1726 1653,1723 1845,1720 2037,1716 2229,1712 2421,1708 2612,1704 2804,1700 2996,1696 3188,1693 3380,1690 3571,1688 3763,1685 3957,1694 4149,1692 4339,1684 4530,1684 4722,1686 4914,1690 5106,1694 5298,1700"/>
+                <TextEquiv>
+                    <Unicode>an min hant, dz si oͧch getan hant, un̄ gaben uf un̄ entzigen sich an min hant des jetzgen̄ sechzehenden teil des vares fùr sich selber ✳ un̄ alle</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l12" custom="readingOrder {index:11;} abbrev {offset:9; length:3;expansion:und;} abbrev {offset:25; length:2;expansion:ler;} abbrev {offset:28; length:2;expansion:der;} abbrev {offset:46; length:3;expansion:oder;} abbrev {offset:74; length:4;expansion:weren;} abbrev {offset:80; length:3;expansion:und;} abbrev {offset:128; length:4;expansion:genanten;} person {offset:133; length:13;ref:per024834;} abbrev {offset:144; length:2;expansion:ter;}">
+                <Coords points="1452,1830 5317,1813 5360,1706 1451,1748"/>
+                <Baseline points="1474,1802 1667,1799 1860,1796 2053,1792 2246,1788 2440,1784 2633,1780 2826,1777 3019,1774 3212,1770 3406,1768 3599,1766 3792,1764 3985,1764 4178,1764 4372,1766 4565,1768 4758,1770 4951,1774 5144,1780 5338,1786"/>
+                <TextEquiv>
+                    <Unicode>ir erben un̄ nachkomen allˀ dˀ rechten, so er odˀ sin erben dar an habent wˀen, un̄ batent mich es ze lichen un ze geben dem vorgen̄ Hansen Vorstˀ</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l13" custom="readingOrder {index:12;} abbrev {offset:0; length:3;expansion:und;} abbrev {offset:38; length:2;expansion:ter;} abbrev {offset:96; length:5;expansion:egenanten;} person {offset:102; length:5;ref:per028503;} person {offset:109; length:8;ref:per028504;} abbrev {offset:128; length:3;expansion:und;} abbrev {offset:143; length:2;expansion:ler;} abbrev {offset:146; length:2;expansion:der;} abbrev {offset:153; length:4;expansion:tung;}">
+                <Coords points="1431,1905 5350,1905 4845,1782 1430,1837"/>
+                <Baseline points="1454,1886 1647,1882 1841,1876 2034,1872 2228,1868 2422,1864 2615,1860 2809,1858 3002,1854 3196,1852 3390,1850 3583,1850 3777,1848 3970,1848 4164,1850 4358,1850 4551,1852 4745,1854 4938,1858 5132,1862 5326,1868"/>
+                <TextEquiv>
+                    <Unicode>un̄ sinen erben, dz oͧch ich, vorgenantˀ vogt, getan han, als urteil gab. oͧch erzigen sich die egēn Ruͤdi, Adelheit, sin wip, un̄ iro kind allˀ dˀ rechtūg,</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l14" custom="readingOrder {index:13;} abbrev {offset:8; length:2;expansion:der;} abbrev {offset:17; length:3;expansion:und;} abbrev {offset:65; length:2;expansion:wer;} abbrev {offset:106; length:2;expansion:der;} abbrev {offset:112; length:4;expansion:genante;} person {offset:117; length:11;ref:per024834;} abbrev {offset:126; length:2;expansion:ter;} abbrev {offset:130; length:3;expansion:oder;}">
+                <Coords points="1435,1997 5291,1902 1435,1905"/>
+                <Baseline points="1460,1970 1650,1964 1840,1959 2030,1954 2221,1950 2411,1946 2601,1942 2792,1940 2982,1936 3172,1934 3363,1933 3553,1932 3743,1932 3933,1932 4124,1932 4314,1934 4504,1936 4695,1938 4885,1942 5075,1946 5266,1950"/>
+                <TextEquiv>
+                    <Unicode>fryheit dˀ stett un̄ des landes un lobten oͧch des koͧffes recht wˀ ze sint an allen den stetten, da sin, dˀ vorgēn Hans Vorstˀ, odˀ sin erben be-</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l15" custom="readingOrder {index:14;} abbrev {offset:18; length:3;expansion:und;} abbrev {offset:47; length:3;expansion:verd;} abbrev {offset:65; length:3;expansion:aber;} abbrev {offset:79; length:3;expansion:were;} abbrev {offset:92; length:3;expansion:aber;} abbrev {offset:140; length:3;expansion:und;}">
+                <Coords points="1426,2065 5306,2063 4390,1942 1426,1992"/>
+                <Baseline points="1450,2048 1641,2044 1833,2040 2024,2036 2216,2032 2407,2028 2599,2024 2790,2020 2982,2016 3173,2014 3365,2012 3556,2010 3748,2010 3939,2010 4131,2010 4322,2012 4514,2014 4705,2018 4897,2024 5088,2030 5280,2038"/>
+                <TextEquiv>
+                    <Unicode>doͤrften, wie dik un̄ wie vil dz beschech an gevˀd. da fragt ich abˀ, wz recht wˀe. do wart abˀ einhelklich erteilt uff eid, dz dz uf geben un̄ enph-</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l16" custom="readingOrder {index:15;} abbrev {offset:16; length:3;expansion:were;} abbrev {offset:33; length:3;expansion:und;} abbrev {offset:58; length:3;expansion:und;} abbrev {offset:62; length:2;expansion:her;} abbrev {offset:81; length:2;expansion:der;} abbrev {offset:87; length:4;expansion:genanten;} person {offset:92; length:5;ref:per028503;} person {offset:99; length:8;ref:per028504;} person {offset:118; length:4;ref:per028543;} abbrev {offset:123; length:3;expansion:und;} person {offset:127; length:6;ref:per028544;}">
+                <Coords points="1416,2150 5281,2077 1415,2077"/>
+                <Baseline points="1438,2130 1628,2128 1819,2124 2010,2120 2201,2116 2392,2112 2583,2108 2774,2104 2965,2100 3156,2097 3347,2094 3537,2092 3728,2090 3919,2090 4110,2090 4301,2092 4492,2094 4683,2097 4874,2102 5065,2108 5256,2116"/>
+                <TextEquiv>
+                    <Unicode>achen beschehen wˀe, dz es kraft un̄ macht haben soͤlt nu un̄ hˀ nach. oͧch lobt dˀ vorgēn Ruͤdi, Adelheit, sin wip, Hans un̄ Chuͤni, iro kint,</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l17" custom="readingOrder {index:16;} abbrev {offset:2; length:2;expansion:der;} abbrev {offset:19; length:2;expansion:mer;} abbrev {offset:50; length:2;expansion:der;}">
+                <Coords points="1412,2247 5170,2238 5330,2131 1411,2135"/>
+                <Baseline points="1436,2214 1629,2212 1823,2208 2016,2206 2210,2202 2404,2200 2597,2196 2791,2192 2984,2190 3178,2186 3372,2184 3565,2181 3759,2180 3952,2178 4146,2178 4340,2178 4533,2180 4727,2183 4920,2187 5114,2192 5308,2200"/>
+                <TextEquiv>
+                    <Unicode>widˀ disen koͧf niemˀ me ze reden noch ze tuͦn, wedˀ mit geistlichem noch weltlichem gericht, noch an gericht, noch schaffen, noch gehellen</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l18" custom="readingOrder {index:17;} abbrev {offset:19; length:5;expansion:truwen;} abbrev {offset:30; length:3;expansion:verd;} abbrev {offset:81; length:3;expansion:von;} abbrev {offset:107; length:2;expansion:der;}">
+                <Coords points="1426,2313 5310,2236 1425,2226"/>
+                <Baseline points="1450,2290 1641,2288 1833,2286 2025,2284 2217,2282 2409,2280 2600,2278 2792,2276 2984,2276 3176,2274 3368,2272 3559,2272 3751,2270 3943,2270 4135,2270 4327,2270 4518,2270 4710,2270 4902,2270 5094,2272 5286,2274"/>
+                <TextEquiv>
+                    <Unicode>ze tuͦn by guͦten, tͧwen an gevˀd. dar umb batent si ze beiden siten einen brief vō dem gericht ze geben, dˀ wart inen einhelklich erteilt.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l19" custom="readingOrder {index:18;} abbrev {offset:21; length:2;expansion:ter;} person {offset:24; length:12;ref:per028476;} abbrev {offset:34; length:2;expansion:der;} abbrev {offset:38; length:2;expansion:wer;} abbrev {offset:51; length:3;expansion:von;} abbrev {offset:79; length:2;expansion:der;} abbrev {offset:137; length:2;expansion:der;} abbrev {offset:142; length:4;expansion:genanten;}">
+                <Coords points="1406,2391 5204,2408 5300,2276 1406,2314"/>
+                <Baseline points="1430,2376 1622,2373 1814,2370 2007,2368 2199,2366 2392,2364 2584,2364 2776,2362 2969,2362 3161,2360 3354,2360 3546,2360 3738,2358 3931,2358 4123,2358 4316,2358 4508,2356 4700,2356 4893,2356 5085,2356 5278,2354"/>
+                <TextEquiv>
+                    <Unicode>do fragt ich, obgenantˀ Ruͦdolf Ledˀ, wˀ den brief vō recht besigeln soͤlt, sidˀ ich eygen ingesigels nùt hett. do wart erteilt, dz inn dˀ obgen̄</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l20" custom="readingOrder {index:19;} person {offset:0; length:31;ref:per028542;} abbrev {offset:3; length:3;expansion:cher;} abbrev {offset:25; length:2;expansion:der;} abbrev {offset:63; length:2;expansion:ter;} person {offset:66; length:14;ref:per028542;} person {offset:104; length:26;ref:per024834;} abbrev {offset:106; length:3;expansion:bern;} abbrev {offset:128; length:2;expansion:ter;} abbrev {offset:131; length:3;expansion:und;}">
+                <Coords points="1428,2483 5264,2457 1428,2391"/>
+                <Baseline points="1452,2452 1641,2454 1830,2456 2020,2456 2209,2456 2399,2456 2588,2456 2777,2456 2967,2454 3156,2454 3346,2454 3535,2452 3724,2452 3914,2450 4103,2450 4293,2450 4482,2450 4671,2450 4861,2452 5050,2452 5240,2454"/>
+                <TextEquiv>
+                    <Unicode>junchˀ Lùtold zem Tor, undˀvogt, besigeln soͤlt. ich, jetzgenantˀ Lùtold zem Tor, tuͦn kunt, dz ich dem erbˀn knecht Hansen Vorstˀ un̄ sinen</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l21" custom="readingOrder {index:20;} abbrev {offset:69; length:3;expansion:von;} abbrev {offset:93; length:3;expansion:und;} person {offset:102; length:6;ref:per028503;} person {offset:112; length:16;ref:per028504;} abbrev {offset:121; length:3;expansion:von;}">
+                <Coords points="1416,2549 5276,2593 5339,2457 1416,2491"/>
+                <Baseline points="1440,2538 1633,2540 1827,2540 2021,2542 2214,2542 2408,2542 2602,2542 2795,2542 2989,2540 3183,2540 3377,2538 3570,2538 3764,2536 3958,2536 4151,2534 4345,2534 4539,2534 4732,2534 4926,2534 5120,2534 5314,2536"/>
+                <TextEquiv>
+                    <Unicode>erben disen brief besigelt han mit minem eygen anhangenden ingesigel vō des gerichtes wegen un̄ bett Ruͤdis un Adelheit vō Rùs</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l22" custom="readingOrder {index:21;} abbrev {offset:0; length:3;expansion:und;} date {offset:36; length:93; continued:true;year:1387; day:19; month:10;} abbrev {offset:99; length:3;expansion:von;}">
+                <Coords points="1414,2645 5318,2650 1414,2548"/>
+                <Baseline points="1440,2612 1632,2618 1825,2620 2017,2624 2210,2626 2403,2626 2595,2628 2788,2628 2980,2628 3173,2628 3366,2628 3558,2628 3751,2628 3943,2628 4136,2628 4329,2630 4521,2630 4714,2632 4906,2632 5099,2636 5292,2638"/>
+                <TextEquiv>
+                    <Unicode>un̄ ir kinden, der geben ist an dem naͤchsten samstag nach sant Gallen tag, des jares, do man zalt vō gotz gebùrt drùzechen hun-</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="region_1593464720538_240l23" custom="readingOrder {index:22;} date {offset:0; length:29; continued:true;year:1387; day:19; month:10;} abbrev {offset:12; length:3;expansion:und;}">
+                <Coords points="1420,2732 1531,2756 1652,2723 1778,2762 1831,2719 1885,2758 1962,2724 2277,2740 2277,2628 2243,2618 2205,2657 2132,2637 2006,2671 1943,2637 1846,2661 1633,2636 1560,2665 1420,2630"/>
+                <Baseline points="1444,2706 1484,2708 1524,2709 1565,2710 1605,2710 1646,2711 1686,2712 1726,2712 1767,2712 1807,2712 1848,2712 1888,2712 1928,2712 1969,2712 2009,2712 2050,2712 2090,2712 2130,2712 2171,2712 2211,2710 2252,2710"/>
+                <TextEquiv>
+                    <Unicode>dert achzig un̄ sibenden jare.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Allen den, die disen brief an sehent odˀ hoͤrent besen, kùnd ich, Ruͦdolf Ledˀ, vogt ze Gebistorf, dz ich offenlich ze gerichte sas ze Gebistorf in dem dorfe
+an offnˀ, frygˀ strasse, vō heisens wegen juncher Lùtoldes zuͦ dem Tor, undˀvogtes ze Baden zuͦ den ziten, un̄ an stat dˀ durchlùchten fùrsten, der
+herzogen vō Oͤsterich, unsˀ gnaͤdigen hˀren, da fùr mich kament in offen, verbanne gericht Ruͤdi vō Rùs mit Adelheiten, sinˀ elichen wirtin,
+un̄ mit Hans un̄ Chuͤnin, iro beidˀ elichen kint, zuͦ einem teil un̄ Hans Forstˀ, gesessen oben in dem dorf ze Windisch. un̄ offenbart dˀ vorgenat
+Ruͤdi vō Rùs, Adelheit, sin eliche wirtin, un̄ iro kint, dz si recht un̄ redlich ze koͧffen geben hàt eines rechten, redlichen koͧffes unwidˀ ruͤflich
+iro un̄ menlichs einen sechzehenden teil des vares ze Windisch, an dˀ Rùs, dˀ iro recht erb wˀe vō dˀ egenantē ùnser herschaft vō Oͤstˀrich, dem
+egen̄ Hansen Forstˀ un̄ sinen erben, ob er enwˀe, umb fùnf un̄ fierzig phunt phennīg, die do ze maͤl geng un̄ geb warent, dero wir gar un̄ gentzklich
+gewˀt un̄ bezalt sint, un̄ batent inen die vorgn̄ Ruͤdi vō Rùs, Adelheit, sin eliche wirtin, un̄ ir beidˀ kint ze erfarent an einˀ urteil, wie si den vorgn̄
+Hansen Vorster un̄ sin erben besorgen soͤltent, dz si daran habent wˀent. do fragt ich, obgenantˀ Ledˀ, vogt, umb uff den eid, do wart mit einhelligˀ
+urteil erteilt, dz die egen̄ Ruͤdi, Adelheit, sin wip, Hans un̄ Chuͦni, iro kind, dar gieg₎ ūn sich erzigen un̄ uf geben den vorbenēten sechzehenden teil
+an min hant, dz si oͧch getan hant, un̄ gaben uf un̄ entzigen sich an min hant des jetzgen̄ sechzehenden teil des vares fùr sich selber ✳ un̄ alle
+ir erben un̄ nachkomen allˀ dˀ rechten, so er odˀ sin erben dar an habent wˀen, un̄ batent mich es ze lichen un ze geben dem vorgen̄ Hansen Vorstˀ
+un̄ sinen erben, dz oͧch ich, vorgenantˀ vogt, getan han, als urteil gab. oͧch erzigen sich die egēn Ruͤdi, Adelheit, sin wip, un̄ iro kind allˀ dˀ rechtūg,
+fryheit dˀ stett un̄ des landes un lobten oͧch des koͧffes recht wˀ ze sint an allen den stetten, da sin, dˀ vorgēn Hans Vorstˀ, odˀ sin erben be-
+doͤrften, wie dik un̄ wie vil dz beschech an gevˀd. da fragt ich abˀ, wz recht wˀe. do wart abˀ einhelklich erteilt uff eid, dz dz uf geben un̄ enph-
+achen beschehen wˀe, dz es kraft un̄ macht haben soͤlt nu un̄ hˀ nach. oͧch lobt dˀ vorgēn Ruͤdi, Adelheit, sin wip, Hans un̄ Chuͤni, iro kint,
+widˀ disen koͧf niemˀ me ze reden noch ze tuͦn, wedˀ mit geistlichem noch weltlichem gericht, noch an gericht, noch schaffen, noch gehellen
+ze tuͦn by guͦten, tͧwen an gevˀd. dar umb batent si ze beiden siten einen brief vō dem gericht ze geben, dˀ wart inen einhelklich erteilt.
+do fragt ich, obgenantˀ Ruͦdolf Ledˀ, wˀ den brief vō recht besigeln soͤlt, sidˀ ich eygen ingesigels nùt hett. do wart erteilt, dz inn dˀ obgen̄
+junchˀ Lùtold zem Tor, undˀvogt, besigeln soͤlt. ich, jetzgenantˀ Lùtold zem Tor, tuͦn kunt, dz ich dem erbˀn knecht Hansen Vorstˀ un̄ sinen
+erben disen brief besigelt han mit minem eygen anhangenden ingesigel vō des gerichtes wegen un̄ bett Ruͤdis un Adelheit vō Rùs
+un̄ ir kinden, der geben ist an dem naͤchsten samstag nach sant Gallen tag, des jares, do man zalt vō gotz gebùrt drùzechen hun-
+dert achzig un̄ sibenden jare.</Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>

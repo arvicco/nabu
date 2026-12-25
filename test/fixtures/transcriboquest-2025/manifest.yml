@@ -1,0 +1,40 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md:
+# every file is a whole, byte-identical member of the Zenodo deposit's zip,
+# read by HTTP Range — not re-fetchable by a plain GET. The one dot-file
+# specimen (__MACOSX/…/._Page5.xml, the rejected archive-debris grain) is
+# not listed: the sentinel's file walk does not see dot-files.
+source: transcriboquest-2025
+adapter_test:
+retrieved: "2026-12-25"
+files:
+  - path: TranscriboQuest25_MedVernacReligio/README.md
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.17062963), read by Range — re-cut per README
+    whole: true
+    trim: none
+  - path: TranscriboQuest25_MedVernacReligio/data/ria_ms_23_e_25_alto_202509050823/Page5.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.17062963), read by Range — re-cut per README
+    whole: true
+    trim: none
+  - path: TranscriboQuest25_MedVernacReligio/data/ria_ms_23_e_25_alto_202509050823/METS.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.17062963), read by Range — re-cut per README
+    whole: true
+    trim: none
+  - path: TranscriboQuest25_MedVernacReligio/data/bnf_ms_fr_818_alto_202509050824/btv1b10507337z_f29.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.17062963), read by Range — re-cut per README
+    whole: true
+    trim: none
+  - path: TranscriboQuest25_MedVernacReligio/data/bnf_ms_fr_818_alto_202509050824/METS.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.17062963), read by Range — re-cut per README
+    whole: true
+    trim: none
+  - path: TranscriboQuest25_MedVernacReligio/data/kb_ms_se_a110_alto_202509050821/st_bar_2.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.17062963), read by Range — re-cut per README
+    whole: true
+    trim: none

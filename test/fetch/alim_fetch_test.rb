@@ -46,13 +46,13 @@ class AlimFetchTest < Minitest::Test
     stub_all
     Dir.mktmpdir do |dir|
       result = sync(dir)
-      assert_equal 7, result.records
-      assert_equal({ "works" => 3, "charters" => 4 }, result.counts)
+      assert_equal 9, result.records
+      assert_equal({ "works" => 4, "charters" => 5 }, result.counts)
       assert_match(/\A\h{64}\z/, result.sha)
       landed = JSON.parse(File.read(File.join(dir, "records", "works", "AgoraBook_188.json")))
       assert_equal "Carmen de Ambrosio grammatico", landed["title_s"]
       ledger = JSON.parse(File.read(File.join(dir, Nabu::AlimFetch::LEDGER_FILE)))
-      assert_equal 7, ledger["files"].size
+      assert_equal 9, ledger["files"].size
       assert_equal 6, ledger.dig("harvest", "requests"), "two counts + two works pages + two charter pages"
       refute Dir.exist?(File.join(dir, Nabu::AlimFetch::STAGING_DIR))
     end
@@ -96,7 +96,8 @@ class AlimFetchTest < Minitest::Test
     Dir.mktmpdir do |dir|
       sync(dir)
       WebMock.reset!
-      stub_grain("works", "-isdocument_b:true", 2, records: docs("works").first(2))
+      kept = docs("works").reject { |doc| doc["sf_unique_id"] == "AgoraBook_9924" }
+      stub_grain("works", "-isdocument_b:true", 2, records: kept)
       stub_grain("charters", "isdocument_b:true", 3)
       doomed = nil
       result = sync(dir, guard: ->(paths) { doomed = paths })

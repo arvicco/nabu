@@ -7,6 +7,7 @@ require_relative "errors"
 require_relative "shell"
 require_relative "lemma_shelf"
 require_relative "sedra_lemma_resolver"
+require_relative "actib_token_layer"
 require_relative "store/indexer"
 
 module Nabu
@@ -40,10 +41,23 @@ module Nabu
   # resolver (script/sedra_lemma_worker.rb over Nabu::SedraLemmaResolver),
   # spoken to over the same protocol; its ready line announces the
   # licence class its records carry.
+  #
+  # The Classical Tibetan lane's worker is no model either: ACTib's tags
+  # joined to the held Derge Kangyur through the anchor map, with a lookup
+  # lemma per token (script/actib_lemma_worker.rb over
+  # Nabu::ActibTokenLayer). It needs each passage's urn (the join key), so
+  # every request carries the urns beside the texts (the other workers
+  # ignore them), and it answers how many passages it could not join, by
+  # reason ("unjoined"), which the run counts.
   class LemmaEnrich
     # The P79-4 measured single-process rate (passages/s, Apple Silicon
     # CPU) — the census ETA's basis until this box records its own.
     TRIAL_RATE = 72.0
+
+    # The xct lane's rate (passages/s), measured on this box 2026-12-25:
+    # 30,000 live Kangyur passages through the real worker and shelf
+    # writes at 2,170/s (the join alone, read-only over all 458,972: 3,346/s).
+    ACTIB_RATE = 2_000.0
 
     # The lanes. Latin (P79-4 verdict) runs the venv's Stanza model; grc
     # is measured and planned but deliberately NOT wired yet — one
@@ -53,11 +67,18 @@ module Nabu
     # licence class the records carry. +rate+ is each lane's measured
     # passages/s — syc's from a read-only pass over all 227,940 held
     # Syriac passages on this box (2026-12-24: 3,001/s resolve + read;
-    # priced at 2,000/s for the protocol and shard writes).
+    # priced at 2,000/s for the protocol and shard writes). Classical
+    # Tibetan (xct) reads one source only (+sources+: the lane streams no
+    # other passage of the language — 4.2 M xct passages are held, about
+    # 461,000 of them the Kangyur's); its rate is ACTIB_RATE.
     LANGUAGES = {
       "lat" => { worker: :stanza, stanza_lang: "la", aliases: %w[la latin], rate: TRIAL_RATE },
-      "syc" => { worker: :sedra, aliases: %w[syriac syr], rate: 2_000.0 }
+      "syc" => { worker: :sedra, aliases: %w[syriac syr], rate: 2_000.0 },
+      "xct" => { worker: :actib, aliases: %w[tibetan classical-tibetan], sources: %w[derge-kangyur],
+                 rate: ACTIB_RATE }
     }.freeze
+
+    ACTIB_WORKER = File.expand_path("../../script/actib_lemma_worker.rb", __dir__)
 
     SEDRA_WORKER = File.expand_path("../../script/sedra_lemma_worker.rb", __dir__)
 
@@ -75,9 +96,15 @@ module Nabu
 
     Census = Data.define(:language, :total, :covered, :shelved, :uncovered, :eta_seconds)
 
+    # +unjoined+: passages a joining worker could not lay its layer on, by
+    # the worker's reason ({} for the model lanes).
     Result = Data.define(:language, :processed, :skipped_covered, :skipped_shelved,
                          :skipped_empty, :shards_written, :elapsed_seconds,
-                         :model, :model_version, :package) do
+                         :model, :model_version, :package, :unjoined) do
+      def initialize(unjoined: {}, **)
+        super
+      end
+
       def rate
         elapsed_seconds.positive? ? processed / elapsed_seconds : 0.0
       end
@@ -107,8 +134,9 @@ module Nabu
     # touches the network). The SEDRA lane: this Ruby, the resolver
     # script, the held release (+sedra_dir+, canonical/sedra) and the
     # ambiguity +rule+ (SedraLemmaResolver::RULES).
-    def self.worker_argv(language:, venv: nil, sedra_dir: nil, rule: nil)
+    def self.worker_argv(language:, venv: nil, sedra_dir: nil, rule: nil, canonical_dir: nil)
       return sedra_worker_argv(sedra_dir, rule) if LANGUAGES.fetch(language)[:worker] == :sedra
+      return actib_worker_argv(canonical_dir) if LANGUAGES.fetch(language)[:worker] == :actib
 
       venv ||= ENV.fetch("NABU_STANZA_VENV", DEFAULT_VENV)
       python = File.join(venv, "bin", "python")
@@ -132,6 +160,27 @@ module Nabu
       [RbConfig.ruby, SEDRA_WORKER, "--sedra-dir", sedra_dir, "--rule", rule]
     end
     private_class_method :sedra_worker_argv
+
+    # The ACTib lane reads three held trees under +canonical_dir+: the
+    # actib module's pos layer, nabu-data's xct/actib-anchors map and the
+    # classical-tibetan lookup tables (Nabu::ActibTokenLayer.load checks
+    # each, in the worker, and refuses with the sync to run).
+    ACTIB_TREES = { "--actib-dir" => ["actib"],
+                    "--anchors-dir" => %w[nabu-data xct actib-anchors anchors],
+                    "--lexicon-dir" => ["classical-tibetan"] }.freeze
+
+    def self.actib_worker_argv(canonical_dir)
+      raise Nabu::Error, "the xct lane needs the canonical directory" if canonical_dir.to_s.empty?
+
+      dirs = ACTIB_TREES.flat_map { |flag, parts| [flag, File.join(canonical_dir.to_s, *parts)] }
+      [RbConfig.ruby, ACTIB_WORKER, *dirs]
+    end
+    private_class_method :actib_worker_argv
+
+    # The sources a lane reads (nil: every source of the language).
+    def self.lane_sources(language)
+      LANGUAGES.fetch(language)[:sources]
+    end
 
     def initialize(catalog:, fulltext:, shelf:, language:, worker_argv:,
                    batch_size: DEFAULT_BATCH, shard_size: DEFAULT_SHARD,
@@ -169,6 +218,7 @@ module Nabu
       covered_passages # warm both skip sets before the worker spawns
       shelved_urns
       @counts = Hash.new(0)
+      @unjoined = Hash.new(0)
       @pending = []
       @considered = checkpoint_id
       @shards_written = 0
@@ -191,7 +241,8 @@ module Nabu
                  skipped_empty: @counts[:skipped_empty],
                  shards_written: @shards_written,
                  elapsed_seconds: Process.clock_gettime(Process::CLOCK_MONOTONIC) - started,
-                 model: @model, model_version: @model_version, package: @package)
+                 model: @model, model_version: @model_version, package: @package,
+                 unjoined: @unjoined.to_h)
     end
 
     # -- the gold spot-check (P79-4 protocol, wired) -------------------------
@@ -223,26 +274,40 @@ module Nabu
 
     # -- selection -----------------------------------------------------------
 
+    # The lane's live passages — of its declared sources only, when it
+    # declares any.
     def live_passages
-      @catalog[:passages]
-        .join(:documents, id: :document_id)
-        .join(:sources, id: Sequel[:documents][:source_id])
-        .where(Sequel[:passages][:language] => @language,
-               Sequel[:passages][:withdrawn] => false,
-               Sequel[:documents][:withdrawn] => false)
+      dataset = @catalog[:passages]
+                .join(:documents, id: :document_id)
+                .join(:sources, id: Sequel[:documents][:source_id])
+                .where(Sequel[:passages][:language] => @language,
+                       Sequel[:passages][:withdrawn] => false,
+                       Sequel[:documents][:withdrawn] => false)
+      sources = self.class.lane_sources(@language)
+      sources ? dataset.where(Sequel[:sources][:slug] => sources) : dataset
     end
 
     # The lane's lemma-covered passages (any tier), by passage id — one
     # distinct select over the language index. A retired v1 lemma table
     # refuses (Store::Indexer.require_v2_lemmas!).
+    # A lane reading declared sources counts only its own passages as
+    # covered (the language's other sources hold lemma rows of their own).
     def covered_passages
       @covered_passages ||=
         if @fulltext.table_exists?(Store::Indexer::LEMMA_TABLE)
           Store::Indexer.require_v2_lemmas!(@fulltext)
-          @fulltext[Store::Indexer::LEMMA_TABLE].where(language: @language).distinct.select_map(:passage_id).to_set
+          covered = @fulltext[Store::Indexer::LEMMA_TABLE].where(language: @language)
+                                                          .distinct.select_map(:passage_id).to_set
+          lane_scoped(covered)
         else
           Set.new
         end
+    end
+
+    def lane_scoped(covered)
+      return covered unless self.class.lane_sources(@language)
+
+      covered & live_passages.select_map(Sequel[:passages][:id]).to_set
     end
 
     def covered?(row)
@@ -327,9 +392,13 @@ module Nabu
       @license_class = ready["license_class"]
     end
 
-    def request!(worker, texts)
+    # +urns+ ride beside the texts for a worker that joins by them; the
+    # model workers read "texts" only.
+    def request!(worker, texts, urns: nil)
       @request_id = (@request_id || 0) + 1
-      worker.write_line(JSON.generate({ "id" => @request_id, "texts" => texts }))
+      request = { "id" => @request_id, "texts" => texts }
+      request["urns"] = urns if urns
+      worker.write_line(JSON.generate(request))
       answer = parse(worker.read_line)
       raise WorkerError, "worker error: #{answer['error']}" if answer["error"]
       raise WorkerError, "worker answered id #{answer['id']} to request #{@request_id}" \
@@ -339,7 +408,16 @@ module Nabu
       raise WorkerError, "worker answered #{results&.size || 0} results for #{texts.size} texts" \
         unless results.is_a?(Array) && results.size == texts.size
 
+      tally_unjoined(answer["unjoined"])
       results
+    end
+
+    # A joining worker's per-batch count of passages it could not join,
+    # by reason (an empty result for each of them).
+    def tally_unjoined(unjoined)
+      return unless unjoined.is_a?(Hash) && @unjoined
+
+      unjoined.each { |reason, count| @unjoined[reason] += count.to_i }
     end
 
     def parse(line)
@@ -355,10 +433,12 @@ module Nabu
       end
       return if rows.empty?
 
-      answers = request!(worker, rows.map { |row| row[:text] })
+      answers = request!(worker, rows.map { |row| row[:text] }, urns: rows.map { |row| row[:urn] })
       now = Time.now.utc.iso8601
       rows.zip(answers).each do |row, tokens|
         @considered = row[:passage_id]
+        next if tokens.nil? # a joining worker's unjoined passage, counted by its reason
+
         if tokens.empty?
           @counts[:skipped_empty] += 1
           next

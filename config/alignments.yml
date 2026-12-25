@@ -23,6 +23,9 @@
 #              REQUIRED for the documents: form).
 #   books:     book-token aliases into the work's vocabulary, applied after
 #              the generic ref fold (e.g. MK: MARK).
+#   cite_prefix: (cts-verse) letters the witness writes before its numbers in
+#              the passage-urn tail ("n2"): stripped; a tail without them
+#              yields no ref.
 #
 # `nabu align "MARK 2.3"` renders a verse across every witness below.
 
@@ -2534,3 +2537,22 @@ avesta:
         YtAshtad: urn:nabu:cab-corpus:YtAshtad
         YtZam: urn:nabu:cab-corpus:YtZam
         ParagnaLL: urn:nabu:cab-corpus:ParagnaLL
+
+kokinshu:
+  title: "Kokinshū (hachidaishu / kokubunken, on the Shinpen kokka taikan numbering)"
+  witnesses:
+    # Two witnesses of the Kokin wakashū under one numbering: the
+    # Hachidaishū's hand-annotated text (its Kokinshū, 1,111 poems, cited by
+    # the poem number) and NIJL's kokubunken text (1,110 poems cited "n<number>",
+    # its kana preface "kana…" outside the numbering). Spot-checked
+    # 2026-12-25: poems 2, 1000 and 1111 are the same poem in both.
+    # `nabu align "KOKIN 2"`.
+    - label: hachidaishu
+      extractor: cts-verse
+      documents:
+        KOKIN: urn:nabu:hachidaishu:kokinshu
+    - label: kokubunken
+      extractor: cts-verse
+      cite_prefix: "n"
+      documents:
+        KOKIN: urn:nabu:kokubunken:kokin

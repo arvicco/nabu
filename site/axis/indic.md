@@ -13,9 +13,9 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 50 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 51 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
 | `ambuda` | texts | attribution | wired · manual | 342 docs / 111,972 passages |
 | `ap90` | dictionary | nc | wired · manual | 34,882 entries |
@@ -25,11 +25,12 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `dharma-deccan` | texts | attribution | wired · auto | 1,711 docs / 28,391 passages |
 | `dharma-mdt` | texts | attribution | wired · auto | 734 docs |
 | `dharma-tamil` | texts | attribution | wired · auto | 1,275 docs / 18,133 passages |
-| `dpd` | dictionary | nc | wired · manual | 89,763 entries |
+| `dpd` | dictionary | nc | wired · manual | 89,860 entries |
 | `dsbc` | texts | nc | wired · manual | 427 docs / 162,308 passages |
 | `gra` | dictionary | nc | wired · manual | 12,783 entries |
 | `gretil` | texts | nc | wired · manual | 784 docs / 714,263 passages |
 | `gretil-legacy` | texts | nc | wired · manual | 22 docs / 83,383 passages |
+| `gretil-lemmas` | feature module | nc | wired · manual | lemma layer — automatic lemmas on the GRETIL Sanskrit texts |
 | `gu-wikisource` | texts | attribution | wired · manual | 207 docs / 1,462 passages |
 | `kannada-texts` | texts | attribution | wired · auto | 20 docs / 19,616 passages |
 | `madurai` | texts | attribution | wired · manual | 755 docs / 1,214,683 passages |
@@ -68,9 +69,9 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `wiktionary-ta` | dictionary | attribution | wired · manual | 13,855 entries |
 | `wiktionary-te` | dictionary | attribution | wired · manual | 23,325 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `san` 982,780 · `pli` 123,815 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 18,619 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,657 · `xct` 5,986 … and 33 more (`nabu axis indic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `san` 982,780 · `pli` 123,912 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 18,619 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,657 · `xct` 5,986 … and 33 more (`nabu axis indic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
 
 ## The desk's instruments
 

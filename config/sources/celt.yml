@@ -1,0 +1,22 @@
+celt:
+  adapter: Nabu::Adapters::Celt
+  adopted: "2026-12-25"
+  # celtic: the Irish text mass, Old Irish to Early Modern Irish, and the Hiberno-Latin.
+  axes: [celtic]
+  wired: false   # awaiting the first sync: a paced read of the list page and 505 XML texts
+                 # (506 GETs, 5 s apart, about 42 minutes, about 63 MB). EXPECT 505 documents,
+                 # 0 errored (any unknown entity quarantines its text: read the quarantine
+                 # list), the crawl report's census = 505 held; skips counted by rule: texts
+                 # whose header dates them 1700 or later. Eyeball nabu show urn:nabu:celt:G301043,
+                 # probe nabu search "Oided Chuind", then flip.
+  # CELT, Corpus of Electronic Texts (University College Cork): the texts
+  # composed before 1700, one TEI P4 file per text, keyed by hand from the
+  # print editions and proofed twice. Document = text (urn:nabu:celt:<id>),
+  # passage = a block of the body (paragraph, stanza, line, heading), cited
+  # by division path and ordinal. Left out by rule and counted: CELT's
+  # English and German translations, the later English, the modern
+  # translations from Irish, the six texts with no XML master. Terms: the
+  # FAQ's private-use and no-redistribution lines and each header's
+  # "academic research and teaching only" → research_private.
+  sync_policy: manual
+  index_policy: inline   # inline because: the whole corpus (505 texts, about 63 MB of XML) is one slice, far under the in-place row budget

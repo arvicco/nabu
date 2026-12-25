@@ -124,6 +124,22 @@ module Adapters
       JSON.parse(File.read(File.join(FIXTURES, "api", "collection-page1.json"))).merge("totalItems" => total)
     end
 
+    # A crawl of a never-synced tree fetches its own list (the collection
+    # pages, no document), so a crawl start never needs a sync first.
+    def test_the_crawl_list_hook_walks_the_collection_once
+      page = stub_request(:get, format(PAGE, 1)).to_return(status: 200, body: JSON.generate(collection_page(total: 10)))
+      Dir.mktmpdir do |dir|
+        crawler = quiet_adapter
+        assert Nabu::PacedCrawl.seeds_census?(crawler)
+        assert crawler.paced_crawls(dir).values.all?(&:universe_empty?)
+        assert_equal "listing: 10 id(s)", crawler.ensure_crawl_census!(dir)
+        refute crawler.paced_crawls(dir).values.any?(&:universe_empty?)
+        assert_nil crawler.ensure_crawl_census!(dir), "a held list is not fetched again"
+        assert_requested page, times: 1
+        refute Dir.exist?(File.join(dir, "docs")), "the hook fetches no document"
+      end
+    end
+
     def test_fetch_walks_the_collection_then_crawls_the_documents
       stub_request(:get, format(PAGE, 1)).to_return(status: 200, body: JSON.generate(collection_page(total: 10)))
       held = %w[MP0415_Berlin15 MP0022_Berk022 MP1024_Tab21 MP5650_QalehIrajO1]

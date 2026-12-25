@@ -253,6 +253,23 @@ module Adapters
       end
     end
 
+    # A crawl of a never-synced tree fetches its own list (one POST), so a
+    # crawl start never needs a sync first.
+    def test_the_crawl_list_hook_posts_the_listing_once
+      listing = stub_request(:post, LISTING)
+                .to_return(status: 200, body: File.read(File.join(FIXTURES, "map", "ajaxgetfilter.json")))
+      Dir.mktmpdir do |dir|
+        crawler = quiet_adapter
+        assert Nabu::PacedCrawl.seeds_census?(crawler)
+        assert crawler.paced_crawls(dir).values.all?(&:universe_empty?)
+        assert_equal "listing: 6 id(s)", crawler.ensure_crawl_census!(dir)
+        refute crawler.paced_crawls(dir).values.any?(&:universe_empty?)
+        assert_nil crawler.ensure_crawl_census!(dir), "a held list is not fetched again"
+        assert_requested listing, times: 1
+        refute Dir.exist?(File.join(dir, "items")), "the hook fetches no item"
+      end
+    end
+
     def test_no_held_listing_is_an_empty_cone
       Dir.mktmpdir do |dir|
         report = quiet_adapter.item_crawl(dir).slice!

@@ -173,6 +173,17 @@ module Nabu
         { DOCUMENT_CRAWL.name => document_crawl(workdir, progress: progress) }
       end
 
+      # The crawl-list hook (PacedCrawl.seeds_census?): a crawl started on
+      # a never-synced tree fetches the collection pages first; a held list is left to
+      # the syncs. The list's note, or nil when it was held.
+      def ensure_crawl_census!(workdir, progress: nil)
+        return nil if File.file?(listing_path(workdir))
+
+        FileUtils.mkdir_p(workdir)
+        write_listing!(workdir, walk_collection!(progress))
+        "listing: #{held_listing_ids(workdir).size} id(s)"
+      end
+
       # The documents lane over +workdir+: the held listing's ids in listing
       # order, held = docs/<id>.xml, one paced GET per id.
       def document_crawl(workdir, progress: nil)

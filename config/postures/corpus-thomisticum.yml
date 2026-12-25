@@ -1,0 +1,20 @@
+sources:
+  corpus-thomisticum:
+    # kind machine-postured — the corpus-thomisticum fold in kind_map.yml over metadata
+    # genre (the works index's group heading; the work itself for the opera maiora).
+    lect:
+      posture: dates
+      note: "bare lat at source grain; the works the site gives to Thomas carry his lifetime
+        (1225–1274), which the date band stages onto lat:med; the continuations, insertions
+        and false ascriptions are undated and stay bare lat; the two Italian poems among the
+        falsely ascribed (xtv, xpc) are it, undated"
+    dating: {posture: partial, note: "the site gives no chronology of the works: the works it
+        gives to Thomas (authentic, probable, doubtful, under his name in the page header)
+        carry his lifetime 1225–1274, class composition, raw 'author 1225–1274' (the
+        attributed-era class, the corpus-corporum precedent); other hands and false
+        ascriptions carry none. The edition statement (Leonine Romae 1888, Parmae 1856 …)
+        rides metadata edition, never a date. :structured"}
+    places: {posture: unplaced, note: "the site claims no place of composition or of
+        disputation for any work"}
+    script: {posture: implied, note: "Latin script in the edition's classicizing orthography
+        (u/v and i/j as the Leonine and Parma texts print them)"}

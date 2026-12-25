@@ -48,7 +48,10 @@ module Nabu
     # == What the keyword is
     #
     # Lemma mode: the passage's attested surface form (the inflected word,
-    # never the dictionary form). Text mode: a "quoted phrase" whole; three
+    # never the dictionary form), as the line writes it — a token resolved
+    # past editorial marks (λέγει on a line reading λέγ(ει)) is found with
+    # the marks set aside and shown with them (#locate_through_marks).
+    # Text mode: a "quoted phrase" whole; three
     # unquoted words that stand together in the line, all three (the index
     # matched them as an AND, but a reader asking for "in principio erat"
     # wants the phrase where it stands); otherwise the earliest single word.
@@ -160,6 +163,15 @@ module Nabu
       # marks (accents stay attached), and digits are word characters.
       WORD_CHAR = /[[:alpha:]\p{M}[:digit:]]/
       WORD_RUN = /[[:alpha:]\p{M}[:digit:]]+/
+
+      # Editorial marks an edition writes INSIDE a word — an abbreviation's
+      # expansion in brackets (λέγ(ει)), a supplied or restored stretch, a
+      # verse or line divider (ἰσχύ|ος) — that a lemma layer's token does
+      # not carry (#locate_through_marks), and the closing marks a keyword
+      # takes when it holds the opening one.
+      # const: a transcription convention — code, not corpus
+      EDITORIAL_MARK = /[()\[\]{}⟨⟩⸢⸣|]/
+      CLOSING_MARKS = { ")" => "(", "]" => "[", "}" => "{", "⟩" => "⟨", "⸣" => "⸢" }.freeze
 
       # The positions a page sorts by (class note, Order).
       # const: the sort vocabulary — code, not corpus
@@ -558,6 +570,7 @@ module Nabu
         display, cut_left, cut_right = region_display(hit.text, needles, hit.language, width)
         span = locate(display, needles, hit.language)
         span = locate_hyphen_joined(display, needles, hit) if span == [0, 0]
+        span = locate_through_marks(display, needles, hit.language) if span == [0, 0]
         left, keyword, right = split_on_span(display, span)
         row = Row.new(
           urn: hit.urn, language: hit.language, license_class: hit.license_class,
@@ -751,6 +764,38 @@ module Nabu
         end
         span = best_span(folded, map, needle_tiers)
         span ? [span[0], extend_to_word_end(display, span[1])] : [0, 0]
+      end
+
+      # The editorial-mark retry: a lemma layer's token is the word as
+      # resolved (λέγει, ἰσχύος) where the line as written carries marks
+      # inside it (λέγ(ει), ἰσχύ|ος), so the token is absent from the folded
+      # display. Drop the marks from the folded string — keeping each kept
+      # character's map entry, so the span maps back onto the text as
+      # written — and match again; the keyword is the written word, its
+      # inner marks kept, and a closing mark whose opening one it holds.
+      # A display with no such mark keeps the [0, 0] fallback.
+      def locate_through_marks(display, needle_tiers, language)
+        return [0, 0] unless display.match?(EDITORIAL_MARK)
+
+        folded, map = fold_map(display, language)
+        kept = folded.each_char.with_index.reject { |char, _index| char.match?(EDITORIAL_MARK) }
+        span = best_span(kept.map(&:first).join, kept.map { |_char, index| map[index] }, needle_tiers)
+        return [0, 0] unless span
+
+        [span[0], close_marks(display, span[0], extend_to_word_end(display, span[1]))]
+      end
+
+      # +finish+ moved past the closing marks that close an opening mark
+      # inside display[start...finish] — λέγ(ει takes its ")", ἡλίου does
+      # not take the ")" that only follows it.
+      def close_marks(display, start, finish)
+        while finish < display.length && (opener = CLOSING_MARKS[display[finish]])
+          keyword = display[start...finish]
+          break unless keyword.count(opener) > keyword.count(display[finish])
+
+          finish = extend_to_word_end(display, finish + 1)
+        end
+        finish
       end
 
       # The hit's "hyphen_join" tail from the catalog row (the annotation the

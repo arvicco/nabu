@@ -381,6 +381,16 @@ module Nabu
         { TRANSCRIPT_CRAWL.name => transcript_crawl(workdir, progress: progress) }
       end
 
+      # The crawl-list hook (PacedCrawl.seeds_census?): a crawl started on
+      # a never-synced tree fetches the Liste (one GET) first; a held list is left to
+      # the syncs. The list's note, or nil when it was held.
+      def ensure_crawl_census!(workdir, progress: nil)
+        return nil if File.file?(File.join(workdir, LISTE_FILE))
+
+        FileUtils.mkdir_p(workdir)
+        ensure_census!(workdir, progress)
+      end
+
       # The transcript lane's engine over +workdir+: the in-scope docIDs in
       # Liste order, held = transcripts/<docID>.xml, one paced GET each.
       def transcript_crawl(workdir, progress: nil)

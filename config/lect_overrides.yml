@@ -631,6 +631,17 @@ sources:
     # in Corpus Coranicum's DMG-style transliteration), so the claim
     # carries the held script, ~latn (the quranic-corpus row's shape).
     ara-Latn: { lect: "ara:cla~latn", tier: certain }
+  transcriboquest-2025:
+    # TranscriboQuest 2025 stores each manuscript under its anchor; the
+    # deposit's README names the stage, which two anchors leave out. Each
+    # code is carried by ONE manuscript of the seven, so the source row is
+    # that manuscript's claim: Stockholm KB A 110 (copied 1385-1400, "Old
+    # Swedish" in the README) and the Munich 2° Cod. ms. 314 (15th c.,
+    # "Bavarian, Early Modern" — Early New High German; the Bavarian
+    # variety has no registry node, declared coarse). The other codes
+    # (fro, frm, mga, osp) are the claim as they stand.
+    sv: { lect: "sv:old", tier: certain }
+    de: { lect: "de:early", tier: certain }
   wiktionary-gmq-osw:
     # Wiktionary's Old Swedish (gmq-osw, no ISO code; the codemap's own
     # gmq-osw → sv:old row) stored under the held fornsvenska tag sv so

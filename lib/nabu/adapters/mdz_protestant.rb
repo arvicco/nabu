@@ -262,6 +262,20 @@ module Nabu
         @seeds.to_h { |seed| [seed.id, page_crawl(workdir, seed.id, progress: progress)] }
       end
 
+      # The crawl-list hook (PacedCrawl.seeds_census?): a crawl started on
+      # a never-synced tree fetches each seed book's IIIF manifest not
+      # held (one GET each) first; a held list is left to the syncs. The list's note, or nil when it was held.
+      def ensure_crawl_census!(workdir, progress: nil)
+        missing = @seeds.map(&:id).reject { |id| File.file?(manifest_path(workdir, id)) }
+        return nil if missing.empty?
+
+        FileUtils.mkdir_p(workdir)
+        missing.each { |id| refresh_manifest!(workdir, id) }
+        note = "manifests: #{missing.size} fetched (#{missing.join(', ')})"
+        progress&.call("#{note}\n")
+        note
+      end
+
       # Object +bsb+'s page lane over +workdir+ (its spec retuned by this
       # instance's knobs; +slice+ overrides the budget). Public so an
       # offline surface can #diagnose the crawl without crawling.

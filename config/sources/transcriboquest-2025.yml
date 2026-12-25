@@ -1,0 +1,23 @@
+transcriboquest-2025:
+  adapter: Nabu::Adapters::Transcriboquest2025
+  adopted: "2026-12-25"
+  # romance: Old/Middle French and Old Castilian; celtic: the Irish Amra;
+  # germanic: Old Swedish and Bavarian Early New High German.
+  axes: [romance, celtic, germanic]
+  wired: true   # first sync verified 2026-12-25: 7 documents / 1,272 passages
+  # EXPECT (the deposit's README metrics): 7 documents (the 7 manuscript
+  # folders) over 18 ALTO pages, 1,279 TextLines less the empty ones (the
+  # fixture's Irish page: 107 lines, 6 empty); 0 unrecognized; skipped by
+  # rule the 7 METS files and README.md (8). Eyeball nabu show
+  # urn:nabu:transcriboquest-2025:kb-a-110, probe nabu search
+  # "hafdhe sighnat hona" (→ …:kb-a-110:st-bar-2.l1).
+  sync_policy: manual   # a versioned Zenodo deposit; the directory pin fails loudly on change
+  # TranscriboQuest 2025, Medieval Vernacular Religious Texts (Zenodo
+  # 17062963, doi:10.5281/zenodo.17062963): hand-keyed graphemic ALTO
+  # transcriptions (CATMuS Medieval guidelines, SegmOnto zones) of pages of
+  # seven manuscripts, 11th–15th c., each in its own language — Old and
+  # Middle French, Middle Irish with Latin, Old Swedish, Old Castilian,
+  # Bavarian Early New High German. One zip read by Range: the ALTO pages,
+  # the METS files and README.md only, never the page images. Document =
+  # manuscript, passage = line (<page>.l<n>). LICENCE: the record's licence
+  # field cc-by-4.0 → attribution.

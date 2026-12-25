@@ -263,7 +263,9 @@ module Nabu
                                    "not with sense/similar_to." },
           scan: { type: "boolean", default: false,
                   description: "Filter-first walk (the CLI's search --scan): EVERY match of query " \
-                               "(or lemma) is walked in corpus order through the filters — " \
+                               "(or lemma) is walked in passage order (the order each source was " \
+                               "loaded; a lemma scan scoped to a per-book Bible edition reads its books " \
+                               "in the verse hub's order) through the filters — " \
                                "deterministic, never sampled, no ceiling. Needs a filter. Without it " \
                                "a filtered page is already completed by a bounded walk; use scan when " \
                                "the note says that walk stopped. Not with near/words." },
@@ -437,7 +439,8 @@ module Nabu
                                  limit: fetch, morph: morph, from: from, to: to, place: place,
                                  kind: kind, facets: facets, meter: meter, meter_pattern: meter_pattern, words: words,
                                  lect: lect, lects: lects, script: script, date_basis: date_basis, gloss: gloss,
-                                 source: source, sources: sources, scan: walk == :scan, sort: sort)
+                                 source: source, sources: sources, scan: walk == :scan, sort: sort,
+                                 exclude: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES)
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
         results, groups, moved = order_and_fold(results, term: term, lang: args["lang"], catalog: catalog,
                                                          fulltext: fulltext, limit: limit,
@@ -749,8 +752,11 @@ module Nabu
       # include_restricted — subtracted class by class, so the number never
       # reveals what the page would withhold.
       def count_search(mode, term, catalog:, fulltext:, include_restricted:, filters:, left_out: nil)
-        total = search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters)
-        if !include_restricted && filters[:license].nil?
+        exclude = include_restricted ? [] : EXCLUDED_LICENSE_CLASSES
+        total = search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters, exclude: exclude)
+        # The lemma count holds the classes out itself (layer rows by their
+        # own class, LemmaSearch#count); the text count subtracts them here.
+        if mode != :lemma && !include_restricted && filters[:license].nil?
           total -= EXCLUDED_LICENSE_CLASSES.sum do |klass|
             search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters.merge(license: klass))
           end
@@ -763,13 +769,13 @@ module Nabu
         raise InvalidArguments, e.message
       end
 
-      def search_total(mode, term, catalog:, fulltext:, filters:)
+      def search_total(mode, term, catalog:, fulltext:, filters:, exclude: [])
         facets = (filters[:facets] || {}).merge(filters[:kind] ? { "kind" => filters[:kind] } : {})
         if mode == :lemma
           return Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext, lects: filters[:lects] || :auto)
                                    .count(term, **filters.slice(:lang, :license, :morph, :gloss, :source, :sources,
                                                                 :from, :to, :place, :lect, :script, :date_basis),
-                                          facets: facets.empty? ? nil : facets)
+                                          facets: facets.empty? ? nil : facets, exclude: exclude)
         end
 
         Query::Search.new(catalog: catalog, fulltext: fulltext, lects: filters[:lects] || :auto)
@@ -922,7 +928,7 @@ module Nabu
       def run_search(mode, term, catalog:, fulltext:, lang:, license:, limit:, near: nil, window: nil, morph: nil,
                      from: nil, to: nil, place: nil, kind: nil, facets: nil, meter: nil, meter_pattern: nil,
                      words: false, lect: nil, lects: nil, script: nil, date_basis: nil, gloss: nil,
-                     source: nil, sources: nil, scan: false, sort: nil)
+                     source: nil, sources: nil, scan: false, sort: nil, exclude: [])
         # kind is one more named facet (the CLI's facet_filters shape); an
         # explicit kind arg wins over a facets "kind" key.
         facets = (facets || {}).merge(kind ? { "kind" => kind } : {})
@@ -935,10 +941,14 @@ module Nabu
                           near: near, window: window, lang: lang, license: license, limit: limit,
                           source: source, sources: sources, **documents), searcher]
           elsif mode == :lemma
-            searcher = Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto)
+            # The scan walks a per-book edition in the verse hub's book order.
+            book_order = Query::BookOrder.from_registry(resolve(@alignments)) if scan
+            searcher = Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto,
+                                              book_order: book_order)
             walk = scan ? { walk_ceiling: nil } : {}
             [searcher.run(term, lang: lang, license: license, limit: limit, morph: morph, gloss: gloss,
-                                source: source, sources: sources, sort: sort, **documents, **walk), searcher]
+                                source: source, sources: sources, sort: sort, exclude: exclude, **documents,
+                                **walk), searcher]
           elsif scan
             searcher = Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto)
             [searcher.run_scan(term, lang: lang, license: license, limit: limit,
