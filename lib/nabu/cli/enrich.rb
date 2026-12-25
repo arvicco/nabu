@@ -26,7 +26,7 @@ module Nabu
       RESUMABLE: the campaign checkpoints at every shard flush — re-fire
       the same command after any interruption and it continues where the
       shelf left off. LANGUAGE accepts the catalog code or common aliases
-      (lat/la, syc/syriac). grc is measured but deliberately parked for
+      (lat/la, syc/syriac, xct/tibetan). grc is measured but deliberately parked for
       its own wave.
 
       Latin's one-time setup: the venv (python + stanza + the la model) is
@@ -44,6 +44,19 @@ module Nabu
       SEDRA is CC BY-NC 4.0, so the lane's records carry license class
       "nc".
 
+      Classical Tibetan (xct; alias tibetan) needs no venv and no model
+      either, and reads the Derge Kangyur only: ACTib v2.0's part-of-speech
+      tags (automatic annotation, CC BY 4.0) are joined to each held
+      Kangyur passage through the published anchor map (nabu-data
+      xct/actib-anchors) and kept only when ACTib's tokens spell the
+      passage exactly; each token gets a lookup lemma from the held
+      Classical Tibetan Corpus tables (form + tag, upstream's own rule; no
+      context, so a verb homograph keeps every candidate), final tsheg
+      dropped. Passages that cannot be joined land nothing and are counted
+      by reason. Needs canonical/actib, canonical/nabu-data and
+      canonical/classical-tibetan. The tags stay on the shelf beside each
+      token; the projection indexes the lemmas.
+
       When the shelf holds other lanes, --index and --index-only project
       LANGUAGE's lane alone and re-derive the lemma rollup only for the
       sources that lane names.
@@ -58,6 +71,7 @@ module Nabu
                                                gold-annotated passages, score
                                                folded-lemma accuracy per source
         nabu lemma-enrich syc --index          the SEDRA lane, then project it
+        nabu lemma-enrich xct --index          the ACTib lane, then project it
     HELP
     option :dry_run, type: :boolean, default: false,
                      desc: "Census the uncovered slice and print the ETA; run nothing"
@@ -126,6 +140,10 @@ module Nabu
                "skipped: #{commas(result.skipped_covered)} covered, " \
                "#{commas(result.skipped_shelved)} shelved, #{commas(result.skipped_empty)} empty"
         say line
+        unless result.unjoined.empty?
+          reasons = result.unjoined.sort.map { |reason, count| "#{commas(count)} #{reason.tr('_', ' ')}" }
+          say "  not joined (nothing shelved): #{reasons.join(', ')}"
+        end
         say "  model: #{result.model} #{result.model_version} (#{result.package})"
         say "  shelf: #{shelf.language_dir(language)}"
       ensure
@@ -346,7 +364,8 @@ module Nabu
 
       def lemma_worker_argv(language, config)
         Nabu::LemmaEnrich.worker_argv(language: language, venv: options[:venv],
-                                      sedra_dir: config.source_workdir("sedra"), rule: options[:ambiguity])
+                                      sedra_dir: config.source_workdir("sedra"), rule: options[:ambiguity],
+                                      canonical_dir: config.canonical_dir)
       end
 
       # Project the shelf into passage_lemmas now (tier silver,

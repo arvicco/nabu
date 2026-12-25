@@ -1,0 +1,34 @@
+འདི་/d.dem ལ་/case.all ཚེ་/n.count དང་/case.ass ལྡན་པ་/n.v.past.n.v.pres དག་/d.plural ཡོངས་/d.plural སུ་/case.term དག་/v.invar ན་/cv.loc འདི་/d.dem ལྟ/n.rel ར་/case.term p22//page.num ln1/line.num ཅང་/cl.focus མི་/neg སྨྲ་བ/n.v.fut.n.v.pres ས་/case.agn དེ་/d.dem དེ་/d.dem བཞིན་/n.rel དུ་/case.term འཛིན་/v.pres ཏོ/cv.fin །/punc །/punc <utt>
+།/punc །/punc <utt>
+བམ་པོ་/n.count གཉིས་པ་/num.ord སྟེ་/case.sem ཐ་མ/num.ord འོ/case.fin །/punc །/punc <utt>
+སྤྱི་/d.plural སྡོམ་/v.pres ལ/n.count །/punc <utt>
+ཤེས་བཞིན་//n.count དང་/case.ass ནི་/cl.focus ས་བོན་/n.count དང་/case.ass །/punc །/punc <utt>
+མ་/neg བསྐོས་པ་//v.past དང་/case.ass ཡང་/adv.proclausal ཡང་/adv.proclausal དང་/case.ass །/punc །/punc <utt>
+ཆུ་/n.mass དང་/case.ass ཁྱིམ་/n.count དང་/case.ass བསམས་/v.past བཞིན་/n.rel དང་/case.ass །/punc །/punc <utt>
+འགྲོན་/n.count མང་/v.pres རྐུན་//n.count མ་/neg མཆོད་སྟོན་/n.count ནོ/case.fin །/punc །/punc <utt>
+སྡོམ་/n.count ལ/case.all །/punc <utt>
+བརྫུན་/n.count ln2/line.num སྐྱོན་/n.count དགེ་སློང་/n.count ཕྲ་མ་/n.count དང་/case.ass །/punc །/punc <utt>
+སྐྱོ་སྔོགས་//n.count བྱེད་/v.pres དང་/n.count སྟོན་པ་/n.v.pres དང་/case.ass །/punc །/punc <utt>
+འདོན་/n.count དང་/case.ass གནས་/n.count ངན་/n.count ལེན་/v.pres དང་/n.count ཆོས/n.count །/punc །/punc <utt>
+བཤེས་/n.count ངོ/n.count ར་/case.term བྱེད་/v.pres དང་/n.count ཁྱད་/n.count དུ་/case.term གསོད//v.invar །/punc །/punc <utt>
+ཚེ་/n.count དང་/case.ass ལྡན་པ་/n.v.past.n.v.pres དག་/d.plural ལྟུང་/n.count བྱེད་/v.pres ཀྱི་/cv.gen ཆོས་/n.count དགུ་/num.card བཅུ་པོ་/num.card འདི་/d.dem དག་/d.plural ནི་/cl.focus ཟླ་བ་/n.count ཕྱེད་/num.card ཕྱེད་/num.card ཅིང་/n.count སོ་སོ/p.indef ར་/case.term ཐར་པ/n.v.past.n.v.pres འི་/case.gen མདོ་/n.count གདོན་པ་//n.v.past ལས་/case.abl འབྱུང་/v.fut.v.pres ངོ་/cv.fin །/punc །/punc <utt>
+ཤེས་/n.count བཞིན་/n.rel དུ་/case.term ln3/line.num བརྫུན་/n.count སྨྲ་/v.fut.v.pres ན་/cv.loc ལྟུང་/n.count བྱེད་/v.pres དོ/cv.fin །/punc །/punc <utt>
+མི/n.count འི་/case.gen སྐྱོན་/n.count ནས་/case.ela སྨྲ་/v.fut.v.pres ན་/cv.loc ལྟུང་/n.count བྱེད་/v.pres དོ/cv.fin །/punc །/punc <utt>
+དགེ་སློང་/n.count ལ་/case.all ཕྲ་མ་/n.count བྱེད་/v.pres ན་/cv.loc ལྟུང་/n.count བྱེད་/v.pres དོ/cv.fin །/punc །/punc <utt>
+ཡང་/n.count དགེ་སློང་/n.count གང་/p.interrog དགེ་འདུན་/n.count མཐུན་པ/n.v.past.n.v.pres ས་/case.agn ཆོས་/n.count བཞིན་/n.rel དུ་/case.term རྩོད་པ་/n.v.pres སྦྱངས་པ/n.v.past ར་/case.term ཤེས་/v.invar བཞིན་/n.rel དུ་/case.term ཡང་/cl.focus ལས་/n.count ཀྱིས་/case.agn སྐྱོ་སྔོགས་//n.count བྱེད་/v.pres ན་/cv.loc ལྟུང་/n.count བྱེད་/v.pres དོ/cv.fin །/punc །/punc <utt>
+ཡང་/n.count དགེ་སློང་/n.count གང་/p.interrog བུད་མེད་/n.count ཀྱི་/case.gen ཡུལ་/n.count ལ་/case.all ཚིག་/n.count ln4//line.num ལྔ/num.card འམ་/n.count དྲུག་/num.card ལས་/case.abl ལྷག་པ/n.v.invar ར་/case.term ཆོས་/n.count སྟོན་/v.pres ན་/cv.loc རིག་པ/n.v.invar འི་/case.gen སྐྱེས་པ་/n.v.past མ་/neg གཏོགས་/v.past ཏེ་/cv.sem ལྟུང་/n.count བྱེད་/v.pres དོ/cv.fin །/punc །/punc <utt>
+ཡང་/n.count དགེ་སློང་/n.count གང་/p.interrog གང་ཟག་/n.count བསྙེན་པ/n.v.past.n.v.pres ར་/case.term མ་/neg རྫོགས་པ་/n.v.invar དང་/case.ass ཚིག་/n.count གིས་/case.agn ཆོས་/n.count འདོན་/v.pres ན་/cv.loc ལྟུང་/n.count བྱེད་/v.pres དོ/cv.fin །/punc །/punc <utt>
+ཡང་/n.count དགེ་སློང་/n.count གང་/p.interrog གང་ཟག་/n.count བསྙེན་པ/n.v.past.n.v.pres ར་/case.term མ་/neg རྫོགས་པ་/n.v.fut.n.v.pres ལ་/case.all གནས་/v.invar ངན་/n.count ལེན་/v.pres གྱི་/cv.gen ལྟུང་བ་/n.v.invar བརྗོད་/v.fut.v.past ན་/cv.loc དགེ་འདུན་/n.count གྱིས་/case.agn ln5//line.num གནང་བ་/n.v.invar མ་/neg གཏོགས་/v.past ཏེ་/cv.sem ལྟུང་/n.count བྱེད་/v.pres དོ/cv.fin །/punc །/punc <utt>
+ཡང་/n.count དགེ་སློང་/n.count གང་/p.interrog གང་ཟག་/n.count བསྙེན་པ/n.v.past.n.v.pres ར་/case.term མ་/neg རྫོགས་པ་/n.v.fut.n.v.pres ལ་/case.all མི/n.count འི་/case.gen ཆོས་/n.count བླ་མ་/n.count བདེན་པ་/n.count སྨྲ་/v.fut.v.pres ན་/cv.loc ལྟུང་/n.count བྱེད་/v.pres དོ/cv.fin །/punc །/punc <utt>
+ཡང་/n.count དགེ་སློང་/n.count གང་/p.interrog སྔ/adv.temp ར་/case.term ལེགས་པ/n.v.invar ར་/case.term རུང་བ/n.v.invar ར་/case.term བྱས་/v.past ནས་/n.count དེ/d.dem འི་/case.gen འོག་/n.rel ཏུ་/case.term འདི་/d.dem སྐད་/n.rel ཅེས/cl.quot །/punc <utt>
+ཚེ་/n.count དང་/case.ass ལྡན་པ་/n.v.past.n.v.pres དག་/d.plural གིས་/case.agn འདི་/d.dem ལྟ/n.rel ར་/case.term བཤེས་/n.count ངོ/n.count ར་/case.term བྱས་/v.past ཏེ/cv.sem །/punc <utt>
+དགེ་/n.count ln6//line.num འདུན་/v.invar གྱི་/cv.gen རྙེད་པ/n.v.invar ར་/case.term བསྔོས་པ་//n.count བདག་/p.pers གི་/case.gen གང་ཟག་/n.count ལ་/case.all བསྔོས་/v.past སོ་/n.count ཞེས་/cl.quot ཟེར་/v.fut.v.pres ན་/cv.loc ལྟུང་/n.count བྱེད་/v.pres དོ/cv.fin །/punc །/punc <utt>
+ཡང་/n.count དགེ་སློང་/n.count གང་/p.interrog ཟླ་བ་/n.count ཕྱེད་/num.card ཕྱེད་/num.card ཅིང་/n.count སོ་སོ/p.indef ར་/case.term ཐར་པ/n.v.past.n.v.pres འི་/case.gen མདོ་/n.count གདོན་པ་//adj འདོན་པ་/n.v.pres ན་/case.loc འདི་/d.dem སྐད་/n.rel ཅེས/cl.quot །/punc <utt>
+ཚེ་/n.count དང་/case.ass ལྡན་པ་/n.v.past.n.v.pres དག་/d.plural གང་/p.interrog དག་/d.plural གིས་/case.agn དགེ་སློང་/n.count རྣམས་/d.plural འགྱོད་པ་/n.v.invar དང་/case.ass །/punc <utt>
+ཡིད་/n.count ལ་/case.all གཅགས་པ་/n.v.invar དང་/case.ass །/punc <utt>
+གནོད་པ/n.count ར་/case.term ln7/numeral འགྱུར་བ་/n.v.fut.n.v.pres བསླབ་པ/n.count འི་/case.gen གཞི་/n.count ཕྲན་ཚེགས་/n.prop རབ་/n.count ཏུ་/case.term ཕྲ་བ་/n.count འདི་/d.dem དག་/d.plural གིས་/case.agn ཟླ་བ་/n.count ཕྱེད་/num.card ཕྱེད་/num.card ཅིང་/n.count སོ་སོ/p.indef ར་/case.term ཐར་པ/n.v.past.n.v.pres འི་/case.gen མདོ་/n.count གདོན་པ་//adj བཏོན་པ་/n.v.past དག་/d.plural གིས་/case.agn ཅི་/p.interrog ཞིག་/d.indef བྱ་/v.fut ཞེས་/cl.quot ཟེར་/v.fut.v.pres ཞིང་/n.count བསླབ་པ་/n.count ཁྱད་/n.count དུ་/case.term གསོད་/v.pres ན་/cv.loc ལྟུང་/n.count བྱེད་/v.pres དོ/cv.fin །/punc །/punc <utt>
+།/punc །/punc <utt>
+སྡོམ་/n.count ལ/case.all །/punc <utt>
+ས་བོན་/n.count འཕྱ་བ་/n.v.fut.n.v.pres བསྒོ་བ་/n.v.invar དང་/case.ass །/punc །/punc <utt>
+ཁྲི་/num.card དང་/case.ass གདིང་//n.count དང་/case.ass སྐྲོད་/v.pres པ་/skt དང་/case.ass །/punc །/punc <utt>
+p23//page.num ln1/line.num ཕྱི/n.count ས་/case.agn གནོན་/v.pres འབྱུང་བ་/n.v.fut.n.v.pres འདེབས་པ་/n.v.pres དང་/case.ass །/punc །/punc <utt>

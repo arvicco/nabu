@@ -834,7 +834,7 @@ language_notes(id, lang_code, kind[name|family|context|…], body, source,
 
 **The shipped model-driven lanes (P84-1, P93-4).** Two local-model lanes landed after this section was first designed, and both settled the bridge question the same way: ONE Python subprocess per campaign inside an owner-bootstrapped venv (`rake tools:stanza[<lang>]` / `rake tools:embed`), spoken to over a line protocol through `Shell.duplex` — no HTTP sidecar, no per-call spawning, Ruby stays the orchestrator, and the suite drives a fake worker over the identical protocol.
 
-- **Silver lemmatization** (`nabu lemma-enrich`, P84-1; [lemma-enrichment.md](lemma-enrichment.md)): a Stanza tagger fills the passages no gold annotation covers, wave 1 Latin; Classical Syriac's lane runs the SEDRA form resolver instead of a model (§16 shelf five). Its output is an ACQUISITION — JSONL shards on the `local-lemmas` shelf through `Nabu::LemmaShelf` (§16) — projected into `passage_lemmas` as tier `silver` only on request (`--index`/`--index-only`), never by a rebuild.
+- **Silver lemmatization** (`nabu lemma-enrich`, P84-1; [lemma-enrichment.md](lemma-enrichment.md)): a Stanza tagger fills the passages no gold annotation covers, wave 1 Latin; Classical Syriac's lane runs the SEDRA form resolver instead of a model, Classical Tibetan's lays ACTib's tags on the Kangyur with a lookup lemma (§16 shelf five). Its output is an ACQUISITION — JSONL shards on the `local-lemmas` shelf through `Nabu::LemmaShelf` (§16) — projected into `passage_lemmas` as tier `silver` only on request (`--index`/`--index-only`), never by a rebuild.
 - **Silver scansion** (`nabu scan-meter`, P152; §16 shelf eight): a rule-based syllabifier + quantitative scanner (`Nabu::Scansion`, no model, no lexicon) for Greek and Latin dactylic verse — hexameter and elegiac pentameter only — over the lines no gold meter covers. Its verdicts are HEAVY-derived under the cost law — JSONL shards on the `local-meter` shelf through `Nabu::MeterShelf` — and reach the meter layer (`enrichments`, kind `meter`, model `nabu-scan`, payload grade `silver`) only through the owner-armed projection, which then replays in every builder pass. Validated against the held pedecerto/hypotactic gold (§16).
 - **Semantic embeddings** (`nabu embed`, P93-4; [embed.md](embed.md)): `multilingual-e5-base` run locally over the `embed_index: true` literary core into `local/vectors.sqlite3` — the time-heavy instance store whose lifecycle §5 describes (keyed `(model, urn)` + text sha, rebuild-proof, delta-only). Same-language retrieval only; the gloss-vector half of the original design was not built.
 
@@ -3402,6 +3402,25 @@ passage that gains gold rows is skipped by the projection. When the shelf
 holds several lanes, `--index`/`--index-only` project the named lane alone
 (`LemmaShelf#lane`, a per-lane cache file beside the whole-shelf one) and
 re-derive the lemma rollup only for the sources that lane names.
+
+The third lane is Classical Tibetan (`lemma-enrich xct`), also no model,
+and the first to read one source of its language only (`sources:` on the
+lane — the Derge Kangyur, not the 4.2 M other xct passages):
+`script/actib_lemma_worker.rb` over `Nabu::ActibTokenLayer` lays ACTib
+v2.0's automatic part-of-speech tags (the `actib` module's pos/ layer) on
+the held passages through the anchor map Nabu publishes as nabu-data
+`xct/actib-anchors` (URN → ACTib volume, page, line), keeping a line only
+under token parity (ACTib's forms concatenated equal the passage's letters
+without whitespace) — the rest land nothing and are counted by reason
+(the worker answers `null` for them and an `unjoined` tally; requests
+carry the urns beside the texts, which the model workers ignore). The
+lemma is the Classical Tibetan Corpus lookup (form + SOAS tag; non-verb
+table, then every verb-table candidate, then the form), final tsheg
+dropped; the shelf token's third slot carries ACTib's tag verbatim, and
+the records carry `license_class: "attribution"`. It is sited on the
+shelf rather than as a rebuild-time layer (the Pāli `LemmaLayers` route)
+by the cost law: some 25 M tokens and 14 M index rows are a heavy
+derivation, run by its own command, never by a rebuild.
 
 **Shelf six: `local/shelves/local-dates/` (P122-1)** — the silver-lemma
 mold at DOCUMENT grain: model- or tool-emitted date ESTIMATES, which cost

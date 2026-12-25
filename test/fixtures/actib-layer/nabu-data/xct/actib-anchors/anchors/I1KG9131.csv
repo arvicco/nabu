@@ -1,0 +1,3 @@
+ID,URN,Passage_SHA256,ACTib_Volume,ACTib_Page,ACTib_Line,Status,Distance
+a-toh2-11b-6,urn:nabu:derge-kangyur:toh2:11b.6,5dcdde307dc9b88b816da9eb915e942fd32b0ad2a4985579d76524e8ecb57d01,I1KG9131,22,6,exact,
+a-toh2-11b-7,urn:nabu:derge-kangyur:toh2:11b.7,72887c35a5b2dbb51b51c3ea9f36fc1f69bf0bb143f32c43826a25ea110fffee,I1KG9131,22,7,exact,
