@@ -750,7 +750,9 @@ namespace :site do
       fulltext_path: File.join(File.dirname(catalog_path), Nabu::Config::FULLTEXT_DB_FILENAME),
       as_of: Date.today,
       # A feature module's holdings cell states its declared function: phrase.
-      module_functions: Nabu::Ops::ModuleFunctions.load(config.sources_path)
+      module_functions: Nabu::Ops::ModuleFunctions.load(config.sources_path),
+      # The hand-written walk-throughs, one include per desk; read, never written.
+      examples_dir: File.expand_path("site/_includes/desk_examples", __dir__)
     )
     results = generator.generate!
     counts = File.exist?(catalog_path) ? "live catalog #{catalog_path}" : "no catalog (holdings say so)"

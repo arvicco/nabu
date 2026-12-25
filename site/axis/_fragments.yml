@@ -15,6 +15,9 @@
 #                     shelves, alignment works, reference/etym coverage.
 #     recipes:        list of {cmd, note} — the axis's OWN shipped surfaces
 #                     beyond the generic quartet (every cmd must be real).
+#     holdings:       list of slugs naming the desk's main holdings in the
+#                     page lead, where the size ranking misleads (optional —
+#                     without it the lead names the five largest).
 #     display:        terminal/display setup for the axis's scripts, mined
 #                     from docs/display.md §2/§3 (optional — omit if none).
 #
@@ -80,6 +83,9 @@ kinds:
   starling: etymological bases
 
 classical:
+  # Named by hand: by size alone the lead would open on the uncorrected
+  # OCR of early prints (wellcome, e-rara).
+  holdings: [perseus-greek, perseus-latin, first1k-greek, glaux, digiliblt, corpus-corporum]
   instruments: |
     - **Gold-lemma languages:** grc and lat — the Perseus canons, First1KGreek,
       Diorisis, and the grc/lat PROIEL and UD treebanks. `search --lemma`,
@@ -122,6 +128,9 @@ classical:
 # P46 refresh (owner report): the P45 wave LANDED — the stale "landing
 # shelf by shelf" blurb replaced with the desk as it stands.
 romance:
+  # Named by hand: by size alone the lead would open on the uncorrected
+  # OCR of early prints (wellcome, e-rara).
+  holdings: [bfm, biblia-medieval, cantigas, ctilc, theatre-classique, littre]
   blurb: |
     The continuum is on the shelves end to end: **digilibLT**'s late-antique
     secular prose (2nd–7th c.), **CroALa**'s Croatian Latin (a 976 CE charter
@@ -216,6 +225,9 @@ slavic:
       combining range in the terminal's non-ASCII slot.
 
 germanic:
+  # Named by hand: by size alone the lead would open on the early-print
+  # transcriptions (eebo-tcp, ecco-tcp, evans-tcp) and the OCR of wellcome.
+  holdings: [aspr, doec, rea, menota, mhdbdb, cme, dta]
   blurb: |
     The desk spans all three Germanic branches. **East** is Gothic (Wulfila,
     gold-lemmatized in PROIEL). **West** runs Old English (ASPR verse, ISWOC

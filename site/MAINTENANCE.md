@@ -134,8 +134,16 @@ At **every phase gate**, alongside the README/library.md truthfulness pass
    persona, desc and member list to the registry; only the dated counts are
    free to drift). Commit the regenerated pages — they are static-site
    artifacts, deployed only on a push to `site/**`. New per-axis prose (a
-   fresh CLI recipe, a display note) is a `_fragments.yml` edit followed by
-   a regeneration.
+   fresh CLI recipe, a display note, the hand-named main holdings of the
+   page's lead) is a `_fragments.yml` edit followed by a regeneration. A
+   desk's page leads with what the field can do: its walk-throughs, one
+   hand-written include per desk at `site/_includes/desk_examples/<name>.md`
+   (live commands with their output, dated), which the page pulls in with
+   a Jekyll include — the generator only checks that the file exists, so
+   a new desk include needs one regeneration to appear and later edits to
+   it none. The /examples/ page keeps the general examples and one short
+   entry per desk walk-through, under the heading it once had there, so
+   old links still land.
 8. **Rendered read-back** (owner rule 2026-09-18 — a raw `{{ … }}` shipped
    live in a post's front matter and a baseurl-less link sat broken for
    weeks; "even one leak should have been caught"): after any site edit,

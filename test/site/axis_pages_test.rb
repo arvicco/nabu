@@ -49,9 +49,11 @@ class AxisPagesTest < Minitest::Test
   end
 
   # The member slugs backticked in the "## The shelves" table, in row order.
+  # The section closes at the next heading or, where it is the page's last
+  # section, at the footer's rule.
   def table_slugs(name)
-    section = body(name)[/^## The shelves\n(.*?)(?=^## )/m, 1]
-    refute_nil section, "#{name}: expected a '## The shelves' section closed by a following '## ' heading"
+    section = body(name)[/^## The shelves\n(.*?)(?=^## |^---\s*$)/m, 1]
+    refute_nil section, "#{name}: expected a '## The shelves' section closed by a heading or the footer rule"
     section.lines.filter_map { |line| line[/^\|\s*`([^`]+)`\s*\|/, 1] }
   end
 
@@ -140,6 +142,26 @@ class AxisPagesTest < Minitest::Test
       assert pointer_at < shelves_at,
              "#{axis.name}: the Quickstart pointer must sit before the '## The shelves' heading"
     end
+  end
+
+  # A desk's hand-named main holdings (`holdings:` in the fragments file)
+  # name only that desk's public members — a renamed or moved source fails
+  # here instead of silently dropping out of the lead.
+  def test_curated_main_holdings_name_the_desks_own_public_members
+    fragments = YAML.safe_load_file(File.join(AXIS_DIR, "_fragments.yml"))
+    axes.each_axis do |axis|
+      curated = fragments.dig(axis.name, "holdings") or next
+      assert_empty curated - registry.public_axis_members(axis.name),
+                   "#{axis.name}: every curated main holding is a public member of the desk"
+    end
+  end
+
+  # Each desk's hand-written walk-throughs (site/_includes/desk_examples/)
+  # belong to a registered desk.
+  def test_desk_walk_through_includes_belong_to_registered_desks
+    dir = File.join(ROOT, "site", "_includes", "desk_examples")
+    names = Dir.glob(File.join(dir, "*.md")).map { |path| File.basename(path, ".md") }
+    assert_empty names - axes.each_axis.map(&:name), "a desk_examples include with no desk"
   end
 
   # ---- the /axis/ index (the site rendition of docs/axes.md) --------------
