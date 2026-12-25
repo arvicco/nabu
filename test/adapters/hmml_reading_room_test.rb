@@ -134,11 +134,14 @@ module Adapters
       assert_equal "syc", tag.call(["Syriac", "Turkish Garshuni"], garshuni, 1600, 1700), "the first mapped name wins"
     end
 
+    # The registry's codemap carries both rows (2026-12-25); the
+    # per-collection override rows were retired onto it.
     def test_the_turkish_garshuni_tags_resolve_to_the_script_lects
-      rows = YAML.safe_load_file(File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_overrides.yml"))
-                 .dig("sources", "hmml-reading-room")
-      assert_equal "ota~syrc", rows.dig("ota-Syrc", "lect")
-      assert_equal "tr~syrc", rows.dig("tr-Syrc", "lect")
+      lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"),
+                               overrides_path: File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_overrides.yml"))
+      assert_equal "ota~syrc", lects.resolution("ota-Syrc", source: "hmml-reading-room").id
+      assert_equal "tr~syrc", lects.resolution("tr-Syrc", source: "hmml-reading-room").id
+      assert_equal "codemap", lects.resolution("tr-Syrc", source: "hmml-reading-room").basis
     end
 
     def test_neo_aramaic_incipit_skips_by_rule_and_is_named

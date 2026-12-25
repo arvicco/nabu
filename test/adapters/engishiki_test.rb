@@ -59,6 +59,9 @@ class EngishikiTest < Minitest::Test
   def test_the_book_carries_its_offices_and_its_composition
     v39 = document("v39")
     assert_equal "lzh", v39.language
+    lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"),
+                             overrides_path: File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_overrides.yml"))
+    assert_equal "zho/kanbun", lects.resolve("lzh", source: "engishiki"), "kanbun, the registry variety's own consumer"
     assert_equal "延喜式 巻39（正親・内膳） — Engishiki, book 39", v39.title
     assert_equal 39, v39.metadata["book"]
     assert_equal "正親・内膳", v39.metadata["offices"]

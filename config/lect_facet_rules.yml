@@ -613,6 +613,22 @@ rules:
       "bulgarian": "chu:csl/bul"
       "serbian": "chu:csl/srp"
 
+  # ── TITUS Old Church Slavonic (2026-12-25): the edition facet (TITUS's own
+  # edition id, projected by config/facet_map.yml) puts the Prague Fragments
+  # (praglist, 2 leaves) on chu/cze, the Czech (Bohemian) recension the
+  # registry minted naming exactly these leaves as its witness. The Kiev
+  # Folia (kievfol, 7 leaves) are not mapped: the registry's chu note counts
+  # them in the canonical corpus, so they stay on the bare anchor. The
+  # recension is not dated in the headers, so the bare variety, not
+  # chu:csl/cze. Tier certain: the edition is the node's named witness.
+  - id: titus-ocs-edition
+    tier: certain
+    sources: [titus-old-church-slavonic]
+    code: chu
+    facet: edition
+    map:
+      "praglist": "chu/cze"
+
   # ── SCAT (2026-10-20): the release catalog's century → the Church
   # Slavonic stage of the saints' lives. The 16th- and 17th-century texts
   # ARE chu:csl/rus (post-canonical Church Slavonic, Russian recension —

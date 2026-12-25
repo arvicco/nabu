@@ -1,6 +1,6 @@
 sources:
   transcriboquest-2025:
-    # lect: machine-postured — the sv → sv:old and de → de:early rows in
+    # lect: machine-postured — the sv → sv:old and de → de:early/bair rows in
     # config/lect_overrides.yml; fro, frm, mga and osp are the claim as they stand.
     # kind: machine-postured — kind_map.yml folds each manuscript's work
     # (metadata "works", the README table's own titles).

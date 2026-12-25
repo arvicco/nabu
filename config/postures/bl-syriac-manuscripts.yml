@@ -1,8 +1,13 @@
 sources:
   bl-syriac-manuscripts:
     # kind: machine-postured — the bl-syriac-manuscripts Wright-taxonomy fold in kind_map.yml.
-    # lect: machine-postured by the ota-Syrc row in lect_overrides.yml (its comment
-    # carries the collection's whole lect reading).
+    lect: {posture: codemap, note: "every quotation tag on a held node through the registry's
+        codemap — syc for every syr tag (Estrangela, Serto, East Syriac and Melkite on the script
+        annotation), ara-Syrc for Garshuni (→ ara~syrc), the description languages on
+        Syriac-script text as syc. Turkish in Syriac script (one quotation, Add. 25,876) is
+        Ottoman Turkish: Wright catalogued the collection in 1870–72, before the 1928 alphabet
+        law the registry's tr note sets as the seam, so the adapter tags it ota-Syrc (→
+        ota~syrc, a codemap row since 2026-12-25). Declared coarse: no stages"}
     dating: {posture: dated, note: "registered bl-syriac-manuscripts => :structured in
         Store::TimelineBuilder::MetadataDates::SHAPES — each record's origDate envelope over its
         msParts (Gregorian when / notBefore / notAfter; an origin dated only by a Seleucid AG or

@@ -1031,6 +1031,12 @@ class PosturesTest < Minitest::Test
     # rest banded by each header's composition dates): 60→61.
     # rhyddiaith joins identity (wlm, Middle Welsh prose manuscripts): 290→291.
     # koenigsfelden joins dates (lat and de staged by each charter's date; gmh before 1350): 61→62.
-    assert_equal({ "dates" => 62, "codemap" => 60, "identity" => 291, "pending" => 1 }, by_posture)
+    # The 2026-12-25 registry package: engishiki leaves codemap (machine-postured
+    # by its lzh → zho/kanbun override) and titus-old-church-slavonic leaves
+    # identity (the edition rule puts the Prague leaves on chu/cze): identity
+    # 291→290; hmml-reading-room and bl-syriac-manuscripts join codemap once
+    # their Turkish Garshuni overrides retire onto the codemap rows: codemap
+    # 60→59→61.
+    assert_equal({ "dates" => 62, "codemap" => 61, "identity" => 290, "pending" => 1 }, by_posture)
   end
 end
