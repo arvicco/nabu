@@ -42,7 +42,9 @@ class DeterminismCensusTest < Minitest::Test
                                "the pool in urn order; a seed the reader did not give is drawn once and " \
                                "PRINTED so the run is repeatable — query-time display, shapes no stored row",
     "nabu/adapters/helsinki.rb" => "segment.sample is a Data ATTRIBUTE (the corpus's own <S SAMPLE n> " \
-                                   "number, carried as a passage annotation) — not Array#sample"
+                                   "number, carried as a passage annotation) — not Array#sample",
+    "nabu/ops/run_requests.rb" => "card.sample is a Data ATTRIBUTE (the one-line result of the wider body " \
+                                  "sample taken before a long read is asked) — not Array#sample"
   }.freeze
 
   UNSORTED_LISTING_ALLOWLIST = {}.freeze

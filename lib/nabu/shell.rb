@@ -201,7 +201,9 @@ module Nabu
       %w[TERM KILL].each do |signal|
         Process.kill(signal, -waiter.pid)
         break if waiter.join(KILL_GRACE_S)
-      rescue Errno::ESRCH
+      rescue Errno::ESRCH, Errno::EPERM
+        # the group is gone already (macOS answers EPERM for a group whose
+        # only member has exited and is not yet reaped)
         break
       end
     end
