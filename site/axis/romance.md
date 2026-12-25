@@ -22,9 +22,9 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 57 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 60 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
 | `alim` | texts | nc | wired · manual | 7,405 docs / 343,592 passages |
 | `analecta-hymnica` | texts | open | wired · manual | 55 docs / 17,211 passages |
@@ -38,6 +38,7 @@ A source wears every desk it serves — these 57 answer this desk. Holdings are 
 | `cometa` | texts | attribution | wired · manual | 17 docs / 50,101 passages |
 | `comma` | texts | attribution | wired · manual | 200 docs / 97,216 passages |
 | `corpus-corporum` | texts | nc | wired · manual | 5,263 docs / 902,214 passages |
+| `corpus-thomisticum` | texts | research_private | not yet wired | not synced yet |
 | `cremma-medieval` | texts | attribution | wired · manual | 14 docs / 22,843 passages |
 | `croala` | texts | attribution | wired · manual | 571 docs / 309,223 passages |
 | `ctilc` | texts | attribution | wired · manual | 967 docs / 256,685 passages |
@@ -56,6 +57,7 @@ A source wears every desk it serves — these 57 answer this desk. Holdings are 
 | `hab-edoc` | texts | attribution | wired · manual | 1,050 docs / 37,229 passages |
 | `hrcak-marulana` | texts | attribution | wired · manual | 644 docs / 9,757 passages |
 | `josephus-latin` | texts | attribution | wired · manual | 35 docs / 3,526 passages |
+| `koenigsfelden` | texts | attribution | wired · manual | 1,099 docs / 59,414 passages |
 | `littre` | dictionary | attribution | wired · manual | 78,483 entries |
 | `llct1` | treebank | attribution | wired · manual | 519 docs / 9,227 passages |
 | `lo-congres` | texts | attribution | wired · manual | 12 docs / 10,304 passages |
@@ -73,6 +75,7 @@ A source wears every desk it serves — these 57 answer this desk. Holdings are 
 | `sdhk` | texts | attribution | wired · manual | 12,169 docs / 150,522 passages |
 | `socinian-letters` | texts | attribution | wired · manual | 1,869 docs / 18,067 passages |
 | `theatre-classique` | texts | nc | wired · manual | 1,939 docs / 1,601,085 passages |
+| `transcriboquest-2025` | texts | attribution | wired · manual | 7 docs / 1,272 passages |
 | `typikon-bible` | texts | attribution | wired · manual | 229 docs / 105,698 passages |
 | `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
 | `wellcome` | texts | open | wired · manual | 26,014 docs / 5,939,759 passages |
@@ -84,9 +87,9 @@ A source wears every desk it serves — these 57 answer this desk. Holdings are 
 | `wiktionary-osp` | dictionary | attribution | wired · manual | 1,501 entries |
 | `wiktionary-pro` | dictionary | attribution | wired · manual | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `lat` 331,525 · `cat` 199,652 · `fra` 94,480 · `fro` 33,827 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,022 · `sv` 3,593 · `osp` 2,657 … and 49 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `lat` 331,603 · `cat` 199,652 · `fra` 94,480 · `fro` 33,828 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,023 · `sv` 3,594 · `osp` 2,659 … and 50 more (`nabu axis romance` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
 
 ## The desk's instruments
 

@@ -4,7 +4,7 @@ koenigsfelden:   # 02-sources row 733
   # romance: the Latin charters (the Latin-to-vernacular continuum);
   # germanic: the Middle High and Early New High German charters and copies.
   axes: [romance, germanic]
-  wired: false
+  wired: true   # first sync verified 2026-12-25: 1,099 documents / 59,414 passages
   # EXPECT (dry parse of the three zips fetched whole, 2026-12-25): 1,099
   # documents (1,096 TEI-backed charter folders + the 3 cartularies) /
   # 59,463 passages over 3,365 pages (the HTR-United catalogue: about

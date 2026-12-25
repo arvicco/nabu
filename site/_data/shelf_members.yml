@@ -37,6 +37,7 @@ latin-romance:
   - corpus-corporum
   - bfm
   - cremma-medieval
+  - transcriboquest-2025
   - mcvf-ppchf
   - geste
   - theatre-classique
@@ -214,6 +215,7 @@ southeast-asia:
   - ms-wikisource
   - th-wikisource
 germanic:
+  - koenigsfelden
   - menotec
   - menota
   - fornsvenska

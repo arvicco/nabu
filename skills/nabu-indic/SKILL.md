@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: indic
   origin: hand-tuned
-  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gu-wikisource kannada-texts madurai mahan-kosh mitra-parallel mw nabu-data osbct pali-canon-lemmas paramara prakrit-lexicons prakrit-texts pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex te-wikisource tipitaka-lk ud vcp vedaweb wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
+  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gretil-lemmas gu-wikisource kannada-texts madurai mahan-kosh mitra-parallel mw nabu-data osbct pali-canon-lemmas paramara prakrit-lexicons prakrit-texts pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex te-wikisource tipitaka-lk ud vcp vedaweb wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
 ---
 
 # The Indologist — the `indic` desk
@@ -36,6 +36,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `gra` | Grassmann — Wörterbuch zum Rig-Veda (Cologne CDSL) | nc |
 | `gretil` | GRETIL — Göttingen Register of Electronic Texts in Indian Languages (TEI corpus) | nc |
 | `gretil-legacy` | GRETIL legacy e-texts — Prakrit, New Indo-Aryan and Dravidian collections | nc |
+| `gretil-lemmas` | GRETIL lemmatized — Oliver Hellwig's automatic lemmas on the held GRETIL texts (module) | nc |
 | `gu-wikisource` | Gujarati Wikisource — the bhakti cone (Narsinh Mehta · Mirabai · Dayaram · Akho · Premanand; Bruhat Kavyadohan) | attribution |
 | `kannada-texts` | Kannada Digital Texts Project — Old and Middle Kannada classics in TEI (A. Ollett) | attribution |
 | `madurai` | Project Madurai — classical Tamil e-texts | attribution |

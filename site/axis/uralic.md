@@ -15,7 +15,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these 55 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
 | `agricola` | texts | research_private | wired · manual | 73 docs / 24,834 passages |
 | `digar-corpora` | texts | attribution | wired · manual | 2,877 docs / 580,254 passages |
@@ -73,9 +73,9 @@ A source wears every desk it serves — these 55 answer this desk. Holdings are 
 | `wiktionary-vro` | dictionary | attribution | wired · manual | 614 entries |
 | `wiktionary-yrk-tun` | dictionary | attribution | wired · manual | 520 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `sme` 141,425 · `et` 100,530 · `rus` 98,788 · `mdf` 67,986 · `fi` 63,715 · `fin` 62,006 · `nob` 58,670 · `hun` 47,030 · `myv` 41,798 · `kpv` 40,668 … and 43 more (`nabu axis uralic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `sme` 141,425 · `et` 100,530 · `rus` 98,788 · `mdf` 67,986 · `fi` 63,715 · `fin` 62,006 · `nob` 58,670 · `hun` 47,030 · `myv` 41,798 · `kpv` 40,668 … and 43 more (`nabu axis uralic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 30 more (`nabu axis uralic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 30 more (`nabu axis uralic` lists all).
 
 ## The desk's instruments
 

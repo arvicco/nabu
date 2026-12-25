@@ -15,7 +15,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these seven answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
 | `aclt` | texts | research_private | wired · manual | 266 docs / 2,682 passages |
 | `hittite-glossed` | texts | open | wired · manual | 7,099 docs / 72,507 passages |
@@ -25,9 +25,9 @@ A source wears every desk it serves — these seven answer this desk. Holdings a
 | `wiktionary-xlc` | dictionary | attribution | wired · manual | 47 entries |
 | `wiktionary-xlu` | dictionary | attribution | wired · manual | 85 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `hit` 30,472 · `akk` 980 · `xhu` 703 · `xht` 331 · `xlu` 295 · `hlu` 266 · `sux` 80 · `und` 64 · `xlc` 47 · `plq` 30.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `hit` 30,472 · `akk` 980 · `xhu` 703 · `xht` 331 · `xlu` 295 · `hlu` 266 · `sux` 80 · `und` 64 · `xlc` 47 · `plq` 30.
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 24 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 41 more (`nabu axis hittite` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 41 more (`nabu axis hittite` lists all).
 
 ## The desk's instruments
 

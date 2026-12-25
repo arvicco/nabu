@@ -15,7 +15,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
 | `agricola` | texts | research_private | wired · manual | 73 docs / 24,834 passages |
 | `digar-corpora` | texts | attribution | wired · manual | 2,877 docs / 580,254 passages |
@@ -38,7 +38,7 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `sme` 121,274 · `et` 100,524 · `rus` 98,788 · `fi` 63,707 · `fin` 62,006 · `nob` 58,670 · `mdf` 45,551 · `kpv` 39,503 · `mhr` 37,182 · `sms` 32,449 … and 24 more (`nabu axis baltic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `sme` 121,274 · `et` 100,524 · `rus` 98,788 · `fi` 63,707 · `fin` 62,006 · `nob` 58,670 · `mdf` 45,551 · `kpv` 39,503 · `mhr` 37,182 · `sms` 32,449 … and 24 more (`nabu axis baltic` lists all).
 
 ## The desk's instruments
 

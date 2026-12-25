@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: romance
   origin: generated
-  sources: "alim analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba cantigas cantus cometa comma corpus-corporum cremma-medieval croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-rara formulae-open freem geste gregobase hab-edoc hrcak-marulana josephus-latin littre llct1 lo-congres mazarinades mcvf-ppchf meloniromance memis nb-no noscemus openmgh osta pleias-french-books saenkoromance salom sdhk socinian-letters theatre-classique typikon-bible ud wellcome wiktionary-ca wiktionary-eu wiktionary-frm wiktionary-fro wiktionary-oc wiktionary-osp wiktionary-pro"
+  sources: "alim analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba cantigas cantus cometa comma corpus-corporum cremma-medieval croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-rara formulae-open freem geste gregobase hab-edoc hrcak-marulana josephus-latin koenigsfelden littre llct1 lo-congres mazarinades mcvf-ppchf meloniromance memis nb-no noscemus openmgh osta pleias-french-books saenkoromance salom sdhk socinian-letters theatre-classique transcriboquest-2025 typikon-bible ud wellcome wiktionary-ca wiktionary-eu wiktionary-frm wiktionary-fro wiktionary-oc wiktionary-osp wiktionary-pro"
 ---
 
 # The Romanist — the `romance` desk
@@ -53,6 +53,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `hab-edoc` | Herzog August Bibliothek Wolfenbüttel — digital editions (Editiones Electronicae Guelferbytanae, Wolfenbütteler Digitale Editionen) | attribution |
 | `hrcak-marulana` | Colloquia Maruliana — the journal of Marulić studies (Marulianum, Split), full text from Hrčak: scholarship on Marko Marulić and the Croatian humanists, Latin and Croatian text editions | attribution |
 | `josephus-latin` | The Latin Josephus — Antiquitates, Bellum, Contra Apionem, De excidio (latinjosephus.org v3.0) | attribution |
+| `koenigsfelden` | Königsfelden — charters and cartularies of the abbey and bailiwick, 1270–1659 (PAGE ground truth) | attribution |
 | `littre` | Littré, Dictionnaire de la langue française (1863–1877) — oeuvres/littre TEI | attribution |
 | `llct1` | LLCT1 — Late Latin Charter Treebank 1 (Korkiakangas; Zenodo 3633607, v1.2) | attribution |
 | `lo-congres` | Lo Congrès Occitan news corpus (six dialects, French-aligned) | attribution |
@@ -70,6 +71,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `sdhk` | SDHK medieval charters — Latin, Swedish, German and Norwegian (Riksarkivet via Språkbanken Text) | attribution |
 | `socinian-letters` | Die sozinianischen Briefwechsel — the Socinian correspondence (AdW Mainz) | attribution |
 | `theatre-classique` | Théâtre Classique — Paul Fièvre's TEI corpus of French plays | nc |
+| `transcriboquest-2025` | TranscriboQuest 2025 — medieval vernacular religious manuscripts, 11th–15th c. | attribution |
 | `typikon-bible` | typikon.info Bible layer — the 1688 Bucharest Bible, the Elizabeth Bible in Church Cyrillic and the Old Georgian Bible (dump 2026-10-31) | attribution |
 | `ud` | Universal Dependencies treebanks | nc |
 | `wellcome` | Wellcome Collection — digitised printed books, OCR full text (pre-1800 cone) | open |

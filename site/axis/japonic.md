@@ -22,7 +22,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these twenty-four answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 24 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
 | `aozora` | texts | open | wired · manual | 17,195 docs / 2,991,807 passages |
 | `edrdg` | dictionary | attribution | wired · manual | 231,322 entries |
@@ -49,9 +49,9 @@ A source wears every desk it serves — these twenty-four answer this desk. Hold
 | `wiktionary-jpx-ryu-pro` | dictionary | attribution | wired · manual | 483 entries |
 | `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 24 December 2026)</span>: `jpn` 455,225 · `zho` 430,294 · `lzh` 63,831 · `ryu` 14,549 · `ojp` 11,413 · `tut` 3,173 · `ain` 2,078 · `jpx-ryu-pro` 483 · `jpx-pro` 470 · `eng` 2.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `jpn` 455,225 · `zho` 430,294 · `lzh` 63,831 · `ryu` 14,549 · `ojp` 11,413 · `tut` 3,173 · `ain` 2,078 · `jpx-ryu-pro` 483 · `jpx-pro` 470 · `eng` 2.
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 24 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 57 more (`nabu axis japonic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 25 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 57 more (`nabu axis japonic` lists all).
 
 ## The desk's instruments
 

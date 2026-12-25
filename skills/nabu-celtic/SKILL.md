@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: celtic
   origin: generated
-  sources: "br-wikisource corph cy-wikisource early-irish-glossaries en-wikisource-macbain fr-wikisource-catholicon gpc kw-wikisource lexlep lexlep-words llyfr-ancr manx-texts ogham pomic riig stgall-priscian ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-cy wiktionary-ga wiktionary-gd wiktionary-gv wiktionary-kw wiktionary-recon wurzburg-glosses"
+  sources: "br-wikisource corph cy-wikisource early-irish-glossaries en-wikisource-macbain fr-wikisource-catholicon gpc gutorglyn kw-wikisource lexlep lexlep-words llyfr-ancr manx-texts ogham pomic riig stgall-priscian transcriboquest-2025 ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-cy wiktionary-ga wiktionary-gd wiktionary-gv wiktionary-kw wiktionary-recon wurzburg-glosses"
 ---
 
 # The Celticist — the `celtic` desk
@@ -30,6 +30,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `en-wikisource-macbain` | English Wikisource — MacBain's Etymological Dictionary of the Gaelic Language (1911) | attribution |
 | `fr-wikisource-catholicon` | French Wikisource — Lagadeuc's Catholicon (1499), Le Men's edition (1867) | attribution |
 | `gpc` | GPC — Geiriadur Prifysgol Cymru (open subset) | attribution |
+| `gutorglyn` | Gwaith Guto'r Glyn — the poems of Guto'r Glyn, edited text, paraphrase and translation | research_private |
 | `kw-wikisource` | Multilingual Wikisource — the traditional Cornish texts (the Ordinalia, Pascon agan Arluth, Beunans Meriasek, Tregear, the Creacon, the Vocabularium Cornicum, Late Cornish) | attribution |
 | `lexlep` | Lexicon Leponticum (LexLep) — Cisalpine Celtic inscriptions (Univ. Vienna) | nc |
 | `lexlep-words` | Lexicon Leponticum — Dictionary of Attested Forms (Univ. Vienna) | nc |
@@ -39,6 +40,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `pomic` | POMIC — Parsed Old and Middle Irish Corpus, version 0.1 (Lash, DIAS 2014) | research_private |
 | `riig` | RIIG — Recueil informatisé des inscriptions gauloises (Ausonius/ANR) | attribution |
 | `stgall-priscian` | St Gall Priscian Glosses (St Gallen, Stiftsbibliothek 904) — digital edition v2.1 | attribution |
+| `transcriboquest-2025` | TranscriboQuest 2025 — medieval vernacular religious manuscripts, 11th–15th c. | attribution |
 | `ud` | Universal Dependencies treebanks | nc |
 | `wiktionary-br` | Wiktionary Breton — kaikki.org machine-readable extract | attribution |
 | `wiktionary-cel-bry-pro` | Wiktionary Proto-Brythonic — kaikki.org machine-readable extract | attribution |

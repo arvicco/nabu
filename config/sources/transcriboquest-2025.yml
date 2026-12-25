@@ -4,7 +4,7 @@ transcriboquest-2025:
   # romance: Old/Middle French and Old Castilian; celtic: the Irish Amra;
   # germanic: Old Swedish and Bavarian Early New High German.
   axes: [romance, celtic, germanic]
-  wired: false
+  wired: true   # first sync verified 2026-12-25: 7 documents / 1,272 passages
   # EXPECT (the deposit's README metrics): 7 documents (the 7 manuscript
   # folders) over 18 ALTO pages, 1,279 TextLines less the empty ones (the
   # fixture's Irish page: 107 lines, 6 empty); 0 unrecognized; skipped by
