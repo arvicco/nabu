@@ -256,6 +256,23 @@ module Adapters
       end
     end
 
+    # A crawl of a never-synced tree fetches its own list (the index, one
+    # GET), so a crawl start never needs a sync first.
+    def test_the_crawl_list_hook_fetches_the_index_once
+      census = index_html
+      stub_request(:get, Nabu::Adapters::CorpusThomisticum::INDEX_URL).to_return(status: 200, body: census)
+      Dir.mktmpdir do |dir|
+        crawler = adapter(delay: 0)
+        assert Nabu::PacedCrawl.seeds_census?(crawler)
+        assert crawler.paced_crawls(dir).values.all?(&:universe_empty?)
+        assert_equal "index: 624 text page(s)", crawler.ensure_crawl_census!(dir)
+        refute crawler.paced_crawls(dir).values.any?(&:universe_empty?)
+        assert_nil crawler.ensure_crawl_census!(dir), "a held index is not fetched again"
+        assert_requested :get, Nabu::Adapters::CorpusThomisticum::INDEX_URL, times: 1
+        refute Dir.exist?(File.join(dir, "pages")), "the hook fetches no page"
+      end
+    end
+
     def test_the_schedule_is_declared
       schedule = Nabu::Adapters::CorpusThomisticum::PAGE_CRAWL.schedule
       assert_equal :per_phase, schedule.cadence
