@@ -238,6 +238,7 @@ class PosturesTest < Minitest::Test
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
     assert_equal 425, lect.size,
+    assert_equal 428, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -740,6 +741,8 @@ class PosturesTest < Minitest::Test
                  "castilian-htr ADDED — identity osp: 415→416; " \
                  "oedt ADDED — identity ang (the Old English treebank): 414→415; " \
                  "neopunic-jongeling RETIRED (machine-postured by its xpu → xpu:neo override): 426→425"
+                 "ciham-liber ADDED — dates (fro/frm by century, bare lat for Trevet): 426→427; " \
+                 "ciham-fabliaux ADDED — dates (fro): 427→428"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1067,5 +1070,7 @@ class PosturesTest < Minitest::Test
     # neopunic-jongeling leaves pending (machine-postured by its xpu →
     # xpu:neo override): dates 67→71, identity 295→292, pending 3→1.
     assert_equal({ "dates" => 71, "codemap" => 61, "identity" => 292, "pending" => 1 }, by_posture)
+    # ciham-liber and ciham-fabliaux join dates (each manuscript's century): 67→69.
+    assert_equal({ "dates" => 69, "codemap" => 61, "identity" => 295, "pending" => 3 }, by_posture)
   end
 end

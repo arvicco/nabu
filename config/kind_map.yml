@@ -3102,6 +3102,18 @@ sources:
     source_kind: legal   # every document is a charter of the abbey (sales, fiefs, privileges,
     #                      vidimus, wills) or a cartulary of charter copies; the bare head
     #                      (the old-serbian-diac charter precedent), the instruments mixed
+  ciham-liber:        # the README's Content (metadata "works") for the 4 manuscript folders;
+    #                   2 titles, census of the tree 2026-12-25
+    metadata: works
+    map:
+      "Pierre Bersuire, French translation of Livy": historiography  # 2 — NAF 27401, fr. 263:
+      #                                                    Livy's Roman history, translated whole
+      "Nicholas Trevet, commentary on Livy": scholarly/commentary  # 2 — the Lisbon volumes: Trevet's Latin
+      #                                                    commentary on the Decades
+  ciham-fabliaux:
+    source_kind: literary/narrative/tale   # the README's Type is "Fabliau" for all five
+    #                                        manuscripts, each sampled for one or two fabliaux
+    #                                        (the htromance-french fabliau fold)
   htromance-french:   # the README table's Content (metadata "works") and Genre ("genre") for the
     #                   33 manuscript folders; 31 titles + 1 genre, read 2026-12-25
     metadata: [works, genre]

@@ -1,0 +1,17 @@
+ciham-fabliaux:   # 02-sources row 952
+  adapter: Nabu::Adapters::CihamFabliaux
+  adopted: "2026-12-25"
+  axes: [romance]
+  wired: false   # awaiting the first real sync
+  # EXPECT (dry parse of the full tree at master, commit 8df34b4, 2026-12-25): 5 documents
+  # (one per data/ folder) / 2070 passages over 25 pages — the repository's htr-united.yml
+  # says 2070 lines; none empty; 0 skipped, 0 unrecognized in the sparse clone (about 2 MB).
+  # Eyeball nabu show urn:nabu:ciham-fabliaux:bnf-fr-837, probe nabu search
+  # "biaus fil ce est cordois ton frere" (→ …:bnf-fr-837, page …btv1b55013464t-142).
+  sync_policy: manual   # a training set, revised in releases
+  # CIHAM-HTR Fabliaux (github.com/CIHAM-HTR/Fabliaux): hand-keyed, graphemic
+  # transcriptions (CREMMA guidelines, abbreviations kept) of five pages from each of five
+  # 13th–14th-c. fabliau manuscripts (Paris BnF fr. 837, fr. 1593, fr. 25545, Mazarine 1553;
+  # Bern 354), aligned to the page images in eScriptorium. A sparse git clone of README.md
+  # and data/*/*.xml (ALTO v4) without the images. Document = manuscript, passage = line.
+  # LICENCE: README, htr-united.yml and CITATION.cff "CC-BY 4.0" → attribution.

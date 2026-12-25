@@ -209,6 +209,9 @@ module Nabu
           "htromance-latin" => :structured, # likewise (the HTRomance README table)
           "htromance-spain" => :structured, # likewise
           "htromance-italian" => :structured, # likewise
+          "ciham-liber" => :structured, # each manuscript's copying century from the README's
+          #                               Data List (no class); holdings ride metadata only
+          "ciham-fabliaux" => :structured, # likewise
           "transcriboquest-2025" => :structured, # each manuscript's copying date from the
           #                                        deposit's README table (a year, span or
           #                                        century; no class); holdings ride metadata only

@@ -1,0 +1,19 @@
+ciham-liber:   # 02-sources row 951
+  adapter: Nabu::Adapters::CihamLiber
+  adopted: "2026-12-25"
+  axes: [classical, romance]   # Bersuire's French Livy and Trevet's Latin commentary on it
+  wired: false   # awaiting the first real sync
+  # EXPECT (dry parse of the full tree at main, commit c4d4d3e, 2026-12-25): 4 documents
+  # (one per data/ folder: BnF NAF 27401, BnF fr. 263, Lisbon IL. 134 and IL. 135) /
+  # 3788 passages over 37 pages — the repository's htr-united.yml says 3789 lines; 1 is
+  # empty and mints nothing; 0 skipped, 0 unrecognized in the sparse clone (about 4 MB).
+  # Eyeball nabu show urn:nabu:ciham-liber:bnf-fr-263, probe nabu search
+  # "Sil me plaist a parler en une" (→ …:bnf-fr-263:198r.l1).
+  sync_policy: manual   # a training set, revised in releases
+  # CIHAM-HTR Liber (github.com/CIHAM-HTR/Liber): hand-keyed, graphemic transcriptions
+  # (CREMMA guidelines, abbreviations kept) of ten to seventeen pages from each of four
+  # 14th–15th-c. manuscripts, aligned to the page images in eScriptorium. A sparse git
+  # clone of README.md and data/*/*.xml (ALTO v4) without the images and the CI's
+  # .chocomufin.xml copies. Document = manuscript volume, passage = line (<page>.l<n>).
+  # LICENCE: README, htr-united.yml and CITATION.cff "CC-BY 4.0" → attribution (the
+  # repository's LICENSE file is MIT, for its code).

@@ -1,0 +1,17 @@
+sources:
+  ciham-liber:
+    # kind: machine-postured — kind_map.yml folds each manuscript's work (metadata "works",
+    # the README's Content column).
+    lect: {posture: dates, note: "per manuscript from the README's Data List: the 14th-c. Bersuire
+        copy (BnF NAF 27401) rides fro, the 15th-c. copy (BnF fr. 263, which the README tags fro)
+        frm — the house rule of cremma-medieval (the copy's date dates the language of the copy);
+        the two Lisbon volumes of Trevet's commentary bare lat, staged lat:med by the date band.
+        Bersuire's translation (1354–1359) is Middle French by its composition; the 14th-c. copy
+        riding fro is declared coarse"}
+    dating: {posture: dated, note: "4 of 4: the copying century the README's Data List gives each
+        manuscript (14th, 15th → 1301-1400, 1401-1500; :structured lane, no class)"}
+    places: {posture: unplaced, note: "no origin is stated; the holding library (BnF Paris,
+        Biblioteca Nacional de Portugal Lisbon) rides shelfmark/repository/holding_place —
+        metadata only, never a place claim"}
+    script: {posture: implied, note: "Latin script in Gothic book hands, transcribed graphemically
+        by hand (CREMMA guidelines): abbreviation marks and MUFI signs kept"}
