@@ -19,7 +19,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 35 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 36 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
@@ -39,6 +39,7 @@ A source wears every desk it serves — these 35 answer this desk. Holdings are 
 | `mitra-parallel` | texts | nc | wired · frozen | 16,172 docs / 3,381,310 passages |
 | `obimd` | texts | attribution | wired · manual | 10,077 docs / 21,941 passages |
 | `peirosst` | dictionary | nc | wired · manual | 1,806 entries |
+| `polyglotta-tlb` | texts | attribution | wired · manual | 238 docs / 134,739 passages |
 | `qieyun-restored` | dictionary | attribution | wired · manual | 11,158 entries |
 | `sagartst` | dictionary | attribution | wired · manual | 5,120 entries |
 | `shuowen` | dictionary | attribution | wired · manual | 11,081 entries |
@@ -59,9 +60,9 @@ A source wears every desk it serves — these 35 answer this desk. Holdings are 
 | `zhangrgyalrong` | dictionary | nc | wired · manual | 122 entries |
 | `zhongyuan` | dictionary | open | wired · manual | 5,877 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `zho` 543,722 · `lzh` 99,801 · `ltc` 58,680 · `vi` 52,107 · `och` 38,234 · `jpn` 32,608 · `cmn` 7,387 · `pli` 7,289 · `sit` 7,048 · `xct` 5,985 … and 8 more (`nabu axis sinitic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `zho` 543,722 · `lzh` 99,884 · `ltc` 58,680 · `vi` 52,107 · `och` 38,234 · `jpn` 32,608 · `cmn` 7,387 · `pli` 7,289 · `sit` 7,048 · `xct` 5,985 … and 12 more (`nabu axis sinitic` lists all).
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 25 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 54 more (`nabu axis sinitic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 25 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 53 more (`nabu axis sinitic` lists all).
 
 ## The desk's instruments
 

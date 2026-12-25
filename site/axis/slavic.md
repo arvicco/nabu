@@ -51,10 +51,10 @@ A source wears every desk it serves — these 52 answer this desk. Holdings are 
 | `scripta-bulgarica` | texts | nc | wired · manual | 124 docs / 4,491 passages |
 | `senie` | texts | attribution | wired · manual | 183 docs / 48,995 passages |
 | `sl-lexica` | dictionary | attribution | wired · manual | 139,405 entries |
-| `sl-wikisource` | texts | attribution | wired · manual | 1,539 docs / 145,035 passages |
+| `sl-wikisource` | texts | attribution | wired · manual | 1,539 docs / 145,039 passages |
 | `slavistics-pd` | texts | open | wired · manual | 21 docs / 5,833 passages |
 | `slouniki-nasovic` | dictionary | open | wired · manual | 35,159 entries |
-| `sr-wikisource` | texts | attribution | wired · manual | 4,607 docs / 581,423 passages |
+| `sr-wikisource` | texts | attribution | wired · manual | 4,607 docs / 581,424 passages |
 | `torot` | treebank | nc | wired · manual | 53 docs / 45,175 passages |
 | `typikon-bible` | texts | attribution | wired · manual | 229 docs / 105,698 passages |
 | `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |

@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 83 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 84 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
@@ -43,6 +43,7 @@ A source wears every desk it serves — these 83 answer this desk. Holdings are 
 | `saenkoromance` | dictionary | attribution | wired · manual | 465 entries |
 | `sagartst` | dictionary | attribution | wired · manual | 5,120 entries |
 | `savelyevturkic` | dictionary | attribution | wired · manual | 905 entries |
+| `shorto-mkcd` | dictionary | attribution | wired · manual | 3,001 entries |
 | `starling` | etymological bases | attribution | wired · manual | 146,798 entries |
 | `tlopo` | dictionary | attribution | wired · manual | 2,821 entries |
 | `uralex` | dictionary | attribution | wired · manual | 3,792 entries |
@@ -103,7 +104,7 @@ A source wears every desk it serves — these 83 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `xcl` 94,608 · `hun` 41,759 · `ine` 19,815 · `eus` 18,747 · `rus` 18,239 · `tbq` 12,950 · `map` 10,857 · `ine-pro` 9,140 · `tut` 8,929 · `gem-pro` 7,743 … and 124 more (`nabu axis etym` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `xcl` 94,608 · `hun` 41,759 · `ine` 19,815 · `eus` 18,747 · `rus` 18,239 · `tbq` 12,950 · `map` 10,857 · `ine-pro` 9,140 · `tut` 8,929 · `gem-pro` 7,743 … and 125 more (`nabu axis etym` lists all).
 
 **Carried in by multilingual packs** (`wiktionary-recon`, `wold` — whole-source members whose other languages ride along, as of 25 December 2026): `zho` 327,296 · `sga` 6,688 · `gmw-pro` 5,578 · `sla-pro` 5,461 · `mnc` 2,577 … and 52 more (`nabu axis etym` lists all).
 

@@ -641,6 +641,18 @@ sources:
     entries_display: '0'
     holdings: 76 documents / 231,012 passages
     canonical_display: 67 MB
+  cag-tei:
+    name: CAG-TEI — the Commentaria in Aristotelem Graeca in TEI (Nagoya University
+      / Humanitext)
+    license_class: attribution
+    documents: 59
+    documents_display: '59'
+    passages: 474127
+    passages_display: '474,127'
+    entries: 0
+    entries_display: '0'
+    holdings: 59 documents / 474,127 passages
+    canonical_display: 137 MB
   calfa-inscriptions:
     name: Corpus Inscriptionum Armenicarum Electronicum — the Divan hay vimagrutʻyan,
       vols I–X (Calfa)
@@ -687,6 +699,18 @@ sources:
     entries_display: '0'
     holdings: 156,519 documents / 156,519 passages
     canonical_display: 113 MB
+  capitularia:
+    name: 'Capitularia — the edition of the Frankish capitularies (Cologne): the Boretius–Krause
+      text and the manuscript transcriptions'
+    license_class: nc
+    documents: 414
+    documents_display: '414'
+    passages: 18645
+    passages_display: '18,645'
+    entries: 0
+    entries_display: '0'
+    holdings: 414 documents / 18,645 passages
+    canonical_display: 32 MB
   castilian-htr:
     name: Late medieval Castilian HTR ground truth — the Regimiento de los príncipes
       and twenty other books, 14th–15th c.
@@ -792,6 +816,30 @@ sources:
     entries_display: '0'
     holdings: 232 documents / 18,701 passages
     canonical_display: 685 MB
+  ciham-fabliaux:
+    name: CIHAM-HTR Fabliaux — Old French fabliau manuscript transcriptions, 13th–14th
+      c.
+    license_class: attribution
+    documents: 5
+    documents_display: '5'
+    passages: 2070
+    passages_display: '2,070'
+    entries: 0
+    entries_display: '0'
+    holdings: 5 documents / 2,070 passages
+    canonical_display: 2 MB
+  ciham-liber:
+    name: CIHAM-HTR Liber — Bersuire's French Livy and Trevet's commentary, manuscript
+      transcriptions, 14th–15th c.
+    license_class: attribution
+    documents: 4
+    documents_display: '4'
+    passages: 3788
+    passages_display: '3,788'
+    entries: 0
+    entries_display: '0'
+    holdings: 4 documents / 3,788 passages
+    canonical_display: 3 MB
   clark-hall:
     name: Clark Hall — A Concise Anglo-Saxon Dictionary (2nd ed., 1916), Project Gutenberg
     license_class: open
@@ -1053,6 +1101,17 @@ sources:
     entries_display: '0'
     holdings: 14 documents / 22,843 passages
     canonical_display: 21 MB
+  cremma-medii-aevi:
+    name: CREMMA Medii Aevi — Latin manuscript transcriptions, 12th–16th c.
+    license_class: attribution
+    documents: 21
+    documents_display: '21'
+    passages: 6811
+    passages_display: '6,811'
+    entries: 0
+    entries_display: '0'
+    holdings: 21 documents / 6,811 passages
+    canonical_display: 9 MB
   croala:
     name: Croatiae auctores Latini — CroALa (Jovanović, ed.)
     license_class: attribution
@@ -2114,6 +2173,28 @@ sources:
     entries_display: '51,811'
     holdings: 51,811 entries
     canonical_display: 46 MB
+  gallicorpora-incunabula:
+    name: Gallicorpora — French incunabula and early prints, 1483–1525, line transcriptions
+    license_class: attribution
+    documents: 13
+    documents_display: '13'
+    passages: 7607
+    passages_display: '7,607'
+    entries: 0
+    entries_display: '0'
+    holdings: 13 documents / 7,607 passages
+    canonical_display: 14 MB
+  gallicorpora-manuscripts:
+    name: Gallicorpora — French manuscripts of the 15th century, line transcriptions
+    license_class: attribution
+    documents: 11
+    documents_display: '11'
+    passages: 5937
+    passages_display: '5,937'
+    entries: 0
+    entries_display: '0'
+    holdings: 11 documents / 5,937 passages
+    canonical_display: 13 MB
   gams-zrcalo:
     name: Zrcalo člověčaskago spasenja (1445) — GAMS digital edition (Kramarić & Schneider,
       Graz)
@@ -2626,6 +2707,18 @@ sources:
     entries_display: '0'
     holdings: 1,316 documents / 5,493 passages
     canonical_display: 6 MB
+  iforal:
+    name: iForal — Portuguese royal charters (forais) in Latin and Portuguese, 1217–1491,
+      line transcriptions
+    license_class: attribution
+    documents: 67
+    documents_display: '67'
+    passages: 8009
+    passages_display: '8,009'
+    entries: 0
+    entries_display: '0'
+    holdings: 67 documents / 8,009 passages
+    canonical_display: 8 MB
   ig-cyprus:
     name: IG XV 1,1 — Inscriptiones Cypri syllabicae (BBAW Inscriptiones Graecae digital
       edition)
@@ -4246,6 +4339,18 @@ sources:
     entries_display: '0'
     holdings: 72,414 documents / 1,129,775 passages
     canonical_display: 6.4 GB
+  papyri-wl:
+    name: Papyri-Wörterlisten (D. Hagedorn and K. Maresch, Cologne) — Greek and Latin
+      word lists of the documentary papyri
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 38606
+    entries_display: '38,606'
+    holdings: 38,606 entries
+    canonical_display: 358 MB
   paramara:
     name: Paramāra epigraphy — the Siddham network's Zenodo community (PennGlobal
       PMR texts)
@@ -4451,6 +4556,18 @@ sources:
     entries_display: '0'
     holdings: 18,666 documents / 60,478 passages
     canonical_display: 56 MB
+  polyglotta-tlb:
+    name: Thesaurus Literaturae Buddhicae — Bibliotheca Polyglotta (University of
+      Oslo)
+    license_class: attribution
+    documents: 238
+    documents_display: '238'
+    passages: 134739
+    passages_display: '134,739'
+    entries: 0
+    entries_display: '0'
+    holdings: 238 documents / 134,739 passages
+    canonical_display: 122 MB
   pomic:
     name: POMIC — Parsed Old and Middle Irish Corpus, version 0.1 (Lash, DIAS 2014)
     license_class: research_private
@@ -5023,6 +5140,17 @@ sources:
     entries_display: '0'
     holdings: 3 documents / 153 passages
     canonical_display: "<1 MB"
+  shorto-mkcd:
+    name: Shorto, A Mon-Khmer Comparative Dictionary (Pacific Linguistics 579)
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 3001
+    entries_display: '3,001'
+    holdings: 3,001 entries
+    canonical_display: 14 MB
   shuowen:
     name: 說文解字 Shuowen Jiezi — the shuowen.org data repo
     license_class: attribution
@@ -5151,11 +5279,11 @@ sources:
     license_class: attribution
     documents: 1539
     documents_display: '1,539'
-    passages: 145035
-    passages_display: '145,035'
+    passages: 145039
+    passages_display: '145,039'
     entries: 0
     entries_display: '0'
-    holdings: 1,539 documents / 145,035 passages
+    holdings: 1,539 documents / 145,039 passages
     canonical_display: 46 MB
   slavistics-pd:
     name: PD Slavistics reference shelf — Miklosich, Berneker, Leskien, Vondrák, Jagić
@@ -5208,11 +5336,11 @@ sources:
     license_class: attribution
     documents: 4607
     documents_display: '4,607'
-    passages: 581423
-    passages_display: '581,423'
+    passages: 581424
+    passages_display: '581,424'
     entries: 0
     entries_display: '0'
-    holdings: 4,607 documents / 581,423 passages
+    holdings: 4,607 documents / 581,424 passages
     canonical_display: 54 MB
   starling:
     name: StarLing / Tower of Babel — etymological databases (Pokorny IEW + PIET +
@@ -5722,7 +5850,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 115 documents / 411,325 passages
-    canonical_display: 100 MB
+    canonical_display: 99 MB
   viet-wikisource:
     name: Đại Việt classical shelf — 大越史記全書 + chữ Hán showpieces (Wikisource)
     license_class: attribution
@@ -7923,9 +8051,9 @@ shelves:
     - birchbark
     documents: 15961
     documents_display: '15,961'
-    passages: 2413544
-    passages_display: '2,413,544'
-    size_display: 15,961 / 2,413,544
+    passages: 2413549
+    passages_display: '2,413,549'
+    size_display: 15,961 / 2,413,549
   baltic-basque:
     sources:
     - senie
@@ -8139,6 +8267,6 @@ shelves:
     passages_display: '4,789'
     size_display: 69 / 4,789
 disk:
-  canonical_display: 221 GB
+  canonical_display: 222 GB
   derived_display: 285 GB
   starter_display: 779 MB

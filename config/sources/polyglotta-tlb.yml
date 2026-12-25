@@ -6,11 +6,7 @@ polyglotta-tlb:   # 02-sources row 755
                                  # (-san1, -xct2, -lzh7, -oui1 …) is the only "-" run:
                                  # show --parallel pairs a text's versions by sentence number.
   index_policy: inline   # inline because: one slice of 96 requests, a complete corpus loaded at its end
-  wired: false   # first sync: one slice, 1 + 95 requests at 5 s (about 10 minutes, pages
-                 # of 30 KB to 7 MB). EXPECT the library page's 96 texts = 95 crawled + the
-                 # grammar skipped by rule; documents = the kept ancient versions (set at the
-                 # first parse), 0 errored; eyeball nabu show urn:nabu:polyglotta-tlb:v1175-lzh2,
-                 # probe nabu search "般若波羅蜜多心經", then flip.
+  wired: true   # first sync verified 2026-12-25: 238 documents / 134,739 passages from 92 of 95 texts (three answered a server error upstream and are asked again at the next sync)
   # The Thesaurus Literaturae Buddhicae of the Bibliotheca Polyglotta
   # (polyglotta.uio.no, University of Oslo, ed. Jens Braarvig): Buddhist texts
   # aligned sentence by sentence in Sanskrit, Tibetan, Chinese (and Uyghur),
