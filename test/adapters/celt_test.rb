@@ -360,6 +360,7 @@ class CeltTest < Minitest::Test
   end
 
   def paced_crawl_hold!(dir, id)
+    require_fixtures!
     FileUtils.mkdir_p(File.join(dir, "texts"))
     FileUtils.cp(File.join(tree, "texts", "G301043.xml"), File.join(dir, "texts", "#{id}.xml"))
   end
