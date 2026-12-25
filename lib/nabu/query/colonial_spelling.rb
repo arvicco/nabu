@@ -42,6 +42,9 @@ module Nabu
       # Never unscoped: the Quechua candidates are real words of other
       # languages too (an o→u swap finds Spanish), and the Parra variants
       # would multiply every k/q/tz query library-wide.
+      # census: 2026-12-25 — the held sources and languages that carry the
+      # colonial Mayan letters and colonial Quechua spelling; a new source of
+      # either kind joins its list.
       PARRA_SOURCES = %w[popolwuj brinton].freeze
       PARRA_LANGUAGES = %w[quc cak].freeze
       QUECHUA_SOURCES = %w[langas].freeze

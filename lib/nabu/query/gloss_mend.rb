@@ -12,6 +12,7 @@ module Nabu
     # body cannot mend it the gloss is nil, so the next ranked entry speaks
     # instead. A gloss that is not a cut note passes through untouched.
     module GlossMend
+      # const: the display length of a mended gloss, cut at a word boundary — a UX bound, not a corpus claim
       CAP = 240
 
       def self.cut_note?(gloss)

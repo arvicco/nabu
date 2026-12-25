@@ -5,6 +5,7 @@ polyglotta-tlb:   # 02-sources row 755
   siblings: ["-[a-z]{3}[0-9]+"]  # stems are v<vid> (digits only), so the version tail
                                  # (-san1, -xct2, -lzh7, -oui1 …) is the only "-" run:
                                  # show --parallel pairs a text's versions by sentence number.
+  index_policy: inline   # inline because: one slice of 96 requests, a complete corpus loaded at its end
   wired: false   # first sync: one slice, 1 + 95 requests at 5 s (about 10 minutes, pages
                  # of 30 KB to 7 MB). EXPECT the library page's 96 texts = 95 crawled + the
                  # grammar skipped by rule; documents = the kept ancient versions (set at the
