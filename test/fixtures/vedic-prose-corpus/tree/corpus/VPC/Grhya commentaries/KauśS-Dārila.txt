@@ -1,0 +1,15 @@
+#Author:Dārila
+#Text:Kauśikasūtrabhāṣya
+#Comments:Kauśikasūtra
+#Data entry:Arlo Griffiths
+#Todo:“'” is used for marking quotations and avagraha.
+
+
+1.1.1.[1]	atra hetur na śabdalakṣaṇatayā svamatiprakāśanam /
+1.1.1.[2]	kriyāviśeṣabodhāya guror iyaṃ kṛtiḥ /
+1.1.1.[3]	tasyā mānatvāddhi samabhihriyate /
+1.1.1.[4]	padārthapūrvako yad uktaṃ naimittikānāṃ vidhiḥ /
+1.1.1.[5]	tasmāt padavibhāgo 'tra prathamaṃ pratiracyate /
+1.1.1.[6]	sūtravidhiṃ vakṣyāmaḥ /
+1.1.1.[7]	'lokataḥ śabdarūpāṇi tadarthāṃś cāpi yojayet /
+1.1.1.[8]	sūtratulyaṃ śabdatulyaṃ śabdaś cātra [paścān na] vicāryate' /

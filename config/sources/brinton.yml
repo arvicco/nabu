@@ -1,0 +1,23 @@
+brinton:
+  adapter: Nabu::Adapters::Brinton
+  adopted: "2026-12-25"
+  # americas: the first Kaqchikel and Yucatec Maya texts and the first
+  # Nahuatl hymns, songs and play held.
+  axes: [americas]
+  siblings: ["-en"]  # Brinton's English beside each native unit, the same passage keys
+  wired: true   # first sync verified 2026-12-25: 110 documents / 2,067 passages
+                 # gutenberg.pglaf.org (about 2.2 MB, 2 s apart). EXPECT 110 documents (55 native
+                 # units + 55 English siblings) / 2,067 passages — native 1,075 (nci 421: 112 Rig Veda
+                 # verses + 83 gloss verses + 226 song stanzas; cak 229; yua 111; nah 314), English
+                 # 992 — 0 errored, 0 skipped; eyeball
+                 # nabu show urn:nabu:brinton:annals:1, probe nabu search "Ninoyolnonotza", then flip.
+  # Daniel G. Brinton, Library of Aboriginal American Literature (1882–1890),
+  # the five native-text volumes in their Project Gutenberg HTML editions:
+  # Rig Veda Americanus (Nahuatl hymns with their gloss), Ancient Nahuatl
+  # Poetry (27 songs of the Cantares Mexicanos), The Annals of the
+  # Cakchiquels, The Maya Chronicles (five Chilam Balam katun chronicles and
+  # Nakuk Pech's chronicle of Chicxulub), The Güegüence (Nahuatl-Spanish
+  # comedy ballet of Nicaragua). Document = hymn / song / chronicle / book;
+  # Brinton's English as "-en" siblings, never mixed in. Public domain, the
+  # Gutenberg packaging stripped → open.
+  sync_policy: manual

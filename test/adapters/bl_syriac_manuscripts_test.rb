@@ -121,6 +121,10 @@ class BlSyriacManuscriptsTest < Minitest::Test
     assert_equal "ota-Syrc", note.language
     assert_equal "tr-Syrn", note.annotations["lang_tag"]
     assert_equal "east-syriac", note.annotations["script"]
+    lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"),
+                             overrides_path: File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_overrides.yml"))
+    resolution = lects.resolution("ota-Syrc", source: "bl-syriac-manuscripts")
+    assert_equal %w[ota~syrc codemap], [resolution.id, resolution.basis]
   end
 
   def test_garshuni_is_stored_as_arabic_in_syriac_script

@@ -16,6 +16,7 @@ class LateHanTranscriptionsTest < Minitest::Test
 
   def adapter = Nabu::Adapters::LateHanTranscriptions.new
   def document = adapter.parse(adapter.discover(FIXTURES).first)
+  def gandhari = adapter.parse(adapter.discover(FIXTURES).to_a.last)
   def entry(id) = document.find { |e| e.entry_id == id } || flunk("#{id} missing")
 
   def test_manifest_records_the_zenodo_licence
@@ -58,6 +59,26 @@ class LateHanTranscriptionsTest < Minitest::Test
     assert_includes chan.body, "English translation (Karashima): translit. Of Middle Indic forms jhāna"
   end
 
+  # The registry minted pgd Gāndhārī (2026-12-25) for these source words:
+  # every row that names one is also an entry of its own pgd shelf, keyed
+  # by the Gāndhārī form, glossed with the Chinese transcription.
+  def test_the_gandhari_source_words_are_their_own_shelf
+    refs = adapter.discover(FIXTURES).to_a
+    assert_equal(%w[late-han-transcriptions late-han-gandhari], refs.map { |ref| ref.metadata["dictionary"] })
+    assert_equal "pgd", gandhari.language
+    assert_equal "late-han-gandhari", gandhari.slug
+    assert_equal 8, gandhari.size, "the eight fixture rows that carry a Gāndhārī word"
+    samasi = gandhari.find { |e| e.entry_id == "an-shigao:samasi" } || flunk("an-shigao:samasi missing")
+    assert_equal %w[samasi samasi], [samasi.headword, samasi.key_raw]
+    assert_equal "Chinese 三昧 · Skt. samādhi", samasi.gloss
+    assert_includes samasi.body, "Gāndhārī IPA (tentative): samaːzi"
+    assert_equal %w[lokaksema:praṃñaparamida lokaksema:praṃñaparamida:2],
+                 gandhari.map(&:entry_id).grep(/praṃñaparamida/)
+    assert_equal "iṣi+satama", gandhari.find { |e| e.entry_id == "lokaksema:iṣi+satama" }&.headword,
+                 "upstream's compound mark stays as printed"
+    gandhari.each { |e| assert e.headword.unicode_normalized?(:nfc) }
+  end
+
   def test_output_is_nfc_and_ids_stable
     assert_equal document.map(&:entry_id), document.map(&:entry_id)
     document.each do |e|
@@ -70,7 +91,7 @@ class LateHanTranscriptionsTest < Minitest::Test
     stub_request(:get, URL).to_return(status: 200, body: File.binread(adapter.discover(FIXTURES).first.path))
     Dir.mktmpdir do |workdir|
       assert_instance_of Nabu::FetchReport, adapter.fetch(workdir)
-      assert_equal 1, adapter.discover(workdir).count
+      assert_equal 2, adapter.discover(workdir).count, "the zho shelf and the pgd shelf"
     end
   end
 
@@ -82,11 +103,13 @@ class LateHanTranscriptionsTest < Minitest::Test
       license: "CC BY 4.0", license_class: "attribution", upstream_url: URL, enabled: false
     )
     loader = Nabu::Store::DictionaryLoader.new(db: db, source: source)
-    assert_equal 13, loader.load_from(adapter, workdir: FIXTURES).added
+    assert_equal 21, loader.load_from(adapter, workdir: FIXTURES).added, "13 zho + 8 pgd"
     assert_equal 0, loader.load_from(adapter, workdir: FIXTURES).added
 
     results = Nabu::Query::Define.new(catalog: db, lila: nil).run("三昧", lang: "zho")
     assert_equal ["Skt. samādhi"], results.map(&:gloss).uniq
     assert_equal 2, results.size
+    assert_equal ["Chinese 三昧 · Skt. samādhi"],
+                 Nabu::Query::Define.new(catalog: db, lila: nil).run("samasi", lang: "pgd").map(&:gloss).uniq
   end
 end

@@ -1237,3 +1237,6 @@ sources:
       parishes: parish        # kihelkond names (Mustjala, Halliste, Räpina …), array
       counties: region        # maakond names (Saaremaa, Võrumaa, Setumaa …), array
       collector: collector    # COL verbatim
+  titus-old-church-slavonic:  # census 2026-12-25: 9 docs — kievfol 7 (the Kiev Folia) · praglist 2
+    fields: #                   (the Prague Fragments)
+      edition: edition        # TITUS's own edition id; the lect rule titus-ocs-edition reads it

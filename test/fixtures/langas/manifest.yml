@@ -1,0 +1,118 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: langas
+adapter_test: null
+retrieved: 2026-12-25
+files:
+  - path: canonical/map/corpus-count.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?corpus_count=1
+    whole: true
+    trim: none
+  - path: canonical/map/corpus-1.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?corpus=1
+    whole: true
+    trim: none
+  - path: canonical/map/corpus-2.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?corpus=2
+    whole: true
+    trim: none
+  - path: canonical/map/corpus-3.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?corpus=3
+    whole: true
+    trim: none
+  - path: canonical/map/corpus-4.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?corpus=4
+    whole: true
+    trim: none
+  - path: canonical/docs/10/document.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_document=10
+    whole: true
+    trim: none
+  - path: canonical/docs/10/author.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_auteur=10
+    whole: true
+    trim: none
+  - path: canonical/docs/10/extracts.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?extraits=10
+    whole: false
+    trim: the first 12 of 135 segments, cut at element boundaries
+  - path: canonical/docs/43/document.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_document=43
+    whole: true
+    trim: none
+  - path: canonical/docs/43/author.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_auteur=43
+    whole: true
+    trim: none
+  - path: canonical/docs/43/extracts.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?extraits=43
+    whole: false
+    trim: the first 10 of 396 segments, cut at element boundaries
+  - path: canonical/docs/50/document.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_document=50
+    whole: true
+    trim: none
+  - path: canonical/docs/50/author.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_auteur=50
+    whole: true
+    trim: none
+  - path: canonical/docs/50/extracts.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?extraits=50
+    whole: false
+    trim: the first 12 segments, cut at element boundaries
+  - path: canonical/docs/59/document.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_document=59
+    whole: true
+    trim: none
+  - path: canonical/docs/59/author.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_auteur=59
+    whole: true
+    trim: none
+  - path: canonical/docs/59/extracts.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?extraits=59
+    whole: false
+    trim: the first 14 of 1,496 segments, cut at element boundaries
+  - path: canonical/docs/96/document.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_document=96
+    whole: true
+    trim: none
+  - path: canonical/docs/96/author.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_auteur=96
+    whole: true
+    trim: none
+  - path: canonical/docs/96/extracts.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?extraits=96
+    whole: true
+    trim: none
+  - path: canonical/docs/103/document.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_document=103
+    whole: true
+    trim: none
+  - path: canonical/docs/103/author.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_auteur=103
+    whole: true
+    trim: none
+  - path: canonical/docs/103/extracts.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?extraits=103
+    whole: true
+    trim: none
+  - path: api/extrait-1694.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?extrait=1694
+    whole: true
+    trim: none
+  - path: api/fiche-document-9999.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_document=9999
+    whole: true
+    trim: none
+  - path: api/fiche-document-73.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_document=73
+    whole: true
+    trim: none
+  - path: api/fiche-auteur-73.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?fiche_auteur=73
+    whole: true
+    trim: none
+  - path: api/extraits-73.json
+    url: https://langas.cnrs.fr/script/langasAPI.php?extraits=73
+    whole: true
+    trim: none

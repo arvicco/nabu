@@ -74,7 +74,7 @@ class TranslationKeysTest < Minitest::Test
   # whole-file pin kept apart from its README).
   FIXTURE_WORKDIRS = {
     "aclt" => :local, "corpus-oudnederlands" => :local, "pathyris-topography" => "release",
-    "openampd" => "canonical", "nytud-uralic" => "canonical"
+    "openampd" => "canonical", "nytud-uralic" => "canonical", "langas" => "canonical"
   }.freeze
 
   Keys::REGISTRY.each_key do |slug|

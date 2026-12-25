@@ -1,0 +1,14 @@
+sources:
+  htromance-spain:
+    # kind: machine-postured — kind_map.yml folds each manuscript's work.
+    lect: {posture: dates, note: "per manuscript, read off its transcribed lines (the adapter's
+        LANGUAGES table, each row with its evidence): Castilian osp for 8 manuscripts of the
+        13th–15th c. and es for the 16th-c. copy, Catalan ca for 5 (staged ca:old by the date
+        band), the Fors de Navarre an (an:old). The repository's htr-united.yml says lat — wrong
+        for every page, overridden by the text"}
+    dating: {posture: dated, note: "15 of 15: the copying century from the README's corpus table
+        (13th–16th; :structured lane, no class)"}
+    places: {posture: unplaced, note: "no origin is stated; the holding library (BnF, Paris) rides
+        metadata only"}
+    script: {posture: implied, note: "Latin script in Gothic and later hands, transcribed
+        graphemically by hand: abbreviations kept as signs"}

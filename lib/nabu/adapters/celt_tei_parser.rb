@@ -30,7 +30,14 @@ module Nabu
     # encoding to UTF-8, drops the DOCTYPE, and expands every named
     # reference through ENTITIES (CELT and ISO Latin-2 first — &sdot; is
     # ṡ here, never HTML's dot operator — then Nokogiri's HTML4 table); an
-    # unknown name is a ParseError, never a silent drop.
+    # unknown name is a ParseError, never a silent drop. A name enters the
+    # table only from an authority (each block cites its own). Three names
+    # met in the first full read (2026-12-25) have none and still stop
+    # their texts: &yogh; (G600005; the HTML rendering prints "[yogh]"),
+    # &etilde; (G301900; rendered as a bare "e") and &iacugr; (G600024,
+    # L201080; no ISO set carries it, the renderings drop the Greek). A
+    # reference inside a comment is left as it is (CELT parks doubtful
+    # characters there). MARKUP_REPAIRS mends single files' markup slips.
     #
     # == Grain: the block
     #
@@ -102,8 +109,71 @@ module Nabu
         "ymacr" => "ȳ", "Ymacr" => "Ȳ"
       }.freeze
 
-      ENTITIES = CELT.merge(ISO_LATIN2).freeze
+      # More of CELT's own names, each established from CELT's own
+      # documentation or from its HTML rendering of the same text (read
+      # 2026-12-25):
+      # - ndot/Ndot: the dot-over (séimhiú) on n, the family of bdot … tdot —
+      #   celt.ucc.ie/method.html: "The séimhiú (dot-over) accent".
+      # - Cmacr rmacr smacr tmacr: the suspension stroke on a consonant, as
+      #   mmacr/nmacr (letter + U+0304) — method.html: "Macrons on
+      #   non-vowels are shown by underlining only".
+      # - aunderdot ạ: G503000's own header ("The elision of a … is
+      #   indicated by the entity &aunderdot;") and method.html ("The
+      #   dot-under accent used to indicate elision").
+      # - ounce ℥, dram ʒ, scruple ℈, mcr ✠: the HTML renderings of G600005,
+      #   G600008 and G600011 (&#x2125; &#x0292; &#x2108; &#x2720;).
+      # - sub2 sub3 sub4: the subscript digits of a chemical formula
+      #   (G600005, "K&sub2;SO&sub4;"), rendered as the digits there.
+      # - the Ogham letters (G800011A): the HTML rendering writes each as its
+      #   code point (X1681 for &beithOg; … X169C for &endOg;).
+      CELT_MORE = {
+        "ndot" => "ṅ", "Ndot" => "Ṅ",
+        "Cmacr" => "C̄", "rmacr" => "r̄", "smacr" => "s̄", "tmacr" => "t̄",
+        "aunderdot" => "ạ",
+        "ounce" => "℥", "dram" => "ʒ", "scruple" => "℈", "mcr" => "✠",
+        "sub2" => "₂", "sub3" => "₃", "sub4" => "₄"
+      }.merge(
+        { "spaceOg" => 0x1680, "beithOg" => 0x1681, "luisOg" => 0x1682, "fearnOg" => 0x1683, "sailOg" => 0x1684,
+          "nionOg" => 0x1685, "uathOg" => 0x1686, "dairOg" => 0x1687, "tinneOg" => 0x1688, "collOg" => 0x1689,
+          "muinOg" => 0x168B, "gortOg" => 0x168C, "ngeadalOg" => 0x168D, "straifOg" => 0x168E,
+          "ruisOg" => 0x168F, "ailmOg" => 0x1690, "onnOg" => 0x1691, "urOg" => 0x1692, "eadhadhOg" => 0x1693,
+          "iodhadhOg" => 0x1694, "eabhadhOg" => 0x1695, "orOg" => 0x1696, "uilleannOg" => 0x1697,
+          "ifinOg" => 0x1698, "eamhanchollOg" => 0x1699, "endOg" => 0x169C }
+          .transform_values { |codepoint| [codepoint].pack("U") }
+      ).freeze
+
+      # ISO 8879 ISOgrk1 (Greek letters) and ISOgrk2 (Greek accented
+      # letters), as the W3C XML Entity Definitions for Characters carry
+      # them; the HTML renderings of G600005 and L201090 agree (&agr; α,
+      # &THgr; Θ).
+      ISO_GREEK = {
+        "agr" => 0x03B1, "bgr" => 0x03B2, "ggr" => 0x03B3, "dgr" => 0x03B4, "egr" => 0x03B5, "zgr" => 0x03B6,
+        "eegr" => 0x03B7, "thgr" => 0x03B8, "igr" => 0x03B9, "kgr" => 0x03BA, "lgr" => 0x03BB, "mgr" => 0x03BC,
+        "ngr" => 0x03BD, "xgr" => 0x03BE, "ogr" => 0x03BF, "pgr" => 0x03C0, "rgr" => 0x03C1, "sgr" => 0x03C3,
+        "sfgr" => 0x03C2, "tgr" => 0x03C4, "ugr" => 0x03C5, "phgr" => 0x03C6, "khgr" => 0x03C7, "psgr" => 0x03C8,
+        "ohgr" => 0x03C9,
+        "Agr" => 0x0391, "Bgr" => 0x0392, "Ggr" => 0x0393, "Dgr" => 0x0394, "Egr" => 0x0395, "Zgr" => 0x0396,
+        "EEgr" => 0x0397, "THgr" => 0x0398, "Igr" => 0x0399, "Kgr" => 0x039A, "Lgr" => 0x039B, "Mgr" => 0x039C,
+        "Ngr" => 0x039D, "Xgr" => 0x039E, "Ogr" => 0x039F, "Pgr" => 0x03A0, "Rgr" => 0x03A1, "Sgr" => 0x03A3,
+        "Tgr" => 0x03A4, "Ugr" => 0x03A5, "PHgr" => 0x03A6, "KHgr" => 0x03A7, "PSgr" => 0x03A8, "OHgr" => 0x03A9,
+        "aacgr" => 0x03AC, "eacgr" => 0x03AD, "eeacgr" => 0x03AE, "iacgr" => 0x03AF, "idiagr" => 0x0390,
+        "idigr" => 0x03CA, "oacgr" => 0x03CC, "uacgr" => 0x03CD, "udiagr" => 0x03B0, "udigr" => 0x03CB,
+        "ohacgr" => 0x03CE,
+        "Aacgr" => 0x0386, "Eacgr" => 0x0388, "EEacgr" => 0x0389, "Iacgr" => 0x038A, "Idigr" => 0x03AA,
+        "Oacgr" => 0x038C, "Uacgr" => 0x038E, "Udigr" => 0x03AB, "OHacgr" => 0x038F
+      }.transform_values { |codepoint| [codepoint].pack("U") }.freeze
+
+      # ISO 8879 ISOnum, ISOpub and ISOdia names the HTML4 table lacks (the
+      # values of the WHATWG named references, which carry those sets).
+      ISO_NUM_PUB_DIA = {
+        "excl" => "!", "quest" => "?", "lpar" => "(", "rpar" => ")", "semi" => ";", "plus" => "+",
+        "verbar" => "|", "num" => "#", "ast" => "*", "dash" => "‐", "frac13" => "⅓",
+        "rsquor" => "’", "rdquor" => "”", "rx" => "℞", "dot" => "˙", "grave" => "`"
+      }.freeze
+
+      ENTITIES = CELT.merge(CELT_MORE, ISO_LATIN2, ISO_GREEK, ISO_NUM_PUB_DIA).freeze
       XML_ENTITIES = %w[amp lt gt quot apos].freeze
+      COMMENT = /<!--.*?-->/m
       DECLARATION = /\A\s*<\?xml[^>]*\?>/
       DECLARED_ENCODING = /\A\s*<\?xml[^>]*\bencoding\s*=\s*["']([A-Za-z0-9._-]+)["']/
       DOCTYPE = /<!DOCTYPE\s[^\[>]*(?:\[.*?\])?\s*>/m
@@ -115,8 +185,51 @@ module Nabu
       def self.prepare(bytes, path: "(bytes)")
         text = transcode(bytes, path)
         text = text.sub(DECLARATION, "").sub(DOCTYPE, "").delete("\r")
-        expand_entities(text, path: path)
+        expand_entities(repair_markup(text, path: path), path: path)
       end
+
+      # Markup slips in single served files, each mended by its exact bytes
+      # (the text is untouched: a missing "<", a missing ">", an unclosed
+      # tag, a reference without its ";"). Each repair is a literal of that
+      # file alone, replaced wherever it occurs; a file without it stays as
+      # served and the reader stops on it as before. (Read 2026-12-25 on
+      # the files as served.)
+      MARKUP_REPAIRS = {
+        # <lem>term type= … — the "<" of the term missing, twice.
+        "G600009C" => [['<lem>term type="med" lang="la">', '<lem><term type="med" lang="la">']],
+        # an m-pn type= … — the "<" of the place name missing.
+        "G600030" => [['an m-pn type="city:Babylon">', 'an m-<pn type="city:Babylon">']],
+        # a header keyword written "<termGiolla Riabach … </term".
+        "G300010" => [["<termGiolla Riabach &Oacute; Cl&eacute;irigh</term\n",
+                       "<term>Giolla Riabach &Oacute; Cl&eacute;irigh</term>\n"]],
+        # </an</ps> — the ">" of the name part missing, eight times.
+        "G100056" => [["<an>Damascenus</an</ps>", "<an>Damascenus</an></ps>"]],
+        # <on …>Anglo-Saxons</ON> — the end tag in capitals.
+        "E600001-030" => [['<on type="people">Anglo-Saxons</ON>', '<on type="people">Anglo-Saxons</on>']],
+        # resp="BF"n="41" — no space between two attributes.
+        "G600011" => [['<note type="auth" resp="BF"n="41">', '<note type="auth" resp="BF" n="41">']],
+        # mar term type= … — the "<" of the term missing.
+        # and a reference without its ";" (&Oacute Conchubhair).
+        "G600021" => [['as leor mar term type="med" lang="ga">', 'as leor mar <term type="med" lang="ga">'],
+                      ["&Oacute Conchubhair", "&Oacute; Conchubhair"]],
+        # date.created="2016-15-10"date.updated= — no space between two
+        # attributes of the teiHeader (served under texts/xml/).
+        "E670001-001" => [['date.created="2016-15-10"date.updated=', 'date.created="2016-15-10" date.updated=']],
+        # the header's <name>…<name>: the end tag written as a start tag.
+        "E660001-001" => [["<name>Beatrix F&auml;rber <name>", "<name>Beatrix F&auml;rber </name>"]],
+        # sections 1 and 2 of the first text never closed before the next opens.
+        "G301004" => [["i m-Br&eacute;fne.</p>\n<div2 type=\"section\" n=\"2\">",
+                       "i m-Br&eacute;fne.</p></div2>\n<div2 type=\"section\" n=\"2\">"],
+                      ["bli<ex>cht</ex>uib.</q></p>\n<div2 type=\"section\" n=\"3\">",
+                       "bli<ex>cht</ex>uib.</q></p></div2>\n<div2 type=\"section\" n=\"3\">"]]
+      }.freeze
+
+      def self.repair_markup(text, path:)
+        MARKUP_REPAIRS.fetch(File.basename(path.to_s, ".xml"), []).reduce(text) do |out, (from, to)|
+          out.gsub(from, to)
+        end
+      end
+      private_class_method :repair_markup
 
       def self.transcode(bytes, path)
         declared = bytes.b[DECLARED_ENCODING, 1]&.upcase
@@ -130,16 +243,24 @@ module Nabu
       private_class_method :transcode
 
       # Every named reference expanded to its character (the five XML ones
-      # stay references).
+      # stay references). A comment is not text: a reference inside one
+      # (CELT parks doubtful characters there, <!--&supa;-->) stays as it is.
       def self.expand_entities(source, path: "(string)")
+        source.split(/(#{COMMENT})/o).each_with_index.map do |piece, index|
+          index.odd? ? piece : expand_references(piece, path)
+        end.join
+      end
+
+      def self.expand_references(source, path)
         source.gsub(/&([A-Za-z][A-Za-z0-9]*);/) do |match|
           name = Regexp.last_match(1)
           next match if XML_ENTITIES.include?(name)
 
           ENTITIES[name] || html4(name) ||
-            raise(ParseError, "#{path}: unknown named entity &#{name}; (not CELT, ISO Latin-2 or HTML4)")
+            raise(ParseError, "#{path}: unknown named entity &#{name}; (not CELT, ISO 8879 or HTML4)")
         end
       end
+      private_class_method :expand_references
 
       def self.html4(name)
         codepoint = Nokogiri::HTML4::NamedCharacters[name]
@@ -207,7 +328,9 @@ module Nabu
         def creation(node)
           return nil unless node
 
-          ranges = node.xpath(".//dateRange").map { |range| { "from" => range["from"], "to" => range["to"] }.compact }
+          ranges = node.xpath(".//dateRange").map do |range|
+            { "from" => range["from"], "to" => range["to"], "text" => flat(range) }.compact
+          end
           dates = node.xpath(".//date").filter_map { |date| presence(date["value"].to_s.strip) || flat(date) }
           { "text" => flat(node), "ranges" => ranges, "dates" => dates }.reject { |_, value| value.nil? || value == [] }
         end
@@ -236,7 +359,10 @@ module Nabu
         DIVS = %w[div div0 div1 div2 div3 div4 div5 div6 div7].freeze
         DROPPED = %w[front back fw figure teiHeader].freeze
         NAME_TAGS = { "pn" => "places", "placeName" => "places", "ps" => "persons", "persName" => "persons" }.freeze
-        private_constant :BLOCKS, :DIVS, :DROPPED, :NAME_TAGS
+        # Whitespace runs collapse — but the Ogham space mark (U+1680, &spaceOg;)
+        # is a letter of the script, the stemline drawn between words, and stays.
+        SPACE_RUN = /[[:space:]&&[^ ]]+/
+        private_constant :BLOCKS, :DIVS, :DROPPED, :NAME_TAGS, :SPACE_RUN
 
         def initialize(reader:, path:)
           super
@@ -415,7 +541,7 @@ module Nabu
         # Mint the block's text so far as a passage (if any) and reset it, so
         # an outer block resumes empty after an inner one.
         def flush_segment(block)
-          text = block[:buffer].gsub(/[[:space:]]+/, " ").strip.delete_suffix(" /").strip
+          text = block[:buffer].gsub(SPACE_RUN, " ").strip.delete_suffix(" /").strip
           annotations = block[:annotations]
           if text.match?(/[^[:space:]]/)
             @units << Unit.new(citation: next_citation, text: text, annotations: shape(block, annotations))

@@ -3162,6 +3162,14 @@ Exodus, Cynewulf, the Exeter Book and the Battle of Brunanburh
 codes are decoded to þ, ð and æ. Held for private research under the
 Oxford Text Archive's Academic Use terms (no redistribution).
 
+**`oedt`** — the Old English Dependency Treebank of the Nerthus Project
+(Universidad de La Rioja): about 55,000 words of Old English prose in
+Universal Dependencies annotation — Orosius, Mark, Ælfric's Catholic
+Homilies I, the Chronicle A and E, the laws, the Benedictine Rule,
+Boethius and the Martyrology — every word with a lemma checked by hand
+and every sentence with its English. The same works are held whole in
+`ycoe` and `doec`; each text names them. CC BY-SA 4.0.
+
 **`doec`** — the Dictionary of Old English Corpus (Toronto, 2000, ed.
 Antonette diPaolo Healey): the electronic record of everything that
 survives in Old English, 3,037 texts in the editions the Healey–Venezky
@@ -4021,6 +4029,51 @@ three are held on their publishers' terms for private research.
 automatic lemmatization of 254 GRETIL texts, laid as silver lemmas on
 the held passages of the same works wherever a line is found in the held
 text; it adds no text. Treated like GRETIL, for non-commercial use.
+
+**The Americas in their colonial record.** **`langas`** — the general
+languages of colonial South America, 1560–1823 (CNRS): Classical Quechua
+with the Huarochirí manuscript, the Third Council's sermons and the
+early vocabularies; Guaraní with Ruiz de Montoya's Tesoro and the
+letters of the mission towns; Tupi catechisms — each segment in its
+period spelling beside a transliteration, the period Spanish or
+Portuguese and a modern translation. CC BY-NC-SA. **`popolwuj`** — the
+Popol Wuj in K'iche' as Francisco Ximénez copied it in 1701–1703, with
+his Spanish beside it (Multepal's edition; MIT). **`brinton`** — five
+volumes of Brinton's Library of Aboriginal American Literature
+(1882–1890): Nahuatl sacred hymns and songs, the Annals of the
+Kaqchikels, Yucatec Maya chronicles and the Güegüence, each with his
+English. Public domain.
+
+**Punic after Carthage.** **`neopunic-jongeling`** — the Neo-Punic
+inscriptions of North Africa and the western Mediterranean, 2nd century
+BCE to 3rd century CE, in K. Jongeling's transliteration with a
+bibliography for each; bilinguals keep their Latin, Greek or Libyan
+lines. Credited to Jongeling; no licence stated.
+
+**Burmese literature by period.** **`my-wikisource`** — verse and prose
+of the Pagan, Pinya, Ava, Taungoo, Nyaungyan and Konbaung periods from
+the Burmese Wikisource, each work under its period; the stone
+inscriptions already held elsewhere are not doubled. CC BY-SA.
+
+**More manuscripts, line by line.** **`htromance-french`**,
+**`htromance-latin`**, **`htromance-spain`** and
+**`htromance-italian`** — pages of eighty-six manuscripts of the 9th to
+the 16th century keyed by hand for the HTRomance project, each
+manuscript with its own shelfmark, century and work. CC BY 4.0.
+**`e-ndp`** — the registers of the chapter of Notre-Dame of Paris,
+1326–1504: 512 pages of the canons' minutes from twenty-five registers.
+CC BY 4.0. **`castilian-htr`** — the Castilian Regimiento de los
+príncipes in ten manuscripts and an incunable, with pages of twenty
+other Castilian books of 1300–1500. CC BY-NC-SA.
+
+**Vedic prose, sentence by sentence.** **`vedic-prose-corpus`** — the
+Vedic Prose Corpus of Oliver Hellwig, Sven Sellmer and Kyoko Amano: the
+Brāhmaṇas, the prose Saṃhitās of the Black Yajurveda, the Āraṇyakas, the
+ritual and law sūtras, the Maitri Upaniṣad and seven commentaries on the
+sūtras, 58 texts cut one sentence to a line under their own citations,
+each line with its automatic lemmas, and English renderings beside most
+of them. Forty-nine of the works are also in the gold DCS, in another
+edition; the rest are new. Treated like GRETIL, for non-commercial use.
 
 **More Wiktionary shelves.** Welsh and Irish (`wiktionary-cy`,
 `wiktionary-ga`); Ge'ez and Sabaean (`wiktionary-gez`, `wiktionary-xsa`);

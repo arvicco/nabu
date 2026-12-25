@@ -1,0 +1,19 @@
+htromance-spain:   # 02-sources row 736
+  adapter: Nabu::Adapters::HtromanceSpain
+  adopted: "2026-12-25"
+  axes: [romance]
+  wired: true   # first sync verified 2026-12-25: 15 documents / 4,499 passages
+  # EXPECT (dry parse of the full tree at main, 2026-12-25): 15 documents
+  # (the README table's folders) / 4499 passages over 86 pages — the
+  # repository's htr-united.yml says 4504 lines; 5 are empty and mint
+  # nothing; 0 unrecognized. Sparse clone 6.1 MB. Eyeball nabu show
+  # urn:nabu:htromance-spain:bnf-esp-36, probe nabu search "Concluye contͣ la fortuna"
+  # (→ …:bnf-esp-229:laberinto-4r.l1).
+  sync_policy: manual   # a training set, revised in releases
+  # HTRomance (github.com/HTRomance-Project/middle-ages-in-spain): hand-keyed, graphemic
+  # transcriptions (abbreviations kept) of Castilian, Catalan and Navarrese manuscripts, 13th–16th c., about ten columns per
+  # manuscript, aligned to the page images in eScriptorium. A sparse git
+  # clone of README.md (its corpus table is the manuscript table) and
+  # data/*/*.xml (ALTO v4) without the images and the CI's .chocomufin.xml
+  # copies. Document = manuscript, passage = line (<page>.l<n>).
+  # LICENCE: the repository's htr-united.yml "CC-BY 4.0" → attribution.

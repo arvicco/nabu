@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.tei-c.org/ns/1.0" xsi:schemaLocation="http://www.tei-c.org/ns/1.0       https://www.tei-c.org/release/xml/tei/custom/schema/xsd/tei_lite.xsd">
+<teiHeader>
+<fileDesc>
+<titleStmt>
+<title>Arte de las tres lenguas kakchiquel, quiché y ꜩutuhil, 
+v.2 Popol vuh; and Escolios a la historia de el origen de los Indios.</title>
+<author>Ximénez, Francisco</author>
+<author>Nim Chokoj k'ut chuwach Kaweqib' (Madres y padres de la palabra ante los Kaweq)</author>
+<author>chuwach Nija'ib', ukab' k'u ri' (Madres y padres de la palabra ante los Nija'ib)</author>
+<author>Nim Chokoj Ajaw chuwach Ajaw K'iche', rox Nim Chokoj (Madres y padres de la palabra ante los Ajaw K'iche')</author>
+</titleStmt>
+<publicationStmt>
+<publisher>The Newberry Library</publisher>
+<publisher>le winaq</publisher>
+<pubPlace>Chicago, Illinois, USA</pubPlace>
+<pubPlace>Iximulew</pubPlace>
+</publicationStmt>
+<sourceDesc>
+<p>An encoded transciption of the Newberry Library's VAULT Ayer MS 1515, volume 2, Folio , Side .
+Based on the transcription provided by online edition of the Popol Wuj hosted by The Ohio State University Libraries at 
+https://library.osu.edu/projects/popolwujs and contained in the PDF document available at
+https://library.osu.edu/projects/popolwuj/pdfs/NotesOnTransPW_Jn_Jl_2007.</p>
+</sourceDesc>
+</fileDesc>
+<encodingDesc>
+<!-- encodingDesc: Describes the relationship between an electronic text and the source or sources 
+from which it was derived. It allows for detailed description of whether (or how) the text was n
+ormalized during transcription, how the encoder resolved ambiguities in the source, what levels of 
+encoding or analysis were applied, and similar matters. The TEI elements used to encode 
+the encoding description are described in section 2.3 The Encoding Description below. -->
+<projectDesc default="false">
+<!-- projectDesc: Describes in detail the aim or purpose for which an electronic file was encoded, 
+together with any other relevant information concerning the process by which it was assembled or 
+collected. -->
+ <p/>
+</projectDesc>
+<editorialDecl>
+<!-- editorialDecl: Provides details of the editorial practices applied during the encoding of 
+a text. -->
+ <p/>
+</editorialDecl>
+</encodingDesc>
+<profileDesc>
+<langUsage>
+<language ident="quc">K'iche'</language>
+<language ident="spa">Spanish</language>
+</langUsage>
+<creation>
+<!-- Contains information about the creation of a text, e.g. phrases describing 
+the origin of the text, e.g. the date and place of its composition. -->
+<date instant="false">Spring 2017</date>
+</creation>
+</profileDesc>
+</teiHeader>
+<text xml:id="MS1515v2" n="1515.2">
+<body>
+<div xml:lang="quc" type="column" rend="left half">
+<p xml:id="p01">
+<pb xml:id="xom-f01-s1"/>
+<note place="margin-left" type="chapter-heading" anchored="true">
+cap.
+<lb/>1.del serde 
+<lb/><rs ana="DIOS">Díos</rs>
+</note>
+<lb n="1"/><hi rend="very-large">ARE V XE OHER</hi>
+<lb n="2" rend="hanging"/>Ꜩih varal Quiche vbi.
+</p>
+<p xml:id="p02">
+<lb n="3" rend="indent"/><hi rend="large">V</hi>aral xchicaꜩibah vi xchica<pc> –</pc>
+<note place="margin-left" anchored="true"><num rend="large">1.</num></note>
+<lb n="4"/>tiquiba vi oher ꜩih, vticaribal,
+<lb n="5"/>vxenabal puch ronohel xban,
+<lb n="6"/>pa <rs ana="TINAMIT_K'ICHE'">tinamit quiche</rs>, ramac qui<pc> –</pc>
+<lb n="7"/>che vinac; arecut xchicacam
+<lb n="8"/>vi vcutunizaxic, vcalahobiza<pc> –</pc>
+<lb n="9"/>xic, vꜩihoxic puch euaxibal
+<lb n="10"/>zaquiribal rumal <rs ana="TZ'AQOL">ꜩacol</rs> <rs ana="B'ITOL">bitol</rs>
+<lb n="11"/><rs ana="ALOM">alom</rs>, <rs ana="K'AJOLOM">qaholom</rs> quibi <rs ana="JUNAJPU_WUCH">hun ah<pc> –</pc>
+<lb n="12"/>pu vuch</rs>, <rs ana="JUNAJPU_UTIW">hun ahpu vtiu</rs>, <rs ana="SAQI_NIM_AQ_SIS">za<pc> –</pc>
+<lb n="13"/>quinimac ꜩÿz</rs>, <rs ana="TEPEW_Q'UKUMATZ">tepeu, qucumaꜩ</rs>
+<lb n="14"/><rs ana="UK'U'X_CHO">vqux cho</rs>, <rs ana="UK'U'X_PALO">vqux palo</rs>, <rs ana="AJRAXA_LAQ">ah ra<pc> –</pc>
+<lb n="15"/>xalaꜫ</rs>, <rs ana="AJRAXA_TZEL">ah raxaꜩel</rs> chu qha<pc> –</pc>
+<lb n="16"/>xic, rachbixic, rachꜩihoxic
+<lb n="17"/>rÿ <rs ana="IXMUKANE">iyom</rs>, <rs ana="XPIYAKOK">mamom</rs> <rs ana="XPIYAKOK">xpiyacoc</rs>,
+<lb n="18"/><rs ana="IXMUKANE">xmucane</rs> vbi, <rs ana="IXMUKANE">maꜩanel</rs> <rs ana="XPIYAKOK">chu<pc> –</pc>
+<lb n="19"/>quenel</rs> <rs ana="IXMUKANE">camul yiom</rs>, <rs ana="XPIYAKOK">camul
+<lb n="20"/>mamom</rs> chuqhaxic <rs ana="TINAMIT_K'ICHE'">pa quiche</rs>
+<note place="margin-left" anchored="true"><num rend="large">2</num></note>
+<lb n="21"/>ꜩih. ta xquiꜩihoh ronohel 
+<lb n="22"/>ruq xquiban chic chizaquil
+<lb n="23"/>qolem, zaquil ꜩih vae xchi<pc> –</pc>
+<lb n="24"/>caꜩibah chupan chic vqha<pc> –</pc>
+<lb n="25"/>bal <rs ana="DIOS">Dios</rs> pa christianoil chic
+<lb n="26"/>xchiquelezah rumal maha<pc> –</pc>
+<lb n="27"/>bi chic ilbal re <rs ana="POPOL_WUJ">popo vvh</rs>. il<pc> –</pc>
+<lb n="28"/>bal zac petenac chaca <rs ana="PALO">palo</rs>.
+<lb n="29"/>vꜩihoxic camuhibal ilbal zac<pc> –</pc>
+<lb n="30"/>qazlem chuqhaxic. qo nabe
+<lb n="31"/>vuhil, oher ꜩibam puch xa
+<lb n="32"/>eval vvach ilol re, bizol re,
+<lb n="33"/>nim vpeoxic, vꜩihoxic puch,
+<lb n="34"/>ta chiquiz ꜩuk ronohel cah
+<note place="margin-left" anchored="true"><num rend="large">3.</num><lb/>prover.<lb/>Cap. 8.</note>
+<lb n="35"/>vleu, vcah ꜩucuxic, vcah
+<lb n="36"/>xucutaxic retaxic, vcah
+<lb n="37"/>cheexic, vmeh camaxic, vyuc<pc> –</pc>
+<lb n="38"/>camaxic vpa cah, vpa vleu
+<lb n="39"/>cah ꜩuc, cah xu cut chuqha<pc> –</pc>
+<lb n="40"/>xic rumal ri <rs ana="TZ'AQOL">ꜩacol</rs> <rs ana="B'ITOL">bitol</rs>
+<lb n="41"/><rs ana="TZ'AQOL">vchuch</rs>, <rs ana="B'ITOL">vcahau</rs> qazlem vi<pc> –</pc>
+<lb n="42"/>naquirem, abanel, quxla<pc> –</pc>
+<lb n="43"/>nel, alay rech, quxlaay
+<lb n="44"/>rech zaquil amaquil, za<pc> –</pc>
+<lb n="45"/>quil al, zaquil qahol, ah<pc> –</pc>
+<lb n="46"/>biz, ahnaoh chirech ronohel
+<pb xml:id="xom-f01-s2"/>
+<lb n="1"/>ato qol vi cah vleu cho <rs ana="PALO">palo</rs>
+<lb/>
+</p>
+<p xml:id="p03">
+<lb n="2" rend="center"/><hi rend="large">ARE V ꜨIHOXIC VAE</hi>
+<lb n="3" rend="center"/>Cacaꜩinin oc, caca chamam oc
+<lb n="4" rend="center"/>caꜩinonic cacazilanic, caca
+<lb n="5" rend="center"/>lolinic, catolona puch v
+<lb n="6" rend="center"/>pa cah.
+</p>
+
+
+
+
+
+
+
+
+
+
+
+
+<p xml:id="p16">
+<lb n="19" rend="indent"/><hi rend="large">A</hi>re chicut xchicabÿh chic v
+<lb n="20"/>bi qui cahau ri <rs ana="JUNAJPU">hun ahpu</rs> <rs ana="XB'ALAMQ'E">xbalan
+<lb n="21"/>que</rs> <del rend="scribble" instant="false" status="unremarkable">p</del>xcacamuh chuvi xapu xca<pc> –</pc>
+<lb n="22"/>camuh vbixic vꜩihoxic puch qui
+<lb n="23"/>qaholaxic ri <rs ana="JUNAJPU">hun ahpu</rs> <rs ana="XB'ALAMQ'E">xbalanq’</rs>
+<lb n="24"/>xa nicah xchicabÿh, xa chacab v
+<lb n="25"/>bixic quicahau.
+</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p xml:id="p88">
+<lb n="25" rend="indent"/><hi rend="large">V</hi>ae cute vleel, vtazel aha<pc> –</pc>
+<lb n="26"/>uarem chi ronohel quizaquiri<pc> –</pc>
+<lb n="27"/>hem <rs ana="B'ALAM_KI'TZE'">balam quiꜩe</rs>, <rs ana="B'ALAM_AQ'AB'">balam acab</rs>
+<lb n="28"/><rs ana="MAJUK'UTAJ">mahucutah</rs> <rs ana="IQ'I_B'ALAM">iquibalam</rs>. nabe ca
+<lb n="29"/>mam nabe ca cahau. ta xvachin
+<lb n="30"/>quih xvachin ic, qhumil. vaecute
+<lb n="31"/>vleel vtazel ahauarem xchica
+<lb n="32"/>tiquiba vl oc qui chuxe culucuh
+<lb n="33"/>chi roquic ahauab ta choquic ta
+<lb n="34"/>chi camiheic hutac le chi ahauab
+<lb n="35"/>ri mama ruq rahaual chitina<pc> –</pc>
+<lb n="36"/>mit ronohel chi huhun chi aha<pc> –</pc>
+<lb n="37"/>uab vae cute xchivachin vvach
+<lb n="38"/>chuhuhunal ahauabva.
+<lb n="39"/>cate xchivachin vvach huhun chuhu<pc> –</pc>
+<lb n="40"/>hunal <rs ana="AJAW_K'ICHE'">ahauab quiche</rs>
+</p>
+<p>
+<lb n="41" rend="indent"/><rs ana="B'ALAM_KI'TZE'"><hi rend="large">B</hi>alam quiꜩe</rs> vxe nabal <rs ana="KAWEQ">cavi
+<lb n="42" rend="hanging"/>quib</rs>
+</p>
+<p>
+<lb n="43"/><rs ana="K'OQAWIB_KQDOS"><hi rend="large">Cocauib</hi></rs> vcale chic <rs ana="B'ALAM_KI'TZE'">balam quiꜩe</rs>
+</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<div xml:lang="spa" type="column" rend="right half">
+<p corresp="#p01">        
+<pb corresp="xom-f01-s1"/>
+<lb n="1"/><hi rend="very-large">ESTE ES EL PRINCIPIO DE LAS</hi><note place="margin-right" type="pagination" anchored="true"><num rend="large">1</num></note>
+<lb n="2" rend="indent"/>antiguas historias <rs ana="TINAMIT_K'ICHE'">aqui en el quiche</rs>.
+</p>
+<p corresp="#p02">
+<lb n="3" rend="indent"/><hi rend="large">A</hi>quí escribiremos y empezaremos las
+<lb n="4"/>antiguas historias, su principio, y comien<pc> –</pc>
+<lb n="5"/>zo de todo lo <choice><abbr>q’</abbr><expan instant="false">que</expan></choice> fue hecho en <rs ana="TINAMIT_K'ICHE'">el pueblo de
+<lb n="6"/>el quiche</rs>, su pueblo de <rs ana="TINAMIT_K'ICHE'">los indios quichees</rs>;
+<lb n="7"/>y de aqui tomaremos su ser declarado, y
+<lb n="8"/>manifestado, y su ser relatado, la esconde
+<lb n="9"/>dura, y aclaradura, por el <rs ana="TZ'AQOL">formador</rs>, y <rs ana="B'ITOL">cri<pc> –</pc>
+<lb n="10"/>ador</rs> <rs ana="ALOM">madre</rs>, y <rs ana="K'AJOLOM">Padre</rs> <choice><abbr>q’</abbr><expan instant="false">que</expan></choice> así se llaman, <rs ana="JUNAJPU_WUCH">hun
+<lb n="11"/>ahpu vuch</rs>. <rs ana="JUNAJPU_UTIW">hun ahpu vtiu</rs>. <rs ana="SAQI_NIM_AQ_SIS">Zaquinima ꜩÿz</rs>
+<lb n="12"/><rs ana="TEPEW_Q'UKUMATZ">tepeu. gucumaꜩ.</rs> <rs ana="UK'U'X_CHO">vguxcho</rs>. <rs ana="UK'U'X_PALO">vguxpalo</rs>. (nom<pc> –</pc>
+<lb n="13"/>bres , o atributos. <choice><abbr>q’</abbr><expan instant="false">que</expan></choice> significan; <rs ana="JUNAJPU_WUCH">vn tirador tacu<pc> –</pc>
+<lb n="14"/>azín</rs>. <rs ana="JUNAJPU_UTIW">vn tirador coyote</rs>. <rs ana="SAQI_NIM_AQ_SIS">blanco pizote</rs>. <rs ana="TEPEW_Q'UKUMATZ"><choice><abbr>S<hi rend="superscript">or.</hi></abbr><expan instant="false">Señor</expan></choice>
+<lb n="15"/>fuerte culebra</rs>. <rs ana="UK'U'X_CHO">corazon de la laguna</rs>. <rs ana="UK'U'X_PALO">co<pc> –</pc>
+<lb n="16"/>razon de el mar</rs>.) <rs ana="AJRAXA_LAQ">el de el verde cagete</rs>, <rs ana="AJRAXA_TZEL">el
+<lb n="17"/>de la verde hícara</rs> son llamados. y junta
+<lb n="18"/>mente es dicho, y hablado de aquella <rs ana="IXMUKANE">abu<pc> –</pc>
+<lb n="19"/>ela</rs>, y <rs ana="XPIYAKOK">abuelo</rs> <choice><abbr>q’</abbr><expan instant="false">que</expan></choice>sellamaban: <rs ana="XPIYAKOK">xpiyacoc</rs>, y
+<lb n="20"/><rs ana="IXMUKANE">xmucane</rs>. nombres propios. <rs ana="IXMUKANE">amparado<pc> –</pc>
+<lb n="21"/>res</rs>, y <rs ana="XPIYAKOK">cubridores</rs> <rs ana="IXMUKANE">dos vezes abuela</rs>, y <rs ana="XPIYAKOK">dos
+<lb n="22"/>vezes abuelo</rs> son dichos en las historias <rs ana="AJAW_K'ICHE'">qui<pc> –</pc>
+<lb n="23"/>chees</rs>. <choice><abbr>q<hi rend="superscript">o</hi></abbr><expan instant="false">quando</expan></choice> comunicaron. todo con los <choice><abbr>q’</abbr><expan instant="false">que</expan></choice>hizi<pc> –</pc>
+<lb n="24"/>eron despues en el estado de la claridad
+<lb n="25"/>y en la palabra de clarídad. Esto escri<pc> –</pc>
+<lb n="26"/>uiremos ya en la ley de <rs ana="DIOS">Díos</rs>, en la cris<pc> –</pc>
+<lb n="27"/>tiandad, lo sacaremos <choice><abbr>porq’</abbr><expan instant="false">porque</expan></choice> ya no ay <rs ana="POPOL_WUJ">lí<pc> –</pc>
+<lb n="28"/>bro comun</rs>, original donde verlo. dela
+<lb n="29"/>otra parte de <rs ana="PALO">el mar</rs> es venido donde se a
+<lb n="30"/>visto; <choice><abbr>q’</abbr><expan instant="false">que</expan></choice> es dicho su ser enseñada nuestra
+<lb n="31"/>obscuridad con la míradura dela clara
+<lb n="32"/>vida. antigua mente avía <rs ana="POPOL_WUJ">libro original</rs>
+<lb n="33"/><choice><abbr>q’</abbr><expan instant="false">que</expan></choice> se escrivío antigua mente; síno <choice><abbr>q’</abbr><expan instant="false">que</expan></choice>es<pc> –</pc>
+<lb n="34"/>ta escondido <choice><abbr>alq’</abbr><expan instant="false">al que</expan></choice> lo míra, y <choice><abbr>alq’</abbr><expan instant="false">al que</expan></choice> lo piensa.
+<lb n="35"/>grande es su venida, y su ser enseñado.
+<lb n="36"/><choice><abbr>q<hi rend="superscript">o</hi></abbr><expan instant="false">quando</expan></choice> seacabo de formar todo el cielo, y la
+<lb n="37"/>tierra, su ser cuadrado, su ser repartido
+<lb n="38"/>en cuatro partes, su ser señalado, su ser
+<lb n="39"/>amojonado con estacas, su ser medido a
+<lb n="40"/>mecates, o cuerdas, y su ser estirada la
+<lb n="41"/>cuerda en el zielo, y en la tierra; <choice><abbr>q’</abbr><expan instant="false">que</expan></choice>es di<pc> –</pc>
+<lb n="42"/>cho de cuatro esquinas, y cuatro lados
+<lb n="43"/>por el <rs ana="TZ'AQOL">formador</rs>, y <rs ana="B'ITOL">criador</rs>. su <rs ana="TZ'AQOL"><choice><abbr>M<hi rend="superscript">e.</hi></abbr><expan instant="false">Madre</expan></choice></rs> y su <rs ana="B'ITOL"><choice><abbr>P<hi rend="superscript">e.</hi></abbr><expan instant="false">Padre</expan></choice></rs>
+<lb n="44"/>de la vida. y de la creazíon. <choice><abbr>q<hi rend="superscript">e</hi></abbr><expan instant="false">que</expan></choice> da respira
+<lb n="45"/>zion, y resuello, paridos, y cuídados, de
+<lb n="46"/>la paz claridad de los híjos, pensador, y en<pc> –</pc>
+<pb corresp="xom-f01-s2"/>
+<lb n="1"/>tendedor detodahermosur a <choice><abbr>q’</abbr><expan instant="false">que</expan></choice>ay en el zielo, ti<pc> –</pc>
+<lb n="2"/>erra, lagunas y <rs ana="PALO">mar</rs>.
+</p>
+<p corresp="#p03">
+<lb n="3" rend="center"/><hi rend="large">ESTE ES SV SER DICHO QVANDO</hi>
+<lb n="4" rend="center"/>estaba en suspenso, en calma, en silenzío, sin
+<lb n="5" rend="center"/>moverse, sin cosa sino vazío el zielo.
+<lb/>
+<lb/>
+</p>
+
+
+
+<lb/>
+<lb/>
+<lb/>
+<lb/>
+
+
+
+
+
+
+
+
+
+
+ <note resp="editor">ANOTHER PARAGRAPH NOT IN THE QUC </note>
+<p corresp="#p16">
+<lb n="10"/>Agora díremos el nazímíento de estos
+<lb n="11"/>dos <rs ana="JUNAJPU">hunahpu</rs>, y <rs ana="XB'ALAMQ'E">xbalanque</rs> y agora
+<lb n="12"/>prímeramente contamos solo el auer
+<lb n="13"/>sído venzídos <rs ana="WUQUB'_KAQIX">vvcub caquíx</rs>, con <rs ana="SIPAKNA">zípac<pc> –</pc>
+<lb n="14"/>na</rs>, y <rs ana="KAB'RAQAN">cabrracan</rs> aquí sobre la tíerra.
+<lb/>
+<lb/>
+<lb/>
+<lb/>
+</p>
+
+
+
+
+
+
+
+<lb/>
+
+
+
+
+
+<lb/>
+
+
+
+
+
+
+
+
+
+
+
+<lb/>
+
+
+
+
+<lb/>
+
+
+
+
+
+
+
+
+
+
+<lb/>
+
+
+
+
+<lb/>
+
+<lb/>
+
+
+
+
+
+
+
+<lb/>
+
+
+
+
+
+<lb/>
+
+
+
+
+
+<lb/>
+<lb/>
+
+
+<lb/>
+
+
+
+
+
+<lb/>
+
+
+
+<lb/>
+<lb/>
+
+<lb/>
+
+
+
+
+<lb/>
+<lb/>
+<lb/>
+
+<p corresp="#p88">
+<lb n="25"/>y estas fueron las generaçíones, y des<pc> –</pc>
+<lb n="26"/>çendençía de el Reyno, y el esclareçí<pc> –</pc>
+<lb n="27"/>míento de <rs ana="B'ALAM_KI'TZE'">balamquíꜩe</rs>, <rs ana="B'ALAM_AQ'AB'">balam acab</rs>, <rs ana="MAJUK'UTAJ">ma<pc> –</pc>
+<lb n="28"/>hucutah</rs>, y <rs ana="IQ'I_B'ALAM">íquíbalam</rs>, nuestros prímeros
+<lb n="29"/>abuelos, y padres, quando amaneçío el
+<lb n="30"/>sol, luna, y estrellas y aquí daremos
+<lb n="31"/>príçípío a la decendençía de todos
+<lb n="32"/>los Reyes, y <choice><abbr>SS<hi rend="superscript">es.</hi></abbr><expan instant="false">Señores</expan></choice> como fueron entrando
+<lb n="33"/>y suçedíendose. conforme fueron mu<pc> –</pc>
+<lb n="34"/>ríendo, y entrando cada vna de las ge<pc> –</pc>
+<lb n="35"/>neraçíones de los <choice><abbr>SS<hi rend="superscript">es.</hi></abbr><expan instant="false">Señores</expan></choice> y víejos <choice><abbr>SS<hi rend="superscript">es.</hi></abbr><expan instant="false">Señores</expan></choice> de<pc> –</pc>
+<lb n="36"/>los calpules todos. y aquí se contara de
+<lb n="37"/>cada vno de por sí, cada vno de los <choice><abbr>SS<hi rend="superscript">es.</hi></abbr><expan instant="false">Señores</expan></choice>
+<lb n="38"/>de <rs ana="TINAMIT_K'ICHE'">el quiche</rs><note resp="editor">Should this tag be KAWEQ?</note>
+</p>
+<lb/>
+<lb/>
+<p>
+<lb n="39"/><rs ana="B'ALAM_KI'TZE'"><hi rend="large">B</hi>alamquíꜩe</rs>. elprímero, ytronco de
+<lb n="40"/>losde <rs ana="KAWEQ">cauíquíb</rs>
+</p>
+<p>
+<lb n="41"/><rs ana="K'OQAWIB_KQDOS"><hi rend="large">C</hi>ocauíb</rs>; segunda generaçíon de <rs ana="B'ALAM_KI'TZE'">balamq’ꜩe</rs>
+</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+</body>
+</text>
+</TEI>

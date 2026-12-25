@@ -18,7 +18,7 @@ A source wears every desk it serves — these 31 answer this desk. Holdings are 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
 | `br-wikisource` | texts | attribution | wired · manual | 3,155 docs / 137,115 passages |
-| `celt` | texts | research_private | not yet wired | not synced yet |
+| `celt` | texts | research_private | wired · manual | 491 docs / 123,564 passages |
 | `corph` | texts | attribution | wired · manual | 76 docs / 17,942 passages |
 | `cy-wikisource` | texts | attribution | wired · manual | 321 docs / 40,126 passages |
 | `early-irish-glossaries` | texts | attribution | wired · manual | 18 docs / 9,825 passages |
@@ -49,9 +49,9 @@ A source wears every desk it serves — these 31 answer this desk. Holdings are 
 | `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
 | `wurzburg-glosses` | texts | attribution | wired · manual | 133 docs / 3,648 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `cy` 89,386 · `gle` 38,990 · `cym` 28,922 · `gla` 25,942 · `cor` 8,121 · `sga` 7,001 · `bre` 5,491 · `xbm` 5,273 · `glv` 3,627 · `cel-pro` 1,613 … and 36 more (`nabu axis celtic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `cy` 89,386 · `gle` 38,990 · `cym` 28,922 · `gla` 25,942 · `cor` 8,121 · `sga` 7,104 · `bre` 5,491 · `xbm` 5,273 · `glv` 3,627 · `cel-pro` 1,613 … and 45 more (`nabu axis celtic` lists all).
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 25 December 2026): `zho` 327,296 · `xcl` 8,544 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 53 more (`nabu axis celtic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 25 December 2026): `zho` 327,296 · `xcl` 8,544 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 52 more (`nabu axis celtic` lists all).
 
 ## The desk's instruments
 

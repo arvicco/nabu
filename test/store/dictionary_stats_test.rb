@@ -68,6 +68,21 @@ module Store
       assert_equal 1, by_slug["oracc-mb"][:entries]
     end
 
+    # The SHELF grain of the overrides file: one source's two shelves of the
+    # same code name two different stages (Jenner's pre-Angkorian and
+    # Angkorian dictionaries, both okz) — the shelf row outranks the source.
+    def test_a_shelf_row_outranks_the_source_and_codemap
+      jenner = @catalog[:sources].insert(slug: "jenner-khmer", name: "J", adapter_class: "X",
+                                         license_class: "nc")
+      dictionary(jenner, slug: "jenner-preangkorian", language: "okz", entries: 2)
+      dictionary(jenner, slug: "jenner-angkorian", language: "okz", entries: 1)
+      Nabu::Store::DictionaryStats.rebuild!(catalog: @catalog, lects: registry)
+      by_slug = stats.to_h { |row| [row[:slug], row[:lect]] }
+      assert_equal "okz:pre", by_slug["jenner-preangkorian"]
+      assert_equal "okz:ang", by_slug["jenner-angkorian"]
+      assert_equal "lat:med", by_slug["ls"], "a shelf without a row keeps the source ladder"
+    end
+
     def test_rebuild_counts_only_live_entries
       @catalog[:dictionary_entries].where(dictionary_id: @ls, entry_id: "e0").update(withdrawn: true)
       Nabu::Store::DictionaryStats.rebuild!(catalog: @catalog, lects: registry)

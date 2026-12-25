@@ -3102,6 +3102,137 @@ sources:
     source_kind: legal   # every document is a charter of the abbey (sales, fiefs, privileges,
     #                      vidimus, wills) or a cartulary of charter copies; the bare head
     #                      (the old-serbian-diac charter precedent), the instruments mixed
+  htromance-french:   # the README table's Content (metadata "works") and Genre ("genre") for the
+    #                   33 manuscript folders; 31 titles + 1 genre, read 2026-12-25
+    metadata: [works, genre]
+    map:
+      "Vie de saint Alexis": hagiography/vita              # 2 — NAF 23686 (prose), fr. 1881 (verse)
+      "Vie de saint Martin": hagiography/vita              # 2 — fr. 23117, fr. 6447
+      "Legendier": hagiography                             # a legendary: saints' lives collected
+      "Garin le Loherain": literary/narrative/epic         # the Lorraine cycle chanson de geste
+      "Garin le lorrain": literary/narrative/epic          # its 15th-c. prose copy (Arsenal 3346)
+      "Fierabras": literary/narrative/epic
+      "Roman d'Aspremont": literary/narrative/epic         # a chanson de geste despite the name
+      "Chevalier du cygne": literary/narrative/epic        # the crusade cycle
+      "Roman de Troie": literary/narrative                 # Benoît's verse romance of antiquity
+      "Roman de Tristan": literary/narrative               # the prose Tristan
+      "Estoire du Roman del Saint Graal": literary/narrative  # the Vulgate Grail romance
+      "Roman du comte d’Artois.": literary/narrative       # 15th-c. prose romance
+      "roman": literary/narrative                          # 2 — upstream's own bare label
+      "Le Meunier d'Arleux": literary/narrative/tale       # fabliau
+      "Testament de l'âne": literary/narrative/tale        # Rutebeuf's fabliau
+      "Li Fabliaus des Treces": literary/narrative/tale
+      "Le sacristain": literary/narrative/tale             # fabliau
+      "La Mal Honte": literary/narrative/tale              # fabliau
+      "C'est li Romanz des Braies": literary/narrative/tale  # fabliau
+      "Le chansonnier de saint Germain": literary/poetry/lyric  # trouvère songbook
+      "chansonnier de Noailles _ Chanson d'amour d'Adam le bossu": literary/poetry/lyric
+      "chanson": literary/poetry/lyric
+      "Dit des trois Dames de Paris": literary/poetry      # Watriquet's dit, in verse
+      "Mémoires de saint Louis": literary/diary/memoir     # Joinville
+      "Mémoires de Froissart": historiography/chronicle    # Froissart's Chroniques
+      "Image du monde": scholarly                          # Gossouin's encyclopedia (the cremma fold)
+      "Art de Dictier": literary/essay/criticism           # Deschamps's art of poetry
+      "Gaston Phébus, Livre de chasse": scholarly          # the hunting treatise
+      "Simon de Phares, Recueil des plus celebres astrologues": divination/astrology  # a history
+      #                                                      of astrologers in defence of the art
+      "Epitre de Juvénal des ursins": letter/official      # Jean Juvénal des Ursins's political epistle
+      "Le formulaire d'Odart Morchesne": administrative    # the royal chancery's formulary of acts
+      "Narratives": literary/narrative                     # the table's Genre column (4)
+  htromance-latin:    # the README table's Content ("works", split at ";") and Genre ("genre") for
+    #                   the 27 manuscript folders; 10 have no work, only the genre, read 2026-12-25
+    metadata: [works, genre]
+    map:
+      "Historiarum Libri Quatuor, Nithard": historiography
+      "Gregorius Magnus, Homiliae in Ezechielem, 2, HOMILIA II": sermon/homily
+      "Chartularium Abbatiæ Beatæ Mariæ": legal            # a cartulary of charters
+      "Charte de Renaud Musavène (f42v)": legal            # the five fragments of BnF lat. 5657's charter
+      "Don d'une maison par Mathieu II (f36v)": legal/contract  #   list, split at ";" (gifts, grants)
+      "Philippe de Beaumont & Don de la mairie de Champagne par Jehan (f37r)": legal/contract
+      "Don d'Hémery Aladent (fin), (?), Bouchard VI de Montmorency (46v)": legal/contract
+      "Le Culte de Saint Guillaume établi à Pontoise, Concession par l'abbé de S. Denis du fief de Teleuse (f47r)": legal
+      "Ovid. met. XI, 671sqq": literary/poetry             # Metamorphoses
+      "Ovide, Les Métamorphoses": literary/poetry          # the same work (Arsenal 1046)
+      "Arist. Latin. - Metaphysica I, 3sqq": philosophy/treatise  # the Latin Aristotle
+      "Flor. Gall.": literary                              # the Florilegium Gallicum, an anthology
+      #                                                      of classical excerpts
+      "Collatio Alexandri et Dindimi": letter/literary     # the Alexander–Dindimus correspondence
+      "Albumasar, Tractatus revolutione annorum mundi (De Experimentis)": divination/astrology
+      "Albumasar, Flores": divination/astrology
+      "Almagesti Minor": scholarly/astronomy
+      "Catull.": literary/poetry
+      "Legenda aurea, De sancto Petro martyre, De sancto Philippo apostolo, De sancto Iacobo apostolo": hagiography
+      "Quintilien, Inst. 11.2.44 seq": scholarly           # the Institutio oratoria (rhetoric)
+      "Vita Gengulfi": hagiography/vita
+      "Carmina Varia": literary/poetry                     # "Carmina Varia (?)" — the global (?) strip
+      "Tusculanarum quaestionum libri quinque": philosophy/dialogue
+      "Narratives": literary/narrative                     # the Genre column: 9
+      "Poetry": literary/poetry                            # 6
+      "Treatises": scholarly                               # 9 — learned prose (the encyclopedic fold)
+      "Documents of practice": legal                       # 3 — charters and cartularies
+  htromance-spain:    # the README table's Content ("works") for the 15 manuscript folders, read
+    #                   2026-12-25
+    metadata: works
+    map:
+      "Fuero Juzgo": legal/law                             # the Castilian Liber Iudiciorum
+      "Documents relatifs à l'hôpital de Burgos": legal    # the Hospital del Rey's charters
+      "Libro del caballero Zifar": literary/narrative      # the chivalric romance
+      "Canon d'Avicenne": scholarly/medicine               # in Catalan
+      "Légende dorée": hagiography                         # in Catalan
+      "Fors de Navarre": legal/law
+      "Siete Partidas": legal/law
+      "El linaje donde bienen fijos e fijas de don fray Fernand Perez de Ayala": historiography  # a genealogy
+      "Ordinacions fetes per lo molt alt senyor en P[ere]": legal/law  # Peter III's court ordinances
+      "Laberinto de Fortuna et gloses": [literary/poetry, scholarly/commentary]  # Mena with glosses
+      "Suma de los reyes de España": historiography/chronicle
+      "Bursario": letter/literary                          # Rodríguez del Padrón's Heroides in Castilian
+      "Dialogos de los grados de perfecion..": theology/treatise  # spiritual dialogues, 16th c.
+      "Ordonnances des consuls de la mer": legal/law       # the Consolat de mar
+      "Chansonnier catalan": literary/poetry/lyric
+  htromance-italian:  # the README table's Content ("works") for the 11 manuscript folders, read
+    #                   2026-12-25
+    metadata: works
+    map:
+      "Boccaccio, Filocolo": literary/narrative            # prose romance
+      "Dante, La divina commedia": literary/poetry         # 2 — it. 79, it. 70
+      "Virgilio, Eneide (volgarizzamento)": literary/narrative/epic  # the Aeneid in Italian prose
+      "Marco Polo, Il Milione": literary/diary/travelogue
+      "Cataloghi di prezzi delle merci": administrative/list  # Venetian merchandise price lists
+      "Dandolo, Cronica": historiography/chronicle
+      "El Sinibaldo": literary/poetry                      # a verse narrative in ottave
+      "Boccaccio, Teseida": literary/narrative/epic
+      "Vita di Cola di Rienzo (et alia)": historiography   # the Roman chronicle's life of Cola
+      "G.B. Strozzi, Rime": literary/poetry/lyric
+  castilian-htr:      # the data paper's title for each document (metadata "works"); 20 titles,
+    #                   read 2026-12-25 (the Regimiento's 11 witnesses share one)
+    metadata: works
+    map:
+      "Regimiento de los príncipes": philosophy/treatise   # the gloss of Giles of Rome's
+      #                                                      De regimine principum: practical philosophy
+      "Siete Partidas": legal/law                          # Alfonso X's law code
+      "Fuero Real": legal/law                              # Alfonso X's municipal code
+      "Ordenamiento de Alcalá": legal/law                  # the Cortes of Alcalá's ordinances, 1348
+      "Flores de las leyes": legal/law                     # a digest of procedural law
+      "Carta de privilegios otorgados a la ciudad de Sevilla": legal  # a privilege charter
+      "Liber Regum": historiography/king-list              # the genealogies of the kings
+      "Cronica de España": historiography/chronicle        # the Alfonsine Estoria de España
+      "Libro del Caballero Zifar": literary/narrative      # the chivalric romance
+      "Mocedades de Rodrigo": literary/narrative/epic      # the epic of the young Cid
+      "Calila e Dimna": literary/narrative/fable           # the Kalīla wa-Dimna fables
+      "Libro de las claras y virtuosas mugeres": literary/narrative  # Álvaro de Luna's lives of
+      #                                                      famous women
+      "Versos al rey D. Pedro del rabí don Sem Tob": literary/wisdom/proverbs  # the Proverbios morales
+      "Tesoreto": scholarly                                # Brunetto Latini's encyclopedic Tesoro
+      "Tratado de geografía": scholarly                    # a geographical treatise
+      "Libro de la montería de Alfonso XI": scholarly      # the royal treatise on hunting
+      "Confesional": catechesis                            # Alfonso de Madrigal's confession manual
+      "Morales de sant Gregorio": exegesis                 # Gregory's Moralia in Job
+      "Soliloquio de San Agustín": theology                # the (pseudo-)Augustinian soliloquies
+      "De vita beata": philosophy/treatise                 # Seneca's dialogue, Cartagena's version
+  e-ndp:
+    source_kind: administrative/register   # every document is a register of the chapter of
+    #   Notre-Dame of Paris — the canons present at each session and its deliberations and
+    #   decisions, kept by the chapter's notary: the ruled register sub exactly
   cremma-medieval:    # the README's work for each of the 14 manuscript folders (metadata "works");
     #                   12 titles, census of the tree 2026-12-24
     metadata: works
@@ -3198,6 +3329,51 @@ sources:
       "song": literary/poetry/lyric              # 1 — Delkiow Sevi, a folk song
       "certificate": letter/official             # 1 — a parson's certificate of banns to another,
       #                                            in verse: the official letter is its function
+  my-wikisource:      # the page's most specific verse-form category, upstream's Burmese label verbatim
+    #                   (MyWikisource::GENRES); counts = the 325 admitted pages, census 2026-12-25.
+    #                   The ချင်း (chin, "song") families are the sung lyric forms of the court and
+    #                   the village; the named exceptions are glossed on their lines.
+    metadata: genre
+    map:
+      "တေးထပ်": literary/poetry/lyric           # 86 — tedat, the short court song
+      "လေးချိုး": literary/poetry/lyric         # 43 — lay-chyo, the four-section song
+      "လေးချိုးကြီး": literary/poetry/lyric     # 1
+      "လွမ်းချင်း": literary/poetry/love        # 35 — lwan-chin, songs of longing for the beloved
+      "ရတု": literary/poetry/lyric               # 26 — yadu, the seasonal lyric in three stanzas
+      "မင်စာ": dedicatory                        # 24 — ink inscriptions painted on Bagan temple walls:
+      #                                            the donors' records of the building and its gifts
+      "လူးတား": literary/poetry/lyric           # 15 — luta, the month songs of the twelve seasons
+      "ဒွေးချိုး": literary/poetry/lyric        # 13 — dwe-chyo, the two-section song
+      "လင်္ကာ": literary/poetry                  # 12 — linka, verse in general (didactic, elegiac)
+      "မေတ္တာစာ": letter/literary                # 7 — myitta-sa, the letter in verse
+      "တျာချင်း": literary/poetry/lyric         # 7 — tya-chin, the boat and court song
+      "တျာဘွဲ့သီချင်း": literary/poetry/lyric   # 1
+      "တမ်းချင်း": literary/poetry/lyric        # 6 — tam-chin
+      "အဲချင်း": literary/poetry/lyric          # 4 — e-chin, the cradle song for a royal child
+      "အိုင်ချင်း": literary/poetry/lyric       # 4 — aing-chin, the women's dance song
+      "ပတ်ပျိုး": literary/poetry/lyric         # 4 — patpyo, the classical song with the drum circle
+      "ဒုံးချင်း": literary/poetry/lyric        # 4 — don-chin, the dance song
+      "ရကန်": literary/poetry                    # 4 — yagan, the alphabetic stanza poem
+      "အန်ချင်း": literary/poetry/lyric         # 3 — an-chin
+      "ဘောလယ်": literary/poetry/lyric           # 3 — bawle, the lament song of the court
+      "ညည်းချင်း": literary/poetry/lyric        # 3 — nyi-chin, the plaint
+      "ကာချင်း": literary/poetry/praise          # 2 — ka-chin, the martial song praising the king
+      "မော်ကွန်း": literary/poetry/praise        # 2 — mawgun, the verse record of a royal deed
+      "ဧချင်း": literary/poetry/praise           # 2 — eigyin, the royal cradle song reciting the lineage
+      "ပျို့": literary/poetry                   # 2 — pyo, the long verse homily on a Jātaka or on conduct
+      "ကောက်စိုက်တေး": literary/poetry/lyric    # 2 — the rice-planting song
+      "ကျောက်စာများ": dedicatory                 # 3 — the later stone inscriptions (Nyaungyan, Konbaung):
+      #                                            the donors' records of their gifts
+      "ကျောက်စာ": dedicatory                     # 0 — the same stone-inscription category, singular
+      "အုတ်ခွက်စာ": dedicatory/votive            # 1 — the inscribed votive tablet of Chitsagon
+      "သီချင်းခန့်": literary/poetry/lyric      # 1 — thachin-gan, the classical song
+      "ငိုချင်း": literary/poetry/lyric         # 1 — the weeping song
+      "ခွန်းထောက်": literary/poetry              # 1
+      "သာချင်း": literary/poetry/lyric          # 1
+      "ဗုံကြီးသံ": literary/poetry/lyric        # 0 — the big-drum song (behind a more specific form)
+      "မြန်မာမဟာဂီတ": literary/poetry/lyric     # 0 — the Mahagita classical song (behind a more specific form)
+      "မြန်မာကဗျာများ": literary/poetry          # 0 — "Burmese poems", the generic label (behind a form)
+      "ကဗျာ": literary/poetry                    # 0 — "poem"
   shiratori-shm:
     source_kind: historiography/chronicle   # P164: the Secret History of the Mongols — the
     #                                         Chinggisid house's chronicle, Shiratori's edition
@@ -3231,6 +3407,36 @@ sources:
     source_kind: hymn-prayer/hymn   # the Rigveda: 1,028 hymns, each addressed to its deity
     #                                 (upstream's own addressee per hymn) — hymns by form;
     #                                 its later scriptural standing is reception, not genre
+  vedic-prose-corpus:  # census 2026-12-25: the 58 texts' nine section folders (the genre facet;
+    #                     the English siblings carry none)
+    facet: genre
+    map:
+      "Brahmana texts": scripture        # 11 — the Brāhmaṇas and the prose Saṃhitās of the Black
+      #                                    Yajurveda (KS, MS, TS): śruti, the revealed canon
+      "Aranyaka texts": scripture        # 3 — the Āraṇyakas, śruti
+      "Upanisad texts": scripture        # 1 — the Maitri Upaniṣad, śruti
+      "Srauta texts": ritual/liturgy     # 14 — the solemn-rite manuals: how each rite is performed
+      "Grhya texts": ritual/liturgy      # 17 — the domestic-rite manuals, the same form
+      "Dharmasutra texts": legal/law     # 4 — the law codes of the Vedic schools
+      "Sulba texts": scholarly/mathematics   # 1 — Baudhāyana's altar geometry
+      "Grhya commentaries": exegesis     # 3 — Dārila's and Keśava's on the Kauśikasūtra,
+      #                                    Devapāla's on the Kāṭhaka Gṛhyasūtra
+      "Srauta commentaries": exegesis    # 4 — Dhanvin, Bhavatrāta, Agnisvāmin, Varadattasuta
+      #                                    on their schools' Śrautasūtras
+  oedt:                # census 2026-12-25: the treebank's nine text divisions (metadata work)
+    metadata: work
+    map:
+      "oros": historiography          # the Old English Orosius, a universal history
+      "asca": historiography/annals   # the Anglo-Saxon Chronicle A, year by year
+      "asce": historiography/annals   # the Chronicle E (Peterborough)
+      "mark": scripture               # the West Saxon Gospel of Mark
+      "aehom1": sermon/homily         # Ælfric's Catholic Homilies, first series
+      "laws": legal/law               # the codes of Æthelberht, Hlothhere and Eadric, Wihtræd,
+      #                                 Alfred, Alfred–Guthrum, Edward–Guthrum, I–II Edward, I Æthelred
+      "beru": catechesis              # the Benedictine Rule: a monastic church order (the
+      #                                 pomic Tallaght precedent)
+      "boet": philosophy              # Boethius' Consolation of Philosophy, the Alfredian version
+      "mart": hagiography             # the Old English Martyrology: the saints of the year
   stgall-priscian:
     source_kind: scholarly/commentary   # P126: the glosses ARE a commentary on Priscian's
     #                                     grammar (Hofman's edition title: "The Sankt Gall
@@ -3394,6 +3600,33 @@ sources:
       "čak": legal                        # Berk. 22 — Pahlavi čak, a sealed written bond or
       #                                     order (MacKenzie: "bond, (legal) document"); the
       #                                     document kind, not one of its subs
+  langas:             # the record's document type (type_document_id_label): upstream's closed
+    #                   list of fourteen French labels (getdoctypelist, read 2026-12-25), all
+    #                   mapped; the census of held records lands with the first crawl
+    facet: genre
+    map:
+      "Vocabulaires et dictionnaires": lexical/word-list   # Santo Tomás 1560, the Vocabulario 1586,
+      #                                                      González Holguín 1608, Montoya's Tesoro
+      "Grammaires et méthodes de langue": lexical/grammar
+      "Catéchismes": catechesis                 # the catechisms and doctrinas (Araújo, the Oxford
+      #                                           manuscript); Thevet's printed prayers are filed here too
+      "Sermons et autres supports de prédication": sermon   # the Third Council's sermons, Oré, Avendaño
+      "exempla et hagiographies": hagiography   # the label pairs exempla with saints' lives; the
+      #                                           saints' lives are the kind it names
+      "Rituels, Manuels de confession, Manuels d'administration d'autres sacrements et sacramentaux": ritual/liturgy
+      #                                           the manuals of the sacraments (Oré's Rituale 1607)
+      "Manuels de dévotion et de vie chrétienne": hymn-prayer   # devotional manuals: prayers and
+      #                                           exercises (the Quincenario to Our Lady of Mercy)
+      "Chants et poésie": literary/poetry
+      "Théâtre": literary/drama                 # Espinosa Medrano's autos, Usca Paucar
+      "Histoire et chroniques": historiography
+      "Traités (arts et science)": scholarly
+      "Textes politiques et juridiques": legal  # decrees, proclamations, acts of independence
+      "Correspondance, testaments et pétitions": letter   # overwhelmingly the cabildo and cacique
+      #                                           letters; upstream files the Huarochirí manuscript
+      #                                           here too (its record's own label, taken as given)
+    deliberate:
+      "Autre": "upstream's own 'other' — no kind stated"
   cab-manuscripts:     # the ceremony facet: every manuscript is one ceremony's liturgical manuscript
     facet: ceremony
     map:
@@ -7439,3 +7672,20 @@ sources:
       "Religious": "a subject domain, not a kind — the site's label covers saints' lives, doctrinal
         treatises, scripture, creeds and visions alike (112 texts in 17 manuscripts); the
         per-title fold waits on the crawl's full list of titles"
+  popolwuj:           # one work, census 2026-12-25: the K'iche' text and its Spanish column
+    # The Popol Wuj tells the creation of the world and of people, the
+    # hero twins' contest with the lords of Xibalba, then the migrations and
+    # lineages of the K'iche' lords down to the 1550s: a sacred narrative
+    # that ends as a dynastic history. Myth is the head the work is read by;
+    # a whole-source declaration, the parse-time mapping call.
+    source_kind: literary/narrative/myth
+  brinton:            # each book's genre, set by the adapter (metadata genre); census
+    #                   2026-12-25 of the five books: 20 hymns, 27 songs, 1 annals, 6
+    #                   chronicles, 1 play (the English siblings carry the same value)
+    metadata: genre
+    map:
+      "hymns": hymn-prayer/hymn          # 20 — the Rig Veda Americanus: sacred hymns to the gods
+      "songs": literary/poetry           # 27 — the Cantares Mexicanos: lyric songs
+      "annals": historiography/annals    # 1 — the Annals of the Cakchiquels, a year-count record
+      "chronicles": historiography/chronicle  # 6 — the katun chronicles and Nakuk Pech's
+      "drama": literary/drama            # 1 — the Güegüence, a comedy ballet

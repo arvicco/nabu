@@ -1216,7 +1216,7 @@ module Nabu
         extras.except(Nabu::LectDossiers::KIND).each { |kind, body| say_wrapped("#{kind}: #{body}", indent: 2) }
         print_language_witnesses(code, languages)
         print_language_notes(notes)
-        print_language_relevance(code, relevance) if relevance
+        print_language_relevance(code, relevance, info) if relevance
         print_language_dictionary_group(code, info, lects) if info
         print_language_axes(code, info, registry)
         print_language_stage_ladder(code, stages, lects, info)
@@ -1466,13 +1466,18 @@ module Nabu
         end
       end
 
-      def print_language_relevance(code, rel)
+      def print_language_relevance(code, rel, info = nil)
         corpus = []
         corpus << plural(rel.documents, "document") if rel.documents.positive?
         corpus << "#{commas(rel.passages)} passages" if rel.passages.positive?
         say "  corpus: #{corpus.join(' · ')}" unless corpus.empty?
         say "  gold lemmas: #{commas(rel.lemma_rows)} rows (nabu search --lemma)" if rel.lemma_rows.positive?
-        unless rel.shelves.empty?
+        if rel.shelves.empty?
+          # No shelf of its own: a dictionary filed under another code may
+          # answer for it (config/dictionary_pointers.yml).
+          pointer = info&.dictionary_pointer(code)
+          say_wrapped("dictionary: #{pointer}", indent: 2) if pointer
+        else
           shelf_list = rel.shelves.map { |shelf| "#{shelf.title} (#{commas(shelf.entries)} entries)" }
           say "  dictionary: #{shelf_list.join(' · ')}"
         end

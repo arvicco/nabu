@@ -64,8 +64,10 @@ module Nabu
     # ("13th", "14th", "15th") — the copying date, :structured, no class.
     # Places: the holding library rides shelfmark/repository/holding_place,
     # never an origin; no origin is stated. Language: fro for the 13th and
-    # 14th centuries, frm for the 15th (the registry's bands, 842–1400 and
-    # 1400–1600; the copy's date dates the copy's language). Kind: the
+    # 14th centuries, frm for the 15th (the registry's bands, fro 842–1330
+    # and frm 1330–1600: a century that opens at or after the seam is frm,
+    # one that straddles it rides the ancestor fro; the copy's date dates
+    # the copy's language). Kind: the
     # manuscript's work, folded through config/kind_map.yml.
     #
     # Where the README disagrees with the tree, the tree stands: the
@@ -102,8 +104,15 @@ module Nabu
       C14 = dated(1301, 1400, "14th")
       C15 = dated(1401, 1500, "15th")
 
+      # The registry's Old/Middle French seam (nabu-lects frm [1330, 1600]).
+      MIDDLE_FRENCH_FROM = 1330
+
+      def self.language_for(date)
+        date["not_before"] >= MIDDLE_FRENCH_FROM ? "frm" : "fro"
+      end
+
       def self.manuscript(folder, shelfmark, repository, place, works, date, transcriber)
-        language = date["not_before"] > 1400 ? "frm" : "fro"
+        language = language_for(date)
         Manuscript.new(key: folder.downcase.tr("_", "-"), shelfmark: shelfmark, repository: repository,
                        holding_place: place, title: "#{shelfmark} — #{works.join('; ')}", works: works.freeze,
                        date: date, language: language,

@@ -1,0 +1,3 @@
+<br />
+<b>Deprecated</b>:  Constant PDO::MYSQL_ATTR_INIT_COMMAND is deprecated since 8.5, use Pdo\Mysql::ATTR_INIT_COMMAND instead in <b>/opt/data/webusers/lab0301/lab0301/langas.cnrs.fr/www/script/db_connector.php</b> on line <b>17</b><br />
+{"data":[{"langue":"guarani","id":"1","cpt":"81"},{"langue":"quechua","id":"2","cpt":"31"},{"langue":"tupi","id":"3","cpt":"6"},{"langue":"aymara ","id":"4","cpt":"0"}]}

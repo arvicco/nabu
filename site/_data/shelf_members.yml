@@ -23,6 +23,13 @@ liturgy-chant:
   - glt
   - ponomar
 latin-romance:
+  - htromance-french
+  - htromance-latin
+  - htromance-spain
+  - htromance-italian
+  - e-ndp
+  - castilian-htr
+  - corpus-thomisticum
   - digiliblt
   - csel
   - digiliblt-tei
@@ -66,11 +73,12 @@ armenian-inscriptions: [armepic, calfa-inscriptions]
 georgian-inscriptions: [ecg]
 classical-armenian: [arak29-bible, matenagirk]
 inscriptions-of-italy: [edr]
-celtic: [corph, pomic, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, kw-wikisource, manx-texts, wurzburg-glosses, early-irish-glossaries, llyfr-ancr, gutorglyn]
+celtic: [corph, pomic, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, kw-wikisource, manx-texts, wurzburg-glosses, early-irish-glossaries, llyfr-ancr, gutorglyn, celt]
 coptic: [coptic-scriptorium, kyprianos, paths-colophons, sheneset]
 sanskrit: [gretil, vedaweb, ambuda]
 indic-expansion: [sarit, suttacentral, dcs, dacon, gretil-legacy, osbct, tipitaka-lk, dsbc]
 south-asia:
+  - vedic-prose-corpus
   - dharma-tamil
   - dharma-deccan
   - dharma-mdt
@@ -87,6 +95,7 @@ south-asia:
 treebanks: [proiel, torot, ud, iswoc]
 cuneiform: [oracc]
 ancient-near-east:
+  - neopunic-jongeling
   - tlhdig
   - hittite-glossed
   - aclt
@@ -203,6 +212,7 @@ tibetan:
   - rkts-kanjur
 japanese: [aozora, ndl-kotenseki, honkoku, ja-wikisource, kokubunken, kouigenji, hachidaishu, engishiki, ninjal-textdb, oncoj]
 southeast-asia:
+  - my-wikisource
   - dharma-khmer
   - dharma-campa
   - dharma-pyu
@@ -215,6 +225,7 @@ southeast-asia:
   - ms-wikisource
   - th-wikisource
 germanic:
+  - oedt
   - koenigsfelden
   - menotec
   - menota
@@ -257,6 +268,6 @@ germanic:
   - oic-htr
   - lnb-newspapers
 africa: [africa-pd, bu-ajami, old-nubian-ud]
-americas: [ticha, guaman-poma]
+americas: [ticha, guaman-poma, langas, popolwuj, brinton]
 pacific: [niupepa, ceipp-rongorongo]
 isolates: [kytexts, nivkh-corpus]

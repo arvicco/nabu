@@ -157,6 +157,9 @@ module Nabu
           #                              source edition's year(s) (class edition); no place field
           "br-wikisource" => :edition_year_text, # P140: the scan Index Year= print year
           #                                         (≤ 1900, the dated cone; date_class edition)
+          "brinton" => :structured, # each Brinton text's own era (the Cakchiquel annals'
+          #                           composition 1571–1604; the hymns', songs' and chronicles'
+          #                           written record, class artifact; raw says which)
           "bu-ajami" => :structured, # P124-1: a typed source-reference year or a date the item
           #                            page states (authorship eras class "composition");
           #                            place = the manuscript's Provenance
@@ -200,12 +203,22 @@ module Nabu
           "cremma-medieval" => :structured, # each manuscript's copying century from the
           #                                   repository's corpus table (no class); the
           #                                   holding library rides metadata only — no place
+          "htromance-french" => :structured, # each manuscript's copying century from the
+          #                                    repository README's corpus table (no class);
+          #                                    the holding library rides metadata only
+          "htromance-latin" => :structured, # likewise (the HTRomance README table)
+          "htromance-spain" => :structured, # likewise
+          "htromance-italian" => :structured, # likewise
           "transcriboquest-2025" => :structured, # each manuscript's copying date from the
           #                                        deposit's README table (a year, span or
           #                                        century; no class); holdings ride metadata only
           "koenigsfelden" => :structured, # each charter's TEI origDate (no class); cartulary
           #                                 AA/0428 its Transkribus created range; the other two
           #                                 undated; origPlace rides orig_place
+          "e-ndp" => :structured, # each chapter register's span from the project's volume
+          #                         table (no class); orig_place Paris
+          "castilian-htr" => :structured, # each witness's 15th c. (the incunable 1494) and each
+          #                                 out-of-domain text's Table 7 date, from the data paper
           "corpus-coranicum" => :work_era, # the Qurʾān's attributed proclamation era, 610–632
           #                                  (config/work_eras.yml, keyed on metadata "work");
           #                                  the 1924 edition_year is edition-class, not rowed
@@ -461,6 +474,10 @@ module Nabu
           #                           no class — when the telling was recorded), widened to the
           #                           session year its id names where the two disagree; place =
           #                           the village (Kolymskoe, Nelemnoe)
+          "langas" => :structured, # each record's year of writing (else the year of its date of
+          #                          issue or publication; no class — the document's own date),
+          #                          raw = the date of issue when stated ("1753.07.20"); place =
+          #                          the place of writing as the record names it (Concepcion)
           "latinnow" => :structured, # each inscribed object's date_range_start/end (signed
           #                            years, 0/0 = no date; "cert" uncertain); place = the
           #                            place name + the joined Pleiades/TM/GeoNames/Wikidata
@@ -520,6 +537,9 @@ module Nabu
           "mordvin-folk-poetry" => :compact_date_keys, # the song header's datefrom/dateto (the
           #                                              recording; vol. V's recording_time read
           #                                              to its year); place = the singer's locale
+          "my-wikisource" => :structured, # the page's period category as its dynastic span, or the
+          #                                 header year= when it states one exact year inside it
+          #                                 (Burmese era via config/eras.yml); class composition
           "mqdq" => :structured, # the header's era code → the class's signed-year envelope (class
           #                        composition, the author's era); no place claim
           "ms-wikisource" => :structured, # P120-3: the manuscript's stated date (header
@@ -534,6 +554,8 @@ module Nabu
           #                         imprint date where it differs), class edition; place =
           #                         the imprint place in the print's own form (Christianiae)
           "ndl-kotenseki" => :structured,
+          "neopunic-jongeling" => :place_only, # Jongeling's site heading for each text (country
+          #                                      only under an "OU" heading); the pages carry no date
           "ninjal-textdb" => :structured, # each work page's Publication Date (1592/1593/1596,
           #                                 class edition); place = the title page's imprint
           #                                 (Collegio Amacuſa → Amakusa) on amhk/amis
@@ -627,6 +649,8 @@ module Nabu
           "pnm" => :structured, # the inscription's dating sort codes at dynasty grain (TLA
           #                       thesaurus bands; the label raw); place = the object's provenance,
           #                       else its production place, with WGS84/TM/Pleiades from PNM's places
+          "popolwuj" => :structured, # the K'iche' text's composition c. 1554–1558 (class
+          #                            composition); the copy of 1701–1703 rides metadata only
           "ppchy" => :structured, # P152: each text's sources-page Date (a year, Approx., Between,
           #                         19xx, the court testimony's range); place = the dialect's
           #                         town/region localization (Regensburg, Cracow, Prague …)
@@ -783,6 +807,9 @@ module Nabu
           #                        dropped at parse); place = the origin placeName + its Pleiades id
           "vakk" => :structured, # the text list's year ("1535", "1485-1495"); the court
           #                        protocols place at their Vald (the sitting commune)
+          "vedic-prose-corpus" => :structured, # the corpus readme's "first millennium BCE" on the
+          #                                      seven Vedic sections (class composition); the
+          #                                      commentaries and the English siblings carry none
           "viet-wikisource" => :structured,
           "vks" => :structured, # the Korp text elements' text_datefrom/text_dateto, the file's
           #                       envelope (collection files carry per-passage years too)

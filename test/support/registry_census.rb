@@ -53,12 +53,16 @@ module Nabu
     # Cornish, Turkish, the Lechitic remnants, Koryak, the Nivkh dialects,
     # four proto stages, Algic, Warao and the northern Peru families and
     # isolates: 453 → 504 anchors, 232 → 239 stages, 67 → 70 varieties,
-    # 349 → 360 codemap).
+    # 349 → 360 codemap; the 2026-12-25 twenty-third cut carried the
+    # kanbun and Czech-recension varieties, the Old Khmer stages, Gāndhārī,
+    # the two Bavarian varieties, the Turkish Garshuni codemap rows and the
+    # Old/Middle French seam at 1330: 504 → 505 anchors, 239 → 241 stages,
+    # 70 → 74 varieties, 360 → 362 codemap).
     module RegistryCensus
-      ANCHORS = 504
-      STAGES = 239
-      VARIETIES = 70
-      CODEMAP_ROWS = 360
+      ANCHORS = 505
+      STAGES = 241
+      VARIETIES = 74
+      CODEMAP_ROWS = 362
 
       # The one-line census rendering shared by status/list surfaces.
       LINE = [

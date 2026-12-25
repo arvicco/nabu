@@ -1,0 +1,38 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md:
+# every file is a whole, byte-identical member of the Zenodo deposit's zip,
+# read by HTTP Range — not re-fetchable by a plain GET.
+source: e-ndp
+adapter_test:
+retrieved: "2026-12-25"
+files:
+  - path: HTR_Ground-Truth/page_xml/0001_Left.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.7575693), read by Range — re-cut per README
+    whole: true
+    trim: none
+  - path: HTR_Ground-Truth/page_xml/0003_Main_frame.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.7575693), read by Range — re-cut per README
+    whole: true
+    trim: none
+  - path: HTR_Ground-Truth/page_xml/FRAN_0393_09141_L.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.7575693), read by Range — re-cut per README
+    whole: true
+    trim: none
+  - path: HTR_Ground-Truth/page_xml/FRAN_0393_09488_L.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.7575693), read by Range — re-cut per README
+    whole: true
+    trim: none
+  - path: HTR_Ground-Truth/page_xml/LL123_0004_Right.xml
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.7575693), read by Range — re-cut per README
+    whole: true
+    trim: none
+  - path: HTR_Ground-Truth/page_xml/desktop.ini
+    refetchable: false
+    reason: a member of the Zenodo zip (10.5281/zenodo.7575693), read by Range — the rejected Windows-debris grain
+    whole: true
+    trim: none

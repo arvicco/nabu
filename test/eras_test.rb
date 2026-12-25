@@ -14,7 +14,7 @@ class ErasTest < Minitest::Test
 
   def test_the_shipped_table_loads_all_four_indian_eras
     refute_nil eras, "config/eras.yml is ruled repo config"
-    indian = eras.keys.reject { |key| %w[nengo nianhao].include?(eras.family(key)) }
+    indian = eras.keys.reject { |key| %w[nengo nianhao burmese].include?(eras.family(key)) }
     assert_equal %w[gupta_valabhi kollam saka vikrama], indian.sort
   end
 
@@ -41,6 +41,14 @@ class ErasTest < Minitest::Test
     conversion = eras.to_ce("kollam", 100)
     assert_equal [924, 925], [conversion.not_before, conversion.not_after]
     assert_equal 1, conversion.width
+  end
+
+  def test_the_burmese_era_is_a_two_value_envelope
+    conversion = eras.to_ce("burmese", 637)
+    assert_equal [1275, 1276], [conversion.not_before, conversion.not_after],
+                 "Sakkaraj 637 opens in April 1275 and ends in April 1276"
+    assert_equal "burmese", eras.resolve("သက္ကရာဇ်")
+    assert_equal "burmese", eras.resolve("Kawza")
   end
 
   def test_a_bce_result_skips_year_zero_in_the_signed_convention
@@ -74,7 +82,7 @@ class ErasTest < Minitest::Test
 
   def test_every_row_declares_its_source
     eras.keys.each do |key| # rubocop:disable Style/HashEachMethods -- Eras#keys is an Array, not a Hash
-      cite = { "nengo" => /元号一覧/, "nianhao" => /年號/ }.fetch(eras.family(key), /Sewell/)
+      cite = { "nengo" => /元号一覧/, "nianhao" => /年號/, "burmese" => /Irwin/ }.fetch(eras.family(key), /Sewell/)
       assert_match(cite, eras.source(key), "#{key}: each row cites its published list")
     end
   end

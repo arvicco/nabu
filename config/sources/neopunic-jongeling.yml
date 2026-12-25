@@ -1,0 +1,19 @@
+neopunic-jongeling:   # 02-sources row 742xx
+  adapter: Nabu::Adapters::NeopunicJongeling
+  adopted: "2026-12-25"
+  # epigraphy: inscriptions at the object grain — votive stelae, epitaphs,
+  # building and dedication texts, each with its site.
+  axes: [epigraphy]
+  wired: true   # first sync verified 2026-12-25: 593 documents / 1,741 passages (43 skipped by rule)
+                 # 2026-12-25): 636 texts on 13 country pages = 593 documents /
+                 # 1,741 passages (xpu 1,698 · lat 28 · nxm 11 · xpu-Grek 3 · grc 1)
+                 # + 43 skipped by rule (11 twins of held IRT editions, 10 edition
+                 # pointers, 22 with no text read). 28 requests.
+  # K. Jongeling's Neo-Punic texts (punic.co.uk), mainly those of his
+  # Handbook of Neo-Punic Inscriptions (Tübingen 2008), in his transcription,
+  # with a bibliography per text. The site states no licence (read
+  # 2026-12-25); ancient text, taken and credited → attribution. Thirteen
+  # text pages, thirteen bibliography pages and two commentary pages, plain
+  # HTML read by conditional GET; the site is a scholar's own pages, updated
+  # by hand → manual.
+  sync_policy: manual

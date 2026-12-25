@@ -145,7 +145,7 @@ module Adapters
       overrides = YAML.safe_load_file(File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_overrides.yml"))
       rows = overrides.dig("sources", "transcriboquest-2025")
       assert_equal "sv:old", rows.dig("sv", "lect")
-      assert_equal "de:early", rows.dig("de", "lect")
+      assert_equal "de:early/bair", rows.dig("de", "lect"), "the Munich Bavarian manuscript"
     end
 
     def test_keep_takes_the_transcriptions_and_the_readme_only

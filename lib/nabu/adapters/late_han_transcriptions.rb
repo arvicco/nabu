@@ -38,9 +38,14 @@ module Nabu
     #   Sanskrit is given.
     # - body: every non-empty column, labelled with upstream's own header.
     #
-    # No Gāndhārī entry is minted: the Gāndhārī words ride in the body (235
-    # rows carry one, 389 an IPA form) because the registry has no Gāndhārī
-    # node (pgd is unminted under pra).
+    # The Gāndhārī source words (235 rows carry one, 389 an IPA form) are
+    # ALSO a shelf of their own, late-han-gandhari, language pgd (the
+    # registry's Gāndhārī node, minted 2026-12-25 naming this dataset):
+    # one entry per row that names a Gāndhārī word, headword the word as
+    # printed (upstream's "+" compound mark kept), gloss the Chinese
+    # transcription and the Sanskrit (else Pāli), entry_id
+    # "<translator>:<Gāndhārī>" with the same positional suffix on a repeat,
+    # body the same labelled row. The zho shelf keeps the word in its body.
     #
     # == Shape (census 2026-12-24)
     #
@@ -54,6 +59,11 @@ module Nabu
       DICTIONARY_SLUG = "late-han-transcriptions"
       LANGUAGE = "zho"
       TITLE = "Baley, Chinese Transcription of Buddhist Terms in the Late Hàn Dynasty (v1.7, 2025)"
+      GANDHARI_SLUG = "late-han-gandhari"
+      GANDHARI_LANGUAGE = "pgd"
+      GANDHARI_TITLE = "Baley, Chinese Transcription of Buddhist Terms in the Late Hàn Dynasty — " \
+                       "the Gāndhārī source words (v1.7, 2025)"
+      GANDHARI = "Gāndhārī"
       CHINESE = "Chinese"
       TRANSLATOR = "Translator"
       INDIC = [%w[Sanskrit Skt.], %w[Pāli Pāli], %w[Gāndhārī Gāndhārī]].freeze
@@ -100,18 +110,27 @@ module Nabu
         path = File.join(workdir, FILENAME)
         return unless File.file?(path)
 
-        yield Nabu::DocumentRef.new(source_id: manifest.id, id: "#{DICTIONARY_SLUG}:#{RECORD}",
-                                    path: File.expand_path(path), metadata: { "dictionary" => DICTIONARY_SLUG })
+        [DICTIONARY_SLUG, GANDHARI_SLUG].each do |slug|
+          yield Nabu::DocumentRef.new(source_id: manifest.id, id: "#{slug}:#{RECORD}",
+                                      path: File.expand_path(path), metadata: { "dictionary" => slug })
+        end
       end
 
       def parse(document_ref)
-        document = Nabu::DictionaryDocument.new(slug: DICTIONARY_SLUG, language: LANGUAGE, title: TITLE,
-                                                canonical_path: document_ref.path)
+        gandhari = document_ref.metadata["dictionary"] == GANDHARI_SLUG
+        document = if gandhari
+                     Nabu::DictionaryDocument.new(slug: GANDHARI_SLUG, language: GANDHARI_LANGUAGE,
+                                                  title: GANDHARI_TITLE, canonical_path: document_ref.path)
+                   else
+                     Nabu::DictionaryDocument.new(slug: DICTIONARY_SLUG, language: LANGUAGE, title: TITLE,
+                                                  canonical_path: document_ref.path)
+                   end
         occurrences = Hash.new(0)
         FlatCsvParser.new(required_headers: REQUIRED, col_sep: "\t").each_row(document_ref.path) do |row|
           next if row[CHINESE].to_s.strip.empty?
+          next if gandhari && row[GANDHARI].to_s.strip.empty?
 
-          document << entry(row, occurrences)
+          document << (gandhari ? gandhari_entry(row, occurrences) : entry(row, occurrences))
         end
         document
       rescue Nabu::ValidationError => e
@@ -130,6 +149,21 @@ module Nabu
           entry_id: entry_id, key_raw: chinese, language: LANGUAGE, headword: chinese,
           headword_folded: Normalize.search_form(chinese, language: LANGUAGE),
           gloss: gloss(row), body: body(row)
+        )
+      end
+
+      def gandhari_entry(row, occurrences)
+        word = Normalize.nfc(row[GANDHARI].strip)
+        base = "#{slug(row[TRANSLATOR])}:#{word}"
+        occurrences[base] += 1
+        entry_id = occurrences[base] > 1 ? "#{base}:#{occurrences[base]}" : base
+        indic = gloss(row.to_h.merge(GANDHARI => nil))
+        gloss = ["Chinese #{Normalize.nfc(row[CHINESE].strip)}", indic].compact.join(" · ")
+
+        Nabu::DictionaryEntry.new(
+          entry_id: entry_id, key_raw: word, language: GANDHARI_LANGUAGE, headword: word,
+          headword_folded: Normalize.search_form(word, language: GANDHARI_LANGUAGE),
+          gloss: gloss, body: body(row)
         )
       end
 

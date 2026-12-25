@@ -313,11 +313,10 @@ The repository ships `.mcp.json`, so opening the directory in Claude Code
 registers the read-only MCP server automatically — the assistant can
 search, read, align, and define against everything you have synced, every
 passage carrying its license class, while remaining structurally unable to
-write to the library. Registration recipes for Claude Desktop and other
-clients, and the quoting etiquette are in
-[docs/mcp.md](https://github.com/arvicco/nabu/blob/main/docs/mcp.md);
-the tool list, and a demo server to try in one command, are on the
-[MCP page]({{ '/mcp/' | relative_url }}).
+write to the library. Registration for Claude Desktop and other clients,
+what an assistant can answer, the tool list, the skill, and a demo server
+to try in one command are on the
+[Assistant page]({{ '/mcp/' | relative_url }}).
 
 ## Grow the library
 

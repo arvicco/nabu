@@ -66,6 +66,11 @@ module Nabu
   #   gutorglyn           pre-crawl         translation (the edition's English,
   #                                          line for line; 102 / 102 in the two
   #                                          fixture poems, 2026-12-24)
+  #   langas              pre-crawl         translation (the editors' modern Spanish,
+  #                                          per segment) + original_version (the
+  #                                          period Spanish, Portuguese or French
+  #                                          version or gloss: the letters' own
+  #                                          translation, the dictionaries' glosses)
   #   nivkh-corpus         1,940 / 1,941    russian_text (each Nivkh sentence's
   #                                          Russian translation; adapter dry
   #                                          parse 2026-12-23, pre-sync)
@@ -137,6 +142,7 @@ module Nabu
       "ebl" => [ATF_TR],
       "guaman-poma" => [Spec.new(key: "translation")],
       "gutorglyn" => [Spec.new(key: "translation")],
+      "langas" => [Spec.new(key: "translation"), Spec.new(key: "original_version")],
       "ocp" => [Spec.new(key: "translation"), Spec.new(key: "translation_fr")],
       "openampd" => [Spec.new(key: "translation")],
       "nytud-uralic" => %w[translation_en translation_hu translation_de translation_ru]

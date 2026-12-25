@@ -13,13 +13,16 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these nine answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twelve answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
+| `brinton` | texts | open | wired · manual | 110 docs / 2,067 passages |
 | `guaman-poma` | texts | open | wired · manual | 1,189 docs / 5,911 passages |
 | `kaufman-pmed` | dictionary | attribution | wired · manual | 3,034 entries |
+| `langas` | texts | nc | wired · manual | 116 docs / 43,413 passages |
 | `northperulex` | dictionary | attribution | wired · manual | 3,660 entries |
+| `popolwuj` | texts | attribution | wired · manual | 2 docs / 293 passages |
 | `ticha` | texts | attribution | wired · manual | 93 docs / 1,103 passages |
 | `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
 | `wiktionary-arn` | dictionary | attribution | wired · manual | 912 entries |
@@ -27,9 +30,9 @@ A source wears every desk it serves — these nine answer this desk. Holdings ar
 | `wiktionary-nci` | dictionary | attribution | wired · manual | 4,697 entries |
 | `wiktionary-tpw` | dictionary | attribution | wired · manual | 1,563 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `nci` 4,697 · `sai` 3,660 · `myn` 3,034 · `tpw` 1,563 · `spa` 1,280 · `arn` 912 · `hai` 204 · `zap` 2.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `nci` 4,744 · `sai` 3,660 · `myn` 3,034 · `tpw` 1,563 · `spa` 1,281 · `arn` 912 · `hai` 204 · `gn` 80 · `eng` 55 · `qwc` 31 … and 6 more (`nabu axis americas` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 43 more (`nabu axis americas` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 41 more (`nabu axis americas` lists all).
 
 ## The desk's instruments
 

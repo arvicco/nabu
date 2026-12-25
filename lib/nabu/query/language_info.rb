@@ -3,6 +3,7 @@
 require_relative "../store/indexer"
 require_relative "lect_filter"
 require_relative "language_aliases"
+require_relative "dictionary_pointers"
 
 module Nabu
   module Query
@@ -102,6 +103,13 @@ module Nabu
           Held.new(code: code, documents: held[:documents],
                    lemma_rows: held[:lemma_rows], shelves: held[:shelves])
         end
+      end
+
+      # The pointer line for a language with no dictionary of its own that a
+      # dictionary filed under another code answers for
+      # (config/dictionary_pointers.yml), or nil.
+      def dictionary_pointer(code)
+        DictionaryPointers.default.line(@catalog, code)
       end
 
       # The dictionary group (P106-3 — the multi-shelf dictionary ruling, generalization 2): every

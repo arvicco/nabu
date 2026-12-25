@@ -134,6 +134,41 @@ class CoverageYardstickTest < Minitest::Test
     assert parents["vsn"].anchor_held
   end
 
+  # A held language with no dictionary of its own that a dictionary filed
+  # under another code answers for (config/dictionary_pointers.yml) leaves
+  # the text-only list for its own, which names the dictionary.
+  def test_a_pointed_language_leaves_the_text_only_list_and_says_why
+    lexica = Nabu::Store::Source.first(slug: "lexica")
+    dictionary(lexica, "skt-under-pra", "pra", 45)
+    pointers = Nabu::Query::DictionaryPointers.new(
+      "san" => { "name" => "Sanskrit", "dictionaries" => ["skt-under-pra"], "note" => "filed under Prakrit" }
+    )
+    result = Nabu::Ops::CoverageYardstick.new(catalog: @catalog, lects: @lects, iso_path: @iso_path,
+                                              stage_isos: {}, pointers: pointers).compute
+    assert_empty result.list(:text_only).map(&:iso)
+    assert_equal %w[san], result.list(:pointed).map(&:iso)
+    assert_equal ["skt-under-pra (45 entries)"], result.languages.fetch("san").pointed
+
+    Dir.mktmpdir do |out|
+      run = Nabu::Ops::CoverageYardstick.new(catalog: @catalog, lects: @lects, iso_path: @iso_path,
+                                             stage_isos: {}, pointers: pointers,
+                                             today: Date.new(2026, 12, 25)).write(out)
+      text = File.read(run.path)
+      assert_includes text, "## Text, dictionary filed under another code (1)"
+      assert_includes text, "san Sanskrit (9,000) → skt-under-pra (45 entries)"
+    end
+  end
+
+  def test_the_project_pointers_keep_eblaite_off_the_text_only_list
+    eblaite = %w[xeb] + ["", "", "", "I", "H", "Eblaite", ""]
+    File.write(@iso_path, "#{eblaite.join("\t")}\n", mode: "a")
+    stats(Nabu::Store::Source.first(slug: "celt"), "xeb", 6, 53_682)
+    dictionary(Nabu::Store::Source.first(slug: "lexica"), "oracc-dcclt-ebla-akk-x-earakk", "akk-x-earakk", 45)
+    result = yardstick.compute
+    refute_includes result.list(:text_only).map(&:iso), "xeb"
+    assert_equal %w[xeb], result.list(:pointed).map(&:iso)
+  end
+
   def test_totals_by_period_and_by_date_basis
     result = yardstick.compute
 

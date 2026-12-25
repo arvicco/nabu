@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns="http://www.loc.gov/standards/alto/ns-v4#"
+      xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>btv1b550008195_f180.jpg</fileName>
+      
+    </sourceImageInformation>
+  </Description>
+  
+  <Tags>
+    <OtherTag ID="BT7925" LABEL="DamageZone" DESCRIPTION="block type DamageZone"/><OtherTag ID="BT7927" LABEL="DigitizationArtefactZone" DESCRIPTION="block type DigitizationArtefactZone"/><OtherTag ID="BT7928" LABEL="DropCapitalZone" DESCRIPTION="block type DropCapitalZone"/><OtherTag ID="BT7929" LABEL="MainZone" DESCRIPTION="block type MainZone"/><OtherTag ID="BT7930" LABEL="MarginTextZone" DESCRIPTION="block type MarginTextZone"/><OtherTag ID="BT7931" LABEL="MusicZone" DESCRIPTION="block type MusicZone"/><OtherTag ID="BT7932" LABEL="NumberingZone" DESCRIPTION="block type NumberingZone"/><OtherTag ID="BT7933" LABEL="QuireMarksZone" DESCRIPTION="block type QuireMarksZone"/><OtherTag ID="BT7934" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/><OtherTag ID="BT7935" LABEL="SealZone" DESCRIPTION="block type SealZone"/><OtherTag ID="BT7936" LABEL="StampZone" DESCRIPTION="block type StampZone"/><OtherTag ID="BT7937" LABEL="TableZone" DESCRIPTION="block type TableZone"/><OtherTag ID="BT7938" LABEL="TitlePageZone" DESCRIPTION="block type TitlePageZone"/><OtherTag ID="BT16579" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="LT1" LABEL="Main" DESCRIPTION="line type Main"/><OtherTag ID="LT2" LABEL="Numbering" DESCRIPTION="line type Numbering"/><OtherTag ID="LT3" LABEL="Correction" DESCRIPTION="line type Correction"/><OtherTag ID="LT4" LABEL="Signature" DESCRIPTION="line type Signature"/><OtherTag ID="LT2686" LABEL="DefaultLine" DESCRIPTION="line type DefaultLine"/><OtherTag ID="LT2687" LABEL="DropCapitalLine" DESCRIPTION="line type DropCapitalLine"/><OtherTag ID="LT2688" LABEL="HeadingLine" DESCRIPTION="line type HeadingLine"/><OtherTag ID="LT2689" LABEL="InterlinearLine" DESCRIPTION="line type InterlinearLine"/>
+  </Tags>
+  
+  <Layout>
+    <Page WIDTH="2023"
+          HEIGHT="3187"
+          PHYSICAL_IMG_NR="0"
+          ID="eSc_dummypage_">
+      <PrintSpace HPOS="0"
+                  VPOS="0"
+                  WIDTH="2023"
+                  HEIGHT="3187">
+        
+        <TextBlock HPOS="534"
+                   VPOS="1225"
+                   WIDTH="1114"
+                   HEIGHT="1283"
+                   ID="eSc_textblock_0dedf850"
+                   TAGREFS="BT7929">
+          <Shape><Polygon POINTS="1648 2508 1648 1225 534 1225 534 2508"/></Shape>
+          
+          
+          <TextLine ID="eSc_line_3545bcdd"
+                    TAGREFS="LT2686"
+                    BASELINE="662 1287 1601 1280" 
+                    HPOS="659"
+                    VPOS="1226"
+                    WIDTH="941"
+                    HEIGHT="85">
+            <Shape><Polygon POINTS="1589 1226 1563 1226 1536 1226 1509 1226 1483 1226 1456 1226 1430 1226 1403 1226 1377 1226 1350 1226 1323 1226 1297 1226 1270 1226 1244 1226 1217 1226 1190 1226 1164 1226 1137 1226 1111 1226 1084 1226 1058 1226 1031 1226 1004 1226 978 1226 951 1226 925 1226 898 1226 871 1226 845 1226 818 1226 792 1226 765 1226 739 1226 712 1226 685 1226 659 1226 661 1285 661 1309 1595 1311 1600 1277 1595 1226 1589 1226"/></Shape>
+	    <String CONTENT="Adis souloient les merueilles"
+                    HPOS="659"
+                    VPOS="1226"
+                    WIDTH="941"
+                    HEIGHT="85"
+                    WC="0.98635844732153"></String>
+          </TextLine>
+
+          
+          
+          <TextLine ID="eSc_line_088384b4"
+                    TAGREFS="LT2686"
+                    BASELINE="669 1352 1558 1359" 
+                    HPOS="664"
+                    VPOS="1288"
+                    WIDTH="893"
+                    HEIGHT="93">
+            <Shape><Polygon POINTS="667 1351 664 1375 1552 1381 1557 1357 1555 1296 667 1288 667 1351"/></Shape>
+	    <String CONTENT="Conter as festes ⁊ as ueilles"
+                    HPOS="664"
+                    VPOS="1288"
+                    WIDTH="893"
+                    HEIGHT="93"
+                    WC="0.9913400863779"></String>
+          </TextLine>
+
+          
+          
+          <TextLine ID="eSc_line_29236f65"
+                    TAGREFS="LT2686"
+                    BASELINE="664 1434 1636 1434" 
+                    HPOS="661"
+                    VPOS="1362"
+                    WIDTH="973"
+                    HEIGHT="101">
+            <Shape><Polygon POINTS="661 1431 661 1463 1634 1460 1634 1431 1634 1370 661 1362 661 1431"/></Shape>
+	    <String CONTENT="Colins hauuis ietrus hersens"
+                    HPOS="661"
+                    VPOS="1362"
+                    WIDTH="973"
+                    HEIGHT="101"
+                    WC="0.983658445732934"></String>
+          </TextLine>
+
+          
+          
+          <TextLine ID="eSc_line_b64b91c7"
+                    TAGREFS="LT2686"
+                    BASELINE="667 1510 1553 1517" 
+                    HPOS="661"
+                    VPOS="1444"
+                    WIDTH="891"
+                    HEIGHT="93">
+            <Shape><Polygon POINTS="664 1508 661 1527 1547 1537 1552 1516 1549 1444 664 1444 664 1508"/></Shape>
+	    <String CONTENT="Or sont a paris de touz sens"
+                    HPOS="661"
+                    VPOS="1444"
+                    WIDTH="891"
+                    HEIGHT="93"></String>
+          </TextLine>
+
+          
+          
+          <TextLine ID="eSc_line_b31b2bfc"
+                    TAGREFS="LT2686"
+                    BASELINE="662 1591 1670 1582" 
+                    HPOS="659"
+                    VPOS="1521"
+                    WIDTH="1010"
+                    HEIGHT="96">
+            <Shape><Polygon POINTS="661 1590 661 1614 1664 1617 1669 1580 1664 1524 659 1521 661 1590"/></Shape>
+	    <String CONTENT="Les maisons plaines ⁊ les rues"
+                    HPOS="659"
+                    VPOS="1521"
+                    WIDTH="1010"
+                    HEIGHT="96"
+                    WC="0.984194235006968"></String>
+          </TextLine>
+
+          
+          
+          <TextLine ID="eSc_line_6dc557cc"
+                    TAGREFS="LT2686"
+                    BASELINE="662 1662 1636 1657" 
+                    HPOS="659"
+                    VPOS="1596"
+                    WIDTH="975"
+                    HEIGHT="93">
+            <Shape><Polygon POINTS="661 1659 661 1689 1632 1689 1634 1654 1629 1598 659 1596 661 1659"/></Shape>
+	    <String CONTENT="De grans merueilles auenues"
+                    HPOS="659"
+                    VPOS="1596"
+                    WIDTH="975"
+                    HEIGHT="93"></String>
+          </TextLine>
+
+          
+          
+          <TextLine ID="eSc_line_01c7380c"
+                    TAGREFS="LT2686"
+                    BASELINE="655 1740 1511 1729" 
+                    HPOS="651"
+                    VPOS="1670"
+                    WIDTH="858"
+                    HEIGHT="101">
+            <Shape><Polygon POINTS="653 1739 653 1771 1087 1747 1100 1755 1113 1766 1116 1766 1119 1766 1121 1766 1390 1747 1464 1763 1467 1763 1470 1763 1509 1739 1509 1728 1501 1670 651 1678 653 1739"/></Shape>
+	    <String CONTENT="A .iii. fames nouuelement"
+                    HPOS="651"
+                    VPOS="1670"
+                    WIDTH="858"
+                    HEIGHT="101"
+                    WC="0.981229526996613"></String>
+          </TextLine>
+
+          
+          
+          <TextLine ID="eSc_line_75166432"
+                    TAGREFS="LT2686"
+                    BASELINE="666 1818 1587 1811" 
+                    HPOS="661"
+                    VPOS="1739"
+                    WIDTH="923"
+                    HEIGHT="114">
+            <Shape><Polygon POINTS="664 1816 664 1853 1584 1840 1584 1808 1576 1739 1252 1755 1159 1750 1031 1742 1028 1742 946 1755 927 1758 898 1758 685 1744 683 1744 680 1744 677 1744 661 1755 664 1816"/></Shape>
+	    <String CONTENT="Si com uous lorrez ia briemẽt"
+                    HPOS="661"
+                    VPOS="1739"
+                    WIDTH="923"
+                    HEIGHT="114"></String>
+          </TextLine>
+
+          
+          
+          <TextLine ID="eSc_line_4fe21cd9"
+                    TAGREFS="LT2686"
+                    BASELINE="538 1903 1550 1898" 
+                    HPOS="534"
+                    VPOS="1824"
+                    WIDTH="1015"
+                    HEIGHT="101">
+            <Shape><Polygon POINTS="536 1901 536 1917 1544 1925 1549 1896 1541 1829 1283 1837 1230 1832 1135 1824 1132 1824 1026 1837 986 1840 980 1837 964 1827 962 1827 959 1827 693 1827 691 1827 534 1843 536 1901"/></Shape>
+	    <String CONTENT="S e de uous puis estre escoutez"
+                    HPOS="534"
+                    VPOS="1824"
+                    WIDTH="1015"
+                    HEIGHT="101"></String>
+          </TextLine>
+
+          
+          
+          <TextLine ID="eSc_line_fab54f48"
+                    TAGREFS="LT2686"
+                    BASELINE="542 1972 1619 1977" 
+                    HPOS="536"
+                    VPOS="1909"
+                    WIDTH="1082"
+                    HEIGHT="82">
+            <Shape><Polygon POINTS="539 1970 536 1991 1616 1991 1618 1975 1618 1914 539 1909 539 1970"/></Shape>
+	    <String CONTENT="B aus iours iert. ⁊ sollempnitez"
+                    HPOS="536"
+                    VPOS="1909"
+                    WIDTH="1082"
+                    HEIGHT="82"></String>
+          </TextLine>
+
+          
+          
+          <TextLine ID="eSc_line_67246331"
+                    TAGREFS="LT2686"
+                    BASELINE="540 2039 1633 2043" 
+                    HPOS="536"
+                    VPOS="1983"
+                    WIDTH="1096"
+                    HEIGHT="85">
+            <Shape><Polygon POINTS="539 2037 536 2055 1626 2068 1632 2042 1632 1983 539 1983 539 2037"/></Shape>
+	    <String CONTENT="C on dit des .iii. rois de couloigne"
+                    HPOS="536"
+                    VPOS="1983"
+                    WIDTH="1096"
+                    HEIGHT="85"
+                    WC="0.97697103354666"></String>
+          </TextLine>
+
+          
+          
+          <TextLine ID="eSc_line_4e9a839b"
+                    TAGREFS="LT2686"
+                    BASELINE="542 2108 1615 2115" 
+                    HPOS="536"
+                    VPOS="2039"
+                    WIDTH="1077"
+                    HEIGHT="106">
+            <Shape><Polygon POINTS="539 2039 539 2106 536 2122 754 2124 757 2127 781 2143 784 2143 786 2143 789 2145 1610 2145 1613 2114 1610 2052 616 2052 550 2039 539 2039"/></Shape>
+	    <String CONTENT="C onter.  ne uous i ueul mẽcoigne"
+                    HPOS="536"
+                    VPOS="2039"
+                    WIDTH="1077"
+                    HEIGHT="106"></String>
+          </TextLine>
+
+          
+          
+          <TextLine ID="eSc_line_9c03f780"
+                    TAGREFS="LT2686"
+                    BASELINE="540 2190 1413 2184" 
+                    HPOS="536"
+                    VPOS="2122"
+                    WIDTH="875"
+                    HEIGHT="98">
+            <Shape><Polygon POINTS="539 2188 539 2209 757 2201 770 2212 773 2214 773 2217 776 2217 778 2217 930 2220 933 2220 935 2220 938 2220 938 2217 943 2214 957 2199 1034 2199 1052 2214 1052 2217 1055 2217 1058 2217 1060 2220 1408 2220 1411 2183 1406 2127 536 2122 539 2188"/></Shape>
+	    <String CONTENT="F ors q̃ droite uerite pure"
+                    HPOS="536"
+                    VPOS="2122"
+                    WIDTH="875"
+                    HEIGHT="98"
+                    WC="0.980295876661936"></String>
+          </TextLine>
+
+          
+          
+          <TextLine ID="eSc_line_dcd8c071"
+                    TAGREFS="LT2686"
+                    BASELINE="534 2257 1503 2262" 
+                    HPOS="529"
+                    VPOS="2188"
+                    WIDTH="972"
+                    HEIGHT="109">
+            <Shape><Polygon POINTS="531 2254 529 2276 677 2278 677 2281 691 2291 691 2294 693 2294 696 2294 699 2294 800 2284 826 2281 837 2284 869 2294 871 2294 1496 2297 1501 2260 1499 2204 531 2188 531 2254"/></Shape>
+	    <String CONTENT="M ais onq̃s si faite auenture"
+                    HPOS="529"
+                    VPOS="2188"
+                    WIDTH="972"
+                    HEIGHT="109"
+                    WC="0.979860727129311"></String>
+          </TextLine>
+
+          
+          
+          <TextLine ID="eSc_line_e8bb63e3"
+                    TAGREFS="LT2686"
+                    BASELINE="543 2338 1447 2335" 
+                    HPOS="539"
+                    VPOS="2278"
+                    WIDTH="907"
+                    HEIGHT="80">
+            <Shape><Polygon POINTS="542 2337 542 2358 1443 2355 1446 2334 1438 2278 539 2278 542 2337"/></Shape>
+	    <String CONTENT="E n pays du monde nauint"
+                    HPOS="539"
+                    VPOS="2278"
+                    WIDTH="907"
+                    HEIGHT="80"
+                    WC="0.988524131476879"></String>
+          </TextLine>
+
+          
+          
+          <TextLine ID="eSc_line_946cdb6b"
+                    TAGREFS="LT2686"
+                    BASELINE="545 2418 1507 2418" 
+                    HPOS="544"
+                    VPOS="2350"
+                    WIDTH="960"
+                    HEIGHT="106">
+            <Shape><Polygon POINTS="544 2416 544 2446 1501 2456 1504 2416 1501 2350 544 2353 544 2416"/></Shape>
+	    <String CONTENT="L an con dit .m. ccc. ⁊ uint"
+                    HPOS="544"
+                    VPOS="2350"
+                    WIDTH="960"
+                    HEIGHT="106"></String>
+          </TextLine>
+
+          
+        </TextBlock>
+        
+        <TextBlock HPOS="524"
+                   VPOS="352"
+                   WIDTH="1314"
+                   HEIGHT="873"
+                   ID="eSc_textblock_f69d8df4"
+                   TAGREFS="BT16579">
+          <Shape><Polygon POINTS="524 352 524 1225 1838 1225 1838 352"/></Shape>
+          
+        </TextBlock>
+        
+
+        
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

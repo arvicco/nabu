@@ -1,6 +1,7 @@
 # config/eras.yml — the shared era table (P118-5): the Indian-calendar
 # eras below, and the Japanese nengō rows (family "nengo", their own
-# header further down; owner-ruled 2026-10-20).
+# header further down; owner-ruled 2026-10-20), and the Burmese era
+# (family "burmese": Sakkaraj, Irwin 1909, the Kollam-shaped +638/639).
 #
 # Converts an ERA-TYPED year (an upstream field or title that names its
 # era: "GE 98", "Śaka 1208") to a CE envelope [not_before, not_after].
@@ -63,6 +64,13 @@ eras:
     width: 1
     aliases: [Gupta, Gupta era, GE, Gupta-Valabhī, Valabhī, GS, Gupta-saṃvat]
     source: Sewell & Dikshit 1896, The Indian Calendar, Part I (the Gupta–Valabhī era; +319/320)
+  burmese:
+    label: Burmese era (Sakkaraj)
+    family: burmese
+    offset: 638
+    width: 1
+    aliases: [Burmese era, Sakkaraj, Sakkarāj, Kawza, Kawzā, Culasakaraj, Cūḷasakarāj, သက္ကရာဇ်, သကရာဇ်, ကောဇာ]
+    source: A. M. B. Irwin 1909, The Burmese and Arakanese Calendars (the Burmese era, epoch 638 CE; the year opens in April, +638/639)
   # ── Japanese era names (nengō 年号, owner-ruled 2026-10-20) ──────────────
   #
   # The standard era list (元号一覧): every official era from 大化 (645) to

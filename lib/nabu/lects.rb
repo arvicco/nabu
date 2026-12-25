@@ -137,14 +137,19 @@ module Nabu
       registry = read_yaml(File.join(dir, LECTS_FILE))
       # +overrides_path+: one file or an overlay pair (P71-0) — per-source
       # maps merge in path order, a local/config/ row winning its slug.
-      overrides = Array(overrides_path).each_with_object({}) do |path, merged|
-        merged.merge!(read_yaml(path).fetch("sources", nil) || {})
+      overrides = {}
+      shelves = {}
+      Array(overrides_path).each do |path|
+        doc = read_yaml(path)
+        overrides.merge!(doc.fetch("sources", nil) || {})
+        shelves.merge!(doc.fetch("shelves", nil) || {})
       end
       new(
         anchors: registry.fetch("anchors", {}),
         scripts: registry.fetch("scripts", {}),
         codemap: read_yaml(File.join(dir, CODEMAP_FILE)).fetch("map", {}),
         overrides: overrides,
+        shelves: shelves,
         overlay: overlay
       )
     end
@@ -224,11 +229,12 @@ module Nabu
       end
     end
 
-    def initialize(anchors:, codemap:, overrides: {}, overlay: {}, scripts: {})
+    def initialize(anchors:, codemap:, overrides: {}, overlay: {}, scripts: {}, shelves: {})
       @anchors = anchors
       @scripts = scripts
       @codemap = codemap
       @overrides, @override_tiers = self.class.split_override_rows(overrides)
+      @shelf_overrides = self.class.split_override_rows(shelves).first
       @override_stage_by_date = self.class.stage_by_date_rows(overrides)
       @overlay = overlay
     end
@@ -310,6 +316,18 @@ module Nabu
       return Resolution.new(id: @codemap[code], basis: "codemap") if @codemap.key?(code)
 
       Resolution.new(id: code, basis: nil)
+    end
+
+    # The dictionary-SHELF grain (the overrides file's shelves: map, keyed
+    # by dictionary slug): a source whose shelves of one code are different
+    # lects (Jenner's pre-Angkorian and Angkorian dictionaries, both okz)
+    # names each shelf. A shelf row outranks its source's row; a shelf
+    # without one walks the ordinary ladder (#resolution).
+    def shelf_resolution(code, shelf:, source: nil)
+      per_shelf = @shelf_overrides[shelf.to_s]
+      return Resolution.new(id: per_shelf[code.to_s], basis: "override:#{shelf}") if per_shelf&.key?(code.to_s)
+
+      resolution(code, source: source)
     end
 
     # The config-stated tier word ("certain"/"approximation") for a

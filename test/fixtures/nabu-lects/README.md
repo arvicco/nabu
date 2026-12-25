@@ -7,6 +7,20 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-12-25 (twenty-third cut)** — the 2026-12-25 entry:
+  zho/kanbun (Literary Chinese as written in Japan), chu/cze (the Czech
+  recension of Church Slavonic), the Old Khmer stages okz:pre and
+  okz:ang, pgd Gāndhārī under the Prakrit collective, gmh/bair and
+  de/bair (Bavarian under Middle High German and Early New High German),
+  codemap rows ota-Syrc → ota~syrc and tr-Syrc → tr~syrc, the Old/Middle
+  French seam moved from 1400 to 1330, and the Iranian anchors
+  re-parented onto ira:pro. 504 → 505 anchors, 239 → 241 stages, 70 → 74
+  varieties, 360 → 362 codemap rows. Copied verbatim from
+  canonical/nabu-lects (commit `4c29a2803902`, `main`). `lects.yml`
+  587,895 B, sha256
+  `38c7e684117c6c51ec88408857139d3af4dd6546264f6335608e0bcb4d21106d`;
+  `codemap.yml` 25,856 B, sha256
+  `0dc83cc85ff02b6c42976b4a5868a8d20980fd7b247c6a01e6e04b45b21f1ade`.
 - **Retrieved 2026-12-24 (twenty-second cut)** — the 2026-12-24 entry,
   held codes without nodes: kw:late Late Cornish; tr Turkish (parent
   ota); pox Polabian, zlw-pom Pomeranian with csb Kashubian and zlw-slv

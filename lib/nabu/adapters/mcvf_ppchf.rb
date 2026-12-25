@@ -119,12 +119,12 @@ module Nabu
     #   place) and letter_addressee, and projected at passage grain
     #   (TimelineBuilder::PassageDates, axis source mcvf-ppchf-letters).
     # - Lect: the code of the registry band the file-name date falls in —
-    #   fro to 1399, frm 1400–1599, fr from 1600 (nabu-lects: fro [842,
-    #   1400], frm [1400, 1600], the ISO/MARC reference bands). The French
-    #   philological convention starts Middle French c. 1330–1350
-    #   (Froissart, the Prise d'Alexandrie and Perceforest are Middle French
-    #   to their editors); the registry's seam governs, and the gap is
-    #   stated, not papered over.
+    #   fro to 1329, frm 1330–1599, fr from 1600 (nabu-lects: fro [842,
+    #   1330], frm [1330, 1600]). The registry's seam follows the French
+    #   philological convention (the Dictionnaire du Moyen Français's
+    #   1330–1500), so Froissart, the Prise d'Alexandrie and the Perceforest
+    #   are Middle French here as they are to their editors. A decade code
+    #   is read at its opening year (133x → 1330).
     # - Kind: the form letter (p prose, r rhymed verse, v "vers assonant",
     #   m mixed) → form_code + form, folded in config/kind_map.yml.
     # - Title / edition / manuscript / notes / words: the sources page's
@@ -166,8 +166,8 @@ module Nabu
         "data/MCVF_1.0_2009" => "the MCVF 1.0 (2009) release — superseded by the revised 2.0",
         "doc/annotation-french" => "the annotation manual — documentation, not corpus text"
       }.freeze
-      # Registry band seams (nabu-lects fro [842, 1400], frm [1400, 1600]).
-      MIDDLE_FRENCH_FROM = 1400
+      # Registry band seams (nabu-lects fro [842, 1330], frm [1330, 1600]).
+      MIDDLE_FRENCH_FROM = 1330
       FRENCH_FROM = 1600
       FIELDS = { "Edition" => "edition", "Date of composition" => "date_composition",
                  "Base manuscript" => "base_manuscript", "Base edition" => "base_edition",

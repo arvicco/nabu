@@ -129,6 +129,23 @@ module Nabu
                  unpaired_lemmas: unpaired_lemmas)
       end
 
+      # The class note's pairing over caller-read lines: +texts+ (content
+      # line strings) against +lines+ (one lemma list per line) → the pairs
+      # in text order, [[text index, lemma index, confirmed?], …]. The Vedic
+      # Prose Corpus (Adapters::VedicProseCorpus) pairs its own files
+      # through it.
+      def pair_lines(texts, lines)
+        bare = texts.map { |text| self.class.bare(text.gsub(CITATION, " ")) }
+        heads = lines.map { |lemmas| self.class.heads(lemmas) }
+        score = ->(i, j) { self.class.read(bare[i], heads[j]) || MIN_SCORE }
+        matches = align(texts.size, lines.size, score)
+        scores = matches.map { |i, j| score.call(i, j) }
+        matches.each_with_index.map do |(i, j), k|
+          near = scores[[k - WINDOW, 0].max..(k + WINDOW)]
+          [i, j, near.sum / near.size >= MIN_SCORE]
+        end
+      end
+
       private
 
       def text_path(stem) = File.join(@dir, TEXT_DIR, "#{stem}.txt")
@@ -145,16 +162,10 @@ module Nabu
 
       # [units, unpaired text lines, unpaired lemma lines] — the class note.
       def pair(texts, lines)
-        bare = texts.map { |text| self.class.bare(text.gsub(CITATION, " ")) }
-        heads = lines.map { |lemmas| self.class.heads(lemmas) }
-        score = ->(i, j) { self.class.read(bare[i], heads[j]) || MIN_SCORE }
-        matches = align(texts.size, lines.size, score)
-        scores = matches.map { |i, j| score.call(i, j) }
-        units = matches.each_with_index.map do |(i, j), k|
-          near = scores[[k - WINDOW, 0].max..(k + WINDOW)]
-          Unit.new(text: texts[i], lemmas: lines[j], confirmed: near.sum / near.size >= MIN_SCORE)
+        units = pair_lines(texts, lines).map do |i, j, confirmed|
+          Unit.new(text: texts[i], lemmas: lines[j], confirmed: confirmed)
         end
-        [units, texts.size - matches.size, lines.size - matches.size]
+        [units, texts.size - units.size, lines.size - units.size]
       end
 
       # The best [[text index, lemma index], …] alignment. Cells are (i, d):

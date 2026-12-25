@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: indic
   origin: hand-tuned
-  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gretil-lemmas gu-wikisource kannada-texts madurai mahan-kosh mitra-parallel mw nabu-data osbct pali-canon-lemmas paramara prakrit-lexicons prakrit-texts pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex te-wikisource tipitaka-lk ud vcp vedaweb wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
+  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gretil-lemmas gu-wikisource kannada-texts madurai mahan-kosh mitra-parallel mw nabu-data osbct pali-canon-lemmas paramara prakrit-lexicons prakrit-texts pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex te-wikisource tipitaka-lk ud vcp vedaweb vedic-prose-corpus wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
 ---
 
 # The Indologist — the `indic` desk
@@ -64,6 +64,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `ud` | Universal Dependencies treebanks | nc |
 | `vcp` | Tārānātha Tarkavācaspati — Vācaspatyam (Cologne CDSL) | nc |
 | `vedaweb` | VedaWeb — the Rigveda with the University of Zurich morphological annotation (Cologne Center for eHumanities) | attribution |
+| `vedic-prose-corpus` | Vedic Prose Corpus — Hellwig, Sellmer and Amano, with automatic lemmas | nc |
 | `wiktionary-dv` | Wiktionary Dhivehi — kaikki.org machine-readable extract | attribution |
 | `wiktionary-kn` | Wiktionary Kannada — kaikki.org machine-readable extract | attribution |
 | `wiktionary-ml` | Wiktionary Malayalam — kaikki.org machine-readable extract | attribution |

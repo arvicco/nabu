@@ -71,6 +71,19 @@ class TitusOldChurchSlavonicTest < Minitest::Test
     assert(documents.values.all? { |d| d.language == "chu" })
   end
 
+  # The edition id rides metadata, projects as the edition facet, and the
+  # titus-ocs-edition rule puts the Prague leaves on the Czech recension the
+  # registry names them the witness of; the Kiev Folia stay bare chu.
+  def test_the_prague_edition_stages_onto_the_czech_recension
+    assert_equal "praglist", documents.fetch("praglist.pragl001").metadata["edition"]
+    map = Nabu::FacetMap.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "facet_map.yml"))
+    assert_equal({ "edition" => "edition" }, map.fields_for("titus-old-church-slavonic"))
+    rule = Nabu::LectRules.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_facet_rules.yml"))
+                          .find("titus-ocs-edition")
+    assert_equal [%w[titus-old-church-slavonic], "chu", "edition"], [rule.sources, rule.code, rule.facet]
+    assert_equal({ "praglist" => "chu/cze" }, rule.map)
+  end
+
   def test_the_kiev_line_keeps_its_cyrillic_text_and_glagolitic_rendering
     first = passage("#{URN}:kievfol.kievf001:Fol.Kiev._1_b_1")
     assert_equal "ВЪ И҃В ДЬНЬ КЛІМЕНТА", first.text

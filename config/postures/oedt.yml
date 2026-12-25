@@ -1,0 +1,10 @@
+sources:
+  oedt:
+    # kind: config/kind_map.yml folds the nine text divisions (metadata work).
+    lect: {posture: identity, note: "ang IS Old English — all nine texts, West Saxon prose
+        (upstream states no dialect or period per text)"}
+    dating: {posture: undatable, note: "upstream carries no date of composition or copying;
+        the Chronicle's sentence ids hold the annal year (ASCA.YEAR0721…) — the year an entry
+        narrates, not when it was written — kept in the citation, never a timeline claim"}
+    places: {posture: unplaced, note: "no place of origin anywhere upstream"}
+    script: {posture: implied, note: "Latin script, upstream's own spelling with ð/þ/æ/ǣ"}

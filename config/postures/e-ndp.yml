@@ -1,0 +1,18 @@
+sources:
+  e-ndp:
+    # kind: machine-postured — kind_map.yml's source_kind administrative/register
+    # (every document is a register of the chapter's sessions).
+    lect: {posture: dates, note: "every register stored lat, staged by its date onto lat:med by
+        the date band (1326-1504). Declared coarse: the record says more than 98% of the
+        registers is Latin, the rest French in formulae, notes and comments, rarely whole
+        blocks; the French lines are not told apart upstream"}
+    dating: {posture: dated, note: "25 of 25: each register's span from the project's volume
+        table (the e-NDP HTR repository README: LL 105 1326-1352 … LL 126 1493-1497);
+        LL 127-128, absent from that table, 1497-1504 — from LL 126's end to the series end
+        the record states (its pages date sessions of 1501-1503). :structured, no class"}
+    places: {posture: named, note: "25 of 25: the registers of the chapter of Notre-Dame of
+        Paris, kept by its notary at the cathedral → orig_place Paris; the Archives nationales
+        ride repository/holding_place — metadata only"}
+    script: {posture: implied, note: "Latin script in late medieval cursive (the record: 'a
+        Cursive script (ca. late XIIIe - XVIe)', at least 18 hands), transcribed by hand with
+        abbreviations resolved, consonantal i/u as j/v, cancelled words between $ signs"}

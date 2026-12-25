@@ -1,0 +1,75 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: neopunic-jongeling
+# adapter_test is null: the Libya, Algeria and Tunisia pages are trims.
+adapter_test: null
+retrieved: "2026-12-25"
+files:
+  - path: tree/texts/malta/malta.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/nptxts/malta.html
+    whole: true
+    trim: none
+  - path: tree/bib/malta/maltabib.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/nptxts/maltabib.html
+    whole: true
+    trim: none
+  - path: tree/texts/wales/wales.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/nptxts/wales.html
+    whole: true
+    trim: none
+  - path: tree/bib/wales/walesbib.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/nptxts/walesbib.html
+    whole: true
+    trim: none
+  - path: tree/texts/libya/libya.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/nptxts/libya.html
+    whole: false
+    trim: whole call blocks of eleven texts (README), head and tail verbatim
+  - path: tree/bib/libya/libyabib.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/nptxts/libyabib.html
+    whole: false
+    trim: the entries of the same texts
+  - path: tree/texts/alger/alger.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/nptxts/alger.html
+    whole: false
+    trim: whole call blocks of six texts (README), head and tail verbatim
+  - path: tree/bib/alger/algerbib.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/nptxts/algerbib.html
+    whole: false
+    trim: the entries of three of those texts
+  - path: tree/texts/tunisia/tunisia.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/nptxts/tunisia.html
+    whole: false
+    trim: whole call blocks of nine texts (README), head and tail verbatim
+  - path: tree/bib/tunisia/tunisiabib.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/nptxts/tunisiabib.html
+    whole: false
+    trim: the entries of the same texts
+  - path: tree/comment/KefBeziounN2/KefBeziounN2.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/comment/KefBeziounN2.html
+    whole: true
+    trim: none
+  - path: tree/comment/HoltN1/HoltN1.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/comment/HoltN1.html
+    whole: true
+    trim: none
+  - path: tree/other/maltapic.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/nptxts/maltapic.html
+    whole: true
+    trim: none
+  - path: tree/other/maltapl.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/nptxts/maltapl.html
+    whole: true
+    trim: none
+  - path: tree/other/concord.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/nptxts/concordances/concord.html
+    whole: true
+    trim: none
+  - path: tree/other/coinsframes.html
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/coins/coinsframes.html
+    whole: true
+    trim: none
+  - path: tree/other/MaltaN4.GIF
+    url: https://www.punic.co.uk/phoenician/neopunic-inscr/line-drawings/MaltaN4.GIF
+    whole: true
+    trim: none

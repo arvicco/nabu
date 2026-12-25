@@ -293,14 +293,52 @@ anchors:
 
   fro:
     name: Old French
-    band: [842, 1400]
-    band_note: "ISO 639-2/MARC reference name (842–ca. 1400)"
+    band: [842, 1330]
+    band_note: "from the Strasbourg Oaths (842) to the opening of Middle
+                French about 1330, the seam of French historical
+                linguistics: the Dictionnaire du Moyen Français
+                (ATILF) takes 1330–1500 as its period;
+                Marchello-Nizia, La langue française aux XIVe et XVe
+                siècles (1979; 2nd ed. 1997) and Zink, Le moyen
+                français (XIVe et XVe siècles) (1990) open Middle French
+                with the 14th c.; Guiraud (Le moyen français, 1972)
+                finds Old French usage still at half in the early 14th
+                c.; the general accounts put the change at the
+                mid-14th c. (about 1340 in fr.wikipedia 'Moyen
+                français', the mid-14th c. in en.wikipedia 'Old
+                French', both read 2026-12-25). Moved 2026-12-25 from
+                the ISO 639-2/MARC reference name's ca. 1400, which no
+                periodization of the language itself uses; the ISO
+                reference dates (842–ca. 1400) remain the code's own
+                gloss. Approximate: a text of the 1330s–1350s sits in
+                the transition and a consumer may decide it from its
+                own evidence"
     parent: roa
 
   frm:
     name: Middle French
-    band: [1400, 1600]
-    band_note: "ISO 639-2/MARC reference name"
+    band: [1330, 1600]
+    band_note: "opens at the fro seam (about 1330; see there); the
+                close keeps the ISO 639-2/MARC reference name's 1600,
+                the seam fr:cls shares — the DMF's own close at 1500
+                and the 'français préclassique' of the 16th c. stay
+                prose (fr:cls's band_note)"
+    note: "the French of the 14th and 15th c. (with the 16th c. on the
+           ISO reading): the loss of the two-case declension, the
+           fixing of subject–verb–object order and of the subject
+           pronoun, the reduction of hiatus and of the diphthongs, and
+           a Latin-calqued learned vocabulary — the language of
+           Machaut, Froissart, Christine de Pizan, Chartier, Villon and
+           Commynes and of the royal chancery, which writes French
+           increasingly after 1350 (Marchello-Nizia 1979/1997; Zink
+           1990; Buridant, Grammaire nouvelle de l'ancien français,
+           2000, on the Old French side). The seam moved from 1400 to
+           1330 on 2026-12-25, so date-staged texts of 1330–1400 —
+           Froissart's chronicles, Machaut's Prise d'Alexandrie, the
+           Perceforest — file here rather than under fro. Corpus: the
+           held Old and Middle French text bases and the parsed corpora
+           of historical French (MCVF and the Penn Parsed Corpus of
+           Historical French), staged by date"
     parent: fro
 
   fr:
@@ -1123,6 +1161,43 @@ anchors:
     band: [1050, 1500]
     band_note: "ISO 639-2/MARC reference name (ca. 1050–1500)"
     parent: goh
+    varieties:
+      bair: {name: Bavarian (Bavarian-Austrian), kind: dialect,
+             note: "Upper German, the south-east: the Middle High German
+                    of the duchies of Bavaria and Austria, the Tyrol,
+                    Carinthia and Styria — the continuation of the
+                    Old High German Bavarian of goh/bair (the same tag),
+                    whose monasteries (Regensburg, Freising, Tegernsee,
+                    Salzburg) and later the Vienna and Munich
+                    chanceries carry it. Classification and diagnostics
+                    from the grammars (Paul, Mittelhochdeutsche
+                    Grammatik, 25th ed. by Klein, Solms and Wegera,
+                    2007, the dialect survey of the introduction;
+                    Reiffenstein, 'Bairisch' in the HSK
+                    Sprachgeschichte, 2nd ed., vol. 3, 2003; Wiesinger's
+                    dialect classification): the New High German
+                    diphthongization (î, û, iu > ei, au, eu) appearing
+                    first here, in Bavarian-Austrian documents of the
+                    12th c., and spreading north and west from it; ai
+                    spellings for MHG ei; p for b and kch / ch for k in
+                    initial position; the unrounding of ü, ö. A
+                    dialect, not a stage: it runs across the whole MHG
+                    period and on into Early New High German (de/bair).
+                    Witnesses: the Kaiserchronik (Regensburg, c. 1150),
+                    the Vorau and Millstatt manuscripts' early poetry,
+                    the Nibelungenlied and Kudrun of the Danube
+                    country (c. 1200), Wernher der Gartenære's Meier
+                    Helmbrecht, the sermons of Berthold of Regensburg,
+                    the Bavarian charters of the Corpus der
+                    altdeutschen Originalurkunden (to 1300). ISO 639-3
+                    bar and Glottolog bava1246 name the modern Bavarian
+                    dialect group; neither names a medieval stage, so
+                    no codemap row folds bar here (modern Bavarian text
+                    keeps its own code). Corpus: the Bavarian
+                    manuscripts of a set of medieval handwritten
+                    transcriptions (TranscriboQuest 2025, vernacular
+                    religious manuscripts before 1500), which could
+                    ride only bare de or de:early before this node"}
 
   de:
     name: German
@@ -1147,6 +1222,31 @@ anchors:
                    1650 and so carried no stage at all; the 1652–1702
                    Grand Tour travel journals band here too"}
     varieties:
+      bair: {name: Bavarian (East Upper German), kind: dialect,
+             note: "the Bavarian-Austrian written German of the Early
+                    New High German period, the continuation of
+                    gmh/bair (the same tag; see its note): the chancery
+                    and print language of the south-east — the Vienna
+                    imperial chancery under Maximilian I, the Munich
+                    and Landshut ducal chanceries, the Ingolstadt,
+                    Munich and Vienna presses — and the 'gemeines
+                    Deutsch' of the Upper German printers that rivalled
+                    the East Middle German of Luther's Bible until the
+                    18th c. (Ebert, Reichmann, Solms and Wegera,
+                    Frühneuhochdeutsche Grammatik, 1993, on the
+                    ostoberdeutsch landscape; Reiffenstein 2003, as on
+                    gmh/bair). Witnesses: the Bavarian chancery
+                    records, Aventinus's Bayerische Chronik (1526–33),
+                    Johann Eck's Ingolstadt Bible (1537), the Bavarian
+                    and Austrian sermon and devotional manuscripts of
+                    the 14th–15th c. Composes with the stage:
+                    de:early/bair for a dated witness of 1350–1650, the
+                    overlap of that band with gmh's ISO 1500 close
+                    decided by the consumer's evidence (both nodes carry
+                    the variety). Modern Bavarian (ISO bar, Glottolog
+                    bava1246) keeps its own code; no codemap row. The
+                    Bavarian manuscripts of TranscriboQuest 2025 (see
+                    gmh/bair) are its first consumer"}
       balt: {name: Baltic German, kind: dialect, wikt: de-bal,
              note: "Baltendeutsch, Baltisches Deutsch: the German of the
                     German-speaking population of the Baltic provinces —
@@ -1799,7 +1899,62 @@ anchors:
       lit: {name: Literary Chinese (wenyan), kind: register, iso: lzh,
             note: "a written register spanning stages, used for roughly two
                    millennia; compose a stage per document where datable
-                   (e.g. zho:mid/lit)"}
+                   (e.g. zho:mid/lit). Its regional written traditions
+                   outside China take the recension kind beside it —
+                   zho/kanbun for Japan; Korean hanmun and Vietnamese
+                   Hán văn stay on this register until a consumer
+                   separates them"}
+      kanbun: {name: Literary Chinese of Japan (kanbun), kind: recension,
+            note: "漢文 kanbun: Literary Chinese as written in Japan — the
+                   Japanese regional written tradition of the lit
+                   register, the Church Slavonic recension shape (a
+                   regional written tradition, orthogonal to time). One
+                   variety slot per lect, so zho/kanbun ENTAILS the
+                   Literary Chinese register; it does not compose with
+                   /lit. Descent and use: Chinese writing reached Japan
+                   through Paekche scribes from the 5th c. (the
+                   Inariyama sword inscription, 471 by its cyclical
+                   year, Chinese text with Japanese names); from the
+                   7th c. kanbun is the language of the state — the
+                   ritsuryō codes (Taihō 701, Yōrō 718) and their
+                   procedures (kyaku and shiki, the Engishiki last and
+                   fullest), the Nihon shoki (720) and the Six National
+                   Histories, Buddhist commentary, and the court's
+                   Chinese verse (Kaifūsō, 751) — and it remains the
+                   learned and official written language to the Meiji
+                   era. Two strands are distinguished in the
+                   scholarship: junkanbun ('pure' kanbun, written to
+                   Chinese grammar) and hentai kanbun (variant kanbun,
+                   kirokutai — Japanese word order, honorifics and
+                   Japanese words in Chinese characters, the courtiers'
+                   diaries such as the Midō kanpakuki and later the
+                   Azuma kagami); both fold here, the split stays
+                   prose. Kanbun was read in Japanese through the
+                   kundoku tradition (kunten — kaeriten reading marks,
+                   okurigana, wokototen — glossed from the 9th c.); the
+                   kundoku rendering is JAPANESE (jpn, ojp), not this
+                   variety, and text written wholly in the
+                   senmyōgaki or kana-mixed style (the norito of the
+                   Engishiki's book 8, the imperial edicts) is Japanese
+                   too, a per-passage fact a consumer records. Stage
+                   composition follows the lit rule (the Engishiki of
+                   927 reads zho:mid/kanbun by the band), and a
+                   consumer may keep the bare variety where the Chinese
+                   ladder says nothing about a Japanese text's language
+                   state. No ISO 639 code beyond lzh, no Glottocode, no
+                   Wiktionary code found (read 2026-12-25). Sources: Kin
+                   Bunkyō, Literary Sinitic and East Asia: A Cultural
+                   Sphere of Vernacular Reading (tr. Ross King, Brill
+                   2021); Kornicki, Languages, Scripts, and Chinese
+                   Texts in East Asia (Oxford 2018); Frellesvig, A
+                   History of the Japanese Language (Cambridge 2010) on
+                   hentai kanbun and kundoku; Lurie, Realms of Literacy
+                   (Harvard 2011); Seeley, A History of Writing in Japan
+                   (Brill 1991). Corpus: the critical text of the
+                   Engishiki (National Museum of Japanese History,
+                   2026; 20 of the 50 books, the code of procedures
+                   commissioned 905, presented 927, promulgated 967),
+                   held on zho/lit until this node"}
 
   # ── Tibetan (the accidentally clean ISO case) ──────────────────────────────
 
@@ -2817,9 +2972,10 @@ anchors:
            member a consumer distinguishes. 2026-10-27: pmh (Māhārāṣṭrī)
            and psu (Śaurasenī) join it, with Wiktionary's etymology-only
            pra-mah / pra-sau / pra-ard codes aliased onto the three
-           members in the codemap. pgd (Gāndhārī) stays unminted — no
-           consumer holds a Gāndhārī text; the collective stays the
-           claim for everything a source does not distinguish"
+           members in the codemap. pgd (Gāndhārī) stayed unminted while
+           no consumer held a Gāndhārī form; minted 2026-12-25 below. The
+           collective stays the claim for everything a source does not
+           distinguish"
     stages:
       aso: {name: Ashokan Prakrit, band: [-268, -232], ord: 10,
             band_note: "Ashoka's regnal span by the conventional
@@ -2912,11 +3068,61 @@ anchors:
            Prakrit passages of the held Sanskrit plays ride their files'
            san claim upstream"
 
+  pgd:
+    name: Gāndhārī
+    parent: pra
+    glottocode: gand1259
+    band: [-250, 400]
+    band_note: "the written record, approximate: the north-western
+                Aśokan rock edicts in Kharoṣṭhī (Shāhbāzgaṛhī and
+                Mānsehrā, mid-3rd c. BCE), its forerunner, open it; the
+                Kharoṣṭhī documents of Niya and Loulan in the Shanshan
+                kingdom (3rd–4th c. CE) close it. The Buddhist
+                manuscripts fall in the 1st c. BCE–3rd c. CE"
+    note: "ISO 639-3 pgd (individual, historical; code created
+           2015-01-12, read on iso639-3.sil.org 2026-12-25); Wiktionary
+           pgd (family inc-mid, ancestor Ashokan Prakrit — the
+           registry's pra:aso stage, kept prose: that stage is a
+           multi-dialect corpus, not one lineage; the edge is the
+           collective, as for pka, pmh and psu); Glottolog gand1259,
+           under Middle Indo-Aryan (read 2026-12-25). The Middle Indo-Aryan language
+           of Gandhāra — the Peshawar valley, Swat and Taxila, with
+           Bactria and the Kushan realm beyond — and of the Buddhist
+           mission to Central Asia, written in Kharoṣṭhī (ISO 15924
+           Khar), the right-to-left script of the north-west; the name
+           is H. W. Bailey's (1946). North-western traits set it apart
+           from the other Prakrits: the three sibilants kept (ś, ṣ,
+           s), clusters with r kept or metathesized (priya- for Pali
+           piya-, dhrama- for dharma-),
+           intervocalic stops spirantized rather than lost, and an
+           orthography that under-writes length and gemination.
+           Attestation: inscriptions (reliquary and donative, 3rd c.
+           BCE–4th c. CE); the Gāndhārī Dharmapada of Khotan (Brough,
+           The Gāndhārī Dharmapada, 1962); since 1994 the birch-bark
+           scrolls of the British Library, Senior, Bajaur, Schøyen and
+           Library of Congress collections (1st–3rd c. CE), the oldest
+           Buddhist and the oldest Indian manuscripts known (Salomon,
+           Ancient Buddhist Scrolls from Gandhāra, 1999; the Gandhāran
+           Buddhist Texts series, 2000–); and the administrative
+           documents of Niya (Burrow, The Language of the Kharoṣṭhi
+           Documents from Chinese Turkestan, 1937). Reference works:
+           Baums and Glass, A Dictionary of Gāndhārī and the Catalog of
+           Gāndhārī Texts (gandhari.org); Salomon, The Buddhist
+           Literature of Ancient Gandhāra (2018). Gāndhārī texts stand
+           behind several of the first Chinese Buddhist translations
+           (Brough 1965; Boucher, 'Gāndhārī and the Early Chinese
+           Buddhist Translations Reconsidered', JAOS 1998), which is
+           how the library first meets it. Corpus: the Gāndhārī source
+           words of the Late Han transcription dataset (Baley 2025;
+           235 forms beside the Chinese transcriptions of An Shigao,
+           Kang Mengxiang and Lokakṣema), carried in its entry bodies
+           until this node"
+
   # ── Iranian and Armenian (the ISO-parentage wave) ──────────────────────────
 
   ave:
     name: Avestan
-    parent: iir:pro
+    parent: ira:pro
     stages:
       old: {name: Old Avestan, band: [-1500, -900], ord: 10,
             band_note: "the Gathic corpus (the Gāthās + Yasna Haptaŋhāiti);
@@ -2931,7 +3137,7 @@ anchors:
     name: Old Persian
     band: [-600, -400]
     band_note: "ISO 639-2/MARC reference name (ca. 600–400 BCE)"
-    parent: iir:pro
+    parent: ira:pro
 
   pal:
     name: Middle Persian (Pahlavi)
@@ -2980,7 +3186,7 @@ anchors:
 
   xpr:
     name: Parthian
-    parent: iir:pro
+    parent: ira:pro
     band: [-250, 250]
     band_note: "the Arsacid attestation core, approximate — ostraca and
                 inscriptions from the 3rd c. BCE (Nisa) through the
@@ -2988,14 +3194,15 @@ anchors:
                 corpus carries the language to ~the 9th c. in Turfan
                 copies"
     note: "Northwestern Middle Iranian, pal's northwestern counterpart —
-           parented to iir:pro like peo (no Proto-Iranian node is
-           minted; the NW/SW split stays this note). First consuming
+           parented to ira:pro like peo (the Northwestern/Southwestern
+           split stays this note; re-parented 2026-12-25 from iir:pro,
+           set before the Iranian family node existed). First consuming
            document: the ŠKZ trilingual's Parthian version (word-
            aligned with pal and grc)"
 
   kho:
     name: Khotanese
-    parent: iir:pro
+    parent: ira:pro
     band: [400, 1000]
     band_note: "the Khotan and Dunhuang document horizon, approximate —
                 Old Khotanese (Book of Zambasta era) through Late
@@ -3008,7 +3215,7 @@ anchors:
 
   xtq:
     name: Tumshuqese
-    parent: iir:pro
+    parent: ira:pro
     band: [600, 800]
     band_note: "the Tumshuq and Maralbashi manuscript horizon,
                 approximate — the Karmavācanā and jātaka fragments'
@@ -3027,7 +3234,7 @@ anchors:
 
   sog:
     name: Sogdian
-    parent: iir:pro
+    parent: ira:pro
     band: [300, 1000]
     band_note: "the Ancient Letters (early 4th c.) through the Mugh
                 archive and the Turfan/Dunhuang religious corpora,
@@ -3040,7 +3247,7 @@ anchors:
 
   xbc:
     name: Bactrian
-    parent: iir:pro
+    parent: ira:pro
     band: [100, 850]
     band_note: "the Kushan inscriptions (Rabatak) through the Islamic-era
                 economic documents, approximate"
@@ -3051,7 +3258,7 @@ anchors:
 
   xco:
     name: Chorasmian
-    parent: iir:pro
+    parent: ira:pro
     glottocode: khwa1238
     band: [-100, 1400]
     band_note: "the full attestation arc, approximate: coin legends
@@ -3061,7 +3268,8 @@ anchors:
                 qunyas, 12th–13th c., in copies to the 14th) at the
                 other — two thin clusters, not a continuum"
     note: "Eastern Middle Iranian of Khwarazm, beside sog/kho/xbc
-           (same iir:pro parent discipline). The early corpus is
+           (the same ira:pro parent; the Eastern Iranian intermediate
+           stays prose). The early corpus is
            epigraphic-documentary in an Aramaic-derived script; the
            late corpus is Arabic-script glosses preserved inside
            Arabic works (Henning; MacKenzie; Humbach in CLI). 233
@@ -3386,7 +3594,8 @@ anchors:
            (rus, srp, bul; cro for the glagolitic Croatian tradition).
            Macedonian (Ohrid) and Moldo-Wallachian recensions are
            recognized in the literature and deliberately unminted until
-           a consumer holds them. Recorded future rules (censused
+           a consumer holds them; the Czech recension (cze) was minted
+           2026-12-25 for the Prague Fragments. Recorded future rules (censused
            2026-10-10, not forced): the consuming library's
            bg-wikisource charters carry the wiki's own recension
            grouping — 10 Serbian (Dušan, Milutin, Vukašin, Vuk Branković)
@@ -3444,6 +3653,43 @@ anchors:
                    c. 1230), Zograf and Mrachka (Ivan Alexander, 1340s),
                    Brashov (Ivan Sratsimir), Rila (Ivan Shishman, 1378).
                    Corpus: bg-wikisource's six Bulgarian-group charters"}
+      cze: {name: Czech (Bohemian) recension, kind: recension,
+            note: "Church Slavonic as written in Přemyslid Bohemia, the
+                   continuation in the West Slavic lands of the
+                   Cyrillo-Methodian Moravian mission after the
+                   expulsion of Methodius's disciples (885–886): a
+                   Slavonic liturgy and literature in Glagolitic beside
+                   the Latin rite through the 10th–11th c., its last
+                   centre the Sázava monastery (founded c. 1032 under
+                   St Prokop; the Slavonic monks expelled for good in
+                   1096–97). Features: the West Slavic reflexes c and
+                   z of Proto-Slavic *tj, *dj for canonical št, žd, šč
+                   for *skj, and Czech lexical and morphological traits
+                   in an otherwise canonical norm (Lunt, Old Church
+                   Slavonic Grammar, 7th ed. 2001, on the recensions;
+                   Schenker, The Dawn of Slavic, 1995; Večerka,
+                   Staroslověnština v kontextu slovanských jazyků,
+                   2006). Witnesses: the Prague Glagolitic Fragments —
+                   two parchment leaves of the later 11th c. in the
+                   Library of the Prague Metropolitan Chapter, with
+                   Byzantine-rite hymns (for Good Friday and from the
+                   Oktoechos), published by Höfler and
+                   Šafařík (Glagolitische Fragmente, 1857); and the
+                   Czech-recension works that survive only in later
+                   East Slavic and Croatian copies (the First Slavonic
+                   Legend of St Wenceslas, the Life of St Benedict, the
+                   Homilies of Gregory the Great). The Kiev Folia,
+                   whose c/z are read as Moravian rather than Bohemian
+                   and which the canonical corpus counts, stay on the
+                   bare anchor (see the note above). The tag is cze,
+                   ISO 639-2/B for the Czech community (639-2/T ces),
+                   the bibliographic spelling as cro is beside the
+                   Croatian tradition; no Wiktionary or Glottolog code
+                   names the recension (read 2026-12-25). Dated
+                   witnesses combine both axes (chu:csl/cze). Corpus:
+                   TITUS's diplomatic Prague Fragments (with the Kiev
+                   Folia, from Schaeken's data entry), held on bare chu
+                   until this node"}
 
   orv:
     name: Old East Slavic
@@ -5483,7 +5729,17 @@ anchors:
            ~2nd-1st mill. BCE) and the Old Persian cuneiform inscriptions
            (6th c. BCE); the held corpora reach it through Avestan,
            Middle Persian and the StarLing Iranian comparative material
-           (iran wordlist + iranet etymology shelves)"
+           (iran wordlist + iranet etymology shelves). Members: the Old
+           Iranian ave and peo and the Middle Iranian xpr, kho, xtq,
+           sog, xbc and xco continue ira:pro (the most-specific rule:
+           the reconstruction over the bare family); os hangs from the
+           bare anchor; pal, fa and jpr descend through peo. Corrected
+           2026-12-25: those eight hung from iir:pro, minted before this
+           node, which skipped the Iranian common ancestor. The
+           Western/Eastern division (Schmitt, Compendium Linguarum
+           Iranicarum, 1989; Windfuhr, The Iranian Languages, 2009) and
+           the Northwestern/Southwestern split carry no standard codes
+           and stay prose"
 
   os:
     name: Ossetian
@@ -5771,7 +6027,62 @@ anchors:
            early 7th c. CE (pre-Angkorian) through the Angkorian period,
            ~14th c. The DHARMA Corpus des inscriptions khmeres (the Coedes
            K-numbers) is the corpus; held romanized (okz-Latn), the
-           stones' Khmer script rides the consumer's artifact records"
+           stones' Khmer script rides the consumer's artifact records.
+           Stages (2026-12-25): the field divides the epigraphic record
+           at the foundation of Angkor — Jayavarman II's consecration
+           as cakravartin on Mahendraparvata in 802 (the Sdok Kak Thom
+           stele, K.235, 1052) — into pre-Angkorian and Angkorian Khmer,
+           the split of Jenner's two dictionaries (A Dictionary of
+           Pre-Angkorian Khmer and A Dictionary of Angkorian Khmer,
+           Pacific Linguistics 597–598, 2009) and of his Chrestomathy
+           of Pre-Angkorian Khmer (1980–81). Jenner's caution is
+           recorded: the record is 'Epigraphic Khmer', a documentary
+           idiom of a small lettered élite with a narrow lexicon, so
+           the stages date the inscriptions' language, not the speech
+           of the period. Pou, Dictionnaire vieux khmer–français–anglais
+           (1992; 2nd ed. 2004) spans both; Middle Khmer (xhm) follows"
+    stages:
+      pre: {name: Pre-Angkorian Khmer, band: [611, 802], ord: 10,
+            band_note: "from the earliest dated Khmer inscription,
+                        Angkor Borei K.557/600 (611 CE, Cœdès; Zakharov
+                        2019), to Jayavarman II's consecration in 802,
+                        the conventional opening of the Angkorian
+                        period; undated pre-Angkorian stones are placed
+                        by palaeography (Jenner's Lexicon of the Undated
+                        Inscriptions, 1982)",
+            note: "the Khmer of the inscriptions of Funan's successors
+                   and the Zhenla polities — Īśānapura (Sambor Prei
+                   Kuk), Angkor Borei, the Mekong valley — of the 7th
+                   and 8th c.: temple foundations, the endowment lists
+                   of land, slaves and goods, in an orthography Jenner
+                   finds already worked out in the first dated text,
+                   with Sanskrit beside it in the same stones; the v
+                   for b of Indic practice, consonant doubling after r,
+                   and features of spelling (thve beside tve 'make')
+                   that the Angkorian norm later regularizes. Corpus:
+                   Jenner's Dictionary of Pre-Angkorian Khmer (all
+                   pre-Angkorian inscriptions published to 1966 and
+                   about thirty later; 4,420 entries held), the
+                   pre-Angkorian K-numbers of the DHARMA Khmer corpus"}
+      ang: {name: Angkorian Khmer, band: [802, 1431], ord: 20,
+            band_note: "Jayavarman II's consecration (802) to the
+                        conventional end of the Angkorian period with
+                        the abandonment of Angkor as royal capital
+                        after the Ayutthayan capture (1431); Jenner puts
+                        the close of Old Khmer in the early 15th c. The
+                        Khmer inscriptions thin out through the 14th c.,
+                        so the close is approximate",
+            note: "the Khmer of the Angkorian empire's inscriptions,
+                   9th–14th c. — the Sdok Kak Thom history of the royal
+                   priesthood (1052), the oath of allegiance of
+                   Sūryavarman I's officials (1011) at the royal palace
+                   gate, the land and foundation charters and the
+                   endowment lists of the Yaśodharapura kings: the
+                   largest body of Old Khmer, read
+                   by Cœdès in the Inscriptions du Cambodge (1937–66).
+                   Corpus: Jenner's Dictionary of Angkorian Khmer
+                   (5,011 entries held), the Angkorian K-numbers of the
+                   DHARMA Khmer corpus"}
 
   xhm:
     name: Middle Khmer
@@ -7749,10 +8060,15 @@ anchors:
                    its present form, two of the past tenses still in
                    use (en.wikipedia 'History of the Hungarian
                    language', hu.wikipedia 'A magyar nyelv történeti
-                   korszakai', read 2026-12-23). Corpus to come: the
-                   letters and the Middle Hungarian Bible translations
-                   of the Old Hungarian Corpus; the corpus of private
-                   letters and witness testimony before 1772"}
+                   korszakai', read 2026-12-23). Corpus: two held
+                   collections stage by date onto this rung — the Old
+                   Hungarian Corpus's five New Testament translations
+                   (1536–1626) and its letters dated after 1526, and
+                   the post-Mohács codices of the Hungarian Generative
+                   Diachronic Syntax corpus (envelopes straddling 1526
+                   stay on the bare anchor); to come, the corpus of
+                   private letters and witness testimony before 1772
+                   (2026-12-25)"}
       new: {name: New Hungarian, band: [1772, 1920], ord: 30,
             band_note: "újmagyar: the Enlightenment (1772) to the Treaty
                         of Trianon (1920), the standard handbook

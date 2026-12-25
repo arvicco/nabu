@@ -290,6 +290,10 @@ class CommaTest < Minitest::Test
     assert_equal "lat", ADAPTER.language_for(row.call(["lat"]), [1201, 1300])
     assert_equal "fro", ADAPTER.language_for(row.call(["fre"]), [1301, 1500]), "a straddler rides the ancestor fro"
     assert_equal "frm", ADAPTER.language_for(row.call(["fre"]), [1400, 1600])
+    assert_equal "frm", ADAPTER.language_for(row.call(["fre"]), [1351, 1351]), "after the 1330 seam"
+    assert_equal "frm", ADAPTER.language_for(row.call(["fre"]), [1363, 1581]), "inside frm's [1330, 1600]"
+    assert_equal "fro", ADAPTER.language_for(row.call(["fre"]), [1320, 1350]), "a straddler of 1330 rides fro"
+    assert_equal "fro", ADAPTER.language_for(row.call(["fre"]), [1301, 1330]), "closing at the seam: fro"
     assert_equal "fro", ADAPTER.language_for(row.call(["fre"]), [1250, nil])
     assert_equal "ita", ADAPTER.language_for(row.call(["ita"], "Massively Other"), [1401, 1500])
     assert_equal "frm", ADAPTER.language_for(row.call(%w[fre lat], "Truly French"), [1450, 1460]),

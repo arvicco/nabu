@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: classical
   origin: hand-tuned
-  sources: "abbott-smith aio analecta-hymnica ashli bailly cgpg cllg-freed cllg-sc comma corpus-corporum croala csel damos dbbe dbbe-gold dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius etrulab first1k-greek formulae-open georges glaux glossga glt hypotactic ig-cyprus ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila linear-a-accounting matenagirk mqdq noscemus openmgh papygreek pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla stepbible-lexicons suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
+  sources: "abbott-smith aio analecta-hymnica ashli bailly cgpg cllg-freed cllg-sc comma corpus-corporum corpus-thomisticum croala csel damos dbbe dbbe-gold dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius etrulab first1k-greek formulae-open georges glaux glossga glt htromance-latin hypotactic ig-cyprus ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila linear-a-accounting matenagirk mqdq noscemus openmgh papygreek pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla stepbible-lexicons suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
 ---
 
 # The Classicist — the `classical` desk
@@ -33,6 +33,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `cllg-sc` | CLLG Sources Chrétiennes (Inria) — Greek and Latin patristic editions | attribution |
 | `comma` | CoMMA — HTR of medieval Latin and Old French manuscripts (declared sample) | attribution |
 | `corpus-corporum` | Corpus Córporum — Patrologia Latina (mlat.uzh.ch, Univ. of Zurich) | nc |
+| `corpus-thomisticum` | Corpus Thomisticum — the complete works of Thomas Aquinas (Enrique Alarcón's edition) | research_private |
 | `croala` | Croatiae auctores Latini — CroALa (Jovanović, ed.) | attribution |
 | `csel` | Open Greek and Latin — Corpus Scriptorum Ecclesiasticorum Latinorum (CSEL) | attribution |
 | `damos` | DĀMOS — Database of Mycenaean at Oslo (the Linear B corpus) | nc |
@@ -54,6 +55,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `glaux` | GLAUx — the Greek Language Automated (Keersmaekers) | attribution |
 | `glossga` | Glossarium Græco-Arabicum (BBAW) — the Greek–Arabic translation glossary | attribution |
 | `glt` | GLT — Greek Orthodox Liturgical Texts (glt.goarch.org): the Byzantine service books in Greek | open |
+| `htromance-latin` | HTRomance — medieval Latin manuscript transcriptions, 9th–16th c. | attribution |
 | `hypotactic` | Hypotactic — Greek metrical scansions (D. Chamberlain) | attribution |
 | `ig-cyprus` | IG XV 1,1 — Inscriptiones Cypri syllabicae (BBAW Inscriptiones Graecae digital edition) | attribution |
 | `ircyr` | IRCyr2020 — Inscriptions of Roman Cyrenaica (Reynolds, Roueché, Bodard et al.; King's College London) | attribution |

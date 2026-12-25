@@ -1,8 +1,14 @@
 sources:
   hmml-reading-room:   # P154
     # kind: machine-postured — the hmml-reading-room genre fold in kind_map.yml (open vocabulary).
-    # lect: machine-postured by the ota-Syrc / tr-Syrc rows in lect_overrides.yml (their
-    # comment carries the catalogue's whole lect reading).
+    lect: {posture: codemap, note: "the cataloguer's language is the claim, resolved through the
+        registry's codemap: syc, gez, amh, ara (→ ar), ara-Syrc (→ ara~syrc), ota and tr bare. The
+        Turkish Garshuni items are tagged by the adapter from each part's date against the
+        alphabet law of 1928, as the registry's tr note rules: ota-Syrc (wholly up to 1928) →
+        ota~syrc, tr-Syrc (wholly after) → tr~syrc, the codemap's own rows since 2026-12-25. An
+        item catalogued Syriac whose incipit reads as Garshuni stays syc, declared coarse;
+        Neo-Aramaic, Kurdish Garshuni and the straddling Turkish Garshuni skip by rule, named
+        per document"}
     dating: {posture: dated, note: "registered hmml-reading-room => :structured in
         Store::TimelineBuilder::MetadataDates::SHAPES (pick-time, P154) — the catalogue's own
         envelope as metadata date {not_before, not_after, raw} (min beginDate .. max endDate

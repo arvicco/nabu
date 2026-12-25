@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 414, lect.size,
+    assert_equal 426, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -727,7 +727,18 @@ class PosturesTest < Minitest::Test
                  "celt ADDED — dates (the Irish anchor per header; la/en/fr banded by the dates): 411→412; " \
                  "rhyddiaith ADDED — identity wlm: 412→413; " \
                  "koenigsfelden ADDED — dates (lat staged by each charter's date; the German gmh before 1350, " \
-                 "else de staged onto de:early): 413→414"
+                 "else de staged onto de:early): 413→414; " \
+                 "four HTRomance sets ADDED — dates (htromance-french fro/frm by century, htromance-latin " \
+                 "bare lat, htromance-spain osp/es/ca/an and htromance-italian it/vec per manuscript): 414→418; " \
+                 "my-wikisource ADDED — identity (obr for Pagan/Pinya/Ava, my after): 414→415; " \
+                 "langas ADDED — pending (the Quechua corpus waits on a qwc node; gn and tpn need nothing " \
+                 "new): 414→415; " \
+                 "popolwuj ADDED — identity quc: 414→415; " \
+                 "brinton ADDED — identity (nci, cak, yua, nah per book): 415→416; " \
+                 "neopunic-jongeling ADDED — pending on a Neo-Punic stage under xpu: 414→415; " \
+                 "e-ndp ADDED — dates (bare lat; each register's span → lat:med): 414→415; " \
+                 "castilian-htr ADDED — identity osp: 415→416; " \
+                 "oedt ADDED — identity ang (the Old English treebank): 414→415"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1031,6 +1042,23 @@ class PosturesTest < Minitest::Test
     # rest banded by each header's composition dates): 60→61.
     # rhyddiaith joins identity (wlm, Middle Welsh prose manuscripts): 290→291.
     # koenigsfelden joins dates (lat and de staged by each charter's date; gmh before 1350): 61→62.
-    assert_equal({ "dates" => 62, "codemap" => 60, "identity" => 291, "pending" => 1 }, by_posture)
+    # The 2026-12-25 registry package: engishiki leaves codemap (machine-postured
+    # by its lzh → zho/kanbun override) and titus-old-church-slavonic leaves
+    # identity (the edition rule puts the Prague leaves on chu/cze): identity
+    # 291→290; hmml-reading-room and bl-syriac-manuscripts join codemap once
+    # their Turkish Garshuni overrides retire onto the codemap rows: codemap
+    # 60→59→61.
+    # The four HTRomance sets join dates (each manuscript's century; Spain and
+    # Italy each manuscript's own language): 62→66.
+    # my-wikisource joins identity (obr for Pagan/Pinya/Ava, my after, by period): 291→292.
+    # langas joins pending (the Quechua corpus waits on a qwc node; its
+    # Guaraní and Tupi records claim existing anchors): pending 1→2.
+    # popolwuj joins identity (quc, the K'iche' text): 291→292.
+    # brinton joins identity (nci, cak, yua, nah by book): 292→293.
+    # neopunic-jongeling joins pending on a Neo-Punic stage under xpu: 1→2.
+    # e-ndp joins dates (bare lat staged by each register's span): 62→63.
+    # castilian-htr joins identity (osp, Old Castilian manuscripts and an incunable): 291→292.
+    # oedt joins identity (ang, the Old English dependency treebank): 291→292.
+    assert_equal({ "dates" => 67, "codemap" => 61, "identity" => 295, "pending" => 3 }, by_posture)
   end
 end

@@ -1,0 +1,22 @@
+#Text:Pañcaviṃśabrāhmaṇa
+#Edition:Caland
+#Data entry:M. Kümmel, A. Griffiths, M. Kobayashi
+
+
+
+10.4.5	gāyatrīṃ vā etāṃ jyotiḥpakṣām āsate yad etaṃ dvādaśāham aṣṭau madhya ukthā agniṣṭomāv abhito māsā svargṃ lokam etyājarasaṃ brahmādyam annam atti dīpyamānaḥ
+10.4.6	triṣpurastād rathantaraṃ upayanti tryāvṛd vai vāk sarvām eva vācam avarudhya sarvam annādyaṃ dvādaśāhaṃ tanvate
+10.4.7	jāmi vā etad yajñe kriyata ity āhur yat triṣpurastād rathantaram upayantīti saubharam ukthānāṃ brahmasāma bhavati tenaiva tad ajāmi
+10.4.8	pratnavatyaḥ prāyaṇīyasyāhnaḥ pratipado bhavanti teno eva tad ajāmi
+10.4.9	trir vevopariṣṭād rathantaram upayanti trāvṛd vai vāk sarvām eva vācam avarudhya sarvam annādyaṃ dvādaśāhād uttiṣṭhanti
+10.5.1	trayo vā ete trirātrā yad eṣa dvādaśāho gāytramukhaḥ prathamo gāyatramadhyo dvitīyo gāyatrottamas tṛtīyaḥ
+10.5.2	yasmād gāyatramukhaḥ prathamas tasmād ūrdhvo 'gnir dīdāya yasmād gāyatramadhyo dvitīyas tasmāt tiryaṅ vāyuḥ pavate
+<PB 10.5.3>	
+<PB 10.5.4>	
+10.5.5	tejasā vā ete prayanti tejo madhye dadhati tejo 'bhyudyanti jyotiṣā vā ete prayanti jyotir madhye dadhati jyotir abhyudyanti cakṣuṣā vā ete prayanti cakṣur madhye dadhati cakṣur abhyudyanti prāṇena vā ete prayanti prāṇaṃ madhye dadhati prāṇam abhyudyanti ye gāyatryā prayanti gāyatrīṃ madhye dadhati gāyatrim abhyudyanti
+10.5.6	tantraṃ vā etad vitāyate yad eṣa dvādaśāhas tasyetair mayūkhā yad gāyatry asaṃvyāthāya
+10.5.7	girikṣidauccāmanyaveti hovācābhipratārī kākṣaseniḥ kathaṃ dvādaśāha iti yathārān nemiḥ paryety evam enaṃ gāyatrī paryeti avisraṃsāya yathārā nābhau dhṛtā evam asyāṃ dvādaśāho dhṛtaḥ
+10.5.8	anuṣṭubhaṃ vā etām annādyāya vyāvṛjyāsate yad etaṃ dvādaśāham
+10.5.9	aṣṭābhir vā akṣair anuṣṭup prathamaṃ dvādaśāhasyāhar duyacchaty ekādaśabhir dvitīyaṃ dvādaśābhis tṛtīyam
+10.5.10	akṣaraṃ tryakṣaram ucchiṣyate tad evottaraṃ trirātram anuvidadhāti
+10.5.11	chandāṃsy evāsyās tṛtīyaṃ trirātraṃ vahanti

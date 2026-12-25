@@ -1,0 +1,15 @@
+my-wikisource:
+  adapter: Nabu::Adapters::MyWikisource
+  adopted: "2026-12-25"
+  axes: [sea]
+  wired: true   # first sync verified 2026-12-25: 324 documents / 5,456 passages (202 skipped by rule)
+  sync_policy: manual
+  # The Burmese Wikisource through its six historic period categories
+  # (Pagan, Pinya, Ava, Taungoo, Nyaungyan, Konbaung): court and popular
+  # verse (yadu, linka, tedat, lay-chyo, luta, eigyin, pyo, mawgun …),
+  # the painted ink inscriptions of Bagan temples and a few later stone
+  # inscriptions. Census 2026-12-25: 526 main-namespace pages → 325
+  # admitted; the 201 Pagan and Pinya stone inscriptions skip by rule
+  # (held in obi-burmese — the same Ancient Burmese Inscriptions
+  # edition). Lect obr for Pagan, Pinya and Ava, my after; dated by the
+  # period's span or the header's exact year. Texts PD; layer CC BY-SA.

@@ -1,0 +1,19 @@
+<br />
+<b>Deprecated</b>:  Constant PDO::MYSQL_ATTR_INIT_COMMAND is deprecated since 8.5, use Pdo\Mysql::ATTR_INIT_COMMAND instead in <b>/opt/data/webusers/lab0301/lab0301/langas.cnrs.fr/www/script/db_connector.php</b> on line <b>17</b><br />
+<br />
+<b>Deprecated</b>:  nl2br(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/opt/data/webusers/lab0301/lab0301/langas.cnrs.fr/www/script/langasAPI.php</b> on line <b>113</b><br />
+<br />
+<b>Deprecated</b>:  nl2br(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/opt/data/webusers/lab0301/lab0301/langas.cnrs.fr/www/script/langasAPI.php</b> on line <b>119</b><br />
+<br />
+<b>Deprecated</b>:  nl2br(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/opt/data/webusers/lab0301/lab0301/langas.cnrs.fr/www/script/langasAPI.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  nl2br(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/opt/data/webusers/lab0301/lab0301/langas.cnrs.fr/www/script/langasAPI.php</b> on line <b>152</b><br />
+<br />
+<b>Deprecated</b>:  nl2br(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/opt/data/webusers/lab0301/lab0301/langas.cnrs.fr/www/script/langasAPI.php</b> on line <b>160</b><br />
+<br />
+<b>Deprecated</b>:  nl2br(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/opt/data/webusers/lab0301/lab0301/langas.cnrs.fr/www/script/langasAPI.php</b> on line <b>165</b><br />
+<br />
+<b>Deprecated</b>:  nl2br(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/opt/data/webusers/lab0301/lab0301/langas.cnrs.fr/www/script/langasAPI.php</b> on line <b>169</b><br />
+<br />
+<b>Deprecated</b>:  nl2br(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/opt/data/webusers/lab0301/lab0301/langas.cnrs.fr/www/script/langasAPI.php</b> on line <b>173</b><br />
+{"data":[{"fiche_document_id":"96","Ref":"[t__1575_La C]","sp_titre_complet":"","sp_date_ecriture":"1575","su_titre_complet":"","su_langues":"","su_autorite":"","su_presentation_langue":"","su_commentaire":"","sp_titre_court":"La Cosmographie Vniverselle d’Andre Thevet cosmographe dv Roy. Illustree de Diverses figures des chosesplus remarquables vevë par l’Auteur, & incogneuës de noz Anciens & Modernes.","sp_titre_complet":"","sp_titres_volume":"","sp_incipit":"","sp_descriptif":"","sp_description":"","sp_destinaire":"","sp_destination":"","sp_date_ecriture":"1575","sp_lieu_ecriture":"Paris","sp_date_emission":"","sp_lieu_emission":"","sp_date_publication":"","sp_lieu_publication":"","sp_editeur":"","sp_commentaire":"A Paris Chez Pierre l’Huillier, rue S.Jacques, à l’Olivier. 1575. Avec Privilege du Roy. tomo 2,","sp_nom_dedicataire":"","sp_prenom_dedicataire":"","sp_charge_dedicataire":"","sp_lieu":"","sp_date":"","sp_titre":"","sp_objet":"","p_objet":"","p_auteur":"","p_date":"","p_lieu":"","p_langue":"","p_localisation_ouvrage":"","p_commentaire":"","ouv_dim_mm":"","ouv_format":"","ouv_nb_feuillets":"","ouv_nb_pages":"","ouv_type_reliure":"","ouv_docu_rattaches":"","ouv_original":"","ouv_commentaire":"","autres_exemplaires":"","autres_sources":"","desc_reference":"","sl_source_principale":"","sl_autre":"","sl_materiel":"","sl_materiel_label":"","sl_commentaires":"","tl_responsable_paleo":"","tl_date_paleo":"","tl_biblio_paleo":"","tl_commentaire_paleo":"","tl_responsable_translit":"","tl_date_translit":"","tl_biblio_translit":"","tl_commentaire_translit":"","tl_responsable_trans_ori":"","tl_date_trans_ori":"","tl_biblio_trans_ori":"","tl_commentaire_trans_ori":"","tl_responsable_trad_mod":"","tl_date_trad_mod":"","tl_biblio_trad_mod":"","corpus_id":"3","type_document_id":"3","type_document_id_label":"Catéchismes","fiche_auteur_id":"96","chercheur_id":"","old_type_document":"","old_auteur":"","corpus_id":"3","corpus_langue":"tupi"}]}

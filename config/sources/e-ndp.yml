@@ -1,0 +1,23 @@
+e-ndp:
+  adapter: Nabu::Adapters::ENdp
+  adopted: "2026-12-25"
+  # romance: the Latin chapter registers of Paris (the Latin-to-vernacular
+  # continuum; a little French in formulae and notes).
+  axes: [romance]
+  wired: true   # first sync verified 2026-12-25: 25 documents / 33,767 passages
+  # EXPECT (dry parse of the 512 PAGE files read by Range, 2026-12-25): 25
+  # documents (the record's 26 registers less LL 120, of which the deposit
+  # holds no page) / 33,767 passages over 512 pages — the record: 512 pages,
+  # 34,231 lines; 34,231 TextLines in the files, 464 empty; all lat, dated
+  # 1326-1504; skipped by rule desktop.ini (1); 0 unrecognized. Eyeball nabu
+  # show urn:nabu:e-ndp:ll-125, probe nabu search "Lunedi sexta mensis augusti"
+  # (→ …:ll-125:0001-left.r7.l1).
+  sync_policy: manual   # a versioned Zenodo deposit; the directory pin fails loudly on change
+  # The e-NDP project: the chapter registers of Notre-Dame of Paris,
+  # 1326-1504 (Zenodo 7575693, doi:10.5281/zenodo.7575693; Claustre, Smith,
+  # Torres Aguilar et al., LaMOP): 512 pages sampled from the 26 registers
+  # (AN LL 105-128), keyed by hand in eScriptorium in two rounds,
+  # abbreviations resolved. One 914 MB zip read by Range: the 512 PAGE files
+  # at its end in ONE coalesced request (7.3 MB), never the images.
+  # Document = register, passage = line. LICENCE: the record's licence field
+  # cc-by-4.0 → attribution.

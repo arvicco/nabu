@@ -208,10 +208,10 @@ class LectShelfDatesTest < Minitest::Test
     assert_nil staging.lect_id
   end
 
-  # Tie-break: the walk is nearest-first. 1400 sits on the shared edge of
-  # frm [1400, 1600] and fro [842, 1400]; the nearer ancestor wins.
+  # Tie-break: the walk is nearest-first. 1330 sits on the shared edge of
+  # frm [1330, 1600] and fro [842, 1330]; the nearer ancestor wins.
   def test_the_nearest_ancestor_whose_band_contains_the_date_wins
-    edge = shelf("leme-1400", years: %w[1400], language: "fra")
+    edge = shelf("leme-1330", years: %w[1330], language: "fra")
     assert_equal "frm", stagings(fallback_dates).fetch(edge).lect_id
   end
 

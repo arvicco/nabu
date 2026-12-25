@@ -1,0 +1,20 @@
+popolwuj:
+  adapter: Nabu::Adapters::Popolwuj
+  adopted: "2026-12-25"
+  # americas: the first K'iche' text and the first Maya literary text held.
+  axes: [americas]
+  siblings: ["-es"]  # Ximénez's Spanish column beside the K'iche' text, the same paragraph keys
+  wired: true   # first sync verified 2026-12-25: 2 documents / 293 passages
+                 # github.com/Multepal/popolwuj-original (commit b97020ee7ae2). EXPECT 2 documents
+                 # (urn:nabu:popolwuj:ximenez quc + …:ximenez-es spa) / 293 passages (155 K'iche'
+                 # paragraphs + 138 Spanish), 0 errored, 0 skipped; eyeball
+                 # nabu show urn:nabu:popolwuj:ximenez:p02, probe nabu search "vcutunizaxic", then flip.
+  # The Popol Wuj — the K'iche' text of Ximénez's copy (Chichicastenango,
+  # 1701–1703; Newberry Library Ayer MS 1515, vol. 2, ff. 1r–56v) and his
+  # Spanish column, in the diplomatic TEI of the Multepal project
+  # (University of Virginia). Document = column, passage = paragraph keyed
+  # by the encoders' xml:id (Spanish by corresp), hyphenated line ends
+  # joined, struck text and marginalia out, abbreviations as written.
+  # LICENSE MIT ("Copyright (c) 2018 Multepal") → attribution. Dated to the
+  # composition, c. 1554–1558 (class composition). Language quc.
+  sync_policy: manual

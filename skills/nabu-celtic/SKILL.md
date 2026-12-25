@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: celtic
   origin: generated
-  sources: "br-wikisource corph cy-wikisource early-irish-glossaries en-wikisource-macbain fr-wikisource-catholicon gpc gutorglyn kw-wikisource lexlep lexlep-words llyfr-ancr manx-texts ogham pomic riig stgall-priscian transcriboquest-2025 ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-cy wiktionary-ga wiktionary-gd wiktionary-gv wiktionary-kw wiktionary-recon wurzburg-glosses"
+  sources: "br-wikisource celt corph cy-wikisource early-irish-glossaries en-wikisource-macbain fr-wikisource-catholicon gpc gutorglyn kw-wikisource lexlep lexlep-words llyfr-ancr manx-texts ogham pomic riig stgall-priscian transcriboquest-2025 ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-cy wiktionary-ga wiktionary-gd wiktionary-gv wiktionary-kw wiktionary-recon wurzburg-glosses"
 ---
 
 # The Celticist — the `celtic` desk
@@ -24,6 +24,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | Source | Upstream | License class |
 | --- | --- | --- |
 | `br-wikisource` | Breton Wikisource — the dated 19th-century cone (prints to 1900: Buez ar Saent · Luzel · Barzaz Breiz) | attribution |
+| `celt` | CELT — Corpus of Electronic Texts (University College Cork), the texts composed before 1700 | research_private |
 | `corph` | CorPH — Corpus PalaeoHibernicum (ChronHib, Maynooth) | attribution |
 | `cy-wikisource` | Welsh Wikisource — the early-modern cone (Salesbury 1547 · the 1588 and 1620 Bibles · pre-1800 prints · Cyfres y Fil) | attribution |
 | `early-irish-glossaries` | Early Irish Glossaries Database — XML archive (Russell, Moran, Arbuthnot; Zenodo 8262354) | attribution |

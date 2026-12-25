@@ -1,0 +1,28 @@
+vedic-prose-corpus:
+  adapter: Nabu::Adapters::VedicProseCorpus
+  adopted: "2026-12-25"
+  axes: [indic]
+  siblings: ["-en", "-en-[a-z]+"]  # text slugs are apgs/pb/kauss-darila/gautdhs-parisista-2 …,
+                                   # none ending in -en or -en-<word>; show --parallel pairs
+                                   # <id> ↔ <id>-en (the -mt renderings) and <id>-en-<translator>
+                                   # (Caland, Keith, Oldenberg) by identical citation suffixes.
+  translations: true  # 57 line-aligned English renderings keyed by the text's own citations
+                      # (49 labelled "mt" + 8 named: Caland ×5, Keith, Oldenberg ×2); the three
+                      # commentary renderings are keyed by mūla line and skip by rule.
+  wired: true   # first sync verified 2026-12-25: 115 documents / 411,325 passages
+                # renderings) / 223,397 san passages, 221,314 of them with lemmas
+                # (1,785,525 silver lemma tokens), plus the English passages.
+  # Oliver Hellwig's Vedic Prose Corpus (github.com/OliverHellwig/sanskrit, corpus/VPC; with
+  # Sven Sellmer and Kyoko Amano): 58 texts — Brāhmaṇas, the prose Saṃhitās, Āraṇyakas, the
+  # Śrauta-, Gṛhya-, Dharma- and Śulbasūtras, the Maitri Upaniṣad, seven sūtra commentaries —
+  # one sentence per line under the corpus's citation ids, each line's lemmas by "a fast
+  # lemmatizer trained with a mix of DCS and non-standard data" (no accuracy stated) →
+  # lemma_tier: silver. 49 texts are also held (another edition, gold lemmas) in dcs: each
+  # names its twin in metadata dcs_twin. Licence: none stated for corpus/ — the repository's
+  # one licence line, dcs/data/readme.md, "The data of the DCS and any data in child
+  # directories are licensed under the Creative Common BY 4.0 (CC BY 4.0) license.", covers
+  # dcs/data only → classed as GRETIL: nc. Fetch: a sparse cone of the same repository
+  # (corpus/VPC + corpus/readme.md, about 79 MB) — canonical/gretil-lemmas holds the GRETIL
+  # cone only.
+  sync_policy: manual
+  lemma_tier: silver

@@ -268,6 +268,124 @@ tbody tr:nth-child(even) {
   background: var(--zebra);
 }
 
+/* ---- Home: the three doors ---- */
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.door {
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  border-radius: 3px;
+  padding: 0.2rem 0.9rem 0.4rem;
+  background: var(--aside-bg);
+  font-size: 0.95rem;
+}
+
+.door-title {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+/* ---- Rendered sample results ---- */
+
+.command-line {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.result {
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.6rem 1rem;
+  margin: 0.75rem 0 1.5rem;
+}
+
+.result .urn, .result .meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.result .label {
+  display: inline-block;
+  font-size: 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0 0.35em;
+  color: var(--muted);
+}
+
+.result mark {
+  background: none;
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.result ol.hits {
+  padding-left: 1.4rem;
+}
+
+.result ol.hits li {
+  margin-bottom: 0.7rem;
+}
+
+.result .text {
+  font-size: 1.1rem;
+}
+
+.result .passage {
+  font-size: 1.25rem;
+  margin: 0.3rem 0 0.6rem;
+}
+
+.result dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.15rem 0.9rem;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.result dt {
+  color: var(--muted);
+}
+
+.result dd {
+  margin: 0;
+}
+
+.result .result-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.result .kwic-wrap {
+  overflow-x: auto;
+}
+
+.result table.kwic {
+  margin: 0.5rem 0;
+}
+
+.result table.kwic td {
+  padding: 0.25rem 0.4rem;
+}
+
+.result table.kwic td.left {
+  text-align: right;
+}
+
+.result table.kwic td.key {
+  color: var(--accent-dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 /* ---- Footer ---- */
 
 .site-footer {
@@ -285,4 +403,7 @@ tbody tr:nth-child(even) {
   .site-nav ul { gap: 0.2rem 0.9rem; }
   table { font-size: 0.8rem; }
   th, td { padding: 0.3rem 0.4rem; }
+  .doors { grid-template-columns: 1fr; }
+  .result dl { grid-template-columns: 1fr; }
+  .result dt { margin-top: 0.3rem; }
 }

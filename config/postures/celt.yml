@@ -3,11 +3,13 @@ sources:
     # kind machine-postured — kind_map.yml facet keyword (the header's textClass terms).
     lect: {posture: dates, note: "Irish is written onto the registry's own anchors at parse time from
         each header's langUsage line for ga ('The text is in Middle Irish.' → mga; Old → sga;
-        Early Modern / Classical Modern → ghc); a line naming several stages, or none, takes the
+        Early Modern / Classical Modern / '(Early) Modern' → ghc); a line naming several stages, or none, takes the
         stage whose band holds the composition envelope's midpoint. Latin stays bare la (→ lat),
         English is enm before 1500 and en after, French xno when the header says Anglo-Norman,
         else fro/frm by date: the date-band inference stages lat and en from each header's
-        composition dates. The editors' English (subtitles, supplied titles) inside a text in
+        composition dates (lect infer-dates, run by every rebuild; a sync alone leaves them
+        bare). Old Irish stays the bare sga: the registry's one sga stage is Archaic Irish
+        (600–700), and CELT's Old Irish texts sit in the classical 8th–9th c. or straddle it. The editors' English (subtitles, supplied titles) inside a text in
         another language is en"}
     dating: {posture: dated, note: "each header's creation statement, class composition: its
         <dateRange from/to> (min–max over several), else its <date> (@value or the year, a decade

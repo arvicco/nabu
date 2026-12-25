@@ -82,6 +82,12 @@ module Nabu
   #     (the documents' Pahlavi transliteration beside the transcription the
   #     passage carries, line for line — the passage's own language; the
   #     four fixture documents, pre-crawl, not in the totals below)
+  #   langas                pre-crawl            transliteration
+  #     (the editors' normalised transliteration beside the paleographic
+  #     transcription the passage carries, segment for segment — the
+  #     passage's own language; where a record has no paleography the
+  #     transliteration is the text and no layer rides; pre-crawl, not in
+  #     the totals below)
   #   kytexts               2,849 / 2,849        cyrillic
   #     (each Kolyma Yukaghir sentence in the Cyrillic orthography beside
   #     the Latin transcription the passage carries — the passage's own
@@ -251,6 +257,7 @@ module Nabu
       "dfhg" => [Spec.new(key: "witness", fold: :generic), Spec.new(key: "commentary", fold: :generic)],
       "ocp" => [Spec.new(key: "variants", field: "text")],
       "openampd" => [Spec.new(key: "transliteration")],
+      "langas" => [Spec.new(key: "transliteration")],
       "kytexts" => [Spec.new(key: "cyrillic")],
       "skvr" => [Spec.new(key: "notes")],
       "erab" => [Spec.new(key: "normalized"), Spec.new(key: "notes", fold: "et")],

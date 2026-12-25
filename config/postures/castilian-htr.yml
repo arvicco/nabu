@@ -1,0 +1,19 @@
+sources:
+  castilian-htr:
+    # kind: machine-postured — kind_map.yml folds each document's work (metadata
+    # "works", the data paper's titles).
+    lect: {posture: identity, note: "osp — Old Castilian throughout, the code as the claim: the
+        Regimiento's eleven 15th-c. witnesses (the incunable of 1494 among them) and twenty
+        out-of-domain books of 1300-1500; the paper calls them all Castilian. Declared coarse:
+        the Liber regum, of Navarro-Aragonese origin, rides osp as the paper files it"}
+    dating: {posture: dated, note: "31 of 31: the data paper — 'All manuscripts are known to have
+        been produced in the 15th century. The incunabula was printed in 1494' → each in-domain
+        manuscript 1401-1500, the incunable 1494; each out-of-domain text its Table 7 date (a
+        year 1325, 1446, 1447, 1467, 1472; a span 1300-1310, 1401-1450, 1460-1480; or '14th
+        cent.' / '15th cent.'). :structured, no class"}
+    places: {posture: unplaced, note: "no origin is stated in the paper or the record; the holding
+        library of each witness and text (footnote 11, Table 7) rides shelfmark/repository/
+        holding_place — metadata only, never a place claim"}
+    script: {posture: implied, note: "Latin script: gothic textualis (A, L, S, U), hybrida (B, G,
+        J, M), cursive (Q, R) and the incunable's type 97G, after the paper; transcribed
+        allographetically by hand — allographs kept (ꝺ, ꝛ, ɼ, ſ, ʒ), abbreviations not expanded"}

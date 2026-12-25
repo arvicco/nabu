@@ -59,6 +59,17 @@ class LlmsTxtTest < Minitest::Test
     end
   end
 
+  # One landing page for AI use, one for citing: the agent flow and the
+  # indexes point there, not at the long Tools page.
+  def test_points_agents_at_the_assistant_and_cite_pages
+    text = render
+    flow = text[/^## Agent flow$(.*?)^## /m, 1]
+    assert_includes flow, "](#{BASE}/mcp/)"
+    assert_includes flow, "](#{BASE}/cite/)"
+    assert_includes text, "- [Assistant](#{BASE}/mcp/)"
+    assert_includes text, "- [Cite and reuse](#{BASE}/cite/)"
+  end
+
   def test_every_link_is_absolute
     links = render.scan(/\]\(([^)]+)\)/).flatten
     refute_empty links

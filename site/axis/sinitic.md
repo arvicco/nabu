@@ -33,7 +33,7 @@ A source wears every desk it serves — these 35 answer this desk. Holdings are 
 | `hdic` | dictionary | attribution | wired · manual | 96,414 entries |
 | `kanripo` | texts | attribution | wired · manual | 5,126 docs / 4,572,314 passages |
 | `kr-gaiji` | feature module | attribution | wired · manual | rare-glyph map for the Kanripo texts |
-| `late-han-transcriptions` | dictionary | attribution | wired · manual | 409 entries |
+| `late-han-transcriptions` | dictionary | attribution | wired · manual | 644 entries |
 | `lzh-collection` | texts | open | wired · manual | 20 docs / 42,303 passages |
 | `menggu-ziyun` | dictionary | attribution | wired · manual | 9,446 entries |
 | `mitra-parallel` | texts | nc | wired · frozen | 16,172 docs / 3,381,310 passages |
@@ -59,7 +59,7 @@ A source wears every desk it serves — these 35 answer this desk. Holdings are 
 | `zhangrgyalrong` | dictionary | nc | wired · manual | 122 entries |
 | `zhongyuan` | dictionary | open | wired · manual | 5,877 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `zho` 543,722 · `lzh` 99,801 · `ltc` 58,680 · `vi` 52,107 · `och` 38,234 · `jpn` 32,608 · `cmn` 7,387 · `pli` 7,289 · `sit` 7,048 · `xct` 5,985 … and 7 more (`nabu axis sinitic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `zho` 543,722 · `lzh` 99,801 · `ltc` 58,680 · `vi` 52,107 · `och` 38,234 · `jpn` 32,608 · `cmn` 7,387 · `pli` 7,289 · `sit` 7,048 · `xct` 5,985 … and 8 more (`nabu axis sinitic` lists all).
 
 **Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 25 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 54 more (`nabu axis sinitic` lists all).
 

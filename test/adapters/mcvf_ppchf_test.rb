@@ -113,12 +113,12 @@ class McvfPpchfTest < Minitest::Test
 
   def test_language_follows_the_registry_bands_of_the_file_name_date
     assert_equal "fro", document(LEGER).language
-    assert_equal "fro", document(FROISSART).language, "1369 sits inside fro's band (842–1400)"
+    assert_equal "frm", document(FROISSART).language, "1369 sits inside frm's band (1330–1600)"
     assert_equal "frm", document(CNNA).language
-    assert_equal "frm", document(VALOIS).language, "158x: 1580–1589, inside frm (1400–1600)"
+    assert_equal "frm", document(VALOIS).language, "158x: 1580–1589, inside frm (1330–1600)"
     assert_equal "frm", document(BAYART).language, "1527"
-    assert_equal "fro", Nabu::Adapters::McvfPpchf.language_for(1399)
-    assert_equal "frm", Nabu::Adapters::McvfPpchf.language_for(1400)
+    assert_equal "fro", Nabu::Adapters::McvfPpchf.language_for(1329)
+    assert_equal "frm", Nabu::Adapters::McvfPpchf.language_for(1330), "the registry's Old/Middle French seam"
     assert_equal "fr", Nabu::Adapters::McvfPpchf.language_for(1600)
   end
 

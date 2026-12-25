@@ -51,6 +51,20 @@ module Nabu
   # connect/read timeouts on the connection; and a bounded retry of a
   # transport failure or 5xx, after which Error names the URL and the byte
   # range.
+  #
+  # == Coalescing (opt-in, coalesce: true)
+  #
+  # A deposit whose kept members lie back to back (the e-NDP registers' 512
+  # PAGE files at the end of a 914 MB zip) is read one Range request per
+  # RUN of adjacent kept members instead of one per member: a run grows
+  # while the next kept member's local header begins exactly where the
+  # previous member's span ends (so no excluded byte is ever requested)
+  # and while the run's span stays within coalesce_max_bytes.
+  #
+  # == Pacing (opt-in, pace_seconds:)
+  #
+  # A host that answers a burst of requests as unusual traffic (Zenodo)
+  # gets at least pace_seconds between the starts of two reads.
   class ZipRangeFetch
     class Error < Nabu::Error; end
 
@@ -69,6 +83,8 @@ module Nabu
     REDIRECT_REUSE_SECONDS = 30
     # A progress line every this many members.
     PROGRESS_EVERY = 25
+    # The most bytes one coalesced Range read may span.
+    COALESCE_MAX_BYTES = 32 * 1024 * 1024
     # Statuses handed back by RedirectFollow rather than raised there (429
     # stays with RedirectFollow's Retry-After back-off).
     ANSWERED = ([200, 206] + (400..599).to_a - [429]).freeze
@@ -106,7 +122,8 @@ module Nabu
     end
 
     def initialize(url:, dir:, attic_dir:, select:, http: self.class.default_http, progress: nil,
-                   progress_every: PROGRESS_EVERY, sleeper: SLEEPER, clock: CLOCK)
+                   progress_every: PROGRESS_EVERY, sleeper: SLEEPER, clock: CLOCK,
+                   coalesce: false, coalesce_max_bytes: COALESCE_MAX_BYTES, pace_seconds: 0)
       @url = url
       @dir = dir
       @attic_dir = attic_dir
@@ -116,6 +133,10 @@ module Nabu
       @progress_every = progress_every
       @sleeper = sleeper
       @clock = clock
+      @coalesce = coalesce
+      @coalesce_max_bytes = coalesce_max_bytes
+      @pace_seconds = pace_seconds
+      @last_request_at = nil
       @resolved = nil
       @kept = {}
       @doomed = []
@@ -228,15 +249,50 @@ module Nabu
 
     def read_members(chosen, spans)
       bytes = 0
-      chosen.each_with_index do |(rel, entry), index|
-        @kept[rel] = extract(entry, spans[entry.local_header_offset])
-        bytes += entry.compressed_size
-        done = index + 1
-        next unless (done % @progress_every).zero? || done == chosen.size
+      done = 0
+      runs(chosen, spans).each do |run|
+        block = run_block(run, spans)
+        run.each do |rel, entry|
+          @kept[rel] = extract(entry, spans[entry.local_header_offset], block: block)
+          bytes += entry.compressed_size
+          done += 1
+          next unless (done % @progress_every).zero? || done == chosen.size
 
-        @progress&.call(format("%<url>s: %<done>d/%<total>d members read (%<mb>.1f MB)\n",
-                               url: @url, done: done, total: chosen.size, mb: bytes / 1_000_000.0))
+          @progress&.call(format("%<url>s: %<done>d/%<total>d members read (%<mb>.1f MB)\n",
+                                 url: @url, done: done, total: chosen.size, mb: bytes / 1_000_000.0))
+        end
       end
+    end
+
+    # The kept members grouped for reading: one member per group, or — when
+    # coalescing — each run of kept members that lie back to back in the
+    # archive (one member's span ends where the next one's local header
+    # begins, so no excluded byte lies between), cut at the byte cap.
+    def runs(chosen, spans)
+      return chosen.map { |member| [member] } unless @coalesce
+
+      chosen.sort_by { |_rel, entry| entry.local_header_offset }.each_with_object([]) do |member, groups|
+        run = groups.last
+        if run && joins?(run, member.last, spans)
+          run << member
+        else
+          groups << [member]
+        end
+      end
+    end
+
+    def joins?(run, entry, spans)
+      offset = entry.local_header_offset
+      spans[run.last.last.local_header_offset] + 1 == offset &&
+        spans[offset] - run.first.last.local_header_offset + 1 <= @coalesce_max_bytes
+    end
+
+    # One Range read of a run of two or more members: [first offset, bytes].
+    def run_block(run, spans)
+      return nil if run.size < 2
+
+      first = run.first.last.local_header_offset
+      [first, ranged(first, spans[run.last.last.local_header_offset]).first]
     end
 
     # {local header offset => last byte of that member}: a member's bytes
@@ -247,11 +303,11 @@ module Nabu
       starts.each_with_index.to_h { |start, i| [start, (starts[i + 1] || @cd_offset) - 1] }
     end
 
-    def extract(entry, last)
+    def extract(entry, last, block: nil)
       raise Error, "#{@url}: #{entry.name} is encrypted" if entry.flags.anybits?(1)
 
       kind = METHODS[entry.compression] or raise Error, "#{@url}: #{entry.name} uses method #{entry.compression}"
-      data = member_data(entry, last)
+      data = member_data(entry, last, block)
       bytes = kind == :deflate ? Zlib::Inflate.new(-Zlib::MAX_WBITS).inflate(data) : data
       raise Error, "#{@url}: #{entry.name} fails its CRC-32" unless Zlib.crc32(bytes) == entry.crc32
 
@@ -260,12 +316,13 @@ module Nabu
       raise Error, "#{@url}: #{entry.name} does not inflate (#{e.message})"
     end
 
-    # The member's compressed bytes: one read of its span, a second only
-    # when the span is too short for the local header's own lengths.
-    def member_data(entry, last)
+    # The member's compressed bytes: one read of its span (or its slice of
+    # a coalesced run's block), a second only when the span is too short
+    # for the local header's own lengths.
+    def member_data(entry, last, block = nil)
       first = entry.local_header_offset
       last = first + 29 if last.nil? || last < first + 29
-      blob, = ranged(first, last)
+      blob = block ? block.last.byteslice(first - block.first, last - first + 1).to_s : ranged(first, last).first
       raise Error, "#{@url}: bad local header for #{entry.name}" unless blob.byteslice(0, 4) == LOCAL_SIGNATURE
 
       nlen, xlen = blob.byteslice(26, 4).unpack("vv")
@@ -279,6 +336,7 @@ module Nabu
     # Bytes first..last of the archive: bounded retries of a transport
     # failure or 5xx; the error names the URL and the range.
     def ranged(first, last)
+      pace!
       span = "bytes=#{first}-#{last}"
       attempt = 1
       begin
@@ -291,6 +349,17 @@ module Nabu
         retry
       end
       [response.body.to_s.b, response.headers]
+    end
+
+    # At least pace_seconds between the starts of two reads (off at 0).
+    def pace!
+      return unless @pace_seconds.positive?
+
+      if @last_request_at
+        wait = @pace_seconds - (@clock.call - @last_request_at)
+        @sleeper.call(wait) if wait.positive?
+      end
+      @last_request_at = @clock.call
     end
 
     # One Range answer that is a 206 — through the fresh redirect target

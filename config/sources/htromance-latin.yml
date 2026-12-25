@@ -1,0 +1,19 @@
+htromance-latin:   # 02-sources row 735
+  adapter: Nabu::Adapters::HtromanceLatin
+  adopted: "2026-12-25"
+  axes: [classical, romance]   # Latin manuscripts: the continuum's Latin side (the corpus-thomisticum precedent)
+  wired: true   # first sync verified 2026-12-25: 27 documents / 8,812 passages
+  # EXPECT (dry parse of the full tree at main, 2026-12-25): 27 documents
+  # (the README table's folders) / 8812 passages over 140 pages — the
+  # repository's htr-united.yml says 9008 lines; 196 are empty and mint
+  # nothing; 3 pages skipped by rule (layout-only ALTO, every line empty), 0 unrecognized. Sparse clone 11 MB. Eyeball nabu show
+  # urn:nabu:htromance-latin:bnf-lat-9768, probe nabu search "Supplico te dĩ sacerdos. ut de his omnib"
+  # (→ …:bnf-lat-13388:btv1b105423611-f20.l2).
+  sync_policy: manual   # a training set, revised in releases
+  # HTRomance (github.com/HTRomance-Project/medieval-latin): hand-keyed, graphemic
+  # transcriptions (abbreviations kept) of Latin manuscripts, 9th–16th c., about ten columns per
+  # manuscript, aligned to the page images in eScriptorium. A sparse git
+  # clone of README.md (its corpus table is the manuscript table) and
+  # data/*/*.xml (ALTO v4) without the images and the CI's .chocomufin.xml
+  # copies. Document = manuscript, passage = line (<page>.l<n>).
+  # LICENCE: the repository's htr-united.yml "CC-BY 4.0" → attribution.

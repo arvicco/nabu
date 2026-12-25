@@ -419,6 +419,27 @@ rules:
       "black yv": "san:ved"
       "white yv": "san:ved"
 
+  # The Vedic Prose Corpus's own section folders (the genre facet): the
+  # readme defines the corpus as "the collection of post-Saṃhitā texts that
+  # discuss the performance and significance of Vedic sacrifice" — every
+  # text of the seven Vedic sections IS Vedic Sanskrit. The two commentary
+  # sections (Gṛhya and Śrauta commentaries: Dārila, Keśava, Devapāla,
+  # Dhanvin, Bhavatrāta, Agnisvāmin, Varadattasuta — classical authors)
+  # are deliberately unmapped and stay bare san.
+  - id: vpc-section
+    tier: certain
+    sources: [vedic-prose-corpus]
+    code: san
+    facet: genre
+    map:
+      "Aranyaka texts": "san:ved"
+      "Brahmana texts": "san:ved"
+      "Dharmasutra texts": "san:ved"
+      "Grhya texts": "san:ved"
+      "Srauta texts": "san:ved"
+      "Sulba texts": "san:ved"
+      "Upanisad texts": "san:ved"
+
   # ── D59-b (2026-08-06): the Sefaria Aramaic split by subshelf. The 215
   # arc docs divide cleanly: the Talmud side (six sedarim + the minor
   # tractates, 162 docs) is Jewish Literary/Babylonian Aramaic → arc:mid;
@@ -612,6 +633,22 @@ rules:
     map:
       "bulgarian": "chu:csl/bul"
       "serbian": "chu:csl/srp"
+
+  # ── TITUS Old Church Slavonic (2026-12-25): the edition facet (TITUS's own
+  # edition id, projected by config/facet_map.yml) puts the Prague Fragments
+  # (praglist, 2 leaves) on chu/cze, the Czech (Bohemian) recension the
+  # registry minted naming exactly these leaves as its witness. The Kiev
+  # Folia (kievfol, 7 leaves) are not mapped: the registry's chu note counts
+  # them in the canonical corpus, so they stay on the bare anchor. The
+  # recension is not dated in the headers, so the bare variety, not
+  # chu:csl/cze. Tier certain: the edition is the node's named witness.
+  - id: titus-ocs-edition
+    tier: certain
+    sources: [titus-old-church-slavonic]
+    code: chu
+    facet: edition
+    map:
+      "praglist": "chu/cze"
 
   # ── SCAT (2026-10-20): the release catalog's century → the Church
   # Slavonic stage of the saints' lives. The 16th- and 17th-century texts
@@ -1281,7 +1318,7 @@ dictionary_date_bands:
   # (1611) and Solleysel (1696), 24,543 entries, stage fr:cls
   # [1600, 1789]; the four pre-1600 French shelves (Caxton 1480, Barclay
   # 1521, L. H. 1571, Hollyband 1593 — 35,267 entries) fall below fr:cls's
-  # floor and reach fr's parent frm [1400, 1600] by the fallback. lat
+  # floor and reach fr's parent frm [1330, 1600] by the fallback. lat
   # stays OUT deliberately: a Latin dictionary's headwords are the
   # language DESCRIBED, often classical — the compiler's year dates his
   # English glosses, so Thomas Thomas's classical Latin must never become

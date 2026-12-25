@@ -1040,13 +1040,18 @@ class CLITest < Minitest::Test
   # file carrying it) must never stand unglossed on a count surface.
   # The shipped menota row retired 2026-11-02 (the adapter corrects the
   # raw code at parse), so the case is staged in the test's own copy of
-  # the overrides file — the gloss is the feature under test.
+  # the overrides file — the gloss is the feature under test. The row goes
+  # in at the head of the sources: map, never at the file's end: the file
+  # carries more than one top-level grain (shelves: follows sources:), so
+  # an appended row would land in whichever map happens to come last.
   def test_language_card_glosses_a_per_source_override_reading
     with_lect_ladder_corpus do |config, db|
       db.disconnect
-      File.open(config.lect_overrides_path, "a") do |file|
-        file.puts("  menota:\n    onw: { lect: \"no:old\", tier: certain }")
-      end
+      overrides = File.read(config.lect_overrides_path)
+      row = "  menota:\n    onw: { lect: \"no:old\", tier: certain }\n"
+      staged = overrides.sub(/^sources:\n/) { "sources:\n#{row}" }
+      refute_equal overrides, staged, "the overrides file opens a sources: map"
+      File.write(config.lect_overrides_path, staged)
       with_config(config) do
         out, _err, status = run_cli(%w[language onw])
         assert_nil status, "an override-glossed code is never an unknown-code miss"

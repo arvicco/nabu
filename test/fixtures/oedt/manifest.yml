@@ -1,0 +1,29 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Most entries are documented trims of files in the dataset repository (a
+# fresh fetch returns the FULL file), so adapter_test stays null.
+source: oedt
+adapter_test:
+retrieved: 2026-12-25
+files:
+  - path: tree/README.md
+    url: https://huggingface.co/datasets/Nerthus-Project/UD_Old_English-OEDT/resolve/f7009986fcc648502acba49955c621546edb1db8/README.md
+    whole: true
+    trim: none
+  - path: tree/ang_oedt-ud-train.csv
+    url: https://huggingface.co/datasets/Nerthus-Project/UD_Old_English-OEDT/resolve/f7009986fcc648502acba49955c621546edb1db8/ang_oedt-ud-train.csv
+    whole: false
+    trim: 6 of 1,179 sentence blocks (the first three, OROS.001.002.001, both OROS.001.029.001), bytes verbatim
+  - path: tree/ang_oedt-ud-dev.csv
+    url: https://huggingface.co/datasets/Nerthus-Project/UD_Old_English-OEDT/resolve/f7009986fcc648502acba49955c621546edb1db8/ang_oedt-ud-dev.csv
+    whole: false
+    trim: 6 of 699 sentence blocks (the first two, the first LAWSAF, both MARK.006.045.001, the first MART), bytes verbatim
+  - path: tree/ang_oedt-ud-test.csv
+    url: https://huggingface.co/datasets/Nerthus-Project/UD_Old_English-OEDT/resolve/f7009986fcc648502acba49955c621546edb1db8/ang_oedt-ud-test.csv
+    whole: false
+    trim: 5 of 929 sentence blocks (the first two, the first BOET and ASCE, the doubled-prefix BERU.002.009.004), bytes verbatim
+  - path: tree/ang_oedt-ud-train.txt
+    url: https://huggingface.co/datasets/Nerthus-Project/UD_Old_English-OEDT/resolve/f7009986fcc648502acba49955c621546edb1db8/ang_oedt-ud-train.txt
+    whole: false
+    trim: the first 3 lines — the rejected plain-text specimen

@@ -26,7 +26,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 81 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 82 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
 |---|---|---|---|---|
@@ -75,6 +75,7 @@ A source wears every desk it serves — these 81 answer this desk. Holdings are 
 | `mhdbdb` | texts | nc | wired · manual | 658 docs / 1,500,502 passages |
 | `nb-no` | texts | open | wired · manual | 9 docs / 3,940 passages |
 | `nysvenska` | texts | attribution | wired · manual | 59 docs / 222,049 passages |
+| `oedt` | texts | attribution | wired · manual | 9 docs / 2,813 passages |
 | `oic-htr` | texts | attribution | wired · frozen | 373 docs / 25,792 passages |
 | `pceec2` | treebank | nc | wired · manual | 4,969 docs / 105,382 passages |
 | `pcmep` | treebank | research_private | wired · manual | 57 docs / 21,693 passages |
@@ -114,7 +115,7 @@ A source wears every desk it serves — these 81 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `en` 605,341 · `ang` 180,048 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 59 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `en` 605,341 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 59 more (`nabu axis germanic` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
 

@@ -1,11 +1,10 @@
 sources:
   engishiki:
     # kind: machine-postured — config/kind_map.yml source_kind legal/law.
-    lect: {posture: codemap, note: "lzh → zho/lit: the critical text is kanbun, Literary Chinese as the Heian
-        court wrote it (the register the hanmun and kanripo shelves ride). The registry has no node for
-        Literary Chinese written in Japan, nor a stage to compose with it — named, not minted. The -ja
-        translation is Modern Japanese (bare jpn: a translation carries no date to stage by), the -en
-        translation English"}
+    # lect: machine-postured — the lzh → zho/kanbun row in config/lect_overrides.yml (the
+    # critical text is kanbun, Literary Chinese as the Heian court wrote it, the registry
+    # variety's own named consumer). The -ja translation is Modern Japanese (bare jpn: a
+    # translation carries no date to stage by), the -en translation English.
     dating: {posture: dated, note: "each book of the critical text by the compilation, 905–927 (ordered in
         Engi 5, presented in Enchō 5 by Fujiwara no Tadahira), class composition — the code as a made
         work, not each article's older law; the promulgation of 967 is noted in the raw. Translations

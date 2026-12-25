@@ -3,10 +3,10 @@ sources:
     # kind machine-postured — the titus-old-church-slavonic fold in kind_map.yml over
     # the page's edition (the Kiev Missal → ritual/liturgy, the Prague hymns →
     # hymn-prayer/hymn).
-    lect: {posture: identity, note: "chu — the bare anchor, whose registry note names the
-        canonical corpus including the Kiev Missal; the Prague Fragments' Czech-recension
-        features would want a Czech-recension variety of chu the registry has not
-        minted — declared coarse, named for the next lect-scope review"}
+    # lect: machine-postured — the titus-ocs-edition rule in config/lect_facet_rules.yml puts
+    # the Prague Fragments (edition praglist) on chu/cze, the Czech recension whose registry
+    # note names them; the Kiev Folia stay on the bare chu anchor, whose note names the
+    # canonical corpus including the Kiev Missal.
     dating: {posture: undatable, note: "the headers state only the facsimile editions'
         years (Grunskij 1905, Vondrák 1904, Lysaght 1982) and the data-entry dates, never a
         manuscript date; the leaves' 10th/11th-century datings are scholarship, not a

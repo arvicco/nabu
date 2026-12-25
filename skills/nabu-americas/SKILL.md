@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: americas
   origin: generated
-  sources: "guaman-poma kaufman-pmed northperulex ticha ud wiktionary-arn wiktionary-hai wiktionary-nci wiktionary-tpw"
+  sources: "brinton guaman-poma kaufman-pmed langas northperulex popolwuj ticha ud wiktionary-arn wiktionary-hai wiktionary-nci wiktionary-tpw"
 ---
 
 # The Americanist — the `americas` desk
@@ -23,9 +23,12 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 <!-- nabu:skill-sources:begin — generated from config/sources/ by `rake skills:scaffold`; edit outside this block -->
 | Source | Upstream | License class |
 | --- | --- | --- |
+| `brinton` | Brinton's Library of Aboriginal American Literature — Nahuatl, Kaqchikel and Yucatec Maya texts | open |
 | `guaman-poma` | Guaman Poma, Nueva corónica y buen gobierno (Royal Danish Library digital edition) | open |
 | `kaufman-pmed` | A Preliminary Mayan Etymological Dictionary (Kaufman with Justeson 2003; lexibank/kaufmanpmed CLDF) | attribution |
+| `langas` | LANGAS — Lenguas generales de América del Sur: colonial Quechua, Guaraní and Tupi (CNRS) | nc |
 | `northperulex` | NorthPeruLex — lexical data for the languages of northern Peru (lexibank/northperulex CLDF v1.1) | attribution |
+| `popolwuj` | Popol Wuj — the K'iche' text and Ximénez's Spanish (Multepal TEI of Newberry Ayer MS 1515) | attribution |
 | `ticha` | Ticha — colonial Valley Zapotec texts in TEI (Haverford College) | attribution |
 | `ud` | Universal Dependencies treebanks | nc |
 | `wiktionary-arn` | Wiktionary Mapudungun — kaikki.org machine-readable extract | attribution |
