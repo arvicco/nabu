@@ -254,11 +254,9 @@ lookup, the etymology walk, intertext — to clients such as Claude Code
 and Claude Desktop. The surface is structurally read-only (the SQLite
 engine itself is opened read-only), and every passage in every response
 carries its URN, language, and license class, so an assistant can quote
-and cite but never alter or launder a text. The tools, and a demo
-server to try in one command, are on the
-[MCP page]({{ '/mcp/' | relative_url }}); the registration recipes for
-your own library are in
-[docs/mcp.md](https://github.com/arvicco/nabu/blob/main/docs/mcp.md).
+and cite but never alter or launder a text. What an assistant can
+answer, a demo server to try in one command, and connecting your own
+library are on the [Assistant page]({{ '/mcp/' | relative_url }}).
 
 ### Which content is excluded from AI serving, and why?
 
@@ -268,7 +266,7 @@ withholds them — because material held under scholarly-use or
 no-derivatives grants (the Freising Manuscripts edition, for instance)
 should not surface casually in a conversation. A caller who understands
 and will honor the terms can opt in per call. The tools are listed on
-the [MCP page]({{ '/mcp/' | relative_url }}), and the stance is
+the [Assistant page]({{ '/mcp/' | relative_url }}), and the stance is
 specified in
 [docs/mcp.md](https://github.com/arvicco/nabu/blob/main/docs/mcp.md);
 the classes themselves are explained on
@@ -301,28 +299,16 @@ shape; the house rules are in
 
 ### How do I cite Nabu?
 
-The repository carries citation metadata in
-[CITATION.cff](https://github.com/arvicco/nabu/blob/main/CITATION.cff),
-and versioned releases begin with v1.0.0 (July 2026) — cite the tagged
-version you used, or the site and repository with your access date:
-*Nabu: a local library of the ancient world*,
-https://arvicco.github.io/nabu (repository:
-[github.com/arvicco/nabu](https://github.com/arvicco/nabu)), adding the
-version tag or commit hash where precision matters. Each release carries a
-version DOI on Zenodo, and the concept DOI
-[10.5281/zenodo.21361956](https://doi.org/10.5281/zenodo.21361956) always
-resolves to the latest release (v{{ site.data.mcp.version }} at the
-last refresh of this site; v1.0.0
-is [10.5281/zenodo.21361957](https://doi.org/10.5281/zenodo.21361957)).
-Texts you quote *from* the library should be
-cited to their upstream editions, which every passage's URN and license
-label identify — see
-[Sources]({{ '/sources/' | relative_url }}). `nabu cite URN` prints that
-citation for any passage or document: the author and title, the source
-with its own licence wording and credit line, the upstream revision, a
-hash of the text and the library state it came from, as plain text,
-BibTeX or CSL-JSON (see
-[Tools]({{ '/tools/' | relative_url }}#reading-and-citing)).
+By its concept DOI,
+[{{ site.concept_doi }}](https://doi.org/{{ site.concept_doi }}), which
+always resolves to the latest release, or by the release you used; the
+repository's
+[CITATION.cff](https://github.com/arvicco/nabu/blob/main/CITATION.cff)
+carries the metadata. Texts quoted *from* the library are cited to their
+upstream editions, and `nabu cite URN` prints that citation for any
+passage or document. How to cite the library, a source and a passage, and
+what each licence class lets a reader do with a text, is on
+[Cite and reuse]({{ '/cite/' | relative_url }}).
 
 ### Who maintains it?
 

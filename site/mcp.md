@@ -1,61 +1,61 @@
 ---
-title: MCP — ask your model
+title: Assistant
 permalink: /mcp/
 description: >-
-  Run the Nabu demo MCP server in one command or one click — Docker,
-  Claude Code, VS Code, Cursor, Docker's MCP Toolkit, or a hosted
-  deploy — over a baked open slice of the library.
+  What an AI assistant can answer from the Nabu library, the demo server in
+  one command or one click, connecting your own full library, and the
+  published skill.
 ---
 
 {% assign mcp = site.data.mcp %}
-Nabu's MCP server is read-only: a model can search, read, align, and look
-things up in the library, quote what it finds, and cite it, but nothing it
-does can change the collection. This page runs the **demo**, a public image
-(release **{{ mcp.version }}**) with an open slice of the library baked in.
-Worked research examples and wiring the server to your own full library are
-on the Tools page:
-[**Ask your model**]({{ '/tools/#ask-your-model' | relative_url }}).
+An AI assistant can work with the library through Nabu's MCP server (the
+Model Context Protocol, which assistants such as Claude, and editors such
+as VS Code and Cursor, use to call outside tools). The server is
+read-only: the assistant can search, read, align and look things up, quote
+what it finds and cite it, but nothing it does can change the collection.
+Every passage it receives carries its URN, its language and the licence
+class of the text.
 
-## The tools
+## What it answers
 
-The server answers `tools/list` with these {{ mcp.tool_count }} tools, every
-one read-only and every payload stamped with the license class of the text
-it carries. Each tool's full input schema and usage notes come back from
-`tools/list` itself.
+Five questions, asked of the full library on 25 December 2026. Each answer
+is what the named tool returned, shortened; the assistant puts it into
+prose and keeps the citations. Texts under the `research_private` and
+`restricted` classes are left out unless the caller asks for them.
 
-| Tool | What it does |
-|---|---|
-{% for tool in site.data.mcp.tools %}| `{{ tool.name }}` | {{ tool.title }} |
-{% endfor %}
+**“Who quotes the opening of the Iliad?”** `nabu_parallels` on Iliad 1.1,
+limited to attribution-class texts, returns the passages that share the
+phrase μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος: another edition of the
+*Iliad* in the library, Galen's *De placitis Hippocratis et Platonis* 8.2
+in two editions, a fragment, and an *Ars rhetorica* marked spurious. Each
+hit names the shared phrase, its source and its licence class, and says
+there are more than five.
 
-### A sample call
+**“Show me the first line of the Iliad with an English translation.”**
+`nabu_show` with `parallel: true` sets μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος
+beside the Perseus English, “Sing, O goddess, the anger [mênis] of
+Achilles son of Peleus…”, and says that the English block covers lines
+1.1 to 1.39 and was clipped.
 
-One `tools/call` against the demo image (the protocol is JSON-RPC 2.0,
-one object per line on stdin and stdout). The request:
+**“Where does Gothic *guþ* come from?”** `nabu_etym` walks it to
+Proto-Germanic *\*gudą* “god, deity”, with 64 cognates of which 13 are
+attested in the library, each with a passage count (Middle High German
+*got*, Old Norse *guð*, Old English *god* among them), and above it two
+Proto-Indo-European roots: *\*gʷʰew-* “to honour, venerate” and
+*\*ǵʰutós* “libated, poured”.
 
-```json
-{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"nabu_show","arguments":{"urn":"urn:nabu:sblgnt:john:1.1"}}}
-```
+**“What survives from Segesta?”** `nabu_place` resolves Pleiades 462487,
+Segesta/Egesta, a settlement from the archaic to the late antique period,
+and counts the inscriptions that carry that place: 477 in I.Sicily and
+one in the Epigraphic Database Heidelberg. Inscriptions that only name
+Segesta in their findspot text are counted apart, never merged.
 
-The reply's `content[0].text` is a JSON document. Unwrapped, it reads
-as follows (the `provenance` load record is trimmed here):
-
-```json
-{
-  "type": "passage",
-  "urn": "urn:nabu:sblgnt:john:1.1",
-  "language": "grc",
-  "license_class": "attribution",
-  "source": "sblgnt",
-  "document_urn": "urn:nabu:sblgnt:john",
-  "document_title": "ΚΑΤΑ ΙΩΑΝΝΗΝ",
-  "text": "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.",
-  "sequence": 0,
-  "revision": 1,
-  "withdrawn": false,
-  "provenance": [ … ]
-}
-```
+**“Where is *šarru*, ‘king’, attested?”** `nabu_search` by lemma, limited to
+attribution-class texts, returns Babylonian tablets of the Achaemenid
+period (CT 55, 011 is the first)
+where the word is written with the logogram LUGAL, “king of Babylon, king
+of the lands”, each hit marked as an automatic (silver) lemma, with the
+gloss “king”.
 
 ## Run the demo
 
@@ -151,6 +151,103 @@ you don't mean to be public needs its own access control in front of it
 access rules), with TLS terminated there. Browser requests from origins
 other than loopback are refused unless listed in
 `NABU_MCP_ALLOWED_ORIGINS`.
+
+## Connect your own library
+
+The demo carries a small open slice. To put the whole of your own library
+behind an assistant, install Nabu first
+([Quickstart]({{ '/quickstart/' | relative_url }})); the server is the
+command `bin/nabu mcp` in your checkout.
+
+**Claude Code** in the checkout needs nothing more: the repository's
+`.mcp.json` names the server, and Claude Code offers it the first time it
+opens there. To have the tools in every project, register it once for
+your user, with your checkout's absolute path:
+
+```
+claude mcp add --scope user nabu \
+  --env BUNDLE_GEMFILE=/path/to/nabu/Gemfile \
+  -- bundle exec /path/to/nabu/bin/nabu mcp
+```
+
+**Claude Desktop and other clients** that read an `mcpServers` file take
+one entry, again with absolute paths; restart the client after editing:
+
+```json
+{
+  "mcpServers": {
+    "nabu": {
+      "command": "bundle",
+      "args": ["exec", "/path/to/nabu/bin/nabu", "mcp"],
+      "env": { "BUNDLE_GEMFILE": "/path/to/nabu/Gemfile" }
+    }
+  }
+}
+```
+
+The full reference, with every tool's arguments and the agent frameworks,
+is the repository's
+[server documentation](https://github.com/arvicco/nabu/blob/main/docs/mcp.md).
+
+## The skill
+
+The tools say what the library holds; a skill tells the assistant how to
+use them well. [nabu-skill](https://github.com/arvicco/nabu-skill) is a
+published Agent Skill: how a library is organised, how to call each tool,
+what each licence class allows when quoting, and the library's limits (an
+empty result is not proof of absence; checked and automatic lemmas are
+never added together). It holds guidance only, no data. In Claude Code:
+
+```
+/plugin marketplace add arvicco/nabu-skill
+/plugin install nabu@nabu-skill
+```
+
+Any client that reads Agent Skills can take it with
+`npx skills add arvicco/nabu-skill`. The repository also ships one skill
+per research desk, under
+[`skills/`](https://github.com/arvicco/nabu/tree/main/skills).
+
+## The tools
+
+The server answers `tools/list` with these {{ mcp.tool_count }} tools, every
+one read-only and every payload stamped with the license class of the text
+it carries. Each tool's full input schema and usage notes come back from
+`tools/list` itself.
+
+| Tool | What it does |
+|---|---|
+{% for tool in site.data.mcp.tools %}| `{{ tool.name }}` | {{ tool.title }} |
+{% endfor %}
+
+### A sample call
+
+One `tools/call` against the demo image (the protocol is JSON-RPC 2.0,
+one object per line on stdin and stdout). The request:
+
+```json
+{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"nabu_show","arguments":{"urn":"urn:nabu:sblgnt:john:1.1"}}}
+```
+
+The reply's `content[0].text` is a JSON document. Unwrapped, it reads
+as follows (the `provenance` load record is trimmed here):
+
+```json
+{
+  "type": "passage",
+  "urn": "urn:nabu:sblgnt:john:1.1",
+  "language": "grc",
+  "license_class": "attribution",
+  "source": "sblgnt",
+  "document_urn": "urn:nabu:sblgnt:john",
+  "document_title": "ΚΑΤΑ ΙΩΑΝΝΗΝ",
+  "text": "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.",
+  "sequence": 0,
+  "revision": 1,
+  "withdrawn": false,
+  "provenance": [ … ]
+}
+```
 
 ## What the demo carries
 

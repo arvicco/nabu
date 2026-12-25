@@ -80,9 +80,9 @@ module Nabu
           1. Read this file for the census and the map; every figure above is regenerated from the live catalog at each release gate.
           2. To learn what is held, read the [Sources](#{page('/sources/')}) index (every corpus, its upstream and its license class) and the [Languages](#{page('/languages/')}) index — or the machine-readable [source registry](#{REPOSITORY}/tree/main/config/sources).
           3. To work one field, open its desk dossier below: the shelves, instruments and commands of that scholarly hat.
-          4. To search, read or cite the texts themselves, install Nabu locally ([Quickstart](#{page('/quickstart/')})) and connect the read-only MCP server ([Tools](#{page('/tools/')})); citations resolve to stable URNs at verse or tablet-line grain.
+          4. To search, read or cite the texts themselves, install Nabu locally ([Quickstart](#{page('/quickstart/')})) and connect the read-only MCP server ([Assistant](#{page('/mcp/')})); citations resolve to stable URNs at verse or tablet-line grain.
           5. Respect each text's license class as the Sources page states it; derived datasets carry their own terms in nabu-data.
-          6. Cite Nabu by its [concept DOI](#{CONCEPT_DOI}), which resolves to the latest release.
+          6. Cite Nabu by its [concept DOI](#{CONCEPT_DOI}), which resolves to the latest release; citing a source or a passage, and what each license class allows, is on [Cite and reuse](#{page('/cite/')}).
         TEXT
       end
 
@@ -96,6 +96,8 @@ module Nabu
           - [Research desks](#{page('/axis/')}): the desk index — tags over the source list
           - [Layers](#{page('/layers/')}): when each document was written, where it comes from, and what kind of text it is
           - [Tools](#{page('/tools/')}): the command line and the MCP server
+          - [Assistant](#{page('/mcp/')}): what an AI assistant can answer, the demo server, connecting a full library, the skill
+          - [Cite and reuse](#{page('/cite/')}): citing the library, a source and a passage; what each license class allows
           - [FAQ](#{page('/faq/')}): scope, licensing and citation
           - [Lect registry](#{LECTS_SITE}): the language-stage registry the library's lect claims resolve against
           - [Place registry](#{PLACES_SITE}): the place-matching decisions registry

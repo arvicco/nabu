@@ -14,40 +14,53 @@ old languages: look up a word such as μῆνις, the first word of the *Iliad*
 and every passage that uses it comes back with an exact citation and the
 license it is held under.
 
-**Try it:** the [Quickstart]({{ '/quickstart/' | relative_url }}) takes you
-from download to your first search in about ten minutes.
+<div class="doors">
+<section class="door">
+<p class="door-title">What does it hold for my field?</p>
+<p>The library is arranged as {{ site.data.desks | size }} research desks,
+one for each field. The table below names the main holdings; each
+<a href="{{ '/axis/' | relative_url }}">desk page</a> lists its shelves,
+their licences and the commands that read them.</p>
+</section>
+<section class="door">
+<p class="door-title">Try it without installing</p>
+<p>See what a search, a passage, a dictionary entry and a concordance
+look like in the <a href="{{ '/samples/' | relative_url }}">sample
+results</a>, or run the demo server with your AI assistant in one Docker
+command on the <a href="{{ '/mcp/' | relative_url }}">Assistant</a>
+page.</p>
+</section>
+<section class="door">
+<p class="door-title">Install</p>
+<p>The <a href="{{ '/quickstart/' | relative_url }}">Quickstart</a> takes
+you from download to your first search in about ten minutes, on macOS,
+Linux or Windows.</p>
+</section>
+</div>
 
-Nabu is a piece of personal research infrastructure that gathers the world's
-openly licensed digital corpora of antiquity — Homer and the Greek canon, the
-Latin classics, the documentary papyri of Egypt, the Latin inscriptions of
-the Roman empire, the Sanskrit tradition and the Pali canon, cuneiform
-tablets, three millennia of Egyptian sentences, the Masoretic Hebrew Bible
-with its Targums and Peshitta, the Hittite tablet corpus, the universal
-CDLI catalog of cuneiform, the Ugaritic tablets, a millennium of Syriac,
-the inscriptions of pre-Roman Italy and Sicily, the New
-Testament in its editions, manuscripts and early versions side by side,
-the complete corpus of Old English poetry and the first printed books in
-English, French from the *Chanson de Roland* to the *Encyclopédie*
-parsed and lemmatized, the classical Chinese library with
-the Buddhist canon, the Korean dynastic records, the Islamicate library
-in Arabic and Persian, the Tibetan Buddhist canon, the inscriptions of
-Southeast Asia and the palm-leaf lontars of Bali, the stone record of
-South India with the classical Tamil canon and its commentators, the
-Gurmukhī scripture of the Sikh canon, the Middle Iranian, Tocharian
-and Turkic manuscripts of the Silk
-Road, the medieval lyric of Galicia, the Japanese classical and
-public-domain libraries, the Slavic shelves from Old Church Slavonic to
-the Balkan oral epic, the runestones of Scandinavia, the Uralic languages
-from the Old Hungarian codices and the Finnic and Estonian runosongs to
-the Sámi and Samoyedic record, and the colonial
-record of the indigenous Americas — into a single library on the
-scholar's own disk. Everything is stored as plain files plus SQLite: it is
-searchable by word or by dictionary lemma, citable to the exact verse or
-tablet line, explicit about every text's license, and rebuildable from its
-canonical sources at any time. Because the library also exposes a read-only
-[Model Context Protocol server]({{ '/mcp/' | relative_url }}),
-the AI assistants a researcher already uses can search, quote, and cite the
-whole collection while remaining structurally unable to alter a letter of it.
+## What it holds, by field
+
+| Field | Main holdings | Desks |
+|---|---|---|
+| Greek and Latin | Homer and the Greek canon, the Latin classics, the documentary papyri of Egypt, the Latin inscriptions of the Roman empire, the inscriptions of pre-Roman Italy and Sicily | [Classicist]({{ '/axis/classical/' | relative_url }}), [Papyrologist-Epigraphist]({{ '/axis/epigraphy/' | relative_url }}), [Italicist]({{ '/axis/italic/' | relative_url }}) |
+| The Bible and its versions | the Masoretic Hebrew Bible with its Targums and Peshitta; the New Testament in its editions, manuscripts and early versions side by side; a millennium of Syriac | [Biblical scholar]({{ '/axis/biblical/' | relative_url }}), [Hebraist]({{ '/axis/hebrew/' | relative_url }}), [Syriacist]({{ '/axis/syriac/' | relative_url }}) |
+| The ancient Near East and Egypt | cuneiform tablets and the CDLI catalog of cuneiform, the Hittite tablet corpus, the Ugaritic tablets, three millennia of Egyptian sentences | [Assyriologist]({{ '/axis/cuneiform/' | relative_url }}), [Hittitologist]({{ '/axis/hittite/' | relative_url }}), [Egyptologist]({{ '/axis/egyptian/' | relative_url }}) |
+| South and Central Asia | the Sanskrit tradition and the Pali canon, the classical Tamil canon with its commentators and the stone record of South India, the Sikh scripture, the Tibetan Buddhist canon, the Middle Iranian and Tocharian manuscripts of the Silk Road | [Indologist]({{ '/axis/indic/' | relative_url }}), [Buddhologist]({{ '/axis/buddhist/' | relative_url }}), [Tibetologist]({{ '/axis/tibetan/' | relative_url }}), [Iranologist]({{ '/axis/iranian/' | relative_url }}) |
+| East Asia | the classical Chinese library with the Buddhist canon, the Korean dynastic records, the Japanese classical and public-domain libraries, the *Secret History of the Mongols* | [Sinologist]({{ '/axis/sinitic/' | relative_url }}), [Koreanist]({{ '/axis/korean/' | relative_url }}), [Japanologist]({{ '/axis/japonic/' | relative_url }}), [Mongolist]({{ '/axis/mongolic/' | relative_url }}) |
+| The Islamicate and Turkic world | the Islamicate library in Arabic and Persian, the Turkic manuscripts of the Silk Road | [Arabist]({{ '/axis/arabic/' | relative_url }}), [Turkologist]({{ '/axis/turkic/' | relative_url }}) |
+| Medieval and early modern Europe | Old English poetry and the first printed books in English, French from the *Chanson de Roland* to the *Encyclopédie*, the medieval lyric of Galicia, the Slavic shelves from Old Church Slavonic to the Balkan oral epic, the runestones of Scandinavia, the Uralic languages from the Old Hungarian codices to the Sámi and Samoyedic record | [Germanicist]({{ '/axis/germanic/' | relative_url }}), [Romanist]({{ '/axis/romance/' | relative_url }}), [Celticist]({{ '/axis/celtic/' | relative_url }}), [Slavicist]({{ '/axis/slavic/' | relative_url }}), [Uralicist]({{ '/axis/uralic/' | relative_url }}) |
+| Further afield | the inscriptions of Southeast Asia and the palm-leaf lontars of Bali, the colonial record of the indigenous Americas, the Ajami manuscripts of Africa, the Polynesian languages in their first prints | [Southeast Asianist]({{ '/axis/sea/' | relative_url }}), [Americanist]({{ '/axis/americas/' | relative_url }}), [Africanist]({{ '/axis/africa/' | relative_url }}), [Pacific philologist]({{ '/axis/pacific/' | relative_url }}) |
+
+Every desk, the comparative Indo-European, Ethiopic and Baltic desks among them, is listed
+[below](#find-your-desk). Everything is stored as plain files plus SQLite
+on the reader's own disk: it is searchable by word or by dictionary
+lemma, citable to the exact verse or tablet line, explicit about every
+text's licence, and rebuildable from its canonical sources at any time.
+Because the library also exposes a read-only
+[Model Context Protocol server]({{ '/mcp/' | relative_url }}), the AI
+assistants a researcher already uses can search, quote, and cite the
+whole collection while remaining structurally unable to alter a letter
+of it.
 
 The project takes its name from the Mesopotamian god of scribes, patron of
 the tablet house and divine custodian of Ashurbanipal's library. It is

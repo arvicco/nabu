@@ -41,6 +41,11 @@ nav:
     url: /axis/
   - title: Tools
     url: /tools/
+  # The one landing page for AI use: what an assistant can answer, the
+  # demo, connecting a full library, the skill. It keeps its /mcp/ address
+  # so the links already published to it hold.
+  - title: Assistant
+    url: /mcp/
   - title: Examples
     url: /examples/
   - title: Languages

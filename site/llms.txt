@@ -9,9 +9,9 @@ Do not crawl this site page by page to inventory the library — use the lookup 
 1. Read this file for the census and the map; every figure above is regenerated from the live catalog at each release gate.
 2. To learn what is held, read the [Sources](https://arvicco.github.io/nabu/sources/) index (every corpus, its upstream and its license class) and the [Languages](https://arvicco.github.io/nabu/languages/) index — or the machine-readable [source registry](https://github.com/arvicco/nabu/tree/main/config/sources).
 3. To work one field, open its desk dossier below: the shelves, instruments and commands of that scholarly hat.
-4. To search, read or cite the texts themselves, install Nabu locally ([Quickstart](https://arvicco.github.io/nabu/quickstart/)) and connect the read-only MCP server ([Tools](https://arvicco.github.io/nabu/tools/)); citations resolve to stable URNs at verse or tablet-line grain.
+4. To search, read or cite the texts themselves, install Nabu locally ([Quickstart](https://arvicco.github.io/nabu/quickstart/)) and connect the read-only MCP server ([Assistant](https://arvicco.github.io/nabu/mcp/)); citations resolve to stable URNs at verse or tablet-line grain.
 5. Respect each text's license class as the Sources page states it; derived datasets carry their own terms in nabu-data.
-6. Cite Nabu by its [concept DOI](https://doi.org/10.5281/zenodo.21361956), which resolves to the latest release.
+6. Cite Nabu by its [concept DOI](https://doi.org/10.5281/zenodo.21361956), which resolves to the latest release; citing a source or a passage, and what each license class allows, is on [Cite and reuse](https://arvicco.github.io/nabu/cite/).
 
 ## Lookup indexes
 
@@ -21,6 +21,8 @@ Do not crawl this site page by page to inventory the library — use the lookup 
 - [Research desks](https://arvicco.github.io/nabu/axis/): the desk index — tags over the source list
 - [Layers](https://arvicco.github.io/nabu/layers/): when each document was written, where it comes from, and what kind of text it is
 - [Tools](https://arvicco.github.io/nabu/tools/): the command line and the MCP server
+- [Assistant](https://arvicco.github.io/nabu/mcp/): what an AI assistant can answer, the demo server, connecting a full library, the skill
+- [Cite and reuse](https://arvicco.github.io/nabu/cite/): citing the library, a source and a passage; what each license class allows
 - [FAQ](https://arvicco.github.io/nabu/faq/): scope, licensing and citation
 - [Lect registry](https://arvicco.github.io/nabu-lects): the language-stage registry the library's lect claims resolve against
 - [Place registry](https://arvicco.github.io/nabu-places): the place-matching decisions registry

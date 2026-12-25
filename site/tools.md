@@ -432,6 +432,9 @@ Licence: CC BY-SA 4.0 [attribution]
 …
 ```
 
+The whole citation, and what each licence class lets a reader do, are on
+[Cite and reuse]({{ '/cite/' | relative_url }}).
+
 `nabu changelog SOURCE` lists what each sync of a source added, revised
 and withdrew, newest first, so a change between two citations can be
 dated.
@@ -681,11 +684,11 @@ a read-only [MCP server]({{ '/mcp/' | relative_url }})
 (`bin/nabu mcp`) exposing {{ site.data.mcp.tool_count }} tools — {% for tool in site.data.mcp.tools %}{% if forloop.last %}and {% endif %}`{{ tool.name }}`{% unless forloop.last %}, {% endunless %}{% endfor %}
 ([what each one does]({{ '/mcp/#the-tools' | relative_url }})) — so an AI assistant wired
 to your library can search, cite, align, and etymologize over it
-mid-discussion. The [MCP page]({{ '/mcp/' | relative_url }}) runs a
+mid-discussion. The [Assistant page]({{ '/mcp/' | relative_url }}) runs a
 demo of it in one command; wiring it to your own full library (Claude
 Code finds it by itself in the checkout; Claude Desktop and other
-clients take one entry) is in the repository's
-[server documentation](https://github.com/arvicco/nabu/blob/main/docs/mcp.md);
+clients take one entry) is on the same page under
+[Connect your own library]({{ '/mcp/#connect-your-own-library' | relative_url }});
 restricted material is excluded by default, license classes ride every
 payload, and nothing is ever written. The command-line search modes
 travel with it: `nabu_search` takes the `lect` historical-stage filter
