@@ -748,7 +748,7 @@ module Nabu
       def close_requests_done(entry, config)
         return unless entry&.source? && config.respond_to?(:local_dir)
 
-        require "nabu/ops/long_runs"
+        require_relative "../ops/long_runs"
         return unless Dir.exist?(Nabu::Ops::RunApprovals.dir(config.local_dir))
 
         flags = %i[parse_only fetch_only].select { |flag| options[flag] }.map { |flag| " --#{flag.to_s.tr('_', '-')}" }
