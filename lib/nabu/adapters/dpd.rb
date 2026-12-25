@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "dpd_txt_parser"
-require_relative "../dpd_forms"
+require_relative "../dpd_forms_build"
 
 module Nabu
   module Adapters
