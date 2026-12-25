@@ -17,39 +17,13 @@ folio and line. Tohoku numbers are the documents' names
 (`urn:nabu:derge-kangyur:toh846`), the crosswalk key shared with 84000,
 rKTs and the catalog literature.
 
+**Main holdings** <span title="read live from the catalog">(largest first, as of 25 December 2026)</span>: MITRA-parallel (`mitra-parallel`) · rKTs Kanjur e-texts: the Lhasa and Lithang Kanjur (Resources for Kanjur and Tanjur Studies, Vienna) (`rkts-kanjur`) · Digital Derge Tengyur (Esukhia/Barom Theksum Choling faithful copy of the Derge edition) (`derge-tengyur`) · Digital Derge Kangyur (Esukhia/Barom proofreading of the UVA-SOAS 2013 eKangyur) (`derge-kangyur`) · Monlam Tibetan headword lists (MonlamIT/Tibetan-Lexicon) (`monlam-lexicon`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
-## The shelves
+## Examples
 
-A source wears every desk it serves — these twenty-one answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `actib` | feature module | attribution | wired · manual | segmented-Tibetan anchor layer, republished through nabu-data |
-| `bdrc-transcriptions` | texts | open | wired · manual | 1,160 docs / 99,571 passages |
-| `bialek-annals` | texts | attribution | wired · manual | 1 docs / 307 passages |
-| `classical-tibetan` | texts | attribution | wired · manual | 8 docs / 36,213 passages |
-| `derge-kangyur` | texts | open | wired · manual | 1,198 docs / 458,972 passages |
-| `derge-tengyur` | texts | open | wired · manual | 3,362 docs / 890,184 passages |
-| `e84000` | texts | nc | wired · manual | 388 docs / 124,223 passages / 56,794 entries |
-| `hill-verb-stems` | dictionary | attribution | wired · manual | 1,910 entries |
-| `jaschke-1881` | texts | open | wired · manual | 696 docs |
-| `lotsawa-house` | texts | nc | wired · manual | 6,388 docs / 413,067 passages |
-| `mitra-parallel` | texts | nc | wired · frozen | 16,172 docs / 3,381,310 passages |
-| `monlam-lexicon` | dictionary | attribution | wired · manual | 449,829 entries |
-| `mvp` | dictionary | open | wired · manual | 9,379 entries |
-| `nabu-data` | feature module | attribution | wired · manual | the library's own published datasets, read back (form-to-lemma tables) |
-| `old-tibetan` | texts | attribution | wired · manual | 3 docs / 2,669 passages |
-| `otdo` | texts | attribution | wired · manual | 413 docs / 13,593 passages |
-| `polyglotta-tlb` | texts | attribution | wired · manual | 238 docs / 134,739 passages |
-| `rkts-kanjur` | texts | attribution | wired · manual | 1,914 docs / 1,182,652 passages |
-| `soas-tibetan` | texts | attribution | wired · manual | 4 docs / 991 passages |
-| `tibetan-verbs` | dictionary | open | wired · manual | 2,491 entries |
-| `wiktionary-bo` | dictionary | attribution | wired · manual | 3,651 entries |
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `bod` 455,971 · `xct` 74,684 · `san` 13,206 · `lzh` 6,443 · `eng` 3,058 · `otb` 411 · `en` 388 · `xct-Latn` 90 · `san-Latn` 59 · `xzh` 5 … and 2 more (`nabu axis tibetan` lists all).
-
-**Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 25 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `cmn` 196 · `por` 142 … and 2 more (`nabu axis tibetan` lists all).
+{% include desk_examples/tibetan.md %}
 
 ## The desk's instruments
 
@@ -75,6 +49,38 @@ nabu list --axis tibetan          # the shelf census, this desk only
 nabu axis tibetan                 # the desk card: members, holdings, gold coverage
 nabu search WORD --axis tibetan   # a query scoped to this desk's shelves
 ```
+
+## The shelves
+
+A source wears every desk it serves — these twenty-one answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
+|---|---|---|---|
+| `actib` | feature module | attribution | segmented-Tibetan anchor layer, republished through nabu-data |
+| `bdrc-transcriptions` | texts | open | 1,160 docs / 99,571 passages |
+| `bialek-annals` | texts | attribution | 1 docs / 307 passages |
+| `classical-tibetan` | texts | attribution | 8 docs / 36,213 passages |
+| `derge-kangyur` | texts | open | 1,198 docs / 458,972 passages |
+| `derge-tengyur` | texts | open | 3,362 docs / 890,184 passages |
+| `e84000` | texts | nc | 388 docs / 124,223 passages / 56,794 entries |
+| `hill-verb-stems` | dictionary | attribution | 1,910 entries |
+| `jaschke-1881` | texts | open | 696 docs |
+| `lotsawa-house` | texts | nc | 6,388 docs / 413,067 passages |
+| `mitra-parallel` | texts | nc | 16,172 docs / 3,381,310 passages |
+| `monlam-lexicon` | dictionary | attribution | 449,829 entries |
+| `mvp` | dictionary | open | 9,379 entries |
+| `nabu-data` | feature module | attribution | the library's own published datasets, read back (form-to-lemma tables) |
+| `old-tibetan` | texts | attribution | 3 docs / 2,669 passages |
+| `otdo` | texts | attribution | 413 docs / 13,593 passages |
+| `polyglotta-tlb` | texts | attribution | 238 docs / 134,739 passages |
+| `rkts-kanjur` | texts | attribution | 1,914 docs / 1,182,652 passages |
+| `soas-tibetan` | texts | attribution | 4 docs / 991 passages |
+| `tibetan-verbs` | dictionary | open | 2,491 entries |
+| `wiktionary-bo` | dictionary | attribution | 3,651 entries |
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `bod` 455,971 · `xct` 74,684 · `san` 13,206 · `lzh` 6,443 · `eng` 3,058 · `otb` 411 · `en` 388 · `xct-Latn` 90 · `san-Latn` 59 · `xzh` 5 … and 2 more (`nabu axis tibetan` lists all).
+
+**Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 25 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `cmn` 196 · `por` 142 … and 2 more (`nabu axis tibetan` lists all).
 
 ## Terminal setup
 

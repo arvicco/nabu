@@ -9,49 +9,9 @@ description: >-
 
 Continental Celtic epigraphy (RIIG, Lexicon Leponticum and its word shelf), ogham Primitive Irish, CorPH's Early Irish, the St Gall Priscian glosses in Latin and Old Irish, the UD Old Irish treebanks, the kaikki attested-Celtic extracts riding wiktionary-recon, and the GPC open subset as the Welsh dictionary shelf.
 
+**Main holdings** <span title="read live from the catalog">(largest first, as of 25 December 2026)</span>: Breton Wikisource (`br-wikisource`) · CELT (`celt`) · GPC (`gpc`) · Welsh Wikisource (`cy-wikisource`) · Wiktionary Irish (`wiktionary-ga`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
-
-## The shelves
-
-A source wears every desk it serves — these 31 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `br-wikisource` | texts | attribution | wired · manual | 3,155 docs / 137,115 passages |
-| `celt` | texts | research_private | wired · manual | 491 docs / 123,564 passages |
-| `corph` | texts | attribution | wired · manual | 76 docs / 17,942 passages |
-| `cy-wikisource` | texts | attribution | wired · manual | 321 docs / 40,126 passages |
-| `early-irish-glossaries` | texts | attribution | wired · manual | 18 docs / 9,825 passages |
-| `en-wikisource-macbain` | dictionary | attribution | wired · manual | 7,671 entries |
-| `fr-wikisource-catholicon` | dictionary | attribution | wired · manual | 5,273 entries |
-| `gpc` | dictionary | attribution | wired · manual | 89,386 entries |
-| `gutorglyn` | texts | research_private | wired · manual | 135 docs / 8,250 passages |
-| `kw-wikisource` | texts | attribution | wired · manual | 19 docs / 15,823 passages |
-| `lexlep` | inscriptions | nc | wired · manual | 494 docs / 570 passages |
-| `lexlep-words` | dictionary | nc | wired · manual | 627 entries |
-| `llyfr-ancr` | texts | attribution | wired · manual | 16 docs / 4,276 passages |
-| `manx-texts` | texts | attribution | wired · manual | 452 docs / 29,337 passages |
-| `ogham` | inscriptions | nc | wired · manual | 873 docs / 1,053 passages |
-| `pomic` | texts | research_private | wired · frozen | 14 docs / 2,578 passages |
-| `rhyddiaith` | texts | research_private | not yet wired | not synced yet |
-| `riig` | inscriptions | attribution | wired · manual | 495 docs / 1,357 passages |
-| `stgall-priscian` | texts | attribution | wired · manual | 239 docs / 13,395 passages |
-| `transcriboquest-2025` | texts | attribution | wired · manual | 7 docs / 1,272 passages |
-| `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
-| `wiktionary-br` | dictionary | attribution | wired · manual | 2,336 entries |
-| `wiktionary-cel-bry-pro` | dictionary | attribution | wired · manual | 741 entries |
-| `wiktionary-cel-pro` | dictionary | attribution | wired · manual | 1,613 entries |
-| `wiktionary-cy` | dictionary | attribution | wired · manual | 28,601 entries |
-| `wiktionary-ga` | dictionary | attribution | wired · manual | 38,988 entries |
-| `wiktionary-gd` | dictionary | attribution | wired · manual | 18,271 entries |
-| `wiktionary-gv` | dictionary | attribution | wired · manual | 3,627 entries |
-| `wiktionary-kw` | dictionary | attribution | wired · manual | 8,121 entries |
-| `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
-| `wurzburg-glosses` | texts | attribution | wired · manual | 133 docs / 3,648 passages |
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `cy` 89,386 · `gle` 38,990 · `cym` 28,922 · `gla` 25,942 · `cor` 8,121 · `sga` 7,104 · `bre` 5,491 · `xbm` 5,273 · `glv` 3,627 · `cel-pro` 1,613 … and 45 more (`nabu axis celtic` lists all).
-
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 25 December 2026): `zho` 327,296 · `xcl` 8,544 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 52 more (`nabu axis celtic` lists all).
 
 ## The desk's instruments
 
@@ -93,6 +53,48 @@ nabu define rí --lang sga             # the Old Irish card, with its Proto-Celt
 With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, this desk answers conversational research questions. Each example ran live against this library:
 
 - **“Find macc in the Old Irish glosses.”** → `nabu_search macc (lang: sga)` — Hits from the Milan and Bern Servius glosses (CorPH) with exact gloss-corpus citations — the diacritic fold means plain ASCII queries reach the edited text.
+
+## The shelves
+
+A source wears every desk it serves — these 31 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
+|---|---|---|---|
+| `br-wikisource` | texts | attribution | 3,155 docs / 137,115 passages |
+| `celt` | texts | research_private | 491 docs / 123,564 passages |
+| `corph` | texts | attribution | 76 docs / 17,942 passages |
+| `cy-wikisource` | texts | attribution | 321 docs / 40,126 passages |
+| `early-irish-glossaries` | texts | attribution | 18 docs / 9,825 passages |
+| `en-wikisource-macbain` | dictionary | attribution | 7,671 entries |
+| `fr-wikisource-catholicon` | dictionary | attribution | 5,273 entries |
+| `gpc` | dictionary | attribution | 89,386 entries |
+| `gutorglyn` | texts | research_private | 135 docs / 8,250 passages |
+| `kw-wikisource` | texts | attribution | 19 docs / 15,823 passages |
+| `lexlep` | inscriptions | nc | 494 docs / 570 passages |
+| `lexlep-words` | dictionary | nc | 627 entries |
+| `llyfr-ancr` | texts | attribution | 16 docs / 4,276 passages |
+| `manx-texts` | texts | attribution | 452 docs / 29,337 passages |
+| `ogham` | inscriptions | nc | 873 docs / 1,053 passages |
+| `pomic` | texts | research_private | 14 docs / 2,578 passages |
+| `rhyddiaith` | texts | research_private | not synced yet |
+| `riig` | inscriptions | attribution | 495 docs / 1,357 passages |
+| `stgall-priscian` | texts | attribution | 239 docs / 13,395 passages |
+| `transcriboquest-2025` | texts | attribution | 7 docs / 1,272 passages |
+| `ud` | treebank | nc | 143 docs / 430,465 passages |
+| `wiktionary-br` | dictionary | attribution | 2,336 entries |
+| `wiktionary-cel-bry-pro` | dictionary | attribution | 741 entries |
+| `wiktionary-cel-pro` | dictionary | attribution | 1,613 entries |
+| `wiktionary-cy` | dictionary | attribution | 28,601 entries |
+| `wiktionary-ga` | dictionary | attribution | 38,988 entries |
+| `wiktionary-gd` | dictionary | attribution | 18,271 entries |
+| `wiktionary-gv` | dictionary | attribution | 3,627 entries |
+| `wiktionary-kw` | dictionary | attribution | 8,121 entries |
+| `wiktionary-recon` | dictionary | attribution | 376,415 entries |
+| `wurzburg-glosses` | texts | attribution | 133 docs / 3,648 passages |
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `cy` 89,386 · `gle` 38,990 · `cym` 28,922 · `gla` 25,942 · `cor` 8,121 · `sga` 7,104 · `bre` 5,491 · `xbm` 5,273 · `glv` 3,627 · `cel-pro` 1,613 … and 45 more (`nabu axis celtic` lists all).
+
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 25 December 2026): `zho` 327,296 · `xcl` 8,544 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 52 more (`nabu axis celtic` lists all).
 
 ## Terminal setup
 

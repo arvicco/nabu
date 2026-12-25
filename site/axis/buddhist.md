@@ -9,42 +9,13 @@ description: >-
 
 Cross-cutting by design: SuttaCentral, CBETA, SARIT, and GRETIL whole — membership is whole-source, so GRETIL rides here although only part of its shelf is Buddhist — and the Derge Kangyur and Tengyur: the fourth canon leg.
 
+**Main holdings** <span title="read live from the catalog">(largest first, as of 25 December 2026)</span>: CBETA (`cbeta`) · MITRA-parallel (`mitra-parallel`) · rKTs Kanjur e-texts: the Lhasa and Lithang Kanjur (Resources for Kanjur and Tanjur Studies, Vienna) (`rkts-kanjur`) · Digital Derge Tengyur (Esukhia/Barom Theksum Choling faithful copy of the Derge edition) (`derge-tengyur`) · GRETIL (`gretil`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
-## The shelves
+## Examples
 
-A source wears every desk it serves — these twenty-two answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `bdrc-transcriptions` | texts | open | wired · manual | 1,160 docs / 99,571 passages |
-| `bhsd` | dictionary | nc | wired · manual | 17,839 entries |
-| `cbeta` | texts | nc | wired · manual | 4,323 docs / 10,867,827 passages |
-| `derge-kangyur` | texts | open | wired · manual | 1,198 docs / 458,972 passages |
-| `derge-tengyur` | texts | open | wired · manual | 3,362 docs / 890,184 passages |
-| `dpd` | dictionary | nc | wired · manual | 89,860 entries |
-| `dsbc` | texts | nc | wired · manual | 427 docs / 162,308 passages |
-| `e84000` | texts | nc | wired · manual | 388 docs / 124,223 passages / 56,794 entries |
-| `gretil` | texts | nc | wired · manual | 784 docs / 714,263 passages |
-| `late-han-transcriptions` | dictionary | attribution | wired · manual | 644 entries |
-| `lotsawa-house` | texts | nc | wired · manual | 6,388 docs / 413,067 passages |
-| `mitra-parallel` | texts | nc | wired · frozen | 16,172 docs / 3,381,310 passages |
-| `mvp` | dictionary | open | wired · manual | 9,379 entries |
-| `osbct` | texts | nc | wired · frozen | 118 docs / 89,512 passages |
-| `pali-canon-lemmas` | feature module | nc | not yet wired | lemma layer — DPD lemmas and gold judgments on the SuttaCentral Pāli canon |
-| `polyglotta-tlb` | texts | attribution | wired · manual | 238 docs / 134,739 passages |
-| `ptg` | dictionary | attribution | wired · manual | 4,276 entries |
-| `pts-ped` | dictionary | nc | wired · frozen | 15,654 entries |
-| `rkts-kanjur` | texts | attribution | wired · manual | 1,914 docs / 1,182,652 passages |
-| `sarit` | texts | attribution | wired · manual | 83 docs / 346,313 passages |
-| `suttacentral` | texts | open | wired · auto | 12,409 docs / 700,022 passages |
-| `tipitaka-lk` | texts | research_private | wired · auto | 563 docs / 456,965 passages |
-
-Private research materials are not listed.
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `pli` 113,205 · `xct` 72,766 · `san` 32,115 · `lzh` 12,045 · `eng` 7,164 · `san-Latn` 1,308 · `cmg` 1,069 · `mnc` 1,068 · `zho` 409 · `en` 389 … and 12 more (`nabu axis buddhist` lists all).
-
-**Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 25 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `por` 142 · `ita` 74 … and 1 more (`nabu axis buddhist` lists all).
+{% include desk_examples/buddhist.md %}
 
 ## The desk's instruments
 
@@ -83,6 +54,41 @@ nabu formulas urn:nabu:suttacentral:an1 --lang pli  # the repeated formulas of t
 With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, this desk answers conversational research questions. Each example ran live against this library:
 
 - **“What are the Chinese parallels to the Saccavibhaṅga Sutta?”** → `nabu_links urn:nabu:suttacentral:mn141` — SuttaCentral's curated parallels as edges: MN 141 ↔ 中阿含經 31 (分別聖諦經, the Madhyama Āgama parallel, lzh) plus DN 22 and two Ekottara Āgama parallels — cross-canon navigation in one call.
+
+## The shelves
+
+A source wears every desk it serves — these twenty-two answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
+|---|---|---|---|
+| `bdrc-transcriptions` | texts | open | 1,160 docs / 99,571 passages |
+| `bhsd` | dictionary | nc | 17,839 entries |
+| `cbeta` | texts | nc | 4,323 docs / 10,867,827 passages |
+| `derge-kangyur` | texts | open | 1,198 docs / 458,972 passages |
+| `derge-tengyur` | texts | open | 3,362 docs / 890,184 passages |
+| `dpd` | dictionary | nc | 89,860 entries |
+| `dsbc` | texts | nc | 427 docs / 162,308 passages |
+| `e84000` | texts | nc | 388 docs / 124,223 passages / 56,794 entries |
+| `gretil` | texts | nc | 784 docs / 714,263 passages |
+| `late-han-transcriptions` | dictionary | attribution | 644 entries |
+| `lotsawa-house` | texts | nc | 6,388 docs / 413,067 passages |
+| `mitra-parallel` | texts | nc | 16,172 docs / 3,381,310 passages |
+| `mvp` | dictionary | open | 9,379 entries |
+| `osbct` | texts | nc | 118 docs / 89,512 passages |
+| `pali-canon-lemmas` | feature module | nc | lemma layer — DPD lemmas and gold judgments on the SuttaCentral Pāli canon |
+| `polyglotta-tlb` | texts | attribution | 238 docs / 134,739 passages |
+| `ptg` | dictionary | attribution | 4,276 entries |
+| `pts-ped` | dictionary | nc | 15,654 entries |
+| `rkts-kanjur` | texts | attribution | 1,914 docs / 1,182,652 passages |
+| `sarit` | texts | attribution | 83 docs / 346,313 passages |
+| `suttacentral` | texts | open | 12,409 docs / 700,022 passages |
+| `tipitaka-lk` | texts | research_private | 563 docs / 456,965 passages |
+
+Private research materials are not listed.
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `pli` 113,205 · `xct` 72,766 · `san` 32,115 · `lzh` 12,045 · `eng` 7,164 · `san-Latn` 1,308 · `cmg` 1,069 · `mnc` 1,068 · `zho` 409 · `en` 389 … and 12 more (`nabu axis buddhist` lists all).
+
+**Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 25 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `por` 142 · `ita` 74 … and 1 more (`nabu axis buddhist` lists all).
 
 ## Terminal setup
 

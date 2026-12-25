@@ -9,36 +9,13 @@ description: >-
 
 The Egyptian-Coptic continuum: the TLA corpora and word list (tla-hf, aes, aed), the Coptic lexicon with its egy-cop crosswalk, and Coptic Scriptorium.
 
+**Main holdings** <span title="read live from the catalog">(largest first, as of 25 December 2026)</span>: AES (`aes`) · Coptic Scriptorium corpora (release v6.3.1) (`coptic-scriptorium`) · Elephantine (`elephantine`) · Persons and Names of the Middle Kingdom and early New Kingdom (PNM, version 6) (`pnm`) · Thesaurus Linguae Aegyptiae (`tla-hf`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
-## The shelves
+## Examples
 
-A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `aed` | dictionary | attribution | wired · manual | 35,052 entries |
-| `aes` | texts | attribution | wired · manual | 26,011 docs / 202,426 passages |
-| `ccl` | dictionary | attribution | wired · manual | 11,284 entries |
-| `coptic-scriptorium` | texts | nc | wired · auto | 502 docs / 74,778 passages |
-| `drat` | texts | attribution | wired · manual | 501 docs |
-| `edubba-overlay` | feature module | attribution | wired · manual | didactic overlay — course keywords and chapters on the sign cards |
-| `elephantine` | papyri & ostraca | attribution | wired · manual | 15,539 docs / 69,350 passages |
-| `jsesh-signs` | feature module | attribution | wired · manual | hieroglyph sign data — variants, values and tags on the sign card |
-| `kyprianos` | texts | attribution | wired · manual | 1,766 docs / 13,428 passages |
-| `marcion-crum` | dictionary | attribution | wired · manual | 11,537 entries |
-| `meroitic-griffith` | inscriptions | attribution | wired · frozen | 396 docs / 467 passages |
-| `paths-colophons` | texts | nc | wired · manual | 263 docs / 271 passages |
-| `pathyris-topography` | texts | attribution | wired · manual | 82 docs / 374 passages |
-| `pnm` | texts | attribution | wired · manual | 18,666 docs / 60,478 passages |
-| `sheneset` | texts | attribution | wired · manual | 56 docs / 13,300 passages |
-| `tla-hf` | texts | attribution | wired · manual | 6 docs / 59,524 passages |
-| `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
-| `unikemet` | feature module | open | wired · manual | Egyptian hieroglyph sign spine behind nabu char |
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `egy` 69,945 · `cop` 25,032 · `ger` 12,985 · `eng` 5,214 · `grc` 4,105 · `egy-Egyd` 1,483 · `arc` 1,216 · `ara` 967 · `xmr` 409 · `und` 168 … and 6 more (`nabu axis egyptian` lists all).
-
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 39 more (`nabu axis egyptian` lists all).
+{% include desk_examples/egyptian.md %}
 
 ## The desk's instruments
 
@@ -80,6 +57,35 @@ nabu define ⲛⲟⲩⲧⲉ                     # the Coptic lexicon, following 
 With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, this desk answers conversational research questions. Each example ran live against this library:
 
 - **“Search the Egyptian sentences for nfr.”** → `nabu_search nfr (lang: egy)` — AES hits in Egyptological transliteration (tomb inscriptions, offering lists) — ꜣ and ꜥ fold to a, so an ASCII query reaches them.
+
+## The shelves
+
+A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
+|---|---|---|---|
+| `aed` | dictionary | attribution | 35,052 entries |
+| `aes` | texts | attribution | 26,011 docs / 202,426 passages |
+| `ccl` | dictionary | attribution | 11,284 entries |
+| `coptic-scriptorium` | texts | nc | 502 docs / 74,778 passages |
+| `drat` | texts | attribution | 501 docs |
+| `edubba-overlay` | feature module | attribution | didactic overlay — course keywords and chapters on the sign cards |
+| `elephantine` | papyri & ostraca | attribution | 15,539 docs / 69,350 passages |
+| `jsesh-signs` | feature module | attribution | hieroglyph sign data — variants, values and tags on the sign card |
+| `kyprianos` | texts | attribution | 1,766 docs / 13,428 passages |
+| `marcion-crum` | dictionary | attribution | 11,537 entries |
+| `meroitic-griffith` | inscriptions | attribution | 396 docs / 467 passages |
+| `paths-colophons` | texts | nc | 263 docs / 271 passages |
+| `pathyris-topography` | texts | attribution | 82 docs / 374 passages |
+| `pnm` | texts | attribution | 18,666 docs / 60,478 passages |
+| `sheneset` | texts | attribution | 56 docs / 13,300 passages |
+| `tla-hf` | texts | attribution | 6 docs / 59,524 passages |
+| `ud` | treebank | nc | 143 docs / 430,465 passages |
+| `unikemet` | feature module | open | Egyptian hieroglyph sign spine behind nabu char |
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `egy` 69,945 · `cop` 25,032 · `ger` 12,985 · `eng` 5,214 · `grc` 4,105 · `egy-Egyd` 1,483 · `arc` 1,216 · `ara` 967 · `xmr` 409 · `und` 168 … and 6 more (`nabu axis egyptian` lists all).
+
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 39 more (`nabu axis egyptian` lists all).
 
 ## Terminal setup
 

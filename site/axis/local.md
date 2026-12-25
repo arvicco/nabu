@@ -9,21 +9,9 @@ description: >-
 
 The canonical-memory shelves (architecture §16): local-language, local-lemmas, local-library, local-notes, local-source.
 
+**Main holdings** <span title="read live from the catalog">(largest first, as of 25 December 2026)</span>: Local library (PDFs, scans, articles (`local-library`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
-
-## The shelves
-
-A source wears every desk it serves — these five answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `local-language` | language dossiers | open | wired · manual | 656 dossiers |
-| `local-lemmas` | silver lemmas | open | wired · manual | 64,972,883 lemma rows |
-| `local-library` | texts | research_private | wired · manual | 159 docs / 44,871 passages |
-| `local-notes` | owner notes | open | wired · manual | 2 notes |
-| `local-source` | source records | open | wired · manual | 722 dossiers |
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `eng` 27 · `phn` 16 · `egy` 11 · `arc` 8 · `osc` 8 · `orv` 7 · `sga` 7 · `cel` 5 · `akk` 4 · `lav` 4 … and 40 more (`nabu axis local` lists all).
 
 ## The desk's instruments
 
@@ -62,6 +50,20 @@ nabu sync local-language              # re-derive the language cards after editi
 With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, this desk answers conversational research questions. Each example ran live against this library:
 
 - **“Is this language even covered here, before I conclude a word is unattested?”** → `nabu_status` — Per-source counts and recency, passages by language and license class, and what is excluded by default — the tool a careful model calls before trusting an empty search. Your own shelf notes ride show/define payloads wherever they touch a urn.
+
+## The shelves
+
+A source wears every desk it serves — these five answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
+|---|---|---|---|
+| `local-language` | language dossiers | open | 656 dossiers |
+| `local-lemmas` | silver lemmas | open | 64,972,883 lemma rows |
+| `local-library` | texts | research_private | 159 docs / 44,871 passages |
+| `local-notes` | owner notes | open | 2 notes |
+| `local-source` | source records | open | 722 dossiers |
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `eng` 27 · `phn` 16 · `egy` 11 · `arc` 8 · `osc` 8 · `orv` 7 · `sga` 7 · `cel` 5 · `akk` 4 · `lav` 4 … and 40 more (`nabu axis local` lists all).
 
 ## Terminal setup
 

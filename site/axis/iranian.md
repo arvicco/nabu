@@ -18,37 +18,9 @@ of the Achaemenid royal inscriptions, riding the shared cuneiform corpora
 (ORACC's `ario`, the CDLI catalog) whole — only their Old Persian column is
 Iranian.
 
+**Main holdings** <span title="read live from the catalog">(largest first, as of 25 December 2026)</span>: ORACC (`oracc`) · CDLI (`cdli`) · Ganjoor (`ganjoor`) · CAB manuscript transliterations (`cab-manuscripts`) · Wiktionary Persian (`wiktionary-fa`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
-
-## The shelves
-
-A source wears every desk it serves — these nineteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `bartholomae` | dictionary | nc | wired · manual | 7,959 entries |
-| `cab-corpus` | texts | nc | wired · manual | 58 docs / 17,175 passages |
-| `cab-manuscripts` | texts | nc | wired · manual | 76 docs / 231,012 passages |
-| `cdli` | tablet catalog | attribution | wired · manual | 353,156 docs / 2,186,961 passages |
-| `ganjoor` | texts | attribution | wired · manual | 126,165 docs / 1,453,355 passages |
-| `iedc` | texts | open | wired · manual | 1,316 docs / 5,493 passages |
-| `openampd` | texts | nc | wired · manual | 149 docs / 1,303 passages |
-| `oracc` | tablets | open | wired · manual | 141,993 docs / 2,235,206 passages / 280,190 entries |
-| `parsipy-stems` | dictionary | open | wired · manual | 9,717 entries |
-| `perseus-farsilit` | texts | attribution | wired · manual | 2 docs / 17,637 passages |
-| `shkz` | texts | open | wired · manual | 3 docs / 153 passages |
-| `skjaervo-khotanese` | texts | open | wired · manual | 2,357 docs / 14,574 passages |
-| `wiktionary-fa` | dictionary | attribution | wired · manual | 20,350 entries |
-| `wiktionary-ira-pro` | dictionary | attribution | wired · manual | 415 entries |
-| `wiktionary-kho` | dictionary | attribution | wired · manual | 29 entries |
-| `wiktionary-peo` | dictionary | attribution | wired · manual | 587 entries |
-| `wiktionary-sog` | dictionary | attribution | wired · manual | 35 entries |
-| `wiktionary-xbc` | dictionary | attribution | wired · manual | 168 entries |
-| `wiktionary-xpr` | dictionary | attribution | wired · manual | 59 entries |
-
-Private research materials are not listed.
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `sux` 289,202 · `akk` 177,002 · `fas` 146,364 · `qpn` 102,789 · `und` 74,258 · `akk-x-stdbab` 27,276 · `eng` 20,279 · `akk-x-neoass` 19,031 · `hit` 14,678 · `pal` 10,031 … and 46 more (`nabu axis iranian` lists all).
 
 ## The desk's instruments
 
@@ -94,6 +66,36 @@ nabu show urn:nabu:titus-avestan:avest020:Y.19.1  # a citation prefix opens into
 With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, this desk answers conversational research questions. Each example ran live against this library:
 
 - **“Where does the Avesta invoke Ahura Mazdā?”** → `nabu_search "ahura mazda" (lang: ave)` — Yasna and Yašt passages (Y.19.1, Y.58.8, Yt.3.2 …) served under their nc class with the TITUS/editors credit line riding every card — research-private terms, honored in the payload.
+
+## The shelves
+
+A source wears every desk it serves — these nineteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
+|---|---|---|---|
+| `bartholomae` | dictionary | nc | 7,959 entries |
+| `cab-corpus` | texts | nc | 58 docs / 17,175 passages |
+| `cab-manuscripts` | texts | nc | 76 docs / 231,012 passages |
+| `cdli` | tablet catalog | attribution | 353,156 docs / 2,186,961 passages |
+| `ganjoor` | texts | attribution | 126,165 docs / 1,453,355 passages |
+| `iedc` | texts | open | 1,316 docs / 5,493 passages |
+| `openampd` | texts | nc | 149 docs / 1,303 passages |
+| `oracc` | tablets | open | 141,993 docs / 2,235,206 passages / 280,190 entries |
+| `parsipy-stems` | dictionary | open | 9,717 entries |
+| `perseus-farsilit` | texts | attribution | 2 docs / 17,637 passages |
+| `shkz` | texts | open | 3 docs / 153 passages |
+| `skjaervo-khotanese` | texts | open | 2,357 docs / 14,574 passages |
+| `wiktionary-fa` | dictionary | attribution | 20,350 entries |
+| `wiktionary-ira-pro` | dictionary | attribution | 415 entries |
+| `wiktionary-kho` | dictionary | attribution | 29 entries |
+| `wiktionary-peo` | dictionary | attribution | 587 entries |
+| `wiktionary-sog` | dictionary | attribution | 35 entries |
+| `wiktionary-xbc` | dictionary | attribution | 168 entries |
+| `wiktionary-xpr` | dictionary | attribution | 59 entries |
+
+Private research materials are not listed.
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `sux` 289,202 · `akk` 177,002 · `fas` 146,364 · `qpn` 102,789 · `und` 74,258 · `akk-x-stdbab` 27,276 · `eng` 20,279 · `akk-x-neoass` 19,031 · `hit` 14,678 · `pal` 10,031 … and 46 more (`nabu axis iranian` lists all).
 
 ## Terminal setup
 

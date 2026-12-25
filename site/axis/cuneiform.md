@@ -9,36 +9,13 @@ description: >-
 
 The cuneiform-culture shelves: Oracc and CDLI, ETCSL's Sumerian literature, eBL's fragments, the Copenhagen Ugaritic Corpus (alphabetic cuneiform), and TLHdig shared with the Hittitologist.
 
+**Main holdings** <span title="read live from the catalog">(largest first, as of 25 December 2026)</span>: ORACC (`oracc`) · CDLI (`cdli`) · TLHdig (`tlhdig`) · eBL Fragmentarium (`ebl`) · ETCSL (`etcsl`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
-## The shelves
+## Examples
 
-A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `achemenet` | texts | attribution | wired · manual | 2,774 docs / 2,774 passages |
-| `cdli` | tablet catalog | attribution | wired · manual | 353,156 docs / 2,186,961 passages |
-| `cigs` | feature module | attribution | wired · manual | cuneiform site index — the findspot links of the tablets |
-| `cuc` | tablets | nc | wired · manual | 455 docs / 9,390 passages |
-| `ebl` | tablets | nc | wired · manual | 23,288 docs / 325,728 passages |
-| `edubba-overlay` | feature module | attribution | wired · manual | didactic overlay — course keywords and chapters on the sign cards |
-| `etcsl` | texts | nc | wired · frozen | 775 docs / 42,577 passages |
-| `mtaac` | texts | open | wired · manual | 977 docs / 10,461 passages |
-| `oracc` | tablets | open | wired · manual | 141,993 docs / 2,235,206 passages / 280,190 entries |
-| `osl` | feature module | open | wired · manual | Oracc Sign List — signs, values and codepoints behind nabu signs |
-| `pna` | feature module | attribution | wired · manual | person authority of the Neo-Assyrian Empire, with attestations |
-| `rsti` | texts | nc | wired · manual | 5,147 docs / 3,305 passages |
-| `seal` | texts | research_private | wired · manual | 408 docs / 14,953 passages |
-| `tlhdig` | tablets | attribution | wired · manual | 25,287 docs / 433,762 passages |
-| `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
-| `wiktionary-akk` | dictionary | attribution | wired · manual | 1,348 entries |
-| `wiktionary-hit` | dictionary | attribution | wired · manual | 481 entries |
-| `wiktionary-sux` | dictionary | attribution | wired · manual | 2,499 entries |
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `sux` 296,770 · `akk` 204,381 · `qpn` 102,789 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,276 · `eng` 20,659 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
-
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 38 more (`nabu axis cuneiform` lists all).
+{% include desk_examples/cuneiform.md %}
 
 ## The desk's instruments
 
@@ -80,6 +57,35 @@ nabu search --lemma šarru --lang akk --axis cuneiform  # the gold ORACC Akkadia
 With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, this desk answers conversational research questions. Each example ran live against this library:
 
 - **“Attestations of šarru 'king' — as lemma, not spelling.”** → `nabu_search (lemma: šarru, lang: akk)` — Logographic LUGAL spellings resolved through ORACC's lemmatization — the first hits are the Cyrus Cylinder's opening lines, each with the surface form shown beside the lemma.
+
+## The shelves
+
+A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
+|---|---|---|---|
+| `achemenet` | texts | attribution | 2,774 docs / 2,774 passages |
+| `cdli` | tablet catalog | attribution | 353,156 docs / 2,186,961 passages |
+| `cigs` | feature module | attribution | cuneiform site index — the findspot links of the tablets |
+| `cuc` | tablets | nc | 455 docs / 9,390 passages |
+| `ebl` | tablets | nc | 23,288 docs / 325,728 passages |
+| `edubba-overlay` | feature module | attribution | didactic overlay — course keywords and chapters on the sign cards |
+| `etcsl` | texts | nc | 775 docs / 42,577 passages |
+| `mtaac` | texts | open | 977 docs / 10,461 passages |
+| `oracc` | tablets | open | 141,993 docs / 2,235,206 passages / 280,190 entries |
+| `osl` | feature module | open | Oracc Sign List — signs, values and codepoints behind nabu signs |
+| `pna` | feature module | attribution | person authority of the Neo-Assyrian Empire, with attestations |
+| `rsti` | texts | nc | 5,147 docs / 3,305 passages |
+| `seal` | texts | research_private | 408 docs / 14,953 passages |
+| `tlhdig` | tablets | attribution | 25,287 docs / 433,762 passages |
+| `ud` | treebank | nc | 143 docs / 430,465 passages |
+| `wiktionary-akk` | dictionary | attribution | 1,348 entries |
+| `wiktionary-hit` | dictionary | attribution | 481 entries |
+| `wiktionary-sux` | dictionary | attribution | 2,499 entries |
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `sux` 296,770 · `akk` 204,381 · `qpn` 102,789 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,276 · `eng` 20,659 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
+
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 38 more (`nabu axis cuneiform` lists all).
 
 ## Terminal setup
 

@@ -9,34 +9,13 @@ description: >-
 
 The Sabellic, Etruscan, Venetic and Raetic epigraphic shelves (CEIPoM, ItAnt, the Etruscan editions, TIR), Lepontic at the Celtic border, I.Sicily's island mix, and the Sabellic-to-Latin loan lane.
 
+**Main holdings** <span title="read live from the catalog">(largest first, as of 25 December 2026)</span>: I.Sicily (`isicily`) · OpenEtruscan (`open-etruscan`) · CEIPoM (`ceipom`) · Corpus ItAnt (`itant`) · Larth ETP glossary (`larth-etp`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
-## The shelves
+## Examples
 
-A source wears every desk it serves — these fourteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `burman-concordance` | feature module | open | wired · manual | concordance crosswalk between the Italic inscription editions |
-| `ceipom` | inscriptions | attribution | wired · frozen | 3,871 docs / 5,303 passages |
-| `etruscan-loans` | dictionary | attribution | wired · frozen | 199 entries |
-| `isicily` | inscriptions | attribution | wired · manual | 6,784 docs / 18,056 passages |
-| `itant` | inscriptions | nc | wired · manual | 1,160 docs / 1,283 passages |
-| `larth-etp` | dictionary | attribution | wired · manual | 1,122 entries |
-| `lexicon-itant` | dictionary | nc | wired · manual | 809 entries |
-| `lexlep` | inscriptions | nc | wired · manual | 494 docs / 570 passages |
-| `lexlep-words` | dictionary | nc | wired · manual | 627 entries |
-| `open-etruscan` | inscriptions | attribution | wired · frozen | 8,047 docs / 8,047 passages |
-| `sabellic-loans` | dictionary | attribution | wired · frozen | 85 entries |
-| `tir` | inscriptions | nc | wired · manual | 389 docs / 434 passages |
-| `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
-| `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
-
-Private research materials are not listed.
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `ett` 8,087 · `eng` 3,329 · `grc` 3,228 · `lat` 2,676 · `osc` 1,373 · `ita` 709 · `xum` 687 · `xlp` 633 · `cms` 591 · `osc-Ital-x-oscetr` 501 … and 21 more (`nabu axis italic` lists all).
-
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 25 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 57 more (`nabu axis italic` lists all).
+{% include desk_examples/italic.md %}
 
 ## The desk's instruments
 
@@ -78,6 +57,33 @@ nabu define "*deiwos"                 # a Proto-Italic reconstruction, with its 
 With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, this desk answers conversational research questions. Each example ran live against this library:
 
 - **“Etruscan inscriptions naming Larth?”** → `nabu_search larth (lang: ett)` — CIE 1772 with both faces of the stone transcribed — the Tyrsenian shelves answer alongside the Sabellic ones on this desk.
+
+## The shelves
+
+A source wears every desk it serves — these fourteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
+|---|---|---|---|
+| `burman-concordance` | feature module | open | concordance crosswalk between the Italic inscription editions |
+| `ceipom` | inscriptions | attribution | 3,871 docs / 5,303 passages |
+| `etruscan-loans` | dictionary | attribution | 199 entries |
+| `isicily` | inscriptions | attribution | 6,784 docs / 18,056 passages |
+| `itant` | inscriptions | nc | 1,160 docs / 1,283 passages |
+| `larth-etp` | dictionary | attribution | 1,122 entries |
+| `lexicon-itant` | dictionary | nc | 809 entries |
+| `lexlep` | inscriptions | nc | 494 docs / 570 passages |
+| `lexlep-words` | dictionary | nc | 627 entries |
+| `open-etruscan` | inscriptions | attribution | 8,047 docs / 8,047 passages |
+| `sabellic-loans` | dictionary | attribution | 85 entries |
+| `tir` | inscriptions | nc | 389 docs / 434 passages |
+| `ud` | treebank | nc | 143 docs / 430,465 passages |
+| `wiktionary-recon` | dictionary | attribution | 376,415 entries |
+
+Private research materials are not listed.
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `ett` 8,087 · `eng` 3,329 · `grc` 3,228 · `lat` 2,676 · `osc` 1,373 · `ita` 709 · `xum` 687 · `xlp` 633 · `cms` 591 · `osc-Ital-x-oscetr` 501 … and 21 more (`nabu axis italic` lists all).
+
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 25 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 57 more (`nabu axis italic` lists all).
 
 ## Terminal setup
 

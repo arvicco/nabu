@@ -16,42 +16,9 @@ works live below. Its scope is PD text ONLY: discovery excludes the
 in-copyright works before any file is touched. Ruby (振り仮名) readings ride as annotations over the base text,
 never spliced into it; the 底本 colophon is carried as document metadata.
 
+**Main holdings** <span title="read live from the catalog">(largest first, as of 25 December 2026)</span>: NDL 次世代デジタルライブラリー (`ndl-kotenseki`) · Aozora Bunko 青空文庫 (`aozora`) · EDRDG (`edrdg`) · みんなで翻刻 honkoku-data (`honkoku`) · Unihan (`unihan`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
-
-## The shelves
-
-A source wears every desk it serves — these twenty-four answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `aozora` | texts | open | wired · manual | 17,195 docs / 2,991,807 passages |
-| `edrdg` | dictionary | attribution | wired · manual | 231,322 entries |
-| `engishiki` | texts | attribution | wired · manual | 30 docs / 2,326 passages |
-| `hachidaishu` | annotated corpus | attribution | wired · frozen | 8 docs / 9,499 passages |
-| `haga-jinmei` | dictionary | open | wired · manual | 54,558 entries |
-| `hdic` | dictionary | attribution | wired · manual | 96,414 entries |
-| `honkoku` | texts | attribution | wired · manual | 6,326 docs / 135,208 passages |
-| `ja-wikisource` | texts | attribution | wired · manual | 838 docs / 88,745 passages |
-| `kokubunken` | texts | attribution | wired · manual | 3 docs / 1,723 passages |
-| `kouigenji` | texts | attribution | wired · manual | 54 docs / 25,065 passages |
-| `kradfile` | dictionary | attribution | wired · manual | 6,355 entries |
-| `ndl-kotenseki` | texts | open | wired · manual | 73,090 docs / 4,069,077 passages |
-| `ninjal-textdb` | texts | attribution | wired · manual | 3 docs / 22,105 passages / 32,878 entries |
-| `nrct` | feature module | attribution | wired · manual | historical placenames of Japan — the Japanese place lane |
-| `okinawa-go-jiten` | dictionary | attribution | wired · manual | 14,549 entries |
-| `oncoj` | annotated corpus | attribution | wired · frozen | 4,991 docs / 33,192 passages |
-| `oncoj-lexicon` | dictionary | attribution | wired · frozen | 5,869 entries |
-| `robbeetstriangulation` | dictionary | attribution | wired · manual | 3,173 entries |
-| `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
-| `unihan` | dictionary | open | wired · manual | 102,998 entries |
-| `wiktionary-ain` | dictionary | attribution | wired · manual | 2,078 entries |
-| `wiktionary-jpx-pro` | dictionary | attribution | wired · manual | 470 entries |
-| `wiktionary-jpx-ryu-pro` | dictionary | attribution | wired · manual | 483 entries |
-| `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `jpn` 455,225 · `zho` 430,294 · `lzh` 63,831 · `ryu` 14,549 · `ojp` 11,413 · `tut` 3,173 · `ain` 2,078 · `jpx-ryu-pro` 483 · `jpx-pro` 470 · `eng` 2.
-
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 25 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 57 more (`nabu axis japonic` lists all).
 
 ## The desk's instruments
 
@@ -103,6 +70,41 @@ nabu search 吾輩は猫である --lang jpn        # Sōseki's opening line, to
 With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, this desk answers conversational research questions. Each example ran live against this library:
 
 - **“Old Japanese lines about mountains?”** → `nabu_search yama (lang: ojp)` — Kojiki kayō and Man'yōshū lines (unebwi yama — Mount Unebi) — the ONCOJ shelf stores romanized Old Japanese, so type romaji.
+
+## The shelves
+
+A source wears every desk it serves — these twenty-four answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
+|---|---|---|---|
+| `aozora` | texts | open | 17,195 docs / 2,991,807 passages |
+| `edrdg` | dictionary | attribution | 231,322 entries |
+| `engishiki` | texts | attribution | 30 docs / 2,326 passages |
+| `hachidaishu` | annotated corpus | attribution | 8 docs / 9,499 passages |
+| `haga-jinmei` | dictionary | open | 54,558 entries |
+| `hdic` | dictionary | attribution | 96,414 entries |
+| `honkoku` | texts | attribution | 6,326 docs / 135,208 passages |
+| `ja-wikisource` | texts | attribution | 838 docs / 88,745 passages |
+| `kokubunken` | texts | attribution | 3 docs / 1,723 passages |
+| `kouigenji` | texts | attribution | 54 docs / 25,065 passages |
+| `kradfile` | dictionary | attribution | 6,355 entries |
+| `ndl-kotenseki` | texts | open | 73,090 docs / 4,069,077 passages |
+| `ninjal-textdb` | texts | attribution | 3 docs / 22,105 passages / 32,878 entries |
+| `nrct` | feature module | attribution | historical placenames of Japan — the Japanese place lane |
+| `okinawa-go-jiten` | dictionary | attribution | 14,549 entries |
+| `oncoj` | annotated corpus | attribution | 4,991 docs / 33,192 passages |
+| `oncoj-lexicon` | dictionary | attribution | 5,869 entries |
+| `robbeetstriangulation` | dictionary | attribution | 3,173 entries |
+| `ud` | treebank | nc | 143 docs / 430,465 passages |
+| `unihan` | dictionary | open | 102,998 entries |
+| `wiktionary-ain` | dictionary | attribution | 2,078 entries |
+| `wiktionary-jpx-pro` | dictionary | attribution | 470 entries |
+| `wiktionary-jpx-ryu-pro` | dictionary | attribution | 483 entries |
+| `wiktionary-recon` | dictionary | attribution | 376,415 entries |
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `jpn` 455,225 · `zho` 430,294 · `lzh` 63,831 · `ryu` 14,549 · `ojp` 11,413 · `tut` 3,173 · `ain` 2,078 · `jpx-ryu-pro` 483 · `jpx-pro` 470 · `eng` 2.
+
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 25 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 57 more (`nabu axis japonic` lists all).
 
 ## Terminal setup
 

@@ -9,24 +9,13 @@ description: >-
 
 The languages of the Pacific in their own historical texts, opening on the Niupepa collection: the Māori-language newspapers of 1842–1932 at the page grain, with the island print shelves joining as their packets land.
 
+**Main holdings** <span title="read live from the catalog">(largest first, as of 25 December 2026)</span>: eBible.org Pacific Bibles (`ebible-pacific`) · Niupepa (`niupepa`) · Wiktionary Proto-Malayo-Polynesian (`wiktionary-poz-pro`) · CEIPP rongorongo corpus (`ceipp-rongorongo`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
-
-## The shelves
-
-A source wears every desk it serves — these four answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `ceipp-rongorongo` | texts | nc | wired · manual | 25 docs / 314 passages |
-| `ebible-pacific` | texts | open | wired · manual | 100 docs / 48,762 passages |
-| `niupepa` | texts | research_private | wired · manual | 1,465 docs / 14,816 passages |
-| `wiktionary-poz-pro` | dictionary | attribution | wired · manual | 741 entries |
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `mri` 1,465 · `poz-pro` 741 · `haw` 66 · `pon` 28 · `rap` 25 · `cha` 6.
 
 ## The desk's instruments
 
-No desk-specific instruments curated yet — the generic surfaces above apply.
+No desk-specific instruments curated yet — the generic surfaces below apply.
 
 ## Working the pacific desk
 
@@ -40,6 +29,19 @@ nabu list --axis pacific          # the shelf census, this desk only
 nabu axis pacific                 # the desk card: members, holdings, gold coverage
 nabu search WORD --axis pacific   # a query scoped to this desk's shelves
 ```
+
+## The shelves
+
+A source wears every desk it serves — these four answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
+|---|---|---|---|
+| `ceipp-rongorongo` | texts | nc | 25 docs / 314 passages |
+| `ebible-pacific` | texts | open | 100 docs / 48,762 passages |
+| `niupepa` | texts | research_private | 1,465 docs / 14,816 passages |
+| `wiktionary-poz-pro` | dictionary | attribution | 741 entries |
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `mri` 1,465 · `poz-pro` 741 · `haw` 66 · `pon` 28 · `rap` 25 · `cha` 6.
 
 ---
 
