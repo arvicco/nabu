@@ -4,10 +4,10 @@ sources:
     lect: {posture: dates, note: "per charter, read off its lines (the adapter's CHARTERS table):
         Latin → bare lat, staged lat:med by the charter's year (50); Portuguese before 1400 →
         roa-opt, Old Galician-Portuguese — the registry's own rule that a pre-1400 Portuguese claim
-        belongs to the roa-opt node (11); from 1400 → pt (6). Declared coarse: a charter rides its
-        majority language — a later copy's Portuguese rubric on a Latin charter and the Latin
-        charter inside a Portuguese instrument (Guarda 1411, Salvaterra 1475) ride the charter's
-        code; no Middle Portuguese stage exists in the registry"}
+        belongs to the roa-opt node (11); from 1400 → pt (6), staged pt:mid (Middle Portuguese,
+        1400–1550) by the charter's year. Declared coarse: a charter rides its majority language —
+        a later copy's Portuguese rubric on a Latin charter and the Latin charter inside a
+        Portuguese instrument (Guarda 1411, Salvaterra 1475) ride the charter's code"}
     dating: {posture: dated, note: "67 of 67: the year of each folder name (foral_de_guarda_1217 →
         1217) — the act's year as the project files it, a one-year envelope (:structured lane, no
         class); the copy's own date is not stated"}
