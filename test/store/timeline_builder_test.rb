@@ -231,6 +231,31 @@ module Store
       assert_equal "Nabonidus (555–539)", row[:date_raw]
     end
 
+    # The live API's Assyrian eponym date object (urn:nabu:ebl:1882,0522.533,
+    # the real shape): the eponym year is a year of the list (648 BCE),
+    # finer than the Neo-Assyrian band; a broken or uncertain eponym falls
+    # through. The excavation site rides as the find-spot.
+    def test_metadata_dates_ebl_eponym_years_and_the_find_site
+      eponym = { "date" => "648", "name" => "Belšunu", "title" => "Belšunu", "phase" => "NA",
+                 "isBroken" => false, "isUncertain" => false }
+      seed_metadata_doc("ebl", "urn:nabu:ebl:ep1",
+                        { "period" => "Neo-Assyrian", "findspot" => "Nineveh",
+                          "date" => { "year" => { "value" => "1" }, "eponym" => eponym,
+                                      "isAssyrianDate" => true, "isSeleucidEra" => false } })
+      seed_metadata_doc("ebl", "urn:nabu:ebl:ep2",
+                        { "period" => "Neo-Assyrian",
+                          "date" => { "eponym" => eponym.merge("isUncertain" => true),
+                                      "isAssyrianDate" => true, "isSeleucidEra" => false } })
+      build!
+
+      row = timeline_for("urn:nabu:ebl:ep1")
+      assert_equal [-648, -648], [row[:not_before], row[:not_after]], "the eponym's year"
+      assert_equal "eponym Belšunu (648)", row[:date_raw]
+      assert_equal "Nineveh", row[:place_name]
+      uncertain = timeline_for("urn:nabu:ebl:ep2")
+      refute_equal(-648, uncertain[:not_before], "an uncertain eponym falls through to the period band")
+    end
+
     def test_metadata_dates_place_only_document_gets_a_place_row
       seed_metadata_doc("elephantine", "urn:nabu:elephantine:100001",
                         { "place" => { "ancient" => "Syene" } })

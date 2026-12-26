@@ -36,7 +36,9 @@ module Nabu
       #     — a one-year envelope; year-less records mint nothing).
       #   :period_label — top-level "period" Assyriological labels banded
       #     through the ruled config/period_bands.yml table (ebl, P62-0 —
-      #     the P61-1 sweep's pending served; unruled labels mint nothing).
+      #     the P61-1 sweep's pending served; unruled labels mint nothing),
+      #     finer where the "date" object allows: a Seleucid-era year, a
+      #     named king's reign, an Assyrian eponym's year.
       #   :compact_date_keys — top-level "datefrom"/"dateto" YYYYMMDD
       #     strings (fornsvenska P104-1: "12800101"/"12901231" → 1280/1290;
       #     the display "date" string rides raw).
@@ -882,6 +884,9 @@ module Nabu
         # behavior is untouched.
         PLACE_KEYS = {
           "seal" => "provenance", "rsti" => "findspot", "titus-tocharian-a" => "findspot",
+          # The eBL API's excavation site ("Nineveh", "Uruk") on the
+          # fragments its refresh read carries.
+          "ebl" => "findspot",
           "titus-manichaica" => "findspot",
           "titus-sogdian" => "findspot",
           "titus-tocharian-b" => "findspot",
@@ -1375,7 +1380,7 @@ module Nabu
         end
 
         def period_label(meta)
-          seleucid_era(meta["date"]) || king_reign(meta["date"]) || period_band(meta)
+          seleucid_era(meta["date"]) || king_reign(meta["date"]) || eponym_year(meta["date"]) || period_band(meta)
         end
 
         # P104-1 (attributed-era dating, its own labeled class): the cbeta header byline's dynasty seat
@@ -1628,6 +1633,22 @@ module Nabu
           return nil unless from > to # descending = unambiguously BCE
 
           [-from, -to, "#{king['name']} (#{king['date']})".strip]
+        end
+
+        # An Assyrian eponym date object (the eBL API's "eponym": {"date":
+        # "648", "name"}) dates the tablet to the eponym's year of the list,
+        # BCE — a one-year envelope. A broken or uncertain eponym, or a
+        # year that is not a plain number, falls through to the period band.
+        EPONYM_YEAR = /\A\d{1,4}\z/
+        def eponym_year(date)
+          eponym = date.is_a?(Hash) ? date["eponym"] : nil
+          return nil unless eponym.is_a?(Hash) && !eponym["isBroken"] && !eponym["isUncertain"]
+
+          year = eponym["date"].to_s.strip
+          return nil unless EPONYM_YEAR.match?(year) && Integer(year, 10).positive?
+
+          bce = signed_from_bce(Integer(year, 10))
+          [bce, bce, "eponym #{eponym['name']} (#{year})"]
         end
 
         # A date-object component's integer value, nil when broken,
