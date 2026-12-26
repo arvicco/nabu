@@ -320,9 +320,12 @@ document title, and a bounded text/snippet (lemma hits also return the matched
 surface forms, and a morph-filtered hit its decoded `morph` evidence). A hit
 whose document is dated carries `date` — `{span, basis, century}`: the bounds
 and class of the document's primary dated row (`Query::DateBasis`: the row
-`nabu show` renders — document grain, a bound held, composition before
+`nabu show` renders — document grain, a bound held, composition (a work's
+cited date, `config/work_dates.yml`, before the author-era rows) before
 artifact before attributed before edition before a silver estimate, then the
-earliest) and the century of that row's midpoint — read for the whole page
+earliest) and the century of that row's midpoint, with the signed years
+`not_before`/`not_after` beside the span and, when the primary row is not a
+print's, the edition's print year as `edition` — read for the whole page
 at once (two indexed reads), never per hit; an undated document's hit carries
 no `date`. A `sort: "date"` page keeps its own `date`, whose century is the
 lemma card's (the envelope over all the document's dated rows); the two

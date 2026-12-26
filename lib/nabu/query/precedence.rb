@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "../store/same_sentence_links"
+require_relative "date_basis"
 
 module Nabu
   module Query
@@ -45,6 +46,12 @@ module Nabu
       # The date classes that date a TEXT, best first; an edition's print
       # year ("edition") never does.
       DATE_CLASSES = [COMPOSITION, "artifact", "attributed", "silver"].freeze
+      # The tiers a candidate year ranks by: the cited work date (the work's
+      # own year — DateBasis::WORK_AXIS_SOURCE) before every other
+      # composition row, which may date only the author (a life span: the
+      # earliest bound would be a birth year), then the classes above.
+      WORK_TIER = "work"
+      DATE_TIERS = [WORK_TIER, *DATE_CLASSES].freeze
       # A plain-word query: letters, marks, digits and spaces only, once
       # balanced phrase quotes are dropped. Phrase quotes only bind the
       # words together — the very claim the rule tests — so "μῆνιν ἄειδε"
@@ -88,10 +95,10 @@ module Nabu
         return {} if ids.empty? || !catalog.table_exists?(:document_axes)
 
         candidates = Hash.new { |hash, key| hash[key] = [] }
-        dated_rows(catalog, ids).each { |id, klass, year| candidates[id] << [klass, year] }
-        work_rows(catalog, ids).each { |id, year| candidates[id] << [COMPOSITION, year] }
+        dated_rows(catalog, ids).each { |id, klass, lane, year| candidates[id] << [tier(klass, lane), year] }
+        work_rows(catalog, ids).each { |id, lane, year| candidates[id] << [tier(COMPOSITION, lane), year] }
         candidates.transform_values do |rows|
-          best = rows.min_by { |klass, _| DATE_CLASSES.index(klass) }.first
+          best = rows.min_by { |klass, _| DATE_TIERS.index(klass) }.first
           rows.select { |klass, _| klass == best }.map(&:last).min
         end
       end
@@ -269,11 +276,15 @@ module Nabu
       def dated_rows(catalog, ids)
         catalog[:document_axes].where(document_id: ids, date_class: DATE_CLASSES)
                                .exclude(not_before: nil, not_after: nil)
-                               .select_map([:document_id, :date_class,
+                               .select_map([:document_id, :date_class, :axis_source,
                                             Sequel.function(:coalesce, :not_before, :not_after).as(:year)])
       end
 
-      # [document id, year] for every composition date of an edition or
+      # A candidate's tier: the work-date lane's rows apart from the rest of
+      # their class.
+      def tier(klass, lane) = lane == DateBasis::WORK_AXIS_SOURCE ? WORK_TIER : klass
+
+      # [document id, lane, year] for every composition date of an edition or
       # excerpt of a work the document holds (the registry; none when it is
       # not built).
       def work_rows(catalog, ids)
@@ -286,7 +297,7 @@ module Nabu
                .join(:document_axes, document_id: Sequel[:them][:document_id])
                .where(Sequel[:them][:role] => WORK_ROLES, Sequel[:document_axes][:date_class] => COMPOSITION)
                .exclude(Sequel[:document_axes][:not_before] => nil, Sequel[:document_axes][:not_after] => nil)
-               .select_map([Sequel[:mine][:document_id],
+               .select_map([Sequel[:mine][:document_id], Sequel[:document_axes][:axis_source],
                             Sequel.function(:coalesce, Sequel[:document_axes][:not_before],
                                             Sequel[:document_axes][:not_after]).as(:year)])
       end

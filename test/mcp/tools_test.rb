@@ -931,7 +931,8 @@ module MCP
       body = payload(call("nabu_search", { "lemma" => "λέγω", "sort" => "date" }))
       matches = body.fetch("matches")
       assert_equal(%w[urn:d:old:1 urn:d:young:1], matches.map { |hit| hit.fetch("urn") })
-      assert_equal({ "span" => "450–400 BCE", "basis" => "composition", "century" => "5th c. BCE" },
+      assert_equal({ "span" => "450–400 BCE", "basis" => "composition", "century" => "5th c. BCE",
+                     "not_before" => -450, "not_after" => -400 },
                    matches.first.fetch("date"))
       assert_equal "artifact", matches.last.fetch("date").fetch("basis")
       assert_match(/sorted by date, oldest first/, body.fetch("note"))

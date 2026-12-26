@@ -243,7 +243,8 @@ module MCP
       Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
 
       matches = call("nabu_search", { "query" => "arma" }).fetch("matches").to_h { |hit| [hit["urn"], hit] }
-      assert_equal({ "span" => "29–19 BCE", "basis" => "composition", "century" => "1st c. BCE" },
+      assert_equal({ "span" => "29–19 BCE", "basis" => "composition", "century" => "1st c. BCE",
+                     "not_before" => -29, "not_after" => -19 },
                    matches.fetch("#{DOC}:1.1").fetch("date"))
       refute matches.fetch("urn:nabu:cantus:x:1").key?("date"), "an undated document's hit adds no key"
     end

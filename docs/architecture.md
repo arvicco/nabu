@@ -2500,7 +2500,9 @@ claim nor the library's). Since migration 059
 every row carries a class: the column is `NOT NULL ON CONFLICT REPLACE
 DEFAULT 'artifact'`, so a writer that omits the class stores
 `"artifact"`. A document's PRIMARY dated row ranks by class first —
-composition, artifact, attributed, edition, silver — then by earliest date; the
+composition, artifact, attributed, edition, silver, with the cited
+work-date lane (axis_source `work-dates`, below) ahead of every other
+composition row — then by earliest date; the
 `--from`/`--to` window reads every upstream dated row except an
 edition-class one, which answers only for a document with no other
 upstream date (a print year never dates a work its composition date
@@ -2582,7 +2584,25 @@ numbers to Musisque Deoque author codes through the ruled
 `config/phi_concordance.yml` (one row per textgroup, a reason on each,
 unjoined rows declared) and dates each Latin edition by the author's
 life span as MQDQ's header states it, else by MQDQ's own era codes for
-that author (axis_source `phi-concordance`, date_class `composition`). The
+that author (axis_source `phi-concordance`, date_class `composition`).
+Both concordances date the AUTHOR (a life span, a century), not the
+work, so the `WorkDates` lane states the work's own year — the speech
+delivered, the play produced, the poem composed — from the cited table
+`config/work_dates.yml` (`Nabu::WorkDates`: one row per CTS work urn,
+signed not_before/not_after, a basis word and a citation, a row without a
+citation refused at load). Every original-language document whose urn
+names a tabled work, in any source (perseus-latin, perseus-greek,
+first1k-greek, the treebanks, cllg), gains axis_source `work-dates`,
+date_class `composition`, date_raw naming basis, span and citation;
+`Query::DateBasis` ranks it ahead of the other composition rows and
+`Query::Precedence` reads it as its own tier, so a hit's date, the date
+sort and the earliest-composed ordering read the work's year while the
+author and edition rows stay beside it (a hit's `date` carries the print
+year as `edition`). A sync of any CTS source re-derives the lane;
+`nabu layer work-dates` re-mints it on a loaded catalog without a
+re-parse. No open bulk table joins composition dates to CTS work numbers
+(Wikidata carries TLG and Perseus author ids, no work-level property), so
+the table is curated from the standard handbooks. The
 `ItkcAuthorDates` lane is the same in-library JOIN shape against a
 reference module: the itkc-catalog module holds the ITKC OpenAPI 서지
 records (MO/GO/KP — author, birth/death years, original print year;

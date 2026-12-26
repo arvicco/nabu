@@ -690,6 +690,9 @@ module Nabu
       # Its Latin twin joins perseus-latin to mqdq's author dates through
       # the ruled config/phi_concordance.yml.
       Store::TimelineBuilder::PhiConcordanceDates.refresh_source!(catalog: @db, slug: entry.slug)
+      # The cited work-level composition dates (config/work_dates.yml):
+      # a sync of any source holding CTS urns re-derives the lane.
+      Store::TimelineBuilder::WorkDates.refresh_source!(catalog: @db, slug: entry.slug)
       # P122-1: a load may have minted documents an armed shelf estimates
       # (or withdrawn some) — re-project the silver-date lane wholesale (a
       # shelf-sized pass; an unarmed or absent shelf touches nothing).

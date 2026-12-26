@@ -24,7 +24,8 @@ module Nabu
         "relevance-ranked and bounded (default " \
         "#{SEARCH_DEFAULT_LIMIT}, max #{SEARCH_MAX_LIMIT}) with an honest 'showing k' note; " \
         "each carries urn, language, license_class, and source — PRESERVE the license fields " \
-        "when quoting — and, when its document is dated, `date` {span, basis, century}. " \
+        "when quoting — and, when its document is dated, `date` {span, basis, century, the signed " \
+        "not_before/not_after, and `edition` — the print year — when the date is the text's}. " \
         "`meter`/`meter_pattern` (text search only) restrict hits to metrically " \
         "SCANNED passages — the pedecerto (Latin) / hypotactic (Greek) meter enrichment layer; " \
         "the note names that layer or explains an empty one. `words` (text search only) is the " \
@@ -1228,7 +1229,12 @@ module Nabu
       def date_payload(date)
         return { span: nil, basis: nil, century: nil } unless date.dated?
 
-        { span: date.span, basis: date.date_class || "artifact", century: Nabu::Timeline.century_label(date.century) }
+        payload = { span: date.span, basis: date.date_class || "artifact",
+                    century: Nabu::Timeline.century_label(date.century) }
+        # the signed bounds beside the span, as on every text hit's date
+        payload[:not_before] = date.not_before if date.not_before
+        payload[:not_after] = date.not_after if date.not_after
+        payload
       end
 
       # One line that makes "no matches" interpretable without a second call.

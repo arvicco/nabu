@@ -269,13 +269,38 @@ module Nabu
       # composition before artifact before attributed before edition before
       # a silver estimate, then the earliest, then the row id); its century
       # is that row's midpoint (DateBasis.century) — not the lemma card's
-      # envelope, which reads the whole timeline.
+      # envelope, which reads the whole timeline. The signed bounds ride
+      # beside the span (not_before/not_after, negative = BCE, each present
+      # when held) for a reader that computes with the years; and when the
+      # primary row is not an edition's, the earliest print year a document-
+      # grain edition row holds stays available as `edition` (a span).
       def dates(document_ids)
-        DateBasis.primary_rows(@catalog, document_ids).transform_values do |row|
-          { span: Timeline.format_span(row[:not_before], row[:not_after]),
-            basis: row[:date_class] || DateBasis::ARTIFACT,
-            century: Timeline.century_label(DateBasis.century(row[:not_before], row[:not_after])) }
+        primary = DateBasis.primary_rows(@catalog, document_ids)
+        editions = edition_spans(primary.reject { |_, row| row[:date_class] == DateBasis::EDITION }.keys)
+        primary.to_h do |id, row|
+          date = { span: Timeline.format_span(row[:not_before], row[:not_after]),
+                   basis: row[:date_class] || DateBasis::ARTIFACT,
+                   century: Timeline.century_label(DateBasis.century(row[:not_before], row[:not_after])) }
+          date[:not_before] = row[:not_before] if row[:not_before]
+          date[:not_after] = row[:not_after] if row[:not_after]
+          date[:edition] = editions[id] if editions[id]
+          [id, date]
         end
+      end
+
+      # { document id => its earliest edition-class row's span }.
+      def edition_spans(document_ids)
+        return {} if document_ids.empty?
+
+        @catalog[:document_axes].where(document_id: document_ids, passage_seq_from: nil,
+                                       date_class: DateBasis::EDITION)
+                                .where(Sequel.|(Sequel.~(not_before: nil), Sequel.~(not_after: nil)))
+                                .select(:document_id, :id, :not_before, :not_after).all
+                                .group_by { |row| row[:document_id] }
+                                .transform_values do |rows|
+                                  row = rows.min_by { |each| [each[:not_before] || each[:not_after], each[:id]] }
+                                  Timeline.format_span(row[:not_before], row[:not_after])
+                                end
       end
 
       # The lect facet row (value + its provenance basis) and the kind rows
