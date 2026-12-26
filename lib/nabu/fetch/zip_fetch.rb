@@ -290,7 +290,7 @@ module Nabu
       @progress&.call("Downloading #{url}…\n")
       response, = RedirectFollow.get(url, http: @http, error: Error,
                                           headers: conditional_headers, accept: [200, 304],
-                                          stream: stream)
+                                          stream: stream, tries: RedirectFollow::TRANSIENT_TRIES)
       response
     end
 

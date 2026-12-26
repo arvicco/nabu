@@ -51,7 +51,7 @@ module Nabu
     # GET +url+ (redirects followed), write the body binary into +dir+ under
     # the derived collision-safe name, return the absolute path.
     def fetch(url, dir:)
-      response, final_url = RedirectFollow.get(url, http: @http, error: Error)
+      response, final_url = RedirectFollow.get(url, http: @http, error: Error, tries: RedirectFollow::TRANSIENT_TRIES)
       path = unique_path(dir, filename_for(response, final_url, url))
       File.binwrite(path, response.body.to_s.b)
       path

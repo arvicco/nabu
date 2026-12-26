@@ -173,4 +173,138 @@ class RedirectFollowTest < Minitest::Test
     assert_equal target, RedirectThenTap.urls.last,
                  "the redirect hop must hit the Location byte-for-byte"
   end
+
+  # --- the bounded transient retry (a sidecar's one 503 cost a whole sync) ---
+  # Opt-in per caller (+tries:+); the paced engine keeps its own rules. The
+  # sleeper is injected: no test ever sleeps.
+
+  def get_tried(slept, tries: Nabu::RedirectFollow::TRANSIENT_TRIES)
+    Nabu::RedirectFollow.get(URL, http: Faraday.new, error: Nabu::Error, tries: tries,
+                                  sleeper: ->(s) { slept << s })
+  end
+
+  def test_a_503_then_a_200_succeeds_after_one_wait
+    stub_request(:get, URL).to_return({ status: 503 }, { status: 200, body: "second answer" })
+    slept = []
+    response, = get_tried(slept)
+    assert_equal "second answer", response.body
+    assert_equal 1, slept.size
+    assert_operator slept.first, :<=, 10, "a wait of a few seconds"
+    assert_requested :get, URL, times: 2
+  end
+
+  def test_502_and_504_are_retried_too
+    stub_request(:get, URL).to_return({ status: 502 }, { status: 504 }, { status: 200, body: "ok" })
+    slept = []
+    response, = get_tried(slept)
+    assert_equal "ok", response.body
+    assert_equal 2, slept.size
+    assert_operator slept[1], :>=, slept[0], "the wait backs off"
+  end
+
+  def test_three_503s_raise_the_callers_error_naming_the_tries
+    stub_request(:get, URL).to_return(status: 503)
+    slept = []
+    error = assert_raises(Nabu::Error) { get_tried(slept) }
+    assert_match(/HTTP 503 for #{Regexp.escape(URL)}/, error.message)
+    assert_match(/3 tries/, error.message)
+    assert_equal 2, slept.size
+    assert_requested :get, URL, times: 3
+  end
+
+  def test_without_tries_a_503_raises_at_once_as_before
+    stub_request(:get, URL).to_return(status: 503)
+    slept = []
+    error = assert_raises(Nabu::Error) do
+      Nabu::RedirectFollow.get(URL, http: Faraday.new, error: Nabu::Error, sleeper: ->(s) { slept << s })
+    end
+    assert_equal "HTTP 503 for #{URL}", error.message
+    assert_empty slept
+    assert_requested :get, URL, times: 1
+  end
+
+  def test_refusals_are_never_retried
+    [401, 403, 404, 429].each do |status|
+      WebMock.reset!
+      stub_request(:get, URL).to_return(status: status)
+      slept = []
+      assert_raises(Nabu::Error) { get_tried(slept) }
+      assert_empty slept, "HTTP #{status} is a refusal or an answer, never retried"
+      assert_requested :get, URL, times: 1
+    end
+  end
+
+  def test_a_challenge_page_is_never_retried
+    stub_request(:get, URL).to_return(status: 503, headers: { "cf-mitigated" => "challenge" },
+                                      body: "<title>Just a moment...</title>")
+    slept = []
+    error = assert_raises(Nabu::Error) { get_tried(slept) }
+    assert_match(/challenge/, error.message)
+    assert_empty slept
+    assert_requested :get, URL, times: 1
+  end
+
+  def test_a_challenge_body_without_the_header_is_never_retried
+    stub_request(:get, URL).to_return(status: 503, body: "<html><title>Just a moment...</title>" \
+                                                         "<script src=\"/cdn-cgi/challenge-platform/x\">")
+    slept = []
+    assert_raises(Nabu::Error) { get_tried(slept) }
+    assert_empty slept
+  end
+
+  def test_a_short_retry_after_on_a_503_is_honoured
+    stub_request(:get, URL).to_return({ status: 503, headers: { "Retry-After" => "7" } },
+                                      { status: 200, body: "ok" })
+    slept = []
+    get_tried(slept)
+    assert_equal [7], slept
+  end
+
+  def test_a_long_retry_after_on_a_503_stops_without_waiting
+    stub_request(:get, URL).to_return({ status: 503, headers: { "Retry-After" => "3600" } },
+                                      { status: 200, body: "ok" })
+    slept = []
+    error = assert_raises(Nabu::Error) { get_tried(slept) }
+    assert_match(/HTTP 503/, error.message)
+    assert_match(/Retry-After/, error.message)
+    assert_empty slept
+    assert_requested :get, URL, times: 1
+  end
+
+  def test_a_connection_reset_then_a_200_succeeds
+    stub_request(:get, URL).to_raise(Faraday::ConnectionFailed.new("Connection reset by peer"))
+                           .then.to_return(status: 200, body: "ok")
+    slept = []
+    response, = get_tried(slept)
+    assert_equal "ok", response.body
+    assert_equal 1, slept.size
+  end
+
+  def test_a_timeout_three_times_raises_the_transport_error_naming_the_tries
+    stub_request(:get, URL).to_raise(Faraday::TimeoutError.new("execution expired"))
+    slept = []
+    error = assert_raises(Nabu::Error) { get_tried(slept) }
+    assert_match(/transport error/, error.message)
+    assert_match(/3 tries/, error.message)
+    assert_requested :get, URL, times: 3
+  end
+
+  def test_a_refused_connection_is_not_retried
+    stub_request(:get, URL)
+      .to_raise(Faraday::ConnectionFailed.new("Failed to open TCP connection (Connection refused)"))
+    slept = []
+    assert_raises(Nabu::Error) { get_tried(slept) }
+    assert_empty slept
+  end
+
+  def test_the_process_wide_sleeper_stands_in_when_none_is_given
+    stub_request(:get, URL).to_return({ status: 503 }, { status: 200, body: "ok" })
+    slept = []
+    previous = Nabu::RedirectFollow.sleeper
+    Nabu::RedirectFollow.sleeper = ->(s) { slept << s }
+    Nabu::RedirectFollow.get(URL, http: Faraday.new, error: Nabu::Error, tries: 3)
+    assert_equal 1, slept.size
+  ensure
+    Nabu::RedirectFollow.sleeper = previous
+  end
 end

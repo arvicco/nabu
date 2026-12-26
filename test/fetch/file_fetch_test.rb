@@ -216,6 +216,33 @@ class FileFetchTest < Minitest::Test
     assert_raises(Nabu::FileFetch::Error) { sync! }
   end
 
+  # -- the bounded transient retry (RedirectFollow tries) ---------------------
+
+  def test_a_transient_503_is_asked_again_and_the_second_answer_lands
+    stub_request(:get, URL).to_return({ status: 503 },
+                                      { status: 200, body: "<TEI>alpha</TEI>",
+                                        headers: { "Last-Modified" => LAST_MODIFIED } })
+    result = sync!
+    assert_equal Digest::SHA256.hexdigest("<TEI>alpha</TEI>"), result.sha
+    assert_equal "<TEI>alpha</TEI>", File.read(File.join(@dir, FILENAME))
+    assert_requested :get, URL, times: 2
+  end
+
+  def test_three_503s_raise_file_fetch_error_naming_the_tries
+    stub_request(:get, URL).to_return(status: 503)
+    error = assert_raises(Nabu::FileFetch::Error) { sync! }
+    assert_match(/HTTP 503/, error.message)
+    assert_match(/3 tries/, error.message)
+    assert_requested :get, URL, times: 3
+    refute File.exist?(File.join(@dir, FILENAME)), "the tree is untouched"
+  end
+
+  def test_a_404_is_asked_once
+    stub_request(:get, URL).to_return(status: 404)
+    assert_raises(Nabu::FileFetch::Error) { sync! }
+    assert_requested :get, URL, times: 1
+  end
+
   # -- redirects (the figshare/DSpace shape: downloads 302 to a mirror) -------
 
   def test_follows_a_302_to_the_mirror_and_keys_state_off_the_original_url

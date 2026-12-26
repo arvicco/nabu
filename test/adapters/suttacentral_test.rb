@@ -490,6 +490,37 @@ class SuttacentralTest < Minitest::Test
     assert_requested(stub)
   end
 
+  # The 2026-12-26 abort: the commit-pinned graph answered 503 once and the
+  # whole source went unsynced; the same address answered 200 within the hour.
+  def test_one_transient_503_on_the_parallels_graph_no_longer_aborts_the_fetch
+    graph = File.read(File.join(FIXTURES, "parallels", "parallels.json"))
+    stub = stub_request(:get, Nabu::Adapters::Suttacentral::PARALLELS_URL)
+           .to_return({ status: 503 }, { status: 200, body: graph })
+    Dir.mktmpdir do |root|
+      upstream = File.join(root, "upstream")
+      make_git_repo(upstream)
+      workdir = File.join(root, "work")
+      adapter = suttacentral_pointing_at(upstream, graph_pin: Digest::SHA256.hexdigest(graph))
+
+      adapter.fetch(workdir)
+      assert_equal graph, File.read(File.join(workdir, "parallels", "parallels.json"))
+    end
+    assert_requested(stub, times: 2)
+  end
+
+  def test_three_503s_on_the_parallels_graph_abort_with_the_fetch_error_naming_the_tries
+    stub_request(:get, Nabu::Adapters::Suttacentral::PARALLELS_URL).to_return(status: 503)
+    Dir.mktmpdir do |root|
+      upstream = File.join(root, "upstream")
+      make_git_repo(upstream)
+      adapter = suttacentral_pointing_at(upstream, graph_pin: "0" * 64)
+      error = assert_raises(Nabu::FetchError) { adapter.fetch(File.join(root, "work")) }
+      assert_match(/parallels graph fetch failed/, error.message)
+      assert_match(/HTTP 503/, error.message)
+      assert_match(/3 tries/, error.message)
+    end
+  end
+
   def test_fetch_aborts_on_a_parallels_graph_pin_mismatch
     stub_request(:get, Nabu::Adapters::Suttacentral::PARALLELS_URL)
       .to_return(status: 200, body: "[]")
