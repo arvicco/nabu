@@ -740,5 +740,56 @@ module Query
       pair = result.groups.find { |group| group.anchor == ":1" }
       assert pair.translation.withdrawn, "parallel is a show-family inspector: withdrawn shown, flagged"
     end
+
+    # -- aligned multi-version texts (the Bibliotheca Polyglotta shape) ----------
+    #
+    # One text, many columns: v1175-san1 … -lzh2 … -xct2, sentence numbers
+    # shared across the columns but each column holding only the sentences
+    # its recension has (the long Sanskrit san4 carries the frame sentences
+    # only — real shape of the Heart Sūtra on polyglotta.uio.no).
+
+    PG = "urn:nabu:polyglotta-tlb:v1175"
+
+    def load_heart_sutra
+      load_edition("#{PG}-san3", "san-Latn", [["4", "āryāvalokiteśvaro"], ["7", "yaḥ kaścic"],
+                                              ["8", "rūpaṃ śūnyatā, śūnyataiva rūpam"]])
+      load_edition("#{PG}-san4", "san-Latn", [["3", "Evaṃ mayā śrutaṃ"], ["4", "tena ca samayena"],
+                                              ["7", "yaḥ kaścic"], ["22", "Evaṃ Śāriputra"]])
+      load_edition("#{PG}-lzh2", "lzh", [%w[4 觀自在菩薩], %w[8 色即是空。空即是色。]])
+      load_edition("#{PG}-xct2", "xct-Latn", [["4", "spyan ras gzigs"], ["8", "gzugs stong pa’o"]])
+    end
+
+    def test_sibling_choice_prefers_the_edition_that_carries_the_queried_sentence
+      load_heart_sutra
+
+      result = run_parallel("#{PG}-lzh2:8", lang: "san-Latn")
+      assert_equal "#{PG}-san3", result.right&.urn,
+                   "san4 is the higher version but holds no sentence 8; san3 does"
+      assert_equal [:pair], kinds(result)
+      assert_match(/rūpaṃ śūnyatā/, result.groups.first.translation.text)
+    end
+
+    def test_unnamed_language_takes_english_when_held
+      load_default_pair
+
+      result = run_parallel("#{GRC_URN}:1", lang: nil)
+      assert_equal ENG_URN, result.right&.urn
+    end
+
+    def test_unnamed_language_falls_back_to_the_first_language_the_work_is_held_in
+      load_heart_sutra
+
+      result = run_parallel("#{PG}-lzh2:8", lang: nil)
+      assert_equal "#{PG}-san3", result.right&.urn, "no English: the Sanskrit column, as upstream orders it"
+      assert_equal ["xct-Latn"], result.other_languages, "the Tibetan is named as also held"
+    end
+
+    def test_a_named_language_not_held_names_the_languages_that_are
+      load_heart_sutra
+
+      result = run_parallel("#{PG}-lzh2:8", lang: "eng")
+      assert_nil result.right
+      assert_equal %w[san-Latn xct-Latn], result.other_languages
+    end
   end
 end

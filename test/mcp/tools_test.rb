@@ -2126,6 +2126,26 @@ module MCP
       %w[urn language license_class].each { |k| assert row.fetch("left").key?(k) }
     end
 
+    # The page asks for parallel: true and names no language: a work with no
+    # English shows the first other language it is held in, and the record
+    # names the rest (additive key).
+    def test_show_parallel_with_no_language_named_falls_back_and_names_the_rest
+      seed_corpus
+      base = "urn:nabu:polyglotta-tlb:v1175"
+      { "san3" => ["san-Latn", "rūpaṃ śūnyatā"], "lzh2" => %w[lzh 色即是空], "xct2" => %w[xct-Latn gzugs] }
+        .each do |tail, (language, text)|
+          document = make_document(urn: "#{base}-#{tail}", language: language)
+          make_passage(document, urn: "#{base}-#{tail}:8", text: text, sequence: 0, language: language)
+        end
+      body = payload(call("nabu_show", { "urn" => "#{base}-lzh2:8", "parallel" => true }))
+      assert_equal "parallel", body.fetch("type")
+      assert_equal "san-Latn", body.fetch("right").fetch("language")
+      assert_equal ["xct-Latn"], body.fetch("other_languages")
+
+      named = text_of(call("nabu_show", { "urn" => "#{base}-lzh2:8", "parallel" => true, "parallel_lang" => "eng" }))
+      assert_match(/held in: san-Latn, xct-Latn/, named)
+    end
+
     def test_show_parallel_range_clip_reports_the_shown_subrange
       seed_corpus
       body = payload(call("nabu_show", { "urn" => "#{@grc.urn}:1.2-1.3", "parallel" => true }))

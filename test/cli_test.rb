@@ -8555,6 +8555,7 @@ class CLITest < Minitest::Test
 
   GRC_URN = "urn:cts:greekLit:tg1.w1.perseus-grc2"
   ENG_URN = "urn:cts:greekLit:tg1.w1.perseus-eng2"
+  POLYGLOTTA = "urn:nabu:polyglotta-tlb:v1175"
 
   # A verse-for-verse translation renders byte-identically to pre-P8-1b: every
   # anchor is a 1:1 pair, no blocks clause, the compact two-line pair form.
@@ -8652,6 +8653,27 @@ class CLITest < Minitest::Test
       _out, err, status = with_config(config) { run_cli(["show", GRC_URN, "--parallel", "lat"]) }
       assert_equal 1, status
       assert_match(/no lat parallel edition/i, err)
+    end
+  end
+
+  def test_show_parallel_without_a_sibling_names_the_languages_held
+    with_parallel_corpus do |config|
+      _out, err, status = with_config(config) { run_cli(["show", GRC_URN, "--parallel", "lat"]) }
+      assert_equal 1, status
+      assert_match(/held in: eng/, err, "the error offers the language that is there")
+    end
+  end
+
+  # An aligned multi-version text with no English (the Polyglotta's Heart
+  # Sūtra): --parallel with no language named shows the first language the
+  # work is held in and names the others, instead of asking for English.
+  def test_show_parallel_with_no_language_named_falls_back_to_a_held_language
+    with_polyglotta_corpus do |config|
+      out, err, status = with_config(config) { run_cli(["show", "#{POLYGLOTTA}-lzh2:8", "--parallel"]) }
+      assert_nil status, "stderr: #{err}"
+      assert_match(/parallel: #{Regexp.escape("#{POLYGLOTTA}-san3")}/, out)
+      assert_match(/rūpaṃ śūnyatā/, out)
+      assert_match(/no eng edition of this work is held; showing san-Latn — also held: xct-Latn/, out)
     end
   end
 
@@ -11636,6 +11658,32 @@ class CLITest < Minitest::Test
       loader = Nabu::Store::Loader.new(db: db, source: source)
       loader.load([parallel_document(GRC_URN, "grc", [%w[1 μῆνιν], %w[2 ἄειδε], %w[3 θεά]]),
                    parallel_document(ENG_URN, "eng", [%w[1 Wrath], %w[3 goddess]])], full: false)
+      db.disconnect
+      yield config
+    end
+  end
+
+  # The Polyglotta shape: one text in Sanskrit, Chinese and Tibetan columns
+  # sharing sentence numbers, no English.
+  def with_polyglotta_corpus
+    Dir.mktmpdir("nabu-cli-polyglotta") do |root|
+      config = Nabu::Config.new(
+        canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
+        sources_path: File.join(root, "sources.yml"),
+        config_path: File.join(root, "config", "nabu.yml")
+      )
+      FileUtils.mkdir_p(config.db_dir)
+      db = Nabu::Store.connect(config.catalog_path)
+      Nabu::Store.migrate!(db)
+      Nabu::Store.setup!(db)
+      source = Nabu::Store::Source.create(
+        slug: "polyglotta-tlb", name: "Polyglotta", adapter_class: "TestAdapter", license_class: "attribution"
+      )
+      Nabu::Store::Loader.new(db: db, source: source).load(
+        [parallel_document("#{POLYGLOTTA}-san3", "san-Latn", [["8", "rūpaṃ śūnyatā, śūnyataiva rūpam"]]),
+         parallel_document("#{POLYGLOTTA}-lzh2", "lzh", [%w[8 色即是空。空即是色。]]),
+         parallel_document("#{POLYGLOTTA}-xct2", "xct-Latn", [["8", "gzugs stong pa’o"]])], full: false
+      )
       db.disconnect
       yield config
     end

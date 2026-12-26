@@ -45,7 +45,7 @@ module Nabu
       with --parallel (the range slices the queried edition; pairing then
       applies to the sliced rows only).
 
-      PARALLEL TRANSLATIONS (--parallel [LANG], default eng): for a CTS
+      PARALLEL TRANSLATIONS (--parallel [LANG], default eng — see below): for a CTS
       document or passage urn — or an ORACC tablet, whose translation is the
       -en sibling document (P13-4) — find the sibling edition of the SAME
       work in LANG (sources ingest translations only when their registry
@@ -61,7 +61,11 @@ module Nabu
       honestly one-sided, never fuzzed. Works with --full-urn. Where a
       kind=translation link edge joins documents across sources (the
       Kangyur↔84000 crosswalk), --parallel pairs them at Degé folio/page
-      grain — no extra flag.
+      grain — no extra flag. With no LANG named and no English held (an
+      aligned Buddhist text in Sanskrit, Chinese and Tibetan), the first other
+      language the work is held in is shown and the rest are named; among
+      several editions in one language, the one carrying the queried passage
+      is chosen.
 
       Examples:
         nabu show urn:cts:greekLit:tlg0012.tlg002.perseus-grc2:1.1
@@ -137,8 +141,9 @@ module Nabu
     HELP
     option :full_urn, type: :boolean, default: false,
                       desc: "List document passages with absolute urns instead of :suffixes"
-    option :parallel, type: :string, lazy_default: "eng", banner: "[LANG]",
-                      desc: "Align with the same work's LANG edition by citation suffix (default eng)"
+    option :parallel, type: :string, lazy_default: "", banner: "[LANG]",
+                      desc: "Align with the same work's LANG edition by citation suffix (default: eng where " \
+                            "held, else the first other language the work is held in)"
     option :random, type: :boolean, default: false,
                     desc: "Show random passages instead of a urn (the eyeball ritual at a source flip)"
     option :source, type: :string, banner: "SLUG",
@@ -195,7 +200,7 @@ module Nabu
       raise Thor::Error, "show: give a urn" if urn.empty?
 
       if options[:parallel]
-        show_parallel(catalog, urn, options[:parallel], config)
+        show_parallel(catalog, urn, parallel_lang, config)
         return print_display_footer
       end
 
@@ -335,7 +340,7 @@ module Nabu
           # A draw whose translation edge cannot serve the requested lang is
           # simply not a parallel-bearing draw (P48-r2) — keep drawing.
           pair = begin
-            parallel.run(draw.urn, lang: options[:parallel])
+            parallel.run(draw.urn, lang: parallel_lang)
           rescue Nabu::Query::Parallel::TranslationMismatch
             nil
           end
@@ -349,7 +354,7 @@ module Nabu
 
         scope = options[:source] ? " in source #{options[:source]}" : ""
         say "no parallel-bearing draw#{scope} after #{attempts} attempts — the scope may hold no " \
-            "#{options[:parallel]} siblings (`show <urn> --parallel` pairs a known document; " \
+            "#{parallel_lang || 'parallel'} siblings (`show <urn> --parallel` pairs a known document; " \
             "`show --random` alone draws unpaired)"
       ensure
         journal&.disconnect
@@ -752,16 +757,49 @@ module Nabu
         journal = Nabu::Store::LinksJournal.open_readonly(config.links_path)
         result = Nabu::Query::Parallel.new(catalog: catalog, journal: journal).run(urn, lang: lang)
         raise Thor::Error, "urn not found: #{urn}" if result.nil?
+
         if result.right.nil?
-          raise Thor::Error, "no #{lang} parallel edition of this work in the catalog for #{urn} " \
+          named = lang || Nabu::Query::Parallel::DEFAULT_LANG
+          raise Thor::Error, "no #{named} parallel edition of this work in the catalog for #{urn}" \
+                             "#{held_languages_hint(result)} " \
                              "(--parallel pairs sibling CTS editions within one source, or " \
                              "cross-source over a kind=translation link edge; is " \
                              "`translations: true` set and the source resynced?)#{align_hint(urn, config)}"
         end
 
         print_parallel(result)
+        print_parallel_fallback(result) if lang.nil?
       ensure
         journal&.disconnect
+      end
+
+      # --parallel with no LANG: nil (Query::Parallel picks eng, else the
+      # first other language the work is held in); a typed LANG as given.
+      def parallel_lang
+        lang = options[:parallel].to_s.strip
+        lang.empty? ? nil : lang
+      end
+
+      # " — held in: san-Latn, xct-Latn": the languages a reader can name.
+      def held_languages_hint(result)
+        held = result.other_languages
+        held.empty? ? "" : " — held in: #{held.join(', ')}"
+      end
+
+      # The unnamed-language note: what was shown when the work has no
+      # English, and what else the work is held in.
+      def print_parallel_fallback(result)
+        default = Nabu::Query::Parallel::DEFAULT_LANG
+        shown = result.right.language
+        held = result.other_languages
+        return if Nabu::Query::LanguageAliases.variants(default).include?(shown) && held.empty?
+
+        also = held.empty? ? "" : " — also held: #{held.join(', ')}"
+        if Nabu::Query::LanguageAliases.variants(default).include?(shown)
+          say "  (also held: #{held.join(', ')}; --parallel LANG shows one)"
+        else
+          say "  (no #{default} edition of this work is held; showing #{shown}#{also}; --parallel LANG names another)"
+        end
       end
 
       # Cosmetic rider (P11-8): --parallel's "is translations: true set" hint is

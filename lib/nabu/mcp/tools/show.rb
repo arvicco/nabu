@@ -30,7 +30,8 @@ module Nabu
         "and passage grain (…:avest020:Y.19.1 over passages Y.19.1.a/b) lists everything below " \
         "it, boundary-exact — term-less browsing needs no search hit first. `parallel: true` " \
         "aligns the same work's " \
-        "`parallel_lang` (default eng) edition line by line. Passage lists are bounded by " \
+        "`parallel_lang` edition line by line (unset: eng where held, else the first other language " \
+        "the work is held in, the rest named in other_languages). Passage lists are bounded by " \
         "max_passages (default #{SHOW_DEFAULT_MAX_PASSAGES}, cap #{SHOW_MAX_PASSAGES_CAP}) " \
         "with an honest truncation note. Every passage carries urn, language, and " \
         "license_class — preserve them when quoting. Withdrawn/retired items appear, flagged. " \
@@ -72,8 +73,10 @@ module Nabu
           parallel: { type: "boolean", default: false,
                       description: "Align with the same work's parallel_lang edition by " \
                                    "citation suffix." },
-          parallel_lang: { type: "string", default: "eng",
-                           description: "Language of the parallel edition (with parallel: true)." },
+          parallel_lang: { type: "string",
+                           description: "Language of the parallel edition (with parallel: true). " \
+                                        "Unset: eng where held, else the first other language the " \
+                                        "work is held in (the record's other_languages names the rest)." },
           max_passages: { type: "integer", minimum: 1, maximum: SHOW_MAX_PASSAGES_CAP,
                           default: SHOW_DEFAULT_MAX_PASSAGES,
                           description: "Bound on listed passages/rows; truncation is noted " \
@@ -553,7 +556,7 @@ module Nabu
       end
 
       def show_parallel(catalog, urn, args, bound, include_restricted)
-        lang = string_arg(args, "parallel_lang") || "eng"
+        lang = string_arg(args, "parallel_lang")
         # The links journal rides along (P48-r2) so kind=translation edges
         # pair cross-source at folio grain — the CLI's show --parallel parity.
         result = Query::Parallel.new(catalog: catalog, journal: resolve(@links)).run(urn, lang: lang)
@@ -561,7 +564,7 @@ module Nabu
 
         left_license = document_license(catalog, result.left.urn)
         return withheld(result.left.urn, left_license) if withhold?(left_license, include_restricted)
-        return note("no #{lang} parallel edition of this work in the catalog for #{urn}") if result.right.nil?
+        return no_parallel_note(result, lang, urn) if result.right.nil?
 
         right_license = document_license(catalog, result.right.urn)
         return withheld(result.right.urn, right_license) if withhold?(right_license, include_restricted)
@@ -571,6 +574,15 @@ module Nabu
         tool_error(e.message)
       end
 
+      # No edition in the language asked (or, unnamed, in any): the note
+      # names the languages the work IS held in, when there are any.
+      def no_parallel_note(result, lang, urn)
+        held = result.other_languages
+        hint = held.empty? ? "" : " — held in: #{held.join(', ')}"
+        note("no #{lang || Query::Parallel::DEFAULT_LANG} parallel edition of this work in the catalog " \
+             "for #{urn}#{hint}")
+      end
+
       def parallel_payload(result, bound, left_license, right_license, labels)
         shown = result.groups.first(bound)
         {
@@ -578,6 +590,7 @@ module Nabu
           left: with_names(labels, side_payload(result.left, left_license), result.left.language),
           right: with_names(labels, side_payload(result.right, right_license), result.right.language),
           rows: shown.map { |group| parallel_row(group, result, left_license, right_license) },
+          other_languages: result.other_languages,
           note: "#{shown.size} of #{result.groups.size} aligned rows" +
             (result.groups.size > bound ? " (truncated at #{bound} — use a range urn to slice)" : "")
         }
