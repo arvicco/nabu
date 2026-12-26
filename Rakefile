@@ -1055,6 +1055,7 @@ namespace :boards do
 
     require_relative "lib/nabu/ops/rail_plan"
     require_relative "lib/nabu/ops/run_roster"
+    require_relative "lib/nabu/ops/run_approvals"
     # A crawl ledgers a run only when it loads: its roster row and run
     # cards say whether it ran since (state files, no scan).
     rail_config = Nabu::Config.load
@@ -1068,9 +1069,13 @@ namespace :boards do
       boards_dir: dir, adapters_dir: File.expand_path("lib/nabu/adapters", __dir__),
       ledger_path: File.expand_path("local/history.sqlite3", __dir__),
       suspensions: Nabu::Ops::RailPlan.suspensions(rail_registry),
-      parkings: Nabu::Ops::RailPlan.parkings(rail_registry), crawl_activity: crawl_activity
+      parkings: Nabu::Ops::RailPlan.parkings(rail_registry), crawl_activity: crawl_activity,
+      open_requests: Nabu::Ops::AcquisitionCheck.open_requests(
+        Nabu::Ops::RunApprovals.new(dir: Nabu::Ops::RunApprovals.dir(rail_config.local_dir)).all
+      )
     ).run
     acquisition.findings.each { |finding| puts "STALE  acquisition #{finding}" }
+    acquisition.notes.each { |note| puts "NOTE  acquisition #{note}" }
 
     shape = Nabu::Ops::AcquisitionShapeCheck.new(boards_dir: dir).run
     shape.findings.each { |finding| puts "STALE  acquisition shape #{finding}" }

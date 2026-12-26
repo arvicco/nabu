@@ -114,6 +114,39 @@ class AcquisitionCheckTest < Minitest::Test
     end
   end
 
+  # A crawl whose read waits on a run request nobody has answered yet
+  # owes nothing the loop can give: the check names the request in a
+  # note instead of a finding.
+  def test_a_rail_source_waiting_on_an_open_run_request_is_a_note_not_a_finding
+    plan = "# P173\nAcquisition segment: slices below.\n"
+    with_board(plan_name: "p173-plan.md", plan_text: plan) do |dir, adapters, ledger, db|
+      db[:runs].insert(source_slug: "wellcome", started_at: Time.utc(2026, 11, 1), status: "succeeded")
+      report = Nabu::Ops::AcquisitionCheck.new(boards_dir: dir, adapters_dir: adapters, ledger_path: ledger,
+                                               open_requests: { "wellcome" => "crawl-wellcome (asked 2026-11-25)" })
+                                          .run
+      assert_predicate report, :clean?, report.findings.join("\n")
+      assert_equal ["rail source wellcome waits on run request crawl-wellcome (asked 2026-11-25), " \
+                    "not on a slice"], report.notes
+    end
+  end
+
+  RequestCard = Struct.new(:name, :kind, :scope, :state, :day, keyword_init: true) do
+    def asked = Struct.new(:day).new(day)
+  end
+
+  def test_open_requests_reads_asked_and_answered_crawl_or_load_requests_by_slug
+    cards = [RequestCard.new(name: "crawl-ebl", kind: "crawl", scope: "ebl", state: "asked", day: "2026-12-20"),
+             RequestCard.new(name: "crawl-bardic", kind: "crawl", scope: "bardic", state: "answered",
+                             day: "2026-12-21"),
+             RequestCard.new(name: "crawl-old", kind: "crawl", scope: "old", state: "ended", day: "2026-11-01"),
+             RequestCard.new(name: "crawl-live", kind: "crawl", scope: "live", state: "running", day: "2026-12-01"),
+             RequestCard.new(name: "embed-x", kind: "embed", scope: "x", state: "asked", day: "2026-12-01")]
+    open = Nabu::Ops::AcquisitionCheck.open_requests(cards)
+
+    assert_equal({ "ebl" => "crawl-ebl (asked 2026-12-20)", "bardic" => "crawl-bardic (answered, not started)" },
+                 open)
+  end
+
   RosterRow = Struct.new(:slug, :state, :last_event_at, keyword_init: true)
   CrawlCard = Struct.new(:kind, :scope, :live, :started_at, :heartbeat_at, :finished_at, keyword_init: true) do
     def live? = live
