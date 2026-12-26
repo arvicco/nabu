@@ -1,0 +1,28 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Every entry is a documented trim (whole: false) — adapter_test null.
+source: pmh
+adapter_test: null
+retrieved: "2026-12-26"
+files:
+  - path: portugaliaemonumentahistoricalegv1/Portugaliae_monumenta_historica_Leg_V1_hocr_searchtext.txt.gz
+    url: https://archive.org/download/portugaliaemonumentahistoricalegv1/Portugaliae_monumenta_historica_Leg_V1_hocr_searchtext.txt.gz
+    whole: false
+    trim: pages 13, 365, 382, 724, 725 kept verbatim (18,666 of 4,946,816 characters), re-gzipped — README recipe
+  - path: portugaliaemonumentahistoricalegv1/Portugaliae_monumenta_historica_Leg_V1_hocr_pageindex.json.gz
+    url: https://archive.org/download/portugaliaemonumentahistoricalegv1/Portugaliae_monumenta_historica_Leg_V1_hocr_pageindex.json.gz
+    whole: false
+    trim: all 982 rows, text offsets rebased to the kept pages (others empty spans), re-gzipped — README recipe
+  - path: census/portugaliaemonumentahistoricalegv1.json
+    url: https://archive.org/metadata/portugaliaemonumentahistoricalegv1
+    whole: false
+    trim: metadata block (operator fields dropped) + PDF/DjVu/hOCR-pair file entries — README
+  - path: census/portugaliaemonumentahistoricalegv2.json
+    url: https://archive.org/metadata/portugaliaemonumentahistoricalegv2
+    whole: false
+    trim: metadata block (operator fields dropped) + PDF/DjVu file entries — README
+  - path: census/portugaliae-monumenta-historica-leges-vol-1-fasc-2.json
+    url: https://archive.org/metadata/portugaliae-monumenta-historica-leges-vol-1-fasc-2
+    whole: false
+    trim: metadata block (operator fields dropped) + PDF/DjVu/hOCR-pair file entries — README

@@ -3535,6 +3535,9 @@ sources:
     #                                 tropes, cantiones; the Reimgebete/Psalterien volumes are
     #                                 prayer-shaped, carried coarse under the series' own
     #                                 hymnological frame (per-volume genre rides the facet)
+  pmh:
+    source_kind: legal   # Portugaliae Monumenta Historica, Leges et Consuetudines: laws, town
+    #                      charters (forais) and municipal customaries — legal texts throughout
   eng-web:
     source_kind: scripture
   vuk-danicic:
