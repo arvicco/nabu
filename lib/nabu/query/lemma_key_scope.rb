@@ -2,6 +2,7 @@
 
 require "sequel"
 require_relative "../normalize"
+require_relative "../lemma_keys"
 require_relative "language_aliases"
 
 module Nabu
@@ -29,12 +30,33 @@ module Nabu
       # { key => nil (any language) | [codes] } for +form+. A +language+
       # adds its own fold's key; the caller filters by it on top, so ཆོས
       # under --lang lat finds nothing rather than a Latin "Chos".
+      #
+      # The forms keyed are LemmaKeys.query_variants' three: the lemma as
+      # typed, its key form, and — for a Tibetan lemma — its tsheg-closed
+      # form, whose key a layer stored before the key fold carries (ཆོས་ →
+      # "chos ", the transcoded tsheg a trailing space: the dated Tibetan
+      # rows of the live rollup). That key is kept as stored, beside its
+      # stripped twin.
       def keys(form, language: nil)
-        all = Nabu::Normalize.query_forms(form.to_s)
-        all |= LanguageAliases.variants(language).map { |code| Nabu::Normalize.search_form(form.to_s, language: code) }
-        all = all.map(&:strip).reject(&:empty?).uniq
-        scoped = neutralized_keys(form)
+        forms = key_forms(form)
+        all = forms.flat_map { |each| Nabu::Normalize.query_forms(each) }
+        all |= forms.flat_map do |each|
+          LanguageAliases.variants(language).map { |code| Nabu::Normalize.search_form(each, language: code) }
+        end
+        all = all.flat_map { |key| [key.strip, key] }.reject { |key| key.strip.empty? }.uniq
+        scoped = forms.map { |each| neutralized_keys(each) }
+                      .reduce { |left, right| left.merge(right) { |_, a, b| a | b } }
         all.to_h { |key| [key, scoped.fetch(key, nil)] }
+      end
+
+      # LemmaKeys.query_variants' forms, before their fold: as typed, the
+      # key form, and a Tibetan key form closed with its tsheg.
+      def key_forms(form)
+        typed = form.to_s
+        bare = Nabu::LemmaKeys.key_form(typed)
+        forms = [typed, bare]
+        forms << "#{bare}་" if bare.match?(/\p{Tibetan}\z/)
+        forms.uniq
       end
 
       # The codes a scoped key set admits (nil when nothing is scoped).
@@ -69,10 +91,12 @@ module Nabu
         Nabu::Normalize::QUERY_NEUTRALIZATION_SCRIPTS.each do |code, scripts|
           next unless scripts.include?(script)
 
-          key = neutralized_variant(src, code, script).strip
-          next if key.empty? || plain_keys.include?(key)
+          raw = neutralized_variant(src, code, script)
+          [raw.strip, raw].uniq.each do |key|
+            next if key.strip.empty? || plain_keys.include?(key)
 
-          out[key] = out.fetch(key, []) | LanguageAliases.variants(code)
+            out[key] = out.fetch(key, []) | LanguageAliases.variants(code)
+          end
         end
         out
       end
