@@ -40,6 +40,17 @@ module UI
       refute_match(/["']nabu ["']\s*\+/, APP_JS, "the page never assembles a command of its own")
     end
 
+    # DOM append() turns a null argument into the text "null" (el() skips
+    # nulls; append does not), so the box once printed "null" under every
+    # command that carried no note.
+    def test_an_absent_note_draws_nothing
+      start = APP_JS.index("function showCommand(") or flunk("app.js defines showCommand")
+      body = APP_JS[start...APP_JS.index(/\n  (?:async )?function /, start + 1)]
+      append = body[/slot\.append\((.*?)\);\n/m, 1] or flunk("showCommand fills the slot with append")
+      refute_match(/:\s*null\s*\)?\s*\z/, append.strip,
+                   "append is never handed a null: it would draw the text \"null\"")
+    end
+
     def test_the_box_is_labelled_copies_and_links_the_quickstart
       assert_includes APP_JS, "The same from the command line"
       assert_includes APP_JS, '"aria-live": "polite"'

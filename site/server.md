@@ -59,7 +59,7 @@ every text held. Accents are optional (μηνιν finds μῆνιν). Narrow by
 language, source and years; each hit names its work, date, source and
 licence, and opens in Read.
 
-![The Search screen: a phrase search for "arma virumque cano", the Aeneid's first line leading, then later texts that quote it, each with its date, source and licence]({{ '/assets/img/server/search.png' | relative_url }})
+![The Search screen: a phrase search for "arma virumque cano" in the Perseus Latin texts, the command that gives the same answer in a terminal under the form, then the four matches — the Aeneid's first line leading, then Quintilian (in Latin and in English) and Seneca quoting it — each with its language, date, kind of text, licence and source]({{ '/assets/img/server/search.png' | relative_url }})
 
 ### Read
 
@@ -83,7 +83,7 @@ who states it; the other text is shown at the place that source gives
 sentence is paired with a sentence. *The whole document* opens all of
 the text.
 
-![The Read screen: the opening lines of the Aeneid, the first line marked, with the date, language, upstream, licence and citation in a panel on the right]({{ '/assets/img/server/read.png' | relative_url }})
+![The Read screen: the opening lines of the Aeneid, the first line marked, the command that gives the same passage in a terminal above it, the buttons "Later lines", "English beside it" and "The whole document" below it, and the date, language, upstream, licence and citation in a panel on the right]({{ '/assets/img/server/read.png' | relative_url }})
 
 ### Dictionary
 
@@ -104,6 +104,8 @@ passage in Read. An entry whose dictionary numbers its senses (LSJ,
 Lewis & Short) also lists those passages sense by sense, in the
 dictionary's order: each numbered sense with its opening words and,
 under it, its own passages — the attestations of one sense of a word.
+
+![The Dictionary screen: the Latin word flamma looked up, the command that gives the same answer in a terminal under the form, then the word in five languages — Latin (a flame, a blazing fire, a Roman surname, from Lewis & Short, Georges and two dictionaries of the LEME collection), Old High German, Old Dutch, Swedish and English — each sense naming the dictionaries that give it]({{ '/assets/img/server/dictionary.png' | relative_url }})
 
 ### Signs
 
@@ -133,6 +135,8 @@ is held" answer; a mistyped name gets the nearest names. Where your computer lac
 beside the codes; the screen names the fonts that help (Noto Sans
 Egyptian Hieroglyphs, Noto Sans Cuneiform, Segoe UI Historic).
 
+![The Signs screen: "qi" typed with the choice left at any, the command that gives the same answer in a terminal under the form, and the answer in two ways — the cuneiform sign KIN opened, with its code point, sign lists, values, meanings, senses and the licences of its sources, and the 454 Han characters read qi folded beneath it]({{ '/assets/img/server/signs.png' | relative_url }})
+
 ### Concordance
 
 Every line holding a word, the word in its own column with its
@@ -152,7 +156,7 @@ cannot be shown in its line is listed apart with a link to read it
 whole, never drawn as a line, and a sentence says how many matches the
 page leaves out because their licence keeps them to private research.
 
-![The Concordance screen: the lines of the Latin word pietas in the Perseus Latin texts, counted by language, century and source, the keyword in a column of its own]({{ '/assets/img/server/concordance.png' | relative_url }})
+![The Concordance screen: the Latin word pietas in the Perseus Latin texts, the command that gives the same answer in a terminal under the form, the 332 matches counted by language, century and source, then the lines in corpus order, the keyword in a column of its own and each line's labels beneath it]({{ '/assets/img/server/concordance.png' | relative_url }})
 
 ### Descent
 
@@ -169,6 +173,8 @@ nearest related words sit beside each step, five at a time, with
 *+N more* to open the rest; each word opens in the Dictionary, each
 passage count in the Concordance. The same content follows as a plain
 list. A word looked up on the Dictionary screen has a *Descent* link.
+
+![The Descent screen: English father drawn as a tree, the command that gives the same answer in a terminal under the form, a legend of the line styles, then the line Proto-Indo-European \*ph₂tḗr, Proto-Germanic \*fadēr, Proto-West Germanic \*fader, Old English fæder, Middle English fader, English father down the left, each step's related words beside it with their passage counts, and each language's registry dates in the strip on the left]({{ '/assets/img/server/descent.png' | relative_url }})
 
 Every card on these screens, and every concordance line, carries a
 strip of labels: the text's language or language stage named in words
