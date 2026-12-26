@@ -98,4 +98,14 @@ answers.works.forEach((work, i) => out.push(report("also held " + i, cards.other
 answers.entries.forEach((entry, i) => out.push(report("entry " + i, cards.entryCard(entry))));
 answers.overview.forEach((row, i) => out.push(report("overview row " + i, cards.overviewRow(row))));
 out.push(report("strip of a bare record", cards.labelStrip({ language: "xyz", license_class: "open" })));
+// The colour key: branch before family; an isolate takes the neutral fill.
+const branchRecords = {
+  "latin by branch": { language: "lat", language_name: "Latin", family: "ine", branch: "itc" },
+  "greek by branch": { language: "grc", language_name: "Ancient Greek", family: "ine", branch: "grk" },
+  "mycenaean beside greek": { language: "gmy", language_name: "Mycenaean Greek", family: "ine", branch: "gmy" },
+  "hebrew by branch": { language: "hbo", language_name: "Hebrew", family: "afa", branch: "sem" },
+  "mayan by family": { language: "quc", language_name: "K'iche'", family: "myn" },
+  "sumerian isolate": { language: "sux", language_name: "Sumerian", family: "sux" }
+};
+for (const [name, record] of Object.entries(branchRecords)) out.push(report(name, cards.labelStrip(record)));
 process.stdout.write(JSON.stringify(out));

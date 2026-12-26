@@ -1072,7 +1072,12 @@ reader-side twin of §9 and adds no engine of its own.
   assistants and the command line, `Query::RecordLabels`: names from the
   lect registry (`Nabu::Lects` — an anchor's or a stage's name), else the
   library's own language names (`Nabu::Languages`); `family` is the top
-  anchor of the lect's line of descent (the registry's parent walk). A
+  anchor of the lect's line of descent (the registry's parent walk), and
+  `branch` the first-level branch below it on the same walk (the anchor
+  whose parent edge reaches the root — Italic, Hellenic, Germanic,
+  Semitic, Egyptian, Sinitic, Finnic…), given only in a family of at
+  least `BRANCHING_FAMILY_SIZE` (20) registry anchors; every record that
+  carries `family` carries `branch` beside it where one is given. A
   search hit gains `language_name`, `lect`, `lect_name`, `family`, `kind`
   (the house taxonomy's values, " · "-joined) and `place` (the place named
   on the document's primary axis row), and `lect_certainty` below certain,
@@ -1086,9 +1091,11 @@ reader-side twin of §9 and adds no engine of its own.
   a reconstruction shelf's proto-language), `lect_name`, `language_name`,
   `family`. Existing keys are unchanged. The command line's search hit
   line appends the same parts (`RecordLabels.line`). On the page the
-  language label is filled with its family's hue — thirty fills per theme
-  in `app.css`, the families held most fixed to distinct hues in `app.js`
-  (`FAMILY_HUE`), any other taking one from its code — a lect placed with
+  language label is filled with the hue of its branch, else its family —
+  forty fills per theme in `app.css`, the branches and families held most
+  fixed to distinct hues in `app.js` (`FAMILY_HUE`), any other taking one
+  from its code, an isolate or an unplaced language the neutral fill, so
+  Greek, Latin and English part on a mixed page — a lect placed with
   less than full certainty has a dashed outline, and the code and tier are
   in its tooltip; date, kind and place are outlined in one neutral colour,
   so a filled label always means language, and every label has its words.

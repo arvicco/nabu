@@ -39,6 +39,18 @@ module Query
       assert_equal({ language_name: "Sumerian", family: "sux" }, @labels.names("sux"), "an isolate is its own root")
     end
 
+    def test_a_large_family_gives_the_first_level_branch_below_its_root
+      labels = Nabu::Query::RecordLabels.new(catalog: @catalog, lects: LabelRegistry.lects, branching_family_size: 4)
+
+      assert_equal "itc", labels.names("lat").fetch(:branch), "Latin descends through Proto-Italic to Italic"
+      assert_equal "grk", labels.names("grc", lect: "grc:koi").fetch(:branch)
+      assert_equal "sem", labels.names("akk", lect: "akk:ob").fetch(:branch)
+      assert_equal "egy", labels.names("egy").fetch(:branch), "a language straight under the root is its own branch"
+      refute labels.names("ine", lect: "ine:pro").key?(:branch), "the root itself has no branch"
+      refute labels.names("sux").key?(:branch), "an isolate has none"
+      refute @labels.names("lat").key?(:branch), "a family below the size threshold keeps one colour"
+    end
+
     def test_a_codemap_spelling_takes_its_anchors_name_and_family
       assert_equal({ language_name: "Latin", family: "ine" }, @labels.names("la"))
       assert_equal "Proto-Semitic", @labels.names("sem-pro", lect: "sem:pro").fetch(:lect_name)

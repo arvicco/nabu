@@ -129,7 +129,7 @@ module UI
       language = letter.fetch("labels").first
       assert_includes language.fetch("classes"), "uncertain", "an approximate lect gets the dashed outline"
       assert_match(/akk:ob/, language.fetch("title"), "the code is in the tooltip")
-      assert_equal "var(--fam-1)", language.fetch("fill"), "Afro-Asiatic's fixed hue"
+      assert_equal "var(--fam-39)", language.fetch("fill"), "no branch given: Afro-Asiatic's fixed hue"
     end
 
     def test_a_reconstruction_entry_is_labelled_with_its_proto_language
@@ -144,6 +144,17 @@ module UI
       bare = rendered.find { |card| card.fetch("card") == "strip of a bare record" }
       assert_equal(%w[xyz open], bare.fetch("labels").map { |label| label.fetch("text") })
       assert_nil language_labels(bare).first.fetch("fill"), "no family, the neutral fill"
+    end
+
+    def test_the_hue_keys_on_the_branch_else_the_family_and_an_isolate_is_neutral
+      fills = rendered.to_h { |card| [card.fetch("card"), language_labels(card).first&.fetch("fill")] }
+
+      assert_equal "var(--fam-0)", fills.fetch("latin by branch")
+      assert_equal "var(--fam-1)", fills.fetch("greek by branch"), "Greek and Latin part"
+      assert_equal "var(--fam-1)", fills.fetch("mycenaean beside greek")
+      assert_equal "var(--fam-4)", fills.fetch("hebrew by branch")
+      assert_equal "var(--fam-24)", fills.fetch("mayan by family")
+      assert_nil fills.fetch("sumerian isolate"), "an isolate takes the neutral fill"
     end
   end
 end

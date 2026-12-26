@@ -18,33 +18,61 @@ module Nabu
     # language names the library already holds (Nabu::Languages: the
     # curated dossier name, else the dictionaries' census). +family+ is
     # the top anchor of the lect's line of descent (the registry's parent
-    # walk to its root), the key the pages colour the language label by.
-    # Absent facts are absent keys, never "unknown".
+    # walk to its root); +branch+ the first-level branch below that root on
+    # the same walk (the anchor whose parent edge reaches the root:
+    # Italic, Hellenic, Semitic…), given only in a family large enough to
+    # branch (BRANCHING_FAMILY_SIZE). The pages colour the language label
+    # by branch, else family. Absent facts are absent keys, never
+    # "unknown".
     class RecordLabels
       # const: the parent walk's guard against a cycle in a hand-edited
       # registry (no line of descent is near this deep).
       MAX_DESCENT = 40
+      # A family whose registry line holds at least this many anchors is
+      # coloured by its first-level branches (Indo-European, Uralic,
+      # Austronesian, Afro-Asiatic, Sino-Tibetan in the registry of
+      # 2026-12); a smaller one keeps one colour for all its languages.
+      # Read against the registry as loaded, never a census of the library.
+      BRANCHING_FAMILY_SIZE = 20
+      # The registry facts the walk needs, computed once per loaded
+      # registry: {root anchor => anchors on its line}.
+      CENSUS = ObjectSpace::WeakKeyMap.new
 
-      def initialize(catalog:, lects: nil)
+      def initialize(catalog:, lects: nil, branching_family_size: BRANCHING_FAMILY_SIZE)
         @catalog = catalog
         @lects = lects
+        @branching_family_size = branching_family_size
         @languages = Languages.new(catalog: catalog)
         @names = {}
-        @families = {}
+        @descents = {}
       end
 
-      # {language_name:, lect_name:, family:} for a record in +language+
-      # (and, when it carries one, +lect+) — each key present only when
-      # held.
+      # {language_name:, lect_name:, family:, branch:} for a record in
+      # +language+ (and, when it carries one, +lect+) — each key present
+      # only when held.
       def names(language, lect: nil)
         labels = {}
         name = language_name(language)
         labels[:language_name] = name if name
         lect_record = lect && @lects&.lect(lect)
         labels[:lect_name] = lect_record.name if lect_record
-        top = family(lect_record ? lect : language)
+        id = lect_record ? lect : language
+        top = family(id)
         labels[:family] = top if top
+        fork = branch(id)
+        labels[:branch] = fork if fork
         labels
+      end
+
+      # The first-level branch of +id+'s family (the anchor just below the
+      # root on its parent walk), in a family of BRANCHING_FAMILY_SIZE or
+      # more anchors; nil at the root itself, in a smaller family, or off
+      # the registry.
+      def branch(id)
+        line = descent(id) or return nil
+        return nil if line.size < 2 || census[:sizes].fetch(line.last, 0) < @branching_family_size
+
+        line[-2]
       end
 
       # The registry's name for +code+ (an anchor, or a code the codemap
@@ -63,13 +91,7 @@ module Nabu
       # code the codemap may send to one); nil when the registry does not
       # place it.
       def family(id)
-        return nil if id.nil? || @lects.nil?
-
-        key = id.to_s
-        return @families[key] if @families.key?(key)
-
-        start = @lects.lect(key) ? key : @lects.resolve(key)
-        @families[key] = @lects.lect(start) ? root_of(start) : nil
+        descent(id)&.last
       end
 
       # { passage urn => {date:, lect:, lect_basis:, kind:, place:} } for
@@ -154,15 +176,43 @@ module Nabu
         @lects.lect(record.anchor)&.name
       end
 
-      def root_of(id)
+      # The anchors on +id+'s line of descent, its own first, the root
+      # last (a lect id, or a bare code the codemap may send to one); nil
+      # when the registry does not place it.
+      def descent(id)
+        return nil if id.nil? || @lects.nil?
+
+        key = id.to_s
+        return @descents[key] if @descents.key?(key)
+
+        start = @lects.lect(key) ? key : @lects.resolve(key)
+        @descents[key] = @lects.lect(start) ? walk(start) : nil
+      end
+
+      # The anchors from +id+ up its parent edges to the root.
+      def walk(id)
+        line = [Lects.parse_id(id)[:anchor]]
         current = id
         MAX_DESCENT.times do
           parent = @lects.parent_of(current)
           break if parent.nil? || @lects.lect(parent).nil?
 
+          anchor = Lects.parse_id(parent)[:anchor]
+          line << anchor unless line.last == anchor
           current = parent
         end
-        Lects.parse_id(current)[:anchor]
+        line
+      end
+
+      def census
+        CENSUS[@lects] ||= begin
+          sizes = Hash.new(0)
+          @lects.anchor_codes.each do |code|
+            line = walk(code)
+            sizes[line.last] += 1
+          end
+          { sizes: sizes }
+        end
       end
 
       # The primary dated row's span, basis and century, dated documents
