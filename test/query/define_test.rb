@@ -683,6 +683,37 @@ module Query
       assert_equal 1, views.size, "duplicate crosswalk rows must render as one reflex view"
     end
 
+    # The comparative dictionaries of the lexibank seam (ACD, the Lexicon of
+    # Proto Oceanic) file every set under the family's shelf language (map)
+    # and store the set's reconstruction bare, its proto level on the body's
+    # "reconstruction:" line. The comparativist's asterisk reaches them:
+    # `define '*maCa' --lang map-pro` missed the ACD's entry and answered
+    # from the Wiktionary shelf only.
+    def seed_acd_shelf
+      acd = Nabu::Store::Source.create(slug: "acd", name: "ACD", adapter_class: "Nabu::Adapters::Acd",
+                                       license: "CC BY 4.0", license_class: "attribution")
+      Nabu::Store::DictionaryLoader.new(db: @catalog, source: acd)
+                                   .load_from(Nabu::Adapters::Acd.new,
+                                              workdir: Nabu::TestSupport.fixtures("acd"))
+    end
+
+    def test_an_asterisk_reaches_a_comparative_set_headed_by_its_reconstruction
+      seed_acd_shelf
+      found = define("*baNaw")
+
+      assert_equal ["acd"], found.map(&:dictionary_slug), "the set's head is Proto-Austronesian baNaw"
+      assert_match(/\Areconstruction: /, found.first.body.lines.find { |line| line.start_with?("reconstruction") })
+    end
+
+    def test_the_proto_language_reaches_the_family_shelf_for_a_starred_form
+      seed_acd_shelf
+
+      assert_equal ["acd"], define("*baNaw", lang: "map-pro").map(&:dictionary_slug),
+                   "map-pro reaches the sets the ACD files under map"
+      assert_empty define("*baNaw", lang: "sla-pro"), "another family's proto language does not"
+      assert_empty define("baNaw", lang: "map-pro"), "unstarred, map-pro is the map-pro shelves alone"
+    end
+
     def test_reconstruction_lang_filter_works_unstarred
       seed_recon_shelf
       assert_equal 3, define("bogъ", lang: "sla-pro").size

@@ -1920,7 +1920,11 @@ the breaker sees the whole set, all complete), three probe targets. The
 upstream `word` field carries NO asterisk; display puts it back (a
 headword whose dictionary language ends `-pro` prints starred), and
 `define *bogъ` strips a leading asterisk and scopes to the reconstruction
-shelves — the comparativist's notation IS the query convention.
+shelves — the comparativist's notation IS the query convention. The
+scope also takes the comparative sets a lexibank shelf heads with a
+reconstruction (the ACD files Proto-Austronesian *maCa bare under `map`,
+its level on the body's `reconstruction:` line), and a starred lookup
+under a proto `--lang` (`map-pro`) reaches its family's sets.
 
 **Language codes: Wiktionary's, verbatim.** `sla-pro`/`ine-pro`/`gem-pro`
 are not ISO 639-3 — they are Wiktionary's etymology-language codes, and

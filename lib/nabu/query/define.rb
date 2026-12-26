@@ -42,7 +42,10 @@ module Nabu
     # A LEADING ASTERISK is the comparativist's convention: `define *bogъ`
     # strips it (upstream stores reconstruction headwords bare) and scopes
     # the lookup to the reconstruction shelves (dictionary language ends
-    # "-pro"), and reconstruction headwords display WITH the asterisk put
+    # "-pro") and to the comparative sets headed by a reconstruction (the
+    # ACD's sets, filed under map — RECONSTRUCTION_LINE; a proto --lang
+    # such as map-pro reaches its family's sets too), and reconstruction
+    # headwords on the "-pro" shelves display WITH the asterisk put
     # back. Reconstruction entries also carry +reflexes+ — their descendant
     # edges as ReflexViews::View values, attestation counts resolved when a
     # +fulltext+ handle was given (nil counts are honest absences).
@@ -117,6 +120,18 @@ module Nabu
       CrossrefView = Data.define(:kind, :label, :target, :resolved_urn, :resolved_headword)
 
       DEFAULT_LIMIT = 5
+
+      # The body line a comparative set opens its reconstruction with
+      # (Adapters::LexibankCldfParser#reconstruction_line): "reconstruction:
+      # Proto-Austronesian maCa". The lexibank seam files every set under
+      # the family's shelf language (the ACD under map, the Lexicon of
+      # Proto Oceanic under poz-oce) and stores the reconstruction bare, so
+      # neither the shelf language nor the headword marks it; this line,
+      # written only when the set's head IS a reconstruction (a concept-
+      # headed set carries none), does.
+      RECONSTRUCTION_LINE = "reconstruction: "
+      # const: the suffix that names a proto language in a language code (map-pro, poz-oce-pro) — a code convention
+      PROTO_SUFFIX = "-pro"
 
       # LiLa is a Latin-only lemma spine (P44-8): the fallback fires only for a
       # Latin-eligible query, and it folds/looks up in Latin.
@@ -378,9 +393,9 @@ module Nabu
                   .join(:sources, id: Sequel[:dictionaries][:source_id])
                   .where(Sequel[:dictionary_entries][:headword_folded] => variants,
                          Sequel[:dictionary_entries][:withdrawn] => false)
-        dataset = dataset.where(recon_shelf_expr) if recon_only
+        dataset = dataset.where(recon_shelf_expr | reconstruction_head_expr) if recon_only
         dataset = dataset.where(lect_shelf_expr(lect)) if lect
-        dataset = dataset.where(DictionaryLanguage.filter(@catalog, lang)) if lang
+        dataset = dataset.where(language_expr(lang, recon_only: recon_only)) if lang
         if dictionary
           dataset = dataset.where(Sequel.|({ Sequel[:dictionaries][:slug] => dictionary },
                                            { Sequel[:sources][:slug] => dictionary }))
@@ -433,6 +448,28 @@ module Nabu
         Sequel.|(*pairs.map do |language, slug|
           Sequel.&({ Sequel[:dictionaries][:language] => language }, { Sequel[:sources][:slug] => slug })
         end)
+      end
+
+      # The entries a comparative dictionary heads with a reconstruction
+      # (RECONSTRUCTION_LINE leading the body or one of its lines) — part
+      # of the "*" scope whatever their shelf's language.
+      def reconstruction_head_expr
+        body = Sequel[:dictionary_entries][:body]
+        Sequel.like(body, "#{RECONSTRUCTION_LINE}%") | Sequel.like(body, "%\n#{RECONSTRUCTION_LINE}%")
+      end
+
+      # The --lang scope. A starred lookup under a proto language
+      # (map-pro) also reaches the reconstruction-headed sets of that
+      # family's own comparative shelf (map): the ACD files Proto-
+      # Austronesian *maCa there. Declared coarse: the set's head may sit
+      # at any level of the family (PAn, PMP, …), which its reconstruction
+      # line names.
+      def language_expr(lang, recon_only:)
+        own = DictionaryLanguage.filter(@catalog, lang)
+        return own unless recon_only && lang.to_s.end_with?(PROTO_SUFFIX)
+
+        family = lang.to_s.delete_suffix(PROTO_SUFFIX)
+        own | (reconstruction_head_expr & DictionaryLanguage.filter(@catalog, family))
       end
 
       # The dictionary-grain lect scope (P59-3): keep shelves whose

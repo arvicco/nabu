@@ -547,7 +547,8 @@ work is in-catalog (`Il. 1.1` → the actual Iliad line, one `nabu_show`
 away); unresolved citations keep their display text and a null urn. Lemma
 hits from `nabu_search` carry these glosses too. A leading asterisk
 (`*bogъ`; quote it in a shell — zsh globs a bare `*`) scopes to the
-reconstruction shelves (P14-1), whose entries also carry their descendant
+reconstruction shelves (P14-1) and the comparative sets headed by a
+reconstruction (the ACD's, under `map`; `lang: "map-pro"` reaches them), whose entries also carry their descendant
 `reflexes` (bounded, attested-first, honest totals — this conversational
 surface stays capped by design; the CLI `nabu define --long` is the
 unbounded, grouped-by-language expansion, P14-11); proto headwords fold
