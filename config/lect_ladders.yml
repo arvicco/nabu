@@ -128,3 +128,8 @@ same_as:
   # Glottolog's Old Portuguese (a dialect of Portuguese) is the registry's
   # Old Galician-Portuguese, the anchor pt and por descend from.
   oldp1257: "roa-opt"
+  # Glottolog's Late Palestinian Aramaic (the language node over Jewish
+  # Palestinian and Samaritan Aramaic) is the western half of the Late
+  # Aramaic period the registry mints as arc:late; the two dialects keep
+  # their own anchors (jpa, sam) under arc.
+  late1255: "arc:late"
