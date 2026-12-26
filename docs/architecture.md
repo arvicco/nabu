@@ -991,10 +991,20 @@ reader-side twin of §9 and adds no engine of its own.
   current state in its `_meta`, and the page shows a line when the two
   differ (a sync or rebuild under a running server). `/api/about` also
   compares the running `Nabu::VERSION` with the version file on disk.
+- **The read screen reads what the tools return.** It asks nabu_show for a
+  passage with `context` (allowed on `/api/show` beside urn, parallel,
+  parallel_lang and max_passages) and draws the tool's `window`: the asked
+  line marked among the lines around it, with "Earlier lines" / "Later
+  lines" asking again around the first or last line shown. The citation is
+  the tool's `citation` — the text `nabu cite` prints, one renderer
+  (`Query::CiteFormat.text`) — with a copy button; the page builds none of
+  its own. A document's own page upstream shows where the tool returns
+  `document_url` (`config/document_addresses.yml` names the metadata field
+  per source; never a pattern). Search cards show each hit's `date` (the
+  document's primary dated row, one read per page). `test/ui/page_keys_test.rb`
+  pins each key on both sides: in a real tool answer and in `app.js`.
 - **Not yet.** No setup screens (choosing, fetching, progress): they write
-  to the library and get their own design. The read screen's "document
-  around it" lists the document's first lines; a passage-centred window
-  needs a context argument in the tool layer.
+  to the library and get their own design.
 
 ## 10. The alignment hub — one work across sources (P11-3)
 

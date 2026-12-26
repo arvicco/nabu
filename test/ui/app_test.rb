@@ -155,6 +155,20 @@ module UI
       assert_empty tools.calls
     end
 
+    # The read screen's window passes; the show tool's other switches
+    # (segmented, senses) are not the page's and stay refused.
+    def test_show_takes_context_and_refuses_the_other_show_switches
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      assert_equal 200, server.call(post("/api/show", { "urn" => "urn:x:1", "context" => 8 })).status
+      %w[segmented senses].each do |switch|
+        response = server.call(post("/api/show", { "urn" => "urn:x:1", switch => true }))
+        assert_equal 400, response.status, switch
+        assert_match(/#{switch}/, json_body(response).fetch("error"))
+      end
+      assert_equal [["nabu_show", { "urn" => "urn:x:1", "context" => 8 }]], tools.calls
+    end
+
     def test_a_body_that_is_not_a_json_object_is_refused
       assert_equal 400, app.call(post("/api/search", "not json")).status
       assert_equal 400, app.call(post("/api/search", "[1,2]")).status

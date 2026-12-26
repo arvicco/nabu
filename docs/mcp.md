@@ -317,7 +317,16 @@ relevance-ranked and bounded, with an honest "showing k of N"
 note; a no-match response carries a one-line coverage hint so an empty result
 is interpretable. Each hit returns urn, language, license_class, source, the
 document title, and a bounded text/snippet (lemma hits also return the matched
-surface forms, and a morph-filtered hit its decoded `morph` evidence).
+surface forms, and a morph-filtered hit its decoded `morph` evidence). A hit
+whose document is dated carries `date` — `{span, basis, century}`: the bounds
+and class of the document's primary dated row (`Query::DateBasis`: the row
+`nabu show` renders — document grain, a bound held, composition before
+artifact before attributed before edition before a silver estimate, then the
+earliest) and the century of that row's midpoint — read for the whole page
+at once (two indexed reads), never per hit; an undated document's hit carries
+no `date`. A `sort: "date"` page keeps its own `date`, whose century is the
+lemma card's (the envelope over all the document's dated rows); the two
+differ only for a document dated by several rows.
 
 ### `nabu_show`
 
@@ -373,6 +382,26 @@ gloss}`) resolving every cited id the sense shelf holds (an unheld id is
 simply absent from the map). Not applicable (a source with no ruled token
 senses, a dictionary entry, a server started without the facet map): one
 top-level `senses_note`. Flag off: byte-identical payloads.
+
+`context: N` (contract bump 2026-12-26) mirrors `nabu show URN --context N`:
+on a passage urn the payload gains a present-only `window` — `{anchor,
+passages, more_before, more_after}`: up to N lines before and N after the
+passage in the document's stored order, the passage among them, each line
+with its urn, language and license_class, and the counts of the document's
+lines left outside (`Query::Show#window`; N capped at 99). The window is the
+document around THIS line, never the document's first lines; a reader pages
+on by asking again with the first or last listed urn. Any other urn answers a
+present-only `window_note` instead. A withheld document answers only its
+note, window or not.
+
+Two further present-only keys (2026-12-26): `citation` — on a passage or a
+document, exactly the text `nabu cite URN` prints (`Query::Cite` rendered by
+`CiteFormat.text`, the one renderer: author, title, urn, revision, source and
+upstream pin, licence, content hash, Nabu version and library state); and
+`document_url` — the document's own page upstream, read from the metadata
+field its source's line in `config/document_addresses.yml` names, only where
+the catalogue holds a web address there (no address is ever built from a
+pattern; a source without a line carries none).
 
 ### `nabu_concord`
 
@@ -1157,7 +1186,11 @@ set for a lemma to them, and added the `sort` key (additive — the CLI's
 a second 2026-12-23 change gave nabu_search's `lemma` miss a present-only
 `form_of` key (no schema key added — the lemmas an inflected form belongs
 to, the CLI's `nabu lemma FORM` / `search --lemma FORM` answer; pinned in
-`test/mcp/tools_form_of_test.rb`).
+`test/mcp/tools_form_of_test.rb`); the 2026-12-26 bump added nabu_show's
+`context` key (additive — the CLI's `show --context N`: on a passage urn a
+present-only `window` of the lines around it), and, with no schema key,
+nabu_show's present-only `citation` and `document_url` keys and a
+present-only `date` on every nabu_search hit whose document is dated.
 Live MCP servers serve the old schema until restarted.
 
 | Capability | CLI surface | MCP tool | Status |

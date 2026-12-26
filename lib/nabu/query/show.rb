@@ -6,6 +6,7 @@ require_relative "define"
 require_relative "range"
 require_relative "language_aliases"
 require_relative "date_basis"
+require_relative "../document_addresses"
 
 module Nabu
   module Query
@@ -64,14 +65,18 @@ module Nabu
       # prints), nil when the source records none or when the document's
       # class is overridden away from the source's (the wording names the
       # source's class, not the override). +upstream_url+: the source's
-      # upstream address, nil when unrecorded.
+      # upstream address, nil when unrecorded. +document_url+: the
+      # document's own address upstream, where the catalogue holds one
+      # (Nabu::DocumentAddresses), else nil.
       PassageResult = Data.define(
         :urn, :language, :sequence, :revision, :withdrawn, :text,
         :document_urn, :document_title, :source_slug, :license_class, :provenance, :timeline,
-        :annotations, :credit, :meter, :findspot, :lect, :lect_basis, :author, :license, :upstream_url
+        :annotations, :credit, :meter, :findspot, :lect, :lect_basis, :author, :license, :upstream_url,
+        :document_url
       ) do
         def initialize(timeline: nil, annotations: {}, credit: nil, meter: nil, findspot: nil,
-                       lect: nil, lect_basis: nil, author: nil, license: nil, upstream_url: nil, **)
+                       lect: nil, lect_basis: nil, author: nil, license: nil, upstream_url: nil,
+                       document_url: nil, **)
           super
         end
       end
@@ -140,7 +145,7 @@ module Nabu
       DocumentResult = Data.define(
         :urn, :title, :language, :source_slug, :license_class,
         :revision, :withdrawn, :retired_upstream, :passages, :timeline, :facets, :credit, :findspot,
-        :artifact, :withdrawn_reason, :withdrawn_at, :spelling, :license, :upstream_url
+        :artifact, :withdrawn_reason, :withdrawn_at, :spelling, :license, :upstream_url, :document_url
       ) do
         # withdrawn_reason/withdrawn_at (P93-2): WHY and WHEN a
         # withdrawn document left — nil on live rows, on pre-P93
@@ -148,10 +153,10 @@ module Nabu
         # migration 030.
         # spelling: which layer of the text is held when it is not the
         # document's own spelling (SPELLING_NOTES), else nil.
-        # license/upstream_url: as on PassageResult.
+        # license/upstream_url/document_url: as on PassageResult.
         def initialize(timeline: nil, facets: [], credit: nil, findspot: nil, artifact: nil,
                        withdrawn_reason: nil, withdrawn_at: nil, spelling: nil, license: nil,
-                       upstream_url: nil, **)
+                       upstream_url: nil, document_url: nil, **)
           super
         end
       end
@@ -163,11 +168,19 @@ module Nabu
       RangeResult = Data.define(
         :urn, :title, :language, :source_slug, :license_class, :revision,
         :withdrawn, :retired_upstream, :passages, :total, :start_urn, :end_urn, :timeline, :credit,
-        :author, :license, :upstream_url
+        :author, :license, :upstream_url, :document_url
       ) do
-        # author/license/upstream_url: as on PassageResult.
-        def initialize(timeline: nil, credit: nil, author: nil, license: nil, upstream_url: nil, **) = super
+        # author/license/upstream_url/document_url: as on PassageResult.
+        def initialize(timeline: nil, credit: nil, author: nil, license: nil, upstream_url: nil,
+                       document_url: nil, **)
+          super
+        end
       end
+
+      # The lines around one passage (#window): +passages+ the PassageLines
+      # in document order with the asked passage (+anchor_urn+) among them,
+      # +more_before+/+more_after+ the document's lines left outside.
+      Window = Data.define(:anchor_urn, :passages, :more_before, :more_after)
 
       # +pleiades+ (P44-2): nil (default — note_shelf callers stay
       # byte-identical), a loaded resolver (tests), or :auto — the CLI/MCP
@@ -277,6 +290,31 @@ module Nabu
         return text if words.nil?
 
         words.segment(text).map(&:form).join(" ")
+      end
+
+      # The lines around +passage+ (a PassageResult): up to +before+ lines
+      # before it and +after+ lines after it in its document's stored
+      # order, the passage itself among them — the "document around this
+      # line" a reader opens, centred on the line rather than on the
+      # document's first lines. Withdrawn lines are listed (Show is the
+      # honest inspector). Reads off the (document_id, sequence) index: two
+      # bounded slices and two counts.
+      def window(passage, before:, after:)
+        document_id = @catalog[:documents].where(urn: passage.document_urn).get(:id)
+        lines = @catalog[:passages].where(document_id: document_id)
+        columns = %i[urn text withdrawn annotations_json sequence]
+        at = passage.sequence
+        earlier = lines.where(Sequel[:sequence] < at).order(Sequel.desc(:sequence)).limit(before).select(*columns)
+                       .all.reverse
+        later = lines.where(Sequel[:sequence] > at).order(:sequence).limit(after).select(*columns).all
+        anchor = PassageLine.new(urn: passage.urn, text: passage.text, withdrawn: passage.withdrawn,
+                                 annotations: passage.annotations)
+        first = earlier.first ? earlier.first[:sequence] : at
+        last = later.last ? later.last[:sequence] : at
+        Window.new(anchor_urn: passage.urn,
+                   passages: [*earlier.map { |row| passage_line(row) }, anchor, *later.map { |row| passage_line(row) }],
+                   more_before: lines.where(Sequel[:sequence] < first).count,
+                   more_after: lines.where(Sequel[:sequence] > last).count)
       end
 
       private
@@ -428,6 +466,7 @@ module Nabu
           findspot: findspot_for(row),
           author: author_for(row.fetch(:document_id)),
           license: license_wording(row), upstream_url: row[:upstream_url],
+          document_url: document_url(row),
           **lect_fields(row.fetch(:document_id))
         )
       end
@@ -469,14 +508,22 @@ module Nabu
           findspot: findspot_for(row),
           artifact: artifact_for(row.fetch(:document_id), row[:document_metadata_json]),
           spelling: spelling_for(row[:document_metadata_json]),
-          license: license_wording(row), upstream_url: row[:upstream_url]
+          license: license_wording(row), upstream_url: row[:upstream_url],
+          document_url: document_url(row)
         )
       end
 
       # The record facts a range card shares with the document card: the
       # author, the licence wording, the upstream address.
       def record_fields(header, document_id)
-        { author: author_for(document_id), license: license_wording(header), upstream_url: header[:upstream_url] }
+        { author: author_for(document_id), license: license_wording(header), upstream_url: header[:upstream_url],
+          document_url: document_url(header) }
+      end
+
+      # The document's own upstream address, as the catalogue holds it
+      # (Nabu::DocumentAddresses — the source's named metadata field).
+      def document_url(row)
+        DocumentAddresses.default.url(row[:source_slug], row[:document_metadata_json])
       end
 
       # The source's licence wording, stripped — nil when blank, or when

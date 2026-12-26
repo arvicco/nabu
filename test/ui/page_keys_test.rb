@@ -1,0 +1,96 @@
+# frozen_string_literal: true
+
+require "test_helper"
+require "json"
+
+module UI
+  # The keys the pages read are the keys the tools emit. A real tool
+  # answer goes through the real handler, and each key the read and
+  # search screens draw from is asserted on both sides: present in the
+  # answer, and read by app.js under that name. A renamed key fails here
+  # instead of leaving a screen silently blank.
+  class PageKeysTest < Minitest::Test
+    include StoreTestDB
+
+    Request = Nabu::MCP::HttpTransport::Request
+    DOC = "urn:nabu:cantus:poem"
+    APP_JS = File.read(File.join(Nabu::UI::App::PUBLIC_DIR, "app.js"), encoding: Encoding::UTF_8)
+
+    # answer path => the expression app.js reads it by.
+    SHOW_KEYS = {
+      %w[window anchor] => "win.anchor",
+      %w[window passages] => "win.passages",
+      %w[window more_before] => "win.more_before",
+      %w[window more_after] => "win.more_after",
+      %w[citation] => "data.citation",
+      %w[document_url] => "data.document_url"
+    }.freeze
+    SEARCH_KEYS = {
+      %w[date span] => "hit.date.span",
+      %w[date basis] => "hit.date.basis"
+    }.freeze
+    # The context the read screen asks for, as app.js names it.
+    CONTEXT_ARGUMENT = "context: CONTEXT_LINES"
+
+    def setup
+      @catalog = store_test_db
+      @fulltext = Nabu::Store.connect_fulltext("sqlite::memory:")
+      source = Nabu::Store::Source.create(slug: "cantus", name: "Cantus", adapter_class: "TestAdapter",
+                                          license_class: "attribution", license: "CC BY-NC-SA 4.0", enabled: true)
+      document = Nabu::Store::Document.create(
+        source_id: source.id, urn: DOC, title: "Poem", language: "lat", content_sha256: "x", revision: 1,
+        metadata_json: JSON.generate("url" => "https://cantusdatabase.org/chant/7/")
+      )
+      (1..6).each do |line|
+        Nabu::Store::Passage.create(document_id: document.id, urn: "#{DOC}:#{line}", sequence: line, language: "lat",
+                                    text: "versus #{line}", text_normalized: "versus #{line}", annotations_json: "{}",
+                                    content_sha_raw: "x", revision: 1)
+      end
+      @catalog[:document_axes].insert(document_id: document.id, not_before: 801, not_after: 900,
+                                      date_class: "artifact", axis_source: "test")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+    end
+
+    def teardown
+      @fulltext.disconnect
+    end
+
+    def answer(endpoint, args)
+      app = Nabu::UI::App.new(tools: Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext), port: 8790)
+      request = Request.new(verb: "POST", path: "/api/#{endpoint}", body: JSON.generate(args),
+                            headers: { "host" => "127.0.0.1:8790", "content-type" => "application/json" })
+      JSON.parse(app.call(request).body).fetch("data")
+    end
+
+    def test_the_read_screen_reads_the_keys_the_show_tool_emits
+      context = APP_JS[/const CONTEXT_LINES = (\d+);/, 1]
+      refute_nil context, "app.js names the window it asks for"
+      assert_includes APP_JS, CONTEXT_ARGUMENT
+
+      data = answer("show", { "urn" => "#{DOC}:3", "context" => Integer(context, 10) })
+      SHOW_KEYS.each do |path, expression|
+        refute_nil data.dig(*path), "the show tool emits #{path.join('.')}"
+        assert_includes APP_JS, expression, "app.js reads #{path.join('.')} as #{expression}"
+      end
+      line = data.dig("window", "passages", 0)
+      %w[urn text language].each do |key|
+        assert line.key?(key), "a window line carries #{key}"
+        assert_includes APP_JS, "line.#{key}", "app.js reads a window line's #{key}"
+      end
+    end
+
+    def test_the_search_screen_reads_the_date_the_search_tool_emits
+      hit = answer("search", { "query" => "versus", "limit" => 20 }).fetch("matches").first
+      SEARCH_KEYS.each do |path, expression|
+        refute_nil hit.dig(*path), "the search tool emits #{path.join('.')}"
+        assert_includes APP_JS, expression, "app.js reads #{path.join('.')} as #{expression}"
+      end
+    end
+
+    # The page quotes the tool's citation and builds none of its own.
+    def test_the_page_builds_no_citation_of_its_own
+      refute_includes APP_JS, "citeText"
+      refute_match(/Cited from Nabu/, APP_JS)
+    end
+  end
+end
