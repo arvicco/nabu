@@ -183,7 +183,19 @@ module Ops
         assert_match(/\| sign list behind the sign card \|$/, module_row.chomp)
         refute_includes module_row, "nothing held"
         hollow_row = page.lines.find { |l| l.start_with?("| `hollow` |") }
-        assert_match(/\| nothing held yet \|$/, hollow_row.chomp, "an empty corpus stays honestly empty")
+        assert_match(/\| not yet synchronized \|$/, hollow_row.chomp, "an empty corpus states its sync status")
+        refute_match(/nothing held/, page)
+      end
+    end
+
+    # Every row names what the source IS beside its slug (the manifest's
+    # own short name), so no row reads as a bare id or an absence.
+    def test_every_shelf_row_names_its_source
+      with_generator_env do |out|
+        page = File.read(File.join(out, "alpha.md"))
+        assert_includes page, "| Source | Name | Holds | License | Holdings "
+        row = page.lines.find { |l| l.start_with?("| `pack` |") }
+        assert_match(/\A\| `pack` \| Conformance Test Adapter \| texts \|/, row)
       end
     end
 
@@ -263,10 +275,10 @@ module Ops
         header = page.lines.find { |line| line.start_with?("| Source |") }
         refute_nil header
         refute_includes header, "Status"
-        assert_equal 4, header.count("|") - 1, "Source, Holds, License, Holdings"
+        assert_equal 5, header.count("|") - 1, "Source, Name, Holds, License, Holdings"
         refute_includes page, "wired · "
         row = page.lines.find { |line| line.start_with?("| `pack` |") }
-        assert_equal 4, row.count("|") - 1
+        assert_equal 5, row.count("|") - 1
       end
     end
 
@@ -375,7 +387,7 @@ module Ops
     def test_languages_line_says_nothing_held_for_an_empty_desk
       with_generator_env do |out|
         page = File.read(File.join(out, "empty.md"))
-        assert_includes page, "**Languages on this desk** — nothing held yet."
+        assert_includes page, "**Languages on this desk** — no source on this desk is synchronized yet."
       end
     end
 

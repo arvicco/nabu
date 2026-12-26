@@ -708,7 +708,7 @@ end
 # transitively). Presence/mention check, never verbatim equality — the rule
 # is journaled in Nabu::Ops::DossierDrift. Never generates; exit 1 on drift.
 namespace :site do
-  desc "Gate check: source-dossier descriptions vs docs/library.md (drift = exit 1)"
+  desc "Gate check: source-dossier descriptions vs docs/library.md, and no site placeholder (exit 1 on either)"
   task :check do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
@@ -722,10 +722,14 @@ namespace :site do
     )
     findings = check.findings
     findings.each { |finding| puts "DRIFT #{finding.slug} — #{finding.message}" }
-    if findings.empty?
-      puts "site:check clean — dossier descriptions and docs/library.md cover each other"
+    # The placeholder scan (the suite's test/site/site_placeholders_test.rb):
+    # a half-made page fails the gate.
+    placeholders = Nabu::Ops::SitePlaceholders.new(site_dir: File.expand_path("site", __dir__)).findings
+    placeholders.each { |f| puts "PLACEHOLDER site/#{f.path}:#{f.line} #{f.reason} — #{f.text[0, 120]}" }
+    if findings.empty? && placeholders.empty?
+      puts "site:check clean — dossier descriptions and docs/library.md cover each other; no site placeholder"
     else
-      abort "site:check found #{findings.size} drift finding(s)"
+      abort "site:check found #{findings.size} drift finding(s) and #{placeholders.size} placeholder(s)"
     end
   end
 
@@ -1550,12 +1554,32 @@ namespace :site do
     require "nabu"
 
     config = Nabu::Config.load
-    table = Nabu::Ops::SourcesTable.load(registry: Nabu::SourceRegistry.load(config.sources_path),
-                                         site_dir: File.expand_path("site", __dir__),
+    registry = Nabu::SourceRegistry.load(config.sources_path)
+    site_dir = File.expand_path("site", __dir__)
+    # The dossier descriptions are projected into tracked site data where
+    # the local-source shelf exists (NABU_SITE_SOURCE_SHELF points a
+    # worktree run at the main checkout's shelf); a public clone keeps the
+    # committed projection.
+    # Only the rows no hand note covers are projected: nothing reaches the
+    # public tree that the page does not print.
+    shelf_dir = ENV.fetch("NABU_SITE_SOURCE_SHELF", Nabu::SourceShelf.dir(config))
+    if File.directory?(shelf_dir)
+      needed = Nabu::Ops::SourcesTable.load(registry: registry, site_dir: site_dir).from_dossiers
+      projection = Nabu::Ops::SourceDescriptions.project(slugs: needed, shelf: Nabu::SourceShelf.new(dir: shelf_dir))
+      puts "site:sources wrote #{Nabu::Ops::SourceDescriptions.write!(site_dir, projection.cells)} — " \
+           "#{projection.cells.size} dossier descriptions"
+      unless projection.refused.empty?
+        warn "site:sources: dossiers left unpublished for workflow text (rewrite them): " \
+             "#{projection.refused.join('; ')}"
+      end
+    else
+      puts "site:sources: no local-source shelf at #{shelf_dir} — keeping the committed descriptions"
+    end
+    table = Nabu::Ops::SourcesTable.load(registry: registry, site_dir: site_dir,
                                          module_functions: Nabu::Ops::ModuleFunctions.load(config.sources_path))
     path = table.write!
     puts "site:sources wrote #{path} — #{table.slugs.size} live public sources, " \
-         "#{table.pending.size} description(s) pending"
+         "#{table.from_dossiers.size} described from their dossiers"
     puts "site:sources wrote #{table.write_modules!} — #{table.module_slugs.size} feature modules"
     warn "site:sources: notes for sources not live and public: #{table.orphans.join(', ')}" unless table.orphans.empty?
   end

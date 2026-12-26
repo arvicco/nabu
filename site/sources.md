@@ -66,10 +66,10 @@ of them as of {{ census.as_of }}, listed alphabetically by source id, with
 sibling shelves from one upstream (a corpus and its lexicon, say) sharing a
 row. The table is generated from the source registry whenever the site
 is refreshed, so a newly synchronized source appears without anyone
-remembering to add it; a row whose description has not yet been written
-says so plainly and carries the source's own name, upstream link and
-license class until it is. The counts in a contents line are those of the
-source's first synchronization (dated where shown), while the holdings
+remembering to add it. Each row's contents line is the library's own
+description of the source, written when the source was added, and
+credits the upstream by its own name and link. The counts in a contents
+line are those of the source's first synchronization (dated where shown), while the holdings
 column is the live catalog's own count, regenerated at every refresh
 of the site (last read {{ site.data.sources.as_of }}). Each row is linkable by its
 source id — `/sources/#src-oracc`. The same sources grouped by research desk —

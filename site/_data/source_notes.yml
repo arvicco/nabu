@@ -11,9 +11,10 @@
 #   license:  the license statement as upstream gives it
 # `with: [slug, ...]` folds sibling sources into this row (a corpus and its
 # lexicon); each member keeps its own /sources/#src-<slug> anchor and
-# holdings. A live source with no note renders "Description pending."
-# until its prose is written here. A note naming a source that is not live
-# and public fails the suite (test/site/sources_table_test.rb).
+# holdings. A note is OPTIONAL: a live source with none is described from
+# its source dossier (the generated site/_data/source_descriptions.yml) and
+# credited from its manifest. A note naming a source that is not live and
+# public fails the suite (test/site/sources_table_test.rb).
 achemenet:
   upstream: "[Achemenet Babylonian](https://zenodo.org/records/19067652) (Helsinki)"
   contents: 2,774 linguistically annotated Achaemenid-period Babylonian texts, lemmatized at an honest silver tier (synchronized 17 August 2026)
@@ -297,7 +298,7 @@ e84000:
 ebl:
   upstream: "[electronic Babylonian Library](https://ebl.badw.de/) Fragmentarium (LMU Munich)"
   contents: 23,288 tablet fragments from the museum drawers — ~326k lines with inline English translations, 79.9% cross-linked to their CDLI records (2023 snapshot, synchronized 19 July 2026)
-  license: Held at CC BY-NC-SA 4.0 (the data paper's grant) pending clarification of the deposit's CC BY field
+  license: Held at CC BY-NC-SA 4.0 (the data paper's grant), the stricter of the two statements beside the deposit's CC BY field
 ecco-tcp:
   upstream: "[ECCO-TCP](https://textcreationpartnership.org/) — Eighteenth Century Collections Online, Text Creation Partnership"
   contents: 'The TCP''s keyed selection from eighteenth-century British print, 1700–1800: 3,101 texts / 2,697,714 passages — Defoe, Swift, Pope, Johnson, Hume, the periodical essayists (synchronized 3 November 2026)'
@@ -523,7 +524,7 @@ lexlep:
   - lexlep-words
   upstream: "[Lexicon Leponticum](https://lexlep.univie.ac.at/) (Vienna)"
   contents: 494 Cisalpine Celtic inscriptions + the 627-word Lepontic lexicon with morphemic analyses (synchronized 18 July 2026)
-  license: Conflicting statements (terms CC BY-SA 3.0 vs footer NC) — held at `nc` pending clarification
+  license: Conflicting statements (terms CC BY-SA 3.0 vs footer NC) — held at the stricter `nc` reading
 litopys:
   upstream: "[Izbornyk](http://litopys.org.ua/) (litopys.org.ua) — the public-domain-edition subset"
   contents: The complete Ipatiev chronicle after the 1908 Petersburg edition, plus three 19th-century glossaries (synchronized 11 October 2026)
@@ -599,7 +600,7 @@ obi-burmese:
 ogham:
   upstream: "[Ogham in 3D](https://ogham.celt.dias.ie/) v2.0 (DIAS / Maynooth)"
   contents: "~500 ogham stones in real Ogham codepoints with transliteration layers (synchronized 17 July 2026)"
-  license: Conflicting statements (site CC BY-NC-SA vs in-file CC BY 4.0) — held at the restrictive `nc` reading pending clarification
+  license: Conflicting statements (site CC BY-NC-SA vs in-file CC BY 4.0) — held at the restrictive `nc` reading
 ojw:
   upstream: "[OJW — the Old Javanese Wordnet](https://github.com/davidmoeljadi/OJW) (Moeljadi et al.)"
   contents: 3,632 Old Javanese wordnet entries, the Southeast Asia desk's glossary (synchronized 1 September 2026)
@@ -831,7 +832,7 @@ syriac-corpus:
 tamilex:
   upstream: "[TAMILEX](https://github.com/UHH-Tamilex) (Universität Hamburg; E. Wilden, J.-L. Chevillard)"
   contents: 'Critical TEI editions of the classical Tamil corpus: 7,830 documents / 14,972 passages with 262,093 gold wordsplit rows (synchronized 13 October 2026)'
-  license: CC BY-NC-SA 4.0 (stated by the maintainers, 2026-10-12; repository license file pending)
+  license: CC BY-NC-SA 4.0 (stated by the maintainers, 2026-10-12)
 th-wikisource:
   upstream: "[Thai Wikisource](https://th.wikisource.org/)"
   contents: 'The Collected Chronicles to BE 2473 and the Three Seals Law tradition: 92 documents / 11,006 passages (synchronized 12 October 2026)'

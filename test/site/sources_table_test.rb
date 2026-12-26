@@ -7,7 +7,8 @@ module Site
   # The /sources/ completeness guard. The corpus table used to be a hand
   # table, and a hundred live sources went unlisted while blocked holdings
   # kept empty rows. It is now a pure projection — registry membership +
-  # the hand prose in site/_data/source_notes.yml — so this test
+  # the hand prose in site/_data/source_notes.yml + the dossier
+  # descriptions projected into site/_data/source_descriptions.yml — so this test
   # regenerates it in memory and FAILS THE SUITE the day a live public
   # source is missing from the page (newly wired, renamed, un-blocked) or a
   # blocked one appears, until `rake site:sources` runs.
@@ -49,6 +50,19 @@ module Site
       assert_equal data.keys.sort, generator.slugs,
                    "site/_data/sources.yml and the /sources/ table disagree on membership — " \
                    "run `rake site:refresh`"
+    end
+
+    # Every row is described: a hand note or the source's own dossier
+    # description — never "Description pending.", never an empty cell.
+    def test_no_row_is_pending_or_has_an_empty_cell
+      refute_match(/pending/i, committed, "a /sources/ row prints a placeholder")
+      rows = committed.lines.grep(/\A\| <span id="src-/)
+      refute_empty rows
+      rows.each do |row|
+        cells = row.strip.sub(/\A\|/, "").sub(/\|\z/, "").split(/(?<!\\)\|/).map(&:strip)
+        assert_equal 5, cells.size, row
+        assert(cells.none? { |cell| cell.empty? || cell.match?(/\A[\p{P}\s]*\z/) }, "an empty cell: #{row}")
+      end
     end
 
     def test_every_source_note_names_a_live_public_source

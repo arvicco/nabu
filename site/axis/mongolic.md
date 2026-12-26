@@ -37,7 +37,7 @@ A source wears every desk it serves — these thirteen answer this desk. Holding
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
 | `altaica-shm` | texts | attribution | 1 docs / 3,523 passages |
-| `manroto` | texts | open | nothing held yet |
+| `manroto` | texts | open | not yet synchronized |
 | `mnc-wikisource` | texts | attribution | 21 docs / 1,359 passages |
 | `mongolic-pd` | texts | open | 15 docs / 7,358 passages |
 | `ptg` | dictionary | attribution | 4,276 entries |

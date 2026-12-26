@@ -94,7 +94,7 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `levita-animadversions` | dictionary | open | 501 entries |
 | `macula-greek` | texts | attribution | 27 docs / 7,939 passages |
 | `mam` | texts | attribution | 39 docs / 23,211 passages |
-| `ntvmr` | texts | attribution | nothing held yet |
+| `ntvmr` | texts | attribution | not yet synchronized |
 | `ocp` | texts | attribution | 144 docs / 15,202 passages |
 | `opengnt` | texts | attribution | 27 docs / 7,941 passages |
 | `oshb` | texts | open | 39 docs / 23,213 passages |

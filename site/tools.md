@@ -26,7 +26,7 @@ run on the live library on 25 December 2026 and answered as described.
 | One verse in every witness | `nabu align REF` | `nabu_align` | `nabu align "MARK 2.3"` — Greek, Latin, Gothic, Armenian, Slavonic … |
 | Who quotes this passage | `nabu parallels URN` | `nabu_parallels` | `nabu parallels urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — the texts that quote μῆνιν ἄειδε |
 | The mined cross-references | `nabu links URN` | `nabu_links` | `nabu links urn:nabu:sblgnt:matt:4.4` — the verse's other editions and the patristic echoes |
-| Formulas and a text's vocabulary | `nabu formulas SCOPE` · `nabu vocab URN` | — | `nabu formulas aspr --min-count 5` — *saga hwæt ic hatte* among the Old English formulas |
+| Formulas and a text's vocabulary | `nabu formulas SCOPE` · `nabu vocab URN` | command line only | `nabu formulas aspr --min-count 5` — *saga hwæt ic hatte* among the Old English formulas |
 | Cite a passage | `nabu cite URN` · `nabu changelog SOURCE` | `nabu_show` (its `citation`) | `nabu cite urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — licence, revision, text hash, library state |
 | Look a word up | `nabu define LEMMA` | `nabu_define` | `nabu define μῆνις` — LSJ first, its citations resolved to held passages |
 | Walk a word's etymology | `nabu etym LEMMA` | `nabu_etym` | `nabu etym богъ --lang chu` — \*bogъ, then \*bʰeh₂g- |
@@ -34,13 +34,13 @@ run on the live library on 25 December 2026 and answered as described.
 | A word's history | `nabu lemma FORM` | `nabu_lemma` | `nabu lemma tulit --lang lat` — a form of *fero*, with the card's command |
 | A word's company · a period's words | `nabu collocates LEMMA` · `nabu keywords` | `nabu_collocates` | `nabu keywords --lang grc --century -4 --against 2` — *nomos*, *dikaios*, *dikastes* mark fourth-century BCE Greek off from the second century CE |
 | Names of people and places | `nabu entity NAME` · `nabu person NAME` | `nabu_entity` | `nabu entity Κροῖσος` — every passage naming Croesus, counted exactly |
-| Word senses | `nabu sense TERM` | — | `nabu sense finger` — the finger of the hand apart from the measure |
+| Word senses | `nabu sense TERM` | command line only | `nabu sense finger` — the finger of the hand apart from the measure |
 | Signs and characters | `nabu char CHAR` · `nabu signs TEXT` · `nabu info QUERY` | `nabu_char` · `nabu_signs` | `nabu signs "lugal-e e2 mu-du3"` — sign by sign, 𒈗 𒂊 𒂍 𒈬 𒆕 |
 | An ancient place | `nabu place NAME` | `nabu_place` | `nabu place Segesta` — Pleiades 462487 and the holdings found there |
-| Languages, desks, kinds | `nabu language CODE` · `nabu axis NAME` · `nabu kind census` | — | `nabu language gkm` — Medieval Greek, its family and holdings |
+| Languages, desks, kinds | `nabu language CODE` · `nabu axis NAME` · `nabu kind census` | command line only | `nabu language gkm` — Medieval Greek, its family and holdings |
 | What the library holds | `nabu list [SOURCE]` · `nabu status` | `nabu_status` | `nabu list sblgnt` — the shelf's card: licence, counts, dates |
-| Take data out | `nabu export` | — | `nabu export documents --source sblgnt --with-axes` — a table with its licence manifest; `export passages --stratum` draws a seeded sample |
-| Read in the browser | `nabu server` | — | `nabu server` — Nabu Server, a local front end: search, read, define, the sign card, the concordance; for local installs only |
+| Take data out | `nabu export` | command line only | `nabu export documents --source sblgnt --with-axes` — a table with its licence manifest; `export passages --stratum` draws a seeded sample |
+| Read in the browser | `nabu server` | the browser pages themselves | `nabu server` — Nabu Server, a local front end: search, read, define, the sign card, the concordance; for local installs only |
 | Ask an assistant | `nabu mcp` | every tool above | `nabu mcp` — the read-only server an assistant connects to ([Assistant]({{ '/mcp/' | relative_url }})) |
 
 Growing, syncing, backing up and rebuilding a copy of the library are
