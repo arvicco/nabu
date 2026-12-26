@@ -140,7 +140,8 @@ module Nabu
 
         # The split files for +codes+ cut from the dump held in +dir+,
         # as { code => SplitFile }. Fresh splits are reused; a missing code
-        # is split on demand, and when the dump changed since the last
+        # is split on demand (with every FAMILY_CODES member not yet held,
+        # in the same pass), and when the dump changed since the last
         # pass every split code (and +codes+) is re-cut in ONE pass. One
         # pass at a time (an flock on the split dir: a second shelf waits,
         # then finds its file cut). A code no record carries splits to an
@@ -163,7 +164,9 @@ module Nabu
           held = fresh ? record.fetch("codes", {}).select { |code, _| File.file?(split_path(split_dir, code)) } : {}
           missing = codes - held.keys
           unless missing.empty?
-            run = fresh ? missing : (record.fetch("codes", {}).keys | codes)
+            # A pass costs the whole dump whatever it cuts, so the family
+            # codes not yet held ride it: a wave of new shelves is one pass.
+            run = fresh ? (missing | (FAMILY_CODES - held.keys)) : (record.fetch("codes", {}).keys | codes)
             cut = Split.new(dump_path: dump_path, out_dir: split_dir, codes: run, progress: progress).run!
             held = held.merge(cut)
             write_manifest(split_dir, "dump_sha256" => dump["sha256"], "dump_last_modified" => dump["last_modified"],
