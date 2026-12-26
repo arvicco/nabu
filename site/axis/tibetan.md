@@ -52,7 +52,7 @@ nabu search WORD --axis tibetan   # a query scoped to this desk's shelves
 
 ## The shelves
 
-A source wears every desk it serves — these twenty-two answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty-three answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -78,6 +78,7 @@ A source wears every desk it serves — these twenty-two answer this desk. Holdi
 | `tibetan-verbs` | dictionary | open | 2,491 entries |
 | `wiktionary-bo` | dictionary | attribution | 3,651 entries |
 | `wiktionary-sit-bdi-pro` | dictionary | attribution | 236 entries |
+| `wiktionary-xzh` | dictionary | attribution | 3 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `bod` 455,971 · `xct` 74,684 · `san` 13,206 · `lzh` 6,443 · `eng` 3,058 · `otb` 411 · `en` 388 · `sit-bdi-pro` 236 · `xct-Latn` 90 · `san-Latn` 59 … and 3 more (`nabu axis tibetan` lists all).
 

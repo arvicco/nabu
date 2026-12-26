@@ -321,6 +321,18 @@ sources:
     entries_display: '0'
     holdings: 1,252 documents / 21,491 passages
     canonical_display: 63 MB
+  bardic:
+    name: Bardic Poetry Database — the catalogue and texts of Classical Irish bardic
+      poetry
+    license_class: research_private
+    documents: 1965
+    documents_display: '1,965'
+    passages: 49462
+    passages_display: '49,462'
+    entries: 0
+    entries_display: '0'
+    holdings: 1,965 documents / 49,462 passages
+    canonical_display: 27 MB
   barhebraeus:
     name: Barhebraeus, Chronography — the Syriac text of Bedjan's edition (1890),
       OCR (Open Seforim)
@@ -4626,6 +4638,18 @@ sources:
     entries_display: '0'
     holdings: 6,477 documents / 1,107,938 passages
     canonical_display: 825 MB
+  pmh:
+    name: 'Portugaliae Monumenta Historica: Leges et Consuetudines I (Lisbon 1856;
+      archive.org scan, uncorrected OCR)'
+    license_class: open
+    documents: 1
+    documents_display: '1'
+    passages: 976
+    passages_display: '976'
+    entries: 0
+    entries_display: '0'
+    holdings: 1 documents / 976 passages
+    canonical_display: 2 MB
   pnm:
     name: Persons and Names of the Middle Kingdom and early New Kingdom (PNM, version
       6)
@@ -4908,9 +4932,9 @@ sources:
     documents_display: '495'
     passages: 1357
     passages_display: '1,357'
-    entries: 0
-    entries_display: '0'
-    holdings: 495 documents / 1,357 passages
+    entries: 1599
+    entries_display: '1,599'
+    holdings: 495 documents / 1,357 passages · 1,599 entries
     canonical_display: 13 MB
   rkts-kanjur:
     name: 'rKTs Kanjur e-texts: the Lhasa and Lithang Kanjur (Resources for Kanjur
@@ -5282,13 +5306,13 @@ sources:
   sii-clean:
     name: South Indian Inscriptions — DHARMA editions and conversions
     license_class: attribution
-    documents: 18917
-    documents_display: '18,917'
-    passages: 318873
-    passages_display: '318,873'
+    documents: 18891
+    documents_display: '18,891'
+    passages: 318847
+    passages_display: '318,847'
     entries: 0
     entries_display: '0'
-    holdings: 18,917 documents / 318,873 passages
+    holdings: 18,891 documents / 318,847 passages
     canonical_display: 262 MB
   sillok:
     name: 조선왕조실록 원문 — Veritable Records of the Joseon Dynasty (NIKH)
@@ -5593,13 +5617,13 @@ sources:
   tamilex:
     name: TAMILEX — critical editions of the classical Tamil corpus (Universität Hamburg)
     license_class: nc
-    documents: 7979
-    documents_display: '7,979'
-    passages: 15695
-    passages_display: '15,695'
+    documents: 7982
+    documents_display: '7,982'
+    passages: 15808
+    passages_display: '15,808'
     entries: 0
     entries_display: '0'
-    holdings: 7,979 documents / 15,695 passages
+    holdings: 7,982 documents / 15,808 passages
     canonical_display: 122 MB
   tamilex-lexicon:
     name: TAMILEX lexicon — the dictionary in progress of the classical Tamil corpus
@@ -6291,6 +6315,17 @@ sources:
     entries_display: '741'
     holdings: 741 entries
     canonical_display: "<1 MB"
+  wiktionary-cel-gau:
+    name: Wiktionary Gaulish — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 184
+    entries_display: '184'
+    holdings: 184 entries
+    canonical_display: "<1 MB"
   wiktionary-cel-pro:
     name: Wiktionary Proto-Celtic — kaikki.org machine-readable extract
     license_class: attribution
@@ -6951,6 +6986,17 @@ sources:
     entries_display: '189'
     holdings: 189 entries
     canonical_display: "<1 MB"
+  wiktionary-mxi:
+    name: Wiktionary Mozarabic — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 75
+    entries_display: '75'
+    holdings: 75 entries
+    canonical_display: "<1 MB"
   wiktionary-myv:
     name: Wiktionary Erzya — kaikki.org machine-readable extract
     license_class: attribution
@@ -7471,6 +7517,17 @@ sources:
     entries_display: '5,884'
     holdings: 5,884 entries
     canonical_display: "<1 MB"
+  wiktionary-sem-amm:
+    name: Wiktionary Ammonite — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 10
+    entries_display: '10'
+    holdings: 10 entries
+    canonical_display: "<1 MB"
   wiktionary-sem-pro:
     name: Wiktionary Proto-Semitic — kaikki.org machine-readable extract
     license_class: attribution
@@ -7481,6 +7538,17 @@ sources:
     entries: 279
     entries_display: '279'
     holdings: 279 entries
+    canonical_display: "<1 MB"
+  wiktionary-sem-srb:
+    name: Wiktionary Old South Arabian — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 127
+    entries_display: '127'
+    holdings: 127 entries
     canonical_display: "<1 MB"
   wiktionary-sh:
     name: Wiktionary Serbo-Croatian — kaikki.org machine-readable extract
@@ -7977,6 +8045,17 @@ sources:
     entries_display: '47'
     holdings: 47 entries
     canonical_display: "<1 MB"
+  wiktionary-xld:
+    name: Wiktionary Lydian — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 51
+    entries_display: '51'
+    holdings: 51 entries
+    canonical_display: "<1 MB"
   wiktionary-xlp:
     name: Wiktionary Lepontic — kaikki.org machine-readable extract
     license_class: attribution
@@ -8119,6 +8198,17 @@ sources:
     entries: 18
     entries_display: '18'
     holdings: 18 entries
+    canonical_display: "<1 MB"
+  wiktionary-xzh:
+    name: Wiktionary Zhang-Zhung — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 3
+    entries_display: '3'
+    holdings: 3 entries
     canonical_display: "<1 MB"
   wiktionary-ykg:
     name: Wiktionary Northern Yukaghir — kaikki.org machine-readable extract
@@ -8424,6 +8514,7 @@ shelves:
     - e-ndp
     - castilian-htr
     - iforal
+    - pmh
     - gallicorpora-manuscripts
     - gallicorpora-incunabula
     - cremma-medii-aevi
@@ -8467,11 +8558,11 @@ shelves:
     - wellcome
     - e-rara
     - comma
-    documents: 86236
-    documents_display: '86,236'
-    passages: 17422397
-    passages_display: '17,422,397'
-    size_display: 86,236 / 17,422,397
+    documents: 86237
+    documents_display: '86,237'
+    passages: 17423373
+    passages_display: '17,423,373'
+    size_display: 86,237 / 17,423,373
   papyri:
     sources:
     - papyri-ddbdp
@@ -8555,11 +8646,13 @@ shelves:
     - llyfr-ancr
     - gutorglyn
     - celt
-    documents: 6437
-    documents_display: '6,437'
-    passages: 408289
-    passages_display: '408,289'
-    size_display: 6,437 / 408,289
+    - rhyddiaith
+    - bardic
+    documents: 8458
+    documents_display: '8,458'
+    passages: 800289
+    passages_display: '800,289'
+    size_display: 8,458 / 800,289
   coptic:
     sources:
     - coptic-scriptorium
@@ -8612,11 +8705,11 @@ shelves:
     - shabados
     - gu-wikisource
     - te-wikisource
-    documents: 32922
-    documents_display: '32,922'
-    passages: 2424283
-    passages_display: '2,424,283'
-    size_display: 32,922 / 2,424,283
+    documents: 32899
+    documents_display: '32,899'
+    passages: 2424370
+    passages_display: '2,424,370'
+    size_display: 32,899 / 2,424,370
   treebanks:
     sources:
     - proiel

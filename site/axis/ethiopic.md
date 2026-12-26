@@ -52,7 +52,7 @@ nabu search ወንጌል --lang gez           # the word 'gospel' across the Ge�
 
 ## The shelves
 
-A source wears every desk it serves — these nine answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these ten answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -64,9 +64,10 @@ A source wears every desk it serves — these nine answer this desk. Holdings ar
 | `traces` | texts | nc | 15 docs / 75,436 passages |
 | `wiktionary-gez` | dictionary | attribution | 527 entries |
 | `wiktionary-inm` | dictionary | attribution | 20 entries |
+| `wiktionary-sem-srb` | dictionary | attribution | 127 entries |
 | `wiktionary-xsa` | dictionary | attribution | 321 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `gez` 43,238 · `syc` 8,200 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `xsa` 321 · `inm` 20 · `tir` 8 · `ota-Syrc` 6 · `ota` 4 … and 3 more (`nabu axis ethiopic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `gez` 43,238 · `syc` 8,200 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `xsa` 321 · `sem-srb` 127 · `inm` 20 · `tir` 8 · `ota-Syrc` 6 … and 4 more (`nabu axis ethiopic` lists all).
 
 ## Terminal setup
 

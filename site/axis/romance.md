@@ -60,7 +60,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 73 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 75 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -121,6 +121,7 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `openmgh` | texts | attribution | 153 docs / 36,143 passages |
 | `osta` | texts | nc | 758 docs / 5,214 passages |
 | `pleias-french-books` | texts | open | 6,477 docs / 1,107,938 passages |
+| `pmh` | texts | open | 1 docs / 976 passages |
 | `saenkoromance` | dictionary | attribution | 465 entries |
 | `salom` | texts | attribution | 1 docs / 10,685 passages |
 | `sdhk` | texts | attribution | 12,169 docs / 150,522 passages |
@@ -134,11 +135,12 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `wiktionary-eu` | dictionary | attribution | 18,747 entries |
 | `wiktionary-frm` | dictionary | attribution | 4,956 entries |
 | `wiktionary-fro` | dictionary | attribution | 9,280 entries |
+| `wiktionary-mxi` | dictionary | attribution | 75 entries |
 | `wiktionary-oc` | dictionary | attribution | 7,521 entries |
 | `wiktionary-osp` | dictionary | attribution | 1,501 entries |
 | `wiktionary-pro` | dictionary | attribution | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lat` 332,366 · `cat` 199,652 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,700 … and 55 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lat` 332,367 · `cat` 199,652 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,700 … and 56 more (`nabu axis romance` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
 

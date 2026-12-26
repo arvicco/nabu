@@ -3,17 +3,17 @@
 as_of: 26 December 2026
 classes:
 - head: literary
-  documents: 1006336
-  documents_display: '1,006,336'
-  sources: 150
+  documents: 1008239
+  documents_display: '1,008,239'
+  sources: 151
 - head: administrative
   documents: 533127
   documents_display: '533,127'
   sources: 49
 - head: historiography
-  documents: 361987
-  documents_display: '361,987'
-  sources: 83
+  documents: 362031
+  documents_display: '362,031'
+  sources: 84
 - head: funerary
   documents: 356079
   documents_display: '356,079'
@@ -27,9 +27,9 @@ classes:
   documents_display: '196,968'
   sources: 23
 - head: legal
-  documents: 82945
-  documents_display: '82,945'
-  sources: 93
+  documents: 82946
+  documents_display: '82,946'
+  sources: 94
 - head: periodical
   documents: 71423
   documents_display: '71,423'
@@ -71,12 +71,12 @@ classes:
   documents_display: '22,907'
   sources: 13
 - head: divination
-  documents: 22312
-  documents_display: '22,312'
-  sources: 30
+  documents: 22314
+  documents_display: '22,314'
+  sources: 31
 - head: lexical
-  documents: 19854
-  documents_display: '19,854'
+  documents: 19857
+  documents_display: '19,857'
   sources: 51
 - head: paratext
   documents: 18629

@@ -76,7 +76,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 68 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 69 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -129,12 +129,12 @@ A source wears every desk it serves — these 68 answer this desk. Holdings are 
 | `pathyris-topography` | texts | attribution | 82 docs / 374 passages |
 | `pgp-geniza` | texts | nc | 9,848 docs / 303,860 passages |
 | `pleiades` | feature module | attribution | ancient-world gazetteer behind nabu place and the findspot line |
-| `riig` | inscriptions | attribution | 495 docs / 1,357 passages |
+| `riig` | inscriptions | attribution | 495 docs / 1,357 passages / 1,599 entries |
 | `rundata` | inscriptions | odbl | 30,647 docs / 30,645 passages |
 | `runesdb` | texts | attribution | 983 docs / 1,981 passages |
 | `siddham` | texts | attribution | 427 docs / 6,334 passages |
 | `sigla` | inscriptions | nc | 787 docs / 3,097 passages |
-| `sii-clean` | texts | attribution | 18,917 docs / 318,873 passages |
+| `sii-clean` | texts | attribution | 18,891 docs / 318,847 passages |
 | `tir` | inscriptions | nc | 389 docs / 434 passages |
 | `tir-words` | dictionary | nc | 165 entries |
 | `tlhdig` | tablets | attribution | 25,287 docs / 433,762 passages |
@@ -144,12 +144,13 @@ A source wears every desk it serves — these 68 answer this desk. Holdings are 
 | `usep` | texts | nc | 3,993 docs / 11,205 passages |
 | `wiktionary-obm` | dictionary | attribution | 34 entries |
 | `wiktionary-phn` | dictionary | attribution | 193 entries |
+| `wiktionary-sem-amm` | dictionary | attribution | 10 entries |
 | `wiktionary-xib` | dictionary | attribution | 45 entries |
 | `wiktionary-xls` | dictionary | attribution | 7 entries |
 | `wiktionary-xpg` | dictionary | attribution | 117 entries |
 | `wiktionary-xpu` | dictionary | attribution | 119 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lat` 770,566 · `grc` 140,214 · `xna` 36,758 · `eng` 34,002 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,754 · `xcl` 7,159 · `ett` 6,717 · `lzh` 6,284 … and 118 more (`nabu axis epigraphy` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lat` 770,566 · `grc` 140,214 · `xna` 36,758 · `eng` 34,002 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,754 · `xcl` 7,159 · `ett` 6,717 · `lzh` 6,284 … and 119 more (`nabu axis epigraphy` lists all).
 
 ## Terminal setup
 

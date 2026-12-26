@@ -95,10 +95,10 @@ A source wears every desk it serves — these 57 answer this desk. Holdings are 
 | `sarit` | texts | attribution | 83 docs / 346,313 passages |
 | `shabados` | texts | open | 127 docs / 141,264 passages |
 | `siddham` | texts | attribution | 427 docs / 6,334 passages |
-| `sii-clean` | texts | attribution | 18,917 docs / 318,873 passages |
+| `sii-clean` | texts | attribution | 18,891 docs / 318,847 passages |
 | `skd` | dictionary | nc | 42,531 entries |
 | `suttacentral` | texts | open | 12,409 docs / 700,022 passages |
-| `tamilex` | texts | nc | 7,979 docs / 15,695 passages |
+| `tamilex` | texts | nc | 7,982 docs / 15,808 passages |
 | `tamilex-lexicon` | dictionary | attribution | 3,250 entries |
 | `te-wikisource` | texts | attribution | 453 docs / 208,794 passages |
 | `tipitaka-lk` | texts | research_private | 563 docs / 456,965 passages |
@@ -120,7 +120,7 @@ A source wears every desk it serves — these 57 answer this desk. Holdings are 
 | `wiktionary-ta` | dictionary | attribution | 13,855 entries |
 | `wiktionary-te` | dictionary | attribution | 23,325 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `san` 982,838 · `pli` 123,912 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 21,983 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,740 · `xct` 5,986 … and 37 more (`nabu axis indic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `san` 982,838 · `pli` 123,912 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 21,986 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,740 · `xct` 5,986 … and 37 more (`nabu axis indic` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
 

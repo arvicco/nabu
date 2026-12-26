@@ -56,7 +56,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these ten answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these eleven answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -69,9 +69,10 @@ A source wears every desk it serves — these ten answer this desk. Holdings are
 | `wiktionary-xcr` | dictionary | attribution | 57 entries |
 | `wiktionary-xht` | dictionary | attribution | 6 entries |
 | `wiktionary-xlc` | dictionary | attribution | 47 entries |
+| `wiktionary-xld` | dictionary | attribution | 51 entries |
 | `wiktionary-xlu` | dictionary | attribution | 85 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `hit` 30,472 · `akk` 980 · `xhu` 703 · `xht` 361 · `xlu` 295 · `hlu` 266 · `sux` 80 · `und` 64 · `xcr` 57 · `xlc` 47 … and 1 more (`nabu axis hittite` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `hit` 30,472 · `akk` 980 · `xhu` 703 · `xht` 361 · `xlu` 295 · `hlu` 266 · `sux` 80 · `und` 64 · `xcr` 57 · `xld` 51 … and 2 more (`nabu axis hittite` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 41 more (`nabu axis hittite` lists all).
 
