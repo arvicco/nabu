@@ -175,6 +175,21 @@ module Query
       assert_equal 2, prefix.size, "the prefix star must stay a prefix query"
     end
 
+    # A quoted phrase is bracketed whole in the snippet. Split into its words,
+    # the earliest of them won — and a one-letter word ("a") was found inside
+    # another word first ("T[a]thāgata", the reader's report on 84000's Lotus
+    # Sūtra).
+    def test_a_quoted_phrase_is_bracketed_whole_in_the_snippet
+      doc = make_document(source: @open, urn: "urn:d:1")
+      make_passage(doc, urn: "urn:d:1:1", sequence: 0, language: "eng",
+                        text: "The Tathāgata knows. Just as the guide conjured up a miraculous city for beings.")
+      rebuild!
+
+      snippet = search('"conjured up a miraculous city"').first.snippet
+      assert_includes snippet, "[conjured up a miraculous city]"
+      refute_includes snippet, "T[a]"
+    end
+
     # A suffix pattern used to reach the literal-quoting retry and come back
     # as a whole-word search for the bare stem (*λογια → λογια). The word
     # index cannot answer it, so every word-search entry point refuses it

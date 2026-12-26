@@ -1541,7 +1541,8 @@ module Nabu
 
       def stored_snippet(row, query, exact:, word:)
         Nabu::Query::StoredSnippet.build(text: row.fetch(:text), language: row.fetch(:language),
-                                         terms: word_terms(query, exact: exact), exact: exact, word: word)
+                                         terms: word_terms(query, exact: exact), exact: exact, word: word,
+                                         preferred: exact ? [] : phrase_terms(query))
       end
 
       # -- the Tibetan word-grain post-filter (P54-4) -------------------------
@@ -1642,6 +1643,14 @@ module Nabu
           stem = token.sub(/\*\z/, "")
           stem.empty? ? nil : stem
         end
+      end
+
+      # The query's quoted phrases, each whole — located before the loose
+      # words in a snippet. Split into its words, the earliest word won, and
+      # a one-letter word was found inside another word ("T[a]thāgata" for
+      # "conjured up a miraculous city").
+      def phrase_terms(query)
+        query.to_s.scan(/"([^"]+)"/).flatten.map { |phrase| phrase.strip.sub(/\*\z/, "") }.reject(&:empty?)
       end
     end
   end
