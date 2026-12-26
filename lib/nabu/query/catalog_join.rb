@@ -256,8 +256,21 @@ module Nabu
                            .where(held[:urn] => Sequel.join([higher[:urn], suffix]))
                            .where(edition_work(higher[:urn]) => work)
                            .where(version_above(higher[:urn], lower[:urn]))
+                           .where(same_translator(lower, higher))
         Sequel.&({ Sequel[:sources][:adapter_class] => EDITION_COVERAGE_ADAPTERS },
                  Sequel.like(lower[:urn], "urn:cts:%"), editions.select(1).exists)
+      end
+
+      # A translation by another translator is another text, not a copy:
+      # the higher edition hides the lower only when the two state the
+      # same "translator" (the reader's own comparison,
+      # Perseus#translator_of) or either states none — originals carry
+      # none, so their rule is unchanged. Murray's Iliad (eng3) keeps
+      # every card beside Butler's (eng4).
+      def same_translator(lower, higher)
+        lower_translator = Sequel.function(:json_extract, lower[:metadata_json], "$.translator")
+        higher_translator = Sequel.function(:json_extract, higher[:metadata_json], "$.translator")
+        Sequel.|({ lower_translator => nil }, { higher_translator => nil }, { lower_translator => higher_translator })
       end
 
       # The readers that load a lower edition only for the books the

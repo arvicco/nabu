@@ -23,10 +23,10 @@ module Query
       @fulltext.disconnect
     end
 
-    def document(urn, language: "lat", retired: false, withdrawn: false, source: @latin)
+    def document(urn, language: "lat", retired: false, withdrawn: false, source: @latin, metadata: {})
       Nabu::Store::Document.create(source_id: source.id, urn: urn, title: "t", language: language,
                                    content_sha256: "x", revision: 1, retired_upstream: retired,
-                                   withdrawn: withdrawn)
+                                   withdrawn: withdrawn, metadata_json: JSON.generate(metadata))
     end
 
     def passage(doc, citation, text, sequence: 0)
@@ -47,6 +47,12 @@ module Query
 
     CICERO = "urn:cts:latinLit:phi0474.phi036"
     LIVY = "urn:cts:latinLit:phi0914"
+    ILIAD = "urn:cts:greekLit:tlg0012.tlg001"
+
+    def greek_source
+      Nabu::Store::Source.create(slug: "perseus-greek", name: "Perseus Greek",
+                                 adapter_class: "Nabu::Adapters::Perseus", license_class: "attribution")
+    end
 
     def test_a_retired_edition_answers_only_through_its_successor
       passage(document("#{CICERO}.perseus-lat1", retired: true), "1.1", "quo usque tandem abutere")
@@ -139,6 +145,46 @@ module Query
                    search_urns("laboris")
       shown = Nabu::Query::Show.new(catalog: @catalog).run("#{LIVY}.phi001.perseus-lat2:31.1.1")
       assert_equal "in parte laboris ac periculi", shown.text, "still readable by its address"
+    end
+
+    # Two English Iliads are two translators (Murray's eng3 beside Butler's
+    # eng4): an equal citation names different English, so the lower one
+    # keeps its citations in search, and the count agrees with the list.
+    def test_a_lower_translation_by_another_translator_keeps_its_citations
+      greek = greek_source
+      butler = document("#{ILIAD}.perseus-eng4", language: "eng", source: greek,
+                                                 metadata: { "translator" => "Samuel Butler" })
+      murray = document("#{ILIAD}.perseus-eng3", language: "eng", source: greek,
+                                                 metadata: { "translator" => "Augustus Taber Murray" })
+      passage(butler, "1.1", "Sing, O goddess, the anger of Achilles son of Peleus")
+      passage(murray, "1.1", "The wrath sing, goddess, of Peleus' son, Achilles")
+      rebuild!
+
+      expected = ["#{ILIAD}.perseus-eng3:1.1", "#{ILIAD}.perseus-eng4:1.1"]
+      assert_equal expected, search_urns("goddess")
+      assert_equal 2, count("goddess")
+    end
+
+    # One translator's two editions (the same "translator") are one text: the
+    # lower yields where the higher holds the citation, as before; so does an
+    # edition that names no translator.
+    def test_a_lower_translation_by_the_same_or_an_unnamed_translator_yields
+      greek = greek_source
+      work = "urn:cts:greekLit:tlg0527.tlg018"
+      passage(document("#{work}.perseus-eng4", language: "eng", source: greek,
+                                               metadata: { "translator" => "Rainbow Missions, Inc." }),
+              "1.1", "in the first year of Cyrus")
+      passage(document("#{work}.perseus-eng3", language: "eng", source: greek,
+                                               metadata: { "translator" => "Rainbow Missions, Inc." }),
+              "1.1", "in the first year of Cyrus")
+      passage(document("#{ILIAD}.perseus-eng4", language: "eng", source: greek,
+                                                metadata: { "translator" => "Samuel Butler" }),
+              "1.1", "the anger of Achilles")
+      passage(document("#{ILIAD}.perseus-eng3", language: "eng", source: greek), "1.1", "the anger of Achilles")
+      rebuild!
+
+      assert_equal ["#{work}.perseus-eng4:1.1"], search_urns("Cyrus")
+      assert_equal ["#{ILIAD}.perseus-eng4:1.1"], search_urns("anger")
     end
 
     # Versions compare as numbers, then a letter (grc10 above grc9, 1st1K-grc2a

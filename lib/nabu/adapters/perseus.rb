@@ -18,8 +18,8 @@ module Nabu
     #      With `translations: true` (P7-4, per-source registry opt-in routed
     #      through SourceRegistry::Entry#build_adapter) the walk ALSO accepts
     #      English translations (`#translation_slug_pattern`, perseus-eng<n>),
-    #      selected highest-version-per-work independently of the original, as
-    #      ordinary documents: language "eng", their own edition urns — the
+    #      selected highest-version-per-work-and-translator independently of
+    #      the original (#translation_lines), as ordinary documents: language "eng", their own edition urns — the
     #      shared CTS citation scheme is what makes passage-level alignment
     #      (…perseus-grc2:1.1 ↔ …perseus-eng4:1.1) free downstream.
     #   2. Metadata resolution — titles/urns from the work-level __cts__.xml
@@ -208,6 +208,9 @@ module Nabu
       #   every edition of the group: "Homer", "Homeric Hymns", "New
       #   Testament"); absent that file, the TEI titleStmt <author>.
       # - editors: the TEI titleStmt <editor> names, verbatim, in order.
+      # - translator: on a translation only, who made it
+      #   (#translator_names), "; "-joined — what tells two English
+      #   editions of one work apart.
       # - source_date: the sourceDesc imprint <date> of the printed edition
       #   the encoding follows ("1908-1920") — MetadataDates projects it as
       #   an edition-class row (date_class "edition"), never the work's
@@ -231,6 +234,7 @@ module Nabu
         {
           "author" => groupname(document_ref.path) || header[:author],
           "editors" => header[:editors],
+          "translator" => translation?(document_ref) ? Array(header[:translators]).join("; ") : nil,
           "source_date" => header[:source_date],
           "cts_textgroup" => textgroup,
           "cts_work" => work,
@@ -258,6 +262,12 @@ module Nabu
       end
 
       private
+
+      # A ref in any language but the namespace original is a translation
+      # (only an adapter built with translations: true discovers any).
+      def translation?(document_ref) = translation_language?(document_ref.metadata["language"])
+
+      def translation_language?(language) = @translations && language != LANGUAGES[@namespace]
 
       ATTIC_SEGMENT = "#{File::SEPARATOR}#{Nabu::Adapter::ATTIC_DIRNAME}#{File::SEPARATOR}".freeze
       private_constant :ATTIC_SEGMENT
@@ -322,9 +332,36 @@ module Nabu
         {
           author: clean_text(doc.at_xpath("//fileDesc/titleStmt/author")&.text),
           editors: doc.xpath("//fileDesc/titleStmt/editor").filter_map { |node| clean_text(node.text) }.uniq,
+          translators: translator_names(doc),
           source_date: clean_text(doc.at_xpath("//sourceDesc//imprint/date")&.text),
           printed: header_imprint(doc)
         }
+      end
+
+      # Where a translation file names its translator, in the order asked.
+      # Census over the 786 perseus-eng files of perseus-greek and the 155
+      # of perseus-latin, 2026-12-26: the titleStmt <editor
+      # role="translator"> answers for 780 and 141; the printed edition's
+      # <editor role="translator"> in sourceDesc for the other 6 Greek; a
+      # titleStmt <editor> of another role (or none) for 11 Latin files —
+      # in a translation file the persons it names as editors are the
+      # translators (Livy's Loeb, Foster and his successors, role
+      # "editor"; Heseltine's Petronius, Bostock and Riley's Pliny, no role). No
+      # file uses a respStmt for it; the titleStmt <author> is the
+      # ancient author. 3 Latin files (Ovid, perseus-eng2) state no one.
+      TRANSLATOR_PATHS = [
+        "//fileDesc/titleStmt/editor[@role='translator']",
+        "//sourceDesc//editor[@role='translator']",
+        "//fileDesc/titleStmt/editor"
+      ].freeze
+      private_constant :TRANSLATOR_PATHS
+
+      def translator_names(doc)
+        TRANSLATOR_PATHS.each do |xpath|
+          names = doc.xpath(xpath).filter_map { |node| clean_text(node.text) }.uniq
+          return names unless names.empty?
+        end
+        []
       end
 
       # The printed edition's record, keyed for the document metadata.
@@ -462,7 +499,66 @@ module Nabu
       #     Compared on the search form's runs of four words.
       # Census over the held perseus-latin, perseus-greek and
       # first1k-greek trees, 2026-12-26: 8 works gain 12 editions.
+      #
+      # Translations are weighed per translator first (#translation_lines):
+      # two translations of one work by different hands are two texts, so
+      # each translator's editions are weighed only against each other.
       def kept_editions(group)
+        memo = {}
+        coverage_of = ->(candidate) { memo.fetch(candidate) { memo[candidate] = edition_coverage(candidate) } }
+        standing = group.max_by { |candidate| version_key(candidate.version) }
+        translation_lines(group).flat_map do |line|
+          next covering_editions(line, coverage_of) if line.include?(standing)
+
+          # Another translator's line loads only what parses: an edition
+          # that quarantines holds no text, and the work's own text is held.
+          readable = line.select { |candidate| coverage_of.call(candidate) }
+          readable.empty? ? [] : covering_editions(readable, coverage_of)
+        end
+      end
+
+      # == Translations by different translators (the translation lines)
+      #
+      # Upstream's several English editions of one work are, nearly always,
+      # several translators: 128 of the 129 Greek works with more than one
+      # (136 extra files) and all 6 Latin ones (7 extra), census 2026-12-26
+      # — Butler's and Murray's Iliad, Ford's and Babbitt's Moralia,
+      # Higginson's and Long's Epictetus. Their shared citation labels name
+      # different English, so "the higher edition supersedes the lower" is
+      # false for them. A translation group (any language but the
+      # namespace original) is split into lines, one per translator
+      # (#translator_of); each line keeps its highest edition plus what the
+      # coverage rule adds within it. The original-language rule is
+      # untouched. An edition that states no translator cannot be shown to
+      # differ: it joins the line of the work's highest edition, and when
+      # the highest states none the whole group is one line — the rule as
+      # it stood (no multi-edition work is in that case in the census).
+      # The attic keeps the rule as it stood too: its translations are the
+      # retired per-book copies of works upstream merged (Livy's
+      # phi00121…phi00145, Tacitus' Histories), whose translators all hold
+      # the merged live work — a second copy would be the same English.
+      def translation_lines(group)
+        return [group] if group.size == 1 || !translation_language?(group.first.language)
+        return [group] if group.first.path.include?(ATTIC_SEGMENT)
+
+        highest = group.max_by { |candidate| version_key(candidate.version) }
+        standing = translator_of(highest)
+        return [group] if standing.nil?
+
+        group.group_by { |candidate| translator_of(candidate) || standing }.values
+      end
+
+      # The translator(s) a translation file states, joined ("; "), or nil
+      # (#translator_names). Two editions are one translator's when these
+      # strings are equal — the comparison the search rule repeats on the
+      # stored "translator" metadata (CatalogJoin, "A lower live edition
+      # yields to a higher one").
+      def translator_of(candidate)
+        names = tei_header(candidate.path)[:translators]
+        names.nil? || names.empty? ? nil : names.join("; ")
+      end
+
+      def covering_editions(group, coverage_of)
         # max_by, as before the rule: two slug families can share a version
         # number (First1K's 1st1K-grc1 beside opp-grc1), and the standing
         # pick must not change.
@@ -470,10 +566,10 @@ module Nabu
         return [highest] if group.size == 1
 
         held = HeldText.new([], nil, Set.new)
-        anchor = edition_coverage(highest)
+        anchor = coverage_of.call(highest)
         held = held.adding(anchor) if anchor
         pending = (group - [highest]).filter_map do |candidate|
-          (coverage = edition_coverage(candidate)) && [candidate, coverage]
+          (coverage = coverage_of.call(candidate)) && [candidate, coverage]
         end
         kept = [highest]
         while (pick = next_addition(pending, held))

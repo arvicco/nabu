@@ -10,6 +10,7 @@ require "test_helper"
 class PerseusEditionCoverageTest < Minitest::Test
   VERSIONS = File.join(Nabu::TestSupport.fixtures("perseus"), "versions")
   LIVY = "urn:cts:latinLit:phi0914.phi001"
+  ILIAD = "urn:cts:greekLit:tlg0012.tlg001"
 
   def latin_refs
     Nabu::Adapters::PerseusLatin.new.discover(File.join(VERSIONS, "latinLit")).to_a
@@ -17,6 +18,11 @@ class PerseusEditionCoverageTest < Minitest::Test
 
   def greek_refs
     Nabu::Adapters::Perseus.new(translations: true).discover(File.join(VERSIONS, "greekLit")).to_a
+  end
+
+  def parsed(urn)
+    adapter = Nabu::Adapters::Perseus.new(translations: true)
+    adapter.parse(adapter.discover(File.join(VERSIONS, "greekLit")).find { |ref| ref.id == urn })
   end
 
   # Livy upstream: lat5 holds books 31-45 (here 31 and 43), lat4 books 1-30
@@ -40,20 +46,53 @@ class PerseusEditionCoverageTest < Minitest::Test
     assert_equal "lat", document.language
   end
 
-  # Plutarch, Moralia (tlg0007.tlg067): eng3 is eng4 plus one "intro"
-  # section. One passage of three is not a text of its own.
-  def test_a_lower_edition_adding_only_a_minor_share_stays_out
+  # == Translations by different translators are different texts
+  #
+  # Two English editions of one work are, upstream, almost always two
+  # translators (128 of the 129 Greek works with more than one, census
+  # 2026-12-26): their shared citation labels name different English, so
+  # the coverage rule (which reads equal labels as one text) does not
+  # weigh one against the other. Each translator's highest edition loads.
+
+  # Plutarch, Moralia (tlg0007.tlg067): eng3 is Babbitt's Loeb, eng4 Simon
+  # Ford's — not "eng4 plus an intro", though their labels nearly match.
+  def test_a_lower_translation_by_another_translator_loads_beside_the_highest
     ids = greek_refs.map(&:id)
     assert_includes ids, "urn:cts:greekLit:tlg0007.tlg067.perseus-eng4"
-    refute_includes ids, "urn:cts:greekLit:tlg0007.tlg067.perseus-eng3"
+    assert_includes ids, "urn:cts:greekLit:tlg0007.tlg067.perseus-eng3"
   end
 
-  # Epictetus (tlg0557.tlg003a): eng4 cites section.sentence, eng3 sentence
-  # alone — their labels do not compare, so eng3 is not read as new text.
-  def test_a_lower_edition_cited_by_another_scheme_stays_out
+  # Epictetus (tlg0557.tlg003a): Long (eng3) and Higginson (eng4) cite by
+  # different schemes, and each is its own translation.
+  def test_a_translation_by_another_translator_loads_whatever_its_citation_scheme
     ids = greek_refs.map(&:id)
     assert_includes ids, "urn:cts:greekLit:tlg0557.tlg003a.perseus-eng4"
-    refute_includes ids, "urn:cts:greekLit:tlg0557.tlg003a.perseus-eng3"
+    assert_includes ids, "urn:cts:greekLit:tlg0557.tlg003a.perseus-eng3"
+  end
+
+  # The Iliad: Butler (eng4, the standing urn) and Murray (eng3), both cut
+  # by book and card. Murray's card 1.1 is his own English.
+  def test_murrays_iliad_loads_beside_butlers_with_its_own_text
+    ids = greek_refs.map(&:id)
+    assert_includes ids, "#{ILIAD}.perseus-eng4"
+    assert_includes ids, "#{ILIAD}.perseus-eng3"
+    murray = parsed("#{ILIAD}.perseus-eng3")
+    first = murray.passages.first
+    assert_equal "#{ILIAD}.perseus-eng3:1.1", first.urn
+    assert_match(/\AThe wrath sing, goddess, of Peleus' son, Achilles/, first.text)
+  end
+
+  # Each translation names its translator, read from its TEI header, so a
+  # reader can tell the two English Iliads apart.
+  def test_each_translation_carries_its_translator
+    assert_equal "Augustus Taber Murray", parsed("#{ILIAD}.perseus-eng3").metadata["translator"]
+    assert_equal "Samuel Butler", parsed("#{ILIAD}.perseus-eng4").metadata["translator"]
+    assert_equal "Frank Cole Babbitt", parsed("urn:cts:greekLit:tlg0007.tlg067.perseus-eng3").metadata["translator"]
+  end
+
+  def test_an_original_language_edition_carries_no_translator
+    ref = latin_refs.find { |candidate| candidate.id == "#{LIVY}.perseus-lat5" }
+    refute Nabu::Adapters::PerseusLatin.new.parse(ref).metadata.key?("translator")
   end
 
   # Aristotle's Analytics in First1KGreek: Ross (grc2) cites the two works
