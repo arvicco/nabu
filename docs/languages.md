@@ -1,10 +1,10 @@
 # Languages of the library
 
-**As of 2026-12-23** (~154.7M live passages across the 649-row
+**As of 2026-12-26** (~166.3M live passages across the 796-row
 registry; live inventory: every code below appears in the catalog, the
 lemma index, or the reference shelf). This page explains the code
 system once, then lists the significant codes with one sentence each
-(the corpus now carries 335 document language codes; the long tail of
+(the corpus now carries 365 document language codes; the long tail of
 single-inscription script variants is folded into grouped rows).
 Figures quoted inside individual rows are dated where they were
 measured; the headline figures are held to `site/_data/census.yml` by

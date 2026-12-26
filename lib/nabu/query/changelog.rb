@@ -28,7 +28,8 @@ module Nabu
       COLUMNS = %i[id source_slug status started_at finished_at added updated withdrawn_count errored notes].freeze
 
       FAILED = "failed"
-      # The run cards whose runs sync a source (a load runs its sync).
+      # const: the run-card kinds whose runs sync a source (a load runs its
+      # sync) — the gateway's own closed vocabulary, not a count of holdings.
       SYNC_CARD_KINDS = %w[load sync].freeze
       # const: seconds of clock slack when a run row is matched to the
       # card that ran it (the row is stamped inside the card's run)
