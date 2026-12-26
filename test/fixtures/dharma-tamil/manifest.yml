@@ -6,8 +6,8 @@ source: dharma-tamil
 adapter_test: null
 retrieved: 2026-10-11
 files:
-  - path: tfa-sii-epigraphy/DHARMA_INStfaSIIv06p0i0012.xml
-    url: https://raw.githubusercontent.com/erc-dharma/tfa-sii-epigraphy/master/DHARMA_INStfaSIIv06p0i0012.xml
+  - path: tfa-sii-epigraphy/SII06_adapted/DHARMA_INStfaSIIv06p0i0012.xml
+    url: https://raw.githubusercontent.com/erc-dharma/tfa-sii-epigraphy/master/SII06_adapted/DHARMA_INStfaSIIv06p0i0012.xml
     whole: true
   - path: tfa-tamil-outside-TN-epigraphy/DHARMA_INSTamilOutsideTN90002.xml
     url: https://raw.githubusercontent.com/erc-dharma/tfa-tamil-outside-TN-epigraphy/master/DHARMA_INSTamilOutsideTN90002.xml

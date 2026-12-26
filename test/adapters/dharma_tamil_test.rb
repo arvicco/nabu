@@ -34,6 +34,11 @@ class DharmaTamilTest < Minitest::Test
 
   BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/"
 
+  # Upstream moved tfa-sii's 176 root editions into per-volume
+  # SIIxx_adapted/ folders (2026-12); the fixture sits where upstream
+  # serves it now.
+  SII_FILE = File.join("tfa-sii-epigraphy", "SII06_adapted", "DHARMA_INStfaSIIv06p0i0012.xml")
+
   # Two repos are enough to exercise the per-repo composition in the
   # fetch tests; the roster is narrowed through the repos seam.
   FETCH_REPOS = %w[tfa-pallava-epigraphy tfa-sii-epigraphy].freeze
@@ -95,14 +100,58 @@ class DharmaTamilTest < Minitest::Test
     assert_equal [LANGLESS, TAMMUSIDDHI, REUNION, GRANT, SII, KAMPA].sort, refs.map(&:id).sort,
                  "urn:nabu:dharma-tamil:<stem sans DHARMA_>, one per edition across repos"
     assert(refs.all? { |ref| ref.source_id == "dharma-tamil" })
-    assert_equal "tfa-sii-epigraphy", refs.find { |r| r.id == SII }.metadata["repo"]
+    assert_equal "tfa-sii-epigraphy", refs.find { |r| r.id == SII }.metadata["repo"],
+                 "an edition in a SIIxx_adapted/ folder still belongs to its repo"
+  end
+
+  # -- the SIIxx_adapted/ move: same document, new home -------------------------
+
+  def test_an_edition_in_an_adapted_folder_keeps_its_urn
+    ref = ref_for(SII)
+    assert_equal File.expand_path(File.join(workdir, SII_FILE)), ref.path
+    assert_equal "urn:nabu:dharma-tamil:INStfaSIIv06p0i0012", adapter.parse(ref).urn,
+                 "the urn is the file stem; the folder never enters it"
+  end
+
+  def test_only_adapted_folders_join_the_repo_root
+    Dir.mktmpdir do |dir|
+      repo = File.join(dir, "tfa-sii-epigraphy")
+      %w[SII06_adapted sii-corpus workflow-output].each { |sub| FileUtils.mkdir_p(File.join(repo, sub)) }
+      source = File.join(workdir, SII_FILE)
+      FileUtils.cp(source, File.join(repo, "SII06_adapted", "DHARMA_INStfaSIIv06p0i0012.xml"))
+      FileUtils.cp(source, File.join(repo, "SII06_adapted", "~DHARMA_INStfaSIIv06p0i0013.xml"))
+      FileUtils.cp(source, File.join(repo, "sii-corpus", "DHARMA_INSSII01.xml"))
+      FileUtils.cp(source, File.join(repo, "workflow-output", "DHARMA_INSSII02.xml"))
+      assert_equal [SII], adapter.discover(dir).map(&:id),
+                   "the OCR'd volumes (sii-corpus/) and renderings are not editions"
+      skips = adapter.discovery_skips(dir)
+      assert_equal ["~DHARMA_INStfaSIIv06p0i0013.xml: not a DHARMA_ edition file"], skips.notes
+    end
+  end
+
+  def test_the_attic_copy_of_a_moved_edition_yields_to_the_live_file
+    Dir.mktmpdir do |dir|
+      live = File.join(dir, "tfa-sii-epigraphy", "SII06_adapted")
+      attic = File.join(dir, Nabu::Adapter::ATTIC_DIRNAME, "tfa-sii-epigraphy")
+      [live, attic].each { |path| FileUtils.mkdir_p(path) }
+      FileUtils.cp(File.join(workdir, SII_FILE), live)
+      FileUtils.cp(File.join(workdir, SII_FILE), attic)
+      superseded = []
+      refs = adapter.discover_with_attic(dir, on_superseded: ->(ref) { superseded << ref }).to_a
+      assert_equal [SII], refs.map(&:id), "one document, never two"
+      assert_equal File.join(File.realpath(live), "DHARMA_INStfaSIIv06p0i0012.xml"),
+                   File.realpath(refs.first.path), "the live file wins"
+      refute refs.first.metadata[Nabu::Adapter::RETAINED_KEY], "no longer retired upstream"
+      assert_equal [SII], superseded.map(&:id), "the attic copy is journaled superseded"
+      assert_equal "tfa-sii-epigraphy", refs.first.metadata["repo"]
+    end
   end
 
   def test_upstream_templates_and_drafts_are_censused_never_ingested
     Dir.mktmpdir do |dir|
       repo = File.join(dir, "tfa-pallava-epigraphy")
       FileUtils.mkdir_p(repo)
-      source = File.join(workdir, "tfa-sii-epigraphy", "DHARMA_INStfaSIIv06p0i0012.xml")
+      source = File.join(workdir, SII_FILE)
       FileUtils.cp(source, File.join(repo, "DHARMA_INSPallava00001.xml"))
       FileUtils.cp(source, File.join(repo, "DHARMA_INSPallava00000_template.xml"))
       FileUtils.cp(source, File.join(repo, "~DHARMA_INSPallava00002.xml"))
@@ -142,7 +191,7 @@ class DharmaTamilTest < Minitest::Test
                  "upstream tags 5 editions bare \"tam\" over romanized text — tag dirt, aliased"
     assert(document.passages.all? { |p| p.language == "tam-Latn" })
     assert_equal "#{SII}:1", document.passages.first.urn
-    assert_equal "kō-rājakesarivanmakku yāṇṭu 9 Āvatu Ārkkāṭṭu-k-kūṟṟattu brahmadeyam",
+    assert_equal "kō-rājakesarivanmakku yāṇṭu 9 Āvatu Ārkkāṭṭu-k kūṟṟattu brahmadeyam",
                  document.passages.first.text,
                  "a new <p> without its own <lb> continues the physical line (the family rule)"
     assert_equal 10, document.passages.size
@@ -287,7 +336,7 @@ class DharmaTamilTest < Minitest::Test
     Dir.mktmpdir do |dir|
       repo = File.join(dir, "tfa-sii-epigraphy")
       FileUtils.mkdir_p(repo)
-      xml = File.read(File.join(workdir, "tfa-sii-epigraphy", "DHARMA_INStfaSIIv06p0i0012.xml"))
+      xml = File.read(File.join(workdir, SII_FILE))
       File.write(File.join(repo, "DHARMA_INStfaSIIv06p0i0012.xml"),
                  xml.sub('xml:lang="tam"', 'xml:lang="kan-Latn"'))
       error = assert_raises(Nabu::ParseError) { adapter.parse(adapter.discover(dir).first) }
@@ -315,9 +364,46 @@ class DharmaTamilTest < Minitest::Test
                "upstream drafts (~DHARMA_) stay outside the cone"
         refute File.exist?(File.join(work, repo, "sii-corpus")),
                "non-edition subtrees (the SII OCR volumes) stay outside the cone"
+        assert File.file?(File.join(work, repo, "SII06_adapted", "DHARMA_INS#{repo_token(repo)}00003.xml")),
+               "the per-volume SIIxx_adapted/ editions ride the cone"
       end
-      assert_equal upstreams.size, tamil.discover(work).count
+      assert_equal upstreams.size * 2, tamil.discover(work).count
       assert_equal report.repos, tamil.fetch(work).repos, "second call: the pull path"
+    end
+  end
+
+  # The held clone predates the cone's adapted folders: upstream's move
+  # atticked the root files under the old cone, and the next fetch with the
+  # widened cone materializes them live again — same urn, the attic copy
+  # superseded, no duplicate.
+  def test_a_held_clone_widens_to_the_adapted_folders_and_the_moved_edition_comes_home
+    Dir.mktmpdir("nabu-dharma-tamil-move") do |root|
+      upstreams = build_upstreams(root).slice("tfa-sii-epigraphy")
+      work = File.join(root, "canonical")
+      old_cone = ["/DHARMA_*.xml", "/README.md", "/LICENCE.txt"]
+      held = pointing_at(upstreams)
+      held.define_singleton_method(:sparse) { old_cone }
+      held.fetch(work)
+      upstream = upstreams["tfa-sii-epigraphy"]
+      FileUtils.mkdir_p(File.join(upstream, "SII01_adapted"))
+      git(upstream, "mv", "DHARMA_INStfaSIIv00001.xml", "SII01_adapted/DHARMA_INStfaSIIv00001.xml")
+      git(upstream, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "move")
+      held.fetch(work, force: true) # the whole (one-file) cone moved: the breaker trips, as it did live
+      moved = "urn:nabu:dharma-tamil:INStfaSIIv00001"
+      assert(held.discover_with_attic(work).any? { |ref| ref.id == moved && ref.metadata[Nabu::Adapter::RETAINED_KEY] },
+             "under the old cone the move reads as a deletion: the attic holds the edition")
+
+      current = pointing_at(upstreams)
+      current.fetch(work)
+      live = File.join(work, "tfa-sii-epigraphy", "SII01_adapted", "DHARMA_INStfaSIIv00001.xml")
+      assert File.file?(live), "the widened cone materializes the moved edition"
+      superseded = []
+      refs = current.discover_with_attic(work, on_superseded: ->(ref) { superseded << ref.id }).to_a
+      assert_equal 1, refs.count { |ref| ref.id == moved }, "one document, never attic + live"
+      ref = refs.find { |r| r.id == moved }
+      assert_equal File.realpath(live), File.realpath(ref.path)
+      refute ref.metadata[Nabu::Adapter::RETAINED_KEY]
+      assert_equal [moved], superseded
     end
   end
 
@@ -331,7 +417,7 @@ class DharmaTamilTest < Minitest::Test
   private
 
   def build_upstreams(root)
-    source = File.read(File.join(workdir, "tfa-sii-epigraphy", "DHARMA_INStfaSIIv06p0i0012.xml"))
+    source = File.read(File.join(workdir, SII_FILE))
     FETCH_REPOS.to_h do |repo|
       upstream = File.join(root, "upstream-#{repo}")
       FileUtils.mkdir_p(File.join(upstream, "sii-corpus"))
@@ -340,6 +426,8 @@ class DharmaTamilTest < Minitest::Test
       File.write(File.join(upstream, "DHARMA_INS#{token}00001.xml"), source)
       File.write(File.join(upstream, "~DHARMA_INS#{token}00002.xml"), source)
       File.write(File.join(upstream, "sii-corpus", "DHARMA_INSSII01.xml"), "<doc/>")
+      FileUtils.mkdir_p(File.join(upstream, "SII06_adapted"))
+      File.write(File.join(upstream, "SII06_adapted", "DHARMA_INS#{token}00003.xml"), source)
       File.write(File.join(upstream, "README.md"), "readme")
       File.write(File.join(upstream, "LICENCE.txt"), "Attribution 4.0 International")
       git(upstream, "add", ".")

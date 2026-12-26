@@ -12,7 +12,7 @@ whole from the synced canonical tree at the HEAD shown; the sixth
 
 | file | upstream HEAD at retrieval | what it pins |
 |---|---|---|
-| `tfa-sii-epigraphy/DHARMA_INStfaSIIv06p0i0012.xml` | `dfa95be6729f162c0e7b70eea15c51da94520ff4` | Centalai, Sundareśvara temple (SII 6, no. 12): **no `<licence>`** (the repo-level CC BY 4.0 fallback) and the edition tagged bare **`tam`** over romanized text (the alias); prose at line grain, a `<p>` without its own `<lb>` continuing the line |
+| `tfa-sii-epigraphy/SII06_adapted/DHARMA_INStfaSIIv06p0i0012.xml` | `ee6061138af736912ef91f1cfa5e7829999fd848` (re-cut 2026-12-26 from `raw.githubusercontent.com/erc-dharma/tfa-sii-epigraphy/master/SII06_adapted/…`; first retrieved at the root, HEAD `dfa95be6729f162c0e7b70eea15c51da94520ff4`) | Centalai, Sundareśvara temple (SII 6, no. 12): **no `<licence>`** (the repo-level CC BY 4.0 fallback) and the edition tagged bare **`tam`** over romanized text (the alias); prose at line grain, a `<p>` without its own `<lb>` continuing the line |
 | `tfa-tamil-outside-TN-epigraphy/DHARMA_INSTamilOutsideTN90002.xml` | `b2f53ec25e405c27a194b2887d238db20799924e` | Saint-Paul de la Réunion, temple of Subrahmaṇya: **CC BY-SA 4.0** in-file, **multilingual** — a French slab (`fra-Latn`, 1888) beside a Tamil one, textparts A/B with no lang on the edition div |
 | `tfa-tiruvavatuturai-epigraphy/DHARMA_INSTiruvavatuturai00018.xml` | `5bb2e9f1bb19d59e817c4797d5ab3e7dea0141ee` | Peruṅkāṭṭu grant, Śaka year 1589: **verse** (one anuṣṭubh `lg`/`l` in Sanskrit inside a Tamil prose plate, `met` riding annotations), Telugu lines (`tel-Latn`), pb/lb folio-line numbering |
 | `tfa-tamilnadu-epigraphy/DHARMA_INSTamilNadu00011.xml` | `ab94f9e525e2ce21938e63ac93fd80aa78a4e423` | Tiruvoṟṟiyūr, Ādhipurīśvara temple, time of Tammusiddhi, **Śaka era, year 1129**: a title pairing a regnal statement (verbatim-only) with an era-typed Śaka year in its rarer "Śaka era, year N" spelling (converted through config/eras.yml → 1207 CE); one Sanskrit anuṣṭubh in Grantha (`san-Latn`), CC BY-SA 4.0 |
@@ -22,7 +22,15 @@ whole from the synced canonical tree at the HEAD shown; the sixth
 ## Delivery grains
 
 Upstream serves one TEI file per inscription at each repo root (the
-accepted grain). REJECTED, each skipped by rule (counted in
+accepted grain) — and, in tfa-sii since its December 2026 move, one
+level down in per-volume folders `SII01_adapted/` … `SII41_adapted/`
+(177 editions at `ee606113`; the root keeps only `~DHARMA_` drafts).
+The SII fixture sits in its folder as upstream serves it; it is the
+revision edited in the move (a `<p>` split, two readings, a translation
+added). tfa-sii's `sii-corpus/` (the OCR'd printed volumes 1–4) and
+`workflow-output/` (HTML renderings) are not editions and stay outside
+the cone and discovery (pinned in the adapter test with copies of the
+SII fixture placed there). REJECTED, each skipped by rule (counted in
 `discovery_skips`, never quarantined): upstream's `_template` encoding
 templates and `~DHARMA_` drafts (pinned synthetically in the adapter
 test), and **skeletons** — records committed before their transcription
