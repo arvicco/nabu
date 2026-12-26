@@ -180,6 +180,19 @@ module UI
       assert_match(/\.dsc-fig \{[^}]*overflow-x: auto/, css, "a narrow window scrolls the drawing sideways")
     end
 
+    # A line whose word could not be located is never drawn: it is listed
+    # apart and counted; the matches the page holds out are counted with
+    # the reason; under a stage the language line names it.
+    def test_the_concordance_screen_draws_only_located_lines_and_names_what_it_leaves_out
+      js = read("app.js")
+      assert_includes js, "concordLines(rows.filter((row) => row.located !== false), params)"
+      assert_match(/function concordUnlocated\(rows\).{0,400}could not be shown in context/m, js)
+      assert_includes js, "if (data.withheld_note) holder.appendChild(noteBlock("
+      assert_includes js, "stage ? [{ language: stage.name, passages: counts.over }]"
+      assert_equal 2, js.scan('stageField(field("lang", "Language", "grc, lat, or lat:med")').size,
+                   "both Language boxes take a stage"
+    end
+
     def test_no_font_is_bundled
       refute(files.any? { |name| name.match?(/\.(woff2?|ttf|otf)\z/i) })
       refute_match(/@font-face/, read("app.css"))

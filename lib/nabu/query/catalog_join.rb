@@ -275,6 +275,19 @@ module Nabu
       ].freeze
       private_constant :EDITION_COVERAGE_ADAPTERS
 
+      # The slugs of the sources where the two rules above can leave a
+      # passage out of the visible set: a source holding a retired CTS
+      # edition (read by a range on the urn index), or one of the
+      # EDITION_COVERAGE_ADAPTERS. A count read from the index alone
+      # counts such copies; outside these sources it is already exact.
+      def edition_copy_sources
+        retired = @catalog[:documents].where(retired_upstream: true)
+                                      .where { (urn >= "urn:cts:") & (urn < "urn:cts;") }
+                                      .distinct.select(:source_id)
+        @catalog[:sources].where(Sequel.|({ id: retired }, { adapter_class: EDITION_COVERAGE_ADAPTERS }))
+                          .order(:slug).select_map(:slug)
+      end
+
       # "urn:cts:ns:tg.work.edition" → "urn:cts:ns:tg.work".
       def edition_work(urn)
         Sequel.function(:rtrim, Sequel.function(:rtrim, urn, Sequel.function(:replace, urn, ".", "")), ".")

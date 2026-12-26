@@ -131,6 +131,16 @@ source above the lines; order them by the word before or after; page
 through them; save the shown lines as a file with each line's address,
 date, source and licence.
 
+The **Language** box (here and on Search) takes a language code such as
+`lat`, or a language with its stage such as `lat:med` for Medieval
+Latin: the lines are then those of that stage only, and the count above
+them names it ("Language: Medieval Latin"). A stage the library's
+language registry does not know is refused with the stages it does know.
+Quotes of any kind around a word change nothing. A match whose word
+cannot be shown in its line is listed apart with a link to read it
+whole, never drawn as a line, and a sentence says how many matches the
+page leaves out because their licence keeps them to private research.
+
 ![The Concordance screen: the lines of the Latin word pietas in the Perseus Latin texts, counted by language, century and source, the keyword in a column of its own]({{ '/assets/img/server/concordance.png' | relative_url }})
 
 ### Descent

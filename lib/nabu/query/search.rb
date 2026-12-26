@@ -369,6 +369,7 @@ module Nabu
         raise Nabu::Error, WORD_REFUSAL if word && self.class.word_refusal_for(query)
 
         refuse_pattern!(query)
+        lang, lect = stage_language(lang, lect)
 
         variants = query_variants(query, lang: lang, source: source, sources: sources)
         return [] if variants.first.strip.empty? # generic form first; extras never add characters
@@ -433,6 +434,7 @@ module Nabu
                 date_basis: nil, scan_page: SCAN_MODE_PAGE, cap: nil)
         reset_notes
         refuse_pattern!(query)
+        lang, lect = stage_language(lang, lect)
         variants = query_variants(query, lang: lang, source: source, sources: sources)
         return 0 if variants.first.strip.empty?
 
@@ -443,10 +445,29 @@ module Nabu
         index_match = index_match_filter(filters)
         filters = catalog_side_filters(filters)
         cjk = cjk_lane_expression(variants)
-        return fts_count(variants, index_match, cap: cap) unless cjk || filters_active?(filters)
+        unless cjk || filters_active?(filters)
+          return copies_checked_count(variants, index_match, cap: cap, scan_page: scan_page)
+        end
 
         counted_walk(walk_lanes(variants, cjk), filters, scan_page: scan_page, index_match: index_match)
       end
+
+      # nil, or the line a #count leaves when its total holds copies the
+      # hit list shows once (COPY_CHECK_CEILING note). Reset every run.
+      attr_reader :copies_note
+
+      # The matches in sources holding several editions of one work
+      # (CatalogJoin#edition_copy_sources) a #count checks one by one
+      # through the catalog, so a retired or lower edition's copy of a
+      # citation is not counted beside the edition the hit list shows.
+      # Past it the index count stands and #copies_note says how many of
+      # its matches lie in such sources.
+      # const: engine knob — the catalog check of one match is a primary-key
+      # probe with the two copy rules (measured 2026-12-26 on the live
+      # catalog: arma's matches in those sources checked in about 1.1 s,
+      # the count 105,953 → 105,240; et and καί, past the ceiling, keep
+      # the index count with the note at no extra cost)
+      COPY_CHECK_CEILING = 20_000
 
       # Whether #count of +query+ under index-side filters only (--lang,
       # --source, --axis) is the one FTS count — false when the query takes
@@ -515,6 +536,8 @@ module Nabu
         @rank_note = nil
         @meter_note = nil
         @place_note = nil
+        @language_stage = nil
+        lang, lect = stage_language(lang, lect)
         posted = loans && loans_posted?(source)
         dataset = visible_passages(lang: lang, license: license, from: from, to: to,
                                    place: place_resolution(place),
@@ -592,6 +615,7 @@ module Nabu
                    scan_page: SCAN_MODE_PAGE, scan_ceiling: nil, snippets: true)
         reset_notes
         refuse_pattern!(query)
+        lang, lect = stage_language(lang, lect)
         @rank_note = SCAN_MODE_NOTE
         variants = query_variants(query, lang: lang, source: source, sources: sources)
         return [] if variants.first.strip.empty?
@@ -629,6 +653,7 @@ module Nabu
                    facets: nil, source: nil, sources: nil, loans: nil, lect: nil, script: nil,
                    date_basis: nil, ubiquity_threshold: self.class.ubiquity_threshold)
         reset_notes
+        lang, lect = stage_language(lang, lect)
         variants = values.flat_map { |value| Nabu::Normalize.query_forms(value.to_s) }
                          .reject { |form| form.strip.empty? }.uniq
         return [] if variants.empty?
@@ -733,6 +758,8 @@ module Nabu
         @word_grain = nil
         @place_note = nil
         @folded_run = nil
+        @language_stage = nil
+        @copies_note = nil
       end
 
       # A suffix/infix/single-character pattern the word index cannot answer
@@ -1076,7 +1103,7 @@ module Nabu
       end
 
       def filters_active?(filters)
-        %i[lang license from to place source loans meter meter_pattern lect_pairs
+        %i[lang license from to place source loans meter meter_pattern lect_pairs lect_target
            script within date_basis].any? { |key| filters[key] } ||
           (filters[:facets] || {}).any? || Array(filters[:sources]).any?
       end
@@ -1261,6 +1288,30 @@ module Nabu
         raise unless e.message.match?(/fts5|unterminated string|no such column/)
 
         count_match(match_expression(variants.map { |variant| literal_expression(variant) }), index_match, cap: cap)
+      end
+
+      # The filter-free count (#count): the one FTS count, less the copies
+      # the visible set leaves out (COPY_CHECK_CEILING). A priced count
+      # (+cap+) and an index without the source column keep the plain
+      # count.
+      def copies_checked_count(variants, index_match, cap:, scan_page:)
+        total = fts_count(variants, index_match, cap: cap)
+        return total if cap || total.zero? || !index_source_column?
+
+        slugs = edition_copy_sources
+        return total if slugs.empty?
+
+        scoped = [index_match, source_column_filter(slugs)].compact.join(" AND ")
+        held = fts_count(variants, scoped)
+        return total if held.zero?
+
+        if held > COPY_CHECK_CEILING
+          @copies_note = "#{held} of these matches lie in sources that hold more than one edition of a " \
+                         "work; the list shows each citation once, so it may show fewer"
+          return total
+        end
+        visible = counted_walk(walk_lanes(variants, nil), { license: nil }, scan_page: scan_page, index_match: scoped)
+        total - held + visible
       end
 
       def count_match(match, index_match, cap: nil)

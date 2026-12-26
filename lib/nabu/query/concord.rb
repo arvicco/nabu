@@ -7,6 +7,7 @@ require_relative "date_basis"
 require_relative "search"
 require_relative "lemma_search"
 require_relative "license_mix"
+require_relative "lect_filter"
 
 module Nabu
   module Query
@@ -134,6 +135,10 @@ module Nabu
     # holds every match keeps the passage-order read and its sort, and
     # only a cut pool pays for the dated one.
     class Concord
+      # The language filter may name a stage (LanguageStage): the page
+      # applies it as the lect filter, once, before either lane reads.
+      include LectFilter
+
       # One KWIC row. +left+ and +right+ are already trimmed to the requested
       # width (left right-justified, right left-justified, ellipsis where
       # clipped); +keyword+ is the pristine matched span. license_class and
@@ -145,9 +150,14 @@ module Nabu
       # makes no annotation claim). +source+ is the source slug;
       # +date_from+/+date_to+ the bounds of the document's primary date
       # (nil when undated) — set on rows a Page returns.
+      # +located+ is false when the keyword could not be found in the
+      # passage as written (a fold the line cannot be mapped back
+      # through): such a row carries no context — left, keyword and right
+      # are empty — and is never drawn as a line (the renderers show it
+      # apart and count it).
       Row = Data.define(:urn, :language, :license_class, :left, :keyword, :right, :tier, :source,
-                        :date_from, :date_to) do
-        def initialize(tier: nil, source: nil, date_from: nil, date_to: nil, **rest) = super
+                        :date_from, :date_to, :located) do
+        def initialize(tier: nil, source: nil, date_from: nil, date_to: nil, located: true, **rest) = super
       end
 
       # One page: the rows, the total (exact, or a floor when +bounded+),
@@ -159,8 +169,14 @@ module Nabu
       # century and source — {over:, language:, century:, source:}, each a
       # {value => passages} hash; a century is a signed index (nil =
       # undated).
-      Page = Data.define(:rows, :total, :bounded, :read, :complete, :cut, :seed, :sort, :notes, :counts) do
-        def initialize(counts: nil, **rest) = super
+      # +withheld+: the matches the classes held out (+hold_out+) left out
+      # of the lines and the total — exact where the total is, else
+      # counted among the matches read (0 when nothing is held out).
+      # +stage+: the LanguageStage::Resolution when the language filter
+      # named a stage (nil otherwise).
+      Page = Data.define(:rows, :total, :bounded, :read, :complete, :cut, :seed, :sort, :notes, :counts,
+                         :withheld, :stage) do
+        def initialize(counts: nil, withheld: 0, stage: nil, **rest) = super
       end
 
       DEFAULT_WIDTH = 40
@@ -169,6 +185,11 @@ module Nabu
       # marks (accents stay attached), and digits are word characters.
       WORD_CHAR = /[[:alpha:]\p{M}[:digit:]]/
       WORD_RUN = /[[:alpha:]\p{M}[:digit:]]+/
+      # What the index's tokenizer drops around and inside a typed term
+      # (#query_tiers): anything but a letter, a mark or a digit.
+      TERM_EDGE_LEFT = /\A[^[:alpha:]\p{M}[:digit:]]+/
+      TERM_EDGE_RIGHT = /[^[:alpha:]\p{M}[:digit:]]+\z/
+      TERM_BREAK = /[^[:alpha:]\p{M}[:digit:]]+/
 
       # Editorial marks an edition writes INSIDE a word — an abbreviation's
       # expansion in brackets (λέγ(ει)), a supplied or restored stretch, a
@@ -292,6 +313,7 @@ module Nabu
       def initialize(catalog:, fulltext:, lects: :auto, places: nil)
         @catalog = catalog
         @fulltext = fulltext
+        @lects = lects
         @search = Search.new(catalog: catalog, fulltext: fulltext, lects: lects, places: places)
         @lemma_search = LemmaSearch.new(catalog: catalog, fulltext: fulltext, lects: lects, places: places)
         @license_mix = LicenseMix.new(catalog: catalog)
@@ -316,6 +338,9 @@ module Nabu
                walk_ceiling: WALK_CEILING, count_ceiling: COUNT_CEILING, counts: false)
         sort = self.class.sort_name(sort)
         filters = self.class.active(filters)
+        @language_stage = nil
+        lang, lect = stage_language(lang, filters[:lect])
+        filters = filters.merge(lect: lect) if lect
         self.class.refuse_lemma_filters!(filters) if lemma
         notes = []
         read, tiers_for, cut = read_pool(query, lemma, lang: lang, license: license, filters: filters, pool: pool,
@@ -334,11 +359,29 @@ module Nabu
         hits = hits.sample(sample, random: ::Random.new(seed)).sort_by(&:urn) if sample
         rows = ordered_rows(hits, tiers_for, sort: sort, width: width, take: all || sample ? nil : limit)
         notes = counted_notes(notes) if cut && !bounded
+        withheld = withheld_count(query, lemma, read: read, kept: kept, complete: complete, total: total,
+                                                bounded: bounded, hold_out: hold_out, lang: lang, license: license,
+                                                filters: filters, ceiling: count_ceiling)
         Page.new(rows: rows, total: total, bounded: bounded, read: kept.first(pool).size, complete: complete,
-                 cut: cut, seed: seed, sort: sort, notes: notes, counts: (tally(kept.first(pool)) if counts))
+                 cut: cut, seed: seed, sort: sort, notes: notes, counts: (tally(kept.first(pool)) if counts),
+                 withheld: withheld, stage: @language_stage)
       end
 
       private
+
+      # The matches the held-out classes left out (Page#withheld): every
+      # one read when the pool held them all; past the pool, the total
+      # with nothing held out less the total shown when that is exact,
+      # else those among the matches read.
+      def withheld_count(query, lemma, read:, kept:, complete:, total:, bounded:, hold_out:, **counting)
+        return 0 if hold_out.empty?
+
+        among_read = read.size - kept.size
+        return among_read if complete || bounded
+
+        whole, whole_bounded = outer_total(query, lemma, hold_out: [], floor: read.size, **counting)
+        whole_bounded ? among_read : whole - total
+      end
 
       # The matches read, counted by language, by the century of the
       # document's primary date (Query::DateBasis.century; nil = undated)
@@ -574,13 +617,46 @@ module Nabu
       # unquoted words, the words as they were typed together), then the
       # single words. A trailing prefix-* stays on the token so the
       # matcher knows the term may end mid-word. These are folded per-hit.
+      #
+      # The terms are the ones the match used: the index's tokenizer reads
+      # only letters, marks and digits, so the quotes of every kind, the
+      # brackets and the punctuation a reader wraps a word in ('word',
+      # «word», “word”, word.) are dropped before the locate, exactly as
+      # the match dropped them. A token with punctuation INSIDE it
+      # (l'homme) is looked for as typed — the line may write it so — and
+      # then as its pieces, a third tier.
       def query_tiers(query)
         text = query.to_s
-        words = text.tr('"', " ").split(/\s+/).reject { |token| token.sub(/\*\z/, "").empty? }
-        phrases = text.scan(/"([^"]*)"/).flatten.map(&:strip)
-        phrases << words.join(" ") if phrases.empty? && words.size > 1
+        tokens = text.tr('"', " ").split(/\s+/).filter_map { |token| bare_term(token) }
+        words = tokens.uniq
+        phrases = text.scan(/"([^"]*)"/).flatten.map do |phrase|
+          phrase.split(/\s+/).filter_map { |token| bare_term(token) }.join(" ")
+        end
+        phrases << tokens.join(" ") if phrases.empty? && tokens.size > 1
         phrases = phrases.select { |phrase| phrase.split(/\s+/).size > 1 }
-        [phrases, words].reject(&:empty?)
+        pieces = words.flat_map { |word| term_pieces(word) } - words
+        [phrases, words, pieces].reject(&:empty?)
+      end
+
+      # A typed token without the marks around it (a trailing prefix-*
+      # kept); nil when nothing the index reads is left.
+      def bare_term(token)
+        prefix = token.match?(/\*\z/)
+        core = token.sub(/\*+\z/, "").sub(TERM_EDGE_LEFT, "").sub(TERM_EDGE_RIGHT, "")
+        return nil if core.empty?
+
+        prefix ? "#{core}*" : core
+      end
+
+      # The pieces of a term with marks inside it, as the tokenizer splits
+      # it (the last piece keeps a prefix-*); [] for a plain word.
+      def term_pieces(term)
+        prefix = term.end_with?("*")
+        pieces = term.delete_suffix("*").split(TERM_BREAK).reject(&:empty?)
+        return [] if pieces.size < 2
+
+        pieces[-1] = "#{pieces[-1]}*" if prefix
+        pieces
       end
 
       # LemmaSearch's ", "-joined pristine surface forms → the terms to locate.
@@ -595,6 +671,13 @@ module Nabu
         span = locate(display, needles, hit.language)
         span = locate_hyphen_joined(display, needles, hit) if span == [0, 0]
         span = locate_through_marks(display, needles, hit.language) if span == [0, 0]
+        if span == [0, 0]
+          # Not found in the line as written: no context is drawn, so the
+          # passage's opening can never pass for the words after the keyword.
+          row = Row.new(urn: hit.urn, language: hit.language, license_class: hit.license_class, left: "",
+                        keyword: "", right: "", tier: (hit.tier if hit.respond_to?(:tier)), located: false)
+          return [row, context_keys("", span, hit.language)]
+        end
         left, keyword, right = split_on_span(display, span)
         row = Row.new(
           urn: hit.urn, language: hit.language, license_class: hit.license_class,

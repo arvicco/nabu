@@ -186,3 +186,11 @@ require_relative "cli/meaning"
 require_relative "cli/progress"
 require_relative "cli/answers"
 require_relative "cli/support"
+require_relative "cli/language_stage_guard"
+
+# A stage typed in a language option is taken by the readers that filter
+# by stage and refused in a sentence by every other command (the guard's
+# note) — one gate for every Thor class with a --lang command.
+[Nabu::CLI, Nabu::ExportCLI, Nabu::ReuseCLI, Nabu::LectCLI].each do |commands|
+  commands.include(Nabu::LanguageStageGuard)
+end

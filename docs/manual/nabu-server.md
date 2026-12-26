@@ -165,6 +165,27 @@ lines can be saved as a file (tab-separated, with each line's address,
 language, date, source and licence). Each keyword opens its passage in
 Read.
 
+The **Language** box, on this screen and on Search, takes a language code
+(`lat`, `grc`) or a language with its stage (`lat:med` Medieval Latin,
+`grc:koi` Koine Greek, `zho/lit` Literary Chinese). With a stage, the
+lines are that language's passages in texts of that stage (or a narrower
+one under it) — the same rule as the command line's lect filter — and
+the count line names the stage ("Language: Medieval Latin 128"). A stage
+the language registry does not hold is refused, the stages it holds
+named. The other screens read the language alone and refuse a stage
+with a sentence rather than drop it.
+
+The keyword is found from the same terms the match used: `concremavit`,
+`'concremavit'`, `"concremavit"`, `«concremavit»` give the same lines.
+A match whose word cannot be found in its line as written is never drawn
+as a line: it is listed under the lines ("1 match whose word could not
+be shown in context") with a link to read it whole.
+
+The page leaves out texts whose licence keeps them to private research
+or forbids passing them on; when the concordance leaves matches out for
+that reason it says how many, so its count can be told from the command
+line's (which shows them on this machine).
+
 Every card on these screens, and every concordance line, carries a
 strip of labels: the text's language or language stage named in words
 ("Classical Latin", "Old Babylonian Akkadian"), coloured by its branch

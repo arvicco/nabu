@@ -2,6 +2,7 @@
 
 require_relative "../store/same_sentence_links"
 require_relative "date_basis"
+require_relative "language_stage"
 
 module Nabu
   module Query
@@ -241,6 +242,7 @@ module Nabu
       # a passage holding any one holds the phrase — the Greek fold's final
       # σ ("λογοσ") is not the generic form's ς.
       def phrases(query, lang)
+        lang = LanguageStage.code(lang) if LanguageStage.staged?(lang) # the fold is the language's
         Nabu::Normalize.query_forms(query.to_s, language: lang).filter_map do |form|
           form = unquoted(form)
           next unless form&.match?(PLAIN_QUERY)

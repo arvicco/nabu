@@ -184,6 +184,67 @@ module Query
       assert_equal ["#{charter}.lat001:1", "#{charter}.lat002:1"], search_urns("villae")
     end
 
+    # -- the count agrees with the list ------------------------------------
+
+    def count(query, **)
+      Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext).count(query, **)
+    end
+
+    # The filter-free count is read from the index, which holds the retired
+    # and the lower edition's copy of a citation beside the one the list
+    # shows: they are checked through the catalog, so count and list agree.
+    def test_the_count_leaves_out_the_copies_the_list_leaves_out
+      passage(document("#{CICERO}.perseus-lat1", retired: true), "1.1", "quo usque tandem abutere")
+      passage(document("#{CICERO}.perseus-lat2"), "1.1", "quo usque tandem abutere")
+      lat5 = document("#{LIVY}.phi001.perseus-lat5")
+      lat2 = document("#{LIVY}.phi001.perseus-lat2")
+      passage(lat5, "31.1.1", "tandem in parte laboris")
+      passage(lat2, "31.1.1", "tandem in parte laboris")
+      passage(lat2, "1.1.1", "tandem laboris prima pars", sequence: 1)
+      rebuild!
+
+      assert_equal 3, search_urns("tandem").size
+      assert_equal 3, count("tandem")
+      assert_equal 3, count("tandem", lang: "lat"), "the index-side language keeps the check"
+    end
+
+    # A count over the edition-copy ceiling keeps the index count and says
+    # how many of its matches lie in such sources.
+    def test_past_the_copy_ceiling_the_count_says_how_many_matches_may_be_copies
+      passage(document("#{CICERO}.perseus-lat1", retired: true), "1.1", "quo usque tandem abutere")
+      passage(document("#{CICERO}.perseus-lat2"), "1.1", "quo usque tandem abutere")
+      rebuild!
+
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      stub_const(Nabu::Query::Search, :COPY_CHECK_CEILING, 1) do
+        assert_equal 2, searcher.count("abutere")
+      end
+      assert_match(/2 of these matches lie in sources that hold more than one edition/, searcher.copies_note)
+    end
+
+    # A source with no retired or lower edition is counted off the index
+    # alone, as before.
+    def test_a_source_without_edition_copies_is_counted_off_the_index
+      formulae = Nabu::Store::Source.create(slug: "formulae-open", name: "Formulae", license_class: "open",
+                                            adapter_class: "Nabu::Adapters::FormulaeOpen")
+      charter = "urn:cts:formulae:freising.bitterauf0883"
+      passage(document("#{charter}.lat001", source: formulae), "1", "traditio villae")
+      passage(document("#{charter}.lat002", source: formulae), "1", "traditio villae")
+      rebuild!
+
+      assert_equal 2, count("villae")
+    end
+
+    def stub_const(owner, name, value)
+      old = owner.const_get(name)
+      owner.send(:remove_const, name)
+      owner.const_set(name, value)
+      yield
+    ensure
+      owner.send(:remove_const, name)
+      owner.const_set(name, old)
+    end
+
     def test_a_higher_edition_in_another_language_or_work_hides_nothing
       passage(document("#{CICERO}.perseus-lat1"), "1.1", "quo usque Catilina")
       passage(document("#{CICERO}.perseus-eng2", language: "eng"), "1.1", "how long Catilina")

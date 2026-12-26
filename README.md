@@ -134,6 +134,14 @@ Six screens:
   each language; the nearest related words beside the line, and the same
   content as a list.
 
+On Search and Concordance the **Language** box takes a code (`lat`) or a
+language with its stage (`lat:med`, Medieval Latin): a stage keeps the
+passages of that period only, and the counts name it. A word in quotes of
+any kind finds the same lines as the bare word; a line whose word cannot
+be shown in context is listed apart, never drawn. The concordance says
+how many matches it leaves out because their licence keeps them to
+private research.
+
 It serves this computer only (127.0.0.1; no other machine can open it),
 it is read-only, and it never shows texts held under a restricted
 licence. The pages ask the same tools an AI assistant uses, so both give

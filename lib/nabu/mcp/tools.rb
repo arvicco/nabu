@@ -11,6 +11,7 @@ require_relative "../query/lemma_search"
 require_relative "../query/proximity"
 require_relative "../query/morph_facets"
 require_relative "../query/concord"
+require_relative "../query/language_stage"
 require_relative "../query/concord_export"
 require_relative "../query/show"
 require_relative "../query/cite"
@@ -441,10 +442,25 @@ module Nabu
         raise InvalidArguments, "arguments must be an object" unless arguments.is_a?(Hash)
 
         reject_unknown_arguments!(name, tool, arguments)
+        refuse_staged_language!(name, arguments)
         with_library_state(with_grace { send(tool.fetch(:handler), arguments) })
+      rescue Query::LanguageStage::Refused => e
+        raise InvalidArguments, e.message
       end
 
+      # The tools whose `lang` takes a stage (lat:med) and apply it as the
+      # lect filter's rule (Query::LanguageStage); every other tool with a
+      # `lang` refuses a stage in a sentence before it reads anything.
+      # const: the honouring tools, named one by one — code, not corpus
+      STAGE_TOOLS = %w[nabu_search nabu_concord].freeze
+
       private
+
+      def refuse_staged_language!(name, arguments)
+        return if STAGE_TOOLS.include?(name) || !arguments.key?("lang")
+
+        Query::LanguageStage.refuse!(arguments["lang"])
+      end
 
       # The library state in the result envelope (MCP's _meta): the state
       # id the answer was read from and the date it was first recorded (nil

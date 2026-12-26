@@ -416,7 +416,9 @@ module Nabu
       word across six corpora at once; checking which sources attest a term
       (and under what license) before an export.
     HELP
-    option :lang, type: :string, desc: "Restrict to a passage language (e.g. grc, lat)"
+    option :lang, type: :string, banner: "CODE[:STAGE]",
+                  desc: "Restrict to a passage language (e.g. grc, lat); with a stage (lat:med) also to that " \
+                        "stage, as --lect applies it"
     option :license, type: :string,
                      desc: "Restrict to an exact license class (open, attribution, nc, …); with --lemma, " \
                            "the class of the lemma row — a lemma another source lays on a passage " \
@@ -595,6 +597,7 @@ module Nabu
       # (#say_window_left_out) after any mode that read the date window.
       def search_page(query)
         query = query.to_s.strip
+        staged_lane_refused! if Nabu::Query::LanguageStage.staged?(options[:lang])
         by_work_conflicts!(query) if options[:by_work]
         if options[:similar]
           similar_lane_conflicts!(query)
@@ -764,6 +767,24 @@ module Nabu
       ensure
         catalog&.disconnect
         fulltext&.disconnect
+      end
+    end
+
+    # The search lanes that read the language alone: a stage in --lang is
+    # refused there in a sentence (#staged_lane_refused!), never dropped.
+    # Text search, --count, --scan, --near, --lemma, --sign and the browse
+    # take it (Query::LanguageStage).
+    STAGELESS_LANES = %i[similar translations annotations gloss_lines fuzzy charset signset withdrawn
+                         radical strokes char_component].freeze
+
+    no_commands do
+      def staged_lane_refused!
+        lanes = STAGELESS_LANES.select { |key| options[key] }
+        lanes << :gloss if options[:gloss] && !options[:lemma]
+        return if lanes.empty?
+
+        raise Thor::Error, "search: #{Nabu::Query::LanguageStage.refusal(options[:lang])} " \
+                           "(--#{lanes.first.to_s.tr('_', '-')} reads the language alone)"
       end
     end
 
@@ -1283,9 +1304,12 @@ module Nabu
                                       source: options[:source], sources: axis_slugs, loans: loans_filter,
                                       meter: options[:meter], meter_pattern: options[:meter_pattern],
                                       lect: options[:lect], script: options[:script], within: within_filter)
-        say "#{total} #{total == 1 ? 'passage matches' : 'passages match'} " \
+        stage = searcher.language_stage
+        say "#{total} #{total == 1 ? 'passage matches' : 'passages match'}" \
+            "#{" in #{stage.name} (#{stage.lect})" if stage} " \
             "(every match counted under the filters)#{facet_footer(facets, loans: loans_filter, axis: axis_names)}"
         say "note: #{searcher.place_note}" if searcher.place_note
+        say "note: #{searcher.copies_note}" if searcher.copies_note
       rescue Nabu::Error => e
         raise Thor::Error, e.message
       ensure

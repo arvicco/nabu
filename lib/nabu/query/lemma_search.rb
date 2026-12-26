@@ -183,6 +183,7 @@ module Nabu
               from: nil, to: nil, place: nil, facets: nil, lect: nil, script: nil, within: nil,
               date_basis: nil, sort: nil, exclude: [])
         reset_run
+        lang, lect = stage_language(lang, lect)
         raise Nabu::Error, "sort: the lemma order is #{SORTS.join(' or ')} — got #{sort.inspect}" if
           sort && !SORTS.include?(sort)
 
@@ -253,6 +254,7 @@ module Nabu
                 morph: nil, gloss: nil, from: nil, to: nil, place: nil, facets: nil, lect: nil, script: nil,
                 within: nil, date_basis: nil, exclude: [])
         reset_run
+        lang, lect = stage_language(lang, lect)
         variants = Nabu::LemmaKeys.query_variants(lemma)
         @key_screen = key_screen(lemma)
         return 0 if variants.first.strip.empty?
@@ -325,6 +327,7 @@ module Nabu
                         from: nil, to: nil, place: nil, facets: nil, lect: nil, script: nil, within: nil,
                         date_basis: nil)
         reset_run
+        lang, lect = stage_language(lang, lect)
         variants = Nabu::LemmaKeys.query_variants(lemma)
         @key_screen = key_screen(lemma)
         return 0 if variants.first.strip.empty?

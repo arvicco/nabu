@@ -43,7 +43,7 @@ module Nabu
                    description: "Dictionary form for exact-lemma treebank concordance. " \
                                 "Mutually exclusive with query." },
           lang: { type: "string",
-                  description: "ISO-639-3 passage language filter: grc, lat, chu, got, orv, eng, …" },
+                  description: LANG_STAGE_DESCRIPTION },
           license: { type: "string", enum: LICENSE_CLASSES,
                      description: "Exact effective license class filter." },
           **SEARCH_SCHEMA.fetch(:properties).slice(*CONCORD_FILTER_ARGS),
@@ -162,8 +162,11 @@ module Nabu
       def render_concord(page, limit:, width:, catalog:, request:, format:, offset: 0, left_out: nil)
         manifest = concord_manifest(page, request, catalog: catalog, format: format)
         if page.rows.empty?
-          return json(with_left_out({ rows: [], total: page.total, total_bounded: page.bounded, note: "no matches",
-                                      coverage: coverage_hint(catalog), manifest: manifest }, left_out))
+          empty = { rows: [], total: page.total, total_bounded: page.bounded, note: "no matches",
+                    coverage: coverage_hint(catalog), manifest: manifest }
+          concord_withheld(empty, page)
+          empty[:stage] = { lect: page.stage.lect, name: page.stage.name } if page.stage
+          return json(with_left_out(empty, left_out))
         end
 
         shown = page.rows.drop(offset).first(limit)
@@ -176,12 +179,35 @@ module Nabu
                     rows: shown.map { |row| concord_row_payload(row, sources, labels, facts) },
                     note: concord_note(page, shown, limit, offset),
                     counts: concord_counts(page) }
+        unlocated = shown.count { |row| !row.located }
+        if unlocated.positive?
+          payload[:unlocated] = unlocated
+          payload[:unlocated_note] = "#{unlocated} #{unlocated == 1 ? 'match whose word' : 'matches whose word'} " \
+                                     "could not be shown in context — read #{unlocated == 1 ? 'it' : 'them'} whole"
+        end
+        concord_withheld(payload, page)
+        payload[:stage] = { lect: page.stage.lect, name: page.stage.name } if page.stage
         payload[:offset] = offset if offset.positive?
         payload[:sort] = page.sort if page.sort
         payload[:seed] = page.seed if page.seed
         payload[:notes] = page.notes unless page.notes.empty?
         payload[:export] = Query::ConcordExport.serialize(shown, format) if format
         json(with_left_out(payload, left_out).merge(manifest: manifest))
+      end
+
+      # The matches the restricted licence classes leave out of the lines
+      # and the total (Page#withheld), and why — so a reader comparing
+      # this count with an unrestricted one sees the difference named.
+      def concord_withheld(payload, page)
+        return if page.withheld.nil? || page.withheld.zero?
+
+        floor = "at least " if page.bounded
+        one = page.withheld == 1
+        payload[:withheld] = page.withheld
+        payload[:withheld_note] = "#{floor}#{page.withheld} more #{one ? 'match is' : 'matches are'} not " \
+                                  "shown here: #{one ? 'it lies' : 'they lie'} in texts whose licence " \
+                                  "keeps them to private research or forbids passing them on, which this view " \
+                                  "leaves out; the command line on this machine shows them"
       end
 
       def concord_note(page, shown, limit, offset = 0)
@@ -242,6 +268,7 @@ module Nabu
                     source: sources[row.urn], left: row.left, keyword: row.keyword, right: row.right,
                     date: fact[:date] || { span: nil, basis: nil, century: nil } }
         payload[:tier] = row.tier if row.tier && row.tier != "gold"
+        payload[:located] = false unless row.located
         labels ? payload.merge(hit_label_fields(labels, row.language, fact)) : payload
       end
     end

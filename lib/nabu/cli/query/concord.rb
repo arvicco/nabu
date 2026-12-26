@@ -61,6 +61,21 @@ module Nabu
       read in the lemma's own date order, so the lines are the oldest
       attestations.
 
+      A STAGE IN --lang: `--lang lat:med` keeps the Latin passages of
+      documents at the Medieval Latin stage (or a more specific one under
+      it) — the stage applied exactly as --lect applies it — and the total
+      line names the stage. An id the language registry does not hold is
+      refused naming the stages it holds; a stage given both in --lang and
+      as a different --lect is refused. Commands that read the language
+      alone refuse a stage in their --lang rather than drop it.
+
+      KEYWORD: the keyword is found from the terms the match used, so quotes
+      of any kind ('word', "word", «word», “word”) and punctuation around a
+      word change nothing. A match whose word cannot be found in the line as
+      written is never drawn as a line: it is counted under the lines and
+      listed by address ("N matches whose word could not be shown in
+      context").
+
       Layout: left context is trimmed to --width cells per side (default 40)
       and right-justified so the keyword column lines up; the right context is
       trimmed to the same width; clipped context is marked with …. Each row
@@ -78,7 +93,9 @@ module Nabu
         nabu concord sapientia --lang lat --from -100 --to 100 --out sapientia.csv
         nabu concord --lemma λόγος --lang grc --from -500 --to -300
     HELP
-    option :lang, type: :string, desc: "Restrict to a passage language (e.g. grc, lat)"
+    option :lang, type: :string, banner: "CODE[:STAGE]",
+                  desc: "Restrict to a passage language (e.g. grc, lat); with a stage (lat:med) also to that " \
+                        "stage, as --lect applies it"
     option :license, type: :string,
                      desc: "Restrict to an exact license class (open, attribution, nc, …)"
     option :source, type: :string, banner: "SLUG", desc: "Restrict to one source (`nabu list` names the slugs)"
@@ -211,7 +228,8 @@ module Nabu
 
       # Render a page: the KWIC lines, the notes, the total line.
       def print_concord_page(page)
-        print_concord_rows(page.rows)
+        print_concord_rows(page.rows.select(&:located))
+        print_unlocated_rows(page.rows.reject(&:located))
         concord_notes(page).each { |note| say "note: #{note}" }
         say(page.rows.empty? ? "no matches#{' among the occurrences read' if page.bounded}" : concord_footer(page))
       end
@@ -239,11 +257,22 @@ module Nabu
         end
       end
 
+      # The matches whose word could not be found in the line as written:
+      # never drawn as a line (no context could be cut), counted in a
+      # sentence and listed by address so each can be read whole.
+      def print_unlocated_rows(rows)
+        return if rows.empty?
+
+        noun = rows.size == 1 ? "match whose word" : "matches whose word"
+        say "#{rows.size} #{noun} could not be shown in context (read the passage whole with nabu show):"
+        rows.each { |row| say "  #{row.urn}#{" [#{row.language}]" if row.language}" }
+      end
+
       # "N lines of TOTAL matching passages (…; order)" — the total exact or
       # said to be bounded; the sample's seed; each non-gold share counted
       # so a mixed page is never silently mixed.
       def concord_footer(page)
-        rows = page.rows
+        rows = page.rows.select(&:located)
         lines = "#{rows.size} #{rows.size == 1 ? 'line' : 'lines'}"
         lines += " sampled (seed #{page.seed})" if page.seed
         footer = "#{lines} of #{concord_total(page)} (KWIC; keyword in pristine text; #{concord_order(page)})"
@@ -256,7 +285,8 @@ module Nabu
 
       def concord_total(page)
         noun = page.total == 1 ? "matching passage" : "matching passages"
-        "#{'at least ' if page.bounded}#{commas(page.total)} #{noun}"
+        stage = " in #{page.stage.name} (#{page.stage.lect})" if page.stage
+        "#{'at least ' if page.bounded}#{commas(page.total)} #{noun}#{stage}"
       end
 
       def concord_order(page)
