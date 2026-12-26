@@ -26,7 +26,9 @@ module Nabu
         return gloss unless cut_note?(gloss)
 
         flat = body.to_s.gsub(/[ \t]+/, " ")
-        start = flat.index(gloss.to_s.gsub(/\s+/, " "))
+        # A gloss stored capped ends in an ellipsis the body does not carry.
+        needle = gloss.to_s.gsub(/\s+/, " ").sub(/\s*…\z/, "")
+        start = flat.index(needle)
         return nil if start.nil?
 
         rest = after_group(flat[start..])
@@ -34,9 +36,21 @@ module Nabu
 
         sense = rest.lines.first.to_s.sub(/\A[\s,.;:]+/, "").strip
         sense = drop_unclosed_tail(sense).sub(/[\s,;:.(\[]+\z/, "")
-        sense = cap(sense)
+        sense = whole_group(flat[start, flat.length - start - rest.length], needle) if sense.empty?
+        sense = cap(sense.to_s)
         sense.empty? ? nil : sense
       end
+
+      # const: the most a stored gloss may lack of its closed group and still be that group — a stop and the close
+      LOST_CLOSE = 3
+
+      # The closed group itself when the stored gloss is that group short
+      # only of its close ("(皆憂也" for "(皆憂也。)", the TSJ definition):
+      # nothing follows it, and it is the definition, not a note.
+      def self.whole_group(group, needle)
+        group.length - needle.length <= LOST_CLOSE ? group : nil
+      end
+      private_class_method :whole_group
 
       # +rows+ (Hashes carrying :gloss and the dictionary_entries row id
       # under +id_key+) with every cut gloss mended from its entry's body —

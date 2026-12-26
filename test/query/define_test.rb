@@ -1055,6 +1055,21 @@ module Query
       assert_equal out[%w[dharma san]], card.gloss
     end
 
+    # Two more shapes of the cut gloss, from the live shelves (verbatim):
+    # BDB's note is stored capped with an ellipsis, so the body is searched
+    # for the gloss without it; the TSJ definition IS the parenthesis (the
+    # stored gloss lost its close), so a note with nothing after it on its
+    # line is itself the gloss, closed.
+    def test_a_capped_note_and_a_whole_line_note_are_mended
+      mend = Nabu::Query::GlossMend
+      bdb = "(perhaps at least formally justified as stem of אָב (cstr. אֲבִי), so Thes (cf. infr.), but " \
+            "existence & meaning wholly dub.; as real √ BaZMG 1887, 609 ff. Ol§…"
+      body = "(perhaps at least formally justified as stem of אָב (cstr. אֲבִי), so Thes (cf. infr.), but " \
+             "existence & meaning wholly dub.; as real √ BaZMG 1887, 609 ff. Ol§ 123 c) be willing, consent\nmore"
+      assert_equal "be willing, consent", mend.mend(bdb, body)
+      assert_equal "(皆憂也。)", mend.mend("(皆憂也", "SJ_def: (皆憂也。)\nTSJ2ID: s1215b809j")
+    end
+
     # A cut note the body cannot mend glosses nothing: the next entry speaks.
     def test_an_unmendable_cut_note_yields_to_the_next_glossed_entry
       shelf_entry("mw", "dharma", entry_id: "1", language: "san", body: "dharma", gloss: "(rarely n. g. x")
