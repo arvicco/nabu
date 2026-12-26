@@ -219,7 +219,7 @@ The Tibetan desk opens with the canon whole: the Public-Domain Digital Derge Kan
 
 The Korean desk opens on the dynastic record itself: the Veritable Records of Joseon (sillok) in the original hanmun via NIKH's open XML dumps, joined by the Goryeosa family on the same DTD (the pre-Joseon dynastic history, its chronological digest, and the state council's daily register), with the Seungjeongwon ilgi and the ITKC classics to follow, and the Middle Korean Wikisource shelf as the vernacular leg. The OKHC historical slice widens the desk beyond the state record: the Samguk sagi (the oldest Korean history), the Ilseongnok, the ITKC munjip mass, and the AKS/Kyujanggak/NHM old-literature shelves, each record carrying its own PD-vs-nc label.
 
-**Members** (13): `bibyeonsa`, `goryeosa`, `goryeosa-jeoryo`, `itkc`, `itkc-catalog`, `ko-wikisource-mk`, `nrich-geumseokmun`, `okhc`, `robbeetstriangulation`, `sillok`, `sjw`, `wiktionary-ko`, `wiktionary-okm`
+**Members** (14): `bibyeonsa`, `dongguk-jeongun`, `goryeosa`, `goryeosa-jeoryo`, `itkc`, `itkc-catalog`, `ko-wikisource-mk`, `nrich-geumseokmun`, `okhc`, `robbeetstriangulation`, `sillok`, `sjw`, `wiktionary-ko`, `wiktionary-okm`
 
 ### sea
 
@@ -235,7 +235,7 @@ Epigraphy-first, opening on the DHARMA corpora: the Old Khmer inscriptions (the 
 
 Literary and classical Chinese with its reconstruction instruments: Kanripo and CBETA, TLS, Baxter-Sagart and the Qieyun-system database, Unihan, the Heian hanzi dictionaries, the UD lzh treebanks, SuttaCentral's Agamas, the kaikki zh extract riding wiktionary-recon — the Đại Việt classical shelf (the sinographic cosmopolis reaching Vietnam, as sillok reaches Korea) — and the desk's instruments: the CHGIS historical gazetteer (TGAZ placenames, 221 BCE–1911) and the CBDB prosopography artifact (~658k persons, held for the persons-layer ruling).
 
-**Members** (36): `babelstone-ids`, `baley-manuscripts`, `baxter-sagart`, `cbdb`, `cbeta`, `chgis`, `classical-modern`, `hdic`, `kanripo`, `kr-gaiji`, `late-han-transcriptions`, `lzh-collection`, `menggu-ziyun`, `mitra-parallel`, `obimd`, `peirosst`, `polyglotta-tlb`, `qieyun-restored`, `sagartst`, `shuowen`, `suttacentral`, `tianyige`, `tls`, `tshet-uinh`, `ud`, `unihan`, `viet-wikisource`, `wenhai`, `wiktionary-recon`, `wiktionary-sit-pro`, `wiktionary-tyz`, `wiktionary-vi`, `wiktionary-za`, `zh-wikisource`, `zhangrgyalrong`, `zhongyuan`
+**Members** (37): `babelstone-ids`, `baley-manuscripts`, `baxter-sagart`, `cbdb`, `cbeta`, `chgis`, `classical-modern`, `dongguk-jeongun`, `hdic`, `kanripo`, `kr-gaiji`, `late-han-transcriptions`, `lzh-collection`, `menggu-ziyun`, `mitra-parallel`, `obimd`, `peirosst`, `polyglotta-tlb`, `qieyun-restored`, `sagartst`, `shuowen`, `suttacentral`, `tianyige`, `tls`, `tshet-uinh`, `ud`, `unihan`, `viet-wikisource`, `wenhai`, `wiktionary-recon`, `wiktionary-sit-pro`, `wiktionary-tyz`, `wiktionary-vi`, `wiktionary-za`, `zh-wikisource`, `zhangrgyalrong`, `zhongyuan`
 
 ### japonic
 

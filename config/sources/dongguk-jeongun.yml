@@ -1,0 +1,18 @@
+dongguk-jeongun:
+  adapter: Nabu::Adapters::DonggukJeongun
+  adopted: "2026-12-26"
+  axes: [korean, sinitic]   # Middle Korean readings of Chinese characters, in a rhyme
+                            # book on the Chinese model (rhymes, initials, four tones)
+  wired: false   # until the first real sync is verified: one 129,473 B GET of the
+                 # pinned raw file; expect 16,386 okm entries, 0 errored. Eyeball
+                 # `nabu define 東 --lang okm` (4-1-5.1, 도ᇰ, 平聲, rhyme 公) and
+                 # `nabu define 行 --lang okm` (five readings in five groups), then flip.
+  # The Dongguk jeongun 東國正韻 (compiled 1447, printed 1448): the
+  # prescribed Sino-Korean reading of every character, in hangul with
+  # tone points — github.com/kabbala/rimedict, 東國正韻-1448.csv at the
+  # pinned commit e71c333e (2018-07-21): 2,205 homophone groups, one
+  # entry per character slot. No licence stated in the repository; the
+  # README: "based on http://ko.wikisource.org" (CC BY-SA 4.0); the book
+  # is of 1448 → attribution, credit the repository and the Korean
+  # Wikisource contributors. Upstream has not moved since 2018 → manual.
+  sync_policy: manual

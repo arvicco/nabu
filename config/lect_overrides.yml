@@ -1128,6 +1128,17 @@ sources:
     # own definition onto it. The 1710 colophon is coded jpn and keeps it.
     # Tier certain: the source is the stage's own named consumer.
     ryu: { lect: "ryu:old", tier: certain }
+  dongguk-jeongun:
+    # The Dongguk jeongun's readings are the hangul of 1448 (compiled 1447,
+    # printed 1448): the old letters ᅌ ᅙ ᇰ and the tone points of the
+    # registry's okm:lmk stage (band [1392, 1599], its note naming the
+    # Sejong-era court corpus). The adapter files the shelf under the bare
+    # okm anchor; the book's own date sits inside the one stage, and a
+    # dictionary shelf has no document date to stage it by, so this row
+    # transcribes the year onto the node (the robbeetstriangulation shape).
+    # The readings are the court's prescribed norm, not common usage — a
+    # fact about the readings, not about the stage. Tier certain.
+    okm: { lect: "okm:lmk", tier: certain }
 
 # ── The dictionary-SHELF grain (2026-12-25): per-shelf rows keyed by the
 # dictionary slug, for a source whose shelves of ONE code are different
