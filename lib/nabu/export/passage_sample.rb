@@ -212,19 +212,22 @@ module Nabu
         raise Error, Query::ShelfNames.new(catalog: @catalog).unknown_message(unknown.first, kinds: %i[source])
       end
 
-      # The one keyset pass: cell populations and a bottom-k reservoir per
-      # cell (k = the per-cell quota, or TOTAL under --proportional — any
-      # quota is a prefix of the same order).
+      # The one pass: cell populations and a bottom-k reservoir per cell (k
+      # = the per-cell quota, or TOTAL under --proportional — any quota is a
+      # prefix of the same order). ONE statement streams the scope in the
+      # order the indexes give it: a reservoir keeps the lowest ranks
+      # whatever order the passages arrive in (ties broken by urn), so no
+      # sort is needed — and a keyset page ordered by urn made SQLite gather
+      # and sort the whole scope again for every page (quadratic: a Latin
+      # sample, eleven million passages, ran past a quarter of an hour).
+      # Rows are handled a page at a time, so each page's envelopes are one
+      # batched read.
       def scan(license_classes)
         counts = Hash.new(0)
         reservoirs = Hash.new { |hash, cell| hash[cell] = [] }
         capacity = @per_cell || @proportional
-        dataset = scoped(license_classes)
-        last = nil
-        loop do
-          page = (last ? dataset.where(Sequel[:passages][:urn] > last) : dataset).limit(@page_size).all
-          break if page.empty?
-
+        page = []
+        take = lambda do
           envelopes = century_needed? ? Axes.by_document(@catalog, page.map { |row| row[:document_id] }.uniq) : {}
           page.each do |row|
             values = stratum_values(row, envelopes)
@@ -232,8 +235,13 @@ module Nabu
             counts[cell] += 1
             offer(reservoirs[cell], Pick.new(rank: rank(row[:urn]), urn: row[:urn], values: values), capacity)
           end
-          last = page.last[:urn]
+          page = []
         end
+        scoped(license_classes).each do |row|
+          page << row
+          take.call if page.size >= @page_size
+        end
+        take.call
         [counts, reservoirs]
       end
 
@@ -249,8 +257,7 @@ module Nabu
         dataset = dataset.where(license_expr => license_classes) if license_classes
         dataset = dataset.where(not_ocr) if @exclude_ocr
         dataset = dataset.where(proofread_document).where(proofread_page) if @exclude_unproofread
-        dataset.order(passages[:urn])
-               .select(passages[:urn].as(:urn), passages[:document_id].as(:document_id),
+        dataset.select(passages[:urn].as(:urn), passages[:document_id].as(:document_id),
                        language_expr.as(:language), Sequel[:sources][:slug].as(:source),
                        *(script_needed? ? [passages[:text].as(:text)] : []))
       end
@@ -318,11 +325,13 @@ module Nabu
 
       def rank(urn) = Digest::SHA256.hexdigest("#{@seed}:#{urn}")[0, 16].to_i(16)
 
-      # Keep +reservoir+ the +capacity+ lowest-ranked picks, sorted by rank.
+      # Keep +reservoir+ the +capacity+ lowest-ranked picks, sorted by rank
+      # and then urn — so the picks never depend on the order of arrival.
       def offer(reservoir, pick, capacity)
-        return if reservoir.size >= capacity && pick.rank >= reservoir.last.rank
+        key = [pick.rank, pick.urn]
+        return if reservoir.size >= capacity && (key <=> [reservoir.last.rank, reservoir.last.urn]) >= 0
 
-        at = reservoir.bsearch_index { |held| held.rank > pick.rank } || reservoir.size
+        at = reservoir.bsearch_index { |held| ([held.rank, held.urn] <=> key).positive? } || reservoir.size
         reservoir.insert(at, pick)
         reservoir.pop if reservoir.size > capacity
       end

@@ -84,6 +84,31 @@ module Export
       refute(plan.any? { |line| line.match?(/\ASCAN (passages|documents)\b/) }, plan.join("\n"))
     end
 
+    # The scan reads the scoped passages in ONE statement, unsorted: paged
+    # by urn, every page re-gathered and re-sorted the whole scope (a Latin
+    # sample, eleven million passages, ran past a quarter of an hour). The
+    # draw does not depend on the scan order, so the sample is the same at
+    # any page size.
+    def test_the_scan_reads_the_scope_once_and_the_draw_ignores_the_page_size
+      seed
+      document(@alpha, "urn:a:lat2", language: "lat", text: LATIN, passages: 7)
+      statements = []
+      logger = Object.new
+      logger.define_singleton_method(:info) { |line| statements << line }
+      %i[debug warn error].each { |level| logger.define_singleton_method(level) { |_line| nil } }
+      @catalog.loggers << logger
+      table = Nabu::Export::PassageSample.new(catalog: @catalog, strata: %w[language], per_cell: 4, langs: %w[lat],
+                                              page_size: 2)
+      rows = []
+      table.each_row { |row| rows << row.values.first }
+      @catalog.loggers.delete(logger)
+      scans = statements.grep(/AS 'language', `sources`.`slug` AS 'source' FROM `passages`/)
+      assert_equal 1, scans.size, scans.join("\n")
+      refute_match(/ORDER BY/, scans.first)
+      _table, whole, = sample(strata: %w[language], per_cell: 4, langs: %w[lat], page_size: 1000)
+      assert_equal whole.map { |row| row["urn"] }, rows
+    end
+
     def test_columns_are_documented
       columns = Nabu::Export::PassageSample.new(catalog: @catalog, strata: %w[language]).columns
       assert_equal %w[urn document_urn source language century script stratum cell_population cell_sampled
