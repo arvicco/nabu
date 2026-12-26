@@ -4,6 +4,7 @@ require "fileutils"
 
 require_relative "riig_epidoc_parser"
 require_relative "../fetch/file_fetch"
+require_relative "../redirect_follow"
 
 module Nabu
   module Adapters
@@ -207,14 +208,16 @@ module Nabu
         counts
       end
 
+      # One record. Whether a failed request is asked again is the shared
+      # rule (Nabu::DroppedWire, through RedirectFollow's bounded retry):
+      # a dropped wire is, a certificate failure or a refusal never is.
       def get_record(id)
         url = "#{DOCUMENT_BASE_URL}#{id}.xml"
-        response = FileFetch.default_http.get(url)
-        raise Nabu::FetchError, "riig record crawl: HTTP #{response.status} for #{url}" unless response.status == 200
-
+        response, = RedirectFollow.get(url, http: FileFetch.default_http, error: Nabu::FetchError,
+                                            tries: RedirectFollow::TRANSIENT_TRIES)
         response.body.to_s
-      rescue Faraday::Error => e
-        raise Nabu::FetchError, "riig record crawl: transport error for #{url}: #{e.message}"
+      rescue Nabu::FetchError => e
+        raise Nabu::FetchError, "riig record crawl: #{e.message}"
       end
 
       def report(map, ids, counts)

@@ -15,6 +15,13 @@ module Adapters
   # publisher/place metadata).
   class CtilcTest < Minitest::Test
     include AdapterConformance
+    include RecordCrawlWireLaw
+
+    WIRE_LAW_WORK = "000041_Poemes_biblics.out.txt"
+
+    def wire_law_url = "#{Nabu::Adapters::Ctilc::WORK_URL}?fitxer=#{WIRE_LAW_WORK}"
+    def wire_law_body = File.binread(File.join(FIXTURES, "works", WIRE_LAW_WORK))
+    def wire_law_get = Nabu::Adapters::Ctilc.new(crawl_delay: 0).send(:get_work, WIRE_LAW_WORK)
 
     FIXTURES = Nabu::TestSupport.fixtures("ctilc")
 

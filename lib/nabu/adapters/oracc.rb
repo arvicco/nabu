@@ -3,6 +3,7 @@
 require "fileutils"
 require "json"
 require_relative "oracc_kept_copy"
+require_relative "../redirect_follow"
 
 module Nabu
   module Adapters
@@ -847,15 +848,16 @@ module Nabu
 
       def fragment_url(base, project, id) = "#{base}/#{project}/#{id}/html"
 
+      # One fragment. Whether a failed request is asked again (before any
+      # failover) is the shared rule (Nabu::DroppedWire, through
+      # RedirectFollow's bounded retry): a dropped wire is, a certificate
+      # failure or a refusal never is.
       def fragment_body(url)
-        response = ZipFetch.default_http.get(url)
-        unless response.status == 200
-          raise Nabu::FetchError, "oracc translation crawl: HTTP #{response.status} for #{url}"
-        end
-
+        response, = RedirectFollow.get(url, http: ZipFetch.default_http, error: Nabu::FetchError,
+                                            tries: RedirectFollow::TRANSIENT_TRIES)
         response.body.to_s
-      rescue Faraday::Error => e
-        raise Nabu::FetchError, "oracc translation crawl: transport error for #{url}: #{e.message}"
+      rescue Nabu::FetchError => e
+        raise Nabu::FetchError, "oracc translation crawl: #{e.message}"
       end
 
       # ORACC answers a missing per-text page with a 200 whose body is a
