@@ -6,6 +6,7 @@ require "tmpdir"
 require "json"
 require "cgi"
 require "uri"
+require "nabu/ops/acquisition_probe"
 
 module Site
   # The site-data drift guard (P58 rider, owner commission — "no more
@@ -431,6 +432,35 @@ module Site
                    folded.first)
       assert_equal %w[da dan], folded[2]["stored"]
       assert_equal %w[gkm], folded.last["stored"], "a stage claim is its own row"
+    end
+
+    # The census's passage headline and the gate's held-vs-searchable probe
+    # count the same thing: the fulltext indexer's membership predicate (a
+    # live passage of a live document). A still-flagged-live passage of a
+    # withdrawn document is not held, and a live document without a
+    # language code still is.
+    def test_census_passages_count_the_held_vs_searchable_predicate
+      catalog = Nabu::Store.connect("sqlite::memory:")
+      Nabu::Store.migrate!(catalog)
+      src = catalog[:sources].insert(slug: "s", name: "S", adapter_class: "X", license_class: "open")
+      lat = catalog[:documents].insert(source_id: src, urn: "u1", content_sha256: "x", language: "lat")
+      bare = catalog[:documents].insert(source_id: src, urn: "u2", content_sha256: "x")
+      gone = catalog[:documents].insert(source_id: src, urn: "u3", content_sha256: "x", language: "lat",
+                                        withdrawn: true)
+      seq = 0
+      [[lat, false], [lat, false], [lat, true], [bare, false], [gone, false], [gone, false]].each do |doc, out|
+        seq += 1
+        catalog[:passages].insert(document_id: doc, urn: "p#{seq}", sequence: seq, language: "lat", text: "t",
+                                  text_normalized: "t", revision: 1, withdrawn: out, annotations_json: "{}",
+                                  content_sha_raw: "x")
+      end
+      by_code, live = Nabu::Ops::SiteData.passage_census(catalog)
+      assert_equal 3, live, "two live passages of a live document + one of a code-less document"
+      assert_equal [{ language: "lat", passages: 2 }], by_code
+      Nabu::Store::SourceAggregates.backfill!(catalog: catalog)
+      assert_equal Nabu::Ops::AcquisitionProbe.held_counts(catalog)[:live], live
+    ensure
+      catalog&.disconnect
     end
 
     def test_sources_data_carries_every_key_the_pages_cite
