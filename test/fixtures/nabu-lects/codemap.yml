@@ -620,3 +620,9 @@ map:
   tl-old:      tl:old    # Old Tagalog
   tl-cls:      tl:cls    # Classical Tagalog
   dv-old:      dv:old    # Old Dhivehi
+  # 2026-12-26: Wiktionary's Old South Arabian LANGUAGE code (Module:
+  # languages/data/exceptional, family sem-osa) names the whole Sayhadic
+  # group without separating Sabaic, Minaic, Qatabanic and Hadramitic, so
+  # it claims the family node, not Sabaic. Gaulish (cel-gau) and Ammonite
+  # (sem-amm) are anchors of their own and map by identity.
+  sem-srb:     sem-osa

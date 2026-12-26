@@ -543,6 +543,39 @@ anchors:
   osp:
     name: Old Spanish
     parent: roa
+
+  mxi:
+    name: Mozarabic
+    parent: roa
+    glottocode: moza1249
+    band: [900, 1300]
+    band_note: "the record, approximate: from the first Romance words
+                cited in Andalusi Arabic sources of the 10th c. to the
+                language's disappearance after the Christian conquests
+                of Toledo (1085), Córdoba (1236) and Seville (1248),
+                which absorbed or displaced its speakers"
+    note: "ISO 639-3 mxi (extinct, historical); Wiktionary mxi. The
+           Romance vernacular of al-Andalus — Andalusi Romance in
+           Corriente's term, the name 'Mozarabic' being the
+           Christian-community label of the older literature. Glottolog
+           files it in Unshifted Western Romance (unsh1234) beside
+           Aragonese; no Ibero-Romance node carries an established
+           code, so it parents on roa, the osp practice. Never written
+           in a standard of its own: attested only through other
+           languages' scripts — the Romance final strophes (kharjas)
+           of Arabic and Hebrew muwashshaḥāt of the 11th–12th c., in
+           Arabic or Hebrew letters without vowels; Romance plant and
+           drug names in Andalusi botanical works (the anonymous
+           ʿUmdat al-ṭabīb, 11th–12th c.) and the Leiden glossary;
+           Romance loans in Andalusi Arabic and place names. Its
+           reading is therefore a reconstruction from consonantal
+           spellings. References: Menéndez Pidal, Orígenes del
+           español (1926); Galmés de Fuentes, Dialectología mozárabe
+           (1983); Corriente, Árabe andalusí y lenguas romances
+           (1992); Zwartjes, Love Songs from al-Andalus (1997).
+           Consumer: 75 Mozarabic Wiktionary entries for a dictionary
+           shelf (counted 2026-12-26)"
+
   lad:
     name: Ladino
     parent: osp
@@ -829,11 +862,42 @@ anchors:
            node with Greek (grae1234); that joint node carries no ISO
            639-5 or Wiktionary code, and anchors require one, so xpg
            rides as ine's child with the hypothesis stated (the hlu/xlu
-           no-code-for-the-joint-node discipline). Deliberately
-           stage-less: the consuming treebank (UD_Phrygian-KUL, 203
-           sentences) does not mark the phase per sentence — the two
-           phases are a future mint for a consumer that distinguishes
-           them (the hit precedent)"
+           no-code-for-the-joint-node discipline). The ladder (minted
+           2026-12-26 under the whole-ladder rule) follows
+           Obrador-Cursach, The Phrygian Language (2020): Old, Middle
+           and New Phrygian, with the gaps of the record between them.
+           The consuming treebank (UD_Phrygian-KUL, 203 sentences) does
+           not mark the phase per sentence and stays on the bare
+           anchor; 117 Phrygian Wiktionary entries (counted 2026-12-26)
+           likewise. Corpus editions: Brixhe & Lejeune, Corpus des
+           inscriptions paléo-phrygiennes (1984); Obrador-Cursach's
+           Neo-Phrygian corpus"
+    stages:
+      old: {name: Old Phrygian, band: [-800, -330], ord: 10,
+            band_note: "Obrador-Cursach's span: the earliest Gordion
+                        graffiti and the Midas City monuments of the
+                        8th c. BCE to Alexander's conquest of Phrygia;
+                        the end-dates of the latest texts are debated",
+            note: "some 400 inscriptions, mostly short, in the Old
+                   Phrygian alphabet (a close relative of the early
+                   Greek alphabets): rock-cut façades of the Phrygian
+                   Highlands, Gordion graffiti, dedications and
+                   epitaphs from Daskyleion to Tyana"}
+      mid: {name: Middle Phrygian, band: [-330, -100], ord: 20,
+            band_note: "the Hellenistic gap, approximate; the stage
+                        rests on very few texts",
+            note: "the Hellenistic-period Phrygian in Greek letters that
+                   Obrador-Cursach sets apart: the Dokimeion inscription
+                   (W-11, late 4th–early 3rd c. BCE) and perhaps three
+                   Gordion graffiti (4th–2nd c. BCE). A thin and
+                   debated rung — other handbooks pass straight from Old
+                   to New Phrygian"}
+      neo: {name: New Phrygian, band: [50, 300], ord: 30,
+            band_note: "the Roman imperial record: 1st–3rd c. CE",
+            note: "some 120 inscriptions in the Greek alphabet, nearly
+                   all curse formulae appended to Greek epitaphs in
+                   central Anatolia; many known only from early
+                   travellers' copies (Ramsay, Calder)"}
 
   ecy:
     name: Eteocypriot
@@ -2196,8 +2260,12 @@ anchors:
            Semitic (Akkadian, Eblaite) against West Semitic (Central
            Semitic — Arabic and Northwest Semitic: Ugaritic, Canaanite,
            Aramaic — beside Ethiopian and Modern South Arabian; the
-           place of Ancient South Arabian disputed). West Semitic and
-           Central Semitic carry no standard codes and stay prose"
+           place of Ancient South Arabian disputed). Wiktionary codes
+           the intermediate nodes (sem-wes West Semitic, sem-cen Central
+           Semitic, sem-nwe Northwest Semitic); the registry mints only
+           the two groups its consumers name — sem-can Canaanite and
+           sem-osa Old South Arabian, minted 2026-12-26 — and hangs them
+           on sem directly, the intermediate levels staying prose"
     stages:
       pro: {name: Proto-Semitic, mode: reconstructed, ord: 5,
             wikt: sem-pro,
@@ -2365,9 +2433,31 @@ anchors:
     name: Classical Mandaic
     parent: arc
 
+  sem-can:
+    name: Canaanite
+    kind: family
+    parent: sem
+    glottocode: cana1267
+    note: "Wiktionary family sem-can (Wikidata Q747547; parent
+           sem-nwe); Glottolog cana1267 under Northwest Semitic. No ISO
+           639-5 code. The Iron Age languages of the southern Levant
+           sharing the Canaanite shift (Proto-Semitic *ā > ō) and the
+           other innovations Garr (Dialect Geography of Syria-Palestine,
+           1985) maps against Aramaic: Phoenician (with its western
+           continuation Punic), Hebrew, Moabite, Ammonite and Edomite;
+           the 14th-c. BCE glosses of the Amarna letters are its
+           earliest trace (qca, the mixed scribal language, stays on
+           sem). Ugaritic is not Canaanite on the standard reading
+           (Huehnergard; Pardee) and stays on sem; the Deir ʿAlla
+           language's place is disputed and stays on sem (qda).
+           Northwest Semitic carries only a Wiktionary family code the
+           registry does not mint, so the node hangs on sem directly.
+           Minted 2026-12-26 for a Wiktionary Ammonite shelf; phn, hbo
+           and obm re-parented onto it from sem the same day"
+
   hbo:
     name: Biblical Hebrew
-    parent: sem
+    parent: sem-can
     stages:
       epi: {name: Epigraphic Hebrew, band: [-1000, -586], ord: 10,
             band_note: "the Iron Age II inscriptional corpus — Gezer, Samaria,
@@ -2413,7 +2503,7 @@ anchors:
   obm:
     name: Moabite
     glottocode: moab1234
-    parent: sem
+    parent: sem-can
     note: "Canaanite, Northwest Semitic — the language of the Mesha Stele
            (c. 850–830 BCE, Dibon/Dhiban) plus a handful of seals and
            fragments; effectively a single-monument language. Within
@@ -2423,6 +2513,31 @@ anchors:
            script. Corpus: extrabiblical's mesa book (the stele's 39 lines).
            'obm' is the ISO 639-3 code"
     # no stages — one monument does not stage
+
+  sem-amm:
+    name: Ammonite
+    parent: sem-can
+    band: [-850, -550]
+    band_note: "the epigraphic record, approximate: from the Amman
+                Citadel inscription (9th c. BCE) to the Tell Siran
+                bottle and the Heshbon ostraca (7th–6th c. BCE), before
+                Aramaic replaced it in the Persian period"
+    note: "Wiktionary sem-amm (Wikidata Q279181, family sem-can); no
+           ISO 639-3 code (the Wiktionary code is the anchor, the
+           roa-opt practice). The Canaanite language of the kingdom of
+           Ammon east of the Jordan, around Rabbat-Ammon (Amman):
+           some short monumental texts (the Amman Citadel inscription,
+           the Tell Siran bronze bottle naming three kings), ostraca
+           (Heshbon, Tell el-Mazar) and some two hundred seals, in a
+           local development of the Aramaic-influenced Phoenician
+           script. Closest to Hebrew and Moabite, with Aramaic
+           features; whether it is a language or a Canaanite dialect
+           is argued, and the inventory is small enough that its
+           grammar is only partly known. Corpus edition: Aufrecht, A
+           Corpus of Ammonite Inscriptions (1989; 2nd ed. 2019).
+           Consumer: 10 Ammonite Wiktionary entries for a dictionary
+           shelf (counted 2026-12-26)"
+    # no stages — the small record does not stage
 
   qda:
     name: Deir ʿAlla
@@ -2478,14 +2593,37 @@ anchors:
             note: "the oasis tradition of Taymāʾ, ~6th c. BCE (482
                    OCIANA records)"}
 
-  # Ancient South Arabian (Sayhadic) — bare anchors with parent sem:
-  # the Sayhadic group carries no ISO 639-5 or established Wiktionary
-  # family code, so the pair rides without a family node (the
-  # Aramaic-fan discipline). Minted for OCIANA's minor-script records.
+  # Ancient South Arabian (Sayhadic). Minted for OCIANA's minor-script
+  # records as bare anchors on sem; the family node sem-osa joined
+  # 2026-12-26 (Wiktionary's family code) and xsa/inm moved onto it.
+  sem-osa:
+    name: Old South Arabian
+    kind: family
+    parent: sem
+    glottocode: sayh1236
+    note: "Wiktionary family sem-osa (Wikidata Q35025; parent sem-cen);
+           Glottolog sayh1236 Sayhadic, under Central Semitic. No ISO
+           639-5 code. The epigraphic languages of the pre-Islamic
+           Yemeni kingdoms, written in the South Arabian musnad
+           alphabet (Sarb) from the early 1st millennium BCE to the
+           6th c. CE: Sabaic (xsa), Minaic (inm), Qatabanic (xqt) and
+           Hadramitic (xhd). Its place in Semitic is disputed — South
+           Semitic with Ethiopian and Modern South Arabian on the older
+           reading, Central Semitic on Huehnergard's and Glottolog's
+           (the sem note) — so it hangs on sem directly. Wiktionary
+           also carries a single LANGUAGE code for the group, sem-srb
+           'Old South Arabian', under which its entries do not separate
+           the four languages; the codemap maps sem-srb here. Qatabanic
+           and Hadramitic stay unminted until a consumer names them.
+           References: Beeston, Sabaic Grammar (1984); Stein, in
+           Weninger (ed.), The Semitic Languages (2011); the DASI
+           corpus (Pisa). Consumer: 127 Old South Arabian Wiktionary
+           entries (counted 2026-12-26)"
+
   xsa:
     name: Sabaic
     glottocode: saba1279
-    parent: sem
+    parent: sem-osa
     note: "Sabaean — the principal Ancient South Arabian (Sayhadic)
            language, the Sabaʾ kingdom's epigraphic record, ~1st
            millennium BCE to the 6th c. CE. Corpus toehold: 1 OCIANA
@@ -2494,7 +2632,7 @@ anchors:
   inm:
     name: Minaic
     glottocode: mina1279
-    parent: sem
+    parent: sem-osa
     note: "Madhabic — the Ancient South Arabian (Sayhadic) language of
            the Maʿīn oasis polity and its trading colonies (incl.
            Dadān), ~8th–1st c. BCE. Corpus toehold: 8 OCIANA records
@@ -3061,6 +3199,33 @@ anchors:
            garbs); a joint Luwic node below ine-ana carries no established
            code, so the pair rides as siblings"
 
+  xld:
+    name: Lydian
+    parent: ine-ana
+    glottocode: lydi1241
+    band: [-700, -200]
+    band_note: "the epigraphic record, approximate: from the earliest
+                inscriptions and coin legends of the 7th c. BCE (some
+                graffiti may reach the late 8th) to the last
+                inscriptions of the 3rd c. BCE, when Greek had
+                replaced it at Sardis"
+    note: "ISO 639-3 xld; Wiktionary xld. First-millennium Anatolian,
+           the language of the kingdom of Lydia and its capital
+           Sardis. Its place within Anatolian is debated: it shares
+           neither Luwic's nor Hittite's defining innovations, and is
+           variously set as its own branch or beside Palaic and the
+           Luwic languages (Glottolog: Luvo-Lydian, luvo1234); no such
+           node carries an established code, so it parents on ine-ana
+           directly, the xlc/xcr practice. Some 120 inscriptions in its
+           own Greek-related alphabet — funerary and dedicatory texts,
+           a handful of poetic texts, graffiti and coin legends,
+           mostly from Sardis; the Lydian–Aramaic bilingual (394 BCE)
+           gave the first foothold. References: Gusmani, Lydisches
+           Wörterbuch (1964, Ergänzungsband 1980–86); Melchert, in
+           Woodard (ed.), Ancient Languages of Asia Minor (2008); the
+           eDiAna dictionary. Consumer: 51 Lydian Wiktionary entries
+           for a dictionary shelf (counted 2026-12-26)"
+
   xlc:
     name: Lycian
     parent: ine-ana
@@ -3123,7 +3288,16 @@ anchors:
 
   san:
     name: Sanskrit
-    parent: iir:pro
+    parent: inc:pro
+    note: "Old Indo-Aryan: Vedic Sanskrit is the oldest attested
+           Indo-Aryan, and the descent edge runs to Proto-Indo-Aryan
+           (inc:pro, Wiktionary inc-pro), the most-specific ancestor on
+           record — corrected 2026-12-26 from iir:pro, minted before
+           the Indo-Aryan node and skipping its common ancestor (the
+           correction made for the Iranian members on 2026-12-25).
+           The Middle Indo-Aryan pli and pra descend from san as
+           before; the Mitanni Indo-Aryan words of the Near Eastern
+           record stay prose"
     stages:
       ved: {name: Vedic Sanskrit,     ord: 10, note: "IANA variant precedent: sa-vaidika"}
       epi: {name: Epic Sanskrit,      ord: 20, note: "IANA variant precedent: sa-itihasa"}
@@ -5329,14 +5503,49 @@ anchors:
   # parent edges only where textbook-settled and the family node exists
   # (the Aramaic-fan discipline for everything else).
 
+  cel-gau:
+    name: Gaulish
+    parent: cel
+    band: [-300, 500]
+    band_note: "the written record, approximate: from the first
+                Gallo-Greek inscriptions of the 3rd c. BCE (Cisalpine
+                texts in the Lugano alphabet reach the 2nd) to the last
+                Latin-letter texts and the 'Gallice' notices of late
+                antiquity; the end of speech is undated"
+    note: "Wiktionary cel-gau (Wikidata Q29977), the Continental Celtic
+           language of Gaul and northern Italy. No ISO 639-3 code
+           covers the whole: ISO splits it into Transalpine (xtg) and
+           Cisalpine (xcg) Gaulish, and Wiktionary carries both as
+           etymology-only varieties of cel-gau. Minted as their common
+           node so a source that does not separate them (Wiktionary's
+           Gaulish entries) claims Gaulish, not Transalpine Gaulish;
+           xtg and xcg hang from it. Glottolog keeps no Gaulish node:
+           it files Transalpine Gaulish under Continental Transalpine
+           Celtic and Cisalpine Gaulish with Lepontic under Cisalpine
+           Celtic — the handbooks (Lambert, La langue gauloise, 2nd ed.
+           2003; Eska, in Woodard 2008) treat one language in two
+           epigraphic provinces, which the registry follows; Lepontic
+           (xlp), debated as early Cisalpine Gaulish, stays on cel.
+           Some 800 inscriptions in Greek, Latin and North Italic
+           letters — the Larzac and Chamalières lead tablets, the
+           Coligny calendar, the La Graufesenque potters' accounts —
+           beside names and glosses in Greek and Latin authors.
+           Dictionary: Delamarre, Dictionnaire de la langue gauloise
+           (3rd ed. 2018). Consumer: 184 Gaulish Wiktionary entries for
+           a dictionary shelf (counted 2026-12-26)"
+
   xtg:
     name: Transalpine Gaulish
-    parent: cel
-    note: "the RIIG corpus language; Greek- and Latin-script inscriptions"
+    parent: cel-gau
+    note: "the RIIG corpus language; Greek- and Latin-script
+           inscriptions. Re-parented from cel onto cel-gau 2026-12-26"
 
   xcg:
     name: Cisalpine Gaulish
-    parent: cel
+    parent: cel-gau
+    note: "the Gaulish of northern Italy, in the Lugano alphabet and in
+           Latin letters (the Vercelli and Todi bilinguals).
+           Re-parented from cel onto cel-gau 2026-12-26"
 
   xce:
     name: Celtiberian
@@ -5715,7 +5924,7 @@ anchors:
 
   phn:
     name: Phoenician
-    parent: sem
+    parent: sem-can
     glottocode: phoe1239
     band: [-1050, 0]
     band_note: "the homeland and eastern record, approximate — from the
@@ -5730,8 +5939,8 @@ anchors:
            spread gave Greek, Aramaic and the Old Italic scripts their
            letters. Glottolog files it under Phoenician-Punic
            (phoe1238) beside Punic, within Ugaritic-Canaanite; the
-           registry claims the sem edge and keeps the Canaanite
-           grouping as prose. The eastern dialects — Byblian, the
+           registry's edge is the Canaanite node sem-can (re-parented
+           from sem 2026-12-26). The eastern dialects — Byblian, the
            Tyro-Sidonian standard, Cypriot Phoenician — are dialect
            divisions of one period, not stages. Its western
            continuation is Punic (xpu), the Phoenician of Carthage and
@@ -7502,6 +7711,31 @@ anchors:
                    Konbaung orthographies and the colonial-era
                    dictionaries (Judson 1852), and the modern literary
                    and colloquial registers"}
+
+  xzh:
+    name: Zhang-Zhung
+    parent: tbq
+    glottocode: zhan1239
+    band: [700, 1000]
+    band_note: "the manuscript record, approximate: the Old Zhang-Zhung
+                fragments among the Dunhuang manuscripts (8th–10th c.);
+                the kingdom fell to the Tibetan empire in the 7th c.,
+                and the language's extinction is undated"
+    note: "ISO 639-3 xzh; Glottolog zhan1239 (extinct). The language of
+           the Zhang-zhung kingdom of western Tibet. Tibeto-Burman,
+           with West Himalayish affinities (Kinnauri, Darma; Glottolog
+           files it within West Himalayish), so the edge states only
+           tbq, the txg/pyx practice. Two bodies of evidence: the Old
+           Zhang-Zhung manuscripts from Dunhuang (IOL Tib J 755,
+           Pelliot tibétain 1251), deciphered only in part (Takeuchi &
+           Nishida 2009), and the Zhang-Zhung words and phrases
+           transmitted in the Bon canon, chiefly the bilingual mDzod
+           phug, whose relation to the older language is debated.
+           References: Nagano & LaPolla (eds), New Research on
+           Zhangzhung and Related Himalayan Languages (2001); Martin,
+           Zhangzhung Dictionary (2010); Hummel, On Zhang-zhung
+           (2000). No consumer yet holds Zhang-Zhung text; minted as a
+           pre-Tibetan language of the Tibetan plateau beside otb"
 
   txg:
     name: Tangut
