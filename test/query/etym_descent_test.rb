@@ -155,6 +155,28 @@ module Query
       assert_equal root[:id], opened[:expanded]
     end
 
+    # The word asked keeps its OWN descendants drawn past the sisters' cap
+    # (up to DESCENDANTS), counted first, then by language name.
+    def test_the_asked_words_own_descendants_are_drawn_past_the_sisters_cap
+      tree = descent("*ph₂tḗr")
+      root = node(tree, "*ph₂tḗr")
+      assert root[:query]
+      drawn = tree[:nodes].select { |n| n[:parent] == root[:id] }
+      assert_equal 8, drawn.size, "all eight listed descendants, above the cap of #{Nabu::Query::EtymDescent::SISTERS}"
+      assert_equal 0, root[:children_hidden]
+      names = drawn.map { |n| (n[:language_name] || n[:language]).downcase }
+      assert_equal names.sort, names, "uncounted descendants follow in language-name order"
+    end
+
+    # The asked word's own descendants are read even when another shelf
+    # already names the word as an entry (a comparanda article on pater).
+    def test_the_asked_words_descendants_are_read_when_it_is_already_an_entry
+      entry(dictionary(source("lexica", "attribution"), "lewis-short", "lat"), "pater", "father",
+            [["lat", "pater", false, "cognate"], ["grc", "πατήρ", false, "cognate"]])
+      tree = descent("pater", lang: "lat")
+      assert_equal node(tree, "pater")[:id], node(tree, "pere")[:parent]
+    end
+
     # A loan shelf names the DONOR: Latin pater is the donor of the
     # Japanese loan, which is drawn as a loan out of pater — never as
     # pater's ancestor, never on the line. A cognate class states kinship

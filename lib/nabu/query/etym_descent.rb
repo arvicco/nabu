@@ -48,7 +48,9 @@ module Nabu
     # and under Proto-West Germanic hangs under the nearer one. The walked
     # line runs from the queried word up its parents to the root. Each node
     # on the line shows its other children (the sisters) up to SISTERS, the
-    # most attested first, and the rest as a count; +expand+ (a node id)
+    # most attested first, and the rest as a count; the word asked shows
+    # its own descendants up to DESCENDANTS (counted first, then by
+    # language name); +expand+ (a node id)
     # opens one node's list to EXPANDED. Every other node is counted, never
     # drawn. A walk that cannot reach the line (an entry joining none of its
     # nodes) is listed under other_entries, to draw from instead (+entry+).
@@ -73,6 +75,11 @@ module Nabu
       EXPANDED = 60
       # const: the queried word's own entries read for its descendants.
       OWN_ENTRIES = 2
+      # const: the asked word's OWN descendants drawn before the count — a
+      # reader asking for Latin pater sees French père and Spanish padre
+      # without opening anything; the sisters of its ancestors stay at
+      # SISTERS.
+      DESCENDANTS = 24
       # const: the climb's guard against a cycle in stated edges.
       MAX_DEPTH = 40
 
@@ -102,6 +109,7 @@ module Nabu
         @nodes = {}
         @edges = []
         @parents = @depths = @tree_edges = @children = nil
+        @entered = Set.new
         primary = (entry && results.find { |result| result.urn == entry }) || rank(results).first
         # A reconstruction typed directly is the word asked: the walk's own
         # order (the form as typed first) stands.
@@ -165,6 +173,7 @@ module Nabu
       def add_entry(result, depth = 0)
         return if depth > MAX_DEPTH || @excluded.include?(result.license_class)
 
+        @entered << result.urn
         node = entry_node(result)
         if result.matched_reflex
           matched = result.matched_reflex
@@ -306,9 +315,11 @@ module Nabu
       # descendants (Latin vinum's loans into Germanic, read from the
       # Latin entry) — the line continues below the word asked.
       def own_descendants(query)
-        return if query.language.nil? || query.entry
+        return if query.language.nil?
 
         own_entries(query).each do |row|
+          next if @entered.include?(row[:urn])
+
           query.entry ||= row[:urn]
           query.gloss ||= row[:gloss]
           query.dictionary ||= { slug: row[:slug], title: row[:title], license_class: row[:license_class] }
@@ -389,6 +400,22 @@ module Nabu
         end
       end
 
+      # The asked word's descendants: the best-attested languages in the
+      # library first (passage counts), then by language name and form.
+      def descendant_order(id)
+        node = @nodes.fetch(id)
+        [-(node.attested_count || 0), -(node.silver_count || 0),
+         (display_name(node.language) || node.language || node.lang_code).to_s.downcase, node.form.to_s]
+      end
+
+      # The language's name as a node shows it (a stage code by its stage).
+      def display_name(language)
+        @display_names ||= {}
+        return @display_names[language] if @display_names.key?(language)
+
+        @display_names[language] = lect_fields(language)[:language_name]
+      end
+
       def sister_order(id)
         node = @nodes.fetch(id)
         [-(node.attested_count || 0), -(node.silver_count || 0), node.entry ? 0 : 1, node.order]
@@ -412,8 +439,13 @@ module Nabu
         hidden = {}
         line.each do |id|
           own = children[id]
-          cap = id == expand ? EXPANDED : SISTERS
-          sisters = (own - line).sort_by { |child| sister_order(child) }
+          own_line = id == query.id
+          cap = if id == expand then EXPANDED
+                elsif own_line then DESCENDANTS
+                else SISTERS
+                end
+          order = own_line ? method(:descendant_order) : method(:sister_order)
+          sisters = (own - line).sort_by { |child| order.call(child) }
           shown.concat(drawn_sisters(sisters, cap))
           hidden[id] = [sisters.size - cap, 0].max
         end
