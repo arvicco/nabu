@@ -181,7 +181,7 @@ frequency claim rests on a count rather than on a page of hits:
 
 ```
 $ bin/nabu search manibus --lang lat --count
-242978 passages match (every match counted under the filters)
+245226 passages match (every match counted under the filters)
 ```
 
 **Copies folded** (`search QUERY --by-work`) gives one hit per passage
@@ -670,7 +670,16 @@ the other.
 
 ```
 $ bin/nabu parallels urn:nabu:sblgnt:matt:4.4
+parallels of urn:nabu:sblgnt:matt:4.4 — ΚΑΤΑ ΜΑΘΘΑΙΟΝ
+  also held in 16: urn:cts:greekLit:tlg0031.tlg001.cllg-grc1:4.4, … and 13 more (--long)
+urn:cts:greekLit:tlg0527.tlg005.1st1K-grc1:8.3 [grc]  score 0.20 · 9 grams · composed earlier
+  ουκ επ αρτω μονω ζησεται ο ανθρωποσ αλλ επι παντι ρηματι
+  εκπορευομενω δια στοματοσ θεου
+…
 ```
+
+(live run of 26 December 2026) — the first hit is Deuteronomy 8:3 in
+the Septuagint, the verse Jesus quotes, then Philo and the fathers.
 
 At corpus scale the same engine runs as a **batch producer**
 (`parallels SCOPE --batch`): per-language tuning profiles
@@ -733,8 +742,9 @@ on the [axis pages]({{ '/axis/' | relative_url }}) — was run live
 against this library before it was written down; nothing is invented.
 
 - **“Who quotes the opening of the Iliad?”** — `nabu_parallels` on
-  Iliad 1.1 returns Galen, Aristotle's *Ars Rhetorica*, and Sextus
-  Empiricus (seven loci) sharing μῆνιν ἄειδε, each with the matched
+  Iliad 1.1 returns Galen, a spurious *Ars Rhetorica*, Sextus
+  Empiricus (seven loci) and Dio Chrysostom's Trojan oration sharing
+  μῆνιν ἄειδε, each with the matched
   phrase and a urn `nabu_show` opens in pristine text.
 - **“Show me MARK 2.3 in every witness.”** — `nabu_align` returns
   every witness that attests the verse at once: the Greek editions and
