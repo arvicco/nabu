@@ -237,6 +237,22 @@ files:
       full teiHeader kept (matchPattern "(\w+).(\w+)" over an xpath binding
       $1 alone; citeStructure one level, section); the edition div reduced
       to the sigla section and sections 1-2.
+  - path: choice/data/phi0914/phi001/phi0914.phi001.perseus-lat2.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0914/phi001/phi0914.phi001.perseus-lat2.xml
+    whole: false
+    trim: >-
+      Livy, Ab urbe condita, trimmed from the local canonical snapshot
+      2026-12-26: full teiHeader kept; the edition div reduced to sections
+      1.1.1, 1.8.2, 1.8.3, 4.17.1, 21.1.1 and 22.2.1 (sic/corr choices in
+      both orders, one inside del); blank lines squeezed. Under choice/ so
+      the main latinLit discover is untouched.
+  - path: choice/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml
+    whole: false
+    trim: >-
+      Vergil, Aeneid, trimmed from the local canonical snapshot 2026-12-26:
+      full teiHeader kept; book 2 reduced to lines 195-198 (an orig/reg
+      choice), book 12 to lines 210-212 (a sic/corr choice).
   - path: versions/latinLit/data/phi0914/__cts__.xml
     url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0914/__cts__.xml
     whole: true

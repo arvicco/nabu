@@ -120,6 +120,27 @@ discover is untouched:
   `…/tei:div/tei:div[@n='$1']`; the header's citeStructure agrees with
   the xpath (one level, section). The sigla div (`n="sigla"`) and
   sections 1-2 kept.
+## Two-reading samples (`choice/`)
+
+Two trimmed real latinLit editions whose `<choice>` elements hold two
+readings of one place, under `choice/` so the main latinLit discover is
+untouched. Cut 2026-12-26 from the local canonical snapshot
+(`canonical/perseus-latin/`), header kept whole, no `__cts__.xml` (the
+parser test passes the urn):
+
+- `choice/data/phi0914/phi001/phi0914.phi001.perseus-lat2.xml` — Livy,
+  Ab urbe condita (Weissenborn–Müller). The transcription keeps the
+  print's misreadings as `<sic>` beside the editor's `<corr>` (3,853
+  choices in the whole file). Sections kept: 1.1.1 (no choice), 1.8.2
+  and 1.8.3 (`<sic>` before `<corr>`), 4.17.1 (a choice inside `<del>`),
+  21.1.1 (two choices: "Uarthagmienses"/"Carthaginienses",
+  "nomano"/"Romano") and 22.2.1 (the file's one `<corr>` written before
+  its `<sic>`); every other division removed, blank lines squeezed.
+- `choice/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml` — Vergil,
+  Aeneid: 2.195–198 (`<orig>Larissaeus</orig><reg>Larisaeus</reg>`) and
+  12.210–212 (`<sic>gesture</sic> <corr>gestare</corr>`) kept; the other
+  lines and books removed.
+
 ## Edition-coverage samples (`versions/`)
 
 Trimmed real files for the rule that decides which editions of one work
