@@ -38,6 +38,13 @@ module Nabu
     #   verbatim, the work-level prefix and dot-joined citation are derived
     #   for query-time resolution. URN-less and non-CTS bibls ("Dig. 33.6.9")
     #   mint no row — their display text still reads in the body.
+    # - senses: one DictionarySense per <sense>, in entry order. LSJ and
+    #   Lewis & Short write their senses as FLAT siblings carrying @level
+    #   (λόγος: I at level 2, 1 at 3, b at 4); the path ("I.1.b") is rebuilt
+    #   from the levels, and nesting depth stands in where @level is absent.
+    #   The gloss is the sense's opening words, up to its first quotation,
+    #   citation or parenthesis (SENSE_GLOSS_MAX characters at most). Each
+    #   citation names the sense it stands in (nil before the first sense).
     # - crossrefs (P123-1): one DictionaryCrossref per <xr>/<ref> pointer
     #   (kind from the <lbl>, target decoded and folded like @key) — see
     #   XR_KINDS for the census.
@@ -52,6 +59,15 @@ module Nabu
       # abbreviations (italic runs ending in "." — "gen. plur."). Best-effort:
       # nil is honest (see #gloss).
       GLOSS_XPATH = %(.//tr[not(ancestor::cit)] | .//hi[@rend="ital"][not(ancestor::cit)])
+
+      # A sense's gloss is its opening words: the walk stops at the first of
+      # these elements (the quotations and references that follow a gloss),
+      # the text is cut at the first parenthesis, semicolon or colon, and
+      # capped at a word boundary.
+      SENSE_GLOSS_STOP = %w[cit bibl quote sense].freeze
+      SENSE_GLOSS_CUT = /[(;:]/
+      # const: a display cap (one line of a sense outline), not a census
+      SENSE_GLOSS_MAX = 80
 
       # P123-1: LSJ's <xr><lbl>v.</lbl> <ref>mu=qos</ref></xr> pointers —
       # the label names the relation, the ref the headword (betacode).
@@ -211,16 +227,68 @@ module Nabu
 
         entry_id = elem["id"] || key
         etym_crossrefs, etym_reflexes = etym_edges(elem, mode: etym, language: language)
+        sense_nodes = elem.xpath(".//sense").to_a
         Nabu::DictionaryEntry.new(
           entry_id: entry_id, key_raw: key, language: language,
           headword: headword(elem, key, betacode: betacode, key_betacode: key_betacode),
           headword_folded: fold_key(key, language: language, betacode: key_betacode),
           gloss: gloss(elem),
           body: body(elem, betacode: betacode),
-          citations: citations(elem),
+          citations: citations(elem, sense_nodes: sense_nodes),
+          senses: senses(sense_nodes, betacode: betacode),
           crossrefs: crossrefs(elem, language: language, betacode: betacode, etym_xr: etym == :xr) + etym_crossrefs,
           reflexes: etym_reflexes
         )
+      end
+
+      # -- senses (class note) --------------------------------------------------------
+
+      def senses(nodes, betacode:)
+        stack = [] # [[level, label], …] down to the current sense
+        nodes.map do |node|
+          level = sense_level(node)
+          stack.pop while stack.any? && stack.last.first >= level
+          label = node["n"].to_s.strip
+          label = nil if label.empty?
+          stack << [level, label || "·"]
+          Nabu::DictionarySense.new(label: label, path: stack.map(&:last).join("."), level: level,
+                                    gloss: sense_gloss(node, betacode: betacode))
+        end
+      end
+
+      def sense_level(node)
+        level = node["level"].to_s
+        level.match?(/\A\d+\z/) && level.to_i.positive? ? level.to_i : node.ancestors("sense").size + 1
+      end
+
+      def sense_gloss(node, betacode:)
+        buffer = +""
+        catch(:gloss_end) { gloss_walk(node, buffer, greek: false, betacode: betacode) }
+        text = Nabu::Normalize.nfc(collapse(buffer).split(SENSE_GLOSS_CUT).first.to_s)
+        text = text.sub(/[\s,.;:—–-]+\z/, "").strip
+        text = first_tr(node) if text.empty?
+        return nil if text.nil? || text.empty?
+        return text if text.length <= SENSE_GLOSS_MAX
+
+        "#{text[0, SENSE_GLOSS_MAX].sub(/\s+\S*\z/, '')}…"
+      end
+
+      def gloss_walk(node, buffer, greek:, betacode:)
+        node.children.each do |child|
+          if child.text?
+            text = child.text
+            buffer << (betacode && greek ? Betacode.decode(text) : text)
+          elsif child.element?
+            throw :gloss_end if SENSE_GLOSS_STOP.include?(child.name)
+
+            gloss_walk(child, buffer, greek: greek || child["lang"] == "greek", betacode: betacode)
+          end
+        end
+      end
+
+      def first_tr(node)
+        tr = node.xpath("./tr | ./*[not(self::cit)]//tr").map { |n| collapse(n.text) }.find { |t| !t.empty? }
+        tr && Nabu::Normalize.nfc(tr)
       end
 
       # -- <etym> mining (class note) -------------------------------------------------
@@ -428,7 +496,8 @@ module Nabu
         label ? "\n#{label}. " : "\n"
       end
 
-      def citations(elem)
+      def citations(elem, sense_nodes: [])
+        index = sense_nodes.each_with_index.to_h { |node, i| [node.pointer_id, i] }
         elem.xpath(".//bibl[@n]").filter_map do |bibl|
           urn_raw = bibl["n"]
           next unless urn_raw.start_with?("urn:cts:")
@@ -437,8 +506,10 @@ module Nabu
           next if label.empty?
 
           cts_work, citation = cite_parts(urn_raw)
+          sense = bibl.ancestors("sense").first
           Nabu::DictionaryCitation.new(urn_raw: urn_raw, cts_work: cts_work,
-                                       citation: citation, label: Nabu::Normalize.nfc(label))
+                                       citation: citation, label: Nabu::Normalize.nfc(label),
+                                       sense: sense && index[sense.pointer_id])
         end
       end
 

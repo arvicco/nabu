@@ -55,6 +55,26 @@ class DictionaryLoaderTest < Minitest::Test
     assert_equal "1.1", iliad[:citation]
   end
 
+  def test_senses_persist_in_entry_order_and_citations_name_their_sense
+    load!
+    logos_id = @db[:dictionary_entries].where(entry_id: "n63772").get(:id)
+    senses = @db[:dictionary_senses].where(dictionary_entry_id: logos_id).order(:seq).all
+    assert_equal ["I", "I", 2, "computation, reckoning"], senses.first.values_at(:label, :path, :level, :gloss)
+    by_seq = senses.to_h { |row| [row[:seq], row[:path]] }
+    sense_of = lambda do |label|
+      by_seq[@db[:dictionary_citations].where(dictionary_entry_id: logos_id, label: label).get(:sense_seq)]
+    end
+    assert_equal "I.1", sense_of.call("Hdt. 3.142")
+    assert_equal "VI.a", sense_of.call("Il. 15.393")
+  end
+
+  def test_revision_replaces_senses_wholesale
+    load!
+    loader.load([modified_document], full: false)
+    entry_row_id = @db[:dictionary_entries].where(entry_id: "n67485").get(:id)
+    assert_equal 0, @db[:dictionary_senses].where(dictionary_entry_id: entry_row_id).count
+  end
+
   def test_loading_twice_is_idempotent
     load!
     before = snapshot

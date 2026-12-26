@@ -18,13 +18,39 @@ module Nabu
   # - +citation+: the dot-joined citation suffix ("1.1"), nil for bare work
   #   references.
   # - +label+: the human-readable citation text.
-  DictionaryCitation = Data.define(:urn_raw, :cts_work, :citation, :label) do
-    def initialize(urn_raw:, cts_work:, citation:, label:)
+  # - +sense+: the index into the owning entry's +senses+ of the sense the
+  #   citation stands in; nil when the parser reads no sense structure or
+  #   the citation stands before the first sense.
+  DictionaryCitation = Data.define(:urn_raw, :cts_work, :citation, :label, :sense) do
+    def initialize(urn_raw:, cts_work:, citation:, label:, sense: nil)
+      unless sense.nil? || (sense.is_a?(Integer) && !sense.negative?)
+        raise ValidationError, "sense must be a non-negative Integer index or nil"
+      end
+
       super(
         urn_raw: Model::Validation.present_string!(urn_raw, field: "urn_raw"),
         cts_work: cts_work.nil? ? nil : Model::Validation.present_string!(cts_work, field: "cts_work"),
         citation: citation.nil? ? nil : Model::Validation.present_string!(citation, field: "citation"),
-        label: Model::Validation.present_string!(label, field: "label")
+        label: Model::Validation.present_string!(label, field: "label"),
+        sense: sense
+      )
+    end
+  end
+
+  # One numbered sense of a dictionary entry, in the entry's own order: the
+  # numeral upstream prints (+label+ — "VI", "a"; nil for an unnumbered
+  # sense), its +path+ down the sense tree ("VI.a"), its depth (+level+,
+  # upstream's own level where it gives one) and a short +gloss+ — the
+  # sense's opening words (nil when it opens with none).
+  DictionarySense = Data.define(:label, :path, :level, :gloss) do
+    def initialize(label:, path:, level:, gloss: nil)
+      raise ValidationError, "level must be a positive Integer" unless level.is_a?(Integer) && level.positive?
+
+      super(
+        label: label.nil? ? nil : Model::Validation.present_string!(label, field: "label"),
+        path: Model::Validation.present_string!(path, field: "path"),
+        level: level,
+        gloss: gloss.nil? ? nil : Model::Validation.nfc_text!(gloss, field: "gloss")
       )
     end
   end
@@ -171,6 +197,8 @@ module Nabu
   # - +body+: the whole entry as structured plain text (sense labels on their
   #   own lines), Greek decoded, NFC.
   # - +citations+: DictionaryCitation values in entry order.
+  # - +senses+: DictionarySense values in entry order — [] where the parser
+  #   reads no sense structure; a citation's +sense+ indexes this list.
   # - +reflexes+: DictionaryReflex values in descendants-tree depth-first
   #   order (P14-1) — empty for every non-reconstruction shelf.
   # - +crossrefs+: DictionaryCrossref values in entry order (P123-1) —
@@ -193,9 +221,9 @@ module Nabu
   # exemption never widens to the lookup key.
   DictionaryEntry = Data.define(:entry_id, :key_raw, :language, :headword,
                                 :headword_folded, :gloss, :body, :citations, :reflexes, :crossrefs,
-                                :annotations) do
+                                :annotations, :senses) do
     def initialize(entry_id:, key_raw:, language:, headword:, headword_folded:, body:,
-                   gloss: nil, citations: [], reflexes: [], crossrefs: [], annotations: {})
+                   gloss: nil, citations: [], reflexes: [], crossrefs: [], annotations: {}, senses: [])
       unless citations.is_a?(Array) && citations.all?(Nabu::DictionaryCitation)
         raise ValidationError, "citations must be an Array of Nabu::DictionaryCitation"
       end
@@ -204,6 +232,12 @@ module Nabu
       end
       unless crossrefs.is_a?(Array) && crossrefs.all?(Nabu::DictionaryCrossref)
         raise ValidationError, "crossrefs must be an Array of Nabu::DictionaryCrossref"
+      end
+      unless senses.is_a?(Array) && senses.all?(Nabu::DictionarySense)
+        raise ValidationError, "senses must be an Array of Nabu::DictionarySense"
+      end
+      if citations.any? { |citation| citation.sense && citation.sense >= senses.size }
+        raise ValidationError, "a citation names a sense the entry does not carry"
       end
 
       language = Model::Validation.language!(language)
@@ -223,7 +257,8 @@ module Nabu
         citations: citations.freeze,
         reflexes: reflexes.freeze,
         crossrefs: crossrefs.freeze,
-        annotations: Model::Validation.json_hash!(annotations, field: "annotations").freeze
+        annotations: Model::Validation.json_hash!(annotations, field: "annotations").freeze,
+        senses: senses.freeze
       )
     end
   end

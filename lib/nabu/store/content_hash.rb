@@ -50,12 +50,27 @@ module Nabu
         citations = entry.citations.map do |citation|
           { "urn_raw" => citation.urn_raw, "cts_work" => citation.cts_work,
             "citation" => citation.citation, "label" => citation.label }
+            .merge({ "sense" => citation.sense }.compact)
         end
         digest(
           entry.entry_id, entry.key_raw, entry.language, entry.headword,
           entry.headword_folded, entry.gloss, entry.body, canonical_json(citations),
-          *reflex_fields(entry), *crossref_fields(entry), *annotation_fields(entry)
+          *reflex_fields(entry), *crossref_fields(entry), *annotation_fields(entry), *sense_fields(entry)
         )
+      end
+
+      # The sense tree rides the annotations guard: appended ONLY when
+      # present, wrapped under its own key — every sense-less entry keeps
+      # its stored sha, while the sense-reading reparse re-mints exactly the
+      # entries that carry senses (which is what lands their sense rows). A
+      # citation's "sense" index likewise joins its encoding only when set.
+      def sense_fields(entry)
+        return [] if entry.senses.empty?
+
+        senses = entry.senses.map do |sense|
+          { "label" => sense.label, "path" => sense.path, "level" => sense.level, "gloss" => sense.gloss }
+        end
+        [canonical_json({ "senses" => senses })]
       end
 
       # Entry annotations (the entry-facet seam) ride the same guard:
