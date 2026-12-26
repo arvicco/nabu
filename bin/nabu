@@ -2,7 +2,10 @@
 # frozen_string_literal: true
 
 require "bundler/setup"
-require_relative "../lib/nabu"
+# A reader command boots without the adapter tree (Nabu::CLI.reader_command?);
+# every other command loads the whole library, as before.
+require_relative "../lib/nabu_core"
+Nabu::Adapters.load_all! unless Nabu::CLI.reader_command?(ARGV)
 
 # P44-i1b: at ^C, Open3's internal reader threads die with IOError chatter
 # before the CLI's clean Interrupt handler can speak — silence the thread

@@ -46,6 +46,26 @@ module Nabu
       true
     end
 
+    # The commands bin/nabu boots WITHOUT the adapter tree (lib/nabu_core.rb
+    # alone): they read the catalogue and never construct an adapter, so a
+    # search or a define does not pay for loading every adapter file first.
+    # A registry entry that resolves its adapter class loads the tree on
+    # demand (SourceRegistry::Entry#adapter_class). Every other command,
+    # and these with a writing flag, boot the whole library.
+    READER_COMMANDS = %w[
+      align axis char cite clarify cognates concord define entity etym help info kind language
+      lemma links list parallels person place search sense show signs tree version vocab
+    ].freeze
+    WRITING_FLAGS = /\A--(?:batch|restart|export|dry-run|workers)/
+
+    def self.reader_command?(args)
+      args = Array(args).map(&:to_s)
+      return true if args.empty? || Thor::HELP_MAPPINGS.include?(args.first) || Thor::HELP_MAPPINGS.include?(args[1])
+      return false if args.any? { |arg| arg.match?(WRITING_FLAGS) }
+
+      READER_COMMANDS.include?(args.first)
+    end
+
     # `nabu search --help` (owner report 2026-07-18): this Thor build does
     # not intercept a help flag AFTER a command name, so "--help" reached
     # FTS5 as the literal query. Route `nabu CMD --help|-h` to `nabu help

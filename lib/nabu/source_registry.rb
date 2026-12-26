@@ -4,6 +4,7 @@ require "yaml"
 require "date"
 
 require_relative "credentials"
+require_relative "adapters/load"
 
 module Nabu
   # The source registry (architecture §5, config/sources/): the authoritative
@@ -300,8 +301,10 @@ module Nabu
 
       # Resolve the adapter constant lazily. A bad/missing class is a
       # configuration error, not a crash: surface it as a ValidationError
-      # naming both the class and the source.
+      # naming both the class and the source. A lean reader boot has not
+      # loaded the adapter tree; resolving a class by name loads it first.
       def adapter_class
+        Nabu::Adapters.load_all!
         Object.const_get(adapter_class_name)
       rescue NameError
         raise ValidationError, "unknown adapter class #{adapter_class_name} for source #{slug}"

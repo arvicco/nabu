@@ -121,6 +121,8 @@ Canonical layer on the big disk; the derived dbs rebuildable anywhere; the histo
 
 Every adapter is one class implementing four methods. This contract is the extensibility point of the entire system and must stay small.
 
+**Loading.** Adapter files are required explicitly, in order, by one manifest, `lib/nabu/adapters/all.rb`; the rest of the library is required by `lib/nabu_core.rb`, and the library root `lib/nabu.rb` is the two together (rake, the suite, the MCP and browser servers and every operator command load it). `bin/nabu` boots a READER command (`Nabu::CLI::READER_COMMANDS` — search, show, define, char and the other desk cards, without a writing flag) from `lib/nabu_core.rb` alone, so a reader does not pay for loading over a thousand adapter files; a registry entry that resolves its adapter class by name (`SourceRegistry::Entry#adapter_class`) loads the tree on demand (`Nabu::Adapters.load_all!`). Core code naming an adapter class requires that adapter's file itself, or is code only an operator command runs (`test/reader_boot_test.rb` pins both, and the set of adapter files a reader boot loads).
+
 ```ruby
 class Nabu::Adapter
   # Bring upstream to local canonical/<source>/ (git fetch+merge, rsync,
