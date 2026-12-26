@@ -118,6 +118,19 @@ class ScenarioRunTest < Minitest::Test
     end
   end
 
+  # `links` reads the links journal and the catalog and writes nothing (its
+  # one option names another journal to READ), so a scenario's links
+  # command runs like any reader's.
+  def test_the_links_reader_runs
+    scenario = { "id" => 81, "commands" => ["links urn:nabu:suttacentral:sn56.11 --long"],
+                 "expect" => [{ "matches" => "urn:nabu:derge-kangyur:toh337\\b(?![^\\n]*not in catalog)" }] }
+    out = "→ urn:nabu:derge-kangyur:toh337 — The Sūtra of the Wheel of Dharma [xct] (= suttacentral d337)\n"
+    run_set([scenario], { "links urn:nabu:suttacentral:sn56.11 --long" => [out, 1.0] }) do |report, calls|
+      assert_equal [%w[links urn:nabu:suttacentral:sn56.11 --long]], calls
+      assert_equal "pass", verdict(report, 81)
+    end
+  end
+
   def test_a_writing_command_is_never_run
     scenario = { "id" => 22, "commands" => ["lemma λόγος --lang grc", "export lemmas --lang grc"],
                  "result" => "missing",

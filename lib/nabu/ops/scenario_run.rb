@@ -91,7 +91,9 @@ module Nabu
       # The per-command kill (the review's own ceiling was two minutes).
       TIMEOUT_S = 120
       CARD_VERBS = %w[show cite signs lemma char place entity etym define sense].freeze
-      READER_VERBS = %w[search concord parallels align formulas vocab cognates].freeze
+      # `links` reads the links journal and the catalog only (its --db names
+      # another journal to read), so it is a reader verb like parallels.
+      READER_VERBS = %w[search concord parallels align formulas vocab cognates links].freeze
       OPERATOR_READS = { "status" => nil, "list" => nil, "index" => %w[doctor], "runs" => %w[list roster] }.freeze
       READ_VERBS = (CARD_VERBS + READER_VERBS).to_h { |verb| [verb, nil] }.merge(OPERATOR_READS).freeze
       WRITING_FLAG = /\A--(?:export|save|out|write)/
