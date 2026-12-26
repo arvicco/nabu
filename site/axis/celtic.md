@@ -13,6 +13,10 @@ Continental Celtic epigraphy (RIIG, Lexicon Leponticum and its word shelf), ogha
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
+## Examples
+
+{% include desk_examples/celtic.md %}
+
 ## The desk's instruments
 
 - **Gold-lemma language:** sga (Early Irish — CorPH's Annals of Ulster and
