@@ -18,7 +18,10 @@ module Nabu
     # language. Unscoped, the bare letters are other languages' words
     # (English "shine" would become Latin "sine").
     module TibetanRomanization
+      # census: the one source whose Tibetan columns use the older
+      # romanization (2026-12-26); a new one is added when it is loaded.
       SOURCES = %w[polyglotta-tlb].freeze
+      # const: the Tibetan language codes (Classical, modern, Old).
       LANGUAGES = %w[xct bod otb].freeze
       # Wylie digraph → the bare letter the folded index holds for the
       # older transliteration's ṅ ñ ś ź. tsh is ts + h (tsha), never ś.

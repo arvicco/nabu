@@ -187,6 +187,8 @@ module Nabu
       # and the work's __cts__.xml description. Named one by one: other
       # adapters use the same key names for other things (PTA's header is
       # of another shape; perseus-latin-treebank is no Perseus reader).
+      # const: the adapters of the Perseus reader family, named one by one
+      # (a new family member is added here with its header checked).
       EDITION_ADAPTERS = %w[Perseus PerseusLatin PerseusAnglit PerseusFarsilit First1kGreek Csel]
                          .map { |name| "Nabu::Adapters::#{name}" }.freeze
 

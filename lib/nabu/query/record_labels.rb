@@ -21,7 +21,8 @@ module Nabu
     # walk to its root), the key the pages colour the language label by.
     # Absent facts are absent keys, never "unknown".
     class RecordLabels
-      # The parent walk's guard against a cycle in a hand-edited registry.
+      # const: the parent walk's guard against a cycle in a hand-edited
+      # registry (no line of descent is near this deep).
       MAX_DESCENT = 40
 
       def initialize(catalog:, lects: nil)
