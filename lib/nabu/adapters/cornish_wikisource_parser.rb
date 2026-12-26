@@ -198,12 +198,26 @@ module Nabu
         columns = raw.strip.split(/\s{2,}/)
         return if columns.size < 2
 
-        entry = columns.last.match?(/\A\d+\z/) ? columns.pop : nil
+        entry = columns.last.match?(/\A\d+\z/) ? columns.pop : fused_entry!(columns)
         form = clean(columns.shift)
         gloss = clean(columns.join(" "))
         return unless form.match?(/\p{L}/)
 
         out << Line.new(text: form, kind: :entry, entry: entry, gloss: gloss.empty? ? nil : gloss)
+      end
+
+      # A long Latin column leaves one space, or none, before the entry
+      # number ("idromellum l. mulsum 866", "ancilla l. abra l. serua196",
+      # 23 lines of the full list): the trailing digits of the Latin column
+      # are the number. The form column alone never yields one.
+      def fused_entry!(columns)
+        return nil if columns.size < 2
+
+        latin, number = columns.last.match(/\A(.*\D)\s*(\d+)\z/)&.captures
+        return nil unless number
+
+        columns[-1] = latin
+        number
       end
 
       # -- :prose --------------------------------------------------------------

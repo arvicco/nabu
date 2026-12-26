@@ -104,6 +104,20 @@ module Adapters
       assert manuscript.passages.first.text.start_with?("Ꝺs̄ omp̄ſ. Duẏ chefuidoc.")
     end
 
+    def test_an_entry_number_fused_to_the_latin_is_still_the_entry
+      words = doc(8133).passages
+      bregaud = words.find { |passage| passage.text == "bregaud" }
+      assert_equal ["866", "idromellum l. mulsum"], bregaud.annotations.values_at("entry", "latin"),
+                   "one space before the number"
+      caites = words.find { |passage| passage.text == "caites" }
+      assert_equal ["196", "ancilla l. abra l. serua"], caites.annotations.values_at("entry", "latin"),
+                   "no space before the number"
+      pi = words.select { |passage| passage.text == "pi" }
+      cited = pi.map { |passage| passage.annotations.values_at("entry", "citation") }
+      assert_equal [["137", "VC 137"], ["830", "VC 830"]], cited
+      assert(pi.none? { |passage| passage.annotations.key?("latin") }, "no Latin printed")
+    end
+
     def test_late_cornish_with_pryces_english
       song = doc(50_738)
       assert_equal "kw", song.language
