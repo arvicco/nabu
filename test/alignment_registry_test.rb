@@ -336,8 +336,8 @@ class AlignmentRegistryTest < Minitest::Test
     cntr = witnesses.drop(21).first(189)
     assert_equal(["Biblia Medieval "] * 2, witnesses.drop(21 + 189).first(2).map { |w| w.label[0, 16] },
                  "the medieval Castilian manuscripts follow the CNTR layer")
-    assert(witnesses.drop(21 + 189 + 2).all? { |w| w.label.start_with?("IGNTP ") },
-           "the IGNTP layers (Ephesians, Galatians, Romans, GA 655) close the work")
+    assert(witnesses.drop(21 + 189 + 2).all? { |w| w.label.start_with?("IGNTP ", "COMPAUL ") },
+           "the eData deposit layers (IGNTP Greek and Coptic, COMPAUL Latin) close the work")
     assert(cntr.all? { |w| w.document_urn.start_with?("urn:nabu:cntr:") && w.extractor == "proiel-citation" })
     assert_equal ["CNTR P1", "urn:nabu:cntr:p1"], [cntr.first.label, cntr.first.document_urn]
     assert_equal "urn:nabu:cntr:p52", cntr.find { |w| w.label == "CNTR P52" }.document_urn
@@ -376,6 +376,18 @@ class AlignmentRegistryTest < Minitest::Test
     gospels = %w[Matt Mark Luke John].map { |book| "IGNTP #{book} 655" }
     assert_equal %w[urn:nabu:igntp:matt:655 urn:nabu:igntp:mark:655 urn:nabu:igntp:luke:655 urn:nabu:igntp:john:655],
                  witnesses.select { |w| gospels.include?(w.label) }.map(&:document_urn)
+  end
+
+  # The COMPAUL Old Latin layer: 112 witnesses of four letters (1
+  # Corinthians' malformed VL 77 left out), manuscripts first by VL number.
+  def test_shipped_nt_work_carries_the_compaul_old_latin_witnesses
+    path = File.join(Nabu::Config::PROJECT_ROOT, "config", "alignments.yml")
+    compaul = Nabu::AlignmentRegistry.load(path).work("nt").witnesses.select { |w| w.label.start_with?("COMPAUL ") }
+    assert_equal 112, compaul.size
+    assert(compaul.all? { |w| w.document_urn.start_with?("urn:nabu:compaul:") && w.extractor == "proiel-citation" })
+    assert_equal ["COMPAUL Rom VL 31", "urn:nabu:compaul:rom:vl31"], [compaul.first.label, compaul.first.document_urn]
+    refute(compaul.any? { |w| w.document_urn == "urn:nabu:compaul:1cor:vl77" })
+    assert_equal "urn:nabu:compaul:gal:amst", compaul.find { |w| w.label == "COMPAUL Gal AMst" }.document_urn
   end
 
   def test_shipped_registry_loads_the_ot_work

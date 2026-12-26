@@ -3285,6 +3285,8 @@ sources:
       #                                                      Land, an allegorical narrative
   vulgate:
     source_kind: scripture
+  compaul:
+    source_kind: scripture   # Old Latin witnesses of Paul — every passage a verse of a letter, in a manuscript or as a commentator's text of it
   prague-bible-1488:
     source_kind: scripture   # P116-1: GT pages of the 1488 Czech Bible print
   syriac-htr-gt:

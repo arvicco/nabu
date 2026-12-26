@@ -1336,6 +1336,125 @@ nt:
     - { label: "IGNTP Mark 655", document: "urn:nabu:igntp:mark:655" }
     - { label: "IGNTP Luke 655", document: "urn:nabu:igntp:luke:655" }
     - { label: "IGNTP John 655", document: "urn:nabu:igntp:john:655" }
+    # The COMPAUL Old Latin witnesses of Paul (compaul, eData records 209–212;
+    # CC BY 4.0 → attribution): one single-document witness per witness and
+    # letter — the Vetus Latina manuscripts by VL number, then the
+    # commentaries and florilegia by their Vetus Latina author siglum — cited
+    # "ROM 1.1", "1COR 1.1", "2COR 1.1", "GAL 1.1" by each verse's tokens.
+    # 1 Corinthians' VL 77 is left out: upstream's file is malformed and never
+    # loads. "Not synced" until the first `nabu sync compaul`.
+    - { label: "COMPAUL Rom VL 31", document: "urn:nabu:compaul:rom:vl31" }
+    - { label: "COMPAUL Rom VL 32", document: "urn:nabu:compaul:rom:vl32" }
+    - { label: "COMPAUL Rom VL 51", document: "urn:nabu:compaul:rom:vl51" }
+    - { label: "COMPAUL Rom VL 54", document: "urn:nabu:compaul:rom:vl54" }
+    - { label: "COMPAUL Rom VL 58", document: "urn:nabu:compaul:rom:vl58" }
+    - { label: "COMPAUL Rom VL 61", document: "urn:nabu:compaul:rom:vl61" }
+    - { label: "COMPAUL Rom VL 64", document: "urn:nabu:compaul:rom:vl64" }
+    - { label: "COMPAUL Rom VL 67", document: "urn:nabu:compaul:rom:vl67" }
+    - { label: "COMPAUL Rom VL 75", document: "urn:nabu:compaul:rom:vl75" }
+    - { label: "COMPAUL Rom VL 76", document: "urn:nabu:compaul:rom:vl76" }
+    - { label: "COMPAUL Rom VL 77", document: "urn:nabu:compaul:rom:vl77" }
+    - { label: "COMPAUL Rom VL 78", document: "urn:nabu:compaul:rom:vl78" }
+    - { label: "COMPAUL Rom VL 79", document: "urn:nabu:compaul:rom:vl79" }
+    - { label: "COMPAUL Rom VL 80", document: "urn:nabu:compaul:rom:vl80" }
+    - { label: "COMPAUL Rom VL 84", document: "urn:nabu:compaul:rom:vl84" }
+    - { label: "COMPAUL Rom VL 86", document: "urn:nabu:compaul:rom:vl86" }
+    - { label: "COMPAUL Rom VL 87", document: "urn:nabu:compaul:rom:vl87" }
+    - { label: "COMPAUL Rom VL 88", document: "urn:nabu:compaul:rom:vl88" }
+    - { label: "COMPAUL Rom VL 89", document: "urn:nabu:compaul:rom:vl89" }
+    - { label: "COMPAUL Rom VL 135", document: "urn:nabu:compaul:rom:vl135" }
+    - { label: "COMPAUL Rom VL 251", document: "urn:nabu:compaul:rom:vl251" }
+    - { label: "COMPAUL Rom VL 262", document: "urn:nabu:compaul:rom:vl262" }
+    - { label: "COMPAUL Rom VL 271", document: "urn:nabu:compaul:rom:vl271" }
+    - { label: "COMPAUL Rom AMst", document: "urn:nabu:compaul:rom:amst" }
+    - { label: "COMPAUL Rom AU", document: "urn:nabu:compaul:rom:au" }
+    - { label: "COMPAUL Rom CAr", document: "urn:nabu:compaul:rom:car" }
+    - { label: "COMPAUL Rom for", document: "urn:nabu:compaul:rom:for" }
+    - { label: "COMPAUL Rom PEL", document: "urn:nabu:compaul:rom:pel" }
+    - { label: "COMPAUL Rom RUF", document: "urn:nabu:compaul:rom:ruf" }
+    - { label: "COMPAUL Rom spe", document: "urn:nabu:compaul:rom:spe" }
+    - { label: "COMPAUL Rom spm", document: "urn:nabu:compaul:rom:spm" }
+    - { label: "COMPAUL Rom tes", document: "urn:nabu:compaul:rom:tes" }
+    - { label: "COMPAUL 1Cor VL 32", document: "urn:nabu:compaul:1cor:vl32" }
+    - { label: "COMPAUL 1Cor VL 51", document: "urn:nabu:compaul:1cor:vl51" }
+    - { label: "COMPAUL 1Cor VL 54", document: "urn:nabu:compaul:1cor:vl54" }
+    - { label: "COMPAUL 1Cor VL 58", document: "urn:nabu:compaul:1cor:vl58" }
+    - { label: "COMPAUL 1Cor VL 61", document: "urn:nabu:compaul:1cor:vl61" }
+    - { label: "COMPAUL 1Cor VL 64", document: "urn:nabu:compaul:1cor:vl64" }
+    - { label: "COMPAUL 1Cor VL 73", document: "urn:nabu:compaul:1cor:vl73" }
+    - { label: "COMPAUL 1Cor VL 75", document: "urn:nabu:compaul:1cor:vl75" }
+    - { label: "COMPAUL 1Cor VL 76", document: "urn:nabu:compaul:1cor:vl76" }
+    - { label: "COMPAUL 1Cor VL 78", document: "urn:nabu:compaul:1cor:vl78" }
+    - { label: "COMPAUL 1Cor VL 84", document: "urn:nabu:compaul:1cor:vl84" }
+    - { label: "COMPAUL 1Cor VL 86", document: "urn:nabu:compaul:1cor:vl86" }
+    - { label: "COMPAUL 1Cor VL 87", document: "urn:nabu:compaul:1cor:vl87" }
+    - { label: "COMPAUL 1Cor VL 88", document: "urn:nabu:compaul:1cor:vl88" }
+    - { label: "COMPAUL 1Cor VL 89", document: "urn:nabu:compaul:1cor:vl89" }
+    - { label: "COMPAUL 1Cor VL 251", document: "urn:nabu:compaul:1cor:vl251" }
+    - { label: "COMPAUL 1Cor VL 262", document: "urn:nabu:compaul:1cor:vl262" }
+    - { label: "COMPAUL 1Cor VL 271", document: "urn:nabu:compaul:1cor:vl271" }
+    - { label: "COMPAUL 1Cor VL 411", document: "urn:nabu:compaul:1cor:vl411" }
+    - { label: "COMPAUL 1Cor AMst", document: "urn:nabu:compaul:1cor:amst" }
+    - { label: "COMPAUL 1Cor CAr", document: "urn:nabu:compaul:1cor:car" }
+    - { label: "COMPAUL 1Cor for", document: "urn:nabu:compaul:1cor:for" }
+    - { label: "COMPAUL 1Cor PEL", document: "urn:nabu:compaul:1cor:pel" }
+    - { label: "COMPAUL 1Cor spe", document: "urn:nabu:compaul:1cor:spe" }
+    - { label: "COMPAUL 1Cor spm", document: "urn:nabu:compaul:1cor:spm" }
+    - { label: "COMPAUL 1Cor tes", document: "urn:nabu:compaul:1cor:tes" }
+    - { label: "COMPAUL 2Cor VL 31", document: "urn:nabu:compaul:2cor:vl31" }
+    - { label: "COMPAUL 2Cor VL 32", document: "urn:nabu:compaul:2cor:vl32" }
+    - { label: "COMPAUL 2Cor VL 51", document: "urn:nabu:compaul:2cor:vl51" }
+    - { label: "COMPAUL 2Cor VL 54", document: "urn:nabu:compaul:2cor:vl54" }
+    - { label: "COMPAUL 2Cor VL 58", document: "urn:nabu:compaul:2cor:vl58" }
+    - { label: "COMPAUL 2Cor VL 61", document: "urn:nabu:compaul:2cor:vl61" }
+    - { label: "COMPAUL 2Cor VL 64", document: "urn:nabu:compaul:2cor:vl64" }
+    - { label: "COMPAUL 2Cor VL 67", document: "urn:nabu:compaul:2cor:vl67" }
+    - { label: "COMPAUL 2Cor VL 75", document: "urn:nabu:compaul:2cor:vl75" }
+    - { label: "COMPAUL 2Cor VL 76", document: "urn:nabu:compaul:2cor:vl76" }
+    - { label: "COMPAUL 2Cor VL 77", document: "urn:nabu:compaul:2cor:vl77" }
+    - { label: "COMPAUL 2Cor VL 78", document: "urn:nabu:compaul:2cor:vl78" }
+    - { label: "COMPAUL 2Cor VL 83", document: "urn:nabu:compaul:2cor:vl83" }
+    - { label: "COMPAUL 2Cor VL 84", document: "urn:nabu:compaul:2cor:vl84" }
+    - { label: "COMPAUL 2Cor VL 87", document: "urn:nabu:compaul:2cor:vl87" }
+    - { label: "COMPAUL 2Cor VL 88", document: "urn:nabu:compaul:2cor:vl88" }
+    - { label: "COMPAUL 2Cor VL 89", document: "urn:nabu:compaul:2cor:vl89" }
+    - { label: "COMPAUL 2Cor VL 251", document: "urn:nabu:compaul:2cor:vl251" }
+    - { label: "COMPAUL 2Cor VL 271", document: "urn:nabu:compaul:2cor:vl271" }
+    - { label: "COMPAUL 2Cor VL 411", document: "urn:nabu:compaul:2cor:vl411" }
+    - { label: "COMPAUL 2Cor AMst", document: "urn:nabu:compaul:2cor:amst" }
+    - { label: "COMPAUL 2Cor CAr", document: "urn:nabu:compaul:2cor:car" }
+    - { label: "COMPAUL 2Cor for", document: "urn:nabu:compaul:2cor:for" }
+    - { label: "COMPAUL 2Cor PEL", document: "urn:nabu:compaul:2cor:pel" }
+    - { label: "COMPAUL 2Cor spe", document: "urn:nabu:compaul:2cor:spe" }
+    - { label: "COMPAUL 2Cor spm", document: "urn:nabu:compaul:2cor:spm" }
+    - { label: "COMPAUL 2Cor tes", document: "urn:nabu:compaul:2cor:tes" }
+    - { label: "COMPAUL Gal VL 51", document: "urn:nabu:compaul:gal:vl51" }
+    - { label: "COMPAUL Gal VL 54", document: "urn:nabu:compaul:gal:vl54" }
+    - { label: "COMPAUL Gal VL 58", document: "urn:nabu:compaul:gal:vl58" }
+    - { label: "COMPAUL Gal VL 61", document: "urn:nabu:compaul:gal:vl61" }
+    - { label: "COMPAUL Gal VL 64", document: "urn:nabu:compaul:gal:vl64" }
+    - { label: "COMPAUL Gal VL 67", document: "urn:nabu:compaul:gal:vl67" }
+    - { label: "COMPAUL Gal VL 75", document: "urn:nabu:compaul:gal:vl75" }
+    - { label: "COMPAUL Gal VL 76", document: "urn:nabu:compaul:gal:vl76" }
+    - { label: "COMPAUL Gal VL 77", document: "urn:nabu:compaul:gal:vl77" }
+    - { label: "COMPAUL Gal VL 78", document: "urn:nabu:compaul:gal:vl78" }
+    - { label: "COMPAUL Gal VL 84", document: "urn:nabu:compaul:gal:vl84" }
+    - { label: "COMPAUL Gal VL 87", document: "urn:nabu:compaul:gal:vl87" }
+    - { label: "COMPAUL Gal VL 88", document: "urn:nabu:compaul:gal:vl88" }
+    - { label: "COMPAUL Gal VL 89", document: "urn:nabu:compaul:gal:vl89" }
+    - { label: "COMPAUL Gal VL 135", document: "urn:nabu:compaul:gal:vl135" }
+    - { label: "COMPAUL Gal VL 251", document: "urn:nabu:compaul:gal:vl251" }
+    - { label: "COMPAUL Gal VL 262", document: "urn:nabu:compaul:gal:vl262" }
+    - { label: "COMPAUL Gal AMst", document: "urn:nabu:compaul:gal:amst" }
+    - { label: "COMPAUL Gal AU", document: "urn:nabu:compaul:gal:au" }
+    - { label: "COMPAUL Gal CAr", document: "urn:nabu:compaul:gal:car" }
+    - { label: "COMPAUL Gal HI", document: "urn:nabu:compaul:gal:hi" }
+    - { label: "COMPAUL Gal MAR", document: "urn:nabu:compaul:gal:mar" }
+    - { label: "COMPAUL Gal PEL", document: "urn:nabu:compaul:gal:pel" }
+    - { label: "COMPAUL Gal spe", document: "urn:nabu:compaul:gal:spe" }
+    - { label: "COMPAUL Gal spm", document: "urn:nabu:compaul:gal:spm" }
+    - { label: "COMPAUL Gal tes", document: "urn:nabu:compaul:gal:tes" }
+    - { label: "COMPAUL Gal THr", document: "urn:nabu:compaul:gal:thr" }
 
 # P11-5: the Old Testament work — Septuagint (Swete, already in the catalog
 # under first1k-greek's tlg0527) beside the Clementine Vulgate's OT books.

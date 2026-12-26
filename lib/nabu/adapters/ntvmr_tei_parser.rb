@@ -131,7 +131,8 @@ module Nabu
       SKIPPED = %w[note fw ex space milestone lb cb pb comment num].freeze
 
       Header = Data.define(:ga, :key, :country, :settlement, :repository, :idno, :fragments, :hands, :credits,
-                           :edition, :copyright, :license_statement, :license_url, :noncommercial, :language)
+                           :edition, :copyright, :license_statement, :license_url, :noncommercial, :language,
+                           :title, :alt_identifiers)
       Verse = Data.define(:key, :urn_tail, :citation, :text, :annotations)
       Result = Data.define(:header, :verses, :letterless, :page_passages)
 
@@ -224,8 +225,20 @@ module Nabu
           license_statement: statement && clean(strip_html(statement)),
           license_url: statement && statement[%r{https?://creativecommons\.org/licenses/by(?:-sa)?/\d\.\d/?}],
           noncommercial: noncommercial,
-          language: clean(doc.at_xpath("//langUsage/language")&.[]("ident"))
+          language: clean(doc.at_xpath("//langUsage/language")&.[]("ident")),
+          title: clean(doc.at_xpath("//titleStmt/title[not(@type)]")&.text),
+          alt_identifiers: alt_identifiers(ident)
         )
+      end
+
+      # msIdentifier/altIdentifier → {type => idno} (the GA, Liste, VL and
+      # smr sigla the IGNTP headers carry), or nil.
+      def alt_identifiers(ident)
+        pairs = Array(ident&.xpath("altIdentifier")).filter_map do |alt|
+          value = clean(alt.at_xpath("idno")&.text)
+          [clean(alt["type"]), value] if value && alt["type"]
+        end
+        pairs.empty? ? nil : pairs.to_h
       end
 
       # One msFrag holding as "settlement, repository, idno".

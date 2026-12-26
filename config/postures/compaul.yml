@@ -1,0 +1,19 @@
+sources:
+  compaul:   # 02-sources row 901
+    # kind machine-postured (kind_map source_kind scripture); lect by override
+    # (lat → lat:late/ecc, approximation — the Old Latin translation and the
+    # patristic commentators' text of Paul).
+    dating: {posture: undatable, note: "the deposit dates only the transcription (respStmt
+        'when', editionStmt 'created on …', the 2016 publication): no manuscript date, no
+        origDate, no history in any header. The bilinguals' Gregory–Aland partner (VL 75 = GA
+        06, 76 = 0319, 77 = 012, 78 = 010) rides metadata ga_partner, the route by which a
+        reference table could date those four; the Vetus Latina register's dates (Gryson) are
+        held by no source"}
+    places: {posture: unplaced, note: "msIdentifier (country, settlement, repository, idno) is
+        the PRESENT holding, which rides metadata only — the igntp/ntvmr origin-axis stance;
+        no origin or findspot is stated. The commentaries carry no msIdentifier (they are
+        transcribed from printed critical editions, named in editorialDecl)"}
+    script: {posture: implied, note: "Latin as COMPAUL transcribes it: the manuscripts'
+        spelling, nomina sacra contracted as written (ihm, xpm, do — the overline is markup and
+        drops), abbreviations unexpanded (ex never enters the text), punctuation as written;
+        the commentaries in their editions' spelling"}

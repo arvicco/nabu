@@ -202,6 +202,20 @@ class NtvmrTeiParserTest < Minitest::Test
     assert_equal %w[GA655 30655], [header.ga, header.key]
   end
 
+  # COMPAUL's Ambrosiaster (eData 212): the incipit stands in div
+  # type="incipit" n="B09incipit" around an ab with no n — keyed by the div,
+  # not the page; the title and the VL/GA altIdentifiers ride the header.
+  def test_an_n_less_ab_in_an_incipit_div_takes_the_divs_key
+    path = File.expand_path("../fixtures/compaul/gal/09_AMst.xml", __dir__)
+    result = PARSER.parse(File.read(path), label: "AMst")
+    assert_equal %w[gal.incipit gal.1.1 gal.1.2], result.verses.map(&:urn_tail)
+    assert_equal [0, nil], [result.page_passages, result.verses.first.citation]
+    assert_equal "A Transcription of Galatians in the commentary of 'Ambrosiaster'", result.header.title
+    claromontanus = File.expand_path("../fixtures/compaul/gal/09_VL75.xml", __dir__)
+    assert_equal({ "VL" => "75", "Gregory-Aland" => "06" },
+                 PARSER.parse(File.read(claromontanus), label: "VL75").header.alt_identifiers)
+  end
+
   def test_the_book_table_is_the_na_order_with_the_hub_tokens
     assert_equal 27, PARSER::BOOKS.size
     assert_equal %w[Phlm phlm PHILEM], PARSER::BOOKS.fetch(18)

@@ -79,6 +79,13 @@ sources:
   vulgate:
     # Jerome — certain.
     lat: { lect: "lat:late/ecc", tier: certain }
+  compaul:
+    # The Old Latin (Vetus Latina) text of Paul in its manuscripts and in the
+    # Latin commentators (Ambrosiaster, Augustine, Jerome, Pelagius …): the
+    # pre-Vulgate translation and its 4th–5th-c. readers, inside lat:late
+    # [200, 600] in the church register — approximation (the copies run to
+    # the 12th c. and some lectionaries mix Vulgate text).
+    lat: { lect: "lat:late/ecc", tier: approximation }
   digiliblt:
     # The corpus is defined as "testi latini tardoantichi" — certain.
     lat: { lect: "lat:late", tier: certain }
