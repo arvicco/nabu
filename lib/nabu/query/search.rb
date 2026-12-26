@@ -9,6 +9,7 @@ require_relative "../tibetan_words"
 require_relative "../adapters/buckwalter"
 require_relative "catalog_join"
 require_relative "colonial_spelling"
+require_relative "tibetan_romanization"
 require_relative "lect_filter"
 require_relative "stored_snippet"
 require_relative "term_frequency"
@@ -210,6 +211,9 @@ module Nabu
       # worst-case latency against how deep a zero-literal query is chased.
       SCAN_CEILING = 5000
 
+      # const: ids per catalog probe in #phrase_match_ids (an IN-list bound)
+      ID_SLICE = 500
+
       # --word (P40-w) has no honest meaning over the corpus's SPACELESS scripts:
       # Han ideographs and Japanese kana run without word delimiters, so there is
       # no boundary to bound a match on. A query carrying any such glyph is
@@ -385,7 +389,34 @@ module Nabu
                end
         page = word_grain_page(page, query) if words
         note_meter(meter, meter_pattern, empty: page.empty?)
+        @folded_run = { query: query, variants: variants, filters: filters } unless exact || word || words
         page.map { |row| build_result(row, query, exact: exact, word: word) }
+      end
+
+      # The precedence rule's reach past the ranked page
+      # (Precedence.search_order): the ids of every passage the last
+      # #run's folded MATCH selects under the same filters — an index read
+      # of ids, no rank and no snippet. nil when more than +cap+ match,
+      # or when the last call was not a plain folded #run.
+      def phrase_match_ids(cap:)
+        run = @folded_run or return nil
+        ids = match_ids(run.fetch(:variants), index_match_filter(run.fetch(:filters)), limit: cap + 1)
+        return nil if ids.size > cap
+
+        filters = catalog_side_filters(run.fetch(:filters))
+        return ids unless filters_active?(filters)
+
+        ids.each_slice(ID_SLICE).flat_map { |slice| id_probe(slice, **filters).select_map(Sequel[:passages][:id]) }
+      end
+
+      # +passage_ids+ as Results of the last folded #run (its query's
+      # snippet, its filters), in the given order; [] when none ran.
+      def results_for(passage_ids)
+        run = @folded_run or return []
+        rows = catalog_rows(passage_ids, **catalog_side_filters(run.fetch(:filters)))
+               .to_h { |row| [row.fetch(:passage_id), row] }
+        passage_ids.filter_map { |id| rows[id] }
+                   .map { |row| build_result(row, run.fetch(:query), exact: false, word: false) }
       end
 
       # The total of +query+'s matches under the filters (`search --count`):
@@ -701,6 +732,7 @@ module Nabu
         @words_note = nil
         @word_grain = nil
         @place_note = nil
+        @folded_run = nil
       end
 
       # A suffix/infix/single-character pattern the word index cannot answer
@@ -745,6 +777,7 @@ module Nabu
       def query_variants(query, lang:, source:, sources:)
         variants = Nabu::Normalize.query_forms(query.to_s, language: lang)
         variants = colonial_variants(variants, query, lang: lang, source: source, sources: sources)
+        variants = wylie_variants(variants, query, lang: lang, source: source, sources: sources)
         return variants unless buckwalter_scope?(lang, source, sources)
 
         reading = Nabu::Normalize.search_form(Nabu::Adapters::Buckwalter.to_arabic(query.to_s),
@@ -757,20 +790,33 @@ module Nabu
       # to the Parra-letter shelves (popolwuj, brinton; --lang quc/cak)
       # also reads the standard letters as Ꜩ ꜯ ꜫ ꜭ; one confined to LANGAS
       # (--lang qwc) also reads colonial Quechua spelling as the editors'
-      # transliteration, keeping only spellings the index holds.
+      # transliteration, keeping only spellings the index holds. A search
+      # with no scope named tries only the held Parra forms that carry a
+      # Parra letter (ColonialSpelling.parra_held_forms).
       def colonial_variants(variants, query, lang:, source:, sources:)
         scope = { lang: lang, source: source, sources: sources }
+        frequencies = lambda { |terms|
+          @term_frequency.document_frequencies(terms) if @term_frequency.respond_to?(:document_frequencies)
+        }
         if ColonialSpelling.parra_scope?(**scope)
           variants |= ColonialSpelling.parra_forms(query).flat_map do |form|
             Nabu::Normalize.query_forms(form, language: lang)
           end
+        elsif lang.nil? && source.nil? && Array(sources).empty?
+          variants |= ColonialSpelling.parra_held_forms(query, frequencies: frequencies)
         end
-        if ColonialSpelling.quechua_scope?(**scope)
-          variants |= ColonialSpelling.quechua_forms(query, frequencies: lambda { |terms|
-            @term_frequency.document_frequencies(terms) if @term_frequency.respond_to?(:document_frequencies)
-          })
-        end
+        variants |= ColonialSpelling.quechua_forms(query, frequencies: frequencies) if
+          ColonialSpelling.quechua_scope?(**scope)
         variants
+      end
+
+      # A Wylie query read as the Polyglotta's older Tibetan romanization
+      # (Query::TibetanRomanization), appended ONLY in its scope.
+      def wylie_variants(variants, query, lang:, source:, sources:)
+        return variants unless TibetanRomanization.scope?(lang: lang, source: source, sources: sources)
+
+        reading = TibetanRomanization.reading(query)
+        reading ? variants | Nabu::Normalize.query_forms(reading, language: lang) : variants
       end
 
       def buckwalter_scope?(lang, source, sources)
@@ -1311,6 +1357,25 @@ module Nabu
         # fraction of the sample, the head-bias this sampler exists to kill.
         # The caller sorts the FINAL page for presentation.
         seen.values
+      end
+
+      # The passage ids +variants+' MATCH selects (+index_match+ composed),
+      # at most +limit+, with the literal-fallback symmetry.
+      def match_ids(variants, index_match, limit:)
+        fts_ids(match_expression(variants), index_match, limit)
+      rescue Sequel::DatabaseError => e
+        raise unless e.message.match?(/fts5|unterminated string|no such column/)
+
+        fts_ids(match_expression(variants.map { |variant| literal_expression(variant) }), index_match, limit)
+      end
+
+      def fts_ids(match, index_match, limit)
+        match = "(#{match}) AND #{index_match}" if index_match
+        @fulltext[Store::Indexer::TABLE]
+          .where(Sequel.lit("passages_fts MATCH ?", match))
+          .select(Store::Indexer.fts_passage_id_expression(@fulltext))
+          .limit(limit)
+          .map { |row| row.fetch(:passage_id) }
       end
 
       # Every whitespace token as a quoted FTS5 phrase (implicit AND), internal

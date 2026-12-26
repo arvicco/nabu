@@ -92,9 +92,38 @@ module Query
       assert_equal %w[urn:nabu:brinton:annals:9], search("tz'utuhile amaq'", source: "brinton").map(&:urn)
     end
 
-    def test_the_parra_reading_is_never_unscoped
+    # Modern K'iche' spelling (the Guatemalan academy's alphabet): j where
+    # the colonial text writes h, w where it writes v or u. The held K'iche'
+    # and Kaqchikel hold no w at all (1 passage in 155, 0 in 229) and j only
+    # in Spanish words.
+    def test_the_modern_spelling_is_read_as_the_colonial
+      assert_includes COLONIAL.parra_forms("ojer tzij waral"), "oher ꜩih varal"
+      assert_includes COLONIAL.parra_forms("ajaw"), "ahau"
+    end
+
+    # Library-wide, the Parra reading is tried only in forms that carry a
+    # Parra letter in a word the index holds: the letters occur only in the
+    # two colonial Mayan shelves (and as the tz ligature of early German
+    # print, which reads the same), so such a form cannot reach other
+    # text; a query with no held Parra word is left as typed.
+    def test_library_wide_only_held_forms_with_a_parra_letter_are_kept
+      held = { "oher" => 3, "ꜩih" => 40, "varal" => 12 }
+      lookup = ->(terms) { held.slice(*terms) }
+      assert_equal ["oher ꜩih varal"], COLONIAL.parra_held_forms("ojer tzij waral", frequencies: lookup)
+      assert_empty COLONIAL.parra_held_forms("ojer waral", frequencies: lookup),
+                   "no Parra letter in any held reading: nothing is tried library-wide"
+      assert_empty COLONIAL.parra_held_forms("king", frequencies: lookup), "ꜭing is not held"
+      assert_empty COLONIAL.parra_held_forms("ojer tzij", frequencies: ->(_terms) {}),
+                   "no vocabulary to consult, no expansion"
+    end
+
+    def test_the_popol_wuj_opening_is_found_library_wide_in_modern_spelling
       seed
-      assert_empty search("oher tzih"), "library-wide, tz is not read as ꜩ"
+      add("decoy", "urn:nabu:decoy:1", "spa", "oher tzih varal, dixo", "1")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      assert_equal %w[urn:nabu:popolwuj:ximenez:p01], search("ojer tzij waral").map(&:urn)
+      assert_equal %w[urn:nabu:popolwuj:ximenez:p01], search("ojer tzij waral", source: "popolwuj").map(&:urn)
+      assert_includes search("oher tzih").map(&:urn), "urn:nabu:popolwuj:ximenez:p01"
     end
 
     def test_the_huarochiri_opening_is_found_from_the_manuscript_spelling

@@ -81,6 +81,49 @@ registration — is the site's
 **[Quickstart](https://arvicco.github.io/nabu/quickstart/)** page
 (kept in-repo as [docs/quickstart.md](docs/quickstart.md)).
 
+## Prefer a browser? Nabu Server
+
+Once the library holds something, one command opens it in your web
+browser, and everything after that happens there:
+
+```
+bin/nabu server
+```
+
+It prints two lines and opens the address in your browser (another free
+port if 8790 is taken; `--port N` and `--no-browser` choose otherwise):
+
+```
+Nabu Server <version> — http://127.0.0.1:8790/
+Read-only. Stop it with Ctrl-C.
+```
+
+Five screens:
+
+- **Search** — words, a phrase in quotes or a prefix, across every text
+  held; accents optional; narrow by language, source and years.
+- **Read** — a passage with the lines around it, the translation beside
+  it, its date, source and licence, and a citation with a copy button.
+- **Dictionary** — a word in every dictionary held, each citation in an
+  entry a link to the passage.
+- **Signs** — the card of a cuneiform sign, a hieroglyph or a Han
+  character; a miss says so plainly and offers the nearest sign names.
+- **Concordance** — keyword in context, counted by language, century and
+  source, ordered by the neighbouring word, paged, the lines saved as a
+  file.
+
+It serves this computer only (127.0.0.1; no other machine can open it),
+it is read-only, and it never shows texts held under a restricted
+licence. The pages ask the same tools an AI assistant uses, so both give
+the same answers.
+
+![Nabu Server's Read screen: the opening of the Aeneid with its date, upstream, licence and citation](site/assets/img/server/read.png)
+
+Every screen, with more pictures: the site's
+**[Nabu Server](https://arvicco.github.io/nabu/server/)** page; ports,
+fonts for signs, what is withheld and why, and reporting a fault:
+[docs/manual/nabu-server.md](docs/manual/nabu-server.md).
+
 ## Run the demo
 
 No clone, no sync: the public `ghcr.io/arvicco/nabu-ancient-corpora:1.9.0` image

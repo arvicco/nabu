@@ -239,9 +239,12 @@ module Nabu
     # already knows the unit this run takes and its rows (FtsWritePath),
     # and every unit run ledgers the rows it touched (fts_append: rows
     # written; fts_rewrite: written + deleted), so the unit is priced at
-    # the ledger's per-row pace times THIS run's rows. The pace is the
-    # rated row with the most rows (StageTimings.largest — a small run's
-    # fixed tail would be multiplied by millions). No rated row: the unit
+    # THIS run's rows by StageTimings.unit_price: the fit (a fixed part
+    # plus a per-row part) over every rated run of the stage, and past the
+    # biggest measured run never less than that run's pace scaled (a
+    # small run's ratio would multiply its fixed tail by millions; the
+    # biggest run's alone would under-price a small one). The write-path
+    # classifier prices its rewrite side the same way. No rated row: the unit
     # CANNOT be scaled, the line says so, and the figure is the
     # conservative floor from its rows (the shadow's floor) — never a
     # last run offered as the price.
@@ -257,8 +260,8 @@ module Nabu
       stage = write && UNIT_STAGES[write.path] or return nil
 
       rows = unit_rows(write)
-      rated = Store::StageTimings.largest(ledger, kind: "sync", stage: stage)
-      if rated.nil?
+      price = Store::StageTimings.unit_price(ledger, kind: "sync", stage: stage, rows: rows)
+      if price.nil?
         return Stage.new(scope: slug, stage: stage, seconds: rows.to_f / SHADOW_FLOOR_ROWS_PER_SECOND,
                          ledgered: false,
                          basis: "UNPRICED — no rated #{stage} row in the ledger, so the rows cannot be scaled; " \
@@ -266,10 +269,8 @@ module Nabu
                                 "#{Eta.commas(rows)} rows")
       end
 
-      seconds = rated[:seconds].to_f * rows / rated[:rows]
-      Stage.new(scope: slug, stage: stage, seconds: seconds, ledgered: true,
-                basis: "ledger: #{format_duration(rated[:seconds])} over #{Eta.commas(rated[:rows])} rows " \
-                       "(the biggest rated #{stage} run), scaled for #{Eta.commas(rows)} rows")
+      Stage.new(scope: slug, stage: stage, seconds: price.seconds, ledgered: true,
+                basis: "ledger: #{price.basis}; scaled for #{Eta.commas(rows)} rows")
     end
 
     # A LOAD's index step priced before its parse (LongRuns.load_price) from
@@ -460,22 +461,22 @@ module Nabu
     # read from the last run, not scaled to this one.
     LAST_RUN = "last run, not scaled"
 
-    # The sync's slice stage (until_parsed note): its size is the parse's.
-    UNTIL_PARSED = "unknown until parsed — the last run's figure, not a price"
-
     # +write+ (gate!'s note): the member's forecast write unit — priced by
     # its rows and planned in place of the slice stage it contains. A
     # :shadow write keeps the slice stage (its in-place remainder), labeled.
+    # +until_parsed+ without a +write+ (the sync preflight): the unit is
+    # priced over the rows the source's last runs wrote (last_runs_unit).
     def plan(ledger, slug:, stages: IndexWatcher::REFRESH_STAGES, write: nil, until_parsed: false)
       unit = price_write(ledger, slug, write)
       return Plan.new(slug: slug, stages: [unit].compact) unless Store::StageTimings.table?(ledger)
 
-      stages -= [SLICE_STAGE] if unit
       unknown = until_parsed && unit.nil?
+      unit ||= last_runs_unit(ledger, slug) if unknown
+      stages -= [SLICE_STAGE] if unit
       rows = stages.filter_map do |stage|
         last = Store::StageTimings.last(ledger, kind: "sync", scope: slug, stage: stage)
         next unless last
-        next unparsed_slice(ledger, slug, last) if unknown && stage == SLICE_STAGE
+        next unparsed_slice(slug, last) if unknown && stage == SLICE_STAGE
 
         Stage.new(scope: slug, stage: stage, seconds: last[:seconds].to_f, basis: LAST_RUN)
       end
@@ -486,42 +487,63 @@ module Nabu
     # fts_append / fts_rewrite, timed INSIDE the slice stage).
     ROWED_UNITS = %w[fts_append fts_rewrite].freeze
 
-    # const: seconds between a slice timing and the row-counted unit timed inside it
-    UNIT_BESIDE = 120
+    # The sync preflight's account of its basis (last_runs_unit).
+    UNTIL_PARSED_WORK = "priced before the parse from the rows its last runs wrote " \
+                        "(this run's own are set by its parse)"
 
-    # == A slice timing is a figure only beside the rows it wrote
+    # How many of a source's last row-counted index writes set the range.
+    LAST_RUNS = 5
+
+    # == A sync's index step, priced before its parse
     #
-    # MEASURED 2026-12-23: `sync oracc --parse-only` was refused on its
-    # slice's last timing — 32m16s, a whole-slice rewrite of 2026-09-26 —
-    # though the index now writes document by document; the run it fronted
-    # appended in 43 s. The slice timing carries no row count; the write
-    # unit timed inside it does (fts_append: rows written; fts_rewrite:
-    # written + deleted). So the sync preflight reads the slice's last
-    # timing only when a row-counted unit was timed beside it (the same
-    # run) — the line then names those rows; a slice timing with no rows
-    # beside it is an older write grain and NO figure: it is planned at
-    # zero, said so, and never refuses a run.
-    def unparsed_slice(ledger, slug, last)
-      unit = rowed_unit_beside(ledger, slug, last[:finished_at])
-      if unit
-        return Stage.new(scope: slug, stage: SLICE_STAGE, seconds: last[:seconds].to_f,
-                         basis: "#{UNTIL_PARSED} (it wrote #{Eta.commas(unit[:rows])} rows, #{unit[:stage]})")
-      end
+    # A sync's rows are set by its parse, which runs after this preflight.
+    # MEASURED 2026-12-12: a re-sync printed its slice's last run (34 s)
+    # unscaled and took a ~70-minute shadow; MEASURED 2026-12-26: a
+    # refresh printed "unknown until parsed" and its rewrite was then
+    # forecast at ~919 minutes (the latest small run's ratio) and held. So
+    # the preflight prices the index write unit — the measured fit
+    # (StageTimings.unit_price) — over the rows the source's last
+    # LAST_RUNS row-counted writes wrote, as a range when those differ;
+    # the plan carries the high end. It says its basis: a comparable run's
+    # rows, not this run's (the parse sets those, and the write path's own
+    # line prices them exactly before the write). nil when the source has
+    # no row-counted write on record.
+    def last_runs_unit(ledger, slug)
+      runs = ledger[Store::StageTimings::TABLE].where(kind: "sync", scope: slug, stage: ROWED_UNITS)
+                                               .where(Sequel[:rows] >= 1).order(Sequel.desc(:id))
+                                               .limit(LAST_RUNS).select_map(%i[stage rows])
+      return nil if runs.empty?
 
+      priced = runs.filter_map do |stage, rows|
+        price = Store::StageTimings.unit_price(ledger, kind: "sync", stage: stage, rows: rows)
+        price && [stage, rows, price]
+      end
+      low, high = priced.minmax_by { |_, _, price| price.seconds }
+      Stage.new(scope: slug, stage: high[0], seconds: high[2].seconds, ledgered: true,
+                basis: last_runs_words(low, high, priced.map { |_, rows, _| rows }))
+    end
+
+    def last_runs_words(low, high, rows)
+      price = if format_duration(low[2].seconds) == format_duration(high[2].seconds)
+                "~#{format_duration(high[2].seconds)}"
+              else
+                "~#{format_duration(low[2].seconds)}–~#{format_duration(high[2].seconds)}"
+              end
+      span = rows.minmax.uniq.map { |count| Eta.commas(count) }.join("–")
+      runs = rows.size == 1 ? "its last run" : "its last #{rows.size} runs"
+      "#{price} for the #{span} rows #{runs} wrote (#{high[2].basis}); this run's own rows are set by its parse"
+    end
+
+    # A slice timing with no row-counted write on record (an older write
+    # grain — MEASURED 2026-12-23: `sync oracc --parse-only` was refused
+    # on a 32-minute whole-slice timing of 2026-09-26 though the index now
+    # writes document by document) is NO figure: planned at zero, said
+    # so, and never refuses a run.
+    def unparsed_slice(slug, last)
       Stage.new(scope: slug, stage: SLICE_STAGE, seconds: 0.0,
                 basis: "not priced — its last timing (#{format_duration(last[:seconds])}, " \
                        "#{last[:finished_at].to_s[0, 10]}) recorded no rows written (an older write grain); " \
                        "this run's rows are unknown until parsed")
-    end
-
-    def rowed_unit_beside(ledger, slug, at)
-      return nil if at.nil?
-
-      ledger[Store::StageTimings::TABLE].where(kind: "sync", scope: slug, stage: ROWED_UNITS)
-                                        .where(Sequel[:rows] >= 1)
-                                        .where(Sequel[:finished_at] >= at - UNIT_BESIDE)
-                                        .where(Sequel[:finished_at] <= at + UNIT_BESIDE)
-                                        .order(Sequel.desc(:id)).select(:stage, :rows).first
     end
 
     # The printed plan: one header with the predicted total, one line per
@@ -532,9 +554,12 @@ module Nabu
 
       header =
         if plan.until_parsed
-          "index preflight: #{plan.slug} — inline index work unknown until parsed (the parse sets the rows the " \
-            "index step writes and its write path); the last run's stages, not a price, " \
-            "~#{format_duration(plan.total)} in all:"
+          basis = if plan.stages.any? { |row| ROWED_UNITS.include?(row.stage) }
+                    UNTIL_PARSED_WORK
+                  else
+                    "unknown until parsed (no row-counted index write on record)"
+                  end
+          "index preflight: #{plan.slug} — inline index work #{basis}, ~#{format_duration(plan.total)} in all:"
         else
           "index preflight: #{plan.slug} — predicted inline index work ~#{format_duration(plan.total)} " \
             "(ledger, per stage):"
@@ -552,7 +577,7 @@ module Nabu
       return nil if accept_long || plan.total.nil? || plan.total <= budget
 
       work = if plan.until_parsed
-               "last-run inline index work (this run's unknown until parsed)"
+               "inline index work #{UNTIL_PARSED_WORK.sub('before the parse ', '')}"
              else
                "predicted inline index work"
              end

@@ -3,6 +3,7 @@
 require_relative "../normalize"
 require_relative "../languages"
 require_relative "dictionary_language"
+require_relative "gloss_mend"
 require_relative "../timeline"
 require_relative "language_aliases"
 require_relative "lemma_key_scope"
@@ -259,11 +260,15 @@ module Nabu
              .where(dictionary_keys(form, language))
              .where(Sequel[:dictionary_entries][:withdrawn] => false)
         ds = ds.where(DictionaryLanguage.filter(@catalog, language)) if language
-        ds.order(Sequel[:dictionaries][:slug], Sequel[:dictionary_entries][:entry_id])
-          .limit(DICTIONARY_LIMIT)
-          .select(Sequel[:dictionaries][:slug], Sequel[:dictionary_entries][:urn],
-                  Sequel[:dictionary_entries][:headword], Sequel[:dictionary_entries][:gloss])
-          .map { |row| DictionaryLink.new(**row) }
+        rows = ds.order(Sequel[:dictionaries][:slug], Sequel[:dictionary_entries][:entry_id])
+                 .limit(DICTIONARY_LIMIT)
+                 .select(Sequel[:dictionary_entries][:id].as(:entry_row_id), Sequel[:dictionaries][:slug],
+                         Sequel[:dictionary_entries][:urn], Sequel[:dictionary_entries][:headword],
+                         Sequel[:dictionary_entries][:gloss])
+                 .all
+        # A gloss cut inside its entry's leading note reads as define shows it (GlossMend).
+        GlossMend.rows(@catalog, rows, id_key: :entry_row_id)
+                 .map { |row| DictionaryLink.new(**row.except(:entry_row_id)) }
       end
 
       def dictionary_keys(form, language)

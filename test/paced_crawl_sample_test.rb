@@ -106,6 +106,29 @@ class PacedCrawlSampleTest < Minitest::Test
     end
   end
 
+  # A source whose list is not held (and that has no crawl-list hook to
+  # seed it) lists nothing: the sample says the list is not held, never
+  # "nothing stopped" — a pass that read nothing is no clean sample.
+  def test_a_sample_over_a_list_not_held_says_so
+    Dir.mktmpdir do |dir|
+      result = S.new(adapter: Source.new(0), workdir: dir).run!
+      assert_equal 0, result.asked
+      assert_equal "the list is not held (1 lane(s) list nothing): nothing asked, nothing sampled", result.line
+    end
+  end
+
+  # Every listed item already held is a finished list, not a missing one.
+  def test_a_sample_over_a_list_all_held_says_nothing_is_left
+    source = Source.new(3)
+    Dir.mktmpdir do |dir|
+      FileUtils.mkdir_p(File.join(dir, "texts"))
+      %w[001 002 003].each { |id| File.write(source.path(dir, id), "held") }
+      result = S.new(adapter: source, workdir: dir).run!
+      assert_equal "every 20th of 0 listed not yet held: 0 asked, 0 served, 0 parsed; nothing left to sample",
+                   result.line
+    end
+  end
+
   # A source whose list only its fetch reads (the crawl-list hook): the
   # sample seeds the list first, as a crawl start would, and the seeding
   # request's body is parsed with the rest.

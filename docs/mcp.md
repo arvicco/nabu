@@ -405,7 +405,9 @@ with one pin on GitHub or GitLab whose `canonical/<slug>/` is the checkout,
 the document's stored file at the pinned commit in the host's documented
 blob form (`Nabu::DocumentAddresses.git_blob`). Nothing else is guessed. A
 Perseus-family citation also names the printed edition (`Edition:` — the
-TEI header's editors and imprint date, as `nabu cite` prints it).
+TEI header's editors, edition title, place, publisher, imprint date and
+series, as `nabu cite` prints it; where the header holds no imprint, the
+work's `__cts__.xml` description of the edition, verbatim).
 
 ### `nabu_concord`
 
@@ -450,6 +452,20 @@ Contract additions (2026-12-23, all additive — no existing key changed):
   filters, the sort, sample and seed, the library state (`id`, `recorded`
   date), `total`, `total_bounded`, the date and the Nabu version — what a
   citation of the concordance needs. A cut walk adds present-only `notes`.
+
+Contract additions (2026-12-26, all additive — no existing key changed):
+
+- **Paging** — `offset` (0 or more; refused with `sample`): the lines
+  after the first `offset` in the page's order, within the matches read.
+  A present-only `offset` key echoes it, and the note names the lines
+  shown ("rows 26–50 of …").
+- **Each row's date** — `date` `{span, basis, century}`, nabu_search's hit
+  shape (the document's primary dated row; all three null when undated).
+- **Counts** — every non-empty payload carries `counts`: `over` (the
+  matches read, at most 2,000), `complete` (whether they are every match),
+  `language` and `source` (`[{language|source, passages}]`, most first)
+  and `century` (`[{century, passages}]` in time order, the century of the
+  document's primary date; `null` = undated, last).
 
 ### `nabu_align`
 
@@ -531,7 +547,8 @@ work is in-catalog (`Il. 1.1` → the actual Iliad line, one `nabu_show`
 away); unresolved citations keep their display text and a null urn. Lemma
 hits from `nabu_search` carry these glosses too. A leading asterisk
 (`*bogъ`; quote it in a shell — zsh globs a bare `*`) scopes to the
-reconstruction shelves (P14-1), whose entries also carry their descendant
+reconstruction shelves (P14-1) and the comparative sets headed by a
+reconstruction (the ACD's, under `map`; `lang: "map-pro"` reaches them), whose entries also carry their descendant
 `reflexes` (bounded, attested-first, honest totals — this conversational
 surface stays capped by design; the CLI `nabu define --long` is the
 unbounded, grouped-by-language expansion, P14-11); proto headwords fold
@@ -741,11 +758,17 @@ lists **all** candidate signs (each naming the matching list token via the
 present-only `via` key), never one silently. An **Egyptian hieroglyph**
 (𓅃) or Gardiner-style code (G5, N35) serves the Unikemet card — catalog
 code, description, function, phonetic value, JSesh/Hieroglyphica/IFAO
-concordances, aes `hiero_inventar` attestation. A Han character answers a
-state note — the Han card is CLI-only for now (`nabu char`'s `--json`
-contract froze at P72-2, the reading lane's at P77-r15; MCP exposure is a
-documented gap, `nabu_define` serves Han dictionary entries meanwhile); a
-missing module answers the sync-hint note (the lane-off rule). Absent data is null/[], never a placeholder.
+concordances, aes `hiero_inventar` attestation. **One Han character** (by
+the Unicode script property) serves the Han card — the payload `nabu char
+--json` prints, from the same `Query::Char` code, plus `kind: "han"` and the
+reference envelope (the Unihan shelf's licence top-level, every held
+dictionary that answered in `attribution`); with no Han dictionary held it
+answers a note naming `nabu sync unihan`. Any other input — a single
+non-Han letter included — is a name: one the sign lists do not hold answers
+a miss, the empty sign-card keys plus `note` ("No sign is held under …"),
+`nearest` (the sign names spelled closest to a mistyped one, [] when none)
+and `takes` (what the tool takes). A missing module answers the sync-hint
+note (the lane-off rule). Absent data is null/[], never a placeholder.
 
 ### `nabu_signs`
 

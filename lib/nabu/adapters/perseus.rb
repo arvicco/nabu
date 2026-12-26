@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "nokogiri"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -192,6 +193,11 @@ module Nabu
       #   ("tlg0012" / "tlg0012.tlg001") — the keys the in-library
       #   glaux/diorisis concordance joins on.
       # - work: the work title discover resolved (the document title).
+      # - the printed edition (#printed_edition): edition_title,
+      #   edition_statement, edition_pub_place, edition_publisher,
+      #   edition_volume, edition_series, edition_series_volume — or,
+      #   where the header names neither place nor publisher,
+      #   edition_description (the __cts__.xml line, verbatim).
       #
       # The header carries no origin place (pubPlace is the PRINTING
       # place) — places stay unplaced, declared in config/postures/.
@@ -205,7 +211,8 @@ module Nabu
           "cts_textgroup" => textgroup,
           "cts_work" => work,
           "work" => document_ref.metadata["title"]
-        }.compact.reject { |_, value| value.respond_to?(:empty?) && value.empty? }
+        }.merge(printed_edition(document_ref, header[:printed] || {}))
+          .compact.reject { |_, value| value.respond_to?(:empty?) && value.empty? }
       end
 
       # Bring the vendored upstream snapshot up to date via the shared
@@ -271,8 +278,65 @@ module Nabu
         {
           author: clean_text(doc.at_xpath("//fileDesc/titleStmt/author")&.text),
           editors: doc.xpath("//fileDesc/titleStmt/editor").filter_map { |node| clean_text(node.text) }.uniq,
-          source_date: clean_text(doc.at_xpath("//sourceDesc//imprint/date")&.text)
+          source_date: clean_text(doc.at_xpath("//sourceDesc//imprint/date")&.text),
+          printed: header_imprint(doc)
         }
+      end
+
+      # The printed edition's record, keyed for the document metadata.
+      # The header's sourceDesc biblStruct/monogr is the structured
+      # record (place and publisher apart; the FIRST imprint, as the
+      # imprint date above — a later one is a reprint), and it answers
+      # whenever it names a place or a publisher (1,601 of perseus-greek's
+      # 1,612 files, census 2026-12-26). Otherwise the work's __cts__.xml
+      # description of this edition is carried whole as
+      # edition_description: a prose catalogue line ("… Kaibel, Georg,
+      # editor. Leipzig: Teubner, 1887-1892.") whose parts are never
+      # split by guesswork. PTA overrides this (its own header shape).
+      def printed_edition(document_ref, imprint)
+        return imprint if imprint["edition_pub_place"] || imprint["edition_publisher"]
+
+        description = cts_edition_description(document_ref)
+        description ? imprint.merge("edition_description" => description) : imprint
+      end
+
+      VOLUME_SCOPE = "biblScope[@unit='volume' or @type='volume']"
+      private_constant :VOLUME_SCOPE
+
+      def header_imprint(doc)
+        struct = doc.at_xpath("//sourceDesc//biblStruct[monogr]")
+        return {} if struct.nil?
+
+        monogr = struct.at_xpath("monogr")
+        imprint = monogr.at_xpath("imprint")
+        {
+          "edition_title" => clean_text(monogr.at_xpath("title[not(@type='sub')]")&.text),
+          "edition_statement" => clean_text(monogr.at_xpath("edition")&.text),
+          "edition_pub_place" => joined_text(imprint&.xpath("pubPlace")),
+          "edition_publisher" => joined_text(imprint&.xpath("publisher")),
+          "edition_volume" => clean_text(monogr.at_xpath(VOLUME_SCOPE)&.text),
+          "edition_series" => clean_text(struct.at_xpath("series/title")&.text),
+          "edition_series_volume" => clean_text(struct.at_xpath("series/#{VOLUME_SCOPE}")&.text)
+        }.compact
+      end
+
+      # "London; New York" — every value in document order, each once.
+      def joined_text(nodes)
+        values = Array(nodes).filter_map { |node| clean_text(node.text) }.uniq
+        values.empty? ? nil : values.join("; ")
+      end
+
+      # The <ti:description> of this edition (or translation) in the
+      # work-level __cts__.xml, nil when absent.
+      def cts_edition_description(document_ref)
+        path = File.join(File.dirname(document_ref.path), "__cts__.xml")
+        return nil unless File.file?(path)
+
+        edition = File.basename(document_ref.path, ".xml").split(".").last
+        doc = Nokogiri::XML(SourceRead.utf8_file(path, label: "perseus work"))
+        node = doc.xpath("//ti:edition | //ti:translation", CTS_NS)
+                  .find { |candidate| candidate["urn"].to_s.end_with?(".#{edition}") }
+        clean_text(node&.at_xpath("ti:description", CTS_NS)&.text)
       end
 
       def header_slice(path)

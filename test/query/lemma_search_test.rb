@@ -867,6 +867,41 @@ module Query
       assert_equal %w[urn:d:xct:011a:T1], search("འགྲོ", source: "classical-tibetan", walk_ceiling: nil).map(&:urn)
     end
 
+    # The lemma card's key scope (Query::LemmaKeyScope), on the search: ཆོས
+    # folds, through the EWTS transcode the Tibetan index uses, to the
+    # "chos" a Latin "Chos" folds to (the live digiliblt row). Typed in
+    # Tibetan script it is a Tibetan lemma, the tsheg-closed key included;
+    # typed in Latin letters it makes no script claim.
+    def seed_chos
+      source = Nabu::Store::Source.create(slug: "derge-kangyur", name: "Derge", adapter_class: "TestAdapter",
+                                          license_class: "open")
+      tibetan = make_document(urn: "urn:d:toh1", source: source, title: "Toh 1", language: "xct")
+      make_passage(tibetan, urn: "urn:d:toh1:7a.1", text: "ཆོས་དང་ལྡན་པ་", sequence: 0, language: "xct",
+                            lemmas: [%w[ཆོས ཆོས་]])
+      make_passage(tibetan, urn: "urn:d:toh1:7a.2", text: "ཆོས་ཀྱི་རྒྱལ་པོ་", sequence: 1, language: "xct",
+                            lemmas: [%w[ཆོས་ ཆོས་]])
+      latin = make_document(urn: "urn:d:dlt", title: "Glossae", language: "lat")
+      make_passage(latin, urn: "urn:d:dlt:380", text: "Choum, naturam uniuersam, a chao.", sequence: 0,
+                          language: "lat", lemmas: [%w[Chos Choum]])
+      rebuild!
+      # The live index keys the dated layer's ཆོས་ with its tsheg ("chos ").
+      closed = Nabu::Store::Passage.first(urn: "urn:d:toh1:7a.2").id
+      key = Nabu::Normalize.search_form("ཆོས་", language: "xct")
+      @fulltext[Nabu::Store::Indexer::LEMMA_TABLE].where(passage_id: closed).update(lemma_folded: key)
+    end
+
+    def test_a_tibetan_script_lemma_keeps_to_tibetan
+      seed_chos
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+
+      assert_equal %w[urn:d:toh1:7a.1 urn:d:toh1:7a.2], search("ཆོས").map(&:urn).sort
+      assert_equal 2, query.count("ཆོས")
+      assert_equal 2, query.bounded_count("ཆོས", ceiling: 10)
+      assert_empty search("ཆོས", lang: "lat"), "an explicit --lang still decides, as on the card"
+      assert_equal %w[urn:d:dlt:380 urn:d:toh1:7a.1], search("chos").map(&:urn).sort,
+                   "typed in Latin letters, the key is no script claim"
+    end
+
     def test_count_totals_the_attestations_under_the_filters
       seed_window_exhausting_lemmas(open_rows: 25)
 

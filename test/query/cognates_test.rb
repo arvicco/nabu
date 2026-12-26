@@ -203,6 +203,16 @@ module Query
                    "the doubled closure row renders one witness word"
     end
 
+    # The root's gloss laid cut inside its leading note (Query::GlossMend)
+    # reads as define shows it: the first sense after the note.
+    def test_a_root_gloss_cut_inside_its_note_is_mended
+      seed_gospel_verses
+      rebuild!
+      @catalog[:dictionary_entries].where(urn: "urn:nabu:dict:wiktionary-ine-pro:bʰeh₂g-:root")
+                                   .update(gloss: "(root; cf", body: "(root; cf. Greek) to share out\nmore")
+      assert_equal "to share out", run_cognates("MARK 1.1").groups.first.root.gloss
+    end
+
     def test_a_root_reached_by_one_language_only_is_no_cognate_hit
       seed_gospel_verses
       rebuild!

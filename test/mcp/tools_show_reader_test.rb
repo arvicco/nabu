@@ -107,6 +107,30 @@ module MCP
       end
     end
 
+    # The printed edition's place and publisher reach the tool's citation:
+    # the record is the one the Perseus adapter mines from the real Iliad
+    # fixture, and the payload answers the philologist's citation task
+    # (author, work, passage, editors, place, in that order).
+    def test_a_perseus_citation_names_the_edition_place_and_publisher
+      fixtures = File.join(Nabu::TestSupport.fixtures("perseus"), "greekLit")
+      adapter = Nabu::Adapters::Perseus.new
+      iliad = adapter.discover(fixtures).find { |ref| ref.id.end_with?("tlg0012.tlg001.perseus-grc2") }
+      parsed = adapter.parse(iliad)
+      perseus = Nabu::Store::Source.create(slug: "perseus-greek", name: "Perseus", adapter_class: "Nabu::Adapters::Perseus",
+                                           license_class: "attribution", license: "CC BY-SA 4.0", enabled: true)
+      doc = Nabu::Store::Document.create(source_id: perseus.id, urn: parsed.urn, title: parsed.title, language: "grc",
+                                         content_sha256: "x", revision: 1,
+                                         metadata_json: JSON.generate(parsed.metadata))
+      @catalog[:document_facets].insert(document_id: doc.id, facet: "author", value: parsed.metadata["author"])
+      Nabu::Store::Passage.create(document_id: doc.id, urn: "#{parsed.urn}:9.413", sequence: 0, language: "grc",
+                                  text: "εἰ μέν κ᾽ αὖθι μένων", text_normalized: "ει μεν κ αυθι μενων",
+                                  annotations_json: "{}", content_sha_raw: "x", revision: 1)
+
+      raw = tools.call("nabu_show", { "urn" => "#{parsed.urn}:9.413" })[:content][0][:text]
+      assert_match(/"cit\w*"\s*:\s*"[^"]*Homer[^"]*Iliad[^"]*9\.413[^"]*Monro[^"]*Allen[^"]*Oxford/, raw)
+      assert_includes JSON.parse(raw).fetch("citation"), "Oxford: Clarendon Press, 1908-1920"
+    end
+
     def test_a_range_carries_no_citation_of_its_own
       refute call("nabu_show", { "urn" => "#{DOC}:1.1-1.3" }).key?("citation")
     end

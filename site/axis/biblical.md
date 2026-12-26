@@ -70,7 +70,7 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `arak29-bible` | texts | nc | 75 docs / 35,347 passages |
 | `bdb-aramaic` | dictionary | open | 863 entries |
 | `bdb-full` | dictionary | open | 11,015 entries |
-| `betamasaheft-works` | texts | attribution | 3,825 docs / 66,940 passages |
+| `betamasaheft-works` | texts | attribution | 3,849 docs / 67,014 passages |
 | `bhsa` | texts | nc | 39 docs / 23,213 passages |
 | `biblia-medieval` | texts | attribution | 456 docs / 215,662 passages |
 | `bridging` | crosswalk module | attribution | verse crosswalk between the OSHB and BHSA Hebrew Bibles |
@@ -117,7 +117,7 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `vulgate` | texts | open | 73 docs / 35,809 passages |
 | `wulfila` | texts | nc | 21 docs / 4,340 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `hbo` 56,151 · `grc` 17,979 · `gez` 3,975 · `arc` 1,279 · `eng` 1,142 · `syc` 1,033 · `cop` 763 · `osp` 456 · `lat` 222 · `chu` 153 … and 14 more (`nabu axis biblical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `hbo` 56,151 · `grc` 17,979 · `gez` 3,999 · `arc` 1,279 · `eng` 1,142 · `syc` 1,033 · `cop` 763 · `osp` 456 · `lat` 222 · `chu` 153 … and 14 more (`nabu axis biblical` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 … and 35 more (`nabu axis biblical` lists all).
 

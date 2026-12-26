@@ -39,9 +39,11 @@ module Nabu
     module ColonialSpelling
       # The scopes: a search confined to these sources, or asserting one of
       # these languages, reads the query in the colonial spelling too.
-      # Never unscoped: the Quechua candidates are real words of other
-      # languages too (an o→u swap finds Spanish), and the Parra variants
-      # would multiply every k/q/tz query library-wide.
+      # The Quechua reading is never unscoped: its candidates are real
+      # words of other languages too (an o→u swap finds Spanish). The full
+      # Parra reading would multiply every k/q/tz query library-wide; with
+      # no scope named only its held, lettered forms are tried
+      # (#parra_held_forms).
       # census: 2026-12-25 — the held sources and languages that carry the
       # colonial Mayan letters and colonial Quechua spelling; a new source of
       # either kind joins its list.
@@ -63,7 +65,14 @@ module Nabu
         [/q#{APOSTROPHE}/o, %w[ꜫ]],
         [/q(?!u)/, %w[ꜫ]],
         [/k#{APOSTROPHE}/o, %w[ꜭ]],
-        [/k/, %w[ꜭ]]
+        [/k/, %w[ꜭ]],
+        # The modern alphabet (the Guatemalan academy's, 1987): j where
+        # the colonial text writes h (ojer tzij → oher ꜩih; ajaw → ahau),
+        # w where it writes v before a vowel and u after one (waral →
+        # varal, winaq → vinac). The held K'iche' and Kaqchikel carry no w
+        # (1 passage of 155, none of 229) and j only in Spanish words.
+        [/j/, %w[h]],
+        [/w/, %w[v u]]
       ].freeze
       # The Parra letters spelled out in the standard letters, for the
       # reading line a hit in them carries.
@@ -146,6 +155,49 @@ module Nabu
                   [parts.map { |part| part.is_a?(Array) ? part[1] : part }.join]
                 end
         forms - [src]
+      end
+
+      # The library-wide Parra reading (a search with no source, source
+      # list or language named): whole-query forms in the index's folded
+      # form, each word replaced by its Parra spellings the index holds
+      # (+frequencies+ as for #quechua_forms), keeping only forms that
+      # carry a Parra letter. Such a form reaches only text written in the
+      # letters — by the census below, the two colonial Mayan shelves and
+      # the tz ligature (ꜩ) of early German print, which reads the same —
+      # so the reading adds no noise elsewhere; a query whose held
+      # readings carry no Parra letter is left as typed.
+      # census: 2026-12-26 — where the Parra letters occur in the library
+      # (the index's character census): popolwuj (ꜩ ꜫ ꜭ), brinton (ꜫ ꜭ ꜯ),
+      # hab-edoc (ꜩ, 20 German documents) and okhc (ꜫ, 1 document).
+      def parra_held_forms(query, frequencies:)
+        tokens = Nabu::Normalize.nfc(query.to_s).downcase.split
+        return [] if tokens.empty? || tokens.any? { |token| token.match?(SYNTAX) }
+
+        per_token = tokens.map { |token| parra_spellings(token) }
+        return [] unless per_token.flatten.any? { |term| term.match?(PARRA_LETTERS) }
+
+        counts = frequencies.call(per_token.flatten.uniq) or return []
+        held = tokens.each_with_index.map do |token, index|
+          kept = per_token[index].select { |term| counts.fetch(term, 0).positive? }.sort_by { |term| -counts[term] }
+          kept.empty? ? [parra_fold(token)] : kept
+        end
+        forms = trim(held).then { |lists| lists.first.product(*lists.drop(1)) }.map { |words| words.join(" ") }
+        forms.grep(PARRA_LETTERS) - [tokens.map { |token| parra_fold(token) }.join(" ")]
+      end
+
+      # Every Parra spelling of one word, as typed included, folded the way
+      # the index folds K'iche' (bounded by MAX_CANDIDATES).
+      def parra_spellings(token)
+        choices = segments(token, PARRA_SITES).map { |part| part.is_a?(Array) ? part : [part] }
+        spellings = [""]
+        choices.each do |options|
+          spellings = spellings.flat_map { |head| options.map { |option| head + option } }.first(MAX_CANDIDATES)
+        end
+        spellings.map { |spelling| parra_fold(spelling) }.uniq
+      end
+
+      def parra_fold(text)
+        Nabu::Normalize.search_form(text, language: PARRA_LANGUAGES.first)
       end
 
       # +text+ with the Parra letters spelled out, or nil when it has none.

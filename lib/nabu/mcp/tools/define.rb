@@ -64,7 +64,7 @@ module Nabu
                    default: DEFINE_DEFAULT_LIMIT, description: "Maximum entries returned." },
           lect: { type: "string",
                   description: "Restrict to shelves whose (language, source) RESOLUTION is this " \
-                               "lect id or a more specific one under it (P59-3, nabu-lects " \
+                               "lect id or a more specific one under it (nabu-lects " \
                                "module; dictionary grain — per-source overrides included, so " \
                                "derom's la-vul scopes under roa, never lat). Errors if the " \
                                "module is not synced on this box." },
@@ -195,7 +195,8 @@ module Nabu
         end
         json(root: link.root, scheme: link.scheme.to_s, arabic: link.arabic, tier: link.tier&.to_s,
              headings: link.headings, total: link.total,
-             entries: results.map { |result| attach_notes(catalog, result, define_payload(result)) },
+             entries: with_entry_labels(catalog,
+                                        results.map { |result| attach_notes(catalog, result, define_payload(result)) }),
              note: root_note(link, results.size))
       end
 
@@ -286,12 +287,16 @@ module Nabu
       def render_define_lookup(lookup, lemma:, limit:, catalog:, stages: [])
         return json(entries: [], note: define_miss_note(lemma)) if lookup.entries.empty?
 
+        # Each overview row and entry carries its labels (tools/labels.rb):
+        # the shelf's own lect where it has one, else the entry's language.
         payload = {
-          overview: lookup.overview.map do |line|
+          overview: with_entry_labels(catalog, lookup.overview.map do |line|
             { dictionary: line.dictionary_slug, dictionary_title: line.dictionary_title, language: line.language,
               headword: line.headword, gloss: line.gloss, entries: line.entries, names: line.names }
-          end,
-          entries: lookup.entries.map { |result| attach_notes(catalog, result, define_payload(result)) },
+          end),
+          entries: with_entry_labels(catalog, lookup.entries.map do |result|
+            attach_notes(catalog, result, define_payload(result))
+          end),
           total: lookup.total,
           note: define_lookup_note(lookup, limit)
         }

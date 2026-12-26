@@ -63,7 +63,8 @@ aside.panel { background: var(--card); border: 1px solid var(--line); border-rad
 aside.panel h2 { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); margin: 14px 0 4px; }
 aside.panel h2:first-child { margin-top: 0; }
 aside.panel p { margin: 0; }
-.cite { font-size: .88em; background: var(--chip); border-radius: 6px; padding: 8px; margin-top: 4px; }
+.cite { font-size: .88em; background: var(--chip); border-radius: 6px; padding: 8px; margin-top: 4px;
+  overflow-wrap: anywhere; }
 ul.copies { padding-left: 18px; margin: 4px 0; }
 /* Define */
 table.overview { border-collapse: collapse; width: 100%; font-size: .92em; margin: 8px 0 18px; }
@@ -83,3 +84,69 @@ dl.codes dt { color: var(--mute); }
 dl.codes dd { margin: 0; }
 .foot { max-width: 900px; margin: 0 auto; padding: 16px; font-size: .8em; color: var(--mute); }
 .licence-text { overflow-wrap: anywhere; white-space: normal; }
+/* Concordance: one grid, so the keyword column lines up down the page;
+   each context is clipped on its far side, never beside the keyword. */
+.kwic-counts { margin: 4px 0 10px; }
+.kwic-count { margin: 2px 0; font-size: .9em; }
+.kwic-count b { color: var(--mute); font-weight: normal; }
+.kwic { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 0;
+  align-items: baseline; margin: 8px 0; }
+.kwic > div { padding: 3px 0; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; }
+.kwic .kwic-head { color: var(--mute); font-size: .8em; text-transform: uppercase; letter-spacing: .06em; }
+.kwic .kwic-head:nth-child(1) { text-align: right; padding-right: .5em; }
+.kwic .kwic-head:nth-child(2) { text-align: center; }
+.kwic .kwic-head:nth-child(3) { padding-left: .5em; }
+.kwic .left { display: flex; justify-content: flex-end; text-align: right; padding-right: .5em; }
+.kwic .right { display: flex; justify-content: flex-start; text-align: left; padding-left: .5em; }
+.kwic .left > span, .kwic .right > span { flex: none; }
+.kwic .key { text-align: left; }
+.kwic .key.rtl { text-align: right; }
+.kwic .key a { font-weight: 600; color: var(--fg); background: var(--mark); border-radius: 2px; padding: 0 2px;
+  text-decoration: none; }
+.kwic .key a:hover { text-decoration: underline; }
+.kwic .kwic-meta { font-size: .78em; color: var(--mute); grid-column: 1 / -1; padding: 0 0 5px; white-space: normal;
+  text-align: center; }
+.kwic > .left, .kwic > .key, .kwic > .right { border-bottom: 0; padding-bottom: 1px; }
+.kwic-paging { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+/* The head row sits on one line whatever its cells hold (the label column's
+   head is empty), and a row's label strip keeps the line's baseline. */
+.kwic > .kwic-head { align-self: end; }
+.kwic .kwic-meta .labels { vertical-align: baseline; }
+.kwic .kwic-head:nth-child(4) { display: none; }
+/* Labels — the strip on every text and entry (labelStrip in app.js):
+   language or lect · date · kind · place · licence. The language label is
+   filled with its branch's hue (else its family's; an isolate or an
+   unplaced language takes the neutral fill); the others are outlined in one neutral
+   colour, so a filled label always means language. The hue table is here
+   and only here: forty fills per theme, each checked for contrast (WCAG
+   AA, 4.5:1) against --fam-ink in test/ui/label_hues_test.rb. */
+:root {
+  --fam-ink: #1d1b18; --lab-line: #8f8879; --fam-none: #e6e0d4;
+  --fam-0: #eaa4a4; --fam-1: #c9eeb5; --fam-2: #c5e4f1; --fam-3: #e6a4ea; --fam-4: #eed7b5; --fam-5: #c5f1d0;
+  --fam-6: #a4abea; --fam-7: #eeb5ce; --fam-8: #e9f1c5; --fam-9: #a4eadf; --fam-10: #d1b5ee; --fam-11: #f1ccc5;
+  --fam-12: #b2eaa4; --fam-13: #b5d4ee; --fam-14: #f1c5ed; --fam-15: #ead8a4; --fam-16: #b5eecb; --fam-17: #c7c5f1;
+  --fam-18: #eaa4b9; --fam-19: #daeeb5; --fam-20: #c5f1f1; --fam-21: #d1a4ea; --fam-22: #eec6b5; --fam-23: #c7f1c5;
+  --fam-24: #a4c0ea; --fam-25: #eeb5df; --fam-26: #f1edc5; --fam-27: #a4eaca; --fam-28: #c0b5ee; --fam-29: #f1c5cc;
+  --fam-30: #c7eaa4; --fam-31: #b5e5ee; --fam-32: #e9c5f1; --fam-33: #eac3a4; --fam-34: #b5eeba; --fam-35: #c5d0f1;
+  --fam-36: #eaa4ce; --fam-37: #ebeeb5; --fam-38: #c5f1e4; --fam-39: #bca4ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fam-ink: #f3eee4; --lab-line: #7d776b; --fam-none: #3a372e;
+    --fam-0: #502121; --fam-1: #385b25; --fam-2: #295365; --fam-3: #4d2150; --fam-4: #5b4525; --fam-5: #296538;
+    --fam-6: #212550; --fam-7: #5b253d; --fam-8: #596529; --fam-9: #215049; --fam-10: #40255b; --fam-11: #653229;
+    --fam-12: #2a5021; --fam-13: #25425b; --fam-14: #65295f; --fam-15: #504421; --fam-16: #255b3a; --fam-17: #2c2965;
+    --fam-18: #50212f; --fam-19: #485b25; --fam-20: #296565; --fam-21: #3f2150; --fam-22: #5b3525; --fam-23: #2c6529;
+    --fam-24: #213350; --fam-25: #5b254d; --fam-26: #655f29; --fam-27: #21503a; --fam-28: #30255b; --fam-29: #652932;
+    --fam-30: #385021; --fam-31: #25525b; --fam-32: #592965; --fam-33: #503621; --fam-34: #255b2a; --fam-35: #293865;
+    --fam-36: #50213d; --fam-37: #585b25; --fam-38: #296553; --fam-39: #312150;
+  }
+}
+.labels { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; font-size: .85em;
+  vertical-align: middle; }
+.strip { margin: 0 0 6px; }
+.lab { border: 1px solid var(--lab-line); border-radius: 4px; padding: 0 6px; color: var(--fg); white-space: nowrap; }
+.lab.lang { background: var(--lab-fill, var(--fam-none)); color: var(--fam-ink); border-color: transparent;
+  font-weight: 600; }
+.lab.lang.uncertain { border: 1px dashed var(--fam-ink); }
+table.overview td.labels-cell { white-space: normal; }

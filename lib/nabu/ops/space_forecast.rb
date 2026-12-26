@@ -122,7 +122,9 @@ module Nabu
       def last_shadow(ledger)
         return "" unless ledger&.table_exists?(:stage_timings)
 
-        row = ledger[:stage_timings].where(stage: "fts_shadow").order(Sequel.desc(:finished_at), Sequel.desc(:id)).first
+        # A measured pass, never the forecast ledgered beside it (StageTimings::FORECAST_KIND).
+        row = ledger[:stage_timings].where(stage: "fts_shadow").exclude(kind: "forecast")
+                                    .order(Sequel.desc(:finished_at), Sequel.desc(:id)).first
         row ? "; last ran #{format_duration(row[:seconds].to_f)}" : ""
       end
       private_class_method :last_shadow

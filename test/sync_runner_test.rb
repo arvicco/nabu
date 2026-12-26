@@ -684,7 +684,8 @@ class SyncRunnerTest < Minitest::Test
     price = stages.index { |label| label.start_with?("index slice: live-enabled — whole-index shadow ahead: ~1 rows") }
     refute_nil price, stages.inspect
     assert_operator(price, :<, stages.index { |label| label.include?("passages_fts shadow build") })
-    assert_equal 2, @ledger[Nabu::Store::StageTimings::TABLE].where(stage: "fts_shadow").count
+    assert_equal 2, @ledger[Nabu::Store::StageTimings::TABLE].where(kind: "sync", stage: "fts_shadow").count,
+                 "the planted timing plus the run's own (its printed forecast rides beside under its own kind)"
   ensure
     LiveEnabled.reset!
   end
@@ -2067,6 +2068,50 @@ class SyncRunnerTest < Minitest::Test
     finding = outcome.warnings.find { |w| w.kind == :parse_withdrawal }
     assert finding, "the withdrawal-by-parse count must be named"
     assert_match(/withdrew 1 held document\(s\) whose file no longer parses .*1 file\(s\) errored/, finding.message)
+  end
+
+  # A sync keeps its findings: the names behind the counts land in the
+  # ledger beside the run row, one run's never doubled by the next.
+  def test_sync_records_its_quarantines_and_withdrawals_beside_its_run_row
+    runner, urns = failing_runner(5)
+    runner.sync("failing", parse_only: true)
+    first_run = @ledger[:runs].max(:id)
+    assert Nabu::Store::RunFindings.for_run(@ledger, first_run).empty?, "a clean sync finds nothing"
+
+    FailingParseAdapter.failing = urns.first(1)
+    runner.sync("failing", parse_only: true)
+    second_run = @ledger[:runs].max(:id)
+    findings = Nabu::Store::RunFindings.for_run(@ledger, second_run)
+    assert_equal [urns.first], findings.of("quarantined").map(&:subject)
+    assert_equal([[urns.first, "quarantined"]], findings.of("withdrawn").map { |f| [f.subject, f.detail] })
+
+    runner.sync("failing", parse_only: true)
+    third_run = @ledger[:runs].max(:id)
+    assert_equal 2, @ledger[:run_findings].where(run_id: second_run).count,
+                 "a later sync never adds to the earlier run's findings"
+    assert_equal ["quarantined"], Nabu::Store::RunFindings.for_run(@ledger, third_run).kinds,
+                 "the still-failing file is named again; its document was already withdrawn"
+  end
+
+  def test_a_tripped_parse_breaker_is_recorded_as_a_held_stage
+    runner, urns = failing_runner(60)
+    runner.sync("failing", parse_only: true)
+    FailingParseAdapter.failing = urns.first(13)
+    runner.sync("failing", parse_only: true)
+
+    held = Nabu::Store::RunFindings.for_run(@ledger, @ledger[:runs].max(:id)).of("held")
+    assert_equal ["parse breaker"], held.map(&:subject)
+    assert_match(/13 held document\(s\) no longer parse/, held.first.detail)
+  end
+
+  def test_a_deferred_index_step_is_recorded_with_its_reason
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
+    runner = make_runner(registry(deferred_entry("breaker", BreakerAdapter)))
+    forbidding_index_work { runner.sync("breaker") }
+
+    deferred = Nabu::Store::RunFindings.for_run(@ledger, @ledger[:runs].max(:id)).of("deferred")
+    assert_equal ["index slice"], deferred.map(&:subject)
+    assert_match(%r{bin/nabu index refresh breaker}, deferred.first.detail)
   end
 
   # Thirteen of sixty held documents newly failing exceeds the limit

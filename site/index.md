@@ -34,7 +34,9 @@ page.</p>
 <p class="door-title">Install</p>
 <p>The <a href="{{ '/quickstart/' | relative_url }}">Quickstart</a> takes
 you from download to your first search in about ten minutes, on macOS,
-Linux or Windows.</p>
+Linux or Windows. Prefer a browser? Once it is installed, one command
+opens the library in your web browser:
+<a href="{{ '/server/' | relative_url }}">Nabu Server</a>.</p>
 </section>
 </div>
 
@@ -66,7 +68,9 @@ The project takes its name from the Mesopotamian god of scribes, patron of
 the tablet house and divine custodian of Ashurbanipal's library. It is
 neither a website nor a reading application: it is a pipeline and a database,
 operated from the command line, and designed to outlive the services it
-draws from.
+draws from. For reading, the same library also opens in your own browser
+through [Nabu Server]({{ '/server/' | relative_url }}), served from your
+computer alone.
 
 ## Find your desk
 

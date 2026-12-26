@@ -459,6 +459,9 @@ module Nabu
         # pass (the whole-index shadow, a full rebuild).
         space = Nabu::Ops::SpaceForecast.verdict(config: config, ledger: ledger).line
         say space if space
+        # The forecast check: each index write's printed forecast against
+        # its measured time, a miss past 5x either way flagged.
+        Nabu::Store::StageTimings.forecast_lines(ledger).each { |line| say line }
       ensure
         ledger&.disconnect
       end

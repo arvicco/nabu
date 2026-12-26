@@ -146,6 +146,15 @@ body {
   margin-bottom: 3rem;
 }
 
+/* Screenshots (the Nabu Server page): never wider than the column, and
+   framed so a light picture keeps its edge on the dark theme too. */
+.content img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
 h1, h2, h3 {
   font-weight: 600;
   line-height: 1.25;

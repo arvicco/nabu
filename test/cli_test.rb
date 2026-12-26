@@ -168,6 +168,15 @@ class CLITest < Minitest::Test
     assert_match(/inclusive/i, out, "must state the endpoints are inclusive")
   end
 
+  # The command line shows every licence class; the assistant tools and
+  # the front end withhold the private-research and restricted ones. The
+  # help says so in plain words, so the difference reads as intended.
+  def test_help_search_says_the_command_line_shows_every_licence_class
+    out, _err, _status = run_cli(%w[help search])
+    assert_match(/Every licence class prints here/, out)
+    assert_match(/assistant tools and Nabu Server\s+withhold/, out)
+  end
+
   def test_help_search_mentions_translations
     out, _err, _status = run_cli(%w[help search])
     assert_match(/translation/i, out, "must say eng translations are searchable when ingested")
@@ -6942,10 +6951,10 @@ class CLITest < Minitest::Test
       _out, err, status = with_config(config) { run_cli(%w[sync pap --parse-only]) }
 
       assert_equal 1, status
-      # A sync's slice size is the parse's: the last run is no price.
-      assert_match(/index preflight: pap — inline index work unknown until parsed .* ~40m00s in all:/, err)
-      assert_match(/index_slice \(pap\): 40m00s — unknown until parsed/, err)
-      assert_match(/pap's last-run inline index work \(this run's unknown until parsed\)/, err)
+      # A sync's rows are the parse's: the unit is priced over the rows its last run wrote.
+      assert_match(/index preflight: pap — inline index work priced before the parse .* ~40m00s in all:/, err)
+      assert_match(/fts_append \(pap\): 40m00s — ~40m00s for the 1 rows its last run wrote/, err)
+      assert_match(/pap's inline index work priced from the rows its last runs wrote/, err)
       assert_match(/--accept-long/, err)
     end
   end
@@ -7118,6 +7127,23 @@ class CLITest < Minitest::Test
       assert_nil status
       assert_match(/^⚠ backup: the last verified backup is 9 days old/, out)
       assert_match(/^disk: .* free; the largest pass, the whole-index shadow, needs ≈ /, out)
+    end
+  end
+
+  # The forecast check: an index write that printed a forecast ledgers it
+  # beside its measured time; the doctor flags a miss past 5x either way.
+  def test_index_doctor_flags_an_index_forecast_that_missed_by_more_than_five_times
+    with_fuzzy_corpus do |config|
+      ledger = Nabu::Store::Ledger.open!(config.history_path)
+      Nabu::Store::StageTimings.record!(ledger, kind: "sync", scope: "perseus-latin", stage: "fts_rewrite",
+                                                seconds: 99.2, rows: 7_697, forecast: 55_140.0)
+      ledger.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[index doctor]) }
+      assert_nil status
+      assert_match(/^index forecasts: 1 recorded, 1 missed by more than 5x:$/, out)
+      assert_match(/^  ⚠ perseus-latin fts_rewrite \(7,697 rows\) .*: forecast 919m00s, measured 1m39s — 556x over$/,
+                   out)
     end
   end
 
@@ -8529,6 +8555,7 @@ class CLITest < Minitest::Test
 
   GRC_URN = "urn:cts:greekLit:tg1.w1.perseus-grc2"
   ENG_URN = "urn:cts:greekLit:tg1.w1.perseus-eng2"
+  POLYGLOTTA = "urn:nabu:polyglotta-tlb:v1175"
 
   # A verse-for-verse translation renders byte-identically to pre-P8-1b: every
   # anchor is a 1:1 pair, no blocks clause, the compact two-line pair form.
@@ -8626,6 +8653,27 @@ class CLITest < Minitest::Test
       _out, err, status = with_config(config) { run_cli(["show", GRC_URN, "--parallel", "lat"]) }
       assert_equal 1, status
       assert_match(/no lat parallel edition/i, err)
+    end
+  end
+
+  def test_show_parallel_without_a_sibling_names_the_languages_held
+    with_parallel_corpus do |config|
+      _out, err, status = with_config(config) { run_cli(["show", GRC_URN, "--parallel", "lat"]) }
+      assert_equal 1, status
+      assert_match(/held in: eng/, err, "the error offers the language that is there")
+    end
+  end
+
+  # An aligned multi-version text with no English (the Polyglotta's Heart
+  # Sūtra): --parallel with no language named shows the first language the
+  # work is held in and names the others, instead of asking for English.
+  def test_show_parallel_with_no_language_named_falls_back_to_a_held_language
+    with_polyglotta_corpus do |config|
+      out, err, status = with_config(config) { run_cli(["show", "#{POLYGLOTTA}-lzh2:8", "--parallel"]) }
+      assert_nil status, "stderr: #{err}"
+      assert_match(/parallel: #{Regexp.escape("#{POLYGLOTTA}-san3")}/, out)
+      assert_match(/rūpaṃ śūnyatā/, out)
+      assert_match(/no eng edition of this work is held; showing san-Latn — also held: xct-Latn/, out)
     end
   end
 
@@ -11610,6 +11658,32 @@ class CLITest < Minitest::Test
       loader = Nabu::Store::Loader.new(db: db, source: source)
       loader.load([parallel_document(GRC_URN, "grc", [%w[1 μῆνιν], %w[2 ἄειδε], %w[3 θεά]]),
                    parallel_document(ENG_URN, "eng", [%w[1 Wrath], %w[3 goddess]])], full: false)
+      db.disconnect
+      yield config
+    end
+  end
+
+  # The Polyglotta shape: one text in Sanskrit, Chinese and Tibetan columns
+  # sharing sentence numbers, no English.
+  def with_polyglotta_corpus
+    Dir.mktmpdir("nabu-cli-polyglotta") do |root|
+      config = Nabu::Config.new(
+        canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
+        sources_path: File.join(root, "sources.yml"),
+        config_path: File.join(root, "config", "nabu.yml")
+      )
+      FileUtils.mkdir_p(config.db_dir)
+      db = Nabu::Store.connect(config.catalog_path)
+      Nabu::Store.migrate!(db)
+      Nabu::Store.setup!(db)
+      source = Nabu::Store::Source.create(
+        slug: "polyglotta-tlb", name: "Polyglotta", adapter_class: "TestAdapter", license_class: "attribution"
+      )
+      Nabu::Store::Loader.new(db: db, source: source).load(
+        [parallel_document("#{POLYGLOTTA}-san3", "san-Latn", [["8", "rūpaṃ śūnyatā, śūnyataiva rūpam"]]),
+         parallel_document("#{POLYGLOTTA}-lzh2", "lzh", [%w[8 色即是空。空即是色。]]),
+         parallel_document("#{POLYGLOTTA}-xct2", "xct-Latn", [["8", "gzugs stong pa’o"]])], full: false
+      )
       db.disconnect
       yield config
     end

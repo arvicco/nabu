@@ -142,7 +142,102 @@ class CiteCommandTest < Minitest::Test
       lines = out.lines.map(&:rstrip)
       assert_equal "corpus — 2 recorded syncs (newest first; dates only)", lines[0]
       assert_equal "  #{today}  +1 added  ~0 revised  -0 withdrawn", lines[1]
-      assert_equal "  #{today}  +2 added  ~0 revised  -0 withdrawn", lines[2]
+      assert_equal "    no findings recorded", lines[2], "the newest sync's findings stand under it"
+      assert_equal "  #{today}  +2 added  ~0 revised  -0 withdrawn", lines[3]
+    end
+  end
+
+  # -- a sync keeps its findings (ledger run_findings) -----------------------
+
+  def record_findings(config, run_id, *triples, cap: Nabu::Store::RunFindings::CAP)
+    collector = Nabu::Store::RunFindings::Collector.new(cap: cap)
+    triples.each { |kind, subject, detail| collector.add(kind, subject, detail) }
+    ledger(config) { |db| Nabu::Store::RunFindings.record!(db, run_id: run_id, findings: collector.list) }
+  end
+
+  def test_changelog_prints_the_newest_syncs_findings_failures_first
+    synced do |config|
+      run_id = ledger(config) { |db| db[:runs].max(:id) }
+      record_findings(config, run_id,
+                      ["withdrawn", "urn:x:gone", "upstream-gone"],
+                      ["quarantined", "urn:x:a", "malformed XML at line 532"],
+                      ["quarantined", "urn:x:b", "no edition division"],
+                      ["quarantined", "urn:x:c", "citation depth"], cap: 2)
+      out, err, status = run_cli(%w[changelog corpus])
+      assert_nil status, err
+      lines = out.lines.map(&:rstrip)
+      assert_equal ["    quarantined 3:", "      urn:x:a — malformed XML at line 532",
+                    "      urn:x:b — no edition division", "      … and 1 more",
+                    "    withdrawn 1:", "      urn:x:gone — upstream-gone"], lines[2..7]
+    end
+  end
+
+  def test_changelog_last_and_run_select_the_findings_shown
+    synced do |config|
+      File.write(File.join(Nabu::Config.load.canonical_dir, "corpus", "three.txt"), "Hymns\nἄνδρα\n")
+      run_cli(%w[sync corpus --parse-only])
+      first, second = ledger(config) { |db| db[:runs].order(:id).select_map(:id) }
+      record_findings(config, first, ["quarantined", "urn:x:old", "bad"])
+
+      out, = run_cli(%w[changelog corpus])
+      refute_includes out, "urn:x:old", "by default only the newest sync's findings"
+      out, = run_cli(%w[changelog corpus --last 2])
+      assert_includes out, "urn:x:old — bad"
+
+      out, err, status = run_cli(["changelog", "--run", first.to_s])
+      assert_nil status, err
+      assert_equal "corpus — sync #{first} (succeeded; dates only)", out.lines.first.rstrip
+      assert_includes out, "urn:x:old — bad"
+
+      _out, err, status = run_cli(["changelog", "elsewhere", "--run", second.to_s])
+      assert_equal 1, status
+      assert_match(/sync #{second} is of corpus, not elsewhere/, err)
+    end
+  end
+
+  def test_changelog_names_a_newest_attempt_that_failed
+    synced do |config|
+      ledger(config) do |db|
+        db[:runs].insert(source_slug: "corpus", kind: "sync", status: "failed", started_at: Time.now,
+                         finished_at: Time.now, notes: "HTTP 503 for https://example.invalid/x (3 tries)")
+      end
+      out, = run_cli(%w[changelog corpus])
+      assert_match(/^  latest attempt: \d{4}-\d\d-\d\d  FAILED — HTTP 503 for .* \(3 tries\)$/, out)
+    end
+  end
+
+  def test_changelog_batch_lists_the_newest_sync_all_failures_first
+    synced do |config|
+      now = Time.now
+      ok_id = failed_id = nil
+      ledger(config) do |db|
+        db[:runs].insert(source_slug: "older", kind: "sync", status: "succeeded", pid: 11, started_at: now - 7200,
+                         finished_at: now - 7100, added: 0, updated: 0, withdrawn_count: 0, errored: 0)
+        ok_id = db[:runs].insert(source_slug: "alpha", kind: "sync", status: "succeeded", pid: 42,
+                                 started_at: now - 60, finished_at: now - 50, added: 3, updated: 1,
+                                 withdrawn_count: 0, errored: 0)
+        failed_id = db[:runs].insert(source_slug: "beta", kind: "sync", status: "failed", pid: 42,
+                                     started_at: now - 40, finished_at: now - 39, notes: "HTTP 503 (3 tries)")
+      end
+      record_findings(config, ok_id, ["withdrawn", "urn:x:w", "upstream-gone"])
+      out, err, status = run_cli(%w[changelog --batch])
+      assert_nil status, err
+      lines = out.lines.map(&:rstrip)
+      assert_match(/\Async batch of \d{4}-\d\d-\d\d — 2 source\(s\), 1 not succeeded/, lines[0])
+      assert_match(/\A  beta  \d{4}-\d\d-\d\d  FAILED — HTTP 503 \(3 tries\)\z/, lines[1])
+      assert_equal "    no findings recorded", lines[2]
+      assert_match(/\A  alpha  .*\+3 added  ~1 revised  -0 withdrawn\z/, lines[3])
+      assert_equal ["    withdrawn 1:", "      urn:x:w — upstream-gone"], lines[4..5]
+      refute_includes out, "older", "another process's syncs are another batch"
+      assert_equal "beta", ledger(config) { |db| db[:runs].where(id: failed_id).get(:source_slug) }
+    end
+  end
+
+  def test_changelog_without_a_source_or_batch_says_what_it_takes
+    with_env do
+      _out, err, status = run_cli(%w[changelog])
+      assert_equal 1, status
+      assert_match(/name a SOURCE, or pass --batch or --run ID/, err)
     end
   end
 

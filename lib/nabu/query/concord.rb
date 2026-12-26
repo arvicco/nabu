@@ -155,7 +155,13 @@ module Nabu
       # whether they are every match (+complete+), whether the posting
       # walk's ceiling stopped the read before the pool filled (+cut+,
       # noted), the sample seed (nil without a sample), the sort, and notes.
-      Page = Data.define(:rows, :total, :bounded, :read, :complete, :cut, :seed, :sort, :notes)
+      # +counts+ (only when asked, #tally): the matches read, by language,
+      # century and source — {over:, language:, century:, source:}, each a
+      # {value => passages} hash; a century is a signed index (nil =
+      # undated).
+      Page = Data.define(:rows, :total, :bounded, :read, :complete, :cut, :seed, :sort, :notes, :counts) do
+        def initialize(counts: nil, **rest) = super
+      end
 
       DEFAULT_WIDTH = 40
       ELLIPSIS = "…"
@@ -303,10 +309,11 @@ module Nabu
       # of the pool (an export). +hold_out+: license classes left out of the
       # lines AND the total (the MCP default). +pool+: the read ceiling;
       # +walk_ceiling+: the posting walk's (WALK_CEILING); +count_ceiling+:
-      # the candidates a lemma total may judge (COUNT_CEILING).
+      # the candidates a lemma total may judge (COUNT_CEILING). +counts+:
+      # tally the matches read (Page#counts).
       def page(query = nil, lemma: nil, lang: nil, license: nil, limit: 20, width: DEFAULT_WIDTH, filters: {},
                sort: nil, sample: nil, seed: nil, all: false, hold_out: [], pool: POOL_CEILING,
-               walk_ceiling: WALK_CEILING, count_ceiling: COUNT_CEILING)
+               walk_ceiling: WALK_CEILING, count_ceiling: COUNT_CEILING, counts: false)
         sort = self.class.sort_name(sort)
         filters = self.class.active(filters)
         self.class.refuse_lemma_filters!(filters) if lemma
@@ -328,10 +335,27 @@ module Nabu
         rows = ordered_rows(hits, tiers_for, sort: sort, width: width, take: all || sample ? nil : limit)
         notes = counted_notes(notes) if cut && !bounded
         Page.new(rows: rows, total: total, bounded: bounded, read: kept.first(pool).size, complete: complete,
-                 cut: cut, seed: seed, sort: sort, notes: notes)
+                 cut: cut, seed: seed, sort: sort, notes: notes, counts: (tally(kept.first(pool)) if counts))
       end
 
       private
+
+      # The matches read, counted by language, by the century of the
+      # document's primary date (Query::DateBasis.century; nil = undated)
+      # and by source — one metadata read for the pool (#metadata).
+      def tally(hits)
+        meta = metadata(hits.map(&:urn))
+        language = Hash.new(0)
+        century = Hash.new(0)
+        source = Hash.new(0)
+        hits.each do |hit|
+          slug, from, to = meta[hit.urn]
+          language[hit.language] += 1
+          century[DateBasis.century(from, to)] += 1
+          source[slug] += 1
+        end
+        { over: hits.size, language: language, century: century, source: source }
+      end
 
       # #pool_hits in corpus order; under +dated+ (a lemma concordance
       # sorted by date, unsampled) a pool that does not hold every match

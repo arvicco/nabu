@@ -47,7 +47,7 @@ module Nabu
                    description: "Maximum (verse, root) groups returned." },
           lect: { type: "string",
                   description: "Scope witnesses OF THIS LECT'S ANCHOR LANGUAGE to the lect " \
-                               "(P59-3: lect: \"grc:koi\" keeps cognate sets whose Greek " \
+                               "(lect: \"grc:koi\" keeps cognate sets whose Greek " \
                                "witness is Koine; other-language witnesses pass untouched). " \
                                "Errors if the nabu-lects module is not synced on this box." },
           include_restricted: INCLUDE_RESTRICTED_SCHEMA

@@ -83,7 +83,12 @@ module Store
     # Re-taken again when the ud fixture tree gained UD_Japanese-Modern
     # (one new document; no loader change — the tree without it still
     # yields the previous digest).
-    FIXTURE_DIGEST = "c9ee3b2c2eeadd16da0b71df4a29805515b71eb2c0f02b564a091a2922d7fe35"
+    # Re-taken again when the Perseus reader began carrying the printed
+    # edition's imprint (title, place, publisher, volume, series) in the
+    # document metadata (the Perseus-family fixture documents' metadata
+    # changes; no loader change — the commit before it yields the previous
+    # digest, and both grains still agree byte for byte).
+    FIXTURE_DIGEST = "7aeca48418728a1faffd3372c7fa3377b19c5cccfde5d2a5146d1e75eb6f8e57"
     WALK_DIGEST = "1829fe2ffc6de3b33c14cd34a909bad6964d17c3c781f40bde5477685d3ba2cf"
 
     def test_fixture_corpora_load_byte_identically_on_both_grains
@@ -295,7 +300,7 @@ module Store
     # the payload and fails the pin loudly.
     def report_payload(report)
       delta = report.index_delta
-      counts = report.to_h.except(:index_delta)
+      counts = report.to_h.except(:index_delta, :findings)
                      .reject { |key, value| %i[parse_withdrawn parse_held].include?(key) && value.zero? }
       counts.merge(
         upserted: [delta.upserted_ids.to_a.sort, delta.upserted_urns.to_a.sort],

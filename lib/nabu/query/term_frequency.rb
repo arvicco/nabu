@@ -54,10 +54,12 @@ module Nabu
       # Upper bound on the rows a ranked MATCH over ORed +variants+ (each an
       # implicit-AND token list, the plain-query shape) would have to score —
       # or nil when the vocabulary cannot be consulted (skip the guard).
+      # Each variant's matches lie inside its rarest term's postings, so
+      # variants sharing that term are bounded by its df counted once.
       def candidate_ceiling(variants)
         @fulltext.synchronize do
           @fulltext.run(CREATE_VOCAB)
-          variants.sum { |variant| variant_ceiling(variant) }
+          variants.map { |variant| rarest(variant) }.uniq.sum { |_term, df| df }
         end
       rescue Sequel::DatabaseError
         nil
@@ -77,10 +79,10 @@ module Nabu
 
       private
 
-      # min df across the variant's whitespace tokens (0 for an empty or
-      # vocabulary-missing token — fail-open, see the class note).
-      def variant_ceiling(variant)
-        variant.split.map { |token| document_frequency(token) }.min || 0
+      # [term, df] of the variant's rarest whitespace token (df 0 for an
+      # empty or vocabulary-missing token — fail-open, see the class note).
+      def rarest(variant)
+        variant.split.map { |token| [token, document_frequency(token)] }.min_by(&:last) || ["", 0]
       end
 
       def document_frequency(term)

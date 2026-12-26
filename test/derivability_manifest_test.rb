@@ -66,10 +66,13 @@ class DerivabilityManifestTest < Minitest::Test
       # each row records the date a state was FIRST seen, which no rebuild
       # can recover. backup_runs: the record of each backup run and whether
       # its copy was verified — operational history like rebuild_runs.
+      # run_findings: what each sync found per document (quarantined,
+      # withdrawn, collided, held) — a past run's findings, which no rebuild
+      # can replay.
       tables: %w[
         runs pins revisions language_notes quarantine_baselines
         source_probes grant_acknowledgments creep_acceptances
-        stage_timings rebuild_runs library_states backup_runs
+        stage_timings rebuild_runs library_states backup_runs run_findings
       ]
     }
   }.freeze

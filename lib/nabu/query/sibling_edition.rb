@@ -32,8 +32,11 @@ module Nabu
       # among the editions whose language is in +languages+ (when given)
       # and not in +except_languages+ (when given), the document itself
       # excluded — or nil (no family, no qualifying edition). +work_only+
-      # accepts only the work's own document.
-      def find(document, languages: nil, except_languages: nil, work_only: false)
+      # accepts only the work's own document. +prefer+ (a predicate on a
+      # row), when given and met by any qualifying edition, narrows the
+      # choice to the editions that meet it before the rule above applies
+      # (show --parallel: the editions that carry the queried passage).
+      def find(document, languages: nil, except_languages: nil, work_only: false, prefer: nil)
         work, candidates = candidates(document.fetch(:urn))
         return nil if candidates.nil?
 
@@ -46,10 +49,25 @@ module Nabu
             (languages.nil? || languages.include?(row.fetch(:language))) &&
             (except_languages.nil? || !except_languages.include?(row.fetch(:language)))
         end
+        preferred = prefer ? rows.select { |row| prefer.call(row) } : []
+        rows = preferred unless preferred.empty?
         own = rows.find { |row| row.fetch(:urn) == work }
         return own if own || work_only
 
         rows.max_by { |row| version_key(row.fetch(:urn)) }
+      end
+
+      # The languages +document+'s work is held in besides its own, in the
+      # catalogue's order of the work's editions (upstream's column order
+      # for an aligned source), [] for a urn with no work notion.
+      def languages(document)
+        _work, candidates = candidates(document.fetch(:urn))
+        return [] if candidates.nil?
+
+        # Sorted in Ruby: an ORDER BY id would let the planner walk the
+        # primary key instead of the urn range (the note on #find).
+        rows = candidates.select(:id, :language).all.sort_by { |row| row.fetch(:id) }
+        rows.map { |row| row.fetch(:language) }.uniq - [document.fetch(:language)]
       end
 
       # Whether +document+ belongs to a CTS work (dotted editions, no bare

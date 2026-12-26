@@ -243,6 +243,9 @@ module Nabu
       # "provenance" keys carry DATA LINEAGE — where the file came from
       # — never a findspot; the remaining flagged sources are the real
       # alignment-sweep worklist and stay loud on purpose.
+      PERSEUS_IMPRINT_PLACE = "the printed edition's imprint place (Oxford, Leipzig, London) — " \
+                              "edition lineage the citation names, not the text's origin"
+
       MINING_EXEMPT = {
         "aclt" => { "region" => "find-region LABEL (Karkamiš, Tabal …) mined as the region " \
                                 "facet; gazetteer resolution via nabu-places is a recorded " \
@@ -271,6 +274,14 @@ module Nabu
                                  "not the Middle English text's genre" },
         "openmgh" => { "printed_place" => "the modern MGH volume's publisher city — edition " \
                                           "lineage; the print year projects (date_class edition)" },
+        # The Perseus family's printed-edition imprint (the header's
+        # biblStruct pubPlace): where the modern print was published,
+        # read for the citation — never the ancient text's origin.
+        "perseus-greek" => { "edition_pub_place" => PERSEUS_IMPRINT_PLACE },
+        "perseus-latin" => { "edition_pub_place" => PERSEUS_IMPRINT_PLACE },
+        "perseus-anglit" => { "edition_pub_place" => PERSEUS_IMPRINT_PLACE },
+        "first1k-greek" => { "edition_pub_place" => PERSEUS_IMPRINT_PLACE },
+        "csel" => { "edition_pub_place" => PERSEUS_IMPRINT_PLACE },
         "papyri-ddbdp" => { "mentioned_dates" => "dates the papyrus TEXT mentions (HGV <date " \
                                                  "type=\"mentioned\">, per line), never its own " \
                                                  "date — kept as their own labeled class so no " \

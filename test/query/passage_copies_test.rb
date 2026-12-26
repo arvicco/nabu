@@ -70,10 +70,10 @@ module Query
                                       not_after: to, axis_source: "test", date_class: date_class)
     end
 
-    def aligned(urn, document_urn, ref)
+    def aligned(urn, document_urn, ref, work: "nt")
       Nabu::Store::AlignmentIndexer.create_table(@fulltext) unless @fulltext.table_exists?(:alignment_refs)
       id = @catalog[:passages].where(urn: urn).get(:id)
-      @fulltext[:alignment_refs].insert(work: "nt", ref: ref, document_urn: document_urn, passage_id: id,
+      @fulltext[:alignment_refs].insert(work: work, ref: ref, document_urn: document_urn, passage_id: id,
                                         passage_urn: urn, seq: 0)
     end
 
@@ -238,6 +238,53 @@ module Query
                    "the undated second edition dates with its work and leads beside it"
       assert_equal order(ranked, "μῆνιν ἄειδε"), order(ranked, '"μῆνιν ἄειδε"'),
                    "quoted and unquoted share one ordering rule"
+    end
+
+    # "Catilina, patientia nostra": punctuation inside the quotes is not
+    # FTS syntax (the index drops it), so the phrase still orders the page.
+    def test_punctuation_inside_the_quotes_is_part_of_the_phrase
+      assert_equal [ILIAD, GALEN], order([GALEN, ILIAD], '"ἄειδε θεὰ, Πηληϊάδεω"'),
+                   "Galen's 'ἄειδε, θεὰ, Πηληϊάδεω' holds the words as one phrase too, later"
+    end
+
+    # The Greek fold stores final sigma as σ; the generic query form keeps
+    # ς. Any fold of the query that the index reads counts as the phrase
+    # ("Ἐν ἀρχῇ ἦν ὁ λόγος" found no holder and reordered nothing).
+    def test_the_languages_own_fold_of_the_query_finds_the_holders
+      assert_equal [GLAUX_DEUT, CLLG_MATT], order([CLLG_MATT, GLAUX_DEUT], '"ὁ ἄνθρωπος"'),
+                   "Deuteronomy (−300) holds ὁ ἄνθρωπος before Matthew"
+    end
+
+    # Genesis 1:1 in the Leningrad codex carries no date; the Septuagint's
+    # Genesis 1:1, aligned at the same verse, does. A text cannot be
+    # translated before it exists, so the verse dates by its dated copy
+    # though that copy is not on the page.
+    def test_an_undated_verse_dates_by_its_aligned_copy_off_the_page
+      passage("oshb", "urn:nabu:oshb:gen", "urn:nabu:oshb:gen:1.1", "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם")
+      passage("first1k-greek", "urn:cts:greekLit:tlg0527.tlg001.1st1K-grc1",
+              "urn:cts:greekLit:tlg0527.tlg001.1st1K-grc1:1.1", "ἐν ἀρχῇ ἐποίησεν ὁ θεὸς τὸν οὐρανὸν")
+      dated("urn:cts:greekLit:tlg0527.tlg001.1st1K-grc1", -300, -101)
+      passage("ben-yehuda", "urn:nabu:ben-yehuda:m1", "urn:nabu:ben-yehuda:m1:2",
+              "וְאֶקְרָא / בְּרֵאשִׁית בָּרָא אֱלֹהִים.")
+      dated("urn:nabu:ben-yehuda:m1", 900, 1700)
+      aligned("urn:nabu:oshb:gen:1.1", "urn:nabu:oshb:gen", "GEN 1.1", work: "ot")
+      aligned("urn:cts:greekLit:tlg0527.tlg001.1st1K-grc1:1.1", "urn:cts:greekLit:tlg0527.tlg001.1st1K-grc1",
+              "GEN 1.1", work: "ot")
+
+      assert_equal %w[urn:nabu:oshb:gen:1.1 urn:nabu:ben-yehuda:m1:2],
+                   order(%w[urn:nabu:ben-yehuda:m1:2 urn:nabu:oshb:gen:1.1], '"בראשית ברא אלהים"')
+    end
+
+    # Copies of one verse share its date; the one that leads is the work's
+    # own line, whatever the engine's rank: an edition of the work before
+    # a holder the registry does not file as one (a manuscript
+    # transcription), and among editions the one the hub places at its
+    # verse before a treebank's sentence.
+    def test_the_edition_at_its_verse_leads_its_copies
+      assert_equal [MATT, GLAUX_MATT, CLLG_MATT], order([GLAUX_MATT, CLLG_MATT, MATT], '"ἀποκριθεὶς εἶπεν"'),
+                   "SBLGNT is the work's edition and stands at MATT 4.4; the rest keep their rank"
+      assert_equal [CLLG_MATT, SINAITICUS], order([SINAITICUS, CLLG_MATT], '"ἀποκριθεὶς εἶπεν"'),
+                   "the edition before Sinaiticus's transcription of the verse"
     end
 
     def test_fts_syntax_beyond_phrase_quotes_keeps_the_rank_order

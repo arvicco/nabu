@@ -739,8 +739,11 @@ class DerivabilityWritersTest < Minitest::Test
   # runs of a box-transfer COPY's cards (carry_open_runs!) and names one
   # crawl source's card files for a scoped copy; ops/desk_report only
   # reads (the desk report's requests section); cli/answers drives the
-  # owner's `yes NAME` / `no NAME` (the gateway's owner-only answers).
-  RUN_APPROVAL_OPENERS = %w[nabu/cli/answers.rb nabu/cli/requests.rb nabu/ops/desk_report.rb nabu/ops/long_runs.rb
+  # owner's `yes NAME` / `no NAME` (the gateway's owner-only answers);
+  # cli/admin only reads (the health board says when a never-synced
+  # source's first read is asked or running).
+  RUN_APPROVAL_OPENERS = %w[nabu/cli/admin.rb nabu/cli/answers.rb nabu/cli/requests.rb nabu/ops/desk_report.rb
+                            nabu/ops/long_runs.rb
                             nabu/ops/reconstruction/carry.rb nabu/ops/run_requests_check.rb
                             nabu/ops/run_roster.rb nabu/ops/trickle.rb].freeze
 

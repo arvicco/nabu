@@ -73,6 +73,18 @@ module Query
                    "ORed variants bound the union: 4 + 1"
     end
 
+    # Variants that share their rarest term match inside that one term's
+    # postings: the union is bounded by its df counted once, not once per
+    # variant (a reading that re-spells one word of "mtshan nyid mdor bsdus"
+    # doubled mdor's 25,152 past the guard's threshold on the live index).
+    def test_variants_sharing_their_rarest_term_count_it_once
+      seed_corpus
+      assert_equal 1, probe.candidate_ceiling(["aurora rara", "nox rara"]),
+                   "both variants lie inside rara's one posting"
+      assert_equal 3, probe.candidate_ceiling(["aurora nox", "nox"]), "nox's 3, once"
+      assert_equal 4, probe.candidate_ceiling(["aurora nox", "rara"]), "different rarest terms still sum: 3 + 1"
+    end
+
     # -- fail-open bounds ---------------------------------------------------
 
     def test_unknown_token_bounds_its_variant_at_zero

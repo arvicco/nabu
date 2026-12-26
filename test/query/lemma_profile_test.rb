@@ -180,5 +180,43 @@ module Query
       asked = Nabu::Query::LemmaProfile.new(catalog: @catalog).run("ཆོས", language: "lat")
       assert_equal :unattested, asked.status, "an explicit --lang still decides"
     end
+
+    # The card's dictionary line shows a gloss cut inside its entry's
+    # leading note (Query::GlossMend) as the first sense after the note.
+    def test_the_dictionary_line_mends_a_gloss_cut_inside_its_note
+      rollup(century: 2, occurrences: 5)
+      dict = @catalog[:dictionaries].insert(source_id: @source.id, slug: "lsj", title: "LSJ", language: "grc")
+      @catalog[:dictionary_entries].insert(
+        dictionary_id: dict, urn: "urn:nabu:dict:lsj:logos", entry_id: "logos", key_raw: "λόγος",
+        headword: "λόγος", headword_folded: Nabu::Normalize.search_form("λόγος", language: "grc"),
+        gloss: "(verbal noun of λέγω; cf", body: "(verbal noun of λέγω; cf. λέξις) computation, reckoning\nII.",
+        content_sha256: "x", revision: 1, withdrawn: false
+      )
+      assert_equal ["computation, reckoning"], profile.dictionary.map(&:gloss)
+    end
+
+    # The dated Tibetan rows come from a layer whose stored lemma keeps its
+    # closing tsheg (ཆོས་ — key "chos " in the live rollup, the transcode of
+    # the tsheg a trailing space), the undated Kangyur's without it: the
+    # card reads both, typed with or without the tsheg, and still keeps to
+    # Tibetan.
+    def test_a_tibetan_lemma_reaches_its_rows_keyed_with_the_closing_tsheg
+      closed = Nabu::Normalize.search_form("ཆོས་", language: "xct")
+      assert_equal "chos ", closed, "the premise: the tsheg-closed key carries the transcoded tsheg"
+      insert = lambda do |lemma, language, century, occurrences|
+        @catalog[:lemma_rollup].insert(lemma: lemma, language: language, century: century, basis: "composition",
+                                       grade: "silver", source_id: @source.id, occurrences: occurrences,
+                                       documents: 1)
+      end
+      insert.call("chos", "xct", nil, 80)
+      insert.call(closed, "xct", 14, 5)
+      insert.call(closed, "lat", 14, 3)
+      %w[ཆོས ཆོས་].each do |typed|
+        result = Nabu::Query::LemmaProfile.new(catalog: @catalog).run(typed)
+        assert_equal %w[xct], result.languages, "#{typed}: Tibetan rows only"
+        assert_equal 14, result.first&.century, "#{typed}: the dated attestation is found"
+        assert_equal(85, result.curve.sum { |point| point.silver[:occurrences] })
+      end
+    end
   end
 end

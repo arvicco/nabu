@@ -38,7 +38,7 @@ module Nabu
                    default: PARALLELS_DEFAULT_LIMIT,
                    description: "Maximum hits per signal (surface parallels and lemma echoes)." },
           lect: { type: "string",
-                  description: "Lect filter on the candidates (P59-3, nabu-lects module): keep " \
+                  description: "Lect filter on the candidates (nabu-lects module): keep " \
                                "only hits whose resolution is this lect id or a more specific " \
                                "one under it — the same prefix semantics as nabu_search's lect " \
                                "(lect: \"grc:koi\" keeps Koine candidates, drops Classical and " \

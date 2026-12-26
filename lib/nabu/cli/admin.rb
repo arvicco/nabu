@@ -8,6 +8,8 @@ require_relative "../ops/rebuild_census"
 require_relative "../ops/fulltext_narration"
 require_relative "../ops/trickle"
 require_relative "../ops/run_log"
+require_relative "../ops/run_approvals"
+require_relative "../ops/run_cards"
 
 module Nabu
   class CLI < Thor
@@ -345,8 +347,9 @@ module Nabu
       Start Nabu Server: pages served from this computer and opened in your
       web browser, for reading the library without the command line —
       search, read a passage with its source, licence and date, look a word
-      up in the dictionaries, and open a sign card (hieroglyph or
-      cuneiform). The pages call the same read-only tools the assistants
+      up in the dictionaries, open a sign card (hieroglyph or
+      cuneiform), and see a word in context (the concordance, its lines
+      counted, ordered, paged and saved as a file). The pages call the same read-only tools the assistants
       use (`nabu mcp`), in this process: every database is opened read-only,
       restricted-licence texts are never shown, and the pages fetch nothing
       from the network.
@@ -1247,7 +1250,8 @@ module Nabu
           mined_links_path: config.mined_links_path,
           backup_target: config.backup_target,
           transfer_target: config.transfer_target,
-          space: -> { Nabu::Ops::SpaceForecast.verdict(config: config, ledger: ledger) }
+          space: -> { Nabu::Ops::SpaceForecast.verdict(config: config, ledger: ledger) },
+          first_read: health_first_read(config)
         ).run
         seconds = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
         print_local_health(report, all: options[:all], seconds: seconds)
@@ -1260,6 +1264,15 @@ module Nabu
         catalog&.disconnect
         fulltext&.disconnect
         ledger&.disconnect
+      end
+
+      # A never-synced source's first read, from the run cards and the run
+      # requests (state files, no scan): running, asked, or nothing.
+      def health_first_read(config)
+        requests = Nabu::Ops::RunApprovals.new(dir: Nabu::Ops::RunApprovals.dir(config.local_dir))
+        Nabu::Health::LocalCheck.first_read(run_cards: run_cards(config).all, requests: requests.all)
+      rescue Nabu::Ops::RunApprovals::Error
+        nil
       end
 
       # Per-source trend rows (BoardView-filtered; --all = full board), then

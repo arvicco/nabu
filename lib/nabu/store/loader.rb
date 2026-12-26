@@ -4,6 +4,7 @@ require "json"
 require_relative "content_hash"
 require_relative "source_stats"
 require_relative "source_aggregates"
+require_relative "run_findings"
 
 module Nabu
   module Store
@@ -40,10 +41,15 @@ module Nabu
     # counts such documents the parse breaker KEPT serving instead (the
     # breaker tripped; Loader::ParseBreaker): non-zero IS the tripped flag.
     # Both default to 0.
+    # +findings+ (Store::RunFindings::List) names what the counts count:
+    # each quarantined file with its error, each withdrawn document with
+    # its reason, each within-pass collision — bounded per kind. A sync
+    # records it beside its runs row (ledger run_findings). Defaults empty.
     LoadReport = Data.define(:added, :updated, :skipped, :withdrawn, :errored, :skipped_by_rule, :collided,
-                             :revised, :index_delta, :parse_withdrawn, :parse_held) do
+                             :revised, :index_delta, :parse_withdrawn, :parse_held, :findings) do
       def initialize(added:, updated:, skipped:, withdrawn:, errored:, skipped_by_rule: 0, collided: 0,
-                     revised: 0, index_delta: nil, parse_withdrawn: 0, parse_held: 0)
+                     revised: 0, index_delta: nil, parse_withdrawn: 0, parse_held: 0,
+                     findings: RunFindings::List.empty)
         super
       end
 
@@ -88,7 +94,8 @@ module Nabu
           skipped: skipped + other.skipped, withdrawn: withdrawn + other.withdrawn,
           errored: errored + other.errored, skipped_by_rule: skipped_by_rule + other.skipped_by_rule,
           collided: collided + other.collided, revised: revised + other.revised,
-          parse_withdrawn: parse_withdrawn + other.parse_withdrawn, parse_held: parse_held + other.parse_held
+          parse_withdrawn: parse_withdrawn + other.parse_withdrawn, parse_held: parse_held + other.parse_held,
+          findings: findings + other.findings
         )
       end
     end
@@ -431,6 +438,8 @@ module Nabu
         # whose document landed this pass (a landed urn is never settled).
         @failing = {}
         @landed = Set.new
+        # The names behind the counts (LoadReport#findings), bounded per kind.
+        @findings = RunFindings::Collector.new
         seen_urns = Set.new
         # P39-4: urns this pass has already PERSISTED a document for (insert,
         # revise or skip). A re-encounter of one is a within-pass collision, not
@@ -476,6 +485,7 @@ module Nabu
           flush.call
           counts[:errored] += 1
           seen_urns.add(ref.id)
+          @findings.add("quarantined", ref.id, error.message)
           note_failing(ref.id, QUARANTINED,
                        journal(event: "quarantined", params: { "ref_id" => ref.id, "error" => error.message }))
           tick.call
@@ -504,7 +514,8 @@ module Nabu
           withdrawn: counts[:withdrawn], errored: counts[:errored],
           skipped_by_rule: counts[:skipped_by_rule], collided: counts[:collided],
           revised: counts[:revised], index_delta: @index_delta.freeze,
-          parse_withdrawn: counts[:parse_withdrawn], parse_held: counts[:parse_held]
+          parse_withdrawn: counts[:parse_withdrawn], parse_held: counts[:parse_held],
+          findings: @findings.list
         )
       end
 
@@ -574,6 +585,7 @@ module Nabu
         @index_delta.discard!
         @aggregates&.discard!
         counts[:errored] += 1
+        @findings&.add("quarantined", document.urn, e.message)
         # The rolled-back document left its held row (if any) at the OLD
         # revision; a fresh full rebuild would hold nothing for it, so it
         # settles like a parse quarantine.
@@ -675,6 +687,8 @@ module Nabu
       # provenance, not the durable ledger — like a quarantine, it is a
       # rebuild-visible event, not a content transition of a served row.
       def collide(document, row, rejected_sha)
+        @findings&.add("collided", document.urn, "a second file claimed this urn with different content; " \
+                                                 "the first was kept")
         journal(
           event: "collision", document_id: row&.id,
           params: { "urn" => document.urn, "kept_sha" => row&.content_sha256, "rejected_sha" => rejected_sha }
@@ -1069,6 +1083,7 @@ module Nabu
                .each { |pid, purn| @index_delta.remove(pid, purn) }
         journal(event: "withdrawn", document_id: id, params: { "reason" => reason })
         durable(event: "withdrawn", urn: urn, old_sha: sha, reason: reason)
+        @findings&.add("withdrawn", urn, reason)
         # P42-0: the withdrawn doc's live contribution leaves the stats.
         @stats&.swept(id: id, language: language, license_override: license_override, retired: retired)
         @aggregates&.mark_behind!

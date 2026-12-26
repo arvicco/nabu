@@ -32,6 +32,10 @@ module Nabu
     #    whose Schedule is declared suspended owes nothing (given
     #    +suspensions+), nor one declared parked on the operator's word
     #    (given +parkings+, the same map shape: Ops::RailPlan.parkings).
+    #    A source whose read waits on an open run request (given
+    #    +open_requests+, slug => the request's name and state:
+    #    AcquisitionCheck.open_requests) owes nothing the loop can give:
+    #    it is named in a NOTE with the request, never a finding.
     #
     # 3. ROSTER SUSPENSION — given +suspensions+ ({slug => reason or nil},
     #    the code's Schedule declarations: Ops::RailPlan.suspensions), the
@@ -53,7 +57,8 @@ module Nabu
       ROSTER_HEADING = /\A#+ .*rail roster/i
       SUSPENDED = /\bSUSPENDED\b/
 
-      Report = Data.define(:skipped, :findings) do
+      Report = Data.define(:skipped, :findings, :notes) do
+        def initialize(skipped:, findings:, notes: []) = super
         def clean? = findings.empty?
       end
 
@@ -62,8 +67,10 @@ module Nabu
       # crawl writes the run ledger only when it loads, so a crawl that has
       # fetched for days without a load is seen through this alone; nil =
       # the ledger only.
-      def initialize(boards_dir:, adapters_dir:, ledger_path:, suspensions: nil, parkings: nil, crawl_activity: nil)
+      def initialize(boards_dir:, adapters_dir:, ledger_path:, suspensions: nil, parkings: nil, crawl_activity: nil,
+                     open_requests: nil)
         @boards_dir = boards_dir
+        @open_requests = open_requests || {}
         @adapters_dir = adapters_dir
         @ledger_path = ledger_path
         @suspensions = suspensions
@@ -93,10 +100,29 @@ module Nabu
         end
       end
 
+      # The open run requests a read may wait on, from the cards the
+      # requests register reads (Ops::RunApprovals#all — what `nabu
+      # requests` prints): a crawl or load request asked and not answered,
+      # or answered and not started, as slug => "NAME (asked DAY)" /
+      # "NAME (answered, not started)". A running request is the crawl's
+      # own activity, already counted.
+      def self.open_requests(cards)
+        cards.each_with_object({}) do |card, open|
+          next unless %w[crawl load].include?(card.kind)
+
+          case card.state
+          when "asked" then open[card.scope] ||= "#{card.name} (asked #{card.asked.day})"
+          when "answered" then open[card.scope] ||= "#{card.name} (answered, not started)"
+          end
+        end
+      end
+
       def run
         return Report.new(skipped: true, findings: []) unless File.directory?(@boards_dir)
 
-        Report.new(skipped: false, findings: segment_findings + rail_findings + roster_findings)
+        @notes = []
+        findings = segment_findings + rail_findings + roster_findings
+        Report.new(skipped: false, findings: findings, notes: @notes)
       end
 
       private
@@ -202,6 +228,11 @@ module Nabu
             last = db[:runs].where(source_slug: slug).max(:started_at)
             last_day = [last && Date.parse(last.to_s), @crawl_activity&.call(slug)].compact.max
             next if last_day && last_day >= cutoff
+
+            if (request = @open_requests[slug])
+              @notes << "rail source #{slug} waits on run request #{request}, not on a slice"
+              next
+            end
 
             seen = last_day ? "last ran #{last_day}" : "has never run"
             "rail source #{slug} #{seen} — before the previous phase's merge (#{cutoff}); " \

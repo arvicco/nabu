@@ -53,6 +53,21 @@ module Nabu
       # request and is left alone.
       PLAIN_QUERY = /\A[\p{L}\p{M}\p{N}\s]+\z/
       PHRASE_QUOTE = '"'
+      QUOTED = /"([^"]*)"/
+      QUOTED_PUNCTUATION = /[\p{P}\p{S}]/
+      # const: the holders past the ranked page are looked up only when the
+      # page's match selects at most this many passages — an index-read
+      # bound (ids only; measured 2026-12-26 on the live library: 2,242
+      # matches of "in principio erat verbum" read and dated in under a
+      # second), not a corpus census. A commoner phrase keeps the page rule.
+      HOLDER_CAP = 3000
+      # const: the earliest-dated matches past the page checked for the
+      # phrase, and the holders at the earliest point built as hits — read
+      # bounds, not a census.
+      BEYOND_CHECKED = 200
+      BEYOND_SHOWN = 20
+      # const: urns or ids per catalog read (an IN-list bound)
+      SLICE = 500
       # const: a `search` reads this many ranked hits per shown hit before the
       # rule picks the source: the work itself may rank below its
       # quotations (a fetch multiplier, not a corpus census).
@@ -96,30 +111,113 @@ module Nabu
 
       # The search tier: +results+ (ranked hits) with the earliest-composed
       # holders of +query+ as a phrase first. +copies+ is a PassageCopies
-      # over the same catalog (copies of one passage date together).
-      def search_order(results, query:, lang:, catalog:, copies:)
-        phrase = phrase(query, lang)
-        return results if phrase.nil? || results.size < 2
+      # over the same catalog (copies of one passage date together — the
+      # hub's aligned copies of a verse from the whole library, not only
+      # the page's). +searcher+ (the Query::Search that served the page)
+      # reaches the holders the ranked page did not: the work's own line
+      # can rank below a page of its quotations (#beyond). +admit+ keeps
+      # out a holder the page itself would not show (a restricted class).
+      def search_order(results, query:, lang:, catalog:, copies:, searcher: nil, admit: nil)
+        keys = phrases(query, lang)
+        return results if keys.empty? || results.empty?
 
-        urns = results.map(&:urn)
+        extra = beyond(results, keys, catalog: catalog, copies: copies, searcher: searcher)
+        extra = extra.select(&admit) if admit
+        pool = results + extra
+        return results if pool.size < 2
+
+        lead = leading(pool, keys, catalog: catalog, copies: copies)
+        return results if lead.empty?
+
+        led = lead.to_set(&:urn)
+        lead + results.reject { |result| led.include?(result.urn) }
+      end
+
+      # The earliest-composed holders in +pool+, the work's own line first
+      # (#own_line_first); [] when no holder is dated.
+      def leading(pool, keys, catalog:, copies:)
+        urns = pool.map(&:urn)
         roots = copies.components(urns)
         documents = copies.document_ids(urns)
-        dates = component_points(roots, documents, points(catalog, documents.values))
-        held = phrase_holders(catalog, urns, phrase).map { |urn| roots[urn] }.uniq
+        dates = component_points(roots, documents, points(catalog, documents.values), copies.aligned_points(urns))
+        held = phrase_holders(catalog, urns, keys).map { |urn| roots[urn] }.uniq
         earliest = held.filter_map { |root| dates[root] }.min
-        return results if earliest.nil?
+        return [] if earliest.nil?
 
-        sources, rest = results.partition do |result|
+        lead = pool.select do |result|
           root = roots[result.urn]
           held.include?(root) && dates[root] == earliest
         end
-        sources + rest
+        own_line_first(lead, catalog: catalog, documents: documents, copies: copies)
       end
 
-      # root => the earliest point among the component's members.
-      def component_points(roots, document_ids, by_document)
+      # Copies of one passage share its date, so the earliest tier can hold
+      # an edition, a treebank's excerpt of it and a manuscript
+      # transcription at once. The work's own line leads: a document the
+      # work registry files as the work's edition first, then a passage the
+      # alignment hub places at its verse; within each, the given order.
+      def own_line_first(lead, catalog:, documents:, copies:)
+        return lead if lead.size < 2
+
+        editions = edition_documents(catalog, lead.filter_map { |result| documents[result.urn] })
+        aligned = copies.aligned_points(lead.map(&:urn))
+        lead.each_with_index.sort_by do |result, index|
+          [editions.include?(documents[result.urn]) ? 0 : 1, aligned.key?(result.urn) ? 0 : 1, index]
+        end.map(&:first)
+      end
+
+      # The document ids among +ids+ that the work registry files as a
+      # work's edition (none when the registry is not built).
+      def edition_documents(catalog, ids)
+        return Set.new if ids.empty? || !Store::WorkRegistry.available?(catalog)
+
+        catalog[Store::WorkRegistry::HOLDINGS].where(document_id: ids, role: "edition")
+                                              .select_map(:document_id).to_set
+      end
+
+      # Holders past the ranked page, as results: every passage the page's
+      # own match selects (Search#phrase_match_ids — ids only, under the
+      # page's filters, none when more than HOLDER_CAP match) is dated by
+      # key, the earliest are checked for the phrase, and those at the
+      # earliest dated point are built. [] without a searcher.
+      def beyond(results, keys, catalog:, copies:, searcher:)
+        ids = searcher.respond_to?(:phrase_match_ids) ? searcher.phrase_match_ids(cap: HOLDER_CAP) : nil
+        return [] if ids.nil? || ids.empty?
+
+        shown = results.to_set(&:urn)
+        rows = ids.each_slice(SLICE).flat_map do |slice|
+          catalog[:passages].where(id: slice).select_map(%i[id urn document_id])
+        end
+        rows.reject! { |_, urn, _| shown.include?(urn) }
+        candidates = earliest_candidates(rows, catalog: catalog, copies: copies)
+        verified = phrase_holders(catalog, candidates.map(&:last), keys).to_set
+        found = candidates.select { |_, _, urn| verified.include?(urn) }
+        return [] if found.empty?
+
+        first = found.first.first
+        searcher.results_for(found.take_while { |point, _, _| point == first }.first(BEYOND_SHOWN).map { _2 })
+      end
+
+      # [point, id, urn] for the earliest-dated of +rows+ ([id, urn,
+      # document id]), earliest first: the document's own date or its
+      # aligned verse's, at most BEYOND_CHECKED of them.
+      def earliest_candidates(rows, catalog:, copies:)
+        return [] if rows.empty?
+
+        dates = points(catalog, rows.map(&:last))
+        aligned = copies.aligned_points(rows.map { |_, urn, _| urn })
+        dated = rows.filter_map do |id, urn, document_id|
+          point = [dates[document_id], aligned[urn]].compact.min
+          [point, id, urn] if point
+        end
+        dated.min(BEYOND_CHECKED) { |left, right| left.first(2) <=> right.first(2) }
+      end
+
+      # root => the earliest point among the component's members (their
+      # documents' dates and, by urn, their aligned verses').
+      def component_points(roots, document_ids, by_document, by_urn = {})
         roots.each_with_object({}) do |(urn, root), out|
-          point = by_document[document_ids[urn]]
+          point = [by_document[document_ids[urn]], by_urn[urn]].compact.min
           next if point.nil?
 
           out[root] = [out[root], point].compact.min
@@ -129,29 +227,42 @@ module Nabu
       # The query's folded words as one space-joined phrase, or nil when the
       # query is not two or more plain words (balanced phrase quotes
       # dropped first).
-      def phrase(query, lang)
-        forms = Nabu::Normalize.query_forms(query.to_s, language: lang)
-        form = unquoted(forms.first.to_s)
-        return nil unless form&.match?(PLAIN_QUERY)
+      def phrase(query, lang) = phrases(query, lang).first
 
-        words = Store::SameSentenceLinks.key_text(form).split
-        words.size < 2 ? nil : words.join(" ")
+      # Every fold of the query (Normalize.query_forms: the generic form and
+      # each language's) as a phrase key: the index matched any of them, so
+      # a passage holding any one holds the phrase — the Greek fold's final
+      # σ ("λογοσ") is not the generic form's ς.
+      def phrases(query, lang)
+        Nabu::Normalize.query_forms(query.to_s, language: lang).filter_map do |form|
+          form = unquoted(form)
+          next unless form&.match?(PLAIN_QUERY)
+
+          words = Store::SameSentenceLinks.key_text(form).split
+          words.join(" ") if words.size >= 2
+        end.uniq
       end
 
       # +form+ with its phrase quotes dropped, or nil when they do not pair.
+      # Inside a pair, punctuation is part of the quoted text, which the
+      # index drops ("Catilina, patientia nostra"); outside, it is syntax.
       def unquoted(form)
         return form unless form.include?(PHRASE_QUOTE)
         return nil if form.count(PHRASE_QUOTE).odd?
 
-        form.delete(PHRASE_QUOTE)
+        form.gsub(QUOTED) { " #{Regexp.last_match(1).gsub(QUOTED_PUNCTUATION, ' ')} " }
       end
 
-      # The urns whose stored search form holds +phrase+ as consecutive
-      # words (punctuation dropped, the same-sentence key fold).
-      def phrase_holders(catalog, urns, phrase)
-        needle = " #{phrase} "
-        catalog[:passages].where(urn: urns).select_map(%i[urn text_search]).filter_map do |urn, text|
-          urn if " #{Store::SameSentenceLinks.key_text(text)} ".include?(needle)
+      # The urns whose stored search form holds any of +keys+ (or one
+      # phrase) as consecutive words (punctuation dropped, the
+      # same-sentence key fold).
+      def phrase_holders(catalog, urns, keys)
+        needles = Array(keys).map { |key| " #{key} " }
+        urns.each_slice(SLICE).flat_map do |slice|
+          catalog[:passages].where(urn: slice).select_map(%i[urn text_search]).filter_map do |urn, text|
+            folded = " #{Store::SameSentenceLinks.key_text(text)} "
+            urn if needles.any? { |needle| folded.include?(needle) }
+          end
         end
       end
 

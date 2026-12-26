@@ -262,7 +262,9 @@ module Store
       # + 015 runs.lanes_at (the lanes-ran marker) + 016 library_states
       # and pins.fetched_at (the citable state, the retrieval date)
       # + 017 backup_runs (a backup known to have run)
-      assert_equal 17, db[:schema_info].get(:version)
+      # + 018 run_findings (what a sync found, by name, beside its row)
+      assert_equal 18, db[:schema_info].get(:version)
+      assert db.table_exists?(:run_findings)
       assert db.table_exists?(:library_states)
       assert_includes db[:pins].columns, :fetched_at
       assert db.table_exists?(:backup_runs)

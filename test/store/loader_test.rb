@@ -102,7 +102,7 @@ module Store
         { added: added, updated: updated, skipped: skipped, withdrawn: withdrawn,
           errored: errored, skipped_by_rule: skipped_by_rule, collided: collided,
           revised: revised, parse_withdrawn: parse_withdrawn, parse_held: parse_held },
-        report.to_h.except(:index_delta)
+        report.to_h.except(:index_delta, :findings)
       )
     end
 
@@ -612,6 +612,19 @@ module Store
       params = JSON.parse(events.first.params_json)
       assert_equal "urn:nabu:test_adapter:beta", params.fetch("ref_id")
       assert_equal "deliberately corrupt document", params.fetch("error")
+    end
+
+    def test_the_report_names_its_quarantines_and_withdrawals
+      @loader.load_from(TestAdapter.new, workdir: FIXTURES)
+      report = @loader.load_from(QuarantiningAdapter.new, workdir: FIXTURES, full: true)
+
+      quarantined = report.findings.of("quarantined")
+      assert_equal([["urn:nabu:test_adapter:beta", "deliberately corrupt document"]],
+                   quarantined.map { |f| [f.subject, f.detail] })
+      assert_equal([[BETA_URN, "quarantined"]], report.findings.of("withdrawn").map { |f| [f.subject, f.detail] })
+
+      clean = @loader.load_from(TestAdapter.new, workdir: FIXTURES)
+      assert_empty clean.findings.of("quarantined"), "each load's findings are its own, never accumulated"
     end
 
     # -- skipped-by-rule (P11-7 fix 3) ---------------------------------------

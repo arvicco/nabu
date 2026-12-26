@@ -253,7 +253,7 @@ module Nabu
     def raw_ranged(first, last)
       response, = RedirectFollow.get(@url, http: @http, error: Error,
                                            headers: @headers.merge("Range" => "bytes=#{first}-#{last}"),
-                                           accept: [200, 206])
+                                           accept: [200, 206], tries: RedirectFollow::TRANSIENT_TRIES)
       unless response.status == 206
         raise Error, "#{@url}: the server answered a Range request with HTTP #{response.status} — refusing " \
                      "to read the whole archive"

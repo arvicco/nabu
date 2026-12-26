@@ -147,19 +147,19 @@ module Nabu
                                      "`date_basis: \"artifact\"` holds out author-era datings. An " \
                                      "unknown class is refused naming the known set." },
           place: { type: "string",
-                   description: "Provenance filter (P75 C-1): a namespaced place ref (tm:2810, " \
+                   description: "Provenance filter: a namespaced place ref (tm:2810, " \
                                 "cigs:GIR) matches identity claims on the document's place_ref " \
                                 "axis; a place NAME resolves through the derived place index and " \
                                 "registry decisions (name recall kept); a LIKE pattern " \
                                 "(oxyrhynch%) stays the name lane. The note names the lane that " \
                                 "answered. Localized documents only." },
           script: { type: "string",
-                    description: "Script filter (P75 C-2), ISO 15924-style registry tag (latn, " \
+                    description: "Script filter, ISO 15924-style registry tag (latn, " \
                                  "xsux, egyd): keeps documents whose held text carries the " \
                                  "~script lect axis OR whose artifact-script axis claims the tag " \
                                  "(\"Latin-script Gaulish\"). Composes with query, lemma and near." },
           kind: { type: "string",
-                  description: "Document-kind filter (P99; query, lemma or near): the ruled " \
+                  description: "Document-kind filter (query, lemma or near): the ruled " \
                                "cross-corpus classification classes (config/kind_classes.yml — " \
                                "funerary, letter, literary, divination, …). FAMILY matching at " \
                                "any depth: a path prefix matches its whole family (funerary ⊇ " \
@@ -180,7 +180,7 @@ module Nabu
                                  "#{MAX_FACET_FILTERS} pairs; composes with kind (both must hold). " \
                                  "Unfaceted documents fall out under it." },
           meter: { type: "string",
-                   description: "Meter facet (P45-5): only passages carrying a meter enrichment " \
+                   description: "Meter facet: only passages carrying a meter enrichment " \
                                 "(the pedecerto/hypotactic scansion layer) whose meter code/name " \
                                 "matches case-insensitively (pedecerto codes H, P, …; hypotactic " \
                                 "names like 'dactylic hexameter'). Text search only (not lemma/" \
@@ -191,7 +191,7 @@ module Nabu
                                         "(pedecerto DSDS, hypotactic '-u u -uu …'); composes with " \
                                         "meter or stands alone. Text search only." },
           words: { type: "boolean", default: false,
-                   description: "Tibetan word-grain filter (P54-4, text search only): Tibetan is " \
+                   description: "Tibetan word-grain filter (text search only): Tibetan is " \
                                 "indexed at syllable grain, so a multi-syllable query also matches " \
                                 "an accidental syllable run crossing a word boundary — words: true " \
                                 "keeps only hits whose matched span aligns with word boundaries per " \
@@ -199,7 +199,7 @@ module Nabu
                                 "key when applied). Non-Tibetan queries or an unsynced module " \
                                 "degrade to plain search with a word_grain_note, never an error." },
           lect: { type: "string",
-                  description: "Lect filter (P57-4, nabu-lects module; query, lemma or near): keep only " \
+                  description: "Lect filter (nabu-lects module; query, lemma or near): keep only " \
                                "hits whose (language, source) resolves to this lect id or a more " \
                                "specific one under it — prefix semantics over the nabu-lects " \
                                "anchor[:stage][/variety][@ortho] grammar (lect: \"lat\" matches " \
@@ -434,7 +434,7 @@ module Nabu
         by_work = search_by_work?(args, plain)
         precedence = plain && Query::Precedence.phrase(term, args["lang"])
         fetch = (limit + 1) * [by_work ? SEARCH_BY_WORK_FETCH : 1, precedence ? Query::Precedence::SEARCH_FETCH : 1].max
-        results, incomplete, rank_note, meter_note, words_note, word_grain, place_note, date_note =
+        results, incomplete, rank_note, meter_note, words_note, word_grain, place_note, date_note, searcher =
           run_search(mode, term, catalog: catalog, fulltext: fulltext, near: near,
                                  window: window, lang: args["lang"], license: license,
                                  limit: fetch, morph: morph, from: from, to: to, place: place,
@@ -442,10 +442,12 @@ module Nabu
                                  lect: lect, lects: lects, script: script, date_basis: date_basis, gloss: gloss,
                                  source: source, sources: sources, scan: walk == :scan, sort: sort,
                                  exclude: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES)
-        results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
+        admit = ->(result) { !EXCLUDED_LICENSE_CLASSES.include?(result.license_class) } unless include_restricted
+        results = results.select(&admit) if admit
         results, groups, moved = order_and_fold(results, term: term, lang: args["lang"], catalog: catalog,
                                                          fulltext: fulltext, limit: limit,
-                                                         precedence: precedence && rank_note.nil?, by_work: by_work)
+                                                         precedence: precedence && rank_note.nil?, by_work: by_work,
+                                                         searcher: searcher, admit: admit)
         miss = mode == :lemma && near.nil? && results.empty?
         form_of = (lemma_form_of(term, args["lang"], catalog, fulltext) if miss)
         render_search(results, limit: limit, catalog: catalog, incomplete: incomplete, rank_note: rank_note,
@@ -973,7 +975,8 @@ module Nabu
         word_grain = searcher.respond_to?(:word_grain) ? searcher.word_grain : nil
         place_note = searcher.respond_to?(:place_note) ? searcher.place_note : nil
         date_note = (lemma_date_note(searcher.undated_count, results) if sort)
-        [results, searcher.incomplete_hint, rank_note, meter_note, words_note, word_grain, place_note, date_note]
+        [results, searcher.incomplete_hint, rank_note, meter_note, words_note, word_grain, place_note, date_note,
+         searcher]
       end
 
       # The date-ordered page's note clause: the order, the undated count
@@ -1054,13 +1057,14 @@ module Nabu
       # by_work, folded one per passage held (Query::PassageCopies).
       # Returns [results cut to limit + 1, groups or nil, whether the rule
       # moved the head of the page].
-      def order_and_fold(results, term:, lang:, catalog:, fulltext:, limit:, precedence:, by_work:)
+      def order_and_fold(results, term:, lang:, catalog:, fulltext:, limit:, precedence:, by_work:, searcher: nil,
+                         admit: nil)
         return [results.first(limit + 1), nil, false] unless precedence || by_work
 
         copies = Query::PassageCopies.new(catalog: catalog, fulltext: fulltext)
         ordered = if precedence
                     Query::Precedence.search_order(results, query: term, lang: lang, catalog: catalog,
-                                                            copies: copies)
+                                                            copies: copies, searcher: searcher, admit: admit)
                   else
                     results
                   end
@@ -1093,7 +1097,10 @@ module Nabu
         shown = results.first(limit)
         sources = sources_by_urn(catalog, shown.map(&:urn))
         authors = Query::Show.authors_by_passage_urn(catalog, shown.map(&:urn))
-        dates = hit_dates(catalog, shown.map(&:urn))
+        # The page's label facts in one keyed read set (Query::RecordLabels):
+        # each hit's document date, lect, kind and place, never a read per hit.
+        labels = record_labels(catalog)
+        facts = labels.passages(shown.map(&:urn))
         note = if results.size > limit
                  "more than #{limit} matches, showing #{limit} — raise limit " \
                    "(max #{SEARCH_MAX_LIMIT}) or refine"
@@ -1118,7 +1125,11 @@ module Nabu
           payload = payload.merge(author: authors[result.urn]) if authors[result.urn]
           # date: present only when the hit's document is dated (a sort:
           # "date" page already set it, undated included).
-          payload = payload.merge(date: dates[result.urn]) if dates[result.urn] && !payload.key?(:date)
+          fact = facts.fetch(result.urn, {})
+          payload = payload.merge(date: fact[:date]) if fact[:date] && !payload.key?(:date)
+          # The labels (present-only): language and lect by name, family,
+          # kind, place.
+          payload = payload.merge(hit_label_fields(labels, result.language, fact))
           also = folded[result.urn]
           also.nil? || also.empty? ? payload : payload.merge(also_held_in: also)
         end
@@ -1220,40 +1231,34 @@ module Nabu
         { span: date.span, basis: date.date_class || "artifact", century: Nabu::Timeline.century_label(date.century) }
       end
 
-      # passage urn => {span, basis, century} of its document's PRIMARY
-      # dated row, for the dated ones only. The row is Query::DateBasis's
-      # (the row `nabu show` renders and a sort: "date" page prints: document
-      # grain, a bound held, composition before artifact before attributed
-      # before edition before a silver estimate, then the earliest, then the
-      # row id); its century is that row's midpoint (DateBasis.century). A
-      # sort: "date" page keeps its own date, whose century is the lemma
-      # card's envelope over every dated row — the two differ only for a
-      # document dated by several rows. Two indexed reads for the page (its
-      # documents, their axis rows) — never a read per hit, and not the
-      # card's envelope, which reads the whole timeline (about a second on
-      # the full library).
-      def hit_dates(catalog, urns)
-        return {} if urns.empty?
-
-        document_of = catalog[:passages].where(urn: urns.uniq).select_hash(:urn, :document_id)
-        rows = Query::DateBasis.primary_rows(catalog, document_of.values.uniq)
-        document_of.each_with_object({}) do |(urn, id), dates|
-          row = rows[id] or next
-          dates[urn] = { span: Nabu::Timeline.format_span(row[:not_before], row[:not_after]),
-                         basis: row[:date_class] || Query::DateBasis::ARTIFACT,
-                         century: Nabu::Timeline.century_label(
-                           Query::DateBasis.century(row[:not_before], row[:not_after])
-                         ) }
-        end
-      end
-
       # One line that makes "no matches" interpretable without a second call.
+      # It reads the precompiled per-source census (source_stats, composed
+      # as nabu_status composes it — milliseconds), never an aggregate over
+      # the passages: that GROUP BY took minutes on the full library and
+      # held the server. A catalog whose census is not built (no rows, or
+      # override counts not derived yet) answers a short line saying so.
       # Split note: also read by nabu_concord (tools/concord.rb); kept with its primary user.
       def coverage_hint(catalog)
-        languages = language_counts(catalog)
-        "corpus: #{catalog[:sources].count} sources, #{languages.values.sum} passages; " \
-          "languages: #{languages.keys.join(', ')} — the term may be absent, in an uncovered " \
+        unless coverage_census?(catalog)
+          return "no matches here — the corpus census is not built, so coverage is not listed (nabu_status " \
+                 "shows it once `nabu rebuild` or a sync derives it); the term may be absent, in an uncovered " \
+                 "language, or spelled differently"
+        end
+
+        census = stats_census(catalog)
+        languages = census.fetch(:languages).keys.compact.sort
+        "corpus: #{catalog[:sources].count} sources, #{census.dig(:totals, :passages)} passages; " \
+          "languages: #{languages.join(', ')} — the term may be absent, in an uncovered " \
           "language, or spelled differently; nabu_status shows full coverage"
+      end
+
+      # Is the census complete enough to compose without a live read: the
+      # stats rows present, and every row's override passage counts derived?
+      def coverage_census?(catalog)
+        return false unless Store::SourceStats.available?(catalog) && !catalog[Store::SourceStats::TABLE].empty?
+
+        stored = Store::SourceStats.override_passages(catalog)
+        !stored.nil? && stored.values.none?(&:nil?)
       end
 
       def sense_note(result, hits)

@@ -16,6 +16,14 @@ class SignListTest < Minitest::Test
     @list ||= Nabu::SignList.load(FIXTURE)
   end
 
+  # --- nearest: a mistyped name → the signs it was meant to be ---------------
+
+  def test_nearest_answers_the_signs_spelled_closest_to_a_mistyped_name
+    assert_equal ["MIN"], list.nearest("MINN").map(&:name)
+    assert_includes list.nearest("šešš").map(&:name), "ŠEŠ"
+    assert_empty list.nearest("v"), "nothing near is nothing"
+  end
+
   # --- lookup: value → candidates -------------------------------------------
 
   def test_lookup_is_a_deterministic_single_hit_for_an_unambiguous_value

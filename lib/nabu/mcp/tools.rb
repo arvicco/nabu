@@ -191,25 +191,25 @@ module Nabu
 
       NO_CORPUS_NOTE = "no corpus here yet — run `nabu sync <source>` or `nabu rebuild` " \
                        "to build it, then retry"
-      NO_ALIGNMENTS_NOTE = "no alignment works registered — the owner adds works/witnesses " \
-                           "to config/alignments.yml (architecture §10)"
+      NO_ALIGNMENTS_NOTE = "no alignment works registered — works and their witnesses are " \
+                           "added to config/alignments.yml"
       NO_SHELF_NOTE = "no dictionary shelf in this catalog yet — run `nabu sync lexica` (or " \
                       "`nabu rebuild` after one) to build it, then retry"
       NO_RECON_NOTE = "no reconstruction shelf in this catalog yet — run `nabu sync " \
                       "wiktionary-recon` (or `nabu rebuild` after one) to build it, then retry"
-      NO_GAZETTEER_NOTE = "place NAME lookup needs the Pleiades gazetteer dump on disk — the " \
-                          "owner runs `nabu sync pleiades` to add it; a numeric Pleiades id " \
+      NO_GAZETTEER_NOTE = "place NAME lookup needs the Pleiades gazetteer dump on disk — " \
+                          "`nabu sync pleiades` adds it; a numeric Pleiades id " \
                           "(or a pleiades.stoa.org/places URL) still counts holdings without it"
-      HAN_CHAR_NOTE = "the Han character card is CLI-only for now (nabu char --json, contract " \
-                      "frozen P72-2; MCP exposure pending) — nabu_define serves " \
-                      "Han dictionary entries meanwhile; cuneiform and hieroglyph input answer " \
-                      "here with the frozen sign-card contracts"
+      # A sign lookup that found nothing (%<input>s: what was asked).
+      NO_SIGN_NOTE = "No sign is held under \"%<input>s\"."
+      HAN_SHELF_NOTE = "The Han character card needs the Han dictionaries, which this library " \
+                       "does not hold yet — `nabu sync unihan` adds the first of them."
 
-      NO_UNIKEMET_NOTE = "the Egyptian sign card needs the Unikemet spine on disk — the owner " \
-                         "runs `nabu sync unikemet` to add it"
+      NO_UNIKEMET_NOTE = "the Egyptian sign card needs the Unikemet sign list on disk — " \
+                         "`nabu sync unikemet` adds it"
 
-      NO_SIGN_LIST_NOTE = "sign lookup needs the Oracc Sign List on disk — the owner runs " \
-                          "`nabu sync osl` (the osl feature module) to add it"
+      NO_SIGN_LIST_NOTE = "sign lookup needs the Oracc Sign List on disk — " \
+                          "`nabu sync osl` adds it"
       ALIGN_REBUILDING_NOTE = "alignment index rebuilding (or the fulltext index predates the " \
                               "alignment hub) — retry shortly, or run `nabu rebuild`"
       COGNATES_REBUILDING_NOTE = "cognate root index rebuilding (or the fulltext index predates " \
@@ -251,6 +251,7 @@ module Nabu
       require_relative "tools/entity"
       require_relative "tools/lemma"
       require_relative "tools/status"
+      require_relative "tools/labels"
 
       # The tool table. P8-3 adds nabu_concord (a KWIC formatter over the same
       # Query classes) as a fourth entry with its own handler; P15-1 adds

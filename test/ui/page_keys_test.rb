@@ -25,9 +25,13 @@ module UI
       %w[citation] => "data.citation",
       %w[document_url] => "data.document_url"
     }.freeze
+    # A hit's label strip (labelStrip reads any record as `record`).
     SEARCH_KEYS = {
-      %w[date span] => "hit.date.span",
-      %w[date basis] => "hit.date.basis"
+      %w[date span] => "record.date.span",
+      %w[date basis] => "record.date.basis",
+      %w[language_name] => '"language_name"',
+      %w[family] => "record.family",
+      %w[license_class] => "record.license_class"
     }.freeze
     # The context the read screen asks for, as app.js names it.
     CONTEXT_ARGUMENT = "context: CONTEXT_LINES"
@@ -56,7 +60,8 @@ module UI
     end
 
     def answer(endpoint, args)
-      app = Nabu::UI::App.new(tools: Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext), port: 8790)
+      tools = Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext, lects: LabelRegistry.lects)
+      app = Nabu::UI::App.new(tools: tools, port: 8790)
       request = Request.new(verb: "POST", path: "/api/#{endpoint}", body: JSON.generate(args),
                             headers: { "host" => "127.0.0.1:8790", "content-type" => "application/json" })
       JSON.parse(app.call(request).body).fetch("data")
@@ -85,6 +90,37 @@ module UI
         refute_nil hit.dig(*path), "the search tool emits #{path.join('.')}"
         assert_includes APP_JS, expression, "app.js reads #{path.join('.')} as #{expression}"
       end
+    end
+
+    # The concordance screen draws a line's three columns, its language
+    # and date, and the counts above the lines, under the tool's names.
+    CONCORD_ROW_KEYS = %w[left keyword right urn language source].freeze
+    CONCORD_KEYS = {
+      %w[counts over] => "counts.over",
+      %w[counts language] => "counts.language",
+      %w[counts century] => "counts.century",
+      %w[counts source] => "counts.source",
+      %w[total] => "data.total",
+      %w[total_bounded] => "data.total_bounded"
+    }.freeze
+
+    def test_the_concordance_screen_reads_the_keys_the_concord_tool_emits
+      data = answer("concord", { "query" => "versus", "limit" => 2, "offset" => 1 })
+      CONCORD_KEYS.each do |path, expression|
+        refute_nil data.dig(*path), "the concord tool emits #{path.join('.')}"
+        assert_includes APP_JS, expression, "app.js reads #{path.join('.')} as #{expression}"
+      end
+      row = data.fetch("rows").first
+      CONCORD_ROW_KEYS.each do |key|
+        assert row.key?(key), "a concordance line carries #{key}"
+        assert_includes APP_JS, "row.#{key}", "app.js reads a line's #{key}"
+      end
+      refute_nil row.dig("date", "span"), "a dated line carries its date"
+      assert_includes APP_JS, "record.date.span", "the line's label reads the date"
+      %w[language century source].each do |kind|
+        refute_empty data.dig("counts", kind), "the counts carry #{kind}"
+      end
+      assert_includes APP_JS, "args.offset = offset", "the page asks for the next lines by offset"
     end
 
     # The page quotes the tool's citation and builds none of its own.

@@ -136,7 +136,16 @@ module Nabu
       # left is always the queried document; right is the LANG sibling (nil
       # when none exists). scope is the queried passage's suffix (nil for a
       # document/range urn); groups are pre-filtered to the scope/slice.
-      Result = Data.define(:left, :right, :groups, :scope)
+      # other_languages: the languages the work is also held in, beside the
+      # two shown (what a reader may name next with --parallel LANG).
+      Result = Data.define(:left, :right, :groups, :scope, :other_languages) do
+        def initialize(left:, right:, groups:, scope:, other_languages: [])
+          super
+        end
+      end
+
+      # The language tried first when the reader names none.
+      DEFAULT_LANG = "eng"
 
       # +families+ (P34-0): the registry-declared work patterns — by default
       # the shipped sources.yml compile. The ten per-source regex constants
@@ -156,22 +165,33 @@ module Nabu
       # when the urn is unknown. A range with a bad endpoint raises
       # Range::Error; a lang the translation edge cannot serve raises
       # TranslationMismatch (CLI → exit 1 either way).
-      def run(urn, lang: "eng")
+      #
+      # +lang+ nil = the reader named no language: English when the work
+      # has it, else the first other language the work is held in, in the
+      # catalogue's order of its editions (an aligned source's column
+      # order: the Sanskrit of a Polyglotta text before its Tibetan) —
+      # preferring a language whose edition carries the queried passage.
+      #
+      # Among several editions in one language, the one that carries the
+      # queried passage (or, for a whole document or range, its first
+      # passage) is preferred before the version rule: a recension that
+      # lacks the sentence would pair nothing, or worse, stretch a distant
+      # anchor over it.
+      def run(urn, lang: DEFAULT_LANG)
         document, scope, slice = locate(urn)
         return nil if document.nil?
 
-        sibling = sibling_edition(document, lang)
-        right, groups =
-          if sibling
-            [sibling, build_groups(document, sibling)]
-          else
-            pairing = FolioParallel.new(catalog: @catalog, journal: @journal).pair(document, lang: lang)
-            pairing ? [pairing.counterpart, pairing.groups] : [nil, []]
-          end
-        return Result.new(left: side(document), right: nil, groups: [], scope: scope) if right.nil?
+        carries = carrier(document, scope || slice&.first)
+        right, groups = pairing_for(document, lang || DEFAULT_LANG, carries)
+        right, groups = fallback_pairing(document, carries) if right.nil? && lang.nil?
+        others = SiblingEdition.new(catalog: @catalog, families: @families).languages(document)
+        others -= [right.fetch(:language)] if right
+        if right.nil?
+          return Result.new(left: side(document), right: nil, groups: [], scope: scope, other_languages: others)
+        end
 
         groups = clip(groups, scope ? [scope] : slice) if scope || slice
-        Result.new(left: side(document), right: side(right), groups: groups, scope: scope)
+        Result.new(left: side(document), right: side(right), groups: groups, scope: scope, other_languages: others)
       end
 
       private
@@ -240,12 +260,48 @@ module Nabu
         @catalog[:documents].where(criteria).select(:id, :urn, :title, :language).first
       end
 
+      # [counterpart row, groups] for +lang+ — the sibling edition, else the
+      # translation edge — or [nil, []].
+      def pairing_for(document, lang, carries)
+        sibling = sibling_edition(document, lang, carries)
+        return [sibling, build_groups(document, sibling)] if sibling
+
+        pairing = FolioParallel.new(catalog: @catalog, journal: @journal).pair(document, lang: lang)
+        pairing ? [pairing.counterpart, pairing.groups] : [nil, []]
+      end
+
+      # No language named and no English: the first other language held,
+      # one whose edition carries the queried passage first (#run's note).
+      def fallback_pairing(document, carries)
+        editions = SiblingEdition.new(catalog: @catalog, families: @families)
+        choices = editions.languages(document).filter_map do |language|
+          editions.find(document, languages: [language], prefer: carries)
+        end
+        chosen = (carries && choices.find { |row| carries.call(row) }) || choices.first
+        chosen ? [chosen, build_groups(document, chosen)] : [nil, []]
+      end
+
+      # A predicate: does an edition row carry the passage +suffix+? nil
+      # when there is no suffix to ask about (an empty document).
+      def carrier(document, suffix)
+        suffix ||= first_suffix(document)
+        return nil if suffix.nil?
+
+        ->(row) { !@catalog[:passages].where(urn: "#{row.fetch(:urn)}#{suffix}").empty? }
+      end
+
+      def first_suffix(document)
+        urn = @catalog[:passages].where(document_id: document.fetch(:id)).order(:sequence).get(:urn)
+        urn&.delete_prefix(document.fetch(:urn))
+      end
+
       # The LANG edition of the same work, or nil — SiblingEdition's
       # resolution (the work's own document first, else the highest
-      # version), shared with the sibling arm of search --translations.
-      def sibling_edition(document, lang)
+      # version), shared with the sibling arm of search --translations;
+      # here narrowed first to the editions that carry the queried passage.
+      def sibling_edition(document, lang, carries = nil)
         SiblingEdition.new(catalog: @catalog, families: @families)
-                      .find(document, languages: Nabu::Query::LanguageAliases.variants(lang))
+                      .find(document, languages: Nabu::Query::LanguageAliases.variants(lang), prefer: carries)
       end
 
       def side(document)

@@ -566,6 +566,7 @@ module Nabu
       rescue Store::Indexer::ShadowHeld => e
         held_index(e)
       end
+      record_stage_findings(entry, run, indexed, combined_report)
       # The per-source lane refreshes open no stage (each is seconds);
       # --verbose still explains them as one step (Ops::StageGuide).
       progress&.explain("post-load lanes: #{entry.slug}")
@@ -595,6 +596,28 @@ module Nabu
                   dictionary_lane: lane_report,
                   module_delta: module_delta(entry, adapter, workdir, module_before, fetch_report,
                                              held_before: module_held_before))
+    end
+
+    # The stages this sync held or deferred, with their reason, beside its
+    # runs row (ledger run_findings; the load's own findings — quarantines,
+    # withdrawals — were written when the load closed): the index step
+    # deferred by the source's index policy, the index step held at its
+    # price, the parse breaker keeping documents that no longer parse.
+    def record_stage_findings(entry, run, indexed, report)
+      return if run.nil?
+
+      findings = Store::RunFindings::Collector.new
+      if indexed == :deferred
+        findings.add("deferred", "index slice",
+                     "the source's index policy is deferred — run bin/nabu index refresh #{entry.slug}")
+      end
+      findings.add("held", "index step (#{indexed.what})", indexed.line) if indexed.is_a?(IndexHeld)
+      if report&.parse_breaker_tripped?
+        findings.add("held", "parse breaker",
+                     "#{report.parse_held} held document(s) no longer parse and were kept served — accept with " \
+                     "bin/nabu sync #{entry.slug} --parse-only --force")
+      end
+      Store::RunFindings.record!(@ledger, run_id: run.id, findings: findings.list)
     end
 
     # P99-5 (the P59-4 front-door bullet): the synced source's

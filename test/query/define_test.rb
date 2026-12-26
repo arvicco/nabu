@@ -683,6 +683,37 @@ module Query
       assert_equal 1, views.size, "duplicate crosswalk rows must render as one reflex view"
     end
 
+    # The comparative dictionaries of the lexibank seam (ACD, the Lexicon of
+    # Proto Oceanic) file every set under the family's shelf language (map)
+    # and store the set's reconstruction bare, its proto level on the body's
+    # "reconstruction:" line. The comparativist's asterisk reaches them:
+    # `define '*maCa' --lang map-pro` missed the ACD's entry and answered
+    # from the Wiktionary shelf only.
+    def seed_acd_shelf
+      acd = Nabu::Store::Source.create(slug: "acd", name: "ACD", adapter_class: "Nabu::Adapters::Acd",
+                                       license: "CC BY 4.0", license_class: "attribution")
+      Nabu::Store::DictionaryLoader.new(db: @catalog, source: acd)
+                                   .load_from(Nabu::Adapters::Acd.new,
+                                              workdir: Nabu::TestSupport.fixtures("acd"))
+    end
+
+    def test_an_asterisk_reaches_a_comparative_set_headed_by_its_reconstruction
+      seed_acd_shelf
+      found = define("*baNaw")
+
+      assert_equal ["acd"], found.map(&:dictionary_slug), "the set's head is Proto-Austronesian baNaw"
+      assert_match(/\Areconstruction: /, found.first.body.lines.find { |line| line.start_with?("reconstruction") })
+    end
+
+    def test_the_proto_language_reaches_the_family_shelf_for_a_starred_form
+      seed_acd_shelf
+
+      assert_equal ["acd"], define("*baNaw", lang: "map-pro").map(&:dictionary_slug),
+                   "map-pro reaches the sets the ACD files under map"
+      assert_empty define("*baNaw", lang: "sla-pro"), "another family's proto language does not"
+      assert_empty define("baNaw", lang: "map-pro"), "unstarred, map-pro is the map-pro shelves alone"
+    end
+
     def test_reconstruction_lang_filter_works_unstarred
       seed_recon_shelf
       assert_equal 3, define("bogъ", lang: "sla-pro").size
@@ -1022,6 +1053,21 @@ module Query
                    out[%w[dharma san]]
       card = define("dharma", lang: "san", limit: nil).first
       assert_equal out[%w[dharma san]], card.gloss
+    end
+
+    # Two more shapes of the cut gloss, from the live shelves (verbatim):
+    # BDB's note is stored capped with an ellipsis, so the body is searched
+    # for the gloss without it; the TSJ definition IS the parenthesis (the
+    # stored gloss lost its close), so a note with nothing after it on its
+    # line is itself the gloss, closed.
+    def test_a_capped_note_and_a_whole_line_note_are_mended
+      mend = Nabu::Query::GlossMend
+      bdb = "(perhaps at least formally justified as stem of אָב (cstr. אֲבִי), so Thes (cf. infr.), but " \
+            "existence & meaning wholly dub.; as real √ BaZMG 1887, 609 ff. Ol§…"
+      body = "(perhaps at least formally justified as stem of אָב (cstr. אֲבִי), so Thes (cf. infr.), but " \
+             "existence & meaning wholly dub.; as real √ BaZMG 1887, 609 ff. Ol§ 123 c) be willing, consent\nmore"
+      assert_equal "be willing, consent", mend.mend(bdb, body)
+      assert_equal "(皆憂也。)", mend.mend("(皆憂也", "SJ_def: (皆憂也。)\nTSJ2ID: s1215b809j")
     end
 
     # A cut note the body cannot mend glosses nothing: the next entry speaks.

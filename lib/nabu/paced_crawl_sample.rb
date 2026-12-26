@@ -31,10 +31,19 @@ module Nabu
 
       Stop = Data.define(:order, :id, :what)
 
-      Result = Data.define(:every, :listed, :asked, :served, :parsed, :stops, :ended) do
+      # +unlisted+: the lanes whose list is empty (not held, and no
+      # crawl-list hook seeded it) — a sample over them read nothing, and
+      # says so rather than "nothing stopped".
+      Result = Data.define(:every, :listed, :asked, :served, :parsed, :stops, :ended, :unlisted) do
+        def initialize(unlisted: 0, **rest) = super
+
         def line
+          return not_listed if unlisted.positive? && listed.zero? && stops.empty?
+
           head = "every #{ordinal(every)} of #{listed} listed not yet held: #{asked} asked, #{served} served, " \
                  "#{parsed} parsed"
+          head = "#{head}; #{unlisted} lane(s) list nothing (their list is not held)" if unlisted.positive?
+          return "#{head}; nothing left to sample" if listed.zero? && stops.empty? && ended.nil?
           return "#{head}; nothing stopped" if stops.empty? && ended.nil?
 
           shown = stops.sort_by(&:order).first(SHOWN).map { |stop| "#{stop.id} #{stop.what}" }
@@ -44,6 +53,11 @@ module Nabu
         end
 
         private
+
+        def not_listed
+          text = "the list is not held (#{unlisted} lane(s) list nothing): nothing asked, nothing sampled"
+          ended ? "#{text}; sample ended: #{ended}" : text
+        end
 
         def ordinal(number)
           suffix = (11..13).cover?(number % 100) ? "th" : { 1 => "st", 2 => "nd", 3 => "rd" }.fetch(number % 10, "th")
@@ -73,12 +87,12 @@ module Nabu
 
       def run!
         stops = []
-        tally = { listed: 0, asked: 0, served: 0, stride: @every }
+        tally = { listed: 0, asked: 0, served: 0, stride: @every, unlisted: 0 }
         before = files
         ended = ask_lanes(tally, stops)
         parsed = parse_fresh(files - before, stops)
         Result.new(every: tally[:stride], listed: tally[:listed], asked: tally[:asked], served: tally[:served],
-                   parsed: parsed, stops: stops, ended: ended)
+                   parsed: parsed, stops: stops, ended: ended, unlisted: tally[:unlisted])
       end
 
       private
@@ -90,6 +104,8 @@ module Nabu
       def ask_lanes(tally, stops)
         PacedCrawl.census_seed(@adapter, @workdir, @progress)&.call
         @adapter.paced_crawls(@workdir, progress: @progress).each_value do |engine|
+          next tally[:unlisted] += 1 if engine.universe_empty?
+
           ids = engine.selectable
           picks = self.class.pick(ids, every: @every, cap: @cap)
           tally[:listed] += ids.size

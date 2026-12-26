@@ -450,14 +450,14 @@ sources:
   betamasaheft-works:
     name: Beta maṣāḥǝft Works — Ethiopic literature (Hiob-Ludolf-Zentrum, Hamburg)
     license_class: attribution
-    documents: 3825
-    documents_display: '3,825'
-    passages: 66940
-    passages_display: '66,940'
+    documents: 3849
+    documents_display: '3,849'
+    passages: 67014
+    passages_display: '67,014'
     entries: 0
     entries_display: '0'
-    holdings: 3,825 documents / 66,940 passages
-    canonical_display: 97 MB
+    holdings: 3,849 documents / 67,014 passages
+    canonical_display: 99 MB
   bfm:
     name: Base de français médiéval — BFM2022 (ENS de Lyon / IHRIM)
     license_class: attribution
@@ -1378,25 +1378,25 @@ sources:
   dharma-campa:
     name: DHARMA Campā inscriptions (Old Cham epigraphy)
     license_class: attribution
-    documents: 122
-    documents_display: '122'
-    passages: 2740
-    passages_display: '2,740'
+    documents: 127
+    documents_display: '127'
+    passages: 2759
+    passages_display: '2,759'
     entries: 0
     entries_display: '0'
-    holdings: 122 documents / 2,740 passages
-    canonical_display: 3 MB
+    holdings: 127 documents / 2,759 passages
+    canonical_display: 4 MB
   dharma-deccan:
     name: DHARMA Task Force B — South Asian inscriptions (Deccan, Āndhra, Karnataka,
       Odisha, Bengal, Gujarat)
     license_class: attribution
-    documents: 1711
-    documents_display: '1,711'
-    passages: 28391
-    passages_display: '28,391'
+    documents: 1714
+    documents_display: '1,714'
+    passages: 28427
+    passages_display: '28,427'
     entries: 0
     entries_display: '0'
-    holdings: 1,711 documents / 28,391 passages
+    holdings: 1,714 documents / 28,427 passages
     canonical_display: 33 MB
   dharma-javanese-texts:
     name: DHARMA Nusantara philology (the kakawin library and Old Sundanese texts)
@@ -1457,14 +1457,14 @@ sources:
   dharma-tamil:
     name: DHARMA Tamil-country epigraphy (Task Force A)
     license_class: attribution
-    documents: 1275
-    documents_display: '1,275'
-    passages: 18133
-    passages_display: '18,133'
+    documents: 1328
+    documents_display: '1,328'
+    passages: 19027
+    passages_display: '19,027'
     entries: 0
     entries_display: '0'
-    holdings: 1,275 documents / 18,133 passages
-    canonical_display: 21 MB
+    holdings: 1,328 documents / 19,027 passages
+    canonical_display: 22 MB
   diccas:
     name: DiCCAS — Disaster Corpus in Classical Arabic Sources (Cicola, Bologna)
     license_class: nc
@@ -4390,13 +4390,13 @@ sources:
     name: Papyri.info — Duke Databank of Documentary Papyri + Digital Corpus of Literary
       Papyri
     license_class: attribution
-    documents: 72414
-    documents_display: '72,414'
-    passages: 1129775
-    passages_display: '1,129,775'
+    documents: 72465
+    documents_display: '72,465'
+    passages: 1131217
+    passages_display: '1,131,217'
     entries: 0
     entries_display: '0'
-    holdings: 72,414 documents / 1,129,775 passages
+    holdings: 72,465 documents / 1,131,217 passages
     canonical_display: 6.4 GB
   papyri-wl:
     name: Papyri-Wörterlisten (D. Hagedorn and K. Maresch, Cologne) — Greek and Latin
@@ -4534,7 +4534,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 1,419 documents / 394,706 passages
-    canonical_display: 1002 MB
+    canonical_display: 1005 MB
   perseus-latin:
     name: Perseus Digital Library — canonical Latin literature
     license_class: attribution
@@ -5249,12 +5249,12 @@ sources:
     license_class: attribution
     documents: 18903
     documents_display: '18,903'
-    passages: 318689
-    passages_display: '318,689'
+    passages: 318858
+    passages_display: '318,858'
     entries: 0
     entries_display: '0'
-    holdings: 18,903 documents / 318,689 passages
-    canonical_display: 253 MB
+    holdings: 18,903 documents / 318,858 passages
+    canonical_display: 262 MB
   sillok:
     name: 조선왕조실록 원문 — Veritable Records of the Joseon Dynasty (NIKH)
     license_class: attribution
@@ -5520,7 +5520,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 12,409 documents / 700,022 passages
-    canonical_display: 561 MB
+    canonical_display: 562 MB
   syriac-corpus:
     name: Digital Syriac Corpus (srophe, 632 TEI documents)
     license_class: attribution
@@ -5558,14 +5558,14 @@ sources:
   tamilex:
     name: TAMILEX — critical editions of the classical Tamil corpus (Universität Hamburg)
     license_class: nc
-    documents: 7913
-    documents_display: '7,913'
-    passages: 15309
-    passages_display: '15,309'
+    documents: 7979
+    documents_display: '7,979'
+    passages: 15695
+    passages_display: '15,695'
     entries: 0
     entries_display: '0'
-    holdings: 7,913 documents / 15,309 passages
-    canonical_display: 117 MB
+    holdings: 7,979 documents / 15,695 passages
+    canonical_display: 122 MB
   tanzil:
     name: Tanzil Quran Text — Uthmani, version 1.1 (Tanzil Project)
     license_class: attribution
@@ -5668,7 +5668,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 563 documents / 456,965 passages
-    canonical_display: 437 MB
+    canonical_display: 454 MB
   tir:
     name: Thesaurus Inscriptionum Raeticarum (TIR) — Raetic corpus of record (Univ.
       Vienna)
@@ -7925,11 +7925,11 @@ shelves:
     - papyri-ddbdp
     - papygreek
     - pathyris-topography
-    documents: 73054
-    documents_display: '73,054'
-    passages: 1134703
-    passages_display: '1,134,703'
-    size_display: 73,054 / 1,134,703
+    documents: 73105
+    documents_display: '73,105'
+    passages: 1136145
+    passages_display: '1,136,145'
+    size_display: 73,105 / 1,136,145
   latin-inscriptions:
     sources:
     - edh
@@ -8060,11 +8060,11 @@ shelves:
     - shabados
     - gu-wikisource
     - te-wikisource
-    documents: 32785
-    documents_display: '32,785'
-    passages: 2422764
-    passages_display: '2,422,764'
-    size_display: 32,785 / 2,422,764
+    documents: 32907
+    documents_display: '32,907'
+    passages: 2424249
+    passages_display: '2,424,249'
+    size_display: 32,907 / 2,424,249
   treebanks:
     sources:
     - proiel
@@ -8215,11 +8215,11 @@ shelves:
     - traces
     - theot
     - betamasaheft-manuscripts
-    documents: 24563
-    documents_display: '24,563'
-    passages: 197428
-    passages_display: '197,428'
-    size_display: 24,563 / 197,428
+    documents: 24587
+    documents_display: '24,587'
+    passages: 197502
+    passages_display: '197,502'
+    size_display: 24,587 / 197,502
   pre-roman-italy:
     sources:
     - ceipom
@@ -8455,11 +8455,11 @@ shelves:
     - su-wikisource
     - ms-wikisource
     - th-wikisource
-    documents: 4977
-    documents_display: '4,977'
-    passages: 216973
-    passages_display: '216,973'
-    size_display: 4,977 / 216,973
+    documents: 4982
+    documents_display: '4,982'
+    passages: 216992
+    passages_display: '216,992'
+    size_display: 4,982 / 216,992
   germanic:
     sources:
     - oedt
@@ -8551,5 +8551,5 @@ shelves:
     size_display: 69 / 4,789
 disk:
   canonical_display: 222 GB
-  derived_display: 285 GB
+  derived_display: 286 GB
   starter_display: 779 MB

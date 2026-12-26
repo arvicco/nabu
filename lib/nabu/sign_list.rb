@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "did_you_mean"
 require_relative "adapters/asl_parser"
 
 module Nabu
@@ -119,11 +120,25 @@ module Nabu
       end
     end
 
+    # The sign records whose name, alias or value lies nearest an input
+    # the list does not hold (a mistyped name: MINN → MIN), nearest first,
+    # at most +limit+; [] when nothing is near. The input is spelled as OSL
+    # spells (the caller folds C-ATF ASCII first).
+    def nearest(input, limit: 5)
+      near = DidYouMean::SpellChecker.new(dictionary: spellings).correct(input.to_s)
+      near.flat_map { |spelling| (record = sign(spelling)) ? [record] : lookup(spelling) }
+          .uniq.first(limit)
+    end
+
     # Top-level signs only (forms are reachable via their parent records
     # and the name/value indexes).
     def sign_count = @result.signs.size
 
     private
+
+    def spellings
+      @spellings ||= (@by_name.keys + @by_aka.keys + @by_value.keys).uniq.freeze
+    end
 
     def index(signs)
       @by_glyph = {}

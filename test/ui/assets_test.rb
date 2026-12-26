@@ -88,6 +88,39 @@ module UI
       assert_match(/withheld\.has\(other\.license_class\)/, js)
     end
 
+    # The sign screen: a Han character's card is drawn from the keys the
+    # sign tool's Han lane serves (the command line's card); a miss is a
+    # plain note with the nearest names as links; the failure colour is kept
+    # for a request that failed.
+    def test_the_sign_screen_draws_the_han_card_and_shows_a_miss_plainly
+      js = read("app.js")
+      assert_includes js, "function hanCard("
+      assert_includes js, 'data.kind === "han"'
+      %w[readings_sinoxenic readings_ja held_shelves radical total_strokes corpus].each do |key|
+        assert_includes js, key, "the Han card reads #{key}"
+      end
+      assert_includes js, "data.nearest"
+      assert_includes js, "data.takes"
+      screen = js[/async function signScreen\(params\) \{.*?\n  \}\n/m]
+      assert_match(/body\.ok \? noteBlock\(body\.note/, screen, "a corpus state is a plain note, not a failure")
+    end
+
+    # The concordance screen: a nav entry, its route, the keyword column
+    # aligned with each context in its own direction, and the shown lines
+    # saved as a file the page builds itself (no request writes anything).
+    def test_the_concordance_screen_is_wired_and_saves_its_lines_in_the_page
+      assert_includes read("index.html"), '<a href="#concord" data-screen="concord">Concordance</a>'
+      js = read("app.js")
+      assert_includes js, "case \"concord\": return concordScreen(params);"
+      assert_includes js, "api(\"concord\""
+      assert_includes js, "text/tab-separated-values"
+      assert_includes js, "URL.createObjectURL"
+      assert_match(/class: "kwic-meta", role: "cell" \}, labelStrip\(row\)/, js, "each line carries the label strip")
+      css = read("app.css")
+      assert_includes css, ".kwic"
+      assert_match(/\.kwic \.left[^}]*text-align: right/, css)
+    end
+
     def test_no_font_is_bundled
       refute(files.any? { |name| name.match?(/\.(woff2?|ttf|otf)\z/i) })
       refute_match(/@font-face/, read("app.css"))

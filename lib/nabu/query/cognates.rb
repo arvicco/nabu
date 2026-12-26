@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "catalog_join"
+require_relative "gloss_mend"
 require_relative "lect_filter"
 require_relative "lemma_layers"
 require_relative "../store/lemma_frequencies"
@@ -511,25 +512,28 @@ module Nabu
       def resolve_roots(urns)
         return {} if urns.empty?
 
-        @catalog[:dictionary_entries]
-          .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
-          .join(:sources, id: Sequel[:dictionaries][:source_id])
-          .where(Sequel[:dictionary_entries][:urn] => urns,
-                 Sequel[:dictionary_entries][:withdrawn] => false)
-          .select(Sequel[:dictionary_entries][:urn], Sequel[:dictionary_entries][:headword],
-                  Sequel[:dictionary_entries][:gloss],
-                  Sequel[:dictionaries][:language].as(:shelf),
-                  Sequel[:dictionaries][:title].as(:dictionary_title),
-                  Sequel[:sources][:license], Sequel[:sources][:license_class],
-                  Sequel[:sources][:slug].as(:source_slug))
-          .to_h do |row|
-            [row.fetch(:urn),
-             Root.new(urn: row.fetch(:urn), headword: "*#{row.fetch(:headword)}",
-                      shelf: row.fetch(:shelf), dictionary_title: row.fetch(:dictionary_title),
-                      gloss: row.fetch(:gloss), license: row.fetch(:license),
-                      license_class: row.fetch(:license_class),
-                      source_slug: row.fetch(:source_slug))]
-          end
+        rows = @catalog[:dictionary_entries]
+               .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
+               .join(:sources, id: Sequel[:dictionaries][:source_id])
+               .where(Sequel[:dictionary_entries][:urn] => urns,
+                      Sequel[:dictionary_entries][:withdrawn] => false)
+               .select(Sequel[:dictionary_entries][:id].as(:entry_row_id),
+                       Sequel[:dictionary_entries][:urn], Sequel[:dictionary_entries][:headword],
+                       Sequel[:dictionary_entries][:gloss],
+                       Sequel[:dictionaries][:language].as(:shelf),
+                       Sequel[:dictionaries][:title].as(:dictionary_title),
+                       Sequel[:sources][:license], Sequel[:sources][:license_class],
+                       Sequel[:sources][:slug].as(:source_slug))
+               .all
+        # A gloss cut inside its entry's leading note reads as define shows it (GlossMend).
+        GlossMend.rows(@catalog, rows, id_key: :entry_row_id).to_h do |row|
+          [row.fetch(:urn),
+           Root.new(urn: row.fetch(:urn), headword: "*#{row.fetch(:headword)}",
+                    shelf: row.fetch(:shelf), dictionary_title: row.fetch(:dictionary_title),
+                    gloss: row.fetch(:gloss), license: row.fetch(:license),
+                    license_class: row.fetch(:license_class),
+                    source_slug: row.fetch(:source_slug))]
+        end
       end
 
       # Citation sort key: book token alphabetical, then citation segments in

@@ -147,6 +147,12 @@ urn:nabu:sblgnt:john — ΚΑΤΑ ΙΩΑΝΝΗΝ [grc]
 Every query command documents itself with worked examples: `bin/nabu help
 search`, `help show`, `help align`, `help export`.
 
+**Prefer a browser?** `bin/nabu server` opens the same library in your
+web browser — search, read a passage with its citation, the
+dictionaries, the sign cards and the concordance — on read-only pages
+served from this computer alone; Ctrl-C stops it. The guide:
+[manual/nabu-server.md](manual/nabu-server.md).
+
 ## 5. Grow the library
 
 **Growth is a deliberate two-step: enable, then sync.** Your library

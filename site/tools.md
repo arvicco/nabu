@@ -20,7 +20,7 @@ run on the live library on 25 December 2026 and answered as described.
 | Find a word or phrase | `nabu search QUERY` | `nabu_search` | `nabu search μηνιν --lang grc` — unaccented, it finds μῆνιν ἄειδε |
 | Count the matches exactly | `nabu search QUERY --count` | `nabu_search` | `nabu search manibus --lang lat --count` — every match counted, never sampled |
 | Find every form of a word | `nabu search --lemma FORM` | `nabu_search` | `nabu search --lemma λέγω` — εἰπεῖν and εἶπε under λέγω |
-| See a word in context | `nabu concord QUERY` | `nabu_concord` | `nabu concord virtutem --source perseus-latin` — keyword-in-context lines, Plautus first |
+| See a word in context | `nabu concord QUERY` · in the browser, Nabu Server → Concordance (`#concord`) | `nabu_concord` | `nabu concord virtutem --source perseus-latin` — keyword-in-context lines, Plautus first |
 | Read a passage | `nabu show URN` | `nabu_show` | `nabu show urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — the line, its licence and date, the work's other holdings |
 | Mend a reference | `nabu clarify QUERY` | `nabu_clarify` | `nabu clarify "Aenied 1.1"` — Aeneid 1.1, the misspelling named as a guess |
 | One verse in every witness | `nabu align REF` | `nabu_align` | `nabu align "MARK 2.3"` — Greek, Latin, Gothic, Armenian, Slavonic … |
@@ -39,7 +39,7 @@ run on the live library on 25 December 2026 and answered as described.
 | Languages, desks, kinds | `nabu language CODE` · `nabu axis NAME` · `nabu kind census` | — | `nabu language gkm` — Medieval Greek, its family and holdings |
 | What the library holds | `nabu list [SOURCE]` · `nabu status` | `nabu_status` | `nabu list sblgnt` — the shelf's card: licence, counts, dates |
 | Take data out | `nabu export` | — | `nabu export documents --source sblgnt --with-axes` — a table with its licence manifest; `export passages --stratum` draws a seeded sample |
-| Read in the browser | `nabu server` | — | `nabu server` — Nabu Server, a local front end: search, read, define, the sign card; for local installs only |
+| Read in the browser | `nabu server` | — | `nabu server` — Nabu Server, a local front end: search, read, define, the sign card, the concordance; for local installs only |
 | Ask an assistant | `nabu mcp` | every tool above | `nabu mcp` — the read-only server an assistant connects to ([Assistant]({{ '/mcp/' | relative_url }})) |
 
 Growing, syncing, backing up and rebuilding a copy of the library are
@@ -55,7 +55,10 @@ per-language orthographic folding: unaccented μηνιν finds μῆνιν; *iuv
 *juvenis*, and *iuuenis* all resolve; Old English æ/þ/ð and cuneiform
 determinatives are handled analogously. Results can be filtered by
 language, license class, and — where documents are dated and placed — by
-historical year and provenance:
+historical year and provenance. The command line shows hits of every
+license class, private-research and restricted shelves included, since it
+reads the library on your own machine; the assistant tools and Nabu Server
+withhold those two classes.
 
 ```
 $ bin/nabu search 'στρατηγ*' --from 101 --to 300 --place oxyrhynch%
@@ -275,6 +278,13 @@ $ bin/nabu concord virtutem --source perseus-latin --sort left1 --sample 3 --see
 …nt, omnia, quae praeter virtutem ipsam viderant, abiecer…  urn:cts:latinLit:phi0474.phi048.perseus-lat1:4.42 [lat]
 3 lines sampled (seed 7) of 703 matching passages (KWIC; keyword in pristine text; sorted by left1 (before the keyword))
 ```
+
+The same concordance is a screen of Nabu Server (`nabu server`, the
+Concordance tab): the keyword in one column down the page, right-to-left
+lines aligned on the same column, the matches counted by language,
+century and source above the lines, the lines ordered by the word before
+or after, a page at a time, each line opening the passage in the reader,
+and the lines shown saved as a tab-separated file.
 
 **The attic** (`search --withdrawn TERM`, September 2026) searches what
 the library no longer serves: passages upstream revised away and
@@ -705,6 +715,11 @@ $ bin/nabu formulas aspr --min-count 5
 graph: every batch-produced edge touching a URN — parallels, formulas,
 cognates — with its evidence and a provenance footer naming the producing
 run. Edges live in their own journal database and survive catalog rebuilds.
+The mined passage-to-passage parallels cover part of the library only:
+Matthew in the SBLGNT, the Perseus Latin shelf, and one run over the
+Book of Changes commentaries of the Kanripo classics (KR1a). Elsewhere a
+URN shows the edges the other producers wrote (references, formulas,
+cognates, translations), or none.
 
 **Vocabulary profiling** (`nabu vocab URN`) computes a lemma-frequency
 profile of a document or range against the gold-lemma corpus: distinctive

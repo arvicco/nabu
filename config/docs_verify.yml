@@ -397,6 +397,8 @@ ignore:
     reason: a whole desk's download, outside the verification budget; the enable half is verified offline
   - command: bin/nabu enable celtic && bin/nabu sync celtic
     reason: a whole desk's download, outside the verification budget; the enable half is verified offline
+  - command: bin/nabu server
+    reason: starts a long-lived local web server and opens a browser; its routes and pages are covered by the suite (test/ui/)
   - command: bin/nabu sync --all
     reason: sweeps whichever auto-policy sources the box enabled; no fixed fresh-box outcome to check
   - command: bin/nabu align "JON 2.1"

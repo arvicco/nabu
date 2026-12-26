@@ -616,6 +616,36 @@ module Query
       assert_equal [-58, 382, nil], rows.map(&:date_from)
     end
 
+    # counts: true tallies every match read (not the lines shown) by
+    # language, century of the document's primary date, and source; the
+    # held-out classes are off the tally as they are off the lines.
+    def test_counts_tally_the_matches_read_by_language_century_and_source
+      closed = Nabu::Store::Source.create(slug: "closed", name: "C", adapter_class: "TestAdapter",
+                                          license_class: "research_private")
+      late = make_document(urn: "urn:d:late", title: "Late", language: "lat")
+      make_passage(late, urn: "urn:d:late:1", text: "in principio erat uerbum", sequence: 0, language: "lat")
+      early = make_document(urn: "urn:d:early", title: "Early", language: "lat")
+      make_passage(early, urn: "urn:d:early:1", text: "Gallia est omnis divisa in partes tres", sequence: 0,
+                          language: "lat")
+      greek = make_document(urn: "urn:d:greek", title: "Greek", language: "grc")
+      make_passage(greek, urn: "urn:d:greek:1", text: "in", sequence: 0)
+      secret = make_document(source: closed, urn: "urn:d:secret", language: "lat")
+      make_passage(secret, urn: "urn:d:secret:1", text: "in secreto", sequence: 0, language: "lat")
+      @catalog[:document_axes].insert(document_id: late.id, not_before: 382, not_after: 405,
+                                      axis_source: "test", date_class: "composition")
+      @catalog[:document_axes].insert(document_id: early.id, not_before: -58, not_after: -49,
+                                      axis_source: "test", date_class: "composition")
+      rebuild!
+
+      result = page("in", limit: 1, counts: true, hold_out: %w[research_private])
+      assert_equal 1, result.rows.size
+      assert_equal({ "lat" => 2, "grc" => 1 }, result.counts[:language])
+      assert_equal({ "open" => 3 }, result.counts[:source])
+      assert_equal({ -1 => 1, 4 => 1, nil => 1 }, result.counts[:century])
+      assert_equal 3, result.counts[:over]
+      assert_nil page("in").counts, "no tally unless asked"
+    end
+
     def test_sort_source_groups_by_source_slug
       other = Nabu::Store::Source.create(slug: "aaa", name: "A", adapter_class: "TestAdapter", license_class: "open")
       latin_lines

@@ -92,8 +92,9 @@ module Nabu
                      canonical_dir: nil, creep_acceptances_path: nil, workdir_resolver: nil,
                      place_ref_errata_path: nil, shed_acceptances_path: nil, lects: nil,
                      links_journal_path: nil, mined_links_path: nil, backup_target: nil, transfer_target: nil,
-                     space: nil)
+                     space: nil, first_read: nil)
         @registry = registry
+        @first_read = first_read
         @catalog = catalog
         @fulltext = fulltext
         @ledger = ledger
@@ -112,6 +113,31 @@ module Nabu
                                      mined_links_path: mined_links_path,
                                      backup_target: backup_target, transfer_target: transfer_target,
                                      space: space)
+      end
+
+      # What the never-synced note says instead, by the first read's state.
+      FIRST_READ = {
+        running: "first read running (no run history yet)",
+        asked: "first read asked (no run history yet)",
+        answered: "first read approved, not started (no run history yet)"
+      }.freeze
+
+      # +first_read+'s reader: slug => :running (a live run card of the
+      # source: the run register `nabu runs` reads), :asked / :answered (an
+      # open crawl or load request: the cards `nabu requests` reads), else
+      # nil. +run_cards+: Ops::RunCards::Card; +requests+:
+      # Ops::RunApprovals::Card.
+      def self.first_read(run_cards:, requests:)
+        reads = %w[crawl load]
+        lambda do |slug|
+          next :running if run_cards.any? { |card| card.scope == slug && card.live? }
+
+          open = requests.select { |card| card.scope == slug && reads.include?(card.kind) }.map(&:state)
+          next :running if open.include?("running")
+          next :answered if open.include?("answered")
+
+          :asked if open.include?("asked")
+        end
       end
 
       def run
@@ -142,7 +168,7 @@ module Nabu
         if runs.empty?
           return SourceCheck.new(slug: entry.slug, findings: invariant_findings) unless invariant_findings.empty?
 
-          return never_synced(entry.slug)
+          return never_synced(entry.slug, @first_read&.call(entry.slug))
         end
 
         SourceCheck.new(slug: entry.slug, findings: invariant_findings + findings_for(entry, runs))
@@ -195,11 +221,11 @@ module Nabu
         TrendRules.stale_source(last_sync_at: finished_at, now: @now)
       end
 
-      def never_synced(slug)
-        SourceCheck.new(
-          slug: slug,
-          findings: [Finding.new(kind: :never_synced, severity: :info, message: "never synced (no run history)")]
-        )
+      # +read+: the first read's state (FIRST_READ's keys) or nil — the
+      # same informational kind either way.
+      def never_synced(slug, read = nil)
+        message = FIRST_READ.fetch(read, "never synced (no run history)")
+        SourceCheck.new(slug: slug, findings: [Finding.new(kind: :never_synced, severity: :info, message: message)])
       end
 
       # Newest-first, so runs.first is the latest successful sync run. Ledger

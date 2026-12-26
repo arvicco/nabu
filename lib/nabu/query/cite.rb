@@ -106,18 +106,55 @@ module Nabu
     # facet values in facet order, each once (the show card's author line);
     # empty when the document names none. Formatting is CiteFormat's.
     class Cite
+      # The printed edition a text was keyed from, as its source's adapter
+      # recorded it: the TEI header's editors and biblStruct imprint, or
+      # (+description+) the CTS catalogue's prose line for it, verbatim.
+      PrintedEdition = Data.define(:editors, :title, :statement, :volume, :series, :series_volume,
+                                   :place, :publisher, :date, :description) do
+        # A structured imprint (place or publisher held apart), as opposed
+        # to editors and a date alone or a catalogue line.
+        def imprint? = !(place.nil? && publisher.nil?)
+
+        # "David B. Monro and Thomas W. Allen, Homeri Opera, Editio Tertia,
+        # vol. 1-2 (Scriptorum …). Oxford: Clarendon Press, 1908-1920"; the
+        # catalogue line itself when that is all that is held.
+        def phrase
+          return description.delete_suffix(".") if description && !imprint?
+
+          head = [editor_names, title, statement, volume && "vol. #{volume}"].compact.join(", ")
+          head = "#{head} (#{[series, series_volume].compact.join(' ')})" if series
+          imprint = [place, publisher].compact.join(": ")
+          return [head, date].compact.reject(&:empty?).join(", ") if imprint.empty?
+
+          [head, [imprint, date].compact.join(", ")].reject(&:empty?).join(". ")
+        end
+
+        def editor_names
+          return nil if editors.empty?
+
+          editors.size == 1 ? editors.first : "#{editors[0..-2].join(', ')} and #{editors.last}"
+        end
+
+        # Where the edition line came from, as the text format says it.
+        def basis = description && !imprint? ? "as the CTS catalogue describes it" : "as the TEI header names it"
+      end
+
       Citation = Data.define(
         :urn, :grain, :title, :document_urn, :language, :content_sha256, :revision, :withdrawn,
         :source_slug, :source_name, :license, :license_class, :credit, :upstream_url,
-        :pins, :nabu_version, :state, :authors, :edition
+        :pins, :nabu_version, :state, :authors, :printed
       ) do
-        # edition: the printed edition the text was keyed from ("David B.
-        # Monro and Thomas W. Allen, 1908-1920"), nil when not held (#edition_for).
-        def initialize(authors: [], edition: nil, **)
+        # printed: the PrintedEdition the text was keyed from, nil when not
+        # held (#printed_for).
+        def initialize(authors: [], printed: nil, **)
           super
         end
 
         def retrieved = UpstreamPins.retrieved(pins)
+
+        # The printed edition as one phrase ("David B. Monro and Thomas W.
+        # Allen, … Oxford: Clarendon Press, 1908-1920"), nil when not held.
+        def edition = printed&.phrase
       end
 
       def initialize(catalog:, ledger:)
@@ -140,31 +177,41 @@ module Nabu
           source_name: row[:source_name], license: row[:license], license_class: row[:license_class],
           credit: blank_to_nil(row[:credit]), upstream_url: row[:upstream_url], pins: pins,
           nabu_version: Nabu::VERSION, state: Ops::LibraryState.current(catalog: @catalog, ledger: @ledger),
-          authors: authors_for(row[:document_id]), edition: edition_for(row)
+          authors: authors_for(row[:document_id]), printed: printed_for(row)
         )
       end
 
-      # The adapters whose `editors` / `source_date` metadata are the
-      # printed edition's: the Perseus family reads them from the TEI
-      # header (titleStmt <editor>, sourceDesc imprint <date>). Other
-      # adapters use the same key names for other things, so they are not
-      # read.
-      EDITION_ADAPTERS = /\ANabu::Adapters::Perseus/
+      # The adapters whose `editors` / `source_date` / `edition_*` metadata
+      # are the printed edition's: the Perseus family reads them from the
+      # TEI header (titleStmt <editor>, the sourceDesc biblStruct imprint)
+      # and the work's __cts__.xml description. Named one by one: other
+      # adapters use the same key names for other things (PTA's header is
+      # of another shape; perseus-latin-treebank is no Perseus reader).
+      # const: the adapters of the Perseus reader family, named one by one
+      # (a new family member is added here with its header checked).
+      EDITION_ADAPTERS = %w[Perseus PerseusLatin PerseusAnglit PerseusFarsilit First1kGreek Csel]
+                         .map { |name| "Nabu::Adapters::#{name}" }.freeze
 
       private
 
-      # "A and B, 1908-1920" from the Perseus header's editors and imprint
-      # date; nil without editors (a date alone names no edition).
-      def edition_for(row)
-        return nil unless row[:adapter_class].to_s.match?(EDITION_ADAPTERS)
+      # The PrintedEdition from the family's metadata; nil when it names
+      # no editor, no imprint and no catalogue line (a date alone names
+      # no edition).
+      def printed_for(row)
+        return nil unless EDITION_ADAPTERS.include?(row[:adapter_class].to_s)
 
         meta = JSON.parse(row[:metadata_json].to_s)
-        editors = Array(meta["editors"]).map { |name| name.to_s.strip }.reject(&:empty?)
-        return nil if editors.empty?
+        value = ->(key) { blank_to_nil(meta[key]) }
+        printed = PrintedEdition.new(
+          editors: Array(meta["editors"]).map { |name| name.to_s.strip }.reject(&:empty?),
+          title: value["edition_title"], statement: value["edition_statement"], volume: value["edition_volume"],
+          series: value["edition_series"], series_volume: value["edition_series_volume"],
+          place: value["edition_pub_place"], publisher: value["edition_publisher"], date: value["source_date"],
+          description: value["edition_description"]
+        )
+        return nil if printed.editors.empty? && !printed.imprint? && printed.description.nil?
 
-        names = editors.size == 1 ? editors.first : "#{editors[0..-2].join(', ')} and #{editors.last}"
-        date = meta["source_date"].to_s.strip
-        date.empty? ? names : "#{names}, #{date}"
+        printed
       rescue JSON::ParserError
         nil
       end
@@ -241,7 +288,9 @@ module Nabu
       def text(citation)
         lines = []
         lines << "#{author_prefix(citation)}#{title(citation)}. #{citation.urn} (#{grain_phrase(citation)})."
-        lines << "Edition: #{citation.edition} (the printed edition, as the TEI header names it)." if citation.edition
+        if (printed = citation.printed)
+          lines << "Edition: #{printed.phrase} (the printed edition, #{printed.basis})."
+        end
         where = citation.upstream_url ? ", #{citation.upstream_url}" : ""
         lines << "#{citation.source_name} (#{citation.source_slug})#{where} — #{UpstreamPins.phrase(citation.pins)}."
         lines << "Credit: #{citation.credit}" if citation.credit
@@ -251,26 +300,52 @@ module Nabu
         "#{lines.join("\n")}\n"
       end
 
+      # @misc for the digital text; with a structured printed imprint the
+      # entry is the printed book's (@book, or @incollection when the
+      # edition's own title is not the work's): editor, edition, volume,
+      # series, address, publisher and year are the print's, and the
+      # digital source moves to the note.
       def bibtex(citation)
+        printed = imprinted(citation)
         fields = []
         fields << ["author", escape(citation.authors.join(" and "))] unless citation.authors.empty?
         fields << ["title", escape("#{title(citation)}, #{citation.urn}")]
-        fields << ["publisher", escape(citation.source_name)]
+        fields << ["booktitle", escape(printed.title)] if container?(citation, printed)
+        fields.concat(printed ? bibtex_print(printed) : [["publisher", escape(citation.source_name)]])
         fields << ["howpublished", "\\url{#{citation.upstream_url}}"] if citation.upstream_url
         fields << ["version", escape(citation.pins.map(&:sha).join(", "))] unless citation.pins.empty?
         if (date = citation.retrieved)
           fields << ["urldate", date.iso8601]
-          fields << ["year", date.year.to_s]
+          fields << ["year", date.year.to_s] unless printed&.date
         end
         fields << ["note", escape(note(citation))]
         body = fields.map { |name, value| "  #{name} = {#{value}}," }.join("\n")
-        "@misc{#{bibtex_key(citation.urn)},\n#{body}\n}\n"
+        "@#{bibtex_type(citation, printed)}{#{bibtex_key(citation.urn)},\n#{body}\n}\n"
       end
 
+      def bibtex_print(printed)
+        [["editor", printed.editors.join(" and ")], ["edition", printed.statement], ["volume", printed.volume],
+         ["series", printed.series], ["number", printed.series_volume], ["address", printed.place],
+         ["publisher", printed.publisher], ["year", printed.date]]
+          .reject { |_, value| value.nil? || value.empty? }
+          .map { |name, value| [name, escape(value)] }
+      end
+
+      def bibtex_type(citation, printed)
+        return "misc" unless printed
+
+        container?(citation, printed) ? "incollection" : "book"
+      end
+
+      # A dataset for the digital text; with a structured printed imprint
+      # the item is the print (a book, or a chapter of the edition when
+      # the edition's own title is not the work's), the digital source in
+      # "source". A catalogue line alone rides the note.
       def csl_json(citation)
-        item = { "id" => citation.urn, "type" => "dataset", "title" => title(citation),
-                 "publisher" => citation.source_name }
+        printed = imprinted(citation)
+        item = { "id" => citation.urn, "type" => csl_type(citation, printed), "title" => title(citation) }
         item["author"] = citation.authors.map { |name| { "literal" => name } } unless citation.authors.empty?
+        printed ? item.merge!(csl_print(citation, printed)) : item["publisher"] = citation.source_name
         item["URL"] = citation.upstream_url if citation.upstream_url
         item["version"] = citation.pins.map(&:sha).join(", ") unless citation.pins.empty?
         if (date = citation.retrieved)
@@ -281,13 +356,48 @@ module Nabu
         "#{JSON.pretty_generate([item])}\n"
       end
 
+      def csl_type(citation, printed)
+        return "dataset" unless printed
+
+        container?(citation, printed) ? "chapter" : "book"
+      end
+
+      def csl_print(citation, printed)
+        {
+          "container-title" => (printed.title if container?(citation, printed)),
+          "editor" => (printed.editors.map { |name| { "literal" => name } } unless printed.editors.empty?),
+          "edition" => printed.statement, "volume" => printed.volume,
+          "collection-title" => printed.series, "collection-number" => printed.series_volume,
+          "publisher" => printed.publisher, "publisher-place" => printed.place,
+          "issued" => printed.date && csl_date(printed.date), "source" => citation.source_name
+        }.compact
+      end
+
+      # "1908-1920" → [[1908], [1920]]; "1914" → [[1914]]; no year → literal.
+      def csl_date(value)
+        years = value.scan(/(?<!\d)\d{3,4}(?!\d)/).map(&:to_i)
+        return { "literal" => value } if years.empty?
+
+        { "date-parts" => [years.first, years.last].uniq.map { |year| [year] } }
+      end
+
+      # The PrintedEdition when it holds a structured imprint, else nil.
+      def imprinted(citation) = citation.printed&.imprint? ? citation.printed : nil
+
+      # The edition is a collection holding the work under its own title.
+      def container?(citation, printed)
+        return false if printed.nil? || printed.title.nil?
+
+        printed.title.casecmp?(title(citation).to_s) == false
+      end
+
       def custom(citation)
         state = citation.state
         {
           "urn" => citation.urn, "grain" => citation.grain.to_s, "document_urn" => citation.document_urn,
           "revision" => citation.revision, "content_sha256" => citation.content_sha256,
           "source" => citation.source_slug, "license" => citation.license,
-          "license_class" => citation.license_class, "credit" => citation.credit,
+          "license_class" => citation.license_class, "credit" => citation.credit, "edition" => citation.edition,
           "upstream_pins" => citation.pins.map do |pin|
             { "repo_url" => pin.repo_url, "sha" => pin.sha, "retrieved" => pin.retrieved&.iso8601,
               "retrieved_basis" => pin.basis&.to_s }
@@ -301,6 +411,13 @@ module Nabu
       # retrieval, version and state.
       def note(citation)
         parts = [citation.urn, "Licence: #{licence_phrase(citation)}"]
+        if (printed = citation.printed)
+          parts << if printed.imprint?
+                     "Digital text: #{citation.source_name} (#{citation.source_slug})"
+                   else
+                     "Printed edition: #{printed.phrase}"
+                   end
+        end
         parts << "Credit: #{citation.credit}" if citation.credit
         parts << "content sha256 #{citation.content_sha256}"
         parts << UpstreamPins.date_phrase(citation.pins) unless citation.pins.empty?

@@ -54,6 +54,9 @@ Minitest.after_run { FileUtils.rm_rf(ENV.fetch("NABU_LOG_DIR")) }
 require "nabu"
 require "nabu/ops/run_cards"
 Nabu::Ops::RunCards.terminal_probe = -> { true } # the terminal rule's stand-in (above)
+# The shared fetchers' transient-retry wait (RedirectFollow): the suite never
+# sleeps through it; a test that counts the waits injects its own sleeper.
+Nabu::RedirectFollow.sleeper = ->(_seconds) {}
 
 # Shared test support: the adapter conformance suite and its test rig.
 Dir[File.expand_path("support/**/*.rb", __dir__)].each { |file| require file }

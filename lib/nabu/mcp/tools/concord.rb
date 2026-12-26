@@ -24,9 +24,11 @@ module Nabu
         "(on a lemma, as on nabu_search's lemma lane). Context is trimmed to `width` characters per side (default " \
         "#{CONCORD_DEFAULT_WIDTH}, max #{CONCORD_MAX_WIDTH}; … marks clipped context). Bounded " \
         "(default #{CONCORD_DEFAULT_LIMIT}, max #{CONCORD_MAX_LIMIT}) with an honest 'showing k' " \
-        "note; each row carries urn, language, license_class, and source — PRESERVE the license " \
-        "fields when quoting. Use nabu_show for a hit's full passage, nabu_search when you want " \
-        "ranked relevance rather than a scan.".freeze
+        "note; `offset` pages through the lines in their order (within the matches read). Each row " \
+        "carries urn, language, license_class, source and its document's `date` (span, basis, " \
+        "century, as nabu_search's hits) — PRESERVE the license fields when quoting. `counts` " \
+        "tallies the matches read by language, century and source. Use nabu_show for a hit's full " \
+        "passage, nabu_search when you want ranked relevance rather than a scan.".freeze
 
       # The document filters nabu_concord shares with nabu_search — the
       # same argument schema, the same resolution helpers and refusals.
@@ -59,6 +61,9 @@ module Nabu
                     description: "Also serialize the rows (csv or jsonl) under `export`, beside the manifest." },
           limit: { type: "integer", minimum: 1, maximum: CONCORD_MAX_LIMIT,
                    default: CONCORD_DEFAULT_LIMIT, description: "Maximum KWIC rows returned." },
+          offset: { type: "integer", minimum: 0, default: 0,
+                    description: "Skip this many lines first (in the page's order): the next page " \
+                                 "of lines, within the matches read. Not with sample." },
           width: { type: "integer", minimum: 1, maximum: CONCORD_MAX_WIDTH,
                    default: CONCORD_DEFAULT_WIDTH,
                    description: "Context characters per side (left and right)." },
@@ -88,18 +93,19 @@ module Nabu
 
         limit = clamp(args["limit"], default: CONCORD_DEFAULT_LIMIT, max: CONCORD_MAX_LIMIT)
         width = clamp(args["width"], default: CONCORD_DEFAULT_WIDTH, max: CONCORD_MAX_WIDTH)
+        offset = concord_offset(args, sample)
         page = Query::Concord.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto).page(
           mode == :lemma ? nil : term, lemma: mode == :lemma ? term : nil,
-                                       lang: args["lang"], license: license, limit: limit + 1, width: width,
-                                       filters: filters, sort: sort, sample: sample, seed: seed,
-                                       hold_out: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES
+                                       lang: args["lang"], license: license, limit: offset + limit + 1,
+                                       width: width, filters: filters, sort: sort, sample: sample, seed: seed,
+                                       hold_out: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES, counts: true
         )
         request = { query: (term if mode == :text), lemma: (term if mode == :lemma), sample: sample, width: width,
                     filters: { lang: args["lang"], license: license }.merge(filters) }
         left_out = window_left_out(catalog, filters.merge(lang: args["lang"], license: license, lects: lects),
                                    include_restricted: include_restricted)
-        render_concord(page, limit: sample || limit, width: width, catalog: catalog, request: request,
-                             format: format, left_out: left_out)
+        render_concord(page, limit: sample || limit, offset: offset, width: width, catalog: catalog,
+                             request: request, format: format, left_out: left_out)
       rescue Nabu::Error => e
         raise InvalidArguments, e.message
       end
@@ -128,6 +134,18 @@ module Nabu
         raise InvalidArguments, e.message
       end
 
+      # The lines skipped before the page (0 = the first page); refused
+      # with a sample, which is drawn whole.
+      def concord_offset(args, sample)
+        offset = int_arg(args, "offset") || 0
+        raise InvalidArguments, "offset is a whole number of 0 or more" if offset.negative?
+        if offset.positive? && sample
+          raise InvalidArguments, "offset pages the lines in order — a sample is drawn whole"
+        end
+
+        offset
+      end
+
       # [filters (Concord's keys, source/axis added by the caller), lects]
       # through nabu_search's own resolution helpers and refusals; every
       # one composes with query and lemma alike (Query::Concord::LEMMA_FILTERS).
@@ -141,18 +159,24 @@ module Nabu
         [filters, lects]
       end
 
-      def render_concord(page, limit:, width:, catalog:, request:, format:, left_out: nil)
+      def render_concord(page, limit:, width:, catalog:, request:, format:, offset: 0, left_out: nil)
         manifest = concord_manifest(page, request, catalog: catalog, format: format)
         if page.rows.empty?
           return json(with_left_out({ rows: [], total: page.total, total_bounded: page.bounded, note: "no matches",
                                       coverage: coverage_hint(catalog), manifest: manifest }, left_out))
         end
 
-        shown = page.rows.first(limit)
+        shown = page.rows.drop(offset).first(limit)
         sources = sources_by_urn(catalog, shown.map(&:urn))
+        # The lines' label facts in one keyed read set (the search hit's
+        # labels: date, names, family, lect, kind, place).
+        labels = record_labels(catalog)
+        facts = labels.passages(shown.map(&:urn))
         payload = { width: width, total: page.total, total_bounded: page.bounded,
-                    rows: shown.map { |row| concord_row_payload(row, sources) },
-                    note: concord_note(page, shown, limit) }
+                    rows: shown.map { |row| concord_row_payload(row, sources, labels, facts) },
+                    note: concord_note(page, shown, limit, offset),
+                    counts: concord_counts(page) }
+        payload[:offset] = offset if offset.positive?
         payload[:sort] = page.sort if page.sort
         payload[:seed] = page.seed if page.seed
         payload[:notes] = page.notes unless page.notes.empty?
@@ -160,10 +184,13 @@ module Nabu
         json(with_left_out(payload, left_out).merge(manifest: manifest))
       end
 
-      def concord_note(page, shown, limit)
+      def concord_note(page, shown, limit, offset = 0)
         total = "#{'at least ' if page.bounded}#{page.total} matching passages"
         line = if page.seed
                  "#{shown.size} rows sampled (seed #{page.seed}) of #{total}"
+               elsif offset.positive?
+                 span = shown.empty? ? "none past line #{offset}" : "#{offset + 1}–#{offset + shown.size}"
+                 "rows #{span} of #{total}#{'; more follow' if page.rows.size > offset + limit}"
                elsif page.rows.size > limit
                  "more than #{limit} rows, showing #{limit} of #{total} — raise limit " \
                    "(max #{CONCORD_MAX_LIMIT}), sort, sample or refine"
@@ -188,16 +215,34 @@ module Nabu
                             .except("rows", "file", "columns", "licences", "sources", "notes", "width")
       end
 
+      # The matches read, tallied (Query::Concord#tally): `over` how many,
+      # `complete` whether they are every match; language and source by
+      # count, most first; centuries in time order, the undated (nil) last.
+      def concord_counts(page)
+        counts = page.counts or return nil
+        centuries = counts[:century].sort_by { |index, _n| [index.nil? ? 1 : 0, index || 0] }.map do |index, n|
+          { century: index && Nabu::Timeline.century_label(index), passages: n }
+        end
+        { over: counts[:over], complete: page.complete, language: concord_by_count(counts[:language], :language),
+          century: centuries, source: concord_by_count(counts[:source], :source) }
+      end
+
+      def concord_by_count(hash, key)
+        hash.sort_by { |value, n| [-n, value.to_s] }.map { |value, n| { key => value, passages: n } }
+      end
+
       # Left/keyword/right are already width-trimmed by Concord; the model can
       # reassemble the KWIC line or read the keyword in isolation. license
       # fields ride on every row, per contract. tier (P26-4): present only on
       # NON-gold lemma-mode rows — the lemma-hit mirror (silver labeled, gold
       # and text-mode rows unlabeled as ever).
-      def concord_row_payload(row, sources)
+      def concord_row_payload(row, sources, labels = nil, facts = {})
+        fact = facts.fetch(row.urn, {})
         payload = { urn: row.urn, language: row.language, license_class: row.license_class,
-                    source: sources[row.urn], left: row.left, keyword: row.keyword, right: row.right }
+                    source: sources[row.urn], left: row.left, keyword: row.keyword, right: row.right,
+                    date: fact[:date] || { span: nil, basis: nil, century: nil } }
         payload[:tier] = row.tier if row.tier && row.tier != "gold"
-        payload
+        labels ? payload.merge(hit_label_fields(labels, row.language, fact)) : payload
       end
     end
   end
