@@ -1003,6 +1003,19 @@ reader-side twin of §9 and adds no engine of its own.
   per source; never a pattern). Search cards show each hit's `date` (the
   document's primary dated row, one read per page). `test/ui/page_keys_test.rb`
   pins each key on both sides: in a real tool answer and in `app.js`.
+- **The sign screen takes what nabu_char takes.** A cuneiform glyph, a
+  hieroglyph, one Han character (by the Unicode script property, `\p{Han}`)
+  or a name/code. One Han character draws the Han card (`hanCard`) from the
+  payload `nabu char --json` prints, built by the same `Query::Char` code,
+  with `kind: "han"` and the dictionaries' licences added beside its keys.
+  Anything else is a name — a single non-Han letter too — and a name the
+  sign lists do not hold answers a miss: the empty sign-card keys plus
+  `note` ("No sign is held under …"), `nearest` (the sign names spelled
+  closest to it, `SignList#nearest`, empty when none) and `takes` (what the
+  screen takes). A miss, and any corpus state the tool says in words, is a
+  plain note; the failure colour is kept for a request that failed. The
+  tool's notes carry no phase code, no tool name and no talk of contracts
+  (`test/mcp/tools_wording_test.rb`).
 - **Not yet.** No setup screens (choosing, fetching, progress): they write
   to the library and get their own design.
 

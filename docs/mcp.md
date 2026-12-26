@@ -741,11 +741,17 @@ lists **all** candidate signs (each naming the matching list token via the
 present-only `via` key), never one silently. An **Egyptian hieroglyph**
 (𓅃) or Gardiner-style code (G5, N35) serves the Unikemet card — catalog
 code, description, function, phonetic value, JSesh/Hieroglyphica/IFAO
-concordances, aes `hiero_inventar` attestation. A Han character answers a
-state note — the Han card is CLI-only for now (`nabu char`'s `--json`
-contract froze at P72-2, the reading lane's at P77-r15; MCP exposure is a
-documented gap, `nabu_define` serves Han dictionary entries meanwhile); a
-missing module answers the sync-hint note (the lane-off rule). Absent data is null/[], never a placeholder.
+concordances, aes `hiero_inventar` attestation. **One Han character** (by
+the Unicode script property) serves the Han card — the payload `nabu char
+--json` prints, from the same `Query::Char` code, plus `kind: "han"` and the
+reference envelope (the Unihan shelf's licence top-level, every held
+dictionary that answered in `attribution`); with no Han dictionary held it
+answers a note naming `nabu sync unihan`. Any other input — a single
+non-Han letter included — is a name: one the sign lists do not hold answers
+a miss, the empty sign-card keys plus `note` ("No sign is held under …"),
+`nearest` (the sign names spelled closest to a mistyped one, [] when none)
+and `takes` (what the tool takes). A missing module answers the sync-hint
+note (the lane-off rule). Absent data is null/[], never a placeholder.
 
 ### `nabu_signs`
 

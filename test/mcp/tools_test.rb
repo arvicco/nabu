@@ -1787,10 +1787,10 @@ module MCP
       assert_equal ["attribution", "CC-BY-SA + GFDL"], [wikt.fetch("license_class"), wikt.fetch("license")]
     end
 
-    def test_char_han_input_notes_the_missing_contract
+    def test_char_han_input_without_the_han_dictionaries_says_how_to_add_them
       result = char_tools.call("nabu_char", { "query" => "棄" })
       refute result[:isError]
-      assert_match(/CLI-only for now/, text_of(result))
+      assert_match(/nabu sync unihan/, text_of(result))
     end
 
     def test_char_without_any_sign_module_notes_the_sync_hint

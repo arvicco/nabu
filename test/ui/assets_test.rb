@@ -88,6 +88,23 @@ module UI
       assert_match(/withheld\.has\(other\.license_class\)/, js)
     end
 
+    # The sign screen: a Han character's card is drawn from the keys the
+    # sign tool's Han lane serves (the command line's card); a miss is a
+    # plain note with the nearest names as links; the failure colour is kept
+    # for a request that failed.
+    def test_the_sign_screen_draws_the_han_card_and_shows_a_miss_plainly
+      js = read("app.js")
+      assert_includes js, "function hanCard("
+      assert_includes js, 'data.kind === "han"'
+      %w[readings_sinoxenic readings_ja held_shelves radical total_strokes corpus].each do |key|
+        assert_includes js, key, "the Han card reads #{key}"
+      end
+      assert_includes js, "data.nearest"
+      assert_includes js, "data.takes"
+      screen = js[/async function signScreen\(params\) \{.*?\n  \}\n/m]
+      assert_match(/body\.ok \? noteBlock\(body\.note/, screen, "a corpus state is a plain note, not a failure")
+    end
+
     def test_no_font_is_bundled
       refute(files.any? { |name| name.match?(/\.(woff2?|ttf|otf)\z/i) })
       refute_match(/@font-face/, read("app.css"))

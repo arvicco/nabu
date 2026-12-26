@@ -104,6 +104,17 @@ module Nabu
         from_value(input, folded)
       end
 
+      # The signs nearest an input the list does not hold (a mistyped name),
+      # as candidate rows, nearest first; the C-ATF ASCII fold applies first
+      # (SZESZZ reads as ŠEŠZ). [] when nothing is near.
+      def nearest(input, limit: 5)
+        folded = @tokenizer.fold_name(Nabu::Normalize.nfc(input.to_s.strip))
+        @list.nearest(folded, limit: limit).map do |record|
+          Candidate.new(name: record.name, codepoints: record.codepoints,
+                        glyph: glyph(record), form_of: record.parent_name)
+        end
+      end
+
       # -- the frozen JSON contract (Edubba consumes) ------------------------
       #
       # One object: input, card (null when none), candidates[]. Card keys
