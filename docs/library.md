@@ -527,7 +527,7 @@ grain; Baroque sermon lexis with in-context quotations.
 |---|---|
 | **Category** | The library's newest language axis (.docs/surveys/celtic-survey.md): Early Irish gold annotation, Gaulish and Primitive Irish epigraphy, plus dictionary and treebank riders |
 | **Language** | Old/Early Irish (`sga`), Gaulish (`xtg`, Gallo-Greek and Gallo-Latin scripts), Primitive Irish (`pgl`, real Ogham codepoints), with Latin companions and Pictish/Old Norse rarities coded honestly |
-| **Size** | `corph`: 76 docs / 17,942 passages — CorPH / Corpus PalaeoHibernicum (ERC ChronHib, Maynooth; MIT → `attribution`): 7th–10th-c. texts (Annals of Ulster, Vita Columbae, Blathmac, the Milan/St Gall/Würzburg gloss corpora, law, poetry, computus) with 136,559 gold-lemmatized tokens — **the first `sga` gold lemmas**. `riig`: 477 docs / 1,323 passages — RIIG (ANR, Ausonius/Bordeaux; CC BY 4.0 in-file → `attribution`): 428 Gaulish inscriptions with per-editor readings, morphosyntax, dated findspots, and French sibling translations; **`riig-glossary`** — the Gaulish word forms the RIIG editors discuss in their commentary, read a second time as a dictionary shelf: each form with the part of speech they tag and the gloss they give in guillemets (« a offert, a dédié »), and the inscriptions that discuss it — the edition's commentary glosses, not a dictionary, adding no text. `ogham`: 834 docs / 1,053 passages — OG(H)AM / Ogham in 3D v2.0 (DIAS/Maynooth): ~500 ogham stones in real Ogham codepoints with transliteration/roman sibling layers; **license conflict held at the restrictive reading → `nc`** (site says BY-NC-SA, in-file records say CC BY 4.0; clarification email pending, relabel on reply) |
+| **Size** | `corph`: 76 docs / 17,942 passages — CorPH / Corpus PalaeoHibernicum (ERC ChronHib, Maynooth; MIT → `attribution`): 7th–10th-c. texts (Annals of Ulster, Vita Columbae, Blathmac, the Milan/St Gall/Würzburg gloss corpora, law, poetry, computus) with 136,559 gold-lemmatized tokens — **the first `sga` gold lemmas**. `riig`: 477 docs / 1,323 passages — RIIG (ANR, Ausonius/Bordeaux; CC BY 4.0 in-file → `attribution`): 428 Gaulish inscriptions with per-editor readings, morphosyntax, dated findspots, and French sibling translations; **`riig-glossary`** — the 1,599 Gaulish word forms the RIIG editors discuss in their commentary, read a second time as a dictionary shelf: each form with the part of speech they tag and the gloss they give in guillemets (« a offert, a dédié »), and the inscriptions that discuss it — the edition's commentary glosses, not a dictionary, adding no text. `ogham`: 834 docs / 1,053 passages — OG(H)AM / Ogham in 3D v2.0 (DIAS/Maynooth): ~500 ogham stones in real Ogham codepoints with transliteration/roman sibling layers; **license conflict held at the restrictive reading → `nc`** (site says BY-NC-SA, in-file records say CC BY 4.0; clarification email pending, relabel on reply) |
 | **Metadata** | CorPH: per-token language and dil.ie headword keys (→ links-journal reference edges — the eDIL bridge), ChronHib text dates on the timeline; RIIG: signed-year `origDate` + WGS84 findspots on the timeline, RIG print-corpus concordance as reference edges; ogham: dil.ie word links, logainm.ie place ids, CIIC/CISP concordances |
 
 The axis's riders land elsewhere in the library: the three attested-Celtic
@@ -4193,7 +4193,13 @@ to the volume. CC BY 4.0.
 
 **Charters and more manuscripts, line by line.** **`iforal`** — 67
 forais, the royal charters of Portuguese towns, 1217–1491, in Latin and
-Old Portuguese, each with its year and town. **`gallicorpora-manuscripts`**
+Old Portuguese, each with its year and town. **`pmh`** — the Leges et
+Consuetudines volume of the Portugaliae Monumenta Historica (Lisbon,
+1856, ed. Alexandre Herculano): the Forum Iudicum, the general laws of
+Afonso II, Sancho II and Afonso III, the forais of the 11th–13th
+centuries and the municipal customaries, cited by page; public domain,
+the text archive.org's uncorrected machine reading of a Google scan.
+**`gallicorpora-manuscripts`**
 and **`gallicorpora-incunabula`** — sample pages of eleven French
 manuscripts, most of the fifteenth century, and of thirteen French prints
 of 1483–1525. **`cremma-medii-aevi`** — sample pages of 21 Latin
@@ -4201,7 +4207,7 @@ manuscripts of the 12th–16th centuries, keyed graphemically.
 **`ciham-liber`** — Pierre Bersuire's French Livy in two Paris
 manuscripts and Nicholas Trevet's Latin commentary in two Lisbon volumes.
 **`ciham-fabliaux`** — pages of five Old French fabliau manuscripts of
-the 13th and 14th centuries. All keyed by hand; CC BY 4.0.
+the 13th and 14th centuries. All but `pmh` keyed by hand; CC BY 4.0.
 
 **Mon-Khmer, reconstructed.** **`shorto-mkcd`** — H. L. Shorto's
 Mon-Khmer Comparative Dictionary (Pacific Linguistics, 2006): 2,627
@@ -4271,25 +4277,29 @@ Proto-Malayic, Proto-Tai, Proto-Bodish and Proto-Naish
 descendant trees into the attested languages. Community dictionaries; CC
 BY-SA and GFDL.
 
-**Wiktionary's small and ancient languages.** Thirty-three shelves of
+**Wiktionary's small and ancient languages.** Thirty-nine shelves of
 English Wiktionary's entries for languages known from few texts, each
 word with its etymons and descendants where the field has them. Ancient
 Italy and Iberia: Oscan, Faliscan, South Picene, Venetic, Lepontic,
 Messapic and Elymian (`wiktionary-osc`, `wiktionary-xfa`,
 `wiktionary-spx`, `wiktionary-xve`, `wiktionary-xlp`, `wiktionary-cms`,
 `wiktionary-xly`), Iberian, Celtiberian and Lusitanian
-(`wiktionary-xib`, `wiktionary-xce`, `wiktionary-xls`). The Celtic
+(`wiktionary-xib`, `wiktionary-xce`, `wiktionary-xls`), and the Mozarabic
+of al-Andalus in Hebrew and Arabic script (`wiktionary-mxi`). Gaul:
+Gaulish, beside the RIIG inscriptions (`wiktionary-cel-gau`). The Celtic
 fringe: the Primitive Irish of the ogham stones, Pictish, Classical
 Gaelic, Old and Middle Cornish (`wiktionary-pgl`, `wiktionary-xpi`,
 `wiktionary-ghc`, `wiktionary-oco`, `wiktionary-cnx`). Anatolia and the
-Near East: Phrygian, Carian, Hattic, Elamite, Moabite and Minaean
-(`wiktionary-xpg`, `wiktionary-xcr`, `wiktionary-xht`, `wiktionary-elx`,
-`wiktionary-obm`, `wiktionary-inm`). The Nile: Meroitic and Old Nubian
+Near East: Phrygian, Carian, Lydian, Hattic, Elamite, Moabite, Ammonite,
+Minaean and Old South Arabian (`wiktionary-xpg`, `wiktionary-xcr`,
+`wiktionary-xld`, `wiktionary-xht`, `wiktionary-elx`, `wiktionary-obm`,
+`wiktionary-sem-amm`, `wiktionary-inm`, `wiktionary-sem-srb`). The Nile: Meroitic and Old Nubian
 (`wiktionary-xmr`, `wiktionary-onw`). Asia: Old Tamil, Newar, Tangut,
 Classical Mongolian, Pyu, Old Burmese, Old Mon, Old Javanese and Old
 Sundanese (`wiktionary-oty`, `wiktionary-new`, `wiktionary-txg`,
 `wiktionary-cmg`, `wiktionary-pyx`, `wiktionary-obr`, `wiktionary-omx`,
-`wiktionary-kaw`, `wiktionary-osn`); the Andes: Classical Quechua
+`wiktionary-kaw`, `wiktionary-osn`), and a few words of Zhang-Zhung in
+Tibetan script (`wiktionary-xzh`); the Andes: Classical Quechua
 (`wiktionary-qwc`). Old Javanese and Tangut are the largest; most of the
 epigraphic languages count a few dozen words. Community dictionaries;
 CC BY-SA and GFDL.

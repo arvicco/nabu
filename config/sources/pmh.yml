@@ -1,10 +1,10 @@
-pmh:   # 02-sources row 9xx
+pmh:   # 02-sources row 838
   adapter: Nabu::Adapters::Pmh
   adopted: "2026-12-26"
   # romance: Portuguese laws, town charters and customaries (the Latin-to-vernacular
   # continuum, the iforal precedent).
   axes: [romance]
-  wired: false
+  wired: true   # first sync verified 2026-12-26
   # EXPECT (dry parse of the full real pair, 2026-12-26): 1 document / 976 passages
   # (982 hOCR pages, 6 blank); the pair is about 1.6 MB (searchtext 1,613,961 B,
   # pageindex 12,606 B). Measured OCR wordlike share 0.80. Probe: nabu search Viana

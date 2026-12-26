@@ -1,9 +1,9 @@
-wiktionary-xzh:   # 02-sources row 946
+wiktionary-xzh:   # 02-sources row 837
   adapter: Nabu::Adapters::WiktionaryXzh
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [tibetan]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 3 entries / 0 reflex rows (0 etymon
                  # + 0 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the xzh split of the

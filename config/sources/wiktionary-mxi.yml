@@ -1,9 +1,9 @@
-wiktionary-mxi:   # 02-sources row 941
+wiktionary-mxi:   # 02-sources row 832
   adapter: Nabu::Adapters::WiktionaryMxi
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [romance]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 75 entries / 126 reflex rows (72
                  # etymon + 54 descendant), 1 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the mxi split of the

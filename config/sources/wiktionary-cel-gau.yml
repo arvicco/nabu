@@ -1,9 +1,9 @@
-wiktionary-cel-gau:   # 02-sources row 943
+wiktionary-cel-gau:   # 02-sources row 834
   adapter: Nabu::Adapters::WiktionaryCelGau
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [celtic]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 184 entries / 668 reflex rows (196
                  # etymon + 472 descendant), 1 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the cel-gau split of the

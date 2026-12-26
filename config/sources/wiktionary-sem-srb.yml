@@ -1,9 +1,9 @@
-wiktionary-sem-srb:   # 02-sources row 945
+wiktionary-sem-srb:   # 02-sources row 836
   adapter: Nabu::Adapters::WiktionarySemSrb
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [ethiopic]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 127 entries / 41 reflex rows (39
                  # etymon + 2 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the sem-srb split of the
