@@ -788,19 +788,23 @@ module Nabu
       # to the Parra-letter shelves (popolwuj, brinton; --lang quc/cak)
       # also reads the standard letters as Ꜩ ꜯ ꜫ ꜭ; one confined to LANGAS
       # (--lang qwc) also reads colonial Quechua spelling as the editors'
-      # transliteration, keeping only spellings the index holds.
+      # transliteration, keeping only spellings the index holds. A search
+      # with no scope named tries only the held Parra forms that carry a
+      # Parra letter (ColonialSpelling.parra_held_forms).
       def colonial_variants(variants, query, lang:, source:, sources:)
         scope = { lang: lang, source: source, sources: sources }
+        frequencies = lambda { |terms|
+          @term_frequency.document_frequencies(terms) if @term_frequency.respond_to?(:document_frequencies)
+        }
         if ColonialSpelling.parra_scope?(**scope)
           variants |= ColonialSpelling.parra_forms(query).flat_map do |form|
             Nabu::Normalize.query_forms(form, language: lang)
           end
+        elsif lang.nil? && source.nil? && Array(sources).empty?
+          variants |= ColonialSpelling.parra_held_forms(query, frequencies: frequencies)
         end
-        if ColonialSpelling.quechua_scope?(**scope)
-          variants |= ColonialSpelling.quechua_forms(query, frequencies: lambda { |terms|
-            @term_frequency.document_frequencies(terms) if @term_frequency.respond_to?(:document_frequencies)
-          })
-        end
+        variants |= ColonialSpelling.quechua_forms(query, frequencies: frequencies) if
+          ColonialSpelling.quechua_scope?(**scope)
         variants
       end
 
