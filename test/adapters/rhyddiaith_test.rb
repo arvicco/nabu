@@ -9,8 +9,9 @@ require "tmpdir"
 # (57 manuscripts, Jesus119 the twin of llyfr-ancr), the project page (the
 # licence), two WHOLE manuscripts in the crawl's layout — Peniarth 16 part
 # i (21 pages: transcribed pages, blank and later-hand pages) and Peniarth
-# 47 part i (26 pages) — and Peniarth 4 with its first page only (a partial
-# manuscript, skipped by rule).
+# 47 part i (26 pages) — and Peniarth 4 with three pages (a partial
+# manuscript, skipped by rule, whose columns run through the book: 1r,
+# 46r with a repeated line id, 79v at columns 451–452).
 #
 # The bytes are research-private (no redistribution): gitignored
 # local/fixtures/rhyddiaith/ (README: retrieval + re-cut recipe); every
@@ -126,14 +127,100 @@ class RhyddiaithTest < Minitest::Test
     assert_equal({ "later" => 4, "blank" => 4 }, meta.fetch("untranscribed_pages").values.tally)
   end
 
-  def test_two_column_lines_carry_the_column_letter
+  # The letter rule in isolation: a manuscript whose columns count on each
+  # page (1 and 2) cites a column by its letter on the page (5ra, 5rb).
+  # The line is Pen4's (its columns run through the book, so its parse
+  # takes the running form — the test below); the rule is the same line.
+  def test_per_page_columns_carry_the_column_letter
     page = PARSER.page(fixture("manuscripts", "Pen4", "pages", "1r.html"))
     assert_equal({ 1 => 38, 2 => 38 }, page.lines.map(&:column).tally)
     assert_equal "llathreit ac eu clusteu ẏn", page.lines[38].text
     document_line = adapter.send(:passage, Nabu::Document.new(urn: "urn:nabu:rhyddiaith:Pen4", language: "wlm",
-                                                              canonical_path: "x"), page.lines[38])
+                                                              canonical_path: "x"), page.lines[38], running: false)
     assert_equal "urn:nabu:rhyddiaith:Pen4:1rb:1", document_line.urn
     assert_equal({ "page" => "1r", "column" => 2, "line" => 1 }, document_line.annotations)
+  end
+
+  def test_running_columns_are_read_off_the_whole_manuscript
+    pen4 = %w[1r 79v].flat_map { |label| PARSER.page(fixture("manuscripts", "Pen4", "pages", "#{label}.html")).lines }
+    assert ADAPTER.running_columns?(pen4), "Pen4 numbers its columns through the book (79v carries 451, 452)"
+    first_page_only = PARSER.page(fixture("manuscripts", "Pen4", "pages", "1r.html")).lines
+    refute ADAPTER.running_columns?(first_page_only), "columns 1 and 2 alone read as columns on the page"
+    pen16i = parse(PEN16I)
+    refute(pen16i.passages.any? { |passage| passage.annotations.key?("column") }, "a one-column manuscript")
+  end
+
+  # Peniarth 4 (the White Book of Rhydderch, part 2) numbers its columns
+  # through the whole book, as the White Book is cited; Culhwch ac Olwen
+  # begins at column 452. The site cites the line "p79v:452:1" (page,
+  # column, line): the passage URN carries the same three.
+  def test_a_running_column_page_cites_page_column_and_line
+    document = adapter.parse(pen4_ref)
+    culhwch = document.passages.find { |passage| passage.annotations["text_starts"] == ["Culhwch ac Olwen"] }
+    refute_nil culhwch
+    assert_equal "urn:nabu:rhyddiaith:Pen4:79v:452:1", culhwch.urn
+    assert_equal({ "page" => "79v", "column" => 452, "line" => 1 }, culhwch.annotations.except("text_starts"))
+    assert_includes culhwch.text, "lẏd mab kẏledon wledic"
+    first = document.passages.first
+    assert_equal "urn:nabu:rhyddiaith:Pen4:1r:1:1", first.urn, "every columned page of the book takes the running form"
+    urns = document.passages.map(&:urn)
+    assert_equal urns.uniq.size, urns.size
+  end
+
+  # Upstream sometimes gives two lines of a page the same id — Pen4 46r
+  # tags its column 181's fortieth line "l30" a second time. The number
+  # stays upstream's; the repeat is marked by its occurrence on the page.
+  def test_a_repeated_line_id_is_marked_by_its_occurrence
+    passages = adapter.parse(pen4_ref).passages
+    first = passages.find { |passage| passage.urn == "urn:nabu:rhyddiaith:Pen4:46r:181:30" }
+    repeat = passages.find { |passage| passage.urn == "urn:nabu:rhyddiaith:Pen4:46r:181:30.2" }
+    assert_includes first.text, "haỽs disgỽẏl arnei"
+    assert_includes repeat.text, "gỽregis o rudeur"
+    assert_equal({ "page" => "46r", "column" => 181, "line" => 30, "line_repeat" => 2 }, repeat.annotations)
+    refute first.annotations.key?("line_repeat")
+  end
+
+  # An error while one manuscript's passages are built is that
+  # manuscript's ParseError (quarantined by the loader), never an error
+  # that ends the load.
+  def test_a_value_error_while_building_a_manuscript_is_its_parse_error
+    broken = Class.new(ADAPTER) do
+      private
+
+      def passage(*, **) = raise(RangeError, "256 out of char range")
+    end
+    error = assert_raises(Nabu::ParseError) { broken.new.parse(pen4_ref) }
+    assert_match(/Pen4.*RangeError: 256 out of char range/, error.message)
+  end
+
+  def test_one_manuscripts_value_error_quarantines_it_and_the_load_goes_on
+    require_fixtures!
+    broken = Class.new(ADAPTER) do
+      private
+
+      def passage(document, line, **)
+        raise RangeError, "256 out of char range" if document.urn.end_with?(":Pen16i")
+
+        super
+      end
+    end
+    db = store_test_db
+    source = Nabu::Store::Source.create(slug: SLUG, name: "Welsh Prose 1300–1425", adapter_class: ADAPTER.name,
+                                        license_class: "research_private")
+    report = Nabu::Store::Loader.new(db: db, source: source).load_from(broken.new, workdir: FIXTURES)
+    assert_equal [1, 1], [report.added, report.errored]
+  ensure
+    db&.disconnect
+  end
+
+  # The wider sample's hook: the manuscripts a sample's fresh pages belong
+  # to, complete or not, built as the load builds them.
+  def test_sample_refs_name_the_manuscripts_of_the_fresh_pages
+    require_fixtures!
+    fresh = [File.join(FIXTURES, "manuscripts", "Pen4", "pages", "79v.html")]
+    refs = adapter.sample_refs(FIXTURES, fresh)
+    assert_equal ["urn:nabu:rhyddiaith:Pen4"], refs.map(&:id)
+    assert(adapter.parse(refs.first).passages.any? { |passage| passage.urn.end_with?(":79v:452:1") })
   end
 
   def test_load_twice_is_idempotent
@@ -225,6 +312,15 @@ class RhyddiaithTest < Minitest::Test
   def fixture(*parts)
     require_fixtures!
     File.read(File.join(FIXTURES, *parts), encoding: "UTF-8")
+  end
+
+  # Pen4 is partial in the fixtures (skipped by discovery): its ref built
+  # as discovery builds one, to parse the pages held.
+  def pen4_ref
+    require_fixtures!
+    Nabu::DocumentRef.new(source_id: SLUG, id: "urn:nabu:rhyddiaith:Pen4",
+                          path: File.expand_path(File.join(FIXTURES, "manuscripts", "Pen4", "home.html")),
+                          metadata: { "manuscript" => "Pen4" })
   end
 
   def parse(urn)
