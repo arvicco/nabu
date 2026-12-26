@@ -243,7 +243,7 @@ module Nabu
       # A range urn that names two endpoints but can't be honoured (endpoint
       # missing, or reversed), an unknown --random --source, or a --parallel
       # LANG the translation link cannot serve: a clean stderr message + exit 1.
-      raise Thor::Error, e.message
+      raise Thor::Error, cli_message(e)
     ensure
       catalog&.disconnect
     end
@@ -756,12 +756,13 @@ module Nabu
       # cross-source with no extra flag.
       def show_parallel(catalog, urn, lang, config)
         journal = Nabu::Store::LinksJournal.open_readonly(config.links_path)
-        result = Nabu::Query::Parallel.new(catalog: catalog, journal: journal).run(urn, lang: lang)
+        names = Nabu::Query::RecordLabels.new(catalog: catalog, lects: Nabu::Lects.load_default(config: config))
+        result = Nabu::Query::Parallel.new(catalog: catalog, journal: journal, names: names).run(urn, lang: lang)
         raise Thor::Error, "urn not found: #{urn}" if result.nil?
 
         if result.right.nil?
-          named = lang || Nabu::Query::Parallel::DEFAULT_LANG
-          raise Thor::Error, "no #{named} parallel edition of this work in the catalog for #{urn}" \
+          named = lang ? "#{lang} " : ""
+          raise Thor::Error, "no #{named}parallel edition of this work in the catalog for #{urn}" \
                              "#{held_languages_hint(result)} " \
                              "(--parallel pairs sibling CTS editions within one source, or " \
                              "cross-source over a kind=translation link edge; is " \
@@ -774,8 +775,18 @@ module Nabu
         journal&.disconnect
       end
 
-      # --parallel with no LANG: nil (Query::Parallel picks eng, else the
-      # first other language the work is held in); a typed LANG as given.
+      # A translation link's refusal reads in words on every surface; the
+      # command line adds its own flag hint naming the language that works.
+      def cli_message(error)
+        return error.message unless error.is_a?(Nabu::Query::Parallel::TranslationMismatch) &&
+                                    error.counterpart_language
+
+        "#{error.message} — try --parallel #{error.counterpart_language}"
+      end
+
+      # --parallel with no LANG: nil (Query::Parallel takes the other side of
+      # the passage's own pairing — English first among several when the
+      # passage is not English, else the original); a typed LANG as given.
       def parallel_lang
         lang = options[:parallel].to_s.strip
         lang.empty? ? nil : lang
@@ -787,20 +798,13 @@ module Nabu
         held.empty? ? "" : " — held in: #{held.join(', ')}"
       end
 
-      # The unnamed-language note: what was shown when the work has no
-      # English, and what else the work is held in.
+      # The unnamed-language note: what else the passage's counterparts are
+      # held in, when there is more than the one shown.
       def print_parallel_fallback(result)
-        default = Nabu::Query::Parallel::DEFAULT_LANG
-        shown = result.right.language
         held = result.other_languages
-        return if Nabu::Query::LanguageAliases.variants(default).include?(shown) && held.empty?
+        return if held.empty?
 
-        also = held.empty? ? "" : " — also held: #{held.join(', ')}"
-        if Nabu::Query::LanguageAliases.variants(default).include?(shown)
-          say "  (also held: #{held.join(', ')}; --parallel LANG shows one)"
-        else
-          say "  (no #{default} edition of this work is held; showing #{shown}#{also}; --parallel LANG names another)"
-        end
+        say "  (also held: #{held.join(', ')}; --parallel LANG shows one)"
       end
 
       # Cosmetic rider (P11-8): --parallel's "is translations: true set" hint is
@@ -830,6 +834,7 @@ module Nabu
         say format_parallel_side(result.left)
         say "  parallel: #{format_parallel_side(result.right)}"
         say "  #{parallel_counts(result)}"
+        say "  #{result.alignment_note}" if result.alignment_note
         width = [result.left.language.to_s.length, result.right.language.to_s.length].max + 2
         result.groups.each { |group| print_parallel_group(group, result, width) }
       end
@@ -870,7 +875,7 @@ module Nabu
           say "  #{options[:full_urn] ? line.urn : line.suffix}"
           say "    #{parallel_line(result.left.language, line, width)}"
         end
-        say "  #{result.right.language} #{block_coverage(group)}"
+        say "  #{result.right.language} #{block_coverage(group)}#{" — #{group.label}" if group.label}"
         say "    #{display_text(group.translation.text, result.right.language)}" \
             "#{withdrawn_tag(group.translation.withdrawn)}"
       end
@@ -897,8 +902,17 @@ module Nabu
         right_only = result.groups.count { |group| group.kind == :translation }
         block_lines = blocks.sum { |group| group.originals.size }
         blocks_clause = blocks_clause(blocks.size, block_lines)
-        "aligned by citation: #{paired} paired, #{blocks_clause}" \
+        "#{aligned_by(result)}: #{paired} paired, #{blocks_clause}" \
           "#{left_only} #{result.left.language} only, #{right_only} #{result.right.language} only"
+      end
+
+      # How the two sides meet, in the header's words.
+      def aligned_by(result)
+        case result.alignment
+        when :folio then "aligned by the translation's folio marks"
+        when :whole_work then "aligned as whole works only"
+        else "aligned by citation"
+        end
       end
 
       # The blocks clause appears only when there ARE coarse blocks, so

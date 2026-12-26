@@ -52,8 +52,21 @@ One passage with the lines around it (*Earlier lines* and *Later lines*
 fetch more), with everything the library knows about it on the right: what
 it is, when it was written, its language, where it came from (with a link
 to the document upstream where the library has one), its licence, and a
-ready citation with a **Copy citation** button. *Translation beside it*
-sets a held translation line by line beside the text; *Writing* switches
+ready citation with a **Copy citation** button. The button below the
+text says what it will set beside it, in the language's name: *English
+translation beside it* on an original, *Classical Tibetan original beside
+it* on 84000's English, *Oscan original beside it* on an ItAnt
+translation; a work held in further languages adds one button for each.
+It never offers the passage's own language. What is shown is the
+passage's own counterpart: a translation that marks the original's pages
+(84000's English marks the Degé folios) is shown beside the folio or
+folios it falls in, and the grain is named under the pair ("folio 72b",
+"paragraphs 7.137–7.141" from the Tibetan side). Where two texts are
+paired only as whole works, the page says that the exact counterpart is
+not marked and opens the other side at the same proportion of the way
+through, marked approximate (a dashed rule beside it). A language the
+pairing cannot serve is answered in words naming the language that can;
+*Writing* switches
 to vertical writing for scripts written that way; *The whole document*
 opens all of it. Any passage address (a URN) can be pasted into the box.
 

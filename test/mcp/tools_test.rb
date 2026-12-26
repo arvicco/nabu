@@ -2144,7 +2144,8 @@ module MCP
       assert_equal ["xct-Latn"], body.fetch("other_languages")
 
       named = text_of(call("nabu_show", { "urn" => "#{base}-lzh2:8", "parallel" => true, "parallel_lang" => "eng" }))
-      assert_match(/held in: san-Latn, xct-Latn/, named)
+      assert_match(/held in san-Latn, xct-Latn/, named,
+                   "the languages held are named (by name where the registry holds one)")
     end
 
     def test_show_parallel_range_clip_reports_the_shown_subrange

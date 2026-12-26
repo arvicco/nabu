@@ -8673,7 +8673,7 @@ class CLITest < Minitest::Test
       assert_nil status, "stderr: #{err}"
       assert_match(/parallel: #{Regexp.escape("#{POLYGLOTTA}-san3")}/, out)
       assert_match(/rūpaṃ śūnyatā/, out)
-      assert_match(/no eng edition of this work is held; showing san-Latn — also held: xct-Latn/, out)
+      assert_match(/also held: xct-Latn; --parallel LANG shows one/, out)
     end
   end
 

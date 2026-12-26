@@ -102,8 +102,10 @@ Five screens:
 
 - **Search** — words, a phrase in quotes or a prefix, across every text
   held; accents optional; narrow by language, source and years.
-- **Read** — a passage with the lines around it, the translation beside
-  it, its date, source and licence, and a citation with a copy button.
+- **Read** — a passage with the lines around it, its own counterpart
+  beside it (the original from a translation, the translation from an
+  original, named on the button), its date, source and licence, and a
+  citation with a copy button.
 - **Dictionary** — a word in every dictionary held, each citation in an
   entry a link to the passage.
 - **Signs** — the card of a cuneiform sign, a hieroglyph or a Han

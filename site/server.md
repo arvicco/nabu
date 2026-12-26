@@ -65,8 +65,15 @@ licence, and opens in Read.
 A passage with the lines around it, and beside it what the library knows
 about it: what it is, when it was written, its language, where it came
 from, its licence, and a ready citation with a **Copy citation** button.
-*Translation beside it* sets a held translation line by line beside the
-text; *The whole document* opens all of it.
+A button below the text names what it will set beside it — *English
+translation beside it* on an original, *Classical Tibetan original beside
+it* on a translation — and a work held in more languages offers each of
+them. The passage is shown beside its own counterpart: where a
+translation marks the pages of the original (84000's English marks the
+Degé folios), the folio or folios it falls in, named under the text.
+Where two texts are paired only as whole works, the page says so and
+opens the other side at the same point of the way through, marked as
+approximate. *The whole document* opens all of the text.
 
 ![The Read screen: the opening lines of the Aeneid, the first line marked, with the date, language, upstream, licence and citation in a panel on the right]({{ '/assets/img/server/read.png' | relative_url }})
 

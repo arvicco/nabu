@@ -30,8 +30,15 @@ module Nabu
         "and passage grain (…:avest020:Y.19.1 over passages Y.19.1.a/b) lists everything below " \
         "it, boundary-exact — term-less browsing needs no search hit first. `parallel: true` " \
         "aligns the same work's " \
-        "`parallel_lang` edition line by line (unset: eng where held, else the first other language " \
-        "the work is held in, the rest named in other_languages). Passage lists are bounded by " \
+        "`parallel_lang` edition line by line (unset: the other side of the passage's own pairing, " \
+        "never its own language; among several counterparts English first unless the passage is " \
+        "English, else the original; the rest named in other_languages / other_counterparts). The " \
+        "parallel record says how the sides meet (`alignment`: citation, folio — the translation's " \
+        "marks of the original's pages — or whole_work with `alignment_note`, the other side then " \
+        "opened at a proportional position, rows flagged `approximate`); a row's `label` names its " \
+        "grain (\"folio 72b\"). A passage carries `translation_offer` (what the parallel view shows " \
+        "unasked: language, language_name, role, label, others) when it has a counterpart. Passage " \
+        "lists are bounded by " \
         "max_passages (default #{SHOW_DEFAULT_MAX_PASSAGES}, cap #{SHOW_MAX_PASSAGES_CAP}) " \
         "with an honest truncation note. Every passage carries urn, language, and " \
         "license_class — preserve them when quoting. Withdrawn/retired items appear, flagged. " \
@@ -75,8 +82,9 @@ module Nabu
                                    "citation suffix." },
           parallel_lang: { type: "string",
                            description: "Language of the parallel edition (with parallel: true). " \
-                                        "Unset: eng where held, else the first other language the " \
-                                        "work is held in (the record's other_languages names the rest)." },
+                                        "Unset: the other side of the passage's own pairing (English " \
+                                        "first among several unless the passage is English, else the " \
+                                        "original; the record's other_languages names the rest)." },
           max_passages: { type: "integer", minimum: 1, maximum: SHOW_MAX_PASSAGES_CAP,
                           default: SHOW_DEFAULT_MAX_PASSAGES,
                           description: "Bound on listed passages/rows; truncation is noted " \
@@ -130,6 +138,7 @@ module Nabu
                   end
         payload = payload.merge(record_payload(catalog, result))
         payload = label_payload(catalog, result, payload)
+        payload = payload.merge(translation_offer_field(catalog, result))
         payload = payload.merge(citation_field(catalog, result))
         payload = window_payload(query, result, payload, args["context"]) unless args["context"].nil?
         payload = segmented_payload(query, result, payload) if args["segmented"] == true
@@ -559,43 +568,88 @@ module Nabu
 
       def show_parallel(catalog, urn, args, bound, include_restricted)
         lang = string_arg(args, "parallel_lang")
+        labels = record_labels(catalog)
         # The links journal rides along (P48-r2) so kind=translation edges
         # pair cross-source at folio grain — the CLI's show --parallel parity.
-        result = Query::Parallel.new(catalog: catalog, journal: resolve(@links)).run(urn, lang: lang)
+        result = parallel_query(catalog, labels).run(urn, lang: lang)
         return urn_not_found(urn) if result.nil?
 
         left_license = document_license(catalog, result.left.urn)
         return withheld(result.left.urn, left_license) if withhold?(left_license, include_restricted)
-        return no_parallel_note(result, lang, urn) if result.right.nil?
+        return no_parallel_note(result, lang, labels) if result.right.nil?
 
         right_license = document_license(catalog, result.right.urn)
         return withheld(result.right.urn, right_license) if withhold?(right_license, include_restricted)
 
-        json(parallel_payload(result, bound, left_license, right_license, record_labels(catalog)))
+        json(parallel_payload(result, bound, left_license, right_license, labels))
       rescue Query::Range::Error, Query::Parallel::TranslationMismatch => e
         tool_error(e.message)
       end
 
+      def parallel_query(catalog, labels)
+        Query::Parallel.new(catalog: catalog, journal: resolve(@links), names: labels)
+      end
+
       # No edition in the language asked (or, unnamed, in any): the note
-      # names the languages the work IS held in, when there are any.
-      def no_parallel_note(result, lang, urn)
-        held = result.other_languages
-        hint = held.empty? ? "" : " — held in: #{held.join(', ')}"
-        note("no #{lang || Query::Parallel::DEFAULT_LANG} parallel edition of this work in the catalog " \
-             "for #{urn}#{hint}")
+      # names, in words, the languages the work IS held in, when there are
+      # any — read on the page as well as by an assistant.
+      def no_parallel_note(result, lang, labels)
+        held = result.other_languages.map { |code| language_words(labels, code) }
+        asked = lang ? "in #{language_words(labels, lang)} " : ""
+        hint = held.empty? ? "" : " It is held in #{held.join(', ')}."
+        note("No counterpart of this text #{asked}is held in the library.#{hint}")
+      end
+
+      # "Classical Tibetan (xct)": a language by name with its code; the
+      # code alone when no name is held.
+      def language_words(labels, code)
+        name = labels.language_name(code)
+        name && name != code ? "#{name} (#{code})" : code
+      end
+
+      # translation_offer (the read page's "… beside it" button): what the
+      # parallel view shows with no language named — the counterpart's
+      # language, its name, its role (original / translation, absent when
+      # the catalogue does not say) and the button's words — and the other
+      # counterparts the page may offer, each with its own words. A
+      # passage only; absent when the work has no counterpart.
+      def translation_offer_field(catalog, result)
+        return {} unless result.is_a?(Query::Show::PassageResult)
+
+        labels = record_labels(catalog)
+        first, *rest = parallel_query(catalog, labels).counterparts(result.urn)
+        return {} if first.nil?
+
+        others = rest.map { |counterpart| counterpart_entry(labels, counterpart) }
+        { translation_offer: counterpart_entry(labels, first).merge(others: others) }
+      end
+
+      def counterpart_entry(labels, counterpart)
+        name = labels.language_name(counterpart.language) || counterpart.language
+        role = counterpart.role&.to_s
+        entry = { language: counterpart.language, language_name: name,
+                  label: [name, role, "beside it"].compact.join(" ") }
+        role ? entry.merge(role: role) : entry
       end
 
       def parallel_payload(result, bound, left_license, right_license, labels)
         shown = result.groups.first(bound)
-        {
+        payload = {
           type: "parallel",
           left: with_names(labels, side_payload(result.left, left_license), result.left.language),
           right: with_names(labels, side_payload(result.right, right_license), result.right.language),
           rows: shown.map { |group| parallel_row(group, result, left_license, right_license) },
           other_languages: result.other_languages,
+          other_counterparts: result.other_languages.map do |code|
+            counterpart_entry(labels, Query::Parallel::Counterpart.new(urn: nil, language: code, role: nil))
+          end,
           note: "#{shown.size} of #{result.groups.size} aligned rows" +
-            (result.groups.size > bound ? " (truncated at #{bound} — use a range urn to slice)" : "")
+                (result.groups.size > bound ? " (cut at #{bound}; a range of passages shows the rest)" : "")
         }
+        payload[:alignment] = result.alignment.to_s if result.alignment
+        payload[:alignment_note] = result.alignment_note if result.alignment_note
+        payload[:role] = result.role.to_s if result.role
+        payload
       end
 
       def side_payload(side, license)
@@ -618,6 +672,8 @@ module Nabu
 
         row.merge!(anchor: group.anchor, covers_first: group.covers_first,
                    covers_last: group.covers_last, clipped: group.clipped)
+        row[:label] = group.label if group.label
+        row[:approximate] = true if group.approximate
         row.merge!(shown_first: group.shown_first, shown_last: group.shown_last) if group.clipped
         row
       end

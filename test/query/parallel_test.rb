@@ -600,7 +600,14 @@ module Query
     end
 
     def run_cross(urn, lang: "eng")
-      Nabu::Query::Parallel.new(catalog: @catalog, journal: translation_journal).run(urn, lang: lang)
+      Nabu::Query::Parallel.new(catalog: @catalog, journal: translation_journal, names: names).run(urn, lang: lang)
+    end
+
+    # The registry mirror's names, for the words of a refusal.
+    def names
+      @names ||= Nabu::Query::RecordLabels.new(
+        catalog: @catalog, lects: Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"))
+      )
     end
 
     def load_buddhist_pair
@@ -693,10 +700,16 @@ module Query
       result = run_cross("urn:nabu:derge-kangyur:toh1-6")
       assert_equal "urn:nabu:e84000:toh1-6", result.right&.urn,
                    "the subtext reaches the edge minted on its toh1 container parent"
-      assert_equal [:block], kinds(result), "the straddling chunk pulls both volumes' pages into one run"
-      block = result.groups.first
-      assert_equal ":1.277b.6", block.covers_first
-      assert_equal ":2.1b.1", block.covers_last, "volume-prefixed tokens pair across the volume break"
+      # Page grain: the straddling chunk is shown beside both volumes'
+      # pages, each page its own block (a straddle never chains pages into
+      # one run — the whole-work chain the reader saw on the Lotus Sūtra).
+      assert_equal %i[block block], kinds(result)
+      first, second = result.groups
+      assert_equal ":1.277b.6", first.covers_first
+      assert_equal "Medicines. The boundary.", first.translation.text
+      assert_equal ":2.1b.1", second.covers_first, "volume-prefixed tokens pair across the volume break"
+      assert_equal "The boundary.", second.translation.text
+      assert_equal "paragraph 2.1", second.label
 
       back = run_cross("urn:nabu:e84000:toh1-6", lang: "xct")
       assert_equal "urn:nabu:derge-kangyur:toh1-6", back.right&.urn,
@@ -790,6 +803,193 @@ module Query
       result = run_parallel("#{PG}-lzh2:8", lang: "eng")
       assert_nil result.right
       assert_equal %w[san-Latn xct-Latn], result.other_languages
+    end
+
+    # -- no language named: the other side of the passage's own pairing --------
+    #
+    # A reader on a translation page asks for "the translation beside it"
+    # and names no language: the view takes the OTHER side of the stored
+    # translation link, whatever its language — never English beside
+    # English (the reader's report from the English Lotus Sūtra page).
+
+    def test_unnamed_language_from_the_english_side_takes_the_linked_original
+      load_buddhist_pair
+
+      result = run_cross("#{E84846A}:1.1", lang: nil)
+      assert_equal DK846A, result.right&.urn, "the link's other side, in Tibetan, not a refusal"
+      assert_equal :folio, result.alignment
+      assert_empty result.other_languages, "the link has one counterpart; nothing else to offer"
+    end
+
+    def test_unnamed_language_from_the_original_side_takes_the_linked_translation
+      load_buddhist_pair
+
+      result = run_cross("#{DK846A}:3b.2", lang: nil)
+      assert_equal E84846A, result.right&.urn
+      assert_equal :folio, result.alignment
+    end
+
+    # A named language the link cannot serve is still refused, in words a
+    # reader can act on: no command-line flags, the language by name.
+    def test_a_refused_language_is_explained_without_flags
+      load_buddhist_pair
+
+      error = assert_raises(Nabu::Query::Parallel::TranslationMismatch) { run_cross(DK846A, lang: "lat") }
+      refute_match(/--[a-z]/, error.message)
+      refute_match(/urn:/, error.message, "no address handed out as an instruction")
+      assert_match(/English/, error.message)
+    end
+
+    # Three counterparts of one work (the ItAnt shape: an Oscan original,
+    # an English and an Italian translation): a non-English page takes
+    # English first; the English page takes the original; the rest are
+    # named; the passage's own language is never offered.
+    def load_itant_three
+      load_edition("urn:nabu:itant:oscan-2", "osc", [%w[1 pakis]], title: "ItAnt Oscan 2")
+      load_edition("urn:nabu:itant:oscan-2-ita", "ita", [%w[1 Pacio]], title: "ItAnt Oscan 2 (ita)")
+      load_edition("urn:nabu:itant:oscan-2-eng", "eng", [%w[1 Pakis]], title: "ItAnt Oscan 2 (eng)")
+    end
+
+    def test_three_counterparts_from_the_original_take_english_first
+      load_itant_three
+
+      result = run_parallel("urn:nabu:itant:oscan-2:1", lang: nil)
+      assert_equal "eng", result.right&.language
+      assert_equal ["ita"], result.other_languages
+      assert_equal :translation, result.role, "the work's own document is the original"
+    end
+
+    def test_three_counterparts_from_the_english_take_the_original
+      load_itant_three
+
+      result = run_parallel("urn:nabu:itant:oscan-2-eng:1", lang: nil)
+      assert_equal "osc", result.right&.language, "the original, not the Italian that sorts first"
+      assert_equal :original, result.role
+      assert_equal ["ita"], result.other_languages
+    end
+
+    def test_three_counterparts_from_the_italian_take_english
+      load_itant_three
+
+      result = run_parallel("urn:nabu:itant:oscan-2-ita:1", lang: nil)
+      assert_equal "eng", result.right&.language
+      assert_equal ["osc"], result.other_languages
+    end
+
+    def test_unnamed_language_never_pairs_the_passage_with_its_own_language
+      load_edition(GRC_URN.sub("grc2", "eng1"), "eng", [%w[1 Wrath]], title: "Iliad (older tr.)")
+      load_edition(ENG_URN, "eng", [%w[1 Anger]], title: "Iliad (tr.)")
+      load_edition(GRC_URN, "grc", [%w[1 μῆνιν]], title: "Iliad")
+
+      result = run_parallel("#{ENG_URN}:1", lang: nil)
+      assert_equal "grc", result.right&.language, "an English page is never shown another English beside it"
+    end
+
+    # -- the counterpart is the passage's own: folio grain, never a chain ------
+    #
+    # 84000's English marks the Degé folios each paragraph runs over. Prose
+    # paragraphs straddle page breaks all the time, so a pairing that let
+    # one straddle pull in the next page, and that page's paragraphs the
+    # one after, chained the whole work into one block — every English
+    # paragraph was shown beside the opening of the Tibetan.
+
+    def load_straddling_pair
+      load_edition(DK846A, "xct",
+                   [["3b.1", "ཀ"], ["3b.2", "ཁ"], ["4a.1", "ག"], ["4a.2", "ང"], ["4b.1", "ཅ"], ["4b.2", "ཆ"]],
+                   title: "Toh 846a")
+      load_edition(E84846A, "en",
+                   [["s.1", "Summary."],
+                    ["1.1", "One.", { "folios" => ["3b"] }],
+                    ["1.2", "Two.", { "folios" => %w[3b 4a] }],
+                    ["1.3", "Three.", { "folios" => ["4a"] }],
+                    ["1.4", "Four.", { "folios" => %w[4a 4b] }],
+                    ["1.5", "Five.", { "folios" => ["4b"] }]],
+                   title: "The Threefold Ritual")
+      seed_translation_edge(from: E84846A, to: DK846A)
+    end
+
+    def test_an_english_paragraph_is_shown_beside_its_own_folio
+      load_straddling_pair
+
+      result = run_cross("#{E84846A}:1.3", lang: nil)
+      assert_equal 1, result.groups.size
+      block = result.groups.first
+      assert_equal "ག ང", block.translation.text, "folio 4a only — not the chain from the first page"
+      assert_equal "folio 4a", block.label
+
+      straddle = run_cross("#{E84846A}:1.2", lang: nil).groups.first
+      assert_equal "ཀ ཁ ག ང", straddle.translation.text
+      assert_equal "folios 3b–4a", straddle.label
+    end
+
+    def test_a_whole_english_document_never_chains_into_one_block
+      load_straddling_pair
+
+      result = run_cross(E84846A, lang: nil)
+      blocks = result.groups.select { |g| g.kind == :block }
+      assert_operator blocks.size, :>=, 4, "one block per distinct folio set, not one for the work"
+      assert_equal :folio, result.alignment
+    end
+
+    def test_a_tibetan_line_is_shown_beside_the_paragraphs_on_its_page
+      load_straddling_pair
+
+      result = run_cross("#{DK846A}:4b.1", lang: nil)
+      block = result.groups.first
+      assert_equal "Four. Five.", block.translation.text, "the paragraphs that run over folio 4b, nothing else"
+      assert_equal "paragraphs 1.4–1.5", block.label
+    end
+
+    # The Degé text whose shelf runs one stray line into the next volume
+    # (toh112: 2,344 lines of volume 50, one of volume 51) cites every page
+    # volume-prefixed ("50.129a"); 84000's English, inside one volume,
+    # marks the folio bare ("129a"). A bare mark meets the page of that
+    # number in the text's first volume that holds it.
+    def test_bare_folio_marks_meet_a_volume_prefixed_text
+      load_edition("urn:nabu:derge-kangyur:toh112", "xct",
+                   [["50.129a.1", "ka"], ["50.129a.2", "kha"], ["50.129b.1", "ga"], ["51.1a.1", "nga"]],
+                   title: "Toh 112")
+      load_edition("urn:nabu:e84000:toh112", "en",
+                   [["1.1", "First.", { "folios" => ["129a"] }], ["1.2", "Second.", { "folios" => ["129b"] }]],
+                   title: "The White Lotus of Compassion")
+      seed_translation_edge(from: "urn:nabu:e84000:toh112", to: "urn:nabu:derge-kangyur:toh112")
+
+      result = run_cross("urn:nabu:e84000:toh112:1.2", lang: nil)
+      assert_equal :folio, result.alignment, "the marks are used, not dropped as unmatched"
+      assert_equal "ga", result.groups.first.translation.text
+      assert_equal "folio 129b (volume 50)", result.groups.first.label
+
+      back = run_cross("urn:nabu:derge-kangyur:toh112:50.129a.2", lang: nil)
+      assert_equal "First.", back.groups.first.translation.text
+    end
+
+    # -- a pair aligned only as whole works --------------------------------
+    #
+    # When the translation carries no marks of the original's pages the
+    # pair is known only as whole works. The record says so, and the
+    # passage is shown beside a proportional window of the other side,
+    # labelled approximate — never the first lines of the work presented
+    # as its counterpart.
+
+    def load_unmarked_pair
+      load_edition(DK846A, "xct", (1..40).map { |n| ["#{(n / 8) + 1}a.#{(n % 8) + 1}", "line#{n}"] },
+                   title: "Toh 846a")
+      load_edition(E84846A, "en", (1..10).map { |n| ["1.#{n}", "Para #{n}."] }, title: "The Threefold Ritual")
+      seed_translation_edge(from: E84846A, to: DK846A)
+    end
+
+    def test_a_whole_work_pair_says_so_and_opens_the_other_side_proportionally
+      load_unmarked_pair
+
+      result = run_cross("#{E84846A}:1.9", lang: nil)
+      assert_equal :whole_work, result.alignment
+      refute_nil result.alignment_note
+      refute_match(/--[a-z]|urn:/, result.alignment_note)
+      block = result.groups.first
+      assert block.approximate, "the window is labelled approximate"
+      refute_match(/\bline1\b/, block.translation.text, "never the opening lines")
+      assert_match(/\bline3[2-9]\b/, block.translation.text, "nine tenths in, roughly nine tenths along")
+      assert_match(/approximate/, block.label)
     end
   end
 end

@@ -58,6 +58,7 @@ h1 { font-size: 1.3em; margin: 0 0 2px; }
 .passage.vertical-lr { writing-mode: vertical-lr; max-height: 70vh; overflow-x: auto; }
 .parallel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 760px) { .parallel { grid-template-columns: 1fr; } }
+.parallel.approximate > :last-child { border-left: 2px dashed var(--line); padding-left: 10px; color: var(--mute); }
 aside.panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
   font-size: .92em; align-self: start; }
 aside.panel h2 { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); margin: 14px 0 4px; }
