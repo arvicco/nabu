@@ -25,8 +25,8 @@ module Nabu
     #
     # The data bundle the site is built from sits on Zenodo; this adapter
     # takes the author's other official channel instead, the GitHub
-    # release of the rendered site (belgu-offline-2026-12-08.zip, tag
-    # snapshot-2026-12-08, 757,699,527 bytes, sha256-pinned), unpacked
+    # release of the rendered site (belgu-offline-2026-12-12.zip, tag
+    # snapshot-2026-12-12, 758,017,170 bytes, sha256-pinned), unpacked
     # whole into canonical/belgu/ by Nabu::ZipFetch. Every grain it
     # serves, and what is taken:
     #   en/f/<find>/index.html   one find page — THE DOCUMENT
@@ -61,6 +61,13 @@ module Nabu
     # with Uppsala's Uibat VII). 4,857 passages
     # (4,921 edition lines, less the 64 Sogdian/Brahmi lines of TB-1 and
     # TB-2); 12,689 other release files skipped by rule, 0 unrecognized.
+    #
+    # Re-pinned 2026-12-26 from snapshot-2026-12-08, which upstream
+    # removed, to snapshot-2026-12-12: the same 573 documents and 4,857
+    # passages, every passage and every document's metadata identical
+    # (read in full, both trees); the find pages differ only in the
+    # footer's date, and the new zip adds twelve image folders. Upstream's
+    # commits between the two are site layout (map, home, about pages).
     #
     # == Documents and passages
     #
@@ -128,9 +135,9 @@ module Nabu
     # snapshot is an adapter edit (re-pin RELEASE_URL + RELEASE_SHA256). A
     # body missing the pin is refused before the tree changes.
     class Belgu < Nabu::Adapter
-      RELEASE_TAG = "snapshot-2026-12-08"
-      RELEASE_URL = "https://github.com/humanova/belgu/releases/download/#{RELEASE_TAG}/belgu-offline-2026-12-08.zip".freeze
-      RELEASE_SHA256 = "b8b655b371b446c293e5368543e89177e319b3c8064a4e8a2e9c91df17e8c38a"
+      RELEASE_TAG = "snapshot-2026-12-12"
+      RELEASE_URL = "https://github.com/humanova/belgu/releases/download/#{RELEASE_TAG}/belgu-offline-2026-12-12.zip".freeze
+      RELEASE_SHA256 = "977f94596110f5d6337c535a450226c610873e95f5a09370dd3efa0676eb541b"
       URN_PREFIX = "urn:nabu:belgu:"
       SITE = "https://belgu.org/en/f/"
       LANGUAGE = "otk"
@@ -175,7 +182,7 @@ module Nabu
         license_class: "nc",
         upstream_url: "https://github.com/humanova/belgu",
         parser_family: "belgu-html",
-        credit: "Belgü (belgu.org), snapshot 2026-12-08, from bitig.kz (Türik Bitig; N. Bazylkhan 2005), the " \
+        credit: "Belgü (belgu.org), snapshot 2026-12-12, from bitig.kz (Türik Bitig; N. Bazylkhan 2005), the " \
                 "Turkic Academy's Türk Bitig Yazıtları Kataloğu, the Uppsala Database of Turkic Runiform " \
                 "Inscriptions (L. Károly, J. Rentzsch eds) and VATEC — each document names its editions"
       )

@@ -63,7 +63,7 @@ class BelguTest < Minitest::Test
   end
 
   def test_the_release_is_pinned_and_its_state_file_declared
-    assert_includes ADAPTER::RELEASE_URL, "/releases/download/snapshot-2026-12-08/"
+    assert_includes ADAPTER::RELEASE_URL, "/releases/download/snapshot-2026-12-12/"
     assert_match(/\A\h{64}\z/, ADAPTER::RELEASE_SHA256)
     assert_equal [Nabu::ZipFetch::STATE_FILE], ADAPTER.materialized_paths
     assert_equal :http_zip, ADAPTER.remote_probe_strategy
@@ -277,9 +277,9 @@ class BelguTest < Minitest::Test
   def release_zip
     require_fixtures!
     Dir.mktmpdir("belgu-zip") do |dir|
-      top = File.join(dir, "belgu-offline-2026-12-08")
+      top = File.join(dir, "belgu-offline-2026-12-12")
       FileUtils.cp_r(FIXTURES, top)
-      Nabu::Shell.run("zip", "-q", "-r", File.join(dir, "release.zip"), "belgu-offline-2026-12-08", chdir: dir)
+      Nabu::Shell.run("zip", "-q", "-r", File.join(dir, "release.zip"), "belgu-offline-2026-12-12", chdir: dir)
       File.binread(File.join(dir, "release.zip"))
     end
   end
