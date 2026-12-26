@@ -189,7 +189,7 @@ nabu concord ἐπιούσιον --source sblgnt --sort right1 --limit 25
 
 The line follows the page: *Later lines* in the Concordance, another
 order, another reading of a sign, a translation opened beside a passage
-(`--parallel eng`) each give their own command. The command is written
+(`--parallel`) each give their own command. The command is written
 by the same program that answered, from the very request it answered, so
 it gives the same texts in the same order.
 

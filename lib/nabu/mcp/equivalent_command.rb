@@ -239,14 +239,14 @@ module Nabu
         [positional, options]
       end
 
-      # The translation beside the passage: the language it was drawn in
-      # (asked, or the one the answer chose) names the command's edition,
-      # so both read the same counterpart.
+      # The translation beside the passage: a language the request named is
+      # written; none named, the bare switch, which picks the same
+      # counterpart the tool does (the law test holds them together).
       def refine_show(positional, options)
         if @args["parallel"] == true
           # The window around a passage is not drawn beside a translation.
           options = options.reject { |words| words.first == "--context" }
-          language = text(@args["parallel_lang"]) || @payload.dig("right", "language")
+          language = text(@args["parallel_lang"])
           options += [language ? ["--parallel", self.class.quote(language)] : ["--parallel"]]
         end
         if (shown = shown_cut)

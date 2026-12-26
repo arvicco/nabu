@@ -265,8 +265,8 @@ a command to type next time.
   common era is joined to its option (`--from=-300`).
 - **It follows the page.** *Later lines* in the Concordance, another
   order, another reading of a sign, a narrower tone, or the translation
-  opened beside a passage (`nabu show … --parallel eng`, the language the
-  page chose named) each replace the line with the command for what is
+  opened beside a passage (`nabu show … --parallel`, which picks the same
+  counterpart; a language chosen on the page is named after it) each replace the line with the command for what is
   now shown.
 - **Built by the program, never by the page.** The command comes with
   the answer from the same tool that answered, written from the request

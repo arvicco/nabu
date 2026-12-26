@@ -36,7 +36,10 @@ module MCP
       ["urn:cts:greekLit:tlg0012.tlg001.perseus-eng4", "eng",
        [["1.1", "Sing, goddess, the wrath of Achilles"], ["1.2", "the accursed wrath"], ["1.3", "many souls"]]],
       ["urn:cts:greekLit:tlg0012.tlg001.perseus-ita1", "ita",
-       [["1.1", "Cantami, o Diva, del Pelide Achille"], ["1.2", "l'ira funesta"]]]
+       [["1.1", "Cantami, o Diva, del Pelide Achille"], ["1.2", "l'ira funesta"]]],
+      # A work held with no English: the bare switch picks the one counterpart.
+      ["urn:cts:greekLit:tlg0012.tlg002.perseus-grc2", "grc", [["1.1", "ἄνδρα μοι ἔννεπε, μοῦσα, πολύτροπον"]]],
+      ["urn:cts:greekLit:tlg0012.tlg002.perseus-ita1", "ita", [["1.1", "Musa, quell'uom di multiforme ingegno"]]]
     ].freeze
 
     DICTIONARIES = {
@@ -170,6 +173,7 @@ module MCP
         { "urn" => AENEID },
         { "urn" => "#{ILIAD}:1.2", "parallel" => true },
         { "urn" => "#{ILIAD}:1.2", "parallel" => true, "parallel_lang" => "ita" },
+        { "urn" => "urn:cts:greekLit:tlg0012.tlg002.perseus-grc2:1.1", "parallel" => true },
         { "urn" => AENEID, "max_passages" => 2 }
       ].each { |args| assert_law("nabu_show", args, :show_urns) }
     end
@@ -246,6 +250,9 @@ module MCP
       argv << "--json" if tool == "nabu_char"
       out, err, status = run_cli(argv)
       assert_nil status, "#{command} runs (#{err})"
+      if args["parallel"] == true && !args.key?("parallel_lang")
+        assert_match(/ --parallel\z/, command, "no language asked: the bare switch, no language written")
+      end
       expected = record
       if record["command_note"]
         expected = tool_record(tool, args.except(*NOTED_ARGUMENTS.fetch(tool)))

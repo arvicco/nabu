@@ -79,7 +79,8 @@ module MCP
     def test_show_names_the_translation_drawn_and_drops_the_window_beside_it
       payload = { "type" => "parallel", "right" => { "language" => "eng" } }
       line = build("nabu_show", { "urn" => "urn:x:1", "parallel" => true, "context" => 12 }, payload).command
-      assert_equal "nabu show urn:x:1 --parallel eng", line
+      assert_equal "nabu show urn:x:1 --parallel", line,
+                   "no language asked: the command's bare switch picks the same counterpart"
       asked = build("nabu_show", { "urn" => "urn:x:1", "parallel" => true, "parallel_lang" => "ita" }, payload)
       assert_equal "nabu show urn:x:1 --parallel ita", asked.command
       assert_equal "nabu show urn:x:1 --context 12", build("nabu_show", { "urn" => "urn:x:1", "context" => 12 }).command
