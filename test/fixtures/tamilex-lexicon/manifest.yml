@@ -1,0 +1,37 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml.
+#
+# lemmaindex.csv is a documented line-verbatim trim, so adapter_test stays
+# null (a re-run against the full index would false-fail the entry counts).
+# The URLs name the commit, so a byte-diff that DIFFERS on a whole file is
+# drift.
+source: tamilex-lexicon
+adapter_test:
+retrieved: 2026-12-26
+files:
+  - path: lemmaindex.csv
+    url: https://raw.githubusercontent.com/UHH-Tamilex/lexicon/b82813d9a0a1c7e9c29ea33802d05d32bf9a9b08/lemmaindex.csv
+    whole: false
+    trim: >-
+      the header and 81 data lines kept line-byte-verbatim in file order
+      (the line ranges are listed in README.md); 641,616 B -> about 3 KB
+  - path: k/kāṉal.xml
+    url: https://raw.githubusercontent.com/UHH-Tamilex/lexicon/b82813d9a0a1c7e9c29ea33802d05d32bf9a9b08/k/k%C4%81%E1%B9%89al.xml
+    whole: true
+    trim: none
+  - path: m/muṟam.xml
+    url: https://raw.githubusercontent.com/UHH-Tamilex/lexicon/b82813d9a0a1c7e9c29ea33802d05d32bf9a9b08/m/mu%E1%B9%9Fam.xml
+    whole: true
+    trim: none
+  - path: m/maṭalai.xml
+    url: https://raw.githubusercontent.com/UHH-Tamilex/lexicon/b82813d9a0a1c7e9c29ea33802d05d32bf9a9b08/m/ma%E1%B9%ADalai.xml
+    whole: true
+    trim: none
+  - path: _src/article-template.xml
+    url: https://raw.githubusercontent.com/UHH-Tamilex/lexicon/b82813d9a0a1c7e9c29ea33802d05d32bf9a9b08/_src/article-template.xml
+    whole: true
+    trim: none (rejected-grain specimen)
+  - path: new/example.xml
+    url: https://raw.githubusercontent.com/UHH-Tamilex/lexicon/b82813d9a0a1c7e9c29ea33802d05d32bf9a9b08/new/example.xml
+    whole: true
+    trim: none (rejected-grain specimen)

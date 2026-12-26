@@ -195,7 +195,7 @@ The Iranian-language lane, Zoroastrian canon at its heart: the TITUS Avesta (Old
 
 The Sanskrit, Prakrit and Pali lane: GRETIL and SARIT, the DCS treebank, Monier-Williams, the Vedic UD treebank, and SuttaCentral's canon.
 
-**Members** (54): `ambuda`, `ap90`, `bhsd`, `dacon`, `dcs`, `dharma-deccan`, `dharma-mdt`, `dharma-tamil`, `dpd`, `dsbc`, `gra`, `gretil`, `gretil-legacy`, `gretil-lemmas`, `gu-wikisource`, `kannada-texts`, `madurai`, `mahan-kosh`, `mitra-parallel`, `mw`, `nabu-data`, `osbct`, `pali-canon-lemmas`, `paramara`, `polyglotta-tlb`, `prakrit-lexicons`, `prakrit-texts`, `pts-ped`, `pw`, `pwg`, `sarit`, `shabados`, `siddham`, `sii-clean`, `skd`, `suttacentral`, `tamilex`, `te-wikisource`, `tipitaka-lk`, `ud`, `vcp`, `vedaweb`, `vedic-prose-corpus`, `wiktionary-dra-pro`, `wiktionary-dv`, `wiktionary-kn`, `wiktionary-ml`, `wiktionary-pa`, `wiktionary-pi`, `wiktionary-pra`, `wiktionary-sa`, `wiktionary-si`, `wiktionary-ta`, `wiktionary-te`
+**Members** (55): `ambuda`, `ap90`, `bhsd`, `dacon`, `dcs`, `dharma-deccan`, `dharma-mdt`, `dharma-tamil`, `dpd`, `dsbc`, `gra`, `gretil`, `gretil-legacy`, `gretil-lemmas`, `gu-wikisource`, `kannada-texts`, `madurai`, `mahan-kosh`, `mitra-parallel`, `mw`, `nabu-data`, `osbct`, `pali-canon-lemmas`, `paramara`, `polyglotta-tlb`, `prakrit-lexicons`, `prakrit-texts`, `pts-ped`, `pw`, `pwg`, `sarit`, `shabados`, `siddham`, `sii-clean`, `skd`, `suttacentral`, `tamilex`, `tamilex-lexicon`, `te-wikisource`, `tipitaka-lk`, `ud`, `vcp`, `vedaweb`, `vedic-prose-corpus`, `wiktionary-dra-pro`, `wiktionary-dv`, `wiktionary-kn`, `wiktionary-ml`, `wiktionary-pa`, `wiktionary-pi`, `wiktionary-pra`, `wiktionary-sa`, `wiktionary-si`, `wiktionary-ta`, `wiktionary-te`
 
 ### buddhist
 

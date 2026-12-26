@@ -1,0 +1,17 @@
+sources:
+  tamilex-lexicon:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the TAMILEX lexicon is by its own description the project's
+        dictionary of the classical Tamil corpus"}
+    lect: {posture: identity, note: "tam-Latn → ta (the codemap tam row), the code the held
+        tamilex editions carry, so the shelf meets their gold lemmas; the lexicon's quotations
+        are Caṅkam-first (ta:old, Old Tamil) but its lemma index is built over the whole
+        edited corpus, devotional canons included, and carries no per-entry period field, so
+        the bare anchor is the honest claim (the tamilex stance)"}
+    dating: {posture: undatable, note: "a dictionary shelf — the lemma index carries no dates;
+        the years in the articles date the older dictionaries they cite (Fabricius 1779,
+        Winslow 1862, the Madras Tamil Lexicon 1924–1936), never a word"}
+    places: {posture: unplaced, note: "place and person names are entries of their own (p.n.
+        rows: 'of a village', 'of a chieftain'), never a document place"}
+    script: {posture: qualified, note: "romanized (ISO 15919 transliteration, tam-Latn), the
+        transliteration of the editions; never Tamil script"}
