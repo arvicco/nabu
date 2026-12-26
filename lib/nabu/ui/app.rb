@@ -1,0 +1,239 @@
+# frozen_string_literal: true
+
+require "json"
+require "uri"
+
+require_relative "../errors"
+require_relative "../version"
+require_relative "../mcp/http_transport"
+require_relative "../mcp/tools"
+require_relative "launch"
+
+module Nabu
+  module UI
+    # The request handler behind `nabu server` (architecture §9a): the
+    # reader's pages, served from the reader's own machine, and four JSON
+    # endpoints that call the assistants' tool table in the same process.
+    # It answers any object HttpServer hands it (#call(request) →
+    # Response), so the standard-library server the MCP transport runs on
+    # serves it unchanged.
+    #
+    # == What it serves
+    #
+    # - GET / (and /index.html), /app.css, /app.js — the files of PUBLIC_DIR
+    #   by exact name; any other path is 404, and no path is ever joined onto
+    #   the folder, so nothing outside it can be named.
+    # - POST /api/search, /api/show, /api/define, /api/char — a JSON object
+    #   of arguments → the tool's answer, wrapped (#envelope). Only the
+    #   arguments in ENDPOINTS pass; anything else is a 400 naming it, so
+    #   `include_restricted` can never travel from a browser.
+    # - GET /api/about — the running version, the version on disk, the
+    #   bind, the library state the server started on, and the held-out
+    #   licence classes (MCP::Tools::EXCLUDED_LICENSE_CLASSES).
+    #
+    # == What it refuses
+    #
+    # - A Host outside +allowed_hosts+ (loopback names on a loopback bind):
+    #   403 — the DNS-rebinding guard.
+    # - An Origin other than the server's own (loopback name AND its port):
+    #   403, on every bind.
+    # - Every verb but GET and POST: 405. Nothing here writes; the tool
+    #   table opens every store read-only at the engine.
+    #
+    # Every answer carries a Content-Security-Policy of 'self' only, so a
+    # page can fetch nothing from the network.
+    #
+    # Thread safety: HttpServer answers each connection on its own thread;
+    # the tool table was built for one caller at a time, so tool calls run
+    # behind one mutex (the HttpTransport choice).
+    class App
+      Response = MCP::HttpTransport::Response
+
+      PUBLIC_DIR = File.expand_path("public", __dir__)
+      ASSETS = {
+        "/" => ["index.html", "text/html; charset=utf-8"],
+        "/index.html" => ["index.html", "text/html; charset=utf-8"],
+        "/app.css" => ["app.css", "text/css; charset=utf-8"],
+        "/app.js" => ["app.js", "text/javascript; charset=utf-8"]
+      }.freeze
+
+      # const: the reading slice's endpoints and the arguments each passes
+      # to its tool — the reader's filters, never include_restricted.
+      ENDPOINTS = {
+        "search" => ["nabu_search", %w[query lemma lang source from to century limit]],
+        "show" => ["nabu_show", %w[urn parallel parallel_lang max_passages]],
+        "define" => ["nabu_define", %w[lemma lang limit]],
+        "char" => ["nabu_char", %w[query]]
+      }.freeze
+
+      SECURITY_HEADERS = {
+        "Content-Security-Policy" => "default-src 'self'; base-uri 'none'; form-action 'self'; " \
+                                     "frame-ancestors 'none'",
+        "X-Content-Type-Options" => "nosniff",
+        "Referrer-Policy" => "no-referrer",
+        "Cache-Control" => "no-store"
+      }.freeze
+
+      VERSION_FILE = File.expand_path("../version.rb", __dir__)
+
+      # +tools+: anything answering #call(name, arguments) like MCP::Tools.
+      # +allowed_hosts+: Host names admitted (nil = no Host check, an open
+      # bind). +port+: the bound port (the Origin check's own origin).
+      # +started_state+: the library state id when the server started (nil =
+      # the first answer's state sets it).
+      def initialize(tools:, port:, allowed_hosts: MCP::HttpTransport::LOOPBACK_HOSTS, bind: Launch::DEFAULT_HOST,
+                     started_state: nil, version_file: VERSION_FILE)
+        @tools = tools
+        @port = port
+        @allowed_hosts = allowed_hosts&.map(&:downcase)
+        @bind = bind
+        @started_state = started_state
+        @last_state = nil
+        @version_file = version_file
+        @lock = Mutex.new
+      end
+
+      def call(request)
+        return text(403, "forbidden: Host #{request.headers['host'].inspect} is not allowed") unless host_ok?(request)
+        return text(403, "forbidden: Origin #{request.headers['origin']} is not this server") unless origin_ok?(request)
+
+        if request.path.start_with?("/api/")
+          api(request)
+        elsif ASSETS.key?(request.path)
+          request.verb == "GET" ? asset(request.path) : text(405, "method not allowed", "Allow" => "GET")
+        else
+          text(404, "not found")
+        end
+      end
+
+      private
+
+      # -- the pages ---------------------------------------------------------------
+
+      def asset(path)
+        name, type = ASSETS.fetch(path)
+        respond(200, type, File.read(File.join(PUBLIC_DIR, name), encoding: Encoding::UTF_8))
+      end
+
+      # -- the endpoints -------------------------------------------------------------
+
+      def api(request)
+        name = request.path.delete_prefix("/api/")
+        return about(request) if name == "about"
+        return text(404, "not found") unless ENDPOINTS.key?(name)
+        return text(405, "method not allowed: POST a JSON object", "Allow" => "POST") unless request.verb == "POST"
+        return error(415, "Content-Type must be application/json") unless json_content?(request)
+
+        arguments = parse_object(request.body) or return error(400, "the body must be a JSON object")
+        tool, allowed = ENDPOINTS.fetch(name)
+        stranger = arguments.keys - allowed
+        return error(400, "#{name} does not take #{stranger.sort.join(', ')} here") unless stranger.empty?
+
+        json(200, envelope(@lock.synchronize { @tools.call(tool, arguments) }))
+      rescue MCP::Tools::InvalidArguments => e
+        json(200, { ok: false, data: nil, note: e.message, library: library, version: version })
+      end
+
+      def about(request)
+        return text(405, "method not allowed", "Allow" => "GET") unless request.verb == "GET"
+
+        # withheld_classes: the tool layer's held-out licence classes, so a
+        # page lists such a holding as text, never as a link it cannot open.
+        json(200, { version: version, library: library, bind: @bind,
+                    withheld_classes: MCP::Tools::EXCLUDED_LICENSE_CLASSES })
+      end
+
+      # The tool's answer for a page: +data+ is the parsed JSON when the
+      # tool answered JSON, +note+ the text when it answered a corpus state
+      # in words (no corpus, withheld, not found); +ok+ false on a tool
+      # error.
+      def envelope(result)
+        text = Array(result[:content]).map { |part| part[:text] || part["text"] }.join
+        data = parse_json(text)
+        note_state(result)
+        { ok: result[:isError] != true, data: data, note: data.nil? ? text : nil,
+          library: library, version: version }
+      end
+
+      def note_state(result)
+        state = (result[:_meta] || {})["nabu/library_state"]
+        return unless state
+
+        @lock.synchronize do
+          @last_state = state
+          @started_state ||= state["id"]
+        end
+      end
+
+      def library
+        current = @last_state || {}
+        { state: current["id"], recorded: current["recorded"], started: @started_state,
+          changed: !@started_state.nil? && !current["id"].nil? && current["id"] != @started_state }
+      end
+
+      # The running version, and the version of the program now on disk —
+      # a long-running server keeps the code it started with.
+      def version
+        on_disk = File.read(@version_file)[/VERSION\s*=\s*"([^"]+)"/, 1]
+        { running: Nabu::VERSION, on_disk: on_disk, stale: !on_disk.nil? && on_disk != Nabu::VERSION }
+      rescue SystemCallError
+        { running: Nabu::VERSION, on_disk: nil, stale: false }
+      end
+
+      # -- the guards --------------------------------------------------------------
+
+      def host_ok?(request)
+        return true if @allowed_hosts.nil?
+
+        host = request.headers["host"].to_s.strip.downcase
+        name = host.start_with?("[") ? host[/\A\[[^\]]*\]/].to_s : host.split(":", 2).first.to_s
+        @allowed_hosts.include?(name)
+      end
+
+      # Absent passes (a page's own GET, curl); present must be a loopback
+      # name on this server's port.
+      def origin_ok?(request)
+        origin = request.headers["origin"].to_s.strip
+        return true if origin.empty?
+
+        uri = URI.parse(origin)
+        MCP::HttpTransport::LOOPBACK_HOSTS.include?(uri.host.to_s.downcase) && uri.port == @port
+      rescue URI::InvalidURIError
+        false
+      end
+
+      def json_content?(request)
+        request.headers["content-type"].to_s.split(";").first.to_s.strip.casecmp?("application/json")
+      end
+
+      def parse_object(body)
+        value = parse_json(body)
+        value.is_a?(Hash) ? value : nil
+      end
+
+      def parse_json(text)
+        JSON.parse(text.to_s)
+      rescue JSON::ParserError
+        nil
+      end
+
+      # -- responses ---------------------------------------------------------------
+
+      def json(status, payload)
+        respond(status, "application/json; charset=utf-8", JSON.generate(payload))
+      end
+
+      def error(status, message)
+        json(status, { ok: false, error: message })
+      end
+
+      def text(status, message, extra = {})
+        respond(status, "text/plain; charset=utf-8", "#{message}\n", extra)
+      end
+
+      def respond(status, type, body, extra = {})
+        Response.new(status: status, headers: SECURITY_HEADERS.merge("Content-Type" => type).merge(extra), body: body)
+      end
+    end
+  end
+end

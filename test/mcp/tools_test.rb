@@ -3895,6 +3895,38 @@ module MCP
       assert_equal({ "not_attested" => 0, "not_synced" => 0, "total" => 0 }, body.fetch("absent_counts"))
     end
 
+    # The full library's nt hub registers ~375 witnesses, most absent at any
+    # verse: absent_witnesses names only the first few, absent_counts counts
+    # them all, and the note says how to see every one.
+    def crowded_registry
+      ghosts = (1..15).map { |n| "      - document: urn:nabu:proiel:ghost#{n}" }.join("\n")
+      registry = align_registry("nt:\n  witnesses:\n      - document: urn:nabu:proiel:greek-nt\n#{ghosts}\n")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext, alignments: registry)
+      registry
+    end
+
+    def test_align_single_ref_caps_a_long_absent_list
+      seed_aligned_corpus
+      registry = crowded_registry
+      body = payload(align_tools(registry).call("nabu_align", { "ref" => "MARK 2.3" }))
+      cap = Nabu::Query::Align::ABSENT_NAMED
+
+      assert_equal((1..cap).map { |n| "ghost#{n}" }, body.fetch("absent_witnesses").map { |row| row.fetch("label") })
+      assert_equal({ "not_attested" => 0, "not_synced" => 15, "total" => 15 }, body.fetch("absent_counts"))
+      assert body.fetch("absent_truncated")
+      assert_match(/first #{cap} of 15/, body.fetch("note"))
+      assert_match(/long: true/, body.fetch("note"))
+    end
+
+    def test_align_single_ref_long_lists_every_crowded_witness
+      seed_aligned_corpus
+      registry = crowded_registry
+      body = payload(align_tools(registry).call("nabu_align", { "ref" => "MARK 2.3", "long" => true }))
+
+      assert_equal 16, body.fetch("witnesses").size
+      refute body.fetch("absent_truncated")
+    end
+
     def test_align_schema_declares_long_as_an_optional_boolean
       schema = Nabu::MCP::Tools::ALIGN_SCHEMA
       assert_equal({ type: "boolean", default: false }, schema.dig(:properties, :long).slice(:type, :default))

@@ -48,6 +48,9 @@ module Nabu
       # "… and N more" (the tail is context, not the desk's headline).
       SPILLOVER_ITEMS = 5
 
+      # Sources named by the lead's main-holdings line.
+      MAIN_HOLDINGS_ITEMS = 5
+
       # One desk's live language holdings: +list+ is every [code, count]
       # over the desk's public members (holdings descending); +proper+ the
       # codes some NON-multilingual member holds; +packs+ the desk's
@@ -62,9 +65,15 @@ module Nabu
       # degrades that one cell to "nothing held yet", honestly.
       # +module_functions+ (ModuleFunctions): each feature module's
       # declared function phrase, printed in its holdings cell.
+      # +examples_dir+: the hand-written walk-throughs, one include per desk
+      # (site/_includes/desk_examples/<name>.md). The generator only checks
+      # which exist and pulls each in with a Jekyll include; it never
+      # writes them. nil means no walk-throughs.
       def initialize(registry:, fragments_path:, output_dir:, catalog_path:,
-                     fulltext_path: nil, as_of: Date.today, module_functions: ModuleFunctions.new)
+                     fulltext_path: nil, as_of: Date.today, module_functions: ModuleFunctions.new,
+                     examples_dir: nil)
         @registry = registry
+        @examples_dir = examples_dir
         @module_functions = module_functions
         @axes = registry.axes
         @fragments = load_fragments(fragments_path)
@@ -73,6 +82,13 @@ module Nabu
         @catalog_path = catalog_path
         @fulltext_path = fulltext_path
         @as_of = as_of
+      end
+
+      # A source's name for a desk page's lead: the head of its manifest
+      # name, before any dash ("ERAB — Eesti regilaulude andmebaas (…)" →
+      # "ERAB").
+      def self.short_name(name)
+        name.split(/\s+[—–]\s+/, 2).first.strip
       end
 
       # Render and WRITE every page (18 axis pages + the /axis/ index). Returns
@@ -168,13 +184,7 @@ module Nabu
           > #{axis.persona}
 
           #{axis.desc}
-          #{blurb_block(axis)}#{quickstart_pointer}## The shelves
-
-          #{shelves_intro(members)}
-
-          #{shelves_table(members, census)}#{blocked_footnote_block(axis)}
-
-          #{languages_block(axis, language_holdings)}## The desk's instruments
+          #{blurb_block(axis)}#{main_holdings_block(axis, members, census)}#{quickstart_pointer}#{examples_block(axis)}## The desk's instruments
 
           #{instruments_block(axis)}
 
@@ -191,7 +201,13 @@ module Nabu
           nabu search WORD --axis #{axis.name}   # a query scoped to this desk's shelves
           ```
           #{recipes_block(axis)}
-          #{mcp_block(axis)}#{display_block(axis)}---
+          #{mcp_block(axis)}## The shelves
+
+          #{shelves_intro(members)}
+
+          #{shelves_table(members, census)}#{blocked_footnote_block(axis)}
+
+          #{languages_block(axis, language_holdings)}#{display_block(axis)}---
 
           #{footer(axis)}
         PAGE
@@ -296,9 +312,9 @@ module Nabu
       end
 
       def shelves_table(members, census)
-        header = "| Source | Holds | License | Status | Holdings " \
+        header = "| Source | Holds | License | Holdings " \
                  "<span title=\"read live from the catalog\">(as of #{as_of_human})</span> |\n" \
-                 "|---|---|---|---|---|"
+                 "|---|---|---|---|"
         rows = members.map { |slug| shelf_row(slug, census) }
         ([header] + rows).join("\n")
       end
@@ -315,9 +331,58 @@ module Nabu
         entry = @registry[slug]
         holds = holds_label(slug, entry)
         license = entry ? entry.manifest.license_class : "?"
-        status = status_label(entry)
         holdings = entry&.feature_module? ? module_cell(census, slug) : holdings_cell(census, slug)
-        "| `#{slug}` | #{holds} | #{license} | #{status} | #{holdings} |"
+        "| `#{slug}` | #{holds} | #{license} | #{holdings} |"
+      end
+
+      # The desk's main holdings by the sources' own names (the newcomer
+      # review, December 2026: a desk page leads with what it holds, the
+      # table of slugs comes after). A desk's fragment may name them by hand
+      # (`holdings:`, a list of slugs, printed in that order), where size
+      # misleads; otherwise the largest first by passages plus dictionary
+      # entries, documents breaking ties, read live and dated. Feature
+      # modules, empty shelves and multilingual packs (counted whole, so
+      # never a measure of one desk) are left out of the ranking; a
+      # catalog-less checkout leaves the ranked line out rather than guess.
+      def main_holdings_block(axis, members, census)
+        curated = fragment(axis.name)["holdings"]
+        if curated
+          slugs = curated.select { |slug| members.include?(slug) && @registry[slug] }
+          return slugs.empty? ? "" : holdings_line(slugs, dated: false)
+        end
+        return "" if census.nil?
+
+        top = ranked_holdings(members, census).first(MAIN_HOLDINGS_ITEMS)
+        top.empty? ? "" : holdings_line(top, dated: true)
+      end
+
+      def ranked_holdings(members, census)
+        ranked = members.filter_map do |slug|
+          entry = @registry[slug]
+          row = census[slug]
+          next if entry.nil? || entry.feature_module? || @registry.multilingual?(slug) || row.nil?
+
+          size = row.passages + row.entries
+          [slug, [size, row.docs]] if size.positive? || row.docs.positive?
+        end
+        ranked.sort_by { |slug, key| [-key[0], -key[1], slug] }.map(&:first)
+      end
+
+      # One name per source, in order; sources sharing a name (the Perseus
+      # Greek and Latin canons) share one entry.
+      def holdings_line(slugs, dated:)
+        named = slugs.group_by { |slug| self.class.short_name(@registry[slug].manifest.name) }
+        names = named.map { |name, group| "#{name} (#{group.map { |slug| "`#{slug}`" }.join(', ')})" }
+        stamp = dated ? " <span title=\"read live from the catalog\">(largest first, as of #{as_of_human})</span>" : ""
+        "**Main holdings**#{stamp}: #{names.join(' · ')}. The full table of sources is [below](#the-shelves).\n\n"
+      end
+
+      # The desk's walk-throughs, written by hand in one include per desk and
+      # pulled in here so the generator never overwrites them.
+      def examples_block(axis)
+        return "" unless @examples_dir && File.exist?(File.join(@examples_dir, "#{axis.name}.md"))
+
+        "## Examples\n\n{% include desk_examples/#{axis.name}.md %}\n\n"
       end
 
       # The coarse content kind from the adapter (dictionary/passages/local
@@ -341,12 +406,6 @@ module Nabu
         when :source then "source records"
         else "texts"
         end
-      end
-
-      def status_label(entry)
-        return "unknown" unless entry
-
-        entry.wired ? "wired · #{entry.sync_policy}" : "not yet wired"
       end
 
       def holdings_cell(census, slug)
@@ -427,7 +486,7 @@ module Nabu
 
       def instruments_block(axis)
         text = fragment(axis.name)["instruments"]
-        return "No desk-specific instruments curated yet — the generic surfaces above apply." unless text
+        return "No desk-specific instruments curated yet — the generic surfaces below apply." unless text
 
         text.strip
       end

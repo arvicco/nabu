@@ -16,8 +16,12 @@ module Ops
   class AxisPagesGeneratorTest < Minitest::Test
     AS_OF = Date.new(2026, 7, 28)
 
-    def with_generator_env(build_catalog: true)
+    def with_generator_env(build_catalog: true, fragments: nil)
       Dir.mktmpdir("axis-pages-gen") do |root|
+        File.write(File.join(root, "_fragments.yml"), fragments) if fragments
+        examples_dir = File.join(root, "_includes", "desk_examples")
+        FileUtils.mkdir_p(examples_dir)
+        File.write(File.join(examples_dir, "alpha.md"), "### For the Alphaist\n\nA walk-through.\n")
         File.write(File.join(root, "axes.yml"), <<~YAML)
           alpha:
             persona: "The Alphaist — first letters, read whole."
@@ -74,6 +78,7 @@ module Ops
           registry: registry, fragments_path: File.join(root, "_fragments.yml"),
           output_dir: File.join(root, "out"), catalog_path: catalog_path,
           fulltext_path: File.join(root, "fulltext.sqlite3"), as_of: AS_OF,
+          examples_dir: examples_dir,
           module_functions: Nabu::Ops::ModuleFunctions.load(sources_path)
         )
         generator.generate!
@@ -199,9 +204,9 @@ module Ops
                "holdings descending, ties by code, a shared code merging both members — got: #{line}"
         assert_match(/… and 2 more \(`nabu axis alpha` lists all\)/, line)
         refute_includes line, "l11", "codes past the cap elide"
-        # The line sits inside the shelves section, above the instruments.
+        # The line sits inside the shelves section, which closes the page.
         assert_operator page.index("**Languages on this desk**"), :>, page.index("## The shelves")
-        assert_operator page.index("**Languages on this desk**"), :<, page.index("## The desk's instruments")
+        assert_operator page.index("**Languages on this desk**"), :<, page.index("One of the ")
       end
     end
 
@@ -222,8 +227,95 @@ module Ops
         assert_includes tail, "`zho` 5", "spillover stays counted — honest, just not leading"
         refute_includes tail, "l01", "a desk-proper code is never repeated in the tail"
         assert_operator page.index("**Carried in by"), :>, page.index("**Languages on this desk**")
-        assert_operator page.index("**Carried in by"), :<, page.index("## The desk's instruments")
+        assert_operator page.index("**Carried in by"), :<, page.index("One of the ")
       end
+    end
+
+    # The desk page leads with what the field can do (the newcomer review,
+    # December 2026): the desk's walk-throughs (a hand-written include per
+    # desk under site/_includes/desk_examples/, pulled in by the page and
+    # never written by the generator), the instruments and the commands come
+    # first; the table of sources follows.
+    def test_the_page_leads_with_the_desks_examples_then_instruments_then_the_shelves
+      with_generator_env do |out|
+        page = File.read(File.join(out, "alpha.md"))
+        assert_includes page, "## Examples\n\n{% include desk_examples/alpha.md %}\n"
+        order = ["## Examples", "## The desk's instruments", "## Working the alpha desk", "## The shelves"]
+        positions = order.map { |heading| page.index(heading) }
+        refute_includes positions, nil
+        assert_equal positions.sort, positions, "examples, instruments and commands come before the shelves"
+      end
+    end
+
+    def test_a_desk_without_walk_throughs_carries_no_examples_heading
+      with_generator_env do |out|
+        page = File.read(File.join(out, "empty.md"))
+        refute_includes page, "## Examples"
+        refute_includes page, "desk_examples"
+      end
+    end
+
+    # The sources table drops the "wired · manual" status column: every
+    # member listed is wired, and the sync policy is an operator's concern.
+    def test_the_shelves_table_carries_no_status_column
+      with_generator_env do |out|
+        page = File.read(File.join(out, "alpha.md"))
+        header = page.lines.find { |line| line.start_with?("| Source |") }
+        refute_nil header
+        refute_includes header, "Status"
+        assert_equal 4, header.count("|") - 1, "Source, Holds, License, Holdings"
+        refute_includes page, "wired · "
+        row = page.lines.find { |line| line.start_with?("| `pack` |") }
+        assert_equal 4, row.count("|") - 1
+      end
+    end
+
+    # The lead names the desk's main holdings, largest first, by the
+    # source's own name, dated like every live count; a catalog-less
+    # checkout leaves the line out rather than guess.
+    def test_the_lead_names_the_main_holdings_by_name
+      with_generator_env do |out|
+        page = File.read(File.join(out, "alpha.md"))
+        line = page[/^\*\*Main holdings\*\* (.+)$/, 1]
+        refute_nil line, "the alpha lead carries the main-holdings line"
+        assert_operator page.index("**Main holdings**"), :<, page.index("## "), "it stands in the lead"
+        assert_includes line, "as of 28 July 2026"
+        assert_includes line, "Conformance Test Adapter (`pack`)"
+        refute_includes line, "`poly`", "a multilingual pack is counted whole, so it never ranks as a desk's holding"
+        refute_includes line, "`signs`", "a feature module is machinery, not a holding"
+        refute_includes line, "`hollow`", "an empty shelf is not a main holding"
+      end
+    end
+
+    def test_the_main_holdings_line_is_left_out_without_a_catalog
+      with_generator_env(build_catalog: false) do |out|
+        refute_includes File.read(File.join(out, "alpha.md")), "**Main holdings**"
+      end
+    end
+
+    # Where size misleads (a desk whose largest shelves are uncorrected
+    # machine-read print), the desk's fragment names its main holdings by
+    # hand; the curated list is printed in its own order, undated.
+    def test_a_curated_holdings_list_overrides_the_size_ranking
+      with_generator_env(fragments: "empty:\n  holdings: [bare]\n") do |out|
+        line = File.read(File.join(out, "empty.md"))[/^\*\*Main holdings\*\*(.+)$/, 1]
+        refute_nil line
+        assert_equal ": Conformance Test Adapter (`bare`). The full table of sources is [below](#the-shelves).", line
+      end
+    end
+
+    def test_sources_sharing_a_name_share_one_holdings_entry
+      with_generator_env(fragments: "alpha:\n  holdings: [pack, hollow]\n") do |out|
+        line = File.read(File.join(out, "alpha.md"))[/^\*\*Main holdings\*\*(.+)$/, 1]
+        assert_includes line, ": Conformance Test Adapter (`pack`, `hollow`)."
+      end
+    end
+
+    # A long manifest name keeps only the part before its dash: the lead
+    # names the holding, the table below carries the detail.
+    def test_a_holding_is_named_by_the_head_of_its_manifest_name
+      assert_equal "ERAB", Nabu::Ops::AxisPages.short_name("ERAB — Eesti regilaulude andmebaas (the database)")
+      assert_equal "GLAUx", Nabu::Ops::AxisPages.short_name("GLAUx")
     end
 
     def test_a_desk_without_packs_carries_no_spillover_tail

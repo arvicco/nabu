@@ -109,6 +109,52 @@ class AcquisitionProbeTest < Minitest::Test
     assert_match(/one → HTTP 200 after 1 redirect\(s\)/, lines.first)
   end
 
+  # A slow archive (a web-archive capture that answers a redirect after
+  # ~10 s, then the capture after ~22 s more) outlasts the default
+  # per-request timeout: a row may carry its own `timeout:` in seconds,
+  # applied to every request of that row, redirect hops included.
+  FakeRequest = Struct.new(:options)
+  FakeResponse = Struct.new(:status, :headers, :body)
+
+  class FakeHttp
+    attr_reader :timeouts
+
+    def initialize(answers)
+      @answers = answers
+      @timeouts = []
+    end
+
+    def head(url)
+      request = FakeRequest.new(Faraday::RequestOptions.new)
+      yield request if block_given?
+      @timeouts << [url, request.options.timeout, request.options.open_timeout]
+      @answers.fetch(url)
+    end
+  end
+
+  def test_a_row_timeout_applies_to_every_request_of_that_row
+    loaded = rows(<<~YAML)
+      - {name: archive, url: "https://archive.example/a", expect: 200, timeout: 45}
+      - {name: plain, url: "https://plain.example/", expect: 200}
+    YAML
+    assert_equal [45, nil], loaded.map(&:timeout)
+    http = FakeHttp.new(
+      "https://archive.example/a" => FakeResponse.new(302, { "location" => "/b" }, nil),
+      "https://archive.example/b" => FakeResponse.new(200, {}, nil),
+      "https://plain.example/" => FakeResponse.new(200, {}, nil)
+    )
+    results = AP.new(rows: loaded, http: http, out: StringIO.new).run
+    assert_equal [true, true], results.map(&:ok?)
+    assert_equal [["https://archive.example/a", 45, 45], ["https://archive.example/b", 45, 45],
+                  ["https://plain.example/", nil, nil]], http.timeouts,
+                 "the row's timeout rides each hop; a row without one keeps the client default"
+  end
+
+  def test_a_malformed_row_timeout_is_refused
+    assert_raises(AP::Invalid) { rows(%(- {name: x, url: "https://x.example/", timeout: soon}\n)) }
+    assert_raises(AP::Invalid) { rows(%(- {name: x, url: "https://x.example/", timeout: 0}\n)) }
+  end
+
   # The catalog's liveness shape (migration 001): withdrawn flags on BOTH
   # documents and passages. The fulltext indexer indexes a passage only
   # when neither it nor its document is withdrawn. Seeds one live document

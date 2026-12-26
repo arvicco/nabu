@@ -60,13 +60,18 @@ module Nabu
       # through the gazetteer dump, nil whenever anything is missing.
       # +author+: the document's author facet value(s), " · "-joined — nil
       # when the document names none (the card then prints no line).
+      # +license+: the source's own licence wording (what `nabu cite`
+      # prints), nil when the source records none or when the document's
+      # class is overridden away from the source's (the wording names the
+      # source's class, not the override). +upstream_url+: the source's
+      # upstream address, nil when unrecorded.
       PassageResult = Data.define(
         :urn, :language, :sequence, :revision, :withdrawn, :text,
         :document_urn, :document_title, :source_slug, :license_class, :provenance, :timeline,
-        :annotations, :credit, :meter, :findspot, :lect, :lect_basis, :author
+        :annotations, :credit, :meter, :findspot, :lect, :lect_basis, :author, :license, :upstream_url
       ) do
         def initialize(timeline: nil, annotations: {}, credit: nil, meter: nil, findspot: nil,
-                       lect: nil, lect_basis: nil, author: nil, **)
+                       lect: nil, lect_basis: nil, author: nil, license: nil, upstream_url: nil, **)
           super
         end
       end
@@ -135,7 +140,7 @@ module Nabu
       DocumentResult = Data.define(
         :urn, :title, :language, :source_slug, :license_class,
         :revision, :withdrawn, :retired_upstream, :passages, :timeline, :facets, :credit, :findspot,
-        :artifact, :withdrawn_reason, :withdrawn_at, :spelling
+        :artifact, :withdrawn_reason, :withdrawn_at, :spelling, :license, :upstream_url
       ) do
         # withdrawn_reason/withdrawn_at (P93-2): WHY and WHEN a
         # withdrawn document left — nil on live rows, on pre-P93
@@ -143,8 +148,10 @@ module Nabu
         # migration 030.
         # spelling: which layer of the text is held when it is not the
         # document's own spelling (SPELLING_NOTES), else nil.
+        # license/upstream_url: as on PassageResult.
         def initialize(timeline: nil, facets: [], credit: nil, findspot: nil, artifact: nil,
-                       withdrawn_reason: nil, withdrawn_at: nil, spelling: nil, **)
+                       withdrawn_reason: nil, withdrawn_at: nil, spelling: nil, license: nil,
+                       upstream_url: nil, **)
           super
         end
       end
@@ -155,9 +162,11 @@ module Nabu
       # passage_label reuse (it reads +urn+ + +passages+) works unchanged.
       RangeResult = Data.define(
         :urn, :title, :language, :source_slug, :license_class, :revision,
-        :withdrawn, :retired_upstream, :passages, :total, :start_urn, :end_urn, :timeline, :credit
+        :withdrawn, :retired_upstream, :passages, :total, :start_urn, :end_urn, :timeline, :credit,
+        :author, :license, :upstream_url
       ) do
-        def initialize(timeline: nil, credit: nil, **) = super
+        # author/license/upstream_url: as on PassageResult.
+        def initialize(timeline: nil, credit: nil, author: nil, license: nil, upstream_url: nil, **) = super
       end
 
       # +pleiades+ (P44-2): nil (default — note_shelf callers stay
@@ -181,6 +190,21 @@ module Nabu
         @pleiades = pleiades
         @tibetan_words = tibetan_words
         @scan_anchors = scan_anchors
+      end
+
+      # The author line for many passages at once (a search page): passage
+      # urn => the document's author facet value(s), " · "-joined in
+      # facet-row order (#author_for's rendering). A passage whose document
+      # names no author is absent. One read over the page's urns.
+      def self.authors_by_passage_urn(catalog, urns)
+        return {} if urns.empty? || !catalog.table_exists?(:document_facets)
+
+        rows = catalog[:passages].join(:document_facets, document_id: Sequel[:passages][:document_id])
+                                 .where(Sequel[:passages][:urn] => urns.uniq,
+                                        Sequel[:document_facets][:facet] => "author")
+                                 .order(Sequel[:document_facets][:id])
+                                 .select_map([Sequel[:passages][:urn], Sequel[:document_facets][:value]])
+        rows.group_by(&:first).transform_values { |pairs| pairs.map(&:last).uniq.join(" · ") }
       end
 
       # Resolve +urn+ to a PassageResult, a DocumentResult, a RangeResult, or
@@ -324,7 +348,8 @@ module Nabu
           retired_upstream: truthy?(header.fetch(:retired_upstream)),
           passages: rows.map { |row| passage_line(row) }, total: total,
           start_urn: rows.first.fetch(:urn), end_urn: rows.last.fetch(:urn),
-          timeline: timeline_for(header.fetch(:id)), credit: header.fetch(:credit)
+          timeline: timeline_for(header.fetch(:id)), credit: header.fetch(:credit),
+          **record_fields(header, header.fetch(:id))
         )
       end
 
@@ -350,7 +375,8 @@ module Nabu
           retired_upstream: truthy?(header.fetch(:retired_upstream)),
           passages: slice_passages(slice), total: slice.total,
           start_urn: slice.start_urn, end_urn: slice.end_urn,
-          timeline: timeline_for(slice.document_id), credit: header.fetch(:credit)
+          timeline: timeline_for(slice.document_id), credit: header.fetch(:credit),
+          **record_fields(header, slice.document_id)
         )
       end
 
@@ -401,6 +427,7 @@ module Nabu
           meter: meter_for(row.fetch(:passage_id)),
           findspot: findspot_for(row),
           author: author_for(row.fetch(:document_id)),
+          license: license_wording(row), upstream_url: row[:upstream_url],
           **lect_fields(row.fetch(:document_id))
         )
       end
@@ -441,8 +468,25 @@ module Nabu
           facets: facets_for(row.fetch(:document_id)), credit: row.fetch(:credit),
           findspot: findspot_for(row),
           artifact: artifact_for(row.fetch(:document_id), row[:document_metadata_json]),
-          spelling: spelling_for(row[:document_metadata_json])
+          spelling: spelling_for(row[:document_metadata_json]),
+          license: license_wording(row), upstream_url: row[:upstream_url]
         )
+      end
+
+      # The record facts a range card shares with the document card: the
+      # author, the licence wording, the upstream address.
+      def record_fields(header, document_id)
+        { author: author_for(document_id), license: license_wording(header), upstream_url: header[:upstream_url] }
+      end
+
+      # The source's licence wording, stripped — nil when blank, or when
+      # the document's effective class is not the source's own (a
+      # per-document override is not under the source's wording).
+      def license_wording(row)
+        wording = row[:source_license].to_s.strip
+        return nil if wording.empty? || row[:license_class] != row[:source_license_class]
+
+        wording
       end
 
       # The held text's layer, named on the card when it is not the
@@ -687,8 +731,17 @@ module Nabu
           Sequel[:documents][:metadata_json].as(:document_metadata_json),
           Sequel[:sources][:slug].as(:source_slug),
           license_expr.as(:license_class),
-          Sequel[:sources][:credit].as(:credit)
+          Sequel[:sources][:credit].as(:credit),
+          *source_record_columns
         ]
+      end
+
+      # The source's licence wording and class (the class only to tell an
+      # override apart) and its upstream address.
+      def source_record_columns
+        [Sequel[:sources][:license].as(:source_license),
+         Sequel[:sources][:license_class].as(:source_license_class),
+         Sequel[:sources][:upstream_url].as(:upstream_url)]
       end
 
       def document_columns
@@ -705,7 +758,8 @@ module Nabu
           Sequel[:documents][:metadata_json].as(:document_metadata_json),
           Sequel[:sources][:slug].as(:source_slug),
           license_expr.as(:license_class),
-          Sequel[:sources][:credit].as(:credit)
+          Sequel[:sources][:credit].as(:credit),
+          *source_record_columns
         ]
       end
 

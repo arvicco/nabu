@@ -3,6 +3,8 @@
 require "json"
 require "tmpdir"
 
+require_relative "paced_crawl_unserved_law"
+
 # Shared conformance suite for paced-crawl lanes (architecture §19). Every
 # lane built on Nabu::PacedCrawl includes this module into its test — the
 # engine's own test drives it with an in-memory fake; an adapter drives it
@@ -16,11 +18,13 @@ require "tmpdir"
 #       slice budget is +slice+, with no pacing delay and no backoff. Called
 #       several times on the same +dir+ (a resumed crawl is a new engine
 #       over the same disk). +script+ is the upstream: ->(id) answering one
-#       of :ok / :denied / :empty / :timeout / :fatal, which the factory
-#       translates into its own transport — :ok a servable payload the lane
-#       stores, :denied an HTTP 403 "This PID is not allowed", :empty an
-#       empty-but-valid payload, :timeout a transport timeout, :fatal a
-#       non-terminal failure (HTTP 500) that must abort the slice.
+#       of :ok / :denied / :empty / :timeout / :unserved / :fatal, which the
+#       factory translates into its own transport — :ok a servable payload
+#       the lane stores, :denied an HTTP 403 "This PID is not allowed",
+#       :empty an empty-but-valid payload, :timeout a transport timeout,
+#       :unserved an HTTP 500 on that one id (THE UNSERVED LAW,
+#       PacedCrawlUnservedLaw, included here), :fatal a failure that is no
+#       answer about the id (a reset connection) and must abort the slice.
 #   paced_crawl_hold!(dir, id) -> place +id+'s payload as already held.
 #
 # Pins (one test method each): held never re-fetched; the one budget —
@@ -42,6 +46,8 @@ require "tmpdir"
 # outage_run with nothing ledgered from the run, a kill mid-stage losing
 # only the staged items.
 module PacedCrawlConformance
+  include PacedCrawlUnservedLaw
+
   PC_IDS = (101..112).map(&:to_s).freeze
   PC_REFUSAL_BODY = "This PID is not allowed"
 
@@ -67,6 +73,14 @@ module PacedCrawlConformance
     asked, script = pc_upstream(answers, default: default)
     [paced_crawl_engine(dir: dir, ids: ids, slice: slice, script: script), asked]
   end
+
+  # A lane whose upstream gives no empty verdict — every 200 without its
+  # text is an id not served (THE UNSERVED LAW), never ledgered empty for
+  # good — answers false, and the suite asks a refusal where it would ask
+  # an empty answer.
+  def paced_crawl_empty_answer? = true
+
+  def pc_empty = paced_crawl_empty_answer? ? :empty : :denied
 
   def pc_ledger_on_disk(engine) = JSON.parse(File.read(engine.ledger_path))
 
@@ -99,12 +113,13 @@ module PacedCrawlConformance
 
   def test_paced_crawl_every_asked_id_spends_one_unit_of_the_one_budget
     Dir.mktmpdir do |dir|
-      engine, asked = pc_engine(dir, slice: 3, answers: { "101" => :denied, "103" => :empty })
+      engine, asked = pc_engine(dir, slice: 3, answers: { "101" => :denied, "103" => pc_empty })
       report = engine.slice!
       assert_equal %w[101 102 103], asked, "refusals burn the budget exactly like yields"
       assert_equal [3, 1], [report.attempted, report.ok]
-      assert_equal 1, report.refused.fetch(pc_class(engine, :denied))
-      assert_equal 1, report.refused.fetch(pc_class(engine, :empty))
+      expected = Hash.new(0)
+      [:denied, pc_empty].each { |status| expected[pc_class(engine, status)] += 1 }
+      expected.each { |klass, count| assert_equal count, report.refused.fetch(klass) }
       assert_equal ["101", "104", 3], report.frontier.values_at(:before, :after, :moved)
       assert_equal 3, report.requests, "a yielding slice spends no probe"
       refute_predicate report, :zero_yield?
@@ -113,13 +128,17 @@ module PacedCrawlConformance
 
   def test_paced_crawl_ledgered_ids_are_never_retried
     Dir.mktmpdir do |dir|
-      engine, asked = pc_engine(dir, slice: 4, answers: { "101" => :denied, "102" => :empty, "103" => :timeout })
+      engine, asked = pc_engine(dir, slice: 4, answers: { "101" => :denied, "102" => pc_empty, "103" => :timeout })
       report = engine.slice!
       attempts = engine.spec.timeout_attempts
       assert_equal attempts, asked.count("103"), "a timeout is retried timeout_attempts times, then ledgered"
       assert_equal ["103"], report.stuck
-      assert_equal ["101"], pc_ledgered_on_disk(engine, :denied)
-      assert_equal ["102"], pc_ledgered_on_disk(engine, :empty)
+      if pc_empty == :empty
+        assert_equal ["101"], pc_ledgered_on_disk(engine, :denied)
+        assert_equal ["102"], pc_ledgered_on_disk(engine, :empty)
+      else
+        assert_equal %w[101 102], pc_ledgered_on_disk(engine, :denied)
+      end
       assert_equal ["103"], pc_ledgered_on_disk(engine, :timeout)
 
       resumed, asked_again = pc_engine(dir, slice: 4)

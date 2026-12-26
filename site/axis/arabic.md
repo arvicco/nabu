@@ -15,34 +15,13 @@ made **Classical Arabic the largest language on the shelves — 33.3
 million passages** — with the Persian lane (`fas`) riding the same
 corpus. Holdings below are read live.
 
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: OpenITI (`openiti`) · Princeton Geniza Project (`pgp-geniza`) · The Arabic Lexicon (Hawramani) (`hawramani-lexicon`) · Glossarium Græco-Arabicum (BBAW) (`glossga`) · Lane's Arabic-English Lexicon (Perseus digitization, Alpheios edition) (`lane-lexicon`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
-## The shelves
+## Examples
 
-A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `althurayya` | feature module | attribution | wired · manual | gazetteer of the early Islamic world — the Arabic place lane |
-| `corpus-coranicum` | texts | attribution | wired · manual | 114 docs / 6,236 passages |
-| `corpus-coranicum-manuscripts` | texts | attribution | wired · manual | 193 docs / 32,182 passages |
-| `corpus-coranicum-variants` | texts | attribution | wired · manual | 753 docs / 22,658 passages |
-| `diccas` | texts | nc | wired · manual | 10 docs / 879 passages |
-| `glossga` | dictionary | attribution | wired · manual | 82,033 entries |
-| `hawramani-lexicon` | dictionary | open | wired · manual | 135,950 entries |
-| `kitab` | feature module | nc | wired · manual | text-reuse alignments over the OpenITI Arabic library |
-| `kitab-reuse` | feature module | nc | wired · manual | pairwise text-reuse statistics over the OpenITI Arabic library |
-| `lane-lexicon` | dictionary | attribution | wired · manual | 48,795 entries |
-| `makhzan` | texts | nc | wired · manual | 30 docs / 3,762 passages |
-| `ociana` | inscriptions | research_private | wired · frozen | 36,794 docs / 36,794 passages |
-| `openiti` | texts | nc | wired · manual | 9,079 docs / 34,631,499 passages |
-| `ottoman-ocr` | texts | nc | wired · manual | 59 docs / 7,470 passages |
-| `pgp-geniza` | texts | nc | wired · manual | 9,848 docs / 303,860 passages |
-| `quranic-corpus` | texts | research_private | wired · manual | 114 docs / 6,236 passages |
-| `tanzil` | texts | attribution | wired · manual | 114 docs / 6,236 passages |
-| `wiktionary-ar` | dictionary | attribution | wired · manual | 36,974 entries |
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `ara` 231,870 · `grc` 82,056 · `xna` 36,758 · `jrb` 4,068 · `heb` 2,178 · `en` 1,396 · `und` 898 · `ara-Latn` 867 · `fas` 351 · `arc` 283 … and 10 more (`nabu axis arabic` lists all).
+{% include desk_examples/arabic.md %}
 
 ## The desk's instruments
 
@@ -99,6 +78,33 @@ nabu search --from 1300 --to 1400 --axis arabic  # term-less browse of the 14th-
 With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, this desk answers conversational research questions. Each example ran live against this library:
 
 - **“Who reused this passage of Ibn Sīnā's Šifāʾ?”** → `nabu_links urn:nabu:openiti:0428IbnSina.ShifaAfcalWaInficalat.ALCorpus00001-ara2:1.223.4` — kind="reuse" edges from the KITAB pairwise data: the passage reappears in Faḫr al-Dīn al-Rāzī's Mulaḫḫaṣ (two centuries later) with character/word offsets riding the edge detail — upstream- computed alignments, distinct from nabu's own intertext detection.
+
+## The shelves
+
+A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|
+| `althurayya` | feature module | attribution | gazetteer of the early Islamic world — the Arabic place lane |
+| `corpus-coranicum` | texts | attribution | 114 docs / 6,236 passages |
+| `corpus-coranicum-manuscripts` | texts | attribution | 193 docs / 32,182 passages |
+| `corpus-coranicum-variants` | texts | attribution | 753 docs / 22,658 passages |
+| `diccas` | texts | nc | 10 docs / 879 passages |
+| `glossga` | dictionary | attribution | 82,033 entries |
+| `hawramani-lexicon` | dictionary | open | 135,950 entries |
+| `kitab` | feature module | nc | text-reuse alignments over the OpenITI Arabic library |
+| `kitab-reuse` | feature module | nc | pairwise text-reuse statistics over the OpenITI Arabic library |
+| `lane-lexicon` | dictionary | attribution | 48,795 entries |
+| `makhzan` | texts | nc | 30 docs / 3,762 passages |
+| `ociana` | inscriptions | research_private | 36,794 docs / 36,794 passages |
+| `openiti` | texts | nc | 9,079 docs / 34,631,499 passages |
+| `ottoman-ocr` | texts | nc | 59 docs / 7,470 passages |
+| `pgp-geniza` | texts | nc | 9,848 docs / 303,860 passages |
+| `quranic-corpus` | texts | research_private | 114 docs / 6,236 passages |
+| `tanzil` | texts | attribution | 114 docs / 6,236 passages |
+| `wiktionary-ar` | dictionary | attribution | 36,974 entries |
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `ara` 231,870 · `grc` 82,056 · `xna` 36,758 · `jrb` 4,068 · `heb` 2,178 · `en` 1,396 · `und` 898 · `ara-Latn` 867 · `fas` 351 · `arc` 283 … and 10 more (`nabu axis arabic` lists all).
 
 ## Terminal setup
 

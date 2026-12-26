@@ -1,0 +1,368 @@
+# frozen_string_literal: true
+
+require "test_helper"
+require "json"
+
+module UI
+  # Nabu::UI::App — the request handler behind `nabu server`: the pages,
+  # the four JSON endpoints over the assistants' tool table, and the
+  # guards (Host, Origin, path escape, argument allowlist, read-only
+  # verbs). Driven with plain Request values, as HttpServer hands them
+  # over; the endpoint tests run the REAL tool table over an in-memory
+  # catalog and fulltext index.
+  class AppTest < Minitest::Test
+    include StoreTestDB
+
+    Request = Nabu::MCP::HttpTransport::Request
+
+    # A tool table that records every call and answers a canned result.
+    class RecordingTools
+      attr_reader :calls
+
+      def initialize(result = nil)
+        @calls = []
+        @result = result || { content: [{ type: "text", text: JSON.generate({ "ok" => 1 }) }], isError: false }
+      end
+
+      def call(name, arguments)
+        @calls << [name, arguments]
+        @result
+      end
+    end
+
+    def setup
+      @catalog = store_test_db
+      @fulltext = Nabu::Store.connect_fulltext("sqlite::memory:")
+    end
+
+    def teardown
+      @fulltext.disconnect
+    end
+
+    def app(tools: RecordingTools.new, **)
+      Nabu::UI::App.new(tools: tools, port: 8790, **)
+    end
+
+    def get(path, host: "127.0.0.1:8790", headers: {})
+      Request.new(verb: "GET", path: path, headers: { "host" => host }.merge(headers), body: "")
+    end
+
+    def post(path, payload, host: "127.0.0.1:8790", headers: {})
+      body = payload.is_a?(String) ? payload : JSON.generate(payload)
+      Request.new(verb: "POST", path: path, body: body,
+                  headers: { "host" => host, "content-type" => "application/json" }.merge(headers))
+    end
+
+    def json_body(response)
+      JSON.parse(response.body)
+    end
+
+    # -- the pages -------------------------------------------------------------
+
+    def test_root_serves_the_page_titled_nabu_server
+      response = app.call(get("/"))
+
+      assert_equal 200, response.status
+      assert_match %r{\Atext/html}, response.headers["Content-Type"]
+      assert_includes response.body, "<title>Nabu Server</title>"
+    end
+
+    def test_the_stylesheet_and_the_script_are_served_with_their_types
+      assert_match %r{\Atext/css}, app.call(get("/app.css")).headers["Content-Type"]
+      assert_match %r{\Atext/javascript}, app.call(get("/app.js")).headers["Content-Type"]
+    end
+
+    def test_every_answer_forbids_fetching_from_elsewhere
+      %w[/ /app.js /nowhere].each do |path|
+        csp = app.call(get(path)).headers["Content-Security-Policy"]
+        assert_equal "default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'", csp, path
+      end
+      assert_equal "nosniff", app.call(get("/")).headers["X-Content-Type-Options"]
+    end
+
+    def test_unknown_paths_are_not_found
+      assert_equal 404, app.call(get("/admin")).status
+      assert_equal 404, app.call(post("/api/sync", {})).status
+      assert_equal 404, app.call(post("/api/status", {})).status, "only the four reading endpoints exist"
+    end
+
+    def test_a_path_that_leaves_the_asset_folder_is_refused
+      ["/../app.rb", "/%2e%2e/app.rb", "/..%2fapp.rb", "/public/../app.rb", "//etc/passwd"].each do |path|
+        response = app.call(get(path))
+        assert_includes [403, 404], response.status, path
+        refute_includes response.body, "frozen_string_literal", path
+      end
+    end
+
+    # -- the guards ------------------------------------------------------------
+
+    def test_a_foreign_host_header_is_refused
+      %w[evil.example evil.example:8790].each do |host|
+        assert_equal 403, app.call(get("/", host: host)).status, host
+      end
+      assert_equal 403, app.call(Request.new(verb: "GET", path: "/", headers: {}, body: "")).status,
+                   "a request without Host is refused too"
+      assert_equal 200, app.call(get("/", host: "localhost:8790")).status
+      assert_equal 200, app.call(get("/", host: "[::1]:8790")).status
+    end
+
+    def test_a_foreign_origin_is_refused_and_the_own_origin_passes
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      refused = server.call(post("/api/search", { "query" => "x" }, headers: { "origin" => "https://evil.example" }))
+      assert_equal 403, refused.status
+      other_port = server.call(post("/api/search", { "query" => "x" },
+                                    headers: { "origin" => "http://127.0.0.1:9999" }))
+      assert_equal 403, other_port.status, "another local server's page is another origin"
+      assert_empty tools.calls
+
+      ok = server.call(post("/api/search", { "query" => "x" }, headers: { "origin" => "http://localhost:8790" }))
+      assert_equal 200, ok.status
+    end
+
+    def test_an_open_bind_skips_the_host_check_but_keeps_the_origin_check
+      server = app(allowed_hosts: nil)
+      assert_equal 200, server.call(get("/", host: "192.168.1.5:8790")).status
+      assert_equal 403, server.call(post("/api/search", { "query" => "x" },
+                                         headers: { "origin" => "https://evil.example" })).status
+    end
+
+    def test_only_get_and_post_are_answered
+      %w[PUT DELETE PATCH].each do |verb|
+        response = app.call(Request.new(verb: verb, path: "/api/search", headers: { "host" => "localhost" }, body: ""))
+        assert_equal 405, response.status, verb
+      end
+      assert_equal 405, app.call(get("/api/search")).status, "the endpoints take POST"
+      assert_equal 405, app.call(post("/", {})).status, "the pages take GET"
+    end
+
+    def test_include_restricted_is_never_forwarded
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      %w[search show define char].each do |endpoint|
+        response = server.call(post("/api/#{endpoint}", { "query" => "x", "include_restricted" => true }))
+        assert_equal 400, response.status, endpoint
+        assert_match(/include_restricted/, json_body(response).fetch("error"))
+      end
+      assert_empty tools.calls, "a refused request never reaches the tool table"
+    end
+
+    def test_arguments_outside_the_allowlist_are_refused
+      tools = RecordingTools.new
+      response = app(tools: tools).call(post("/api/search", { "query" => "x", "similar_to" => "urn:x" }))
+      assert_equal 400, response.status
+      assert_match(/similar_to/, json_body(response).fetch("error"))
+      assert_empty tools.calls
+    end
+
+    def test_a_body_that_is_not_a_json_object_is_refused
+      assert_equal 400, app.call(post("/api/search", "not json")).status
+      assert_equal 400, app.call(post("/api/search", "[1,2]")).status
+      wrong_type = Request.new(verb: "POST", path: "/api/search", body: "{}",
+                               headers: { "host" => "localhost", "content-type" => "text/plain" })
+      assert_equal 415, app.call(wrong_type).status
+    end
+
+    def test_each_endpoint_calls_its_tool_with_the_allowed_arguments
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      server.call(post("/api/search", { "query" => "μῆνιν", "lang" => "grc", "limit" => 20 }))
+      server.call(post("/api/show", { "urn" => "urn:x:1", "parallel" => true }))
+      server.call(post("/api/define", { "lemma" => "λόγος", "lang" => "grc" }))
+      server.call(post("/api/char", { "query" => "𓋹" }))
+
+      assert_equal [
+        ["nabu_search", { "query" => "μῆνιν", "lang" => "grc", "limit" => 20 }],
+        ["nabu_show", { "urn" => "urn:x:1", "parallel" => true }],
+        ["nabu_define", { "lemma" => "λόγος", "lang" => "grc" }],
+        ["nabu_char", { "query" => "𓋹" }]
+      ], tools.calls
+    end
+
+    def test_a_tool_argument_error_is_a_note_not_a_crash
+      tools = Object.new
+      def tools.call(*) = raise(Nabu::MCP::Tools::InvalidArguments, "nabu_show needs a urn")
+
+      response = app(tools: tools).call(post("/api/show", {}))
+      assert_equal 200, response.status
+      body = json_body(response)
+      refute body.fetch("ok")
+      assert_equal "nabu_show needs a urn", body.fetch("note")
+    end
+
+    # -- version and library state ---------------------------------------------
+
+    def test_about_reports_the_version_and_the_bind
+      body = json_body(app(bind: "127.0.0.1").call(get("/api/about")))
+      assert_equal Nabu::VERSION, body.dig("version", "running")
+      assert_equal "127.0.0.1", body.fetch("bind")
+      assert_equal false, body.dig("version", "stale")
+    end
+
+    def test_about_names_the_held_out_licence_classes_from_the_tool_layer
+      body = json_body(app.call(get("/api/about")))
+      assert_equal Nabu::MCP::Tools::EXCLUDED_LICENSE_CLASSES, body.fetch("withheld_classes")
+    end
+
+    def test_a_newer_program_on_disk_is_said
+      Dir.mktmpdir do |dir|
+        path = File.join(dir, "version.rb")
+        File.write(path, "module Nabu\n  VERSION = \"99.0.0\"\nend\n")
+        body = json_body(app(version_file: path).call(get("/api/about")))
+        assert_equal "99.0.0", body.dig("version", "on_disk")
+        assert body.dig("version", "stale")
+      end
+    end
+
+    def test_the_library_changing_under_the_server_is_said
+      states = %w[aaaa aaaa bbbb]
+      meta = ->(id) { { "nabu/library_state" => { "id" => id, "recorded" => "2026-12-22" } } }
+      tools = Object.new
+      tools.define_singleton_method(:call) do |*|
+        { content: [{ type: "text", text: "{}" }], isError: false, _meta: meta.call(states.shift) }
+      end
+      server = app(tools: tools, started_state: "aaaa")
+
+      first = json_body(server.call(post("/api/search", { "query" => "x" })))
+      assert_equal({ "state" => "aaaa", "recorded" => "2026-12-22", "started" => "aaaa", "changed" => false },
+                   first.fetch("library"))
+      server.call(post("/api/search", { "query" => "x" }))
+      third = json_body(server.call(post("/api/search", { "query" => "x" })))
+      assert_equal "bbbb", third.dig("library", "state")
+      assert third.dig("library", "changed"), "the page is told the library changed since the server started"
+      assert json_body(server.call(get("/api/about"))).dig("library", "changed"), "about carries it too"
+    end
+
+    def test_without_a_start_state_the_first_answer_sets_it
+      tools = Object.new
+      tools.define_singleton_method(:call) do |*|
+        { content: [{ type: "text", text: "{}" }], isError: false,
+          _meta: { "nabu/library_state" => { "id" => "cccc", "recorded" => nil } } }
+      end
+      body = json_body(app(tools: tools).call(post("/api/search", { "query" => "x" })))
+      assert_equal "cccc", body.dig("library", "started")
+      refute body.dig("library", "changed")
+    end
+
+    # -- the endpoints over the real tool table ---------------------------------
+
+    def seed
+      open = Nabu::Store::Source.create(slug: "perseus-greek", name: "Perseus", adapter_class: "TestAdapter",
+                                        license_class: "attribution", enabled: true)
+      closed = Nabu::Store::Source.create(slug: "adhoc", name: "Ad hoc", adapter_class: "TestAdapter",
+                                          license_class: "restricted", enabled: true)
+      iliad = make_document(open, "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2", "Iliad")
+      make_passage(iliad, "#{iliad.urn}:1.1", "μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος", 0)
+      make_passage(iliad, "#{iliad.urn}:1.2", "οὐλομένην, ἣ μυρίʼ Ἀχαιοῖς ἄλγεʼ ἔθηκε,", 1)
+      secret = make_document(closed, "urn:nabu:adhoc:1", "Secret")
+      make_passage(secret, "urn:nabu:adhoc:1:1", "μῆνιν μυστικον", 0)
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      shelf = Nabu::Store::Dictionary.create(source_id: open.id, slug: "lsj", title: "LSJ", language: "grc")
+      Nabu::Store::DictionaryEntry.create(
+        dictionary_id: shelf.id, urn: "urn:nabu:dict:lsj:n1", entry_id: "n1", key_raw: "lo/gos",
+        headword: "λόγος", headword_folded: "λογος", gloss: "word", body: "λόγος, ὁ, word",
+        content_sha256: "x", revision: 1, withdrawn: false
+      )
+    end
+
+    def make_document(source, urn, title)
+      Nabu::Store::Document.create(source_id: source.id, urn: urn, title: title, language: "grc",
+                                   content_sha256: "x", revision: 1)
+    end
+
+    def make_passage(document, urn, text, sequence)
+      Nabu::Store::Passage.create(
+        document_id: document.id, urn: urn, sequence: sequence, language: "grc", text: text,
+        text_normalized: Nabu::Normalize.search_form(text, language: "grc"),
+        annotations_json: "{}", content_sha_raw: "x", revision: 1
+      )
+    end
+
+    def real_app
+      seed
+      app(tools: Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext))
+    end
+
+    def test_search_endpoint_answers_the_tool_json_without_restricted_hits
+      body = json_body(real_app.call(post("/api/search", { "query" => "μῆνιν" })))
+
+      assert body.fetch("ok")
+      urns = body.dig("data", "matches").map { |hit| hit.fetch("urn") }
+      assert_equal ["urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1"], urns
+      refute_includes JSON.generate(body), "μυστικον", "restricted text never reaches the page"
+      hit = body.dig("data", "matches", 0)
+      assert_equal %w[attribution perseus-greek grc], hit.values_at("license_class", "source", "language")
+    end
+
+    def test_show_endpoint_answers_the_passage_with_its_licence_class
+      urn = "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1"
+      body = json_body(real_app.call(post("/api/show", { "urn" => urn })))
+
+      data = body.fetch("data")
+      assert_equal "μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος", data.fetch("text")
+      assert_equal %w[attribution perseus-greek Iliad], data.values_at("license_class", "source", "document_title")
+    end
+
+    def test_show_endpoint_withholds_a_restricted_passage
+      body = json_body(real_app.call(post("/api/show", { "urn" => "urn:nabu:adhoc:1:1" })))
+
+      assert_nil body["data"]
+      assert_match(/license class is restricted/, body.fetch("note"))
+      refute_includes JSON.generate(body), "μυστικον"
+    end
+
+    def test_define_endpoint_answers_the_entries
+      body = json_body(real_app.call(post("/api/define", { "lemma" => "λογος" })))
+
+      entry = body.dig("data", "entries", 0)
+      assert_equal %w[λόγος lsj word attribution], entry.values_at("headword", "dictionary", "gloss", "license_class")
+    end
+
+    def test_char_endpoint_answers_a_note_when_no_sign_data_is_held
+      body = json_body(real_app.call(post("/api/char", { "query" => "𓋹" })))
+
+      assert body.fetch("ok")
+      refute_nil body["data"] || body["note"]
+    end
+
+    def test_the_endpoints_never_write_the_library
+      server = real_app
+      before = %i[sources documents passages dictionary_entries].to_h { |table| [table, @catalog[table].count] }
+      { "search" => { "query" => "μῆνιν" }, "show" => { "urn" => "urn:nabu:adhoc:1:1" },
+        "define" => { "lemma" => "λογος" }, "char" => { "query" => "AN" } }.each do |endpoint, args|
+        assert_equal 200, server.call(post("/api/#{endpoint}", args)).status, endpoint
+      end
+      after = %i[sources documents passages dictionary_entries].to_h { |table| [table, @catalog[table].count] }
+      assert_equal before, after
+    end
+
+    # -- the wire ----------------------------------------------------------------
+
+    # One request through the real HttpServer, so the handler is proved to
+    # plug into the assistants' standard-library server unchanged.
+    class Connection
+      attr_reader :written
+
+      def initialize(input)
+        @input = StringIO.new(input.b)
+        @written = +"".b
+        @closed = false
+      end
+
+      def gets(*) = @input.gets(*)
+      def read(*) = @input.read(*)
+      def write(*chunks) = chunks.each { |chunk| @written << chunk.to_s.b }.sum(&:bytesize)
+      def close = (@closed = true)
+      def closed? = @closed
+      def flush = self
+    end
+
+    def test_the_handler_runs_under_the_standard_library_server
+      connection = Connection.new("GET / HTTP/1.1\r\nHost: 127.0.0.1:8790\r\n\r\n")
+      Nabu::MCP::HttpServer.new(transport: app).serve(connection)
+
+      assert_match %r{\AHTTP/1\.1 200 OK\r\n}, connection.written
+      assert_includes connection.written.force_encoding(Encoding::UTF_8), "<title>Nabu Server</title>"
+    end
+  end
+end

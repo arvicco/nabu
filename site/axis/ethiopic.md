@@ -17,24 +17,9 @@ complete *only* in Geʿez, the *Kebra Nagast*, and the royal chronicles.
 corpus (75,440 morph-annotated tokens, lemma-linked into Dillmann's
 entries) complete the trio as their syncs land.
 
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: TraCES (`traces`) · Beta maṣāḥǝft Works (`betamasaheft-works`) · THEOT (`theot`) · Beta maṣāḥǝft Manuscripts (`betamasaheft-manuscripts`) · Dillmann, Lexicon linguae aethiopicae (TraCES/Beta maṣāḥǝft digitization) (`dillmann`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
-
-## The shelves
-
-A source wears every desk it serves — these eight answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `betamasaheft-manuscripts` | texts | attribution | wired · manual | 20,553 docs / 23,494 passages |
-| `betamasaheft-works` | texts | attribution | wired · auto | 3,825 docs / 66,940 passages |
-| `dillmann` | dictionary | nc | wired · manual | 13,727 entries |
-| `hmml-reading-room` | texts | attribution | wired · manual | 18,892 docs / 11,211 passages |
-| `theot` | texts | research_private | wired · manual | 170 docs / 31,558 passages |
-| `traces` | texts | nc | wired · manual | 15 docs / 75,436 passages |
-| `wiktionary-gez` | dictionary | attribution | wired · manual | 527 entries |
-| `wiktionary-xsa` | dictionary | attribution | wired · manual | 321 entries |
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `gez` 43,214 · `syc` 8,200 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `xsa` 321 · `tir` 8 · `ota-Syrc` 6 · `ota` 4 · `tig` 2 … and 2 more (`nabu axis ethiopic` lists all).
 
 ## The desk's instruments
 
@@ -64,6 +49,23 @@ This desk's own surfaces:
 nabu show urn:nabu:betamasaheft-works:LIT2711Mark:1.1  # Mark 1:1 in Geʿez — ቀዳሚሁ፡ ለወንጌለ፡ …
 nabu search ወንጌል --lang gez           # the word 'gospel' across the Geʿez shelf, fold-aware
 ```
+
+## The shelves
+
+A source wears every desk it serves — these eight answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|
+| `betamasaheft-manuscripts` | texts | attribution | 20,553 docs / 23,494 passages |
+| `betamasaheft-works` | texts | attribution | 3,825 docs / 66,940 passages |
+| `dillmann` | dictionary | nc | 13,727 entries |
+| `hmml-reading-room` | texts | attribution | 18,892 docs / 11,211 passages |
+| `theot` | texts | research_private | 170 docs / 31,558 passages |
+| `traces` | texts | nc | 15 docs / 75,436 passages |
+| `wiktionary-gez` | dictionary | attribution | 527 entries |
+| `wiktionary-xsa` | dictionary | attribution | 321 entries |
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `gez` 43,214 · `syc` 8,200 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `xsa` 321 · `tir` 8 · `ota-Syrc` 6 · `ota` 4 · `tig` 2 … and 2 more (`nabu axis ethiopic` lists all).
 
 ## Terminal setup
 

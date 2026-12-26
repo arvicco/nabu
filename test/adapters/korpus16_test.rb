@@ -48,7 +48,8 @@ module Adapters
         when :denied then { status: 403, body: PacedCrawlConformance::PC_REFUSAL_BODY }
         when :empty then { status: 200, body: File.read(File.join(FIXTURES, "map", "about-Info.html")) }
         when :timeout then raise Net::ReadTimeout
-        when :fatal then { status: 500, body: "" }
+        when :unserved then { status: 500, body: "" }
+        when :fatal then raise Errno::ECONNRESET
         end
       end
       quiet(slice: slice).page_crawl(dir)
@@ -313,16 +314,30 @@ module Adapters
       end
     end
 
-    def test_a_transient_failure_retries_then_aborts_the_sync_resumably
+    # A page the site cannot serve is the engine's unserved rule: asked
+    # once more (a passing 503 then 200 is kept), then recorded as not
+    # served and the read goes on; the next sync asks it again.
+    def test_a_page_the_site_cannot_serve_is_asked_once_more_then_recorded_and_the_read_goes_on
       stub_portal
-      stub_prayer([1])
+      stub_prayer([1, 4, 5, 6, 7])
       stub_request(:get, page_url(9, "molitev_krscenikov", 2)).to_return(status: 503).then
                                                               .to_return(status: 200, body: page_html(9, 2))
       stub_request(:get, page_url(9, "molitev_krscenikov", 3)).to_return(status: 503)
       Dir.mktmpdir do |dir|
-        assert_raises(Nabu::FetchError) { quiet(books: ["9"]).fetch(dir) }
+        quiet(books: ["9"]).fetch(dir)
         assert File.file?(File.join(dir, "books", "9", "00002.html")), "one 503 then 200: kept"
-        assert_requested :get, page_url(9, "molitev_krscenikov", 3), times: Adapter::RETRIES
+        assert_requested :get, page_url(9, "molitev_krscenikov", 3), times: 2
+        assert File.file?(File.join(dir, "books", "9", "00004.html")), "the read went on past page 3"
+        on_disk = JSON.parse(File.read(File.join(dir, Adapter::LEDGER_FILE)))
+        assert_equal ["9:3"], on_disk.fetch(Nabu::PacedCrawl::UNSERVED).keys
+      end
+    end
+
+    def test_a_server_error_on_the_index_still_stops_the_sync
+      stub_request(:get, "https://fran.si/korpus16").to_return(status: 503)
+      Dir.mktmpdir do |dir|
+        assert_raises(Nabu::FetchError) { quiet(books: ["9"]).fetch(dir) }
+        assert_requested :get, "https://fran.si/korpus16", times: Adapter::RETRIES
       end
     end
 

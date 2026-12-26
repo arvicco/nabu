@@ -91,6 +91,14 @@ module Nabu
       # const: render ceiling, truncation announced — a UX bound, not a corpus claim
       MAX_REFS = 200
 
+      # How many absent witnesses the compact summary NAMES per reason before
+      # it only counts the rest (the full library's nt hub registers ~375
+      # witnesses, most absent at any verse — an unbounded list ran to some
+      # 4,700 characters before the first verse). The count is always whole;
+      # the long view names every witness.
+      # const: render ceiling, truncation announced — a UX bound, not a corpus claim
+      ABSENT_NAMED = 12
+
       # The range separator in a citation-range query. As in Query::Range, the
       # split is on the LAST hyphen: verse citations ("1.16") hold no hyphens,
       # so the tail is always a bare end suffix reconstructed against the

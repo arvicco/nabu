@@ -750,7 +750,9 @@ namespace :site do
       fulltext_path: File.join(File.dirname(catalog_path), Nabu::Config::FULLTEXT_DB_FILENAME),
       as_of: Date.today,
       # A feature module's holdings cell states its declared function: phrase.
-      module_functions: Nabu::Ops::ModuleFunctions.load(config.sources_path)
+      module_functions: Nabu::Ops::ModuleFunctions.load(config.sources_path),
+      # The hand-written walk-throughs, one include per desk; read, never written.
+      examples_dir: File.expand_path("site/_includes/desk_examples", __dir__)
     )
     results = generator.generate!
     counts = File.exist?(catalog_path) ? "live catalog #{catalog_path}" : "no catalog (holdings say so)"
@@ -1265,6 +1267,9 @@ end
 # overrides the default path, and an absent file skips. SCENARIOS_OUT (a
 # directory, or a file path) writes the dated tally; SCENARIOS_GATE names
 # the gate in its board row; SCENARIOS_TIMEOUT sets the per-command kill.
+# Scenarios that ask the local front end (curl/lsof at
+# http://127.0.0.1:PORT/) run against one `bin/nabu server --port 0
+# --no-browser` the task starts for the run and stops at its end.
 # Exit 1 when a scenario recorded as passing no longer passes.
 namespace :scenarios do
   desc "Gate instrument: run the task scenarios against the live library and print the tally " \
@@ -1277,7 +1282,9 @@ namespace :scenarios do
     timeout = Float(ENV.fetch("SCENARIOS_TIMEOUT", Nabu::Ops::ScenarioRun::TIMEOUT_S))
     report = Nabu::Ops::ScenarioRun.new(
       path: path, ids: ids, timeout: timeout, progress: ->(line) { puts line },
-      runner: Nabu::Ops::ScenarioRun.cli_runner(root: __dir__)
+      runner: Nabu::Ops::ScenarioRun.cli_runner(root: __dir__),
+      program_runner: Nabu::Ops::ScenarioRun.program_runner(root: __dir__),
+      front_end: Nabu::Ops::ScenarioRun.front_end(root: __dir__)
     ).run
     Nabu::Ops::ScenarioRun.render(report).each { |line| puts line }
     next if report.skipped
@@ -2117,7 +2124,8 @@ end
 # CHANGED row).
 namespace :acquisition do
   desc "Probe the acquisition plan's park/re-check URLs (.docs/acquisition/probes.yml rows: " \
-       "name, url, expect = status code | any | body substring, note) + the held-vs-searchable delta"
+       "name, url, expect = status code | any | body substring, note, timeout = optional seconds) " \
+       "+ the held-vs-searchable delta"
   task :probe do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
@@ -2224,6 +2232,15 @@ namespace :trickle do
     control.start!(kind: "crawl", scope: slug)
   rescue Nabu::Ops::LongRuns::Refused => e
     abort "trickle:start refused — #{e.message}"
+  end
+
+  desc "Ask every 20th listed item of SOURCE not yet held (at most 40, at its pace) and parse " \
+       "what comes back; print what stops (trickle:sample[slug])"
+  task :sample, %i[slug] do |_t, args|
+    slug, _registry, control = trickle_setup.call(args, "sample")
+    control.sample!(slug)
+  rescue Nabu::Ops::LongRuns::Refused => e
+    abort "trickle:sample refused — #{e.message}"
   end
 
   desc "Ask SOURCE's trickle to stop after its current request (trickle:stop[slug]; idempotent)"

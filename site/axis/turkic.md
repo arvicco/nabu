@@ -15,37 +15,17 @@ line, marginalia served with their provenance marked — beside the Old
 Turkic treebank, the Wiktionary extracts for Old Turkic, Old Uyghur and
 Chagatai, and the West Old Turkic loanword dictionary.
 
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: Wilkens (`wilkens-oui`) · Wiktionary Ottoman Turkish (`wiktionary-ota`) · OttomanOCR-search (`ottoman-ocr`) · ATMO (`atmo`) · Belgü (`belgu`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
-## The shelves
+## Examples
 
-A source wears every desk it serves — these fifteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `atmo` | texts | attribution | wired · manual | 15 docs / 4,934 passages |
-| `belgu` | texts | nc | wired · manual | 573 docs / 4,857 passages |
-| `makhzan` | texts | nc | wired · manual | 30 docs / 3,762 passages |
-| `ottoman-ocr` | texts | nc | wired · manual | 59 docs / 7,470 passages |
-| `robbeetstriangulation` | dictionary | attribution | wired · manual | 3,173 entries |
-| `savelyevturkic` | dictionary | attribution | wired · manual | 905 entries |
-| `tr-wikisource` | texts | attribution | wired · manual | 3 docs / 214 passages |
-| `turkic-pd` | texts | open | wired · manual | 4 docs / 2,069 passages |
-| `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
-| `westoldturkic` | dictionary | attribution | wired · manual | 480 entries |
-| `wiktionary-ota` | dictionary | attribution | wired · manual | 10,016 entries |
-| `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
-| `wiktionary-trk-oat` | dictionary | attribution | wired · manual | 607 entries |
-| `wiktionary-trk-pro` | dictionary | attribution | wired · manual | 1,151 entries |
-| `wilkens-oui` | dictionary | attribution | wired · manual | 49,619 entries |
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `oui` 50,065 · `ota` 10,110 · `tut` 3,173 · `trk` 1,385 · `trk-pro` 1,151 · `otk` 1,047 · `chg` 614 · `trk-oat` 607 · `lat` 15 · `deu` 2 … and 1 more (`nabu axis turkic` lists all).
-
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 25 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 56 more (`nabu axis turkic` lists all).
+{% include desk_examples/turkic.md %}
 
 ## The desk's instruments
 
-No desk-specific instruments curated yet — the generic surfaces above apply.
+No desk-specific instruments curated yet — the generic surfaces below apply.
 
 ## Working the turkic desk
 
@@ -59,6 +39,32 @@ nabu list --axis turkic          # the shelf census, this desk only
 nabu axis turkic                 # the desk card: members, holdings, gold coverage
 nabu search WORD --axis turkic   # a query scoped to this desk's shelves
 ```
+
+## The shelves
+
+A source wears every desk it serves — these fifteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|
+| `atmo` | texts | attribution | 15 docs / 4,934 passages |
+| `belgu` | texts | nc | 573 docs / 4,857 passages |
+| `makhzan` | texts | nc | 30 docs / 3,762 passages |
+| `ottoman-ocr` | texts | nc | 59 docs / 7,470 passages |
+| `robbeetstriangulation` | dictionary | attribution | 3,173 entries |
+| `savelyevturkic` | dictionary | attribution | 905 entries |
+| `tr-wikisource` | texts | attribution | 3 docs / 214 passages |
+| `turkic-pd` | texts | open | 4 docs / 2,069 passages |
+| `ud` | treebank | nc | 143 docs / 430,465 passages |
+| `westoldturkic` | dictionary | attribution | 480 entries |
+| `wiktionary-ota` | dictionary | attribution | 10,016 entries |
+| `wiktionary-recon` | dictionary | attribution | 376,415 entries |
+| `wiktionary-trk-oat` | dictionary | attribution | 607 entries |
+| `wiktionary-trk-pro` | dictionary | attribution | 1,151 entries |
+| `wilkens-oui` | dictionary | attribution | 49,619 entries |
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `oui` 50,065 · `ota` 10,110 · `tut` 3,173 · `trk` 1,385 · `trk-pro` 1,151 · `otk` 1,047 · `chg` 614 · `trk-oat` 607 · `lat` 15 · `deu` 2 … and 1 more (`nabu axis turkic` lists all).
+
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 26 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 56 more (`nabu axis turkic` lists all).
 
 ---
 

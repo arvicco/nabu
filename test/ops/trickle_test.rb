@@ -258,7 +258,7 @@ class TrickleTest < Minitest::Test
   # -- transient upstream failures (the retry rider) ------------------------
 
   # A hook raising +message+ at +id+ the first +times+ times it is asked.
-  def flaky(id, times, message = "HTTP 503 for https://up.example/#{id}")
+  def flaky(id, times, message = "transport error for https://up.example/#{id}: Connection reset by peer")
     left = { id => times }
     lambda do |asked|
       next unless left.fetch(asked, 0).positive?
@@ -277,10 +277,22 @@ class TrickleTest < Minitest::Test
     assert_equal %w[a b c d], @held.keys.sort, "the lane resumed and finished the cone"
     retries = log_lines.grep(/ RETRY /)
     assert_equal 2, retries.size
-    assert_match(%r{RETRY alpha/books: transient failure 1/10 \(HTTP 503 for https://up\.example/b\) — waiting 1m00s},
-                 retries[0])
+    assert_includes retries[0], "RETRY alpha/books: transient failure 1/10 (transport error for " \
+                                "https://up.example/b: Connection reset by peer) — waiting 1m00s"
     assert_match(%r{transient failure 2/10 .* waiting 2m00s, then resuming the lane}, retries[1])
     assert_in_delta 180.0, slept.sum - 0.01, 1e-6, "60 s then 120 s of backoff (plus the lane-opening pace)"
+  end
+
+  # One item upstream cannot serve (a persistent 5xx on it) is the engine's
+  # unserved rule, never a transient failure of the run: asked once more,
+  # recorded, and the run goes on to the end of the cone without a wait.
+  def test_one_item_upstream_cannot_serve_neither_waits_nor_stops_the_run
+    hook = flaky("b", 99, "HTTP 500 for https://up.example/b")
+    summary = runner({ "books" => engine(universe: %w[a b c d], hook: hook) }).run!
+    assert_equal "cone end — every lane exhausted", summary.stop_reason
+    assert_equal %w[a c d], @held.keys.sort
+    assert_empty log_lines.grep(/ RETRY /)
+    assert(log_lines.any? { |line| line.include?("NOT SERVED upstream: b HTTP 500") }, log_lines.join("\n"))
   end
 
   def test_the_backoff_resets_after_a_request_that_answers
@@ -296,8 +308,9 @@ class TrickleTest < Minitest::Test
     summary = runner({ "books" => engine(universe: %w[a b c], hook: flaky("b", 99)) },
                      sleeper: ->(seconds) { slept << seconds }).run!
 
-    assert_match(/\Afatal: Nabu::FetchError: HTTP 503 for .*b \(10 consecutive transient failures — giving up\)/,
+    assert_match(/\Afatal: Nabu::FetchError: transport error for .*b: Connection reset by peer \(10 consecutive/,
                  summary.stop_reason)
+    assert_includes summary.stop_reason, "(10 consecutive transient failures — giving up)"
     waits = log_lines.grep(/ RETRY /).map { |text| text[/waiting (\S+),/, 1] }
     assert_equal %w[1m00s 2m00s 4m00s 8m00s 15m00s 15m00s 15m00s 15m00s 15m00s], waits
     assert_match(/SUMMARY alpha: .* — fatal: Nabu::FetchError/, log_lines.last)
@@ -1169,7 +1182,7 @@ class TrickleTest < Minitest::Test
   end
 
   def test_the_recovery_ladder_never_runs_on_upstreams_answers_without_an_approval_or_past_its_hours
-    # an upstream 5xx under an approval: upstream answering is no lost network
+    # a reset connection under an approval: upstream answering is no lost network
     summary = approved_runner(engine(universe: %w[a b c], hook: flaky("b", 99)), hours: 100, clock: [0.0]).run!
     assert_match(/\(10 consecutive transient failures — giving up\)\z/, summary.stop_reason)
     assert_empty log_lines.grep(/ RECOVER /)

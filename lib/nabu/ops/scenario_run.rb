@@ -74,6 +74,14 @@ module Nabu
     # (WRITING_FLAG) is never run. The budgets (every reader command under
     # READER_BUDGET_S, cards under CARD_BUDGET_S, nothing over CEILING_S)
     # list each breach by name; only the ceiling decides a verdict.
+    #
+    # A command whose program is curl or lsof asks the local front end
+    # (`nabu server`) in the loopback-port form only (FRONT_END_URL and the
+    # rules beside it; anything else is "not run:"). The run starts ONE
+    # server when a selected scenario asks it, fills PORT in, and stops it
+    # at the end; a server that does not start makes those commands
+    # DID_NOT_START, and a scenario resting on them cannot be asked
+    # (missing). A route's budget is its tool's (/api/show → a card).
     class ScenarioRun
       DEFAULT_FILE = File.join(".docs", "surveys", "tooling-scenarios-2026-12.yml")
       VERDICTS = %w[pass wrong missing slow unverified].freeze
@@ -90,6 +98,23 @@ module Nabu
       EXPECT_KEYS = %w[command must_include must_not_include matches first_line_matches first_hits first_entries
                        first_lines address column_matches exit max_seconds fails_as].freeze
       HIT_LINE = /\Aurn:/
+      # The local front end (`nabu server`). A command whose program is curl
+      # or lsof asks it, and runs only in the loopback-port form: every URL
+      # http://127.0.0.1:PORT/…, lsof only as `-nP -iTCP:PORT
+      # -sTCP:LISTEN`, curl only with the options below, no shell syntax
+      # outside quotes (commands run as argv, never through a shell). PORT
+      # is filled in from the server the run starts.
+      FRONT_END_PROGRAMS = %w[curl lsof].freeze
+      FRONT_END_URL = %r{\Ahttp://127\.0\.0\.1:PORT(?:/[^\s]*)?\z}
+      CURL_FLAGS = %w[-s -S -i -f --silent --show-error --include --fail].freeze
+      CURL_VALUED = %w[-X -H -d -w --request --header --data --data-raw --write-out].freeze
+      LSOF_ARGS = %w[-n -P -nP -Pn -iTCP:PORT -sTCP:LISTEN].freeze
+      # Unquoted, these would be shell syntax (pipes, redirection, command
+      # substitution, globbing); inside double quotes, $ and ` still are.
+      SHELL_SYNTAX = /[|;&<>`$(){}*?\[\]~\n]/
+      DID_NOT_START = "not run: the front end did not start"
+      SERVER_START_S = 60
+      SERVER_LINE = %r{\ANabu Server \S+ — http://127\.0\.0\.1:(\d+)/}
       # The lines that open an entry, by the commands' own output grammar;
       # the capture is the entry's address. A copy listed under a hit
       # ("    = also 1: urn:…"), a resolved citation ("  Il. 5.34 → urn:…")
@@ -133,12 +158,67 @@ module Nabu
         end
       end
 
-      # +runner+: (argv, timeout:) → Outcome. +ids+: the scenario ids to
-      # run (strings; nil = all). +progress+: called with one line per
-      # scenario as it finishes (a gate run takes minutes).
-      def initialize(path:, runner:, ids: nil, today: Date.today, timeout: TIMEOUT_S, progress: nil)
+      # The live program runner for front-end commands (curl, lsof): the
+      # argv as given, from +root+, under the same ceiling.
+      def self.program_runner(root:)
+        lambda do |argv, timeout:|
+          started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+          result = Nabu::Shell.capture_within(*argv, seconds: timeout, chdir: root)
+          Outcome.new(output: result.output, status: result.status, timed_out: result.timed_out,
+                      seconds: (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(2))
+        end
+      end
+
+      # The live front end: `bin/nabu server --port 0 --no-browser` from
+      # +root+ for the length of the block, which receives the port read
+      # from the server's own "Nabu Server <version> — http://127.0.0.1:N/"
+      # line, or nil when no such line came within +within+ seconds (or the
+      # program could not start). The server is stopped when the block ends.
+      def self.front_end(root:, within: SERVER_START_S)
+        argv = [RbConfig.ruby, File.join(root, "bin", "nabu"), "server", "--port", "0", "--no-browser"]
+        lambda do |&block|
+          yielded = false
+          Nabu::Shell.background(*argv, chdir: root) do |session|
+            port = server_port(session, within: within)
+            yielded = true
+            block.call(port)
+          end
+        rescue Nabu::Shell::Error
+          raise if yielded
+
+          block.call(nil)
+        end
+      end
+
+      def self.server_port(session, within:)
+        deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + within
+        loop do
+          left = deadline - Process.clock_gettime(Process::CLOCK_MONOTONIC)
+          return nil unless left.positive?
+
+          line = session.read_line(within: left)
+          return nil if line.nil?
+
+          port = line[SERVER_LINE, 1]
+          return Integer(port) if port
+        end
+      end
+      private_class_method :server_port
+
+      # +runner+: (argv, timeout:) → Outcome, for bin/nabu commands.
+      # +program_runner+: the same shape, for front-end commands (argv from
+      # the program on). +front_end+: called with a block once per run when
+      # a selected scenario asks the front end; yields the port, or nil when
+      # the server did not start. Without both, front-end commands are not
+      # run. +ids+: the scenario ids to run (strings; nil = all).
+      # +progress+: called with one line per scenario as it finishes (a gate
+      # run takes minutes).
+      def initialize(path:, runner:, program_runner: nil, front_end: nil, ids: nil, today: Date.today,
+                     timeout: TIMEOUT_S, progress: nil)
         @path = path
         @runner = runner
+        @program_runner = program_runner
+        @front_end = front_end
         @ids = ids&.map(&:to_s)
         @today = today
         @timeout = timeout
@@ -149,10 +229,13 @@ module Nabu
         return Report.new(skipped: true, path: @path, date: @today, verdicts: [], breaches: []) unless File.file?(@path)
 
         breaches = []
-        verdicts = scenarios.map do |scenario|
-          verdict = judge(scenario, breaches)
-          @progress&.call(progress_line(verdict))
-          verdict
+        list = scenarios
+        verdicts = with_front_end(list) do
+          list.map do |scenario|
+            verdict = judge(scenario, breaches)
+            @progress&.call(progress_line(verdict))
+            verdict
+          end
         end
         Report.new(skipped: false, path: @path, date: @today, verdicts: verdicts, breaches: breaches)
       end
@@ -247,18 +330,110 @@ module Nabu
         outcomes = {}
         commands = texts.each_with_index.map do |text, index|
           argv = Shellwords.split(text.to_s)
-          refusal = refusal(argv)
+          front = front_end_command?(argv)
+          refusal = front ? front_end_refusal(text.to_s, argv) : refusal(argv)
           if refusal
             Command.new(index: index + 1, text: text, ran: false, seconds: nil, chars: nil, timed_out: false,
                         note: refusal)
           else
-            outcome = @runner.call(argv, timeout: @timeout)
+            runner, run_argv = front ? [@program_runner, with_port(argv)] : [@runner, argv]
+            outcome = runner.call(run_argv, timeout: @timeout)
             outcomes[index + 1] = outcome
             Command.new(index: index + 1, text: text, ran: true, seconds: outcome.seconds,
                         chars: outcome.output.to_s.size, timed_out: outcome.timed_out, note: nil)
           end
         end
         [commands, outcomes]
+      end
+
+      # One server for the whole run, and only when a selected scenario
+      # asks the front end; @port is its port, or nil when it did not start.
+      def with_front_end(list, &)
+        @port = nil
+        @front_end_up = false
+        return yield unless @front_end && @program_runner && list.any? { |scenario| front_end_scenario?(scenario) }
+
+        result = nil
+        @front_end.call do |port|
+          @port = port
+          @front_end_up = true
+          result = yield
+        end
+        result
+      end
+
+      def front_end_scenario?(scenario)
+        Array(scenario["commands"]).any? { |text| front_end_command?(Shellwords.split(text.to_s)) }
+      rescue ArgumentError
+        false
+      end
+
+      def front_end_command?(argv) = FRONT_END_PROGRAMS.include?(argv.first)
+
+      def front_end_refusal(text, argv)
+        program = argv.first
+        return "not run: #{program} is asked only in the http://127.0.0.1:PORT form" if shell_syntax?(text)
+
+        refusal = program == "curl" ? curl_refusal(argv.drop(1)) : lsof_refusal(argv.drop(1))
+        return refusal if refusal
+        return "not run: no front end in this run" unless @front_end_up
+
+        @port ? nil : DID_NOT_START
+      end
+
+      # True when +text+ carries shell syntax outside single quotes (a
+      # backslash escapes the next character outside quotes).
+      def shell_syntax?(text)
+        quote = nil
+        escaped = false
+        text.each_char do |char|
+          if escaped then escaped = false
+          elsif quote == "'" then quote = nil if char == "'"
+          elsif quote == '"'
+            return true if ["$", "`"].include?(char)
+
+            quote = nil if char == '"'
+          elsif char == "\\" then escaped = true
+          elsif ["'", '"'].include?(char) then quote = char
+          elsif char.match?(SHELL_SYNTAX) then return true
+          end
+        end
+        false
+      end
+
+      def curl_refusal(args)
+        urls = 0
+        until args.empty?
+          arg = args.shift
+          if CURL_FLAGS.include?(arg) || arg.match?(/\A-[sSif]+\z/) then next
+          elsif CURL_VALUED.include?(arg)
+            value = args.shift.to_s
+            from_file = arg.start_with?("-d", "--data") && value.start_with?("@")
+            return "not run: curl #{arg} #{value} reads a file" if from_file
+            return "not run: curl #{arg} names another address" if value.include?("://")
+          elsif %w[-o --output].include?(arg)
+            value = args.shift
+            return "not run: curl #{arg} #{value} writes a file" unless value == File::NULL
+          elsif arg.match?(FRONT_END_URL) then urls += 1
+          elsif arg.start_with?("-") then return "not run: curl #{arg} is not among the front end's options"
+          else return "not run: #{arg} is not an http://127.0.0.1:PORT/ address"
+          end
+        end
+        urls.zero? ? "not run: curl names no http://127.0.0.1:PORT/ address" : nil
+      end
+
+      def lsof_refusal(args)
+        return "not run: lsof is asked only as -nP -iTCP:PORT -sTCP:LISTEN" unless
+          args.include?("-iTCP:PORT") && (args - LSOF_ARGS).empty?
+
+        nil
+      end
+
+      # PORT filled in: in the URLs and lsof's -iTCP:PORT, nowhere else.
+      def with_port(argv)
+        argv.map do |arg|
+          arg.match?(FRONT_END_URL) || arg == "-iTCP:PORT" ? arg.sub(":PORT", ":#{@port}") : arg
+        end
       end
 
       def refusal(argv)
@@ -282,7 +457,8 @@ module Nabu
         unrun = checks.map { |check| Integer(check.fetch("command", 1)) }.uniq.reject { |n| outcomes.key?(n) }
         unless unrun.empty?
           notes = unrun.map { |n| "command #{n}: #{commands[n - 1]&.note || 'no such command'}" }
-          return ["unverified", notes, true]
+          down = unrun.all? { |n| commands[n - 1]&.note == DID_NOT_START }
+          return [down ? "missing" : "unverified", notes, true]
         end
 
         killed = commands.select(&:timed_out)
@@ -449,7 +625,7 @@ module Nabu
       def breach(id, command)
         return nil unless command.ran
 
-        verb = Shellwords.split(command.text.to_s).first
+        verb = budget_verb(Shellwords.split(command.text.to_s))
         budget, kind = if CARD_VERBS.include?(verb) then [CARD_BUDGET_S, "card budget"]
                        elsif READER_VERBS.include?(verb) then [READER_BUDGET_S, "reader budget"]
                        else [CEILING_S, "ceiling"]
@@ -462,6 +638,14 @@ module Nabu
 
         limit = kind == "ceiling" ? "the #{budget} s ceiling" : "the #{kind} #{budget} s"
         "#{id} command #{command.index} (#{command.text}) took #{command.seconds} s, over #{limit}"
+      end
+
+      # The tool a command asks: bin/nabu's verb, or for the front end the
+      # route's own tool (http://127.0.0.1:PORT/api/show → show).
+      def budget_verb(argv)
+        return argv.first unless front_end_command?(argv)
+
+        argv.filter_map { |arg| arg[%r{\Ahttp://127\.0\.0\.1:PORT/api/([\w-]+)}, 1] }.first
       end
 
       def progress_line(verdict)

@@ -96,11 +96,16 @@ At **every phase gate**, alongside the README/library.md truthfulness pass
    library.md by hand.
 3. **New tools/flags**: tools.md gains or amends its subsection, with a
    real command (+ README-sourced output snippet where one exists — never
-   invent output). Its **Maintenance** section restates, in plain words,
-   the operator commands of docs/ops.md (the library transfer, backup,
-   sync cadence, rebuild, health checks, long runs, tool installs): a
-   change to any of those commands amends that section in the same
-   change as ops.md.
+   invent output), and a new reader command gets its row in the task
+   table that opens the page (task · command · assistant tool · an
+   example run on the live library). running.md ("Running a library")
+   restates, in plain words, the operator commands of docs/ops.md (the
+   library transfer, backup, sync cadence, rebuild, health checks, long
+   runs and run requests, the layers grown on the machine, tool
+   installs): a change to any of those commands amends that page in the
+   same change as ops.md. `test/site/tools_page_test.rb` fails when a
+   command `nabu --help` lists is named on neither page, or an assistant
+   tool is missing from the table.
 4. **License changes** (a license_watch alarm, a class change): the
    source's note in `site/_data/source_notes.yml` (then `rake
    site:sources`) updated immediately, not just at gates — same trigger rule as
@@ -134,8 +139,16 @@ At **every phase gate**, alongside the README/library.md truthfulness pass
    persona, desc and member list to the registry; only the dated counts are
    free to drift). Commit the regenerated pages — they are static-site
    artifacts, deployed only on a push to `site/**`. New per-axis prose (a
-   fresh CLI recipe, a display note) is a `_fragments.yml` edit followed by
-   a regeneration.
+   fresh CLI recipe, a display note, the hand-named main holdings of the
+   page's lead) is a `_fragments.yml` edit followed by a regeneration. A
+   desk's page leads with what the field can do: its walk-throughs, one
+   hand-written include per desk at `site/_includes/desk_examples/<name>.md`
+   (live commands with their output, dated), which the page pulls in with
+   a Jekyll include — the generator only checks that the file exists, so
+   a new desk include needs one regeneration to appear and later edits to
+   it none. The /examples/ page keeps the general examples and one short
+   entry per desk walk-through, under the heading it once had there, so
+   old links still land.
 8. **Rendered read-back** (owner rule 2026-09-18 — a raw `{{ … }}` shipped
    live in a post's front matter and a baseurl-less link sat broken for
    weeks; "even one leak should have been caught"): after any site edit,

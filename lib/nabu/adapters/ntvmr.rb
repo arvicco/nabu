@@ -107,8 +107,10 @@ module Nabu
     # textless (a TEI whose body carries no letter); denied (403/404/410, an
     # unknown error code) with subclasses not-found (error code 300) and
     # malformed (a 200 that is neither TEI nor an error answer);
-    # timeout-stuck with subclass server-error (5xx), under the outage
-    # breaker. An HTTP 429 is the clean stop (Outcome.halt). INTF publishes
+    # timeout-stuck under the outage breaker. A 5xx on one transcript is
+    # the engine's unserved rule (asked once more, recorded with status
+    # and date, asked again at the next sync; the old server-error class
+    # hands its ids to that record). An HTTP 429 is the clean stop (Outcome.halt). INTF publishes
     # transcriptions over time: re-asking the no-transcript class is a
     # deliberate ledger clear at a phase decision, never automatic. The Liste
     # is a snapshot: held once with its dated manifest (.ntvmr-census.json:
@@ -193,6 +195,7 @@ module Nabu
         name: "transcripts", ledger_file: LEDGER_FILE,
         classes: { denied: "denied", empty: NO_TRANSCRIPT, timeout: STUCK },
         subclasses: { denied: [NOT_FOUND, MALFORMED], empty: [TEXTLESS], timeout: [SERVER_ERROR] },
+        unserved_from: [SERVER_ERROR],
         delay: DELAY, slice: SLICE, timeout_attempts: TIMEOUT_ATTEMPTS, timeout_backoff: TIMEOUT_BACKOFF,
         outage_statuses: [:timeout], outage_run: OUTAGE_RUN,
         schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: 3,
@@ -520,7 +523,7 @@ module Nabu
         )
         return halt(response) if response.status == 429
         return outcome(:denied, response) if DENIED_STATUSES.include?(response.status)
-        return outcome(:timeout, response, ledger_class: SERVER_ERROR) if SERVER_ERRORS.include?(response.status)
+        return outcome(:unserved, response) if SERVER_ERRORS.include?(response.status)
 
         body = response.body.to_s.dup.force_encoding(Encoding::UTF_8)
         status, ledger_class = self.class.transcript_verdict(body)

@@ -74,7 +74,8 @@ module Adapters
         when :denied then { status: 403, body: PacedCrawlConformance::PC_REFUSAL_BODY }
         when :empty then { status: 404, body: fixture("responses", "no-text-404.html") }
         when :timeout then raise Net::ReadTimeout
-        when :fatal then { status: 500, body: "" }
+        when :unserved then { status: 500, body: "" }
+        when :fatal then raise Errno::ECONNRESET
         end
       end
       stub_request(:get, RECORD).to_return(status: 200, body: fixture("records", "6100348.xml"))

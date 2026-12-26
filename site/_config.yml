@@ -52,6 +52,10 @@ nav:
     url: /languages/
   - title: Layers
     url: /layers/
+  # For whoever runs a copy: growing, syncing, backups, rebuilds, the long
+  # runs — moved off the Tools page, which keeps the reader's commands.
+  - title: Running
+    url: /running/
   - title: Sources
     url: /sources/
   # Tail order is fixed as: Sources, FAQ, News, About — alphabetical

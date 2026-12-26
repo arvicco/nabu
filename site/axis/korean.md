@@ -15,33 +15,13 @@ classical originals in hanmun (KOGL, free use with credit); the OKHC
 slice (CC BY-NC) dates its records one by one; and the *Yongbi eocheon
 ga* of 1447 opens the Middle Korean vernacular shelf.
 
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: Open Korean Historical Corpus (historical slice) (`okhc`) · 승정원일기 (`sjw`) · 조선왕조실록 원문 (`sillok`) · 한국금석문 (`nrich-geumseokmun`) · 비변사등록 원문 (`bibyeonsa`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
-
-## The shelves
-
-A source wears every desk it serves — these thirteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `bibyeonsa` | texts | attribution | wired · manual | 273 docs / 93,528 passages |
-| `goryeosa` | texts | attribution | wired · manual | 138 docs / 31,207 passages |
-| `goryeosa-jeoryo` | texts | attribution | wired · manual | 36 docs / 11,226 passages |
-| `itkc` | texts | attribution | wired · manual | 758 docs / 27,371 passages |
-| `itkc-catalog` | feature module | nc | wired · manual | Korean classics catalogue — author lifespans and print years |
-| `ko-wikisource-mk` | texts | attribution | wired · manual | 1 docs / 159 passages |
-| `nrich-geumseokmun` | texts | attribution | wired · manual | 12,479 docs / 248,490 passages |
-| `okhc` | texts | nc | wired · manual | 1,198,779 docs / 3,542,662 passages |
-| `robbeetstriangulation` | dictionary | attribution | wired · manual | 3,173 entries |
-| `sillok` | texts | attribution | wired · manual | 743 docs / 414,321 passages |
-| `sjw` | texts | attribution | wired · manual | 297 docs / 1,896,858 passages |
-| `wiktionary-ko` | dictionary | attribution | wired · manual | 64,457 entries |
-| `wiktionary-okm` | dictionary | attribution | wired · manual | 1,033 entries |
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `lzh` 1,128,180 · `ko` 129,018 · `jpn` 17,997 · `tut` 3,173 · `en` 2,735 · `okm` 1,039 · `fra` 25.
 
 ## The desk's instruments
 
-No desk-specific instruments curated yet — the generic surfaces above apply.
+No desk-specific instruments curated yet — the generic surfaces below apply.
 
 ## Working the korean desk
 
@@ -55,6 +35,28 @@ nabu list --axis korean          # the shelf census, this desk only
 nabu axis korean                 # the desk card: members, holdings, gold coverage
 nabu search WORD --axis korean   # a query scoped to this desk's shelves
 ```
+
+## The shelves
+
+A source wears every desk it serves — these thirteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|
+| `bibyeonsa` | texts | attribution | 273 docs / 93,528 passages |
+| `goryeosa` | texts | attribution | 138 docs / 31,207 passages |
+| `goryeosa-jeoryo` | texts | attribution | 36 docs / 11,226 passages |
+| `itkc` | texts | attribution | 758 docs / 27,371 passages |
+| `itkc-catalog` | feature module | nc | Korean classics catalogue — author lifespans and print years |
+| `ko-wikisource-mk` | texts | attribution | 1 docs / 159 passages |
+| `nrich-geumseokmun` | texts | attribution | 12,479 docs / 248,490 passages |
+| `okhc` | texts | nc | 1,198,779 docs / 3,542,662 passages |
+| `robbeetstriangulation` | dictionary | attribution | 3,173 entries |
+| `sillok` | texts | attribution | 743 docs / 414,321 passages |
+| `sjw` | texts | attribution | 297 docs / 1,896,858 passages |
+| `wiktionary-ko` | dictionary | attribution | 64,457 entries |
+| `wiktionary-okm` | dictionary | attribution | 1,033 entries |
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lzh` 1,128,180 · `ko` 129,018 · `jpn` 17,997 · `tut` 3,173 · `en` 2,735 · `okm` 1,039 · `fra` 25.
 
 ---
 

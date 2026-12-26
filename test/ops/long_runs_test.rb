@@ -473,16 +473,21 @@ class LongRunsTest < Minitest::Test
       schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 1, stop_after_zero_slices: 3)
     )
 
-    attr_reader :seeds
+    attr_reader :seeds, :asked
 
-    def initialize(count) = (@count = count) && (@seeds = 0)
+    def initialize(count) = (@count = count) && (@seeds = 0) && (@asked = [])
 
     def list(dir) = File.join(dir, "list.txt")
 
+    # Every page asked answers 404 (the wider sample's stops), unpaced.
     def paced_crawls(dir, progress: nil)
       universe = -> { File.file?(list(dir)) ? File.readlines(list(dir), chomp: true) : [] }
+      fetch_one = lambda do |id|
+        @asked << id
+        Nabu::PacedCrawl::Outcome.from_body(:denied, http_status: 404, body: "Not Found")
+      end
       { "pages" => Nabu::PacedCrawl::Engine.new(spec: LANE, dir: dir, progress: progress, universe: universe,
-                                                held: ->(_) { false }, fetch_one: ->(_) { raise "no network" }) }
+                                                held: ->(_) { false }, fetch_one: fetch_one, sleeper: ->(_) {}) }
     end
 
     def ensure_crawl_census!(dir, progress: nil) # rubocop:disable Lint/UnusedMethodArgument
@@ -535,6 +540,42 @@ class LongRunsTest < Minitest::Test
     assert_match(/pages 1,000 × 3 s declared delay \(the held list\)/, card.basis)
     assert_empty spawned
     assert_equal 1, adapter.seeds
+  end
+
+  # Before a long read is asked, the wider sample (PacedCrawl::Sample) is
+  # taken and what stops is on the card; a crawl under the line is never
+  # sampled (nothing is asked).
+  def test_a_crawl_asked_carries_the_wider_samples_stops_on_its_card
+    adapter = FileListLanes.new(1_000)
+    control, = loop_crawl_start_with(adapter)
+    assert_raises(L::Requested) { control.start!(kind: "crawl", scope: "alpha", request: ASK) }
+    card = approvals.all.first
+    assert_match(/\Aevery 25th of 1000 listed not yet held: 40 asked, 0 served, 0 parsed; 40 stop\(s\): 025 denied/,
+                 card.sample)
+    assert_equal 40, adapter.asked.size, "at most the sample's cap, at the lane's delay"
+    register = Nabu::Ops::RunRequests.new.render(approvals.all, gate: nil, today: Date.new(2026, 12, 25))
+    assert_match(/^- \*\*Sample before the read:\*\* every 25th of 1000 listed/, register)
+    assert_match(/\Aevery 25th/, Nabu::Ops::RunRequests.to_json_h(card)["sample"])
+  end
+
+  def test_the_wider_sample_runs_alone_as_one_call
+    adapter = FileListLanes.new(60)
+    control, spawned = loop_crawl_start_with(adapter)
+    adapter.ensure_crawl_census!(File.join(@config.canonical_dir, "alpha"))
+    line = control.sample!("alpha")
+    assert_equal "every 20th of 60 listed not yet held: 3 asked, 0 served, 0 parsed; 3 stop(s): 020 denied " \
+                 "(HTTP 404); 040 denied (HTTP 404); 060 denied (HTTP 404)", line
+    assert_match(/alpha: wider sample before the read — every 20th/, @out.string)
+    assert_empty spawned
+    assert_empty approvals.all, "a sample files nothing"
+  end
+
+  def test_a_crawl_under_the_line_is_never_sampled
+    adapter = FileListLanes.new(135)
+    control, spawned = loop_crawl_start_with(adapter)
+    control.start!(kind: "crawl", scope: "alpha", request: ASK)
+    assert_equal 1, spawned.size
+    assert_empty adapter.asked, "nothing is asked of the owner, so nothing is sampled"
   end
 
   # A start that could not run is never filed as a request: a source with

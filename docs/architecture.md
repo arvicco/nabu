@@ -52,6 +52,7 @@ nabu/
 │   ├── store/                   # Sequel models, loader, indexer, schema migrations
 │   ├── query/                   # FTS, concordance, alignment, etym, links
 │   ├── mcp/                     # MCP read-only surface: protocol core + tool table (P8-1)
+│   ├── ui/                      # Nabu Server: the reader's pages over the same tools (§9a)
 │   ├── health/                  # invariants, trend rules, remote probes
 │   ├── ops/                     # backup, drill, site-data projection
 │   ├── data_build/              # the nabu-data production rail (§17)
@@ -950,6 +951,50 @@ decision: the field moves fast, we keep control; the conformant core is
   (the mid-reindex window) → "index rebuilding — retry shortly", SQLITE_BUSY
   → brief retry then the same graceful shape. No write tools exist in this
   phase, deliberately.
+
+## 9a. Nabu Server — the reader's pages (`nabu server`)
+
+`bin/nabu server` serves a small set of pages, titled "Nabu Server", from the
+reader's own machine and opens them in the browser: search, read a passage
+with its source, licence and date (the translation beside it, the document
+around it, a ready citation), define a word, and the sign card. It is the
+reader-side twin of §9 and adds no engine of its own.
+
+- **Same server, same tools.** `lib/nabu/ui/app.rb` (`UI::App`) is a second
+  handler beside `MCP::HttpTransport` for the same standard-library
+  `MCP::HttpServer`; it calls the assistants' tool table (`MCP::Tools#call`,
+  built by the one `mcp_tools` builder) in the same process, so the pages
+  get exactly what an assistant gets: read-only handles, restricted classes
+  withheld, bounded answers, corpus states as notes. Endpoints: `POST
+  /api/search|show|define|char` (a JSON object of arguments; only the
+  reader's filters pass — `include_restricted` and every other argument are
+  a 400, so the browser can never ask for withheld text) and `GET
+  /api/about`. Each answer wraps the tool result as `{ok, data, note,
+  library, version}`.
+- **Pages.** `lib/nabu/ui/public/` holds `index.html`, `app.css`, `app.js` —
+  plain files, no build step, served by exact name (no path is joined onto
+  the folder). Screens are routed by the address after `#`, so a passage or
+  a search can be bookmarked. Library text is set as text, never as markup;
+  every passage carries `lang` and `dir="auto"` (right-to-left scripts run
+  their own way), the read screen has a vertical-writing switch, and the
+  sign card prints the code point and catalogue codes beside the glyph. No
+  font is bundled; the sign screen names the fonts that help.
+- **Guards.** Binds 127.0.0.1 by default (`UI::Launch`); `NABU_MCP_HOST` is
+  not read; another address needs `--bind` AND `--open-to-network`, and then
+  the first line states the risk. On a loopback bind the Host header must
+  be a loopback name (the DNS-rebinding guard); on every bind an Origin,
+  when sent, must be the server's own (loopback name and port). Only GET
+  and POST are answered. Every response carries `Content-Security-Policy:
+  default-src 'self'`, so the pages fetch nothing from the network.
+- **Staleness said, not hidden.** The server reads the library state
+  (`Ops::LibraryState`) when it starts; every tool answer carries the
+  current state in its `_meta`, and the page shows a line when the two
+  differ (a sync or rebuild under a running server). `/api/about` also
+  compares the running `Nabu::VERSION` with the version file on disk.
+- **Not yet.** No setup screens (choosing, fetching, progress): they write
+  to the library and get their own design. The read screen's "document
+  around it" lists the document's first lines; a passage-centred window
+  needs a context argument in the tool layer.
 
 ## 10. The alignment hub — one work across sources (P11-3)
 
@@ -3826,8 +3871,13 @@ three lambdas: `universe` (the ordered census ids — order IS crawl order),
 `held` (id → payload already on disk) and `fetch_one` (id → an `Outcome`
 of `:ok` / `:denied` / `:empty` / `:timeout` with its evidence,
 `{http_status:, body_head:}`; `:ok` means the lambda stored the payload).
-A non-terminal failure (5xx, network) raises out of `fetch_one` and aborts
-the slice; the crawl is resumable.
+One id upstream cannot serve now is not a failure of the read (THE
+UNSERVED RULE, below): `fetch_one` answers `:unserved`, or raises a
+FetchError naming a per-item HTTP 5xx / 404 / 410, or a ParseError for a
+body that will not read. Any other non-terminal failure (a refusal the
+lane leaves unmapped, a 429, the network, anything outside `fetch_one`
+such as the index) raises out and aborts the slice; the crawl is
+resumable.
 
 **What the engine owns.** `Engine#slice!` selects universe − held −
 ledgered in census order, re-checking `held` at fetch time; spends ONE
@@ -3943,16 +3993,13 @@ the one-id `fetch_one` contract does not model. Since then:
   empty; a 429 stops the slice and the notes carry the offline diagnosis.
 - damos — the `ITEM_CRAWL` lane, `.damos-crawl.json` (the pre-engine flat
   ledger reads and writes back byte for byte); its fourth class,
-  `server-error` (a lone persistent 5xx — upstream's answer for a missing
-  id), rides as a `subclass` of the timeout class, so it keeps the
-  retry-with-backoff policy. It is the first lane to arm the outage
-  breaker (`outage_statuses: [:timeout]`, `outage_run: 3`, replacing its
-  hand-rolled `OUTAGE_RUN`); a tripped breaker still aborts the sync. The
-  breaker's law changes one thing: a sub-threshold staged run still open
-  at slice end stays unledgered and is re-asked (the hand-rolled crawl
-  committed it), so a genuinely bad id at the very end of the cone is
-  re-asked every run and a chained run stops on the zero-yield budget
-  instead of reporting cone-exhausted.
+  `server-error`, once held a lone persistent 5xx (upstream's answer for
+  a missing id) for good; it is now the lane's `unserved_from` class, its
+  ids handed to the engine's unserved record. It is the first lane to arm
+  the outage breaker (`outage_statuses: [:timeout]`, `outage_run: 3`,
+  replacing its hand-rolled `OUTAGE_RUN`); a tripped breaker still aborts
+  the sync. A sub-threshold staged timeout run still open at slice end
+  stays unledgered and is re-asked (the hand-rolled crawl committed it).
 - korpus16 — the `PAGE_CRAWL` lane, `.korpus16-crawl.json`: one id per
   reading page, the bare book id being its page 1 (the sizing request)
   and `<book>:<n>` the pages its pager names once page 1 is held, so the
@@ -4024,6 +4071,41 @@ migrations above are their first riders):
   A run still staged when the slice ends (budget spent, or a halt) stays
   unledgered too and the report names it (`OUTAGE STAGE: …`); a kill
   mid-stage loses only the staged items.
+- **The unserved rule.** One id upstream cannot serve now never stops a
+  read: a `:unserved` answer, or what `fetch_one` raised for that id (a
+  FetchError naming HTTP 5xx / 404 / 410 — `PacedCrawl.unservable_status`
+  reads RedirectFollow's words — or a ParseError), is asked once more
+  after the lane's delay, then RECORDED in the engine's own ledger
+  section `unserved` (`{id => {http_status, at, since, note}}`, outside
+  every codec; old readers pass it through) and the read goes on. It is
+  no verdict: the FIRST slice of every engine (the next sync, the next
+  crawl run) hands every recorded id back to selection, and a second
+  failure keeps the first date and counts toward no breaker. A 200 that
+  is not the page (no text block, no payload) belongs here, never in a
+  class ledgered for good. Fresh unservable ids are staged like outage
+  answers (committed when a later id answers, or at the slice's end);
+  `UNSERVED_RUN` (3) of them with no live answer between, or more than
+  `UNSERVED_MAX` (5) in one slice, end the slice as an outage abort with
+  the staged run dropped unrecorded — the thresholds the two readers
+  mended per lane before the rule used. A lane's older `server-error`
+  class is named in `Spec#unserved_from`: its ids read as recorded and
+  the class reads empty. The record counts in the reconciliation (the
+  breakdown shows `unserved n`), the report names it (`NOT SERVED
+  upstream: …`), and an `upstream-refusing` slice hands its records back
+  with its refusals. Proved for every paced lane by the conformance
+  suite's UNSERVED LAW (`test/support/paced_crawl_unserved_law.rb`; a
+  lane outside the full suite runs it over its real engine through
+  `PacedCrawlUnservedWiring`).
+- **The wider sample.** Before a long read is asked, `PacedCrawl::Sample`
+  asks every 20th listed id not yet held (at most 40, the stride widened
+  to spread them over the list) through each lane's real `fetch_one` at
+  its delay (`Engine#ask_one`: retried as a slice retries, ledgered
+  nowhere), parses every body it stored through the adapter, and reports
+  each stop on one line (an id not served, a lane verdict, a ParseError);
+  a refusal ends it. A served body stays held. A loop crawl start priced
+  over the ask line takes it before it files the request, and the line
+  rides the card (`sample`, rendered `Sample before the read`);
+  `rake "trickle:sample[SLUG]"` takes it alone.
 
 The conformance suite carries a CODEC LAW (every lane; the flat default
 satisfies it — and every pin reads the ledger through the lane's codec,
@@ -4070,8 +4152,10 @@ cone's end). Slices run back to back until the cone ends (every lane
 upstream clean stop, outage abort or whole-site block (an
 `upstream-refusing` slice — the block rule above), a stop request, or a
 fatal error. A
-TRANSIENT upstream failure (a FetchError carrying a non-429 HTTP 5xx or a
-timeout/reset/refused transport error — `Trickle.transient?`) is not
+TRANSIENT upstream failure (a FetchError carrying a non-429 HTTP 5xx
+outside one item — a per-item 5xx is the engine's unserved rule and never
+reaches the runner — or a timeout/reset/refused transport error —
+`Trickle.transient?`) is not
 fatal: the runner waits a backoff (60 s doubling to a 15-min cap, reset by
 any answered request) and resumes the same lane, ten consecutive failures
 ending the run fatally; a 429 stays fatal at once. A crawl under an

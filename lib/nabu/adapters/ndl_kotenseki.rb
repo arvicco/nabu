@@ -468,10 +468,11 @@ module Nabu
       # One book GET → a PacedCrawl::Outcome (the engine paces, retries
       # and ledgers). A refused PID answers HTTP 403 "This PID is not
       # allowed" (censused at the first crawl — the spec's own caveat);
-      # 404 is the same class, and so is a non-JSON answer. Anything else
-      # (5xx, network) stays fatal — the crawl is resumable — except a
-      # TIMEOUT, which the engine retries then ledgers (the timeout-wedge
-      # fix). An already-held book (the engine's held-id re-probe) is
+      # 404 is the same class, and so is a non-JSON answer. A 5xx on one
+      # book is the engine's unserved rule (asked once more, recorded, the
+      # read goes on). Anything else (network) stays fatal — the crawl is
+      # resumable — except a TIMEOUT, which the engine retries then ledgers
+      # (the timeout-wedge fix). An already-held book (the engine's held-id re-probe) is
       # never overwritten: the probe answers liveness, canonical stays.
       def fetch_book!(workdir, pid)
         response, = Nabu::RedirectFollow.get(

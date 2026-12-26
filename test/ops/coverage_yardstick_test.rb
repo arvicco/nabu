@@ -134,6 +134,57 @@ class CoverageYardstickTest < Minitest::Test
     assert parents["vsn"].anchor_held
   end
 
+  # Carian held as two catalogue records with no passages is not "nothing
+  # held": it reads "records, no text", in its own list and headline line.
+  # Minoan aliased to Linear A (a bare anchor of its own, not a stage or
+  # variety under a parent) is not "held under a parent code".
+  def with_extra_languages
+    extra = [["xcr", "", "", "", "I", "H", "Carian", ""], ["omn", "", "", "", "I", "H", "Minoan", ""],
+             ["lab", "", "", "", "I", "H", "Linear A", ""]]
+    header = %w[Id Part2b Part2t Part1 Scope Language_Type Ref_Name Comment]
+    File.write(@iso_path, "#{([header] + ISO_ROWS + extra).map { |row| row.join("\t") }.join("\n")}\n")
+    @lects = Nabu::Lects.new(
+      anchors: { "sga" => {}, "osx" => {}, "lab" => {}, "xcr" => {},
+                 "san" => { "stages" => { "ved" => { "name" => "Vedic" } } },
+                 "zho" => { "stages" => { "old" => { "name" => "Old Chinese", "iso" => "och" } } } },
+      codemap: { "vsn" => "san:ved", "omn" => "lab" }
+    )
+    museum = source("museum")
+    stats(museum, "xcr", 2, 0)
+    stats(museum, "lab", 40, 1_400)
+    yield
+  end
+
+  def test_records_without_passages_are_not_nothing_held
+    with_extra_languages do
+      result = yardstick.compute
+      xcr = result.languages.fetch("xcr")
+      assert_equal [0, 2], [xcr.passages, xcr.documents]
+      assert_equal :records, xcr.status
+      assert_equal %w[xcr], result.list(:records).map(&:iso)
+      refute_includes result.list(:nothing).map(&:iso), "xcr"
+      assert_match(/records, no text\s+1/, yardstick.summary_only)
+    end
+  end
+
+  def test_an_alias_to_a_sibling_anchor_is_not_held_under_a_parent
+    with_extra_languages do
+      result = yardstick.compute
+      assert_includes result.list(:nothing).map(&:iso), "omn"
+      assert_equal %w[och vsn], result.under_parent.map(&:iso).sort,
+                   "only a stage or variety of another anchor counts as a parent code"
+    end
+  end
+
+  def test_the_written_file_lists_records_without_text
+    with_extra_languages do
+      path = yardstick.write(@dir).path
+      text = File.read(path)
+      assert_match(%r{^## Records, no text \(1\)\n\nxcr Carian \(0 / 0; 2 documents\)$}, text)
+      assert_match(/\| xcr \| Carian \| xcr \| 0 \| 2 \|.*\| records, no text \|$/, text)
+    end
+  end
+
   # A held language with no dictionary of its own that a dictionary filed
   # under another code answers for (config/dictionary_pointers.yml) leaves
   # the text-only list for its own, which names the dictionary.

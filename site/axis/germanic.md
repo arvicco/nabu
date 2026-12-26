@@ -22,102 +22,13 @@ Newest on the desk: ReN, the Middle Low German / Low Rhenish reference
 corpus (1200–1650, `gml` — the Hanseatic rung between ReM and the Norse
 shelves): 235 texts, 1.49 M gold-annotated tokens, live below.
 
+**Main holdings**: ASPR (`aspr`) · DOEC (`doec`) · ReA (`rea`) · Menota (`menota`) · MHDBDB (`mhdbdb`) · Corpus of Middle English Prose and Verse (Middle English Compendium, Univ. of Michigan) (`cme`) · Deutsches Textarchiv (BBAW) (`dta`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
-## The shelves
+## Examples
 
-A source wears every desk it serves — these 82 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `adl` | texts | open | wired · manual | 161 docs / 520,701 passages |
-| `aspr` | texts | attribution | wired · manual | 349 docs / 30,550 passages |
-| `blbooks` | texts | open | wired · manual | 2,497 docs / 230,206 passages |
-| `bokselskap` | texts | research_private | wired · manual | 460 docs / 659,851 passages |
-| `bosworth-toller` | dictionary | attribution | wired · manual | 62,815 entries |
-| `clark-hall` | dictionary | open | wired · manual | 36,700 entries |
-| `cleasby-vigfusson` | dictionary | attribution | wired · manual | 35,207 entries |
-| `cme` | texts | open | wired · manual | 297 docs / 1,355,279 passages |
-| `corpus-gysseling` | texts | research_private | wired · manual | 2,226 docs / 207,793 passages |
-| `corpus-oudfries` | texts | research_private | wired · manual | 177 docs / 14,136 passages |
-| `corpus-oudnederlands` | texts | research_private | wired · manual | 89 docs / 5,745 passages |
-| `dbnl` | texts | attribution | wired · manual | 3,653 docs / 950,870 passages |
-| `delpher-newspapers` | texts | attribution | wired · manual | 8,559 docs / 68,690 passages |
-| `dio-epidoc` | inscriptions | attribution | wired · manual | 978 docs / 2,699 passages |
-| `doec` | texts | research_private | wired · frozen | 3,037 docs / 202,251 passages |
-| `dta` | texts | attribution | wired · manual | 5,478 docs / 729,090 passages |
-| `ecco-tcp` | texts | open | wired · manual | 3,101 docs / 2,697,714 passages |
-| `eebo-tcp` | texts | open | wired · manual | 60,325 docs / 25,065,921 passages |
-| `emmo` | texts | attribution | wired · manual | 100 docs / 196 passages |
-| `evans-tcp` | texts | open | wired · manual | 5,012 docs / 1,724,124 passages |
-| `farpahc` | texts | attribution | wired · frozen | 3 docs / 3,713 passages |
-| `fornsvenska` | texts | attribution | wired · manual | 155 docs / 170,872 passages |
-| `fritzner` | dictionary | attribution | wired · manual | 42,021 entries |
-| `fsv-lexica` | dictionary | attribution | wired · manual | 51,811 entries |
-| `grand-tour` | texts | attribution | wired · frozen | 4 docs / 515 passages |
-| `hab-edoc` | texts | attribution | wired · manual | 1,050 docs / 37,229 passages |
-| `helipad` | treebank | attribution | wired · manual | 1 docs / 3,549 passages |
-| `helsinki` | texts | research_private | wired · frozen | 432 docs / 24,065 passages |
-| `ibsen-skrifter` | texts | nc | wired · manual | 2,728 docs / 97,098 passages |
-| `icepahc` | treebank | attribution | wired · manual | 61 docs / 73,029 passages |
-| `ipchg` | treebank | attribution | wired · manual | 145 docs / 59,229 passages |
-| `iswoc` | texts | nc | wired · manual | 5 docs / 2,536 passages |
-| `kalkar` | dictionary | attribution | wired · manual | 45,204 entries |
-| `koenigsfelden` | texts | attribution | wired · manual | 1,099 docs / 59,414 passages |
-| `leme` | dictionary | attribution | wired · manual | 943,211 entries |
-| `lnb-newspapers` | texts | attribution | wired · manual | 56,999 docs / 1,196,901 passages |
-| `luebben-walther` | dictionary | open | wired · manual | 31,398 entries |
-| `mayhew-skeat` | dictionary | open | wired · manual | 11,249 entries |
-| `med-headwords` | dictionary | nc | wired · manual | 57,094 entries |
-| `memo` | texts | open | wired · manual | 858 docs / 269,728 passages |
-| `menota` | texts | attribution | wired · manual | 91 docs / 229,501 passages |
-| `menotec` | texts | nc | wired · manual | 7 docs / 20,308 passages |
-| `mhdbdb` | texts | nc | wired · manual | 658 docs / 1,500,502 passages |
-| `nb-no` | texts | open | wired · manual | 9 docs / 3,940 passages |
-| `nysvenska` | texts | attribution | wired · manual | 59 docs / 222,049 passages |
-| `oedt` | texts | attribution | wired · manual | 9 docs / 2,813 passages |
-| `oic-htr` | texts | attribution | wired · frozen | 373 docs / 25,792 passages |
-| `pceec2` | treebank | nc | wired · manual | 4,969 docs / 105,382 passages |
-| `pcmep` | treebank | research_private | wired · manual | 57 docs / 21,693 passages |
-| `perseus-anglit` | texts | attribution | wired · manual | 2 docs / 86 passages |
-| `ppchy` | treebank | nc | wired · manual | 63 docs / 17,861 passages |
-| `proiel` | treebank | nc | wired · manual | 12 docs / 51,621 passages |
-| `rea` | texts | nc | wired · frozen | 127 docs / 43,489 passages |
-| `ref` | texts | attribution | wired · manual | 190 docs / 447,115 passages |
-| `rem` | texts | attribution | wired · manual | 406 docs / 355,449 passages |
-| `ren` | texts | attribution | wired · manual | 235 docs / 297,504 passages |
-| `rundata` | inscriptions | odbl | wired · manual | 30,647 docs / 30,645 passages |
-| `runesdb` | texts | attribution | wired · manual | 983 docs / 1,981 passages |
-| `saga-corpus` | texts | attribution | wired · frozen | 49 docs / 101,308 passages |
-| `sdhk` | texts | attribution | wired · manual | 12,169 docs / 150,522 passages |
-| `sks` | texts | open | wired · manual | 211 docs / 44,242 passages |
-| `stationers-register` | texts | attribution | wired · manual | 10,453 docs / 26,047 passages |
-| `statutes-realm` | texts | open | wired · manual | 661 docs / 8,053 passages |
-| `transcriboquest-2025` | texts | attribution | wired · manual | 7 docs / 1,272 passages |
-| `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
-| `wellcome` | texts | open | wired · manual | 26,014 docs / 5,939,759 passages |
-| `wiktionary-ang` | dictionary | attribution | wired · manual | 68,904 entries |
-| `wiktionary-dum` | dictionary | attribution | wired · manual | 2,342 entries |
-| `wiktionary-enm` | dictionary | attribution | wired · manual | 56,687 entries |
-| `wiktionary-gmh` | dictionary | attribution | wired · manual | 2,142 entries |
-| `wiktionary-gmq-osw` | dictionary | attribution | wired · manual | 1,440 entries |
-| `wiktionary-goh` | dictionary | attribution | wired · manual | 3,744 entries |
-| `wiktionary-got` | dictionary | attribution | wired · manual | 23,034 entries |
-| `wiktionary-non` | dictionary | attribution | wired · manual | 11,403 entries |
-| `wiktionary-odt` | dictionary | attribution | wired · manual | 1,876 entries |
-| `wiktionary-ofs` | dictionary | attribution | wired · manual | 654 entries |
-| `wiktionary-osx` | dictionary | attribution | wired · manual | 2,337 entries |
-| `wiktionary-sco` | dictionary | attribution | wired · manual | 6,042 entries |
-| `wulfila` | texts | nc | wired · manual | 21 docs / 4,340 passages |
-| `ycoe` | texts | research_private | wired · frozen | 100 docs / 109,657 passages |
-| `ycoep` | texts | research_private | wired · frozen | 14 docs / 6,333 passages |
-| `zoega` | dictionary | attribution | wired · manual | 29,951 entries |
-
-Private research materials are not listed.
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `en` 605,341 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 59 more (`nabu axis germanic` lists all).
-
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
+{% include desk_examples/germanic.md %}
 
 ## The desk's instruments
 
@@ -177,6 +88,101 @@ nabu formulas urn:nabu:aspr:A4.1      # the Old English poetic formulas of Beowu
 With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, this desk answers conversational research questions. Each example ran live against this library:
 
 - **“Where does Gothic guþ come from, and who are its cousins?”** → `nabu_etym guþ (lang: got)` — Proto-Germanic *gudą with 64 cognates (nine attested in this library, counts shown: Gothic 𐌲𐌿𐌸 ×914, Old Norse guð ×1,337, Middle High German got ×6,995 …) and the PIE ancestors *ǵʰutós "libated" / *gʷʰew- "to venerate" above it.
+
+## The shelves
+
+A source wears every desk it serves — these 82 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|
+| `adl` | texts | open | 161 docs / 520,701 passages |
+| `aspr` | texts | attribution | 349 docs / 30,550 passages |
+| `blbooks` | texts | open | 2,497 docs / 230,206 passages |
+| `bokselskap` | texts | research_private | 460 docs / 659,851 passages |
+| `bosworth-toller` | dictionary | attribution | 62,815 entries |
+| `clark-hall` | dictionary | open | 36,700 entries |
+| `cleasby-vigfusson` | dictionary | attribution | 35,207 entries |
+| `cme` | texts | open | 297 docs / 1,355,279 passages |
+| `corpus-gysseling` | texts | research_private | 2,226 docs / 207,793 passages |
+| `corpus-oudfries` | texts | research_private | 177 docs / 14,136 passages |
+| `corpus-oudnederlands` | texts | research_private | 89 docs / 5,745 passages |
+| `dbnl` | texts | attribution | 3,653 docs / 950,870 passages |
+| `delpher-newspapers` | texts | attribution | 8,559 docs / 68,690 passages |
+| `dio-epidoc` | inscriptions | attribution | 978 docs / 2,699 passages |
+| `doec` | texts | research_private | 3,037 docs / 202,251 passages |
+| `dta` | texts | attribution | 5,478 docs / 729,090 passages |
+| `ecco-tcp` | texts | open | 3,101 docs / 2,697,714 passages |
+| `eebo-tcp` | texts | open | 60,325 docs / 25,065,921 passages |
+| `emmo` | texts | attribution | 100 docs / 196 passages |
+| `evans-tcp` | texts | open | 5,012 docs / 1,724,124 passages |
+| `farpahc` | texts | attribution | 3 docs / 3,713 passages |
+| `fornsvenska` | texts | attribution | 155 docs / 170,872 passages |
+| `fritzner` | dictionary | attribution | 42,021 entries |
+| `fsv-lexica` | dictionary | attribution | 51,811 entries |
+| `grand-tour` | texts | attribution | 4 docs / 515 passages |
+| `hab-edoc` | texts | attribution | 1,050 docs / 37,229 passages |
+| `helipad` | treebank | attribution | 1 docs / 3,549 passages |
+| `helsinki` | texts | research_private | 432 docs / 24,065 passages |
+| `ibsen-skrifter` | texts | nc | 2,728 docs / 97,098 passages |
+| `icepahc` | treebank | attribution | 61 docs / 73,029 passages |
+| `ipchg` | treebank | attribution | 145 docs / 59,229 passages |
+| `iswoc` | texts | nc | 5 docs / 2,536 passages |
+| `kalkar` | dictionary | attribution | 45,204 entries |
+| `koenigsfelden` | texts | attribution | 1,099 docs / 59,414 passages |
+| `leme` | dictionary | attribution | 943,211 entries |
+| `lnb-newspapers` | texts | attribution | 56,999 docs / 1,196,901 passages |
+| `luebben-walther` | dictionary | open | 31,398 entries |
+| `mayhew-skeat` | dictionary | open | 11,249 entries |
+| `med-headwords` | dictionary | nc | 57,094 entries |
+| `memo` | texts | open | 858 docs / 269,728 passages |
+| `menota` | texts | attribution | 91 docs / 229,501 passages |
+| `menotec` | texts | nc | 7 docs / 20,308 passages |
+| `mhdbdb` | texts | nc | 658 docs / 1,500,502 passages |
+| `nb-no` | texts | open | 9 docs / 3,940 passages |
+| `nysvenska` | texts | attribution | 59 docs / 222,049 passages |
+| `oedt` | texts | attribution | 9 docs / 2,813 passages |
+| `oic-htr` | texts | attribution | 373 docs / 25,792 passages |
+| `pceec2` | treebank | nc | 4,969 docs / 105,382 passages |
+| `pcmep` | treebank | research_private | 57 docs / 21,693 passages |
+| `perseus-anglit` | texts | attribution | 2 docs / 86 passages |
+| `ppchy` | treebank | nc | 63 docs / 17,861 passages |
+| `proiel` | treebank | nc | 12 docs / 51,621 passages |
+| `rea` | texts | nc | 127 docs / 43,489 passages |
+| `ref` | texts | attribution | 190 docs / 447,115 passages |
+| `rem` | texts | attribution | 406 docs / 355,449 passages |
+| `ren` | texts | attribution | 235 docs / 297,504 passages |
+| `rundata` | inscriptions | odbl | 30,647 docs / 30,645 passages |
+| `runesdb` | texts | attribution | 983 docs / 1,981 passages |
+| `saga-corpus` | texts | attribution | 49 docs / 101,308 passages |
+| `sdhk` | texts | attribution | 12,169 docs / 150,522 passages |
+| `sks` | texts | open | 211 docs / 44,242 passages |
+| `stationers-register` | texts | attribution | 10,453 docs / 26,047 passages |
+| `statutes-realm` | texts | open | 661 docs / 8,053 passages |
+| `transcriboquest-2025` | texts | attribution | 7 docs / 1,272 passages |
+| `ud` | treebank | nc | 143 docs / 430,465 passages |
+| `wellcome` | texts | open | 26,014 docs / 5,939,759 passages |
+| `wiktionary-ang` | dictionary | attribution | 68,904 entries |
+| `wiktionary-dum` | dictionary | attribution | 2,342 entries |
+| `wiktionary-enm` | dictionary | attribution | 56,687 entries |
+| `wiktionary-gmh` | dictionary | attribution | 2,142 entries |
+| `wiktionary-gmq-osw` | dictionary | attribution | 1,440 entries |
+| `wiktionary-goh` | dictionary | attribution | 3,744 entries |
+| `wiktionary-got` | dictionary | attribution | 23,034 entries |
+| `wiktionary-non` | dictionary | attribution | 11,403 entries |
+| `wiktionary-odt` | dictionary | attribution | 1,876 entries |
+| `wiktionary-ofs` | dictionary | attribution | 654 entries |
+| `wiktionary-osx` | dictionary | attribution | 2,337 entries |
+| `wiktionary-sco` | dictionary | attribution | 6,042 entries |
+| `wulfila` | texts | nc | 21 docs / 4,340 passages |
+| `ycoe` | texts | research_private | 100 docs / 109,657 passages |
+| `ycoep` | texts | research_private | 14 docs / 6,333 passages |
+| `zoega` | dictionary | attribution | 29,951 entries |
+
+Private research materials are not listed.
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `en` 605,341 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 59 more (`nabu axis germanic` lists all).
+
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
 
 ## Terminal setup
 

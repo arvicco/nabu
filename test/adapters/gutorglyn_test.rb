@@ -12,6 +12,7 @@ require "tmpdir"
 # Ieuan ap Tudur Penllyn.
 class GutorglynTest < Minitest::Test
   include AdapterConformance
+  include PacedCrawlUnservedWiring
   include StoreTestDB
 
   FIXTURES = Nabu::TestSupport.fixtures("gutorglyn")
@@ -22,6 +23,12 @@ class GutorglynTest < Minitest::Test
   def conformance_adapter = Nabu::Adapters::Gutorglyn.new
   def conformance_workdir = FIXTURES
   def conformance_expected_source_id = "gutorglyn"
+
+  # The unserved law over the lane's real engine (PacedCrawlUnservedWiring).
+  def pcu_lane(dir)
+    lane = adapter
+    [lane.paced_crawls(dir).values.first, ->(id) { lane.send(:poem_path, dir, id) }]
+  end
 
   def test_manifest_is_research_private_with_the_footer_quoted
     manifest = adapter.manifest

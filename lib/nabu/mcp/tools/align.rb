@@ -24,7 +24,8 @@ module Nabu
         "(reason not_attested|not_synced) and omitted from the per-ref columns, so a chapter stays " \
         "readable. A SINGLE ref folds the same way by default: witnesses with nothing at the ref " \
         "(no_match / not_synced) collapse into `absent_witnesses` (label + reason) with " \
-        "`absent_counts`, and only attesting/withheld witnesses keep full blocks; `long: true` " \
+        "`absent_counts`, and only attesting/withheld witnesses keep full blocks; absent_witnesses names " \
+        "at most #{Query::Align::ABSENT_NAMED} (absent_truncated says when more were counted); `long: true` " \
         "restores every witness column. `collate: true` returns a witness DIFF instead: an apparatus per " \
         "(language, script) cell (base reading + each witness's real differences — sub/del/ins/move, " \
         "counted — with words compared after the search fold but quoted as written), with cross-script " \
@@ -61,8 +62,10 @@ module Nabu
                   description: "Single ref: list EVERY registered witness in full (no_match / " \
                                "not_synced columns included) instead of folding the absent ones " \
                                "into absent_witnesses + absent_counts (the default — the nt hub " \
-                               "registers ~189 manuscripts, most absent at any verse). Ranges " \
-                               "keep their own absent-from-every-ref summary either way." },
+                               "registers some 375 witnesses, most absent at any verse). Ranges " \
+                               "keep their own absent-from-every-ref summary either way. On both, " \
+                               "absent_witnesses names only the first #{Query::Align::ABSENT_NAMED} " \
+                               "unless long: true (absent_counts always counts them all)." },
           include_restricted: INCLUDE_RESTRICTED_SCHEMA
         },
         required: ["ref"],
@@ -87,7 +90,7 @@ module Nabu
         result = Query::Align.new(catalog: catalog, fulltext: fulltext, registry: registry)
                              .run(ref, work: string_arg(args, "work"))
         json(if result.is_a?(Query::Align::RangeResult)
-               align_range_payload(result, include_restricted: include_restricted)
+               align_range_payload(result, include_restricted: include_restricted, long: args["long"] == true)
              else
                align_payload(result, include_restricted: include_restricted, long: args["long"] == true)
              end)
@@ -123,11 +126,13 @@ module Nabu
         {
           type: "alignment", work: result.work, title: result.title, ref: result.ref,
           witnesses: shown.map { |witness| align_witness_payload(witness, include_restricted) },
-          absent_witnesses: absent.map { |witness| { label: witness.label, reason: witness.reason.to_s } },
+          absent_witnesses: absent_rows(absent, long: long),
           absent_counts: absent_counts(absent),
+          absent_truncated: absent_truncated?(absent, long: long),
           note: "#{attesting} of #{result.witnesses.size} registered witnesses attest #{result.ref}; " \
                 "statuses: ok (sentences follow), no_match (verse absent from that witness), " \
-                "not_synced (registered, no data yet), withheld (license-excluded)#{single_fold_note(absent)}"
+                "not_synced (registered, no data yet), withheld (license-excluded)#{single_fold_note(absent)}" \
+                "#{absent_cap_note(absent, long: long)}"
         }
       end
 
@@ -145,6 +150,25 @@ module Nabu
           total: absent.size }
       end
 
+      # The absent list names at most Query::Align::ABSENT_NAMED witnesses
+      # (the full library's nt hub registers ~375, most absent at any verse);
+      # absent_counts always counts them all, and long: true names every one.
+      def absent_rows(absent, long:)
+        rows = long ? absent : absent.first(Query::Align::ABSENT_NAMED)
+        rows.map { |witness| { label: witness.label, reason: witness.reason.to_s } }
+      end
+
+      def absent_truncated?(absent, long:)
+        !long && absent.size > Query::Align::ABSENT_NAMED
+      end
+
+      def absent_cap_note(absent, long:)
+        return "" unless absent_truncated?(absent, long: long)
+
+        "; absent_witnesses names the first #{Query::Align::ABSENT_NAMED} of #{absent.size} " \
+          "(absent_counts counts them all) — pass long: true to list every one"
+      end
+
       def single_fold_note(absent)
         return "" if absent.empty?
 
@@ -156,19 +180,21 @@ module Nabu
       # order (each carrying the same witness columns as a single-ref reply),
       # and the honest cap accounting — total refs, how many are shown, whether
       # the ceiling clipped them (nabu_define's cap style).
-      def align_range_payload(result, include_restricted:)
+      def align_range_payload(result, include_restricted:, long: false)
         {
           type: "alignment_range", work: result.work, title: result.title, query: result.query,
           total_refs: result.total, shown_refs: result.groups.size, truncated: result.truncated,
           # P11-9: witnesses absent from EVERY ref are summarized here once and
           # dropped from the per-ref witness arrays (the per-ref columns stay
           # readable). reason: not_attested (live, verses absent) | not_synced.
-          absent_witnesses: result.absent.map { |witness| { label: witness.label, reason: witness.reason.to_s } },
+          absent_witnesses: absent_rows(result.absent, long: long),
+          absent_counts: absent_counts(result.absent),
+          absent_truncated: absent_truncated?(result.absent, long: long),
           refs: result.groups.map do |group|
             { ref: group.ref,
               witnesses: group.witnesses.map { |witness| align_witness_payload(witness, include_restricted) } }
           end,
-          note: range_note(result)
+          note: "#{range_note(result)}#{absent_cap_note(result.absent, long: long)}"
         }
       end
 

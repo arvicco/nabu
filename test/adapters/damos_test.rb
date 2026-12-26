@@ -221,6 +221,7 @@ module Adapters
         when :denied then { status: 403, body: PacedCrawlConformance::PC_REFUSAL_BODY }
         when :empty then { status: 200, body: EMPTY_ITEM }
         when :timeout then raise Net::ReadTimeout
+        when :unserved then { status: 500, body: "server error" }
         when :fatal then { status: 400, body: "bad request" }
         end
       end
@@ -331,17 +332,19 @@ module Adapters
 
     # A missing id answers HTTP 500 (probed 2026-10-18: /ajaxitem/9999999/
     # → 500 with an HTML error page), so a lone persistent 500 is
-    # ledgered under its own class rather than wedging every resume.
-    def test_a_lone_server_error_is_retried_then_ledgered
+    # recorded as not served (the engine's unserved rule) rather than
+    # wedging every resume, and asked again at the next sync.
+    def test_a_lone_server_error_is_asked_once_more_then_recorded_not_served
       failing = stub_request(:get, format(ITEM, "2")).to_return(status: 500, body: "<html>Server Error</html>")
       stub_request(:get, format(ITEM, "3")).to_return(status: 200, body: item_body("755"))
       Dir.mktmpdir do |dir|
         report = crawl_over(dir, %w[2 3]).slice!
-        assert_requested failing, times: D::TIMEOUT_ATTEMPTS
-        assert_equal [1, ["2"]], [report.ok, report.stuck]
-        assert_equal ["2"], ledger_on_disk(dir)["server-error"]
+        assert_requested failing, times: 2
+        assert_equal [1, []], [report.ok, report.stuck]
+        assert_equal 500, ledger_on_disk(dir).dig(Nabu::PacedCrawl::UNSERVED, "2", "http_status")
+        assert_empty ledger_on_disk(dir)["server-error"]
         assert_empty ledger_on_disk(dir)["timeout-stuck"]
-        assert_equal [:timeout, 500], report.samples.first.values_at(:status, :http_status)
+        assert_equal [:unserved, 500], report.samples.first.values_at(:status, :http_status)
       end
     end
 
@@ -369,41 +372,39 @@ module Adapters
       end
     end
 
-    # THE ENGINE LAW (a deliberate delta from the hand-rolled crawl, which
-    # committed a short trailing run at slice end): a failure still staged
-    # when the slice ends stays UNLEDGERED and is re-asked next slice; it
-    # commits once a later id answers.
-    def test_a_trailing_failure_at_slice_end_stays_unledgered_and_is_re_asked
+    # A trailing timeout still staged when the slice ends stays UNLEDGERED
+    # and is re-asked next slice (the engine's outage law); a trailing 5xx
+    # is recorded not served at the slice's end — the record is asked again
+    # at the next sync anyway.
+    def test_a_trailing_failure_at_slice_end_is_recorded_not_served
       stub_request(:get, format(ITEM, "1")).to_return(status: 200, body: item_body("755"))
       failing = stub_request(:get, format(ITEM, "2")).to_return(status: 500)
       stub_request(:get, format(ITEM, "3")).to_return(status: 200, body: item_body("755"))
       Dir.mktmpdir do |dir|
         report = crawl_over(dir, %w[1 2 3], slice: 2).slice!
-        assert_empty ledger_on_disk(dir)["server-error"], "no later id confirmed upstream alive"
-        assert_equal({ aborted: false, count: 1, ids: ["2"] }, report.outage.slice(:aborted, :count, :ids))
-        assert(report.lines.any? { |line| line.include?("OUTAGE STAGE") }, report.lines.inspect)
+        assert_nil report.outage
+        assert_equal ["2"], ledger_on_disk(dir).fetch(Nabu::PacedCrawl::UNSERVED).keys
 
         crawl_over(dir, %w[1 2 3], slice: 2).slice!
-        assert_requested failing, times: 2 * D::TIMEOUT_ATTEMPTS
-        assert_equal ["2"], ledger_on_disk(dir)["server-error"], "item 3 answering commits it"
+        assert_requested failing, times: 4 # the next engine asks it again (and once more)
+        assert_equal ["2"], ledger_on_disk(dir).fetch(Nabu::PacedCrawl::UNSERVED).keys
       end
     end
 
-    # …and its consequence at the very END of the cone: a genuinely bad
-    # last id is re-asked every slice, never reaching cone-exhausted — a
-    # chained run stops loudly on the declared zero-yield budget instead.
-    def test_a_bad_last_id_stops_a_chain_on_the_zero_yield_budget
+    # …and at the very END of the cone: a genuinely bad last id is recorded
+    # once and the cone ends; a chained run (one engine) does not ask it
+    # again — the next sync does.
+    def test_a_bad_last_id_lets_a_chain_reach_the_end_of_the_cone
       stub_request(:get, format(ITEM, "1")).to_return(status: 200, body: item_body("755"))
-      stub_request(:get, format(ITEM, "2")).to_return(status: 500)
+      failing = stub_request(:get, format(ITEM, "2")).to_return(status: 500)
       Dir.mktmpdir do |dir|
         paced_crawl_hold!(dir, "1")
         engine = crawl_over(dir, %w[1 2])
         summary = Nabu::PacedCrawl::Chain.new(engine: engine, slices: 5, log: StringIO.new).run!
-        assert_predicate summary, :stalled?
-        assert_match(/3 consecutive zero-yield slice\(s\)/, summary.stop_reason)
-        assert_equal 3, summary.reports.size
-        refute(summary.reports.any? { |r| r.classification == :cone_exhausted })
-        assert_empty ledger_on_disk(dir)["server-error"]
+        refute_predicate summary, :stalled?
+        assert_equal :cone_exhausted, summary.reports.last.classification
+        assert_requested failing, times: 2
+        assert_equal ["2"], ledger_on_disk(dir).fetch(Nabu::PacedCrawl::UNSERVED).keys
       end
     end
 
@@ -419,7 +420,7 @@ module Adapters
         crawl = crawl_over(dir, %w[1 2 3 4])
         assert_equal [], crawl.ledger["empty"], "a missing class defaults empty"
         crawl.slice!
-        assert_equal ["4"], asked
+        assert_equal %w[3 4], asked, "a lane verdict is never re-asked; the old server-error id is asked again"
       end
     end
 

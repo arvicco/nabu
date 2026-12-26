@@ -94,8 +94,11 @@ module Nabu
     # Paced at DELAY = 5 s (robots.txt names no delay). Ledgered in
     # .hawramani-lexicon-crawl.json and never re-asked: 403/404/410
     # ("denied"), a 200 that is not an entry post ("no-entry" — a
-    # maintenance or challenge page), a timeout or 5xx after the retries
-    # ("timeout-stuck" / "server-error"). A held post is never re-fetched.
+    # maintenance or challenge page), a timeout after the retries
+    # ("timeout-stuck"). A 5xx is the engine's unserved rule: asked once
+    # more, recorded with status and date, asked again at the next sync
+    # (the old "server-error" class hands its ids to that record). A held
+    # post is never re-fetched.
     #
     # == Documents and entries
     #
@@ -161,7 +164,7 @@ module Nabu
       ENTRY_CRAWL = Nabu::PacedCrawl::Spec.new(
         name: "entries", ledger_file: LEDGER_FILE,
         classes: { denied: "denied", empty: NO_ENTRY, timeout: STUCK },
-        subclasses: { timeout: [SERVER_ERROR] },
+        subclasses: { timeout: [SERVER_ERROR] }, unserved_from: [SERVER_ERROR],
         delay: DELAY, slice: SLICE, timeout_attempts: TIMEOUT_ATTEMPTS, timeout_backoff: TIMEOUT_BACKOFF,
         outage_statuses: [:timeout], outage_run: OUTAGE_RUN,
         schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 8, stop_after_zero_slices: 1)
@@ -618,7 +621,7 @@ module Nabu
 
       # One GET → a PacedCrawl::Outcome: :ok (the post held), :denied (a
       # refusal), :empty (a 200 that is not an entry post — no-entry),
-      # :timeout (transport timeout, or a 5xx — server-error).
+      # :timeout (transport timeout), :unserved (a 5xx).
       def fetch_entry!(workdir, id)
         response, = Nabu::RedirectFollow.get(
           format(POST_URL, id), http: @http, error: Nabu::FetchError,
@@ -626,7 +629,7 @@ module Nabu
                                 headers: { "User-Agent" => @user_agent }
         )
         return outcome(:denied, response) if DENIED_STATUSES.include?(response.status)
-        return outcome(:timeout, response, ledger_class: SERVER_ERROR) if SERVER_ERRORS.include?(response.status)
+        return outcome(:unserved, response) if SERVER_ERRORS.include?(response.status)
 
         body = response.body.to_s.b
         return outcome(:empty, response) unless body.include?(ENTRY_MARK) && body.include?("postid-")

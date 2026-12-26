@@ -158,6 +158,10 @@ capabilities:
     desc: serve the read-only tool set to an AI client over MCP
     surfaces: {cli: [mcp]}
     layers: [catalog]
+  front_end:
+    desc: Nabu Server — the reader's pages in a web browser (search, read, dictionary, sign card) over the same read-only tools
+    surfaces: {cli: [server]}
+    layers: [catalog, passages_fts, dictionaries, sign_data, ledger]
   desk_skills:
     desc: the research-desk Claude skills, driving the MCP tools per desk
     surfaces: {skill: ["skills/nabu-*"]}

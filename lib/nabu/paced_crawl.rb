@@ -20,9 +20,14 @@ module Nabu
   #   held      -> id => true when the id's payload is already on disk
   #   fetch_one -> id => an Outcome (:ok / :denied / :empty / :timeout) with
   #                its evidence ({http_status:, body_head:}); :ok means the
-  #                lambda stored the payload (held? turns true). Anything
-  #                that is not a terminal answer (5xx, network) RAISES — the
-  #                crawl is resumable, the ledger already holds what the
+  #                lambda stored the payload (held? turns true). One id
+  #                upstream cannot serve now (:unserved — or a per-item
+  #                5xx / 404 / unparsable body raised) is THE UNSERVED
+  #                RULE's: asked once more, recorded with its status and
+  #                date, the read goes on, asked again at the next engine's
+  #                first slice. Anything else that is not a terminal answer
+  #                (a 403 or 429 the lane leaves unmapped, network) RAISES —
+  #                the crawl is resumable, the ledger already holds what the
   #                slice learned. Outcome.halt is the CLEAN STOP (a 429, a
   #                quota floor): the slice ends at once, the id stays
   #                selectable, the report classifies :clean_stop. A lane
@@ -67,7 +72,7 @@ module Nabu
     # signature — a slice that would re-offer the same ids forever).
     class FrozenFrontierError < Error; end
 
-    STATUSES = %i[ok denied empty timeout halt].freeze
+    STATUSES = %i[ok denied empty timeout halt unserved].freeze
     TERMINAL = %i[denied empty timeout].freeze
     # The ledger section the engine persists its last report into, beside
     # the classes (each an array of ids).
@@ -76,6 +81,45 @@ module Nabu
     # ({marker => {"at", "class", "released"}}), beside last_slice and
     # outside every codec.
     RELEASED = "released"
+    # THE UNSERVED RULE — one item upstream cannot serve never stops a
+    # read. An :unserved answer (fetch_one's own, or the engine's reading
+    # of what fetch_one raised: a per-item HTTP 5xx, a 404/410 on a listed
+    # id, a body that would not parse) is asked once more, then RECORDED
+    # as not served — the engine-owned ledger section of this name,
+    # {id => {"http_status", "at", "since", "note"}}, outside every codec
+    # — and the read goes on. It is no verdict on the id: the first slice
+    # of the next engine (the next sync, the next crawl run) asks every
+    # recorded id again. What still stops the read: a refusal the lane
+    # does not map (403, a challenge), a 429, any failure outside
+    # fetch_one (the index or listing), UNSERVED_RUN unservable ids with
+    # no live answer between them, more than UNSERVED_MAX fresh ones in
+    # one slice — the last two as an outage abort, the run dropped
+    # unrecorded.
+    UNSERVED = "unserved"
+    # const: unservable ids in a row (no live answer between) that stop a
+    # slice — the run both paced readers mended before this rule used
+    # (their outage_run, 3)
+    UNSERVED_RUN = 3
+    # const: more fresh unservable ids than this in one slice stop it —
+    # the site or the fetcher is at fault, not the items (the aligned
+    # Buddhist texts' reader's bound, 5)
+    UNSERVED_MAX = 5
+    # const: the HTTP statuses that, raised from fetch_one, mean "this one
+    # item cannot be served now" (a server error building that page, a
+    # listed id the server does not find) — never 403/429, which refuse
+    UNSERVED_HTTP = [404, 410, *(500..599)].freeze
+    # RedirectFollow's words for a status outside +accept+ ("HTTP 500 for
+    # <url>"), wherever a lane's message wraps them.
+    HTTP_ANSWER = /\bHTTP (\d{3}) for \S/
+
+    # The status an error raised from fetch_one names, when it is one of
+    # UNSERVED_HTTP (nil otherwise: the error stops the read).
+    def self.unservable_status(error)
+      return nil unless error.is_a?(Nabu::FetchError)
+
+      code = error.message[HTTP_ANSWER, 1]&.to_i
+      code if UNSERVED_HTTP.include?(code)
+    end
     REFUSAL_SAMPLES = 3
     LOOKAHEAD_PROBES = 6
     BODY_HEAD_BYTES = 80
@@ -302,12 +346,16 @@ module Nabu
     # id answers otherwise (upstream alive — the failures were real), and
     # +outage_run+ consecutive staged answers abort the slice with the run
     # dropped unledgered (upstream is down; the run is re-asked next slice).
+    # +unserved_from+ names a lane's own class from before THE UNSERVED
+    # RULE (a "server-error" subclass ledgered for good): its ids read as
+    # the engine's unserved record — asked again by the next engine's first
+    # slice as ids recorded earlier — and the class reads empty from then.
     Spec = Data.define(:name, :ledger_file, :classes, :subclasses, :delay, :slice,
                        :timeout_attempts, :timeout_backoff, :schedule, :codec,
-                       :outage_statuses, :outage_run) do
+                       :outage_statuses, :outage_run, :unserved_from) do
       def initialize(name:, ledger_file:, classes:, delay:, slice:, schedule:, subclasses: {},
                      timeout_attempts: 3, timeout_backoff: 5.0, codec: FLAT_CODEC,
-                     outage_statuses: [], outage_run: nil)
+                     outage_statuses: [], outage_run: nil, unserved_from: [])
         raise ArgumentError, "codec must answer #load and #dump" unless
           codec.respond_to?(:load) && codec.respond_to?(:dump)
 
@@ -317,6 +365,14 @@ module Nabu
         unknown = classes.keys - TERMINAL
         raise ArgumentError, "classes map only #{TERMINAL.inspect} (got #{unknown.inspect})" unless unknown.empty?
         raise ArgumentError, "classes must declare at least one ledger class" if classes.empty?
+
+        declared = [*classes.values, *subclasses.values.flatten].map(&:to_s)
+        raise ArgumentError, "#{UNSERVED.inspect} is the engine's own record, not a lane's ledger class" if
+          declared.include?(UNSERVED)
+
+        unserved_from = Array(unserved_from).map(&:to_s).freeze
+        raise ArgumentError, "unserved_from names declared classes only (got #{unserved_from.inspect})" unless
+          (unserved_from - declared).empty?
 
         orphans = subclasses.keys - classes.keys
         raise ArgumentError, "subclasses refine declared classes only (got #{orphans.inspect})" unless orphans.empty?
@@ -330,7 +386,7 @@ module Nabu
               subclasses: subclasses.transform_values { |names| Array(names).map(&:to_s).freeze }.freeze,
               delay: Float(delay), slice: slice,
               timeout_attempts: timeout_attempts, timeout_backoff: Float(timeout_backoff), schedule: schedule,
-              codec: codec, outage_statuses: outage_statuses, outage_run: outage_run)
+              codec: codec, outage_statuses: outage_statuses, outage_run: outage_run, unserved_from: unserved_from)
       end
 
       def self.validate_outage!(statuses, run, classes)
@@ -356,7 +412,7 @@ module Nabu
 
     # One answer from fetch_one. +ledger_class+ (terminal answers only)
     # names one of the Spec's subclasses for the status; nil ledgers the
-    # status's own class.
+    # status's own class. An :unserved answer is the engine's (UNSERVED).
     #
     # A :halt (Outcome.halt) is the CLEAN STOP: upstream said "no more for
     # now" (a 429, a quota floor read off a good answer's header). It is no
@@ -391,6 +447,10 @@ module Nabu
 
       def ok? = status == :ok
       def halt? = status == :halt
+      # Upstream could not serve this one id now (THE UNSERVED RULE): a
+      # 5xx, a listed id not found, a 200 that is not the page (no text
+      # block) — never a verdict, asked again at the next engine's slice.
+      def unserved? = status == :unserved
       def http_status = evidence[:http_status]
       def body_head = evidence[:body_head]
     end
@@ -426,12 +486,16 @@ module Nabu
     # (#to_json_h) into the ledger's last_slice section.
     Report = Data.define(:name, :at, :classification, :slice, :census, :held, :ledgered, :remaining,
                          :strays, :attempted, :ok, :refused, :stuck, :frontier, :statuses, :samples,
-                         :reprobe, :lookahead, :requests, :elapsed, :halt, :outage, :handed_back) do
+                         :reprobe, :lookahead, :requests, :elapsed, :halt, :outage, :handed_back,
+                         :unserved) do
       include Render
 
       # +handed_back+: the refusals a whole-site block made this slice
       # write, taken back out of the ledger (Engine#slice!) — 0 when none.
-      def initialize(handed_back: 0, **rest) = super
+      # +unserved+: the ids this slice recorded as not served
+      # ([{id:, http_status:, body_head:, again:}], again = asked again
+      # after an earlier read's record).
+      def initialize(handed_back: 0, unserved: [], **rest) = super
 
       def zero_yield? = ok.zero?
       # The slice ended on a clean stop (Outcome.halt): halt is {id:,
@@ -460,6 +524,7 @@ module Nabu
                            ledgered_delta: ledgered.values.sum { |pair| pair[:after] - pair[:before] })
         out << frontier_text
         out << samples_text unless samples.empty?
+        out << unserved_text unless unserved.empty?
         out << reprobe_text if reprobe
         out << lookahead_text unless lookahead.empty?
         out << pace_text
@@ -510,6 +575,7 @@ module Nabu
         span = ids.size == 1 ? ids.first : "#{ids.first}…#{ids.last}"
         what = "#{outage[:count]}#{' consecutive' if outage[:aborted]} outage answer(s) " \
                "(#{outage[:statuses].join(', ')}) at #{span}"
+        what = "#{outage[:why]}; #{what}" if outage[:why]
         last = "last: #{outage[:last][:id]} #{evidence_text(outage[:last])}"
         if outage[:aborted]
           "OUTAGE ABORT: #{what} — upstream looks down; the run was dropped unledgered and stays selectable " \
@@ -549,6 +615,15 @@ module Nabu
 
       def samples_text
         "refusal samples: #{samples.map { |entry| "#{entry[:id]} #{evidence_text(entry)}" }.join('; ')}"
+      end
+
+      def unserved_text
+        items = unserved.map do |entry|
+          status = entry[:http_status] ? "HTTP #{entry[:http_status]}" : "unreadable"
+          "#{entry[:id]} #{status}#{' (again)' if entry[:again]}"
+        end
+        "NOT SERVED upstream: #{items.join('; ')} — recorded with status and date, the read went on; " \
+          "asked again at the next sync"
       end
 
       def reprobe_text
@@ -643,11 +718,34 @@ module Nabu
         @now = now
         @requests = 0
         @ledger = nil
+        @reasked = nil # the ids this engine's first slice asked again (THE UNSERVED RULE)
+        @reasked_meta = {}
+      end
+
+      # The ids recorded as not served, {id => {"http_status", "at",
+      # "since", "note"}} in id order, as on disk.
+      def unserved
+        load_ledger! if @ledger.nil?
+        @unserved.sort.to_h
       end
 
       # Whether the universe names no id at all (no list held), read
       # offline — no held? scan.
       def universe_empty? = @universe.call.empty?
+
+      # The ids a slice would select now (universe − held − ledgered, in
+      # census order), read offline — no request.
+      def selectable
+        load_ledger!
+        scan.selectable
+      end
+
+      # ONE id asked through the lane's fetch_one at its pace, retried as a
+      # slice retries (timeouts; an unservable answer once more), recorded
+      # nowhere (no ledger, no report): the wider sample before a long read
+      # (PacedCrawl::Sample). An :ok answer stored its payload as any slice
+      # would.
+      def ask_one(id) = fetch_with_retries(id.to_s)
 
       # Every request this engine has made (slices and probes alike).
       attr_reader :requests
@@ -657,12 +755,14 @@ module Nabu
       # A copy of this engine with +held+ and/or +fetch_one+ wrapped: each
       # override is called as (id, original) — the conformance suite's
       # bookkeeping-bug injection (a lying held? oracle, an :ok that stores
-      # nothing) against a lane's real wiring.
-      def rewire(held: nil, fetch_one: nil)
+      # nothing) against a lane's real wiring. +universe+ (a lambda) and
+      # +spec+ replace the lane's own (the unserved law's id list and slice
+      # over a lane's real fetch).
+      def rewire(held: nil, fetch_one: nil, universe: nil, spec: nil)
         original_held = @held
         original_fetch = @fetch_one
         self.class.new(
-          spec: spec, dir: dir, universe: @universe, progress: @progress,
+          spec: spec || self.spec, dir: dir, universe: universe || @universe, progress: @progress,
           clock: @clock, sleeper: @sleeper, now: @now, releases: @releases,
           held: held ? ->(id) { held.call(id, original_held) } : original_held,
           fetch_one: fetch_one ? ->(id) { fetch_one.call(id, original_fetch) } : original_fetch
@@ -736,7 +836,7 @@ module Nabu
         return nil if first.nil? || last.nil?
 
         universe[first...last].each_with_object({}) do |id, span|
-          klass = spec.class_names.find { |name| @ledger[name].include?(id) } or next
+          klass = all_classes.find { |name| @ledger[name].include?(id) } or next
           (span[klass] ||= []) << id
         end
       end
@@ -746,6 +846,7 @@ module Nabu
       def slice!
         load_ledger!
         apply_releases!
+        reask_unserved! if @reasked.nil?
         started = @clock.call
         requests_before = @requests
         before = scan
@@ -814,9 +915,29 @@ module Nabu
         @last_slice = slice
       end
 
+      # The engine-owned record beside the lane's classes.
+      def all_classes = [*spec.class_names, UNSERVED]
+
+      # THE UNSERVED RULE's ask again: the first slice of every engine
+      # hands each recorded id back to selection (in memory; the slice
+      # writes), its record kept aside so a second failure keeps the date
+      # it was first recorded and counts toward no breaker.
+      def reask_unserved!
+        @reasked = @unserved.keys.to_set
+        @reasked_meta = @unserved.dup
+        return if @reasked.empty?
+
+        @unserved.clear
+        @ledger[UNSERVED].clear
+        sample = @reasked.first(3).join(", ")
+        say("#{spec.name}: #{@reasked.size} id(s) not served at an earlier read asked again " \
+            "(#{sample}#{'…' if @reasked.size > 3})")
+      end
+
       def run_slice(census)
         tally = { asked: [], ok: 0, refused: spec.class_names.to_h { |klass| [klass, 0] },
-                  stuck: [], refusals: [], halt: nil, staged: [], outage: nil, trail: [] }
+                  stuck: [], refusals: [], halt: nil, staged: [], outage: nil, trail: [], unserved: [],
+                  fresh_unserved: 0 }
         census.selectable.each do |id|
           break if tally[:asked].size >= spec.slice
           next if @held.call(id) # held since the scan: never re-fetched
@@ -824,7 +945,10 @@ module Nabu
           outcome = fetch_with_retries(id)
           break note_halt!(tally, id, outcome) if outcome.halt?
 
-          if spec.outage?(outcome.status)
+          if outcome.unserved?
+            stage_unserved!(tally, id, outcome)
+            break if tally[:outage]
+          elsif spec.outage?(outcome.status)
             stage!(tally, id, outcome)
             break if tally[:outage]
           else
@@ -887,11 +1011,56 @@ module Nabu
         ledger_class!(id, outcome)
         tally[:asked] << id
         tally[:staged] << [id, outcome]
-        return if tally[:staged].size < spec.outage_run
+        return if tally[:staged].count { |_id, staged| !staged.unserved? } < spec.outage_run
 
         tally[:outage] = outage_entry(tally[:staged], aborted: true)
         say("#{spec.name}: #{tally[:staged].size} consecutive outage answer(s) — upstream looks down; " \
             "slice aborted, the run left unledgered")
+      end
+
+      # THE UNSERVED RULE: an id asked again after an earlier record is
+      # recorded at once (it says nothing of upstream now); a fresh one is
+      # staged like an outage answer — committed when a later id answers,
+      # or at the slice's end — and UNSERVED_RUN staged in a row, or more
+      # than UNSERVED_MAX fresh in the slice, abort it with the staged run
+      # dropped unrecorded.
+      def stage_unserved!(tally, id, outcome)
+        tally[:asked] << id
+        if @reasked.include?(id)
+          record_unserved!(tally, id, outcome)
+          return write_ledger!
+        end
+
+        tally[:staged] << [id, outcome]
+        tally[:fresh_unserved] += 1
+        run = tally[:staged].count { |_id, staged| staged.unserved? }
+        if run >= UNSERVED_RUN
+          why = "#{run} unservable id(s) in a row"
+        elsif tally[:fresh_unserved] > UNSERVED_MAX
+          why = "#{tally[:fresh_unserved]} unservable id(s) in one slice (more than #{UNSERVED_MAX}) — the site " \
+                "or the fetcher is at fault, not the items"
+        else
+          return
+        end
+        tally[:outage] = outage_entry(tally[:staged], aborted: true).merge(why: why)
+        say("#{spec.name}: #{why} — slice aborted, the run left unrecorded")
+      end
+
+      # Into the engine's own record (in memory; the caller writes): the
+      # status and date of this answer, the date first recorded kept.
+      def record_unserved!(tally, id, outcome)
+        at = @now.call.iso8601
+        since = @reasked_meta.dig(id, "since") || @reasked_meta.dig(id, "at") || at
+        @unserved[id] = { "http_status" => outcome.http_status, "at" => at, "since" => since,
+                          "note" => outcome.body_head }.compact
+        @ledger[UNSERVED] << id
+        tally[:refused][UNSERVED] = tally[:refused].fetch(UNSERVED, 0) + 1
+        tally[:trail] << [id, UNSERVED]
+        tally[:refusals] << [id, outcome]
+        tally[:unserved] << evidence(id, outcome).slice(:id, :http_status, :body_head)
+                                                 .merge(again: @reasked.include?(id))
+        say("#{spec.name}: #{id} not served (#{outcome.http_status ? "HTTP #{outcome.http_status}" : 'unreadable'}) " \
+            "— recorded, the read goes on")
       end
 
       # A later id answered: upstream is alive, the staged failures were
@@ -899,17 +1068,25 @@ module Nabu
       def commit_staged!(tally)
         return if tally[:staged].empty?
 
-        tally[:staged].each { |id, outcome| ledger!(tally, id, outcome) }
+        tally[:staged].each do |id, outcome|
+          outcome.unserved? ? record_unserved!(tally, id, outcome) : ledger!(tally, id, outcome)
+        end
         tally[:staged].clear
         write_ledger!
       end
 
-      # Staged answers no later id confirmed when the slice ended stay
-      # unledgered (re-asked next slice); the report names them.
+      # At the slice's end the staged unservable ids are recorded (a record
+      # is asked again at the next engine anyway); staged outage answers no
+      # later id confirmed stay unledgered (re-asked next slice), and the
+      # report names them.
       def note_uncommitted!(tally)
         return if tally[:outage] || tally[:staged].empty?
 
-        tally[:outage] = outage_entry(tally[:staged], aborted: false)
+        unserved, staged = tally[:staged].partition { |_id, outcome| outcome.unserved? }
+        unserved.each { |id, outcome| record_unserved!(tally, id, outcome) }
+        write_ledger! unless unserved.empty?
+        tally[:staged] = staged
+        tally[:outage] = outage_entry(staged, aborted: false) unless staged.empty?
       end
 
       def outage_entry(staged, aborted:)
@@ -931,16 +1108,38 @@ module Nabu
       def request(id)
         @sleeper.call(spec.delay) if spec.delay.positive? && @requests.positive?
         @requests += 1
-        outcome = @fetch_one.call(id)
+        outcome = ask(id)
         raise Error, "#{spec.name}: fetch_one must answer a PacedCrawl::Outcome (got #{outcome.class})" unless
           outcome.is_a?(Outcome)
 
         outcome
       end
 
+      # fetch_one, with what it raises read by THE UNSERVED RULE: a body
+      # that would not parse, or an HTTP status of UNSERVED_HTTP, is this
+      # one id not served; anything else goes on up and stops the read.
+      def ask(id)
+        @fetch_one.call(id)
+      rescue Nabu::ParseError => e
+        Outcome.new(status: :unserved, evidence: { body_head: PacedCrawl.body_head(e.message) })
+      rescue Nabu::FetchError => e
+        status = PacedCrawl.unservable_status(e) or raise
+        Outcome.new(status: :unserved, evidence: { http_status: status, body_head: PacedCrawl.body_head(e.message) })
+      end
+
+      # An unservable answer is asked once more (after the lane's delay);
+      # the second answer stands, whatever it is.
+      def fetch_with_retries(id)
+        outcome = fetch_with_timeouts(id)
+        return outcome unless outcome.unserved?
+
+        say("#{spec.name}: #{id} not served (#{outcome.http_status || 'unreadable'}), asking once more…")
+        fetch_with_timeouts(id)
+      end
+
       # A timeout is retried with doubling backoff; only timeout_attempts
       # consecutive timeouts give up (the caller ledgers the timeout class).
-      def fetch_with_retries(id)
+      def fetch_with_timeouts(id)
         attempts = spec.timeout_attempts
         outcome = nil
         attempts.times do |attempt|
@@ -996,7 +1195,10 @@ module Nabu
         trail = tally[:trail]
         return 0 if trail.empty?
 
-        trail.each { |id, klass| @ledger[klass].delete(id) }
+        trail.each do |id, klass|
+          @ledger[klass].delete(id)
+          @unserved.delete(id) if klass == UNSERVED
+        end
         write_ledger!
         say("#{spec.name}: upstream refuses a held id — #{trail.size} refusal(s) of this slice handed back " \
             "(#{trail.first.first}…#{trail.last.first}), re-asked next slice")
@@ -1046,8 +1248,8 @@ module Nabu
                        elapsed:)
         refusals = tally[:refusals]
         statuses = refusals.map { |_id, outcome| outcome.http_status }.tally
-        ledgered = spec.class_names.to_h do |klass|
-          [klass, { before: before.ledgered[klass], after: after.ledgered[klass] }]
+        ledgered = (before.ledgered.keys | after.ledgered.keys).to_h do |klass|
+          [klass, { before: before.ledgered.fetch(klass, 0), after: after.ledgered.fetch(klass, 0) }]
         end
         Report.new(
           name: spec.name, at: @now.call.iso8601, classification: classification, slice: spec.slice,
@@ -1059,7 +1261,9 @@ module Nabu
           stuck: tally[:stuck], frontier: frontier(before, after), statuses: statuses,
           samples: refusals.first(REFUSAL_SAMPLES).map { |id, outcome| evidence(id, outcome) },
           reprobe: reprobe, lookahead: lookahead, requests: requests, elapsed: elapsed.to_f, halt: tally[:halt],
-          outage: tally[:outage], handed_back: handed_back
+          outage: tally[:outage], handed_back: handed_back,
+          # (a record a block handed back is not one)
+          unserved: tally[:unserved].select { |entry| @unserved.key?(entry[:id]) }
         )
       end
 
@@ -1074,7 +1278,7 @@ module Nabu
       def scan
         universe = Array(@universe.call).map(&:to_s).uniq
         positions = universe.each_with_index.to_h
-        names = spec.class_names
+        names = @ledger[UNSERVED].empty? ? spec.class_names : all_classes
         ledgered = names.to_h { |klass| [klass, 0] }
         held = []
         selectable = []
@@ -1106,17 +1310,30 @@ module Nabu
         data = {} unless data.is_a?(Hash)
         @last_slice = data[LAST_SLICE]
         @released = data[RELEASED].is_a?(Hash) ? data[RELEASED].dup : {}
-        @raw = data.except(LAST_SLICE, RELEASED)
+        @unserved = load_unserved(data[UNSERVED])
+        @raw = data.except(LAST_SLICE, RELEASED, UNSERVED)
         loaded = spec.codec.load(@raw)
         @ledger = spec.class_names.to_h { |klass| [klass, loaded.fetch(klass, Set.new).to_set] }
+        spec.unserved_from.each do |klass|
+          @ledger[klass].each { |id| @unserved[id] ||= { "note" => "recorded by the lane's #{klass} class" } }
+          @ledger[klass].clear
+        end
+        @ledger[UNSERVED] = @unserved.keys.to_set
+      end
+
+      def load_unserved(section)
+        return {} unless section.is_a?(Hash)
+
+        section.to_h { |id, meta| [id.to_s, meta.is_a?(Hash) ? meta : {}] }
       end
 
       def write_ledger!
         FileUtils.mkdir_p(dir)
         doc = spec.codec.dump(spec.class_names.to_h { |klass| [klass, @ledger[klass].dup] }, @raw)
-        @raw = doc.except(LAST_SLICE, RELEASED)
+        @raw = doc.except(LAST_SLICE, RELEASED, UNSERVED)
         doc = @raw.dup
         doc[RELEASED] = @released unless @released.empty?
+        doc[UNSERVED] = @unserved.sort.to_h unless @unserved.empty?
         doc[LAST_SLICE] = @last_slice if @last_slice
         File.write("#{ledger_path}.tmp", JSON.pretty_generate(doc))
         File.rename("#{ledger_path}.tmp", ledger_path)

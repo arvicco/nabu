@@ -246,4 +246,38 @@ class ShellTest < Minitest::Test
   def test_capture_within_of_a_missing_program_raises
     assert_raises(Nabu::Shell::Error) { Nabu::Shell.capture_within("/nonexistent/nabu-not-here", seconds: 1) }
   end
+
+  def test_background_reads_lines_and_stops_the_group_when_the_block_ends
+    pid = nil
+    value = Nabu::Shell.background("/bin/sh", "-c", "echo first; echo second; sleep 30 & sleep 30") do |session|
+      pid = session.pid
+      assert_equal "first", session.read_line(within: 5)
+      assert_equal "second", session.read_line(within: 5)
+      assert_nil session.read_line(within: 0.2), "nothing more within the wait"
+      :done
+    end
+    assert_equal :done, value
+    assert_raises(Errno::ESRCH) { Process.kill(0, pid) }
+  end
+
+  def test_background_stops_the_child_even_when_the_block_raises
+    pid = nil
+    assert_raises(RuntimeError) do
+      Nabu::Shell.background("/bin/sh", "-c", "sleep 30") do |session|
+        pid = session.pid
+        raise "boom"
+      end
+    end
+    assert_raises(Errno::ESRCH) { Process.kill(0, pid) }
+  end
+
+  def test_background_read_line_is_nil_after_the_child_ends
+    Nabu::Shell.background("/bin/sh", "-c", "exit 3") do |session|
+      assert_nil session.read_line(within: 5)
+    end
+  end
+
+  def test_background_of_a_missing_program_raises
+    assert_raises(Nabu::Shell::Error) { Nabu::Shell.background("/nonexistent/nabu-not-here") { flunk } }
+  end
 end

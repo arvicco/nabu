@@ -17,6 +17,7 @@ require "tmpdir"
 # data-bearing case SKIPs when absent — StrictSkips fails it on this box.
 class RhyddiaithTest < Minitest::Test
   include AdapterConformance
+  include PacedCrawlUnservedWiring
   include StoreTestDB
 
   SLUG = "rhyddiaith"
@@ -35,6 +36,19 @@ class RhyddiaithTest < Minitest::Test
   end
 
   def conformance_expected_source_id = SLUG
+
+  # The unserved law over the lane's real engine (PacedCrawlUnservedWiring):
+  # page ids of twelve manuscripts.
+  def pcu_ids = (101..112).map { |n| "page:ms#{n}:1r" }
+
+  def pcu_lane(dir)
+    lane = adapter
+    path = lambda do |id|
+      _kind, manuscript, label = id.split(":", 3)
+      lane.send(:page_path, dir, manuscript, label)
+    end
+    [lane.paced_crawls(dir).values.first, path]
+  end
 
   def test_manifest_is_research_private_with_the_terms_quoted
     manifest = ADAPTER.manifest

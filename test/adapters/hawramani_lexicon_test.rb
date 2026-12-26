@@ -225,10 +225,12 @@ class HawramaniLexiconTest < Minitest::Test
       ledger = JSON.parse(File.read(File.join(dir, ".hawramani-lexicon-crawl.json")))
       assert_equal 16, ledger["denied"].size
       assert_equal ["%d8%a7%d9%84%d9%82%d9%86%d9%91"], ledger["no-entry"], "a 200 that is no entry post"
-      assert_equal ["%d8%a7%d9%84%d9%82%d9%84%d8%b9"], ledger["server-error"], "a persistent 5xx, after the retries"
+      assert_empty ledger["server-error"]
+      assert_equal ["%d8%a7%d9%84%d9%82%d9%84%d8%b9"], ledger.fetch(Nabu::PacedCrawl::UNSERVED).keys,
+                   "a persistent 5xx: recorded not served, asked again at the next sync"
       refs = adapter(components: %w[risalat-al-khatt kashshaf-istilahat]).discover(dir).to_a
       assert_equal [{ "component" => "risalat-al-khatt", "listed" => 17, "held" => 1, "refused" => 16 },
-                    { "component" => "kashshaf-istilahat", "listed" => 3, "held" => 1, "refused" => 2 }],
+                    { "component" => "kashshaf-istilahat", "listed" => 3, "held" => 1, "refused" => 1 }],
                    refs.map(&:metadata)
     end
   end
@@ -304,6 +306,7 @@ class HawramaniLexiconTest < Minitest::Test
       when :denied then { status: 403, body: PacedCrawlConformance::PC_REFUSAL_BODY }
       when :empty then { status: 200, body: "<html><body>maintenance</body></html>" }
       when :timeout then raise Net::ReadTimeout
+      when :unserved then { status: 500, body: "server error" }
       when :fatal then { status: 400, body: "bad request" }
       end
     end

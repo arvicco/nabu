@@ -82,9 +82,10 @@ module Nabu
     # One sync GETs the library page into map/library.html, then runs the
     # "texts" lane over the census vids in page order, one paced GET each
     # (pages of 30 KB to 7 MB). 1 + 95 = 96 requests at 5 s, one slice.
-    # A text whose page answers 5xx is ledgered server-error (a skip by
-    # rule in discovery_skips, its status named) and asked again by the
-    # next sync; see #fetch_text!.
+    # A text whose page answers 5xx, or a 200 without a text block, is the
+    # engine's to handle (PacedCrawl::UNSERVED): asked once more, recorded
+    # as not served with its status and date (a skip by rule in
+    # discovery_skips), the read goes on, the next sync asks it again.
     class PolyglottaTlb < Nabu::Adapter
       SLUG = "polyglotta-tlb"
       HOST = "https://polyglotta.uio.no/"
@@ -128,14 +129,15 @@ module Nabu
       TIMEOUT_BACKOFF = 10.0
       OUTAGE_RUN = 3
       STUCK = "timeout-stuck"
+      # The class this lane ledgered a 5xx text into before the engine's
+      # unserved record; its ids are handed to that record (unserved_from).
       SERVER_ERROR = "server-error"
-      # More texts than this answering a server error in one read: the site
-      # (or the fetcher) is at fault, not the texts — the read stops.
-      MAX_UNSERVED = 5
+      # No "empty" class: a 200 without a text block is not served — asked
+      # again, never ledgered empty for good.
       TEXT_CRAWL = Nabu::PacedCrawl::Spec.new(
         name: "texts", ledger_file: LEDGER_FILE,
-        classes: { denied: "denied", empty: "empty", timeout: STUCK },
-        subclasses: { timeout: [SERVER_ERROR] },
+        classes: { denied: "denied", timeout: STUCK },
+        subclasses: { timeout: [SERVER_ERROR] }, unserved_from: [SERVER_ERROR],
         delay: DELAY, slice: SLICE, timeout_attempts: TIMEOUT_ATTEMPTS, timeout_backoff: TIMEOUT_BACKOFF,
         outage_statuses: [:timeout], outage_run: OUTAGE_RUN,
         schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 1, stop_after_zero_slices: 3)
@@ -196,7 +198,6 @@ module Nabu
         @timeout_backoff = timeout_backoff
         @http = http
         @parsed = {}
-        @unserved = Set.new
       end
 
       # -- fetch -------------------------------------------------------------
@@ -207,10 +208,6 @@ module Nabu
         taken = write_library!(workdir).size
         progress&.call("TLB library: #{taken} text(s) to crawl, #{REJECTED.size} skipped by rule\n")
         crawl = text_crawl(workdir, progress: progress)
-        @unserved = Set.new
-        asked_again = crawl.release!(SERVER_ERROR) { true }
-        progress&.call("texts: #{asked_again.size} text(s) that answered a server error asked again\n") unless
-          asked_again.empty?
         report = crawl.slice!
         lines = report.lines
         lines.each { |line| progress&.call("#{line}\n") }
@@ -241,7 +238,7 @@ module Nabu
           dir: workdir, progress: progress,
           universe: -> { taken(workdir).map { |entry| entry[:vid] } },
           held: ->(vid) { File.file?(text_path(workdir, vid)) },
-          fetch_one: ->(vid) { fetch_text!(workdir, vid, progress: progress) }
+          fetch_one: ->(vid) { fetch_text!(workdir, vid) }
         )
       end
 
@@ -412,74 +409,49 @@ module Nabu
       end
 
       # One GET → an Outcome: :ok (a page with text blocks, stored), :denied
-      # (403/404), :empty (a 200 without a text block), :timeout (a
-      # transport timeout, or the server-error subclass for a 5xx). Any
-      # other answer (a 429, a 3xx loop) raises and stops the read.
+      # (403/404), :unserved (a 5xx, or a 200 without a text block),
+      # :timeout (a transport timeout). Any other answer (a 429, a 3xx
+      # loop) raises and stops the read.
       #
       # A 5xx on one text is the site failing to build that one page (vid
       # 263, the Mahāvyutpatti, answered 500 with no body on 2026-12-25,
-      # twice, minutes apart, after 22 texts had answered): retried like a
-      # timeout, then
-      # ledgered server-error — never held, released at the start of the
-      # next sync so it is asked again. More than MAX_UNSERVED texts
-      # answering 5xx in one read stop it; so do OUTAGE_RUN in a row (the
-      # engine's outage breaker).
-      def fetch_text!(workdir, vid, progress: nil)
+      # twice, minutes apart, after 22 texts had answered); a 200 without a
+      # text block may be the same failure half-rendered. Both are the
+      # engine's unserved rule: asked once more, recorded with status and
+      # date, asked again at the next sync; a run of them, or too many in
+      # one read, stops it.
+      def fetch_text!(workdir, vid)
         response, = Nabu::RedirectFollow.get(format(TEXT_URL, vid), http: @http, error: Nabu::FetchError,
                                                                     accept: [200, *DENIED_STATUSES, *SERVER_ERRORS],
                                                                     headers: request_headers)
         return outcome(:denied, response) if DENIED_STATUSES.include?(response.status)
-        return server_error!(workdir, vid, response, progress) if SERVER_ERRORS.include?(response.status)
 
         body = response.body.to_s.b
-        verdict = body.include?(TEXT_BLOCK) ? :ok : :empty
-        store!(text_path(workdir, vid), body) if verdict == :ok
-        outcome(verdict, response)
+        return outcome(:unserved, response) unless response.status == 200 && body.include?(TEXT_BLOCK)
+
+        store!(text_path(workdir, vid), body)
+        outcome(:ok, response)
       rescue Nabu::FetchError => e
         raise unless e.message.match?(TIMEOUT_PATTERN)
 
         Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
       end
 
-      def server_error!(workdir, vid, response, progress)
-        @unserved << vid
-        if @unserved.size > MAX_UNSERVED
-          raise FetchError, "#{SLUG}: #{@unserved.size} texts answered a server error in this read " \
-                            "(#{@unserved.to_a.join(', ')}) — the site or the fetcher is at fault; read stopped, " \
-                            "the next sync resumes here"
-        end
-        progress&.call("texts: v#{vid} (#{title_of(workdir, vid)}) answered HTTP #{response.status}\n")
-        outcome(:timeout, response, ledger_class: SERVER_ERROR)
-      end
-
-      # The texts ledgered server-error, one note each with the HTTP status
-      # the last slice recorded (its refusal samples or its outage entry).
+      # The texts recorded as not served (the engine's unserved record), one
+      # note each with the status and date of the last ask.
       def unserved_notes(workdir, held_census)
-        engine = text_crawl(workdir)
-        ids = engine.ledger.fetch(SERVER_ERROR, [])
-        return [] if ids.empty?
-
-        statuses = recorded_statuses(engine.last_slice)
-        held_census.select { |entry| ids.include?(entry[:vid]) }.map do |entry|
-          status = statuses[entry[:vid]] || "5xx"
-          "v#{entry[:vid]}: #{entry[:title]} — not served upstream (HTTP #{status} at the last read); " \
-            "asked again at the next sync"
+        unserved = text_crawl(workdir).unserved
+        held_census.select { |entry| unserved.key?(entry[:vid]) }.map do |entry|
+          record = unserved.fetch(entry[:vid])
+          status = record["http_status"] ? "HTTP #{record['http_status']}" : "status not recorded"
+          status = "no text block" if record["http_status"] == 200
+          asked = record["at"] ? " at the read of #{record['at'][0, 10]}" : ""
+          "v#{entry[:vid]}: #{entry[:title]} — not served upstream (#{status}#{asked}); asked again at the next sync"
         end
       end
 
-      def recorded_statuses(last_slice)
-        slice = last_slice || {}
-        entries = Array(slice["samples"]) + [slice.dig("outage", "last")].compact
-        entries.each_with_object({}) do |entry, statuses|
-          statuses[entry["id"].to_s] = entry["http_status"] if entry.is_a?(Hash) && entry["http_status"]
-        end
-      end
-
-      def title_of(workdir, vid) = census(workdir).find { |entry| entry[:vid] == vid }&.fetch(:title)
-
-      def outcome(status, response, ledger_class: nil)
-        Nabu::PacedCrawl::Outcome.from_body(status, http_status: response.status, body: response.body,
-                                                    ledger_class: ledger_class)
+      def outcome(status, response)
+        Nabu::PacedCrawl::Outcome.from_body(status, http_status: response.status, body: response.body)
       end
 
       def request_headers = { "User-Agent" => Nabu::WikiFetch::USER_AGENT }

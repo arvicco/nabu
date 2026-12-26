@@ -8804,6 +8804,37 @@ class CLITest < Minitest::Test
     end
   end
 
+  # The full library's nt hub registers ~375 witnesses: the summary line
+  # names only the first few per reason, gives the count, and says how to
+  # see every one — never a line of hundreds of names before the first verse.
+  CROWDED_REGISTRY = <<~YAML.freeze
+    nt:
+      witnesses:
+        - document: urn:nabu:proiel:greek-nt
+    #{(1..15).map { |n| "    - document: urn:nabu:proiel:ghost#{n}" }.join("\n")}
+  YAML
+
+  def test_align_single_verse_caps_a_long_absent_list_and_says_how_to_see_all
+    with_aligned_corpus(registry: CROWDED_REGISTRY) do |config|
+      out, _err, status = with_config(config) { run_cli(["align", "MARK", "2.3"]) }
+      assert_nil status
+      cap = Nabu::Query::Align::ABSENT_NAMED
+      line = out.lines.find { |l| l.start_with?("  not synced") }
+      refute_nil line, "the absent witnesses still get their summary line"
+      assert_match(/^  not synced \(15\): ghost1, ghost2, .*ghost#{cap} and #{15 - cap} more/, line)
+      refute_match(/ghost#{cap + 1}\b/, line, "names past the cap are counted, not listed")
+      assert_match(/--long/, line, "the line says how to see every witness")
+    end
+  end
+
+  def test_align_single_verse_long_still_lists_every_crowded_witness
+    with_aligned_corpus(registry: CROWDED_REGISTRY) do |config|
+      out, _err, status = with_config(config) { run_cli(["align", "MARK", "2.3", "--long"]) }
+      assert_nil status
+      assert_match(/ghost15 — not synced/, out)
+    end
+  end
+
   def test_align_without_index_hints_to_sync_or_rebuild
     with_aligned_corpus(indexed: false) do |config|
       _out, err, status = with_config(config) { run_cli(["align", "MARK", "2.3"]) }

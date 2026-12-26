@@ -21,7 +21,8 @@ built for scholars who want to hold their sources rather than query a
 service. It is a command-line pipeline and database, not a website or a
 reading application. What it is and why it exists is set out on
 [About]({{ '/about/' | relative_url }}); worked walk-throughs for scholarly
-personas from the classicist to the southeast asianist are on
+personas from the classicist to the southeast asianist stand on their
+desk pages and are listed on
 [Examples]({{ '/examples/' | relative_url }}), and
 the full set of {{ census.desks }} [research desks]({{ '/axis/' | relative_url }}) —
 one scholarly hat per field, each with its own shelves and recipes — is the
@@ -158,8 +159,8 @@ document is then catalogued, page-cited where it carries a text layer,
 and searchable beside the rest of the library. Everything on this shelf
 defaults to the strictest access class (`research_private`): it is never
 served to AI clients without an explicit opt-in and never redistributed.
-The command is described under Stewardship on
-[Tools]({{ '/tools/' | relative_url }}); for a *structured corpus* the
+The command is described under Your own shelves on
+[Running a library]({{ '/running/' | relative_url }}); for a *structured corpus* the
 better path is still a per-source adapter, per
 [CONTRIBUTING.md](https://github.com/arvicco/nabu/blob/main/CONTRIBUTING.md).
 

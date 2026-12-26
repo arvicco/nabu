@@ -9,25 +9,13 @@ description: >-
 
 The Hittite desk: TLHdig's tablet corpus (dual-tagged cuneiform by ruling — its lines also carry Akkadian, Sumerian, Luwian, Hattic, Hurrian), the glossed Hittite texts, the UD Hittite treebank, and ACLT's Hieroglyphic Luwian inscriptions.
 
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: TLHdig (`tlhdig`) · Glossed Hittite Texts with German Translation (Zenodo) (`hittite-glossed`) · ACLT (`aclt`) · Wiktionary Hittite (`wiktionary-hit`) · Wiktionary Luwian (`wiktionary-xlu`). The full table of sources is [below](#the-shelves).
+
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
-## The shelves
+## Examples
 
-A source wears every desk it serves — these seven answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
-
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 25 December 2026)</span> |
-|---|---|---|---|---|
-| `aclt` | texts | research_private | wired · manual | 266 docs / 2,682 passages |
-| `hittite-glossed` | texts | open | wired · manual | 7,099 docs / 72,507 passages |
-| `tlhdig` | tablets | attribution | wired · manual | 25,287 docs / 433,762 passages |
-| `ud` | treebank | nc | wired · manual | 143 docs / 430,465 passages |
-| `wiktionary-hit` | dictionary | attribution | wired · manual | 481 entries |
-| `wiktionary-xlc` | dictionary | attribution | wired · manual | 47 entries |
-| `wiktionary-xlu` | dictionary | attribution | wired · manual | 85 entries |
-
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 25 December 2026)</span>: `hit` 30,472 · `akk` 980 · `xhu` 703 · `xht` 331 · `xlu` 295 · `hlu` 266 · `sux` 80 · `und` 64 · `xlc` 47 · `plq` 30.
-
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 25 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 41 more (`nabu axis hittite` lists all).
+{% include desk_examples/hittite.md %}
 
 ## The desk's instruments
 
@@ -65,6 +53,24 @@ nabu search ḫatti --axis hittite      # a query across TLHdig and the treebank
 With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, this desk answers conversational research questions. Each example ran live against this library:
 
 - **“Find nepišaš — 'of heaven' — in the tablets.”** → `nabu_search "ne-pi-ša-aš" (lang: hit)` — Mythological fragments (KBo 26.91, KBo 26.120) with damage brackets preserved. The desk's lesson: TLHdig stores the syllabified transliteration, so type it hyphenated — the diacritic fold maps pí to pi for you.
+
+## The shelves
+
+A source wears every desk it serves — these seven answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+
+| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|
+| `aclt` | texts | research_private | 266 docs / 2,682 passages |
+| `hittite-glossed` | texts | open | 7,099 docs / 72,507 passages |
+| `tlhdig` | tablets | attribution | 25,287 docs / 433,762 passages |
+| `ud` | treebank | nc | 143 docs / 430,465 passages |
+| `wiktionary-hit` | dictionary | attribution | 481 entries |
+| `wiktionary-xlc` | dictionary | attribution | 47 entries |
+| `wiktionary-xlu` | dictionary | attribution | 85 entries |
+
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `hit` 30,472 · `akk` 980 · `xhu` 703 · `xht` 331 · `xlu` 295 · `hlu` 266 · `sux` 80 · `und` 64 · `xlc` 47 · `plq` 30.
+
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 41 more (`nabu axis hittite` lists all).
 
 ## Terminal setup
 
