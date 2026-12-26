@@ -7,6 +7,21 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-12-26 (twenty-fifth cut)** — the 2026-12-26 entry:
+  proto stages grk:pro, tai:pro, tup-gua:pro, kca:pro; new families with
+  their pro stages ine-toc (xto, txb re-parented), sit-bdi (otb
+  re-parented), sit-nas, poz-mly (omy, ms re-parented), bnt-sab (sw
+  re-parented), omq-mxt, xnd with ath, nai-mus; iro with iro:pro and
+  chr; gmy re-parented onto grk; pt:mid and pt:cls; arc:late; mnw with
+  mnw:mid; or with or:old and or:mid; phi and tl with tl:old and
+  tl:cls; dv:old; codemap rows for the thirteen -pro codes, mkh-mmn,
+  inc-oor, inc-mor, tl-old, tl-cls, dv-old, ory, ori and tgl. 516 → 531
+  anchors, 252 → 274 stages, 75 varieties, 367 → 389 codemap rows.
+  Copied verbatim from canonical/nabu-lects (commit `f28ec0ce988f`,
+  `main`). `lects.yml` 654,472 B, sha256
+  `d8c676e30a2d0e0c558b3608c4f65e0fe5b12fe9550a98ba132b42e2a6fa20b2`;
+  `codemap.yml` 27,725 B, sha256
+  `7c2f2828b5237f57044424615fe72a9e420cf00d61f74790b08cf383a9418ce8`.
 - **Retrieved 2026-12-25 (twenty-fourth cut)** — the second 2026-12-25
   entry, whole ladders for newly held colonial American, Punic, Libyan,
   Venetian and Burmese texts: qwe with qwe:pro, qwc Classical Quechua,
