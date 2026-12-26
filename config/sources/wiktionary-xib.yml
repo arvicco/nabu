@@ -1,0 +1,18 @@
+wiktionary-xib:   # 02-sources row 804
+  adapter: Nabu::Adapters::WiktionaryXib
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [epigraphy]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 45 entries / 0 reflex rows (0
+                 # etymon + 0 descendant), 0 glossless, 0 headwordless
+                 # skips (dry parse 2026-12-26 of the xib split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Iberian entries (lang_code xib, stored xib):
+  # Iberian words and numerals as the field reads them, without etymons
+  # (the language is unclassified). Beside it: the Iberian inscriptions of
+  # the LatinNow shelf (latinnow). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

@@ -42,7 +42,7 @@ module Adapters
         when :empty then { status: 200, body: "" }
         when :timeout then raise Net::ReadTimeout
         when :unserved then { status: 500, body: "" }
-        when :fatal then raise Errno::ECONNRESET
+        when :fatal then raise OpenSSL::SSL::SSLError, PacedCrawlDroppedWireLaw::PCD_CERT
         end
       end
       Adapter.new(delay: 0, backoff: 0, slice: slice, seeds: seed_only("bsb00078189"))

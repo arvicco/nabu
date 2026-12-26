@@ -191,7 +191,6 @@ module Nabu
       TIMEOUT_ATTEMPTS = 2
       TIMEOUT_BACKOFF = 60.0
       DENIED_STATUSES = [403].freeze
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired|end of file|EOFError)/i
       BATCH_CRAWL = Nabu::PacedCrawl::Spec.new(
         name: "batches", ledger_file: LEDGER_FILE,
         classes: { denied: "denied", empty: "empty", timeout: "timeout-stuck" },
@@ -563,9 +562,7 @@ module Nabu
         store!(batch_path(workdir, skip), body)
         outcome(:ok, response)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       # The parsed envelope of a batch body, nil when it is none.

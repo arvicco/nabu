@@ -464,7 +464,7 @@ class CeltTest < Minitest::Test
       when :empty then { status: 200, body: "<html><body>maintenance</body></html>" }
       when :timeout then raise Net::ReadTimeout
       when :unserved then { status: 500, body: "server error" }
-      when :fatal then raise Errno::ECONNRESET
+      when :fatal then raise OpenSSL::SSL::SSLError, PacedCrawlDroppedWireLaw::PCD_CERT
       end
     end
     rows = ids.map { |id| %(<tr><td>t</td><td><a href="http://www.ucc.ie/celt/texts/xml/#{id}.xml">XML</a></td></tr>) }

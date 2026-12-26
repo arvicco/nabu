@@ -129,7 +129,6 @@ module Nabu
       )
       LEDGER_CLASSES = PAGE_CRAWL.class_names.freeze
       DENIED_STATUSES = [403, 404].freeze
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
       # const: how much of a page holds its header (the title block ends
       # within the first 3 KB on every page read), not a corpus claim.
       HEADER_BYTES = 8192
@@ -377,9 +376,7 @@ module Nabu
         store!(page_path(workdir, stem), body) if verdict == :ok
         outcome(verdict, response)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       def outcome(status, response)

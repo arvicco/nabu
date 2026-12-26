@@ -44,7 +44,6 @@ module Nabu
     # shard's footer, 2026-11-13) — all but the text
     CATALOGUE_COLUMNS = %w[file_id ocr title date author page_count word_count character_count].freeze
     DENIED_STATUSES = [403, 404].freeze
-    TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
 
     # +keep+ answers whether a catalogue line (a Hash) is kept with its
     # text; +cone_id+ is stamped on every shard cut with it.
@@ -131,9 +130,7 @@ module Nabu
       rows = cut_shard!(id, staged, entry)
       PacedCrawl::Outcome.from_body(:ok, http_status: status, body: "#{rows} rows")
     rescue Nabu::Error => e
-      raise unless e.message.match?(TIMEOUT_PATTERN)
-
-      PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: PacedCrawl.body_head(e.message) })
+      PacedCrawl.timeout_outcome(e)
     ensure
       FileUtils.rm_f(staged) if staged
     end

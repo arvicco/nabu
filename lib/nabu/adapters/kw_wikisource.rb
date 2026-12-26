@@ -2,6 +2,7 @@
 
 require_relative "slavic_wikisource_html"
 require_relative "cornish_wikisource_parser"
+require_relative "kw_wikisource_vocabularium_lane"
 
 module Nabu
   module Adapters
@@ -245,6 +246,10 @@ module Nabu
       )
 
       def self.manifest = MANIFEST
+
+      # The Vocabularium word list read as a dictionary shelf: the declared
+      # secondary dictionary lane (KwWikisourceVocabulariumLane's note).
+      def self.dictionary_lane = KwWikisourceVocabulariumLane.new
 
       # The census gate: a censused exclusion skips by rule, a page in
       # neither table is unrecognized (never rendered, never admitted).

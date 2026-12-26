@@ -3,8 +3,7 @@ wiktionary-omq-mxt-pro:   # 02-sources row 771
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, americas]
-  wired: false   # waits on its registry node, then the first sync:
-                 # omq-mxt:pro is not yet in nabu-lects.
+  wired: true    # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 245 entries / 1,623 reflex rows (1
                  # etymon + 1,622 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the omq-mxt-pro split of the 2026-10-30

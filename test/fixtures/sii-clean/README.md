@@ -16,6 +16,11 @@ blobless sparse clone:
 - 2026-11-06, from the box's `canonical/sii-clean/` at HEAD
   `84b25f534542595a967bf1114ddc9fc0a1496947` — the empty-edition skeleton
   `SII_B_clean/SII13/DHARMA_INSSIIv13p0i0032.xml`.
+- 2026-12-26, from the box's `canonical/sii-clean/` at HEAD
+  `d80981d7019a24c81e129dad248820286608be56` — the pair
+  `SII_B_clean/SII05/DHARMA_INSSIIv05p1i0872.xml` (an edition-less clean
+  stub) and `SII_A_raw/3out/05/~DHARMA_INSSIIv05p1i0872.xml` (its raw
+  conversion, still two lines of text).
 
 ## Upstream's grains (census at 76608102)
 
@@ -23,7 +28,7 @@ blobless sparse clone:
 |---|---|---|
 | `SII_B_clean/SII<NN>/DHARMA_*.xml` — one DHARMA edition per inscription (or per printed range, `…i0290-0293`) | 4,796 | **yes** — the document |
 | `SII_B_clean/SII<NN>/~DHARMA_*.xml` — an in-progress edition | 179 | no — outside the sparse cone, arrives by promotion; skipped by rule when present (pinned: `SII22/~DHARMA_INSSIIv22p0i0584.xml`) |
-| `SII_B_clean/SII<NN>/DHARMA_*.xml` that is a **skeleton** — no edition div (commentary + bibliography only) or an edition div with no readable character (the dharma-epidoc family's placeholder grain) | 816 at 84b25f53 (798 edition-less, 18 empty-edition) | no — skipped by rule, censused per volume (pinned: `SII22/DHARMA_INSSIIv22p0i0408.xml` edition-less, `SII13/DHARMA_INSSIIv13p0i0032.xml` empty edition div); a skeleton still holds its inscription's slot, so its raw stand-in stays superseded |
+| `SII_B_clean/SII<NN>/DHARMA_*.xml` that is a **skeleton** — no edition div (commentary + bibliography only) or an edition div with no readable character (the dharma-epidoc family's placeholder grain) | 816 at 84b25f53 (798 edition-less, 18 empty-edition) | no — skipped by rule, censused per volume (pinned: `SII22/DHARMA_INSSIIv22p0i0408.xml` edition-less, `SII13/DHARMA_INSSIIv13p0i0032.xml` empty edition div); a skeleton holds no text and displaces nothing: the raw conversion of the same inscription stands in when it has text (pinned: the SII05 pair below) |
 | `SII_A_raw/3out/<NN>/~DHARMA_*.xml` — one per-inscription conversion | 20,554 | **yes** where no clean edition covers the inscription (15,753); **superseded** (skipped by rule, censused per volume) where one does (4,801 — pinned: `3out/22/~DHARMA_INSSIIv22p0i0252.xml`, exact stem; `3out/04/~DHARMA_INSSIIv04p0i0290.xml`, inside the clean range 290-293) |
 | `SII_A_raw/3out/<NN>/~DHARMA_*.xml` that is a **skeleton** — heading and bibliography, an empty edition div | 830 of the unsuperseded raw files at 84b25f53 | no — skipped by rule, censused per volume (pinned: `3out/25/~DHARMA_INSSIIv25p0i0241.xml`) |
 | `SII_A_raw/2mastercopy/volumes/NN.xml` — one master copy per printed volume (53) | 53 | no — the same text as 3out at volume grain; outside the sparse cone (multi-MB files, not pinned; the fetch test asserts the cone keeps them out) |
@@ -38,6 +43,8 @@ blobless sparse clone:
 | `SII_B_clean/SII22/DHARMA_INSSIIv22p0i0391.xml` | Tirumayyam, Rājarāja I year 19: the editor's **"A.D. 1003-04"** conversion (the abbreviated range → [1003, 1004]) and a "PUDUKKOTTAI STATE" unit |
 | `SII_B_clean/SII22/DHARMA_INSSIIv22p0i0349.xml` | Ūttukkāḍu: a **Telugu** edition (`tel-Latn`) in a Tamil-majority volume |
 | `SII_B_clean/SII22/DHARMA_INSSIIv22p0i0408.xml` | rejected grain: a **skeleton with no edition div** (commentary + bibliography only; 798 such in the clean slice) — skipped by rule |
+| `SII_B_clean/SII05/DHARMA_INSSIIv05p1i0872.xml` | rejected grain: a clean **skeleton with no edition div** whose raw conversion still has text — skipped by rule, and it supersedes nothing |
+| `SII_A_raw/3out/05/~DHARMA_INSSIIv05p1i0872.xml` | the raw conversion behind that stub: two lines of Tamil — **loaded** (an empty clean file never displaces a raw one with text) |
 | `SII_B_clean/SII13/DHARMA_INSSIIv13p0i0032.xml` | rejected grain: a **skeleton with an empty edition div** (`<div type="edition" xml:lang="tam-Latn" …/>`; 18 such) — skipped by rule |
 | `SII_B_clean/SII17/DHARMA_INSSIIv17p0i0656.xml` | Śrīnivāsanallūr: the **village-first** heading shape of SII 17 ("VILLAGE, X TALUK, Y DISTRICT") |
 | `SII_B_clean/SII17/DHARMA_INSSIIv17p0i0582.xml` | Tiruvārūr, Kulōttuṅga III: upstream's comma dirt in the heading (two candidate names, so no place is claimed) and the summary's reign line **"Year 8: 1184-85 A.D."** |

@@ -1,0 +1,18 @@
+wiktionary-xpg:   # 02-sources row 799
+  adapter: Nabu::Adapters::WiktionaryXpg
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [epigraphy]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 117 entries / 96 reflex rows
+                 # (79 etymon + 17 descendant), 0 glossless, 2 form-of
+                 # only (loaded under the family rule), 0 headwordless
+                 # skips (dry parse 2026-12-26 of the xpg split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Phrygian entries (lang_code xpg, stored xpg): Old
+  # and New Phrygian words of the inscriptions with Proto-Indo-European
+  # etymons. Beside it: the Phrygian treebank in the UD shelf (ud). The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the
+  # shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: celtic
   origin: generated
-  sources: "br-wikisource celt corph cy-wikisource early-irish-glossaries en-wikisource-macbain fr-wikisource-catholicon gpc gutorglyn kw-wikisource lexlep lexlep-words llyfr-ancr manx-texts ogham pomic riig stgall-priscian transcriboquest-2025 ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-cy wiktionary-ga wiktionary-gd wiktionary-gv wiktionary-kw wiktionary-recon wurzburg-glosses"
+  sources: "br-wikisource celt corph cy-wikisource early-irish-glossaries en-wikisource-macbain fr-wikisource-catholicon gpc gutorglyn kw-wikisource lexlep lexlep-words llyfr-ancr manx-texts ogham pomic rhyddiaith riig stgall-priscian transcriboquest-2025 ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-cnx wiktionary-cy wiktionary-ga wiktionary-gd wiktionary-ghc wiktionary-gv wiktionary-kw wiktionary-oco wiktionary-pgl wiktionary-recon wiktionary-xce wiktionary-xlp wiktionary-xpi wurzburg-glosses"
 ---
 
 # The Celticist — the `celtic` desk
@@ -39,6 +39,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `manx-texts` | Manx texts — the classical Manx Gaelic corpus of the Manx corpus search (works before 1930, anonymous works to 1955) | attribution |
 | `ogham` | OG(H)AM — Ogham in 3D v2.0 (DIAS / Maynooth) | nc |
 | `pomic` | POMIC — Parsed Old and Middle Irish Corpus, version 0.1 (Lash, DIAS 2014) | research_private |
+| `rhyddiaith` | Welsh Prose 1300–1425 (Rhyddiaith Gymraeg 1300–1425) — diplomatic transcriptions of the Middle Welsh prose manuscripts | research_private |
 | `riig` | RIIG — Recueil informatisé des inscriptions gauloises (Ausonius/ANR) | attribution |
 | `stgall-priscian` | St Gall Priscian Glosses (St Gallen, Stiftsbibliothek 904) — digital edition v2.1 | attribution |
 | `transcriboquest-2025` | TranscriboQuest 2025 — medieval vernacular religious manuscripts, 11th–15th c. | attribution |
@@ -46,12 +47,19 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `wiktionary-br` | Wiktionary Breton — kaikki.org machine-readable extract | attribution |
 | `wiktionary-cel-bry-pro` | Wiktionary Proto-Brythonic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-cel-pro` | Wiktionary Proto-Celtic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-cnx` | Wiktionary Middle Cornish — kaikki.org machine-readable extract | attribution |
 | `wiktionary-cy` | Wiktionary Welsh — kaikki.org machine-readable extract | attribution |
 | `wiktionary-ga` | Wiktionary Irish — kaikki.org machine-readable extract | attribution |
 | `wiktionary-gd` | Wiktionary Scottish Gaelic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-ghc` | Wiktionary Classical Gaelic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-gv` | Wiktionary Manx — kaikki.org machine-readable extract | attribution |
 | `wiktionary-kw` | Wiktionary Cornish — kaikki.org machine-readable extract | attribution |
+| `wiktionary-oco` | Wiktionary Old Cornish — kaikki.org machine-readable extract | attribution |
+| `wiktionary-pgl` | Wiktionary Primitive Irish — kaikki.org machine-readable extract | attribution |
 | `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese — kaikki.org machine-readable extracts (Proto-Slavic, PIE, Proto-Germanic, Proto-Balto-Slavic, Proto-West Germanic, Proto-Italic, Proto-Indo-Iranian; Old Irish, Middle Irish, Middle Welsh, Umbrian, Etruscan, Chinese) | attribution |
+| `wiktionary-xce` | Wiktionary Celtiberian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xlp` | Wiktionary Lepontic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xpi` | Wiktionary Pictish — kaikki.org machine-readable extract | attribution |
 | `wurzburg-glosses` | Würzburg Old Irish Glosses on the Pauline Epistles (Doyle, Zenodo 5508250) | attribution |
 <!-- nabu:skill-sources:end -->
 

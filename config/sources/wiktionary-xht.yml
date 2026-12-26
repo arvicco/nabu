@@ -1,0 +1,18 @@
+wiktionary-xht:   # 02-sources row 818
+  adapter: Nabu::Adapters::WiktionaryXht
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [hittite]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 6 entries / 0 reflex rows (0
+                 # etymon + 0 descendant), 0 glossless, 0 headwordless
+                 # skips (dry parse 2026-12-26 of the xht split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Hattic entries (lang_code xht, stored xht):
+  # Hattic words of the bilingual Hittite ritual texts, without etymons
+  # (the language is an isolate). Beside it: the Hattic lines of the
+  # TLHdig tablet corpus (tlhdig). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

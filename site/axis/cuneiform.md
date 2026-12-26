@@ -60,7 +60,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these nineteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -68,7 +68,7 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 | `cdli` | tablet catalog | attribution | 353,156 docs / 2,186,961 passages |
 | `cigs` | feature module | attribution | cuneiform site index — the findspot links of the tablets |
 | `cuc` | tablets | nc | 455 docs / 9,390 passages |
-| `ebl` | tablets | nc | 23,288 docs / 325,728 passages |
+| `ebl` | tablets | nc | 24,641 docs / 366,287 passages |
 | `edubba-overlay` | feature module | attribution | didactic overlay — course keywords and chapters on the sign cards |
 | `etcsl` | texts | nc | 775 docs / 42,577 passages |
 | `mtaac` | texts | open | 977 docs / 10,461 passages |
@@ -80,10 +80,11 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 | `tlhdig` | tablets | attribution | 25,287 docs / 433,762 passages |
 | `ud` | treebank | nc | 143 docs / 430,465 passages |
 | `wiktionary-akk` | dictionary | attribution | 1,348 entries |
+| `wiktionary-elx` | dictionary | attribution | 15 entries |
 | `wiktionary-hit` | dictionary | attribution | 481 entries |
 | `wiktionary-sux` | dictionary | attribution | 2,499 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `sux` 297,543 · `akk` 204,729 · `qpn` 103,070 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,786 · `eng` 20,802 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `sux` 297,712 · `akk` 205,913 · `qpn` 103,070 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,786 · `eng` 20,802 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 38 more (`nabu axis cuneiform` lists all).
 

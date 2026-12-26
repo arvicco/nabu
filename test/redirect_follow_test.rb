@@ -280,6 +280,25 @@ class RedirectFollowTest < Minitest::Test
     assert_equal 1, slept.size
   end
 
+  def test_a_tls_stream_cut_short_then_a_200_succeeds
+    stub_request(:get, URL)
+      .to_raise(Faraday::SSLError.new(OpenSSL::SSL::SSLError.new("SSL_read: unexpected eof while reading")))
+      .then.to_return(status: 200, body: "ok")
+    slept = []
+    response, = get_tried(slept)
+    assert_equal "ok", response.body
+    assert_equal 1, slept.size
+  end
+
+  def test_a_certificate_that_fails_verification_is_not_retried
+    cert = "SSL_connect returned=1 errno=0 state=error: certificate verify failed"
+    stub_request(:get, URL).to_raise(Faraday::SSLError.new(OpenSSL::SSL::SSLError.new(cert)))
+    slept = []
+    assert_raises(Nabu::Error) { get_tried(slept) }
+    assert_empty slept
+    assert_requested :get, URL, times: 1
+  end
+
   def test_a_timeout_three_times_raises_the_transport_error_naming_the_tries
     stub_request(:get, URL).to_raise(Faraday::TimeoutError.new("execution expired"))
     slept = []

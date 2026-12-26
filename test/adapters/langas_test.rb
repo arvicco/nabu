@@ -416,7 +416,7 @@ module Adapters
         when :empty then { status: 200, body: empty }
         when :timeout then raise Net::ReadTimeout
         when :unserved then { status: 500, body: "server error" }
-        when :fatal then raise Errno::ECONNRESET
+        when :fatal then raise OpenSSL::SSL::SSLError, PacedCrawlDroppedWireLaw::PCD_CERT
         end
       end
       write_listing(dir, ids)

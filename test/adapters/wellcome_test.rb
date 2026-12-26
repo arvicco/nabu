@@ -70,7 +70,7 @@ module Adapters
         when :empty then { status: 200, body: blank }
         when :timeout then raise Net::ReadTimeout
         when :unserved then { status: 500, body: "" }
-        when :fatal then raise Errno::ECONNRESET
+        when :fatal then raise OpenSSL::SSL::SSLError, PacedCrawlDroppedWireLaw::PCD_CERT
         end
       end
       quiet_adapter(slice: slice).zip_crawl(dir)
@@ -291,8 +291,8 @@ module Adapters
       end
     end
 
-    def test_a_lost_connection_stays_fatal
-      stub_request(:get, format(ZIP, "b10000011")).to_raise(Errno::ECONNRESET)
+    def test_a_certificate_that_fails_verification_stays_fatal
+      stub_request(:get, format(ZIP, "b10000011")).to_raise(OpenSSL::SSL::SSLError.new(PacedCrawlDroppedWireLaw::PCD_CERT))
       Dir.mktmpdir do |dir|
         write_census(dir, %w[b10000011])
         error = assert_raises(Nabu::FetchError) { quiet_adapter.zip_crawl(dir).slice! }

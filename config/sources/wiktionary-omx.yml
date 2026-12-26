@@ -1,0 +1,19 @@
+wiktionary-omx:   # 02-sources row 828
+  adapter: Nabu::Adapters::WiktionaryOmx
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [sea]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 16 entries / 14 reflex rows
+                 # (9 etymon + 5 descendant), 1 glossless (loaded), 0
+                 # headwordless skips (dry parse 2026-12-26 of the omx
+                 # split of the 2026-10-30 extraction). Upstream
+                 # advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Old Mon entries (lang_code omx, stored omx): Old
+  # Mon words of the inscriptions with Pali and Sanskrit etymons and
+  # descendants into Mon. Beside it: the Mon-Khmer comparative dictionary
+  # (shorto-mkcd). The WiktionaryKaikki mold on the wiktextract route (the
+  # split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

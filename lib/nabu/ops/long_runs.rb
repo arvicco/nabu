@@ -1133,10 +1133,16 @@ module Nabu
 
         # `rake trickle:sample[slug]`: THE WIDER SAMPLE alone (the one call
         # a lane runs before its long read is handed on) — its one-line
-        # report. Its list must be held (a sync or a crawl start fetches it).
+        # report. Its list must be held (a sync or a crawl start fetches it):
+        # a sample that read nothing because the list is not held is
+        # refused, so the call ends non-zero rather than reading as clean.
         def sample!(scope)
           slug = resolve_scope("crawl", scope)
-          sample_crawl(slug)
+          @last_sample = nil
+          line = sample_crawl(slug)
+          raise Refused, "#{slug}: #{line}" if @last_sample&.read_nothing?
+
+          line
         end
 
         # `nabu yes NAME`: the owner's answered request +record+ (a
@@ -1441,6 +1447,7 @@ module Nabu
           result = FetchLock.hold(canonical_dir: @config.canonical_dir, slug: slug) do
             PacedCrawl::Sample.new(adapter: adapter, workdir: canonical).run!
           end
+          @last_sample = result
           @out.puts("#{slug}: wider sample before the read — #{result.line}")
           result.line
         rescue FetchLock::AlreadyHeld => e

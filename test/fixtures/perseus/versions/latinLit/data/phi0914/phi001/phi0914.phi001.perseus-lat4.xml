@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://epidoc.stoa.org/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+	<teiHeader>
+		<fileDesc>
+			<titleStmt>
+				<title type="work" n="Ab Urbe Condita">Ab Urbe Condita, books 1-5, 8-10, 21-30, 43-45, with periochae 11-20</title>
+				<author n="Liv.">Titus Livius (Livy)</author>
+				<editor role="editor" n="Foster">Benjamin Oliver Foster, Ph.D.</editor>
+				<editor role="editor" n="Moore">Frank Gardener Moore</editor>
+				<editor role="editor" n="Schlesinger">Alfred C. Schlesinger, Ph.D.</editor>
+				<sponsor>Perseus Project, Tufts University</sponsor>
+				<principal>Gregory Crane</principal>
+				<respStmt>
+					<resp>Prepared under the supervision of</resp>
+					<name>Bridget Almas</name>
+					<name>Lisa Cerrato</name>
+					<name>David Mimno</name>
+					<name>Rashmi Singhal</name>
+				</respStmt>
+				<funder n="org:NEH">The National Endowment for the Humanities</funder>
+			</titleStmt>
+			<extent/>
+			<publicationStmt>
+				<publisher>Trustees of Tufts University</publisher>
+				<pubPlace>Medford, MA</pubPlace>
+				<authority>Perseus Project</authority>
+				<date type="release" notBefore="2006"/>
+			</publicationStmt>
+			<notesStmt>
+				<note>This is the Loeb Classical Library Latin text, a supplementary, non-default edition. Unlike its English counterpart (perseus-eng1, which covers books 1-10 and 21-45 complete), the Latin text is genuinely missing for books 6-7 and 31-42 in this repository -- no source file exists for those ranges, only the parallel English translation survives here. Coverage is therefore books 1-5, 8-10, 21-30, 43-45, plus the periochae for the lost books 11-20 (appended to the volume covering books 8-10). Each merged book div carries a source attribute with the originating URN.</note>
+				<note>Section labels ending in "?" in the source (an OCR/transcription uncertainty marker) were normalized by stripping the "?". Where a chapter's resulting section labels were still not a clean consecutive run from its first label (a skipped, garbled, or duplicated number), the whole chapter's sections were renumbered consecutively by position from that first label, trusting position over the literal (corrupted) label; the original labels are preserved in the revisionDesc-adjacent merge log. Loeb's section counts occasionally differ from the Teubner edition's (perseus-lat2) for the same chapter -- this reflects genuine differences between editions in how disputed or reconstructed passages are divided, not an error, and was not altered.</note>
+			</notesStmt>
+			<sourceDesc>
+				<listBibl>
+					<biblStruct>
+						<monogr>
+							<author>Livy</author>
+							<title>Books I and II With An English Translation</title>
+							<respStmt>
+								<resp>editor and translator</resp>
+								<name>B. O. Foster</name>
+							</respStmt>
+							<imprint>
+								<pubPlace>Cambridge, Mass.; London</pubPlace>
+								<publisher>Harvard University Press; William Heinemann, Ltd.</publisher>
+								<date>1919</date>
+							</imprint>
+						</monogr>
+					</biblStruct>
+					<biblStruct>
+						<monogr>
+							<author>Livy</author>
+							<title>Books III and IV With An English Translation</title>
+							<respStmt>
+								<resp>editor and translator</resp>
+								<name>B. O. Foster</name>
+							</respStmt>
+							<imprint>
+								<pubPlace>Cambridge, Mass.; London</pubPlace>
+								<publisher>Harvard University Press; William Heinemann, Ltd.</publisher>
+								<date>1922</date>
+							</imprint>
+						</monogr>
+					</biblStruct>
+					<biblStruct>
+						<monogr>
+							<author>Livy</author>
+							<title>Books VIII-X With An English Translation</title>
+							<respStmt>
+								<resp>editor and translator</resp>
+								<name>B. O. Foster</name>
+							</respStmt>
+							<imprint>
+								<pubPlace>Cambridge, Mass.; London</pubPlace>
+								<publisher>Harvard University Press; William Heinemann, Ltd.</publisher>
+								<date>1926</date>
+							</imprint>
+						</monogr>
+					</biblStruct>
+					<biblStruct>
+						<monogr>
+							<author>Livy</author>
+							<title>Books XXI-XXII With An English Translation</title>
+							<respStmt>
+								<resp>editor and translator</resp>
+								<name>B. O. Foster</name>
+							</respStmt>
+							<imprint>
+								<pubPlace>Cambridge, Mass.; London</pubPlace>
+								<publisher>Harvard University Press; William Heinemann, Ltd.</publisher>
+								<date>1929</date>
+							</imprint>
+						</monogr>
+					</biblStruct>
+					<biblStruct>
+						<monogr>
+							<author>Livy</author>
+							<title>Books XXIII-XXV With An English Translation</title>
+							<respStmt>
+								<resp>editor and translator</resp>
+								<name>Frank Gardener Moore</name>
+							</respStmt>
+							<imprint>
+								<pubPlace>Cambridge, Mass.; London</pubPlace>
+								<publisher>Harvard University Press; William Heinemann, Ltd.</publisher>
+								<date>1940</date>
+							</imprint>
+						</monogr>
+					</biblStruct>
+					<biblStruct>
+						<monogr>
+							<author>Livy</author>
+							<title>Books XXVI-XXVII With An English Translation</title>
+							<respStmt>
+								<resp>editor and translator</resp>
+								<name>Frank Gardener Moore</name>
+							</respStmt>
+							<imprint>
+								<pubPlace>Cambridge, Mass.; London</pubPlace>
+								<publisher>Harvard University Press; William Heinemann, Ltd.</publisher>
+								<date>1943</date>
+							</imprint>
+						</monogr>
+					</biblStruct>
+					<biblStruct>
+						<monogr>
+							<author>Livy</author>
+							<title>Books XXVIII-XXX With An English Translation</title>
+							<respStmt>
+								<resp>editor and translator</resp>
+								<name>Frank Gardener Moore</name>
+							</respStmt>
+							<imprint>
+								<pubPlace>Cambridge, Mass.; London</pubPlace>
+								<publisher>Harvard University Press; William Heinemann, Ltd.</publisher>
+								<date>1949</date>
+							</imprint>
+						</monogr>
+					</biblStruct>
+					<biblStruct>
+						<monogr>
+							<author>Livy</author>
+							<title>Books XLIII-XLV With An English Translation</title>
+							<respStmt>
+								<resp>editor and translator</resp>
+								<name>Alfred C. Schlesinger</name>
+							</respStmt>
+							<imprint>
+								<pubPlace>Cambridge, Mass.; London</pubPlace>
+								<publisher>Harvard University Press; William Heinemann, Ltd.</publisher>
+								<date>1951</date>
+							</imprint>
+						</monogr>
+					</biblStruct>
+				</listBibl>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<refsDecl n="CTS">
+                    <cRefPattern n="section" matchPattern="(\w+).(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2']/tei:div[@n='$3'])">
+                        <p>This pointer pattern extracts book and chapter and section</p>
+                    </cRefPattern>
+                    <cRefPattern n="chapter" matchPattern="(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2'])">
+                        <p>This pointer pattern extracts book and chapter</p>
+                    </cRefPattern>
+                    <cRefPattern n="book" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
+                        <p>This pointer pattern extracts book</p>
+                    </cRefPattern>
+                </refsDecl>
+		<refsDecl xml:id="CTS">
+				<citeStructure match="/TEI/text/body" use="@xml:base">
+					<citeStructure unit="book" delim=":" match="div/div[@subtype='book']" use="@n">
+						<citeStructure unit="chapter" delim="." match="div[@subtype='chapter']" use="@n">
+							<citeStructure unit="section" delim="." match="div[@subtype='section']" use="@n"/>
+						</citeStructure>
+					</citeStructure>
+				</citeStructure>
+			</refsDecl>
+		</encodingDesc>
+		<profileDesc>
+			<langUsage>
+				<language ident="la">Latin</language>
+				<language ident="en">English</language>
+				<language ident="greek">Greek</language>
+			</langUsage>
+		</profileDesc>
+		<revisionDesc>
+			<change who="Charles Pletcher" when="2026-09-03">Compiled this file from phi0011-phi0019, phi00121-phi00145, and the periochae dirs phi00111s-phi00120s (the Loeb Classical Library Latin text, Foster/Moore/Schlesinger), merging the available volumes into one continuous book-chapter-section structure and tagging each book div with a source attribute pointing to its origin URN; part of the Livy (phi0914) consolidation, MinimumViablePerseus#182. This is a supplementary, non-default, genuinely partial edition (see notesStmt) -- unlike loeb-eng, it does not cover books 6-7 or 31-42.</change>
+			<change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
+			<change who="Stella Dee" when="2014-10-09">edited markup</change>
+			<change>2006 GRC tagging</change>
+		</revisionDesc>
+	</teiHeader>
+	<text xml:lang="lat">
+		<body xml:base="urn:cts:latinLit:phi0914.phi001.perseus-lat4">
+			<div type="edition" xml:lang="lat" n="urn:cts:latinLit:phi0914.phi001.perseus-lat4">
+			<div n="1" subtype="book" type="textpart" source="urn:cts:latinLit:phi0914.phi0011.perseus-lat2">
+				<head>Liber I</head>
+                
+				<div n="pr" subtype="chapter" type="textpart">
+					<div n="1" subtype="section" type="textpart"><p>
+                    <reg>facturusne</reg> operae pretium sim, <note place="unspecified" anchored="true"> operae pretium sirm <hi rend="italics">
+                            <reg>sabellicus</reg> (from Quint. </hi> ix. iv. 74): sim operae pretium
+                            <foreign xml:lang="greek">W.</foreign>
+                    </note> si a primordio urbis res populi Romani perscripserim, nec satis scio,
+                    nec, </p></div>
+					<div n="2" subtype="section" type="textpart"><p> si sciam, dicere ausim, quippe qui cum
+                    veterem tum volgatam esse rem videam, dum novi semper scriptores aut in rebus
+                    certius aliquid allaturos se aut scribendi arte rudem vetustatem superaturos
+                    credunt. </p></div>
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+				</div>
+				<div n="1" subtype="chapter" type="textpart">
+					<div n="1" subtype="section" type="textpart"><p>
+                    </p><p>
+                    <reg>iam</reg> primum omnium satis constat Troia capta in ceteros saevitum esse
+                    Troianos: duobus, Aeneae Antenorique, et vetusti iure hospitii et quia pacis
+                    reddendaeque Helenae semper auctores fuerunt, omne ius belli Achivos
+                    abstinuisse; </p></div>
+					<div n="2" subtype="section" type="textpart"><p> casibus deinde variis Antenorem
+                    cum multitudine Enetum, qui seditione ex Paphlagonia pulsi et sedes et ducem
+                    rege Pylaemene ad Troiam amisso quaerebant, venisse in intimum maris Hadriatici
+                    sinum, </p></div>
+					
+					
+					
+					
+					
+					
+					
+					
+					
+				</div>
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+			</div>
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			<div n="43" subtype="book" type="textpart" source="urn:cts:latinLit:phi0914.phi00143.perseus-lat3">
+				<head>Liber XLIII</head>
+                
+				<div n="1" subtype="chapter" type="textpart">
+					<div n="1" subtype="section" type="textpart"><p>
+                    </p><p>
+                    </p><p>
+                    <reg>eadem</reg> aestate qua in Thessalia haec gesta sunt <note place="unspecified" anchored="true"> haec gesta sunt <hi rend="italics">
+                            <reg>kreyssig</reg> : om. V. </hi>
+                    </note>
+                    <note type="margin" place="unspecified" anchored="true">A.U.C. 583</note> ...,
+                        <note place="unspecified" anchored="true">
+                        <hi rend="italics">lacunam indicavit Sigonius.</hi>
+                    </note> legatus in Illyricum a consule missus <note place="unspecified" anchored="true"> a consule missus <hi rend="italics">
+                            <name>Fr</name> : </hi> a cons. omissus V. </note> opulenta duo oppida
+                    oppugnavit. </p></div>
+					<div n="2" subtype="section" type="textpart"><p>
+                    <reg>ceremiam</reg> vi atque <note place="unspecified" anchored="true">
+                        oppugnavit. <reg>ceremiam</reg> vi atque <hi rend="italics">
+                            <name>Weissenborn</name> , Madvig: </hi> oppugnaiuiceremiamiuadque <hi rend="italics">V.</hi>
+                    </note> armis coegit in deditionem; omniaque iis sua concessit, ut opinione
+                    clementiae eos, qui Carnuntem, munitam urbem, incolebant, adliceret. </p></div>
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+				</div>
+				<div n="2" subtype="chapter" type="textpart">
+					<div n="1" subtype="section" type="textpart"><p>
+                    </p><p>
+                    <name>Hispaniae</name> deinde utriusque legati aliquot populorum in senatum
+                        <note place="unspecified" anchored="true"> senatum <hi rend="italics">
+                            <name>Sigonius</name> : </hi> senatu <hi rend="italics">V.</hi>
+                    </note> introducti. </p></div>
+					<div n="2" subtype="section" type="textpart"><p>
+                    <reg>ii</reg> de magistratuum <note place="unspecified" anchored="true"> Ii de
+                        magistratuum <hi rend="italics">
+                            <name>Fr</name> : </hi> idemmagistratuum <hi rend="italics">V.</hi>
+                    </note> Romanorum avaritia superbiaque conquesti, nixi genibus ab senatu
+                    petierunt ne se socios foedius spoliari vexarique quam hostes <note place="unspecified" anchored="true"> hostes <hi rend="italics">
+                            <name>Fr</name> : </hi> hostiis V. </note> patiantur. </p></div>
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+				</div>
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+			</div>
+
+			
+
+			
+			</div>
+		</body>
+	</text>
+</TEI>

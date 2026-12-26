@@ -1,0 +1,18 @@
+wiktionary-inm:   # 02-sources row 808
+  adapter: Nabu::Adapters::WiktionaryInm
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [ethiopic]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 20 entries / 14 reflex rows
+                 # (14 etymon + 0 descendant), 0 glossless, 0 headwordless
+                 # skips (dry parse 2026-12-26 of the inm split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Minaean entries (lang_code inm, stored inm):
+  # Minaic words of the South Arabian inscriptions with Proto-Semitic
+  # etymons. Beside it: the Minaic inscriptions of OCIANA (ociana) and the
+  # Sabaean shelf (wiktionary-xsa). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

@@ -1,0 +1,17 @@
+wiktionary-pyx:   # 02-sources row 827
+  adapter: Nabu::Adapters::WiktionaryPyx
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [sea]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 17 entries / 4 reflex rows (4
+                 # etymon + 0 descendant), 0 glossless, 0 headwordless
+                 # skips (dry parse 2026-12-26 of the pyx split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Pyu entries (lang_code pyx, stored pyx): Pyu
+  # numerals and words read from the inscriptions, with Proto-Sino-Tibetan
+  # etymons. Beside it: the Pyu corpus of DHARMA (dharma-pyu). The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the
+  # shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

@@ -141,4 +141,22 @@ class WikiTemplateParserTest < Minitest::Test
     assert_equal "Body.", parser.section("== Commentary==\nBody.", "Commentary")
     assert_nil parser.section("no sections here", "Commentary")
   end
+
+  # --- block markup (the Word/Morpheme Commentary prose) ---------------------
+
+  # TIR esimnesi (2026-12-26): attestation tables, Semantic-MediaWiki
+  # property links ([[index::ST-3]]) and a LexLep -ebos external link —
+  # the shapes the dictionary pages carry inside their Commentary.
+  def test_flatten_markup_turns_table_rows_into_lines
+    raw = "a) Raetic\n\n{| style=\"padding:5px;\"\n|-\n| [[index::ST-3]]\n|    \n| ''esimnesi''\n" \
+          "|-\n| [[index::SZ-87]]\n|    \n| {{w||esminu}}\n|}\n\nAfter."
+    assert_equal "a) Raetic\n\nST-3 · esimnesi\nSZ-87 · esminu\n\nAfter.", parser.plain(parser.flatten_markup(raw))
+  end
+
+  def test_flatten_markup_reduces_property_and_external_links
+    raw = "[[index::-ī|morpheme page]], [[index::NO·20]], RIIG " \
+          "[https://riig.huma-num.fr/documents/MOR-01-01 MOR-01-01] and [https://example.org]"
+    assert_equal "morpheme page, NO·20, RIIG MOR-01-01 and https://example.org",
+                 parser.plain(parser.flatten_markup(raw))
+  end
 end

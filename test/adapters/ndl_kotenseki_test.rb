@@ -37,7 +37,7 @@ module Adapters
         when :empty then { status: 200, body: '{"list":[]}' }
         when :timeout then raise Net::ReadTimeout
         when :unserved then { status: 500, body: "" }
-        when :fatal then raise Errno::ECONNRESET
+        when :fatal then raise OpenSSL::SSL::SSLError, PacedCrawlDroppedWireLaw::PCD_CERT
         end
       end
       quiet_adapter(slice: slice).book_crawl(dir)
@@ -289,8 +289,8 @@ module Adapters
       end
     end
 
-    def test_a_non_timeout_transport_failure_stays_fatal
-      stub_request(:get, format(BOOK, "2")).to_raise(Errno::ECONNRESET)
+    def test_a_transport_failure_that_is_no_dropped_wire_stays_fatal
+      stub_request(:get, format(BOOK, "2")).to_raise(OpenSSL::SSL::SSLError.new(PacedCrawlDroppedWireLaw::PCD_CERT))
       Dir.mktmpdir do |dir|
         write_census(dir, %w[2])
         assert_raises(Nabu::FetchError) { quiet_adapter.book_crawl(dir).slice! }

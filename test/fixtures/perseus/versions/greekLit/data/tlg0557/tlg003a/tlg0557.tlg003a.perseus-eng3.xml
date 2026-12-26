@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://epidoc.stoa.org/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader xml:lang="eng">
+    <fileDesc>
+      <titleStmt>
+        <title>Fragments</title>
+        <author>Epictetus</author>
+        <editor role="translator">George Long</editor>
+        <sponsor>Perseus Project, Tufts University</sponsor>
+        <principal>Gregory Crane</principal>
+        <respStmt>
+          <resp>Prepared under the supervision of</resp>
+          <name>Gregory Crane</name>
+          <name>Lisa Cerrato</name>
+          <name>Anne Mahoney</name>
+          <name>David Mimno</name>
+        </respStmt>
+        <funder n="org:Tufts">Tufts University</funder>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>Trustees of Tufts University</publisher>
+        <pubPlace>Medford, MA</pubPlace>
+        <authority>Perseus Project</authority>
+        <date type="release" cert="low">2004</date>
+        <idno type="filename">tlg0557.tlg003a.perseus-eng3.xml</idno>
+        <availability>
+          <licence target="https://creativecommons.org/licenses/by-sa/4.0/">Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license.</licence>
+          <p>Reuse must credit the Perseus Digital Library in a standard bibliographic format, including a link to <ref target="https://www.perseus.tufts.edu/">https://www.perseus.tufts.edu/</ref>. Each text reused should be individually identified and linked to its source GitHub repository whenever possible, either in its citation or in an accompanying source list. All corrections must be offered to the Perseus Digital Library.</p>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <biblStruct>
+          <monogr>
+            <title>The Discourses of Epictetus, with the Encheridion and Fragments</title>
+            <author>Epictetus</author>
+            <editor role="translator">George Long</editor>    
+            <imprint>
+              <pubPlace>London</pubPlace>
+              <publisher>George Bell and Sons</publisher>
+              <date>1890</date>
+            </imprint>
+          </monogr>
+          <ref target="https://archive.org/details/dscrsesepictetus00epiciala/page/406/mode/2up">The Internet Archive</ref>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+
+    <encodingDesc>
+      <editorialDecl>
+        <correction method="silent" status="high">
+          <p>Perseus OCR</p>
+        </correction>
+      </editorialDecl>
+      <refsDecl n="CTS">
+        <cRefPattern n="sentence" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[@n='$1'])">
+          <p>This pointer pattern extracts sentence</p>
+        </cRefPattern>
+      </refsDecl>   
+        <refsDecl xml:id="CTS">
+      <citeStructure match="/TEI/text/body" use="@xml:base">
+        <citeStructure unit="book" delim=":" match="div[@type='translation']/div[@subtype='book']" use="@n">
+          <citeStructure unit="sentence" delim="." match="div[@subtype='sentence']" use="@n"/>
+        </citeStructure>
+      </citeStructure>
+    </refsDecl>
+</encodingDesc>
+
+    <profileDesc>
+      <langUsage>
+        <language ident="eng">English</language>
+        <language ident="grc">Greek</language>
+        <language ident="lat">Latin</language>
+        <language ident="deu">German</language>
+      </langUsage>
+    </profileDesc>
+
+    <revisionDesc>
+      <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
+      <change when="2024-11-04" who="Lisa Cerrato">EpiDoc and CTS conversion</change>
+      <change when="2014-08-01" who="Stella Dee">edited markup</change>
+      <change when="2014-07-01" who="Stella Dee">split composite text and converted to unicode</change>
+      <change when="2003-10-03" who="AEM">initial markup</change>
+    </revisionDesc>
+  </teiHeader>
+  
+ <text xml:lang="eng">
+<body xml:base="urn:cts:greekLit:tlg0557.tlg003a.perseus-eng3"> 
+<div n="urn:cts:greekLit:tlg0557.tlg003a.perseus-eng3" type="translation" xml:lang="eng">  
+<head>Fragments of Epictetus</head> 
+<div type="textpart" subtype="book" n="A"> 
+  <div type="textpart" subtype="sentence" n="preface">
+  <p>THESE Fragments are entitled <title xml:lang="lat">Epicteti Fragmenta maxime ex Ioanne Stobaeo, Antonio, et Maximo collecta</title> (ed. Schweig.). There are some notes and emendations on the Fragments; and a short dissertation on them by Schweighaeuser.</p> 
+  <p>Nothing is known of Stobaeus nor of his time, except the fact that he has preserved some extracts of an ethical kind from the New Platonist Hierocles, who lived about the middle of the fifth century A. D.; and it is therefore concluded that Stobaeus lived after Hierocles. The fragments attributed to Epictetus are preserved by Stobaeus in his work entitled <foreign xml:lang="grc">Ἀνφολόγιον</foreign>, or Florilegium or Sermones.</p> 
+  <p>Antonius Monachus, a Greek monk, also made a Florilegium, entitled Melissa (the bee). His date is uncertain, but it was certainly much later than the time of Stobaeus.</p> 
+  <p>Maximus, also named the monk, and reverenced as a saint, is said to have been a native of Constantinople, and born about A. D. <date when="0580">580</date>.</p> 
+  <p>Some of the Fragments contained in the edition of Schweighaeuser are certainly not from Epictetus. Many of the fragments are obscure; but they are translated as accurately as I can translate them, and the reader must give to them such meaning as he can. <pb n="406"/></p>  </div>
+<div type="textpart" subtype="sentence" n="1"> 
+<p>THE life which is implicated with fortune (depends on fortune) is like a winter torrent: for it is turbulent, and full of mud, and difficult to cross, and tyrannical, and noisy, and of short duration.</p> </div> 
+<div type="textpart" subtype="sentence" n="2"> 
+  <p>A soul which is conversant with virtue is like an ever flowing source, for it is pure and tranquil and potable and sweet<note anchored="true">Consult the Lexicons for this sense of <foreign xml:lang="grc">νόστιμος</foreign>.</note> and communicative (social), and rich and harmless and free from mischief.</p> </div> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ </div> 
+  <div type="textpart" subtype="book" n="B"> 
+  <head>Some fragments of Epictetus omitted by Upton and by Meibomius.</head> 
+  
+    <pb n="436"/>
+     
+     
+     
+     
+     
+      <pb n="437"/>
+       
+         
+         
+        <pb n="438"/>
+         
+     
+         
+        <pb n="440"/>
+        </div></div> </body>
+  </text>
+</TEI>

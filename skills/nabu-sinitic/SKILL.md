@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: sinitic
   origin: hand-tuned
-  sources: "babelstone-ids baley-manuscripts baxter-sagart cbdb cbeta chgis classical-modern hdic kanripo kr-gaiji late-han-transcriptions lzh-collection menggu-ziyun mitra-parallel obimd peirosst polyglotta-tlb qieyun-restored sagartst shuowen suttacentral tianyige tls tshet-uinh ud unihan viet-wikisource wenhai wiktionary-recon wiktionary-sit-pro wiktionary-tyz wiktionary-vi wiktionary-za zh-wikisource zhangrgyalrong zhongyuan"
+  sources: "babelstone-ids baley-manuscripts baxter-sagart cbdb cbeta chgis classical-modern dongguk-jeongun hdic kanripo kr-gaiji late-han-transcriptions lzh-collection menggu-ziyun mitra-parallel obimd peirosst polyglotta-tlb qieyun-restored sagartst shuowen suttacentral tianyige tls tshet-uinh ud unihan viet-wikisource wenhai wiktionary-recon wiktionary-sit-pro wiktionary-txg wiktionary-tyz wiktionary-vi wiktionary-za zh-wikisource zhangrgyalrong zhongyuan"
 ---
 
 # The Sinologist — the `sinitic` desk
@@ -30,6 +30,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `cbeta` | CBETA — Chinese Buddhist Electronic Text Archive | nc |
 | `chgis` | CHGIS/TGAZ — China Historical GIS Temporal Gazetteer (gazetteer instrument) | open |
 | `classical-modern` | Classical-Modern — Classical↔Modern Chinese parallel corpus (NiuTrans) | attribution |
+| `dongguk-jeongun` | Dongguk jeongun 東國正韻 (1448) — the prescribed Sino-Korean readings (kabbala/rimedict) | attribution |
 | `hdic` | HDIC — Hanzi Dictionaries in Early Japan (Heian lexicography) | attribution |
 | `kanripo` | Kanripo — Kanseki Repository 漢籍リポジトリ (waves 1–3: KR1 classics, KR2 histories, KR3 masters, KR4 belles-lettres, KR5 Daoist canon) | attribution |
 | `kr-gaiji` | KR-Gaiji — Kanseki Repository not-yet-encoded characters (gaiji resolution map) | attribution |
@@ -53,6 +54,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `wenhai` | The Digital Wenhai v1.1: Phonology (Beaudouin 2026) — the Tangut rhyme dictionary 文海 | attribution |
 | `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese — kaikki.org machine-readable extracts (Proto-Slavic, PIE, Proto-Germanic, Proto-Balto-Slavic, Proto-West Germanic, Proto-Italic, Proto-Indo-Iranian; Old Irish, Middle Irish, Middle Welsh, Umbrian, Etruscan, Chinese) | attribution |
 | `wiktionary-sit-pro` | Wiktionary Proto-Sino-Tibetan — kaikki.org machine-readable extract | attribution |
+| `wiktionary-txg` | Wiktionary Tangut — kaikki.org machine-readable extract | attribution |
 | `wiktionary-tyz` | Wiktionary Tày — kaikki.org machine-readable extract | attribution |
 | `wiktionary-vi` | Wiktionary Vietnamese — kaikki.org machine-readable extract | attribution |
 | `wiktionary-za` | Wiktionary Zhuang — kaikki.org machine-readable extract | attribution |

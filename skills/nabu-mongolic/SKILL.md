@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: mongolic
   origin: generated
-  sources: "altaica-shm mnc-wikisource mongolic-pd ptg robbeetstriangulation shiratori-shm wiktionary-recon wiktionary-tuw-pro wiktionary-xgn-pro wiktionary-xng zkt-wikisource"
+  sources: "altaica-shm mnc-wikisource mongolic-pd ptg robbeetstriangulation shiratori-shm wiktionary-cmg wiktionary-recon wiktionary-tuw-pro wiktionary-xgn-pro wiktionary-xng zkt-wikisource"
 ---
 
 # The Mongolist — the `mongolic` desk
@@ -29,6 +29,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `ptg` | Pentaglot Dictionary of Buddhist Terms — Sanskrit–Manchu–Mongolian–Chinese (DILA TEI edition) | attribution |
 | `robbeetstriangulation` | Robbeets et al. 2021 Transeurasian basic-vocabulary cognate sets (lexibank/robbeetstriangulation CLDF v0.3) | attribution |
 | `shiratori-shm` | Shiratori Kurakichi, 音訳蒙文元朝秘史 — the romanized Secret History of the Mongols (Tōyō Bunko 1943; NDL OCR full text) | open |
+| `wiktionary-cmg` | Wiktionary Classical Mongolian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese — kaikki.org machine-readable extracts (Proto-Slavic, PIE, Proto-Germanic, Proto-Balto-Slavic, Proto-West Germanic, Proto-Italic, Proto-Indo-Iranian; Old Irish, Middle Irish, Middle Welsh, Umbrian, Etruscan, Chinese) | attribution |
 | `wiktionary-tuw-pro` | Wiktionary Proto-Tungusic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-xgn-pro` | Wiktionary Proto-Mongolic — kaikki.org machine-readable extract | attribution |

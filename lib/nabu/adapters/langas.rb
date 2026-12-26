@@ -131,7 +131,6 @@ module Nabu
       )
       LEDGER_CLASSES = DOCUMENT_CRAWL.class_names.freeze
       DENIED_STATUSES = [403, 404].freeze
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
       LISTED_ID = /"fiche_document_id":"(\d+)"/n
       PAYLOAD_START = '{"data"'
       NO_TEXT_NOTE = "skipped by rule"
@@ -433,9 +432,7 @@ module Nabu
         bodies.each { |file, body| store!(record_path(workdir, id, file), body) }
         outcome(:ok, response)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       # Does a record answer hold {"data":[]}? A body that is not JSON

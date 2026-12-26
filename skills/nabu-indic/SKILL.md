@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: indic
   origin: hand-tuned
-  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gretil-lemmas gu-wikisource kannada-texts madurai mahan-kosh mitra-parallel mw nabu-data osbct pali-canon-lemmas paramara polyglotta-tlb prakrit-lexicons prakrit-texts pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex te-wikisource tipitaka-lk ud vcp vedaweb vedic-prose-corpus wiktionary-dra-pro wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
+  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gretil-lemmas gu-wikisource kannada-texts madurai mahan-kosh mitra-parallel mw nabu-data osbct pali-canon-lemmas paramara polyglotta-tlb prakrit-lexicons prakrit-texts pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex tamilex-lexicon te-wikisource tipitaka-lk ud vcp vedaweb vedic-prose-corpus wiktionary-dra-pro wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-new wiktionary-oty wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
 ---
 
 # The Indologist — the `indic` desk
@@ -60,6 +60,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `skd` | Rādhākāntadeva — Śabdakalpadruma (Cologne CDSL) | nc |
 | `suttacentral` | SuttaCentral — bilara-data segmented canon (Pali Tipiṭaka + Chinese Āgamas + aligned English) | open |
 | `tamilex` | TAMILEX — critical editions of the classical Tamil corpus (Universität Hamburg) | nc |
+| `tamilex-lexicon` | TAMILEX lexicon — the dictionary in progress of the classical Tamil corpus | attribution |
 | `te-wikisource` | Telugu Wikisource — the classical cone (kāvya, prabandha, śataka; prints to 1930) | attribution |
 | `tipitaka-lk` | tipitaka.lk — Buddha Jayanthi Tripiṭaka and aṭṭhakathā, Pāli and Sinhala (Path Nirvana) | research_private |
 | `ud` | Universal Dependencies treebanks | nc |
@@ -70,6 +71,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `wiktionary-dv` | Wiktionary Dhivehi — kaikki.org machine-readable extract | attribution |
 | `wiktionary-kn` | Wiktionary Kannada — kaikki.org machine-readable extract | attribution |
 | `wiktionary-ml` | Wiktionary Malayalam — kaikki.org machine-readable extract | attribution |
+| `wiktionary-new` | Wiktionary Newar — kaikki.org machine-readable extract | attribution |
+| `wiktionary-oty` | Wiktionary Old Tamil — kaikki.org machine-readable extract | attribution |
 | `wiktionary-pa` | Wiktionary Punjabi — kaikki.org machine-readable extract | attribution |
 | `wiktionary-pi` | Wiktionary Pali — kaikki.org machine-readable extract | attribution |
 | `wiktionary-pra` | Wiktionary Prakrit — kaikki.org machine-readable extract | attribution |

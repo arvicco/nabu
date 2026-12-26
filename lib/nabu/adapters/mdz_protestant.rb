@@ -127,7 +127,6 @@ module Nabu
       MISSING_STATUSES = [404].freeze
       DENIED_STATUSES = [401, 403, 410].freeze
       RATE_LIMITED = 429
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
       STUCK = "timeout-stuck"
 
       # One object's page lane ledger on disk: every class is a map
@@ -410,9 +409,7 @@ module Nabu
         note_quota!(bsb, page, response)
         page_outcome(:ok, response)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       # The remaining quota at RATE_FLOOR: this page is kept, the next ask

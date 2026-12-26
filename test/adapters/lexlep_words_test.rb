@@ -42,9 +42,9 @@ class LexlepWordsTest < Minitest::Test
 
   # --- discover → parse round-trip ------------------------------------------
 
-  def test_discover_yields_one_ref_per_word_page_with_stable_ids
+  def test_discover_yields_one_ref_per_word_and_morpheme_page_with_stable_ids
     refs = adapter.discover(FIXTURES).to_a
-    assert_equal %w[a? acisius aes aesia esopnos kasios tati tekialui].map { |t| "lexlep-words:#{t}" },
+    assert_equal %w[-ebos a? acisius aes aesia brig- esopnos kasios tati tekialui].map { |t| "lexlep-words:#{t}" },
                  refs.map(&:id)
     refs.each { |ref| assert_equal "lexlep-words", ref.source_id }
     assert_equal refs.map(&:id), adapter.discover(FIXTURES).map(&:id),
@@ -93,6 +93,43 @@ class LexlepWordsTest < Minitest::Test
     refute_empty entry.headword_folded
   end
 
+  # --- the Morpheme grain (203 pages, 2026-12-26) -----------------------------
+
+  def entry_for(title)
+    ref = adapter.discover(FIXTURES).find { |candidate| candidate.id == "lexlep-words:#{title}" }
+    adapter.parse(ref).first
+  end
+
+  def test_a_morpheme_page_is_an_entry_with_its_reconstructions
+    entry = entry_for("brig-")
+    assert_equal "brig-", entry.headword
+    assert_equal "cel", entry.language
+    assert_equal "height, mountain, fortress", entry.gloss
+    assert_includes entry.body, "lexical morpheme"
+    assert_includes entry.body, "Phonemic analysis: /brig/-"
+    assert_includes entry.body, "From PIE: *bʰr̥ǵʰ- 'height, mountain'".unicode_normalize(:nfc)
+    assert_includes entry.body, "From Proto-Celtic: *brig- 'height, mountain, fortress'"
+    assert_includes entry.body, "NIL: 30", "the Commentary rides in the body"
+  end
+
+  def test_a_morpheme_without_meaning_glosses_by_its_function_and_external_links_keep_their_label
+    entry = entry_for("-ebos")
+    assert_equal "dat. pl. (cons. stem)", entry.gloss
+    assert_includes entry.body, "inflectional morpheme"
+    assert_includes entry.body, "RIIG MOR-01-01 (RIG L-15)"
+    refute_includes entry.body, "https://", "an external link keeps its label, never the url"
+  end
+
+  # The wiki's "unknown" hub page sits in Category:Word but carries no
+  # {{word}} block (it lists the incomplete-data queries): skipped by rule
+  # at discover and counted, never quarantined as a parse failure.
+  def test_the_unknown_hub_page_is_skipped_by_rule_and_counted
+    refute(adapter.discover(FIXTURES).any? { |ref| ref.id == "lexlep-words:unknown" })
+    skips = adapter.discovery_skips(FIXTURES)
+    assert_equal 1, skips.skipped_by_rule
+    assert_match(%r{pages/Word/unknown\.json: skipped by rule}, skips.notes.first)
+  end
+
   # --- DictionaryLoader contract --------------------------------------------
 
   def loader_setup
@@ -108,14 +145,14 @@ class LexlepWordsTest < Minitest::Test
   def test_loading_the_fixture_twice_is_idempotent_with_stable_urns
     db, loader = loader_setup
     first = loader.load_from(adapter, workdir: FIXTURES)
-    assert_equal 8, first.added
+    assert_equal 10, first.added
     assert_equal 0, first.errored
     citations = db[:dictionary_citations].count
 
     second = loader.load_from(adapter, workdir: FIXTURES)
     assert_equal 0, second.added
-    assert_equal 8, second.skipped
-    assert_equal 8, db[:dictionary_entries].count
+    assert_equal 10, second.skipped
+    assert_equal 10, db[:dictionary_entries].count
     assert_equal [1], db[:dictionary_entries].select_map(:revision).uniq
     assert_equal citations, db[:dictionary_citations].count, "the AcS citation rows are stable across loads"
 
@@ -207,9 +244,9 @@ class LexlepWordsTest < Minitest::Test
     assert_equal [:anchored, "#{item}:p644"], [scans["AcS I: 1247"].status, scans["AcS I: 1247"].urn]
   end
 
-  # --- fetch (WebMock; Word category only) ----------------------------------
+  # --- fetch (WebMock; the Word and Morpheme categories) ---------------------
 
-  def test_fetch_crawls_only_the_word_category
+  def test_fetch_crawls_the_word_and_morpheme_categories_only
     api = "https://lexlep.univie.ac.at/api.php"
     stub_request(:get, api)
       .with(query: hash_including("generator" => "categorymembers"))
@@ -231,6 +268,7 @@ class LexlepWordsTest < Minitest::Test
       adapter.fetch(dir)
       assert File.file?(File.join(dir, "pages", "Word", "aes.json"))
       assert_requested :get, api, query: hash_including("gcmtitle" => "Category:Word"), times: 1
+      assert_requested :get, api, query: hash_including("gcmtitle" => "Category:Morpheme"), times: 1
       assert_not_requested :get, api, query: hash_including("gcmtitle" => "Category:Inscription")
     end
   end

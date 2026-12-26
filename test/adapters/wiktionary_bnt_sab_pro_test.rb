@@ -27,11 +27,17 @@ class WiktionaryBntSabProTest < Minitest::Test
     assert(descendants.any? { |r| r.lang_code == "mlk" && r.word == "-ambila" })
   end
 
-  def test_the_registry_row_waits_unwired_on_the_wiktextract_module
+  def test_the_registry_row_is_wired_on_the_wiktextract_module
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["wiktionary-bnt-sab-pro"]
     assert_equal Nabu::Adapters::WiktionaryBntSabPro, entry.adapter_class
-    refute entry.wired, "wired after its registry node lands and the first sync is verified"
+    assert entry.wired, "wired after the verified first sync of 2026-12-26"
     assert_includes Nabu::Adapters::Wiktextract::FAMILY_CODES, "bnt-sab-pro"
+  end
+
+  def test_the_stored_code_reaches_its_reconstructed_stage
+    lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"))
+    assert_equal "bnt-sab:pro", lects.resolve("bnt-sab-pro"), "the universal codemap row"
+    assert lects.reconstructed?("bnt-sab:pro")
   end
 end

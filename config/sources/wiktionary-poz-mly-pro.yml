@@ -3,8 +3,7 @@ wiktionary-poz-mly-pro:   # 02-sources row 766
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, sea]
-  wired: false   # waits on its registry node, then the first sync:
-                 # poz-mly:pro is not yet in nabu-lects.
+  wired: true    # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 298 entries / 2,539 reflex rows (69
                  # etymon + 2,470 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the poz-mly-pro split of the 2026-10-30

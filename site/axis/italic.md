@@ -60,7 +60,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these fourteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty-two answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -72,16 +72,24 @@ A source wears every desk it serves — these fourteen answer this desk. Holding
 | `larth-etp` | dictionary | attribution | 1,122 entries |
 | `lexicon-itant` | dictionary | nc | 809 entries |
 | `lexlep` | inscriptions | nc | 494 docs / 570 passages |
-| `lexlep-words` | dictionary | nc | 627 entries |
+| `lexlep-words` | dictionary | nc | 831 entries |
 | `open-etruscan` | inscriptions | attribution | 8,047 docs / 8,047 passages |
 | `sabellic-loans` | dictionary | attribution | 85 entries |
 | `tir` | inscriptions | nc | 389 docs / 434 passages |
+| `tir-words` | dictionary | nc | 165 entries |
 | `ud` | treebank | nc | 143 docs / 430,465 passages |
+| `wiktionary-cms` | dictionary | attribution | 14 entries |
+| `wiktionary-osc` | dictionary | attribution | 299 entries |
 | `wiktionary-recon` | dictionary | attribution | 376,415 entries |
+| `wiktionary-spx` | dictionary | attribution | 54 entries |
+| `wiktionary-xfa` | dictionary | attribution | 117 entries |
+| `wiktionary-xlp` | dictionary | attribution | 20 entries |
+| `wiktionary-xly` | dictionary | attribution | 8 entries |
+| `wiktionary-xve` | dictionary | attribution | 18 entries |
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `ett` 8,087 · `eng` 3,329 · `grc` 3,228 · `lat` 2,676 · `osc` 1,373 · `ita` 709 · `xum` 687 · `xlp` 633 · `cms` 591 · `osc-Ital-x-oscetr` 501 … and 21 more (`nabu axis italic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `ett` 8,087 · `eng` 3,329 · `grc` 3,228 · `lat` 2,676 · `osc` 1,672 · `xlp` 857 · `ita` 709 · `xum` 687 · `xfa` 609 · `cms` 605 … and 21 more (`nabu axis italic` lists all).
 
 **Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 26 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 57 more (`nabu axis italic` lists all).
 

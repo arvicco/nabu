@@ -42,6 +42,20 @@ class LemmaKeysTest < Minitest::Test
     assert_equal Nabu::Normalize.search_form("འགྲོ", language: "xct"), fold("འགྲོ་")
   end
 
+  # -- the extrabiblical keys --------------------------------------------------
+
+  # Mesha Stele line 2 (tf/0.2): אבי is two words, אב (>B subs) and the
+  # 1sg suffix י (J prps); the suffix mints no key, the independent
+  # pronoun אנך (>NKJ prps) and the noun do.
+  def test_extrabiblical_reads_lex_utf8_and_skips_bound_suffixes
+    spec = Nabu::LemmaKeys.spec_for("extrabiblical")
+    assert_equal %w[אב], Nabu::LemmaKeys.lemmas({ "lex" => ">B", "lex_utf8" => "אב", "sp" => "subs" }, spec)
+    assert_empty Nabu::LemmaKeys.lemmas({ "lex" => "J", "lex_utf8" => "י", "sp" => "prps" }, spec)
+    assert_equal %w[אנכי], Nabu::LemmaKeys.lemmas({ "lex" => ">NKJ", "lex_utf8" => "אנכי", "sp" => "prps" }, spec)
+    assert_empty Nabu::LemmaKeys.lemmas({ "lex" => "=", "sp" => "advb" }, spec), "an unidentified word has no lexeme"
+    assert_equal %w[אב], Nabu::LemmaKeys.lemmas({ "lemma" => "אב" }, Nabu::LemmaKeys::DEFAULT)
+  end
+
   # -- the query side ----------------------------------------------------------
 
   def test_query_variants_lead_with_the_typed_forms_generic_fold

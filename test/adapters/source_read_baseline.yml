@@ -220,8 +220,6 @@ kradfile.rb:
   reads: 2
 lexicon_tei_parser.rb:
   reads: 1
-lexlep_words.rb:
-  reads: 1
 litopys.rb:
   reads: 2
 litopys_glossary_lane.rb:

@@ -1,9 +1,7 @@
 sources:
   wiktionary-bnt-sab-pro:
     kind: {posture: unclassified}
-    lect: {posture: pending, note: "bnt-sab:pro (Proto-Sabaki, under a new Sabaki family node
-        bnt-sab) — the next nabu-lects package; until it merges the entries sit on the bare code
-        bnt-sab-pro, and the codemap row bnt-sab-pro → bnt-sab:pro lands with the node"}
+    lect: {posture: codemap, note: "bnt-sab-pro → bnt-sab:pro through the universal codemap row (nabu-lects)"}
     dating: {posture: undatable, note: "a dictionary shelf — Wiktionary entries carry no
         attestation dates as fields; quotation years, where present, ride entry bodies"}
     places: {posture: unplaced, note: "a dictionary shelf — no document place; place-name

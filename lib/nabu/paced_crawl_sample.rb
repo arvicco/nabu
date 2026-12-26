@@ -37,8 +37,12 @@ module Nabu
       Result = Data.define(:every, :listed, :asked, :served, :parsed, :stops, :ended, :unlisted) do
         def initialize(unlisted: 0, **rest) = super
 
+        # Nothing was listed because the list is not held: the sample read
+        # nothing, so it is no clean sample (the standalone call refuses it).
+        def read_nothing? = unlisted.positive? && listed.zero? && stops.empty?
+
         def line
-          return not_listed if unlisted.positive? && listed.zero? && stops.empty?
+          return not_listed if read_nothing?
 
           head = "every #{ordinal(every)} of #{listed} listed not yet held: #{asked} asked, #{served} served, " \
                  "#{parsed} parsed"
@@ -131,14 +135,21 @@ module Nabu
         "#{outcome.status}#{status}"
       end
 
-      # Every document whose file the sample stored, parsed; the count
-      # that parsed.
+      # Every document whose file the sample stored, built through the
+      # adapter's full parse (its passages, never only its lines); the
+      # count that parsed. A source whose document gathers many listed
+      # items (a manuscript of pages) is not complete after a sample, so
+      # discover would not yield it: its sample_refs(workdir, fresh) hook
+      # names the documents the fresh files belong to, complete or not.
       def parse_fresh(fresh, stops)
-        return 0 if fresh.empty? || !@adapter.respond_to?(:discover)
+        return 0 if fresh.empty?
+
+        refs = sample_refs(fresh)
+        return 0 if refs.nil?
 
         fresh = fresh.to_set
-        @adapter.discover(@workdir).count do |ref|
-          next false unless fresh?(ref, fresh)
+        refs.count do |ref|
+          next false unless @adapter.respond_to?(:sample_refs) || fresh?(ref, fresh)
 
           @adapter.parse(ref)
           true
@@ -147,6 +158,12 @@ module Nabu
                             what: e.message.delete_prefix("#{ref.id}: ").delete_prefix("#{ref.id} "))
           false
         end
+      end
+
+      def sample_refs(fresh)
+        return @adapter.sample_refs(@workdir, fresh) if @adapter.respond_to?(:sample_refs)
+
+        @adapter.discover(@workdir) if @adapter.respond_to?(:discover)
       end
 
       def fresh?(ref, fresh)

@@ -570,6 +570,15 @@ class LongRunsTest < Minitest::Test
     assert_empty approvals.all, "a sample files nothing"
   end
 
+  # A standalone sample over a source whose list is not held read
+  # nothing: it is refused (rake trickle:sample aborts, non-zero), never
+  # returned as if it were a clean sample.
+  def test_the_wider_sample_over_a_list_not_held_is_refused
+    control, = loop_crawl_start_with(ListLanes.new([]))
+    error = assert_raises(L::Refused) { control.sample!("alpha") }
+    assert_match(/\Aalpha: the list is not held .*nothing sampled/, error.message)
+  end
+
   def test_a_crawl_under_the_line_is_never_sampled
     adapter = FileListLanes.new(135)
     control, spawned = loop_crawl_start_with(adapter)

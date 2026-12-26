@@ -1,0 +1,15 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml.
+#
+# The CSV is a documented TRIM (header + 12 byte-verbatim rows) of the
+# sha-pinned upstream file, so adapter_test stays null (a re-run against
+# the full file would false-fail the fixture-count assertions; drift is
+# caught by the adapter's sha pin at any real fetch).
+source: dongguk-jeongun
+adapter_test:
+retrieved: 2026-12-26
+files:
+  - path: 東國正韻-1448.csv
+    url: https://raw.githubusercontent.com/kabbala/rimedict/e71c333eba88a415f1acb5d9f951a889f1d9a7d1/%E6%9D%B1%E5%9C%8B%E6%AD%A3%E9%9F%BB-1448.csv
+    whole: false
+    trim: header + 12 byte-verbatim rows (data rows 1/2/3/9/26/38/143/157/170/756/909/910 — tones, old jamo, the one decomposed reading, bracketed characters, the hangul stray, the repeated group key) — 129,473 B -> 759 B; recipe in README.md

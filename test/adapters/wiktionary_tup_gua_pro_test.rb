@@ -29,11 +29,17 @@ class WiktionaryTupGuaProTest < Minitest::Test
     assert(descendants.any? { |r| r.lang_code == "gn-cls" && r.word == "tȗpȃ́" })
   end
 
-  def test_the_registry_row_waits_unwired_on_the_wiktextract_module
+  def test_the_registry_row_is_wired_on_the_wiktextract_module
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["wiktionary-tup-gua-pro"]
     assert_equal Nabu::Adapters::WiktionaryTupGuaPro, entry.adapter_class
-    refute entry.wired, "wired after its registry node lands and the first sync is verified"
+    assert entry.wired, "wired after the verified first sync of 2026-12-26"
     assert_includes Nabu::Adapters::Wiktextract::FAMILY_CODES, "tup-gua-pro"
+  end
+
+  def test_the_stored_code_reaches_its_reconstructed_stage
+    lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"))
+    assert_equal "tup-gua:pro", lects.resolve("tup-gua-pro"), "the universal codemap row"
+    assert lects.reconstructed?("tup-gua:pro")
   end
 end

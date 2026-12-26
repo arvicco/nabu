@@ -49,7 +49,7 @@ class CharHieroJseshCommandTest < Minitest::Test
       %w[US1Z999EXT amor].each do |text|
         out, _err, status = with_config(config) { run_cli(["char", text]) }
         assert_nil status
-        assert_match(/#{text}: resolved neither as an OSL sign name/, out)
+        assert_match(/^No sign is held under "#{text}"\.$/, out)
         refute_match(/JSesh:/, out)
       end
       json, = with_config(config) { run_cli(%w[char nTrw --json]) }

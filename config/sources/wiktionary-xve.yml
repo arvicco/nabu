@@ -1,0 +1,18 @@
+wiktionary-xve:   # 02-sources row 810
+  adapter: Nabu::Adapters::WiktionaryXve
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [italic]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 18 entries / 27 reflex rows
+                 # (26 etymon + 1 descendant), 0 glossless, 0 headwordless
+                 # skips (dry parse 2026-12-26 of the xve split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Venetic entries (lang_code xve, stored xve):
+  # Venetic words of the inscriptions with Proto-Indo-European etymons.
+  # Beside it: the ItAnt Venetic lexicon (itant-lexicon-xve) and the
+  # Venetic texts of CEIPoM (ceipom). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: korean
   origin: generated
-  sources: "bibyeonsa goryeosa goryeosa-jeoryo itkc itkc-catalog ko-wikisource-mk nrich-geumseokmun okhc robbeetstriangulation sillok sjw wiktionary-ko wiktionary-okm"
+  sources: "bibyeonsa dongguk-jeongun goryeosa goryeosa-jeoryo itkc itkc-catalog ko-wikisource-mk nrich-geumseokmun okhc robbeetstriangulation sillok sjw wiktionary-ko wiktionary-okm"
 ---
 
 # The Koreanist — the `korean` desk
@@ -24,6 +24,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | Source | Upstream | License class |
 | --- | --- | --- |
 | `bibyeonsa` | 비변사등록 원문 — Records of the Border Defense Command (NIKH) | attribution |
+| `dongguk-jeongun` | Dongguk jeongun 東國正韻 (1448) — the prescribed Sino-Korean readings (kabbala/rimedict) | attribution |
 | `goryeosa` | 고려사 원문 — History of Goryeo (NIKH) | attribution |
 | `goryeosa-jeoryo` | 고려사절요 원문 — Essentials of Goryeo History (NIKH) | attribution |
 | `itkc` | 한국고전번역원 고전원문·고전총간 — ITKC classical originals (open datasets) | attribution |

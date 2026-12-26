@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: uralic
   origin: generated
-  sources: "agricola digar-corpora erab erzya-nt-1821 giellalt-corpus giellalt-dicts hgds inel-enets inel-kamas inel-nenets inel-nganasan inel-selkup liv4ever mordvin-folk-poetry nytud-uralic omagyar paasonen-mw skvr ud uralex vakk vks vnsk westoldturkic wiktionary-et wiktionary-hu wiktionary-izh wiktionary-koi wiktionary-kpv wiktionary-krl wiktionary-lud wiktionary-mdf wiktionary-mhr wiktionary-mns-cen wiktionary-mns-nor wiktionary-mrj wiktionary-myv wiktionary-nio wiktionary-olo wiktionary-se wiktionary-sjd wiktionary-sje wiktionary-sju wiktionary-sma wiktionary-smi-pro wiktionary-smj wiktionary-smn wiktionary-sms wiktionary-udm wiktionary-urj-fin-pro wiktionary-urj-pro wiktionary-vep wiktionary-vot wiktionary-vro wiktionary-yrk-tun"
+  sources: "agricola digar-corpora erab erzya-nt-1821 giellalt-corpus giellalt-dicts hgds inel-enets inel-kamas inel-nenets inel-nganasan inel-selkup liv4ever mordvin-folk-poetry nytud-uralic omagyar paasonen-mw skvr ud uralex vakk vks vnsk westoldturkic wiktionary-et wiktionary-hu wiktionary-izh wiktionary-kca-pro wiktionary-koi wiktionary-kpv wiktionary-krl wiktionary-lud wiktionary-mdf wiktionary-mhr wiktionary-mns-cen wiktionary-mns-nor wiktionary-mrj wiktionary-myv wiktionary-nio wiktionary-olo wiktionary-se wiktionary-sjd wiktionary-sje wiktionary-sju wiktionary-sma wiktionary-smi-pro wiktionary-smj wiktionary-smn wiktionary-sms wiktionary-udm wiktionary-urj-fin-pro wiktionary-urj-pro wiktionary-vep wiktionary-vot wiktionary-vro wiktionary-yrk-tun"
 ---
 
 # The Uralicist — the `uralic` desk
@@ -50,6 +50,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `wiktionary-et` | Wiktionary Estonian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-hu` | Wiktionary Hungarian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-izh` | Wiktionary Ingrian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-kca-pro` | Wiktionary Proto-Khanty — kaikki.org machine-readable extract | attribution |
 | `wiktionary-koi` | Wiktionary Komi-Permyak — kaikki.org machine-readable extract | attribution |
 | `wiktionary-kpv` | Wiktionary Komi-Zyrian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-krl` | Wiktionary Karelian — kaikki.org machine-readable extract | attribution |

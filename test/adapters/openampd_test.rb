@@ -193,7 +193,7 @@ module Adapters
         when :empty then { status: 200, body: "<TEI xmlns=\"http://www.tei-c.org/ns/1.0\"><text/></TEI>" }
         when :timeout then raise Net::ReadTimeout
         when :unserved then { status: 500, body: "server error" }
-        when :fatal then raise Errno::ECONNRESET
+        when :fatal then raise OpenSSL::SSL::SSLError, PacedCrawlDroppedWireLaw::PCD_CERT
         end
       end
       write_listing(dir, ids)

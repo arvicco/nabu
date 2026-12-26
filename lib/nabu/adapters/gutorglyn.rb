@@ -80,7 +80,6 @@ module Nabu
       )
       LEDGER_CLASSES = POEM_CRAWL.class_names.freeze
       DENIED_STATUSES = [403, 404].freeze
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
 
       MANIFEST = Nabu::SourceManifest.new(
         id: SLUG,
@@ -239,9 +238,7 @@ module Nabu
         store!(poem_path(workdir, id), body) if verdict == :ok
         outcome(verdict, response)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       def outcome(status, response)

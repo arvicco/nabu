@@ -32,7 +32,7 @@ nabu search WORD --axis mongolic   # a query scoped to this desk's shelves
 
 ## The shelves
 
-A source wears every desk it serves — these twelve answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these thirteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -43,13 +43,14 @@ A source wears every desk it serves — these twelve answer this desk. Holdings 
 | `ptg` | dictionary | attribution | 4,276 entries |
 | `robbeetstriangulation` | dictionary | attribution | 3,173 entries |
 | `shiratori-shm` | texts | open | 1 docs / 632 passages |
+| `wiktionary-cmg` | dictionary | attribution | 57 entries |
 | `wiktionary-recon` | dictionary | attribution | 376,415 entries |
 | `wiktionary-tuw-pro` | dictionary | attribution | 326 entries |
 | `wiktionary-xgn-pro` | dictionary | attribution | 129 entries |
 | `wiktionary-xng` | dictionary | attribution | 397 entries |
 | `zkt-wikisource` | texts | attribution | 8 docs / 149 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `mnc` 3,666 · `tut` 3,173 · `san` 1,070 · `cmg` 1,069 · `lzh` 1,069 · `xng` 399 · `tuw-pro` 326 · `xgn-pro` 129 · `zkt` 8 · `rus` 7 … and 3 more (`nabu axis mongolic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `mnc` 3,666 · `tut` 3,173 · `cmg` 1,126 · `san` 1,070 · `lzh` 1,069 · `xng` 399 · `tuw-pro` 326 · `xgn-pro` 129 · `zkt` 8 · `rus` 7 … and 3 more (`nabu axis mongolic` lists all).
 
 **Carried in by multilingual packs** (`wiktionary-recon` — whole-source members whose other languages ride along, as of 26 December 2026): `zho` 327,296 · `xcl` 8,541 · `sga` 6,688 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 19 more (`nabu axis mongolic` lists all).
 

@@ -26,6 +26,15 @@ module Nabu
   #   of the Syriac New Testament, in Syriac script (109,640 tokens); the
   #   source names it "lexeme", never "lemma".
   #
+  # - extrabiblical: "lex_utf8" — the ETCBC consonantal lexeme of every
+  #   word of the Iron Age inscriptions, the Mesha Stele, Deir ʿAlla, three
+  #   Qumran scrolls and two rabbinic works (39,862 words), the bhsa key.
+  #   This encoding writes the pronominal suffix as a word of its own
+  #   (sp "prps"); the suffix lexemes (BOUND_PRONOUNS — never attested as a
+  #   free word, censused over tf/0.2) mint no key: their consonantal
+  #   spelling (ו, כ, י, מ, ה) would otherwise pose as the conjunction, the
+  #   prepositions and the article.
+  #
   # NOT here (measured 2026-10-11 against the live catalog): peshitta and
   # cuc carry no lexeme layer at all — peshitta's "etcbc" is the surface
   # word's transliteration, cuc tokens carry signs only — so neither has a
@@ -34,14 +43,27 @@ module Nabu
   # A registered source reads ONLY its declared keys (never "lemma"), the
   # equivalence-tier discipline. Everything else keeps the default.
   module LemmaKeys
-    Spec = Data.define(:keys, :reject, :strip)
+    # +skip+ (nil, or a predicate over the token): a token it accepts mints
+    # no key at all.
+    Spec = Data.define(:keys, :reject, :strip, :skip) do
+      def initialize(keys:, reject: nil, strip: nil, skip: nil)
+        super
+      end
+    end
 
-    DEFAULT = Spec.new(keys: %w[lemma].freeze, reject: nil, strip: nil)
+    DEFAULT = Spec.new(keys: %w[lemma].freeze)
+
+    # The extrabiblical pronominal-suffix lexemes (lex, sp "prps"): 3,745
+    # words in tf/0.2, none ever written free (2026-12-26). The independent
+    # pronouns (>NJ, >NKJ, HW>, HJ>, >TH, HMH, HM=, …) keep their keys.
+    BOUND_PRONOUNS = %w[W= K J M HM H= NW NJ HW KM N HN MW K== H].to_set.freeze
 
     REGISTRY = {
-      "bhsa" => Spec.new(keys: %w[lex_utf8].freeze, reject: nil, strip: nil),
+      "bhsa" => Spec.new(keys: %w[lex_utf8].freeze),
       "dss" => Spec.new(keys: %w[lex lex_utf8_etcbc].freeze, reject: "#", strip: /_\d+\z/),
-      "etcbc-syrnt" => Spec.new(keys: %w[lexeme].freeze, reject: nil, strip: nil)
+      "etcbc-syrnt" => Spec.new(keys: %w[lexeme].freeze),
+      "extrabiblical" => Spec.new(keys: %w[lex_utf8].freeze,
+                                  skip: ->(token) { token["sp"] == "prps" && BOUND_PRONOUNS.include?(token["lex"]) })
     }.freeze
 
     module_function
@@ -52,6 +74,7 @@ module Nabu
     # minus the declared homograph suffix), in key order.
     def lemmas(token, spec)
       return [] unless token.is_a?(Hash)
+      return [] if spec.skip&.call(token)
 
       spec.keys.filter_map do |key|
         value = token[key]

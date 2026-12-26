@@ -1,0 +1,18 @@
+wiktionary-xcr:   # 02-sources row 802
+  adapter: Nabu::Adapters::WiktionaryXcr
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [hittite]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 57 entries / 4 reflex rows (4
+                 # etymon + 0 descendant), 0 glossless, 0 headwordless
+                 # skips (dry parse 2026-12-26 of the xcr split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Carian entries (lang_code xcr, stored xcr): the
+  # Carian alphabet's letter records (49 of the 57) and a handful of
+  # words. Beside it: the Carian graffiti of the Elephantine shelf
+  # (elephantine). The WiktionaryKaikki mold on the wiktextract route (the
+  # split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

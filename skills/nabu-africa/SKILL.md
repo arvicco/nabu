@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: africa
   origin: generated
-  sources: "africa-pd bu-ajami old-nubian-ud wiktionary-ber-pro wiktionary-bnt-pro"
+  sources: "africa-pd bu-ajami old-nubian-ud wiktionary-ber-pro wiktionary-bnt-pro wiktionary-bnt-sab-pro wiktionary-onw"
 ---
 
 # The Africanist — the `africa` desk
@@ -28,6 +28,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `old-nubian-ud` | Old Nubian UD Treebank (Innokentii Smirnov) | nc |
 | `wiktionary-ber-pro` | Wiktionary Proto-Berber — kaikki.org machine-readable extract | attribution |
 | `wiktionary-bnt-pro` | Wiktionary Proto-Bantu — kaikki.org machine-readable extract | attribution |
+| `wiktionary-bnt-sab-pro` | Wiktionary Proto-Sabaki — kaikki.org machine-readable extract | attribution |
+| `wiktionary-onw` | Wiktionary Old Nubian — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

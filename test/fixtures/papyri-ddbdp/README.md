@@ -69,3 +69,19 @@ At the 2026-11-13 quarantine review 33 of the 42 "no citable lines"
 quarantines were the stub shapes (26 `<lb>`-only scaffolds, pointer notes,
 figures, headings); the 9 left are glyph-only editions and one lemma-only
 apparatus.
+
+## An edition without its wrapper (added 2026-12-26, `DDbDP/17/17847.xml`)
+
+Copied whole, byte-identical, from the canonical working tree
+(`canonical/papyri-ddbdp/`, upstream commit
+`7a77fa25edee79678f80908b4f7497f1c0b414a9`). Upstream's December 2026
+re-edition of SB 6 9085 [16055] (re-edited in APF 50, 2004, p. 179 no. 3)
+re-keyed the file (`ddb-hybrid` `apf;50;179_3`, `xml:id`
+`sb.6.9085inv16055` unchanged) and, in the same commit, lost the
+`<div type="edition" xml:lang="grc">` wrapper: the `r` and `v` textparts sit
+directly under `<body>`, 39 numbered lines of Greek. With no edition div
+there is no edition language, so the discover peek cannot make a ref of
+it. It is the exemplar of that grain: SKIPPED BY RULE at discover and
+named in `discovery_skips` (path and hybrid), never dropped silently. It
+sits under `DDbDP/` so the discover walk over this directory meets it; the
+walk's refs are unchanged.

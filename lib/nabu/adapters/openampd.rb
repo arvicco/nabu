@@ -102,7 +102,6 @@ module Nabu
       )
       LEDGER_CLASSES = DOCUMENT_CRAWL.class_names.freeze
       DENIED_STATUSES = [403, 404].freeze
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
       # The year of a Julian date: "0699-08-05" → 699; "0000" is no date.
       JULIAN_YEAR = /\A(\d{4})/
       NO_SHELFMARK = "None known"
@@ -346,9 +345,7 @@ module Nabu
         store!(document_path(workdir, id), body) if verdict == :ok
         outcome(verdict, response)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       def outcome(status, response)

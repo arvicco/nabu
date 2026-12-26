@@ -1,0 +1,19 @@
+wiktionary-qwc:   # 02-sources row 830
+  adapter: Nabu::Adapters::WiktionaryQwc
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [americas]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 10 entries / 8 reflex rows (1
+                 # etymon + 7 descendant), 0 glossless, 0 headwordless
+                 # skips (dry parse 2026-12-26 of the qwc split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Classical Quechua entries (lang_code qwc, stored
+  # qwc): ten nouns of the colonial lingua franca of the Andes (llama
+  # among them) with the loans they gave Spanish and English. Beside it:
+  # the colonial Andean texts of LANGAS (langas) and Guaman Poma's
+  # chronicle (guaman-poma). The WiktionaryKaikki mold on the wiktextract
+  # route (the split of the shared dump, no request of its own); CC BY-SA
+  # + GFDL → attribution.
+  sync_policy: manual

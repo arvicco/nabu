@@ -1,0 +1,197 @@
+# frozen_string_literal: true
+
+require "test_helper"
+
+module Query
+  # A retired edition (upstream renamed or merged it; the attic keeps it)
+  # whose successor holds the same citation leaves search at that citation
+  # and stays readable by its address (CatalogJoin#visible_passages). The
+  # urns are the live library's own shapes: Cicero's speeches (lat1 retired
+  # beside lat2) and Livy (the per-book work phi00131 merged into phi001).
+  class RetiredSuccessorTest < Minitest::Test
+    include StoreTestDB
+
+    def setup
+      @catalog = store_test_db
+      @fulltext = Nabu::Store.connect_fulltext("sqlite::memory:")
+      @latin = Nabu::Store::Source.create(slug: "perseus-latin", name: "Perseus Latin",
+                                          adapter_class: "Nabu::Adapters::PerseusLatin",
+                                          license_class: "attribution")
+    end
+
+    def teardown
+      @fulltext.disconnect
+    end
+
+    def document(urn, language: "lat", retired: false, withdrawn: false, source: @latin)
+      Nabu::Store::Document.create(source_id: source.id, urn: urn, title: "t", language: language,
+                                   content_sha256: "x", revision: 1, retired_upstream: retired,
+                                   withdrawn: withdrawn)
+    end
+
+    def passage(doc, citation, text, sequence: 0)
+      Nabu::Store::Passage.create(
+        document_id: doc.id, urn: "#{doc.urn}:#{citation}", sequence: sequence, language: doc.language,
+        text: text, text_normalized: Nabu::Normalize.search_form(text, language: doc.language),
+        content_sha_raw: "x", revision: 1
+      )
+    end
+
+    def rebuild!
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+    end
+
+    def search_urns(query, **)
+      Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext).run(query, **).map(&:urn).sort
+    end
+
+    CICERO = "urn:cts:latinLit:phi0474.phi036"
+    LIVY = "urn:cts:latinLit:phi0914"
+
+    def test_a_retired_edition_answers_only_through_its_successor
+      passage(document("#{CICERO}.perseus-lat1", retired: true), "1.1", "quo usque tandem abutere")
+      passage(document("#{CICERO}.perseus-lat2"), "1.1", "quo usque tandem abutere")
+      rebuild!
+
+      assert_equal ["#{CICERO}.perseus-lat2:1.1"], search_urns("abutere")
+      assert_equal ["#{CICERO}.perseus-lat2:1.1"], search_urns("abutere", lang: "lat"),
+                   "a catalog-side filter takes the same rule"
+    end
+
+    def test_a_retired_per_book_work_answers_through_the_merged_work
+      passage(document("#{LIVY}.phi00131.perseus-lat1", retired: true), "31.1.1", "me quoque iuvat")
+      passage(document("#{LIVY}.phi001.perseus-lat5"), "31.1.1", "me quoque iuvat")
+      rebuild!
+
+      assert_equal ["#{LIVY}.phi001.perseus-lat5:31.1.1"], search_urns("iuvat")
+    end
+
+    def test_a_retired_passage_the_successor_lacks_stays_in_search
+      old = document("#{CICERO}.perseus-lat1", retired: true)
+      passage(old, "1.1", "quo usque tandem abutere")
+      passage(old, "9.9", "abutere periocha sola", sequence: 1)
+      passage(document("#{CICERO}.perseus-lat2"), "1.1", "quo usque tandem abutere")
+      rebuild!
+
+      assert_equal ["#{CICERO}.perseus-lat1:9.9", "#{CICERO}.perseus-lat2:1.1"], search_urns("abutere")
+    end
+
+    def test_a_retired_edition_with_no_live_successor_stays_in_search
+      passage(document("#{CICERO}.perseus-lat1", retired: true), "1.1", "quo usque tandem abutere")
+      passage(document("#{CICERO}.perseus-lat2", withdrawn: true), "1.1", "quo usque tandem abutere")
+      passage(document("#{CICERO}.perseus-lat3", retired: true), "1.1", "quo usque tandem abutere")
+      rebuild!
+
+      assert_equal ["#{CICERO}.perseus-lat1:1.1", "#{CICERO}.perseus-lat3:1.1"], search_urns("abutere")
+    end
+
+    def test_a_translation_at_the_same_citation_is_no_successor
+      passage(document("#{CICERO}.perseus-lat1", retired: true), "1.1", "quo usque tandem abutere Catilina")
+      passage(document("#{CICERO}.perseus-eng2", language: "eng"), "1.1", "how long Catilina")
+      rebuild!
+
+      assert_equal ["#{CICERO}.perseus-lat1:1.1"], search_urns("catilina", lang: "lat")
+    end
+
+    def test_another_work_of_the_author_is_no_successor
+      passage(document("#{CICERO}.perseus-lat1", retired: true), "1.1", "quo usque tandem abutere")
+      passage(document("urn:cts:latinLit:phi0474.phi037.perseus-lat2"), "1.1", "abutere alibi")
+      rebuild!
+
+      assert_includes search_urns("abutere"), "#{CICERO}.perseus-lat1:1.1"
+    end
+
+    # Outside CTS a urn carries no work.edition shape to read a successor
+    # from: a retired document there is never hidden by this rule.
+    def test_a_non_cts_retired_document_stays_in_search
+      tamil = Nabu::Store::Source.create(slug: "dharma-tamil", name: "Tamil", adapter_class: "TestAdapter",
+                                         license_class: "attribution")
+      passage(document("urn:nabu:dharma:INSSII0101", language: "tam", retired: true, source: tamil),
+              "1", "kōvirāja kēcari")
+      passage(document("urn:nabu:dharma:INSSII0102", language: "tam", source: tamil), "1", "kōvirāja kēcari")
+      rebuild!
+
+      assert_equal ["urn:nabu:dharma:INSSII0101:1", "urn:nabu:dharma:INSSII0102:1"], search_urns("kēcari")
+    end
+
+    def test_the_retired_edition_stays_readable_by_its_address
+      passage(document("#{CICERO}.perseus-lat1", retired: true), "1.1", "quo usque tandem abutere")
+      passage(document("#{CICERO}.perseus-lat2"), "1.1", "quo usque tandem abutere")
+
+      shown = Nabu::Query::Show.new(catalog: @catalog).run("#{CICERO}.perseus-lat1:1.1")
+      assert_equal "quo usque tandem abutere", shown.text
+    end
+
+    # -- two live editions of one work (the reader's coverage rule) ---------
+
+    # Livy: lat2 loads for books 1-30, which lat5 lacks, but also holds 31-45.
+    # Where both hold a citation, the higher version answers; lat2 keeps
+    # the books only it holds.
+    def test_a_lower_live_edition_yields_the_citations_a_higher_one_holds
+      lat5 = document("#{LIVY}.phi001.perseus-lat5")
+      lat2 = document("#{LIVY}.phi001.perseus-lat2")
+      passage(lat5, "31.1.1", "in parte laboris ac periculi")
+      passage(lat2, "31.1.1", "in parte laboris ac periculi")
+      passage(lat2, "1.1.1", "laboris prima pars", sequence: 1)
+      rebuild!
+
+      assert_equal ["#{LIVY}.phi001.perseus-lat2:1.1.1", "#{LIVY}.phi001.perseus-lat5:31.1.1"],
+                   search_urns("laboris")
+      shown = Nabu::Query::Show.new(catalog: @catalog).run("#{LIVY}.phi001.perseus-lat2:31.1.1")
+      assert_equal "in parte laboris ac periculi", shown.text, "still readable by its address"
+    end
+
+    # Versions compare as numbers, then a letter (grc10 above grc9, 1st1K-grc2a
+    # above grc2), across slug families.
+    def test_versions_compare_by_number_then_letter
+      anthology = "urn:cts:greekLit:tlg7000.tlg001"
+      greek = Nabu::Store::Source.create(slug: "perseus-greek", name: "Perseus Greek",
+                                         adapter_class: "Nabu::Adapters::Perseus", license_class: "attribution")
+      passage(document("#{anthology}.perseus-grc10", language: "grc", source: greek), "1.1", "ἀνθολογία")
+      passage(document("#{anthology}.perseus-grc9", language: "grc", source: greek), "1.1", "ἀνθολογία")
+      passage(document("urn:cts:greekLit:tlg0086.tlg003.1st1K-grc2a", language: "grc", source: greek), "1", "πολιτεία")
+      passage(document("urn:cts:greekLit:tlg0086.tlg003.opp-grc2", language: "grc", source: greek), "1", "πολιτεία")
+      rebuild!
+
+      assert_equal ["#{anthology}.perseus-grc10:1.1"], search_urns("ἀνθολογία")
+      assert_equal ["urn:cts:greekLit:tlg0086.tlg003.1st1K-grc2a:1"], search_urns("πολιτεία")
+    end
+
+    # First1KGreek's higher editions are fragments or excerpts numbered on
+    # their own scheme: an equal label names different text, so both answer.
+    def test_first1k_greek_keeps_both_editions_under_an_equal_label
+      greek = Nabu::Store::Source.create(slug: "first1k-greek", name: "First1KGreek",
+                                         adapter_class: "Nabu::Adapters::First1kGreek", license_class: "attribution")
+      passage(document("urn:cts:greekLit:tlg0086.tlg003.1st1K-grc2", language: "grc", source: greek), "1",
+              "πολιτεία ἀποσπάσματα")
+      passage(document("urn:cts:greekLit:tlg0086.tlg003.1st1K-grc1", language: "grc", source: greek), "1",
+              "πολιτεία ἡ πᾶσα")
+      rebuild!
+
+      assert_equal 2, search_urns("πολιτεία").size
+    end
+
+    # Witnesses of one charter in formulae-open (lat001, lat002) are not
+    # editions one supersedes: a source outside the coverage rule keeps both.
+    def test_a_source_outside_the_coverage_rule_keeps_every_edition
+      formulae = Nabu::Store::Source.create(slug: "formulae-open", name: "Formulae", license_class: "open",
+                                            adapter_class: "Nabu::Adapters::FormulaeOpen")
+      charter = "urn:cts:formulae:freising.bitterauf0883"
+      passage(document("#{charter}.lat001", source: formulae), "1", "traditio villae")
+      passage(document("#{charter}.lat002", source: formulae), "1", "traditio villae")
+      rebuild!
+
+      assert_equal ["#{charter}.lat001:1", "#{charter}.lat002:1"], search_urns("villae")
+    end
+
+    def test_a_higher_edition_in_another_language_or_work_hides_nothing
+      passage(document("#{CICERO}.perseus-lat1"), "1.1", "quo usque Catilina")
+      passage(document("#{CICERO}.perseus-eng2", language: "eng"), "1.1", "how long Catilina")
+      passage(document("urn:cts:latinLit:phi0474.phi0361.perseus-lat2"), "1.1", "quo usque Catilina")
+      rebuild!
+
+      assert_equal ["#{CICERO}.perseus-eng2:1.1", "#{CICERO}.perseus-lat1:1.1",
+                    "urn:cts:latinLit:phi0474.phi0361.perseus-lat2:1.1"], search_urns("catilina")
+    end
+  end
+end

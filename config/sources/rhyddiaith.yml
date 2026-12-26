@@ -3,11 +3,12 @@ rhyddiaith:
   adopted: "2026-12-25"
   # celtic: the Middle Welsh prose manuscripts, line by line.
   axes: [celtic]
-  wired: false   # awaiting the paced read: 10,709 GETs 10 s apart (the robots crawl delay),
-                 # about 30 hours, ~180 MB, one hour (360 requests) per slice. EXPECT at the end
+  wired: true    # first sync verified 2026-12-26: 56 manuscripts, 342,538 passages, after
+                 # the paced read: 10,709 GETs 10 s apart (the robots crawl delay),
+                 # about 30 hours, ~180 MB, one hour (360 requests) per slice. EXPECTED at the end
                  # 56 documents, 0 errored, 1 skipped by rule (Jesus119, the twin of llyfr-ancr);
                  # eyeball nabu show urn:nabu:rhyddiaith:Pen16i:5r:1, probe nabu search
-                 # "orchymyn y brenhin" (Pen47i 1:1), then flip.
+                 # "orchymyn y brenhin" (Pen47i 1:1).
   # Welsh Prose 1300–1425 (Rhyddiaith Gymraeg 1300–1425; Luft, Thomas and
   # Smith, School of Welsh, Cardiff University, 2013): diplomatic
   # transcriptions keyed by hand of 57 manuscript units (54 manuscripts,

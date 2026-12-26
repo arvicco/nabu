@@ -592,3 +592,31 @@ map:
   vec-old: vec:old    # Old Venetan, the veneziano antico
   tpw-lga: yrl:lga    # Língua Geral Amazônica, Nheengatu's colonial stage
   tpw-lgp: tpn/lgp    # Língua Geral Paulista, a variety of Old Tupi
+  # The 2026-12-26 package: Wiktionary codes onto the nodes minted for the
+  # reconstruction shelves of the held Wiktionary extraction and for the
+  # Odia, Mon, Tagalog and Dhivehi ladders, each read that day on
+  # Module:families/data, Module:languages/data and
+  # Module:etymology_languages/data; and the 639-3 spellings of the new
+  # two-letter anchors.
+  grk-pro:     grk:pro
+  ine-toc-pro: ine-toc:pro
+  sit-bdi-pro: sit-bdi:pro
+  sit-nas-pro: sit-nas:pro
+  tai-pro:     tai:pro
+  kca-pro:     kca:pro
+  tup-gua-pro: tup-gua:pro
+  poz-mly-pro: poz-mly:pro
+  bnt-sab-pro: bnt-sab:pro
+  omq-mxt-pro: omq-mxt:pro
+  ath-pro:     ath:pro
+  nai-mus-pro: nai-mus:pro
+  iro-pro:     iro:pro
+  mkh-mmn:     mnw:mid   # Middle Mon, a full language code on Wiktionary
+  inc-oor:     or:old    # Old Odia
+  inc-mor:     or:mid    # Middle Odia
+  ory:         or        # the 639-3 individual code onto the two-letter anchor
+  ori:         or        # the 639-2/3 macrolanguage alias, claiming nothing historical
+  tgl:         tl
+  tl-old:      tl:old    # Old Tagalog
+  tl-cls:      tl:cls    # Classical Tagalog
+  dv-old:      dv:old    # Old Dhivehi

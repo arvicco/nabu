@@ -1,0 +1,18 @@
+wiktionary-xls:   # 02-sources row 817
+  adapter: Nabu::Adapters::WiktionaryXls
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [epigraphy]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 7 entries / 7 reflex rows (7
+                 # etymon + 0 descendant), 0 glossless, 0 headwordless
+                 # skips (dry parse 2026-12-26 of the xls split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Lusitanian entries (lang_code xls, stored xls):
+  # Lusitanian words of the few inscriptions, with Proto-Indo-European
+  # etymons. Beside it: the Lusitanian inscriptions of the LatinNow shelf
+  # (latinnow). The WiktionaryKaikki mold on the wiktextract route (the
+  # split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

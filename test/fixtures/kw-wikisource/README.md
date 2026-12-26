@@ -38,7 +38,12 @@ Admitted (14 of the 19 the census admits):
   diplomatic text). TRIMMED: the first 40 lines of the rendering.
 - `pages/8133.json` — Vocabularium Cornicum (Campanile edition).
   TRIMMED: the first 30 and the last 8 lines (the a- entries; the Tobia
-  glosses and the closing "[sic]").
+  glosses and the closing "[sic]"), plus eight whole lines spliced in
+  their place after "ancredwur mor" (2026-12-26, from the same revid):
+  bara, bregaud and caites (the entry number fused to the Latin — one
+  space, or none), eskidieu [Welsh] (a note, no number), lau [Welsh],
+  the two pi lines (a number, no Latin) and ulair [corrupt?] — the
+  shapes the glossary shelf reads.
 - `pages/188740.json` — Archaeologia Britannica (Lhuyd's Cornish
   preface). TRIMMED: the first 10 and the last 14 lines.
 - `pages/32104.json` — Dzhuan Tshei an Hor. TRIMMED: the first 12 lines.

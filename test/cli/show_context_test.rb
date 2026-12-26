@@ -94,4 +94,56 @@ class ShowContextCliTest < Minitest::Test
       assert_match(%r{^  address: https://cantusdatabase\.org/chant/7/$}, out)
     end
   end
+
+  # A withdrawn document whose file upstream rewrote: the address line is
+  # its file at the last commit that held it, not at the pin.
+  def test_a_withdrawn_documents_address_is_the_last_commit_that_held_its_file
+    Dir.mktmpdir("nabu-show-address") do |root|
+      repo = "https://github.com/PerseusDL/canonical-latinLit"
+      file = "data/phi0474/phi036/phi0474.phi036.perseus-lat1.xml"
+      checkout = File.join(root, "canonical", "perseus-latin")
+      held, pin = commits(checkout, file, %w[old new])
+      config = Nabu::Config.new(canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
+                                sources_path: File.join(root, "sources.yml"), local_dir: File.join(root, "local"),
+                                config_path: File.join(root, "config", "nabu.yml"))
+      FileUtils.mkdir_p([config.db_dir, File.join(root, "local")])
+      seed_withdrawn(config, repo, File.join(checkout, file))
+      ledger = Nabu::Store::Ledger.connect(config.history_path)
+      Nabu::Store::Ledger.migrate!(ledger)
+      ledger[:pins].insert(source_slug: "perseus-latin", repo_url: repo, last_sync_sha: pin)
+      ledger.disconnect
+      with_config(config) do
+        out, = run_cli(["show", "urn:cts:latinLit:phi0474.phi036.perseus-lat1:1.1"])
+        assert_includes out, "  address: #{repo}/blob/#{held}/#{file}\n"
+      end
+    end
+  end
+
+  def commits(checkout, file, texts)
+    FileUtils.mkdir_p(File.join(checkout, File.dirname(file)))
+    git = ->(*args) { Nabu::Shell.run("git", "-C", checkout, "-c", "user.email=t@t", "-c", "user.name=t", *args) }
+    git.call("init", "-q")
+    texts.map do |text|
+      File.write(File.join(checkout, file), text)
+      git.call("add", file)
+      git.call("commit", "-q", "-m", text)
+      git.call("rev-parse", "HEAD").strip
+    end
+  end
+
+  def seed_withdrawn(config, repo, path)
+    catalog = Nabu::Store.connect(config.catalog_path)
+    Nabu::Store.migrate!(catalog)
+    Nabu::Store.setup!(catalog)
+    source_id = catalog[:sources].insert(slug: "perseus-latin", name: "Perseus", adapter_class: "TestAdapter",
+                                         license_class: "attribution", enabled: true, upstream_url: repo)
+    urn = "urn:cts:latinLit:phi0474.phi036.perseus-lat1"
+    document_id = catalog[:documents].insert(source_id: source_id, urn: urn, title: "In Catilinam", language: "lat",
+                                             content_sha256: "x", revision: 1, canonical_path: path,
+                                             withdrawn: true, withdrawn_at: Time.now + 60)
+    catalog[:passages].insert(document_id: document_id, urn: "#{urn}:1.1", sequence: 0, language: "lat",
+                              text: "quo usque", text_normalized: "quo usque", annotations_json: "{}",
+                              content_sha_raw: "x", revision: 1, withdrawn: true)
+    catalog.disconnect
+  end
 end

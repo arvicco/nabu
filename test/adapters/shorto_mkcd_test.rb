@@ -170,6 +170,17 @@ class ShortoMkcdTest < Minitest::Test
     refute(reflexes.any? { |r| r.word.start_with?("*") }, "intermediate reconstructions are not reflexes")
   end
 
+  def test_middle_mon_reflexes_reach_the_registry_stage
+    reflexes = entry("538(I)").reflexes
+    middle = reflexes.find { |r| r.lang_name == "Middle Mon" }
+    assert_equal %w[mkh-mmn mkh-mmn dayoṅ], [middle.lang_code, middle.language, middle.word],
+                 "Shorto cites Old and Middle Mon from his dictionary of the inscriptions to the 16th century"
+    lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"))
+    assert_equal "mnw:mid", lects.resolve(middle.language), "the registry's codemap row"
+    modern = reflexes.find { |r| r.lang_name == "Modern Mon" }
+    assert_equal "mnw", modern.language
+  end
+
   def test_cross_references_resolve_by_etymon_number
     refs = entry("6").crossrefs.map(&:target_id)
     assert_equal %w[79 A1 1435a], refs

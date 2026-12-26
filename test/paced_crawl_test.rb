@@ -32,13 +32,15 @@ class PacedCrawlTest < Minitest::Test
     PC::Engine.new(
       spec: spec, dir: dir, universe: -> { ids }, held: ->(id) { store.include?(id) },
       fetch_one: lambda do |id|
+        next pcd_fake_drop(id) if @pcd_dropped
+
         case script.call(id)
         when :ok then (store << id) && PC::Outcome.from_body(:ok, http_status: 200, body: '{"list":[1]}')
         when :denied then PC::Outcome.from_body(:denied, http_status: 403, body: PC_REFUSAL_BODY)
         when :empty then PC::Outcome.from_body(:empty, http_status: 200, body: '{"list":[]}')
         when :timeout then PC::Outcome.new(status: :timeout)
         when :halt then PC::Outcome.halt(reason: "quota floor", evidence: { http_status: 200, remaining: 3 })
-        when :fatal then raise Nabu::FetchError, "transport error for #{id}: Connection reset by peer"
+        when :fatal then raise Nabu::FetchError, "transport error for #{id}: certificate verify failed"
         when :unserved then raise Nabu::FetchError, "HTTP 500 for #{id}"
         end
       end,
@@ -51,6 +53,17 @@ class PacedCrawlTest < Minitest::Test
   end
 
   def paced_crawl_hold!(dir, id) = stores[dir] << id
+
+  # The dropped-wire law's transport for the fake lanes: the words a real
+  # lane's transport error carries, read by the shared rule.
+  def pcd_with_dropped_wire(error)
+    @pcd_dropped = error
+    yield
+  ensure
+    @pcd_dropped = nil
+  end
+
+  def pcd_fake_drop(id) = PC.timeout_outcome(Nabu::FetchError.new("transport error for #{id}: #{@pcd_dropped.message}"))
 
   # A clock the sleeper advances: elapsed is exactly the paced time.
   def fake_time
@@ -846,12 +859,14 @@ class PacedCrawlOutageLaneTest < Minitest::Test
     PC::Engine.new(
       spec: lane, dir: dir, universe: -> { ids }, held: ->(id) { store.include?(id) }, sleeper: ->(_) {},
       fetch_one: lambda do |id|
+        next pcd_fake_drop(id) if @pcd_dropped
+
         case script.call(id)
         when :ok then (store << id) && PC::Outcome.from_body(:ok, http_status: 200, body: "{}")
         when :denied then PC::Outcome.from_body(:denied, http_status: 403, body: PC_REFUSAL_BODY)
         when :empty then PC::Outcome.from_body(:empty, http_status: 200, body: "{}")
         when :timeout then PC::Outcome.new(status: :timeout)
-        when :fatal then raise Nabu::FetchError, "transport error for #{id}: Connection reset by peer"
+        when :fatal then raise Nabu::FetchError, "transport error for #{id}: certificate verify failed"
         when :unserved then raise Nabu::FetchError, "HTTP 500 for #{id}"
         end
       end
@@ -859,4 +874,15 @@ class PacedCrawlOutageLaneTest < Minitest::Test
   end
 
   def paced_crawl_hold!(dir, id) = stores[dir] << id
+
+  # The dropped-wire law's transport for the fake lanes: the words a real
+  # lane's transport error carries, read by the shared rule.
+  def pcd_with_dropped_wire(error)
+    @pcd_dropped = error
+    yield
+  ensure
+    @pcd_dropped = nil
+  end
+
+  def pcd_fake_drop(id) = PC.timeout_outcome(Nabu::FetchError.new("transport error for #{id}: #{@pcd_dropped.message}"))
 end

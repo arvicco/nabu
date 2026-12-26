@@ -3,6 +3,8 @@
 require "fileutils"
 require "tmpdir"
 
+require_relative "paced_crawl_dropped_wire_law"
+
 # THE UNSERVED LAW (Nabu::PacedCrawl::UNSERVED), proved through each paced
 # lane's REAL wiring: one id upstream cannot serve never stops a read. The
 # id is asked once more, then recorded as not served with its HTTP status
@@ -126,6 +128,7 @@ end
 # written where the lane's held? oracle looks.
 module PacedCrawlUnservedWiring
   include PacedCrawlUnservedLaw
+  include PacedCrawlDroppedWireLaw
 
   def pcu_lane(_dir) = flunk("#{self.class} must define #pcu_lane(dir) -> [engine, held_path]")
 

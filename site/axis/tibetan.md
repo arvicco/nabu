@@ -77,9 +77,9 @@ A source wears every desk it serves — these twenty-two answer this desk. Holdi
 | `soas-tibetan` | texts | attribution | 4 docs / 991 passages |
 | `tibetan-verbs` | dictionary | open | 2,491 entries |
 | `wiktionary-bo` | dictionary | attribution | 3,651 entries |
-| `wiktionary-sit-bdi-pro` | dictionary | attribution | not synced yet |
+| `wiktionary-sit-bdi-pro` | dictionary | attribution | 236 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `bod` 455,971 · `xct` 74,684 · `san` 13,206 · `lzh` 6,443 · `eng` 3,058 · `otb` 411 · `en` 388 · `xct-Latn` 90 · `san-Latn` 59 · `xzh` 5 … and 2 more (`nabu axis tibetan` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `bod` 455,971 · `xct` 74,684 · `san` 13,206 · `lzh` 6,443 · `eng` 3,058 · `otb` 411 · `en` 388 · `sit-bdi-pro` 236 · `xct-Latn` 90 · `san-Latn` 59 … and 3 more (`nabu axis tibetan` lists all).
 
 **Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 26 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `cmn` 196 · `por` 142 … and 2 more (`nabu axis tibetan` lists all).
 

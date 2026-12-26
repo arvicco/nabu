@@ -1,0 +1,16 @@
+hattic-slots:   # 02-sources row 831
+  adapter: Nabu::Adapters::HatticSlots
+  adopted: "2026-12-26"
+  axes: [hittite]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 24 entries (17 secure glosses,
+                 # 7 doubtful), 76 empty slots skipped by rule = the 100
+                 # Leipzig–Jakarta rows upstream states (dry parse
+                 # 2026-12-26 of data/hattic.tsv at commit 341b43a4).
+  # The Hattic slots of hattic-semitic (drellem2): Hattic basic vocabulary,
+  # each form cited to its page in Schuster 1974 or Kammenhuber 1969, with
+  # stem, segmentation, the source's own German gloss and its confidence.
+  # A small Hattic glossary for the Hattic lines of the TLHdig tablets
+  # (tlhdig), beside Wiktionary's Hattic entries (wiktionary-xht). One file
+  # fetched, pinned to the commit; CC BY 4.0 → attribution.
+  sync_policy: manual

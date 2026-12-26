@@ -67,7 +67,7 @@ A source wears every desk it serves — these 56 answer this desk. Holdings are 
 | `wiktionary-et` | dictionary | attribution | 13,549 entries |
 | `wiktionary-hu` | dictionary | attribution | 41,759 entries |
 | `wiktionary-izh` | dictionary | attribution | 9,187 entries |
-| `wiktionary-kca-pro` | dictionary | attribution | not synced yet |
+| `wiktionary-kca-pro` | dictionary | attribution | 126 entries |
 | `wiktionary-koi` | dictionary | attribution | 345 entries |
 | `wiktionary-kpv` | dictionary | attribution | 1,162 entries |
 | `wiktionary-krl` | dictionary | attribution | 1,171 entries |
@@ -97,7 +97,7 @@ A source wears every desk it serves — these 56 answer this desk. Holdings are 
 | `wiktionary-vro` | dictionary | attribution | 614 entries |
 | `wiktionary-yrk-tun` | dictionary | attribution | 520 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `sme` 141,425 · `et` 100,530 · `rus` 98,788 · `mdf` 67,986 · `fi` 63,715 · `fin` 62,006 · `nob` 58,670 · `hun` 47,030 · `myv` 41,798 · `kpv` 40,668 … and 43 more (`nabu axis uralic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `sme` 141,425 · `et` 100,530 · `rus` 98,788 · `mdf` 67,986 · `fi` 63,715 · `fin` 62,006 · `nob` 58,670 · `hun` 47,030 · `myv` 41,798 · `kpv` 40,668 … and 44 more (`nabu axis uralic` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 30 more (`nabu axis uralic` lists all).
 

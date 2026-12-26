@@ -156,6 +156,29 @@ class PapyriTest < Minitest::Test
     assert_match(/no citable lines/, error.message)
   end
 
+  # --- an edition that lost its wrapper (upstream, 2026-12) ------------------
+  #
+  # DDbDP/17/17847.xml (apf;50;179_3, the re-edition of SB 6 9085 [16055])
+  # carries 39 lines of Greek in textparts directly under <body>, with no
+  # div[@type="edition"]: no edition language, so no ref — but the skip is
+  # counted and named, never silent.
+  def test_an_edition_without_its_wrapper_is_skipped_by_rule_and_named
+    adapter = Nabu::Adapters::Papyri.new
+    refute(adapter.discover(EXEMPLARS).any? { |ref| ref.path.include?("17847") })
+
+    skips = adapter.discovery_skips(EXEMPLARS)
+    assert_equal 1, skips.skipped_by_rule
+    assert_equal 1, skips.notes.size
+    assert_includes skips.notes.first, Nabu::Adapters::Papyri::UNWRAPPED_REASON
+    assert_includes skips.notes.first, "DDbDP/17/17847.xml (apf;50;179_3)"
+  end
+
+  def test_an_unwrapped_edition_is_censused_beside_the_translation_skips
+    skips = Nabu::Adapters::Papyri.new(translations: true).discovery_skips(EXEMPLARS)
+    assert_equal 1, skips.skipped_by_rule
+    assert_includes skips.notes.join(" "), "DDbDP/17/17847.xml"
+  end
+
   def test_discover_no_longer_walks_the_pre_switchover_layout
     # The single-layout decision: DDB_EpiDoc_XML/ is gone upstream and is not
     # tolerated as a further root. (The DCLP/ root kept its name — only its

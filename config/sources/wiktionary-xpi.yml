@@ -1,0 +1,19 @@
+wiktionary-xpi:   # 02-sources row 805
+  adapter: Nabu::Adapters::WiktionaryXpi
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [celtic]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 38 entries / 39 reflex rows
+                 # (22 etymon + 17 descendant), 0 glossless, 1 form-of
+                 # only (loaded under the family rule), 0 headwordless
+                 # skips (dry parse 2026-12-26 of the xpi split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Pictish entries (lang_code xpi, stored xpi): the
+  # Pictish words and names of the ogham stones and the place-name record,
+  # with Proto-Celtic and Proto-Brythonic etymons. Beside it: the Pictish
+  # ogham stones in the ogham corpus (ogham). The WiktionaryKaikki mold on
+  # the wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

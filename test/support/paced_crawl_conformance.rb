@@ -4,6 +4,7 @@ require "json"
 require "tmpdir"
 
 require_relative "paced_crawl_unserved_law"
+require_relative "paced_crawl_dropped_wire_law"
 
 # Shared conformance suite for paced-crawl lanes (architecture §19). Every
 # lane built on Nabu::PacedCrawl includes this module into its test — the
@@ -24,7 +25,10 @@ require_relative "paced_crawl_unserved_law"
 #       :empty an empty-but-valid payload, :timeout a transport timeout,
 #       :unserved an HTTP 500 on that one id (THE UNSERVED LAW,
 #       PacedCrawlUnservedLaw, included here), :fatal a failure that is no
-#       answer about the id (a reset connection) and must abort the slice.
+#       answer about the id and no dropped wire (a certificate that fails
+#       verification, a bad request) and must abort the slice. A dropped
+#       wire (a reset, a TLS stream cut short) is THE DROPPED-WIRE LAW's
+#       (PacedCrawlDroppedWireLaw, included here): asked again, never fatal.
 #   paced_crawl_hold!(dir, id) -> place +id+'s payload as already held.
 #
 # Pins (one test method each): held never re-fetched; the one budget —
@@ -47,6 +51,7 @@ require_relative "paced_crawl_unserved_law"
 # only the staged items.
 module PacedCrawlConformance
   include PacedCrawlUnservedLaw
+  include PacedCrawlDroppedWireLaw
 
   PC_IDS = (101..112).map(&:to_s).freeze
   PC_REFUSAL_BODY = "This PID is not allowed"

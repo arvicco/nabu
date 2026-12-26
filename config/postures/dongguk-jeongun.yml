@@ -1,0 +1,14 @@
+sources:
+  dongguk-jeongun:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the Dongguk jeongun is a rhyme book of prescribed readings by
+        its own title"}
+    # lect machine-postured — the okm → okm:lmk row in lect_overrides.yml (its
+    # comment carries the reading of the shelf's date).
+    dating: {posture: dated, note: "the book's own year, 1448 (compiled 1447, printed 1448), on
+        every entry as year; shelf grain only — the entries carry no dates of their own"}
+    places: {posture: unplaced, note: "the court of Hanyang (Seoul) compiled it; the file carries
+        no place field, so no place claim at dictionary grain"}
+    script: {posture: mixed, note: "Han headwords (42 outside Unicode, described by their
+        components in brackets); readings in hangul with the 15th-century letters (ᅌ ᅙ ᇰ ᇙ) and
+        the tone points U+302E / U+302F"}

@@ -164,9 +164,6 @@ module Nabu
       # allowed"; 404 the same class) — accepted so the body rides as
       # evidence; every other non-200 stays fatal.
       BOOK_REFUSALS = [403, 404].freeze
-      # A transport failure that is a timeout (Faraday::TimeoutError /
-      # Net::ReadTimeout / Net::OpenTimeout, wrapped by RedirectFollow).
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
 
       # The dataset's unknown-date placeholder (censused 2026-09-29:
       # 5,388 rows carry the bare "1000") — mints no envelope.
@@ -489,9 +486,7 @@ module Nabu
       rescue JSON::ParserError
         book_outcome(:denied, response)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       def book_outcome(status, response)
@@ -586,7 +581,7 @@ module Nabu
         end
         raise Nabu::FetchError, "NDL Search SRU: batch at #{batch.first} still paging after #{BIB_MAX_PAGES} pages"
       rescue Nabu::FetchError => e
-        return :timeout if e.message.match?(TIMEOUT_PATTERN)
+        return :timeout if Nabu::PacedCrawl.dropped_wire?(e)
         # A rate limit is a retry-later, never a sync-killing fatal (the
         # book lane's own posture, extended here after one SRU 429 aborted
         # a sync whose books had already yielded): the timeout mold backs

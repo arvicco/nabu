@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: hittite
   origin: generated
-  sources: "aclt hittite-glossed tlhdig ud wiktionary-hit wiktionary-xlc wiktionary-xlu"
+  sources: "aclt hattic-slots hittite-glossed tlhdig ud wiktionary-hit wiktionary-xcr wiktionary-xht wiktionary-xlc wiktionary-xlu"
 ---
 
 # The Hittitologist — the `hittite` desk
@@ -24,10 +24,13 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | Source | Upstream | License class |
 | --- | --- | --- |
 | `aclt` | ACLT — Annotated Corpus of Luwian Texts (Yakubovich) | research_private |
+| `hattic-slots` | Hattic slots of hattic-semitic (drellem2) — Hattic basic vocabulary cited to Schuster 1974 and Kammenhuber 1969 | attribution |
 | `hittite-glossed` | Glossed Hittite Texts with German Translation (Zenodo) | open |
 | `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727) | attribution |
 | `ud` | Universal Dependencies treebanks | nc |
 | `wiktionary-hit` | Wiktionary Hittite — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xcr` | Wiktionary Carian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xht` | Wiktionary Hattic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-xlc` | Wiktionary Lycian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-xlu` | Wiktionary Luwian — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->

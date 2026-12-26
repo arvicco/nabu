@@ -106,7 +106,6 @@ module Nabu
       OUTAGE_RUN = 3
       DENIED_STATUSES = [403, 404, 410].freeze
       RATE_LIMITED = 429
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
       POEM_CRAWL = Nabu::PacedCrawl::Spec.new(
         name: "poems", ledger_file: LEDGER_FILE,
         classes: { denied: "denied", timeout: "timeout-stuck" },
@@ -294,9 +293,7 @@ module Nabu
         store!(poem_path(workdir, id), body)
         outcome(:ok, response)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       def rate_limited(response)

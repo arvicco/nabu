@@ -83,6 +83,82 @@ class DocumentAddressesTest < Minitest::Test
     end
   end
 
+  # -- a document no longer held at the pin: the last commit that held it ---
+
+  REPO = "https://github.com/PerseusDL/canonical-latinLit"
+  FILE = "data/phi0474/phi036/phi0474.phi036.perseus-lat1.xml"
+
+  def git(root, *)
+    Nabu::Shell.run("git", "-C", root, "-c", "user.email=t@t", "-c", "user.name=t", *).strip
+  end
+
+  # A real checkout under canonical/perseus-latin: +steps+ commit in order,
+  # each a hash of path => text (nil deletes). Yields the root and the
+  # commit ids.
+  def with_history(*steps)
+    Dir.mktmpdir do |canonical|
+      root = File.join(canonical, "perseus-latin")
+      FileUtils.mkdir_p(root)
+      git(root, "init", "-q")
+      shas = steps.each_with_index.map do |step, index|
+        step.each do |path, text|
+          full = File.join(root, path)
+          if text.nil?
+            git(root, "rm", "-q", path)
+          else
+            FileUtils.mkdir_p(File.dirname(full))
+            File.write(full, text)
+            git(root, "add", path)
+          end
+        end
+        git(root, "commit", "-q", "--allow-empty", "-m", "step #{index}")
+        git(root, "rev-parse", "HEAD")
+      end
+      yield root, shas
+    end
+  end
+
+  def address(root, path, pin, **)
+    pins = [Pin.new(repo_url: REPO, sha: pin, retrieved: nil, basis: nil)]
+    Nabu::DocumentAddresses.git_blob(slug: "perseus-latin", canonical_path: File.join(root, path), pins: pins, **)
+  end
+
+  # Upstream deleted the file; the attic keeps it. The pin no longer holds
+  # it: the address is the file at the last commit that did.
+  def test_an_attic_copy_answers_the_last_commit_that_held_the_file
+    with_history({ FILE => "lat1" }, { "data/other.xml" => "x" }, { FILE => nil }) do |root, shas|
+      attic = File.join(root, ".attic", FILE)
+      FileUtils.mkdir_p(File.dirname(attic))
+      File.write(attic, "lat1")
+      assert_equal "#{REPO}/blob/#{shas[1]}/#{FILE}", address(root, ".attic/#{FILE}", shas.last)
+    end
+  end
+
+  # Upstream rewrote the file at the same path (a re-identified papyrus):
+  # the withdrawn document's text is the file before that change.
+  def test_a_withdrawn_document_whose_file_holds_other_text_answers_the_commit_before_the_change
+    with_history({ FILE => "old text" }, { FILE => "other text" }, { "data/later.xml" => "x" }) do |root, shas|
+      withdrawn_at = Time.now + 60
+      assert_equal "#{REPO}/blob/#{shas[0]}/#{FILE}", address(root, FILE, shas.last, withdrawn_at: withdrawn_at)
+    end
+  end
+
+  # Withdrawn while the file stood unchanged since it was added: the file
+  # as added is the text the document held.
+  def test_a_withdrawn_document_whose_file_never_changed_answers_the_commit_that_added_it
+    with_history({ "data/first.xml" => "x" }, { FILE => "text" }, { "data/later.xml" => "x" }) do |root, shas|
+      assert_equal "#{REPO}/blob/#{shas[1]}/#{FILE}", address(root, FILE, shas.last, withdrawn_at: Time.now + 60)
+    end
+  end
+
+  # No commit that held the file is in the local history (a shallow
+  # clone's edge): no address, rather than the pin where the file is not.
+  def test_no_address_when_no_held_commit_is_found
+    with_history({ "data/other.xml" => "x" }) do |root, shas|
+      assert_nil address(root, ".attic/#{FILE}", shas.last)
+    end
+  end
+
   def test_the_registry_file_loads_and_every_line_names_a_field
     registry = Nabu::DocumentAddresses.default
     refute_empty registry.fields

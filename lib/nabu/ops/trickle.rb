@@ -33,9 +33,9 @@ module Nabu
     #
     # TRANSIENT UPSTREAM FAILURES do not end it: a slice that raises a
     # FetchError Trickle.transient? classifies (a non-429 HTTP 5xx, or a
-    # RedirectFollow "transport error" that is a timeout / reset / refused
-    # / dropped connection — the message shapes the adapters' own
-    # TIMEOUT_PATTERN reads) waits a backoff (BACKOFF_START doubling to
+    # RedirectFollow "transport error" that is a dropped or stalled wire —
+    # the one shared rule the paced lanes read, Nabu::DroppedWire — or a
+    # refused connection) waits a backoff (BACKOFF_START doubling to
     # BACKOFF_CAP, back to the start after any request that answers) and
     # resumes the SAME lane: the engine ledgers per request, so the retried
     # slice re-selects from the frontier. MAX_TRANSIENT consecutive failures
@@ -147,7 +147,7 @@ module Nabu
         message = error.message
         return false if message.match?(RATE_LIMITED)
 
-        message.match?(TRANSIENT_HTTP) || message.match?(TRANSIENT_TRANSPORT)
+        message.match?(TRANSIENT_HTTP) || message.match?(TRANSIENT_TRANSPORT) || Nabu::PacedCrawl.dropped_wire?(error)
       end
 
       # One source's state files under local/trickle/.

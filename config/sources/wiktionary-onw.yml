@@ -1,0 +1,20 @@
+wiktionary-onw:   # 02-sources row 822
+  adapter: Nabu::Adapters::WiktionaryOnw
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [africa]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 247 entries / 246 reflex rows
+                 # (211 etymon + 35 descendant), 0 glossless, 0
+                 # headwordless skips (dry parse 2026-12-26 of the onw
+                 # split of the 2026-10-30 extraction). Upstream
+                 # advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Old Nubian entries (lang_code onw, stored onw):
+  # Old Nubian words and names of the Christian manuscripts with Coptic,
+  # Greek and Hebrew etymons and descendants into Nobiin. Beside it: the
+  # Old Nubian treebank (old-nubian-ud) and Griffith's Old Nubian texts in
+  # the public-domain Africa shelf (africa-pd). The WiktionaryKaikki mold
+  # on the wiktextract route (the split of the shared dump, no request of
+  # its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

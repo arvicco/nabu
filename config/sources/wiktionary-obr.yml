@@ -1,0 +1,18 @@
+wiktionary-obr:   # 02-sources row 829
+  adapter: Nabu::Adapters::WiktionaryObr
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [sea]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 11 entries / 10 reflex rows
+                 # (8 etymon + 2 descendant), 0 glossless, 0 headwordless
+                 # skips (dry parse 2026-12-26 of the obr split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Old Burmese entries (lang_code obr, stored obr):
+  # Old Burmese words of the inscriptions with Proto-Sino-Tibetan etymons
+  # and descendants into Burmese. Beside it: the Bagan Old Burmese
+  # inscriptions (obi-burmese). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

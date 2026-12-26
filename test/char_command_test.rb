@@ -555,7 +555,7 @@ class CharCommandTest < Minitest::Test
     with_char_catalog do |config|
       out, _err, status = with_config(config) { run_cli(%w[char zzz]) }
       assert_nil status
-      assert_match(/resolved neither/, out)
+      assert_match(/^No sign is held under "zzz"\.$/, out)
     end
   end
 

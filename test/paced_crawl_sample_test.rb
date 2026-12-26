@@ -163,6 +163,42 @@ class PacedCrawlSampleTest < Minitest::Test
     end
   end
 
+  # A source whose document is many listed items (a manuscript of pages):
+  # discover yields only complete documents, so a sample's items would
+  # never be built. Its sample_refs hook names the documents the fresh
+  # files belong to, and the sample builds them through the full parse —
+  # passages, not only lines — reporting what stops there.
+  class BookSource < Source
+    attr_reader :built
+
+    def discover(_dir) = []
+
+    def sample_refs(dir, fresh)
+      @built = fresh.map { |path| File.basename(path, ".txt") }.sort
+      [Nabu::DocumentRef.new(source_id: "texts", id: "urn:nabu:texts:book", path: File.join(dir, "texts"),
+                             metadata: {})]
+    end
+
+    def parse(ref)
+      Dir.glob(File.join(ref.path, "*.txt")).each do |file|
+        raise Nabu::ParseError, "#{ref.id}: #{File.basename(file)}: 256 out of char range" if
+          File.read(file).include?("&yogh;")
+      end
+      :book
+    end
+  end
+
+  def test_a_sample_builds_the_documents_its_items_belong_to
+    source = BookSource.new(60, answers: { "040" => :bad })
+    Dir.mktmpdir do |dir|
+      result = S.new(adapter: source, workdir: dir).run!
+      assert_equal %w[020 040 060], source.built, "every fresh file reaches the hook"
+      assert_equal 0, result.parsed
+      assert_equal ["urn:nabu:texts:book"], result.stops.map(&:id)
+      assert_includes result.line, "urn:nabu:texts:book 040.txt: 256 out of char range"
+    end
+  end
+
   def test_held_items_are_not_sampled
     source = Source.new(40)
     Dir.mktmpdir do |dir|

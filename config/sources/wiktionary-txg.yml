@@ -1,0 +1,20 @@
+wiktionary-txg:   # 02-sources row 820
+  adapter: Nabu::Adapters::WiktionaryTxg
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [sinitic]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 1,890 entries / 44 reflex
+                 # rows (44 etymon + 0 descendant), 1,377 glossless
+                 # (loaded), 0 headwordless skips (dry parse 2026-12-26 of
+                 # the txg split of the 2026-10-30 extraction). Upstream
+                 # advertises "1888 distinct words"; the split's 1,890
+                 # records carry 1,888 distinct words.
+  # English Wiktionary's Tangut entries (lang_code txg, stored txg):
+  # Tangut characters with their radical, stroke count and composition
+  # (1,796 of the 1,890 records; 1,377 of them carry no gloss) and the
+  # words Wiktionary glosses in English. Beside it: the Wenhai rhyme
+  # dictionary (wenhai) and the Tangut treebank in the UD shelf (ud). The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the
+  # shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

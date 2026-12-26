@@ -35,6 +35,7 @@ require_relative "../query/etym"
 require_relative "../query/cognates"
 require_relative "../query/place"
 require_relative "../query/signs"
+require_relative "../query/sign_card"
 require_relative "../query/entities"
 require_relative "../query/name_forms"
 require_relative "../query/source_scope"
@@ -200,8 +201,9 @@ module Nabu
       NO_GAZETTEER_NOTE = "place NAME lookup needs the Pleiades gazetteer dump on disk — " \
                           "`nabu sync pleiades` adds it; a numeric Pleiades id " \
                           "(or a pleiades.stoa.org/places URL) still counts holdings without it"
-      # A sign lookup that found nothing (%<input>s: what was asked).
-      NO_SIGN_NOTE = "No sign is held under \"%<input>s\"."
+      # A sign lookup that found nothing (%<input>s: what was asked) — the
+      # one wording the command line shares (Query::SignCard).
+      NO_SIGN_NOTE = Query::SignCard::NO_SIGN
       HAN_SHELF_NOTE = "The Han character card needs the Han dictionaries, which this library " \
                        "does not hold yet — `nabu sync unihan` adds the first of them."
 

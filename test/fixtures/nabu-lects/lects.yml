@@ -288,7 +288,40 @@ anchors:
            language (Camões — 69,812 passages via bdcamoes) plus
            EEBO-era prints. Deliberately no pt:old stage: Old
            Portuguese IS the roa-opt parent node, and a pre-1400 claim
-           belongs there"
+           belongs there. The ladder after it follows Lindley Cintra's
+           periodization as Ivo Castro sets it out (Introdução à
+           história do português, 2nd ed. 2006): português médio
+           1385/1420–1536/1550 (pt:mid), português clássico from
+           1536/1550 to the 18th c. (pt:cls), modern Portuguese after
+           — the bare anchor's open end. The registry's own seam with
+           roa-opt is 1400, inside Cintra's 1385/1420 window"
+    stages:
+      mid: {name: Middle Portuguese, band: [1400, 1550], ord: 20,
+            band_note: "Cintra's português médio, 1385/1420 to
+                        1536/1550, set at the registry's 1400 seam with
+                        roa-opt and at 1550; approximate",
+            note: "the Portuguese of the Avis chancery and the
+                   chroniclers — Fernão Lopes (Crónica de D. João I,
+                   c. 1443), Zurara, Rui de Pina — of the court prose
+                   of D. Duarte (Leal Conselheiro) and of Garcia de
+                   Resende's Cancioneiro Geral (1516): the period in
+                   which the language parts from Galician and the nasal
+                   endings -ão, -am, -om merge, before the first
+                   grammars (Fernão de Oliveira 1536, João de Barros
+                   1540) fix a norm. Corpus: the Portuguese charters
+                   after 1400 of a held edition of royal charters
+                   (foral grants), six in number on the bare code until
+                   this stage"}
+      cls: {name: Classical Portuguese, band: [1550, 1800], ord: 30,
+            band_note: "Cintra's português clássico, from 1536/1550 to
+                        the 18th c.; 1800 closes it approximately",
+            note: "the Portuguese of the grammarians and of the
+                   literature of the Renaissance and the Baroque —
+                   Camões (Os Lusíadas, 1572), João de Barros's Décadas,
+                   Fernão Mendes Pinto, Vieira's sermons — the written
+                   norm of the Lisbon court and Coimbra. Corpus: the
+                   held Camões edition, on the bare anchor until a
+                   consumer stages it by date"}
 
 
   fro:
@@ -674,6 +707,31 @@ anchors:
     name: Hellenic
     kind: family
     parent: ine
+    note: "Wiktionary family grk (Hellenic, alias Greek; parent ine;
+           Module:families read 2026-12-26); ISO 639-5 grk. Greek and
+           its ancient dialects: Mycenaean (gmy), the oldest attested,
+           and the alphabetic tradition (grc),
+           with the extinct Macedonian whose place inside or beside
+           Greek is disputed (prose). Proto-Hellenic is the pro stage"
+    stages:
+      pro: {name: Proto-Hellenic, mode: reconstructed, ord: 5, wikt: grk-pro,
+            note: "Proto-Greek: the common ancestor of Mycenaean and of
+                   the dialect groups of the alphabetic period
+                   (Attic-Ionic, Arcado-Cypriot, Aeolic, West Greek),
+                   placed in the late 3rd or early 2nd millennium BCE,
+                   before the Linear B tablets of Knossos and Pylos
+                   (14th–13th c. BCE). Reconstruction rests on the
+                   comparison of Mycenaean with the dialects and on the
+                   sound laws from Proto-Indo-European — *s- and
+                   intervocalic *-s- to h and zero, the syllabic
+                   resonants vocalized, the labiovelars still kept in
+                   Mycenaean: Lejeune, Phonétique historique du
+                   mycénien et du grec ancien (1972); Sihler, New
+                   Comparative Grammar of Greek and Latin (1995); the
+                   lexicon in Beekes, Etymological Dictionary of Greek
+                   (2010). Corpus: the Wiktionary Proto-Hellenic shelf
+                   (253 entries, descendant trees into Ancient and
+                   Mycenaean Greek; census 2026-12-26)"}
 
   grc:
     name: Ancient Greek
@@ -754,10 +812,11 @@ anchors:
 
   gmy:
     name: Mycenaean Greek
-    parent: ine
+    parent: grk
     note: "the earliest attested Greek (Linear B); conventionally the elder
            sibling of the alphabetic tradition rather than its direct
-           ancestor — hence a sibling anchor, not grc's parent"
+           ancestor — hence a sibling anchor, not grc's parent; both hang
+           from the Hellenic family grk (re-parented from ine 2026-12-26)"
 
   xpg:
     name: Phrygian
@@ -2011,8 +2070,8 @@ anchors:
 
   otb:
     name: Old Tibetan
-    parent: tbq
-    note: "Tibetic (Bodish); the language of the Dunhuang documents and
+    parent: sit-bdi
+    note: "Tibetic (Bodish, the sit-bdi family); the language of the Dunhuang documents and
            the imperial inscriptions, ancestor of Classical Tibetan (xct)"
 
   xct:
@@ -2260,6 +2319,26 @@ anchors:
             band_note: "ISO 639-2 reference name: Official Aramaic (700–300 BCE)"}
       bib: {name: Biblical (Qumran) Aramaic, ord: 20}
       mid: {name: Middle (Jewish Literary) Aramaic, ord: 30}
+      late: {name: Late Aramaic, band: [200, 700], ord: 40,
+             band_note: "Fitzmyer's periodization (A Wandering Aramean,
+                         1979: Old, Official, Middle 200 BCE–200 CE, Late
+                         200–700 CE, Modern), approximate",
+             note: "the Aramaic of the Talmudic and early Christian
+                    centuries, in two branches: the western, Late
+                    Palestinian Aramaic (Glottolog late1255) — Jewish
+                    Palestinian Aramaic (jpa: the Jerusalem Talmud, the
+                    Palestinian targums and midrashim), Samaritan Aramaic
+                    (sam) and Christian Palestinian Aramaic — and the
+                    eastern — Syriac (syc), Jewish Babylonian Aramaic
+                    (tmr), Mandaic. Those languages keep their own
+                    anchors under arc (the dialect fan below); this stage
+                    is the period rung of the arc ladder that holds them,
+                    for a text a consumer can date and not place.
+                    Reference: Fitzmyer (1979); Beyer, Die aramäischen
+                    Texte vom Toten Meer (1984), whose division is
+                    similar; Sokoloff's dictionaries of Jewish
+                    Palestinian (1990) and Jewish Babylonian Aramaic
+                    (2002)"}
     varieties:
       jud: {name: Jewish (Targumic), kind: sociolect}
 
@@ -3458,32 +3537,62 @@ anchors:
            on the jpa/tmr precedent. Consumers: 27 IEDC documents
            (censused 2026-09-28)"
 
-  # ── Tocharian (the ine-ana sibling discipline: the branch carries no
-  # ISO 639-5 code, so the pair rides directly under ine) ───────────────────
+  # ── Tocharian (the branch carries no ISO 639-5 code; it rides on
+  # Wiktionary's family code ine-toc, which carries the reconstruction) ─────
+
+  ine-toc:
+    name: Tocharian
+    kind: family
+    parent: ine
+    note: "Wiktionary family ine-toc (Tocharian, alias Tokharian; parent
+           ine; Module:families read 2026-12-26); no ISO 639-5 code.
+           The easternmost branch of Indo-European, known only from the
+           Buddhist, monastic and economic manuscripts of the Tarim
+           Basin (5th–8th c. CE), discovered from 1890 and read by Sieg
+           and Siegling (1908): Tocharian A (xto, Agnean) and Tocharian
+           B (txb, Kuchean). A centum language
+           with its own sharp innovations; its place in the family tree
+           — an early split, second after Anatolian on most counts — is
+           prose. Members here: xto, txb"
+    stages:
+      pro: {name: Proto-Tocharian, mode: reconstructed, ord: 5, wikt: ine-toc-pro,
+            note: "the common ancestor of Tocharian A and B, reconstructed
+                   by comparing the two languages and placed some
+                   centuries before the manuscripts (estimates run from
+                   the late 1st millennium BCE to the early centuries
+                   CE): Ringe, On the Chronology of Sound Changes in
+                   Tocharian I (1996); Adams, A Dictionary of Tocharian
+                   B (1999; 2nd ed. 2013), which cites the
+                   Proto-Tocharian form of each word; Pinault, Introduction
+                   au tokharien (1989); Peyrot, The Tocharian Subjunctive
+                   (2013). Corpus: the Wiktionary Proto-Tocharian shelf
+                   (141 entries, descendant trees into both languages;
+                   census 2026-12-26)"}
 
   xto:
     name: Tocharian A
-    parent: ine
+    parent: ine-toc
     band: [400, 1000]
     band_note: "the Tarim manuscript horizon, approximate — absolute
                 Tocharian chronology rests on palaeography and carbon
                 dates, both debated"
     note: "Agnean; the eastern (Turfan/Shorchuk) member of the pair, a
            liturgical/literary language possibly already dead in daily
-           use when copied. With txb the branch rides directly under
-           ine — no established family code, the hlu/xlu discipline.
+           use when copied. With txb under the family node ine-toc
+           (Wiktionary's code; no ISO 639-5 code), whose pro stage is
+           Proto-Tocharian.
            Consumers: kaikki extract (581 senses) now; the manuscript
            corpus is ask-gated (censused 2026-09-28)"
 
   txb:
     name: Tocharian B
-    parent: ine
+    parent: ine-toc
     band: [400, 1000]
     band_note: "the Tarim manuscript horizon, approximate — see xto"
     note: "Kuchean; the western and far better attested member —
            thousands of fragments (monastic, economic, medical,
-           caravan passes) across three dialect areas. See xto on the
-           codeless branch. Consumers: kaikki extract (2,856 senses)
+           caravan passes) across three dialect areas. See xto and the
+           ine-toc family node. Consumers: kaikki extract (2,856 senses)
            now; CEToM is ask-gated (censused 2026-09-28)"
 
   xcl:
@@ -6154,9 +6263,22 @@ anchors:
            Akuru script) and the coral-stone inscriptions; Thaana replaced
            Dhivehi Akuru from the 17th c. and carries the modern language.
            Corpus: wiktionary-dv (2,047 entries, Thaana-headed, div); 29
-           Wiktionary descendant reflexes — the bare anchor is the honest
-           claim; the lōmāfānu language (Old Dhivehi) stays unminted, no
-           consumer holds it"
+           Wiktionary descendant reflexes. The ladder: Old Dhivehi
+           (dv:old, Wiktionary's dv-old), the language of the lōmāfānu,
+           and the modern language, the bare anchor's open end"
+    stages:
+      old: {name: Old Dhivehi, band: [1100, 1700], ord: 10, wikt: dv-old,
+            band_note: "approximate: the lōmāfānu of the late 12th and
+                        13th c. open it; no handbook fixes its close —
+                        the change of the script of record to Thaana and
+                        the p > f shift after the 17th c. (Fritz 2002)
+                        bound it",
+            note: "the language of the lōmāfānu copper-plate grants
+                   (Dhanbidhoo, 1195; Isdhoo, late 12th c.) in the
+                   Eveyla form of Dhives Akuru, the ancestor of the
+                   northern dialects of modern Dhivehi. Reference: Fritz,
+                   The Dhivehi Language: A Descriptive and Historical
+                   Grammar of Maldivian and Its Dialects (2002)"}
 
   bra:
     name: Braj
@@ -6209,15 +6331,86 @@ anchors:
                    Wiktionary shelves (Vietnamese, Old Khmer and the
                    rest; censused 2026-12-24)"}
 
+  or:
+    name: Odia
+    parent: inc
+    glottocode: oriy1255
+    note: "ISO 639-1 or (639-3 ory aliases here; 639-2/3 ori names the
+           macrolanguage with Sambalpuri and Desia and aliases here too,
+           claiming nothing more); Wiktionary or, family inc-eas Eastern
+           Indo-Aryan, ancestors inc-mor Middle Odia < inc-oor Old Odia
+           (Module:languages read 2026-12-26). With Bengali and Assamese
+           an Eastern Indo-Aryan language from Magadhi Prakrit and
+           Apabhraṃśa; Eastern Indo-Aryan stays prose (the dv
+           precedent: the edge is inc). Written in the Odia script. The
+           ladder: Old Odia (or:old), Middle Odia (or:mid), and Modern
+           Odia, the bare anchor's open end. Consumers: the queued Odia
+           Wikisource (Sāraḷā Dāsa's Mahābhārata, the Jagamohana
+           Rāmāyaṇa, the Odia Bhāgavata)"
+    stages:
+      old: {name: Old Odia, band: [900, 1300], ord: 10, wikt: inc-oor,
+            band_note: "Old Odia 10th–13th c., Early Middle 13th–15th,
+                        Middle 15th–17th, Late Middle 17th to the early
+                        19th, Modern from the 19th c. — the
+                        periodization of Odia historiography (Patnaik
+                        1989; B. P. Mahapatra 1989); approximate",
+            note: "the language of the Eastern Ganga copper-plate
+                   charters: the Urajam inscription (1051), the earliest
+                   with Old Odia, and connected Odia lines from 1249;
+                   Proto-Odia forms appear in 9th-c. inscriptions"}
+      mid: {name: Middle Odia, band: [1300, 1850], ord: 20, wikt: inc-mor,
+            band_note: "the three middle phases of the same
+                        periodization (Early Middle, Middle, Late Middle)
+                        as one stage, the division Wiktionary's inc-mor
+                        draws; the seam with Modern Odia set at the
+                        mid-19th c., approximate",
+            note: "the language of Odia literature from Sāraḷā Dāsa's
+                   Mahābhārata (15th c.) through Balarāma Dāsa's
+                   Jagamohana Rāmāyaṇa and Jagannātha Dāsa's Odia
+                   Bhāgavata (16th c.) to the ornate kāvya of Upendra
+                   Bhañja (17th–18th c.)"}
+
   omx:
     name: Old Mon
     parent: aav
+    glottocode: oldm1242
     note: "Austroasiatic, Monic; the language of the Dvaravati and early
            Bagan world, attested ~6th-13th c. CE — the Myazedi
            quadrilingual's fourth leg. No dedicated digital corpus
            exists; the DHARMA Pyu corpus carries two Old Mon inscriptions
            (79 lines, first-sync census 2026-09-02), the consuming
            library's first omx text anywhere; held romanized (omx-Latn)"
+
+  mnw:
+    name: Mon
+    parent: omx
+    glottocode: monn1252
+    note: "ISO 639-3 mnw (Glottolog monn1252); Wiktionary mnw, family
+           mkh-mnc Monic, ancestors mkh-mmn Middle Mon < omx Old Mon
+           (Module:languages read 2026-12-26). Monic with Nyah Kur; spoken
+           in Mon State and the lower Irrawaddy and Salween of Myanmar
+           and in central Thailand, written in the Mon script descended
+           from the Pallava-derived letters of Old Mon. The ladder: Old
+           Mon (omx), Middle Mon (mnw:mid), and Modern or Literary Mon,
+           the bare anchor's open end. References: Shorto, A Dictionary
+           of the Mon Inscriptions from the Sixth to the Sixteenth
+           Centuries (1971) and A Dictionary of Modern Spoken Mon
+           (1962); Bauer's studies of Mon morphology and syntax (1982–
+           86); Jenny, The Verb System of Mon (2005)"
+    stages:
+      mid: {name: Middle Mon, band: [1250, 1600], ord: 20, wikt: mkh-mmn,
+            band_note: "approximate: Old Mon to the end of the Bagan-era
+                        inscriptions (12th–13th c.), Middle Mon through
+                        the inscriptions of the Pegu kingdom to the 16th
+                        c., the division of Shorto's 1971 dictionary",
+            note: "the Mon of the Hanthawaddy (Pegu) kingdom
+                   (1287–1539): the inscriptions of Dhammazedi — the
+                   Kalyani inscriptions (1476) and the Shwedagon
+                   inscription (1485) — and the court and monastic
+                   writing of the period, in the orthography that Modern
+                   Mon spelling continues. Corpus: 188 Middle Mon reflex
+                   rows in the held Mon-Khmer comparative dictionary
+                   (Shorto 2006)"}
 
   okz:
     name: Old Khmer
@@ -6464,9 +6657,36 @@ anchors:
            — minted because the consumer tags them, the
            smallest-honest-anchor practice)"
 
+  poz-mly:
+    name: Malayic
+    kind: family
+    parent: poz
+    note: "Wiktionary family poz-mly (Malayic; parent poz-mcm
+           Malayo-Chamic, under poz-msa Malayo-Sumbawan; Module:families
+           read 2026-12-26); no ISO 639-5 code. Malay in all its forms
+           with Minangkabau, Iban and the other Ibanic languages,
+           Banjarese, Urak Lawoi' and the Malayic languages of western
+           Borneo, the region Adelaar and Blust take for the homeland.
+           Malayo-Chamic and Malayo-Sumbawan are proposals of Adelaar
+           (2005) and stay prose, the cmc edge under poz the precedent.
+           Members here: omy, ms"
+    stages:
+      pro: {name: Proto-Malayic, mode: reconstructed, ord: 5, wikt: poz-mly-pro,
+            note: "the common ancestor of the Malayic languages,
+                   reconstructed by Adelaar, Proto-Malayic: The
+                   Reconstruction of its Phonology and Parts of its
+                   Lexicon and Morphology (Pacific Linguistics C-119,
+                   1992), from Malay, Iban, Minangkabau, Banjarese,
+                   Jakarta Malay and Serawai, after Nothofer's
+                   Proto-Malayo-Javanic (1975). Placed about the turn of
+                   the era in western Borneo, before Old Malay's 7th-c.
+                   inscriptions. Corpus: the Wiktionary Proto-Malayic
+                   shelf (298 entries, descendant trees into Malay, Iban
+                   and the others; census 2026-12-26)"}
+
   ms:
     name: Malay
-    parent: poz
+    parent: poz-mly
     glottocode: stan1306
     note: "ISO 639-1 (the 639-3 macrolanguage code msa aliases
            here). Malayic; attested from the Old Malay inscriptions
@@ -6525,13 +6745,63 @@ anchors:
 
   omy:
     name: Old Malay
-    parent: poz
-    note: "the Malayic branch of Malayo-Polynesian (no ISO code for the
-           branch); the ancestor stage of Malay (msa). Attested from the
+    parent: poz-mly
+    note: "the Malayic branch of Malayo-Polynesian (poz-mly, Wiktionary's
+           code; no ISO code for the branch); the ancestor stage of Malay (msa). Attested from the
            Srivijaya inscriptions (Kedukan Bukit, 683 CE) to the Laguna
            copperplate (900 CE, the Philippines' oldest document). The
            DHARMA Nusantara epigraphy attests it; held romanized
            (omy-Latn)"
+
+  phi:
+    name: Philippine
+    kind: family
+    parent: poz
+    note: "ISO 639-5 phi; Wiktionary phi (parent poz; Module:families
+           read 2026-12-26). The Philippine subgroup of Malayo-Polynesian
+           as Blust drew it, with Greater Central Philippine (Blust, The
+           Greater Central Philippines hypothesis, Oceanic Linguistics
+           30, 1991) holding Tagalog, the Bisayan languages, Bikol and
+           others; whether Philippine is a clade or a geographic group is
+           debated, and the subgroups stay prose. Proto-Philippine
+           (Wiktionary phi-pro) is not minted: no consumer holds it.
+           Members here: tl"
+
+  tl:
+    name: Tagalog
+    parent: phi
+    glottocode: taga1270
+    note: "ISO 639-1 tl (639-2/3 tgl aliases here); Wiktionary tl
+           (family phi), with the etymology varieties tl-old Old Tagalog
+           and tl-cls Classical Tagalog (Module:etymology_languages read
+           2026-12-26). Central Philippine; the language of Manila and
+           the provinces around it, the base of Filipino (fil, which
+           stays its own code). The ladder: Old Tagalog before the
+           Spanish conquest, Classical Tagalog of the Spanish period,
+           and the modern language, the bare anchor's open end.
+           Consumers: the queued Tagalog prints — the Doctrina
+           Christiana of 1593, the Project Gutenberg Tagalog books
+           (mostly 1890s–1920s) and a land deed of 1644"
+    stages:
+      old: {name: Old Tagalog, band: [900, 1571], ord: 10, wikt: tl-old,
+            band_note: "approximate: from the Laguna Copperplate (900),
+                        the first document with Tagalog-like words, to
+                        the founding of Spanish Manila (1571)",
+            note: "the pre-Hispanic language, known only indirectly:
+                   words in the Laguna Copperplate Inscription (900 CE,
+                   in Old Malay), the Baybayin script the Spaniards found
+                   in use, and the vocabulary the first missionary
+                   lexicographers recorded"}
+      cls: {name: Classical Tagalog, band: [1571, 1898], ord: 20, wikt: tl-cls,
+            band_note: "approximate: Spanish Manila (1571) to the end of
+                        Spanish rule (1898)",
+            note: "the Tagalog of the Spanish period: the Doctrina
+                   Christiana (1593, Baybayin and Latin letters), Blancas
+                   de San José's Arte y reglas de la lengua tagala (1610),
+                   San Buenaventura's Vocabulario de lengua tagala (1613),
+                   Noceda and Sanlúcar's Vocabulario (1754), the pasyon
+                   and the awit and korido verse (Balagtas's Florante at
+                   Laura, 1838)"}
 
   osn:
     name: Old Sundanese
@@ -6969,8 +7239,22 @@ anchors:
     kind: family
     note: "ISO 639-5 tai: the Tai branch (Kra-Dai's largest; the
            Kra-Dai phylum itself carries no ISO 639-5 code — the
-           placement stays prose, the aav/map top-level shape).
-           Minted with the th anchor"
+           placement stays prose, the aav/map top-level shape;
+           Wiktionary chains tai under qfa-bet Be-Tai and qfa-tak
+           Kra-Dai). Minted with the th anchor"
+    stages:
+      pro: {name: Proto-Tai, mode: reconstructed, ord: 5, wikt: tai-pro,
+            note: "the common ancestor of the Northern, Central and
+                   Southwestern Tai languages, placed in the region of
+                   present Guangxi and northern Vietnam before the
+                   southwestward spread of the late 1st millennium CE.
+                   Reconstruction: Li Fang-Kuei, A Handbook of
+                   Comparative Tai (1977), and Pittayaporn, The Phonology
+                   of Proto-Tai (PhD Cornell, 2009), whose notation —
+                   the tone categories A, B, C, D written as superscript
+                   letters — Wiktionary's entries follow. Corpus: the
+                   Wiktionary Proto-Tai shelf (163 entries, descendant
+                   trees into the three branches; census 2026-12-26)"}
 
   th:
     name: Thai
@@ -7028,6 +7312,60 @@ anchors:
     note: "the conventional non-Sinitic grouping (ISO 639-5 tbq); its
            validity as a clade is debated, the code is the standard
            filing place"
+
+  sit-bdi:
+    name: Bodish
+    kind: family
+    parent: tbq
+    note: "Wiktionary family sit-bdi (Bodish; parent sit; Module:families
+           read 2026-12-26); no ISO 639-5 code. Shafer's Bodish
+           (Classification of the Sino-Tibetan languages, Word 11,
+           1955): the Tibetic languages — Old and Classical Tibetan and
+           their modern descendants — with the East Bodish languages of
+           Bhutan and Arunachal (Bumthang, Kurtöp, Dzala, Dakpa) beside
+           them. Wiktionary hangs it on Sino-Tibetan directly; the edge
+           here is tbq, where the registry files the Tibetic anchors,
+           and the debate over Tibeto-Burman as a clade stays prose (see
+           tbq). Members here: otb"
+    stages:
+      pro: {name: Proto-Bodish, mode: reconstructed, ord: 5, wikt: sit-bdi-pro,
+            note: "the common ancestor of Tibetic and East Bodish,
+                   reconstructed by comparing Old Tibetan with the East
+                   Bodish languages: Shafer (1955) named the group;
+                   Hyslop, A preliminary reconstruction of East Bodish
+                   (in Owen-Smith and Hill, eds., Trans-Himalayan
+                   Linguistics, 2014) supplies the eastern half. A
+                   reconstruction with Old Tibetan as its anchor and no
+                   agreed date. Corpus: the Wiktionary Proto-Bodish shelf
+                   (236 entries, descendant trees into Tibetic, East
+                   Bodish and Dakpa–Dzala; census 2026-12-26)"}
+
+  sit-nas:
+    name: Naish
+    kind: family
+    parent: tbq
+    note: "Wiktionary family sit-nas (Naish; parent sit-nax Naic, under
+           tbq-buq Burmo-Qiangic; Module:families read 2026-12-26); no
+           ISO 639-5 code. Naxi (nxq) of Lijiang, Na (Narua, Mosuo) of
+           Yongning and the Lugu lake, and Laze of Muli, in northwest
+           Yunnan and southwest Sichuan. The Burmo-Qiangic and Naic
+           groupings above it are recent proposals (Jacques and Michaud
+           2011) and stay prose, the tbq-lob precedent, so the edge is
+           tbq. Naxi has its own pictographic script (the dongba
+           manuscripts, ritual texts copied from the 17th c. on) and
+           the geba syllabary"
+    stages:
+      pro: {name: Proto-Naish, mode: reconstructed, ord: 5, wikt: sit-nas-pro,
+            note: "the common ancestor of Naxi, Na and Laze,
+                   reconstructed by Jacques and Michaud, Approaching the
+                   historical phonology of three highly eroded
+                   Sino-Tibetan languages: Naxi, Na and Laze (Diachronica
+                   28:4, 2011), from regular correspondences among the
+                   three heavily reduced modern languages, with Proto-
+                   Sino-Tibetan and Old Tibetan cognates as control. No
+                   date is proposed. Corpus: the Wiktionary Proto-Naish
+                   shelf (378 entries, descendant trees into Naxi, Narua
+                   and Laze; census 2026-12-26)"}
 
   tbq-lob:
     name: Lolo-Burmese
@@ -8813,12 +9151,22 @@ anchors:
            (1906–08), Karjalainen's fieldwork of 1898–1901 (Toivonen's
            dictionary, 1948), Steinitz's grammars and the
            interdialectal etymological dictionary (1966–93). Proto-Khanty
-           (Wiktionary kca-pro) is not minted until a consumer holds
-           it. Read: en.wikipedia 'Khanty languages', 'Ob-Ugric
+           is the pro stage. Read: en.wikipedia 'Khanty languages', 'Ob-Ugric
            languages' and Glottolog, 2026-12-23. Corpus to come: the
            Budapest institute's Surgut Khanty (Paasonen's texts) and
            Synja Khanty (Steinitz) databases, Castrén's Ostiacica, the
            1920s–30s Fenno-Ugrica prints"
+    stages:
+      pro: {name: Proto-Khanty, mode: reconstructed, ord: 5, wikt: kca-pro,
+            note: "the common ancestor of the Northern, Eastern and
+                   Southern dialect groups, after the Ob-Ugric unity:
+                   reconstructed from Steinitz's Dialektologisches und
+                   etymologisches Wörterbuch der ostjakischen Sprache
+                   (1966–93), Honti's Geschichte des obugrischen
+                   Vokalismus (1982) and Zhivlov's reconstruction of the
+                   Proto-Khanty vowels (2006). Corpus: the Wiktionary
+                   Proto-Khanty shelf (126 entries, descendant trees into
+                   the three groups; census 2026-12-26)"}
     varieties:
       nor: {name: Northern Khanty, kind: dialect, wikt: kca-nor,
             note: "Obdorsk, Kazym, Shuryshkar (Synja), Berezovo and
@@ -9658,6 +10006,31 @@ anchors:
            Vocabulario 1578, Reyes's and Alvarado's Mixtec Arte and
            Vocabulario 1593). Members here: omq-zap"
 
+  omq-mxt:
+    name: Mixtec
+    kind: family
+    parent: omq
+    note: "Wiktionary family omq-mxt (Mixtec; parent omq-mix Mixtecan;
+           Module:families read 2026-12-26); no ISO 639-5 code. The
+           Mixtec languages of the Mixteca Alta, Baja and Costa of
+           Oaxaca, Puebla and Guerrero — some fifty ISO 639-3 codes,
+           a dialect complex of low mutual intelligibility. Mixtecan
+           (with Cuicatec and Trique) above it carries no ISO code and
+           stays prose, the omq-zap precedent. Attestation: the
+           pre-Hispanic pictographic codices (Nuttall, Vindobonensis,
+           Bodley) and alphabetic Mixtec from the Dominican grammars
+           (Reyes, Arte 1593; Alvarado, Vocabulario 1593) and the
+           colonial documents"
+    stages:
+      pro: {name: Proto-Mixtec, mode: reconstructed, ord: 5, wikt: omq-mxt-pro,
+            note: "the common ancestor of the Mixtec varieties,
+                   reconstructed by Josserand, Mixtec Dialect History
+                   (PhD Tulane, 1983), with the tone system of Dürr, A
+                   preliminary reconstruction of the Proto-Mixtec tonal
+                   system (Indiana 11, 1987). Corpus: the Wiktionary
+                   Proto-Mixtec shelf (245 entries, descendant trees into
+                   some thirty Mixtec varieties; census 2026-12-26)"}
+
   omq-zap:
     name: Zapotecan
     kind: family
@@ -9925,6 +10298,107 @@ anchors:
   # isolates and Canichana, Aewa, Candoshi-Shapra and Hibito as
   # unclassified or disputed — each is a parentless anchor here, every
   # proposed wider link prose.
+
+  xnd:
+    name: Na-Dene
+    kind: family
+    note: "ISO 639-5 xnd; Wiktionary xnd (alias Na-Dené; parent qfa-dny
+           Dene-Yeniseian; Module:families read 2026-12-26). Athabaskan
+           with Eyak (eya, extinct 2008) and Tlingit (tli): the
+           Athabaskan-Eyak-Tlingit family Krauss and Leer established;
+           Haida, which Sapir (1915) added, is now held apart (see hai).
+           Vajda's Dene-Yeniseian proposal (2010), linking it to the
+           Yeniseian family (qfa-yen), is a claim and stays prose, so
+           the node is a root. Members here: ath"
+
+  ath:
+    name: Athabaskan
+    kind: family
+    parent: xnd
+    note: "ISO 639-5 ath (Athapascan); Wiktionary ath (parent xnd).
+           Some forty languages in three areas: Northern Athabaskan of
+           Alaska and northwest Canada (Dene Suline, Gwich'in, Koyukon,
+           Dakelh, Tsuut'ina), Pacific Coast Athabaskan of Oregon and
+           California (Hupa, Tolowa), and Southern Athabaskan or
+           Apachean (Navajo, the Apache languages). Northern Athabaskan
+           is a geographic grouping, not a clade; the subgroups stay
+           prose"
+    stages:
+      pro: {name: Proto-Athabaskan, mode: reconstructed, ord: 5, wikt: ath-pro,
+            note: "the common ancestor of the Athabaskan languages, one of
+                   the best-reconstructed proto-languages of North America
+                   since Sapir's comparative work: Hoijer, The Athapaskan
+                   languages (in Studies in the Athapaskan Languages,
+                   1963); Krauss and Leer, Athabaskan, Eyak, and Tlingit
+                   Sonorants (Alaska Native Language Center Research
+                   Papers 5, 1981); Leer's and Krauss's comparative
+                   lexical files at the Alaska Native Language Center,
+                   which Wiktionary's entries follow. Corpus: the
+                   Wiktionary Proto-Athabaskan shelf (308 entries,
+                   descendant trees into the three areas; census
+                   2026-12-26)"}
+
+  nai-mus:
+    name: Muskogean
+    kind: family
+    note: "Wiktionary family nai-mus (Muskogean, alias Muskhogean;
+           Module:families read 2026-12-26); no ISO 639-5 code. The
+           languages of the American Southeast: Choctaw and Chickasaw,
+           Alabama and Koasati, Mikasuki and the extinct Hitchiti, Creek
+           (Muscogee) and Seminole, the extinct Apalachee (a letter of
+           1688). Internal classification: Haas (1941), Munro (1987,
+           1993). Wider links (Haas's Gulf) are claims, so the node is a
+           root. Written in Latin letters from the missionary presses of
+           the 1820s–30s"
+    stages:
+      pro: {name: Proto-Muskogean, mode: reconstructed, ord: 5, wikt: nai-mus-pro,
+            note: "the common ancestor of the Muskogean languages:
+                   Haas, The classification of the Muskogean languages
+                   (1941) and her later papers; Booker, Comparative
+                   Muskogean (PhD Kansas, 1980) and Muskogean historical
+                   phonology, with Martin and Munro, Proto-Muskogean
+                   morphology (both in Hardy and Scancarelli, eds.,
+                   Native Languages of the Southeastern United States,
+                   2005). Corpus: the Wiktionary Proto-Muskogean shelf
+                   (204 entries, descendant trees into Choctaw,
+                   Chickasaw, Creek, Koasati, Alabama and Mikasuki;
+                   census 2026-12-26)"}
+
+  iro:
+    name: Iroquoian
+    kind: family
+    note: "ISO 639-5 iro; Wiktionary iro (Module:families read
+           2026-12-26). Northern Iroquoian — Mohawk, Oneida, Onondaga,
+           Cayuga, Seneca, Tuscarora, Huron-Wyandot and the extinct
+           Laurentian — against Southern Iroquoian, Cherokee alone.
+           Wider links (Macro-Siouan) are claims, so the node is a root.
+           Members here: chr"
+    stages:
+      pro: {name: Proto-Iroquoian, mode: reconstructed, ord: 5, wikt: iro-pro,
+            note: "the common ancestor of Cherokee and Northern
+                   Iroquoian: Lounsbury, Iroquois-Cherokee linguistic
+                   relations (BAE Bulletin 180, 1961), who put the split
+                   some three and a half to four millennia back; Mithun's
+                   comparative work; Julian, A History of the Iroquoian
+                   Languages (PhD Manitoba, 2010). Consumers: Wiktionary
+                   etymology lines naming Proto-Iroquoian (53 entries in
+                   the held extraction, below the shelf threshold)"}
+
+  chr:
+    name: Cherokee
+    parent: iro
+    glottocode: cher1273
+    note: "ISO 639-2/3 chr; Wiktionary chr (family iro). The one
+           Southern Iroquoian language, spoken in Oklahoma (the Overhill
+           or Otali dialect) and by the Eastern Band in North Carolina
+           (Kituwah); the Lower dialect is extinct. Written in the
+           syllabary Sequoyah completed in 1821 — 85 characters, adopted
+           by the Cherokee Nation within a few years and printed in the
+           Cherokee Phoenix from 1828 and in the New Testament
+           translation (1860 edition). The written record begins with
+           the syllabary; the field names no earlier stage, so the
+           ladder is the one rung. Consumer: the queued Cherokee New
+           Testament of 1860 in the syllabary (about 7,957 verses)"
 
   aql:
     name: Algic
@@ -11010,12 +11484,28 @@ anchors:
            Tupi-Guarani sout3271 > Tupi-Guarani Subgroup I tupi1277 /
            III tupi1287 — subgroups unminted, no standard codes).
            Proto-Tupi-Guarani is a well-founded reconstruction (Lemle
-           1971, Jensen 1998, Schleicher 1998) but no pro stage is minted
-           without a held corpus. The two colonial lingue franche of the
+           1971, Jensen 1998, Schleicher 1998), the pro stage. The two colonial lingue franche of the
            Jesuit enterprise both belong here — the coastal Tupi of
            Brazil (tpn) and the Guarani of the Paraguay province (gn) —
            sister lineages, never one another's ancestor. Members here:
            tpn, gn"
+    stages:
+      pro: {name: Proto-Tupi-Guarani, mode: reconstructed, ord: 5,
+            wikt: tup-gua-pro,
+            note: "the common ancestor of the Tupi-Guarani languages,
+                   reconstructed from the colonial records of Old Tupi
+                   and Old Guarani and the modern languages: Lemle,
+                   Internal classification of the Tupi-Guarani
+                   linguistic family (1971); Jensen, Comparative
+                   Tupí-Guaraní morphosyntax (Handbook of Amazonian
+                   Languages 4, 1998); Schleicher, Comparative and
+                   internal reconstruction of the Tupi-Guarani language
+                   family (PhD Wisconsin, 1998); Mello, Estudo histórico
+                   da família lingüística tupi-guarani (PhD UFSC, 2000).
+                   Its time depth is put at two millennia or more.
+                   Corpus: the Wiktionary Proto-Tupi-Guarani shelf (191
+                   entries, descendant trees into Old Tupi, Guarani and
+                   some forty other languages; census 2026-12-26)"}
 
   tpn:
     name: Tupinambá
@@ -11361,9 +11851,29 @@ anchors:
            Daabo among the copyists). Corpus: 20 bu-ajami manuscripts
            (Sedhiou, Ziguinchor, Kolda) in romanized transcription"
 
+  bnt-sab:
+    name: Sabaki
+    kind: family
+    parent: bnt
+    note: "Wiktionary family bnt-sab (Sabaki; parent bnt-ncb Northeast
+           Coast Bantu; Module:families read 2026-12-26); no ISO 639-5
+           code. The Bantu languages of the East African coast: Swahili,
+           the Comorian languages, the Mijikenda group, Pokomo and
+           Elwana (Guthrie G40, E70), the subgroup Nurse and Hinnebusch
+           established (Swahili and Sabaki: A Linguistic History, 1993).
+           Northeast Coast Bantu above it stays prose. Members here: sw"
+    stages:
+      pro: {name: Proto-Sabaki, mode: reconstructed, ord: 5, wikt: bnt-sab-pro,
+            note: "the common ancestor of the Sabaki languages,
+                   reconstructed by Nurse and Hinnebusch (1993) and
+                   placed on the northern Kenya coast in the second half
+                   of the 1st millennium CE. Corpus: the Wiktionary
+                   Proto-Sabaki shelf (207 entries, descendant trees into
+                   Swahili, Mijikenda and Comorian; census 2026-12-26)"}
+
   sw:
     name: Swahili
-    parent: bnt
+    parent: bnt-sab
     glottocode: swah1253
     note: "ISO 639-1 sw / 639-2/3 swa (aliases here; the individual
            code swh is a future ruling, not defaulted). Bantu G42

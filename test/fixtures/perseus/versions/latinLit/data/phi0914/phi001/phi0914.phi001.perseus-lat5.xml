@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://epidoc.stoa.org/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+	<teiHeader>
+		<fileDesc>
+			<titleStmt>
+				<title>Ab urbe condita libri, erklärt von M. Weissenborn, books 31-45</title>
+				<author n="Liv.">Titus Livius (Livy)</author>
+				<editor>W. Weissenborn</editor>
+				<editor>H. J. Müller</editor>
+				<sponsor>Perseus Project, Tufts University</sponsor>
+				<principal>Gregory Crane</principal>
+				<respStmt>
+					<resp>Prepared under the supervision of</resp>
+					<name>Bridget Almas</name>
+					<name>Lisa Cerrato</name>
+					<name>David Mimno</name>
+					<name>Rashmi Singhal</name>
+				</respStmt>
+				<funder n="org:NEH">The National Endowment for the Humanities</funder>
+			</titleStmt>
+			<extent/>
+			<publicationStmt>
+				<publisher>Trustees of Tufts University</publisher>
+				<pubPlace>Medford, MA</pubPlace>
+				<authority>Perseus Project</authority>
+				<date type="release" notBefore="2006"/>
+			</publicationStmt>
+			<notesStmt>
+				<note>This is Weissenborn's German commentary edition (distinct from the Weissenborn/Müller Teubner critical text, perseus-lat2), a supplementary, non-default edition covering only books 31-45 -- it dovetails with oct-lat (perseus-lat3), which stops at book 30. Each merged book div carries a source attribute with the originating URN.</note>
+			</notesStmt>
+			<sourceDesc>
+				<listBibl>
+					<biblStruct>
+						<monogr>
+							<author>Livy</author>
+							<editor>W. Weissenborn</editor>
+							<editor>H. J. Müller</editor>
+							<title>Ab urbe condita</title>
+							<imprint>
+								<pubPlace>Berlin</pubPlace>
+								<publisher>Weidmannsche Buchhandlung</publisher>
+								<date>1883</date>
+							</imprint>
+							<biblScope unit="volume">7.1</biblScope>
+						</monogr>
+					</biblStruct>
+					<biblStruct>
+						<monogr>
+							<author>Livy</author>
+							<editor>W. Weissenborn</editor>
+							<editor>H. J. Müller</editor>
+							<title>Ab urbe condita</title>
+							<imprint>
+								<pubPlace>Berlin</pubPlace>
+								<publisher>Weidmannsche Buchhandlung</publisher>
+								<date>1883</date>
+							</imprint>
+							<biblScope unit="volume">7.2</biblScope>
+						</monogr>
+					</biblStruct>
+					<biblStruct>
+						<monogr>
+							<author>Livy</author>
+							<editor>W. Weissenborn</editor>
+							<editor>H. J. Müller</editor>
+							<title>Ab urbe condita</title>
+							<imprint>
+								<pubPlace>Berlin</pubPlace>
+								<publisher>Weidmannsche Buchhandlung</publisher>
+								<date>1873</date>
+							</imprint>
+							<biblScope unit="volume">8</biblScope>
+						</monogr>
+					</biblStruct>
+					<biblStruct>
+						<monogr>
+							<author>Livy</author>
+							<editor>W. Weissenborn</editor>
+							<editor>H. J. Müller</editor>
+							<title>Ab urbe condita</title>
+							<imprint>
+								<pubPlace>Berlin</pubPlace>
+								<publisher>Weidmannsche Buchhandlung</publisher>
+								<date>1875</date>
+							</imprint>
+							<biblScope unit="volume">9.1</biblScope>
+						</monogr>
+					</biblStruct>
+					<biblStruct>
+						<monogr>
+							<author>Livy</author>
+							<editor>W. Weissenborn</editor>
+							<editor>H. J. Müller</editor>
+							<title>Ab urbe condita</title>
+							<imprint>
+								<pubPlace>Berlin</pubPlace>
+								<publisher>Weidmannsche Buchhandlung</publisher>
+								<date>1876</date>
+							</imprint>
+							<biblScope unit="volume">9.2</biblScope>
+						</monogr>
+					</biblStruct>
+					<biblStruct>
+						<monogr>
+							<author>Livy</author>
+							<editor>W. Weissenborn</editor>
+							<editor>H. J. Müller</editor>
+							<title>Ab urbe condita</title>
+							<imprint>
+								<pubPlace>Berlin</pubPlace>
+								<publisher>Weidmannsche Buchhandlung</publisher>
+								<date>1880</date>
+							</imprint>
+							<biblScope unit="volume">10.1</biblScope>
+						</monogr>
+					</biblStruct>
+					<biblStruct>
+						<monogr>
+							<author>Livy</author>
+							<editor>W. Weissenborn</editor>
+							<title>Ab urbe condita, 45</title>
+							<imprint>
+								<pubPlace>Berlin</pubPlace>
+								<publisher>Weidmannsche Buchhandlung</publisher>
+								<date>1881</date>
+							</imprint>
+							<biblScope unit="volume">10.2</biblScope>
+						</monogr>
+					</biblStruct>
+				</listBibl>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<refsDecl n="CTS">
+                    <cRefPattern n="section" matchPattern="(\w+).(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2']/tei:div[@n='$3'])">
+                        <p>This pointer pattern extracts book and chapter and section</p>
+                    </cRefPattern>
+                    <cRefPattern n="chapter" matchPattern="(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2'])">
+                        <p>This pointer pattern extracts book and chapter</p>
+                    </cRefPattern>
+                    <cRefPattern n="book" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
+                        <p>This pointer pattern extracts book</p>
+                    </cRefPattern>
+                </refsDecl>
+		<refsDecl xml:id="CTS">
+				<citeStructure match="/TEI/text/body" use="@xml:base">
+					<citeStructure unit="book" delim=":" match="div/div[@subtype='book']" use="@n">
+						<citeStructure unit="chapter" delim="." match="div[@subtype='chapter']" use="@n">
+							<citeStructure unit="section" delim="." match="div[@subtype='section']" use="@n"/>
+						</citeStructure>
+					</citeStructure>
+				</citeStructure>
+			</refsDecl>
+		</encodingDesc>
+		<profileDesc>
+			<langUsage>
+				<language ident="la">Latin</language>
+				<language ident="de">German</language>
+			</langUsage>
+		</profileDesc>
+		<revisionDesc>
+			<change who="Charles Pletcher" when="2026-09-03">Compiled this file from phi00131-phi00145 (Weissenborn's German commentary edition), merging all seven volumes (books 31-45) into one continuous book-chapter-section structure and tagging each book div with a source attribute pointing to its origin URN; part of the Livy (phi0914) consolidation, MinimumViablePerseus#182. This is a supplementary, non-default edition -- see notesStmt. Book 45's source-file prerequisite (a commented-out book div wrapper) was fixed separately before this merge.</change>
+			<change who="Charles Pletcher" when="2026-09-02">Uncomment book div wrapper and add book-level citeStructure entry, matching sibling volumes</change>
+			<change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
+			<change who="Stella Dee" when="2014-10-09">edited markup</change>
+			<change>2006/7/03 Gregory Crane ed.</change>
+			<change>2006/7/03 Gregory Crane ed.</change>
+		</revisionDesc>
+	</teiHeader>
+	<text xml:lang="lat">
+		<body xml:base="urn:cts:latinLit:phi0914.phi001.perseus-lat5">
+			<div type="edition" xml:lang="lat" n="urn:cts:latinLit:phi0914.phi001.perseus-lat5">
+			<div n="31" subtype="book" type="textpart" source="urn:cts:latinLit:phi0914.phi00131.perseus-lat1">
+				<div n="1" subtype="chapter" type="textpart">
+					<div n="1" subtype="section" type="textpart"><pb n="vol.7.1.p.1"/>
+                <p>
+                    </p><p>
+                    </p><p> me quoque iuvat, velut ipse in parte laboris
+                    ac periculi fuerim, ad finem belli Punici pervenisse. </p></div>
+					<div n="2" subtype="section" type="textpart"><p> nam etsi profiteri ausum perscripturum res omnis Romanas in partibus
+                    singulis tanti operis fatigari minime conveniat, tamen, cum in mentem venit tris
+                    et sexaginta annos— </p></div>
+					
+					
+					
+					
+					
+					
+					
+					
+				</div>
+				<div n="2" subtype="chapter" type="textpart">
+					<div n="1" subtype="section" type="textpart"><p>
+                    </p><p> sub idem fere tempus et ab Attalo rege et
+                    Rhodiis legati venerunt nuntiantes Asiae quoque civitates sollicitari.
+                        </p></div>
+					<div n="2" subtype="section" type="textpart"><p> his legationibus responsum est curae eam
+                    rem senatui fore; consultatio de Macedonico bello integra ad consules, qui tunc
+                    in provinciis erant, reiecta est. </p></div>
+					
+					
+					
+					
+					
+					
+					
+					
+					
+				</div>
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+			</div>
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			
+
+			<div n="43" subtype="book" type="textpart" source="urn:cts:latinLit:phi0914.phi00143.perseus-lat1">
+				<div n="1" subtype="chapter" type="textpart">
+					<div n="1" subtype="section" type="textpart"><pb n="vol.10.1.p.1"/>
+                <p>
+                    </p><p>
+                    </p><p> eadem aestate, qua in Thessalia <hi rend="italics">haec gesta sunt,</hi>
+                    <gap reason="lost"/> legatus in Illyricum a consule missus opulenta duo oppida oppugnavit;
+                        </p></div>
+					<div n="2" subtype="section" type="textpart"><p> Ceremiam vi atque armis coegit in
+                    deditionem omniaque iis sua concessit, ut opinione clementiae eos, qui
+                    Carnuntem, munitam urbem, incolebant, adliceret. postquam nec, ut dederent se,
+                    conpellere neque capere obsidendo poterat, </p></div>
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+				</div>
+				<div n="2" subtype="chapter" type="textpart">
+					<div n="1" subtype="section" type="textpart"><p>
+                    </p><p> Hispaniae deinde utriusque legati aliquot
+                    populorum in senatum introducti. </p></div>
+					<div n="2" subtype="section" type="textpart"><p> ii de
+                    magistratuum Romanorum avaritia superbiaque conquesti, nixi genibus ab senatu
+                    petierunt, ne se socios foedius spoliari vexarique quam hostis patiantur.
+                        </p></div>
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+				</div>
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+			</div>
+
+			
+
+			
+			</div>
+		</body>
+	</text>
+</TEI>

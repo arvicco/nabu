@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: classical
   origin: hand-tuned
-  sources: "abbott-smith aio analecta-hymnica ashli bailly cag-tei capitularia cgpg ciham-liber cllg-freed cllg-sc comma corpus-corporum corpus-thomisticum cremma-medii-aevi croala csel damos dbbe dbbe-gold dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius etrulab first1k-greek formulae-open georges glaux glossga glt htromance-latin hypotactic ig-cyprus ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila linear-a-accounting matenagirk mqdq noscemus openmgh papygreek papyri-wl pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla stepbible-lexicons suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
+  sources: "abbott-smith aio analecta-hymnica ashli bailly cag-tei capitularia cgpg ciham-liber cllg-freed cllg-sc comma corpus-corporum corpus-thomisticum cremma-medii-aevi croala csel damos dbbe dbbe-gold dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius etrulab first1k-greek formulae-open georges glaux glossga glt htromance-latin hypotactic ig-cyprus ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila linear-a-accounting matenagirk mqdq noscemus openmgh papygreek papyri-wl pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla stepbible-lexicons suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-grk-pro wiktionary-la"
 ---
 
 # The Classicist — the `classical` desk
@@ -93,6 +93,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `vulgate` | Biblia Sacra Vulgata Clementina (Tweedale/eBible.org, via open-bibles) | open |
 | `wellcome` | Wellcome Collection — digitised printed books, OCR full text (pre-1800 cone) | open |
 | `wiktionary-grc` | Wiktionary Ancient Greek — kaikki.org machine-readable extract | attribution |
+| `wiktionary-grk-pro` | Wiktionary Proto-Hellenic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-la` | Wiktionary Latin — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 

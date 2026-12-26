@@ -1,0 +1,19 @@
+wiktionary-xmr:   # 02-sources row 826
+  adapter: Nabu::Adapters::WiktionaryXmr
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [egyptian]
+  wired: true   # first sync verified 2026-12-26
+                 # EXPECT 1 dictionary doc → 53 entries / 53 reflex rows
+                 # (28 etymon + 25 descendant), 0 glossless, 0
+                 # headwordless skips (dry parse 2026-12-26 of the xmr
+                 # split of the 2026-10-30 extraction). Upstream
+                 # advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Meroitic entries (lang_code xmr, stored xmr): the
+  # Meroitic words and names whose sense the field has established, with
+  # Egyptian and Demotic etymons. Beside it: Griffith's Meroitic
+  # inscriptions (meroitic-griffith). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

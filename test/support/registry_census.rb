@@ -62,12 +62,16 @@ module Nabu
     # Libyan, Venetian and Burmese texts — Quechua, K'iche', Kaqchikel,
     # Yucatec, Punic stages, Berber and Numidian, Venetian, the Burmese
     # bands, Guaraní, Nheengatu and the Língua Geral rungs: 505 → 516
-    # anchors, 241 → 252 stages, 74 → 75 varieties, 362 → 367 codemap).
+    # anchors, 241 → 252 stages, 74 → 75 varieties, 362 → 367 codemap; the
+    # 2026-12-26 twenty-fifth cut carried twelve reconstruction nodes for the
+    # Wiktionary proto shelves and the ladders of Portuguese, Aramaic, Mon,
+    # Odia, Tagalog, Dhivehi and Cherokee: 516 → 531 anchors, 252 → 274
+    # stages, 367 → 389 codemap).
     module RegistryCensus
-      ANCHORS = 516
-      STAGES = 252
+      ANCHORS = 531
+      STAGES = 274
       VARIETIES = 75
-      CODEMAP_ROWS = 367
+      CODEMAP_ROWS = 389
 
       # The one-line census rendering shared by status/list surfaces.
       LINE = [

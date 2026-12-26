@@ -39,9 +39,35 @@ module Nabu
     #
     # Taken: the manuscript (document = manuscript,
     # urn:nabu:rhyddiaith:<id>), its pages fetched one by one; passage =
-    # one manuscript line (…:<id>:<page>:<line>, a column letter on the
-    # page in two-column manuscripts: …:<id>:5ra:3), folio, column and
-    # line kept. The manuscript is the site's own grain: texts begin and
+    # one manuscript line, folio, column and line kept. Its URN follows
+    # how the site cites a line ("p79v:452:1" — page, column, line):
+    #
+    #   …:<id>:<page>:<line>           one column on the page (…:Pen16i:5r:3)
+    #   …:<id>:<page><letter>:<line>   two columns counted on each page, the
+    #                                  column as its letter (…:Pen20:12a:3)
+    #   …:<id>:<page>:<col>:<line>     columns numbered through the whole
+    #                                  book, as these manuscripts are cited
+    #                                  (the Red Book of Hergest by column):
+    #                                  the manuscript's own column number
+    #                                  (…:Pen4:79v:452:1, Culhwch ac Olwen)
+    #
+    # Which of the last two is read off the manuscript: a column number
+    # above PAGE_COLUMNS anywhere in it means running columns, and then
+    # every columned page of it takes the running form. Census of the held
+    # pages (2026-12-26): no page carries more than two columns; eight
+    # manuscripts run their columns — Jesus111 (to 1142), Pen4 (488), Pen5
+    # (372), Pen7 (241), Pen19 (676), NLW20143 (452), Phil8680 (191) and
+    # Crd3242 (columns 1–10 on pages 2–6 only); Pen20, Pen21, Pen35, Pen37
+    # and CCleoBv.iii count 1 and 2 on each page. A running column number
+    # can recur on two pages (Jesus111 heads 1,099 columns with 1,071
+    # numbers): the page stays in the URN, which keeps it unique.
+    # Upstream sometimes repeats a line id on one page (75 times on 52 of
+    # the 10,707 pages, in 24 manuscripts — a fortieth line tagged "l30",
+    # an eighth "l7"): the number stays upstream's, and each further
+    # occurrence of the id on the page carries it after a dot
+    # (…:Pen4:46r:181:30.2, annotation line_repeat 2) — never renumbered
+    # by position. The
+    # manuscript is the site's own grain: texts begin and
     # end inside pages (a text is "p69v :17" — page and line), so the
     # text grain is carried as the line's text_starts annotation and the
     # document's texts list. Rejected: texts.php (the same texts indexed
@@ -103,6 +129,14 @@ module Nabu
       LEDGER_FILE = ".rhyddiaith-crawl.json"
       URN_PREFIX = "urn:nabu:rhyddiaith:"
       LANGUAGE = "wlm"
+      # const: the most columns one page carries (census of the 10,707 held
+      # pages, 2026-12-26: two). A manuscript with a column number above it
+      # numbers its columns through the book.
+      PAGE_COLUMNS = 2
+      COLUMN_LETTERS = %w[a b].freeze
+      # Value errors raised while a manuscript is built: its ParseError.
+      VALUE_ERRORS = [ArgumentError, RangeError, TypeError, IndexError].freeze
+      NO_HOME = RhyddiaithParser::Home.new(title: nil, words: nil, pages: nil, texts: []).freeze
       TEXT_NATURE = "diplomatic transcription keyed by hand"
       # Manuscripts held from another edition of this same transcription:
       # skipped by rule, never crawled. Compared 2026-12-25 on page 5r: the
@@ -125,7 +159,6 @@ module Nabu
       OUTAGE_RUN = 3
       DENIED_STATUSES = [403, 404, 410].freeze
       RATE_LIMITED = 429
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
       PAGE_CRAWL = Nabu::PacedCrawl::Spec.new(
         name: "pages", ledger_file: LEDGER_FILE,
         classes: { denied: "denied", empty: "not-reading", timeout: "timeout-stuck" },
@@ -243,9 +276,7 @@ module Nabu
         listed(workdir).each do |manuscript|
           next if TWINS.key?(manuscript.id) || !complete?(workdir, manuscript.id, ledgered)
 
-          block.call(Nabu::DocumentRef.new(source_id: SLUG, id: "#{URN_PREFIX}#{manuscript.id}",
-                                           path: File.expand_path(home_path(workdir, manuscript.id)),
-                                           metadata: { "manuscript" => manuscript.id }))
+          block.call(ref_for(workdir, manuscript.id))
         end
       end
 
@@ -277,7 +308,9 @@ module Nabu
         workdir = File.dirname(document_ref.path, 3)
         manuscript = listed(workdir).find { |listed| listed.id == id } or
           raise ParseError, "#{SLUG}: #{id} is not in the held index"
-        home = RhyddiaithParser.home(read(document_ref.path))
+        # A load's ref always has its home page (discover); a wider sample's
+        # may not yet, and builds its pages all the same.
+        home = File.file?(document_ref.path) ? RhyddiaithParser.home(read(document_ref.path)) : NO_HOME
         tei = File.file?(tei_path(workdir, id)) ? RhyddiaithParser.tei_header(read(tei_path(workdir, id))) : {}
         labels = page_labels(workdir, id)
         pages = labels.filter_map do |label|
@@ -291,24 +324,66 @@ module Nabu
                .compact
         document = Nabu::Document.new(urn: document_ref.id, language: LANGUAGE, title: home.title || manuscript.label,
                                       canonical_path: document_ref.path, metadata: meta)
-        pages.flat_map(&:lines).each do |line|
-          document << passage(document, line) unless line.text.empty?
+        lines = pages.flat_map(&:lines)
+        running = self.class.running_columns?(lines)
+        seen = Hash.new(0)
+        lines.each do |line|
+          occurrence = seen[[line.page, line.column, line.number]] += 1
+          document << passage(document, line, running: running, occurrence: occurrence) unless line.text.empty?
         end
         raise ParseError, "#{document_ref.path}: no page carries a transcribed line" if document.empty?
 
         document
       rescue Nabu::ValidationError => e
         raise ParseError, "#{document_ref.path}: #{e.message}"
+      rescue *VALUE_ERRORS => e
+        # A value the page carries that this code cannot build into a
+        # passage is this manuscript's failure (quarantined by the loader),
+        # never the end of the load; the class is named for the fix.
+        raise ParseError, "#{document_ref.path}: #{e.class}: #{e.message}"
+      end
+
+      # Whether the manuscript numbers its columns through the whole book
+      # (any column above PAGE_COLUMNS) rather than on each page.
+      def self.running_columns?(lines) = lines.any? { |line| line.column > PAGE_COLUMNS }
+
+      # The wider sample's hook (PacedCrawl::Sample): the manuscripts that
+      # +fresh+ files (the pages a sample just stored) belong to, as refs
+      # the load would build — complete or not, so a sample builds their
+      # passages before the read, never only their lines.
+      def sample_refs(workdir, fresh)
+        root = File.expand_path(File.join(workdir, MSS_DIRNAME))
+        ids = fresh.filter_map { |path| File.expand_path(path).delete_prefix("#{root}/")[%r{\A([^/]+)/}, 1] }.uniq
+        listed(workdir).select { |manuscript| ids.include?(manuscript.id) && !TWINS.key?(manuscript.id) }
+                       .map { |manuscript| ref_for(workdir, manuscript.id) }
       end
 
       private
 
-      def passage(document, line)
-        column = line.column.zero? ? "" : ("a".ord + line.column - 1).chr
+      def ref_for(workdir, id)
+        Nabu::DocumentRef.new(source_id: SLUG, id: "#{URN_PREFIX}#{id}", path: File.expand_path(home_path(workdir, id)),
+                              metadata: { "manuscript" => id })
+      end
+
+      # A line's place: the page alone in a one-column manuscript (5r:3);
+      # the page and the column's letter where columns count on each page
+      # (5ra:3); the page and the manuscript's own column number where
+      # columns run through the book, as the site cites it ("p79v:452:1"
+      # → 79v:452:1).
+      # A line id the page repeats (+occurrence+ above 1) keeps upstream's
+      # number with its occurrence after a dot (…:12v:20.2).
+      def passage(document, line, running:, occurrence: 1)
+        place = if line.column.zero? then line.page
+                elsif running then "#{line.page}:#{line.column}"
+                else "#{line.page}#{COLUMN_LETTERS.fetch(line.column - 1)}"
+                end
+        repeat = occurrence > 1 ? occurrence : nil
         annotations = { "page" => line.page, "column" => (line.column.zero? ? nil : line.column),
-                        "line" => line.number, "text_starts" => (line.starts.empty? ? nil : line.starts),
+                        "line" => line.number, "line_repeat" => repeat,
+                        "text_starts" => (line.starts.empty? ? nil : line.starts),
                         "sic" => (line.sic.empty? ? nil : line.sic) }.compact
-        Nabu::Passage.new(urn: "#{document.urn}:#{line.page}#{column}:#{line.number}", language: LANGUAGE,
+        number = repeat ? "#{line.number}.#{repeat}" : line.number.to_s
+        Nabu::Passage.new(urn: "#{document.urn}:#{place}:#{number}", language: LANGUAGE,
                           text: line.text, sequence: document.size, annotations: annotations)
       end
 
@@ -415,9 +490,7 @@ module Nabu
         store!(target, body)
         outcome(:ok, response)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       # Where a body of the expected shape lands, or nil (the wrong shape).

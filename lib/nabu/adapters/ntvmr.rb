@@ -204,7 +204,6 @@ module Nabu
       LEDGER_CLASSES = TRANSCRIPT_CRAWL.class_names.freeze
       DENIED_STATUSES = [403, 404, 410].freeze
       SERVER_ERRORS = (500..599).to_a.freeze
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
 
       # The GA manuscripts: five-digit docIDs 1xxxx–4xxxx (see the header).
       GA_DOC_ID = /\A[1-4]\d{4}\z/
@@ -530,9 +529,7 @@ module Nabu
         store!(transcript_path(workdir, id), body) if status == :ok
         outcome(status, response, ledger_class: ledger_class)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       def halt(response)

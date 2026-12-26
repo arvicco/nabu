@@ -34,6 +34,19 @@ module Nabu
     # the latter), tfa-sii's sii-corpus/ (the OCR'd printed SII volumes
     # 1–4 as non-TEI <doc> files, NOT editions) and its HTML renderings.
     #
+    # == The per-volume folders (upstream move, 2026-12)
+    #
+    # tfa-sii moved its 176 root editions into one folder per printed
+    # volume (SII01_adapted/ … SII41_adapted/; 177 editions at ee606113,
+    # one of them new). The cone takes /*_adapted/DHARMA_*.xml beside the
+    # root, and discovery reads the same two levels. A moved file is the
+    # SAME document: the urn is the file stem, never the folder, and the
+    # repo (metadata "repo"/"corpus") is the folder's parent. A held clone
+    # that atticked the files under the old root-only cone widens on its
+    # next pull (GitFetch#widen_sparse_cone!), the files materialize live,
+    # and Adapter#discover_with_attic's live-wins rule supersedes the attic
+    # copies — no duplicate, the retired flag clears.
+    #
     # == Out of the roster (live enumeration 2026-10-11)
     #
     # tfa-accalpuram (an empty texts/xml scaffold), tfa-pondicherry and
@@ -135,7 +148,10 @@ module Nabu
         tfa-uttiramerur-epigraphy
       ].freeze
 
-      SPARSE = ["/DHARMA_*.xml", "/README.md", "/LICENCE.txt"].freeze
+      SPARSE = ["/DHARMA_*.xml", "/*_adapted/DHARMA_*.xml", "/README.md", "/LICENCE.txt"].freeze
+
+      # Upstream's per-volume edition folders inside a repo (class note).
+      ADAPTED_DIR = /_adapted\z/
 
       LANGUAGES = %w[tam-Latn san-Latn pra-Latn tel-Latn pli-Latn fra-Latn].freeze
       ALIASES = { "tam" => "tam-Latn" }.freeze
@@ -223,7 +239,7 @@ module Nabu
         super do |ref|
           yield Nabu::DocumentRef.new(
             source_id: ref.source_id, id: ref.id, path: ref.path,
-            metadata: ref.metadata.merge("repo" => File.basename(File.dirname(ref.path)))
+            metadata: ref.metadata.merge("repo" => repo_of(ref.path))
           )
         end
       end
@@ -260,11 +276,13 @@ module Nabu
 
       def repo_url_for(repo) = "#{ORG_URL}/#{repo}"
 
+      def sparse = SPARSE
+
       def git_pulls(workdir, progress)
         repos.to_h do |repo|
           [repo, Nabu::GitFetch.new(
             repo_url: repo_url_for(repo), dir: File.join(workdir, repo),
-            attic_dir: File.join(workdir, ATTIC_DIRNAME, repo), progress: progress, sparse: SPARSE
+            attic_dir: File.join(workdir, ATTIC_DIRNAME, repo), progress: progress, sparse: sparse
           )]
         end
       end
@@ -276,7 +294,17 @@ module Nabu
       end
 
       def xml_paths(workdir)
-        repos.flat_map { |repo| Dir.glob(File.join(workdir, repo, "*.xml")) }.sort
+        repos.flat_map do |repo|
+          Dir.glob(File.join(workdir, repo, "*.xml")) + Dir.glob(File.join(workdir, repo, "*_adapted", "*.xml"))
+        end.sort
+      end
+
+      # The repo an edition belongs to: its folder, or the folder above a
+      # per-volume *_adapted/ folder (class note).
+      def repo_of(path)
+        dir = File.dirname(path)
+        dir = File.dirname(dir) if File.basename(dir).match?(ADAPTED_DIR)
+        File.basename(dir)
       end
 
       def edition_file?(path)
@@ -297,7 +325,7 @@ module Nabu
         doc.remove_namespaces!
         title = doc.at_xpath("//teiHeader//titleStmt/title")&.text.to_s.gsub(/\s+/, " ")
         {
-          "corpus" => File.basename(File.dirname(path)),
+          "corpus" => repo_of(path),
           "editors" => editors(doc),
           "script_rendition" => doc.at_xpath('//body//div[@type="edition"]/@rendition')&.value,
           "revision_status" => doc.at_xpath("//revisionDesc/change[@status][1]/@status")&.value,

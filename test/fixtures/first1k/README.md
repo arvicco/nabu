@@ -100,3 +100,17 @@ upstream commit `03776b39f4047c5cff06f5296fae4b2bae4b08fb`):
 | `tlg2959/tlg002/tlg2959.tlg002.opp-ger1.xml` | 28,202 | Bonwetsch's German Methodius, `div[@type="edition"]` (the edition-typed fallback) → language `deu` |
 | `tlg0643/__cts__.xml`, `tlg0643/opp002/__cts__.xml` | 173 / 875 | Anonymus Londinensis metadata |
 | `tlg0643/opp002/tlg0643.opp002.1st1K-lat1.xml` | 6,512 | Diels' Latin epimetrum, `div[@type="commentary"]` — apparatus, skipped at discover and censused |
+
+## Edition-coverage sample (`versions/`)
+
+Under `versions/` so the main discover is untouched; cut 2026-12-26 from
+the local canonical snapshot (`canonical/first1k-greek/`), teiHeader and
+`__cts__.xml` whole, the body reduced by removing divs only. It exercises
+the reader family's edition rule (`Perseus#kept_editions`): a lower
+edition whose labels are all new but whose text is the text already held
+does not load.
+
+- `versions/greekLit/data/tlg0086/tlg001/` — Aristotle, Analytics.
+  `1st1K-grc2` (Ross, 1964) cites the two works as books `1` and `2`;
+  `1st1K-grc1` (Bekker, 1837) as `priora` and `posteriora`. Kept: grc2
+  book 1, grc1 book priora, each to its first part and first chapter.

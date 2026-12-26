@@ -75,7 +75,7 @@ module Adapters
         when :empty then { status: 404, body: fixture("responses", "no-text-404.html") }
         when :timeout then raise Net::ReadTimeout
         when :unserved then { status: 500, body: "" }
-        when :fatal then raise Errno::ECONNRESET
+        when :fatal then raise OpenSSL::SSL::SSLError, PacedCrawlDroppedWireLaw::PCD_CERT
         end
       end
       stub_request(:get, RECORD).to_return(status: 200, body: fixture("records", "6100348.xml"))

@@ -187,7 +187,7 @@ module Adapters
         when :empty then { status: 200, body: '<div id="manuscript_box_translit"><div id="manuscript_viewer"/></div>' }
         when :timeout then raise Net::ReadTimeout
         when :unserved then { status: 500, body: "server error" }
-        when :fatal then raise Errno::ECONNRESET
+        when :fatal then raise OpenSSL::SSL::SSLError, PacedCrawlDroppedWireLaw::PCD_CERT
         end
       end
       FileUtils.mkdir_p(File.join(dir, "map"))

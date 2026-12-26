@@ -342,7 +342,9 @@ class TrickleTest < Minitest::Test
                  "transport error for https://x/1: Connection reset by peer",
                  "transport error for https://x/1: execution expired",
                  "transport error for https://x/1: Failed to open TCP connection to x:443 (Connection refused)",
-                 "transport error for https://x/1: end of file reached"]
+                 "transport error for https://x/1: end of file reached",
+                 "transport error for https://x/1: SSL_read: unexpected eof while reading",
+                 "transport error for https://x/1: stream closed in another thread"]
     fatal = ["HTTP 429 for https://x/1", "HTTP 404 for https://x/1", "HTTP 403 for https://x/1",
              "unreadable census: bad tsv"]
     transient.each { |message| assert T.transient?(Nabu::FetchError.new(message)), message }

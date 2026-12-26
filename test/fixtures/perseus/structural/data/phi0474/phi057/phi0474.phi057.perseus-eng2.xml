@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://epidoc.stoa.org/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader xml:lang="eng">
+    <fileDesc>
+      <titleStmt>
+        <title>Letters to Atticus</title>
+        <author>M. Tullius Cicero</author>
+        <editor role="translator">Evelyn Shuckburgh</editor>
+        <sponsor>Perseus Project, Tufts University</sponsor>
+        <principal>Gregory Crane</principal>
+        <respStmt>
+          <resp>Prepared under the supervision of</resp>
+          <name>Bridget Almas</name>
+          <name>Lisa Cerrato</name>
+          <name>William Merrill</name>
+          <name>David Mimno</name>
+          <name>Rashmi Singhal</name>
+          <name>David Smith</name>
+        </respStmt>
+        <funder n="org:NEH">The National Endowment for the Humanities</funder>
+      </titleStmt>
+      
+      <publicationStmt>
+        <publisher>Trustees of Tufts University</publisher>
+        <pubPlace>Medford, MA</pubPlace>
+        <authority>Perseus Project</authority>
+        <date type="release" when="2000-03-17" cert="medium">Perseus 2.5</date>
+        <idno type="filename">phi0474.phi057.perseus-eng2.xml</idno>
+        <availability>
+          <licence target="https://creativecommons.org/licenses/by-sa/4.0/">Available under a Creative Commons Attribution-ShareAlike 4.0 International License</licence>
+        </availability>
+      </publicationStmt>
+
+      <sourceDesc>
+        <biblStruct>
+          <monogr>
+            <author>Cicero</author>
+            <title>The Letters of Cicero</title>
+            <editor role="translator">Evelyn S. Shuckburgh</editor>
+            <imprint>
+              <pubPlace>London</pubPlace>
+              <publisher>George Bell and Sons</publisher>
+              <date>1908-1909</date>
+            </imprint>
+          <biblScope unit="volume">1-4</biblScope>
+          </monogr>
+    <ref target="https://archive.org/details/cu31924012541433/page/2/mode/2up">Internet Archive, volume I incomplete</ref>
+     <ref target="https://archive.org/details/lettersofcicero01ciceiala/lettersofcicero01ciceiala/page/n51/mode/2up">Internet Archive, volume I (1920), alternate scan</ref>
+          <ref target="https://archive.org/details/cu31924012541441/page/n23/mode/2up">Internet Archive, volume II</ref>
+          <ref target="https://archive.org/details/cu31924012541458/page/n31/mode/2up">Internet Archive, volume III</ref>
+          <ref target="https://archive.org/details/cu31924012541466/page/n51/mode/2up">Internet Archive, volume IV</ref>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+
+    <encodingDesc>
+      <editorialDecl>
+        <p>The initial s in letter identifiers stands for Shuckburgh. In the main sequence, the digits give Shuckburgh’s letter number, so s12 identifies letter XII. In the appendices, the identifier includes the volume, appendix letter, and letter number within that appendix. For example, sa1c1 identifies volume I, appendix C, letter I.</p>
+        <p>No sections were originally added. Epigraphs have been converted to notes.</p>
+      </editorialDecl>
+      
+      <refsDecl n="CTS">
+        <cRefPattern n="letter" matchPattern="([0-9]+_[0-9]+[a-z]?(_[0-9]+(_[0-9]+)?)?)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div[@type='translation']/tei:div[@type='textpart'][@subtype='letter'][@n='$1'])">
+          <p>This pointer pattern extracts letter.</p>
+        </cRefPattern>
+      </refsDecl>
+      
+      <refsDecl n="TEI.2">
+        <refState unit="letter"/>
+      </refsDecl>
+      
+      <refsDecl xml:id="CTS">
+        <citeStructure match="/TEI/text/body" use="@xml:base">
+         <citeStructure unit="letter" delim=":" match="div[@type='translation']/div[@type='textpart'][@subtype='letter']" use="@n"/>
+        </citeStructure>
+      </refsDecl>
+    </encodingDesc>
+    
+    <profileDesc>
+      <langUsage>
+        <language ident="eng">English</language>
+        <language ident="lat">Latin</language>
+        <language ident="grc">Ancient Greek</language>
+        <language ident="fre">French</language>
+        <language ident="ger">German</language>
+        <language ident="ita">Italian</language>
+      </langUsage>
+    </profileDesc>
+
+    <revisionDesc>
+      <change when="2026-12-16" who="Lisa Cerrato">Revised the TEI header and citation declarations, standardized letter identifiers, and added links to the corresponding Latin passages. Converted Greek to Unicode, corrected named-entity and quotation markup, and revised paragraph indentation, footnotes, and volume-specific page breaks. Corrected OCR errors, punctuation, and spacing.</change>
+      <change when="2026-08-26" who="Charles Pletcher">Add citeStructure refsDecl</change>
+      <change when="2014-08-01" who="Stella Dee">edited markup</change>
+      <change when="2014-07" who="Stella Dee">split composite file and converted to unicode</change>
+      <change when="2013-09-13" who="balmas01">reverting texts back to pre_cts_reorg tagged version</change>
+      <change when="2012-01-05" who="lcerrato">fixed A IV 10 where much of the letter had been put into a footnote</change>
+      <change when="2010-07-09" who="rsingh04">fixed CVS log keyword</change>
+      <change when="2009-10-09" who="rsingh04">more reorganizing of texts module by collection</change>
+      <change when="2009-09-22" who="rsingh04">fixed references to Cic. Ver.</change>
+      <change when="2009-09-18" who="lcerrato">renumbered letters which were marked as errata in print version intro pages (we had duplicates so certain letters were not visible)</change>
+      <change when="2009-07-02" who="lcerrato">fixed references to Aristot. Pol. up through book 4</change>
+      <change when="2009-06-24" who="student">fixed Ter. Hec. and Ph. references - zr</change>
+      <change when="2009-06-24" who="student">fixed Ter. Hau. references - zr</change>
+      <change when="2009-06-24" who="student">fixed Ter. Eu. references - zr</change>
+      <change when="2009-06-24" who="student">fixed Ter. An. references - zr</change>
+      <change when="2009-06-23" who="student">fixed Ter. Ad. references - zr</change>
+      <change when="2009-06-23" who="student">fixed Pl. Trin. references - zr</change>
+      <change when="2009-06-22" who="student">fixed Pl. Ps. references - zr</change>
+      <change when="2009-06-03" who="lcerrato">fixed bad bibls</change>
+      <change when="2009-05-19" who="lcerrato">fixed bad bibls</change>
+      <change when="2008-05-09" who="lcerrato">fixed some table cells</change>
+      <change when="2008-05-08" who="lcerrato">added table found in front of volume 4</change>
+      <change when="2008-05-01" who="rsingh04">changed text=Q. Cic. Pet. back to text=Pet.</change>
+      <change when="2008-05-01" who="rsingh04">moved head tags at the beginning of each year to a margin note tag</change>
+      <change when="2008-05-01" who="lcerrato">added info on the source of the text, and corrected OCLC number</change>
+      <change when="2008-05-01" who="rsingh04">fixed chunking schemes</change>
+      <change when="2008-04-30" who="lcerrato">fixed conflicts with some letter names which were causing the letters not to appear</change>
+      <change when="2008-04-30" who="rsingh04">removed bad chunking schemes and updated others. moved all of the intros before a year or appendix into an epigraph before the first letter in that year/appendix</change>
+      <change when="2008-04-29" who="rsingh04">structural fixes so that it actually chunks and displays the texts. have not yet fixed collisions (where multiple chunks have the same type and value). have not yet tidied up what is displayed either. need to work on getting the translations to map with the latin version</change>
+      <change when="2006-05-05" who="packel">fixed date tags</change>
+      <change when="2006-02-10" who="packel">places/dates now actually tagged</change>
+      <change when="2005-10-18" who="lcerrato">fixed typo fam. 11.28 "not" missing per Latin and user report</change>
+      <change when="2005-08-01" who="packel">removed stray item tags</change>
+      <change when="2005-07-25" who="packel">Converted to XML</change>
+      <change when="2005-03-30" who="mimno">P4 version</change>
+      <change when="2004-05-24" who="amahoney">fix some broken dates, digits outside tags</change>
+      <change when="2002-06-10" who="amahoney">mark refrences to Plautus</change>
+      <change when="2001-02-05" who="gcrane">typo</change>
+      <change when="2000-09-25" who="amahoney">fix date values (negative for BC, add values where omitted)</change>
+      <change when="2000-09-13" who="gcrane">typo</change>
+      <change when="2000-03-05" who="dasmith">Allow proper chunking of introductions. Broke introductions of vols. 3 and 4 into sections.</change>
+      <change when="2000-03-04" who="dasmith">Added separate funder entity to TEI header.</change>
+      <change when="2000-03-01" who="dasmith">Fixed typo in MILESTONE tag name.</change>
+      <change when="2000-03-01" who="dasmith">Added volume milestones. Took volume numbers out of PBs. Removed repeated "Cicero's Letters" headers.</change>
+      <change when="2000-02-25" who="dasmith">Not entirely satisfied, but decided just to chunk on parts for front matter.</change>
+      <change when="2000-02-22" who="amahoney">fix some broken bibl refs</change>
+      <change when="2000-01-31" who="dasmith">Tweaks to refsDecl to get chunking right.</change>
+      <change when="1999-08-11" who="dasmith">Normalized appendix names.</change>
+      <change when="1999-08-09" who="dasmith">Combined into single file.</change>
+    </revisionDesc>
+  </teiHeader>
+  
+  <text xml:lang="eng">
+    <body xml:base="urn:cts:latinLit:phi0474.phi057.perseus-eng2">
+      <div type="translation" n="urn:cts:latinLit:phi0474.phi057.perseus-eng2" xml:lang="eng">
+      <div type="textpart" subtype="letter" n="1_5" xml:id="s1" xml:base="urn:cts:latinLit:phi0474.phi057.perseus-eng2" corresp="urn:cts:latinLit:phi0474.phi057.perseus-lat2:1.5">
+        <note place="inline" type="epigraph" resp="editor">
+         <p><label type="marginalia"><date when="-0068">B.C. 68</date>. Coss., L. Caecilius Metellus, Q. Marcius Rex.</label> This opening of the correspondence finds <persName>Cicero</persName>, now in his thirty-ninth year, in the midst of his official career. He had already been quaestor (<date when="-0075">B.C. 75</date>) and aedile (<date when="-0069">B.C. 69</date>), and was looking forward to his election to the praetorship in the next year (<date when="-0067">B.C. 67</date>). He had already risen almost to the highest place in his profession as advocate, and had partly delivered, partly published his great indictment of Verres only a year ago. He is married to Terentia (<date when="-0080">B.C. 80</date>), and has one daughter, Tullia or Tulliola, born on August 5, probably the next year (<date when="-0079">B.C. 79</date>). His intimacy with T. Pomponius Atticus (three years his senior), perhaps begun at school, had lasted at least eleven years, from the time when he met him at <placeName key="tgn,7001393">Athens</placeName> (<date when="-0079">B.C. 79</date>), and with him had been initiated in the Eleusinian mysteries (de Leg. 2.). There too they had both seen much of the writer’s cousin <persName>Lucius</persName>, whose death he deplores in this letter (<bibl n="Cic. Fin. 5.1">de Fin. 5.1</bibl>). Atticus had lived abroad in <placeName key="tgn,7001393">Athens</placeName> and <placeName key="tgn,7030330">Epirus</placeName>, with occasional visits home from <date when="-0088">B.C. 88</date> to <date when="-0065">B.C. 65</date>, in which latter year he seems to have returned for a more lengthened stay (<bibl n="Nep. Att. 4">Nep. Att. 4</bibl>). The two friends have already corresponded frequently, but this is the first letter preserved. <pb n="V1_1"/> </p>
+        </note>
+        <head rend="align(center)">I (A I, 5)</head>
+        <label type="opener" rend="align(center)">
+          <seg type="salute">TO ATTICUS (AT ATHENS)</seg>
+          <seg type="dateline">
+            <placeName key="perseus,Rome">ROME</placeName>
+          </seg>
+        </label>
+        <p>We are such intimate friends that more than almost anyone else you can appreciate the grief as well as the actual public and private loss that the death of my cousin Lucius is to me. There is absolutely no gratification which any human being can receive from the kindly character of another that I have not been accustomed to receive from him. I am sure, therefore, that you will share my grief. For, in the first place, whatever affects me affects you; and in the second place, you have yourself lost in him a friend and connexion of the highest character and most obliging <pb n="V1_2"/> disposition, who was attached to you from personal inclination, as well as from my conversation.</p>
+<p rend="align(indent)">As to what you say in your letter about your sister,<note resp="editor"> <persName>Pomponia</persName>, married to Cicero’s younger brother Quintus. We shall frequently hear of this unfortunate marriage. Quintus was four years younger than his brother, who had apparently arranged the match, and felt therefore perhaps somewhat responsible for the result (<bibl n="Nep. Att. 5">Nep. Att. 5</bibl>). </note> she will herself bear me witness what pains I have taken that my brother Quintus should show her proper affection. Thinking him somewhat inclined to be angry with her, I wrote to him in such a way as I thought would not hurt his feelings as a brother, while giving him some good advice as my junior, and remonstrating with him as being in the wrong. The result is that, from frequent letters since received from him, I feel confident that everything is as it ought and as we should wish it to be.</p>
+<p rend="align(indent)">As to the frequency of my letters you have no ground for your complaint. The fact is our good sister Pomponia never informed me of there being a courier ready to take a letter. Farthermore, I never chanced to know of anyone going to <placeName key="tgn,7030330">Epirus</placeName>,<note resp="editor"> <persName>Atticus</persName> had estates and a villa near <foreign xml:lang="lat">Buthrotum</foreign> in <placeName key="tgn,7030330">Epirus</placeName>,—<placeName key="tgn,7010736">Butrinto</placeName> in <placeName key="tgn,7006417">Albania</placeName>, opposite <placeName key="tgn,7010886">Corfu</placeName>. </note> and I was not till recently informed of your being at <placeName key="perseus,Athens">Athens</placeName>.</p>
+<p rend="align(indent)">Again, as to the business of Acutilius which you had left in my hands. I had settled it on my first visit to <placeName key="perseus,Rome">Rome</placeName> after your departure. But it turned out that, in the first place, there was no urgency in the matter, and, in the second place, as I felt confidence in your judgment, I preferred that Peducaeus<note resp="editor">This is probably Sext. Peducaeus the younger, an intimate friend of <persName>Atticus</persName> (<bibl n="Nep. Att. 21">Nep. Att. 21</bibl>); his father had been praetor in <placeName key="tgn,7003122">Sicily</placeName> when Cicero was quaestor (<date when="-0076">B.C. 76</date>-<date when="-0075">B.C. 75</date>), the son was afterwards a partisan of Caesar in the Civil War, governor of <foreign xml:lang="lat">Sardinia</foreign>, <date when="-0048">B.C. 48</date>, and propraetor in <placeName key="tgn,6002556">Spain</placeName>, <date when="-0039">B.C. 39</date>. </note> rather than myself should advise you by letter on the subject. For having submitted my ears to Acutilius for several days (and I think you know his style), I should scarcely have regarded it as a hardship to write you a letter describing his grumblings after patiently enduring the bore (and it was rather a bore, I can tell you) of hearing them. Moreover, though you find fault with me, allow me to observe that I have had only one letter from <pb n="V1_3"/> you, though you had greater leisure for writing, and more opportunity of sending letters.</p>
+<p rend="align(indent)">As to what you say in your letter, <q rend="double">Even if anyone is inclined to be offended with you, I ought to bring him to a better mind</q>—I understand to what you allude, and I have not neglected the matter. But the truth is that the extent of his displeasure is something surprising. However, I have not omitted to say anything there was to say in your behalf: but on what points I am to hold out your wishes, I consider, ought to be my guide. If you will write me word distinctly what they are, you will find that I have had no desire to be more exacting, and in the future shall be no more yielding, than you wish.<note resp="editor">The person alluded to is L. Lucceius, of whom we shall hear again. See Letters V, VII, VIII, CVIII. What his quarrel with <persName>Atticus</persName> was about, we do not know. </note></p>
+<p rend="align(indent)">As to the business of Tadius. He tells me that you have written him word that there was no need of farther trouble, since the property is secured by prescription. I am surprised that you do not know that in the case of a statutory wardship of an unmarried girl prescription cannot be pleaded.<note resp="editor">Prescriptive right to property was acquired by possession (<foreign xml:lang="lat">usus</foreign>) of two years. But no such right could be acquired to the property of a girl under guardianship (<bibl n="Cic. Flac. 84">pro Flacco, § 84</bibl>). </note></p>
+<p rend="align(indent)">I am glad you like your purchase in <placeName key="tgn,7030330">Epirus</placeName>. What I commissioned you to get for me, and anything you see suitable to my Tusculan villa, I should be glad if you will, as you say in your letter, procure for me, only don’t put yourself to any inconvenience. The truth is, there is no other place that gives me complete rest after all my worries and hard work.</p>
+<p rend="align(indent)">I am expecting my brother Quintus every day. Terentia has a severe attack of rheumatism. She is devoted to you, to your sister, and your mother, and adds her kindest regards in a postscript. So does my pet Tulliola. Love me, and be assured that I love you as a brother. <pb n="V1_4"/> </p>
+      </div>
+      <div type="textpart" subtype="letter" n="1_6" xml:id="s2" xml:base="urn:cts:latinLit:phi0474.phi057.perseus-eng2" corresp="urn:cts:latinLit:phi0474.phi057.perseus-lat2:1.6">
+        <head rend="align(center)">II (A I, 6)</head>
+
+        <label type="opener" rend="align(center)">
+          <seg type="salute">TO ATTICUS (AT ATHENS)</seg>
+          <seg type="dateline"><placeName key="perseus,Rome">ROME</placeName>, DECEMBER</seg>
+        </label>
+        <p>I won¹t give you any excuse hereafter for accusing me of neglecting to write. It is you that must take care that with all your leisure you keep up with me. </p>
+<p rend="align(indent)">Rabirius’s house at <placeName key="tgn,7004474">Naples</placeName>,<note resp="editor">C. Rabirius, whom Cicero defended in <date when="-0063">B.C. 63</date>, when prosecuted by Caesar for his share in the murder of Saturninus (<date when="-0100">B.C. 100</date>). He lived, we know, in <foreign xml:lang="lat">Campania</foreign>, for his neighbours came to give evidence in his favour at the trial. </note> for the improvement of which you have designs drawn out and completed in imagination, has been bought by M. Fonteius<note resp="editor">M. Fonteius made a fortune in the province of <placeName key="tgn,7030317">Gaul</placeName> beyond the <placeName key="tgn,2066659">Alps</placeName>, of which he was propraetor, <date when="-0077">B.C. 77</date>-<date when="-0074">B.C. 74</date>. In <date when="-0069">B.C. 69</date> he had been accused of malversation, and defended by <persName>Cicero</persName>. After his acquittal he seems to be buying a seaside residence in <foreign xml:lang="lat">Campania</foreign>, as so many of the men of fashion did. </note> for 130,000 sesterces. I wished you to know this in case you were still hankering after it.</p>
+<p rend="align(indent)">We may be quite satisfied, I think, with my brother’s feelings towards Pomponia He is with her at present in his villa at Arpinum, and has Decimus Turanius with him, who is great in <foreign xml:lang="fre">belles lettres</foreign>.</p>
+<p rend="align(indent)">The date of my father’s death was the 28th of November.</p>
+<p rend="align(indent)">That is about all my news. If you light on any articles of <foreign xml:lang="ita">vertu</foreign> suitable for a gymnasium, which would look well in the place you know of;<note resp="editor">Cicero’s <q rend="double">gymnasium</q> was some arrangement of buildings and plantations more or less on the model of the Greek <foreign xml:lang="lat">gymnasia</foreign>, at his Tusculan villa. </note> please don’t let them slip. I am so delighted with my Tusculan villa that I never feel really happy till I get there. Let me know exactly what you are doing and intending to do about everything. <pb n="V1_5"/> </p>
+      </div>
+      </div>
+    </body>
+  </text>
+</TEI>
