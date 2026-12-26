@@ -1060,8 +1060,8 @@ reader-side twin of §9 and adds no engine of its own.
   read). The keyword and "Read" open the passage in the read screen,
   centred in its window. "Save these lines" builds a tab-separated file of
   the shown lines in the page (a Blob download; the server writes
-  nothing). Each line carries a language-and-date label from the row's
-  `date` (nabu_search's hit shape: span, basis, century).
+  nothing). Each line carries the label strip (`labelStrip`) from the row's label
+  fields — the search hit's: date, names, family, lect, kind, place.
 - **Every text and entry is labelled.** One component, `labelStrip(record)`
   in `app.js`, draws the same strip on the search hit, the head of the read
   screen, the other copies of a work, a document's head, both sides of the

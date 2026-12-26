@@ -168,9 +168,12 @@ module Nabu
 
         shown = page.rows.drop(offset).first(limit)
         sources = sources_by_urn(catalog, shown.map(&:urn))
-        dates = hit_dates(catalog, shown.map(&:urn))
+        # The lines' label facts in one keyed read set (the search hit's
+        # labels: date, names, family, lect, kind, place).
+        labels = record_labels(catalog)
+        facts = labels.passages(shown.map(&:urn))
         payload = { width: width, total: page.total, total_bounded: page.bounded,
-                    rows: shown.map { |row| concord_row_payload(row, sources, dates) },
+                    rows: shown.map { |row| concord_row_payload(row, sources, labels, facts) },
                     note: concord_note(page, shown, limit, offset),
                     counts: concord_counts(page) }
         payload[:offset] = offset if offset.positive?
@@ -233,12 +236,13 @@ module Nabu
       # fields ride on every row, per contract. tier (P26-4): present only on
       # NON-gold lemma-mode rows — the lemma-hit mirror (silver labeled, gold
       # and text-mode rows unlabeled as ever).
-      def concord_row_payload(row, sources, dates = {})
+      def concord_row_payload(row, sources, labels = nil, facts = {})
+        fact = facts.fetch(row.urn, {})
         payload = { urn: row.urn, language: row.language, license_class: row.license_class,
                     source: sources[row.urn], left: row.left, keyword: row.keyword, right: row.right,
-                    date: dates.fetch(row.urn) { { span: nil, basis: nil, century: nil } } }
+                    date: fact[:date] || { span: nil, basis: nil, century: nil } }
         payload[:tier] = row.tier if row.tier && row.tier != "gold"
-        payload
+        labels ? payload.merge(hit_label_fields(labels, row.language, fact)) : payload
       end
     end
   end

@@ -104,7 +104,6 @@ dl.codes dd { margin: 0; }
   text-decoration: none; }
 .kwic .key a:hover { text-decoration: underline; }
 .kwic .kwic-meta { font-size: .78em; color: var(--mute); padding-left: 12px; }
-.kwic-label { background: var(--chip); border-radius: 4px; padding: 0 6px; color: var(--fg); }
 .kwic-paging { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
 @media (max-width: 760px) {
   .kwic { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
