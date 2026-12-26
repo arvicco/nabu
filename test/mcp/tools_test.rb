@@ -3635,6 +3635,35 @@ module MCP
       assert_equal true, hlaibaz.fetch("edge_borrowed"), "the loan edge says so in the payload"
     end
 
+    # The descent record beside the entries (the Descent screen's): the
+    # walked line up to the root, each edge with the relation its source
+    # states and that source; the loan of *hlaibaz into Proto-Slavic is a
+    # borrowed edge, not an inherited one. Additive: entries keep their keys,
+    # and gain their own stated etymology and the cognate rows' loan flag.
+    def test_etym_carries_the_descent_tree_with_stated_relations
+      seed_recon_shelf
+      rebuild!
+      body = payload(call("nabu_etym", { "lemma" => "хлѣбъ" }))
+      tree = body.fetch("descent")
+      nodes = tree.fetch("nodes").to_h { |n| [n.fetch("id"), n] }
+      walked = tree.fetch("walked").map { |id| nodes.fetch(id).fetch("form") }
+      assert_equal "хлѣбъ", walked.last
+      assert_includes walked, "*hlaibaz"
+      assert_equal tree.fetch("root"), tree.fetch("walked").first
+      loan = tree.fetch("edges").find do |e|
+        nodes[e["from"]]&.fetch("form") == "*hlaibaz" && nodes[e["to"]]&.fetch("form") == "*xlěbъ"
+      end
+      refute_nil loan
+      assert_equal "borrowed", loan.fetch("relation")
+      assert_equal "attribution", loan.dig("stated_by", "license_class")
+      hlaibaz = body.fetch("entries").flat_map { |e| [e, *e.fetch("ancestors")] }
+                                     .find { |e| e.fetch("headword") == "*hlaibaz" }
+      assert(hlaibaz.fetch("cognates").any? { |c| c["borrowed"] == true }, "a marked loan row says so")
+      suka = payload(call("nabu_etym", { "lemma" => "*suka" })).fetch("entries").first
+      assert_equal %w[inherited ine-bsl-pro *śaukāˀ],
+                   suka.fetch("etymons").first.values_at("relation", "language", "word")
+    end
+
     def test_etym_needs_a_lemma
       assert_raises(Nabu::MCP::Tools::InvalidArguments) { call("nabu_etym", {}) }
     end

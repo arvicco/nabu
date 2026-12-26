@@ -294,6 +294,26 @@ module Query
       assert(results.all? { |r| r.headword.start_with?("*") })
     end
 
+    # A starred form typed WITH its hyphen answers the root that is spelled
+    # so first: *kalb- is Proto-Semitic "dog", before the Proto-West
+    # Germanic *kalb "calf" the stripped variant also reaches.
+    def test_the_form_as_typed_outranks_its_hyphen_variant
+      sem = add_proto_entry(slug: "wiktionary-sem-pro", language: "sem-pro", headword: "kalb-", gloss: "dog")
+      add_proto_entry(slug: "wiktionary-gmw-pro", language: "gmw-pro", headword: "kalb", gloss: "calf")
+      assert_equal sem, etym("*kalb-").first.urn
+      assert_equal "gmw-pro", etym("*kalb").first.language, "the bare form keeps its own exact match first"
+    end
+
+    def add_proto_entry(slug:, language:, headword:, gloss:)
+      dictionary = @catalog[:dictionaries].where(slug: slug).get(:id) ||
+                   @catalog[:dictionaries].insert(source_id: @recon.id, slug: slug, title: slug, language: language)
+      urn = "urn:nabu:dict:#{slug}:#{headword}:test"
+      @catalog[:dictionary_entries].insert(dictionary_id: dictionary, urn: urn, entry_id: "#{headword}:test",
+                                           key_raw: headword, headword: headword, headword_folded: headword,
+                                           gloss: gloss, body: gloss, content_sha256: "x")
+      urn
+    end
+
     # -- bare-form fallback: the proto form typed directly (P14-10) --------------------
 
     def test_bare_proto_form_falls_back_to_headword_lookup_when_the_reflex_path_misses

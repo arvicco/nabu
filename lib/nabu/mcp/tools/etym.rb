@@ -26,7 +26,18 @@ module Nabu
         "answers) plus an explanatory note; a genuine total miss enumerates the " \
         "crosswalk's live shelves. Cognate lists are bounded (attested first, " \
         "#{ETYM_MAX_COGNATES} shown) " \
-        "with honest totals; `nabu etym` (CLI) is unbounded.".freeze
+        "with honest totals; `nabu etym` (CLI) is unbounded. Each entry also carries its own stated " \
+        "etymology (`etymons`: relation, language, word, nearest first) and each cognate row its " \
+        "loan flag (`borrowed: true` where marked). The reply's `descent` is the same walk as one " \
+        "drawable tree: `nodes` (form, language name, lect and stage, the registry's date band for " \
+        "the language, reconstructed or attested, the dictionary that states it, passage counts, a " \
+        "held dictionary entry, the lemma its passages were counted under), `edges` (from, to, " \
+        "the relation the source states — inherited, borrowed, derived, learned-borrowing, " \
+        "descendant (kind not stated), cognate — and the " \
+        "dictionary stating it; an edge no source states is never drawn), the `root`, the " \
+        "`walked` line from the root to the word asked, each line node's sisters capped with " \
+        "`children_hidden` counts, and `not_drawn` totals. `expand` opens one node's sisters; " \
+        "`entry` draws from another entry of `other_entries`.".freeze
 
       ETYM_SCHEMA = {
         type: "object",
@@ -40,6 +51,12 @@ module Nabu
           limit: { type: "integer", minimum: 1, maximum: ETYM_MAX_LIMIT,
                    default: ETYM_DEFAULT_LIMIT,
                    description: "Maximum reconstruction entries returned." },
+          expand: { type: "string",
+                    description: "A `descent` node id (\"lat|pater\") whose sisters are opened " \
+                                 "(up to #{Query::EtymDescent::EXPANDED})." },
+          entry: { type: "string",
+                   description: "The urn of the entry the `descent` tree is drawn from (one of " \
+                                "`entries` or `other_entries`); default: the best-stated line." },
           include_restricted: INCLUDE_RESTRICTED_SCHEMA
         },
         required: ["lemma"],
@@ -61,7 +78,13 @@ module Nabu
         query = Query::Etym.new(catalog: catalog, fulltext: resolve(@fulltext))
         results = query.run(lemma, lang: string_arg(args, "lang"), limit: limit + 1)
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
-        return render_etym(results, limit: limit) unless results.empty?
+        unless results.empty?
+          descent = Query::EtymDescent.new(catalog: catalog, fulltext: resolve(@fulltext), lects: lects_seam,
+                                           excluded: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES)
+          tree = descent.build(results.first(limit), expand: string_arg(args, "expand"),
+                                                     entry: string_arg(args, "entry"))
+          return render_etym(results, limit: limit, descent: tree)
+        end
 
         # P24-2 coordination (the CLI's exact fallback): a crosswalk miss
         # consults the SAME Query::Define lookup nabu_define runs — a
@@ -103,16 +126,18 @@ module Nabu
         )
       end
 
-      def render_etym(results, limit:)
+      def render_etym(results, limit:, descent: nil)
         shown = results.first(limit)
-        json(
+        body = {
           entries: shown.map { |result| etym_payload(result) },
           note: if results.size > limit
                   "more than #{limit} entries, showing #{limit} — raise limit (max #{ETYM_MAX_LIMIT})"
                 else
                   "#{shown.size} #{shown.size == 1 ? 'entry' : 'entries'}"
                 end
-        )
+        }
+        body[:descent] = descent if descent
+        json(body)
       end
 
       # P17-3: ancestors nest recursively — the shelf-visited walk bounds
@@ -137,6 +162,11 @@ module Nabu
         end
         base[:edge_borrowed] = result.edge_borrowed unless result.edge_borrowed.nil?
         base.merge!(reflex_fields(result.cognates, cap: ETYM_MAX_COGNATES, key: :cognates))
+        etymons = result.etymons.map do |step|
+          { relation: step.relation, language: step.language, lang_code: step.lang_code, word: step.word,
+            roman: step.roman, urn: step.urn, hop: step.hop }.compact
+        end
+        base[:etymons] = etymons unless etymons.empty?
         base[:ancestors] = result.ancestors.map { |a| etym_payload(a) }
         base
       end
@@ -161,6 +191,7 @@ module Nabu
         shown = ordered.first(cap).map do |view|
           row = { lang_code: view.lang_code, language: view.language, word: view.word,
                   roman: view.roman, attested_count: view.attested_count }
+          row[:borrowed] = true if view.borrowed
           row[:silver_count] = view.silver_count if view.silver_count
           row[:equivalence_count] = view.equivalence_count if view.equivalence_count
           row
