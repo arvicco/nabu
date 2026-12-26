@@ -3,6 +3,7 @@
 require "fileutils"
 
 require_relative "riig_epidoc_parser"
+require_relative "riig_glossary_lane"
 require_relative "../fetch/file_fetch"
 require_relative "../redirect_follow"
 
@@ -123,6 +124,11 @@ module Nabu
       def self.reference_producer(catalog:, journal:)
         LibraryReferences.new(catalog: catalog, journal: journal, producer: "riig")
       end
+
+      # The Gaulish forms the editors gloss in their commentary, read as a
+      # dictionary shelf: the declared secondary dictionary lane
+      # (RiigGlossaryLane's note).
+      def self.dictionary_lane = RiigGlossaryLane.new
 
       # +translations+ arrives via SourceRegistry::Entry#build_adapter for
       # the opted-in registry row; +crawl_delay+ exists for the WebMock'd

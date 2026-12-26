@@ -49,3 +49,22 @@ same date): each record from the verified stable pattern
   zero citable lines → honest quarantines at first sync, triage then.
 - The corpus map's `"riig"` properties are the crawl seed; RIG concordance
   and coordinates are read from the records themselves.
+
+## The glossary lane's records (`glossary/documents/`, trimmed)
+
+The dictionary lane (`Nabu::Adapters::RiigGlossaryLane`) reads the
+editors' `<mentioned xml:lang="xtg…" ana="…">` word mentions and the
+guillemet glosses right after them. Its test reads `documents/` above
+(VAU-13-01: ieuru « a offert, a dédié ») together with two records cut
+from the held canonical crawl on 2026-12-26 (same URLs as above). They
+sit in their own subdirectory so the text adapter's fixture set stays
+the six records above.
+
+| File | What it keeps | Why |
+|---|---|---|
+| `glossary/documents/PAR-01-01.xml` | the header, the edition div and the one apparatus div holding ieuru « a consacré »; every other body div removed | the second gloss of ieuru, in another inscription (merged into one entry) |
+| `glossary/documents/GAR-10-12.xml` | the header, the edition div and the apparatus div holding ειωρου « consecrauit » and a bare ieuru | the Greek-script form keeps its own headword; ieuru is discussed here without a gloss |
+
+Trim: Nokogiri removes the other top-level `<body>` divs and re-serializes
+the document (no XML declaration added); everything kept is upstream's
+text. Both records still parse through `RiigEpidocParser`.
