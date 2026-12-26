@@ -63,7 +63,8 @@ aside.panel { background: var(--card); border: 1px solid var(--line); border-rad
 aside.panel h2 { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); margin: 14px 0 4px; }
 aside.panel h2:first-child { margin-top: 0; }
 aside.panel p { margin: 0; }
-.cite { font-size: .88em; background: var(--chip); border-radius: 6px; padding: 8px; margin-top: 4px; }
+.cite { font-size: .88em; background: var(--chip); border-radius: 6px; padding: 8px; margin-top: 4px;
+  overflow-wrap: anywhere; }
 ul.copies { padding-left: 18px; margin: 4px 0; }
 /* Define */
 table.overview { border-collapse: collapse; width: 100%; font-size: .92em; margin: 8px 0 18px; }
@@ -105,6 +106,10 @@ dl.codes dd { margin: 0; }
 .kwic .key a:hover { text-decoration: underline; }
 .kwic .kwic-meta { font-size: .78em; color: var(--mute); padding-left: 12px; }
 .kwic-paging { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+/* The head row sits on one line whatever its cells hold (the label column's
+   head is empty), and a row's label strip keeps the line's baseline. */
+.kwic > .kwic-head { align-self: end; }
+.kwic .kwic-meta .labels { vertical-align: baseline; }
 @media (max-width: 760px) {
   .kwic { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
   .kwic .kwic-head:nth-child(4) { display: none; }
