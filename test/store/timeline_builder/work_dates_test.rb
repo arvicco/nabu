@@ -23,7 +23,12 @@ module Store
         "urn:cts:latinLit:phi0474.phi013" => { "not_before" => -63, "not_after" => -63, "basis" => "delivered",
                                                "citation" => "OCD4 s.v. Tullius Cicero, Marcus" },
         "urn:cts:latinLit:phi0690.phi003" => { "not_before" => -29, "not_after" => -19, "basis" => "composed",
-                                               "citation" => "OCD4 s.v. Virgil" }
+                                               "citation" => "OCD4 s.v. Virgil" },
+        "urn:cts:greekLit:tlg0085.tlg002" => { "not_before" => -472, "not_after" => -472, "basis" => "performed",
+                                               "citation" => "hypothesis" }
+      },
+      "siblings" => {
+        "urn:cts:latinLit:phi0690.phi003" => %w[urn:nabu:mqdq:VERG-aene urn:nabu:lasla:VerAen*]
       }
     )
 
@@ -115,6 +120,33 @@ module Store
       assert_equal 1, LANE.refresh_source!(catalog: @db, slug: "perseus-latin", table: TABLE)
       assert_equal 1, LANE.refresh_source!(catalog: @db, slug: "perseus-latin", table: TABLE), "idempotent"
       assert_equal 1, lane_rows(cat).size
+    end
+
+    # The same work held in another source under its own id: MQDQ's file
+    # code, LASLA's book documents (a trailing * names a prefix), and the
+    # Greek siblings GLAUx and Diorisis keyed by the TLG numbers the CTS urn
+    # carries (GLAUx's lettered parts included).
+    def test_the_same_work_in_other_sources_gains_the_works_date
+      mqdq = seed("mqdq", "urn:nabu:mqdq:VERG-aene")
+      book = seed("lasla", "urn:nabu:lasla:VerAen01")
+      georgics = seed("lasla", "urn:nabu:lasla:VerGeor1")
+      longer_code = seed("mqdq", "urn:nabu:mqdq:VERG-aeneX")
+      glaux = seed("glaux", "urn:nabu:glaux:0085-002", language: "grc")
+      lettered = seed("glaux", "urn:nabu:glaux:0085-002a", language: "grc")
+      diorisis = seed("diorisis", "urn:nabu:diorisis:0085:002", language: "grc")
+      other = seed("diorisis", "urn:nabu:diorisis:0085:0021", language: "grc")
+      counts = LANE.build(catalog: @db, table: TABLE)
+
+      [mqdq, book].each { |doc| assert_equal [-29, -19], lane_rows(doc).fetch(0).values_at(:not_before, :not_after) }
+      [glaux, lettered, diorisis].each { |doc| assert_equal(-472, lane_rows(doc).fetch(0)[:not_before]) }
+      [georgics, longer_code, other].each { |doc| assert_empty lane_rows(doc), doc.urn }
+      assert_equal({ "diorisis" => 1, "glaux" => 2, "lasla" => 1, "mqdq" => 1 }, counts)
+    end
+
+    def test_a_sync_of_a_sibling_source_re_derives_the_lane
+      mqdq = seed("mqdq", "urn:nabu:mqdq:VERG-aene")
+      assert_equal 1, LANE.refresh_source!(catalog: @db, slug: "mqdq", table: TABLE)
+      assert_equal 1, lane_rows(mqdq).size
     end
   end
 end

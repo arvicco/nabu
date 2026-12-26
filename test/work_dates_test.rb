@@ -52,4 +52,19 @@ class WorkDatesTest < Minitest::Test
   ensure
     Nabu::WorkDates.reset!
   end
+
+  def test_siblings_name_a_tabled_work_and_end_any_pattern_with_a_star
+    work = { "urn:cts:latinLit:phi0690.phi003" => row }
+    assert_raises(Nabu::WorkDates::ConfigError) do
+      Nabu::WorkDates.new("works" => work, "siblings" => { "urn:cts:latinLit:phi0690.phi001" => ["urn:nabu:x:y"] })
+    end
+    assert_raises(Nabu::WorkDates::ConfigError) do
+      Nabu::WorkDates.new("works" => work, "siblings" => { "urn:cts:latinLit:phi0690.phi003" => ["urn:nabu:x*y"] })
+    end
+    dates = Nabu::WorkDates.new("works" => work.merge("urn:cts:greekLit:tlg0085.tlg002" => row),
+                                "siblings" => { "urn:cts:latinLit:phi0690.phi003" => ["urn:nabu:mqdq:VERG-aene"] })
+    assert_equal ["urn:nabu:mqdq:VERG-aene"], dates.lookup("urn:cts:latinLit:phi0690.phi003").siblings
+    assert_equal %w[urn:nabu:glaux:0085-002* urn:nabu:diorisis:0085:002],
+                 dates.lookup("urn:cts:greekLit:tlg0085.tlg002").siblings, "the Greek siblings by TLG number"
+  end
 end

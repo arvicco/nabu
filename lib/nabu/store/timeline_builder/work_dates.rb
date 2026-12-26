@@ -59,7 +59,7 @@ module Nabu
           # every document of a large non-CTS source).
           cts_sources = catalog[:documents].where { (urn >= "urn:cts:") & (urn < "urn:cts;") }
                                            .distinct.select_map(:source_id)
-          return 0 unless cts_sources.include?(source_id)
+          return 0 unless cts_sources.include?(source_id) || sibling_slugs(table).include?(slug)
 
           rederive!(catalog: catalog, table: table)
         end
@@ -70,18 +70,36 @@ module Nabu
           build(catalog: catalog, table: table).values.sum
         end
 
+        # The slugs the table's siblings name ("urn:nabu:<slug>:…").
+        def sibling_slugs(table)
+          table.rows.flat_map(&:siblings).filter_map { |urn| urn.split(":")[2] }.uniq
+        end
+
         # [document id, source id] of every live original-language document
-        # of +work+: an index range on urn (the work's prefix up to the
-        # character after "."), the language kept in Ruby — a LIKE on it
-        # would steer the planner onto the language index (a scan of every
-        # Latin document per work, measured on the live catalog).
+        # of +work+: the CTS editions (an index range on urn — the work's
+        # prefix up to the character after ".") and the siblings (an exact
+        # urn, or a "*" prefix range), the language kept in Ruby — a LIKE on
+        # it would steer the planner onto the language index (a scan of
+        # every Latin document per work, measured on the live catalog).
         def documents(catalog, work)
-          prefix = work.prefix
-          catalog[:documents].where(withdrawn: false)
-                             .where { (urn >= prefix) & (urn < "#{prefix.chomp('.')}/") }
-                             .select_map(%i[id source_id language])
-                             .select { |_, _, language| language.to_s.start_with?(work.language) }
-                             .map { |id, source_id, _| [id, source_id] }
+          ranges = [[work.prefix, "#{work.prefix.chomp('.')}/"]] +
+                   work.siblings.map do |urn|
+                     urn.end_with?("*") ? [urn.chomp("*"), "#{urn.chomp('*')}\u{10FFFF}"] : urn
+                   end
+          ranges.flat_map { |range| live(catalog, range) }
+                .select { |_, _, language| language.to_s.start_with?(work.language) }
+                .map { |id, source_id, _| [id, source_id] }.uniq
+        end
+
+        def live(catalog, range)
+          documents = catalog[:documents].where(withdrawn: false)
+          documents = if range.is_a?(Array)
+                        low, high = range
+                        documents.where { (urn >= low) & (urn < high) }
+                      else
+                        documents.where(urn: range)
+                      end
+          documents.select_map(%i[id source_id language])
         end
 
         def row(document_id, work)

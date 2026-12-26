@@ -1483,7 +1483,13 @@ earliest-composed holder of the phrase leads (composition date — else
 artifact, else silver — never an edition year; an undated document takes
 its registry work's composition date, and a verse the alignment hub places
 takes the earliest date of the library's copies of that verse, so the
-undated Leningrad Genesis 1:1 dates by the Septuagint's). Punctuation
+undated Leningrad Genesis 1:1 dates by the Septuagint's). A work's own
+date (the work-date lane) is the better claim than an author-era
+composition span that overlaps it — MQDQ's era code for the Aeneid,
+44 BCE – 37 CE, is not earlier than the poem's 29–19 BCE — so such a span
+sorts after the earliest work date, while a span that ends before it
+still leads (the older author the later work quotes); copies of one
+passage take the work's date when any member carries it. Punctuation
 inside the quotes is part of the phrase, and any fold of the query the
 index read counts. The holders are not only the ranked page's: the page's
 own match is read again as ids (at most `Precedence::HOLDER_CAP`), dated
@@ -2602,13 +2608,18 @@ delivered, the play produced, the poem composed — from the cited table
 signed not_before/not_after, a basis word and a citation, a row without a
 citation refused at load). Every original-language document whose urn
 names a tabled work, in any source (perseus-latin, perseus-greek,
-first1k-greek, the treebanks, cllg), gains axis_source `work-dates`,
+first1k-greek, the treebanks, cllg) — and the same work under another
+source's own id: the table's `siblings` lists (MQDQ file codes, LASLA's
+book documents as a "*" prefix, PROIEL text ids) and, for every Greek
+work, GLAUx's and Diorisis' documents of the same TLG numbers — gains
+axis_source `work-dates`,
 date_class `composition`, date_raw naming basis, span and citation;
 `Query::DateBasis` ranks it ahead of the other composition rows and
 `Query::Precedence` reads it as its own tier, so a hit's date, the date
 sort and the earliest-composed ordering read the work's year while the
 author and edition rows stay beside it (a hit's `date` carries the print
-year as `edition`). A sync of any CTS source re-derives the lane;
+year as `edition`). A sync of any CTS source or of a source the
+siblings name re-derives the lane;
 `nabu layer work-dates` re-mints it on a loaded catalog without a
 re-parse. No open bulk table joins composition dates to CTS work numbers
 (Wikidata carries TLG and Perseus author ids, no work-level property), so

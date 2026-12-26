@@ -24,7 +24,11 @@ module Nabu
     # dated by the work's composition.
     LANGUAGE = { "greekLit" => "grc", "latinLit" => "lat" }.freeze
 
-    Row = Data.define(:urn, :not_before, :not_after, :basis, :citation, :note) do
+    # A sibling: a document urn of the same work in a source that does not
+    # carry the CTS urn — exact, or a prefix when it ends with "*".
+    SIBLING = /\Aurn:[^*\s]+\*?\z/
+
+    Row = Data.define(:urn, :not_before, :not_after, :basis, :citation, :note, :siblings) do
       def language = LANGUAGE.fetch(WORK_URN.match(urn)[1])
 
       # The prefix every document urn of the work begins with.
@@ -50,15 +54,46 @@ module Nabu
 
     attr_reader :rows
 
+    # The Greek siblings every greekLit work has by its TLG numbers: GLAUx
+    # ("urn:nabu:glaux:0085-002", lettered parts "…-002a" included) and
+    # Diorisis ("urn:nabu:diorisis:0085:002") — the keys the TLG concordance
+    # lane reads.
+    def self.greek_siblings(urn)
+      match = /\Aurn:cts:greekLit:tlg(\d{4})\.tlg(\d{3})\z/.match(urn) or return []
+
+      ["urn:nabu:glaux:#{match[1]}-#{match[2]}*", "urn:nabu:diorisis:#{match[1]}:#{match[2]}"]
+    end
+
     def initialize(doc)
-      @rows = (doc["works"] || {}).map { |urn, spec| parse_row(urn.to_s, spec || {}) }.freeze
+      siblings = parse_siblings(doc["siblings"] || {}, (doc["works"] || {}).keys.map(&:to_s))
+      @rows = (doc["works"] || {}).map do |urn, spec|
+        parse_row(urn.to_s, spec || {}, siblings.fetch(urn.to_s, []) + self.class.greek_siblings(urn.to_s))
+      end.freeze
     end
 
     def lookup(urn) = @rows.find { |row| row.urn == urn }
 
     private
 
-    def parse_row(urn, spec)
+    def parse_siblings(spec, works)
+      spec.to_h do |work, urns|
+        unless works.include?(work.to_s)
+          raise ConfigError,
+                "work_dates: siblings name #{work}, which no works row dates"
+        end
+
+        urns = Array(urns).map(&:to_s)
+        bad = urns.grep_v(SIBLING)
+        if bad.any?
+          raise ConfigError,
+                "work_dates: #{work} sibling #{bad.first.inspect} is not an urn (a * only at its end)"
+        end
+
+        [work.to_s, urns]
+      end
+    end
+
+    def parse_row(urn, spec, siblings)
       raise ConfigError, "work_dates: #{urn.inspect} is not a CTS work urn (textgroup.work)" unless WORK_URN.match?(urn)
 
       citation = spec["citation"].to_s.strip
@@ -78,7 +113,7 @@ module Nabu
       end
 
       Row.new(urn: urn, not_before: not_before, not_after: not_after, basis: basis, citation: citation,
-              note: spec["note"]&.to_s)
+              note: spec["note"]&.to_s, siblings: siblings.freeze)
     end
 
     def year(urn, spec, key)

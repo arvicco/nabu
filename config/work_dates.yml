@@ -252,3 +252,72 @@ works:
   urn:cts:greekLit:tlg0003.tlg001:
     {not_before: -431, not_after: -395, basis: written, citation: "OCD4 s.v. Thucydides (2); Thuc. 1.1",
      note: "begun at the outbreak of the war (431 BC), unfinished after its end"}
+
+# The same work held under another source's own id (MQDQ's file codes,
+# LASLA's book documents, PROIEL's text ids): one list per work, each entry
+# a document urn, or a prefix ending in "*" (LASLA splits a work into one
+# document per book). The Greek siblings need no list: every greekLit work
+# also dates GLAUx's and Diorisis' documents of the same TLG numbers
+# (Nabu::WorkDates.greek_siblings). Only the original-language documents
+# are dated. Read off the live catalogue's urns and titles, 2026-12-26.
+siblings:
+  urn:cts:latinLit:phi0119.phi016: [urn:nabu:mqdq:PLAVT-pseu]
+  urn:cts:latinLit:phi0119.phi018: [urn:nabu:mqdq:PLAVT-stic]
+  urn:cts:latinLit:phi0134.phi001: [urn:nabu:mqdq:TER-andr]
+  urn:cts:latinLit:phi0134.phi002: [urn:nabu:mqdq:TER-haut]
+  urn:cts:latinLit:phi0134.phi003: [urn:nabu:mqdq:TER-eunu]
+  urn:cts:latinLit:phi0134.phi004: [urn:nabu:mqdq:TER-phor]
+  urn:cts:latinLit:phi0134.phi005: [urn:nabu:mqdq:TER-hecy]
+  urn:cts:latinLit:phi0134.phi006: [urn:nabu:mqdq:TER-adel]
+  urn:cts:latinLit:phi0474.phi001: [urn:nabu:lasla:CicQuinc]
+  urn:cts:latinLit:phi0474.phi002: [urn:nabu:lasla:CicSRosc]
+  urn:cts:latinLit:phi0474.phi005: [urn:nabu:lasla:Cic1Ver, urn:nabu:lasla:Cic2Ver*]
+  urn:cts:latinLit:phi0474.phi009: [urn:nabu:lasla:CicDeImp]
+  urn:cts:latinLit:phi0474.phi013: [urn:nabu:lasla:CicCat*]
+  urn:cts:latinLit:phi0474.phi014: [urn:nabu:lasla:CicMur]
+  urn:cts:latinLit:phi0474.phi016: [urn:nabu:lasla:CicArch]
+  urn:cts:latinLit:phi0474.phi024: [urn:nabu:lasla:CicCael]
+  urn:cts:latinLit:phi0474.phi031: [urn:nabu:lasla:CicMil]
+  urn:cts:latinLit:phi0474.phi035: [urn:nabu:lasla:CicPhi*]
+  urn:cts:latinLit:phi0474.phi051: [urn:nabu:lasla:CicSenec]
+  urn:cts:latinLit:phi0474.phi052: [urn:nabu:lasla:CicAmici]
+  urn:cts:latinLit:phi0474.phi055: [urn:nabu:lasla:CicOffic*, urn:nabu:proiel:cic-off]
+  urn:cts:latinLit:phi0474.phi057: [urn:nabu:proiel:cic-att]
+  urn:cts:latinLit:phi0448.phi001: [urn:nabu:lasla:CaesBG*, urn:nabu:proiel:caes-gal]
+  urn:cts:latinLit:phi0448.phi002: [urn:nabu:lasla:CaesBC*]
+  urn:cts:latinLit:phi0550.phi001: [urn:nabu:mqdq:LVCR-rena, urn:nabu:lasla:LucrDRN*]
+  urn:cts:latinLit:phi0472.phi001: [urn:nabu:mqdq:CATVLL-carm, urn:nabu:lasla:Catul]
+  urn:cts:latinLit:phi0631.phi001: [urn:nabu:lasla:SalCatil]
+  urn:cts:latinLit:phi0631.phi002: [urn:nabu:lasla:SalJugur]
+  urn:cts:latinLit:phi0690.phi001: [urn:nabu:mqdq:VERG-eclo, urn:nabu:lasla:VergEclo]
+  urn:cts:latinLit:phi0690.phi002: [urn:nabu:mqdq:VERG-geor, urn:nabu:lasla:VerGeor*]
+  urn:cts:latinLit:phi0690.phi003: [urn:nabu:mqdq:VERG-aene, urn:nabu:lasla:VerAen*]
+  urn:cts:latinLit:phi0893.phi001: [urn:nabu:mqdq:HOR-car1, urn:nabu:mqdq:HOR-car2, urn:nabu:mqdq:HOR-car3,
+                                    urn:nabu:mqdq:HOR-car4, urn:nabu:lasla:HorCarm*]
+  urn:cts:latinLit:phi0893.phi002: [urn:nabu:mqdq:HOR-case, urn:nabu:lasla:HorSaecu]
+  urn:cts:latinLit:phi0893.phi003: [urn:nabu:mqdq:HOR-epod, urn:nabu:lasla:HorEpodi]
+  urn:cts:latinLit:phi0893.phi004: [urn:nabu:mqdq:HOR-sat1, urn:nabu:mqdq:HOR-sat2, urn:nabu:lasla:HorSerm*]
+  urn:cts:latinLit:phi0893.phi005: [urn:nabu:mqdq:HOR-epi1, urn:nabu:mqdq:HOR-epi2, urn:nabu:lasla:HorEpis*]
+  urn:cts:latinLit:phi0893.phi006: [urn:nabu:mqdq:HOR-arpo, urn:nabu:lasla:HorArsPo]
+  urn:cts:latinLit:phi0914.phi001: [urn:nabu:lasla:TLiv08]
+  urn:cts:latinLit:phi0959.phi001: [urn:nabu:mqdq:OV-amo1, urn:nabu:mqdq:OV-amo2, urn:nabu:mqdq:OV-amo3,
+                                    urn:nabu:lasla:OviAmor*]
+  urn:cts:latinLit:phi0959.phi004: [urn:nabu:mqdq:OV-aram, urn:nabu:lasla:OviArsA*]
+  urn:cts:latinLit:phi0959.phi006: [urn:nabu:mqdq:OV-meta, urn:nabu:lasla:OvMETAM*]
+  urn:cts:latinLit:phi0959.phi007: [urn:nabu:mqdq:OV-fast, urn:nabu:lasla:OvFasti*]
+  urn:cts:latinLit:phi0959.phi008: [urn:nabu:mqdq:OV-tri*]
+  urn:cts:latinLit:phi0959.phi009: [urn:nabu:mqdq:OV-pon*]
+  urn:cts:latinLit:phi1017.phi011: [urn:nabu:lasla:SenApoco]
+  urn:cts:latinLit:phi1017.phi015: [urn:nabu:lasla:SenEpist]
+  urn:cts:latinLit:phi0917.phi001: [urn:nabu:mqdq:LVCAN-phar]
+  urn:cts:latinLit:phi0969.phi001: [urn:nabu:mqdq:PERS-satu, urn:nabu:mqdq:PERS-prol, urn:nabu:lasla:PersiusS]
+  urn:cts:latinLit:phi0972.phi001: [urn:nabu:lasla:PetronSa]
+  urn:cts:latinLit:phi0978.phi001: [urn:nabu:lasla:PliNH*]
+  urn:cts:latinLit:phi1020.phi001: [urn:nabu:mqdq:STAT-theb]
+  urn:cts:latinLit:phi1294.phi002: [urn:nabu:mqdq:MART-ep*]
+  urn:cts:latinLit:phi1351.phi001: [urn:nabu:lasla:TacAgric]
+  urn:cts:latinLit:phi1351.phi002: [urn:nabu:lasla:TacGerma]
+  urn:cts:latinLit:phi1351.phi004: [urn:nabu:lasla:TacHist*]
+  urn:cts:latinLit:phi1351.phi005: [urn:nabu:lasla:TacAnn*]
+  urn:cts:latinLit:phi1318.phi001: [urn:nabu:lasla:PliEp*]
+  urn:cts:latinLit:phi1276.phi001: [urn:nabu:mqdq:IVV-satu, urn:nabu:lasla:JuvSatur]
