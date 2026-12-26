@@ -61,4 +61,18 @@ class QueryDateBasisTest < Minitest::Test
   def test_empty_list_is_refused
     assert_raises(Nabu::Error) { Nabu::Query::DateBasis.parse(" , ") }
   end
+
+  # The century of a row's midpoint, on the astronomical line (no year 0).
+  def test_century_of_a_rows_midpoint
+    century = ->(from, to) { Nabu::Query::DateBasis.century(from, to) }
+    assert_equal(-8, century.call(-800, -701))
+    assert_equal(-1, century.call(-29, -19))
+    assert_equal(1, century.call(1, 200))
+    assert_equal(-1, century.call(-30, 14), "a range across the era falls by its midpoint (9 BCE)")
+    assert_equal(1, century.call(-10, 30), "midpoint 10 CE")
+    assert_equal(9, century.call(801, 900))
+    assert_equal(19, century.call(1873, nil), "one bound alone")
+    assert_equal(-2, century.call(nil, -101))
+    assert_nil century.call(nil, nil)
+  end
 end

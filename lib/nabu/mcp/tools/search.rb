@@ -24,7 +24,8 @@ module Nabu
         "relevance-ranked and bounded (default " \
         "#{SEARCH_DEFAULT_LIMIT}, max #{SEARCH_MAX_LIMIT}) with an honest 'showing k' note; " \
         "each carries urn, language, license_class, and source — PRESERVE the license fields " \
-        "when quoting. `meter`/`meter_pattern` (text search only) restrict hits to metrically " \
+        "when quoting — and, when its document is dated, `date` {span, basis, century}. " \
+        "`meter`/`meter_pattern` (text search only) restrict hits to metrically " \
         "SCANNED passages — the pedecerto (Latin) / hypotactic (Greek) meter enrichment layer; " \
         "the note names that layer or explains an empty one. `words` (text search only) is the " \
         "Tibetan word-grain filter: keep only hits whose match aligns with word boundaries per " \
@@ -1092,6 +1093,7 @@ module Nabu
         shown = results.first(limit)
         sources = sources_by_urn(catalog, shown.map(&:urn))
         authors = Query::Show.authors_by_passage_urn(catalog, shown.map(&:urn))
+        dates = hit_dates(catalog, shown.map(&:urn))
         note = if results.size > limit
                  "more than #{limit} matches, showing #{limit} — raise limit " \
                    "(max #{SEARCH_MAX_LIMIT}) or refine"
@@ -1114,6 +1116,9 @@ module Nabu
           # author: present only when the hit's document names one (one
           # read for the page — the show card's author line).
           payload = payload.merge(author: authors[result.urn]) if authors[result.urn]
+          # date: present only when the hit's document is dated (a sort:
+          # "date" page already set it, undated included).
+          payload = payload.merge(date: dates[result.urn]) if dates[result.urn] && !payload.key?(:date)
           also = folded[result.urn]
           also.nil? || also.empty? ? payload : payload.merge(also_held_in: also)
         end
@@ -1213,6 +1218,33 @@ module Nabu
         return { span: nil, basis: nil, century: nil } unless date.dated?
 
         { span: date.span, basis: date.date_class || "artifact", century: Nabu::Timeline.century_label(date.century) }
+      end
+
+      # passage urn => {span, basis, century} of its document's PRIMARY
+      # dated row, for the dated ones only. The row is Query::DateBasis's
+      # (the row `nabu show` renders and a sort: "date" page prints: document
+      # grain, a bound held, composition before artifact before attributed
+      # before edition before a silver estimate, then the earliest, then the
+      # row id); its century is that row's midpoint (DateBasis.century). A
+      # sort: "date" page keeps its own date, whose century is the lemma
+      # card's envelope over every dated row — the two differ only for a
+      # document dated by several rows. Two indexed reads for the page (its
+      # documents, their axis rows) — never a read per hit, and not the
+      # card's envelope, which reads the whole timeline (about a second on
+      # the full library).
+      def hit_dates(catalog, urns)
+        return {} if urns.empty?
+
+        document_of = catalog[:passages].where(urn: urns.uniq).select_hash(:urn, :document_id)
+        rows = Query::DateBasis.primary_rows(catalog, document_of.values.uniq)
+        document_of.each_with_object({}) do |(urn, id), dates|
+          row = rows[id] or next
+          dates[urn] = { span: Nabu::Timeline.format_span(row[:not_before], row[:not_after]),
+                         basis: row[:date_class] || Query::DateBasis::ARTIFACT,
+                         century: Nabu::Timeline.century_label(
+                           Query::DateBasis.century(row[:not_before], row[:not_after])
+                         ) }
+        end
       end
 
       # One line that makes "no matches" interpretable without a second call.

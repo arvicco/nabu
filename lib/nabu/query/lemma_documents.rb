@@ -158,17 +158,7 @@ module Nabu
       # { document_id => its primary dated row } — document grain, at least
       # one bound, the least (DateBasis.rank, coalesce(not_before,
       # not_after), id): the DateBasis class note's rule.
-      def primary_rows(document_ids)
-        @catalog[:document_axes].where(document_id: document_ids, passage_seq_from: nil)
-                                .where(Sequel.|(Sequel.~(not_before: nil), Sequel.~(not_after: nil)))
-                                .select(:document_id, :id, :not_before, :not_after, :date_class, :axis_source)
-                                .all.group_by { |row| row[:document_id] }
-                                    .transform_values do |rows|
-                                      rows.min_by do |row|
-                                        [DateBasis.rank(row), row[:not_before] || row[:not_after], row[:id]]
-                                      end
-                                    end
-      end
+      def primary_rows(document_ids) = DateBasis.primary_rows(@catalog, document_ids)
 
       def document_date(id, century, row)
         DocumentDate.new(document_id: id, century: century, not_before: row&.dig(:not_before),
