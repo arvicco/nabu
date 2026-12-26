@@ -1213,7 +1213,8 @@ module Nabu
           payload = payload.merge(author: authors[result.urn]) if authors[result.urn]
           # title: the work the hit comes from (the document's title, as
           # +document+ carries it), present only when held.
-          payload = payload.merge(title: result.document_title) unless result.document_title.to_s.strip.empty?
+          title = Query::Search.held_title(result.document_title, result.urn)
+          payload = payload.merge(title: title) if title
           # date: present only when the hit's document is dated (a sort:
           # "date" page already set it, undated included).
           fact = facts.fetch(result.urn, {})

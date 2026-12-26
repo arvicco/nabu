@@ -102,6 +102,8 @@ module MCP
       aeneid = hit("virumque")
       refute aeneid.key?("title"), "no title held, no title key"
       refute aeneid.key?("author"), "no author held, no author key"
+      @catalog[:documents].where(urn: AENEID).update(title: AENEID)
+      refute hit("virumque").key?("title"), "the document's own address is no title"
     end
 
     def test_a_hit_carries_the_tier_of_the_ruling_behind_its_lect_below_certain

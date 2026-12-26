@@ -100,6 +100,17 @@ module Nabu
         def initialize(credit: nil, **) = super
       end
 
+      # The hit's document title as a reader's title, or nil: empty, the
+      # passage's own address, or an address the passage's sits under (a
+      # document titled by its urn) is no title.
+      def self.held_title(title, passage_urn)
+        title = title.to_s.strip
+        return nil if title.empty?
+        return nil if title == passage_urn.to_s || passage_urn.to_s.start_with?("#{title}:")
+
+        title
+      end
+
       # FTS5 default relevance rank; lower (more negative) is a better match.
       # (The old SNIPPET_SQL fragment is gone: neither plain search nor proximity
       # draws its highlight from the folded index column any more — both rebuild

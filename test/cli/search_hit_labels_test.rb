@@ -63,6 +63,20 @@ class SearchHitLabelsCliTest < Minitest::Test
     catalog[:passages].insert(document_id: bare, urn: "urn:nabu:oracc:bare:1", sequence: 0, language: "akk",
                               text: "belija ul idi", text_normalized: "belija ul idi",
                               content_sha_raw: "y", revision: 1, withdrawn: false, annotations_json: "{}")
+    addressed = catalog[:documents].insert(source_id: source, urn: "urn:nabu:oracc:addr", title: "urn:nabu:oracc:addr",
+                                           language: "akk", content_sha256: "z", revision: 1, withdrawn: false)
+    catalog[:passages].insert(document_id: addressed, urn: "urn:nabu:oracc:addr:1", sequence: 0, language: "akk",
+                              text: "belija addi", text_normalized: "belija addi",
+                              content_sha_raw: "z", revision: 1, withdrawn: false, annotations_json: "{}")
+  end
+
+  # A title that is only the document's own address is no title.
+  def test_an_address_standing_as_title_prints_no_work_line
+    with_library do
+      lines = run_cli(%w[search belija]).lines.map(&:chomp)
+      at = lines.index { |text| text.start_with?("urn:nabu:oracc:addr:1 ") }
+      refute lines[at + 1].start_with?("  from:"), lines[at + 1]
+    end
   end
 
   # Under the hit's header, the work it comes from: title — author, the

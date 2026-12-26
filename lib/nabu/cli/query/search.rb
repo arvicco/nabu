@@ -1485,11 +1485,13 @@ module Nabu
       # urn => "title — author", the work a hit comes from: the document's
       # title (already on the hit) and its author facet (one read for the
       # page, the show card's author line); the parts held, the author left
-      # out where the title already opens with it. No entry when neither.
+      # out where the title already opens with it. No entry when neither
+      # (a title that is only the document's address is none:
+      # Query::Search.held_title).
       def hit_work_lines(catalog, results)
         authors = catalog ? Nabu::Query::Show.authors_by_passage_urn(catalog, results.map(&:urn)) : {}
         results.each_with_object({}) do |result, lines|
-          line = work_line(result.document_title, authors[result.urn])
+          line = work_line(Nabu::Query::Search.held_title(result.document_title, result.urn), authors[result.urn])
           lines[result.urn] = line if line
         end
       end
