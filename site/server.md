@@ -104,13 +104,21 @@ lists every Han character read so, a page at a time, the characters the
 library's texts carry most first, with each tone as a filter. A choice
 beside the box says what the input is: any, a cuneiform value, a sign
 name or list number, a hieroglyph (Gardiner code), a Han character, a
-Han reading, or the glyph's identity. With "any", every reading that
+Han reading, the glyph's identity, or a Unicode code point or name. With "any", every reading that
 answers is shown as its own section, counted: "qi" opens both the
 cuneiform sign KIN (qi is one of its values) and the Han characters read
 qi (七, 氣, 其 …), and each section offers to show only itself. The choice
 is kept in the address, so an answer can be bookmarked or linked.
-Something that is not a sign gets a plain "no sign is held" answer; a
-mistyped sign name gets the nearest names. Where your computer lacks a font for a sign, a box shows
+Every other character Unicode encodes, Phoenician 𐤀, Georgian ა, runic
+ᚠ, Ogham ᚁ, Linear B 𐀀 and the rest, gets its Unicode card: name,
+category, script, block, the Unicode version that encoded it, the code
+charts' notes, its direction where it is written right to left, its
+related letters (case pairs and the same letter's other forms, each a
+link) and how many passages in the library carry it, by language. It can
+also be typed as a code point (U+10900) or a Unicode name or a word of
+one (PHOENICIAN LETTER ALF, fehu); a word that names several signs lists
+them to choose from. Something that is not a sign gets a plain "no sign
+is held" answer; a mistyped name gets the nearest names. Where your computer lacks a font for a sign, a box shows
 beside the codes; the screen names the fonts that help (Noto Sans
 Egyptian Hieroglyphs, Noto Sans Cuneiform, Segoe UI Historic).
 

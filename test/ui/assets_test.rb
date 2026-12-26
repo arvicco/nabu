@@ -126,6 +126,24 @@ module UI
       assert_includes read("app.css"), "details.sign-group"
     end
 
+    # The sign screen draws the Unicode card every other encoded character
+    # gets from the keys the sign tool serves under "unicode" (the command
+    # line's lens), alone or as a group; a name list to choose from,
+    # related signs as links, and the languages of the attestation by name
+    # beside their codes.
+    def test_the_sign_screen_draws_the_unicode_card_from_the_tools_keys
+      js = read("app.js")
+      assert_includes js, "function unicodeCard("
+      assert_includes js, 'data.kind === "unicode"'
+      %w[data.unicode identity script_extensions u.bidi u.related see_also attestation data.matches
+         data.total chart_notes decomposition].each do |key|
+        assert_includes js, key, "the Unicode card reads #{key}"
+      end
+      card = js[/function unicodeCard\(data\) \{.*?\n  \}\n/m]
+      assert_match(/row\.name \? row\.name \+ " \(" \+ row\.code/, card, "a language is named beside its code")
+      assert_match(/route\("sign", \{ q: row\.glyph/, card, "a related sign opens its own card")
+    end
+
     # The concordance screen: a nav entry, its route, the keyword column
     # aligned with each context in its own direction, and the shown lines
     # saved as a file the page builds itself (no request writes anything).

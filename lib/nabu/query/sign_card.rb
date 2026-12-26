@@ -168,8 +168,9 @@ module Nabu
       # A sign lookup that found nothing (%<input>s: what was asked).
       NO_SIGN = "No sign is held under \"%<input>s\"."
       # What the lookup takes, said on a miss.
-      TAKES = "Give one hieroglyph (𓅃), one cuneiform sign (𒀭), one Han character (水), " \
-              "a sign name or reading (AN, szesz) or a catalogue code (S34, G5, MZL10)."
+      TAKES = "Give one hieroglyph (𓅃), one cuneiform sign (𒀭), one Han character (水) or one " \
+              "character of any other script (𐤀), a sign name or reading (AN, szesz), a catalogue " \
+              "code (S34, G5, MZL10), a code point (U+10900) or a Unicode name (PHOENICIAN LETTER ALF)."
 
       # The miss payload: the empty card payload (its keys unchanged —
       # candidates stays the ambiguity list) plus note, nearest (the

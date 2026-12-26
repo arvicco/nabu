@@ -24,6 +24,17 @@ Twenty real lines, chosen to exercise every shape the read seam
   point, order-independent): `16A0` (ᚠ, the member-context anchor),
   `30A2` (ア, the ambiguity-panel anchor), and the jamo/letter cast
   `110B`/`1175`/`11B8`/`3147` (the hangul reading-line tests).
+- The generic sign card's cast, appended from the same 17.0.0 files (copied
+  from the synced `canonical/ucd/` tree, 2026-12-26): `10900` (Phoenician
+  ALF, bidi R), the four Georgian forms of AN — `10A0` asomtavruli, `10D0`
+  mkhedruli, `1C90` mtavruli, `2D00` nuskhuri, whose case mappings link
+  only pairs and whose names link all four — `10FB` (GEORGIAN PARAGRAPH
+  SEPARATOR, script Common with extensions Geor Glag Latn), `103A0` (Old
+  Persian A), `1681` (Ogham BEITH), `10000` (Linear B A) and `2C00`
+  (Glagolitic AZU, the case pair of the existing `2C30`). Their real rows
+  were appended to `Scripts.txt`, `Blocks.txt`, `DerivedAge.txt`,
+  `ScriptExtensions.txt` (`10FB`) and `NamesList.txt` (the chart entries
+  of `10900`, `10A0`, `10D0`, `1C90`, `2D00` with their cross-references).
 
 ## Member files (P86-1, owner ruling 2026-08-28 — the useful-context tier)
 
@@ -36,7 +47,7 @@ header block; trims select real lines covering the identity fixture's
 code-point cast (Latin a, Greek α, Hebrew א, runic ᚠ, Old Italic 𐌀,
 hiragana と, CJK 木-radical row, Hangul, Cuneiform, Egyptian, Tangut):
 
-- `Blocks.txt` — 18 real block rows of ~400.
+- `Blocks.txt` — 27 real block rows of ~400.
 - `Scripts.txt` / `ScriptExtensions.txt` — the rows covering the cast
   (incl. `30FC ; Hira Kana`, the extensions shape).
 - `NameAliases.txt` — the `0000` control/abbreviation rows and the

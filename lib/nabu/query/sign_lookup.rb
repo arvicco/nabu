@@ -5,6 +5,7 @@ require_relative "../char_dispatch"
 require_relative "sign_card"
 require_relative "hiero_card"
 require_relative "char"
+require_relative "unicode_card"
 
 module Nabu
   module Query
@@ -25,12 +26,26 @@ module Nabu
       end
 
       # What the lookup reads from; any member may be nil (that lens is
-      # then silent — absent data is an absent lens, never an error).
+      # then silent — absent data is an absent lens, never an error). The
+      # data files a lens may not need (the Egyptian sign files, the
+      # Unicode data) may be given as a callable, loaded only when a lens
+      # asks for them: a lookup of "qi" never reads the Unicode names.
       Sources = Data.define(:sign_list, :readings, :fulltext, :catalog, :overlay,
                             :hieroglyphs, :jsesh, :ucd) do
         def initialize(sign_list: nil, readings: nil, fulltext: nil, catalog: nil, overlay: nil,
                        hieroglyphs: nil, jsesh: nil, ucd: nil)
           super
+        end
+
+        def hieroglyphs = lazy(:hieroglyphs)
+        def jsesh = lazy(:jsesh)
+        def ucd = lazy(:ucd)
+
+        private
+
+        def lazy(member)
+          value = to_h[member]
+          value.respond_to?(:call) ? value.call : value
         end
       end
 
@@ -53,12 +68,15 @@ module Nabu
         "han-reading" => "a Han reading: Mandarin pinyin with or without the tone (qi, qì, qi4) " \
                          "or a Japanese on/kun reading (タイ, ひと, TAI, hito)",
         "identity" => "the glyph itself: its code point and Unicode identity",
+        "unicode-name" => "a Unicode code point or name, whole or by its words (U+10900, " \
+                          "PHOENICIAN LETTER ALF, fehu)",
         "sign" => "any sign lens: a cuneiform glyph, name, value or list number, or a hieroglyph"
       }.freeze
 
       # Older and spoken forms of the same words.
       ALIASES = { "reading" => "han-reading", "pinyin" => "han-reading", "value" => "cuneiform-value",
-                  "name" => "sign-name", "gardiner" => "hieroglyph", "character" => "han" }.freeze
+                  "name" => "sign-name", "gardiner" => "hieroglyph", "character" => "han",
+                  "unicode" => "unicode-name", "codepoint" => "unicode-name" }.freeze
 
       # The readings the Han reading lens searches, and the ones the Han
       # card shows but this lens cannot yet be asked by.
@@ -162,9 +180,15 @@ module Nabu
       module HieroglyphLens
         def self.serves?(qualifier) = %w[any sign hieroglyph].include?(qualifier)
 
+        # A code is printable ASCII (G5, nTrw, US1Z100EXT): any other input
+        # that is no hieroglyph never loads the Egyptian sign files.
+        CODE_SHAPE = /\A[\x21-\x7E]+\z/
+
         def self.answer(input, sources, **)
-          signs = sources.hieroglyphs or return nil
           glyph = Nabu::CharDispatch.lane(input) == :hieroglyphic
+          return nil unless glyph || input.match?(CODE_SHAPE)
+
+          signs = sources.hieroglyphs or return nil
           return nil unless glyph || HieroCard.code?(input, hieroglyphs: signs, jsesh: sources.jsesh)
 
           result = HieroCard.new(hieroglyphs: signs, catalog: sources.catalog, overlay: sources.overlay,
@@ -290,7 +314,8 @@ module Nabu
         HieroglyphLens,
         HanCharacterLens,
         HanReadingLens,
-        IdentityLens
+        IdentityLens,
+        UnicodeLens
       ].freeze
 
       def self.lenses = LENSES

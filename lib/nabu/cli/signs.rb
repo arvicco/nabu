@@ -20,13 +20,14 @@ module Nabu
     # What a narrowed sign lookup that found nothing names.
     CHAR_LENS_MISSES = {
       "cuneiform-value" => "cuneiform value", "sign-name" => "cuneiform sign name or sign-list number",
-      "hieroglyph" => "hieroglyph or Gardiner code"
+      "hieroglyph" => "hieroglyph or Gardiner code", "unicode-name" => "Unicode character named"
     }.freeze
     # Han reading characters shown in a group beside other lenses (a render
     # cap; --as han-reading lists them all).
     READING_GROUP_CAP = 30
 
-    desc "char CHAR", "The character/sign desk card: Han, Cuneiform, or Egyptian Hieroglyphs"
+    desc "char CHAR", "The character/sign card for any script: Han, Cuneiform, Egyptian Hieroglyphs, and every " \
+                      "other encoded character"
     long_desc <<~HELP, wrap: false
       The character card (P37-4; sign legs P65): one glyph in, the full held
       identity out — dispatched by script. A Han character gets the P37-4
@@ -76,7 +77,23 @@ module Nabu
                          (qi, qì, qi4) or a Japanese on/kun reading
                          (タイ, ひと, TAI, hito); `reading` is the older word
         identity         the glyph itself: code point and Unicode identity
+        unicode-name     a Unicode code point or name, whole or by its
+                         words (U+10900, PHOENICIAN LETTER ALF, fehu)
         sign             any sign lens (cuneiform or hieroglyph)
+
+      EVERY OTHER ENCODED CHARACTER (Phoenician 𐤀, Georgian ა/Ⴀ, runic ᚠ,
+      Old Persian 𐎠, Ogham ᚁ, Linear B 𐀀, Glagolitic Ⰰ, Greek, Latin…)
+      gets the Unicode card from the character database (nabu sync ucd):
+      Unicode name · category in words · numeric value · script and the
+      other scripts that use it · block · the Unicode version that encoded
+      it · formal aliases · decomposition · the code charts' aliases, notes
+      and cross-references, each resolved to its sign · direction, for
+      right-to-left letters · related signs (case pairs and the same
+      letter's other encoded forms: ა ↔ Ა ↔ Ⴀ ↔ ⴀ) · the held passages that
+      carry it, by language. A code point (U+10900) or a whole Unicode name
+      reaches the same card in every lens; a word of a name (fehu), words
+      several signs share (georgian an, listed) and the nearest names on a
+      miss are the unicode-name lens, tried when no other lens answers.
 
       A single glyph outside the sign blocks (a, と, 水) keeps its
       identity-first card, whose panels name its readings. With --json a
@@ -132,6 +149,9 @@ module Nabu
         nabu char idₓ      # an ambiguous value — every candidate listed
         nabu char 𓅃       # the falcon — Unikemet card
         nabu char G5       # the same sign by Gardiner-style code
+        nabu char 𐤀       # Phoenician ALF — the Unicode card
+        nabu char U+10D0   # Georgian AN by code point
+        nabu char fehu     # the rune by a word of its Unicode name
         nabu char wen      # every Han character read wén/wěn/wèn…
         nabu char ひと     # every kanji with the kun reading ひと
         nabu char TAI      # CAPS romaji = on'yomi タイ
@@ -419,10 +439,12 @@ module Nabu
       # module law). Pure Unicode either way, so no catalog is opened.
       def non_han_char_card(config, input, panels: nil)
         panels ||= char_ambiguity_panels(config, input)
-        universal = Nabu::Ucd.load_default(config: config)&.then do |ucd|
-          Nabu::Query::Char.universal(input, ucd)
+        ucd = Nabu::Ucd.load_default(config: config)
+        universal = ucd && Nabu::Query::Char.universal(input, ucd)
+        if universal
+          lens = unicode_lens(config, ucd) { |query| query.card_for(input.each_char.first.ord) }
+          return print_universal_char_card(input, universal, panels: panels, lens: lens)
         end
-        return print_universal_char_card(input, universal, panels: panels) if universal
 
         reduced = Nabu::Query::Char.reduced(input)
         if options[:json]
@@ -486,8 +508,9 @@ module Nabu
           readings: Nabu::CdliSignReadings.load_default(config: config),
           fulltext: fulltext, catalog: catalog,
           overlay: Nabu::EdubbaOverlay.load_default(config: config),
-          hieroglyphs: Nabu::Hieroglyphs.load_default(config: config),
-          jsesh: Nabu::JseshSigns.load_default(config: config)
+          hieroglyphs: -> { Nabu::Hieroglyphs.load_default(config: config) },
+          jsesh: -> { Nabu::JseshSigns.load_default(config: config) },
+          ucd: -> { Nabu::Ucd.load_default(config: config) }
         )
         answer = Nabu::Query::SignLookup.new(sources).run(input, as: qualifier)
         return false if answer.groups.empty?
@@ -713,15 +736,17 @@ module Nabu
       # The universal char card (P85-B2): the UCD identity layer, rendered.
       # Absent layers stay absent (binding-honesty) — numeric value, combining
       # class and decomposition print only when the character carries them.
-      def print_universal_char_card(input, card, panels: {})
+      def print_universal_char_card(input, card, panels: {}, lens: nil)
         payload = Nabu::Query::Char.universal_json_payload(input, card)
                                    .merge(char_panels_json(panels))
+        payload = payload.merge("kind" => "unicode", "unicode" => Nabu::Query::Char.serialize(lens)) if lens
         return say(JSON.pretty_generate(payload)) if options[:json]
 
         say "#{card.glyph}  #{card.codepoint}#{"  ·  #{card.script}" if card.script}"
         say ""
         say "#{card.name} — #{card.category}"
         print_universal_context(card)
+        print_unicode_lens(lens) if lens
         say "numeric value: #{card.numeric}" if card.numeric
         say "combining class: #{card.combining_class}" if card.combining_class.positive?
         print_universal_decomposition(card.decomposition) if card.decomposition
@@ -730,6 +755,30 @@ module Nabu
         print_ambiguity_panels(input, panels)
         say ""
         say "search: nabu search #{card.glyph}"
+      end
+
+      # The Unicode card's own lines (Query::UnicodeCard) on the glyph's
+      # identity-first card: the other scripts that use the sign, its
+      # direction where it is right to left, and its related signs.
+      def print_unicode_lens(lens)
+        say "also used in: #{lens.script_extensions.join(' · ')}" if lens.script_extensions.any?
+        say "direction: #{lens.bidi[:label]}" if lens.bidi
+        return if lens.related.empty?
+
+        pieces = lens.related.map { |row| "#{row.glyph} #{row.codepoint} (#{row.relation})" }
+        say "related: #{pieces.join(' · ')}"
+      end
+
+      # The Unicode card lens over the character database, with the search
+      # index (attestation) and the language names when the box holds them.
+      def unicode_lens(config, ucd)
+        catalog = open_catalog(config)
+        fulltext = open_fulltext(config)
+        yield Nabu::Query::UnicodeCard.new(ucd: ucd, fulltext: fulltext,
+                                           languages: catalog && Nabu::Languages.new(catalog: catalog))
+      ensure
+        fulltext&.disconnect
+        catalog&.disconnect
       end
 
       # The member-context tier (P86-1): block, script identity, age, formal
@@ -839,6 +888,7 @@ module Nabu
           end
         end
         return if (kana || reading_shaped) && reading_char_card(config, input)
+        return if name_shaped && char_lookup_answered?(config, input, "unicode-name")
 
         print_sign_miss(config, input)
       end
@@ -851,6 +901,10 @@ module Nabu
         list = Nabu::SignList.load_default(config: config)
         nearest = list ? Nabu::Query::SignCard.new(sign_list: list).nearest(input) : []
         miss = Nabu::Query::SignCard.miss_payload(input, nearest: nearest)
+        if nearest.empty? && (ucd = Nabu::Ucd.load_default(config: config))
+          rows = Nabu::Query::UnicodeCard.new(ucd: ucd).run(input).nearest
+          miss = miss.merge("nearest" => Nabu::Query::UnicodeCard.nearest_records(rows))
+        end
         return say(JSON.pretty_generate(miss)) if options[:json]
 
         say miss.fetch("note")

@@ -190,7 +190,10 @@ module Nabu
 
       # The answering spine's role line in a char card's attribution list.
       # const: display labels, not a corpus claim
-      CHAR_SPINE_ROLES = { "osl" => "sign list", "unikemet" => "sign spine" }.freeze
+      NO_UCD_NOTE = "the Unicode Character Database is not held here — `nabu sync ucd` adds it"
+
+      CHAR_SPINE_ROLES = { "osl" => "sign list", "unikemet" => "sign spine",
+                           "ucd" => "character database" }.freeze
 
       # SQLITE_BUSY grace: total attempts before degrading to "busy — retry".
       # const: a retry-grace choice, not a corpus claim
@@ -316,7 +319,7 @@ module Nabu
       def initialize(catalog:, fulltext:, alignments: nil, ledger: nil, links: nil, registry: nil,
                      enabled_slugs: nil, pleiades: nil, sign_list: nil, tibetan_words: nil, lects: nil,
                      readings: nil, hieroglyphs: nil, lect_rules: nil, lect_override_tiers: nil,
-                     vectors: nil, facet_map: nil, scan_anchors: nil, jsesh_signs: nil)
+                     vectors: nil, facet_map: nil, scan_anchors: nil, jsesh_signs: nil, ucd: nil)
         @catalog = catalog
         # The reference-scan anchors (config/scan_anchors.yml — static,
         # loaded once by the entrypoint): nabu_define/nabu_show citations a
@@ -376,6 +379,9 @@ module Nabu
         # The JSesh sign-description panel on the Egyptian card (canonical/
         # jsesh-signs), the same nil / instance / :auto posture.
         @jsesh_signs = jsesh_signs
+        # The Unicode Character Database (canonical/ucd) behind the generic
+        # sign card every other encoded character gets — same posture.
+        @ucd = ucd
         # The Pleiades gazetteer slot (P44-3): nil (gazetteer-less —
         # nabu_place id queries still count holdings, nabu_show serves no
         # findspot key, byte-identical to the pre-P44 payloads), a loaded

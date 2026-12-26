@@ -23,8 +23,11 @@ module MCP
       @fulltext.disconnect
     end
 
-    def tools(sign_list: SIGN_LIST, hieroglyphs: HIEROGLYPHS)
-      Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext, sign_list: sign_list, hieroglyphs: hieroglyphs)
+    UCD = Nabu::Ucd.load(File.join(Nabu::TestSupport.fixtures("ucd"), "UnicodeData.txt"))
+
+    def tools(sign_list: SIGN_LIST, hieroglyphs: HIEROGLYPHS, ucd: nil)
+      Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext, sign_list: sign_list, hieroglyphs: hieroglyphs,
+                           ucd: ucd)
     end
 
     def char(query, **)
@@ -185,6 +188,51 @@ module MCP
     def test_several_han_characters_are_no_single_card
       body = payload("水火")
       assert_equal 'No sign is held under "水火".', body.fetch("note")
+    end
+
+    # -- the generic card from the Unicode Character Database -----------------
+
+    def test_a_letter_of_any_other_script_is_served_the_unicode_card
+      body = payload("𐤀", ucd: UCD)
+      assert_equal "unicode", body.fetch("kind")
+      assert_nil body["card"], "card stays the rich systems' key"
+      assert_equal "PHOENICIAN LETTER ALF", body.dig("unicode", "identity", "name")
+      assert_equal "Phoenician", body.dig("unicode", "identity", "script")
+      assert_equal "right to left", body.dig("unicode", "bidi", "label")
+      assert_equal %w[ucd open], body.values_at("source", "license_class")
+      assert_equal "character database", body.fetch("attribution").first.fetch("role")
+      refute body.key?("note"), "a card carries no miss note"
+    end
+
+    def test_the_unicode_card_is_the_command_lines_lens
+      body = payload("ა", ucd: UCD)
+      expected = Nabu::Query::UnicodeCard.json_payload(
+        Nabu::Query::UnicodeCard.new(ucd: UCD, fulltext: @fulltext).run("ა")
+      )
+      assert_equal JSON.parse(JSON.generate(expected.fetch("unicode"))), body.fetch("unicode")
+      assert_equal(%w[U+1C90 U+10A0 U+2D00], body.dig("unicode", "related").map { |row| row.fetch("codepoint") })
+    end
+
+    def test_a_code_point_and_a_unicode_name_reach_the_card
+      assert_equal "U+10900", payload("U+10900", ucd: UCD).dig("unicode", "identity", "codepoint")
+      assert_equal "U+16A0", payload("fehu", ucd: UCD).dig("unicode", "identity", "codepoint")
+    end
+
+    def test_a_name_shared_by_several_signs_lists_them
+      body = payload("georgian an", ucd: UCD)
+      assert_equal 4, body.fetch("total")
+      assert_equal "GEORGIAN CAPITAL LETTER AN", body.fetch("matches").first.fetch("name")
+    end
+
+    def test_a_mistyped_unicode_name_misses_with_the_nearest_unicode_names
+      body = payload("PHOENICIAN LETTER ALEF", ucd: UCD)
+      assert_equal 'No sign is held under "PHOENICIAN LETTER ALEF".', body.fetch("note")
+      nearest = body.fetch("nearest").first
+      assert_equal ["PHOENICIAN LETTER ALF", "𐤀"], nearest.values_at("name", "glyph")
+    end
+
+    def test_a_cuneiform_name_still_wins_over_a_unicode_word
+      assert_equal "MIN", payload("MIN", ucd: UCD).dig("card", "name")
     end
   end
 end

@@ -52,3 +52,11 @@ AC00..D7AF; Hangul Syllables
 13000..1342F; Egyptian Hieroglyphs
 17000..187FF; Tangut
 30A0..30FF; Katakana
+10A0..10FF; Georgian
+1680..169F; Ogham
+1C90..1CBF; Georgian Extended
+2C00..2C5F; Glagolitic
+2D00..2D2F; Georgian Supplement
+10000..1007F; Linear B Syllabary
+103A0..103DF; Old Persian
+10900..1091F; Phoenician

@@ -28,12 +28,22 @@ module Nabu
         "qi is a cuneiform value of KIN AND a Mandarin reading: with `as` any (default) EVERY " \
         "lens that answers is served, the first lens's record at top level and all of them " \
         "under `groups` (lens, label, count, summary, answer); `as` narrows to one lens. " \
+        "ANY OTHER ENCODED CHARACTER (𐤀 · ა · ᚠ · 𐎠), a code point (U+10900) or a whole " \
+        "Unicode name (PHOENICIAN LETTER ALF) serves the Unicode card from the character " \
+        "database (kind: \"unicode\", the card under `unicode`): identity (name, category, " \
+        "script, other scripts that use it, block, the Unicode version that encoded it, formal " \
+        "aliases, numeric value, decomposition), the code charts' aliases, notes and " \
+        "cross-references, related signs (case pairs, the same letter's other encoded forms), " \
+        "direction where right to left, and attestation (held passages carrying it, by " \
+        "language). A word of a Unicode name (fehu) or words several signs share (`matches`, " \
+        "`total`) answer under `as` unicode-name, and also when no other lens answers. " \
         "Any other input that is no held sign answers a miss: card null, " \
         "`note` (\"No sign is held under …\"), `nearest` (the sign names nearest a mistyped " \
         "one, [] when none) and `takes` (what the tool takes). Absent data is null/[], never " \
         "a placeholder. Every card names its reference spine — `source`, `license_class`, " \
-        "`license` (OSL CC0, Unikemet Unicode License, the Han dictionaries' own) — and " \
-        "`attribution` lists every contributing dataset; PRESERVE them when quoting."
+        "`license` (OSL CC0, Unikemet and the character database the Unicode License, the " \
+        "Han dictionaries' own) — and `attribution` lists every contributing dataset; " \
+        "PRESERVE them when quoting."
 
       # One Han character, by the Unicode script property: the only input
       # the Han lane takes.
@@ -56,7 +66,8 @@ module Nabu
           query: { type: "string",
                    description: "A glyph (𒊬 · 𓅃 · 水), a sign name or spelled value (SAR · " \
                                 "szesz · idx), a sign-list number (MZL535 · 852), a " \
-                                "Gardiner-style code (G5), or a Han reading (qi · qì · qi4 · ひと · TAI)." },
+                                "Gardiner-style code (G5), a Han reading (qi · qì · qi4 · ひと · TAI), a " \
+                                "code point (U+10900) or a Unicode name (PHOENICIAN LETTER ALF · fehu)." },
           as: { type: "string", enum: Query::SignLookup::QUALIFIERS.keys,
                 description: "Which lens the query is read in. any (default): every lens that " \
                              "answers, grouped and counted — the first lens's record at top level, " \
@@ -128,7 +139,8 @@ module Nabu
         Query::SignLookup.new(Query::SignLookup::Sources.new(
                                 sign_list: resolve_sign_list, readings: resolve_readings,
                                 fulltext: resolve(@fulltext), catalog: resolve(@catalog),
-                                hieroglyphs: resolve_hieroglyphs, jsesh: resolve_jsesh_signs
+                                hieroglyphs: -> { resolve_hieroglyphs }, jsesh: -> { resolve_jsesh_signs },
+                                ucd: -> { resolve_ucd }
                               ))
       end
 
@@ -142,6 +154,7 @@ module Nabu
         when "han-reading"
           shelves = group.result[:matches].map { |m| m.kind == "pinyin" ? "unihan" : "kanjidic2" }.uniq
           han_envelope(group.payload, shelves.empty? ? ["unihan"] : shelves)
+        when "unicode" then char_envelope(group.payload, "ucd")
         else group.payload
         end
       end
@@ -155,6 +168,10 @@ module Nabu
           return note(NO_SIGN_LIST_NOTE) unless resolve_sign_list
         when "hieroglyph"
           return note(NO_UNIKEMET_NOTE) unless resolve_hieroglyphs
+        when "unicode-name"
+          return note(NO_UCD_NOTE) unless resolve_ucd
+
+          return json(sign_miss_payload(input).merge("as" => qualifier))
         when "han", "han-reading"
           catalog = resolve(@catalog)
           unless catalog&.table_exists?(:dictionary_entries) &&
@@ -229,17 +246,33 @@ module Nabu
           hiero = hiero_card_query(signs).run(input)
           return hiero_card_json(hiero) if hiero.card
         end
-        return note(NO_SIGN_LIST_NOTE) if resolve_sign_list.nil? && resolve_hieroglyphs.nil?
+        # No lens answered under "any": a word of a Unicode name (fehu) or
+        # words several signs share are the unicode-name lens's, asked last.
+        named = sign_lookup.run(input, as: "unicode-name")
+        return json(Query::SignLookup.json_payload(named, wrap: method(:char_group_record))) if named.groups.any?
+        return note(NO_SIGN_LIST_NOTE) if resolve_sign_list.nil? && resolve_hieroglyphs.nil? && resolve_ucd.nil?
 
         json(char_envelope(sign_miss_payload(input), resolve_sign_list ? "osl" : "unikemet"))
       end
 
       # The miss: the empty sign-card payload (its keys unchanged —
       # candidates stays the ambiguity list) plus the plain note, the sign
-      # names nearest a mistyped one, and what the tool takes.
+      # names nearest a mistyped one, and what the tool takes. Where the
+      # sign list has none near, the nearest Unicode names
+      # ("PHOENICIAN LETTER ALEF").
       def sign_miss_payload(input)
         list = resolve_sign_list
-        Query::SignCard.miss_payload(input, nearest: list ? sign_card_query(list).nearest(input) : [])
+        nearest = list ? sign_card_query(list).nearest(input) : []
+        miss = Query::SignCard.miss_payload(input, nearest: nearest)
+        return miss unless nearest.empty? && (ucd = resolve_ucd)
+
+        rows = Query::UnicodeCard.new(ucd: ucd).run(input).nearest
+        miss.merge("nearest" => Query::UnicodeCard.nearest_records(rows))
+      end
+
+      def resolve_ucd
+        slot = resolve(@ucd)
+        slot == :auto ? Nabu::Ucd.load_default : slot
       end
 
       # The Han card: the very payload `nabu char 水 --json` prints, plus

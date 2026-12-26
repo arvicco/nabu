@@ -104,9 +104,25 @@ your word's languages, and the similar words. Then:
 The card of one sign: a cuneiform sign, an Egyptian hieroglyph or a Han
 character, typed as the sign itself, by its name or reading (`AN`), or by
 a catalogue code (`S34`, `MZL10`). The card prints the code point and the
-catalogue codes beside the glyph. Something that is not a sign gets a
-plain answer saying so; a mistyped sign name gets the nearest names, each
-a link.
+catalogue codes beside the glyph.
+
+Every other character Unicode encodes gets its Unicode card, drawn from
+the Unicode Character Database: the Unicode name, the category in words
+(letter, mark, number with its value…), the script and any other scripts
+that use the character, the block, the Unicode version that encoded it,
+formal aliases, the decomposition, the code charts' own aliases, notes
+and cross-references, the direction where the character is written right
+to left, the related signs (case pairs and the same letter's other
+encoded forms: Georgian ა, Ა, Ⴀ and ⴀ), and the number of passages in the
+library that carry it, by language, with a link into Search. Besides the
+glyph, the card is reached by a code point (`U+10900`) or by a Unicode
+name, whole or by one of its words (`PHOENICIAN LETTER ALF`, `fehu`); a
+word several signs share lists them to choose from (the choice "Unicode
+code point or name"; with "Any" a word of a name is tried only when
+nothing else answers, so `AN` stays the cuneiform sign).
+
+Something that is not a sign gets a plain answer saying so; a mistyped
+sign name or Unicode name gets the nearest names, each a link.
 
 An input can mean more than one thing: `qi` is a value of the cuneiform
 sign KIN and the Mandarin reading of 七, 氣, 其 and hundreds of other
@@ -122,6 +138,7 @@ as:
 | Han character | one Han character (`水`) |
 | Han reading | Mandarin pinyin with or without the tone (`qi`, `qì`, `qi4`), or a Japanese on or kun reading (`タイ`, `ひと`, `TAI`, `hito`) |
 | Identity | the glyph itself: its code point and Unicode name |
+| Unicode code point or name | a code point (`U+10900`) or a Unicode name, whole or by its words (`PHOENICIAN LETTER ALF`, `fehu`) |
 
 With "Any", each reading that answers is a section of its own, headed
 by what it found and how many ("cuneiform value: KIN", "Han reading:

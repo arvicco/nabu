@@ -297,6 +297,9 @@ module Nabu
           # posture — CDLI readings ride canonical/osl/00etc, the Egyptian
           # spine canonical/unikemet.
           readings: :auto, hieroglyphs: :auto, jsesh_signs: :auto,
+          # The Unicode Character Database (canonical/ucd): the generic
+          # card for every other encoded character, same lazy posture.
+          ucd: :auto,
           # Tibetan word segmentation (P54-2): :auto = feature-detect
           # canonical/nabu-data lazily inside Query::Show (nothing loads
           # unless nabu_show is asked for a segmented render); an unsynced
