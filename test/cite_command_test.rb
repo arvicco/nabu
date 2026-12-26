@@ -206,6 +206,59 @@ class CiteCommandTest < Minitest::Test
     end
   end
 
+  # A failed run records no findings: instead of "no findings recorded"
+  # it names the failure's class (read from the log of the run card that
+  # ran it) and where that log is.
+  def test_changelog_names_a_failed_runs_class_and_its_log
+    synced do |config|
+      now = Time.now
+      id = ledger(config) do |db|
+        db[:runs].insert(source_slug: "corpus", kind: "sync", status: "failed", started_at: now,
+                         finished_at: now + 9, notes: "256 out of char range")
+      end
+      log = failed_load_card(config, at: now - 1)
+      out, err, status = run_cli(["changelog", "--run", id.to_s])
+      assert_nil status, err
+      lines = out.lines.map(&:rstrip)
+      assert_match(/FAILED — 256 out of char range\z/, lines[1])
+      assert_equal "    failed with RangeError — its log: #{log}", lines[2]
+      refute_includes out, "no findings recorded"
+    end
+  end
+
+  # A failed run no run card covers (a sync typed at a terminal) says so.
+  def test_changelog_says_where_a_failed_run_without_a_card_printed_its_error
+    synced do |config|
+      id = ledger(config) do |db|
+        db[:runs].insert(source_slug: "corpus", kind: "sync", status: "failed", started_at: Time.now,
+                         finished_at: Time.now, notes: "boom")
+      end
+      out, = run_cli(["changelog", "--run", id.to_s])
+      assert_includes out.lines.map(&:rstrip),
+                      "    failed — no run log covers this run, so its class is not on record " \
+                      "(a sync typed at a terminal printed its error there)"
+      refute_includes out, "no findings recorded"
+    end
+  end
+
+  def failed_load_card(config, at:)
+    dir = Nabu::Ops::RunCards.dir(config.local_dir)
+    FileUtils.mkdir_p(dir)
+    clock = at
+    cards = Nabu::Ops::RunCards.new(dir: dir, now: -> { clock.utc }, alive: ->(_) { false })
+    log = File.join(dir, "load-corpus.log")
+    id = cards.start!(kind: "load", scope: "corpus", pid: 4242, started_by: "owner", log: log)
+    File.write(log, <<~LOG)
+      2026-12-26T14:02:34Z STEP sync --parse-only: sync corpus --parse-only --accept-long
+        /x/lib/nabu/adapters/corpus.rb:307:in 'Integer#chr': 256 out of char range (RangeError)
+        \tfrom /x/lib/nabu/sync_runner.rb:442:in 'Nabu::SyncRunner#sync_entry'
+      2026-12-26T14:02:44Z END load corpus failed at sync --parse-only (exit 1)
+    LOG
+    clock = at + 12
+    cards.finish!(id, state: "finished", exit_status: 1, result: "load corpus failed")
+    log
+  end
+
   def test_changelog_batch_lists_the_newest_sync_all_failures_first
     synced do |config|
       now = Time.now
@@ -225,7 +278,7 @@ class CiteCommandTest < Minitest::Test
       lines = out.lines.map(&:rstrip)
       assert_match(/\Async batch of \d{4}-\d\d-\d\d — 2 source\(s\), 1 not succeeded/, lines[0])
       assert_match(/\A  beta  \d{4}-\d\d-\d\d  FAILED — HTTP 503 \(3 tries\)\z/, lines[1])
-      assert_equal "    no findings recorded", lines[2]
+      assert_match(/\A    failed — no run log covers this run/, lines[2], "a failed run names no empty findings")
       assert_match(/\A  alpha  .*\+3 added  ~1 revised  -0 withdrawn\z/, lines[3])
       assert_equal ["    withdrawn 1:", "      urn:x:w — upstream-gone"], lines[4..5]
       refute_includes out, "older", "another process's syncs are another batch"

@@ -4,6 +4,7 @@ require_relative "../../query/cite"
 require_relative "../../query/changelog"
 require_relative "../../ops/library_state"
 require_relative "../../ops/rebuild_entry"
+require_relative "../../ops/run_cards"
 
 # Nabu::CLI — `nabu cite` (a passage or document as a citation) and
 # `nabu changelog` (a source's recorded syncs). A partial of
@@ -87,7 +88,11 @@ module Nabu
       this feature on; older syncs have none.
 
       --last N prints the findings under the newest N syncs; --run ID
-      prints one recorded sync (any status) with its findings.
+      prints one recorded sync (any status) with its findings. A failed
+      sync records no findings: under it stand the class of the error
+      that ended it and the run log that holds it (read from the run
+      card that ran it; a sync typed at a terminal printed its error
+      there, and the line says so).
 
       --batch (no SOURCE) reads the newest batch of syncs — the sources a
       `sync --all` ran in one process — every source with its counts and
@@ -108,7 +113,8 @@ module Nabu
     def changelog(slug = nil)
       config = Nabu::Config.load
       ledger = open_readonly_ledger(config)
-      log = Nabu::Query::Changelog.new(ledger)
+      cards = -> { Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir)).all }
+      log = Nabu::Query::Changelog.new(ledger, cards: cards)
       return changelog_batch(log) if options[:batch]
       return changelog_run(log, slug, options[:run]) if options[:run]
       raise Thor::Error, "changelog: name a SOURCE, or pass --batch or --run ID" if slug.nil?

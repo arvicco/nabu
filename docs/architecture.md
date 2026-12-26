@@ -798,7 +798,10 @@ run_findings(id, run_id, kind[quarantined|collided|held|deferred|withdrawn],
    -- resets at every rebuild; this is the durable copy, and the only one
    -- `nabu changelog` reads (`--last N`, `--run ID`, and `--batch`: the
    -- newest batch — the sync rows sharing one process id, started within
-   -- 48 h of the newest — failures first)
+   -- 48 h of the newest — failures first). A failed run records no
+   -- findings; under it the changelog names the error's class and the run
+   -- log that holds it, read from the load/sync run card (§20) whose run
+   -- spans the row's start (the ledger keeps only the message)
 language_notes(id, lang_code, kind[name|family|context|…], body, source,
                created_at)
    -- P18-4, TRANSITIONAL since P19-1: the accumulated per-language layer's

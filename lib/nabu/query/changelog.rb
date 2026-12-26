@@ -27,8 +27,24 @@ module Nabu
       BATCH_WINDOW_SECONDS = 48 * 3600
       COLUMNS = %i[id source_slug status started_at finished_at added updated withdrawn_count errored notes].freeze
 
-      def initialize(ledger)
+      FAILED = "failed"
+      # The run cards whose runs sync a source (a load runs its sync).
+      SYNC_CARD_KINDS = %w[load sync].freeze
+      # const: seconds of clock slack when a run row is matched to the
+      # card that ran it (the row is stamped inside the card's run)
+      CARD_SLACK_SECONDS = 60
+      # const: bytes read from the end of a run log for its error line
+      LOG_TAIL_BYTES = 256 * 1024
+      # Ruby's line for an error nothing rescued: "...: MESSAGE (Class)".
+      ERROR_LINE = /: (?<message>.*) \((?<class>[A-Z][\w:]*)\)\s*\z/
+      NO_CARD_LINE = "failed — no run log covers this run, so its class is not on record " \
+                     "(a sync typed at a terminal printed its error there)"
+
+      # +cards+: a callable returning the run cards (Ops::RunCards#all —
+      # read only when a failed run is shown); none by default.
+      def initialize(ledger, cards: -> { [] })
         @ledger = ledger
+        @cards = cards
       end
 
       def runs? = !@ledger.nil? && @ledger.table_exists?(:runs)
@@ -85,12 +101,26 @@ module Nabu
         "#{date(row[:started_at])}  #{row[:status].to_s.upcase}#{" — #{notes}" if notes}"
       end
 
-      # The run's findings as indented lines; a run with none says so.
+      # The run's findings as indented lines; a run with none says so —
+      # except a failed run, which records none: it names the failure's
+      # class and where its log is instead (#failure_detail).
       def finding_lines(row, indent:)
         list = findings(row)
+        return ["#{indent}#{failure_detail(row)}"] if list.empty? && row[:status] == FAILED
         return ["#{indent}no findings recorded"] if list.empty?
 
         Store::RunFindings.lines(list, indent: indent)
+      end
+
+      # A failed run in one line: the class of the error that ended it,
+      # read from the log of the run card that ran it (the ledger keeps
+      # only the message), and that log's path.
+      def failure_detail(row)
+        log = card_log(row)
+        return NO_CARD_LINE if log.nil?
+
+        klass = error_class(log, row[:notes])
+        klass ? "failed with #{klass} — its log: #{log}" : "failed — its class is not in its log: #{log}"
       end
 
       def date(value)
@@ -102,6 +132,39 @@ module Nabu
       private
 
       def sync_runs = @ledger[:runs].where(kind: SYNC)
+
+      # The log of the newest load/sync card of the row's source whose run
+      # spans the row's start; nil when none (or its log is gone).
+      def card_log(row)
+        started = time(row[:started_at])
+        card = @cards.call.select { |candidate| covers?(candidate, row[:source_slug], started) }
+                          .max_by(&:started_at)
+        card.log if card&.log && File.file?(card.log)
+      end
+
+      def covers?(card, slug, started)
+        return false unless SYNC_CARD_KINDS.include?(card.kind) && card.scope == slug && card.started_at
+
+        ended = card.finished_at || card.heartbeat_at || card.started_at
+        started.between?(card.started_at - CARD_SLACK_SECONDS, ended + CARD_SLACK_SECONDS)
+      end
+
+      # The class on the log's error line — the one carrying the run's own
+      # message when the ledger holds it, else the last such line.
+      def error_class(log, message)
+        lines = tail(log).lines.filter_map { |line| line.chomp.match(ERROR_LINE) }
+        own = message && lines.reverse.find { |match| match[:message].end_with?(message.to_s) }
+        (own || lines.last)&.[](:class)
+      end
+
+      def tail(path)
+        File.open(path, "rb") do |file|
+          file.seek([file.size - LOG_TAIL_BYTES, 0].max)
+          file.read.force_encoding(Encoding::UTF_8).scrub
+        end
+      rescue SystemCallError, IOError
+        ""
+      end
 
       def time(value) = value.is_a?(Time) ? value : Time.parse(value.to_s)
 
