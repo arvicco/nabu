@@ -3,6 +3,7 @@
 require "nokogiri"
 
 require_relative "dharma_base"
+require_relative "source_read"
 require_relative "../eras"
 
 module Nabu
@@ -73,6 +74,20 @@ module Nabu
     # per-inscription files = 18,903 refs + 6,452 skipped by rule (4,806
     # superseded + 1,646 skeletons); 18,903 refs → 18,495 documents + 408
     # quarantines.
+    #
+    # == Pointer-only conversions (census at d80981d7, 2026-12-26)
+    #
+    # Where a printed volume reprints nothing because the inscription was
+    # published before, the conversion's whole edition is the editor's
+    # cross-reference: "Published in South Indian Inscriptions, Vol. III,
+    # No. 119.", "Same as No. 193 of 1895 published in …, No. 757.", "(See
+    # under No. 202)." — no <lb/>, no text of the inscription, tagged "und".
+    # They are skipped BY RULE beside the skeletons (POINTER, #pointer_text?),
+    # censused per volume and layer: 26 raw files (SII 13: 10, SII 14: 1,
+    # SII 19: 13, SII 22: 2), none in the clean slice. A pointer holds no
+    # text, so like a skeleton it holds no slot. A cross-reference that
+    # PREFACES real text ("Published in Epigraphia Indica, Vol. XI, pp.
+    # 295-97." over numbered lines) is an edition and loads.
     #
     # An empty clean file holds no text, so it holds no slot either: the
     # raw conversion of the same inscription is read as if no clean file
@@ -225,6 +240,15 @@ module Nabu
       GLOSS = /\s*\([^()]*\)\s*\z/
       ANNUAL_REPORT = /A\.R\. No\. [^)]*?of \d{4}/
 
+      # An edition that is only the editor's cross-reference to an earlier
+      # publication (class comment, "Pointer-only conversions"): the whole
+      # text, ending on the number it points at.
+      POINTER = /\A\(?(?:Published\b|Same as\b|See under\b)[^\n]*\bNo\.\s*\d+[A-Z]?\s*\)?\s*\.?\s*\)?\s*\.?\z/i
+      POINTER_MAX = 200 # const: a one-sentence cross-reference, never an edition
+      POINTER_NOTE = "pointer only — the edition holds an editorial cross-reference to an earlier " \
+                     "publication, no text of the inscription"
+      PLACEHOLDER_NOTES = { skeleton: DharmaEpidocParser::SKELETON_NOTE, pointer: POINTER_NOTE }.freeze
+
       # The editor's CE conversion and the Śaka phrases (census 2026-10-12:
       # 181 "A.D." headings, 27 Śaka-typed, all in SII 22; 2026-10-21: 513
       # raw headings carry SII 10's "Ś. NNNN" abbreviation).
@@ -280,6 +304,11 @@ module Nabu
         low = Integer(match[3], 10)
         high = match[4] ? Integer(match[4], 10) : low
         ["v#{match[1]}p#{match[2]}", low..high]
+      end
+
+      # Is +text+ (an edition's squeezed text) only a cross-reference?
+      def self.pointer_text?(text)
+        text.length <= POINTER_MAX && text.match?(POINTER)
       end
 
       # The dating/findspot reading of one alt title (a class method so the
@@ -423,20 +452,20 @@ module Nabu
       # note: superseded raw conversions and skeletons per volume (and
       # layer), in-progress clean files and stray xml one line each.
       def discovery_skips(workdir)
-        clean_text, clean_skeletons = clean_paths(workdir).partition { |path| !skeleton?(path) }
-        held = coverage(clean_text)
+        clean_kinds = clean_paths(workdir).to_h { |path| [path, placeholder(path)] }
+        held = coverage(clean_kinds.select { |_, kind| kind.nil? }.keys)
         superseded, standing = raw_paths(workdir).partition { |path| superseded?(path, held) }
-        skeletons = clean_skeletons.map { |path| ["edition", path] } +
-                    standing.select { |path| skeleton?(path) }.map { |path| ["raw", path] }
+        placeholders = clean_kinds.filter_map { |path, kind| kind && [kind, "edition", path] } +
+                       standing.filter_map { |path| (kind = placeholder(path)) && [kind, "raw", path] }
         strays = clean_xml(workdir).reject { |path| prefixed?(path, FILE_PREFIX) } +
                  raw_xml(workdir).reject { |path| prefixed?(path, RAW_PREFIX) }
         notes = superseded.group_by { |path| volume_of(path) }.sort.map do |volume, paths|
           "#{volume}: #{paths.size} raw conversion(s) superseded by a SII_B_clean edition " \
             "(one inscription, one document)"
         end
-        notes += skeleton_notes(skeletons)
+        notes += placeholder_notes(placeholders)
         notes += strays.map { |path| stray_note(path) }
-        Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: superseded.size + skeletons.size + strays.size,
+        Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: superseded.size + placeholders.size + strays.size,
                                           unrecognized: 0, notes: notes)
       end
 
@@ -468,22 +497,46 @@ module Nabu
       # text and each raw conversion no such edition covers, upstream's
       # skeletons left out.
       def layers(workdir)
-        clean = clean_paths(workdir).reject { |path| skeleton?(path) }
+        clean = clean_paths(workdir).reject { |path| placeholder(path) }
         held = coverage(clean)
-        raw = raw_paths(workdir).reject { |path| superseded?(path, held) || skeleton?(path) }
+        raw = raw_paths(workdir).reject { |path| superseded?(path, held) || placeholder(path) }
         { "edition" => clean, "raw" => raw }
       end
 
-      # The dharma-epidoc family's placeholder grain (DharmaEpidocParser,
-      # "Skeletons"): no edition div, or one with no readable character.
-      def skeleton?(path) = DharmaEpidocParser.skeleton_file?(path)
+      # A file holding no text of its inscription, or nil: :skeleton — the
+      # dharma-epidoc family's placeholder grain (DharmaEpidocParser,
+      # "Skeletons": no edition div, or one with no readable character) —
+      # or :pointer — an edition that is only the editor's cross-reference
+      # (class comment). One DOM per file; bytes that are not UTF-8 are
+      # neither, and XML that does not parse is never a skeleton (the ref
+      # goes on to parse and quarantine).
+      def placeholder(path)
+        doc = Nokogiri::XML(SourceRead.utf8_file(path, label: "sii-clean placeholder probe"))
+        doc.remove_namespaces!
+        return :skeleton if DharmaEpidocParser.skeleton?(doc)
 
-      # One line per volume and layer — the clean slice carries ~800 of
-      # them, the raw layer ~830, so per-file lines would bury the census.
-      def skeleton_notes(skeletons)
-        skeletons.group_by { |layer, path| [volume_of(path), layer] }.sort.map do |(volume, layer), files|
+        pointer?(doc) ? :pointer : nil
+      rescue Nabu::ParseError
+        nil
+      end
+
+      # +doc+ has passed the skeleton probe, which pruned its edition.
+      def pointer?(doc)
+        return false if doc.errors.any?(&:fatal?)
+
+        edition = doc.at_xpath('//body//div[@type="edition"]') or return false
+        return false if edition.at_xpath(".//lb")
+
+        self.class.pointer_text?(edition.text.gsub(/\s+/, " ").strip)
+      end
+
+      # One line per kind, volume and layer — the clean slice carries ~800
+      # skeletons, the raw layer ~830, so per-file lines would bury the census.
+      def placeholder_notes(placeholders)
+        groups = placeholders.group_by { |kind, layer, path| [kind, volume_of(path), layer] }
+        groups.sort.map do |(kind, volume, layer), files|
           noun = layer == "edition" ? "clean edition(s)" : "raw conversion(s)"
-          "#{volume}: #{files.size} #{noun}: #{DharmaEpidocParser::SKELETON_NOTE}"
+          "#{volume}: #{files.size} #{noun}: #{PLACEHOLDER_NOTES.fetch(kind)}"
         end
       end
 
