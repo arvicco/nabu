@@ -1,0 +1,12 @@
+sources:
+  syriac-verbs:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the dataset is a table of verb paradigms"}
+    lect: {posture: identity, note: "syc, the registry's Classical Syriac anchor — the dataset's
+        own language (its Glottolog code clas1252 on every row); no stage exists or is claimed"}
+    dating: {posture: undatable, note: "a dictionary shelf — the forms carry no dates; upstream
+        states some are hypothesised rather than attested, which no date can mark"}
+    places: {posture: unplaced, note: "the asset carries no place field"}
+    script: {posture: implied, note: "Latin transcription only (Thackston's, with spirantisation
+        marked: ḇ ḡ ḏ ḵ p̄ ṯ) and a space-separated IPA-like phonemic column — no Syriac script
+        in the dataset"}

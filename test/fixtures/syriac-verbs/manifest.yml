@@ -1,0 +1,48 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: syriac-verbs
+adapter_test: test/adapters/syriac_verbs_test.rb
+retrieved: "2026-12-26"
+files:
+  - path: nominal_affixes.csv
+    refetchable: false
+    provenance: local-trim
+    reason: a cut of the Zenodo v1.0 deposit (= the repository tree) — re-cut per README
+    copied: "2026-12-26"
+    whole: true
+    trim: none
+  - path: paralex_data/cells.csv
+    refetchable: false
+    provenance: local-trim
+    reason: a cut of the Zenodo v1.0 deposit (= the repository tree) — re-cut per README
+    copied: "2026-12-26"
+    whole: true
+    trim: none
+  - path: paralex_data/forms.csv
+    refetchable: false
+    provenance: local-trim
+    reason: a cut of the Zenodo v1.0 deposit (= the repository tree) — re-cut per README
+    copied: "2026-12-26"
+    whole: false
+    trim: "the header and the KTB_peal and BNA_peal rows, byte-verbatim"
+  - path: paralex_data/lexemes.csv
+    refetchable: false
+    provenance: local-trim
+    reason: a cut of the Zenodo v1.0 deposit (= the repository tree) — re-cut per README
+    copied: "2026-12-26"
+    whole: false
+    trim: "the header and the KTB_peal and BNA_peal rows"
+  - path: paralex_data/roots.csv
+    refetchable: false
+    provenance: local-trim
+    reason: a cut of the Zenodo v1.0 deposit (= the repository tree) — re-cut per README
+    copied: "2026-12-26"
+    whole: false
+    trim: "the header and the KTB and BNY rows"
+  - path: paralex_data/tags.csv
+    refetchable: false
+    provenance: local-trim
+    reason: a cut of the Zenodo v1.0 deposit (= the repository tree) — re-cut per README
+    copied: "2026-12-26"
+    whole: true
+    trim: none

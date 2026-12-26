@@ -3821,6 +3821,12 @@ each with its contents by work, hands and scripts, dates, origin, and the
 rubrics, incipits, colophons and scribal notes Wright quoted, re-keyed;
 mostly Classical Syriac, some Garshuni. CC BY 3.0.
 
+**The Syriac verb.** **`syriac-verbs`** — Classical Syriac Verbal
+Paradigms (Sims-Williams and Karim, 2026): 467 verbs of 300 roots in the
+six common binyanim, each inflected through the 61 cells of the
+paradigm, held as one entry per verb with its forms in Thackston's
+transcription and in IPA. CC BY-SA 4.0.
+
 **Cornish.** **`kw-wikisource`** — the traditional literature of
 Cornwall in its own language, from the Old Cornish *Vocabularium
 Cornicum* through the Middle Cornish *Ordinalia*, *Beunans Meriasek*,
