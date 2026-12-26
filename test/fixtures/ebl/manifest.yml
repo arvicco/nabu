@@ -20,3 +20,19 @@ files:
     copied: 2026-07-19
     whole: false
     trim: members K.11360/K.12174/K.13942/K.2954/K.5808 (both duplicate copies)/IM.75911/BM.47447/IM.61678/K.21002/1868,0523.2/"U.7321 ?"/K.20565/N.7458 of 23,289 — tr extents, // parallels, #lem, %sux+%es shifts, zero-text, dup _id; 73,854,507 B -> ~89 KB
+  - path: refreshed/fragments.json
+    refetchable: false
+    provenance: local-trim
+    reason: 2 byte-verbatim member objects sliced from the same 73.9 MB Zenodo artifact; no raw URL serves the trim
+    upstream: https://zenodo.org/records/10018951/files/fragments.json
+    copied: 2026-12-26
+    whole: false
+    trim: members K.11360 (index 0) and BM.47103 (index 17925, the fragment the refreshed batch also carries) of 23,289
+  - path: refreshed/refresh/batches/skip-000000.json
+    refetchable: false
+    provenance: local-trim
+    reason: 12 byte-verbatim member objects sliced from one 7 MB retrieve-all answer that takes minutes to serve; the live answer changes as the library is edited
+    upstream: https://ebl.badw.de/api/fragments/retrieve-all?skip=0
+    copied: 2026-12-26
+    whole: false
+    trim: the envelope's own opening (totalCount 39884, then the fragments array) kept, members 1882,0522.533/BM.109154/BM.123443/BM.17235/BM.30119/BM.32648/BM.33838/BM.35224/BM.36893/BM.40586.A/BM.41096/BM.47103 of 1,000 in upstream order — archaeology sites, eponym/Seleucid/king-orderGlobal dates, dateLegacy, colophon, namedEntities, acquisitions, suffixed museum number, an accession object without its legacy string, an excavation number, an & control line, a fragment the snapshot also holds; 7,042,841 B -> ~89 KB

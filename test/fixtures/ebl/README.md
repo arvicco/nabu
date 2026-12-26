@@ -61,3 +61,53 @@ nabu holds the source at `license_class: nc` (the conservative reading)
 until the maintainers clarify which claim governs. Photographs are entirely
 out of scope. The Corpus side of eBL (Gilgameš chapter editions) is NOT
 in this deposit and NOT covered by these grants — out of scope.
+
+## The refreshed workdir (`refreshed/`) — the live API's shape
+
+`refreshed/` is a whole workdir as a refresh read leaves it: the snapshot
+beside one retrieve-all batch.
+
+- `refreshed/refresh/batches/skip-000000.json`: a trim of ONE answer of
+  <https://ebl.badw.de/api/fragments/retrieve-all?skip=0> (retrieved
+  2026-12-26 over HTTP/1.1; `HTTP/1.1 200 OK`, `Server: waitress`,
+  7,042,841 B, sha256
+  `f704ee182dbc696537c479e0747cc858f24ad554f7c83640a6b949543528a1be`;
+  the answer took about three minutes). Upstream's envelope is
+  `{"totalCount": 39884, "fragments": [...]}` — 1000 fragments; the trim
+  keeps the envelope's opening bytes and 12 member objects copied
+  byte-verbatim in upstream order (spans located by a string-aware depth
+  walk; members joined with `", "`, closed with `]}`). Two more asks of the
+  same URL on the same day (one at the former host ebl.lmu.de) were dropped
+  by the server with an empty reply after 152 s and 200 s.
+- `refreshed/fragments.json`: K.11360 (snapshot index 0) and BM.47103
+  (index 17925) byte-verbatim from the Zenodo snapshot — BM.47103 is the
+  fragment the batch also carries (the same urn from both shapes), K.11360
+  one the batch does not (kept from the snapshot).
+
+| _id | batch index | why |
+|---|---|---|
+| 1882,0522.533 | 64 | `archaeology.site` Nineveh + excavation number; an Assyrian eponym date (`eponym.date` "648") |
+| BM.109154 | 84 | `accession` object with an empty `accessionLegacy` (the string joined from the object) |
+| BM.123443 | 109 | `archaeology.excavationNumber` ("Nineveh" 73) |
+| BM.17235 | 128 | `dateLegacy` "Unknown Ruler" (not carried) |
+| BM.30119 | 132 | `archaeology.site` Uruk; Seleucid-era date; `#tr` lines |
+| BM.32648 | 194 | `acquisitions` (the modern purchase — not carried) |
+| BM.33838 | 253 | `namedEntities` (ids and types only — not carried) |
+| BM.35224 | 383 | `colophon.individuals`; Seleucid-era date |
+| BM.36893 | 487 | an eBL-ATF control line (`& row 1'`) — a state, never a passage |
+| BM.40586.A | 724 | the suffixed museum number (`museumNumber.suffix` "A") |
+| BM.41096 | 746 | a king date carrying only `{"orderGlobal"}` |
+| BM.47103 | 907 | also in the snapshot: `accession` object + `accessionLegacy`, `museum` code |
+
+Delivery grains of the live API: retrieve-all (the batch, taken), the
+per-fragment route `/api/fragments/<number>` (the same fragments one
+request each — not taken), photographs (out of scope). The batch serves
+the guest view: restricted fragments are left out of `totalCount`
+(39,884 against the statistics page's 40,351 transliterated).
+
+License on eBL's own About page (Library), verbatim: "The editions in the
+Library are published under a Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License, which
+allows the non-commercial redistribution of material as long as
+appropriate credit is given." (read 2026-12-26 in the project's frontend
+source, `src/about/ui/fragmentarium.tsx`) — `license_class: nc`.

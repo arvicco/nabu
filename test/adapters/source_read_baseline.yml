@@ -122,8 +122,6 @@ e84000.rb:
   reads: 1
 e84000_glossary_lane.rb:
   reads: 2
-ebl.rb:
-  reads: 1
 edh.rb:
   reads: 3
 edl.rb:
