@@ -193,6 +193,17 @@ module UI
       ], tools.calls
     end
 
+    # The sign screen passes its qualifier and the reading list's page and
+    # tone; nothing else.
+    def test_char_takes_the_qualifier_and_the_reading_page
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      args = { "query" => "qi", "as" => "han-reading", "limit" => 60, "offset" => 60, "tone" => 4 }
+      assert_equal 200, server.call(post("/api/char", args)).status
+      assert_equal [["nabu_char", args]], tools.calls
+      assert_equal 400, server.call(post("/api/char", { "query" => "qi", "long" => true })).status
+    end
+
     # The concordance screen passes the reader's arguments of nabu_concord
     # (the words or a lemma, language, source, date window, order, how many
     # and from where) and nothing else: no restricted classes, no sample,

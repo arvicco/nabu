@@ -1046,6 +1046,21 @@ reader-side twin of §9 and adds no engine of its own.
   plain note; the failure colour is kept for a request that failed. The
   tool's notes carry no phase code, no tool name and no talk of contracts
   (`test/mcp/tools_wording_test.rb`).
+- **One sign lookup, every lens.** `Query::SignLookup` is the dispatch
+  behind `nabu char`, nabu_char and the sign screen: an ordered list of
+  lenses (`LENSES` — cuneiform sign/name/value/list number, hieroglyph,
+  Han character, Han reading, identity; the registration point for a new
+  writing system's card), each asked when the qualifier names it (the
+  closed vocabulary `QUALIFIERS`, the command line's `--as`, the tool's
+  `as`, the page's control). With `any`, every lens that answers is a
+  group; the record is the first lens's own payload, keys unchanged, plus
+  `groups` when two or more answer. The Han reading lens pages (limit,
+  offset), counts its pinyin tones and filters by one, and orders a long
+  list by the precompiled char postings. The page keeps the qualifier,
+  tone and page in the address (`#sign?q=qi&as=han-reading&tone=4`). On
+  the command line a single glyph outside the sign blocks keeps its
+  identity-first card with panels; multi-character input and sign glyphs
+  go through the lookup.
 - **The concordance screen** (`#concord`) asks nabu_concord on
   `/api/concord`, which passes the reader's arguments only — `query` or
   `lemma`, `lang`, `source`, `from`/`to`/`century`, `sort`, `limit`,

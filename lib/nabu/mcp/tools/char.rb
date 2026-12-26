@@ -2,6 +2,8 @@
 
 # Nabu::MCP::Tools — the nabu_char tool. A partial of
 # lib/nabu/mcp/tools.rb, the registry that loads it.
+require_relative "../../query/sign_lookup"
+
 module Nabu
   module MCP
     class Tools
@@ -20,7 +22,13 @@ module Nabu
         "ONE HAN CHARACTER (水) serves the Han card (kind: \"han\"): radical, strokes, " \
         "decomposition, variants, readings (Mandarin/Korean/Vietnamese/Japanese), meanings, " \
         "Old and Middle Chinese, the dictionaries that hold it (held_shelves) and its counts " \
-        "in the library. Any other input that is no held sign answers a miss: card null, " \
+        "in the library. A HAN READING (qi · qì · qi4 · ひと · TAI) serves every character " \
+        "read so (kind: \"han-reading\"): matches paged by limit/offset, the most attested " \
+        "first, `tones` counted and `tone` as a filter. An input may mean several things — " \
+        "qi is a cuneiform value of KIN AND a Mandarin reading: with `as` any (default) EVERY " \
+        "lens that answers is served, the first lens's record at top level and all of them " \
+        "under `groups` (lens, label, count, summary, answer); `as` narrows to one lens. " \
+        "Any other input that is no held sign answers a miss: card null, " \
         "`note` (\"No sign is held under …\"), `nearest` (the sign names nearest a mistyped " \
         "one, [] when none) and `takes` (what the tool takes). Absent data is null/[], never " \
         "a placeholder. Every card names its reference spine — `source`, `license_class`, " \
@@ -34,13 +42,31 @@ module Nabu
       # What the tool takes, said on a miss (the command line's own words).
       CHAR_TAKES = Query::SignCard::TAKES
 
+      # The default page of a Han reading list (a reading many characters
+      # share), and the largest page a caller may ask for.
+      CHAR_READING_PAGE = 60
+      CHAR_READING_MAX = 500
+
+      # The qualifiers as the tool explains them: every word but "any".
+      CHAR_LENSES = Query::SignLookup::QUALIFIERS.except("any").map { |word, text| "#{word}: #{text}" }.join(". ")
+
       CHAR_SCHEMA = {
         type: "object",
         properties: {
           query: { type: "string",
                    description: "A glyph (𒊬 · 𓅃 · 水), a sign name or spelled value (SAR · " \
-                                "szesz · idx), a sign-list number (MZL535 · 852), or a " \
-                                "Gardiner-style code (G5)." }
+                                "szesz · idx), a sign-list number (MZL535 · 852), a " \
+                                "Gardiner-style code (G5), or a Han reading (qi · qì · qi4 · ひと · TAI)." },
+          as: { type: "string", enum: Query::SignLookup::QUALIFIERS.keys,
+                description: "Which lens the query is read in. any (default): every lens that " \
+                             "answers, grouped and counted — the first lens's record at top level, " \
+                             "all of them under `groups`. #{CHAR_LENSES}." },
+          limit: { type: "integer", minimum: 1, maximum: CHAR_READING_MAX,
+                   description: "Han reading lists: characters per page (default #{CHAR_READING_PAGE})." },
+          offset: { type: "integer", minimum: 0, description: "Han reading lists: characters to skip." },
+          tone: { type: "integer", minimum: 1, maximum: 5,
+                  description: "Han reading lists: keep the pinyin readings of one tone (5 = neutral); " \
+                               "a trailing tone digit on the query (qi4) says the same." }
         },
         required: ["query"]
       }.freeze
@@ -61,11 +87,86 @@ module Nabu
       # then a Gardiner-style code), whose miss is said plainly with the
       # nearest sign names: a single non-Han letter (v, a, λ) is a name
       # like any other, never a Han question.
+      #
+      # Since the qualifiers: every lens is asked through Query::SignLookup
+      # (the command line's own dispatch); with `as` any, every lens that
+      # answers is served, grouped. Only when no lens answers does the
+      # lane dispatch below say what is missing (a module not held, the
+      # plain miss).
       def char_card(args)
         query = string_arg(args, "query") or
           raise InvalidArguments, "nabu_char needs a query (a glyph, sign name/value, " \
                                   "list number, or Gardiner-style code)"
         input = Nabu::Normalize.nfc(query.strip)
+        answer = sign_lookup.run(input, as: char_qualifier_arg(args), **char_page_args(args))
+        unless answer.groups.empty?
+          return json(Query::SignLookup.json_payload(answer, wrap: method(:char_group_record)))
+        end
+        return char_lane_payload(input) if answer.qualifier == "any"
+
+        char_narrowed_miss(input, answer.qualifier)
+      end
+
+      def char_qualifier_arg(args)
+        Query::SignLookup.qualifier(string_arg(args, "as"))
+      rescue Query::SignLookup::Error => e
+        raise InvalidArguments, e.message
+      end
+
+      def char_page_args(args)
+        limit = int_arg(args, "limit") || CHAR_READING_PAGE
+        offset = int_arg(args, "offset") || 0
+        tone = int_arg(args, "tone")
+        raise InvalidArguments, "limit must be 1–#{CHAR_READING_MAX}" unless limit.between?(1, CHAR_READING_MAX)
+        raise InvalidArguments, "offset must be 0 or more" if offset.negative?
+        raise InvalidArguments, "tone must be 1–5 (5 = the neutral tone)" if tone && !tone.between?(1, 5)
+
+        { limit: limit, offset: offset, tone: tone }
+      end
+
+      def sign_lookup
+        Query::SignLookup.new(Query::SignLookup::Sources.new(
+                                sign_list: resolve_sign_list, readings: resolve_readings,
+                                fulltext: resolve(@fulltext), catalog: resolve(@catalog),
+                                hieroglyphs: resolve_hieroglyphs, jsesh: resolve_jsesh_signs
+                              ))
+      end
+
+      # One group's record as the tool serves it: the lens's own payload
+      # under the licence envelope of the data that answered.
+      def char_group_record(group)
+        case group.lens
+        when "cuneiform" then sign_card_record(group.result)
+        when "hieroglyph" then hiero_card_record(group.result)
+        when "han" then han_envelope(group.payload, Array(group.result[:card]&.held_shelves))
+        when "han-reading"
+          shelves = group.result[:matches].map { |m| m.kind == "pinyin" ? "unihan" : "kanjidic2" }.uniq
+          han_envelope(group.payload, shelves.empty? ? ["unihan"] : shelves)
+        else group.payload
+        end
+      end
+
+      # A narrowed lookup no lens answered: the data the lens needs is
+      # named when it is not held; otherwise the plain miss, saying which
+      # lens was asked.
+      def char_narrowed_miss(input, qualifier)
+        case qualifier
+        when "cuneiform-value", "sign-name"
+          return note(NO_SIGN_LIST_NOTE) unless resolve_sign_list
+        when "hieroglyph"
+          return note(NO_UNIKEMET_NOTE) unless resolve_hieroglyphs
+        when "han", "han-reading"
+          catalog = resolve(@catalog)
+          unless catalog&.table_exists?(:dictionary_entries) &&
+                 Query::Char.new(catalog: catalog).held_cjk_sources.any?
+            return note(HAN_SHELF_NOTE)
+          end
+        end
+        json(sign_miss_payload(input).merge("as" => qualifier))
+      end
+
+      # The lane dispatch of the miss: what is not held, or the plain miss.
+      def char_lane_payload(input)
         case Nabu::CharDispatch.lane(input)
         when :cuneiform then cuneiform_char_payload(input)
         when :hieroglyphic then hieroglyphic_char_payload(input)
@@ -107,11 +208,15 @@ module Nabu
       # The Egyptian card under the reference envelope; a card whose JSesh
       # panel joined also attributes the jsesh-signs dataset.
       def hiero_card_json(result)
+        json(hiero_card_record(result))
+      end
+
+      def hiero_card_record(result)
         extra = []
         if result.card&.jsesh_sign && (jsesh = reference_strings(Nabu::JseshSigns::SLUG))
           extra << jsesh.merge("role" => "sign descriptions")
         end
-        json(char_envelope(Query::HieroCard.json_payload(result), "unikemet", extra: extra))
+        char_envelope(Query::HieroCard.json_payload(result), "unikemet", extra: extra)
       end
 
       def name_char_payload(input)
@@ -169,12 +274,16 @@ module Nabu
       # The cuneiform card under the reference envelope; a card whose
       # Wiktionary senses joined also attributes that shelf.
       def sign_card_json(result)
+        json(sign_card_record(result))
+      end
+
+      def sign_card_record(result)
         extra = []
         if result.card && !result.card.senses.empty?
           shelf = dictionary_shelf_envelope(Query::SignCard::WIKTIONARY_SLUG)
           extra << shelf.merge("role" => "senses") if shelf
         end
-        json(char_envelope(Query::SignCard.json_payload(result), "osl", extra: extra))
+        char_envelope(Query::SignCard.json_payload(result), "osl", extra: extra)
       end
 
       # The reference envelope on a frozen char contract (string keys, the

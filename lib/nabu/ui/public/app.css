@@ -82,6 +82,16 @@ summary { cursor: pointer; color: var(--mute); }
 dl.codes { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 0; }
 dl.codes dt { color: var(--mute); }
 dl.codes dd { margin: 0; }
+/* Signs: an input read in several lenses — one section per lens; a Han
+   reading's characters as a wrapping list of glyph and reading. */
+details.sign-group { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--card);
+  font-size: 1em; margin: 10px 0; }
+details.sign-group > summary { color: var(--fg); font-weight: 600; }
+ul.reading-list { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+ul.reading-list li { white-space: nowrap; }
+ul.reading-list a { text-decoration: none; }
+.glyph-small { font-size: 1.6em; vertical-align: middle; }
+.reading-tones { font-size: .9em; color: var(--mute); }
 .foot { max-width: 900px; margin: 0 auto; padding: 16px; font-size: .8em; color: var(--mute); }
 .licence-text { overflow-wrap: anywhere; white-space: normal; }
 /* Concordance: one grid, so the keyword column lines up down the page;

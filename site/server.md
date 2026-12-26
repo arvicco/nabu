@@ -81,9 +81,19 @@ the passage in Read.
 
 The card of a cuneiform sign, an Egyptian hieroglyph or a Han character,
 typed as the sign, its name or a catalogue code, with the code point and
-catalogue codes printed beside the glyph. Something that is not a sign
-gets a plain "no sign is held" answer; a mistyped sign name gets the
-nearest names. Where your computer lacks a font for a sign, a box shows
+catalogue codes printed beside the glyph — or typed as a Han reading
+(pinyin with or without the tone, a Japanese on or kun reading), which
+lists every Han character read so, a page at a time, the characters the
+library's texts carry most first, with each tone as a filter. A choice
+beside the box says what the input is: any, a cuneiform value, a sign
+name or list number, a hieroglyph (Gardiner code), a Han character, a
+Han reading, or the glyph's identity. With "any", every reading that
+answers is shown as its own section, counted: "qi" opens both the
+cuneiform sign KIN (qi is one of its values) and the Han characters read
+qi (七, 氣, 其 …), and each section offers to show only itself. The choice
+is kept in the address, so an answer can be bookmarked or linked.
+Something that is not a sign gets a plain "no sign is held" answer; a
+mistyped sign name gets the nearest names. Where your computer lacks a font for a sign, a box shows
 beside the codes; the screen names the fonts that help (Noto Sans
 Egyptian Hieroglyphs, Noto Sans Cuneiform, Segoe UI Historic).
 

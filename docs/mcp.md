@@ -770,6 +770,27 @@ a miss, the empty sign-card keys plus `note` ("No sign is held under …"),
 and `takes` (what the tool takes). A missing module answers the sync-hint
 note (the lane-off rule). Absent data is null/[], never a placeholder.
 
+**Qualifiers and the grouped answer.** Every lens is asked through
+`Query::SignLookup`, the dispatch `nabu char` and the sign screen of
+`nabu server` share. `as` names the lens (the command line's `--as`
+words): `any` (default) · `cuneiform-value` · `sign-name` (name or
+sign-list number) · `hieroglyph` · `han` · `han-reading` (pinyin with or
+without tone, Japanese on/kun; the older `reading` folds to it) ·
+`identity` · `sign` (any sign lens). With `any`, every lens that answers
+is served: the FIRST lens's record at top level, keys unchanged, plus
+`groups` — `[{lens, as, label, count, summary, answer}]`, each `answer`
+that lens's record under its own licence envelope — only when two or more
+answer; a narrowed call echoes `as`. A Han reading (`kind:
+"han-reading"`) is the frozen reading contract (`input`, `matches[]` of
+glyph/reading/kind) plus `total`, `offset`, `limit` (default 60, at most
+500), `tone`, `tones` (pinyin readings per tone, 5 = neutral), `order`
+(`attestation`: the characters the char postings count most first, else
+`codepoint`), `kinds`, `searched` and `shown_only` (the readings the lens
+searches and those the Han card shows but cannot be asked by). `tone`
+(1–5) keeps one tone; a trailing tone digit on the query (`qi4`) says the
+same. An unknown `as`, a `tone` outside 1–5 or a `limit` outside 1–500 is
+a caller-fixable refusal.
+
 ### `nabu_signs`
 
 The cuneiform sign desk (P53-2's `nabu signs`, exposed the same phase): ATF
@@ -1251,7 +1272,7 @@ Live MCP servers serve the old schema until restarted.
 | Token roots on a shown Quranic passage | `nabu show URN --roots` | — (a `nabu_show` flag would be a further schema bump; the stored tokens already carry `root`, and `nabu_define` `root` answers each) | **documented gap** — MCP exposure pending |
 | Meter line | `nabu show` meter (P44-6/7 enrichments) | `nabu_show` — additive `meter` key on scanned passages | **added P44-3** (pinned) |
 | Sign-coverage graded search (`search --signset "ŠEŠ, AK" --max-foreign N`, P77-r16) | CLI only | no `nabu_search` parameter yet | **documented gap** — MCP exposure pending |
-| The Han character card (`nabu char 棄 --json`, contract frozen P72-2; reading lane P77-r15) | CLI only | `nabu_char` answers the state note; `nabu_define` covers dictionary entries | **documented gap** — MCP exposure pending |
+| The Han character card (`nabu char 棄 --json`, contract frozen P72-2; reading lane P77-r15) and the qualifiers (`--as`) | `nabu char` | `nabu_char` — the Han card under `kind: "han"`, the reading list under `kind: "han-reading"`, `as` the same words as `--as`, every answering lens under `groups` (one dispatch, `Query::SignLookup`) | parity |
 | Reading→character reverse lane (`nabu char wen`, P65) | CLI only | not exposed | **documented gap** |
 | Meter search facet | `search --meter CODE [--meter-pattern PATTERN]` (P45-5) | `nabu_search` `meter`/`meter_pattern` — text mode only, refusal parity with lemma/near; the honesty note (source layer named, empty layer explained) rides the free-text `note` | **added P45-5** (pinned; no frozen payload key changed) |
 | Tibetan word-grain search | `search --words` (P54-4) | `nabu_search` `words` — text mode only, refusal parity with lemma/near; present-only `word_grain` key when the filter ran, present-only `word_grain_note` when it degraded (non-Tibetan query / nabu-data not synced) | **added P54-4** (pinned; additive keys only, flag-off byte-identical) |

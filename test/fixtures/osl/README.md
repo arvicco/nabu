@@ -67,6 +67,16 @@ hieroglyph code (F10, held in the unikemet fixture): it pins that
 `nabu char F10` keeps the cuneiform card and says the hieroglyph reading
 exists.
 
+## kin-excerpt.asl
+
+A third, separate excerpt in the same mold: the file's first five lines and
+the whole `KIN` block (𒆥 U+121A5), byte-verbatim, copied 2026-12-26 from
+the held canonical/osl (`00lib/osl.asl` lines 1–5 and 23280–23324 at that
+date). One of KIN's values is `qi`, which is also a Mandarin reading
+(棄 qì in the unihan fixture): it pins that `nabu char qi` answers both the
+cuneiform value and the Han readings, and that each qualifier narrows to
+its own lens.
+
 ## Refresh
 
 Re-fetch the raw URL above and re-cut the same blocks (grep the sign names);

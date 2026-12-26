@@ -105,6 +105,27 @@ module UI
       assert_match(/body\.ok \? noteBlock\(body\.note/, screen, "a corpus state is a plain note, not a failure")
     end
 
+    # The sign screen's qualifier: a visible control beside the box with
+    # the tool's own words (every one but the older "sign"), kept in the
+    # address; several answering lenses drawn as sections that open; a
+    # Han reading as a paged list with its tones as links.
+    def test_the_sign_screen_offers_the_qualifiers_and_draws_the_groups
+      js = read("app.js")
+      offered = js[/const SIGN_QUALIFIERS = \[(.*?)\];/m, 1]
+      refute_nil offered
+      (Nabu::Query::SignLookup::QUALIFIERS.keys - ["sign"]).each do |word|
+        assert_includes offered, "\"#{word}\"", "the control offers #{word}"
+      end
+      screen = js[/async function signScreen\(params\) \{.*?\n  \}\n/m]
+      assert_match(/route\("sign", \{ q: q\.value\.trim\(\), as:/, screen, "the qualifier rides the address")
+      assert_match(/args\.as = params\.get\("as"\)/, screen)
+      %w[data.groups group.label group.summary group.answer group.as data.tones data.total data.offset].each do |key|
+        assert_includes js, key
+      end
+      assert_includes js, 'data.kind === "han-reading"'
+      assert_includes read("app.css"), "details.sign-group"
+    end
+
     # The concordance screen: a nav entry, its route, the keyword column
     # aligned with each context in its own direction, and the shown lines
     # saved as a file the page builds itself (no request writes anything).

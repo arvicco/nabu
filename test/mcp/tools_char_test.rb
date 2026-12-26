@@ -114,6 +114,74 @@ module MCP
       refute_match(/\bP\d+(?:-\d+)?\b|MCP|contract|nabu_/, text)
     end
 
+    # -- the qualifiers and the grouped answer (Query::SignLookup) -------------
+
+    KIN_LIST = Nabu::SignList.load(File.join(Nabu::TestSupport.fixtures("osl"), "kin-excerpt.asl"))
+
+    def ask(args, **)
+      result = tools(**).call("nabu_char", args)
+      refute result[:isError], result[:content].inspect
+      JSON.parse(result[:content].fetch(0).fetch(:text))
+    end
+
+    def test_any_answers_every_lens_grouped_with_the_first_lens_keys_unchanged
+      load_unihan
+      body = ask({ "query" => "qi" }, sign_list: KIN_LIST)
+      assert_equal "KIN", body.dig("card", "name"), "the single-card keys keep their shape"
+      assert_equal "osl", body.fetch("source")
+      groups = body.fetch("groups")
+      assert_equal(%w[cuneiform-value han-reading], groups.map { |g| g["as"] })
+      assert_equal(["cuneiform value: KIN", "Han reading: 1 Han character read qi"],
+                   groups.map { |g| "#{g['label']}: #{g['summary']}" })
+      reading = groups.last.fetch("answer")
+      assert_equal "han-reading", reading.fetch("kind")
+      assert_equal(["棄"], reading.fetch("matches").map { |m| m["glyph"] })
+      assert_equal "unihan", reading.fetch("source"), "each answer carries its own licence envelope"
+      assert_equal "osl", groups.first.dig("answer", "source")
+    end
+
+    def test_the_qualifier_narrows_to_one_lens
+      load_unihan
+      reading = ask({ "query" => "qi", "as" => "han-reading" }, sign_list: KIN_LIST)
+      assert_equal "han-reading", reading.fetch("as")
+      assert_equal(["棄"], reading.fetch("matches").map { |m| m["glyph"] })
+      refute reading.key?("card")
+      refute reading.key?("groups")
+      value = ask({ "query" => "qi", "as" => "cuneiform-value" }, sign_list: KIN_LIST)
+      assert_equal "KIN", value.dig("card", "name")
+      refute value.key?("groups")
+    end
+
+    def test_a_reading_list_pages_and_filters_by_tone
+      load_unihan
+      page = ask({ "query" => "ya", "as" => "han-reading", "limit" => 1, "offset" => 1 })
+      assert_equal 3, page.fetch("total")
+      assert_equal 1, page.fetch("matches").size
+      assert_equal({ "4" => 3 }, page.fetch("tones"))
+      toned = ask({ "query" => "ya", "as" => "han-reading", "tone" => 4 })
+      assert_equal 3, toned.fetch("total")
+      none = ask({ "query" => "ya", "as" => "han-reading", "tone" => 1 })
+      assert_equal 'No sign is held under "ya".', none.fetch("note")
+      assert_equal "han-reading", none.fetch("as")
+    end
+
+    def test_an_unknown_qualifier_is_a_request_to_fix
+      error = assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        tools.call("nabu_char", { "query" => "qi", "as" => "klingon" })
+      end
+      assert_match(/han-reading/, error.message)
+      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        tools.call("nabu_char", { "query" => "qi", "tone" => 7 })
+      end
+    end
+
+    def test_a_reading_alone_answers_the_reading_list
+      load_unihan
+      body = ask({ "query" => "qi" })
+      assert_equal "han-reading", body.fetch("kind"), "without a cuneiform answer the reading list is the answer"
+      refute body.key?("groups")
+    end
+
     def test_several_han_characters_are_no_single_card
       body = payload("水火")
       assert_equal 'No sign is held under "水火".', body.fetch("note")

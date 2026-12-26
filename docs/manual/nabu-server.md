@@ -74,6 +74,33 @@ catalogue codes beside the glyph. Something that is not a sign gets a
 plain answer saying so; a mistyped sign name gets the nearest names, each
 a link.
 
+An input can mean more than one thing: `qi` is a value of the cuneiform
+sign KIN and the Mandarin reading of 七, 氣, 其 and hundreds of other
+characters. The choice beside the box says what the input is read
+as:
+
+| Choice | Reads the input as |
+|---|---|
+| Any (the default) | every reading below that has an answer |
+| Cuneiform value | a value of a cuneiform sign (`qi`, `szesz`, `idx`) |
+| Sign name or list number | a cuneiform sign name or sign-list number (`KIN`, `MZL815`, `852`) |
+| Hieroglyph (Gardiner code) | an Egyptian hieroglyph or its code (`G5`) |
+| Han character | one Han character (`水`) |
+| Han reading | Mandarin pinyin with or without the tone (`qi`, `qì`, `qi4`), or a Japanese on or kun reading (`タイ`, `ひと`, `TAI`, `hito`) |
+| Identity | the glyph itself: its code point and Unicode name |
+
+With "Any", each reading that answers is a section of its own, headed
+by what it found and how many ("cuneiform value: KIN", "Han reading:
+… Han characters read qi"); the first is open, the others open on a
+click, and each offers to show only itself. A Han reading lists its
+characters a page at a time, the characters the library's texts carry
+most first; when the reading is pinyin, each tone held is a link that
+keeps that tone only (5 is the neutral tone). The Han card shows more
+readings — Cantonese, Korean, Vietnamese, Middle and Old Chinese — but
+the box cannot yet be asked by those. The choice, the tone and the page
+are kept in the address, so any answer can be bookmarked or linked. The
+command line takes the same words (`nabu char qi --as han-reading`).
+
 ### Concordance
 
 Every line holding a word, with the word in a column of its own and the

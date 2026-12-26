@@ -107,7 +107,14 @@ Five screens:
 - **Dictionary** — a word in every dictionary held, each citation in an
   entry a link to the passage.
 - **Signs** — the card of a cuneiform sign, a hieroglyph or a Han
-  character; a miss says so plainly and offers the nearest sign names.
+  character, or every Han character a reading names (pinyin, with or
+  without the tone; Japanese on and kun); a choice beside the box says
+  what the input is read as (any · cuneiform value · sign name or list
+  number · hieroglyph · Han character · Han reading · identity), and
+  with "any" every reading that answers is shown as its own section —
+  "qi" opens the cuneiform sign KIN and the Han characters read qi. The
+  choice stays in the address, so an answer can be linked; a miss says
+  so plainly and offers the nearest sign names.
 - **Concordance** — keyword in context, counted by language, century and
   source, ordered by the neighbouring word, paged, the lines saved as a
   file.
