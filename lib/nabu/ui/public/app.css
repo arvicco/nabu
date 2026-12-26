@@ -89,7 +89,7 @@ dl.codes dd { margin: 0; }
 .kwic-counts { margin: 4px 0 10px; }
 .kwic-count { margin: 2px 0; font-size: .9em; }
 .kwic-count b { color: var(--mute); font-weight: normal; }
-.kwic { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; column-gap: 0;
+.kwic { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 0;
   align-items: baseline; margin: 8px 0; }
 .kwic > div { padding: 3px 0; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; }
 .kwic .kwic-head { color: var(--mute); font-size: .8em; text-transform: uppercase; letter-spacing: .06em; }
@@ -104,17 +104,15 @@ dl.codes dd { margin: 0; }
 .kwic .key a { font-weight: 600; color: var(--fg); background: var(--mark); border-radius: 2px; padding: 0 2px;
   text-decoration: none; }
 .kwic .key a:hover { text-decoration: underline; }
-.kwic .kwic-meta { font-size: .78em; color: var(--mute); padding-left: 12px; }
+.kwic .kwic-meta { font-size: .78em; color: var(--mute); grid-column: 1 / -1; padding: 0 0 5px; white-space: normal;
+  text-align: center; }
+.kwic > .left, .kwic > .key, .kwic > .right { border-bottom: 0; padding-bottom: 1px; }
 .kwic-paging { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
 /* The head row sits on one line whatever its cells hold (the label column's
    head is empty), and a row's label strip keeps the line's baseline. */
 .kwic > .kwic-head { align-self: end; }
 .kwic .kwic-meta .labels { vertical-align: baseline; }
-@media (max-width: 760px) {
-  .kwic { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
-  .kwic .kwic-head:nth-child(4) { display: none; }
-  .kwic .kwic-meta { grid-column: 1 / -1; padding-left: 0; white-space: normal; }
-}
+.kwic .kwic-head:nth-child(4) { display: none; }
 /* Labels — the strip on every text and entry (labelStrip in app.js):
    language or lect · date · kind · place · licence. The language label is
    filled with its branch's hue (else its family's; an isolate or an
