@@ -771,7 +771,11 @@ library_states(id, state_id, recorded_at, trigger)
    -- first seen. `nabu cite` prints it with the urn, content hash, the
    -- source's licence and credit, the upstream pin and retrieval date and
    -- the Nabu version (text, BibTeX, CSL-JSON — dates only, never a time
-   -- of day); every MCP tool result carries it in _meta
+   -- of day) and, for the Perseus family, the printed edition (the TEI
+   -- header's editors and biblStruct imprint: title, place, publisher,
+   -- series; else the __cts__.xml description verbatim) — BibTeX and
+   -- CSL-JSON then describe the print, the digital source in the note
+   -- and "source"; every MCP tool result carries it in _meta
    -- ("nabu/library_state": id + recorded date). Builder output (facets,
    -- axes, links, the fulltext index) is deliberately outside the id: it
    -- names the text a urn resolves to. `nabu changelog SOURCE` lists the

@@ -27,6 +27,17 @@ module Nabu
       version), csl-json (a one-item CSL-JSON array, type dataset; the
       facts without a CSL field ride "custom").
 
+      A Perseus-family text (perseus-greek, perseus-latin, perseus-anglit,
+      perseus-farsilit, first1k-greek, csel) also names the printed edition
+      it was keyed from: editors, edition title, place, publisher, year and
+      series from its TEI header (else the CTS catalogue's description of
+      it, verbatim). With a printed imprint, bibtex is the print's @book
+      (@incollection when the edition's title is not the work's: booktitle)
+      with editor, edition, volume, series, address, publisher and year,
+      and csl-json a book (or chapter, container-title) with editor,
+      publisher, publisher-place and issued; the digital source rides the
+      note (bibtex) and "source" (csl-json).
+
       A pin fetched before the ledger dated its pins has no retrieval date:
       the last sync's date stands in and says so.
 

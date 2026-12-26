@@ -122,6 +122,104 @@ module Nabu
         assert_equal "J. Smith", cite(PASSAGE).edition
       end
 
+      # -- the printed edition's imprint (the header's biblStruct/monogr,
+      # mined by the Perseus family as edition_* keys)
+
+      OXFORD_HOMER = {
+        "editors" => ["David B. Monro", "Thomas W. Allen"], "source_date" => "1908-1920",
+        "edition_title" => "Homeri Opera", "edition_statement" => "Editio Tertia",
+        "edition_pub_place" => "Oxford", "edition_publisher" => "Clarendon Press", "edition_volume" => "1-2",
+        "edition_series" => "Scriptorum classicorum bibliotheca Oxoniensis"
+      }.freeze
+
+      def with_edition(metadata, adapter: "Nabu::Adapters::Perseus")
+        @catalog[:sources].where(slug: "demo").update(adapter_class: adapter)
+        @catalog[:documents].where(urn: DOC).update(metadata_json: JSON.generate(metadata))
+        add_authors("Homer")
+        cite(PASSAGE)
+      end
+
+      def test_the_edition_line_names_place_and_publisher
+        citation = with_edition(OXFORD_HOMER)
+        assert_equal "Edition: David B. Monro and Thomas W. Allen, Homeri Opera, Editio Tertia, vol. 1-2 " \
+                     "(Scriptorum classicorum bibliotheca Oxoniensis). Oxford: Clarendon Press, 1908-1920 " \
+                     "(the printed edition, as the TEI header names it).\n", CiteFormat.text(citation).lines[1]
+        printed = citation.printed
+        assert_equal "Oxford", printed.place
+        assert_equal "Clarendon Press", printed.publisher
+        assert_equal ["David B. Monro", "Thomas W. Allen"], printed.editors
+      end
+
+      # The whole sibling family reads the same keys; another adapter's
+      # same-named keys are never read (perseus-latin-treebank included:
+      # its class name only begins like the family's).
+      def test_the_family_adapters_name_the_edition_and_no_other
+        %w[PerseusLatin PerseusAnglit PerseusFarsilit First1kGreek Csel].each do |name|
+          refute_nil with_edition(OXFORD_HOMER, adapter: "Nabu::Adapters::#{name}").printed, name
+        end
+        %w[Nabu::Adapters::PerseusLatinTreebank Nabu::Adapters::Pta TestAdapter].each do |name|
+          citation = with_edition(OXFORD_HOMER, adapter: name)
+          assert_nil citation.printed, name
+          assert_nil citation.edition, name
+        end
+      end
+
+      def test_a_cts_description_stands_in_verbatim
+        citation = with_edition({ "editors" => ["ganjoor.net"],
+                                  "edition_description" => "Diwan. Tehran, Maglis. 1941." })
+        assert_equal "Edition: Diwan. Tehran, Maglis. 1941 (the printed edition, as the CTS catalogue " \
+                     "describes it).\n", CiteFormat.text(citation).lines[1]
+      end
+
+      def test_bibtex_carries_the_edition
+        bib = CiteFormat.bibtex(with_edition(OXFORD_HOMER))
+        assert_match(/\A@incollection\{nabu:demo:iliad:1,\n/, bib)
+        assert_includes bib, "  author = {Homer},\n  title = {Iliad, #{PASSAGE}},\n  booktitle = {Homeri Opera},"
+        assert_includes bib, "  editor = {David B. Monro and Thomas W. Allen},"
+        assert_includes bib, "  edition = {Editio Tertia},"
+        assert_includes bib, "  volume = {1-2},"
+        assert_includes bib, "  series = {Scriptorum classicorum bibliotheca Oxoniensis},"
+        assert_includes bib, "  address = {Oxford},"
+        assert_includes bib, "  publisher = {Clarendon Press},"
+        assert_includes bib, "  year = {1908-1920},"
+        assert_includes bib, "  urldate = {2026-12-01},"
+        assert_includes bib, "  howpublished = {\\url{https://example.invalid/demo}},"
+        assert_match(/note = \{[^\n]*Digital text: Demo Corpus \(demo\)/, bib)
+        refute_includes bib, "publisher = {Demo Corpus}"
+      end
+
+      # The edition's own title equal to the work's: a book, no booktitle.
+      def test_bibtex_a_single_work_edition_is_a_book
+        bib = CiteFormat.bibtex(with_edition(OXFORD_HOMER.merge("edition_title" => "Iliad")))
+        assert_match(/\A@book\{/, bib)
+        refute_includes bib, "booktitle"
+      end
+
+      def test_csl_json_carries_the_edition
+        item = JSON.parse(CiteFormat.csl_json(with_edition(OXFORD_HOMER))).fetch(0)
+        assert_equal "chapter", item["type"]
+        assert_equal "Iliad", item["title"]
+        assert_equal "Homeri Opera", item["container-title"]
+        assert_equal [{ "literal" => "David B. Monro" }, { "literal" => "Thomas W. Allen" }], item["editor"]
+        assert_equal "Oxford", item["publisher-place"]
+        assert_equal "Clarendon Press", item["publisher"]
+        assert_equal "Editio Tertia", item["edition"]
+        assert_equal "1-2", item["volume"]
+        assert_equal "Scriptorum classicorum bibliotheca Oxoniensis", item["collection-title"]
+        assert_equal({ "date-parts" => [[1908], [1920]] }, item["issued"])
+        assert_equal "Demo Corpus", item["source"]
+        assert_equal({ "date-parts" => [[2026, 12, 1]] }, item["accessed"])
+        assert_match(/Oxford: Clarendon Press/, item["custom"]["edition"])
+      end
+
+      def test_csl_json_a_description_rides_the_note
+        citation = with_edition({ "edition_description" => "Diwan. Tehran. 1941." })
+        item = JSON.parse(CiteFormat.csl_json(citation)).fetch(0)
+        assert_equal "dataset", item["type"]
+        assert_equal "Demo Corpus", item["publisher"]
+        assert_match(/Printed edition: Diwan\. Tehran\. 1941/, item["note"])
+      end
+
       def test_bibtex_format_escapes_and_dates
         bib = CiteFormat.bibtex(cite(PASSAGE))
         assert_match(/\A@misc\{nabu:demo:iliad:1,\n/, bib)

@@ -405,7 +405,9 @@ with one pin on GitHub or GitLab whose `canonical/<slug>/` is the checkout,
 the document's stored file at the pinned commit in the host's documented
 blob form (`Nabu::DocumentAddresses.git_blob`). Nothing else is guessed. A
 Perseus-family citation also names the printed edition (`Edition:` — the
-TEI header's editors and imprint date, as `nabu cite` prints it).
+TEI header's editors, edition title, place, publisher, imprint date and
+series, as `nabu cite` prints it; where the header holds no imprint, the
+work's `__cts__.xml` description of the edition, verbatim).
 
 ### `nabu_concord`
 
