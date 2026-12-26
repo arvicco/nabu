@@ -111,3 +111,35 @@ dl.codes dd { margin: 0; }
   .kwic .kwic-head:nth-child(4) { display: none; }
   .kwic .kwic-meta { grid-column: 1 / -1; padding-left: 0; white-space: normal; }
 }
+/* Labels — the strip on every text and entry (labelStrip in app.js):
+   language or lect · date · kind · place · licence. The language label is
+   filled with its family's hue; the others are outlined in one neutral
+   colour, so a filled label always means language. The hue table is here
+   and only here: thirty fills per theme, each checked for contrast (WCAG
+   AA, 4.5:1) against --fam-ink in test/ui/label_hues_test.rb. */
+:root {
+  --fam-ink: #1d1b18; --lab-line: #8f8879; --fam-none: #e6e0d4;
+  --fam-0: #eaa4a4; --fam-1: #d7eeb5; --fam-2: #c5f1e9; --fam-3: #b2a4ea; --fam-4: #eeb5cb; --fam-5: #f1f1c5;
+  --fam-6: #a4eac0; --fam-7: #b5c0ee; --fam-8: #f1c5e9; --fam-9: #eacea4; --fam-10: #b5eeb5; --fam-11: #c5e0f1;
+  --fam-12: #dca4ea; --fam-13: #eec0b5; --fam-14: #d7f1c5; --fam-15: #a4eaea; --fam-16: #cbb5ee; --fam-17: #f1c5ce;
+  --fam-18: #dceaa4; --fam-19: #b5eed7; --fam-20: #c5c5f1; --fam-21: #eaa4ce; --fam-22: #eee2b5; --fam-23: #c5f1ce;
+  --fam-24: #a4c0ea; --fam-25: #eeb5ee; --fam-26: #f1d7c5; --fam-27: #b2eaa4; --fam-28: #b5e2ee; --fam-29: #e0c5f1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fam-ink: #f3eee4; --lab-line: #7d776b; --fam-none: #3a372e;
+    --fam-0: #502121; --fam-1: #455b25; --fam-2: #296559; --fam-3: #2a2150; --fam-4: #5b253a; --fam-5: #656529;
+    --fam-6: #215033; --fam-7: #25305b; --fam-8: #652959; --fam-9: #503d21; --fam-10: #255b25; --fam-11: #294d65;
+    --fam-12: #462150; --fam-13: #5b3025; --fam-14: #416529; --fam-15: #215050; --fam-16: #3a255b; --fam-17: #652935;
+    --fam-18: #465021; --fam-19: #255b45; --fam-20: #292965; --fam-21: #50213d; --fam-22: #5b5025; --fam-23: #296535;
+    --fam-24: #213350; --fam-25: #5b255b; --fam-26: #654129; --fam-27: #2a5021; --fam-28: #25505b; --fam-29: #4d2965;
+  }
+}
+.labels { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; font-size: .85em;
+  vertical-align: middle; }
+.strip { margin: 0 0 6px; }
+.lab { border: 1px solid var(--lab-line); border-radius: 4px; padding: 0 6px; color: var(--fg); white-space: nowrap; }
+.lab.lang { background: var(--lab-fill, var(--fam-none)); color: var(--fam-ink); border-color: transparent;
+  font-weight: 600; }
+.lab.lang.uncertain { border: 1px dashed var(--fam-ink); }
+table.overview td.labels-cell { white-space: normal; }

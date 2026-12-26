@@ -25,9 +25,13 @@ module UI
       %w[citation] => "data.citation",
       %w[document_url] => "data.document_url"
     }.freeze
+    # A hit's label strip (labelStrip reads any record as `record`).
     SEARCH_KEYS = {
-      %w[date span] => "hit.date.span",
-      %w[date basis] => "hit.date.basis"
+      %w[date span] => "record.date.span",
+      %w[date basis] => "record.date.basis",
+      %w[language_name] => '"language_name"',
+      %w[family] => "record.family",
+      %w[license_class] => "record.license_class"
     }.freeze
     # The context the read screen asks for, as app.js names it.
     CONTEXT_ARGUMENT = "context: CONTEXT_LINES"
@@ -56,7 +60,8 @@ module UI
     end
 
     def answer(endpoint, args)
-      app = Nabu::UI::App.new(tools: Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext), port: 8790)
+      tools = Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext, lects: LabelRegistry.lects)
+      app = Nabu::UI::App.new(tools: tools, port: 8790)
       request = Request.new(verb: "POST", path: "/api/#{endpoint}", body: JSON.generate(args),
                             headers: { "host" => "127.0.0.1:8790", "content-type" => "application/json" })
       JSON.parse(app.call(request).body).fetch("data")

@@ -1062,6 +1062,41 @@ reader-side twin of §9 and adds no engine of its own.
   the shown lines in the page (a Blob download; the server writes
   nothing). Each line carries a language-and-date label from the row's
   `date` (nabu_search's hit shape: span, basis, century).
+- **Every text and entry is labelled.** One component, `labelStrip(record)`
+  in `app.js`, draws the same strip on the search hit, the head of the read
+  screen, the other copies of a work, a document's head, both sides of the
+  translation view, the dictionary entry card and each overview row: the
+  language or lect · date · kind · place · licence class, the parts the
+  record holds, in that order (nothing held, nothing shown — never
+  "unknown"). The record side is one code path for the pages, the
+  assistants and the command line, `Query::RecordLabels`: names from the
+  lect registry (`Nabu::Lects` — an anchor's or a stage's name), else the
+  library's own language names (`Nabu::Languages`); `family` is the top
+  anchor of the lect's line of descent (the registry's parent walk). A
+  search hit gains `language_name`, `lect`, `lect_name`, `family`, `kind`
+  (the house taxonomy's values, " · "-joined) and `place` (the place named
+  on the document's primary axis row), and `lect_certainty` below certain,
+  read for the whole page with the date (four keyed reads; under a
+  millisecond a page of twenty hits on the full library once warm). The
+  passage and document records gain `language_name`, `lect_name`, `family`
+  (a passage also its document's `kind` rows, a document its `lect`); the
+  translation view's sides and a work's other holdings gain the names and
+  family; a dictionary entry and an overview row gain `lect` (the shelf's
+  own lect from the dictionary census, where it names more than the code —
+  a reconstruction shelf's proto-language), `lect_name`, `language_name`,
+  `family`. Existing keys are unchanged. The command line's search hit
+  line appends the same parts (`RecordLabels.line`). On the page the
+  language label is filled with its family's hue — thirty fills per theme
+  in `app.css`, the families held most fixed to distinct hues in `app.js`
+  (`FAMILY_HUE`), any other taking one from its code — a lect placed with
+  less than full certainty has a dashed outline, and the code and tier are
+  in its tooltip; date, kind and place are outlined in one neutral colour,
+  so a filled label always means language, and every label has its words.
+  `test/ui/label_hues_test.rb` checks each fill against the label's ink at
+  WCAG AA in both themes; `test/ui/label_strip_test.rb` runs `app.js`
+  under a minimal stand-in document (Node, when installed) over real tool
+  answers and fails any card of text or entry drawn without a language
+  label.
 - **Not yet.** No setup screens (choosing, fetching, progress): they write
   to the library and get their own design.
 
