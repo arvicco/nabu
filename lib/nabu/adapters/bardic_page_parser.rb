@@ -152,6 +152,12 @@ module Nabu
       BREAK = "\u2028"
       NO_TEXT = ["", "N"].freeze
 
+      # The form's surname placeholders: "Identified by Christian name
+      # only" (134 links in the held pages) names no family; "Saint
+      # (identified by Christian name only)" (165) names a saint.
+      NAME_ONLY = /identified by Christian name only/i
+      SAINT = /\ASaint\b/
+
       # [not_before, not_after] for a period code, or nil.
       def self.period_years(code)
         return nil unless PERIODS.key?(code.to_s)
@@ -174,6 +180,13 @@ module Nabu
       def self.compose_names(christian, surnames)
         christian = christian.grep_v(/\AIdentified only by/i)
         surnames = surnames.uniq
+        if surnames.any? { |name| name.match?(NAME_ONLY) }
+          saint = surnames.any? { |name| name.match?(SAINT) }
+          surnames = surnames.grep_v(NAME_ONLY)
+          return nil if saint && surnames.any?
+
+          christian = christian.map { |name| "Saint #{name}" } if saint
+        end
         return surnames if christian.empty?
         return christian if surnames.empty?
         return nil if surnames.size > 1

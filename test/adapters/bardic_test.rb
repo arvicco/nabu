@@ -128,6 +128,14 @@ class BardicTest < Minitest::Test
     assert_equal ["Gormlaith"], compose.call(["Gormlaith"], [])
   end
 
+  # The form's surname placeholders are no surnames (poems 66 and 10).
+  def test_surname_placeholders_name_no_family
+    compose = ->(christian, surnames) { PARSER.compose_names(christian, surnames) }
+    assert_equal ["Eoghan"], compose.call(["Eoghan"], ["Identified by Christian name only"])
+    assert_equal ["Saint Muire"], compose.call(["Muire"], ["Saint (identified by Christian name only)"])
+    assert_nil compose.call(%w[Muire Tadhg], ["Saint (identified by Christian name only)", "Ó Dálaigh"])
+  end
+
   def test_poem_1_stanzas_join_their_lines
     document = parse(POEM1)
     assert_equal "ghc", document.language
