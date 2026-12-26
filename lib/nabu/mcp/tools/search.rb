@@ -316,7 +316,7 @@ module Nabu
       # const: the --translations composition set
       TRANSLATIONS_ARGS = %w[translations query lang license source axis limit include_restricted].freeze
       # const: the sibling-editions lane's label in its edition_note
-      EDITIONS_LANE = "sibling translation editions (show --parallel's pairing); hits are the original " \
+      EDITIONS_LANE = "sibling translation editions (the translation-beside pairing); hits are the original " \
                       "passages each matching translation line aligns to"
       # const: the --annotations composition set
       ANNOTATIONS_ARGS = %w[annotations query lang license source axis limit include_restricted].freeze
