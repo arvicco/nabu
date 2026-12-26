@@ -708,6 +708,11 @@ $ bin/nabu formulas aspr --min-count 5
 graph: every batch-produced edge touching a URN — parallels, formulas,
 cognates — with its evidence and a provenance footer naming the producing
 run. Edges live in their own journal database and survive catalog rebuilds.
+The mined passage-to-passage parallels cover part of the library only:
+Matthew in the SBLGNT, the Perseus Latin shelf, and one run over the
+Book of Changes commentaries of the Kanripo classics (KR1a). Elsewhere a
+URN shows the edges the other producers wrote (references, formulas,
+cognates, translations), or none.
 
 **Vocabulary profiling** (`nabu vocab URN`) computes a lemma-frequency
 profile of a document or range against the gold-lemma corpus: distinctive
