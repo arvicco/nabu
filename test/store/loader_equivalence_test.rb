@@ -295,7 +295,7 @@ module Store
     # the payload and fails the pin loudly.
     def report_payload(report)
       delta = report.index_delta
-      counts = report.to_h.except(:index_delta)
+      counts = report.to_h.except(:index_delta, :findings)
                      .reject { |key, value| %i[parse_withdrawn parse_held].include?(key) && value.zero? }
       counts.merge(
         upserted: [delta.upserted_ids.to_a.sort, delta.upserted_urns.to_a.sort],

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "../../query/cite"
+require_relative "../../query/changelog"
 require_relative "../../ops/library_state"
 require_relative "../../ops/rebuild_entry"
 
@@ -67,34 +68,52 @@ module Nabu
       ledger&.disconnect
     end
 
-    desc "changelog SOURCE", "A source's recorded syncs from the ledger: added/revised/withdrawn per sync"
+    desc "changelog [SOURCE]", "A source's recorded syncs from the ledger: counts per sync and what the last one found"
     long_desc <<~HELP, wrap: false
       List the syncs the history ledger recorded for SOURCE, newest first:
       the date, then how many documents/passages each sync added, revised
       and withdrawn. Only successful syncs are listed; a rebuild's replay
       re-adds the whole source into a fresh catalog and is not a change,
       so replays are left out. A sync that changed nothing is listed with
-      zero counts.
+      zero counts. When the newest attempt did not succeed (a fetch that
+      failed, a breaker that aborted), a line above the list says so with
+      its reason.
 
-      Example:
+      Under the newest sync stand its FINDINGS, failures first: each file
+      that quarantined with its error, each document withdrawn with its
+      reason, each collision, and each stage held or deferred with its
+      reason. At most 100 are kept per kind and run; the rest are counted
+      ("… and N more"). Findings are recorded from the sync that brings
+      this feature on; older syncs have none.
+
+      --last N prints the findings under the newest N syncs; --run ID
+      prints one recorded sync (any status) with its findings.
+
+      --batch (no SOURCE) reads the newest batch of syncs — the sources a
+      `sync --all` ran in one process — every source with its counts and
+      its findings, failures first.
+
+      Examples:
         nabu changelog perseus-greek
         nabu changelog perseus-greek --limit 5
+        nabu changelog perseus-latin --last 3
+        nabu changelog --run 4211
+        nabu changelog --batch
     HELP
     option :limit, type: :numeric, default: 50, desc: "How many syncs to list (newest first)"
-    def changelog(slug)
+    option :last, type: :numeric, default: 1, desc: "Print the findings under the newest N syncs (0: none)"
+    option :run, type: :numeric, desc: "Print one recorded sync by its ledger id, with its findings"
+    option :batch, type: :boolean, default: false,
+                   desc: "The newest sync batch (one sync --all): every source, failures first"
+    def changelog(slug = nil)
       config = Nabu::Config.load
       ledger = open_readonly_ledger(config)
-      runs = ledger ? changelog_runs(ledger, slug) : []
-      raise Thor::Error, "no recorded syncs for #{slug}" if runs.empty?
+      log = Nabu::Query::Changelog.new(ledger)
+      return changelog_batch(log) if options[:batch]
+      return changelog_run(log, slug, options[:run]) if options[:run]
+      raise Thor::Error, "changelog: name a SOURCE, or pass --batch or --run ID" if slug.nil?
 
-      shown = runs.first([options[:limit].to_i, 1].max)
-      noun = runs.size == 1 ? "sync" : "syncs"
-      more = shown.size < runs.size ? ", showing #{shown.size}" : ""
-      say "#{slug} — #{runs.size} recorded #{noun} (newest first; dates only#{more})"
-      shown.each do |run|
-        say "  #{run_date(run[:finished_at])}  +#{run[:added]} added  ~#{run[:updated]} revised  " \
-            "-#{run[:withdrawn_count]} withdrawn"
-      end
+      changelog_source(log, slug)
     ensure
       ledger&.disconnect
     end
@@ -106,16 +125,45 @@ module Nabu
         Nabu::Store.connect(config.history_path, readonly: true)
       end
 
-      def changelog_runs(ledger, slug)
-        return [] unless ledger.table_exists?(:runs)
+      def changelog_source(log, slug)
+        runs = log.succeeded(slug)
+        raise Thor::Error, "no recorded syncs for #{slug}" if runs.empty?
 
-        ledger[:runs].where(source_slug: slug, kind: "sync", status: "succeeded").exclude(finished_at: nil)
-                     .order(Sequel.desc(:finished_at), Sequel.desc(:id))
-                     .select(:finished_at, :added, :updated, :withdrawn_count).all
+        shown = runs.first([options[:limit].to_i, 1].max)
+        noun = runs.size == 1 ? "sync" : "syncs"
+        more = shown.size < runs.size ? ", showing #{shown.size}" : ""
+        say "#{slug} — #{runs.size} recorded #{noun} (newest first; dates only#{more})"
+        latest = log.latest(slug)
+        say "  latest attempt: #{log.failure_line(latest)}" if latest && latest[:status] != "succeeded"
+        with_findings = [options[:last].to_i, 0].max
+        shown.each_with_index do |run, index|
+          say "  #{log.counts_line(run)}"
+          log.finding_lines(run, indent: "    ").each { |line| say line } if index < with_findings
+        end
       end
 
-      def run_date(value)
-        (value.is_a?(Time) ? value : Time.parse(value.to_s)).to_date.iso8601
+      def changelog_run(log, slug, id)
+        run = log.run(id)
+        raise Thor::Error, "no recorded sync with id #{id}" if run.nil?
+        raise Thor::Error, "sync #{id} is of #{run[:source_slug]}, not #{slug}" if slug && run[:source_slug] != slug
+
+        say "#{run[:source_slug]} — sync #{run[:id]} (#{run[:status]}; dates only)"
+        say "  #{run[:status] == 'succeeded' ? log.counts_line(run) : log.failure_line(run)}"
+        log.finding_lines(run, indent: "    ").each { |line| say line }
+      end
+
+      def changelog_batch(log)
+        rows = log.batch
+        raise Thor::Error, "no recorded sync batch (no sync row carries its process id)" if rows.empty?
+
+        failed = rows.count { |row| row[:status] != "succeeded" }
+        say "sync batch of #{log.date(rows.map { |row| row[:started_at] }.min)} — #{rows.size} source(s), " \
+            "#{failed} not succeeded (failures first; dates only)"
+        rows.each do |row|
+          state = row[:status] == "succeeded" ? log.counts_line(row) : log.failure_line(row)
+          say "  #{row[:source_slug]}  #{state}"
+          log.finding_lines(row, indent: "    ").each { |line| say line }
+        end
       end
 
       # The library state, recorded at the end of a rebuild (either

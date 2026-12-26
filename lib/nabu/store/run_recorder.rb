@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "run_findings"
+
 module Nabu
   module Store
     # Wraps a sync/rebuild in a `runs` row (architecture §8) — written to the
@@ -198,6 +200,7 @@ module Nabu
         run = Run.create(**fields)
         result = yield(run)
         run.update(loaded_at: @clock.call, **counts_from(result))
+        record_findings(run, result)
         run
       rescue StandardError => e
         status = e.is_a?(Nabu::SyncAborted) ? "aborted" : "failed"
@@ -206,6 +209,15 @@ module Nabu
       end
 
       private
+
+      # A sync's per-document findings beside its row (ledger 018). Only
+      # syncs: a rebuild replay re-derives the whole corpus and its
+      # quarantines are the standing ones the syncs already named.
+      def record_findings(run, result)
+        return unless @kind == "sync" && result.is_a?(LoadReport)
+
+        RunFindings.record!(Run.db, run_id: run.id, findings: result.findings)
+      end
 
       def counts_from(result)
         return {} unless result.is_a?(LoadReport)

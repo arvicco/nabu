@@ -4,6 +4,7 @@ require "json"
 require_relative "content_hash"
 require_relative "language_dossier_loader"
 require_relative "../language_shelf"
+require_relative "run_findings"
 
 module Nabu
   module Store
@@ -109,8 +110,11 @@ module Nabu
         end
         @quarantines = []
         @superseded_journal = nil
+        # The names behind the counts (LoadReport#findings), bounded per kind.
+        @findings = RunFindings::Collector.new
         quarantine = lambda do |ref, error|
           counts[:errored] += 1
+          @findings.add("quarantined", ref.id, error.message)
           @quarantines << journal(event: "quarantined", params: { "ref_id" => ref.id, "error" => error.message })
           tick.call
         end
@@ -120,7 +124,8 @@ module Nabu
         LoadReport.new(
           added: counts[:added], updated: counts[:updated], skipped: counts[:skipped],
           withdrawn: counts[:withdrawn], errored: counts[:errored],
-          parse_withdrawn: counts[:parse_withdrawn], parse_held: counts[:parse_held]
+          parse_withdrawn: counts[:parse_withdrawn], parse_held: counts[:parse_held],
+          findings: @findings.list
         )
       end
 
@@ -160,6 +165,7 @@ module Nabu
         # aborts the load instead of being laundered into a quarantine.
         counts[:errored] += 1
         reached.each { |key| seen.delete(key) }
+        @findings&.add("quarantined", document.canonical_path, e.message)
         @quarantines << journal(event: "quarantined",
                                 params: { "path" => document.canonical_path, "error" => e.message })
       end
@@ -449,6 +455,7 @@ module Nabu
           absent.each do |id, _, _, urn, sha|
             DictionaryEntry.where(id: id).update(withdrawn: true)
             journal(event: "withdrawn", dictionary_entry_id: id)
+            @findings&.add("withdrawn", urn, parse_caused ? "absent after a quarantined file" : "upstream-gone")
             durable(event: "withdrawn", urn: urn, old_sha: sha)
             counts[:withdrawn] += 1
             counts[:parse_withdrawn] += 1 if parse_caused
