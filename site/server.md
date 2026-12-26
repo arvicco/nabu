@@ -1,10 +1,11 @@
 ---
-title: Nabu Server
+title: Server
 permalink: /server/
 description: >-
   Read your Nabu library in your web browser: one command opens pages for
-  search, reading a passage, the dictionaries, the sign cards and the
-  concordance, served from your own computer and read-only.
+  search, reading a passage, the dictionaries, the sign cards, the
+  concordance and a word's descent, served from your own computer and
+  read-only.
 ---
 
 Nabu Server is the way into your library for readers who would rather
