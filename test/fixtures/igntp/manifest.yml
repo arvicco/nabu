@@ -36,3 +36,28 @@ files:
     url: https://edata.bham.ac.uk/1109/112/NT_GRC_1837_Eph.xml
     whole: false
     trim: the abs 1.1, 1.2 kept; their opening pb/cb restored (header CC BY-NC-SA, kept under its terms)
+  # Added 2026-12-26 — Galatians (record 1107), Romans (1111), GA 655 (1367).
+  - path: gal/NT_GRC_0174_Gal.xml
+    url: https://edata.bham.ac.uk/1107/39/NT_GRC_0174_Gal.xml
+    whole: true
+    trim: none (the zip member; byte-identical)
+  - path: gal/NT_GRC_1523S2_Gal.xml
+    url: https://edata.bham.ac.uk/1107/128/NT_GRC_1523S2_Gal.xml
+    whole: true
+    trim: none (the zip member; byte-identical)
+  - path: gal/NT_GRC_51_Gal.xml
+    url: https://edata.bham.ac.uk/1107/54/NT_GRC_51_Gal.xml
+    whole: false
+    trim: the abs Gal.inscriptio, 1.1, 1.2 kept; their opening pb/cb restored (header CC BY-NC-SA, kept under its terms)
+  - path: rom/NT_GRC_P113_Rom.xml
+    url: https://edata.bham.ac.uk/1111/16/NT_GRC_P113_Rom.xml
+    whole: true
+    trim: none (the zip member; byte-identical)
+  - path: rom/NT_GRC_1_Rom.xml
+    url: https://edata.bham.ac.uk/1111/42/NT_GRC_1_Rom.xml
+    whole: false
+    trim: the abs 1.1, 1.2 kept; their opening pb/cb restored (header CC BY-NC-SA, kept under its terms)
+  - path: mark/NT_GRC_655_Mark.xml
+    url: https://edata.bham.ac.uk/1367/3/NT_GRC_655_Mark.xml
+    whole: false
+    trim: the abs Mark.inscriptio, 1.1, 1.2 kept; their opening pb/cb restored (header CC BY-NC-SA, kept under its terms)

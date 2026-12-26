@@ -6,9 +6,13 @@ require "fileutils"
 require "json"
 require "digest"
 
-# IGNTP — transcriptions of the Greek manuscripts of Ephesians (eData record
-# 1109). Fixture ground truth (retrieved 2026-12-20, test/fixtures/igntp/
-# README.md): seven real transcriptions under eph/ — P92 whole; 012, 1838,
+# IGNTP — transcriptions of Greek New Testament manuscripts (eData records
+# 1109 Ephesians, 1107 Galatians, 1111 Romans, 1367 GA 655). Fixture ground
+# truth (test/fixtures/igntp/README.md): under gal/, rom/ and mark/ six more
+# (2026-12-26) — 0174 and 1523S2 (a second supplement) whole, 51 trimmed (a
+# CC BY-NC-SA header), P113 whole, 1 trimmed (CC BY-NC-SA), GA 655's Mark
+# trimmed (its Liste key in an altIdentifier). Under eph/ (2026-12-20) seven
+# real transcriptions — P92 whole; 012, 1838,
 # 075S, 2008 and L156 trimmed to the verses that carry the title and
 # colophon, margins, interleaved page-split parts, a supplement, a
 # dittography and a lectionary's repeated readings; 1837 trimmed, one of the
@@ -31,8 +35,10 @@ class IgntpTest < Minitest::Test
 
   def adapter(**knobs) = ADAPTER.new(**knobs)
 
+  # "p92" (Ephesians) or "gal:0174".
   def document(slug)
-    ref = adapter.discover(FIXTURES).find { |r| r.id == "#{URN}#{slug}" }
+    urn = slug.include?(":") ? "urn:nabu:igntp:#{slug}" : "#{URN}#{slug}"
+    ref = adapter.discover(FIXTURES).find { |r| r.id == urn }
     refute_nil ref, "no ref for #{slug}"
     adapter.parse(ref)
   end
@@ -44,10 +50,10 @@ class IgntpTest < Minitest::Test
     assert_equal SLUG, manifest.id
     assert_equal "attribution", manifest.license_class
     assert_match(%r{Creative Commons Attribution 4\.0.*creativecommons\.org/licenses/by/4\.0}, manifest.license)
-    assert_match(/157 files are CC BY 4\.0; six .* by-nc-sa.* \(class nc\)\. The ECM base text is not used/,
-                 manifest.license)
+    assert_match(/by-nc-sa" \(6 of Ephesians, 36 of Galatians, 9 of Romans, the four of GA 655\)/, manifest.license)
+    assert_match(/\(class nc\)\. The ECM base texts are not used\z/, manifest.license)
     assert_includes manifest.credit, "International Greek New Testament Project"
-    assert_includes manifest.credit, "10.25500/edata.bham.00001109"
+    %w[00001109 00001107 00001111 00001367].each { |record| assert_includes manifest.credit, "edata.bham.#{record}" }
     assert_equal "ntvmr-tei", manifest.parser_family, "the ntvmr family — the same IGNTP encoding"
   end
 
@@ -60,9 +66,11 @@ class IgntpTest < Minitest::Test
 
   # --- discover ----------------------------------------------------------------
 
-  def test_discover_mints_one_document_per_manuscript_by_its_ga_number
+  def test_discover_mints_one_document_per_manuscript_book_by_its_ga_number
     ids = adapter.discover(FIXTURES).map(&:id).sort
-    assert_equal %w[012 075s 1837 1838 2008 l156 p92].map { |slug| "#{URN}#{slug}" }, ids
+    expected = %w[eph:012 eph:075s eph:1837 eph:1838 eph:2008 eph:l156 eph:p92 gal:0174 gal:1523s2 gal:51 mark:655
+                  rom:1 rom:p113].map { |tail| "urn:nabu:igntp:#{tail}" }
+    assert_equal expected, ids
     skips = adapter.discovery_skips(FIXTURES)
     assert_equal [0, 0], [skips.skipped_by_rule, skips.unrecognized], skips.notes.inspect
   end
@@ -141,6 +149,53 @@ class IgntpTest < Minitest::Test
     assert_nil document("012").license_override, "a CC BY header keeps the source class"
   end
 
+  # --- Galatians, Romans, GA 655 --------------------------------------------------
+
+  def test_a_galatians_majuscule_files_under_its_book
+    doc = document("gal:0174")
+    assert_equal "GA 0174, Galatians (Location unknown, Zuletzt: Italy, (früher: Biblioteca Medicea Laurenziana " \
+                 "PSI II 118))", doc.title
+    assert_equal %w[0174 20174 majuscule gal], doc.metadata.values_at("ga", "liste_doc_id", "category", "book")
+    assert_equal "https://edata.bham.ac.uk/1107/", doc.metadata["record"]
+    assert_equal "10.25500/edata.bham.00001107", doc.metadata["doi"]
+    assert_equal(%w[gal.2.5 gal.2.6], doc.passages.map { |p| p.urn.delete_prefix("urn:nabu:igntp:gal:0174:") })
+    assert_equal "GAL 2.5", doc.passages.first.annotations["tokens"].first["citation_part"]
+  end
+
+  def test_a_numbered_supplement_names_its_manuscript
+    meta = document("gal:1523s2").metadata
+    assert_equal %w[1523S2 1523 minuscule], meta.values_at("ga", "supplement_of", "category")
+  end
+
+  def test_galatians_and_romans_noncommercial_headers_carry_class_nc
+    assert_equal "nc", document("gal:51").license_override
+    rom = document("rom:1")
+    assert_equal "nc", rom.license_override
+    assert_equal(%w[rom.1.1 rom.1.2], rom.passages.map { |p| p.urn.delete_prefix("urn:nabu:igntp:rom:1:") })
+    assert_nil document("rom:p113").license_override
+    assert_equal "https://edata.bham.ac.uk/1111/", rom.metadata["record"]
+  end
+
+  def test_ga655_reads_its_liste_key_from_the_alt_identifier
+    doc = document("mark:655")
+    assert_equal "GA 655, Mark (Berlin, Staatsbibliothek, Graec. 4º 39)", doc.title
+    assert_equal %w[655 30655 minuscule mark], doc.metadata.values_at("ga", "liste_doc_id", "category", "book")
+    assert_equal "nc", doc.license_override, "the header reads CC BY-NC-SA"
+    assert_equal "https://edata.bham.ac.uk/1367/", doc.metadata["record"]
+    assert_equal(%w[mark.inscriptio mark.1.1 mark.1.2],
+                 doc.passages.map { |p| p.urn.delete_prefix("urn:nabu:igntp:mark:655:") })
+    assert doc.passages[1].text.start_with?("αρχη του ευαγγελιου ιυ χυ υιου του θυ")
+  end
+
+  def test_a_file_in_another_books_directory_is_unrecognized
+    Dir.mktmpdir do |dir|
+      FileUtils.mkdir_p(File.join(dir, "rom"))
+      FileUtils.cp(File.join(FIXTURES, "gal", "NT_GRC_0174_Gal.xml"), File.join(dir, "rom"))
+      assert_empty adapter.discover(dir).to_a
+      assert_equal 1, adapter.discovery_skips(dir).unrecognized
+    end
+  end
+
   # --- the rejected grain (restricted specimen) ----------------------------------
 
   def test_the_base_text_is_skipped_by_rule
@@ -161,9 +216,9 @@ class IgntpTest < Minitest::Test
     body, sha = zip
     stub_request(:get, ADAPTER::ZIP_URL).to_return(status: 200, body: body)
     Dir.mktmpdir do |workdir|
-      report = adapter(pin: sha, members: 7).fetch(workdir)
-      assert_equal sha, report.sha
-      assert_match(%r{7 transcriptions unpacked into eph/}, report.notes)
+      report = adapter(deposits: [eph(sha)]).fetch(workdir)
+      assert_equal Digest::SHA256.hexdigest(sha), report.sha, "one digest over the deposits' pins"
+      assert_match(%r{eph: zip sha256 pin verified; 7 transcriptions unpacked into eph/}, report.notes)
       assert_equal 7, Dir.glob(File.join(workdir, "eph", "NT_GRC_*_Eph.xml")).size
       assert_equal %w[.igntp-fetch.json eph], Dir.children(workdir).sort, "no .git/, .DS_Store or __MACOSX/"
       state = JSON.parse(File.read(File.join(workdir, ".igntp-fetch.json")))
@@ -177,11 +232,29 @@ class IgntpTest < Minitest::Test
     body, sha = zip
     stub_request(:get, ADAPTER::ZIP_URL).to_return(status: 200, body: body)
     Dir.mktmpdir do |workdir|
-      adapter(pin: sha, members: 7).fetch(workdir)
+      adapter(deposits: [eph(sha)]).fetch(workdir)
       WebMock.reset!
-      report = adapter(pin: sha, members: 7).fetch(workdir)
-      assert_match(/held deposit reused \(7 transcriptions/, report.notes)
+      report = adapter(deposits: [eph(sha)]).fetch(workdir)
+      assert_match(/eph: held deposit reused \(pin #{sha[0, 12]}\)/, report.notes)
       assert_not_requested :get, ADAPTER::ZIP_URL
+    end
+  end
+
+  def test_a_files_deposit_pins_each_file_and_installs_it_under_its_book
+    bytes = File.binread(File.join(FIXTURES, "mark", "NT_GRC_655_Mark.xml"))
+    url = "https://edata.bham.ac.uk/1367/3/NT_GRC_655_Mark.xml"
+    deposit = ADAPTER::DEPOSITS.last.with(files: [{ url: url, sha256: Digest::SHA256.hexdigest(bytes),
+                                                    path: "mark/NT_GRC_655_Mark.xml" }])
+    stub_request(:get, url).to_return(status: 200, body: bytes)
+    Dir.mktmpdir do |workdir|
+      report = adapter(deposits: [deposit]).fetch(workdir)
+      assert_match(/ga655: 1 files, each sha256 pin verified/, report.notes)
+      assert_equal bytes, File.binread(File.join(workdir, "mark", "NT_GRC_655_Mark.xml"))
+      assert_equal ["mark/NT_GRC_655_Mark.xml"],
+                   JSON.parse(File.read(File.join(workdir, ".igntp-fetch-ga655.json")))["files"]
+      WebMock.reset!
+      assert_match(/ga655: held deposit reused/, adapter(deposits: [deposit]).fetch(workdir).notes)
+      assert_equal ["urn:nabu:igntp:mark:655"], adapter.discover(workdir).map(&:id)
     end
   end
 
@@ -189,8 +262,8 @@ class IgntpTest < Minitest::Test
     body, = zip
     stub_request(:get, ADAPTER::ZIP_URL).to_return(status: 200, body: body)
     Dir.mktmpdir do |workdir|
-      error = assert_raises(Nabu::FetchError) { adapter(members: 7).fetch(workdir) }
-      assert_match(/misses the sha256 pin/, error.message)
+      error = assert_raises(Nabu::FetchError) { adapter(deposits: [eph("0" * 64)]).fetch(workdir) }
+      assert_match(/Ephesians-transcriptions\.zip misses the sha256 pin/, error.message)
       assert_empty Dir.children(workdir)
     end
   end
@@ -199,8 +272,8 @@ class IgntpTest < Minitest::Test
     body, sha = zip
     stub_request(:get, ADAPTER::ZIP_URL).to_return(status: 200, body: body)
     Dir.mktmpdir do |workdir|
-      error = assert_raises(Nabu::FetchError) { adapter(pin: sha).fetch(workdir) }
-      assert_match(/holds 7 NT_GRC_\*_Eph\.xml member\(s\), the deposit 164/, error.message)
+      error = assert_raises(Nabu::FetchError) { adapter(deposits: [eph(sha, members: 164)]).fetch(workdir) }
+      assert_match(/eph's zip holds 7 NT_GRC_\*_Eph\.xml member\(s\), the deposit 164/, error.message)
       assert_empty Dir.children(workdir)
     end
   end
@@ -212,18 +285,28 @@ class IgntpTest < Minitest::Test
       held = File.join(workdir, "eph", "NT_GRC_P92_Eph.xml")
       FileUtils.mkdir_p(File.dirname(held))
       File.write(held, "an older copy")
-      report = adapter(pin: sha, members: 7).fetch(workdir)
+      report = adapter(deposits: [eph(sha)]).fetch(workdir)
       assert_match(/atticked 1/, report.notes)
       assert_equal "an older copy", File.read(File.join(workdir, ".attic", "eph", "NT_GRC_P92_Eph.xml"))
       assert_equal File.binread(File.join(FIXTURES, "eph", "NT_GRC_P92_Eph.xml")), File.binread(held)
     end
   end
 
-  def test_the_probe_is_liveness_on_the_deposit_zip
-    target = ADAPTER.http_probe_targets.first
+  def test_the_probe_is_liveness_on_each_deposit
+    targets = ADAPTER.http_probe_targets
     assert_equal :http_zip, ADAPTER.remote_probe_strategy
-    assert_equal ADAPTER::ZIP_URL, target.zip_url
-    assert target.liveness_only
+    assert_equal [ADAPTER::ZIP_URL, "https://edata.bham.ac.uk/1107/7/Galatians-transcriptions.zip",
+                  "https://edata.bham.ac.uk/1111/5/Romans-transcriptions.zip",
+                  "https://edata.bham.ac.uk/1367/4/NT_GRC_655_Matt.xml"], targets.map(&:zip_url)
+    assert targets.all?(&:liveness_only)
+  end
+
+  def test_the_declared_deposits_match_the_records
+    gal, rom = ADAPTER::DEPOSITS.values_at(1, 2)
+    assert_equal ["ecm_galatians", "NT_GRC_*_Gal.xml", 228, "gal"],
+                 [gal.zip_top, gal.member_glob, gal.member_count, gal.dir]
+    assert_equal ["ecm_romans", 167, "10.25500/edata.bham.00001111"], [rom.zip_top, rom.member_count, rom.doi]
+    assert_equal 4, ADAPTER::DEPOSITS.last.files.size
   end
 
   private
@@ -234,6 +317,9 @@ class IgntpTest < Minitest::Test
     skip "#{SLUG} restricted specimen absent (the base text's header reserves its text to the German " \
          "Bible Society) — bytes live in local/fixtures/, never in git"
   end
+
+  # The declared Ephesians deposit re-pinned to the miniature zip.
+  def eph(pin, members: 7) = ADAPTER::DEPOSITS.first.with(zip_sha256: pin, member_count: members)
 
   # The deposit's shape in miniature: the seven fixture transcriptions under
   # ecm_ephesians/ beside the non-text members the real zip carries (a .git

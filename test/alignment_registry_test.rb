@@ -336,8 +336,8 @@ class AlignmentRegistryTest < Minitest::Test
     cntr = witnesses.drop(21).first(189)
     assert_equal(["Biblia Medieval "] * 2, witnesses.drop(21 + 189).first(2).map { |w| w.label[0, 16] },
                  "the medieval Castilian manuscripts follow the CNTR layer")
-    assert(witnesses.drop(21 + 189 + 2).all? { |w| w.label.start_with?("IGNTP Eph ") },
-           "the IGNTP Ephesians layer closes the work")
+    assert(witnesses.drop(21 + 189 + 2).all? { |w| w.label.start_with?("IGNTP ") },
+           "the IGNTP layers (Ephesians, Galatians, Romans, GA 655) close the work")
     assert(cntr.all? { |w| w.document_urn.start_with?("urn:nabu:cntr:") && w.extractor == "proiel-citation" })
     assert_equal ["CNTR P1", "urn:nabu:cntr:p1"], [cntr.first.label, cntr.first.document_urn]
     assert_equal "urn:nabu:cntr:p52", cntr.find { |w| w.label == "CNTR P52" }.document_urn
@@ -359,6 +359,23 @@ class AlignmentRegistryTest < Minitest::Test
     assert_equal %w[0320 1 33 665 1240 1837],
                  igntp.map { |w| w.label.delete_prefix("IGNTP Eph ") } & %w[1 33 665 0320 1240 1837],
                  "the six CC BY-NC-SA manuscripts are witnesses too, in Liste order"
+  end
+
+  # The IGNTP Galatians (227 — the zip's, GA 177 and 2892 among them),
+  # Romans (166) and GA 655 (one witness per gospel) layers.
+  def test_shipped_nt_work_carries_the_igntp_galatians_romans_and_ga655_witnesses
+    path = File.join(Nabu::Config::PROJECT_ROOT, "config", "alignments.yml")
+    witnesses = Nabu::AlignmentRegistry.load(path).work("nt").witnesses
+    gal = witnesses.select { |w| w.label.start_with?("IGNTP Gal ") }
+    rom = witnesses.select { |w| w.label.start_with?("IGNTP Rom ") }
+    assert_equal [227, 166], [gal.size, rom.size]
+    assert(gal.all? { |w| w.document_urn.start_with?("urn:nabu:igntp:gal:") && w.extractor == "proiel-citation" })
+    assert_equal %w[urn:nabu:igntp:gal:p46 urn:nabu:igntp:rom:p10], [gal.first.document_urn, rom.first.document_urn]
+    assert_equal %w[1523 1523S1 1523S2],
+                 gal.map { |w| w.label.delete_prefix("IGNTP Gal ") }.grep(/\A1523/), "a supplement after its manuscript"
+    gospels = %w[Matt Mark Luke John].map { |book| "IGNTP #{book} 655" }
+    assert_equal %w[urn:nabu:igntp:matt:655 urn:nabu:igntp:mark:655 urn:nabu:igntp:luke:655 urn:nabu:igntp:john:655],
+                 witnesses.select { |w| gospels.include?(w.label) }.map(&:document_urn)
   end
 
   def test_shipped_registry_loads_the_ot_work

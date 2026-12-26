@@ -194,6 +194,14 @@ class NtvmrTeiParserTest < Minitest::Test
     assert_equal "εν ω εχωμεν την παρρησιαν και την προσαγωγην εν πεποιθησει δια της πιστεως αυτου", v12.text
   end
 
+  # GA 655 (eData 1367): the title names "GA655" with no key; the Liste
+  # number stands in an altIdentifier.
+  def test_a_liste_alt_identifier_stands_in_for_a_missing_title_key
+    path = File.expand_path("../fixtures/igntp/mark/NT_GRC_655_Mark.xml", __dir__)
+    header = PARSER.parse(File.read(path), label: "655").header
+    assert_equal %w[GA655 30655], [header.ga, header.key]
+  end
+
   def test_the_book_table_is_the_na_order_with_the_hub_tokens
     assert_equal 27, PARSER::BOOKS.size
     assert_equal %w[Phlm phlm PHILEM], PARSER::BOOKS.fetch(18)

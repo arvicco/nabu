@@ -1,145 +1,187 @@
 # frozen_string_literal: true
 
-require "date"
-require "digest"
-require "fileutils"
-require "json"
-require "tmpdir"
-
-require_relative "../fetch/zip_fetch"
-require_relative "../fetch/wiki_fetch"
-require_relative "../redirect_follow"
-require_relative "../normalize"
-require_relative "../shell"
-require_relative "ntvmr_tei_parser"
-require_relative "source_read"
+require_relative "igntp_deposits"
 
 module Nabu
   module Adapters
     # igntp: the International Greek New Testament Project's transcriptions
-    # of the Greek manuscripts of the Epistle to the Ephesians — made for the
-    # Editio Critica Maior by IGNTP volunteers and the ERC CATENA project
-    # (2017–2022), each file two independent transcriptions reconciled
-    # against the images and proofread, deposited by H. A. G. Houghton,
-    # A. Myshrall and C. J. Smith in the University of Birmingham's eData
-    # repository (record 1109, DOI 10.25500/edata.bham.00001109, 2024-05-16):
-    # papyri, majuscules, minuscules (commentary manuscripts among them) and
-    # lectionaries, each verse as the scribe wrote it, with the correctors'
-    # readings beside it.
+    # of Greek New Testament manuscripts, deposited in the University of
+    # Birmingham's eData repository — the Pauline letters transcribed for the
+    # Editio Critica Maior by IGNTP volunteers and the ERC CATENA project,
+    # each file two independent transcriptions reconciled against the images
+    # and proofread (deposited by H. A. G. Houghton, A. Myshrall and C. J.
+    # Smith, R. Kevern for Galatians), and one gospel book transcribed whole
+    # for a Birmingham thesis: papyri, majuscules, minuscules (commentary
+    # manuscripts among them) and lectionaries, each verse as the scribe
+    # wrote it, with the correctors' readings beside it.
     #
-    # == License (read first-hand 2026-12-20)
+    # == Deposits (each read first-hand)
     #
-    # The record states "Licence: Creative Commons Attribution 4.0" (link
-    # creativecommons.org/licenses/by/4.0) on the zip, the synopsis and every
-    # one of the 163 manuscript files (DC.rights cc_by_4). The file headers
-    # say so in words: 151 "Attribution 4.0 International (CC BY 4.0) …" /
-    # "Licensed under a Creative Commons Attribution 4.0 International
-    # License (CC BY 4.0) …", 6 "This work is licensed under a Creative
-    # Commons Attribution 4.0 Unported License" (INTF transcriptions,
-    # "(C) … Institut für Neutestamentliche Textforschung"). Credit the IGNTP
-    # and the transcribers each header names (metadata "credits").
-    # 6 headers (GA 1, 33, 665, 0320, 1240, 1837) still read "Available for
+    # - eph — record 1109, doi:10.25500/edata.bham.00001109 (2024-05-16):
+    #   "XML transcriptions of 163 manuscripts of Ephesians"; read 2026-12-20.
+    # - gal — record 1107, doi:10.25500/edata.bham.00001107 (2024-05-13):
+    #   "XML transcriptions of 226 manuscripts of Galatians … created by
+    #   volunteers for the International Greek New Testament Project and
+    #   members of the ERC CATENA Project between 2012 and 2020"; read
+    #   2026-12-26.
+    # - rom — record 1111, doi:10.25500/edata.bham.00001111 (2024-05-17):
+    #   "XML transcriptions of 166 manuscripts of Romans … between 2018 and
+    #   2023"; read 2026-12-26.
+    # - ga655 — record 1367, doi:10.25500/edata.bham.00001367 (2025-09-26),
+    #   G. Oberholzer: "Transcriptions of the four gospels in this gospel
+    #   book copied in the tenth or eleventh century" (Berlin, Staatsbibliothek,
+    #   Graec. 4º 39); four files, one per gospel; read 2026-12-26.
+    #
+    # == License (read first-hand)
+    #
+    # Every record states "Licence: Creative Commons: Attribution 4.0"
+    # (creativecommons.org/licenses/by/4.0) on the zip and on every file
+    # (DC.rights cc_by_4). The headers say so in words ("Attribution 4.0
+    # International (CC BY 4.0) …", "Licensed under a Creative Commons
+    # Attribution 4.0 International License (CC BY 4.0) …", the INTF's
+    # "This work is licensed under a Creative Commons Attribution 4.0
+    # Unported License"). Some headers still read "Available for
     # noncommercial re-use provided attribution is made to the original
     # creators and the subsequent derivative is licensed as ShareAlike
-    # (Creative Commons by-nc-sa)". The record licenses the same files CC
-    # BY; the stricter statement is carried honestly: those six documents
-    # take license_override "nc" (the hrcak-marulana per-record precedent),
-    # the other 157 the source class (attribution).
-    # REJECTED by rule (specimen under local/fixtures): NT_GRC_basetext_Eph.xml,
-    # the ECM's base text — an edition, not a manuscript, and its header
-    # reserves the Novum Testamentum Graece text to the German Bible Society.
+    # (Creative Commons by-nc-sa)": 6 of Ephesians (GA 1, 33, 665, 0320,
+    # 1240, 1837), 36 of Galatians, 9 of Romans and all four GA 655 files.
+    # The records license the same files CC BY; the stricter statement is
+    # carried honestly: those documents take license_override "nc" (the
+    # hrcak-marulana per-record precedent), the rest the source class
+    # (attribution). Credit the IGNTP and the transcribers each header names
+    # (metadata "credits").
+    # REJECTED by rule (Ephesians specimen under local/fixtures): each zip's
+    # NT_GRC_basetext_<Book>.xml, the ECM's base text — an edition, not a
+    # manuscript, its header reserving the Novum Testamentum Graece text to
+    # the German Bible Society.
     #
-    # == Delivery grains (enumerated 2026-12-20)
+    # == Delivery grains (enumerated per record)
     #
-    # - the ZIP (record file 7, Ephesians-transcriptions.zip, 23,289,211 B,
-    #   md5 80c47de724556640c5a61656b47ce1c8 as the record states) — TAKEN:
-    #   ecm_ephesians/ holds the 163 manuscript files + the base text
-    #   (NT_GRC_<GA>_Eph.xml, one per witness, the Gregory-Aland number in
-    #   the name and the title), beside the depositor's .git/ repository
-    #   (22 MB), a .DS_Store and __MACOSX/ AppleDouble forks. Only the 164
-    #   NT_GRC_*_Eph.xml members are unpacked: the rest is never text, and a
-    #   .git/ under canonical/ would turn the tree into an embedded repo for
-    #   the identity walk.
-    # - the 163 individual manuscript files (record files 10…172) — the
-    #   same transcriptions one by one; subsumed by the zip, never fetched.
-    # - the synopsis (Ephesians-synopsis.xml / .html, every manuscript's
-    #   reading verse by verse) — derived from these files; not fetched.
+    # - the ZIP of each Pauline record (eph 23,289,211 B; gal 34,820,922 B;
+    #   rom 68,958,953 B, each md5 = the record's stated checksum) — TAKEN:
+    #   ecm_<book>/ holds the manuscript files + the base text
+    #   (NT_GRC_<GA>_<Book>.xml), beside the depositor's .git/ repository,
+    #   .DS_Store, .gitignore and __MACOSX/ forks. Only the NT_GRC_*_<Book>.xml
+    #   members are unpacked: a .git/ under canonical/ would turn the tree
+    #   into an embedded repo for the identity walk.
+    # - the manuscript files one by one — the same transcriptions; subsumed
+    #   by the zip, never fetched.
+    # - each record's synopsis (<Book>-synopsis.xml / .html, every
+    #   manuscript's reading verse by verse) — derived from these files.
+    # - GA 655's four TEI files — TAKEN one by one (no zip of them); the
+    #   record's GA655-PDF-transcriptions.zip is the same text as PDF.
     # - the IGNTP encoding guidelines (ePapers 4301) — documentation.
     #
-    # == Reconciliation (the whole zip, 2026-12-20)
+    # == Reconciliation
     #
-    # The record's description: "XML transcriptions of 163 manuscripts of
-    # Ephesians"; it lists 163 manuscript files, and the zip's 164 members
-    # are exactly those 163 + the base text. Accepted 163 (157 attribution
-    # + 6 nc) + skipped by rule 1 (the base text) = 164. Dry parse of the
-    # 163: 22,820 passages, 356,729 tokens (0 errors) — the verse passages,
-    # the books' titles and colophons, and the further occurrences (a verse
-    # read in a second lection, a dittography, a catena's repeated lemma);
-    # letterless verses mint nothing.
+    # eph (2026-12-20): 163 manuscript files listed, the zip's 164 members =
+    # those + the base text; 163 accepted (157 attribution + 6 nc) + 1 skipped
+    # by rule; dry parse 22,820 passages, 356,729 tokens.
+    # gal (2026-12-26): the description says 226 manuscripts; the record
+    # lists 226 manuscript files, one of them GA 33 twice (files 49 and 50)
+    # — 225 distinct; the zip's 228 NT_GRC_*_Gal.xml members are those 225 +
+    # GA 177 and GA 2892 (in the zip, not listed one by one) + the base text.
+    # Accepted 227 (191 attribution + 36 nc) + 1 skipped by rule.
+    # rom (2026-12-26): 166 described and listed; the zip's 167 members =
+    # those + the base text. Accepted 166 (157 attribution + 9 nc) + 1 skipped.
+    # ga655: 4 files listed, 4 accepted (nc).
+    # Dry parse of the new 397 (2026-12-26, 0 errors, 49 nc): Galatians
+    # 30,965 passages, Romans 58,105, GA 655 3,820 (Matt 1,072, Mark 680,
+    # Luke 1,188, John 880) — 92,890 passages, 1,487,922 tokens.
     #
     # == Documents and passages
     #
-    # Document = one manuscript's Ephesians, urn urn:nabu:igntp:eph:<GA
-    # slug> (the file's GA token downcased: p46, 01, 075s — a supplement
-    # written by a later hand into GA 075 —, 1739, l156); passage = verse
-    # (…:eph.1.1), the title and colophon (…:eph.inscriptio /
-    # eph.subscriptio), a further occurrence lettered (…:eph.4.16.b).
-    # Text and annotations: NtvmrTeiParser (the ntvmr-tei family — this is
-    # the same IGNTP encoding the INTF's NTVMR serves): the first hand's
-    # reading, restorations read through, nomina sacra as written;
-    # corrections, the extant reading, Leiden counts, margins and per-word
-    # tokens with the nt hub's citation_part ride annotations. Every
+    # Document = one manuscript's book, urn urn:nabu:igntp:<book>:<GA slug>
+    # (the file's GA token downcased: p46, 01, 075s — a supplement written by
+    # a later hand into GA 075 —, 1739, l156; GA 655's gospels
+    # urn:nabu:igntp:matt:655 …); passage = verse (…:eph.1.1), the title and
+    # colophon (…:eph.inscriptio / eph.subscriptio), a further occurrence
+    # lettered (…:eph.4.16.b). Text and annotations: NtvmrTeiParser. Every
     # witness is registered in the nt alignment hub (config/alignments.yml).
     #
     # == Axes (aggressive mining)
     #
-    # - date — none in the deposit: the headers date the transcription and
+    # - date — none in the deposits: the headers date the transcription and
     #   its archiving only. The manuscripts' dates come at the timeline from
-    #   the Gregory–Aland reference table (config/gregory_aland_dates.yml,
-    #   Wikipedia's lists of NT manuscripts after Aland's Liste) keyed on
-    #   metadata "ga" — class attributed, never the deposit's claim; a
-    #   supplement (supplement_of) stays undated.
-    # - place — none: msIdentifier (and msFrag for a manuscript in several
-    #   libraries) is the PRESENT holding, metadata only.
+    #   the Gregory–Aland reference table (config/gregory_aland_dates.yml)
+    #   keyed on metadata "ga" — class attributed; a supplement stays undated.
+    # - place — none: msIdentifier (and msFrag) is the PRESENT holding,
+    #   metadata only.
     # - category — papyrus / majuscule / minuscule / lectionary from the
-    #   title's key (the INTF Liste docID: 1xxxx … 4xxxx), metadata + facet.
-    class Igntp < Nabu::Adapter
+    #   INTF Liste docID (the title's key, or GA 655's altIdentifier).
+    class Igntp < IgntpDeposits
       SLUG = "igntp"
-      RECORD_URL = "https://edata.bham.ac.uk/1109/"
-      DOI = "10.25500/edata.bham.00001109"
-      ZIP_URL = "https://edata.bham.ac.uk/1109/7/Ephesians-transcriptions.zip"
-      # sha256 of the zip downloaded 2026-12-20 (23,289,211 B; its md5
-      # matched the record's stated checksum).
-      ZIP_SHA256 = "e631ea6a649579f3bb584d623938bee88f56862a908fa35b0907781cfd41dce9"
-      ZIP_TOP = "ecm_ephesians"
-      MEMBER_GLOB = "NT_GRC_*_Eph.xml"
-      MEMBERS = 164
-      BOOK_DIR = "eph"
-      STATE_FILE = ".igntp-fetch.json"
-      FILE_NAME = /\ANT_GRC_(.+)_Eph\.xml\z/
-      BASE_TEXT = "basetext"
-      URN_PREFIX = "urn:nabu:igntp:eph:"
       LANGUAGE = "grc"
       CATEGORIES = { "1" => "papyrus", "2" => "majuscule", "3" => "minuscule", "4" => "lectionary" }.freeze
       LISTE_KEY = /\A[1-4]\d{4}\z/
-      SUPPLEMENT = /\A(.+)S\z/
-      # The class a NonCommercial header carries per document (see License).
-      NONCOMMERCIAL_CLASS = "nc"
+      # A later hand's supplement: 075S, or numbered when there are several
+      # (1523S1, 1523S2 in Galatians, 1991S1/S2 in Romans).
+      SUPPLEMENT = /\A(.+)S\d*\z/
+      BASE_TEXT = "basetext"
+      # The file names' book words → the urn's book stem (= the directory).
+      BOOKS = { "Eph" => "eph", "Gal" => "gal", "Rom" => "rom", "Matt" => "matt", "Mark" => "mark",
+                "Luke" => "luke", "John" => "john" }.freeze
+      FILE_NAME = /\ANT_GRC_(.+)_(#{BOOKS.keys.join('|')})\.xml\z/
+      URN_PREFIX = "urn:nabu:igntp:"
+
+      # One Pauline record's zip: ecm_<letter>/NT_GRC_*_<Book>.xml into <id>/.
+      def self.zip_deposit(id:, record:, file:, letter:, book:, sha256:, members:, state_file: nil)
+        Deposit.new(id: id, record: "https://edata.bham.ac.uk/#{record}/",
+                    doi: format("10.25500/edata.bham.%08d", record),
+                    zip_url: "https://edata.bham.ac.uk/#{record}/#{file}", zip_sha256: sha256,
+                    zip_top: "ecm_#{letter}", member_glob: "NT_GRC_*_#{book}.xml", member_count: members, dir: id,
+                    state_file: state_file)
+      end
+
+      GA655_FILES = {
+        "Matt" => [4, "b6e7ed1cee21046845500ecd96d27362216158069684827ae4c1b2c458c90f51"],
+        "Mark" => [3, "fda64ea4cac2ba4d73d82f03c073deba8cc85bc9643f307f74b83a8b3465a742"],
+        "Luke" => [2, "ea3faaeb0a9f3f4e699546e5427c92e5dbaa4b8a45ec01c180ecb605870b82e4"],
+        "John" => [1, "ad2c49fd7d075b534fed3e741469f745c1538253f5b0b77ee3b33e92d945d623"]
+      }.freeze
+
+      DEPOSITS = [
+        # sha256 of the zips downloaded 2026-12-20 (eph) and 2026-12-26 (gal,
+        # rom); each md5 matched the record's stated checksum. The Ephesians
+        # deposit keeps its first state file name.
+        zip_deposit(id: "eph", record: 1109, file: "7/Ephesians-transcriptions.zip", letter: "ephesians",
+                    book: "Eph", members: 164,
+                    sha256: "e631ea6a649579f3bb584d623938bee88f56862a908fa35b0907781cfd41dce9",
+                    state_file: ".igntp-fetch.json"),
+        zip_deposit(id: "gal", record: 1107, file: "7/Galatians-transcriptions.zip", letter: "galatians",
+                    book: "Gal", members: 228,
+                    sha256: "0936872604212a85339cf3025c94e16e026f4b9e192b985b55d591a0fdda699e"),
+        zip_deposit(id: "rom", record: 1111, file: "5/Romans-transcriptions.zip", letter: "romans",
+                    book: "Rom", members: 167,
+                    sha256: "0ad29f5a4c09be3da4bbc4e3400441aa949c3ef653dca2364bcaec0ad12a43a5"),
+        Deposit.new(id: "ga655", record: "https://edata.bham.ac.uk/1367/", doi: "10.25500/edata.bham.00001367",
+                    files: GA655_FILES.map do |book, (number, sha)|
+                      { url: "https://edata.bham.ac.uk/1367/#{number}/NT_GRC_655_#{book}.xml", sha256: sha,
+                        path: "#{BOOKS.fetch(book)}/NT_GRC_655_#{book}.xml" }
+                    end)
+      ].freeze
+
+      # Back-compatible names of the first deposit (probes, docs).
+      RECORD_URL = DEPOSITS.first.record
+      DOI = DEPOSITS.first.doi
+      ZIP_URL = DEPOSITS.first.zip_url
 
       CREDIT = "The International Greek New Testament Project (IGNTP) and the transcribers each file names; " \
-               "deposited by H. A. G. Houghton, A. Myshrall and C. J. Smith, University of Birmingham eData " \
-               "(doi:#{DOI})".freeze
+               "deposited by H. A. G. Houghton, A. Myshrall and C. J. Smith (with R. Kevern for Galatians; " \
+               "G. Oberholzer for GA 655), University of Birmingham eData (doi:10.25500/edata.bham.00001109, " \
+               "doi:10.25500/edata.bham.00001107, doi:10.25500/edata.bham.00001111, " \
+               "doi:10.25500/edata.bham.00001367)"
 
       MANIFEST = Nabu::SourceManifest.new(
         id: SLUG,
-        name: "IGNTP — transcriptions of the Greek manuscripts of Ephesians (Editio Critica Maior)",
-        license: "Creative Commons Attribution 4.0 (the eData record, on every file: \"Licence: Creative " \
+        name: "IGNTP — transcriptions of Greek New Testament manuscripts (Ephesians, Galatians, Romans; GA 655)",
+        license: "Creative Commons Attribution 4.0 (each eData record, on every file: \"Licence: Creative " \
                  "Commons Attribution 4.0\", https://creativecommons.org/licenses/by/4.0; the headers: " \
                  "\"Attribution 4.0 International (CC BY 4.0) Available for re-use under a creative commons " \
                  "license provided attribution is made to the original creators\"). Credit the IGNTP and the " \
-                 "named transcribers. 157 files are CC BY 4.0; six (GA 1, 33, 665, 0320, 1240, 1837) whose " \
-                 "headers read \"Creative Commons by-nc-sa\" carry that stricter licence per document " \
-                 "(class nc). The ECM base text is not used",
+                 "named transcribers. Files whose headers read \"Creative Commons by-nc-sa\" (6 of Ephesians, " \
+                 "36 of Galatians, 9 of Romans, the four of GA 655) carry that stricter licence per document " \
+                 "(class nc). The ECM base texts are not used",
         license_class: "attribution",
         upstream_url: RECORD_URL,
         parser_family: "ntvmr-tei",
@@ -148,261 +190,74 @@ module Nabu
 
       def self.manifest = MANIFEST
 
-      def self.remote_probe_strategy = :http_zip
-
-      # Liveness on the zip itself (the deposit is fixed; the pin is the
-      # identity, so no state-file drift reading applies).
-      def self.http_probe_targets
-        [Nabu::Adapter::HttpProbeTarget.new(label: "Ephesians-transcriptions.zip", zip_url: ZIP_URL,
-                                            metadata_url: nil, state_subdir: "", liveness_only: true)]
-      end
-
       # The urn slug of a GA token: downcased, whitespace removed.
-      def self.ga_slug(token) = token.downcase.gsub(/[[:space:]]+/, "")
+      def self.ga_slug(token) = siglum_slug(token)
 
-      # +pin+ and +members+ override the zip sha and member count (tests; a
-      # re-pin drill).
-      def initialize(http: Nabu::ZipFetch.default_http, pin: ZIP_SHA256, members: MEMBERS, clock: -> { Time.now })
-        super()
-        @http = http
-        @pin = pin
-        @members = members
-        @clock = clock
-      end
-
-      # -- fetch -------------------------------------------------------------
-
-      # The deposit is fixed (a DOI'd record): a held tree whose state file
-      # carries the pin and whose 164 members are all present is reused with
-      # no request. Otherwise ONE GET of the zip, the sha256 pin checked
-      # before anything is written, the NT_GRC_*_Eph.xml members unpacked
-      # into eph/. A held member whose bytes differ is copied into the attic
-      # before it is replaced; nothing is ever deleted.
-      def fetch(workdir, progress: nil, force: false) # rubocop:disable Lint/UnusedMethodArgument
-        return held_report(workdir) if held?(workdir)
-
-        progress&.call("igntp: GET #{ZIP_URL}\n")
-        body = download
-        Dir.mktmpdir("igntp-") do |stage|
-          members = unpack!(body, stage)
-          atticked = install!(workdir, members)
-          write_state!(workdir, body)
-          notes = "zip sha256 pin verified; #{members.size} transcriptions unpacked into #{BOOK_DIR}/ " \
-                  "(.git/, .DS_Store and __MACOSX/ not unpacked)"
-          Nabu::FetchReport.new(sha: @pin, fetched_at: @clock.call,
-                                notes: [notes, attic_notes(atticked)].compact.join("; "))
-        end
-      rescue Nabu::Shell::Error => e
-        raise Nabu::FetchError, "igntp: unzip failed: #{e.message}"
-      end
-
-      # -- discover ----------------------------------------------------------
-
-      def discover(workdir, &block)
-        return enum_for(:discover, workdir) unless block
-
-        scan(workdir).fetch(:refs).each(&block)
-      end
-
-      def discovery_skips(workdir)
-        result = scan(workdir)
-        Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: result.fetch(:skipped).size,
-                                          unrecognized: result.fetch(:unrecognized).size,
-                                          notes: result.fetch(:skipped) + result.fetch(:unrecognized))
-      end
-
-      # -- parse -------------------------------------------------------------
+      # The header's GA number as the file names it ("GA655" → "655").
+      def self.header_ga(header) = header.ga&.delete_prefix("GA")
 
       def parse(document_ref)
-        result = NtvmrTeiParser.parse(read(document_ref.path), label: document_ref.path)
+        result = transcription(document_ref, "igntp transcription")
         header = result.header
         admit!(document_ref, header)
-        document = Nabu::Document.new(urn: document_ref.id, language: LANGUAGE, canonical_path: document_ref.path,
-                                      title: title_for(header), metadata: metadata_for(header, result),
-                                      license_override: header.noncommercial ? NONCOMMERCIAL_CLASS : nil)
-        result.verses.each do |verse|
-          document << Nabu::Passage.new(urn: "#{document_ref.id}:#{verse.urn_tail}", language: LANGUAGE,
-                                        text: verse.text, sequence: document.size + 1,
-                                        annotations: verse.annotations)
-        end
-        raise ParseError, "#{document_ref.path}: the transcription carries no lettered verse" if document.empty?
-
-        document
+        build(document_ref, result, language: LANGUAGE, title: title_for(header, document_ref),
+                                    metadata: metadata_for(header, result, document_ref),
+                                    license_override: header.noncommercial ? NONCOMMERCIAL_CLASS : nil)
       end
 
       private
 
-      # -- fetch internals ---------------------------------------------------
+      def classify(rel, path)
+        dir, name = rel.split("/", 2)
+        return [:unknown, "#{rel}: non-corpus file"] unless name && BOOKS.value?(dir) && !name.include?("/")
 
-      def held?(workdir)
-        state = read_state(workdir)
-        state && state["sha256"] == @pin && member_paths(workdir).size == @members
-      end
-
-      def held_report(workdir)
-        Nabu::FetchReport.new(sha: @pin, fetched_at: @clock.call,
-                              notes: "held deposit reused (#{member_paths(workdir).size} transcriptions, " \
-                                     "sha256 pin #{@pin[0, 12]}) — nothing fetched")
-      end
-
-      def download
-        response, = Nabu::RedirectFollow.get(ZIP_URL, http: @http, error: Nabu::FetchError,
-                                                      headers: { "User-Agent" => Nabu::WikiFetch::USER_AGENT })
-        body = response.body.to_s.b
-        sha = Digest::SHA256.hexdigest(body)
-        return body if sha == @pin
-
-        raise Nabu::FetchError, "igntp: the downloaded zip misses the sha256 pin (expected #{@pin}, got #{sha}, " \
-                                "#{body.bytesize} B) — the record is a fixed deposit; read #{RECORD_URL} before " \
-                                "re-pinning ZIP_SHA256"
-      end
-
-      # The zip's NT_GRC_*_Eph.xml members, unpacked under +stage+ → their
-      # paths. The member count is the deposit's own (163 + the base text).
-      def unpack!(body, stage)
-        zip = File.join(stage, "deposit.zip")
-        File.binwrite(zip, body)
-        Nabu::Shell.run("unzip", "-q", "-o", zip, "#{ZIP_TOP}/#{MEMBER_GLOB}", "-d", stage)
-        members = Dir.glob(File.join(stage, ZIP_TOP, MEMBER_GLOB))
-        return members if members.size == @members
-
-        raise Nabu::FetchError, "igntp: the zip holds #{members.size} #{MEMBER_GLOB} member(s), the deposit " \
-                                "#{@members} — nothing installed"
-      end
-
-      # Copies each member into eph/ (tmp+rename); a held file with other
-      # bytes goes to the attic first. Returns the atticked relative paths.
-      def install!(workdir, members)
-        dir = File.join(workdir, BOOK_DIR)
-        FileUtils.mkdir_p(dir)
-        members.sort.filter_map do |member|
-          target = File.join(dir, File.basename(member))
-          bytes = SourceRead.binary_file(member, &:read)
-          next if File.file?(target) && SourceRead.binary_file(target, &:read) == bytes
-
-          atticked = attic!(workdir, target) if File.file?(target)
-          write_atomic!(target, bytes)
-          atticked
-        end
-      end
-
-      def attic!(workdir, target)
-        rel = target.delete_prefix("#{workdir}/")
-        copy = File.join(workdir, ATTIC_DIRNAME, rel)
-        return rel if File.file?(copy) # first copy wins
-
-        write_atomic!(copy, SourceRead.binary_file(target, &:read))
-        rel
-      end
-
-      def write_state!(workdir, body)
-        state = { "url" => ZIP_URL, "record" => RECORD_URL, "doi" => DOI, "sha256" => @pin,
-                  "md5" => Digest::MD5.hexdigest(body), "bytes" => body.bytesize, "members" => @members,
-                  "fetched_on" => @clock.call.utc.to_date.iso8601 }
-        write_atomic!(File.join(workdir, STATE_FILE), "#{JSON.pretty_generate(state)}\n")
-      end
-
-      def read_state(workdir)
-        path = File.join(workdir, STATE_FILE)
-        File.file?(path) ? JSON.parse(SourceRead.utf8_file(path, label: "igntp state")) : nil
-      rescue JSON::ParserError
-        nil
-      end
-
-      def write_atomic!(target, body)
-        FileUtils.mkdir_p(File.dirname(target))
-        File.binwrite("#{target}.tmp", body)
-        File.rename("#{target}.tmp", target)
-      end
-
-      def member_paths(workdir) = Dir.glob(File.join(workdir, BOOK_DIR, MEMBER_GLOB))
-
-      # -- discovery internals -----------------------------------------------
-
-      def scan(workdir)
-        refs = []
-        skipped = []
-        unrecognized = []
-        Dir.glob(File.join(workdir, BOOK_DIR, "*")).each do |path|
-          next unless File.file?(path)
-
-          classify(path, refs, skipped, unrecognized)
-        end
-        { refs: refs, skipped: skipped, unrecognized: unrecognized + stray_files(workdir) }
-      end
-
-      def classify(path, refs, skipped, unrecognized)
-        name = File.basename(path)
-        rel = "#{BOOK_DIR}/#{name}"
-        token = name[FILE_NAME, 1]
-        if token.nil?
-          unrecognized << "#{rel}: not an NT_GRC_<GA>_Eph.xml transcription"
+        token, book = name.match(FILE_NAME)&.captures
+        if token.nil? || BOOKS.fetch(book) != dir
+          [:unknown, "#{rel}: not an NT_GRC_<GA>_<Book>.xml transcription of #{dir}/"]
         elsif token == BASE_TEXT
-          skipped << "#{rel}: the ECM base text — an edition, not a manuscript (its header reserves the " \
-                     "Novum Testamentum Graece text to the German Bible Society) — skipped by rule"
+          [:skip, "#{rel}: the ECM base text — an edition, not a manuscript (its header reserves the " \
+                  "Novum Testamentum Graece text to the German Bible Society) — skipped by rule"]
         else
-          refs << Nabu::DocumentRef.new(source_id: SLUG, id: "#{URN_PREFIX}#{self.class.ga_slug(token)}",
-                                        path: File.expand_path(path), metadata: { "ga" => token })
+          [:ref, Nabu::DocumentRef.new(source_id: SLUG, id: "#{URN_PREFIX}#{dir}:#{self.class.ga_slug(token)}",
+                                       path: path, metadata: { "ga" => token, "book" => dir })]
         end
-      end
-
-      # Files outside eph/ (dotfiles — the state file — and the attic
-      # excepted; the fixture tree's README/manifest too).
-      def stray_files(workdir)
-        Dir.glob(File.join(workdir, "**", "*"))
-           .select { |path| File.file?(path) }
-           .reject { |path| path.include?("/#{ATTIC_DIRNAME}/") || File.basename(path).start_with?(".") }
-           .reject { |path| path.start_with?(File.join(workdir, BOOK_DIR, "")) }
-           .map { |path| path.delete_prefix("#{workdir}/") }
-           .reject { |rel| %w[README.md manifest.yml].include?(rel) }
-           .map { |rel| "#{rel}: non-corpus file" }
-      end
-
-      # -- parse internals ---------------------------------------------------
-
-      def read(path)
-        SourceRead.utf8_file(path, label: "igntp transcription")
-      rescue Errno::ENOENT => e
-        raise ParseError, "#{path}: unreadable transcription: #{e.message}"
       end
 
       # The defenses: the header names the file's own manuscript and states
       # its licence (CC BY, or the NonCommercial statement → class nc).
       def admit!(document_ref, header)
         ga = document_ref.metadata.fetch("ga")
-        unless header.ga == ga
+        unless self.class.header_ga(header) == ga
           raise ParseError, "#{document_ref.path}: the header names GA #{header.ga.inspect}, the file name #{ga}"
         end
-        return if header.license_statement
 
-        raise ParseError, "#{document_ref.path}: no licence statement in the TEI header — not admitted"
+        admit_license!(document_ref, header)
       end
 
-      def title_for(header)
-        holding = [header.settlement, header.repository, header.idno].compact.join(", ")
-        Normalize.nfc(holding.empty? ? "GA #{header.ga}, Ephesians" : "GA #{header.ga}, Ephesians (#{holding})")
+      def title_for(header, document_ref)
+        book = BOOK_NAMES.fetch(document_ref.metadata.fetch("book"))
+        ga = self.class.header_ga(header)
+        place = holding(header)
+        place.empty? ? "GA #{ga}, #{book}" : "GA #{ga}, #{book} (#{place})"
       end
 
-      def metadata_for(header, result)
-        category = header.key&.match?(LISTE_KEY) ? CATEGORIES.fetch(header.key[0]) : nil
-        verses = result.verses.select { |verse| verse.key&.size == 3 && !verse.annotations["occurrence"] }
+      def metadata_for(header, result, document_ref)
+        key = header.key
+        category = key&.match?(LISTE_KEY) ? CATEGORIES.fetch(key[0]) : nil
+        ga = self.class.header_ga(header)
         {
-          "ga" => header.ga, "liste_doc_id" => header.key, "category" => category,
-          "supplement_of" => header.ga[SUPPLEMENT, 1], "book" => "eph",
-          "country" => header.country, "settlement" => header.settlement, "repository" => header.repository,
-          "idno" => header.idno, "fragments" => header.fragments.empty? ? nil : header.fragments,
-          "hands" => header.hands.empty? ? nil : header.hands,
-          "credits" => header.credits.empty? ? nil : header.credits, "edition" => header.edition,
-          "verses" => verses.size,
-          "occurrences" => count_or_nil(result.verses.count { |verse| verse.annotations["occurrence"] }),
-          "verses_letterless" => count_or_nil(result.letterless),
-          "copyright" => header.copyright, "license_statement" => header.license_statement,
-          "record" => RECORD_URL, "doi" => DOI,
+          "ga" => ga, "liste_doc_id" => key, "category" => category, "supplement_of" => ga[SUPPLEMENT, 1],
+          "book" => document_ref.metadata.fetch("book"), **header_metadata(header), **verse_counts(result),
+          "record" => deposit_for(document_ref).record, "doi" => deposit_for(document_ref).doi,
           "facets" => category ? { "category" => { "values" => [category] } } : nil
         }.compact
       end
 
-      def count_or_nil(count) = count.zero? ? nil : count
+      # The declared record a document comes from (GA 655's gospels: 1367).
+      def deposit_for(document_ref)
+        book = document_ref.metadata.fetch("book")
+        DEPOSITS.find { |deposit| deposit.id == book } || DEPOSITS.last
+      end
     end
   end
 end

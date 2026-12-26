@@ -2,23 +2,28 @@ igntp:   # 02-sources row 599
   adapter: Nabu::Adapters::Igntp
   adopted: "2026-12-20"
   axes: [biblical]
-  wired: true    # first sync verified 2026-12-20: expect +163 documents / 22,820
+  wired: true    # first sync verified 2026-12-20 (Ephesians): +163 documents / 22,820
                  # passages / 1 skipped by rule (the ECM base text) / 0 unrecognized /
                  # 0 errored (356,729 tokens; 6 documents license_override nc); show
                  # urn:nabu:igntp:eph:03:eph.1.1 ("παυλος αποστολος χυ ιυ δια θεληματος
                  # θυ· τοις αγιοις τοις ουσιν και πιστοις εν χω ιυ·" — no εν εφεσω, as the
-                 # first hand wrote), probe nabu search "θεληματος θυ" --source igntp; flip
-  sync_policy: manual   # a fixed DOI'd deposit, sha256-pinned; a held tree is reused
+                 # first hand wrote), probe nabu search "θεληματος θυ" --source igntp.
+                 # Extended 2026-12-26 — the next sync fetches Galatians (34.8 MB zip),
+                 # Romans (69.0 MB zip) and GA 655 (four files, 1.7 MB) and reuses the held
+                 # Ephesians tree: expect +397 documents / +92,890 passages / +1 skipped by
+                 # rule (2 base texts in all) / 0 errored (49 more nc); show
+                 # urn:nabu:igntp:mark:655:mark.1.1, probe nabu search "ευαγγελιου" --source igntp
+  sync_policy: manual   # fixed DOI'd deposits, each sha256-pinned; a held deposit is reused
   # IGNTP — the International Greek New Testament Project's transcriptions of
-  # the Greek manuscripts of Ephesians for the Editio Critica Maior (IGNTP
-  # volunteers and the ERC CATENA project, 2017–2022), deposited by H. A. G.
-  # Houghton, A. Myshrall and C. J. Smith at University of Birmingham eData
-  # (record 1109, doi:10.25500/edata.bham.00001109, 2024-05-16): one TEI file
-  # per manuscript — papyri, majuscules, minuscules, lectionaries — in the
-  # ntvmr-tei family. Document = manuscript (urn:nabu:igntp:eph:p46), passage
-  # = verse (…:eph.1.1); text = the first hand, restorations read through;
+  # Greek New Testament manuscripts, deposited at University of Birmingham
+  # eData: Ephesians (record 1109, 163 manuscripts), Galatians (1107, 227),
+  # Romans (1111, 166) — IGNTP volunteers and the ERC CATENA project for the
+  # Editio Critica Maior — and GA 655's four gospels (1367, a Birmingham
+  # thesis, 2025): one TEI file per manuscript and book in the ntvmr-tei
+  # family. Document = manuscript × book (urn:nabu:igntp:eph:p46), passage =
+  # verse (…:eph.1.1); text = the first hand, restorations read through;
   # corrections, margins, extant reading and hub tokens ride annotations.
-  # License CC BY 4.0 (the record, every file) → attribution; six headers that
-  # still read CC BY-NC-SA (GA 1, 33, 665, 0320, 1240, 1837) carry class nc per
-  # document; the ECM base text is skipped by rule. Every witness joins the nt
-  # alignment hub.
+  # License CC BY 4.0 (each record, every file) → attribution; headers that
+  # still read CC BY-NC-SA (6 Ephesians, 36 Galatians, 9 Romans, GA 655)
+  # carry class nc per document; the ECM base texts are skipped by rule.
+  # Every witness joins the nt alignment hub.

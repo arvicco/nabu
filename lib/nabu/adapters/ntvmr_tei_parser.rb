@@ -80,6 +80,17 @@ module Nabu
     # the space between lines (glosses, source notes, lection marks): it
     # rides "margins" ({place, reading}), never the text; its num (chapter
     # numbers, stichometry) and fw (page furniture) read as nothing.
+    #
+    # == The other eData deposits (igntp's Galatians/Romans/GA 655, compaul,
+    # igntp-coptic; census 2026-12-26)
+    #
+    # A title with no key names its Liste number in msIdentifier/
+    # altIdentifier[@type=Liste] (GA 655). A book's title or colophon may
+    # stand in a div type="incipit"/"explicit" whose n names it
+    # ("Gal.incipit", the INTF form "B09incipit") around an ab that carries
+    # no n: that ab takes the div's key (gal.incipit), never the page. The
+    # Coptic Pauline files license CC BY-SA 4.0 by a link to the by-sa deed,
+    # read as the statement like CC BY.
     class NtvmrTeiParser
       # INTF book number (the B-prefix of ab n) → [OSIS name, sblgnt's urn
       # stem, the nt hub's work token]. NA order: B18 is Philemon, confirmed
@@ -99,9 +110,14 @@ module Nabu
       # The book's title and colophon (the IGNTP Ephesians files: ab
       # n="Eph.inscriptio" / "Eph.subscriptio") — keyed passages of their
       # own that no hub verse answers.
-      PARATEXT_KEY = /\A([1-3]?[A-Z][a-z]+)\.(inscriptio|subscriptio)\z/
+      PARATEXT_KEY = /\A([1-3]?[A-Z][a-z]+)\.(inscriptio|subscriptio|incipit|explicit)\z/
+      # The same in the INTF numbering (the COMPAUL Latin files: div
+      # type="incipit" n="B09incipit").
+      INTF_PARATEXT_KEY = /\AB(\d{2})(inscriptio|subscriptio|incipit|explicit)\z/
       GAP = "[…]"
-      CC_BY = %r{creativecommons\.org/licenses/by/(\d\.\d)}
+      # CC BY, or CC BY-SA (the Coptic Pauline files of the AHRC-DFG project
+      # link the ShareAlike deed).
+      CC_BY = %r{creativecommons\.org/licenses/by(?:-sa)?/(\d\.\d)}
       # The CC BY statement as words only (the IGNTP deposit headers carry no
       # link): "Creative Commons Attribution 4.0 …" or "(CC BY 4.0)".
       CC_BY_TEXT = /Creative Commons Attribution (\d\.\d)|\(CC BY (\d\.\d)\)/
@@ -156,6 +172,7 @@ module Nabu
         @latest = {}
         @in_reading = false
         @page = nil
+        @paratext = nil
         skip_depth = nil
         reader = Nokogiri::XML::Reader(@xml)
         reader.each do |node|
@@ -163,11 +180,13 @@ module Nabu
           next if skip_depth && node.depth > skip_depth
 
           skip_depth = nil
+          @paratext = nil if @paratext && node.depth <= @paratext.first
           case node.local_name
           when "teiHeader"
             header = read_header(node.outer_xml)
             skip_depth = node.depth
           when "pb" then @page = node.attribute("n")
+          when "div" then paratext_div(node)
           when "ab"
             read_ab(node.outer_xml)
             skip_depth = node.depth
@@ -193,7 +212,8 @@ module Nabu
         statement = paragraphs.find { |p| p.match?(CC_BY) } ||
                     paragraphs.find { |p| p.match?(noncommercial ? NONCOMMERCIAL : CC_BY_TEXT) }
         Header.new(
-          ga: clean(title&.[]("n")), key: clean(title&.[]("key")),
+          ga: clean(title&.[]("n")),
+          key: clean(title&.[]("key")) || clean(ident&.at_xpath("altIdentifier[@type='Liste']/idno")&.text),
           country: clean(ident&.at_xpath("country")&.text), settlement: clean(ident&.at_xpath("settlement")&.text),
           repository: clean(ident&.at_xpath("repository")&.text), idno: clean(ident&.at_xpath("idno")&.text),
           fragments: doc.xpath("//msFrag/msIdentifier").map { |frag| holding(frag) },
@@ -202,7 +222,7 @@ module Nabu
           edition: clean(doc.at_xpath("//editionStmt/edition")&.text),
           copyright: clean(paragraphs.map { |p| strip_html(p) }.find { |p| p.start_with?("(C)") }),
           license_statement: statement && clean(strip_html(statement)),
-          license_url: statement && statement[%r{https?://creativecommons\.org/licenses/by/\d\.\d/?}],
+          license_url: statement && statement[%r{https?://creativecommons\.org/licenses/by(?:-sa)?/\d\.\d/?}],
           noncommercial: noncommercial,
           language: clean(doc.at_xpath("//langUsage/language")&.[]("ident"))
         )
@@ -244,13 +264,21 @@ module Nabu
       # lemma) and opens a group of its own.
       def read_ab(xml)
         ab = fragment(xml).root
-        key = verse_key(ab["n"])
+        key = verse_key(ab["n"] || @paratext&.last)
         group = key ? verse_group(key, ab) : page_group(ab)
         group[:open] = %w[I M].include?(ab["part"])
         group[:parts] += 1
         group[:pages] << @page unless @page.nil? || group[:pages].last == @page
         @group = group
         walk(ab, corrected: false, supplied: false)
+      end
+
+      # A book's title or colophon div (div type="incipit" n="Gal.incipit",
+      # n="B09incipit"): an ab inside it that carries no n of its own is
+      # keyed by the div's n (the Coptic and Latin files), never the page.
+      def paratext_div(node)
+        label = node.attribute("n").to_s
+        @paratext = [node.depth, label] if label.match?(PARATEXT_KEY) || label.match?(INTF_PARATEXT_KEY)
       end
 
       def verse_group(key, element)
@@ -271,13 +299,13 @@ module Nabu
       # A verse key: [book, chapter, verse], or [book, "inscriptio"|
       # "subscriptio"] for the book's title and colophon.
       def verse_key(label)
-        if (match = INTF_KEY.match(label.to_s))
+        if (match = INTF_KEY.match(label.to_s) || INTF_PARATEXT_KEY.match(label.to_s))
           book = Integer(match[1], 10)
         elsif (match = OSIS_KEY.match(label.to_s) || PARATEXT_KEY.match(label.to_s))
           book = OSIS[match[1]]
         end
         return nil unless match && BOOKS.key?(book)
-        return [book, match[2]] if match.regexp == PARATEXT_KEY
+        return [book, match[2]] if [PARATEXT_KEY, INTF_PARATEXT_KEY].include?(match.regexp)
 
         [book, Integer(match[2], 10), Integer(match[3], 10)]
       end

@@ -3562,7 +3562,7 @@ sources:
   ntvmr:
     source_kind: scripture   # Greek NT manuscripts — every passage a verse (or a page) of a NT witness
   igntp:
-    source_kind: scripture   # Greek manuscripts of Ephesians — every passage a verse (or the title/colophon) of a NT witness
+    source_kind: scripture   # Greek NT manuscripts (Ephesians, Galatians, Romans; GA 655) — every passage a verse (or the title/colophon) of a NT witness
   oshb:
     source_kind: scripture
   bhsa:
