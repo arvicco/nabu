@@ -141,6 +141,19 @@ module Query
       assert_equal ["9th c. CE"], result.buckets.map(&:label) # envelope's earliest year
     end
 
+    # A document is counted, not its date rows: two rows in one century
+    # count it once there; rows in two centuries count it in each, and
+    # once in the total.
+    def test_a_document_with_several_date_rows_counts_once_per_century
+      seed("urn:a", "x", 210, 220)
+      doc = @catalog[:documents].where(urn: "urn:a").get(:id)
+      @catalog[:document_axes].insert(document_id: doc, not_before: 230, not_after: 240, axis_source: "hgv")
+      @catalog[:document_axes].insert(document_id: doc, not_before: 310, not_after: 320, axis_source: "hgv")
+      result = run_century
+      assert_equal([["3rd c. CE", 1], ["4th c. CE", 1]], result.buckets.map { |b| [b.label, b.documents] })
+      assert_equal 1, result.total_documents
+    end
+
     def test_undated_documents_are_absent
       Nabu::Store::Document.create(
         source_id: @source.id, urn: "urn:undated", title: "u", language: "grc",

@@ -254,20 +254,27 @@ module Nabu
         (from.nil? || from <= first) && (to.nil? || last <= to)
       end
 
+      # A document counts once per century its rows name (several date rows
+      # in one century are one document there) and once in the total; it
+      # spans centuries when any of its rows does.
       def build_result(rows, query, words: nil, denominators: nil, window: [nil, nil])
-        buckets = Hash.new(0)
-        multi = 0
-        total = 0
+        pairs = Set.new
+        documents = Set.new
+        spanning = Set.new
         rows.each do |row|
           nb = row.fetch(:not_before)
           na = row.fetch(:not_after)
           year = nb || na
           next if year.nil?
 
-          buckets[Nabu::Timeline.century_index(year)] += 1
-          total += 1
-          multi += 1 if nb && na && Nabu::Timeline.century_index(nb) != Nabu::Timeline.century_index(na)
+          id = row.fetch(:document_id)
+          pairs << [id, Nabu::Timeline.century_index(year)]
+          documents << id
+          spanning << id if nb && na && Nabu::Timeline.century_index(nb) != Nabu::Timeline.century_index(na)
         end
+        buckets = pairs.each_with_object(Hash.new(0)) { |(_, index), counts| counts[index] += 1 }
+        total = documents.size
+        multi = spanning.size
         ordered = buckets.sort_by { |index, _| index }.map do |index, n|
           denominator = denominators && whole_century?(index, window) ? denominators[index]&.to_i : nil
           Bucket.new(index: index, label: Nabu::Timeline.century_label(index), documents: n,
