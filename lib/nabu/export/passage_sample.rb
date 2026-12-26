@@ -245,11 +245,7 @@ module Nabu
                                      .where(passages[:withdrawn] => false, documents[:withdrawn] => false)
         dataset = dataset.where(Sequel[:sources][:slug] => @sources) if @sources
         dataset = dataset.exclude(Sequel[:sources][:slug] => @exclude_sources) if @exclude_sources
-        if @langs
-          dataset = dataset.where(language_expr => @langs.flat_map do |code|
-            Nabu::Query::LanguageAliases.variants(code)
-          end)
-        end
+        dataset = lang_scoped(dataset) if @langs
         dataset = dataset.where(license_expr => license_classes) if license_classes
         dataset = dataset.where(not_ocr) if @exclude_ocr
         dataset = dataset.where(proofread_document).where(proofread_page) if @exclude_unproofread
@@ -257,6 +253,19 @@ module Nabu
                .select(passages[:urn].as(:urn), passages[:document_id].as(:document_id),
                        language_expr.as(:language), Sequel[:sources][:slug].as(:source),
                        *(script_needed? ? [passages[:text].as(:text)] : []))
+      end
+
+      # The coalesced language test decides membership; the OR beside it is
+      # a necessary condition the planner can answer from the two language
+      # indexes (the passage's own code, or a document carrying the code),
+      # so a small language's keyset pages read its passages only instead
+      # of walking every passage of the library once per page.
+      def lang_scoped(dataset)
+        codes = @langs.flat_map { |code| Nabu::Query::LanguageAliases.variants(code) }
+        documents = @catalog[:documents].where(language: codes).select(:id)
+        dataset.where(language_expr => codes)
+               .where(Sequel.|({ Sequel[:passages][:language] => codes },
+                               { Sequel[:passages][:document_id] => documents }))
       end
 
       def language_expr = Sequel.function(:coalesce, Sequel[:passages][:language], Sequel[:documents][:language])
