@@ -264,6 +264,7 @@ module Nabu
       require_relative "tools/lemma"
       require_relative "tools/status"
       require_relative "tools/labels"
+      require_relative "equivalent_command"
 
       # The tool table. P8-3 adds nabu_concord (a KWIC formatter over the same
       # Query classes) as a fourth entry with its own handler; P15-1 adds
@@ -443,7 +444,7 @@ module Nabu
 
         reject_unknown_arguments!(name, tool, arguments)
         refuse_staged_language!(name, arguments)
-        with_library_state(with_grace { send(tool.fetch(:handler), arguments) })
+        with_library_state(with_command(name, arguments, with_grace { send(tool.fetch(:handler), arguments) }))
       rescue Query::LanguageStage::Refused => e
         raise InvalidArguments, e.message
       end
@@ -455,6 +456,25 @@ module Nabu
       STAGE_TOOLS = %w[nabu_search nabu_concord].freeze
 
       private
+
+      # The command line that gives the same answer (EquivalentCommand),
+      # added to a reading tool's record as `command`, with `command_note`
+      # where the command line cannot do all the tool did. An answer in
+      # words (a corpus state) or an error is returned untouched.
+      def with_command(name, arguments, result)
+        return result unless EquivalentCommand.tools.include?(name) && result.is_a?(Hash) && result[:isError] != true
+
+        text = Array(result[:content]).first&.fetch(:text, nil)
+        payload = text&.start_with?("{") ? JSON.parse(text) : nil
+        return result unless payload.is_a?(Hash)
+
+        built = EquivalentCommand.build(name, arguments, payload)
+        extra = { "command" => built.command }
+        extra["command_note"] = built.note if built.note
+        result.merge(content: [{ type: "text", text: JSON.generate(payload.merge(extra)) }])
+      rescue JSON::ParserError
+        result
+      end
 
       def refuse_staged_language!(name, arguments)
         return if STAGE_TOOLS.include?(name) || !arguments.key?("lang")

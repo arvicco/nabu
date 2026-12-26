@@ -1,0 +1,158 @@
+# frozen_string_literal: true
+
+require "test_helper"
+require "shellwords"
+
+module MCP
+  # The command line built for an answer (Nabu::MCP::EquivalentCommand):
+  # quoting as a shell needs it, defaults left out where the command's own
+  # default is the tool's, the notes for what the command line cannot do,
+  # and the field on the tool's record. Whether each command gives the
+  # tool's records is the law test's (equivalent_command_law_test.rb).
+  class EquivalentCommandTest < Minitest::Test
+    Builder = Nabu::MCP::EquivalentCommand
+
+    def build(tool, args, payload = {})
+      Builder.build(tool, args, payload)
+    end
+
+    # -- quoting ------------------------------------------------------------------
+
+    def test_words_of_any_script_go_bare
+      %w[arma ἀρετή בְּרֵאשִׁית 𒀭 水 urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1 lat:med
+         domain=medicine bʰewgʰ].each do |word|
+        assert_equal word, Builder.quote(word)
+      end
+    end
+
+    def test_a_phrase_in_double_quotes_goes_inside_single_quotes
+      assert_equal %q('"arma virumque"'), Builder.quote('"arma virumque"')
+      assert_equal "nabu search '\"arma virumque\"' --limit 5",
+                   build("nabu_search", { "query" => '"arma virumque"', "limit" => 5 }).command
+    end
+
+    def test_an_apostrophe_goes_in_double_quotes_unless_the_shell_would_read_them
+      assert_equal %q("Rome's"), Builder.quote("Rome's")
+      assert_equal %q('it'\''s $5'), Builder.quote("it's $5")
+      assert_equal ["it's $5"], Shellwords.split(Builder.quote("it's $5"))
+    end
+
+    def test_shell_characters_are_quoted
+      ["arma*", "a|b", "$x", "two words", "“curly”", "~home", "=x", "#tag", "a;b", ""].each do |word|
+        quoted = Builder.quote(word)
+        refute_equal word, quoted unless word.empty?
+        assert_equal [word], Shellwords.split(quoted), "#{word.inspect} survives a shell"
+      end
+    end
+
+    def test_a_negative_value_is_joined_to_its_switch
+      line = build("nabu_concord", { "query" => "cano", "from" => -300, "to" => -100 }).command
+      assert_equal "nabu concord cano --from=-300 --to=-100 --limit 10", line
+    end
+
+    def test_a_word_that_starts_with_a_dash_follows_a_double_dash
+      assert_equal "nabu search --limit 10 -- -que", build("nabu_search", { "query" => "-que" }).command
+    end
+
+    # -- defaults -------------------------------------------------------------------
+
+    def test_every_size_asked_is_written_and_a_tool_default_only_where_it_differs
+      assert_equal "nabu search arma --lang lat --limit 20",
+                   build("nabu_search", { "query" => "arma", "lang" => "lat", "limit" => 20 }).command
+      assert_equal "nabu define ἀρετή --lang grc --limit 3",
+                   build("nabu_define", { "lemma" => "ἀρετή", "lang" => "grc" }).command
+      assert_equal "nabu concord arma --limit 50", build("nabu_concord", { "query" => "arma", "limit" => 99 }).command
+      assert_equal "nabu concord arma --limit 10", build("nabu_concord", { "query" => "arma" }).command,
+                   "the tool's own width is the command's: no --width"
+      assert_equal "nabu concord arma --width 40 --limit 10",
+                   build("nabu_concord", { "query" => "arma", "width" => 40 }).command
+    end
+
+    def test_flags_and_facets_map_to_the_commands_switches
+      line = build("nabu_search", { "lemma" => "λόγος", "fuzzy" => false, "by_work" => true,
+                                    "facets" => { "domain" => "medicine", "genre" => "letter%" } }).command
+      assert_equal "nabu search --lemma λόγος --facet domain=medicine --facet genre=letter% --by-work --limit 10", line
+    end
+
+    # -- per tool -------------------------------------------------------------------
+
+    def test_show_names_the_translation_drawn_and_drops_the_window_beside_it
+      payload = { "type" => "parallel", "right" => { "language" => "eng" } }
+      line = build("nabu_show", { "urn" => "urn:x:1", "parallel" => true, "context" => 12 }, payload).command
+      assert_equal "nabu show urn:x:1 --parallel eng", line
+      asked = build("nabu_show", { "urn" => "urn:x:1", "parallel" => true, "parallel_lang" => "ita" }, payload)
+      assert_equal "nabu show urn:x:1 --parallel ita", asked.command
+      assert_equal "nabu show urn:x:1 --context 12", build("nabu_show", { "urn" => "urn:x:1", "context" => 12 }).command
+    end
+
+    def test_a_document_cut_short_says_the_command_prints_every_line
+      payload = { "type" => "document", "passages" => [{}, {}], "note" => "showing 2 of 9 passages — use a range" }
+      result = build("nabu_show", { "urn" => "urn:x", "max_passages" => 2 }, payload)
+      assert_equal "nabu show urn:x", result.command
+      assert_match(/prints every line/, result.note)
+      assert_nil build("nabu_show", { "urn" => "urn:x" }, { "passages" => [{}], "note" => "1 passages" }).note
+    end
+
+    def test_char_reads_a_tone_as_its_digit_and_pages_as_a_note
+      assert_equal "nabu char qi4 --as han-reading",
+                   build("nabu_char", { "query" => "qi", "as" => "han-reading", "tone" => 4 }).command
+      assert_equal "nabu char 𒀭", build("nabu_char", { "query" => "𒀭", "as" => "any" }).command
+      paged = { "kind" => "han-reading", "matches" => [{}], "total" => 3, "offset" => 1 }
+      assert_match(/no pages/, build("nabu_char", { "query" => "qi", "as" => "han-reading" }, paged).note)
+      assert_match(/one tone/, build("nabu_char", { "query" => "ma", "tone" => 3 }).note)
+    end
+
+    def test_concord_offset_and_etym_expand_are_said_in_words
+      concord = build("nabu_concord", { "query" => "arma", "limit" => 25, "offset" => 25 })
+      assert_equal "nabu concord arma --limit 25", concord.command
+      assert_match(/lines 26 onward/, concord.note)
+      etym = build("nabu_etym", { "lemma" => "father", "lang" => "en", "expand" => "n3", "entry" => "urn:e" })
+      assert_equal "nabu etym father --lang en --limit 3", etym.command
+      assert_match(/chosen dictionary entry/, etym.note)
+      assert_match(/further descendants/, etym.note)
+    end
+
+    def test_notes_carry_no_switches_and_no_addresses
+      notes = [
+        build("nabu_concord", { "query" => "a", "offset" => 5 }).note,
+        build("nabu_etym", { "lemma" => "a", "expand" => "n1", "entry" => "urn:e" }).note,
+        build("nabu_char", { "query" => "qi", "tone" => 2 }).note,
+        build("nabu_search", { "sense" => "x" }).note,
+        build("nabu_show", { "urn" => "u" }, { "passages" => [{}], "note" => "showing 1 of 2 passages" }).note
+      ]
+      notes.each do |note|
+        refute_nil note
+        refute_match(/--|urn:/, note)
+      end
+    end
+
+    def test_a_tool_without_a_command_line_has_no_builder
+      assert_nil build("nabu_status", {})
+    end
+
+    # -- the record ---------------------------------------------------------------------
+
+    def test_the_tools_record_carries_the_command
+      catalog = Nabu::Store.connect("sqlite::memory:")
+      Nabu::Store.migrate!(catalog)
+      Nabu::Store.setup!(catalog)
+      fulltext = Nabu::Store.connect_fulltext("sqlite::memory:")
+      source = catalog[:sources].insert(slug: "latin", name: "Latin", adapter_class: "X", license_class: "open")
+      document = catalog[:documents].insert(source_id: source, urn: "urn:d:a", title: "a", language: "lat",
+                                            content_sha256: "x", revision: 1, withdrawn: false)
+      catalog[:passages].insert(document_id: document, urn: "urn:d:a:1", sequence: 0, language: "lat",
+                                text: "arma virumque cano", text_normalized: "arma virumque cano",
+                                annotations_json: "{}", content_sha_raw: "x", revision: 1, withdrawn: false)
+      Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext, alignments: nil)
+      tools = Nabu::MCP::Tools.new(catalog: catalog, fulltext: fulltext)
+      record = JSON.parse(tools.call("nabu_search", { "query" => "arma", "lang" => "lat" })[:content][0][:text])
+      assert_equal "nabu search arma --lang lat --limit 10", record.fetch("command")
+      refute record.key?("command_note")
+      words = tools.call("nabu_show", { "urn" => "urn:d:nowhere" })[:content][0][:text]
+      refute_match(/"command"/, words, "an answer in words carries no command")
+    ensure
+      fulltext&.disconnect
+      catalog&.disconnect
+    end
+  end
+end
