@@ -7,6 +7,7 @@ require_relative "../timeline"
 require_relative "../store/loan_index"
 require_relative "catalog_join"
 require_relative "dictionary_language"
+require_relative "gloss_mend"
 require_relative "language_aliases"
 require_relative "shelf_names"
 
@@ -917,9 +918,11 @@ module Nabu
         row.fetch(:license_override, nil) || row.fetch(:license_class)
       end
 
+      # The entries page reads every column, the body among them, so a gloss
+      # cut inside its leading note (GlossMend) is mended in place.
       def build_entry_row(row)
         EntryRow.new(
-          headword: row.fetch(:headword), gloss: row.fetch(:gloss),
+          headword: row.fetch(:headword), gloss: GlossMend.mend(row.fetch(:gloss), row[:body]),
           dictionary_slug: row.fetch(:slug), language: row.fetch(:language)
         )
       end

@@ -79,6 +79,17 @@ module Query
       refute(stages([ANG_WORD]).any? { |stage| stage.language == "sco" }, "a borrowing is not a stage")
     end
 
+    # A stage entry's gloss laid cut inside its leading note
+    # (Query::GlossMend) shows as define shows it: the first sense after
+    # the note.
+    def test_a_stage_gloss_cut_inside_its_note_is_mended
+      @catalog[:dictionary_entries].where(urn: ENM_WORD).update(
+        gloss: "(also wurd, werd; cf", body: "(also wurd, werd; cf. OE word) a word, speech\nmore"
+      )
+      enm = stages([ANG_WORD]).find { |stage| stage.language == "enm" }
+      assert_equal "a word, speech", enm.entries.find { |e| e.urn == ENM_WORD }.gloss
+    end
+
     def test_without_the_registry_the_stated_relations_still_join
       enm = stages([ANG_WORD], lects: nil).find { |stage| stage.language == "enm" }
       assert_includes enm.entries.map(&:urn), ENM_WORD

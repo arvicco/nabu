@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "../model/dictionary_entry"
+require_relative "gloss_mend"
 
 module Nabu
   module Query
@@ -246,7 +247,8 @@ module Nabu
                               Sequel[:dictionaries][:language], Sequel[:sources][:license_class])
                       .all
                       .reject { |row| start_urns.include?(row[:urn]) }
-                      .group_by { |row| key(row) }
+        # A gloss cut inside its entry's leading note reads as define shows it (GlossMend).
+        rows = GlossMend.rows(@catalog, rows, id_key: :id).group_by { |row| key(row) }
         candidates.flat_map do |cand|
           Array(rows[cand[:key]]).sort_by { |row| [row[:slug], row[:entry_id]] }
                                  .map { |row| { id: row[:id], key: cand[:key], cand: cand, row: row } }

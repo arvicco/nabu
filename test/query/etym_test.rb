@@ -83,6 +83,16 @@ module Query
       assert_equal "богъ", bog.matched_reflex.word
     end
 
+    # A gloss laid cut inside the entry's leading note (Query::GlossMend)
+    # reads as define shows it: the first sense after the note.
+    def test_a_gloss_cut_inside_its_note_is_mended
+      make_gold_passages(language: "chu", lemma: "богъ", form: "ба", count: 2)
+      rebuild!
+      @catalog[:dictionary_entries].where(urn: "urn:nabu:dict:wiktionary-sla-pro:bogъ:noun:2")
+                                   .update(gloss: "(masc. o-stem; cf", body: "(masc. o-stem; cf. Iranian) god\nmore")
+      assert_equal "god", etym("богъ", lang: "chu").first.gloss
+    end
+
     def test_cognates_carry_attestation_counts_for_in_catalog_lemmas
       make_gold_passages(language: "chu", lemma: "богъ", form: "ба", count: 2)
       make_gold_passages(language: "orv", lemma: "богъ", form: "богъ", count: 3)

@@ -528,18 +528,7 @@ module Nabu
 
       # A gloss laid cut inside its entry's leading note (GlossMend) is read
       # again from the entry's body; only those rows' bodies are fetched.
-      def mend_cut_notes(rows)
-        cut = rows.select { |row| GlossMend.cut_note?(row[:gloss]) }
-        return rows if cut.empty?
-
-        bodies = @catalog[:dictionary_entries].where(id: cut.map { |row| row.fetch(:entry_row_id) })
-                                              .select_hash(:id, :body)
-        rows.map do |row|
-          next row unless GlossMend.cut_note?(row[:gloss])
-
-          row.merge(gloss: GlossMend.mend(row[:gloss], bodies[row.fetch(:entry_row_id)]))
-        end
-      end
+      def mend_cut_notes(rows) = GlossMend.rows(@catalog, rows, id_key: :entry_row_id)
 
       def build_result(row, via_lila: nil)
         recon = row.fetch(:language).end_with?("-pro")

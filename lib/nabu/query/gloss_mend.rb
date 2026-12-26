@@ -38,6 +38,20 @@ module Nabu
         sense.empty? ? nil : sense
       end
 
+      # +rows+ (Hashes carrying :gloss and the dictionary_entries row id
+      # under +id_key+) with every cut gloss mended from its entry's body —
+      # the one read every surface printing a gloss shares; only the cut
+      # rows' bodies are fetched.
+      def self.rows(catalog, rows, id_key:)
+        cut = rows.select { |row| cut_note?(row[:gloss]) }
+        return rows if cut.empty?
+
+        bodies = catalog[:dictionary_entries].where(id: cut.map { |row| row.fetch(id_key) }).select_hash(:id, :body)
+        rows.map do |row|
+          cut_note?(row[:gloss]) ? row.merge(gloss: mend(row[:gloss], bodies[row.fetch(id_key)])) : row
+        end
+      end
+
       # The text after the balanced "(…)" group +text+ opens with; nil when
       # the group never closes.
       def self.after_group(text)

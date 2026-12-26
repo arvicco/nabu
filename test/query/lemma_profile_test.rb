@@ -181,6 +181,20 @@ module Query
       assert_equal :unattested, asked.status, "an explicit --lang still decides"
     end
 
+    # The card's dictionary line shows a gloss cut inside its entry's
+    # leading note (Query::GlossMend) as the first sense after the note.
+    def test_the_dictionary_line_mends_a_gloss_cut_inside_its_note
+      rollup(century: 2, occurrences: 5)
+      dict = @catalog[:dictionaries].insert(source_id: @source.id, slug: "lsj", title: "LSJ", language: "grc")
+      @catalog[:dictionary_entries].insert(
+        dictionary_id: dict, urn: "urn:nabu:dict:lsj:logos", entry_id: "logos", key_raw: "λόγος",
+        headword: "λόγος", headword_folded: Nabu::Normalize.search_form("λόγος", language: "grc"),
+        gloss: "(verbal noun of λέγω; cf", body: "(verbal noun of λέγω; cf. λέξις) computation, reckoning\nII.",
+        content_sha256: "x", revision: 1, withdrawn: false
+      )
+      assert_equal ["computation, reckoning"], profile.dictionary.map(&:gloss)
+    end
+
     # The dated Tibetan rows come from a layer whose stored lemma keeps its
     # closing tsheg (ཆོས་ — key "chos " in the live rollup, the transcode of
     # the tsheg a trailing space), the undated Kangyur's without it: the

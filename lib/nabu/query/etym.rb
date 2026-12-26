@@ -6,6 +6,7 @@ require_relative "../store/reflex_descent"
 require_relative "../store/reflex_roots_indexer"
 require_relative "reflex_views"
 require_relative "etymon_ascent"
+require_relative "gloss_mend"
 
 module Nabu
   module Query
@@ -291,12 +292,18 @@ module Nabu
       # +visited+ seeds the shelf-visited walk with this entry's own
       # dictionary language (the same-language/derivational exclusion, and
       # the cycle bound: a shelf already on the path never re-enters).
+      # A gloss laid cut inside its entry's leading note reads as define
+      # shows it (GlossMend); the body is fetched for such a row only.
+      def mended_gloss(row)
+        GlossMend.rows(@catalog, [row.slice(:entry_row_id, :gloss)], id_key: :entry_row_id).first[:gloss]
+      end
+
       def build_result(row, matched:, visited: nil, edge_borrowed: nil)
         visited ||= Set[row.fetch(:language)]
         Result.new(
           urn: row.fetch(:urn), dictionary_slug: row.fetch(:dictionary_slug),
           dictionary_title: row.fetch(:dictionary_title), language: row.fetch(:language),
-          headword: display_headword(row), gloss: row.fetch(:gloss),
+          headword: display_headword(row), gloss: mended_gloss(row),
           license: row.fetch(:license), license_class: row.fetch(:license_class),
           source_slug: row.fetch(:source_slug),
           matched_reflex: matched, edge_borrowed: edge_borrowed,

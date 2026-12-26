@@ -372,6 +372,19 @@ module Query
       assert_equal "to carry", page.rows.first.gloss
     end
 
+    # A gloss laid cut inside the entry's leading note (Query::GlossMend)
+    # is listed as the first sense after the note, as define shows it.
+    def test_entries_list_a_cut_note_gloss_mended_from_the_body
+      dict = make_dictionary(source: @ccmh, slug: "mw", language: "san")
+      id = make_entry(dict, entry_id: "99903", headword: "dharma", folded: "dharma",
+                            gloss: "(rarely n. g. ardharcā̂di; the older form of the")
+      @catalog[:dictionary_entries].where(id: id).update(
+        body: "(rarely n. g. ardharcā̂di; the older form of the RV. is dharman, q.v.) that which is " \
+              "established or firm, steadfast decree\nmore"
+      )
+      assert_equal ["that which is established or firm, steadfast decree"], list.entries("ccmh").rows.map(&:gloss)
+    end
+
     def test_entries_prefix_filters_by_folded_prefix
       seed_dictionary_shelf
       # ASCII "bh" reaches the folded "bher-" through the proto fold (ʰ→h),
