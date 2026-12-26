@@ -812,6 +812,27 @@ class CLITest < Minitest::Test
     end
   end
 
+  # A layer profile (lemmas an automatic layer lays on unannotated passages)
+  # says its unit and its comparison corpus, and never reads as tokens.
+  def test_vocab_renders_a_layer_profile_by_passage
+    entry = Nabu::Query::Vocab::Entry.new(lemma: "བདེན་པ", doc_count: 3, corpus_freq: 3, score: 2.5)
+    profile = Nabu::Query::Vocab::Profile.new(
+      urn: "urn:x:bo", kind: :document, title: "Sermon", language: "xct", passages: 5, annotated_passages: 4,
+      total_tokens: 8, distinct_lemmas: 3, distinctive: [entry], hapax: ["ཆོས"], hapax_count: 1,
+      gold_languages: nil, lemma_tier: "silver", unit: :passage, reference: %w[xct silver]
+    )
+    out, = capture_io { Nabu::CLI.new([], { limit: 20 }).print_vocab(profile) }
+
+    assert_match(/automatic lemmas from a lemma layer: 3 distinct lemmas · 8 lemma-passage pairs/, out)
+    assert_match(/\(4 of 5 passages lemmatized\)/, out)
+    assert_match(/counted once per passage/, out)
+    assert_match(/not checked by hand/, out)
+    assert_match(/compared with: xct passages/, out)
+    assert_match(/བདེན་པ\s+in 3 passages here · 3 in the library/, out)
+    assert_match(/in one passage only \(1\): ཆོས/, out)
+    refute_match(/tokens|not linguistically annotated/, out)
+  end
+
   def test_vocab_keeps_the_pre_tier_render_for_gold_documents
     with_tiered_recon_shelf do |config|
       out, _err, status = with_config(config) { run_cli(%w[vocab urn:nabu:test:treebank:chu]) }

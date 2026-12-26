@@ -138,9 +138,9 @@ module Nabu
       Profile = Data.define(
         :urn, :kind, :title, :language, :passages, :annotated_passages,
         :total_tokens, :distinct_lemmas, :distinctive, :hapax, :hapax_count,
-        :gold_languages, :lemma_tier
+        :gold_languages, :lemma_tier, :unit, :reference
       ) do
-        def initialize(lemma_tier: nil, **rest) = super
+        def initialize(lemma_tier: nil, unit: :token, reference: nil, **rest) = super
       end
 
       # A resolved scope: the header (urn/kind/title/language/passage count) and
@@ -158,7 +158,7 @@ module Nabu
         scope = resolve(urn) or raise NotFound, "urn not found: #{urn}"
 
         counts, total_tokens = tally(scope.rows)
-        return no_gold_profile(scope) if total_tokens.zero?
+        return layer_profile(scope, limit: limit) || no_gold_profile(scope) if total_tokens.zero?
 
         gold_profile(scope, counts, total_tokens, limit: limit)
       end
@@ -276,6 +276,67 @@ module Nabu
           distinctive: distinctive, hapax: hapax, hapax_count: hapax.size, gold_languages: nil,
           lemma_tier: scope_tier(scope.rows)
         )
+      end
+
+      # A scope whose own annotations carry no lemma, but which a lemma
+      # LAYER lemmatizes (the Kangyur's ACTib lemmas, the Pāli layer, a
+      # silver projection): the index holds one row per passage per lemma,
+      # so the profile counts PASSAGES — "in 3 passages", never "3 tokens" —
+      # and is compared with the same language and tier across the library
+      # (passage-frequency on both sides, the unit the index holds; a gold
+      # reference would rank every lemma of a language without gold rows as
+      # unattested elsewhere). The unit and the reference ride the profile,
+      # and the card says both. nil when the index holds no row either.
+      def layer_profile(scope, limit:)
+        rows = layer_rows(scope.rows.map { |row| row.fetch(:passage_id) })
+        return nil if rows.empty?
+
+        language = rows.map { |row| row.fetch(:language) }.tally.max_by { |_, n| n }.first
+        rows = rows.select { |row| row.fetch(:language) == language }
+        tiers = rows.map { |row| row.fetch(:tier) }.uniq.sort
+        counts = {}
+        rows.group_by { |row| row.fetch(:lemma_folded) }.each do |folded, group|
+          passages = group.map { |row| row.fetch(:passage_id) }.uniq.size
+          counts[folded] = { raw: group.first.fetch(:lemma_raw), count: passages }
+        end
+        total = counts.sum { |_, entry| entry[:count] }
+        corpus, corpus_total = layer_reference(language, tiers, counts.keys)
+        distinctive = rank_distinctive(counts, corpus, total, corpus_total.to_f, limit: limit)
+        hapax = counts.select { |_, e| e[:count] == 1 }.map { |_, e| e[:raw] }.sort
+
+        Profile.new(
+          urn: scope.urn, kind: scope.kind, title: scope.title, language: scope.language,
+          passages: scope.passage_count, annotated_passages: rows.map { |row| row.fetch(:passage_id) }.uniq.size,
+          total_tokens: total, distinct_lemmas: counts.size, distinctive: distinctive, hapax: hapax,
+          hapax_count: hapax.size, gold_languages: nil,
+          lemma_tier: tiers.size <= 1 ? tiers.first : (tiers - [Store::Indexer::GOLD_TIER]).min,
+          unit: :passage, reference: [language, tiers.join("+")]
+        )
+      end
+
+      def layer_rows(passage_ids)
+        passage_ids.each_slice(500).flat_map do |slice|
+          Store::Indexer.lemma_rows_of_passages(@fulltext, ids: slice)
+                        .select(:passage_id, :lemma_folded, :lemma_raw, :language, :tier).all
+        end
+      end
+
+      # [{ folded => passage count }, total] for +language+ in +tiers+: the
+      # census when present, else the live lemma rows (identical numbers).
+      def layer_reference(language, tiers, folded)
+        if frequencies?
+          return [Store::LemmaFrequencies.language_frequencies(@fulltext, language: language, tiers: tiers,
+                                                                          folded: folded),
+                  Store::LemmaFrequencies.language_total(@fulltext, language: language, tiers: tiers)]
+        end
+
+        live = @fulltext[Store::Indexer::LEMMA_TABLE].where(language: language, tier: tiers)
+        out = {}
+        folded.each_slice(500) do |slice|
+          live.where(lemma_folded: slice).group_and_count(:lemma_folded)
+              .each { |row| out[row.fetch(:lemma_folded)] = row.fetch(:count) }
+        end
+        [out, live.count]
       end
 
       # GOLD corpus passage-frequency per folded lemma (class note). Since P42-1

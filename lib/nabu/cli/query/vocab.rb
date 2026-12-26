@@ -4,7 +4,7 @@
 # A partial of lib/nabu/cli/query.rb, which loads it.
 module Nabu
   class CLI < Thor
-    desc "vocab URN", "Lemma-frequency profile of a document/range vs the corpus (gold shelves only)"
+    desc "vocab URN", "Lemma-frequency profile of a document/range vs the corpus (annotated or layer-lemmatized text)"
     long_desc <<~HELP, wrap: false
       Profile the gold-lemma vocabulary of one document, a citation range, or a
       single passage (P14-3, improvements §1.7): total tokens carrying a gold
@@ -24,6 +24,14 @@ module Nabu
       is not an error: it says so plainly and lists the gold-bearing languages
       so you can profile something that works. --limit caps both the distinctive
       list and the hapax spellings printed (default #{Nabu::Query::Vocab::DEFAULT_LIMIT}).
+
+      A text whose own annotation carries no lemma but which a lemma LAYER
+      lemmatizes (the Derge Kangyur's automatic Tibetan lemmas, the Pali
+      canon's lemma layer) profiles too, labelled: the layer gives each
+      passage its lemmas, not each word, so the profile counts PASSAGES ("in
+      3 passages here") and compares them with the passages of the same
+      language carrying the same layer across the library — never with the
+      gold corpus of other languages.
 
       DIACHRONY (--by-century): instead of one document's lemmas, plot the DATED
       corpus across centuries (P15-2, the timeline). Bare, it is the shape
@@ -83,7 +91,7 @@ module Nabu
 
       profile = Nabu::Query::Vocab.new(catalog: catalog, fulltext: fulltext)
                                   .run(urn, limit: options[:limit].to_i)
-      print_vocab(profile)
+      print_vocab(profile, catalog: catalog)
     rescue Nabu::Query::Vocab::NotFound, Nabu::Query::Range::Error => e
       raise Thor::Error, e.message
     ensure
@@ -95,7 +103,7 @@ module Nabu
       # Render a vocab profile (P14-3): the header (urn, title, language, scope),
       # then either the gold-lemma summary + distinctive table + hapax line, or
       # the honest no-gold-lemmas notice naming the gold-bearing languages.
-      def print_vocab(profile)
+      def print_vocab(profile, catalog: nil)
         header = "#{profile.urn}#{" — #{profile.title}" if profile.title}"
         header += " [#{profile.language}]" if profile.language
         say header
@@ -106,6 +114,8 @@ module Nabu
         # never render under the gold name — the line SAYS silver, plus an
         # explicit automatic-lemmatization warning. Gold (and pre-tier nil)
         # keeps the exact pre-tier render.
+        return print_vocab_layer(profile, catalog: catalog) if profile.unit == :passage
+
         silver = profile.lemma_tier == "silver"
         say "  #{silver ? 'silver' : 'gold'} lemmas: #{commafy(profile.total_tokens)} tokens · " \
             "#{commafy(profile.distinct_lemmas)} distinct lemmas · " \
@@ -117,6 +127,41 @@ module Nabu
         end
         print_vocab_distinctive(profile.distinctive)
         print_vocab_hapax(profile.hapax, profile.hapax_count)
+      end
+
+      # A layer profile (Query::Vocab#layer_profile): the lemmas an automatic
+      # layer lays on the passages, counted once per passage on both sides,
+      # compared with the same language and tier across the library.
+      def print_vocab_layer(profile, catalog:)
+        language, tiers = profile.reference
+        automatic = tiers.to_s.split("+").any? { |tier| tier != Nabu::Store::Indexer::GOLD_TIER }
+        name = catalog && Nabu::Query::RecordLabels.new(catalog: catalog, lects: Nabu::Lects.load_default)
+                                                   .language_name(language)
+        name = name ? "#{name} (#{language})" : language
+        say "  #{automatic ? 'automatic' : 'gold'} lemmas from a lemma layer: " \
+            "#{commafy(profile.distinct_lemmas)} distinct lemmas · " \
+            "#{commafy(profile.total_tokens)} lemma-passage pairs · " \
+            "#{commafy(profile.hapax_count)} in one passage only " \
+            "(#{profile.annotated_passages} of #{profile.passages} passages lemmatized)"
+        unchecked = "; the lemmas are automatic, not checked by hand" if automatic
+        say "  counted once per passage: the layer gives each passage its lemmas, not each word, " \
+            "so a lemma used twice in one passage counts once#{unchecked}"
+        say "  compared with: #{name} passages carrying the same layer's lemmas across the library"
+        print_vocab_layer_distinctive(profile.distinctive)
+        print_vocab_hapax(profile.hapax, profile.hapax_count, label: "in one passage only")
+      end
+
+      def print_vocab_layer_distinctive(distinctive)
+        return if distinctive.empty?
+
+        say ""
+        say "  distinctive vocabulary (log-odds vs the library, top #{distinctive.size}):"
+        width = distinctive.map { |e| Nabu::Display.width(e.lemma) }.max
+        distinctive.each do |entry|
+          say "    #{Nabu::Display.ljust(entry.lemma, width)}  in #{entry.doc_count} " \
+              "#{entry.doc_count == 1 ? 'passage' : 'passages'} here · " \
+              "#{commafy(entry.corpus_freq)} in the library  (z=#{format('%.1f', entry.score)})"
+        end
       end
 
       # The distinctive-vocabulary table: lemma, its token count here, its corpus
@@ -140,14 +185,15 @@ module Nabu
       # or, under --long (house rule P15-8), every spelling with no "(+N more)"
       # tail. The full list already rides in the profile; --limit only caps the
       # print, so --long is a pure render concern here.
-      def print_vocab_hapax(hapax, hapax_count)
+      def print_vocab_hapax(hapax, hapax_count, label: "hapax legomena")
         return if hapax_count.zero?
 
         say ""
         shown = options[:long] ? hapax : hapax.first(options[:limit].to_i)
         more = hapax_count - shown.size
         tail = more.positive? ? " (+#{commafy(more)} more)" : ""
-        say "  hapax legomena (#{commafy(hapax_count)}, once each): #{shown.join(', ')}#{tail}"
+        once = label == "hapax legomena" ? ", once each" : ""
+        say "  #{label} (#{commafy(hapax_count)}#{once}): #{shown.join(', ')}#{tail}"
       end
 
       # `vocab --by-century` (P15-2): the diachronic histogram of the dated

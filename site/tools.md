@@ -725,7 +725,10 @@ cognates, translations), or none.
 profile of a document or range against the gold-lemma corpus: distinctive
 vocabulary by log-odds (Caesar surfaces *legio* and *proelium*; Cicero's
 *De officiis* surfaces *officium*, *honestas*, *decorum*) and the
-in-document hapax legomena. With `--by-century` it plots the shape of the
+in-document hapax legomena. A text lemmatized only by an automatic layer
+(the Derge Kangyur's Tibetan, the Pali canon) profiles too, counted per
+passage and compared with the same language across the library, and says
+so on the card. With `--by-century` it plots the shape of the
 dated corpus, or one word's fortunes, across historical centuries:
 
 ```

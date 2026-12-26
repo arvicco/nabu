@@ -175,6 +175,58 @@ module Query
                       "the fixture corpus's gold lemmas are Latin"
     end
 
+    # -- a lemma layer laid on unannotated passages ----------------------------
+
+    # A text whose own annotations carry no lemma but which an automatic
+    # layer lemmatizes (the Kangyur's ACTib lemmas, the Pāli layer): the
+    # index holds one row per passage per lemma, so the profile counts
+    # PASSAGES on both sides — the document's and its own language and
+    # tier across the library — and says so.
+    def seed_layer
+      seed_corpus # gold Latin, which must not become the reference here
+      background = make_document(urn: "urn:d:bo-bg", title: "Background", language: "xct")
+      30.times { |i| make_passage(background, urn: "urn:d:bo-bg:#{i}", sequence: i, language: "xct") }
+      sermon = make_document(urn: "urn:d:bo", title: "Sermon", language: "xct")
+      4.times { |i| make_passage(sermon, urn: "urn:d:bo:#{i}", sequence: i, language: "xct") }
+      make_passage(sermon, urn: "urn:d:bo:9", sequence: 9, language: "xct") # no layer row
+      rebuild!
+      ids = ->(prefix) { Nabu::Store::Passage.where(Sequel.like(:urn, "#{prefix}:%")).order(:sequence).select_map(:id) }
+      rows = ids.call("urn:d:bo-bg").flat_map { |id| [layer_row(id, "ཆོས"), layer_row(id, "དང་")] } +
+             ids.call("urn:d:bo").first(4).map { |id| layer_row(id, "དང་") } +
+             ids.call("urn:d:bo").first(3).map { |id| layer_row(id, "བདེན་པ") } +
+             [layer_row(ids.call("urn:d:bo").first, "ཆོས")]
+      @fulltext[Nabu::Store::Indexer::LEMMA_TABLE].multi_insert(rows)
+      Nabu::Store::LemmaFrequencies.rebuild!(@fulltext)
+    end
+
+    def layer_row(passage_id, lemma)
+      { lemma_folded: Nabu::Normalize.search_form(lemma, language: "xct"), lemma_raw: lemma,
+        passage_id: passage_id, language: "xct", surface_forms: lemma, tier: "silver" }
+    end
+
+    def test_a_layer_lemmatized_document_profiles_by_passage_against_its_own_language
+      seed_layer
+      profile = vocab("urn:d:bo")
+
+      assert_equal :passage, profile.unit, "the layer holds lemmas per passage, not per token"
+      assert_equal "silver", profile.lemma_tier
+      assert_equal 8, profile.total_tokens, "4 + 3 + 1 passage-lemma rows"
+      assert_equal 3, profile.distinct_lemmas
+      assert_equal 4, profile.annotated_passages, "the passage without a layer row is not counted as lemmatized"
+      assert_equal "བདེན་པ", profile.distinctive.first.lemma, "absent from the background, it leads the particle"
+      chos = profile.distinctive.find { |entry| entry.lemma == "ཆོས" } || flunk("ཆོས missing")
+      assert_equal 31, chos.corpus_freq, "the reference is the layer's own language and tier, not the gold corpus"
+      assert_equal %w[xct silver], profile.reference
+    end
+
+    def test_a_token_annotated_document_keeps_the_token_unit
+      seed_corpus
+      profile = vocab("urn:d:lat")
+
+      assert_equal :token, profile.unit
+      assert_nil profile.reference, "the gold reference corpus, as before"
+    end
+
     # -- P26-4: the lemma tier (labeled profile, gold reference corpus) --------
 
     def silver_source
