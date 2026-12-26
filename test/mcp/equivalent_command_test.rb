@@ -107,6 +107,9 @@ module MCP
       concord = build("nabu_concord", { "query" => "arma", "limit" => 25, "offset" => 25 })
       assert_equal "nabu concord arma --limit 25", concord.command
       assert_match(/lines 26 onward/, concord.note)
+      by_century = build("nabu_concord", { "query" => "στρατηγ*", "by_century" => true })
+      assert_equal "nabu concord 'στρατηγ*' --limit 10", by_century.command
+      assert_match(/table by century, with words per million/, by_century.note)
       etym = build("nabu_etym", { "lemma" => "father", "lang" => "en", "expand" => "n3", "entry" => "urn:e" })
       assert_equal "nabu etym father --lang en --limit 3", etym.command
       assert_match(/chosen dictionary entry/, etym.note)
@@ -116,6 +119,7 @@ module MCP
     def test_notes_carry_no_switches_and_no_addresses
       notes = [
         build("nabu_concord", { "query" => "a", "offset" => 5 }).note,
+        build("nabu_concord", { "query" => "a", "by_century" => true }).note,
         build("nabu_etym", { "lemma" => "a", "expand" => "n1", "entry" => "urn:e" }).note,
         build("nabu_char", { "query" => "qi", "tone" => 2 }).note,
         build("nabu_search", { "sense" => "x" }).note,

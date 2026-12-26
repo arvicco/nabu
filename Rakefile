@@ -1770,7 +1770,8 @@ namespace :builders do
   # Verbose (Ops::StageGuide — the intro + one green line per stage):
   # `rake builders:refresh[verbose]` or `rake --verbose builders:refresh`.
   desc "Re-project timeline + places + facets + kind axis + lect facets + " \
-       "dictionary stats + derge titles + works + lemma rollups over the live catalog ([verbose] explains each stage)"
+       "dictionary stats + derge titles + works + lemma rollups + century words over the live catalog " \
+       "([verbose] explains each stage)"
   task :refresh, [:verbose] do |_task, args|
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
@@ -1805,6 +1806,33 @@ namespace :builders do
     Nabu::Store::SameSentenceLinks.report_lines(catalog).each { |line| puts "  same-sentence #{line}" }
     puts "  #{Nabu::Store::WorkRegistry.report_line(summary.works)}"
     puts "  #{Nabu::Query::FormTables.summary_line(summary.form_tables)}"
+    puts "  #{Nabu::Store::CenturyWords.report_line(summary.century_words)}"
+  ensure
+    catalog&.disconnect
+    ledger&.disconnect
+  end
+
+  # The words of the dated library per century alone (Store::CenturyWords):
+  # the denominator of `vocab --by-century`'s rate per million, re-derived
+  # from the live index's size record and the timeline without the whole
+  # builder pass. Applies pending migrations first (070 creates the table).
+  # The run is timed into the ledger like a builder stage.
+  desc "Re-derive the words per century of the dated library (the denominator of vocab --by-century's per million)"
+  task :century_words do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    Nabu::Store.migrate!(catalog)
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                                  scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "century words")
+    puts "  the last build took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
+    summary = Nabu::Store::CenturyWords.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "century words",
+                                              seconds: summary.seconds, rows: summary.rows)
+    puts Nabu::Store::CenturyWords.report_line(summary)
   ensure
     catalog&.disconnect
     ledger&.disconnect

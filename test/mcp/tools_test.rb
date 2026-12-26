@@ -2612,6 +2612,40 @@ module MCP
       assert_match(/of 12 matching passages/, body.fetch("note"))
     end
 
+    # by_century: every dated document attesting the query per century, and
+    # for one prefix the matching words per million words of the century
+    # (the denominator rows stand in for the builder's).
+    def test_concord_by_century_gives_words_per_million
+      doc = make_document(urn: "urn:d:strat")
+      make_passage(doc, urn: "urn:d:strat:1", text: "ὁ στρατηγὸς καὶ οἱ στρατηγοί", sequence: 0)
+      @catalog[:document_axes].insert(document_id: doc.id, not_before: 120, not_after: 140, axis_source: "hgv")
+      rebuild!
+      @catalog[:century_words].insert(century: 2, document_language: "grc", language: "grc", license_class: "open",
+                                      source_id: @open.id, documents: 1, passages: 1, words: 4_000)
+
+      block = payload(call("nabu_concord", { "query" => "στρατηγ*", "lang" => "grc", "by_century" => true }))
+              .fetch("by_century")
+      assert_equal [{ "century" => "2nd c. CE", "documents" => 1, "words" => 2, "century_words" => 4_000,
+                      "per_million" => 500.0 }], block.fetch("centuries")
+      assert_match(/matching words \(στρατηγ\*; a repeat counted each time\) ÷ every word/, block.fetch("per_million"))
+      plain = payload(call("nabu_concord", { "query" => "στρατηγ*" }))
+      refute plain.key?("by_century"), "asked for only"
+    end
+
+    def test_concord_by_century_says_why_a_rate_is_absent
+      doc = make_document(urn: "urn:d:strat")
+      make_passage(doc, urn: "urn:d:strat:1", text: "ὁ στρατηγὸς", sequence: 0)
+      @catalog[:document_axes].insert(document_id: doc.id, not_before: 120, not_after: 140, axis_source: "hgv")
+      rebuild!
+
+      block = payload(call("nabu_concord", { "query" => "στρατηγ*", "by_century" => true })).fetch("by_century")
+      assert_equal [{ "century" => "2nd c. CE", "documents" => 1 }], block.fetch("centuries")
+      assert_match(/not built in this library yet/, block.fetch("note"))
+      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        call("nabu_concord", { "query" => "στρατηγ*", "by_century" => true, "source" => "perseus" })
+      end
+    end
+
     def test_concord_sorts_by_the_word_after_the_keyword
       doc = make_document(urn: "urn:d:sort")
       make_passage(doc, urn: "urn:d:sort:1", text: "aurora venit", sequence: 0)

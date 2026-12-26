@@ -311,6 +311,10 @@ module Nabu
           note("The command line cannot start part-way down the lines yet; this command prints them " \
                "from the first, and the page shows lines #{offset + 1} onward.")
         end
+        if @args["by_century"] == true
+          note("The command line gives the table by century, with words per million, from its vocabulary " \
+               "command rather than beside the lines; this command prints the lines.")
+        end
         [positional, options]
       end
 

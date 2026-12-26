@@ -44,12 +44,24 @@ module Nabu
       undated (papyri via HGV, Slovene goo300k/IMP carry dates); undated
       documents are simply absent here, never an error.
 
+      Per million words: for a query of one word, or one prefix (στρατηγ*
+      counts every word beginning with στρατηγ), each century also shows the
+      matching words — a word repeated in a passage counted each time — and
+      their rate per million words: those words ÷ every word of the dated
+      documents of that century in the same language (and licence, under
+      --license) × 1,000,000. Both are counted as the full-text index counts
+      words. The century's word counts are built ahead of time with the
+      library's other derived tables; where they are not built yet the
+      command says so and shows the documents only. No rate is given for a
+      phrase, under --place, or for a century the date window cuts.
+
       Examples:
         nabu vocab urn:nabu:proiel:caes-gal          # Caesar's Gallic War
         nabu vocab urn:nabu:proiel:cic-off --limit 30
         nabu vocab urn:nabu:proiel:hdt:1.1-1.100     # a citation range
         nabu vocab --by-century                      # the dated corpus over time
         nabu vocab --by-century στρατηγ --lang grc   # a word plotted across centuries
+        nabu vocab --by-century 'στρατηγ*' --lang grc  # every στρατηγ- word, per million
         nabu vocab --by-century --place oxyrhynch%   # Oxyrhynchus, century by century
     HELP
     option :limit, type: :numeric, default: Nabu::Query::Vocab::DEFAULT_LIMIT,
@@ -261,28 +273,98 @@ module Nabu
           query: query.empty? ? nil : query, lang: options[:lang], license: options[:license],
           from: from, to: to, place: options[:place]
         )
-        print_century(result)
+        language = options[:lang] && Nabu::Query::RecordLabels.new(catalog: catalog, lects: Nabu::Lects.load_default)
+                                                              .language_name(options[:lang])
+        print_century(result, language_name: language)
         say_window_left_out(license: options[:license], place: options[:place])
       ensure
         catalog&.disconnect
         fulltext&.disconnect
       end
 
-      def print_century(result)
+      def print_century(result, language_name: nil)
         say(if result.query
-              "diachrony of #{result.query.inspect} (dated documents by century)"
+              "diachrony of #{result.query.inspect} (dated documents by century" \
+                "#{', with words per million' if result.rate == :given})"
             else
               "dated corpus by century"
             end)
-        return say("  no dated documents match") if result.buckets.empty?
+        if result.buckets.empty?
+          say "  no dated documents match"
+          return century_bare_word_hint(result)
+        end
 
         width = result.buckets.map { |bucket| bucket.label.length }.max
-        result.buckets.each do |bucket|
-          say "  #{bucket.label.ljust(width)}  #{commafy(bucket.documents)} " \
-              "#{bucket.documents == 1 ? 'document' : 'documents'}"
+        documents = result.buckets.map { |bucket| century_documents(bucket.documents) }
+        doc_width = documents.map(&:length).max
+        result.buckets.zip(documents).each do |bucket, docs|
+          say "  #{bucket.label.ljust(width)}  #{docs}#{century_rate(bucket, doc_width - docs.length)}".rstrip
         end
         multi = result.multi_century.positive? ? "; #{commafy(result.multi_century)} span multiple centuries" : ""
         say "  #{commafy(result.total_documents)} dated documents (bucketed by earliest year#{multi})"
+        print_century_rate_basis(result, language_name)
+      end
+
+      def century_documents(count)
+        "#{commafy(count)} #{count == 1 ? 'document' : 'documents'}"
+      end
+
+      # The words and rate columns of one century row ("" without a rate).
+      def century_rate(bucket, pad)
+        return "" if bucket.words.nil?
+
+        words = "#{commafy(bucket.words)} #{bucket.words == 1 ? 'word' : 'words'}"
+        "#{' ' * pad}  #{words.rjust(14)}  #{rate_cell(bucket.per_million).rjust(12)} per million"
+      end
+
+      # What the rate counts and divides by — or, plainly, why it is absent.
+      def print_century_rate_basis(result, language_name)
+        case result.rate
+        when :given
+          say "  per million = #{century_counted(result.terms)} ÷ every word of the dated " \
+              "#{century_language_scope(language_name)} of the same century#{century_license_scope} × 1,000,000; " \
+              "words as the full-text index counts them, a repeat counted each time"
+          if result.buckets.any? { |bucket| bucket.per_million.nil? }
+            say "  — = no rate: the date window cuts that century, or it holds no counted words"
+          end
+        when :unbuilt
+          say "  per million: not shown — the word counts per century are not built in this library yet; " \
+              "they come with the next refresh of its derived tables"
+        when :phrase
+          say "  per million: given for one word or one prefix (στρατηγ* counts every word beginning " \
+              "with στρατηγ), not for a phrase or several words"
+        when :place
+          say "  per million: not given under a place filter — the words are not counted by place"
+        end
+        century_bare_word_hint(result)
+      end
+
+      def century_counted(terms)
+        prefixes, words = terms.partition { |term| term.end_with?("*") }
+        parts = []
+        stems = prefixes.map { |term| term.chomp("*") }.uniq
+        parts << "the words beginning with #{stems.join(' or ')}" if stems.any?
+        parts << "the word #{words.join(' or ')}" if words.any?
+        "#{parts.join(' and ')} in those documents"
+      end
+
+      def century_language_scope(name)
+        code = options[:lang]
+        return "documents, every language," if code.nil?
+
+        "#{name ? "#{name} (#{code})" : code} documents"
+      end
+
+      def century_license_scope
+        options[:license] ? " under the licence class #{options[:license]}" : ""
+      end
+
+      # A bare word counts the whole word only: say how to count its family.
+      def century_bare_word_hint(result)
+        return if result.terms.empty? || result.terms.any? { |term| term.end_with?("*") }
+
+        word = result.query.strip
+        say "  #{word} counts that whole word only; #{word}* counts every word beginning with it"
       end
 
       # A document with no gold lemmas: say so plainly and name the gold-bearing

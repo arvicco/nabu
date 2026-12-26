@@ -473,6 +473,20 @@ Contract additions (2026-12-26, all additive — no existing key changed):
   `language` and `source` (`[{language|source, passages}]`, most first)
   and `century` (`[{century, passages}]` in time order, the century of the
   document's primary date; `null` = undated, last).
+- **By century, per million words** — `by_century: true` (a text query;
+  composes with `lang`, `license`, `from`/`to`/`century` and `place`, and
+  refuses the other filters by name) adds a present-only `by_century`
+  block, the reading of `vocab --by-century` (`Query::Century`): every
+  dated document that attests the query, not only the lines read —
+  `centuries` (`[{century, documents}]` in time order; a document counts
+  in the century of its earliest year), `total_documents`,
+  `multi_century`. For one word or one prefix (`στρατηγ*`) each century
+  also carries `words` (the matching words, a repeat counted each time),
+  `century_words` (every word of the dated documents of that century in
+  the same language and licence, the precompiled `century_words`) and
+  `per_million` (`null` where a date window cuts the century), with the
+  basis under `per_million`; otherwise a `note` says why there is no
+  rate (counts not built yet, a phrase, a place filter).
 
 ### `nabu_align`
 

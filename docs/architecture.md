@@ -574,6 +574,27 @@ lemma_denominators(language, century, basis, stage, grade, source_id, attestatio
    -- running-word denominator. The card divides tokens by tokens when
    -- every row in scope carries them, and otherwise stays on the passage
    -- unit for the whole card and says so.
+century_words(century, document_language, language, license_class, source_id,
+              documents, passages, words)   -- index (language, century)
+   -- Migration 070, written by Store::CenturyWords: the words of the
+   -- dated library per century, the denominator of `vocab --by-century`'s
+   -- rate per million (and nabu_concord's by_century). A word is a token
+   -- of the full-text index: the text column's count in the index's
+   -- document-size record (passages_fts_docsize, first varint of sz,
+   -- decoded in SQL), joined by passage id (contentless identity; a
+   -- legacy index builds nothing). The numerator is the same index's
+   -- per-token record (fts5vocab, instance grain) for one word or one
+   -- prefix, so both sides share one tokenizer. The century is the
+   -- command's own bucket — the earliest year of each upstream
+   -- document-grain date row, an edition's print year only when nothing
+   -- else dates the text, silver never — read from the one dataset both
+   -- use (CenturyWords.dated_dataset). language is the passage's code,
+   -- document_language the document's (--lang keeps rows where both are
+   -- the code, as the numerator does). Re-derived wholesale behind the
+   -- lemma rollups in both rebuild flavours and every builder refresh
+   -- (`rake builders:century_words` alone), per source after a sync; an
+   -- empty table is said plainly by the command, which then scans
+   -- nothing for a rate.
 same_sentence_links(passage_id, source_id, language, group_key, words, gold_lemmas,
                     linked, counted)   -- index (language, group_key)
    -- Migration 057, written by Store::SameSentenceLinks: the "same

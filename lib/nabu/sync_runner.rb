@@ -793,6 +793,12 @@ module Nabu
       Store::LemmaRollup.refresh_source!(catalog: @db, fulltext_path: @config.fulltext_path, slug: entry.slug)
       Store::StageTimings.record!(@ledger, kind: "sync", scope: entry.slug, stage: "lemma_rollups",
                                            seconds: Process.clock_gettime(Process::CLOCK_MONOTONIC) - started)
+      # The century word counts (vocab --by-century's denominator) read the
+      # same index and timeline slice: re-derived for this source alike.
+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      Store::CenturyWords.refresh_source!(catalog: @db, fulltext_path: @config.fulltext_path, slug: entry.slug)
+      Store::StageTimings.record!(@ledger, kind: "sync", scope: entry.slug, stage: "century_words",
+                                           seconds: Process.clock_gettime(Process::CLOCK_MONOTONIC) - started)
     end
 
     # P106-5: the 84000→Derge title crosswalk re-fills after any sync of

@@ -7437,6 +7437,37 @@ class CLITest < Minitest::Test
     end
   end
 
+  # Per million words: a prefix counts every word it begins; the rate
+  # divides by every word of the century's dated documents.
+  def test_vocab_by_century_gives_words_per_million
+    with_dated_corpus(century_words: true) do |config|
+      out, _err, status = with_config(config) { run_cli(["vocab", "--by-century", "στρατηγ*", "--lang", "grc"]) }
+      assert_nil status
+      assert_match(/with words per million/, out)
+      assert_match(/^  2nd c\. BCE\s+1 document\s+1 word\s+500,000\.0 per million$/, out)
+      assert_match(/^  6th c\. CE\s+1 document\s+1 word\s+500,000\.0 per million$/, out)
+      assert_match(/per million = the words beginning with στρατηγ in those documents ÷ every word of the dated /, out)
+      assert_match(/dated (?:.+ \(grc\)|grc) documents of the same century × 1,000,000/, out)
+    end
+  end
+
+  def test_vocab_by_century_says_when_word_counts_are_not_built
+    with_dated_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(["vocab", "--by-century", "στρατηγ*", "--lang", "grc"]) }
+      assert_nil status
+      assert_match(/2nd c\. BCE\s+1 document$/, out)
+      assert_match(/per million: not shown — the word counts per century are not built in this library yet/, out)
+    end
+  end
+
+  def test_vocab_by_century_names_the_whole_word_rule
+    with_dated_corpus(century_words: true) do |config|
+      out, _err, status = with_config(config) { run_cli(%w[vocab --by-century στρατηγ --lang grc]) }
+      assert_nil status
+      assert_match(/στρατηγ counts that whole word only; στρατηγ\* counts every word beginning with it/, out)
+    end
+  end
+
   # -- search --lemma (P7-5) -------------------------------------------------
 
   # Real UD Ancient Greek PROIEL fixture synced through the real pipeline:
@@ -11122,7 +11153,7 @@ class CLITest < Minitest::Test
 
   # A dated corpus (P15-2): three papyri with document_axes rows spanning BCE→CE,
   # indexed through the real Indexer, for the CLI date/place surfaces.
-  def with_dated_corpus
+  def with_dated_corpus(century_words: false)
     Dir.mktmpdir("nabu-cli-dated") do |root|
       sources = File.join(root, "sources.yml")
       File.write(sources, "# none\n")
@@ -11151,6 +11182,7 @@ class CLITest < Minitest::Test
       # composition fixture — the "p" shelf is documentary by construction.
       Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext, alignments: nil, fuzzy_slugs: ["p"])
       fulltext.disconnect
+      Nabu::Store::CenturyWords.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path) if century_words
       catalog.disconnect
       yield config
     end
