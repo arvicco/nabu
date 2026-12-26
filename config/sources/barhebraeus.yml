@@ -1,0 +1,21 @@
+barhebraeus:   # 02-sources row 905
+  adapter: Nabu::Adapters::Barhebraeus
+  adopted: "2026-12-26"
+  axes: [syriac]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 599 docs (one per page file; the reader's own count
+                 # "Complete · 599 pages") / 16,944 passages (one per OCR
+                 # line, 299 of them bare numbers), 0 skipped (the sparse cone
+                 # fetches no rejected grain), 0 errored — dry parse
+                 # 2026-12-26 of tag v2026.11.23. Probe `nabu search` with
+                 # ܡܲܟ݂ܬܵܒ̈ܲܢܘܼܬ݂ (the running head).
+  # Barhebraeus (1226–1286), the Chronography, Syriac text of Bedjan's
+  # edition (Paris 1890), read by Kraken OCR with Beth Mardutho's Qoruyo
+  # East Syriac models in the Open Seforim project (ed. Ezra Brand;
+  # doi:10.5281/zenodo.24458149). TEXT QUALITY: uncorrected machine
+  # reading, the project's measured spot checks on every document. LICENCE,
+  # README verbatim: "The OCR text, the transliteration, the corrections and
+  # the build scripts: CC BY-SA 4.0 (see LICENSE), © 2026 Ezra Brand.
+  # Bedjan's edition (Paris 1890) is in the public domain." → attribution.
+  # Route: git, tag v2026.11.23, sparse cone data/text (~2.2 MB of text).
+  sync_policy: manual

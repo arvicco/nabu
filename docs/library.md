@@ -3827,6 +3827,14 @@ six common binyanim, each inflected through the 61 cells of the
 paradigm, held as one entry per verb with its forms in Thackston's
 transcription and in IPA. CC BY-SA 4.0.
 
+**Barhebraeus.** **`barhebraeus`** — the *Chronography* of Gregory
+Barhebraeus (1226–1286), the great secular Syriac history from the
+Creation to the Mongol age, in the Syriac text of Bedjan's edition
+(1890), 599 pages read by OCR in the Open Seforim project. Uncorrected
+machine reading: the project measured 95% of words right on its check
+page and notes the first letter of a printed line is sometimes lost.
+CC BY-SA 4.0.
+
 **Cornish.** **`kw-wikisource`** — the traditional literature of
 Cornwall in its own language, from the Old Cornish *Vocabularium
 Cornicum* through the Middle Cornish *Ordinalia*, *Beunans Meriasek*,

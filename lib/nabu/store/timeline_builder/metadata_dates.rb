@@ -848,6 +848,8 @@ module Nabu
           #                        Information page (century / half / quarter bounds), else
           #                        the file name's Helsinki period of composition (class
           #                        composition), else its manuscript period
+          "barhebraeus" => :structured, # the Chronography's composition, attributed (1264–1286,
+          #                               class composition); place = Maragha, attributed
           "omoro-soshi" => :structured, # each book's compilation date as the index page states it
           #                               (1531, 1613, 1623; the anthology's span for the two it
           #                               leaves undated; class composition); place = Shuri

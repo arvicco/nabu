@@ -3355,6 +3355,11 @@ sources:
       "song": literary/poetry/lyric              # 1 — Delkiow Sevi, a folk song
       "certificate": letter/official             # 1 — a parson's certificate of banns to another,
       #                                            in verse: the official letter is its function
+  barhebraeus:        # one label for every page (Barhebraeus), counts = page documents 2026-12-26 (599)
+    facet: genre
+    map:
+      "chronicle": historiography/chronicle      # 599 — the Chronography, a world chronicle from
+      #                                            Adam to the author's own day, year by year
   omoro-soshi:        # one label for all 22 books (OmoroSoshi), counts = admitted pages 2026-12-26 (22)
     facet: genre
     map:

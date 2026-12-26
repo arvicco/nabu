@@ -1,0 +1,14 @@
+sources:
+  barhebraeus:
+    # kind: machine-postured — kind_map.yml genre facet fold.
+    lect: {posture: identity, note: "syc, the registry's Classical Syriac anchor (no Syriac stage
+        exists); the Chronography is a 13th-century work in the literary language — the page's
+        Arabic and Persian names ride in Syriac letters"}
+    dating: {posture: dated, note: "the work's composition, attributed (class composition, the
+        basis in raw): 1264–1286, Barhebraeus's years as maphrian until his death; the last pages
+        are a continuation by another hand (declared coarse); Bedjan's 1890 print is the
+        edition, never the date — :structured lane"}
+    places: {posture: named, note: "Maragha, attributed — the author's seat and the Ilkhanid
+        library he worked in; named, no gazetteer ref"}
+    script: {posture: implied, note: "East Syriac script, fully vocalised (Bedjan's type), as Kraken
+        read it — seyame and vowel points kept, unchecked"}

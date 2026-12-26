@@ -241,6 +241,7 @@ class PosturesTest < Minitest::Test
     assert_equal 435, lect.size,
     assert_equal 436, lect.size,
     assert_equal 437, lect.size,
+    assert_equal 438, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -756,7 +757,8 @@ class PosturesTest < Minitest::Test
                  "wiktionary-ryu ADDED — identity ryu: 434→435"
                  "wiktionary-ryu ADDED — identity ryu: 434→435; " \
                  "zkt-wikisource ADDED — identity zkt (the Khitan inscriptions): 435→436; " \
-                 "syriac-verbs ADDED — identity syc (the verb paradigms): 436→437"
+                 "syriac-verbs ADDED — identity syc (the verb paradigms): 436→437; " \
+                 "barhebraeus ADDED — identity syc (the Chronography): 437→438"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1095,6 +1097,7 @@ class PosturesTest < Minitest::Test
     # wiktionary-ryu joins identity (bare ryu, the Okinawan anchor): 292→293.
     # zkt-wikisource joins identity (bare zkt, the Khitan anchor): 293→294.
     # syriac-verbs joins identity (bare syc): 294→295.
-    assert_equal({ "dates" => 78, "codemap" => 63, "identity" => 295, "pending" => 1 }, by_posture)
+    # barhebraeus joins identity (bare syc): 295→296.
+    assert_equal({ "dates" => 78, "codemap" => 63, "identity" => 296, "pending" => 1 }, by_posture)
   end
 end

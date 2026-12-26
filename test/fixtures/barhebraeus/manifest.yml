@@ -1,0 +1,24 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md:
+# every file is a whole, byte-verbatim copy of the repository at the pinned
+# tag v2026.11.23.
+source: barhebraeus
+adapter_test: test/adapters/barhebraeus_test.rb
+retrieved: 2026-12-26
+files:
+  - path: data/kraken/p010.raw.txt
+    url: https://raw.githubusercontent.com/openseforim/barhebraeus/v2026.11.23/data/kraken/p010.raw.txt
+    whole: true
+    trim: none
+  - path: data/text/p001.txt
+    url: https://raw.githubusercontent.com/openseforim/barhebraeus/v2026.11.23/data/text/p001.txt
+    whole: true
+    trim: none
+  - path: data/text/p128.txt
+    url: https://raw.githubusercontent.com/openseforim/barhebraeus/v2026.11.23/data/text/p128.txt
+    whole: true
+    trim: none
+  - path: data/text/p599.txt
+    url: https://raw.githubusercontent.com/openseforim/barhebraeus/v2026.11.23/data/text/p599.txt
+    whole: true
+    trim: none
