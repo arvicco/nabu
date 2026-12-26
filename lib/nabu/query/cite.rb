@@ -109,9 +109,11 @@ module Nabu
       Citation = Data.define(
         :urn, :grain, :title, :document_urn, :language, :content_sha256, :revision, :withdrawn,
         :source_slug, :source_name, :license, :license_class, :credit, :upstream_url,
-        :pins, :nabu_version, :state, :authors
+        :pins, :nabu_version, :state, :authors, :edition
       ) do
-        def initialize(authors: [], **)
+        # edition: the printed edition the text was keyed from ("David B.
+        # Monro and Thomas W. Allen, 1908-1920"), nil when not held (#edition_for).
+        def initialize(authors: [], edition: nil, **)
           super
         end
 
@@ -138,11 +140,34 @@ module Nabu
           source_name: row[:source_name], license: row[:license], license_class: row[:license_class],
           credit: blank_to_nil(row[:credit]), upstream_url: row[:upstream_url], pins: pins,
           nabu_version: Nabu::VERSION, state: Ops::LibraryState.current(catalog: @catalog, ledger: @ledger),
-          authors: authors_for(row[:document_id])
+          authors: authors_for(row[:document_id]), edition: edition_for(row)
         )
       end
 
+      # The adapters whose `editors` / `source_date` metadata are the
+      # printed edition's: the Perseus family reads them from the TEI
+      # header (titleStmt <editor>, sourceDesc imprint <date>). Other
+      # adapters use the same key names for other things, so they are not
+      # read.
+      EDITION_ADAPTERS = /\ANabu::Adapters::Perseus/
+
       private
+
+      # "A and B, 1908-1920" from the Perseus header's editors and imprint
+      # date; nil without editors (a date alone names no edition).
+      def edition_for(row)
+        return nil unless row[:adapter_class].to_s.match?(EDITION_ADAPTERS)
+
+        meta = JSON.parse(row[:metadata_json].to_s)
+        editors = Array(meta["editors"]).map { |name| name.to_s.strip }.reject(&:empty?)
+        return nil if editors.empty?
+
+        names = editors.size == 1 ? editors.first : "#{editors[0..-2].join(', ')} and #{editors.last}"
+        date = meta["source_date"].to_s.strip
+        date.empty? ? names : "#{names}, #{date}"
+      rescue JSON::ParserError
+        nil
+      end
 
       # The document's author facet values, facet order, each once — the
       # same read as the show card's author line.
@@ -182,6 +207,7 @@ module Nabu
           Sequel[:sources][:slug].as(:source_slug), Sequel[:sources][:name].as(:source_name),
           Sequel[:sources][:license].as(:license), Sequel[:sources][:credit].as(:credit),
           Sequel[:sources][:upstream_url].as(:upstream_url), Sequel[:sources][:last_sync_sha].as(:last_sync_sha),
+          Sequel[:sources][:adapter_class].as(:adapter_class), Sequel[:documents][:metadata_json].as(:metadata_json),
           Sequel.function(:coalesce, Sequel[:documents][:license_override], Sequel[:sources][:license_class])
                 .as(:license_class)
         )
@@ -215,6 +241,7 @@ module Nabu
       def text(citation)
         lines = []
         lines << "#{author_prefix(citation)}#{title(citation)}. #{citation.urn} (#{grain_phrase(citation)})."
+        lines << "Edition: #{citation.edition} (the printed edition, as the TEI header names it)." if citation.edition
         where = citation.upstream_url ? ", #{citation.upstream_url}" : ""
         lines << "#{citation.source_name} (#{citation.source_slug})#{where} — #{UpstreamPins.phrase(citation.pins)}."
         lines << "Credit: #{citation.credit}" if citation.credit

@@ -400,8 +400,12 @@ document, exactly the text `nabu cite URN` prints (`Query::Cite` rendered by
 upstream pin, licence, content hash, Nabu version and library state); and
 `document_url` — the document's own page upstream, read from the metadata
 field its source's line in `config/document_addresses.yml` names, only where
-the catalogue holds a web address there (no address is ever built from a
-pattern; a source without a line carries none).
+the catalogue holds a web address there; else, for a source fetched by git
+with one pin on GitHub or GitLab whose `canonical/<slug>/` is the checkout,
+the document's stored file at the pinned commit in the host's documented
+blob form (`Nabu::DocumentAddresses.git_blob`). Nothing else is guessed. A
+Perseus-family citation also names the printed edition (`Edition:` — the
+TEI header's editors and imprint date, as `nabu cite` prints it).
 
 ### `nabu_concord`
 

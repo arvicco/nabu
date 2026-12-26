@@ -95,6 +95,33 @@ module Nabu
         assert_equal expected, text
       end
 
+      # The printed edition a Perseus text was keyed from, as its TEI
+      # header names it (the adapter's `editors` and `source_date`), on a
+      # line of its own; another adapter's same-named keys are not read.
+      def test_a_perseus_document_names_its_printed_edition
+        @catalog[:sources].where(slug: "demo").update(adapter_class: "Nabu::Adapters::Perseus")
+        @catalog[:documents].where(urn: DOC).update(
+          metadata_json: JSON.generate("editors" => ["David B. Monro", "Thomas W. Allen"], "source_date" => "1908-1920")
+        )
+        lines = CiteFormat.text(cite(PASSAGE)).lines
+        assert_equal "Edition: David B. Monro and Thomas W. Allen, 1908-1920 (the printed edition, " \
+                     "as the TEI header names it).\n", lines[1]
+        assert_equal "Edition: David B. Monro and Thomas W. Allen, 1908-1920 (the printed edition, " \
+                     "as the TEI header names it).\n", CiteFormat.text(cite(DOC)).lines[1]
+
+        @catalog[:sources].where(slug: "demo").update(adapter_class: "TestAdapter")
+        assert_nil cite(PASSAGE).edition
+        refute_match(/Edition:/, CiteFormat.text(cite(PASSAGE)))
+      end
+
+      def test_without_editors_no_edition_is_named
+        @catalog[:sources].where(slug: "demo").update(adapter_class: "Nabu::Adapters::PerseusLatin")
+        @catalog[:documents].where(urn: DOC).update(metadata_json: JSON.generate("source_date" => "1900"))
+        assert_nil cite(PASSAGE).edition
+        @catalog[:documents].where(urn: DOC).update(metadata_json: JSON.generate("editors" => ["J. Smith"]))
+        assert_equal "J. Smith", cite(PASSAGE).edition
+      end
+
       def test_bibtex_format_escapes_and_dates
         bib = CiteFormat.bibtex(cite(PASSAGE))
         assert_match(/\A@misc\{nabu:demo:iliad:1,\n/, bib)
