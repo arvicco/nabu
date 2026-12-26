@@ -318,6 +318,24 @@ module Ops
       assert_equal "GLAUx", Nabu::Ops::AxisPages.short_name("GLAUx")
     end
 
+    # The parenthesis and the subtitle after a colon are detail too (the
+    # Tibetan and Buddhist desks led with names three lines long), and a
+    # dash inside a parenthesis never leaves half of it behind.
+    def test_a_holding_name_drops_its_parenthesis_and_subtitle
+      short = ->(name) { Nabu::Ops::AxisPages.short_name(name) }
+      assert_equal "Digital Derge Tengyur",
+                   short.call("Digital Derge Tengyur (Esukhia/Barom Theksum Choling faithful copy of the " \
+                              "Derge edition)")
+      assert_equal "rKTs Kanjur e-texts",
+                   short.call("rKTs Kanjur e-texts: the Lhasa and Lithang Kanjur (Resources for Kanjur and Tanjur " \
+                              "Studies, Vienna)")
+      assert_equal "Local library", short.call("Local library (PDFs, scans, articles — local shelf)")
+      assert_equal "Dillmann, Lexicon linguae aethiopicae",
+                   short.call("Dillmann, Lexicon linguae aethiopicae (TraCES/Beta maṣāḥǝft digitization)")
+      assert_equal "Guaman Poma, Nueva corónica y buen gobierno",
+                   short.call("Guaman Poma, Nueva corónica y buen gobierno (Royal Danish Library digital edition)")
+    end
+
     def test_a_desk_without_packs_carries_no_spillover_tail
       with_generator_env do |out|
         refute_includes File.read(File.join(out, "empty.md")), "Carried in by"

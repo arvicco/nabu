@@ -85,10 +85,14 @@ module Nabu
       end
 
       # A source's name for a desk page's lead: the head of its manifest
-      # name, before any dash ("ERAB — Eesti regilaulude andmebaas (…)" →
-      # "ERAB").
+      # name, before any parenthesis, dash or colon subtitle ("ERAB — Eesti
+      # regilaulude andmebaas (…)" → "ERAB"; "rKTs Kanjur e-texts: the Lhasa
+      # and Lithang Kanjur (…)" → "rKTs Kanjur e-texts"). The parenthesis
+      # goes first, so a dash inside one never leaves half of it behind;
+      # the table of shelves below carries the full name.
       def self.short_name(name)
-        name.split(/\s+[—–]\s+/, 2).first.strip
+        head = name.split(/\s+\(/, 2).first.split(/\s+[—–]\s+/, 2).first.split(/:\s+/, 2).first.strip
+        head.empty? ? name.strip : head
       end
 
       # Render and WRITE every page (18 axis pages + the /axis/ index). Returns
