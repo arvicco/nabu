@@ -96,3 +96,27 @@ canonical snapshot (`canonical/perseus-greek/`), header kept whole, no
   both `tgn,<id>` (Getty TGN) and `perseus,<Name>` (the Perseus gazetteer),
   `<note resp="Loeb">` with nested placeName/date/foreign, `<q
   type="spoken">`.
+
+## Citation-depth samples (`structural/`)
+
+Two latinLit editions whose CTS cRefPattern declares more regex groups
+than its replacementPattern xpath binds — the subtype pass refuses them
+on depth, and the structural retry cites by the components the xpath
+binds. Trimmed 2026-12-26 from the local canonical snapshot
+(`canonical/perseus-latin/`), header kept whole, no `__cts__.xml` (the
+parser test passes the urn); under `structural/` so the main latinLit
+discover is untouched:
+
+- `structural/data/phi0474/phi057/phi0474.phi057.perseus-eng2.xml` —
+  Cicero, Letters to Atticus, Shuckburgh's English as revised upstream
+  2026-12. Letters are cited by one id ("1_5", "4_4a", "4_17_16"), but
+  the matchPattern
+  `([0-9]+_[0-9]+[a-z]?(_[0-9]+(_[0-9]+)?)?)` nests two optional groups,
+  so a group count reads three levels. Letters 1_5 and 1_6 kept. The
+  same shape (two or three groups, one bind) is shared by Letters to his
+  Friends, to Quintus and to Brutus (phi056, phi058, phi059 eng2).
+- `structural/data/phi0474/phi042/phi0474.phi042.perseus-lat2.xml` —
+  Cicero, Topica: matchPattern `(\w+).(\w+)` over
+  `…/tei:div/tei:div[@n='$1']`; the header's citeStructure agrees with
+  the xpath (one level, section). The sigla div (`n="sigla"`) and
+  sections 1-2 kept.

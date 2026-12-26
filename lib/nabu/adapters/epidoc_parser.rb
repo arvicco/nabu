@@ -783,6 +783,16 @@ module Nabu
         # replacementPattern. The prefix (/tei:TEI/tei:text/tei:body and the
         # unbound div step naming the edition) is dropped — the streaming
         # pass anchors at div[@type="edition"] regardless.
+        #
+        # The citation depth is what the xpath binds. A matchPattern with
+        # MORE groups than that is a validation regex counting groups the
+        # resolver never substitutes: nested optional groups for appendix
+        # ids (Perseus' 2026-12 English of Cicero's letters, one letter id
+        # "1_5" under "([0-9]+_[0-9]+[a-z]?(_[0-9]+(_[0-9]+)?)?)"), or a
+        # two-group pattern over a one-level section xpath (the Topica,
+        # whose citeStructure agrees: one level). An xpath binding MORE
+        # components than the matchPattern can capture stays an error.
+        # Only documents the subtype pass already refused reach this.
         def build_structural_scheme
           deepest = deepest_pattern
           steps = parse_xpath_steps(deepest.replacement.to_s)
@@ -794,7 +804,7 @@ module Nabu
             raise ParseError, "#{@path}: replacementPattern #{deepest.replacement.inspect} does not bind " \
                               "citation components $1..$n in order along its xpath"
           end
-          unless binds.size == deepest.depth
+          if binds.size > deepest.depth
             raise ParseError, "#{@path}: replacementPattern binds #{binds.size} component(s) but " \
                               "matchPattern declares #{deepest.depth}"
           end

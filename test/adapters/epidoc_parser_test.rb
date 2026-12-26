@@ -227,6 +227,53 @@ class EpidocParserTest < Minitest::Test
     assert_includes doc.passages[1].text, "Ἐπειδὴ στοιχεῖον λέγεται"
   end
 
+  # --- the xpath binds fewer components than the matchPattern has groups -----
+  #
+  # Perseus' 2026-12 English of Cicero's letters cites each letter by one id
+  # ("1_5"), but the matchPattern validating it nests optional groups for the
+  # appendix ids: "([0-9]+_[0-9]+[a-z]?(_[0-9]+(_[0-9]+)?)?)" counts three
+  # groups while the replacementPattern binds $1 alone. The Topica's Latin
+  # declares "(\w+).(\w+)" over an xpath binding $1 alone (and its
+  # citeStructure one level, section). The xpath is what a resolver
+  # evaluates; the retry cites by the components it binds.
+  STRUCTURAL_FIXTURES = File.join(FIXTURES, "structural/data/phi0474")
+  ATTICUS_ENG_URN = "urn:cts:latinLit:phi0474.phi057.perseus-eng2"
+  TOPICA_URN = "urn:cts:latinLit:phi0474.phi042.perseus-lat2"
+
+  def test_nested_optional_groups_do_not_deepen_a_one_component_letter_citation
+    doc = parser.parse(File.join(STRUCTURAL_FIXTURES, "phi057/phi0474.phi057.perseus-eng2.xml"),
+                       urn: ATTICUS_ENG_URN, language: "eng", division_types: %w[translation edition])
+
+    assert_equal ["#{ATTICUS_ENG_URN}:1_5", "#{ATTICUS_ENG_URN}:1_6"], doc.passages.map(&:urn)
+    assert_includes doc.passages[1].text, "The date of my father’s death was the 28th of November."
+  end
+
+  def test_a_two_group_match_over_a_one_bind_xpath_cites_by_the_xpath
+    doc = parser.parse(File.join(STRUCTURAL_FIXTURES, "phi042/phi0474.phi042.perseus-lat2.xml"),
+                       urn: TOPICA_URN, language: "lat")
+
+    assert_equal %w[sigla 1 2].map { |n| "#{TOPICA_URN}:#{n}" }, doc.passages.map(&:urn)
+    assert_includes doc.passages[1].text, "maiores nos res scribere ingressos, C. Trebati"
+  end
+
+  def test_an_xpath_binding_more_components_than_the_match_declares_still_quarantines
+    # String surgery on the Topica: a unit name the body never uses (so the
+    # subtype pass finds nothing and the retry runs) over an xpath binding
+    # two components where the matchPattern captures one.
+    xml = File.read(File.join(STRUCTURAL_FIXTURES, "phi042/phi0474.phi042.perseus-lat2.xml")).sub(
+      %r{<cRefPattern.*?</cRefPattern>}m,
+      '<cRefPattern n="chapter" matchPattern="(\w+)" ' \
+      'replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/' \
+      "tei:div[@n='$1']/tei:p[@n='$2'])\"/>"
+    )
+
+    with_tempfile(xml) do |path|
+      error = assert_raises(Nabu::ParseError) { parser.parse(path, urn: TOPICA_URN, language: "lat") }
+
+      assert_match(/replacementPattern binds 2 component\(s\) but matchPattern declares 1/, error.message)
+    end
+  end
+
   # --- golden regression (P6-1 frozen-urn safety) ----------------------------
   #
   # The structural retry runs ONLY after the legacy subtype pass has raised:
