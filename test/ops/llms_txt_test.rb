@@ -59,6 +59,14 @@ class LlmsTxtTest < Minitest::Test
     end
   end
 
+  # The operator's page is its own index entry beside the reader's Tools
+  # page, which no longer carries growing, syncing, backups or rebuilds.
+  def test_lists_the_running_page_beside_the_tools_page
+    text = render
+    assert_includes text, "- [Running a library](#{BASE}/running/)"
+    assert_includes text, "- [Tools](#{BASE}/tools/): the reader's commands"
+  end
+
   # One landing page for AI use, one for citing: the agent flow and the
   # indexes point there, not at the long Tools page.
   def test_points_agents_at_the_assistant_and_cite_pages
