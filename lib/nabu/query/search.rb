@@ -210,6 +210,9 @@ module Nabu
       # worst-case latency against how deep a zero-literal query is chased.
       SCAN_CEILING = 5000
 
+      # const: ids per catalog probe in #phrase_match_ids (an IN-list bound)
+      ID_SLICE = 500
+
       # --word (P40-w) has no honest meaning over the corpus's SPACELESS scripts:
       # Han ideographs and Japanese kana run without word delimiters, so there is
       # no boundary to bound a match on. A query carrying any such glyph is
@@ -385,7 +388,34 @@ module Nabu
                end
         page = word_grain_page(page, query) if words
         note_meter(meter, meter_pattern, empty: page.empty?)
+        @folded_run = { query: query, variants: variants, filters: filters } unless exact || word || words
         page.map { |row| build_result(row, query, exact: exact, word: word) }
+      end
+
+      # The precedence rule's reach past the ranked page
+      # (Precedence.search_order): the ids of every passage the last
+      # #run's folded MATCH selects under the same filters — an index read
+      # of ids, no rank and no snippet. nil when more than +cap+ match,
+      # or when the last call was not a plain folded #run.
+      def phrase_match_ids(cap:)
+        run = @folded_run or return nil
+        ids = match_ids(run.fetch(:variants), index_match_filter(run.fetch(:filters)), limit: cap + 1)
+        return nil if ids.size > cap
+
+        filters = catalog_side_filters(run.fetch(:filters))
+        return ids unless filters_active?(filters)
+
+        ids.each_slice(ID_SLICE).flat_map { |slice| id_probe(slice, **filters).select_map(Sequel[:passages][:id]) }
+      end
+
+      # +passage_ids+ as Results of the last folded #run (its query's
+      # snippet, its filters), in the given order; [] when none ran.
+      def results_for(passage_ids)
+        run = @folded_run or return []
+        rows = catalog_rows(passage_ids, **catalog_side_filters(run.fetch(:filters)))
+               .to_h { |row| [row.fetch(:passage_id), row] }
+        passage_ids.filter_map { |id| rows[id] }
+                   .map { |row| build_result(row, run.fetch(:query), exact: false, word: false) }
       end
 
       # The total of +query+'s matches under the filters (`search --count`):
@@ -701,6 +731,7 @@ module Nabu
         @words_note = nil
         @word_grain = nil
         @place_note = nil
+        @folded_run = nil
       end
 
       # A suffix/infix/single-character pattern the word index cannot answer
@@ -1311,6 +1342,25 @@ module Nabu
         # fraction of the sample, the head-bias this sampler exists to kill.
         # The caller sorts the FINAL page for presentation.
         seen.values
+      end
+
+      # The passage ids +variants+' MATCH selects (+index_match+ composed),
+      # at most +limit+, with the literal-fallback symmetry.
+      def match_ids(variants, index_match, limit:)
+        fts_ids(match_expression(variants), index_match, limit)
+      rescue Sequel::DatabaseError => e
+        raise unless e.message.match?(/fts5|unterminated string|no such column/)
+
+        fts_ids(match_expression(variants.map { |variant| literal_expression(variant) }), index_match, limit)
+      end
+
+      def fts_ids(match, index_match, limit)
+        match = "(#{match}) AND #{index_match}" if index_match
+        @fulltext[Store::Indexer::TABLE]
+          .where(Sequel.lit("passages_fts MATCH ?", match))
+          .select(Store::Indexer.fts_passage_id_expression(@fulltext))
+          .limit(limit)
+          .map { |row| row.fetch(:passage_id) }
       end
 
       # Every whitespace token as a quoted FTS5 phrase (implicit AND), internal

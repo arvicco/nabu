@@ -1376,7 +1376,17 @@ before the anchor lead, and in a search of two or more plain words —
 quoted as a phrase or not, the quotes only binding the words — the
 earliest-composed holder of the phrase leads (composition date — else
 artifact, else silver — never an edition year; an undated document takes
-its registry work's composition date). Both are read-time, query-layer only:
+its registry work's composition date, and a verse the alignment hub places
+takes the earliest date of the library's copies of that verse, so the
+undated Leningrad Genesis 1:1 dates by the Septuagint's). Punctuation
+inside the quotes is part of the phrase, and any fold of the query the
+index read counts. The holders are not only the ranked page's: the page's
+own match is read again as ids (at most `Precedence::HOLDER_CAP`), dated
+by key, and the earliest holders are built as hits, so a work's line that
+ranks below a page of its quotations (Aeneid 1.1, 44th for "arma virumque
+cano") still leads. Within the earliest tier the work's own line goes
+first — a registry edition, then a verse the hub places — then rank.
+Both are read-time, query-layer only:
 the batch parallels miner's code closure (`query/parallels.rb`, `search.rb`)
 is untouched, so mined stamps stay valid.
 

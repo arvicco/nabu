@@ -434,7 +434,7 @@ module Nabu
         by_work = search_by_work?(args, plain)
         precedence = plain && Query::Precedence.phrase(term, args["lang"])
         fetch = (limit + 1) * [by_work ? SEARCH_BY_WORK_FETCH : 1, precedence ? Query::Precedence::SEARCH_FETCH : 1].max
-        results, incomplete, rank_note, meter_note, words_note, word_grain, place_note, date_note =
+        results, incomplete, rank_note, meter_note, words_note, word_grain, place_note, date_note, searcher =
           run_search(mode, term, catalog: catalog, fulltext: fulltext, near: near,
                                  window: window, lang: args["lang"], license: license,
                                  limit: fetch, morph: morph, from: from, to: to, place: place,
@@ -442,10 +442,12 @@ module Nabu
                                  lect: lect, lects: lects, script: script, date_basis: date_basis, gloss: gloss,
                                  source: source, sources: sources, scan: walk == :scan, sort: sort,
                                  exclude: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES)
-        results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
+        admit = ->(result) { !EXCLUDED_LICENSE_CLASSES.include?(result.license_class) } unless include_restricted
+        results = results.select(&admit) if admit
         results, groups, moved = order_and_fold(results, term: term, lang: args["lang"], catalog: catalog,
                                                          fulltext: fulltext, limit: limit,
-                                                         precedence: precedence && rank_note.nil?, by_work: by_work)
+                                                         precedence: precedence && rank_note.nil?, by_work: by_work,
+                                                         searcher: searcher, admit: admit)
         miss = mode == :lemma && near.nil? && results.empty?
         form_of = (lemma_form_of(term, args["lang"], catalog, fulltext) if miss)
         render_search(results, limit: limit, catalog: catalog, incomplete: incomplete, rank_note: rank_note,
@@ -973,7 +975,8 @@ module Nabu
         word_grain = searcher.respond_to?(:word_grain) ? searcher.word_grain : nil
         place_note = searcher.respond_to?(:place_note) ? searcher.place_note : nil
         date_note = (lemma_date_note(searcher.undated_count, results) if sort)
-        [results, searcher.incomplete_hint, rank_note, meter_note, words_note, word_grain, place_note, date_note]
+        [results, searcher.incomplete_hint, rank_note, meter_note, words_note, word_grain, place_note, date_note,
+         searcher]
       end
 
       # The date-ordered page's note clause: the order, the undated count
@@ -1054,13 +1057,14 @@ module Nabu
       # by_work, folded one per passage held (Query::PassageCopies).
       # Returns [results cut to limit + 1, groups or nil, whether the rule
       # moved the head of the page].
-      def order_and_fold(results, term:, lang:, catalog:, fulltext:, limit:, precedence:, by_work:)
+      def order_and_fold(results, term:, lang:, catalog:, fulltext:, limit:, precedence:, by_work:, searcher: nil,
+                         admit: nil)
         return [results.first(limit + 1), nil, false] unless precedence || by_work
 
         copies = Query::PassageCopies.new(catalog: catalog, fulltext: fulltext)
         ordered = if precedence
                     Query::Precedence.search_order(results, query: term, lang: lang, catalog: catalog,
-                                                            copies: copies)
+                                                            copies: copies, searcher: searcher, admit: admit)
                   else
                     results
                   end

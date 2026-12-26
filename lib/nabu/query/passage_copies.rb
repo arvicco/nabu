@@ -71,6 +71,27 @@ module Nabu
         urns.each_with_object({}) { |urn, out| (fact = @facts[urn]) && out[urn] = fact.last }
       end
 
+      # urn => the earliest point (Precedence.points) among every passage
+      # the alignment hub places at the urn's verse — the library's copies
+      # of that verse, not only +urns+ — or nil when none is dated. A urn
+      # the hub does not place is absent. The Leningrad codex's Genesis 1:1
+      # is undated; the Septuagint's, aligned with it, is not, and a text
+      # cannot be translated before it exists. Three indexed reads.
+      def aligned_points(urns)
+        table = Store::AlignmentIndexer::TABLE
+        return {} if urns.empty? || @fulltext.nil? || !@fulltext.table_exists?(table)
+
+        placed = urns.uniq.each_slice(500).flat_map do |slice|
+          @fulltext[table].where(passage_urn: slice).select_map(%i[passage_urn work ref])
+        end
+        return {} if placed.empty?
+
+        verses = verse_points(placed.map { |_, work, ref| [work, ref] }.uniq)
+        placed.each_with_object({}) do |(urn, work, ref), out|
+          out[urn] = [out[urn], verses[[work, ref]]].compact.min
+        end
+      end
+
       # urn => its component's root urn; copies share a root, a passage no
       # identity places (or an unknown urn) is its own root.
       def components(urns)
@@ -146,6 +167,25 @@ module Nabu
       def relabel(group)
         label = [group.hit, *group.others].lazy.filter_map { |hit| @labels[hit.urn] }.first
         label ? group.with(**label) : group
+      end
+
+      # [work, ref] => the earliest point of the documents the hub places at
+      # that verse (absent when none is dated).
+      def verse_points(verses)
+        wanted = verses.to_set
+        members = verses.each_slice(500).flat_map do |slice|
+          @fulltext[Store::AlignmentIndexer::TABLE].where(work: slice.map(&:first).uniq, ref: slice.map(&:last).uniq)
+                                                   .select_map(%i[work ref document_urn])
+        end
+        members.select! { |work, ref, _| wanted.include?([work, ref]) }
+        ids = members.map(&:last).uniq.each_slice(500).with_object({}) do |slice, out|
+          out.merge!(@catalog[:documents].where(urn: slice).select_hash(:urn, :id))
+        end
+        dates = Precedence.points(@catalog, ids.values)
+        members.each_with_object({}) do |(work, ref, document_urn), out|
+          point = dates[ids[document_urn]] or next
+          out[[work, ref]] = [out[[work, ref]], point].compact.min
+        end
       end
 
       # -- the identities -----------------------------------------------------

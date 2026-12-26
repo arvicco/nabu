@@ -747,7 +747,7 @@ module Nabu
         ranked = results
         if precedence && searcher.rank_note.nil?
           results = Nabu::Query::Precedence.search_order(results, query: query, lang: options[:lang], catalog: catalog,
-                                                                  copies: copies)
+                                                                  copies: copies, searcher: searcher)
         end
         groups = by_work_groups(catalog, copies, results, limit) if options[:by_work]
         results = groups ? groups.map(&:hit) : results.first(limit)

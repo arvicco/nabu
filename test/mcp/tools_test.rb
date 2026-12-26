@@ -3225,6 +3225,43 @@ module MCP
       assert_match(/by_work: one hit per passage held/, body["note"])
     end
 
+    # The live fault: "arma virumque cano" — the Aeneid's own line ranked
+    # 44th, below the printed books quoting it, so the fetched page never
+    # held it and the earliest-composed rule could not lead with it. A
+    # dozen short quotations outrank the epic's long line here; the page
+    # of one reads ten ranked hits.
+    def seed_quoted_opening
+      quotes = make_document(urn: "urn:d:florilegium", title: "Florilegium")
+      12.times do |index|
+        make_passage(quotes, urn: "urn:d:florilegium:#{index}", text: "«ἄνδρα μοι ἔννεπε»", sequence: index)
+      end
+      epic = make_document(urn: "urn:d:epic", title: "Odyssey")
+      make_passage(epic, urn: "urn:d:epic:1.1", sequence: 0,
+                         text: "#{PROEM} πλάγχθη ἐπεὶ Τροίης ἱερὸν πτολίεθρον ἔπερσε πολλῶν δ᾽ ἀνθρώπων")
+      { quotes => 1500, epic => -700 }.each do |doc, year|
+        @catalog[:document_axes].insert(document_id: doc.id, not_before: year, not_after: year, axis_source: "test",
+                                        date_class: "composition")
+      end
+      rebuild!
+    end
+
+    def test_the_works_own_line_leads_from_below_the_fetched_page
+      seed_quoted_opening
+      body = payload(call("nabu_search", { "query" => '"ἄνδρα μοι ἔννεπε"', "limit" => 1 }))
+
+      assert_equal "urn:d:epic:1.1", body["matches"].first["urn"],
+                   "the earliest-composed holder leads though thirteen hits outrank it"
+      assert_match(/earliest-composed text holding these words/, body["note"])
+    end
+
+    def test_a_restricted_holder_beyond_the_page_stays_out
+      seed_quoted_opening
+      @catalog[:documents].where(urn: "urn:d:epic").update(license_override: "research_private")
+      body = payload(call("nabu_search", { "query" => '"ἄνδρα μοι ἔννεπε"', "limit" => 1 }))
+
+      refute_equal "urn:d:epic:1.1", body["matches"].first["urn"], "the lookup admits what the page admits"
+    end
+
     def test_a_quoted_phrase_search_leads_with_the_earliest_holder
       seed_copied_parallels
       body = payload(call("nabu_search", { "query" => '"ἄνδρα μοι"' }))
