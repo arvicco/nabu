@@ -112,6 +112,26 @@ module MCP
       assert_equal(["Italian beside it"], body.fetch("other_counterparts").map { |o| o["label"] })
     end
 
+    # Two English Iliads by two translators: the record names the shown
+    # translation's translator and the other one beside it, with its urn.
+    def test_another_translation_of_the_language_shown_is_named_with_its_translator
+      document("urn:cts:greekLit:tlg0012.tlg001.perseus-grc2", "grc", [["1.1", "μῆνιν ἄειδε θεὰ"]])
+      butler = document("urn:cts:greekLit:tlg0012.tlg001.perseus-eng4", "eng", [["1.1", "Sing, O goddess, the anger"]])
+      murray = document("urn:cts:greekLit:tlg0012.tlg001.perseus-eng3", "eng", [["1.1", "The wrath sing, goddess"]])
+      butler.update(metadata_json: JSON.generate("translator" => "Samuel Butler"))
+      murray.update(metadata_json: JSON.generate("translator" => "Augustus Taber Murray"))
+
+      body = call({ "urn" => "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1", "parallel" => true })
+      assert_equal "Samuel Butler", body.dig("right", "translator")
+      refute body.fetch("left").key?("translator"), "the original names no translator"
+      other = body.fetch("other_counterparts").find { |entry| entry["urn"] }
+      assert_equal ["eng", "urn:cts:greekLit:tlg0012.tlg001.perseus-eng3", "Augustus Taber Murray",
+                    "English, Augustus Taber Murray's translation"],
+                   other.values_at("language", "urn", "translator", "label")
+      assert_equal "Augustus Taber Murray",
+                   call({ "urn" => "urn:cts:greekLit:tlg0012.tlg001.perseus-eng3:1.1" }).fetch("translator")
+    end
+
     # -- the parallel record: the passage's own counterpart, its grain named -----
 
     def test_from_the_english_page_the_tibetan_folio_is_shown_with_its_grain

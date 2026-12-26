@@ -59,7 +59,8 @@ module Nabu
         "`attribution` (source, license, the place's upstream URI) — preserve it when quoting " \
         "the place facts. Passage, document and range payloads carry the record beside the " \
         "text, each key present only when the fact is held: `author` (the document's author " \
-        "names, \" · \"-joined), `license` (the source's own licence wording — quote it with " \
+        "names, \" · \"-joined), `translator` (a passage of a translation: who made it, as " \
+        "its document states), `license` (the source's own licence wording — quote it with " \
         "license_class; absent when the document's class is overridden), `upstream` ({url, " \
         "pins: [{repo_url, sha, retrieved, basis}]} — where the text came from and which " \
         "upstream version), and `works` (each work the document holds: key, title, its role, " \
@@ -204,6 +205,8 @@ module Nabu
         record = {}
         author = record_author(result)
         record[:author] = author if author
+        translator = result.respond_to?(:translator) && result.translator
+        record[:translator] = translator if translator
         record[:license] = result.license if result.license
         pins = Query::UpstreamPins.for_catalog_source(catalog, resolve(@ledger), result.source_slug)
         upstream = upstream_block(result, pins)
@@ -644,7 +647,7 @@ module Nabu
           other_languages: result.other_languages,
           other_counterparts: result.other_languages.map do |code|
             counterpart_entry(labels, Query::Parallel::Counterpart.new(urn: nil, language: code, role: nil))
-          end,
+          end + result.other_editions.map { |counterpart| other_translation_entry(labels, counterpart) },
           note: "#{shown.size} of #{result.groups.size} aligned rows" +
                 (result.groups.size > bound ? " (cut at #{bound}; a range of passages shows the rest)" : "")
         }
@@ -656,7 +659,16 @@ module Nabu
       end
 
       def side_payload(side, license)
-        { urn: side.urn, title: side.title, language: side.language, license_class: license }
+        payload = { urn: side.urn, title: side.title, language: side.language, license_class: license }
+        side.translator ? payload.merge(translator: side.translator) : payload
+      end
+
+      # Another translation in the language shown (another translator's):
+      # named with its translator and its document urn, which opens it.
+      def other_translation_entry(labels, counterpart)
+        name = labels.language_name(counterpart.language) || counterpart.language
+        { language: counterpart.language, language_name: name, urn: counterpart.urn,
+          translator: counterpart.translator, label: "#{name}, #{counterpart.translator}'s translation" }
       end
 
       # One aligned row per span-group (P8-1b). left is the anchor/original

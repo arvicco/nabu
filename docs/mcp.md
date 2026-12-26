@@ -265,8 +265,12 @@ composition sets; any other arg is refused naming the clash):
   translation line aligns to — the pairing nabu_show `parallel` draws — each
   with `translation_urn`, `translation_language`, a bracketed `snippet` of
   the line and `covers_first`/`covers_last` (the span of the original the
-  line covers; `covers_last` null when the bounded look-ahead was cut);
-  `edition_note` counts them; `edition_coverage` lists
+  line covers; `covers_last` null when the bounded look-ahead was cut) and,
+  present-only, `translator` (who made that translation, as its document
+  states: two English editions of one work are two translators); the
+  matches come by work — the works whose translation uses the term most
+  first, each from its first use, then round by round (`edition_note`
+  says so); `edition_note` counts them; `edition_coverage` lists
   `{source, translation_documents}` per searched source (the count only when
   `lang` names the original's language). With the editions lane able to
   answer, an unbuilt annotation lane is a present-only `lane_missing` note

@@ -69,17 +69,19 @@ module Nabu
       # document's own address upstream, where the catalogue holds one
       # (Nabu::DocumentAddresses), else nil. +canonical_path+: the
       # document's stored file path (a git checkout's blob address reads it).
+      # +translator+: who made the translation, as its document's metadata
+      # states ("translator"), nil for an original or where none is stated.
       PassageResult = Data.define(
         :urn, :language, :sequence, :revision, :withdrawn, :text,
         :document_urn, :document_title, :source_slug, :license_class, :provenance, :timeline,
         :annotations, :credit, :meter, :findspot, :lect, :lect_basis, :author, :license, :upstream_url,
-        :document_url, :canonical_path, :document_withdrawn_at
+        :document_url, :canonical_path, :document_withdrawn_at, :translator
       ) do
         # document_withdrawn_at: when the passage's document was withdrawn
         # (nil while it is live) — the upstream address reads it.
         def initialize(timeline: nil, annotations: {}, credit: nil, meter: nil, findspot: nil,
                        lect: nil, lect_basis: nil, author: nil, license: nil, upstream_url: nil,
-                       document_url: nil, canonical_path: nil, document_withdrawn_at: nil, **)
+                       document_url: nil, canonical_path: nil, document_withdrawn_at: nil, translator: nil, **)
           super
         end
       end
@@ -471,7 +473,7 @@ module Nabu
           credit: row.fetch(:credit),
           meter: meter_for(row.fetch(:passage_id)),
           findspot: findspot_for(row),
-          author: author_for(row.fetch(:document_id)),
+          author: author_for(row.fetch(:document_id)), translator: translator_for(row.fetch(:document_id)),
           license: license_wording(row), upstream_url: row[:upstream_url],
           document_url: document_url(row), canonical_path: row[:canonical_path],
           document_withdrawn_at: row[:document_withdrawn_at],
@@ -649,6 +651,15 @@ module Nabu
           .order(:facet, :id)
           .select(:facet, :value, :raw)
           .map { |r| Facet.new(facet: r.fetch(:facet), value: r.fetch(:value), raw: r[:raw]) }
+      end
+
+      # The "translator" the document's metadata states, or nil — one
+      # primary-key read.
+      def translator_for(document_id)
+        metadata = @catalog[:documents].where(id: document_id).get(:metadata_json)
+        metadata && JSON.parse(metadata)["translator"]
+      rescue JSON::ParserError
+        nil
       end
 
       # The document's author facet value(s), " · "-joined in facet-row

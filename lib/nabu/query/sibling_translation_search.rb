@@ -38,8 +38,8 @@ module Nabu
     # The translation lines are found in the main fulltext index
     # (passages_fts) with the translation sources riding INSIDE the MATCH
     # as the source sentinel column; the window is bm25-ranked when the
-    # filtered match set is small
-    # enough to rank (RANK_CEILING, one cheap FTS count), corpus order
+    # filtered match set is small enough to rank (RANK_CEILING, one cheap
+    # FTS count) and then served by work (#by_work), corpus order
     # otherwise. Everything after is primary-key and unique-index probes for
     # the displayed page: the hit rows, each work's editions (a urn RANGE,
     # never a LIKE scan of documents), the original passages by urn, and a
@@ -61,8 +61,10 @@ module Nabu
       # snippet with the earliest matched term bracketed) and the span of
       # the original that line covers (citations, as `show --parallel`
       # labels them; covers_last nil when the look-ahead was cut).
+      # translator: who made the matching translation, as its document
+      # states (Perseus#translator_names), nil where none is stated.
       Result = Data.define(:urn, :language, :text, :translation_urn, :translation_language, :snippet,
-                           :covers_first, :covers_last, :document_title, :license_class, :credit)
+                           :covers_first, :covers_last, :document_title, :license_class, :credit, :translator)
 
       # The candidate over-fetch: --lang (a work whose original is in
       # another language — kyprianos' Coptic, irt's Latin), --license and a
@@ -97,6 +99,8 @@ module Nabu
 
       RANK_SKIP_NOTE = "the term is too common in the translations to rank — corpus order"
 
+      WORK_ORDER_NOTE = "works come by how often their translation uses the term, each from its first use"
+
       WORD = /[\p{L}\p{N}\p{M}]+/
 
       # +translation_sources+: the registry slugs whose sibling editions
@@ -109,8 +113,9 @@ module Nabu
         @families = families
       end
 
-      # nil, or RANK_SKIP_NOTE when the last #run served its window in
-      # corpus order.
+      # The order the last #run served: WORK_ORDER_NOTE (#by_work), or
+      # RANK_SKIP_NOTE when its window was read in corpus order; nil
+      # before a run or when nothing matched.
       attr_reader :rank_note
 
       # [[slug, translation documents]] for the sources a search with
@@ -151,6 +156,7 @@ module Nabu
         match = "(#{match}) AND #{source_filter(slugs)}"
         inner_limit = limit * INNER_LIMIT_FACTOR
         ids = hits(match, inner_limit)
+        ids = by_work(ids) unless @rank_note
         page = []
         ids.each_slice(limit * PAIR_CHUNK_FACTOR) do |chunk|
           page.concat(pair(chunk, lang: lang, license: license))
@@ -209,6 +215,33 @@ module Nabu
                .select_map(Store::Indexer.fts_passage_id_expression(@fulltext))
       end
 
+      # == The order of the page: works by how often they use the term
+      #
+      # bm25 normalizes by line length, and the translations are cut very
+      # unevenly: a verse line or an epigram is a handful of words, a
+      # Loeb prose card a page (Murray's Iliad card 1.1, 350 words, "The
+      # wrath sing, goddess …"). Ranked line by line, every short line
+      # that uses the word once comes before any card — the Iliad's own
+      # wrath never reached the first page (measured 2026-12-26: Butler's
+      # Iliad cards ranked 700th of 725 matches for "wrath"). The window
+      # (the bm25 top INNER_LIMIT_FACTOR × limit lines, every match for a
+      # word of a few hundred) is therefore served by WORK: translation
+      # documents ordered by how many of their lines match (the best
+      # bm25 place breaks a tie), each opened at its first matching line
+      # in its own order, then round by round — the first page names the
+      # works that use the word most, each where it first does. One
+      # primary-key read of the window's lines.
+      def by_work(ids)
+        place = ids.each_with_index.to_h
+        lines = @catalog[:passages].where(id: ids).select_map(%i[id document_id sequence])
+        works = lines.group_by { |line| line[1] }.values.map do |work|
+          work.sort_by(&:last).map(&:first)
+        end
+        works = works.sort_by { |work| [-work.size, work.map { |id| place.fetch(id) }.min] }
+        @rank_note = WORK_ORDER_NOTE unless works.empty?
+        (0...(works.map(&:size).max || 0)).flat_map { |round| works.filter_map { |work| work[round] } }
+      end
+
       # Each translation line → its original passage, in window order. A
       # line in the original's language, one whose work has no edition in
       # it, or one whose citation the original lacks drops out.
@@ -238,6 +271,7 @@ module Nabu
           .select(Sequel[:passages][:id].as(:passage_id), Sequel[:passages][:urn], Sequel[:passages][:language],
                   Sequel[:passages][:text], Sequel[:passages][:sequence], Sequel[:passages][:annotations_json],
                   Sequel[:documents][:id].as(:document_id), Sequel[:documents][:urn].as(:document_urn),
+                  Sequel[:documents][:metadata_json].as(:document_metadata),
                   Sequel[:documents][:language].as(:document_language), Sequel[:sources][:slug])
           .to_hash(:passage_id)
       end
@@ -308,7 +342,8 @@ module Nabu
                    snippet: StoredSnippet.build(text: line.fetch(:text), language: nil, terms: terms),
                    covers_first: first, covers_last: covers_last(line, pairing.fetch(:edition), original),
                    document_title: original.fetch(:document_title), license_class: original.fetch(:license_class),
-                   credit: original.fetch(:credit))
+                   credit: original.fetch(:credit),
+                   translator: JSON.parse(line.fetch(:document_metadata) || "{}")["translator"])
       end
 
       # The last original citation the line covers (class note): the

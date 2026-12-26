@@ -502,6 +502,7 @@ module Nabu
                               source: passage.source_slug, annotations: passage.annotations)}"
         say "  document: #{passage.document_urn}#{" — #{passage.document_title}" if passage.document_title}"
         say "  author: #{passage.author}" if passage.author
+        say "  translator: #{passage.translator}" if passage.translator
         say "  source: #{passage.source_slug}   license: #{passage.license_class}   " \
             "sequence: #{passage.sequence}   revision: #{passage.revision}"
         print_credit(passage)
@@ -846,6 +847,9 @@ module Nabu
       def print_parallel(result)
         say format_parallel_side(result.left)
         say "  parallel: #{format_parallel_side(result.right)}"
+        result.other_editions.each do |edition|
+          say "  (also translated: #{edition.urn} by #{edition.translator})"
+        end
         say "  #{parallel_counts(result)}"
         say "  #{result.alignment_note}" if result.alignment_note
         width = [result.left.language.to_s.length, result.right.language.to_s.length].max + 2
@@ -902,7 +906,8 @@ module Nabu
       end
 
       def format_parallel_side(side)
-        "#{side.urn}#{" — #{side.title}" if side.title}#{" [#{side.language}]" if side.language}"
+        "#{side.urn}#{" — #{side.title}" if side.title}#{" [#{side.language}]" if side.language}" \
+          "#{", translated by #{side.translator}" if side.translator}"
       end
 
       # Honest grouped arithmetic: paired counts 1:1 verse pairs; the blocks

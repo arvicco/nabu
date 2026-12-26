@@ -158,6 +158,52 @@ module Query
       assert_empty search(translation_sources: []).scope(lang: "grc")
     end
 
+    # Each hit names who made the translation that matched: two English
+    # editions of one work are two translators.
+    def test_a_hit_names_the_translator_of_the_matching_line
+      index!
+      assert_equal "Samuel Butler", search.run("anger", lang: "grc").first.translator
+    end
+
+    # A work with a lone short line (the line bm25 puts first) and a work
+    # whose translation uses the term on every line: works come in the
+    # order of how often their translation uses the term in the window,
+    # each opened at its first use, then round by round — so a long prose
+    # card that opens a work (the Iliad's "The wrath sing, goddess") is
+    # not buried under short lines from works that use the word once.
+    def test_works_come_by_how_often_their_translation_uses_the_term
+      load_works("a" => ["the wrath of the son of Peleus and the ruin it brought on many men of the army",
+                         "and the wrath of the lord of the bow, far-shooting, upon the host of the Achaeans",
+                         "nor did the wrath of the king abate, though the old man prayed and the gods heard"],
+                 "b" => ["wrath"])
+      index!
+
+      assert_equal %w[urn:nabu:epi:a:1 urn:nabu:epi:b:1 urn:nabu:epi:a:2 urn:nabu:epi:a:3],
+                   search(translation_sources: %w[epi]).run("wrath", lang: "lat").map(&:urn)
+    end
+
+    # Variant-family works (urn:nabu:epi:<id> + <id>-en), one Latin and one
+    # English passage per text, loaded through the real Loader.
+    def load_works(lines)
+      source = Nabu::Store::Source.create(slug: "epi", name: "Epi", adapter_class: "TestAdapter",
+                                          license_class: "open")
+      documents = lines.flat_map do |id, texts|
+        original, english = %w[lat eng].map do |language|
+          urn = language == "lat" ? "urn:nabu:epi:#{id}" : "urn:nabu:epi:#{id}-en"
+          Nabu::Document.new(urn: urn, language: language, title: id, metadata: {},
+                             canonical_path: "/canonical/epi/#{id}.xml")
+        end
+        texts.each_with_index do |text, index|
+          original << Nabu::Passage.new(urn: "#{original.urn}:#{index + 1}", language: "lat", text: "ira #{index}",
+                                        sequence: index, annotations: {})
+          english << Nabu::Passage.new(urn: "#{english.urn}:#{index + 1}", language: "eng", text: text,
+                                       sequence: index, annotations: {})
+        end
+        [original, english]
+      end
+      Nabu::Store::Loader.new(db: @catalog, source: source).load(documents, full: false)
+    end
+
     def test_a_query_with_no_word_is_empty
       index!
       assert_empty search.run("  ", lang: "grc")

@@ -343,11 +343,11 @@ class FacetMapTest < Minitest::Test
       "ru-wikisource" => { "author" => "author", "work" => "work" },
       "menota" => { "work" => "work" },
       "perseus-greek" => { "author" => "author", "work" => "work", "cts_textgroup" => "author_id",
-                           "cts_work" => "work_id" },
+                           "cts_work" => "work_id", "translator" => "translator" },
       "perseus-latin" => { "author" => "author", "work" => "work", "cts_textgroup" => "author_id",
-                           "cts_work" => "work_id" },
+                           "cts_work" => "work_id", "translator" => "translator" },
       "first1k-greek" => { "author" => "author", "work" => "work", "cts_textgroup" => "author_id",
-                           "cts_work" => "work_id" }
+                           "cts_work" => "work_id", "translator" => "translator" }
     }
     expected.each { |slug, fields| assert_equal fields, map.fields_for(slug), slug }
   end

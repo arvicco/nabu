@@ -316,6 +316,27 @@ module Query
                    "eng10 beats eng2 numerically (not lexicographically)"
     end
 
+    # Two English translations by different hands (Butler's and Murray's
+    # Iliad): the higher version is shown, both sides name their
+    # translator, and the other translation is named beside it.
+    def test_another_translators_edition_is_named_beside_the_one_shown
+      load_edition(GRC_URN, "grc", [%w[1 μῆνιν]], title: "Iliad")
+      butler = { "translator" => "Samuel Butler" }
+      murray = { "translator" => "A. T. Murray" }
+      load_edition("urn:cts:greekLit:tg1.w1.perseus-eng4", "eng", [%w[1 anger]], title: "Iliad", metadata: butler)
+      load_edition("urn:cts:greekLit:tg1.w1.perseus-eng3", "eng", [%w[1 wrath]], title: "Iliad", metadata: murray)
+
+      result = run_parallel("#{GRC_URN}:1")
+      assert_equal "Samuel Butler", result.right.translator
+      assert_nil result.left.translator
+      assert_equal([["urn:cts:greekLit:tg1.w1.perseus-eng3", "eng", "A. T. Murray"]],
+                   result.other_editions.map { |c| [c.urn, c.language, c.translator] })
+
+      murray = run_parallel("urn:cts:greekLit:tg1.w1.perseus-eng3:1", lang: "grc")
+      assert_equal "A. T. Murray", murray.left.translator
+      assert_empty murray.other_editions, "one Greek edition: no other edition of the shown language"
+    end
+
     def test_sibling_lookup_never_crosses_works
       load_edition(GRC_URN, "grc", [%w[1 μῆνιν]])
       load_edition("urn:cts:greekLit:tg1.w2.perseus-eng2", "eng", [%w[1 other]])

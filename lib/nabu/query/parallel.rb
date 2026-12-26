@@ -159,8 +159,14 @@ module Nabu
         end
       end
 
-      # One document header: urn, title, language.
-      Side = Data.define(:urn, :title, :language)
+      # One document header: urn, title, language, and the translator a
+      # translation's document states (nil for an original, or where none
+      # is stated) — what tells two English editions of one work apart.
+      Side = Data.define(:urn, :title, :language, :translator) do
+        def initialize(translator: nil, **fields)
+          super
+        end
+      end
 
       # left is always the queried document; right is the counterpart (nil
       # when none exists). scope is the queried passage's suffix (nil for a
@@ -175,10 +181,13 @@ module Nabu
       # :original, :translation, :parallel (a parallel a source states,
       # alignment :stated), or nil when the catalogue does not say.
       # stated_by: who states a :parallel ("SuttaCentral"), else nil.
+      # other_editions: the work's other editions in the right side's
+      # language by another stated translator (Counterparts with their
+      # translator) — Murray's Iliad named beside Butler's.
       Result = Data.define(:left, :right, :groups, :scope, :other_languages,
-                           :alignment, :alignment_note, :role, :stated_by) do
+                           :alignment, :alignment_note, :role, :stated_by, :other_editions) do
         def initialize(other_languages: [], alignment: nil, alignment_note: nil, role: nil, stated_by: nil,
-                       **fields)
+                       other_editions: [], **fields)
           super
         end
       end
@@ -261,15 +270,20 @@ module Nabu
                  else
                    groups
                  end
-        Result.new(left: side(document), right: side(right), groups: groups, scope: scope, other_languages: others,
+        shown = side(right)
+        Result.new(left: side(document), right: shown, groups: groups, scope: scope, other_languages: others,
                    alignment: alignment, alignment_note: alignment == :whole_work ? WHOLE_WORK_NOTE : nil,
-                   role: role)
+                   role: role, other_editions: other_translations(document, shown))
       end
 
       # One counterpart a reader may ask to see beside +urn+: its document
       # urn, language and role (:original, :translation, or nil when the
-      # catalogue does not say).
-      Counterpart = Data.define(:urn, :language, :role)
+      # catalogue does not say), and its stated translator when it has one.
+      Counterpart = Data.define(:urn, :language, :role, :translator) do
+        def initialize(translator: nil, **fields)
+          super
+        end
+      end
 
       # The counterparts of +urn+'s document in the order a reader is
       # offered them (the first is what #run shows with no language named),
@@ -555,7 +569,32 @@ module Nabu
 
       def side(document)
         Side.new(urn: document.fetch(:urn), title: document.fetch(:title),
-                 language: document.fetch(:language))
+                 language: document.fetch(:language), translator: translator_of(document.fetch(:urn)))
+      end
+
+      # The "translator" a document's metadata states, or nil — one read
+      # on the unique urn index.
+      def translator_of(urn)
+        metadata = @catalog[:documents].where(urn: urn).get(:metadata_json)
+        metadata && JSON.parse(metadata)["translator"]
+      end
+
+      # The work's other editions in +shown+'s language whose stated
+      # translator differs from +shown+'s (#other_editions on Result); []
+      # when the shown side states none.
+      def other_translations(document, shown)
+        return [] if shown.translator.nil?
+
+        SiblingEdition.new(catalog: @catalog, families: @families)
+                      .editions(document, language: shown.language).filter_map do |row|
+          next if row.fetch(:urn) == shown.urn || row.fetch(:urn) == document.fetch(:urn)
+
+          translator = translator_of(row.fetch(:urn))
+          next if translator.nil? || translator == shown.translator
+
+          Counterpart.new(urn: row.fetch(:urn), language: row.fetch(:language), role: role_of(document, row),
+                          translator: translator)
+        end
       end
 
       # Span-group the two editions. The original (left) drives order; each

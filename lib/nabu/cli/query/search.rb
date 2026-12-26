@@ -309,6 +309,10 @@ module Nabu
       original passage it aligns to — the pairing `show --parallel` draws —
       and shown with its urn and the span of the original it covers (a
       prose card covers many lines; a verse translation its own verse).
+      Every translator's version answers (Murray's Iliad beside Butler's),
+      the "from:" line naming the translator; the hits come by work — the
+      works whose translation uses the term most first, each from its
+      first use, then round by round.
       Each hit is the ORIGINAL passage (its urn and language), with the
       matched rendering and the original text under it — `nabu show <urn>`
       opens the text itself. Words AND together, "double quotes" make a
@@ -2023,7 +2027,8 @@ module Nabu
         results.each do |result|
           say "#{result.urn} [#{result.language}]#{"  — #{result.document_title}" if result.document_title}"
           say "  #{result.translation_language}: #{display_layer(result.snippet, nil)}"
-          say "  from: #{result.translation_urn} · covers #{edition_span(result)}"
+          say "  from: #{result.translation_urn}#{" (#{result.translator})" if result.translator} " \
+              "· covers #{edition_span(result)}"
           say "  original: #{display_snippet(truncate_line(result.text), result.language)}"
         end
         unless results.empty?

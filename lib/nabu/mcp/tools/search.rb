@@ -639,11 +639,13 @@ module Nabu
       # the span of the original that line covers (show --parallel's
       # labels; covers_last null when the look-ahead was cut).
       def edition_match(result, slugs)
-        { urn: result.urn, language: result.language, license_class: result.license_class,
-          source: slugs[result.urn], document: result.document_title,
-          translation_urn: result.translation_urn, translation_language: result.translation_language,
-          snippet: result.snippet, covers_first: result.covers_first, covers_last: result.covers_last,
-          text: truncate(result.text) }.merge(credit_field(result))
+        match = { urn: result.urn, language: result.language, license_class: result.license_class,
+                  source: slugs[result.urn], document: result.document_title,
+                  translation_urn: result.translation_urn, translation_language: result.translation_language,
+                  snippet: result.snippet, covers_first: result.covers_first, covers_last: result.covers_last,
+                  text: truncate(result.text) }
+        match[:translator] = result.translator if result.translator
+        match.merge(credit_field(result))
       end
 
       # The registry slugs whose sibling editions are translations

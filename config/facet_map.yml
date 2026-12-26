@@ -633,18 +633,24 @@ sources:
       work: work              # the work title (Iliad …)
       cts_textgroup: author_id  # "tlg0012"
       cts_work: work_id       # "tlg0012.tlg001"
+      translator: translator  # the translations only: who made each (Perseus#translator_names) —
+      #                         Butler's and Murray's Iliad apart
   perseus-latin:              # 322 lat editions
     fields:
       author: author          # 55 groupnames (Vergil, Ovid …)
       work: work
       cts_textgroup: author_id  # "phi0690", "stoa0045" …
       cts_work: work_id
+      translator: translator  # the translations only: who made each (Perseus#translator_names) —
+      #                         Butler's and Murray's Iliad apart
   first1k-greek:              # 1,091 grc editions
     fields:
       author: author          # 305 groupnames
       work: work
       cts_textgroup: author_id
       cts_work: work_id
+      translator: translator  # the translations only: who made each (Perseus#translator_names) —
+      #                         Butler's and Murray's Iliad apart
   csel:                       # 271 lat editions (dry parse of the 2813e3a52b clone, 2026-12-13)
     fields:
       author: author          # 65 groupnames over 67 textgroups (Augustine 64 · Pseudo-Cyprian 18 ·
