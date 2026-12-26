@@ -239,17 +239,37 @@ module Nabu
 
       # The translation walk's skip census (misnamed files, APIS duplicates,
       # translations naming no edition); nothing when translations are off.
+      #
+      # Beside them, flag on or off, the documentary walk's UNWRAPPED
+      # editions: a file with a ddb-hybrid and numbered lines in its body
+      # but no div[@type="edition"] (so no edition language) cannot become
+      # a ref, and is named here by path and hybrid — never dropped
+      # silently. Census 2026-12-26 on the live clone (upstream 7a77fa25):
+      # two files — DDbDP/17/17847.xml (apf;50;179_3), the December 2026
+      # re-keying of sb;6;9085inv16055, whose re-edition commit lost the
+      # wrapper; and DDbDP/44/44179.xml (p.ryl;2;66b, generated from HGV
+      # 2026-07-14, a textpart straight under <body>, never held). The
+      # text-less stubs stay uncounted (the declared stub grain of the
+      # file header).
       def discovery_skips(workdir)
-        return super unless @translations
-
-        skips = translation_walk(workdir, document_refs(workdir) + dclp_document_refs(workdir)).skips
-        notes = skips.group_by(&:reason).map do |reason, group|
-          named = group.first(5).map(&:name).join(", ")
-          "#{group.size} translation file#{'s' if group.size > 1} skipped — #{reason} (#{named}" \
-            "#{', …' if group.size > 5})"
+        refs, unwrapped = documentary_walk(workdir)
+        notes = unwrapped.empty? ? [] : [unwrapped_note(unwrapped)]
+        skipped = unwrapped.size
+        if @translations
+          skips = translation_walk(workdir, refs + dclp_document_refs(workdir)).skips
+          skipped += skips.size
+          notes += skips.group_by(&:reason).map do |reason, group|
+            named = group.first(5).map(&:name).join(", ")
+            "#{group.size} translation file#{'s' if group.size > 1} skipped — #{reason} (#{named}" \
+              "#{', …' if group.size > 5})"
+          end
         end
-        Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: skips.size, notes: notes)
+        Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: skipped, notes: notes)
       end
+
+      # The skip note for a documentary file whose text lost its edition div.
+      UNWRAPPED_REASON = "numbered lines in the body but no edition div (no edition language; " \
+                         "an upstream defect)"
 
       # Delegate to the DdbdpParser with the urn/language/title discover
       # resolved from the header; DCLP refs (by urn namespace) parse under
@@ -380,20 +400,40 @@ module Nabu
       # The documentary walk: every text-bearing file of the curated tree,
       # then each text-bearing Historical file whose urn the curated tree
       # did not already claim (see the file header's precedence rule).
-      def document_refs(workdir)
-        curated = ddbdp_tree_refs(File.join(workdir, DDBDP_ROOT))
+      def document_refs(workdir) = documentary_walk(workdir).first
+
+      # [refs, unwrapped skips] of the documentary walk (#document_refs);
+      # an unwrapped skip's path is relative to +workdir+.
+      def documentary_walk(workdir)
+        curated, curated_unwrapped = ddbdp_tree_walk(File.join(workdir, DDBDP_ROOT))
         claimed = curated.to_h { |ref| [ref.id, true] }
-        historical = ddbdp_tree_refs(File.join(workdir, HISTORICAL_ROOT)).reject { |ref| claimed[ref.id] }
-        (curated + historical).sort_by(&:id)
+        historical, historical_unwrapped = ddbdp_tree_walk(File.join(workdir, HISTORICAL_ROOT))
+        historical = historical.reject { |ref| claimed[ref.id] }
+        prefix = "#{File.expand_path(workdir)}/"
+        unwrapped = (curated_unwrapped + historical_unwrapped).map do |skip|
+          skip.with(path: skip.path.delete_prefix(prefix))
+        end
+        [(curated + historical).sort_by(&:id), unwrapped]
       end
 
+      # One unwrapped file: its path and the ddb-hybrid it carries.
+      Unwrapped = Data.define(:path, :hybrid)
+      private_constant :Unwrapped
+
       # One tree's refs, any depth (DDbDP/<n>/<n>.xml; Historical nests
-      # collection/volume/number, a few entries one or two levels deeper).
-      # Dir.glob's sorted path order keeps the walk deterministic.
-      def ddbdp_tree_refs(root)
-        Dir.glob(File.join(root, "**", "*.xml")).filter_map do |path|
+      # collection/volume/number, a few entries one or two levels deeper),
+      # and its unwrapped editions. Dir.glob's sorted path order keeps the
+      # walk deterministic.
+      def ddbdp_tree_walk(root)
+        unwrapped = []
+        refs = Dir.glob(File.join(root, "**", "*.xml")).filter_map do |path|
           header = peek_header(path)
           next unless header
+
+          if header[:unwrapped]
+            unwrapped << Unwrapped.new(path: File.expand_path(path), hybrid: header[:hybrid])
+            next
+          end
 
           Nabu::DocumentRef.new(
             source_id: manifest.id,
@@ -402,6 +442,13 @@ module Nabu
             metadata: metadata_for(header, path)
           )
         end
+        [refs, unwrapped]
+      end
+
+      def unwrapped_note(unwrapped)
+        named = unwrapped.first(20).map { |skip| "#{skip.path} (#{skip.hybrid})" }.join(", ")
+        "#{unwrapped.size} documentary file#{'s' if unwrapped.size > 1} skipped — #{UNWRAPPED_REASON} " \
+          "(#{named}#{', …' if unwrapped.size > 20})"
       end
 
       # The DCLP walk (P104-3): DCLP/<dclp-thousand>/<dclp>.xml, one ref
@@ -453,10 +500,16 @@ module Nabu
       # post-switchover layout a stub can share its ddb-hybrid with the real
       # text (a multi-text edition's per-HGV siblings; a curated stub over a
       # Historical text), so it must not become a ref at all.
+      #
+      # One more answer: { unwrapped: true, hybrid: } for a file with a
+      # ddb-hybrid, NO edition div at all and an <lb> in its body — text
+      # that lost its wrapper, skipped and named (#discovery_skips).
       def peek_header(path)
-        idnos, title, language, has_lb = read_header(path, probe: :lb)
+        idnos, title, language, has_lb, loose_lb = read_header(path, probe: :lb)
         hybrid = idnos["ddb-hybrid"]
-        return nil if hybrid.nil? || hybrid.empty? || language.nil? || !has_lb
+        return nil if hybrid.nil? || hybrid.empty?
+        return { unwrapped: true, hybrid: hybrid } if loose_lb
+        return nil if language.nil? || !has_lb
 
         { hybrid: hybrid, title: title, language: language, hgv: idnos["HGV"], tm: idnos["TM"] }
       rescue Nokogiri::XML::SyntaxError
@@ -471,7 +524,7 @@ module Nabu
       # missing (a non-numeric idno, upstream's one "hgvTEMP" placeholder,
       # counts as missing identity).
       def peek_dclp_header(path)
-        idnos, title, language, has_text = read_header(path, idno_types: DCLP_IDNO_TYPES, probe: :text)
+        idnos, title, language, has_text, = read_header(path, idno_types: DCLP_IDNO_TYPES, probe: :text)
         id = idnos["dclp"]
         return nil unless id&.match?(/\A\d+\z/) && language && has_text
 
@@ -482,16 +535,19 @@ module Nabu
 
       # +probe+ names what the walk seeks inside the edition div: :lb (the
       # first <lb> element) or :text (the first non-whitespace text node).
-      # The fourth return value says whether it was found.
+      # The fourth return value says whether it was found; the fifth
+      # whether an <lb> sat in a file that never opened an edition div
+      # (only such a file is walked to its end, so only there is it known).
       def read_header(path, probe:, idno_types: IDNO_TYPES)
-        state = { idnos: {}, title: nil, language: nil, found: false,
-                  capture: nil, edition_depth: nil, probe: probe }
+        state = { idnos: {}, title: nil, language: nil, found: false, capture: nil, edition_depth: nil,
+                  probe: probe, edition_seen: false, loose_lb: false }
         File.open(path, "r") do |io|
           Nokogiri::XML::Reader(io, path).each do |node|
             break unless continue_header_walk?(node, state, idno_types)
           end
         end
-        [state[:idnos], state[:title], state[:language], state[:found]]
+        [state[:idnos], state[:title], state[:language], state[:found],
+         state[:loose_lb] && !state[:edition_seen]]
       end
 
       # One Reader step of the header walk; false stops the scan. Before
@@ -525,8 +581,11 @@ module Nabu
           state[:capture] = idno_types.find { |type| type == node.attribute("type") }
         when "title"
           state[:capture] = :title if state[:title].nil?
+        when "lb"
+          state[:loose_lb] = true
         when "div"
           if node.attribute("type") == "edition"
+            state[:edition_seen] = true
             state[:language] = DdbdpParser.normalize_language(node.attribute("xml:lang"))
             return false if node.empty_element?
 

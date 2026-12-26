@@ -96,3 +96,12 @@ files:
     copied: 2026-11-13
     whole: true
     trim: none (text-less edition exemplar, the quarantine review 2026-11-13)
+  - path: DDbDP/17/17847.xml
+    refetchable: false
+    provenance: local-trim
+    reason: copied whole from the canonical clone's working tree; re-acquiring = full idp.data corpus sync, not a raw GET
+    canonical: canonical/papyri-ddbdp/DDbDP/17/17847.xml
+    upstream: https://github.com/papyri/idp.data
+    copied: 2026-12-26
+    whole: true
+    trim: none (unwrapped-edition exemplar — text in the body with no edition div; skipped by rule and counted)
