@@ -637,6 +637,8 @@ class LectsTest < Minitest::Test
     # stage join keeps only edges along the registry's line of descent
     # (enm descends from ang), read-only, with the stated relation alone
     # deciding when the registry is absent.
+    # cli/query/collocates.rb and cli/query/keywords.rb name the language
+    # and stage of their answer in words, read-only, the same way.
     # cli/query/show.rb and cli/query/vocab.rb are admitted deliberately:
     # the read view's translation refusals and the vocabulary profile name
     # languages and stages in words (Query::RecordLabels), read-only, as
@@ -645,6 +647,7 @@ class LectsTest < Minitest::Test
     # blanket directory entry.
     allowlist = %w[nabu/cli/admin.rb nabu/cli/lect.rb nabu/cli/layer.rb nabu/cli/lexicon.rb
                    nabu/cli/query/search.rb nabu/cli/query/show.rb nabu/cli/query/vocab.rb
+                   nabu/cli/query/collocates.rb nabu/cli/query/keywords.rb
                    nabu/cli/reference.rb nabu/cli/signs.rb
                    nabu/query/etym.rb nabu/query/search.rb nabu/mcp/tools.rb
                    nabu/rebuild.rb nabu/query/define.rb nabu/query/lect_filter.rb
