@@ -350,6 +350,11 @@ class BardicTest < Minitest::Test
     end
   end
 
+  def test_the_source_is_wired_after_its_verified_read
+    entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))[SLUG]
+    assert entry.wired
+  end
+
   def test_the_schedule_and_delay_are_declared
     assert_in_delta 5.0, ADAPTER::POEM_CRAWL.delay
     assert_equal :per_phase, ADAPTER::POEM_CRAWL.schedule.cadence

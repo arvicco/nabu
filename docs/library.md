@@ -4092,7 +4092,13 @@ the texts composed before 1700, above all the Irish — sagas of the
 Ulster and Finn cycles, the annals, law tracts, genealogies, saints'
 lives, bardic and religious verse — with the Hiberno-Latin of Patrick,
 Columbanus and Adomnán and English writing on Ireland; each text keyed
-from a named print edition. **`rhyddiaith`** — Welsh Prose 1300–1425
+from a named print edition. **`bardic`** — the Bardic Poetry Database
+(Katharine Simms, Trinity College Dublin; Dublin Institute for Advanced
+Studies): the poems of the professional poets of Ireland and Gaelic
+Scotland, about 1200 to 1650 — eulogy, elegy, petition, religious and
+love verse — each catalogued with its period, area, poet, patron,
+manuscripts and metre, and for most the text, as its edition printed it
+or as transcribed from one manuscript. **`rhyddiaith`** — Welsh Prose 1300–1425
 (Cardiff): diplomatic transcriptions, keyed by hand, of the Middle Welsh
 prose manuscripts written between about 1275 and 1450 — law, chronicles,
 tales and romances, religious, medical and bardic prose — among them the White Book of Rhydderch and the Red Book of
@@ -4101,7 +4107,7 @@ and column. **`corpus-thomisticum`** — the complete works of Thomas
 Aquinas in Enrique Alarcón's edition after the Leonine and Parma texts,
 with the works doubtfully or falsely ascribed to him marked as the
 editor judges them; every paragraph carries its standard citation. All
-three are held on their publishers' terms for private research.
+four are held on their publishers' terms for private research.
 
 **Automatic Sanskrit lemmas.** **`gretil-lemmas`** — Oliver Hellwig's
 automatic lemmatization of 254 GRETIL texts, laid as silver lemmas on
