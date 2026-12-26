@@ -145,8 +145,8 @@ module Query
     # above grc2), across slug families.
     def test_versions_compare_by_number_then_letter
       anthology = "urn:cts:greekLit:tlg7000.tlg001"
-      greek = Nabu::Store::Source.create(slug: "first1k-greek", name: "First1KGreek",
-                                         adapter_class: "Nabu::Adapters::First1kGreek", license_class: "attribution")
+      greek = Nabu::Store::Source.create(slug: "perseus-greek", name: "Perseus Greek",
+                                         adapter_class: "Nabu::Adapters::Perseus", license_class: "attribution")
       passage(document("#{anthology}.perseus-grc10", language: "grc", source: greek), "1.1", "ἀνθολογία")
       passage(document("#{anthology}.perseus-grc9", language: "grc", source: greek), "1.1", "ἀνθολογία")
       passage(document("urn:cts:greekLit:tlg0086.tlg003.1st1K-grc2a", language: "grc", source: greek), "1", "πολιτεία")
@@ -155,6 +155,20 @@ module Query
 
       assert_equal ["#{anthology}.perseus-grc10:1.1"], search_urns("ἀνθολογία")
       assert_equal ["urn:cts:greekLit:tlg0086.tlg003.1st1K-grc2a:1"], search_urns("πολιτεία")
+    end
+
+    # First1KGreek's higher editions are fragments or excerpts numbered on
+    # their own scheme: an equal label names different text, so both answer.
+    def test_first1k_greek_keeps_both_editions_under_an_equal_label
+      greek = Nabu::Store::Source.create(slug: "first1k-greek", name: "First1KGreek",
+                                         adapter_class: "Nabu::Adapters::First1kGreek", license_class: "attribution")
+      passage(document("urn:cts:greekLit:tlg0086.tlg003.1st1K-grc2", language: "grc", source: greek), "1",
+              "πολιτεία ἀποσπάσματα")
+      passage(document("urn:cts:greekLit:tlg0086.tlg003.1st1K-grc1", language: "grc", source: greek), "1",
+              "πολιτεία ἡ πᾶσα")
+      rebuild!
+
+      assert_equal 2, search_urns("πολιτεία").size
     end
 
     # Witnesses of one charter in formulae-open (lat001, lat002) are not

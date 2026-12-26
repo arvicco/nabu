@@ -264,8 +264,11 @@ module Nabu
       # highest lacks (Perseus#kept_editions). Other CTS sources load
       # several editions of one work by their own rule — witnesses of one
       # charter (formulae-open), PTA's and CSEL's editions — and keep them.
+      # First1KGreek is left out: where it holds two editions of one work
+      # the higher is a set of fragments or excerpts numbered on its own
+      # scheme, so an equal citation label there names different text.
       EDITION_COVERAGE_ADAPTERS = %w[
-        Nabu::Adapters::Perseus Nabu::Adapters::PerseusLatin Nabu::Adapters::First1kGreek
+        Nabu::Adapters::Perseus Nabu::Adapters::PerseusLatin
         Nabu::Adapters::PerseusAnglit Nabu::Adapters::PerseusFarsilit
       ].freeze
       private_constant :EDITION_COVERAGE_ADAPTERS
