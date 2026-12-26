@@ -237,6 +237,12 @@ module Nabu
         slice.scan(/<licence\b[^>]*\btarget="([^"]+)"/).flatten.uniq
       end
 
+      # Perseus#printed_edition does not apply: PTA's sourceDesc is a
+      # listBibl of its own shape (manuscript witnesses, theses, Patrologia
+      # columns, several prints per file), not the Perseus header's one
+      # printed edition, so no edition_* keys are read from it.
+      def printed_edition(_document_ref, _imprint) = {}
+
       # The work __cts__.xml's <ti:description> for this edition — the
       # printed edition it follows.
       def edition_description(candidate)
