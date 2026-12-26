@@ -3,6 +3,7 @@
 require "yaml"
 require "fileutils"
 require_relative "../source_dossier"
+require_relative "../public_hygiene"
 
 module Nabu
   module Ops
@@ -31,7 +32,8 @@ module Nabu
     # `nabu list --sources`.
     #
     # Public-surface rule: dossiers are working prose, and a dossier that
-    # carries an internal identifier or a time of day is refused by name
+    # fails the public-hygiene rules (Nabu::PublicHygiene: internal ids,
+    # times of day, correspondence or grant narrative) is refused by name
     # (#leaks) rather than published or silently rewritten.
     class SourceDescriptions
       FILE = File.join("_data", "source_descriptions.yml")
@@ -47,14 +49,14 @@ module Nabu
                          fl repr trans Hrsg hg Nr Jh vs etc al Mt Mk Lk Jn Gen Ex Ps].freeze
       BOUNDARY = /[.!?]["”’)\]]*\s+(?=["“(*‘]?[\p{Lu}\d])/
       CLAUSE_BREAK = /(?:;|,| —| –|:)\s/
-      LEAKS = [
-        [/№/, "a register mark"],
-        [/\b[QR]\d{2,3}\b/, "a queue or decision identifier"],
-        [/\bT-\d+\b/, "a thread identifier"],
-        [/\b[PDR]\d{1,3}-[a-z]?\d+[a-z]?\b/, "a phase or packet identifier"],
-        [/\bovernight\b|\btonight\b|\blast night\b/i, "a time of day"],
-        [/\b(?:this|same|that|by|one|a single) (?:morning|evening|afternoon|night)\b/i, "a time of day"]
-      ].freeze
+      # The public-hygiene rules (one definition, shared with the suite's
+      # tracked-tree scan), plus the dossier-specific id shapes the tree
+      # scan cannot afford (papyrus sigla share the bare P-number shape, so
+      # only the hyphenated phase/packet form is refused).
+      LEAKS = (PublicHygiene::ALL + [
+        [/\bR\d{2,3}\b/, "a decision identifier"],
+        [/\b[PDR]\d{1,3}-[a-z]?\d+[a-z]?\b/, "a phase or packet identifier"]
+      ]).freeze
 
       # The projected cells, and the dossiers refused for workflow text
       # ("slug (reason)") — left out, so a row that needs one fails the

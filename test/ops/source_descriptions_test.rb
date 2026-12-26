@@ -46,11 +46,20 @@ module Ops
     end
 
     def test_a_dossier_carrying_an_internal_identifier_or_a_time_of_day_is_refused_by_name
-      shelf = FakeShelf.new({ "x" => "Found in the P44-i4 verification.", "y" => "Fetched overnight.",
-                              "ok" => "Papyri P52 and P46 are held." })
-      projection = SD.project(slugs: %w[x y ok], shelf: shelf)
+      # Spelled in pieces so this tracked file passes the hygiene scan itself.
+      shelf = FakeShelf.new({ "x" => "Found in the P44-i4 verification.", "y" => "Fetched #{%w[over night].join}.",
+                              "z" => "Register #{[0x2116].pack('U')} 12.", "ok" => "Papyri P52 and P46 are held." })
+      projection = SD.project(slugs: %w[x y z ok], shelf: shelf)
       assert_equal ["ok"], projection.cells.keys, "a refused dossier is never published"
-      assert_equal ["x (a phase or packet identifier)", "y (a time of day)"], projection.refused
+      assert_equal ["x (a phase or packet identifier)"], projection.refused.grep(/\Ax /)
+      assert_match(/\Ay \(time-of-day narrative/, projection.refused.grep(/\Ay /).first)
+      assert_match(/\Az \(the numero sign/, projection.refused.grep(/\Az /).first)
+    end
+
+    # The projection refuses whatever the tracked-tree hygiene scan would
+    # fail: it reads the same definition.
+    def test_every_public_hygiene_rule_is_a_projection_refusal
+      Nabu::PublicHygiene::ALL.each { |rule| assert_includes SD::LEAKS, rule }
     end
 
     def test_write_and_load_round_trip_under_a_generated_header
