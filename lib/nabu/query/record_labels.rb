@@ -34,8 +34,16 @@ module Nabu
       # 2026-12); a smaller one keeps one colour for all its languages.
       # Read against the registry as loaded, never a census of the library.
       BRANCHING_FAMILY_SIZE = 20
+      # A stage named only by a period word plus a dialect ("Old
+      # Babylonian") does not read alone on a card: its anchor's name is
+      # added ("Old Babylonian Akkadian"). A stage named otherwise
+      # ("Demotic", "Riksmål", "Ruthenian (prosta mova)") is a name in its
+      # own right and stays as the registry has it.
+      PERIOD_WORDS = %w[old middle new neo late early archaic classical standard].freeze
+
       # The registry facts the walk needs, computed once per loaded
-      # registry: {root anchor => anchors on its line}.
+      # registry: {root anchor => anchors on its line}, the anchors some
+      # other anchor descends from, and every anchor's folded name.
       CENSUS = ObjectSpace::WeakKeyMap.new
 
       def initialize(catalog:, lects: nil, branching_family_size: BRANCHING_FAMILY_SIZE)
@@ -55,13 +63,26 @@ module Nabu
         name = language_name(language)
         labels[:language_name] = name if name
         lect_record = lect && @lects&.lect(lect)
-        labels[:lect_name] = lect_record.name if lect_record
+        labels[:lect_name] = lect_name(lect_record) if lect_record
         id = lect_record ? lect : language
         top = family(id)
         labels[:family] = top if top
         fork = branch(id)
         labels[:branch] = fork if fork
         labels
+      end
+
+      # The lect's name as it reads alone on a card (PERIOD_WORDS): the
+      # registry's name, with the anchor language's name added after a
+      # stage named only by period and dialect.
+      def lect_name(record)
+        return record.name unless record.stage && @lects
+
+        stage = @lects.lect("#{record.anchor}:#{record.stage}")&.name
+        anchor = @lects.lect(record.anchor)&.name
+        return record.name if stage.nil? || anchor.nil? || stands_alone?(record, stage, anchor)
+
+        record.name.sub(stage, "#{stage} #{anchor}")
       end
 
       # The first-level branch of +id+'s family (the anchor just below the
@@ -207,12 +228,39 @@ module Nabu
       def census
         CENSUS[@lects] ||= begin
           sizes = Hash.new(0)
+          parents = Set.new
           @lects.anchor_codes.each do |code|
             line = walk(code)
             sizes[line.last] += 1
+            parents << line[1] if line[1]
           end
-          { sizes: sizes }
+          names = @lects.anchor_codes.filter_map { |code| @lects.lect(code)&.name }.to_set { |name| fold(name) }
+          { sizes: sizes, parents: parents, names: names }
         end
+      end
+
+      # Does a stage name read alone? A reconstruction ("Proto-Semitic"),
+      # a stage of a family node, a name sharing a word with its anchor's
+      # ("Koine Greek", "Old Leonese" under Asturleonese), a name holding
+      # another registered language's whole name ("Middle Russian span"),
+      # or one not opened by a period word.
+      def stands_alone?(record, stage, anchor)
+        return true if record.mode == :reconstructed || census[:parents].include?(record.anchor)
+
+        own = words(anchor)
+        mine = words(stage)
+        return true if mine.any? { |w| own.any? { |o| o.include?(w) || w.include?(o) || o[0, 5] == w[0, 5] } }
+        return true if mine.any? { |w| census[:names].include?(w) }
+
+        !PERIOD_WORDS.include?(fold(stage).split(/[^a-z]+/).first)
+      end
+
+      def fold(text)
+        text.unicode_normalize(:nfd).gsub(/\p{M}/, "").downcase
+      end
+
+      def words(text)
+        fold(text).split(/[^a-z]+/).reject { |word| word.size < 4 }
       end
 
       # The primary dated row's span, basis and century, dated documents

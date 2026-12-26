@@ -51,6 +51,18 @@ module Query
       refute @labels.names("lat").key?(:branch), "a family below the size threshold keeps one colour"
     end
 
+    # The stage names are the real registry's (test/support/label_registry.rb).
+    def test_a_stage_named_by_period_and_dialect_alone_takes_its_languages_name
+      {
+        "akk:ob" => "Old Babylonian Akkadian", "akk:na" => "Neo-Assyrian Akkadian",
+        "egy:mid" => "Middle Egyptian", "egy:dem" => "Demotic", "grc:koi" => "Koine Greek",
+        "grc:hom" => "Epic (Homeric) Greek", "nb:riks" => "Riksmål", "sem:pro" => "Proto-Semitic",
+        "lat:cla" => "Classical Latin"
+      }.each do |lect, name|
+        assert_equal name, @labels.names(lect.split(":").first, lect: lect).fetch(:lect_name), lect
+      end
+    end
+
     def test_a_codemap_spelling_takes_its_anchors_name_and_family
       assert_equal({ language_name: "Latin", family: "ine" }, @labels.names("la"))
       assert_equal "Proto-Semitic", @labels.names("sem-pro", lect: "sem:pro").fetch(:lect_name)

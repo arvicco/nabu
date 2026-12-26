@@ -26,7 +26,7 @@ module LabelRegistry
     "sem" => { "name" => "Semitic", "kind" => "family", "parent" => "afa",
                "stages" => { "pro" => { "name" => "Proto-Semitic", "mode" => "reconstructed" } } },
     "akk" => { "name" => "Akkadian", "parent" => "sem",
-               "stages" => { "ob" => { "name" => "Old Babylonian Akkadian", "band" => [-1900, -1500] },
+               "stages" => { "ob" => { "name" => "Old Babylonian", "band" => [-1900, -1500] },
                              "na" => { "name" => "Neo-Assyrian" } } },
     "egy" => { "name" => "Egyptian", "parent" => "afa",
                "stages" => { "mid" => { "name" => "Middle Egyptian" }, "dem" => { "name" => "Demotic" } } },
