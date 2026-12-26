@@ -385,7 +385,13 @@ BHSA's lexeme ids: `Query::TokenGlossCrosswalk` borrows the BHSA gloss at READ
 time (lemma index → BHSA passages attesting the consonantal lexeme → the token
 with the exact lex and language — exact-lex, so `<D` "unto" never borrows
 `<D=/` "witness"), no index or stored copy; display only, so `--gloss` does not
-filter DSS. Not rows: tla-hf's
+filter DSS. The Iron Age inscriptions (extrabiblical) carry the ETCBC lexeme
+too, but in a lexicon whose ids are not BHSA's (part-of-speech marks dropped,
+homographs numbered apart — Mesha's verb MLK= is BHSA's MLK[ "be king", not
+MLK=[ "counsel"), so their row joins by rule (`Query::EtcbcLexemeJoin`): an
+unmarked lexeme is BHSA's unmarked homograph of the same part of speech; any
+other takes a gloss only when every BHSA Hebrew lexeme with its consonants and
+part of speech carries one gloss; else none. Not rows: tla-hf's
 `gloss` is grammatical (Leipzig labels — `PREP`, `N.m`, `-3sg.m`), and ceipom's
 English `meaning` waits on the equivalence tier's Latin keys reaching the
 token pass. Gloss search *across* lemmas runs on two fulltext lanes (architecture

@@ -5,6 +5,7 @@ require "json"
 require_relative "../normalize"
 require_relative "../store/indexer"
 require_relative "catalog_join"
+require_relative "etcbc_lexeme_join"
 require_relative "token_glosses"
 
 module Nabu
@@ -37,14 +38,29 @@ module Nabu
     # <D "unto" never borrows BHSA <D=/ "witness"). No target in the
     # catalog, or no matching token, is an honest nil. Results are memoized
     # per instance (one query page).
+    #
+    # The second row, extrabiblical → bhsa, cannot join on the exact id:
+    # the Iron Age inscriptions carry the ETCBC lexeme in a lexicon whose
+    # ids are not BHSA's (part-of-speech marks dropped, homographs
+    # numbered apart). Its rule lives in EtcbcLexemeJoin (+join+); step 1
+    # is the same lemma-index narrowing, step 2's prefilter is the
+    # consonantal "lex_utf8".
     class TokenGlossCrosswalk
       include CatalogJoin
 
-      Row = Data.define(:key, :lemma_key, :lang_key, :target, :target_key)
+      # +join+: nil (the exact-id join) or a module answering
+      # gloss(token, each_batch) — the rule for a lexicon whose ids differ.
+      Row = Data.define(:key, :lemma_key, :lang_key, :target, :target_key, :join) do
+        def initialize(key:, lemma_key:, lang_key:, target:, target_key:, join: nil)
+          super
+        end
+      end
 
       ROWS = {
         "dss" => Row.new(key: "lex_etcbc", lemma_key: "lex_utf8_etcbc", lang_key: "lang_etcbc",
-                         target: "bhsa", target_key: "lex")
+                         target: "bhsa", target_key: "lex"),
+        "extrabiblical" => Row.new(key: "lex", lemma_key: "lex_utf8", lang_key: nil, target: "bhsa",
+                                   target_key: "lex_utf8", join: EtcbcLexemeJoin)
       }.freeze
 
       # DSS lang_etcbc's two values onto the target tokens' "lang" codes.
@@ -70,6 +86,7 @@ module Nabu
         lex = token[row.key]
         consonantal = token[row.lemma_key]
         return nil unless lex.is_a?(String) && !lex.empty? && consonantal.is_a?(String)
+        return joined(row, token, consonantal, language) if row.join
 
         lang = LANGUAGE_BY_NAME.fetch(token[row.lang_key], token["lang"])
         @memo.fetch([row.target, lex, lang]) do |key|
@@ -78,6 +95,36 @@ module Nabu
       end
 
       private
+
+      # A rule-joined row: memoized per (lexeme, part of speech); the rule
+      # reads the target passages attesting the consonantal lexeme.
+      def joined(row, token, consonantal, language)
+        @memo.fetch([row.target, token[row.key], token["sp"]]) do |key|
+          folded = Normalize.search_form(consonantal, language: language)
+          @memo[key] = row.join.gloss(token, ->(&block) { read_every_target_batch?(row, consonantal, folded, &block) })
+        end
+      end
+
+      # Yield the target's token arrays, passage by passage in slices, for
+      # the passages the lemma index files under +folded+ whose annotations
+      # carry the exact consonantal +value+. True when every one was read
+      # (false past the join's passage cap).
+      def read_every_target_batch?(row, value, folded)
+        return true if folded.to_s.empty?
+
+        needle = %("#{row.target_key}":#{JSON.generate(value)})
+        pattern = "%#{@catalog[:passages].escape_like(needle)}%"
+        read = 0
+        candidates(folded).each_slice(SLICE) do |slice|
+          target_annotations(row.target, slice, pattern).each do |json|
+            return false if (read += 1) > row.join::PASSAGE_CAP
+
+            tokens = JSON.parse(json)["tokens"]
+            yield tokens.grep(Hash) if tokens.is_a?(Array)
+          end
+        end
+        true
+      end
 
       def resolve(row, lex, lang, folded)
         return nil if folded.to_s.empty?

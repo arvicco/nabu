@@ -149,6 +149,61 @@ module Query
       assert_nil hit.token_gloss
     end
 
+    # The Iron Age inscriptions (extrabiblical) carry the ETCBC lexeme on
+    # every word — lex_utf8 mints their lemma rows — and borrow BHSA's
+    # gloss. Mesha Stele line 1 (KAI 181:1, "I am Mesha son of Kemosh-yat,
+    # king of Moab, the Dibonite"): מלך is lex MLK, sp subs — BHSA's
+    # unmarked noun MLK/ "king".
+    def test_extrabiblical_lemma_borrows_the_bhsa_gloss
+      load_source("bhsa", "Bhsa")
+      load_source("extrabiblical", "Extrabiblical")
+      hit = search("מלך").find { |result| result.urn == "urn:nabu:extrabiblical:mesa:1.1" }
+      refute_nil hit, "the Moabite line carries its lemma row"
+      assert_equal "king", hit.token_gloss
+      # Mesha line 3 (KAI 181:3, "I made this high place for Kemosh"):
+      # ואעשׂ is <FH (verb) — BHSA <FH[ "make".
+      made = search("עשׂה").find { |result| result.urn == "urn:nabu:extrabiblical:mesa:1.3" }
+      assert_equal "make", made&.token_gloss
+    end
+
+    # The source drops BHSA's part-of-speech marks (/ [) and numbers its
+    # homographs on its own scheme (Mesha's verb מלך "reign" is MLK=, while
+    # BHSA's MLK=[ is "counsel"), so a marked lexeme borrows a gloss only
+    # when ONE BHSA Hebrew lexeme has its consonants and part of speech:
+    # Mesha line 37's דוד (nmpr) is BHSA's DWD==/ "David" in the fixture.
+    def test_extrabiblical_marked_or_unmatched_lexeme_resolves_only_when_unique
+      load_source("bhsa", "Bhsa")
+      load_source("extrabiblical", "Extrabiblical")
+      david = search("דוד").find { |result| result.urn == "urn:nabu:extrabiblical:mesa:1.37" }
+      assert_equal "David", david.token_gloss
+      # Lachish 3: the object marker את (>T) and "from with" מאת (>T=);
+      # BHSA holds two prepositions את (>T, >T==): the marked one stays
+      # unglossed rather than guessed, the unmarked one is the marker.
+      lachish = search("את").find { |result| result.urn == "urn:nabu:extrabiblical:lachish:3.1" }
+      assert_equal "<object marker>", lachish.token_gloss
+    end
+
+    # A pronominal suffix is a word of its own in this encoding (Mesha line
+    # 2 אבי = אב + י, lex J, sp prps): it mints no lemma row, so the 1sg
+    # suffix never poses as a dictionary word.
+    def test_extrabiblical_bound_suffixes_mint_no_lemma_rows
+      load_source("extrabiblical", "Extrabiblical")
+      line = @catalog[:passages].where(urn: "urn:nabu:extrabiblical:mesa:1.2").get(:id)
+      lemmas = @fulltext[Nabu::Store::Indexer::LEMMA_TABLE].where(passage_id: line).select_map(:lemma_raw)
+      assert_includes lemmas, "אב"
+      assert_includes lemmas, "מלך"
+      refute_includes lemmas, "י"
+      assert_empty(search("י").select { |result| result.urn.start_with?("urn:nabu:extrabiblical:") })
+    end
+
+    # No BHSA in the catalog: the lemma rows stand, the gloss is honestly absent.
+    def test_extrabiblical_without_bhsa_keeps_its_lemma_rows
+      load_source("extrabiblical", "Extrabiblical")
+      hit = search("מלך").find { |result| result.urn == "urn:nabu:extrabiblical:mesa:1.1" }
+      refute_nil hit
+      assert_nil hit.token_gloss
+    end
+
     # A source with no registered gloss layer: the filter matches nothing,
     # plain hits carry no token gloss — honest absence.
     def test_unregistered_source_has_no_token_gloss
