@@ -1,0 +1,8 @@
+{
+  "title": "-ebos",
+  "pageid": 6390,
+  "ns": 0,
+  "revid": 32020,
+  "timestamp": "2025-02-26T15:15:38Z",
+  "wikitext": "{{morpheme\n|type_morpheme=inflectional\n|meaning=dat. pl. (cons. stem)\n|language=Celtic\n|analysis_phonemic=-/{{p|e}}{{p|b}}{{p|o}}{{p|s}}/\n|from_pie=(*-''bʰos'')\n|from_protocelt=*-''ibos''\n|checklevel=0\n}}\n== Commentary ==\nThe dative plural ending of consonant stems (PIE *-''bʰos'') acquired a vowel through different paths. In ''r''-stems, -''r̥-bos'' > -''ri-bos'' through regular sound change, with /{{p||i}}/ in unstressed position subsequently lowered to /{{p||e}}/. This is attested in Gaulish {{bib|RIIG}} [https://riig.huma-num.fr/documents/MOR-01-01 MOR-01-01] ({{bib|RIG}} L-15) {{tr|lat|atrebo}} 'to the Fathers', [https://riig.huma-num.fr/documents/GAR-10-01 GAR-10-01] ({{bib|RIG}} G-207), [https://riig.huma-num.fr/documents/BDR-12-02 BDR-12-02] ({{bib|RIG}} G-64) {{tr|gr|ματρεϐο}} 'to the Mothers' (all with lost final -/{{p||s}}/). In the Lepontic ''n''-stem {{w||ariuonepos}}, /{{p||e}}/ may have been transferred from the ''r''-stems ({{bib|Stüber 1998}}: 19) as well as from the ''i''-stems ({{bib|Lejeune 1971}}: 103 f.). On Celtiberian {{bib|CIL}} II 2848 {{tr|lat|matrubos}} see Jordán Cólera in {{bib|RIIG}} [https://riig.huma-num.fr/documents/GAR-10-01 GAR-10-01].\n<p style=\"text-align:right;>[[User:Corinna Salomon|Corinna Salomon]]</p>\n{{bibliography}}"
+}

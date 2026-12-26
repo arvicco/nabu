@@ -5,6 +5,7 @@ require "strscan"
 
 require_relative "wiki_template_parser"
 require_relative "lexlep"
+require_relative "source_read"
 require_relative "../fetch/wiki_fetch"
 require_relative "../normalize"
 
@@ -37,9 +38,33 @@ module Nabu
     # {{m}}/{{p}} templates) and the scrubbed Commentary — where the
     # etymology prose lives ("*ai̯ > ae, abbreviation of a longer name
     # like *Aesonios? (Lejeune 1971: 126)"). gloss = the meaning param.
+    #
+    # == The Morpheme grain (2026-12-26)
+    #
+    # Category:Morpheme (203 pages by api.php that day; no title shared
+    # with Category:Word) rides the same shelf: one entry per {{morpheme}}
+    # page — morpheme type and function, the phonemic analysis, the PIE
+    # and Proto-Celtic reconstructions and the Commentary in the body;
+    # gloss = the meaning param, else the function ("dat. pl. (cons.
+    # stem)"). A title in both categories would keep its Word entry and
+    # mint the morpheme as "<title> (morpheme)".
+    #
+    # == Rejected grain
+    #
+    # A page in a crawled category without that category's entity block is
+    # skipped by rule at discover and counted in discovery_skips: the
+    # wiki's "unknown" hub page (Category:Word, "This page is needed to
+    # link to in the case of incomplete data" — it holds only queries).
+    # Census 2026-12-26: Word 628 = 627 entries + that page; Morpheme 203.
+    #
+    # The class is also the shelf machinery of the TIR sibling (TirWords):
+    # the wiki-specific values are constants read through +self.class+.
     class LexlepWords < Nabu::Adapter
       WORD_CATEGORY = "Word"
-      CATEGORIES = [WORD_CATEGORY].freeze
+      MORPHEME_CATEGORY = "Morpheme"
+      # Crawled category → the entity template its pages carry.
+      CATEGORIES = { WORD_CATEGORY => "word", MORPHEME_CATEGORY => "morpheme" }.freeze
+      WIKI = Lexlep
 
       DICTIONARY_SLUG = "lexlep-words"
       LANGUAGE = "xlp" # Lepontic (ISO 639-3 xlp; "lep" is Lepcha — review-pinned)
@@ -50,6 +75,10 @@ module Nabu
         ["type_word", nil], ["stem_class", "stem class"], ["number", nil],
         ["case", nil], ["gender", nil], ["field_semantic", "semantic field"]
       ].freeze
+
+      # The reconstructions both templates may carry, rendered after the
+      # meaning (flattened: their values hold ''italic'' markup).
+      ETYMON_PARAMS = [["from_pie", "From PIE"], ["from_protocelt", "From Proto-Celtic"]].freeze
 
       # Holder's Alt-celtischer Sprachschatz ({{bib|AcS}}, scrubbed to
       # "AcS") cited in the Commentary prose as "AcS <vol>: <col>" — the
@@ -96,7 +125,7 @@ module Nabu
 
       def self.http_probe_targets
         [Nabu::Adapter::HttpProbeTarget.new(
-          label: "api.php", zip_url: "#{Lexlep::API_URL}?action=query&meta=siteinfo&format=json",
+          label: "api.php", zip_url: "#{self::WIKI::API_URL}?action=query&meta=siteinfo&format=json",
           metadata_url: nil, state_subdir: ".", state_file: Nabu::WikiFetch::STATE_FILE
         )]
       end
@@ -106,26 +135,30 @@ module Nabu
         @delay = delay
       end
 
-      # One ref per Word page, sorted — id "lexlep-words:<title>" (titles
-      # are the wiki's unique page names; stable across syncs).
+      # One ref per Word/Morpheme page, sorted — id "<slug>:<title>"
+      # (titles are the wiki's unique page names; stable across syncs).
       def discover(workdir, &block)
         return enum_for(:discover, workdir) unless block
 
-        Dir.glob(File.join(workdir, Nabu::WikiFetch::PAGES_DIRNAME, WORD_CATEGORY, "*.json"))
-           .map { |path| word_ref(File.expand_path(path)) }
-           .sort_by(&:id)
-           .each(&block)
+        census(workdir).fetch(:refs).sort_by(&:id).each(&block)
+      end
+
+      def discovery_skips(workdir)
+        notes = census(workdir).fetch(:skips)
+        Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: notes.size, notes: notes)
       end
 
       def parse(document_ref)
         envelope = read_envelope(document_ref.path)
-        params = parser.template_params(envelope["wikitext"], "word")
-        raise ParseError, "#{document_ref.path}: no {{word}} template block" if params.nil?
+        template = CATEGORIES.fetch(document_ref.metadata.fetch("category", WORD_CATEGORY))
+        params = parser.template_params(envelope["wikitext"], template)
+        raise ParseError, "#{document_ref.path}: no {{#{template}}} template block" if params.nil?
 
         document = Nabu::DictionaryDocument.new(
-          slug: DICTIONARY_SLUG, language: LANGUAGE, title: TITLE, canonical_path: document_ref.path
+          slug: dictionary_slug, language: self.class::LANGUAGE, title: self.class::TITLE,
+          canonical_path: document_ref.path
         )
-        document << build_entry(envelope.fetch("title"), envelope["wikitext"], params)
+        document << build_entry(document_ref, envelope, template, params)
         document
       rescue ValidationError => e
         raise ParseError, "#{document_ref.path}: #{e.message}"
@@ -133,18 +166,18 @@ module Nabu
 
       def fetch(workdir, progress: nil, force: false)
         result = Nabu::WikiFetch.sync!(
-          api_url: Lexlep::API_URL, categories: CATEGORIES,
+          api_url: self.class::WIKI::API_URL, categories: CATEGORIES.keys,
           dir: workdir, attic_dir: File.join(workdir, ATTIC_DIRNAME),
           delay: @delay, progress: progress,
           guard: ->(doomed) { guard_mass_deletion!(workdir, doomed, force: force) }
         )
         Nabu::FetchReport.new(
           sha: result.sha, fetched_at: Time.now,
-          notes: "pages: #{result.fetched} fetched, #{result.cached} cached (#{result.member_count} words)",
-          repos: { Lexlep::API_URL => result.sha }
+          notes: "pages: #{result.fetched} fetched, #{result.cached} cached (#{result.member_count} entries)",
+          repos: { self.class::WIKI::API_URL => result.sha }
         )
       rescue Nabu::WikiFetch::Error => e
-        raise Nabu::FetchError, "lexlep-words fetch failed into #{workdir}: #{e.message}"
+        raise Nabu::FetchError, "#{dictionary_slug} fetch failed into #{workdir}: #{e.message}"
       end
 
       private
@@ -153,16 +186,48 @@ module Nabu
         @parser ||= WikiTemplateParser.new
       end
 
-      def word_ref(path)
+      def dictionary_slug = self.class::DICTIONARY_SLUG
+
+      # The refs and the skip-by-rule notes of one discover pass. A page
+      # whose envelope cannot be read is yielded (parse quarantines it); a
+      # readable page without its category's entity block is skipped.
+      def census(workdir)
+        refs = []
+        skips = []
+        taken = {}
+        CATEGORIES.each do |category, template|
+          Dir.glob(File.join(workdir, Nabu::WikiFetch::PAGES_DIRNAME, category, "*.json")).each do |path|
+            path = File.expand_path(path)
+            if entity_block_absent?(path, template)
+              rel = File.join(Nabu::WikiFetch::PAGES_DIRNAME, category, File.basename(path))
+              skips << "#{rel}: skipped by rule — no {{#{template}}} block (a hub or project page)"
+              next
+            end
+            refs << page_ref(path, category, taken)
+          end
+        end
+        { refs: refs, skips: skips }
+      end
+
+      def entity_block_absent?(path, template)
+        wikitext = JSON.parse(SourceRead.utf8_file(path, label: dictionary_slug))["wikitext"]
+        wikitext.is_a?(String) && parser.template_params(wikitext, template).nil?
+      rescue JSON::ParserError, Errno::ENOENT, Nabu::ParseError
+        false
+      end
+
+      def page_ref(path, category, taken)
         title = Nabu::WikiFetch.decode_title(File.basename(path, ".json"))
+        key = taken.key?(title) ? "#{title} (#{category.downcase})" : title
+        taken[key] = true
         Nabu::DocumentRef.new(
-          source_id: manifest.id, id: "#{DICTIONARY_SLUG}:#{title}", path: path,
-          metadata: { "dictionary" => DICTIONARY_SLUG }
+          source_id: manifest.id, id: "#{dictionary_slug}:#{key}", path: path,
+          metadata: { "dictionary" => dictionary_slug, "category" => category, "entry_id" => key }
         )
       end
 
       def read_envelope(path)
-        envelope = JSON.parse(File.read(path))
+        envelope = JSON.parse(SourceRead.utf8_file(path, label: dictionary_slug))
         raise ParseError, "#{path}: page envelope has no wikitext" unless envelope["wikitext"].is_a?(String)
 
         envelope
@@ -170,13 +235,17 @@ module Nabu
         raise ParseError, "#{path}: unreadable page envelope: #{e.message}"
       end
 
-      def build_entry(title, wikitext, params)
-        headword = Nabu::Normalize.nfc(title)
+      def build_entry(document_ref, envelope, template, params)
+        headword = Nabu::Normalize.nfc(envelope.fetch("title"))
+        entry_id = Nabu::Normalize.nfc(document_ref.metadata.fetch("entry_id", headword))
         language = entry_language(params)
+        wikitext = envelope["wikitext"]
+        morpheme = template == "morpheme"
         Nabu::DictionaryEntry.new(
-          entry_id: headword, key_raw: headword, language: language,
+          entry_id: entry_id, key_raw: headword, language: language,
           headword: headword, headword_folded: folded(headword, language),
-          gloss: gloss(params), body: body(headword, wikitext, params),
+          gloss: morpheme ? morpheme_gloss(params) : gloss(params),
+          body: morpheme ? morpheme_body(headword, wikitext, params) : body(headword, wikitext, params),
           citations: acs_citations(commentary(wikitext))
         )
       end
@@ -211,8 +280,11 @@ module Nabu
                                      label: "#{prefix} #{column}")
       end
 
+      # The page's language param; a list ("Raetic, Etruscan" on TIR
+      # morphemes) is the entry's under its FIRST named language.
       def entry_language(params)
-        Lexlep::LANGUAGE_MAP.fetch(params["language"].to_s.strip, "und")
+        first = params["language"].to_s.split(",").first.to_s.strip
+        self.class::WIKI::LANGUAGE_MAP.fetch(first, "und")
       end
 
       # The conventions-§9 fold; a marker-only title that folds away keeps
@@ -229,11 +301,26 @@ module Nabu
         Nabu::Normalize.nfc(value.gsub(/\A(["'])(.*)\1\z/m, '\2').strip)
       end
 
+      # A morpheme's meaning, else its grammatical function — flattened
+      # (both may hold ''italic'' markup: "nom. sg. (''o''-stem)").
+      def morpheme_gloss(params)
+        value = present(params["meaning"]) || present(params["function"]) or return nil
+        flattened = parser.plain(value).gsub(/\A(["'])(.*)\1\z/m, '\2').strip
+        flattened.empty? ? nil : Nabu::Normalize.nfc(flattened)
+      end
+
       def body(headword, wikitext, params)
-        lines = [grammar_line(params), language_line(params),
+        lines = [grammar_line(params), lemma_line(params), language_line(params),
                  analysis_line(params, "analysis_morphemic", "Morphemic analysis"),
                  analysis_line(params, "analysis_phonemic", "Phonemic analysis"),
-                 meaning_line(params), commentary(wikitext)].compact
+                 meaning_line(params), *etymon_lines(params), commentary(wikitext)].compact
+        lines.empty? ? headword : Nabu::Normalize.nfc(lines.join("\n"))
+      end
+
+      def morpheme_body(headword, wikitext, params)
+        lines = [morpheme_line(params), language_line(params),
+                 analysis_line(params, "analysis_phonemic", "Phonemic analysis"),
+                 meaning_line(params), *etymon_lines(params), commentary(wikitext)].compact
         lines.empty? ? headword : Nabu::Normalize.nfc(lines.join("\n"))
       end
 
@@ -243,6 +330,21 @@ module Nabu
           label ? "#{label}: #{value}" : value
         end
         parts.empty? ? nil : parts.join(" · ")
+      end
+
+      def morpheme_line(params)
+        parts = []
+        type = present(params["type_morpheme"])
+        parts << "#{type} morpheme" if type
+        function = present(params["function"])
+        parts << "function: #{parser.plain(function)}" if function
+        parts.empty? ? nil : parts.join(" · ")
+      end
+
+      # TIR's lemma param (the stem the attested form belongs to, "esimn-").
+      def lemma_line(params)
+        value = present(params["lemma"]) or return nil
+        "Lemma: #{value}"
       end
 
       def language_line(params)
@@ -262,9 +364,17 @@ module Nabu
         "Meaning: #{value}"
       end
 
+      def etymon_lines(params)
+        ETYMON_PARAMS.filter_map do |key, label|
+          value = present(params[key]) or next
+          flattened = parser.plain(value)
+          flattened.empty? ? nil : "#{label}: #{flattened}"
+        end
+      end
+
       def commentary(wikitext)
         section = parser.section(wikitext, "Commentary") or return nil
-        scrubbed = parser.plain(section)
+        scrubbed = parser.plain(parser.flatten_markup(section))
         scrubbed.empty? ? nil : scrubbed
       end
 

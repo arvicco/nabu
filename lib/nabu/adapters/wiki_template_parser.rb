@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "strscan"
+
 module Nabu
   module Adapters
     # The wiki-template parser family (P29-3): Semantic-MediaWiki wikitext
@@ -101,6 +103,22 @@ module Nabu
         decode_entities(text).split("\n").map(&:strip).join("\n").gsub(/\n{3,}/, "\n\n").strip
       end
 
+      # Block markup the dictionary pages' Commentary carries, reduced to
+      # prose BEFORE #plain: a wiki table becomes one line per row (cells
+      # joined " · ", empty spacer cells dropped — TIR's attestation lists,
+      # censused on esimnesi 2026-12-26); a Semantic-MediaWiki property
+      # link [[prop::Value]] keeps its value (a labelled one its label, via
+      # #plain); an external link [url label] keeps its label, a bare [url]
+      # its url. Raw wikitext in, raw wikitext out.
+      def flatten_markup(wikitext)
+        text = flatten_tables(wikitext.to_s)
+        text = text.gsub(/\[\[[^\]|:]+::([^\]]*)\]\]/) { "[[#{Regexp.last_match(1)}]]" }
+        text.gsub(%r{\[(https?://[^\s\]]+)(?:\s+([^\]]*))?\]}) do
+          label = Regexp.last_match(2).to_s.strip
+          label.empty? ? Regexp.last_match(1) : label
+        end
+      end
+
       # The body of a "== Heading ==" section (raw wikitext, up to the next
       # heading or end of page); nil when absent. Tolerates the corpus's
       # own spacing drift ("== Commentary==").
@@ -119,6 +137,58 @@ module Nabu
       end
 
       private
+
+      # "{| … |}" tables → one line per row (see #flatten_markup).
+      def flatten_tables(text)
+        lines = []
+        row = nil
+        text.split("\n", -1).each do |line|
+          stripped = line.strip
+          if row.nil?
+            stripped.start_with?("{|") ? row = [] : lines << line
+          elsif stripped.start_with?("|}", "|-")
+            lines << row.join(" · ") unless row.empty?
+            row = stripped.start_with?("|}") ? nil : []
+          elsif stripped.start_with?("|", "!")
+            row.concat(table_cells(stripped))
+          elsif !stripped.empty? && !row.empty?
+            row[-1] = "#{row[-1]} #{stripped}"
+          end
+        end
+        lines << row.join(" · ") if row && !row.empty?
+        lines.join("\n")
+      end
+
+      # One "| a || b" / "! h" table line's non-empty cells; a cell's
+      # "attr=…| content" prefix is configuration and drops. Cell
+      # separators inside {{…}} / [[…]] ("{{w||esminu}}") are arguments.
+      def table_cells(line)
+        split_cells(line[1..]).filter_map do |cell|
+          content = cell.match?(/\A[^|\[{]*=[^|]*\|/) ? cell.split("|", 2).last : cell
+          content = content.strip
+          content.empty? ? nil : content
+        end
+      end
+
+      def split_cells(text)
+        cells = [+""]
+        depth = 0
+        scanner = StringScanner.new(text)
+        until scanner.eos?
+          if (token = scanner.scan(/\{\{|\[\[/))
+            depth += 1
+          elsif (token = scanner.scan(/\}\}|\]\]/))
+            depth -= 1 if depth.positive?
+          elsif depth.zero? && scanner.scan(/\|\||!!/)
+            cells << +""
+            next
+          else
+            token = scanner.getch
+          end
+          cells[-1] << token
+        end
+        cells
+      end
 
       # The balanced "{{name …}}" block's inner text, or nil.
       def template_block(wikitext, name)

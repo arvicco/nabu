@@ -29,3 +29,13 @@ the maintainer's reply by email, C. Salomon, 2026-07-20).
     ("'''III 516'''").
   - `tati` — a lower-case volume ("AcS ii: 1751") beside "AcS II: 1723".
   - `esopnos` — the one volume-less citation ("AcS: 1489 f.").
+- Added **2026-12-26** for the Morpheme grain and the rejected grain:
+  - `pages/Morpheme/brig-` and `pages/Morpheme/-ebos` (fetched from
+    api.php that day) — a lexical morpheme with PIE and Proto-Celtic
+    reconstructions, and an inflectional one glossed by its meaning with
+    RIIG external links in the Commentary. Category:Morpheme holds 203
+    pages (api.php, 2026-12-26), none sharing a title with Category:Word.
+  - `pages/Word/unknown` (copied byte-verbatim from the box's own
+    `canonical/lexlep-words/` fetch) — the wiki's hub page in
+    Category:Word with no `{{word}}` block: skipped by rule at discover,
+    counted in `discovery_skips`. Word 628 = 627 entries + this page.

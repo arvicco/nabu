@@ -13,6 +13,38 @@
 source: lexlep-words
 adapter_test:
 files:
+  - path: map/Morpheme.json
+    refetchable: false
+    provenance: api-envelope
+    reason: WikiFetch envelope around the api.php revisions response; upstream serves current revids, not this snapshot
+    upstream: https://lexlep.univie.ac.at/api.php
+    copied: 2026-12-26
+    whole: false
+    trim: member list reduced to the checked-in pages; rows byte-verbatim
+  - path: pages/Morpheme/-ebos.json
+    refetchable: false
+    provenance: api-envelope
+    reason: WikiFetch envelope around the api.php revisions response; upstream serves current revids, not this snapshot
+    upstream: https://lexlep.univie.ac.at/api.php
+    copied: 2026-12-26
+    whole: false
+    trim: envelope our shape; wikitext byte-verbatim from slots.main
+  - path: pages/Morpheme/brig-.json
+    refetchable: false
+    provenance: api-envelope
+    reason: WikiFetch envelope around the api.php revisions response; upstream serves current revids, not this snapshot
+    upstream: https://lexlep.univie.ac.at/api.php
+    copied: 2026-12-26
+    whole: false
+    trim: envelope our shape; wikitext byte-verbatim from slots.main
+  - path: pages/Word/unknown.json
+    refetchable: false
+    provenance: api-envelope
+    reason: WikiFetch envelope around the api.php revisions response; upstream serves current revids, not this snapshot
+    upstream: https://lexlep.univie.ac.at/api.php
+    copied: 2026-12-26
+    whole: false
+    trim: envelope our shape; wikitext byte-verbatim from slots.main (copied from the box canonical/ fetch; the rejected-grain specimen)
   - path: map/Word.json
     refetchable: false
     provenance: api-envelope
