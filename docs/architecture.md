@@ -2891,7 +2891,16 @@ committed chunk — see "Reuse profiles and resumable chunks" below). The `links
 counterparts at passage grain first, document grain second, and — P28-3 —
 dictionary-entry grain third (an ingested shelf's `urn:nabu:dict:` urns
 read "headword — dictionary title"; a not-ingested shelf's forward edges
-still render "(not in catalog)", honestly). The full design is
+still render "(not in catalog)", honestly). A counterpart no grain
+resolves is then read through the declared id mappings
+(`Nabu::LinkAliases`, query side — the journal keeps the producer's own
+spelling, nothing is re-mined): SuttaCentral's Derge uid `d<N>` reads as
+the held `urn:nabu:derge-kangyur:toh<N>`, its Taishō uid `t<N>` as the
+held CBETA text, and a Taishō section or one Chinese Āgama sūtra
+(`t1450.6`, `ma204`) as the held CBETA text it stands within; the edge
+shows the held urn and names the uid it came from. An identity mapping
+also answers backwards (`links` of Toh 337 reads the edges kept under
+d337). The full design is
 `docs/intertext-design.md` §7; this is the standing record of what shipped
 and where it lives.
 

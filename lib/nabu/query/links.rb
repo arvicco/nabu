@@ -2,6 +2,7 @@
 
 require_relative "catalog_join"
 require_relative "../store/link_layers"
+require_relative "../link_aliases"
 
 module Nabu
   module Query
@@ -39,8 +40,15 @@ module Nabu
       # +mined_at+ is the edge's mined LAYER date (the heavy class, read
       # through Store::LinkLayers from local/mined-links.sqlite3); nil on a
       # rebuild-lane edge.
+      #
+      # +via+ is the journal's own spelling of the counterpart when a
+      # declared id mapping (Nabu::LinkAliases) read it as a held document
+      # of another source — urn:nabu:suttacentral:d337 shown as
+      # urn:nabu:derge-kangyur:toh337 — and +relation+ says how: :same (the
+      # same text) or :within (a part of the held text). Both nil on an
+      # edge read as written.
       Edge = Data.define(:direction, :urn, :title, :language, :license_class,
-                         :score, :detail, :run_id, :mined_at) do
+                         :score, :detail, :run_id, :mined_at, :via, :relation) do
         def resolved? = !title.nil? || !language.nil?
       end
 
@@ -68,7 +76,7 @@ module Nabu
       # no catalog passage/document and no edge (the caller errors); a known
       # urn with no edges returns an empty Result (a state, not an error).
       def run(urn)
-        edges = outgoing(urn) + incoming(urn)
+        edges = ([urn] + LinkAliases.reverse(urn)).flat_map { |end_urn| outgoing(end_urn) + incoming(end_urn) }
         title = resolve_own_title(urn)
         return nil if edges.empty? && title == :unknown
 
@@ -123,6 +131,7 @@ module Nabu
         rows = rows.merge(document_resolutions(unresolved)) unless unresolved.empty?
         unresolved = urns - rows.keys
         rows = rows.merge(dictionary_resolutions(unresolved)) unless unresolved.empty?
+        rows = rows.merge(alias_resolutions(urns - rows.keys))
         edges.map { |edge| edge.merge(resolution: rows[counterpart(edge)]) }
              .sort_by { |edge| [-(edge[:score] || 0.0), counterpart(edge)] }
       end
@@ -175,17 +184,32 @@ module Nabu
           end
       end
 
+      # The declared id mappings (Nabu::LinkAliases) for counterparts no
+      # grain resolved: each maps to the first of its candidate urns the
+      # catalog holds as a document, carrying the held urn and relation.
+      def alias_resolutions(urns)
+        candidates = urns.filter_map { |urn| (found = LinkAliases.candidate(urn)) && [urn, found] }.to_h
+        return {} if candidates.empty?
+
+        held = document_resolutions(candidates.values.flat_map(&:urns).uniq)
+        candidates.each_with_object({}) do |(urn, candidate), rows|
+          target = candidate.urns.find { |candidate_urn| held.key?(candidate_urn) }
+          rows[urn] = held[target].merge(urn: target, via: urn, relation: candidate.relation) if target
+        end
+      end
+
       def counterpart(edge)
         edge[:direction] == :out ? edge[:to_urn] : edge[:from_urn]
       end
 
       def build_edge(edge)
         resolution = edge[:resolution] || {}
-        Edge.new(direction: edge[:direction], urn: counterpart(edge),
+        Edge.new(direction: edge[:direction], urn: resolution[:via] ? resolution[:urn] : counterpart(edge),
                  title: resolution[:title], language: resolution[:language],
                  license_class: resolution[:license_class],
                  score: edge[:score], detail: edge[:detail], run_id: edge[:run_id],
-                 mined_at: Store::LinkLayers.mined_time(edge[:mined_at]))
+                 mined_at: Store::LinkLayers.mined_time(edge[:mined_at]),
+                 via: resolution[:via], relation: resolution[:relation])
       end
 
       def run_infos(edges)

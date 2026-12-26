@@ -3367,6 +3367,25 @@ module MCP
       journal&.disconnect
     end
 
+    # An edge read through a declared id mapping (Nabu::LinkAliases) names
+    # the held document and, ADDITIVELY, the journal's own uid and how it
+    # maps; an edge read as written keeps exactly its old keys.
+    def test_links_mapped_edges_carry_the_uid_they_were_read_from
+      seed_parallels
+      make_document(urn: "urn:nabu:derge-kangyur:toh337", title: "The Sūtra of the Wheel of Dharma")
+      journal = seed_links_journal
+      run_id = journal[:link_runs].get(:id)
+      Nabu::Store::LinksJournal.write_edge!(journal, from_urn: "urn:d:od:1.1", to_urn: "urn:nabu:suttacentral:d337",
+                                                     kind: "reference", score: nil, run_id: run_id)
+      body = payload(tools(links: journal).call("nabu_links", { "urn" => "urn:d:od:1.1" }))
+      edge = body.dig("kinds", "reference").first
+      assert_equal ["urn:nabu:derge-kangyur:toh337", "urn:nabu:suttacentral:d337", "same"],
+                   [edge["urn"], edge["via"], edge["relation"]]
+      refute body.dig("kinds", "parallel").first.key?("via")
+    ensure
+      journal&.disconnect
+    end
+
     def test_links_edge_detail_rides_the_payload
       seed_parallels
       journal = seed_links_journal
