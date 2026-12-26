@@ -3,7 +3,7 @@ wiktionary-ccs-gzn-pro:   # 02-sources row 918
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym]
-  wired: false   # until the first sync is verified.
+  wired: true   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 212 entries / 1,955 reflex rows (11
                  # etymon + 1,944 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the ccs-gzn-pro split of the 2026-10-30

@@ -2,7 +2,7 @@ barhebraeus:   # 02-sources row 905
   adapter: Nabu::Adapters::Barhebraeus
   adopted: "2026-12-26"
   axes: [syriac]
-  wired: false  # flip after the first real sync is verified
+  wired: true  # flip after the first real sync is verified
                  # EXPECT 599 docs (one per page file; the reader's own count
                  # "Complete · 599 pages") / 16,944 passages (one per OCR
                  # line, 299 of them bare numbers), 0 skipped (the sparse cone

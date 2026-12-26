@@ -3,7 +3,7 @@ wiktionary-gmq-pro:   # 02-sources row 901
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, germanic]
-  wired: false   # until the first sync is verified.
+  wired: true   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 397 entries / 4,074 reflex rows (238
                  # etymon + 3,836 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the gmq-pro split of the 2026-10-30

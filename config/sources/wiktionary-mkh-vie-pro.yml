@@ -3,7 +3,7 @@ wiktionary-mkh-vie-pro:   # 02-sources row 925
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, sea]
-  wired: false   # until the first sync is verified.
+  wired: true   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 149 entries / 811 reflex rows (45
                  # etymon + 766 descendant), 1 glossless, 0 headwordless skips (dry
                  # parse 2026-12-26 of the mkh-vie-pro split of the 2026-10-30

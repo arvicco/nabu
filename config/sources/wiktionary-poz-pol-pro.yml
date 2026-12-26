@@ -3,7 +3,7 @@ wiktionary-poz-pol-pro:   # 02-sources row 923
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, pacific]
-  wired: false   # until the first sync is verified.
+  wired: true   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 191 entries / 2,820 reflex rows (388
                  # etymon + 2,432 descendant), 1 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the poz-pol-pro split of the 2026-10-30

@@ -3,7 +3,7 @@ wiktionary-sem-pro:   # 02-sources row 910
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym]
-  wired: false   # until the first sync is verified.
+  wired: true   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 279 entries / 4,675 reflex rows (40
                  # etymon + 4,635 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the sem-pro split of the 2026-10-30

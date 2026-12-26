@@ -3,7 +3,7 @@ wiktionary-aav-pro:   # 02-sources row 920
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, sea]
-  wired: false   # until the first sync is verified.
+  wired: true   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 206 entries / 1,292 reflex rows (0
                  # etymon + 1,292 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the aav-pro split of the 2026-10-30

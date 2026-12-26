@@ -2,7 +2,7 @@ igntp-coptic:   # 02-sources row 902
   adapter: Nabu::Adapters::IgntpCoptic
   adopted: "2026-12-26"
   axes: [biblical]
-  wired: false   # first sync pending: 46 GETs — record 1042's zip (1,440,101 B) and 45 single
+  wired: true   # first sync pending: 46 GETs — record 1042's zip (1,440,101 B) and 45 single
                  # TEI files of records 1271–1273 (about 2.5 MB), a minute or two. Expect 202
                  # documents / 15,572 passages / 22 skipped by rule (Galatians/Ephesians of
                  # the whole-manuscript files, served by their per-book files) / 0

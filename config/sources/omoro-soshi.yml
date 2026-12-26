@@ -2,7 +2,7 @@ omoro-soshi:   # 02-sources row 903
   adapter: Nabu::Adapters::OmoroSoshi
   adopted: "2026-12-26"
   axes: [japonic]
-  wired: false  # flip after the first real sync is verified
+  wired: true  # flip after the first real sync is verified
   sync_policy: manual
   # The Omoro Sōshi (おもろさうし), the Ryukyu Kingdom's anthology of sacred
   # songs, all 22 books as keyed on Multilingual Wikisource, census

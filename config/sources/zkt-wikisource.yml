@@ -2,7 +2,7 @@ zkt-wikisource:   # 02-sources row 902
   adapter: Nabu::Adapters::ZktWikisource
   adopted: "2026-12-26"
   axes: [mongolic]
-  wired: false  # flip after the first real sync is verified
+  wired: true  # flip after the first real sync is verified
   sync_policy: manual
   # The Khitan small-script inscriptions on Multilingual Wikisource
   # (Category:Khitan small script), census 2026-12-26 read first-hand on

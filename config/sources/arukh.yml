@@ -2,7 +2,7 @@ arukh:   # 02-sources row 906
   adapter: Nabu::Adapters::Arukh
   adopted: "2026-12-26"
   axes: [hebrew]
-  wired: false  # flip after the first real sync is verified
+  wired: true  # flip after the first real sync is verified
                  # EXPECT 1 dictionary doc → 8,373 heb entries (one per headword
                  # paragraph of the 298 parts), 0 errored, 132 paragraphs
                  # skipped by rule (letter headings, closing rhymes, the closing

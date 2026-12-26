@@ -3,7 +3,7 @@ wiktionary-ryu:   # 02-sources row 901
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [japonic]
-  wired: false  # flip after the first real sync is verified
+  wired: true  # flip after the first real sync is verified
                  # EXPECT 1 dictionary doc → 1,203 entries / 347 reflex rows (250
                  # etymon + 97 descendant), 188 of them glossless (kanji character
                  # records, loaded), 0 headwordless skips (dry parse 2026-12-26 of

@@ -2867,7 +2867,7 @@ nomina sacra contracted, lacunae marked, every hand of correction
 kept. All 189 join the NT alignment hub beside the held editions.
 CC BY-SA 4.0; credit Alan Bunning and the CNTR.
 
-**`igntp`** — **163 manuscripts / 22,820 verse passages**: the
+**`igntp`** — the
 International Greek New Testament Project's transcriptions of every
 Greek manuscript of the Epistle to the Ephesians, made for the
 *Editio Critica Maior* (2017–2022) and deposited at the University of
@@ -2881,7 +2881,22 @@ wrote it, in unaccented Greek with the sacred names contracted, the
 correctors' changes, damaged letters and marginal notes beside it.
 CC BY 4.0, credit the IGNTP and the transcribers each file names; six
 transcriptions (GA 1, 33, 665, 0320, 1240, 1837) carry CC BY-NC-SA in
-their own headers and are held on those terms.
+their own headers and are held on those terms. The same project's transcriptions of Galatians (227
+manuscripts), Romans (166) and the four Gospels of GA 655 stand beside
+them: 560 manuscripts and 115,710 verse passages in all; a transcription
+whose own header says CC BY-NC-SA is held on those terms.
+
+**`compaul`** — the Old Latin text of Romans, 1–2 Corinthians and
+Galatians in 23 Vetus Latina manuscripts (Gigas, Claromontanus,
+Boernerianus, the Book of Armagh, the Bobbio Bible, lectionaries) and as
+read by Ambrosiaster, Augustine, Jerome, Pelagius and Marius Victorinus:
+112 witnesses, 19,208 verse passages, transcribed by the COMPAUL project
+(Birmingham, 2011–16). CC BY 4.0.
+
+**`igntp-coptic`** — the Gospel of John in 150 Sahidic manuscripts and
+Paul in Sahidic and Lycopolitan manuscripts and lectionaries, transcribed
+for the *Editio Critica Maior*: 202 documents, 15,572 verse passages.
+CC BY 4.0; the Pauline files CC BY-SA.
 
 **`ocp`** — **144 editions / 15,202 passages**: the Online Critical
 Pseudepigrapha (Ian W. Scott, with Ken M. Penner) — the Jewish and
@@ -3796,6 +3811,20 @@ Hokkaido and Sakhalin, grouped into cognate sets by Lee and Hasegawa
 **`northperulex`** — basic vocabulary of 35 languages of northern Peru,
 nine of them isolates, grouped into cognate sets (Blum, Barrientos,
 Zariquiey and List). CC BY 4.0.
+
+**Reconstruction shelves from the English Wiktionary**, each a proto-language's
+reconstructed headwords with their descendant trees, cut from the same
+extraction: Proto-Norse (`wiktionary-gmq-pro`), Proto-Dravidian
+(`wiktionary-dra-pro`), Proto-Nakh (`wiktionary-cau-nkh-pro`),
+Proto-Austronesian (`wiktionary-map-pro`), Proto-Oceanic and Proto-Polynesian
+(`wiktionary-poz-oce-pro`, `wiktionary-poz-pol-pro`), Proto-Tungusic
+(`wiktionary-tuw-pro`), Proto-Mongolic (`wiktionary-xgn-pro`),
+Proto-Algonquian (`wiktionary-alg-pro`), Proto-Semitic
+(`wiktionary-sem-pro`), Proto-Berber (`wiktionary-ber-pro`),
+Proto-Kartvelian and Proto-Georgian-Zan (`wiktionary-ccs-pro`,
+`wiktionary-ccs-gzn-pro`), Proto-Albanian (`wiktionary-sqj-pro`),
+Proto-Austroasiatic and Proto-Vietic (`wiktionary-aav-pro`,
+`wiktionary-mkh-vie-pro`). CC BY-SA and GFDL.
 
 **The Wiktionary shelves of the isolates and small families**, cut from
 the English Wiktionary's extraction like their siblings: Basque and the

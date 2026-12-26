@@ -3,7 +3,7 @@ wiktionary-dra-pro:   # 02-sources row 902
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, indic]
-  wired: false   # until the first sync is verified.
+  wired: true   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 389 entries / 5,147 reflex rows (0
                  # etymon + 5,147 descendant), 1 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the dra-pro split of the 2026-10-30

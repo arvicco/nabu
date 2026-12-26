@@ -2,7 +2,7 @@ syriac-verbs:   # 02-sources row 904
   adapter: Nabu::Adapters::SyriacVerbs
   adopted: "2026-12-26"
   axes: [syriac]
-  wired: false  # flip after the first real sync is verified
+  wired: true  # flip after the first real sync is verified
                  # EXPECT 1 dictionary doc → 467 syc entries (one per verb
                  # lexeme; 4 without a gloss upstream), 0 errored, 3 files
                  # skipped by rule (the generator inputs stems.csv,

@@ -2,7 +2,7 @@ compaul:   # 02-sources row 901
   adapter: Nabu::Adapters::Compaul
   adopted: "2026-12-26"
   axes: [biblical]
-  wired: false   # first sync pending: four GETs (Romans.zip 633,935 B, 1Corinthians.zip
+  wired: true   # first sync pending: four GETs (Romans.zip 633,935 B, 1Corinthians.zip
                  # 565,483 B, 2Corinthians.zip 405,077 B, Galatians.zip 281,139 B), seconds.
                  # Expect 112 documents / 19,208 passages / 4 skipped by rule (the Stuttgart
                  # Vulgate base texts) / 0 unrecognized / 1 errored (1 Corinthians' VL 77, an
