@@ -1,0 +1,19 @@
+wiktionary-dra-pro:   # 02-sources row 759
+  adapter: Nabu::Adapters::WiktionaryDraPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, indic]
+  wired: true   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 389 entries / 5,147 reflex rows (0
+                 # etymon + 5,147 descendant), 1 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the dra-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Dravidian entries (lang_code dra-pro, stored
+  # dra-pro): a Proto-Dravidian reconstruction shelf: reconstructed headwords
+  # with descendant trees into South, Central and North Dravidian (Tamil,
+  # Malayalam and Telugu among them). Beside it: StarLing's Dravidian bases
+  # (starling-dravet and its branch bases). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own);
+  # CC BY-SA + GFDL → attribution.
+  sync_policy: manual

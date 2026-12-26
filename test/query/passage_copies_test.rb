@@ -28,6 +28,7 @@ module Query
     EPIGRAM = "urn:cts:greekLit:tlg7052.tlg003.cllg-grc1:145.1"
     LEXICON = "urn:nabu:glaux:1168-001:1027791"
     GALEN = "urn:nabu:glaux:0057-032:552986"
+    ILIAD_CLLG = "urn:cts:greekLit:tlg0012.tlg001.cllg-grc1:1.1"
 
     def setup
       @catalog = store_test_db
@@ -117,6 +118,9 @@ module Query
               "μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος", title: "Iliad")
       dated("urn:cts:greekLit:tlg0012.tlg001.perseus-grc2", 1908, 1920, date_class: "edition")
       dated("urn:cts:greekLit:tlg0012.tlg001.perseus-grc2", -800, -701)
+      passage("cllg-freed", "urn:cts:greekLit:tlg0012.tlg001.cllg-grc1", ILIAD_CLLG,
+              "Μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος", title: "Ilias")
+      dated("urn:cts:greekLit:tlg0012.tlg001.cllg-grc1", 1902, 1902, date_class: "edition")
       passage("cllg-freed", "urn:cts:greekLit:tlg7052.tlg003.cllg-grc1", EPIGRAM,
               "Μῆνιν ἄειδε μαθὼν καὶ Μῆνιν ἄειδε διδάξας,")
       dated("urn:cts:greekLit:tlg7052.tlg003.cllg-grc1", 1890, 1890, date_class: "edition")
@@ -222,6 +226,26 @@ module Query
 
     def test_the_work_itself_leads_the_passages_that_quote_it
       assert_equal [ILIAD, EPIGRAM, LEXICON, GALEN], order([EPIGRAM, LEXICON, GALEN, ILIAD], "μῆνιν ἄειδε")
+    end
+
+    # The live fault: the quoted phrase ranked the Anthology's quotation and
+    # a lexicon's above the Iliad's own line; the quotation marks only
+    # bind the words together, so the same rule orders the page.
+    def test_a_quoted_phrase_leads_with_the_work_itself
+      ranked = [EPIGRAM, LEXICON, ILIAD_CLLG, GALEN, ILIAD]
+
+      assert_equal [ILIAD_CLLG, ILIAD, EPIGRAM, LEXICON, GALEN], order(ranked, '"μῆνιν ἄειδε"'),
+                   "the undated second edition dates with its work and leads beside it"
+      assert_equal order(ranked, "μῆνιν ἄειδε"), order(ranked, '"μῆνιν ἄειδε"'),
+                   "quoted and unquoted share one ordering rule"
+    end
+
+    def test_fts_syntax_beyond_phrase_quotes_keeps_the_rank_order
+      ranked = [EPIGRAM, LEXICON, ILIAD]
+
+      assert_equal ranked, order(ranked, "μῆνιν* ἄειδε"), "a prefix star is the reader's own request"
+      assert_equal ranked, order(ranked, '"μῆνιν ἄειδε'), "an unbalanced quote is not a phrase"
+      assert_equal ranked, order(ranked, '"μῆνιν"'), "one quoted word is not a quotation"
     end
 
     def test_a_single_word_keeps_the_rank_order

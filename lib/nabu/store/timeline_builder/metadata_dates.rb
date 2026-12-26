@@ -36,7 +36,9 @@ module Nabu
       #     — a one-year envelope; year-less records mint nothing).
       #   :period_label — top-level "period" Assyriological labels banded
       #     through the ruled config/period_bands.yml table (ebl, P62-0 —
-      #     the P61-1 sweep's pending served; unruled labels mint nothing).
+      #     the P61-1 sweep's pending served; unruled labels mint nothing),
+      #     finer where the "date" object allows: a Seleucid-era year, a
+      #     named king's reign, an Assyrian eponym's year.
       #   :compact_date_keys — top-level "datefrom"/"dateto" YYYYMMDD
       #     strings (fornsvenska P104-1: "12800101"/"12901231" → 1280/1290;
       #     the display "date" string rides raw).
@@ -115,6 +117,8 @@ module Nabu
           "baley-manuscripts" => :structured, # P153: each manuscript find's conventional era
           #                                   (radiocarbon / burial terminus; an edition inherits its
           #                                   manuscript's); place = the excavated findspot when provenanced
+          "bardic" => :structured, # each poem's period codes (thirds of a century, class composition);
+          #                          place = the provinces of its area field (a list)
           "bdcamoes" => :structured,
           "bialek-annals" => :structured, # the metadata sheet's orig. date ("7–8th c." → 601–800),
           #                                 class composition; no place claim
@@ -848,7 +852,16 @@ module Nabu
           #                        Information page (century / half / quarter bounds), else
           #                        the file name's Helsinki period of composition (class
           #                        composition), else its manuscript period
-          "zh-wikisource" => :dynasty_band
+          "barhebraeus" => :structured, # the Chronography's composition, attributed (1264–1286,
+          #                               class composition); place = Maragha, attributed
+          "omoro-soshi" => :structured, # each book's compilation date as the index page states it
+          #                               (1531, 1613, 1623; the anthology's span for the two it
+          #                               leaves undated; class composition); place = Shuri
+          "zh-wikisource" => :dynasty_band,
+          "zkt-wikisource" => :structured # each censused Khitan inscription's date as the page
+          #                                 states it (an era year, else the dynasty's span; class
+          #                                 composition); place = the findspot, the place written
+          #                                 on or the holding museum, as the page names it
         }.freeze
 
         SLUGS = SHAPES.keys.freeze
@@ -871,6 +884,9 @@ module Nabu
         # behavior is untouched.
         PLACE_KEYS = {
           "seal" => "provenance", "rsti" => "findspot", "titus-tocharian-a" => "findspot",
+          # The eBL API's excavation site ("Nineveh", "Uruk") on the
+          # fragments its refresh read carries.
+          "ebl" => "findspot",
           "titus-manichaica" => "findspot",
           "titus-sogdian" => "findspot",
           "titus-tocharian-b" => "findspot",
@@ -1364,7 +1380,7 @@ module Nabu
         end
 
         def period_label(meta)
-          seleucid_era(meta["date"]) || king_reign(meta["date"]) || period_band(meta)
+          seleucid_era(meta["date"]) || king_reign(meta["date"]) || eponym_year(meta["date"]) || period_band(meta)
         end
 
         # P104-1 (attributed-era dating, its own labeled class): the cbeta header byline's dynasty seat
@@ -1617,6 +1633,22 @@ module Nabu
           return nil unless from > to # descending = unambiguously BCE
 
           [-from, -to, "#{king['name']} (#{king['date']})".strip]
+        end
+
+        # An Assyrian eponym date object (the eBL API's "eponym": {"date":
+        # "648", "name"}) dates the tablet to the eponym's year of the list,
+        # BCE — a one-year envelope. A broken or uncertain eponym, or a
+        # year that is not a plain number, falls through to the period band.
+        EPONYM_YEAR = /\A\d{1,4}\z/
+        def eponym_year(date)
+          eponym = date.is_a?(Hash) ? date["eponym"] : nil
+          return nil unless eponym.is_a?(Hash) && !eponym["isBroken"] && !eponym["isUncertain"]
+
+          year = eponym["date"].to_s.strip
+          return nil unless EPONYM_YEAR.match?(year) && Integer(year, 10).positive?
+
+          bce = signed_from_bce(Integer(year, 10))
+          [bce, bce, "eponym #{eponym['name']} (#{year})"]
         end
 
         # A date-object component's integer value, nil when broken,

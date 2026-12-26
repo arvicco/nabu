@@ -79,6 +79,13 @@ sources:
   vulgate:
     # Jerome — certain.
     lat: { lect: "lat:late/ecc", tier: certain }
+  compaul:
+    # The Old Latin (Vetus Latina) text of Paul in its manuscripts and in the
+    # Latin commentators (Ambrosiaster, Augustine, Jerome, Pelagius …): the
+    # pre-Vulgate translation and its 4th–5th-c. readers, inside lat:late
+    # [200, 600] in the church register — approximation (the copies run to
+    # the 12th c. and some lectionaries mix Vulgate text).
+    lat: { lect: "lat:late/ecc", tier: approximation }
   digiliblt:
     # The corpus is defined as "testi latini tardoantichi" — certain.
     lat: { lect: "lat:late", tier: certain }
@@ -176,8 +183,9 @@ sources:
     # artifact's, the text's lect is the NT's).
     grc: { lect: "grc:koi", tier: certain }
   igntp:
-    # The Greek manuscripts of Ephesians transcribed by the IGNTP (papyri,
-    # majuscules, minuscules, lectionaries): the Koine NT text in its own
+    # The Greek NT manuscripts transcribed by the IGNTP (Ephesians, Galatians,
+    # Romans; GA 655 — papyri, majuscules, minuscules, lectionaries): the
+    # Koine NT text in its own
     # manuscripts, certain (the ntvmr claim — same witnesses, same encoding).
     grc: { lect: "grc:koi", tier: certain }
   papyri-ddbdp:
@@ -1111,6 +1119,15 @@ sources:
     # the registry's Numidian node, unchanged. Tier certain.
     xpu: { lect: "xpu:neo", tier: certain }
     xpu-Grek: { lect: "xpu:neo~grek", tier: certain }
+  omoro-soshi:
+    # The Omoro Sōshi is the text the registry's Old Okinawan stage is
+    # defined by: ryu:old's note names "the language of the Omoro Sōshi, the
+    # royal anthology of 1,554 omoro songs" and this Wikisource edition as
+    # its consumer (band 1500–1700; the books are of 1531, 1613 and 1623).
+    # The source stores the bare anchor; this row transcribes the stage's
+    # own definition onto it. The 1710 colophon is coded jpn and keeps it.
+    # Tier certain: the source is the stage's own named consumer.
+    ryu: { lect: "ryu:old", tier: certain }
 
 # ── The dictionary-SHELF grain (2026-12-25): per-shelf rows keyed by the
 # dictionary slug, for a source whose shelves of ONE code are different

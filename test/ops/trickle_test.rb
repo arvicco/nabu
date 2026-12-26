@@ -33,11 +33,11 @@ class TrickleTest < Minitest::Test
     FileUtils.rm_rf(@tmp)
   end
 
-  def spec(slice: 2, stop_after: 2, delay: 0.01, periodic_load: P::DEFAULT_PERIODIC_LOAD)
+  def spec(slice: 2, stop_after: 2, delay: 0.01, periodic_load: P::DEFAULT_PERIODIC_LOAD, answer_seconds: 0.0)
     P::Spec.new(
       name: "books", ledger_file: ".trickle-test.json",
       classes: { denied: "denied", empty: "empty", timeout: "timeout-stuck" },
-      delay: delay, slice: slice,
+      delay: delay, slice: slice, answer_seconds: answer_seconds,
       schedule: P::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: stop_after,
                                 periodic_load: periodic_load)
     )
@@ -648,6 +648,14 @@ class TrickleTest < Minitest::Test
     assert_nil card.price_seconds, "the trickle announces no price"
     assert_equal T::CARD_HEARTBEAT, card.heartbeat_every
     assert_match(/\ASUMMARY alpha: .* — cone end/, card.result)
+  end
+
+  def test_a_lane_of_slow_answers_widens_the_card_heartbeat_past_one_answer
+    cards = run_cards
+    carded_runner({ "books" => engine(universe: %w[a], delay: 10.0, answer_seconds: 190, sleeper: ->(_) {}) },
+                  cards: cards).run!
+    card = cards.all.find { |each| each.kind == "crawl" }
+    assert_equal 200, card.heartbeat_every, "delay + answer: one slow answer never reads as a stall"
   end
 
   def test_a_stopped_crawl_card_reads_stopped_and_a_fatal_one_carries_a_failing_exit_status

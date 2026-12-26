@@ -194,6 +194,40 @@ class NtvmrTeiParserTest < Minitest::Test
     assert_equal "εν ω εχωμεν την παρρησιαν και την προσαγωγην εν πεποιθησει δια της πιστεως αυτου", v12.text
   end
 
+  # GA 655 (eData 1367): the title names "GA655" with no key; the Liste
+  # number stands in an altIdentifier.
+  def test_a_liste_alt_identifier_stands_in_for_a_missing_title_key
+    path = File.expand_path("../fixtures/igntp/mark/NT_GRC_655_Mark.xml", __dir__)
+    header = PARSER.parse(File.read(path), label: "655").header
+    assert_equal %w[GA655 30655], [header.ga, header.key]
+  end
+
+  # COMPAUL's Ambrosiaster (eData 212): the incipit stands in div
+  # type="incipit" n="B09incipit" around an ab with no n — keyed by the div,
+  # not the page; the title and the VL/GA altIdentifiers ride the header.
+  def test_an_n_less_ab_in_an_incipit_div_takes_the_divs_key
+    path = File.expand_path("../fixtures/compaul/gal/09_AMst.xml", __dir__)
+    result = PARSER.parse(File.read(path), label: "AMst")
+    assert_equal %w[gal.incipit gal.1.1 gal.1.2], result.verses.map(&:urn_tail)
+    assert_equal [0, nil], [result.page_passages, result.verses.first.citation]
+    assert_equal "A Transcription of Galatians in the commentary of 'Ambrosiaster'", result.header.title
+    claromontanus = File.expand_path("../fixtures/compaul/gal/09_VL75.xml", __dir__)
+    assert_equal({ "VL" => "75", "Gregory-Aland" => "06" },
+                 PARSER.parse(File.read(claromontanus), label: "VL75").header.alt_identifiers)
+  end
+
+  # The Coptic Pauline files (eData 1271): the statement links the by-sa
+  # deed inside a CDATA snippet; the copyright snippet breaks its line.
+  def test_a_cc_by_sa_deed_link_is_the_statement
+    path = File.expand_path("../fixtures/igntp-coptic/gal/NT_COP_ly3_Gal.xml", __dir__)
+    header = PARSER.parse(File.read(path), label: "ly3").header
+    assert_equal "This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License",
+                 header.license_statement
+    assert_equal "https://creativecommons.org/licenses/by-sa/4.0/", header.license_url
+    refute header.noncommercial
+    assert header.copyright.start_with?("(C) 2025 Akademie der Wissenschaften zu Göttingen Digitale")
+  end
+
   def test_the_book_table_is_the_na_order_with_the_hub_tokens
     assert_equal 27, PARSER::BOOKS.size
     assert_equal %w[Phlm phlm PHILEM], PARSER::BOOKS.fetch(18)

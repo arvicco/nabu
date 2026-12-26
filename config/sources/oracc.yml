@@ -123,6 +123,21 @@ oracc:
                    # + up to 598 crawled -en siblings (tr-en: ed3b 596, ed3a
                    # 1, praxis 1) + 14 glossary dictionaries / 26,807
                    # entries (the Emesal glossary 833).
+                   # 2026-12 the small text residue, extended to 144: ckst
+                   # (the Kassite Sumerian texts), asbp/rlasb (the
+                   # Ashurbanipal library colophons), glass, cams/etana,
+                   # caspo/akkpm, iraq/iraq85, cams/barutu, cams/selbi and
+                   # nere — all CC0 verbatim in each zip's metadata.json
+                   # (2026-12-26). ckst defers one tablet to the held obel
+                   # (P274257, the same transliteration). EXPECTED SYNC
+                   # DELTAS (no wired flip): ≈4 MB of new zips; 189 texts,
+                   # of which 1 defers, so 188 new tablet docs / 4,736 lines
+                   # / 7,094 lemmatized words (ckst 90, rlasb 24, glass 19,
+                   # etana 20, akkpm 19, iraq85 9, barutu 3, selbi 3, nere 1)
+                   # + up to 146 crawled -en siblings (tr-en: ckst 77, rlasb
+                   # 24, glass 19, akkpm 19, barutu 3, selbi 3, nere 1, less
+                   # missing pages) + 14 glossary dictionaries / 2,364
+                   # entries.
   # Per-project HTTP zips (the first non-git fetch path); re-syncing is an
   # owner decision, not a scheduled one.
   sync_policy: manual

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE TEI>
+<?xml-stylesheet type="text/xsl" href="COMPAUL.xsl"?>
+<?xml-model href="../../schemas/TEI-NTMSS.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="AMst">
+  <teiHeader>
+		<fileDesc>      
+			<titleStmt>
+				<title>A Transcription of Galatians in the commentary of 'Ambrosiaster'</title>
+				<title type="document" n="AMst">AMst Gal</title>
+				<title type="collection" level="s" xml:lang="en">The New Testament</title>
+				<title type="collection" level="s" xml:lang="de">Das Neue Testament</title>
+				<title type="work" level="m" xml:lang="en" n="09">Galatians</title>
+				<title type="short" level="m" xml:lang="en" n="09">galatians</title>      
+				<respStmt><resp>Created by</resp><name>the COMPAUL Project</name>
+				</respStmt>
+				<respStmt><resp when="2012-01-31">Transcribed by</resp><name type="person">Rosalind MacLachlan</name></respStmt>
+	<respStmt><resp when="2012-04-30">Proofread by</resp><name type="person">Hugh Houghton</name></respStmt>
+
+				<funder>The European Research Council under the European Union Seventh Framework Programme (FP7/2007-13 grant agreement 283302).</funder>
+				<sponsor><name type="org">The Institute for Textual Scholarship and Electronic Editing</name></sponsor> 
+			</titleStmt>
+			<editionStmt>
+				<edition n="1.0">Version 1.0, created on <date>8.10.2014</date></edition>
+			</editionStmt>
+			<publicationStmt>
+				<publisher>
+					<name type="org">The Institute for Textual Scholarship and Electronic Editing</name> 
+					<name type="org">University of Birmingham</name></publisher>
+				<date>9.11.2016</date>
+				<availability><p>Licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0): available for re-use provided attribution is made to the original creators and an indication is given of any changes made. <ptr target="https://creativecommons.org/licenses/by/4.0/"/></p></availability>
+			</publicationStmt>
+			<sourceDesc>
+				<msDesc>
+					<msIdentifier>
+						</msIdentifier>
+				</msDesc>
+		</sourceDesc>
+		</fileDesc>
+		<encodingDesc n="1.5">
+			<projectDesc><p>This transcription was made by the COMPAUL Project, funded between 2011-16 by a Starting Grant awarded to Dr H.A.G. Houghton under the European Union Seventh Framework Programme (FP7/2007-13 grant agreement 283302).</p></projectDesc>
+			<editorialDecl><p>This transcription was made on a Vulgate base text, from the reconstruction published by Heinrich Josef Vogels, Das Corpus Paulinum Des Ambrosiaster (Bonn, 1957), p.111-118. The pagination and lineation is preserved. Text in square brackets is transcribed as 'unclear'; text in angled brackets is treated as lacunae. The variant readings from 12 manuscripts and 2 editions are noted in a critical apparatus at the bottom of the page: most are indicated simply as 'var', but 'Z' is used for manuscript Z (the only manuscript of recension α), in which the lemmata were completed from a different source and 'r' for the 1579 Rome edition (or in this and the Maurist edition). The transcriber was Rosalind MacLachlan in January 2012 and the transcription was proofread against the same source by Hugh Houghton in April 2012. Variant readings were added in July 2013.</p> <p/> <p>The proofread plain text file was converted to XML in October 2014. The original transcription guidelines can be found at <ptr target="http://epapers.bham.ac.uk/1676/"/></p>
+				<p>The XML specifications used are version 1.5 of the IGNTP Guidelines available at <ptr target="http://epapers.bham.ac.uk/1892/"/></p></editorialDecl>
+			<variantEncoding method="parallel-segmentation" location="internal"/>
+		</encodingDesc>
+		<revisionDesc>
+			<change n="3" when="2018-08-08">Correction to 1:4 made by Hugh Houghton.</change>
+			<change n="2" when="2018-02-06">Disambiguation of var hands by Hugh Houghton.</change>
+			<change n="1" when="2016-11-07">A header was added and the file released for publication by Hugh Houghton.</change>
+			<change n="0" when="2014-10-08">The plain text file was converted to XML using the project's Python conversion scripts 1.0 by Hugh Houghton and Catherine Smith.</change>
+		</revisionDesc>
+	</teiHeader>
+  <text xml:lang="lat">
+    <body>
+
+
+<div n="B09" type="book"><div type="incipit" n="B09incipit"><pb xml:id="P111-AMst" n="111" type="page"/><cb xml:id="P111C1-AMst" n="1"/><ab><w>AD</w><w>GALATAS</w>
+<lb xml:id="P111C1L2-AMst" n="2"/></ab></div><div n="B09K1" type="chapter"><ab n="B09K1V1"><w>paulus</w><w>apostolus</w><w>non</w><w>ab</w><w>hominibus</w><w>neque</w><w>per</w><w>hominem</w><w>sed</w><w>per</w>
+<lb xml:id="P111C1L3-AMst" n="3"/><w>iesum</w><w>christum</w><w>et</w><w>deum</w><w>patrem</w><w>qui</w><w>suscitauit</w><w>eum</w><w>a</w><w>mortuis</w></ab><ab n="B09K1V2"><w>et</w>
+<lb xml:id="P111C1L4-AMst" n="4"/><w>qui</w><w>mecum</w><w>sunt</w><app><rdg type="editorial" hand="ed"><w>omnes</w></rdg><rdg type="variant" hand="var"/></app><w>fratres</w><app><rdg type="editorial" hand="ed"><w>ecclesiae</w></rdg><rdg type="variant" hand="var"><w>ecclesiis</w></rdg></app><w>galatiae</w><pc>.</pc></ab></div></div></body>
+  </text>
+</TEI>

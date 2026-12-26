@@ -991,10 +991,20 @@ reader-side twin of §9 and adds no engine of its own.
   current state in its `_meta`, and the page shows a line when the two
   differ (a sync or rebuild under a running server). `/api/about` also
   compares the running `Nabu::VERSION` with the version file on disk.
+- **The read screen reads what the tools return.** It asks nabu_show for a
+  passage with `context` (allowed on `/api/show` beside urn, parallel,
+  parallel_lang and max_passages) and draws the tool's `window`: the asked
+  line marked among the lines around it, with "Earlier lines" / "Later
+  lines" asking again around the first or last line shown. The citation is
+  the tool's `citation` — the text `nabu cite` prints, one renderer
+  (`Query::CiteFormat.text`) — with a copy button; the page builds none of
+  its own. A document's own page upstream shows where the tool returns
+  `document_url` (`config/document_addresses.yml` names the metadata field
+  per source; never a pattern). Search cards show each hit's `date` (the
+  document's primary dated row, one read per page). `test/ui/page_keys_test.rb`
+  pins each key on both sides: in a real tool answer and in `app.js`.
 - **Not yet.** No setup screens (choosing, fetching, progress): they write
-  to the library and get their own design. The read screen's "document
-  around it" lists the document's first lines; a passage-centred window
-  needs a context argument in the tool layer.
+  to the library and get their own design.
 
 ## 10. The alignment hub — one work across sources (P11-3)
 
@@ -1323,7 +1333,8 @@ folds the anchor's copies onto one "also held in" line and each hit's copies
 under it; `search --by-work` / `nabu_search by_work` fold the same way.
 `Query::Precedence` holds the one ordering rule, with its reasoning: a text
 cannot quote what was written after it, so in `parallels` the hits composed
-before the anchor lead, and in a search of two or more plain words the
+before the anchor lead, and in a search of two or more plain words —
+quoted as a phrase or not, the quotes only binding the words — the
 earliest-composed holder of the phrase leads (composition date — else
 artifact, else silver — never an edition year; an undated document takes
 its registry work's composition date). Both are read-time, query-layer only:
@@ -4021,6 +4032,16 @@ the one-id `fetch_one` contract does not model. Since then:
   less is kept, and the next ask — in any lane, the quota being the
   API's — halts without a request. The lanes share the top-level
   `last_slice` (the last lane to slice writes it).
+- ebl — the `BATCH_CRAWL` lane, `.ebl-batches-crawl.json`: the refresh of
+  a source held from a frozen snapshot. One id per API batch (the eBL
+  retrieve-all `skip`, 1000 fragments an answer, minutes per answer),
+  the census the first batch's `totalCount` (the crawl-list hook fetches
+  that batch), each answer kept byte-verbatim under `refresh/batches/`.
+  It declares its answer time (`answer_seconds`), arms the outage
+  breaker on timeouts (a gateway dropping a slow answer reads as one),
+  and loads only at its end (`periodic_load: nil`). Discovery reads the
+  snapshot and the held batches together, a batch's copy of a fragment
+  winning, so a partial read refreshes and never drops.
 
 Off the rail, by shape rather than by queue:
 
@@ -4096,13 +4117,22 @@ migrations above are their first riders):
   suite's UNSERVED LAW (`test/support/paced_crawl_unserved_law.rb`; a
   lane outside the full suite runs it over its real engine through
   `PacedCrawlUnservedWiring`).
+- **Declared answer time.** `Spec#answer_seconds` — the measured time one
+  item takes upstream to answer, beside the delay between requests (0 for
+  a page that answers at once). A lane of slow batches declares it: the
+  price of a read never sliced (`nabu runs price crawl`) is items × (delay
+  + answer) instead of items × delay, and the run card's heartbeat
+  interval is at least delay + answer, so one slow answer never reads as
+  a stall. Once a slice is on record its own measured pace prices instead.
 - **The wider sample.** Before a long read is asked, `PacedCrawl::Sample`
   asks every 20th listed id not yet held (at most 40, the stride widened
   to spread them over the list) through each lane's real `fetch_one` at
   its delay (`Engine#ask_one`: retried as a slice retries, ledgered
   nowhere), parses every body it stored through the adapter, and reports
   each stop on one line (an id not served, a lane verdict, a ParseError);
-  a refusal ends it. A served body stays held. A loop crawl start priced
+  a refusal ends it. A served body stays held. A list not yet held is
+  fetched first through the crawl-list hook, as a crawl start fetches it,
+  and that request's body is parsed with the rest. A loop crawl start priced
   over the ask line takes it before it files the request, and the line
   rides the card (`sample`, rendered `Sample before the read`);
   `rake "trickle:sample[SLUG]"` takes it alone.

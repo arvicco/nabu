@@ -259,6 +259,26 @@ class WiktextractTest < Minitest::Test
     end
   end
 
+  # New family codes (a code added to FAMILY_CODES after the last pass)
+  # ride the first on-demand pass a shelf asks for, so a wave of new
+  # shelves costs one pass over the dump, not one per shelf.
+  def test_an_on_demand_pass_also_cuts_the_family_codes_not_yet_held
+    with_canonical do |_canonical, dir|
+      fetch_dump(dir)
+      manifest_path = File.join(dir, "split", "manifest.json")
+      manifest = JSON.parse(File.read(manifest_path))
+      manifest["codes"].delete("akk")
+      manifest["codes"].delete("arc")
+      File.write(manifest_path, JSON.generate(manifest))
+      File.delete(File.join(dir, "split", "arc.jsonl"))
+      Nabu::Adapters::Wiktextract.ensure_split!(dir, codes: %w[akk])
+      codes = JSON.parse(File.read(manifest_path))["codes"]
+      assert_includes codes.keys, "arc", "a family code not held is cut in the same pass"
+      assert_equal 5, codes.dig("arc", "records")
+      assert File.file?(File.join(dir, "split", "arc.jsonl"))
+    end
+  end
+
   def test_a_shelf_without_the_dump_names_the_module_to_sync
     Dir.mktmpdir do |canonical|
       error = assert_raises(Nabu::FetchError) do

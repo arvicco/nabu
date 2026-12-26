@@ -1,6 +1,6 @@
 # igntp fixtures
 
-Real IGNTP transcriptions of Greek manuscripts of Ephesians, cut from the
+Real IGNTP transcriptions of Greek NT manuscripts. Ephesians (`eph/`), cut from the
 deposit zip of University of Birmingham eData record 1109 ("Transcriptions
 of Greek manuscripts of the Epistle to the Ephesians", H. A. G. Houghton,
 A. Myshrall, C. J. Smith, 2024-05-16, doi:10.25500/edata.bham.00001109),
@@ -76,6 +76,54 @@ divs left empty removed. Kept content is byte-faithful but re-serialized
 
 - `NT_GRC_1837_Eph.xml` — TRIMMED to 1:1–2: 1837 (Grottaferrata, A. β. 3),
   the CC BY-NC-SA header.
+
+## Galatians, Romans, GA 655 (`gal/`, `rom/`, `mark/`; retrieved 2026-12-26)
+
+Three more eData records of the same project and encoding, each page
+reading "Licence: Creative Commons: Attribution 4.0" on every file:
+
+- record 1107, "Transcriptions of Greek manuscripts of the Epistle to the
+  Galatians" (Houghton, Myshrall, Smith, Kevern, 2024-05-13,
+  doi:10.25500/edata.bham.00001107) — ONE GET of
+  `https://edata.bham.ac.uk/1107/7/Galatians-transcriptions.zip`
+  (34,820,922 B, md5 `3b60bcf67b3d86a37375fa83bec52792` = the record's,
+  sha256 `0936872604212a85339cf3025c94e16e026f4b9e192b985b55d591a0fdda699e`);
+- record 1111, "… of the Epistle to the Romans" (2024-05-17,
+  doi:10.25500/edata.bham.00001111) — ONE GET of
+  `https://edata.bham.ac.uk/1111/5/Romans-transcriptions.zip`
+  (68,958,953 B, md5 `77803418a96458ef320ea699e990545b` = the record's,
+  sha256 `0ad29f5a4c09be3da4bbc4e3400441aa949c3ef653dca2364bcaec0ad12a43a5`);
+- record 1367, "Transcriptions of Gregory-Aland 655 (Staatsbibliothek zu
+  Berlin, Graec. 4º 39)" (G. Oberholzer, 2025-09-26,
+  doi:10.25500/edata.bham.00001367) — the four TEI files, one GET each.
+
+Grains, beside the Ephesians table above: each zip holds
+`ecm_<letter>/NT_GRC_<GA>_<Book>.xml` (taken), the base text (skipped by
+rule — the Ephesians specimen stands for the rule), `.git/`, `.DS_Store`,
+`.gitignore`, `__MACOSX/` (never unpacked); each record also serves the
+files one by one (subsumed) and a synopsis XML/HTML (derived). Record
+1367 serves four TEI files (taken, one document each) and
+`GA655-PDF-transcriptions.zip` (the same text as PDF — not taken).
+
+Reconciliation: Galatians — described "226 manuscripts", 226 manuscript
+files listed of which GA 33 twice (files 49 and 50), 225 distinct; the zip
+holds those + GA 177 and GA 2892 (not listed one by one) + the base text =
+228 members → 227 accepted (191 attribution + 36 nc) + 1 skipped. Romans —
+166 described and listed; zip 167 = 166 accepted (157 + 9 nc) + 1 skipped.
+GA 655 — 4 files, 4 accepted (nc headers).
+
+- `gal/NT_GRC_0174_Gal.xml` — WHOLE: 0174, a majuscule fragment, Gal
+  2:5–6, location unknown.
+- `gal/NT_GRC_1523S2_Gal.xml` — WHOLE: the second supplement a later hand
+  wrote into GA 1523 (Gal 6:16–18 and the subscriptio) — `S2`, numbered.
+- `gal/NT_GRC_51_Gal.xml` — TRIMMED to the inscriptio and 1:1–2: GA 51
+  (Oxford, Laud. Gr. 31), a CC BY-NC-SA header, kept under its terms.
+- `rom/NT_GRC_P113_Rom.xml` — WHOLE: P113 (P. Oxy. 4497), an INTF file.
+- `rom/NT_GRC_1_Rom.xml` — TRIMMED to 1:1–2: GA 1 (Basel, AN IV 2), a
+  CC BY-NC-SA header, kept under its terms.
+- `mark/NT_GRC_655_Mark.xml` — TRIMMED to the inscriptio and 1:1–2: GA 655,
+  whose title names "GA655" with no key; the Liste number (30655) is an
+  `altIdentifier type="Liste"`; a CC BY-NC-SA header, kept under its terms.
 
 ## Restricted specimen (`local/fixtures/igntp/eph/`, gitignored)
 

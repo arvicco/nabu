@@ -61,7 +61,7 @@ module Nabu
       # to its tool — the reader's filters, never include_restricted.
       ENDPOINTS = {
         "search" => ["nabu_search", %w[query lemma lang source from to century limit]],
-        "show" => ["nabu_show", %w[urn parallel parallel_lang max_passages]],
+        "show" => ["nabu_show", %w[urn parallel parallel_lang max_passages context]],
         "define" => ["nabu_define", %w[lemma lang limit]],
         "char" => ["nabu_char", %w[query]]
       }.freeze

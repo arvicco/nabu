@@ -336,8 +336,8 @@ class AlignmentRegistryTest < Minitest::Test
     cntr = witnesses.drop(21).first(189)
     assert_equal(["Biblia Medieval "] * 2, witnesses.drop(21 + 189).first(2).map { |w| w.label[0, 16] },
                  "the medieval Castilian manuscripts follow the CNTR layer")
-    assert(witnesses.drop(21 + 189 + 2).all? { |w| w.label.start_with?("IGNTP Eph ") },
-           "the IGNTP Ephesians layer closes the work")
+    assert(witnesses.drop(21 + 189 + 2).all? { |w| w.label.start_with?("IGNTP ", "COMPAUL ") },
+           "the eData deposit layers (IGNTP Greek and Coptic, COMPAUL Latin) close the work")
     assert(cntr.all? { |w| w.document_urn.start_with?("urn:nabu:cntr:") && w.extractor == "proiel-citation" })
     assert_equal ["CNTR P1", "urn:nabu:cntr:p1"], [cntr.first.label, cntr.first.document_urn]
     assert_equal "urn:nabu:cntr:p52", cntr.find { |w| w.label == "CNTR P52" }.document_urn
@@ -359,6 +359,46 @@ class AlignmentRegistryTest < Minitest::Test
     assert_equal %w[0320 1 33 665 1240 1837],
                  igntp.map { |w| w.label.delete_prefix("IGNTP Eph ") } & %w[1 33 665 0320 1240 1837],
                  "the six CC BY-NC-SA manuscripts are witnesses too, in Liste order"
+  end
+
+  # The IGNTP Galatians (227 — the zip's, GA 177 and 2892 among them),
+  # Romans (166) and GA 655 (one witness per gospel) layers.
+  def test_shipped_nt_work_carries_the_igntp_galatians_romans_and_ga655_witnesses
+    path = File.join(Nabu::Config::PROJECT_ROOT, "config", "alignments.yml")
+    witnesses = Nabu::AlignmentRegistry.load(path).work("nt").witnesses
+    gal = witnesses.select { |w| w.label.start_with?("IGNTP Gal ") }
+    rom = witnesses.select { |w| w.label.start_with?("IGNTP Rom ") }
+    assert_equal [227, 166], [gal.size, rom.size]
+    assert(gal.all? { |w| w.document_urn.start_with?("urn:nabu:igntp:gal:") && w.extractor == "proiel-citation" })
+    assert_equal %w[urn:nabu:igntp:gal:p46 urn:nabu:igntp:rom:p10], [gal.first.document_urn, rom.first.document_urn]
+    assert_equal %w[1523 1523S1 1523S2],
+                 gal.map { |w| w.label.delete_prefix("IGNTP Gal ") }.grep(/\A1523/), "a supplement after its manuscript"
+    gospels = %w[Matt Mark Luke John].map { |book| "IGNTP #{book} 655" }
+    assert_equal %w[urn:nabu:igntp:matt:655 urn:nabu:igntp:mark:655 urn:nabu:igntp:luke:655 urn:nabu:igntp:john:655],
+                 witnesses.select { |w| gospels.include?(w.label) }.map(&:document_urn)
+  end
+
+  # The COMPAUL Old Latin layer: 112 witnesses of four letters (1
+  # Corinthians' malformed VL 77 left out), manuscripts first by VL number.
+  def test_shipped_nt_work_carries_the_compaul_old_latin_witnesses
+    path = File.join(Nabu::Config::PROJECT_ROOT, "config", "alignments.yml")
+    compaul = Nabu::AlignmentRegistry.load(path).work("nt").witnesses.select { |w| w.label.start_with?("COMPAUL ") }
+    assert_equal 112, compaul.size
+    assert(compaul.all? { |w| w.document_urn.start_with?("urn:nabu:compaul:") && w.extractor == "proiel-citation" })
+    assert_equal ["COMPAUL Rom VL 31", "urn:nabu:compaul:rom:vl31"], [compaul.first.label, compaul.first.document_urn]
+    refute(compaul.any? { |w| w.document_urn == "urn:nabu:compaul:1cor:vl77" })
+    assert_equal "urn:nabu:compaul:gal:amst", compaul.find { |w| w.label == "COMPAUL Gal AMst" }.document_urn
+  end
+
+  # The Coptic layer: 149 Sahidic John manuscripts (sa296's file, with a
+  # copied header, left out) and 53 Pauline manuscript × book witnesses.
+  def test_shipped_nt_work_carries_the_coptic_witnesses
+    path = File.join(Nabu::Config::PROJECT_ROOT, "config", "alignments.yml")
+    coptic = Nabu::AlignmentRegistry.load(path).work("nt").witnesses.select { |w| w.label.start_with?("IGNTP Coptic ") }
+    assert_equal [202, 149], [coptic.size, coptic.count { |w| w.label.start_with?("IGNTP Coptic John ") }]
+    assert(coptic.all? { |w| w.document_urn.start_with?("urn:nabu:igntp-coptic:") && w.extractor == "proiel-citation" })
+    assert_equal "urn:nabu:igntp-coptic:gal:ly3", coptic.find { |w| w.label == "IGNTP Coptic Gal ly 3" }.document_urn
+    refute(coptic.any? { |w| w.document_urn == "urn:nabu:igntp-coptic:john:sa296" })
   end
 
   def test_shipped_registry_loads_the_ot_work

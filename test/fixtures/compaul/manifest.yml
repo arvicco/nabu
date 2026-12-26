@@ -1,0 +1,38 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Every file was cut from its letter's deposit zip; each record also serves
+# the files one by one, which is the url given here. Some trims are
+# whole: false, so the sentinel checks url liveness only for those.
+source: compaul
+adapter_test: null
+retrieved: 2026-12-26
+files:
+  - path: gal/09_VL84.xml
+    url: https://edata.bham.ac.uk/212/4/09_VL84.xml
+    whole: true
+    trim: none (the zip member; byte-identical)
+  - path: gal/09_VL75.xml
+    url: https://edata.bham.ac.uk/212/5/09_VL75.xml
+    whole: false
+    trim: the ab B09K1V1 kept; its opening pb/cb restored
+  - path: gal/09_AMst.xml
+    url: https://edata.bham.ac.uk/212/25/09_AMst.xml
+    whole: false
+    trim: the incipit div's ab and the abs B09K1V1, B09K1V2 kept; their opening pb/cb restored
+  - path: gal/09_basetext.xml
+    url: https://edata.bham.ac.uk/212/15/09_basetext.xml
+    whole: false
+    trim: the abs B09K1V1, B09K1V2 kept (the rejected grain's specimen)
+  - path: rom/06_VL271.xml
+    url: https://edata.bham.ac.uk/209/31/06_VL271.xml
+    whole: true
+    trim: none (the zip member; byte-identical)
+  - path: 1cor/07_VL73.xml
+    url: https://edata.bham.ac.uk/210/28/07_VL73.xml
+    whole: true
+    trim: none (the zip member; byte-identical)
+  - path: 2cor/08_VL31.xml
+    url: https://edata.bham.ac.uk/211/27/08_VL31.xml
+    whole: true
+    trim: none (the zip member; byte-identical)

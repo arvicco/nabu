@@ -386,6 +386,20 @@ rules:
       "Lycopolitan": "cop/lyc"
       "Middle Egyptian": "cop/oxy"
 
+  # ── igntp-coptic: the IGNTP / Göttingen manuscript sigla name the dialect
+  # (the "sa" and "ly" prefixes of the Coptic NT manuscript list — sa 58,
+  # sa 16L, ly 3); the adapter surfaces it as the `dialect` facet. The
+  # Pauline file of ly 3 confirms it in its own text language (cop-ly).
+  # Census 2026-12-26 (dry parse): Sahidic 201 documents, Lycopolitan 1.
+  - id: igntp-coptic-dialect
+    tier: certain
+    sources: [igntp-coptic]
+    code: cop
+    facet: dialect
+    map:
+      "Sahidic": "cop/sah"
+      "Lycopolitan": "cop/lyc"
+
   # ── Owner-ruled 2026-08-09 + P66-1: the Avestan stage split. The adapter
   # derives avestan-stage per page from its verse anchors (the Gathic
   # chapter set Y 28-41, 43-51, 53 = the Gathas + Yasna Haptaŋhāiti — the

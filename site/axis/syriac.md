@@ -9,7 +9,7 @@ description: >-
 
 The Syriac language desk: the ETCBC Peshitta and the Digital Syriac Corpus, riding beside the biblical hat by design.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: Digital Syriac Corpus (srophe, 632 TEI documents) (`syriac-corpus`) · Sedra (`sedra`) · Peshitta OT incl. deuterocanon (ETCBC, Text-Fabric tf/0.2) (`peshitta`) · Syriac HTR ground truth (`syriac-htr-gt`) · ETCBC Syriac Corpus (`etcbc-syriac`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: Digital Syriac Corpus (`syriac-corpus`) · Sedra (`sedra`) · Peshitta OT incl. deuterocanon (`peshitta`) · Syriac HTR ground truth (`syriac-htr-gt`) · ETCBC Syriac Corpus (`etcbc-syriac`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -52,10 +52,11 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these ten answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twelve answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
+| `barhebraeus` | texts | attribution | 599 docs / 16,944 passages |
 | `bl-syriac-manuscripts` | texts | attribution | 577 docs / 15,490 passages |
 | `etcbc-syriac` | texts | nc | 31 docs / 18,132 passages |
 | `etcbc-syrnt` | texts | nc | 27 docs / 7,957 passages |
@@ -64,10 +65,11 @@ A source wears every desk it serves — these ten answer this desk. Holdings are
 | `sedra` | dictionary | nc | 35,891 entries |
 | `syriac-corpus` | texts | attribution | 632 docs / 134,726 passages |
 | `syriac-htr-gt` | texts | attribution | 273 docs / 20,706 passages |
+| `syriac-verbs` | dictionary | attribution | 467 entries |
 | `syriaca` | feature module | attribution | Syriac authority records — places, persons and works |
 | `wiktionary-syc` | dictionary | attribution | 3,911 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `syc` 49,604 · `gez` 6,945 · `ara-Syrc` 2,598 · `ara` 797 · `amh` 343 · `ota-Syrc` 6 · `ota` 4 · `tr-Syrc` 2.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `syc` 50,670 · `gez` 6,945 · `ara-Syrc` 2,598 · `ara` 797 · `amh` 343 · `ota-Syrc` 6 · `ota` 4 · `tr-Syrc` 2.
 
 ## Terminal setup
 

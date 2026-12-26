@@ -9,7 +9,7 @@ description: >-
 
 The Hittite desk: TLHdig's tablet corpus (dual-tagged cuneiform by ruling — its lines also carry Akkadian, Sumerian, Luwian, Hattic, Hurrian), the glossed Hittite texts, the UD Hittite treebank, and ACLT's Hieroglyphic Luwian inscriptions.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: TLHdig (`tlhdig`) · Glossed Hittite Texts with German Translation (Zenodo) (`hittite-glossed`) · ACLT (`aclt`) · Wiktionary Hittite (`wiktionary-hit`) · Wiktionary Luwian (`wiktionary-xlu`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: TLHdig (`tlhdig`) · Glossed Hittite Texts with German Translation (`hittite-glossed`) · ACLT (`aclt`) · Wiktionary Hittite (`wiktionary-hit`) · Wiktionary Luwian (`wiktionary-xlu`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 

@@ -267,6 +267,15 @@ ePSD2 glossary of Emesal, the women's and lamentation-priests' register
 of Sumerian (`epsd2/emesal`). Many of the same tablets are CDLI records
 too; the Oracc copy is the lemmatized one.
 
+**Small corpora.** Nine more CC0 projects bring the shelf to 144: the
+Sumerian inscriptions and school texts of the Kassite kings (`ckst`);
+the colophons of Ashurbanipal's library (`asbp/rlasb`); the glass-making
+recipes of Assur and Nineveh (`glass`); the Standard Babylonian Etana
+(`cams/etana`); the Akkadian Prayer Miscellany (`caspo/akkpm`); Old
+Babylonian Sumerian literary tablets edited in Iraq 85 (`iraq/iraq85`);
+manuscripts of the extispicy series Barûtu (`cams/barutu`); the Seleucid
+kings' building inscriptions (`cams/selbi`); and one royal epic (`nere`).
+
 **Research uses:** Assyriology proper (ration lists, year-names, royal
 titulary, the full SAA state correspondence readable in facing English);
 gold-lemmatized
@@ -2492,7 +2501,12 @@ dictionary (1875, searchable Cyrillic transcription) through
 Kowalewski's three-volume Mongolian dictionary to Pozdneev's Kalmyk
 dictionary and Jülg's Siddhi-Kür — scanned pages with declared-OCR
 honesty, each volume claiming its prose language and naming the
-language it presents.
+language it presents. **`zkt-wikisource`** — the library's first
+Khitan: the eight small-script inscriptions keyed on multilingual
+Wikisource — four Liao epitaphs of 1091–1101, the Kaesŏng mirror, two
+ink inscriptions in the White Pagoda at Hohhot and the bilingual
+Langjun stele of 1134 with its Chinese text — one passage per
+inscribed column, the script undeciphered and kept as glyphs (CC BY-SA).
 
 ## 8bi. The P165 arrivals — the mass-digitization wave, first leg
 
@@ -2853,7 +2867,7 @@ nomina sacra contracted, lacunae marked, every hand of correction
 kept. All 189 join the NT alignment hub beside the held editions.
 CC BY-SA 4.0; credit Alan Bunning and the CNTR.
 
-**`igntp`** — **163 manuscripts / 22,820 verse passages**: the
+**`igntp`** — the
 International Greek New Testament Project's transcriptions of every
 Greek manuscript of the Epistle to the Ephesians, made for the
 *Editio Critica Maior* (2017–2022) and deposited at the University of
@@ -2867,7 +2881,22 @@ wrote it, in unaccented Greek with the sacred names contracted, the
 correctors' changes, damaged letters and marginal notes beside it.
 CC BY 4.0, credit the IGNTP and the transcribers each file names; six
 transcriptions (GA 1, 33, 665, 0320, 1240, 1837) carry CC BY-NC-SA in
-their own headers and are held on those terms.
+their own headers and are held on those terms. The same project's transcriptions of Galatians (227
+manuscripts), Romans (166) and the four Gospels of GA 655 stand beside
+them: 560 manuscripts and 115,710 verse passages in all; a transcription
+whose own header says CC BY-NC-SA is held on those terms.
+
+**`compaul`** — the Old Latin text of Romans, 1–2 Corinthians and
+Galatians in 23 Vetus Latina manuscripts (Gigas, Claromontanus,
+Boernerianus, the Book of Armagh, the Bobbio Bible, lectionaries) and as
+read by Ambrosiaster, Augustine, Jerome, Pelagius and Marius Victorinus:
+112 witnesses, 19,208 verse passages, transcribed by the COMPAUL project
+(Birmingham, 2011–16). CC BY 4.0.
+
+**`igntp-coptic`** — the Gospel of John in 150 Sahidic manuscripts and
+Paul in Sahidic and Lycopolitan manuscripts and lectionaries, transcribed
+for the *Editio Critica Maior*: 202 documents, 15,572 verse passages.
+CC BY 4.0; the Pauline files CC BY-SA.
 
 **`ocp`** — **144 editions / 15,202 passages**: the Online Critical
 Pseudepigrapha (Ian W. Scott, with Ken M. Penner) — the Jewish and
@@ -3474,6 +3503,13 @@ Book of Roots (2,101 roots); Levita's sixteenth-century glosses on it,
 entries); and **`ben-yehuda-dictionary`**, Ben-Yehuda's Dictionary of
 Ancient and Modern Hebrew (22,248 entries).
 
+**The Arukh.** **`arukh`** — Nathan of Rome's *Sefer he-Arukh* (1101),
+the first great dictionary of the Talmud and the Midrash, in Kohut's
+text: some 8,400 entries, the Hebrew read from the scans of Kohut's
+edition and checked against a second print, each with a close English
+translation made by a language model and reviewed by the editor, in
+the Open Seforim project. CC BY-SA 4.0.
+
 **The Classical Armenian Bible.** **`arak29-bible`** — the Bible in
 Classical Armenian in the Constantinople edition of 1895, as the Arak29
 Foundation serves it: 75 books, 35,347 verses, every word with its
@@ -3776,6 +3812,20 @@ Hokkaido and Sakhalin, grouped into cognate sets by Lee and Hasegawa
 nine of them isolates, grouped into cognate sets (Blum, Barrientos,
 Zariquiey and List). CC BY 4.0.
 
+**Reconstruction shelves from the English Wiktionary**, each a proto-language's
+reconstructed headwords with their descendant trees, cut from the same
+extraction: Proto-Norse (`wiktionary-gmq-pro`), Proto-Dravidian
+(`wiktionary-dra-pro`), Proto-Nakh (`wiktionary-cau-nkh-pro`),
+Proto-Austronesian (`wiktionary-map-pro`), Proto-Oceanic and Proto-Polynesian
+(`wiktionary-poz-oce-pro`, `wiktionary-poz-pol-pro`), Proto-Tungusic
+(`wiktionary-tuw-pro`), Proto-Mongolic (`wiktionary-xgn-pro`),
+Proto-Algonquian (`wiktionary-alg-pro`), Proto-Semitic
+(`wiktionary-sem-pro`), Proto-Berber (`wiktionary-ber-pro`),
+Proto-Kartvelian and Proto-Georgian-Zan (`wiktionary-ccs-pro`,
+`wiktionary-ccs-gzn-pro`), Proto-Albanian (`wiktionary-sqj-pro`),
+Proto-Austroasiatic and Proto-Vietic (`wiktionary-aav-pro`,
+`wiktionary-mkh-vie-pro`). CC BY-SA and GFDL.
+
 **The Wiktionary shelves of the isolates and small families**, cut from
 the English Wiktionary's extraction like their siblings: Basque and the
 reconstructed Proto-Basque (`wiktionary-eu`, `wiktionary-euq-pro`); Ainu
@@ -3807,6 +3857,20 @@ each with its contents by work, hands and scripts, dates, origin, and the
 rubrics, incipits, colophons and scribal notes Wright quoted, re-keyed;
 mostly Classical Syriac, some Garshuni. CC BY 3.0.
 
+**The Syriac verb.** **`syriac-verbs`** — Classical Syriac Verbal
+Paradigms (Sims-Williams and Karim, 2026): 467 verbs of 300 roots in the
+six common binyanim, each inflected through the 61 cells of the
+paradigm, held as one entry per verb with its forms in Thackston's
+transcription and in IPA. CC BY-SA 4.0.
+
+**Barhebraeus.** **`barhebraeus`** — the *Chronography* of Gregory
+Barhebraeus (1226–1286), the great secular Syriac history from the
+Creation to the Mongol age, in the Syriac text of Bedjan's edition
+(1890), 599 pages read by OCR in the Open Seforim project. Uncorrected
+machine reading: the project measured 95% of words right on its check
+page and notes the first letter of a printed line is sometimes lost.
+CC BY-SA 4.0.
+
 **Cornish.** **`kw-wikisource`** — the traditional literature of
 Cornwall in its own language, from the Old Cornish *Vocabularium
 Cornicum* through the Middle Cornish *Ordinalia*, *Beunans Meriasek*,
@@ -3819,7 +3883,17 @@ transcription CC BY-SA.
 1963), the standard dictionary of Shuri Okinawan, in the Institute's
 data edition of the revised ninth printing: 14,549 entries with accent
 type, part of speech, register and senses in Japanese with Okinawan
-examples. CC BY 4.0, credit NINJAL.
+examples. CC BY 4.0, credit NINJAL. **`wiktionary-ryu`** — English
+Wiktionary's Okinawan entries, some nine hundred and fifty words with
+their readings, Proto-Ryukyuan etymons and first attestations, from the
+same extraction as the other Wiktionary shelves. CC BY-SA and GFDL.
+**`omoro-soshi`** — the library's first Ryukyuan text: the *Omoro
+Sōshi*, the Ryukyu Kingdom's anthology of sacred songs, all 22 books
+(compiled 1531, 1613 and 1623, in the recopying of 1710) as keyed on
+multilingual Wikisource — 1,554 songs in the manuscript's kana, each
+with the tune it was sung to, the occasion it belongs to and a
+kanji-kana reading beside it, and the closing colophon of 1710 (CC
+BY-SA).
 
 **Two more Greek New Testaments.** **`rp-byzantine`** — the Byzantine
 text form as edited by Robinson and Pierpont (2018, with the 2023

@@ -1,0 +1,22 @@
+igntp-coptic:   # 02-sources row 794
+  adapter: Nabu::Adapters::IgntpCoptic
+  adopted: "2026-12-26"
+  axes: [biblical]
+  wired: true   # first sync pending: 46 GETs — record 1042's zip (1,440,101 B) and 45 single
+                 # TEI files of records 1271–1273 (about 2.5 MB), a minute or two. Expect 202
+                 # documents / 15,572 passages / 22 skipped by rule (Galatians/Ephesians of
+                 # the whole-manuscript files, served by their per-book files) / 0
+                 # unrecognized / 1 errored (John's 04_sa296.xml, whose header is a copy of
+                 # sa294's). Show urn:nabu:igntp-coptic:gal:ly3:gal.5.12, probe nabu search
+                 # with a word of it --source igntp-coptic; then flip
+  sync_policy: manual   # fixed DOI'd deposits, each sha256-pinned; a held deposit is reused
+  # Coptic New Testament manuscripts for the Editio Critica Maior, deposited
+  # at University of Birmingham eData: the Gospel of John in 150 Sahidic
+  # manuscripts (H. Förster and colleagues, Vienna; record 1042) and the
+  # Pauline letters in Sahidic and Lycopolitan manuscripts and lectionaries
+  # (the AHRC-DFG project The Earliest Translations of the Pauline Epistles;
+  # records 1271 Galatians, 1272 Ephesians, 1273 thirteen whole
+  # manuscripts). One TEI file per manuscript (and book) in the ntvmr-tei
+  # family. Document = manuscript × book (urn:nabu:igntp-coptic:john:sa58),
+  # passage = verse. License CC BY 4.0 on every record (the Pauline headers
+  # CC BY-SA 4.0) → attribution. Every witness joins the nt alignment hub.

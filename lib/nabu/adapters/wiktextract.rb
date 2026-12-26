@@ -82,15 +82,18 @@ module Nabu
       # splits them all; a code missing here still works — the shelf's
       # fetch splits it on demand (Wiktextract.ensure_split!).
       FAMILY_CODES = %w[
-        ain akk ang ar arc arn axm bnt-pro bo br bsk ca cel-bry-pro cel-pro chg ckt cu cy dum dv enm
-        et ett eu euq-pro fa frm fro ga gd gem-pro gez gmh gmq-osw gmw-pro gmy goh got grc gv hai
-        hit hu iir-pro ine-bsl-pro ine-pro ira-pro itc-pro itl izh jpx-pro jpx-ryu-pro ket kho kn ko
-        koi kpv krl kw la lud mdf mga mhr ml mnc mns-cen mns-nor mrj myv myz nci nio niv non oc odt
-        ofs oge ojp okm okz olo orv os osp osx ota otk oui pa peo phn pi pox poz-pro pra pro
-        qfa-yen-pro sa sco se sga sh si sit-pro sjd sje sju sla-pro sma smi-pro smj smn sms sog sux
-        syc syd-pro ta te tpw trk-oat trk-pro txb tyz udm urj-fin-pro urj-prm-pro urj-pro vep vi vot
-        vro wlm xbc xcl xlc xlu xng xpm xpr xpu xsa xto xum ykg yrk-tun yux za zh zko zle-ort
-        zlw-ocs zlw-opl zlw-osk zlw-slv
+        aav-pro ain akk alg-pro ang ar arc arn ath-pro axm ber-pro bnt-pro bnt-sab-pro bo br bsk ca
+        cau-nkh-pro ccs-gzn-pro ccs-pro cel-bry-pro cel-pro chg ckt cu cy dra-pro dum dv enm et ett
+        eu euq-pro fa frm fro ga gd gem-pro gez gmh gmq-osw gmq-pro gmw-pro gmy goh got grc grk-pro
+        gv hai hit hu iir-pro ine-bsl-pro ine-pro ine-toc-pro ira-pro itc-pro itl izh jpx-pro
+        jpx-ryu-pro kca-pro ket kho kn ko koi kpv krl kw la lud map-pro mdf mga mhr mkh-vie-pro ml
+        mnc mns-cen mns-nor mrj myv myz nai-mus-pro nci nio niv non oc odt ofs oge ojp okm okz olo
+        omq-mxt-pro orv os osp osx ota otk oui pa peo phn pi pox poz-mly-pro poz-oce-pro poz-pol-pro
+        poz-pro pra pro qfa-yen-pro ryu sa sco se sem-pro sga sh si sit-bdi-pro sit-nas-pro sit-pro
+        sjd sje sju sla-pro sma smi-pro smj smn sms sog sqj-pro sux syc syd-pro ta tai-pro te tpw
+        trk-oat trk-pro tup-gua-pro tuw-pro txb tyz udm urj-fin-pro urj-prm-pro urj-pro vep vi vot
+        vro wlm xbc xcl xgn-pro xlc xlu xng xpm xpr xpu xsa xto xum ykg yrk-tun yux za zh zko
+        zle-ort zlw-ocs zlw-opl zlw-osk zlw-slv
       ].freeze
 
       LICENSE = "CC-BY-SA + GFDL (verbatim kaikki.org/dictionary/: \"This data is made available " \
@@ -140,7 +143,8 @@ module Nabu
 
         # The split files for +codes+ cut from the dump held in +dir+,
         # as { code => SplitFile }. Fresh splits are reused; a missing code
-        # is split on demand, and when the dump changed since the last
+        # is split on demand (with every FAMILY_CODES member not yet held,
+        # in the same pass), and when the dump changed since the last
         # pass every split code (and +codes+) is re-cut in ONE pass. One
         # pass at a time (an flock on the split dir: a second shelf waits,
         # then finds its file cut). A code no record carries splits to an
@@ -163,7 +167,9 @@ module Nabu
           held = fresh ? record.fetch("codes", {}).select { |code, _| File.file?(split_path(split_dir, code)) } : {}
           missing = codes - held.keys
           unless missing.empty?
-            run = fresh ? missing : (record.fetch("codes", {}).keys | codes)
+            # A pass costs the whole dump whatever it cuts, so the family
+            # codes not yet held ride it: a wave of new shelves is one pass.
+            run = fresh ? (missing | (FAMILY_CODES - held.keys)) : (record.fetch("codes", {}).keys | codes)
             cut = Split.new(dump_path: dump_path, out_dir: split_dir, codes: run, progress: progress).run!
             held = held.merge(cut)
             write_manifest(split_dir, "dump_sha256" => dump["sha256"], "dump_last_modified" => dump["last_modified"],

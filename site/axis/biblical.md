@@ -9,7 +9,7 @@ description: >-
 
 The cross-language scripture hat: the Masoretic shelves and the Scrolls, the Greek NT, Vulgate and WEB, Peshitta and the Syriac corpus, Coptic Scriptorium, the Targums, and the OSHB-BHSA bridging module. The hebrew and syriac language desks coexist with this hat by design.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: Sefaria (`sefaria`) · Biblia Medieval (`biblia-medieval`) · Digital Syriac Corpus (srophe, 632 TEI documents) (`syriac-corpus`) · typikon.info Bible layer (`typikon-bible`) · Coptic Scriptorium corpora (release v6.3.1) (`coptic-scriptorium`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: Sefaria (`sefaria`) · Biblia Medieval (`biblia-medieval`) · Digital Syriac Corpus (`syriac-corpus`) · IGNTP (`igntp`) · typikon.info Bible layer (`typikon-bible`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -62,7 +62,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 48 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 50 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -75,6 +75,7 @@ A source wears every desk it serves — these 48 answer this desk. Holdings are 
 | `biblia-medieval` | texts | attribution | 456 docs / 215,662 passages |
 | `bridging` | crosswalk module | attribution | verse crosswalk between the OSHB and BHSA Hebrew Bibles |
 | `cntr` | texts | attribution | 189 docs / 42,228 passages |
+| `compaul` | texts | attribution | 112 docs / 19,208 passages |
 | `coptic-scriptorium` | texts | nc | 502 docs / 74,778 passages |
 | `dss` | texts | nc | 1,001 docs / 52,895 passages |
 | `dtucph-sp` | texts | nc | 5 docs / 5,841 passages |
@@ -88,7 +89,8 @@ A source wears every desk it serves — these 48 answer this desk. Holdings are 
 | `extrabiblical` | texts | nc | 13 docs / 1,800 passages |
 | `hebrew-lexicon` | dictionary | attribution | 21,144 entries |
 | `hexapla` | texts | nc | 19 docs / 16,302 passages |
-| `igntp` | texts | attribution | 163 docs / 22,820 passages |
+| `igntp` | texts | attribution | 560 docs / 115,710 passages |
+| `igntp-coptic` | texts | attribution | 202 docs / 15,572 passages |
 | `levita-animadversions` | dictionary | open | 501 entries |
 | `macula-greek` | texts | attribution | 27 docs / 7,939 passages |
 | `mam` | texts | attribution | 39 docs / 23,211 passages |
@@ -115,7 +117,7 @@ A source wears every desk it serves — these 48 answer this desk. Holdings are 
 | `vulgate` | texts | open | 73 docs / 35,809 passages |
 | `wulfila` | texts | nc | 21 docs / 4,340 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `hbo` 56,151 · `grc` 17,582 · `gez` 3,975 · `arc` 1,279 · `eng` 1,142 · `syc` 1,033 · `cop` 561 · `osp` 456 · `chu` 153 · `lat` 110 … and 14 more (`nabu axis biblical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `hbo` 56,151 · `grc` 17,979 · `gez` 3,975 · `arc` 1,279 · `eng` 1,142 · `syc` 1,033 · `cop` 763 · `osp` 456 · `lat` 222 · `chu` 153 … and 14 more (`nabu axis biblical` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 … and 35 more (`nabu axis biblical` lists all).
 

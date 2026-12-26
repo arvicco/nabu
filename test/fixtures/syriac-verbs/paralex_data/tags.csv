@@ -1,0 +1,6 @@
+tag_id,tag_column_name,comment
+phonetic form,analysis_tag,Phonetic (surface) form
+phonological form,analysis_tag,"Phonological form, in which phonetically predictable variation has been removed."
+morphological form,analysis_tag,"Morphological form, in which variation that is predictable from a combination of phonetic and morphological information has been removed."
+abstract form,analysis_tag,Abstract form in which variation introduced by diachronic processes that are no longer synchronically active (i.e. their exceptions cannot be predicted from any combination of phonetic and morphological information) has been removed. NB this is *not* intended to be a reconstruction; see readme document for further details.
+alternative form,overabundance_tag,Overabundant variant forms

@@ -1,0 +1,15 @@
+zkt-wikisource:   # 02-sources row 787
+  adapter: Nabu::Adapters::ZktWikisource
+  adopted: "2026-12-26"
+  axes: [mongolic]
+  wired: true  # flip after the first real sync is verified
+  sync_policy: manual
+  # The Khitan small-script inscriptions on Multilingual Wikisource
+  # (Category:Khitan small script), census 2026-12-26 read first-hand on
+  # the API: 8 members, all main-namespace inscription pages, all ADMITTED
+  # (four Liao epitaphs 1091–1101, the Kaesŏng mirror, two White Pagoda
+  # ink inscriptions, the bilingual Langjun stele of 1134); no rule skips.
+  # Hand-keyed wikitext, no rendering fetched. Inscriptions PD; layer
+  # CC BY-SA → attribution.
+  # EXPECTED FIRST SYNC (parsed through the adapter over the census pages,
+  # 2026-12-26): 8 docs / 149 passages (zkt 145 · lzh 4); 0 skipped by rule.

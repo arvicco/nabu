@@ -1,0 +1,18 @@
+wiktionary-poz-oce-pro:   # 02-sources row 768
+  adapter: Nabu::Adapters::WiktionaryPozOcePro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, pacific]
+  wired: true   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 275 entries / 3,664 reflex rows (9
+                 # etymon + 3,655 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the poz-oce-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Oceanic entries (lang_code poz-oce-pro, stored
+  # poz-oce-pro): a Proto-Oceanic reconstruction shelf: reconstructed
+  # headwords with descendant trees into Western, Central-Eastern and
+  # Admiralty Islands Oceanic. Beside it: The Lexicon of Proto Oceanic
+  # (tlopo). The WiktionaryKaikki mold on the wiktextract route (the split of
+  # the shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

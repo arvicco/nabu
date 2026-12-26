@@ -113,6 +113,15 @@ module Nabu
       answered; a root no heading carries says so. `nabu define --root
       ROOT` prints the entries. A document or range urn groups by passage.
 
+      CONTEXT (--context N): with a passage urn, appends the N lines before
+      and the N lines after it in the document's stored order, the passage
+      itself marked », and how many of the document's lines lie beyond
+      them — the document around this line, not its first lines (the
+      reader's pages and nabu_show `context` read the same window). The
+      card also names the document's own page upstream (`address:`) where
+      the catalogue holds one.
+        nabu show urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.100 --context 5
+
       SEGMENTED (--segmented): renders Tibetan-language rows (xct/bod/otb)
       with word boundaries — the stored text with a space inserted at each
       boundary (tokens verbatim, trailing tsheg kept), segmented through
@@ -150,10 +159,13 @@ module Nabu
     option :segmented, type: :boolean, default: false,
                        desc: "Render Tibetan (xct/bod/otb) passages with word boundaries " \
                              "(needs the synced nabu-data module)"
+    option :context, type: :numeric, banner: "N",
+                     desc: "With a passage urn: also list the N lines before and after it, the passage marked »"
     display_option
     def show(urn = nil)
       urn = urn.to_s.strip
       display_mode
+      check_show_context!
       if options[:tokens] && (options[:random] || options[:parallel])
         raise Thor::Error, "show: --tokens does not compose with --random/--parallel"
       end
@@ -194,6 +206,9 @@ module Nabu
                                          scan_anchors: Nabu::Query::ScanAnchors.load_default(config: config))
       result = show_query.run(urn)
       raise Thor::Error, "urn not found: #{urn}" if result.nil?
+      if options[:context] && !result.is_a?(Nabu::Query::Show::PassageResult)
+        raise Thor::Error, "show: --context lists the lines around a passage — give a passage urn"
+      end
 
       @show_upstream = show_upstream_line(config, catalog, result)
 
@@ -208,6 +223,7 @@ module Nabu
       end
 
       print_show(result, catalog: catalog)
+      print_show_context(show_query, result) if options[:context]
       say seg_note if seg_note
       print_show_tokens(result) if options[:tokens]
       print_show_entities(result) if options[:entities]
@@ -238,6 +254,42 @@ module Nabu
     WORK_HOLDINGS_SHOWN = 8
 
     no_commands do
+      # --context N: a count from 1, a urn of its own (not --random or
+      # --parallel); whether the urn is a passage is known only once it
+      # resolves (#print_show_context).
+      def check_show_context!
+        return if options[:context].nil?
+
+        if options[:random] || options[:parallel]
+          raise Thor::Error, "show: --context does not compose with --random/--parallel"
+        end
+        return if options[:context].to_i == options[:context] && options[:context].to_i.positive?
+
+        raise Thor::Error, "show: --context takes a count from 1 (lines before and after the passage)"
+      end
+
+      # The lines around the passage (Query::Show#window — nabu_show
+      # `context`'s reader): N before and N after in document order, the
+      # passage itself marked », then the counts left outside.
+      def print_show_context(query, result)
+        count = options[:context].to_i
+        window = query.window(result, before: count, after: count)
+        say "  context: #{count} line#{'s' unless count == 1} before and after " \
+            "(#{window.more_before} more before, #{window.more_after} more after)"
+        window.passages.each do |line|
+          mark = line.urn == window.anchor_urn ? "  » " : "    "
+          say "#{mark}#{context_label(result.document_urn, line.urn)}#{withdrawn_tag(line.withdrawn)}  " \
+              "#{display_text(line.text, result.language, source: result.source_slug, annotations: line.annotations)}"
+        end
+      end
+
+      # A context line's :suffix under its document (--full-urn: absolute).
+      def context_label(document_urn, urn)
+        return urn if options[:full_urn] || !urn.start_with?(document_urn)
+
+        urn.delete_prefix(document_urn)
+      end
+
       # `show --random` (P11-9): N random visible passages, each in the standard
       # passage layout — the eyeball ritual at a source flip. A urn alongside
       # --random is contradictory (it picks passages for you); an empty result
@@ -344,16 +396,27 @@ module Nabu
       # The upstream line: the source's pin(s) and retrieval date from the
       # history ledger (Query::UpstreamPins — a pin fetched before the
       # ledger dated its pins falls back to the last sync's date, labeled).
-      # Set only by `show URN`; absent pins print nothing.
-      def print_upstream
+      # Set only by `show URN`; absent pins print nothing. Then the
+      # document's own address upstream, where the catalogue holds one
+      # (Nabu::DocumentAddresses; never built from a pattern).
+      def print_upstream(result = nil)
         say "  upstream: #{@show_upstream}" if @show_upstream
+        address = result.respond_to?(:document_url) ? result.document_url : nil
+        if address.nil? && @show_pins && result.respond_to?(:canonical_path)
+          address = Nabu::DocumentAddresses.git_blob(slug: result.source_slug, canonical_path: result.canonical_path,
+                                                     pins: @show_pins)
+        end
+        say "  address: #{address}" if address
       end
 
+      # The upstream line's phrase; keeps the pins for the address line (a
+      # git checkout's file at the pin).
       def show_upstream_line(config, catalog, result)
         return nil unless result.respond_to?(:source_slug) && result.source_slug
 
         ledger = File.exist?(config.history_path) ? Nabu::Store.connect(config.history_path, readonly: true) : nil
         pins = Nabu::Query::UpstreamPins.for_catalog_source(catalog, ledger, result.source_slug)
+        @show_pins = pins
         return nil if pins.empty?
 
         Nabu::Query::UpstreamPins.phrase(pins).delete_prefix("upstream ")
@@ -423,7 +486,7 @@ module Nabu
         say "  source: #{passage.source_slug}   license: #{passage.license_class}   " \
             "sequence: #{passage.sequence}   revision: #{passage.revision}"
         print_credit(passage)
-        print_upstream
+        print_upstream(passage)
         print_lect(passage)
         print_timeline(passage.timeline)
         print_findspot(passage)
@@ -494,7 +557,7 @@ module Nabu
         print_author(document.facets)
         say "  source: #{document.source_slug}   license: #{document.license_class}   revision: #{document.revision}"
         print_credit(document)
-        print_upstream
+        print_upstream(document)
         print_timeline(document.timeline)
         print_findspot(document)
         print_artifact(document)
@@ -519,7 +582,7 @@ module Nabu
         say "#{range.urn}#{title}#{lang}#{withdrawn_tag(range.withdrawn)}#{retired_tag(range)}"
         say "  source: #{range.source_slug}   license: #{range.license_class}   revision: #{range.revision}"
         print_credit(range)
-        print_upstream
+        print_upstream(range)
         print_timeline(range.timeline)
         print_work_footer(catalog, range) if catalog
         say "  range: #{range.start_urn} … #{range.end_urn}  " \

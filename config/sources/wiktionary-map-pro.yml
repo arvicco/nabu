@@ -1,0 +1,20 @@
+wiktionary-map-pro:   # 02-sources row 762
+  adapter: Nabu::Adapters::WiktionaryMapPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, sea, pacific]
+  wired: true   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 363 entries / 2,328 reflex rows (0
+                 # etymon + 2,328 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the map-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Austronesian entries (lang_code map-pro, stored
+  # map-pro): a Proto-Austronesian reconstruction shelf: reconstructed
+  # headwords with descendant trees into Proto-Malayo-Polynesian and the
+  # Formosan languages (East Formosan, Paiwan, Northern Formosan, Puyuma).
+  # Beside it: the Austronesian Comparative Dictionary (acd) and the
+  # Proto-Malayo-Polynesian shelf (wiktionary-poz-pro). The WiktionaryKaikki
+  # mold on the wiktextract route (the split of the shared dump, no request of
+  # its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

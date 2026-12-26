@@ -926,6 +926,744 @@ nt:
     - { label: "IGNTP Eph L1440", document: "urn:nabu:igntp:eph:l1440" }
     - { label: "IGNTP Eph L2010", document: "urn:nabu:igntp:eph:l2010" }
     - { label: "IGNTP Eph L2058", document: "urn:nabu:igntp:eph:l2058" }
+    # The IGNTP transcriptions of Galatians (igntp, eData record 1107; CC BY
+    # 4.0 → attribution, 36 whose headers read CC BY-NC-SA class nc per
+    # document): one single-document witness per manuscript of the zip's 227,
+    # in Liste order (a later hand's supplement — 075S, 1523S1/S2, 1798S … —
+    # after its manuscript), cited "GAL 1.1" by each verse's tokens, a verse
+    # read again lettered ("GAL 1.1.B") so it never false-aligns. "Not synced"
+    # until the deposit's first `nabu sync igntp`.
+    - { label: "IGNTP Gal P46", document: "urn:nabu:igntp:gal:p46" }
+    - { label: "IGNTP Gal P51", document: "urn:nabu:igntp:gal:p51" }
+    - { label: "IGNTP Gal P135", document: "urn:nabu:igntp:gal:p135" }
+    - { label: "IGNTP Gal 01", document: "urn:nabu:igntp:gal:01" }
+    - { label: "IGNTP Gal 02", document: "urn:nabu:igntp:gal:02" }
+    - { label: "IGNTP Gal 03", document: "urn:nabu:igntp:gal:03" }
+    - { label: "IGNTP Gal 04", document: "urn:nabu:igntp:gal:04" }
+    - { label: "IGNTP Gal 06", document: "urn:nabu:igntp:gal:06" }
+    - { label: "IGNTP Gal 010", document: "urn:nabu:igntp:gal:010" }
+    - { label: "IGNTP Gal 012", document: "urn:nabu:igntp:gal:012" }
+    - { label: "IGNTP Gal 015", document: "urn:nabu:igntp:gal:015" }
+    - { label: "IGNTP Gal 016", document: "urn:nabu:igntp:gal:016" }
+    - { label: "IGNTP Gal 018", document: "urn:nabu:igntp:gal:018" }
+    - { label: "IGNTP Gal 020", document: "urn:nabu:igntp:gal:020" }
+    - { label: "IGNTP Gal 025", document: "urn:nabu:igntp:gal:025" }
+    - { label: "IGNTP Gal 044", document: "urn:nabu:igntp:gal:044" }
+    - { label: "IGNTP Gal 049", document: "urn:nabu:igntp:gal:049" }
+    - { label: "IGNTP Gal 056", document: "urn:nabu:igntp:gal:056" }
+    - { label: "IGNTP Gal 062", document: "urn:nabu:igntp:gal:062" }
+    - { label: "IGNTP Gal 075", document: "urn:nabu:igntp:gal:075" }
+    - { label: "IGNTP Gal 075S", document: "urn:nabu:igntp:gal:075s" }
+    - { label: "IGNTP Gal 0122", document: "urn:nabu:igntp:gal:0122" }
+    - { label: "IGNTP Gal 0142", document: "urn:nabu:igntp:gal:0142" }
+    - { label: "IGNTP Gal 0150", document: "urn:nabu:igntp:gal:0150" }
+    - { label: "IGNTP Gal 0151", document: "urn:nabu:igntp:gal:0151" }
+    - { label: "IGNTP Gal 0158", document: "urn:nabu:igntp:gal:0158" }
+    - { label: "IGNTP Gal 0174", document: "urn:nabu:igntp:gal:0174" }
+    - { label: "IGNTP Gal 0176", document: "urn:nabu:igntp:gal:0176" }
+    - { label: "IGNTP Gal 0254", document: "urn:nabu:igntp:gal:0254" }
+    - { label: "IGNTP Gal 0261", document: "urn:nabu:igntp:gal:0261" }
+    - { label: "IGNTP Gal 0278", document: "urn:nabu:igntp:gal:0278" }
+    - { label: "IGNTP Gal 0319", document: "urn:nabu:igntp:gal:0319" }
+    - { label: "IGNTP Gal 1", document: "urn:nabu:igntp:gal:1" }
+    - { label: "IGNTP Gal 5", document: "urn:nabu:igntp:gal:5" }
+    - { label: "IGNTP Gal 6", document: "urn:nabu:igntp:gal:6" }
+    - { label: "IGNTP Gal 18", document: "urn:nabu:igntp:gal:18" }
+    - { label: "IGNTP Gal 33", document: "urn:nabu:igntp:gal:33" }
+    - { label: "IGNTP Gal 35", document: "urn:nabu:igntp:gal:35" }
+    - { label: "IGNTP Gal 38", document: "urn:nabu:igntp:gal:38" }
+    - { label: "IGNTP Gal 43", document: "urn:nabu:igntp:gal:43" }
+    - { label: "IGNTP Gal 51", document: "urn:nabu:igntp:gal:51" }
+    - { label: "IGNTP Gal 61", document: "urn:nabu:igntp:gal:61" }
+    - { label: "IGNTP Gal 69", document: "urn:nabu:igntp:gal:69" }
+    - { label: "IGNTP Gal 81", document: "urn:nabu:igntp:gal:81" }
+    - { label: "IGNTP Gal 88", document: "urn:nabu:igntp:gal:88" }
+    - { label: "IGNTP Gal 103", document: "urn:nabu:igntp:gal:103" }
+    - { label: "IGNTP Gal 104", document: "urn:nabu:igntp:gal:104" }
+    - { label: "IGNTP Gal 122", document: "urn:nabu:igntp:gal:122" }
+    - { label: "IGNTP Gal 177", document: "urn:nabu:igntp:gal:177" }
+    - { label: "IGNTP Gal 203", document: "urn:nabu:igntp:gal:203" }
+    - { label: "IGNTP Gal 206", document: "urn:nabu:igntp:gal:206" }
+    - { label: "IGNTP Gal 218", document: "urn:nabu:igntp:gal:218" }
+    - { label: "IGNTP Gal 254", document: "urn:nabu:igntp:gal:254" }
+    - { label: "IGNTP Gal 256", document: "urn:nabu:igntp:gal:256" }
+    - { label: "IGNTP Gal 263S", document: "urn:nabu:igntp:gal:263s" }
+    - { label: "IGNTP Gal 296", document: "urn:nabu:igntp:gal:296" }
+    - { label: "IGNTP Gal 326", document: "urn:nabu:igntp:gal:326" }
+    - { label: "IGNTP Gal 327", document: "urn:nabu:igntp:gal:327" }
+    - { label: "IGNTP Gal 330", document: "urn:nabu:igntp:gal:330" }
+    - { label: "IGNTP Gal 336", document: "urn:nabu:igntp:gal:336" }
+    - { label: "IGNTP Gal 337", document: "urn:nabu:igntp:gal:337" }
+    - { label: "IGNTP Gal 365", document: "urn:nabu:igntp:gal:365" }
+    - { label: "IGNTP Gal 378", document: "urn:nabu:igntp:gal:378" }
+    - { label: "IGNTP Gal 394", document: "urn:nabu:igntp:gal:394" }
+    - { label: "IGNTP Gal 398", document: "urn:nabu:igntp:gal:398" }
+    - { label: "IGNTP Gal 421", document: "urn:nabu:igntp:gal:421" }
+    - { label: "IGNTP Gal 424", document: "urn:nabu:igntp:gal:424" }
+    - { label: "IGNTP Gal 429", document: "urn:nabu:igntp:gal:429" }
+    - { label: "IGNTP Gal 431", document: "urn:nabu:igntp:gal:431" }
+    - { label: "IGNTP Gal 436", document: "urn:nabu:igntp:gal:436" }
+    - { label: "IGNTP Gal 442", document: "urn:nabu:igntp:gal:442" }
+    - { label: "IGNTP Gal 451", document: "urn:nabu:igntp:gal:451" }
+    - { label: "IGNTP Gal 454", document: "urn:nabu:igntp:gal:454" }
+    - { label: "IGNTP Gal 455", document: "urn:nabu:igntp:gal:455" }
+    - { label: "IGNTP Gal 459", document: "urn:nabu:igntp:gal:459" }
+    - { label: "IGNTP Gal 462", document: "urn:nabu:igntp:gal:462" }
+    - { label: "IGNTP Gal 467", document: "urn:nabu:igntp:gal:467" }
+    - { label: "IGNTP Gal 506", document: "urn:nabu:igntp:gal:506" }
+    - { label: "IGNTP Gal 582", document: "urn:nabu:igntp:gal:582" }
+    - { label: "IGNTP Gal 606", document: "urn:nabu:igntp:gal:606" }
+    - { label: "IGNTP Gal 608", document: "urn:nabu:igntp:gal:608" }
+    - { label: "IGNTP Gal 617", document: "urn:nabu:igntp:gal:617" }
+    - { label: "IGNTP Gal 617S", document: "urn:nabu:igntp:gal:617s" }
+    - { label: "IGNTP Gal 620", document: "urn:nabu:igntp:gal:620" }
+    - { label: "IGNTP Gal 623", document: "urn:nabu:igntp:gal:623" }
+    - { label: "IGNTP Gal 628", document: "urn:nabu:igntp:gal:628" }
+    - { label: "IGNTP Gal 629", document: "urn:nabu:igntp:gal:629" }
+    - { label: "IGNTP Gal 630", document: "urn:nabu:igntp:gal:630" }
+    - { label: "IGNTP Gal 632", document: "urn:nabu:igntp:gal:632" }
+    - { label: "IGNTP Gal 639", document: "urn:nabu:igntp:gal:639" }
+    - { label: "IGNTP Gal 642S", document: "urn:nabu:igntp:gal:642s" }
+    - { label: "IGNTP Gal 720", document: "urn:nabu:igntp:gal:720" }
+    - { label: "IGNTP Gal 886", document: "urn:nabu:igntp:gal:886" }
+    - { label: "IGNTP Gal 891", document: "urn:nabu:igntp:gal:891" }
+    - { label: "IGNTP Gal 915", document: "urn:nabu:igntp:gal:915" }
+    - { label: "IGNTP Gal 935", document: "urn:nabu:igntp:gal:935" }
+    - { label: "IGNTP Gal 1069", document: "urn:nabu:igntp:gal:1069" }
+    - { label: "IGNTP Gal 1105", document: "urn:nabu:igntp:gal:1105" }
+    - { label: "IGNTP Gal 1108", document: "urn:nabu:igntp:gal:1108" }
+    - { label: "IGNTP Gal 1115", document: "urn:nabu:igntp:gal:1115" }
+    - { label: "IGNTP Gal 1127", document: "urn:nabu:igntp:gal:1127" }
+    - { label: "IGNTP Gal 1175", document: "urn:nabu:igntp:gal:1175" }
+    - { label: "IGNTP Gal 1241", document: "urn:nabu:igntp:gal:1241" }
+    - { label: "IGNTP Gal 1245", document: "urn:nabu:igntp:gal:1245" }
+    - { label: "IGNTP Gal 1250", document: "urn:nabu:igntp:gal:1250" }
+    - { label: "IGNTP Gal 1251", document: "urn:nabu:igntp:gal:1251" }
+    - { label: "IGNTP Gal 1267", document: "urn:nabu:igntp:gal:1267" }
+    - { label: "IGNTP Gal 1319", document: "urn:nabu:igntp:gal:1319" }
+    - { label: "IGNTP Gal 1367", document: "urn:nabu:igntp:gal:1367" }
+    - { label: "IGNTP Gal 1398", document: "urn:nabu:igntp:gal:1398" }
+    - { label: "IGNTP Gal 1405", document: "urn:nabu:igntp:gal:1405" }
+    - { label: "IGNTP Gal 1424", document: "urn:nabu:igntp:gal:1424" }
+    - { label: "IGNTP Gal 1505", document: "urn:nabu:igntp:gal:1505" }
+    - { label: "IGNTP Gal 1523", document: "urn:nabu:igntp:gal:1523" }
+    - { label: "IGNTP Gal 1523S1", document: "urn:nabu:igntp:gal:1523s1" }
+    - { label: "IGNTP Gal 1523S2", document: "urn:nabu:igntp:gal:1523s2" }
+    - { label: "IGNTP Gal 1524", document: "urn:nabu:igntp:gal:1524" }
+    - { label: "IGNTP Gal 1563", document: "urn:nabu:igntp:gal:1563" }
+    - { label: "IGNTP Gal 1573", document: "urn:nabu:igntp:gal:1573" }
+    - { label: "IGNTP Gal 1611", document: "urn:nabu:igntp:gal:1611" }
+    - { label: "IGNTP Gal 1617", document: "urn:nabu:igntp:gal:1617" }
+    - { label: "IGNTP Gal 1622", document: "urn:nabu:igntp:gal:1622" }
+    - { label: "IGNTP Gal 1730", document: "urn:nabu:igntp:gal:1730" }
+    - { label: "IGNTP Gal 1736", document: "urn:nabu:igntp:gal:1736" }
+    - { label: "IGNTP Gal 1739", document: "urn:nabu:igntp:gal:1739" }
+    - { label: "IGNTP Gal 1741", document: "urn:nabu:igntp:gal:1741" }
+    - { label: "IGNTP Gal 1750", document: "urn:nabu:igntp:gal:1750" }
+    - { label: "IGNTP Gal 1751", document: "urn:nabu:igntp:gal:1751" }
+    - { label: "IGNTP Gal 1753", document: "urn:nabu:igntp:gal:1753" }
+    - { label: "IGNTP Gal 1798", document: "urn:nabu:igntp:gal:1798" }
+    - { label: "IGNTP Gal 1798S", document: "urn:nabu:igntp:gal:1798s" }
+    - { label: "IGNTP Gal 1817", document: "urn:nabu:igntp:gal:1817" }
+    - { label: "IGNTP Gal 1831", document: "urn:nabu:igntp:gal:1831" }
+    - { label: "IGNTP Gal 1834", document: "urn:nabu:igntp:gal:1834" }
+    - { label: "IGNTP Gal 1836", document: "urn:nabu:igntp:gal:1836" }
+    - { label: "IGNTP Gal 1837", document: "urn:nabu:igntp:gal:1837" }
+    - { label: "IGNTP Gal 1838", document: "urn:nabu:igntp:gal:1838" }
+    - { label: "IGNTP Gal 1841", document: "urn:nabu:igntp:gal:1841" }
+    - { label: "IGNTP Gal 1863", document: "urn:nabu:igntp:gal:1863" }
+    - { label: "IGNTP Gal 1881", document: "urn:nabu:igntp:gal:1881" }
+    - { label: "IGNTP Gal 1899", document: "urn:nabu:igntp:gal:1899" }
+    - { label: "IGNTP Gal 1908", document: "urn:nabu:igntp:gal:1908" }
+    - { label: "IGNTP Gal 1910", document: "urn:nabu:igntp:gal:1910" }
+    - { label: "IGNTP Gal 1912", document: "urn:nabu:igntp:gal:1912" }
+    - { label: "IGNTP Gal 1913", document: "urn:nabu:igntp:gal:1913" }
+    - { label: "IGNTP Gal 1918", document: "urn:nabu:igntp:gal:1918" }
+    - { label: "IGNTP Gal 1929", document: "urn:nabu:igntp:gal:1929" }
+    - { label: "IGNTP Gal 1930", document: "urn:nabu:igntp:gal:1930" }
+    - { label: "IGNTP Gal 1935", document: "urn:nabu:igntp:gal:1935" }
+    - { label: "IGNTP Gal 1942", document: "urn:nabu:igntp:gal:1942" }
+    - { label: "IGNTP Gal 1943", document: "urn:nabu:igntp:gal:1943" }
+    - { label: "IGNTP Gal 1947", document: "urn:nabu:igntp:gal:1947" }
+    - { label: "IGNTP Gal 1947S", document: "urn:nabu:igntp:gal:1947s" }
+    - { label: "IGNTP Gal 1950", document: "urn:nabu:igntp:gal:1950" }
+    - { label: "IGNTP Gal 1950S", document: "urn:nabu:igntp:gal:1950s" }
+    - { label: "IGNTP Gal 1959", document: "urn:nabu:igntp:gal:1959" }
+    - { label: "IGNTP Gal 1961", document: "urn:nabu:igntp:gal:1961" }
+    - { label: "IGNTP Gal 1962", document: "urn:nabu:igntp:gal:1962" }
+    - { label: "IGNTP Gal 1969", document: "urn:nabu:igntp:gal:1969" }
+    - { label: "IGNTP Gal 1973", document: "urn:nabu:igntp:gal:1973" }
+    - { label: "IGNTP Gal 1978", document: "urn:nabu:igntp:gal:1978" }
+    - { label: "IGNTP Gal 1984", document: "urn:nabu:igntp:gal:1984" }
+    - { label: "IGNTP Gal 1985", document: "urn:nabu:igntp:gal:1985" }
+    - { label: "IGNTP Gal 1987", document: "urn:nabu:igntp:gal:1987" }
+    - { label: "IGNTP Gal 1988", document: "urn:nabu:igntp:gal:1988" }
+    - { label: "IGNTP Gal 1991", document: "urn:nabu:igntp:gal:1991" }
+    - { label: "IGNTP Gal 1992", document: "urn:nabu:igntp:gal:1992" }
+    - { label: "IGNTP Gal 1993", document: "urn:nabu:igntp:gal:1993" }
+    - { label: "IGNTP Gal 1995", document: "urn:nabu:igntp:gal:1995" }
+    - { label: "IGNTP Gal 1996", document: "urn:nabu:igntp:gal:1996" }
+    - { label: "IGNTP Gal 2000", document: "urn:nabu:igntp:gal:2000" }
+    - { label: "IGNTP Gal 2002", document: "urn:nabu:igntp:gal:2002" }
+    - { label: "IGNTP Gal 2004", document: "urn:nabu:igntp:gal:2004" }
+    - { label: "IGNTP Gal 2005", document: "urn:nabu:igntp:gal:2005" }
+    - { label: "IGNTP Gal 2102", document: "urn:nabu:igntp:gal:2102" }
+    - { label: "IGNTP Gal 2105", document: "urn:nabu:igntp:gal:2105" }
+    - { label: "IGNTP Gal 2110", document: "urn:nabu:igntp:gal:2110" }
+    - { label: "IGNTP Gal 2127", document: "urn:nabu:igntp:gal:2127" }
+    - { label: "IGNTP Gal 2138", document: "urn:nabu:igntp:gal:2138" }
+    - { label: "IGNTP Gal 2197", document: "urn:nabu:igntp:gal:2197" }
+    - { label: "IGNTP Gal 2200", document: "urn:nabu:igntp:gal:2200" }
+    - { label: "IGNTP Gal 2221", document: "urn:nabu:igntp:gal:2221" }
+    - { label: "IGNTP Gal 2248", document: "urn:nabu:igntp:gal:2248" }
+    - { label: "IGNTP Gal 2248S", document: "urn:nabu:igntp:gal:2248s" }
+    - { label: "IGNTP Gal 2279", document: "urn:nabu:igntp:gal:2279" }
+    - { label: "IGNTP Gal 2344", document: "urn:nabu:igntp:gal:2344" }
+    - { label: "IGNTP Gal 2352", document: "urn:nabu:igntp:gal:2352" }
+    - { label: "IGNTP Gal 2356", document: "urn:nabu:igntp:gal:2356" }
+    - { label: "IGNTP Gal 2400", document: "urn:nabu:igntp:gal:2400" }
+    - { label: "IGNTP Gal 2423", document: "urn:nabu:igntp:gal:2423" }
+    - { label: "IGNTP Gal 2464", document: "urn:nabu:igntp:gal:2464" }
+    - { label: "IGNTP Gal 2482", document: "urn:nabu:igntp:gal:2482" }
+    - { label: "IGNTP Gal 2492", document: "urn:nabu:igntp:gal:2492" }
+    - { label: "IGNTP Gal 2494", document: "urn:nabu:igntp:gal:2494" }
+    - { label: "IGNTP Gal 2495", document: "urn:nabu:igntp:gal:2495" }
+    - { label: "IGNTP Gal 2511", document: "urn:nabu:igntp:gal:2511" }
+    - { label: "IGNTP Gal 2516", document: "urn:nabu:igntp:gal:2516" }
+    - { label: "IGNTP Gal 2523", document: "urn:nabu:igntp:gal:2523" }
+    - { label: "IGNTP Gal 2544", document: "urn:nabu:igntp:gal:2544" }
+    - { label: "IGNTP Gal 2574", document: "urn:nabu:igntp:gal:2574" }
+    - { label: "IGNTP Gal 2576", document: "urn:nabu:igntp:gal:2576" }
+    - { label: "IGNTP Gal 2596", document: "urn:nabu:igntp:gal:2596" }
+    - { label: "IGNTP Gal 2659", document: "urn:nabu:igntp:gal:2659" }
+    - { label: "IGNTP Gal 2674", document: "urn:nabu:igntp:gal:2674" }
+    - { label: "IGNTP Gal 2733", document: "urn:nabu:igntp:gal:2733" }
+    - { label: "IGNTP Gal 2805", document: "urn:nabu:igntp:gal:2805" }
+    - { label: "IGNTP Gal 2815", document: "urn:nabu:igntp:gal:2815" }
+    - { label: "IGNTP Gal 2853", document: "urn:nabu:igntp:gal:2853" }
+    - { label: "IGNTP Gal 2865", document: "urn:nabu:igntp:gal:2865" }
+    - { label: "IGNTP Gal 2889", document: "urn:nabu:igntp:gal:2889" }
+    - { label: "IGNTP Gal 2892", document: "urn:nabu:igntp:gal:2892" }
+    - { label: "IGNTP Gal 2899", document: "urn:nabu:igntp:gal:2899" }
+    - { label: "IGNTP Gal 2936", document: "urn:nabu:igntp:gal:2936" }
+    - { label: "IGNTP Gal L23", document: "urn:nabu:igntp:gal:l23" }
+    - { label: "IGNTP Gal L60", document: "urn:nabu:igntp:gal:l60" }
+    - { label: "IGNTP Gal L156", document: "urn:nabu:igntp:gal:l156" }
+    - { label: "IGNTP Gal L169", document: "urn:nabu:igntp:gal:l169" }
+    - { label: "IGNTP Gal L587", document: "urn:nabu:igntp:gal:l587" }
+    - { label: "IGNTP Gal L809", document: "urn:nabu:igntp:gal:l809" }
+    - { label: "IGNTP Gal L1126", document: "urn:nabu:igntp:gal:l1126" }
+    - { label: "IGNTP Gal L1159", document: "urn:nabu:igntp:gal:l1159" }
+    - { label: "IGNTP Gal L1178", document: "urn:nabu:igntp:gal:l1178" }
+    - { label: "IGNTP Gal L1188", document: "urn:nabu:igntp:gal:l1188" }
+    - { label: "IGNTP Gal L1298", document: "urn:nabu:igntp:gal:l1298" }
+    - { label: "IGNTP Gal L1440", document: "urn:nabu:igntp:gal:l1440" }
+    - { label: "IGNTP Gal L2010", document: "urn:nabu:igntp:gal:l2010" }
+    - { label: "IGNTP Gal L2058", document: "urn:nabu:igntp:gal:l2058" }
+    # The IGNTP transcriptions of Romans (igntp, eData record 1111; CC BY 4.0
+    # → attribution, 9 class nc per document): one witness per manuscript of
+    # the zip's 166, in Liste order, cited "ROM 1.1".
+    - { label: "IGNTP Rom P10", document: "urn:nabu:igntp:rom:p10" }
+    - { label: "IGNTP Rom P26", document: "urn:nabu:igntp:rom:p26" }
+    - { label: "IGNTP Rom P27", document: "urn:nabu:igntp:rom:p27" }
+    - { label: "IGNTP Rom P31", document: "urn:nabu:igntp:rom:p31" }
+    - { label: "IGNTP Rom P40", document: "urn:nabu:igntp:rom:p40" }
+    - { label: "IGNTP Rom P46", document: "urn:nabu:igntp:rom:p46" }
+    - { label: "IGNTP Rom P61", document: "urn:nabu:igntp:rom:p61" }
+    - { label: "IGNTP Rom P94", document: "urn:nabu:igntp:rom:p94" }
+    - { label: "IGNTP Rom P113", document: "urn:nabu:igntp:rom:p113" }
+    - { label: "IGNTP Rom P118", document: "urn:nabu:igntp:rom:p118" }
+    - { label: "IGNTP Rom P131", document: "urn:nabu:igntp:rom:p131" }
+    - { label: "IGNTP Rom 01", document: "urn:nabu:igntp:rom:01" }
+    - { label: "IGNTP Rom 02", document: "urn:nabu:igntp:rom:02" }
+    - { label: "IGNTP Rom 03", document: "urn:nabu:igntp:rom:03" }
+    - { label: "IGNTP Rom 04", document: "urn:nabu:igntp:rom:04" }
+    - { label: "IGNTP Rom 06", document: "urn:nabu:igntp:rom:06" }
+    - { label: "IGNTP Rom 010", document: "urn:nabu:igntp:rom:010" }
+    - { label: "IGNTP Rom 012", document: "urn:nabu:igntp:rom:012" }
+    - { label: "IGNTP Rom 020", document: "urn:nabu:igntp:rom:020" }
+    - { label: "IGNTP Rom 025", document: "urn:nabu:igntp:rom:025" }
+    - { label: "IGNTP Rom 044", document: "urn:nabu:igntp:rom:044" }
+    - { label: "IGNTP Rom 048", document: "urn:nabu:igntp:rom:048" }
+    - { label: "IGNTP Rom 049", document: "urn:nabu:igntp:rom:049" }
+    - { label: "IGNTP Rom 0150", document: "urn:nabu:igntp:rom:0150" }
+    - { label: "IGNTP Rom 0172", document: "urn:nabu:igntp:rom:0172" }
+    - { label: "IGNTP Rom 0209", document: "urn:nabu:igntp:rom:0209" }
+    - { label: "IGNTP Rom 0219", document: "urn:nabu:igntp:rom:0219" }
+    - { label: "IGNTP Rom 0220", document: "urn:nabu:igntp:rom:0220" }
+    - { label: "IGNTP Rom 0221", document: "urn:nabu:igntp:rom:0221" }
+    - { label: "IGNTP Rom 0278", document: "urn:nabu:igntp:rom:0278" }
+    - { label: "IGNTP Rom 0285", document: "urn:nabu:igntp:rom:0285" }
+    - { label: "IGNTP Rom 0289", document: "urn:nabu:igntp:rom:0289" }
+    - { label: "IGNTP Rom 0311", document: "urn:nabu:igntp:rom:0311" }
+    - { label: "IGNTP Rom 0319", document: "urn:nabu:igntp:rom:0319" }
+    - { label: "IGNTP Rom 1", document: "urn:nabu:igntp:rom:1" }
+    - { label: "IGNTP Rom 3", document: "urn:nabu:igntp:rom:3" }
+    - { label: "IGNTP Rom 5", document: "urn:nabu:igntp:rom:5" }
+    - { label: "IGNTP Rom 6", document: "urn:nabu:igntp:rom:6" }
+    - { label: "IGNTP Rom 18", document: "urn:nabu:igntp:rom:18" }
+    - { label: "IGNTP Rom 33", document: "urn:nabu:igntp:rom:33" }
+    - { label: "IGNTP Rom 35", document: "urn:nabu:igntp:rom:35" }
+    - { label: "IGNTP Rom 38", document: "urn:nabu:igntp:rom:38" }
+    - { label: "IGNTP Rom 43", document: "urn:nabu:igntp:rom:43" }
+    - { label: "IGNTP Rom 61", document: "urn:nabu:igntp:rom:61" }
+    - { label: "IGNTP Rom 69", document: "urn:nabu:igntp:rom:69" }
+    - { label: "IGNTP Rom 81", document: "urn:nabu:igntp:rom:81" }
+    - { label: "IGNTP Rom 88", document: "urn:nabu:igntp:rom:88" }
+    - { label: "IGNTP Rom 90", document: "urn:nabu:igntp:rom:90" }
+    - { label: "IGNTP Rom 103", document: "urn:nabu:igntp:rom:103" }
+    - { label: "IGNTP Rom 104", document: "urn:nabu:igntp:rom:104" }
+    - { label: "IGNTP Rom 206", document: "urn:nabu:igntp:rom:206" }
+    - { label: "IGNTP Rom 218", document: "urn:nabu:igntp:rom:218" }
+    - { label: "IGNTP Rom 256", document: "urn:nabu:igntp:rom:256" }
+    - { label: "IGNTP Rom 263", document: "urn:nabu:igntp:rom:263" }
+    - { label: "IGNTP Rom 326", document: "urn:nabu:igntp:rom:326" }
+    - { label: "IGNTP Rom 330", document: "urn:nabu:igntp:rom:330" }
+    - { label: "IGNTP Rom 363", document: "urn:nabu:igntp:rom:363" }
+    - { label: "IGNTP Rom 365", document: "urn:nabu:igntp:rom:365" }
+    - { label: "IGNTP Rom 398", document: "urn:nabu:igntp:rom:398" }
+    - { label: "IGNTP Rom 400", document: "urn:nabu:igntp:rom:400" }
+    - { label: "IGNTP Rom 421", document: "urn:nabu:igntp:rom:421" }
+    - { label: "IGNTP Rom 424", document: "urn:nabu:igntp:rom:424" }
+    - { label: "IGNTP Rom 436", document: "urn:nabu:igntp:rom:436" }
+    - { label: "IGNTP Rom 441", document: "urn:nabu:igntp:rom:441" }
+    - { label: "IGNTP Rom 451", document: "urn:nabu:igntp:rom:451" }
+    - { label: "IGNTP Rom 455", document: "urn:nabu:igntp:rom:455" }
+    - { label: "IGNTP Rom 459", document: "urn:nabu:igntp:rom:459" }
+    - { label: "IGNTP Rom 467", document: "urn:nabu:igntp:rom:467" }
+    - { label: "IGNTP Rom 606", document: "urn:nabu:igntp:rom:606" }
+    - { label: "IGNTP Rom 608", document: "urn:nabu:igntp:rom:608" }
+    - { label: "IGNTP Rom 621", document: "urn:nabu:igntp:rom:621" }
+    - { label: "IGNTP Rom 623", document: "urn:nabu:igntp:rom:623" }
+    - { label: "IGNTP Rom 629", document: "urn:nabu:igntp:rom:629" }
+    - { label: "IGNTP Rom 630", document: "urn:nabu:igntp:rom:630" }
+    - { label: "IGNTP Rom 886", document: "urn:nabu:igntp:rom:886" }
+    - { label: "IGNTP Rom 915", document: "urn:nabu:igntp:rom:915" }
+    - { label: "IGNTP Rom 1069", document: "urn:nabu:igntp:rom:1069" }
+    - { label: "IGNTP Rom 1108", document: "urn:nabu:igntp:rom:1108" }
+    - { label: "IGNTP Rom 1115", document: "urn:nabu:igntp:rom:1115" }
+    - { label: "IGNTP Rom 1175", document: "urn:nabu:igntp:rom:1175" }
+    - { label: "IGNTP Rom 1241", document: "urn:nabu:igntp:rom:1241" }
+    - { label: "IGNTP Rom 1243", document: "urn:nabu:igntp:rom:1243" }
+    - { label: "IGNTP Rom 1297", document: "urn:nabu:igntp:rom:1297" }
+    - { label: "IGNTP Rom 1319", document: "urn:nabu:igntp:rom:1319" }
+    - { label: "IGNTP Rom 1359", document: "urn:nabu:igntp:rom:1359" }
+    - { label: "IGNTP Rom 1505", document: "urn:nabu:igntp:rom:1505" }
+    - { label: "IGNTP Rom 1506", document: "urn:nabu:igntp:rom:1506" }
+    - { label: "IGNTP Rom 1524", document: "urn:nabu:igntp:rom:1524" }
+    - { label: "IGNTP Rom 1573", document: "urn:nabu:igntp:rom:1573" }
+    - { label: "IGNTP Rom 1611", document: "urn:nabu:igntp:rom:1611" }
+    - { label: "IGNTP Rom 1617", document: "urn:nabu:igntp:rom:1617" }
+    - { label: "IGNTP Rom 1718", document: "urn:nabu:igntp:rom:1718" }
+    - { label: "IGNTP Rom 1729", document: "urn:nabu:igntp:rom:1729" }
+    - { label: "IGNTP Rom 1739", document: "urn:nabu:igntp:rom:1739" }
+    - { label: "IGNTP Rom 1751", document: "urn:nabu:igntp:rom:1751" }
+    - { label: "IGNTP Rom 1798", document: "urn:nabu:igntp:rom:1798" }
+    - { label: "IGNTP Rom 1834", document: "urn:nabu:igntp:rom:1834" }
+    - { label: "IGNTP Rom 1837", document: "urn:nabu:igntp:rom:1837" }
+    - { label: "IGNTP Rom 1838", document: "urn:nabu:igntp:rom:1838" }
+    - { label: "IGNTP Rom 1846", document: "urn:nabu:igntp:rom:1846" }
+    - { label: "IGNTP Rom 1852", document: "urn:nabu:igntp:rom:1852" }
+    - { label: "IGNTP Rom 1875", document: "urn:nabu:igntp:rom:1875" }
+    - { label: "IGNTP Rom 1877", document: "urn:nabu:igntp:rom:1877" }
+    - { label: "IGNTP Rom 1881", document: "urn:nabu:igntp:rom:1881" }
+    - { label: "IGNTP Rom 1886", document: "urn:nabu:igntp:rom:1886" }
+    - { label: "IGNTP Rom 1893", document: "urn:nabu:igntp:rom:1893" }
+    - { label: "IGNTP Rom 1908", document: "urn:nabu:igntp:rom:1908" }
+    - { label: "IGNTP Rom 1909", document: "urn:nabu:igntp:rom:1909" }
+    - { label: "IGNTP Rom 1912", document: "urn:nabu:igntp:rom:1912" }
+    - { label: "IGNTP Rom 1935", document: "urn:nabu:igntp:rom:1935" }
+    - { label: "IGNTP Rom 1942", document: "urn:nabu:igntp:rom:1942" }
+    - { label: "IGNTP Rom 1947", document: "urn:nabu:igntp:rom:1947" }
+    - { label: "IGNTP Rom 1950", document: "urn:nabu:igntp:rom:1950" }
+    - { label: "IGNTP Rom 1959", document: "urn:nabu:igntp:rom:1959" }
+    - { label: "IGNTP Rom 1961", document: "urn:nabu:igntp:rom:1961" }
+    - { label: "IGNTP Rom 1962", document: "urn:nabu:igntp:rom:1962" }
+    - { label: "IGNTP Rom 1963", document: "urn:nabu:igntp:rom:1963" }
+    - { label: "IGNTP Rom 1969", document: "urn:nabu:igntp:rom:1969" }
+    - { label: "IGNTP Rom 1973", document: "urn:nabu:igntp:rom:1973" }
+    - { label: "IGNTP Rom 1985", document: "urn:nabu:igntp:rom:1985" }
+    - { label: "IGNTP Rom 1987", document: "urn:nabu:igntp:rom:1987" }
+    - { label: "IGNTP Rom 1987S", document: "urn:nabu:igntp:rom:1987s" }
+    - { label: "IGNTP Rom 1991", document: "urn:nabu:igntp:rom:1991" }
+    - { label: "IGNTP Rom 1991S1", document: "urn:nabu:igntp:rom:1991s1" }
+    - { label: "IGNTP Rom 1991S2", document: "urn:nabu:igntp:rom:1991s2" }
+    - { label: "IGNTP Rom 1995", document: "urn:nabu:igntp:rom:1995" }
+    - { label: "IGNTP Rom 1996", document: "urn:nabu:igntp:rom:1996" }
+    - { label: "IGNTP Rom 1999", document: "urn:nabu:igntp:rom:1999" }
+    - { label: "IGNTP Rom 2000", document: "urn:nabu:igntp:rom:2000" }
+    - { label: "IGNTP Rom 2006", document: "urn:nabu:igntp:rom:2006" }
+    - { label: "IGNTP Rom 2012", document: "urn:nabu:igntp:rom:2012" }
+    - { label: "IGNTP Rom 2102", document: "urn:nabu:igntp:rom:2102" }
+    - { label: "IGNTP Rom 2105", document: "urn:nabu:igntp:rom:2105" }
+    - { label: "IGNTP Rom 2110", document: "urn:nabu:igntp:rom:2110" }
+    - { label: "IGNTP Rom 2127", document: "urn:nabu:igntp:rom:2127" }
+    - { label: "IGNTP Rom 2197", document: "urn:nabu:igntp:rom:2197" }
+    - { label: "IGNTP Rom 2200", document: "urn:nabu:igntp:rom:2200" }
+    - { label: "IGNTP Rom 2344", document: "urn:nabu:igntp:rom:2344" }
+    - { label: "IGNTP Rom 2352", document: "urn:nabu:igntp:rom:2352" }
+    - { label: "IGNTP Rom 2400", document: "urn:nabu:igntp:rom:2400" }
+    - { label: "IGNTP Rom 2400S", document: "urn:nabu:igntp:rom:2400s" }
+    - { label: "IGNTP Rom 2464", document: "urn:nabu:igntp:rom:2464" }
+    - { label: "IGNTP Rom 2495", document: "urn:nabu:igntp:rom:2495" }
+    - { label: "IGNTP Rom 2516", document: "urn:nabu:igntp:rom:2516" }
+    - { label: "IGNTP Rom 2523", document: "urn:nabu:igntp:rom:2523" }
+    - { label: "IGNTP Rom 2544", document: "urn:nabu:igntp:rom:2544" }
+    - { label: "IGNTP Rom 2576", document: "urn:nabu:igntp:rom:2576" }
+    - { label: "IGNTP Rom 2659", document: "urn:nabu:igntp:rom:2659" }
+    - { label: "IGNTP Rom 2685", document: "urn:nabu:igntp:rom:2685" }
+    - { label: "IGNTP Rom 2816S", document: "urn:nabu:igntp:rom:2816s" }
+    - { label: "IGNTP Rom 2853", document: "urn:nabu:igntp:rom:2853" }
+    - { label: "IGNTP Rom 2936", document: "urn:nabu:igntp:rom:2936" }
+    - { label: "IGNTP Rom L23", document: "urn:nabu:igntp:rom:l23" }
+    - { label: "IGNTP Rom L60", document: "urn:nabu:igntp:rom:l60" }
+    - { label: "IGNTP Rom L156", document: "urn:nabu:igntp:rom:l156" }
+    - { label: "IGNTP Rom L169", document: "urn:nabu:igntp:rom:l169" }
+    - { label: "IGNTP Rom L587", document: "urn:nabu:igntp:rom:l587" }
+    - { label: "IGNTP Rom L809", document: "urn:nabu:igntp:rom:l809" }
+    - { label: "IGNTP Rom L1126", document: "urn:nabu:igntp:rom:l1126" }
+    - { label: "IGNTP Rom L1159", document: "urn:nabu:igntp:rom:l1159" }
+    - { label: "IGNTP Rom L1178", document: "urn:nabu:igntp:rom:l1178" }
+    - { label: "IGNTP Rom L1188", document: "urn:nabu:igntp:rom:l1188" }
+    - { label: "IGNTP Rom L1298", document: "urn:nabu:igntp:rom:l1298" }
+    - { label: "IGNTP Rom L1440", document: "urn:nabu:igntp:rom:l1440" }
+    - { label: "IGNTP Rom L2010", document: "urn:nabu:igntp:rom:l2010" }
+    - { label: "IGNTP Rom L2058", document: "urn:nabu:igntp:rom:l2058" }
+    # GA 655, a gospel book of the 10th/11th century (igntp, eData record
+    # 1367; the headers read CC BY-NC-SA → class nc per document): one
+    # document per gospel, each its own witness, cited "MATT 1.1" ….
+    - { label: "IGNTP Matt 655", document: "urn:nabu:igntp:matt:655" }
+    - { label: "IGNTP Mark 655", document: "urn:nabu:igntp:mark:655" }
+    - { label: "IGNTP Luke 655", document: "urn:nabu:igntp:luke:655" }
+    - { label: "IGNTP John 655", document: "urn:nabu:igntp:john:655" }
+    # The COMPAUL Old Latin witnesses of Paul (compaul, eData records 209–212;
+    # CC BY 4.0 → attribution): one single-document witness per witness and
+    # letter — the Vetus Latina manuscripts by VL number, then the
+    # commentaries and florilegia by their Vetus Latina author siglum — cited
+    # "ROM 1.1", "1COR 1.1", "2COR 1.1", "GAL 1.1" by each verse's tokens.
+    # 1 Corinthians' VL 77 is left out: upstream's file is malformed and never
+    # loads. "Not synced" until the first `nabu sync compaul`.
+    - { label: "COMPAUL Rom VL 31", document: "urn:nabu:compaul:rom:vl31" }
+    - { label: "COMPAUL Rom VL 32", document: "urn:nabu:compaul:rom:vl32" }
+    - { label: "COMPAUL Rom VL 51", document: "urn:nabu:compaul:rom:vl51" }
+    - { label: "COMPAUL Rom VL 54", document: "urn:nabu:compaul:rom:vl54" }
+    - { label: "COMPAUL Rom VL 58", document: "urn:nabu:compaul:rom:vl58" }
+    - { label: "COMPAUL Rom VL 61", document: "urn:nabu:compaul:rom:vl61" }
+    - { label: "COMPAUL Rom VL 64", document: "urn:nabu:compaul:rom:vl64" }
+    - { label: "COMPAUL Rom VL 67", document: "urn:nabu:compaul:rom:vl67" }
+    - { label: "COMPAUL Rom VL 75", document: "urn:nabu:compaul:rom:vl75" }
+    - { label: "COMPAUL Rom VL 76", document: "urn:nabu:compaul:rom:vl76" }
+    - { label: "COMPAUL Rom VL 77", document: "urn:nabu:compaul:rom:vl77" }
+    - { label: "COMPAUL Rom VL 78", document: "urn:nabu:compaul:rom:vl78" }
+    - { label: "COMPAUL Rom VL 79", document: "urn:nabu:compaul:rom:vl79" }
+    - { label: "COMPAUL Rom VL 80", document: "urn:nabu:compaul:rom:vl80" }
+    - { label: "COMPAUL Rom VL 84", document: "urn:nabu:compaul:rom:vl84" }
+    - { label: "COMPAUL Rom VL 86", document: "urn:nabu:compaul:rom:vl86" }
+    - { label: "COMPAUL Rom VL 87", document: "urn:nabu:compaul:rom:vl87" }
+    - { label: "COMPAUL Rom VL 88", document: "urn:nabu:compaul:rom:vl88" }
+    - { label: "COMPAUL Rom VL 89", document: "urn:nabu:compaul:rom:vl89" }
+    - { label: "COMPAUL Rom VL 135", document: "urn:nabu:compaul:rom:vl135" }
+    - { label: "COMPAUL Rom VL 251", document: "urn:nabu:compaul:rom:vl251" }
+    - { label: "COMPAUL Rom VL 262", document: "urn:nabu:compaul:rom:vl262" }
+    - { label: "COMPAUL Rom VL 271", document: "urn:nabu:compaul:rom:vl271" }
+    - { label: "COMPAUL Rom AMst", document: "urn:nabu:compaul:rom:amst" }
+    - { label: "COMPAUL Rom AU", document: "urn:nabu:compaul:rom:au" }
+    - { label: "COMPAUL Rom CAr", document: "urn:nabu:compaul:rom:car" }
+    - { label: "COMPAUL Rom for", document: "urn:nabu:compaul:rom:for" }
+    - { label: "COMPAUL Rom PEL", document: "urn:nabu:compaul:rom:pel" }
+    - { label: "COMPAUL Rom RUF", document: "urn:nabu:compaul:rom:ruf" }
+    - { label: "COMPAUL Rom spe", document: "urn:nabu:compaul:rom:spe" }
+    - { label: "COMPAUL Rom spm", document: "urn:nabu:compaul:rom:spm" }
+    - { label: "COMPAUL Rom tes", document: "urn:nabu:compaul:rom:tes" }
+    - { label: "COMPAUL 1Cor VL 32", document: "urn:nabu:compaul:1cor:vl32" }
+    - { label: "COMPAUL 1Cor VL 51", document: "urn:nabu:compaul:1cor:vl51" }
+    - { label: "COMPAUL 1Cor VL 54", document: "urn:nabu:compaul:1cor:vl54" }
+    - { label: "COMPAUL 1Cor VL 58", document: "urn:nabu:compaul:1cor:vl58" }
+    - { label: "COMPAUL 1Cor VL 61", document: "urn:nabu:compaul:1cor:vl61" }
+    - { label: "COMPAUL 1Cor VL 64", document: "urn:nabu:compaul:1cor:vl64" }
+    - { label: "COMPAUL 1Cor VL 73", document: "urn:nabu:compaul:1cor:vl73" }
+    - { label: "COMPAUL 1Cor VL 75", document: "urn:nabu:compaul:1cor:vl75" }
+    - { label: "COMPAUL 1Cor VL 76", document: "urn:nabu:compaul:1cor:vl76" }
+    - { label: "COMPAUL 1Cor VL 78", document: "urn:nabu:compaul:1cor:vl78" }
+    - { label: "COMPAUL 1Cor VL 84", document: "urn:nabu:compaul:1cor:vl84" }
+    - { label: "COMPAUL 1Cor VL 86", document: "urn:nabu:compaul:1cor:vl86" }
+    - { label: "COMPAUL 1Cor VL 87", document: "urn:nabu:compaul:1cor:vl87" }
+    - { label: "COMPAUL 1Cor VL 88", document: "urn:nabu:compaul:1cor:vl88" }
+    - { label: "COMPAUL 1Cor VL 89", document: "urn:nabu:compaul:1cor:vl89" }
+    - { label: "COMPAUL 1Cor VL 251", document: "urn:nabu:compaul:1cor:vl251" }
+    - { label: "COMPAUL 1Cor VL 262", document: "urn:nabu:compaul:1cor:vl262" }
+    - { label: "COMPAUL 1Cor VL 271", document: "urn:nabu:compaul:1cor:vl271" }
+    - { label: "COMPAUL 1Cor VL 411", document: "urn:nabu:compaul:1cor:vl411" }
+    - { label: "COMPAUL 1Cor AMst", document: "urn:nabu:compaul:1cor:amst" }
+    - { label: "COMPAUL 1Cor CAr", document: "urn:nabu:compaul:1cor:car" }
+    - { label: "COMPAUL 1Cor for", document: "urn:nabu:compaul:1cor:for" }
+    - { label: "COMPAUL 1Cor PEL", document: "urn:nabu:compaul:1cor:pel" }
+    - { label: "COMPAUL 1Cor spe", document: "urn:nabu:compaul:1cor:spe" }
+    - { label: "COMPAUL 1Cor spm", document: "urn:nabu:compaul:1cor:spm" }
+    - { label: "COMPAUL 1Cor tes", document: "urn:nabu:compaul:1cor:tes" }
+    - { label: "COMPAUL 2Cor VL 31", document: "urn:nabu:compaul:2cor:vl31" }
+    - { label: "COMPAUL 2Cor VL 32", document: "urn:nabu:compaul:2cor:vl32" }
+    - { label: "COMPAUL 2Cor VL 51", document: "urn:nabu:compaul:2cor:vl51" }
+    - { label: "COMPAUL 2Cor VL 54", document: "urn:nabu:compaul:2cor:vl54" }
+    - { label: "COMPAUL 2Cor VL 58", document: "urn:nabu:compaul:2cor:vl58" }
+    - { label: "COMPAUL 2Cor VL 61", document: "urn:nabu:compaul:2cor:vl61" }
+    - { label: "COMPAUL 2Cor VL 64", document: "urn:nabu:compaul:2cor:vl64" }
+    - { label: "COMPAUL 2Cor VL 67", document: "urn:nabu:compaul:2cor:vl67" }
+    - { label: "COMPAUL 2Cor VL 75", document: "urn:nabu:compaul:2cor:vl75" }
+    - { label: "COMPAUL 2Cor VL 76", document: "urn:nabu:compaul:2cor:vl76" }
+    - { label: "COMPAUL 2Cor VL 77", document: "urn:nabu:compaul:2cor:vl77" }
+    - { label: "COMPAUL 2Cor VL 78", document: "urn:nabu:compaul:2cor:vl78" }
+    - { label: "COMPAUL 2Cor VL 83", document: "urn:nabu:compaul:2cor:vl83" }
+    - { label: "COMPAUL 2Cor VL 84", document: "urn:nabu:compaul:2cor:vl84" }
+    - { label: "COMPAUL 2Cor VL 87", document: "urn:nabu:compaul:2cor:vl87" }
+    - { label: "COMPAUL 2Cor VL 88", document: "urn:nabu:compaul:2cor:vl88" }
+    - { label: "COMPAUL 2Cor VL 89", document: "urn:nabu:compaul:2cor:vl89" }
+    - { label: "COMPAUL 2Cor VL 251", document: "urn:nabu:compaul:2cor:vl251" }
+    - { label: "COMPAUL 2Cor VL 271", document: "urn:nabu:compaul:2cor:vl271" }
+    - { label: "COMPAUL 2Cor VL 411", document: "urn:nabu:compaul:2cor:vl411" }
+    - { label: "COMPAUL 2Cor AMst", document: "urn:nabu:compaul:2cor:amst" }
+    - { label: "COMPAUL 2Cor CAr", document: "urn:nabu:compaul:2cor:car" }
+    - { label: "COMPAUL 2Cor for", document: "urn:nabu:compaul:2cor:for" }
+    - { label: "COMPAUL 2Cor PEL", document: "urn:nabu:compaul:2cor:pel" }
+    - { label: "COMPAUL 2Cor spe", document: "urn:nabu:compaul:2cor:spe" }
+    - { label: "COMPAUL 2Cor spm", document: "urn:nabu:compaul:2cor:spm" }
+    - { label: "COMPAUL 2Cor tes", document: "urn:nabu:compaul:2cor:tes" }
+    - { label: "COMPAUL Gal VL 51", document: "urn:nabu:compaul:gal:vl51" }
+    - { label: "COMPAUL Gal VL 54", document: "urn:nabu:compaul:gal:vl54" }
+    - { label: "COMPAUL Gal VL 58", document: "urn:nabu:compaul:gal:vl58" }
+    - { label: "COMPAUL Gal VL 61", document: "urn:nabu:compaul:gal:vl61" }
+    - { label: "COMPAUL Gal VL 64", document: "urn:nabu:compaul:gal:vl64" }
+    - { label: "COMPAUL Gal VL 67", document: "urn:nabu:compaul:gal:vl67" }
+    - { label: "COMPAUL Gal VL 75", document: "urn:nabu:compaul:gal:vl75" }
+    - { label: "COMPAUL Gal VL 76", document: "urn:nabu:compaul:gal:vl76" }
+    - { label: "COMPAUL Gal VL 77", document: "urn:nabu:compaul:gal:vl77" }
+    - { label: "COMPAUL Gal VL 78", document: "urn:nabu:compaul:gal:vl78" }
+    - { label: "COMPAUL Gal VL 84", document: "urn:nabu:compaul:gal:vl84" }
+    - { label: "COMPAUL Gal VL 87", document: "urn:nabu:compaul:gal:vl87" }
+    - { label: "COMPAUL Gal VL 88", document: "urn:nabu:compaul:gal:vl88" }
+    - { label: "COMPAUL Gal VL 89", document: "urn:nabu:compaul:gal:vl89" }
+    - { label: "COMPAUL Gal VL 135", document: "urn:nabu:compaul:gal:vl135" }
+    - { label: "COMPAUL Gal VL 251", document: "urn:nabu:compaul:gal:vl251" }
+    - { label: "COMPAUL Gal VL 262", document: "urn:nabu:compaul:gal:vl262" }
+    - { label: "COMPAUL Gal AMst", document: "urn:nabu:compaul:gal:amst" }
+    - { label: "COMPAUL Gal AU", document: "urn:nabu:compaul:gal:au" }
+    - { label: "COMPAUL Gal CAr", document: "urn:nabu:compaul:gal:car" }
+    - { label: "COMPAUL Gal HI", document: "urn:nabu:compaul:gal:hi" }
+    - { label: "COMPAUL Gal MAR", document: "urn:nabu:compaul:gal:mar" }
+    - { label: "COMPAUL Gal PEL", document: "urn:nabu:compaul:gal:pel" }
+    - { label: "COMPAUL Gal spe", document: "urn:nabu:compaul:gal:spe" }
+    - { label: "COMPAUL Gal spm", document: "urn:nabu:compaul:gal:spm" }
+    - { label: "COMPAUL Gal tes", document: "urn:nabu:compaul:gal:tes" }
+    - { label: "COMPAUL Gal THr", document: "urn:nabu:compaul:gal:thr" }
+    # The Coptic NT manuscripts (igntp-coptic, eData records 1042, 1271–1273;
+    # CC BY 4.0 on the records, the Pauline headers CC BY-SA 4.0 → attribution):
+    # one single-document witness per manuscript and book — John in 149
+    # Sahidic manuscripts (04_sa296.xml, whose header is a copy of sa294's,
+    # never loads and is left out), then the Pauline books in NT order —
+    # cited "JOHN 1.1", "GAL 1.1" by each verse's tokens. "Not synced" until
+    # the first `nabu sync igntp-coptic`.
+    - { label: "IGNTP Coptic John sa 1", document: "urn:nabu:igntp-coptic:john:sa1" }
+    - { label: "IGNTP Coptic John sa 3", document: "urn:nabu:igntp-coptic:john:sa3" }
+    - { label: "IGNTP Coptic John sa 4", document: "urn:nabu:igntp-coptic:john:sa4" }
+    - { label: "IGNTP Coptic John sa 5", document: "urn:nabu:igntp-coptic:john:sa5" }
+    - { label: "IGNTP Coptic John sa 8", document: "urn:nabu:igntp-coptic:john:sa8" }
+    - { label: "IGNTP Coptic John sa 9", document: "urn:nabu:igntp-coptic:john:sa9" }
+    - { label: "IGNTP Coptic John sa 10", document: "urn:nabu:igntp-coptic:john:sa10" }
+    - { label: "IGNTP Coptic John sa 13", document: "urn:nabu:igntp-coptic:john:sa13" }
+    - { label: "IGNTP Coptic John sa 14", document: "urn:nabu:igntp-coptic:john:sa14" }
+    - { label: "IGNTP Coptic John sa 15", document: "urn:nabu:igntp-coptic:john:sa15" }
+    - { label: "IGNTP Coptic John sa 16", document: "urn:nabu:igntp-coptic:john:sa16" }
+    - { label: "IGNTP Coptic John sa 22", document: "urn:nabu:igntp-coptic:john:sa22" }
+    - { label: "IGNTP Coptic John sa 40", document: "urn:nabu:igntp-coptic:john:sa40" }
+    - { label: "IGNTP Coptic John sa 56", document: "urn:nabu:igntp-coptic:john:sa56" }
+    - { label: "IGNTP Coptic John sa 57", document: "urn:nabu:igntp-coptic:john:sa57" }
+    - { label: "IGNTP Coptic John sa 58", document: "urn:nabu:igntp-coptic:john:sa58" }
+    - { label: "IGNTP Coptic John sa 59", document: "urn:nabu:igntp-coptic:john:sa59" }
+    - { label: "IGNTP Coptic John sa 60", document: "urn:nabu:igntp-coptic:john:sa60" }
+    - { label: "IGNTP Coptic John sa 65", document: "urn:nabu:igntp-coptic:john:sa65" }
+    - { label: "IGNTP Coptic John sa 66", document: "urn:nabu:igntp-coptic:john:sa66" }
+    - { label: "IGNTP Coptic John sa 74", document: "urn:nabu:igntp-coptic:john:sa74" }
+    - { label: "IGNTP Coptic John sa 80", document: "urn:nabu:igntp-coptic:john:sa80" }
+    - { label: "IGNTP Coptic John sa 81", document: "urn:nabu:igntp-coptic:john:sa81" }
+    - { label: "IGNTP Coptic John sa 83", document: "urn:nabu:igntp-coptic:john:sa83" }
+    - { label: "IGNTP Coptic John sa 84", document: "urn:nabu:igntp-coptic:john:sa84" }
+    - { label: "IGNTP Coptic John sa 85", document: "urn:nabu:igntp-coptic:john:sa85" }
+    - { label: "IGNTP Coptic John sa 86", document: "urn:nabu:igntp-coptic:john:sa86" }
+    - { label: "IGNTP Coptic John sa 87", document: "urn:nabu:igntp-coptic:john:sa87" }
+    - { label: "IGNTP Coptic John sa 89", document: "urn:nabu:igntp-coptic:john:sa89" }
+    - { label: "IGNTP Coptic John sa 90", document: "urn:nabu:igntp-coptic:john:sa90" }
+    - { label: "IGNTP Coptic John sa 101", document: "urn:nabu:igntp-coptic:john:sa101" }
+    - { label: "IGNTP Coptic John sa 102", document: "urn:nabu:igntp-coptic:john:sa102" }
+    - { label: "IGNTP Coptic John sa 103", document: "urn:nabu:igntp-coptic:john:sa103" }
+    - { label: "IGNTP Coptic John sa 105", document: "urn:nabu:igntp-coptic:john:sa105" }
+    - { label: "IGNTP Coptic John sa 106", document: "urn:nabu:igntp-coptic:john:sa106" }
+    - { label: "IGNTP Coptic John sa 108", document: "urn:nabu:igntp-coptic:john:sa108" }
+    - { label: "IGNTP Coptic John sa 109", document: "urn:nabu:igntp-coptic:john:sa109" }
+    - { label: "IGNTP Coptic John sa 110", document: "urn:nabu:igntp-coptic:john:sa110" }
+    - { label: "IGNTP Coptic John sa 112", document: "urn:nabu:igntp-coptic:john:sa112" }
+    - { label: "IGNTP Coptic John sa 115", document: "urn:nabu:igntp-coptic:john:sa115" }
+    - { label: "IGNTP Coptic John sa 116", document: "urn:nabu:igntp-coptic:john:sa116" }
+    - { label: "IGNTP Coptic John sa 117", document: "urn:nabu:igntp-coptic:john:sa117" }
+    - { label: "IGNTP Coptic John sa 123", document: "urn:nabu:igntp-coptic:john:sa123" }
+    - { label: "IGNTP Coptic John sa 124", document: "urn:nabu:igntp-coptic:john:sa124" }
+    - { label: "IGNTP Coptic John sa 125", document: "urn:nabu:igntp-coptic:john:sa125" }
+    - { label: "IGNTP Coptic John sa 126", document: "urn:nabu:igntp-coptic:john:sa126" }
+    - { label: "IGNTP Coptic John sa 127", document: "urn:nabu:igntp-coptic:john:sa127" }
+    - { label: "IGNTP Coptic John sa 131", document: "urn:nabu:igntp-coptic:john:sa131" }
+    - { label: "IGNTP Coptic John sa 132", document: "urn:nabu:igntp-coptic:john:sa132" }
+    - { label: "IGNTP Coptic John sa 134", document: "urn:nabu:igntp-coptic:john:sa134" }
+    - { label: "IGNTP Coptic John sa 136", document: "urn:nabu:igntp-coptic:john:sa136" }
+    - { label: "IGNTP Coptic John sa 137", document: "urn:nabu:igntp-coptic:john:sa137" }
+    - { label: "IGNTP Coptic John sa 139", document: "urn:nabu:igntp-coptic:john:sa139" }
+    - { label: "IGNTP Coptic John sa 140", document: "urn:nabu:igntp-coptic:john:sa140" }
+    - { label: "IGNTP Coptic John sa 141", document: "urn:nabu:igntp-coptic:john:sa141" }
+    - { label: "IGNTP Coptic John sa 142", document: "urn:nabu:igntp-coptic:john:sa142" }
+    - { label: "IGNTP Coptic John sa 143", document: "urn:nabu:igntp-coptic:john:sa143" }
+    - { label: "IGNTP Coptic John sa 154", document: "urn:nabu:igntp-coptic:john:sa154" }
+    - { label: "IGNTP Coptic John sa 155", document: "urn:nabu:igntp-coptic:john:sa155" }
+    - { label: "IGNTP Coptic John sa 159", document: "urn:nabu:igntp-coptic:john:sa159" }
+    - { label: "IGNTP Coptic John sa 162", document: "urn:nabu:igntp-coptic:john:sa162" }
+    - { label: "IGNTP Coptic John sa 163", document: "urn:nabu:igntp-coptic:john:sa163" }
+    - { label: "IGNTP Coptic John sa 167", document: "urn:nabu:igntp-coptic:john:sa167" }
+    - { label: "IGNTP Coptic John sa 168", document: "urn:nabu:igntp-coptic:john:sa168" }
+    - { label: "IGNTP Coptic John sa 173", document: "urn:nabu:igntp-coptic:john:sa173" }
+    - { label: "IGNTP Coptic John sa 174", document: "urn:nabu:igntp-coptic:john:sa174" }
+    - { label: "IGNTP Coptic John sa 177", document: "urn:nabu:igntp-coptic:john:sa177" }
+    - { label: "IGNTP Coptic John sa 178", document: "urn:nabu:igntp-coptic:john:sa178" }
+    - { label: "IGNTP Coptic John sa 180", document: "urn:nabu:igntp-coptic:john:sa180" }
+    - { label: "IGNTP Coptic John sa 181", document: "urn:nabu:igntp-coptic:john:sa181" }
+    - { label: "IGNTP Coptic John sa 182", document: "urn:nabu:igntp-coptic:john:sa182" }
+    - { label: "IGNTP Coptic John sa 187", document: "urn:nabu:igntp-coptic:john:sa187" }
+    - { label: "IGNTP Coptic John sa 190", document: "urn:nabu:igntp-coptic:john:sa190" }
+    - { label: "IGNTP Coptic John sa 193", document: "urn:nabu:igntp-coptic:john:sa193" }
+    - { label: "IGNTP Coptic John sa 194", document: "urn:nabu:igntp-coptic:john:sa194" }
+    - { label: "IGNTP Coptic John sa 195", document: "urn:nabu:igntp-coptic:john:sa195" }
+    - { label: "IGNTP Coptic John sa 196", document: "urn:nabu:igntp-coptic:john:sa196" }
+    - { label: "IGNTP Coptic John sa 197", document: "urn:nabu:igntp-coptic:john:sa197" }
+    - { label: "IGNTP Coptic John sa 199", document: "urn:nabu:igntp-coptic:john:sa199" }
+    - { label: "IGNTP Coptic John sa 205", document: "urn:nabu:igntp-coptic:john:sa205" }
+    - { label: "IGNTP Coptic John sa 207", document: "urn:nabu:igntp-coptic:john:sa207" }
+    - { label: "IGNTP Coptic John sa 209", document: "urn:nabu:igntp-coptic:john:sa209" }
+    - { label: "IGNTP Coptic John sa 215", document: "urn:nabu:igntp-coptic:john:sa215" }
+    - { label: "IGNTP Coptic John sa 216", document: "urn:nabu:igntp-coptic:john:sa216" }
+    - { label: "IGNTP Coptic John sa 217", document: "urn:nabu:igntp-coptic:john:sa217" }
+    - { label: "IGNTP Coptic John sa 218", document: "urn:nabu:igntp-coptic:john:sa218" }
+    - { label: "IGNTP Coptic John sa 219", document: "urn:nabu:igntp-coptic:john:sa219" }
+    - { label: "IGNTP Coptic John sa 234", document: "urn:nabu:igntp-coptic:john:sa234" }
+    - { label: "IGNTP Coptic John sa 235", document: "urn:nabu:igntp-coptic:john:sa235" }
+    - { label: "IGNTP Coptic John sa 237", document: "urn:nabu:igntp-coptic:john:sa237" }
+    - { label: "IGNTP Coptic John sa 238", document: "urn:nabu:igntp-coptic:john:sa238" }
+    - { label: "IGNTP Coptic John sa 243", document: "urn:nabu:igntp-coptic:john:sa243" }
+    - { label: "IGNTP Coptic John sa 244", document: "urn:nabu:igntp-coptic:john:sa244" }
+    - { label: "IGNTP Coptic John sa 246", document: "urn:nabu:igntp-coptic:john:sa246" }
+    - { label: "IGNTP Coptic John sa 250", document: "urn:nabu:igntp-coptic:john:sa250" }
+    - { label: "IGNTP Coptic John sa 251", document: "urn:nabu:igntp-coptic:john:sa251" }
+    - { label: "IGNTP Coptic John sa 255", document: "urn:nabu:igntp-coptic:john:sa255" }
+    - { label: "IGNTP Coptic John sa 256", document: "urn:nabu:igntp-coptic:john:sa256" }
+    - { label: "IGNTP Coptic John sa 259", document: "urn:nabu:igntp-coptic:john:sa259" }
+    - { label: "IGNTP Coptic John sa 260", document: "urn:nabu:igntp-coptic:john:sa260" }
+    - { label: "IGNTP Coptic John sa 268", document: "urn:nabu:igntp-coptic:john:sa268" }
+    - { label: "IGNTP Coptic John sa 270", document: "urn:nabu:igntp-coptic:john:sa270" }
+    - { label: "IGNTP Coptic John sa 271", document: "urn:nabu:igntp-coptic:john:sa271" }
+    - { label: "IGNTP Coptic John sa 275", document: "urn:nabu:igntp-coptic:john:sa275" }
+    - { label: "IGNTP Coptic John sa 276", document: "urn:nabu:igntp-coptic:john:sa276" }
+    - { label: "IGNTP Coptic John sa 285", document: "urn:nabu:igntp-coptic:john:sa285" }
+    - { label: "IGNTP Coptic John sa 286", document: "urn:nabu:igntp-coptic:john:sa286" }
+    - { label: "IGNTP Coptic John sa 291", document: "urn:nabu:igntp-coptic:john:sa291" }
+    - { label: "IGNTP Coptic John sa 292", document: "urn:nabu:igntp-coptic:john:sa292" }
+    - { label: "IGNTP Coptic John sa 293", document: "urn:nabu:igntp-coptic:john:sa293" }
+    - { label: "IGNTP Coptic John sa 294", document: "urn:nabu:igntp-coptic:john:sa294" }
+    - { label: "IGNTP Coptic John sa 295", document: "urn:nabu:igntp-coptic:john:sa295" }
+    - { label: "IGNTP Coptic John sa 297", document: "urn:nabu:igntp-coptic:john:sa297" }
+    - { label: "IGNTP Coptic John sa 298", document: "urn:nabu:igntp-coptic:john:sa298" }
+    - { label: "IGNTP Coptic John sa 299", document: "urn:nabu:igntp-coptic:john:sa299" }
+    - { label: "IGNTP Coptic John sa 300", document: "urn:nabu:igntp-coptic:john:sa300" }
+    - { label: "IGNTP Coptic John sa 301", document: "urn:nabu:igntp-coptic:john:sa301" }
+    - { label: "IGNTP Coptic John sa 302", document: "urn:nabu:igntp-coptic:john:sa302" }
+    - { label: "IGNTP Coptic John sa 305", document: "urn:nabu:igntp-coptic:john:sa305" }
+    - { label: "IGNTP Coptic John sa 306", document: "urn:nabu:igntp-coptic:john:sa306" }
+    - { label: "IGNTP Coptic John sa 308", document: "urn:nabu:igntp-coptic:john:sa308" }
+    - { label: "IGNTP Coptic John sa 310", document: "urn:nabu:igntp-coptic:john:sa310" }
+    - { label: "IGNTP Coptic John sa 313", document: "urn:nabu:igntp-coptic:john:sa313" }
+    - { label: "IGNTP Coptic John sa 317", document: "urn:nabu:igntp-coptic:john:sa317" }
+    - { label: "IGNTP Coptic John sa 318", document: "urn:nabu:igntp-coptic:john:sa318" }
+    - { label: "IGNTP Coptic John sa 324", document: "urn:nabu:igntp-coptic:john:sa324" }
+    - { label: "IGNTP Coptic John sa 326", document: "urn:nabu:igntp-coptic:john:sa326" }
+    - { label: "IGNTP Coptic John sa 330", document: "urn:nabu:igntp-coptic:john:sa330" }
+    - { label: "IGNTP Coptic John sa 335", document: "urn:nabu:igntp-coptic:john:sa335" }
+    - { label: "IGNTP Coptic John sa 336", document: "urn:nabu:igntp-coptic:john:sa336" }
+    - { label: "IGNTP Coptic John sa 337", document: "urn:nabu:igntp-coptic:john:sa337" }
+    - { label: "IGNTP Coptic John sa 339", document: "urn:nabu:igntp-coptic:john:sa339" }
+    - { label: "IGNTP Coptic John sa 340", document: "urn:nabu:igntp-coptic:john:sa340" }
+    - { label: "IGNTP Coptic John sa 342", document: "urn:nabu:igntp-coptic:john:sa342" }
+    - { label: "IGNTP Coptic John sa 343", document: "urn:nabu:igntp-coptic:john:sa343" }
+    - { label: "IGNTP Coptic John sa 347", document: "urn:nabu:igntp-coptic:john:sa347" }
+    - { label: "IGNTP Coptic John sa 349", document: "urn:nabu:igntp-coptic:john:sa349" }
+    - { label: "IGNTP Coptic John sa 350", document: "urn:nabu:igntp-coptic:john:sa350" }
+    - { label: "IGNTP Coptic John sa 352", document: "urn:nabu:igntp-coptic:john:sa352" }
+    - { label: "IGNTP Coptic John sa 369", document: "urn:nabu:igntp-coptic:john:sa369" }
+    - { label: "IGNTP Coptic John sa 402", document: "urn:nabu:igntp-coptic:john:sa402" }
+    - { label: "IGNTP Coptic John sa 407", document: "urn:nabu:igntp-coptic:john:sa407" }
+    - { label: "IGNTP Coptic John sa 411", document: "urn:nabu:igntp-coptic:john:sa411" }
+    - { label: "IGNTP Coptic John sa 440", document: "urn:nabu:igntp-coptic:john:sa440" }
+    - { label: "IGNTP Coptic John sa 452", document: "urn:nabu:igntp-coptic:john:sa452" }
+    - { label: "IGNTP Coptic John sa 454", document: "urn:nabu:igntp-coptic:john:sa454" }
+    - { label: "IGNTP Coptic John sa 455", document: "urn:nabu:igntp-coptic:john:sa455" }
+    - { label: "IGNTP Coptic John sa 647", document: "urn:nabu:igntp-coptic:john:sa647" }
+    - { label: "IGNTP Coptic John sa 649", document: "urn:nabu:igntp-coptic:john:sa649" }
+    - { label: "IGNTP Coptic Rom sa 38", document: "urn:nabu:igntp-coptic:rom:sa38" }
+    - { label: "IGNTP Coptic Rom sa 98", document: "urn:nabu:igntp-coptic:rom:sa98" }
+    - { label: "IGNTP Coptic 1Cor sa 38", document: "urn:nabu:igntp-coptic:1cor:sa38" }
+    - { label: "IGNTP Coptic 1Cor sa 98", document: "urn:nabu:igntp-coptic:1cor:sa98" }
+    - { label: "IGNTP Coptic 2Cor sa 38", document: "urn:nabu:igntp-coptic:2cor:sa38" }
+    - { label: "IGNTP Coptic Gal ly 3", document: "urn:nabu:igntp-coptic:gal:ly3" }
+    - { label: "IGNTP Coptic Gal sa 4", document: "urn:nabu:igntp-coptic:gal:sa4" }
+    - { label: "IGNTP Coptic Gal sa 16L", document: "urn:nabu:igntp-coptic:gal:sa16l" }
+    - { label: "IGNTP Coptic Gal sa 35", document: "urn:nabu:igntp-coptic:gal:sa35" }
+    - { label: "IGNTP Coptic Gal sa 37", document: "urn:nabu:igntp-coptic:gal:sa37" }
+    - { label: "IGNTP Coptic Gal sa 38", document: "urn:nabu:igntp-coptic:gal:sa38" }
+    - { label: "IGNTP Coptic Gal sa 90", document: "urn:nabu:igntp-coptic:gal:sa90" }
+    - { label: "IGNTP Coptic Gal sa 96", document: "urn:nabu:igntp-coptic:gal:sa96" }
+    - { label: "IGNTP Coptic Gal sa 97", document: "urn:nabu:igntp-coptic:gal:sa97" }
+    - { label: "IGNTP Coptic Gal sa 98", document: "urn:nabu:igntp-coptic:gal:sa98" }
+    - { label: "IGNTP Coptic Gal sa 291L", document: "urn:nabu:igntp-coptic:gal:sa291l" }
+    - { label: "IGNTP Coptic Gal sa 292L", document: "urn:nabu:igntp-coptic:gal:sa292l" }
+    - { label: "IGNTP Coptic Gal sa 293L", document: "urn:nabu:igntp-coptic:gal:sa293l" }
+    - { label: "IGNTP Coptic Gal sa 296L", document: "urn:nabu:igntp-coptic:gal:sa296l" }
+    - { label: "IGNTP Coptic Gal sa 371", document: "urn:nabu:igntp-coptic:gal:sa371" }
+    - { label: "IGNTP Coptic Gal sa 400", document: "urn:nabu:igntp-coptic:gal:sa400" }
+    - { label: "IGNTP Coptic Eph sa 4", document: "urn:nabu:igntp-coptic:eph:sa4" }
+    - { label: "IGNTP Coptic Eph sa 16L", document: "urn:nabu:igntp-coptic:eph:sa16l" }
+    - { label: "IGNTP Coptic Eph sa 35", document: "urn:nabu:igntp-coptic:eph:sa35" }
+    - { label: "IGNTP Coptic Eph sa 37", document: "urn:nabu:igntp-coptic:eph:sa37" }
+    - { label: "IGNTP Coptic Eph sa 38", document: "urn:nabu:igntp-coptic:eph:sa38" }
+    - { label: "IGNTP Coptic Eph sa 39", document: "urn:nabu:igntp-coptic:eph:sa39" }
+    - { label: "IGNTP Coptic Eph sa 90", document: "urn:nabu:igntp-coptic:eph:sa90" }
+    - { label: "IGNTP Coptic Eph sa 96", document: "urn:nabu:igntp-coptic:eph:sa96" }
+    - { label: "IGNTP Coptic Eph sa 97", document: "urn:nabu:igntp-coptic:eph:sa97" }
+    - { label: "IGNTP Coptic Eph sa 291L", document: "urn:nabu:igntp-coptic:eph:sa291l" }
+    - { label: "IGNTP Coptic Eph sa 293L", document: "urn:nabu:igntp-coptic:eph:sa293l" }
+    - { label: "IGNTP Coptic Eph sa 296L", document: "urn:nabu:igntp-coptic:eph:sa296l" }
+    - { label: "IGNTP Coptic Eph sa 304L", document: "urn:nabu:igntp-coptic:eph:sa304l" }
+    - { label: "IGNTP Coptic Eph sa 371", document: "urn:nabu:igntp-coptic:eph:sa371" }
+    - { label: "IGNTP Coptic Eph sa 400", document: "urn:nabu:igntp-coptic:eph:sa400" }
+    - { label: "IGNTP Coptic Eph sa 507", document: "urn:nabu:igntp-coptic:eph:sa507" }
+    - { label: "IGNTP Coptic Phil sa 4", document: "urn:nabu:igntp-coptic:phil:sa4" }
+    - { label: "IGNTP Coptic Phil sa 37", document: "urn:nabu:igntp-coptic:phil:sa37" }
+    - { label: "IGNTP Coptic Phil sa 38", document: "urn:nabu:igntp-coptic:phil:sa38" }
+    - { label: "IGNTP Coptic Phil sa 90", document: "urn:nabu:igntp-coptic:phil:sa90" }
+    - { label: "IGNTP Coptic Phil sa 97", document: "urn:nabu:igntp-coptic:phil:sa97" }
+    - { label: "IGNTP Coptic Phil sa 371", document: "urn:nabu:igntp-coptic:phil:sa371" }
+    - { label: "IGNTP Coptic Phil sa 507", document: "urn:nabu:igntp-coptic:phil:sa507" }
+    - { label: "IGNTP Coptic Col sa 38", document: "urn:nabu:igntp-coptic:col:sa38" }
+    - { label: "IGNTP Coptic 1Thess sa 98", document: "urn:nabu:igntp-coptic:1thess:sa98" }
+    - { label: "IGNTP Coptic 1Tim sa 98", document: "urn:nabu:igntp-coptic:1tim:sa98" }
+    - { label: "IGNTP Coptic 2Tim sa 98", document: "urn:nabu:igntp-coptic:2tim:sa98" }
+    - { label: "IGNTP Coptic Heb sa 4", document: "urn:nabu:igntp-coptic:heb:sa4" }
+    - { label: "IGNTP Coptic Heb sa 37", document: "urn:nabu:igntp-coptic:heb:sa37" }
+    - { label: "IGNTP Coptic Heb sa 38", document: "urn:nabu:igntp-coptic:heb:sa38" }
+    - { label: "IGNTP Coptic Heb sa 97", document: "urn:nabu:igntp-coptic:heb:sa97" }
+    - { label: "IGNTP Coptic Heb sa 98", document: "urn:nabu:igntp-coptic:heb:sa98" }
 
 # P11-5: the Old Testament work — Septuagint (Swete, already in the catalog
 # under first1k-greek's tlg0527) beside the Clementine Vulgate's OT books.

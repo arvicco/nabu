@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="TEI-NTMSS.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+<teiHeader>
+<fileDesc>
+<titleStmt>
+<title type="document" n="sa 507">sa 507</title>
+</titleStmt>
+<publicationStmt>
+<publisher>
+<name type="org">The Institut für neutestamentliche Textforschung</name>
+</publisher>
+<availability>
+<p>
+<![CDATA[ (C) 2025 Akademie der Wissenschaften zu Göttingen<br/>Digitale Gesamtedition und Übersetzung des koptisch-sahidischen Alten Testaments ]]>
+</p>
+<p>
+<![CDATA[ This work is licensed under a <a rel="license" target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License<br/><span style="float:right;"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" /></span></a> ]]>
+</p>
+<p>
+<![CDATA[ (C) 2025 AHRC-DFG Project The Earliest Translations of the Pauline Epistles ]]>
+</p>
+</availability>
+</publicationStmt>
+<sourceDesc>
+<msDesc>
+<msIdentifier>
+<country>Spain</country>
+<settlement>Montserrat</settlement>
+<repository>Abadia de Montserrat</repository>
+<idno>P.Monts.Roca Inv. no. 607a</idno>
+</msIdentifier>
+</msDesc>
+</sourceDesc>
+<sourceDesc>
+<msDesc>
+<msIdentifier>
+<country>Spain</country>
+<settlement>Montserrat</settlement>
+<repository>Abadia de Montserrat</repository>
+<idno>P.Monts.Roca Inv. no. 607b</idno>
+</msIdentifier>
+</msDesc>
+</sourceDesc>
+<sourceDesc>
+<msDesc>
+<msIdentifier>
+<country>Spain</country>
+<settlement>Montserrat</settlement>
+<repository>Abadia de Montserrat</repository>
+<idno>P.Monts.Roca Inv. no. 608</idno>
+</msIdentifier>
+</msDesc>
+</sourceDesc>
+</fileDesc>
+<profileDesc>
+<langUsage>
+<language ident="sa"/>
+</langUsage>
+<handNotes>
+<handNote>
+<listWit>
+<witness xml:id="firsthand"/>
+</listWit>
+</handNote>
+</handNotes>
+</profileDesc>
+</teiHeader>
+<text xml:lang="sa">
+<body>
+
+
+
+<div type="book" n="Eph">
+<div type="chapter" n="Eph.2">
+<pb n="1110" type="page"/><cb n="1"/><ab n="Eph.2.15" part="F">
+<gap reason="lacuna" unit="line" extent="unspecified"/>
+<lb/>
+<w>
+<supplied source="transcriber" reason="lacuna">ϫⲉⲕⲁⲁⲥ</supplied>
+</w>
+<w>ⲉϥⲉⲥⲱⲛⲧ</w>
+<lb/>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲙ̄ⲡⲉⲥⲛⲁⲩ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲛ̄ϩⲏ</supplied>
+ⲧϥ
+</w>
+<w>
+ⲉⲩ
+<lb break="no"/>
+<supplied source="transcriber" reason="lacuna">ⲣⲱⲙⲉ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲛ̄ⲟⲩⲱⲧ</supplied>
+</w>
+<w>ⲛⲃⲣⲣⲉ</w>
+<lb/>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲉϥⲉⲓⲣⲉ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲛⲟⲩ</supplied>
+ⲉⲓⲣⲏⲛⲏ
+</w>
+</ab>
+<ab n="Eph.2.16">
+<w>ⲁⲩⲱ</w>
+<lb/>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲛ︤ϥ︥ϩⲟⲧ</supplied>
+ⲡⲟⲩ
+</w>
+<w>ⲙⲡⲉⲥⲛⲁⲩ</w>
+<lb/>
+<w>
+<supplied source="transcriber" reason="lacuna">ϩ︤ⲛ︥</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲟⲩ</supplied>
+ⲥⲱⲙⲁ
+</w>
+<w>ⲛⲟⲩⲱⲧ</w>
+<lb/>
+<w>ⲉⲡⲛⲟⲩⲧⲉ</w>
+<w>ϩⲓⲧ︤ⲙ︥</w>
+<w>
+ⲡⲉ
+<supplied source="transcriber" reason="lacuna">ⲥⲧⲁⲩⲣⲟⲥ</supplied>
+</w>
+<lb/>
+<w>ⲉⲁϥⲙⲟⲩⲟⲩⲧ</w>
+<w>
+ⲛ̄ⲧⲙ︤
+<supplied source="transcriber" reason="lacuna">ⲛ︥︤ⲧ︥</supplied>
+ϫⲁ
+<lb break="no"/>
+ϫⲉ
+</w>
+<w>ⲛ̄ϩⲏⲧϥ</w>
+</ab>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+<div type="book" n="Phil">
+<div type="chapter" n="Phil.3">
+<pb n="1150" type="page" break="no"/><cb n="1"/><ab n="Phil.3.4" part="F">
+<w part="F">ⲧⲁⲓ</w>
+<w>ⲟⲛ</w>
+<w>ⲙⲙⲁⲩ</w>
+<w>
+ⲙ
+<supplied source="transcriber" reason="lacuna">ⲡⲕⲁϩⲧⲏⲓ</supplied>
+</w>
+<lb/>
+<w>
+ⲉ
+<unclear reason="damage to page">ⲧⲥⲁⲣⲝ</unclear>
+</w>
+<w>ⲉϣⲱⲡⲉ</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲟⲩⲛⲕⲉ</supplied>
+<lb break="no"/>
+ⲟⲩⲁ
+</w>
+<w>ⲉⲙⲉⲉⲩⲉ</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲇⲉ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ϥⲕⲱ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲛ</supplied>
+<lb break="no"/>
+ϩⲧⲏϥ
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲉⲧⲥⲁⲣⲝ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲁⲛⲟⲕ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲛϩⲟ</supplied>
+<lb break="no"/>
+<supplied source="transcriber" reason="lacuna">ⲩⲟ</supplied>
+</w>
+</ab>
+<ab n="Phil.3.5">
+<w>ⲁⲛⲅ</w>
+<w>
+ⲟⲩⲥⲃⲃ
+<supplied source="transcriber" reason="lacuna">ⲉ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ϩ︤ⲙ︥</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲡⲁⲙⲉϩ</supplied>
+<lb break="no"/>
+ϣⲙⲟ
+<supplied source="transcriber" reason="lacuna">ⲩⲛ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲛϩⲟⲟⲩ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲉⲃⲟⲗ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ϩ︤ⲙ︥</supplied>
+</w>
+<lb/>
+<w>ⲡⲅⲉⲛⲟⲥ</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲙⲡⲓⲥⲣⲁⲏⲗ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲧⲉⲫⲩ</supplied>
+<lb break="no"/>
+<unclear reason="damage to page">ⲗⲏ</unclear>
+</w>
+<w>
+<unclear reason="damage to page">ⲛ</unclear>
+<supplied source="transcriber" reason="lacuna">ⲃⲉⲛⲓⲁⲙⲉⲓⲛ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲛϩⲉⲃⲣⲁⲓ</supplied>
+<lb break="no"/>
+<supplied source="transcriber" reason="lacuna">ⲟⲥ</supplied>
+</w>
+<w>ⲉⲃⲟⲗ</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ϩⲛ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲛϩⲉⲃⲣⲁⲓⲟⲥ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲙⲫⲁ</supplied>
+<lb break="no"/>
+<supplied source="transcriber" reason="lacuna">ⲣⲓⲥⲥⲁⲓⲟⲥ</supplied>
+</w>
+<w>ⲕⲁⲧⲁ</w>
+<w>
+ⲡⲛⲟⲙ
+<supplied source="transcriber" reason="lacuna">ⲟⲥ</supplied>
+</w>
+</ab>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+</div>
+</body>
+</text>
+</TEI>

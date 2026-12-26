@@ -1,0 +1,20 @@
+wiktionary-sem-pro:   # 02-sources row 767
+  adapter: Nabu::Adapters::WiktionarySemPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: true   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 279 entries / 4,675 reflex rows (40
+                 # etymon + 4,635 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the sem-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Semitic entries (lang_code sem-pro, stored
+  # sem-pro): a Proto-Semitic reconstruction shelf: reconstructed headwords
+  # with descendant trees into East Semitic (Akkadian) and West Semitic
+  # (Aramaic, Hebrew, Arabic, Ge'ez and the rest). Beside it: the Semitic
+  # wordlist of Kitchen et al. (kitchensemitic) and the attested Semitic
+  # shelves (wiktionary-akk, wiktionary-arc, wiktionary-gez). The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

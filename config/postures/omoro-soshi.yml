@@ -1,0 +1,19 @@
+sources:
+  omoro-soshi:
+    # kind: machine-postured — kind_map.yml genre facet fold.
+    # lect: machine-postured by the ryu → ryu:old override (config/lect_overrides.yml):
+    # the songs, the book titles and the headings on the registry's Old Okinawan
+    # stage, which names this source as its consumer. The 1710 colophon claims jpn
+    # (the court's written Japanese, a real anchor), declared.
+    dating: {posture: dated, note: "every book carries its compilation date as the index page
+        states it (class composition, the basis in raw): 嘉靖十年 1531 (book 1), 万暦四十一年 1613
+        (book 2), 天啓三年 1623 (books 3–16, 18–21); books 17 and 22, which the index leaves
+        undated, the anthology's span 1531–1623. The songs are older than their books, and the
+        surviving copy is the recopying of 1710 (the colophon) — the compilation is the claim
+        made — :structured lane"}
+    places: {posture: named, note: "Shuri, the royal court — the books' own titles name 首里王府;
+        the places sung of (Kudaka, Chinen, Sefa-utaki) ride the songs' text and book 22's
+        occasion headings, not a document place"}
+    script: {posture: implied, note: "hiragana with kanji as the manuscript writes them (ゝ and the
+        two-part repeat mark 〳〵 kept); the reading annotation in kanji-kana; Japan's script
+        for Old Okinawan"}

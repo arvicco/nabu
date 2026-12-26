@@ -9,7 +9,10 @@ sources:
         BY-SA, after Aland's Kurzgefasste Liste) keyed on the header's GA number: class
         attributed, the list named in date_raw, never the deposit's or the library's own claim.
         160 of 163 dated; the three supplements by a later hand (075S, 203S, 2865S) stay undated —
-        the list dates the host manuscript, not the supplement"}
+        the list dates the host manuscript, not the supplement. Galatians, Romans and GA 655
+        (2026-12-26): 230 of 397 documents carry a GA number the table holds; 15 are supplements
+        (undated by rule); 152 wait for rows the table lacks (122 GA numbers, the list pages read
+        for Ephesians only)"}
     places: {posture: unplaced, note: "msIdentifier (country, settlement, repository, idno) and
         msFrag (the parts of a manuscript held in several libraries) are the PRESENT holding,
         which rides metadata only — the ntvmr/rundata origin-axis stance; no origin or

@@ -1,0 +1,18 @@
+wiktionary-ber-pro:   # 02-sources row 773
+  adapter: Nabu::Adapters::WiktionaryBerPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, africa]
+  wired: true   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 221 entries / 2,878 reflex rows (13
+                 # etymon + 2,865 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the ber-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Berber entries (lang_code ber-pro, stored
+  # ber-pro): a Proto-Berber reconstruction shelf: reconstructed headwords
+  # with descendant trees into Northern, Eastern and Western Berber and
+  # Tuareg. Beside it: no Berber lexicon is held. The WiktionaryKaikki mold on
+  # the wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

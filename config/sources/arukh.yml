@@ -1,0 +1,20 @@
+arukh:   # 02-sources row 791
+  adapter: Nabu::Adapters::Arukh
+  adopted: "2026-12-26"
+  axes: [hebrew]
+  wired: true  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 8,373 heb entries (one per headword
+                 # paragraph of the 298 parts), 0 errored, 132 paragraphs
+                 # skipped by rule (letter headings, closing rhymes, the closing
+                 # poems) — dry parse 2026-12-26 of commit 70485823. The README's
+                 # per-letter counts agree except ח (431/430) and ס (446/444).
+                 # Eyeball `nabu define וָאלֵי --lang heb`.
+  # Nathan ben Jehiel of Rome, Sefer he-Arukh (finished 1101), Kohut's text
+  # (Aruch Completum, Vienna 1878–92), Hebrew read from the scans with an
+  # English translation, in the Open Seforim project (ed. Ezra Brand). Text
+  # quality: Hebrew read from the scan against the OCR draft and Sefaria's
+  # print; English a language-model translation, directed and reviewed by the
+  # editor. LICENCE, README verbatim: "Texts and translation: CC BY-SA 4.0."
+  # → attribution. Route: git main, sparse cone data/he + data/en (~12 MB;
+  # the repo is 341 MB with its scans).
+  sync_policy: manual

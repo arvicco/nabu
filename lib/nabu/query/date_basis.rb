@@ -89,6 +89,39 @@ module Nabu
         end
         names.sort
       end
+
+      # { document_id => its PRIMARY dated row } for +document_ids+ — document
+      # grain, at least one bound, the least (rank, coalesce(not_before,
+      # not_after), id): this module's rule, read off the document_id index
+      # (one read, never a scan). Rows carry :document_id, :id, :not_before,
+      # :not_after, :date_class, :axis_source. {} on a catalog without the
+      # timeline.
+      def primary_rows(catalog, document_ids)
+        return {} if document_ids.empty? || !catalog.table_exists?(:document_axes)
+
+        catalog[:document_axes].where(document_id: document_ids, passage_seq_from: nil)
+                               .where(Sequel.|(Sequel.~(not_before: nil), Sequel.~(not_after: nil)))
+                               .select(:document_id, :id, :not_before, :not_after, :date_class, :axis_source)
+                               .all.group_by { |row| row[:document_id] }
+                                   .transform_values do |rows|
+                                     rows.min_by { |row| [rank(row), row[:not_before] || row[:not_after], row[:id]] }
+                                   end
+      end
+
+      # The signed century index (Nabu::Timeline's: 1st c. CE = 1, 1st c.
+      # BCE = -1) of the midpoint of one row's bounds, taken on the
+      # astronomical year line as the lemma card's rollup takes its
+      # envelope's (Store::LemmaRollup.document_dates); one bound alone is
+      # its own midpoint. nil when neither bound is held.
+      def century(not_before, not_after)
+        low = not_before || not_after
+        high = not_after || not_before
+        return nil if low.nil?
+
+        astronomical = ->(year) { year.negative? ? year + 1 : year }
+        mid = (astronomical.call(low) + astronomical.call(high)) / 2
+        mid.positive? ? (mid + 99) / 100 : -((100 - mid) / 100)
+      end
     end
   end
 end

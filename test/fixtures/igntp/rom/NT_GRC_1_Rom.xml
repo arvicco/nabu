@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE TEI>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="GA1">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>A transcription of Romans in 1</title>
+        <title type="document" n="1" key="30001">GA 1</title>
+        <title type="collection" level="s" xml:lang="en">The New Testament</title>
+        <title type="collection" level="s" xml:lang="de">Das Neue Testament</title>
+        <title type="work" level="m" n="Rom" xml:lang="en">The Epistle to the Romans</title>
+        <title type="short" level="m" n="Rom" xml:lang="en">Romans</title>
+        <respStmt>
+          <resp>Created by</resp>
+          <name type="org">The International Greek New Testament Project</name>
+        </respStmt>
+        <respStmt>
+          <resp>Transcribed by</resp>
+          <name type="person">Peter J. Montoro IV</name>
+        </respStmt>
+        <respStmt>
+          <resp>Transcribed by</resp>
+          <name type="person">Dimitra Maravelaki</name>
+        </respStmt>
+        <respStmt>
+          <resp>Reconciled by</resp>
+          <name type="person">Amy Myshrall</name>
+        </respStmt>
+        <sponsor>
+          <name type="org">The Institute for Textual Scholarship and Electronic Editing</name>
+        </sponsor>
+      </titleStmt>
+      <editionStmt>
+        <edition n="1.1">Version 1.1, created on <date>16.1.2019</date>, archived on the University of Birmingham eData repository on <date>13.5.2024</date>.</edition>
+      </editionStmt>
+      <publicationStmt>
+        <publisher>
+          <name type="org">The Institute for Textual Scholarship and Electronic Editing</name>
+          <name type="org">University of Birmingham</name>
+        </publisher>
+        <date>13.5.2024</date>
+        <availability>
+          <p>Available for noncommercial re-use provided attribution is made to the original creators and the subsequent derivative is licensed as ShareAlike (Creative Commons by-nc-sa)</p>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <country>Switzerland</country>
+            <settlement>Basel</settlement>
+            <repository>Universitätsbibliothek</repository>
+            <idno>AN IV 2</idno>
+            <altIdentifier type="GA">
+              <idno>1</idno>
+            </altIdentifier>
+            <altIdentifier type="Liste">
+              <idno>30001</idno>
+            </altIdentifier>
+          </msIdentifier>
+        </msDesc>
+        <listWit>
+          <witness xml:id="firsthand"/>
+          <witness xml:id="corrector"/>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc n="1.6">
+      <projectDesc>
+        <p>This transcription was made by the International Greek New Testament Project in its work towards the Editio Critica Maior.</p>
+      </projectDesc>
+      <editorialDecl>
+        <p>This transcription was produced using the online transcription editor developed by the Center for Digital Humanities at the University of Trier as part of the Workspace for Collaborative Editing Project between 2010 and 2013 and made available for use by the Institute for Textual Scholarship and Electronic Editing and the University of Birmingham.</p>
+        <p>The XML specifications used are version 1.6 of the IGNTP Guidelines available at <ptr target="http://epapers.bham.ac.uk/4301/"/></p>
+      </editorialDecl>
+      <variantEncoding method="parallel-segmentation" location="internal"/>
+    </encodingDesc>
+  </teiHeader>
+  <text xml:lang="grc">
+    <body>
+
+
+<div type="book" n="Rom"><div type="chapter" n="Rom.1"><pb n="72r" type="folio" xml:id="P72r-1"/><cb n="P72rC1-1"/><ab n="Rom.1.1"><w>παυλος</w><w>δουλος</w><w><abbr type="nomSac"><hi rend="overline">ιυ</hi></abbr></w><w><abbr type="nomSac"><hi rend="overline">χυ</hi></abbr></w><w>κλητος</w><w>αποστολος</w>
+<lb n="P72rC1L-1"/><w>αφωρισμενος</w><w>εις</w><w>ευαγγελιον</w><w><abbr type="nomSac"><hi rend="overline">θυ</hi></abbr></w></ab><ab n="Rom.1.2"><w>ο</w><w>προ
+<lb n="P72rC1L-1" break="no"/>επηγγειλατο</w><w>δια</w><w>των</w><w>προφητων</w><w>αυτου</w>
+<pb n="72v" type="folio" xml:id="P72v-1"/>
+<cb n="P72vC1-1"/>
+<lb n="P72vC1L-1"/><w>εν</w><w>γραφαις</w><w>αγιαις</w></ab></div></div></body>
+  </text>
+</TEI>

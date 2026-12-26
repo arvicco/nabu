@@ -119,21 +119,16 @@ module Nabu
         live_docs = catalog[:documents].where(Sequel[:documents][:withdrawn] => false)
         stored_codes = live_docs.exclude(Sequel[:documents][:language] => nil).distinct.select_map(:language)
         languages = stored_codes.size
-        # Every stored code's passages (one grouped pass, the same scan the
-        # top-16 cut always paid), then the registry fold: a language held
-        # under two codes is ONE row of the census.
-        by_code = live_docs.exclude(Sequel[:documents][:language] => nil)
-                           .join(:passages, document_id: :id).where(Sequel[:passages][:withdrawn] => false)
-                           .group(Sequel[:documents][:language])
-                           .select { [documents[:language].as(:language), count.function.*.as(:passages)] }
-                           .all
+        # Every stored code's passages and the passage headline in one
+        # grouped pass, then the registry fold: a language held under two
+        # codes is ONE row of the census.
+        by_code, passages = self.class.passage_census(catalog)
         top = self.class.fold_languages(by_code)
         tiers = fulltext[:passage_lemmas].group_and_count(:tier).as_hash(:tier, :count)
         gold, gold_copies = self.class.gold_counted_once(tiers["gold"].to_i, catalog)
         silver = tiers["silver"].to_i
         silver_langs = fulltext[:passage_lemmas].where(tier: "silver").distinct.select(:language).count
         documents = live_docs.count
-        passages = catalog[:passages].where(withdrawn: false).count
         entries = catalog[:dictionary_entries].where(withdrawn: false).count
         reg = registry_breakdown
         kind = kind_headline(catalog)
@@ -332,6 +327,24 @@ module Nabu
       # largest first (ties by code), each {"code", "passages", "millions",
       # "stored"} — "stored" lists every stored code the row sums, largest
       # first, so a page can show the variants.
+      # [by_code, live]: the live passages grouped by their document's
+      # stored language code (code-less documents left out of the rows),
+      # and their total. "Live" is the fulltext indexer's membership
+      # predicate — a live passage of a live document — the same count the
+      # gate's held-vs-searchable probe reads (AcquisitionProbe.held_counts),
+      # so the site's headline and the probe never differ by the
+      # still-flagged-live passages of a withdrawn document. One grouped
+      # pass over the join, the scan the top-languages cut always paid.
+      def self.passage_census(catalog)
+        rows = catalog[:documents].where(Sequel[:documents][:withdrawn] => false)
+                                  .join(:passages, document_id: :id).where(Sequel[:passages][:withdrawn] => false)
+                                  .group(Sequel[:documents][:language])
+                                  .select { [documents[:language].as(:language), count.function.*.as(:passages)] }
+                                  .all
+        live = rows.sum { |row| row.fetch(:passages) }
+        [rows.reject { |row| row.fetch(:language).nil? }, live]
+      end
+
       def self.fold_languages(rows, aliases: Query::LanguageAliases)
         folded = rows.group_by { |row| aliases.canonical(row.fetch(:language)) }.map do |code, group|
           stored = group.sort_by { |row| [-row.fetch(:passages), row.fetch(:language)] }

@@ -3176,6 +3176,15 @@ module MCP
       assert_match(/by_work: one hit per passage held/, body["note"])
     end
 
+    def test_a_quoted_phrase_search_leads_with_the_earliest_holder
+      seed_copied_parallels
+      body = payload(call("nabu_search", { "query" => '"ἄνδρα μοι"' }))
+
+      assert_equal "urn:d:older:1", body["matches"].first["urn"],
+                   "the quotation marks bind the words; the precedence rule still orders the page"
+      assert_match(/earliest-composed text holding these words/, body["note"])
+    end
+
     def test_search_refuses_by_work_outside_plain_text
       seed_corpus
       assert_raises(Nabu::MCP::Tools::InvalidArguments) do

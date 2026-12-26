@@ -42,7 +42,8 @@ module MCP
                       place script kind facets meter meter_pattern words lect fuzzy translations annotations
                       sense sense_gloss betacode scan count by_work sort limit include_restricted], search
       show = Nabu::MCP::Tools::SHOW_SCHEMA.fetch(:properties).keys
-      assert_equal %i[urn parallel parallel_lang max_passages segmented senses include_restricted], show
+      # context: the reading-window bump (2026-12-26), the CLI's show --context.
+      assert_equal %i[urn parallel parallel_lang max_passages segmented senses context include_restricted], show
     end
 
     # The tool-annotations bump (2026-10-22): every registered tool advertises

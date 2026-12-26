@@ -27,7 +27,7 @@ run on the live library on 25 December 2026 and answered as described.
 | Who quotes this passage | `nabu parallels URN` | `nabu_parallels` | `nabu parallels urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — the texts that quote μῆνιν ἄειδε |
 | The mined cross-references | `nabu links URN` | `nabu_links` | `nabu links urn:nabu:sblgnt:matt:4.4` — the verse's other editions and the patristic echoes |
 | Formulas and a text's vocabulary | `nabu formulas SCOPE` · `nabu vocab URN` | — | `nabu formulas aspr --min-count 5` — *saga hwæt ic hatte* among the Old English formulas |
-| Cite a passage | `nabu cite URN` · `nabu changelog SOURCE` | — | `nabu cite urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — licence, revision, text hash, library state |
+| Cite a passage | `nabu cite URN` · `nabu changelog SOURCE` | `nabu_show` (its `citation`) | `nabu cite urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — licence, revision, text hash, library state |
 | Look a word up | `nabu define LEMMA` | `nabu_define` | `nabu define μῆνις` — LSJ first, its citations resolved to held passages |
 | Walk a word's etymology | `nabu etym LEMMA` | `nabu_etym` | `nabu etym богъ --lang chu` — \*bogъ, then \*bʰeh₂g- |
 | Cognates side by side | `nabu cognates TARGET` | `nabu_cognates` | `nabu cognates "LUKE 14.34" --langs got,chu` — Gothic *salt* beside Slavonic *солъ* |
@@ -181,7 +181,7 @@ frequency claim rests on a count rather than on a page of hits:
 
 ```
 $ bin/nabu search manibus --lang lat --count
-242978 passages match (every match counted under the filters)
+245226 passages match (every match counted under the filters)
 ```
 
 **Copies folded** (`search QUERY --by-work`) gives one hit per passage
@@ -406,7 +406,9 @@ answer — is
 
 **Retrieval by citation** (`nabu show URN`) returns a passage, a whole
 document, or a citation range, with license, revision, and the full
-provenance trail. `--random` pulls something off a shelf; `--parallel`
+provenance trail. `--context N` lists the N lines before and after a
+passage, the passage marked, and the card names the document's own page
+upstream where the library holds one. `--random` pulls something off a shelf; `--parallel`
 pairs the aligned English translation, span-grouped and honest when the
 translation's citation grain is coarser than the original:
 
@@ -670,7 +672,16 @@ the other.
 
 ```
 $ bin/nabu parallels urn:nabu:sblgnt:matt:4.4
+parallels of urn:nabu:sblgnt:matt:4.4 — ΚΑΤΑ ΜΑΘΘΑΙΟΝ
+  also held in 16: urn:cts:greekLit:tlg0031.tlg001.cllg-grc1:4.4, … and 13 more (--long)
+urn:cts:greekLit:tlg0527.tlg005.1st1K-grc1:8.3 [grc]  score 0.20 · 9 grams · composed earlier
+  ουκ επ αρτω μονω ζησεται ο ανθρωποσ αλλ επι παντι ρηματι
+  εκπορευομενω δια στοματοσ θεου
+…
 ```
+
+(live run of 26 December 2026) — the first hit is Deuteronomy 8:3 in
+the Septuagint, the verse Jesus quotes, then Philo and the fathers.
 
 At corpus scale the same engine runs as a **batch producer**
 (`parallels SCOPE --batch`): per-language tuning profiles
@@ -733,8 +744,9 @@ on the [axis pages]({{ '/axis/' | relative_url }}) — was run live
 against this library before it was written down; nothing is invented.
 
 - **“Who quotes the opening of the Iliad?”** — `nabu_parallels` on
-  Iliad 1.1 returns Galen, Aristotle's *Ars Rhetorica*, and Sextus
-  Empiricus (seven loci) sharing μῆνιν ἄειδε, each with the matched
+  Iliad 1.1 returns Galen, a spurious *Ars Rhetorica*, Sextus
+  Empiricus (seven loci) and Dio Chrysostom's Trojan oration sharing
+  μῆνιν ἄειδε, each with the matched
   phrase and a urn `nabu_show` opens in pristine text.
 - **“Show me MARK 2.3 in every witness.”** — `nabu_align` returns
   every witness that attests the verse at once: the Greek editions and

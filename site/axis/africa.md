@@ -9,7 +9,7 @@ description: >-
 
 Africa beyond the Egyptian and Ethiopic desks: the NEH Ajami collection's Hausa, Mandinka, Fula and Wolof manuscripts in romanized transcription, the public-domain reference shelf in archive.org's uncorrected OCR — Griffith's Old Nubian texts, the Swahili of Steere, Taylor, Büttner and Velten, Schön's and Robinson's Hausa, Hanoteau's Tuareg grammar and Kabyle poetry, Koelle's Vai — and the Old Nubian UD treebank, the medieval Nile kingdoms' language parsed word by word.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: PD African-languages reference shelf (`africa-pd`) · African Ajami Library (`bu-ajami`) · Wiktionary Proto-Bantu (`wiktionary-bnt-pro`) · Old Nubian UD Treebank (Innokentii Smirnov) (`old-nubian-ud`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: PD African-languages reference shelf (`africa-pd`) · African Ajami Library (`bu-ajami`) · Wiktionary Proto-Bantu (`wiktionary-bnt-pro`) · Wiktionary Proto-Berber (`wiktionary-ber-pro`) · Old Nubian UD Treebank (`old-nubian-ud`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -32,16 +32,18 @@ nabu search WORD --axis africa   # a query scoped to this desk's shelves
 
 ## The shelves
 
-A source wears every desk it serves — these four answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these six answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
 | `africa-pd` | texts | open | 10 docs / 3,536 passages |
 | `bu-ajami` | texts | nc | 80 docs / 705 passages |
 | `old-nubian-ud` | texts | nc | 1 docs / 124 passages |
+| `wiktionary-ber-pro` | dictionary | attribution | 221 entries |
 | `wiktionary-bnt-pro` | dictionary | attribution | 663 entries |
+| `wiktionary-bnt-sab-pro` | dictionary | attribution | not synced yet |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `bnt-pro` 663 · `fuf` 20 · `ha` 20 · `mnk` 20 · `wo` 20 · `eng` 6 · `fra` 2 · `deu` 1 · `onw` 1 · `sw` 1.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `bnt-pro` 663 · `ber-pro` 221 · `fuf` 20 · `ha` 20 · `mnk` 20 · `wo` 20 · `eng` 6 · `fra` 2 · `deu` 1 · `onw` 1 … and 1 more (`nabu axis africa` lists all).
 
 ---
 

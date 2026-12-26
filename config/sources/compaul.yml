@@ -1,0 +1,26 @@
+compaul:   # 02-sources row 793
+  adapter: Nabu::Adapters::Compaul
+  adopted: "2026-12-26"
+  axes: [biblical]
+  wired: true   # first sync pending: four GETs (Romans.zip 633,935 B, 1Corinthians.zip
+                 # 565,483 B, 2Corinthians.zip 405,077 B, Galatians.zip 281,139 B), seconds.
+                 # Expect 112 documents / 19,208 passages / 4 skipped by rule (the Stuttgart
+                 # Vulgate base texts) / 0 unrecognized / 1 errored (1 Corinthians' VL 77, an
+                 # upstream file left malformed at line 259). Show
+                 # urn:nabu:compaul:gal:vl75:gal.1.1 ("Paulus apostolus non ab hominibus neque
+                 # per hominem sed per ihm xpm …"), probe nabu search "apostolus non ab
+                 # hominibus" --source compaul; then flip
+  sync_policy: manual   # fixed DOI'd deposits, each sha256-pinned; a held deposit is reused
+  # COMPAUL — the ERC project's transcriptions of the Old Latin witnesses of
+  # Romans, 1–2 Corinthians and Galatians (University of Birmingham, H. A. G.
+  # Houghton, 2011–16; eData records 209–212, 2018): the Vetus Latina
+  # manuscripts (Gigas, Claromontanus, Sangermanensis, Boernerianus,
+  # Augiensis, the Book of Armagh, the Freising fragments, the León
+  # palimpsest, the Bobbio Bible, lectionaries) and the Latin text of the
+  # letters in the commentators and florilegia (Ambrosiaster, Augustine,
+  # Jerome, Pelagius, Marius Victorinus, Rufinus' Origen, the Latin Theodore,
+  # Cassiodorus, Cyprian, the Specula). One TEI file per witness and letter in
+  # the ntvmr-tei family. Document = witness × letter
+  # (urn:nabu:compaul:gal:vl75), passage = verse (…:gal.1.1). License CC BY
+  # 4.0 (each record, every header) → attribution. Every witness joins the nt
+  # alignment hub.

@@ -1,0 +1,23 @@
+wiktionary-ryu:   # 02-sources row 786
+  adapter: Nabu::Adapters::WiktionaryRyu
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [japonic]
+  wired: true  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 1,203 entries / 347 reflex rows (250
+                 # etymon + 97 descendant), 188 of them glossless (kanji character
+                 # records, loaded), 0 headwordless skips (dry parse 2026-12-26 of
+                 # the ryu split of the 2026-10-30 extraction). 18 of the records
+                 # are form-of only; the family rule loads them. Upstream
+                 # advertises "956 distinct words" — the split's 1,203 records
+                 # carry exactly 956 distinct words (one record per part of
+                 # speech, 213 of them character records).
+  # English Wiktionary's Okinawan entries (lang_code ryu, stored ryu): the
+  # library's second Okinawan lexicon beside the Okinawa-go Jiten
+  # (okinawa-go-jiten): kanji and kana headwords with their readings,
+  # Proto-Ryukyuan and Japanese etymons, and first attestations in the Ming
+  # envoys' word lists where Wiktionary states them. Beside it: the
+  # Proto-Ryukyuan shelf (wiktionary-jpx-ryu-pro) one rung above. The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

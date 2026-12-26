@@ -317,7 +317,16 @@ relevance-ranked and bounded, with an honest "showing k of N"
 note; a no-match response carries a one-line coverage hint so an empty result
 is interpretable. Each hit returns urn, language, license_class, source, the
 document title, and a bounded text/snippet (lemma hits also return the matched
-surface forms, and a morph-filtered hit its decoded `morph` evidence).
+surface forms, and a morph-filtered hit its decoded `morph` evidence). A hit
+whose document is dated carries `date` — `{span, basis, century}`: the bounds
+and class of the document's primary dated row (`Query::DateBasis`: the row
+`nabu show` renders — document grain, a bound held, composition before
+artifact before attributed before edition before a silver estimate, then the
+earliest) and the century of that row's midpoint — read for the whole page
+at once (two indexed reads), never per hit; an undated document's hit carries
+no `date`. A `sort: "date"` page keeps its own `date`, whose century is the
+lemma card's (the envelope over all the document's dated rows); the two
+differ only for a document dated by several rows.
 
 ### `nabu_show`
 
@@ -373,6 +382,30 @@ gloss}`) resolving every cited id the sense shelf holds (an unheld id is
 simply absent from the map). Not applicable (a source with no ruled token
 senses, a dictionary entry, a server started without the facet map): one
 top-level `senses_note`. Flag off: byte-identical payloads.
+
+`context: N` (contract bump 2026-12-26) mirrors `nabu show URN --context N`:
+on a passage urn the payload gains a present-only `window` — `{anchor,
+passages, more_before, more_after}`: up to N lines before and N after the
+passage in the document's stored order, the passage among them, each line
+with its urn, language and license_class, and the counts of the document's
+lines left outside (`Query::Show#window`; N capped at 99). The window is the
+document around THIS line, never the document's first lines; a reader pages
+on by asking again with the first or last listed urn. Any other urn answers a
+present-only `window_note` instead. A withheld document answers only its
+note, window or not.
+
+Two further present-only keys (2026-12-26): `citation` — on a passage or a
+document, exactly the text `nabu cite URN` prints (`Query::Cite` rendered by
+`CiteFormat.text`, the one renderer: author, title, urn, revision, source and
+upstream pin, licence, content hash, Nabu version and library state); and
+`document_url` — the document's own page upstream, read from the metadata
+field its source's line in `config/document_addresses.yml` names, only where
+the catalogue holds a web address there; else, for a source fetched by git
+with one pin on GitHub or GitLab whose `canonical/<slug>/` is the checkout,
+the document's stored file at the pinned commit in the host's documented
+blob form (`Nabu::DocumentAddresses.git_blob`). Nothing else is guessed. A
+Perseus-family citation also names the printed edition (`Edition:` — the
+TEI header's editors and imprint date, as `nabu cite` prints it).
 
 ### `nabu_concord`
 
@@ -1157,7 +1190,11 @@ set for a lemma to them, and added the `sort` key (additive — the CLI's
 a second 2026-12-23 change gave nabu_search's `lemma` miss a present-only
 `form_of` key (no schema key added — the lemmas an inflected form belongs
 to, the CLI's `nabu lemma FORM` / `search --lemma FORM` answer; pinned in
-`test/mcp/tools_form_of_test.rb`).
+`test/mcp/tools_form_of_test.rb`); the 2026-12-26 bump added nabu_show's
+`context` key (additive — the CLI's `show --context N`: on a passage urn a
+present-only `window` of the lines around it), and, with no schema key,
+nabu_show's present-only `citation` and `document_url` keys and a
+present-only `date` on every nabu_search hit whose document is dated.
 Live MCP servers serve the old schema until restarted.
 
 | Capability | CLI surface | MCP tool | Status |
@@ -1179,7 +1216,7 @@ Live MCP servers serve the old schema until restarted.
 | Declared annotation-layer search | `search --annotations` (`Query::AnnotationSearch` — the `Nabu::AnnotationKeys` layers: standardized/regularized spellings, margin notes, footnotes, editors' notes) | `nabu_search` `annotations: true` — `Query::AnnotationSearch`, lang/license/source/axis/limit | **added 2026-11-07** (pinned) |
 | Held-work alignment | `nabu align "Iliad 1.1"` (the work registry fallback, `Query::WorkAlign`) | `nabu_align` — the same `Query::Align#run`, so a ref the curated registry cannot answer resolves through the work registry with no schema change | parity (shared query path) |
 | One hit per passage held | `search --by-work` (`Query::PassageCopies#group`) | `nabu_search` `by_work: true` — present-only `also_held_in` per match (bump 2026-12-20) | parity (shared query path) |
-| The work before its quotations | `search` (two or more plain words) and `parallels` order (`Query::Precedence`) | `nabu_search` (plain text) and `nabu_parallels` — the same rule, a note clause when it moved the head | parity (shared query path) |
+| The work before its quotations | `search` (two or more plain words, quoted as a phrase or not) and `parallels` order (`Query::Precedence`) | `nabu_search` (plain text) and `nabu_parallels` — the same rule, a note clause when it moved the head | parity (shared query path) |
 | The work line on a shown document | `nabu show` work line (`Query::Works#memberships`) | `nabu_show` — present-only `works` list (key, title, role, the other holdings capped at 8 with `others_total` and a `note` when cut; `works_note` past 8 works) | parity (shared query path; pinned in `test/mcp/tools_show_record_test.rb`) |
 | Author, licence wording, upstream address on a shown passage/document/range | `nabu show` author and upstream lines; `nabu cite` licence wording | `nabu_show` — present-only `author` (" · "-joined facet values), `license` (the source's wording; absent when the document's class is overridden), `upstream` (`{url, pins: [{repo_url, sha, retrieved, basis}]}`, `Query::UpstreamPins`); `nabu_search` text hits carry `author` | parity (shared query path; pinned in `test/mcp/tools_show_record_test.rb`) |
 | Token gloss-line search | `search --gloss-lines` (`Query::GlossLineSearch` — passages whose token glosses match, bhsa/achemenet/aes/tlhdig) | — | **documented gap** — MCP exposure pending (the `translations: true` shape is the template) |

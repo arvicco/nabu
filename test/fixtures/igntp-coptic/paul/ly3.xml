@@ -1,0 +1,308 @@
+<?xml-model href="TEI-NTMSS.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+<teiHeader>
+<fileDesc>
+<titleStmt>
+<title type="document" n="ly 3">ly 3</title>
+</titleStmt>
+<publicationStmt>
+<publisher>
+<name type="org">The Institut für neutestamentliche Textforschung</name>
+</publisher>
+<availability>
+<p>
+<![CDATA[ (C) 2025 Akademie der Wissenschaften zu Göttingen<br/>Digitale Gesamtedition und Übersetzung des koptisch-sahidischen Alten Testaments ]]>
+</p>
+<p>
+<![CDATA[ This work is licensed under a <a rel="license" target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License<br/><span style="float:right;"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" /></span></a> ]]>
+</p>
+<p>
+<![CDATA[ (C) 2025 AHRC-DFG Project The Earliest Translations of the Pauline Epistles ]]>
+</p>
+</availability>
+</publicationStmt>
+<sourceDesc>
+<msDesc>
+<msIdentifier>
+<country>USA</country>
+<settlement>Ann Arbor/Mich.</settlement>
+<repository>University Library</repository>
+<idno>P. Mich. Inv. No. 3535</idno>
+</msIdentifier>
+</msDesc>
+</sourceDesc>
+</fileDesc>
+<profileDesc>
+<langUsage>
+<language ident="cop-ly"/>
+</langUsage>
+<handNotes>
+<handNote>
+<listWit>
+<witness xml:id="firsthand"/>
+</listWit>
+</handNote>
+</handNotes>
+</profileDesc>
+</teiHeader>
+<text xml:lang="cop-ly">
+<body>
+<pb n="990" type="page"/>
+<cb n="1"/>
+<gap reason="lacuna" unit="line" extent="unspecified"/>
+<lb/>
+<div type="book" n="Gal">
+<div type="chapter" n="Gal.5">
+<ab n="Gal.5.11" part="F">
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<w>
+<unclear reason="damage to page">ϣ</unclear>
+</w>
+<w>
+ⲙⲡ
+<unclear reason="damage to page">ⲥ</unclear>
+ⲃⲃⲉ
+</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<w>
+<gap reason="illegible" unit="char" extent="1"/>
+ⲱⲓ̈
+</w>
+<w>ⲁⲣⲁ</w>
+<w>
+ⲁⲡ
+<unclear reason="damage to page">ⲓ</unclear>
+</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<w>
+<unclear reason="damage to page">ⲱ</unclear>
+ⲥϥ
+</w>
+</ab>
+<ab n="Gal.5.12">
+<w>
+ⲉ
+<gap reason="illegible" unit="char" extent="2"/>
+ⲡⲱϩ
+</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+ⲉⲧϣⲧⲁⲣⲧ
+<supplied source="transcriber" reason="lacuna">ⲣ</supplied>
+</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+</w>
+</ab>
+<ab n="Gal.5.13">
+<w>
+ⲁⲩⲧⲁϩⲙ
+<gap reason="illegible" unit="char" extent="1"/>
+</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<unclear reason="damage to page">ⲥ</unclear>
+ⲛⲏⲩ
+</w>
+<w>
+ⲙⲟ
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+</w>
+<lb/>
+<w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+ⲡⲉ
+</w>
+<w>
+ⲁⲩⲁ
+<gap reason="illegible" unit="char" extent="1"/>
+</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<w>ⲡⲏ</w>
+<w>
+ⲣ̄ϭⲁ
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+</w>
+<lb/>
+<w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+</w>
+</ab>
+<ab n="Gal.5.14">
+<w>
+<unclear reason="damage to page">ⲅ</unclear>
+ⲁⲣ
+</w>
+<w>
+ⲧⲏⲣ
+<unclear reason="damage to page">ϥ</unclear>
+</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<w>ⲁⲃⲁⲗ</w>
+<w>
+ⳉ
+<supplied source="transcriber" reason="lacuna">ⲛ</supplied>
+</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+</w>
+</ab>
+<ab n="Gal.5.15" part="I">
+<w>ⲉⲓ</w>
+<w>ⲧⲉ</w>
+<w>
+ϣ
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+</w>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<gap reason="illegible" unit="char" extent="1"/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<gap reason="lacuna" unit="line" extent="unspecified"/>
+</ab>
+</div>
+</div>
+<pb n="1000" type="page"/>
+<cb n="1"/>
+<gap reason="lacuna" unit="line" extent="unspecified"/>
+<lb/>
+<div type="book" n="Gal">
+<div type="chapter" n="Gal.5">
+<ab n="Gal.5.22" part="F">
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<w>
+<unclear reason="damage to page">ⲅ</unclear>
+ⲁⲡⲏ
+</w>
+<w>
+ⲡⲣⲉϣ
+<unclear reason="damage to page">ⲉ</unclear>
+</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<w>
+<abbr type="nomSac">ⲭ︤ⲥ︥</abbr>
+</w>
+<w>
+ⲧⲙ︤ⲛ︦ⲧ︥ⲡⲉ
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+</w>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+</ab>
+<ab n="Gal.5.23">
+<w>ⲕⲣⲁⲧⲓⲁ</w>
+<w>ⲙ︤ⲛ︥</w>
+<w>
+<unclear reason="damage to page">ⲛ</unclear>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+</w>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+</ab>
+<ab n="Gal.5.24">
+<w>
+<unclear reason="damage to page">ⲛ</unclear>
+ⲁⲡ
+<abbr type="nomSac">ⲭ︤ⲥ︥</abbr>
+</w>
+<w>
+ⲇ
+<unclear reason="damage to page">ⲉ</unclear>
+</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<w>
+ⲛ̄ⲉⲡⲓⲑⲩⲙ
+<supplied source="transcriber" reason="lacuna">ⲓⲁ</supplied>
+</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+</ab>
+<ab n="Gal.5.25">
+<w>
+<gap reason="lacuna" unit="char" extent="1"/>
+ϩⲛⲉⲥⲉⲙ
+</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+</ab>
+<ab n="Gal.5.26">
+<w>
+<gap reason="illegible" unit="char" extent="1"/>
+ϥϣⲟⲩⲉ
+<supplied source="transcriber" reason="lacuna">ⲓⲧ</supplied>
+</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<w>ⲛⲓ</w>
+<w>
+ⲁⲛ︤ⲛ︥
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+</w>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+</ab>
+</div>
+<div type="chapter" n="Gal.6">
+<ab n="Gal.6.1" part="I">
+<w>
+<gap reason="illegible" unit="char" extent="1"/>
+ⲱⲱⲥ
+</w>
+<w>ⳉ︤ⲛ︥</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲥ︤</supplied>
+ⲃ︥ⲧⲉⲡⲉⲓ̈
+</w>
+<w>ⲛ̄ⲧ</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<w>ⲙⲟⲩⳉ</w>
+<w>
+ⲁⲃⲁ
+<supplied source="transcriber" reason="lacuna">ⲗ</supplied>
+</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<w>
+<unclear reason="damage to page">ⲙⲙ</unclear>
+ⲁ
+<supplied source="transcriber" reason="lacuna">ⲕ</supplied>
+</w>
+<gap reason="lacuna" unit="char" extent="unspecified"/>
+<lb/>
+<gap reason="lacuna" unit="line" extent="unspecified"/>
+</ab>
+</div>
+</div>
+</body>
+</text>
+</TEI>

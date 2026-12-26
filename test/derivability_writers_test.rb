@@ -244,10 +244,13 @@ class DerivabilityWritersTest < Minitest::Test
   # its dated .ntvmr-census.json manifest, and the transcript TEI under
   # transcripts/<docID>.xml (tmp+rename); its .ntvmr-crawl.json ledger is
   # written by the paced-crawl engine — the same crawl law kind.
-  # The igntp adapter writes canonical/igntp/ inside Adapter#fetch: the
-  # deposit zip's NT_GRC_*_Eph.xml members under eph/ (tmp+rename; a held
-  # file with other bytes is copied into the attic first) and its
-  # .igntp-fetch.json pin record — the zip-fetch law kind.
+  # The igntp adapter writes canonical/igntp/ inside Adapter#fetch, through
+  # the shared IgntpDeposits base (igntp_deposits.rb, which the eData-deposit
+  # sources share): each deposit zip's transcription members under their
+  # book directory, or a files deposit's pinned files (tmp+rename; a held
+  # file with other bytes is copied into the attic first) and one
+  # .<slug>-fetch[-<deposit>].json pin record per deposit — the zip-fetch
+  # law kind.
   # credentials (Nabu::Credentials) writes ONE instance file,
   # local/config/credentials.yml (tmp born mode 600 + chmod + rename),
   # driven only by the `nabu creds set` gateway — the local/config
@@ -528,11 +531,18 @@ class DerivabilityWritersTest < Minitest::Test
   # paced crawl — the gutorglyn law kind. adapters/polyglotta_tlb writes
   # canonical/polyglotta-tlb/map/ (the library page) and texts/<vid>.html
   # (tmp+rename, never deleted) inside Adapter#fetch and its paced crawl —
-  # the corpus_thomisticum law kind.
+  # the corpus_thomisticum law kind. adapters/bardic writes canonical/
+  # bardic/map/ (the index, the about page) and poems/<id>.html
+  # (tmp+rename, never deleted) inside Adapter#fetch and its paced crawl —
+  # the gutorglyn law kind.
+  # the corpus_thomisticum law kind. adapters/ebl writes canonical/ebl/
+  # refresh/batches/skip-<NNNNNN>.json (one retrieve-all answer each,
+  # byte-verbatim, tmp+rename, never deleted) inside its paced crawl and
+  # its crawl-list hook — the corpus_thomisticum law kind.
   WRITER_ALLOWLIST = %w[
-    nabu/adapters/langas.rb nabu/adapters/polyglotta_tlb.rb
+    nabu/adapters/langas.rb nabu/adapters/polyglotta_tlb.rb nabu/adapters/ebl.rb
     nabu/adapters/gutorglyn.rb nabu/adapters/proofread_index_dictionary.rb nabu/fetch/alim_fetch.rb
-    nabu/adapters/rhyddiaith.rb
+    nabu/adapters/rhyddiaith.rb nabu/adapters/bardic.rb
     nabu/adapters/corpus_thomisticum.rb
     nabu/adapters/celt.rb nabu/dpd_forms_build.rb
     nabu/cli/query/concord.rb
@@ -598,7 +608,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/wellcome.rb nabu/paced_crawl.rb nabu/adapters/niupepa.rb nabu/adapters/ntvmr.rb
     nabu/adapters/arak29_bible.rb nabu/adapters/comma.rb
     nabu/adapters/nrich_geumseokmun.rb nabu/adapters/hawramani_lexicon.rb
-    nabu/adapters/e_rara.rb nabu/adapters/rea.rb nabu/adapters/igntp.rb
+    nabu/adapters/e_rara.rb nabu/adapters/rea.rb nabu/adapters/igntp.rb nabu/adapters/igntp_deposits.rb
     nabu/language_shelf.rb nabu/lemma_shelf.rb nabu/date_shelf.rb nabu/meter_shelf.rb
     nabu/library_shelf.rb nabu/note_shelf.rb
     nabu/source_shelf.rb nabu/ingest.rb

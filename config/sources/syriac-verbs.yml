@@ -1,0 +1,21 @@
+syriac-verbs:   # 02-sources row 789
+  adapter: Nabu::Adapters::SyriacVerbs
+  adopted: "2026-12-26"
+  axes: [syriac]
+  wired: true  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 467 syc entries (one per verb
+                 # lexeme; 4 without a gloss upstream), 0 errored, 3 files
+                 # skipped by rule (the generator inputs stems.csv,
+                 # verbal_affixes.csv, nominal_affixes.csv). Dry parse
+                 # 2026-12-26 of the v1.0 deposit, which equals the repo tree;
+                 # upstream: "467 verb lexemes, belonging to 300 ... roots".
+  # Classical Syriac Verbal Paradigms (Helen Sims-Williams and Shuan Osman
+  # Karim 2026; Zenodo doi:10.5281/zenodo.25500709 v1.0; the authors' git
+  # repository github.com/helensimsw/syriac-verbs): a Paralex dataset — 467
+  # verbs through the 61 cells of the paradigm at four levels of analysis,
+  # in Thackston's transcription and IPA. Held as entries for the Syriac
+  # form resolver to read later (not wired into it: the forms are Latin
+  # transcription, the resolver reads Syriac script). LICENCE, README
+  # verbatim: "The dataset is is licensed under CC BY-SA 4.0" →
+  # attribution. Route: git (the shared GitFetch path, ~22 MB tree).
+  sync_policy: manual

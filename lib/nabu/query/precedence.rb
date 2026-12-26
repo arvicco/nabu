@@ -45,10 +45,14 @@ module Nabu
       # The date classes that date a TEXT, best first; an edition's print
       # year ("edition") never does.
       DATE_CLASSES = [COMPOSITION, "artifact", "attributed", "silver"].freeze
-      # A plain-word query: letters, marks, digits and spaces only (FTS
-      # syntax — quotes, prefix stars, operators in parentheses — is the
-      # reader's own ranking request and is left alone).
+      # A plain-word query: letters, marks, digits and spaces only, once
+      # balanced phrase quotes are dropped. Phrase quotes only bind the
+      # words together — the very claim the rule tests — so "μῆνιν ἄειδε"
+      # quoted and unquoted order alike. Other FTS syntax (prefix stars,
+      # operators, parentheses, an unbalanced quote) is the reader's own
+      # request and is left alone.
       PLAIN_QUERY = /\A[\p{L}\p{M}\p{N}\s]+\z/
+      PHRASE_QUOTE = '"'
       # const: a `search` reads this many ranked hits per shown hit before the
       # rule picks the source: the work itself may rank below its
       # quotations (a fetch multiplier, not a corpus census).
@@ -123,14 +127,23 @@ module Nabu
       end
 
       # The query's folded words as one space-joined phrase, or nil when the
-      # query is not two or more plain words.
+      # query is not two or more plain words (balanced phrase quotes
+      # dropped first).
       def phrase(query, lang)
         forms = Nabu::Normalize.query_forms(query.to_s, language: lang)
-        form = forms.first.to_s
-        return nil unless form.match?(PLAIN_QUERY)
+        form = unquoted(forms.first.to_s)
+        return nil unless form&.match?(PLAIN_QUERY)
 
         words = Store::SameSentenceLinks.key_text(form).split
         words.size < 2 ? nil : words.join(" ")
+      end
+
+      # +form+ with its phrase quotes dropped, or nil when they do not pair.
+      def unquoted(form)
+        return form unless form.include?(PHRASE_QUOTE)
+        return nil if form.count(PHRASE_QUOTE).odd?
+
+        form.delete(PHRASE_QUOTE)
       end
 
       # The urns whose stored search form holds +phrase+ as consecutive

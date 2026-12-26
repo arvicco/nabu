@@ -1,0 +1,90 @@
+# config/document_addresses.yml — where a source's upstream shows ONE
+# document (Nabu::DocumentAddresses; consumers: `nabu show`'s address
+# line and the nabu_show tool's `document_url`).
+#
+# Each line is a source slug and the metadata field its adapter captures
+# the document's own upstream address into (a dotted path reaches a
+# nested field). Nothing here is a URL pattern: the address shown is the
+# value the catalogue holds for that document, and a document without
+# the field shows none.
+#
+# A line is entered only after the field was read on the live catalogue
+# and found to differ document by document (the figures in each comment:
+# distinct values among the first 300 documents of the source, read
+# 2026-12-26). Fields that hold one address for the whole source (a
+# dataset record, a corpus handle), a print witness's scan when the text
+# came from elsewhere, or a third party's reference page are left out:
+# they are not where upstream shows this document.
+
+# Inscriptions and epigraphic databases: the record page per inscription.
+aio: url                      # 292 of 300 (an inscription split over documents shares one)
+armepic: url                  # 50 of 50
+ashli: uri                    # 152 of 152 holding it; upstream's XML file of the record
+bl-syriac-manuscripts: uri    # 300 of 300, the manuscript record
+damos: permalink              # 300 of 300
+dio-epidoc: iri               # 300 of 300
+edb: uri                      # 300 of 300
+ig-cyprus: uri                # 128 of 128 holding it (the address carries spaces, as upstream mints it)
+isicily: uri                  # 182 of 182 holding it
+iedc: permalink               # 300 of 300
+ociana: permanent_url         # 300 of 300
+okhc: permanent_url           # 300 of 300
+pnm: url                      # 300 of 300
+seal: permanent_url           # 300 of 300
+sigla: permalink              # 300 of 300
+
+# Texts, letters, chants and records served one page each.
+adl: upstream_url             # 161 of 161
+aozora: card_url              # 300 of 300, the work's card page
+arak29-bible: source_url      # 75 of 75, one page per book
+belgu: page                   # 300 of 300
+ben-yehuda: read_url          # 300 of 300
+bokselskap: source_url        # 300 of 300
+bu-ajami: item_url            # 80 of 80
+cantus: url                   # 300 of 300, the chant record
+ceipp-rongorongo: page_url    # 25 of 25, one page per tablet
+dbbe: url                     # 300 of 300, the occurrence record
+dbnl: dbnl_url                # 300 of 300
+delpher-newspapers: resolver_url   # 300 of 300, the issue's resolver address
+digar-corpora: digar_url      # 299 of 300
+dsbc: dsbc_url                # 300 of 300
+e-rara: permalink             # 284 of 300 (the DOI of the volume; several documents per volume)
+elektire: url                 # 205 of 205
+ganjoor: url                  # 300 of 300, the poem's page
+glt: url                      # 300 of 300
+gregobase: url                # 300 of 300
+guaman-poma: permalink        # 300 of 300, the manuscript page's permalink
+hmml-reading-room: purl       # 300 of 300
+hrcak-marulana: landing_url   # 300 of 300, the article's landing page
+korpus16: permalink           # 45 of 45
+kw-wikisource: url            # 19 of 19
+kyprianos: upstream_page      # 151 of 300 (a text page holds its parts)
+lnb-newspapers: publication_link   # 300 of 300
+manx-texts: upstream_url      # 300 of 300, the text's folder in upstream's repository
+mdz-protestant: permalink     # 6 of 6
+memo: source_url              # 300 of 300, the novel's file at the pinned dataset revision
+mnc-wikisource: url           # 21 of 21
+nb-no: permalink              # 9 of 9
+ndl-kotenseki: permalink      # 300 of 300
+niupepa: permalink            # 300 of 300
+nrich-geumseokmun: source_url # 150 of 300 (a record's text and its reading share the page)
+paths-colophons: upstream_url # 263 of 263, the colophon's file in upstream's repository
+pgp-geniza: url               # 213 of 300 (a Geniza document's parts share its page)
+shiratori-shm: permalink      # 1 of 1
+socinian-letters: url         # 300 of 300, the letter's page
+stationers-register: url      # 300 of 300, the register entry
+statutes-realm: upstream_url  # 300 of 300
+syriac-corpus: idno           # 299 of 300
+tr-wikisource: url            # 3 of 3
+vakk: permalink               # 300 of 300
+wellcome: permalink           # 297 of 300, the work's page
+
+# Public-domain volumes whose upstream IS the Internet Archive item (the
+# source's upstream address is an archive.org item too).
+africa-pd: ia_url             # 10 of 10
+analecta-hymnica: ia_url      # 55 of 55
+archiv-slav-phil: ia_url      # 33 of 33
+jaschke-1881: ia_url          # 300 of 300, the dictionary page in the item
+mongolic-pd: ia_url           # 13 of 15
+slavistics-pd: ia_url         # 18 of 21
+turkic-pd: ia_url             # 4 of 4

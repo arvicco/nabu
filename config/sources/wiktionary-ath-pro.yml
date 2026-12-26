@@ -1,0 +1,19 @@
+wiktionary-ath-pro:   # 02-sources row 765
+  adapter: Nabu::Adapters::WiktionaryAthPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, americas]
+  wired: false   # waits on its registry node, then the first sync:
+                 # ath:pro is not yet in nabu-lects.
+                 # EXPECT 1 dictionary doc → 308 entries / 3,230 reflex rows (17
+                 # etymon + 3,213 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the ath-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Athabaskan entries (lang_code ath-pro, stored
+  # ath-pro): a Proto-Athabaskan reconstruction shelf: reconstructed headwords
+  # with descendant trees into Northern, Southern (Apachean) and Pacific Coast
+  # Athabaskan. Beside it: no Athabaskan lexicon is held. The WiktionaryKaikki
+  # mold on the wiktextract route (the split of the shared dump, no request of
+  # its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

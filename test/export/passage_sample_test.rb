@@ -57,6 +57,33 @@ module Export
       [table, rows.map(&:first), rows.map(&:last)]
     end
 
+    # --lang keeps a passage whose OWN language matches (in a document of
+    # another language) and a code-less passage of a matching document,
+    # and drops a passage that names another language inside a matching
+    # document — the coalesced language, as before.
+    def test_lang_scope_reads_the_passage_language_before_the_documents
+      seed
+      got = document(@alpha, "urn:a:got", language: "got", text: LATIN, passages: 2)
+      Nabu::Store::Passage.where(document_id: got.id, sequence: 1).update(language: "lat")
+      gloss = document(@alpha, "urn:a:gloss", language: "lat", text: LATIN, passages: 2)
+      Nabu::Store::Passage.where(document_id: gloss.id, sequence: 0).update(language: "got")
+      bare = document(@beta, "urn:b:got", language: "got", text: LATIN, passages: 1)
+      Nabu::Store::Passage.where(document_id: bare.id).update(language: nil)
+      _table, rows, = sample(strata: %w[language], per_cell: 10, langs: %w[got])
+      assert_equal %w[urn:a:gloss:00 urn:a:got:00 urn:b:got:00], rows.map { |row| row["urn"] }.sort
+    end
+
+    # A small language's sample reaches its passages through the language
+    # indexes, never by walking every passage of the library per page
+    # (a Gothic sample ran for minutes on the full library).
+    def test_lang_scope_is_served_by_the_language_indexes
+      seed
+      table = Nabu::Export::PassageSample.new(catalog: @catalog, strata: %w[language], per_cell: 2, langs: %w[got])
+      plan = @catalog.fetch("EXPLAIN QUERY PLAN #{table.send(:scoped, nil).limit(10).sql}").map { |row| row[:detail] }
+      assert(plan.any? { |line| line.include?("passages_language_index") }, plan.join("\n"))
+      refute(plan.any? { |line| line.match?(/\ASCAN (passages|documents)\b/) }, plan.join("\n"))
+    end
+
     def test_columns_are_documented
       columns = Nabu::Export::PassageSample.new(catalog: @catalog, strata: %w[language]).columns
       assert_equal %w[urn document_urn source language century script stratum cell_population cell_sampled

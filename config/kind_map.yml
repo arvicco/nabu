@@ -1787,6 +1787,20 @@ sources:
       #   no more said (the "official" fold of the house)
       "plan": administrative                     # 1 (babcity) — a surveyed plan of an urban plot,
       #   filed with the archive's house records
+      # The small text residue (counts = texts of the new projects, 2026-12-26):
+      "Royal/Monumental": royal                  # 81 (ckst) — Kassite royal inscriptions in
+      #   Sumerian: bricks, door sockets, stone and seal dedications of the kings
+      "Royal/Momumental": royal                  # 1 (ckst) — upstream's misspelling of the same label
+      "Building Inscription": [building, royal]  # 2 (cams/selbi) — the Seleucid kings' cylinders
+      #   for the rebuilt temples of Babylon and Borsippa: a building record spoken by the ruler
+      "technical procedure": scholarly/recipe    # 19 (glass) — the glass-making recipes of
+      #   Assur and Nineveh
+      "Colophon": mark/ownership                 # 24 (asbp/rlasb, the adapter's declared project
+      #   genre) — the colophons on Ashurbanipal's library tablets: the palace's mark of
+      #   ownership with its blessing and curse
+      "Prayer": hymn-prayer/prayer               # 19 (caspo/akkpm, the adapter's declared project genre)
+      "Extispicy Omen": divination/extispicy     # 3 (cams/barutu, the adapter's declared project
+      #   genre) — manuscripts of Barûtu, the omen series of the liver and the entrails
     deliberate:
       "Clay tablet inscription": "an object description, not a genre"  # 46 (P105-6)
   # -- metadata graduations (P100-1): fields read from metadata_json ------
@@ -3271,6 +3285,10 @@ sources:
       #                                                      Land, an allegorical narrative
   vulgate:
     source_kind: scripture
+  compaul:
+    source_kind: scripture   # Old Latin witnesses of Paul — every passage a verse of a letter, in a manuscript or as a commentator's text of it
+  igntp-coptic:
+    source_kind: scripture   # Coptic NT manuscripts (John, Paul) — every passage a verse (or a book's incipit/explicit) of a NT witness
   prague-bible-1488:
     source_kind: scripture   # P116-1: GT pages of the 1488 Czech Bible print
   syriac-htr-gt:
@@ -3341,6 +3359,31 @@ sources:
       "song": literary/poetry/lyric              # 1 — Delkiow Sevi, a folk song
       "certificate": letter/official             # 1 — a parson's certificate of banns to another,
       #                                            in verse: the official letter is its function
+  barhebraeus:        # one label for every page (Barhebraeus), counts = page documents 2026-12-26 (599)
+    facet: genre
+    map:
+      "chronicle": historiography/chronicle      # 599 — the Chronography, a world chronicle from
+      #                                            Adam to the author's own day, year by year
+  omoro-soshi:        # one label for all 22 books (OmoroSoshi), counts = admitted pages 2026-12-26 (22)
+    facet: genre
+    map:
+      "omoro": ritual/chant                      # 22 — the omoro are the sacred songs the royal
+      #                                            priestesses sang at the court's rites (the
+      #                                            books' occasion headings: harvest festivals,
+      #                                            the king's progress to Kudaka); the 節 headings
+      #                                            name the tune each was chanted to
+  zkt-wikisource:     # the census's own per-work genre label (ZktWikisource::WORKS), one per document;
+    #                   counts = admitted pages 2026-12-26 (8)
+    facet: genre
+    map:
+      "epitaph": funerary/epitaph                # 4 — the Liao epitaph stones (Xiao Hudujin, Yelü
+      #                                            Dilie, Empress Xuanyi, Shilu)
+      "mirror inscription": mark                 # 1 — the Kaesŏng mirror's cast legend, undeciphered:
+      #                                            an object's inscription, its function unread
+      "wall inscription": mark/graffito          # 2 — the White Pagoda's ink lines on the inner
+      #                                            wall, a visitor's writing
+      "stele record": literary/diary/travelogue  # 1 — 郎君行記, the prince's record of his visit to
+      #                                            the Tang mausoleum: a 行記 (travel record) cut in stone
   my-wikisource:      # the page's most specific verse-form category, upstream's Burmese label verbatim
     #                   (MyWikisource::GENRES); counts = the 325 admitted pages, census 2026-12-25.
     #                   The ချင်း (chin, "song") families are the sung lyric forms of the court and
@@ -3523,7 +3566,7 @@ sources:
   ntvmr:
     source_kind: scripture   # Greek NT manuscripts — every passage a verse (or a page) of a NT witness
   igntp:
-    source_kind: scripture   # Greek manuscripts of Ephesians — every passage a verse (or the title/colophon) of a NT witness
+    source_kind: scripture   # Greek NT manuscripts (Ephesians, Galatians, Romans; GA 655) — every passage a verse (or the title/colophon) of a NT witness
   oshb:
     source_kind: scripture
   bhsa:
@@ -7879,3 +7922,67 @@ sources:
     # Prolegomena are introductions read inside the same commentary course —
     # declared coarse with them; a whole-source declaration.
     source_kind: scholarly/commentary
+  bardic:             # the catalogue's 50 class codes (the search form, read 2026-12-26), carried as
+    #                   metadata class by the form's own label ("(10) Eulogy to lay patron") — the
+    #                   page labels vary ("eulogy mp", "“Love” (obscene)"), the codes do not. Every
+    #                   item is a poem: the classes say what the poem does; anything not folded
+    #                   finer stays literary/poetry. Counts land with the crawl
+    #                   (`nabu kind census --unmapped bardic`).
+    metadata: class
+    map:
+      "(0) Unknown=poem not yet read and catalogued": literary/poetry  # a poem, its class not yet read
+      "(1) Miscellaneous": literary/poetry
+      "(2) Religious": literary/poetry           # devotional verse to God, Mary and the saints: the
+      #                                            house "religious poem" fold
+      "(3) Historical": historiography           # verse on the past of a people or dynasty
+      "(4) Genealogical": historiography         # verse lineages: the house genealogy fold
+      "(5) On customary rights (Dánta sochar)": legal/law  # verse stating a lordship's rights and
+      #                                            dues, the Book of Rights tradition
+      "(6) Topographical (Dinnshenchus etc.)": literary/narrative/myth  # place-lore: the tales
+      #                                            that explain a place's name
+      "(7) Other educational or memnonic e.g. (Bliain so solas a dath.)": literary/wisdom  # verse
+      #                                            made to teach and be remembered
+      "(8) Prophetic": divination/oracle         # prophecy poems (the house Prophecy fold)
+      "(9) Satires": literary/poetry             # verse satire (all items here are verse)
+      "(10) Eulogy to lay patron": literary/poetry/praise
+      "(11) Elegy": literary/poetry              # the verse elegy (the house Elegy fold)
+      "(12) Petition": literary/poetry           # a poet's request in verse to his patron, not a
+      #                                            legal petition
+      "(13) Warning (of impending satire)": literary/poetry
+      "(14) Apology": literary/poetry
+      "(15) Thanks": literary/poetry
+      "(16) Inauguration Ode": literary/poetry/praise  # praise of a lord at his inauguration
+      "(17) In praise of house": literary/poetry/praise
+      "(18) Praise of other possessions (harp, dog, cup etc.)": literary/poetry/praise
+      "(19) Other poems to lay patron": literary/poetry
+      "(20) Eulogy to woman patron": literary/poetry/praise
+      "(21) Elegy": literary/poetry
+      "(22) Petition": literary/poetry
+      "(23) Warning (of impending satire)": literary/poetry
+      "(24) Apology": literary/poetry
+      "(25) Thanks": literary/poetry
+      "(26) Condolence": literary/poetry
+      "(27) Poem to celebrate marriage": literary/poetry
+      "(28) Other poems to woman patron": literary/poetry
+      "(30) Eulogy to clerical patron": literary/poetry/praise
+      "(31) Elegy": literary/poetry
+      "(32) Petition": literary/poetry
+      "(33) Warning (of impending satire)": literary/poetry
+      "(34) Apology": literary/poetry
+      "(35) Thanks": literary/poetry
+      "(37) In praise of house or church": literary/poetry/praise
+      "(38) Other poems to clerical patron": literary/poetry
+      "(40) Poems addressed to another poet": literary/poetry
+      "(41) Poem about another poet (elegy, satire etc.)": literary/poetry
+      "(42) Bardic Contention": literary/poetry  # the poets' verse disputes (Iomarbhágh na bhFileadh)
+      "(43) Personal Poetry (on family, friends etc.)": literary/poetry/lyric
+      "(44) Political": literary/poetry
+      "(45) Didactic": literary/wisdom           # instruction in verse
+      "(46) Love Poetry": literary/poetry/love
+      "(47) Riddles, Acrostics": literary/wisdom/riddle
+      "(48) Poems from Saga or Romance cycle": literary/narrative  # the lays of the Fiannaíocht and
+      #                                            the sagas: told stories in verse
+      "(49) On the decay of poetry / in defence of poetry": literary/poetry
+      "(50) Epigram": literary/poetry
+      "(51) Aisling": literary/poetry            # the vision poem
+      "(52) Dán Leath-aoire": literary/poetry    # the half-satire

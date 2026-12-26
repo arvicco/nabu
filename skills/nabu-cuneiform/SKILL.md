@@ -27,7 +27,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `cdli` | CDLI — Cuneiform Digital Library Initiative (2023-10 bulk-dump snapshot) | attribution |
 | `cigs` | CIGS — Cuneiform Inscriptions Geographical Site Index (gazetteer instrument) | attribution |
 | `cuc` | CUC — Copenhagen Ugaritic Corpus (CACCHT/DT-UCPH, Text-Fabric tf/0.4.0) | nc |
-| `ebl` | eBL Fragmentarium — Electronic Babylonian Library transliterated fragments (Zenodo 10018951 snapshot, 2023-10-18) | nc |
+| `ebl` | eBL Fragmentarium — Electronic Babylonian Library transliterated fragments (Zenodo 10018951 snapshot, 2023-10-18; refreshed from the live API) | nc |
 | `edubba-overlay` | Edubba didactic overlay — hiero sign pedagogy (module) | attribution |
 | `etcsl` | ETCSL — Electronic Text Corpus of Sumerian Literature (Oxford, revised edition 2006) | nc |
 | `mtaac` | MTAAC gold corpus — Sumerian morphology of Ur III texts | open |

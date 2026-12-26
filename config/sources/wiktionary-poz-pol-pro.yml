@@ -1,0 +1,19 @@
+wiktionary-poz-pol-pro:   # 02-sources row 780
+  adapter: Nabu::Adapters::WiktionaryPozPolPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, pacific]
+  wired: true   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 191 entries / 2,820 reflex rows (388
+                 # etymon + 2,432 descendant), 1 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the poz-pol-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Polynesian entries (lang_code poz-pol-pro,
+  # stored poz-pol-pro): a Proto-Polynesian reconstruction shelf:
+  # reconstructed headwords with descendant trees into Tongic and Nuclear
+  # Polynesian (Tongan, Māori, Hawaiian). Beside it: The Lexicon of Proto
+  # Oceanic (tlopo). The WiktionaryKaikki mold on the wiktextract route (the
+  # split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

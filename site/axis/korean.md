@@ -15,7 +15,7 @@ classical originals in hanmun (KOGL, free use with credit); the OKHC
 slice (CC BY-NC) dates its records one by one; and the *Yongbi eocheon
 ga* of 1447 opens the Middle Korean vernacular shelf.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: Open Korean Historical Corpus (historical slice) (`okhc`) · 승정원일기 (`sjw`) · 조선왕조실록 원문 (`sillok`) · 한국금석문 (`nrich-geumseokmun`) · 비변사등록 원문 (`bibyeonsa`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: Open Korean Historical Corpus (`okhc`) · 승정원일기 (`sjw`) · 조선왕조실록 원문 (`sillok`) · 한국금석문 (`nrich-geumseokmun`) · 비변사등록 원문 (`bibyeonsa`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 

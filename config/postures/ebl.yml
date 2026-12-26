@@ -3,6 +3,10 @@ sources:
     dating: {posture: dated, note: "P62-0: 22,807/23,288 banded via the ruled period table; P81-1
         adds the era ladder above the band — clean Seleucid-era years convert exactly (SE 219 →
         93/92 BCE; month/day ride raw at year grain) and regnal date objects band to the king's
-        own reign span ('555–539'); regnal-YEAR arithmetic stays deliberately out"}
-    places: {posture: unplaced}
+        own reign span ('555–539'); regnal-YEAR arithmetic stays deliberately out; the live API's
+        Assyrian eponym dates to the eponym's year (648); a live king date carrying only its
+        orderGlobal falls to the period band"}
+    places: {posture: named, note: "the live API's excavation site (archaeology.site → findspot:
+        129 of the first 1,000 refreshed fragments, Nineveh 127, Uruk 1); the 2023 snapshot
+        carries no find-site, so only fragments the refresh read holds are placed"}
     script: {posture: implied}

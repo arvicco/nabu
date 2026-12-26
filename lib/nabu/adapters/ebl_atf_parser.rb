@@ -69,8 +69,11 @@ module Nabu
     # in the passage text verbatim, never re-labeled.
     #
     # There are no & headers (each fragment's atf field IS one block) and no
-    # >>/=:/|| riders in the corpus; those C-ATF cases stay inherited and
-    # simply never fire.
+    # >>/=:/|| riders in the snapshot; those C-ATF cases stay inherited and
+    # simply never fire. eBL-ATF's own control line — "&" or "=:" and free
+    # text (ebl_atf_control_line.lark) — met on the live API as a table-row
+    # marker ("& row 1'", 2026-12-26): never a passage, it rides verbatim
+    # as a state of the next line (the $-line mechanics).
     class EblAtfParser < AtfParser
       # #tr[.code][.(extent)] with the censused sloppy variants: optional
       # dot before the extent, ":" or "." or no terminator. The lookahead
@@ -138,6 +141,7 @@ module Nabu
       # -- the fall-through seam: // parallels ----------------------------------
 
       def unrecognized(text, state)
+        return state[:states] << Normalize.nfc(text) if text.start_with?("&", "=:")
         return super unless text.start_with?("//")
 
         entry = Normalize.nfc(text.delete_prefix("//").strip)

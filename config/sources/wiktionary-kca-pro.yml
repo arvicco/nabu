@@ -1,0 +1,20 @@
+wiktionary-kca-pro:   # 02-sources row 785
+  adapter: Nabu::Adapters::WiktionaryKcaPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, uralic]
+  wired: false   # waits on its registry node, then the first sync:
+                 # kca:pro is not yet in nabu-lects.
+                 # EXPECT 1 dictionary doc → 126 entries / 1,197 reflex rows (124
+                 # etymon + 1,073 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the kca-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Khanty entries (lang_code kca-pro, stored
+  # kca-pro): a Proto-Khanty reconstruction shelf: reconstructed headwords
+  # with descendant trees into Eastern, Northern and Southern Khanty. Beside
+  # it: the Khanty texts of nytud-uralic and the Proto-Uralic shelf
+  # (wiktionary-urj-pro). The WiktionaryKaikki mold on the wiktextract route
+  # (the split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

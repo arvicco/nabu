@@ -1,0 +1,15 @@
+sources:
+  igntp-coptic:   # 02-sources row 902
+    # lect: machine-postured by the igntp-coptic-dialect rule (config/lect_facet_rules.yml).
+    # kind: machine-postured (kind_map source_kind scripture).
+    dating: {posture: undatable, note: "the deposits date only the transcription (2010–15 for
+        John, converted 2023; 2022–25 for Paul) and its archiving: no manuscript date, no
+        origDate or history in any header. The NTVMR document number of each John manuscript
+        (620058 …) rides metadata ntvmr_doc_id — the key by which the INTF Liste's date field
+        could date them, a source held only as a suspended crawl (ntvmr)"}
+    places: {posture: unplaced, note: "msIdentifier (country, settlement, repository, idno) is
+        the PRESENT holding, which rides metadata only — the igntp/ntvmr origin-axis stance; the
+        John headers carry no holding at all, only the smr and NTVMR sigla"}
+    script: {posture: implied, note: "Coptic as transcribed: the manuscripts' spelling,
+        supralinear strokes and the abbreviation marks as combining characters, lacunae as […],
+        punctuation as written"}

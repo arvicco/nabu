@@ -17,7 +17,7 @@ folio and line. Tohoku numbers are the documents' names
 (`urn:nabu:derge-kangyur:toh846`), the crosswalk key shared with 84000,
 rKTs and the catalog literature.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: MITRA-parallel (`mitra-parallel`) · rKTs Kanjur e-texts: the Lhasa and Lithang Kanjur (Resources for Kanjur and Tanjur Studies, Vienna) (`rkts-kanjur`) · Digital Derge Tengyur (Esukhia/Barom Theksum Choling faithful copy of the Derge edition) (`derge-tengyur`) · Digital Derge Kangyur (Esukhia/Barom proofreading of the UVA-SOAS 2013 eKangyur) (`derge-kangyur`) · Monlam Tibetan headword lists (MonlamIT/Tibetan-Lexicon) (`monlam-lexicon`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: MITRA-parallel (`mitra-parallel`) · rKTs Kanjur e-texts (`rkts-kanjur`) · Digital Derge Tengyur (`derge-tengyur`) · Digital Derge Kangyur (`derge-kangyur`) · Monlam Tibetan headword lists (`monlam-lexicon`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -52,7 +52,7 @@ nabu search WORD --axis tibetan   # a query scoped to this desk's shelves
 
 ## The shelves
 
-A source wears every desk it serves — these twenty-one answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty-two answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -77,6 +77,7 @@ A source wears every desk it serves — these twenty-one answer this desk. Holdi
 | `soas-tibetan` | texts | attribution | 4 docs / 991 passages |
 | `tibetan-verbs` | dictionary | open | 2,491 entries |
 | `wiktionary-bo` | dictionary | attribution | 3,651 entries |
+| `wiktionary-sit-bdi-pro` | dictionary | attribution | not synced yet |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `bod` 455,971 · `xct` 74,684 · `san` 13,206 · `lzh` 6,443 · `eng` 3,058 · `otb` 411 · `en` 388 · `xct-Latn` 90 · `san-Latn` 59 · `xzh` 5 … and 2 more (`nabu axis tibetan` lists all).
 

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE TEI>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>A transcription of Mark in GA 655</title>
+        <title type="document" n="GA655">GA 655</title>
+        <title type="collection" level="s" xml:lang="en">The New Testament</title>
+        <title type="work" level="m" xml:lang="en" n="02">The Gospel of Mark</title>
+        <title type="short" level="m" xml:lang="en" n="02">Mark</title>			
+      </titleStmt>
+
+      <publicationStmt>
+        <publisher>
+          <name type="org">The Institute for Textual Scholarship and Electronic Editing</name> 
+          <name type="org">University of Birmingham</name>
+        </publisher>
+        <date>15.09.2025</date>
+        <availability>
+          <p>Available for noncommercial re-use provided attribution is made to the original creators and the subsequent derivative is licensed as ShareAlike (Creative Commons by-nc-sa)</p>
+        </availability>
+      </publicationStmt>
+
+           <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <country>Germany </country><settlement>Berlin </settlement><repository>Staatsbibliothek </repository><idno>Graec. 4º 39</idno><altIdentifier type="GA">
+              <idno>655</idno>
+            </altIdentifier>
+            <altIdentifier type="Liste">
+              <idno>30655</idno>
+            </altIdentifier>
+          </msIdentifier>
+        </msDesc>
+        <listWit><witness xml:id="firsthand"/><witness xml:id="corrector"/></listWit>
+      </sourceDesc>
+    </fileDesc>
+    
+     <encodingDesc n="1.6">
+        <projectDesc>
+          <p>This transcription was made by Gabriël Oberholzer for an MA by Research at the University of Birmingham.</p>
+        </projectDesc>
+        <editorialDecl>                               
+          <p>It was created using the Online Transcription Editor of the Workspace for Collaborative Editing. The XML specifications used are version 1.6 of the IGNTP Guidelines available at <ptr target="http://epapers.bham.ac.uk/4301/"/></p>
+        </editorialDecl>
+     </encodingDesc>
+  </teiHeader>
+  <text xml:lang="grc">
+    <body>
+      <div type="book" n="Mark">
+
+
+<div type="inscriptio"><pb n="112r" type="folio" xml:id="P112r-655"/><cb n="P112rC1-655"/><ab n="Mark.inscriptio"><w>ευαγγελιον</w><w>κατα</w><w>μαρκον</w>
+<lb n="P112rC1L-655"/></ab></div><div type="chapter" n="Mark.1"><ab n="Mark.1.1"><w>αρχη</w><w>του</w><w>ευαγγελιου</w><w><abbr type="nomSac"><hi rend="overline">ιυ</hi></abbr></w><w><abbr type="nomSac"><hi rend="overline">χυ</hi></abbr></w><w>υιου</w><w>του</w><w><abbr type="nomSac"><hi rend="overline">θυ</hi></abbr></w>
+<lb n="P112rC1L-655"/></ab><ab n="Mark.1.2"><w>ως</w><w>γεγραπται</w><w>εν</w><w>τοις</w><w>προφηταις</w>
+<lb n="P112rC1L-655"/><w>ιδου</w><w>εγω</w><w>αποστελλω</w><w>τον</w><w>αγγελον</w><w>μου</w>
+<lb n="P112rC1L-655"/><w>προ</w><w>προσωπου</w><w>σου</w><w><unclear reason="faded ink">ος</unclear></w><w>κατασκευασει</w>
+<lb n="P112rC1L-655"/><w>την</w><w>οδον</w><w>σου</w><w>εμπροσθεν</w><w>σου</w>
+<lb n="P112rC1L-655"/></ab></div></div>
+    </body>
+  </text>
+</TEI>

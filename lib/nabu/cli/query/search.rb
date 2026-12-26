@@ -18,8 +18,8 @@ module Nabu
       subscripts and still hit the polytonic editions. The fold also matches
       modern Japanese reading habits: 学 finds 學, 弁 finds 辨/瓣/辯.
 
-      THE WORK BEFORE ITS QUOTATIONS: a query of two or more plain words is
-      a phrase other texts may quote. Among the hits that hold it as one
+      THE WORK BEFORE ITS QUOTATIONS: a query of two or more plain words
+      (quoted as a phrase or not) is a phrase other texts may quote. Among the hits that hold it as one
       phrase, the earliest-composed text leads — "μῆνιν ἄειδε" opens with
       Iliad 1.1, the later authors quoting it follow in rank order (a note
       says when the rule moved the head of the page). Dates are composition

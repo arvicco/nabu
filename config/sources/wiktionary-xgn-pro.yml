@@ -1,0 +1,19 @@
+wiktionary-xgn-pro:   # 02-sources row 784
+  adapter: Nabu::Adapters::WiktionaryXgnPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, mongolic]
+  wired: true   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 129 entries / 1,755 reflex rows (26
+                 # etymon + 1,729 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the xgn-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Mongolic entries (lang_code xgn-pro, stored
+  # xgn-pro): a Proto-Mongolic reconstruction shelf: reconstructed headwords
+  # with descendant trees into Middle Mongol, Mongolian, Buryat, Daur, East
+  # Yugur and Monguor. Beside it: StarLing's Mongolic base (starling-monget)
+  # and the Middle Mongol shelf (wiktionary-xng). The WiktionaryKaikki mold on
+  # the wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

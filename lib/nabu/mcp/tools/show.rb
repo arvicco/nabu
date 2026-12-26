@@ -14,6 +14,11 @@ module Nabu
       SHOW_WORKS_CAP = 8
       # const: a render cap, not a corpus census
       SHOW_UPSTREAM_PINS_CAP = 10
+      # The lines before and after a passage a `context` call may ask for
+      # (the window then holds at most twice this plus one, inside the
+      # listing cap).
+      # const: a render cap, not a corpus census
+      SHOW_CONTEXT_CAP = 99
 
       SHOW_DESCRIPTION =
         "Read the nabu corpus by urn: one passage, a whole document, an inclusive range, or " \
@@ -49,7 +54,14 @@ module Nabu
         "pins: [{repo_url, sha, retrieved, basis}]} — where the text came from and which " \
         "upstream version), and `works` (each work the document holds: key, title, its role, " \
         "and the work's other holdings — editions, translations, excerpts, witnesses — capped " \
-        "at #{SHOW_WORK_HOLDINGS_CAP} with others_total and a note when cut).".freeze
+        "at #{SHOW_WORK_HOLDINGS_CAP} with others_total and a note when cut). Also present-only: " \
+        "`document_url` (the document's own page upstream, only where the catalogue holds one — " \
+        "never built from a pattern) and, on a passage or document, `citation` (exactly the text " \
+        "`nabu cite` prints: author, title, urn, source, upstream pin, licence, content hash, Nabu " \
+        "version and library state). `context: N` on a passage urn adds `window` — {anchor, " \
+        "passages: the N lines before and after it in document order with the passage among them, " \
+        "more_before, more_after} — the document around this line, not its first lines; page on by " \
+        "asking again with the first or last listed urn.".freeze
 
       SHOW_SCHEMA = {
         type: "object",
@@ -80,6 +92,10 @@ module Nabu
                                  "{headword, gloss} resolved against the sense shelf (an id the " \
                                  "shelf lacks is absent from the map). A source with no ruled " \
                                  "token senses answers a top-level `senses_note` instead." },
+          context: { type: "integer", minimum: 1, maximum: SHOW_CONTEXT_CAP,
+                     description: "On a passage urn: also list the N lines before and after it " \
+                                  "(`window`: anchor, passages in document order, more_before, " \
+                                  "more_after). Other urns answer a `window_note` instead." },
           include_restricted: INCLUDE_RESTRICTED_SCHEMA
         },
         required: ["urn"],
@@ -110,6 +126,8 @@ module Nabu
                   when Query::Define::Result then define_payload(result)
                   end
         payload = payload.merge(record_payload(catalog, result))
+        payload = payload.merge(citation_field(catalog, result))
+        payload = window_payload(query, result, payload, args["context"]) unless args["context"].nil?
         payload = segmented_payload(query, result, payload) if args["segmented"] == true
         payload = senses_payload(catalog, result, payload) if args["senses"] == true
         # Owner notes ride BY DEFAULT (P24-1: "your own library metadata is
@@ -147,9 +165,46 @@ module Nabu
         author = record_author(result)
         record[:author] = author if author
         record[:license] = result.license if result.license
-        upstream = upstream_block(catalog, result)
+        pins = Query::UpstreamPins.for_catalog_source(catalog, resolve(@ledger), result.source_slug)
+        upstream = upstream_block(result, pins)
         record[:upstream] = upstream if upstream
+        address = record_address(result, pins)
+        record[:document_url] = address if address
         record.merge(works_block(catalog, result))
+      end
+
+      # The document's own address upstream: the page the source's registry
+      # line names, else — for a git checkout — its file at the pinned
+      # commit (Nabu::DocumentAddresses.git_blob); nil when neither is held.
+      def record_address(result, pins)
+        result.document_url ||
+          DocumentAddresses.git_blob(slug: result.source_slug, canonical_path: result.canonical_path, pins: pins)
+      end
+
+      # {citation:} — the text `nabu cite` prints for a passage or a
+      # document (Query::Cite + CiteFormat.text, the one renderer), so a
+      # page or an assistant quotes what the command line quotes. A range
+      # is not a citable unit there and carries none; nor does a
+      # dictionary entry.
+      def citation_field(catalog, result)
+        return {} unless result.is_a?(Query::Show::PassageResult) || result.is_a?(Query::Show::DocumentResult)
+
+        citation = Query::Cite.new(catalog: catalog, ledger: resolve(@ledger)).run(result.urn)
+        citation ? { citation: Query::CiteFormat.text(citation) } : {}
+      end
+
+      # nabu_show `context` (the CLI's show --context): the lines around a
+      # passage (Query::Show#window), each with its labels, as a
+      # present-only `window`; any other urn answers a `window_note`.
+      def window_payload(query, result, payload, context)
+        unless result.is_a?(Query::Show::PassageResult)
+          return payload.merge(window_note: "context lists the lines around a passage — give a passage urn")
+        end
+
+        count = clamp(context, default: 1, max: SHOW_CONTEXT_CAP)
+        window = query.window(result, before: count, after: count)
+        payload.merge(window: { anchor: window.anchor_urn, passages: passage_lines(result, window.passages),
+                                more_before: window.more_before, more_after: window.more_after })
       end
 
       def record_author(result)
@@ -162,8 +217,7 @@ module Nabu
       # {url, pins} — the source's upstream address and its pins with their
       # retrieval dates (Query::UpstreamPins, the CLI's upstream line);
       # nil when neither is recorded.
-      def upstream_block(catalog, result)
-        pins = Query::UpstreamPins.for_catalog_source(catalog, resolve(@ledger), result.source_slug)
+      def upstream_block(result, pins)
         return nil if result.upstream_url.nil? && pins.empty?
 
         block = { url: result.upstream_url,

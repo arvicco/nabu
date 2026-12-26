@@ -1,0 +1,20 @@
+wiktionary-gmq-pro:   # 02-sources row 758
+  adapter: Nabu::Adapters::WiktionaryGmqPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, germanic]
+  wired: true   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 397 entries / 4,074 reflex rows (238
+                 # etymon + 3,836 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the gmq-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Norse entries (lang_code gmq-pro, stored
+  # gmq-pro): a Proto-Norse reconstruction shelf: reconstructed headwords with
+  # descendant trees into Old Norse and its West and East branches (Old West
+  # Norse, Old East Norse, Old Gutnish), beside the runic forms Wiktionary
+  # cites. Beside it: the Proto-Germanic shelf (wiktionary-recon) and the Old
+  # Norse shelf (wiktionary-non). The WiktionaryKaikki mold on the wiktextract
+  # route (the split of the shared dump, no request of its own); CC BY-SA +
+  # GFDL → attribution.
+  sync_policy: manual

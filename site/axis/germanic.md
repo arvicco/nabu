@@ -22,7 +22,7 @@ Newest on the desk: ReN, the Middle Low German / Low Rhenish reference
 corpus (1200–1650, `gml` — the Hanseatic rung between ReM and the Norse
 shelves): 235 texts, 1.49 M gold-annotated tokens, live below.
 
-**Main holdings**: ASPR (`aspr`) · DOEC (`doec`) · ReA (`rea`) · Menota (`menota`) · MHDBDB (`mhdbdb`) · Corpus of Middle English Prose and Verse (Middle English Compendium, Univ. of Michigan) (`cme`) · Deutsches Textarchiv (BBAW) (`dta`). The full table of sources is [below](#the-shelves).
+**Main holdings**: ASPR (`aspr`) · DOEC (`doec`) · ReA (`rea`) · Menota (`menota`) · MHDBDB (`mhdbdb`) · Corpus of Middle English Prose and Verse (`cme`) · Deutsches Textarchiv (`dta`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -91,7 +91,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 82 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 83 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -166,6 +166,7 @@ A source wears every desk it serves — these 82 answer this desk. Holdings are 
 | `wiktionary-enm` | dictionary | attribution | 56,687 entries |
 | `wiktionary-gmh` | dictionary | attribution | 2,142 entries |
 | `wiktionary-gmq-osw` | dictionary | attribution | 1,440 entries |
+| `wiktionary-gmq-pro` | dictionary | attribution | 397 entries |
 | `wiktionary-goh` | dictionary | attribution | 3,744 entries |
 | `wiktionary-got` | dictionary | attribution | 23,034 entries |
 | `wiktionary-non` | dictionary | attribution | 11,403 entries |
@@ -180,7 +181,7 @@ A source wears every desk it serves — these 82 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `en` 605,341 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 59 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `en` 605,341 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 60 more (`nabu axis germanic` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
 

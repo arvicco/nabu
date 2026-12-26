@@ -1,0 +1,537 @@
+form_id,lexeme,cell,orth_form,analysed_orth_form,phon_form,analysed_phon_form,analysis_tag,overabundance_tag,comment,source,POS
+f1,KTB_peal,ptcp.act.masc.sg,kāteb,kāteb,k a: t ɛ b,k a: t ɛ b,abstract form,,,thackston1999introduction,verb
+f2,KTB_peal,ptcp.act.masc.sg,kāṯeḇ,kāṯeḇ,k a: θ ɛ β,k a: θ ɛ β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f3,KTB_peal,ptcp.act.masc.sg,kāṯeḇ,kāṯeḇ,k a: θ ɛ β,k a: θ ɛ β,phonological form,,,thackston1999introduction,verb
+f4,KTB_peal,ptcp.act.masc.sg,kāṯeḇ,kāṯeḇ,k a: θ ɛ β,k a: θ ɛ β,phonetic form,,,thackston1999introduction,verb
+f5,KTB_peal,ptcp.act.masc.pl,kātebin,kāteb-in,k a: t ɛ b i: n,k a: t ɛ b - i: n,abstract form,,,thackston1999introduction,verb
+f6,KTB_peal,ptcp.act.masc.pl,kāṯḇin,kāṯḇ-in,k a: θ β i: n,k a: θ β - i: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f7,KTB_peal,ptcp.act.masc.pl,kāṯḇin,kāṯḇ-in,k a: θ β i: n,k a: θ β - i: n,phonological form,,,thackston1999introduction,verb
+f8,KTB_peal,ptcp.act.masc.pl,kāṯḇin,kāṯḇ-in,k a: θ β i: n,k a: θ β - i: n,phonetic form,,,thackston1999introduction,verb
+f9,KTB_peal,ptcp.act.fem.sg,kātebā,kāteb-ā,k a: t ɛ b a:,k a: t ɛ b - a:,abstract form,,,thackston1999introduction,verb
+f10,KTB_peal,ptcp.act.fem.sg,kāṯḇā,kāṯḇ-ā,k a: θ β a:,k a: θ β - a:,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f11,KTB_peal,ptcp.act.fem.sg,kāṯḇā,kāṯḇ-ā,k a: θ β a:,k a: θ β - a:,phonological form,,,thackston1999introduction,verb
+f12,KTB_peal,ptcp.act.fem.sg,kāṯḇā,kāṯḇ-ā,k a: θ β a:,k a: θ β - a:,phonetic form,,,thackston1999introduction,verb
+f13,KTB_peal,ptcp.act.fem.pl,kātebān,kāteb-ān,k a: t ɛ b a: n,k a: t ɛ b - a: n,abstract form,,,thackston1999introduction,verb
+f14,KTB_peal,ptcp.act.fem.pl,kāṯḇān,kāṯḇ-ān,k a: θ β a: n,k a: θ β - a: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f15,KTB_peal,ptcp.act.fem.pl,kāṯḇān,kāṯḇ-ān,k a: θ β a: n,k a: θ β - a: n,phonological form,,,thackston1999introduction,verb
+f16,KTB_peal,ptcp.act.fem.pl,kāṯḇān,kāṯḇ-ān,k a: θ β a: n,k a: θ β - a: n,phonetic form,,,thackston1999introduction,verb
+f17,KTB_peal,ptcp.pass.masc.sg,katib,katib,k a t i: b,k a t i: b,abstract form,,,thackston1999introduction,verb
+f18,KTB_peal,ptcp.pass.masc.sg,kṯiḇ,kṯiḇ,k θ i: β,k θ i: β,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f19,KTB_peal,ptcp.pass.masc.sg,kṯiḇ,kṯiḇ,k θ i: β,k θ i: β,phonological form,,,thackston1999introduction,verb
+f20,KTB_peal,ptcp.pass.masc.sg,kṯiḇ,kṯiḇ,k θ i: β,k θ i: β,phonetic form,,,thackston1999introduction,verb
+f21,KTB_peal,ptcp.pass.masc.pl,katibin,katib-in,k a t i: b i: n,k a t i: b - i: n,abstract form,,,thackston1999introduction,verb
+f22,KTB_peal,ptcp.pass.masc.pl,kṯiḇin,kṯiḇ-in,k θ i: β i: n,k θ i: β - i: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f23,KTB_peal,ptcp.pass.masc.pl,kṯiḇin,kṯiḇ-in,k θ i: β i: n,k θ i: β - i: n,phonological form,,,thackston1999introduction,verb
+f24,KTB_peal,ptcp.pass.masc.pl,kṯiḇin,kṯiḇ-in,k θ i: β i: n,k θ i: β - i: n,phonetic form,,,thackston1999introduction,verb
+f25,KTB_peal,ptcp.pass.fem.sg,katibā,katib-ā,k a t i: b a:,k a t i: b - a:,abstract form,,,thackston1999introduction,verb
+f26,KTB_peal,ptcp.pass.fem.sg,kṯiḇā,kṯiḇ-ā,k θ i: β a:,k θ i: β - a:,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f27,KTB_peal,ptcp.pass.fem.sg,kṯiḇā,kṯiḇ-ā,k θ i: β a:,k θ i: β - a:,phonological form,,,thackston1999introduction,verb
+f28,KTB_peal,ptcp.pass.fem.sg,kṯiḇā,kṯiḇ-ā,k θ i: β a:,k θ i: β - a:,phonetic form,,,thackston1999introduction,verb
+f29,KTB_peal,ptcp.pass.fem.pl,katibān,katib-ān,k a t i: b a: n,k a t i: b - a: n,abstract form,,,thackston1999introduction,verb
+f30,KTB_peal,ptcp.pass.fem.pl,kṯiḇān,kṯiḇ-ān,k θ i: β a: n,k θ i: β - a: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f31,KTB_peal,ptcp.pass.fem.pl,kṯiḇān,kṯiḇ-ān,k θ i: β a: n,k θ i: β - a: n,phonological form,,,thackston1999introduction,verb
+f32,KTB_peal,ptcp.pass.fem.pl,kṯiḇān,kṯiḇ-ān,k θ i: β a: n,k θ i: β - a: n,phonetic form,,,thackston1999introduction,verb
+f33,KTB_peal,inf,meketab,me-ketab,m ɛ k ɛ t a b,m ɛ - k ɛ t a b,abstract form,,,thackston1999introduction,verb
+f34,KTB_peal,inf,meḵṯaḇ,me-ḵṯaḇ,m ɛ x θ a β,m ɛ - x θ a β,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f35,KTB_peal,inf,meḵṯaḇ,me-ḵṯaḇ,m ɛ x θ a β,m ɛ - x θ a β,phonological form,,,thackston1999introduction,verb
+f36,KTB_peal,inf,meḵṯaḇ,me-ḵṯaḇ,m ɛ x θ a β,m ɛ - x θ a β,phonetic form,,,thackston1999introduction,verb
+f37,KTB_peal,pst.pfv.ind.1.masc.sg,ketbet,ketb-et,k ɛ t b ɛ t,k ɛ t b - ɛ t,abstract form,,,thackston1999introduction,verb
+f38,KTB_peal,pst.pfv.ind.1.masc.sg,keṯbeṯ,keṯb-eṯ,k ɛ θ b ɛ θ,k ɛ θ b - ɛ θ,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f39,KTB_peal,pst.pfv.ind.1.masc.sg,keṯbeṯ,keṯb-eṯ,k ɛ θ b ɛ θ,k ɛ θ b - ɛ θ,phonological form,,,thackston1999introduction,verb
+f40,KTB_peal,pst.pfv.ind.1.masc.sg,keṯbeṯ,keṯb-eṯ,k ɛ θ b ɛ θ,k ɛ θ b - ɛ θ,phonetic form,,,thackston1999introduction,verb
+f41,KTB_peal,pst.pfv.ind.1.masc.pl,ketabn,ketab-n,k ɛ t a b n,k ɛ t a b - n,abstract form,alternative form,,thackston1999introduction,verb
+f42,KTB_peal,pst.pfv.ind.1.masc.pl,ketabnan,ketab-nan,k ɛ t a b n a n,k ɛ t a b - n a n,abstract form,alternative form,,thackston1999introduction,verb
+f43,KTB_peal,pst.pfv.ind.1.masc.pl,kṯaḇn,kṯaḇ-n,k θ a β n,k θ a β - n,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f44,KTB_peal,pst.pfv.ind.1.masc.pl,kṯaḇnan,kṯaḇ-nan,k θ a β n a n,k θ a β - n a n,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f45,KTB_peal,pst.pfv.ind.1.masc.pl,kṯaḇn,kṯaḇ-n,k θ a β n,k θ a β - n,phonological form,alternative form,,thackston1999introduction,verb
+f46,KTB_peal,pst.pfv.ind.1.masc.pl,kṯaḇnan,kṯaḇ-nan,k θ a β n a n,k θ a β - n a n,phonological form,alternative form,,thackston1999introduction,verb
+f47,KTB_peal,pst.pfv.ind.1.masc.pl,kṯaḇn,kṯaḇ-n,k θ a β n,k θ a β - n,phonetic form,alternative form,,thackston1999introduction,verb
+f48,KTB_peal,pst.pfv.ind.1.masc.pl,kṯaḇnan,kṯaḇ-nan,k θ a β n a n,k θ a β - n a n,phonetic form,alternative form,,thackston1999introduction,verb
+f49,KTB_peal,pst.pfv.ind.1.fem.sg,ketbet,ketb-et,k ɛ t b ɛ t,k ɛ t b - ɛ t,abstract form,,,thackston1999introduction,verb
+f50,KTB_peal,pst.pfv.ind.1.fem.sg,keṯbeṯ,keṯb-eṯ,k ɛ θ b ɛ θ,k ɛ θ b - ɛ θ,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f51,KTB_peal,pst.pfv.ind.1.fem.sg,keṯbeṯ,keṯb-eṯ,k ɛ θ b ɛ θ,k ɛ θ b - ɛ θ,phonological form,,,thackston1999introduction,verb
+f52,KTB_peal,pst.pfv.ind.1.fem.sg,keṯbeṯ,keṯb-eṯ,k ɛ θ b ɛ θ,k ɛ θ b - ɛ θ,phonetic form,,,thackston1999introduction,verb
+f53,KTB_peal,pst.pfv.ind.1.fem.pl,ketabn,ketab-n,k ɛ t a b n,k ɛ t a b - n,abstract form,alternative form,,thackston1999introduction,verb
+f54,KTB_peal,pst.pfv.ind.1.fem.pl,ketabnan,ketab-nan,k ɛ t a b n a n,k ɛ t a b - n a n,abstract form,alternative form,,thackston1999introduction,verb
+f55,KTB_peal,pst.pfv.ind.1.fem.pl,kṯaḇn,kṯaḇ-n,k θ a β n,k θ a β - n,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f56,KTB_peal,pst.pfv.ind.1.fem.pl,kṯaḇnan,kṯaḇ-nan,k θ a β n a n,k θ a β - n a n,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f57,KTB_peal,pst.pfv.ind.1.fem.pl,kṯaḇn,kṯaḇ-n,k θ a β n,k θ a β - n,phonological form,alternative form,,thackston1999introduction,verb
+f58,KTB_peal,pst.pfv.ind.1.fem.pl,kṯaḇnan,kṯaḇ-nan,k θ a β n a n,k θ a β - n a n,phonological form,alternative form,,thackston1999introduction,verb
+f59,KTB_peal,pst.pfv.ind.1.fem.pl,kṯaḇn,kṯaḇ-n,k θ a β n,k θ a β - n,phonetic form,alternative form,,thackston1999introduction,verb
+f60,KTB_peal,pst.pfv.ind.1.fem.pl,kṯaḇnan,kṯaḇ-nan,k θ a β n a n,k θ a β - n a n,phonetic form,alternative form,,thackston1999introduction,verb
+f61,KTB_peal,pst.pfv.ind.2.masc.sg,ketabt,ketab-t,k ɛ t a b t,k ɛ t a b - t,abstract form,,,thackston1999introduction,verb
+f62,KTB_peal,pst.pfv.ind.2.masc.sg,kṯaḇt,kṯaḇ-t,k θ a β t,k θ a β - t,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f63,KTB_peal,pst.pfv.ind.2.masc.sg,kṯaḇt,kṯaḇ-t,k θ a β t,k θ a β - t,phonological form,,,thackston1999introduction,verb
+f64,KTB_peal,pst.pfv.ind.2.masc.sg,kṯaḇt,kṯaḇ-t,k θ a β t,k θ a β - t,phonetic form,,,thackston1999introduction,verb
+f65,KTB_peal,pst.pfv.ind.2.masc.pl,ketabton,ketab-ton,k ɛ t a b t o n,k ɛ t a b - t o n,abstract form,,,thackston1999introduction,verb
+f66,KTB_peal,pst.pfv.ind.2.masc.pl,kṯaḇton,kṯaḇ-ton,k θ a β t o n,k θ a β - t o n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f67,KTB_peal,pst.pfv.ind.2.masc.pl,kṯaḇton,kṯaḇ-ton,k θ a β t o n,k θ a β - t o n,phonological form,,,thackston1999introduction,verb
+f68,KTB_peal,pst.pfv.ind.2.masc.pl,kṯaḇton,kṯaḇ-ton,k θ a β t o n,k θ a β - t o n,phonetic form,,,thackston1999introduction,verb
+f69,KTB_peal,pst.pfv.ind.2.fem.sg,ketabt,ketab-t,k ɛ t a b t,k ɛ t a b - t,abstract form,,,thackston1999introduction,verb
+f70,KTB_peal,pst.pfv.ind.2.fem.sg,kṯaḇt,kṯaḇ-t,k θ a β t,k θ a β - t,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f71,KTB_peal,pst.pfv.ind.2.fem.sg,kṯaḇt,kṯaḇ-t,k θ a β t,k θ a β - t,phonological form,,,thackston1999introduction,verb
+f72,KTB_peal,pst.pfv.ind.2.fem.sg,kṯaḇt,kṯaḇ-t,k θ a β t,k θ a β - t,phonetic form,,,thackston1999introduction,verb
+f73,KTB_peal,pst.pfv.ind.2.fem.pl,ketabtēn,ketab-tēn,k ɛ t a b t ɛ: n,k ɛ t a b - t ɛ: n,abstract form,,,thackston1999introduction,verb
+f74,KTB_peal,pst.pfv.ind.2.fem.pl,kṯaḇtēn,kṯaḇ-tēn,k θ a β t ɛ: n,k θ a β - t ɛ: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f75,KTB_peal,pst.pfv.ind.2.fem.pl,kṯaḇtēn,kṯaḇ-tēn,k θ a β t ɛ: n,k θ a β - t ɛ: n,phonological form,,,thackston1999introduction,verb
+f76,KTB_peal,pst.pfv.ind.2.fem.pl,kṯaḇtēn,kṯaḇ-tēn,k θ a β t ɛ: n,k θ a β - t ɛ: n,phonetic form,,,thackston1999introduction,verb
+f77,KTB_peal,pst.pfv.ind.3.masc.sg,ketab,ketab,k ɛ t a b,k ɛ t a b,abstract form,,,thackston1999introduction,verb
+f78,KTB_peal,pst.pfv.ind.3.masc.sg,kṯaḇ,kṯaḇ,k θ a β,k θ a β,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f79,KTB_peal,pst.pfv.ind.3.masc.sg,kṯaḇ,kṯaḇ,k θ a β,k θ a β,phonological form,,,thackston1999introduction,verb
+f80,KTB_peal,pst.pfv.ind.3.masc.sg,kṯaḇ,kṯaḇ,k θ a β,k θ a β,phonetic form,,,thackston1999introduction,verb
+f81,KTB_peal,pst.pfv.ind.3.masc.pl,ketabun,ketab-un,k ɛ t a b u: n,k ɛ t a b - u: n,abstract form,alternative form,,thackston1999introduction,verb
+f82,KTB_peal,pst.pfv.ind.3.masc.pl,ketab,ketab,k ɛ t a b,k ɛ t a b,abstract form,alternative form,,thackston1999introduction,verb
+f83,KTB_peal,pst.pfv.ind.3.masc.pl,kṯaḇun,kṯaḇ-un,k θ a β u: n,k θ a β - u: n,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f84,KTB_peal,pst.pfv.ind.3.masc.pl,kṯaḇ,kṯaḇ,k θ a β,k θ a β,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f85,KTB_peal,pst.pfv.ind.3.masc.pl,kṯaḇun,kṯaḇ-un,k θ a β u: n,k θ a β - u: n,phonological form,alternative form,,thackston1999introduction,verb
+f86,KTB_peal,pst.pfv.ind.3.masc.pl,kṯaḇ,kṯaḇ,k θ a β,k θ a β,phonological form,alternative form,,thackston1999introduction,verb
+f87,KTB_peal,pst.pfv.ind.3.masc.pl,kṯaḇun,kṯaḇ-un,k θ a β u: n,k θ a β - u: n,phonetic form,alternative form,,thackston1999introduction,verb
+f88,KTB_peal,pst.pfv.ind.3.masc.pl,kṯaḇ,kṯaḇ,k θ a β,k θ a β,phonetic form,alternative form,,thackston1999introduction,verb
+f89,KTB_peal,pst.pfv.ind.3.fem.sg,ketbat,ketb-at,k ɛ t b a t,k ɛ t b - a t,abstract form,,,thackston1999introduction,verb
+f90,KTB_peal,pst.pfv.ind.3.fem.sg,keṯbaṯ,keṯb-aṯ,k ɛ θ b a θ,k ɛ θ b - a θ,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f91,KTB_peal,pst.pfv.ind.3.fem.sg,keṯbaṯ,keṯb-aṯ,k ɛ θ b a θ,k ɛ θ b - a θ,phonological form,,,thackston1999introduction,verb
+f92,KTB_peal,pst.pfv.ind.3.fem.sg,keṯbaṯ,keṯb-aṯ,k ɛ θ b a θ,k ɛ θ b - a θ,phonetic form,,,thackston1999introduction,verb
+f93,KTB_peal,pst.pfv.ind.3.fem.pl,ketabēn,ketab-ēn,k ɛ t a b ɛ: n,k ɛ t a b - ɛ: n,abstract form,alternative form,,thackston1999introduction,verb
+f94,KTB_peal,pst.pfv.ind.3.fem.pl,ketab,ketab,k ɛ t a b,k ɛ t a b,abstract form,alternative form,,thackston1999introduction,verb
+f95,KTB_peal,pst.pfv.ind.3.fem.pl,kṯaḇēn,kṯaḇ-ēn,k θ a β ɛ: n,k θ a β - ɛ: n,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f96,KTB_peal,pst.pfv.ind.3.fem.pl,kṯaḇ,kṯaḇ,k θ a β,k θ a β,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f97,KTB_peal,pst.pfv.ind.3.fem.pl,kṯaḇēn,kṯaḇ-ēn,k θ a β ɛ: n,k θ a β - ɛ: n,phonological form,alternative form,,thackston1999introduction,verb
+f98,KTB_peal,pst.pfv.ind.3.fem.pl,kṯaḇ,kṯaḇ,k θ a β,k θ a β,phonological form,alternative form,,thackston1999introduction,verb
+f99,KTB_peal,pst.pfv.ind.3.fem.pl,kṯaḇēn,kṯaḇ-ēn,k θ a β ɛ: n,k θ a β - ɛ: n,phonetic form,alternative form,,thackston1999introduction,verb
+f100,KTB_peal,pst.pfv.ind.3.fem.pl,kṯaḇ,kṯaḇ,k θ a β,k θ a β,phonetic form,alternative form,,thackston1999introduction,verb
+f101,KTB_peal,fut.ind.1.masc.sg,ʾektob,ʾe-ktob,ʔ ɛ k t o b,ʔ ɛ - k t o b,abstract form,,,thackston1999introduction,verb
+f102,KTB_peal,fut.ind.1.masc.sg,ʾeḵtoḇ,ʾe-ḵtoḇ,ʔ ɛ x t o β,ʔ ɛ - x t o β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f103,KTB_peal,fut.ind.1.masc.sg,ʾeḵtoḇ,ʾe-ḵtoḇ,ʔ ɛ x t o β,ʔ ɛ - x t o β,phonological form,,,thackston1999introduction,verb
+f104,KTB_peal,fut.ind.1.masc.sg,eḵtoḇ,e-ḵtoḇ,ɛ x t o β,ɛ - x t o β,phonetic form,,Glottal stops are not realised unless double/geminate,thackston1999introduction,verb
+f105,KTB_peal,fut.ind.1.masc.pl,nektob,ne-ktob,n ɛ k t o b,n ɛ - k t o b,abstract form,,,thackston1999introduction,verb
+f106,KTB_peal,fut.ind.1.masc.pl,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f107,KTB_peal,fut.ind.1.masc.pl,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,phonological form,,,thackston1999introduction,verb
+f108,KTB_peal,fut.ind.1.masc.pl,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,phonetic form,,,thackston1999introduction,verb
+f109,KTB_peal,fut.ind.1.fem.sg,ʾektob,ʾe-ktob,ʔ ɛ k t o b,ʔ ɛ - k t o b,abstract form,,,thackston1999introduction,verb
+f110,KTB_peal,fut.ind.1.fem.sg,ʾeḵtoḇ,ʾe-ḵtoḇ,ʔ ɛ x t o β,ʔ ɛ - x t o β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f111,KTB_peal,fut.ind.1.fem.sg,ʾeḵtoḇ,ʾe-ḵtoḇ,ʔ ɛ x t o β,ʔ ɛ - x t o β,phonological form,,,thackston1999introduction,verb
+f112,KTB_peal,fut.ind.1.fem.sg,eḵtoḇ,e-ḵtoḇ,ɛ x t o β,ɛ - x t o β,phonetic form,,Glottal stops are not realised unless double/geminate,thackston1999introduction,verb
+f113,KTB_peal,fut.ind.1.fem.pl,nektob,ne-ktob,n ɛ k t o b,n ɛ - k t o b,abstract form,,,thackston1999introduction,verb
+f114,KTB_peal,fut.ind.1.fem.pl,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f115,KTB_peal,fut.ind.1.fem.pl,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,phonological form,,,thackston1999introduction,verb
+f116,KTB_peal,fut.ind.1.fem.pl,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,phonetic form,,,thackston1999introduction,verb
+f117,KTB_peal,fut.ind.2.masc.sg,tektob,te-ktob,t ɛ k t o b,t ɛ - k t o b,abstract form,,,thackston1999introduction,verb
+f118,KTB_peal,fut.ind.2.masc.sg,teḵtoḇ,te-ḵtoḇ,t ɛ x t o β,t ɛ - x t o β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f119,KTB_peal,fut.ind.2.masc.sg,teḵtoḇ,te-ḵtoḇ,t ɛ x t o β,t ɛ - x t o β,phonological form,,,thackston1999introduction,verb
+f120,KTB_peal,fut.ind.2.masc.sg,teḵtoḇ,te-ḵtoḇ,t ɛ x t o β,t ɛ - x t o β,phonetic form,,,thackston1999introduction,verb
+f121,KTB_peal,fut.ind.2.masc.pl,tektobun,te-ktob-un,t ɛ k t o b u: n,t ɛ - k t o b - u: n,abstract form,,,thackston1999introduction,verb
+f122,KTB_peal,fut.ind.2.masc.pl,teḵtḇun,te-ḵtḇ-un,t ɛ x t β u: n,t ɛ - x t β - u: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f123,KTB_peal,fut.ind.2.masc.pl,teḵtḇun,te-ḵtḇ-un,t ɛ x t β u: n,t ɛ - x t β - u: n,phonological form,,,thackston1999introduction,verb
+f124,KTB_peal,fut.ind.2.masc.pl,teḵtḇun,te-ḵtḇ-un,t ɛ x t β u: n,t ɛ - x t β - u: n,phonetic form,,,thackston1999introduction,verb
+f125,KTB_peal,fut.ind.2.fem.sg,tektobin,te-ktob-in,t ɛ k t o b i: n,t ɛ - k t o b - i: n,abstract form,,,thackston1999introduction,verb
+f126,KTB_peal,fut.ind.2.fem.sg,teḵtḇin,te-ḵtḇ-in,t ɛ x t β i: n,t ɛ - x t β - i: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f127,KTB_peal,fut.ind.2.fem.sg,teḵtḇin,te-ḵtḇ-in,t ɛ x t β i: n,t ɛ - x t β - i: n,phonological form,,,thackston1999introduction,verb
+f128,KTB_peal,fut.ind.2.fem.sg,teḵtḇin,te-ḵtḇ-in,t ɛ x t β i: n,t ɛ - x t β - i: n,phonetic form,,,thackston1999introduction,verb
+f129,KTB_peal,fut.ind.2.fem.pl,tektobān,te-ktob-ān,t ɛ k t o b a: n,t ɛ - k t o b - a: n,abstract form,,,thackston1999introduction,verb
+f130,KTB_peal,fut.ind.2.fem.pl,teḵtḇān,te-ḵtḇ-ān,t ɛ x t β a: n,t ɛ - x t β - a: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f131,KTB_peal,fut.ind.2.fem.pl,teḵtḇān,te-ḵtḇ-ān,t ɛ x t β a: n,t ɛ - x t β - a: n,phonological form,,,thackston1999introduction,verb
+f132,KTB_peal,fut.ind.2.fem.pl,teḵtḇān,te-ḵtḇ-ān,t ɛ x t β a: n,t ɛ - x t β - a: n,phonetic form,,,thackston1999introduction,verb
+f133,KTB_peal,fut.ind.3.masc.sg,nektob,ne-ktob,n ɛ k t o b,n ɛ - k t o b,abstract form,,,thackston1999introduction,verb
+f134,KTB_peal,fut.ind.3.masc.sg,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f135,KTB_peal,fut.ind.3.masc.sg,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,phonological form,,,thackston1999introduction,verb
+f136,KTB_peal,fut.ind.3.masc.sg,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,phonetic form,,,thackston1999introduction,verb
+f137,KTB_peal,fut.ind.3.masc.pl,nektobun,ne-ktob-un,n ɛ k t o b u: n,n ɛ - k t o b - u: n,abstract form,,,thackston1999introduction,verb
+f138,KTB_peal,fut.ind.3.masc.pl,neḵtḇun,ne-ḵtḇ-un,n ɛ x t β u: n,n ɛ - x t β - u: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f139,KTB_peal,fut.ind.3.masc.pl,neḵtḇun,ne-ḵtḇ-un,n ɛ x t β u: n,n ɛ - x t β - u: n,phonological form,,,thackston1999introduction,verb
+f140,KTB_peal,fut.ind.3.masc.pl,neḵtḇun,ne-ḵtḇ-un,n ɛ x t β u: n,n ɛ - x t β - u: n,phonetic form,,,thackston1999introduction,verb
+f141,KTB_peal,fut.ind.3.fem.sg,tektob,te-ktob,t ɛ k t o b,t ɛ - k t o b,abstract form,,,thackston1999introduction,verb
+f142,KTB_peal,fut.ind.3.fem.sg,teḵtoḇ,te-ḵtoḇ,t ɛ x t o β,t ɛ - x t o β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f143,KTB_peal,fut.ind.3.fem.sg,teḵtoḇ,te-ḵtoḇ,t ɛ x t o β,t ɛ - x t o β,phonological form,,,thackston1999introduction,verb
+f144,KTB_peal,fut.ind.3.fem.sg,teḵtoḇ,te-ḵtoḇ,t ɛ x t o β,t ɛ - x t o β,phonetic form,,,thackston1999introduction,verb
+f145,KTB_peal,fut.ind.3.fem.pl,nektobān,ne-ktob-ān,n ɛ k t o b a: n,n ɛ - k t o b - a: n,abstract form,,,thackston1999introduction,verb
+f146,KTB_peal,fut.ind.3.fem.pl,neḵtḇān,ne-ḵtḇ-ān,n ɛ x t β a: n,n ɛ - x t β - a: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f147,KTB_peal,fut.ind.3.fem.pl,neḵtḇān,ne-ḵtḇ-ān,n ɛ x t β a: n,n ɛ - x t β - a: n,phonological form,,,thackston1999introduction,verb
+f148,KTB_peal,fut.ind.3.fem.pl,neḵtḇān,ne-ḵtḇ-ān,n ɛ x t β a: n,n ɛ - x t β - a: n,phonetic form,,,thackston1999introduction,verb
+f149,KTB_peal,ipfv.ind.1.masc.sg,kātebnā,kāteb-nā,k a: t ɛ b n a:,k a: t ɛ b - n a:,abstract form,,,thackston1999introduction,verb
+f150,KTB_peal,ipfv.ind.1.masc.sg,kāṯeḇnā,kāṯeḇ-nā,k a: θ ɛ β n a:,k a: θ ɛ β - n a:,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f151,KTB_peal,ipfv.ind.1.masc.sg,kāṯeḇnā,kāṯeḇ-nā,k a: θ ɛ β n a:,k a: θ ɛ β - n a:,phonological form,,,thackston1999introduction,verb
+f152,KTB_peal,ipfv.ind.1.masc.sg,kāṯeḇnā,kāṯeḇ-nā,k a: θ ɛ β n a:,k a: θ ɛ β - n a:,phonetic form,,,thackston1999introduction,verb
+f153,KTB_peal,ipfv.ind.1.masc.pl,kātebinnan,kāteb-in-nan,k a: t ɛ b i: n n a n,k a: t ɛ b - i: n - n a n,abstract form,,,thackston1999introduction,verb
+f154,KTB_peal,ipfv.ind.1.masc.pl,kāṯḇinnan,kāṯḇ-in-nan,k a: θ β i: n n a n,k a: θ β - i: n - n a n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f155,KTB_peal,ipfv.ind.1.masc.pl,kāṯḇinnan,kāṯḇ-in-nan,k a: θ β i: n n a n,k a: θ β - i: n - n a n,phonological form,,,thackston1999introduction,verb
+f156,KTB_peal,ipfv.ind.1.masc.pl,kāṯḇinnan,kāṯḇ-in-nan,k a: θ β i: n n a n,k a: θ β - i: n - n a n,phonetic form,,,thackston1999introduction,verb
+f157,KTB_peal,ipfv.ind.1.fem.sg,kātebānā,kāteb-ā-nā,k a: t ɛ b a: n a:,k a: t ɛ b - a: - n a:,abstract form,,,thackston1999introduction,verb
+f158,KTB_peal,ipfv.ind.1.fem.sg,kāṯḇānā,kāṯḇ-ā-nā,k a: θ β a: n a:,k a: θ β - a: - n a:,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f159,KTB_peal,ipfv.ind.1.fem.sg,kāṯḇānā,kāṯḇ-ā-nā,k a: θ β a: n a:,k a: θ β - a: - n a:,phonological form,,,thackston1999introduction,verb
+f160,KTB_peal,ipfv.ind.1.fem.sg,kāṯḇānā,kāṯḇ-ā-nā,k a: θ β a: n a:,k a: θ β - a: - n a:,phonetic form,,,thackston1999introduction,verb
+f161,KTB_peal,ipfv.ind.1.fem.pl,kātebānnan,kāteb-ān-nan,k a: t ɛ b a: n n a n,k a: t ɛ b - a: n - n a n,abstract form,,,thackston1999introduction,verb
+f162,KTB_peal,ipfv.ind.1.fem.pl,kāṯḇānnan,kāṯḇ-ān-nan,k a: θ β a: n n a n,k a: θ β - a: n - n a n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f163,KTB_peal,ipfv.ind.1.fem.pl,kāṯḇānnan,kāṯḇ-ān-nan,k a: θ β a: n n a n,k a: θ β - a: n - n a n,phonological form,,,thackston1999introduction,verb
+f164,KTB_peal,ipfv.ind.1.fem.pl,kāṯḇānnan,kāṯḇ-ān-nan,k a: θ β a: n n a n,k a: θ β - a: n - n a n,phonetic form,,,thackston1999introduction,verb
+f165,KTB_peal,ipfv.ind.2.masc.sg,kātebatt,kāteb-att,k a: t ɛ b a t t,k a: t ɛ b - a t t,abstract form,,,thackston1999introduction,verb
+f166,KTB_peal,ipfv.ind.2.masc.sg,kāṯeḇatt,kāṯeḇ-att,k a: θ ɛ β a t t,k a: θ ɛ β - a t t,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f167,KTB_peal,ipfv.ind.2.masc.sg,kāṯeḇatt,kāṯeḇ-att,k a: θ ɛ β a t t,k a: θ ɛ β - a t t,phonological form,,,thackston1999introduction,verb
+f168,KTB_peal,ipfv.ind.2.masc.sg,kāṯeḇatt,kāṯeḇ-att,k a: θ ɛ β a t t,k a: θ ɛ β - a t t,phonetic form,,,thackston1999introduction,verb
+f169,KTB_peal,ipfv.ind.2.masc.pl,kātebinton,kāteb-in-ton,k a: t ɛ b i: n t o n,k a: t ɛ b - i: n - t o n,abstract form,,,thackston1999introduction,verb
+f170,KTB_peal,ipfv.ind.2.masc.pl,kāṯḇitton,kāṯḇ-it-ton,k a: θ β i: t t o n,k a: θ β - i: t - t o n,morphological form,,"Historical spirantisation, n-assimilation, Vocalic reduction",thackston1999introduction,verb
+f171,KTB_peal,ipfv.ind.2.masc.pl,kāṯḇitton,kāṯḇ-it-ton,k a: θ β i: t t o n,k a: θ β - i: t - t o n,phonological form,,,thackston1999introduction,verb
+f172,KTB_peal,ipfv.ind.2.masc.pl,kāṯḇitton,kāṯḇ-it-ton,k a: θ β i: t t o n,k a: θ β - i: t - t o n,phonetic form,,,thackston1999introduction,verb
+f173,KTB_peal,ipfv.ind.2.fem.sg,kātebāatt,kāteb-ā-att,k a: t ɛ b a: a t t,k a: t ɛ b - a: - a t t,abstract form,,,thackston1999introduction,verb
+f174,KTB_peal,ipfv.ind.2.fem.sg,kāṯḇāatt,kāṯḇ-ā-att,k a: θ β a: a t t,k a: θ β - a: - a t t,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f175,KTB_peal,ipfv.ind.2.fem.sg,kāṯḇāatt,kāṯḇ-ā-att,k a: θ β a: a t t,k a: θ β - a: - a t t,phonological form,,,thackston1999introduction,verb
+f176,KTB_peal,ipfv.ind.2.fem.sg,kāṯḇātt,kāṯḇ-ā-tt,k a: θ β a: t t,k a: θ β - a: - t t,phonetic form,,a:a contracts to ā,thackston1999introduction,verb
+f177,KTB_peal,ipfv.ind.2.fem.pl,kātebāntēn,kāteb-ān-tēn,k a: t ɛ b a: n t ɛ: n,k a: t ɛ b - a: n - t ɛ: n,abstract form,,,thackston1999introduction,verb
+f178,KTB_peal,ipfv.ind.2.fem.pl,kāṯḇāttēn,kāṯḇ-āt-tēn,k a: θ β a: t t ɛ: n,k a: θ β - a: t - t ɛ: n,morphological form,,"Historical spirantisation, n-assimilation, Vocalic reduction",thackston1999introduction,verb
+f179,KTB_peal,ipfv.ind.2.fem.pl,kāṯḇāttēn,kāṯḇ-āt-tēn,k a: θ β a: t t ɛ: n,k a: θ β - a: t - t ɛ: n,phonological form,,,thackston1999introduction,verb
+f180,KTB_peal,ipfv.ind.2.fem.pl,kāṯḇāttēn,kāṯḇ-āt-tēn,k a: θ β a: t t ɛ: n,k a: θ β - a: t - t ɛ: n,phonetic form,,,thackston1999introduction,verb
+f181,KTB_peal,ipfv.ind.3.masc.sg,kāteb,kāteb,k a: t ɛ b,k a: t ɛ b,abstract form,,,thackston1999introduction,verb
+f182,KTB_peal,ipfv.ind.3.masc.sg,kāṯeḇ,kāṯeḇ,k a: θ ɛ β,k a: θ ɛ β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f183,KTB_peal,ipfv.ind.3.masc.sg,kāṯeḇ,kāṯeḇ,k a: θ ɛ β,k a: θ ɛ β,phonological form,,,thackston1999introduction,verb
+f184,KTB_peal,ipfv.ind.3.masc.sg,kāṯeḇ,kāṯeḇ,k a: θ ɛ β,k a: θ ɛ β,phonetic form,,,thackston1999introduction,verb
+f185,KTB_peal,ipfv.ind.3.masc.pl,kātebinennon,kāteb-in-ennon,k a: t ɛ b i: n ɛ n n o n,k a: t ɛ b - i: n - ɛ n n o n,abstract form,alternative form,,thackston1999introduction,verb
+f186,KTB_peal,ipfv.ind.3.masc.pl,kātebin,kāteb-in,k a: t ɛ b i: n,k a: t ɛ b - i: n,abstract form,alternative form,,thackston1999introduction,verb
+f187,KTB_peal,ipfv.ind.3.masc.pl,kāṯḇinennon,kāṯḇ-in-ennon,k a: θ β i: n ɛ n n o n,k a: θ β - i: n - ɛ n n o n,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f188,KTB_peal,ipfv.ind.3.masc.pl,kāṯḇin,kāṯḇ-in,k a: θ β i: n,k a: θ β - i: n,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f189,KTB_peal,ipfv.ind.3.masc.pl,kāṯḇinennon,kāṯḇ-in-ennon,k a: θ β i: n ɛ n n o n,k a: θ β - i: n - ɛ n n o n,phonological form,alternative form,,thackston1999introduction,verb
+f190,KTB_peal,ipfv.ind.3.masc.pl,kāṯḇin,kāṯḇ-in,k a: θ β i: n,k a: θ β - i: n,phonological form,alternative form,,thackston1999introduction,verb
+f191,KTB_peal,ipfv.ind.3.masc.pl,kāṯḇinennon,kāṯḇ-in-ennon,k a: θ β i: n ɛ n n o n,k a: θ β - i: n - ɛ n n o n,phonetic form,alternative form,,thackston1999introduction,verb
+f192,KTB_peal,ipfv.ind.3.masc.pl,kāṯḇin,kāṯḇ-in,k a: θ β i: n,k a: θ β - i: n,phonetic form,alternative form,,thackston1999introduction,verb
+f193,KTB_peal,ipfv.ind.3.fem.sg,kātebā,kāteb-ā,k a: t ɛ b a:,k a: t ɛ b - a:,abstract form,,,thackston1999introduction,verb
+f194,KTB_peal,ipfv.ind.3.fem.sg,kāṯḇā,kāṯḇ-ā,k a: θ β a:,k a: θ β - a:,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f195,KTB_peal,ipfv.ind.3.fem.sg,kāṯḇā,kāṯḇ-ā,k a: θ β a:,k a: θ β - a:,phonological form,,,thackston1999introduction,verb
+f196,KTB_peal,ipfv.ind.3.fem.sg,kāṯḇā,kāṯḇ-ā,k a: θ β a:,k a: θ β - a:,phonetic form,,,thackston1999introduction,verb
+f197,KTB_peal,ipfv.ind.3.fem.pl,kātebānennēn,kāteb-ān-ennēn,k a: t ɛ b a: n ɛ n n ɛ: n,k a: t ɛ b - a: n - ɛ n n ɛ: n,abstract form,alternative form,,thackston1999introduction,verb
+f198,KTB_peal,ipfv.ind.3.fem.pl,kātebān,kāteb-ān,k a: t ɛ b a: n,k a: t ɛ b - a: n,abstract form,alternative form,,thackston1999introduction,verb
+f199,KTB_peal,ipfv.ind.3.fem.pl,kāṯḇānennēn,kāṯḇ-ān-ennēn,k a: θ β a: n ɛ n n ɛ: n,k a: θ β - a: n - ɛ n n ɛ: n,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f200,KTB_peal,ipfv.ind.3.fem.pl,kāṯḇān,kāṯḇ-ān,k a: θ β a: n,k a: θ β - a: n,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f201,KTB_peal,ipfv.ind.3.fem.pl,kāṯḇānennēn,kāṯḇ-ān-ennēn,k a: θ β a: n ɛ n n ɛ: n,k a: θ β - a: n - ɛ n n ɛ: n,phonological form,alternative form,,thackston1999introduction,verb
+f202,KTB_peal,ipfv.ind.3.fem.pl,kāṯḇān,kāṯḇ-ān,k a: θ β a: n,k a: θ β - a: n,phonological form,alternative form,,thackston1999introduction,verb
+f203,KTB_peal,ipfv.ind.3.fem.pl,kāṯḇānennēn,kāṯḇ-ān-ennēn,k a: θ β a: n ɛ n n ɛ: n,k a: θ β - a: n - ɛ n n ɛ: n,phonetic form,alternative form,,thackston1999introduction,verb
+f204,KTB_peal,ipfv.ind.3.fem.pl,kāṯḇān,kāṯḇ-ān,k a: θ β a: n,k a: θ β - a: n,phonetic form,alternative form,,thackston1999introduction,verb
+f205,KTB_peal,irr.1.masc.sg,ʾektob,ʾe-ktob,ʔ ɛ k t o b,ʔ ɛ - k t o b,abstract form,,,thackston1999introduction,verb
+f206,KTB_peal,irr.1.masc.sg,ʾeḵtoḇ,ʾe-ḵtoḇ,ʔ ɛ x t o β,ʔ ɛ - x t o β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f207,KTB_peal,irr.1.masc.sg,ʾeḵtoḇ,ʾe-ḵtoḇ,ʔ ɛ x t o β,ʔ ɛ - x t o β,phonological form,,,thackston1999introduction,verb
+f208,KTB_peal,irr.1.masc.sg,eḵtoḇ,e-ḵtoḇ,ɛ x t o β,ɛ - x t o β,phonetic form,,Glottal stops are not realised unless double/geminate,thackston1999introduction,verb
+f209,KTB_peal,irr.1.masc.pl,nektob,ne-ktob,n ɛ k t o b,n ɛ - k t o b,abstract form,,,thackston1999introduction,verb
+f210,KTB_peal,irr.1.masc.pl,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f211,KTB_peal,irr.1.masc.pl,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,phonological form,,,thackston1999introduction,verb
+f212,KTB_peal,irr.1.masc.pl,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,phonetic form,,,thackston1999introduction,verb
+f213,KTB_peal,irr.1.fem.sg,ʾektob,ʾe-ktob,ʔ ɛ k t o b,ʔ ɛ - k t o b,abstract form,,,thackston1999introduction,verb
+f214,KTB_peal,irr.1.fem.sg,ʾeḵtoḇ,ʾe-ḵtoḇ,ʔ ɛ x t o β,ʔ ɛ - x t o β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f215,KTB_peal,irr.1.fem.sg,ʾeḵtoḇ,ʾe-ḵtoḇ,ʔ ɛ x t o β,ʔ ɛ - x t o β,phonological form,,,thackston1999introduction,verb
+f216,KTB_peal,irr.1.fem.sg,eḵtoḇ,e-ḵtoḇ,ɛ x t o β,ɛ - x t o β,phonetic form,,Glottal stops are not realised unless double/geminate,thackston1999introduction,verb
+f217,KTB_peal,irr.1.fem.pl,nektob,ne-ktob,n ɛ k t o b,n ɛ - k t o b,abstract form,,,thackston1999introduction,verb
+f218,KTB_peal,irr.1.fem.pl,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f219,KTB_peal,irr.1.fem.pl,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,phonological form,,,thackston1999introduction,verb
+f220,KTB_peal,irr.1.fem.pl,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,phonetic form,,,thackston1999introduction,verb
+f221,KTB_peal,irr.2.masc.sg,tektob,te-ktob,t ɛ k t o b,t ɛ - k t o b,abstract form,,,thackston1999introduction,verb
+f222,KTB_peal,irr.2.masc.sg,teḵtoḇ,te-ḵtoḇ,t ɛ x t o β,t ɛ - x t o β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f223,KTB_peal,irr.2.masc.sg,teḵtoḇ,te-ḵtoḇ,t ɛ x t o β,t ɛ - x t o β,phonological form,,,thackston1999introduction,verb
+f224,KTB_peal,irr.2.masc.sg,teḵtoḇ,te-ḵtoḇ,t ɛ x t o β,t ɛ - x t o β,phonetic form,,,thackston1999introduction,verb
+f225,KTB_peal,irr.2.masc.pl,tektobun,te-ktob-un,t ɛ k t o b u: n,t ɛ - k t o b - u: n,abstract form,,,thackston1999introduction,verb
+f226,KTB_peal,irr.2.masc.pl,teḵtḇun,te-ḵtḇ-un,t ɛ x t β u: n,t ɛ - x t β - u: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f227,KTB_peal,irr.2.masc.pl,teḵtḇun,te-ḵtḇ-un,t ɛ x t β u: n,t ɛ - x t β - u: n,phonological form,,,thackston1999introduction,verb
+f228,KTB_peal,irr.2.masc.pl,teḵtḇun,te-ḵtḇ-un,t ɛ x t β u: n,t ɛ - x t β - u: n,phonetic form,,,thackston1999introduction,verb
+f229,KTB_peal,irr.2.fem.sg,tektobin,te-ktob-in,t ɛ k t o b i: n,t ɛ - k t o b - i: n,abstract form,,,thackston1999introduction,verb
+f230,KTB_peal,irr.2.fem.sg,teḵtḇin,te-ḵtḇ-in,t ɛ x t β i: n,t ɛ - x t β - i: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f231,KTB_peal,irr.2.fem.sg,teḵtḇin,te-ḵtḇ-in,t ɛ x t β i: n,t ɛ - x t β - i: n,phonological form,,,thackston1999introduction,verb
+f232,KTB_peal,irr.2.fem.sg,teḵtḇin,te-ḵtḇ-in,t ɛ x t β i: n,t ɛ - x t β - i: n,phonetic form,,,thackston1999introduction,verb
+f233,KTB_peal,irr.2.fem.pl,tektobān,te-ktob-ān,t ɛ k t o b a: n,t ɛ - k t o b - a: n,abstract form,,,thackston1999introduction,verb
+f234,KTB_peal,irr.2.fem.pl,teḵtḇān,te-ḵtḇ-ān,t ɛ x t β a: n,t ɛ - x t β - a: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f235,KTB_peal,irr.2.fem.pl,teḵtḇān,te-ḵtḇ-ān,t ɛ x t β a: n,t ɛ - x t β - a: n,phonological form,,,thackston1999introduction,verb
+f236,KTB_peal,irr.2.fem.pl,teḵtḇān,te-ḵtḇ-ān,t ɛ x t β a: n,t ɛ - x t β - a: n,phonetic form,,,thackston1999introduction,verb
+f237,KTB_peal,irr.3.masc.sg,nektob,ne-ktob,n ɛ k t o b,n ɛ - k t o b,abstract form,,,thackston1999introduction,verb
+f238,KTB_peal,irr.3.masc.sg,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f239,KTB_peal,irr.3.masc.sg,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,phonological form,,,thackston1999introduction,verb
+f240,KTB_peal,irr.3.masc.sg,neḵtoḇ,ne-ḵtoḇ,n ɛ x t o β,n ɛ - x t o β,phonetic form,,,thackston1999introduction,verb
+f241,KTB_peal,irr.3.masc.pl,nektobun,ne-ktob-un,n ɛ k t o b u: n,n ɛ - k t o b - u: n,abstract form,,,thackston1999introduction,verb
+f242,KTB_peal,irr.3.masc.pl,neḵtḇun,ne-ḵtḇ-un,n ɛ x t β u: n,n ɛ - x t β - u: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f243,KTB_peal,irr.3.masc.pl,neḵtḇun,ne-ḵtḇ-un,n ɛ x t β u: n,n ɛ - x t β - u: n,phonological form,,,thackston1999introduction,verb
+f244,KTB_peal,irr.3.masc.pl,neḵtḇun,ne-ḵtḇ-un,n ɛ x t β u: n,n ɛ - x t β - u: n,phonetic form,,,thackston1999introduction,verb
+f245,KTB_peal,irr.3.fem.sg,tektob,te-ktob,t ɛ k t o b,t ɛ - k t o b,abstract form,,,thackston1999introduction,verb
+f246,KTB_peal,irr.3.fem.sg,teḵtoḇ,te-ḵtoḇ,t ɛ x t o β,t ɛ - x t o β,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f247,KTB_peal,irr.3.fem.sg,teḵtoḇ,te-ḵtoḇ,t ɛ x t o β,t ɛ - x t o β,phonological form,,,thackston1999introduction,verb
+f248,KTB_peal,irr.3.fem.sg,teḵtoḇ,te-ḵtoḇ,t ɛ x t o β,t ɛ - x t o β,phonetic form,,,thackston1999introduction,verb
+f249,KTB_peal,irr.3.fem.pl,nektobān,ne-ktob-ān,n ɛ k t o b a: n,n ɛ - k t o b - a: n,abstract form,,,thackston1999introduction,verb
+f250,KTB_peal,irr.3.fem.pl,neḵtḇān,ne-ḵtḇ-ān,n ɛ x t β a: n,n ɛ - x t β - a: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f251,KTB_peal,irr.3.fem.pl,neḵtḇān,ne-ḵtḇ-ān,n ɛ x t β a: n,n ɛ - x t β - a: n,phonological form,,,thackston1999introduction,verb
+f252,KTB_peal,irr.3.fem.pl,neḵtḇān,ne-ḵtḇ-ān,n ɛ x t β a: n,n ɛ - x t β - a: n,phonetic form,,,thackston1999introduction,verb
+f253,KTB_peal,imp.2.masc.sg,ketob,ketob,k ɛ t o b,k ɛ t o b,abstract form,,,thackston1999introduction,verb
+f254,KTB_peal,imp.2.masc.sg,kṯoḇ,kṯoḇ,k θ o β,k θ o β,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f255,KTB_peal,imp.2.masc.sg,kṯoḇ,kṯoḇ,k θ o β,k θ o β,phonological form,,,thackston1999introduction,verb
+f256,KTB_peal,imp.2.masc.sg,kṯoḇ,kṯoḇ,k θ o β,k θ o β,phonetic form,,,thackston1999introduction,verb
+f257,KTB_peal,imp.2.masc.pl,ketobun,ketob-un,k ɛ t o b u: n,k ɛ t o b - u: n,abstract form,alternative form,,thackston1999introduction,verb
+f258,KTB_peal,imp.2.masc.pl,ketob,ketob,k ɛ t o b,k ɛ t o b,abstract form,alternative form,,thackston1999introduction,verb
+f259,KTB_peal,imp.2.masc.pl,kṯoḇun,kṯoḇ-un,k θ o β u: n,k θ o β - u: n,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f260,KTB_peal,imp.2.masc.pl,kṯoḇ,kṯoḇ,k θ o β,k θ o β,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f261,KTB_peal,imp.2.masc.pl,kṯoḇun,kṯoḇ-un,k θ o β u: n,k θ o β - u: n,phonological form,alternative form,,thackston1999introduction,verb
+f262,KTB_peal,imp.2.masc.pl,kṯoḇ,kṯoḇ,k θ o β,k θ o β,phonological form,alternative form,,thackston1999introduction,verb
+f263,KTB_peal,imp.2.masc.pl,kṯoḇun,kṯoḇ-un,k θ o β u: n,k θ o β - u: n,phonetic form,alternative form,,thackston1999introduction,verb
+f264,KTB_peal,imp.2.masc.pl,kṯoḇ,kṯoḇ,k θ o β,k θ o β,phonetic form,alternative form,,thackston1999introduction,verb
+f265,KTB_peal,imp.2.fem.sg,ketob,ketob,k ɛ t o b,k ɛ t o b,abstract form,,,thackston1999introduction,verb
+f266,KTB_peal,imp.2.fem.sg,kṯoḇ,kṯoḇ,k θ o β,k θ o β,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f267,KTB_peal,imp.2.fem.sg,kṯoḇ,kṯoḇ,k θ o β,k θ o β,phonological form,,,thackston1999introduction,verb
+f268,KTB_peal,imp.2.fem.sg,kṯoḇ,kṯoḇ,k θ o β,k θ o β,phonetic form,,,thackston1999introduction,verb
+f269,KTB_peal,imp.2.fem.pl,ketobēn,ketob-ēn,k ɛ t o b ɛ: n,k ɛ t o b - ɛ: n,abstract form,alternative form,,thackston1999introduction,verb
+f270,KTB_peal,imp.2.fem.pl,ketob,ketob,k ɛ t o b,k ɛ t o b,abstract form,alternative form,,thackston1999introduction,verb
+f271,KTB_peal,imp.2.fem.pl,kṯoḇēn,kṯoḇ-ēn,k θ o β ɛ: n,k θ o β - ɛ: n,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f272,KTB_peal,imp.2.fem.pl,kṯoḇ,kṯoḇ,k θ o β,k θ o β,morphological form,alternative form,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f273,KTB_peal,imp.2.fem.pl,kṯoḇēn,kṯoḇ-ēn,k θ o β ɛ: n,k θ o β - ɛ: n,phonological form,alternative form,,thackston1999introduction,verb
+f274,KTB_peal,imp.2.fem.pl,kṯoḇ,kṯoḇ,k θ o β,k θ o β,phonological form,alternative form,,thackston1999introduction,verb
+f275,KTB_peal,imp.2.fem.pl,kṯoḇēn,kṯoḇ-ēn,k θ o β ɛ: n,k θ o β - ɛ: n,phonetic form,alternative form,,thackston1999introduction,verb
+f276,KTB_peal,imp.2.fem.pl,kṯoḇ,kṯoḇ,k θ o β,k θ o β,phonetic form,alternative form,,thackston1999introduction,verb
+f19769,BNA_peal,ptcp.act.masc.sg,bānē,bānē,b a: n ɛ:,b a: n ɛ:,abstract form,,,thackston1999introduction,verb
+f19770,BNA_peal,ptcp.act.masc.sg,bānē,bānē,b a: n ɛ:,b a: n ɛ:,morphological form,,,thackston1999introduction,verb
+f19771,BNA_peal,ptcp.act.masc.sg,bānē,bānē,b a: n ɛ:,b a: n ɛ:,phonological form,,,thackston1999introduction,verb
+f19772,BNA_peal,ptcp.act.masc.sg,bānē,bānē,b a: n ɛ:,b a: n ɛ:,phonetic form,,,thackston1999introduction,verb
+f19773,BNA_peal,ptcp.act.masc.pl,bāneyin,bāney-in,b a: n ɛ j i: n,b a: n ɛ j - i: n,abstract form,,,thackston1999introduction,verb
+f19774,BNA_peal,ptcp.act.masc.pl,bāneyn,bāney-n,b a: n ɛ j n,b a: n ɛ j - n,morphological form,,Suffix -i:n reduced to -n after stem-final ɛj,thackston1999introduction,verb
+f19775,BNA_peal,ptcp.act.masc.pl,bāneyn,bāney-n,b a: n ɛ j n,b a: n ɛ j - n,phonological form,,,thackston1999introduction,verb
+f19776,BNA_peal,ptcp.act.masc.pl,bāneyn,bāney-n,b a: n ɛ j n,b a: n ɛ j - n,phonetic form,,,thackston1999introduction,verb
+f19777,BNA_peal,ptcp.act.fem.sg,bāneyā,bāney-ā,b a: n ɛ j a:,b a: n ɛ j - a:,abstract form,,,thackston1999introduction,verb
+f19778,BNA_peal,ptcp.act.fem.sg,bānyā,bāny-ā,b a: n j a:,b a: n j - a:,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19779,BNA_peal,ptcp.act.fem.sg,bānyā,bāny-ā,b a: n j a:,b a: n j - a:,phonological form,,,thackston1999introduction,verb
+f19780,BNA_peal,ptcp.act.fem.sg,bānyā,bāny-ā,b a: n j a:,b a: n j - a:,phonetic form,,,thackston1999introduction,verb
+f19781,BNA_peal,ptcp.act.fem.pl,bāneyān,bāney-ān,b a: n ɛ j a: n,b a: n ɛ j - a: n,abstract form,,,thackston1999introduction,verb
+f19782,BNA_peal,ptcp.act.fem.pl,bānyān,bāny-ān,b a: n j a: n,b a: n j - a: n,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19783,BNA_peal,ptcp.act.fem.pl,bānyān,bāny-ān,b a: n j a: n,b a: n j - a: n,phonological form,,,thackston1999introduction,verb
+f19784,BNA_peal,ptcp.act.fem.pl,bānyān,bāny-ān,b a: n j a: n,b a: n j - a: n,phonetic form,,,thackston1999introduction,verb
+f19785,BNA_peal,ptcp.pass.masc.sg,banē,banē,b a n ɛ:,b a n ɛ:,abstract form,,,thackston1999introduction,verb
+f19786,BNA_peal,ptcp.pass.masc.sg,bnē,bnē,b n ɛ:,b n ɛ:,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19787,BNA_peal,ptcp.pass.masc.sg,bnē,bnē,b n ɛ:,b n ɛ:,phonological form,,,thackston1999introduction,verb
+f19788,BNA_peal,ptcp.pass.masc.sg,bnē,bnē,b n ɛ:,b n ɛ:,phonetic form,,,thackston1999introduction,verb
+f19789,BNA_peal,ptcp.pass.masc.pl,baneyin,baney-in,b a n ɛ j i: n,b a n ɛ j - i: n,abstract form,,,thackston1999introduction,verb
+f19790,BNA_peal,ptcp.pass.masc.pl,bneyn,bney-n,b n ɛ j n,b n ɛ j - n,morphological form,,"Suffix -i:n reduced to -n after stem-final ɛj, Vocalic reduction",thackston1999introduction,verb
+f19791,BNA_peal,ptcp.pass.masc.pl,bneyn,bney-n,b n ɛ j n,b n ɛ j - n,phonological form,,,thackston1999introduction,verb
+f19792,BNA_peal,ptcp.pass.masc.pl,bneyn,bney-n,b n ɛ j n,b n ɛ j - n,phonetic form,,,thackston1999introduction,verb
+f19793,BNA_peal,ptcp.pass.fem.sg,baneyā,baney-ā,b a n ɛ j a:,b a n ɛ j - a:,abstract form,,,thackston1999introduction,verb
+f19794,BNA_peal,ptcp.pass.fem.sg,banyā,bany-ā,b a n j a:,b a n j - a:,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19795,BNA_peal,ptcp.pass.fem.sg,banyā,bany-ā,b a n j a:,b a n j - a:,phonological form,,,thackston1999introduction,verb
+f19796,BNA_peal,ptcp.pass.fem.sg,banyā,bany-ā,b a n j a:,b a n j - a:,phonetic form,,,thackston1999introduction,verb
+f19797,BNA_peal,ptcp.pass.fem.pl,baneyān,baney-ān,b a n ɛ j a: n,b a n ɛ j - a: n,abstract form,,,thackston1999introduction,verb
+f19798,BNA_peal,ptcp.pass.fem.pl,banyān,bany-ān,b a n j a: n,b a n j - a: n,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19799,BNA_peal,ptcp.pass.fem.pl,banyān,bany-ān,b a n j a: n,b a n j - a: n,phonological form,,,thackston1999introduction,verb
+f19800,BNA_peal,ptcp.pass.fem.pl,banyān,bany-ān,b a n j a: n,b a n j - a: n,phonetic form,,,thackston1999introduction,verb
+f19801,BNA_peal,inf,mebenā,me-benā,m ɛ b ɛ n a:,m ɛ - b ɛ n a:,abstract form,,,thackston1999introduction,verb
+f19802,BNA_peal,inf,meḇnā,me-ḇnā,m ɛ β n a:,m ɛ - β n a:,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f19803,BNA_peal,inf,meḇnā,me-ḇnā,m ɛ β n a:,m ɛ - β n a:,phonological form,,,thackston1999introduction,verb
+f19804,BNA_peal,inf,meḇnā,me-ḇnā,m ɛ β n a:,m ɛ - β n a:,phonetic form,,,thackston1999introduction,verb
+f19805,BNA_peal,pst.pfv.ind.1.masc.sg,benayet,benay-et,b ɛ n a j ɛ t,b ɛ n a j - ɛ t,abstract form,,,thackston1999introduction,verb
+f19806,BNA_peal,pst.pfv.ind.1.masc.sg,bnêṯ,bnê-ṯ,b n e: θ,b n e: - θ,morphological form,,"Historical contraction of vowel-glide-vowel sequence, Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f19807,BNA_peal,pst.pfv.ind.1.masc.sg,bnêṯ,bnê-ṯ,b n e: θ,b n e: - θ,phonological form,,,thackston1999introduction,verb
+f19808,BNA_peal,pst.pfv.ind.1.masc.sg,bnêṯ,bnê-ṯ,b n e: θ,b n e: - θ,phonetic form,,,thackston1999introduction,verb
+f19809,BNA_peal,pst.pfv.ind.1.masc.pl,benayn,benay-n,b ɛ n a j n,b ɛ n a j - n,abstract form,alternative form,,thackston1999introduction,verb
+f19810,BNA_peal,pst.pfv.ind.1.masc.pl,benaynan,benay-nan,b ɛ n a j n a n,b ɛ n a j - n a n,abstract form,alternative form,,thackston1999introduction,verb
+f19811,BNA_peal,pst.pfv.ind.1.masc.pl,bnayn,bnay-n,b n a j n,b n a j - n,morphological form,alternative form,Vocalic reduction,thackston1999introduction,verb
+f19812,BNA_peal,pst.pfv.ind.1.masc.pl,bnaynan,bnay-nan,b n a j n a n,b n a j - n a n,morphological form,alternative form,Vocalic reduction,thackston1999introduction,verb
+f19813,BNA_peal,pst.pfv.ind.1.masc.pl,bnayn,bnay-n,b n a j n,b n a j - n,phonological form,alternative form,,thackston1999introduction,verb
+f19814,BNA_peal,pst.pfv.ind.1.masc.pl,bnaynan,bnay-nan,b n a j n a n,b n a j - n a n,phonological form,alternative form,,thackston1999introduction,verb
+f19815,BNA_peal,pst.pfv.ind.1.masc.pl,bnayn,bnay-n,b n a j n,b n a j - n,phonetic form,alternative form,,thackston1999introduction,verb
+f19816,BNA_peal,pst.pfv.ind.1.masc.pl,bnaynan,bnay-nan,b n a j n a n,b n a j - n a n,phonetic form,alternative form,,thackston1999introduction,verb
+f19817,BNA_peal,pst.pfv.ind.1.fem.sg,benayet,benay-et,b ɛ n a j ɛ t,b ɛ n a j - ɛ t,abstract form,,,thackston1999introduction,verb
+f19818,BNA_peal,pst.pfv.ind.1.fem.sg,bnêṯ,bnê-ṯ,b n e: θ,b n e: - θ,morphological form,,"Historical contraction of vowel-glide-vowel sequence, Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f19819,BNA_peal,pst.pfv.ind.1.fem.sg,bnêṯ,bnê-ṯ,b n e: θ,b n e: - θ,phonological form,,,thackston1999introduction,verb
+f19820,BNA_peal,pst.pfv.ind.1.fem.sg,bnêṯ,bnê-ṯ,b n e: θ,b n e: - θ,phonetic form,,,thackston1999introduction,verb
+f19821,BNA_peal,pst.pfv.ind.1.fem.pl,benayn,benay-n,b ɛ n a j n,b ɛ n a j - n,abstract form,alternative form,,thackston1999introduction,verb
+f19822,BNA_peal,pst.pfv.ind.1.fem.pl,benaynan,benay-nan,b ɛ n a j n a n,b ɛ n a j - n a n,abstract form,alternative form,,thackston1999introduction,verb
+f19823,BNA_peal,pst.pfv.ind.1.fem.pl,bnayn,bnay-n,b n a j n,b n a j - n,morphological form,alternative form,Vocalic reduction,thackston1999introduction,verb
+f19824,BNA_peal,pst.pfv.ind.1.fem.pl,bnaynan,bnay-nan,b n a j n a n,b n a j - n a n,morphological form,alternative form,Vocalic reduction,thackston1999introduction,verb
+f19825,BNA_peal,pst.pfv.ind.1.fem.pl,bnayn,bnay-n,b n a j n,b n a j - n,phonological form,alternative form,,thackston1999introduction,verb
+f19826,BNA_peal,pst.pfv.ind.1.fem.pl,bnaynan,bnay-nan,b n a j n a n,b n a j - n a n,phonological form,alternative form,,thackston1999introduction,verb
+f19827,BNA_peal,pst.pfv.ind.1.fem.pl,bnayn,bnay-n,b n a j n,b n a j - n,phonetic form,alternative form,,thackston1999introduction,verb
+f19828,BNA_peal,pst.pfv.ind.1.fem.pl,bnaynan,bnay-nan,b n a j n a n,b n a j - n a n,phonetic form,alternative form,,thackston1999introduction,verb
+f19829,BNA_peal,pst.pfv.ind.2.masc.sg,benayt,benay-t,b ɛ n a j t,b ɛ n a j - t,abstract form,,,thackston1999introduction,verb
+f19830,BNA_peal,pst.pfv.ind.2.masc.sg,bnayt,bnay-t,b n a j t,b n a j - t,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19831,BNA_peal,pst.pfv.ind.2.masc.sg,bnayt,bnay-t,b n a j t,b n a j - t,phonological form,,,thackston1999introduction,verb
+f19832,BNA_peal,pst.pfv.ind.2.masc.sg,bnayt,bnay-t,b n a j t,b n a j - t,phonetic form,,,thackston1999introduction,verb
+f19833,BNA_peal,pst.pfv.ind.2.masc.pl,benayton,benay-ton,b ɛ n a j t o n,b ɛ n a j - t o n,abstract form,,,thackston1999introduction,verb
+f19834,BNA_peal,pst.pfv.ind.2.masc.pl,bnayton,bnay-ton,b n a j t o n,b n a j - t o n,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19835,BNA_peal,pst.pfv.ind.2.masc.pl,bnayton,bnay-ton,b n a j t o n,b n a j - t o n,phonological form,,,thackston1999introduction,verb
+f19836,BNA_peal,pst.pfv.ind.2.masc.pl,bnayton,bnay-ton,b n a j t o n,b n a j - t o n,phonetic form,,,thackston1999introduction,verb
+f19837,BNA_peal,pst.pfv.ind.2.fem.sg,benayt,benay-t,b ɛ n a j t,b ɛ n a j - t,abstract form,,,thackston1999introduction,verb
+f19838,BNA_peal,pst.pfv.ind.2.fem.sg,bnayt,bnay-t,b n a j t,b n a j - t,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19839,BNA_peal,pst.pfv.ind.2.fem.sg,bnayt,bnay-t,b n a j t,b n a j - t,phonological form,,,thackston1999introduction,verb
+f19840,BNA_peal,pst.pfv.ind.2.fem.sg,bnayt,bnay-t,b n a j t,b n a j - t,phonetic form,,,thackston1999introduction,verb
+f19841,BNA_peal,pst.pfv.ind.2.fem.pl,benaytēn,benay-tēn,b ɛ n a j t ɛ: n,b ɛ n a j - t ɛ: n,abstract form,,,thackston1999introduction,verb
+f19842,BNA_peal,pst.pfv.ind.2.fem.pl,bnaytēn,bnay-tēn,b n a j t ɛ: n,b n a j - t ɛ: n,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19843,BNA_peal,pst.pfv.ind.2.fem.pl,bnaytēn,bnay-tēn,b n a j t ɛ: n,b n a j - t ɛ: n,phonological form,,,thackston1999introduction,verb
+f19844,BNA_peal,pst.pfv.ind.2.fem.pl,bnaytēn,bnay-tēn,b n a j t ɛ: n,b n a j - t ɛ: n,phonetic form,,,thackston1999introduction,verb
+f19845,BNA_peal,pst.pfv.ind.3.masc.sg,benā,benā,b ɛ n a:,b ɛ n a:,abstract form,,,thackston1999introduction,verb
+f19846,BNA_peal,pst.pfv.ind.3.masc.sg,bnā,bnā,b n a:,b n a:,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19847,BNA_peal,pst.pfv.ind.3.masc.sg,bnā,bnā,b n a:,b n a:,phonological form,,,thackston1999introduction,verb
+f19848,BNA_peal,pst.pfv.ind.3.masc.sg,bnā,bnā,b n a:,b n a:,phonetic form,,,thackston1999introduction,verb
+f19849,BNA_peal,pst.pfv.ind.3.masc.pl,benaw,benaw,b ɛ n a w,b ɛ n a w,abstract form,,,thackston1999introduction,verb
+f19850,BNA_peal,pst.pfv.ind.3.masc.pl,bnaw,bnaw,b n a w,b n a w,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19851,BNA_peal,pst.pfv.ind.3.masc.pl,bnaw,bnaw,b n a w,b n a w,phonological form,,,thackston1999introduction,verb
+f19852,BNA_peal,pst.pfv.ind.3.masc.pl,bnaw,bnaw,b n a w,b n a w,phonetic form,,,thackston1999introduction,verb
+f19853,BNA_peal,pst.pfv.ind.3.fem.sg,benayat,benay-at,b ɛ n a j a t,b ɛ n a j - a t,abstract form,,,thackston1999introduction,verb
+f19854,BNA_peal,pst.pfv.ind.3.fem.sg,bnāṯ,bnā-ṯ,b n a: θ,b n a: - θ,morphological form,,"Historical contraction of vowel-glide-vowel sequence, Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f19855,BNA_peal,pst.pfv.ind.3.fem.sg,bnāṯ,bnā-ṯ,b n a: θ,b n a: - θ,phonological form,,,thackston1999introduction,verb
+f19856,BNA_peal,pst.pfv.ind.3.fem.sg,bnāṯ,bnā-ṯ,b n a: θ,b n a: - θ,phonetic form,,,thackston1999introduction,verb
+f19857,BNA_peal,pst.pfv.ind.3.fem.pl,benay,benay,b ɛ n a j,b ɛ n a j,abstract form,,,thackston1999introduction,verb
+f19858,BNA_peal,pst.pfv.ind.3.fem.pl,bnay,bnay,b n a j,b n a j,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19859,BNA_peal,pst.pfv.ind.3.fem.pl,bnay,bnay,b n a j,b n a j,phonological form,,,thackston1999introduction,verb
+f19860,BNA_peal,pst.pfv.ind.3.fem.pl,bnay,bnay,b n a j,b n a j,phonetic form,,,thackston1999introduction,verb
+f19861,BNA_peal,fut.ind.1.masc.sg,ʾebnē,ʾe-bnē,ʔ ɛ b n ɛ:,ʔ ɛ - b n ɛ:,abstract form,,,thackston1999introduction,verb
+f19862,BNA_peal,fut.ind.1.masc.sg,ʾeḇnē,ʾe-ḇnē,ʔ ɛ β n ɛ:,ʔ ɛ - β n ɛ:,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f19863,BNA_peal,fut.ind.1.masc.sg,ʾeḇnē,ʾe-ḇnē,ʔ ɛ β n ɛ:,ʔ ɛ - β n ɛ:,phonological form,,,thackston1999introduction,verb
+f19864,BNA_peal,fut.ind.1.masc.sg,eḇnē,e-ḇnē,ɛ β n ɛ:,ɛ - β n ɛ:,phonetic form,,Glottal stops are not realised unless double/geminate,thackston1999introduction,verb
+f19865,BNA_peal,fut.ind.1.masc.pl,nebnē,ne-bnē,n ɛ b n ɛ:,n ɛ - b n ɛ:,abstract form,,,thackston1999introduction,verb
+f19866,BNA_peal,fut.ind.1.masc.pl,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f19867,BNA_peal,fut.ind.1.masc.pl,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,phonological form,,,thackston1999introduction,verb
+f19868,BNA_peal,fut.ind.1.masc.pl,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,phonetic form,,,thackston1999introduction,verb
+f19869,BNA_peal,fut.ind.1.fem.sg,ʾebnē,ʾe-bnē,ʔ ɛ b n ɛ:,ʔ ɛ - b n ɛ:,abstract form,,,thackston1999introduction,verb
+f19870,BNA_peal,fut.ind.1.fem.sg,ʾeḇnē,ʾe-ḇnē,ʔ ɛ β n ɛ:,ʔ ɛ - β n ɛ:,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f19871,BNA_peal,fut.ind.1.fem.sg,ʾeḇnē,ʾe-ḇnē,ʔ ɛ β n ɛ:,ʔ ɛ - β n ɛ:,phonological form,,,thackston1999introduction,verb
+f19872,BNA_peal,fut.ind.1.fem.sg,eḇnē,e-ḇnē,ɛ β n ɛ:,ɛ - β n ɛ:,phonetic form,,Glottal stops are not realised unless double/geminate,thackston1999introduction,verb
+f19873,BNA_peal,fut.ind.1.fem.pl,nebnē,ne-bnē,n ɛ b n ɛ:,n ɛ - b n ɛ:,abstract form,,,thackston1999introduction,verb
+f19874,BNA_peal,fut.ind.1.fem.pl,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f19875,BNA_peal,fut.ind.1.fem.pl,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,phonological form,,,thackston1999introduction,verb
+f19876,BNA_peal,fut.ind.1.fem.pl,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,phonetic form,,,thackston1999introduction,verb
+f19877,BNA_peal,fut.ind.2.masc.sg,tebnē,te-bnē,t ɛ b n ɛ:,t ɛ - b n ɛ:,abstract form,,,thackston1999introduction,verb
+f19878,BNA_peal,fut.ind.2.masc.sg,teḇnē,te-ḇnē,t ɛ β n ɛ:,t ɛ - β n ɛ:,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f19879,BNA_peal,fut.ind.2.masc.sg,teḇnē,te-ḇnē,t ɛ β n ɛ:,t ɛ - β n ɛ:,phonological form,,,thackston1999introduction,verb
+f19880,BNA_peal,fut.ind.2.masc.sg,teḇnē,te-ḇnē,t ɛ β n ɛ:,t ɛ - β n ɛ:,phonetic form,,,thackston1999introduction,verb
+f19881,BNA_peal,fut.ind.2.masc.pl,tebneyun,te-bney-un,t ɛ b n ɛ j u: n,t ɛ - b n ɛ j - u: n,abstract form,,,thackston1999introduction,verb
+f19882,BNA_peal,fut.ind.2.masc.pl,teḇnōn,te-ḇnō-n,t ɛ β n o: n,t ɛ - β n o: - n,morphological form,,"Historical contraction of vowel-glide-vowel sequence, Historical spirantisation",thackston1999introduction,verb
+f19883,BNA_peal,fut.ind.2.masc.pl,teḇnōn,te-ḇnō-n,t ɛ β n o: n,t ɛ - β n o: - n,phonological form,,,thackston1999introduction,verb
+f19884,BNA_peal,fut.ind.2.masc.pl,teḇnōn,te-ḇnō-n,t ɛ β n o: n,t ɛ - β n o: - n,phonetic form,,,thackston1999introduction,verb
+f19885,BNA_peal,fut.ind.2.fem.sg,tebneyin,te-bney-in,t ɛ b n ɛ j i: n,t ɛ - b n ɛ j - i: n,abstract form,,,thackston1999introduction,verb
+f19886,BNA_peal,fut.ind.2.fem.sg,teḇneyn,te-ḇney-n,t ɛ β n ɛ j n,t ɛ - β n ɛ j - n,morphological form,,"Historical spirantisation, Suffix -i:n reduced to -n after stem-final ɛj",thackston1999introduction,verb
+f19887,BNA_peal,fut.ind.2.fem.sg,teḇneyn,te-ḇney-n,t ɛ β n ɛ j n,t ɛ - β n ɛ j - n,phonological form,,,thackston1999introduction,verb
+f19888,BNA_peal,fut.ind.2.fem.sg,teḇneyn,te-ḇney-n,t ɛ β n ɛ j n,t ɛ - β n ɛ j - n,phonetic form,,,thackston1999introduction,verb
+f19889,BNA_peal,fut.ind.2.fem.pl,tebneyān,te-bney-ān,t ɛ b n ɛ j a: n,t ɛ - b n ɛ j - a: n,abstract form,,,thackston1999introduction,verb
+f19890,BNA_peal,fut.ind.2.fem.pl,teḇnyān,te-ḇny-ān,t ɛ β n j a: n,t ɛ - β n j - a: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f19891,BNA_peal,fut.ind.2.fem.pl,teḇnyān,te-ḇny-ān,t ɛ β n j a: n,t ɛ - β n j - a: n,phonological form,,,thackston1999introduction,verb
+f19892,BNA_peal,fut.ind.2.fem.pl,teḇnyān,te-ḇny-ān,t ɛ β n j a: n,t ɛ - β n j - a: n,phonetic form,,,thackston1999introduction,verb
+f19893,BNA_peal,fut.ind.3.masc.sg,nebnē,ne-bnē,n ɛ b n ɛ:,n ɛ - b n ɛ:,abstract form,,,thackston1999introduction,verb
+f19894,BNA_peal,fut.ind.3.masc.sg,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f19895,BNA_peal,fut.ind.3.masc.sg,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,phonological form,,,thackston1999introduction,verb
+f19896,BNA_peal,fut.ind.3.masc.sg,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,phonetic form,,,thackston1999introduction,verb
+f19897,BNA_peal,fut.ind.3.masc.pl,nebneyun,ne-bney-un,n ɛ b n ɛ j u: n,n ɛ - b n ɛ j - u: n,abstract form,,,thackston1999introduction,verb
+f19898,BNA_peal,fut.ind.3.masc.pl,neḇnōn,ne-ḇnō-n,n ɛ β n o: n,n ɛ - β n o: - n,morphological form,,"Historical contraction of vowel-glide-vowel sequence, Historical spirantisation",thackston1999introduction,verb
+f19899,BNA_peal,fut.ind.3.masc.pl,neḇnōn,ne-ḇnō-n,n ɛ β n o: n,n ɛ - β n o: - n,phonological form,,,thackston1999introduction,verb
+f19900,BNA_peal,fut.ind.3.masc.pl,neḇnōn,ne-ḇnō-n,n ɛ β n o: n,n ɛ - β n o: - n,phonetic form,,,thackston1999introduction,verb
+f19901,BNA_peal,fut.ind.3.fem.sg,tebnē,te-bnē,t ɛ b n ɛ:,t ɛ - b n ɛ:,abstract form,,,thackston1999introduction,verb
+f19902,BNA_peal,fut.ind.3.fem.sg,teḇnē,te-ḇnē,t ɛ β n ɛ:,t ɛ - β n ɛ:,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f19903,BNA_peal,fut.ind.3.fem.sg,teḇnē,te-ḇnē,t ɛ β n ɛ:,t ɛ - β n ɛ:,phonological form,,,thackston1999introduction,verb
+f19904,BNA_peal,fut.ind.3.fem.sg,teḇnē,te-ḇnē,t ɛ β n ɛ:,t ɛ - β n ɛ:,phonetic form,,,thackston1999introduction,verb
+f19905,BNA_peal,fut.ind.3.fem.pl,nebneyān,ne-bney-ān,n ɛ b n ɛ j a: n,n ɛ - b n ɛ j - a: n,abstract form,,,thackston1999introduction,verb
+f19906,BNA_peal,fut.ind.3.fem.pl,neḇnyān,ne-ḇny-ān,n ɛ β n j a: n,n ɛ - β n j - a: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f19907,BNA_peal,fut.ind.3.fem.pl,neḇnyān,ne-ḇny-ān,n ɛ β n j a: n,n ɛ - β n j - a: n,phonological form,,,thackston1999introduction,verb
+f19908,BNA_peal,fut.ind.3.fem.pl,neḇnyān,ne-ḇny-ān,n ɛ β n j a: n,n ɛ - β n j - a: n,phonetic form,,,thackston1999introduction,verb
+f19909,BNA_peal,ipfv.ind.1.masc.sg,bānēnā,bānē-nā,b a: n ɛ: n a:,b a: n ɛ: - n a:,abstract form,,,thackston1999introduction,verb
+f19910,BNA_peal,ipfv.ind.1.masc.sg,bānēnā,bānē-nā,b a: n ɛ: n a:,b a: n ɛ: - n a:,morphological form,,,thackston1999introduction,verb
+f19911,BNA_peal,ipfv.ind.1.masc.sg,bānēnā,bānē-nā,b a: n ɛ: n a:,b a: n ɛ: - n a:,phonological form,,,thackston1999introduction,verb
+f19912,BNA_peal,ipfv.ind.1.masc.sg,bānēnā,bānē-nā,b a: n ɛ: n a:,b a: n ɛ: - n a:,phonetic form,,,thackston1999introduction,verb
+f19913,BNA_peal,ipfv.ind.1.masc.pl,bāneyinnan,bāney-in-nan,b a: n ɛ j i: n n a n,b a: n ɛ j - i: n - n a n,abstract form,,,thackston1999introduction,verb
+f19914,BNA_peal,ipfv.ind.1.masc.pl,bāneynnan,bāney-n-nan,b a: n ɛ j n n a n,b a: n ɛ j - n - n a n,morphological form,,Suffix -i:n reduced to -n after stem-final ɛj,thackston1999introduction,verb
+f19915,BNA_peal,ipfv.ind.1.masc.pl,bāneynnan,bāney-n-nan,b a: n ɛ j n n a n,b a: n ɛ j - n - n a n,phonological form,,,thackston1999introduction,verb
+f19916,BNA_peal,ipfv.ind.1.masc.pl,bāneynnan,bāney-n-nan,b a: n ɛ j n n a n,b a: n ɛ j - n - n a n,phonetic form,,,thackston1999introduction,verb
+f19917,BNA_peal,ipfv.ind.1.fem.sg,bāneyānā,bāney-ā-nā,b a: n ɛ j a: n a:,b a: n ɛ j - a: - n a:,abstract form,,,thackston1999introduction,verb
+f19918,BNA_peal,ipfv.ind.1.fem.sg,bānyānā,bāny-ā-nā,b a: n j a: n a:,b a: n j - a: - n a:,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19919,BNA_peal,ipfv.ind.1.fem.sg,bānyānā,bāny-ā-nā,b a: n j a: n a:,b a: n j - a: - n a:,phonological form,,,thackston1999introduction,verb
+f19920,BNA_peal,ipfv.ind.1.fem.sg,bānyānā,bāny-ā-nā,b a: n j a: n a:,b a: n j - a: - n a:,phonetic form,,,thackston1999introduction,verb
+f19921,BNA_peal,ipfv.ind.1.fem.pl,bāneyānnan,bāney-ān-nan,b a: n ɛ j a: n n a n,b a: n ɛ j - a: n - n a n,abstract form,,,thackston1999introduction,verb
+f19922,BNA_peal,ipfv.ind.1.fem.pl,bānyānnan,bāny-ān-nan,b a: n j a: n n a n,b a: n j - a: n - n a n,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19923,BNA_peal,ipfv.ind.1.fem.pl,bānyānnan,bāny-ān-nan,b a: n j a: n n a n,b a: n j - a: n - n a n,phonological form,,,thackston1999introduction,verb
+f19924,BNA_peal,ipfv.ind.1.fem.pl,bānyānnan,bāny-ān-nan,b a: n j a: n n a n,b a: n j - a: n - n a n,phonetic form,,,thackston1999introduction,verb
+f19925,BNA_peal,ipfv.ind.2.masc.sg,bānēatt,bānē-att,b a: n ɛ: a t t,b a: n ɛ: - a t t,abstract form,,,thackston1999introduction,verb
+f19926,BNA_peal,ipfv.ind.2.masc.sg,bānēatt,bānē-att,b a: n ɛ: a t t,b a: n ɛ: - a t t,morphological form,,,thackston1999introduction,verb
+f19927,BNA_peal,ipfv.ind.2.masc.sg,bānēatt,bānē-att,b a: n ɛ: a t t,b a: n ɛ: - a t t,phonological form,,,thackston1999introduction,verb
+f19928,BNA_peal,ipfv.ind.2.masc.sg,bānēatt,bānē-att,b a: n ɛ: a t t,b a: n ɛ: - a t t,phonetic form,,,thackston1999introduction,verb
+f19929,BNA_peal,ipfv.ind.2.masc.pl,bāneyinton,bāney-in-ton,b a: n ɛ j i: n t o n,b a: n ɛ j - i: n - t o n,abstract form,,,thackston1999introduction,verb
+f19930,BNA_peal,ipfv.ind.2.masc.pl,bānyitton,bāny-it-ton,b a: n j i: t t o n,b a: n j - i: t - t o n,morphological form,,"n-assimilation, Vocalic reduction",thackston1999introduction,verb
+f19931,BNA_peal,ipfv.ind.2.masc.pl,bānyitton,bāny-it-ton,b a: n j i: t t o n,b a: n j - i: t - t o n,phonological form,,,thackston1999introduction,verb
+f19932,BNA_peal,ipfv.ind.2.masc.pl,bānyitton,bāny-it-ton,b a: n j i: t t o n,b a: n j - i: t - t o n,phonetic form,,,thackston1999introduction,verb
+f19933,BNA_peal,ipfv.ind.2.fem.sg,bāneyāatt,bāney-ā-att,b a: n ɛ j a: a t t,b a: n ɛ j - a: - a t t,abstract form,,,thackston1999introduction,verb
+f19934,BNA_peal,ipfv.ind.2.fem.sg,bānyāatt,bāny-ā-att,b a: n j a: a t t,b a: n j - a: - a t t,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19935,BNA_peal,ipfv.ind.2.fem.sg,bānyāatt,bāny-ā-att,b a: n j a: a t t,b a: n j - a: - a t t,phonological form,,,thackston1999introduction,verb
+f19936,BNA_peal,ipfv.ind.2.fem.sg,bānyātt,bāny-ā-tt,b a: n j a: t t,b a: n j - a: - t t,phonetic form,,a:a contracts to ā,thackston1999introduction,verb
+f19937,BNA_peal,ipfv.ind.2.fem.pl,bāneyāntēn,bāney-ān-tēn,b a: n ɛ j a: n t ɛ: n,b a: n ɛ j - a: n - t ɛ: n,abstract form,,,thackston1999introduction,verb
+f19938,BNA_peal,ipfv.ind.2.fem.pl,bānyāttēn,bāny-āt-tēn,b a: n j a: t t ɛ: n,b a: n j - a: t - t ɛ: n,morphological form,,"n-assimilation, Vocalic reduction",thackston1999introduction,verb
+f19939,BNA_peal,ipfv.ind.2.fem.pl,bānyāttēn,bāny-āt-tēn,b a: n j a: t t ɛ: n,b a: n j - a: t - t ɛ: n,phonological form,,,thackston1999introduction,verb
+f19940,BNA_peal,ipfv.ind.2.fem.pl,bānyāttēn,bāny-āt-tēn,b a: n j a: t t ɛ: n,b a: n j - a: t - t ɛ: n,phonetic form,,,thackston1999introduction,verb
+f19941,BNA_peal,ipfv.ind.3.masc.sg,bānē,bānē,b a: n ɛ:,b a: n ɛ:,abstract form,,,thackston1999introduction,verb
+f19942,BNA_peal,ipfv.ind.3.masc.sg,bānē,bānē,b a: n ɛ:,b a: n ɛ:,morphological form,,,thackston1999introduction,verb
+f19943,BNA_peal,ipfv.ind.3.masc.sg,bānē,bānē,b a: n ɛ:,b a: n ɛ:,phonological form,,,thackston1999introduction,verb
+f19944,BNA_peal,ipfv.ind.3.masc.sg,bānē,bānē,b a: n ɛ:,b a: n ɛ:,phonetic form,,,thackston1999introduction,verb
+f19945,BNA_peal,ipfv.ind.3.masc.pl,bāneyinennon,bāney-in-ennon,b a: n ɛ j i: n ɛ n n o n,b a: n ɛ j - i: n - ɛ n n o n,abstract form,alternative form,,thackston1999introduction,verb
+f19946,BNA_peal,ipfv.ind.3.masc.pl,bāneyin,bāney-in,b a: n ɛ j i: n,b a: n ɛ j - i: n,abstract form,alternative form,,thackston1999introduction,verb
+f19947,BNA_peal,ipfv.ind.3.masc.pl,bāneynennon,bāney-n-ennon,b a: n ɛ j n ɛ n n o n,b a: n ɛ j - n - ɛ n n o n,morphological form,alternative form,Suffix -i:n reduced to -n after stem-final ɛj,thackston1999introduction,verb
+f19948,BNA_peal,ipfv.ind.3.masc.pl,bāneyn,bāney-n,b a: n ɛ j n,b a: n ɛ j - n,morphological form,alternative form,Suffix -i:n reduced to -n after stem-final ɛj,thackston1999introduction,verb
+f19949,BNA_peal,ipfv.ind.3.masc.pl,bāneynennon,bāney-n-ennon,b a: n ɛ j n ɛ n n o n,b a: n ɛ j - n - ɛ n n o n,phonological form,alternative form,,thackston1999introduction,verb
+f19950,BNA_peal,ipfv.ind.3.masc.pl,bāneyn,bāney-n,b a: n ɛ j n,b a: n ɛ j - n,phonological form,alternative form,,thackston1999introduction,verb
+f19951,BNA_peal,ipfv.ind.3.masc.pl,bāneynennon,bāney-n-ennon,b a: n ɛ j n ɛ n n o n,b a: n ɛ j - n - ɛ n n o n,phonetic form,alternative form,,thackston1999introduction,verb
+f19952,BNA_peal,ipfv.ind.3.masc.pl,bāneyn,bāney-n,b a: n ɛ j n,b a: n ɛ j - n,phonetic form,alternative form,,thackston1999introduction,verb
+f19953,BNA_peal,ipfv.ind.3.fem.sg,bāneyā,bāney-ā,b a: n ɛ j a:,b a: n ɛ j - a:,abstract form,,,thackston1999introduction,verb
+f19954,BNA_peal,ipfv.ind.3.fem.sg,bānyā,bāny-ā,b a: n j a:,b a: n j - a:,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f19955,BNA_peal,ipfv.ind.3.fem.sg,bānyā,bāny-ā,b a: n j a:,b a: n j - a:,phonological form,,,thackston1999introduction,verb
+f19956,BNA_peal,ipfv.ind.3.fem.sg,bānyā,bāny-ā,b a: n j a:,b a: n j - a:,phonetic form,,,thackston1999introduction,verb
+f19957,BNA_peal,ipfv.ind.3.fem.pl,bāneyānennēn,bāney-ān-ennēn,b a: n ɛ j a: n ɛ n n ɛ: n,b a: n ɛ j - a: n - ɛ n n ɛ: n,abstract form,alternative form,,thackston1999introduction,verb
+f19958,BNA_peal,ipfv.ind.3.fem.pl,bāneyān,bāney-ān,b a: n ɛ j a: n,b a: n ɛ j - a: n,abstract form,alternative form,,thackston1999introduction,verb
+f19959,BNA_peal,ipfv.ind.3.fem.pl,bānyānennēn,bāny-ān-ennēn,b a: n j a: n ɛ n n ɛ: n,b a: n j - a: n - ɛ n n ɛ: n,morphological form,alternative form,Vocalic reduction,thackston1999introduction,verb
+f19960,BNA_peal,ipfv.ind.3.fem.pl,bānyān,bāny-ān,b a: n j a: n,b a: n j - a: n,morphological form,alternative form,Vocalic reduction,thackston1999introduction,verb
+f19961,BNA_peal,ipfv.ind.3.fem.pl,bānyānennēn,bāny-ān-ennēn,b a: n j a: n ɛ n n ɛ: n,b a: n j - a: n - ɛ n n ɛ: n,phonological form,alternative form,,thackston1999introduction,verb
+f19962,BNA_peal,ipfv.ind.3.fem.pl,bānyān,bāny-ān,b a: n j a: n,b a: n j - a: n,phonological form,alternative form,,thackston1999introduction,verb
+f19963,BNA_peal,ipfv.ind.3.fem.pl,bānyānennēn,bāny-ān-ennēn,b a: n j a: n ɛ n n ɛ: n,b a: n j - a: n - ɛ n n ɛ: n,phonetic form,alternative form,,thackston1999introduction,verb
+f19964,BNA_peal,ipfv.ind.3.fem.pl,bānyān,bāny-ān,b a: n j a: n,b a: n j - a: n,phonetic form,alternative form,,thackston1999introduction,verb
+f19965,BNA_peal,irr.1.masc.sg,ʾebnē,ʾe-bnē,ʔ ɛ b n ɛ:,ʔ ɛ - b n ɛ:,abstract form,,,thackston1999introduction,verb
+f19966,BNA_peal,irr.1.masc.sg,ʾeḇnē,ʾe-ḇnē,ʔ ɛ β n ɛ:,ʔ ɛ - β n ɛ:,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f19967,BNA_peal,irr.1.masc.sg,ʾeḇnē,ʾe-ḇnē,ʔ ɛ β n ɛ:,ʔ ɛ - β n ɛ:,phonological form,,,thackston1999introduction,verb
+f19968,BNA_peal,irr.1.masc.sg,eḇnē,e-ḇnē,ɛ β n ɛ:,ɛ - β n ɛ:,phonetic form,,Glottal stops are not realised unless double/geminate,thackston1999introduction,verb
+f19969,BNA_peal,irr.1.masc.pl,nebnē,ne-bnē,n ɛ b n ɛ:,n ɛ - b n ɛ:,abstract form,,,thackston1999introduction,verb
+f19970,BNA_peal,irr.1.masc.pl,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f19971,BNA_peal,irr.1.masc.pl,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,phonological form,,,thackston1999introduction,verb
+f19972,BNA_peal,irr.1.masc.pl,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,phonetic form,,,thackston1999introduction,verb
+f19973,BNA_peal,irr.1.fem.sg,ʾebnē,ʾe-bnē,ʔ ɛ b n ɛ:,ʔ ɛ - b n ɛ:,abstract form,,,thackston1999introduction,verb
+f19974,BNA_peal,irr.1.fem.sg,ʾeḇnē,ʾe-ḇnē,ʔ ɛ β n ɛ:,ʔ ɛ - β n ɛ:,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f19975,BNA_peal,irr.1.fem.sg,ʾeḇnē,ʾe-ḇnē,ʔ ɛ β n ɛ:,ʔ ɛ - β n ɛ:,phonological form,,,thackston1999introduction,verb
+f19976,BNA_peal,irr.1.fem.sg,eḇnē,e-ḇnē,ɛ β n ɛ:,ɛ - β n ɛ:,phonetic form,,Glottal stops are not realised unless double/geminate,thackston1999introduction,verb
+f19977,BNA_peal,irr.1.fem.pl,nebnē,ne-bnē,n ɛ b n ɛ:,n ɛ - b n ɛ:,abstract form,,,thackston1999introduction,verb
+f19978,BNA_peal,irr.1.fem.pl,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f19979,BNA_peal,irr.1.fem.pl,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,phonological form,,,thackston1999introduction,verb
+f19980,BNA_peal,irr.1.fem.pl,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,phonetic form,,,thackston1999introduction,verb
+f19981,BNA_peal,irr.2.masc.sg,tebnē,te-bnē,t ɛ b n ɛ:,t ɛ - b n ɛ:,abstract form,,,thackston1999introduction,verb
+f19982,BNA_peal,irr.2.masc.sg,teḇnē,te-ḇnē,t ɛ β n ɛ:,t ɛ - β n ɛ:,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f19983,BNA_peal,irr.2.masc.sg,teḇnē,te-ḇnē,t ɛ β n ɛ:,t ɛ - β n ɛ:,phonological form,,,thackston1999introduction,verb
+f19984,BNA_peal,irr.2.masc.sg,teḇnē,te-ḇnē,t ɛ β n ɛ:,t ɛ - β n ɛ:,phonetic form,,,thackston1999introduction,verb
+f19985,BNA_peal,irr.2.masc.pl,tebneyun,te-bney-un,t ɛ b n ɛ j u: n,t ɛ - b n ɛ j - u: n,abstract form,,,thackston1999introduction,verb
+f19986,BNA_peal,irr.2.masc.pl,teḇnōn,te-ḇnō-n,t ɛ β n o: n,t ɛ - β n o: - n,morphological form,,"Historical contraction of vowel-glide-vowel sequence, Historical spirantisation",thackston1999introduction,verb
+f19987,BNA_peal,irr.2.masc.pl,teḇnōn,te-ḇnō-n,t ɛ β n o: n,t ɛ - β n o: - n,phonological form,,,thackston1999introduction,verb
+f19988,BNA_peal,irr.2.masc.pl,teḇnōn,te-ḇnō-n,t ɛ β n o: n,t ɛ - β n o: - n,phonetic form,,,thackston1999introduction,verb
+f19989,BNA_peal,irr.2.fem.sg,tebneyin,te-bney-in,t ɛ b n ɛ j i: n,t ɛ - b n ɛ j - i: n,abstract form,,,thackston1999introduction,verb
+f19990,BNA_peal,irr.2.fem.sg,teḇneyn,te-ḇney-n,t ɛ β n ɛ j n,t ɛ - β n ɛ j - n,morphological form,,"Historical spirantisation, Suffix -i:n reduced to -n after stem-final ɛj",thackston1999introduction,verb
+f19991,BNA_peal,irr.2.fem.sg,teḇneyn,te-ḇney-n,t ɛ β n ɛ j n,t ɛ - β n ɛ j - n,phonological form,,,thackston1999introduction,verb
+f19992,BNA_peal,irr.2.fem.sg,teḇneyn,te-ḇney-n,t ɛ β n ɛ j n,t ɛ - β n ɛ j - n,phonetic form,,,thackston1999introduction,verb
+f19993,BNA_peal,irr.2.fem.pl,tebneyān,te-bney-ān,t ɛ b n ɛ j a: n,t ɛ - b n ɛ j - a: n,abstract form,,,thackston1999introduction,verb
+f19994,BNA_peal,irr.2.fem.pl,teḇnyān,te-ḇny-ān,t ɛ β n j a: n,t ɛ - β n j - a: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f19995,BNA_peal,irr.2.fem.pl,teḇnyān,te-ḇny-ān,t ɛ β n j a: n,t ɛ - β n j - a: n,phonological form,,,thackston1999introduction,verb
+f19996,BNA_peal,irr.2.fem.pl,teḇnyān,te-ḇny-ān,t ɛ β n j a: n,t ɛ - β n j - a: n,phonetic form,,,thackston1999introduction,verb
+f19997,BNA_peal,irr.3.masc.sg,nebnē,ne-bnē,n ɛ b n ɛ:,n ɛ - b n ɛ:,abstract form,,,thackston1999introduction,verb
+f19998,BNA_peal,irr.3.masc.sg,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f19999,BNA_peal,irr.3.masc.sg,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,phonological form,,,thackston1999introduction,verb
+f20000,BNA_peal,irr.3.masc.sg,neḇnē,ne-ḇnē,n ɛ β n ɛ:,n ɛ - β n ɛ:,phonetic form,,,thackston1999introduction,verb
+f20001,BNA_peal,irr.3.masc.pl,nebneyun,ne-bney-un,n ɛ b n ɛ j u: n,n ɛ - b n ɛ j - u: n,abstract form,,,thackston1999introduction,verb
+f20002,BNA_peal,irr.3.masc.pl,neḇnōn,ne-ḇnō-n,n ɛ β n o: n,n ɛ - β n o: - n,morphological form,,"Historical contraction of vowel-glide-vowel sequence, Historical spirantisation",thackston1999introduction,verb
+f20003,BNA_peal,irr.3.masc.pl,neḇnōn,ne-ḇnō-n,n ɛ β n o: n,n ɛ - β n o: - n,phonological form,,,thackston1999introduction,verb
+f20004,BNA_peal,irr.3.masc.pl,neḇnōn,ne-ḇnō-n,n ɛ β n o: n,n ɛ - β n o: - n,phonetic form,,,thackston1999introduction,verb
+f20005,BNA_peal,irr.3.fem.sg,tebnē,te-bnē,t ɛ b n ɛ:,t ɛ - b n ɛ:,abstract form,,,thackston1999introduction,verb
+f20006,BNA_peal,irr.3.fem.sg,teḇnē,te-ḇnē,t ɛ β n ɛ:,t ɛ - β n ɛ:,morphological form,,Historical spirantisation,thackston1999introduction,verb
+f20007,BNA_peal,irr.3.fem.sg,teḇnē,te-ḇnē,t ɛ β n ɛ:,t ɛ - β n ɛ:,phonological form,,,thackston1999introduction,verb
+f20008,BNA_peal,irr.3.fem.sg,teḇnē,te-ḇnē,t ɛ β n ɛ:,t ɛ - β n ɛ:,phonetic form,,,thackston1999introduction,verb
+f20009,BNA_peal,irr.3.fem.pl,nebneyān,ne-bney-ān,n ɛ b n ɛ j a: n,n ɛ - b n ɛ j - a: n,abstract form,,,thackston1999introduction,verb
+f20010,BNA_peal,irr.3.fem.pl,neḇnyān,ne-ḇny-ān,n ɛ β n j a: n,n ɛ - β n j - a: n,morphological form,,"Historical spirantisation, Vocalic reduction",thackston1999introduction,verb
+f20011,BNA_peal,irr.3.fem.pl,neḇnyān,ne-ḇny-ān,n ɛ β n j a: n,n ɛ - β n j - a: n,phonological form,,,thackston1999introduction,verb
+f20012,BNA_peal,irr.3.fem.pl,neḇnyān,ne-ḇny-ān,n ɛ β n j a: n,n ɛ - β n j - a: n,phonetic form,,,thackston1999introduction,verb
+f20013,BNA_peal,imp.2.masc.sg,beni,beni,b ɛ n i:,b ɛ n i:,abstract form,,,thackston1999introduction,verb
+f20014,BNA_peal,imp.2.masc.sg,bni,bni,b n i:,b n i:,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f20015,BNA_peal,imp.2.masc.sg,bni,bni,b n i:,b n i:,phonological form,,,thackston1999introduction,verb
+f20016,BNA_peal,imp.2.masc.sg,bni,bni,b n i:,b n i:,phonetic form,,,thackston1999introduction,verb
+f20017,BNA_peal,imp.2.masc.pl,benaw,benaw,b ɛ n a w,b ɛ n a w,abstract form,,,thackston1999introduction,verb
+f20018,BNA_peal,imp.2.masc.pl,bnaw,bnaw,b n a w,b n a w,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f20019,BNA_peal,imp.2.masc.pl,bnaw,bnaw,b n a w,b n a w,phonological form,,,thackston1999introduction,verb
+f20020,BNA_peal,imp.2.masc.pl,bnaw,bnaw,b n a w,b n a w,phonetic form,,,thackston1999introduction,verb
+f20021,BNA_peal,imp.2.fem.sg,benāy,benāy,b ɛ n a: j,b ɛ n a: j,abstract form,,,thackston1999introduction,verb
+f20022,BNA_peal,imp.2.fem.sg,bnāy,bnāy,b n a: j,b n a: j,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f20023,BNA_peal,imp.2.fem.sg,bnāy,bnāy,b n a: j,b n a: j,phonological form,,,thackston1999introduction,verb
+f20024,BNA_peal,imp.2.fem.sg,bnāy,bnāy,b n a: j,b n a: j,phonetic form,,,thackston1999introduction,verb
+f20025,BNA_peal,imp.2.fem.pl,benāyēn,benāyēn,b ɛ n a: j ɛ: n,b ɛ n a: j ɛ: n,abstract form,,,thackston1999introduction,verb
+f20026,BNA_peal,imp.2.fem.pl,bnāyēn,bnāyēn,b n a: j ɛ: n,b n a: j ɛ: n,morphological form,,Vocalic reduction,thackston1999introduction,verb
+f20027,BNA_peal,imp.2.fem.pl,bnāyēn,bnāyēn,b n a: j ɛ: n,b n a: j ɛ: n,phonological form,,,thackston1999introduction,verb
+f20028,BNA_peal,imp.2.fem.pl,bnāyēn,bnāyēn,b n a: j ɛ: n,b n a: j ɛ: n,phonetic form,,,thackston1999introduction,verb

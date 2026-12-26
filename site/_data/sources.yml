@@ -230,6 +230,18 @@ sources:
     entries_display: '0'
     holdings: 50 documents / 374 passages
     canonical_display: 1 MB
+  arukh:
+    name: Nathan of Rome, Sefer he-Arukh (Kohut's text) with English translation —
+      Open Seforim
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 8373
+    entries_display: '8,373'
+    holdings: 8,373 entries
+    canonical_display: 19 MB
   ashli:
     name: AshLI — Ashmolean Latin Inscriptions (Alison E. Cooley, University of Warwick)
     license_class: attribution
@@ -309,6 +321,18 @@ sources:
     entries_display: '0'
     holdings: 1,252 documents / 21,491 passages
     canonical_display: 63 MB
+  barhebraeus:
+    name: Barhebraeus, Chronography — the Syriac text of Bedjan's edition (1890),
+      OCR (Open Seforim)
+    license_class: attribution
+    documents: 599
+    documents_display: '599'
+    passages: 16944
+    passages_display: '16,944'
+    entries: 0
+    entries_display: '0'
+    holdings: 599 documents / 16,944 passages
+    canonical_display: 4 MB
   bartholomae:
     name: Bartholomae — Altiranisches Wörterbuch (1904), Corpus Avesticum Berolinense
       edition
@@ -977,6 +1001,17 @@ sources:
     entries_display: '0'
     holdings: 200 documents / 97,216 passages
     canonical_display: 87 MB
+  compaul:
+    name: COMPAUL — the Old Latin witnesses of Romans, 1–2 Corinthians and Galatians
+    license_class: attribution
+    documents: 112
+    documents_display: '112'
+    passages: 19208
+    passages_display: '19,208'
+    entries: 0
+    entries_display: '0'
+    holdings: 112 documents / 19,208 passages
+    canonical_display: 10 MB
   coptic-scriptorium:
     name: Coptic Scriptorium corpora (release v6.3.1)
     license_class: nc
@@ -1751,7 +1786,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 23,288 documents / 325,728 passages
-    canonical_display: 70 MB
+    canonical_display: 84 MB
   ecco-tcp:
     name: ECCO-TCP — Eighteenth Century Collections Online, Text Creation Partnership
     license_class: open
@@ -2732,17 +2767,29 @@ sources:
     holdings: 982 documents / 1,680 passages
     canonical_display: 3 MB
   igntp:
-    name: IGNTP — transcriptions of the Greek manuscripts of Ephesians (Editio Critica
-      Maior)
+    name: IGNTP — transcriptions of Greek New Testament manuscripts (Ephesians, Galatians,
+      Romans; GA 655)
     license_class: attribution
-    documents: 163
-    documents_display: '163'
-    passages: 22820
-    passages_display: '22,820'
+    documents: 560
+    documents_display: '560'
+    passages: 115710
+    passages_display: '115,710'
     entries: 0
     entries_display: '0'
-    holdings: 163 documents / 22,820 passages
-    canonical_display: 13 MB
+    holdings: 560 documents / 115,710 passages
+    canonical_display: 74 MB
+  igntp-coptic:
+    name: Coptic New Testament manuscripts for the Editio Critica Maior — Sahidic
+      John; Sahidic and Lycopolitan Paul
+    license_class: attribution
+    documents: 202
+    documents_display: '202'
+    passages: 15572
+    passages_display: '15,572'
+    entries: 0
+    entries_display: '0'
+    holdings: 202 documents / 15,572 passages
+    canonical_display: 12 MB
   iip:
     name: Inscriptions of Israel/Palestine (Brown University)
     license_class: nc
@@ -2865,7 +2912,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 6,784 documents / 18,056 passages
-    canonical_display: 357 MB
+    canonical_display: 358 MB
   iswoc:
     name: ISWOC Treebank — Old English texts
     license_class: nc
@@ -3539,7 +3586,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 39 documents / 23,211 passages
-    canonical_display: 10 MB
+    canonical_display: 11 MB
   manx-texts:
     name: Manx texts — the classical Manx Gaelic corpus of the Manx corpus search
       (works before 1930, anonymous works to 1955)
@@ -4159,6 +4206,18 @@ sources:
     entries_display: '0'
     holdings: 434 documents / 48,304 passages
     canonical_display: 35 MB
+  omoro-soshi:
+    name: Multilingual Wikisource — おもろさうし (the Omoro Sōshi, the Ryukyu Kingdom's
+      anthology of sacred songs, all 22 books)
+    license_class: attribution
+    documents: 22
+    documents_display: '22'
+    passages: 1626
+    passages_display: '1,626'
+    entries: 0
+    entries_display: '0'
+    holdings: 22 documents / 1,626 passages
+    canonical_display: "<1 MB"
   oncoj:
     name: ONCOJ — Oxford-NINJAL Corpus of Old Japanese (release 2021-12-26)
     license_class: attribution
@@ -4240,14 +4299,14 @@ sources:
   oracc:
     name: ORACC — Open Richly Annotated Cuneiform Corpus
     license_class: open
-    documents: 141993
-    documents_display: '141,993'
-    passages: 2235206
-    passages_display: '2,235,206'
-    entries: 280190
-    entries_display: '280,190'
-    holdings: 141,993 documents / 2,235,206 passages · 280,190 entries
-    canonical_display: 20 GB
+    documents: 142324
+    documents_display: '142,324'
+    passages: 2240930
+    passages_display: '2,240,930'
+    entries: 282554
+    entries_display: '282,554'
+    holdings: 142,324 documents / 2,240,930 passages · 282,554 entries
+    canonical_display: 21 GB
   osbct:
     name: Sixth Buddhist Council Tipiṭaka (Chaṭṭhasaṅgītipiṭaka) — Unicode corpus
       (IEBH / BTHAR)
@@ -4270,18 +4329,18 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 39 documents / 23,213 passages
-    canonical_display: 112 MB
+    canonical_display: 115 MB
   osta:
     name: OSTA — Old Spanish Textual Archive (Hispanic Seminary of Medieval Studies)
     license_class: nc
-    documents: 756
-    documents_display: '756'
-    passages: 5208
-    passages_display: '5,208'
+    documents: 758
+    documents_display: '758'
+    passages: 5214
+    passages_display: '5,214'
     entries: 0
     entries_display: '0'
-    holdings: 756 documents / 5,208 passages
-    canonical_display: 667 MB
+    holdings: 758 documents / 5,214 passages
+    canonical_display: 668 MB
   otdo:
     name: OTDO — Old Tibetan Documents Online
     license_class: attribution
@@ -4479,14 +4538,14 @@ sources:
   perseus-latin:
     name: Perseus Digital Library — canonical Latin literature
     license_class: attribution
-    documents: 596
-    documents_display: '596'
-    passages: 410074
-    passages_display: '410,074'
+    documents: 598
+    documents_display: '598'
+    passages: 410507
+    passages_display: '410,507'
     entries: 0
     entries_display: '0'
-    holdings: 596 documents / 410,074 passages
-    canonical_display: 300 MB
+    holdings: 598 documents / 410,507 passages
+    canonical_display: 314 MB
   perseus-latin-treebank:
     name: Latin Dependency Treebank 2.1 (Perseus AGLDT)
     license_class: attribution
@@ -5485,6 +5544,17 @@ sources:
     entries_display: '0'
     holdings: 273 documents / 20,706 passages
     canonical_display: 14 MB
+  syriac-verbs:
+    name: Classical Syriac Verbal Paradigms (Sims-Williams and Karim 2026, Paralex)
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 467
+    entries_display: '467'
+    holdings: 467 entries
+    canonical_display: 23 MB
   tamilex:
     name: TAMILEX — critical editions of the classical Tamil corpus (Universität Hamburg)
     license_class: nc
@@ -5944,6 +6014,17 @@ sources:
     entries_display: '480'
     holdings: 480 entries
     canonical_display: 14 MB
+  wiktionary-aav-pro:
+    name: Wiktionary Proto-Austroasiatic — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 206
+    entries_display: '206'
+    holdings: 206 entries
+    canonical_display: "<1 MB"
   wiktionary-ain:
     name: Wiktionary Ainu — kaikki.org machine-readable extract
     license_class: attribution
@@ -5966,6 +6047,17 @@ sources:
     entries_display: '1,348'
     holdings: 1,348 entries
     canonical_display: 3 MB
+  wiktionary-alg-pro:
+    name: Wiktionary Proto-Algonquian — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 309
+    entries_display: '309'
+    holdings: 309 entries
+    canonical_display: "<1 MB"
   wiktionary-ang:
     name: Wiktionary Old English — kaikki.org machine-readable extract
     license_class: attribution
@@ -6009,6 +6101,17 @@ sources:
     entries: 912
     entries_display: '912'
     holdings: 912 entries
+    canonical_display: "<1 MB"
+  wiktionary-ber-pro:
+    name: Wiktionary Proto-Berber — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 221
+    entries_display: '221'
+    holdings: 221 entries
     canonical_display: "<1 MB"
   wiktionary-bnt-pro:
     name: Wiktionary Proto-Bantu — kaikki.org machine-readable extract
@@ -6065,6 +6168,39 @@ sources:
     entries_display: '198,685'
     holdings: 198,685 entries
     canonical_display: 236 MB
+  wiktionary-cau-nkh-pro:
+    name: Wiktionary Proto-Nakh — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 372
+    entries_display: '372'
+    holdings: 372 entries
+    canonical_display: "<1 MB"
+  wiktionary-ccs-gzn-pro:
+    name: Wiktionary Proto-Georgian-Zan — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 212
+    entries_display: '212'
+    holdings: 212 entries
+    canonical_display: "<1 MB"
+  wiktionary-ccs-pro:
+    name: Wiktionary Proto-Kartvelian — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 258
+    entries_display: '258'
+    holdings: 258 entries
+    canonical_display: "<1 MB"
   wiktionary-cel-bry-pro:
     name: Wiktionary Proto-Brythonic — kaikki.org machine-readable extract
     license_class: attribution
@@ -6119,6 +6255,17 @@ sources:
     entries: 28601
     entries_display: '28,601'
     holdings: 28,601 entries
+    canonical_display: "<1 MB"
+  wiktionary-dra-pro:
+    name: Wiktionary Proto-Dravidian — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 389
+    entries_display: '389'
+    holdings: 389 entries
     canonical_display: "<1 MB"
   wiktionary-dum:
     name: Wiktionary Middle Dutch — kaikki.org machine-readable extract
@@ -6274,6 +6421,17 @@ sources:
     entries_display: '1,440'
     holdings: 1,440 entries
     canonical_display: 8 MB
+  wiktionary-gmq-pro:
+    name: Wiktionary Proto-Norse — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 397
+    entries_display: '397'
+    holdings: 397 entries
+    canonical_display: "<1 MB"
   wiktionary-goh:
     name: Wiktionary Old High German — kaikki.org machine-readable extract
     license_class: attribution
@@ -6516,6 +6674,17 @@ sources:
     entries_display: '663'
     holdings: 663 entries
     canonical_display: "<1 MB"
+  wiktionary-map-pro:
+    name: Wiktionary Proto-Austronesian — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 363
+    entries_display: '363'
+    holdings: 363 entries
+    canonical_display: "<1 MB"
   wiktionary-mdf:
     name: Wiktionary Moksha — kaikki.org machine-readable extract
     license_class: attribution
@@ -6537,6 +6706,17 @@ sources:
     entries: 1409
     entries_display: '1,409'
     holdings: 1,409 entries
+    canonical_display: "<1 MB"
+  wiktionary-mkh-vie-pro:
+    name: Wiktionary Proto-Vietic — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 149
+    entries_display: '149'
+    holdings: 149 entries
     canonical_display: "<1 MB"
   wiktionary-ml:
     name: Wiktionary Malayalam — kaikki.org machine-readable extract
@@ -6813,6 +6993,28 @@ sources:
     entries_display: '613'
     holdings: 613 entries
     canonical_display: "<1 MB"
+  wiktionary-poz-oce-pro:
+    name: Wiktionary Proto-Oceanic — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 275
+    entries_display: '275'
+    holdings: 275 entries
+    canonical_display: "<1 MB"
+  wiktionary-poz-pol-pro:
+    name: Wiktionary Proto-Polynesian — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 191
+    entries_display: '191'
+    holdings: 191 entries
+    canonical_display: "<1 MB"
   wiktionary-poz-pro:
     name: Wiktionary Proto-Malayo-Polynesian — kaikki.org machine-readable extract
     license_class: attribution
@@ -6871,6 +7073,17 @@ sources:
     entries_display: '376,415'
     holdings: 376,415 entries
     canonical_display: 1.4 GB
+  wiktionary-ryu:
+    name: Wiktionary Okinawan — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 1203
+    entries_display: '1,203'
+    holdings: 1,203 entries
+    canonical_display: "<1 MB"
   wiktionary-sa:
     name: Wiktionary Sanskrit — kaikki.org machine-readable extract
     license_class: attribution
@@ -6903,6 +7116,17 @@ sources:
     entries: 5884
     entries_display: '5,884'
     holdings: 5,884 entries
+    canonical_display: "<1 MB"
+  wiktionary-sem-pro:
+    name: Wiktionary Proto-Semitic — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 279
+    entries_display: '279'
+    holdings: 279 entries
     canonical_display: "<1 MB"
   wiktionary-sh:
     name: Wiktionary Serbo-Croatian — kaikki.org machine-readable extract
@@ -7036,6 +7260,17 @@ sources:
     entries_display: '35'
     holdings: 35 entries
     canonical_display: "<1 MB"
+  wiktionary-sqj-pro:
+    name: Wiktionary Proto-Albanian — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 214
+    entries_display: '214'
+    holdings: 214 entries
+    canonical_display: "<1 MB"
   wiktionary-sux:
     name: Wiktionary Sumerian — kaikki.org machine-readable extract
     license_class: attribution
@@ -7123,6 +7358,17 @@ sources:
     entries: 1151
     entries_display: '1,151'
     holdings: 1,151 entries
+    canonical_display: "<1 MB"
+  wiktionary-tuw-pro:
+    name: Wiktionary Proto-Tungusic — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 326
+    entries_display: '326'
+    holdings: 326 entries
     canonical_display: "<1 MB"
   wiktionary-tyz:
     name: Wiktionary Tày — kaikki.org machine-readable extract
@@ -7233,6 +7479,17 @@ sources:
     entries: 168
     entries_display: '168'
     holdings: 168 entries
+    canonical_display: "<1 MB"
+  wiktionary-xgn-pro:
+    name: Wiktionary Proto-Mongolic — kaikki.org machine-readable extract
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 129
+    entries_display: '129'
+    holdings: 129 entries
     canonical_display: "<1 MB"
   wiktionary-xlc:
     name: Wiktionary Lycian — kaikki.org machine-readable extract
@@ -7523,6 +7780,18 @@ sources:
     entries_display: '5,877'
     holdings: 5,877 entries
     canonical_display: "<1 MB"
+  zkt-wikisource:
+    name: Multilingual Wikisource — the Khitan small-script inscriptions (four Liao
+      epitaphs, the Kaesŏng mirror, the White Pagoda inscriptions, the Langjun stele)
+    license_class: attribution
+    documents: 8
+    documents_display: '8'
+    passages: 149
+    passages_display: '149'
+    entries: 0
+    entries_display: '0'
+    holdings: 8 documents / 149 passages
+    canonical_display: "<1 MB"
   zoega:
     name: Zoëga, A Concise Dictionary of Old Icelandic (1910) — stscoundrel JSON edition
     license_class: attribution
@@ -7576,11 +7845,11 @@ shelves:
     - mqdq
     - perseus-latin-treebank
     - ennius
-    documents: 1498
-    documents_display: '1,498'
-    passages: 858620
-    passages_display: '858,620'
-    size_display: 1,498 / 858,620
+    documents: 1500
+    documents_display: '1,500'
+    passages: 859053
+    passages_display: '859,053'
+    size_display: 1,500 / 859,053
   liturgy-chant:
     sources:
     - divinum-officium
@@ -7646,11 +7915,11 @@ shelves:
     - wellcome
     - e-rara
     - comma
-    documents: 86234
-    documents_display: '86,234'
-    passages: 17422391
-    passages_display: '17,422,391'
-    size_display: 86,234 / 17,422,391
+    documents: 86236
+    documents_display: '86,236'
+    passages: 17422397
+    passages_display: '17,422,397'
+    size_display: 86,236 / 17,422,397
   papyri:
     sources:
     - papyri-ddbdp
@@ -7810,11 +8079,11 @@ shelves:
   cuneiform:
     sources:
     - oracc
-    documents: 141993
-    documents_display: '141,993'
-    passages: 2235206
-    passages_display: '2,235,206'
-    size_display: 141,993 / 2,235,206
+    documents: 142324
+    documents_display: '142,324'
+    passages: 2240930
+    passages_display: '2,240,930'
+    size_display: 142,324 / 2,240,930
   ancient-near-east:
     sources:
     - neopunic-jongeling
@@ -7835,12 +8104,13 @@ shelves:
     - syriac-htr-gt
     - hmml-reading-room
     - bl-syriac-manuscripts
+    - barhebraeus
     - ociana
-    documents: 472369
-    documents_display: '472,369'
-    passages: 3379893
-    passages_display: '3,379,893'
-    size_display: 472,369 / 3,379,893
+    documents: 472968
+    documents_display: '472,968'
+    passages: 3396837
+    passages_display: '3,396,837'
+    size_display: 472,968 / 3,396,837
   ugarit:
     sources:
     - rsti
@@ -7921,11 +8191,12 @@ shelves:
     - makhzan
     - ottoman-ocr
     - belgu
-    documents: 722
-    documents_display: '722'
-    passages: 36178
-    passages_display: '36,178'
-    size_display: 722 / 36,178
+    - zkt-wikisource
+    documents: 730
+    documents_display: '730'
+    passages: 36327
+    passages_display: '36,327'
+    size_display: 730 / 36,327
   egyptian:
     sources:
     - aes
@@ -7988,11 +8259,13 @@ shelves:
     - ocp
     - rp-byzantine
     - tischendorf
-    documents: 918
-    documents_display: '918'
-    passages: 250141
-    passages_display: '250,141'
-    size_display: 918 / 250,141
+    - compaul
+    - igntp-coptic
+    documents: 1629
+    documents_display: '1,629'
+    passages: 377811
+    passages_display: '377,811'
+    size_display: 1,629 / 377,811
   old-english:
     sources:
     - aspr
@@ -8162,11 +8435,12 @@ shelves:
     - engishiki
     - ninjal-textdb
     - oncoj
-    documents: 102538
-    documents_display: '102,538'
-    passages: 7378747
-    passages_display: '7,378,747'
-    size_display: 102,538 / 7,378,747
+    - omoro-soshi
+    documents: 102560
+    documents_display: '102,560'
+    passages: 7380373
+    passages_display: '7,380,373'
+    size_display: 102,560 / 7,380,373
   southeast-asia:
     sources:
     - my-wikisource

@@ -41,3 +41,24 @@ $ bin/nabu search "tengri" --source turkic-pd
 urn:nabu:turkic-pd:kuun-codex-cumanicus-1880:360 [lat]
   … Inanirmen' barcaga erkli bir ata [tengri]ga (,) kokni jerni barca korunur korumes…
 ```
+
+The Ottoman shelf is held in its own Arabic script. The *Envârü'l-Âşıkîn*,
+Ahmed Bîcân's fifteenth-century compendium of cosmology and faith, here
+in a copy of 1579, opens its praise with God as "that padishah who…", and the Ottoman dictionary
+shelf traces the word back through Persian to Middle Persian
+(live run of 26 December 2026):
+
+```
+$ bin/nabu show urn:nabu:makhzan:3161:738400.4
+urn:nabu:makhzan:3161:738400.4 [ota]
+  ⁧الحمد لله اول پادشه كم كندونك ذاتنى وصفاتى وافعالنى⁩
+  document: urn:nabu:makhzan:3161 — Envarü'l-Âşikîn
+  source: makhzan   license: nc   sequence: 3   revision: 1
+  date: 1579 CE
+…
+$ bin/nabu define پادشاه --lang ota
+پادشاه [ota] — Wiktionary — Ottoman Turkish (kaikki.org extract) [attribution]
+  gloss: king, Padishah
+…
+Borrowed from Persian پادشاه (pâdešâh).
+```

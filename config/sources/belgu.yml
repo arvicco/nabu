@@ -11,8 +11,10 @@ belgu:   # 02-sources row 492
   # bitig.kz (the N. Bazylkhan 2005 text base), the Turkic Academy's Türk
   # Bitig Yazıtları Kataloğu (2023–2026), the Uppsala Database of Turkic
   # Runiform Inscriptions and VATEC's Irk Bitig. Read from the author's
-  # GitHub release of the rendered site (tag snapshot-2026-12-08,
-  # belgu-offline-2026-12-08.zip, 757,699,527 bytes, sha256-pinned),
+  # GitHub release of the rendered site (tag snapshot-2026-12-12,
+  # belgu-offline-2026-12-12.zip, 758,017,170 bytes, sha256-pinned;
+  # re-pinned 2026-12-26 from snapshot-2026-12-08, which upstream removed —
+  # readings and metadata identical),
   # unpacked whole (13,440 files, ~1.07 GB) → the new belgu-html reading.
   # Document = find page with a reading (urn:nabu:belgu:<find>); passage =
   # one line of one edition (…:<edition key>.<row>): the Unicode runic as

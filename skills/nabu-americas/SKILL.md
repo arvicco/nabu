@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: americas
   origin: generated
-  sources: "brinton guaman-poma kaufman-pmed langas northperulex popolwuj ticha ud wiktionary-arn wiktionary-hai wiktionary-nci wiktionary-tpw"
+  sources: "brinton guaman-poma kaufman-pmed langas northperulex popolwuj ticha ud wiktionary-alg-pro wiktionary-arn wiktionary-hai wiktionary-nci wiktionary-tpw"
 ---
 
 # The Americanist — the `americas` desk
@@ -31,6 +31,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `popolwuj` | Popol Wuj — the K'iche' text and Ximénez's Spanish (Multepal TEI of Newberry Ayer MS 1515) | attribution |
 | `ticha` | Ticha — colonial Valley Zapotec texts in TEI (Haverford College) | attribution |
 | `ud` | Universal Dependencies treebanks | nc |
+| `wiktionary-alg-pro` | Wiktionary Proto-Algonquian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-arn` | Wiktionary Mapudungun — kaikki.org machine-readable extract | attribution |
 | `wiktionary-hai` | Wiktionary Haida — kaikki.org machine-readable extract | attribution |
 | `wiktionary-nci` | Wiktionary Classical Nahuatl — kaikki.org machine-readable extract | attribution |
