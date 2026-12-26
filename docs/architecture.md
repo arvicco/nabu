@@ -1070,8 +1070,12 @@ reader-side twin of §9 and adds no engine of its own.
   record holds, in that order (nothing held, nothing shown — never
   "unknown"). The record side is one code path for the pages, the
   assistants and the command line, `Query::RecordLabels`: names from the
-  lect registry (`Nabu::Lects` — an anchor's or a stage's name), else the
-  library's own language names (`Nabu::Languages`); `family` is the top
+  lect registry (`Nabu::Lects` — an anchor's or a stage's name; a stage
+  named only by period and dialect, such as "Old Babylonian", reads with
+  its language added, "Old Babylonian Akkadian"), else the library's own
+  language names (`Nabu::Languages`); a search or concordance with no
+  hits takes its coverage line from the per-source census, never from a
+  scan of the passages; `family` is the top
   anchor of the lect's line of descent (the registry's parent walk), and
   `branch` the first-level branch below it on the same walk (the anchor
   whose parent edge reaches the root — Italic, Hellenic, Germanic,
