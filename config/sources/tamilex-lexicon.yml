@@ -2,13 +2,13 @@ tamilex-lexicon:
   adapter: Nabu::Adapters::TamilexLexicon
   adopted: "2026-12-26"
   axes: [indic]
-  wired: false  # first real sync pending: sparse GitFetch of main
+  wired: true   # first sync verified 2026-12-26: sparse GitFetch of main
                 # (/lemmaindex.csv + /*/*.xml, about 1 MB of blobs);
                 # dry parse of main at b82813d9 (2026-12-26): 3,250 entries
                 # (3,248 lemma-index heads + 2 articles without a head row),
                 # 13 skipped by rule (2 tooling articles, 6 malformed head
                 # rows, 5 orphan form rows), 20 articles merged. Eyeball
-                # `nabu define muṟam` and `nabu lemma muṟam`, then flip.
+                # `nabu define muṟam` and `nabu lemma muṟam`.
   # The TAMILEX lexicon (Universität Hamburg, github.com/UHH-Tamilex/lexicon,
   # "The dictionary in progress"): the lemma index of the classical Tamil
   # corpus — headword, lemma id with its DEDR number or other reference,

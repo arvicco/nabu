@@ -3,7 +3,7 @@ wiktionary-cmg:   # 02-sources row 825
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [mongolic]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 57 entries / 149 reflex rows
                  # (38 etymon + 111 descendant), 2 glossless (loaded), 1
                  # form-of only (loaded under the family rule), 0

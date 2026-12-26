@@ -3,7 +3,7 @@ wiktionary-ghc:   # 02-sources row 807
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [celtic]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 32 entries / 22 reflex rows
                  # (18 etymon + 4 descendant), 0 glossless, 13 form-of
                  # only (loaded under the family rule), 0 headwordless

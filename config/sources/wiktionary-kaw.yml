@@ -3,7 +3,7 @@ wiktionary-kaw:   # 02-sources row 819
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [sea]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 2,348 entries / 5,026 reflex
                  # rows (1,583 etymon + 3,443 descendant), 5 glossless
                  # (loaded), 5 form-of only (loaded under the family

@@ -3,7 +3,7 @@ wiktionary-xlp:   # 02-sources row 809
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [celtic, italic]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 20 entries / 7 reflex rows (7
                  # etymon + 0 descendant), 0 glossless, 0 headwordless
                  # skips (dry parse 2026-12-26 of the xlp split of the

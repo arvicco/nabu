@@ -3,7 +3,7 @@ wiktionary-xls:   # 02-sources row 817
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [epigraphy]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 7 entries / 7 reflex rows (7
                  # etymon + 0 descendant), 0 glossless, 0 headwordless
                  # skips (dry parse 2026-12-26 of the xls split of the

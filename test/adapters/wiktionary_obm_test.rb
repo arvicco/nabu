@@ -26,11 +26,11 @@ class WiktionaryObmTest < Minitest::Test
     assert(entry.reflexes.any? { |r| !r.etymon? && r.lang_code == "he" && r.word == "כְּמוֹשׁ" })
   end
 
-  def test_the_registry_row_waits_unwired_on_the_wiktextract_module
+  def test_the_registry_row_is_wired_on_the_wiktextract_module
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["wiktionary-obm"]
     assert_equal Nabu::Adapters::WiktionaryObm, entry.adapter_class
-    refute entry.wired, "wired flips after the verified first sync"
+    assert entry.wired, "wired after the verified first sync of 2026-12-26"
     assert_includes Nabu::Adapters::Wiktextract::FAMILY_CODES, "obm"
   end
 end

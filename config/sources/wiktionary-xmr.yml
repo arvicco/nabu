@@ -3,7 +3,7 @@ wiktionary-xmr:   # 02-sources row 826
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [egyptian]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 53 entries / 53 reflex rows
                  # (28 etymon + 25 descendant), 0 glossless, 0
                  # headwordless skips (dry parse 2026-12-26 of the xmr

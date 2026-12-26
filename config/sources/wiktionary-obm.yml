@@ -3,7 +3,7 @@ wiktionary-obm:   # 02-sources row 806
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [epigraphy]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 34 entries / 22 reflex rows
                  # (15 etymon + 7 descendant), 0 glossless, 1 form-of only
                  # (loaded under the family rule), 0 headwordless skips

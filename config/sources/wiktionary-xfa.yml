@@ -3,7 +3,7 @@ wiktionary-xfa:   # 02-sources row 800
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [italic]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 117 entries / 95 reflex rows
                  # (95 etymon + 0 descendant), 0 glossless, 8 form-of only
                  # (loaded under the family rule), 0 headwordless skips

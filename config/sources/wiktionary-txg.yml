@@ -3,7 +3,7 @@ wiktionary-txg:   # 02-sources row 820
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [sinitic]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 1,890 entries / 44 reflex
                  # rows (44 etymon + 0 descendant), 1,377 glossless
                  # (loaded), 0 headwordless skips (dry parse 2026-12-26 of

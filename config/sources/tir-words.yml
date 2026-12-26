@@ -2,10 +2,10 @@ tir-words:
   adapter: Nabu::Adapters::TirWords
   adopted: "2026-12-26"
   axes: [epigraphy, italic]
-  wired: false # checklist §6: bin/nabu sync tir-words — 165 entries
+  wired: true  # first sync verified 2026-12-26: 165 entries
                # (154 Word + 11 Morpheme pages; the "unknown" hub page
-               # skipped by rule) — then eyeball nabu define esimnesi /
-               # define --lang xrr and 5 random entries before flipping.
+               # skipped by rule); eyeball nabu define esimnesi /
+               # define --lang xrr.
   # The Raetic dictionary shelf: the Word and Morpheme pages of the
   # Thesaurus Inscriptionum Raeticarum (tir.univie.ac.at), the sibling of
   # the tir inscription source as lexlep-words is of lexlep — the same

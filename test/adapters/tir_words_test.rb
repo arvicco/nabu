@@ -162,12 +162,12 @@ class TirWordsTest < Minitest::Test
 
   # --- registry --------------------------------------------------------------
 
-  def test_registry_row_is_unwired_manual_and_shares_the_tir_desks
+  def test_registry_row_is_wired_manual_and_shares_the_tir_desks
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["tir-words"]
     refute_nil entry
     assert_equal Nabu::Adapters::TirWords, entry.adapter_class
-    refute entry.wired, "wired: false until the first real sync is verified"
+    assert entry.wired, "wired after the verified first sync of 2026-12-26"
     assert_equal "manual", entry.sync_policy
     assert_equal registry["tir"].axes, entry.axes, "the two grains of one wiki share their desks"
   end

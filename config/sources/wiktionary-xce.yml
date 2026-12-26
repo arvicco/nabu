@@ -3,7 +3,7 @@ wiktionary-xce:   # 02-sources row 814
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [celtic]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 12 entries / 18 reflex rows
                  # (15 etymon + 3 descendant), 0 glossless, 1 form-of only
                  # (loaded under the family rule), 0 headwordless skips

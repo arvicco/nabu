@@ -3,7 +3,7 @@ wiktionary-elx:   # 02-sources row 812
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [cuneiform]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 15 entries / 16 reflex rows
                  # (6 etymon + 10 descendant), 0 glossless, 1 form-of only
                  # (loaded under the family rule), 0 headwordless skips

@@ -3,7 +3,7 @@ wiktionary-xpg:   # 02-sources row 799
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [epigraphy]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 117 entries / 96 reflex rows
                  # (79 etymon + 17 descendant), 0 glossless, 2 form-of
                  # only (loaded under the family rule), 0 headwordless

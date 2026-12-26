@@ -3,7 +3,7 @@ wiktionary-ath-pro:   # 02-sources row 765
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, americas]
-  wired: false   # until the first sync is verified.
+  wired: true    # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 308 entries / 3,230 reflex rows (17
                  # etymon + 3,213 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the ath-pro split of the 2026-10-30

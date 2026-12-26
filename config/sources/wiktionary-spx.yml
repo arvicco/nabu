@@ -3,7 +3,7 @@ wiktionary-spx:   # 02-sources row 803
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [italic]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 54 entries / 41 reflex rows
                  # (41 etymon + 0 descendant), 0 glossless, 1 form-of only
                  # (loaded under the family rule), 0 headwordless skips

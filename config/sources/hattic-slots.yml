@@ -2,7 +2,7 @@ hattic-slots:   # 02-sources row 831
   adapter: Nabu::Adapters::HatticSlots
   adopted: "2026-12-26"
   axes: [hittite]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 24 entries (17 secure glosses,
                  # 7 doubtful), 76 empty slots skipped by rule = the 100
                  # Leipzig–Jakarta rows upstream states (dry parse

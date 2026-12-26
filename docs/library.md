@@ -608,7 +608,7 @@ accounting) through the German layer.
 |---|---|
 | **Category** | The whole pre-Roman epigraphic map of Italy and Sicily — seven fragmentary languages, most of them in their only machine-readable form |
 | **Language** | Etruscan (`ett`), Oscan (`osc`), Umbrian (`xum`), Faliscan (`xfa`), Venetic (`xve`), Messapic (`cms`), South Picene (`spx`), archaic Latin, Lepontic/Cisalpine Gaulish (`xlp`/`xcg`), Raetic (`xrr`), Sicel (`scx`), Elymian (`xly`), Sicilian Punic and Mamertine Oscan |
-| **Size** | `open-etruscan`: 8,047 docs — 6,248 Etruscan inscriptions + English siblings (CC BY, with the ETP scholarly glossary `larth-etp`, 1,122 entries). `ceipom`: 3,871 texts / 5,303 sentences — the lemmatized, dated, geolocated pre-Roman-Italy database incl. the Fibula Praenestina, Duenos and the complete Iguvine Tables (CC BY-SA). `itant`: 1,160 docs — 501 Oscan + 9 Lepontic critical editions with English/Italian siblings (nc). `sabellic-loans`: 85 curated Latin←Sabellic loan entries (`etym pompeii`). `lexlep`/`lexlep-words`: 494 Cisalpine inscriptions + the 627-word Lepontic lexicon (nc, relabel email pending). `tir`: 389 Raetic inscriptions — the corpus of record (nc, same email). `isicily`: 5,074 docs / 15,369 passages of Sicilian epigraphy across all languages (CC BY) |
+| **Size** | `open-etruscan`: 8,047 docs — 6,248 Etruscan inscriptions + English siblings (CC BY, with the ETP scholarly glossary `larth-etp`, 1,122 entries). `ceipom`: 3,871 texts / 5,303 sentences — the lemmatized, dated, geolocated pre-Roman-Italy database incl. the Fibula Praenestina, Duenos and the complete Iguvine Tables (CC BY-SA). `itant`: 1,160 docs — 501 Oscan + 9 Lepontic critical editions with English/Italian siblings (nc). `sabellic-loans`: 85 curated Latin←Sabellic loan entries (`etym pompeii`). `lexlep`/`lexlep-words`: 494 Cisalpine inscriptions + the 627-word Lepontic lexicon with its 203 morpheme pages (nc, relabel email pending). `tir`: 389 Raetic inscriptions — the corpus of record (nc, same email), with its word and morpheme lexicon `tir-words` (165 entries). `isicily`: 5,074 docs / 15,369 passages of Sicilian epigraphy across all languages (CC BY) |
 | **Metadata** | Signed-year datings and findspots feeding the timeline at the next rebuild; script facets (eight native alphabets); Trismegistos/Imagines Italicae/EDH concordance edges; per-token lemmas and `Classical_Latin_equivalent` bridges on `ceipom`; morphemic analyses on the Lepontic lexicon |
 
 **Research uses:** comparative Italic philology beside the Latin shelves;
@@ -3877,7 +3877,10 @@ Cornicum* through the Middle Cornish *Ordinalia*, *Beunans Meriasek*,
 the *Creacon of the World*, *Pascon agan Arluth* and Tregear's homilies
 to the Late Cornish of Lhuyd, Bodinar and Pryce; nineteenth-century
 editions keyed by Wikisource contributors. Texts public domain, the
-transcription CC BY-SA.
+transcription CC BY-SA. **`vocabularium-cornicum`** — the Old Cornish
+glossary of about 1100 in the same transcription, read a second time as
+a dictionary shelf: each Latin word with its Old Cornish equivalent, one
+entry per line of the glossary, adding no text.
 
 **Okinawan.** **`okinawa-go-jiten`** — the *Okinawa-go Jiten* (NINJAL,
 1963), the standard dictionary of Shuri Okinawan, in the Institute's
@@ -4090,8 +4093,9 @@ Ulster and Finn cycles, the annals, law tracts, genealogies, saints'
 lives, bardic and religious verse — with the Hiberno-Latin of Patrick,
 Columbanus and Adomnán and English writing on Ireland; each text keyed
 from a named print edition. **`rhyddiaith`** — Welsh Prose 1300–1425
-(Cardiff): diplomatic transcriptions of the Middle Welsh prose
-manuscripts, among them the White Book of Rhydderch and the Red Book of
+(Cardiff): diplomatic transcriptions, keyed by hand, of the Middle Welsh
+prose manuscripts written between about 1275 and 1450 — law, chronicles,
+tales and romances, religious, medical and bardic prose — among them the White Book of Rhydderch and the Red Book of
 Hergest, the lawbooks of Hywel Dda and the Bruts, line by line with page
 and column. **`corpus-thomisticum`** — the complete works of Thomas
 Aquinas in Enrique Alarcón's edition after the Leonine and Parma texts,
@@ -4209,3 +4213,77 @@ Sanskrit, Tibetan and Classical Chinese versions as documents of their
 own, aligned by the sentence number they share. Modern renderings are
 left out. Copyright Jens Braarvig and the Norwegian Institute of
 Philology; free for fair use with credit.
+
+**Tamil words.** **`tamilex-lexicon`** — the dictionary in progress of
+the TAMILEX project (Hamburg), beside its editions held as `tamilex`:
+the lemma index of the classical Tamil corpus, from the Caṅkam
+anthologies to the devotional canons, each headword with its grammar, a
+short English gloss, its number in Burrow and Emeneau's Dravidian
+Etymological Dictionary and the forms the editions attest, and twenty
+worked articles, mostly by Eva Wilden, with senses, translated
+quotations, the meanings of the nikaṇṭu lexicons and the commentators'
+glosses. CC BY 4.0.
+
+**The Korean rhyme book of 1448.** **`dongguk-jeongun`** — the *Dongguk
+jeongun* 東國正韻, compiled at King Sejong's order by Sin Sukju and his
+colleagues (1447, printed 1448): the reformed court reading of every
+Chinese character, spelled in the new Korean alphabet with tone points,
+its 2,205 homophone groups ordered by rhyme, initial and tone; every
+character is its own entry, with its reading, tone, rhyme, initial and
+fellow homophones. Late Middle Korean. From Korean Wikisource by way of
+the rimedict repository; CC BY-SA 4.0, the book public domain.
+
+**Hattic, the basic vocabulary.** **`hattic-slots`** — the hundred
+Leipzig–Jakarta meanings as the hattic-semitic project filled them for
+Hattic, the non-Indo-European language of the Hittite archives: the
+slots a form can be read for from Schuster's bilinguals (1974) or
+Kammenhuber's handbook (1969), each with its page, stem, segmentation
+and the edition's German gloss, marked secure or doubtful; the empty
+slots are left out. CC BY 4.0 for the selection.
+
+**Raetic and Lepontic, word by word and morpheme by morpheme.**
+**`tir-words`** — the lexicon of the Thesaurus Inscriptionum Raeticarum
+(Vienna), the dictionary beside the inscriptions held as `tir`: every
+word form attested in the Raetic inscriptions with its part of speech,
+case, lemma, morphemic analysis, meaning where one can be given and a
+commentary on the Etruscan, Latin and Celtic parallels, and eleven
+morpheme entries for the case and verb endings. The Lexicon
+Leponticum's word shelf `lexlep-words` now carries its morpheme pages
+too, each with its type and function, phonemic analysis and
+Indo-European and Proto-Celtic reconstructions. Both non-commercial, at
+the editors' request.
+
+**More reconstructed vocabularies.** English Wiktionary's
+Proto-Athabaskan, Proto-Muskogean, Proto-Mixtec and Proto-Tupi-Guarani
+(`wiktionary-ath-pro`, `wiktionary-nai-mus-pro`, `wiktionary-omq-mxt-pro`,
+`wiktionary-tup-gua-pro`); Proto-Sabaki (`wiktionary-bnt-sab-pro`);
+Proto-Hellenic and Proto-Tocharian (`wiktionary-grk-pro`,
+`wiktionary-ine-toc-pro`); Proto-Khanty (`wiktionary-kca-pro`);
+Proto-Malayic, Proto-Tai, Proto-Bodish and Proto-Naish
+(`wiktionary-poz-mly-pro`, `wiktionary-tai-pro`, `wiktionary-sit-bdi-pro`,
+`wiktionary-sit-nas-pro`) — reconstructed headwords with their
+descendant trees into the attested languages. Community dictionaries; CC
+BY-SA and GFDL.
+
+**Wiktionary's small and ancient languages.** Thirty-three shelves of
+English Wiktionary's entries for languages known from few texts, each
+word with its etymons and descendants where the field has them. Ancient
+Italy and Iberia: Oscan, Faliscan, South Picene, Venetic, Lepontic,
+Messapic and Elymian (`wiktionary-osc`, `wiktionary-xfa`,
+`wiktionary-spx`, `wiktionary-xve`, `wiktionary-xlp`, `wiktionary-cms`,
+`wiktionary-xly`), Iberian, Celtiberian and Lusitanian
+(`wiktionary-xib`, `wiktionary-xce`, `wiktionary-xls`). The Celtic
+fringe: the Primitive Irish of the ogham stones, Pictish, Classical
+Gaelic, Old and Middle Cornish (`wiktionary-pgl`, `wiktionary-xpi`,
+`wiktionary-ghc`, `wiktionary-oco`, `wiktionary-cnx`). Anatolia and the
+Near East: Phrygian, Carian, Hattic, Elamite, Moabite and Minaean
+(`wiktionary-xpg`, `wiktionary-xcr`, `wiktionary-xht`, `wiktionary-elx`,
+`wiktionary-obm`, `wiktionary-inm`). The Nile: Meroitic and Old Nubian
+(`wiktionary-xmr`, `wiktionary-onw`). Asia: Old Tamil, Newar, Tangut,
+Classical Mongolian, Pyu, Old Burmese, Old Mon, Old Javanese and Old
+Sundanese (`wiktionary-oty`, `wiktionary-new`, `wiktionary-txg`,
+`wiktionary-cmg`, `wiktionary-pyx`, `wiktionary-obr`, `wiktionary-omx`,
+`wiktionary-kaw`, `wiktionary-osn`); the Andes: Classical Quechua
+(`wiktionary-qwc`). Old Javanese and Tangut are the largest; most of the
+epigraphic languages count a few dozen words. Community dictionaries;
+CC BY-SA and GFDL.

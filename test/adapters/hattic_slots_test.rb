@@ -88,9 +88,9 @@ class HatticSlotsTest < Minitest::Test
     assert_includes ADAPTER::FILE_URL, ADAPTER::COMMIT
   end
 
-  def test_registry_row_waits_unwired
+  def test_registry_row_is_wired
     entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))["hattic-slots"]
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "wired flips after the verified first sync"
+    assert entry.wired, "wired after the verified first sync of 2026-12-26"
   end
 end

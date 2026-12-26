@@ -3,7 +3,7 @@ wiktionary-new:   # 02-sources row 821
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [indic]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 434 entries / 127 reflex rows
                  # (127 etymon + 0 descendant), 0 glossless, 0
                  # headwordless skips (dry parse 2026-12-26 of the new

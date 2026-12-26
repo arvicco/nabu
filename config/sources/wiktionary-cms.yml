@@ -3,7 +3,7 @@ wiktionary-cms:   # 02-sources row 813
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [italic]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 14 entries / 9 reflex rows (9
                  # etymon + 0 descendant), 0 glossless, 0 headwordless
                  # skips (dry parse 2026-12-26 of the cms split of the

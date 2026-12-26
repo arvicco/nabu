@@ -3,7 +3,7 @@ wiktionary-xpi:   # 02-sources row 805
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [celtic]
-  wired: false  # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-26
                  # EXPECT 1 dictionary doc → 38 entries / 39 reflex rows
                  # (22 etymon + 17 descendant), 0 glossless, 1 form-of
                  # only (loaded under the family rule), 0 headwordless
