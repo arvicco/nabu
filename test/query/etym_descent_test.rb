@@ -215,6 +215,14 @@ module Query
       assert_equal "fadar", gothic[:search_lemma]
     end
 
+    # A reconstruction typed directly is drawn from the entry spelled so,
+    # not from a longer line a homograph reaches.
+    def test_a_starred_form_typed_directly_is_drawn_from_its_own_entry
+      entry(dictionary(source("wiktionary-sem", "attribution"), "wiktionary-sem-pro", "sem-pro"), "fader-", "x",
+            [%w[hbo x]])
+      assert_equal "*fader-", tree_root_form(descent("*fader-"))
+    end
+
     def test_nothing_to_draw_is_nil
       assert_nil Nabu::Query::EtymDescent.new(catalog: @catalog, lects: @lects).build([])
     end

@@ -103,6 +103,9 @@ module Nabu
         @edges = []
         @parents = @depths = @tree_edges = @children = nil
         primary = (entry && results.find { |result| result.urn == entry }) || rank(results).first
+        # A reconstruction typed directly is the word asked: the walk's own
+        # order (the form as typed first) stands.
+        primary = results.first if entry.nil? && results.first.matched_reflex.nil?
         query = query_node(primary)
         add_entry(primary)
         others = []
