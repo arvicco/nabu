@@ -186,4 +186,21 @@ class DictionaryEntryTest < Minitest::Test
       entry(language: "hbo", headword: MASORETIC, headword_folded: MASORETIC)
     end
   end
+
+# --- senses: absent when not held ----------------------------------------------
+
+# A citation with no sense and an entry with no senses serialise exactly
+# as before senses existed: the keys are absent, never nil or empty, so
+# every shelf that reads no senses parses byte-identically.
+def test_a_citation_without_a_sense_carries_no_sense_key
+  plain = Nabu::DictionaryCitation.new(urn_raw: "u", cts_work: nil, citation: nil, label: "X 1")
+  assert_equal({ urn_raw: "u", cts_work: nil, citation: nil, label: "X 1" }, plain.to_h)
+  assert_equal 2, plain.with(sense: 2).to_h.fetch(:sense)
+end
+
+def test_an_entry_without_senses_carries_no_senses_key
+  refute entry.to_h.key?(:senses)
+  sense = Nabu::DictionarySense.new(label: "I", path: "I", level: 1, gloss: "god")
+  assert_equal [sense], entry(senses: [sense]).to_h.fetch(:senses)
+end
 end

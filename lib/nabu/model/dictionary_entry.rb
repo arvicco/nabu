@@ -35,6 +35,14 @@ module Nabu
         sense: sense
       )
     end
+
+    # Absent when not held: a citation standing in no sense serialises
+    # exactly as before senses existed (no nil key).
+    def to_h(&)
+      hash = super()
+      hash.delete(:sense) if sense.nil?
+      block_given? ? hash.to_h(&) : hash
+    end
   end
 
   # One numbered sense of a dictionary entry, in the entry's own order: the
@@ -260,6 +268,14 @@ module Nabu
         annotations: Model::Validation.json_hash!(annotations, field: "annotations").freeze,
         senses: senses.freeze
       )
+    end
+
+    # Absent when not held: an entry without senses serialises exactly as
+    # before senses existed (no empty key).
+    def to_h(&)
+      hash = super()
+      hash.delete(:senses) if senses.empty?
+      block_given? ? hash.to_h(&) : hash
     end
   end
 end
