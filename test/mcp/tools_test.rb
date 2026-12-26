@@ -2610,6 +2610,55 @@ module MCP
       assert_equal 2, body.fetch("total"), "the private source's line stays out"
     end
 
+    # Each row carries its document's date in nabu_search's hit shape
+    # (span, basis, century), so a page labels a line as it labels a hit.
+    def test_concord_rows_carry_the_document_date_in_the_search_shape
+      seed_dated_lemma_corpus
+      rows = payload(call("nabu_concord", { "query" => "κυριε" })).fetch("rows")
+      dates = rows.to_h { |row| [row.fetch("urn"), row.fetch("date")] }
+      assert_equal "5th c. BCE", dates.fetch("urn:d:old:1").fetch("century")
+      assert_equal "composition", dates.fetch("urn:d:old:1").fetch("basis")
+      assert_equal "2nd c. CE", dates.fetch("urn:d:young:1").fetch("century")
+      refute_nil dates.fetch("urn:d:young:1").fetch("span")
+    end
+
+    # The counts over the matches read, by language, century and source:
+    # what a reader sees above the lines before reading them.
+    def test_concord_counts_the_matches_read_by_language_century_and_source
+      seed_dated_lemma_corpus
+      undated = make_document(urn: "urn:d:undated", title: "Undated")
+      make_passage(undated, urn: "urn:d:undated:1", text: "κύριε ἐλέησον", sequence: 0)
+      rebuild!
+
+      counts = payload(call("nabu_concord", { "query" => "κυριε", "limit" => 1 })).fetch("counts")
+      assert_equal 3, counts.fetch("over"), "every match read is counted, not the one line shown"
+      assert_equal true, counts.fetch("complete")
+      assert_equal [{ "language" => "grc", "passages" => 3 }], counts.fetch("language")
+      assert_equal [{ "source" => "perseus", "passages" => 3 }], counts.fetch("source")
+      assert_equal [{ "century" => "5th c. BCE", "passages" => 1 }, { "century" => "2nd c. CE", "passages" => 1 },
+                    { "century" => nil, "passages" => 1 }], counts.fetch("century"),
+                   "centuries in time order, the undated last"
+    end
+
+    # offset pages through the lines in their order (the matches read).
+    def test_concord_offset_pages_the_rows
+      doc = make_document(urn: "urn:d:many")
+      12.times { |i| make_passage(doc, urn: "urn:d:many:#{i.to_s.rjust(2, '0')}", text: "aurora venit", sequence: i) }
+      rebuild!
+
+      body = payload(call("nabu_concord", { "query" => "aurora", "limit" => 5, "offset" => 10 }))
+      assert_equal(%w[urn:d:many:10 urn:d:many:11], body.fetch("rows").map { |r| r.fetch("urn") })
+      assert_equal 10, body.fetch("offset")
+      assert_match(/11–12 of 12/, body.fetch("note"))
+      middle = payload(call("nabu_concord", { "query" => "aurora", "limit" => 5, "offset" => 5 }))
+      assert_equal(%w[urn:d:many:05 urn:d:many:06 urn:d:many:07 urn:d:many:08 urn:d:many:09],
+                   middle.fetch("rows").map { |r| r.fetch("urn") })
+      assert_match(/6–10 of 12/, middle.fetch("note"))
+      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        call("nabu_concord", { "query" => "aurora", "sample" => 3, "offset" => 5 })
+      end
+    end
+
     # A lemma concordance takes nabu_search's document filters, with the
     # meaning they have on a lemma search (seed_dated_lemma_corpus: old,
     # 450–400 BCE by composition; young, 101–200 CE, Oxyrhynchus,

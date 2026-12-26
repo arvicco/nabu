@@ -451,6 +451,20 @@ Contract additions (2026-12-23, all additive — no existing key changed):
   date), `total`, `total_bounded`, the date and the Nabu version — what a
   citation of the concordance needs. A cut walk adds present-only `notes`.
 
+Contract additions (2026-12-26, all additive — no existing key changed):
+
+- **Paging** — `offset` (0 or more; refused with `sample`): the lines
+  after the first `offset` in the page's order, within the matches read.
+  A present-only `offset` key echoes it, and the note names the lines
+  shown ("rows 26–50 of …").
+- **Each row's date** — `date` `{span, basis, century}`, nabu_search's hit
+  shape (the document's primary dated row; all three null when undated).
+- **Counts** — every non-empty payload carries `counts`: `over` (the
+  matches read, at most 2,000), `complete` (whether they are every match),
+  `language` and `source` (`[{language|source, passages}]`, most first)
+  and `century` (`[{century, passages}]` in time order, the century of the
+  document's primary date; `null` = undated, last).
+
 ### `nabu_align`
 
 Cross-source alignment (P11-3, architecture §10): one citation of a registered
