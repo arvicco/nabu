@@ -1246,3 +1246,10 @@ sources:
   titus-old-church-slavonic:  # census 2026-12-25: 9 docs — kievfol 7 (the Kiev Folia) · praglist 2
     fields: #                   (the Prague Fragments)
       edition: edition        # TITUS's own edition id; the lect rule titus-ocs-edition reads it
+  bardic:                     # the catalogue fields of the Bardic Poetry Database (pre-crawl: the
+    fields: #                   four fixture poems and a 31-page sample, 2026-12-26), arrays
+      poet: author            # the poet by the standard name the catalogue searches by
+      #                         (Cearbhall Ó Dálaigh, Tadhg Ó hUiginn …); unpairable lists stay out
+      patron: person          # the patron likewise (Tomás Mág Uidhir, Pilib O Raghallaigh …)
+      metre: metre            # the catalogue's metre codes by label ((2) Deibhidhe, (6) Séadnadh …)
+      motifs: subject         # the motifs as entered (Patron’s generosity to poets, joys of Heaven …)

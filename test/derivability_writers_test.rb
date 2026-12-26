@@ -528,11 +528,14 @@ class DerivabilityWritersTest < Minitest::Test
   # paced crawl — the gutorglyn law kind. adapters/polyglotta_tlb writes
   # canonical/polyglotta-tlb/map/ (the library page) and texts/<vid>.html
   # (tmp+rename, never deleted) inside Adapter#fetch and its paced crawl —
-  # the corpus_thomisticum law kind.
+  # the corpus_thomisticum law kind. adapters/bardic writes canonical/
+  # bardic/map/ (the index, the about page) and poems/<id>.html
+  # (tmp+rename, never deleted) inside Adapter#fetch and its paced crawl —
+  # the gutorglyn law kind.
   WRITER_ALLOWLIST = %w[
     nabu/adapters/langas.rb nabu/adapters/polyglotta_tlb.rb
     nabu/adapters/gutorglyn.rb nabu/adapters/proofread_index_dictionary.rb nabu/fetch/alim_fetch.rb
-    nabu/adapters/rhyddiaith.rb
+    nabu/adapters/rhyddiaith.rb nabu/adapters/bardic.rb
     nabu/adapters/corpus_thomisticum.rb
     nabu/adapters/celt.rb nabu/dpd_forms_build.rb
     nabu/cli/query/concord.rb

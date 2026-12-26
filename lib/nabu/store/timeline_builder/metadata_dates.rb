@@ -115,6 +115,8 @@ module Nabu
           "baley-manuscripts" => :structured, # P153: each manuscript find's conventional era
           #                                   (radiocarbon / burial terminus; an edition inherits its
           #                                   manuscript's); place = the excavated findspot when provenanced
+          "bardic" => :structured, # each poem's period codes (thirds of a century, class composition);
+          #                          place = the provinces of its area field (a list)
           "bdcamoes" => :structured,
           "bialek-annals" => :structured, # the metadata sheet's orig. date ("7–8th c." → 601–800),
           #                                 class composition; no place claim

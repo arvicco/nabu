@@ -1,0 +1,20 @@
+sources:
+  bardic:
+    # kind machine-postured — kind_map.yml folds the catalogue's class codes (metadata class).
+    lect: {posture: identity, note: "ghc — the poems of the professional poets of Ireland and
+        Gaelic Scotland, c.1200–1650, in the poets' standard language (Classical Gaelic, Early
+        Modern Irish), the code the held CELT bardic texts carry; a few late poems by the bardic
+        families run to about 1690, inside the registry's ghc band (1200–1700)"}
+    dating: {posture: dated, note: "each poem's Period field: the catalogue's codes (21–81), each a
+        third of a century ('15th ult.' = 1466–1500; '12th C and earlier' open below), the envelope
+        over all the codes a poem carries, class composition, the labels as entered with the
+        catalogue's Certainty (1–5, 5 a possibility only) as raw; a poem with no period dates
+        nothing. :structured"}
+    places: {posture: named, note: "each poem's Areas field — 'the AREA associated with the patron,
+        or in the case of religious or other abstract poems, with the author' (the about page): the
+        provinces Ulster, Connacht, Leinster, Munster, Meath (the midlands), and Scotland, as a list;
+        Unknown and Elsewhere (poems addressed outside Ireland) name no place. Province grain, no
+        gazetteer refs"}
+    script: {posture: implied, note: "Latin script: the editions' normalized Early Modern Irish
+        spelling where a poem was edited, else the TCD project's transcription of one manuscript
+        with its expansions written out and editorial brackets kept"}
