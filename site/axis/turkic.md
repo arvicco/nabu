@@ -44,23 +44,23 @@ nabu search WORD --axis turkic   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these fifteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `atmo` | texts | attribution | 15 docs / 4,934 passages |
-| `belgu` | texts | nc | 573 docs / 4,857 passages |
-| `makhzan` | texts | nc | 30 docs / 3,762 passages |
-| `ottoman-ocr` | texts | nc | 59 docs / 7,470 passages |
-| `robbeetstriangulation` | dictionary | attribution | 3,173 entries |
-| `savelyevturkic` | dictionary | attribution | 905 entries |
-| `tr-wikisource` | texts | attribution | 3 docs / 214 passages |
-| `turkic-pd` | texts | open | 4 docs / 2,069 passages |
-| `ud` | treebank | nc | 143 docs / 430,465 passages |
-| `westoldturkic` | dictionary | attribution | 480 entries |
-| `wiktionary-ota` | dictionary | attribution | 10,016 entries |
-| `wiktionary-recon` | dictionary | attribution | 376,415 entries |
-| `wiktionary-trk-oat` | dictionary | attribution | 607 entries |
-| `wiktionary-trk-pro` | dictionary | attribution | 1,151 entries |
-| `wilkens-oui` | dictionary | attribution | 49,619 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `atmo` | ATMO | texts | attribution | 15 docs / 4,934 passages |
+| `belgu` | Belgü | texts | nc | 573 docs / 4,857 passages |
+| `makhzan` | OpenITI MAKHZAN | texts | nc | 30 docs / 3,762 passages |
+| `ottoman-ocr` | OttomanOCR-search | texts | nc | 59 docs / 7,470 passages |
+| `robbeetstriangulation` | Robbeets et al. 2021 Transeurasian basic-vocabulary cognate sets | dictionary | attribution | 3,173 entries |
+| `savelyevturkic` | Savelyev & Robbeets 2020 Turkic basic-vocabulary cognate sets | dictionary | attribution | 905 entries |
+| `tr-wikisource` | Turkish Wikisource | texts | attribution | 3 docs / 214 passages |
+| `turkic-pd` | PD Turkic reference shelf | texts | open | 4 docs / 2,069 passages |
+| `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
+| `westoldturkic` | West Old Turkic | dictionary | attribution | 480 entries |
+| `wiktionary-ota` | Wiktionary Ottoman Turkish | dictionary | attribution | 10,016 entries |
+| `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese | dictionary | attribution | 376,415 entries |
+| `wiktionary-trk-oat` | Wiktionary Old Anatolian Turkish | dictionary | attribution | 607 entries |
+| `wiktionary-trk-pro` | Wiktionary Proto-Turkic | dictionary | attribution | 1,151 entries |
+| `wilkens-oui` | Wilkens | dictionary | attribution | 49,619 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `oui` 50,065 · `ota` 10,110 · `tut` 3,173 · `trk` 1,385 · `trk-pro` 1,151 · `otk` 1,047 · `chg` 614 · `trk-oat` 607 · `lat` 15 · `deu` 2 … and 1 more (`nabu axis turkic` lists all).
 

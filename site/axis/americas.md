@@ -34,26 +34,26 @@ nabu search WORD --axis americas   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `brinton` | texts | open | 110 docs / 2,067 passages |
-| `guaman-poma` | texts | open | 1,189 docs / 5,911 passages |
-| `kaufman-pmed` | dictionary | attribution | 3,034 entries |
-| `langas` | texts | nc | 116 docs / 43,413 passages |
-| `northperulex` | dictionary | attribution | 3,660 entries |
-| `popolwuj` | texts | attribution | 2 docs / 293 passages |
-| `ticha` | texts | attribution | 93 docs / 1,103 passages |
-| `ud` | treebank | nc | 143 docs / 430,465 passages |
-| `wiktionary-alg-pro` | dictionary | attribution | 309 entries |
-| `wiktionary-arn` | dictionary | attribution | 912 entries |
-| `wiktionary-ath-pro` | dictionary | attribution | 308 entries |
-| `wiktionary-hai` | dictionary | attribution | 204 entries |
-| `wiktionary-nai-mus-pro` | dictionary | attribution | 204 entries |
-| `wiktionary-nci` | dictionary | attribution | 4,697 entries |
-| `wiktionary-omq-mxt-pro` | dictionary | attribution | 245 entries |
-| `wiktionary-qwc` | dictionary | attribution | 10 entries |
-| `wiktionary-tpw` | dictionary | attribution | 1,563 entries |
-| `wiktionary-tup-gua-pro` | dictionary | attribution | 191 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `brinton` | Brinton's Library of Aboriginal American Literature | texts | open | 110 docs / 2,067 passages |
+| `guaman-poma` | Guaman Poma, Nueva corónica y buen gobierno | texts | open | 1,189 docs / 5,911 passages |
+| `kaufman-pmed` | A Preliminary Mayan Etymological Dictionary | dictionary | attribution | 3,034 entries |
+| `langas` | LANGAS | texts | nc | 116 docs / 43,413 passages |
+| `northperulex` | NorthPeruLex | dictionary | attribution | 3,660 entries |
+| `popolwuj` | Popol Wuj | texts | attribution | 2 docs / 293 passages |
+| `ticha` | Ticha | texts | attribution | 93 docs / 1,103 passages |
+| `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
+| `wiktionary-alg-pro` | Wiktionary Proto-Algonquian | dictionary | attribution | 309 entries |
+| `wiktionary-arn` | Wiktionary Mapudungun | dictionary | attribution | 912 entries |
+| `wiktionary-ath-pro` | Wiktionary Proto-Athabaskan | dictionary | attribution | 308 entries |
+| `wiktionary-hai` | Wiktionary Haida | dictionary | attribution | 204 entries |
+| `wiktionary-nai-mus-pro` | Wiktionary Proto-Muskogean | dictionary | attribution | 204 entries |
+| `wiktionary-nci` | Wiktionary Classical Nahuatl | dictionary | attribution | 4,697 entries |
+| `wiktionary-omq-mxt-pro` | Wiktionary Proto-Mixtec | dictionary | attribution | 245 entries |
+| `wiktionary-qwc` | Wiktionary Classical Quechua | dictionary | attribution | 10 entries |
+| `wiktionary-tpw` | Wiktionary Old Tupi | dictionary | attribution | 1,563 entries |
+| `wiktionary-tup-gua-pro` | Wiktionary Proto-Tupi-Guarani | dictionary | attribution | 191 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `nci` 4,744 · `sai` 3,660 · `myn` 3,034 · `tpw` 1,563 · `spa` 1,281 · `arn` 912 · `alg-pro` 309 · `ath-pro` 308 · `omq-mxt-pro` 245 · `hai` 204 … and 11 more (`nabu axis americas` lists all).
 

@@ -58,19 +58,19 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these eleven answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `aclt` | texts | research_private | 266 docs / 2,682 passages |
-| `hattic-slots` | dictionary | attribution | 24 entries |
-| `hittite-glossed` | texts | open | 7,099 docs / 72,507 passages |
-| `tlhdig` | tablets | attribution | 25,287 docs / 433,762 passages |
-| `ud` | treebank | nc | 143 docs / 430,465 passages |
-| `wiktionary-hit` | dictionary | attribution | 481 entries |
-| `wiktionary-xcr` | dictionary | attribution | 57 entries |
-| `wiktionary-xht` | dictionary | attribution | 6 entries |
-| `wiktionary-xlc` | dictionary | attribution | 47 entries |
-| `wiktionary-xld` | dictionary | attribution | 51 entries |
-| `wiktionary-xlu` | dictionary | attribution | 85 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `aclt` | ACLT | texts | research_private | 266 docs / 2,682 passages |
+| `hattic-slots` | Hattic slots of hattic-semitic | dictionary | attribution | 24 entries |
+| `hittite-glossed` | Glossed Hittite Texts with German Translation | texts | open | 7,099 docs / 72,507 passages |
+| `tlhdig` | TLHdig | tablets | attribution | 25,287 docs / 433,762 passages |
+| `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
+| `wiktionary-hit` | Wiktionary Hittite | dictionary | attribution | 481 entries |
+| `wiktionary-xcr` | Wiktionary Carian | dictionary | attribution | 57 entries |
+| `wiktionary-xht` | Wiktionary Hattic | dictionary | attribution | 6 entries |
+| `wiktionary-xlc` | Wiktionary Lycian | dictionary | attribution | 47 entries |
+| `wiktionary-xld` | Wiktionary Lydian | dictionary | attribution | 51 entries |
+| `wiktionary-xlu` | Wiktionary Luwian | dictionary | attribution | 85 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `hit` 30,472 · `akk` 980 · `xhu` 703 · `xht` 361 · `xlu` 295 · `hlu` 266 · `sux` 80 · `und` 64 · `xcr` 57 · `xld` 51 … and 2 more (`nabu axis hittite` lists all).
 

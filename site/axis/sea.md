@@ -46,35 +46,35 @@ nabu search WORD --axis sea   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these 27 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `ban-wikisource` | texts | attribution | 1,252 docs / 21,491 passages |
-| `dharma-campa` | texts | attribution | 127 docs / 2,759 passages |
-| `dharma-javanese-texts` | texts | attribution | 101 docs / 72,011 passages |
-| `dharma-khmer` | texts | attribution | 1,334 docs / 55,863 passages |
-| `dharma-nusantara` | texts | attribution | 308 docs / 6,252 passages |
-| `dharma-pyu` | texts | attribution | 145 docs / 629 passages |
-| `jenner-khmer` | dictionary | attribution | 9,431 entries |
-| `jv-wikisource` | texts | attribution | 36 docs / 2,855 passages |
-| `ms-wikisource` | texts | attribution | 64 docs / 5,081 passages |
-| `my-wikisource` | texts | attribution | 324 docs / 5,456 passages |
-| `obi-burmese` | texts | attribution | 1,121 docs / 25,238 passages |
-| `ojw` | dictionary | attribution | 3,632 entries |
-| `shorto-mkcd` | dictionary | attribution | 3,001 entries |
-| `su-wikisource` | texts | attribution | 78 docs / 8,351 passages |
-| `th-wikisource` | texts | attribution | 92 docs / 11,006 passages |
-| `wiktionary-aav-pro` | dictionary | attribution | 206 entries |
-| `wiktionary-kaw` | dictionary | attribution | 2,348 entries |
-| `wiktionary-map-pro` | dictionary | attribution | 363 entries |
-| `wiktionary-mkh-vie-pro` | dictionary | attribution | 149 entries |
-| `wiktionary-obr` | dictionary | attribution | 11 entries |
-| `wiktionary-okz` | dictionary | attribution | 510 entries |
-| `wiktionary-omx` | dictionary | attribution | 16 entries |
-| `wiktionary-osn` | dictionary | attribution | 191 entries |
-| `wiktionary-poz-mly-pro` | dictionary | attribution | 298 entries |
-| `wiktionary-poz-pro` | dictionary | attribution | 741 entries |
-| `wiktionary-pyx` | dictionary | attribution | 17 entries |
-| `wiktionary-tai-pro` | dictionary | attribution | 163 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `ban-wikisource` | Balinese Wikisource | texts | attribution | 1,252 docs / 21,491 passages |
+| `dharma-campa` | DHARMA Campā inscriptions | texts | attribution | 127 docs / 2,759 passages |
+| `dharma-javanese-texts` | DHARMA Nusantara philology | texts | attribution | 101 docs / 72,011 passages |
+| `dharma-khmer` | DHARMA Corpus des inscriptions khmères | texts | attribution | 1,334 docs / 55,863 passages |
+| `dharma-nusantara` | DHARMA Nusantara epigraphy | texts | attribution | 308 docs / 6,252 passages |
+| `dharma-pyu` | DHARMA Corpus of Pyu Inscriptions | texts | attribution | 145 docs / 629 passages |
+| `jenner-khmer` | Jenner, Dictionaries of Pre-Angkorian and Angkorian Khmer | dictionary | attribution | 9,431 entries |
+| `jv-wikisource` | Javanese Wikisource | texts | attribution | 36 docs / 2,855 passages |
+| `ms-wikisource` | Malay Wikisource | texts | attribution | 64 docs / 5,081 passages |
+| `my-wikisource` | Burmese Wikisource | texts | attribution | 324 docs / 5,456 passages |
+| `obi-burmese` | OBI | texts | attribution | 1,121 docs / 25,238 passages |
+| `ojw` | OJW | dictionary | attribution | 3,632 entries |
+| `shorto-mkcd` | Shorto, A Mon-Khmer Comparative Dictionary | dictionary | attribution | 3,001 entries |
+| `su-wikisource` | Sundanese Wikisource | texts | attribution | 78 docs / 8,351 passages |
+| `th-wikisource` | Thai Wikisource | texts | attribution | 92 docs / 11,006 passages |
+| `wiktionary-aav-pro` | Wiktionary Proto-Austroasiatic | dictionary | attribution | 206 entries |
+| `wiktionary-kaw` | Wiktionary Old Javanese | dictionary | attribution | 2,348 entries |
+| `wiktionary-map-pro` | Wiktionary Proto-Austronesian | dictionary | attribution | 363 entries |
+| `wiktionary-mkh-vie-pro` | Wiktionary Proto-Vietic | dictionary | attribution | 149 entries |
+| `wiktionary-obr` | Wiktionary Old Burmese | dictionary | attribution | 11 entries |
+| `wiktionary-okz` | Wiktionary Old Khmer | dictionary | attribution | 510 entries |
+| `wiktionary-omx` | Wiktionary Old Mon | dictionary | attribution | 16 entries |
+| `wiktionary-osn` | Wiktionary Old Sundanese | dictionary | attribution | 191 entries |
+| `wiktionary-poz-mly-pro` | Wiktionary Proto-Malayic | dictionary | attribution | 298 entries |
+| `wiktionary-poz-pro` | Wiktionary Proto-Malayo-Polynesian | dictionary | attribution | 741 entries |
+| `wiktionary-pyx` | Wiktionary Pyu | dictionary | attribution | 17 entries |
+| `wiktionary-tai-pro` | Wiktionary Proto-Tai | dictionary | attribution | 163 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `okz` 9,941 · `kaw` 5,981 · `mkh-pro` 3,001 · `obr` 1,174 · `okz-Latn` 880 · `poz-pro` 741 · `kaw-Bali` 701 · `ban-Bali` 542 · `san-Latn` 496 · `map-pro` 363 … and 28 more (`nabu axis sea` lists all).
 

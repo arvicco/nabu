@@ -62,48 +62,48 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 40 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `bardic` | texts | research_private | 1,965 docs / 49,462 passages |
-| `br-wikisource` | texts | attribution | 3,155 docs / 137,115 passages |
-| `celt` | texts | research_private | 491 docs / 123,564 passages |
-| `corph` | texts | attribution | 76 docs / 17,942 passages |
-| `cy-wikisource` | texts | attribution | 321 docs / 40,126 passages |
-| `early-irish-glossaries` | texts | attribution | 18 docs / 9,825 passages |
-| `en-wikisource-macbain` | dictionary | attribution | 7,671 entries |
-| `fr-wikisource-catholicon` | dictionary | attribution | 5,273 entries |
-| `gpc` | dictionary | attribution | 89,386 entries |
-| `gutorglyn` | texts | research_private | 135 docs / 8,250 passages |
-| `kw-wikisource` | texts | attribution | 19 docs / 15,823 passages / 1,034 entries |
-| `lexlep` | inscriptions | nc | 494 docs / 570 passages |
-| `lexlep-words` | dictionary | nc | 831 entries |
-| `llyfr-ancr` | texts | attribution | 16 docs / 4,276 passages |
-| `manx-texts` | texts | attribution | 452 docs / 29,337 passages |
-| `ogham` | inscriptions | nc | 873 docs / 1,053 passages |
-| `pomic` | texts | research_private | 14 docs / 2,578 passages |
-| `rhyddiaith` | texts | research_private | 56 docs / 342,538 passages |
-| `riig` | inscriptions | attribution | 495 docs / 1,357 passages / 1,599 entries |
-| `stgall-priscian` | texts | attribution | 239 docs / 13,395 passages |
-| `transcriboquest-2025` | texts | attribution | 7 docs / 1,272 passages |
-| `ud` | treebank | nc | 143 docs / 430,465 passages |
-| `wiktionary-br` | dictionary | attribution | 2,336 entries |
-| `wiktionary-cel-bry-pro` | dictionary | attribution | 741 entries |
-| `wiktionary-cel-gau` | dictionary | attribution | 184 entries |
-| `wiktionary-cel-pro` | dictionary | attribution | 1,613 entries |
-| `wiktionary-cnx` | dictionary | attribution | 7 entries |
-| `wiktionary-cy` | dictionary | attribution | 28,601 entries |
-| `wiktionary-ga` | dictionary | attribution | 38,988 entries |
-| `wiktionary-gd` | dictionary | attribution | 18,271 entries |
-| `wiktionary-ghc` | dictionary | attribution | 32 entries |
-| `wiktionary-gv` | dictionary | attribution | 3,627 entries |
-| `wiktionary-kw` | dictionary | attribution | 8,121 entries |
-| `wiktionary-oco` | dictionary | attribution | 16 entries |
-| `wiktionary-pgl` | dictionary | attribution | 73 entries |
-| `wiktionary-recon` | dictionary | attribution | 376,415 entries |
-| `wiktionary-xce` | dictionary | attribution | 12 entries |
-| `wiktionary-xlp` | dictionary | attribution | 20 entries |
-| `wiktionary-xpi` | dictionary | attribution | 38 entries |
-| `wurzburg-glosses` | texts | attribution | 133 docs / 3,648 passages |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `bardic` | Bardic Poetry Database | texts | research_private | 1,965 docs / 49,462 passages |
+| `br-wikisource` | Breton Wikisource | texts | attribution | 3,155 docs / 137,115 passages |
+| `celt` | CELT | texts | research_private | 491 docs / 123,564 passages |
+| `corph` | CorPH | texts | attribution | 76 docs / 17,942 passages |
+| `cy-wikisource` | Welsh Wikisource | texts | attribution | 321 docs / 40,126 passages |
+| `early-irish-glossaries` | Early Irish Glossaries Database | texts | attribution | 18 docs / 9,825 passages |
+| `en-wikisource-macbain` | English Wikisource | dictionary | attribution | 7,671 entries |
+| `fr-wikisource-catholicon` | French Wikisource | dictionary | attribution | 5,273 entries |
+| `gpc` | GPC | dictionary | attribution | 89,386 entries |
+| `gutorglyn` | Gwaith Guto'r Glyn | texts | research_private | 135 docs / 8,250 passages |
+| `kw-wikisource` | Multilingual Wikisource | texts | attribution | 19 docs / 15,823 passages / 1,034 entries |
+| `lexlep` | Lexicon Leponticum | inscriptions | nc | 494 docs / 570 passages |
+| `lexlep-words` | Lexicon Leponticum | dictionary | nc | 831 entries |
+| `llyfr-ancr` | Llyfr Ancr Llanddewibrefi | texts | attribution | 16 docs / 4,276 passages |
+| `manx-texts` | Manx texts | texts | attribution | 452 docs / 29,337 passages |
+| `ogham` | OG(H)AM | inscriptions | nc | 873 docs / 1,053 passages |
+| `pomic` | POMIC | texts | research_private | 14 docs / 2,578 passages |
+| `rhyddiaith` | Welsh Prose 1300–1425 | texts | research_private | 56 docs / 342,538 passages |
+| `riig` | RIIG | inscriptions | attribution | 495 docs / 1,357 passages / 1,599 entries |
+| `stgall-priscian` | St Gall Priscian Glosses | texts | attribution | 239 docs / 13,395 passages |
+| `transcriboquest-2025` | TranscriboQuest 2025 | texts | attribution | 7 docs / 1,272 passages |
+| `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
+| `wiktionary-br` | Wiktionary Breton | dictionary | attribution | 2,336 entries |
+| `wiktionary-cel-bry-pro` | Wiktionary Proto-Brythonic | dictionary | attribution | 741 entries |
+| `wiktionary-cel-gau` | Wiktionary Gaulish | dictionary | attribution | 184 entries |
+| `wiktionary-cel-pro` | Wiktionary Proto-Celtic | dictionary | attribution | 1,613 entries |
+| `wiktionary-cnx` | Wiktionary Middle Cornish | dictionary | attribution | 7 entries |
+| `wiktionary-cy` | Wiktionary Welsh | dictionary | attribution | 28,601 entries |
+| `wiktionary-ga` | Wiktionary Irish | dictionary | attribution | 38,988 entries |
+| `wiktionary-gd` | Wiktionary Scottish Gaelic | dictionary | attribution | 18,271 entries |
+| `wiktionary-ghc` | Wiktionary Classical Gaelic | dictionary | attribution | 32 entries |
+| `wiktionary-gv` | Wiktionary Manx | dictionary | attribution | 3,627 entries |
+| `wiktionary-kw` | Wiktionary Cornish | dictionary | attribution | 8,121 entries |
+| `wiktionary-oco` | Wiktionary Old Cornish | dictionary | attribution | 16 entries |
+| `wiktionary-pgl` | Wiktionary Primitive Irish | dictionary | attribution | 73 entries |
+| `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese | dictionary | attribution | 376,415 entries |
+| `wiktionary-xce` | Wiktionary Celtiberian | dictionary | attribution | 12 entries |
+| `wiktionary-xlp` | Wiktionary Lepontic | dictionary | attribution | 20 entries |
+| `wiktionary-xpi` | Wiktionary Pictish | dictionary | attribution | 38 entries |
+| `wurzburg-glosses` | Würzburg Old Irish Glosses on the Pauline Epistles | texts | attribution | 133 docs / 3,648 passages |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `cy` 89,386 · `gle` 38,990 · `cym` 28,922 · `gla` 25,942 · `cor` 8,121 · `sga` 7,104 · `bre` 5,491 · `xbm` 5,273 · `glv` 3,627 · `ghc` 2,066 … and 48 more (`nabu axis celtic` lists all).
 

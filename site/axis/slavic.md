@@ -62,60 +62,60 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 52 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `archiv-slav-phil` | texts | open | 33 docs / 22,348 passages |
-| `bg-wikisource` | texts | attribution | 26 docs / 220 passages |
-| `birchbark` | texts | attribution | 1,254 docs / 1,254 passages |
-| `ccmh` | texts | attribution | 19 docs / 28,786 passages |
-| `comenius` | texts | attribution | 12 docs / 1,384 passages |
-| `cs-wikisource` | texts | attribution | 330 docs / 4,748 passages |
-| `damaskini` | texts | attribution | 46 docs / 12,072 passages |
-| `elektire` | texts | open | 205 docs / 375,300 passages |
-| `elizabeth-bible` | texts | open | 76 docs / 36,000 passages |
-| `eltec-srp` | texts | attribution | 96 docs / 150,794 passages |
-| `freising` | texts | research_private | 27 docs / 2,037 passages |
-| `gams-zrcalo` | texts | attribution | 1 docs / 199 passages |
-| `goo300k` | texts | attribution | 89 docs / 8,397 passages |
-| `hr-wikisource` | texts | attribution | 1,390 docs / 132,052 passages |
-| `hrcak-marulana` | texts | attribution | 644 docs / 9,757 passages |
-| `imp` | texts | attribution | 658 docs / 404,897 passages |
-| `kdsp` | texts | attribution | 262 docs / 290,394 passages |
-| `korba` | texts | attribution | 2,091 docs / 10,281 passages |
-| `korpus16` | texts | attribution | 45 docs / 12,902 passages |
-| `litopys` | texts | open | 41 docs / 964 passages / 923 entries |
-| `mdz-protestant` | texts | open | 6 docs / 1,518 passages |
-| `mk-wikisource` | texts | attribution | 836 docs / 31,114 passages |
-| `old-serbian-diac` | texts | attribution | 8 docs / 142 passages |
-| `pl-wikisource` | texts | attribution | 1,228 docs / 15,823 passages / 5,711 entries |
-| `ponomar` | texts | attribution | 246 docs / 246 passages |
-| `prague-bible-1488` | texts | attribution | 31 docs / 2,939 passages |
-| `prilit` | texts | attribution | 43 docs / 8,526 passages |
-| `proiel` | treebank | nc | 12 docs / 51,621 passages |
-| `pvl-collation` | texts | nc | 13 docs / 76,923 passages |
-| `ru-wikisource` | texts | attribution | 12 docs / 429 passages |
-| `scat` | texts | attribution | 24 docs / 2,446 passages |
-| `scripta-bulgarica` | texts | nc | 124 docs / 4,491 passages |
-| `senie` | texts | attribution | 183 docs / 48,995 passages |
-| `sl-lexica` | dictionary | attribution | 139,405 entries |
-| `sl-wikisource` | texts | attribution | 1,539 docs / 145,039 passages |
-| `slavistics-pd` | texts | open | 21 docs / 5,833 passages |
-| `slouniki-nasovic` | dictionary | open | 35,159 entries |
-| `sr-wikisource` | texts | attribution | 4,607 docs / 581,424 passages |
-| `torot` | treebank | nc | 53 docs / 45,175 passages |
-| `typikon-bible` | texts | attribution | 229 docs / 105,698 passages |
-| `ud` | treebank | nc | 143 docs / 430,465 passages |
-| `uk-wikisource` | texts | attribution | 7 docs / 541 passages |
-| `vuk-danicic` | texts | open | 66 docs / 31,102 passages |
-| `wiktionary-cu` | dictionary | attribution | 4,615 entries |
-| `wiktionary-orv` | dictionary | attribution | 901 entries |
-| `wiktionary-pox` | dictionary | attribution | 613 entries |
-| `wiktionary-sh` | dictionary | attribution | 70,466 entries |
-| `wiktionary-zle-ort` | dictionary | attribution | 707 entries |
-| `wiktionary-zlw-ocs` | dictionary | attribution | 4,305 entries |
-| `wiktionary-zlw-opl` | dictionary | attribution | 3,353 entries |
-| `wiktionary-zlw-osk` | dictionary | attribution | 517 entries |
-| `wiktionary-zlw-slv` | dictionary | attribution | 1,041 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `archiv-slav-phil` | Archiv für slavische Philologie, Bd. 1–35 | texts | open | 33 docs / 22,348 passages |
+| `bg-wikisource` | Bulgarian Wikisource | texts | attribution | 26 docs / 220 passages |
+| `birchbark` | Birchbark letters | texts | attribution | 1,254 docs / 1,254 passages |
+| `ccmh` | CCMH | texts | attribution | 19 docs / 28,786 passages |
+| `comenius` | Comenius | texts | attribution | 12 docs / 1,384 passages |
+| `cs-wikisource` | Czech Wikisource | texts | attribution | 330 docs / 4,748 passages |
+| `damaskini` | Damaskini | texts | attribution | 46 docs / 12,072 passages |
+| `elektire` | eLektire | texts | open | 205 docs / 375,300 passages |
+| `elizabeth-bible` | The Elizabeth Bible | texts | open | 76 docs / 36,000 passages |
+| `eltec-srp` | ELTeC-srp | texts | attribution | 96 docs / 150,794 passages |
+| `freising` | Freising Manuscripts / Brižinski spomeniki | texts | research_private | 27 docs / 2,037 passages |
+| `gams-zrcalo` | Zrcalo člověčaskago spasenja | texts | attribution | 1 docs / 199 passages |
+| `goo300k` | goo300k | texts | attribution | 89 docs / 8,397 passages |
+| `hr-wikisource` | Croatian Wikisource | texts | attribution | 1,390 docs / 132,052 passages |
+| `hrcak-marulana` | Colloquia Maruliana | texts | attribution | 644 docs / 9,757 passages |
+| `imp` | IMP | texts | attribution | 658 docs / 404,897 passages |
+| `kdsp` | KDSP | texts | attribution | 262 docs / 290,394 passages |
+| `korba` | KorBa | texts | attribution | 2,091 docs / 10,281 passages |
+| `korpus16` | Korpus 16 | texts | attribution | 45 docs / 12,902 passages |
+| `litopys` | Izbornyk | texts | open | 41 docs / 964 passages / 923 entries |
+| `mdz-protestant` | MDZ | texts | open | 6 docs / 1,518 passages |
+| `mk-wikisource` | Macedonian Wikisource | texts | attribution | 836 docs / 31,114 passages |
+| `old-serbian-diac` | UD_Old_Serbian-DiaC | texts | attribution | 8 docs / 142 passages |
+| `pl-wikisource` | Polish Wikisource | texts | attribution | 1,228 docs / 15,823 passages / 5,711 entries |
+| `ponomar` | Ponomar | texts | attribution | 246 docs / 246 passages |
+| `prague-bible-1488` | Prague Bible 1488 | texts | attribution | 31 docs / 2,939 passages |
+| `prilit` | PriLit | texts | attribution | 43 docs / 8,526 passages |
+| `proiel` | PROIEL Treebank | treebank | nc | 12 docs / 51,621 passages |
+| `pvl-collation` | The Primary Chronicle | texts | nc | 13 docs / 76,923 passages |
+| `ru-wikisource` | Russian Wikisource | texts | attribution | 12 docs / 429 passages |
+| `scat` | SCAT | texts | attribution | 24 docs / 2,446 passages |
+| `scripta-bulgarica` | Scripta Bulgarica | texts | nc | 124 docs / 4,491 passages |
+| `senie` | SENIE | texts | attribution | 183 docs / 48,995 passages |
+| `sl-lexica` | sl-lexica | dictionary | attribution | 139,405 entries |
+| `sl-wikisource` | Wikivir | texts | attribution | 1,539 docs / 145,039 passages |
+| `slavistics-pd` | PD Slavistics reference shelf | texts | open | 21 docs / 5,833 passages |
+| `slouniki-nasovic` | Насовіч | dictionary | open | 35,159 entries |
+| `sr-wikisource` | Serbian Wikisource | texts | attribution | 4,607 docs / 581,424 passages |
+| `torot` | TOROT | treebank | nc | 53 docs / 45,175 passages |
+| `typikon-bible` | typikon.info Bible layer | texts | attribution | 229 docs / 105,698 passages |
+| `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
+| `uk-wikisource` | Ukrainian Wikisource | texts | attribution | 7 docs / 541 passages |
+| `vuk-danicic` | The Vuk–Daničić Serbian Bible | texts | open | 66 docs / 31,102 passages |
+| `wiktionary-cu` | Wiktionary OCS | dictionary | attribution | 4,615 entries |
+| `wiktionary-orv` | Wiktionary Old East Slavic | dictionary | attribution | 901 entries |
+| `wiktionary-pox` | Wiktionary Polabian | dictionary | attribution | 613 entries |
+| `wiktionary-sh` | Wiktionary Serbo-Croatian | dictionary | attribution | 70,466 entries |
+| `wiktionary-zle-ort` | Wiktionary Old Ruthenian | dictionary | attribution | 707 entries |
+| `wiktionary-zlw-ocs` | Wiktionary Old Czech | dictionary | attribution | 4,305 entries |
+| `wiktionary-zlw-opl` | Wiktionary Old Polish | dictionary | attribution | 3,353 entries |
+| `wiktionary-zlw-osk` | Wiktionary Old Slovak | dictionary | attribution | 517 entries |
+| `wiktionary-zlw-slv` | Wiktionary Slovincian | dictionary | attribution | 1,041 entries |
 
 Private research materials are not listed.
 

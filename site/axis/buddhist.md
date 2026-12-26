@@ -59,30 +59,30 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these twenty-two answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `bdrc-transcriptions` | texts | open | 1,160 docs / 99,571 passages |
-| `bhsd` | dictionary | nc | 17,839 entries |
-| `cbeta` | texts | nc | 4,323 docs / 10,867,827 passages |
-| `derge-kangyur` | texts | open | 1,198 docs / 458,972 passages |
-| `derge-tengyur` | texts | open | 3,362 docs / 890,184 passages |
-| `dpd` | dictionary | nc | 89,860 entries |
-| `dsbc` | texts | nc | 427 docs / 162,308 passages |
-| `e84000` | texts | nc | 388 docs / 124,223 passages / 56,794 entries |
-| `gretil` | texts | nc | 784 docs / 714,263 passages |
-| `late-han-transcriptions` | dictionary | attribution | 644 entries |
-| `lotsawa-house` | texts | nc | 6,388 docs / 413,067 passages |
-| `mitra-parallel` | texts | nc | 16,172 docs / 3,381,310 passages |
-| `mvp` | dictionary | open | 9,379 entries |
-| `osbct` | texts | nc | 118 docs / 89,512 passages |
-| `pali-canon-lemmas` | feature module | nc | lemma layer — DPD lemmas and gold judgments on the SuttaCentral Pāli canon |
-| `polyglotta-tlb` | texts | attribution | 238 docs / 134,739 passages |
-| `ptg` | dictionary | attribution | 4,276 entries |
-| `pts-ped` | dictionary | nc | 15,654 entries |
-| `rkts-kanjur` | texts | attribution | 1,914 docs / 1,182,652 passages |
-| `sarit` | texts | attribution | 83 docs / 346,313 passages |
-| `suttacentral` | texts | open | 12,409 docs / 700,022 passages |
-| `tipitaka-lk` | texts | research_private | 563 docs / 456,965 passages |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `bdrc-transcriptions` | BDRC Tibetan transcriptions | texts | open | 1,160 docs / 99,571 passages |
+| `bhsd` | Edgerton | dictionary | nc | 17,839 entries |
+| `cbeta` | CBETA | texts | nc | 4,323 docs / 10,867,827 passages |
+| `derge-kangyur` | Digital Derge Kangyur | texts | open | 1,198 docs / 458,972 passages |
+| `derge-tengyur` | Digital Derge Tengyur | texts | open | 3,362 docs / 890,184 passages |
+| `dpd` | Digital Pāḷi Dictionary | dictionary | nc | 89,860 entries |
+| `dsbc` | Digital Sanskrit Buddhist Canon | texts | nc | 427 docs / 162,308 passages |
+| `e84000` | 84000 | texts | nc | 388 docs / 124,223 passages / 56,794 entries |
+| `gretil` | GRETIL | texts | nc | 784 docs / 714,263 passages |
+| `late-han-transcriptions` | Baley, Chinese Transcription of Buddhist Terms in the Late Hàn Dynasty | dictionary | attribution | 644 entries |
+| `lotsawa-house` | Lotsawa House | texts | nc | 6,388 docs / 413,067 passages |
+| `mitra-parallel` | MITRA-parallel | texts | nc | 16,172 docs / 3,381,310 passages |
+| `mvp` | Mahāvyutpatti | dictionary | open | 9,379 entries |
+| `osbct` | Sixth Buddhist Council Tipiṭaka | texts | nc | 118 docs / 89,512 passages |
+| `pali-canon-lemmas` | Pāli canon lemmatized | feature module | nc | lemma layer — DPD lemmas and gold judgments on the SuttaCentral Pāli canon |
+| `polyglotta-tlb` | Thesaurus Literaturae Buddhicae | texts | attribution | 238 docs / 134,739 passages |
+| `ptg` | Pentaglot Dictionary of Buddhist Terms | dictionary | attribution | 4,276 entries |
+| `pts-ped` | PTS Pāli-English Dictionary | dictionary | nc | 15,654 entries |
+| `rkts-kanjur` | rKTs Kanjur e-texts | texts | attribution | 1,914 docs / 1,182,652 passages |
+| `sarit` | SARIT | texts | attribution | 83 docs / 346,313 passages |
+| `suttacentral` | SuttaCentral | texts | open | 12,409 docs / 700,022 passages |
+| `tipitaka-lk` | tipitaka.lk | texts | research_private | 563 docs / 456,965 passages |
 
 Private research materials are not listed.
 

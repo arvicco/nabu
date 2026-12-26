@@ -62,83 +62,83 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 75 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `alim` | texts | nc | 7,405 docs / 343,592 passages |
-| `analecta-hymnica` | texts | open | 55 docs / 17,211 passages |
-| `aranese` | texts | attribution | 2 docs / 839,816 passages |
-| `bdcamoes` | texts | attribution | 127 docs / 69,812 passages |
-| `bfm` | texts | attribution | 219 docs / 333,819 passages |
-| `biblia-medieval` | texts | attribution | 456 docs / 215,662 passages |
-| `bim-sahcoba` | texts | attribution | 15 docs / 19,361 passages |
-| `cantigas` | texts | attribution | 1,682 docs / 34,162 passages |
-| `cantus` | texts | nc | 156,519 docs / 156,519 passages |
-| `capitularia` | texts | nc | 414 docs / 18,645 passages |
-| `castilian-htr` | texts | nc | 31 docs / 29,075 passages |
-| `ciham-fabliaux` | texts | attribution | 5 docs / 2,070 passages |
-| `ciham-liber` | texts | attribution | 4 docs / 3,788 passages |
-| `cometa` | texts | attribution | 17 docs / 50,101 passages |
-| `comma` | texts | attribution | 200 docs / 97,216 passages |
-| `corpus-corporum` | texts | nc | 5,263 docs / 902,214 passages |
-| `corpus-thomisticum` | texts | research_private | 226 docs / 79,967 passages |
-| `cremma-medieval` | texts | attribution | 14 docs / 22,843 passages |
-| `cremma-medii-aevi` | texts | attribution | 21 docs / 6,811 passages |
-| `croala` | texts | attribution | 571 docs / 309,223 passages |
-| `ctilc` | texts | attribution | 967 docs / 256,685 passages |
-| `cv-sardinian` | texts | open | 1 docs / 5,237 passages |
-| `derom` | dictionary | nc | 233 entries |
-| `digiliblt` | texts | attribution | 372 docs / 459,451 passages |
-| `digiliblt-tei` | texts | nc | 19 docs / 2,524 passages |
-| `disco` | texts | attribution | 1,215 docs / 4,527 passages |
-| `divinum-officium` | texts | open | 4,003 docs / 26,381 passages |
-| `ducange` | dictionary | nc | 114,611 entries |
-| `e-ndp` | texts | attribution | 25 docs / 33,767 passages |
-| `e-rara` | texts | research_private | 19,068 docs / 3,446,025 passages |
-| `formulae-open` | texts | attribution | 5,170 docs / 5,287 passages |
-| `freem` | texts | nc | 103 docs / 150,521 passages |
-| `gallicorpora-incunabula` | texts | attribution | 13 docs / 7,607 passages |
-| `gallicorpora-manuscripts` | texts | attribution | 11 docs / 5,937 passages |
-| `geste` | texts | attribution | 33 docs / 40,993 passages |
-| `gregobase` | texts | open | 18,422 docs / 20,810 passages |
-| `hab-edoc` | texts | attribution | 1,050 docs / 37,229 passages |
-| `hrcak-marulana` | texts | attribution | 644 docs / 9,757 passages |
-| `htromance-french` | texts | attribution | 33 docs / 10,430 passages |
-| `htromance-italian` | texts | attribution | 11 docs / 2,956 passages |
-| `htromance-latin` | texts | attribution | 27 docs / 8,812 passages |
-| `htromance-spain` | texts | attribution | 15 docs / 4,499 passages |
-| `iforal` | texts | attribution | 67 docs / 8,009 passages |
-| `josephus-latin` | texts | attribution | 35 docs / 3,526 passages |
-| `koenigsfelden` | texts | attribution | 1,099 docs / 59,414 passages |
-| `littre` | dictionary | attribution | 78,483 entries |
-| `llct1` | treebank | attribution | 519 docs / 9,227 passages |
-| `lo-congres` | texts | attribution | 12 docs / 10,304 passages |
-| `mazarinades` | texts | attribution | 3,067 docs / 40,883 passages |
-| `mcvf-ppchf` | texts | nc | 40 docs / 80,348 passages |
-| `meloniromance` | cognacy dataset | attribution | 5,419 entries |
-| `memis` | inscriptions | attribution | 51 docs / 473 passages |
-| `nb-no` | texts | open | 9 docs / 3,940 passages |
-| `noscemus` | texts | attribution | 1,038 docs / 555,797 passages |
-| `openmgh` | texts | attribution | 153 docs / 36,143 passages |
-| `osta` | texts | nc | 758 docs / 5,214 passages |
-| `pleias-french-books` | texts | open | 6,477 docs / 1,107,938 passages |
-| `pmh` | texts | open | 1 docs / 976 passages |
-| `saenkoromance` | dictionary | attribution | 465 entries |
-| `salom` | texts | attribution | 1 docs / 10,685 passages |
-| `sdhk` | texts | attribution | 12,169 docs / 150,522 passages |
-| `socinian-letters` | texts | attribution | 1,869 docs / 18,067 passages |
-| `theatre-classique` | texts | nc | 1,939 docs / 1,601,085 passages |
-| `transcriboquest-2025` | texts | attribution | 7 docs / 1,272 passages |
-| `typikon-bible` | texts | attribution | 229 docs / 105,698 passages |
-| `ud` | treebank | nc | 143 docs / 430,465 passages |
-| `wellcome` | texts | open | 26,014 docs / 5,939,759 passages |
-| `wiktionary-ca` | dictionary | attribution | 198,685 entries |
-| `wiktionary-eu` | dictionary | attribution | 18,747 entries |
-| `wiktionary-frm` | dictionary | attribution | 4,956 entries |
-| `wiktionary-fro` | dictionary | attribution | 9,280 entries |
-| `wiktionary-mxi` | dictionary | attribution | 75 entries |
-| `wiktionary-oc` | dictionary | attribution | 7,521 entries |
-| `wiktionary-osp` | dictionary | attribution | 1,501 entries |
-| `wiktionary-pro` | dictionary | attribution | 695 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `alim` | ALIM | texts | nc | 7,405 docs / 343,592 passages |
+| `analecta-hymnica` | Analecta Hymnica Medii Aevi, Bd. 1–55 | texts | open | 55 docs / 17,211 passages |
+| `aranese` | ES-OC Parallel Corpus | texts | attribution | 2 docs / 839,816 passages |
+| `bdcamoes` | BDCamões | texts | attribution | 127 docs / 69,812 passages |
+| `bfm` | Base de français médiéval | texts | attribution | 219 docs / 333,819 passages |
+| `biblia-medieval` | Biblia Medieval | texts | attribution | 456 docs / 215,662 passages |
+| `bim-sahcoba` | BIM/SAHCOBA | texts | attribution | 15 docs / 19,361 passages |
+| `cantigas` | Cantigas Medievais Galego-Portuguesas | texts | attribution | 1,682 docs / 34,162 passages |
+| `cantus` | Cantus Database | texts | nc | 156,519 docs / 156,519 passages |
+| `capitularia` | Capitularia | texts | nc | 414 docs / 18,645 passages |
+| `castilian-htr` | Late medieval Castilian HTR ground truth | texts | nc | 31 docs / 29,075 passages |
+| `ciham-fabliaux` | CIHAM-HTR Fabliaux | texts | attribution | 5 docs / 2,070 passages |
+| `ciham-liber` | CIHAM-HTR Liber | texts | attribution | 4 docs / 3,788 passages |
+| `cometa` | COMETA | texts | attribution | 17 docs / 50,101 passages |
+| `comma` | CoMMA | texts | attribution | 200 docs / 97,216 passages |
+| `corpus-corporum` | Corpus Córporum | texts | nc | 5,263 docs / 902,214 passages |
+| `corpus-thomisticum` | Corpus Thomisticum | texts | research_private | 226 docs / 79,967 passages |
+| `cremma-medieval` | CREMMA Medieval | texts | attribution | 14 docs / 22,843 passages |
+| `cremma-medii-aevi` | CREMMA Medii Aevi | texts | attribution | 21 docs / 6,811 passages |
+| `croala` | Croatiae auctores Latini | texts | attribution | 571 docs / 309,223 passages |
+| `ctilc` | CTILC public-domain works slice | texts | attribution | 967 docs / 256,685 passages |
+| `cv-sardinian` | Common Voice Sardinian sentence text | texts | open | 1 docs / 5,237 passages |
+| `derom` | DÉRom | dictionary | nc | 233 entries |
+| `digiliblt` | digilibLT | texts | attribution | 372 docs / 459,451 passages |
+| `digiliblt-tei` | digilibLT | texts | nc | 19 docs / 2,524 passages |
+| `disco` | DISCO | texts | attribution | 1,215 docs / 4,527 passages |
+| `divinum-officium` | Divinum Officium | texts | open | 4,003 docs / 26,381 passages |
+| `ducange` | Du Cange, Glossarium mediae et infimae latinitatis | dictionary | nc | 114,611 entries |
+| `e-ndp` | e-NDP | texts | attribution | 25 docs / 33,767 passages |
+| `e-rara` | e-rara | texts | research_private | 19,068 docs / 3,446,025 passages |
+| `formulae-open` | Formulae | texts | attribution | 5,170 docs / 5,287 passages |
+| `freem` | FreEM LPM | texts | nc | 103 docs / 150,521 passages |
+| `gallicorpora-incunabula` | Gallicorpora | texts | attribution | 13 docs / 7,607 passages |
+| `gallicorpora-manuscripts` | Gallicorpora | texts | attribution | 11 docs / 5,937 passages |
+| `geste` | Geste | texts | attribution | 33 docs / 40,993 passages |
+| `gregobase` | GregoBase | texts | open | 18,422 docs / 20,810 passages |
+| `hab-edoc` | Herzog August Bibliothek Wolfenbüttel | texts | attribution | 1,050 docs / 37,229 passages |
+| `hrcak-marulana` | Colloquia Maruliana | texts | attribution | 644 docs / 9,757 passages |
+| `htromance-french` | HTRomance | texts | attribution | 33 docs / 10,430 passages |
+| `htromance-italian` | HTRomance | texts | attribution | 11 docs / 2,956 passages |
+| `htromance-latin` | HTRomance | texts | attribution | 27 docs / 8,812 passages |
+| `htromance-spain` | HTRomance | texts | attribution | 15 docs / 4,499 passages |
+| `iforal` | iForal | texts | attribution | 67 docs / 8,009 passages |
+| `josephus-latin` | The Latin Josephus | texts | attribution | 35 docs / 3,526 passages |
+| `koenigsfelden` | Königsfelden | texts | attribution | 1,099 docs / 59,414 passages |
+| `littre` | Littré, Dictionnaire de la langue française | dictionary | attribution | 78,483 entries |
+| `llct1` | LLCT1 | treebank | attribution | 519 docs / 9,227 passages |
+| `lo-congres` | Lo Congrès Occitan news corpus | texts | attribution | 12 docs / 10,304 passages |
+| `mazarinades` | Mazarinades | texts | attribution | 3,067 docs / 40,883 passages |
+| `mcvf-ppchf` | MCVF 2.0 and PPCHF 1.0 | texts | nc | 40 docs / 80,348 passages |
+| `meloniromance` | Meloni et al. 2021 Romance cognate sets | cognacy dataset | attribution | 5,419 entries |
+| `memis` | MEMIS | inscriptions | attribution | 51 docs / 473 passages |
+| `nb-no` | Nasjonalbiblioteket | texts | open | 9 docs / 3,940 passages |
+| `noscemus` | NOSCEMUS Digital Sourcebook | texts | attribution | 1,038 docs / 555,797 passages |
+| `openmgh` | openMGH | texts | attribution | 153 docs / 36,143 passages |
+| `osta` | OSTA | texts | nc | 758 docs / 5,214 passages |
+| `pleias-french-books` | French Public Domain Books | texts | open | 6,477 docs / 1,107,938 passages |
+| `pmh` | Portugaliae Monumenta Historica | texts | open | 1 docs / 976 passages |
+| `saenkoromance` | Saenko 2015 annotated Swadesh wordlists for the Romance group | dictionary | attribution | 465 entries |
+| `salom` | Şalom Ladino articles text corpus | texts | attribution | 1 docs / 10,685 passages |
+| `sdhk` | SDHK medieval charters | texts | attribution | 12,169 docs / 150,522 passages |
+| `socinian-letters` | Die sozinianischen Briefwechsel | texts | attribution | 1,869 docs / 18,067 passages |
+| `theatre-classique` | Théâtre Classique | texts | nc | 1,939 docs / 1,601,085 passages |
+| `transcriboquest-2025` | TranscriboQuest 2025 | texts | attribution | 7 docs / 1,272 passages |
+| `typikon-bible` | typikon.info Bible layer | texts | attribution | 229 docs / 105,698 passages |
+| `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
+| `wellcome` | Wellcome Collection | texts | open | 26,014 docs / 5,939,759 passages |
+| `wiktionary-ca` | Wiktionary Catalan | dictionary | attribution | 198,685 entries |
+| `wiktionary-eu` | Wiktionary Basque | dictionary | attribution | 18,747 entries |
+| `wiktionary-frm` | Wiktionary Middle French | dictionary | attribution | 4,956 entries |
+| `wiktionary-fro` | Wiktionary Old French | dictionary | attribution | 9,280 entries |
+| `wiktionary-mxi` | Wiktionary Mozarabic | dictionary | attribution | 75 entries |
+| `wiktionary-oc` | Wiktionary Occitan | dictionary | attribution | 7,521 entries |
+| `wiktionary-osp` | Wiktionary Old Spanish | dictionary | attribution | 1,501 entries |
+| `wiktionary-pro` | Wiktionary Old Occitan | dictionary | attribution | 695 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lat` 332,367 · `cat` 199,652 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,700 … and 56 more (`nabu axis romance` lists all).
 

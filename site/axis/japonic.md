@@ -75,34 +75,34 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 26 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `aozora` | texts | open | 17,195 docs / 2,991,807 passages |
-| `edrdg` | dictionary | attribution | 231,322 entries |
-| `engishiki` | texts | attribution | 30 docs / 2,326 passages |
-| `hachidaishu` | annotated corpus | attribution | 8 docs / 9,499 passages |
-| `haga-jinmei` | dictionary | open | 54,558 entries |
-| `hdic` | dictionary | attribution | 96,414 entries |
-| `honkoku` | texts | attribution | 6,326 docs / 135,208 passages |
-| `ja-wikisource` | texts | attribution | 838 docs / 88,745 passages |
-| `kokubunken` | texts | attribution | 3 docs / 1,723 passages |
-| `kouigenji` | texts | attribution | 54 docs / 25,065 passages |
-| `kradfile` | dictionary | attribution | 6,355 entries |
-| `ndl-kotenseki` | texts | open | 73,090 docs / 4,069,077 passages |
-| `ninjal-textdb` | texts | attribution | 3 docs / 22,105 passages / 32,878 entries |
-| `nrct` | feature module | attribution | historical placenames of Japan — the Japanese place lane |
-| `okinawa-go-jiten` | dictionary | attribution | 14,549 entries |
-| `omoro-soshi` | texts | attribution | 22 docs / 1,626 passages |
-| `oncoj` | annotated corpus | attribution | 4,991 docs / 33,192 passages |
-| `oncoj-lexicon` | dictionary | attribution | 5,869 entries |
-| `robbeetstriangulation` | dictionary | attribution | 3,173 entries |
-| `ud` | treebank | nc | 143 docs / 430,465 passages |
-| `unihan` | dictionary | open | 102,998 entries |
-| `wiktionary-ain` | dictionary | attribution | 2,078 entries |
-| `wiktionary-jpx-pro` | dictionary | attribution | 470 entries |
-| `wiktionary-jpx-ryu-pro` | dictionary | attribution | 483 entries |
-| `wiktionary-recon` | dictionary | attribution | 376,415 entries |
-| `wiktionary-ryu` | dictionary | attribution | 1,203 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `aozora` | Aozora Bunko 青空文庫 | texts | open | 17,195 docs / 2,991,807 passages |
+| `edrdg` | EDRDG | dictionary | attribution | 231,322 entries |
+| `engishiki` | Engishiki | texts | attribution | 30 docs / 2,326 passages |
+| `hachidaishu` | Hachidaishū | annotated corpus | attribution | 8 docs / 9,499 passages |
+| `haga-jinmei` | Haga Jinmei Dictionary Dataset | dictionary | open | 54,558 entries |
+| `hdic` | HDIC | dictionary | attribution | 96,414 entries |
+| `honkoku` | みんなで翻刻 honkoku-data | texts | attribution | 6,326 docs / 135,208 passages |
+| `ja-wikisource` | Japanese Wikisource | texts | attribution | 838 docs / 88,745 passages |
+| `kokubunken` | NIJL kokubunken TEI | texts | attribution | 3 docs / 1,723 passages |
+| `kouigenji` | 校異源氏物語テキストDB | texts | attribution | 54 docs / 25,065 passages |
+| `kradfile` | KRADFILE | dictionary | attribution | 6,355 entries |
+| `ndl-kotenseki` | NDL 次世代デジタルライブラリー | texts | open | 73,090 docs / 4,069,077 passages |
+| `ninjal-textdb` | NINJAL Text Data Sets for Research on the History of Japanese | texts | attribution | 3 docs / 22,105 passages / 32,878 entries |
+| `nrct` | NRCT | feature module | attribution | historical placenames of Japan — the Japanese place lane |
+| `okinawa-go-jiten` | Okinawa-go Jiten 沖縄語辞典 | dictionary | attribution | 14,549 entries |
+| `omoro-soshi` | Multilingual Wikisource | texts | attribution | 22 docs / 1,626 passages |
+| `oncoj` | ONCOJ | annotated corpus | attribution | 4,991 docs / 33,192 passages |
+| `oncoj-lexicon` | ONCOJ lexicon | dictionary | attribution | 5,869 entries |
+| `robbeetstriangulation` | Robbeets et al. 2021 Transeurasian basic-vocabulary cognate sets | dictionary | attribution | 3,173 entries |
+| `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
+| `unihan` | Unihan | dictionary | open | 102,998 entries |
+| `wiktionary-ain` | Wiktionary Ainu | dictionary | attribution | 2,078 entries |
+| `wiktionary-jpx-pro` | Wiktionary Proto-Japonic | dictionary | attribution | 470 entries |
+| `wiktionary-jpx-ryu-pro` | Wiktionary Proto-Ryukyuan | dictionary | attribution | 483 entries |
+| `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese | dictionary | attribution | 376,415 entries |
+| `wiktionary-ryu` | Wiktionary Okinawan | dictionary | attribution | 1,203 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `jpn` 455,225 · `zho` 430,294 · `lzh` 63,831 · `ryu` 15,774 · `ojp` 11,413 · `tut` 3,173 · `ain` 2,078 · `jpx-ryu-pro` 483 · `jpx-pro` 470 · `eng` 2.
 

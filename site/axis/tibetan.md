@@ -54,31 +54,31 @@ nabu search WORD --axis tibetan   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these twenty-three answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `actib` | feature module | attribution | segmented-Tibetan anchor layer, republished through nabu-data |
-| `bdrc-transcriptions` | texts | open | 1,160 docs / 99,571 passages |
-| `bialek-annals` | texts | attribution | 1 docs / 307 passages |
-| `classical-tibetan` | texts | attribution | 8 docs / 36,213 passages |
-| `derge-kangyur` | texts | open | 1,198 docs / 458,972 passages |
-| `derge-tengyur` | texts | open | 3,362 docs / 890,184 passages |
-| `e84000` | texts | nc | 388 docs / 124,223 passages / 56,794 entries |
-| `hill-verb-stems` | dictionary | attribution | 1,910 entries |
-| `jaschke-1881` | texts | open | 696 docs |
-| `lotsawa-house` | texts | nc | 6,388 docs / 413,067 passages |
-| `mitra-parallel` | texts | nc | 16,172 docs / 3,381,310 passages |
-| `monlam-lexicon` | dictionary | attribution | 449,829 entries |
-| `mvp` | dictionary | open | 9,379 entries |
-| `nabu-data` | feature module | attribution | the library's own published datasets, read back (form-to-lemma tables) |
-| `old-tibetan` | texts | attribution | 3 docs / 2,669 passages |
-| `otdo` | texts | attribution | 413 docs / 13,593 passages |
-| `polyglotta-tlb` | texts | attribution | 238 docs / 134,739 passages |
-| `rkts-kanjur` | texts | attribution | 1,914 docs / 1,182,652 passages |
-| `soas-tibetan` | texts | attribution | 4 docs / 991 passages |
-| `tibetan-verbs` | dictionary | open | 2,491 entries |
-| `wiktionary-bo` | dictionary | attribution | 3,651 entries |
-| `wiktionary-sit-bdi-pro` | dictionary | attribution | 236 entries |
-| `wiktionary-xzh` | dictionary | attribution | 3 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `actib` | ACTib v2.0 | feature module | attribution | segmented-Tibetan anchor layer, republished through nabu-data |
+| `bdrc-transcriptions` | BDRC Tibetan transcriptions | texts | open | 1,160 docs / 99,571 passages |
+| `bialek-annals` | Old Tibetan Annals I | texts | attribution | 1 docs / 307 passages |
+| `classical-tibetan` | Classical Tibetan Corpus | texts | attribution | 8 docs / 36,213 passages |
+| `derge-kangyur` | Digital Derge Kangyur | texts | open | 1,198 docs / 458,972 passages |
+| `derge-tengyur` | Digital Derge Tengyur | texts | open | 3,362 docs / 890,184 passages |
+| `e84000` | 84000 | texts | nc | 388 docs / 124,223 passages / 56,794 entries |
+| `hill-verb-stems` | Hill, Lexicon of Tibetan Verb Stems | dictionary | attribution | 1,910 entries |
+| `jaschke-1881` | Jäschke, A Tibetan-English Dictionary | texts | open | 696 docs |
+| `lotsawa-house` | Lotsawa House | texts | nc | 6,388 docs / 413,067 passages |
+| `mitra-parallel` | MITRA-parallel | texts | nc | 16,172 docs / 3,381,310 passages |
+| `monlam-lexicon` | Monlam Tibetan headword lists | dictionary | attribution | 449,829 entries |
+| `mvp` | Mahāvyutpatti | dictionary | open | 9,379 entries |
+| `nabu-data` | nabu-data | feature module | attribution | the library's own published datasets, read back (form-to-lemma tables) |
+| `old-tibetan` | Old Tibetan Corpus | texts | attribution | 3 docs / 2,669 passages |
+| `otdo` | OTDO | texts | attribution | 413 docs / 13,593 passages |
+| `polyglotta-tlb` | Thesaurus Literaturae Buddhicae | texts | attribution | 238 docs / 134,739 passages |
+| `rkts-kanjur` | rKTs Kanjur e-texts | texts | attribution | 1,914 docs / 1,182,652 passages |
+| `soas-tibetan` | SOAS Classical Tibetan gold POS corpus | texts | attribution | 4 docs / 991 passages |
+| `tibetan-verbs` | Tibetan Verbs Database | dictionary | open | 2,491 entries |
+| `wiktionary-bo` | Wiktionary Tibetan | dictionary | attribution | 3,651 entries |
+| `wiktionary-sit-bdi-pro` | Wiktionary Proto-Bodish | dictionary | attribution | 236 entries |
+| `wiktionary-xzh` | Wiktionary Zhang-Zhung | dictionary | attribution | 3 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `bod` 455,971 · `xct` 74,684 · `san` 13,206 · `lzh` 6,443 · `eng` 3,058 · `otb` 411 · `en` 388 · `sit-bdi-pro` 236 · `xct-Latn` 90 · `san-Latn` 59 … and 3 more (`nabu axis tibetan` lists all).
 

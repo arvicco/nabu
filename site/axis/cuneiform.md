@@ -62,27 +62,27 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these nineteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `achemenet` | texts | attribution | 2,774 docs / 2,774 passages |
-| `cdli` | tablet catalog | attribution | 353,156 docs / 2,186,961 passages |
-| `cigs` | feature module | attribution | cuneiform site index — the findspot links of the tablets |
-| `cuc` | tablets | nc | 455 docs / 9,390 passages |
-| `ebl` | tablets | nc | 24,641 docs / 366,287 passages |
-| `edubba-overlay` | feature module | attribution | didactic overlay — course keywords and chapters on the sign cards |
-| `etcsl` | texts | nc | 775 docs / 42,577 passages |
-| `mtaac` | texts | open | 977 docs / 10,461 passages |
-| `oracc` | tablets | open | 142,324 docs / 2,240,930 passages / 282,554 entries |
-| `osl` | feature module | open | Oracc Sign List — signs, values and codepoints behind nabu signs |
-| `pna` | feature module | attribution | person authority of the Neo-Assyrian Empire, with attestations |
-| `rsti` | texts | nc | 5,147 docs / 3,305 passages |
-| `seal` | texts | research_private | 408 docs / 14,953 passages |
-| `tlhdig` | tablets | attribution | 25,287 docs / 433,762 passages |
-| `ud` | treebank | nc | 143 docs / 430,465 passages |
-| `wiktionary-akk` | dictionary | attribution | 1,348 entries |
-| `wiktionary-elx` | dictionary | attribution | 15 entries |
-| `wiktionary-hit` | dictionary | attribution | 481 entries |
-| `wiktionary-sux` | dictionary | attribution | 2,499 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `achemenet` | Achemenet Babylonian | texts | attribution | 2,774 docs / 2,774 passages |
+| `cdli` | CDLI | tablet catalog | attribution | 353,156 docs / 2,186,961 passages |
+| `cigs` | CIGS | feature module | attribution | cuneiform site index — the findspot links of the tablets |
+| `cuc` | CUC | tablets | nc | 455 docs / 9,390 passages |
+| `ebl` | eBL Fragmentarium | tablets | nc | 24,641 docs / 366,287 passages |
+| `edubba-overlay` | Edubba didactic overlay | feature module | attribution | didactic overlay — course keywords and chapters on the sign cards |
+| `etcsl` | ETCSL | texts | nc | 775 docs / 42,577 passages |
+| `mtaac` | MTAAC gold corpus | texts | open | 977 docs / 10,461 passages |
+| `oracc` | ORACC | tablets | open | 142,324 docs / 2,240,930 passages / 282,554 entries |
+| `osl` | OSL | feature module | open | Oracc Sign List — signs, values and codepoints behind nabu signs |
+| `pna` | PNA | feature module | attribution | person authority of the Neo-Assyrian Empire, with attestations |
+| `rsti` | RSTI | texts | nc | 5,147 docs / 3,305 passages |
+| `seal` | SEAL | texts | research_private | 408 docs / 14,953 passages |
+| `tlhdig` | TLHdig | tablets | attribution | 25,287 docs / 433,762 passages |
+| `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
+| `wiktionary-akk` | Wiktionary Akkadian | dictionary | attribution | 1,348 entries |
+| `wiktionary-elx` | Wiktionary Elamite | dictionary | attribution | 15 entries |
+| `wiktionary-hit` | Wiktionary Hittite | dictionary | attribution | 481 entries |
+| `wiktionary-sux` | Wiktionary Sumerian | dictionary | attribution | 2,499 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `sux` 297,712 · `akk` 205,913 · `qpn` 103,070 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,786 · `eng` 20,802 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
 

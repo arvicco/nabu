@@ -78,77 +78,77 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 69 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `aio` | inscriptions | attribution | 4,002 docs / 67,429 passages |
-| `armepic` | inscriptions | nc | 50 docs / 374 passages |
-| `ashli` | texts | attribution | 931 docs / 2,042 passages |
-| `calfa-inscriptions` | texts | attribution | 7,348 docs / 21,304 passages |
-| `ceipom` | inscriptions | attribution | 3,871 docs / 5,303 passages |
-| `ceipp-rongorongo` | texts | nc | 25 docs / 314 passages |
-| `damos` | texts | nc | 5,890 docs / 14,421 passages |
-| `dharma-campa` | texts | attribution | 127 docs / 2,759 passages |
-| `dharma-deccan` | texts | attribution | 1,714 docs / 28,427 passages |
-| `dharma-khmer` | texts | attribution | 1,334 docs / 55,863 passages |
-| `dharma-nusantara` | texts | attribution | 308 docs / 6,252 passages |
-| `dharma-pyu` | texts | attribution | 145 docs / 629 passages |
-| `dharma-tamil` | texts | attribution | 1,329 docs / 19,046 passages |
-| `dio-epidoc` | inscriptions | attribution | 978 docs / 2,699 passages |
-| `ecg` | texts | nc | 914 docs / 2,663 passages |
-| `edb` | texts | nc | 40,760 docs / 97,861 passages |
-| `edcs` | inscriptions | attribution | 513,781 docs / 513,781 passages |
-| `edh` | inscriptions | attribution | 81,881 docs / 406,306 passages |
-| `edr` | inscriptions | attribution | 115,590 docs / 596,064 passages |
-| `elephantine` | papyri & ostraca | attribution | 15,539 docs / 69,350 passages |
-| `etrulab` | texts | attribution | 425 docs / 721 passages |
-| `extrabiblical` | texts | nc | 13 docs / 1,800 passages |
-| `ig-cyprus` | inscriptions | attribution | 982 docs / 1,680 passages |
-| `iip` | inscriptions | nc | 5,499 docs / 17,823 passages |
-| `ircyr` | texts | attribution | 5,342 docs / 15,209 passages |
-| `irt` | texts | attribution | 3,285 docs / 10,465 passages |
-| `isicily` | inscriptions | attribution | 6,784 docs / 18,056 passages |
-| `itant` | inscriptions | nc | 1,160 docs / 1,283 passages |
-| `kyprianos` | texts | attribution | 1,766 docs / 13,428 passages |
-| `latinnow` | texts | attribution | 37,106 docs / 37,106 passages |
-| `lexlep` | inscriptions | nc | 494 docs / 570 passages |
-| `lexlep-words` | dictionary | nc | 831 entries |
-| `linear-a-accounting` | texts | attribution | 1,418 docs / 2,376 passages |
-| `memis` | inscriptions | attribution | 51 docs / 473 passages |
-| `meroitic-griffith` | inscriptions | attribution | 396 docs / 467 passages |
-| `nabu-places` | feature module | attribution | place-decisions registry — which gazetteer place a source's name denotes |
-| `neopunic-jongeling` | texts | attribution | 593 docs / 1,741 passages |
-| `nrich-geumseokmun` | texts | attribution | 12,479 docs / 248,490 passages |
-| `obi-burmese` | texts | attribution | 1,121 docs / 25,238 passages |
-| `ociana` | inscriptions | research_private | 36,794 docs / 36,794 passages |
-| `ogham` | inscriptions | nc | 873 docs / 1,053 passages |
-| `open-etruscan` | inscriptions | attribution | 8,047 docs / 8,047 passages |
-| `papygreek` | texts | attribution | 558 docs / 4,554 passages |
-| `papyri-ddbdp` | papyri | attribution | 72,465 docs / 1,131,217 passages |
-| `papyri-wl` | dictionary | attribution | 38,606 entries |
-| `paramara` | texts | attribution | 114 docs / 2,373 passages |
-| `pathyris-topography` | texts | attribution | 82 docs / 374 passages |
-| `pgp-geniza` | texts | nc | 9,848 docs / 303,860 passages |
-| `pleiades` | feature module | attribution | ancient-world gazetteer behind nabu place and the findspot line |
-| `riig` | inscriptions | attribution | 495 docs / 1,357 passages / 1,599 entries |
-| `rundata` | inscriptions | odbl | 30,647 docs / 30,645 passages |
-| `runesdb` | texts | attribution | 983 docs / 1,981 passages |
-| `siddham` | texts | attribution | 427 docs / 6,334 passages |
-| `sigla` | inscriptions | nc | 787 docs / 3,097 passages |
-| `sii-clean` | texts | attribution | 18,891 docs / 318,847 passages |
-| `tir` | inscriptions | nc | 389 docs / 434 passages |
-| `tir-words` | dictionary | nc | 165 entries |
-| `tlhdig` | tablets | attribution | 25,287 docs / 433,762 passages |
-| `trismegistos` | feature module | attribution | concordance resolving Trismegistos references across corpora |
-| `trismegistos-geo` | feature module | attribution | Trismegistos ancient-world gazetteer — the tm: place lane |
-| `ucd` | feature module | open | Unicode character identity — names, categories, numeric values |
-| `usep` | texts | nc | 3,993 docs / 11,205 passages |
-| `wiktionary-obm` | dictionary | attribution | 34 entries |
-| `wiktionary-phn` | dictionary | attribution | 193 entries |
-| `wiktionary-sem-amm` | dictionary | attribution | 10 entries |
-| `wiktionary-xib` | dictionary | attribution | 45 entries |
-| `wiktionary-xls` | dictionary | attribution | 7 entries |
-| `wiktionary-xpg` | dictionary | attribution | 117 entries |
-| `wiktionary-xpu` | dictionary | attribution | 119 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `aio` | AIO | inscriptions | attribution | 4,002 docs / 67,429 passages |
+| `armepic` | ArmEpiC | inscriptions | nc | 50 docs / 374 passages |
+| `ashli` | AshLI | texts | attribution | 931 docs / 2,042 passages |
+| `calfa-inscriptions` | Corpus Inscriptionum Armenicarum Electronicum | texts | attribution | 7,348 docs / 21,304 passages |
+| `ceipom` | CEIPoM | inscriptions | attribution | 3,871 docs / 5,303 passages |
+| `ceipp-rongorongo` | CEIPP rongorongo corpus | texts | nc | 25 docs / 314 passages |
+| `damos` | DĀMOS | texts | nc | 5,890 docs / 14,421 passages |
+| `dharma-campa` | DHARMA Campā inscriptions | texts | attribution | 127 docs / 2,759 passages |
+| `dharma-deccan` | DHARMA Task Force B | texts | attribution | 1,714 docs / 28,427 passages |
+| `dharma-khmer` | DHARMA Corpus des inscriptions khmères | texts | attribution | 1,334 docs / 55,863 passages |
+| `dharma-nusantara` | DHARMA Nusantara epigraphy | texts | attribution | 308 docs / 6,252 passages |
+| `dharma-pyu` | DHARMA Corpus of Pyu Inscriptions | texts | attribution | 145 docs / 629 passages |
+| `dharma-tamil` | DHARMA Tamil-country epigraphy | texts | attribution | 1,329 docs / 19,046 passages |
+| `dio-epidoc` | DIO EpiDoc | inscriptions | attribution | 978 docs / 2,699 passages |
+| `ecg` | Epigraphic Corpus of Georgia | texts | nc | 914 docs / 2,663 passages |
+| `edb` | EDB | texts | nc | 40,760 docs / 97,861 passages |
+| `edcs` | EDCS | inscriptions | attribution | 513,781 docs / 513,781 passages |
+| `edh` | EDH | inscriptions | attribution | 81,881 docs / 406,306 passages |
+| `edr` | EDR | inscriptions | attribution | 115,590 docs / 596,064 passages |
+| `elephantine` | Elephantine | papyri & ostraca | attribution | 15,539 docs / 69,350 passages |
+| `etrulab` | EtruLab Pilot Corpus | texts | attribution | 425 docs / 721 passages |
+| `extrabiblical` | ETCBC extrabiblical | texts | nc | 13 docs / 1,800 passages |
+| `ig-cyprus` | IG XV 1,1 | inscriptions | attribution | 982 docs / 1,680 passages |
+| `iip` | Inscriptions of Israel/Palestine | inscriptions | nc | 5,499 docs / 17,823 passages |
+| `ircyr` | IRCyr2020 | texts | attribution | 5,342 docs / 15,209 passages |
+| `irt` | IRT2021 | texts | attribution | 3,285 docs / 10,465 passages |
+| `isicily` | I.Sicily | inscriptions | attribution | 6,784 docs / 18,056 passages |
+| `itant` | Corpus ItAnt | inscriptions | nc | 1,160 docs / 1,283 passages |
+| `kyprianos` | Kyprianos | texts | attribution | 1,766 docs / 13,428 passages |
+| `latinnow` | LatinNow | texts | attribution | 37,106 docs / 37,106 passages |
+| `lexlep` | Lexicon Leponticum | inscriptions | nc | 494 docs / 570 passages |
+| `lexlep-words` | Lexicon Leponticum | dictionary | nc | 831 entries |
+| `linear-a-accounting` | An accounting edition of the Linear A administrative documents | texts | attribution | 1,418 docs / 2,376 passages |
+| `memis` | MEMIS | inscriptions | attribution | 51 docs / 473 passages |
+| `meroitic-griffith` | Meroitic inscriptions in Griffith's editions | inscriptions | attribution | 396 docs / 467 passages |
+| `nabu-places` | nabu-places | feature module | attribution | place-decisions registry — which gazetteer place a source's name denotes |
+| `neopunic-jongeling` | Neo-Punic inscriptions | texts | attribution | 593 docs / 1,741 passages |
+| `nrich-geumseokmun` | 한국금석문 | texts | attribution | 12,479 docs / 248,490 passages |
+| `obi-burmese` | OBI | texts | attribution | 1,121 docs / 25,238 passages |
+| `ociana` | OCIANA | inscriptions | research_private | 36,794 docs / 36,794 passages |
+| `ogham` | OG(H)AM | inscriptions | nc | 873 docs / 1,053 passages |
+| `open-etruscan` | OpenEtruscan | inscriptions | attribution | 8,047 docs / 8,047 passages |
+| `papygreek` | PapyGreek Treebanks | texts | attribution | 558 docs / 4,554 passages |
+| `papyri-ddbdp` | Papyri.info | papyri | attribution | 72,465 docs / 1,131,217 passages |
+| `papyri-wl` | Papyri-Wörterlisten | dictionary | attribution | 38,606 entries |
+| `paramara` | Paramāra epigraphy | texts | attribution | 114 docs / 2,373 passages |
+| `pathyris-topography` | Pathyris Topography Database | texts | attribution | 82 docs / 374 passages |
+| `pgp-geniza` | Princeton Geniza Project | texts | nc | 9,848 docs / 303,860 passages |
+| `pleiades` | Pleiades | feature module | attribution | ancient-world gazetteer behind nabu place and the findspot line |
+| `riig` | RIIG | inscriptions | attribution | 495 docs / 1,357 passages / 1,599 entries |
+| `rundata` | Rundata | inscriptions | odbl | 30,647 docs / 30,645 passages |
+| `runesdb` | RuneS-DB | texts | attribution | 983 docs / 1,981 passages |
+| `siddham` | Siddham Epigraphic Archive | texts | attribution | 427 docs / 6,334 passages |
+| `sigla` | SigLA | inscriptions | nc | 787 docs / 3,097 passages |
+| `sii-clean` | South Indian Inscriptions | texts | attribution | 18,891 docs / 318,847 passages |
+| `tir` | Thesaurus Inscriptionum Raeticarum | inscriptions | nc | 389 docs / 434 passages |
+| `tir-words` | Thesaurus Inscriptionum Raeticarum | dictionary | nc | 165 entries |
+| `tlhdig` | TLHdig | tablets | attribution | 25,287 docs / 433,762 passages |
+| `trismegistos` | Trismegistos TexRelations | feature module | attribution | concordance resolving Trismegistos references across corpora |
+| `trismegistos-geo` | Trismegistos Geo | feature module | attribution | Trismegistos ancient-world gazetteer — the tm: place lane |
+| `ucd` | UCD | feature module | open | Unicode character identity — names, categories, numeric values |
+| `usep` | USEP | texts | nc | 3,993 docs / 11,205 passages |
+| `wiktionary-obm` | Wiktionary Moabite | dictionary | attribution | 34 entries |
+| `wiktionary-phn` | Wiktionary Phoenician | dictionary | attribution | 193 entries |
+| `wiktionary-sem-amm` | Wiktionary Ammonite | dictionary | attribution | 10 entries |
+| `wiktionary-xib` | Wiktionary Iberian | dictionary | attribution | 45 entries |
+| `wiktionary-xls` | Wiktionary Lusitanian | dictionary | attribution | 7 entries |
+| `wiktionary-xpg` | Wiktionary Phrygian | dictionary | attribution | 117 entries |
+| `wiktionary-xpu` | Wiktionary Punic | dictionary | attribution | 119 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lat` 770,566 · `grc` 140,214 · `xna` 36,758 · `eng` 34,002 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,754 · `xcl` 7,159 · `ett` 6,717 · `lzh` 6,284 … and 119 more (`nabu axis epigraphy` lists all).
 

@@ -34,26 +34,26 @@ nabu search WORD --axis baltic   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `agricola` | texts | research_private | 73 docs / 24,834 passages |
-| `digar-corpora` | texts | attribution | 2,877 docs / 580,254 passages |
-| `erab` | texts | research_private | 108,966 docs / 2,074,676 passages |
-| `giellalt-dicts` | dictionary | attribution | 691,865 entries |
-| `liv4ever` | texts | nc | 22 docs / 57,716 passages |
-| `senie` | texts | attribution | 183 docs / 48,995 passages |
-| `skvr` | texts | attribution | 89,014 docs / 1,416,734 passages |
-| `vakk` | texts | nc | 3,052 docs / 148,875 passages |
-| `vks` | texts | attribution | 134 docs / 73,404 passages |
-| `vnsk` | texts | attribution | 783 docs / 376,079 passages |
-| `wiktionary-et` | dictionary | attribution | 13,549 entries |
-| `wiktionary-izh` | dictionary | attribution | 9,187 entries |
-| `wiktionary-krl` | dictionary | attribution | 1,171 entries |
-| `wiktionary-lud` | dictionary | attribution | 663 entries |
-| `wiktionary-olo` | dictionary | attribution | 615 entries |
-| `wiktionary-vep` | dictionary | attribution | 2,228 entries |
-| `wiktionary-vot` | dictionary | attribution | 3,588 entries |
-| `wiktionary-vro` | dictionary | attribution | 614 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `agricola` | The Morpho-Syntactic Database of Mikael Agricola's Works | texts | research_private | 73 docs / 24,834 passages |
+| `digar-corpora` | DIGAR corpus of freely usable publications | texts | attribution | 2,877 docs / 580,254 passages |
+| `erab` | ERAB | texts | research_private | 108,966 docs / 2,074,676 passages |
+| `giellalt-dicts` | GiellaLT dictionaries | dictionary | attribution | 691,865 entries |
+| `liv4ever` | liv4ever | texts | nc | 22 docs / 57,716 passages |
+| `senie` | SENIE | texts | attribution | 183 docs / 48,995 passages |
+| `skvr` | SKVR | texts | attribution | 89,014 docs / 1,416,734 passages |
+| `vakk` | VAKK | texts | nc | 3,052 docs / 148,875 passages |
+| `vks` | VKS | texts | attribution | 134 docs / 73,404 passages |
+| `vnsk` | VNSK | texts | attribution | 783 docs / 376,079 passages |
+| `wiktionary-et` | Wiktionary Estonian | dictionary | attribution | 13,549 entries |
+| `wiktionary-izh` | Wiktionary Ingrian | dictionary | attribution | 9,187 entries |
+| `wiktionary-krl` | Wiktionary Karelian | dictionary | attribution | 1,171 entries |
+| `wiktionary-lud` | Wiktionary Ludian | dictionary | attribution | 663 entries |
+| `wiktionary-olo` | Wiktionary Livvi | dictionary | attribution | 615 entries |
+| `wiktionary-vep` | Wiktionary Veps | dictionary | attribution | 2,228 entries |
+| `wiktionary-vot` | Wiktionary Votic | dictionary | attribution | 3,588 entries |
+| `wiktionary-vro` | Wiktionary Võro | dictionary | attribution | 614 entries |
 
 Private research materials are not listed.
 

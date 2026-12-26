@@ -71,27 +71,27 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these nineteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `bartholomae` | dictionary | nc | 7,959 entries |
-| `cab-corpus` | texts | nc | 58 docs / 17,175 passages |
-| `cab-manuscripts` | texts | nc | 76 docs / 231,012 passages |
-| `cdli` | tablet catalog | attribution | 353,156 docs / 2,186,961 passages |
-| `ganjoor` | texts | attribution | 126,165 docs / 1,453,355 passages |
-| `iedc` | texts | open | 1,316 docs / 5,493 passages |
-| `openampd` | texts | nc | 149 docs / 1,303 passages |
-| `oracc` | tablets | open | 142,324 docs / 2,240,930 passages / 282,554 entries |
-| `parsipy-stems` | dictionary | open | 9,717 entries |
-| `perseus-farsilit` | texts | attribution | 2 docs / 17,637 passages |
-| `shkz` | texts | open | 3 docs / 153 passages |
-| `skjaervo-khotanese` | texts | open | 2,357 docs / 14,574 passages |
-| `wiktionary-fa` | dictionary | attribution | 20,350 entries |
-| `wiktionary-ira-pro` | dictionary | attribution | 415 entries |
-| `wiktionary-kho` | dictionary | attribution | 29 entries |
-| `wiktionary-peo` | dictionary | attribution | 587 entries |
-| `wiktionary-sog` | dictionary | attribution | 35 entries |
-| `wiktionary-xbc` | dictionary | attribution | 168 entries |
-| `wiktionary-xpr` | dictionary | attribution | 59 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `bartholomae` | Bartholomae | dictionary | nc | 7,959 entries |
+| `cab-corpus` | CAB Linguistic Corpus | texts | nc | 58 docs / 17,175 passages |
+| `cab-manuscripts` | CAB manuscript transliterations | texts | nc | 76 docs / 231,012 passages |
+| `cdli` | CDLI | tablet catalog | attribution | 353,156 docs / 2,186,961 passages |
+| `ganjoor` | Ganjoor | texts | attribution | 126,165 docs / 1,453,355 passages |
+| `iedc` | Invisible East Digital Corpus | texts | open | 1,316 docs / 5,493 passages |
+| `openampd` | OpenAMPD | texts | nc | 149 docs / 1,303 passages |
+| `oracc` | ORACC | tablets | open | 142,324 docs / 2,240,930 passages / 282,554 entries |
+| `parsipy-stems` | ParsiPy Middle Persian stem table | dictionary | open | 9,717 entries |
+| `perseus-farsilit` | Perseus Digital Library | texts | attribution | 2 docs / 17,637 passages |
+| `shkz` | ŠKZ | texts | open | 3 docs / 153 passages |
+| `skjaervo-khotanese` | Skjaervø | texts | open | 2,357 docs / 14,574 passages |
+| `wiktionary-fa` | Wiktionary Persian | dictionary | attribution | 20,350 entries |
+| `wiktionary-ira-pro` | Wiktionary Proto-Iranian | dictionary | attribution | 415 entries |
+| `wiktionary-kho` | Wiktionary Khotanese | dictionary | attribution | 29 entries |
+| `wiktionary-peo` | Wiktionary Old Persian | dictionary | attribution | 587 entries |
+| `wiktionary-sog` | Wiktionary Sogdian | dictionary | attribution | 35 entries |
+| `wiktionary-xbc` | Wiktionary Bactrian | dictionary | attribution | 168 entries |
+| `wiktionary-xpr` | Wiktionary Parthian | dictionary | attribution | 59 entries |
 
 Private research materials are not listed.
 

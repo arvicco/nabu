@@ -34,21 +34,21 @@ nabu search WORD --axis mongolic   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these thirteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `altaica-shm` | texts | attribution | 1 docs / 3,523 passages |
-| `manroto` | texts | open | not yet synchronized |
-| `mnc-wikisource` | texts | attribution | 21 docs / 1,359 passages |
-| `mongolic-pd` | texts | open | 15 docs / 7,358 passages |
-| `ptg` | dictionary | attribution | 4,276 entries |
-| `robbeetstriangulation` | dictionary | attribution | 3,173 entries |
-| `shiratori-shm` | texts | open | 1 docs / 632 passages |
-| `wiktionary-cmg` | dictionary | attribution | 57 entries |
-| `wiktionary-recon` | dictionary | attribution | 376,415 entries |
-| `wiktionary-tuw-pro` | dictionary | attribution | 326 entries |
-| `wiktionary-xgn-pro` | dictionary | attribution | 129 entries |
-| `wiktionary-xng` | dictionary | attribution | 397 entries |
-| `zkt-wikisource` | texts | attribution | 8 docs / 149 passages |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `altaica-shm` | Street's Text of the Secret History of the Mongols | texts | attribution | 1 docs / 3,523 passages |
+| `manroto` | MANROTO | texts | open | not yet synchronized |
+| `mnc-wikisource` | Multilingual Wikisource | texts | attribution | 21 docs / 1,359 passages |
+| `mongolic-pd` | PD Manchu–Mongolic–Oirat reference shelf | texts | open | 15 docs / 7,358 passages |
+| `ptg` | Pentaglot Dictionary of Buddhist Terms | dictionary | attribution | 4,276 entries |
+| `robbeetstriangulation` | Robbeets et al. 2021 Transeurasian basic-vocabulary cognate sets | dictionary | attribution | 3,173 entries |
+| `shiratori-shm` | Shiratori Kurakichi, 音訳蒙文元朝秘史 | texts | open | 1 docs / 632 passages |
+| `wiktionary-cmg` | Wiktionary Classical Mongolian | dictionary | attribution | 57 entries |
+| `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese | dictionary | attribution | 376,415 entries |
+| `wiktionary-tuw-pro` | Wiktionary Proto-Tungusic | dictionary | attribution | 326 entries |
+| `wiktionary-xgn-pro` | Wiktionary Proto-Mongolic | dictionary | attribution | 129 entries |
+| `wiktionary-xng` | Wiktionary Middle Mongol | dictionary | attribution | 397 entries |
+| `zkt-wikisource` | Multilingual Wikisource | texts | attribution | 8 docs / 149 passages |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `mnc` 3,666 · `tut` 3,173 · `cmg` 1,126 · `san` 1,070 · `lzh` 1,069 · `xng` 399 · `tuw-pro` 326 · `xgn-pro` 129 · `zkt` 8 · `rus` 7 … and 3 more (`nabu axis mongolic` lists all).
 

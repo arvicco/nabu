@@ -61,43 +61,43 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 35 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `arukh` | dictionary | attribution | 8,373 entries |
-| `bdb-aramaic` | dictionary | open | 863 entries |
-| `bdb-full` | dictionary | open | 11,015 entries |
-| `ben-yehuda` | texts | open | 6,043 docs / 171,359 passages |
-| `ben-yehuda-dictionary` | dictionary | open | 22,248 entries |
-| `bhsa` | texts | nc | 39 docs / 23,213 passages |
-| `bridging` | crosswalk module | attribution | verse crosswalk between the OSHB and BHSA Hebrew Bibles |
-| `dicta-bavli` | texts | attribution | 37 docs / 78,267 passages |
-| `dicta-library` | texts | attribution | 1,204 docs / 193,335 passages |
-| `digital-mishnah` | texts | nc | 614 docs / 37,744 passages |
-| `digital-mishnah-tosefta` | texts | research_private | 61 docs / 6,125 passages |
-| `dss` | texts | nc | 1,001 docs / 52,895 passages |
-| `dtucph-sp` | texts | nc | 5 docs / 5,841 passages |
-| `elephantine` | papyri & ostraca | attribution | 15,539 docs / 69,350 passages |
-| `etcbc-targum` | texts | nc | 47 docs / 26,077 passages |
-| `extrabiblical` | texts | nc | 13 docs / 1,800 passages |
-| `hebrew-lexicon` | dictionary | attribution | 21,144 entries |
-| `hexapla` | texts | nc | 19 docs / 16,302 passages |
-| `iip` | inscriptions | nc | 5,499 docs / 17,823 passages |
-| `jastrow` | dictionary | open | 32,512 entries |
-| `klein` | dictionary | nc | 31,111 entries |
-| `krupnik` | dictionary | open | 20,177 entries |
-| `levita-animadversions` | dictionary | open | 501 entries |
-| `mam` | texts | attribution | 39 docs / 23,211 passages |
-| `oshb` | texts | open | 39 docs / 23,213 passages |
-| `pgp-geniza` | texts | nc | 9,848 docs / 303,860 passages |
-| `sdbh` | dictionary | attribution | 7,932 entries |
-| `sefaria` | texts | open | 2,033 docs / 1,111,873 passages |
-| `sefaria-lexicons` | feature module | nc | shared download carrying Sefaria's Hebrew and Aramaic lexicons |
-| `sefer-hashorashim` | dictionary | open | 2,101 entries |
-| `stepbible-lexicons` | dictionary | attribution | 22,717 entries |
-| `stepbible-tahot` | texts | attribution | 39 docs / 23,213 passages |
-| `ud` | treebank | nc | 143 docs / 430,465 passages |
-| `wiktionary-arc` | dictionary | attribution | 2,396 entries |
-| `wiktionary-myz` | dictionary | attribution | 174 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `arukh` | Nathan of Rome, Sefer he-Arukh | dictionary | attribution | 8,373 entries |
+| `bdb-aramaic` | Brown–Driver–Briggs, the Biblical Aramaic lexicon | dictionary | open | 863 entries |
+| `bdb-full` | Brown–Driver–Briggs Hebrew and English Lexicon | dictionary | open | 11,015 entries |
+| `ben-yehuda` | Project Ben-Yehuda | texts | open | 6,043 docs / 171,359 passages |
+| `ben-yehuda-dictionary` | Ben-Yehuda, A Complete Dictionary of Ancient and Modern Hebrew | dictionary | open | 22,248 entries |
+| `bhsa` | BHSA | texts | nc | 39 docs / 23,213 passages |
+| `bridging` | ETCBC bridging | crosswalk module | attribution | verse crosswalk between the OSHB and BHSA Hebrew Bibles |
+| `dicta-bavli` | Dicta | texts | attribution | 37 docs / 78,267 passages |
+| `dicta-library` | Dicta | texts | attribution | 1,204 docs / 193,335 passages |
+| `digital-mishnah` | Digital Mishnah | texts | nc | 614 docs / 37,744 passages |
+| `digital-mishnah-tosefta` | Digital Mishnah | texts | research_private | 61 docs / 6,125 passages |
+| `dss` | DSS | texts | nc | 1,001 docs / 52,895 passages |
+| `dtucph-sp` | The CACCHT Samaritan Pentateuch | texts | nc | 5 docs / 5,841 passages |
+| `elephantine` | Elephantine | papyri & ostraca | attribution | 15,539 docs / 69,350 passages |
+| `etcbc-targum` | ETCBC Targum Corpus | texts | nc | 47 docs / 26,077 passages |
+| `extrabiblical` | ETCBC extrabiblical | texts | nc | 13 docs / 1,800 passages |
+| `hebrew-lexicon` | OSHB Hebrew Lexicon | dictionary | attribution | 21,144 entries |
+| `hexapla` | Göttingen Hexapla Database | texts | nc | 19 docs / 16,302 passages |
+| `iip` | Inscriptions of Israel/Palestine | inscriptions | nc | 5,499 docs / 17,823 passages |
+| `jastrow` | Jastrow, A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature | dictionary | open | 32,512 entries |
+| `klein` | Klein, A Comprehensive Etymological Dictionary of the Hebrew Language | dictionary | nc | 31,111 entries |
+| `krupnik` | Krupnik & Silbermann, A Dictionary of the Talmud | dictionary | open | 20,177 entries |
+| `levita-animadversions` | Elias Levita, Animadversions on Radak's Sefer HaShorashim | dictionary | open | 501 entries |
+| `mam` | Miqra according to the Masorah | texts | attribution | 39 docs / 23,211 passages |
+| `oshb` | Open Scriptures Hebrew Bible | texts | open | 39 docs / 23,213 passages |
+| `pgp-geniza` | Princeton Geniza Project | texts | nc | 9,848 docs / 303,860 passages |
+| `sdbh` | UBS Dictionary of Biblical Hebrew | dictionary | attribution | 7,932 entries |
+| `sefaria` | Sefaria | texts | open | 2,033 docs / 1,111,873 passages |
+| `sefaria-lexicons` | Sefaria lexicons | feature module | nc | shared download carrying Sefaria's Hebrew and Aramaic lexicons |
+| `sefer-hashorashim` | Radak | dictionary | open | 2,101 entries |
+| `stepbible-lexicons` | TBESH + TBESG | dictionary | attribution | 22,717 entries |
+| `stepbible-tahot` | TAHOT | texts | attribution | 39 docs / 23,213 passages |
+| `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
+| `wiktionary-arc` | Wiktionary Aramaic | dictionary | attribution | 2,396 entries |
+| `wiktionary-myz` | Wiktionary Classical Mandaic | dictionary | attribution | 174 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `heb` 118,211 · `hbo` 62,867 · `grc` 17,348 · `arc` 6,958 · `eng` 5,919 · `jrb` 4,068 · `egy` 3,050 · `ara` 1,954 · `egy-Egyd` 1,424 · `en` 1,396 … and 21 more (`nabu axis hebrew` lists all).
 

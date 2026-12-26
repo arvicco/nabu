@@ -34,15 +34,15 @@ nabu search WORD --axis pacific   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these seven answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `ceipp-rongorongo` | texts | nc | 25 docs / 314 passages |
-| `ebible-pacific` | texts | open | 100 docs / 48,762 passages |
-| `niupepa` | texts | research_private | 1,465 docs / 14,816 passages |
-| `wiktionary-map-pro` | dictionary | attribution | 363 entries |
-| `wiktionary-poz-oce-pro` | dictionary | attribution | 275 entries |
-| `wiktionary-poz-pol-pro` | dictionary | attribution | 191 entries |
-| `wiktionary-poz-pro` | dictionary | attribution | 741 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+|---|---|---|---|---|
+| `ceipp-rongorongo` | CEIPP rongorongo corpus | texts | nc | 25 docs / 314 passages |
+| `ebible-pacific` | eBible.org Pacific Bibles | texts | open | 100 docs / 48,762 passages |
+| `niupepa` | Niupepa | texts | research_private | 1,465 docs / 14,816 passages |
+| `wiktionary-map-pro` | Wiktionary Proto-Austronesian | dictionary | attribution | 363 entries |
+| `wiktionary-poz-oce-pro` | Wiktionary Proto-Oceanic | dictionary | attribution | 275 entries |
+| `wiktionary-poz-pol-pro` | Wiktionary Proto-Polynesian | dictionary | attribution | 191 entries |
+| `wiktionary-poz-pro` | Wiktionary Proto-Malayo-Polynesian | dictionary | attribution | 741 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `mri` 1,465 · `poz-pro` 741 · `map-pro` 363 · `poz-oce-pro` 275 · `poz-pol-pro` 191 · `haw` 66 · `pon` 28 · `rap` 25 · `cha` 6.
 

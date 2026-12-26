@@ -2143,13 +2143,13 @@ sources:
   first1k-greek:
     name: Open Greek and Latin — First1KGreek
     license_class: attribution
-    documents: 1158
-    documents_display: '1,158'
-    passages: 262950
-    passages_display: '262,950'
+    documents: 1160
+    documents_display: '1,160'
+    passages: 263002
+    passages_display: '263,002'
     entries: 0
     entries_display: '0'
-    holdings: 1,158 documents / 262,950 passages
+    holdings: 1,160 documents / 263,002 passages
     canonical_display: 1.6 GB
   formulae-open:
     name: 'Formulae – Litterae – Chartae: formulae-open (early medieval charters)'
@@ -4562,24 +4562,24 @@ sources:
   perseus-greek:
     name: Perseus Digital Library — canonical Greek literature
     license_class: attribution
-    documents: 1425
-    documents_display: '1,425'
-    passages: 404614
-    passages_display: '404,614'
+    documents: 1560
+    documents_display: '1,560'
+    passages: 415746
+    passages_display: '415,746'
     entries: 0
     entries_display: '0'
-    holdings: 1,425 documents / 404,614 passages
+    holdings: 1,560 documents / 415,746 passages
     canonical_display: 1005 MB
   perseus-latin:
     name: Perseus Digital Library — canonical Latin literature
     license_class: attribution
-    documents: 608
-    documents_display: '608'
-    passages: 433188
-    passages_display: '433,188'
+    documents: 614
+    documents_display: '614'
+    passages: 478766
+    passages_display: '478,766'
     entries: 0
     entries_display: '0'
-    holdings: 608 documents / 433,188 passages
+    holdings: 614 documents / 478,766 passages
     canonical_display: 314 MB
   perseus-latin-treebank:
     name: Latin Dependency Treebank 2.1 (Perseus AGLDT)
@@ -8451,11 +8451,11 @@ shelves:
     - perseus-greek
     - cllg-freed
     - dfhg
-    documents: 8267
-    documents_display: '8,267'
-    passages: 1672898
-    passages_display: '1,672,898'
-    size_display: 8,267 / 1,672,898
+    documents: 8402
+    documents_display: '8,402'
+    passages: 1684030
+    passages_display: '1,684,030'
+    size_display: 8,402 / 1,684,030
   post-classical-greek:
     sources:
     - first1k-greek
@@ -8466,11 +8466,11 @@ shelves:
     - cllg-sc
     - dbbe
     - cag-tei
-    documents: 22702
-    documents_display: '22,702'
-    passages: 998854
-    passages_display: '998,854'
-    size_display: 22,702 / 998,854
+    documents: 22704
+    documents_display: '22,704'
+    passages: 998906
+    passages_display: '998,906'
+    size_display: 22,704 / 998,906
   greek-silver:
     sources:
     - diorisis
@@ -8487,11 +8487,11 @@ shelves:
     - mqdq
     - perseus-latin-treebank
     - ennius
-    documents: 1510
-    documents_display: '1,510'
-    passages: 881734
-    passages_display: '881,734'
-    size_display: 1,510 / 881,734
+    documents: 1516
+    documents_display: '1,516'
+    passages: 927312
+    passages_display: '927,312'
+    size_display: 1,516 / 927,312
   liturgy-chant:
     sources:
     - divinum-officium
@@ -9196,5 +9196,5 @@ shelves:
     size_display: 69 / 4,789
 disk:
   canonical_display: 222 GB
-  derived_display: 286 GB
+  derived_display: 289 GB
   starter_display: 779 MB
