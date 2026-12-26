@@ -3828,7 +3828,10 @@ transcription CC BY-SA.
 1963), the standard dictionary of Shuri Okinawan, in the Institute's
 data edition of the revised ninth printing: 14,549 entries with accent
 type, part of speech, register and senses in Japanese with Okinawan
-examples. CC BY 4.0, credit NINJAL.
+examples. CC BY 4.0, credit NINJAL. **`wiktionary-ryu`** — English
+Wiktionary's Okinawan entries, some nine hundred and fifty words with
+their readings, Proto-Ryukyuan etymons and first attestations, from the
+same extraction as the other Wiktionary shelves. CC BY-SA and GFDL.
 
 **Two more Greek New Testaments.** **`rp-byzantine`** — the Byzantine
 text form as edited by Robinson and Pierpont (2018, with the 2023

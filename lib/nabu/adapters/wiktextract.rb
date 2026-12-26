@@ -94,6 +94,15 @@ module Nabu
         trk-oat trk-pro tup-gua-pro tuw-pro txb tyz udm urj-fin-pro urj-prm-pro urj-pro vep vi vot
         vro wlm xbc xcl xgn-pro xlc xlu xng xpm xpr xpu xsa xto xum ykg yrk-tun yux za zh zko
         zle-ort zlw-ocs zlw-opl zlw-osk zlw-slv
+        ain akk ang ar arc arn axm bnt-pro bo br bsk ca cel-bry-pro cel-pro chg ckt cu cy dum dv enm
+        et ett eu euq-pro fa frm fro ga gd gem-pro gez gmh gmq-osw gmw-pro gmy goh got grc gv hai
+        hit hu iir-pro ine-bsl-pro ine-pro ira-pro itc-pro itl izh jpx-pro jpx-ryu-pro ket kho kn ko
+        koi kpv krl kw la lud mdf mga mhr ml mnc mns-cen mns-nor mrj myv myz nci nio niv non oc odt
+        ofs oge ojp okm okz olo orv os osp osx ota otk oui pa peo phn pi pox poz-pro pra pro
+        qfa-yen-pro ryu sa sco se sga sh si sit-pro sjd sje sju sla-pro sma smi-pro smj smn sms sog sux
+        syc syd-pro ta te tpw trk-oat trk-pro txb tyz udm urj-fin-pro urj-prm-pro urj-pro vep vi vot
+        vro wlm xbc xcl xlc xlu xng xpm xpr xpu xsa xto xum ykg yrk-tun yux za zh zko zle-ort
+        zlw-ocs zlw-opl zlw-osk zlw-slv
       ].freeze
 
       LICENSE = "CC-BY-SA + GFDL (verbatim kaikki.org/dictionary/: \"This data is made available " \
