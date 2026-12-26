@@ -209,7 +209,24 @@ module Nabu
     module UnicodeLens
       HAN = /\A\p{Han}\z/
 
+      # One Basic Latin letter or digit: what a reader types as the start
+      # of a reading or a name, not a sign asked about. "any" leaves it to
+      # the other lenses (a miss when none answers); the unicode-name
+      # qualifier and the code point (U+0076) still give its card.
+      LATIN_START = /\A[A-Za-z0-9]\z/
+
       def self.id = "unicode"
+
+      def self.latin_start?(input) = input.to_s.match?(LATIN_START)
+
+      # The words a miss on such an input adds: the character's own card,
+      # and the +choice+ that gives it (the page's label, the command
+      # line's option).
+      def self.latin_hint(input, choice:)
+        kind = input.match?(/\d/) ? "digit" : "Latin letter"
+        "\"#{input}\" is also the #{kind} #{input}: its own Unicode card is given when the input " \
+          "is read as #{choice}."
+      end
 
       def self.serves?(qualifier) = %w[any unicode-name identity].include?(qualifier)
 
@@ -253,7 +270,7 @@ module Nabu
         if input.each_char.one?
           return true if qualifier == "unicode-name"
 
-          qualifier == "any" && !input.match?(HAN) &&
+          qualifier == "any" && !input.match?(HAN) && !latin_start?(input) &&
             !%i[cuneiform hieroglyphic].include?(Nabu::CharDispatch.lane(input))
         else
           qualifier == "unicode-name" || !ucd.name_index.exact(input).nil?

@@ -189,6 +189,28 @@ module Query
       assert_equal "unicode-name", Nabu::Query::SignLookup.qualifier("unicode")
     end
 
+    # A single Basic Latin letter or digit is what a reader types as the
+    # start of a reading or a name, not a sign asked about: "any" leaves
+    # it to the other lenses, the Unicode qualifier and the code point
+    # still give its card.
+    def test_any_leaves_a_single_latin_letter_or_digit_alone
+      assert_empty lookup.run("a").groups
+      assert_empty lookup.run("0").groups
+      assert_equal "LATIN SMALL LETTER A", one_group("a", as: "unicode-name").payload.dig("unicode", "identity", "name")
+      assert_equal "LATIN SMALL LETTER A", one_group("U+0061").payload.dig("unicode", "identity", "name")
+      assert_equal "GREEK SMALL LETTER ALPHA", one_group("α").payload.dig("unicode", "identity", "name")
+    end
+
+    def test_the_latin_hint_names_the_choice_that_gives_the_card
+      assert Nabu::Query::UnicodeLens.latin_start?("v")
+      refute Nabu::Query::UnicodeLens.latin_start?("α")
+      refute Nabu::Query::UnicodeLens.latin_start?("va")
+      hint = Nabu::Query::UnicodeLens.latin_hint("v", choice: "the choice X")
+      assert_match(/"v" is also the Latin letter v/, hint)
+      assert_match(/the choice X/, hint)
+      assert_match(/the digit 7/, Nabu::Query::UnicodeLens.latin_hint("7", choice: "X"))
+    end
+
     def test_any_reads_a_glyph_no_richer_lens_holds_and_a_code_point
       group = one_group("𐤀")
       assert_equal %w[unicode unicode-name], [group.lens, group.as]

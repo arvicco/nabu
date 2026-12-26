@@ -52,6 +52,10 @@ module Nabu
       # What the tool takes, said on a miss (the command line's own words).
       CHAR_TAKES = Query::SignCard::TAKES
 
+      # The unicode-name qualifier as the sign screen labels it, named by a
+      # miss on a single Latin letter (the screen shows the tool's words).
+      CHAR_UNICODE_CHOICE = "\"Unicode code point or name\""
+
       # The default page of a Han reading list (a reading many characters
       # share), and the largest page a caller may ask for.
       CHAR_READING_PAGE = 60
@@ -248,8 +252,10 @@ module Nabu
         end
         # No lens answered under "any": a word of a Unicode name (fehu) or
         # words several signs share are the unicode-name lens's, asked last.
-        named = sign_lookup.run(input, as: "unicode-name")
-        return json(Query::SignLookup.json_payload(named, wrap: method(:char_group_record))) if named.groups.any?
+        unless Query::UnicodeLens.latin_start?(input)
+          named = sign_lookup.run(input, as: "unicode-name")
+          return json(Query::SignLookup.json_payload(named, wrap: method(:char_group_record))) if named.groups.any?
+        end
         return note(NO_SIGN_LIST_NOTE) if resolve_sign_list.nil? && resolve_hieroglyphs.nil? && resolve_ucd.nil?
 
         json(char_envelope(sign_miss_payload(input), resolve_sign_list ? "osl" : "unikemet"))
@@ -264,6 +270,9 @@ module Nabu
         list = resolve_sign_list
         nearest = list ? sign_card_query(list).nearest(input) : []
         miss = Query::SignCard.miss_payload(input, nearest: nearest)
+        if Query::UnicodeLens.latin_start?(input) && resolve_ucd
+          return miss.merge("hint" => Query::UnicodeLens.latin_hint(input, choice: CHAR_UNICODE_CHOICE))
+        end
         return miss unless nearest.empty? && (ucd = resolve_ucd)
 
         rows = Query::UnicodeCard.new(ucd: ucd).run(input).nearest

@@ -224,6 +224,20 @@ module MCP
       assert_equal "GEORGIAN CAPITAL LETTER AN", body.fetch("matches").first.fetch("name")
     end
 
+    def test_a_single_latin_letter_is_a_plain_miss_that_offers_the_unicode_choice
+      text = char("v", ucd: UCD)
+      body = JSON.parse(text)
+      assert_nil body["unicode"], "no Unicode card under the default reading"
+      assert_equal 'No sign is held under "v".', body.fetch("note")
+      assert_match(/Latin letter v/, body.fetch("hint"))
+      assert_match(/Unicode code point or name/, body.fetch("hint"), "the page's own label for the choice")
+      ["Han reading", "Han character card", "CLI-only", "nabu_define", "nabu_char", "MCP", "contract"].each do |word|
+        refute_includes text, word
+      end
+      named = tools(ucd: UCD).call("nabu_char", { "query" => "a", "as" => "unicode-name" })
+      assert_equal "U+0061", JSON.parse(named[:content].fetch(0).fetch(:text)).dig("unicode", "identity", "codepoint")
+    end
+
     def test_a_mistyped_unicode_name_misses_with_the_nearest_unicode_names
       body = payload("PHOENICIAN LETTER ALEF", ucd: UCD)
       assert_equal 'No sign is held under "PHOENICIAN LETTER ALEF".', body.fetch("note")

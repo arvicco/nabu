@@ -901,7 +901,9 @@ module Nabu
         list = Nabu::SignList.load_default(config: config)
         nearest = list ? Nabu::Query::SignCard.new(sign_list: list).nearest(input) : []
         miss = Nabu::Query::SignCard.miss_payload(input, nearest: nearest)
-        if nearest.empty? && (ucd = Nabu::Ucd.load_default(config: config))
+        if Nabu::Query::UnicodeLens.latin_start?(input) && Nabu::Ucd.load_default(config: config)
+          miss = miss.merge("hint" => Nabu::Query::UnicodeLens.latin_hint(input, choice: "--as unicode-name"))
+        elsif nearest.empty? && (ucd = Nabu::Ucd.load_default(config: config))
           rows = Nabu::Query::UnicodeCard.new(ucd: ucd).run(input).nearest
           miss = miss.merge("nearest" => Nabu::Query::UnicodeCard.nearest_records(rows))
         end
@@ -912,6 +914,7 @@ module Nabu
           names = miss.fetch("nearest").map { |row| [row["name"], row["glyph"]].compact.join(" ") }
           say "Nearest sign names: #{names.join(' · ')}"
         end
+        say miss["hint"] if miss["hint"]
         say "#{miss.fetch('takes')} A Han reading (wen, ひと) finds its characters too."
       end
 
