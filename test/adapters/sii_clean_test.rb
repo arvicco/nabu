@@ -52,9 +52,12 @@ class SiiCleanTest < Minitest::Test
   RAW_PERSIAN = "#{PREFIX}INSSIIv41p0i0058".freeze
   RAW_TEXTLESS = "#{PREFIX}INSSIIv25p0i0241".freeze
   RAW_UND = "#{PREFIX}INSSIIv42p0i0226".freeze
+  # A clean skeleton (no edition div) over a raw conversion that still has
+  # two lines of text: the raw text stands in.
+  RAW_BEHIND_STUB = "#{PREFIX}INSSIIv05p1i0872".freeze
   CLEAN = [SAKA, AD, TELUGU, VILLAGE_FIRST, SUMMARY, AT_SHAPE, SAME,
            GRANTLESS, RANGE, BARE_TAM, DUTCH].freeze
-  RAW = [RAW_TELUGU, RAW_SAKA_ABBR, RAW_KANNADA, RAW_SAKA, RAW_PERSIAN, RAW_UND].freeze
+  RAW = [RAW_TELUGU, RAW_SAKA_ABBR, RAW_KANNADA, RAW_SAKA, RAW_PERSIAN, RAW_UND, RAW_BEHIND_STUB].freeze
   QUARANTINED = [MARATHI].freeze
   SKELETONS = [STUB, EMPTY_EDITION, RAW_TEXTLESS].freeze
   SKELETON_NOTE = "skeleton — no citable text yet (upstream placeholder)"
@@ -120,8 +123,8 @@ class SiiCleanTest < Minitest::Test
     refute_includes ids, "#{PREFIX}INSSIIv04p0i0290", "inside the clean edition's Nos. 290-293 range"
     assert_includes ids, RAW_TELUGU, "No. 294 lies outside every clean range: the raw text stands in"
     skips = adapter.discovery_skips(workdir)
-    assert_equal 6, skips.skipped_by_rule,
-                 "raw 22.252 (exact stem) + raw 4.290 (range) + one ~DHARMA_ + three skeletons"
+    assert_equal 7, skips.skipped_by_rule,
+                 "raw 22.252 (exact stem) + raw 4.290 (range) + one ~DHARMA_ + four skeletons"
     assert_equal 0, skips.unrecognized
     notes = skips.notes.join("\n")
     assert_match(/SII04: 1 raw conversion\(s\) superseded by a SII_B_clean edition/, notes)
@@ -180,20 +183,36 @@ class SiiCleanTest < Minitest::Test
     assert_includes notes, "SII22: 1 clean edition(s): #{SKELETON_NOTE}", "22.408: commentary + bibliography only"
     assert_includes notes, "SII13: 1 clean edition(s): #{SKELETON_NOTE}", "13.32: an empty edition div"
     assert_includes notes, "SII25: 1 raw conversion(s): #{SKELETON_NOTE}", "25.241: heading only"
+    assert_includes notes, "SII05: 1 clean edition(s): #{SKELETON_NOTE}", "5.872: commentary + bibliography only"
   end
 
-  def test_a_clean_skeleton_still_holds_its_inscription_slot
+  # An empty clean file holds no text, so it displaces nothing: the raw
+  # conversion of the same inscription stands in (upstream's SII 5.872 —
+  # an edition-less clean stub over a raw file with two lines of text).
+  def test_a_clean_skeleton_never_displaces_a_raw_conversion_with_text
+    ref = ref_for(RAW_BEHIND_STUB)
+    assert_equal "raw", ref.metadata["layer"]
+    document = adapter.parse(ref)
+    assert_equal "tam-Latn", document.language
+    assert_equal ["naṉce yaḷavu kol", "koṭi mutal […]"], document.passages.map(&:text)
+    notes = adapter.discovery_skips(workdir).notes.join("\n")
+    refute_match(/SII05: \d+ raw conversion\(s\) superseded/, notes, "the raw file is not superseded")
+  end
+
+  def test_a_clean_skeleton_over_a_raw_skeleton_counts_once_as_each
     Dir.mktmpdir do |dir|
       clean = File.join(dir, "SII_B_clean", "SII22")
       raw = File.join(dir, "SII_A_raw", "3out", "22")
       FileUtils.mkdir_p([clean, raw])
       FileUtils.cp(File.join(workdir, "SII_B_clean", "SII22", "DHARMA_INSSIIv22p0i0408.xml"), clean)
-      FileUtils.cp(File.join(workdir, "SII_A_raw", "3out", "22", "~DHARMA_INSSIIv22p0i0252.xml"),
+      FileUtils.cp(File.join(workdir, "SII_A_raw", "3out", "25", "~DHARMA_INSSIIv25p0i0241.xml"),
                    File.join(raw, "~DHARMA_INSSIIv22p0i0408.xml"))
 
-      assert_empty adapter.discover(dir).to_a, "the raw stand-in stays superseded behind the clean skeleton"
+      assert_empty adapter.discover(dir).to_a, "two placeholders, no text: nothing to load"
       skips = adapter.discovery_skips(dir)
-      assert_equal 2, skips.skipped_by_rule, "one skeleton + one superseded, never counted twice"
+      assert_equal 2, skips.skipped_by_rule, "one clean + one raw skeleton, never counted twice"
+      assert_equal ["SII22: 1 clean edition(s): #{SKELETON_NOTE}", "SII22: 1 raw conversion(s): #{SKELETON_NOTE}"],
+                   skips.notes
     end
   end
 

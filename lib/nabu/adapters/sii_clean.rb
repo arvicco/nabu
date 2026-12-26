@@ -38,10 +38,9 @@ module Nabu
     #   skipped by rule and censused per volume: one inscription, one
     #   document, the edition winning. 15,753 stand in for inscriptions no
     #   clean edition covers (vols 9, 10, 15, 16, 18–20 and 23–42 are raw
-    #   bar a few dozen clean editions). The 798 clean edition-less stubs were checked
-    #   against their raw counterparts: none has text there either (781
-    #   text-less, 12 "und", 5 without a raw file), so supersession loses
-    #   nothing;
+    #   bar a few dozen clean editions). Only a clean edition WITH text
+    #   supersedes: an empty clean file (a skeleton, below) displaces
+    #   nothing, and its raw counterpart stands in when it has text;
     # - SII_A_raw/1orig (3 files: the contractor's whole-corpus dumps, ~110
     #   MB) and SII_A_raw/2mastercopy (53 per-volume master copies + the
     #   split tooling): the SAME text at the corpus / volume grain that 3out
@@ -73,9 +72,17 @@ module Nabu
     # document changes. Reconciliation at 84b25f53: 4,801 + 20,554 = 25,355
     # per-inscription files = 18,903 refs + 6,452 skipped by rule (4,806
     # superseded + 1,646 skeletons); 18,903 refs → 18,495 documents + 408
-    # quarantines. A clean skeleton still holds its inscription's slot —
-    # its raw stand-in stays superseded (the stubs' raw files were
-    # censused text-less or "und" above, so nothing is lost).
+    # quarantines.
+    #
+    # An empty clean file holds no text, so it holds no slot either: the
+    # raw conversion of the same inscription is read as if no clean file
+    # existed — loaded when it has text, skipped as a raw skeleton when it
+    # has none. (Until 2026-12 a clean skeleton superseded its raw file on
+    # the claim that the stubs' raw files were all text-less; upstream's
+    # later stubs broke it — SII 5.872's clean file lost its edition while
+    # the raw file keeps two lines. Census at d80981d7: 880 clean
+    # skeletons; 870 raw files sat behind one, 856 of them skeletons too,
+    # 14 with text — 5.872 and 13 "und" cross-reference notes.)
     #
     # == Licence (the 2026-10-21 statement)
     #
@@ -402,10 +409,8 @@ module Nabu
         name.sub(/\s+(?:NEAR|ALIAS)\s+.*\z/i, "").strip
       end
 
-      # A clean SKELETON still holds its inscription's slot (coverage reads
-      # every clean file): its raw stand-in was censused text-less too
-      # (class comment), so it stays superseded rather than surfacing as a
-      # second placeholder under the same urn.
+      # Coverage reads only the clean editions with text: a clean skeleton
+      # displaces no raw conversion (class comment).
       def discover(workdir, &block)
         return enum_for(:discover, workdir) unless block
 
@@ -418,11 +423,11 @@ module Nabu
       # note: superseded raw conversions and skeletons per volume (and
       # layer), in-progress clean files and stray xml one line each.
       def discovery_skips(workdir)
-        held = coverage(clean_paths(workdir))
-        superseded = raw_paths(workdir).select { |path| superseded?(path, held) }
-        skeletons = live_paths(workdir, held).flat_map do |layer, paths|
-          paths.select { |path| skeleton?(path) }.map { |path| [layer, path] }
-        end
+        clean_text, clean_skeletons = clean_paths(workdir).partition { |path| !skeleton?(path) }
+        held = coverage(clean_text)
+        superseded, standing = raw_paths(workdir).partition { |path| superseded?(path, held) }
+        skeletons = clean_skeletons.map { |path| ["edition", path] } +
+                    standing.select { |path| skeleton?(path) }.map { |path| ["raw", path] }
         strays = clean_xml(workdir).reject { |path| prefixed?(path, FILE_PREFIX) } +
                  raw_xml(workdir).reject { |path| prefixed?(path, RAW_PREFIX) }
         notes = superseded.group_by { |path| volume_of(path) }.sort.map do |volume, paths|
@@ -459,18 +464,14 @@ module Nabu
 
       def sparse_paths = SPARSE
 
-      # The documents discover yields, per layer: every clean edition and
-      # each unsuperseded raw conversion, upstream's skeletons left out.
+      # The documents discover yields, per layer: every clean edition with
+      # text and each raw conversion no such edition covers, upstream's
+      # skeletons left out.
       def layers(workdir)
-        held = coverage(clean_paths(workdir))
-        live_paths(workdir, held).to_h { |layer, paths| [layer, paths.reject { |path| skeleton?(path) }] }
-      end
-
-      # The candidate files before the skeleton rule — the "edition" /
-      # "raw" pair both discover and the skip census read.
-      def live_paths(workdir, held)
-        [["edition", clean_paths(workdir)],
-         ["raw", raw_paths(workdir).reject { |path| superseded?(path, held) }]]
+        clean = clean_paths(workdir).reject { |path| skeleton?(path) }
+        held = coverage(clean)
+        raw = raw_paths(workdir).reject { |path| superseded?(path, held) || skeleton?(path) }
+        { "edition" => clean, "raw" => raw }
       end
 
       # The dharma-epidoc family's placeholder grain (DharmaEpidocParser,
