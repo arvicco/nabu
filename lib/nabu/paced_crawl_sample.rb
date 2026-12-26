@@ -37,8 +37,12 @@ module Nabu
       Result = Data.define(:every, :listed, :asked, :served, :parsed, :stops, :ended, :unlisted) do
         def initialize(unlisted: 0, **rest) = super
 
+        # Nothing was listed because the list is not held: the sample read
+        # nothing, so it is no clean sample (the standalone call refuses it).
+        def read_nothing? = unlisted.positive? && listed.zero? && stops.empty?
+
         def line
-          return not_listed if unlisted.positive? && listed.zero? && stops.empty?
+          return not_listed if read_nothing?
 
           head = "every #{ordinal(every)} of #{listed} listed not yet held: #{asked} asked, #{served} served, " \
                  "#{parsed} parsed"
