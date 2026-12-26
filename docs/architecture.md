@@ -4265,7 +4265,12 @@ migrations above are their first riders):
   each stop on one line (an id not served, a lane verdict, a ParseError);
   a refusal ends it. A served body stays held. A list not yet held is
   fetched first through the crawl-list hook, as a crawl start fetches it,
-  and that request's body is parsed with the rest. A loop crawl start priced
+  and that request's body is parsed with the rest. Parsing is the
+  adapter's full `parse` — passages built, URNs minted — never a line
+  reader; where one document gathers many listed items (a manuscript of
+  pages), discover yields only complete documents, so the adapter's
+  `sample_refs(workdir, fresh)` names the documents the fresh files belong
+  to, complete or not, and those are built. A loop crawl start priced
   over the ask line takes it before it files the request, and the line
   rides the card (`sample`, rendered `Sample before the read`);
   `rake "trickle:sample[SLUG]"` takes it alone.
