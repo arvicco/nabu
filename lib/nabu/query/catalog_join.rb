@@ -163,6 +163,7 @@ module Nabu
                   .join(:sources, id: Sequel[:documents][:source_id])
                   .where(Sequel[:passages][:withdrawn] => false,
                          Sequel[:documents][:withdrawn] => false)
+                  .exclude(succeeded_retired_passage)
         dataset = dataset.where(Sequel[:sources][:slug] => source) if source
         dataset = dataset.where(Sequel[:sources][:slug] => sources) if sources && !sources.empty?
         dataset = dataset.where(Sequel[:passages][:language] => Nabu::Query::LanguageAliases.variants(lang)) if lang
@@ -181,6 +182,59 @@ module Nabu
                                                             .select(:passage_id))
         end
         dataset
+      end
+
+      # == A retired edition answers through its successor
+      #
+      # When upstream renames an edition (Cicero's speeches: perseus-lat1
+      # retired for perseus-lat2) or merges per-book works into one (Livy:
+      # phi0914.phi00131 into phi0914.phi001), the attic keeps the old file
+      # and the library loads it beside its successor, so one sentence
+      # answered twice. A passage of a retired CTS edition leaves the
+      # visible set when a live passage of the same source and language
+      # stands at the same citation in a live, unretired edition of the
+      # same work — the retired urn's work id equal to the successor's, or
+      # the successor's followed by the citation's own first unit (the
+      # merged book: phi001 + 31 at 31.1.1). The retired passage stays
+      # readable by its urn (show reads the catalog directly), and a
+      # citation no successor holds stays in search. Read from the catalog
+      # at query time: no index rebuild. Urns outside urn:cts: carry no
+      # work.edition shape and are never hidden by this rule.
+      def succeeded_retired_passage
+        retired = Sequel[:documents]
+        later = Sequel[:successor]
+        held = Sequel[:successor_passage]
+        suffix = Sequel.function(:substr, Sequel[:passages][:urn], Sequel.function(:length, retired[:urn]) + 1)
+        successors = @catalog.from(Sequel[:documents].as(:successor))
+                             .join(Sequel[:passages].as(:successor_passage),
+                                   # unindexable on purpose, as the language below: the
+                                   # successor's passage is found by its urn
+                                   Sequel.function(:coalesce, held[:document_id], 0) => later[:id])
+                             .where(later[:source_id] => retired[:source_id], later[:withdrawn] => false,
+                                    later[:retired_upstream] => false, held[:withdrawn] => false,
+                                    # unindexable on purpose: the successor's passage is
+                                    # found by its urn, never by the language index
+                                    Sequel.function(:coalesce, held[:language], "") =>
+                                      Sequel[:passages][:language])
+                             .exclude(later[:id] => retired[:id])
+                             .where(held[:urn] => Sequel.join([later[:urn], suffix]))
+                             .where(same_work(retired[:urn], later[:urn], suffix))
+        Sequel.&({ retired[:retired_upstream] => true }, Sequel.like(retired[:urn], "urn:cts:%"),
+                 successors.select(1).exists)
+      end
+
+      # +old+ (an edition urn) belongs to the work of +urn+ (an edition
+      # urn): its work id is that work's, or that work's followed by the
+      # first unit of +suffix+ (":31.1.1" → "31").
+      def same_work(old, urn, suffix)
+        work = Sequel.function(:rtrim, Sequel.function(:rtrim, urn, Sequel.function(:replace, urn, ".", "")), ".")
+        rest = Sequel.function(:substr, old, Sequel.function(:length, work) + 1)
+        citation = Sequel.function(:substr, suffix, 2)
+        unit = Sequel.function(:substr, citation, 1,
+                               Sequel.function(:instr, Sequel.join([citation, "."]), ".") - 1)
+        Sequel.&({ Sequel.function(:substr, old, 1, Sequel.function(:length, work)) => work },
+                 Sequel.|(Sequel.like(rest, ".%"),
+                          Sequel.like(rest, Sequel.join([unit, ".%"]))))
       end
 
       # The documents ⋈ sources half of #visible_passages: the document
