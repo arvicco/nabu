@@ -49,6 +49,12 @@ module Nabu
     # precedent, not the edh text-stub skip. The crawl reconciles held +
     # ledgered against the index's 1,965.
     #
+    # Reconciled 2026-12-26 after the full read: the index advertises
+    # "1965 results"; 1,965 pages held, 1,965 documents, 0 skipped by
+    # rule, 0 unserved. 1,806 carry text (49,462 stanza passages); 159 are
+    # catalogue records — 158 pages whose text block reads "N" and one
+    # (1708) that only points to an edition (Hoyne 2017).
+    #
     # == Licence (read 2026-12-26)
     #
     # None stated. The about page, verbatim: "In the case of poems that
