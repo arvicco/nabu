@@ -1,0 +1,68 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml.
+#
+# API-ENVELOPE PROVENANCE. Retrieved 2026-12-26 from https://tir.univie.ac.at/api.php in the
+# fetcher's own batch shape (prop=revisions&rvprop=content|ids|timestamp&rvslots=main); each
+# page file is the Nabu::WikiFetch per-page envelope with the API's wikitext byte-verbatim
+# inside; each map file is the member list TRIMMED to the checked-in pages (rows verbatim).
+# A raw re-GET returns upstream's CURRENT revid — a living wiki — so every entry is
+# refetchable: false.
+source: tir-words
+adapter_test:
+files:
+  - path: map/Morpheme.json
+    refetchable: false
+    provenance: api-envelope
+    reason: WikiFetch envelope around the api.php revisions response; upstream serves current revids, not this snapshot
+    upstream: https://tir.univie.ac.at/api.php
+    copied: 2026-12-26
+    whole: false
+    trim: member list reduced to the checked-in pages; rows byte-verbatim
+  - path: map/Word.json
+    refetchable: false
+    provenance: api-envelope
+    reason: WikiFetch envelope around the api.php revisions response; upstream serves current revids, not this snapshot
+    upstream: https://tir.univie.ac.at/api.php
+    copied: 2026-12-26
+    whole: false
+    trim: member list reduced to the checked-in pages; rows byte-verbatim
+  - path: pages/Morpheme/-ke.json
+    refetchable: false
+    provenance: api-envelope
+    reason: WikiFetch envelope around the api.php revisions response; upstream serves current revids, not this snapshot
+    upstream: https://tir.univie.ac.at/api.php
+    copied: 2026-12-26
+    whole: false
+    trim: envelope our shape; wikitext byte-verbatim from slots.main
+  - path: pages/Word/%29le.json
+    refetchable: false
+    provenance: api-envelope
+    reason: WikiFetch envelope around the api.php revisions response; upstream serves current revids, not this snapshot
+    upstream: https://tir.univie.ac.at/api.php
+    copied: 2026-12-26
+    whole: false
+    trim: envelope our shape; wikitext byte-verbatim from slots.main
+  - path: pages/Word/%CF%86elna.json
+    refetchable: false
+    provenance: api-envelope
+    reason: WikiFetch envelope around the api.php revisions response; upstream serves current revids, not this snapshot
+    upstream: https://tir.univie.ac.at/api.php
+    copied: 2026-12-26
+    whole: false
+    trim: envelope our shape; wikitext byte-verbatim from slots.main
+  - path: pages/Word/esimnesi.json
+    refetchable: false
+    provenance: api-envelope
+    reason: WikiFetch envelope around the api.php revisions response; upstream serves current revids, not this snapshot
+    upstream: https://tir.univie.ac.at/api.php
+    copied: 2026-12-26
+    whole: false
+    trim: envelope our shape; wikitext byte-verbatim from slots.main
+  - path: pages/Word/unknown.json
+    refetchable: false
+    provenance: api-envelope
+    reason: WikiFetch envelope around the api.php revisions response; upstream serves current revids, not this snapshot
+    upstream: https://tir.univie.ac.at/api.php
+    copied: 2026-12-26
+    whole: false
+    trim: envelope our shape; wikitext byte-verbatim from slots.main (the rejected-grain specimen)
