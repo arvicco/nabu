@@ -3,6 +3,8 @@
 require "json"
 require "uri"
 require "yaml"
+require "time"
+require_relative "shell"
 
 module Nabu
   # A document's own address upstream — the page where the source shows
@@ -62,7 +64,14 @@ module Nabu
     # BLOB_FORMS, and the document's stored +canonical_path+ under
     # canonical/<slug>/ where that tree is the repository's checkout (its
     # .git is there). nil whenever any of it is missing.
-    def self.git_blob(slug:, canonical_path:, pins:)
+    #
+    # A document the pin no longer holds — its file kept in the attic
+    # (.attic/<path>, upstream deleted it) or the document withdrawn
+    # (+withdrawn_at+, upstream changed or dropped it) — answers its file
+    # at the last commit that held it instead (#held_commit), or nil when
+    # the local history shows none: never the pin, where the file is gone
+    # or holds other text.
+    def self.git_blob(slug:, canonical_path:, pins:, withdrawn_at: nil)
       return nil unless pins.size == 1 && canonical_path
 
       pin = pins.first
@@ -71,10 +80,49 @@ module Nabu
       return nil unless form && pin.sha.to_s.match?(COMMIT)
 
       relative = relative_path(slug, canonical_path) or return nil
-      format(form, repo: repo, sha: pin.sha,
-                   path: relative.split("/").map { |part| URI.encode_www_form_component(part).gsub("+", "%20") }
+      upstream = relative.delete_prefix(ATTIC)
+      sha = pin.sha
+      if upstream != relative || withdrawn_at
+        root = canonical_path.delete_suffix(relative).delete_suffix("/")
+        sha = held_commit(root, upstream, before: withdrawn_at) or return nil
+      end
+      format(form, repo: repo, sha: sha,
+                   path: upstream.split("/").map { |part| URI.encode_www_form_component(part).gsub("+", "%20") }
                                  .join("/"))
     end
+
+    ATTIC = ".attic/"
+
+    # The last commit in +root+'s history that held +path+ as the document
+    # knew it: the last commit touching the path (before +before+, when
+    # the document was withdrawn) deleted or rewrote it, so its parent
+    # holds the earlier file; a commit that added it holds it itself. nil
+    # when neither holds the file (or git cannot say — a shallow clone's
+    # edge).
+    def self.held_commit(root, path, before:)
+      args = ["git", "-C", root, "log", "-1", "--format=%H"]
+      args << "--before=#{before.is_a?(Time) ? before.iso8601 : before}" if before
+      change = Shell.run(*args, "HEAD", "--", path).strip
+      return nil unless change.match?(COMMIT)
+
+      ["#{change}^", change].each do |rev|
+        sha = Shell.run("git", "-C", root, "rev-parse", "--verify", "--quiet", "#{rev}^{commit}").strip
+        return sha if holds?(root, sha, path)
+      rescue Shell::Error
+        next
+      end
+      nil
+    rescue Shell::Error
+      nil
+    end
+
+    def self.holds?(root, sha, path)
+      Shell.run("git", "-C", root, "cat-file", "-e", "#{sha}:#{path}")
+      true
+    rescue Shell::Error
+      false
+    end
+    private_class_method :held_commit, :holds?
 
     # +canonical_path+ relative to its canonical/<slug>/ checkout, or nil
     # when it lies outside one or that tree carries no .git.

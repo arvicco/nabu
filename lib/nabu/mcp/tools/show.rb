@@ -204,10 +204,12 @@ module Nabu
 
       # The document's own address upstream: the page the source's registry
       # line names, else — for a git checkout — its file at the pinned
-      # commit (Nabu::DocumentAddresses.git_blob); nil when neither is held.
+      # commit, or at the last commit that held it when the pin no longer
+      # does (Nabu::DocumentAddresses.git_blob); nil when neither is held.
       def record_address(result, pins)
         result.document_url ||
-          DocumentAddresses.git_blob(slug: result.source_slug, canonical_path: result.canonical_path, pins: pins)
+          DocumentAddresses.git_blob(slug: result.source_slug, canonical_path: result.canonical_path, pins: pins,
+                                     withdrawn_at: result.document_withdrawn_at)
       end
 
       # {citation:} — the text `nabu cite` prints for a passage or a

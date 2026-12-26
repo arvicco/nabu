@@ -175,6 +175,63 @@ module MCP
       end
     end
 
+    # A document the pin no longer holds — withdrawn after upstream
+    # rewrote its file, or kept from the attic after upstream deleted it —
+    # answers its file at the last commit that held it, never the pin.
+    def test_a_document_the_pin_no_longer_holds_answers_the_last_commit_that_held_it
+      Dir.mktmpdir do |canonical|
+        root = File.join(canonical, "perseus-latin")
+        rewritten = "data/phi0474/phi036/phi0474.phi036.perseus-lat1.xml"
+        deleted = "data/phi0914/phi00131/phi0914.phi00131.perseus-lat1.xml"
+        held = git_history(root, { rewritten => "old", deleted => "liber" }, { rewritten => "new", deleted => nil })
+        FileUtils.mkdir_p(File.join(root, ".attic", File.dirname(deleted)))
+        File.write(File.join(root, ".attic", deleted), "liber")
+        repo = "https://github.com/PerseusDL/canonical-latinLit"
+        latin = Nabu::Store::Source.create(slug: "perseus-latin", name: "Perseus", adapter_class: "TestAdapter",
+                                           license_class: "attribution", enabled: true, upstream_url: repo)
+        @ledger[:pins].insert(source_slug: "perseus-latin", repo_url: repo, last_sync_sha: held.last)
+        withdrawn = latin_document(latin, "urn:cts:latinLit:phi0474.phi036.perseus-lat1", File.join(root, rewritten),
+                                   withdrawn: true, withdrawn_at: Time.now + 60)
+        retired = latin_document(latin, "urn:cts:latinLit:phi0914.phi00131.perseus-lat1",
+                                 File.join(root, ".attic", deleted), retired_upstream: true)
+
+        assert_equal "#{repo}/blob/#{held.first}/#{rewritten}",
+                     call("nabu_show", { "urn" => withdrawn.urn }).fetch("document_url")
+        assert_equal "#{repo}/blob/#{held.first}/#{rewritten}",
+                     call("nabu_show", { "urn" => "#{withdrawn.urn}:1.1" }).fetch("document_url")
+        assert_equal "#{repo}/blob/#{held.first}/#{deleted}",
+                     call("nabu_show", { "urn" => "#{retired.urn}:1.1" }).fetch("document_url")
+      end
+    end
+
+    def latin_document(source, urn, path, **flags)
+      document = Nabu::Store::Document.create(source_id: source.id, urn: urn, title: "t", language: "lat",
+                                              content_sha256: "x", revision: 1, canonical_path: path, **flags)
+      Nabu::Store::Passage.create(document_id: document.id, urn: "#{urn}:1.1", sequence: 0, language: "lat",
+                                  text: "verba", text_normalized: "verba", annotations_json: "{}",
+                                  content_sha_raw: "x", revision: 1)
+      document
+    end
+
+    # A git repository at +root+ with one commit per step (path => text,
+    # nil deletes); the commit ids in order.
+    def git_history(root, *steps)
+      FileUtils.mkdir_p(root)
+      git = ->(*args) { Nabu::Shell.run("git", "-C", root, "-c", "user.email=t@t", "-c", "user.name=t", *args).strip }
+      git.call("init", "-q")
+      steps.map do |step|
+        step.each do |path, text|
+          next git.call("rm", "-q", path) if text.nil?
+
+          FileUtils.mkdir_p(File.dirname(File.join(root, path)))
+          File.write(File.join(root, path), text)
+          git.call("add", path)
+        end
+        git.call("commit", "-q", "-m", "step")
+        git.call("rev-parse", "HEAD")
+      end
+    end
+
     # -- (c) a date on each search hit -------------------------------------------------
 
     def test_search_hits_carry_their_documents_date_when_one_is_held

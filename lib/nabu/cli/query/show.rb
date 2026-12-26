@@ -408,8 +408,9 @@ module Nabu
         say "  upstream: #{@show_upstream}" if @show_upstream
         address = result.respond_to?(:document_url) ? result.document_url : nil
         if address.nil? && @show_pins && result.respond_to?(:canonical_path)
+          withdrawn_at = result.respond_to?(:document_withdrawn_at) ? result.document_withdrawn_at : nil
           address = Nabu::DocumentAddresses.git_blob(slug: result.source_slug, canonical_path: result.canonical_path,
-                                                     pins: @show_pins)
+                                                     pins: @show_pins, withdrawn_at: withdrawn_at)
         end
         say "  address: #{address}" if address
       end
