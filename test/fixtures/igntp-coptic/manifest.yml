@@ -1,0 +1,35 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The John file was cut from record 1042's zip, the record serving no file
+# one by one (url: the zip); the Pauline files are the records' own single
+# files. Some trims are whole: false, so the sentinel checks url liveness
+# only for those.
+source: igntp-coptic
+adapter_test: null
+retrieved: 2026-12-26
+files:
+  - path: john/04_sa452.xml
+    url: https://edata.bham.ac.uk/1042/1/sahidic-john-transcriptions.zip
+    whole: false
+    trim: none (the zip member sahidic-john-transcriptions/04_sa452.xml, byte-identical; the url is the zip)
+  - path: gal/NT_COP_ly3_Gal.xml
+    url: https://edata.bham.ac.uk/1271/55/NT_COP_ly3_Gal.xml
+    whole: true
+    trim: none
+  - path: eph/NT_COP_sa16L_Eph.xml
+    url: https://edata.bham.ac.uk/1272/34/NT_COP_sa16L_Eph.xml
+    whole: true
+    trim: none
+  - path: eph/NT_COP_sa507_Eph.xml
+    url: https://edata.bham.ac.uk/1272/20/NT_COP_sa507_Eph.xml
+    whole: false
+    trim: the abs Eph.2.15, Eph.2.16 kept; their opening pb/cb restored
+  - path: paul/ly3.xml
+    url: https://edata.bham.ac.uk/1273/14/ly3.xml
+    whole: true
+    trim: none
+  - path: paul/sa507.xml
+    url: https://edata.bham.ac.uk/1273/1/sa507.xml
+    whole: false
+    trim: the abs Eph.2.15, Eph.2.16, Phil.3.4, Phil.3.5 kept; their opening pb/cb restored

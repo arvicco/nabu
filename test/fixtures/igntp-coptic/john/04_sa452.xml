@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TEI>
+
+<?xml-stylesheet type="text/xsl" href="coptic.xsl"?><?xml-model href="../../schemas/TEI-NTMSS.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?><TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="sa452">
+<teiHeader>
+<fileDesc>
+
+<titleStmt>
+<title>A Transcription of a Sahidic manuscript of John (sa452)</title>
+<title type="document" key="620452" n="sa452">sa452</title>
+<title type="collection" level="s" xml:lang="en">The New Testament</title>
+<title type="work" level="m" xml:lang="en" n="04">The Gospel according to John</title>
+<title type="short" level="m" xml:lang="en" n="04">john</title>
+<respStmt><resp>Transcribed by</resp><name>Dr. Hans Förster</name>
+</respStmt><respStmt><resp>Proofread by</resp><name>Matthias Schulz</name>
+</respStmt>
+
+<sponsor><name type="org">the International Greek New Testament Project</name></sponsor> 
+</titleStmt>
+
+<editionStmt>
+<edition n="1.0">Version 1.0, created <date>13.12.2023</date></edition>
+</editionStmt>
+
+<publicationStmt>
+<publisher>
+ <name type="org">The Institute for Textual Scholarship and Electronic Editing</name> 
+<name type="org">University of Birmingham</name></publisher>
+<date>13.12.2023</date>
+<availability><p>Licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0): available for re-use provided attribution is made to the original creators  and an indication is given of any changes made. See further <ptr target="https://creativecommons.org/licenses/by/4.0/"/>.</p></availability></publicationStmt>
+
+<sourceDesc>
+<msDesc>
+ <msIdentifier>
+ <altIdentifier type="smr"><idno>sa452</idno></altIdentifier>
+ <altIdentifier type="NTVMR"><idno>620452</idno></altIdentifier>
+ </msIdentifier>
+</msDesc>
+<listWit><witness xml:id="firsthand"/><witness xml:id="corr"/><witness xml:id="corr1"/></listWit>
+</sourceDesc>
+</fileDesc>
+
+<encodingDesc n="1.6">
+<projectDesc><p>This transcription was made by Dr. Hans Förster and colleagues towards the Editio Critica Maior of John between 2010 and 2015.</p></projectDesc>
+<editorialDecl><p>The initial transcription file was a plain text file for use with COLLATE, later converted to XML.</p>
+
+<p>The plain text file was converted to XML by Hugh Houghton and Catherine Smith using the project's Python conversion scripts in 2023.</p>
+<p>The XML specifications used are version 1.6 of the IGNTP Guidelines available at <ptr target="http://epapers.bham.ac.uk/4301/"/></p></editorialDecl>
+<variantEncoding method="parallel-segmentation" location="internal"/>
+</encodingDesc>
+             </teiHeader><text xml:lang="cop"><body><note type="editorial">The leaf contains only the first words of each Gospel and has been used as amulet.</note>
+<pb n="P1r-sa452" type="folio"/>
+<cb n="P1rC1-sa452"/>
+<lb/><note type="editorial">Matthew</note>
+<lb/>
+<lb/>
+<lb/>
+<lb/><note type="editorial">Mark</note>
+<lb/>
+<lb/><note type="editorial">Luke</note>
+<lb/>
+<lb/>
+<lb/>
+<lb/><div n="John" type="book"><div n="John.1" type="chapter"><ab n="John.1.1"><w>ⲡⲉⲩⲁⲅⲅⲉⲗⲓⲟⲛ</w><w>ⲉⲕⲁⲧⲁ</w><w>ⲓ᷍ⲱ</w>
+<lb/><w>ϩⲛ</w><w>ⲧⲉϩⲟⲩⲓⲧⲉ</w><w>ⲛⲉⲃϣ
+<lb break="no"/>ⲟⲟⲡ</w><w>ⲉϭⲓ</w><w>ⲡϣⲁϫⲉ</w><w>ⲁⲩⲱ</w><w>ⲡ
+<lb break="no"/>ϣⲁϫⲉ</w><w>ⲛⲉⲃϣⲟⲟⲡ</w><w>ⲉⲛⲛⲁϩⲣ
+<lb break="no"/>ⲙ</w><w>ⲡⲛⲟⲩⲧⲉ</w><w>--</w>
+<lb/><note type="editorial">Magical characters: ⲙ ⲅ ⲙ̣?.</note></ab></div></div></body></text>
+             </TEI>

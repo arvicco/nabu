@@ -216,6 +216,18 @@ class NtvmrTeiParserTest < Minitest::Test
                  PARSER.parse(File.read(claromontanus), label: "VL75").header.alt_identifiers)
   end
 
+  # The Coptic Pauline files (eData 1271): the statement links the by-sa
+  # deed inside a CDATA snippet; the copyright snippet breaks its line.
+  def test_a_cc_by_sa_deed_link_is_the_statement
+    path = File.expand_path("../fixtures/igntp-coptic/gal/NT_COP_ly3_Gal.xml", __dir__)
+    header = PARSER.parse(File.read(path), label: "ly3").header
+    assert_equal "This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License",
+                 header.license_statement
+    assert_equal "https://creativecommons.org/licenses/by-sa/4.0/", header.license_url
+    refute header.noncommercial
+    assert header.copyright.start_with?("(C) 2025 Akademie der Wissenschaften zu Göttingen Digitale")
+  end
+
   def test_the_book_table_is_the_na_order_with_the_hub_tokens
     assert_equal 27, PARSER::BOOKS.size
     assert_equal %w[Phlm phlm PHILEM], PARSER::BOOKS.fetch(18)

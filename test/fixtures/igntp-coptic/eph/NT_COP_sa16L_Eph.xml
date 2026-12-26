@@ -1,0 +1,289 @@
+<?xml-model href="TEI-NTMSS.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?><TEI xmlns="http://www.tei-c.org/ns/1.0">
+<teiHeader>
+<fileDesc>
+<titleStmt>
+<title type="document" n="sa16L">sa 16L</title>
+</titleStmt>
+<publicationStmt>
+<publisher>
+<name type="org">The Institut für neutestamentliche Textforschung</name>
+</publisher>
+<availability>
+<p>
+<![CDATA[ (C) 2025 Akademie der Wissenschaften zu Göttingen<br/>Digitale Gesamtedition und Übersetzung des koptisch-sahidischen Alten Testaments ]]>
+</p>
+<p>
+<![CDATA[ This work is licensed under a <a rel="license" target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License<br/><span style="float:right;"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" /></span></a> ]]>
+</p>
+<p>
+<![CDATA[ Transcribers: Lina Elhage-Mensching (Sahidic & Arabic); Revisors: Diliana Atanassova (Sahidic); Collaborators: Suzana Hodak (Sahidic)<br/> (C) 2022 DFG Coptic Holy Week Lectionary Project ]]>
+</p>
+</availability>
+</publicationStmt>
+<sourceDesc>
+<msDesc>
+<msIdentifier>
+<country>Vatican City</country>
+<settlement>Vatican City</settlement>
+<repository>Biblioteca Apostolica Vaticana</repository>
+<idno>Borg. copt. 109, cass. XXIII, fasc. 99</idno>
+</msIdentifier>
+</msDesc>
+</sourceDesc>
+</fileDesc>
+<encodingDesc n="1.6">
+<projectDesc><p>This transcription was made by Samuel Moawad and Julien Delhez as part of the AHRC-DFG GALaCSy project in 2022-2024.</p></projectDesc>
+<editorialDecl><p>This transcription was created using the Workspace for Collaborative Editing Online transcription editor in the CoptOT manuscript room <ptr target="https://coptot.manuscriptroom.com/"/>. Two independent initial transcriptions were reconciled to produce this final version. The file was downloaded from the CoptOT manuscript room on 23rd January 2025 and manually adjusted for the creation of a synopsis, based on the XML specifications in version 1.6 of the IGNTP Guidelines available at <ptr target="http://epapers.bham.ac.uk/1892/"/></p></editorialDecl> 
+<variantEncoding method="parallel-segmentation"  location="internal"/>
+</encodingDesc>
+<profileDesc>
+<langUsage>
+<language ident="sa-arb"/>
+</langUsage>
+<handNotes>
+<handNote>
+<listWit>
+<witness xml:id="firsthand"/>
+</listWit>
+</handNote>
+</handNotes>
+</profileDesc>
+</teiHeader>
+<text xml:lang="cop">
+<body>
+<pb n="70v" type="folio"/>
+<cb n="1"/>
+<div type="book" n="Eph">
+<div type="chapter" n="Eph.2">
+<ab n="Eph.2.13">
+<w>
+<hi rend="cap" height="2">ⲧ</hi>
+ⲉⲛⲟⲩ
+</w>
+<w>ⲇⲉ</w>
+<w>ⲧⲉⲧ︤ⲛ︥ϩ︤ⲙ︥</w>
+<w>
+ⲡⲉ
+<abbr type="nomSac">ⲭ︤ⲥ︥</abbr>
+</w>
+<lb/>
+<w>
+<abbr type="nomSac">ⲓ︤ⲥ︥</abbr>
+</w>
+<pc>·</pc>
+<space unit="char" extent="2"/>
+<w>ⲛ̄ⲧⲱⲧ︤ⲛ︥</w>
+<w>
+ⲙ̄ⲡⲉⲓ̈ⲟⲩⲟ̇
+<lb break="no"/>
+ⲉⲓ̇ϣ
+</w>
+<w>ⲛⲉⲧ︤ⲙ︥ⲡⲟⲩⲉ</w>
+<pc>·</pc>
+<w>
+ⲁ̇ⲧⲉⲧ︤ⲛ︥
+<lb break="no"/>
+ϣⲱⲡⲉ
+</w>
+<w>ⲉ̇ⲧⲉⲧ︤ⲛ︥ϩⲏⲛ</w>
+<w>ⲉ̇ϩⲟⲩⲛ</w>
+<lb/>
+<w>ϩ︤ⲙ︥</w>
+<w>ⲡⲉⲥⲛⲟϥ</w>
+<w>
+ⲙ̄ⲡⲉ
+<abbr type="nomSac">ⲭ︤ⲥ︥</abbr>
+</w>
+<w>
+<abbr type="nomSac">ⲓ︤ⲥ︥</abbr>
+</w>
+<pc>·</pc>
+</ab>
+<ab n="Eph.2.14">
+<w>
+ⲛ̄
+<lb break="no"/>
+ⲧⲟϥ
+</w>
+<w>ⲅⲁⲣ</w>
+<w>ⲡⲉ</w>
+<w>ⲧ︤ⲛ︥ⲉⲓ̈ⲣⲏⲛⲏ</w>
+<pc>·</pc>
+<w>
+ⲡⲉⲛ
+<lb break="no"/>
+ⲧⲁϥⲣ̄ⲡⲉⲥⲛⲁⲩ
+</w>
+<w>ⲛ̄ⲟⲩⲁ̇</w>
+<pc>·</pc>
+<w>
+ⲉ̇ⲁϥ
+<lb break="no"/>
+ⲃⲱⲗ
+</w>
+<w>ⲉ̇ⲃⲟⲗ</w>
+<w>ⲛ̄ⲧϫⲉ</w>
+<w>ⲛ̄ⲧⲙⲏⲧⲉ</w>
+<lb/>
+<w>ⲙ̄ⲡϫⲟⲗϫ︤ⲗ︥</w>
+<pc>·</pc>
+<w>
+ⲛ̄ⲧⲙ︤ⲛ︦ⲧ︥ϫⲁ
+<lb break="no"/>
+ϫⲉ
+</w>
+<w>ϩ︤ⲛ︥</w>
+<w>ⲧⲉϥⲥⲁⲣ︤ⲝ︥</w>
+<pc>·</pc>
+</ab>
+<ab n="Eph.2.15">
+<w>ⲉ̇ⲁ̇ϥⲟⲩⲱⲥϥ</w>
+<lb/>
+<w>ⲙ̄ⲡⲛⲟⲙⲟⲥ</w>
+<w>ⲛ̄ⲛⲉⲛⲧⲟⲗⲏ</w>
+<pc>·</pc>
+<lb/>
+<w>ϩ︤ⲛ︥</w>
+<w>ⲛ̄ⲇⲟⲅⲙⲁ</w>
+<pc>·</pc>
+<w>ϫⲉⲕⲁⲥ</w>
+<w>
+ⲉ̇ϥⲉ
+<lb break="no"/>
+ⲥⲱⲛ︤ⲧ︥
+</w>
+<w>ⲙ̄ⲡⲉⲥⲛⲁⲩ</w>
+<w>ⲛ̄ϩⲏⲧ︤ϥ︥</w>
+<lb/>
+<w>ⲛ̄ⲟⲩⲣⲱⲙⲉ</w>
+<w>ⲛ̄ⲟⲩⲱⲧ</w>
+<w>ⲛ̄ⲃ︤ⲣ︥ⲣⲉ</w>
+<pc>·</pc>
+<pb n="71r" type="folio"/>
+<cb n="1"/>
+<lb/>
+<w>ⲉ̇ϥⲉⲓ̈ⲣⲉ</w>
+<w>ⲛⲟⲩⲉⲓ̈ⲣⲏⲛⲏ</w>
+<pc>·</pc>
+</ab>
+<ab n="Eph.2.16">
+<w>ⲁⲩⲱ</w>
+<lb/>
+<w>ⲛⲉϥϩⲟⲧⲡⲟⲩ</w>
+<w>ⲙ̄ⲡⲉⲥⲛⲁⲩ</w>
+<lb/>
+<w>ϩ︤ⲛ︥</w>
+<w>ⲟⲩⲥⲱⲙⲁ</w>
+<w>ⲛ̄ⲟⲩⲱⲧ</w>
+<w>
+ⲉⲡ
+<lb break="no"/>
+ⲛⲟⲩⲧⲉ
+</w>
+<w>ϩⲓ̈ⲧ︤ⲙ︥</w>
+<w>
+ⲡⲉ
+<abbr type="nomSac">ⲥ︤ⳁ︦ⲟ︦ⲥ︥</abbr>
+</w>
+<pc>·</pc>
+<w>
+ⲉ̇ⲁϥ
+<lb break="no"/>
+ⲙⲟⲟⲩⲧ
+</w>
+<w>ⲛ̄ⲧⲙ︤ⲛ︦ⲧ︥ϫⲁϫⲉ</w>
+<lb/>
+<w>ⲛ̄ϩⲏⲧ︤ϥ︥</w>
+<pc>·</pc>
+<lb rend="hang"/>
+</ab>
+<ab n="Eph.2.17">
+<w>
+<hi rend="cap" height="2">ⲁ</hi>
+ϥⲉⲓ̈
+</w>
+<w>ⲁ̇ϥⲉⲩⲁⲅⲅⲉⲗⲓⲍⲉ</w>
+<w>
+ⲛ̄ⲟⲩⲉⲓ̈
+<lb break="no"/>
+ⲣⲏⲛⲏ
+</w>
+<w>ⲛⲏⲧ︤ⲛ︥</w>
+<pc>·</pc>
+<w>
+ⲛⲉⲧ︤ⲙ︥ⲡ
+<hi rend="displaced-above">ⲟ</hi>
+ⲩⲉ
+</w>
+<pc>·</pc>
+<lb/>
+<w>ⲁⲩⲱ</w>
+<w>ⲟⲩⲉⲓⲣⲏⲛⲏ</w>
+<w>ⲛⲏⲧ︤ⲛ︥</w>
+<lb/>
+<w>ⲛⲉⲧϩⲏⲛ</w>
+<w>ⲉ̇ϩⲟⲩⲛ</w>
+<pc>·</pc>
+</ab>
+<ab n="Eph.2.18">
+<w>ϫⲉ</w>
+<w>ⲉ̇ⲃⲟⲗ</w>
+<lb/>
+<w>ϩⲓ̈ⲧⲟⲟ̇ⲧ︤ϥ︥</w>
+<pc>·</pc>
+<space unit="char" extent="2"/>
+<w>ⲉ̇ⲟⲩⲛ̄ⲧⲁⲛ</w>
+<w>
+ⲙ̄
+<lb break="no"/>
+ⲙⲁⲩ
+</w>
+<w>ⲙ̄ⲡⲉⲥⲛⲁⲩ</w>
+<pc>·</pc>
+<w>ⲙ̄ⲡϩⲱⲛ</w>
+<lb/>
+<w>ⲉ̇ϩⲟⲩⲛ</w>
+<w>ⲉ̇ⲡⲉⲓ̈ⲱⲧ</w>
+<pc>·</pc>
+<w>ϩ︤ⲛ︥</w>
+<w>
+ⲟⲩ
+<lb break="no"/>
+<abbr type="nomSac">ⲡ︤ⲛ︦ⲁ︥</abbr>
+</w>
+<w>ⲛ̄ⲟⲩⲱⲧ</w>
+<pc>·</pc>
+<lb/>
+<pc>⁓</pc>
+<pc>·</pc>
+<pc>⁓</pc>
+<pc>·</pc>
+<pc>⁓</pc>
+<pc>·</pc>
+<pc>⁓</pc>
+<lb/>
+<seg type="line" subtype="here" n="@P7CL-sa 16L">
+<fw type="lectBibRef">
+<w>ⲯⲁⲗⲙⲟⲛ</w>
+</fw>
+</seg>
+<seg type="line" subtype="here" n="@P7CL-sa 16L">
+<num type="chapNum">
+<abbr type="num">ⲡ̄</abbr>
+</num>
+</seg>
+<lb/>
+<pc>⁓</pc>
+<pc>·</pc>
+<pc>⁓</pc>
+<pc>·</pc>
+<pc>⁓</pc>
+<pc>·</pc>
+<pc>⁓</pc>
+<lb rend="hang"/>
+</ab>
+</div>
+</div>
+</body>
+</text>
+</TEI>

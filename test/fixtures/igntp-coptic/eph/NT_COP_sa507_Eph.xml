@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="TEI-NTMSS.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+<teiHeader>
+<fileDesc>
+<titleStmt>
+<title type="document" n="sa507">sa 507</title>
+</titleStmt>
+<publicationStmt>
+<publisher>
+<name type="org">The Institut für neutestamentliche Textforschung</name>
+</publisher>
+<availability>
+<p>
+<![CDATA[ (C) 2025 Akademie der Wissenschaften zu Göttingen<br/>Digitale Gesamtedition und Übersetzung des koptisch-sahidischen Alten Testaments ]]>
+</p>
+<p>
+<![CDATA[ This work is licensed under a <a rel="license" target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License<br/><span style="float:right;"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" /></span></a> ]]>
+</p>
+<p>
+<![CDATA[ ]]>
+</p>
+</availability>
+</publicationStmt>
+<sourceDesc>
+<msDesc>
+<msIdentifier>
+<country>Spain</country>
+<settlement>Montserrat</settlement>
+<repository>Abadia de Montserrat</repository>
+<idno>P.Monts.Roca Inv. no. 607a</idno>
+</msIdentifier>
+</msDesc>
+</sourceDesc>
+<sourceDesc>
+<msDesc>
+<msIdentifier>
+<country>Spain</country>
+<settlement>Montserrat</settlement>
+<repository>Abadia de Montserrat</repository>
+<idno>P.Monts.Roca Inv. no. 607b</idno>
+</msIdentifier>
+</msDesc>
+</sourceDesc>
+<sourceDesc>
+<msDesc>
+<msIdentifier>
+<country>Spain</country>
+<settlement>Montserrat</settlement>
+<repository>Abadia de Montserrat</repository>
+<idno>P.Monts.Roca Inv. no. 608</idno>
+</msIdentifier>
+</msDesc>
+</sourceDesc>
+</fileDesc>
+<encodingDesc n="1.6">
+<projectDesc><p>This transcription was made by Samuel Moawad and Julien Delhez as part of the AHRC-DFG GALaCSy project in 2022-2024.</p></projectDesc>
+<editorialDecl><p>This transcription was created using the Workspace for Collaborative Editing Online transcription editor in the CoptOT manuscript room <ptr target="https://coptot.manuscriptroom.com/"/>. Two independent initial transcriptions were reconciled to produce this final version. The file was downloaded from the CoptOT manuscript room on 23rd January 2025 and manually adjusted for the creation of a synopsis, based on the XML specifications in version 1.6 of the IGNTP Guidelines available at <ptr target="http://epapers.bham.ac.uk/1892/"/></p></editorialDecl> 
+<variantEncoding method="parallel-segmentation" location="internal"/>
+</encodingDesc>
+<profileDesc>
+<langUsage>
+<language ident="sa"/>
+</langUsage>
+<handNotes>
+<handNote>
+<listWit>
+<witness xml:id="firsthand"/>
+</listWit>
+</handNote>
+</handNotes>
+</profileDesc>
+</teiHeader>
+<text xml:lang="cop">
+<body>
+
+
+
+<div type="book" n="Eph">
+<div type="chapter" n="Eph.2">
+<pb n="1110" type="page"/><cb n="1"/><ab n="Eph.2.15">
+<gap reason="lacuna" unit="verse" extent="part"/>
+<gap reason="lacuna" unit="line" extent="unspecified"/>
+<lb/>
+<w>
+<supplied source="transcriber" reason="lacuna">ϫⲉⲕⲁⲁⲥ</supplied>
+</w>
+<w>ⲉϥⲉⲥⲱⲛⲧ</w>
+<lb/>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲙ̄ⲡⲉⲥⲛⲁⲩ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲛ̄ϩⲏ</supplied>
+ⲧϥ
+</w>
+<w>
+ⲉⲩ
+<lb break="no"/>
+<supplied source="transcriber" reason="lacuna">ⲣⲱⲙⲉ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲛ̄ⲟⲩⲱⲧ</supplied>
+</w>
+<w>ⲛⲃⲣⲣⲉ</w>
+<lb/>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲉϥⲉⲓⲣⲉ</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲛⲟⲩ</supplied>
+ⲉⲓⲣⲏⲛⲏ
+</w>
+</ab>
+<ab n="Eph.2.16">
+<w>ⲁⲩⲱ</w>
+<lb/>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲛ︤ϥ︥ϩⲟⲧ</supplied>
+ⲡⲟⲩ
+</w>
+<w>ⲙⲡⲉⲥⲛⲁⲩ</w>
+<lb/>
+<w>
+<supplied source="transcriber" reason="lacuna">ϩ︤ⲛ︥</supplied>
+</w>
+<w>
+<supplied source="transcriber" reason="lacuna">ⲟⲩ</supplied>
+ⲥⲱⲙⲁ
+</w>
+<w>ⲛⲟⲩⲱⲧ</w>
+<lb/>
+<w>ⲉⲡⲛⲟⲩⲧⲉ</w>
+<w>ϩⲓⲧ︤ⲙ︥</w>
+<w>
+ⲡⲉ
+<supplied source="transcriber" reason="lacuna">ⲥⲧⲁⲩⲣⲟⲥ</supplied>
+</w>
+<lb/>
+<w>ⲉⲁϥⲙⲟⲩⲟⲩⲧ</w>
+<w>
+ⲛ̄ⲧⲙ︤
+<supplied source="transcriber" reason="lacuna">ⲛ︥︤ⲧ︥</supplied>
+ϫⲁ
+<lb break="no"/>
+ϫⲉ
+</w>
+<w>ⲛ̄ϩⲏⲧϥ</w>
+</ab>
+
+
+
+</div>
+
+
+
+
+
+</div>
+</body>
+</text>
+</TEI>

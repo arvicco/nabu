@@ -254,7 +254,11 @@ module Nabu
         role && name ? { "resp" => role, "name" => name } : nil
       end
 
-      def strip_html(text) = Nokogiri::HTML.fragment(text).text.gsub(/[[:space:]]+/, " ").strip
+      # A line break in the snippet is a space between its lines ("(C) 2025
+      # Akademie …<br/>Digitale Gesamtedition …", the Coptic Pauline files).
+      def strip_html(text)
+        Nokogiri::HTML.fragment(text.gsub(%r{<br\s*/?>}i, " ")).text.gsub(/[[:space:]]+/, " ").strip
+      end
 
       def clean(value)
         text = value.to_s.gsub(/[[:space:]]+/, " ").strip

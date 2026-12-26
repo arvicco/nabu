@@ -390,6 +390,17 @@ class AlignmentRegistryTest < Minitest::Test
     assert_equal "urn:nabu:compaul:gal:amst", compaul.find { |w| w.label == "COMPAUL Gal AMst" }.document_urn
   end
 
+  # The Coptic layer: 149 Sahidic John manuscripts (sa296's file, with a
+  # copied header, left out) and 53 Pauline manuscript × book witnesses.
+  def test_shipped_nt_work_carries_the_coptic_witnesses
+    path = File.join(Nabu::Config::PROJECT_ROOT, "config", "alignments.yml")
+    coptic = Nabu::AlignmentRegistry.load(path).work("nt").witnesses.select { |w| w.label.start_with?("IGNTP Coptic ") }
+    assert_equal [202, 149], [coptic.size, coptic.count { |w| w.label.start_with?("IGNTP Coptic John ") }]
+    assert(coptic.all? { |w| w.document_urn.start_with?("urn:nabu:igntp-coptic:") && w.extractor == "proiel-citation" })
+    assert_equal "urn:nabu:igntp-coptic:gal:ly3", coptic.find { |w| w.label == "IGNTP Coptic Gal ly 3" }.document_urn
+    refute(coptic.any? { |w| w.document_urn == "urn:nabu:igntp-coptic:john:sa296" })
+  end
+
   def test_shipped_registry_loads_the_ot_work
     path = File.join(Nabu::Config::PROJECT_ROOT, "config", "alignments.yml")
     work = Nabu::AlignmentRegistry.load(path).work("ot")
