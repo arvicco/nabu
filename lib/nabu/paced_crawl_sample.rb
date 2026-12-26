@@ -84,8 +84,11 @@ module Nabu
       private
 
       # The lanes' picks asked in turn; the message of what ended the
-      # sample early, or nil.
+      # sample early, or nil. A list not yet held is fetched first through
+      # the crawl-list hook (PacedCrawl.census_seed), as a crawl start does
+      # — its body counts among the bodies read.
       def ask_lanes(tally, stops)
+        PacedCrawl.census_seed(@adapter, @workdir, @progress)&.call
         @adapter.paced_crawls(@workdir, progress: @progress).each_value do |engine|
           ids = engine.selectable
           picks = self.class.pick(ids, every: @every, cap: @cap)

@@ -106,6 +106,40 @@ class PacedCrawlSampleTest < Minitest::Test
     end
   end
 
+  # A source whose list only its fetch reads (the crawl-list hook): the
+  # sample seeds the list first, as a crawl start would, and the seeding
+  # request's body is parsed with the rest.
+  class SeededSource < Source
+    attr_reader :seeded
+
+    def initialize(count, **)
+      super
+      @all = @ids
+      @ids = []
+    end
+
+    def ensure_crawl_census!(dir, progress: nil)
+      return nil unless @ids.empty?
+
+      @seeded = true
+      @ids = @all
+      fetch!(dir, @all.first)
+      progress&.call("list: #{@ids.size} item(s)\n")
+      "list: #{@ids.size} item(s)"
+    end
+  end
+
+  def test_a_sample_seeds_a_list_not_yet_held_before_it_picks
+    source = SeededSource.new(40)
+    Dir.mktmpdir do |dir|
+      result = S.new(adapter: source, workdir: dir).run!
+      assert source.seeded, "the list is fetched first, as a crawl start fetches it"
+      assert_equal %w[001 021], source.asked, "the seeding request, then the twentieth of those not yet held"
+      assert_equal [39, 1, 1, 2], [result.listed, result.asked, result.served, result.parsed],
+                   "the seeding request's body is read with the sample's"
+    end
+  end
+
   def test_held_items_are_not_sampled
     source = Source.new(40)
     Dir.mktmpdir do |dir|
