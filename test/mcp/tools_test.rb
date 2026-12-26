@@ -3085,6 +3085,30 @@ module MCP
       assert_equal([nil, true], bailly.map { |e| e["name"] })
     end
 
+    # The grouped overview rides the record beside the old keys: your word,
+    # its languages, the senses merged by their glosses with the headword
+    # each row matched, and the count in plain words.
+    def test_define_serves_the_grouped_overview_beside_the_old_keys
+      seed_shelf
+      shelf_row("bailly", "μῆνις", entry_id: "μῆνις:2", gloss: "colère durable, ressentiment", language: "grc")
+      shelf_row("wiktionary-grc", "μῆνις", entry_id: "μῆνις:noun", gloss: "wrath", language: "grc")
+      out = payload(call("nabu_define", { "lemma" => "μῆνις", "limit" => 1 }))
+      %w[overview entries total note].each { |key| assert out.key?(key), "existing key #{key} kept" }
+      groups = out.fetch("groups")
+      assert_equal 1, groups.size
+      word = groups.first
+      assert_equal "exact", word.fetch("match")
+      refute word.key?("rule"), "your word needs no rule"
+      language = word.fetch("languages").first
+      assert_equal "grc", language.fetch("language")
+      assert_equal false, language.fetch("look_alike")
+      assert_equal 3, language.fetch("urns").size
+      wrath = language.fetch("senses").find { |s| s.fetch("gloss") == "wrath" }
+      assert_equal %w[lsj wiktionary-grc], wrath.fetch("dictionaries").sort
+      assert_equal [{ "headword" => "μῆνις" }], wrath.fetch("headwords")
+      assert_equal "3 entries in 3 dictionaries: your word μῆνις in grc (3 entries).", out.fetch("summary")
+    end
+
     # The dictionary argument takes the names readers use; an unknown one is
     # refused with its nearest names, not answered with an empty page.
     def test_define_dictionary_takes_reader_names_and_refuses_unknown_ones

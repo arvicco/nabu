@@ -103,9 +103,24 @@ module Nabu
       # +hints+ are honest one-line notes about how the lookup was answered
       # (a precompiled form table absent or stale, so a whole-file fallback
       # ran — Query::FormTables), [] when there is nothing to say.
-      Lookup = Data.define(:entries, :overview, :total, :capped, :hints) do
-        def initialize(hints: [], **) = super
+      # +matches+ are every main entry matched, as rows in rank order
+      # before any cap, each carrying +match_rule+ — how the lookup reached
+      # its headword (MATCH_RULES) — the grouped overview's input
+      # (Query::DefineGroups); +term+ is the word as typed, asterisk
+      # stripped.
+      Lookup = Data.define(:entries, :overview, :total, :capped, :hints, :matches, :term) do
+        def initialize(hints: [], matches: [], term: nil, **) = super
       end
+
+      # How a lookup reaches a headword, in the order the expansions run:
+      # :exact — the typed word's own fold (Normalize.query_forms: case,
+      # marks, final sigma, script folds); :stem — the Sanskrit
+      # nominative/stem rule (sanskrit_stem_variants); :form_table — the
+      # Sanskrit form→lemma table (the annotated texts' lemma of a form);
+      # :verb_table — the Tibetan verb-stem table; :spelling_variant — the
+      # LiLa Latin variant fallback. There is no prefix or truncation rule:
+      # a shorter headword (arh for arhat) is reached only through a table.
+      MATCH_RULES = %i[exact stem form_table verb_table spelling_variant].freeze
 
       # One facet pair of an entry: the facet name, its value, and the
       # optional authority ref (the TLS concept uuid), nil for plain labels.
@@ -310,6 +325,9 @@ module Nabu
         variants = Nabu::Normalize.query_forms(bare)
         return empty if variants.first.strip.empty?
 
+        rules = {}
+        note_rule(rules, variants, :exact)
+
         # P48-r1 (D48-a, owner-ruled 2026-07-28): Sanskrit citation practice
         # splits the shelves — MW/DCS cite STEMS (bodhisattva, manas), the
         # Mahāvyutpatti cites NOMINATIVES (bodhisattvaḥ, manaḥ). Candidates
@@ -319,21 +337,26 @@ module Nabu
         # s-stem. The general form→lemma table (derived from DCS gold) is
         # nabu-data material, deliberately not built here.
         unless recon_only
-          variants = (variants + self.class.sanskrit_stem_variants(bare)
-                                     .flat_map { |v| Nabu::Normalize.query_forms(v) }).uniq
+          stems = self.class.sanskrit_stem_variants(bare).flat_map { |v| Nabu::Normalize.query_forms(v) }
+          note_rule(rules, stems, :stem)
+          variants = (variants + stems).uniq
           # P51-W6 (D48-a tier 2): when the nabu-data form→lemma table is
           # live, expansion also reaches the table's lemma candidates
           # (tapasā → tapas — the general table knows what the curated rule
           # cannot). The rule above stays the always-on fallback (the file
           # may be absent on any box); the table only WIDENS which entries
           # are found — hits are ordinary Results, labeled nothing new.
-          variants = (variants + form_lemma_variants(bare, lang: lang)).uniq
+          lemmas = form_lemma_variants(bare, lang: lang)
+          note_rule(rules, lemmas, :form_table)
+          variants = (variants + lemmas).uniq
           # P54-3: the Tibetan mirror — when the nabu-data verb-lemma table
           # is live and the queried form is a known tense stem, expansion
           # also reaches the paradigm Lemma headwords (ཕྱིན → འགྲོ; only
           # the table knows the suppletive and ablauting stems). Same
           # contract: lookup widening only, hits labeled nothing new.
-          variants = (variants + verb_lemma_variants(bare, lang: lang)).uniq
+          verbs = verb_lemma_variants(bare, lang: lang)
+          note_rule(rules, verbs, :verb_table)
+          variants = (variants + verbs).uniq
         end
 
         rows = entry_rows(variants, lang: lang, limit: nil, recon_only: recon_only, lect: lect, facets: facets,
@@ -342,6 +365,7 @@ module Nabu
         matched = {}
         spelled = {}
         rows = join_script_keys(rows, bare, matched, spelled, **scope) unless recon_only
+        typed = bare
         via = {}
         if rows.empty?
           return empty if recon_only # the reconstruction shelves are not LiLa's domain
@@ -353,10 +377,34 @@ module Nabu
         rows = rows.reject { |row| exclude_license.include?(row.fetch(:license_class)) } unless exclude_license.empty?
         return empty if rows.empty?
 
-        ranked(rows, term: bare, via: via, matched: matched, spelled: spelled, limit: limit,
-                     per_dictionary: per_dictionary)
+        found = ranked(rows, term: bare, via: via, matched: matched, spelled: spelled, limit: limit,
+                             per_dictionary: per_dictionary)
+        found.with(term: typed, matches: found.matches.map do |row|
+          id = row.fetch(:entry_row_id)
+          row.merge(match_rule: match_rule(row, rules, via, matched), matched: matched[id])
+        end)
       end
       private :ranked_lookup
+
+      # How a row was reached (MATCH_RULES): the LiLa fallback; a row the
+      # typed word reached through a romanization, transliteration or
+      # final-letter spelling (+matched+ holds its note) is the typed word
+      # written otherwise — :exact, its note riding the row; else the rule
+      # its folded headword was noted under.
+      def match_rule(row, rules, via, matched)
+        id = row.fetch(:entry_row_id)
+        return :spelling_variant if via.key?(id)
+        return :exact if matched.key?(id)
+
+        rules[row[:headword_folded]]
+      end
+      private :match_rule
+
+      # Record +rule+ for each folded key not reached by an earlier rule.
+      def note_rule(rules, keys, rule)
+        keys.each { |key| rules[key] ||= rule }
+      end
+      private :note_rule
 
       # Batch short-gloss lookup for lemma-search integration (P11-4):
       # +pairs+ is an array of [lemma, language]; returns
@@ -554,6 +602,7 @@ module Nabu
           Sequel[:dictionary_entries][:id].as(:entry_row_id),
           Sequel[:dictionary_entries][:urn], Sequel[:dictionary_entries][:entry_id],
           Sequel[:dictionary_entries][:key_raw], Sequel[:dictionary_entries][:headword],
+          Sequel[:dictionary_entries][:headword_folded],
           Sequel[:dictionary_entries][:gloss], Sequel[:dictionary_entries][:body],
           Sequel[:dictionaries][:slug].as(:dictionary_slug),
           Sequel[:dictionaries][:title].as(:dictionary_title),
@@ -825,7 +874,8 @@ module Nabu
             .with(name: @ranking.name?(row), supplements: supplements, matched: matched[row.fetch(:entry_row_id)])
         end
         Lookup.new(entries: entries, overview: groups.map { |group| overview_line(group) },
-                   total: groups.sum { |group| group.rows.size }, capped: capped)
+                   total: groups.sum { |group| group.rows.size }, capped: capped,
+                   matches: groups.flat_map { |group| group.rows.map { |row| row.merge(name: @ranking.name?(row)) } })
       end
 
       def overview_line(group)

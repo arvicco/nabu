@@ -106,8 +106,12 @@ Six screens:
   beside it (the original from a translation, the translation from an
   original, named on the button), its date, source and licence, and a
   citation with a copy button.
-- **Dictionary** — a word in every dictionary held, each citation in an
-  entry a link to the passage.
+- **Dictionary** — a word in every dictionary held, grouped: your word
+  first, then the similar words a lookup also reached, each named; inside
+  each, the languages, and inside a language the senses, glosses that say
+  the same thing merged with the dictionaries that give them and the
+  headword each row matched; each language opens to its full entries,
+  each citation in an entry a link to the passage.
 - **Signs** — the card of a cuneiform sign, a hieroglyph or a Han
   character, or every Han character a reading names (pinyin, with or
   without the tone; Japanese on and kun); a choice beside the box says

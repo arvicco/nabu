@@ -164,5 +164,26 @@ module Query
       assert_equal ["אכסדרה"], results.map(&:headword), "a direct hit leaves the alternation unasked"
       assert_nil results.first.matched
     end
+
+    # -- the grouped overview carries the note -----------------------------------
+
+    def groups(lemma, **)
+      lookup = Nabu::Query::Define.new(catalog: @catalog, lects: nil, lila: nil, form_lemma: nil, verb_lemma: nil,
+                                       form_tables: nil).lookup(lemma, limit: nil, **)
+      Nabu::Query::DefineGroups.new(labels: nil).build(lookup)
+    end
+
+    def test_a_romanization_match_is_your_word_and_its_row_says_how
+      word = groups("matar", lang: "xpg").words.first
+      assert_equal "exact", word.match
+      head = word.languages.first.senses.first.headwords.first
+      assert_equal "ματαρ", head.headword
+      assert_equal "matched by its romanization matar", head.matched
+    end
+
+    def test_a_final_letter_spelling_rides_its_row_in_words
+      head = groups("אכסדרה").words.first.languages.first.senses.first.headwords.first
+      assert_equal "matched by the spelling אכסדרא (final aleph for the final he of אכסדרה)", head.matched
+    end
   end
 end

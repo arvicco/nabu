@@ -76,6 +76,18 @@ table.overview td:first-child { color: var(--mute); white-space: nowrap; }
 .licence { font-size: .8em; color: var(--mute); margin-top: 6px; }
 details { margin-top: 8px; font-size: .9em; }
 summary { cursor: pointer; color: var(--mute); }
+/* Define — the grouped overview: a word, its languages (edged in the
+   language label's hue), each language's senses and its entries fold. */
+.dword { margin: 14px 0 22px; }
+.dword h2 { font-size: 1.1em; margin: 0 0 4px; }
+.dlang { border-left: 4px solid var(--lab-fill, var(--fam-none)); background: var(--card);
+  border-radius: 0 8px 8px 0; padding: 8px 12px; margin: 8px 0; }
+.dlang.alike { border-left-style: dashed; }
+.dlang-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: .92em; }
+ol.senses { margin: 6px 0 4px; padding-left: 22px; }
+ol.senses li { margin: 2px 0; overflow-wrap: anywhere; }
+ol.senses .heads, ol.senses .cited, ol.senses .from-body { color: var(--mute); font-size: .92em; }
+ol.senses .heads b { color: var(--fg); font-weight: 600; }
 /* Signs */
 .sign { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
 .glyph { font-size: 4.5em; line-height: 1.1; min-width: 1.3em; text-align: center; border: 1px solid var(--line);

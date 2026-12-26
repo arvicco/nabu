@@ -70,7 +70,12 @@ module Nabu
         @positions = languages!(data.fetch("languages", {}) || {})
         @names = markers!(data, "names")
         @supplements = markers!(data, "supplements")
+        @sense_shelves = sense_shelves!(data)
       end
+
+      # True when +slug+ is a sense bank (the sense_shelves section): every
+      # entry of it is one sense of its headword.
+      def sense_shelf?(slug) = @sense_shelves.include?(slug.to_s)
 
       # The declared order of dictionaries for +language+ ([] when none).
       def declared(language) = @positions.fetch(language.to_s, {}).sort_by { |_, pos| pos }.map(&:first)
@@ -199,6 +204,13 @@ module Nabu
           reason!(line, "#{section} #{line['dictionary']} #{field}")
           Marker.new(dictionary: line.fetch("dictionary").to_s, field: field,
                      pattern: Regexp.new(line.fetch("pattern")))
+        end
+      end
+
+      def sense_shelves!(data)
+        Array(data.fetch("sense_shelves", [])).to_set do |line|
+          reason!(line, "sense_shelves #{line['dictionary']}")
+          line.fetch("dictionary").to_s
         end
       end
 

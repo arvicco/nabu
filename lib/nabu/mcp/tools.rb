@@ -30,6 +30,7 @@ require_relative "../query/senses"
 require_relative "../query/align"
 require_relative "../query/collation"
 require_relative "../query/define"
+require_relative "../query/define_groups"
 require_relative "../query/word_stages"
 require_relative "../query/etym"
 require_relative "../query/etym_descent"
@@ -150,6 +151,10 @@ module Nabu
       # P123-1: entry→entry cross-references per entry (resolved first).
       # census: 200000, 2026-07-20, tokens — model-context norms (H5/H6, above)
       DEFINE_MAX_CROSSREFS = 20
+      # The grouped overview's senses per language (the rest counted in
+      # senses_more; the language's urns open every entry).
+      # census: 200000, 2026-07-20, tokens — model-context norms (H5/H6, above)
+      DEFINE_MAX_SENSES = 12
       # The reconstruction walk (P14-1): proto entries per query, and the
       # cognate cap per entry (attested first — gem-pro trees run to ~150
       # reflexes; the CLI is the unbounded surface).

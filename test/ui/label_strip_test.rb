@@ -89,7 +89,8 @@ module UI
         call("nabu_search", { "query" => "virumque" })["matches"],
         passage: passage, document: call("nabu_show", { "urn" => LETTER }),
         parallel: call("nabu_show", { "urn" => "#{AENEID}:1.1", "parallel" => true }),
-        works: passage.fetch("works"), entries: define.fetch("entries"), overview: define.fetch("overview") }
+        works: passage.fetch("works"), entries: define.fetch("entries"), overview: define.fetch("overview"),
+        define: define }
     end
 
     def rendered
@@ -144,6 +145,22 @@ module UI
       bare = rendered.find { |card| card.fetch("card") == "strip of a bare record" }
       assert_equal(%w[xyz open], bare.fetch("labels").map { |label| label.fetch("text") })
       assert_nil language_labels(bare).first.fetch("fill"), "no family, the neutral fill"
+    end
+
+    # The Dictionary screen's grouped overview (the define tool's groups):
+    # every language block carries its label, and every sense row names
+    # the headword it matched and the dictionary giving it.
+    def test_the_grouped_overview_labels_each_language_and_names_each_rows_word
+      cards = rendered
+      languages = cards.select { |card| card.fetch("card").start_with?("grouped language") }
+      refute_empty languages
+      languages.each { |card| refute_empty language_labels(card), "#{card.fetch('card')} carries a language label" }
+      assert_equal "Proto-Semitic", language_labels(languages.first).first.fetch("text")
+      text = cards.find { |card| card.fetch("card") == "grouped overview" }.fetch("text")
+      assert_match(/Your word: \*kalb-Proto-Semitic/, text, "a reconstruction keeps its one asterisk")
+      assert_match(/dog — \*kalb- · sem-pro-lex/, text, "the sense, its headword, its dictionary")
+      refute_match(/\*\*kalb/, text)
+      refute_match(/--\w/, text, "no command-line option on the page")
     end
 
     def test_the_hue_keys_on_the_branch_else_the_family_and_an_isolate_is_neutral

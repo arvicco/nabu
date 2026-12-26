@@ -79,10 +79,20 @@ approximate. *The whole document* opens all of the text.
 
 ### Dictionary
 
-A word in every dictionary the library holds: a table of the
-dictionaries that have it with their glosses, then each entry in full.
-Every citation in an entry that the library holds is a link that opens
-the passage in Read.
+A word in every dictionary the library holds, grouped. Your word comes
+first; then each similar word the lookup also reached (a Sanskrit form
+read as the dictionary word it belongs to: *arhat* reaches *arha*,
+*arhant* and *arh*), each named with the reason it was reached. Inside a
+word the languages follow, labelled in the label strip's colours, the
+language the reason applies to first and the same letters in other
+languages after it, marked as such. Inside a language, rows that say the
+same thing are one row with the dictionaries that give it ("every month
+— 3 oracc dictionaries"); every row names the headword it matched in its
+own script, and an entry with no short gloss shows its opening words.
+"Read the entries" under a language opens each of its entries in full,
+and "Only this language" narrows the lookup to that language. Every
+citation in an entry that the library holds is a link that opens the
+passage in Read.
 
 ### Signs
 

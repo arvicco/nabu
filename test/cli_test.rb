@@ -625,7 +625,7 @@ class CLITest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[define 棄]) }
       assert_nil status
       refute_match(/urn:nabu:dict:tls-words:/, out, "the entry cap truncates tls-words' body out")
-      assert_match(/^ {2}tls-words /, out, "the overview still names every dictionary holding the headword")
+      assert_match(/^ {4}\d\. .* · tls-words$/, out, "the overview still names every dictionary holding the headword")
       assert_match(/… 1 more entry matches \(--long shows all; --limit raises the cap\)/, out,
                    "silent truncation is the defect under test")
 
@@ -676,13 +676,25 @@ class CLITest < Minitest::Test
     with_ranked_shelf do |config|
       out, _err, status = with_config(config) { run_cli(%w[define aqua --lang lat --limit 8]) }
       assert_nil status
-      overview = "6 entries in 2 dictionaries:\n  lewis-short  ăqua  —\n  ducange      AQUA  sense 1  (5 entries)\n"
+      # The grouped overview leads: the count in words, your word, its
+      # language, the senses — the standard dictionary's first (Lewis &
+      # Short holds no short gloss here, so its entry's opening words
+      # stand), each with the headword it matched; the rest counted.
+      overview = "6 entries in 2 dictionaries: your word aqua in lat (6 entries).\n\n" \
+                 "Your word: aqua\n  lat [lat] — 6 entries, 2 dictionaries\n    " \
+                 "1. (from the entry) body of n3259 — ăqua · lewis-short\n    " \
+                 "2. sense 1 — AQUA · ducange\n    3. sense 2 — AQUA · ducange\n    " \
+                 "4. sense 3 — AQUA · ducange\n    … 2 more senses (--long prints them)\n\n"
       assert out.start_with?(overview), "the overview leads, standard dictionary first:\n#{out}"
       urns = out.scan(/urn:nabu:dict:[\w-]+:\w+/)
       assert_equal(%w[lewis-short:n3259 ducange:AQUA1 ducange:AQUA2 ducange:AQUA3],
                    urns.map { |urn| urn.delete_prefix("urn:nabu:dict:") })
       assert_match(/… 2 more entries match/, out)
       assert_match(/homographs capped at 3 per dictionary: ducange \+2/, out)
+
+      long, = with_config(config) { run_cli(%w[define aqua --lang lat --long]) }
+      assert_match(/^ {4}6\. sense 5 — AQUA · ducange$/, long, "--long prints every sense")
+      refute_match(/more senses/, long)
 
       whole, = with_config(config) { run_cli(%w[define aqua --lang lat --dictionary ducange]) }
       assert_match(/urn:nabu:dict:ducange:AQUA5/, whole, "--dictionary lifts the homograph cap")

@@ -35,6 +35,14 @@ module Nabu
         "each dictionary's homographs are capped (pass `dictionary` to read one whole), and a " \
         "supplement entry rides in its main entry's `supplements`. `overview` lists EVERY dictionary " \
         "holding the headword with its short gloss and entry count — read it before the bodies. " \
+        "`groups` is the same match grouped: the word as typed (match: exact) first, then each " \
+        "similar word another rule reached (match: similar, `rule` says which — the Sanskrit and " \
+        "Tibetan form tables, the Latin variants; look_alike marks the same letters in a language " \
+        "the rule does not read); inside each its languages (label fields, `urns` of every entry), " \
+        "inside each language its senses — glosses equal or contained merged, each with the " \
+        "dictionaries giving it and the headword matched (romanized when held; `matched` says how a " \
+        "row reached by a romanization or another spelling was found); a sense from_body " \
+        "quotes the entry's opening where it has no short gloss. `summary` counts it in words. " \
         "The owner's own notes on an entry ride along in `notes` — " \
         "useful curatorial context. `stages` joins the word to the dictionaries of its earlier and " \
         "later stages (Old English cyning → Middle English king) by the etymologies and descendant " \
@@ -301,7 +309,39 @@ module Nabu
           note: define_lookup_note(lookup, limit)
         }
         payload[:stages] = stages.map { |stage| stage_payload(stage) } unless stages.empty?
+        groups = Query::DefineGroups.new(labels: record_labels(catalog)).build(lookup)
+        payload[:groups] = groups.words.map { |word| define_word_payload(word) }
+        payload[:summary] = groups.summary
         json(payload)
+      end
+
+      # One word of the grouped overview (Query::DefineGroups): your word
+      # or a similar one with the rule that reached it, its languages, each
+      # language's senses (capped at DEFINE_MAX_SENSES, the rest counted)
+      # and the entry addresses that open the language's full entries.
+      def define_word_payload(word)
+        base = { word: word.headword, key: word.key, match: word.match }
+        base[:rule] = word.rule if word.rule
+        base.merge(entries: word.entries, dictionaries: word.dictionaries,
+                   languages: word.languages.map { |language| define_language_payload(language) })
+      end
+
+      def define_language_payload(language)
+        base = { language: language.language, lect: language.lect, language_name: language.language_name,
+                 lect_name: language.lect_name, family: language.family, branch: language.branch }.compact
+        senses = language.senses.first(DEFINE_MAX_SENSES).map { |sense| define_sense_payload(sense) }
+        base = base.merge(look_alike: language.look_alike, entries: language.entries,
+                          dictionaries: language.dictionaries, urns: language.urns, senses: senses)
+        more = language.senses.size - senses.size
+        more.positive? ? base.merge(senses_more: more) : base
+      end
+
+      def define_sense_payload(sense)
+        { gloss: sense.gloss, from_body: sense.from_body, sense_record: sense.sense_record,
+          headwords: sense.headwords.map do |h|
+            { headword: h.headword, romanized: h.romanized, matched: h.matched }.compact
+          end,
+          dictionaries: sense.dictionaries, cited_by: sense.cited_by }
       end
 
       def stage_payload(stage)

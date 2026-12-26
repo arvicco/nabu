@@ -184,8 +184,24 @@ module Nabu
       first (LSJ for Greek, Lewis & Short for Latin, Bosworth-Toller for
       Old English), common nouns before proper names, exact case and
       accent before folded spellings. When more than one entry matches,
-      an overview leads: one line per dictionary holding the headword,
-      with its short gloss and entry count. A dictionary's homographs
+      a grouped overview leads. Its first line counts, in words, the
+      entries, dictionaries and languages. Then YOUR WORD (the headwords
+      spelled as typed, case and marks aside) and each SIMILAR WORD a
+      lookup rule also reached, named with its rule — the Sanskrit form
+      table (arhat read as a form of arha, arhant, arh), the Sanskrit
+      stem/nominative rule, the Tibetan verb table, the Latin spelling
+      variants; there is no prefix or truncation matching. Inside a word,
+      its languages: the language the rule reads first, the same letters
+      in other languages after it ("same letters in another language"),
+      one family's languages and a language's stages together. Inside a
+      language, its senses: glosses equal or contained in one another
+      (case, marks, punctuation and parenthesised remarks aside) are one
+      row with every dictionary giving it ("every month — 3 oracc
+      dictionaries"); a sense bank's division (dcs-senses) leads; each
+      row names the headword it matched, with the shelf's Latin spelling
+      where the headword has no Latin letters; an entry without a short
+      gloss shows its opening words "(from the entry)". Four senses per
+      language print, the rest counted (--long prints all). A dictionary's homographs
       print three at a time (the rest counted; --long or --dictionary
       lifts the cap), and a supplement entry (Toller's additions) prints
       under the main entry it amends.
@@ -353,7 +369,7 @@ module Nabu
                                   .lookup(lemma, lang: options[:lang], lect: options[:lect], facets: facets,
                                                  dictionary: dictionary, per_dictionary: per_dictionary,
                                                  limit: options[:long] ? nil : options[:limit].to_i)
-      print_define_overview(lookup)
+      print_define_overview(lookup, catalog: catalog)
       print_define_results(lemma, lookup.entries, catalog: catalog)
       print_define_hidden(lookup, cap: per_dictionary)
       print_define_stages(catalog, lookup.entries) unless dictionary
@@ -1150,25 +1166,53 @@ module Nabu
         say "  license-withheld: #{withheld.join(', ')}" unless withheld.empty?
       end
 
-      # The overview before the bodies: one line per dictionary holding the
-      # headword, in rank order — its spelling there, the short gloss of
-      # its leading main entry, and the entry count when more than one
-      # (names counted). Printed when the lookup matched more than one
-      # entry; a single entry needs no overview.
-      def print_define_overview(lookup)
+      # The overview before the bodies (Query::DefineGroups — the same
+      # groups the define tool's record and the Dictionary screen carry):
+      # the count line in plain words, then your word and each similar
+      # word by name with the rule that reached it; inside a word its
+      # languages, inside a language its senses — rows that say the same
+      # thing merged, each with the headword it matched and the
+      # dictionaries giving it. SENSES_SHOWN senses per language unless
+      # --long. Printed when the lookup matched more than one entry; a
+      # single entry needs no overview.
+      def print_define_overview(lookup, catalog:)
         return if lookup.total < 2
 
-        dictionaries = lookup.overview.size
-        say "#{lookup.total} entries in #{dictionaries} #{dictionaries == 1 ? 'dictionary' : 'dictionaries'}:"
-        width = lookup.overview.map { |line| line.dictionary_slug.length }.max
-        lookup.overview.each do |line|
-          gloss = line.gloss.to_s.strip.empty? ? "—" : truncate_gloss(line.gloss)
-          names = line.names == 1 ? "1 name" : "#{line.names} names"
-          count = line.entries > 1 ? "  (#{line.entries} entries#{", #{names}" if line.names.positive?})" : ""
-          count = "  (name)" if line.entries == 1 && line.names == 1
-          say "  #{line.dictionary_slug.ljust(width)}  #{line.headword}  #{gloss}#{count}"
+        labels = Nabu::Query::RecordLabels.new(catalog: catalog, lects: Nabu::Lects.load_default)
+        groups = Nabu::Query::DefineGroups.new(labels: labels).build(lookup)
+        say groups.summary
+        groups.words.each do |word|
+          say ""
+          say word.match == "exact" ? "Your word: #{word.headword}" : "Similar word: #{word.headword} — #{word.rule}"
+          word.languages.each { |language| print_define_language(language) }
         end
         say ""
+      end
+
+      # A matched headword: its own script, the shelf's Latin spelling, and
+      # how it was reached when not by its headword.
+      def define_head(head)
+        text = head.romanized ? "#{head.headword} (#{head.romanized})" : head.headword
+        head.matched ? "#{text} [#{head.matched}]" : text
+      end
+
+      # One language of a word: its name and code (a look-alike says so),
+      # its counts, then its senses numbered.
+      def print_define_language(language)
+        name = language.lect_name || language.language_name || language.language
+        alike = language.look_alike ? " — same letters in another language" : ""
+        count = language.entries == 1 ? "1 entry" : "#{language.entries} entries"
+        count += ", #{language.dictionaries.size} dictionaries" if language.dictionaries.size > 1
+        say "  #{name} [#{language.language}]#{alike} — #{count}"
+        shown = options[:long] ? language.senses : language.senses.first(Nabu::Query::DefineGroups::SENSES_SHOWN)
+        shown.each_with_index do |sense, i|
+          gloss = truncate_gloss(sense.gloss, width: 120)
+          gloss = "(from the entry) #{gloss}" if sense.from_body
+          heads = sense.headwords.map { |h| define_head(h) }.join(", ")
+          say "    #{i + 1}. #{gloss} — #{heads} · #{sense.cited_by}"
+        end
+        more = language.senses.size - shown.size
+        say "    … #{more} more #{more == 1 ? 'sense' : 'senses'} (--long prints them)" if more.positive?
       end
 
       # One overview gloss on one line, at most +width+ characters.

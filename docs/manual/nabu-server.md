@@ -72,11 +72,32 @@ opens all of it. Any passage address (a URN) can be pasted into the box.
 
 ### Dictionary
 
-A word looked up in every dictionary the library holds: a short table of
-the dictionaries that have it, with their glosses, then the entries in
-full. Every citation in an entry that points at a passage the library
-holds is a link into Read. A language code in the second box (optional)
-keeps one language.
+A word looked up in every dictionary the library holds, grouped. The
+count line says, in words, how many entries and dictionaries matched,
+your word's languages, and the similar words. Then:
+
+- **Your word** — the headwords spelled as typed, case and marks aside.
+- **Similar words** — each headword a lookup rule also reached, named,
+  with the rule: the Sanskrit form table (the annotated texts read
+  *arhat* as a form of *arha*, *arhant* and *arh*), the Sanskrit
+  stem/nominative rule, the Tibetan verb table, the Latin spelling
+  variants. There is no prefix or truncation matching.
+- Inside each word, its **languages**, labelled and coloured like the
+  label strip: the language the rule reads first, then the same letters
+  in other languages, marked "same letters in another language"; one
+  family's languages and a language's stages stand together.
+- Inside a language, its **senses**: glosses equal or contained in one
+  another (case, marks, punctuation and remarks in parentheses aside)
+  are one row listing the dictionaries that give it; a sense bank's
+  division (the Digital Corpus of Sanskrit's senses) leads. Every row
+  names the headword it matched in its own script, with the Latin
+  spelling the shelf files it under where the headword has none. An
+  entry with no short gloss shows its opening words, marked "from the
+  entry". Four senses show; "Show more" opens the rest.
+- **Read the entries** opens the language's entries in full; every
+  citation that points at a passage the library holds is a link into
+  Read. **Only this language** narrows the lookup to that language, as
+  the language box (optional) does.
 
 ### Signs
 
