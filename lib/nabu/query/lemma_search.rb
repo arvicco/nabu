@@ -9,6 +9,7 @@ require_relative "book_order"
 require_relative "catalog_join"
 require_relative "document_filters"
 require_relative "lemma_documents"
+require_relative "lemma_key_scope"
 require_relative "license_mix"
 require_relative "lemma_layers"
 require_relative "define"
@@ -186,6 +187,7 @@ module Nabu
           sort && !SORTS.include?(sort)
 
         variants = Nabu::LemmaKeys.query_variants(lemma)
+        @key_screen = key_screen(lemma)
         return [] if variants.first.strip.empty? # generic form first; extras never add characters
 
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
@@ -252,6 +254,7 @@ module Nabu
                 within: nil, date_basis: nil, exclude: [])
         reset_run
         variants = Nabu::LemmaKeys.query_variants(lemma)
+        @key_screen = key_screen(lemma)
         return 0 if variants.first.strip.empty?
 
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
@@ -291,6 +294,7 @@ module Nabu
                         date_basis: nil)
         reset_run
         variants = Nabu::LemmaKeys.query_variants(lemma)
+        @key_screen = key_screen(lemma)
         return 0 if variants.first.strip.empty?
 
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
@@ -318,6 +322,21 @@ module Nabu
 
       private
 
+      # The lemma card's key scope (Query::LemmaKeyScope) as an index
+      # condition: a key only a script's transcode produced — ཆོས → "chos",
+      # ཆོས་ → "chos " — answers only in that transcode's languages, so a
+      # lemma typed in Tibetan script never reaches a Latin "Chos". nil
+      # when the lemma makes no such key (every key answers everywhere).
+      def key_screen(lemma)
+        scoped = LemmaKeyScope.keys(lemma).select { |_, scope| scope }
+        return nil if scoped.empty?
+
+        screens = scoped.group_by { |_, scope| scope }.map do |scope, pairs|
+          Sequel.~(Sequel.&({ lemma_folded: pairs.map(&:first) }, Sequel.~(language: scope)))
+        end
+        screens.reduce { |left, right| Sequel.&(left, right) }
+      end
+
       # The distinct passages attesting +variants+ (in +lang+'s stored
       # codes, the alias set #lemma_hits reads) — one read of the postings
       # index.
@@ -336,14 +355,19 @@ module Nabu
       # layer of the asked class lemmatizes with this lemma are hits of that
       # class — their ids, and the classes the catalog admits them under,
       # ride every catalog judgment (#catalog_rows, #visible_count).
+      #
+      # The key screen (#key_screen) rides the same condition, so every
+      # index read that carries the layer screen carries it too.
       def arm_layer_screen(filters, variants, gold_only:, exclude: [])
-        @layer_screen = @layers.condition(license: filters[:license], exclude: Array(exclude))
+        layer = @layers.condition(license: filters[:license], exclude: Array(exclude))
+        @layer_screen = [layer, @key_screen].compact.reduce { |left, right| Sequel.&(left, right) }
         layer_ids, lesser = @layers.lift(filters[:license])
         @lift = nil
         return unless layer_ids && layer_column?
 
         dataset = @fulltext[Store::Indexer::LEMMA_TABLE].where(lemma_folded: variants,
                                                                Store::LemmaLayers::COLUMN => layer_ids)
+        dataset = dataset.where(@key_screen) if @key_screen
         dataset = dataset.where(tier: Store::Indexer::GOLD_TIER) if gold_only && tier_column?
         ids = dataset.distinct.select_map(:passage_id).to_set
         @lift = { license: filters[:license], lesser: lesser, ids: ids } unless ids.empty?
