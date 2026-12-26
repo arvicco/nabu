@@ -354,14 +354,24 @@ module Nabu
           dictionaries: sense.dictionaries, cited_by: sense.cited_by }
       end
 
+      # A stage with no entries is a rung of the line the dictionaries name
+      # but the shelf holds no entry for: entry_held false, and the
+      # statement that names it (named_by).
       def stage_payload(stage)
-        { language: stage.language, direction: stage.direction.to_s, more: stage.more,
-          words: stage.words,
-          entries: stage.entries.map do |entry|
-            { urn: entry.urn, headword: entry.headword, dictionary: entry.dictionary_slug,
-              license_class: entry.license_class, gloss: entry.gloss, word: entry.word, joined_by: entry.basis,
-              from: { language: entry.from_language, word: entry.from_word } }.tap { |row| drop_blank_gloss(row) }
-          end }
+        payload = { language: stage.language, direction: stage.direction.to_s, more: stage.more,
+                    words: stage.words, spellings: stage.spellings,
+                    entries: stage.entries.map do |entry|
+                      { urn: entry.urn, headword: entry.headword, dictionary: entry.dictionary_slug,
+                        license_class: entry.license_class, gloss: entry.gloss, word: entry.word,
+                        joined_by: entry.basis,
+                        from: { language: entry.from_language, word: entry.from_word } }
+                        .tap { |row| drop_blank_gloss(row) }
+                    end }
+        return payload unless stage.entries.empty?
+
+        payload.merge(entry_held: false,
+                      named_by: { joined_by: stage.named_by[:basis],
+                                  from: { language: stage.named_by[:language], word: stage.named_by[:word] } })
       end
 
       def define_lookup_note(lookup, limit)

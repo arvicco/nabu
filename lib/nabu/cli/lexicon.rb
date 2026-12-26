@@ -1265,6 +1265,8 @@ module Nabu
         say ""
         say "the same word in its other stages (joined by the etymologies and descendant lists the dictionaries state):"
         stages.each do |stage|
+          next print_define_rung(stage) if stage.entries.empty?
+
           stage.entries.each do |entry|
             say "#{entry.headword} [#{entry.language}] — #{entry.dictionary_title} " \
                 "[#{entry.license_class}]  #{entry.urn}"
@@ -1278,11 +1280,28 @@ module Nabu
         end
       end
 
+      # A rung of the line the shelf names but holds no entry for (Middle
+      # High German künec between kuning and König): the stated spellings,
+      # said plainly to have no entry, and the statement that names them.
+      def print_define_rung(stage)
+        words = "#{stage.spellings.join(', ')} [#{stage.language}]"
+        from = "#{stage.named_by[:word]} [#{stage.named_by[:language]}]"
+        plural = stage.spellings.size > 1
+        say "#{words} — no entry held"
+        statement = case [stage.named_by[:basis], stage.direction]
+                    in ["inherited", :later] then "#{plural ? 'are' : 'is'} named as the source of #{from}"
+                    in ["inherited", :earlier] then "#{plural ? 'are' : 'is'} named as inherited from #{from}"
+                    in [_, :later] then "#{plural ? 'are' : 'is'} listed among the descendants of #{from}"
+                    in [_, :earlier] then "#{plural ? 'list' : 'lists'} #{from} among its descendants"
+                    end
+        say "  #{stage.direction} stage: #{words} #{statement}"
+      end
+
       # The edge that joined a stage entry, worded from the stage word's
       # side: the statement is the shelf's (one entry's etymology or
       # descendant list), the join is by the stage word, not by this entry.
       def stage_basis(entry, direction)
-        word = "#{entry.word} [#{entry.language}]"
+        word = "#{entry.headword} [#{entry.language}]"
         from = "#{entry.from_word} [#{entry.from_language}]"
         case [entry.basis, direction]
         in ["inherited", :later] then "#{word} is inherited from #{from} (a stated etymology)"

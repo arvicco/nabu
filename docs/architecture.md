@@ -2230,6 +2230,14 @@ no key; conventions §9). Two structural consequences:
   ang, en → enm), never a reconstruction, never reversing direction
   mid-walk (an earlier word's other later words are siblings); three
   hops, three indexed reads per hop, entries capped per stage language.
+  A stage's language is matched under the registry's codemap (a
+  descendant named de joins a shelf filed under deu); the stages print
+  in the line's order (earlier nearest first, later by depth of
+  descent), and a language STATED between the word and a held stage
+  that the shelf holds no entry for (Middle High German künec between
+  Old High German kuning and German König) prints as an entryless rung,
+  said plainly to have no entry — the line's order comes from the
+  registry, so the flattened descendant lists need no stored depth.
   No spelling is guessed: a stated continuation whose spelling the
   later shelf files differently stays unjoined (a fold table's job). `cognate` (the Lewis & Short
   cognate chains) is direction-free and walks like MW's cognate rows.
