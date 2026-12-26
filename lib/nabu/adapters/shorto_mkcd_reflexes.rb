@@ -23,11 +23,17 @@ module Nabu
         Result = Data.define(:branches, :reflexes, :orphans)
 
         # Shorto's language names that carry a code of their own: the
-        # registry's nodes (Old Mon, Old/Middle/Modern Khmer, Vietnamese) and
-        # the ISO 639-3 codes of the well-identified modern languages. Every
-        # other name is display-only under the namespaced shorto-mkcd-<name>.
+        # registry's nodes (Old and Middle Mon, Old/Middle/Modern Khmer,
+        # Vietnamese) and the ISO 639-3 codes of the well-identified modern
+        # languages. Every other name is display-only under the namespaced
+        # shorto-mkcd-<name>. Middle and Late Middle Mon carry mkh-mmn, the
+        # code the registry's codemap sends to its Middle Mon stage (a lect id
+        # is not a reflex language tag): Shorto cites both from his
+        # dictionary of the Mon inscriptions of the sixth to sixteenth
+        # centuries (1971), the division the stage's band follows.
         CODES = {
           "Old Mon" => "omx", "Late Old Mon" => "omx", "Dvaravati Mon" => "omx",
+          "Middle Mon" => "mkh-mmn", "Late Middle Mon" => "mkh-mmn",
           "Old Khmer" => "okz", "Middle Khmer" => "xhm",
           "Khmer" => "khm", "Modern Khmer" => "khm", "Mod Khmer" => "khm", "Vietnamese" => "vie",
           "Modern Mon" => "mnw", "Mon" => "mnw", "Literary Mon" => "mnw", "Khasi" => "kha",

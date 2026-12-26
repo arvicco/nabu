@@ -8,9 +8,9 @@ sources:
         stage's note names this book. The shelf code keeps Shorto's own label, Proto-Mon-Khmer; the
         appendices' South Bahnaric and Palaungic sets are Proto-Mon-Khmer too (the editors' footnote)
         and sit on the same code. Reflexes carry the registry's Old Mon (omx), Old Khmer (okz),
-        Middle Khmer (xhm), Khmer (khm) and Vietnamese (vie) and ISO 639-3 codes for the
-        well-identified modern languages; Middle Mon and the rest stay display-only
-        (shorto-mkcd-<name>)"}
+        Middle Khmer (xhm), Khmer (khm) and Vietnamese (vie), Middle Mon as mkh-mmn (the codemap row
+        onto mnw:mid) and ISO 639-3 codes for the well-identified modern languages; the rest stay
+        display-only (shorto-mkcd-<name>)"}
     dating: {posture: undatable, note: "a dictionary shelf — no document date; the reflexes are
         staged by their language names (Old, Middle, Modern Mon; Old, Middle, Modern Khmer), not
         dated, and the 2006 publication is edition-class, which the inference law excludes"}
