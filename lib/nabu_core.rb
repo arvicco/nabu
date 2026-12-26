@@ -360,6 +360,7 @@ require_relative "nabu/embed"
 require_relative "nabu/tool_bootstrap"
 require_relative "nabu/sync_runner"
 require_relative "nabu/data_build"
+require_relative "nabu/reader_commands"
 require_relative "nabu/cli"
 
 # Nabu: personal research infrastructure for ingesting ancient-text corpora

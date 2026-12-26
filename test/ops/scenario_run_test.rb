@@ -132,7 +132,7 @@ class ScenarioRunTest < Minitest::Test
   end
 
   def test_a_writing_command_is_never_run
-    scenario = { "id" => 22, "commands" => ["lemma λόγος --lang grc", "export lemmas --lang grc"],
+    scenario = { "id" => 22, "commands" => ["lemma λόγος --lang grc", "export lemmas --lang grc --out exports"],
                  "result" => "missing",
                  "expect" => [{ "command" => 1, "matches" => "(?i)per million", "fails_as" => "missing" }] }
     run_set([scenario], { "lemma λόγος --lang grc" => ["raw counts", 1.0] }) do |report, calls|
@@ -143,12 +143,142 @@ class ScenarioRunTest < Minitest::Test
     on_export = scenario.merge("expect" => [{ "command" => 2, "must_include" => "x" }])
     run_set([on_export], { "lemma λόγος --lang grc" => ["raw counts", 1.0] }) do |report, _|
       assert_equal "unverified", verdict(report, 22)
+      assert_match(/--out writes/, report.verdicts.first.reasons.join)
+    end
+
+    ["sync perseus", "export --format plain", "export passages --format jsonl --lang got",
+     "export lemmas --out=elsewhere", "parallels --batch grc"].each do |text|
+      writer = { "id" => 61, "commands" => [text], "expect" => [{ "must_include" => "x" }] }
+      run_set([writer], {}) do |report, calls|
+        assert_empty calls, text
+        assert_equal "unverified", verdict(report, 61), text
+      end
     end
 
     flagged = { "id" => 60, "commands" => ["list --export-source-dossiers"], "expect" => [{ "must_include" => "x" }] }
     run_set([flagged], {}) do |report, calls|
       assert_empty calls
       assert_equal "unverified", verdict(report, 60)
+    end
+  end
+
+  # The runner's reader verbs and the lean boot's reader commands are one
+  # list: a new reader command runs here the day it is classified there.
+  def test_the_reader_verbs_are_the_reader_commands
+    run = Nabu::Ops::ScenarioRun
+    names = Nabu::ReaderCommands::NAMES
+    assert_empty names - run::READ_VERBS.keys, "a reader command the runner would refuse"
+    assert_equal %w[export formulas index runs status], (run::READ_VERBS.keys - names).sort,
+                 "a runner verb the reader command list does not name — classify it there"
+    assert_empty run::CARD_VERBS - names, "every card is a reader command"
+    assert_equal Nabu::CLI::READER_COMMANDS, names
+    %w[collocates keywords].each { |verb| assert_includes run::READER_VERBS, verb }
+  end
+
+  def test_collocates_and_keywords_run_under_the_reader_budget
+    scenario = { "id" => 26, "commands" => ["collocates λόγος --lang grc", "keywords --lang grc --century -4"],
+                 "expect" => [{ "must_include" => "λέγω" }, { "command" => 2, "must_include" => "Ἀθηναῖος" }] }
+    table = { "collocates λόγος --lang grc" => ["λέγω 12 9.1", 3.5],
+              "keywords --lang grc --century -4" => ["Ἀθηναῖος", 1.0] }
+    run_set([scenario], table) do |report, calls|
+      assert_equal 2, calls.size
+      assert_equal "pass", verdict(report, 26)
+      assert_match(/collocates.*reader budget 3\.0 s/, report.breaches.join("\n"))
+    end
+  end
+
+  # An export stub: argv must end in --out DIR (the run's scratch);
+  # +writer+ (argv, dir, call number) writes the command's files there and
+  # returns what it prints.
+  def export_runner(seen, writer)
+    lambda do |argv, timeout:|
+      _ = timeout
+      flag, dir = argv.last(2)
+      raise "export without a directed --out: #{argv.inspect}" unless flag == "--out"
+
+      seen << [argv[0...-2], dir]
+      FileUtils.mkdir_p(dir)
+      output = writer.call(argv[0...-2], dir, seen.size)
+      Outcome.new(output: output, status: 0, seconds: 1.0, timed_out: false)
+    end
+  end
+
+  def run_exports(scenarios, writer)
+    seen = []
+    with_file(scenarios) do |path|
+      report = Nabu::Ops::ScenarioRun.new(path: path, runner: export_runner(seen, writer),
+                                          today: Date.new(2026, 12, 20)).run
+      yield report, seen
+    end
+  end
+
+  SAMPLE = "export passages --lang lat --stratum century --per-cell 50 --exclude-ocr --seed 7 --format csv"
+
+  def sample_scenario(expect)
+    { "id" => 41, "commands" => [SAMPLE, SAMPLE], "expect" => expect }
+  end
+
+  # The two files a table export writes; the manifest carries a stamp.
+  def sample_writer(rows: %W[urn\na\n urn\na\n], stamps: [1, 2])
+    lambda do |_argv, dir, call|
+      File.write(File.join(dir, "passage_sample.csv"), rows[call - 1])
+      File.write(File.join(dir, "passage_sample.manifest.yml"), "generated_at: #{stamps[call - 1]}\n")
+      "passage_sample: 2 rows → #{dir}/passage_sample.csv (in 1s)\n  " \
+        "manifest → #{dir}/passage_sample.manifest.yml\n"
+    end
+  end
+
+  def test_an_export_writes_only_into_a_scratch_directory_the_run_removes
+    expect = [{ "matches" => ["(?m)^passage\\w*: [1-9][\\d,]* rows → \\S+\\.csv", "manifest → \\S+manifest\\S*"] }]
+    run_exports([sample_scenario(expect)], sample_writer) do |report, seen|
+      assert_equal "pass", verdict(report, 41)
+      assert_equal 2, seen.size
+      assert_equal Shellwords.split(SAMPLE), seen.first.first, "the scenario's own words, --out appended"
+      dirs = seen.map(&:last)
+      refute_equal dirs.first, dirs.last, "each command writes into a directory of its own"
+      dirs.each do |dir|
+        assert File.absolute_path?(dir), dir
+        refute File.exist?(dir), "the scratch directory is removed once the scenario is judged"
+        refute File.exist?(File.dirname(dir)), "and its parent, the scenario's scratch"
+      end
+      assert_equal [SAMPLE, SAMPLE], report.verdicts.first.commands.map(&:text), "the tally keeps the scenario's text"
+    end
+  end
+
+  def test_same_files_as_compares_the_written_files_by_name_and_digest
+    csv = [{ "command" => 2, "same_files_as" => { "command" => 1, "files" => "*.csv" } }]
+    run_exports([sample_scenario(csv)], sample_writer) do |report, _|
+      assert_equal "pass", verdict(report, 41)
+    end
+
+    every_file = [{ "command" => 2, "same_files_as" => 1 }]
+    run_exports([sample_scenario(every_file)], sample_writer) do |report, _|
+      assert_equal "wrong", verdict(report, 41), "the manifests differ in their stamp"
+      assert_match(/passage_sample\.manifest\.yml differs from command 1's/, report.verdicts.first.reasons.join)
+    end
+    run_exports([sample_scenario(every_file)], sample_writer(stamps: [1, 1])) do |report, _|
+      assert_equal "pass", verdict(report, 41)
+    end
+
+    run_exports([sample_scenario(csv)], sample_writer(rows: %W[urn\na\n urn\nb\n])) do |report, _|
+      assert_equal "wrong", verdict(report, 41)
+      assert_match(/passage_sample\.csv differs from command 1's/, report.verdicts.first.reasons.join)
+    end
+  end
+
+  def test_same_files_as_wants_files_and_a_run_command
+    csv = [{ "command" => 2, "same_files_as" => { "command" => 1, "files" => "*.csv" } }]
+    run_exports([sample_scenario(csv)], ->(_argv, _dir, _call) { "nothing written" }) do |report, _|
+      assert_equal "wrong", verdict(report, 41)
+      assert_match(/wrote no file matching \*\.csv/, report.verdicts.first.reasons.join)
+    end
+
+    unrun = { "id" => 42, "commands" => ["export lemmas --out x", SAMPLE],
+              "expect" => [{ "command" => 2, "same_files_as" => 1 }] }
+    run_exports([unrun], sample_writer) do |report, seen|
+      assert_equal 1, seen.size
+      assert_equal "unverified", verdict(report, 42)
+      assert_match(/command 1: not run: --out writes/, report.verdicts.first.reasons.join)
     end
   end
 

@@ -5,6 +5,7 @@ require "thor"
 require_relative "version"
 require_relative "display"
 require_relative "duration_format"
+require_relative "reader_commands"
 require_relative "cli/data"
 require_relative "cli/lect"
 require_relative "cli/layer"
@@ -52,11 +53,10 @@ module Nabu
     # A registry entry that resolves its adapter class loads the tree on
     # demand (SourceRegistry::Entry#adapter_class). Every other command,
     # and these with a writing flag, boot the whole library.
-    READER_COMMANDS = %w[
-      align axis char cite clarify cognates collocates concord define entity etym help info keywords kind
-      language lemma links list parallels person place search sense show signs tree version vocab
-    ].freeze
-    WRITING_FLAGS = /\A--(?:batch|restart|export|dry-run|workers)/
+    # The list lives in Nabu::ReaderCommands, which the scenario runner
+    # reads too.
+    READER_COMMANDS = Nabu::ReaderCommands::NAMES
+    WRITING_FLAGS = Nabu::ReaderCommands::WRITING_FLAGS
 
     def self.reader_command?(args)
       args = Array(args).map(&:to_s)

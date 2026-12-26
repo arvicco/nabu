@@ -1,12 +1,15 @@
 # frozen_string_literal: true
 
 require "date"
+require "digest"
 require "fileutils"
 require "rbconfig"
 require "shellwords"
+require "tmpdir"
 require "yaml"
 require_relative "../display"
 require_relative "../errors"
+require_relative "../reader_commands"
 require_relative "../shell"
 
 module Nabu
@@ -55,6 +58,11 @@ module Nabu
     #   fails_as:           wrong (default) | missing — what a failure of
     #                       this check means (a capability absent, not a
     #                       wrong answer)
+    #   same_files_as:      N, or {command: N, files: GLOB} — the files this
+    #                       command wrote (those matching GLOB, default
+    #                       every file) are byte for byte the files command
+    #                       N wrote, by name and sha256, and there is at
+    #                       least one (a seeded export drawn twice)
     #
     # Texts compare in NFC. The verdicts follow the scenario file's own
     # legend: pass | wrong | missing | slow | unverified.
@@ -69,11 +77,23 @@ module Nabu
     #     its max_seconds                          → slow
     #   * otherwise                                → pass
     #
-    # Only read commands run (READ_VERBS; `index doctor`, `runs list`,
-    # `runs roster`); a command with another verb or a writing flag
-    # (WRITING_FLAG) is never run. The budgets (every reader command under
-    # READER_BUDGET_S, cards under CARD_BUDGET_S, nothing over CEILING_S)
-    # list each breach by name; only the ceiling decides a verdict.
+    # Only read commands run (READ_VERBS: the reader's commands as
+    # Nabu::ReaderCommands names them, `index doctor`, `runs list`, `runs
+    # roster`, and an export table into the run's scratch directory); a
+    # command with another verb or a writing flag (WRITING_FLAG, the
+    # reader's own WRITING_FLAGS) is never run. The budgets (every reader
+    # command under READER_BUDGET_S, cards under CARD_BUDGET_S, nothing over
+    # CEILING_S) list each breach by name; only the ceiling decides a
+    # verdict.
+    #
+    # `export` writes files, so it runs only as one of its tables
+    # (EXPORT_TABLES) with `--out` appended: a directory of its own under a
+    # scratch directory the run creates for each scenario and removes once
+    # the scenario is judged. The library is read, never written (every
+    # export table opens its databases read-only). A command that names its
+    # own output (`--out`) is refused, and so is the passage stream (export
+    # passages without --stratum), which writes no file to direct and
+    # prints the whole corpus.
     #
     # A command whose program is curl or lsof asks the local front end
     # (`nabu server`) in the loopback-port form only (FRONT_END_URL and the
@@ -90,15 +110,30 @@ module Nabu
       CEILING_S = 10.0
       # The per-command kill (the review's own ceiling was two minutes).
       TIMEOUT_S = 120
+      # The cards: one record looked up, under the card budget. Every one is
+      # a reader command (a test holds them to Nabu::ReaderCommands).
       CARD_VERBS = %w[show cite signs lemma char place entity etym define sense].freeze
-      # `links` reads the links journal and the catalog only (its --db names
-      # another journal to read), so it is a reader verb like parallels.
-      READER_VERBS = %w[search concord parallels align formulas vocab cognates links].freeze
+      # The operator's reads: a whole command (nil) or only the named
+      # subcommands. `list` is a reader command but reads the whole shelf,
+      # so it keeps the ceiling as its budget.
       OPERATOR_READS = { "status" => nil, "list" => nil, "index" => %w[doctor], "runs" => %w[list roster] }.freeze
-      READ_VERBS = (CARD_VERBS + READER_VERBS).to_h { |verb| [verb, nil] }.merge(OPERATOR_READS).freeze
+      # `formulas` boots the whole library (it shares the batch producer's
+      # code), but without --batch, a writing flag, it only reads.
+      EXTRA_READER_VERBS = %w[formulas].freeze
+      # Every reader command that is neither a card nor an operator's read,
+      # derived from the one list bin/nabu boots lean (Nabu::ReaderCommands),
+      # so a new reader command (collocates, keywords) runs here without a
+      # second list to forget. `links` reads the links journal and the
+      # catalog only (its --db names another journal to read).
+      READER_VERBS = (ReaderCommands::NAMES - CARD_VERBS - OPERATOR_READS.keys + EXTRA_READER_VERBS).freeze
+      # The export tables (Nabu::ExportCLI), each writing <table>.<format>
+      # and its manifest into the directory --out names.
+      EXPORT_TABLES = %w[documents links lemmas align collation passages].freeze
+      READ_VERBS = (CARD_VERBS + READER_VERBS).to_h { |verb| [verb, nil] }
+                                              .merge(OPERATOR_READS, "export" => EXPORT_TABLES).freeze
       WRITING_FLAG = /\A--(?:export|save|out|write)/
       EXPECT_KEYS = %w[command must_include must_not_include matches first_line_matches first_hits first_entries
-                       first_lines address column_matches exit max_seconds fails_as].freeze
+                       first_lines address column_matches exit max_seconds fails_as same_files_as].freeze
       HIT_LINE = /\Aurn:/
       # The local front end (`nabu server`). A command whose program is curl
       # or lsof asks it, and runs only in the loopback-port form: every URL
@@ -322,14 +357,19 @@ module Nabu
                                      checked: true)
         end
 
-        commands, outcomes = run_commands(texts)
-        commands.each { |command| breach(id, command)&.then { |line| breaches << line } }
-        verdict, reasons, checked = decide(Array(scenario["expect"]), commands, outcomes)
-        Verdict.new(**base, verdict: verdict, reasons: reasons, commands: commands, checked: checked)
+        # The scenario's scratch (class note): every file an export writes
+        # lands under it, and it is gone once the verdict is reached.
+        Dir.mktmpdir("nabu-scenario-") do |scratch|
+          commands, outcomes = run_commands(texts, scratch)
+          commands.each { |command| breach(id, command)&.then { |line| breaches << line } }
+          verdict, reasons, checked = decide(Array(scenario["expect"]), commands, outcomes)
+          Verdict.new(**base, verdict: verdict, reasons: reasons, commands: commands, checked: checked)
+        end
       end
 
-      def run_commands(texts)
+      def run_commands(texts, scratch)
         outcomes = {}
+        @written = {}
         commands = texts.each_with_index.map do |text, index|
           argv = Shellwords.split(text.to_s)
           front = front_end_command?(argv)
@@ -338,14 +378,29 @@ module Nabu
             Command.new(index: index + 1, text: text, ran: false, seconds: nil, chars: nil, timed_out: false,
                         note: refusal)
           else
-            runner, run_argv = front ? [@program_runner, with_port(argv)] : [@runner, argv]
+            out = File.join(scratch, "command-#{index + 1}") if argv.first == "export"
+            runner, run_argv = if front then [@program_runner, with_port(argv)]
+                               elsif out then [@runner, [*argv, "--out", out]]
+                               else [@runner, argv]
+                               end
             outcome = runner.call(run_argv, timeout: @timeout)
             outcomes[index + 1] = outcome
+            @written[index + 1] = written_files(out) if out
             Command.new(index: index + 1, text: text, ran: true, seconds: outcome.seconds,
                         chars: outcome.output.to_s.size, timed_out: outcome.timed_out, note: nil)
           end
         end
         [commands, outcomes]
+      end
+
+      # { path under +dir+ => sha256 } for every file a command wrote.
+      def written_files(dir)
+        return {} unless File.directory?(dir)
+
+        Dir.glob("**/*", base: dir).sort.each_with_object({}) do |name, files|
+          path = File.join(dir, name)
+          files[name] = Digest::SHA256.file(path).hexdigest if File.file?(path)
+        end
       end
 
       # One server for the whole run, and only when a selected scenario
@@ -445,7 +500,12 @@ module Nabu
 
         allowed = READ_VERBS[verb]
         return "not run: #{verb} #{sub} is not a read command" if allowed && !allowed.include?(sub)
-        return "not run: #{argv.grep(WRITING_FLAG).first} writes" if argv.any? { |arg| arg.match?(WRITING_FLAG) }
+
+        flag = argv.find { |arg| arg.match?(WRITING_FLAG) || arg.match?(ReaderCommands::WRITING_FLAGS) }
+        return "not run: #{flag} writes" if flag
+        if verb == "export" && sub == "passages" && argv.none? { |arg| arg.start_with?("--stratum") }
+          return "not run: the passage stream prints the corpus and writes no file to direct"
+        end
 
         nil
       end
@@ -456,7 +516,8 @@ module Nabu
         unknown = checks.flat_map { |check| check.is_a?(Hash) ? check.keys - EXPECT_KEYS : ["(not a mapping)"] }
         return ["unverified", ["unknown expect key #{unknown.uniq.join(', ')}"], true] unless unknown.empty?
 
-        unrun = checks.map { |check| Integer(check.fetch("command", 1)) }.uniq.reject { |n| outcomes.key?(n) }
+        unrun = checks.flat_map { |check| [Integer(check.fetch("command", 1)), *same_files_command(check)] }
+                      .uniq.sort.reject { |n| outcomes.key?(n) }
         unless unrun.empty?
           notes = unrun.map { |n| "command #{n}: #{commands[n - 1]&.note || 'no such command'}" }
           down = unrun.all? { |n| commands[n - 1]&.note == DID_NOT_START }
@@ -470,7 +531,7 @@ module Nabu
 
         failures = checks.flat_map do |check|
           index = Integer(check.fetch("command", 1))
-          failed(check, outcomes.fetch(index)).map do |message|
+          (failed(check, outcomes.fetch(index)) + same_files_failures(check, index)).map do |message|
             [check.fetch("fails_as", "wrong"), "command #{index}: #{message}"]
           end
         end
@@ -522,6 +583,34 @@ module Nabu
         end
         messages + entry_failures(check, scope)
       end
+
+      # same_files_as: N or {command: N, files: GLOB} → [N, GLOB].
+      def same_files_spec(check)
+        value = check["same_files_as"]
+        return nil if value.nil?
+
+        value.is_a?(Hash) ? [Integer(value.fetch("command")), value.fetch("files", "*").to_s] : [Integer(value), "*"]
+      end
+
+      def same_files_command(check) = same_files_spec(check)&.first
+
+      # The files command +index+ wrote that match the glob, against those
+      # of the command named: the same names, the same sha256, at least one.
+      def same_files_failures(check, index)
+        other, glob = same_files_spec(check)
+        return [] unless other
+
+        mine = matching(@written.fetch(index, {}), glob)
+        theirs = matching(@written.fetch(other, {}), glob)
+        return ["wrote no file matching #{glob}"] if mine.empty?
+        return ["wrote #{mine.keys.join(', ')}; command #{other} wrote #{theirs.keys.join(', ')}"] unless
+          mine.keys == theirs.keys
+
+        changed = mine.keys.reject { |name| theirs[name] == mine[name] }
+        changed.map { |name| "#{name} differs from command #{other}'s" }
+      end
+
+      def matching(files, glob) = files.select { |name, _| File.fnmatch?(glob, name, File::FNM_PATHNAME) }
 
       # The checks that read entries: the addresses opening them, and the
       # shared column of their lines.
