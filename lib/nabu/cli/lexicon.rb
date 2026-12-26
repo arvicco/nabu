@@ -51,6 +51,19 @@ module Nabu
       labeled "1.1 ff."; witnesses (papyri, tablets) cite their own lines
       and are not aligned. One citation at a time.
 
+      RENDERINGS (--renderings LEMMA, no REF): how every witness of the
+      work renders one lemma of the base witness across the whole work —
+      for Greek λόγος in the New Testament, Gothic waurd, Old Church
+      Slavonic слово, Latin verbum and sermo. Read off the stored gold
+      lemmas: in the verses where the base has LEMMA, the lemmas each
+      other witness writes, ranked by the Dice score over verses
+      (2 × shared / (verses with LEMMA + verses with the lemma), 1.00 =
+      exactly the same verses), each with the verses it shares. The
+      alignment is by verse, so the first rows are the renderings and
+      the rest are company; a witness with no stored lemmas says so.
+      --base names another witness to read LEMMA in, --witness narrows
+      the others, --long shows #{Nabu::Query::AlignRenderings::LONG_SHOWN} rows each.
+
       Examples:
         nabu align MARK 2.3                 # the paralytic, five ways
         nabu align "mark 2:3"               # same — refs normalize
@@ -59,6 +72,9 @@ module Nabu
         nabu align MATT 5.25 --work nt      # explicit work id
         nabu align Iliad 1.1                # every holding of the Iliad at 1.1
         nabu align 1.1 --work tlg0012.tlg001
+        nabu align --renderings λόγος --work nt
+                                            # λόγος in Gothic, Slavonic, Latin…
+        nabu align --renderings λόγος --work nt --witness gothic-nt,marianus
 
       Use cases: read the Vorlage beside the translation (THE working method
       of comparative philology); check how each witness renders a
@@ -79,7 +95,14 @@ module Nabu
                                "(orth. base ≈ witness)"
     option :base, type: :string, banner: "LABEL",
                   desc: "With --collate: the base witness (label or document urn) each group diffs " \
-                        "against (default: the first witness in registry order)"
+                        "against (default: the first witness in registry order); with --renderings: the " \
+                        "witness whose lemma is read"
+    option :renderings, type: :string, banner: "LEMMA",
+                        desc: "Instead of one REF: how every witness of the work renders this lemma of the " \
+                              "base — the lemmas standing in the same verses, each with the verses it shares " \
+                              "and its Dice score (verse co-occurrence over the stored gold lemmas; no REF)"
+    option :witness, type: :string, banner: "LABEL[,LABEL...]",
+                     desc: "With --renderings: read only these witnesses beside the base"
     option :long, type: :boolean, default: false,
                   desc: "Lift the #{Nabu::Query::Align::MAX_REFS}-ref range ceiling and render every ref " \
                         "(compact clips a huge range by default) and name every absent witness; on a " \
@@ -89,6 +112,8 @@ module Nabu
     display_option
     def align(*ref_parts)
       ref = ref_parts.join(" ").strip
+      return align_renderings(ref) if options[:renderings]
+      raise Thor::Error, "align: --witness only applies with --renderings" if options[:witness]
       raise Thor::Error, "align: give a citation ref (e.g. MARK 2.3) or a passage urn" if ref.empty?
 
       display_mode
@@ -103,7 +128,7 @@ module Nabu
                                        .run(ref, work: options[:work], base: options[:base], long: options[:long])
         print_collation(result, long: options[:long], orthography: options[:orthography])
       else
-        raise Thor::Error, "align: --base only applies with --collate" if options[:base]
+        raise Thor::Error, "align: --base only applies with --collate or --renderings" if options[:base]
         raise Thor::Error, "align: --orthography only applies with --collate" if options[:orthography]
 
         result = Nabu::Query::Align.new(catalog: catalog, fulltext: fulltext, registry: registry)
@@ -918,6 +943,36 @@ module Nabu
       # honest attestation count, then one block per witness in registry
       # order — title, language, license label, and the sentences (urn line,
       # text line), a multi-verse sentence labeled with its full span.
+      # `align --renderings LEMMA` (Query::AlignRenderings): the whole work,
+      # no REF; its printed answer is the one `export align --renderings`
+      # prints beside its files.
+      def align_renderings(ref)
+        raise Thor::Error, "align: --renderings reads the whole work: give no REF" unless ref.empty?
+        raise Thor::Error, "align: --collate does not combine with --renderings" if options[:collate]
+
+        config = Nabu::Config.load
+        catalog = open_catalog(config)
+        fulltext = open_fulltext(config)
+        raise Thor::Error, "no corpus — run nabu sync or nabu rebuild" unless catalog && fulltext
+
+        registry = Nabu::AlignmentRegistry.load(config.alignments_path)
+        limit = options[:long] ? Nabu::Query::AlignRenderings::LONG_SHOWN : Nabu::Query::AlignRenderings::SHOWN
+        result = Nabu::Query::AlignRenderings.new(catalog: catalog, fulltext: fulltext, registry: registry)
+                                             .run(options[:renderings], work: options[:work], base: options[:base],
+                                                                        witnesses: options[:witness].to_s.split(","),
+                                                                        limit: limit)
+        languages = Nabu::Languages.new(catalog: catalog)
+        Nabu::Query::AlignRenderings.lines(result, long: options[:long], name: lambda { |code|
+          code && languages.name(code)
+        })
+                                    .each { |line| say line }
+      rescue Nabu::Query::AlignRenderings::Error, Nabu::ValidationError => e
+        raise Thor::Error, "align: #{e.message}"
+      ensure
+        catalog&.disconnect
+        fulltext&.disconnect
+      end
+
       # A single ref: the header count, then — compact — the witnesses with
       # nothing at this ref folded into the range view's summary line (the
       # 189-manuscript nt hub is mostly absent at any verse); --long lists

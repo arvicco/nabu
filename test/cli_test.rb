@@ -9322,7 +9322,7 @@ class CLITest < Minitest::Test
     with_collation_corpus do |config|
       _out, err, status = with_config(config) { run_cli(["align", "MARK 2.3", "--base", "ccmh-marianus"]) }
       assert_equal 1, status
-      assert_match(/--base only applies with --collate/, err)
+      assert_match(/--base only applies with --collate or --renderings/, err)
     end
   end
 

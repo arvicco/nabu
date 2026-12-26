@@ -24,6 +24,7 @@ run on the live library on 25 December 2026 and answered as described.
 | Read a passage | `nabu show URN` | `nabu_show` | `nabu show urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — the line, its licence and date, the work's other holdings |
 | Mend a reference | `nabu clarify QUERY` | `nabu_clarify` | `nabu clarify "Aenied 1.1"` — Aeneid 1.1, the misspelling named as a guess |
 | One verse in every witness | `nabu align REF` | `nabu_align` | `nabu align "MARK 2.3"` — Greek, Latin, Gothic, Armenian, Slavonic … |
+| How each version renders a word | `nabu align --renderings LEMMA --work ID` | command line only | `nabu align --renderings λόγος --work nt` — Gothic *waurd*, Slavonic *слово*, Latin *verbum* and *sermo*, each with its verses |
 | Who quotes this passage | `nabu parallels URN` | `nabu_parallels` | `nabu parallels urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — the texts that quote μῆνιν ἄειδε |
 | The mined cross-references | `nabu links URN` | `nabu_links` | `nabu links urn:nabu:sblgnt:matt:4.4` — the verse's other editions and the patristic echoes |
 | Formulas and a text's vocabulary | `nabu formulas SCOPE` · `nabu vocab URN` | command line only | `nabu formulas aspr --min-count 5` — *saga hwæt ic hatte* among the Old English formulas |
@@ -464,6 +465,29 @@ Cyrillic and a Latin-transliteration witness can be mechanically collated.
 
 ```
 $ bin/nabu align "MARK 2.3" --collate --base zographensis
+```
+
+**Renderings** (`nabu align --renderings LEMMA --work ID`) answers a
+translator's question over a whole aligned work: how does each version
+render one word of the base? In the verses where the base witness has the
+lemma, it lists the lemmas each other witness writes, from the gold
+lemmas the treebanks store, each with the number of verses it shares and
+a Dice score over verses (1.00 = exactly the same verses). The alignment
+is by verse, not word by word, so the first rows are the renderings and
+the rest are their company; a witness that stores no lemmas says so.
+`--witness` narrows the versions read, `--base` reads the lemma in
+another witness, and `nabu export align --renderings LEMMA` prints the
+same answer beside the verse pairs it writes.
+
+```
+$ bin/nabu align --renderings λόγος --work nt --witness gothic-nt,marianus
+gothic-nt — Gothic [got]   license: nc   137 of the 300 verses attested
+    lemma    verses   Dice
+    waurd       127   0.84
+    …
+marianus — Old Church Slavonic [chu]   license: nc   118 of the 300 verses attested
+    lemma    verses   Dice
+    слово       117   0.98
 ```
 
 **Citation** (`nabu cite URN`) prints a passage or a whole document as a

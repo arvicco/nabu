@@ -58,7 +58,7 @@ capabilities:
     surfaces: {cli: [clarify], mcp: [nabu_clarify]}
     layers: [catalog, clarify_lane]
   alignment:
-    desc: one citation rendered across every witness of a registered work
+    desc: one citation rendered across every witness of a registered work, and how each witness renders one lemma of the base across the work (align --renderings)
     surfaces: {cli: [align], mcp: [nabu_align]}
     layers: [catalog, alignment_refs, project_config]
   dictionary:
