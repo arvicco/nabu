@@ -1,0 +1,20 @@
+wiktionary-tai-pro:   # 02-sources row 924
+  adapter: Nabu::Adapters::WiktionaryTaiPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, sea]
+  wired: false   # waits on its registry node, then the first sync:
+                 # tai:pro is not yet in nabu-lects.
+                 # EXPECT 1 dictionary doc → 163 entries / 1,535 reflex rows (15
+                 # etymon + 1,520 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the tai-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Tai entries (lang_code tai-pro, stored
+  # tai-pro): a Proto-Tai reconstruction shelf: reconstructed headwords with
+  # descendant trees into Northern, Central and Southwestern Tai (Thai, Lao,
+  # Zhuang, Tày). Beside it: the Tày and Zhuang shelves (wiktionary-tyz,
+  # wiktionary-za). The WiktionaryKaikki mold on the wiktextract route (the
+  # split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

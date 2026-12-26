@@ -1,0 +1,20 @@
+wiktionary-sit-bdi-pro:   # 02-sources row 915
+  adapter: Nabu::Adapters::WiktionarySitBdiPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, tibetan]
+  wired: false   # waits on its registry node, then the first sync:
+                 # sit-bdi:pro is not yet in nabu-lects.
+                 # EXPECT 1 dictionary doc → 236 entries / 1,282 reflex rows (94
+                 # etymon + 1,188 descendant), 1 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the sit-bdi-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Bodish entries (lang_code sit-bdi-pro, stored
+  # sit-bdi-pro): a Proto-Bodish reconstruction shelf: reconstructed headwords
+  # with descendant trees into Tibetic, East Bodish and Dakpa–Dzala. Beside
+  # it: StarLing's Sino-Tibetan base (starling-stibet) and the Tibetan shelf
+  # (wiktionary-bo). The WiktionaryKaikki mold on the wiktextract route (the
+  # split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

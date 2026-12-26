@@ -1,0 +1,18 @@
+wiktionary-tuw-pro:   # 02-sources row 906
+  adapter: Nabu::Adapters::WiktionaryTuwPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, mongolic]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 326 entries / 3,203 reflex rows (28
+                 # etymon + 3,175 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the tuw-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Tungusic entries (lang_code tuw-pro, stored
+  # tuw-pro): a Proto-Tungusic reconstruction shelf: reconstructed headwords
+  # with descendant trees into the Tungusic languages, Jurchen and Manchu
+  # among them. Beside it: StarLing's Tungusic base (starling-tunget). The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

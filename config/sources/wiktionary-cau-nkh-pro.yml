@@ -1,0 +1,18 @@
+wiktionary-cau-nkh-pro:   # 02-sources row 904
+  adapter: Nabu::Adapters::WiktionaryCauNkhPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 372 entries / 1,157 reflex rows (4
+                 # etymon + 1,153 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the cau-nkh-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Nakh entries (lang_code cau-nkh-pro, stored
+  # cau-nkh-pro): a Proto-Nakh reconstruction shelf: reconstructed headwords
+  # with descendant trees into Vainakh (Chechen, Ingush) and Bats. Beside it:
+  # StarLing's Nakh base (starling-nakhet). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own);
+  # CC BY-SA + GFDL → attribution.
+  sync_policy: manual

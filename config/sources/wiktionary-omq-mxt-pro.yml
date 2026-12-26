@@ -1,0 +1,20 @@
+wiktionary-omq-mxt-pro:   # 02-sources row 914
+  adapter: Nabu::Adapters::WiktionaryOmqMxtPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, americas]
+  wired: false   # waits on its registry node, then the first sync:
+                 # omq-mxt:pro is not yet in nabu-lects.
+                 # EXPECT 1 dictionary doc → 245 entries / 1,623 reflex rows (1
+                 # etymon + 1,622 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the omq-mxt-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Mixtec entries (lang_code omq-mxt-pro, stored
+  # omq-mxt-pro): a Proto-Mixtec reconstruction shelf: reconstructed headwords
+  # with descendant trees into some thirty Mixtec varieties (San Miguel el
+  # Grande, San Juan Colorado, Yosondúa, Magdalena Peñasco). Beside it: no
+  # Mixtec lexicon is held. The WiktionaryKaikki mold on the wiktextract route
+  # (the split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

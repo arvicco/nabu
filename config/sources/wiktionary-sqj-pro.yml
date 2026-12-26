@@ -1,0 +1,19 @@
+wiktionary-sqj-pro:   # 02-sources row 917
+  adapter: Nabu::Adapters::WiktionarySqjPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 214 entries / 570 reflex rows (185
+                 # etymon + 385 descendant), 0 glossless, 0 headwordless skips (dry
+                 # parse 2026-12-26 of the sqj-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Albanian entries (lang_code sqj-pro, stored
+  # sqj-pro): a Proto-Albanian reconstruction shelf: reconstructed headwords
+  # with descendant trees into Albanian and its dialects, beside the Balkan
+  # loans Wiktionary cites. Beside it: the Old Albanian texts
+  # (titus-old-albanian); no Albanian lexicon is held. The WiktionaryKaikki
+  # mold on the wiktextract route (the split of the shared dump, no request of
+  # its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

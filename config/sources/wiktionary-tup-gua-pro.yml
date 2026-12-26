@@ -1,0 +1,20 @@
+wiktionary-tup-gua-pro:   # 02-sources row 922
+  adapter: Nabu::Adapters::WiktionaryTupGuaPro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, americas]
+  wired: false   # waits on its registry node, then the first sync:
+                 # tup-gua:pro is not yet in nabu-lects.
+                 # EXPECT 1 dictionary doc → 191 entries / 2,500 reflex rows (8
+                 # etymon + 2,492 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the tup-gua-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Tupi-Guarani entries (lang_code tup-gua-pro,
+  # stored tup-gua-pro): a Proto-Tupi-Guarani reconstruction shelf:
+  # reconstructed headwords with descendant trees into Old Tupi, Guarani and
+  # the other Tupi-Guarani languages (Guarayu, Guajajára, Urubú-Kaapor, Mbyá).
+  # Beside it: the Old Tupi shelf (wiktionary-tpw). The WiktionaryKaikki mold
+  # on the wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

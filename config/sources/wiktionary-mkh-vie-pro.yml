@@ -1,0 +1,20 @@
+wiktionary-mkh-vie-pro:   # 02-sources row 925
+  adapter: Nabu::Adapters::WiktionaryMkhViePro
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, sea]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 149 entries / 811 reflex rows (45
+                 # etymon + 766 descendant), 1 glossless, 0 headwordless skips (dry
+                 # parse 2026-12-26 of the mkh-vie-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Vietic entries (lang_code mkh-vie-pro, stored
+  # mkh-vie-pro): a Proto-Vietic reconstruction shelf: reconstructed headwords
+  # with descendant trees into Vietnamese–Muong and the other Vietic languages
+  # (Tho, Arem, Chut, Maleng, Thavung). Beside it: Shorto's Mon-Khmer
+  # Comparative Dictionary (shorto-mkcd) and the Vietnamese shelf
+  # (wiktionary-vi). The WiktionaryKaikki mold on the wiktextract route (the
+  # split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual
