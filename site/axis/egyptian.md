@@ -9,7 +9,7 @@ description: >-
 
 The Egyptian-Coptic continuum: the TLA corpora and word list (tla-hf, aes, aed), the Coptic lexicon with its egy-cop crosswalk, and Coptic Scriptorium.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: AES (`aes`) · Coptic Scriptorium corpora (release v6.3.1) (`coptic-scriptorium`) · Elephantine (`elephantine`) · Persons and Names of the Middle Kingdom and early New Kingdom (PNM, version 6) (`pnm`) · Thesaurus Linguae Aegyptiae (`tla-hf`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: AES (`aes`) · Coptic Scriptorium corpora (`coptic-scriptorium`) · Elephantine (`elephantine`) · Persons and Names of the Middle Kingdom and early New Kingdom (`pnm`) · Thesaurus Linguae Aegyptiae (`tla-hf`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 

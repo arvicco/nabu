@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: hebrew
   origin: hand-tuned
-  sources: "bdb-aramaic bdb-full ben-yehuda ben-yehuda-dictionary bhsa bridging dicta-bavli dicta-library digital-mishnah digital-mishnah-tosefta dss dtucph-sp elephantine etcbc-targum extrabiblical hebrew-lexicon hexapla iip jastrow klein krupnik levita-animadversions mam oshb pgp-geniza sdbh sefaria sefaria-lexicons sefer-hashorashim stepbible-lexicons stepbible-tahot ud wiktionary-arc wiktionary-myz"
+  sources: "arukh bdb-aramaic bdb-full ben-yehuda ben-yehuda-dictionary bhsa bridging dicta-bavli dicta-library digital-mishnah digital-mishnah-tosefta dss dtucph-sp elephantine etcbc-targum extrabiblical hebrew-lexicon hexapla iip jastrow klein krupnik levita-animadversions mam oshb pgp-geniza sdbh sefaria sefaria-lexicons sefer-hashorashim stepbible-lexicons stepbible-tahot ud wiktionary-arc wiktionary-myz"
 ---
 
 # The Hebraist — the `hebrew` desk
@@ -23,6 +23,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 <!-- nabu:skill-sources:begin — generated from config/sources/ by `rake skills:scaffold`; edit outside this block -->
 | Source | Upstream | License class |
 | --- | --- | --- |
+| `arukh` | Nathan of Rome, Sefer he-Arukh (Kohut's text) with English translation — Open Seforim | attribution |
 | `bdb-aramaic` | Brown–Driver–Briggs, the Biblical Aramaic lexicon (1906) — Sefaria | open |
 | `bdb-full` | Brown–Driver–Briggs Hebrew and English Lexicon (1906), full text — Sefaria | open |
 | `ben-yehuda` | Project Ben-Yehuda — the public-domain dump, pre-modern layer (piyyut, Andalusian and medieval-to-Renaissance Hebrew) | open |

@@ -73,7 +73,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these twenty-four answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 26 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -92,6 +92,7 @@ A source wears every desk it serves — these twenty-four answer this desk. Hold
 | `ninjal-textdb` | texts | attribution | 3 docs / 22,105 passages / 32,878 entries |
 | `nrct` | feature module | attribution | historical placenames of Japan — the Japanese place lane |
 | `okinawa-go-jiten` | dictionary | attribution | 14,549 entries |
+| `omoro-soshi` | texts | attribution | 22 docs / 1,626 passages |
 | `oncoj` | annotated corpus | attribution | 4,991 docs / 33,192 passages |
 | `oncoj-lexicon` | dictionary | attribution | 5,869 entries |
 | `robbeetstriangulation` | dictionary | attribution | 3,173 entries |
@@ -101,8 +102,9 @@ A source wears every desk it serves — these twenty-four answer this desk. Hold
 | `wiktionary-jpx-pro` | dictionary | attribution | 470 entries |
 | `wiktionary-jpx-ryu-pro` | dictionary | attribution | 483 entries |
 | `wiktionary-recon` | dictionary | attribution | 376,415 entries |
+| `wiktionary-ryu` | dictionary | attribution | 1,203 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `jpn` 455,225 · `zho` 430,294 · `lzh` 63,831 · `ryu` 14,549 · `ojp` 11,413 · `tut` 3,173 · `ain` 2,078 · `jpx-ryu-pro` 483 · `jpx-pro` 470 · `eng` 2.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `jpn` 455,225 · `zho` 430,294 · `lzh` 63,831 · `ryu` 15,774 · `ojp` 11,413 · `tut` 3,173 · `ain` 2,078 · `jpx-ryu-pro` 483 · `jpx-pro` 470 · `eng` 2.
 
 **Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 26 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 57 more (`nabu axis japonic` lists all).
 

@@ -80,7 +80,7 @@ A source wears every desk it serves — these nineteen answer this desk. Holding
 | `ganjoor` | texts | attribution | 126,165 docs / 1,453,355 passages |
 | `iedc` | texts | open | 1,316 docs / 5,493 passages |
 | `openampd` | texts | nc | 149 docs / 1,303 passages |
-| `oracc` | tablets | open | 141,993 docs / 2,235,206 passages / 280,190 entries |
+| `oracc` | tablets | open | 142,324 docs / 2,240,930 passages / 282,554 entries |
 | `parsipy-stems` | dictionary | open | 9,717 entries |
 | `perseus-farsilit` | texts | attribution | 2 docs / 17,637 passages |
 | `shkz` | texts | open | 3 docs / 153 passages |
@@ -95,7 +95,7 @@ A source wears every desk it serves — these nineteen answer this desk. Holding
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `sux` 289,202 · `akk` 177,002 · `fas` 146,364 · `qpn` 102,789 · `und` 74,258 · `akk-x-stdbab` 27,276 · `eng` 20,279 · `akk-x-neoass` 19,031 · `hit` 14,678 · `pal` 10,031 … and 46 more (`nabu axis iranian` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `sux` 289,975 · `akk` 177,350 · `fas` 146,364 · `qpn` 103,070 · `und` 74,258 · `akk-x-stdbab` 27,786 · `eng` 20,422 · `akk-x-neoass` 19,031 · `hit` 14,678 · `pal` 10,031 … and 46 more (`nabu axis iranian` lists all).
 
 ## Terminal setup
 

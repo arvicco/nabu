@@ -9,7 +9,7 @@ description: >-
 
 Cross-cutting by design: SuttaCentral, CBETA, SARIT, and GRETIL whole — membership is whole-source, so GRETIL rides here although only part of its shelf is Buddhist — and the Derge Kangyur and Tengyur: the fourth canon leg.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: CBETA (`cbeta`) · MITRA-parallel (`mitra-parallel`) · rKTs Kanjur e-texts: the Lhasa and Lithang Kanjur (Resources for Kanjur and Tanjur Studies, Vienna) (`rkts-kanjur`) · Digital Derge Tengyur (Esukhia/Barom Theksum Choling faithful copy of the Derge edition) (`derge-tengyur`) · GRETIL (`gretil`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: CBETA (`cbeta`) · MITRA-parallel (`mitra-parallel`) · rKTs Kanjur e-texts (`rkts-kanjur`) · Digital Derge Tengyur (`derge-tengyur`) · GRETIL (`gretil`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 

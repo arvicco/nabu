@@ -9,7 +9,7 @@ description: >-
 
 The Uralic family whole, Finnic and Saami to Hungarian, Mordvin, Permic, Ob-Ugric and Samoyedic. It opens on the held Finnic shelves (VKS's Old Literary Finnish of 1543–1810, VAKK's Old Written Estonian, the Estonian books of DIGAR in uncorrected OCR, the Estonian Wiktionary) and the comparative layer (UraLex's basic-vocabulary cognate sets; the Proto-Uralic, Proto-Finnic and Proto-Saami Wiktionary shelves; the West Old Turkic loans into Hungarian). The Old Hungarian codices, the Finnic folk poetry, the small Finnic languages, the Saami, Mordvin, Permic, Mari, Ob-Ugric and Samoyedic corpora and the Uralic treebanks join as their packets land. Where a language has little written history, modern fieldwork documentation is in scope, its recording period stated.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: ERAB (`erab`) · SKVR (`skvr`) · GiellaLT corpora (`giellalt-corpus`) · GiellaLT dictionaries (`giellalt-dicts`) · DIGAR corpus of freely usable publications (National Library of Estonia) (`digar-corpora`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: ERAB (`erab`) · SKVR (`skvr`) · GiellaLT corpora (`giellalt-corpus`) · GiellaLT dictionaries (`giellalt-dicts`) · DIGAR corpus of freely usable publications (`digar-corpora`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -36,7 +36,7 @@ nabu search WORD --axis uralic   # a query scoped to this desk's shelves
 
 ## The shelves
 
-A source wears every desk it serves — these 55 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 56 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -67,6 +67,7 @@ A source wears every desk it serves — these 55 answer this desk. Holdings are 
 | `wiktionary-et` | dictionary | attribution | 13,549 entries |
 | `wiktionary-hu` | dictionary | attribution | 41,759 entries |
 | `wiktionary-izh` | dictionary | attribution | 9,187 entries |
+| `wiktionary-kca-pro` | dictionary | attribution | not synced yet |
 | `wiktionary-koi` | dictionary | attribution | 345 entries |
 | `wiktionary-kpv` | dictionary | attribution | 1,162 entries |
 | `wiktionary-krl` | dictionary | attribution | 1,171 entries |

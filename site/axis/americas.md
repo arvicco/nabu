@@ -9,7 +9,7 @@ description: >-
 
 The indigenous-Americas lane, colonial-era first: Ticha's Valley Zapotec TEI (Córdova's 1578 Arte, Agüero's 1666 Miscelaneo, the testaments and their period Spanish translations), the Royal Danish Library's Guaman Poma Nueva corónica (Spanish with Quechua and Aymara passages), and the UD Tupinambá and Old Guaraní treebanks of the Jesuit grammars and catechisms — the modern UD treebanks of American languages deliberately out.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: LANGAS (`langas`) · Guaman Poma, Nueva corónica y buen gobierno (Royal Danish Library digital edition) (`guaman-poma`) · Wiktionary Classical Nahuatl (`wiktionary-nci`) · NorthPeruLex (`northperulex`) · A Preliminary Mayan Etymological Dictionary (Kaufman with Justeson 2003; lexibank/kaufmanpmed CLDF) (`kaufman-pmed`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: LANGAS (`langas`) · Guaman Poma, Nueva corónica y buen gobierno (`guaman-poma`) · Wiktionary Classical Nahuatl (`wiktionary-nci`) · NorthPeruLex (`northperulex`) · A Preliminary Mayan Etymological Dictionary (`kaufman-pmed`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -32,7 +32,7 @@ nabu search WORD --axis americas   # a query scoped to this desk's shelves
 
 ## The shelves
 
-A source wears every desk it serves — these twelve answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these seventeen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -44,12 +44,17 @@ A source wears every desk it serves — these twelve answer this desk. Holdings 
 | `popolwuj` | texts | attribution | 2 docs / 293 passages |
 | `ticha` | texts | attribution | 93 docs / 1,103 passages |
 | `ud` | treebank | nc | 143 docs / 430,465 passages |
+| `wiktionary-alg-pro` | dictionary | attribution | 309 entries |
 | `wiktionary-arn` | dictionary | attribution | 912 entries |
+| `wiktionary-ath-pro` | dictionary | attribution | not synced yet |
 | `wiktionary-hai` | dictionary | attribution | 204 entries |
+| `wiktionary-nai-mus-pro` | dictionary | attribution | not synced yet |
 | `wiktionary-nci` | dictionary | attribution | 4,697 entries |
+| `wiktionary-omq-mxt-pro` | dictionary | attribution | not synced yet |
 | `wiktionary-tpw` | dictionary | attribution | 1,563 entries |
+| `wiktionary-tup-gua-pro` | dictionary | attribution | not synced yet |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `nci` 4,744 · `sai` 3,660 · `myn` 3,034 · `tpw` 1,563 · `spa` 1,281 · `arn` 912 · `hai` 204 · `gn` 80 · `eng` 55 · `qwc` 31 … and 6 more (`nabu axis americas` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `nci` 4,744 · `sai` 3,660 · `myn` 3,034 · `tpw` 1,563 · `spa` 1,281 · `arn` 912 · `alg-pro` 309 · `hai` 204 · `gn` 80 · `eng` 55 … and 7 more (`nabu axis americas` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 41 more (`nabu axis americas` lists all).
 

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: germanic
   origin: generated
-  sources: "adl aspr blbooks bokselskap bosworth-toller clark-hall cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc doec dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fritzner fsv-lexica grand-tour hab-edoc helipad helsinki ibsen-skrifter icepahc ipchg iswoc kalkar koenigsfelden leme lnb-newspapers luebben-walther mayhew-skeat med-headwords memo menota menotec mhdbdb nb-no nysvenska oedt oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus sdhk sks stationers-register statutes-realm transcriboquest-2025 ud wellcome wiktionary-ang wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-goh wiktionary-got wiktionary-non wiktionary-odt wiktionary-ofs wiktionary-osx wiktionary-sco wulfila ycoe ycoep zoega"
+  sources: "adl aspr blbooks bokselskap bosworth-toller clark-hall cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc doec dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fritzner fsv-lexica grand-tour hab-edoc helipad helsinki ibsen-skrifter icepahc ipchg iswoc kalkar koenigsfelden leme lnb-newspapers luebben-walther mayhew-skeat med-headwords memo menota menotec mhdbdb nb-no nysvenska oedt oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus sdhk sks stationers-register statutes-realm transcriboquest-2025 ud wellcome wiktionary-ang wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-gmq-pro wiktionary-goh wiktionary-got wiktionary-non wiktionary-odt wiktionary-ofs wiktionary-osx wiktionary-sco wulfila ycoe ycoep zoega"
 ---
 
 # The Germanicist — the `germanic` desk
@@ -94,6 +94,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `wiktionary-enm` | Wiktionary Middle English — kaikki.org machine-readable extract | attribution |
 | `wiktionary-gmh` | Wiktionary Middle High German — kaikki.org machine-readable extract | attribution |
 | `wiktionary-gmq-osw` | Wiktionary Old Swedish — kaikki.org machine-readable extract | attribution |
+| `wiktionary-gmq-pro` | Wiktionary Proto-Norse — kaikki.org machine-readable extract | attribution |
 | `wiktionary-goh` | Wiktionary Old High German — kaikki.org machine-readable extract | attribution |
 | `wiktionary-got` | Wiktionary Gothic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-non` | Wiktionary Old Norse — kaikki.org machine-readable extract | attribution |

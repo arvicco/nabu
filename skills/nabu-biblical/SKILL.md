@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: biblical
   origin: hand-tuned
-  sources: "abbott-smith arak29-bible bdb-aramaic bdb-full betamasaheft-works bhsa biblia-medieval bridging cntr coptic-scriptorium dss dtucph-sp ebible-pacific elizabeth-bible eng-web erzya-nt-1821 etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical hebrew-lexicon hexapla igntp levita-animadversions macula-greek mam ocp opengnt oshb peshitta rp-byzantine sblgnt sdbh sefaria sefer-hashorashim sheneset stepbible-lexicons stepbible-tagnt stepbible-tahot syriac-corpus syriac-htr-gt theot tischendorf typikon-bible ud vulgate wulfila"
+  sources: "abbott-smith arak29-bible bdb-aramaic bdb-full betamasaheft-works bhsa biblia-medieval bridging cntr compaul coptic-scriptorium dss dtucph-sp ebible-pacific elizabeth-bible eng-web erzya-nt-1821 etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical hebrew-lexicon hexapla igntp igntp-coptic levita-animadversions macula-greek mam ocp opengnt oshb peshitta rp-byzantine sblgnt sdbh sefaria sefer-hashorashim sheneset stepbible-lexicons stepbible-tagnt stepbible-tahot syriac-corpus syriac-htr-gt theot tischendorf typikon-bible ud vulgate wulfila"
 ---
 
 # The Biblical scholar — the `biblical` desk
@@ -32,6 +32,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `biblia-medieval` | Biblia Medieval — paleographic transcriptions of the medieval Castilian Bibles, verse-aligned | attribution |
 | `bridging` | ETCBC bridging — OSHB↔BHSA word-level crosswalk (Text-Fabric tf/2021 module) | attribution |
 | `cntr` | CNTR — Center for New Testament Restoration electronic transcriptions (early Greek NT witnesses, MES) | attribution |
+| `compaul` | COMPAUL — the Old Latin witnesses of Romans, 1–2 Corinthians and Galatians | attribution |
 | `coptic-scriptorium` | Coptic Scriptorium corpora (release v6.3.1) | nc |
 | `dss` | DSS — Dead Sea Scrolls (Abegg/ETCBC, Text-Fabric tf/2.0.6) | nc |
 | `dtucph-sp` | The CACCHT Samaritan Pentateuch (DT-UCPH, Text-Fabric tf/7.5.0) | nc |
@@ -45,7 +46,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `extrabiblical` | ETCBC extrabiblical — Non-Masoretic texts related to the Hebrew Bible (Text-Fabric tf/0.2) | nc |
 | `hebrew-lexicon` | OSHB Hebrew Lexicon — augmented Strong's + BDB outline (openscriptures) | attribution |
 | `hexapla` | Göttingen Hexapla Database (NAWG) — 2 Samuel and the Psalms (Text-Fabric tf/0.1) | nc |
-| `igntp` | IGNTP — transcriptions of the Greek manuscripts of Ephesians (Editio Critica Maior) | attribution |
+| `igntp` | IGNTP — transcriptions of Greek New Testament manuscripts (Ephesians, Galatians, Romans; GA 655) | attribution |
+| `igntp-coptic` | Coptic New Testament manuscripts for the Editio Critica Maior — Sahidic John; Sahidic and Lycopolitan Paul | attribution |
 | `levita-animadversions` | Elias Levita, Animadversions on Radak's Sefer HaShorashim (Berlin, 1847) — Sefaria | open |
 | `macula-greek` | MACULA Greek Linguistic Datasets — SBLGNT word-level TSV (Clear Bible / Biblica) | attribution |
 | `mam` | Miqra according to the Masorah (MAM) | attribution |

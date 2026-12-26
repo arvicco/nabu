@@ -72,7 +72,7 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 | `edubba-overlay` | feature module | attribution | didactic overlay — course keywords and chapters on the sign cards |
 | `etcsl` | texts | nc | 775 docs / 42,577 passages |
 | `mtaac` | texts | open | 977 docs / 10,461 passages |
-| `oracc` | tablets | open | 141,993 docs / 2,235,206 passages / 280,190 entries |
+| `oracc` | tablets | open | 142,324 docs / 2,240,930 passages / 282,554 entries |
 | `osl` | feature module | open | Oracc Sign List — signs, values and codepoints behind nabu signs |
 | `pna` | feature module | attribution | person authority of the Neo-Assyrian Empire, with attestations |
 | `rsti` | texts | nc | 5,147 docs / 3,305 passages |
@@ -83,7 +83,7 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 | `wiktionary-hit` | dictionary | attribution | 481 entries |
 | `wiktionary-sux` | dictionary | attribution | 2,499 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `sux` 296,770 · `akk` 204,381 · `qpn` 102,789 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,276 · `eng` 20,659 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `sux` 297,543 · `akk` 204,729 · `qpn` 103,070 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,786 · `eng` 20,802 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 38 more (`nabu axis cuneiform` lists all).
 

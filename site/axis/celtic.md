@@ -56,10 +56,11 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 31 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 32 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
+| `bardic` | texts | research_private | not synced yet |
 | `br-wikisource` | texts | attribution | 3,155 docs / 137,115 passages |
 | `celt` | texts | research_private | 491 docs / 123,564 passages |
 | `corph` | texts | attribution | 76 docs / 17,942 passages |

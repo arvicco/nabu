@@ -15,7 +15,7 @@ made **Classical Arabic the largest language on the shelves — 33.3
 million passages** — with the Persian lane (`fas`) riding the same
 corpus. Holdings below are read live.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: OpenITI (`openiti`) · Princeton Geniza Project (`pgp-geniza`) · The Arabic Lexicon (Hawramani) (`hawramani-lexicon`) · Glossarium Græco-Arabicum (BBAW) (`glossga`) · Lane's Arabic-English Lexicon (Perseus digitization, Alpheios edition) (`lane-lexicon`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: OpenITI (`openiti`) · Princeton Geniza Project (`pgp-geniza`) · The Arabic Lexicon (`hawramani-lexicon`) · Glossarium Græco-Arabicum (`glossga`) · Lane's Arabic-English Lexicon (`lane-lexicon`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 

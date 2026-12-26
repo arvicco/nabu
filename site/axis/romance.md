@@ -18,7 +18,7 @@ the 842 *Serments de Strasbourg* onward, and the **UD Romance treebanks**
 (Tuscan charters, Dante's Latin, Old French, Old Romanian) carrying the
 gold annotation — four gold-lemma languages: `fro`, `frm`, `ro`, `ota`.
 
-**Main holdings**: Base de français médiéval (`bfm`) · Biblia Medieval (`biblia-medieval`) · Cantigas Medievais Galego-Portuguesas (Projeto Littera) (`cantigas`) · CTILC public-domain works slice (`ctilc`) · Théâtre Classique (`theatre-classique`) · Littré, Dictionnaire de la langue française (1863–1877) (`littre`). The full table of sources is [below](#the-shelves).
+**Main holdings**: Base de français médiéval (`bfm`) · Biblia Medieval (`biblia-medieval`) · Cantigas Medievais Galego-Portuguesas (`cantigas`) · CTILC public-domain works slice (`ctilc`) · Théâtre Classique (`theatre-classique`) · Littré, Dictionnaire de la langue française (`littre`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -119,7 +119,7 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `nb-no` | texts | open | 9 docs / 3,940 passages |
 | `noscemus` | texts | attribution | 1,038 docs / 555,797 passages |
 | `openmgh` | texts | attribution | 153 docs / 36,143 passages |
-| `osta` | texts | nc | 756 docs / 5,208 passages |
+| `osta` | texts | nc | 758 docs / 5,214 passages |
 | `pleias-french-books` | texts | open | 6,477 docs / 1,107,938 passages |
 | `saenkoromance` | dictionary | attribution | 465 entries |
 | `salom` | texts | attribution | 1 docs / 10,685 passages |
@@ -138,7 +138,7 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `wiktionary-osp` | dictionary | attribution | 1,501 entries |
 | `wiktionary-pro` | dictionary | attribution | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lat` 332,366 · `cat` 199,652 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,698 … and 55 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lat` 332,366 · `cat` 199,652 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,700 … and 55 more (`nabu axis romance` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
 

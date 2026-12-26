@@ -17,7 +17,7 @@ Library collections (the Hikayat Aceh, the Sejarah Melayu); and the
 **Thai Collected Chronicles** (Prachum Phongsawadan) in their pre-1930
 printings, Buddhist-era years converted.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: DHARMA Nusantara philology (the kakawin library and Old Sundanese texts) (`dharma-javanese-texts`) · DHARMA Corpus des inscriptions khmères (Old Khmer epigraphy) (`dharma-khmer`) · OBI (`obi-burmese`) · Balinese Wikisource (`ban-wikisource`) · Thai Wikisource (`th-wikisource`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: DHARMA Nusantara philology (`dharma-javanese-texts`) · DHARMA Corpus des inscriptions khmères (`dharma-khmer`) · OBI (`obi-burmese`) · Balinese Wikisource (`ban-wikisource`) · Thai Wikisource (`th-wikisource`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -44,7 +44,7 @@ nabu search WORD --axis sea   # a query scoped to this desk's shelves
 
 ## The shelves
 
-A source wears every desk it serves — these seventeen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty-two answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -63,10 +63,15 @@ A source wears every desk it serves — these seventeen answer this desk. Holdin
 | `shorto-mkcd` | dictionary | attribution | 3,001 entries |
 | `su-wikisource` | texts | attribution | 78 docs / 8,351 passages |
 | `th-wikisource` | texts | attribution | 92 docs / 11,006 passages |
+| `wiktionary-aav-pro` | dictionary | attribution | 206 entries |
+| `wiktionary-map-pro` | dictionary | attribution | 363 entries |
+| `wiktionary-mkh-vie-pro` | dictionary | attribution | 149 entries |
 | `wiktionary-okz` | dictionary | attribution | 510 entries |
+| `wiktionary-poz-mly-pro` | dictionary | attribution | not synced yet |
 | `wiktionary-poz-pro` | dictionary | attribution | 741 entries |
+| `wiktionary-tai-pro` | dictionary | attribution | not synced yet |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `okz` 9,941 · `kaw` 3,633 · `mkh-pro` 3,001 · `obr` 1,163 · `okz-Latn` 880 · `poz-pro` 741 · `kaw-Bali` 701 · `ban-Bali` 542 · `san-Latn` 496 · `my` 282 … and 21 more (`nabu axis sea` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `okz` 9,941 · `kaw` 3,633 · `mkh-pro` 3,001 · `obr` 1,163 · `okz-Latn` 880 · `poz-pro` 741 · `kaw-Bali` 701 · `ban-Bali` 542 · `san-Latn` 496 · `map-pro` 363 … and 24 more (`nabu axis sea` lists all).
 
 ---
 

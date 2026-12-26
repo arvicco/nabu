@@ -9,7 +9,7 @@ description: >-
 
 The early vernaculars of the eastern Baltic shore, where the Reformation and the Counter-Reformation first put Baltic and Finnic languages into print: SENIE's Old Latvian (1507–1800 — the catechisms, Mancelius, Glück's Bible, the manuscript dictionaries), with the Old Literary Finnish and the Old Lithuanian, Old Prussian and Old Estonian shelves joining as their packets land.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: ERAB (`erab`) · SKVR (`skvr`) · GiellaLT dictionaries (`giellalt-dicts`) · DIGAR corpus of freely usable publications (National Library of Estonia) (`digar-corpora`) · VNSK (`vnsk`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: ERAB (`erab`) · SKVR (`skvr`) · GiellaLT dictionaries (`giellalt-dicts`) · DIGAR corpus of freely usable publications (`digar-corpora`) · VNSK (`vnsk`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
