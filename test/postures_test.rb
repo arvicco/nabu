@@ -237,12 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 462, lect.size,
-    assert_equal 435, lect.size,
-    assert_equal 436, lect.size,
-    assert_equal 437, lect.size,
-    assert_equal 438, lect.size,
-    assert_equal 439, lect.size,
+    assert_equal 467, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -754,13 +749,12 @@ class PosturesTest < Minitest::Test
                  "cag-tei ADDED — dates (grc koi/byz by the commentator's era): 432→433; " \
                  "shorto-mkcd ADDED — codemap (mkh-pro → aav:pro): 433→434; " \
                  "twenty-eight Wiktionary reconstruction shelves ADDED — 16 codemap onto existing " \
-                 ":pro stages, 12 pending on the registry nodes they wait for: 434→462"
-                 "wiktionary-ryu ADDED — identity ryu: 434→435"
-                 "wiktionary-ryu ADDED — identity ryu: 434→435; " \
-                 "zkt-wikisource ADDED — identity zkt (the Khitan inscriptions): 435→436; " \
-                 "syriac-verbs ADDED — identity syc (the verb paradigms): 436→437; " \
-                 "barhebraeus ADDED — identity syc (the Chronography): 437→438; " \
-                 "arukh ADDED — identity heb, declared coarse (the Talmud dictionary): 438→439"
+                 ":pro stages, 12 pending on the registry nodes they wait for: 434→462; " \
+                 "wiktionary-ryu ADDED — identity ryu: 462→463; " \
+                 "zkt-wikisource ADDED — identity zkt (the Khitan inscriptions): 463→464; " \
+                 "syriac-verbs ADDED — identity syc (the verb paradigms): 464→465; " \
+                 "barhebraeus ADDED — identity syc (the Chronography): 465→466; " \
+                 "arukh ADDED — identity heb, declared coarse (the Talmud dictionary): 466→467"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1095,12 +1089,12 @@ class PosturesTest < Minitest::Test
     # Twenty-eight Wiktionary reconstruction shelves join: 16 through the
     # universal codemap rows onto existing :pro stages (63→79), 12 pending
     # on the registry nodes the next nabu-lects package mints (1→13).
-    assert_equal({ "dates" => 78, "codemap" => 79, "identity" => 292, "pending" => 13 }, by_posture)
+    assert_equal({ "dates" => 78, "codemap" => 79, "identity" => 297, "pending" => 13 }, by_posture)
     # wiktionary-ryu joins identity (bare ryu, the Okinawan anchor): 292→293.
     # zkt-wikisource joins identity (bare zkt, the Khitan anchor): 293→294.
     # syriac-verbs joins identity (bare syc): 294→295.
     # barhebraeus joins identity (bare syc): 295→296.
     # arukh joins identity (bare heb, declared coarse): 296→297.
-    assert_equal({ "dates" => 78, "codemap" => 63, "identity" => 297, "pending" => 1 }, by_posture)
+    assert_equal({ "dates" => 78, "codemap" => 79, "identity" => 297, "pending" => 13 }, by_posture)
   end
 end
