@@ -161,3 +161,51 @@ ul.reading-list a { text-decoration: none; }
   font-weight: 600; }
 .lab.lang.uncertain { border: 1px dashed var(--fam-ink); }
 table.overview td.labels-cell { white-space: normal; }
+/* Descent — the line of descent drawn as a tree (descentScreen in app.js).
+   Classes only: the security policy allows no inline style, and the hue of a
+   language label is the label strip's (--lab-fill). The drawing keeps its
+   width and scrolls sideways at a narrow width rather than overlap. */
+.dsc-fig { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 6px;
+  margin: 8px 0 14px; }
+svg.dsc { display: block; max-width: none; }
+svg.dsc text { fill: var(--fg); font-size: 12px; }
+svg.dsc .n { fill: var(--card); stroke: var(--line); stroke-width: 1.2; }
+svg.dsc .n.rc { stroke-dasharray: 5 3; stroke: var(--mute); }
+svg.dsc .n.wk { stroke: var(--accent); stroke-width: 2.4; }
+svg.dsc .n.q { stroke-width: 3.2; }
+svg.dsc .fm { font-size: 15px; }
+svg.dsc .fm.it { font-style: italic; }
+svg.dsc .dsc-form .fm { text-decoration: underline; text-decoration-thickness: 1px; }
+svg.dsc .gl, svg.dsc .dsc-ax, svg.dsc .dsc-el { fill: var(--mute); font-size: 11px; }
+svg.dsc .dsc-ax-head { font-weight: 600; }
+svg.dsc .dsc-el { paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+svg.dsc .dsc-lab { fill: var(--lab-fill, var(--fam-none)); }
+svg.dsc .dsc-lab-t { fill: var(--fam-ink); font-size: 10px; font-weight: 600; }
+svg.dsc .dsc-tick { stroke: var(--line); stroke-width: 1; fill: none; }
+svg.dsc .dsc-badge { fill: var(--chip); stroke: var(--accent); stroke-width: 1; }
+svg.dsc .dsc-badge.silver { stroke-dasharray: 2 2; }
+svg.dsc .dsc-badge-t { font-size: 11px; }
+svg.dsc .dsc-d { fill: var(--accent); font-weight: 700; }
+svg.dsc .dsc-pill-r { fill: var(--chip); stroke: var(--line); }
+svg.dsc .dsc-pill-t { font-size: 12px; }
+svg.dsc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+svg.dsc a:hover .fm, svg.dsc a:hover .dsc-pill-t { fill: var(--accent); }
+svg.dsc .e, svg.dsc-sw .e { fill: none; stroke: var(--fg); stroke-width: 1.6; }
+svg.dsc .e.e-loan, svg.dsc-sw .e.e-loan { stroke: var(--accent); stroke-dasharray: 7 4; stroke-width: 1.8; }
+svg.dsc .e.e-der, svg.dsc-sw .e.e-der { stroke-dasharray: 1.5 4; stroke-linecap: round; stroke-width: 2; }
+svg.dsc .e.e-desc, svg.dsc-sw .e.e-desc { stroke: var(--mute); stroke-width: 1; }
+svg.dsc .e.e-cog, svg.dsc-sw .e.e-cog { stroke: var(--mute); stroke-dasharray: 2 4; stroke-linecap: round; }
+svg.dsc .e.e-unc, svg.dsc-sw .e.e-unc { opacity: .55; }
+svg.dsc .e.walk, svg.dsc-sw .e.walk { stroke-width: 2.8; }
+svg.dsc .dsc-mk, svg.dsc-sw .dsc-mk { fill: none; stroke: var(--accent); stroke-width: 1.6; }
+.dsc-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .85em; color: var(--mute); margin: 6px 0; }
+.dsc-legend b { color: var(--fg); }
+svg.dsc-sw { vertical-align: middle; }
+svg.dsc-sw .n { fill: var(--card); stroke: var(--line); stroke-width: 1.2; }
+svg.dsc-sw .n.rc { stroke-dasharray: 4 2; stroke: var(--mute); }
+svg.dsc-sw .n.wk { stroke: var(--accent); stroke-width: 2.2; }
+.dsc-list h2 { font-size: 1em; margin: 16px 0 4px; }
+.dsc-list ol, .dsc-list ul { padding-left: 22px; margin: 4px 0; }
+.dsc-list li { margin: 3px 0; }
+.dsc-from { color: var(--mute); font-size: .9em; }
+@media print { .dsc-fig { overflow: visible; } }

@@ -33,7 +33,7 @@ port is the same.
 
 ## The screens
 
-The bar at the top of the page names five screens. Each screen's address
+The bar at the top of the page names six screens. Each screen's address
 changes as you use it (the part after `#`), so a search or a passage can
 be bookmarked or sent to someone who runs Nabu too.
 
@@ -137,6 +137,50 @@ licence, each where the library knows it. A dashed outline marks a
 language stage assigned with less than full certainty; the colour is
 never the only sign, since every label has its words.
 
+### Descent
+
+A word's line of descent, drawn as a tree. Type a word and, if you know
+it, its language (`lat` for Latin, `ang` for Old English, `en` for
+English); a word looked up on the Dictionary screen has a *Descent* link
+to the same drawing. The reconstructed root stands at the top, and the
+line runs down the left to the word you asked, one step per row:
+Proto-Indo-European \*ph₂tḗr, Proto-Germanic \*fadēr, Proto-West Germanic
+\*fader, Old English fæder, Middle English fader, English father.
+
+- **Every step is stated by a dictionary.** Each edge is drawn only
+  where a dictionary the library holds states it, and it names that
+  dictionary and its licence (hover the edge, or read the list below the
+  drawing). A step no dictionary states is not drawn.
+- **Inherited and borrowed look different.** An inherited step is a
+  solid line; a borrowing is a dashed line with an arrow from the giving
+  word to the borrowing one (Latin vinum ⇢ Proto-Germanic \*wīną, on the
+  way to English wine); a derived step is dotted; a step whose kind the
+  dictionary does not state is a thin grey line; cognates, which share an
+  ancestor without coming one from the other, are dotted grey with no
+  arrow.
+- **Reconstructed forms** are starred and sit in dashed boxes.
+- **Dates** in the strip on the left are the dates of each LANGUAGE in
+  the library's language registry (Old English 450–1100 CE), never the
+  date of the word itself. A reconstructed language has none.
+- **The related words** listed under each step of the line are drawn
+  beside it on the row below, the most attested first, five at a time;
+  *+N more* opens the rest of that step, and *fewer* closes it again.
+  The count at the top says how many words the same dictionaries name
+  that are not drawn.
+- **Links.** A word opens its entries on the Dictionary screen; the
+  passage count on a word (gold-standard lemmas; `~` marks automatic
+  lemmatization only) opens those passages in the Concordance. A **D**
+  marks a word some dictionary holds as an entry.
+- **Other entries.** When a word belongs to several unrelated lines (an
+  English spelling that is also a Buginese word), the lines that do not
+  join the drawn one are listed below it, each with *Draw from this
+  entry*.
+
+Below the drawing, *The same line, as a list* gives every drawn word in
+order with its language, dates, the relation and the dictionary that
+states it, for screen readers and for print. A narrow window scrolls the
+drawing sideways rather than squeezing it.
+
 ## Stop it
 
 Press **Ctrl-C** in the window where you typed the command. The pages in
@@ -202,8 +246,8 @@ read every open text. Restricted texts stay withheld either way.
 The pages ask the same read-only tools an AI assistant uses when it is
 connected to your library, inside the same program, so the pages and an
 assistant give the same answer to the same question. The command line
-prints the same facts too: `bin/nabu search`, `show`, `define`, `char` and
-`concord` are the commands behind the five screens.
+prints the same facts too: `bin/nabu search`, `show`, `define`, `char`,
+`concord` and `etym` are the commands behind the six screens.
 
 If you sync or rebuild the library while the server runs, the pages say
 so in a line at the top: the answers come from the new state, and a

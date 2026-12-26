@@ -142,6 +142,26 @@ module UI
       assert_match(/\.kwic \.left[^}]*text-align: right/, css)
     end
 
+    # The descent screen: a nav entry, its route, the tree drawn in the
+    # page's own SVG (no library), loans drawn apart from inheritance, a
+    # link to open a node, the plain list beneath, and the Dictionary
+    # screen's link to it.
+    def test_the_descent_screen_is_wired_and_draws_its_own_svg
+      assert_includes read("index.html"), '<a href="#descent" data-screen="descent">Descent</a>'
+      js = read("app.js")
+      assert_includes js, "case \"descent\": return descentScreen(params);"
+      assert_includes js, "api(\"etym\""
+      assert_includes js, "document.createElementNS(DSC_NS"
+      assert_includes js, "\"marker-end\": dscIsLoan(edge)"
+      assert_includes js, "dscRoute(params, { expand: parent.id })"
+      assert_includes js, "The same line, as a list"
+      define = js[/async function defineScreen\(params\) \{.*?\n  \}\n/m]
+      assert_includes define, "route(\"descent\"", "a word looked up in the Dictionary links its descent"
+      css = read("app.css")
+      assert_match(/svg\.dsc \.e\.e-loan[^}]*stroke-dasharray/, css, "a borrowed edge is dashed")
+      assert_match(/\.dsc-fig \{[^}]*overflow-x: auto/, css, "a narrow window scrolls the drawing sideways")
+    end
+
     def test_no_font_is_bundled
       refute(files.any? { |name| name.match?(/\.(woff2?|ttf|otf)\z/i) })
       refute_match(/@font-face/, read("app.css"))

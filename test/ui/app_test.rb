@@ -223,6 +223,23 @@ module UI
       assert_equal [["nabu_concord", args], ["nabu_concord", { "lemma" => "λόγος" }]], tools.calls
     end
 
+    # The descent screen passes a word, its language, how many entries, the
+    # node to open and the entry to draw from — nothing else.
+    def test_etym_takes_the_readers_arguments_and_refuses_the_rest
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      args = { "lemma" => "pater", "lang" => "lat", "limit" => 10, "expand" => "lat|pater",
+               "entry" => "urn:nabu:dict:x:1" }
+      assert_equal 200, server.call(post("/api/etym", args)).status
+      %w[include_restricted format].each do |switch|
+        response = server.call(post("/api/etym", { "lemma" => "pater", switch => true }))
+        assert_equal 400, response.status, switch
+        assert_match(/#{switch}/, json_body(response).fetch("error"))
+      end
+      assert_equal 405, server.call(get("/api/etym")).status, "read with POST only"
+      assert_equal [["nabu_etym", args]], tools.calls
+    end
+
     def test_concord_endpoint_answers_the_lines_without_restricted_ones
       body = json_body(real_app.call(post("/api/concord", { "query" => "μῆνιν" })))
 

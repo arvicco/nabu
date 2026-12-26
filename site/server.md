@@ -48,7 +48,7 @@ Three things hold on every page:
 
 ## The screens
 
-The bar at the top names five screens. The address in the browser
+The bar at the top names six screens. The address in the browser
 changes as you go, so a search or a passage can be bookmarked.
 
 ### Search
@@ -114,6 +114,22 @@ through them; save the shown lines as a file with each line's address,
 date, source and licence.
 
 ![The Concordance screen: the lines of the Latin word pietas in the Perseus Latin texts, counted by language, century and source, the keyword in a column of its own]({{ '/assets/img/server/concordance.png' | relative_url }})
+
+### Descent
+
+A word's line of descent, drawn as a tree from the reconstructed root
+down to the word: Proto-Indo-European \*ph₂tḗr, Proto-Germanic \*fadēr,
+Proto-West Germanic \*fader, Old English fæder, Middle English fader,
+English father. Each step is drawn only where a dictionary the library
+holds states it, and names that dictionary; inherited steps are solid,
+borrowings dashed with an arrow from the giving word (Latin vinum ⇢
+Proto-Germanic \*wīną, on the way to English wine), reconstructed forms
+starred in dashed boxes. The strip on the left gives each language's
+dates from the language registry, never the date of the word. The
+nearest related words sit beside each step, five at a time, with
+*+N more* to open the rest; each word opens in the Dictionary, each
+passage count in the Concordance. The same content follows as a plain
+list. A word looked up on the Dictionary screen has a *Descent* link.
 
 Every card on these screens, and every concordance line, carries a
 strip of labels: the text's language or language stage named in words

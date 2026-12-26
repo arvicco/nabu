@@ -98,7 +98,7 @@ Nabu Server <version> — http://127.0.0.1:8790/
 Read-only. Stop it with Ctrl-C.
 ```
 
-Five screens:
+Six screens:
 
 - **Search** — words, a phrase in quotes or a prefix, across every text
   held; accents optional; narrow by language, source and years.
@@ -120,6 +120,11 @@ Five screens:
 - **Concordance** — keyword in context, counted by language, century and
   source, ordered by the neighbouring word, paged, the lines saved as a
   file.
+- **Descent** — a word's line of descent drawn as a tree, from the
+  reconstructed root down to the word: inherited steps solid, loans
+  dashed, each step with the dictionary that states it and the dates of
+  each language; the nearest related words beside the line, and the same
+  content as a list.
 
 It serves this computer only (127.0.0.1; no other machine can open it),
 it is read-only, and it never shows texts held under a restricted
