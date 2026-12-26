@@ -52,6 +52,9 @@ module Nabu
       # composition row, which may date only the author (a life span: the
       # earliest bound would be a birth year), then the classes above.
       WORK_TIER = "work"
+      # const: an aligned verse's date (PassageCopies#aligned_points) — a
+      # copy's own claim, never an author-era span.
+      ALIGNED_TIER = "aligned"
       DATE_TIERS = [WORK_TIER, *DATE_CLASSES].freeze
       # A plain-word query: letters, marks, digits and spaces only, once
       # balanced phrase quotes are dropped. Phrase quotes only bind the
@@ -89,18 +92,30 @@ module Nabu
 
       module_function
 
+      # One document's dating for the rule: the earliest year of its best
+      # tier, the tier, and the latest bound of that tier's rows (an
+      # author-era span's end).
+      Point = Data.define(:year, :tier, :last)
+
       # document id => the year that dates its text (absent when nothing
       # does). One read of the documents' own rows, one of their works'.
-      def points(catalog, document_ids)
+      def points(catalog, document_ids) = point_details(catalog, document_ids).transform_values(&:year)
+
+      # document id => its Point (absent when nothing dates it).
+      def point_details(catalog, document_ids)
         ids = document_ids.compact.uniq
         return {} if ids.empty? || !catalog.table_exists?(:document_axes)
 
         candidates = Hash.new { |hash, key| hash[key] = [] }
-        dated_rows(catalog, ids).each { |id, klass, lane, year| candidates[id] << [tier(klass, lane), year] }
-        work_rows(catalog, ids).each { |id, lane, year| candidates[id] << [tier(COMPOSITION, lane), year] }
+        dated_rows(catalog, ids).each do |id, klass, lane, year, last|
+          candidates[id] << [tier(klass, lane), year, last]
+        end
+        work_rows(catalog, ids).each { |id, lane, year, last| candidates[id] << [tier(COMPOSITION, lane), year, last] }
         candidates.transform_values do |rows|
-          best = rows.min_by { |klass, _| DATE_TIERS.index(klass) }.first
-          rows.select { |klass, _| klass == best }.map(&:last).min
+          best = rows.min_by { |klass, _, _| DATE_TIERS.index(klass) }.first
+          mine = rows.select { |klass, _, _| klass == best }
+          Point.new(year: mine.map { |_, year, _| year }.min, tier: best,
+                    last: mine.map { |_, year, last| last || year }.max)
         end
       end
 
@@ -147,14 +162,16 @@ module Nabu
         urns = pool.map(&:urn)
         roots = copies.components(urns)
         documents = copies.document_ids(urns)
-        dates = component_points(roots, documents, points(catalog, documents.values), copies.aligned_points(urns))
+        dates = component_points(roots, documents, point_details(catalog, documents.values),
+                                 copies.aligned_points(urns))
         held = phrase_holders(catalog, urns, keys).map { |urn| roots[urn] }.uniq
-        earliest = held.filter_map { |root| dates[root] }.min
+        keyed = lead_keys(dates.slice(*held))
+        earliest = keyed.values.min
         return [] if earliest.nil?
 
         lead = pool.select do |result|
           root = roots[result.urn]
-          held.include?(root) && dates[root] == earliest
+          held.include?(root) && keyed[root] == earliest
         end
         own_line_first(lead, catalog: catalog, documents: documents, copies: copies)
       end
@@ -221,14 +238,36 @@ module Nabu
         dated.min(BEYOND_CHECKED) { |left, right| left.first(2) <=> right.first(2) }
       end
 
-      # root => the earliest point among the component's members (their
-      # documents' dates and, by urn, their aligned verses').
+      # root => the Point of the component's members (their documents'
+      # dates and, by urn, their aligned verses'): the work's own date when
+      # a member carries it — the members are copies of one passage, so
+      # the work's year dates them all — else the earliest.
       def component_points(roots, document_ids, by_document, by_urn = {})
-        roots.each_with_object({}) do |(urn, root), out|
-          point = [by_document[document_ids[urn]], by_urn[urn]].compact.min
-          next if point.nil?
+        members = Hash.new { |hash, key| hash[key] = [] }
+        roots.each do |urn, root|
+          members[root] << by_document[document_ids[urn]] if by_document[document_ids[urn]]
+          members[root] << Point.new(year: by_urn[urn], tier: ALIGNED_TIER, last: by_urn[urn]) if by_urn[urn]
+        end
+        members.transform_values do |points|
+          work = points.select { |point| point.tier == WORK_TIER }
+          (work.empty? ? points : work).min_by(&:year)
+        end
+      end
 
-          out[root] = [out[root], point].compact.min
+      # root => its sort key [year, demoted]: the earliest wins. A work's
+      # own date (the work-date lane) is the better claim than an author-era
+      # composition span (an author's life, a corpus's era code) that
+      # overlaps it: such a span is not earlier than the work, so it sorts
+      # after the earliest work date; a span ending before it still leads
+      # (the older author the later work quotes).
+      def lead_keys(dates)
+        work_start = dates.values.select { |point| point.tier == WORK_TIER }.map(&:year).min
+        dates.transform_values do |point|
+          if work_start && point.tier == COMPOSITION && point.last >= work_start
+            [work_start, 1]
+          else
+            [point.year, 0]
+          end
         end
       end
 
@@ -279,14 +318,15 @@ module Nabu
         catalog[:document_axes].where(document_id: ids, date_class: DATE_CLASSES)
                                .exclude(not_before: nil, not_after: nil)
                                .select_map([:document_id, :date_class, :axis_source,
-                                            Sequel.function(:coalesce, :not_before, :not_after).as(:year)])
+                                            Sequel.function(:coalesce, :not_before, :not_after).as(:year),
+                                            Sequel.function(:coalesce, :not_after, :not_before).as(:last)])
       end
 
       # A candidate's tier: the work-date lane's rows apart from the rest of
       # their class.
       def tier(klass, lane) = lane == DateBasis::WORK_AXIS_SOURCE ? WORK_TIER : klass
 
-      # [document id, lane, year] for every composition date of an edition or
+      # [document id, lane, year, last] for every composition date of an edition or
       # excerpt of a work the document holds (the registry; none when it is
       # not built).
       def work_rows(catalog, ids)
@@ -301,7 +341,9 @@ module Nabu
                .exclude(Sequel[:document_axes][:not_before] => nil, Sequel[:document_axes][:not_after] => nil)
                .select_map([Sequel[:mine][:document_id], Sequel[:document_axes][:axis_source],
                             Sequel.function(:coalesce, Sequel[:document_axes][:not_before],
-                                            Sequel[:document_axes][:not_after]).as(:year)])
+                                            Sequel[:document_axes][:not_after]).as(:year),
+                            Sequel.function(:coalesce, Sequel[:document_axes][:not_after],
+                                            Sequel[:document_axes][:not_before]).as(:last)])
       end
     end
   end
