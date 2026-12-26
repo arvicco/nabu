@@ -341,9 +341,22 @@ module Nabu
 
       # What the source IS, by its manifest's own short name — no row reads
       # as a bare id.
+      # A short name that only re-cases the slug ("LANGAS" for `langas`)
+      # gives way to the manifest's full name; a manifest whose full name is
+      # the slug fails the generation by name — the cell is never an echo.
       def row_name(slug, entry)
-        name = entry ? self.class.short_name(entry.manifest.name.to_s) : slug
+        raise Error, "desk page: #{slug} is not in the registry" unless entry
+
+        full = entry.manifest.name.to_s.strip
+        name = [self.class.short_name(full), full].find { |candidate| !echo?(candidate, slug) }
+        raise Error, "desk page: the manifest name of #{slug} only repeats its slug — give it a real name" unless name
+
         name.gsub(/([|\[\]])/) { "\\#{::Regexp.last_match(1)}" }
+      end
+
+      def echo?(name, slug)
+        folded = name.downcase.gsub(/[^\p{Alnum}]/, "")
+        folded.empty? || folded == slug.downcase.gsub(/[^\p{Alnum}]/, "")
       end
 
       # The desk's main holdings by the sources' own names (the newcomer

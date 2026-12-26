@@ -86,18 +86,18 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|---|
 | `althurayya` | al-Ṯurayyā Gazetteer | feature module | attribution | gazetteer of the early Islamic world — the Arabic place lane |
-| `corpus-coranicum` | Corpus Coranicum | texts | attribution | 114 docs / 6,236 passages |
+| `corpus-coranicum` | Corpus Coranicum — the Cairo 1924 Qurʾān with the Talmon concordance (BBAW TEI export) | texts | attribution | 114 docs / 6,236 passages |
 | `corpus-coranicum-manuscripts` | Corpus Coranicum | texts | attribution | 193 docs / 32,182 passages |
 | `corpus-coranicum-variants` | Corpus Coranicum | texts | attribution | 753 docs / 22,658 passages |
-| `diccas` | DiCCAS | texts | nc | 10 docs / 879 passages |
+| `diccas` | DiCCAS — Disaster Corpus in Classical Arabic Sources (Cicola, Bologna) | texts | nc | 10 docs / 879 passages |
 | `glossga` | Glossarium Græco-Arabicum | dictionary | attribution | 82,033 entries |
 | `hawramani-lexicon` | The Arabic Lexicon | dictionary | open | 135,950 entries |
 | `kitab` | KITAB Text Reuse Data | feature module | nc | text-reuse alignments over the OpenITI Arabic library |
 | `kitab-reuse` | KITAB Text Reuse Data | feature module | nc | pairwise text-reuse statistics over the OpenITI Arabic library |
 | `lane-lexicon` | Lane's Arabic-English Lexicon | dictionary | attribution | 48,795 entries |
 | `makhzan` | OpenITI MAKHZAN | texts | nc | 30 docs / 3,762 passages |
-| `ociana` | OCIANA | inscriptions | research_private | 36,794 docs / 36,794 passages |
-| `openiti` | OpenITI | texts | nc | 9,079 docs / 34,631,499 passages |
+| `ociana` | OCIANA — Online Corpus of the Inscriptions of Ancient North Arabia | inscriptions | research_private | 36,794 docs / 36,794 passages |
+| `openiti` | OpenITI — Open Islamicate Texts Initiative (premodern Arabic + Persian), release 2025.1.9 | texts | nc | 9,079 docs / 34,631,499 passages |
 | `ottoman-ocr` | OttomanOCR-search | texts | nc | 59 docs / 7,470 passages |
 | `pgp-geniza` | Princeton Geniza Project | texts | nc | 9,848 docs / 303,860 passages |
 | `quranic-corpus` | Quranic Arabic Corpus | texts | research_private | 114 docs / 6,236 passages |

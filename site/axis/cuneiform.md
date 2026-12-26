@@ -65,19 +65,19 @@ A source wears every desk it serves — these nineteen answer this desk. Holding
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|---|
 | `achemenet` | Achemenet Babylonian | texts | attribution | 2,774 docs / 2,774 passages |
-| `cdli` | CDLI | tablet catalog | attribution | 353,156 docs / 2,186,961 passages |
-| `cigs` | CIGS | feature module | attribution | cuneiform site index — the findspot links of the tablets |
-| `cuc` | CUC | tablets | nc | 455 docs / 9,390 passages |
+| `cdli` | CDLI — Cuneiform Digital Library Initiative (2023-10 bulk-dump snapshot) | tablet catalog | attribution | 353,156 docs / 2,186,961 passages |
+| `cigs` | CIGS — Cuneiform Inscriptions Geographical Site Index (gazetteer instrument) | feature module | attribution | cuneiform site index — the findspot links of the tablets |
+| `cuc` | CUC — Copenhagen Ugaritic Corpus (CACCHT/DT-UCPH, Text-Fabric tf/0.4.0) | tablets | nc | 455 docs / 9,390 passages |
 | `ebl` | eBL Fragmentarium | tablets | nc | 24,641 docs / 366,287 passages |
 | `edubba-overlay` | Edubba didactic overlay | feature module | attribution | didactic overlay — course keywords and chapters on the sign cards |
-| `etcsl` | ETCSL | texts | nc | 775 docs / 42,577 passages |
+| `etcsl` | ETCSL — Electronic Text Corpus of Sumerian Literature (Oxford, revised edition 2006) | texts | nc | 775 docs / 42,577 passages |
 | `mtaac` | MTAAC gold corpus | texts | open | 977 docs / 10,461 passages |
-| `oracc` | ORACC | tablets | open | 142,324 docs / 2,240,930 passages / 282,554 entries |
-| `osl` | OSL | feature module | open | Oracc Sign List — signs, values and codepoints behind nabu signs |
-| `pna` | PNA | feature module | attribution | person authority of the Neo-Assyrian Empire, with attestations |
-| `rsti` | RSTI | texts | nc | 5,147 docs / 3,305 passages |
-| `seal` | SEAL | texts | research_private | 408 docs / 14,953 passages |
-| `tlhdig` | TLHdig | tablets | attribution | 25,287 docs / 433,762 passages |
+| `oracc` | ORACC — Open Richly Annotated Cuneiform Corpus | tablets | open | 142,324 docs / 2,240,930 passages / 282,554 entries |
+| `osl` | OSL — the Oracc Sign List (cuneiform sign/value/codepoint instrument) | feature module | open | Oracc Sign List — signs, values and codepoints behind nabu signs |
+| `pna` | PNA — A Social Network of the Prosopography of the Neo-Assyrian Empire (person authority) | feature module | attribution | person authority of the Neo-Assyrian Empire, with attestations |
+| `rsti` | RSTI — Ras Shamra Tablet Inventory (U. Chicago CORPUS/OCHRE; the inscribed objects of Ugarit and Ras Ibn Hani) | texts | nc | 5,147 docs / 3,305 passages |
+| `seal` | SEAL — Sources of Early Akkadian Literature | texts | research_private | 408 docs / 14,953 passages |
+| `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727) | tablets | attribution | 25,287 docs / 433,762 passages |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
 | `wiktionary-akk` | Wiktionary Akkadian | dictionary | attribution | 1,348 entries |
 | `wiktionary-elx` | Wiktionary Elamite | dictionary | attribution | 15 entries |

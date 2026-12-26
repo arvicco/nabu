@@ -73,14 +73,14 @@ A source wears every desk it serves — these nineteen answer this desk. Holding
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|---|
-| `bartholomae` | Bartholomae | dictionary | nc | 7,959 entries |
+| `bartholomae` | Bartholomae — Altiranisches Wörterbuch (1904), Corpus Avesticum Berolinense edition | dictionary | nc | 7,959 entries |
 | `cab-corpus` | CAB Linguistic Corpus | texts | nc | 58 docs / 17,175 passages |
 | `cab-manuscripts` | CAB manuscript transliterations | texts | nc | 76 docs / 231,012 passages |
-| `cdli` | CDLI | tablet catalog | attribution | 353,156 docs / 2,186,961 passages |
-| `ganjoor` | Ganjoor | texts | attribution | 126,165 docs / 1,453,355 passages |
+| `cdli` | CDLI — Cuneiform Digital Library Initiative (2023-10 bulk-dump snapshot) | tablet catalog | attribution | 353,156 docs / 2,186,961 passages |
+| `ganjoor` | Ganjoor — the Persian poetry library (classical poets) | texts | attribution | 126,165 docs / 1,453,355 passages |
 | `iedc` | Invisible East Digital Corpus | texts | open | 1,316 docs / 5,493 passages |
-| `openampd` | OpenAMPD | texts | nc | 149 docs / 1,303 passages |
-| `oracc` | ORACC | tablets | open | 142,324 docs / 2,240,930 passages / 282,554 entries |
+| `openampd` | OpenAMPD — Open Archive of Middle Persian Documents (UC Berkeley) | texts | nc | 149 docs / 1,303 passages |
+| `oracc` | ORACC — Open Richly Annotated Cuneiform Corpus | tablets | open | 142,324 docs / 2,240,930 passages / 282,554 entries |
 | `parsipy-stems` | ParsiPy Middle Persian stem table | dictionary | open | 9,717 entries |
 | `perseus-farsilit` | Perseus Digital Library | texts | attribution | 2 docs / 17,637 passages |
 | `shkz` | ŠKZ | texts | open | 3 docs / 153 passages |

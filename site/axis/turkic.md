@@ -46,7 +46,7 @@ A source wears every desk it serves — these fifteen answer this desk. Holdings
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|---|
-| `atmo` | ATMO | texts | attribution | 15 docs / 4,934 passages |
+| `atmo` | ATMO — Annotated Turki Manuscripts from the Jarring Collection Online | texts | attribution | 15 docs / 4,934 passages |
 | `belgu` | Belgü | texts | nc | 573 docs / 4,857 passages |
 | `makhzan` | OpenITI MAKHZAN | texts | nc | 30 docs / 3,762 passages |
 | `ottoman-ocr` | OttomanOCR-search | texts | nc | 59 docs / 7,470 passages |
@@ -55,7 +55,7 @@ A source wears every desk it serves — these fifteen answer this desk. Holdings
 | `tr-wikisource` | Turkish Wikisource | texts | attribution | 3 docs / 214 passages |
 | `turkic-pd` | PD Turkic reference shelf | texts | open | 4 docs / 2,069 passages |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
-| `westoldturkic` | West Old Turkic | dictionary | attribution | 480 entries |
+| `westoldturkic` | West Old Turkic — Turkic loanwords in Hungarian (Róna-Tas & Berta 2011, CLDF) | dictionary | attribution | 480 entries |
 | `wiktionary-ota` | Wiktionary Ottoman Turkish | dictionary | attribution | 10,016 entries |
 | `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese | dictionary | attribution | 376,415 entries |
 | `wiktionary-trk-oat` | Wiktionary Old Anatolian Turkish | dictionary | attribution | 607 entries |

@@ -38,7 +38,7 @@ A source wears every desk it serves — these seven answer this desk. Holdings a
 |---|---|---|---|---|
 | `ceipp-rongorongo` | CEIPP rongorongo corpus | texts | nc | 25 docs / 314 passages |
 | `ebible-pacific` | eBible.org Pacific Bibles | texts | open | 100 docs / 48,762 passages |
-| `niupepa` | Niupepa | texts | research_private | 1,465 docs / 14,816 passages |
+| `niupepa` | Niupepa — Māori Newspapers 1842–1932 (New Zealand Digital Library, University of Waikato) | texts | research_private | 1,465 docs / 14,816 passages |
 | `wiktionary-map-pro` | Wiktionary Proto-Austronesian | dictionary | attribution | 363 entries |
 | `wiktionary-poz-oce-pro` | Wiktionary Proto-Oceanic | dictionary | attribution | 275 entries |
 | `wiktionary-poz-pol-pro` | Wiktionary Proto-Polynesian | dictionary | attribution | 191 entries |

@@ -68,15 +68,15 @@ A source wears every desk it serves — these 35 answer this desk. Holdings are 
 | `bdb-full` | Brown–Driver–Briggs Hebrew and English Lexicon | dictionary | open | 11,015 entries |
 | `ben-yehuda` | Project Ben-Yehuda | texts | open | 6,043 docs / 171,359 passages |
 | `ben-yehuda-dictionary` | Ben-Yehuda, A Complete Dictionary of Ancient and Modern Hebrew | dictionary | open | 22,248 entries |
-| `bhsa` | BHSA | texts | nc | 39 docs / 23,213 passages |
+| `bhsa` | BHSA — Biblia Hebraica Stuttgartensia Amstelodamensis (ETCBC, Text-Fabric tf/2021) | texts | nc | 39 docs / 23,213 passages |
 | `bridging` | ETCBC bridging | crosswalk module | attribution | verse crosswalk between the OSHB and BHSA Hebrew Bibles |
 | `dicta-bavli` | Dicta | texts | attribution | 37 docs / 78,267 passages |
 | `dicta-library` | Dicta | texts | attribution | 1,204 docs / 193,335 passages |
-| `digital-mishnah` | Digital Mishnah | texts | nc | 614 docs / 37,744 passages |
+| `digital-mishnah` | Digital Mishnah — TEI transcriptions of the Mishnah's manuscripts, Genizah fragments and early prints | texts | nc | 614 docs / 37,744 passages |
 | `digital-mishnah-tosefta` | Digital Mishnah | texts | research_private | 61 docs / 6,125 passages |
-| `dss` | DSS | texts | nc | 1,001 docs / 52,895 passages |
+| `dss` | DSS — Dead Sea Scrolls (Abegg/ETCBC, Text-Fabric tf/2.0.6) | texts | nc | 1,001 docs / 52,895 passages |
 | `dtucph-sp` | The CACCHT Samaritan Pentateuch | texts | nc | 5 docs / 5,841 passages |
-| `elephantine` | Elephantine | papyri & ostraca | attribution | 15,539 docs / 69,350 passages |
+| `elephantine` | Elephantine — the Berlin ERC papyri and ostraca database | papyri & ostraca | attribution | 15,539 docs / 69,350 passages |
 | `etcbc-targum` | ETCBC Targum Corpus | texts | nc | 47 docs / 26,077 passages |
 | `extrabiblical` | ETCBC extrabiblical | texts | nc | 13 docs / 1,800 passages |
 | `hebrew-lexicon` | OSHB Hebrew Lexicon | dictionary | attribution | 21,144 entries |
@@ -90,8 +90,8 @@ A source wears every desk it serves — these 35 answer this desk. Holdings are 
 | `oshb` | Open Scriptures Hebrew Bible | texts | open | 39 docs / 23,213 passages |
 | `pgp-geniza` | Princeton Geniza Project | texts | nc | 9,848 docs / 303,860 passages |
 | `sdbh` | UBS Dictionary of Biblical Hebrew | dictionary | attribution | 7,932 entries |
-| `sefaria` | Sefaria | texts | open | 2,033 docs / 1,111,873 passages |
-| `sefaria-lexicons` | Sefaria lexicons | feature module | nc | shared download carrying Sefaria's Hebrew and Aramaic lexicons |
+| `sefaria` | Sefaria — Targum shelf + Rabbinic core (Mishnah, Bavli, Minor Tractates, Yerushalmi, Tosefta) + Midrash (Rabbah, halakhic midrashim, Aggadah) + medieval Bible commentaries, Mishneh Torah, Shulchan Arukh, Tur, Zohar and liturgy + Ben Sira and Megillat Ta'anit | texts | open | 2,033 docs / 1,111,873 passages |
+| `sefaria-lexicons` | Sefaria lexicons — the lexicon members of Sefaria's public MongoDB dump (the shared download of the Sefaria lexicon shelves) | feature module | nc | shared download carrying Sefaria's Hebrew and Aramaic lexicons |
 | `sefer-hashorashim` | Radak | dictionary | open | 2,101 entries |
 | `stepbible-lexicons` | TBESH + TBESG | dictionary | attribution | 22,717 entries |
 | `stepbible-tahot` | TAHOT | texts | attribution | 39 docs / 23,213 passages |

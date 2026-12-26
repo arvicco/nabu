@@ -65,15 +65,15 @@ A source wears every desk it serves — these twenty-two answer this desk. Holdi
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|---|
 | `burman-concordance` | Burman | feature module | open | concordance crosswalk between the Italic inscription editions |
-| `ceipom` | CEIPoM | inscriptions | attribution | 3,871 docs / 5,303 passages |
+| `ceipom` | CEIPoM — Corpus of the Epigraphy of the Italian Peninsula in the 1st Millennium BCE (Pitts, KU Leuven; Zenodo v1.3) | inscriptions | attribution | 3,871 docs / 5,303 passages |
 | `etruscan-loans` | Etruscan → Latin loans | dictionary | attribution | 199 entries |
-| `isicily` | I.Sicily | inscriptions | attribution | 6,784 docs / 18,056 passages |
+| `isicily` | I.Sicily — the inscriptions of ancient Sicily (Prag, Oxford / ERC Crossreads) | inscriptions | attribution | 6,784 docs / 18,056 passages |
 | `itant` | Corpus ItAnt | inscriptions | nc | 1,160 docs / 1,283 passages |
 | `larth-etp` | Larth ETP glossary | dictionary | attribution | 1,122 entries |
-| `lexicon-itant` | Lexicon ItAnt | dictionary | nc | 809 entries |
+| `lexicon-itant` | Lexicon ItAnt — the languages of ancient Italy (DigItAnt, CNR-ILC/UniFI; OntoLex-Lemon) | dictionary | nc | 809 entries |
 | `lexlep` | Lexicon Leponticum | inscriptions | nc | 494 docs / 570 passages |
 | `lexlep-words` | Lexicon Leponticum | dictionary | nc | 831 entries |
-| `open-etruscan` | OpenEtruscan | inscriptions | attribution | 8,047 docs / 8,047 passages |
+| `open-etruscan` | OpenEtruscan — Etruscan Machine Learning Corpus (Zenodo 20075836) | inscriptions | attribution | 8,047 docs / 8,047 passages |
 | `sabellic-loans` | Sabellic → Latin loans | dictionary | attribution | 85 entries |
 | `tir` | Thesaurus Inscriptionum Raeticarum | inscriptions | nc | 389 docs / 434 passages |
 | `tir-words` | Thesaurus Inscriptionum Raeticarum | dictionary | nc | 165 entries |

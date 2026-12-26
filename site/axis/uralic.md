@@ -42,28 +42,28 @@ A source wears every desk it serves — these 56 answer this desk. Holdings are 
 |---|---|---|---|---|
 | `agricola` | The Morpho-Syntactic Database of Mikael Agricola's Works | texts | research_private | 73 docs / 24,834 passages |
 | `digar-corpora` | DIGAR corpus of freely usable publications | texts | attribution | 2,877 docs / 580,254 passages |
-| `erab` | ERAB | texts | research_private | 108,966 docs / 2,074,676 passages |
+| `erab` | ERAB — Eesti regilaulude andmebaas (the Estonian runosong database) | texts | research_private | 108,966 docs / 2,074,676 passages |
 | `erzya-nt-1821` | Erzya New Testament 1821–1827 | texts | attribution | 28 docs / 7,177 passages |
 | `giellalt-corpus` | GiellaLT corpora | texts | attribution | 23,213 docs / 1,395,421 passages |
 | `giellalt-dicts` | GiellaLT dictionaries | dictionary | attribution | 691,865 entries |
-| `hgds` | HGDS | texts | attribution | 47 docs / 301,647 passages |
+| `hgds` | HGDS — the Old Hungarian codices (Hungarian Generative Diachronic Syntax, via HistCorp) | texts | attribution | 47 docs / 301,647 passages |
 | `inel-enets` | INEL Enets Corpus | texts | nc | 678 docs / 54,133 passages |
 | `inel-kamas` | INEL Kamas Corpus | texts | nc | 154 docs / 13,769 passages |
 | `inel-nenets` | INEL Nenets Corpus | texts | nc | 136 docs / 10,254 passages |
 | `inel-nganasan` | INEL Nganasan Corpus | texts | nc | 236 docs / 34,872 passages |
 | `inel-selkup` | INEL Selkup Corpus | texts | nc | 352 docs / 14,506 passages |
-| `liv4ever` | liv4ever | texts | nc | 22 docs / 57,716 passages |
+| `liv4ever` | liv4ever — the Livonian parallel corpus (tartuNLP) | texts | nc | 22 docs / 57,716 passages |
 | `mordvin-folk-poetry` | Mordwinische Volksdichtung I–VIII | texts | nc | 163 docs / 16,953 passages |
 | `nytud-uralic` | Uralic old texts of the Budapest Research Institute for Linguistics | texts | research_private | 40 docs / 2,443 passages |
 | `omagyar` | Ómagyar korpusz | texts | attribution | 434 docs / 48,304 passages |
 | `paasonen-mw` | H. Paasonens Mordwinisches Wörterbuch | dictionary | attribution | 44,101 entries |
-| `skvr` | SKVR | texts | attribution | 89,014 docs / 1,416,734 passages |
+| `skvr` | SKVR — Suomen Kansan Vanhat Runot (the Old Poems of the Finnish People) | texts | attribution | 89,014 docs / 1,416,734 passages |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
-| `uralex` | UraLex | dictionary | attribution | 3,792 entries |
-| `vakk` | VAKK | texts | nc | 3,052 docs / 148,875 passages |
-| `vks` | VKS | texts | attribution | 134 docs / 73,404 passages |
-| `vnsk` | VNSK | texts | attribution | 783 docs / 376,079 passages |
-| `westoldturkic` | West Old Turkic | dictionary | attribution | 480 entries |
+| `uralex` | UraLex — Uralic basic vocabulary with cognate and loanword information (lexibank/uralex CLDF v2.0) | dictionary | attribution | 3,792 entries |
+| `vakk` | VAKK — Vana kirjakeele korpus, the Corpus of Old Written Estonian (University of Tartu) | texts | nc | 3,052 docs / 148,875 passages |
+| `vks` | VKS — Vanhan kirjasuomen korpus, the Corpus of Old Literary Finnish (Kotus, via Kielipankki Korp) | texts | attribution | 134 docs / 73,404 passages |
+| `vnsk` | VNSK — Varhaisnykysuomen korpus, the Corpus of Early Modern Finnish (Kotus, via Kielipankki Korp) | texts | attribution | 783 docs / 376,079 passages |
+| `westoldturkic` | West Old Turkic — Turkic loanwords in Hungarian (Róna-Tas & Berta 2011, CLDF) | dictionary | attribution | 480 entries |
 | `wiktionary-et` | Wiktionary Estonian | dictionary | attribution | 13,549 entries |
 | `wiktionary-hu` | Wiktionary Hungarian | dictionary | attribution | 41,759 entries |
 | `wiktionary-izh` | Wiktionary Ingrian | dictionary | attribution | 9,187 entries |

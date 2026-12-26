@@ -65,13 +65,13 @@ A source wears every desk it serves — these twenty-three answer this desk. Hol
 | `e84000` | 84000 | texts | nc | 388 docs / 124,223 passages / 56,794 entries |
 | `hill-verb-stems` | Hill, Lexicon of Tibetan Verb Stems | dictionary | attribution | 1,910 entries |
 | `jaschke-1881` | Jäschke, A Tibetan-English Dictionary | texts | open | 696 docs |
-| `lotsawa-house` | Lotsawa House | texts | nc | 6,388 docs / 413,067 passages |
-| `mitra-parallel` | MITRA-parallel | texts | nc | 16,172 docs / 3,381,310 passages |
+| `lotsawa-house` | Lotsawa House — Tibetan Buddhist texts and translations | texts | nc | 6,388 docs / 413,067 passages |
+| `mitra-parallel` | MITRA-parallel — Sanskrit–Tibetan–Chinese aligned Buddhist corpus (Dharmamitra, v3) | texts | nc | 16,172 docs / 3,381,310 passages |
 | `monlam-lexicon` | Monlam Tibetan headword lists | dictionary | attribution | 449,829 entries |
 | `mvp` | Mahāvyutpatti | dictionary | open | 9,379 entries |
-| `nabu-data` | nabu-data | feature module | attribution | the library's own published datasets, read back (form-to-lemma tables) |
+| `nabu-data` | nabu-data — Nabu's own published datasets, consumed back (form→lemma instrument) | feature module | attribution | the library's own published datasets, read back (form-to-lemma tables) |
 | `old-tibetan` | Old Tibetan Corpus | texts | attribution | 3 docs / 2,669 passages |
-| `otdo` | OTDO | texts | attribution | 413 docs / 13,593 passages |
+| `otdo` | OTDO — Old Tibetan Documents Online | texts | attribution | 413 docs / 13,593 passages |
 | `polyglotta-tlb` | Thesaurus Literaturae Buddhicae | texts | attribution | 238 docs / 134,739 passages |
 | `rkts-kanjur` | rKTs Kanjur e-texts | texts | attribution | 1,914 docs / 1,182,652 passages |
 | `soas-tibetan` | SOAS Classical Tibetan gold POS corpus | texts | attribution | 4 docs / 991 passages |

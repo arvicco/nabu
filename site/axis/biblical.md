@@ -71,30 +71,30 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `bdb-aramaic` | Brown–Driver–Briggs, the Biblical Aramaic lexicon | dictionary | open | 863 entries |
 | `bdb-full` | Brown–Driver–Briggs Hebrew and English Lexicon | dictionary | open | 11,015 entries |
 | `betamasaheft-works` | Beta maṣāḥǝft Works | texts | attribution | 3,849 docs / 67,014 passages |
-| `bhsa` | BHSA | texts | nc | 39 docs / 23,213 passages |
-| `biblia-medieval` | Biblia Medieval | texts | attribution | 456 docs / 215,662 passages |
+| `bhsa` | BHSA — Biblia Hebraica Stuttgartensia Amstelodamensis (ETCBC, Text-Fabric tf/2021) | texts | nc | 39 docs / 23,213 passages |
+| `biblia-medieval` | Biblia Medieval — paleographic transcriptions of the medieval Castilian Bibles, verse-aligned | texts | attribution | 456 docs / 215,662 passages |
 | `bridging` | ETCBC bridging | crosswalk module | attribution | verse crosswalk between the OSHB and BHSA Hebrew Bibles |
-| `cntr` | CNTR | texts | attribution | 189 docs / 42,228 passages |
-| `compaul` | COMPAUL | texts | attribution | 112 docs / 19,208 passages |
+| `cntr` | CNTR — Center for New Testament Restoration electronic transcriptions (early Greek NT witnesses, MES) | texts | attribution | 189 docs / 42,228 passages |
+| `compaul` | COMPAUL — the Old Latin witnesses of Romans, 1–2 Corinthians and Galatians | texts | attribution | 112 docs / 19,208 passages |
 | `coptic-scriptorium` | Coptic Scriptorium corpora | texts | nc | 502 docs / 74,778 passages |
-| `dss` | DSS | texts | nc | 1,001 docs / 52,895 passages |
+| `dss` | DSS — Dead Sea Scrolls (Abegg/ETCBC, Text-Fabric tf/2.0.6) | texts | nc | 1,001 docs / 52,895 passages |
 | `dtucph-sp` | The CACCHT Samaritan Pentateuch | texts | nc | 5 docs / 5,841 passages |
 | `ebible-pacific` | eBible.org Pacific Bibles | texts | open | 100 docs / 48,762 passages |
 | `elizabeth-bible` | The Elizabeth Bible | texts | open | 76 docs / 36,000 passages |
 | `eng-web` | World English Bible | texts | open | 84 docs / 37,624 passages |
 | `erzya-nt-1821` | Erzya New Testament 1821–1827 | texts | attribution | 28 docs / 7,177 passages |
 | `etcbc-syriac` | ETCBC Syriac Corpus | texts | nc | 31 docs / 18,132 passages |
-| `etcbc-syrnt` | ETCBC SyrNT | texts | nc | 27 docs / 7,957 passages |
+| `etcbc-syrnt` | ETCBC SyrNT — the Syriac New Testament (SEDRA III export, Text-Fabric tf/0.1) | texts | nc | 27 docs / 7,957 passages |
 | `etcbc-targum` | ETCBC Targum Corpus | texts | nc | 47 docs / 26,077 passages |
 | `extrabiblical` | ETCBC extrabiblical | texts | nc | 13 docs / 1,800 passages |
 | `hebrew-lexicon` | OSHB Hebrew Lexicon | dictionary | attribution | 21,144 entries |
 | `hexapla` | Göttingen Hexapla Database | texts | nc | 19 docs / 16,302 passages |
-| `igntp` | IGNTP | texts | attribution | 560 docs / 115,710 passages |
+| `igntp` | IGNTP — transcriptions of Greek New Testament manuscripts (Ephesians, Galatians, Romans; GA 655) | texts | attribution | 560 docs / 115,710 passages |
 | `igntp-coptic` | Coptic New Testament manuscripts for the Editio Critica Maior | texts | attribution | 202 docs / 15,572 passages |
 | `levita-animadversions` | Elias Levita, Animadversions on Radak's Sefer HaShorashim | dictionary | open | 501 entries |
 | `macula-greek` | MACULA Greek Linguistic Datasets | texts | attribution | 27 docs / 7,939 passages |
 | `mam` | Miqra according to the Masorah | texts | attribution | 39 docs / 23,211 passages |
-| `ntvmr` | NTVMR | texts | attribution | not yet synchronized |
+| `ntvmr` | NTVMR — the INTF New Testament Virtual Manuscript Room: published Greek NT manuscript transcriptions | texts | attribution | not yet synchronized |
 | `ocp` | Online Critical Pseudepigrapha | texts | attribution | 144 docs / 15,202 passages |
 | `opengnt` | Open Greek New Testament | texts | attribution | 27 docs / 7,941 passages |
 | `oshb` | Open Scriptures Hebrew Bible | texts | open | 39 docs / 23,213 passages |
@@ -102,15 +102,15 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `rp-byzantine` | Robinson–Pierpont Byzantine Majority Text | texts | open | 29 docs / 7,968 passages |
 | `sblgnt` | SBL Greek New Testament | texts | attribution | 27 docs / 7,939 passages |
 | `sdbh` | UBS Dictionary of Biblical Hebrew | dictionary | attribution | 7,932 entries |
-| `sefaria` | Sefaria | texts | open | 2,033 docs / 1,111,873 passages |
+| `sefaria` | Sefaria — Targum shelf + Rabbinic core (Mishnah, Bavli, Minor Tractates, Yerushalmi, Tosefta) + Midrash (Rabbah, halakhic midrashim, Aggadah) + medieval Bible commentaries, Mishneh Torah, Shulchan Arukh, Tur, Zohar and liturgy + Ben Sira and Megillat Ta'anit | texts | open | 2,033 docs / 1,111,873 passages |
 | `sefer-hashorashim` | Radak | dictionary | open | 2,101 entries |
-| `sheneset` | Sheneset | texts | attribution | 56 docs / 13,300 passages |
+| `sheneset` | Sheneset — a TEI edition of the Nag Hammadi Codices | texts | attribution | 56 docs / 13,300 passages |
 | `stepbible-lexicons` | TBESH + TBESG | dictionary | attribution | 22,717 entries |
 | `stepbible-tagnt` | TAGNT | texts | attribution | 27 docs / 7,958 passages |
 | `stepbible-tahot` | TAHOT | texts | attribution | 39 docs / 23,213 passages |
 | `syriac-corpus` | Digital Syriac Corpus | texts | attribution | 632 docs / 134,726 passages |
 | `syriac-htr-gt` | Syriac HTR ground truth | texts | attribution | 273 docs / 20,706 passages |
-| `theot` | THEOT | texts | research_private | 170 docs / 31,558 passages |
+| `theot` | THEOT — Ethiopic Old Testament manuscript transcriptions (Textual History of the Ethiopic Old Testament) | texts | research_private | 170 docs / 31,558 passages |
 | `tischendorf` | Tischendorf's 8th edition Greek New Testament with morphology | texts | open | 28 docs / 7,951 passages |
 | `typikon-bible` | typikon.info Bible layer | texts | attribution | 229 docs / 105,698 passages |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |

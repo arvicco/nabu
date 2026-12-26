@@ -199,6 +199,27 @@ module Ops
       end
     end
 
+    # The Name cell never re-cases the slug: a short name that only echoes
+    # it gives way to the manifest's full name; a manifest whose full name
+    # is the slug fails the generation by name.
+    NamedManifest = Data.define(:name)
+    NamedEntry = Data.define(:manifest)
+
+    def name_cell(slug, name)
+      generator = Nabu::Ops::AxisPages.allocate
+      generator.send(:row_name, slug, NamedEntry.new(NamedManifest.new(name)))
+    end
+
+    def test_a_name_that_only_echoes_the_slug_gives_way_to_the_full_name
+      assert_equal "LANGAS — Lenguas Andinas", name_cell("langas", "LANGAS — Lenguas Andinas")
+      assert_equal "Ticha: a digital text explorer", name_cell("ticha", "Ticha: a digital text explorer")
+      assert_equal "Perseus Latin — canonical Latin literature",
+                   name_cell("perseus-latin", "Perseus Latin — canonical Latin literature")
+      assert_equal "Coptic Scriptorium", name_cell("scriptorium", "Coptic Scriptorium (Sahidic corpora)")
+      error = assert_raises(Nabu::Error) { name_cell("diccas", "DICCAS") }
+      assert_includes error.message, "diccas"
+    end
+
     def test_a_module_states_its_function_without_a_catalog
       with_generator_env(build_catalog: false) do |out|
         row = File.read(File.join(out, "alpha.md")).lines.find { |l| l.start_with?("| `signs` |") }

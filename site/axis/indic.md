@@ -62,10 +62,10 @@ A source wears every desk it serves — these 57 answer this desk. Holdings are 
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|---|
-| `ambuda` | Ambuda | texts | attribution | 342 docs / 111,972 passages |
+| `ambuda` | Ambuda — the online Sanskrit library (TEI export) | texts | attribution | 342 docs / 111,972 passages |
 | `ap90` | Apte | dictionary | nc | 34,882 entries |
 | `bhsd` | Edgerton | dictionary | nc | 17,839 entries |
-| `dacon` | DACON | texts | attribution | 4 docs / 977 passages |
+| `dacon` | DACON — Diachronic Annotated Corpus of Newar (O'Neill & Meelen) | texts | attribution | 4 docs / 977 passages |
 | `dcs` | Digital Corpus of Sanskrit | treebank | attribution | 15,943 docs / 770,401 passages / 300,763 entries |
 | `dharma-deccan` | DHARMA Task Force B | texts | attribution | 1,714 docs / 28,427 passages |
 | `dharma-mdt` | DHARMA text metadata | texts | attribution | 734 docs |
@@ -73,39 +73,39 @@ A source wears every desk it serves — these 57 answer this desk. Holdings are 
 | `dpd` | Digital Pāḷi Dictionary | dictionary | nc | 89,860 entries |
 | `dsbc` | Digital Sanskrit Buddhist Canon | texts | nc | 427 docs / 162,308 passages |
 | `gra` | Grassmann | dictionary | nc | 12,783 entries |
-| `gretil` | GRETIL | texts | nc | 784 docs / 714,263 passages |
+| `gretil` | GRETIL — Göttingen Register of Electronic Texts in Indian Languages (TEI corpus) | texts | nc | 784 docs / 714,263 passages |
 | `gretil-legacy` | GRETIL legacy e-texts | texts | nc | 22 docs / 83,383 passages |
 | `gretil-lemmas` | GRETIL lemmatized | feature module | nc | lemma layer — automatic lemmas on the GRETIL Sanskrit texts |
 | `gu-wikisource` | Gujarati Wikisource | texts | attribution | 207 docs / 1,462 passages |
 | `kannada-texts` | Kannada Digital Texts Project | texts | attribution | 20 docs / 19,616 passages |
 | `madurai` | Project Madurai | texts | attribution | 755 docs / 1,214,683 passages |
-| `mahan-kosh` | Mahan Kosh | dictionary | attribution | 64,218 entries |
-| `mitra-parallel` | MITRA-parallel | texts | nc | 16,172 docs / 3,381,310 passages |
+| `mahan-kosh` | Mahan Kosh (Bhai Kahan Singh Nabha, 1930) — the Gurmukhi text, Sikhi.io JSON packaging | dictionary | attribution | 64,218 entries |
+| `mitra-parallel` | MITRA-parallel — Sanskrit–Tibetan–Chinese aligned Buddhist corpus (Dharmamitra, v3) | texts | nc | 16,172 docs / 3,381,310 passages |
 | `mw` | Monier-Williams | dictionary | nc | 193,890 entries |
-| `nabu-data` | nabu-data | feature module | attribution | the library's own published datasets, read back (form-to-lemma tables) |
+| `nabu-data` | nabu-data — Nabu's own published datasets, consumed back (form→lemma instrument) | feature module | attribution | the library's own published datasets, read back (form-to-lemma tables) |
 | `osbct` | Sixth Buddhist Council Tipiṭaka | texts | nc | 118 docs / 89,512 passages |
 | `pali-canon-lemmas` | Pāli canon lemmatized | feature module | nc | lemma layer — DPD lemmas and gold judgments on the SuttaCentral Pāli canon |
 | `paramara` | Paramāra epigraphy | texts | attribution | 114 docs / 2,373 passages |
 | `polyglotta-tlb` | Thesaurus Literaturae Buddhicae | texts | attribution | 238 docs / 134,739 passages |
-| `prakrit-lexicons` | Prakrit Lexicons | dictionary | attribution | 5,932 entries |
+| `prakrit-lexicons` | Prakrit Lexicons (A. Ollett) — Bollée's Bṛhatkalpabhāṣya glossary and Trivikrama's dēśya words | dictionary | attribution | 5,932 entries |
 | `prakrit-texts` | Prakrit Digital Texts Project | texts | attribution | 31 docs / 36,391 passages |
 | `pts-ped` | PTS Pāli-English Dictionary | dictionary | nc | 15,654 entries |
 | `pw` | Böhtlingk | dictionary | nc | 170,556 entries |
 | `pwg` | Böhtlingk–Roth | dictionary | nc | 123,366 entries |
-| `sarit` | SARIT | texts | attribution | 83 docs / 346,313 passages |
-| `shabados` | Shabad OS | texts | open | 127 docs / 141,264 passages |
+| `sarit` | SARIT — Search and Retrieval of Indic Texts (scholarly TEI editions) | texts | attribution | 83 docs / 346,313 passages |
+| `shabados` | Shabad OS — Gurbāṇī and Panthic texts (Gurmukhī primary text) | texts | open | 127 docs / 141,264 passages |
 | `siddham` | Siddham Epigraphic Archive | texts | attribution | 427 docs / 6,334 passages |
 | `sii-clean` | South Indian Inscriptions | texts | attribution | 18,891 docs / 318,847 passages |
 | `skd` | Rādhākāntadeva | dictionary | nc | 42,531 entries |
-| `suttacentral` | SuttaCentral | texts | open | 12,409 docs / 700,022 passages |
-| `tamilex` | TAMILEX | texts | nc | 7,982 docs / 15,808 passages |
-| `tamilex-lexicon` | TAMILEX lexicon | dictionary | attribution | 3,250 entries |
+| `suttacentral` | SuttaCentral — bilara-data segmented canon (Pali Tipiṭaka + Chinese Āgamas + aligned English) | texts | open | 12,409 docs / 700,022 passages |
+| `tamilex` | TAMILEX — critical editions of the classical Tamil corpus (Universität Hamburg) | texts | nc | 7,982 docs / 15,808 passages |
+| `tamilex-lexicon` | TAMILEX lexicon — the dictionary in progress of the classical Tamil corpus | dictionary | attribution | 3,250 entries |
 | `te-wikisource` | Telugu Wikisource | texts | attribution | 453 docs / 208,794 passages |
-| `tipitaka-lk` | tipitaka.lk | texts | research_private | 563 docs / 456,965 passages |
+| `tipitaka-lk` | tipitaka.lk — Buddha Jayanthi Tripiṭaka and aṭṭhakathā, Pāli and Sinhala (Path Nirvana) | texts | research_private | 563 docs / 456,965 passages |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
 | `vcp` | Tārānātha Tarkavācaspati | dictionary | nc | 50,135 entries |
-| `vedaweb` | VedaWeb | texts | attribution | 1,028 docs / 10,552 passages |
-| `vedic-prose-corpus` | Vedic Prose Corpus | texts | nc | 115 docs / 411,325 passages |
+| `vedaweb` | VedaWeb — the Rigveda with the University of Zurich morphological annotation (Cologne Center for eHumanities) | texts | attribution | 1,028 docs / 10,552 passages |
+| `vedic-prose-corpus` | Vedic Prose Corpus — Hellwig, Sellmer and Amano, with automatic lemmas | texts | nc | 115 docs / 411,325 passages |
 | `wiktionary-dra-pro` | Wiktionary Proto-Dravidian | dictionary | attribution | 389 entries |
 | `wiktionary-dv` | Wiktionary Dhivehi | dictionary | attribution | 2,047 entries |
 | `wiktionary-kn` | Wiktionary Kannada | dictionary | attribution | 2,741 entries |

@@ -64,24 +64,24 @@ A source wears every desk it serves — these nineteen answer this desk. Holding
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|---|
-| `aed` | AED | dictionary | attribution | 35,052 entries |
-| `aes` | AES | texts | attribution | 26,011 docs / 202,426 passages |
+| `aed` | AED — Ägyptische Wortliste (TLA/BBAW dictionary export) | dictionary | attribution | 35,052 entries |
+| `aes` | AES — Ancient Egyptian Sentences (TLA/BBAW snapshot, January 2018) | texts | attribution | 26,011 docs / 202,426 passages |
 | `ccl` | Comprehensive Coptic Lexicon v1.2 | dictionary | attribution | 11,284 entries |
 | `coptic-scriptorium` | Coptic Scriptorium corpora | texts | nc | 502 docs / 74,778 passages |
-| `drat` | DRAT | texts | attribution | 501 docs |
+| `drat` | DRAT — the Database of Ritual and Alchemical Texts (Egypt, 2000 BCE–1100 CE; version 1) | texts | attribution | 501 docs |
 | `edubba-overlay` | Edubba didactic overlay | feature module | attribution | didactic overlay — course keywords and chapters on the sign cards |
-| `elephantine` | Elephantine | papyri & ostraca | attribution | 15,539 docs / 69,350 passages |
+| `elephantine` | Elephantine — the Berlin ERC papyri and ostraca database | papyri & ostraca | attribution | 15,539 docs / 69,350 passages |
 | `jsesh-signs` | JSesh sign descriptions | feature module | attribution | hieroglyph sign data — variants, values and tags on the sign card |
-| `kyprianos` | Kyprianos | texts | attribution | 1,766 docs / 13,428 passages |
+| `kyprianos` | Kyprianos — the Würzburg database of ancient ritual texts and objects (Coptic magical papyri) | texts | attribution | 1,766 docs / 13,428 passages |
 | `marcion-crum` | Crum's Coptic Dictionary | dictionary | attribution | 11,537 entries |
 | `meroitic-griffith` | Meroitic inscriptions in Griffith's editions | inscriptions | attribution | 396 docs / 467 passages |
-| `paths-colophons` | PAThs colophons | texts | nc | 263 docs / 271 passages |
+| `paths-colophons` | PAThs colophons — Coptic manuscript colophons with persons, places and roles tagged | texts | nc | 263 docs / 271 passages |
 | `pathyris-topography` | Pathyris Topography Database | texts | attribution | 82 docs / 374 passages |
 | `pnm` | Persons and Names of the Middle Kingdom and early New Kingdom | texts | attribution | 18,666 docs / 60,478 passages |
-| `sheneset` | Sheneset | texts | attribution | 56 docs / 13,300 passages |
+| `sheneset` | Sheneset — a TEI edition of the Nag Hammadi Codices | texts | attribution | 56 docs / 13,300 passages |
 | `tla-hf` | Thesaurus Linguae Aegyptiae | texts | attribution | 6 docs / 59,524 passages |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
-| `unikemet` | Unikemet | feature module | open | Egyptian hieroglyph sign spine behind nabu char |
+| `unikemet` | Unikemet — Unicode Egyptian Hieroglyph data (sign spine instrument) | feature module | open | Egyptian hieroglyph sign spine behind nabu char |
 | `wiktionary-xmr` | Wiktionary Meroitic | dictionary | attribution | 53 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `egy` 69,945 · `cop` 25,032 · `ger` 12,985 · `eng` 5,214 · `grc` 4,105 · `egy-Egyd` 1,483 · `arc` 1,216 · `ara` 967 · `xmr` 462 · `und` 168 … and 6 more (`nabu axis egyptian` lists all).

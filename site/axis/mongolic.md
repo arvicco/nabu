@@ -37,7 +37,7 @@ A source wears every desk it serves — these thirteen answer this desk. Holding
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|---|
 | `altaica-shm` | Street's Text of the Secret History of the Mongols | texts | attribution | 1 docs / 3,523 passages |
-| `manroto` | MANROTO | texts | open | not yet synchronized |
+| `manroto` | MANROTO — the Manbun rōtō (滿文老檔) in romanized Manchu | texts | open | not yet synchronized |
 | `mnc-wikisource` | Multilingual Wikisource | texts | attribution | 21 docs / 1,359 passages |
 | `mongolic-pd` | PD Manchu–Mongolic–Oirat reference shelf | texts | open | 15 docs / 7,358 passages |
 | `ptg` | Pentaglot Dictionary of Buddhist Terms | dictionary | attribution | 4,276 entries |

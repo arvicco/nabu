@@ -39,10 +39,10 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 | `brinton` | Brinton's Library of Aboriginal American Literature | texts | open | 110 docs / 2,067 passages |
 | `guaman-poma` | Guaman Poma, Nueva corónica y buen gobierno | texts | open | 1,189 docs / 5,911 passages |
 | `kaufman-pmed` | A Preliminary Mayan Etymological Dictionary | dictionary | attribution | 3,034 entries |
-| `langas` | LANGAS | texts | nc | 116 docs / 43,413 passages |
-| `northperulex` | NorthPeruLex | dictionary | attribution | 3,660 entries |
-| `popolwuj` | Popol Wuj | texts | attribution | 2 docs / 293 passages |
-| `ticha` | Ticha | texts | attribution | 93 docs / 1,103 passages |
+| `langas` | LANGAS — Lenguas generales de América del Sur: colonial Quechua, Guaraní and Tupi (CNRS) | texts | nc | 116 docs / 43,413 passages |
+| `northperulex` | NorthPeruLex — lexical data for the languages of northern Peru (lexibank/northperulex CLDF v1.1) | dictionary | attribution | 3,660 entries |
+| `popolwuj` | Popol Wuj — the K'iche' text and Ximénez's Spanish (Multepal TEI of Newberry Ayer MS 1515) | texts | attribution | 2 docs / 293 passages |
+| `ticha` | Ticha — colonial Valley Zapotec texts in TEI (Haverford College) | texts | attribution | 93 docs / 1,103 passages |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
 | `wiktionary-alg-pro` | Wiktionary Proto-Algonquian | dictionary | attribution | 309 entries |
 | `wiktionary-arn` | Wiktionary Mapudungun | dictionary | attribution | 912 entries |

@@ -59,7 +59,7 @@ A source wears every desk it serves — these five answer this desk. Holdings ar
 |---|---|---|---|---|
 | `local-language` | Language dossiers | language dossiers | open | 656 dossiers |
 | `local-lemmas` | Silver lemmas | silver lemmas | open | 65,533,081 lemma rows |
-| `local-library` | Local library | texts | research_private | 159 docs / 44,871 passages |
+| `local-library` | Local library (PDFs, scans, articles — local shelf) | texts | research_private | 159 docs / 44,871 passages |
 | `local-notes` | Owner notes on urns | owner notes | open | 2 notes |
 | `local-source` | Source dossiers | source records | open | 803 dossiers |
 

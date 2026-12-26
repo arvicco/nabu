@@ -59,7 +59,7 @@ A source wears every desk it serves — these 27 answer this desk. Holdings are 
 | `ms-wikisource` | Malay Wikisource | texts | attribution | 64 docs / 5,081 passages |
 | `my-wikisource` | Burmese Wikisource | texts | attribution | 324 docs / 5,456 passages |
 | `obi-burmese` | OBI | texts | attribution | 1,121 docs / 25,238 passages |
-| `ojw` | OJW | dictionary | attribution | 3,632 entries |
+| `ojw` | OJW — the Old Javanese Wordnet (Moeljadi et al.) | dictionary | attribution | 3,632 entries |
 | `shorto-mkcd` | Shorto, A Mon-Khmer Comparative Dictionary | dictionary | attribution | 3,001 entries |
 | `su-wikisource` | Sundanese Wikisource | texts | attribution | 78 docs / 8,351 passages |
 | `th-wikisource` | Thai Wikisource | texts | attribution | 92 docs / 11,006 passages |

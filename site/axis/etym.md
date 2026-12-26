@@ -69,23 +69,23 @@ A source wears every desk it serves — these 112 answer this desk. Holdings are
 | `acd` | Austronesian Comparative Dictionary | dictionary | attribution | 10,857 entries |
 | `calfa-lexicon` | Calfa | dictionary | nc | 86,067 entries |
 | `cldf-spine` | Concepticon + Glottolog | feature module | attribution | Concepticon and Glottolog tables the wordlists resolve through |
-| `clics` | CLICS³ | dictionary | attribution | 1,647 entries |
+| `clics` | CLICS³ — Database of Cross-Linguistic Colexifications (aggregate network, v1.1) | dictionary | attribution | 1,647 entries |
 | `csd` | Comparative Siouan Dictionary | dictionary | attribution | 1,193 entries |
 | `derom` | DÉRom | dictionary | nc | 233 entries |
 | `dyenindoeuropean` | Dyen, Kruskal & Black 1992 Indo-European cognate classes | dictionary | attribution | 2,388 entries |
 | `edl` | de Vaan | dictionary | nc | 2,860 entries |
 | `etruscan-loans` | Etruscan → Latin loans | dictionary | attribution | 199 entries |
-| `iecor` | IE-CoR | cognacy dataset | attribution | 4,981 entries |
+| `iecor` | IE-CoR — Indo-European Cognate Relationships database (lexibank/iecor v1.2.1) | cognacy dataset | attribution | 4,981 entries |
 | `kaufman-pmed` | A Preliminary Mayan Etymological Dictionary | dictionary | attribution | 3,034 entries |
 | `kitchensemitic` | Kitchen et al. 2009 Bayesian phylogenetic analysis of Semitic languages | dictionary | nc | 665 entries |
 | `kytexts` | Kolyma Yukaghir Texts | texts | open | 35 docs / 2,849 passages |
 | `leeainu` | Lee & Hasegawa 2013 Ainu dialect cognate sets | dictionary | attribution | 349 entries |
-| `liv` | LIV | dictionary | attribution | 305 entries |
+| `liv` | LIV — Lexikon der indogermanischen Verben (Rix 2001), LiLa LOD (CIRCSE) | dictionary | attribution | 305 entries |
 | `mcd` | Micronesian Comparative Dictionary | dictionary | attribution | 1,707 entries |
 | `meloniromance` | Meloni et al. 2021 Romance cognate sets | cognacy dataset | attribution | 5,419 entries |
-| `nabu-lects` | nabu-lects | feature module | attribution | lect registry — language anchors, historical stages and the code map |
+| `nabu-lects` | nabu-lects — the lect registry (anchor x stage x variety x orthography resolver) | feature module | attribution | lect registry — language anchors, historical stages and the code map |
 | `nivkh-corpus` | Нивхский корпус НИВЦ МГУ | texts | attribution | 34 docs / 1,940 passages |
-| `northperulex` | NorthPeruLex | dictionary | attribution | 3,660 entries |
+| `northperulex` | NorthPeruLex — lexical data for the languages of northern Peru (lexibank/northperulex CLDF v1.1) | dictionary | attribution | 3,660 entries |
 | `peirosst` | Peiros 2004 Comparative Sino-Tibetan Wordlists | dictionary | nc | 1,806 entries |
 | `robbeetstriangulation` | Robbeets et al. 2021 Transeurasian basic-vocabulary cognate sets | dictionary | attribution | 3,173 entries |
 | `sabellic-loans` | Sabellic → Latin loans | dictionary | attribution | 85 entries |
@@ -95,9 +95,9 @@ A source wears every desk it serves — these 112 answer this desk. Holdings are
 | `shorto-mkcd` | Shorto, A Mon-Khmer Comparative Dictionary | dictionary | attribution | 3,001 entries |
 | `starling` | StarLing / Tower of Babel | etymological bases | attribution | 146,798 entries |
 | `tlopo` | The lexicon of Proto Oceanic | dictionary | attribution | 2,821 entries |
-| `uralex` | UraLex | dictionary | attribution | 3,792 entries |
-| `westoldturkic` | West Old Turkic | dictionary | attribution | 480 entries |
-| `wiktextract` | Wiktextract | feature module | attribution | shared Wiktionary extraction the wiktionary dictionaries read |
+| `uralex` | UraLex — Uralic basic vocabulary with cognate and loanword information (lexibank/uralex CLDF v2.0) | dictionary | attribution | 3,792 entries |
+| `westoldturkic` | West Old Turkic — Turkic loanwords in Hungarian (Róna-Tas & Berta 2011, CLDF) | dictionary | attribution | 480 entries |
+| `wiktextract` | Wiktextract — kaikki.org's raw extraction of English Wiktionary (the wiktionary family's shared download, split by language) | feature module | attribution | shared Wiktionary extraction the wiktionary dictionaries read |
 | `wiktionary-aav-pro` | Wiktionary Proto-Austroasiatic | dictionary | attribution | 206 entries |
 | `wiktionary-ain` | Wiktionary Ainu | dictionary | attribution | 2,078 entries |
 | `wiktionary-alg-pro` | Wiktionary Proto-Algonquian | dictionary | attribution | 309 entries |
@@ -126,7 +126,7 @@ A source wears every desk it serves — these 112 answer this desk. Holdings are
 | `wiktionary-jpx-pro` | Wiktionary Proto-Japonic | dictionary | attribution | 470 entries |
 | `wiktionary-jpx-ryu-pro` | Wiktionary Proto-Ryukyuan | dictionary | attribution | 483 entries |
 | `wiktionary-kca-pro` | Wiktionary Proto-Khanty | dictionary | attribution | 126 entries |
-| `wiktionary-ket` | Wiktionary Ket | dictionary | attribution | 993 entries |
+| `wiktionary-ket` | Wiktionary Ket — kaikki.org machine-readable extract | dictionary | attribution | 993 entries |
 | `wiktionary-koi` | Wiktionary Komi-Permyak | dictionary | attribution | 345 entries |
 | `wiktionary-kpv` | Wiktionary Komi-Zyrian | dictionary | attribution | 1,162 entries |
 | `wiktionary-map-pro` | Wiktionary Proto-Austronesian | dictionary | attribution | 363 entries |
@@ -176,7 +176,7 @@ A source wears every desk it serves — these 112 answer this desk. Holdings are
 | `wiktionary-yrk-tun` | Wiktionary Tundra Nenets | dictionary | attribution | 520 entries |
 | `wiktionary-yux` | Wiktionary Southern Yukaghir | dictionary | attribution | 289 entries |
 | `wiktionary-zko` | Wiktionary Kott | dictionary | attribution | 151 entries |
-| `wold` | WOLD | dictionary | attribution | 64,289 entries |
+| `wold` | WOLD — World Loanword Database (Haspelmath & Tadmor eds.; lexibank/wold v4.2) | dictionary | attribution | 64,289 entries |
 | `zhangrgyalrong` | Zhang, Jacques & Lai 2019 A study of cognates between Gyalrong and Old Chinese | dictionary | nc | 122 entries |
 
 Private research materials are not listed.

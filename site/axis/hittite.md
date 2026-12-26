@@ -60,10 +60,10 @@ A source wears every desk it serves — these eleven answer this desk. Holdings 
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|---|
-| `aclt` | ACLT | texts | research_private | 266 docs / 2,682 passages |
+| `aclt` | ACLT — Annotated Corpus of Luwian Texts (Yakubovich) | texts | research_private | 266 docs / 2,682 passages |
 | `hattic-slots` | Hattic slots of hattic-semitic | dictionary | attribution | 24 entries |
 | `hittite-glossed` | Glossed Hittite Texts with German Translation | texts | open | 7,099 docs / 72,507 passages |
-| `tlhdig` | TLHdig | tablets | attribution | 25,287 docs / 433,762 passages |
+| `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727) | tablets | attribution | 25,287 docs / 433,762 passages |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
 | `wiktionary-hit` | Wiktionary Hittite | dictionary | attribution | 481 entries |
 | `wiktionary-xcr` | Wiktionary Carian | dictionary | attribution | 57 entries |

@@ -60,8 +60,8 @@ A source wears every desk it serves — these ten answer this desk. Holdings are
 | `betamasaheft-works` | Beta maṣāḥǝft Works | texts | attribution | 3,849 docs / 67,014 passages |
 | `dillmann` | Dillmann, Lexicon linguae aethiopicae | dictionary | nc | 13,727 entries |
 | `hmml-reading-room` | vHMML Reading Room | texts | attribution | 18,892 docs / 11,211 passages |
-| `theot` | THEOT | texts | research_private | 170 docs / 31,558 passages |
-| `traces` | TraCES | texts | nc | 15 docs / 75,436 passages |
+| `theot` | THEOT — Ethiopic Old Testament manuscript transcriptions (Textual History of the Ethiopic Old Testament) | texts | research_private | 170 docs / 31,558 passages |
+| `traces` | TraCES — TEI-Ling analyzed Gǝʿǝz corpus (ERC 338756, Hamburg) | texts | nc | 15 docs / 75,436 passages |
 | `wiktionary-gez` | Wiktionary Ge'ez | dictionary | attribution | 527 entries |
 | `wiktionary-inm` | Wiktionary Minaean | dictionary | attribution | 20 entries |
 | `wiktionary-sem-srb` | Wiktionary Old South Arabian | dictionary | attribution | 127 entries |

@@ -59,10 +59,10 @@ A source wears every desk it serves — these twelve answer this desk. Holdings 
 | `barhebraeus` | Barhebraeus, Chronography | texts | attribution | 599 docs / 16,944 passages |
 | `bl-syriac-manuscripts` | The Digital Wright | texts | attribution | 577 docs / 15,490 passages |
 | `etcbc-syriac` | ETCBC Syriac Corpus | texts | nc | 31 docs / 18,132 passages |
-| `etcbc-syrnt` | ETCBC SyrNT | texts | nc | 27 docs / 7,957 passages |
+| `etcbc-syrnt` | ETCBC SyrNT — the Syriac New Testament (SEDRA III export, Text-Fabric tf/0.1) | texts | nc | 27 docs / 7,957 passages |
 | `hmml-reading-room` | vHMML Reading Room | texts | attribution | 18,892 docs / 11,211 passages |
 | `peshitta` | Peshitta OT incl. deuterocanon | texts | nc | 65 docs / 31,341 passages |
-| `sedra` | Sedra | dictionary | nc | 35,891 entries |
+| `sedra` | Sedra — the Syriac lexical database of Beth Mardutho (data release 5.0) | dictionary | nc | 35,891 entries |
 | `syriac-corpus` | Digital Syriac Corpus | texts | attribution | 632 docs / 134,726 passages |
 | `syriac-htr-gt` | Syriac HTR ground truth | texts | attribution | 273 docs / 20,706 passages |
 | `syriac-verbs` | Classical Syriac Verbal Paradigms | dictionary | attribution | 467 entries |

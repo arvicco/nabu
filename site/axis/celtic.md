@@ -66,25 +66,25 @@ A source wears every desk it serves — these 40 answer this desk. Holdings are 
 |---|---|---|---|---|
 | `bardic` | Bardic Poetry Database | texts | research_private | 1,965 docs / 49,462 passages |
 | `br-wikisource` | Breton Wikisource | texts | attribution | 3,155 docs / 137,115 passages |
-| `celt` | CELT | texts | research_private | 491 docs / 123,564 passages |
-| `corph` | CorPH | texts | attribution | 76 docs / 17,942 passages |
+| `celt` | CELT — Corpus of Electronic Texts (University College Cork), the texts composed before 1700 | texts | research_private | 491 docs / 123,564 passages |
+| `corph` | CorPH — Corpus PalaeoHibernicum (ChronHib, Maynooth) | texts | attribution | 76 docs / 17,942 passages |
 | `cy-wikisource` | Welsh Wikisource | texts | attribution | 321 docs / 40,126 passages |
 | `early-irish-glossaries` | Early Irish Glossaries Database | texts | attribution | 18 docs / 9,825 passages |
 | `en-wikisource-macbain` | English Wikisource | dictionary | attribution | 7,671 entries |
 | `fr-wikisource-catholicon` | French Wikisource | dictionary | attribution | 5,273 entries |
-| `gpc` | GPC | dictionary | attribution | 89,386 entries |
+| `gpc` | GPC — Geiriadur Prifysgol Cymru (open subset) | dictionary | attribution | 89,386 entries |
 | `gutorglyn` | Gwaith Guto'r Glyn | texts | research_private | 135 docs / 8,250 passages |
 | `kw-wikisource` | Multilingual Wikisource | texts | attribution | 19 docs / 15,823 passages / 1,034 entries |
 | `lexlep` | Lexicon Leponticum | inscriptions | nc | 494 docs / 570 passages |
 | `lexlep-words` | Lexicon Leponticum | dictionary | nc | 831 entries |
 | `llyfr-ancr` | Llyfr Ancr Llanddewibrefi | texts | attribution | 16 docs / 4,276 passages |
-| `manx-texts` | Manx texts | texts | attribution | 452 docs / 29,337 passages |
-| `ogham` | OG(H)AM | inscriptions | nc | 873 docs / 1,053 passages |
-| `pomic` | POMIC | texts | research_private | 14 docs / 2,578 passages |
+| `manx-texts` | Manx texts — the classical Manx Gaelic corpus of the Manx corpus search (works before 1930, anonymous works to 1955) | texts | attribution | 452 docs / 29,337 passages |
+| `ogham` | OG(H)AM — Ogham in 3D v2.0 (DIAS / Maynooth) | inscriptions | nc | 873 docs / 1,053 passages |
+| `pomic` | POMIC — Parsed Old and Middle Irish Corpus, version 0.1 (Lash, DIAS 2014) | texts | research_private | 14 docs / 2,578 passages |
 | `rhyddiaith` | Welsh Prose 1300–1425 | texts | research_private | 56 docs / 342,538 passages |
-| `riig` | RIIG | inscriptions | attribution | 495 docs / 1,357 passages / 1,599 entries |
+| `riig` | RIIG — Recueil informatisé des inscriptions gauloises (Ausonius/ANR) | inscriptions | attribution | 495 docs / 1,357 passages / 1,599 entries |
 | `stgall-priscian` | St Gall Priscian Glosses | texts | attribution | 239 docs / 13,395 passages |
-| `transcriboquest-2025` | TranscriboQuest 2025 | texts | attribution | 7 docs / 1,272 passages |
+| `transcriboquest-2025` | TranscriboQuest 2025 — medieval vernacular religious manuscripts, 11th–15th c. | texts | attribution | 7 docs / 1,272 passages |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
 | `wiktionary-br` | Wiktionary Breton | dictionary | attribution | 2,336 entries |
 | `wiktionary-cel-bry-pro` | Wiktionary Proto-Brythonic | dictionary | attribution | 741 entries |
