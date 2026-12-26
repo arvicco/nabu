@@ -70,6 +70,18 @@ module Nabu
         rows.map { |row| row.fetch(:language) }.uniq - [document.fetch(:language)]
       end
 
+      # Every edition of +document+'s work in +language+ (the document
+      # itself included when it is one), highest version first; [] for a
+      # urn with no work notion.
+      def editions(document, language:)
+        _work, candidates = candidates(document.fetch(:urn))
+        return [] if candidates.nil?
+
+        candidates.select(:id, :urn, :title, :language).all
+                  .select { |row| row.fetch(:language) == language }
+                  .sort_by { |row| version_key(row.fetch(:urn)) }.reverse
+      end
+
       # Whether +document+ belongs to a CTS work (dotted editions, no bare
       # work document).
       def cts?(document) = @families.match(document.fetch(:urn))&.family == :cts

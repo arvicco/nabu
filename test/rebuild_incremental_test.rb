@@ -652,7 +652,8 @@ class RebuildIncrementalTest < Minitest::Test
     corpus = %w[code_identities enrichments place_index person_index stats honkoku_ndl_catalog timeline
                 silver_dates silver_meter place_apply artifact_scripts facets kind_axis passage_facets
                 entity_index loan_index entry_facets hiero_postings sign_concordances lect_journal lect_facets
-                dictionary_stats derge_titles aes_titles works lemma_rollups links analyze lects_checkpoint]
+                dictionary_stats derge_titles aes_titles works lemma_rollups century_words links analyze
+                lects_checkpoint]
     assert_equal corpus.sort, rows.select { |row| row[:scope] == "corpus" }.map { |row| row[:stage] }.sort
     report = result.outcomes.first.report
     assert_equal 1, report.added + report.updated, "beta's one document revised"

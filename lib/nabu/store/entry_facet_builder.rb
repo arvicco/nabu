@@ -4,6 +4,7 @@ require "json"
 require_relative "passage_facet_builder"
 require_relative "../facet_map"
 require_relative "../arabic_roots"
+require_relative "../romanization_keys"
 
 module Nabu
   module Store
@@ -35,6 +36,10 @@ module Nabu
     # the lookup that probes it (Query::RootLink) reads precompiled rows
     # through the (facet, value) index — never a scan.
     #
+    # A slug pattern in the config ("wiktionary-*", FacetMap::PATTERN_MARK)
+    # rules every catalog source it matches; the walk takes the literal
+    # sources first, then the pattern-ruled ones in slug order.
+    #
     # Lifecycle: wholesale per source (every value row belongs to one
     # source) — #refresh_source! is SyncRunner's post-load seam, #rebuild!
     # clears both tables and re-projects every ruled source.
@@ -45,7 +50,8 @@ module Nabu
 
       # scheme name → (value → [[strict, loose], …]); one per FacetMap::KEY_SCHEMES.
       KEY_SCHEMES = {
-        "arabic-root" => ->(value) { Nabu::ArabicRoots.heading_keys(value) }
+        "arabic-root" => ->(value) { Nabu::ArabicRoots.heading_keys(value) },
+        "romanization" => ->(value) { Nabu::RomanizationKeys.keys(value) }
       }.freeze
 
       # Entries whose JSON is fetched per primary-key slice, and pairs per
@@ -60,7 +66,8 @@ module Nabu
           catalog[:entry_facets].delete
           catalog[:entry_facet_values].delete
           totals = [0, 0, 0]
-          (facet_map&.entry_sources || []).each do |slug|
+          slugs = facet_map ? facet_map.entry_slugs(catalog[:sources].order(:slug).select_map(:slug)) : []
+          slugs.each do |slug|
             source_id = catalog[:sources].where(slug: slug).get(:id)
             next if source_id.nil?
 

@@ -926,7 +926,16 @@ module Nabu
                 else
                   " (not in catalog)"
                 end
-        "#{arrow} #{edge.urn}#{where}#{format_link_evidence(edge, kind)}"
+        "#{arrow} #{edge.urn}#{where}#{format_link_alias(edge)}#{format_link_evidence(edge, kind)}"
+      end
+
+      # An edge read through a declared id mapping (Nabu::LinkAliases) names
+      # the journal's own uid: the same text, or a part standing within it.
+      def format_link_alias(edge)
+        return "" unless edge.via
+
+        uid = edge.via.delete_prefix("urn:nabu:").sub(":", " ")
+        edge.relation == :within ? " (#{uid} stands within it)" : " (= #{uid})"
       end
 
       # The per-kind evidence tail (P16-2): a formula edge shows its gram and

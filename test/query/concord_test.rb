@@ -1035,5 +1035,160 @@ module Query
                                  .page(lemma: "appamāda", hold_out: ["nc"])
       assert_empty held.rows
     end
+
+    # -- one word, one answer however it is typed ----------------------------
+
+    # The wrappings a reader types around a word: quotes of every kind,
+    # guillemets, backticks, brackets and trailing punctuation. The index's
+    # tokenizer drops them all, so the match is the bare word's — and the
+    # located keyword and both contexts must be the bare word's too.
+    WRAPPINGS = ["'%s'", '"%s"', "‘%s’", "“%s”", "„%s“", "«%s»", "‹%s›", "»%s«", "`%s`", "(%s)", "[%s]",
+                 "%s.", "%s,", "%s;", "¿%s?", "¡%s!", "'%s", "%s'", "«%s", "'\"%s\"'"].freeze
+
+    def concremavit_lines
+      doc = make_document(urn: "urn:d:1", language: "lat")
+      make_passage(doc, urn: "urn:d:1:1", sequence: 0, language: "lat",
+                        text: "qui dum rebellantes eos inuenisset, omnem urbem igne concremauit et templum")
+      make_passage(doc, urn: "urn:d:1:2", sequence: 1, language: "lat",
+                        text: "Hierosolymis «concremauit» cunctumque generis")
+      rebuild!
+    end
+
+    def test_a_word_in_any_wrapping_locates_exactly_as_the_bare_word
+      concremavit_lines
+      bare = concord("concremavit", width: 20).map(&:to_h)
+      assert_equal 2, bare.size
+      assert(bare.all? { |row| row[:keyword] == "concremauit" && row[:located] })
+
+      WRAPPINGS.each do |wrapping|
+        typed = format(wrapping, "concremavit")
+        assert_equal bare, concord(typed, width: 20).map(&:to_h), "#{typed} must locate as the bare word"
+      end
+    end
+
+    def test_a_wrapped_phrase_locates_as_the_bare_phrase
+      concremavit_lines
+      bare = concord("igne concremavit", width: 20).map(&:to_h)
+      assert_equal "igne concremauit", bare.first[:keyword]
+      ["“igne concremavit”", "'igne concremavit'", "«igne concremavit»", "\"igne concremavit.\""].each do |typed|
+        assert_equal bare, concord(typed, width: 20).map(&:to_h), "#{typed} must locate as the bare phrase"
+      end
+    end
+
+    # A word with a mark inside it is looked for as typed, then as its
+    # pieces — the tokenizer's own split.
+    def test_a_word_with_an_inner_mark_falls_back_to_its_pieces
+      doc = make_document(urn: "urn:d:1", language: "lat")
+      make_passage(doc, urn: "urn:d:1:1", sequence: 0, language: "lat", text: "hic est homo bonus")
+      rebuild!
+
+      row = concord("hic-homo").first
+      assert row.located
+      assert_equal "hic", row.keyword
+    end
+
+    # A hit whose keyword cannot be found in the line as written (the index
+    # holds a form the line cannot be mapped back to) is marked, carries no
+    # context, and never passes the passage's opening off as the words
+    # after the keyword.
+    def test_a_keyword_that_cannot_be_mapped_back_is_marked_unlocated
+      doc = make_document(urn: "urn:d:1", language: "lat")
+      Nabu::Store::Passage.create(
+        document_id: doc.id, urn: "urn:d:1:1", sequence: 0, language: "lat",
+        text: "qui dum rebellantes eos inuenisset", text_normalized: "ignotum verbum",
+        annotations_json: "{}", content_sha_raw: "x", revision: 1
+      )
+      make_passage(doc, urn: "urn:d:1:2", sequence: 1, language: "lat", text: "ignotum verbum hic")
+      rebuild!
+
+      rows = concord("ignotum")
+      assert_equal %w[urn:d:1:1 urn:d:1:2], rows.map(&:urn)
+      lost, found = rows
+      refute lost.located
+      assert_equal ["", "", ""], [lost.left, lost.keyword, lost.right]
+      assert found.located
+      assert_equal "ignotum", found.keyword
+    end
+
+    # -- a stage in the language filter ---------------------------------------
+
+    def staged_latin
+      @lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"))
+      medieval = make_document(urn: "urn:t:med", title: "Chronicon", language: "lat")
+      @catalog[:document_facets].insert(document_id: medieval.id, facet: "lect", value: "lat:med")
+      make_passage(medieval, urn: "urn:t:med:1", sequence: 0, language: "lat", text: "urbem igne concremavit")
+      make_passage(medieval, urn: "urn:t:med:2", sequence: 1, language: "grc", text: "concremavit graece")
+      late = make_document(urn: "urn:t:late", title: "Historia", language: "lat")
+      @catalog[:document_facets].insert(document_id: late.id, facet: "lect", value: "lat:late")
+      make_passage(late, urn: "urn:t:late:1", sequence: 0, language: "lat", text: "templum concremauit")
+      classical = make_document(urn: "urn:t:cla", title: "Ab urbe condita", language: "lat")
+      make_passage(classical, urn: "urn:t:cla:1", sequence: 0, language: "lat", text: "castra concremauit")
+      rebuild!
+    end
+
+    def staged_page(query, **)
+      Nabu::Query::Concord.new(catalog: @catalog, fulltext: @fulltext, lects: @lects).page(query, **)
+    end
+
+    # lat:med in the language filter is the stage filter (the lect rule)
+    # over Latin passages: the Late and Classical lines, and the Greek
+    # passage of the medieval document, stay out.
+    def test_a_stage_in_the_language_filter_is_honoured
+      staged_latin
+      page = staged_page("concremavit", lang: "lat:med")
+      assert_equal %w[urn:t:med:1], page.rows.map(&:urn)
+      assert_equal 1, page.total
+      assert_equal "lat:med", page.stage.lect
+      assert_equal "Medieval Latin", page.stage.name
+      by_lect = staged_page("concremavit", lang: "lat", filters: { lect: "lat:med" })
+      assert_equal %w[urn:t:med:1], by_lect.rows.map(&:urn), "the same rule as the lect filter over Latin"
+      assert_equal 3, staged_page("concremavit", lang: "lat").total, "the bare code keeps every period"
+      assert_nil staged_page("concremavit", lang: "lat").stage
+    end
+
+    def test_a_stage_in_the_language_filter_composes_with_a_lemma
+      staged_latin
+      page = staged_page(nil, lemma: "concremo", lang: "lat:med")
+      assert_equal "lat:med", page.stage.lect
+    end
+
+    def test_an_unknown_stage_is_refused_naming_the_stages_held
+      staged_latin
+      error = assert_raises(Nabu::Error) { staged_page("concremavit", lang: "lat:xyz") }
+      assert_match(/holds no "lat:xyz"/, error.message)
+      assert_match(/lat:med \(Medieval Latin\)/, error.message)
+    end
+
+    def test_a_stage_given_twice_is_refused
+      staged_latin
+      error = assert_raises(Nabu::Error) do
+        staged_page("concremavit", lang: "lat:med", filters: { lect: "lat:late" })
+      end
+      assert_match(/give the stage once/, error.message)
+    end
+
+    # The classes held out leave the lines and the total; the page says how
+    # many it is not showing.
+    def test_the_page_counts_the_matches_the_held_out_classes_leave_out
+      open_doc = make_document(urn: "urn:d:1", language: "lat")
+      make_passage(open_doc, urn: "urn:d:1:1", text: "lingua prima", sequence: 0, language: "lat")
+      closed = make_document(urn: "urn:d:2", language: "lat", license_override: "restricted")
+      make_passage(closed, urn: "urn:d:2:1", text: "lingua secunda", sequence: 0, language: "lat")
+      make_passage(closed, urn: "urn:d:2:2", text: "lingua tertia", sequence: 1, language: "lat")
+      rebuild!
+
+      assert_equal 2, page("lingua", hold_out: %w[restricted]).withheld
+      assert_equal 0, page("lingua").withheld
+      floor = page("lingua", hold_out: %w[restricted], pool: 1)
+      assert floor.bounded
+      assert_equal 1, floor.withheld, "a floor total: those among the matches read"
+    end
+
+    def test_past_the_pool_the_matches_held_out_are_counted_exactly
+      licensed_lines
+      result = page("lingua", pool: 1, hold_out: %w[restricted research_private])
+      refute result.bounded
+      assert_equal 1, result.withheld, "the restricted source's one line, counted per source"
+    end
   end
 end

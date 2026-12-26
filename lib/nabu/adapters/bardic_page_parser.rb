@@ -50,6 +50,19 @@ module Nabu
     # the first stanza are the preamble (metadata "text_preamble").
     # Annotations: "stanza" (the number as printed) and "lines".
     #
+    # Nineteen of the 1,965 held pages (2026-12-26) print no plain stanza
+    # number. One (173) numbers its stanzas in brackets ("[1] …"): those
+    # are the stanzas, annotated "[1]" (text_division "bracketed"). The
+    # rest — a lone quatrain or rann (20, 118, 181 …), a continuous
+    # edition (353, 935), a damaged transcript (902) — are divided by
+    # their empty paragraphs (text_division "unnumbered"): the preamble is
+    # the first block when it holds several rows, else the run of
+    # single-row blocks opening the page; each later block is a passage
+    # numbered 1, 2 … in sequence, with no "stanza" annotation (the number
+    # is the order, not upstream's). A text with no empty paragraph at all
+    # (902) closes its preamble at its last wholly bracketed row among the
+    # four after the first line.
+    #
     # == Document metadata (the catalogue, mined whole)
     #
     # poem, first_line; period (the form's labels by code) and the date —
@@ -64,7 +77,9 @@ module Nabu
     # lists that cannot be paired kept apart as *_unpaired) with the names
     # as entered; manuscripts, prints, tracts, motifs, apologues,
     # comment, length, certainty. A page whose text block holds no
-    # paragraph is a catalogue record: text_layer "none", no passages.
+    # paragraph is a catalogue record: text_layer "none", no passages —
+    # the block holds "N", or (1708) only a pointer to an edition ("See
+    # M. Hoyne, …"), kept as text_note. Any other loose text quarantines.
     class BardicPageParser
       # The search form's option lists (bardic.celt.dias.ie/, read
       # 2026-12-26): link code → the catalogue's own label. The test holds
@@ -124,8 +139,51 @@ module Nabu
       # below), code 19 the 18th's.
       THIRDS = [[0, 33], [33, 66], [66, 100]].freeze
       STANZA = /\A(\d{1,3}[a-z]?)\.?\s+(\S.*)\z/
+      # An edition's numbers in brackets ("[1] …", poem 173); digits only,
+      # so a folio mark ("[22v]") is never a stanza.
+      BRACKETED = /\A\[(\d{1,3})\]\s+(\S.*)\z/
+      # A text block whose only words send the reader to an edition
+      # ("See M. Hoyne, Poems on the Meic Dhiarmada …", poem 1708).
+      POINTER = /\ASee\s/
+      # Rows after the first line within which an unbroken unnumbered text
+      # closes its preamble (the source, an attribution, the metre).
+      PREAMBLE_REACH = 4
+      WHOLE_BRACKET = /\A\[.*\]\z/
       BREAK = "\u2028"
       NO_TEXT = ["", "N"].freeze
+
+      # The form's surname placeholders: "Identified by Christian name
+      # only" (134 links in the held pages) names no family; "Saint
+      # (identified by Christian name only)" (165) names a saint.
+      NAME_ONLY = /identified by Christian name only/i
+      SAINT = /\ASaint\b/
+
+      # The poem's title. The catalogue heading is the first line
+      # standardized without accents and carries the catalogue's marks
+      # ("Togaibh eadrad is Eire $"; "$" is not explained on the about
+      # page — 1,552 headings carry it, 44 of them on pages with no text);
+      # the text block prints the first line in its edition's spelling
+      # ("Tógaibh eadrad is Éire"), and that is the title. It is taken
+      # when the text's first row is a first line: not wholly bracketed (a
+      # manuscript), and sharing a word with the heading (not an edition
+      # citation or a rubric, poems 2001, 1627). Otherwise the heading,
+      # its "$" marks dropped. The heading stays whole as first_line.
+      def self.title(heading, preamble)
+        # Two pages open the row with the poem's own number ("1387 Mo
+        # mhallacht ort").
+        printed = Array(preamble).first.to_s.sub(/\A\d+\s+/, "")
+        return printed if !printed.empty? && !printed.match?(WHOLE_BRACKET) &&
+                          title_words(printed).intersect?(title_words(heading))
+
+        heading.to_s.delete("$").gsub(/[[:space:]]+/, " ").strip
+      end
+
+      # The words' first three letters, folded: the heading's standard
+      # spelling and the edition's differ ("Aonta deisi" / "Aonta deise",
+      # "Bennacht … dhaingen" / "Beannacht … dhaingean").
+      def self.title_words(text)
+        text.unicode_normalize(:nfd).gsub(/\p{M}/, "").downcase.scan(/[a-z]{3,}/).to_set { |word| word[0, 3] }
+      end
 
       # [not_before, not_after] for a period code, or nil.
       def self.period_years(code)
@@ -149,6 +207,13 @@ module Nabu
       def self.compose_names(christian, surnames)
         christian = christian.grep_v(/\AIdentified only by/i)
         surnames = surnames.uniq
+        if surnames.any? { |name| name.match?(NAME_ONLY) }
+          saint = surnames.any? { |name| name.match?(SAINT) }
+          surnames = surnames.grep_v(NAME_ONLY)
+          return nil if saint && surnames.any?
+
+          christian = christian.map { |name| "Saint #{name}" } if saint
+        end
         return surnames if christian.empty?
         return christian if surnames.empty?
         return nil if surnames.size > 1
@@ -157,7 +222,11 @@ module Nabu
       end
 
       Entry = Data.define(:text, :query)
-      private_constant :Entry
+      # The text block read: preamble rows, stanzas ([number, lines,
+      # printed number or nil]) or nil for a record, how the stanzas were
+      # divided, and a record's note.
+      Text = Data.define(:preamble, :stanzas, :division, :note)
+      private_constant :Entry, :Text
 
       def parse(html, urn:, language:, canonical_path:)
         doc = Nokogiri::HTML(html)
@@ -165,11 +234,11 @@ module Nabu
         match = heading.match(/\APoem (\d+):\s*(.*)\z/) or
           raise Nabu::ParseError, "#{canonical_path}: no \"Poem N:\" heading"
         fields = fields(doc)
-        preamble, stanzas = text(doc, canonical_path)
-        metadata = metadata(match, fields, preamble, text_held: !stanzas.nil?)
-        document = Nabu::Document.new(urn: urn, language: language, title: match[2],
+        text = text(doc, canonical_path)
+        metadata = metadata(match, fields, text)
+        document = Nabu::Document.new(urn: urn, language: language, title: self.class.title(match[2], text.preamble),
                                       canonical_path: canonical_path, metadata: metadata)
-        add_passages(document, stanzas || [], language)
+        add_passages(document, text.stanzas || [], language)
         document
       end
 
@@ -196,17 +265,25 @@ module Nabu
         end
       end
 
-      # [preamble, stanzas] — stanzas nil when the page holds no text.
+      # The text block: numbered stanzas, else bracketed numbers, else the
+      # blank-paragraph blocks of an unnumbered text; stanzas nil when the
+      # page holds no text ("N", or a pointer to an edition).
       def text(doc, canonical_path)
         block = doc.at_css("div.poemtext") or raise Nabu::ParseError, "#{canonical_path}: no div.poemtext"
-        rows = block.css("p").flat_map { |para| rows_of(para) }.reject(&:empty?)
-        if rows.empty?
-          rest = clean(block.text.sub(/\A\s*Poem text/, ""))
-          return [[], nil] if NO_TEXT.include?(rest)
+        paragraphs = block.css("p").map { |para| rows_of(para).reject(&:empty?) }
+        rows = paragraphs.flatten
+        return record(block, canonical_path) if rows.empty?
 
-          raise Nabu::ParseError, "#{canonical_path}: text outside paragraphs (#{rest[0, 40].inspect})"
-        end
-        stanzas(rows, canonical_path)
+        numbered(rows, STANZA, "numbered") || numbered(rows, BRACKETED, "bracketed") ||
+          unnumbered(blocks(paragraphs))
+      end
+
+      def record(block, canonical_path)
+        rest = clean(block.text.sub(/\A\s*Poem text/, ""))
+        return Text.new(preamble: [], stanzas: nil, division: nil, note: nil) if NO_TEXT.include?(rest)
+        return Text.new(preamble: [], stanzas: nil, division: nil, note: rest) if rest.match?(POINTER)
+
+        raise Nabu::ParseError, "#{canonical_path}: text outside paragraphs (#{rest[0, 40].inspect})"
       end
 
       def rows_of(para)
@@ -214,35 +291,63 @@ module Nabu
         para.text.split(BREAK).map { |row| clean(row) }
       end
 
-      def stanzas(rows, canonical_path)
+      # Stanzas opened by +pattern+, or nil when no row opens one.
+      def numbered(rows, pattern, division)
         preamble = []
         stanzas = []
         rows.each do |row|
-          if (found = STANZA.match(row))
-            stanzas << [found[1], [found[2]]]
+          if (found = pattern.match(row))
+            printed = division == "bracketed" ? "[#{found[1]}]" : found[1]
+            stanzas << [found[1], [found[2]], printed]
           elsif stanzas.empty?
             preamble << row
           else
             stanzas.last[1] << row
           end
         end
-        raise Nabu::ParseError, "#{canonical_path}: text without a numbered stanza" if stanzas.empty?
+        stanzas.empty? ? nil : Text.new(preamble: preamble, stanzas: stanzas, division: division, note: nil)
+      end
 
-        [preamble, stanzas]
+      # The rows grouped by the empty paragraphs between them.
+      def blocks(paragraphs)
+        paragraphs.slice_when { |before, after| before.empty? || after.empty? }
+                  .map(&:flatten).reject(&:empty?)
+      end
+
+      # An unnumbered text (a lone quatrain, a continuous edition, a
+      # damaged transcript): the preamble is the first block when it holds
+      # several rows, else the run of single-row blocks that opens the page;
+      # every later block is a passage numbered in sequence. One unbroken
+      # block closes its preamble at its last bracketed row near the top.
+      def unnumbered(blocks)
+        if blocks.size == 1
+          rows = blocks.first
+          last = (1..PREAMBLE_REACH).select { |index| rows[index]&.match?(WHOLE_BRACKET) }.max || 0
+          preamble = rows.first(last + 1)
+          blocks = [rows.drop(last + 1)].reject(&:empty?)
+        else
+          lead = blocks.first.size > 1 ? 1 : blocks.take_while { |block| block.size == 1 }.size
+          lead = [lead, blocks.size - 1].min
+          preamble = blocks.first(lead).flatten
+          blocks = blocks.drop(lead)
+        end
+        stanzas = blocks.each_with_index.map { |lines, index| [(index + 1).to_s, lines, nil] }
+        Text.new(preamble: preamble, stanzas: stanzas, division: "unnumbered", note: nil)
       end
 
       def add_passages(document, stanzas, language)
         seen = Hash.new(0)
-        stanzas.each_with_index do |(number, lines), sequence|
+        stanzas.each_with_index do |(number, lines, printed), sequence|
           occurrence = (seen[number] += 1)
           tail = occurrence > 1 ? "#{number}##{occurrence}" : number
+          annotations = { "stanza" => printed, "lines" => lines.size }.compact
           document << Nabu::Passage.new(urn: "#{document.urn}:#{tail}", language: language,
                                         text: Nabu::Normalize.nfc(lines.join(" / ")), sequence: sequence,
-                                        annotations: { "stanza" => number, "lines" => lines.size })
+                                        annotations: annotations)
         end
       end
 
-      def metadata(heading, fields, preamble, text_held:)
+      def metadata(heading, fields, text)
         periods = coded(fields["Period"], "period_min", PERIODS)
         {
           "poem" => heading[1],
@@ -269,8 +374,10 @@ module Nabu
           "motifs" => texts(fields["Motifs"]),
           "apologues" => texts(fields["Apologue subclasses"]),
           "comment" => single(fields["Comment"]),
-          "text_preamble" => list(preamble),
-          "text_layer" => text_held ? nil : "none"
+          "text_preamble" => list(text.preamble),
+          "text_division" => text.division == "numbered" ? nil : text.division,
+          "text_note" => text.note,
+          "text_layer" => text.stanzas.nil? ? "none" : nil
         }.compact
       end
 

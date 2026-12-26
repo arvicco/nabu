@@ -173,3 +173,10 @@ supplements:
     field: gloss
     pattern: '\A(?:Add:|[Dd]ele\b|[Ss]ubstitute\b|Take here\b|Take instances\b)'
     reason: Toller's Supplement entries open with the editor's instruction to the main dictionary (Add, Dele, Substitute, Take here)
+
+# Dictionaries whose every entry is ONE sense of its headword (a sense
+# bank): in the grouped overview their senses lead a language's list,
+# and other dictionaries' glosses join them only where the words agree.
+sense_shelves:
+  - dictionary: dcs-senses
+    reason: the Digital Corpus of Sanskrit's sense bank files each sense of a word as its own entry (Arhat — a Buddhist who has attained nirvana; Arhat — a Jaina Arhat), the division its annotators tag the texts with

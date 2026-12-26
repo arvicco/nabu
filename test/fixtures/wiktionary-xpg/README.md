@@ -18,12 +18,15 @@ shelves or nowhere); there is no rejected grain inside the split.
 
 ## Cut
 
-2 complete JSONL lines, byte-verbatim in dump order: lines 1 and 12 of the
-`xpg` split — the records whose `word` is ad · Μιδας, chosen by rule:
+3 complete JSONL lines, byte-verbatim in dump order: lines 1, 9 and 12 of
+the `xpg` split — the records whose `word` is ad · ματαρ · Μιδας. ad and
+Μιδας are chosen by rule:
 the first record under 6,000 bytes with a gloss and an inherited, derived
 or borrowed etymon, and the first other record under 15,000 bytes with a
 worded descendant (a missing role falls back to the next glossed record
-under 6,000 bytes).
+under 6,000 bytes). ματαρ (line 9) is added for its headword romanization
+(a `forms` item tagged exactly `romanization`: matar) — the key a reader
+in Latin letters looks the Greek-letter headword up by.
 
 ## Refresh
 

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "nokogiri"
+require_relative "celtic_leiden"
 
 module Nabu
   module Adapters
@@ -70,10 +71,25 @@ module Nabu
     #
     # - Mixed content is concatenated; <note> subtrees are dropped from the
     #   text (editorial, not the work) — their text rides the "notes"
-    #   annotation instead (see "Inline layers" below). TODO(app-crit): <app>/<lem>/<rdg>, <choice>/<corr>/
-    #   <sic>, <gap>/<del>/<supplied> do not occur in the Perseus fixtures;
-    #   decide their policy (likely: keep lem/corr, drop rdg/sic) when a
-    #   source actually exercises them — don't invent upstream formats.
+    #   annotation instead (see "Inline layers" below). <app>/<rdg>: see
+    #   "apparatus" below; <gap>/<del>/<supplied> read through.
+    # - <choice> puts ONE reading in the text — the house preference shared
+    #   with the Leiden families (CelticLeiden::CHOICE_PREFERENCE): corr >
+    #   reg > lem > expan > the first child — so a transcription that keeps
+    #   the print's misprint as <sic> beside the editor's <corr> reads the
+    #   correction (Livy 21.1.1: "Carthaginienses", never "Uarthagmienses
+    #   Carthaginienses"), whichever order upstream wrote the pair. Every
+    #   reading is kept: the passage's "choices" annotation records each
+    #   choice with two or more readings as { "shown" => name, <child name>
+    #   => text, … } in document order. Whitespace BETWEEN the children is
+    #   layout, never text. A child the caller names as apparatus (below)
+    #   is no reading at all — Formulae's muted <expan> leaves its printed
+    #   <abbr> as the one reading, and a lone reading mints no annotation.
+    #   Inline-layer spans see the shown reading only. The P4 fallback
+    #   (below) does not apply the rule: no file it reads carries a
+    #   two-reading <choice> inside a passage (census 2026-12-26 over every
+    #   choice-bearing file of perseus-greek/-latin, first1k-greek, pta and
+    #   formulae-open).
     # - <lb>, <pb>, <milestone> carry no text; each contributes a single
     #   space so words never fuse across a break (harmless under collapsing).
     # - Whitespace runs collapse to one space; ends are stripped; NFC via
@@ -268,12 +284,21 @@ module Nabu
             "lang" => node.attribute("xml:lang") || node.attribute("lang") }
         end
 
-        def text(value)
-          @open.each { |span| span.buffer << value }
+        # +value+ reaches every open span — or, inside a <choice>, only the
+        # spans opened deeper than +above+ (inside the reading being read)
+        # and shallower than +below+ (the shown reading handed up when its
+        # choice closes; ChoiceStack).
+        def text(value, above: nil, below: nil)
+          @open.each do |span|
+            next if above && span.depth <= above
+            next if below && span.depth >= below
+
+            span.buffer << value
+          end
         end
 
-        def break!
-          text(" ")
+        def break!(above: nil)
+          text(" ", above: above)
         end
 
         # The completed spans as annotation layers; resets the completed set
@@ -310,6 +335,96 @@ module Nabu
         end
       end
       private_constant :InlineLayer
+
+      # The open <choice> elements of one capture (file header, "<choice>"),
+      # innermost last. The streaming walk cannot know which reading wins
+      # until the choice closes, so each child's text collects apart and the
+      # shown reading is handed to the enclosing sink at close. +drops+ is
+      # the extraction's drop depth (open <note>s) when the choice opened:
+      # a branch collects text only at that drop level, so a note inside a
+      # reading stays out of it.
+      class ChoiceStack
+        Frame = Struct.new(:depth, :drops, :branches, :current, keyword_init: true)
+        Branch = Struct.new(:name, :buffer, keyword_init: true)
+        private_constant :Frame, :Branch
+
+        attr_reader :records
+
+        def initialize
+          @frames = []
+          @records = []
+        end
+
+        def active? = !@frames.empty?
+
+        # The depth of the innermost open choice (nil outside any).
+        def depth = @frames.last&.depth
+
+        def open(depth:, drops:)
+          @frames << Frame.new(depth: depth, drops: drops, branches: [], current: nil)
+        end
+
+        # An element starting at +depth+: a DIRECT child of the innermost
+        # choice opens a reading (an empty one is a reading with no text).
+        def element_start(name, depth:, empty:)
+          frame = @frames.last
+          return unless frame && depth == frame.depth + 1
+
+          branch = Branch.new(name: name, buffer: +"")
+          frame.branches << branch
+          frame.current = branch unless empty
+        end
+
+        # An end at a direct child's depth closes the open reading.
+        def element_end(depth)
+          frame = @frames.last
+          frame.current = nil if frame&.current && depth == frame.depth + 1
+        end
+
+        def closes?(name, depth)
+          name == "choice" && @frames.last&.depth == depth
+        end
+
+        # Text inside the innermost choice: into the open reading at the
+        # choice's own drop level; whitespace between readings is layout
+        # and goes nowhere.
+        def append(value, drops:)
+          frame = @frames.last
+          frame.current.buffer << value if frame.current && drops == frame.drops
+          nil
+        end
+
+        # Close the innermost choice: the shown reading's raw text (for the
+        # enclosing sink) and, with two or more readings, its record.
+        def close
+          frame = @frames.pop
+          branches = frame.branches
+          return "" if branches.empty?
+
+          shown = preferred(branches)
+          record_choice(branches, shown) if branches.size > 1
+          shown.buffer
+        end
+
+        private
+
+        def preferred(branches)
+          CelticLeiden::CHOICE_PREFERENCE.each do |name|
+            found = branches.find { |branch| branch.name == name }
+            return found if found
+          end
+          branches.first
+        end
+
+        def record_choice(branches, shown)
+          record = { "shown" => shown.name }
+          branches.each do |branch|
+            record[branch.name] ||= Normalize.nfc(branch.buffer.gsub(/[[:space:]]+/, " ").strip)
+          end
+          @records << record
+        end
+      end
+      private_constant :ChoiceStack
 
       # Citation-shape failures of the subtype pass that the structural retry
       # may honestly recover (see the file header). Everything else (malformed
@@ -505,7 +620,7 @@ module Nabu
 
         CRefPattern = Data.define(:unit, :depth, :replacement)
         Scheme = Data.define(:depth, :leaf_element, :unit_names, :deepest_unit)
-        Capture = Struct.new(:name, :citation, :depth, :buffer, :drop_depths, :inline, :mute_depths,
+        Capture = Struct.new(:name, :citation, :depth, :buffer, :drop_depths, :inline, :mute_depths, :choices,
                              keyword_init: true)
         # One xpath step of the structural scheme: the element names it
         # selects (one, or a "*[self::tei:a or self::tei:b]" union), axis
@@ -596,8 +711,20 @@ module Nabu
           return unless @capture
           return unless @capture.mute_depths.empty?
 
-          @capture.inline.text(node.value.to_s)
-          @capture.buffer << node.value.to_s if @capture.drop_depths.empty?
+          emit(node.value.to_s)
+        end
+
+        # Text (or a break's space) into the capture: the buffer outside
+        # any <choice>, the open reading inside one (ChoiceStack). Spans
+        # outside an open choice wait for its shown reading.
+        def emit(value)
+          choices = @capture.choices
+          @capture.inline.text(value, above: choices.depth)
+          if choices.active?
+            choices.append(value, drops: @capture.drop_depths.size)
+          elsif @capture.drop_depths.empty?
+            @capture.buffer << value
+          end
         end
 
         # -- header: refsDecl -------------------------------------------------
@@ -708,7 +835,8 @@ module Nabu
           return if node.empty_element? # nothing to capture; empty unit → skipped
 
           @capture = Capture.new(name: local_name(node), citation: citation, depth: node.depth, buffer: +"",
-                                 drop_depths: [], mute_depths: [], inline: InlineLayer.new)
+                                 drop_depths: [], mute_depths: [], inline: InlineLayer.new,
+                                 choices: ChoiceStack.new)
         end
 
         def citation_components(node, leaf_n)
@@ -903,17 +1031,39 @@ module Nabu
           end
           return unless @capture.mute_depths.empty?
 
+          choice_start(node, name)
           if InlineLayer::TRACKED.include?(name) && !node.empty_element?
             @capture.inline.start(name, depth: node.depth, attributes: InlineLayer.attributes_of(node))
           end
-          @capture.inline.break! if BREAK_ELEMENTS.include?(name)
           if DROPPED_ELEMENTS.include?(name)
             @capture.drop_depths << node.depth unless node.empty_element?
-          elsif BREAK_ELEMENTS.include?(name) && @capture.drop_depths.empty?
-            @capture.buffer << " "
+          elsif BREAK_ELEMENTS.include?(name)
+            emit(" ")
           end
           # Any other nested markup (<p>, <q>, <foreign>, ...) keeps its text:
           # the text nodes stream past and accumulate via #text_node.
+        end
+
+        # A reading of the innermost open choice, and/or a new choice.
+        def choice_start(node, name)
+          empty = node.empty_element?
+          @capture.choices.element_start(name, depth: node.depth, empty: empty)
+          @capture.choices.open(depth: node.depth, drops: @capture.drop_depths.size) if name == "choice" && !empty
+        end
+
+        # A closing choice hands its shown reading to the enclosing sink and
+        # to the spans opened between it and the enclosing choice.
+        def choice_end(node, name)
+          choices = @capture.choices
+          return choices.element_end(node.depth) unless choices.closes?(name, node.depth)
+
+          shown = choices.close
+          @capture.inline.text(shown, above: choices.depth, below: node.depth)
+          if choices.active?
+            choices.append(shown, drops: @capture.drop_depths.size)
+          elsif @capture.drop_depths.empty?
+            @capture.buffer << shown
+          end
         end
 
         def captured_end(node, name)
@@ -924,6 +1074,7 @@ module Nabu
           else
             @capture.drop_depths.pop if DROPPED_ELEMENTS.include?(name) && @capture.drop_depths.last == node.depth
             @capture.inline.finish(name, depth: node.depth)
+            choice_end(node, name)
           end
         end
 
@@ -931,6 +1082,8 @@ module Nabu
           text = @capture.buffer.gsub(/[[:space:]]+/, " ").strip
           citation = @capture.citation
           annotations = @capture.inline.take
+          choices = @capture.choices.records
+          annotations["choices"] = choices unless choices.empty?
           @capture = nil
           return if text.empty?
 

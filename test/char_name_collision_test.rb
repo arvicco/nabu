@@ -6,19 +6,34 @@ require "fileutils"
 
 # `nabu char` on a name that is BOTH a cuneiform sign name and an Egyptian
 # sign code. F10 is the OSL sign F₁₀ (its name folds from the ASCII "F10")
-# and the Gardiner/JSesh code F10 (U+13B83 at Unicode 18.0). The name lane
-# tries the OSL first, so the cuneiform card wins — by design — and the
-# card names the hieroglyph reading and how to reach it. Canonical trees
-# are built from the trimmed-real osl F₁₀ excerpt and unikemet fixtures.
+# and the Gardiner/JSesh code F10 (U+13B83 at Unicode 18.0). Every lens
+# that answers is shown (the sign lookup's grouped answer): the cuneiform
+# card first, then the hieroglyph's, each under its header — this replaced
+# the single line that once named the hieroglyph under the cuneiform card.
+# Canonical trees are built from the trimmed-real osl F₁₀ excerpt and
+# unikemet fixtures.
 class CharNameCollisionTest < Minitest::Test
-  def test_the_cuneiform_card_wins_and_names_the_hieroglyph_reading
+  def test_both_readings_of_the_name_are_shown_as_groups
     with_sign_tree do |config|
       out, _err, status = with_config(config) { run_cli(%w[char F10]) }
       assert_nil status
-      assert_match(/\AF₁₀  ·  unencoded$/, out, "the cuneiform sign name keeps the card")
-      line = "also an Egyptian hieroglyph code: F10 (Gardiner/JSesh) is \u{13B83} U+13B83 — " \
-             "nabu char \u{13B83} for its card"
-      assert_includes out.lines.map(&:chomp), line
+      lines = out.lines.map(&:chomp)
+      assert_match(/\AF10 answers in 2 ways: cuneiform sign name · hieroglyph/, lines.first)
+      cuneiform = lines.index("== cuneiform sign name: F₁₀ ==")
+      hieroglyph = lines.index("== hieroglyph (Gardiner code): \u{13B83} F10 ==")
+      assert cuneiform && hieroglyph && cuneiform < hieroglyph, "the cuneiform card first, then the hieroglyph"
+      assert_equal "F₁₀  ·  unencoded", lines[cuneiform + 1]
+      assert_match(%r{U\+13B83  ·  F10 \(Gardiner/JSesh\)}, lines[hieroglyph + 1])
+    end
+  end
+
+  def test_each_qualifier_narrows_to_its_card
+    with_sign_tree do |config|
+      out, = with_config(config) { run_cli(%w[char F10 --as sign-name]) }
+      assert_match(/\AF₁₀  ·  unencoded$/, out)
+      refute_match(/U\+13B83/, out)
+      glyph, = with_config(config) { run_cli(%w[char F10 --as hieroglyph]) }
+      assert_match(%r{\A\u{13B83}  U\+13B83  ·  F10 \(Gardiner/JSesh\)}, glyph)
     end
   end
 
@@ -33,7 +48,9 @@ class CharNameCollisionTest < Minitest::Test
   def test_the_json_contract_is_unchanged
     with_sign_tree do |config|
       out, = with_config(config) { run_cli(%w[char F10 --json]) }
-      assert_equal "F₁₀", JSON.parse(out).dig("card", "name"), "the JSON payload stays the bare sign card"
+      payload = JSON.parse(out)
+      assert_equal "F₁₀", payload.dig("card", "name"), "the first lens's card keys keep their shape"
+      assert_equal(%w[sign-name hieroglyph], payload.fetch("groups").map { |g| g["as"] }, "the groups are additive")
     end
   end
 

@@ -65,6 +65,41 @@ class LexiconTeiParserTest < Minitest::Test
     assert_match(/^I\. computation/, logos.body) # sense labels start their own lines
   end
 
+  # The sense tree: LSJ writes its senses as FLAT siblings carrying @level
+  # (I at 2, 1 at 3, b at 4); the path is rebuilt from the levels.
+  def test_the_logos_entry_keeps_its_senses_in_upstream_order_with_paths
+    logos = parse(LSJ_LAMBDA, language: "grc", betacode: true).find { |e| e.key_raw == "lo/gos" }
+    first = logos.senses.first
+    assert_equal ["I", "I", 2, "computation, reckoning"], [first.label, first.path, first.level, first.gloss]
+    paths = logos.senses.map(&:path)
+    assert_equal %w[I I.1 I.1.b I.2], paths.first(4)
+    assert_includes paths, "VI.a", "a level-4 sense straight under VI keeps the levels it has"
+    assert_equal "account of money handled", logos.senses[1].gloss, "the opening words up to the first quotation"
+    assert_equal "verbal expression or utterance", logos.senses.find { |s| s.path == "VI" }.gloss
+    assert_equal paths.size, paths.uniq.size
+  end
+
+  def test_each_citation_names_the_sense_it_stands_in
+    logos = parse(LSJ_LAMBDA, language: "grc", betacode: true).find { |e| e.key_raw == "lo/gos" }
+    sense_of = ->(label) { logos.senses[logos.citations.find { |c| c.label == label }.sense].path }
+    assert_equal "I.1", sense_of.call("Hdt. 3.142")
+    assert_equal "VI.a", sense_of.call("Il. 15.393")
+    assert(logos.citations.all? { |c| c.sense.nil? || logos.senses[c.sense] })
+  end
+
+  def test_an_entry_without_senses_has_none_and_its_citations_name_none
+    a2 = parse(LS, language: "lat").find { |e| e.key_raw == "a2" }
+    assert_equal [], a2.senses
+    aaron = parse(LS, language: "lat").find { |e| e.key_raw == "Aaron" }
+    assert_equal 1, aaron.senses.size
+    assert_equal [0], aaron.citations.map(&:sense)
+  end
+
+  def test_lewis_short_senses_follow_its_levels
+    officium = parse(LS, language: "lat").find { |e| e.entry_id == "n32391" }
+    assert_equal %w[I I I.A I.B I.B.1 I.B.2 II II.B II.B.1], officium.senses.first(9).map(&:path)
+  end
+
   def test_parses_the_lewis_short_fixture_without_betacode
     entries = parse(LS, language: "lat", betacode: false)
     assert_equal %w[Aaron a officium virtus], entries.map(&:headword).map { |h|

@@ -123,6 +123,46 @@ module UI
       assert_includes APP_JS, "args.offset = offset", "the page asks for the next lines by offset"
     end
 
+    # The descent screen draws the etymology tool's `descent` record under
+    # its names: the line, the nodes with their parent, form, language,
+    # band, counts and links, the edges with relation, tree flag and source.
+    DESCENT_KEYS = %w[walked nodes edges not_drawn other_entries].freeze
+    DESCENT_NODE_KEYS = %w[id form language parent walked reconstructed children_hidden].freeze
+    DESCENT_EDGE_KEYS = %w[from to relation tree stated_by].freeze
+
+    def test_the_descent_screen_reads_the_keys_the_etym_tool_emits
+      seed_descent_shelf
+      tree = answer("etym", { "lemma" => "pater", "lang" => "lat", "limit" => 10 }).fetch("descent")
+      DESCENT_KEYS.each do |key|
+        assert tree.key?(key), "the descent record carries #{key}"
+        assert_includes APP_JS, "tree.#{key}", "app.js reads the record's #{key}"
+      end
+      node = tree.fetch("nodes").find { |n| n["form"] == "pater" } || flunk("pater is drawn")
+      DESCENT_NODE_KEYS.each do |key|
+        assert node.key?(key), "a node carries #{key}"
+        assert_match(/\b(?:node|n|parent)\.#{key}\b/, APP_JS, "app.js reads a node's #{key}")
+      end
+      assert_equal "Latin", node["language_name"]
+      edge = tree.fetch("edges").first
+      DESCENT_EDGE_KEYS.each do |key|
+        assert edge.key?(key), "an edge carries #{key}"
+        assert_includes APP_JS, "edge.#{key}", "app.js reads an edge's #{key}"
+      end
+    end
+
+    def seed_descent_shelf
+      source = Nabu::Store::Source.create(slug: "wiktionary-recon", name: "Wiktionary", adapter_class: "TestAdapter",
+                                          license_class: "attribution", license: "CC BY-SA", enabled: true)
+      dictionary = @catalog[:dictionaries].insert(source_id: source.id, slug: "wiktionary-itc-pro",
+                                                  title: "Wiktionary — Proto-Italic", language: "itc-pro")
+      entry = @catalog[:dictionary_entries].insert(dictionary_id: dictionary, urn: "urn:nabu:dict:itc:pater",
+                                                   entry_id: "patēr", key_raw: "patēr", headword: "patēr",
+                                                   headword_folded: "pater", gloss: "father", body: "father",
+                                                   content_sha256: "x")
+      @catalog[:dictionary_reflexes].insert(dictionary_entry_id: entry, seq: 0, lang_code: "la", language: "lat",
+                                            word: "pater", word_folded: "pater", borrowed: false, uncertain: false)
+    end
+
     # The page quotes the tool's citation and builds none of its own.
     def test_the_page_builds_no_citation_of_its_own
       refute_includes APP_JS, "citeText"

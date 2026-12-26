@@ -58,6 +58,7 @@ h1 { font-size: 1.3em; margin: 0 0 2px; }
 .passage.vertical-lr { writing-mode: vertical-lr; max-height: 70vh; overflow-x: auto; }
 .parallel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 760px) { .parallel { grid-template-columns: 1fr; } }
+.parallel.approximate > :last-child { border-left: 2px dashed var(--line); padding-left: 10px; color: var(--mute); }
 aside.panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
   font-size: .92em; align-self: start; }
 aside.panel h2 { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); margin: 14px 0 4px; }
@@ -75,6 +76,25 @@ table.overview td:first-child { color: var(--mute); white-space: nowrap; }
 .licence { font-size: .8em; color: var(--mute); margin-top: 6px; }
 details { margin-top: 8px; font-size: .9em; }
 summary { cursor: pointer; color: var(--mute); }
+/* Define — the grouped overview: a word, its languages (edged in the
+   language label's hue), each language's senses and its entries fold. */
+.dword { margin: 14px 0 22px; }
+.dword h2 { font-size: 1.1em; margin: 0 0 4px; }
+.dlang { border-left: 4px solid var(--lab-fill, var(--fam-none)); background: var(--card);
+  border-radius: 0 8px 8px 0; padding: 8px 12px; margin: 8px 0; }
+.dlang.alike { border-left-style: dashed; }
+.dlang-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: .92em; }
+ol.senses { margin: 6px 0 4px; padding-left: 22px; }
+ol.senses li { margin: 2px 0; overflow-wrap: anywhere; }
+ol.senses .heads, ol.senses .cited, ol.senses .from-body { color: var(--mute); font-size: .92em; }
+ol.senses .heads b { color: var(--fg); font-weight: 600; }
+/* Define — an entry's passages sense by sense (entrySenses in app.js):
+   each numbered sense indented by its depth, its held passages under it. */
+.sense-tree { margin: 4px 0; }
+.sense-row { padding-left: calc(var(--depth, 0) * 18px); }
+.sense-row p { margin: 4px 0 0; color: var(--fg); }
+.sense-row ul.copies { margin: 2px 0 4px; }
+.sense-row .urn { overflow-wrap: anywhere; }
 /* Signs */
 .sign { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
 .glyph { font-size: 4.5em; line-height: 1.1; min-width: 1.3em; text-align: center; border: 1px solid var(--line);
@@ -82,6 +102,16 @@ summary { cursor: pointer; color: var(--mute); }
 dl.codes { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 0; }
 dl.codes dt { color: var(--mute); }
 dl.codes dd { margin: 0; }
+/* Signs: an input read in several lenses — one section per lens; a Han
+   reading's characters as a wrapping list of glyph and reading. */
+details.sign-group { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--card);
+  font-size: 1em; margin: 10px 0; }
+details.sign-group > summary { color: var(--fg); font-weight: 600; }
+ul.reading-list { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+ul.reading-list li { white-space: nowrap; }
+ul.reading-list a { text-decoration: none; }
+.glyph-small { font-size: 1.6em; vertical-align: middle; }
+.reading-tones { font-size: .9em; color: var(--mute); }
 .foot { max-width: 900px; margin: 0 auto; padding: 16px; font-size: .8em; color: var(--mute); }
 .licence-text { overflow-wrap: anywhere; white-space: normal; }
 /* Concordance: one grid, so the keyword column lines up down the page;
@@ -150,3 +180,64 @@ dl.codes dd { margin: 0; }
   font-weight: 600; }
 .lab.lang.uncertain { border: 1px dashed var(--fam-ink); }
 table.overview td.labels-cell { white-space: normal; }
+/* Descent — the line of descent drawn as a tree (descentScreen in app.js).
+   Classes only: the security policy allows no inline style, and the hue of a
+   language label is the label strip's (--lab-fill). The drawing keeps its
+   width and scrolls sideways at a narrow width rather than overlap. */
+.dsc-fig { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 6px;
+  margin: 8px 0 14px; }
+svg.dsc { display: block; max-width: none; }
+svg.dsc text { fill: var(--fg); font-size: 12px; }
+svg.dsc .n { fill: var(--card); stroke: var(--line); stroke-width: 1.2; }
+svg.dsc .n.rc { stroke-dasharray: 5 3; stroke: var(--mute); }
+svg.dsc .n.wk { stroke: var(--accent); stroke-width: 2.4; }
+svg.dsc .n.q { stroke-width: 3.2; }
+svg.dsc .fm { font-size: 15px; }
+svg.dsc .fm.it { font-style: italic; }
+svg.dsc .dsc-form .fm { text-decoration: underline; text-decoration-thickness: 1px; }
+svg.dsc .gl, svg.dsc .dsc-ax, svg.dsc .dsc-el { fill: var(--mute); font-size: 11px; }
+svg.dsc .dsc-ax-head { font-weight: 600; }
+svg.dsc .dsc-el { paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+svg.dsc .dsc-lab { fill: var(--lab-fill, var(--fam-none)); }
+svg.dsc .dsc-lab-t { fill: var(--fam-ink); font-size: 10px; font-weight: 600; }
+svg.dsc .dsc-tick { stroke: var(--line); stroke-width: 1; fill: none; }
+svg.dsc .dsc-badge { fill: var(--chip); stroke: var(--accent); stroke-width: 1; }
+svg.dsc .dsc-badge.silver { stroke-dasharray: 2 2; }
+svg.dsc .dsc-badge-t { font-size: 11px; }
+svg.dsc .dsc-d { fill: var(--accent); font-weight: 700; }
+svg.dsc .dsc-pill-r { fill: var(--chip); stroke: var(--line); }
+svg.dsc .dsc-pill-t { font-size: 12px; }
+svg.dsc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+svg.dsc a:hover .fm, svg.dsc a:hover .dsc-pill-t { fill: var(--accent); }
+svg.dsc .e, svg.dsc-sw .e { fill: none; stroke: var(--fg); stroke-width: 1.6; }
+svg.dsc .e.e-loan, svg.dsc-sw .e.e-loan { stroke: var(--accent); stroke-dasharray: 7 4; stroke-width: 1.8; }
+svg.dsc .e.e-der, svg.dsc-sw .e.e-der { stroke-dasharray: 1.5 4; stroke-linecap: round; stroke-width: 2; }
+svg.dsc .e.e-desc, svg.dsc-sw .e.e-desc { stroke: var(--mute); stroke-width: 1; }
+svg.dsc .e.e-cog, svg.dsc-sw .e.e-cog { stroke: var(--mute); stroke-dasharray: 2 4; stroke-linecap: round; }
+svg.dsc .e.e-unc, svg.dsc-sw .e.e-unc { opacity: .55; }
+svg.dsc .e.walk, svg.dsc-sw .e.walk { stroke-width: 2.8; }
+svg.dsc .dsc-mk, svg.dsc-sw .dsc-mk { fill: none; stroke: var(--accent); stroke-width: 1.6; }
+.dsc-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .85em; color: var(--mute); margin: 6px 0; }
+.dsc-legend b { color: var(--fg); }
+svg.dsc-sw { vertical-align: middle; }
+svg.dsc-sw .n { fill: var(--card); stroke: var(--line); stroke-width: 1.2; }
+svg.dsc-sw .n.rc { stroke-dasharray: 4 2; stroke: var(--mute); }
+svg.dsc-sw .n.wk { stroke: var(--accent); stroke-width: 2.2; }
+.dsc-list h2 { font-size: 1em; margin: 16px 0 4px; }
+.dsc-list ol, .dsc-list ul { padding-left: 22px; margin: 4px 0; }
+.dsc-list li { margin: 3px 0; }
+.dsc-from { color: var(--mute); font-size: .9em; }
+@media print { .dsc-fig { overflow: visible; } }
+/* The command line under an answer: the command in a fixed-width face, a
+   Copy button and the link to the Quickstart; long commands wrap, never clip. */
+.cmdline { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 6px; padding: 8px 10px; margin: 8px 0 12px; }
+.cmd-head { margin: 0 0 4px; font-size: .85em; color: var(--mute); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.cmd-head b { color: var(--fg); font-weight: 600; }
+.cmd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+code.cmd { flex: 1 1 240px; min-width: 0; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--fg);
+  background: var(--chip); border-radius: 4px; padding: 4px 8px; white-space: pre-wrap; word-break: normal;
+  overflow-wrap: anywhere; }
+.cmdline button:focus-visible, .cmdline a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cmd-status { font-size: .85em; color: var(--mute); }
+.cmd-note { margin: 6px 0 0; font-size: .85em; color: var(--mute); }

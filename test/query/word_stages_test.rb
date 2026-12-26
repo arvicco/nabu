@@ -114,6 +114,61 @@ module Query
       refute(stages([ANG_WORD], exclude_license: %w[restricted]).any? { |stage| stage.language == "enm" })
     end
 
+    # Old High German *kuning* as the shelf holds it: Wiktionary's entry
+    # lists Middle High German künic/künec and German König among its
+    # descendants (one flat list); the German headword sits on a shelf
+    # filed under the ISO 639-3 spelling deu (a bilingual German→Erzya
+    # dictionary), and no Middle High German entry for the word is held.
+    def german_king
+      source = @catalog[:sources].get(:id)
+      goh = @catalog[:dictionaries].insert(source_id: source, slug: "test-goh", title: "Test OHG", language: "goh")
+      deu = @catalog[:dictionaries].insert(source_id: source, slug: "test-deu", title: "Test German", language: "deu")
+      kuning = insert_entry(goh, "kuning", "kuning")
+      insert_entry(deu, "König", "konig")
+      [%w[gmh künic kunic], %w[gsw Künig kunig], %w[de König konig], %w[gmh künec kunec]]
+        .each_with_index do |(language, word, folded), seq|
+          @catalog[:dictionary_reflexes].insert(dictionary_entry_id: kuning, seq: seq, lang_code: language,
+                                                language: language, word: word, word_folded: folded)
+        end
+      @catalog[:dictionary_entries].where(id: kuning).get(:urn)
+    end
+
+    def insert_entry(dictionary, headword, folded)
+      slug = @catalog[:dictionaries].where(id: dictionary).get(:slug)
+      @catalog[:dictionary_entries].insert(dictionary_id: dictionary, entry_id: headword,
+                                           urn: "urn:nabu:dict:#{slug}:#{headword}", key_raw: headword,
+                                           headword: headword, headword_folded: folded, body: headword,
+                                           content_sha256: "x", withdrawn: false)
+    end
+
+    # A descendant named under one code (de) joins a shelf filed under the
+    # registry's alias of it (deu → de in the codemap): the same language.
+    def test_a_stage_joins_a_shelf_filed_under_a_registry_alias_of_its_code
+      german = stages([german_king]).find { |stage| stage.language == "de" } || flunk("no German stage")
+      assert_equal :later, german.direction
+      assert_equal ["urn:nabu:dict:test-deu:König"], german.entries.map(&:urn)
+      assert_equal "deu", german.entries.first.language
+    end
+
+    # The rung between two held stages that the shelf names but holds no
+    # entry for is still a stage of the line: Middle High German künic,
+    # künec — stated, entryless — sits between kuning and König, so the
+    # line reads OHG → MHG → NHG. A language off the line (Alemannic, a
+    # sister of German under MHG) with no entry is not offered.
+    def test_an_entryless_rung_between_held_stages_reads_in_line
+      found = stages([german_king])
+      assert_equal %w[gmh de], found.map(&:language)
+      rung = found.first
+      assert_empty rung.entries
+      assert_equal %w[kunic kunec], rung.words
+      assert_equal %w[künic künec], rung.spellings
+      assert_equal :later, rung.direction
+    end
+
+    def test_without_the_registry_no_entryless_rung_is_offered
+      refute(stages([german_king], lects: nil).any? { |stage| stage.entries.empty? })
+    end
+
     # The plan is a fixed handful of indexed reads, whatever the lists'
     # length: the start keys, then per hop the reflex rows both ways and
     # one entry resolution.

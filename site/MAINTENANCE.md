@@ -85,15 +85,26 @@ At **every phase gate**, alongside the README/library.md truthfulness pass
    `bundle exec rake site:sources` (ridden by `site:refresh`) writes
    `site/_includes/sources_table.md`, one row per live public source
    (registry membership, the same rule as `sources.yml`; blocked holdings
-   never), with the hand prose from `site/_data/source_notes.yml` (keyed
-   by slug: `upstream` / `contents` / `license`, plus `with:` to fold
-   sibling sources into one row). A newly wired source appears at the next
-   refresh with an honest "Description pending." row; write its note to
-   fill it in, then regenerate. `test/site/sources_table_test.rb` fails the
+   never). **A newly wired source needs no hand note to be described**:
+   its row takes the contents cell from the source's own dossier (the
+   description every source carries on the local-source shelf, adapter
+   checklist step 10), cut to a table cell at a sentence boundary and
+   projected into the tracked `site/_data/source_descriptions.yml` by the
+   same task wherever the shelf exists (a worktree run points
+   `NABU_SITE_SOURCE_SHELF` at the main checkout's shelf); the upstream
+   cell from its manifest's name and homepage, the license cell from its
+   manifest's license label (or the class in words). A hand note in
+   `site/_data/source_notes.yml` (keyed by slug: `upstream` / `contents`
+   / `license`, plus `with:` to fold sibling sources into one row) is
+   optional and wins where it exists — write one only to say more than
+   the dossier does. A source with neither fails the generation by name,
+   and a dossier carrying an internal identifier or a time of day is left
+   unpublished by name (rewrite it, then regenerate); the table never
+   prints a placeholder. `test/site/sources_table_test.rb` fails the
    suite when the committed table misses a live public source, lists a
-   blocked one, or when a note names a source that is no longer live and
-   public. A new synced source still gets its row/paragraph on
-   library.md by hand.
+   blocked one, carries "pending" or an empty cell, or when a note names
+   a source that is no longer live and public. A new synced source still
+   gets its row/paragraph on library.md by hand.
 3. **New tools/flags**: tools.md gains or amends its subsection, with a
    real command (+ README-sourced output snippet where one exists — never
    invent output), and a new reader command gets its row in the task
@@ -117,7 +128,21 @@ At **every phase gate**, alongside the README/library.md truthfulness pass
    transitively, as the printed map). Exit 1 lists the findings; fix by
    re-running the idempotent seed (`bin/nabu list
    --export-source-dossiers`), writing the missing description, or adding
-   the shelf's library.md row.
+   the shelf's library.md row. The same task runs the **placeholder
+   scan** (`Nabu::Ops::SitePlaceholders`, also the suite's
+   `test/site/site_placeholders_test.rb`): every tracked page, include
+   and data file is read for stock placeholder words ("pending", "TODO",
+   "coming soon", "not declared", "nothing held" …), for table cells that
+   state an absence where a value belongs (empty, a dash, "none", "n/a",
+   "unknown", a bare "0") or only repeat the row's name, and for empty
+   prose fields in data files. A half-made page fails the gate: fill the
+   cell from what the library holds (the dossier, the manifest, the
+   module's `function:` phrase); a legitimate use of a flagged word (a
+   technical term, a quoted value) goes on the scan's small allowlist
+   with its reason, never an unfilled cell. The generators refuse to
+   emit placeholders at all: a live source without a description, or a
+   feature module without a `function:` phrase, fails `site:sources` and
+   `site:axes` by name.
 6. **News entry** (P19-3; scope corrected 2026-11-23): a news post is
    always the compression of EVERYTHING shipped since the PREVIOUS
    post — never a single window's summary. Posts land at

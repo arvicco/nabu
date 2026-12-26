@@ -5,6 +5,7 @@ require "json"
 require_relative "sibling_families"
 require_relative "sibling_edition"
 require_relative "folio_parallel"
+require_relative "stated_parallel"
 require_relative "language_aliases"
 
 module Nabu
@@ -89,6 +90,15 @@ module Nabu
     # container hop, the honest TranslationMismatch on a lang the edge
     # cannot serve). No journal / no edge keeps today's right-nil Result.
     #
+    # == Stated parallels (StatedParallel)
+    #
+    # A text with no edition and no translation in LANG may still have a
+    # PARALLEL a source states (SuttaCentral: SN 56.11 ↔ Toh 337). Such a
+    # counterpart is offered after the translations and editions (role
+    # :parallel), and paired at the grain the statement gives — the stated
+    # place, else the whole other text — with alignment :stated and a note
+    # in words naming who states it (Result#stated_by).
+    #
     # == Resolution parity with `show` (P48-r2)
     #
     # locate() mirrors Show#run exactly — passage, document, range, then
@@ -102,7 +112,17 @@ module Nabu
       # A translation edge exists but --parallel LANG names a language the
       # edge's one counterpart is not in (CLI/MCP → honest error naming the
       # language that would work).
-      class TranslationMismatch < Nabu::Error; end
+      # The message is a reader's (no flags, languages by name);
+      # +counterpart_language+ is the code that would work, for the command
+      # line's own hint.
+      class TranslationMismatch < Nabu::Error
+        attr_reader :counterpart_language
+
+        def initialize(message = nil, counterpart_language: nil)
+          super(message)
+          @counterpart_language = counterpart_language
+        end
+      end
       # One side's passage: its citation suffix, urn, text, withdrawn flag.
       # +anchor+ is the suffix this line aligns AT when it differs from its
       # own citation — upstream's "corresp" annotation on prose-paragraph
@@ -125,27 +145,67 @@ module Nabu
       # translation Line (nil for :original). clipped is true when the slice
       # shows only part of the coverage; shown_first/shown_last name the shown
       # sub-range then (== covers_first/last when not clipped).
+      #
+      # +label+ (optional) names the grain of the pairing in a reader's
+      # words ("folio 72b", "paragraphs 7.137–7.139", an approximate
+      # position); +approximate+ marks a window opened at a proportional
+      # position because the pair is aligned only as whole works.
       Group = Data.define(
         :kind, :anchor, :covers_first, :covers_last,
-        :originals, :translation, :clipped, :shown_first, :shown_last
-      )
-
-      # One document header: urn, title, language.
-      Side = Data.define(:urn, :title, :language)
-
-      # left is always the queried document; right is the LANG sibling (nil
-      # when none exists). scope is the queried passage's suffix (nil for a
-      # document/range urn); groups are pre-filtered to the scope/slice.
-      # other_languages: the languages the work is also held in, beside the
-      # two shown (what a reader may name next with --parallel LANG).
-      Result = Data.define(:left, :right, :groups, :scope, :other_languages) do
-        def initialize(left:, right:, groups:, scope:, other_languages: [])
+        :originals, :translation, :clipped, :shown_first, :shown_last, :label, :approximate
+      ) do
+        def initialize(label: nil, approximate: false, **fields)
           super
         end
       end
 
-      # The language tried first when the reader names none.
+      # One document header: urn, title, language, and the translator a
+      # translation's document states (nil for an original, or where none
+      # is stated) — what tells two English editions of one work apart.
+      Side = Data.define(:urn, :title, :language, :translator) do
+        def initialize(translator: nil, **fields)
+          super
+        end
+      end
+
+      # left is always the queried document; right is the counterpart (nil
+      # when none exists). scope is the queried passage's suffix (nil for a
+      # document/range urn); groups are pre-filtered to the scope/slice.
+      # other_languages: the other languages the passage's counterparts are
+      # held in, beside the two shown (what a reader may ask for next).
+      # alignment: how the two sides meet — :citation (shared citation
+      # suffixes), :folio (the translation's marks of the original's
+      # pages), :whole_work (only the documents are paired; the passage's
+      # exact counterpart is not marked). alignment_note says the last in
+      # a reader's words. role: what the right side is to the left —
+      # :original, :translation, :parallel (a parallel a source states,
+      # alignment :stated), or nil when the catalogue does not say.
+      # stated_by: who states a :parallel ("SuttaCentral"), else nil.
+      # other_editions: the work's other editions in the right side's
+      # language by another stated translator (Counterparts with their
+      # translator) — Murray's Iliad named beside Butler's.
+      Result = Data.define(:left, :right, :groups, :scope, :other_languages,
+                           :alignment, :alignment_note, :role, :stated_by, :other_editions) do
+        def initialize(other_languages: [], alignment: nil, alignment_note: nil, role: nil, stated_by: nil,
+                       other_editions: [], **fields)
+          super
+        end
+      end
+
+      # The language tried first when the reader names none and the passage
+      # is not itself in it (the choice applies only where a work has
+      # several counterparts).
       DEFAULT_LANG = "eng"
+
+      # Lines of the other side shown, at a proportional position, beside a
+      # passage of a pair aligned only as whole works.
+      # const: a render cap, not a corpus census
+      WHOLE_WORK_WINDOW = 7
+
+      WHOLE_WORK_NOTE =
+        "These two texts are paired as whole works: the exact counterpart of this passage is " \
+        "not marked. The other side is opened at the same proportion of the way through, " \
+        "which is only approximate."
 
       # +families+ (P34-0): the registry-declared work patterns — by default
       # the shipped sources.yml compile. The ten per-source regex constants
@@ -153,10 +213,14 @@ module Nabu
       # SiblingFamilies for the design note on what each encoded.
       # +journal+ (P48-r2): a read handle on the links journal, or nil —
       # enables the cross-source translation-edge arm (class note).
-      def initialize(catalog:, families: SiblingFamilies.default, journal: nil)
+      # +names+: anything answering #language_name(code) (RecordLabels) —
+      # the languages a refusal names in words; nil falls back to the
+      # library's own names.
+      def initialize(catalog:, families: SiblingFamilies.default, journal: nil, names: nil)
         @catalog = catalog
         @families = families
         @journal = journal
+        @names = names
       end
 
       # Resolve +urn+ (document, passage, range, or citation prefix) and
@@ -166,35 +230,216 @@ module Nabu
       # Range::Error; a lang the translation edge cannot serve raises
       # TranslationMismatch (CLI → exit 1 either way).
       #
-      # +lang+ nil = the reader named no language: English when the work
-      # has it, else the first other language the work is held in, in the
-      # catalogue's order of its editions (an aligned source's column
-      # order: the Sanskrit of a Polyglotta text before its Tibetan) —
-      # preferring a language whose edition carries the queried passage.
+      # +lang+ nil = the reader named no language: the OTHER side of the
+      # passage's own pairing, whatever its language — never the passage's
+      # own language. Only where the work has several counterparts does a
+      # choice apply (#counterparts): English first when the passage is not
+      # English, otherwise the original; the rest in the catalogue's order
+      # of the work's editions (an aligned source's column order: the
+      # Sanskrit of a Polyglotta text before its Tibetan), preferring an
+      # edition that carries the queried passage.
       #
       # Among several editions in one language, the one that carries the
       # queried passage (or, for a whole document or range, its first
       # passage) is preferred before the version rule: a recension that
       # lacks the sentence would pair nothing, or worse, stretch a distant
       # anchor over it.
-      def run(urn, lang: DEFAULT_LANG)
+      def run(urn, lang: nil)
         document, scope, slice = locate(urn)
         return nil if document.nil?
 
         carries = carrier(document, scope || slice&.first)
-        right, groups = pairing_for(document, lang || DEFAULT_LANG, carries)
-        right, groups = fallback_pairing(document, carries) if right.nil? && lang.nil?
-        others = SiblingEdition.new(catalog: @catalog, families: @families).languages(document)
-        others -= [right.fetch(:language)] if right
+        offered = counterpart_list(document, carries)
+        right, groups, alignment = if lang
+                                     pairing_for(document, lang, carries)
+                                   else
+                                     default_pairing(document, offered, carries)
+                                   end
+        others = remaining_languages(offered, document, alignment == :stated ? right.row : right)
         if right.nil?
           return Result.new(left: side(document), right: nil, groups: [], scope: scope, other_languages: others)
         end
+        return stated_result(document, right, scope, slice, others) if alignment == :stated
 
-        groups = clip(groups, scope ? [scope] : slice) if scope || slice
-        Result.new(left: side(document), right: side(right), groups: groups, scope: scope, other_languages: others)
+        role = offered.find { |c| c.urn == right.fetch(:urn) }&.role || role_of(document, right)
+        alignment = :whole_work if whole_work?(groups, document, alignment)
+        groups = if alignment == :whole_work && scope
+                   [approximate_group(document, right, scope)].compact
+                 elsif scope || slice
+                   clip(groups, scope ? [scope] : slice)
+                 else
+                   groups
+                 end
+        shown = side(right)
+        Result.new(left: side(document), right: shown, groups: groups, scope: scope, other_languages: others,
+                   alignment: alignment, alignment_note: alignment == :whole_work ? WHOLE_WORK_NOTE : nil,
+                   role: role, other_editions: other_translations(document, shown))
+      end
+
+      # One counterpart a reader may ask to see beside +urn+: its document
+      # urn, language and role (:original, :translation, or nil when the
+      # catalogue does not say), and its stated translator when it has one.
+      Counterpart = Data.define(:urn, :language, :role, :translator) do
+        def initialize(translator: nil, **fields)
+          super
+        end
+      end
+
+      # The counterparts of +urn+'s document in the order a reader is
+      # offered them (the first is what #run shows with no language named),
+      # the document's own language never among them; [] for an unknown urn
+      # or a document with none. Cheap: a handful of indexed reads, no
+      # alignment is built — the read page asks it for every passage.
+      def counterparts(urn)
+        document, scope, slice = locate(urn)
+        return [] if document.nil?
+
+        list = counterpart_list(document, carrier(document, scope || slice&.first))
+        own = own_variants(document)
+        preferred = preferred_counterpart(document, list)
+        ([preferred] + list).compact.uniq(&:language).reject { |c| own.include?(c.language) }
       end
 
       private
+
+      # The stated-parallel arm (class note), one per query.
+      def stated
+        @stated ||= StatedParallel.new(catalog: @catalog, journal: @journal)
+      end
+
+      # +right+ is a StatedParallel::Candidate: the pairing at its stated
+      # grain, said in words.
+      def stated_result(document, candidate, scope, slice, others)
+        pairing = stated.pair(document, candidate, suffixes: scope ? [scope] : slice)
+        Result.new(left: side(document), right: side(candidate.row), groups: pairing.groups, scope: scope,
+                   other_languages: others, alignment: :stated, alignment_note: pairing.note,
+                   role: :parallel, stated_by: candidate.stated_by)
+      end
+
+      # The translation-link arm, one per query (it caches the edge).
+      def folio
+        @folio ||= FolioParallel.new(catalog: @catalog, journal: @journal, names: @names)
+      end
+
+      # [Counterpart] — the stored translation link's other side first (the
+      # pairing the catalogue holds for this very document), then one
+      # sibling edition per other language, in the catalogue's order.
+      def counterpart_list(document, carries)
+        list = []
+        edge = folio.counterpart(document)
+        if edge
+          row, direction = edge
+          list << Counterpart.new(urn: row.fetch(:urn), language: row.fetch(:language),
+                                  role: direction == :translation_left ? :original : :translation)
+        end
+        editions = SiblingEdition.new(catalog: @catalog, families: @families)
+        own = own_variants(document)
+        editions.languages(document).each do |language|
+          next if own.include?(language) || list.any? { |c| c.language == language }
+
+          row = editions.find(document, languages: [language], prefer: carries)
+          list << Counterpart.new(urn: row.fetch(:urn), language: language, role: role_of(document, row)) if row
+        end
+        stated.candidates(document).each do |candidate|
+          next if own.include?(candidate.language) || list.any? { |c| c.language == candidate.language }
+
+          list << Counterpart.new(urn: candidate.urn, language: candidate.language, role: :parallel)
+        end
+        list
+      end
+
+      # What the right side is to the left for a sibling edition: the work's
+      # own document is the original of its variants, and they its
+      # translations; nil where the catalogue does not say.
+      def role_of(document, row)
+        editions = SiblingEdition.new(catalog: @catalog, families: @families)
+        return :original if editions.work_document?(row)
+        return :translation if editions.work_document?(document)
+
+        nil
+      end
+
+      def own_variants(document)
+        Nabu::Query::LanguageAliases.variants(document.fetch(:language).to_s)
+      end
+
+      def english?(language)
+        Nabu::Query::LanguageAliases.variants(DEFAULT_LANG).include?(language.to_s)
+      end
+
+      # The rule for the unnamed language among several counterparts:
+      # English when the passage is not English, else the original, else
+      # the first in the list (whose order already prefers the link).
+      def preferred_counterpart(document, list)
+        own = own_variants(document)
+        list = list.reject { |c| own.include?(c.language) }
+        return list.first if list.size <= 1
+
+        english = english?(document.fetch(:language)) ? nil : list.find { |c| english?(c.language) }
+        english || list.find { |c| c.role == :original } || list.first
+      end
+
+      # [counterpart row, groups, alignment] for the unnamed language.
+      def default_pairing(document, list, carries)
+        chosen = preferred_counterpart(document, list)
+        return [nil, [], nil] if chosen.nil?
+
+        pairing_for(document, chosen.language, carries, urn: chosen.urn)
+      end
+
+      # The languages still on offer after +right+ (codes, the list's order).
+      def remaining_languages(list, document, right)
+        own = own_variants(document)
+        shown = right ? Nabu::Query::LanguageAliases.variants(right.fetch(:language).to_s) : []
+        list.map(&:language).uniq.reject { |language| own.include?(language) || shown.include?(language) }
+      end
+
+      # A pair aligned only as whole works, over a document of more than
+      # one passage: no anchored group at all, or — by citation — a single
+      # coarse block. A translation that marks the original's pages is
+      # aligned by them even when the whole text fills one page.
+      def whole_work?(groups, document, alignment)
+        anchored = groups.reject { |g| %i[original translation].include?(g.kind) }
+        return false if alignment == :folio && !anchored.empty?
+        return false if anchored.size > 1 || anchored.first&.kind == :pair
+        return false if @catalog[:passages].where(document_id: document.fetch(:id)).limit(2).count < 2
+
+        true
+      end
+
+      # The queried passage beside a window of the other side opened at the
+      # same proportion of the way through (WHOLE_WORK_WINDOW lines),
+      # labelled approximate; the whole other side when it is no longer
+      # than the window. nil when the other side holds nothing.
+      def approximate_group(document, right, scope)
+        left = lines(document)
+        index = left.index { |line| line.suffix == scope }
+        return nil if index.nil?
+
+        other = lines(right)
+        return nil if other.empty?
+
+        approximate = other.size > WHOLE_WORK_WINDOW
+        shown = approximate ? proportional_window(other, index, left.size) : other
+        percent = ((index + 0.5) * 100 / left.size).round
+        label = if approximate
+                  "approximate position, about #{percent}% of the way through"
+                else
+                  "the whole of the other text"
+                end
+        joined = Line.new(suffix: shown.first.suffix, urn: shown.first.urn, text: shown.map(&:text).join(" "),
+                          withdrawn: shown.any?(&:withdrawn), anchor: nil)
+        own = left[index]
+        Group.new(kind: :block, anchor: nil, covers_first: own.suffix, covers_last: own.suffix,
+                  originals: [own], translation: joined, clipped: false,
+                  shown_first: own.suffix, shown_last: own.suffix, label: label, approximate: approximate)
+      end
+
+      def proportional_window(other, index, total)
+        center = ((index + 0.5) * other.size / total).floor
+        start = (center - (WHOLE_WORK_WINDOW / 2)).clamp(0, other.size - WHOLE_WORK_WINDOW)
+        other[start, WHOLE_WORK_WINDOW]
+      end
 
       # [document row, scope suffix, slice suffixes]: the urn itself as a
       # document ([doc, nil, nil]); a passage ([doc, its-suffix, nil]); a
@@ -260,25 +505,43 @@ module Nabu
         @catalog[:documents].where(criteria).select(:id, :urn, :title, :language).first
       end
 
-      # [counterpart row, groups] for +lang+ — the sibling edition, else the
-      # translation edge — or [nil, []].
-      def pairing_for(document, lang, carries)
-        sibling = sibling_edition(document, lang, carries)
-        return [sibling, build_groups(document, sibling)] if sibling
+      # [counterpart row, groups, alignment] for +lang+ — the sibling
+      # edition, else the translation edge — or [nil, [], nil]. +urn+, when
+      # given, is the counterpart already chosen (#counterpart_list).
+      #
+      # The stated-parallel arm comes last: a translation link that cannot
+      # serve LANG yields to a parallel in LANG before its refusal stands.
+      def pairing_for(document, lang, carries, urn: nil)
+        candidate = urn && stated.candidates(document).find { |c| c.urn == urn }
+        return [candidate, [], :stated] if candidate
 
-        pairing = FolioParallel.new(catalog: @catalog, journal: @journal).pair(document, lang: lang)
-        pairing ? [pairing.counterpart, pairing.groups] : [nil, []]
+        sibling = if urn
+                    document_by(urn: urn) unless urn_is_edge?(document, urn)
+                  else
+                    sibling_edition(document, lang, carries)
+                  end
+        return [sibling, build_groups(document, sibling), :citation] if sibling
+
+        translated_or_stated(document, lang)
       end
 
-      # No language named and no English: the first other language held,
-      # one whose edition carries the queried passage first (#run's note).
-      def fallback_pairing(document, carries)
-        editions = SiblingEdition.new(catalog: @catalog, families: @families)
-        choices = editions.languages(document).filter_map do |language|
-          editions.find(document, languages: [language], prefer: carries)
-        end
-        chosen = (carries && choices.find { |row| carries.call(row) }) || choices.first
-        chosen ? [chosen, build_groups(document, chosen)] : [nil, []]
+      def translated_or_stated(document, lang)
+        pairing = folio.pair(document, lang: lang)
+        return [pairing.counterpart, pairing.groups, :folio] if pairing
+
+        stated_pairing(document, lang) || [nil, [], nil]
+      rescue TranslationMismatch
+        stated_pairing(document, lang) || raise
+      end
+
+      def stated_pairing(document, lang)
+        candidate = stated.find(document, lang)
+        candidate && [candidate, [], :stated]
+      end
+
+      def urn_is_edge?(document, urn)
+        edge = folio.counterpart(document)
+        !edge.nil? && edge.first.fetch(:urn) == urn
       end
 
       # A predicate: does an edition row carry the passage +suffix+? nil
@@ -306,7 +569,32 @@ module Nabu
 
       def side(document)
         Side.new(urn: document.fetch(:urn), title: document.fetch(:title),
-                 language: document.fetch(:language))
+                 language: document.fetch(:language), translator: translator_of(document.fetch(:urn)))
+      end
+
+      # The "translator" a document's metadata states, or nil — one read
+      # on the unique urn index.
+      def translator_of(urn)
+        metadata = @catalog[:documents].where(urn: urn).get(:metadata_json)
+        metadata && JSON.parse(metadata)["translator"]
+      end
+
+      # The work's other editions in +shown+'s language whose stated
+      # translator differs from +shown+'s (#other_editions on Result); []
+      # when the shown side states none.
+      def other_translations(document, shown)
+        return [] if shown.translator.nil?
+
+        SiblingEdition.new(catalog: @catalog, families: @families)
+                      .editions(document, language: shown.language).filter_map do |row|
+          next if row.fetch(:urn) == shown.urn || row.fetch(:urn) == document.fetch(:urn)
+
+          translator = translator_of(row.fetch(:urn))
+          next if translator.nil? || translator == shown.translator
+
+          Counterpart.new(urn: row.fetch(:urn), language: row.fetch(:language), role: role_of(document, row),
+                          translator: translator)
+        end
       end
 
       # Span-group the two editions. The original (left) drives order; each

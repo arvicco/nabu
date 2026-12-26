@@ -70,7 +70,12 @@ module Nabu
         @positions = languages!(data.fetch("languages", {}) || {})
         @names = markers!(data, "names")
         @supplements = markers!(data, "supplements")
+        @sense_shelves = sense_shelves!(data)
       end
+
+      # True when +slug+ is a sense bank (the sense_shelves section): every
+      # entry of it is one sense of its headword.
+      def sense_shelf?(slug) = @sense_shelves.include?(slug.to_s)
 
       # The declared order of dictionaries for +language+ ([] when none).
       def declared(language) = @positions.fetch(language.to_s, {}).sort_by { |_, pos| pos }.map(&:first)
@@ -84,9 +89,15 @@ module Nabu
       # Group +rows+ by dictionary and rank: the groups in dictionary
       # order, each group's main rows in entry order, supplements joined.
       # +term+ is the headword as typed (asterisk stripped); +descendants+
-      # maps entry_row_id to its recorded descendant count.
-      def rank(rows, term:, descendants: {})
-        grades = rows.to_h { |row| [row.fetch(:entry_row_id), self.class.match_grade(term, row.fetch(:headword))] }
+      # maps entry_row_id to its recorded descendant count; +spelled+ maps
+      # an entry_row_id to the spelling it is graded against instead of
+      # +term+ — the key that reached it in another script (Query::Define's
+      # script keys: the ISO 15919 form of a Tamil-script query).
+      def rank(rows, term:, descendants: {}, spelled: {})
+        grades = rows.to_h do |row|
+          id = row.fetch(:entry_row_id)
+          [id, self.class.match_grade(spelled.fetch(id, term), row.fetch(:headword))]
+        end
         groups = rows.group_by { |row| row.fetch(:dictionary_slug) }.map do |slug, members|
           build_group(slug, members, grades, descendants)
         end
@@ -193,6 +204,13 @@ module Nabu
           reason!(line, "#{section} #{line['dictionary']} #{field}")
           Marker.new(dictionary: line.fetch("dictionary").to_s, field: field,
                      pattern: Regexp.new(line.fetch("pattern")))
+        end
+      end
+
+      def sense_shelves!(data)
+        Array(data.fetch("sense_shelves", [])).to_set do |line|
+          reason!(line, "sense_shelves #{line['dictionary']}")
+          line.fetch("dictionary").to_s
         end
       end
 

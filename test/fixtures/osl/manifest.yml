@@ -28,6 +28,14 @@ files:
     copied: 2026-12-20
     whole: false
     trim: "lines 1-5 + a blank separator + the F₁₀ sign block (lines 11359-11363), at upstream commit 7749a4bd8589491b987ab3da31660ef4abca5012"
+  - path: kin-excerpt.asl
+    refetchable: false
+    provenance: local-trim
+    reason: a third, separate excerpt of the held canonical/osl/00lib/osl.asl (CC0 with the repo), whole lines byte-verbatim — the header and the KIN sign block, whose value qi is also a Mandarin reading (README.md); re-acquiring = re-sync osl and re-cut the same lines
+    upstream: https://raw.githubusercontent.com/oracc/osl/master/00lib/osl.asl
+    copied: 2026-12-26
+    whole: false
+    trim: "lines 1-5 + a blank separator + the KIN sign block (lines 23280-23324), at upstream commit 7749a4bd8589491b987ab3da31660ef4abca5012"
   - path: 00etc/cdli_sign_readings.tsv
     refetchable: false
     provenance: local-trim

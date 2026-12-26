@@ -94,14 +94,37 @@ module Nabu
       end
 
       def run(input)
+        run_lanes(input).first
+      end
+
+      # The input lanes by name, in the order #run tries them.
+      LANES = %i[glyph name value list].freeze
+
+      # #run restricted to some of the lanes (the sign lookup's qualifiers:
+      # a cuneiform value reads only the value lane, a sign name the name
+      # and list-number lanes). Returns [Result, lane] — lane is the one
+      # that answered, nil when none did (the Result is then empty).
+      def run_lanes(input, lanes = LANES)
         input = Nabu::Normalize.nfc(input.to_s.strip)
-        return from_glyph(input) if input.match?(CUNEIFORM)
+        if input.match?(CUNEIFORM)
+          return [from_glyph(input), :glyph] if lanes.include?(:glyph)
+
+          return [empty(input), nil]
+        end
 
         folded = @tokenizer.fold_name(input)
-        record = @list.sign(folded)
-        return Result.new(input: input, card: card(record), candidates: []) if record
+        if lanes.include?(:name) && (record = @list.sign(folded))
+          return [Result.new(input: input, card: card(record), candidates: []), :name]
+        end
 
-        from_value(input, folded)
+        if lanes.include?(:value)
+          result, lane = from_value(input, folded, list_numbers: lanes.include?(:list))
+          return [result, lane] if lane
+        elsif lanes.include?(:list)
+          pairs = @list.signs_for_list_number(input)
+          return [from_list_pairs(input, pairs), :list] unless pairs.empty?
+        end
+        [empty(input), nil]
       end
 
       # The signs nearest an input the list does not hold (a mistyped name),
@@ -145,8 +168,9 @@ module Nabu
       # A sign lookup that found nothing (%<input>s: what was asked).
       NO_SIGN = "No sign is held under \"%<input>s\"."
       # What the lookup takes, said on a miss.
-      TAKES = "Give one hieroglyph (𓅃), one cuneiform sign (𒀭), one Han character (水), " \
-              "a sign name or reading (AN, szesz) or a catalogue code (S34, G5, MZL10)."
+      TAKES = "Give one hieroglyph (𓅃), one cuneiform sign (𒀭), one Han character (水) or one " \
+              "character of any other script (𐤀), a sign name or reading (AN, szesz), a catalogue " \
+              "code (S34, G5, MZL10), a code point (U+10900) or a Unicode name (PHOENICIAN LETTER ALF)."
 
       # The miss payload: the empty card payload (its keys unchanged —
       # candidates stays the ambiguity list) plus note, nearest (the
@@ -205,16 +229,22 @@ module Nabu
         Result.new(input: input, card: record && card(record), candidates: [])
       end
 
-      def from_value(input, folded)
+      def empty(input) = Result.new(input: input, card: nil, candidates: [])
+
+      # The value lane, then (when +list_numbers+) the list-number lane:
+      # [Result, :value | :list], or [empty, nil] when neither answers.
+      def from_value(input, folded, list_numbers: true)
         records = @list.lookup(folded)
         records = @list.lookup(folded.sub(/x\z/, "ₓ")) if records.empty? && folded.end_with?("x")
-        if records.empty?
-          pairs = @list.signs_for_list_number(input)
-          return from_list_pairs(input, pairs) unless pairs.empty?
-        end
+        return [value_result(input, records), :value] unless records.empty?
+        return [empty(input), nil] unless list_numbers
 
+        pairs = @list.signs_for_list_number(input)
+        pairs.empty? ? [empty(input), nil] : [from_list_pairs(input, pairs), :list]
+      end
+
+      def value_result(input, records)
         case records.size
-        when 0 then Result.new(input: input, card: nil, candidates: [])
         when 1 then Result.new(input: input, card: card(records.first), candidates: [])
         else
           candidates = records.map do |record|

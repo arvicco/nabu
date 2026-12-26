@@ -58,7 +58,7 @@ capabilities:
     surfaces: {cli: [clarify], mcp: [nabu_clarify]}
     layers: [catalog, clarify_lane]
   alignment:
-    desc: one citation rendered across every witness of a registered work
+    desc: one citation rendered across every witness of a registered work, and how each witness renders one lemma of the base across the work (align --renderings)
     surfaces: {cli: [align], mcp: [nabu_align]}
     layers: [catalog, alignment_refs, project_config]
   dictionary:
@@ -66,8 +66,8 @@ capabilities:
     surfaces: {cli: [define], mcp: [nabu_define]}
     layers: [dictionaries, passage_lemmas]
   lexical_profiles:
-    desc: a lemma's attestation curve and a document's lemma-frequency profile vs the corpus
-    surfaces: {cli: [lemma, vocab], mcp: [nabu_lemma]}
+    desc: a lemma's attestation curve, a document's lemma-frequency profile vs the corpus, a lemma's collocates and the keywords of one subcorpus against another
+    surfaces: {cli: [lemma, vocab, collocates, keywords], mcp: [nabu_lemma, nabu_collocates, nabu_keywords]}
     layers: [catalog, passage_lemmas, lemma_rollup, dictionaries]
   etymology:
     desc: reconstruction walks and cognates across aligned witnesses
@@ -131,7 +131,7 @@ capabilities:
     desc: per-document lect rulings and the core-layer posture census (lect, dating, places, script)
     surfaces: {cli: [lect assign, lect list, lect apply-rules, lect infer-dates, lect stage-dictionaries,
                      lect materialize, lect suggest, lect dossiers, lect check-dates, lect withdraw,
-                     layer suggest, layer dates, layer artifacts]}
+                     layer suggest, layer dates, layer artifacts, layer work-dates]}
     layers: [lect_rulings, lects_journal, facets_timeline, project_config, language_dossiers, catalog]
   silver_enrichment:
     desc: machine-produced silver lemmas, date estimates and meter scansions, projected on the owner's word
@@ -223,7 +223,7 @@ layers:
     producer: rebuild
     cost: derived
   lemma_rollup:
-    home: db/catalog.sqlite3 (lemma_rollup, language_curve, language_mix, lemma_denominators)
+    home: db/catalog.sqlite3 (lemma_rollup, language_curve, language_mix, lemma_denominators, century_words)
     producer: rebuild
     cost: derived
   place_index:

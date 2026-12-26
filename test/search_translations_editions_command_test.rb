@@ -26,7 +26,7 @@ class SearchTranslationsEditionsCommandTest < Minitest::Test
       assert_nil status
       assert_match(/^#{Regexp.escape(ILIAD_GRC)}:1\.1 \[grc\]/, out, "the hit names the ORIGINAL passage")
       assert_match(/^  eng: Sing, O goddess, the \[anger\]/, out, "the matching English rides under it")
-      assert_match(/^  from: #{Regexp.escape(ILIAD_ENG)}:1\.1 · covers 1\.1–2\.19$/, out)
+      assert_match(/^  from: #{Regexp.escape(ILIAD_ENG)}:1\.1 \(Samuel Butler\) · covers 1\.1–2\.19$/, out)
       assert_match(/^  original: μῆνιν ἄειδε/, out)
       assert_match(/1 hit in sibling translation editions/, out)
       assert_match(/--parallel/, out, "the footer says how to see the two side by side")
@@ -64,9 +64,31 @@ class SearchTranslationsEditionsCommandTest < Minitest::Test
     end
   end
 
+  # Murray's Iliad loaded beside Butler's (the versions fixtures' pair):
+  # "wrath" is Murray's word, and his card 1.1 answers with the Greek
+  # line 1.1; show --parallel names the translator of the English shown
+  # and the other translation of the work.
+  def test_murrays_wrath_finds_iliad_one_one_and_the_parallel_names_both_translators
+    with_editions_corpus(murray: true) do |config|
+      out, _err, status = with_config(config) { run_cli(%w[search wrath --translations --lang grc]) }
+      assert_nil status
+      assert_match(/^#{Regexp.escape(ILIAD_GRC)}:1\.1 \[grc\]/, out)
+      assert_match(/^  from: urn:cts:greekLit:tlg0012\.tlg001\.perseus-eng3:1\.1 \(Augustus Taber Murray\)/, out)
+      assert_match(/^note: works come by how often their translation uses the term/, out)
+
+      out, = with_config(config) { run_cli(["show", "#{ILIAD_GRC}:1.1", "--parallel", "eng"]) }
+      assert_match(/^  parallel: #{Regexp.escape(ILIAD_ENG)} — Iliad \[eng\], translated by Samuel Butler$/, out)
+      assert_match(/^  \(also translated: urn:cts:greekLit:tlg0012\.tlg001\.perseus-eng3 by Augustus Taber Murray\)$/,
+                   out)
+
+      out, = with_config(config) { run_cli(%w[show urn:cts:greekLit:tlg0012.tlg001.perseus-eng3:1.1]) }
+      assert_match(/^  translator: Augustus Taber Murray$/, out)
+    end
+  end
+
   private
 
-  def with_editions_corpus(lane: true)
+  def with_editions_corpus(lane: true, murray: false)
     Dir.mktmpdir("nabu-translation-editions") do |root|
       config = Nabu::Config.new(
         canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
@@ -82,6 +104,7 @@ class SearchTranslationsEditionsCommandTest < Minitest::Test
       Nabu::Store::Loader.new(db: catalog, source: source)
                          .load_from(Nabu::Adapters::Perseus.new(translations: true),
                                     workdir: File.join(Nabu::TestSupport.fixtures("perseus"), "greekLit"), full: true)
+      load_murray(catalog, source) if murray
       fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
       Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext)
       unless lane
@@ -92,6 +115,15 @@ class SearchTranslationsEditionsCommandTest < Minitest::Test
       catalog.disconnect
       yield config
     end
+  end
+
+  # The versions fixtures' Murray translation (eng3), loaded beside the
+  # main fixtures' Iliad.
+  def load_murray(catalog, source)
+    adapter = Nabu::Adapters::Perseus.new(translations: true)
+    workdir = File.join(Nabu::TestSupport.fixtures("perseus"), "versions", "greekLit")
+    murray = adapter.discover(workdir).find { |ref| ref.id.end_with?("tlg0012.tlg001.perseus-eng3") }
+    Nabu::Store::Loader.new(db: catalog, source: source).load([adapter.parse(murray)], full: false)
   end
 
   def with_config(config)

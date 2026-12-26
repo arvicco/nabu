@@ -5,6 +5,7 @@ require "thor"
 require_relative "version"
 require_relative "display"
 require_relative "duration_format"
+require_relative "reader_commands"
 require_relative "cli/data"
 require_relative "cli/lect"
 require_relative "cli/layer"
@@ -44,6 +45,25 @@ module Nabu
     # surface a clean stderr message and a non-zero exit status.
     def self.exit_on_failure?
       true
+    end
+
+    # The commands bin/nabu boots WITHOUT the adapter tree (lib/nabu_core.rb
+    # alone): they read the catalogue and never construct an adapter, so a
+    # search or a define does not pay for loading every adapter file first.
+    # A registry entry that resolves its adapter class loads the tree on
+    # demand (SourceRegistry::Entry#adapter_class). Every other command,
+    # and these with a writing flag, boot the whole library.
+    # The list lives in Nabu::ReaderCommands, which the scenario runner
+    # reads too.
+    READER_COMMANDS = Nabu::ReaderCommands::NAMES
+    WRITING_FLAGS = Nabu::ReaderCommands::WRITING_FLAGS
+
+    def self.reader_command?(args)
+      args = Array(args).map(&:to_s)
+      return true if args.empty? || Thor::HELP_MAPPINGS.include?(args.first) || Thor::HELP_MAPPINGS.include?(args[1])
+      return false if args.any? { |arg| arg.match?(WRITING_FLAGS) }
+
+      READER_COMMANDS.include?(args.first)
     end
 
     # `nabu search --help` (owner report 2026-07-18): this Thor build does
@@ -186,3 +206,11 @@ require_relative "cli/meaning"
 require_relative "cli/progress"
 require_relative "cli/answers"
 require_relative "cli/support"
+require_relative "cli/language_stage_guard"
+
+# A stage typed in a language option is taken by the readers that filter
+# by stage and refused in a sentence by every other command (the guard's
+# note) — one gate for every Thor class with a --lang command.
+[Nabu::CLI, Nabu::ExportCLI, Nabu::ReuseCLI, Nabu::LectCLI].each do |commands|
+  commands.include(Nabu::LanguageStageGuard)
+end

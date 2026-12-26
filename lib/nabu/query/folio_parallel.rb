@@ -28,10 +28,13 @@ module Nabu
     # == The pairing (page-run blocks, both directions)
     #
     # Passages pair per Degé PAGE through the existing Parallel span-group
-    # shapes: the woodblock lines of a page (or page RUN, when an English
-    # chunk straddles a folio/volume boundary) render first, then the
-    # covering English chunks once, joined, with an honest coverage label
-    # (:block). A page no chunk covers renders one-sided; a chunk whose
+    # shapes: the woodblock lines of a page (or of consecutive pages beside
+    # the very same chunks) render first, then the English chunks that run
+    # over them once, joined, with an honest coverage label (:block) and
+    # the grain in words (Group#label: "folio 72b", "paragraphs
+    # 7.137–7.139"). A chunk straddling a page break is shown beside both
+    # pages; it never chains pages into one run (the note on
+    # #original_left_groups). A page no chunk covers renders one-sided; a chunk whose
     # folios the queried document lacks renders one-sided after the runs;
     # chunks with no folio annotation at all (front matter — summary,
     # introduction) translate nothing of the woodblock and are omitted from
@@ -69,9 +72,13 @@ module Nabu
       # The resolved counterpart document row plus the built groups.
       Pairing = Data.define(:counterpart, :groups)
 
-      def initialize(catalog:, journal:)
+      # +names+: anything answering #language_name(code), for the words of
+      # a refusal; nil falls back to the library's own names.
+      def initialize(catalog:, journal:, names: nil)
         @catalog = catalog
         @journal = journal
+        @names = names
+        @counterparts = {}
       end
 
       # Pair +document+ (a Parallel#locate row) against its translation-edge
@@ -80,21 +87,30 @@ module Nabu
       # Parallel::TranslationMismatch when the edge exists but +lang+ does
       # not name the counterpart's language.
       def pair(document, lang:)
-        return nil if @journal.nil?
-
-        edge, direction = edge_for(document)
-        return nil if edge.nil?
-
-        counterpart = resolve_counterpart(document, edge, direction)
+        counterpart, direction = counterpart(document)
         return nil if counterpart.nil?
 
-        ensure_language!(counterpart, lang)
+        ensure_language!(document, counterpart, lang, direction)
         groups = if direction == :translation_left
                    translation_left_groups(document, counterpart)
                  else
                    original_left_groups(document, counterpart)
                  end
         Pairing.new(counterpart: counterpart, groups: groups)
+      end
+
+      # [counterpart document row, :translation_left | :original_left] —
+      # the other side of +document+'s stored translation link, before any
+      # language is chosen — or nil when there is no link (or no journal).
+      def counterpart(document)
+        return nil if @journal.nil?
+
+        key = document.fetch(:urn)
+        return @counterparts[key] if @counterparts.key?(key)
+
+        edge, direction = edge_for(document)
+        row = edge && resolve_counterpart(document, edge, direction)
+        @counterparts[key] = row && [row, direction]
       end
 
       private
@@ -176,13 +192,26 @@ module Nabu
 
       # -- language ----------------------------------------------------------
 
-      def ensure_language!(counterpart, lang)
+      # The refusal is read on the page as well as the command line, so it
+      # speaks in words: the languages by name, no flags, no addresses.
+      def ensure_language!(document, counterpart, lang, direction)
         stored = counterpart.fetch(:language).to_s
         return if expand(lang).intersect?(expand(stored))
 
-        raise Parallel::TranslationMismatch,
-              "the translation link pairs #{counterpart.fetch(:urn)} [#{stored}] — " \
-              "--parallel #{lang} does not match; try --parallel #{stored}"
+        role = direction == :translation_left ? "original" : "translation"
+        own = language_words(document.fetch(:language).to_s)
+        raise Parallel::TranslationMismatch.new(
+          "This #{own} text is paired with its #{role} in #{language_words(stored)} only; " \
+          "nothing in #{language_words(lang)} is paired with it. Name no language to see " \
+          "the #{role} beside it.", counterpart_language: stored
+        )
+      end
+
+      # "Classical Tibetan (xct)": the language's name with its code, or
+      # the code alone when no name is held.
+      def language_words(code)
+        name = @names ? @names.language_name(code) : Nabu::Languages.new(catalog: @catalog).name(code)
+        name && name != code ? "#{name} (#{code})" : code
       end
 
       def expand(code)
@@ -194,83 +223,64 @@ module Nabu
 
       # Kangyur side queried: pages of the woodblock lines drive; each run
       # of pages an English chunk-set covers renders as one :block.
+      #
+      # The grain is the page: each page shows beside it the chunks that run
+      # over it, and consecutive pages beside the very same chunks merge
+      # into one block. A chunk that straddles a page break is shown beside
+      # both pages — it never pulls the next page, and that page's chunks
+      # the page after, into one run: prose paragraphs straddle nearly
+      # every break, and the old transitive run chained a whole work into
+      # a single block (every passage shown beside the opening lines).
       def original_left_groups(left_doc, right_doc)
         pages, page_lines, page_index = page_map(passage_lines(left_doc))
-        chunks = folio_chunks(right_doc, stream_slugs(left_doc.fetch(:urn))).reject { |c| c[:folios].nil? }
-        assigned, orphans = assign_chunks(chunks, page_index)
+        chunks = folio_chunks(right_doc, stream_slugs(left_doc.fetch(:urn)), bare_aliases(pages))
+                 .reject { |c| c[:folios].nil? }
+        on_page = Hash.new { |hash, key| hash[key] = [] }
+        orphans = []
+        chunks.each do |chunk|
+          held = chunk[:folios].select { |token| page_index.key?(token) }
+          held.empty? ? orphans << chunk : held.each { |token| on_page[token] << chunk }
+        end
 
         groups = []
-        i = 0
-        while i < pages.size
-          page = pages[i]
-          if assigned[page].nil?
-            page_lines[page].each { |line| groups << one_sided_original(line) }
-            i += 1
-            next
+        merge_runs(pages) { |page| on_page.fetch(page, []).map { |c| c[:seq] } }.each do |run, seqs|
+          originals = run.flat_map { |page| page_lines[page] }
+          if seqs.empty?
+            originals.each { |line| groups << one_sided_original(line) }
+          else
+            members = on_page.fetch(run.first)
+            groups << block(originals, joined_line(members.map { |m| m[:line] }), chunk_span_label(members),
+                            label: paragraph_label(members))
           end
-          members, last = collect_run(assigned, pages, page_index, i)
-          originals = pages[i..last].flat_map { |p| page_lines[p] }
-          groups << block(originals, joined_line(members.map { |m| m[:line] }), chunk_span_label(members))
-          i = last + 1
         end
         orphans.each { |chunk| groups << one_sided_translation(chunk[:line]) }
         groups
       end
 
-      # Each chunk starts on its first folio present in the left document;
-      # chunks whose folios the queried document lacks entirely fall out as
-      # one-sided rows after the runs.
-      def assign_chunks(chunks, page_index)
-        assigned = {}
-        orphans = []
-        chunks.each do |chunk|
-          start = chunk[:folios].find { |token| page_index.key?(token) }
-          start ? (assigned[start] ||= []) << chunk : orphans << chunk
-        end
-        [assigned, orphans]
-      end
-
-      # Grow the run from page i across every folio its chunks straddle
-      # (the volume-boundary chunk pulls both volumes' pages into one
-      # block). Returns [members in reading order, last page index].
-      def collect_run(assigned, pages, page_index, first)
-        last = first
-        queue = assigned[pages[first]].dup
-        members = []
-        until queue.empty?
-          chunk = queue.shift
-          members << chunk
-          top = chunk[:folios].filter_map { |token| page_index[token] }.max || last
-          next unless top > last
-
-          ((last + 1)..top).each { |j| queue.concat(assigned[pages[j]] || []) }
-          last = top
-        end
-        [members.sort_by { |m| m[:seq] }, last]
-      end
-
-      # English side queried: the chunks drive; consecutive chunks sharing
-      # a page run merge, their pages' woodblock lines render once, joined.
+      # English side queried: the chunks drive; each chunk is shown beside
+      # the pages it runs over, and consecutive chunks over the very same
+      # pages merge, their pages' woodblock lines rendered once, joined.
       # Folio-less chunks (front matter) stay honest one-sided left rows.
+      # (The page grain note on #original_left_groups: a straddle never
+      # chains.)
       def translation_left_groups(left_doc, right_doc)
         pages, page_lines, page_index = page_map(passage_lines(right_doc))
-        chunks = folio_chunks(left_doc, stream_slugs(right_doc.fetch(:urn)))
+        chunks = folio_chunks(left_doc, stream_slugs(right_doc.fetch(:urn)), bare_aliases(pages))
 
         groups = []
         covered = {}
-        index = 0
-        while index < chunks.size
-          chunk = chunks[index]
-          tokens = chunk[:folios]&.select { |token| page_index.key?(token) } || []
+        runs = merge_runs(chunks) do |chunk|
+          (chunk[:folios] || []).select { |token| page_index.key?(token) }.sort_by { |token| page_index[token] }
+        end
+        runs.each do |members, tokens|
           if tokens.empty?
-            groups << one_sided_original(chunk[:line])
-            index += 1
+            members.each { |chunk| groups << one_sided_original(chunk[:line]) }
             next
           end
-          members, run_tokens, index = collect_chunk_run(chunks, index, page_index)
-          run_tokens.each { |token| covered[token] = true }
-          lines = run_tokens.flat_map { |token| page_lines[token] }
-          groups << block(members.map { |m| m[:line] }, joined_line(lines), page_span_label(run_tokens))
+          tokens.each { |token| covered[token] = true }
+          lines = tokens.flat_map { |token| page_lines[token] }
+          groups << block(members.map { |m| m[:line] }, joined_line(lines), page_span_label(tokens),
+                          label: folio_label(tokens))
         end
         pages.reject { |token| covered[token] }.each do |token|
           page_lines[token].each { |line| groups << one_sided_translation(line) }
@@ -278,23 +288,37 @@ module Nabu
         groups
       end
 
-      # Absorb following chunks while they start on a page the run already
-      # holds; each absorbed chunk may extend the run (the straddle).
-      # Returns [members, run page tokens in page order, next index].
-      def collect_chunk_run(chunks, index, page_index)
-        run = {}
-        members = []
-        loop do
-          chunk = chunks[index]
-          members << chunk
-          chunk[:folios].each { |token| run[token] = true if page_index.key?(token) }
-          nxt = chunks[index + 1]
-          start = nxt && nxt[:folios]&.find { |token| page_index.key?(token) }
-          break unless start && run[start]
-
-          index += 1
+      # Consecutive +items+ whose key (the block given) is equal, merged:
+      # [[items, key], …] in order.
+      def merge_runs(items)
+        runs = []
+        items.each do |item|
+          key = yield(item)
+          if runs.last && runs.last[1] == key
+            runs.last[0] << item
+          else
+            runs << [[item], key]
+          end
         end
-        [members, run.keys.sort_by { |token| page_index[token] }, index + 1]
+        runs
+      end
+
+      # "folio 72b", "folios 72a–72b", "volume 2, folio 1b".
+      def folio_label(tokens)
+        words = tokens.map { |token| folio_words(token) }
+        words.size == 1 ? "folio #{words.first}" : "folios #{words.first}–#{words.last}"
+      end
+
+      def folio_words(token)
+        volume, page = token.include?(".") ? token.split(".", 2) : [nil, token]
+        volume ? "#{page} (volume #{volume})" : page
+      end
+
+      # "paragraph 7.139", "paragraphs 7.137–7.139".
+      def paragraph_label(members)
+        first = members.first[:line].suffix.delete_prefix(":")
+        last = members.last[:line].suffix.delete_prefix(":")
+        first == last ? "paragraph #{first}" : "paragraphs #{first}–#{last}"
       end
 
       # -- row shaping ---------------------------------------------------------
@@ -308,13 +332,34 @@ module Nabu
       # All passages with their folio span for the selected witness stream:
       # the keyed stream matching a slug when one exists, else the unkeyed
       # main stream. nil folios = a chunk before any anchor (front matter).
-      def folio_chunks(document, slugs)
+      # +aliases+ (#bare_aliases) carries a bare folio mark onto the
+      # volume-prefixed page of the same number.
+      def folio_chunks(document, slugs, aliases = {})
         urn = document.fetch(:urn)
         passages_of(document).each_with_index.map do |row, seq|
           annotations = parse_annotations(row[:annotations_json])
           keyed = annotations["folios_by_toh"]
           folios = slugs.filter_map { |slug| keyed && keyed[slug] }.first || annotations["folios"]
+          folios = folios.map { |token| aliases.fetch(token, token) }.uniq if folios.is_a?(Array)
           { line: line(row, urn), folios: folios, seq: seq }
+        end
+      end
+
+      # { "129a" => "50.129a" } — a Degé text whose lines run into a second
+      # volume cites every page volume-prefixed (toh112: one stray line of
+      # volume 51 after 2,344 of volume 50), while 84000's English, inside
+      # one volume, marks its folios bare. A bare mark meets the page of
+      # that number in the first volume (in reading order) that holds it;
+      # a bare page the text itself holds is never re-aimed. Where the
+      # English carries its own volume marks its tokens are prefixed and
+      # match directly.
+      def bare_aliases(pages)
+        held = pages.to_h { |token| [token, true] }
+        pages.each_with_object({}) do |token, aliases|
+          volume, page = token.split(".", 2)
+          next if page.nil? || held.key?(page)
+
+          aliases[page] ||= token unless volume.nil?
         end
       end
 
@@ -391,12 +436,13 @@ module Nabu
 
       # -- group builders (the Parallel shapes) --------------------------------
 
-      def block(originals, translation, anchor)
+      def block(originals, translation, anchor, label: nil)
         Parallel::Group.new(
           kind: :block, anchor: anchor,
           covers_first: originals.first.suffix, covers_last: originals.last.suffix,
           originals: originals, translation: translation,
-          clipped: false, shown_first: originals.first.suffix, shown_last: originals.last.suffix
+          clipped: false, shown_first: originals.first.suffix, shown_last: originals.last.suffix,
+          label: label
         )
       end
 

@@ -48,7 +48,7 @@ nav:
     url: /mcp/
   # The reader's pages in the browser (`nabu server`), for readers who do
   # not use a terminal; beside the assistant, the other way in.
-  - title: Nabu Server
+  - title: Server
     url: /server/
   - title: Examples
     url: /examples/

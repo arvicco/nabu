@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: romance
   origin: generated
-  sources: "alim analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba cantigas cantus capitularia castilian-htr ciham-fabliaux ciham-liber cometa comma corpus-corporum corpus-thomisticum cremma-medieval cremma-medii-aevi croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-ndp e-rara formulae-open freem gallicorpora-incunabula gallicorpora-manuscripts geste gregobase hab-edoc hrcak-marulana htromance-french htromance-italian htromance-latin htromance-spain iforal josephus-latin koenigsfelden littre llct1 lo-congres mazarinades mcvf-ppchf meloniromance memis nb-no noscemus openmgh osta pleias-french-books saenkoromance salom sdhk socinian-letters theatre-classique transcriboquest-2025 typikon-bible ud wellcome wiktionary-ca wiktionary-eu wiktionary-frm wiktionary-fro wiktionary-oc wiktionary-osp wiktionary-pro"
+  sources: "alim analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba cantigas cantus capitularia castilian-htr ciham-fabliaux ciham-liber cometa comma corpus-corporum corpus-thomisticum cremma-medieval cremma-medii-aevi croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-ndp e-rara formulae-open freem gallicorpora-incunabula gallicorpora-manuscripts geste gregobase hab-edoc hrcak-marulana htromance-french htromance-italian htromance-latin htromance-spain iforal josephus-latin koenigsfelden littre llct1 lo-congres mazarinades mcvf-ppchf meloniromance memis nb-no noscemus openmgh osta pleias-french-books pmh saenkoromance salom sdhk socinian-letters theatre-classique transcriboquest-2025 typikon-bible ud wellcome wiktionary-ca wiktionary-eu wiktionary-frm wiktionary-fro wiktionary-mxi wiktionary-oc wiktionary-osp wiktionary-pro"
 ---
 
 # The Romanist — the `romance` desk
@@ -80,6 +80,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `openmgh` | openMGH — Monumenta Germaniae Historica editions (MGH / BSB, digital MGH) | attribution |
 | `osta` | OSTA — Old Spanish Textual Archive (Hispanic Seminary of Medieval Studies) | nc |
 | `pleias-french-books` | French Public Domain Books — Gallica OCR via PleIAs (pre-1700 cone) | open |
+| `pmh` | Portugaliae Monumenta Historica: Leges et Consuetudines I (Lisbon 1856; archive.org scan, uncorrected OCR) | open |
 | `saenkoromance` | Saenko 2015 annotated Swadesh wordlists for the Romance group (lexibank/saenkoromance CLDF v1.1) | attribution |
 | `salom` | Şalom Ladino articles text corpus (Col·lectivaT / Sephardic Center of Istanbul) | attribution |
 | `sdhk` | SDHK medieval charters — Latin, Swedish, German and Norwegian (Riksarkivet via Språkbanken Text) | attribution |
@@ -93,6 +94,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `wiktionary-eu` | Wiktionary Basque — kaikki.org machine-readable extract | attribution |
 | `wiktionary-frm` | Wiktionary Middle French — kaikki.org machine-readable extract | attribution |
 | `wiktionary-fro` | Wiktionary Old French — kaikki.org machine-readable extract | attribution |
+| `wiktionary-mxi` | Wiktionary Mozarabic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-oc` | Wiktionary Occitan — kaikki.org machine-readable extract | attribution |
 | `wiktionary-osp` | Wiktionary Old Spanish — kaikki.org machine-readable extract | attribution |
 | `wiktionary-pro` | Wiktionary Old Occitan — kaikki.org machine-readable extract | attribution |

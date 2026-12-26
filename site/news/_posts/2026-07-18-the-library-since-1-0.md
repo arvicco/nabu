@@ -68,8 +68,8 @@ recording the given address in the manifest; the owner's local-library
 shelf, empty by design at 1.0, has entered use.
 
 **Honesty notes.** The ogham shelf's license conflict is recorded
-verbatim in the source inventory and the shelf is held at `nc` pending a
-reply. The exact gold-lemma row count awaits a fresh census — the last
+verbatim in the source inventory and the shelf is held at the stricter
+`nc` reading. The exact gold-lemma row count awaits a fresh census — the last
 verified figure, 2,852,069 rows, predates the Old Irish and Bulgarian
 layers. The numbers here will not stand still, and the next entry will
 carry the new ones.

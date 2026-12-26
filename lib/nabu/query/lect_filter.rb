@@ -2,6 +2,7 @@
 
 require_relative "../lects"
 require_relative "../store/lect_facets"
+require_relative "language_stage"
 
 module Nabu
   module Query
@@ -20,6 +21,10 @@ module Nabu
     # byte-identical), `{}` when no lect was asked for.
     module LectFilter
       LECT_MODULE_MISSING = "nabu-lects module not synced"
+
+      # The LanguageStage::Resolution of the last staged language filter
+      # (#stage_language), nil when none was staged.
+      attr_reader :language_stage
 
       private
 
@@ -48,6 +53,27 @@ module Nabu
         return { lect_target: lect.to_s } if Store::LectFacets.materialized?(@catalog)
 
         { lect_pairs: lect_pairs_for(lect) }
+      end
+
+      # [lang, lect] for a language filter that may name a stage
+      # (Query::LanguageStage): a bare code passes through; a staged one
+      # becomes the stage's lect filter (exactly the lect filter's rule)
+      # and the language that narrows its passages. The stage given twice
+      # — in the language and as a different lect — is refused.
+      def stage_language(lang, lect)
+        return [lang, lect] unless LanguageStage.staged?(lang)
+
+        seam = lects_seam
+        raise Nabu::Error, "a stage in the language filter needs the language registry — #{LECT_MODULE_MISSING}" if
+          seam.nil?
+
+        stage = LanguageStage.resolve(lang, lects: seam, catalog: @catalog)
+        if lect && lect.to_s != stage.lect
+          raise LanguageStage::Refused,
+                %(the language "#{lang}" names a stage and the lect filter names "#{lect}" — give the stage once)
+        end
+        @language_stage = stage
+        [stage.lang, stage.lect]
       end
 
       # Every (language, source slug) pair the catalog carries, resolved

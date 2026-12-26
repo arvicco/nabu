@@ -27,7 +27,11 @@ module Nabu
         "held scan's page passage or document — null when not held), leaf, pointer. Entries " \
         "may carry `crossrefs` — pointers to other entries, usually of the same dictionary, " \
         "sometimes of another (the Strong shelf's BDB ids) (kind, label verbatim, resolved_urn " \
-        "of the target entry or null — open it with nabu_show). Bounded " \
+        "of the target entry or null — open it with nabu_show). An entry whose dictionary " \
+        "numbers its senses (LSJ, Lewis & Short) may carry `senses` — the attestations of ONE " \
+        "sense: each sense holding a citation resolved to a held passage, or above one, in the " \
+        "dictionary's order, with label (its numeral), path (\"VI.a\"), level, gloss (its opening " \
+        "words) and its own held citations (capped; citations_more counts the rest). Bounded " \
         "(default #{DEFINE_DEFAULT_LIMIT} entries, max #{DEFINE_MAX_LIMIT}; homographs are " \
         "separate entries). Entries come in a declared rank order (config/define_ranking.yml): the " \
         "standard dictionary of the language first (LSJ, Lewis & Short, Bosworth-Toller…), common " \
@@ -35,6 +39,16 @@ module Nabu
         "each dictionary's homographs are capped (pass `dictionary` to read one whole), and a " \
         "supplement entry rides in its main entry's `supplements`. `overview` lists EVERY dictionary " \
         "holding the headword with its short gloss and entry count — read it before the bodies. " \
+        "`groups` is the same match grouped: the word as typed (match: exact) first, then each " \
+        "similar word another rule reached (match: similar, `rule` says which — the Sanskrit and " \
+        "Tibetan form tables, the Latin variants; look_alike marks the same letters in a language " \
+        "the rule does not read); inside each its languages (label fields, `urns` of every entry), " \
+        "inside each language its senses — glosses equal or contained merged, each with the " \
+        "dictionaries giving it and the headword matched (romanized when held; `matched` says how a " \
+        "row reached by a romanization or another spelling was found); a sense from_body " \
+        "quotes the entry's opening where it has no short gloss. `summary` counts it in words. A `limit` you give " \
+        "bounds the groups as it bounds the entries (the first rows in rank order; `groups_more` counts the " \
+        "rest — leave limit out to group them all). " \
         "The owner's own notes on an entry ride along in `notes` — " \
         "useful curatorial context. `stages` joins the word to the dictionaries of its earlier and " \
         "later stages (Old English cyning → Middle English king) by the etymologies and descendant " \
@@ -154,7 +168,8 @@ module Nabu
                                              per_dictionary: dictionary ? nil : ranking.homograph_cap,
                                              exclude_license: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES)
         stages = dictionary ? [] : define_stages(catalog, lookup.entries, include_restricted: include_restricted)
-        render_define_lookup(lookup, lemma: lemma, limit: limit, catalog: catalog, stages: stages)
+        render_define_lookup(lookup, lemma: lemma, limit: limit, catalog: catalog, stages: stages,
+                                     group_limit: args.key?("limit") ? limit : nil)
       end
 
       # The same word in its other stages (Query::WordStages), the card's
@@ -284,15 +299,21 @@ module Nabu
       # dictionary holding the headword, the entries in rank order, and a
       # note naming what the caps held back. Each served entry carries its
       # owner notes (P24-1) — the note lane on the dictionary surface.
-      def render_define_lookup(lookup, lemma:, limit:, catalog:, stages: [])
+      # +group_limit+ is the limit the caller gave (nil when none): it bounds
+      # the groups as it bounds the entries, the rest counted in groups_more.
+      def render_define_lookup(lookup, lemma:, limit:, catalog:, stages: [], group_limit: nil)
         return json(entries: [], note: define_miss_note(lemma)) if lookup.entries.empty?
 
         # Each overview row and entry carries its labels (tools/labels.rb):
         # the shelf's own lect where it has one, else the entry's language.
         payload = {
           overview: with_entry_labels(catalog, lookup.overview.map do |line|
-            { dictionary: line.dictionary_slug, dictionary_title: line.dictionary_title, language: line.language,
-              headword: line.headword, gloss: line.gloss, entries: line.entries, names: line.names }
+            row = { dictionary: line.dictionary_slug, dictionary_title: line.dictionary_title,
+                    language: line.language, headword: line.headword, gloss: line.gloss, entries: line.entries,
+                    names: line.names }
+            # No short gloss in that dictionary: its leading entry's opening
+            # words stand, flagged.
+            line.gloss_from ? row.merge(gloss_from: line.gloss_from) : row
           end),
           entries: with_entry_labels(catalog, lookup.entries.map do |result|
             attach_notes(catalog, result, define_payload(result))
@@ -301,17 +322,60 @@ module Nabu
           note: define_lookup_note(lookup, limit)
         }
         payload[:stages] = stages.map { |stage| stage_payload(stage) } unless stages.empty?
+        groups = Query::DefineGroups.new(labels: record_labels(catalog)).build(lookup, limit: group_limit)
+        payload[:groups] = groups.words.map { |word| define_word_payload(word) }
+        payload[:summary] = groups.summary
+        payload[:groups_more] = groups.hidden if groups.hidden.positive?
         json(payload)
       end
 
+      # One word of the grouped overview (Query::DefineGroups): your word
+      # or a similar one with the rule that reached it, its languages, each
+      # language's senses (capped at DEFINE_MAX_SENSES, the rest counted)
+      # and the entry addresses that open the language's full entries.
+      def define_word_payload(word)
+        base = { word: word.headword, key: word.key, match: word.match }
+        base[:rule] = word.rule if word.rule
+        base.merge(entries: word.entries, dictionaries: word.dictionaries,
+                   languages: word.languages.map { |language| define_language_payload(language) })
+      end
+
+      def define_language_payload(language)
+        base = { language: language.language, lect: language.lect, language_name: language.language_name,
+                 lect_name: language.lect_name, family: language.family, branch: language.branch }.compact
+        senses = language.senses.first(DEFINE_MAX_SENSES).map { |sense| define_sense_payload(sense) }
+        base = base.merge(look_alike: language.look_alike, entries: language.entries,
+                          dictionaries: language.dictionaries, urns: language.urns, senses: senses)
+        more = language.senses.size - senses.size
+        more.positive? ? base.merge(senses_more: more) : base
+      end
+
+      def define_sense_payload(sense)
+        { gloss: sense.gloss, from_body: sense.from_body, sense_record: sense.sense_record,
+          headwords: sense.headwords.map do |h|
+            { headword: h.headword, romanized: h.romanized, matched: h.matched }.compact
+          end,
+          dictionaries: sense.dictionaries, cited_by: sense.cited_by }
+      end
+
+      # A stage with no entries is a rung of the line the dictionaries name
+      # but the shelf holds no entry for: entry_held false, and the
+      # statement that names it (named_by).
       def stage_payload(stage)
-        { language: stage.language, direction: stage.direction.to_s, more: stage.more,
-          words: stage.words,
-          entries: stage.entries.map do |entry|
-            { urn: entry.urn, headword: entry.headword, dictionary: entry.dictionary_slug,
-              license_class: entry.license_class, gloss: entry.gloss, word: entry.word, joined_by: entry.basis,
-              from: { language: entry.from_language, word: entry.from_word } }
-          end }
+        payload = { language: stage.language, direction: stage.direction.to_s, more: stage.more,
+                    words: stage.words, spellings: stage.spellings,
+                    entries: stage.entries.map do |entry|
+                      { urn: entry.urn, headword: entry.headword, dictionary: entry.dictionary_slug,
+                        license_class: entry.license_class, gloss: entry.gloss, word: entry.word,
+                        joined_by: entry.basis,
+                        from: { language: entry.from_language, word: entry.from_word } }
+                        .tap { |row| drop_blank_gloss(row) }
+                    end }
+        return payload unless stage.entries.empty?
+
+        payload.merge(entry_held: false,
+                      named_by: { joined_by: stage.named_by[:basis],
+                                  from: { language: stage.named_by[:language], word: stage.named_by[:word] } })
       end
 
       def define_lookup_note(lookup, limit)
@@ -340,11 +404,16 @@ module Nabu
           body_truncated: truncated,
           citations: define_citations(result)
         }
+        drop_blank_gloss(base)
         base = base.merge(crossrefs: define_crossrefs(result)) unless result.crossrefs.empty?
         base = base.merge(name: true) if result.name
+        # Reached through another script or spelling: the key that matched
+        # (the headword stays the dictionary's own).
+        base = base.merge(matched: result.matched) if result.matched
         base = base.merge(supplements: result.supplements.map { |extra| supplement_payload(extra) }) \
           unless result.supplements.empty?
         base = base.merge(reflex_fields(result.reflexes, cap: DEFINE_MAX_REFLEXES)) unless result.reflexes.empty?
+        base = base.merge(define_senses(result))
         return base unless truncated
 
         base.merge(note: "entry body truncated at #{DEFINE_BODY_CAP} chars — " \
@@ -355,8 +424,15 @@ module Nabu
       # gloss and the body under the same cap as any entry body.
       def supplement_payload(extra)
         truncated = extra.body.length > DEFINE_BODY_CAP
-        { urn: extra.urn, gloss: extra.gloss,
-          body: truncated ? "#{extra.body[0, DEFINE_BODY_CAP]}…" : extra.body, body_truncated: truncated }
+        drop_blank_gloss({ urn: extra.urn, gloss: extra.gloss,
+                           body: truncated ? "#{extra.body[0, DEFINE_BODY_CAP]}…" : extra.body,
+                           body_truncated: truncated })
+      end
+
+      # A short gloss is present only when held: absent, never null or blank.
+      def drop_blank_gloss(row)
+        row.delete(:gloss) if row[:gloss].to_s.strip.empty?
+        row
       end
 
       # P123-1: cross-references, resolved first (actionable), capped.
@@ -377,6 +453,29 @@ module Nabu
           base = { label: citation.label, resolved_urn: citation.resolved_urn }
           citation.scan ? base.merge(scan: scan_payload(citation.scan)) : base
         end
+      end
+
+      # The attestations of one sense: {senses: […]} for an entry whose
+      # dictionary numbers its senses and whose citations resolve to held
+      # passages (Query::Define.held_senses — the selection the command
+      # line and the Dictionary page share), {} otherwise. Each sense:
+      # its numeral (label), path, level, gloss and its own held citations,
+      # capped, the rest counted in citations_more; senses_more counts the
+      # senses beyond the cap.
+      def define_senses(result)
+        held = Nabu::Query::Define.held_senses(result)
+        return {} if held.empty?
+
+        rows = held.first(DEFINE_MAX_SENSE_ROWS).map do |sense, citations|
+          row = { label: sense.label, path: sense.path, level: sense.level, gloss: sense.gloss,
+                  citations: citations.first(DEFINE_SENSE_CITATIONS).map do |citation|
+                    { label: citation.label, resolved_urn: citation.resolved_urn }
+                  end }
+          more = citations.size - DEFINE_SENSE_CITATIONS
+          more.positive? ? row.merge(citations_more: more) : row
+        end
+        more = held.size - rows.size
+        more.positive? ? { senses: rows, senses_more: more } : { senses: rows }
       end
 
       def scan_payload(anchor)

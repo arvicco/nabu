@@ -18,7 +18,7 @@ of the Achaemenid royal inscriptions, riding the shared cuneiform corpora
 (ORACC's `ario`, the CDLI catalog) whole — only their Old Persian column is
 Iranian.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: ORACC (`oracc`) · CDLI (`cdli`) · Ganjoor (`ganjoor`) · CAB manuscript transliterations (`cab-manuscripts`) · Wiktionary Persian (`wiktionary-fa`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: ORACC (`oracc`) · CDLI (`cdli`) · Ganjoor (`ganjoor`) · CAB manuscript transliterations (`cab-manuscripts`) · Wiktionary Persian (`wiktionary-fa`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -71,31 +71,31 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these nineteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `bartholomae` | dictionary | nc | 7,959 entries |
-| `cab-corpus` | texts | nc | 58 docs / 17,175 passages |
-| `cab-manuscripts` | texts | nc | 76 docs / 231,012 passages |
-| `cdli` | tablet catalog | attribution | 353,156 docs / 2,186,961 passages |
-| `ganjoor` | texts | attribution | 126,165 docs / 1,453,355 passages |
-| `iedc` | texts | open | 1,316 docs / 5,493 passages |
-| `openampd` | texts | nc | 149 docs / 1,303 passages |
-| `oracc` | tablets | open | 142,324 docs / 2,240,930 passages / 282,554 entries |
-| `parsipy-stems` | dictionary | open | 9,717 entries |
-| `perseus-farsilit` | texts | attribution | 2 docs / 17,637 passages |
-| `shkz` | texts | open | 3 docs / 153 passages |
-| `skjaervo-khotanese` | texts | open | 2,357 docs / 14,574 passages |
-| `wiktionary-fa` | dictionary | attribution | 20,350 entries |
-| `wiktionary-ira-pro` | dictionary | attribution | 415 entries |
-| `wiktionary-kho` | dictionary | attribution | 29 entries |
-| `wiktionary-peo` | dictionary | attribution | 587 entries |
-| `wiktionary-sog` | dictionary | attribution | 35 entries |
-| `wiktionary-xbc` | dictionary | attribution | 168 entries |
-| `wiktionary-xpr` | dictionary | attribution | 59 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
+|---|---|---|---|---|
+| `bartholomae` | Bartholomae — Altiranisches Wörterbuch (1904), Corpus Avesticum Berolinense edition | dictionary | nc | 7,959 entries |
+| `cab-corpus` | CAB Linguistic Corpus | texts | nc | 58 docs / 17,175 passages |
+| `cab-manuscripts` | CAB manuscript transliterations | texts | nc | 76 docs / 231,012 passages |
+| `cdli` | CDLI — Cuneiform Digital Library Initiative (2023-10 bulk-dump snapshot) | tablet catalog | attribution | 353,156 docs / 2,186,961 passages |
+| `ganjoor` | Ganjoor — the Persian poetry library (classical poets) | texts | attribution | 126,165 docs / 1,453,355 passages |
+| `iedc` | Invisible East Digital Corpus | texts | open | 1,316 docs / 5,493 passages |
+| `openampd` | OpenAMPD — Open Archive of Middle Persian Documents (UC Berkeley) | texts | nc | 149 docs / 1,303 passages |
+| `oracc` | ORACC — Open Richly Annotated Cuneiform Corpus | tablets | open | 142,324 docs / 2,240,930 passages / 282,554 entries |
+| `parsipy-stems` | ParsiPy Middle Persian stem table | dictionary | open | 9,717 entries |
+| `perseus-farsilit` | Perseus Digital Library | texts | attribution | 2 docs / 17,637 passages |
+| `shkz` | ŠKZ | texts | open | 3 docs / 153 passages |
+| `skjaervo-khotanese` | Skjaervø | texts | open | 2,357 docs / 14,574 passages |
+| `wiktionary-fa` | Wiktionary Persian | dictionary | attribution | 20,350 entries |
+| `wiktionary-ira-pro` | Wiktionary Proto-Iranian | dictionary | attribution | 415 entries |
+| `wiktionary-kho` | Wiktionary Khotanese | dictionary | attribution | 29 entries |
+| `wiktionary-peo` | Wiktionary Old Persian | dictionary | attribution | 587 entries |
+| `wiktionary-sog` | Wiktionary Sogdian | dictionary | attribution | 35 entries |
+| `wiktionary-xbc` | Wiktionary Bactrian | dictionary | attribution | 168 entries |
+| `wiktionary-xpr` | Wiktionary Parthian | dictionary | attribution | 59 entries |
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `sux` 289,975 · `akk` 177,350 · `fas` 146,364 · `qpn` 103,070 · `und` 74,258 · `akk-x-stdbab` 27,786 · `eng` 20,422 · `akk-x-neoass` 19,031 · `hit` 14,678 · `pal` 10,031 … and 46 more (`nabu axis iranian` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `sux` 289,975 · `akk` 177,350 · `fas` 146,364 · `qpn` 103,070 · `und` 74,258 · `akk-x-stdbab` 27,786 · `eng` 20,422 · `akk-x-neoass` 19,031 · `hit` 14,678 · `pal` 10,031 … and 46 more (`nabu axis iranian` lists all).
 
 ## Terminal setup
 

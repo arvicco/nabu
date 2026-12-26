@@ -16,7 +16,7 @@ works live below. Its scope is PD text ONLY: discovery excludes the
 in-copyright works before any file is touched. Ruby (振り仮名) readings ride as annotations over the base text,
 never spliced into it; the 底本 colophon is carried as document metadata.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: NDL 次世代デジタルライブラリー (`ndl-kotenseki`) · Aozora Bunko 青空文庫 (`aozora`) · EDRDG (`edrdg`) · みんなで翻刻 honkoku-data (`honkoku`) · Unihan (`unihan`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: NDL 次世代デジタルライブラリー (`ndl-kotenseki`) · Aozora Bunko 青空文庫 (`aozora`) · EDRDG (`edrdg`) · みんなで翻刻 honkoku-data (`honkoku`) · Unihan (`unihan`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -75,38 +75,38 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 26 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `aozora` | texts | open | 17,195 docs / 2,991,807 passages |
-| `edrdg` | dictionary | attribution | 231,322 entries |
-| `engishiki` | texts | attribution | 30 docs / 2,326 passages |
-| `hachidaishu` | annotated corpus | attribution | 8 docs / 9,499 passages |
-| `haga-jinmei` | dictionary | open | 54,558 entries |
-| `hdic` | dictionary | attribution | 96,414 entries |
-| `honkoku` | texts | attribution | 6,326 docs / 135,208 passages |
-| `ja-wikisource` | texts | attribution | 838 docs / 88,745 passages |
-| `kokubunken` | texts | attribution | 3 docs / 1,723 passages |
-| `kouigenji` | texts | attribution | 54 docs / 25,065 passages |
-| `kradfile` | dictionary | attribution | 6,355 entries |
-| `ndl-kotenseki` | texts | open | 73,090 docs / 4,069,077 passages |
-| `ninjal-textdb` | texts | attribution | 3 docs / 22,105 passages / 32,878 entries |
-| `nrct` | feature module | attribution | historical placenames of Japan — the Japanese place lane |
-| `okinawa-go-jiten` | dictionary | attribution | 14,549 entries |
-| `omoro-soshi` | texts | attribution | 22 docs / 1,626 passages |
-| `oncoj` | annotated corpus | attribution | 4,991 docs / 33,192 passages |
-| `oncoj-lexicon` | dictionary | attribution | 5,869 entries |
-| `robbeetstriangulation` | dictionary | attribution | 3,173 entries |
-| `ud` | treebank | nc | 143 docs / 430,465 passages |
-| `unihan` | dictionary | open | 102,998 entries |
-| `wiktionary-ain` | dictionary | attribution | 2,078 entries |
-| `wiktionary-jpx-pro` | dictionary | attribution | 470 entries |
-| `wiktionary-jpx-ryu-pro` | dictionary | attribution | 483 entries |
-| `wiktionary-recon` | dictionary | attribution | 376,415 entries |
-| `wiktionary-ryu` | dictionary | attribution | 1,203 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
+|---|---|---|---|---|
+| `aozora` | Aozora Bunko 青空文庫 | texts | open | 17,195 docs / 2,991,807 passages |
+| `edrdg` | EDRDG — KANJIDIC2 + JMdict (Electronic Dictionary Research and Development Group) | dictionary | attribution | 231,322 entries |
+| `engishiki` | Engishiki (延喜式) — the critical text of the National Museum of Japanese History, with translations | texts | attribution | 30 docs / 2,326 passages |
+| `hachidaishu` | Hachidaishū | annotated corpus | attribution | 8 docs / 9,499 passages |
+| `haga-jinmei` | Haga Jinmei Dictionary Dataset | dictionary | open | 54,558 entries |
+| `hdic` | HDIC — Hanzi Dictionaries in Early Japan (Heian lexicography) | dictionary | attribution | 96,414 entries |
+| `honkoku` | みんなで翻刻 honkoku-data | texts | attribution | 6,326 docs / 135,208 passages |
+| `ja-wikisource` | Japanese Wikisource | texts | attribution | 838 docs / 88,745 passages |
+| `kokubunken` | NIJL kokubunken TEI | texts | attribution | 3 docs / 1,723 passages |
+| `kouigenji` | 校異源氏物語テキストDB | texts | attribution | 54 docs / 25,065 passages |
+| `kradfile` | KRADFILE — EDRDG kanji→component decomposition index (Raine, Breen & EDRDG) | dictionary | attribution | 6,355 entries |
+| `ndl-kotenseki` | NDL 次世代デジタルライブラリー | texts | open | 73,090 docs / 4,069,077 passages |
+| `ninjal-textdb` | NINJAL Text Data Sets for Research on the History of Japanese | texts | attribution | 3 docs / 22,105 passages / 32,878 entries |
+| `nrct` | NRCT — 日本歴史地名大系 historical placenames (gazetteer instrument) | feature module | attribution | historical placenames of Japan — the Japanese place lane |
+| `okinawa-go-jiten` | Okinawa-go Jiten 沖縄語辞典 | dictionary | attribution | 14,549 entries |
+| `omoro-soshi` | Multilingual Wikisource | texts | attribution | 22 docs / 1,626 passages |
+| `oncoj` | ONCOJ — Oxford-NINJAL Corpus of Old Japanese (release 2021-12-26) | annotated corpus | attribution | 4,991 docs / 33,192 passages |
+| `oncoj-lexicon` | ONCOJ lexicon — Old Japanese dictionary database (release 2021-12-26) | dictionary | attribution | 5,869 entries |
+| `robbeetstriangulation` | Robbeets et al. 2021 Transeurasian basic-vocabulary cognate sets | dictionary | attribution | 3,173 entries |
+| `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
+| `unihan` | Unihan — the Unicode Han Database | dictionary | open | 102,998 entries |
+| `wiktionary-ain` | Wiktionary Ainu | dictionary | attribution | 2,078 entries |
+| `wiktionary-jpx-pro` | Wiktionary Proto-Japonic | dictionary | attribution | 470 entries |
+| `wiktionary-jpx-ryu-pro` | Wiktionary Proto-Ryukyuan | dictionary | attribution | 483 entries |
+| `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese | dictionary | attribution | 376,415 entries |
+| `wiktionary-ryu` | Wiktionary Okinawan | dictionary | attribution | 1,203 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `jpn` 455,225 · `zho` 430,294 · `lzh` 63,831 · `ryu` 15,774 · `ojp` 11,413 · `tut` 3,173 · `ain` 2,078 · `jpx-ryu-pro` 483 · `jpx-pro` 470 · `eng` 2.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `jpn` 455,225 · `zho` 430,294 · `lzh` 63,831 · `ryu` 15,774 · `ojp` 11,413 · `tut` 3,173 · `ain` 2,078 · `jpx-ryu-pro` 483 · `jpx-pro` 470 · `eng` 2.
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 26 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 57 more (`nabu axis japonic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 27 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 57 more (`nabu axis japonic` lists all).
 
 ## Terminal setup
 

@@ -133,8 +133,8 @@ module Nabu
       store/silver_dates.rb date_shelf.rb store/silver_meter.rb meter_shelf.rb store/passage_facet_builder.rb
       store/entry_facet_builder.rb arabic_roots.rb store/entity_index.rb store/loan_index.rb
       kinds.rb store/kind_builder.rb store/sign_concordances.rb store/same_sentence_links.rb
-      store/sentence_identity.rb store/work_registry.rb
-      store/sentence_identity.rb phi_concordance.rb gregory_aland_dates.rb
+      store/sentence_identity.rb store/work_registry.rb store/century_words.rb
+      store/sentence_identity.rb phi_concordance.rb gregory_aland_dates.rb work_dates.rb
     ].freeze
 
     # P112-4: the fulltext-index core — files that shape ONLY
@@ -310,6 +310,7 @@ module Nabu
       "PhiConcordance" => %w[config/phi_concordance.yml],
       "RegnalYears" => %w[config/regnal_years.yml],
       "SameSentenceLinks" => %w[config/same_sentence.yml],
+      "WorkDates" => %w[config/work_dates.yml],
       "WorkEras" => %w[config/work_eras.yml config/period_bands.yml],
       "WorkRegistry" => %w[config/works.yml config/same_sentence.yml]
     }.freeze

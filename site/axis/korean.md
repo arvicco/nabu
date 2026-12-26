@@ -15,7 +15,7 @@ classical originals in hanmun (KOGL, free use with credit); the OKHC
 slice (CC BY-NC) dates its records one by one; and the *Yongbi eocheon
 ga* of 1447 opens the Middle Korean vernacular shelf.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: Open Korean Historical Corpus (`okhc`) · 승정원일기 (`sjw`) · 조선왕조실록 원문 (`sillok`) · 한국금석문 (`nrich-geumseokmun`) · 비변사등록 원문 (`bibyeonsa`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: Open Korean Historical Corpus (`okhc`) · 승정원일기 (`sjw`) · 조선왕조실록 원문 (`sillok`) · 한국금석문 (`nrich-geumseokmun`) · 비변사등록 원문 (`bibyeonsa`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -40,24 +40,24 @@ nabu search WORD --axis korean   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these fourteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `bibyeonsa` | texts | attribution | 273 docs / 93,528 passages |
-| `dongguk-jeongun` | dictionary | attribution | 16,386 entries |
-| `goryeosa` | texts | attribution | 138 docs / 31,207 passages |
-| `goryeosa-jeoryo` | texts | attribution | 36 docs / 11,226 passages |
-| `itkc` | texts | attribution | 758 docs / 27,371 passages |
-| `itkc-catalog` | feature module | nc | Korean classics catalogue — author lifespans and print years |
-| `ko-wikisource-mk` | texts | attribution | 1 docs / 159 passages |
-| `nrich-geumseokmun` | texts | attribution | 12,479 docs / 248,490 passages |
-| `okhc` | texts | nc | 1,198,779 docs / 3,542,662 passages |
-| `robbeetstriangulation` | dictionary | attribution | 3,173 entries |
-| `sillok` | texts | attribution | 743 docs / 414,321 passages |
-| `sjw` | texts | attribution | 297 docs / 1,896,858 passages |
-| `wiktionary-ko` | dictionary | attribution | 64,457 entries |
-| `wiktionary-okm` | dictionary | attribution | 1,033 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
+|---|---|---|---|---|
+| `bibyeonsa` | 비변사등록 원문 | texts | attribution | 273 docs / 93,528 passages |
+| `dongguk-jeongun` | Dongguk jeongun 東國正韻 | dictionary | attribution | 16,386 entries |
+| `goryeosa` | 고려사 원문 | texts | attribution | 138 docs / 31,207 passages |
+| `goryeosa-jeoryo` | 고려사절요 원문 | texts | attribution | 36 docs / 11,226 passages |
+| `itkc` | 한국고전번역원 고전원문·고전총간 | texts | attribution | 758 docs / 27,371 passages |
+| `itkc-catalog` | ITKC 한국고전종합DB 서지 catalog | feature module | nc | Korean classics catalogue — author lifespans and print years |
+| `ko-wikisource-mk` | 용비어천가 | texts | attribution | 1 docs / 159 passages |
+| `nrich-geumseokmun` | 한국금석문 | texts | attribution | 12,479 docs / 248,490 passages |
+| `okhc` | Open Korean Historical Corpus | texts | nc | 1,198,779 docs / 3,542,662 passages |
+| `robbeetstriangulation` | Robbeets et al. 2021 Transeurasian basic-vocabulary cognate sets | dictionary | attribution | 3,173 entries |
+| `sillok` | 조선왕조실록 원문 | texts | attribution | 743 docs / 414,321 passages |
+| `sjw` | 승정원일기 | texts | attribution | 297 docs / 1,896,858 passages |
+| `wiktionary-ko` | Wiktionary Korean | dictionary | attribution | 64,457 entries |
+| `wiktionary-okm` | Wiktionary Middle Korean | dictionary | attribution | 1,033 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lzh` 1,128,180 · `ko` 129,018 · `jpn` 17,997 · `okm` 17,425 · `tut` 3,173 · `en` 2,735 · `fra` 25.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `lzh` 1,128,180 · `ko` 129,018 · `jpn` 17,997 · `okm` 17,425 · `tut` 3,173 · `en` 2,735 · `fra` 25.
 
 ---
 

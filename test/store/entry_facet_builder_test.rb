@@ -170,6 +170,35 @@ module Store
                     ["root_loose_key", "كتع", nil], ["root_loose_key", "كتف", nil]], pairs_for(run.id))
     end
 
+    # The romanization scheme (RomanizationKeys) under a slug pattern: every
+    # matching shelf's romanizations project verbatim and keyed, a shelf
+    # the pattern does not match contributes nothing, and the per-source
+    # refresh reaches a pattern-ruled source too.
+    ROMAN_MAP = Nabu::FacetMap.new("sources" => {
+                                     "wiktionary-*" => { "entry_fields" => {
+                                       "romanization" => { "facet" => "romanization", "keys" => "romanization" }
+                                     } }
+                                   })
+
+    def test_romanization_keys_project_under_a_slug_pattern
+      xmr = make_source("wiktionary-xmr")
+      qore = make_entry(xmr, "romanization" => %w[qore qurə])
+      other = make_entry(@edrdg, "romanization" => %w[kana])
+      summary = Nabu::Store::EntryFacetBuilder.rebuild!(catalog: @db, facet_map: ROMAN_MAP)
+
+      assert_equal 1, summary.entries
+      assert_equal([["romanization", "qore", nil], ["romanization", "qurə", nil],
+                    ["romanization_key", "qore", nil], ["romanization_key", "qurə", nil],
+                    ["romanization_loose_key", "qore", nil], ["romanization_loose_key", "qurə", nil]],
+                   pairs_for(qore.id))
+      assert_empty pairs_for(other.id)
+
+      @db[:entry_facets].delete
+      @db[:entry_facet_values].delete
+      assert_equal 6, Nabu::Store::EntryFacetBuilder.refresh_source!(catalog: @db, slug: "wiktionary-xmr",
+                                                                     facet_map: ROMAN_MAP)
+    end
+
     def test_every_facet_map_key_scheme_is_implemented
       assert_equal Nabu::FacetMap::KEY_SCHEMES.sort, Nabu::Store::EntryFacetBuilder::KEY_SCHEMES.keys.sort
     end

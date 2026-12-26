@@ -15,6 +15,11 @@ module Adapters
   class OraccTest < Minitest::Test
     include AdapterConformance
     include StoreTestDB
+    include RecordCrawlWireLaw
+
+    def wire_law_url = "https://oracc.museum.upenn.edu/rimanum/P405134/html"
+    def wire_law_body = File.binread(File.join(FIXTURES, "html-en", "rimanum", "P405134.html"))
+    def wire_law_get = Nabu::Adapters::Oracc.new(crawl_delay: 0).send(:fragment_body, wire_law_url)
 
     FIXTURES = Nabu::TestSupport.fixtures("oracc")
 

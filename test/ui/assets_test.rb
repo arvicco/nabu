@@ -105,6 +105,45 @@ module UI
       assert_match(/body\.ok \? noteBlock\(body\.note/, screen, "a corpus state is a plain note, not a failure")
     end
 
+    # The sign screen's qualifier: a visible control beside the box with
+    # the tool's own words (every one but the older "sign"), kept in the
+    # address; several answering lenses drawn as sections that open; a
+    # Han reading as a paged list with its tones as links.
+    def test_the_sign_screen_offers_the_qualifiers_and_draws_the_groups
+      js = read("app.js")
+      offered = js[/const SIGN_QUALIFIERS = \[(.*?)\];/m, 1]
+      refute_nil offered
+      (Nabu::Query::SignLookup::QUALIFIERS.keys - ["sign"]).each do |word|
+        assert_includes offered, "\"#{word}\"", "the control offers #{word}"
+      end
+      screen = js[/async function signScreen\(params\) \{.*?\n  \}\n/m]
+      assert_match(/route\("sign", \{ q: q\.value\.trim\(\), as:/, screen, "the qualifier rides the address")
+      assert_match(/args\.as = params\.get\("as"\)/, screen)
+      %w[data.groups group.label group.summary group.answer group.as data.tones data.total data.offset].each do |key|
+        assert_includes js, key
+      end
+      assert_includes js, 'data.kind === "han-reading"'
+      assert_includes read("app.css"), "details.sign-group"
+    end
+
+    # The sign screen draws the Unicode card every other encoded character
+    # gets from the keys the sign tool serves under "unicode" (the command
+    # line's lens), alone or as a group; a name list to choose from,
+    # related signs as links, and the languages of the attestation by name
+    # beside their codes.
+    def test_the_sign_screen_draws_the_unicode_card_from_the_tools_keys
+      js = read("app.js")
+      assert_includes js, "function unicodeCard("
+      assert_includes js, 'data.kind === "unicode"'
+      %w[data.unicode identity script_extensions u.bidi u.related see_also attestation data.matches
+         data.total chart_notes decomposition].each do |key|
+        assert_includes js, key, "the Unicode card reads #{key}"
+      end
+      card = js[/function unicodeCard\(data\) \{.*?\n  \}\n/m]
+      assert_match(/row\.name \? row\.name \+ " \(" \+ row\.code/, card, "a language is named beside its code")
+      assert_match(/route\("sign", \{ q: row\.glyph/, card, "a related sign opens its own card")
+    end
+
     # The concordance screen: a nav entry, its route, the keyword column
     # aligned with each context in its own direction, and the shown lines
     # saved as a file the page builds itself (no request writes anything).
@@ -119,6 +158,39 @@ module UI
       css = read("app.css")
       assert_includes css, ".kwic"
       assert_match(/\.kwic \.left[^}]*text-align: right/, css)
+    end
+
+    # The descent screen: a nav entry, its route, the tree drawn in the
+    # page's own SVG (no library), loans drawn apart from inheritance, a
+    # link to open a node, the plain list beneath, and the Dictionary
+    # screen's link to it.
+    def test_the_descent_screen_is_wired_and_draws_its_own_svg
+      assert_includes read("index.html"), '<a href="#descent" data-screen="descent">Descent</a>'
+      js = read("app.js")
+      assert_includes js, "case \"descent\": return descentScreen(params);"
+      assert_includes js, "api(\"etym\""
+      assert_includes js, "document.createElementNS(DSC_NS"
+      assert_includes js, "\"marker-end\": dscIsLoan(edge)"
+      assert_includes js, "dscRoute(params, { expand: parent.id })"
+      assert_includes js, "The same line, as a list"
+      define = js[/async function defineScreen\(params\) \{.*?\n  \}\n/m]
+      assert_includes define, "route(\"descent\"", "a word looked up in the Dictionary links its descent"
+      css = read("app.css")
+      assert_match(/svg\.dsc \.e\.e-loan[^}]*stroke-dasharray/, css, "a borrowed edge is dashed")
+      assert_match(/\.dsc-fig \{[^}]*overflow-x: auto/, css, "a narrow window scrolls the drawing sideways")
+    end
+
+    # A line whose word could not be located is never drawn: it is listed
+    # apart and counted; the matches the page holds out are counted with
+    # the reason; under a stage the language line names it.
+    def test_the_concordance_screen_draws_only_located_lines_and_names_what_it_leaves_out
+      js = read("app.js")
+      assert_includes js, "concordLines(rows.filter((row) => row.located !== false), params)"
+      assert_match(/function concordUnlocated\(rows\).{0,400}could not be shown in context/m, js)
+      assert_includes js, "if (data.withheld_note) holder.appendChild(noteBlock("
+      assert_includes js, "stage ? [{ language: stage.name, passages: counts.over }]"
+      assert_equal 2, js.scan('stageField(field("lang", "Language", "grc, lat, or lat:med")').size,
+                   "both Language boxes take a stage"
     end
 
     def test_no_font_is_bundled

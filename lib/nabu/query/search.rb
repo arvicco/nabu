@@ -100,6 +100,17 @@ module Nabu
         def initialize(credit: nil, **) = super
       end
 
+      # The hit's document title as a reader's title, or nil: empty, the
+      # passage's own address, or an address the passage's sits under (a
+      # document titled by its urn) is no title.
+      def self.held_title(title, passage_urn)
+        title = title.to_s.strip
+        return nil if title.empty?
+        return nil if title == passage_urn.to_s || passage_urn.to_s.start_with?("#{title}:")
+
+        title
+      end
+
       # FTS5 default relevance rank; lower (more negative) is a better match.
       # (The old SNIPPET_SQL fragment is gone: neither plain search nor proximity
       # draws its highlight from the folded index column any more — both rebuild
@@ -196,6 +207,16 @@ module Nabu
       # census: 106877441, 2026-09-04, live passages (P57 full rebuild; 3.76M at tuning,
       # re-affirmed at 24.4M and 68.4M — exhaustion stays ANNOUNCED, class note)
       INNER_LIMIT_FACTOR = 10
+
+      # Document first (#document_first): a page smaller than this is probed
+      # directly (two extra reads buy nothing on a handful of ids).
+      # const: engine knob, not a corpus claim.
+      DOCUMENT_FIRST_MIN = 200
+      # const: engine knob — documents tested per visible_documents read
+      # (under SQLite's bound-variable ceiling).
+      DOCUMENT_FIRST_SLICE = 5_000
+      DOCUMENT_GRAIN_FILTERS = %i[from to place date_basis script within lect_target facets].freeze
+      PASSAGE_DOCUMENT_INDEX = :passages_id_document_index
 
       # --exact honesty ceiling (P39-r3): the glyph-literal post-filter can
       # reject an unbounded run of fold candidates (a fold-heavy term with
@@ -369,6 +390,7 @@ module Nabu
         raise Nabu::Error, WORD_REFUSAL if word && self.class.word_refusal_for(query)
 
         refuse_pattern!(query)
+        lang, lect = stage_language(lang, lect)
 
         variants = query_variants(query, lang: lang, source: source, sources: sources)
         return [] if variants.first.strip.empty? # generic form first; extras never add characters
@@ -433,6 +455,7 @@ module Nabu
                 date_basis: nil, scan_page: SCAN_MODE_PAGE, cap: nil)
         reset_notes
         refuse_pattern!(query)
+        lang, lect = stage_language(lang, lect)
         variants = query_variants(query, lang: lang, source: source, sources: sources)
         return 0 if variants.first.strip.empty?
 
@@ -443,10 +466,68 @@ module Nabu
         index_match = index_match_filter(filters)
         filters = catalog_side_filters(filters)
         cjk = cjk_lane_expression(variants)
-        return fts_count(variants, index_match, cap: cap) unless cjk || filters_active?(filters)
+        unless cjk || filters_active?(filters)
+          return copies_checked_count(variants, index_match, cap: cap, scan_page: scan_page)
+        end
+
+        if @language_stage && !cjk
+          return staged_count(variants, filters, scan_page: scan_page, index_match: index_match)
+        end
 
         counted_walk(walk_lanes(variants, cjk), filters, scan_page: scan_page, index_match: index_match)
       end
+
+      # nil, or the line a #count leaves when its total holds copies the
+      # hit list shows once (COPY_CHECK_CEILING note). Reset every run.
+      attr_reader :copies_note
+
+      # true when the last #count is a floor: a stage count past
+      # STAGE_COUNT_CEILING (#count_note says what was checked). Reset
+      # every run.
+      attr_reader :count_bounded, :count_note
+
+      # The matches a count under a stage in the language filter checks
+      # through the catalog, in corpus order, before it stops and reports
+      # a floor (the stage is a document-grain filter the index cannot
+      # answer; the language's sources mostly hold several stages, so a
+      # split by source does not spare the walk). Measured 2026-12-26 on
+      # the live library: deus under lat:med walked its 590,142 Latin
+      # matches in 29 s, about 50 µs a match; 60,000 keep the count near
+      # 3 s.
+      # const: engine knob — the reader budget of a staged count
+      STAGE_COUNT_CEILING = 60_000
+
+      # #count under a stage: every match counted when the language's
+      # matches number STAGE_COUNT_CEILING or fewer, else the first
+      # STAGE_COUNT_CEILING in corpus order checked and the count marked
+      # a floor, with a plain note.
+      def staged_count(variants, filters, scan_page:, index_match:)
+        matches = fts_count(variants, index_match)
+        lanes = walk_lanes(variants, nil)
+        return counted_walk(lanes, filters, scan_page: scan_page, index_match: index_match) if
+          matches <= STAGE_COUNT_CEILING
+
+        floor = counted_walk(lanes, filters, scan_page: scan_page, index_match: index_match,
+                                             ceiling: STAGE_COUNT_CEILING)
+        @count_bounded = true
+        @count_note = "the count is a floor: the stage is checked passage by passage, and the first " \
+                      "#{STAGE_COUNT_CEILING} of the language's #{matches} matches were checked — narrow " \
+                      "by date or source for an exact count"
+        floor
+      end
+
+      # The matches in sources holding several editions of one work
+      # (CatalogJoin#edition_copy_sources) a #count checks one by one
+      # through the catalog, so a retired or lower edition's copy of a
+      # citation is not counted beside the edition the hit list shows.
+      # Past it the index count stands and #copies_note says how many of
+      # its matches lie in such sources.
+      # const: engine knob — the catalog check of one match is a primary-key
+      # probe with the two copy rules (measured 2026-12-26 on the live
+      # catalog: arma's matches in those sources checked in about 1.1 s,
+      # the count 105,953 → 105,240; et and καί, past the ceiling, keep
+      # the index count with the note at no extra cost)
+      COPY_CHECK_CEILING = 20_000
 
       # Whether #count of +query+ under index-side filters only (--lang,
       # --source, --axis) is the one FTS count — false when the query takes
@@ -515,6 +596,8 @@ module Nabu
         @rank_note = nil
         @meter_note = nil
         @place_note = nil
+        @language_stage = nil
+        lang, lect = stage_language(lang, lect)
         posted = loans && loans_posted?(source)
         dataset = visible_passages(lang: lang, license: license, from: from, to: to,
                                    place: place_resolution(place),
@@ -592,6 +675,7 @@ module Nabu
                    scan_page: SCAN_MODE_PAGE, scan_ceiling: nil, snippets: true)
         reset_notes
         refuse_pattern!(query)
+        lang, lect = stage_language(lang, lect)
         @rank_note = SCAN_MODE_NOTE
         variants = query_variants(query, lang: lang, source: source, sources: sources)
         return [] if variants.first.strip.empty?
@@ -629,6 +713,7 @@ module Nabu
                    facets: nil, source: nil, sources: nil, loans: nil, lect: nil, script: nil,
                    date_basis: nil, ubiquity_threshold: self.class.ubiquity_threshold)
         reset_notes
+        lang, lect = stage_language(lang, lect)
         variants = values.flat_map { |value| Nabu::Normalize.query_forms(value.to_s) }
                          .reject { |form| form.strip.empty? }.uniq
         return [] if variants.empty?
@@ -733,6 +818,10 @@ module Nabu
         @word_grain = nil
         @place_note = nil
         @folded_run = nil
+        @language_stage = nil
+        @copies_note = nil
+        @count_bounded = nil
+        @count_note = nil
       end
 
       # A suffix/infix/single-character pattern the word index cannot answer
@@ -1076,7 +1165,7 @@ module Nabu
       end
 
       def filters_active?(filters)
-        %i[lang license from to place source loans meter meter_pattern lect_pairs
+        %i[lang license from to place source loans meter meter_pattern lect_pairs lect_target
            script within date_basis].any? { |key| filters[key] } ||
           (filters[:facets] || {}).any? || Array(filters[:sources]).any?
       end
@@ -1201,7 +1290,9 @@ module Nabu
       def collect_scan_survivors(hits, filters, into:, limit:, seen:)
         return if hits.empty?
 
-        ordered_ids = hits.map { |row| row.fetch(:passage_id) }
+        ordered_ids = document_first(hits.map { |row| row.fetch(:passage_id) }, filters)
+        return if ordered_ids.empty?
+
         rows = catalog_rows(ordered_ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
         ordered_ids.each do |id|
           row = rows[id] or next
@@ -1213,27 +1304,87 @@ module Nabu
 
       # The --count walk: every posting of every lane, each page counted
       # through the catalog filters (ids deduped across lanes).
-      def counted_walk(lanes, filters, scan_page:, index_match:)
+      # +ceiling+: stop after that many postings read (nil = every one).
+      def counted_walk(lanes, filters, scan_page:, index_match:, ceiling: nil)
         seen = {}
+        read = 0
         lanes.sum do |lane|
           total = 0
           after = 0
           loop do
-            hits = lane_posting_page(lane, after_rowid: after, page_size: scan_page, index_match: index_match)
+            break if ceiling && read >= ceiling
+
+            page = ceiling ? [scan_page, ceiling - read].min : scan_page
+            hits = lane_posting_page(lane, after_rowid: after, page_size: page, index_match: index_match)
             break if hits.empty?
 
+            read += hits.size
             ids = hits.map { |hit| hit.fetch(:passage_id) }.reject { |id| seen[id] }
             ids.each { |id| seen[id] = true } if lanes.size > 1
             total += catalog_count(ids, filters) unless ids.empty?
             after = hits.last.fetch(:scan_rowid)
-            break if hits.size < scan_page
+            break if hits.size < page
           end
           total
         end
       end
 
       def catalog_count(passage_ids, filters)
+        passage_ids = document_first(passage_ids, filters)
+        return 0 if passage_ids.empty?
+
         id_probe(passage_ids, **filters).count
+      end
+
+      # == Document first (the walk and the count)
+      #
+      # The full probe (#id_probe) evaluates the document-grain filters —
+      # the date window, place, script, radius, kind and document facets,
+      # the lect target — once per PASSAGE, as correlated subqueries, and
+      # reads every candidate's wide row: measured live, 10,000 papyrus
+      # postings under a place and a century cost about 1 s warm, of which
+      # reading their (id, document) pairs is 0.05 s. So under such a
+      # filter a page of +passage_ids+ is first narrowed to the passages
+      # whose DOCUMENT passes: each candidate's document read from the
+      # passage-id index (migration 070; the table where an older catalog
+      # lacks it), each distinct document tested once through
+      # CatalogJoin#visible_documents — which only ever drops documents the
+      # full filter drops too — and the survivors keep their order. The
+      # full probe then runs over the survivors alone, so every answer is
+      # the one it was. Pages below DOCUMENT_FIRST_MIN ids, and filters
+      # with no document-grain part, go straight to the probe.
+      def document_first(passage_ids, filters)
+        return passage_ids if passage_ids.size < DOCUMENT_FIRST_MIN
+        return passage_ids if DOCUMENT_GRAIN_FILTERS.none? { |key| present_filter?(filters[key]) }
+
+        documents = passage_documents(passage_ids)
+        passing = Set.new
+        documents.values.uniq.each_slice(DOCUMENT_FIRST_SLICE) do |slice|
+          passing.merge(visible_documents(**filters).where(Sequel[:documents][:id] => slice)
+                                                   .select_map(Sequel[:documents][:id]))
+        end
+        passage_ids.select { |id| (document = documents[id]) && passing.include?(document) }
+      end
+
+      def present_filter?(value)
+        value.respond_to?(:empty?) ? !value.empty? : !value.nil?
+      end
+
+      # { passage id => document id } — from the passage-id index when the
+      # catalog carries it, so no wide row is read.
+      def passage_documents(passage_ids)
+        source = if passage_document_index?
+                   @catalog.from(Sequel.lit("passages INDEXED BY #{PASSAGE_DOCUMENT_INDEX}"))
+                 else
+                   @catalog[:passages]
+                 end
+        source.where(id: passage_ids).select_hash(:id, :document_id)
+      end
+
+      def passage_document_index?
+        return @passage_document_index unless @passage_document_index.nil?
+
+        @passage_document_index = @catalog.indexes(:passages).key?(PASSAGE_DOCUMENT_INDEX)
       end
 
       # Every catalog read of text search (the window, the filtered walk,
@@ -1261,6 +1412,30 @@ module Nabu
         raise unless e.message.match?(/fts5|unterminated string|no such column/)
 
         count_match(match_expression(variants.map { |variant| literal_expression(variant) }), index_match, cap: cap)
+      end
+
+      # The filter-free count (#count): the one FTS count, less the copies
+      # the visible set leaves out (COPY_CHECK_CEILING). A priced count
+      # (+cap+) and an index without the source column keep the plain
+      # count.
+      def copies_checked_count(variants, index_match, cap:, scan_page:)
+        total = fts_count(variants, index_match, cap: cap)
+        return total if cap || total.zero? || !index_source_column?
+
+        slugs = edition_copy_sources
+        return total if slugs.empty?
+
+        scoped = [index_match, source_column_filter(slugs)].compact.join(" AND ")
+        held = fts_count(variants, scoped)
+        return total if held.zero?
+
+        if held > COPY_CHECK_CEILING
+          @copies_note = "#{held} of these matches lie in sources that hold more than one edition of a " \
+                         "work; the list shows each citation once, so it may show fewer"
+          return total
+        end
+        visible = counted_walk(walk_lanes(variants, nil), { license: nil }, scan_page: scan_page, index_match: scoped)
+        total - held + visible
       end
 
       def count_match(match, index_match, cap: nil)
@@ -1541,7 +1716,8 @@ module Nabu
 
       def stored_snippet(row, query, exact:, word:)
         Nabu::Query::StoredSnippet.build(text: row.fetch(:text), language: row.fetch(:language),
-                                         terms: word_terms(query, exact: exact), exact: exact, word: word)
+                                         terms: word_terms(query, exact: exact), exact: exact, word: word,
+                                         preferred: exact ? [] : phrase_terms(query))
       end
 
       # -- the Tibetan word-grain post-filter (P54-4) -------------------------
@@ -1642,6 +1818,14 @@ module Nabu
           stem = token.sub(/\*\z/, "")
           stem.empty? ? nil : stem
         end
+      end
+
+      # The query's quoted phrases, each whole — located before the loose
+      # words in a snippet. Split into its words, the earliest word won, and
+      # a one-letter word was found inside another word ("T[a]thāgata" for
+      # "conjured up a miraculous city").
+      def phrase_terms(query)
+        query.to_s.scan(/"([^"]+)"/).flatten.map { |phrase| phrase.strip.sub(/\*\z/, "") }.reject(&:empty?)
       end
     end
   end

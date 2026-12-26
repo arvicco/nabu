@@ -155,6 +155,29 @@ class ContentHashTest < Minitest::Test
                  Nabu::Store::ContentHash.dictionary_entry(entry(annotations: { "crossrefs" => ["богъ"] }))
   end
 
+  # The sense tree is content (a reparse that reads it re-mints the entry,
+  # which is what lands its sense rows), appended ONLY when present, and a
+  # citation's sense joins its encoding only when set — every pin above
+  # holds byte for byte.
+  def sense(label = "I")
+    Nabu::DictionarySense.new(label: label, path: label, level: 1, gloss: "god")
+  end
+
+  def test_senses_are_content_and_absent_senses_change_nothing
+    plain = Nabu::Store::ContentHash.dictionary_entry(entry)
+    assert_equal plain, Nabu::Store::ContentHash.dictionary_entry(entry(senses: []))
+    with = Nabu::Store::ContentHash.dictionary_entry(entry(senses: [sense]))
+    refute_equal plain, with
+    refute_equal with, Nabu::Store::ContentHash.dictionary_entry(entry(senses: [sense("II")]))
+    placed = entry(senses: [sense], citations: [citation.with(sense: 0)])
+    refute_equal with, Nabu::Store::ContentHash.dictionary_entry(placed)
+  end
+
+  def test_senses_never_collide_with_an_annotation_encoding
+    refute_equal Nabu::Store::ContentHash.dictionary_entry(entry(senses: [sense])),
+                 Nabu::Store::ContentHash.dictionary_entry(entry(annotations: { "senses" => ["I"] }))
+  end
+
   def annotated_passage
     Nabu::Passage.new(urn: "urn:nabu:test:a:1", language: "grc", text: "μῆνιν ἄειδε",
                       annotations: { "upos" => "NOUN", "feats" => { "Number" => "Sing", "Case" => "Acc" } },

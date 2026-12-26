@@ -61,6 +61,21 @@ module Query
       assert(result.provenance.all?(Nabu::Query::Show::ProvenanceEvent))
     end
 
+    # A translation's passage names its translator (the document's
+    # "translator"), so two English editions of one work read apart.
+    def test_a_translation_passage_names_its_translator
+      document = Nabu::Document.new(urn: "urn:d:murray", language: "eng", title: "Iliad",
+                                    metadata: { "translator" => "Augustus Taber Murray" },
+                                    canonical_path: "/canonical/src/murray.txt")
+      document << Nabu::Passage.new(urn: "urn:d:murray:1.1", language: "eng", text: "The wrath sing, goddess",
+                                    sequence: 0)
+      @loader.load([document], full: false)
+      load_document("1", [%w[1 μῆνιν]])
+
+      assert_equal "Augustus Taber Murray", show("urn:d:murray:1.1").translator
+      assert_nil show("urn:d:1:1").translator
+    end
+
     # H9 (P35-6): a corrupt annotations_json row must not silently drop the
     # annotation lane — the parse failure is MARKED so renderers can say so
     # (skip-with-note over silent skip; the passage text itself still serves).

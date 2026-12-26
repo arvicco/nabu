@@ -321,6 +321,10 @@ module Nabu
       PINYIN_INPUT = /\A\p{Latin}+[1-5]?\z/
       KANA_INPUT = /\A[\p{Hiragana}\p{Katakana}ー]+\z/
 
+      # The pinyin vowels with their tone marks (ü under u and v as well).
+      TONED_VOWELS = { "a" => %w[ā á ǎ à], "e" => %w[ē é ě è], "i" => %w[ī í ǐ ì], "o" => %w[ō ó ǒ ò],
+                       "u" => %w[ū ú ǔ ù ü ǖ ǘ ǚ ǜ], "v" => %w[ü ǖ ǘ ǚ ǜ] }.freeze
+
       # A reading → every Han character carrying it: pinyin against unihan
       # kMandarin (toned input matches exactly; toneless/tone-digit input
       # matches with tones folded), kana against kanjidic2 on/kun (katakana
@@ -404,7 +408,8 @@ module Nabu
       def pinyin_matches(input)
         toned = input.match?(/[^\x00-\x7F]/)
         target = fold_pinyin(input)
-        matches = dictionary_rows("unihan", "%kMandarin: %").flat_map do |headword, body|
+        rows = dictionary_rows_any("unihan", pinyin_spellings(toned ? input : target).map { |form| "%#{form}%" })
+        matches = rows.flat_map do |headword, body|
           line = body[/^kMandarin: (.+)$/, 1] or next []
           line.split(/\s+/).filter_map do |value|
             hit = toned ? value == input : fold_pinyin(value) == target
@@ -412,6 +417,23 @@ module Nabu
           end
         end
         matches.uniq.sort_by { |match| match.glyph.each_char.first.ord }
+      end
+
+      # The spellings a pinyin syllable can take on the shelf: as given
+      # when toned, else bare and with each tone mark on each vowel (ü for u
+      # too) — the SQL narrows the Unihan rows to those carrying one of
+      # them before each kMandarin value is compared, so a reading lookup
+      # parses a few hundred rows, not every row with a Mandarin reading.
+      def pinyin_spellings(syllable)
+        return [syllable] if syllable.match?(/[^\x00-\x7F]/) || !syllable.match?(/\A[a-z]+\z/)
+
+        forms = [syllable]
+        syllable.each_char.with_index do |char, index|
+          TONED_VOWELS.fetch(char, []).each do |marked|
+            forms << Nabu::Normalize.nfc(syllable[0, index] + marked + syllable[(index + 1)..])
+          end
+        end
+        forms.uniq
       end
 
       def fold_pinyin(value)
@@ -472,6 +494,20 @@ module Nabu
         rows = rows.where(Sequel.like(Sequel[:dictionary_entries][:body], like)) if like
         rows.order(Sequel[:dictionary_entries][:id])
             .select_map([Sequel[:dictionary_entries][:headword], Sequel[:dictionary_entries][:body]])
+      end
+
+      # dictionary_rows narrowed to bodies matching ANY of the LIKE patterns.
+      def dictionary_rows_any(slug, patterns)
+        column = Sequel[:dictionary_entries][:body]
+        condition = patterns.map { |pattern| Sequel.like(column, pattern) }.reduce { |acc, like| acc | like }
+        @catalog[:dictionary_entries]
+          .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
+          .where(Sequel[:dictionaries][:slug] => slug)
+          .where(Sequel[:dictionary_entries][:withdrawn] => false)
+          .where(Sequel.like(column, "%kMandarin: %"))
+          .where(condition)
+          .order(Sequel[:dictionary_entries][:id])
+          .select_map([Sequel[:dictionary_entries][:headword], column])
       end
 
       def codepoint(glyph) = format("U+%04X", glyph.each_char.first.ord)

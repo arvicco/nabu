@@ -71,7 +71,7 @@ const source = fs.readFileSync(appPath, "utf8");
 const tail = /\}\)\(\);\s*$/;
 if (!tail.test(source)) throw new Error("app.js no longer ends with its closing })();");
 const exposed = "globalThis.nabuCards = { labelStrip, searchHit, passageView, documentView, parallelView, " +
-  "entryCard, overviewRow, otherCopies };\n})();\n";
+  "entryCard, overviewRow, otherCopies, defineGroups };\n})();\n";
 (0, eval)(source.replace(tail, exposed));
 
 const cards = globalThis.nabuCards;
@@ -86,7 +86,7 @@ function report(name, node) {
                     fill: n.style.props["--lab-fill"] || null });
     }
   });
-  return { card: name, labels: labels };
+  return { card: name, labels: labels, text: node.textContent };
 }
 
 const out = [];
@@ -97,6 +97,13 @@ out.push(report("translation view", cards.parallelView(answers.parallel)));
 answers.works.forEach((work, i) => out.push(report("also held " + i, cards.otherCopies(work))));
 answers.entries.forEach((entry, i) => out.push(report("entry " + i, cards.entryCard(entry))));
 answers.overview.forEach((row, i) => out.push(report("overview row " + i, cards.overviewRow(row))));
+if (answers.define) {
+  const grouped = cards.defineGroups(answers.define, "kalb-");
+  grouped.each((n) => {
+    if (n.classes().includes("dlang")) out.push(report("grouped language " + out.length, n));
+  });
+  out.push(report("grouped overview", grouped));
+}
 out.push(report("strip of a bare record", cards.labelStrip({ language: "xyz", license_class: "open" })));
 // The colour key: branch before family; an isolate takes the neutral fill.
 const branchRecords = {

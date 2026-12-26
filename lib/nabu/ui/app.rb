@@ -23,7 +23,8 @@ module Nabu
     # - GET / (and /index.html), /app.css, /app.js — the files of PUBLIC_DIR
     #   by exact name; any other path is 404, and no path is ever joined onto
     #   the folder, so nothing outside it can be named.
-    # - POST /api/search, /api/show, /api/define, /api/char, /api/concord — a JSON object
+    # - POST /api/search, /api/show, /api/define, /api/char, /api/concord,
+    #   /api/etym — a JSON object
     #   of arguments → the tool's answer, wrapped (#envelope). Only the
     #   arguments in ENDPOINTS pass; anything else is a 400 naming it, so
     #   `include_restricted` can never travel from a browser.
@@ -63,8 +64,9 @@ module Nabu
         "search" => ["nabu_search", %w[query lemma lang source from to century limit]],
         "show" => ["nabu_show", %w[urn parallel parallel_lang max_passages context]],
         "define" => ["nabu_define", %w[lemma lang limit]],
-        "char" => ["nabu_char", %w[query]],
-        "concord" => ["nabu_concord", %w[query lemma lang source from to century sort limit offset]]
+        "char" => ["nabu_char", %w[query as limit offset tone]],
+        "concord" => ["nabu_concord", %w[query lemma lang source from to century sort limit offset]],
+        "etym" => ["nabu_etym", %w[lemma lang limit expand entry]]
       }.freeze
 
       SECURITY_HEADERS = {

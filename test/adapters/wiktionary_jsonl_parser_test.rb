@@ -24,6 +24,18 @@ class WiktionaryJsonlParserTest < Minitest::Test
     assert(entries.all?(Nabu::DictionaryEntry))
   end
 
+  # --- the headword romanization (the lookup key in Latin letters) ----------
+
+  def test_the_headword_romanization_rides_as_an_annotation
+    assert_equal({ "romanization" => ["bogŭ"] }, entry("богъ:noun").annotations)
+  end
+
+  # ан҃г's only romanization-tagged form carries a second tag (the
+  # extractor's error-unknown-tag): not the headword's own, never read.
+  def test_a_form_tagged_beside_romanization_is_not_a_headword_key
+    assert_empty entry("ан҃г:noun").annotations
+  end
+
   # --- entry ids: word:pos[:ety][:n] -----------------------------------------
 
   def test_entry_ids_compose_word_pos_and_etymology_number

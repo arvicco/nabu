@@ -33,7 +33,7 @@ port is the same.
 
 ## The screens
 
-The bar at the top of the page names five screens. Each screen's address
+The bar at the top of the page names six screens. Each screen's address
 changes as you use it (the part after `#`), so a search or a passage can
 be bookmarked or sent to someone who runs Nabu too.
 
@@ -52,27 +52,121 @@ One passage with the lines around it (*Earlier lines* and *Later lines*
 fetch more), with everything the library knows about it on the right: what
 it is, when it was written, its language, where it came from (with a link
 to the document upstream where the library has one), its licence, and a
-ready citation with a **Copy citation** button. *Translation beside it*
-sets a held translation line by line beside the text; *Writing* switches
+ready citation with a **Copy citation** button. The button below the
+text says what it will set beside it, in the language's name: *English
+translation beside it* on an original, *Classical Tibetan original beside
+it* on 84000's English, *Oscan original beside it* on an ItAnt
+translation; a work held in further languages adds one button for each.
+It never offers the passage's own language. What is shown is the
+passage's own counterpart: a translation that marks the original's pages
+(84000's English marks the Degé folios) is shown beside the folio or
+folios it falls in, and the grain is named under the pair ("folio 72b",
+"paragraphs 7.137–7.141" from the Tibetan side). Where two texts are
+paired only as whole works, the page says that the exact counterpart is
+not marked and opens the other side at the same proportion of the way
+through, marked approximate (a dashed rule beside it). A parallel that
+another source states is offered under its own word — *Classical Tibetan
+parallel beside it* on the Pāli of SN 56.11, whose parallel in Toh 337
+SuttaCentral states — after the passage's translations and editions; the
+page says it is a parallel, not a translation of the text, and who states
+it, and shows the other text at the place the statement gives (folio
+lines 275a.6–277a.4, named under the pair) or whole, said so, where it
+gives none; it never pairs a sentence with a sentence. Where several
+parallels are stated in one language, the one with a stated place is
+shown and the others are named in the note. A language the
+pairing cannot serve is answered in words naming the language that can;
+*Writing* switches
 to vertical writing for scripts written that way; *The whole document*
 opens all of it. Any passage address (a URN) can be pasted into the box.
 
 ### Dictionary
 
-A word looked up in every dictionary the library holds: a short table of
-the dictionaries that have it, with their glosses, then the entries in
-full. Every citation in an entry that points at a passage the library
-holds is a link into Read. A language code in the second box (optional)
-keeps one language.
+A word looked up in every dictionary the library holds, grouped. The
+count line says, in words, how many entries and dictionaries matched,
+your word's languages, and the similar words. Then:
+
+- **Your word** — the headwords spelled as typed, case and marks aside.
+- **Similar words** — each headword a lookup rule also reached, named,
+  with the rule: the Sanskrit form table (the annotated texts read
+  *arhat* as a form of *arha*, *arhant* and *arh*), the Sanskrit
+  stem/nominative rule, the Tibetan verb table, the Latin spelling
+  variants. There is no prefix or truncation matching.
+- Inside each word, its **languages**, labelled and coloured like the
+  label strip: the language the rule reads first, then the same letters
+  in other languages, marked "same letters in another language"; one
+  family's languages and a language's stages stand together.
+- Inside a language, its **senses**: glosses equal or contained in one
+  another (case, marks, punctuation and remarks in parentheses aside)
+  are one row listing the dictionaries that give it; a sense bank's
+  division (the Digital Corpus of Sanskrit's senses) leads. Every row
+  names the headword it matched in its own script, with the Latin
+  spelling the shelf files it under where the headword has none. An
+  entry with no short gloss shows its opening words, marked "from the
+  entry". Four senses show; "Show more" opens the rest.
+- **Read the entries** opens the language's entries in full; every
+  citation that points at a passage the library holds is a link into
+  Read.
+- **Passages in the library, sense by sense** — on an entry whose
+  dictionary numbers its senses (LSJ, Lewis & Short): each numbered
+  sense that holds a passage, and each sense above one, in the
+  dictionary's order and indented by depth, with its numeral, its
+  opening words and its own passages as links into Read (λόγος
+  "computation, reckoning" with Herodotus 3.142; "talk" with Iliad
+  15.393). Five passages show under a sense, the rest counted. **Only this language** narrows the lookup to that language, as
+  the language box (optional) does.
 
 ### Signs
 
 The card of one sign: a cuneiform sign, an Egyptian hieroglyph or a Han
 character, typed as the sign itself, by its name or reading (`AN`), or by
 a catalogue code (`S34`, `MZL10`). The card prints the code point and the
-catalogue codes beside the glyph. Something that is not a sign gets a
-plain answer saying so; a mistyped sign name gets the nearest names, each
-a link.
+catalogue codes beside the glyph.
+
+Every other character Unicode encodes gets its Unicode card, drawn from
+the Unicode Character Database: the Unicode name, the category in words
+(letter, mark, number with its value…), the script and any other scripts
+that use the character, the block, the Unicode version that encoded it,
+formal aliases, the decomposition, the code charts' own aliases, notes
+and cross-references, the direction where the character is written right
+to left, the related signs (case pairs and the same letter's other
+encoded forms: Georgian ა, Ა, Ⴀ and ⴀ), and the number of passages in the
+library that carry it, by language, with a link into Search. Besides the
+glyph, the card is reached by a code point (`U+10900`) or by a Unicode
+name, whole or by one of its words (`PHOENICIAN LETTER ALF`, `fehu`); a
+word several signs share lists them to choose from (the choice "Unicode
+code point or name"; with "Any" a word of a name is tried only when
+nothing else answers, so `AN` stays the cuneiform sign).
+
+Something that is not a sign gets a plain answer saying so; a mistyped
+sign name or Unicode name gets the nearest names, each a link.
+
+An input can mean more than one thing: `qi` is a value of the cuneiform
+sign KIN and the Mandarin reading of 七, 氣, 其 and hundreds of other
+characters. The choice beside the box says what the input is read
+as:
+
+| Choice | Reads the input as |
+|---|---|
+| Any (the default) | every reading below that has an answer |
+| Cuneiform value | a value of a cuneiform sign (`qi`, `szesz`, `idx`) |
+| Sign name or list number | a cuneiform sign name or sign-list number (`KIN`, `MZL815`, `852`) |
+| Hieroglyph (Gardiner code) | an Egyptian hieroglyph or its code (`G5`) |
+| Han character | one Han character (`水`) |
+| Han reading | Mandarin pinyin with or without the tone (`qi`, `qì`, `qi4`), or a Japanese on or kun reading (`タイ`, `ひと`, `TAI`, `hito`) |
+| Identity | the glyph itself: its code point and Unicode name |
+| Unicode code point or name | a code point (`U+10900`) or a Unicode name, whole or by its words (`PHOENICIAN LETTER ALF`, `fehu`) |
+
+With "Any", each reading that answers is a section of its own, headed
+by what it found and how many ("cuneiform value: KIN", "Han reading:
+… Han characters read qi"); the first is open, the others open on a
+click, and each offers to show only itself. A Han reading lists its
+characters a page at a time, the characters the library's texts carry
+most first; when the reading is pinyin, each tone held is a link that
+keeps that tone only (5 is the neutral tone). The Han card shows more
+readings — Cantonese, Korean, Vietnamese, Middle and Old Chinese — but
+the box cannot yet be asked by those. The choice, the tone and the page
+are kept in the address, so any answer can be bookmarked or linked. The
+command line takes the same words (`nabu char qi --as han-reading`).
 
 ### Concordance
 
@@ -87,6 +181,27 @@ lines can be saved as a file (tab-separated, with each line's address,
 language, date, source and licence). Each keyword opens its passage in
 Read.
 
+The **Language** box, on this screen and on Search, takes a language code
+(`lat`, `grc`) or a language with its stage (`lat:med` Medieval Latin,
+`grc:koi` Koine Greek, `zho/lit` Literary Chinese). With a stage, the
+lines are that language's passages in texts of that stage (or a narrower
+one under it) — the same rule as the command line's lect filter — and
+the count line names the stage ("Language: Medieval Latin 128"). A stage
+the language registry does not hold is refused, the stages it holds
+named. The other screens read the language alone and refuse a stage
+with a sentence rather than drop it.
+
+The keyword is found from the same terms the match used: `concremavit`,
+`'concremavit'`, `"concremavit"`, `«concremavit»` give the same lines.
+A match whose word cannot be found in its line as written is never drawn
+as a line: it is listed under the lines ("1 match whose word could not
+be shown in context") with a link to read it whole.
+
+The page leaves out texts whose licence keeps them to private research
+or forbids passing them on; when the concordance leaves matches out for
+that reason it says how many, so its count can be told from the command
+line's (which shows them on this machine).
+
 Every card on these screens, and every concordance line, carries a
 strip of labels: the text's language or language stage named in words
 ("Classical Latin", "Old Babylonian Akkadian"), coloured by its branch
@@ -96,6 +211,97 @@ mixed results sorts by eye. Then come its date, kind of text, place and
 licence, each where the library knows it. A dashed outline marks a
 language stage assigned with less than full certainty; the colour is
 never the only sign, since every label has its words.
+
+### Descent
+
+A word's line of descent, drawn as a tree. Type a word and, if you know
+it, its language (`lat` for Latin, `ang` for Old English, `en` for
+English); a word looked up on the Dictionary screen has a *Descent* link
+to the same drawing. The reconstructed root stands at the top, and the
+line runs down the left to the word you asked, one step per row:
+Proto-Indo-European \*ph₂tḗr, Proto-Germanic \*fadēr, Proto-West Germanic
+\*fader, Old English fæder, Middle English fader, English father.
+
+- **Every step is stated by a dictionary.** Each edge is drawn only
+  where a dictionary the library holds states it, and it names that
+  dictionary and its licence (hover the edge, or read the list below the
+  drawing). A step no dictionary states is not drawn.
+- **Inherited and borrowed look different.** An inherited step is a
+  solid line; a borrowing is a dashed line with an arrow from the giving
+  word to the borrowing one (Latin vinum ⇢ Proto-Germanic \*wīną, on the
+  way to English wine); a derived step is dotted; a step whose kind the
+  dictionary does not state is a thin grey line; cognates, which share an
+  ancestor without coming one from the other, are dotted grey with no
+  arrow.
+- **Reconstructed forms** are starred and sit in dashed boxes.
+- **Dates** in the strip on the left are the dates of each LANGUAGE in
+  the library's language registry (Old English 450–1100 CE), never the
+  date of the word itself. A reconstructed language has none.
+- **The related words** listed under each step of the line are drawn
+  beside it on the row below, the most attested first, five at a time;
+  *+N more* opens the rest of that step, and *fewer* closes it again.
+  The count at the top says how many words the same dictionaries name
+  that are not drawn.
+- **Links.** A word opens its entries on the Dictionary screen; the
+  passage count on a word (gold-standard lemmas; `~` marks automatic
+  lemmatization only) opens those passages in the Concordance. A **D**
+  marks a word some dictionary holds as an entry.
+- **Other entries.** When a word belongs to several unrelated lines (an
+  English spelling that is also a Buginese word), the lines that do not
+  join the drawn one are listed below it, each with *Draw from this
+  entry*.
+
+Below the drawing, *The same line, as a list* gives every drawn word in
+order with its language, dates, the relation and the dictionary that
+states it, for screen readers and for print. A narrow window scrolls the
+drawing sideways rather than squeezing it.
+
+## From the page to the command line
+
+Every screen shows, under its form and as soon as an answer is drawn, a
+box headed *The same from the command line*: the `nabu` command that
+gives the same answer in a terminal, in a fixed-width face, with a
+**Copy** button (it says *Copied.*, or selects the command when the
+browser refuses the clipboard) and a *How to run this* link to the
+[Quickstart](https://arvicco.github.io/nabu/quickstart/). The pages are
+meant as a way in: what the reader does with the mouse, the box shows as
+a command to type next time.
+
+- **Every field is an option.** The words typed are the command's
+  argument; each box or choice of the form is its option (`--lang`,
+  `--source`, `--sort`, `--as` …), and so is the number of results the
+  page asks for (`--limit 20` on Search, `--limit 10` on the Dictionary).
+  A setting the page leaves to the program is written only where the
+  command's own default differs: the Concordance draws 40 characters of
+  context either side, as the command does, so no `--width` appears.
+- **Quoted as a shell needs it.** A phrase in double quotes goes inside
+  single quotes (`nabu search '"arma virumque"' --limit 20`); a word with
+  an apostrophe goes in double quotes (`nabu search "Rome's"`); Greek,
+  Hebrew, cuneiform and Han characters stand as typed; a year before the
+  common era is joined to its option (`--from=-300`).
+- **It follows the page.** *Later lines* in the Concordance, another
+  order, another reading of a sign, a narrower tone, or the translation
+  opened beside a passage (`nabu show … --parallel`, which picks the same
+  counterpart; a language chosen on the page is named after it) each replace the line with the command for what is
+  now shown.
+- **Built by the program, never by the page.** The command comes with
+  the answer from the same tool that answered, written from the request
+  it ran, so it cannot drift from what was shown; an AI assistant
+  connected to the library receives the same command with each answer.
+  The suite runs every such command through the real command table
+  against a test library and checks it gives the same texts in the same
+  order.
+
+**What the command line cannot do yet.** Where the page does something
+no option of the command does, the box says so in a sentence under the
+command, and the command shown is the nearest that gives the same texts:
+
+| On the page | At the command line |
+|---|---|
+| A Concordance page after the first | prints the lines from the first |
+| A document or translation cut short | prints every line |
+| A page of a long Han reading list | lists every character at once |
+| A Descent node opened (*+N more*) or *Draw from this entry* | prints the line of descent as text, from every entry that names the word |
 
 ## Stop it
 
@@ -162,8 +368,8 @@ read every open text. Restricted texts stay withheld either way.
 The pages ask the same read-only tools an AI assistant uses when it is
 connected to your library, inside the same program, so the pages and an
 assistant give the same answer to the same question. The command line
-prints the same facts too: `bin/nabu search`, `show`, `define`, `char` and
-`concord` are the commands behind the five screens.
+prints the same facts too: `bin/nabu search`, `show`, `define`, `char`,
+`concord` and `etym` are the commands behind the six screens.
 
 If you sync or rebuild the library while the server runs, the pages say
 so in a line at the top: the answers come from the new state, and a

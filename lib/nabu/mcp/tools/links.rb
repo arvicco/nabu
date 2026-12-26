@@ -85,12 +85,16 @@ module Nabu
       # reference envelope): the counterpart's source slug, null when the
       # counterpart no longer resolves in the catalog. mined_at (additive,
       # present ONLY on a mined layer's edge — the heavy class, local/
-      # mined-links.sqlite3): the date its layer was mined.
+      # mined-links.sqlite3): the date its layer was mined. via + relation
+      # (additive, present ONLY on an edge read through a declared id
+      # mapping, Nabu::LinkAliases): the journal's own urn of the
+      # counterpart, and "same" or "within".
       def link_edge_payload(edge, sources = {})
         payload = { direction: edge.direction, urn: edge.urn, document: edge.title,
                     language: edge.language, license_class: edge.license_class,
                     source: sources[edge.urn], score: edge.score, detail: edge.detail }
-        edge.mined_at ? payload.merge(mined_at: edge.mined_at.to_s) : payload
+        payload = payload.merge(mined_at: edge.mined_at.to_s) if edge.mined_at
+        edge.via ? payload.merge(via: edge.via, relation: edge.relation.to_s) : payload
       end
 
       # { urn => source slug } across the three grains a links counterpart

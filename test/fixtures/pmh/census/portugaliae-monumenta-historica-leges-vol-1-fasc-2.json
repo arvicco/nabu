@@ -1,0 +1,185 @@
+{
+  "metadata": {
+    "identifier": "portugaliae-monumenta-historica-leges-vol-1-fasc-2",
+    "mediatype": "texts",
+    "collection": [
+      "booksbylanguage_portuguese",
+      "booksbylanguage"
+    ],
+    "creator": "Academia das Ciências de Lisboa",
+    "description": "Portugaliae Monumenta Historica Leges",
+    "language": "por",
+    "scanner": "Internet Archive HTML5 Uploader 1.7.0",
+    "subject": "Portugaliae Monumenta Historica Leges",
+    "title": "Portugaliae Monumenta Historica Leges",
+    "publicdate": "2024-03-15 23:13:51",
+    "addeddate": "2024-03-15 23:13:51",
+    "identifier-access": "http://archive.org/details/portugaliae-monumenta-historica-leges-vol-1-fasc-2",
+    "identifier-ark": "ark:/13960/s213ks52nmc",
+    "ppi": "150",
+    "ocr": "tesseract 5.3.0-6-g76ae",
+    "ocr_parameters": "-l por",
+    "ocr_module_version": "0.0.21",
+    "ocr_detected_script": "Latin",
+    "ocr_detected_script_conf": "0.8743",
+    "ocr_detected_lang": "pt",
+    "ocr_detected_lang_conf": "1.0000",
+    "page_number_confidence": "84",
+    "page_number_module_version": "1.0.5",
+    "pdf_module_version": "0.0.23",
+    "collection_added": "booksbylanguage"
+  },
+  "files": [
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc1.pdf",
+      "source": "original",
+      "format": "Image Container PDF",
+      "size": "196100358"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc1_djvu.txt",
+      "source": "derivative",
+      "format": "DjVuTXT",
+      "size": "955402"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc1_hocr_pageindex.json.gz",
+      "source": "derivative",
+      "format": "OCR Page Index",
+      "size": "2062"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc1_hocr_searchtext.txt.gz",
+      "source": "derivative",
+      "format": "OCR Search Text",
+      "size": "336600"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc1_text.pdf",
+      "source": "derivative",
+      "format": "Additional Text PDF",
+      "size": "10971552"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc2.pdf",
+      "source": "original",
+      "format": "Image Container PDF",
+      "size": "206589322"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc2_djvu.txt",
+      "source": "derivative",
+      "format": "DjVuTXT",
+      "size": "801189"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc2_hocr_pageindex.json.gz",
+      "source": "derivative",
+      "format": "OCR Page Index",
+      "size": "2514"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc2_hocr_searchtext.txt.gz",
+      "source": "derivative",
+      "format": "OCR Search Text",
+      "size": "300823"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc2_text.pdf",
+      "source": "derivative",
+      "format": "Additional Text PDF",
+      "size": "10253922"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc5.pdf",
+      "source": "original",
+      "format": "Image Container PDF",
+      "size": "123046777"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc5_djvu.txt",
+      "source": "derivative",
+      "format": "DjVuTXT",
+      "size": "634736"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc5_hocr_pageindex.json.gz",
+      "source": "derivative",
+      "format": "OCR Page Index",
+      "size": "1975"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc5_hocr_searchtext.txt.gz",
+      "source": "derivative",
+      "format": "OCR Search Text",
+      "size": "198895"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc5_text.pdf",
+      "source": "derivative",
+      "format": "Additional Text PDF",
+      "size": "9600311"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc6.pdf",
+      "source": "original",
+      "format": "Image Container PDF",
+      "size": "102345318"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc6_djvu.txt",
+      "source": "derivative",
+      "format": "DjVuTXT",
+      "size": "438793"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc6_hocr_pageindex.json.gz",
+      "source": "derivative",
+      "format": "OCR Page Index",
+      "size": "1785"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc6_hocr_searchtext.txt.gz",
+      "source": "derivative",
+      "format": "OCR Search Text",
+      "size": "137399"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol1 Fasc6_text.pdf",
+      "source": "derivative",
+      "format": "Additional Text PDF",
+      "size": "7415358"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol2.pdf",
+      "source": "original",
+      "format": "Image Container PDF",
+      "size": "106827495"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol2_djvu.txt",
+      "source": "derivative",
+      "format": "DjVuTXT",
+      "size": "314468"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol2_hocr_pageindex.json.gz",
+      "source": "derivative",
+      "format": "OCR Page Index",
+      "size": "1335"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol2_hocr_searchtext.txt.gz",
+      "source": "derivative",
+      "format": "OCR Search Text",
+      "size": "97387"
+    },
+    {
+      "name": "Portugaliae Monumenta Historica Leges Vol2_text.pdf",
+      "source": "derivative",
+      "format": "Additional Text PDF",
+      "size": "4444908"
+    }
+  ],
+  "files_count": 60
+}

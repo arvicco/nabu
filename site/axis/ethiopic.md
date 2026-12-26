@@ -17,7 +17,7 @@ complete *only* in Geʿez, the *Kebra Nagast*, and the royal chronicles.
 corpus (75,440 morph-annotated tokens, lemma-linked into Dillmann's
 entries) complete the trio as their syncs land.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: TraCES (`traces`) · Beta maṣāḥǝft Works (`betamasaheft-works`) · THEOT (`theot`) · Beta maṣāḥǝft Manuscripts (`betamasaheft-manuscripts`) · Dillmann, Lexicon linguae aethiopicae (`dillmann`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: TraCES (`traces`) · Beta maṣāḥǝft Works (`betamasaheft-works`) · THEOT (`theot`) · Beta maṣāḥǝft Manuscripts (`betamasaheft-manuscripts`) · Dillmann, Lexicon linguae aethiopicae (`dillmann`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -52,21 +52,22 @@ nabu search ወንጌል --lang gez           # the word 'gospel' across the Ge�
 
 ## The shelves
 
-A source wears every desk it serves — these nine answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these ten answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `betamasaheft-manuscripts` | texts | attribution | 20,553 docs / 23,494 passages |
-| `betamasaheft-works` | texts | attribution | 3,849 docs / 67,014 passages |
-| `dillmann` | dictionary | nc | 13,727 entries |
-| `hmml-reading-room` | texts | attribution | 18,892 docs / 11,211 passages |
-| `theot` | texts | research_private | 170 docs / 31,558 passages |
-| `traces` | texts | nc | 15 docs / 75,436 passages |
-| `wiktionary-gez` | dictionary | attribution | 527 entries |
-| `wiktionary-inm` | dictionary | attribution | 20 entries |
-| `wiktionary-xsa` | dictionary | attribution | 321 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
+|---|---|---|---|---|
+| `betamasaheft-manuscripts` | Beta maṣāḥǝft Manuscripts | texts | attribution | 20,553 docs / 23,494 passages |
+| `betamasaheft-works` | Beta maṣāḥǝft Works | texts | attribution | 3,849 docs / 67,014 passages |
+| `dillmann` | Dillmann, Lexicon linguae aethiopicae | dictionary | nc | 13,727 entries |
+| `hmml-reading-room` | vHMML Reading Room | texts | attribution | 18,892 docs / 11,211 passages |
+| `theot` | THEOT — Ethiopic Old Testament manuscript transcriptions (Textual History of the Ethiopic Old Testament) | texts | research_private | 170 docs / 31,558 passages |
+| `traces` | TraCES — TEI-Ling analyzed Gǝʿǝz corpus (ERC 338756, Hamburg) | texts | nc | 15 docs / 75,436 passages |
+| `wiktionary-gez` | Wiktionary Ge'ez | dictionary | attribution | 527 entries |
+| `wiktionary-inm` | Wiktionary Minaean | dictionary | attribution | 20 entries |
+| `wiktionary-sem-srb` | Wiktionary Old South Arabian | dictionary | attribution | 127 entries |
+| `wiktionary-xsa` | Wiktionary Sabaean | dictionary | attribution | 321 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `gez` 43,238 · `syc` 8,200 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `xsa` 321 · `inm` 20 · `tir` 8 · `ota-Syrc` 6 · `ota` 4 … and 3 more (`nabu axis ethiopic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `gez` 43,238 · `syc` 8,200 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `xsa` 321 · `sem-srb` 127 · `inm` 20 · `tir` 8 · `ota-Syrc` 6 … and 4 more (`nabu axis ethiopic` lists all).
 
 ## Terminal setup
 

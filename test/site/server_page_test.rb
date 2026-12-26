@@ -49,12 +49,16 @@ module Site
       assert_empty missing, "docs/manual/nabu-server.md has no heading for the screen(s) #{missing.inspect}"
     end
 
-    def test_the_page_carries_the_ruled_name_and_sits_in_the_navigation
-      assert_equal "Nabu Server", front_matter(SITE_PAGE).fetch("title")
+    # The page and its navigation entry are titled "Server" (the site is
+    # Nabu's own: the product's name is not repeated in its menu); the text
+    # of the page still calls the product Nabu Server.
+    def test_the_page_is_titled_server_and_sits_in_the_navigation
+      assert_equal "Server", front_matter(SITE_PAGE).fetch("title")
       assert_equal "/server/", front_matter(SITE_PAGE).fetch("permalink")
       entry = config.fetch("nav").find { |item| item.fetch("url") == "/server/" }
       refute_nil entry, "the Nabu Server page is in the navigation"
-      assert_equal "Nabu Server", entry.fetch("title")
+      assert_equal "Server", entry.fetch("title")
+      assert_includes body("server.md"), "Nabu Server", "the page's text names the product"
     end
 
     def test_home_and_quickstart_link_the_page_for_readers_who_prefer_a_browser

@@ -7,6 +7,20 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-12-26 (twenty-sixth cut)** — the second 2026-12-26
+  entry: mxi Mozarabic under roa; xld Lydian under ine-ana; cel-gau
+  Gaulish under cel, with xtg and xcg re-parented onto it; sem-can
+  Canaanite (phn, hbo, obm re-parented onto it) and sem-amm Ammonite
+  under it; sem-osa Old South Arabian (xsa, inm re-parented onto it);
+  xzh Zhang-Zhung under tbq; the Phrygian stages xpg:old, xpg:mid and
+  xpg:neo; san re-parented from iir:pro onto inc:pro; codemap row
+  sem-srb → sem-osa. 531 → 538 anchors, 274 → 277 stages, 75
+  varieties, 389 → 390 codemap rows. Copied verbatim from
+  canonical/nabu-lects (commit `cd2b84900a64`, `main`). `lects.yml`
+  667,965 B, sha256
+  `eade83ec93b1f8069e391ed6ff3db3271ab2c3f3347801b7a9a49f6132bb427e`;
+  `codemap.yml` 28,099 B, sha256
+  `83dc4b9e188f7c4da5c9d4e443fc76485d75514f503b77c4e2f0197115329bcc`.
 - **Retrieved 2026-12-26 (twenty-fifth cut)** — the 2026-12-26 entry:
   proto stages grk:pro, tai:pro, tup-gua:pro, kca:pro; new families with
   their pro stages ine-toc (xto, txb re-parented), sit-bdi (otb

@@ -51,6 +51,19 @@ module Nabu
       labeled "1.1 ff."; witnesses (papyri, tablets) cite their own lines
       and are not aligned. One citation at a time.
 
+      RENDERINGS (--renderings LEMMA, no REF): how every witness of the
+      work renders one lemma of the base witness across the whole work —
+      for Greek λόγος in the New Testament, Gothic waurd, Old Church
+      Slavonic слово, Latin verbum and sermo. Read off the stored gold
+      lemmas: in the verses where the base has LEMMA, the lemmas each
+      other witness writes, ranked by the Dice score over verses
+      (2 × shared / (verses with LEMMA + verses with the lemma), 1.00 =
+      exactly the same verses), each with the verses it shares. The
+      alignment is by verse, so the first rows are the renderings and
+      the rest are company; a witness with no stored lemmas says so.
+      --base names another witness to read LEMMA in, --witness narrows
+      the others, --long shows #{Nabu::Query::AlignRenderings::LONG_SHOWN} rows each.
+
       Examples:
         nabu align MARK 2.3                 # the paralytic, five ways
         nabu align "mark 2:3"               # same — refs normalize
@@ -59,6 +72,9 @@ module Nabu
         nabu align MATT 5.25 --work nt      # explicit work id
         nabu align Iliad 1.1                # every holding of the Iliad at 1.1
         nabu align 1.1 --work tlg0012.tlg001
+        nabu align --renderings λόγος --work nt
+                                            # λόγος in Gothic, Slavonic, Latin…
+        nabu align --renderings λόγος --work nt --witness gothic-nt,marianus
 
       Use cases: read the Vorlage beside the translation (THE working method
       of comparative philology); check how each witness renders a
@@ -79,7 +95,14 @@ module Nabu
                                "(orth. base ≈ witness)"
     option :base, type: :string, banner: "LABEL",
                   desc: "With --collate: the base witness (label or document urn) each group diffs " \
-                        "against (default: the first witness in registry order)"
+                        "against (default: the first witness in registry order); with --renderings: the " \
+                        "witness whose lemma is read"
+    option :renderings, type: :string, banner: "LEMMA",
+                        desc: "Instead of one REF: how every witness of the work renders this lemma of the " \
+                              "base — the lemmas standing in the same verses, each with the verses it shares " \
+                              "and its Dice score (verse co-occurrence over the stored gold lemmas; no REF)"
+    option :witness, type: :string, banner: "LABEL[,LABEL...]",
+                     desc: "With --renderings: read only these witnesses beside the base"
     option :long, type: :boolean, default: false,
                   desc: "Lift the #{Nabu::Query::Align::MAX_REFS}-ref range ceiling and render every ref " \
                         "(compact clips a huge range by default) and name every absent witness; on a " \
@@ -89,6 +112,8 @@ module Nabu
     display_option
     def align(*ref_parts)
       ref = ref_parts.join(" ").strip
+      return align_renderings(ref) if options[:renderings]
+      raise Thor::Error, "align: --witness only applies with --renderings" if options[:witness]
       raise Thor::Error, "align: give a citation ref (e.g. MARK 2.3) or a passage urn" if ref.empty?
 
       display_mode
@@ -103,7 +128,7 @@ module Nabu
                                        .run(ref, work: options[:work], base: options[:base], long: options[:long])
         print_collation(result, long: options[:long], orthography: options[:orthography])
       else
-        raise Thor::Error, "align: --base only applies with --collate" if options[:base]
+        raise Thor::Error, "align: --base only applies with --collate or --renderings" if options[:base]
         raise Thor::Error, "align: --orthography only applies with --collate" if options[:orthography]
 
         result = Nabu::Query::Align.new(catalog: catalog, fulltext: fulltext, registry: registry)
@@ -184,8 +209,24 @@ module Nabu
       first (LSJ for Greek, Lewis & Short for Latin, Bosworth-Toller for
       Old English), common nouns before proper names, exact case and
       accent before folded spellings. When more than one entry matches,
-      an overview leads: one line per dictionary holding the headword,
-      with its short gloss and entry count. A dictionary's homographs
+      a grouped overview leads. Its first line counts, in words, the
+      entries, dictionaries and languages. Then YOUR WORD (the headwords
+      spelled as typed, case and marks aside) and each SIMILAR WORD a
+      lookup rule also reached, named with its rule — the Sanskrit form
+      table (arhat read as a form of arha, arhant, arh), the Sanskrit
+      stem/nominative rule, the Tibetan verb table, the Latin spelling
+      variants; there is no prefix or truncation matching. Inside a word,
+      its languages: the language the rule reads first, the same letters
+      in other languages after it ("same letters in another language"),
+      one family's languages and a language's stages together. Inside a
+      language, its senses: glosses equal or contained in one another
+      (case, marks, punctuation and parenthesised remarks aside) are one
+      row with every dictionary giving it ("every month — 3 oracc
+      dictionaries"); a sense bank's division (dcs-senses) leads; each
+      row names the headword it matched, with the shelf's Latin spelling
+      where the headword has no Latin letters; an entry without a short
+      gloss shows its opening words "(from the entry)". Four senses per
+      language print, the rest counted (--long prints all). A dictionary's homographs
       print three at a time (the rest counted; --long or --dictionary
       lifts the cap), and a supplement entry (Toller's additions) prints
       under the main entry it amends.
@@ -353,7 +394,7 @@ module Nabu
                                   .lookup(lemma, lang: options[:lang], lect: options[:lect], facets: facets,
                                                  dictionary: dictionary, per_dictionary: per_dictionary,
                                                  limit: options[:long] ? nil : options[:limit].to_i)
-      print_define_overview(lookup)
+      print_define_overview(lookup, catalog: catalog)
       print_define_results(lemma, lookup.entries, catalog: catalog)
       print_define_hidden(lookup, cap: per_dictionary)
       print_define_stages(catalog, lookup.entries) unless dictionary
@@ -542,6 +583,10 @@ module Nabu
 
     ROLLUP_MIGRATION_HINT = "this catalog predates the lemma rollups (migration 038) — " \
                             "the next nabu rebuild builds them"
+
+    # Held citations `define` shows under each sense (--long shows all).
+    # const: a compact-display cap (three addresses read at a glance), not a census
+    SENSE_CITATIONS_SHOWN = 3
 
     no_commands do
       # The --dictionary filter as the slug the shelf files it under (nil
@@ -898,6 +943,36 @@ module Nabu
       # honest attestation count, then one block per witness in registry
       # order — title, language, license label, and the sentences (urn line,
       # text line), a multi-verse sentence labeled with its full span.
+      # `align --renderings LEMMA` (Query::AlignRenderings): the whole work,
+      # no REF; its printed answer is the one `export align --renderings`
+      # prints beside its files.
+      def align_renderings(ref)
+        raise Thor::Error, "align: --renderings reads the whole work: give no REF" unless ref.empty?
+        raise Thor::Error, "align: --collate does not combine with --renderings" if options[:collate]
+
+        config = Nabu::Config.load
+        catalog = open_catalog(config)
+        fulltext = open_fulltext(config)
+        raise Thor::Error, "no corpus — run nabu sync or nabu rebuild" unless catalog && fulltext
+
+        registry = Nabu::AlignmentRegistry.load(config.alignments_path)
+        limit = options[:long] ? Nabu::Query::AlignRenderings::LONG_SHOWN : Nabu::Query::AlignRenderings::SHOWN
+        result = Nabu::Query::AlignRenderings.new(catalog: catalog, fulltext: fulltext, registry: registry)
+                                             .run(options[:renderings], work: options[:work], base: options[:base],
+                                                                        witnesses: options[:witness].to_s.split(","),
+                                                                        limit: limit)
+        languages = Nabu::Languages.new(catalog: catalog)
+        Nabu::Query::AlignRenderings.lines(result, long: options[:long], name: lambda { |code|
+          code && languages.name(code)
+        })
+                                    .each { |line| say line }
+      rescue Nabu::Query::AlignRenderings::Error, Nabu::ValidationError => e
+        raise Thor::Error, "align: #{e.message}"
+      ensure
+        catalog&.disconnect
+        fulltext&.disconnect
+      end
+
       # A single ref: the header count, then — compact — the witnesses with
       # nothing at this ref folded into the range view's summary line (the
       # 189-manuscript nt hub is mostly absent at any verse); --long lists
@@ -1150,25 +1225,68 @@ module Nabu
         say "  license-withheld: #{withheld.join(', ')}" unless withheld.empty?
       end
 
-      # The overview before the bodies: one line per dictionary holding the
-      # headword, in rank order — its spelling there, the short gloss of
-      # its leading main entry, and the entry count when more than one
-      # (names counted). Printed when the lookup matched more than one
-      # entry; a single entry needs no overview.
-      def print_define_overview(lookup)
+      # The overview before the bodies (Query::DefineGroups — the same
+      # groups the define tool's record and the Dictionary screen carry):
+      # the count line in plain words, then your word and each similar
+      # word by name with the rule that reached it; inside a word its
+      # languages, inside a language its senses — rows that say the same
+      # thing merged, each with the headword it matched and the
+      # dictionaries giving it. SENSES_SHOWN senses per language unless
+      # --long. Printed when the lookup matched more than one entry; a
+      # single entry needs no overview.
+      def print_define_overview(lookup, catalog:)
         return if lookup.total < 2
 
-        dictionaries = lookup.overview.size
-        say "#{lookup.total} entries in #{dictionaries} #{dictionaries == 1 ? 'dictionary' : 'dictionaries'}:"
-        width = lookup.overview.map { |line| line.dictionary_slug.length }.max
-        lookup.overview.each do |line|
-          gloss = line.gloss.to_s.strip.empty? ? "—" : truncate_gloss(line.gloss)
-          names = line.names == 1 ? "1 name" : "#{line.names} names"
-          count = line.entries > 1 ? "  (#{line.entries} entries#{", #{names}" if line.names.positive?})" : ""
-          count = "  (name)" if line.entries == 1 && line.names == 1
-          say "  #{line.dictionary_slug.ljust(width)}  #{line.headword}  #{gloss}#{count}"
+        labels = Nabu::Query::RecordLabels.new(catalog: catalog, lects: Nabu::Lects.load_default)
+        groups = Nabu::Query::DefineGroups.new(labels: labels).build(lookup, limit: define_group_limit)
+        say groups.summary
+        groups.words.each do |word|
+          say ""
+          say word.match == "exact" ? "Your word: #{word.headword}" : "Similar word: #{word.headword} — #{word.rule}"
+          word.languages.each { |language| print_define_language(language) }
+        end
+        if groups.hidden.positive?
+          say ""
+          say "… #{groups.hidden} more #{groups.hidden == 1 ? 'entry is' : 'entries are'} not in this overview " \
+              "(raise --limit, or leave it out, to group them all)"
         end
         say ""
+      end
+
+      # A --limit the reader gave bounds the overview as it bounds the
+      # entries; the untouched default (Define::DEFAULT_LIMIT, the
+      # define_by_meaning precedent) and --long group every match.
+      def define_group_limit
+        limit = options[:limit].to_i
+        return nil if options[:long] || limit == Nabu::Query::Define::DEFAULT_LIMIT
+
+        limit
+      end
+
+      # A matched headword: its own script, the shelf's Latin spelling, and
+      # how it was reached when not by its headword.
+      def define_head(head)
+        text = head.romanized ? "#{head.headword} (#{head.romanized})" : head.headword
+        head.matched ? "#{text} [#{head.matched}]" : text
+      end
+
+      # One language of a word: its name and code (a look-alike says so),
+      # its counts, then its senses numbered.
+      def print_define_language(language)
+        name = language.lect_name || language.language_name || language.language
+        alike = language.look_alike ? " — same letters in another language" : ""
+        count = language.entries == 1 ? "1 entry" : "#{language.entries} entries"
+        count += ", #{language.dictionaries.size} dictionaries" if language.dictionaries.size > 1
+        say "  #{name} [#{language.language}]#{alike} — #{count}"
+        shown = options[:long] ? language.senses : language.senses.first(Nabu::Query::DefineGroups::SENSES_SHOWN)
+        shown.each_with_index do |sense, i|
+          gloss = truncate_gloss(sense.gloss, width: 120)
+          gloss = "(from the entry) #{gloss}" if sense.from_body
+          heads = sense.headwords.map { |h| define_head(h) }.join(", ")
+          say "    #{i + 1}. #{gloss} — #{heads} · #{sense.cited_by}"
+        end
+        more = language.senses.size - shown.size
+        say "    … #{more} more #{more == 1 ? 'sense' : 'senses'} (--long prints them)" if more.positive?
       end
 
       # One overview gloss on one line, at most +width+ characters.
@@ -1206,6 +1324,8 @@ module Nabu
         say ""
         say "the same word in its other stages (joined by the etymologies and descendant lists the dictionaries state):"
         stages.each do |stage|
+          next print_define_rung(stage) if stage.entries.empty?
+
           stage.entries.each do |entry|
             say "#{entry.headword} [#{entry.language}] — #{entry.dictionary_title} " \
                 "[#{entry.license_class}]  #{entry.urn}"
@@ -1219,11 +1339,28 @@ module Nabu
         end
       end
 
+      # A rung of the line the shelf names but holds no entry for (Middle
+      # High German künec between kuning and König): the stated spellings,
+      # said plainly to have no entry, and the statement that names them.
+      def print_define_rung(stage)
+        words = "#{stage.spellings.join(', ')} [#{stage.language}]"
+        from = "#{stage.named_by[:word]} [#{stage.named_by[:language]}]"
+        plural = stage.spellings.size > 1
+        say "#{words} — no entry held"
+        statement = case [stage.named_by[:basis], stage.direction]
+                    in ["inherited", :later] then "#{plural ? 'are' : 'is'} named as the source of #{from}"
+                    in ["inherited", :earlier] then "#{plural ? 'are' : 'is'} named as inherited from #{from}"
+                    in [_, :later] then "#{plural ? 'are' : 'is'} listed among the descendants of #{from}"
+                    in [_, :earlier] then "#{plural ? 'list' : 'lists'} #{from} among its descendants"
+                    end
+        say "  #{stage.direction} stage: #{words} #{statement}"
+      end
+
       # The edge that joined a stage entry, worded from the stage word's
       # side: the statement is the shelf's (one entry's etymology or
       # descendant list), the join is by the stage word, not by this entry.
       def stage_basis(entry, direction)
-        word = "#{entry.word} [#{entry.language}]"
+        word = "#{entry.headword} [#{entry.language}]"
         from = "#{entry.from_word} [#{entry.from_language}]"
         case [entry.basis, direction]
         in ["inherited", :later] then "#{word} is inherited from #{from} (a stated etymology)"
@@ -1314,6 +1451,8 @@ module Nabu
         say "#{result.headword}#{lang} — #{result.dictionary_title} [#{result.license_class}]" \
             "#{' (withdrawn)' if result.withdrawn}  #{result.urn}"
         say "  gloss: #{result.gloss}" if result.gloss
+        # Reached through another script or spelling: the key that matched.
+        say "  #{result.matched}" if result.matched
         print_entry_facets(result.facets)
         print_etymon_line(result.etymons)
         say ""
@@ -1611,6 +1750,7 @@ module Nabu
       def print_resolved_citations(result)
         resolved = result.citations.select(&:resolved_urn)
         return if resolved.empty?
+        return print_sense_attestations(result) unless Nabu::Query::Define.held_senses(result).empty?
 
         say ""
         say "resolved citations (in this corpus — nabu show <urn>):"
@@ -1618,6 +1758,31 @@ module Nabu
         shown.each { |citation| say "  #{citation.label} → #{citation.resolved_urn}" }
         rest = resolved.size - shown.size
         say "  … and #{rest} more (--long shows all)" if rest.positive?
+      end
+
+      # An entry whose dictionary numbers its senses (LSJ, Lewis & Short)
+      # reads its held citations sense by sense, in the dictionary's order:
+      # each sense that holds a resolved citation — itself or below it —
+      # prints its numeral and opening words, indented by depth, with its
+      # own held passages under it (SENSE_CITATIONS_SHOWN, then a count of
+      # the rest). Citations standing before the first sense print first.
+      def print_sense_attestations(result)
+        say ""
+        say "attestations by sense (held passages — nabu show <urn>):"
+        opening = result.citations.select { |citation| citation.sense.nil? && citation.resolved_urn }
+        print_sense_citations(opening, indent: "  ")
+        Nabu::Query::Define.held_senses(result).each do |sense, held|
+          depth = sense.path.count(".") + 1
+          say "#{'  ' * depth}#{sense.label || '–'}. #{sense.gloss}".rstrip
+          print_sense_citations(held, indent: "  " * (depth + 1))
+        end
+      end
+
+      def print_sense_citations(citations, indent:)
+        shown = options[:long] ? citations : citations.first(SENSE_CITATIONS_SHOWN)
+        shown.each { |citation| say "#{indent}· #{citation.label} → #{citation.resolved_urn}" }
+        rest = citations.size - shown.size
+        say "#{indent}· … and #{rest} more (--long shows all)" if rest.positive?
       end
 
       # The define → reference-scan bridge: each print citation a configured

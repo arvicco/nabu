@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require_relative "../normalize"
+require_relative "../taml"
+require_relative "../romanization_keys"
 require_relative "../lects"
 require_relative "lect_filter"
 require_relative "dictionary_language"
@@ -13,6 +15,7 @@ require_relative "language_aliases"
 require_relative "define_ranking"
 require_relative "form_tables"
 require_relative "gloss_mend"
+require_relative "define_groups"
 
 module Nabu
   module Query
@@ -72,22 +75,63 @@ module Nabu
       # marks the entry a proper name; +supplements+ are the supplement
       # entries the rule joins to this main entry (Toller's additions to
       # a Bosworth entry), Results themselves, [] when none.
+      # +matched+ is nil for a headword match and otherwise names the key
+      # that reached the entry in another script or spelling (the script
+      # keys below): "matched by its romanization matar" — the headword
+      # itself stays the dictionary's own.
+      # +senses+ are the entry's numbered senses as SenseView values in the
+      # dictionary's own order, each carrying the citations that stand in
+      # it — [] where the shelf reads no sense structure (or the catalog
+      # predates migration 071).
       Result = Data.define(:urn, :dictionary_slug, :dictionary_title, :language,
                            :headword, :key_raw, :gloss, :body,
                            :license, :license_class, :source_slug, :citations, :reflexes,
-                           :withdrawn, :via_lila, :crossrefs, :etymons, :facets, :name, :supplements) do
+                           :withdrawn, :via_lila, :crossrefs, :etymons, :facets, :name, :supplements,
+                           :matched, :senses) do
         def initialize(withdrawn: false, via_lila: nil, crossrefs: [], etymons: [], facets: [], name: false,
-                       supplements: [], **)
+                       supplements: [], matched: nil, senses: [], **)
           super
         end
+      end
+
+      # One numbered sense of an entry: the numeral the dictionary prints
+      # (+label+, nil when unnumbered), its +path+ down the sense tree
+      # ("VI.a"), its depth (+level+), its opening words (+gloss+) and the
+      # CitationViews standing in it, in entry order.
+      SenseView = Data.define(:label, :path, :level, :gloss, :citations)
+
+      # The senses a reader of held attestations needs, in the dictionary's
+      # order — the one selection the command line, the assistant tool and
+      # the Dictionary page share: each sense holding a citation resolved to
+      # a held passage, and each sense above one (so a numeral's own gloss
+      # heads its sub-senses). [[SenseView, its held CitationViews]]; [] for
+      # an entry of fewer than two senses (a flat list says it all).
+      def self.held_senses(result)
+        senses = Array(result.senses)
+        return [] if senses.size < 2
+
+        held = senses.map { |sense| sense.citations.select(&:resolved_urn) }
+        needed = senses.each_with_index.flat_map do |sense, index|
+          next [] if held[index].empty?
+
+          parts = sense.path.split(".")
+          (1..parts.size).map { |n| parts.first(n).join(".") }
+        end.to_set
+        senses.each_with_index.filter_map { |sense, index| [sense, held[index]] if needed.include?(sense.path) }
       end
 
       # The overview of a lookup: one line per dictionary holding the
       # headword — its headword as that dictionary spells it, the short
       # gloss of its leading main entry, how many main entries (homographs)
       # it holds and how many of those are proper names.
+      # A dictionary with no short gloss among its entries gives instead the
+      # opening words of its leading entry (DefineGroups.excerpt), and
+      # +gloss_from+ says so ("entry"); nil when the gloss is the
+      # dictionary's own.
       OverviewLine = Data.define(:dictionary_slug, :dictionary_title, :language, :headword, :gloss,
-                                 :entries, :names)
+                                 :entries, :names, :gloss_from) do
+        def initialize(gloss_from: nil, **) = super
+      end
 
       # A ranked lookup (#lookup): +entries+ the Results shown, +overview+
       # every dictionary holding the headword in rank order, +total+ the
@@ -96,9 +140,24 @@ module Nabu
       # +hints+ are honest one-line notes about how the lookup was answered
       # (a precompiled form table absent or stale, so a whole-file fallback
       # ran — Query::FormTables), [] when there is nothing to say.
-      Lookup = Data.define(:entries, :overview, :total, :capped, :hints) do
-        def initialize(hints: [], **) = super
+      # +matches+ are every main entry matched, as rows in rank order
+      # before any cap, each carrying +match_rule+ — how the lookup reached
+      # its headword (MATCH_RULES) — the grouped overview's input
+      # (Query::DefineGroups); +term+ is the word as typed, asterisk
+      # stripped.
+      Lookup = Data.define(:entries, :overview, :total, :capped, :hints, :matches, :term) do
+        def initialize(hints: [], matches: [], term: nil, **) = super
       end
+
+      # How a lookup reaches a headword, in the order the expansions run:
+      # :exact — the typed word's own fold (Normalize.query_forms: case,
+      # marks, final sigma, script folds); :stem — the Sanskrit
+      # nominative/stem rule (sanskrit_stem_variants); :form_table — the
+      # Sanskrit form→lemma table (the annotated texts' lemma of a form);
+      # :verb_table — the Tibetan verb-stem table; :spelling_variant — the
+      # LiLa Latin variant fallback. There is no prefix or truncation rule:
+      # a shorter headword (arh for arhat) is reached only through a table.
+      MATCH_RULES = %i[exact stem form_table verb_table spelling_variant].freeze
 
       # One facet pair of an entry: the facet name, its value, and the
       # optional authority ref (the TLS concept uuid), nil for plain labels.
@@ -109,8 +168,10 @@ module Nabu
       # an unresolved PRINT citation a configured reference work claims
       # (BDB pages, Wb page.line) — nil when no work claims the label or
       # the scan lane is off.
-      CitationView = Data.define(:label, :urn_raw, :resolved_urn, :scan) do
-        def initialize(scan: nil, **) = super
+      # +sense+ is the path of the sense the citation stands in ("VI.a"),
+      # nil before the first sense or where the shelf reads none.
+      CitationView = Data.define(:label, :urn_raw, :resolved_urn, :scan, :sense) do
+        def initialize(scan: nil, sense: nil, **) = super
       end
 
       # One entry→entry cross-reference (P123-1): the pointer verbatim
@@ -161,6 +222,45 @@ module Nabu
       # const: a citation-practice crosswalk, not a morphology engine —
       # the general form→lemma table is nabu-data material.
       SANSKRIT_IASTISH = /\A[a-zāīūṛṝḷḹṃḥśṣṭḍṇñṅ]+\z/i
+
+      # == Script keys — a word typed in one script, a headword in another
+      #
+      # Three lanes, each naming on the Result the key that matched
+      # (Result#matched); the headword shown is always the dictionary's own.
+      #
+      # - ROMANIZATION: a word in Latin letters reaches a headword in any
+      #   other script by the romanization the ENTRY ITSELF carries — the
+      #   "romanization" key facets the entry-facet builder mints from the
+      #   shelf's annotations (config/facet_map.yml; every Wiktionary shelf
+      #   today): matar → ματαρ, qore → 𐦳𐦣𐦫𐦡. One indexed probe of the
+      #   (facet, value) index, strict key first, the loose key only when
+      #   no strict key answers. Joined to the direct hits, never instead.
+      # - QUERY_TRANSLITERATIONS: a word in a script whose romanized
+      #   dictionary is filed under "<language>-Latn" reaches it by a
+      #   deterministic query-side transliteration (Tamil → ISO 15919,
+      #   Nabu::Taml: முறம் → muṟam), scoped to those shelves alone.
+      #   Joined to the direct hits.
+      # - FINAL_ALTERNATION: Hebrew script, on a MISS only — a word ending
+      #   in he retries with final aleph and the reverse (אכסדרה ↔
+      #   אכסדרא: Rabbinic Hebrew and Aramaic write the final -a both
+      #   ways, and the dictionaries file the word under one). A miss
+      #   only, because the alternation also joins different words
+      #   (מלכה 'queen' ≠ מלכא 'the king').
+      ROMANIZATION_FACET = "romanization"
+      # The romanization-keyed facets, probed together, each with the words
+      # its match note opens with: the dictionary's own romanization, and
+      # the letters' Unicode names (Lydian, Lycian — RomanizationKeys).
+      ROMANIZATION_LANES = {
+        ROMANIZATION_FACET => "matched by its romanization ",
+        "letter_names" => "matched by the letters' names: "
+      }.freeze
+      QUERY_TRANSLITERATIONS = [
+        { script: Nabu::Taml::TAMIL, shelf_language: "tam-Latn", scheme: "ISO 15919",
+          convert: Nabu::Taml.method(:to_iso15919) }
+      ].freeze
+      HEBREW = /\p{Hebrew}/
+      FINAL_ALTERNATION = { "ה" => ["א", "final aleph for the final he"],
+                            "א" => ["ה", "final he for the final aleph"] }.freeze
       def self.sanskrit_stem_variants(term)
         word = Nabu::Normalize.nfc(term.to_s.strip).downcase
         return [] unless word.match?(SANSKRIT_IASTISH)
@@ -271,6 +371,9 @@ module Nabu
         variants = Nabu::Normalize.query_forms(bare)
         return empty if variants.first.strip.empty?
 
+        rules = {}
+        note_rule(rules, variants, :exact)
+
         # P48-r1 (D48-a, owner-ruled 2026-07-28): Sanskrit citation practice
         # splits the shelves — MW/DCS cite STEMS (bodhisattva, manas), the
         # Mahāvyutpatti cites NOMINATIVES (bodhisattvaḥ, manaḥ). Candidates
@@ -280,38 +383,74 @@ module Nabu
         # s-stem. The general form→lemma table (derived from DCS gold) is
         # nabu-data material, deliberately not built here.
         unless recon_only
-          variants = (variants + self.class.sanskrit_stem_variants(bare)
-                                     .flat_map { |v| Nabu::Normalize.query_forms(v) }).uniq
+          stems = self.class.sanskrit_stem_variants(bare).flat_map { |v| Nabu::Normalize.query_forms(v) }
+          note_rule(rules, stems, :stem)
+          variants = (variants + stems).uniq
           # P51-W6 (D48-a tier 2): when the nabu-data form→lemma table is
           # live, expansion also reaches the table's lemma candidates
           # (tapasā → tapas — the general table knows what the curated rule
           # cannot). The rule above stays the always-on fallback (the file
           # may be absent on any box); the table only WIDENS which entries
           # are found — hits are ordinary Results, labeled nothing new.
-          variants = (variants + form_lemma_variants(bare, lang: lang)).uniq
+          lemmas = form_lemma_variants(bare, lang: lang)
+          note_rule(rules, lemmas, :form_table)
+          variants = (variants + lemmas).uniq
           # P54-3: the Tibetan mirror — when the nabu-data verb-lemma table
           # is live and the queried form is a known tense stem, expansion
           # also reaches the paradigm Lemma headwords (ཕྱིན → འགྲོ; only
           # the table knows the suppletive and ablauting stems). Same
           # contract: lookup widening only, hits labeled nothing new.
-          variants = (variants + verb_lemma_variants(bare, lang: lang)).uniq
+          verbs = verb_lemma_variants(bare, lang: lang)
+          note_rule(rules, verbs, :verb_table)
+          variants = (variants + verbs).uniq
         end
 
         rows = entry_rows(variants, lang: lang, limit: nil, recon_only: recon_only, lect: lect, facets: facets,
                                     dictionary: dictionary)
+        scope = { lang: lang, lect: lect, facets: facets, dictionary: dictionary }
+        matched = {}
+        spelled = {}
+        rows = join_script_keys(rows, bare, matched, spelled, **scope) unless recon_only
+        typed = bare
         via = {}
         if rows.empty?
           return empty if recon_only # the reconstruction shelves are not LiLa's domain
 
-          rows, via, bare = lila_rows(term, lang: lang, lect: lect, facets: facets, dictionary: dictionary)
+          rows = final_alternation_rows(bare, matched, spelled, **scope)
+          rows, via, bare = lila_rows(term, **scope) if rows.empty?
           return empty if rows.empty?
         end
         rows = rows.reject { |row| exclude_license.include?(row.fetch(:license_class)) } unless exclude_license.empty?
         return empty if rows.empty?
 
-        ranked(rows, term: bare, via: via, limit: limit, per_dictionary: per_dictionary)
+        found = ranked(rows, term: bare, via: via, matched: matched, spelled: spelled, limit: limit,
+                             per_dictionary: per_dictionary)
+        found.with(term: typed, matches: found.matches.map do |row|
+          id = row.fetch(:entry_row_id)
+          row.merge(match_rule: match_rule(row, rules, via, matched), matched: matched[id])
+        end)
       end
       private :ranked_lookup
+
+      # How a row was reached (MATCH_RULES): the LiLa fallback; a row the
+      # typed word reached through a romanization, transliteration or
+      # final-letter spelling (+matched+ holds its note) is the typed word
+      # written otherwise — :exact, its note riding the row; else the rule
+      # its folded headword was noted under.
+      def match_rule(row, rules, via, matched)
+        id = row.fetch(:entry_row_id)
+        return :spelling_variant if via.key?(id)
+        return :exact if matched.key?(id)
+
+        rules[row[:headword_folded]]
+      end
+      private :match_rule
+
+      # Record +rule+ for each folded key not reached by an earlier rule.
+      def note_rule(rules, keys, rule)
+        keys.each { |key| rules[key] ||= rule }
+      end
+      private :note_rule
 
       # Batch short-gloss lookup for lemma-search integration (P11-4):
       # +pairs+ is an array of [lemma, language]; returns
@@ -387,12 +526,20 @@ module Nabu
         @catalog.table_exists?(:dictionary_entries)
       end
 
-      def entry_rows(variants, lang:, limit:, recon_only: false, lect: nil, facets: nil, dictionary: nil)
+      # +variants+ are folded headword keys; +ids+ (instead) entry row
+      # ids a key lane found; +shelf_language+ keeps shelves filed under
+      # that exact language tag.
+      def entry_rows(variants, lang:, limit:, recon_only: false, lect: nil, facets: nil, dictionary: nil, ids: nil,
+                     shelf_language: nil)
+        key = if ids then { Sequel[:dictionary_entries][:id] => ids }
+              else { Sequel[:dictionary_entries][:headword_folded] => variants }
+              end
         dataset = @catalog[:dictionary_entries]
                   .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
                   .join(:sources, id: Sequel[:dictionaries][:source_id])
-                  .where(Sequel[:dictionary_entries][:headword_folded] => variants,
-                         Sequel[:dictionary_entries][:withdrawn] => false)
+                  .where(key)
+                  .where(Sequel[:dictionary_entries][:withdrawn] => false)
+        dataset = dataset.where(Sequel[:dictionaries][:language] => shelf_language) if shelf_language
         dataset = dataset.where(recon_shelf_expr | reconstruction_head_expr) if recon_only
         dataset = dataset.where(lect_shelf_expr(lect)) if lect
         dataset = dataset.where(language_expr(lang, recon_only: recon_only)) if lang
@@ -501,6 +648,7 @@ module Nabu
           Sequel[:dictionary_entries][:id].as(:entry_row_id),
           Sequel[:dictionary_entries][:urn], Sequel[:dictionary_entries][:entry_id],
           Sequel[:dictionary_entries][:key_raw], Sequel[:dictionary_entries][:headword],
+          Sequel[:dictionary_entries][:headword_folded],
           Sequel[:dictionary_entries][:gloss], Sequel[:dictionary_entries][:body],
           Sequel[:dictionaries][:slug].as(:dictionary_slug),
           Sequel[:dictionaries][:title].as(:dictionary_title),
@@ -531,6 +679,8 @@ module Nabu
       def mend_cut_notes(rows) = GlossMend.rows(@catalog, rows, id_key: :entry_row_id)
 
       def build_result(row, via_lila: nil)
+        senses = senses_of(row.fetch(:entry_row_id))
+        citations = resolve_citations(row.fetch(:entry_row_id), senses)
         recon = row.fetch(:language).end_with?("-pro")
         base_headword = recon ? "*#{row.fetch(:headword)}" : row.fetch(:headword)
         Result.new(
@@ -544,7 +694,8 @@ module Nabu
           gloss: row.fetch(:gloss), body: row.fetch(:body),
           license: row.fetch(:license), license_class: row.fetch(:license_class),
           source_slug: row.fetch(:source_slug),
-          citations: resolve_citations(row.fetch(:entry_row_id)),
+          citations: citations.map(&:last),
+          senses: sense_views(senses, citations),
           reflexes: recon ? @reflex_views.for_entry(row.fetch(:entry_row_id)) : [],
           withdrawn: row[:withdrawn] ? true : false,
           via_lila: via_lila,
@@ -650,10 +801,127 @@ module Nabu
         [rows.uniq { |row| row.fetch(:entry_row_id) }, via, seen.values.first || term]
       end
 
+      # -- script keys (the class note's three lanes) ------------------------------
+
+      # The direct +rows+ joined by what the romanization keys and the
+      # query-side transliterations reach; +matched+ ({entry row id =>
+      # note}) gains a note, and +spelled+ the spelling the ranking grades
+      # it by, for every entry only a key reached.
+      def join_script_keys(rows, term, matched, spelled, **scope)
+        seen = rows.to_h { |row| [row.fetch(:entry_row_id), true] }
+        lanes = transliteration_rows(term, **scope) + romanization_rows(term, **scope)
+        extra = lanes.filter_map do |row, note, spelling|
+          id = row.fetch(:entry_row_id)
+          next if seen.key?(id)
+
+          seen[id] = true
+          matched[id] = note
+          spelled[id] = spelling if spelling
+          row
+        end
+        rows + extra
+      end
+
+      # [[row, note, spelling]] for each query transliteration whose
+      # script the term is written in, on the shelves of its romanized
+      # language only.
+      def transliteration_rows(term, **scope)
+        QUERY_TRANSLITERATIONS.flat_map do |lane|
+          next [] unless term.match?(lane.fetch(:script))
+
+          roman = lane.fetch(:convert).call(term)
+          note = "matched by the #{lane.fetch(:scheme)} transliteration of #{term}: #{roman}"
+          entry_rows(Nabu::Normalize.query_forms(roman), limit: nil, shelf_language: lane.fetch(:shelf_language),
+                                                         **scope).map { |row| [row, note, roman] }
+        end
+      end
+
+      # [[row, note, nil]] for the entries whose romanization keys the term
+      # meets — a Latin-letter term only, on a catalog carrying the key
+      # facets. Every ROMANIZATION_LANES facet is probed by its strict key,
+      # then (none answering) by its loose key; the note says in words
+      # which key matched and names the entry's own spelling of it. No
+      # spelling, so the ranking grades the headword against the term as
+      # typed and a headword spelled as typed ranks before it.
+      def romanization_rows(term, **scope)
+        return [] unless latin_script?(term) && term.match?(/\p{L}/) && romanization_keys?
+
+        strict, loose = Nabu::RomanizationKeys.keys(term).first
+        return [] unless strict
+
+        lanes = lane_ids(strict, 0)
+        lanes = lane_ids(loose, 1) if lanes.empty?
+        return [] if lanes.empty?
+
+        spellings = romanizations_of(lanes.keys)
+        entry_rows(nil, ids: lanes.keys, limit: nil, **scope).map do |row|
+          facet = lanes.fetch(row.fetch(:entry_row_id))
+          hit = matched_romanization(spellings.fetch([row.fetch(:entry_row_id), facet], []), strict, loose) || term
+          [row, "#{ROMANIZATION_LANES.fetch(facet)}#{hit}", nil]
+        end
+      end
+
+      # {entry row id => the first ROMANIZATION_LANES facet whose key
+      # (+tier+ 0 strict, 1 loose) is +key+}.
+      def lane_ids(key, tier)
+        ROMANIZATION_LANES.keys.each_with_object({}) do |facet, out|
+          key_entry_ids(FacetMap.key_facets(facet)[tier], key).each { |id| out[id] ||= facet }
+        end
+      end
+
+      def matched_romanization(own, strict, loose)
+        own.find { |value| Nabu::RomanizationKeys.strict(value) == strict } ||
+          own.find { |value| Nabu::RomanizationKeys.loose(value) == loose }
+      end
+
+      def key_entry_ids(facet, key)
+        values = @catalog[:entry_facet_values].where(facet: facet, value: key).select(:id)
+        @catalog[:entry_facets].where(value_id: values).distinct.select_map(:entry_id)
+      end
+
+      # {[entry row id, facet] => its verbatim values}, over the
+      # ROMANIZATION_LANES facets.
+      def romanizations_of(ids)
+        @catalog[:entry_facets]
+          .join(:entry_facet_values, id: Sequel[:entry_facets][:value_id])
+          .where(Sequel[:entry_facets][:entry_id] => ids,
+                 Sequel[:entry_facet_values][:facet] => ROMANIZATION_LANES.keys)
+          .select_map([Sequel[:entry_facets][:entry_id], Sequel[:entry_facet_values][:facet],
+                       Sequel[:entry_facet_values][:value]])
+          .group_by { |id, facet, _| [id, facet] }.transform_values { |rows| rows.map(&:last) }
+      end
+
+      def romanization_keys?
+        if @romanization_keys.nil?
+          @romanization_keys = @catalog.table_exists?(:entry_facet_values) && @catalog.table_exists?(:entry_facets)
+        end
+        @romanization_keys
+      end
+
+      # A Hebrew-script miss retried with the final he/aleph alternated
+      # (FINAL_ALTERNATION); +matched+ gains the note. [] when the term is
+      # not Hebrew script, ends in neither letter, or the other spelling
+      # is absent too.
+      def final_alternation_rows(term, matched, spelled, **scope)
+        return [] unless term.match?(HEBREW)
+
+        other, reason = FINAL_ALTERNATION[term[-1]]
+        return [] unless other
+
+        spelling = "#{term[0...-1]}#{other}"
+        rows = entry_rows(Nabu::Normalize.query_forms(spelling), limit: nil, **scope)
+        note = "matched by the spelling #{spelling} (#{reason} of #{term})"
+        rows.each do |row|
+          matched[row.fetch(:entry_row_id)] = note
+          spelled[row.fetch(:entry_row_id)] = spelling
+        end
+        rows
+      end
+
       # -- ranking (config/define_ranking.yml) ---------------------------------------
 
-      def ranked(rows, term:, via:, limit:, per_dictionary:)
-        groups = @ranking.rank(rows, term: term, descendants: descendant_counts(rows))
+      def ranked(rows, term:, via:, limit:, per_dictionary:, matched: {}, spelled: {})
+        groups = @ranking.rank(rows, term: term, descendants: descendant_counts(rows), spelled: spelled)
         capped = {}
         picked = groups.flat_map do |group|
           keep = per_dictionary ? group.rows.first(per_dictionary) : group.rows
@@ -664,10 +932,11 @@ module Nabu
         entries = picked.map do |row, group|
           supplements = group.supplements.fetch(row.fetch(:entry_row_id), []).map { |extra| build_result(extra) }
           build_result(row, via_lila: via[row.fetch(:entry_row_id)])
-            .with(name: @ranking.name?(row), supplements: supplements)
+            .with(name: @ranking.name?(row), supplements: supplements, matched: matched[row.fetch(:entry_row_id)])
         end
         Lookup.new(entries: entries, overview: groups.map { |group| overview_line(group) },
-                   total: groups.sum { |group| group.rows.size }, capped: capped)
+                   total: groups.sum { |group| group.rows.size }, capped: capped,
+                   matches: groups.flat_map { |group| group.rows.map { |row| row.merge(name: @ranking.name?(row)) } })
       end
 
       def overview_line(group)
@@ -677,7 +946,8 @@ module Nabu
         OverviewLine.new(dictionary_slug: group.dictionary_slug, dictionary_title: lead.fetch(:dictionary_title),
                          language: group.language,
                          headword: recon ? "*#{lead.fetch(:headword)}" : lead.fetch(:headword),
-                         gloss: glossed&.fetch(:gloss), entries: group.rows.size,
+                         gloss: glossed ? glossed.fetch(:gloss) : DefineGroups.excerpt(lead),
+                         gloss_from: glossed ? nil : "entry", entries: group.rows.size,
                          names: group.rows.count { |row| @ranking.name?(row) })
       end
 
@@ -802,19 +1072,50 @@ module Nabu
 
       # -- resolution --------------------------------------------------------------
 
-      def resolve_citations(entry_row_id)
+      # [[sense seq or nil, CitationView]] in entry order; +senses+ is the
+      # entry's {seq => sense row} (#senses_of).
+      def resolve_citations(entry_row_id, senses = {})
+        columns = %i[urn_raw cts_work citation label]
+        columns << :sense_seq if senses_table?
         rows = @catalog[:dictionary_citations]
                .where(dictionary_entry_id: entry_row_id)
                .order(:seq)
-               .select(:urn_raw, :cts_work, :citation, :label)
+               .select(*columns)
                .all
         editions = {}
         rows.map do |row|
           resolved = resolve(row, editions)
           scan = @scan_resolver.anchor(row.fetch(:label)) if resolved.nil? && @scan_resolver
-          CitationView.new(label: row.fetch(:label), urn_raw: row.fetch(:urn_raw),
-                           resolved_urn: resolved, scan: scan)
+          seq = row[:sense_seq]
+          [seq, CitationView.new(label: row.fetch(:label), urn_raw: row.fetch(:urn_raw),
+                                 resolved_urn: resolved, scan: scan, sense: senses[seq]&.fetch(:path))]
         end
+      end
+
+      # The entry's senses as {seq => row}, in seq order; {} on a catalog
+      # predating migration 071 or for a shelf that reads no senses.
+      def senses_of(entry_row_id)
+        return {} unless senses_table?
+
+        @catalog[:dictionary_senses].where(dictionary_entry_id: entry_row_id).order(:seq)
+                                    .select(:seq, :label, :path, :level, :gloss).all
+                                    .to_h { |row| [row.fetch(:seq), row] }
+      end
+
+      def sense_views(senses, citations)
+        grouped = citations.group_by(&:first)
+        senses.map do |seq, row|
+          SenseView.new(label: row[:label], path: row.fetch(:path), level: row.fetch(:level), gloss: row[:gloss],
+                        citations: grouped.fetch(seq, []).map(&:last))
+        end
+      end
+
+      def senses_table?
+        if @senses_table.nil?
+          @senses_table = @catalog.table_exists?(:dictionary_senses) &&
+                          @catalog.schema(:dictionary_citations).any? { |column, _| column == :sense_seq }
+        end
+        @senses_table
       end
 
       def resolve(row, editions)

@@ -58,7 +58,8 @@ module Nabu
     # shared fields (category, etc.) with an algorithmic +name+.
     Char = Data.define(
       :codepoint, :glyph, :name, :category, :combining_class,
-      :decomposition, :numeric, :unicode1_name, :uppercase, :lowercase
+      :decomposition, :numeric, :unicode1_name, :uppercase, :lowercase,
+      :bidi, :titlecase
     ) do
       def hex = format("U+%04X", codepoint)
 
@@ -166,7 +167,8 @@ module Nabu
           codepoint: code, glyph: glyph_for(code), name: fields[1], category: fields[2],
           combining_class: fields[3].to_i, decomposition: parse_decomposition(fields[5]),
           numeric: presence(fields[8]), unicode1_name: presence(fields[10]),
-          uppercase: hex_or_nil(fields[12]), lowercase: hex_or_nil(fields[13])
+          uppercase: hex_or_nil(fields[12]), lowercase: hex_or_nil(fields[13]),
+          bidi: fields[4], titlecase: hex_or_nil(fields[14])
         )
       end
 
@@ -177,7 +179,8 @@ module Nabu
           codepoint: code, glyph: glyph_for(code), name: derived_name(code, block.label),
           category: fields[2], combining_class: fields[3].to_i,
           decomposition: nil, numeric: presence(fields[8]),
-          unicode1_name: nil, uppercase: nil, lowercase: nil
+          unicode1_name: nil, uppercase: nil, lowercase: nil,
+          bidi: fields[4], titlecase: nil
         )
       end
 
@@ -379,6 +382,24 @@ module Nabu
         parts = [JAMO_L_BASE + (index / (28 * 21)), JAMO_V_BASE + ((index / 28) % 21)]
         parts << (JAMO_T_BASE + trailing) if trailing.positive?
         parts
+      end
+
+      # The name entry point and the same-letter grouping (Ucd::NameIndex),
+      # built once from the names, the formal aliases and the charts'
+      # informal aliases this seam already reads.
+      def name_index
+        member(:name_index) do
+          charts = member(:names_list) { parse_names_list }
+          NameIndex.new(@by_cp, aliases: member(:name_aliases) { parse_name_aliases } || {},
+                                chart_aliases: charts.transform_values(&:aliases))
+        end
+      end
+
+      # PropertyValueAliases.txt: the display name of an ISO 15924 short
+      # code ("Geor" → "Georgian"), or the code itself when not listed.
+      def script_name(code)
+        long = script_short_codes.key(code)
+        long ? long.tr("_", " ") : code
       end
 
       private
@@ -617,3 +638,5 @@ module Nabu
     end
   end
 end
+
+require_relative "ucd_names"

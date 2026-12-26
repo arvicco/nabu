@@ -175,6 +175,21 @@ module Query
       assert_equal 2, prefix.size, "the prefix star must stay a prefix query"
     end
 
+    # A quoted phrase is bracketed whole in the snippet. Split into its words,
+    # the earliest of them won — and a one-letter word ("a") was found inside
+    # another word first ("T[a]thāgata", the reader's report on 84000's Lotus
+    # Sūtra).
+    def test_a_quoted_phrase_is_bracketed_whole_in_the_snippet
+      doc = make_document(source: @open, urn: "urn:d:1")
+      make_passage(doc, urn: "urn:d:1:1", sequence: 0, language: "eng",
+                        text: "The Tathāgata knows. Just as the guide conjured up a miraculous city for beings.")
+      rebuild!
+
+      snippet = search('"conjured up a miraculous city"').first.snippet
+      assert_includes snippet, "[conjured up a miraculous city]"
+      refute_includes snippet, "T[a]"
+    end
+
     # A suffix pattern used to reach the literal-quoting retry and come back
     # as a whole-word search for the bare stem (*λογια → λογια). The word
     # index cannot answer it, so every word-search entry point refuses it
@@ -1042,6 +1057,67 @@ module Query
                                           precision: "x", axis_source: "t", date_class: klass }
                                         .merge(extra || {}))
       end
+    end
+
+    # -- document first (the walk and the count) ------------------------------
+
+    # Under a document-grain filter a posting page is narrowed by each
+    # passage's document before the full probe: the answer is the one the
+    # full probe gives over every candidate, and only the passages of
+    # passing documents reach it.
+    def seed_many(urn, count, rows)
+      doc = make_document(source: @open, urn: urn)
+      count.times { |i| make_passage(doc, urn: "#{urn}:#{i}", text: "στρατηγος #{i}", sequence: i, language: "grc") }
+      rows.each do |not_before, not_after, place|
+        @catalog[:document_axes].insert(document_id: doc.id, not_before: not_before, not_after: not_after,
+                                        precision: "x", axis_source: "hgv", place_name: place)
+      end
+    end
+
+    def seed_document_first
+      seed_many("urn:oxy", 150, [[150, 160, "Oxyrhynchos"]])
+      seed_many("urn:ars", 150, [[150, 160, "Arsinoites"]])
+      seed_many("urn:early", 150, [[-300, -250, "Oxyrhynchos"]])
+      seed_many("urn:undated", 30, [[nil, nil, "Oxyrhynchos"]])
+      rebuild!
+    end
+
+    def probed_ids
+      probed = []
+      original = Nabu::Query::Search.instance_method(:id_probe)
+      Nabu::Query::Search.send(:define_method, :id_probe) do |ids, **filters|
+        probed.concat(ids)
+        original.bind_call(self, ids, **filters)
+      end
+      yield
+      probed
+    ensure
+      Nabu::Query::Search.send(:define_method, :id_probe, original)
+    end
+
+    def test_document_first_counts_and_walks_only_passing_documents
+      seed_document_first
+      query = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      total = nil
+      probed = probed_ids { total = query.count("στρατηγος", from: 101, to: 200, place: "oxyrhynch%") }
+
+      assert_equal 180, total, "150 dated Oxyrhynchite passages and 30 honest-undated ones"
+      assert_equal 180, probed.size, "the Arsinoite and early passages never reach the full probe"
+      assert_equal 330, query.count("στρατηγος", from: 101, to: 200), "a window alone: oxy, ars and the undated"
+      urns = query.run("στρατηγος", from: 101, to: 200, place: "oxyrhynch%", limit: 200).map(&:urn)
+      assert_equal 180, urns.size
+      assert(urns.all? { |urn| urn.start_with?("urn:oxy:", "urn:undated:") })
+    end
+
+    def test_document_first_matches_the_full_probe_with_or_without_the_index
+      seed_document_first
+      query = -> { Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext) }
+      with_index = query.call.count("στρατηγος", from: -300, to: 200, place: "oxyrhynch%")
+      @catalog.alter_table(:passages) { drop_index nil, name: :passages_id_document_index }
+      without = query.call.count("στρατηγος", from: -300, to: 200, place: "oxyrhynch%")
+
+      assert_equal 330, with_index
+      assert_equal with_index, without
     end
 
     def test_date_basis_keeps_documents_whose_primary_row_carries_the_class

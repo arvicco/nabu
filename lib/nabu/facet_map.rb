@@ -59,7 +59,15 @@ module Nabu
 
     # The comparison-key schemes an entry rule may name (keys: …); the
     # builder implements each (Store::EntryFacetBuilder::KEY_SCHEMES).
-    KEY_SCHEMES = %w[arabic-root].freeze
+    KEY_SCHEMES = %w[arabic-root romanization].freeze
+
+    # A source key carrying this character is a slug PATTERN
+    # (File.fnmatch): "wiktionary-*" rules the entry grain of every
+    # Wiktionary shelf at once — one rule for a family of shelves that
+    # share one parser, so a new shelf of the family is ruled the day it
+    # loads. Patterns are entry-grain only (the document and passage lanes
+    # keep their per-source list, which the registry check walks).
+    PATTERN_MARK = "*"
 
     # The derived key facets of +facet+: the strict key, then the loose
     # (fallback-tier) key.
@@ -105,15 +113,27 @@ module Nabu
     # {annotation_field => facet_name} for +slug+'s passages, or nil.
     def passage_fields_for(slug) = @passage_fields[slug]
 
-    # The dictionary-entry lane's sources (Store::EntryFacetBuilder).
-    def entry_sources = @entry_fields.keys
+    # The dictionary-entry lane's sources named literally (patterns are
+    # not sources — #entry_slugs expands them).
+    def entry_sources = @entry_fields.keys.reject { |key| pattern?(key) }
 
-    # {annotation_field => facet_name} for +slug+'s dictionary entries, or nil.
-    def entry_fields_for(slug) = @entry_fields[slug]
+    # The entry-ruled slugs among +slugs+ (the catalog's sources): the
+    # literal entry sources first, in declaration order, then every other
+    # slug a pattern matches, in the order given — what
+    # Store::EntryFacetBuilder.rebuild! walks.
+    def entry_slugs(slugs)
+      literal = entry_sources & slugs
+      literal + (slugs - literal).select { |slug| patterns_for(slug).any? }
+    end
+
+    # {annotation_field => facet_name} for +slug+'s dictionary entries —
+    # every matching pattern's rules merged under the source's own — or
+    # nil when unruled.
+    def entry_fields_for(slug) = merged_rules(@entry_fields, slug)
 
     # {annotation_field => key scheme} for +slug+'s keyed entry rules, or
     # nil when none.
-    def entry_keys_for(slug) = @entry_keys[slug]
+    def entry_keys_for(slug) = merged_rules(@entry_keys, slug)
 
     # {misc_key => TokenField} for +slug+'s tokens, or nil when unruled.
     def token_fields_for(slug) = @token_fields[slug]
@@ -126,6 +146,17 @@ module Nabu
     end
 
     private
+
+    def pattern?(key) = key.to_s.include?(PATTERN_MARK)
+
+    def patterns_for(slug)
+      @entry_fields.keys.select { |key| pattern?(key) && File.fnmatch(key, slug.to_s) }
+    end
+
+    def merged_rules(table, slug)
+      rules = [*patterns_for(slug), slug].filter_map { |key| table[key] }
+      rules.empty? ? nil : rules.reduce(:merge)
+    end
 
     # The passage grain is a sibling key on the same per-source entry —
     # the smallest honest extension: one rule surface per source, one
@@ -140,6 +171,10 @@ module Nabu
                 "facet_map: #{slug} must declare fields: {metadata_field: facet}, " \
                 "passage_fields: {annotation_field: facet}, entry_fields: {annotation_field: facet} " \
                 "and/or token_fields: {misc_key: facet | {facet, shelf}}"
+        end
+
+        if pattern?(slug) && (LANES - %w[entry_fields]).any? { |key| spec.key?(key) }
+          raise ConfigError, "facet_map: #{slug} is a slug pattern — patterns rule entry_fields only"
         end
 
         @fields[slug] = parse_lane(slug, "fields", spec["fields"]) if spec.key?("fields")

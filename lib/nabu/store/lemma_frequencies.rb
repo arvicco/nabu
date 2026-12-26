@@ -209,6 +209,24 @@ module Nabu
         out
       end
 
+      # vocab's layer profile: passage-frequency per folded lemma within ONE
+      # language and the given tiers (an automatic layer is compared with the
+      # same layer's language, not with the gold corpus). { folded => count }.
+      def language_frequencies(fulltext, language:, tiers:, folded:)
+        out = Hash.new(0)
+        folded.each_slice(500) do |slice|
+          fulltext[TABLE].where(language: language, tier: tiers, lemma_folded: slice)
+                         .select(:lemma_folded, :passage_count)
+                         .each { |row| out[row[:lemma_folded]] += row[:passage_count].to_i }
+        end
+        out
+      end
+
+      # The matching denominator: the language's passage-lemma rows in +tiers+.
+      def language_total(fulltext, language:, tiers:)
+        fulltext[TABLE].where(language: language, tier: tiers).sum(:passage_count).to_i
+      end
+
       # etym's per-reflex counts for ONE language: { folded => { tier => count } }
       # over the folded list — the composite index makes each folded value a
       # point lookup with language as the contiguous next column.

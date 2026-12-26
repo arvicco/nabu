@@ -120,6 +120,27 @@ discover is untouched:
   `…/tei:div/tei:div[@n='$1']`; the header's citeStructure agrees with
   the xpath (one level, section). The sigla div (`n="sigla"`) and
   sections 1-2 kept.
+## Two-reading samples (`choice/`)
+
+Two trimmed real latinLit editions whose `<choice>` elements hold two
+readings of one place, under `choice/` so the main latinLit discover is
+untouched. Cut 2026-12-26 from the local canonical snapshot
+(`canonical/perseus-latin/`), header kept whole, no `__cts__.xml` (the
+parser test passes the urn):
+
+- `choice/data/phi0914/phi001/phi0914.phi001.perseus-lat2.xml` — Livy,
+  Ab urbe condita (Weissenborn–Müller). The transcription keeps the
+  print's misreadings as `<sic>` beside the editor's `<corr>` (3,853
+  choices in the whole file). Sections kept: 1.1.1 (no choice), 1.8.2
+  and 1.8.3 (`<sic>` before `<corr>`), 4.17.1 (a choice inside `<del>`),
+  21.1.1 (two choices: "Uarthagmienses"/"Carthaginienses",
+  "nomano"/"Romano") and 22.2.1 (the file's one `<corr>` written before
+  its `<sic>`); every other division removed, blank lines squeezed.
+- `choice/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml` — Vergil,
+  Aeneid: 2.195–198 (`<orig>Larissaeus</orig><reg>Larisaeus</reg>`) and
+  12.210–212 (`<sic>gesture</sic> <corr>gestare</corr>`) kept; the other
+  lines and books removed.
+
 ## Edition-coverage samples (`versions/`)
 
 Trimmed real files for the rule that decides which editions of one work
@@ -139,8 +160,38 @@ cut: removed divs only, nothing rewritten).
   21–45) books 1, 6 and 31. `perseus-lat3` (OCT, books 1–10 and 21–30)
   is left out: it adds nothing lat2 does not.
 - `versions/greekLit/data/tlg0007/tlg067/` — Plutarch, Moralia: `perseus-eng4`
-  sections 1–2; `perseus-eng3` the same plus its one "intro" section (the
-  only label eng3 holds beyond eng4).
+  (Simon Ford) sections 1–2; `perseus-eng3` (Frank Cole Babbitt, Loeb) the
+  same labels plus its one "intro" section. Two translators: the labels
+  nearly match, the English does not.
 - `versions/greekLit/data/tlg0557/tlg003a/` — Epictetus, Enchiridion:
-  `perseus-eng4` cites section.sentence (section A, sentences 1–3);
-  `perseus-eng3` cites sentence alone (preface, 1, 2).
+  `perseus-eng4` (Thomas Wentworth Higginson) cites section.sentence
+  (section A, sentences 1–3); `perseus-eng3` (George Long) cites sentence
+  alone (preface, 1, 2).
+- `versions/greekLit/data/tlg0012/tlg001/` — Homer, Iliad, the
+  two-translator pair: `perseus-eng4` (Samuel Butler, 1898) and
+  `perseus-eng3` (A. T. Murray, Loeb 1924–1925), each cut to book 1's
+  first two cards (Butler 1.1 and 1.40, Murray 1.1 and 1.33); the textgroup
+  and work `__cts__.xml` kept whole. Cut 2026-12-26 by the same DOM cut
+  (removed divs only; Nokogiri re-serialises attribute whitespace).
+
+## Superseded attic copy (`attic/`)
+
+A work folder with its attic, for the rule that skips an attic copy which
+does not parse while its work holds a live edition of the same language
+(`Perseus#parse`, "Superseded attic copies"). Cut 2026-12-26 from the
+box's `canonical/perseus-latin/` (a DOM cut: trailing body children
+removed, nothing rewritten).
+
+The test assembles a workdir from the two halves: `live/` is the work's
+live tree, `retired/` goes under the workdir's `.attic/` (a dot folder is
+not kept in the fixture tree itself).
+
+- `attic/latinLit/retired/data/phi0474/phi051/phi0474.phi051.perseus-eng1.xml`
+  — Cicero, Cato Maior, Falconer's translation as upstream encoded it
+  until it was replaced: the header declares div citation (chapter/section divs)
+  over a body cited by milestones, so it does not parse. Upstream deleted
+  it; the box keeps it in the attic. Kept: the teiHeader and the first
+  six children of the translation div (sections 1–3).
+- `attic/latinLit/live/data/phi0474/phi051/phi0474.phi051.perseus-eng2.xml` —
+  its live successor, the same translation re-encoded with section divs.
+  Kept: the teiHeader and the first three section divs.

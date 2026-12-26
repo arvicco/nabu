@@ -149,6 +149,7 @@ module Nabu
         @incomplete_hint = nil
         @place_note = nil
         @expansion_clipped = false
+        lang, lect = stage_language(lang, lect)
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
                                    from: from, to: to, place: place, facets: facets, lect: lect, script: script,
                                    within: within, date_basis: date_basis)

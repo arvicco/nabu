@@ -24,7 +24,8 @@ module Nabu
         "relevance-ranked and bounded (default " \
         "#{SEARCH_DEFAULT_LIMIT}, max #{SEARCH_MAX_LIMIT}) with an honest 'showing k' note; " \
         "each carries urn, language, license_class, and source — PRESERVE the license fields " \
-        "when quoting — and, when its document is dated, `date` {span, basis, century}. " \
+        "when quoting — and, when its document is dated, `date` {span, basis, century, the signed " \
+        "not_before/not_after, and `edition` — the print year — when the date is the text's}. " \
         "`meter`/`meter_pattern` (text search only) restrict hits to metrically " \
         "SCANNED passages — the pedecerto (Latin) / hypotactic (Greek) meter enrichment layer; " \
         "the note names that layer or explains an empty one. `words` (text search only) is the " \
@@ -46,6 +47,14 @@ module Nabu
         "`scan: true` walks every match); `count: true` returns the exact total instead. " \
         "Use nabu_show with a hit's urn for " \
         "the full passage, nabu_status for what the corpus covers.".freeze
+
+      # The `lang` argument of the two tools that take a stage in it
+      # (Query::LanguageStage).
+      LANG_STAGE_DESCRIPTION =
+        "ISO-639-3 passage language filter: grc, lat, chu, got, orv, eng, … — or a language with its " \
+        "stage (lat:med, grc:koi): that language's passages in documents of that stage or one under it, " \
+        "the stage applied as `lect` applies it (the text, lemma, near, scan and count lanes; the other " \
+        "lanes refuse a stage)"
 
       SEARCH_SCHEMA = {
         type: "object",
@@ -71,7 +80,9 @@ module Nabu
                                 "with query. An inflected form (tulit) misses and returns `form_of`: " \
                                 "the lemmas it belongs to, with counts." },
           morph: { type: "string",
-                   description: "Morphology facets, only WITH lemma: comma-joined key=value in " \
+                   description: "Morphology facets WITH lemma, or alone WITH lang or source (every passage " \
+                                "of that language or source holding such a token, whatever its lemma; " \
+                                "a long walk stops and says so): comma-joined key=value in " \
                                 "Universal Dependencies vocabulary (case, number, gender, person, " \
                                 "tense, mood, voice, degree; values dat, pl/sg, masc, aor, opt, " \
                                 "sub…), all required. E.g. \"case=dat,number=pl\". UD treebanks " \
@@ -109,7 +120,7 @@ module Nabu
                     description: "With near: max words between the two terms (default " \
                                  "#{SEARCH_DEFAULT_WINDOW}; 0 = adjacent)." },
           lang: { type: "string",
-                  description: "ISO-639-3 passage language filter: grc, lat, chu, got, orv, eng, …" },
+                  description: LANG_STAGE_DESCRIPTION },
           license: { type: "string", enum: LICENSE_CLASSES,
                      description: "Exact effective license class filter." },
           source: { type: "string",
@@ -315,7 +326,7 @@ module Nabu
       # const: the --translations composition set
       TRANSLATIONS_ARGS = %w[translations query lang license source axis limit include_restricted].freeze
       # const: the sibling-editions lane's label in its edition_note
-      EDITIONS_LANE = "sibling translation editions (show --parallel's pairing); hits are the original " \
+      EDITIONS_LANE = "sibling translation editions (the translation-beside pairing); hits are the original " \
                       "passages each matching translation line aligns to"
       # const: the --annotations composition set
       ANNOTATIONS_ARGS = %w[annotations query lang license source axis limit include_restricted].freeze
@@ -335,6 +346,16 @@ module Nabu
       # const: the text walk's filter set (axis and facets checked beside it)
       TEXT_WALK_FILTERS = %i[lang license source from to place kind meter meter_pattern lect script
                              date_basis].freeze
+
+      # The lanes of nabu_search that read the language alone (a stage in
+      # `lang` is refused there in a sentence, never dropped); the text,
+      # lemma, near, scan and count lanes take it (Query::LanguageStage).
+      STAGELESS_SEARCH_LANES = {
+        "similar_to" => ->(args) { args["similar_to"] }, "sense" => ->(args) { !args["sense"].nil? },
+        "translations" => ->(args) { args["translations"] == true },
+        "annotations" => ->(args) { args["annotations"] == true }, "fuzzy" => ->(args) { args["fuzzy"] == true },
+        "gloss" => ->(args) { !args["gloss"].nil? && args["lemma"].nil? }
+      }.freeze
 
       private
 
@@ -380,7 +401,15 @@ module Nabu
         note("beta code decoded: #{echo} — #{text}")
       end
 
+      def refuse_staged_lane!(args)
+        return unless Query::LanguageStage.staged?(args["lang"])
+
+        lane = STAGELESS_SEARCH_LANES.find { |_name, test| test.call(args) }&.first or return
+        raise InvalidArguments, "#{Query::LanguageStage.refusal(args['lang'])} (#{lane} reads the language alone)"
+      end
+
       def search_lanes(args)
+        refuse_staged_lane!(args)
         return similar_neighbors(args) if args["similar_to"]
         return sense_search(args) unless args["sense"].nil?
         raise InvalidArguments, "sense_gloss applies with sense only" if args["sense_gloss"] == true
@@ -388,6 +417,7 @@ module Nabu
         return annotations_search(args) if args["annotations"] == true
         return fuzzy_search(args) if args["fuzzy"] == true
         return gloss_search(args) if !args["gloss"].nil? && args["lemma"].nil?
+        return morph_walk_search(args) if !args["morph"].nil? && args["lemma"].nil? && args["query"].nil?
 
         term, mode = search_term(args)
         morph = search_morph(args, mode)
@@ -609,11 +639,13 @@ module Nabu
       # the span of the original that line covers (show --parallel's
       # labels; covers_last null when the look-ahead was cut).
       def edition_match(result, slugs)
-        { urn: result.urn, language: result.language, license_class: result.license_class,
-          source: slugs[result.urn], document: result.document_title,
-          translation_urn: result.translation_urn, translation_language: result.translation_language,
-          snippet: result.snippet, covers_first: result.covers_first, covers_last: result.covers_last,
-          text: truncate(result.text) }.merge(credit_field(result))
+        match = { urn: result.urn, language: result.language, license_class: result.license_class,
+                  source: slugs[result.urn], document: result.document_title,
+                  translation_urn: result.translation_urn, translation_language: result.translation_language,
+                  snippet: result.snippet, covers_first: result.covers_first, covers_last: result.covers_last,
+                  text: truncate(result.text) }
+        match[:translator] = result.translator if result.translator
+        match.merge(credit_field(result))
       end
 
       # The registry slugs whose sibling editions are translations
@@ -757,6 +789,9 @@ module Nabu
       def count_search(mode, term, catalog:, fulltext:, include_restricted:, filters:, left_out: nil)
         exclude = include_restricted ? [] : EXCLUDED_LICENSE_CLASSES
         total = search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters, exclude: exclude)
+        @counted_stage = @counter.language_stage
+        @counted_copies = @counter.respond_to?(:copies_note) ? @counter.copies_note : nil
+        @counted_floor = @counter.respond_to?(:count_note) ? @counter.count_note : nil
         # The lemma count holds the classes out itself (layer rows by their
         # own class, LemmaSearch#count); the text count subtracts them here.
         if mode != :lemma && !include_restricted && filters[:license].nil?
@@ -765,9 +800,20 @@ module Nabu
           end
         end
         held_out = include_restricted ? "" : " (restricted license classes held out)"
-        note = "#{total} matching #{total == 1 ? 'passage' : 'passages'} — every match counted under the " \
-               "filters, never sampled#{held_out}"
-        json(with_left_out({ count: total, note: note }, left_out))
+        stage = @counted_stage
+        within = " in #{stage.name}" if stage
+        note = if @counted_floor
+                 "at least #{total} matching #{total == 1 ? 'passage' : 'passages'}#{within}#{held_out} — " \
+                   "#{@counted_floor}"
+               else
+                 "#{total} matching #{total == 1 ? 'passage' : 'passages'}#{within} — every match counted under " \
+                   "the filters, never sampled#{held_out}"
+               end
+        note += "; #{@counted_copies}" if @counted_copies
+        payload = { count: total, note: note }
+        payload[:count_bounded] = true if @counted_floor
+        payload[:stage] = { lect: stage.lect, name: stage.name } if stage
+        json(with_left_out(payload, left_out))
       rescue Nabu::Error => e
         raise InvalidArguments, e.message
       end
@@ -775,16 +821,16 @@ module Nabu
       def search_total(mode, term, catalog:, fulltext:, filters:, exclude: [])
         facets = (filters[:facets] || {}).merge(filters[:kind] ? { "kind" => filters[:kind] } : {})
         if mode == :lemma
-          return Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext, lects: filters[:lects] || :auto)
-                                   .count(term, **filters.slice(:lang, :license, :morph, :gloss, :source, :sources,
-                                                                :from, :to, :place, :lect, :script, :date_basis),
-                                          facets: facets.empty? ? nil : facets, exclude: exclude)
+          @counter = Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext, lects: filters[:lects] || :auto)
+          return @counter.count(term, **filters.slice(:lang, :license, :morph, :gloss, :source, :sources,
+                                                      :from, :to, :place, :lect, :script, :date_basis),
+                                      facets: facets.empty? ? nil : facets, exclude: exclude)
         end
 
-        Query::Search.new(catalog: catalog, fulltext: fulltext, lects: filters[:lects] || :auto)
-                     .count(term, **filters.slice(:lang, :license, :from, :to, :place, :meter, :meter_pattern,
-                                                  :lect, :script, :date_basis, :source, :sources),
-                                  facets: facets.empty? ? nil : facets)
+        @counter = Query::Search.new(catalog: catalog, fulltext: fulltext, lects: filters[:lects] || :auto)
+        @counter.count(term, **filters.slice(:lang, :license, :from, :to, :place, :meter, :meter_pattern,
+                                             :lect, :script, :date_basis, :source, :sources),
+                             facets: facets.empty? ? nil : facets)
       end
 
       # [term, :text | :lemma], enforcing the XOR.
@@ -809,13 +855,53 @@ module Nabu
         lemma ? [lemma, :lemma] : [query, :text]
       end
 
-      # The morph facet string, only valid WITH a lemma (bare morphology search
-      # is out of scope — it would scan every annotated passage). nil when
-      # absent. Malformed facets raise via the query layer (rescued in #search).
+      # Morphology with no lemma and no query: one language's (or one
+      # source's) annotated passages walked for the morphology, whatever the
+      # lemma (Query::LemmaSearch#morph_scan) — the command line's
+      # `search --morph ... --lang ...`, one code path. Composes with lang,
+      # source, license, limit, count and include_restricted only.
+      def morph_walk_search(args)
+        others = %w[near gloss sense translations annotations fuzzy similar_to scan from to century place kind
+                    facets meter lect script sort words by_work].select { |key| !args[key].nil? && args[key] != false }
+        unless others.empty?
+          raise InvalidArguments, "morph without lemma composes with lang, source, license, limit and count " \
+                                  "only — not #{others.join(', ')}"
+        end
+        morph = string_arg(args, "morph")
+        catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
+        source, = search_scope(args, catalog)
+        unless args["lang"] || source
+          raise InvalidArguments, "morph without lemma needs lang or source: the walk reads one language's " \
+                                  "or one source's annotated passages"
+        end
+        fulltext = search_index(:lemma) or return note(LEMMA_REBUILDING_NOTE)
+        license = license_arg(args)
+        exclude = args["include_restricted"] == true ? [] : EXCLUDED_LICENSE_CLASSES
+        searcher = Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
+        scope = { lang: args["lang"], source: source, license: license, exclude: exclude }
+        if args["count"] == true
+          total = searcher.morph_scan_count(morph, **scope)
+          return json({ count: total, note: "#{total} matching #{total == 1 ? 'passage' : 'passages'} — every " \
+                                            "annotated passage of the scope walked, never sampled" })
+        end
+
+        limit = clamp(args["limit"], default: SEARCH_DEFAULT_LIMIT, max: SEARCH_MAX_LIMIT)
+        results = searcher.morph_scan(morph, limit: limit, **scope)
+        render_search(results, limit: limit, catalog: catalog, incomplete: searcher.incomplete_hint)
+      rescue Query::MorphFacets::Error, Nabu::Error => e
+        raise InvalidArguments, e.message
+      end
+
+      # The morph facet string beside a lemma (morph with neither lemma nor
+      # query is #morph_walk_search; beside a text query it is refused). nil
+      # when absent. Malformed facets raise via the query layer (rescued in #search).
       def search_morph(args, mode)
         morph = string_arg(args, "morph")
         return nil if morph.nil?
-        raise InvalidArguments, "morph requires lemma (morphology search is anchored on a lemma)" unless mode == :lemma
+        unless mode == :lemma
+          raise InvalidArguments, "morph goes with lemma, or alone with lang or source (a morphology walk) — " \
+                                  "not with a text query"
+        end
 
         morph
       end
@@ -1035,10 +1121,14 @@ module Nabu
       # the seam.
       def search_lect(args)
         lect = string_arg(args, "lect")
-        return [nil, nil] unless lect
+        staged = Query::LanguageStage.staged?(args["lang"])
+        return [nil, nil] unless lect || staged
 
         lects = lects_seam
-        raise InvalidArguments, "lect needs the nabu-lects module — nabu-lects module not synced" unless lects
+        unless lects
+          raise InvalidArguments, "#{lect ? 'lect' : 'a stage in lang'} needs the language registry — " \
+                                  "nabu-lects module not synced"
+        end
 
         [lect, lects]
       end
@@ -1123,6 +1213,10 @@ module Nabu
           # author: present only when the hit's document names one (one
           # read for the page — the show card's author line).
           payload = payload.merge(author: authors[result.urn]) if authors[result.urn]
+          # title: the work the hit comes from (the document's title, as
+          # +document+ carries it), present only when held.
+          title = Query::Search.held_title(result.document_title, result.urn)
+          payload = payload.merge(title: title) if title
           # date: present only when the hit's document is dated (a sort:
           # "date" page already set it, undated included).
           fact = facts.fetch(result.urn, {})
@@ -1169,6 +1263,7 @@ module Nabu
       # when the word is itself a lemma there or nothing carries it; an
       # unbuilt index is a clause naming the build, never a scan.
       def lemma_form_of(term, lang, catalog, fulltext)
+        lang = Query::LanguageStage.code(lang) if Query::LanguageStage.staged?(lang) # spellings are the language's
         found = Query::FormOf.new(catalog: catalog, fulltext: fulltext).run(term, language: lang)
         return { rows: [], clause: found.notes.last } if found.status == :unindexed
         return nil unless found.found?
@@ -1228,7 +1323,12 @@ module Nabu
       def date_payload(date)
         return { span: nil, basis: nil, century: nil } unless date.dated?
 
-        { span: date.span, basis: date.date_class || "artifact", century: Nabu::Timeline.century_label(date.century) }
+        payload = { span: date.span, basis: date.date_class || "artifact",
+                    century: Nabu::Timeline.century_label(date.century) }
+        # the signed bounds beside the span, as on every text hit's date
+        payload[:not_before] = date.not_before if date.not_before
+        payload[:not_after] = date.not_after if date.not_after
+        payload
       end
 
       # One line that makes "no matches" interpretable without a second call.

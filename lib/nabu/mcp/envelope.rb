@@ -23,7 +23,8 @@ module Nabu
         "cigs" => "Cigs",
         "osl" => "Osl",
         "unikemet" => "Unikemet",
-        "jsesh-signs" => "JseshSigns"
+        "jsesh-signs" => "JseshSigns",
+        "ucd" => "Ucd"
       }.freeze
 
       # Place-ref namespace → the gazetteer source that answers it.

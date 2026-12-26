@@ -416,6 +416,13 @@ hands: on the
 Finnish People, and one song opened whole: on the
 [Uralic desk]({{ '/axis/uralic/' | relative_url }}#for-the-uralicist).
 
+### For the Celticist
+
+Bread followed from the Old Cornish glossary through the Old Irish
+glosses and the Book of the Anchorite to a Gaulish dedication on stone:
+on the
+[Celtic desk]({{ '/axis/celtic/' | relative_url }}#for-the-celticist).
+
 ### One word in three canons: dharma, dhamma, ཆོས
 
 *dharma* followed through the Sanskrit, Pāli and Tibetan canons, one

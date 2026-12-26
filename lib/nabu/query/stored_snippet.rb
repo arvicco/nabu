@@ -74,14 +74,17 @@ module Nabu
       # A windowed snippet of the STORED +text+ with the earliest matched term
       # in [brackets]. +terms+ are the pristine query tokens to locate; +exact+
       # switches to literal (NFC) location for the glyph-exact mode; +word+
-      # narrows to the earliest whole-word occurrence.
-      def build(text:, language:, terms:, exact: false, word: false)
+      # narrows to the earliest whole-word occurrence. +preferred+ (folded
+      # mode): terms located FIRST — a quoted phrase, bracketed whole when it
+      # locates, before the earliest of its loose words is taken.
+      def build(text:, language:, terms:, exact: false, word: false, preferred: [])
         exempt = Nabu::Normalize.nfc_exempt?(language)
         display = normalized_display(text, exempt: exempt)
         span = if exact
                  locate_literal(display, terms, exempt: exempt, word: word)
                else
-                 locate_folded(display, terms, language, word: word)
+                 (preferred.empty? ? nil : locate_folded(display, preferred, language, word: word)) ||
+                   locate_folded(display, terms, language, word: word)
                end
         span ? window(display, span) : leading(display)
       end

@@ -66,12 +66,16 @@ module Nabu
     # 2026-12-26 twenty-fifth cut carried twelve reconstruction nodes for the
     # Wiktionary proto shelves and the ladders of Portuguese, Aramaic, Mon,
     # Odia, Tagalog, Dhivehi and Cherokee: 516 → 531 anchors, 252 → 274
-    # stages, 367 → 389 codemap).
+    # stages, 367 → 389 codemap; the same day's twenty-sixth cut carried
+    # Mozarabic, Lydian, Gaulish, Canaanite with Ammonite, Old South
+    # Arabian, Zhang-Zhung and the Phrygian stages, and re-parented the
+    # Canaanite, Sabaic and Gaulish anchors and Sanskrit: 531 → 538
+    # anchors, 274 → 277 stages, 389 → 390 codemap).
     module RegistryCensus
-      ANCHORS = 531
-      STAGES = 274
+      ANCHORS = 538
+      STAGES = 277
       VARIETIES = 75
-      CODEMAP_ROWS = 389
+      CODEMAP_ROWS = 390
 
       # The one-line census rendering shared by status/list surfaces.
       LINE = [

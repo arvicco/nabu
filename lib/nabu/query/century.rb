@@ -2,6 +2,7 @@
 
 require_relative "../timeline"
 require_relative "../normalize"
+require_relative "../store/century_words"
 require_relative "date_basis"
 require_relative "catalog_join"
 
@@ -23,21 +24,69 @@ module Nabu
     # counts the documents whose range spans more than one century, so the CLI
     # prints "bucketed by earliest year; N span multiple centuries".
     #
+    # == Words and the rate per million
+    #
+    # For a query of one word, or one prefix (στρατηγ*), each century also
+    # carries the matching WORDS — every token of the full-text index the
+    # term (or prefix) names, read from the index's per-token record
+    # (fts5vocab, instance grain), a word repeated in a passage counted each
+    # time — and the rate per million words: those words ÷ every word of
+    # the dated documents of that century in the same language and licence
+    # (Store::CenturyWords, the precompiled denominator) × 1,000,000. Both
+    # sides are counted by the index's one tokenizer and bucketed by the
+    # same dated rows (Store::CenturyWords.dated_dataset). The rate is left
+    # out, with the reason in +rate+, when the denominator is not built,
+    # when the query is more than one word, or under --place (the
+    # denominator is not kept by place); under a date window a century the
+    # window cuts carries no rate (its denominator is the whole century).
+    #
     # The signed century index (Nabu::Timeline) is the bucket key AND the
     # chronological sort key (-2 < -1 < 1 < 2 = 2c BCE, 1c BCE, 1c CE, 2c CE),
     # so buckets need only be sorted by index.
     class Century
-      # One century's tally: signed index, human label, document count.
-      Bucket = Data.define(:index, :label, :documents)
+      # One century's tally: signed index, human label, document count; with
+      # a rate, the matching words and the century's words (+denominator+).
+      Bucket = Data.define(:index, :label, :documents, :words, :denominator) do
+        def initialize(index:, label:, documents:, words: nil, denominator: nil)
+          super
+        end
+
+        # Matching words per million words of the century; nil without both.
+        def per_million
+          return nil if words.nil? || denominator.nil? || !denominator.positive?
+
+          words * 1_000_000.0 / denominator
+        end
+      end
 
       # The histogram + the honest denominators. +query+ echoes the term when
       # one was given (nil otherwise); +multi_century+ is the earlier-shift note.
-      Result = Data.define(:buckets, :total_documents, :multi_century, :query)
+      # +rate+ says whether the per-million column is given: :given, or why
+      # not — :unbuilt (no word counts yet), :phrase (more than one word),
+      # :place (no denominator by place); nil without a query. +terms+ are
+      # the folded words counted (a trailing * marks a prefix).
+      Result = Data.define(:buckets, :total_documents, :multi_century, :query, :rate, :terms) do
+        def initialize(buckets:, total_documents:, multi_century:, query:, rate: nil, terms: [])
+          super
+        end
+
+        def words = buckets.sum { |bucket| bucket.words.to_i }
+      end
 
       # Passage-id slices for the IN lookup (SQLite bound-variable ceiling), the
       # vocab/parallels precedent.
       # const: SQLite bound-parameter comfort, not a corpus claim
       SLICE = 500
+
+      # One folded word, optionally a prefix: what the index stores as a token.
+      WORD = /\A[\p{L}\p{M}\p{N}]+\*?\z/
+
+      # The upper bound of a prefix range: sorts after every token the
+      # prefix begins (SQLite compares the UTF-8 bytes).
+      PREFIX_END = "\u{10FFFF}"
+
+      # The per-token view of the full-text index, created per connection.
+      VOCAB_TABLE = :century_vocab
 
       def initialize(catalog:, fulltext: nil)
         @catalog = catalog
@@ -47,52 +96,39 @@ module Nabu
       def run(query: nil, lang: nil, license: nil, from: nil, to: nil, place: nil)
         rows = dated_documents(lang: lang, license: license, from: from, to: to, place: place)
         term = query.to_s.strip
-        rows = restrict_to_term(rows, term, lang: lang) unless term.empty?
-        build_result(rows, term.empty? ? nil : term)
+        return build_result(rows, nil) if term.empty?
+
+        rows = restrict_to_term(rows, term, lang: lang)
+        terms = word_terms(term)
+        rate = rate_status(terms, place: place)
+        return build_result(rows, term).with(rate: rate, terms: terms || []) unless rate == :given
+
+        words = words_by_century(rows, word_counts(terms, lang: lang))
+        denominators = denominators(lang: lang, license: license)
+        build_result(rows, term, words: words, denominators: denominators, window: [from, to])
+          .with(rate: rate, terms: terms)
       end
 
       private
 
       # Every dated, visible document as { document_id, not_before, not_after },
-      # with the optional language/license/date/place filters applied directly
-      # on the timeline join (one table, so no correlated EXISTS needed here).
-      # DOCUMENT-grain rows only (passage_seq_from NULL): a chronicle's
+      # with the optional language/license/date/place filters applied on the
+      # dated rows Store::CenturyWords buckets (one table, so no correlated
+      # EXISTS needed here). DOCUMENT-grain rows only: a chronicle's
       # passage-grain annal rows (P16-3) would count one document dozens of
       # times in a histogram labelled "documents" — its document-grain
       # envelope row represents it here instead. Upstream dates only
       # (P122-1): silver estimates never enter the diachrony.
       def dated_documents(lang:, license:, from:, to:, place:)
         axes = Sequel[:document_axes]
-        upstream = Store::SilverDates.upstream(@catalog[:document_axes], axes: axes)
-        ds = upstream
-             .join(:documents, id: axes[:document_id])
-             .join(:sources, id: Sequel[:documents][:source_id])
-             .where(Sequel[:documents][:withdrawn] => false)
-             .where(axes[:passage_seq_from] => nil)
+        ds = Store::CenturyWords.dated_dataset(@catalog)
         ds = ds.where(Sequel[:documents][:language] => lang) if lang
-        ds = ds.where(license_expr => license) if license
+        ds = ds.where(Store::CenturyWords.license_expr => license) if license
         ds = ds.where(CatalogJoin.window_match(axes, from: from, to: to)) if from || to
         ds = ds.where(Sequel.ilike(axes[:place_name], place)) if place
-        ds = ds.where(text_date(axes))
         ds.select(axes[:document_id].as(:document_id),
                   axes[:not_before].as(:not_before),
                   axes[:not_after].as(:not_after)).all
-      end
-
-      # TRUE for any row but an edition-class one, and for an edition row
-      # (a print year) only when its document has no other upstream dated
-      # document-grain row — the search window's rule (CatalogJoin#text_date),
-      # so a work held with its composition date never buckets again at
-      # its print.
-      def text_date(axes)
-        klass = ->(table) { Sequel.function(:coalesce, table[:date_class], DateBasis::ARTIFACT) }
-        other = Sequel[:text_axes]
-        texts = Store::SilverDates.upstream(@catalog.from(Sequel.as(:document_axes, :text_axes)), axes: other)
-                                  .where(other[:document_id] => axes[:document_id], other[:passage_seq_from] => nil)
-                                  .where(Sequel.|(Sequel.~(other[:not_before] => nil),
-                                                  Sequel.~(other[:not_after] => nil)))
-                                  .exclude(klass.call(other) => DateBasis::EDITION)
-        Sequel.|(Sequel.~(klass.call(axes) => DateBasis::EDITION), ~texts.exists)
       end
 
       # Keep only timeline rows whose document attests the term (any live passage,
@@ -129,27 +165,122 @@ module Nabu
         ids
       end
 
-      def build_result(rows, query)
-        buckets = Hash.new(0)
-        multi = 0
-        total = 0
+      # -- the rate per million ---------------------------------------------
+
+      # The folded tokens a one-word (or one-prefix) query names, one per
+      # fold variant; nil for anything else (a phrase, several words, an
+      # operator).
+      def word_terms(term)
+        variants = Nabu::Normalize.query_forms(term).map(&:strip).uniq
+        return nil unless variants.all? { |variant| WORD.match?(variant) }
+
+        variants
+      end
+
+      def rate_status(terms, place:)
+        return :phrase if terms.nil?
+        return :place if place
+        return :unbuilt if @fulltext.nil? || !Store::CenturyWords.built?(@catalog)
+
+        :given
+      end
+
+      # { document_id => matching words } — every index token the terms
+      # name, in live passages (of +lang+ when given).
+      def word_counts(terms, lang:)
+        by_passage = passage_word_counts(terms)
+        counts = Hash.new(0)
+        by_passage.keys.each_slice(SLICE) do |slice|
+          ds = @catalog[:passages].where(id: slice, withdrawn: false)
+          ds = ds.where(language: lang) if lang
+          ds.select_map(%i[id document_id]).each { |id, document_id| counts[document_id] += by_passage.fetch(id) }
+        end
+        counts
+      end
+
+      # { passage_id => matching tokens } from the index's per-token record
+      # (the text column only; the language and source columns hold
+      # sentinel tokens). Contentless identity: the instance's doc is the
+      # passage id.
+      def passage_word_counts(terms)
+        @fulltext.synchronize do
+          @fulltext.run("CREATE VIRTUAL TABLE IF NOT EXISTS temp.#{VOCAB_TABLE} " \
+                        "USING fts5vocab(main, #{Store::Indexer::TABLE}, instance)")
+          @fulltext[Sequel[:temp][VOCAB_TABLE]]
+            .where(col: "text_normalized")
+            .where(Sequel.|(*terms.map { |term| term_condition(term) }))
+            .group(:doc)
+            .select_hash(:doc, Sequel.function(:count).*.as(:words))
+        end
+      end
+
+      def term_condition(term)
+        return Sequel.expr(term: term) unless term.end_with?("*")
+
+        prefix = term.chomp("*")
+        Sequel.&(Sequel.expr(:term) >= prefix, Sequel.expr(:term) < "#{prefix}#{PREFIX_END}")
+      end
+
+      # { century index => matching words }: each document's words in every
+      # century one of its dated rows names (two rows in one century count
+      # once — the denominator's rule).
+      def words_by_century(rows, counts)
+        pairs = rows.filter_map do |row|
+          year = row.fetch(:not_before) || row.fetch(:not_after)
+          next if year.nil? || year.zero?
+
+          [row.fetch(:document_id), Nabu::Timeline.century_index(year)]
+        end
+        pairs.uniq.each_with_object(Hash.new(0)) do |(document_id, century), words|
+          words[century] += counts.fetch(document_id, 0)
+        end
+      end
+
+      # { century index => words } of the precompiled denominator, in the
+      # numerator's language and licence.
+      def denominators(lang:, license:)
+        ds = @catalog[Store::CenturyWords::TABLE]
+        ds = ds.where(language: lang, document_language: lang) if lang
+        ds = ds.where(license_class: license) if license
+        ds.group(:century).select_hash(:century, Sequel.function(:sum, :words).as(:words))
+      end
+
+      # A century wholly inside the window (or no window): its denominator
+      # covers what the window kept.
+      def whole_century?(index, window)
+        from, to = window
+        first = index.positive? ? ((index - 1) * 100) + 1 : index * 100
+        last = index.positive? ? index * 100 : ((index + 1) * 100) - 1
+        (from.nil? || from <= first) && (to.nil? || last <= to)
+      end
+
+      # A document counts once per century its rows name (several date rows
+      # in one century are one document there) and once in the total; it
+      # spans centuries when any of its rows does.
+      def build_result(rows, query, words: nil, denominators: nil, window: [nil, nil])
+        pairs = Set.new
+        documents = Set.new
+        spanning = Set.new
         rows.each do |row|
           nb = row.fetch(:not_before)
           na = row.fetch(:not_after)
           year = nb || na
           next if year.nil?
 
-          buckets[Nabu::Timeline.century_index(year)] += 1
-          total += 1
-          multi += 1 if nb && na && Nabu::Timeline.century_index(nb) != Nabu::Timeline.century_index(na)
+          id = row.fetch(:document_id)
+          pairs << [id, Nabu::Timeline.century_index(year)]
+          documents << id
+          spanning << id if nb && na && Nabu::Timeline.century_index(nb) != Nabu::Timeline.century_index(na)
         end
-        ordered = buckets.sort_by { |index, _| index }
-                         .map { |index, n| Bucket.new(index: index, label: Nabu::Timeline.century_label(index), documents: n) }
+        buckets = pairs.each_with_object(Hash.new(0)) { |(_, index), counts| counts[index] += 1 }
+        total = documents.size
+        multi = spanning.size
+        ordered = buckets.sort_by { |index, _| index }.map do |index, n|
+          denominator = denominators && whole_century?(index, window) ? denominators[index]&.to_i : nil
+          Bucket.new(index: index, label: Nabu::Timeline.century_label(index), documents: n,
+                     words: words&.fetch(index, 0), denominator: denominator)
+        end
         Result.new(buckets: ordered, total_documents: total, multi_century: multi, query: query)
-      end
-
-      def license_expr
-        Sequel.function(:coalesce, Sequel[:documents][:license_override], Sequel[:sources][:license_class])
       end
     end
   end
