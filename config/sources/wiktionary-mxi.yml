@@ -11,8 +11,8 @@ wiktionary-mxi:   # 02-sources row 941
                  # per-language page (below kaikki's listing threshold).
   # English Wiktionary's Mozarabic entries (lang_code mxi, stored mxi):
   # Mozarabic words written in Hebrew and Arabic script, with their
-  # transliterations and Latin etymons. Beside it: no Mozarabic text or
-  # dictionary is held. The WiktionaryKaikki mold on the
+  # transliterations and Latin etymons. Beside it: one Mozarabic document
+  # filed in the local library (local-library). The WiktionaryKaikki mold on the
   # wiktextract route (the split of the shared dump, no request of its
   # own); CC BY-SA + GFDL → attribution.
   sync_policy: manual

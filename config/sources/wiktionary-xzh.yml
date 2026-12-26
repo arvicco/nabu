@@ -10,9 +10,9 @@ wiktionary-xzh:   # 02-sources row 946
                  # 2026-10-30 extraction). Upstream advertises no
                  # per-language page (below kaikki's listing threshold).
   # English Wiktionary's Zhang-Zhung entries (lang_code xzh, stored xzh):
-  # Zhang-Zhung words of the Bon glossaries in Tibetan script. Beside it: the
-  # Classical Tibetan Wiktionary shelf (wiktionary-bo). The WiktionaryKaikki mold
-  # on the
+  # Zhang-Zhung words in Tibetan script. Beside it: the five Zhang-Zhung
+  # documents of Old Tibetan Documents Online (otdo) and the Classical
+  # Tibetan Wiktionary shelf (wiktionary-bo). The WiktionaryKaikki mold on the
   # wiktextract route (the split of the shared dump, no request of its
   # own); CC BY-SA + GFDL → attribution.
   sync_policy: manual

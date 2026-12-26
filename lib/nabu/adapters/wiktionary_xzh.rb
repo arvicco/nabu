@@ -6,8 +6,8 @@ module Nabu
   module Adapters
     # Wiktionary-Zhang-Zhung: English Wiktionary's Zhang-Zhung entries from
     # kaikki.org's wiktextract extraction (the lang_code "xzh" split), on
-    # the shared WiktionaryKaikki base — Zhang-Zhung words of the Bon glossaries
-    # in Tibetan script.
+    # the shared WiktionaryKaikki base — Zhang-Zhung words in Tibetan
+    # script.
     #
     # Stored language xzh — Wiktionary's code, verbatim (the registry anchor).
     #
