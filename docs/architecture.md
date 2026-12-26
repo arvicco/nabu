@@ -1037,7 +1037,9 @@ reader-side twin of §9 and adds no engine of its own.
   sign lists do not hold answers a miss: the empty sign-card keys plus
   `note` ("No sign is held under …"), `nearest` (the sign names spelled
   closest to it, `SignList#nearest`, empty when none) and `takes` (what the
-  screen takes). A miss, and any corpus state the tool says in words, is a
+  screen takes), built once by `Query::SignCard.miss_payload` — the
+  command line's `nabu char` prints the same miss (and `--json` the same
+  keys). A miss, and any corpus state the tool says in words, is a
   plain note; the failure colour is kept for a request that failed. The
   tool's notes carry no phase code, no tool name and no talk of contracts
   (`test/mcp/tools_wording_test.rb`).

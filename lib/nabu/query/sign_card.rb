@@ -135,6 +135,33 @@ module Nabu
         }
       end
 
+      # -- the miss, said one way everywhere ---------------------------------
+      #
+      # A sign name no held list carries is answered the same on the
+      # command line (`nabu char`), by the assistants' sign tool and on the
+      # sign screen: the plain note, the sign names nearest a mistyped one,
+      # and what the lookup takes.
+
+      # A sign lookup that found nothing (%<input>s: what was asked).
+      NO_SIGN = "No sign is held under \"%<input>s\"."
+      # What the lookup takes, said on a miss.
+      TAKES = "Give one hieroglyph (𓅃), one cuneiform sign (𒀭), one Han character (水), " \
+              "a sign name or reading (AN, szesz) or a catalogue code (S34, G5, MZL10)."
+
+      # The miss payload: the empty card payload (its keys unchanged —
+      # candidates stays the ambiguity list) plus note, nearest (the
+      # #nearest candidates, [] when none or no list is held) and takes.
+      def self.miss_payload(input, nearest: [])
+        json_payload(Result.new(input: input, card: nil, candidates: [])).merge(
+          "note" => format(NO_SIGN, input: input),
+          "nearest" => nearest.map do |candidate|
+            { "name" => candidate.name, "codepoints" => candidate.codepoints || [],
+              "glyph" => candidate.glyph, "form_of" => candidate.form_of }
+          end,
+          "takes" => TAKES
+        )
+      end
+
       def self.card_record(card)
         {
           "name" => card.name, "uname" => card.uname, "oid" => card.oid,

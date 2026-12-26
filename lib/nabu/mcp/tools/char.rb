@@ -31,9 +31,8 @@ module Nabu
       # the Han lane takes.
       HAN_CHARACTER = /\A\p{Han}\z/
 
-      # What the tool takes, said on a miss.
-      CHAR_TAKES = "Give one hieroglyph (𓅃), one cuneiform sign (𒀭), one Han character (水), " \
-                   "a sign name or reading (AN, szesz) or a catalogue code (S34, G5, MZL10)."
+      # What the tool takes, said on a miss (the command line's own words).
+      CHAR_TAKES = Query::SignCard::TAKES
 
       CHAR_SCHEMA = {
         type: "object",
@@ -134,17 +133,8 @@ module Nabu
       # candidates stays the ambiguity list) plus the plain note, the sign
       # names nearest a mistyped one, and what the tool takes.
       def sign_miss_payload(input)
-        empty = Query::SignCard::Result.new(input: input, card: nil, candidates: [])
         list = resolve_sign_list
-        nearest = list ? sign_card_query(list).nearest(input) : []
-        Query::SignCard.json_payload(empty).merge(
-          "note" => format(NO_SIGN_NOTE, input: input),
-          "nearest" => nearest.map do |candidate|
-            { "name" => candidate.name, "codepoints" => candidate.codepoints || [],
-              "glyph" => candidate.glyph, "form_of" => candidate.form_of }
-          end,
-          "takes" => CHAR_TAKES
-        )
+        Query::SignCard.miss_payload(input, nearest: list ? sign_card_query(list).nearest(input) : [])
       end
 
       # The Han card: the very payload `nabu char 水 --json` prints, plus

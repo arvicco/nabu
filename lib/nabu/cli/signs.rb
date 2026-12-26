@@ -696,14 +696,25 @@ module Nabu
         end
         return if (kana || reading_shaped) && reading_char_card(config, input)
 
-        if options[:json]
-          empty = Nabu::Query::SignCard::Result.new(input: input, card: nil, candidates: [])
-          say JSON.pretty_generate(Nabu::Query::SignCard.json_payload(empty))
-        else
-          say "#{input}: resolved neither as an OSL sign name/value/list number, a Unikemet " \
-              "Gardiner-style code, nor a held Han reading — said plainly (input shapes: " \
-              "SAR · szesz · idx · MZL535 · 852 · G5 · wen · ひと)"
+        print_sign_miss(config, input)
+      end
+
+      # The miss, built by the code the sign tool and the sign screen use
+      # (Query::SignCard.miss_payload): the plain note, the sign names
+      # nearest a mistyped one, what the lookup takes — and, here only,
+      # the Han reading lane the command line also tries.
+      def print_sign_miss(config, input)
+        list = Nabu::SignList.load_default(config: config)
+        nearest = list ? Nabu::Query::SignCard.new(sign_list: list).nearest(input) : []
+        miss = Nabu::Query::SignCard.miss_payload(input, nearest: nearest)
+        return say(JSON.pretty_generate(miss)) if options[:json]
+
+        say miss.fetch("note")
+        unless miss.fetch("nearest").empty?
+          names = miss.fetch("nearest").map { |row| [row["name"], row["glyph"]].compact.join(" ") }
+          say "Nearest sign names: #{names.join(' · ')}"
         end
+        say "#{miss.fetch('takes')} A Han reading (wen, ひと) finds its characters too."
       end
 
       # A sign name that is also an Egyptian sign code (F10: the OSL sign
