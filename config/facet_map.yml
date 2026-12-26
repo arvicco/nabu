@@ -871,7 +871,13 @@ sources:
   # -- the dictionary-entry grain (entry_fields → Store::EntryFacetBuilder) --
   # Keys name dictionary_entries.annotations_json fields the adapter mines
   # per ENTRY; values project verbatim, one pair per (entry, value).
-  edrdg:                      # JMdict sense labels, deduped per entry (JMdict_e 2026-07-19 build)
+  "wiktionary-*":             # every Wiktionary shelf (one parser, a slug pattern): the headword's own
+    entry_fields:             # romanization — kaikki `forms` tagged exactly "romanization" — where it differs
+      #                         from the headword (census 2026-12-26 over the held splits, ~600,000 records:
+      #                         Arabic 232,692 · Ancient Greek 69,005 · Korean 59,024 …); the keys let a word
+      #                         typed in Latin letters reach the headword in its script (matar → ματαρ)
+      romanization: { facet: romanization, keys: romanization }
+  edrdg:                  # JMdict sense labels, deduped per entry (JMdict_e 2026-07-19 build)
     entry_fields:
       field: domain           # <field> 34,235 tags as the DTD expands them: computing 10,750 ·
       #                         medicine 2,688 · food, cooking 1,872 · Buddhism 1,524 · law 933 …

@@ -3,6 +3,7 @@
 require "json"
 
 require_relative "../normalize"
+require_relative "../romanization_keys"
 
 module Nabu
   module Adapters
@@ -106,6 +107,11 @@ module Nabu
         "lbor" => "learned-borrowing"
       }.freeze
       BORROWING_RELATIONS = %w[borrowed learned-borrowing].freeze
+
+      # The tag set of a headword romanization in `forms` (census
+      # 2026-12-26 over the held splits: about 600,000 records carry one —
+      # Arabic 232,692 lines, Ancient Greek 69,005, Korean 59,024 …).
+      ROMANIZATION_TAGS = ["romanization"].freeze
 
       # Parse +path+ and return DictionaryEntry values in file order.
       # +language+ is the ISO 639-3 code the entries carry and fold by;
@@ -220,11 +226,33 @@ module Nabu
           body: body_text(record),
           citations: [],
           reflexes: (@reflexes ? reflexes(record) : []) + (@etymons ? etymons(record) : []),
-          crossrefs: @crossrefs ? crossrefs(record) : []
+          crossrefs: @crossrefs ? crossrefs(record) : [],
+          annotations: romanization_annotations(record, headword)
         )
       rescue Nabu::ValidationError, Nabu::Normalize::EncodingError => e
         raise Nabu::ParseError, "wiktionary-jsonl: record at line #{line_number} " \
                                 "of #{path} (word=#{word.inspect}): #{e.message}"
+      end
+
+      # The headword's own romanization (ROMANIZATION_TAGS): every `forms`
+      # item tagged exactly ["romanization"] — Wiktionary's transliteration
+      # of the page title, as the head template prints it ("ματαρ (matar)",
+      # "𐦳𐦣𐦫𐦡 (qore /qurə/)"). Inflected forms carry their romanization
+      # under a `roman` key beside other tags and are not read. Values NFC,
+      # upstream order, repeats once; a value that folds to the headword's
+      # own key (a Latin-letter headword) adds nothing. Stored as the
+      # entry's "romanization" annotation, the field config/facet_map.yml
+      # keys for `define` (RomanizationKeys) — a reader in Latin letters
+      # reaches the headword in its own script.
+      def romanization_annotations(record, headword)
+        own = Nabu::RomanizationKeys.strict(headword)
+        values = Array(record["forms"]).filter_map do |form|
+          next unless form.is_a?(Hash) && form["tags"] == ROMANIZATION_TAGS
+
+          value = Nabu::Normalize.nfc(form["form"].to_s.gsub(/\s+/, " ").strip)
+          value unless value.empty? || Nabu::RomanizationKeys.strict(value) == own
+        end.uniq
+        values.empty? ? {} : { "romanization" => values }
       end
 
       def entry_id_base(record)

@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require_relative "../normalize"
+require_relative "../taml"
+require_relative "../romanization_keys"
 require_relative "../lects"
 require_relative "lect_filter"
 require_relative "dictionary_language"
@@ -72,12 +74,17 @@ module Nabu
       # marks the entry a proper name; +supplements+ are the supplement
       # entries the rule joins to this main entry (Toller's additions to
       # a Bosworth entry), Results themselves, [] when none.
+      # +matched+ is nil for a headword match and otherwise names the key
+      # that reached the entry in another script or spelling (the script
+      # keys below): "matched by its romanization matar" — the headword
+      # itself stays the dictionary's own.
       Result = Data.define(:urn, :dictionary_slug, :dictionary_title, :language,
                            :headword, :key_raw, :gloss, :body,
                            :license, :license_class, :source_slug, :citations, :reflexes,
-                           :withdrawn, :via_lila, :crossrefs, :etymons, :facets, :name, :supplements) do
+                           :withdrawn, :via_lila, :crossrefs, :etymons, :facets, :name, :supplements,
+                           :matched) do
         def initialize(withdrawn: false, via_lila: nil, crossrefs: [], etymons: [], facets: [], name: false,
-                       supplements: [], **)
+                       supplements: [], matched: nil, **)
           super
         end
       end
@@ -161,6 +168,38 @@ module Nabu
       # const: a citation-practice crosswalk, not a morphology engine —
       # the general form→lemma table is nabu-data material.
       SANSKRIT_IASTISH = /\A[a-zāīūṛṝḷḹṃḥśṣṭḍṇñṅ]+\z/i
+
+      # == Script keys — a word typed in one script, a headword in another
+      #
+      # Three lanes, each naming on the Result the key that matched
+      # (Result#matched); the headword shown is always the dictionary's own.
+      #
+      # - ROMANIZATION: a word in Latin letters reaches a headword in any
+      #   other script by the romanization the ENTRY ITSELF carries — the
+      #   "romanization" key facets the entry-facet builder mints from the
+      #   shelf's annotations (config/facet_map.yml; every Wiktionary shelf
+      #   today): matar → ματαρ, qore → 𐦳𐦣𐦫𐦡. One indexed probe of the
+      #   (facet, value) index, strict key first, the loose key only when
+      #   no strict key answers. Joined to the direct hits, never instead.
+      # - QUERY_TRANSLITERATIONS: a word in a script whose romanized
+      #   dictionary is filed under "<language>-Latn" reaches it by a
+      #   deterministic query-side transliteration (Tamil → ISO 15919,
+      #   Nabu::Taml: முறம் → muṟam), scoped to those shelves alone.
+      #   Joined to the direct hits.
+      # - FINAL_ALTERNATION: Hebrew script, on a MISS only — a word ending
+      #   in he retries with final aleph and the reverse (אכסדרה ↔
+      #   אכסדרא: Rabbinic Hebrew and Aramaic write the final -a both
+      #   ways, and the dictionaries file the word under one). A miss
+      #   only, because the alternation also joins different words
+      #   (מלכה 'queen' ≠ מלכא 'the king').
+      ROMANIZATION_FACET = "romanization"
+      QUERY_TRANSLITERATIONS = [
+        { script: Nabu::Taml::TAMIL, shelf_language: "tam-Latn", scheme: "ISO 15919",
+          convert: Nabu::Taml.method(:to_iso15919) }
+      ].freeze
+      HEBREW = /\p{Hebrew}/
+      FINAL_ALTERNATION = { "ה" => ["א", "final aleph for the final he"],
+                            "א" => ["ה", "final he for the final aleph"] }.freeze
       def self.sanskrit_stem_variants(term)
         word = Nabu::Normalize.nfc(term.to_s.strip).downcase
         return [] unless word.match?(SANSKRIT_IASTISH)
@@ -299,17 +338,23 @@ module Nabu
 
         rows = entry_rows(variants, lang: lang, limit: nil, recon_only: recon_only, lect: lect, facets: facets,
                                     dictionary: dictionary)
+        scope = { lang: lang, lect: lect, facets: facets, dictionary: dictionary }
+        matched = {}
+        spelled = {}
+        rows = join_script_keys(rows, bare, matched, spelled, **scope) unless recon_only
         via = {}
         if rows.empty?
           return empty if recon_only # the reconstruction shelves are not LiLa's domain
 
-          rows, via, bare = lila_rows(term, lang: lang, lect: lect, facets: facets, dictionary: dictionary)
+          rows = final_alternation_rows(bare, matched, spelled, **scope)
+          rows, via, bare = lila_rows(term, **scope) if rows.empty?
           return empty if rows.empty?
         end
         rows = rows.reject { |row| exclude_license.include?(row.fetch(:license_class)) } unless exclude_license.empty?
         return empty if rows.empty?
 
-        ranked(rows, term: bare, via: via, limit: limit, per_dictionary: per_dictionary)
+        ranked(rows, term: bare, via: via, matched: matched, spelled: spelled, limit: limit,
+                     per_dictionary: per_dictionary)
       end
       private :ranked_lookup
 
@@ -387,12 +432,20 @@ module Nabu
         @catalog.table_exists?(:dictionary_entries)
       end
 
-      def entry_rows(variants, lang:, limit:, recon_only: false, lect: nil, facets: nil, dictionary: nil)
+      # +variants+ are folded headword keys; +ids+ (instead) entry row
+      # ids a key lane found; +shelf_language+ keeps shelves filed under
+      # that exact language tag.
+      def entry_rows(variants, lang:, limit:, recon_only: false, lect: nil, facets: nil, dictionary: nil, ids: nil,
+                     shelf_language: nil)
+        key = if ids then { Sequel[:dictionary_entries][:id] => ids }
+              else { Sequel[:dictionary_entries][:headword_folded] => variants }
+              end
         dataset = @catalog[:dictionary_entries]
                   .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
                   .join(:sources, id: Sequel[:dictionaries][:source_id])
-                  .where(Sequel[:dictionary_entries][:headword_folded] => variants,
-                         Sequel[:dictionary_entries][:withdrawn] => false)
+                  .where(key)
+                  .where(Sequel[:dictionary_entries][:withdrawn] => false)
+        dataset = dataset.where(Sequel[:dictionaries][:language] => shelf_language) if shelf_language
         dataset = dataset.where(recon_shelf_expr | reconstruction_head_expr) if recon_only
         dataset = dataset.where(lect_shelf_expr(lect)) if lect
         dataset = dataset.where(language_expr(lang, recon_only: recon_only)) if lang
@@ -650,10 +703,115 @@ module Nabu
         [rows.uniq { |row| row.fetch(:entry_row_id) }, via, seen.values.first || term]
       end
 
+      # -- script keys (the class note's three lanes) ------------------------------
+
+      # The direct +rows+ joined by what the romanization keys and the
+      # query-side transliterations reach; +matched+ ({entry row id =>
+      # note}) gains a note, and +spelled+ the spelling the ranking grades
+      # it by, for every entry only a key reached.
+      def join_script_keys(rows, term, matched, spelled, **scope)
+        seen = rows.to_h { |row| [row.fetch(:entry_row_id), true] }
+        lanes = transliteration_rows(term, **scope) + romanization_rows(term, **scope)
+        extra = lanes.filter_map do |row, note, spelling|
+          id = row.fetch(:entry_row_id)
+          next if seen.key?(id)
+
+          seen[id] = true
+          matched[id] = note
+          spelled[id] = spelling if spelling
+          row
+        end
+        rows + extra
+      end
+
+      # [[row, note, spelling]] for each query transliteration whose
+      # script the term is written in, on the shelves of its romanized
+      # language only.
+      def transliteration_rows(term, **scope)
+        QUERY_TRANSLITERATIONS.flat_map do |lane|
+          next [] unless term.match?(lane.fetch(:script))
+
+          roman = lane.fetch(:convert).call(term)
+          note = "matched by the #{lane.fetch(:scheme)} transliteration of #{term}: #{roman}"
+          entry_rows(Nabu::Normalize.query_forms(roman), limit: nil, shelf_language: lane.fetch(:shelf_language),
+                                                         **scope).map { |row| [row, note, roman] }
+        end
+      end
+
+      # [[row, note, nil]] for the entries whose romanization keys the term
+      # meets — a Latin-letter term only, on a catalog carrying the key
+      # facets. The note names the entry's own romanization that matched;
+      # no spelling, so the ranking grades the headword against the term as
+      # typed and a headword spelled as typed ranks before it.
+      def romanization_rows(term, **scope)
+        return [] unless latin_script?(term) && term.match?(/\p{L}/) && romanization_keys?
+
+        strict, loose = Nabu::RomanizationKeys.keys(term).first
+        return [] unless strict
+
+        strict_facet, loose_facet = FacetMap.key_facets(ROMANIZATION_FACET)
+        ids = key_entry_ids(strict_facet, strict)
+        ids = key_entry_ids(loose_facet, loose) if ids.empty?
+        return [] if ids.empty?
+
+        spellings = romanizations_of(ids)
+        entry_rows(nil, ids: ids, limit: nil, **scope).map do |row|
+          hit = matched_romanization(spellings, row, strict, loose) || term
+          [row, "matched by its romanization #{hit}", nil]
+        end
+      end
+
+      def matched_romanization(spellings, row, strict, loose)
+        own = spellings.fetch(row.fetch(:entry_row_id), [])
+        own.find { |value| Nabu::RomanizationKeys.strict(value) == strict } ||
+          own.find { |value| Nabu::RomanizationKeys.loose(value) == loose }
+      end
+
+      def key_entry_ids(facet, key)
+        values = @catalog[:entry_facet_values].where(facet: facet, value: key).select(:id)
+        @catalog[:entry_facets].where(value_id: values).distinct.select_map(:entry_id)
+      end
+
+      # {entry row id => its verbatim romanizations}.
+      def romanizations_of(ids)
+        @catalog[:entry_facets]
+          .join(:entry_facet_values, id: Sequel[:entry_facets][:value_id])
+          .where(Sequel[:entry_facets][:entry_id] => ids, Sequel[:entry_facet_values][:facet] => ROMANIZATION_FACET)
+          .select_map([Sequel[:entry_facets][:entry_id], Sequel[:entry_facet_values][:value]])
+          .group_by(&:first).transform_values { |pairs| pairs.map(&:last) }
+      end
+
+      def romanization_keys?
+        if @romanization_keys.nil?
+          @romanization_keys = @catalog.table_exists?(:entry_facet_values) && @catalog.table_exists?(:entry_facets)
+        end
+        @romanization_keys
+      end
+
+      # A Hebrew-script miss retried with the final he/aleph alternated
+      # (FINAL_ALTERNATION); +matched+ gains the note. [] when the term is
+      # not Hebrew script, ends in neither letter, or the other spelling
+      # is absent too.
+      def final_alternation_rows(term, matched, spelled, **scope)
+        return [] unless term.match?(HEBREW)
+
+        other, reason = FINAL_ALTERNATION[term[-1]]
+        return [] unless other
+
+        spelling = "#{term[0...-1]}#{other}"
+        rows = entry_rows(Nabu::Normalize.query_forms(spelling), limit: nil, **scope)
+        note = "matched by the spelling #{spelling} (#{reason} of #{term})"
+        rows.each do |row|
+          matched[row.fetch(:entry_row_id)] = note
+          spelled[row.fetch(:entry_row_id)] = spelling
+        end
+        rows
+      end
+
       # -- ranking (config/define_ranking.yml) ---------------------------------------
 
-      def ranked(rows, term:, via:, limit:, per_dictionary:)
-        groups = @ranking.rank(rows, term: term, descendants: descendant_counts(rows))
+      def ranked(rows, term:, via:, limit:, per_dictionary:, matched: {}, spelled: {})
+        groups = @ranking.rank(rows, term: term, descendants: descendant_counts(rows), spelled: spelled)
         capped = {}
         picked = groups.flat_map do |group|
           keep = per_dictionary ? group.rows.first(per_dictionary) : group.rows
@@ -664,7 +822,7 @@ module Nabu
         entries = picked.map do |row, group|
           supplements = group.supplements.fetch(row.fetch(:entry_row_id), []).map { |extra| build_result(extra) }
           build_result(row, via_lila: via[row.fetch(:entry_row_id)])
-            .with(name: @ranking.name?(row), supplements: supplements)
+            .with(name: @ranking.name?(row), supplements: supplements, matched: matched[row.fetch(:entry_row_id)])
         end
         Lookup.new(entries: entries, overview: groups.map { |group| overview_line(group) },
                    total: groups.sum { |group| group.rows.size }, capped: capped)

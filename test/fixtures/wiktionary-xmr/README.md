@@ -18,12 +18,15 @@ shelves or nowhere); there is no rejected grain inside the split.
 
 ## Cut
 
-2 complete JSONL lines, byte-verbatim in dump order: lines 3 and 25 of the
-`xmr` split — the records whose `word` is bk · 𐦨𐦡𐦷𐦡𐦥𐦢, chosen by rule:
+3 complete JSONL lines, byte-verbatim in dump order: lines 3, 25 and 39 of
+the `xmr` split — the records whose `word` is bk · 𐦨𐦡𐦷𐦡𐦥𐦢 · 𐦳𐦣𐦫𐦡. bk and
+𐦨𐦡𐦷𐦡𐦥𐦢 are chosen by rule:
 the first record under 6,000 bytes with a gloss and an inherited, derived
 or borrowed etymon, and the first other record under 15,000 bytes with a
 worded descendant (a missing role falls back to the next glossed record
-under 6,000 bytes).
+under 6,000 bytes). 𐦳𐦣𐦫𐦡 (line 39) is added for its two headword
+romanizations (`forms` items tagged exactly `romanization`: qore, qurə) —
+the keys a reader in Latin letters looks the Meroitic headword up by.
 
 ## Refresh
 

@@ -342,6 +342,9 @@ module Nabu
         }
         base = base.merge(crossrefs: define_crossrefs(result)) unless result.crossrefs.empty?
         base = base.merge(name: true) if result.name
+        # Reached through another script or spelling: the key that matched
+        # (the headword stays the dictionary's own).
+        base = base.merge(matched: result.matched) if result.matched
         base = base.merge(supplements: result.supplements.map { |extra| supplement_payload(extra) }) \
           unless result.supplements.empty?
         base = base.merge(reflex_fields(result.reflexes, cap: DEFINE_MAX_REFLEXES)) unless result.reflexes.empty?

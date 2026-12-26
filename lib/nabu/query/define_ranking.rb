@@ -84,9 +84,15 @@ module Nabu
       # Group +rows+ by dictionary and rank: the groups in dictionary
       # order, each group's main rows in entry order, supplements joined.
       # +term+ is the headword as typed (asterisk stripped); +descendants+
-      # maps entry_row_id to its recorded descendant count.
-      def rank(rows, term:, descendants: {})
-        grades = rows.to_h { |row| [row.fetch(:entry_row_id), self.class.match_grade(term, row.fetch(:headword))] }
+      # maps entry_row_id to its recorded descendant count; +spelled+ maps
+      # an entry_row_id to the spelling it is graded against instead of
+      # +term+ — the key that reached it in another script (Query::Define's
+      # script keys: the ISO 15919 form of a Tamil-script query).
+      def rank(rows, term:, descendants: {}, spelled: {})
+        grades = rows.to_h do |row|
+          id = row.fetch(:entry_row_id)
+          [id, self.class.match_grade(spelled.fetch(id, term), row.fetch(:headword))]
+        end
         groups = rows.group_by { |row| row.fetch(:dictionary_slug) }.map do |slug, members|
           build_group(slug, members, grades, descendants)
         end

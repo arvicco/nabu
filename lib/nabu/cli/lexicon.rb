@@ -1314,6 +1314,8 @@ module Nabu
         say "#{result.headword}#{lang} — #{result.dictionary_title} [#{result.license_class}]" \
             "#{' (withdrawn)' if result.withdrawn}  #{result.urn}"
         say "  gloss: #{result.gloss}" if result.gloss
+        # Reached through another script or spelling: the key that matched.
+        say "  #{result.matched}" if result.matched
         print_entry_facets(result.facets)
         print_etymon_line(result.etymons)
         say ""

@@ -478,8 +478,16 @@ entry_facets(value_id, entry_id)              -- WITHOUT ROWID, PK (value_id, en
    -- A KEYED rule (entry_fields {facet, keys: SCHEME}) also mints
    -- derived comparison keys beside the verbatim value, under
    -- <facet>_key (strict) and <facet>_loose_key (fallback tier) — today
-   -- Lane's root heading under Nabu::ArabicRoots (§11, the root link).
+   -- Lane's root heading under Nabu::ArabicRoots (§11, the root link),
+   -- and every Wiktionary shelf's headword romanization under
+   -- Nabu::RomanizationKeys (the parser keeps kaikki's `forms` tagged
+   -- exactly "romanization" as the entry's "romanization" annotation),
+   -- which `define` probes so a word in Latin letters reaches a headword
+   -- in another script (matar → ματαρ), the card naming the match.
    -- A fold, not an upstream claim: the card hides them.
+   -- A source key carrying "*" is a slug PATTERN ("wiktionary-*"),
+   -- entry grain only: it rules every catalog source it matches, merged
+   -- under the source's own rules.
 kind_stats(source_id, head, documents)
    -- P99 (migration 032): the kind axis' precomputed census — per
    -- (source, class head) distinct documents + a NULL-head per-source
