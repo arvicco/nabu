@@ -6,7 +6,7 @@ module Nabu
   module MCP
     class Tools
       SIGNS_DESCRIPTION =
-        "The cuneiform sign desk (P53-2): ATF transliteration resolved token by token through " \
+        "The cuneiform sign desk: ATF transliteration resolved token by token through " \
         "the local Oracc Sign List into sign identities — value → sign name → Unicode " \
         "codepoint(s). Give EXACTLY ONE of: `urn` — a passage or document urn from the ATF " \
         "corpora (cdli/oracc/ebl/etcsl; e.g. urn:nabu:cdli:p469841 — language read from the " \

@@ -6,7 +6,7 @@ module Nabu
   module MCP
     class Tools
       PLACE_DESCRIPTION =
-        "The place desk (P44-2; v2 P66-2): one ancient place — resolved through the LOCAL " \
+        "The place desk: one ancient place — resolved through the LOCAL " \
         "Pleiades gazetteer dump or the derived multi-gazetteer place index — plus the " \
         "library's holdings AT that place, per source. `query` is a Pleiades numeric id, a " \
         "pleiades.stoa.org/places URL, a NAMESPACED ref (tm:2810, cigs:GIR — the tm/cigs " \

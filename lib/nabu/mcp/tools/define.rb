@@ -64,7 +64,7 @@ module Nabu
                    default: DEFINE_DEFAULT_LIMIT, description: "Maximum entries returned." },
           lect: { type: "string",
                   description: "Restrict to shelves whose (language, source) RESOLUTION is this " \
-                               "lect id or a more specific one under it (P59-3, nabu-lects " \
+                               "lect id or a more specific one under it (nabu-lects " \
                                "module; dictionary grain — per-source overrides included, so " \
                                "derom's la-vul scopes under roa, never lat). Errors if the " \
                                "module is not synced on this box." },

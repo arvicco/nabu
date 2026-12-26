@@ -42,9 +42,9 @@ module Nabu
 
       ENTITY_LIMIT_MAX = 100
 
-      NOT_A_NAME_NOTE = "nabu_entity answers a name written as a word (three letters or more); " \
-                        "authority keys, short substrings and type filters are the CLI's " \
-                        "`nabu entity` marked-name desk"
+      NOT_A_NAME_NOTE = "a name is asked as a word (three letters or more); authority keys, " \
+                        "short substrings and type filters are answered at the command line " \
+                        "(`nabu entity`)"
 
       private
 

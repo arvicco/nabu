@@ -147,19 +147,19 @@ module Nabu
                                      "`date_basis: \"artifact\"` holds out author-era datings. An " \
                                      "unknown class is refused naming the known set." },
           place: { type: "string",
-                   description: "Provenance filter (P75 C-1): a namespaced place ref (tm:2810, " \
+                   description: "Provenance filter: a namespaced place ref (tm:2810, " \
                                 "cigs:GIR) matches identity claims on the document's place_ref " \
                                 "axis; a place NAME resolves through the derived place index and " \
                                 "registry decisions (name recall kept); a LIKE pattern " \
                                 "(oxyrhynch%) stays the name lane. The note names the lane that " \
                                 "answered. Localized documents only." },
           script: { type: "string",
-                    description: "Script filter (P75 C-2), ISO 15924-style registry tag (latn, " \
+                    description: "Script filter, ISO 15924-style registry tag (latn, " \
                                  "xsux, egyd): keeps documents whose held text carries the " \
                                  "~script lect axis OR whose artifact-script axis claims the tag " \
                                  "(\"Latin-script Gaulish\"). Composes with query, lemma and near." },
           kind: { type: "string",
-                  description: "Document-kind filter (P99; query, lemma or near): the ruled " \
+                  description: "Document-kind filter (query, lemma or near): the ruled " \
                                "cross-corpus classification classes (config/kind_classes.yml — " \
                                "funerary, letter, literary, divination, …). FAMILY matching at " \
                                "any depth: a path prefix matches its whole family (funerary ⊇ " \
@@ -180,7 +180,7 @@ module Nabu
                                  "#{MAX_FACET_FILTERS} pairs; composes with kind (both must hold). " \
                                  "Unfaceted documents fall out under it." },
           meter: { type: "string",
-                   description: "Meter facet (P45-5): only passages carrying a meter enrichment " \
+                   description: "Meter facet: only passages carrying a meter enrichment " \
                                 "(the pedecerto/hypotactic scansion layer) whose meter code/name " \
                                 "matches case-insensitively (pedecerto codes H, P, …; hypotactic " \
                                 "names like 'dactylic hexameter'). Text search only (not lemma/" \
@@ -191,7 +191,7 @@ module Nabu
                                         "(pedecerto DSDS, hypotactic '-u u -uu …'); composes with " \
                                         "meter or stands alone. Text search only." },
           words: { type: "boolean", default: false,
-                   description: "Tibetan word-grain filter (P54-4, text search only): Tibetan is " \
+                   description: "Tibetan word-grain filter (text search only): Tibetan is " \
                                 "indexed at syllable grain, so a multi-syllable query also matches " \
                                 "an accidental syllable run crossing a word boundary — words: true " \
                                 "keeps only hits whose matched span aligns with word boundaries per " \
@@ -199,7 +199,7 @@ module Nabu
                                 "key when applied). Non-Tibetan queries or an unsynced module " \
                                 "degrade to plain search with a word_grain_note, never an error." },
           lect: { type: "string",
-                  description: "Lect filter (P57-4, nabu-lects module; query, lemma or near): keep only " \
+                  description: "Lect filter (nabu-lects module; query, lemma or near): keep only " \
                                "hits whose (language, source) resolves to this lect id or a more " \
                                "specific one under it — prefix semantics over the nabu-lects " \
                                "anchor[:stage][/variety][@ortho] grammar (lect: \"lat\" matches " \
