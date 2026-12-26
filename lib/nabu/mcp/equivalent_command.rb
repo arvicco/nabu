@@ -46,11 +46,17 @@ module Nabu
 
       # The page-size defaults the commands print by (the Thor `default:`
       # of each --limit; the law test pins them against the command table).
+      # const: mirrors the command's own default; the law test pins it.
       SEARCH_CLI_LIMIT = 20
+      # const: mirrors the command's own default; the law test pins it.
       CONCORD_CLI_LIMIT = 20
+      # const: mirrors the command's own default; the law test pins it.
       DEFINE_CLI_LIMIT = 5
+      # const: mirrors the command's own default; the law test pins it.
       ETYM_CLI_LIMIT = 5
+      # const: mirrors the command's own default; the law test pins it.
       CONCORD_CLI_WIDTH = 40
+      # const: mirrors the command's own default; the law test pins it.
       SEARCH_CLI_WINDOW = 10
 
       # How the show tool's note words a cut answer (Tools#document_payload,

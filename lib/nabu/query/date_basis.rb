@@ -50,6 +50,7 @@ module Nabu
       # composition rows date the AUTHOR (a life span, a century), and the
       # earliest-first tie-break would otherwise let a birth year win.
       WORK_AXIS_SOURCE = "work-dates"
+      # const: an ordering key, not a corpus claim.
       WORK_RANK = -1
 
       KNOWN = [ARTIFACT, ATTRIBUTED, COMPOSITION, EDITION, SILVER].freeze

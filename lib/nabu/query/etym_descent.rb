@@ -83,7 +83,9 @@ module Nabu
       # const: the climb's guard against a cycle in stated edges.
       MAX_DEPTH = 40
 
+      # const: the closed relation vocabulary the dictionaries state.
       DESCENT_RELATIONS = %w[inherited borrowed derived learned-borrowing descendant].freeze
+      # const: the closed relation vocabulary the dictionaries state.
       LOAN_RELATIONS = %w[borrowed learned-borrowing].freeze
 
       Node = Struct.new(:id, :form, :roman, :language, :lang_code, :gloss, :reconstructed, :entry,

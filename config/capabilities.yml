@@ -131,7 +131,7 @@ capabilities:
     desc: per-document lect rulings and the core-layer posture census (lect, dating, places, script)
     surfaces: {cli: [lect assign, lect list, lect apply-rules, lect infer-dates, lect stage-dictionaries,
                      lect materialize, lect suggest, lect dossiers, lect check-dates, lect withdraw,
-                     layer suggest, layer dates, layer artifacts]}
+                     layer suggest, layer dates, layer artifacts, layer work-dates]}
     layers: [lect_rulings, lects_journal, facets_timeline, project_config, language_dossiers, catalog]
   silver_enrichment:
     desc: machine-produced silver lemmas, date estimates and meter scansions, projected on the owner's word
