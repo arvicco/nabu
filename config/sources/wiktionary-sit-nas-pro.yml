@@ -3,8 +3,7 @@ wiktionary-sit-nas-pro:   # 02-sources row 760
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym]
-  wired: false   # waits on its registry node, then the first sync:
-                 # sit-nas:pro is not yet in nabu-lects.
+  wired: false   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 378 entries / 882 reflex rows (121
                  # etymon + 761 descendant), 0 glossless, 0 headwordless skips (dry
                  # parse 2026-12-26 of the sit-nas-pro split of the 2026-10-30

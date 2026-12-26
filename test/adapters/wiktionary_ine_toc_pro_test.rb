@@ -33,7 +33,13 @@ class WiktionaryIneTocProTest < Minitest::Test
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["wiktionary-ine-toc-pro"]
     assert_equal Nabu::Adapters::WiktionaryIneTocPro, entry.adapter_class
-    refute entry.wired, "wired after its registry node lands and the first sync is verified"
+    refute entry.wired, "wired after the first sync is verified"
     assert_includes Nabu::Adapters::Wiktextract::FAMILY_CODES, "ine-toc-pro"
+  end
+
+  def test_the_stored_code_reaches_its_reconstructed_stage
+    lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"))
+    assert_equal "ine-toc:pro", lects.resolve("ine-toc-pro"), "the universal codemap row"
+    assert lects.reconstructed?("ine-toc:pro")
   end
 end

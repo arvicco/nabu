@@ -3,8 +3,7 @@ wiktionary-kca-pro:   # 02-sources row 785
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, uralic]
-  wired: false   # waits on its registry node, then the first sync:
-                 # kca:pro is not yet in nabu-lects.
+  wired: false   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 126 entries / 1,197 reflex rows (124
                  # etymon + 1,073 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the kca-pro split of the 2026-10-30

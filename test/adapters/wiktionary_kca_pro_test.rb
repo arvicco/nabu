@@ -33,7 +33,13 @@ class WiktionaryKcaProTest < Minitest::Test
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["wiktionary-kca-pro"]
     assert_equal Nabu::Adapters::WiktionaryKcaPro, entry.adapter_class
-    refute entry.wired, "wired after its registry node lands and the first sync is verified"
+    refute entry.wired, "wired after the first sync is verified"
     assert_includes Nabu::Adapters::Wiktextract::FAMILY_CODES, "kca-pro"
+  end
+
+  def test_the_stored_code_reaches_its_reconstructed_stage
+    lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"))
+    assert_equal "kca:pro", lects.resolve("kca-pro"), "the universal codemap row"
+    assert lects.reconstructed?("kca:pro")
   end
 end

@@ -33,7 +33,13 @@ class WiktionarySitNasProTest < Minitest::Test
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["wiktionary-sit-nas-pro"]
     assert_equal Nabu::Adapters::WiktionarySitNasPro, entry.adapter_class
-    refute entry.wired, "wired after its registry node lands and the first sync is verified"
+    refute entry.wired, "wired after the first sync is verified"
     assert_includes Nabu::Adapters::Wiktextract::FAMILY_CODES, "sit-nas-pro"
+  end
+
+  def test_the_stored_code_reaches_its_reconstructed_stage
+    lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"))
+    assert_equal "sit-nas:pro", lects.resolve("sit-nas-pro"), "the universal codemap row"
+    assert lects.reconstructed?("sit-nas:pro")
   end
 end

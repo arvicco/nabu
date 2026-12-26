@@ -3,8 +3,7 @@ wiktionary-nai-mus-pro:   # 02-sources row 778
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, americas]
-  wired: false   # waits on its registry node, then the first sync:
-                 # nai-mus:pro is not yet in nabu-lects.
+  wired: false   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 204 entries / 1,253 reflex rows (0
                  # etymon + 1,253 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the nai-mus-pro split of the 2026-10-30

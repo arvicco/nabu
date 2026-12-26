@@ -3,8 +3,7 @@ wiktionary-sit-bdi-pro:   # 02-sources row 772
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, tibetan]
-  wired: false   # waits on its registry node, then the first sync:
-                 # sit-bdi:pro is not yet in nabu-lects.
+  wired: false   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 236 entries / 1,282 reflex rows (94
                  # etymon + 1,188 descendant), 1 glossless, 0 headwordless skips
                  # (dry parse 2026-12-26 of the sit-bdi-pro split of the 2026-10-30

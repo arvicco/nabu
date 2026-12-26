@@ -1098,6 +1098,10 @@ class PosturesTest < Minitest::Test
     # arukh joins identity (bare heb, declared coarse): 296→297.
     # bardic joins identity (ghc, the Bardic Poetry Database): 297→298.
     # tamilex-lexicon joins identity (ta via tam-Latn, the TAMILEX lexicon): 298→299.
-    assert_equal({ "dates" => 78, "codemap" => 79, "identity" => 299, "pending" => 13 }, by_posture)
+    # The 2026-12-26 registry package mints the twelve nodes: the twelve
+    # Wiktionary reconstruction shelves move pending → codemap (each -pro
+    # code onto its new :pro stage by its universal codemap row): codemap
+    # 79→91, pending 13→1.
+    assert_equal({ "dates" => 78, "codemap" => 91, "identity" => 299, "pending" => 1 }, by_posture)
   end
 end
