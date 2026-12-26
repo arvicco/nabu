@@ -1,0 +1,16 @@
+omoro-soshi:   # 02-sources row 903
+  adapter: Nabu::Adapters::OmoroSoshi
+  adopted: "2026-12-26"
+  axes: [japonic]
+  wired: false  # flip after the first real sync is verified
+  sync_policy: manual
+  # The Omoro Sōshi (おもろさうし), the Ryukyu Kingdom's anthology of sacred
+  # songs, all 22 books as keyed on Multilingual Wikisource, census
+  # 2026-12-26 read first-hand on the API: 23 main-namespace pages under the
+  # prefix — 22 book pages ADMITTED, the index page SKIPPED BY RULE.
+  # Hand-keyed wikitext, no rendering fetched. Text PD; layer CC BY-SA →
+  # attribution.
+  # EXPECTED FIRST SYNC (parsed through the adapter over the census pages,
+  # 2026-12-26): 22 docs / 1,626 passages (ryu 1,609 · jpn 17): 1,554 songs
+  # (1,553 numbered 1–1554 — 818 absent upstream — and book 17's unnumbered
+  # 番外), 22 book titles, 33 headings, 17 colophon lines; 1 skipped by rule.

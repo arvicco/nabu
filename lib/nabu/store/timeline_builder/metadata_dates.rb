@@ -848,6 +848,9 @@ module Nabu
           #                        Information page (century / half / quarter bounds), else
           #                        the file name's Helsinki period of composition (class
           #                        composition), else its manuscript period
+          "omoro-soshi" => :structured, # each book's compilation date as the index page states it
+          #                               (1531, 1613, 1623; the anthology's span for the two it
+          #                               leaves undated; class composition); place = Shuri
           "zh-wikisource" => :dynasty_band,
           "zkt-wikisource" => :structured # each censused Khitan inscription's date as the page
           #                                 states it (an era year, else the dynasty's span; class

@@ -3355,6 +3355,14 @@ sources:
       "song": literary/poetry/lyric              # 1 — Delkiow Sevi, a folk song
       "certificate": letter/official             # 1 — a parson's certificate of banns to another,
       #                                            in verse: the official letter is its function
+  omoro-soshi:        # one label for all 22 books (OmoroSoshi), counts = admitted pages 2026-12-26 (22)
+    facet: genre
+    map:
+      "omoro": ritual/chant                      # 22 — the omoro are the sacred songs the royal
+      #                                            priestesses sang at the court's rites (the
+      #                                            books' occasion headings: harvest festivals,
+      #                                            the king's progress to Kudaka); the 節 headings
+      #                                            name the tune each was chanted to
   zkt-wikisource:     # the census's own per-work genre label (ZktWikisource::WORKS), one per document;
     #                   counts = admitted pages 2026-12-26 (8)
     facet: genre

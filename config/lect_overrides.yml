@@ -1111,6 +1111,15 @@ sources:
     # the registry's Numidian node, unchanged. Tier certain.
     xpu: { lect: "xpu:neo", tier: certain }
     xpu-Grek: { lect: "xpu:neo~grek", tier: certain }
+  omoro-soshi:
+    # The Omoro Sōshi is the text the registry's Old Okinawan stage is
+    # defined by: ryu:old's note names "the language of the Omoro Sōshi, the
+    # royal anthology of 1,554 omoro songs" and this Wikisource edition as
+    # its consumer (band 1500–1700; the books are of 1531, 1613 and 1623).
+    # The source stores the bare anchor; this row transcribes the stage's
+    # own definition onto it. The 1710 colophon is coded jpn and keeps it.
+    # Tier certain: the source is the stage's own named consumer.
+    ryu: { lect: "ryu:old", tier: certain }
 
 # ── The dictionary-SHELF grain (2026-12-25): per-shelf rows keyed by the
 # dictionary slug, for a source whose shelves of ONE code are different

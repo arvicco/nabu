@@ -3837,6 +3837,13 @@ examples. CC BY 4.0, credit NINJAL. **`wiktionary-ryu`** — English
 Wiktionary's Okinawan entries, some nine hundred and fifty words with
 their readings, Proto-Ryukyuan etymons and first attestations, from the
 same extraction as the other Wiktionary shelves. CC BY-SA and GFDL.
+**`omoro-soshi`** — the library's first Ryukyuan text: the *Omoro
+Sōshi*, the Ryukyu Kingdom's anthology of sacred songs, all 22 books
+(compiled 1531, 1613 and 1623, in the recopying of 1710) as keyed on
+multilingual Wikisource — 1,554 songs in the manuscript's kana, each
+with the tune it was sung to, the occasion it belongs to and a
+kanji-kana reading beside it, and the closing colophon of 1710 (CC
+BY-SA).
 
 **Two more Greek New Testaments.** **`rp-byzantine`** — the Byzantine
 text form as edited by Robinson and Pierpont (2018, with the 2023
