@@ -335,7 +335,11 @@ honesty rules are written up in
 [lemma enrichment](https://github.com/arvicco/nabu/blob/main/docs/lemma-enrichment.md).
 A morphology filter (`--morph case=gen,number=pl`, in Universal
 Dependencies vocabulary) restricts hits to attestations with the stated
-gold morphology, and where a corpus glosses its words, `--gloss WORD`
+gold morphology; given alone with a language or a source
+(`search --morph case=dat,number=pl --lang got`) it lists every passage
+holding a word of that morphology, whatever its lemma, walking that
+language's annotated passages in order (a walk that stops early says so).
+Where a corpus glosses its words, `--gloss WORD`
 keeps the attestations whose gloss carries the word — the Hebrew מלך
 where the gloss says *king*:
 

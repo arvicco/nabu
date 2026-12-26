@@ -648,6 +648,27 @@ module MCP
       end
     end
 
+    # Morphology with no lemma and no query walks one language (or one
+    # source): the command line's `search --morph … --lang …`, one code path.
+    def test_search_morph_without_lemma_walks_one_language
+      doc = make_document(urn: "urn:d:tb", title: "Treebank")
+      make_passage(doc, urn: "urn:d:tb:1", text: "τοῖς λόγοις", sequence: 0, tokens: [
+                     { "lemma" => "ὁ", "form" => "τοῖς", "feats" => "Case=Dat|Number=Plur" },
+                     { "lemma" => "λόγος", "form" => "λόγοις", "feats" => "Case=Dat|Number=Plur" }
+                   ])
+      make_passage(doc, urn: "urn:d:tb:2", text: "ὁ λόγος", sequence: 1, tokens: [
+                     { "lemma" => "λόγος", "form" => "λόγος", "feats" => "Case=Nom|Number=Sing" }
+                   ])
+      rebuild!
+
+      hits = payload(call("nabu_search", { "morph" => "case=dat,number=pl", "lang" => "grc" })).fetch("matches")
+      assert_equal(%w[urn:d:tb:1], hits.map { |hit| hit.fetch("urn") })
+      assert_equal "τοῖς, λόγοις", hits.first.fetch("surface_forms")
+      count = call("nabu_search", { "morph" => "case=dat", "lang" => "grc", "count" => true })
+      assert_match(/\b1\b/, count[:content].first[:text])
+      assert_raises(Nabu::MCP::Tools::InvalidArguments) { call("nabu_search", { "morph" => "case=dat" }) }
+    end
+
     def test_search_malformed_morph_is_invalid_arguments
       doc = make_document(urn: "urn:d:tb", title: "Treebank")
       make_passage(doc, urn: "urn:d:tb:1", text: "x", sequence: 0, lemmas: [%w[λέγω εἶπας]])

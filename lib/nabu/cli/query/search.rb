@@ -430,7 +430,8 @@ module Nabu
     option :lemma, type: :string, banner: "FORM",
                    desc: "Exact-lemma search over the gold treebanks (replaces the text query)"
     option :morph, type: :string, banner: "FACETS",
-                   desc: "Morphology facets (with --lemma), e.g. case=dat,number=pl"
+                   desc: "Morphology facets (with --lemma), e.g. case=dat,number=pl; alone with --lang or " \
+                         "--source: every passage holding such a token, whatever its lemma"
     option :gloss, type: :string, banner: "WORD",
                    desc: "Token-gloss filter (with --lemma): keep attestations whose upstream gloss " \
                          "contains WORD (bhsa/aes/achemenet/tlhdig/ceipom); alone (no query): every word " \
@@ -698,15 +699,13 @@ module Nabu
           return withdrawn_search(query)
         end
         refuse_word_patterns!(query)
+        return morph_walk_search(query) if options[:morph] && !options[:lemma]
         return count_search(query) if options[:count]
         return sign_search(query) if options[:sign]
         return scan_search(query) if options[:scan]
         return fuzzy_search(query) if options[:fuzzy]
         return proximity_search(query) if options[:near]
         return lemma_search(query) if options[:lemma]
-        if options[:morph]
-          raise Thor::Error, "search: --morph requires --lemma (bare morphology search is out of scope)"
-        end
         return browse_search if query.empty?
 
         validate_license!(options[:license])
@@ -1240,7 +1239,7 @@ module Nabu
         if options[:gloss] && !options[:lemma]
           raise Thor::Error, "search: --count totals plain text search or --lemma — not the --gloss lane"
         end
-        return unless query.to_s.strip.empty? && !options[:lemma]
+        return unless query.to_s.strip.empty? && !options[:lemma] && !options[:morph]
 
         raise Thor::Error, "search: --count needs a query term or --lemma (a term-less browse has no match total)"
       end
@@ -2275,6 +2274,75 @@ module Nabu
       ensure
         catalog&.disconnect
         fulltext&.disconnect
+      end
+
+      # search --morph FACETS --lang L (or --source S), no lemma: every
+      # passage of one language or source holding a token with that
+      # morphology, whatever its lemma (Query::LemmaSearch#morph_scan — the
+      # assistant's search walks the same code). The scope bounds the walk;
+      # --count walks all of it; a page that stops early says so.
+      def morph_walk_conflicts
+        %i[near fuzzy scan sign gloss exact word words sort from to century place kind facet lect script axis
+           gold_only loans translations annotations]
+      end
+
+      def morph_walk_search(query)
+        unless query.empty?
+          raise Thor::Error, "search: --morph goes with --lemma, or alone with --lang or --source " \
+                             "(a morphology walk) — not with a text query"
+        end
+        others = morph_walk_conflicts.select { |name| options[name] }
+        unless others.empty?
+          raise Thor::Error, "search: --morph without --lemma composes with --lang, --source, --license, " \
+                             "--limit and --count only (not --#{others.first.to_s.tr('_', '-')})"
+        end
+        unless options[:lang] || options[:source]
+          raise Thor::Error, "search: --morph without --lemma needs --lang or --source (the walk reads one " \
+                             "language's or one source's annotated passages)"
+        end
+
+        validate_license!(options[:license])
+        config = Nabu::Config.load
+        catalog = open_catalog(config)
+        fulltext = open_fulltext(config)
+        raise Thor::Error, "no index — run nabu sync or nabu rebuild" unless catalog && fulltext
+
+        validate_source!(catalog, options[:source])
+        searcher = Nabu::Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
+        scope = { lang: options[:lang], source: options[:source], license: options[:license] }
+        morph = options[:morph]
+        if options[:count]
+          total = searcher.morph_scan_count(morph, **scope)
+          say "#{total} #{total == 1 ? 'passage holds' : 'passages hold'} a token with #{morph} " \
+              "(every annotated passage of the scope walked)"
+          return
+        end
+
+        results = searcher.morph_scan(morph, limit: options[:limit].to_i, **scope)
+        print_morph_walk_results(results, incomplete: searcher.incomplete_hint)
+      rescue Nabu::Query::MorphFacets::Error, Nabu::Error => e
+        raise Thor::Error, "search: #{e.message}"
+      ensure
+        catalog&.disconnect
+        fulltext&.disconnect
+      end
+
+      def print_morph_walk_results(results, incomplete:)
+        results.each do |result|
+          tier = result.tier == "gold" ? "" : " [#{result.tier}]"
+          say "#{result.urn}#{" [#{result.language}]" if result.language}#{tier}  " \
+              "#{result.surface_forms}#{"  {#{result.morph}}" if result.morph}"
+          say "  #{display_snippet(Nabu::Query::LemmaSnippet.render(result.text, result.surface_forms),
+                                   result.language)}"
+        end
+        say "no matches" if results.empty?
+        silver = results.count { |result| result.tier == "silver" }
+        footer = "#{results.size} #{results.size == 1 ? 'hit' : 'hits'} (morphology match, every lemma, " \
+                 "in passage order; the matching words bracketed; text is pristine)"
+        footer += " — #{silver} silver (automatic annotation)" if silver.positive?
+        say footer unless results.empty?
+        say "note: #{incomplete}" if incomplete
+        print_display_footer
       end
 
       # search A --near B [--window N] (P14-8): proximity search over the FTS

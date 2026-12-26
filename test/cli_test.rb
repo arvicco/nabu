@@ -7416,6 +7416,26 @@ class CLITest < Minitest::Test
     end
   end
 
+  # Morphology with no lemma walks one language: every dative plural of the
+  # treebank, whatever its lemma; it needs a scope, and a text query beside
+  # it stays a usage error.
+  def test_search_morph_without_lemma_walks_one_language
+    with_treebank_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(%w[search --morph case=dat,number=pl --lang grc --limit 3]) }
+      assert_nil status
+      assert_equal 3, out.scan(/^urn:nabu:ud:greek-proiel:\S+ \[grc\]/).size
+      assert_match(/case=dat/, out, "each hit shows its decoded evidence")
+      count, = with_config(config) { run_cli(%w[search --morph case=dat,number=pl --lang grc --count]) }
+      assert_match(/\A\d+ passages? hold/, count)
+      _out, err, status = with_config(config) { run_cli(%w[search --morph case=dat]) }
+      assert_equal 1, status
+      assert_match(/needs --lang or --source/, err)
+      _out, err, status = with_config(config) { run_cli(%w[search λόγος --morph case=dat]) }
+      assert_equal 1, status
+      assert_match(/--morph goes with --lemma/, err)
+    end
+  end
+
   # Fold both sides at the CLI seam: the unaccented spelling still hits.
   def test_search_lemma_unaccented_query_matches
     with_treebank_corpus do |config|

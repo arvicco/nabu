@@ -359,6 +359,72 @@ module Query
                    search("λόγος", morph: "case=dat", lang: "grc").map(&:urn), "lang filter composes"
     end
 
+    # -- morphology without a lemma ------------------------------------------
+
+    # Every dative plural of ONE language, whatever the lemma: the walk reads
+    # that language's annotated passages in passage order and keeps those
+    # holding a token with the morphology — the matching tokens' forms and
+    # evidence only. Another language's dative plural is never read.
+    def seed_bare_morph
+      got = make_document(urn: "urn:d:got", language: "got", title: "Gothic Bible")
+      make_passage(got, urn: "urn:d:got:1", text: "du þaim siponjam", sequence: 0, language: "got", tokens: [
+                     { "lemma" => "du", "form" => "du", "morphology" => "---------n", "part_of_speech" => "R-" },
+                     { "lemma" => "sa", "form" => "þaim", "morphology" => "-p---mda--i", "part_of_speech" => "S-" },
+                     { "lemma" => "siponeis", "form" => "siponjam", "morphology" => "-p---mda--i",
+                       "part_of_speech" => "Nb" }
+                   ])
+      make_passage(got, urn: "urn:d:got:2", text: "jah qaþ", sequence: 1, language: "got", tokens: [
+                     { "lemma" => "jah", "form" => "jah", "morphology" => "---------n", "part_of_speech" => "C-" },
+                     { "lemma" => "qiþan", "form" => "qaþ", "morphology" => "3sria----i", "part_of_speech" => "V-" }
+                   ])
+      make_passage(got, urn: "urn:d:got:3", text: "mannam", sequence: 2, language: "got", tokens: [
+                     { "lemma" => "manna", "form" => "mannam", "morphology" => "-p---mda--i", "part_of_speech" => "Nb" }
+                   ])
+      grc = make_document(urn: "urn:d:grc")
+      make_passage(grc, urn: "urn:d:grc:1", text: "λόγοις", sequence: 0, tokens: [
+                     { "lemma" => "λόγος", "form" => "λόγοις", "feats" => "Case=Dat|Number=Plur" }
+                   ])
+      rebuild!
+    end
+
+    def morph_walk(morph, **)
+      Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext).morph_scan(morph, **)
+    end
+
+    def test_bare_morphology_walks_one_language_for_every_lemma
+      seed_bare_morph
+      results = morph_walk("case=dat,number=pl", lang: "got")
+
+      assert_equal %w[urn:d:got:1 urn:d:got:3], results.map(&:urn)
+      assert_equal "þaim, siponjam", results[0].surface_forms, "the matching tokens only, never du"
+      assert_match(/case=dat/, results[0].morph)
+    end
+
+    def test_bare_morphology_needs_a_language_or_a_source
+      seed_bare_morph
+      error = assert_raises(Nabu::Error) { morph_walk("case=dat") }
+      assert_match(/language or a source/, error.message)
+    end
+
+    def test_bare_morphology_honours_the_limit_and_counts_every_match
+      seed_bare_morph
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+
+      assert_equal %w[urn:d:got:1], query.morph_scan("case=dat", lang: "got", limit: 1).map(&:urn)
+      assert_equal 2, query.morph_scan_count("case=dat", lang: "got")
+      assert_equal 1, query.morph_scan_count("case=dat", source: "open", lang: "grc")
+    end
+
+    # A walk the ceiling cuts says so: the page is not the whole answer.
+    def test_bare_morphology_announces_a_ceiling_cut
+      seed_bare_morph
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+      results = query.morph_scan("case=dat", lang: "got", limit: 5, ceiling: 1)
+
+      assert_equal %w[urn:d:got:1], results.map(&:urn)
+      assert_match(/read the first 1 annotated passage/, query.incomplete_hint)
+    end
+
     # The token pass is proportional to the PAGE, not to the lemma's
     # attestation count: candidates are decoded a slice at a time in hit
     # order and the pass stops once the page is full (`search --lemma λέγω

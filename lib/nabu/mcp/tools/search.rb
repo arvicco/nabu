@@ -72,7 +72,9 @@ module Nabu
                                 "with query. An inflected form (tulit) misses and returns `form_of`: " \
                                 "the lemmas it belongs to, with counts." },
           morph: { type: "string",
-                   description: "Morphology facets, only WITH lemma: comma-joined key=value in " \
+                   description: "Morphology facets WITH lemma, or alone WITH lang or source (every passage " \
+                                "of that language or source holding such a token, whatever its lemma; " \
+                                "a long walk stops and says so): comma-joined key=value in " \
                                 "Universal Dependencies vocabulary (case, number, gender, person, " \
                                 "tense, mood, voice, degree; values dat, pl/sg, masc, aor, opt, " \
                                 "sub…), all required. E.g. \"case=dat,number=pl\". UD treebanks " \
@@ -389,6 +391,7 @@ module Nabu
         return annotations_search(args) if args["annotations"] == true
         return fuzzy_search(args) if args["fuzzy"] == true
         return gloss_search(args) if !args["gloss"].nil? && args["lemma"].nil?
+        return morph_walk_search(args) if !args["morph"].nil? && args["lemma"].nil? && args["query"].nil?
 
         term, mode = search_term(args)
         morph = search_morph(args, mode)
@@ -810,13 +813,53 @@ module Nabu
         lemma ? [lemma, :lemma] : [query, :text]
       end
 
-      # The morph facet string, only valid WITH a lemma (bare morphology search
-      # is out of scope — it would scan every annotated passage). nil when
-      # absent. Malformed facets raise via the query layer (rescued in #search).
+      # Morphology with no lemma and no query: one language's (or one
+      # source's) annotated passages walked for the morphology, whatever the
+      # lemma (Query::LemmaSearch#morph_scan) — the command line's
+      # `search --morph ... --lang ...`, one code path. Composes with lang,
+      # source, license, limit, count and include_restricted only.
+      def morph_walk_search(args)
+        others = %w[near gloss sense translations annotations fuzzy similar_to scan from to century place kind
+                    facets meter lect script sort words by_work].select { |key| !args[key].nil? && args[key] != false }
+        unless others.empty?
+          raise InvalidArguments, "morph without lemma composes with lang, source, license, limit and count " \
+                                  "only — not #{others.join(', ')}"
+        end
+        morph = string_arg(args, "morph")
+        catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
+        source, = search_scope(args, catalog)
+        unless args["lang"] || source
+          raise InvalidArguments, "morph without lemma needs lang or source: the walk reads one language's " \
+                                  "or one source's annotated passages"
+        end
+        fulltext = search_index(:lemma) or return note(LEMMA_REBUILDING_NOTE)
+        license = license_arg(args)
+        exclude = args["include_restricted"] == true ? [] : EXCLUDED_LICENSE_CLASSES
+        searcher = Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
+        scope = { lang: args["lang"], source: source, license: license, exclude: exclude }
+        if args["count"] == true
+          total = searcher.morph_scan_count(morph, **scope)
+          return json({ count: total, note: "#{total} matching #{total == 1 ? 'passage' : 'passages'} — every " \
+                                            "annotated passage of the scope walked, never sampled" })
+        end
+
+        limit = clamp(args["limit"], default: SEARCH_DEFAULT_LIMIT, max: SEARCH_MAX_LIMIT)
+        results = searcher.morph_scan(morph, limit: limit, **scope)
+        render_search(results, limit: limit, catalog: catalog, incomplete: searcher.incomplete_hint)
+      rescue Query::MorphFacets::Error, Nabu::Error => e
+        raise InvalidArguments, e.message
+      end
+
+      # The morph facet string beside a lemma (morph with neither lemma nor
+      # query is #morph_walk_search; beside a text query it is refused). nil
+      # when absent. Malformed facets raise via the query layer (rescued in #search).
       def search_morph(args, mode)
         morph = string_arg(args, "morph")
         return nil if morph.nil?
-        raise InvalidArguments, "morph requires lemma (morphology search is anchored on a lemma)" unless mode == :lemma
+        unless mode == :lemma
+          raise InvalidArguments, "morph goes with lemma, or alone with lang or source (a morphology walk) — " \
+                                  "not with a text query"
+        end
 
         morph
       end
