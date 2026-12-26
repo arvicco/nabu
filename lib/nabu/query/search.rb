@@ -197,6 +197,16 @@ module Nabu
       # re-affirmed at 24.4M and 68.4M — exhaustion stays ANNOUNCED, class note)
       INNER_LIMIT_FACTOR = 10
 
+      # Document first (#document_first). const: engine knob — a page smaller
+      # than this is probed directly (two extra reads buy nothing on a handful
+      # of ids).
+      DOCUMENT_FIRST_MIN = 200
+      # const: engine knob — documents tested per visible_documents read
+      # (under SQLite's bound-variable ceiling).
+      DOCUMENT_FIRST_SLICE = 5_000
+      DOCUMENT_GRAIN_FILTERS = %i[from to place date_basis script within lect_target facets].freeze
+      PASSAGE_DOCUMENT_INDEX = :passages_id_document_index
+
       # --exact honesty ceiling (P39-r3): the glyph-literal post-filter can
       # reject an unbounded run of fold candidates (a fold-heavy term with
       # millions of candidates and zero literal hits), so the paginated exact
@@ -1269,7 +1279,9 @@ module Nabu
       def collect_scan_survivors(hits, filters, into:, limit:, seen:)
         return if hits.empty?
 
-        ordered_ids = hits.map { |row| row.fetch(:passage_id) }
+        ordered_ids = document_first(hits.map { |row| row.fetch(:passage_id) }, filters)
+        return if ordered_ids.empty?
+
         rows = catalog_rows(ordered_ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
         ordered_ids.each do |id|
           row = rows[id] or next
@@ -1307,7 +1319,61 @@ module Nabu
       end
 
       def catalog_count(passage_ids, filters)
+        passage_ids = document_first(passage_ids, filters)
+        return 0 if passage_ids.empty?
+
         id_probe(passage_ids, **filters).count
+      end
+
+      # == Document first (the walk and the count)
+      #
+      # The full probe (#id_probe) evaluates the document-grain filters —
+      # the date window, place, script, radius, kind and document facets,
+      # the lect target — once per PASSAGE, as correlated subqueries, and
+      # reads every candidate's wide row: measured live, 10,000 papyrus
+      # postings under a place and a century cost about 1 s warm, of which
+      # reading their (id, document) pairs is 0.05 s. So under such a
+      # filter a page of +passage_ids+ is first narrowed to the passages
+      # whose DOCUMENT passes: each candidate's document read from the
+      # passage-id index (migration 070; the table where an older catalog
+      # lacks it), each distinct document tested once through
+      # CatalogJoin#visible_documents — which only ever drops documents the
+      # full filter drops too — and the survivors keep their order. The
+      # full probe then runs over the survivors alone, so every answer is
+      # the one it was. Pages below DOCUMENT_FIRST_MIN ids, and filters
+      # with no document-grain part, go straight to the probe.
+      def document_first(passage_ids, filters)
+        return passage_ids if passage_ids.size < DOCUMENT_FIRST_MIN
+        return passage_ids if DOCUMENT_GRAIN_FILTERS.none? { |key| present_filter?(filters[key]) }
+
+        documents = passage_documents(passage_ids)
+        passing = Set.new
+        documents.values.uniq.each_slice(DOCUMENT_FIRST_SLICE) do |slice|
+          passing.merge(visible_documents(**filters).where(Sequel[:documents][:id] => slice)
+                                                   .select_map(Sequel[:documents][:id]))
+        end
+        passage_ids.select { |id| (document = documents[id]) && passing.include?(document) }
+      end
+
+      def present_filter?(value)
+        value.respond_to?(:empty?) ? !value.empty? : !value.nil?
+      end
+
+      # { passage id => document id } — from the passage-id index when the
+      # catalog carries it, so no wide row is read.
+      def passage_documents(passage_ids)
+        source = if passage_document_index?
+                   @catalog.from(Sequel.lit("passages INDEXED BY #{PASSAGE_DOCUMENT_INDEX}"))
+                 else
+                   @catalog[:passages]
+                 end
+        source.where(id: passage_ids).select_hash(:id, :document_id)
+      end
+
+      def passage_document_index?
+        return @passage_document_index unless @passage_document_index.nil?
+
+        @passage_document_index = @catalog.indexes(:passages).key?(PASSAGE_DOCUMENT_INDEX)
       end
 
       # Every catalog read of text search (the window, the filtered walk,
