@@ -100,6 +100,29 @@ module Query
       assert_equal %w[urn:t:med:1], near.run(query: "igne", near: "concremavit", lang: "lat:med").map(&:urn)
     end
 
+    # A staged count over more matches than the ceiling checks the first
+    # ones in corpus order and says it is a floor, never hangs.
+    def test_a_staged_count_past_the_ceiling_is_a_floor_said_so
+      corpus
+      runner = search
+      old = Nabu::Query::Search::STAGE_COUNT_CEILING
+      Nabu::Query::Search.send(:remove_const, :STAGE_COUNT_CEILING)
+      Nabu::Query::Search.const_set(:STAGE_COUNT_CEILING, 1)
+      assert_equal 1, runner.count("concremavit", lang: "lat:med")
+      assert runner.count_bounded
+      assert_match(/the count is a floor: .* first 1 of the language's 3 matches were checked/, runner.count_note)
+    ensure
+      Nabu::Query::Search.send(:remove_const, :STAGE_COUNT_CEILING)
+      Nabu::Query::Search.const_set(:STAGE_COUNT_CEILING, old)
+    end
+
+    def test_a_staged_count_within_the_ceiling_is_exact
+      corpus
+      runner = search
+      assert_equal 1, runner.count("concremavit", lang: "lat:med")
+      refute runner.count_bounded
+    end
+
     def test_the_narrowing_language_covers_every_code_the_stage_holds
       stage = Nabu::Query::LanguageStage.resolve("lat:med", lects: @lects, catalog: @catalog)
       assert_equal "lat", stage.lang

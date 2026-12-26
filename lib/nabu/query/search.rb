@@ -449,12 +449,51 @@ module Nabu
           return copies_checked_count(variants, index_match, cap: cap, scan_page: scan_page)
         end
 
+        if @language_stage && !cjk
+          return staged_count(variants, filters, scan_page: scan_page, index_match: index_match)
+        end
+
         counted_walk(walk_lanes(variants, cjk), filters, scan_page: scan_page, index_match: index_match)
       end
 
       # nil, or the line a #count leaves when its total holds copies the
       # hit list shows once (COPY_CHECK_CEILING note). Reset every run.
       attr_reader :copies_note
+
+      # true when the last #count is a floor: a stage count past
+      # STAGE_COUNT_CEILING (#count_note says what was checked). Reset
+      # every run.
+      attr_reader :count_bounded, :count_note
+
+      # The matches a count under a stage in the language filter checks
+      # through the catalog, in corpus order, before it stops and reports
+      # a floor (the stage is a document-grain filter the index cannot
+      # answer; the language's sources mostly hold several stages, so a
+      # split by source does not spare the walk). Measured 2026-12-26 on
+      # the live library: deus under lat:med walked its 590,142 Latin
+      # matches in 29 s, about 50 µs a match; 60,000 keep the count near
+      # 3 s.
+      # const: engine knob — the reader budget of a staged count
+      STAGE_COUNT_CEILING = 60_000
+
+      # #count under a stage: every match counted when the language's
+      # matches number STAGE_COUNT_CEILING or fewer, else the first
+      # STAGE_COUNT_CEILING in corpus order checked and the count marked
+      # a floor, with a plain note.
+      def staged_count(variants, filters, scan_page:, index_match:)
+        matches = fts_count(variants, index_match)
+        lanes = walk_lanes(variants, nil)
+        return counted_walk(lanes, filters, scan_page: scan_page, index_match: index_match) if
+          matches <= STAGE_COUNT_CEILING
+
+        floor = counted_walk(lanes, filters, scan_page: scan_page, index_match: index_match,
+                                             ceiling: STAGE_COUNT_CEILING)
+        @count_bounded = true
+        @count_note = "the count is a floor: the stage is checked passage by passage, and the first " \
+                      "#{STAGE_COUNT_CEILING} of the language's #{matches} matches were checked — narrow " \
+                      "by date or source for an exact count"
+        floor
+      end
 
       # The matches in sources holding several editions of one work
       # (CatalogJoin#edition_copy_sources) a #count checks one by one
@@ -760,6 +799,8 @@ module Nabu
         @folded_run = nil
         @language_stage = nil
         @copies_note = nil
+        @count_bounded = nil
+        @count_note = nil
       end
 
       # A suffix/infix/single-character pattern the word index cannot answer
@@ -1240,20 +1281,26 @@ module Nabu
 
       # The --count walk: every posting of every lane, each page counted
       # through the catalog filters (ids deduped across lanes).
-      def counted_walk(lanes, filters, scan_page:, index_match:)
+      # +ceiling+: stop after that many postings read (nil = every one).
+      def counted_walk(lanes, filters, scan_page:, index_match:, ceiling: nil)
         seen = {}
+        read = 0
         lanes.sum do |lane|
           total = 0
           after = 0
           loop do
-            hits = lane_posting_page(lane, after_rowid: after, page_size: scan_page, index_match: index_match)
+            break if ceiling && read >= ceiling
+
+            page = ceiling ? [scan_page, ceiling - read].min : scan_page
+            hits = lane_posting_page(lane, after_rowid: after, page_size: page, index_match: index_match)
             break if hits.empty?
 
+            read += hits.size
             ids = hits.map { |hit| hit.fetch(:passage_id) }.reject { |id| seen[id] }
             ids.each { |id| seen[id] = true } if lanes.size > 1
             total += catalog_count(ids, filters) unless ids.empty?
             after = hits.last.fetch(:scan_rowid)
-            break if hits.size < scan_page
+            break if hits.size < page
           end
           total
         end

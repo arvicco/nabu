@@ -1305,9 +1305,11 @@ module Nabu
                                       meter: options[:meter], meter_pattern: options[:meter_pattern],
                                       lect: options[:lect], script: options[:script], within: within_filter)
         stage = searcher.language_stage
-        say "#{total} #{total == 1 ? 'passage matches' : 'passages match'}" \
+        counted = searcher.count_bounded ? "a floor" : "every match counted under the filters"
+        say "#{'at least ' if searcher.count_bounded}#{total} #{total == 1 ? 'passage matches' : 'passages match'}" \
             "#{" in #{stage.name} (#{stage.lect})" if stage} " \
-            "(every match counted under the filters)#{facet_footer(facets, loans: loans_filter, axis: axis_names)}"
+            "(#{counted})#{facet_footer(facets, loans: loans_filter, axis: axis_names)}"
+        say "note: #{searcher.count_note}" if searcher.count_note
         say "note: #{searcher.place_note}" if searcher.place_note
         say "note: #{searcher.copies_note}" if searcher.copies_note
       rescue Nabu::Error => e

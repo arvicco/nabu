@@ -789,6 +789,7 @@ module Nabu
         total = search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters, exclude: exclude)
         @counted_stage = @counter.language_stage
         @counted_copies = @counter.respond_to?(:copies_note) ? @counter.copies_note : nil
+        @counted_floor = @counter.respond_to?(:count_note) ? @counter.count_note : nil
         # The lemma count holds the classes out itself (layer rows by their
         # own class, LemmaSearch#count); the text count subtracts them here.
         if mode != :lemma && !include_restricted && filters[:license].nil?
@@ -799,10 +800,16 @@ module Nabu
         held_out = include_restricted ? "" : " (restricted license classes held out)"
         stage = @counted_stage
         within = " in #{stage.name}" if stage
-        note = "#{total} matching #{total == 1 ? 'passage' : 'passages'}#{within} — every match counted under the " \
-               "filters, never sampled#{held_out}"
+        note = if @counted_floor
+                 "at least #{total} matching #{total == 1 ? 'passage' : 'passages'}#{within}#{held_out} — " \
+                   "#{@counted_floor}"
+               else
+                 "#{total} matching #{total == 1 ? 'passage' : 'passages'}#{within} — every match counted under " \
+                   "the filters, never sampled#{held_out}"
+               end
         note += "; #{@counted_copies}" if @counted_copies
         payload = { count: total, note: note }
+        payload[:count_bounded] = true if @counted_floor
         payload[:stage] = { lect: stage.lect, name: stage.name } if stage
         json(with_left_out(payload, left_out))
       rescue Nabu::Error => e
