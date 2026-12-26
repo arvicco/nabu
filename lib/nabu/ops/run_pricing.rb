@@ -449,11 +449,13 @@ module Nabu
       end
 
       # A crawl: per lane, remaining × the per-item pace of its last slice
-      # (elapsed / requests), else × its declared delay — a lane never
-      # sliced counts its remaining from its held list (+listed+), so a
-      # read of known size is priced pages × delay. +lanes+: [{name:,
-      # remaining:, elapsed:, requests:, delay:, listed:, unlisted:}]. No
-      # lane with a known remaining = no price (it always asks).
+      # (elapsed / requests), else × its declared delay plus its declared
+      # answer time (Spec#answer_seconds, a lane of slow batches) — a lane
+      # never sliced counts its remaining from its held list (+listed+), so
+      # a read of known size is priced items × (delay + answer). +lanes+:
+      # [{name:, remaining:, elapsed:, requests:, delay:, answer:, listed:,
+      # unlisted:}]. No lane with a known remaining = no price (it always
+      # asks).
       def crawl(slug:, lanes:)
         known = lanes.reject { |lane| lane[:remaining].nil? }
         if known.empty?
@@ -469,8 +471,15 @@ module Nabu
 
         parts = known.map do |lane|
           pace = lane[:requests].to_i.positive? ? lane[:elapsed].to_f / lane[:requests] : nil
-          per = pace || lane[:delay].to_f
-          words = pace ? "#{format('%.2f', pace)} s/item (its last slice)" : "#{format('%g', per)} s declared delay"
+          answer = lane[:answer].to_f
+          per = pace || (lane[:delay].to_f + answer)
+          words = if pace
+                    "#{format('%.2f', pace)} s/item (its last slice)"
+                  elsif answer.positive?
+                    "#{format('%g', lane[:delay].to_f)} s declared delay + #{format('%g', answer)} s declared answer"
+                  else
+                    "#{format('%g', per)} s declared delay"
+                  end
           words += " (the held list)" if lane[:listed]
           [lane[:remaining] * per, "#{lane[:name]} #{commas(lane[:remaining])} × #{words}"]
         end
@@ -718,7 +727,7 @@ module Nabu
             slice = engine.last_slice
             slice = {} unless slice.is_a?(Hash)
             lane = { name: name.to_s, remaining: slice.dig("remaining", "after"), elapsed: slice["elapsed"],
-                     requests: slice["requests"], delay: engine.spec.delay }
+                     requests: slice["requests"], delay: engine.spec.delay, answer: engine.spec.answer_seconds }
             lane[:remaining].nil? ? lane.merge(listed_remaining(engine, seeds)) : lane
           end
         rescue Nabu::Error, JSON::ParserError

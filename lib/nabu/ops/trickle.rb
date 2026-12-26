@@ -113,7 +113,8 @@ module Nabu
       # const: a progress BEAT line every this many requests inside a slice
       HEARTBEAT_EVERY = 10
       # const: the run card's heartbeat interval floor (seconds); a lane
-      # paced slower than this declares its own delay instead
+      # paced slower than this declares its own delay (and the time one
+      # answer takes, Spec#answer_seconds) instead
       CARD_HEARTBEAT = 120
       TRANSIENT_HTTP = /\bHTTP 5\d\d\b/
       RATE_LIMITED = /\bHTTP 429\b/
@@ -383,7 +384,7 @@ module Nabu
           @approval_id = approval_id
           @guard_factory = guard_factory
           @guard = nil
-          @card_heartbeat = [CARD_HEARTBEAT, *engines.values.map { |engine| engine.spec.delay.to_f.ceil }].max
+          @card_heartbeat = [CARD_HEARTBEAT, *engines.values.map { |engine| engine.spec.item_seconds.ceil }].max
           @now = now
           @clock = clock
           @sleeper = sleeper

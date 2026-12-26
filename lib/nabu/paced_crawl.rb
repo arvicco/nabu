@@ -350,12 +350,17 @@ module Nabu
     # RULE (a "server-error" subclass ledgered for good): its ids read as
     # the engine's unserved record — asked again by the next engine's first
     # slice as ids recorded earlier — and the class reads empty from then.
+    # +answer_seconds+ is the measured time upstream takes to answer one
+    # item, beside the delay between requests (0 for a page that answers at
+    # once): a lane whose items are slow batches declares it, so the price
+    # of a read never sliced is items × (delay + answer) and the run card's
+    # heartbeat outlasts one answer.
     Spec = Data.define(:name, :ledger_file, :classes, :subclasses, :delay, :slice,
                        :timeout_attempts, :timeout_backoff, :schedule, :codec,
-                       :outage_statuses, :outage_run, :unserved_from) do
+                       :outage_statuses, :outage_run, :unserved_from, :answer_seconds) do
       def initialize(name:, ledger_file:, classes:, delay:, slice:, schedule:, subclasses: {},
                      timeout_attempts: 3, timeout_backoff: 5.0, codec: FLAT_CODEC,
-                     outage_statuses: [], outage_run: nil, unserved_from: [])
+                     outage_statuses: [], outage_run: nil, unserved_from: [], answer_seconds: 0.0)
         raise ArgumentError, "codec must answer #load and #dump" unless
           codec.respond_to?(:load) && codec.respond_to?(:dump)
 
@@ -380,13 +385,16 @@ module Nabu
         unless timeout_attempts.is_a?(Integer) && timeout_attempts.positive?
           raise ArgumentError, "timeout_attempts must be a positive Integer"
         end
+        raise ArgumentError, "answer_seconds must be non-negative seconds" unless
+          answer_seconds.is_a?(Numeric) && answer_seconds >= 0
 
         super(name: name.to_s, ledger_file: ledger_file.to_s,
               classes: classes.transform_values(&:to_s).freeze,
               subclasses: subclasses.transform_values { |names| Array(names).map(&:to_s).freeze }.freeze,
               delay: Float(delay), slice: slice,
               timeout_attempts: timeout_attempts, timeout_backoff: Float(timeout_backoff), schedule: schedule,
-              codec: codec, outage_statuses: outage_statuses, outage_run: outage_run, unserved_from: unserved_from)
+              codec: codec, outage_statuses: outage_statuses, outage_run: outage_run, unserved_from: unserved_from,
+              answer_seconds: Float(answer_seconds))
       end
 
       def self.validate_outage!(statuses, run, classes)
@@ -402,6 +410,10 @@ module Nabu
       end
 
       def outage?(status) = outage_statuses.include?(status)
+
+      # The seconds one item costs a read never sliced: the delay before it
+      # and the time its answer takes.
+      def item_seconds = delay + answer_seconds
 
       # Every ledger class: each status's own, then its subclasses.
       def class_names = classes.flat_map { |status, klass| [klass, *subclasses.fetch(status, [])] }.uniq

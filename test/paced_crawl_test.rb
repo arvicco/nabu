@@ -604,6 +604,15 @@ class PacedCrawlTest < Minitest::Test
     end
   end
 
+  def test_a_lane_declares_the_time_one_answer_takes_beside_its_delay
+    assert_in_delta 0.0, spec.answer_seconds, 0.0001, "an item answers at once unless declared"
+    slow = spec(delay: 10.0).with(answer_seconds: 190)
+    assert_in_delta 190.0, slow.answer_seconds, 0.0001
+    assert_in_delta 200.0, slow.item_seconds, 0.0001, "a read never sliced costs delay + answer per item"
+    assert_raises(ArgumentError) { spec.with(answer_seconds: -1) }
+    assert_raises(ArgumentError) { spec.with(answer_seconds: "slow") }
+  end
+
   def test_the_outage_knobs_validate
     assert_equal [[], nil], spec.to_h.values_at(:outage_statuses, :outage_run), "off by default"
     assert_equal [[:timeout], 3], outage_spec.to_h.values_at(:outage_statuses, :outage_run)

@@ -373,6 +373,17 @@ class RunPricingTest < Minitest::Test
     assert P.ask?(price: none, tally: 0)
   end
 
+  def test_a_crawl_never_sliced_is_priced_at_its_delay_plus_the_declared_answer_time
+    lanes = [{ name: "batches", remaining: 40, elapsed: nil, requests: nil, delay: 10.0, answer: 190.0,
+               listed: true }]
+    price = P.crawl(slug: "x", lanes: lanes)
+    assert_in_delta 8_000.0, price.seconds, 0.001
+    assert_equal "crawl: batches 40 × 10 s declared delay + 190 s declared answer (the held list)", price.note
+    assert P.ask?(price: price, tally: 0), "over the half-hour line: the start asks"
+    sliced = P.crawl(slug: "x", lanes: [lanes.first.merge(elapsed: 400.0, requests: 2)])
+    assert_in_delta 8_000.0, sliced.seconds, 0.001, "a sliced lane's own pace wins"
+  end
+
   def test_a_command_kind_without_a_ledger_row_takes_the_slowest_rate_or_always_asks
     ledger = memory_ledger
     unpriced = P::Price.new(seconds: nil, note: "unpriced — the ledger holds no lemma timing for lat")
