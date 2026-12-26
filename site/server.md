@@ -98,9 +98,14 @@ date, source and licence.
 
 ![The Concordance screen: the lines of the Latin word pietas in the Perseus Latin texts, counted by language, century and source, the keyword in a column of its own]({{ '/assets/img/server/concordance.png' | relative_url }})
 
-Every card on these screens carries a strip of labels: the text's
-language or language stage in its language family's colour, then its
-date, kind of text, place and licence, each where the library knows it.
+Every card on these screens, and every concordance line, carries a
+strip of labels: the text's language or language stage named in words
+("Classical Latin", "Old Babylonian Akkadian"), coloured by its branch
+of languages, so Latin, Greek and the Germanic languages each have
+their own colour and the stages of one language share it; then its
+date, kind of text, place and licence, each where the library knows
+it. A dashed outline marks a language stage assigned with less than
+full certainty.
 
 ## Where the answers come from
 

@@ -87,11 +87,15 @@ lines can be saved as a file (tab-separated, with each line's address,
 language, date, source and licence). Each keyword opens its passage in
 Read.
 
-Every card on these screens carries a strip of labels: the text's
-language or language stage in its language family's colour (all the
-stages of one language share it, so a page of mixed results sorts by
-eye), then its date, kind of text, place and licence, each where the
-library knows it.
+Every card on these screens, and every concordance line, carries a
+strip of labels: the text's language or language stage named in words
+("Classical Latin", "Old Babylonian Akkadian"), coloured by its branch
+of languages: Latin, Greek and the Germanic languages each have their
+own colour, and all the stages of one language share it, so a page of
+mixed results sorts by eye. Then come its date, kind of text, place and
+licence, each where the library knows it. A dashed outline marks a
+language stage assigned with less than full certainty; the colour is
+never the only sign, since every label has its words.
 
 ## Stop it
 
