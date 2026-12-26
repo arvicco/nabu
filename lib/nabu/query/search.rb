@@ -197,9 +197,9 @@ module Nabu
       # re-affirmed at 24.4M and 68.4M — exhaustion stays ANNOUNCED, class note)
       INNER_LIMIT_FACTOR = 10
 
-      # Document first (#document_first). const: engine knob — a page smaller
-      # than this is probed directly (two extra reads buy nothing on a handful
-      # of ids).
+      # Document first (#document_first): a page smaller than this is probed
+      # directly (two extra reads buy nothing on a handful of ids).
+      # const: engine knob, not a corpus claim.
       DOCUMENT_FIRST_MIN = 200
       # const: engine knob — documents tested per visible_documents read
       # (under SQLite's bound-variable ceiling).
