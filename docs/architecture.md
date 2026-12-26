@@ -4032,6 +4032,16 @@ the one-id `fetch_one` contract does not model. Since then:
   less is kept, and the next ask — in any lane, the quota being the
   API's — halts without a request. The lanes share the top-level
   `last_slice` (the last lane to slice writes it).
+- ebl — the `BATCH_CRAWL` lane, `.ebl-batches-crawl.json`: the refresh of
+  a source held from a frozen snapshot. One id per API batch (the eBL
+  retrieve-all `skip`, 1000 fragments an answer, minutes per answer),
+  the census the first batch's `totalCount` (the crawl-list hook fetches
+  that batch), each answer kept byte-verbatim under `refresh/batches/`.
+  It declares its answer time (`answer_seconds`), arms the outage
+  breaker on timeouts (a gateway dropping a slow answer reads as one),
+  and loads only at its end (`periodic_load: nil`). Discovery reads the
+  snapshot and the held batches together, a batch's copy of a fragment
+  winning, so a partial read refreshes and never drops.
 
 Off the rail, by shape rather than by queue:
 
@@ -4107,13 +4117,22 @@ migrations above are their first riders):
   suite's UNSERVED LAW (`test/support/paced_crawl_unserved_law.rb`; a
   lane outside the full suite runs it over its real engine through
   `PacedCrawlUnservedWiring`).
+- **Declared answer time.** `Spec#answer_seconds` — the measured time one
+  item takes upstream to answer, beside the delay between requests (0 for
+  a page that answers at once). A lane of slow batches declares it: the
+  price of a read never sliced (`nabu runs price crawl`) is items × (delay
+  + answer) instead of items × delay, and the run card's heartbeat
+  interval is at least delay + answer, so one slow answer never reads as
+  a stall. Once a slice is on record its own measured pace prices instead.
 - **The wider sample.** Before a long read is asked, `PacedCrawl::Sample`
   asks every 20th listed id not yet held (at most 40, the stride widened
   to spread them over the list) through each lane's real `fetch_one` at
   its delay (`Engine#ask_one`: retried as a slice retries, ledgered
   nowhere), parses every body it stored through the adapter, and reports
   each stop on one line (an id not served, a lane verdict, a ParseError);
-  a refusal ends it. A served body stays held. A loop crawl start priced
+  a refusal ends it. A served body stays held. A list not yet held is
+  fetched first through the crawl-list hook, as a crawl start fetches it,
+  and that request's body is parsed with the rest. A loop crawl start priced
   over the ask line takes it before it files the request, and the line
   rides the card (`sample`, rendered `Sample before the read`);
   `rake "trickle:sample[SLUG]"` takes it alone.
