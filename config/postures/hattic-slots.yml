@@ -1,0 +1,10 @@
+sources:
+  hattic-slots:
+    kind: {posture: unclassified}
+    lect: {posture: identity, note: "xht, the registry's Hattic anchor; one code for the whole shelf, no
+        stage claimed"}
+    dating: {posture: undatable, note: "a dictionary shelf — the file carries no dates; the forms come
+        from second-millennium BCE tablets, cited through their modern editions"}
+    places: {posture: unplaced, note: "a dictionary shelf — the file names no places"}
+    script: {posture: qualified, note: "Latin transliterations of the cuneiform in the Hittitological
+        conventions; the script itself is not carried"}

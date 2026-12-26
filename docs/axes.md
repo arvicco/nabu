@@ -163,7 +163,7 @@ The OpenITI lane: premodern Arabic and Persian literature at corpus scale — Qu
 
 The Hittite desk: TLHdig's tablet corpus (dual-tagged cuneiform by ruling — its lines also carry Akkadian, Sumerian, Luwian, Hattic, Hurrian), the glossed Hittite texts, the UD Hittite treebank, and ACLT's Hieroglyphic Luwian inscriptions.
 
-**Members** (9): `aclt`, `hittite-glossed`, `tlhdig`, `ud`, `wiktionary-hit`, `wiktionary-xcr`, `wiktionary-xht`, `wiktionary-xlc`, `wiktionary-xlu`
+**Members** (10): `aclt`, `hattic-slots`, `hittite-glossed`, `tlhdig`, `ud`, `wiktionary-hit`, `wiktionary-xcr`, `wiktionary-xht`, `wiktionary-xlc`, `wiktionary-xlu`
 
 ### cuneiform
 
