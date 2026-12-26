@@ -4,6 +4,8 @@ require "uri"
 require "time"
 require "faraday"
 
+require_relative "dropped_wire"
+
 module Nabu
   # The ONE bounded redirect-follow loop behind every plain-HTTP fetch arm
   # (UrlDownload, ZipFetch, FileFetch — extracted from UrlDownload at the
@@ -73,10 +75,6 @@ module Nabu
     CHALLENGE_HEADER = "cf-mitigated"
     CHALLENGE_BODY = /just a moment|challenge-platform|cf-chl|captcha|are you a robot|verify you are human/i
     CHALLENGE_HEAD_BYTES = 4096
-    # Transport failures that are a dropped or stalled wire (retried), as
-    # opposed to a refused connection or a name that does not resolve
-    # (not retried: nothing is listening, and asking again changes nothing).
-    TRANSIENT_TRANSPORT = /reset|timed? ?out|timeout|expired|end of file|EOFError|broken pipe|closed/i
 
     class << self
       # A process-wide stand-in for the pause when the caller passes no
@@ -238,16 +236,9 @@ module Nabu
     private_class_method :attempt
 
     # A dropped or stalled wire (reset, timeout, early end of stream), by
-    # the wrapped exception's class or the message's words; a refused
-    # connection or an unresolvable name is not one.
-    def self.transient_transport?(error)
-      return false if error.message.match?(/refused|getaddrinfo|name or service|nodename/i)
-
-      wrapped = error.respond_to?(:wrapped_exception) ? error.wrapped_exception : nil
-      return true if wrapped.is_a?(Errno::ECONNRESET) || wrapped.is_a?(Errno::EPIPE) || wrapped.is_a?(EOFError)
-
-      error.message.match?(TRANSIENT_TRANSPORT)
-    end
+    # the one shared rule (Nabu::DroppedWire); a refused connection, an
+    # unresolvable name or a certificate that fails verification is not one.
+    def self.transient_transport?(error) = DroppedWire.error?(error)
     private_class_method :transient_transport?
   end
 end

@@ -145,7 +145,6 @@ module Nabu
       LEDGER_CLASSES = TEXT_CRAWL.class_names.freeze
       DENIED_STATUSES = [403, 404].freeze
       SERVER_ERRORS = (500..599).to_a.freeze
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
       TEXT_BLOCK = "BolkContainer"
 
       MANIFEST = Nabu::SourceManifest.new(
@@ -432,9 +431,7 @@ module Nabu
         store!(text_path(workdir, vid), body)
         outcome(:ok, response)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       # The texts recorded as not served (the engine's unserved record), one

@@ -159,7 +159,6 @@ module Nabu
       OUTAGE_RUN = 3
       DENIED_STATUSES = [403, 404, 410].freeze
       RATE_LIMITED = 429
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
       PAGE_CRAWL = Nabu::PacedCrawl::Spec.new(
         name: "pages", ledger_file: LEDGER_FILE,
         classes: { denied: "denied", empty: "not-reading", timeout: "timeout-stuck" },
@@ -491,9 +490,7 @@ module Nabu
         store!(target, body)
         outcome(:ok, response)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       # Where a body of the expected shape lands, or nil (the wrong shape).

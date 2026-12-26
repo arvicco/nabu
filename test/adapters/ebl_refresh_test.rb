@@ -252,7 +252,7 @@ module Adapters
         when :empty then { status: 200, body: empty }
         when :timeout then raise Net::ReadTimeout
         when :unserved then { status: 500, body: "Internal Server Error" }
-        when :fatal then raise Errno::ECONNRESET
+        when :fatal then raise OpenSSL::SSL::SSLError, PacedCrawlDroppedWireLaw::PCD_CERT
         end
       end
       ADAPTER.new(delay: 0.0, slice: slice, timeout_backoff: 0.0).batch_crawl(dir).rewire(universe: -> { ids })

@@ -190,7 +190,6 @@ module Nabu
       # stops (the ledger already holds what it learned); the next sync
       # resumes.
       class RateLimited < Nabu::FetchError; end
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
 
       # The census scope and the era-1 cone (see the header).
       CENSUS_CEILING = 1899
@@ -731,9 +730,8 @@ module Nabu
       rescue Nabu::FetchError => e
         raise if e.is_a?(RateLimited)
         raise RateLimited, e.message if e.message.match?(/HTTP 429\b/)
-        raise unless e.message.match?(TIMEOUT_PATTERN)
 
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       def zip_outcome(status, response, ledger_class: nil)

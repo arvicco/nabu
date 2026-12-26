@@ -259,7 +259,6 @@ module Nabu
       TIMEOUT_ATTEMPTS = 3
       TIMEOUT_BACKOFF = 5.0
       STUCK = "timeout-stuck"
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
       # const: consecutive timeouts that mean the server is down, not the
       # titles (the outage breaker — the damos/niupepa value)
       OUTAGE_RUN = 3
@@ -828,10 +827,7 @@ module Nabu
       end
 
       def timeout(error)
-        raise error unless error.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout,
-                                      evidence: { body_head: Nabu::PacedCrawl.body_head(error.message) })
+        Nabu::PacedCrawl.timeout_outcome(error)
       end
 
       def store!(target, body)

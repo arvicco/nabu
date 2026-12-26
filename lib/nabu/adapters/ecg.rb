@@ -111,7 +111,6 @@ module Nabu
       )
       LEDGER_CLASSES = RECORD_CRAWL.class_names.freeze
       DENIED_STATUSES = [403, 404, 410].freeze
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
 
       CREDIT = "Epigraphic Corpus of Georgia (Ilia State University, Institute of Linguistic Studies; " \
                "epigraphy.iliauni.edu.ge)"
@@ -343,9 +342,7 @@ module Nabu
         end
         outcome(:empty, response)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       # A TEI record, never the home page the server answers for a path it

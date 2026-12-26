@@ -195,7 +195,6 @@ module Nabu
       # The answers that refuse a page (ledgered "refused").
       REFUSED_STATUSES = [403, 404, 410].freeze
       RATE_LIMITED = 429
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
 
       REFUSED = "refused"
       NOT_READING = "not-reading"
@@ -502,9 +501,7 @@ module Nabu
         write_atomic!(path, body) unless File.file?(path)
         page_outcome(:ok, response)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       def rate_limited(response)
@@ -528,7 +525,7 @@ module Nabu
           attempt += 1
           get!(url, accept: accept)
         rescue Nabu::FetchError => e
-          raise if attempt >= attempts || (!timeouts && e.message.match?(TIMEOUT_PATTERN))
+          raise if attempt >= attempts || (!timeouts && Nabu::PacedCrawl.dropped_wire?(e))
 
           pause = @backoff * (2**(attempt - 1))
           sleep(pause) if pause.positive?

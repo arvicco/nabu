@@ -190,7 +190,7 @@ module Adapters
         when :empty then { status: 200, body: home_page }
         when :timeout then raise Net::ReadTimeout
         when :unserved then { status: 500, body: "server error" }
-        when :fatal then raise Errno::ECONNRESET
+        when :fatal then raise OpenSSL::SSL::SSLError, PacedCrawlDroppedWireLaw::PCD_CERT
         end
       end
       articles = ids.map { |id| %(<article class="inscription-item" data-id="#{id}"></article>) }.join

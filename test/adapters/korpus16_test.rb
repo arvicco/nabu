@@ -49,7 +49,7 @@ module Adapters
         when :empty then { status: 200, body: File.read(File.join(FIXTURES, "map", "about-Info.html")) }
         when :timeout then raise Net::ReadTimeout
         when :unserved then { status: 500, body: "" }
-        when :fatal then raise Errno::ECONNRESET
+        when :fatal then raise OpenSSL::SSL::SSLError, PacedCrawlDroppedWireLaw::PCD_CERT
         end
       end
       quiet(slice: slice).page_crawl(dir)

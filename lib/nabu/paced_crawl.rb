@@ -6,6 +6,7 @@ require "time"
 
 require_relative "errors"
 require_relative "duration_format"
+require_relative "dropped_wire"
 
 module Nabu
   # The paced-crawl rail (architecture §19): the engine a multi-segment
@@ -119,6 +120,23 @@ module Nabu
 
       code = error.message[HTTP_ANSWER, 1]&.to_i
       code if UNSERVED_HTTP.include?(code)
+    end
+
+    # Is +error+ (a fetch error a lane's transport raised) a dropped or
+    # stalled wire — a timeout, a reset, a stream cut short (the one shared
+    # rule, Nabu::DroppedWire)? Such an error is a dropped answer, not an
+    # answer about the id: the lane returns the :timeout outcome and the
+    # engine asks again with its doubling backoff.
+    def self.dropped_wire?(error) = DroppedWire.fetch_error?(error)
+
+    # The :timeout outcome for +error+ when it is a dropped wire; anything
+    # else (a refused connection, a certificate that fails verification, an
+    # answer the lane left unmapped) is raised again, unchanged, and stops
+    # the read. Every paced lane's fetch arm rescues its fetch error here.
+    def self.timeout_outcome(error)
+      raise error unless dropped_wire?(error)
+
+      Outcome.new(status: :timeout, evidence: { body_head: body_head(error.message) })
     end
     REFUSAL_SAMPLES = 3
     LOOKAHEAD_PROBES = 6

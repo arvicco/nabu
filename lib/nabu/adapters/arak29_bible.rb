@@ -219,7 +219,6 @@ module Nabu
       LEDGER_CLASSES = PAGE_CRAWL.class_names.freeze
       DENIED_STATUSES = [403, 404, 410].freeze
       SERVER_ERRORS = (500..599).to_a.freeze
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
 
       CHAPTER_LINK = /\At([0-9A-Za-z]+)_(\d+(?:_\d+)*)\.htm\z/
       NOTES_LINK = /\AtFootnotes_([0-9A-Za-z]+)(\.?)\.htm\z/
@@ -691,9 +690,7 @@ module Nabu
         write_atomic!(page_path(workdir, name), body) unless File.file?(page_path(workdir, name))
         outcome(:ok, response)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       # A chapter page carries the Armenian verse cells; a note page its

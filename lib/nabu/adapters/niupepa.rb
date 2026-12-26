@@ -192,7 +192,6 @@ module Nabu
       LEDGER_CLASSES = ISSUE_CRAWL.class_names.freeze
       DENIED_STATUSES = [403, 404].freeze
       SERVER_ERRORS = (500..599).to_a.freeze
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
 
       # Greenstone oids: an issue is <series>_<volume>_<number> (letters
       # allowed in the series code, volume/number possibly empty, a double
@@ -462,9 +461,7 @@ module Nabu
         store!(issue_path(workdir, id), body) if verdict == :ok
         outcome(verdict, response)
       rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
+        Nabu::PacedCrawl.timeout_outcome(e)
       end
 
       def issue_verdict(body, id)
