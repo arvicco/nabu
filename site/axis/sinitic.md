@@ -67,7 +67,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 36 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 38 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -78,6 +78,7 @@ A source wears every desk it serves — these 36 answer this desk. Holdings are 
 | `cbeta` | texts | nc | 4,323 docs / 10,867,827 passages |
 | `chgis` | feature module | open | temporal gazetteer of historical China — the Sinitic place lane |
 | `classical-modern` | texts | attribution | 14,608 docs / 1,944,934 passages |
+| `dongguk-jeongun` | dictionary | attribution | 16,386 entries |
 | `hdic` | dictionary | attribution | 96,414 entries |
 | `kanripo` | texts | attribution | 5,126 docs / 4,572,314 passages |
 | `kr-gaiji` | feature module | attribution | rare-glyph map for the Kanripo texts |
@@ -101,6 +102,7 @@ A source wears every desk it serves — these 36 answer this desk. Holdings are 
 | `wenhai` | dictionary | attribution | 3,085 entries |
 | `wiktionary-recon` | dictionary | attribution | 376,415 entries |
 | `wiktionary-sit-pro` | dictionary | attribution | 389 entries |
+| `wiktionary-txg` | dictionary | attribution | 1,890 entries |
 | `wiktionary-tyz` | dictionary | attribution | 1,501 entries |
 | `wiktionary-vi` | dictionary | attribution | 52,107 entries |
 | `wiktionary-za` | dictionary | attribution | 3,577 entries |
@@ -108,7 +110,7 @@ A source wears every desk it serves — these 36 answer this desk. Holdings are 
 | `zhangrgyalrong` | dictionary | nc | 122 entries |
 | `zhongyuan` | dictionary | open | 5,877 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `zho` 543,722 · `lzh` 99,884 · `ltc` 58,680 · `vi` 52,107 · `och` 38,234 · `jpn` 32,608 · `cmn` 7,387 · `pli` 7,289 · `sit` 7,048 · `xct` 5,985 … and 12 more (`nabu axis sinitic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `zho` 543,722 · `lzh` 99,884 · `ltc` 58,680 · `vi` 52,107 · `och` 38,234 · `jpn` 32,608 · `okm` 16,386 · `cmn` 7,387 · `pli` 7,289 · `sit` 7,048 … and 13 more (`nabu axis sinitic` lists all).
 
 **Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 26 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 53 more (`nabu axis sinitic` lists all).
 

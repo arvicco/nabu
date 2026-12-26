@@ -11,7 +11,7 @@
 - slug: epigraphy
   persona: The Papyrologist-Epigraphist
   blurb: reads what survives on stone, sherd, papyrus and tablet, lacunae and all
-  members: 63
+  members: 68
 - slug: slavic
   persona: The Slavicist
   blurb: Cyril and Methodius to the damaskini, canon to vernacular
@@ -24,11 +24,11 @@
 - slug: celtic
   persona: The Celticist
   blurb: from Lepontic stones to the Old Irish glossators
-  members: 32
+  members: 39
 - slug: italic
   persona: The Italicist
   blurb: the languages of pre-Roman Italy, Oscan to Etruscan to Raetic
-  members: 14
+  members: 22
 - slug: etym
   persona: The Comparative Indo-Europeanist
   blurb: laryngeals, reflex chains, the long descent of words
@@ -48,7 +48,7 @@
 - slug: ethiopic
   persona: The Ethiopicist
   blurb: 'Aksum to the scriptoria: Enoch, Jubilees, and the Geʿez Bible'
-  members: 8
+  members: 9
 - slug: arabic
   persona: The Arabist
   blurb: the Islamicate library whole, Quran and hadith to falsafa and adab
@@ -56,15 +56,15 @@
 - slug: hittite
   persona: The Hittitologist
   blurb: Anatolia in cuneiform, KBo and KUB by tablet and line
-  members: 7
+  members: 10
 - slug: cuneiform
   persona: The Assyriologist
   blurb: 'Sumerian, Akkadian, Ugaritic, Hittite: the tablet world entire'
-  members: 18
+  members: 19
 - slug: egyptian
   persona: The Egyptologist
   blurb: hieroglyphs to Coptic, one language across four millennia of script
-  members: 18
+  members: 19
 - slug: iranian
   persona: The Iranologist
   blurb: the Avesta to the Achaemenid inscriptions, Old Iranian liturgy toward Middle
@@ -73,7 +73,7 @@
 - slug: indic
   persona: The Indologist
   blurb: Veda to sastra, the Sanskrit library and its instruments
-  members: 54
+  members: 57
 - slug: buddhist
   persona: The Buddhologist
   blurb: the dharma across the Pali, Sanskrit, Chinese and Tibetan canons
@@ -85,16 +85,16 @@
 - slug: korean
   persona: The Koreanist
   blurb: the hanmun state record and the first hangul vernacular
-  members: 13
+  members: 14
 - slug: sea
   persona: The Southeast Asianist
   blurb: 'the Indic cosmopolis at its eastern edge: Sanskrit charters beside the vernaculars
     they seeded'
-  members: 22
+  members: 27
 - slug: sinitic
   persona: The Sinologist
   blurb: the classical Chinese written world and its phonological deep past
-  members: 36
+  members: 38
 - slug: japonic
   persona: The Japanologist
   blurb: Old Japanese song to the Sino-Japanese dictionary tradition
@@ -107,17 +107,17 @@
   persona: The Mongolist
   blurb: the Secret History's empire in its own words, hanzi transcription beside
     romanization
-  members: 12
+  members: 13
 - slug: americas
   persona: The Americanist
   blurb: the colonial record of the indigenous Americas, Zapotec testaments to the
     Andean chronicle
-  members: 17
+  members: 18
 - slug: africa
   persona: The Africanist
   blurb: Ajami manuscripts beyond the Nile–Ethiopia axis, Hausa praise poems to Wolof
     Murid verse
-  members: 6
+  members: 7
 - slug: baltic
   persona: The Balticist
   blurb: the Lutheran-print littoral, Mancelius' Latvian to Agricola's Finnish

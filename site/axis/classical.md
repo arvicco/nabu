@@ -104,7 +104,7 @@ A source wears every desk it serves — these 72 answer this desk. Holdings are 
 | `e-rara` | texts | research_private | 19,068 docs / 3,446,025 passages |
 | `ennius` | texts | nc | 6 docs / 750 passages |
 | `etrulab` | texts | attribution | 425 docs / 721 passages |
-| `first1k-greek` | texts | attribution | 1,154 docs / 260,889 passages |
+| `first1k-greek` | texts | attribution | 1,158 docs / 262,950 passages |
 | `formulae-open` | texts | attribution | 5,170 docs / 5,287 passages |
 | `georges` | dictionary | open | 54,831 entries |
 | `glaux` | texts | attribution | 1,421 docs / 968,578 passages |
@@ -131,8 +131,8 @@ A source wears every desk it serves — these 72 answer this desk. Holdings are 
 | `papyri-wl` | dictionary | attribution | 38,606 entries |
 | `pdlrefwk` | dictionary | attribution | 70,080 entries |
 | `pedecerto` | feature module | nc | Latin metrical scansion annotated onto held verse |
-| `perseus-greek` | texts | attribution | 1,419 docs / 394,706 passages |
-| `perseus-latin` | texts | attribution | 598 docs / 410,507 passages |
+| `perseus-greek` | texts | attribution | 1,425 docs / 404,614 passages |
+| `perseus-latin` | texts | attribution | 608 docs / 433,188 passages |
 | `perseus-latin-treebank` | texts | attribution | 12 docs / 4,935 passages |
 | `proiel` | treebank | nc | 12 docs / 51,621 passages |
 | `pta` | texts | attribution | 113 docs / 8,778 passages |
@@ -144,10 +144,10 @@ A source wears every desk it serves — these 72 answer this desk. Holdings are 
 | `vulgate` | texts | open | 73 docs / 35,809 passages |
 | `wellcome` | texts | open | 26,014 docs / 5,939,759 passages |
 | `wiktionary-grc` | dictionary | attribution | 69,171 entries |
-| `wiktionary-grk-pro` | dictionary | attribution | not synced yet |
+| `wiktionary-grk-pro` | dictionary | attribution | 253 entries |
 | `wiktionary-la` | dictionary | attribution | 54,642 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `grc` 567,503 · `lat` 390,061 · `eng` 55,326 · `fro` 24,248 · `hbo` 11,686 · `gmy` 5,890 · `fra` 4,657 · `deu` 2,953 · `ita` 1,921 · `lab` 787 … and 35 more (`nabu axis classical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `grc` 567,513 · `lat` 390,066 · `eng` 55,331 · `fro` 24,248 · `hbo` 11,686 · `gmy` 5,890 · `fra` 4,657 · `deu` 2,953 · `ita` 1,921 · `lab` 787 … and 36 more (`nabu axis classical` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 34 more (`nabu axis classical` lists all).
 

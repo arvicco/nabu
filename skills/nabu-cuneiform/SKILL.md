@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: cuneiform
   origin: hand-tuned
-  sources: "achemenet cdli cigs cuc ebl edubba-overlay etcsl mtaac oracc osl pna rsti seal tlhdig ud wiktionary-akk wiktionary-hit wiktionary-sux"
+  sources: "achemenet cdli cigs cuc ebl edubba-overlay etcsl mtaac oracc osl pna rsti seal tlhdig ud wiktionary-akk wiktionary-elx wiktionary-hit wiktionary-sux"
 ---
 
 # The Assyriologist — the `cuneiform` desk
@@ -39,6 +39,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727) | attribution |
 | `ud` | Universal Dependencies treebanks | nc |
 | `wiktionary-akk` | Wiktionary Akkadian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-elx` | Wiktionary Elamite — kaikki.org machine-readable extract | attribution |
 | `wiktionary-hit` | Wiktionary Hittite — kaikki.org machine-readable extract | attribution |
 | `wiktionary-sux` | Wiktionary Sumerian — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->

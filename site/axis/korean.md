@@ -38,11 +38,12 @@ nabu search WORD --axis korean   # a query scoped to this desk's shelves
 
 ## The shelves
 
-A source wears every desk it serves — these thirteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these fourteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
 | `bibyeonsa` | texts | attribution | 273 docs / 93,528 passages |
+| `dongguk-jeongun` | dictionary | attribution | 16,386 entries |
 | `goryeosa` | texts | attribution | 138 docs / 31,207 passages |
 | `goryeosa-jeoryo` | texts | attribution | 36 docs / 11,226 passages |
 | `itkc` | texts | attribution | 758 docs / 27,371 passages |
@@ -56,7 +57,7 @@ A source wears every desk it serves — these thirteen answer this desk. Holding
 | `wiktionary-ko` | dictionary | attribution | 64,457 entries |
 | `wiktionary-okm` | dictionary | attribution | 1,033 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lzh` 1,128,180 · `ko` 129,018 · `jpn` 17,997 · `tut` 3,173 · `en` 2,735 · `okm` 1,039 · `fra` 25.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lzh` 1,128,180 · `ko` 129,018 · `jpn` 17,997 · `okm` 17,425 · `tut` 3,173 · `en` 2,735 · `fra` 25.
 
 ---
 

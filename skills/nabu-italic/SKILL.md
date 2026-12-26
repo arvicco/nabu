@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: italic
   origin: generated
-  sources: "burman-concordance ceipom etruscan-loans isicily itant larth-etp lexicon-itant lexlep lexlep-words open-etruscan sabellic-loans tir ud wiktionary-recon"
+  sources: "burman-concordance ceipom etruscan-loans isicily itant larth-etp lexicon-itant lexlep lexlep-words open-etruscan sabellic-loans tir tir-words ud wiktionary-cms wiktionary-osc wiktionary-recon wiktionary-spx wiktionary-xfa wiktionary-xlp wiktionary-xly wiktionary-xve"
 ---
 
 # The Italicist — the `italic` desk
@@ -35,8 +35,16 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `open-etruscan` | OpenEtruscan — Etruscan Machine Learning Corpus (Zenodo 20075836) | attribution |
 | `sabellic-loans` | Sabellic → Latin loans — en.wiktionary curation (Oscan/Umbrian/Sabine) | attribution |
 | `tir` | Thesaurus Inscriptionum Raeticarum (TIR) — Raetic corpus of record (Univ. Vienna) | nc |
+| `tir-words` | Thesaurus Inscriptionum Raeticarum — Raetic words and morphemes (Univ. Vienna) | nc |
 | `ud` | Universal Dependencies treebanks | nc |
+| `wiktionary-cms` | Wiktionary Messapic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-osc` | Wiktionary Oscan — kaikki.org machine-readable extract | attribution |
 | `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese — kaikki.org machine-readable extracts (Proto-Slavic, PIE, Proto-Germanic, Proto-Balto-Slavic, Proto-West Germanic, Proto-Italic, Proto-Indo-Iranian; Old Irish, Middle Irish, Middle Welsh, Umbrian, Etruscan, Chinese) | attribution |
+| `wiktionary-spx` | Wiktionary South Picene — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xfa` | Wiktionary Faliscan — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xlp` | Wiktionary Lepontic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xly` | Wiktionary Elymian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xve` | Wiktionary Venetic — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

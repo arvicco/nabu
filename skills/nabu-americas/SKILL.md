@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: americas
   origin: generated
-  sources: "brinton guaman-poma kaufman-pmed langas northperulex popolwuj ticha ud wiktionary-alg-pro wiktionary-arn wiktionary-hai wiktionary-nci wiktionary-tpw"
+  sources: "brinton guaman-poma kaufman-pmed langas northperulex popolwuj ticha ud wiktionary-alg-pro wiktionary-arn wiktionary-ath-pro wiktionary-hai wiktionary-nai-mus-pro wiktionary-nci wiktionary-omq-mxt-pro wiktionary-qwc wiktionary-tpw wiktionary-tup-gua-pro"
 ---
 
 # The Americanist — the `americas` desk
@@ -33,9 +33,14 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `ud` | Universal Dependencies treebanks | nc |
 | `wiktionary-alg-pro` | Wiktionary Proto-Algonquian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-arn` | Wiktionary Mapudungun — kaikki.org machine-readable extract | attribution |
+| `wiktionary-ath-pro` | Wiktionary Proto-Athabaskan — kaikki.org machine-readable extract | attribution |
 | `wiktionary-hai` | Wiktionary Haida — kaikki.org machine-readable extract | attribution |
+| `wiktionary-nai-mus-pro` | Wiktionary Proto-Muskogean — kaikki.org machine-readable extract | attribution |
 | `wiktionary-nci` | Wiktionary Classical Nahuatl — kaikki.org machine-readable extract | attribution |
+| `wiktionary-omq-mxt-pro` | Wiktionary Proto-Mixtec — kaikki.org machine-readable extract | attribution |
+| `wiktionary-qwc` | Wiktionary Classical Quechua — kaikki.org machine-readable extract | attribution |
 | `wiktionary-tpw` | Wiktionary Old Tupi — kaikki.org machine-readable extract | attribution |
+| `wiktionary-tup-gua-pro` | Wiktionary Proto-Tupi-Guarani — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

@@ -76,7 +76,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 63 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 68 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
@@ -92,7 +92,7 @@ A source wears every desk it serves — these 63 answer this desk. Holdings are 
 | `dharma-khmer` | texts | attribution | 1,334 docs / 55,863 passages |
 | `dharma-nusantara` | texts | attribution | 308 docs / 6,252 passages |
 | `dharma-pyu` | texts | attribution | 145 docs / 629 passages |
-| `dharma-tamil` | texts | attribution | 1,328 docs / 19,027 passages |
+| `dharma-tamil` | texts | attribution | 1,329 docs / 19,046 passages |
 | `dio-epidoc` | inscriptions | attribution | 978 docs / 2,699 passages |
 | `ecg` | texts | nc | 914 docs / 2,663 passages |
 | `edb` | texts | nc | 40,760 docs / 97,861 passages |
@@ -111,7 +111,7 @@ A source wears every desk it serves — these 63 answer this desk. Holdings are 
 | `kyprianos` | texts | attribution | 1,766 docs / 13,428 passages |
 | `latinnow` | texts | attribution | 37,106 docs / 37,106 passages |
 | `lexlep` | inscriptions | nc | 494 docs / 570 passages |
-| `lexlep-words` | dictionary | nc | 627 entries |
+| `lexlep-words` | dictionary | nc | 831 entries |
 | `linear-a-accounting` | texts | attribution | 1,418 docs / 2,376 passages |
 | `memis` | inscriptions | attribution | 51 docs / 473 passages |
 | `meroitic-griffith` | inscriptions | attribution | 396 docs / 467 passages |
@@ -134,17 +134,22 @@ A source wears every desk it serves — these 63 answer this desk. Holdings are 
 | `runesdb` | texts | attribution | 983 docs / 1,981 passages |
 | `siddham` | texts | attribution | 427 docs / 6,334 passages |
 | `sigla` | inscriptions | nc | 787 docs / 3,097 passages |
-| `sii-clean` | texts | attribution | 18,903 docs / 318,858 passages |
+| `sii-clean` | texts | attribution | 18,917 docs / 318,873 passages |
 | `tir` | inscriptions | nc | 389 docs / 434 passages |
+| `tir-words` | dictionary | nc | 165 entries |
 | `tlhdig` | tablets | attribution | 25,287 docs / 433,762 passages |
 | `trismegistos` | feature module | attribution | concordance resolving Trismegistos references across corpora |
 | `trismegistos-geo` | feature module | attribution | Trismegistos ancient-world gazetteer — the tm: place lane |
 | `ucd` | feature module | open | Unicode character identity — names, categories, numeric values |
 | `usep` | texts | nc | 3,993 docs / 11,205 passages |
+| `wiktionary-obm` | dictionary | attribution | 34 entries |
 | `wiktionary-phn` | dictionary | attribution | 193 entries |
+| `wiktionary-xib` | dictionary | attribution | 45 entries |
+| `wiktionary-xls` | dictionary | attribution | 7 entries |
+| `wiktionary-xpg` | dictionary | attribution | 117 entries |
 | `wiktionary-xpu` | dictionary | attribution | 119 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lat` 770,566 · `grc` 140,214 · `xna` 36,758 · `eng` 34,002 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,753 · `xcl` 7,159 · `ett` 6,717 · `lzh` 6,284 … and 117 more (`nabu axis epigraphy` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lat` 770,566 · `grc` 140,214 · `xna` 36,758 · `eng` 34,002 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,754 · `xcl` 7,159 · `ett` 6,717 · `lzh` 6,284 … and 118 more (`nabu axis epigraphy` lists all).
 
 ## Terminal setup
 

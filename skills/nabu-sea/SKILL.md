@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: sea
   origin: generated
-  sources: "ban-wikisource dharma-campa dharma-javanese-texts dharma-khmer dharma-nusantara dharma-pyu jenner-khmer jv-wikisource ms-wikisource my-wikisource obi-burmese ojw shorto-mkcd su-wikisource th-wikisource wiktionary-aav-pro wiktionary-map-pro wiktionary-mkh-vie-pro wiktionary-okz wiktionary-poz-pro"
+  sources: "ban-wikisource dharma-campa dharma-javanese-texts dharma-khmer dharma-nusantara dharma-pyu jenner-khmer jv-wikisource ms-wikisource my-wikisource obi-burmese ojw shorto-mkcd su-wikisource th-wikisource wiktionary-aav-pro wiktionary-kaw wiktionary-map-pro wiktionary-mkh-vie-pro wiktionary-obr wiktionary-okz wiktionary-omx wiktionary-osn wiktionary-poz-mly-pro wiktionary-poz-pro wiktionary-pyx wiktionary-tai-pro"
 ---
 
 # The Southeast Asianist — the `sea` desk
@@ -39,10 +39,17 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `su-wikisource` | Sundanese Wikisource — the dated 19th-century cone (prints to 1900 · the Carita Parahyangan) | attribution |
 | `th-wikisource` | Thai Wikisource — ประชุมพงศาวดาร (the Collected Chronicles, parts printed to BE 2473) | attribution |
 | `wiktionary-aav-pro` | Wiktionary Proto-Austroasiatic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-kaw` | Wiktionary Old Javanese — kaikki.org machine-readable extract | attribution |
 | `wiktionary-map-pro` | Wiktionary Proto-Austronesian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-mkh-vie-pro` | Wiktionary Proto-Vietic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-obr` | Wiktionary Old Burmese — kaikki.org machine-readable extract | attribution |
 | `wiktionary-okz` | Wiktionary Old Khmer — kaikki.org machine-readable extract | attribution |
+| `wiktionary-omx` | Wiktionary Old Mon — kaikki.org machine-readable extract | attribution |
+| `wiktionary-osn` | Wiktionary Old Sundanese — kaikki.org machine-readable extract | attribution |
+| `wiktionary-poz-mly-pro` | Wiktionary Proto-Malayic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-poz-pro` | Wiktionary Proto-Malayo-Polynesian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-pyx` | Wiktionary Pyu — kaikki.org machine-readable extract | attribution |
+| `wiktionary-tai-pro` | Wiktionary Proto-Tai — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

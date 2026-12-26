@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: epigraphy
   origin: hand-tuned
-  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc ecg edb edcs edh edr elephantine etrulab extrabiblical ig-cyprus iip ircyr irt isicily itant kyprianos latinnow lexlep lexlep-words linear-a-accounting memis meroitic-griffith nabu-places neopunic-jongeling nrich-geumseokmun obi-burmese ociana ogham open-etruscan papygreek papyri-ddbdp papyri-wl paramara pathyris-topography pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tlhdig trismegistos trismegistos-geo ucd usep wiktionary-phn wiktionary-xpu"
+  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc ecg edb edcs edh edr elephantine etrulab extrabiblical ig-cyprus iip ircyr irt isicily itant kyprianos latinnow lexlep lexlep-words linear-a-accounting memis meroitic-griffith nabu-places neopunic-jongeling nrich-geumseokmun obi-burmese ociana ogham open-etruscan papygreek papyri-ddbdp papyri-wl paramara pathyris-topography pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tir-words tlhdig trismegistos trismegistos-geo ucd usep wiktionary-obm wiktionary-phn wiktionary-xib wiktionary-xls wiktionary-xpg wiktionary-xpu"
 ---
 
 # The Papyrologist-Epigraphist — the `epigraphy` desk
@@ -79,12 +79,17 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `sigla` | SigLA — The Signs of Linear A: a paleographical database (Salgarella & Castellan) | nc |
 | `sii-clean` | South Indian Inscriptions — DHARMA editions and conversions | attribution |
 | `tir` | Thesaurus Inscriptionum Raeticarum (TIR) — Raetic corpus of record (Univ. Vienna) | nc |
+| `tir-words` | Thesaurus Inscriptionum Raeticarum — Raetic words and morphemes (Univ. Vienna) | nc |
 | `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727) | attribution |
 | `trismegistos` | Trismegistos TexRelations — the cross-project concordance crosswalk (links instrument) | attribution |
 | `trismegistos-geo` | Trismegistos Geo — places database (gazetteer instrument) | attribution |
 | `ucd` | UCD — Unicode Character Database core (universal character-identity instrument) | open |
 | `usep` | USEP — the U.S. Epigraphy Project (Brown University Library) | nc |
+| `wiktionary-obm` | Wiktionary Moabite — kaikki.org machine-readable extract | attribution |
 | `wiktionary-phn` | Wiktionary Phoenician — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xib` | Wiktionary Iberian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xls` | Wiktionary Lusitanian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xpg` | Wiktionary Phrygian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-xpu` | Wiktionary Punic — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 

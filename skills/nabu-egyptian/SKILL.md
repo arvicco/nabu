@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: egyptian
   origin: hand-tuned
-  sources: "aed aes ccl coptic-scriptorium drat edubba-overlay elephantine jsesh-signs kyprianos marcion-crum meroitic-griffith paths-colophons pathyris-topography pnm sheneset tla-hf ud unikemet"
+  sources: "aed aes ccl coptic-scriptorium drat edubba-overlay elephantine jsesh-signs kyprianos marcion-crum meroitic-griffith paths-colophons pathyris-topography pnm sheneset tla-hf ud unikemet wiktionary-xmr"
 ---
 
 # The Egyptologist — the `egyptian` desk
@@ -41,6 +41,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `tla-hf` | Thesaurus Linguae Aegyptiae — official Hugging Face datasets (Demotic v18 + Late Egyptian v19, premium) | attribution |
 | `ud` | Universal Dependencies treebanks | nc |
 | `unikemet` | Unikemet — Unicode Egyptian Hieroglyph data (sign spine instrument) | open |
+| `wiktionary-xmr` | Wiktionary Meroitic — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold
