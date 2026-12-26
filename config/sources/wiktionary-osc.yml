@@ -1,0 +1,21 @@
+wiktionary-osc:   # 02-sources row 901
+  adapter: Nabu::Adapters::WiktionaryOsc
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [italic]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 299 entries / 333 reflex rows
+                 # (322 etymon + 11 descendant), 0 glossless, 31 form-of
+                 # only (loaded under the family rule), 0 headwordless
+                 # skips (dry parse 2026-12-26 of the osc split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Oscan entries (lang_code osc, stored osc): Oscan
+  # words of the Sabellic inscriptions in all three of their alphabets,
+  # with Proto-Italic and Proto-Indo-European etymons. Beside it: the
+  # ItAnt Oscan lexicon (itant-lexicon-osc), the Sabellic loan list
+  # (sabellic-osc) and the Oscan texts of CEIPoM, ItAnt and TITUS (ceipom,
+  # itant, titus-osco-umbrian). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

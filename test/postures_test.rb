@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 469, lect.size,
+    assert_equal 502, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -756,7 +756,9 @@ class PosturesTest < Minitest::Test
                  "barhebraeus ADDED — identity syc (the Chronography): 465→466; " \
                  "arukh ADDED — identity heb, declared coarse (the Talmud dictionary): 466→467; " \
                  "bardic ADDED — identity ghc (the bardic catalogue): 467→468; " \
-                 "tamilex-lexicon ADDED — identity ta via tam-Latn (the TAMILEX lexicon): 468→469"
+                 "tamilex-lexicon ADDED — identity ta via tam-Latn (the TAMILEX lexicon): 468→469; " \
+                 "thirty-three Wiktionary shelves of attested languages ADDED — 32 identity on their " \
+                 "registry anchors, oty codemap onto ta:old: 469→502"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1102,6 +1104,9 @@ class PosturesTest < Minitest::Test
     # Wiktionary reconstruction shelves move pending → codemap (each -pro
     # code onto its new :pro stage by its universal codemap row): codemap
     # 79→91, pending 13→1.
-    assert_equal({ "dates" => 78, "codemap" => 91, "identity" => 299, "pending" => 1 }, by_posture)
+    # thirty-three Wiktionary shelves of attested languages: 32 join identity
+    # (each on its registry anchor) 298→330, wiktionary-oty joins codemap
+    # (oty → ta:old) 79→80.
+    assert_equal({ "dates" => 78, "codemap" => 92, "identity" => 331, "pending" => 1 }, by_posture)
   end
 end

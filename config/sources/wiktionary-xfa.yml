@@ -1,0 +1,19 @@
+wiktionary-xfa:   # 02-sources row 903
+  adapter: Nabu::Adapters::WiktionaryXfa
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [italic]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 117 entries / 95 reflex rows
+                 # (95 etymon + 0 descendant), 0 glossless, 8 form-of only
+                 # (loaded under the family rule), 0 headwordless skips
+                 # (dry parse 2026-12-26 of the xfa split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Faliscan entries (lang_code xfa, stored xfa):
+  # Faliscan words of the inscriptions with Proto-Italic etymons. Beside
+  # it: the ItAnt Faliscan lexicon (itant-lexicon-xfa) and the Faliscan
+  # texts of CEIPoM (ceipom). The WiktionaryKaikki mold on the wiktextract
+  # route (the split of the shared dump, no request of its own); CC BY-SA
+  # + GFDL → attribution.
+  sync_policy: manual

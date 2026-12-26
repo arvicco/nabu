@@ -1,0 +1,19 @@
+wiktionary-spx:   # 02-sources row 906
+  adapter: Nabu::Adapters::WiktionarySpx
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [italic]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 54 entries / 41 reflex rows
+                 # (41 etymon + 0 descendant), 0 glossless, 1 form-of only
+                 # (loaded under the family rule), 0 headwordless skips
+                 # (dry parse 2026-12-26 of the spx split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's South Picene entries (lang_code spx, stored spx):
+  # South Picene words and names of the inscriptions with Proto-Italic
+  # etymons. Beside it: the ItAnt South Picene lexicon (itant-lexicon-spx)
+  # and the South Picene texts of CEIPoM (ceipom). The WiktionaryKaikki
+  # mold on the wiktextract route (the split of the shared dump, no
+  # request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

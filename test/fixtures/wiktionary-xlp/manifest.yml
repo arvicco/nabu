@@ -1,0 +1,15 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: wiktionary-xlp
+adapter_test: test/adapters/wiktionary_xlp_test.rb
+retrieved: 2026-12-26
+files:
+  - path: kaikki.org-dictionary-Lepontic.jsonl
+    refetchable: false
+    reason: >-
+      a trim of the 3.08 GB gzipped raw wiktextract extraction, cut by the
+      top-level lang_code filter; a whole-file GET for liveness would
+      download the whole extraction
+    trim: >-
+      the 2 complete JSONL lines with word in {-al, 𐌖𐌉𐌍𐌏𐌌},
+      byte-verbatim in dump order (lines 1 and 6 of the xlp split)

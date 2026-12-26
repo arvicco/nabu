@@ -1,0 +1,19 @@
+wiktionary-oco:   # 02-sources row 914
+  adapter: Nabu::Adapters::WiktionaryOco
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [celtic]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 16 entries / 47 reflex rows
+                 # (29 etymon + 18 descendant), 0 glossless, 0
+                 # headwordless skips (dry parse 2026-12-26 of the oco
+                 # split of the 2026-10-30 extraction). Upstream
+                 # advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Old Cornish entries (lang_code oco, stored oco):
+  # Old Cornish words with Proto-Brythonic etymons and descendants into
+  # Middle and Modern Cornish. Beside it: the Cornish texts of Wikisource
+  # (kw-wikisource) and the Cornish shelf (wiktionary-kw). The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the
+  # shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

@@ -1,0 +1,20 @@
+wiktionary-new:   # 02-sources row 924
+  adapter: Nabu::Adapters::WiktionaryNew
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [indic]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 434 entries / 127 reflex rows
+                 # (127 etymon + 0 descendant), 0 glossless, 0
+                 # headwordless skips (dry parse 2026-12-26 of the new
+                 # split of the 2026-10-30 extraction). Upstream
+                 # advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Newar entries (lang_code new, stored new): modern
+  # Newar (Nepal Bhasa) words with Sanskrit, Proto-Sino-Tibetan and
+  # Classical Newari etymons. Beside it: no Newar text yet beyond one
+  # stray record; the Classical Newari forms cited are the bridge to the
+  # Kathmandu-valley manuscripts. The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

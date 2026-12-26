@@ -1,0 +1,19 @@
+wiktionary-elx:   # 02-sources row 915
+  adapter: Nabu::Adapters::WiktionaryElx
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [cuneiform]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 15 entries / 16 reflex rows
+                 # (6 etymon + 10 descendant), 0 glossless, 1 form-of only
+                 # (loaded under the family rule), 0 headwordless skips
+                 # (dry parse 2026-12-26 of the elx split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Elamite entries (lang_code elx, stored elx):
+  # Elamite words and names (the language is an isolate; a few Old Persian
+  # loans traced). Beside it: the Elamite tablets of CDLI and Oracc (cdli,
+  # oracc) and the Elamite lexical lists of Oracc's DCCLT. The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the
+  # shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

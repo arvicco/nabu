@@ -1,0 +1,21 @@
+wiktionary-cmg:   # 02-sources row 928
+  adapter: Nabu::Adapters::WiktionaryCmg
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [mongolic]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 57 entries / 149 reflex rows
+                 # (38 etymon + 111 descendant), 2 glossless (loaded), 1
+                 # form-of only (loaded under the family rule), 0
+                 # headwordless skips (dry parse 2026-12-26 of the cmg
+                 # split of the 2026-10-30 extraction). Upstream
+                 # advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Classical Mongolian entries (lang_code cmg,
+  # stored cmg): Classical (written) Mongolian words with Classical
+  # Tibetan and Middle Mongol etymons and descendants into Mongolian and
+  # Buryat. Beside it: the Classical Mongolian glossary (ptg-cmg) and the
+  # Mongolic texts (mongolic-pd). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

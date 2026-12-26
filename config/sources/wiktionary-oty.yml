@@ -1,0 +1,21 @@
+wiktionary-oty:   # 02-sources row 927
+  adapter: Nabu::Adapters::WiktionaryOty
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [indic]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 140 entries / 2,615 reflex
+                 # rows (95 etymon + 2,520 descendant), 0 glossless, 0
+                 # headwordless skips (dry parse 2026-12-26 of the oty
+                 # split of the 2026-10-30 extraction). Upstream
+                 # advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Old Tamil entries (lang_code oty, stored oty):
+  # Old Tamil words in Tamil-Brāhmī with Proto-Dravidian and Sanskrit
+  # etymons and descendant trees (2,093 of the 2,520 descendant rows are
+  # the one travelling word for ginger). Beside it: the classical Tamil
+  # corpora and the dated epigraphy held under the Tamil anchor
+  # (dharma-tamil and the Caṅkam shelves). The WiktionaryKaikki mold on
+  # the wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

@@ -1,0 +1,19 @@
+wiktionary-pgl:   # 02-sources row 904
+  adapter: Nabu::Adapters::WiktionaryPgl
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [celtic]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 73 entries / 264 reflex rows
+                 # (57 etymon + 207 descendant), 0 glossless, 0
+                 # headwordless skips (dry parse 2026-12-26 of the pgl
+                 # split of the 2026-10-30 extraction). Upstream
+                 # advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Primitive Irish entries (lang_code pgl, stored
+  # pgl): the names and words of the ogham stones with Proto-Celtic
+  # etymons and descendant trees into Old, Middle and Modern Irish,
+  # Scottish Gaelic and Manx. Beside it: the ogham-stone corpus (ogham).
+  # The WiktionaryKaikki mold on the wiktextract route (the split of the
+  # shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

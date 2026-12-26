@@ -1,0 +1,20 @@
+wiktionary-osn:   # 02-sources row 926
+  adapter: Nabu::Adapters::WiktionaryOsn
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [sea]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 191 entries / 229 reflex rows
+                 # (132 etymon + 97 descendant), 0 glossless, 0
+                 # headwordless skips (dry parse 2026-12-26 of the osn
+                 # split of the 2026-10-30 extraction). Upstream
+                 # advertises no per-language page (below kaikki's listing
+                 # threshold).
+  # English Wiktionary's Old Sundanese entries (lang_code osn, stored
+  # osn): Old Sundanese words of the palm-leaf manuscripts and charters,
+  # with Proto-Malayo-Polynesian etymons and descendants into Sundanese.
+  # Beside it: the Old Sundanese texts of DHARMA (dharma-nusantara,
+  # dharma-javanese-texts). The WiktionaryKaikki mold on the wiktextract
+  # route (the split of the shared dump, no request of its own); CC BY-SA
+  # + GFDL → attribution.
+  sync_policy: manual
