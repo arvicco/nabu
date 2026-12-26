@@ -138,7 +138,8 @@ module Store
       fresh&.disconnect
     end
 
-    def stage_rows(stage) = @ledger[Nabu::Store::StageTimings::TABLE].where(stage: stage).all
+    # The measured timings of +stage+ (a printed forecast rides beside them under its own kind).
+    def stage_rows(stage) = @ledger[Nabu::Store::StageTimings::TABLE].where(kind: "sync", stage: stage).all
 
     def path_lines(spy) = spy.stages.grep(/\Afts write path:/)
 
@@ -361,6 +362,49 @@ module Store
       assert_equal ["fts write path: old — rewrite (36 written, 40 deleted; forecast rewrite ~7.6s vs " \
                     "shadow ~36.0s)"], path_lines(spy)
       assert_oracles(:rewrite)
+    end
+
+    # The perseus-latin hold of 2026-12-26: the latest rated rewrite run
+    # was 4 rows in 28.66 s (the fixed tail), and its seconds-per-row
+    # scaled to 7,697 rows priced the rewrite at ~919 minutes against a
+    # ~100-minute shadow, so the sync held a step the rewrite did in 99 s.
+    # The rewrite is priced from every rated run (a fixed part plus a
+    # per-row part), never from the latest one's ratio.
+    def test_the_rewrite_forecast_is_the_fit_over_every_rated_run_not_the_latest_ratio
+      timings = Nabu::Store::StageTimings
+      [[7_131, 33.90], [13_382, 41.65], [28_026, 52.27], [48, 27.09], [4, 28.66]].each do |rows, seconds|
+        timings.record!(@ledger, kind: "sync", scope: "elsewhere", stage: "fts_rewrite", seconds: seconds, rows: rows)
+      end
+      timings.record!(@ledger, kind: "sync", scope: "corpus", stage: "fts_shadow", seconds: 5_408, rows: 149_511_193)
+
+      forecast = Indexer.fts_path_forecast(@fulltext, @ledger, written: 4_065, deleted: 3_632)
+      assert_operator forecast.rewrite, :<, 60, "seconds, not 919 minutes"
+      assert_operator forecast.rewrite, :>, 25
+      refute forecast.flips?
+    end
+
+    # The forecast a rewrite printed is ledgered beside its measured time.
+    def test_a_rewrite_records_its_printed_forecast_beside_its_measured_time
+      indexed_corpus
+      revise("old", 6, withdraw: 4)
+      plant_rates(rewrite: 0.1, shadow: 1.0)
+      refresh!("old")
+
+      checks = Nabu::Store::StageTimings.forecast_checks(@ledger)
+      assert_equal([["old", "fts_rewrite", 76]], checks.map { |check| [check.scope, check.stage, check.rows] })
+      assert_in_delta 7.6, checks.first.forecast, 1e-9
+      assert_operator checks.first.measured, :>, 0
+    end
+
+    def test_a_shadow_records_its_printed_forecast_beside_its_measured_time
+      indexed_corpus
+      revise("old", 6, withdraw: 4)
+      plant_rates(rewrite: 10.0, shadow: 1.0)
+      refresh!("old")
+
+      checks = Nabu::Store::StageTimings.forecast_checks(@ledger)
+      assert_equal([%w[old fts_shadow]], checks.map { |check| [check.scope, check.stage] })
+      assert_in_delta 36.0, checks.first.forecast, 1e-9
     end
 
     # -- the sidecar-incomplete fallback (shadow_ready? false) --------------------

@@ -227,7 +227,7 @@ module Nabu
                            "index slice: #{slug} — passages_fts shadow build (#{fts_path.deleted} rows deleted, " \
                            "past the #{rewrite_ceiling}-row rewrite ceiling or its forecast: append-only, " \
                            "swapped in whole)", progress,
-                           rows_of: :itself.to_proc) do
+                           rows_of: :itself.to_proc, forecast: fts_path.forecast&.shadow) do
             written = build_fts_shadow!(catalog: catalog, fulltext: fulltext, source_id: source_id, progress: progress,
                                         ledger: ledger)
             swap_fts_shadow!(fulltext)
@@ -416,13 +416,16 @@ module Nabu
         end
         # The append/rewrite unit is ledgered under its path's stage with
         # the rows it touched; its one-line decision log is the label.
+        # A rewrite that printed a forecast ledgers it beside its
+        # measurement (StageTimings' forecast check).
         case fts_path&.path
         when :append
           timed_sync_stage(ledger, slug, "fts_append", fts_path_line(slug, fts_path), progress,
                            rows_of: ->(_) { fts_path.written }, &slice_unit)
         when :rewrite, :fallback
           timed_sync_stage(ledger, slug, "fts_rewrite", fts_path_line(slug, fts_path), progress,
-                           rows_of: ->(_) { fts_path.written + fts_path.deleted }, &slice_unit)
+                           rows_of: ->(_) { fts_path.written + fts_path.deleted },
+                           forecast: fts_path.forecast&.rewrite, &slice_unit)
         else
           slice_unit.call
         end
@@ -734,7 +737,10 @@ module Nabu
       # ran silent stays silent); +skip_nil+ records nothing when the block
       # returns nil — the lane was hands-off, and a no-op's ~0 s must not
       # govern the next estimate.
-      def timed_sync_stage(ledger, scope, stage, label, progress, rows_of: nil, eta: nil, skip_nil: false, &)
+      # +forecast+: the seconds the stage's printed forecast gave, ledgered
+      # beside its measurement (StageTimings.record!).
+      def timed_sync_stage(ledger, scope, stage, label, progress, rows_of: nil, eta: nil, skip_nil: false,
+                           forecast: nil, &)
         IndexCostClasses.for("sync", stage)
         if label
           eta ||= ledger && Nabu::Eta.for(ledger, kind: "sync", scope: scope, stage: stage)
@@ -745,7 +751,7 @@ module Nabu
         if ledger && !(skip_nil && result.nil?)
           StageTimings.record!(ledger, kind: "sync", scope: scope, stage: stage,
                                        seconds: Process.clock_gettime(Process::CLOCK_MONOTONIC) - started,
-                                       rows: rows_of&.call(result))
+                                       rows: rows_of&.call(result), forecast: forecast)
         end
         result
       end

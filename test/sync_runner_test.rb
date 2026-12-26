@@ -684,7 +684,8 @@ class SyncRunnerTest < Minitest::Test
     price = stages.index { |label| label.start_with?("index slice: live-enabled — whole-index shadow ahead: ~1 rows") }
     refute_nil price, stages.inspect
     assert_operator(price, :<, stages.index { |label| label.include?("passages_fts shadow build") })
-    assert_equal 2, @ledger[Nabu::Store::StageTimings::TABLE].where(stage: "fts_shadow").count
+    assert_equal 2, @ledger[Nabu::Store::StageTimings::TABLE].where(kind: "sync", stage: "fts_shadow").count,
+                 "the planted timing plus the run's own (its printed forecast rides beside under its own kind)"
   ensure
     LiveEnabled.reset!
   end

@@ -6951,10 +6951,10 @@ class CLITest < Minitest::Test
       _out, err, status = with_config(config) { run_cli(%w[sync pap --parse-only]) }
 
       assert_equal 1, status
-      # A sync's slice size is the parse's: the last run is no price.
-      assert_match(/index preflight: pap — inline index work unknown until parsed .* ~40m00s in all:/, err)
-      assert_match(/index_slice \(pap\): 40m00s — unknown until parsed/, err)
-      assert_match(/pap's last-run inline index work \(this run's unknown until parsed\)/, err)
+      # A sync's rows are the parse's: the unit is priced over the rows its last run wrote.
+      assert_match(/index preflight: pap — inline index work priced before the parse .* ~40m00s in all:/, err)
+      assert_match(/fts_append \(pap\): 40m00s — ~40m00s for the 1 rows its last run wrote/, err)
+      assert_match(/pap's inline index work priced from the rows its last runs wrote/, err)
       assert_match(/--accept-long/, err)
     end
   end
@@ -7127,6 +7127,23 @@ class CLITest < Minitest::Test
       assert_nil status
       assert_match(/^⚠ backup: the last verified backup is 9 days old/, out)
       assert_match(/^disk: .* free; the largest pass, the whole-index shadow, needs ≈ /, out)
+    end
+  end
+
+  # The forecast check: an index write that printed a forecast ledgers it
+  # beside its measured time; the doctor flags a miss past 5x either way.
+  def test_index_doctor_flags_an_index_forecast_that_missed_by_more_than_five_times
+    with_fuzzy_corpus do |config|
+      ledger = Nabu::Store::Ledger.open!(config.history_path)
+      Nabu::Store::StageTimings.record!(ledger, kind: "sync", scope: "perseus-latin", stage: "fts_rewrite",
+                                                seconds: 99.2, rows: 7_697, forecast: 55_140.0)
+      ledger.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[index doctor]) }
+      assert_nil status
+      assert_match(/^index forecasts: 1 recorded, 1 missed by more than 5x:$/, out)
+      assert_match(/^  ⚠ perseus-latin fts_rewrite \(7,697 rows\) .*: forecast 919m00s, measured 1m39s — 556x over$/,
+                   out)
     end
   end
 

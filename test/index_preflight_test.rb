@@ -58,19 +58,45 @@ class IndexPreflightTest < Minitest::Test
   end
 
   # A sync's slice size is set by its parse: the sync preflight never
-  # quotes the slice's last run as this run's price.
-  def test_a_sync_plan_says_its_slice_is_unknown_until_parsed
+  # quotes the slice's last run as this run's price. It prices the index
+  # write unit (the measured fit) over the rows this source's last
+  # comparable runs wrote, and says that is its basis.
+  def test_a_sync_plan_prices_its_index_unit_from_the_rows_its_last_runs_wrote
     rowed("pap", "fts_append", 34, rows: 5_000)
     record("pap", "index_slice", 34)
     record("pap", "fts_merge", 6)
     lines = Preflight.lines(Preflight.plan(@ledger, slug: "pap", until_parsed: true))
 
-    assert_match(/\Aindex preflight: pap — inline index work unknown until parsed .*not a price, ~40\.0s in all:/,
+    assert_match(/\Aindex preflight: pap — inline index work priced before the parse from the rows its last runs wrote/,
                  lines.first)
-    refute_match(/predicted/, lines.first)
-    assert(lines.any? { |line| line.include?("index_slice (pap): 34.0s — unknown until parsed") }, lines.inspect)
-    assert(lines.any? { |line| line.include?("(it wrote 5,000 rows, fts_append)") }, lines.inspect)
+    assert_match(/~40\.0s in all:\z/, lines.first)
+    refute(lines.any? { |line| line.include?("index_slice") }, "the unit contains the slice: #{lines.inspect}")
+    assert(lines.any? do |line|
+      line.include?("fts_append (pap): 34.0s — ~34.0s for the 5,000 rows its last run wrote (one rated fts_append run")
+    end, lines.inspect)
     assert(lines.any? { |line| line.include?("fts_merge (pap): 6.0s — last run, not scaled") }, lines.inspect)
+  end
+
+  # The refresh of perseus-latin, 2026-12-26: its last runs rewrote 9,363
+  # and 7,697 rows; the measured fit over every rated rewrite prices that
+  # index step BEFORE the load, as a range over those rows — seconds,
+  # never the 919 minutes the latest run's ratio implied.
+  def test_a_refresh_prices_its_index_step_as_a_range_over_its_last_runs_rows
+    [["usep", 4, 28.66], ["first1k-greek", 48, 27.09], ["sii-clean", 7_131, 33.90],
+     ["papyri-ddbdp", 13_382, 41.65], ["tipitaka-lk", 28_026, 52.27]].each do |scope, rows, seconds|
+      rowed(scope, "fts_rewrite", seconds, rows: rows)
+    end
+    rowed("perseus-latin", "fts_rewrite", 34.0, rows: 9_363, at: Time.now - 86_400)
+    rowed("perseus-latin", "fts_rewrite", 99.2, rows: 7_697)
+    record("perseus-latin", "index_slice", 99.0)
+    plan = Preflight.plan(@ledger, slug: "perseus-latin", until_parsed: true)
+    unit = plan.stages.find { |stage| stage.stage == "fts_rewrite" }
+
+    assert_operator unit.seconds, :<, 120
+    assert_match(/\A~\d+\.\ds–~\d+\.\ds for the 7,697–9,363 rows its last 2 runs wrote \(fit over 7 fts_rewrite runs: /,
+                 unit.basis)
+    assert_match(/this run's own rows are set by its parse/, unit.basis)
+    assert_nil Preflight.check!(plan, accept_long: false)
   end
 
   def rowed(scope, stage, seconds, rows:, at: Time.now)
@@ -101,14 +127,15 @@ class IndexPreflightTest < Minitest::Test
     end, lines.inspect)
   end
 
-  def test_a_sync_plan_past_the_budget_refuses_on_the_last_runs_figure_said_so
+  def test_a_sync_plan_past_the_budget_refuses_on_its_priced_unit_said_so
     rowed("pap", "fts_rewrite", 16 * 60, rows: 2_000_000)
     record("pap", "index_slice", 16 * 60)
     plan = Preflight.plan(@ledger, slug: "pap", until_parsed: true)
 
     error = assert_raises(Preflight::Refused) { Preflight.check!(plan, accept_long: false) }
-    assert_match(/pap's last-run inline index work \(this run's unknown until parsed\) \(~16m00s\) exceeds/,
-                 error.message)
+    assert_match(/pap's inline index work priced from the rows its last runs wrote /, error.message)
+    assert_match(/\(this run's own are set by its parse\) /, error.message)
+    assert_match(/\(~16m00s\) exceeds/, error.message)
   end
 
   def test_a_run_past_the_budget_is_refused_without_accept_long

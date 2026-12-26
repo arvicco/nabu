@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../duration_format"
+
 module Nabu
   module Store
     # The durable per-stage wall-time record (P78-r1: every long pass
@@ -29,12 +31,20 @@ module Nabu
 
       # Append one stage's wall time. +rows+ is the run's work size for
       # that stage (documents replayed, passages indexed…), nil when the
-      # caller has no honest denominator.
-      def record!(ledger, kind:, scope:, stage:, seconds:, rows: nil, at: Time.now)
+      # caller has no honest denominator. +forecast+ (seconds) is the
+      # price the stage printed before it ran, when it printed one: it is
+      # ledgered beside the measurement (the forecast check below).
+      # Returns the measurement's row id.
+      def record!(ledger, kind:, scope:, stage:, seconds:, rows: nil, at: Time.now, forecast: nil)
         return unless table?(ledger)
 
-        ledger[TABLE].insert(kind: kind, scope: scope, stage: stage,
-                             seconds: seconds, rows: rows, finished_at: at)
+        id = ledger[TABLE].insert(kind: kind, scope: scope, stage: stage,
+                                  seconds: seconds, rows: rows, finished_at: at)
+        if forecast
+          ledger[TABLE].insert(kind: FORECAST_KIND, scope: scope, stage: stage,
+                               seconds: forecast, rows: rows, finished_at: at)
+        end
+        id
       end
 
       # Stamp the work-size denominator onto rows already flushed (a run
@@ -85,8 +95,10 @@ module Nabu
       # Seconds per row of the latest +stage+ row of ANY scope that
       # recorded a positive row count (the cost of a corpus-shaped stage is
       # its size, not whose run paid it) — nil without such a row. The
-      # fts write-path classifier prices its rewrite-vs-shadow comparison
-      # from it (Indexer.fts_path_forecast).
+      # fts write-path classifier prices its SHADOW side from it — a
+      # stage that always runs at corpus size, so its ratio is its pace
+      # (Indexer.fts_path_forecast). Never price a small unit by it: its
+      # fixed tail would be multiplied by the rows (unit_price instead).
       def rate(ledger, kind:, stage:)
         return nil unless table?(ledger)
 
@@ -107,6 +119,161 @@ module Nabu
         ledger[TABLE].where(kind: kind, stage: stage).where(Sequel[:rows] >= 1)
                      .order(Sequel.desc(:rows), Sequel.desc(:id)).select(:seconds, :rows).first
       end
+
+      # == The fitted unit price: a fixed part plus a per-row part
+      #
+      # MEASURED 2026-12-26: a sync of one source held its index step
+      # because the in-place rewrite of 7,697 rows was forecast at ~919
+      # minutes against ~100 for the whole-index shadow. The forecast was
+      # rate × rows, the rate the LATEST rated fts_rewrite run's
+      # seconds / rows — a 4-row run of 28.7 s, i.e. 7.16 s a row. Every
+      # in-place write pays a fixed tail (~27 s on the live box: the eager
+      # consolidation, the merge probe, the census), so a small run's
+      # ratio prices that tail once per row. The same slice was rewritten
+      # the same day in 99 s. So a unit is priced by the least-squares
+      # line seconds = fixed + per_row × rows over EVERY rated run of the
+      # stage (any scope: the cost is the write's size), clamped so
+      # neither part goes negative. +worst_miss+ is the fit's own largest
+      # ratio between fitted and measured seconds over its runs (≥ 1).
+      Fit = Data.define(:fixed, :per_row, :runs, :max_rows, :worst_miss) do
+        def seconds(rows) = fixed + (per_row * rows)
+      end
+
+      # The Fit over +stage+'s rated rows under +kind+, or nil with fewer
+      # than two distinct row counts (no line through one point).
+      def fit(ledger, kind:, stage:)
+        points = rated_points(ledger, kind: kind, stage: stage)
+        return nil if points.map(&:first).uniq.size < 2
+
+        fixed, per_row = least_squares(points)
+        Fit.new(fixed: fixed, per_row: per_row, runs: points.size, max_rows: points.map(&:first).max,
+                worst_miss: worst_miss(points) { |rows| fixed + (per_row * rows) })
+      end
+
+      # [[rows, seconds]] of every rated run (rows ≥ 1).
+      def rated_points(ledger, kind:, stage:)
+        return [] unless table?(ledger)
+
+        ledger[TABLE].where(kind: kind, stage: stage).where(Sequel[:rows] >= 1)
+                     .select_map(%i[rows seconds]).map { |rows, seconds| [rows.to_f, seconds.to_f] }
+      end
+
+      # Ordinary least squares, clamped: a falling line is no line (the
+      # mean, flat); a negative fixed part refits through the origin.
+      def least_squares(points)
+        n = points.size.to_f
+        mean_x = points.sum(&:first) / n
+        mean_y = points.sum(&:last) / n
+        spread = points.sum { |x, _| (x - mean_x)**2 }
+        per_row = points.sum { |x, y| (x - mean_x) * (y - mean_y) } / spread
+        return [mean_y, 0.0] unless per_row.positive?
+
+        fixed = mean_y - (per_row * mean_x)
+        return [fixed, per_row] unless fixed.negative?
+
+        [0.0, points.sum { |x, y| x * y } / points.sum { |x, _| x * x }]
+      end
+
+      def worst_miss(points)
+        points.map do |rows, seconds|
+          fitted = yield(rows)
+          next Float::INFINITY unless fitted.positive? && seconds.positive?
+
+          [fitted / seconds, seconds / fitted].max
+        end.max
+      end
+
+      # A unit's price: +seconds+ and the one-clause +basis+.
+      Price = Data.define(:seconds, :basis)
+
+      # The price of a +stage+ unit of +rows+ rows (the write-path
+      # classifier's rewrite side, the preflight's write units): the Fit
+      # inside the measured range; past the biggest measured run, never
+      # less than that run's own pace scaled (largest) — no extrapolation
+      # passed off as measurement. One rated row count: its biggest run's
+      # pace scaled. nil without a rated run.
+      def unit_price(ledger, kind:, stage:, rows:)
+        biggest = largest(ledger, kind: kind, stage: stage) or return nil
+
+        scaled = biggest[:seconds].to_f * rows / biggest[:rows]
+        pace = "#{format_seconds(biggest[:seconds])} over #{commas(biggest[:rows])} rows"
+        line = fit(ledger, kind: kind, stage: stage)
+        return Price.new(seconds: scaled, basis: "one rated #{stage} run (#{pace})") if line.nil?
+
+        basis = "fit over #{line.runs} #{stage} runs: #{format_seconds(line.fixed)} + " \
+                "#{format('%.3f', line.per_row * 1000)} ms/row, worst miss #{format('%.1f', line.worst_miss)}x"
+        inside = rows <= line.max_rows || line.seconds(rows) >= scaled
+        return Price.new(seconds: line.seconds(rows), basis: basis) if inside
+
+        Price.new(seconds: scaled, basis: "#{basis}; past the biggest measured run (#{pace}), that pace scaled")
+      end
+
+      # == Forecast against measurement
+      #
+      # A stage that printed a forecast ledgers it (record!'s +forecast+)
+      # as a FORECAST_KIND row with the measurement's scope, stage, rows
+      # and finished_at — the pair's key. No reader of the measured kinds
+      # sees it. `nabu index doctor` reads the pairs and flags every
+      # forecast that missed by more than MISS_FACTOR either way.
+      FORECAST_KIND = "forecast"
+      MISS_FACTOR = 5.0
+
+      Check = Data.define(:scope, :stage, :rows, :forecast, :measured, :at) do
+        def ratio = forecast.positive? && measured.positive? ? [forecast / measured, measured / forecast].max : nil
+        def direction = forecast > measured ? "over" : "under"
+        def missed?(factor = MISS_FACTOR) = ratio.nil? || ratio > factor
+      end
+
+      # Every forecast paired with its measurement, oldest first.
+      def forecast_checks(ledger)
+        return [] unless table?(ledger)
+
+        ledger[TABLE].where(kind: FORECAST_KIND).order(:id).all.filter_map do |row|
+          measured = ledger[TABLE].exclude(kind: FORECAST_KIND)
+                                  .where(scope: row[:scope], stage: row[:stage], finished_at: row[:finished_at])
+                                  .order(Sequel.desc(:id)).get(:seconds)
+          next unless measured
+
+          Check.new(scope: row[:scope], stage: row[:stage], rows: row[:rows], forecast: row[:seconds].to_f,
+                    measured: measured.to_f, at: row[:finished_at])
+        end
+      end
+
+      def forecast_misses(ledger, factor: MISS_FACTOR)
+        forecast_checks(ledger).select do |check|
+          check.missed?(factor)
+        end
+      end
+
+      # The doctor's lines: a count, and one ⚠ line per miss. Empty
+      # without a ledger.
+      def forecast_lines(ledger, factor: MISS_FACTOR)
+        return [] unless table?(ledger)
+
+        checks = forecast_checks(ledger)
+        if checks.empty?
+          return ["index forecasts: none recorded yet (each index write records its printed forecast beside " \
+                  "its measured time)"]
+        end
+
+        limit = "#{format('%g', factor)}x"
+        misses = checks.select { |check| check.missed?(factor) }
+        if misses.empty?
+          return ["index forecasts: #{checks.size} recorded, every one within #{limit} of its measured time"]
+        end
+
+        ["index forecasts: #{checks.size} recorded, #{misses.size} missed by more than #{limit}:"] +
+          misses.map do |check|
+            ratio = check.ratio ? "#{check.ratio.round}x #{check.direction}" : "no ratio"
+            "  ⚠ #{check.scope} #{check.stage} (#{commas(check.rows || 0)} rows) #{check.at.to_s[0, 10]}: " \
+              "forecast #{format_seconds(check.forecast)}, measured #{format_seconds(check.measured)} — #{ratio}"
+          end
+      end
+
+      def format_seconds(seconds) = VOICE.format_duration(seconds.to_f)
+      VOICE = Object.new.extend(DurationFormat)
+
+      def commas(count) = count.to_i.to_s.reverse.scan(/\d{1,3}/).join(",").reverse
 
       def table?(ledger)
         !ledger.nil? && ledger.table_exists?(TABLE)

@@ -53,20 +53,22 @@ module Nabu
       READINESS_LINE = "shadow readiness: checking the row-sha sidecar records every other source's indexed rows " \
                        "(the whole-index shadow's precondition — one index walk per source)"
 
-      # The mid band's ledger-priced comparison: the rewrite at the latest
-      # rated fts_rewrite row's seconds-per-row over the rows it touches
-      # (deleted + written), against the shadow at the latest rated
-      # fts_shadow row's over the rows the shadow would hold. That size is
-      # read in O(1) — the index's own row total (the fts5 averages record)
-      # less the rows this run deletes plus the rows it writes — never a
-      # corpus count on a small delta's path.
+      # The mid band's ledger-priced comparison: the rewrite priced over
+      # the rows it touches (deleted + written) by the fitted unit price
+      # (StageTimings.unit_price — a fixed part plus a per-row part over
+      # every rated fts_rewrite run; MEASURED 2026-12-26: the latest run's
+      # seconds-per-row, a 4-row run's fixed tail, priced a 99-second
+      # rewrite at ~919 minutes and held it), against the shadow at the
+      # latest rated fts_shadow row's pace over the rows the shadow would
+      # hold. That size is read in O(1) — the index's own row total (the
+      # fts5 averages record) less the rows this run deletes plus the rows
+      # it writes — never a corpus count on a small delta's path.
       def fts_path_forecast(fulltext, ledger, written:, deleted:)
-        rewrite_rate = StageTimings.rate(ledger, kind: "sync", stage: "fts_rewrite")
+        rewrite = StageTimings.unit_price(ledger, kind: "sync", stage: "fts_rewrite", rows: deleted + written)
         shadow_rate = StageTimings.rate(ledger, kind: "sync", stage: "fts_shadow")
         total = (FtsStructure.total_rows(fulltext, TABLE) if shadow_rate)
         shadow_rows = ([total - deleted, 0].max + written if total)
-        FtsPathForecast.new(rewrite: rewrite_rate && (rewrite_rate * (deleted + written)),
-                            shadow: shadow_rows && (shadow_rate * shadow_rows))
+        FtsPathForecast.new(rewrite: rewrite&.seconds, shadow: shadow_rows && (shadow_rate * shadow_rows))
       end
 
       # [written, deleted] for one source's run. +plan+ nil (the forecast's
