@@ -1097,7 +1097,10 @@ module Nabu
         shown = results.first(limit)
         sources = sources_by_urn(catalog, shown.map(&:urn))
         authors = Query::Show.authors_by_passage_urn(catalog, shown.map(&:urn))
-        dates = hit_dates(catalog, shown.map(&:urn))
+        # The page's label facts in one keyed read set (Query::RecordLabels):
+        # each hit's document date, lect, kind and place, never a read per hit.
+        labels = record_labels(catalog)
+        facts = labels.passages(shown.map(&:urn))
         note = if results.size > limit
                  "more than #{limit} matches, showing #{limit} — raise limit " \
                    "(max #{SEARCH_MAX_LIMIT}) or refine"
@@ -1122,7 +1125,11 @@ module Nabu
           payload = payload.merge(author: authors[result.urn]) if authors[result.urn]
           # date: present only when the hit's document is dated (a sort:
           # "date" page already set it, undated included).
-          payload = payload.merge(date: dates[result.urn]) if dates[result.urn] && !payload.key?(:date)
+          fact = facts.fetch(result.urn, {})
+          payload = payload.merge(date: fact[:date]) if fact[:date] && !payload.key?(:date)
+          # The labels (present-only): language and lect by name, family,
+          # kind, place.
+          payload = payload.merge(hit_label_fields(labels, result.language, fact))
           also = folded[result.urn]
           also.nil? || also.empty? ? payload : payload.merge(also_held_in: also)
         end
@@ -1222,33 +1229,6 @@ module Nabu
         return { span: nil, basis: nil, century: nil } unless date.dated?
 
         { span: date.span, basis: date.date_class || "artifact", century: Nabu::Timeline.century_label(date.century) }
-      end
-
-      # passage urn => {span, basis, century} of its document's PRIMARY
-      # dated row, for the dated ones only. The row is Query::DateBasis's
-      # (the row `nabu show` renders and a sort: "date" page prints: document
-      # grain, a bound held, composition before artifact before attributed
-      # before edition before a silver estimate, then the earliest, then the
-      # row id); its century is that row's midpoint (DateBasis.century). A
-      # sort: "date" page keeps its own date, whose century is the lemma
-      # card's envelope over every dated row — the two differ only for a
-      # document dated by several rows. Two indexed reads for the page (its
-      # documents, their axis rows) — never a read per hit, and not the
-      # card's envelope, which reads the whole timeline (about a second on
-      # the full library).
-      def hit_dates(catalog, urns)
-        return {} if urns.empty?
-
-        document_of = catalog[:passages].where(urn: urns.uniq).select_hash(:urn, :document_id)
-        rows = Query::DateBasis.primary_rows(catalog, document_of.values.uniq)
-        document_of.each_with_object({}) do |(urn, id), dates|
-          row = rows[id] or next
-          dates[urn] = { span: Nabu::Timeline.format_span(row[:not_before], row[:not_after]),
-                         basis: row[:date_class] || Query::DateBasis::ARTIFACT,
-                         century: Nabu::Timeline.century_label(
-                           Query::DateBasis.century(row[:not_before], row[:not_after])
-                         ) }
-        end
       end
 
       # One line that makes "no matches" interpretable without a second call.

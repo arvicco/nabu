@@ -126,6 +126,7 @@ module Nabu
                   when Query::Define::Result then define_payload(result)
                   end
         payload = payload.merge(record_payload(catalog, result))
+        payload = label_payload(catalog, result, payload)
         payload = payload.merge(citation_field(catalog, result))
         payload = window_payload(query, result, payload, args["context"]) unless args["context"].nil?
         payload = segmented_payload(query, result, payload) if args["segmented"] == true
@@ -150,6 +151,31 @@ module Nabu
           provenance: result.provenance.map { |e| { event: e.event, tool: e.tool, at: e.date.to_s } }
         }.merge(credit_field(result)).merge(meter_field(result)).merge(findspot_field(result))
           .merge(lect_field(result)).merge(timeline_field(result))
+      end
+
+      # The label fields (tools/labels.rb): a passage's or a document's
+      # language and lect by name and its family — a passage also its
+      # document's kind rows, the document record's own `kind` shape; a
+      # dictionary entry its shelf's lect, names and family. Present-only.
+      def label_payload(catalog, result, payload)
+        return with_entry_labels(catalog, [payload]).first if result.is_a?(Query::Define::Result)
+
+        labels = record_labels(catalog)
+        lect = payload[:lect] || document_lect(result)
+        payload = payload.merge(lect: lect) if lect && !payload.key?(:lect)
+        payload = with_names(labels, payload, result.language, lect: lect)
+        return payload unless result.is_a?(Query::Show::PassageResult)
+
+        kinds = labels.document_kinds(result.document_urn)
+        kinds.empty? ? payload : payload.merge(kind: kinds)
+      end
+
+      # A document record's lect: its facet row (the passage record carries
+      # its own through lect_field).
+      def document_lect(result)
+        return nil unless result.respond_to?(:facets)
+
+        result.facets.find { |facet| facet.facet == "lect" }&.value
       end
 
       # The record beside the text — the facts the CLI's show card and
@@ -238,19 +264,21 @@ module Nabu
         memberships = Query::Works.new(catalog: catalog).memberships(urn)
         return {} if memberships.empty?
 
-        block = { works: memberships.first(SHOW_WORKS_CAP).map { |membership| work_entry(membership) } }
+        labels = record_labels(catalog)
+        block = { works: memberships.first(SHOW_WORKS_CAP).map { |membership| work_entry(membership, labels) } }
         if memberships.size > SHOW_WORKS_CAP
           block[:works_note] = "showing #{SHOW_WORKS_CAP} of #{memberships.size} works this document holds"
         end
         block
       end
 
-      def work_entry(membership)
+      def work_entry(membership, labels)
         others = membership.others
         entry = { key: membership.key, title: membership.title, role: membership.role,
                   others: others.first(SHOW_WORK_HOLDINGS_CAP).map do |other|
-                    { urn: other.urn, title: other.title, language: other.language, source: other.source_slug,
-                      role: other.role, license_class: other.license_class }
+                    with_names(labels, { urn: other.urn, title: other.title, language: other.language,
+                                         source: other.source_slug, role: other.role,
+                                         license_class: other.license_class }, other.language)
                   end,
                   others_total: others.size }
         if others.size > SHOW_WORK_HOLDINGS_CAP
@@ -538,17 +566,17 @@ module Nabu
         right_license = document_license(catalog, result.right.urn)
         return withheld(result.right.urn, right_license) if withhold?(right_license, include_restricted)
 
-        json(parallel_payload(result, bound, left_license, right_license))
+        json(parallel_payload(result, bound, left_license, right_license, record_labels(catalog)))
       rescue Query::Range::Error, Query::Parallel::TranslationMismatch => e
         tool_error(e.message)
       end
 
-      def parallel_payload(result, bound, left_license, right_license)
+      def parallel_payload(result, bound, left_license, right_license, labels)
         shown = result.groups.first(bound)
         {
           type: "parallel",
-          left: side_payload(result.left, left_license),
-          right: side_payload(result.right, right_license),
+          left: with_names(labels, side_payload(result.left, left_license), result.left.language),
+          right: with_names(labels, side_payload(result.right, right_license), result.right.language),
           rows: shown.map { |group| parallel_row(group, result, left_license, right_license) },
           note: "#{shown.size} of #{result.groups.size} aligned rows" +
             (result.groups.size > bound ? " (truncated at #{bound} — use a range urn to slice)" : "")

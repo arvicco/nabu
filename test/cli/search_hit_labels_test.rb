@@ -1,0 +1,69 @@
+# frozen_string_literal: true
+
+require "json"
+require "test_helper"
+require "tmpdir"
+
+# The command line's search hit line prints the same label parts the pages
+# and the assistants' hit records carry (Query::RecordLabels): language or
+# lect by name · date · kind · place · licence class, the parts held.
+class SearchHitLabelsCliTest < Minitest::Test
+  def run_cli(argv)
+    out, = capture_io do
+      Nabu::CLI.start(argv)
+    rescue SystemExit
+      nil
+    end
+    out
+  end
+
+  def stub_singleton(klass, name, value)
+    original = klass.method(name)
+    klass.define_singleton_method(name) { |*, **| value }
+    yield
+  ensure
+    klass.define_singleton_method(name, original)
+  end
+
+  def with_library(&)
+    Dir.mktmpdir("nabu-hit-labels") do |root|
+      sources = File.join(root, "sources.yml")
+      File.write(sources, "# none\n")
+      config = Nabu::Config.new(canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
+                                sources_path: sources, config_path: File.join(root, "config", "nabu.yml"))
+      FileUtils.mkdir_p(config.db_dir)
+      catalog = Nabu::Store.connect(config.catalog_path)
+      Nabu::Store.migrate!(catalog)
+      Nabu::Store.setup!(catalog)
+      seed(catalog)
+      fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+      Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext, alignments: nil)
+      fulltext.disconnect
+      catalog.disconnect
+      stub_singleton(Nabu::Config, :load, config) do
+        stub_singleton(Nabu::Lects, :load_default, LabelRegistry.lects, &)
+      end
+    end
+  end
+
+  def seed(catalog)
+    source = catalog[:sources].insert(slug: "oracc", name: "oracc", adapter_class: "X", license_class: "open")
+    document = catalog[:documents].insert(source_id: source, urn: "urn:nabu:oracc:letter", title: "Letter",
+                                          language: "akk", content_sha256: "x", revision: 1, withdrawn: false)
+    catalog[:passages].insert(document_id: document, urn: "urn:nabu:oracc:letter:1", sequence: 0, language: "akk",
+                              text: "ana belija qibima", text_normalized: "ana belija qibima",
+                              content_sha_raw: "x", revision: 1, withdrawn: false, annotations_json: "{}")
+    catalog[:document_facets].insert(document_id: document, facet: "lect", value: "akk:ob")
+    catalog[:document_facets].insert(document_id: document, facet: "kind", value: "letter")
+    catalog[:document_axes].insert(document_id: document, not_before: -1800, not_after: -1750,
+                                   date_class: "artifact", axis_source: "test", place_name: "Sippar")
+  end
+
+  def test_the_hit_line_names_the_lect_date_kind_place_and_licence
+    with_library do
+      out = run_cli(%w[search belija])
+      line = out.lines.find { |text| text.start_with?("urn:nabu:oracc:letter:1 ") }.chomp
+      assert_match(/\A\S+ \[akk\]  · Old Babylonian Akkadian · .+ \(artifact\) · letter · Sippar · open\z/, line)
+    end
+  end
+end

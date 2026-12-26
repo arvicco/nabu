@@ -1,0 +1,217 @@
+# frozen_string_literal: true
+
+require_relative "date_basis"
+require_relative "../timeline"
+require_relative "../languages"
+require_relative "../lects"
+
+module Nabu
+  module Query
+    # The label facts a reader sees on every text and every dictionary
+    # entry — language (or lect) by name, the family it descends from,
+    # date, kind and place — read once for a page, never per hit. One code
+    # path for the pages of `nabu server`, the assistants' tools and the
+    # command line's hit line.
+    #
+    # Names come from the lect registry (Nabu::Lects: an anchor's or a
+    # stage's name) and, for a code the registry does not hold, the
+    # language names the library already holds (Nabu::Languages: the
+    # curated dossier name, else the dictionaries' census). +family+ is
+    # the top anchor of the lect's line of descent (the registry's parent
+    # walk to its root), the key the pages colour the language label by.
+    # Absent facts are absent keys, never "unknown".
+    class RecordLabels
+      # The parent walk's guard against a cycle in a hand-edited registry.
+      MAX_DESCENT = 40
+
+      def initialize(catalog:, lects: nil)
+        @catalog = catalog
+        @lects = lects
+        @languages = Languages.new(catalog: catalog)
+        @names = {}
+        @families = {}
+      end
+
+      # {language_name:, lect_name:, family:} for a record in +language+
+      # (and, when it carries one, +lect+) — each key present only when
+      # held.
+      def names(language, lect: nil)
+        labels = {}
+        name = language_name(language)
+        labels[:language_name] = name if name
+        lect_record = lect && @lects&.lect(lect)
+        labels[:lect_name] = lect_record.name if lect_record
+        top = family(lect_record ? lect : language)
+        labels[:family] = top if top
+        labels
+      end
+
+      # The registry's name for +code+ (an anchor, or a code the codemap
+      # sends to one), else the library's own name for it; nil when
+      # neither holds one.
+      def language_name(code)
+        return nil if code.nil? || code.to_s.empty?
+
+        key = code.to_s
+        return @names[key] if @names.key?(key)
+
+        @names[key] = registry_name(key) || @languages.name(key) || resolved_name(key)
+      end
+
+      # The top anchor of +id+'s line of descent (a lect id or a bare
+      # code the codemap may send to one); nil when the registry does not
+      # place it.
+      def family(id)
+        return nil if id.nil? || @lects.nil?
+
+        key = id.to_s
+        return @families[key] if @families.key?(key)
+
+        start = @lects.lect(key) ? key : @lects.resolve(key)
+        @families[key] = @lects.lect(start) ? root_of(start) : nil
+      end
+
+      # { passage urn => {date:, lect:, lect_basis:, kind:, place:} } for
+      # the passages in +urns+, each key present only when held — four
+      # indexed reads for the page (the passages' documents, their facet
+      # rows, their primary dated rows, their place rows).
+      def passages(urns)
+        return {} if urns.empty?
+
+        document_of = @catalog[:passages].where(urn: urns.uniq).select_hash(:urn, :document_id)
+        facts = documents(document_of.values.uniq)
+        document_of.each_with_object({}) do |(urn, id), labels|
+          labels[urn] = facts.fetch(id, {})
+        end
+      end
+
+      # { document id => {date:, lect:, lect_basis:, kind:, place:} } — the
+      # same facts keyed by document.
+      def documents(document_ids)
+        return {} if document_ids.empty?
+
+        facts = Hash.new { |hash, id| hash[id] = {} }
+        dates(document_ids).each { |id, date| facts[id][:date] = date }
+        facets(document_ids).each { |id, row| facts[id].merge!(row) }
+        places(document_ids).each { |id, place| facts[id][:place] = place }
+        facts.default_proc = nil
+        facts
+      end
+
+      # { dictionary slug => the shelf's own lect } for the shelves in
+      # +slugs+ whose census row names a lect other than the shelf's
+      # language code (the registry's own node: a reconstruction shelf's
+      # proto-language, a staged shelf's period). One read on the
+      # precompiled dictionary census; {} without it.
+      def shelf_lects(slugs)
+        return {} if slugs.empty? || !@catalog.table_exists?(:dictionary_stats)
+
+        @catalog[:dictionary_stats].where(slug: slugs.uniq).exclude(lect: nil)
+                                   .select(:slug, :language, :lect).all
+                                   .reject { |row| row[:lect] == row[:language] }
+                                   .to_h { |row| [row[:slug], row[:lect]] }
+      end
+
+      # The kind rows of the document at +document_urn+ ([{value:, raw:}],
+      # raw only when held — the document record's own `kind` shape); []
+      # when it is unclassed. One indexed read.
+      def document_kinds(document_urn)
+        return [] unless @catalog.table_exists?(:document_facets)
+
+        id = @catalog[:documents].where(urn: document_urn).get(:id) or return []
+        @catalog[:document_facets].where(document_id: id, facet: "kind").order(:id)
+                                  .select(:value, :raw).all
+                                  .map { |row| { value: row[:value], raw: row[:raw] }.compact }
+      end
+
+      # The facts as the command line's hit line prints them: language or
+      # lect by name · date · kind · place · licence, the parts held,
+      # " · "-joined (the line already prints the bare code in brackets, so
+      # a language nobody names adds nothing here).
+      def self.line(names:, facts:, license_class: nil)
+        parts = [names[:lect_name] || names[:language_name]]
+        date = facts[:date]
+        parts << "#{date[:span]} (#{date[:basis]})" if date && date[:span]
+        parts << facts[:kind] if facts[:kind]
+        parts << facts[:place] if facts[:place]
+        parts << license_class if license_class
+        parts.compact.reject { |part| part.to_s.empty? }.join(" · ")
+      end
+
+      private
+
+      def registry_name(code)
+        @lects&.lect(code)&.name
+      end
+
+      # A code the registry holds only through the codemap (a collection's
+      # own spelling of a language): the name of the anchor it resolves to.
+      def resolved_name(code)
+        return nil unless @lects
+
+        record = @lects.lect(@lects.resolve(code)) or return nil
+        @lects.lect(record.anchor)&.name
+      end
+
+      def root_of(id)
+        current = id
+        MAX_DESCENT.times do
+          parent = @lects.parent_of(current)
+          break if parent.nil? || @lects.lect(parent).nil?
+
+          current = parent
+        end
+        Lects.parse_id(current)[:anchor]
+      end
+
+      # The primary dated row's span, basis and century, dated documents
+      # only. The row is Query::DateBasis's (the row `nabu show` renders
+      # and a sort: "date" page prints: document grain, a bound held,
+      # composition before artifact before attributed before edition before
+      # a silver estimate, then the earliest, then the row id); its century
+      # is that row's midpoint (DateBasis.century) — not the lemma card's
+      # envelope, which reads the whole timeline.
+      def dates(document_ids)
+        DateBasis.primary_rows(@catalog, document_ids).transform_values do |row|
+          { span: Timeline.format_span(row[:not_before], row[:not_after]),
+            basis: row[:date_class] || DateBasis::ARTIFACT,
+            century: Timeline.century_label(DateBasis.century(row[:not_before], row[:not_after])) }
+        end
+      end
+
+      # The lect facet row (value + its provenance basis) and the kind rows
+      # (" · "-joined values, row order) of each document.
+      def facets(document_ids)
+        return {} unless @catalog.table_exists?(:document_facets)
+
+        rows = @catalog[:document_facets].where(document_id: document_ids, facet: %w[lect kind])
+                                         .order(:id).select(:document_id, :facet, :value, :raw).all
+        rows.group_by { |row| row[:document_id] }.transform_values do |own|
+          fields = {}
+          lect = own.find { |row| row[:facet] == "lect" }
+          if lect
+            fields[:lect] = lect[:value]
+            fields[:lect_basis] = lect[:raw] if lect[:raw]
+          end
+          kinds = own.select { |row| row[:facet] == "kind" }.map { |row| row[:value] }.uniq
+          fields[:kind] = kinds.join(" · ") unless kinds.empty?
+          fields
+        end
+      end
+
+      # The place named on the document's document-grain axis rows, the
+      # primary row's first (the date rank, then row id).
+      def places(document_ids)
+        return {} unless @catalog.table_exists?(:document_axes)
+
+        @catalog[:document_axes].where(document_id: document_ids, passage_seq_from: nil)
+                                .exclude(place_name: nil).exclude(place_name: "")
+                                .select(:document_id, :id, :place_name, :date_class, :axis_source).all
+                                .group_by { |row| row[:document_id] }
+                                .transform_values do |rows|
+                                  rows.min_by { |row| [DateBasis.rank(row), row[:id]] }[:place_name]
+                                end
+      end
+    end
+  end
+end

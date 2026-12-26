@@ -251,6 +251,7 @@ module Nabu
       require_relative "tools/entity"
       require_relative "tools/lemma"
       require_relative "tools/status"
+      require_relative "tools/labels"
 
       # The tool table. P8-3 adds nabu_concord (a KWIC formatter over the same
       # Query classes) as a fourth entry with its own handler; P15-1 adds

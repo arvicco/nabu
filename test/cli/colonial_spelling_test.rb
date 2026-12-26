@@ -73,7 +73,7 @@ class ColonialSpellingCliTest < Minitest::Test
     with_library do
       out, _err, status = run_cli(["search", "oher tzih", "--source", "popolwuj", "--limit", "20"])
       assert_nil status
-      assert_match(/^urn:nabu:popolwuj:ximenez:p01 \[quc\]$/, out)
+      assert_match(/^urn:nabu:popolwuj:ximenez:p01 \[quc\]  · open$/, out)
       assert_match(/^  in standard letters: .*OHER\W*Tzih varal Quiche vbi\.$/, out,
                    "the hit spells the Parra letters out")
       assert_match(/(?i)are\W*[uv]\W*xe\W*oher\W*tzih/, out)
@@ -83,7 +83,8 @@ class ColonialSpellingCliTest < Minitest::Test
   def test_a_hit_without_parra_letters_carries_no_reading_line
     with_library do
       out, = run_cli(["search", "machoncuna ñaupa pacha", "--source", "langas"])
-      assert_match(/^urn:nabu:langas:59:2 \[qwc\]$/, out, "the manuscript's spelling reaches the transliteration")
+      assert_match(/^urn:nabu:langas:59:2 \[qwc\]  · open$/, out,
+                   "the manuscript's spelling reaches the transliteration")
       refute_match(/in standard letters/, out)
     end
   end

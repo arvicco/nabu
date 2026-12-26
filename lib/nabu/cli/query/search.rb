@@ -756,7 +756,7 @@ module Nabu
                                       word: options[:word], rank_note: searcher.rank_note,
                                       meter_note: searcher.meter_note, words_note: searcher.words_note,
                                       place_note: searcher.place_note, groups: groups,
-                                      precedence: results.first&.urn != ranked.first&.urn)
+                                      precedence: results.first&.urn != ranked.first&.urn, catalog: catalog)
         print_display_footer
       rescue Nabu::Error => e
         # A malformed filter arg (--script shape) or a query-layer refusal —
@@ -1081,7 +1081,8 @@ module Nabu
         print_search_results(results, facets: facets, query: "", loans: loans, axis: axis_names,
                                       browse: true, from: from, to: to, place: place,
                                       within: options[:within],
-                                      meter_note: searcher.meter_note, place_note: searcher.place_note)
+                                      meter_note: searcher.meter_note, place_note: searcher.place_note,
+                                      catalog: catalog)
         print_display_footer
       rescue Nabu::Error => e
         raise Thor::Error, e.message
@@ -1141,7 +1142,7 @@ module Nabu
         print_sign_search_header(record, values)
         print_search_results(results, facets: facets, query: values.first, loans: loans, axis: axis_names,
                                       incomplete: searcher.incomplete_hint, rank_note: searcher.rank_note,
-                                      place_note: searcher.place_note)
+                                      place_note: searcher.place_note, catalog: catalog)
         print_display_footer
       rescue Nabu::Error => e
         raise Thor::Error, e.message
@@ -1201,7 +1202,7 @@ module Nabu
                                       incomplete: searcher.incomplete_hint,
                                       rank_note: searcher.rank_note,
                                       meter_note: searcher.meter_note,
-                                      place_note: searcher.place_note)
+                                      place_note: searcher.place_note, catalog: catalog)
         print_display_footer
       rescue Nabu::Error => e
         raise Thor::Error, e.message
@@ -1387,7 +1388,8 @@ module Nabu
       def print_search_results(results, facets: nil, query: nil, loans: nil, axis: nil, incomplete: nil,
                                exact: false, word: false, proximity: false, rank_note: nil,
                                browse: false, from: nil, to: nil, place: nil, within: nil,
-                               meter_note: nil, words_note: nil, place_note: nil, groups: nil, precedence: false)
+                               meter_note: nil, words_note: nil, place_note: nil, groups: nil, precedence: false,
+                               catalog: nil)
         if results.empty?
           say "no matches"
           # Empty-under-filter honesty (P35): --exact/--word suppressed the folded
@@ -1415,8 +1417,10 @@ module Nabu
         end
 
         folded = groups.to_a.to_h { |group| [group.hit.urn, group] }
+        labels = hit_label_lines(catalog, results)
         results.each do |result|
-          say "#{result.urn}#{" [#{result.language}]" if result.language}"
+          tail = labels[result.urn] ? "  · #{labels[result.urn]}" : ""
+          say "#{result.urn}#{" [#{result.language}]" if result.language}#{tail}"
           say "  #{display_snippet(result.snippet, result.language)}"
           print_parra_reading(result)
           print_by_work_fold(folded[result.urn])
@@ -1433,6 +1437,22 @@ module Nabu
         say "note: #{Nabu::Query::Precedence::SEARCH_NOTE}" if precedence
         print_by_work_note(groups) if groups
         print_search_credits(results)
+      end
+
+      # urn => the hit's label line (Query::RecordLabels.line: language or
+      # lect by name · date · kind · place · licence class), the same parts
+      # the pages and the assistants' hit records carry; {} without a
+      # catalog handle. One read set for the page.
+      def hit_label_lines(catalog, results)
+        return {} if catalog.nil? || results.empty?
+
+        labels = Nabu::Query::RecordLabels.new(catalog: catalog, lects: Nabu::Lects.load_default)
+        facts = labels.passages(results.map(&:urn))
+        results.to_h do |result|
+          fact = facts.fetch(result.urn, {})
+          [result.urn, Nabu::Query::RecordLabels.line(names: labels.names(result.language, lect: fact[:lect]),
+                                                      facts: fact, license_class: result.license_class)]
+        end
       end
 
       # --by-work: the plain text path's hits folded one per passage held
@@ -2306,7 +2326,7 @@ module Nabu
         )
         print_search_results(results, loans: loans_filter, axis: axis_names, facets: facet_filters,
                                       incomplete: searcher.incomplete_hint, proximity: true,
-                                      place_note: searcher.place_note)
+                                      place_note: searcher.place_note, catalog: catalog)
         print_display_footer
       rescue Nabu::Error => e
         raise Thor::Error, "search: #{e.message}"
