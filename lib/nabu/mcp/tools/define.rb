@@ -27,7 +27,11 @@ module Nabu
         "held scan's page passage or document — null when not held), leaf, pointer. Entries " \
         "may carry `crossrefs` — pointers to other entries, usually of the same dictionary, " \
         "sometimes of another (the Strong shelf's BDB ids) (kind, label verbatim, resolved_urn " \
-        "of the target entry or null — open it with nabu_show). Bounded " \
+        "of the target entry or null — open it with nabu_show). An entry whose dictionary " \
+        "numbers its senses (LSJ, Lewis & Short) may carry `senses` — the attestations of ONE " \
+        "sense: each sense holding a citation resolved to a held passage, or above one, in the " \
+        "dictionary's order, with label (its numeral), path (\"VI.a\"), level, gloss (its opening " \
+        "words) and its own held citations (capped; citations_more counts the rest). Bounded " \
         "(default #{DEFINE_DEFAULT_LIMIT} entries, max #{DEFINE_MAX_LIMIT}; homographs are " \
         "separate entries). Entries come in a declared rank order (config/define_ranking.yml): the " \
         "standard dictionary of the language first (LSJ, Lewis & Short, Bosworth-Toller…), common " \
@@ -409,6 +413,7 @@ module Nabu
         base = base.merge(supplements: result.supplements.map { |extra| supplement_payload(extra) }) \
           unless result.supplements.empty?
         base = base.merge(reflex_fields(result.reflexes, cap: DEFINE_MAX_REFLEXES)) unless result.reflexes.empty?
+        base = base.merge(define_senses(result))
         return base unless truncated
 
         base.merge(note: "entry body truncated at #{DEFINE_BODY_CAP} chars — " \
@@ -448,6 +453,29 @@ module Nabu
           base = { label: citation.label, resolved_urn: citation.resolved_urn }
           citation.scan ? base.merge(scan: scan_payload(citation.scan)) : base
         end
+      end
+
+      # The attestations of one sense: {senses: […]} for an entry whose
+      # dictionary numbers its senses and whose citations resolve to held
+      # passages (Query::Define.held_senses — the selection the command
+      # line and the Dictionary page share), {} otherwise. Each sense:
+      # its numeral (label), path, level, gloss and its own held citations,
+      # capped, the rest counted in citations_more; senses_more counts the
+      # senses beyond the cap.
+      def define_senses(result)
+        held = Nabu::Query::Define.held_senses(result)
+        return {} if held.empty?
+
+        rows = held.first(DEFINE_MAX_SENSE_ROWS).map do |sense, citations|
+          row = { label: sense.label, path: sense.path, level: sense.level, gloss: sense.gloss,
+                  citations: citations.first(DEFINE_SENSE_CITATIONS).map do |citation|
+                    { label: citation.label, resolved_urn: citation.resolved_urn }
+                  end }
+          more = citations.size - DEFINE_SENSE_CITATIONS
+          more.positive? ? row.merge(citations_more: more) : row
+        end
+        more = held.size - rows.size
+        more.positive? ? { senses: rows, senses_more: more } : { senses: rows }
       end
 
       def scan_payload(anchor)

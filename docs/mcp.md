@@ -565,7 +565,13 @@ English king), each stage `{language, direction, entries, more, words}`
 and each entry naming the edge that joined it (`joined_by`: `inherited`,
 a stated etymology, or `descendant`, a descendant list) and the word it was
 reached `from` — the CLI card's stage section, one query
-(`Query::WordStages`).
+(`Query::WordStages`). A present-only `senses` key on an entry whose
+dictionary numbers its senses (LSJ, Lewis & Short; migration 071) carries
+the attestations of one sense: each sense holding a citation resolved to a
+held passage, or above one, in the dictionary's order — `{label, path,
+level, gloss, citations, citations_more?}`, capped (`senses_more` counts
+the senses beyond the cap) — the CLI card's "attestations by sense" block,
+one selection (`Query::Define.held_senses`).
 
 `root` (contract bump 2026-11-27, the CLI's `define --root`) replaces
 `lemma` with a consonantal Arabic root — Arabic script, Buckwalter as the
@@ -1294,6 +1300,7 @@ Live MCP servers serve the old schema until restarted.
 | The sense desk | `nabu sense TERM [--gloss]` | `nabu_search` `sense` (+ `sense_gloss`) — `Query::Senses`, the desk's senses + citing passages with their tokens | **added 2026-10-22** (pinned; `source` since 2026-11-10; the no-term census stays CLI-only) |
 | Token senses on a shown passage | `nabu show URN --senses` | `nabu_show` `senses: true` — present-only `senses` per passage record + `sense_entries` | **added 2026-10-22** (pinned, incl. the flag-off byte-identical case) |
 | Arabic root lookup | `nabu define --root ROOT [--scheme]` | `nabu_define` `root` (+ `scheme`) — `Query::Define#by_root` over `Query::RootLink` | **added 2026-11-27** (pinned) |
+| Attestations of one sense of a dictionary entry | `nabu define` "attestations by sense" block (`--long` lifts the per-sense cap) | `nabu_define` / `nabu_show` — present-only `senses` per entry, the same `Query::Define.held_senses` | **added 2026-12-26** (pinned) |
 | Lookup by meaning | `nabu define --meaning WORD [--lang L]` | `nabu_define` `meaning` (+ `lang`) — the same `Query::MeaningLookup`, headwords only, restricted shelves held out unless `include_restricted` | **added 2026-12-21** (pinned) |
 | Token roots on a shown Quranic passage | `nabu show URN --roots` | — (a `nabu_show` flag would be a further schema bump; the stored tokens already carry `root`, and `nabu_define` `root` answers each) | **documented gap** — MCP exposure pending |
 | Meter line | `nabu show` meter (P44-6/7 enrichments) | `nabu_show` — additive `meter` key on scanned passages | **added P44-3** (pinned) |

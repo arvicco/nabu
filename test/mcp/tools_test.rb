@@ -2960,6 +2960,30 @@ module MCP
       refute menis.key?("crossrefs")
     end
 
+    # The attestations of ONE sense: an entry whose dictionary numbers its
+    # senses carries `senses` — each sense holding a held citation (or
+    # leading to one) with its numeral, path, gloss and its own held
+    # passages, in the dictionary's order. Additive: `citations` stands.
+    def test_define_carries_the_held_citations_sense_by_sense
+      seed_shelf
+      hdt = make_document(urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2")
+      make_passage(hdt, urn: "#{hdt.urn}:3.142", text: "λόγον δώσεις", sequence: 0)
+      iliad = make_document(urn: "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2")
+      make_passage(iliad, urn: "#{iliad.urn}:15.393", text: "τὸν ἔτερπε λόγοις", sequence: 0)
+
+      logos = payload(call("nabu_define", { "lemma" => "λόγος" })).fetch("entries").first
+      senses = logos.fetch("senses")
+      assert_equal(%w[I I.1 VI VI.a], senses.map { |sense| sense.fetch("path") })
+      assert_equal({ "label" => "I", "path" => "I", "level" => 2, "gloss" => "computation, reckoning",
+                     "citations" => [] }, senses.first)
+      assert_equal [{ "label" => "Hdt. 3.142", "resolved_urn" => "#{hdt.urn}:3.142" }],
+                   senses[1].fetch("citations")
+      assert_equal "#{iliad.urn}:15.393", senses.last.fetch("citations").first.fetch("resolved_urn")
+      refute_empty logos.fetch("citations")
+      menis = payload(call("nabu_define", { "lemma" => "μῆνις" })).fetch("entries").first
+      refute menis.key?("senses"), "no held citation, no senses key"
+    end
+
     def test_define_truncates_long_bodies_with_an_honest_note
       seed_shelf
       entry = payload(call("nabu_define", { "lemma" => "λόγος" })).fetch("entries").first

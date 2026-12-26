@@ -157,6 +157,13 @@ module Nabu
       # senses_more; the language's urns open every entry).
       # census: 200000, 2026-07-20, tokens — model-context norms (H5/H6, above)
       DEFINE_MAX_SENSES = 12
+      # An entry's senses that hold attestations (LSJ λόγος: 70 senses),
+      # and the held passages carried under each (the rest counted in
+      # citations_more; the CLI is the unbounded surface).
+      # census: 200000, 2026-07-20, tokens — model-context norms (H5/H6, above)
+      DEFINE_MAX_SENSE_ROWS = 40
+      # census: 200000, 2026-07-20, tokens — model-context norms (H5/H6, above)
+      DEFINE_SENSE_CITATIONS = 5
       # The reconstruction walk (P14-1): proto entries per query, and the
       # cognate cap per entry (attested first — gem-pro trees run to ~150
       # reflexes; the CLI is the unbounded surface).

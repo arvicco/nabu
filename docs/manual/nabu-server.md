@@ -105,7 +105,14 @@ your word's languages, and the similar words. Then:
   entry". Four senses show; "Show more" opens the rest.
 - **Read the entries** opens the language's entries in full; every
   citation that points at a passage the library holds is a link into
-  Read. **Only this language** narrows the lookup to that language, as
+  Read.
+- **Passages in the library, sense by sense** — on an entry whose
+  dictionary numbers its senses (LSJ, Lewis & Short): each numbered
+  sense that holds a passage, and each sense above one, in the
+  dictionary's order and indented by depth, with its numeral, its
+  opening words and its own passages as links into Read (λόγος
+  "computation, reckoning" with Herodotus 3.142; "talk" with Iliad
+  15.393). Five passages show under a sense, the rest counted. **Only this language** narrows the lookup to that language, as
   the language box (optional) does.
 
 ### Signs

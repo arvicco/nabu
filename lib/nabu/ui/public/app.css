@@ -88,6 +88,13 @@ ol.senses { margin: 6px 0 4px; padding-left: 22px; }
 ol.senses li { margin: 2px 0; overflow-wrap: anywhere; }
 ol.senses .heads, ol.senses .cited, ol.senses .from-body { color: var(--mute); font-size: .92em; }
 ol.senses .heads b { color: var(--fg); font-weight: 600; }
+/* Define — an entry's passages sense by sense (entrySenses in app.js):
+   each numbered sense indented by its depth, its held passages under it. */
+.sense-tree { margin: 4px 0; }
+.sense-row { padding-left: calc(var(--depth, 0) * 18px); }
+.sense-row p { margin: 4px 0 0; color: var(--fg); }
+.sense-row ul.copies { margin: 2px 0 4px; }
+.sense-row .urn { overflow-wrap: anywhere; }
 /* Signs */
 .sign { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
 .glyph { font-size: 4.5em; line-height: 1.1; min-width: 1.3em; text-align: center; border: 1px solid var(--line);

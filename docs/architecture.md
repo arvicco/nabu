@@ -1656,7 +1656,19 @@ Everything else — URN-less bibls (inscriptions, AP), non-CTS values
 ("Dig. 33.6.9"), malformed upstream urns (`…:Orat::2:27:120`), works not
 ingested — stays as display text with a nil resolution: a lexicon's
 citations are best-effort by upstream reality, and the miss-rate is honest,
-never fuzzed. A `cts_work` may also be an in-catalog DOCUMENT urn
+never fuzzed.
+
+**Senses (migration 071).** The lexicon-tei family reads each entry's
+`<sense>` elements — LSJ and Lewis & Short write them as flat siblings
+carrying `@level`, the path ("VI.a") rebuilt from the levels — into
+`dictionary_senses` (numeral, path, level, opening words), and each
+citation records the sense it stands in (`dictionary_citations.sense_seq`).
+Both are entry content (appended to the content hash only when present, so
+every sense-less shelf keeps its stored sha) and re-mint on rebuild.
+`define`, the assistant's define tool and the Dictionary page read the
+held citations sense by sense through one selection
+(`Query::Define.held_senses`): the attestations of one sense of a word,
+resolved by the same query-time resolution. A `cts_work` may also be an in-catalog DOCUMENT urn
 (`urn:nabu:…` — P17-4, MW→GRETIL: a bare "Mn." or an "ib." inheriting a
 held work cites at document grain; Manu and Pāṇini themselves resolve at
 verse/sūtra grain since their GRETIL re-split, the sigla and crosswalk

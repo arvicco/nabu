@@ -722,6 +722,32 @@ class CLITest < Minitest::Test
     end
   end
 
+  # The attestations of ONE sense: an entry whose dictionary numbers its
+  # senses prints them sense by sense — numeral, opening words, and under
+  # each the held passages its citations resolve to, before the next
+  # numeral; a sense's list is capped and --long lifts the cap.
+  def test_define_prints_held_citations_under_their_own_sense
+    with_lexica_shelf do |config|
+      out, _err, status = with_config(config) { run_cli(%w[define λόγος --lang grc]) }
+      assert_nil status
+      assert_match(/^attestations by sense \(held passages — nabu show <urn>\):$/, out)
+      assert_match(/computation, reckoning(?:(?!\n\s*(?:II|III|IV|V|VI)\b[ .])[\s\S])*?tlg0016\.tlg001[\w.-]*:3\.142\b/,
+                   out)
+      assert_match(/verbal expression(?:(?!\n\s*(?:VII|VIII|IX|X)\b[ .])[\s\S])*?tlg0012\.tlg001[\w.-]*:15\.393\b/,
+                   out)
+      assert_match(/^ {2}I\. computation, reckoning$/, out)
+      assert_match(/^ {4}1\. account of money handled$/, out)
+      assert_match(/^ {6}· Hdt\. 3\.142 → urn:cts:greekLit:tlg0016\.tlg001\.perseus-grc2:3\.142$/, out)
+      refute_match(/^resolved citations/, out, "a sense-numbered entry is not listed flat")
+      assert_match(/^ {6}· … and 1 more \(--long shows all\)$/, out, "4 held citations of I.1, 3 shown")
+
+      long_out, _err2, long_status = with_config(config) { run_cli(%w[define λόγος --lang grc --long]) }
+      assert_nil long_status
+      assert_match(/^ {6}· Ev\.Matt\. 18\.23 → urn:cts:greekLit:tlg0031\.tlg001\.perseus-grc2:18\.23$/, long_out)
+      refute_match(/… and \d+ more \(--long shows all\)$/, long_out)
+    end
+  end
+
   def test_define_resolved_citations_are_capped_by_default_and_long_expands
     with_tls_shelf do |config|
       db = Nabu::Store.connect(config.catalog_path)
@@ -11871,6 +11897,45 @@ class CLITest < Minitest::Test
   # passage, 孟子 as a document only — so `define 棄` exercises every
   # resolution grain: page hit, document-grain fallback, and the honest
   # unresolved CH-text rows.
+  # The Perseus lexica fixtures (LSJ λόγος among them) with the passages
+  # some of λόγος's citations resolve to held.
+  def with_lexica_shelf
+    Dir.mktmpdir("nabu-cli-lexica") do |root|
+      config = Nabu::Config.new(
+        canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
+        sources_path: File.join(root, "sources.yml"),
+        config_path: File.join(root, "config", "nabu.yml")
+      )
+      FileUtils.mkdir_p(config.db_dir)
+      db = Nabu::Store.connect(config.catalog_path)
+      Nabu::Store.migrate!(db)
+      Nabu::Store.setup!(db)
+      source = Nabu::Store::Source.create(
+        slug: "lexica", name: "Perseus Lexica", adapter_class: "Nabu::Adapters::Lexica", license_class: "attribution"
+      )
+      Nabu::Store::DictionaryLoader.new(db: db, source: source)
+                                   .load_from(Nabu::Adapters::Lexica.new, workdir: Nabu::TestSupport.fixtures("lexica"))
+      texts = Nabu::Store::Source.create(
+        slug: "perseus", name: "Perseus", adapter_class: "Nabu::Adapters::Perseus", license_class: "attribution"
+      )
+      { "tlg0016.tlg001" => %w[3.142 143 8.100 3.99], "tlg0540.tlg024" => %w[26],
+        "tlg0012.tlg001" => %w[15.393], "tlg0031.tlg001" => %w[18.23] }.each do |work, citations|
+        document = Nabu::Store::Document.create(
+          source_id: texts.id, urn: "urn:cts:greekLit:#{work}.perseus-grc2", title: work, language: "grc",
+          content_sha256: "x", revision: 1, withdrawn: false
+        )
+        citations.each_with_index do |citation, sequence|
+          Nabu::Store::Passage.create(
+            document_id: document.id, urn: "#{document.urn}:#{citation}", sequence: sequence,
+            language: "grc", text: "λόγος", text_normalized: "λογοσ", content_sha_raw: "x", revision: 1
+          )
+        end
+      end
+      db.disconnect
+      yield config
+    end
+  end
+
   def with_tls_shelf
     Dir.mktmpdir("nabu-cli-tls") do |root|
       config = Nabu::Config.new(

@@ -100,7 +100,10 @@ own script, and an entry with no short gloss shows its opening words.
 "Read the entries" under a language opens each of its entries in full,
 and "Only this language" narrows the lookup to that language. Every
 citation in an entry that the library holds is a link that opens the
-passage in Read.
+passage in Read. An entry whose dictionary numbers its senses (LSJ,
+Lewis & Short) also lists those passages sense by sense, in the
+dictionary's order: each numbered sense with its opening words and,
+under it, its own passages — the attestations of one sense of a word.
 
 ### Signs
 

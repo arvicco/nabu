@@ -79,15 +79,45 @@ module Nabu
       # that reached the entry in another script or spelling (the script
       # keys below): "matched by its romanization matar" — the headword
       # itself stays the dictionary's own.
+      # +senses+ are the entry's numbered senses as SenseView values in the
+      # dictionary's own order, each carrying the citations that stand in
+      # it — [] where the shelf reads no sense structure (or the catalog
+      # predates migration 071).
       Result = Data.define(:urn, :dictionary_slug, :dictionary_title, :language,
                            :headword, :key_raw, :gloss, :body,
                            :license, :license_class, :source_slug, :citations, :reflexes,
                            :withdrawn, :via_lila, :crossrefs, :etymons, :facets, :name, :supplements,
-                           :matched) do
+                           :matched, :senses) do
         def initialize(withdrawn: false, via_lila: nil, crossrefs: [], etymons: [], facets: [], name: false,
-                       supplements: [], matched: nil, **)
+                       supplements: [], matched: nil, senses: [], **)
           super
         end
+      end
+
+      # One numbered sense of an entry: the numeral the dictionary prints
+      # (+label+, nil when unnumbered), its +path+ down the sense tree
+      # ("VI.a"), its depth (+level+), its opening words (+gloss+) and the
+      # CitationViews standing in it, in entry order.
+      SenseView = Data.define(:label, :path, :level, :gloss, :citations)
+
+      # The senses a reader of held attestations needs, in the dictionary's
+      # order — the one selection the command line, the assistant tool and
+      # the Dictionary page share: each sense holding a citation resolved to
+      # a held passage, and each sense above one (so a numeral's own gloss
+      # heads its sub-senses). [[SenseView, its held CitationViews]]; [] for
+      # an entry of fewer than two senses (a flat list says it all).
+      def self.held_senses(result)
+        senses = Array(result.senses)
+        return [] if senses.size < 2
+
+        held = senses.map { |sense| sense.citations.select(&:resolved_urn) }
+        needed = senses.each_with_index.flat_map do |sense, index|
+          next [] if held[index].empty?
+
+          parts = sense.path.split(".")
+          (1..parts.size).map { |n| parts.first(n).join(".") }
+        end.to_set
+        senses.each_with_index.filter_map { |sense, index| [sense, held[index]] if needed.include?(sense.path) }
       end
 
       # The overview of a lookup: one line per dictionary holding the
@@ -138,8 +168,10 @@ module Nabu
       # an unresolved PRINT citation a configured reference work claims
       # (BDB pages, Wb page.line) — nil when no work claims the label or
       # the scan lane is off.
-      CitationView = Data.define(:label, :urn_raw, :resolved_urn, :scan) do
-        def initialize(scan: nil, **) = super
+      # +sense+ is the path of the sense the citation stands in ("VI.a"),
+      # nil before the first sense or where the shelf reads none.
+      CitationView = Data.define(:label, :urn_raw, :resolved_urn, :scan, :sense) do
+        def initialize(scan: nil, sense: nil, **) = super
       end
 
       # One entry→entry cross-reference (P123-1): the pointer verbatim
@@ -647,6 +679,8 @@ module Nabu
       def mend_cut_notes(rows) = GlossMend.rows(@catalog, rows, id_key: :entry_row_id)
 
       def build_result(row, via_lila: nil)
+        senses = senses_of(row.fetch(:entry_row_id))
+        citations = resolve_citations(row.fetch(:entry_row_id), senses)
         recon = row.fetch(:language).end_with?("-pro")
         base_headword = recon ? "*#{row.fetch(:headword)}" : row.fetch(:headword)
         Result.new(
@@ -660,7 +694,8 @@ module Nabu
           gloss: row.fetch(:gloss), body: row.fetch(:body),
           license: row.fetch(:license), license_class: row.fetch(:license_class),
           source_slug: row.fetch(:source_slug),
-          citations: resolve_citations(row.fetch(:entry_row_id)),
+          citations: citations.map(&:last),
+          senses: sense_views(senses, citations),
           reflexes: recon ? @reflex_views.for_entry(row.fetch(:entry_row_id)) : [],
           withdrawn: row[:withdrawn] ? true : false,
           via_lila: via_lila,
@@ -1037,19 +1072,50 @@ module Nabu
 
       # -- resolution --------------------------------------------------------------
 
-      def resolve_citations(entry_row_id)
+      # [[sense seq or nil, CitationView]] in entry order; +senses+ is the
+      # entry's {seq => sense row} (#senses_of).
+      def resolve_citations(entry_row_id, senses = {})
+        columns = %i[urn_raw cts_work citation label]
+        columns << :sense_seq if senses_table?
         rows = @catalog[:dictionary_citations]
                .where(dictionary_entry_id: entry_row_id)
                .order(:seq)
-               .select(:urn_raw, :cts_work, :citation, :label)
+               .select(*columns)
                .all
         editions = {}
         rows.map do |row|
           resolved = resolve(row, editions)
           scan = @scan_resolver.anchor(row.fetch(:label)) if resolved.nil? && @scan_resolver
-          CitationView.new(label: row.fetch(:label), urn_raw: row.fetch(:urn_raw),
-                           resolved_urn: resolved, scan: scan)
+          seq = row[:sense_seq]
+          [seq, CitationView.new(label: row.fetch(:label), urn_raw: row.fetch(:urn_raw),
+                                 resolved_urn: resolved, scan: scan, sense: senses[seq]&.fetch(:path))]
         end
+      end
+
+      # The entry's senses as {seq => row}, in seq order; {} on a catalog
+      # predating migration 071 or for a shelf that reads no senses.
+      def senses_of(entry_row_id)
+        return {} unless senses_table?
+
+        @catalog[:dictionary_senses].where(dictionary_entry_id: entry_row_id).order(:seq)
+                                    .select(:seq, :label, :path, :level, :gloss).all
+                                    .to_h { |row| [row.fetch(:seq), row] }
+      end
+
+      def sense_views(senses, citations)
+        grouped = citations.group_by(&:first)
+        senses.map do |seq, row|
+          SenseView.new(label: row[:label], path: row.fetch(:path), level: row.fetch(:level), gloss: row[:gloss],
+                        citations: grouped.fetch(seq, []).map(&:last))
+        end
+      end
+
+      def senses_table?
+        if @senses_table.nil?
+          @senses_table = @catalog.table_exists?(:dictionary_senses) &&
+                          @catalog.schema(:dictionary_citations).any? { |column, _| column == :sense_seq }
+        end
+        @senses_table
       end
 
       def resolve(row, editions)

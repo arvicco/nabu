@@ -559,6 +559,10 @@ module Nabu
     ROLLUP_MIGRATION_HINT = "this catalog predates the lemma rollups (migration 038) — " \
                             "the next nabu rebuild builds them"
 
+    # Held citations `define` shows under each sense (--long shows all).
+    # const: a compact-display cap (three addresses read at a glance), not a census
+    SENSE_CITATIONS_SHOWN = 3
+
     no_commands do
       # The --dictionary filter as the slug the shelf files it under (nil
       # when not given); an unknown name is a refusal naming its nearest.
@@ -1691,6 +1695,7 @@ module Nabu
       def print_resolved_citations(result)
         resolved = result.citations.select(&:resolved_urn)
         return if resolved.empty?
+        return print_sense_attestations(result) unless Nabu::Query::Define.held_senses(result).empty?
 
         say ""
         say "resolved citations (in this corpus — nabu show <urn>):"
@@ -1698,6 +1703,31 @@ module Nabu
         shown.each { |citation| say "  #{citation.label} → #{citation.resolved_urn}" }
         rest = resolved.size - shown.size
         say "  … and #{rest} more (--long shows all)" if rest.positive?
+      end
+
+      # An entry whose dictionary numbers its senses (LSJ, Lewis & Short)
+      # reads its held citations sense by sense, in the dictionary's order:
+      # each sense that holds a resolved citation — itself or below it —
+      # prints its numeral and opening words, indented by depth, with its
+      # own held passages under it (SENSE_CITATIONS_SHOWN, then a count of
+      # the rest). Citations standing before the first sense print first.
+      def print_sense_attestations(result)
+        say ""
+        say "attestations by sense (held passages — nabu show <urn>):"
+        opening = result.citations.select { |citation| citation.sense.nil? && citation.resolved_urn }
+        print_sense_citations(opening, indent: "  ")
+        Nabu::Query::Define.held_senses(result).each do |sense, held|
+          depth = sense.path.count(".") + 1
+          say "#{'  ' * depth}#{sense.label || '–'}. #{sense.gloss}".rstrip
+          print_sense_citations(held, indent: "  " * (depth + 1))
+        end
+      end
+
+      def print_sense_citations(citations, indent:)
+        shown = options[:long] ? citations : citations.first(SENSE_CITATIONS_SHOWN)
+        shown.each { |citation| say "#{indent}· #{citation.label} → #{citation.resolved_urn}" }
+        rest = citations.size - shown.size
+        say "#{indent}· … and #{rest} more (--long shows all)" if rest.positive?
       end
 
       # The define → reference-scan bridge: each print citation a configured

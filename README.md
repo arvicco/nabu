@@ -113,7 +113,10 @@ Six screens:
   each, the languages, and inside a language the senses, glosses that say
   the same thing merged with the dictionaries that give them and the
   headword each row matched; each language opens to its full entries,
-  each citation in an entry a link to the passage.
+  each citation in an entry a link to the passage. An entry whose
+  dictionary numbers its senses (LSJ, Lewis & Short) also lists the
+  passages the library holds sense by sense — λόγος "computation,
+  reckoning" with Herodotus 3.142, λόγος "talk" with Iliad 15.393.
 - **Signs** — the card of a cuneiform sign, a hieroglyph or a Han
   character, or every Han character a reading names (pinyin, with or
   without the tone; Japanese on and kun); a choice beside the box says
