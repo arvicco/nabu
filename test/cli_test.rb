@@ -168,6 +168,15 @@ class CLITest < Minitest::Test
     assert_match(/inclusive/i, out, "must state the endpoints are inclusive")
   end
 
+  # The command line shows every licence class; the assistant tools and
+  # the front end withhold the private-research and restricted ones. The
+  # help says so in plain words, so the difference reads as intended.
+  def test_help_search_says_the_command_line_shows_every_licence_class
+    out, _err, _status = run_cli(%w[help search])
+    assert_match(/Every licence class prints here/, out)
+    assert_match(/assistant tools and Nabu Server\s+withhold/, out)
+  end
+
   def test_help_search_mentions_translations
     out, _err, _status = run_cli(%w[help search])
     assert_match(/translation/i, out, "must say eng translations are searchable when ingested")

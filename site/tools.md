@@ -55,7 +55,10 @@ per-language orthographic folding: unaccented μηνιν finds μῆνιν; *iuv
 *juvenis*, and *iuuenis* all resolve; Old English æ/þ/ð and cuneiform
 determinatives are handled analogously. Results can be filtered by
 language, license class, and — where documents are dated and placed — by
-historical year and provenance:
+historical year and provenance. The command line shows hits of every
+license class, private-research and restricted shelves included, since it
+reads the library on your own machine; the assistant tools and Nabu Server
+withhold those two classes.
 
 ```
 $ bin/nabu search 'στρατηγ*' --from 101 --to 300 --place oxyrhynch%

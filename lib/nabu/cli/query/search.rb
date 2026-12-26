@@ -88,6 +88,11 @@ module Nabu
                    every other filter, --lemma/--near/--fuzzy included
         --limit    maximum hits, default 20
 
+      Every licence class prints here, private-research and restricted
+      shelves included: the command line reads the library on your own
+      machine. The assistant tools and Nabu Server withhold those two
+      classes (architecture §9); --license narrows this command to one.
+
       LEMMA SEARCH (--lemma FORM): exact dictionary-form lookup over the
       gold treebank annotations (UD, PROIEL, TOROT — the sources that carry
       per-token lemmas). One lemma finds every inflected attestation, even
