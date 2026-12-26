@@ -4,7 +4,7 @@ require "test_helper"
 require "tmpdir"
 
 module Store
-  # Store::CenturyWords (migration 070): the words of the dated library per
+  # Store::CenturyWords (migration 072): the words of the dated library per
   # century, read off the full-text index's document-size record — the
   # denominator of `vocab --by-century`'s rate per million. The rig is the
   # lemma rollup's: real catalog rows, the real Indexer building an on-disk

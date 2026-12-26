@@ -6,7 +6,7 @@ require_relative "../query/date_basis"
 
 module Nabu
   module Store
-    # The words of the dated library, century by century (migration 070):
+    # The words of the dated library, century by century (migration 072):
     # the denominator `vocab --by-century` divides a word's count by to
     # give a rate per million words.
     #
@@ -41,7 +41,7 @@ module Nabu
     # FILE attached read-only for one INSERT-SELECT (the lemma rollup's
     # pattern), wholesale: in both rebuild flavours behind the index and
     # the timeline, and in every builder refresh. A catalog before
-    # migration 070, a missing fulltext file, or an index without
+    # migration 072, a missing fulltext file, or an index without
     # contentless identity (a legacy file whose rowids are not passage
     # ids) leaves the table empty — the command then says the counts are
     # not built, plainly, and scans nothing.

@@ -1815,7 +1815,7 @@ namespace :builders do
   # The words of the dated library per century alone (Store::CenturyWords):
   # the denominator of `vocab --by-century`'s rate per million, re-derived
   # from the live index's size record and the timeline without the whole
-  # builder pass. Applies pending migrations first (070 creates the table).
+  # builder pass. Applies pending migrations first (072 creates the table).
   # The run is timed into the ledger like a builder stage.
   desc "Re-derive the words per century of the dated library (the denominator of vocab --by-century's per million)"
   task :century_words do

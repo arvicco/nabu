@@ -576,7 +576,7 @@ lemma_denominators(language, century, basis, stage, grade, source_id, attestatio
    -- unit for the whole card and says so.
 century_words(century, document_language, language, license_class, source_id,
               documents, passages, words)   -- index (language, century)
-   -- Migration 070, written by Store::CenturyWords: the words of the
+   -- Migration 072, written by Store::CenturyWords: the words of the
    -- dated library per century, the denominator of `vocab --by-century`'s
    -- rate per million (and nabu_concord's by_century). A word is a token
    -- of the full-text index: the text column's count in the index's
