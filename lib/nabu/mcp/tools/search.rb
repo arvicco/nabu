@@ -1232,12 +1232,33 @@ module Nabu
       end
 
       # One line that makes "no matches" interpretable without a second call.
+      # It reads the precompiled per-source census (source_stats, composed
+      # as nabu_status composes it — milliseconds), never an aggregate over
+      # the passages: that GROUP BY took minutes on the full library and
+      # held the server. A catalog whose census is not built (no rows, or
+      # override counts not derived yet) answers a short line saying so.
       # Split note: also read by nabu_concord (tools/concord.rb); kept with its primary user.
       def coverage_hint(catalog)
-        languages = language_counts(catalog)
-        "corpus: #{catalog[:sources].count} sources, #{languages.values.sum} passages; " \
-          "languages: #{languages.keys.join(', ')} — the term may be absent, in an uncovered " \
+        unless coverage_census?(catalog)
+          return "no matches here — the corpus census is not built, so coverage is not listed (nabu_status " \
+                 "shows it once `nabu rebuild` or a sync derives it); the term may be absent, in an uncovered " \
+                 "language, or spelled differently"
+        end
+
+        census = stats_census(catalog)
+        languages = census.fetch(:languages).keys.compact.sort
+        "corpus: #{catalog[:sources].count} sources, #{census.dig(:totals, :passages)} passages; " \
+          "languages: #{languages.join(', ')} — the term may be absent, in an uncovered " \
           "language, or spelled differently; nabu_status shows full coverage"
+      end
+
+      # Is the census complete enough to compose without a live read: the
+      # stats rows present, and every row's override passage counts derived?
+      def coverage_census?(catalog)
+        return false unless Store::SourceStats.available?(catalog) && !catalog[Store::SourceStats::TABLE].empty?
+
+        stored = Store::SourceStats.override_passages(catalog)
+        !stored.nil? && stored.values.none?(&:nil?)
       end
 
       def sense_note(result, hits)
