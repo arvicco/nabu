@@ -25,6 +25,48 @@ class LocalCheckTest < Minitest::Test
     refute report.any_loud?
   end
 
+  # A source whose first read is running, or asked and waiting on the
+  # answer, is not "never synced": the note says which (the run cards and
+  # the run requests, through LocalCheck.first_read).
+  def test_a_first_read_running_or_asked_says_so_instead_of_never_synced
+    slugs = %w[reading asked yes quiet]
+    slugs.each { |slug| seed_source(slug: slug, wired: true) }
+    states = { "reading" => :running, "asked" => :asked, "yes" => :answered }
+    report = check(registry_of(*slugs.map { |slug| [slug, { wired: true }] }),
+                   first_read: ->(slug) { states[slug] })
+    messages = report.sources.to_h { |source| [source.slug, source.findings.map(&:message)] }
+
+    assert_equal ["first read running (no run history yet)"], messages["reading"]
+    assert_equal ["first read asked (no run history yet)"], messages["asked"]
+    assert_equal ["first read approved, not started (no run history yet)"], messages["yes"]
+    assert_equal ["never synced (no run history)"], messages["quiet"]
+    assert(report.sources.all? { |source| source.findings.first.kind == :never_synced })
+    refute report.any_loud?
+  end
+
+  RunCard = Struct.new(:kind, :scope, :live, keyword_init: true) do
+    def live? = live
+  end
+  RequestCard = Struct.new(:kind, :scope, :state, keyword_init: true)
+
+  def test_first_read_reads_live_run_cards_then_open_requests
+    cards = [RunCard.new(kind: "crawl", scope: "reading", live: true),
+             RunCard.new(kind: "crawl", scope: "died", live: false)]
+    requests = [RequestCard.new(kind: "crawl", scope: "asked", state: "asked"),
+                RequestCard.new(kind: "load", scope: "yes", state: "answered"),
+                RequestCard.new(kind: "load", scope: "reading", state: "running"),
+                RequestCard.new(kind: "crawl", scope: "refused", state: "ended"),
+                RequestCard.new(kind: "embed", scope: "vectors", state: "asked")]
+    first_read = Nabu::Health::LocalCheck.first_read(run_cards: cards, requests: requests)
+
+    assert_equal :running, first_read.call("reading")
+    assert_equal :asked, first_read.call("asked")
+    assert_equal :answered, first_read.call("yes")
+    assert_nil first_read.call("died")
+    assert_nil first_read.call("refused")
+    assert_nil first_read.call("vectors")
+  end
+
   def test_healthy_source_has_no_findings
     source = seed_source(slug: "ok", wired: true)
     3.times { seed_run(source, added: 4, updated: 1, errored: 0, finished_at: @now - 86_400) }
@@ -358,14 +400,14 @@ class LocalCheckTest < Minitest::Test
 
   private
 
-  def check(registry, fulltext: nil, golden: [], ledger: @ledger)
+  def check(registry, fulltext: nil, golden: [], ledger: @ledger, first_read: nil)
     # Rows here are seeded DIRECTLY (bypassing the loader) — re-derive the
     # write-time census or the D42-a drift probe would loudly (and rightly)
     # flag every rig.
     Nabu::Store::SourceStats.derive!(@db, note: "test seed")
     Nabu::Health::LocalCheck.new(
       registry: registry, catalog: @db, fulltext: fulltext, ledger: ledger,
-      golden_queries: golden, now: @now
+      golden_queries: golden, now: @now, first_read: first_read
     ).run
   end
 
