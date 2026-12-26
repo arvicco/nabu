@@ -237,3 +237,76 @@ files:
       full teiHeader kept (matchPattern "(\w+).(\w+)" over an xpath binding
       $1 alone; citeStructure one level, section); the edition div reduced
       to the sigla section and sections 1-2.
+  - path: versions/latinLit/data/phi0914/__cts__.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0914/__cts__.xml
+    whole: true
+    trim: none (metadata file kept whole; copied from the local canonical snapshot 2026-12-26)
+  - path: versions/latinLit/data/phi0914/phi001/__cts__.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0914/phi001/__cts__.xml
+    whole: true
+    trim: none (metadata file kept whole; copied from the local canonical snapshot 2026-12-26)
+  - path: versions/latinLit/data/phi0914/phi001/phi0914.phi001.perseus-lat5.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0914/phi001/phi0914.phi001.perseus-lat5.xml
+    whole: false
+    trim: >-
+      Livy edition-coverage sample, cut from the local canonical snapshot
+      2026-12-26: teiHeader whole; books 31 and 43 kept, each to its first
+      two chapters and their first two sections; the rest removed.
+  - path: versions/latinLit/data/phi0914/phi001/phi0914.phi001.perseus-lat4.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0914/phi001/phi0914.phi001.perseus-lat4.xml
+    whole: false
+    trim: >-
+      Livy edition-coverage sample, cut from the local canonical snapshot
+      2026-12-26: teiHeader whole; books 1 and 43 kept, each to its first
+      two chapters and their first two sections; the rest removed.
+  - path: versions/latinLit/data/phi0914/phi001/phi0914.phi001.perseus-lat2.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0914/phi001/phi0914.phi001.perseus-lat2.xml
+    whole: false
+    trim: >-
+      Livy edition-coverage sample, cut from the local canonical snapshot
+      2026-12-26: teiHeader whole; books 1, 6 and 31 kept (with the part
+      divisions that hold them), each to its first two chapters and their
+      first two sections; indices, periochae and the rest removed.
+  - path: versions/greekLit/data/tlg0007/__cts__.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/__cts__.xml
+    whole: true
+    trim: none (metadata file kept whole; copied from the local canonical snapshot 2026-12-26)
+  - path: versions/greekLit/data/tlg0007/tlg067/__cts__.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg067/__cts__.xml
+    whole: true
+    trim: none (metadata file kept whole; copied from the local canonical snapshot 2026-12-26)
+  - path: versions/greekLit/data/tlg0007/tlg067/tlg0007.tlg067.perseus-eng4.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg067/tlg0007.tlg067.perseus-eng4.xml
+    whole: false
+    trim: >-
+      Plutarch edition-coverage sample, cut from the local canonical snapshot
+      2026-12-26: teiHeader whole; sections 1 and 2 kept; the rest removed.
+  - path: versions/greekLit/data/tlg0007/tlg067/tlg0007.tlg067.perseus-eng3.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg067/tlg0007.tlg067.perseus-eng3.xml
+    whole: false
+    trim: >-
+      Plutarch edition-coverage sample, cut from the local canonical snapshot
+      2026-12-26: teiHeader whole; sections intro, 1 and 2 kept; the rest
+      removed.
+  - path: versions/greekLit/data/tlg0557/__cts__.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/__cts__.xml
+    whole: true
+    trim: none (metadata file kept whole; copied from the local canonical snapshot 2026-12-26)
+  - path: versions/greekLit/data/tlg0557/tlg003a/__cts__.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/tlg003a/__cts__.xml
+    whole: true
+    trim: none (metadata file kept whole; copied from the local canonical snapshot 2026-12-26)
+  - path: versions/greekLit/data/tlg0557/tlg003a/tlg0557.tlg003a.perseus-eng4.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/tlg003a/tlg0557.tlg003a.perseus-eng4.xml
+    whole: false
+    trim: >-
+      Epictetus edition-coverage sample, cut from the local canonical snapshot
+      2026-12-26: teiHeader whole; section A kept to its first three
+      sentences; the rest removed.
+  - path: versions/greekLit/data/tlg0557/tlg003a/tlg0557.tlg003a.perseus-eng3.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/tlg003a/tlg0557.tlg003a.perseus-eng3.xml
+    whole: false
+    trim: >-
+      Epictetus edition-coverage sample, cut from the local canonical snapshot
+      2026-12-26: teiHeader whole; sentences preface, 1 and 2 kept; the rest
+      removed.

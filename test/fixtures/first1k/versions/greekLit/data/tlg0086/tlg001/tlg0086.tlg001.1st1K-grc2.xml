@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://epidoc.stoa.org/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+ <teiHeader xml:lang="eng">    
+  <fileDesc>
+   <titleStmt>
+    <title xml:lang="lat">Aristotelis Analytica Priora et Posteriora</title>
+    <author>Aristotle</author>
+    <editor>W.D. Ross</editor>
+    <funder>Harvard Library Arcadia Fund</funder>
+    <principal>Gregory Crane</principal>
+    <respStmt>
+     <persName xml:id="DDD">Digital Divide Data</persName>
+     <resp>Corrected and encoded the text</resp>
+    </respStmt>
+    <respStmt>
+     <persName>Gregory Crane</persName>
+     <resp>Editor-in-Chief, Perseus Digital Library</resp>
+    </respStmt>
+    <respStmt>
+     <persName>Matt Munson</persName>
+     <resp>Project Manager (University of Leipzig)</resp>
+    </respStmt>
+    <respStmt>
+     <persName>Annette Gessner</persName>
+     <resp>Project Assistant (University of Leipzig)</resp>
+    </respStmt>
+    <respStmt>
+     <persName>Thibault Clérice</persName>
+     <resp>Lead Developer (University of Leipzig)</resp>
+    </respStmt>
+    <respStmt>
+     <persName>Bruce Robertson</persName>
+     <resp>Technical Advisor</resp>
+    </respStmt>
+   </titleStmt>
+   <publicationStmt>
+    <authority>Harvard College Library</authority>
+    <idno type="filename">tlg0086.tlg001.1st1K-grc2.xml</idno>
+    <availability>
+     <licence target="https://creativecommons.org/licenses/by-sa/4.0/">Available under a Creative Commons Attribution-ShareAlike 4.0 International License</licence>
+    </availability>
+    <date>2016</date>
+    <publisher>Harvard College Library</publisher>
+    <pubPlace>United States</pubPlace>
+   </publicationStmt>
+   <sourceDesc>
+    <listBibl>
+     <biblStruct>
+      <monogr>
+       <title xml:lang="lat">Aristotelis Analytica Priora et Posteriora</title>
+       <editor>
+        <persName>
+         <name>W. D. Ross</name>
+        </persName>
+       </editor>
+       <author ref="urn:cts:greekLit:tlg0086">Aristotle</author>
+       <imprint>
+        <publisher xml:lang="lat">Oxonii</publisher>
+        <pubPlace xml:lang="lat">E Typographeo Clarendoniano</pubPlace>
+        <date>1964</date>
+       </imprint>
+      </monogr>
+      <ref target="http://digital.slub-dresden.de/werkansicht/dlf/108119/11/">SLUB</ref>
+     </biblStruct>
+    </listBibl>
+   </sourceDesc>
+  </fileDesc>
+  <encodingDesc>
+   <p>Text encoded in accordance with the latest EpiDoc standards (January 2014)</p>
+     <refsDecl n="CTS">
+    <cRefPattern matchPattern="(.+).(.+).(.+)" n="chapter" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2']/tei:div[@n='$3'])"/>
+    <cRefPattern matchPattern="(.+).(.+)" n="part" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2'])"/>
+    <cRefPattern matchPattern="(.+)" n="book" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])"/>
+   </refsDecl>
+  </encodingDesc>
+  <profileDesc>
+   <langUsage>
+    <language ident="grc">Greek</language>
+    <language ident="lat">Latin</language>
+   </langUsage>
+  </profileDesc>
+  <revisionDesc>
+   <change/>
+  </revisionDesc>
+ </teiHeader>
+ <text>
+  <body>
+   <div type="edition" xml:lang="grc" n="urn:cts:greekLit:tlg0086.tlg001.1st1K-grc2">
+<div type="textpart" subtype="book" n="1">
+<div type="textpart" subtype="part" n="1">
+ <div type="textpart" subtype="chapter" n="1">
+<pb n="3"/>
+<head>ΑΝΑΛΥΤΙΚΩΝ ΠΡΟΤΕΡΩΝ Α.</head>
+<p>Πρῶτον εἰπεῖν περὶ τί καὶ τίνος ἐστὶν ἡ σκέψις, ὅτι περὶ <note type="marginal">24a</note>
+ἀπόδειξιν καὶ ἐπιστήμης ἀποδεικτικῆς· εἶτα διορίσαι τί
+ἐστι πρότασις καὶ τί ὅρος καὶ τί συλλογισμός, καὶ ποῖος
+τέλειος καὶ ποῖος ἀτελής, μετὰ δὲ ταῦτα τί τὸ ἐν ὅλῳ εἶναι
+ἢ μὴ εἶναι τόδε τῷδε, καὶ τί λέγομεν τὸ κατὰ παντὸς
+ἢ μηδενὸς κατηγορεῖσθαι.</p> <lb n="15"/>
+<p>Πρότασις μὲν οὖν ἐστὶ λόγος καταφατικὸς ἢ ἀποφατικός
+τινος κατά τινος· οὗτος δὲ ἢ καθόλου ἢ ἐν μέρει ἢ ἀδιόριστος.
+λέγω δὲ καθόλου μὲν τὸ παντὶ ἢ μηδενὶ ὑπάρχειν, ἐν μέρει
+δὲ τὸ τινὶ ἢ μὴ τινὶ ἢ μὴ παντὶ ὑπάρχειν, ἀδιόριστον δὲ τὸ
+ὑπάρχειν ἢ μὴ ὑπάρχειν ἄνευ τοῦ καθόλου ἢ κατὰ μέρος, οἷον <lb n="20"/>
+τὸ τῶν ἐναντίων εἶναι τὴν αὐτὴν ἐπιστήμην ἢ τὸ τὴν ἡδονὴν μὴ εἶναι
+ἀγαθόν. διαφέρει δὲ ἡ ἀποδεικτικὴ πρότασις τῆς διαλεκτικῆς,
+ὅτι ἡ μὲν ἀποδεικτικὴ λῆψις θατέρου μορίου τῆς ἀντιφάσεώς
+ἐστιν (οὐ γὰρ ἐρωτᾷ ἀλλὰ λαμβάνει ὁ ἀποδεικνύων), ἡ δὲ
+διαλεκτικὴ ἐρώτησις ἀντιφάσεώς ἐστιν. οὐδὲν δὲ διοίσει πρὸς τὸ <lb n="25"/>
+γενέσθαι τὸν ἑκατέρου συλλογισμόν· καὶ γὰρ ὁ ἀποδεικνύων
+καὶ ὁ ἐρωτῶν συλλογίζεται λαβών τι κατά τινος· ὑπάρχειν
+ἢ μὴ ὑπάρχειν. ὥστε ἔσται συλλογιστικὴ μὲν πρότασις ἁπλῶς
+κατάφασις ἢ ἀπόφασίς τινος κατά τινος τὸν εἰρημένον τρόπον,
+ἀποδεικτικὴ δέ, ἐὰν ἀληθὴς ᾖ καὶ διὰ τῶν ἐξ ἀρχῆς <lb n="30"/>
+ὑποθέσεων εἰλημμένη, διαλεκτικὴ δὲ πυνθανομένῳ μὲν ἐρώτησις <note type="marginal">24b</note>
+ἀντιφάσεως, συλλογιζομένῳ δὲ λῆψις τοῦ φαινομένου
+καὶ ἐνδόξου, καθάπερ ἐν τοῖς Τοπικοῖς εἴρηται. τί μὲν οὖν ἐστὶ
+πρότασις, καὶ τί διαφέρει συλλογιστικὴ καὶ ἀποδεικτικὴ καὶ
+διαλεκτική, διʼ ἀκριβείας μὲν ἐν τοῖς ἑπομένοις ῥηθήσεται,
+πρὸς δὲ τὴν παροῦσαν χρείαν ἱκανῶς ἡμῖν διωρίσθω τὰ νῦν.</p> <lb n="15"/>
+<p>Ὅρον δὲ καλῶ εἰς ὃν διαλύεται ἡ πρότασις, οἷον τό τε κατηγορούμενον
+καὶ τὸ καθʼ οὗ κατηγορεῖται, προστιθεμένου ἢ <del>διαιρουμένου</del>
+τοῦ εἶναι ἢ μὴ εἶναι. συλλογισμὸς δέ ἐστι λόγος ἐν
+ᾧ τεθέντων τινῶν ἕτερόν τι τῶν κειμένων ἐξ ἀνάγκης συμβαίνει
+
+<pb n="4"/>
+<lb n="20"/>τῷ ταῦτα εἶναι. λέγω δὲ τῷ ταῦτα εἶναι τὸ διὰ ταῦτα
+συμβαίνειν, τὸ δὲ διὰ ταῦτα συμβαίνειν τὸ μηδενὸς ἔξωθεν
+ὅρου προσδεῖν πρὸς τὸ γενέσθαι τὸ ἀναγκαῖον. τέλειον μὲν οὖν
+καλῶ συλλογισμὸν τὸν μηδενὸς ἄλλου προσδεόμενον παρά τὰ
+εἰλημμένα πρὸς τὸ φανῆναι τὸ ἀναγκαῖον, ἀτελῆ δὲ τὸν προσδεόμενον
+<lb n="25"/>ἢ ἑνὸς ἢ πλειόνων, ἃ ἔστι μὲν ἀναγκαῖα διὰ τῶν
+ὑποκειμένων ὅρων, οὐ μὴν εἴληπται διὰ προτάσεων. τὸ δὲ ἐν
+ὅλῳ εἶναι ἕτερον ἑτέρῳ καὶ τὸ κατὰ παντός κατηγορεῖσθαι
+θατέρου θάτερον ταὐτόν ἐστιν. λέγομεν δὲ τὸ κατὰ παντὸς
+κατηγορεῖσθαι ὅταν μηδὲν ᾖ λαβεῖν <del>τοῦ ὑποκειμένου</del>
+<lb n="30"/> καθʼ οὗ θάτερον οὐ λεχθήσεται· καὶ τὸ κατὰ μηδενὸς ὡσαύτως.</p>
+<note type="marginal">25a</note> </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+
+
+
+
+
+
+ 
+</div>
+
+</div>
+
+</div>
+</body>
+</text>
+</TEI>

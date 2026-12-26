@@ -150,8 +150,9 @@ module Nabu
       end
 
       # Walk <workdir>/data/<tg>/<work>/ for original-language editions,
-      # yielding one Nabu::DocumentRef per work (highest edition version when
-      # several exist). Deterministically sorted by urn. Returns an Enumerator
+      # yielding a Nabu::DocumentRef per work and language — the highest
+      # edition version, plus any lower one holding books it lacks
+      # (#kept_editions). Deterministically sorted by urn. Returns an Enumerator
       # when called without a block (the adapter contract's lazy shape).
       def discover(workdir, &block)
         return enum_for(:discover, workdir) unless block
@@ -365,28 +366,147 @@ module Nabu
       private_constant :Candidate
 
       def edition_refs(workdir)
-        best_editions(workdir).map do |candidate|
-          urn = "urn:cts:#{@namespace}:#{candidate.textgroup}.#{candidate.work}.#{candidate.edition}"
-          work_dir = File.dirname(candidate.path)
-          Nabu::DocumentRef.new(
-            source_id: manifest.id,
-            id: urn,
-            path: candidate.path,
-            metadata: {
-              "title" => resolve_title(work_dir, fallback: urn.split(":").last),
-              "language" => candidate.language
-            }
-          )
-        end.sort_by(&:id)
+        best_editions(workdir).map { |candidate| candidate_ref(candidate) }.sort_by(&:id)
       end
 
-      # All accepted editions, reduced to the highest version per work AND
-      # language — the eng pick never competes with the original's (a work
-      # keeps its grc2 even when eng4 > 2, and vice versa).
+      def candidate_ref(candidate)
+        urn = "urn:cts:#{@namespace}:#{candidate.textgroup}.#{candidate.work}.#{candidate.edition}"
+        Nabu::DocumentRef.new(
+          source_id: manifest.id,
+          id: urn,
+          path: candidate.path,
+          metadata: {
+            "title" => resolve_title(File.dirname(candidate.path), fallback: urn.split(":").last),
+            "language" => candidate.language
+          }
+        )
+      end
+
+      # All accepted editions, grouped per work AND language — the eng pick
+      # never competes with the original's (a work keeps its grc2 even when
+      # eng4 > 2, and vice versa) — each group reduced by #kept_editions.
       def best_editions(workdir)
         candidates(workdir)
           .group_by { |candidate| [candidate.textgroup, candidate.work, candidate.language] }
-          .map { |_work, group| group.max_by { |candidate| version_key(candidate.version) } }
+          .flat_map { |_work, group| kept_editions(group) }
+      end
+
+      # == Which editions of one work and language load (the coverage rule)
+      #
+      # The highest version always loads: its urn is the work's standing
+      # one. A lower version loads beside it when it holds text no loaded
+      # edition holds — upstream sometimes splits a work's books across
+      # editions (Livy, merged into one work in 2026: lat5 holds books
+      # 31-45, lat2 books 1-45, lat3 and lat4 books 1-30 in part).
+      # Coverage is read on the parsed passages, at the top citation level
+      # (the book): an edition adds the top-level units no loaded edition
+      # carries. Among the lower editions the one adding most units (then
+      # most passages, then the higher version) is weighed first, so one
+      # edition holding the missing books loads rather than several
+      # partial ones. A lower edition loads only when
+      #   - it parses (an edition that quarantines covers nothing, so a
+      #     work whose highest version is unreadable still loads a lower
+      #     one that reads),
+      #   - it cites by as many levels as the loaded editions (labels of
+      #     another scheme do not compare), and
+      #   - at least half its passages lie in the units it adds — a whole
+      #     edition reloaded for one preface or a few variant line labels
+      #     would only answer twice for the text already held — and
+      #   - at least half the text of those units is not already held:
+      #     the same text under other labels (Bekker's Analytics cited
+      #     priora/posteriora beside Ross's 1/2; Galen's chapters beside
+      #     the same edition by paragraph) is a relabelling, not new text.
+      #     Compared on the search form's runs of four words.
+      # Census over the held perseus-latin, perseus-greek and
+      # first1k-greek trees, 2026-12-26: 8 works gain 12 editions.
+      def kept_editions(group)
+        # max_by, as before the rule: two slug families can share a version
+        # number (First1K's 1st1K-grc1 beside opp-grc1), and the standing
+        # pick must not change.
+        highest = group.max_by { |candidate| version_key(candidate.version) }
+        return [highest] if group.size == 1
+
+        held = HeldText.new([], nil, Set.new)
+        anchor = edition_coverage(highest)
+        held = held.adding(anchor) if anchor
+        pending = (group - [highest]).filter_map do |candidate|
+          (coverage = edition_coverage(candidate)) && [candidate, coverage]
+        end
+        kept = [highest]
+        while (pick = next_addition(pending, held))
+          kept << pick.first
+          held = held.adding(pick.last)
+          pending.delete(pick)
+        end
+        kept
+      end
+
+      # One edition's parsed coverage: top-level citation unit => the
+      # search-form texts of its passages, and the citation depth. nil when
+      # the edition does not parse.
+      Coverage = Data.define(:units, :depth) do
+        def passages = units.values.sum(&:size)
+      end
+
+      # What the loaded editions of a work hold: their top-level units,
+      # their citation depth, and their text as runs of four words.
+      HeldText = Data.define(:units, :depth, :runs) do
+        def adding(coverage)
+          HeldText.new(units | coverage.units.keys, depth || coverage.depth,
+                       runs | WordRuns.of(coverage.units.values.flatten))
+        end
+      end
+
+      # The set of four-word runs (a shorter text whole) of +texts+.
+      module WordRuns
+        def self.of(texts)
+          texts.each_with_object(Set.new) do |text, runs|
+            words = text.split
+            next runs << words.join(" ") if words.size < 4
+
+            words.each_cons(4) { |run| runs << run.join(" ") }
+          end
+        end
+      end
+      private_constant :Coverage, :HeldText, :WordRuns
+
+      def edition_coverage(candidate)
+        ref = candidate_ref(candidate)
+        units = Hash.new { |hash, unit| hash[unit] = [] }
+        depth = 0
+        parse(ref).passages.each do |passage|
+          citation = passage.urn.delete_prefix("#{ref.id}:")
+          units[citation.split(".", 2).first] << passage.text_normalized.to_s
+          depth = [depth, citation.count(".") + 1].max
+        end
+        Coverage.new(units: units.to_h, depth: depth)
+      rescue Nabu::ParseError
+        nil
+      end
+
+      # The pending [candidate, coverage] that adds most, or nil when none
+      # passes the rule (#kept_editions).
+      def next_addition(pending, held)
+        additions = pending.filter_map do |entry|
+          score = addition_score(entry.last, held)
+          score && [entry, [*score, version_key(entry.first.version)]]
+        end
+        additions.max_by(&:last)&.first
+      end
+
+      # [units added, passages added] when +coverage+ adds text to +held+
+      # by the rule, else nil.
+      def addition_score(coverage, held)
+        fresh = coverage.units.keys - held.units
+        return nil if fresh.empty? || (held.depth && coverage.depth != held.depth)
+
+        texts = coverage.units.values_at(*fresh).flatten
+        return nil if texts.size * 2 < coverage.passages
+
+        runs = WordRuns.of(texts)
+        return nil if runs.count { |run| !held.runs.include?(run) } * 2 < runs.size
+
+        [fresh.size, texts.size]
       end
 
       # Filename shape: <tg>.<work>.<edition-slug>.xml — slugs never contain

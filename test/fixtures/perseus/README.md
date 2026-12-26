@@ -120,3 +120,27 @@ discover is untouched:
   `…/tei:div/tei:div[@n='$1']`; the header's citeStructure agrees with
   the xpath (one level, section). The sigla div (`n="sigla"`) and
   sections 1-2 kept.
+## Edition-coverage samples (`versions/`)
+
+Trimmed real files for the rule that decides which editions of one work
+and language load (`Perseus#kept_editions`), under `versions/` so the main
+discovers are untouched. Cut 2026-12-26 from the local canonical snapshots
+(`canonical/perseus-latin/`, `canonical/perseus-greek/`): teiHeader kept
+whole, `__cts__.xml` kept whole, the body reduced to the named top-level
+units, each to its first two chapters and their first two sections (a DOM
+cut: removed divs only, nothing rewritten).
+
+- `versions/latinLit/data/phi0914/phi001/` — Livy, Ab urbe condita, the
+  work upstream merged from its per-book folders. `perseus-lat5`
+  (Weissenborn–Müller, Berlin; upstream books 31–45) kept books 31 and 43;
+  `perseus-lat4` (Loeb; upstream books 1–5, 8–10, 21–30, 43–45) books 1
+  and 43; `perseus-lat2` (Weissenborn–Müller, Teubner; upstream books
+  1–45, periochae and fragments, of which the parser reads books 1–10 and
+  21–45) books 1, 6 and 31. `perseus-lat3` (OCT, books 1–10 and 21–30)
+  is left out: it adds nothing lat2 does not.
+- `versions/greekLit/data/tlg0007/tlg067/` — Plutarch, Moralia: `perseus-eng4`
+  sections 1–2; `perseus-eng3` the same plus its one "intro" section (the
+  only label eng3 holds beyond eng4).
+- `versions/greekLit/data/tlg0557/tlg003a/` — Epictetus, Enchiridion:
+  `perseus-eng4` cites section.sentence (section A, sentences 1–3);
+  `perseus-eng3` cites sentence alone (preface, 1, 2).
