@@ -877,6 +877,10 @@ sources:
       #                         Arabic 232,692 · Ancient Greek 69,005 · Korean 59,024 …); the keys let a word
       #                         typed in Latin letters reach the headword in its script (matar → ματαρ)
       romanization: { facet: romanization, keys: romanization }
+  tamilex-lexicon:            # census 2026-12-26 over the live shelf (3,250 entries)
+    entry_fields:
+      dedr: dedr              # the Dravidian Etymological Dictionary number(s) the lemma id names
+      #                         (āl[DEDR382] → 382; DEDR3887/4207 → both): 2,127 entries
   edrdg:                  # JMdict sense labels, deduped per entry (JMdict_e 2026-07-19 build)
     entry_fields:
       field: domain           # <field> 34,235 tags as the DTD expands them: computing 10,750 ·

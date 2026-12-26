@@ -108,6 +108,8 @@ module Query
       assert_equal "muṟam", results.first.headword
       assert_equal "matched by the ISO 15919 transliteration of முறம்: muṟam", results.first.matched
       assert_equal "kāṉal", define("கானல்").first.headword
+      dedr = results.first.facets.select { |facet| facet.facet == "dedr" }.map(&:value)
+      assert_equal ["5005"], dedr, "the lemma id's DEDR number rides the card (muṟam[DEDR5005])"
     end
 
     # The lexicon's search key drops the diacritics, so āl 'banyan' and al

@@ -117,6 +117,13 @@ class FacetMapTest < Minitest::Test
     end
   end
 
+  # The TAMILEX lemma id's Dravidian Etymological Dictionary number(s)
+  # (āl[DEDR382] → dedr 382) project onto the entry card.
+  def test_shipped_config_projects_the_tamilex_dedr_numbers
+    map = Nabu::FacetMap.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "facet_map.yml"))
+    assert_equal({ "dedr" => "dedr" }, map.entry_fields_for("tamilex-lexicon"))
+  end
+
   def test_blank_or_empty_entry_fields_are_config_errors
     assert_raises(Nabu::FacetMap::ConfigError) do
       build("sources" => { "edrdg" => { "entry_fields" => { "field" => "" } } })
