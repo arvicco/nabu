@@ -15,7 +15,8 @@ module Query
       @catalog = store_test_db
       @fulltext = Nabu::Store.connect_fulltext("sqlite::memory:")
       @latin = Nabu::Store::Source.create(slug: "perseus-latin", name: "Perseus Latin",
-                                          adapter_class: "TestAdapter", license_class: "attribution")
+                                          adapter_class: "Nabu::Adapters::PerseusLatin",
+                                          license_class: "attribution")
     end
 
     def teardown
@@ -119,6 +120,64 @@ module Query
 
       shown = Nabu::Query::Show.new(catalog: @catalog).run("#{CICERO}.perseus-lat1:1.1")
       assert_equal "quo usque tandem abutere", shown.text
+    end
+
+    # -- two live editions of one work (the reader's coverage rule) ---------
+
+    # Livy: lat2 loads for books 1-30, which lat5 lacks, but also holds 31-45.
+    # Where both hold a citation, the higher version answers; lat2 keeps
+    # the books only it holds.
+    def test_a_lower_live_edition_yields_the_citations_a_higher_one_holds
+      lat5 = document("#{LIVY}.phi001.perseus-lat5")
+      lat2 = document("#{LIVY}.phi001.perseus-lat2")
+      passage(lat5, "31.1.1", "in parte laboris ac periculi")
+      passage(lat2, "31.1.1", "in parte laboris ac periculi")
+      passage(lat2, "1.1.1", "laboris prima pars", sequence: 1)
+      rebuild!
+
+      assert_equal ["#{LIVY}.phi001.perseus-lat2:1.1.1", "#{LIVY}.phi001.perseus-lat5:31.1.1"],
+                   search_urns("laboris")
+      shown = Nabu::Query::Show.new(catalog: @catalog).run("#{LIVY}.phi001.perseus-lat2:31.1.1")
+      assert_equal "in parte laboris ac periculi", shown.text, "still readable by its address"
+    end
+
+    # Versions compare as numbers, then a letter (grc10 above grc9, 1st1K-grc2a
+    # above grc2), across slug families.
+    def test_versions_compare_by_number_then_letter
+      anthology = "urn:cts:greekLit:tlg7000.tlg001"
+      greek = Nabu::Store::Source.create(slug: "first1k-greek", name: "First1KGreek",
+                                         adapter_class: "Nabu::Adapters::First1kGreek", license_class: "attribution")
+      passage(document("#{anthology}.perseus-grc10", language: "grc", source: greek), "1.1", "ἀνθολογία")
+      passage(document("#{anthology}.perseus-grc9", language: "grc", source: greek), "1.1", "ἀνθολογία")
+      passage(document("urn:cts:greekLit:tlg0086.tlg003.1st1K-grc2a", language: "grc", source: greek), "1", "πολιτεία")
+      passage(document("urn:cts:greekLit:tlg0086.tlg003.opp-grc2", language: "grc", source: greek), "1", "πολιτεία")
+      rebuild!
+
+      assert_equal ["#{anthology}.perseus-grc10:1.1"], search_urns("ἀνθολογία")
+      assert_equal ["urn:cts:greekLit:tlg0086.tlg003.1st1K-grc2a:1"], search_urns("πολιτεία")
+    end
+
+    # Witnesses of one charter in formulae-open (lat001, lat002) are not
+    # editions one supersedes: a source outside the coverage rule keeps both.
+    def test_a_source_outside_the_coverage_rule_keeps_every_edition
+      formulae = Nabu::Store::Source.create(slug: "formulae-open", name: "Formulae", license_class: "open",
+                                            adapter_class: "Nabu::Adapters::FormulaeOpen")
+      charter = "urn:cts:formulae:freising.bitterauf0883"
+      passage(document("#{charter}.lat001", source: formulae), "1", "traditio villae")
+      passage(document("#{charter}.lat002", source: formulae), "1", "traditio villae")
+      rebuild!
+
+      assert_equal ["#{charter}.lat001:1", "#{charter}.lat002:1"], search_urns("villae")
+    end
+
+    def test_a_higher_edition_in_another_language_or_work_hides_nothing
+      passage(document("#{CICERO}.perseus-lat1"), "1.1", "quo usque Catilina")
+      passage(document("#{CICERO}.perseus-eng2", language: "eng"), "1.1", "how long Catilina")
+      passage(document("urn:cts:latinLit:phi0474.phi0361.perseus-lat2"), "1.1", "quo usque Catilina")
+      rebuild!
+
+      assert_equal ["#{CICERO}.perseus-eng2:1.1", "#{CICERO}.perseus-lat1:1.1",
+                    "urn:cts:latinLit:phi0474.phi0361.perseus-lat2:1.1"], search_urns("catilina")
     end
   end
 end

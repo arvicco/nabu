@@ -164,6 +164,7 @@ module Nabu
                   .where(Sequel[:passages][:withdrawn] => false,
                          Sequel[:documents][:withdrawn] => false)
                   .exclude(succeeded_retired_passage)
+                  .exclude(superseded_live_passage)
         dataset = dataset.where(Sequel[:sources][:slug] => source) if source
         dataset = dataset.where(Sequel[:sources][:slug] => sources) if sources && !sources.empty?
         dataset = dataset.where(Sequel[:passages][:language] => Nabu::Query::LanguageAliases.variants(lang)) if lang
@@ -221,6 +222,79 @@ module Nabu
                              .where(same_work(retired[:urn], later[:urn], suffix))
         Sequel.&({ retired[:retired_upstream] => true }, Sequel.like(retired[:urn], "urn:cts:%"),
                  successors.select(1).exists)
+      end
+
+      # == A lower live edition yields to a higher one
+      #
+      # The Perseus reader family loads a lower edition beside the highest
+      # when it holds books the highest lacks (Perseus#kept_editions) —
+      # Livy's lat2 for books 1-30 beside lat5 — but such an edition may
+      # also hold the higher one's books. A CTS passage of a live edition
+      # leaves the visible set when a live, unretired edition of the same
+      # source, language and work with a higher version holds a passage at
+      # the same citation; it stays readable by its urn. Only the readers
+      # that apply that rule (EDITION_COVERAGE_ADAPTERS). Versions compare
+      # by the number of the slug's last token, then its letter (grc10
+      # above grc9, 1st1K-grc2a above opp-grc2); on an exact tie the later
+      # urn wins. The candidates are read by a range on the urn index (the
+      # work's own editions), the passage by its urn.
+      def superseded_live_passage
+        lower = Sequel[:documents]
+        higher = Sequel[:higher]
+        held = Sequel[:higher_passage]
+        work = edition_work(lower[:urn])
+        suffix = Sequel.function(:substr, Sequel[:passages][:urn], Sequel.function(:length, lower[:urn]) + 1)
+        editions = @catalog.from(Sequel[:documents].as(:higher))
+                           .join(Sequel[:passages].as(:higher_passage),
+                                 Sequel.function(:coalesce, held[:document_id], 0) => higher[:id])
+                           .where(higher[:urn] > Sequel.join([work, "."]))
+                           .where(higher[:urn] < Sequel.join([work, "/"]))
+                           .where(Sequel.function(:coalesce, higher[:source_id], 0) => lower[:source_id],
+                                  higher[:withdrawn] => false, higher[:retired_upstream] => false,
+                                  held[:withdrawn] => false,
+                                  Sequel.function(:coalesce, held[:language], "") => Sequel[:passages][:language])
+                           .where(held[:urn] => Sequel.join([higher[:urn], suffix]))
+                           .where(edition_work(higher[:urn]) => work)
+                           .where(version_above(higher[:urn], lower[:urn]))
+        Sequel.&({ Sequel[:sources][:adapter_class] => EDITION_COVERAGE_ADAPTERS },
+                 Sequel.like(lower[:urn], "urn:cts:%"), editions.select(1).exists)
+      end
+
+      # The readers that load a lower edition only for the books the
+      # highest lacks (Perseus#kept_editions). Other CTS sources load
+      # several editions of one work by their own rule — witnesses of one
+      # charter (formulae-open), PTA's and CSEL's editions — and keep them.
+      EDITION_COVERAGE_ADAPTERS = %w[
+        Nabu::Adapters::Perseus Nabu::Adapters::PerseusLatin Nabu::Adapters::First1kGreek
+        Nabu::Adapters::PerseusAnglit Nabu::Adapters::PerseusFarsilit
+      ].freeze
+      private_constant :EDITION_COVERAGE_ADAPTERS
+
+      # "urn:cts:ns:tg.work.edition" → "urn:cts:ns:tg.work".
+      def edition_work(urn)
+        Sequel.function(:rtrim, Sequel.function(:rtrim, urn, Sequel.function(:replace, urn, ".", "")), ".")
+      end
+
+      LETTERS = [*"a".."z", *"A".."Z"].join
+      private_constant :LETTERS
+
+      # [number, letter] of an edition urn's version: the slug's last
+      # "-" token without its language letters ("perseus-grc10" → 10, "";
+      # "1st1K-grc2a" → 2, "a").
+      def edition_version(urn)
+        token = Sequel.function(:substr, urn,
+                                Sequel.function(:length, Sequel.function(:rtrim, urn,
+                                                                         Sequel.function(:replace, urn, "-", ""))) + 1)
+        version = Sequel.function(:ltrim, token, LETTERS)
+        [Sequel.cast(version, Integer), Sequel.function(:ltrim, version, "0123456789")]
+      end
+
+      def version_above(urn, other)
+        number, letter = edition_version(urn)
+        other_number, other_letter = edition_version(other)
+        Sequel.|(number > other_number,
+                 Sequel.&({ number => other_number }, letter > other_letter),
+                 Sequel.&({ number => other_number }, { letter => other_letter }, urn > other))
       end
 
       # +old+ (an edition urn) belongs to the work of +urn+ (an edition
