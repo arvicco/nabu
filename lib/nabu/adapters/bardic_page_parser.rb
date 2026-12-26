@@ -158,6 +158,33 @@ module Nabu
       NAME_ONLY = /identified by Christian name only/i
       SAINT = /\ASaint\b/
 
+      # The poem's title. The catalogue heading is the first line
+      # standardized without accents and carries the catalogue's marks
+      # ("Togaibh eadrad is Eire $"; "$" is not explained on the about
+      # page — 1,552 headings carry it, 44 of them on pages with no text);
+      # the text block prints the first line in its edition's spelling
+      # ("Tógaibh eadrad is Éire"), and that is the title. It is taken
+      # when the text's first row is a first line: not wholly bracketed (a
+      # manuscript), and sharing a word with the heading (not an edition
+      # citation or a rubric, poems 2001, 1627). Otherwise the heading,
+      # its "$" marks dropped. The heading stays whole as first_line.
+      def self.title(heading, preamble)
+        # Two pages open the row with the poem's own number ("1387 Mo
+        # mhallacht ort").
+        printed = Array(preamble).first.to_s.sub(/\A\d+\s+/, "")
+        return printed if !printed.empty? && !printed.match?(WHOLE_BRACKET) &&
+                          title_words(printed).intersect?(title_words(heading))
+
+        heading.to_s.delete("$").gsub(/[[:space:]]+/, " ").strip
+      end
+
+      # The words' first three letters, folded: the heading's standard
+      # spelling and the edition's differ ("Aonta deisi" / "Aonta deise",
+      # "Bennacht … dhaingen" / "Beannacht … dhaingean").
+      def self.title_words(text)
+        text.unicode_normalize(:nfd).gsub(/\p{M}/, "").downcase.scan(/[a-z]{3,}/).to_set { |word| word[0, 3] }
+      end
+
       # [not_before, not_after] for a period code, or nil.
       def self.period_years(code)
         return nil unless PERIODS.key?(code.to_s)
@@ -209,7 +236,7 @@ module Nabu
         fields = fields(doc)
         text = text(doc, canonical_path)
         metadata = metadata(match, fields, text)
-        document = Nabu::Document.new(urn: urn, language: language, title: match[2],
+        document = Nabu::Document.new(urn: urn, language: language, title: self.class.title(match[2], text.preamble),
                                       canonical_path: canonical_path, metadata: metadata)
         add_passages(document, text.stanzas || [], language)
         document

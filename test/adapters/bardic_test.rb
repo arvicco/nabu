@@ -37,6 +37,7 @@ class BardicTest < Minitest::Test
   POEM489 = "urn:nabu:bardic:489"
   POEM902 = "urn:nabu:bardic:902"
   POEM1708 = "urn:nabu:bardic:1708"
+  POEM1833 = "urn:nabu:bardic:1833"
 
   def adapter(**) = ADAPTER.new(**)
   def conformance_adapter = ADAPTER.new
@@ -82,7 +83,7 @@ class BardicTest < Minitest::Test
 
   def test_discover_yields_every_held_poem_in_numeric_order
     require_fixtures!
-    assert_equal [POEM1, POEM20, POEM173, POEM252, POEM489, POEM776, POEM902, POEM1035, POEM1708],
+    assert_equal [POEM1, POEM20, POEM173, POEM252, POEM489, POEM776, POEM902, POEM1035, POEM1708, POEM1833],
                  adapter.discover(FIXTURES).map(&:id)
   end
 
@@ -139,7 +140,7 @@ class BardicTest < Minitest::Test
   def test_poem_1_stanzas_join_their_lines
     document = parse(POEM1)
     assert_equal "ghc", document.language
-    assert_equal "-ch tigerna/creite ar teach na togharma(aceph) $ POR xxxv", document.title
+    assert_equal "-ch thighearna / creite ar teach na togharma", document.title, "the first line as the text prints it"
     assert_equal 8, document.passages.size
     first = document.passages.first
     assert_equal "#{POEM1}:1", first.urn
@@ -279,6 +280,32 @@ class BardicTest < Minitest::Test
                  meta.fetch("text_note")
   end
 
+  # The catalogue heading is unaccented and marked ("Togaibh eadrad is
+  # Eire $"); the text prints the first line in its edition's spelling.
+  # That is the title; the heading stays as first_line, marks and all.
+  def test_the_title_is_the_first_line_as_the_text_prints_it
+    document = parse(POEM1833)
+    assert_equal "Tógaibh eadrad is Éire", document.title
+    assert_equal "Togaibh eadrad is Eire $", document.metadata.fetch("first_line")
+    assert_equal ["Tadhg Ó hUiginn"], document.metadata.fetch("poet")
+    assert_equal 54, document.passages.size
+  end
+
+  # A page with no text, or whose first row is no first line (an edition
+  # citation, a manuscript in brackets), keeps the catalogue heading
+  # without its "$" marks.
+  def test_without_a_printed_first_line_the_heading_loses_its_marks
+    assert_equal "Gairid la ag lucht an toighe", parse(POEM1035).title
+    assert_equal "Realta [an] chruinne Caitir Fhiona", PARSER.title("Realta [an] chruinne Caitir Fhiona $",
+                                                                    ["St. Catherine of Alexandria"])
+    assert_equal "Argain minic Cill mic Nenain", PARSER.title("Argain minic Cill mic Nenain $",
+                                                              ["[RIA 466 (C/iv/2), fol. 1b]"])
+    assert_equal "Mo mhallacht ort, a shaoghail", PARSER.title("Mo mhallacht ort, a shaoghail",
+                                                               ["1387 Mo mhallacht ort, a shaoghail"])
+    assert_equal "A-tám i gcás eidir dhá chomhairle", PARSER.title("Atam i gcas idir dha chomhairle $",
+                                                                   ["A-tám i gcás eidir dhá chomhairle"])
+  end
+
   def test_loose_text_that_is_no_pointer_still_quarantines
     html = fixture("poems", "1708.html").sub("See M. Hoyne,", "Gidh bé chluinfeas,")
     assert_raises(Nabu::ParseError) { PARSER.new.parse(html, urn: POEM1708, language: "ghc", canonical_path: "x") }
@@ -290,11 +317,11 @@ class BardicTest < Minitest::Test
     source = Nabu::Store::Source.create(slug: SLUG, name: "Bardic Poetry Database", adapter_class: ADAPTER.name,
                                         license_class: "research_private")
     first = Nabu::Store::Loader.new(db: db, source: source).load_from(adapter, workdir: FIXTURES)
-    assert_equal [9, 0], [first.added, first.errored]
+    assert_equal [10, 0], [first.added, first.errored]
     passages = db[:passages].count
-    assert_equal 8 + 2 + 39 + 1 + 79 + 3 + 1, passages
+    assert_equal 8 + 2 + 39 + 1 + 79 + 3 + 1 + 54, passages
     second = Nabu::Store::Loader.new(db: db, source: source).load_from(adapter, workdir: FIXTURES)
-    assert_equal 9, second.skipped
+    assert_equal 10, second.skipped
     assert_equal passages, db[:passages].count
   ensure
     db&.disconnect
