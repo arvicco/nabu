@@ -2648,6 +2648,35 @@ module Query
                    "a source list (an axis) mixing in Arabic-script shelves is not a Buckwalter scope"
     end
 
+    # -- the Polyglotta's Tibetan romanization -----------------------------------
+    # Some Tibetan columns of the Bibliotheca Polyglotta are romanized with
+    # ṅ ñ ś ź where Wylie writes ng ny sh zh (v1119-xct1:1, verbatim below);
+    # the index folds the marks away, so a Wylie query reaches them through
+    # the bare letters — when the search is confined to the source or to
+    # Tibetan.
+
+    def seed_polyglotta_tibetan
+      source = Nabu::Store::Source.create(slug: "polyglotta-tlb", name: "TLB", adapter_class: "TestAdapter",
+                                          license_class: "attribution")
+      doc = make_document(source: source, urn: "urn:nabu:polyglotta-tlb:v1119-xct1", language: "xct-Latn")
+      make_passage(doc, urn: "urn:nabu:polyglotta-tlb:v1119-xct1:1", sequence: 0, language: "xct-Latn",
+                        text: "las gaṅ źe na | sems pa’i las daṅ | bsams pa’i las te | las kyi mtshan ñid " \
+                              "mdor bsdus pa’o ||")
+      latin = make_document(source: @open, urn: "urn:d:lat", language: "lat")
+      make_passage(latin, urn: "urn:d:lat:1", text: "sine las gan ze na", sequence: 0, language: "lat")
+      rebuild!
+    end
+
+    def test_a_wylie_query_reaches_the_polyglotta_romanization_in_its_scope
+      seed_polyglotta_tibetan
+      urn = "urn:nabu:polyglotta-tlb:v1119-xct1:1"
+      assert_equal [urn], search("las gang zhe na", source: "polyglotta-tlb").map(&:urn)
+      assert_equal [urn], search("mtshan nyid", source: "polyglotta-tlb").map(&:urn), "tsh stays tsh"
+      assert_equal [urn], search("gang zhe", lang: "xct-Latn").map(&:urn)
+      assert_empty search("shine"), "never unscoped: English sh is not ś"
+      refute_includes search("las gang zhe na").map(&:urn), "urn:d:lat:1"
+    end
+
     # -- filtered pages never answer a false "no matches" --------------------
     # The live failure: `search Venus --place Pompeii --from 1 --to 79`
     # printed "no matches" while --scan found the inscriptions at once —

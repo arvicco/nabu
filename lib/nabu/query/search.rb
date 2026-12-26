@@ -9,6 +9,7 @@ require_relative "../tibetan_words"
 require_relative "../adapters/buckwalter"
 require_relative "catalog_join"
 require_relative "colonial_spelling"
+require_relative "tibetan_romanization"
 require_relative "lect_filter"
 require_relative "stored_snippet"
 require_relative "term_frequency"
@@ -776,6 +777,7 @@ module Nabu
       def query_variants(query, lang:, source:, sources:)
         variants = Nabu::Normalize.query_forms(query.to_s, language: lang)
         variants = colonial_variants(variants, query, lang: lang, source: source, sources: sources)
+        variants = wylie_variants(variants, query, lang: lang, source: source, sources: sources)
         return variants unless buckwalter_scope?(lang, source, sources)
 
         reading = Nabu::Normalize.search_form(Nabu::Adapters::Buckwalter.to_arabic(query.to_s),
@@ -806,6 +808,15 @@ module Nabu
         variants |= ColonialSpelling.quechua_forms(query, frequencies: frequencies) if
           ColonialSpelling.quechua_scope?(**scope)
         variants
+      end
+
+      # A Wylie query read as the Polyglotta's older Tibetan romanization
+      # (Query::TibetanRomanization), appended ONLY in its scope.
+      def wylie_variants(variants, query, lang:, source:, sources:)
+        return variants unless TibetanRomanization.scope?(lang: lang, source: source, sources: sources)
+
+        reading = TibetanRomanization.reading(query)
+        reading ? variants | Nabu::Normalize.query_forms(reading, language: lang) : variants
       end
 
       def buckwalter_scope?(lang, source, sources)
