@@ -1,4 +1,4 @@
-zkt-wikisource:   # 02-sources row 902
+zkt-wikisource:   # 02-sources row 787
   adapter: Nabu::Adapters::ZktWikisource
   adopted: "2026-12-26"
   axes: [mongolic]

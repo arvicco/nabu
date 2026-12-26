@@ -1,4 +1,4 @@
-omoro-soshi:   # 02-sources row 903
+omoro-soshi:   # 02-sources row 788
   adapter: Nabu::Adapters::OmoroSoshi
   adopted: "2026-12-26"
   axes: [japonic]

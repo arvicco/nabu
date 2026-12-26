@@ -1,4 +1,4 @@
-wiktionary-alg-pro:   # 02-sources row 907
+wiktionary-alg-pro:   # 02-sources row 764
   adapter: Nabu::Adapters::WiktionaryAlgPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

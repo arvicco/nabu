@@ -1,4 +1,4 @@
-wiktionary-ber-pro:   # 02-sources row 916
+wiktionary-ber-pro:   # 02-sources row 773
   adapter: Nabu::Adapters::WiktionaryBerPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

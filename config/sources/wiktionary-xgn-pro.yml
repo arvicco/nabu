@@ -1,4 +1,4 @@
-wiktionary-xgn-pro:   # 02-sources row 927
+wiktionary-xgn-pro:   # 02-sources row 784
   adapter: Nabu::Adapters::WiktionaryXgnPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

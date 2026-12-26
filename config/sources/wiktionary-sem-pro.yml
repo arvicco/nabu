@@ -1,4 +1,4 @@
-wiktionary-sem-pro:   # 02-sources row 910
+wiktionary-sem-pro:   # 02-sources row 767
   adapter: Nabu::Adapters::WiktionarySemPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

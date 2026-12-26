@@ -1,4 +1,4 @@
-wiktionary-ryu:   # 02-sources row 901
+wiktionary-ryu:   # 02-sources row 786
   adapter: Nabu::Adapters::WiktionaryRyu
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

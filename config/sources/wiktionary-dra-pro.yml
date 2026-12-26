@@ -1,4 +1,4 @@
-wiktionary-dra-pro:   # 02-sources row 902
+wiktionary-dra-pro:   # 02-sources row 759
   adapter: Nabu::Adapters::WiktionaryDraPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

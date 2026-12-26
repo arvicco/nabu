@@ -1,4 +1,4 @@
-wiktionary-gmq-pro:   # 02-sources row 901
+wiktionary-gmq-pro:   # 02-sources row 758
   adapter: Nabu::Adapters::WiktionaryGmqPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

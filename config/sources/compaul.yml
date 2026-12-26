@@ -1,4 +1,4 @@
-compaul:   # 02-sources row 901
+compaul:   # 02-sources row 793
   adapter: Nabu::Adapters::Compaul
   adopted: "2026-12-26"
   axes: [biblical]

@@ -1,4 +1,4 @@
-wiktionary-ath-pro:   # 02-sources row 908
+wiktionary-ath-pro:   # 02-sources row 765
   adapter: Nabu::Adapters::WiktionaryAthPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

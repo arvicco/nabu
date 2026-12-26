@@ -71,7 +71,7 @@ module Adapters
       registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
       entry = registry["arukh"]
       assert_equal Nabu::Adapters::Arukh, entry.adapter_class
-      refute entry.wired, "wired flips after the verified first sync"
+      assert entry.wired, "wired after the verified first sync of 2026-12-26"
     end
   end
 end

@@ -1,4 +1,4 @@
-wiktionary-poz-oce-pro:   # 02-sources row 911
+wiktionary-poz-oce-pro:   # 02-sources row 768
   adapter: Nabu::Adapters::WiktionaryPozOcePro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

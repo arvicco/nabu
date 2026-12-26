@@ -1,4 +1,4 @@
-wiktionary-nai-mus-pro:   # 02-sources row 921
+wiktionary-nai-mus-pro:   # 02-sources row 778
   adapter: Nabu::Adapters::WiktionaryNaiMusPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

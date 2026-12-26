@@ -45,4 +45,5 @@ ebl:
   # verbatim as annotations, nothing enters the lemma index; the tier
   # below is the cdli-style defensive pin, not a lemma claim.
   sync_policy: manual   # versioned DOI is frozen; the refresh is the paced batches lane (a crawl)
+  index_policy: deferred   # the refresh rewrites a large slice (about half the held fragments were edited upstream): the index runs once, after the whole read
   lemma_tier: silver

@@ -1,4 +1,4 @@
-wiktionary-kca-pro:   # 02-sources row 928
+wiktionary-kca-pro:   # 02-sources row 785
   adapter: Nabu::Adapters::WiktionaryKcaPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

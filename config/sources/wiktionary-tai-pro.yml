@@ -1,4 +1,4 @@
-wiktionary-tai-pro:   # 02-sources row 924
+wiktionary-tai-pro:   # 02-sources row 781
   adapter: Nabu::Adapters::WiktionaryTaiPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

@@ -49,11 +49,11 @@ class CompaulTest < Minitest::Test
     %w[209 210 211 212].each { |record| assert_includes manifest.credit, "edata.bham.00000#{record}" }
   end
 
-  def test_registered_unwired_until_the_first_sync
+  def test_registered_and_wired_after_the_first_sync
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry.each_source.find { |source| source.slug == SLUG }
     refute_nil entry
-    refute entry.wired
+    assert entry.wired
   end
 
   # --- discover ----------------------------------------------------------------

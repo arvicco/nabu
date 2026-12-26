@@ -8104,12 +8104,13 @@ shelves:
     - syriac-htr-gt
     - hmml-reading-room
     - bl-syriac-manuscripts
+    - barhebraeus
     - ociana
-    documents: 472369
-    documents_display: '472,369'
-    passages: 3379893
-    passages_display: '3,379,893'
-    size_display: 472,369 / 3,379,893
+    documents: 472968
+    documents_display: '472,968'
+    passages: 3396837
+    passages_display: '3,396,837'
+    size_display: 472,968 / 3,396,837
   ugarit:
     sources:
     - rsti
@@ -8190,11 +8191,12 @@ shelves:
     - makhzan
     - ottoman-ocr
     - belgu
-    documents: 722
-    documents_display: '722'
-    passages: 36178
-    passages_display: '36,178'
-    size_display: 722 / 36,178
+    - zkt-wikisource
+    documents: 730
+    documents_display: '730'
+    passages: 36327
+    passages_display: '36,327'
+    size_display: 730 / 36,327
   egyptian:
     sources:
     - aes
@@ -8257,11 +8259,13 @@ shelves:
     - ocp
     - rp-byzantine
     - tischendorf
-    documents: 1315
-    documents_display: '1,315'
-    passages: 343031
-    passages_display: '343,031'
-    size_display: 1,315 / 343,031
+    - compaul
+    - igntp-coptic
+    documents: 1629
+    documents_display: '1,629'
+    passages: 377811
+    passages_display: '377,811'
+    size_display: 1,629 / 377,811
   old-english:
     sources:
     - aspr
@@ -8431,11 +8435,12 @@ shelves:
     - engishiki
     - ninjal-textdb
     - oncoj
-    documents: 102538
-    documents_display: '102,538'
-    passages: 7378747
-    passages_display: '7,378,747'
-    size_display: 102,538 / 7,378,747
+    - omoro-soshi
+    documents: 102560
+    documents_display: '102,560'
+    passages: 7380373
+    passages_display: '7,380,373'
+    size_display: 102,560 / 7,380,373
   southeast-asia:
     sources:
     - my-wikisource

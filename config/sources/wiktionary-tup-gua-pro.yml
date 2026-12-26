@@ -1,4 +1,4 @@
-wiktionary-tup-gua-pro:   # 02-sources row 922
+wiktionary-tup-gua-pro:   # 02-sources row 779
   adapter: Nabu::Adapters::WiktionaryTupGuaPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

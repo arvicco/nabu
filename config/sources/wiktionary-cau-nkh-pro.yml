@@ -1,4 +1,4 @@
-wiktionary-cau-nkh-pro:   # 02-sources row 904
+wiktionary-cau-nkh-pro:   # 02-sources row 761
   adapter: Nabu::Adapters::WiktionaryCauNkhPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

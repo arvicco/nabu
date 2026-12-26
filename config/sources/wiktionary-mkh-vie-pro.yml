@@ -1,4 +1,4 @@
-wiktionary-mkh-vie-pro:   # 02-sources row 925
+wiktionary-mkh-vie-pro:   # 02-sources row 782
   adapter: Nabu::Adapters::WiktionaryMkhViePro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

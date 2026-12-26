@@ -1,4 +1,4 @@
-wiktionary-ccs-gzn-pro:   # 02-sources row 918
+wiktionary-ccs-gzn-pro:   # 02-sources row 775
   adapter: Nabu::Adapters::WiktionaryCcsGznPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

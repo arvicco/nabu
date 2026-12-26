@@ -1,4 +1,4 @@
-wiktionary-sit-nas-pro:   # 02-sources row 903
+wiktionary-sit-nas-pro:   # 02-sources row 760
   adapter: Nabu::Adapters::WiktionarySitNasPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

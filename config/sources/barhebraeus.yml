@@ -1,4 +1,4 @@
-barhebraeus:   # 02-sources row 905
+barhebraeus:   # 02-sources row 790
   adapter: Nabu::Adapters::Barhebraeus
   adopted: "2026-12-26"
   axes: [syriac]

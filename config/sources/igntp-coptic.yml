@@ -1,4 +1,4 @@
-igntp-coptic:   # 02-sources row 902
+igntp-coptic:   # 02-sources row 794
   adapter: Nabu::Adapters::IgntpCoptic
   adopted: "2026-12-26"
   axes: [biblical]

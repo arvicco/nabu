@@ -1,4 +1,4 @@
-wiktionary-sit-bdi-pro:   # 02-sources row 915
+wiktionary-sit-bdi-pro:   # 02-sources row 772
   adapter: Nabu::Adapters::WiktionarySitBdiPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

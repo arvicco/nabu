@@ -220,7 +220,7 @@ class SourceRegistryTest < Minitest::Test
   def test_shipped_registry_defers_only_the_paced_crawl_index_citizens
     registry = Nabu::SourceRegistry.load(File.expand_path("../config/sources", __dir__))
     deferred = registry.each_source.select(&:index_deferred?).map(&:slug).sort
-    assert_equal %w[bardic bokselskap corpus-thomisticum dicta-library e-rara hawramani-lexicon lnb-newspapers
+    assert_equal %w[bardic bokselskap corpus-thomisticum dicta-library e-rara ebl hawramani-lexicon lnb-newspapers
                     ndl-kotenseki niupepa nrich-geumseokmun ntvmr pleias-french-books rhyddiaith vnsk
                     wellcome], deferred
   end

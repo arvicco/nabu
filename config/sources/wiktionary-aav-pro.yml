@@ -1,4 +1,4 @@
-wiktionary-aav-pro:   # 02-sources row 920
+wiktionary-aav-pro:   # 02-sources row 777
   adapter: Nabu::Adapters::WiktionaryAavPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

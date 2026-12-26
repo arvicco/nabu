@@ -1,4 +1,4 @@
-wiktionary-map-pro:   # 02-sources row 905
+wiktionary-map-pro:   # 02-sources row 762
   adapter: Nabu::Adapters::WiktionaryMapPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

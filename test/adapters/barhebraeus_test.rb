@@ -68,7 +68,7 @@ module Adapters
       registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
       entry = registry["barhebraeus"]
       assert_equal Nabu::Adapters::Barhebraeus, entry.adapter_class
-      refute entry.wired, "wired flips after the verified first sync"
+      assert entry.wired, "wired after the verified first sync of 2026-12-26"
     end
 
     def test_double_load_is_idempotent

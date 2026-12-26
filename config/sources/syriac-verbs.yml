@@ -1,4 +1,4 @@
-syriac-verbs:   # 02-sources row 904
+syriac-verbs:   # 02-sources row 789
   adapter: Nabu::Adapters::SyriacVerbs
   adopted: "2026-12-26"
   axes: [syriac]

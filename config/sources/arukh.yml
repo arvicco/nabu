@@ -1,4 +1,4 @@
-arukh:   # 02-sources row 906
+arukh:   # 02-sources row 791
   adapter: Nabu::Adapters::Arukh
   adopted: "2026-12-26"
   axes: [hebrew]

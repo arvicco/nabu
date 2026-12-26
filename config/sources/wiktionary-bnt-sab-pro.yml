@@ -1,4 +1,4 @@
-wiktionary-bnt-sab-pro:   # 02-sources row 919
+wiktionary-bnt-sab-pro:   # 02-sources row 776
   adapter: Nabu::Adapters::WiktionaryBntSabPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

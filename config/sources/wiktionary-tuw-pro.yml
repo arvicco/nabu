@@ -1,4 +1,4 @@
-wiktionary-tuw-pro:   # 02-sources row 906
+wiktionary-tuw-pro:   # 02-sources row 763
   adapter: Nabu::Adapters::WiktionaryTuwPro
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
