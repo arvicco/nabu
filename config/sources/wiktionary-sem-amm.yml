@@ -1,0 +1,18 @@
+wiktionary-sem-amm:   # 02-sources row 944
+  adapter: Nabu::Adapters::WiktionarySemAmm
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [epigraphy]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 10 entries / 4 reflex rows (4 etymon
+                 # + 0 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the sem-amm split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Ammonite entries (lang_code sem-amm, stored sem-amm):
+  # Ammonite words and names of the Iron Age inscriptions and seals, with
+  # Proto-Semitic etymons. Beside it: the Moabite and Phoenician shelves
+  # (wiktionary-obm, wiktionary-phn). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

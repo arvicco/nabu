@@ -1,0 +1,18 @@
+wiktionary-cel-gau:   # 02-sources row 943
+  adapter: Nabu::Adapters::WiktionaryCelGau
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [celtic]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 184 entries / 668 reflex rows (196
+                 # etymon + 472 descendant), 1 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the cel-gau split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Gaulish entries (lang_code cel-gau, stored cel-gau):
+  # Gaulish words of the inscriptions and of the ancient glosses and names, with
+  # Proto-Celtic etymons. Beside it: the Gaulish inscriptions of RIIG (riig) and
+  # the Proto-Celtic shelf (wiktionary-cel-pro). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

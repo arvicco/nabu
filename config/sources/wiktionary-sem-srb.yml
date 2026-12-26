@@ -1,0 +1,22 @@
+wiktionary-sem-srb:   # 02-sources row 945
+  adapter: Nabu::Adapters::WiktionarySemSrb
+  adopted: "2026-12-26"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [ethiopic]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 127 entries / 41 reflex rows (39
+                 # etymon + 2 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-26 of the sem-srb split of the
+                 # 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Old South Arabian entries (lang_code sem-srb, stored
+  # sem-srb):
+  # words of the South Arabian inscriptions in the musnad script under
+  # Wiktionary's single Old South Arabian code, with Proto-Semitic etymons.
+  # Beside it: the Sabaean and Minaean shelves (wiktionary-xsa, wiktionary-inm);
+  # 24 of this shelf's 125 distinct headwords also stand on the Sabaean shelf and
+  # 1 on the Minaean, each as its own Wiktionary entry under its own language
+  # header. The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual
