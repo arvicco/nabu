@@ -1211,6 +1211,9 @@ module Nabu
           # author: present only when the hit's document names one (one
           # read for the page — the show card's author line).
           payload = payload.merge(author: authors[result.urn]) if authors[result.urn]
+          # title: the work the hit comes from (the document's title, as
+          # +document+ carries it), present only when held.
+          payload = payload.merge(title: result.document_title) unless result.document_title.to_s.strip.empty?
           # date: present only when the hit's document is dated (a sort:
           # "date" page already set it, undated included).
           fact = facts.fetch(result.urn, {})

@@ -1443,9 +1443,11 @@ module Nabu
 
         folded = groups.to_a.to_h { |group| [group.hit.urn, group] }
         labels = hit_label_lines(catalog, results)
+        works = hit_work_lines(catalog, results)
         results.each do |result|
           tail = labels[result.urn] ? "  · #{labels[result.urn]}" : ""
           say "#{result.urn}#{" [#{result.language}]" if result.language}#{tail}"
+          say "  from: #{works[result.urn]}" if works[result.urn]
           say "  #{display_snippet(result.snippet, result.language)}"
           print_parra_reading(result)
           print_by_work_fold(folded[result.urn])
@@ -1478,6 +1480,26 @@ module Nabu
           [result.urn, Nabu::Query::RecordLabels.line(names: labels.names(result.language, lect: fact[:lect]),
                                                       facts: fact, license_class: result.license_class)]
         end
+      end
+
+      # urn => "title — author", the work a hit comes from: the document's
+      # title (already on the hit) and its author facet (one read for the
+      # page, the show card's author line); the parts held, the author left
+      # out where the title already opens with it. No entry when neither.
+      def hit_work_lines(catalog, results)
+        authors = catalog ? Nabu::Query::Show.authors_by_passage_urn(catalog, results.map(&:urn)) : {}
+        results.each_with_object({}) do |result, lines|
+          line = work_line(result.document_title, authors[result.urn])
+          lines[result.urn] = line if line
+        end
+      end
+
+      def work_line(title, author)
+        title = title.to_s.strip
+        author = author.to_s.strip
+        author = "" if !title.empty? && !author.empty? && title.start_with?(author)
+        parts = [title, author].reject(&:empty?)
+        parts.empty? ? nil : parts.join(" — ")
       end
 
       # --by-work: the plain text path's hits folded one per passage held
