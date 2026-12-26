@@ -848,7 +848,11 @@ module Nabu
           #                        Information page (century / half / quarter bounds), else
           #                        the file name's Helsinki period of composition (class
           #                        composition), else its manuscript period
-          "zh-wikisource" => :dynasty_band
+          "zh-wikisource" => :dynasty_band,
+          "zkt-wikisource" => :structured # each censused Khitan inscription's date as the page
+          #                                 states it (an era year, else the dynasty's span; class
+          #                                 composition); place = the findspot, the place written
+          #                                 on or the holding museum, as the page names it
         }.freeze
 
         SLUGS = SHAPES.keys.freeze

@@ -1,0 +1,48 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: zkt-wikisource
+adapter_test: test/adapters/zkt_wikisource_test.rb
+retrieved: "2026-12-26"
+files:
+  - path: pages/287389.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revision) wrapped in the adapter envelope, whole — re-cut per README
+    copied: "2026-12-26"
+    whole: true
+    trim: none
+  - path: pages/288001.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revision) wrapped in the adapter envelope, whole — re-cut per README
+    copied: "2026-12-26"
+    whole: true
+    trim: none
+  - path: pages/327698.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revision) wrapped in the adapter envelope, whole — re-cut per README
+    copied: "2026-12-26"
+    whole: true
+    trim: none
+  - path: pages/327877.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revision) wrapped in the adapter envelope, whole — re-cut per README
+    copied: "2026-12-26"
+    whole: true
+    trim: none
+  - path: pages/327889.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revision) wrapped in the adapter envelope, whole — re-cut per README
+    copied: "2026-12-26"
+    whole: true
+    trim: none
+  - path: pages/327890.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revision) wrapped in the adapter envelope, whole — re-cut per README
+    copied: "2026-12-26"
+    whole: true
+    trim: none

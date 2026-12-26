@@ -2501,7 +2501,12 @@ dictionary (1875, searchable Cyrillic transcription) through
 Kowalewski's three-volume Mongolian dictionary to Pozdneev's Kalmyk
 dictionary and Jülg's Siddhi-Kür — scanned pages with declared-OCR
 honesty, each volume claiming its prose language and naming the
-language it presents.
+language it presents. **`zkt-wikisource`** — the library's first
+Khitan: the eight small-script inscriptions keyed on multilingual
+Wikisource — four Liao epitaphs of 1091–1101, the Kaesŏng mirror, two
+ink inscriptions in the White Pagoda at Hohhot and the bilingual
+Langjun stele of 1134 with its Chinese text — one passage per
+inscribed column, the script undeciphered and kept as glyphs (CC BY-SA).
 
 ## 8bi. The P165 arrivals — the mass-digitization wave, first leg
 

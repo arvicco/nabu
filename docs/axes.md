@@ -260,6 +260,7 @@ The Turkic historical lane, opening on ATMO's Jarring-collection Turki manuscrip
 The Mongolic-Tungusic lane, opening on Street's romanized Secret History via Monumenta Altaica (use granted by the site's maintainer, 2026-09-27) — the kaikki Manchu extract, the zh.wikisource hanzi transmission text and the Manchu corpus asks joining as they land.
 
 **Members** (11): `altaica-shm`, `manroto`, `mnc-wikisource`, `mongolic-pd`, `ptg`, `robbeetstriangulation`, `shiratori-shm`, `wiktionary-recon`, `wiktionary-tuw-pro`, `wiktionary-xgn-pro`, `wiktionary-xng`
+**Members** (10): `altaica-shm`, `manroto`, `mnc-wikisource`, `mongolic-pd`, `ptg`, `robbeetstriangulation`, `shiratori-shm`, `wiktionary-recon`, `wiktionary-xng`, `zkt-wikisource`
 
 ### americas
 

@@ -1,0 +1,17 @@
+sources:
+  zkt-wikisource:
+    # kind: machine-postured — kind_map.yml genre facet fold.
+    lect: {posture: identity, note: "zkt, the registry's Khitan anchor (one language; the registry
+        carries no Khitan stage) for every column; the Chinese lines of the Langjun stele and the
+        Dilie cover title claim lzh, a real anchor"}
+    dating: {posture: dated, note: "every censused inscription carries its date as the page states
+        it (class composition, the basis in raw): the era years of the epitaphs (Da'an 7 = 1091,
+        Da'an 8 = 1092, Shouchang 6 = 1100, Qiantong 1 = 1101), White Pagoda B's Dading 13 (1173),
+        the Langjun stele's Tianhui 12 (1134); the dynasty's span where the page dates nothing (the
+        Kaesŏng mirror Liao 916–1125, White Pagoda A Jin 1115–1234) — :structured lane"}
+    places: {posture: named, note: "the place the page names, said which it is, no gazetteer ref:
+        the findspot (Kaesŏng, Jarud Banner), the place written on (the White Pagoda, Hohhot; the
+        Qianling Mausoleum for the Langjun stele) or the museum that holds the stone (Lindong,
+        Beijing, Shenyang) where the page names no findspot"}
+    script: {posture: implied, note: "Khitan small script (Kits, Unicode 13) for every column, the
+        lost-glyph □ and damaged-glyph ⊠ marks as keyed; Han for the Chinese lines (lzh)"}

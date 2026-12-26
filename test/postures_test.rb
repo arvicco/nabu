@@ -239,6 +239,7 @@ class PosturesTest < Minitest::Test
     by_posture = lect.group_by(&:posture).transform_values(&:size)
     assert_equal 462, lect.size,
     assert_equal 435, lect.size,
+    assert_equal 436, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -752,6 +753,8 @@ class PosturesTest < Minitest::Test
                  "twenty-eight Wiktionary reconstruction shelves ADDED — 16 codemap onto existing " \
                  ":pro stages, 12 pending on the registry nodes they wait for: 434→462"
                  "wiktionary-ryu ADDED — identity ryu: 434→435"
+                 "wiktionary-ryu ADDED — identity ryu: 434→435; " \
+                 "zkt-wikisource ADDED — identity zkt (the Khitan inscriptions): 435→436"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1088,6 +1091,7 @@ class PosturesTest < Minitest::Test
     # on the registry nodes the next nabu-lects package mints (1→13).
     assert_equal({ "dates" => 78, "codemap" => 79, "identity" => 292, "pending" => 13 }, by_posture)
     # wiktionary-ryu joins identity (bare ryu, the Okinawan anchor): 292→293.
-    assert_equal({ "dates" => 78, "codemap" => 63, "identity" => 293, "pending" => 1 }, by_posture)
+    # zkt-wikisource joins identity (bare zkt, the Khitan anchor): 293→294.
+    assert_equal({ "dates" => 78, "codemap" => 63, "identity" => 294, "pending" => 1 }, by_posture)
   end
 end

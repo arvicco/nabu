@@ -3355,6 +3355,18 @@ sources:
       "song": literary/poetry/lyric              # 1 — Delkiow Sevi, a folk song
       "certificate": letter/official             # 1 — a parson's certificate of banns to another,
       #                                            in verse: the official letter is its function
+  zkt-wikisource:     # the census's own per-work genre label (ZktWikisource::WORKS), one per document;
+    #                   counts = admitted pages 2026-12-26 (8)
+    facet: genre
+    map:
+      "epitaph": funerary/epitaph                # 4 — the Liao epitaph stones (Xiao Hudujin, Yelü
+      #                                            Dilie, Empress Xuanyi, Shilu)
+      "mirror inscription": mark                 # 1 — the Kaesŏng mirror's cast legend, undeciphered:
+      #                                            an object's inscription, its function unread
+      "wall inscription": mark/graffito          # 2 — the White Pagoda's ink lines on the inner
+      #                                            wall, a visitor's writing
+      "stele record": literary/diary/travelogue  # 1 — 郎君行記, the prince's record of his visit to
+      #                                            the Tang mausoleum: a 行記 (travel record) cut in stone
   my-wikisource:      # the page's most specific verse-form category, upstream's Burmese label verbatim
     #                   (MyWikisource::GENRES); counts = the 325 admitted pages, census 2026-12-25.
     #                   The ချင်း (chin, "song") families are the sung lyric forms of the court and
