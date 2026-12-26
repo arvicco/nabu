@@ -1323,7 +1323,8 @@ folds the anchor's copies onto one "also held in" line and each hit's copies
 under it; `search --by-work` / `nabu_search by_work` fold the same way.
 `Query::Precedence` holds the one ordering rule, with its reasoning: a text
 cannot quote what was written after it, so in `parallels` the hits composed
-before the anchor lead, and in a search of two or more plain words the
+before the anchor lead, and in a search of two or more plain words —
+quoted as a phrase or not, the quotes only binding the words — the
 earliest-composed holder of the phrase leads (composition date — else
 artifact, else silver — never an edition year; an undated document takes
 its registry work's composition date). Both are read-time, query-layer only:
