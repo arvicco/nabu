@@ -267,6 +267,15 @@ ePSD2 glossary of Emesal, the women's and lamentation-priests' register
 of Sumerian (`epsd2/emesal`). Many of the same tablets are CDLI records
 too; the Oracc copy is the lemmatized one.
 
+**Small corpora.** Nine more CC0 projects bring the shelf to 144: the
+Sumerian inscriptions and school texts of the Kassite kings (`ckst`);
+the colophons of Ashurbanipal's library (`asbp/rlasb`); the glass-making
+recipes of Assur and Nineveh (`glass`); the Standard Babylonian Etana
+(`cams/etana`); the Akkadian Prayer Miscellany (`caspo/akkpm`); Old
+Babylonian Sumerian literary tablets edited in Iraq 85 (`iraq/iraq85`);
+manuscripts of the extispicy series Barûtu (`cams/barutu`); the Seleucid
+kings' building inscriptions (`cams/selbi`); and one royal epic (`nere`).
+
 **Research uses:** Assyriology proper (ration lists, year-names, royal
 titulary, the full SAA state correspondence readable in facing English);
 gold-lemmatized

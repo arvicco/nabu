@@ -323,6 +323,41 @@ module Nabu
       # Not taken: epsd2/admin/ebla and the Ur III administrative sibling
       # answer HTTP 500; epsd2/admin is the 300 MB umbrella over the held
       # admin/ur3 and the corpora registered here.
+      #
+      # The small text residue, +9 → 144 projects: ckst (the Corpus of
+      # Kassite Sumerian Texts), asbp/rlasb (Reading the Library of
+      # Ashurbanipal: the library's colophons), glass (the glass
+      # technological texts), cams/etana (the Standard Babylonian Etana),
+      # caspo/akkpm (the Akkadian Prayer Miscellany), iraq/iraq85 (Old
+      # Babylonian Sumerian literary texts, Iraq 85), cams/barutu (the
+      # extispicy series), cams/selbi (the Seleucid building inscriptions)
+      # and nere (Near Eastern Royal Epics). Read 2026-12-26 from each
+      # project's own zip on the primary host (downloaded whole), all nine
+      # verbatim "This data is released under the CC0 license".
+      # * COUNTS (non-empty corpusjson; tr-en; zip size): ckst 91 (77,
+      #   1.2 MB), rlasb 24 (24, 0.2 MB), glass 19 (19, 1.1 MB), etana 20
+      #   (0, 0.3 MB), akkpm 19 (19, 0.6 MB), iraq85 9 (0; its translations
+      #   are French, tr-fr, which the English crawl does not take; 0.2
+      #   MB), barutu 3 (3, 0.3 MB), selbi 3 (3, 0.1 MB), nere 1 (1, 0.3
+      #   MB) — 189 texts, ≈4.0 MB. ckst, glass, barutu, selbi and nere are
+      #   lemmatized; rlasb, etana, akkpm and iraq85 are not. A parse of the
+      #   unpacked zips: 188 tablet documents, 4,736 lines, 7,094 lemmatized
+      #   words, 0 errors (5 empty files skip by rule, 1 defers).
+      # * OVERLAP by text id against every held project's non-empty
+      #   corpusjson: the X-numbers are project-local and name other texts;
+      #   of the P-numbers, akkpm P338383 (saao/saa03, atae/huzirina),
+      #   iraq85 P259294, P342819, P342833, P355674 (obel) and glass
+      #   P282518, P282519, P282520, P282611, P282617, P282618 (tcma/assur)
+      #   are distinct editions (the forms differ), distinct urns — the
+      #   cams/gkab ruling. ckst P274257 is obel's transliteration word for
+      #   word (2 of 2), so ckst DEFERS to obel (DEFERS_TO); its X000108
+      #   and X000109 are not obel's texts of those numbers, which is why
+      #   deferral takes only P- and Q-numbers (deferred_ids).
+      # * GENRES: rlasb, akkpm and barutu catalogue none, so each declares
+      #   its own (PROJECT_GENRES); the catalogues' new labels are folded in
+      #   config/kind_map.yml.
+      # Not taken: cams/anzu, cams/ntlab, ctij, issl, lacost, neo and
+      # nimrud/texts still answer HTTP 500 (re-probed 2026-12-26).
       PROJECTS = %w[
         rimanum etcsri saao/saa01 rinap/rinap1 dcclt
         saao/saa02 saao/saa03 saao/saa04 saao/saa05 saao/saa06 saao/saa07
@@ -354,6 +389,8 @@ module Nabu
         balt adsd/adart2 adsd/adart5 adsd/adart6 dsst eisl babcity borsippa
         epsd2/admin/ed12 epsd2/admin/ed3a epsd2/admin/ed3b epsd2/admin/oakk
         epsd2/admin/lagash2 epsd2/praxis epsd2/emesal
+        ckst asbp/rlasb glass cams/etana caspo/akkpm iraq/iraq85
+        cams/barutu cams/selbi nere
       ].freeze
 
       # project → the in-scope projects it DEFERS to: a text id one of them
@@ -369,10 +406,12 @@ module Nabu
       # atae/edubba10 repeats one tablet the held atae/ctn2 carries (ND 487,
       # CTN 2 248 = Edubba 10 15, the same transliteration word for word).
       # The Lagash II and Old Akkadian corpora each repeat one tablet a held
-      # ePSD2 corpus carries word for word (P379646, P342652).
+      # ePSD2 corpus carries word for word (P379646, P342652). The Kassite
+      # Sumerian texts repeat one obel tablet word for word (P274257).
       DEFERS_TO = {
         "edlex" => %w[dcclt dcclt/ebla], "atae/edubba10" => %w[atae/ctn2],
-        "epsd2/admin/lagash2" => %w[epsd2/admin/ur3], "epsd2/admin/oakk" => %w[epsd2/earlylit]
+        "epsd2/admin/lagash2" => %w[epsd2/admin/ur3], "epsd2/admin/oakk" => %w[epsd2/earlylit],
+        "ckst" => %w[obel]
       }.freeze
 
       # project → the genre its texts take when their catalogue entry names
@@ -388,7 +427,15 @@ module Nabu
         "obel" => "Emesal Liturgy",
         # Ludlul bēl nēmeqi: 54 genre-less manuscripts of the one poem; its
         # four composites carry upstream's "Literary"
-        "cams/ludlul" => "Literary"
+        "cams/ludlul" => "Literary",
+        # Reading the Library of Ashurbanipal: 24 composites, every one an
+        # Ashurbanipal library colophon (a-v, BAK 324-341)
+        "asbp/rlasb" => "Colophon",
+        # the Akkadian Prayer Miscellany: 19 prayers, some embedded in royal
+        # inscriptions and letters
+        "caspo/akkpm" => "Prayer",
+        # Barûtu, the extispicy omen series: 3 manuscripts
+        "cams/barutu" => "Extispicy Omen"
       }.freeze
 
       # Translation-crawl scope. Stage 1 (P13-4, owner 2026-07-11 "Two-stage
@@ -881,10 +928,13 @@ module Nabu
       # incumbent tree in +workdir+ carries as a non-empty corpusjson. Empty
       # for a project that defers to none, or when no incumbent tree is
       # there (deferral needs an incumbent that actually holds the text).
+      # X-numbers are project-local (one project's X000108 is not
+      # another's), so only the shared P- and Q-numbers defer.
       def deferred_ids(workdir, project)
         Array(DEFERS_TO[project]).each_with_object(Set.new) do |incumbent, ids|
           Dir.glob(File.join(project_dir(workdir, incumbent), "corpusjson", "*.json")).each do |path|
-            ids << File.basename(path, ".json") unless File.empty?(path)
+            id = File.basename(path, ".json")
+            ids << id unless File.empty?(path) || id.start_with?("X")
           end
         end
       end

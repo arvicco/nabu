@@ -395,7 +395,7 @@ module Adapters
         assert_includes Nabu::Adapters::Oracc::PROJECTS, project
       end
       assert_equal 102, (Nabu::Adapters::Oracc::PROJECTS - WAVE_2026_12_PROJECTS - ASSYRIA_2026_12_PROJECTS -
-                         BABYLONIA_2026_12_PROJECTS - EPSD2_2026_12_PROJECTS).size,
+                         BABYLONIA_2026_12_PROJECTS - EPSD2_2026_12_PROJECTS - RESIDUE_2026_12_PROJECTS).size,
                    "P46-3 extends the 38 P31-0 projects by the 64-row CC0 pack"
       # Pinned EXCLUSIONS (evidence 2026-07-26, LMU mirror): tcma/bderi is a
       # broken upstream build (HTTP 500, its 1 text unfetchable — the ctij
@@ -524,7 +524,7 @@ module Adapters
     def test_projects_includes_the_2026_12_cc0_wave_rows
       WAVE_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
       assert_equal 112, (Nabu::Adapters::Oracc::PROJECTS - ASSYRIA_2026_12_PROJECTS - BABYLONIA_2026_12_PROJECTS -
-                          EPSD2_2026_12_PROJECTS).size,
+                          EPSD2_2026_12_PROJECTS - RESIDUE_2026_12_PROJECTS).size,
                    "the 102 projects grow by the ten text-owning projects of the wave"
       # Pinned EXCLUSIONS (evidence 2026-12-20, each zip read): five proxy
       # portals owning no corpusjson — their texts are held saao/atae/rinap
@@ -644,7 +644,8 @@ module Adapters
 
     def test_projects_includes_the_assyrian_royal_inscriptions_and_edubba10
       ASSYRIA_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
-      assert_equal 120, (Nabu::Adapters::Oracc::PROJECTS - BABYLONIA_2026_12_PROJECTS - EPSD2_2026_12_PROJECTS).size,
+      assert_equal 120, (Nabu::Adapters::Oracc::PROJECTS - BABYLONIA_2026_12_PROJECTS - EPSD2_2026_12_PROJECTS -
+                         RESIDUE_2026_12_PROJECTS).size,
                    "the 112 projects grow by the eight text owners behind the tsae and atae/kalhu portals"
       assert_includes Nabu::Adapters::Oracc::PROJECTS, "riao", "the held riao portal stays registered"
     end
@@ -687,7 +688,7 @@ module Adapters
 
     def test_projects_includes_the_babylonian_archives_diaries_and_liturgies
       BABYLONIA_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
-      assert_equal 128, (Nabu::Adapters::Oracc::PROJECTS - EPSD2_2026_12_PROJECTS).size,
+      assert_equal 128, (Nabu::Adapters::Oracc::PROJECTS - EPSD2_2026_12_PROJECTS - RESIDUE_2026_12_PROJECTS).size,
                    "the 120 projects grow by eight text owners of Babylonian archives, astronomy and liturgy"
       assert_equal Nabu::Adapters::Oracc::PROJECTS.uniq, Nabu::Adapters::Oracc::PROJECTS
       BABYLONIA_2026_12_PROJECTS.each { |project| refute Nabu::Adapters::Oracc::DEFERS_TO.key?(project) }
@@ -715,7 +716,7 @@ module Adapters
 
     def test_projects_includes_the_third_millennium_epsd2_corpora_and_emesal
       EPSD2_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
-      assert_equal 135, Nabu::Adapters::Oracc::PROJECTS.size,
+      assert_equal 135, (Nabu::Adapters::Oracc::PROJECTS - RESIDUE_2026_12_PROJECTS).size,
                    "the 128 projects grow by six ePSD2 corpora and the Emesal glossary"
       assert_equal Nabu::Adapters::Oracc::PROJECTS.uniq, Nabu::Adapters::Oracc::PROJECTS
       assert_equal %w[epsd2/admin/ur3], Nabu::Adapters::Oracc::DEFERS_TO["epsd2/admin/lagash2"]
@@ -759,6 +760,61 @@ module Adapters
       dictionary = lane.parse(ref)
       assert_equal "sux-x-emesal", dictionary.language
       assert_equal 5, dictionary.entries.size
+    end
+
+    # -- the small text residue ---------------------------------------------
+    #
+    # Nine small CC0 projects owning texts the library does not hold: the
+    # Kassite Sumerian texts (ckst), the Ashurbanipal library colophons
+    # (asbp/rlasb), the glass technological texts (glass), the Standard
+    # Babylonian Etana (cams/etana), the Akkadian Prayer Miscellany
+    # (caspo/akkpm), the Old Babylonian Sumerian literary texts of Iraq 85
+    # (iraq/iraq85), the extispicy texts of cams/barutu, the Seleucid
+    # building inscriptions (cams/selbi) and one royal epic (nere). Every
+    # layout is one the held projects already have (top-level, nested one
+    # deep under a portal), so no new tree is pinned. ckst repeats one obel
+    # tablet word for word and defers it, the edubba10 case.
+    RESIDUE_2026_12_PROJECTS = %w[
+      ckst asbp/rlasb glass cams/etana caspo/akkpm iraq/iraq85 cams/barutu cams/selbi nere
+    ].freeze
+
+    def test_projects_includes_the_small_text_residue
+      oracc = Nabu::Adapters::Oracc
+      RESIDUE_2026_12_PROJECTS.each { |project| assert_includes oracc::PROJECTS, project }
+      assert_equal 144, oracc::PROJECTS.size, "the 135 projects grow by nine small text owners"
+      assert_equal oracc::PROJECTS.uniq, oracc::PROJECTS
+      assert_equal %w[obel], oracc::DEFERS_TO["ckst"], "ckst's P274257 is obel's transliteration word for word"
+      (RESIDUE_2026_12_PROJECTS - %w[ckst]).each { |project| refute oracc::DEFERS_TO.key?(project) }
+      # Pinned EXCLUSIONS (2026-12-26): these still answer a server error.
+      %w[cams/anzu cams/ntlab ctij issl lacost neo nimrud/texts].each do |excluded|
+        refute_includes oracc::PROJECTS, excluded
+      end
+    end
+
+    # An X-number is project-local: ckst's X000108 and X000109 are Kassite
+    # royal inscriptions, obel's are Emesal laments. Only a P- or Q-number
+    # names the same text across projects, so only those defer.
+    def test_a_project_local_x_number_never_defers
+      Dir.mktmpdir do |root|
+        %w[atae-edubba10/edubba10 atae-ctn2/ctn2].each do |tree|
+          FileUtils.mkdir_p(File.join(root, File.dirname(tree)))
+          FileUtils.cp_r(File.join(ASSYRIA_2026_12, tree), File.join(root, tree))
+          corpus = File.join(root, tree, "corpusjson")
+          FileUtils.mv(File.join(corpus, "P471642.json"), File.join(corpus, "X471642.json"))
+        end
+        adapter = Nabu::Adapters::Oracc.new
+        ids = adapter.discover(root).map(&:id)
+        assert_includes ids, "urn:nabu:oracc:atae-edubba10:X471642",
+                        "the same X-number in the incumbent names another text"
+        assert_equal 0, adapter.discovery_skips(root).skipped_by_rule
+      end
+    end
+
+    def test_the_genre_less_residue_projects_declare_their_genre
+      genres = Nabu::Adapters::Oracc::PROJECT_GENRES
+      assert_equal "Colophon", genres["asbp/rlasb"]
+      assert_equal "Prayer", genres["caspo/akkpm"]
+      assert_equal "Extispicy Omen", genres["cams/barutu"]
     end
 
     # -- license (read per project, never hardcoded) --------------------------

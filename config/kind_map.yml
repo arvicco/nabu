@@ -1787,6 +1787,20 @@ sources:
       #   no more said (the "official" fold of the house)
       "plan": administrative                     # 1 (babcity) — a surveyed plan of an urban plot,
       #   filed with the archive's house records
+      # The small text residue (counts = texts of the new projects, 2026-12-26):
+      "Royal/Monumental": royal                  # 81 (ckst) — Kassite royal inscriptions in
+      #   Sumerian: bricks, door sockets, stone and seal dedications of the kings
+      "Royal/Momumental": royal                  # 1 (ckst) — upstream's misspelling of the same label
+      "Building Inscription": [building, royal]  # 2 (cams/selbi) — the Seleucid kings' cylinders
+      #   for the rebuilt temples of Babylon and Borsippa: a building record spoken by the ruler
+      "technical procedure": scholarly/recipe    # 19 (glass) — the glass-making recipes of
+      #   Assur and Nineveh
+      "Colophon": mark/ownership                 # 24 (asbp/rlasb, the adapter's declared project
+      #   genre) — the colophons on Ashurbanipal's library tablets: the palace's mark of
+      #   ownership with its blessing and curse
+      "Prayer": hymn-prayer/prayer               # 19 (caspo/akkpm, the adapter's declared project genre)
+      "Extispicy Omen": divination/extispicy     # 3 (cams/barutu, the adapter's declared project
+      #   genre) — manuscripts of Barûtu, the omen series of the liver and the entrails
     deliberate:
       "Clay tablet inscription": "an object description, not a genre"  # 46 (P105-6)
   # -- metadata graduations (P100-1): fields read from metadata_json ------
