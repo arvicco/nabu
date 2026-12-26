@@ -252,7 +252,20 @@ module Nabu
           value = Nabu::Normalize.nfc(form["form"].to_s.gsub(/\s+/, " ").strip)
           value unless value.empty? || Nabu::RomanizationKeys.strict(value) == own
         end.uniq
-        values.empty? ? {} : { "romanization" => values }
+        result = values.empty? ? {} : { "romanization" => values }
+        result.merge(letter_names_annotation(headword, [own, *values.map { |v| Nabu::RomanizationKeys.strict(v) }]))
+      end
+
+      # The second key of a headword written in a script whose Unicode
+      # letter names state the letters' values (Lydian, Lycian —
+      # RomanizationKeys::LETTER_VALUES): 𐤡𐤦𐤭𐤠 → bira beside Wiktionary's
+      # pira. Stored as the "letter_names" annotation, only where it spells
+      # something the romanization does not.
+      def letter_names_annotation(headword, known)
+        value = Nabu::RomanizationKeys.letter_names(headword)
+        return {} if value.nil? || known.include?(Nabu::RomanizationKeys.strict(value))
+
+        { "letter_names" => [value] }
       end
 
       def entry_id_base(record)

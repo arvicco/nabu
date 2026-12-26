@@ -877,6 +877,8 @@ sources:
       #                         Arabic 232,692 · Ancient Greek 69,005 · Korean 59,024 …); the keys let a word
       #                         typed in Latin letters reach the headword in its script (matar → ματαρ)
       romanization: { facet: romanization, keys: romanization }
+      letter_names: { facet: letter_names, keys: romanization }  # Lydian/Lycian headwords spelled by
+      #                         their letters' Unicode names where that differs (𐤡𐤦𐤭𐤠 → bira beside pira)
   tamilex-lexicon:            # census 2026-12-26 over the live shelf (3,250 entries)
     entry_fields:
       dedr: dedr              # the Dravidian Etymological Dictionary number(s) the lemma id names

@@ -114,6 +114,7 @@ class FacetMapTest < Minitest::Test
     %w[wiktionary-xpg wiktionary-xmr wiktionary-recon].each do |slug|
       assert_equal "romanization", map.entry_fields_for(slug)["romanization"], slug
       assert_equal "romanization", map.entry_keys_for(slug)["romanization"], slug
+      assert_equal "romanization", map.entry_keys_for(slug)["letter_names"], slug
     end
   end
 

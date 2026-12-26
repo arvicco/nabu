@@ -11,5 +11,5 @@ files:
       top-level lang_code filter; a whole-file GET for liveness would
       download the whole extraction
     trim: >-
-      the 2 complete JSONL lines with word in {𐤠𐤠𐤭𐤠, 𐤥𐤠𐤩𐤥𐤤𐤯𐤤𐤮},
-      byte-verbatim in dump order (lines 3 and 42 of the xld split)
+      the 3 complete JSONL lines with word in {𐤠𐤠𐤭𐤠, 𐤡𐤦𐤭𐤠, 𐤥𐤠𐤩𐤥𐤤𐤯𐤤𐤮},
+      byte-verbatim in dump order (lines 3, 38 and 42 of the xld split)

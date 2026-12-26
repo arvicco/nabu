@@ -215,6 +215,13 @@ module Nabu
       #   only, because the alternation also joins different words
       #   (מלכה 'queen' ≠ מלכא 'the king').
       ROMANIZATION_FACET = "romanization"
+      # The romanization-keyed facets, probed together, each with the words
+      # its match note opens with: the dictionary's own romanization, and
+      # the letters' Unicode names (Lydian, Lycian — RomanizationKeys).
+      ROMANIZATION_LANES = {
+        ROMANIZATION_FACET => "matched by its romanization ",
+        "letter_names" => "matched by the letters' names: "
+      }.freeze
       QUERY_TRANSLITERATIONS = [
         { script: Nabu::Taml::TAMIL, shelf_language: "tam-Latn", scheme: "ISO 15919",
           convert: Nabu::Taml.method(:to_iso15919) }
@@ -796,8 +803,10 @@ module Nabu
 
       # [[row, note, nil]] for the entries whose romanization keys the term
       # meets — a Latin-letter term only, on a catalog carrying the key
-      # facets. The note names the entry's own romanization that matched;
-      # no spelling, so the ranking grades the headword against the term as
+      # facets. Every ROMANIZATION_LANES facet is probed by its strict key,
+      # then (none answering) by its loose key; the note says in words
+      # which key matched and names the entry's own spelling of it. No
+      # spelling, so the ranking grades the headword against the term as
       # typed and a headword spelled as typed ranks before it.
       def romanization_rows(term, **scope)
         return [] unless latin_script?(term) && term.match?(/\p{L}/) && romanization_keys?
@@ -805,20 +814,27 @@ module Nabu
         strict, loose = Nabu::RomanizationKeys.keys(term).first
         return [] unless strict
 
-        strict_facet, loose_facet = FacetMap.key_facets(ROMANIZATION_FACET)
-        ids = key_entry_ids(strict_facet, strict)
-        ids = key_entry_ids(loose_facet, loose) if ids.empty?
-        return [] if ids.empty?
+        lanes = lane_ids(strict, 0)
+        lanes = lane_ids(loose, 1) if lanes.empty?
+        return [] if lanes.empty?
 
-        spellings = romanizations_of(ids)
-        entry_rows(nil, ids: ids, limit: nil, **scope).map do |row|
-          hit = matched_romanization(spellings, row, strict, loose) || term
-          [row, "matched by its romanization #{hit}", nil]
+        spellings = romanizations_of(lanes.keys)
+        entry_rows(nil, ids: lanes.keys, limit: nil, **scope).map do |row|
+          facet = lanes.fetch(row.fetch(:entry_row_id))
+          hit = matched_romanization(spellings.fetch([row.fetch(:entry_row_id), facet], []), strict, loose) || term
+          [row, "#{ROMANIZATION_LANES.fetch(facet)}#{hit}", nil]
         end
       end
 
-      def matched_romanization(spellings, row, strict, loose)
-        own = spellings.fetch(row.fetch(:entry_row_id), [])
+      # {entry row id => the first ROMANIZATION_LANES facet whose key
+      # (+tier+ 0 strict, 1 loose) is +key+}.
+      def lane_ids(key, tier)
+        ROMANIZATION_LANES.keys.each_with_object({}) do |facet, out|
+          key_entry_ids(FacetMap.key_facets(facet)[tier], key).each { |id| out[id] ||= facet }
+        end
+      end
+
+      def matched_romanization(own, strict, loose)
         own.find { |value| Nabu::RomanizationKeys.strict(value) == strict } ||
           own.find { |value| Nabu::RomanizationKeys.loose(value) == loose }
       end
@@ -828,13 +844,16 @@ module Nabu
         @catalog[:entry_facets].where(value_id: values).distinct.select_map(:entry_id)
       end
 
-      # {entry row id => its verbatim romanizations}.
+      # {[entry row id, facet] => its verbatim values}, over the
+      # ROMANIZATION_LANES facets.
       def romanizations_of(ids)
         @catalog[:entry_facets]
           .join(:entry_facet_values, id: Sequel[:entry_facets][:value_id])
-          .where(Sequel[:entry_facets][:entry_id] => ids, Sequel[:entry_facet_values][:facet] => ROMANIZATION_FACET)
-          .select_map([Sequel[:entry_facets][:entry_id], Sequel[:entry_facet_values][:value]])
-          .group_by(&:first).transform_values { |pairs| pairs.map(&:last) }
+          .where(Sequel[:entry_facets][:entry_id] => ids,
+                 Sequel[:entry_facet_values][:facet] => ROMANIZATION_LANES.keys)
+          .select_map([Sequel[:entry_facets][:entry_id], Sequel[:entry_facet_values][:facet],
+                       Sequel[:entry_facet_values][:value]])
+          .group_by { |id, facet, _| [id, facet] }.transform_values { |rows| rows.map(&:last) }
       end
 
       def romanization_keys?

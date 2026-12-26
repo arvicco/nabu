@@ -24,6 +24,7 @@ module Query
     SHELVES = {
       "wiktionary-xpg" => Nabu::Adapters::WiktionaryXpg,
       "wiktionary-xmr" => Nabu::Adapters::WiktionaryXmr,
+      "wiktionary-xld" => Nabu::Adapters::WiktionaryXld,
       "tamilex-lexicon" => Nabu::Adapters::TamilexLexicon
     }.freeze
 
@@ -82,6 +83,16 @@ module Query
       assert_equal "matched by its romanization qore", result.matched
       assert_equal "matched by its romanization qurə", define("qurə", lang: "xmr").first.matched
       assert_equal "𐦳𐦣𐦫𐦡", define("QORE").first.headword, "case folds; no --lang needed"
+    end
+
+    # Lydian 𐤡𐤦𐤭𐤠 'house': Wiktionary's pira and the letters' names
+    # (LYDIAN LETTER B …) bira both reach it, each match said in words.
+    def test_a_lydian_headword_is_reached_by_its_romanization_and_by_its_letter_names
+      by_name = define("bira", lang: "xld").first
+      refute_nil by_name, "bira reaches 𐤡𐤦𐤭𐤠"
+      assert_equal "𐤡𐤦𐤭𐤠", by_name.headword
+      assert_equal "matched by the letters' names: bira", by_name.matched
+      assert_equal "matched by its romanization pira", define("pira", lang: "xld").first.matched
     end
 
     # A headword spelled as typed (Spanish matar 'to kill') ranks before

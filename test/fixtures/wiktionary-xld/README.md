@@ -20,10 +20,13 @@ shelves or nowhere); there is no rejected grain inside the split.
 
 ## Cut
 
-2 complete JSONL lines, byte-verbatim in dump order: lines 3 and 42 of the
-`xld` split — the records whose `word` is 𐤠𐤠𐤭𐤠 · 𐤥𐤠𐤩𐤥𐤤𐤯𐤤𐤮, chosen by rule:
+3 complete JSONL lines, byte-verbatim in dump order: lines 3, 38 and 42 of
+the `xld` split — the records whose `word` is 𐤠𐤠𐤭𐤠 · 𐤡𐤦𐤭𐤠 · 𐤥𐤠𐤩𐤥𐤤𐤯𐤤𐤮.
+𐤠𐤠𐤭𐤠 and 𐤥𐤠𐤩𐤥𐤤𐤯𐤤𐤮 are chosen by rule:
 the first record under 6,000 bytes with a gloss and an inherited, derived
-or borrowed etymon, and the first other record under 15,000 bytes with a worded descendant.
+or borrowed etymon, and the first other record under 15,000 bytes with a worded descendant. 𐤡𐤦𐤭𐤠 'house, home' (line 38) is added because
+Wiktionary romanizes it pira while its letters' Unicode names spell bira —
+the two lookup keys a reader may type.
 
 ## Refresh
 
