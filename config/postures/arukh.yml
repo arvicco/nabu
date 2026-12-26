@@ -1,0 +1,14 @@
+sources:
+  arukh:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the Arukh is a dictionary of the Talmud and the Midrash"}
+    lect: {posture: identity, note: "heb, declared coarse: the headwords are the Talmud's and the
+        Midrash's words — Jewish Babylonian and Palestinian Aramaic, Rabbinic Hebrew, Greek, Latin
+        and Persian loans — which upstream does not label one by one, and the explanatory prose is
+        Nathan's 11th-century Hebrew; no per-entry language can be read off the asset"}
+    dating: {posture: undatable, note: "a dictionary shelf — the entries carry no dates; the work's
+        completion (Rome, 1101) and Kohut's edition (1878–92) are work- and edition-class facts"}
+    places: {posture: unplaced, note: "the asset carries no place field; the work is Rome's, the
+        place names it explains ride entry bodies"}
+    script: {posture: implied, note: "Hebrew square script, headwords pointed as Kohut prints them;
+        the English translation in Latin script with transliterated words"}

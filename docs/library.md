@@ -3488,6 +3488,13 @@ Book of Roots (2,101 roots); Levita's sixteenth-century glosses on it,
 entries); and **`ben-yehuda-dictionary`**, Ben-Yehuda's Dictionary of
 Ancient and Modern Hebrew (22,248 entries).
 
+**The Arukh.** **`arukh`** — Nathan of Rome's *Sefer he-Arukh* (1101),
+the first great dictionary of the Talmud and the Midrash, in Kohut's
+text: some 8,400 entries, the Hebrew read from the scans of Kohut's
+edition and checked against a second print, each with a close English
+translation made by a language model and reviewed by the editor, in
+the Open Seforim project. CC BY-SA 4.0.
+
 **The Classical Armenian Bible.** **`arak29-bible`** — the Bible in
 Classical Armenian in the Constantinople edition of 1895, as the Arak29
 Foundation serves it: 75 books, 35,347 verses, every word with its
