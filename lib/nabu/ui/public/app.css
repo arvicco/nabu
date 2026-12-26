@@ -83,3 +83,31 @@ dl.codes dt { color: var(--mute); }
 dl.codes dd { margin: 0; }
 .foot { max-width: 900px; margin: 0 auto; padding: 16px; font-size: .8em; color: var(--mute); }
 .licence-text { overflow-wrap: anywhere; white-space: normal; }
+/* Concordance: one grid, so the keyword column lines up down the page;
+   each context is clipped on its far side, never beside the keyword. */
+.kwic-counts { margin: 4px 0 10px; }
+.kwic-count { margin: 2px 0; font-size: .9em; }
+.kwic-count b { color: var(--mute); font-weight: normal; }
+.kwic { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; column-gap: 0;
+  align-items: baseline; margin: 8px 0; }
+.kwic > div { padding: 3px 0; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; }
+.kwic .kwic-head { color: var(--mute); font-size: .8em; text-transform: uppercase; letter-spacing: .06em; }
+.kwic .kwic-head:nth-child(1) { text-align: right; padding-right: .5em; }
+.kwic .kwic-head:nth-child(2) { text-align: center; }
+.kwic .kwic-head:nth-child(3) { padding-left: .5em; }
+.kwic .left { display: flex; justify-content: flex-end; text-align: right; padding-right: .5em; }
+.kwic .right { display: flex; justify-content: flex-start; text-align: left; padding-left: .5em; }
+.kwic .left > span, .kwic .right > span { flex: none; }
+.kwic .key { text-align: left; }
+.kwic .key.rtl { text-align: right; }
+.kwic .key a { font-weight: 600; color: var(--fg); background: var(--mark); border-radius: 2px; padding: 0 2px;
+  text-decoration: none; }
+.kwic .key a:hover { text-decoration: underline; }
+.kwic .kwic-meta { font-size: .78em; color: var(--mute); padding-left: 12px; }
+.kwic-label { background: var(--chip); border-radius: 4px; padding: 0 6px; color: var(--fg); }
+.kwic-paging { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+@media (max-width: 760px) {
+  .kwic { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .kwic .kwic-head:nth-child(4) { display: none; }
+  .kwic .kwic-meta { grid-column: 1 / -1; padding-left: 0; white-space: normal; }
+}

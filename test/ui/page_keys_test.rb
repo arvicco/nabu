@@ -87,6 +87,37 @@ module UI
       end
     end
 
+    # The concordance screen draws a line's three columns, its language
+    # and date, and the counts above the lines, under the tool's names.
+    CONCORD_ROW_KEYS = %w[left keyword right urn language source].freeze
+    CONCORD_KEYS = {
+      %w[counts over] => "counts.over",
+      %w[counts language] => "counts.language",
+      %w[counts century] => "counts.century",
+      %w[counts source] => "counts.source",
+      %w[total] => "data.total",
+      %w[total_bounded] => "data.total_bounded"
+    }.freeze
+
+    def test_the_concordance_screen_reads_the_keys_the_concord_tool_emits
+      data = answer("concord", { "query" => "versus", "limit" => 2, "offset" => 1 })
+      CONCORD_KEYS.each do |path, expression|
+        refute_nil data.dig(*path), "the concord tool emits #{path.join('.')}"
+        assert_includes APP_JS, expression, "app.js reads #{path.join('.')} as #{expression}"
+      end
+      row = data.fetch("rows").first
+      CONCORD_ROW_KEYS.each do |key|
+        assert row.key?(key), "a concordance line carries #{key}"
+        assert_includes APP_JS, "row.#{key}", "app.js reads a line's #{key}"
+      end
+      refute_nil row.dig("date", "span"), "a dated line carries its date"
+      assert_includes APP_JS, "record.date.span", "the line's label reads the date"
+      %w[language century source].each do |kind|
+        refute_empty data.dig("counts", kind), "the counts carry #{kind}"
+      end
+      assert_includes APP_JS, "args.offset = offset", "the page asks for the next lines by offset"
+    end
+
     # The page quotes the tool's citation and builds none of its own.
     def test_the_page_builds_no_citation_of_its_own
       refute_includes APP_JS, "citeText"

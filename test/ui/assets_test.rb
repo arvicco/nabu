@@ -105,6 +105,22 @@ module UI
       assert_match(/body\.ok \? noteBlock\(body\.note/, screen, "a corpus state is a plain note, not a failure")
     end
 
+    # The concordance screen: a nav entry, its route, the keyword column
+    # aligned with each context in its own direction, and the shown lines
+    # saved as a file the page builds itself (no request writes anything).
+    def test_the_concordance_screen_is_wired_and_saves_its_lines_in_the_page
+      assert_includes read("index.html"), '<a href="#concord" data-screen="concord">Concordance</a>'
+      js = read("app.js")
+      assert_includes js, "case \"concord\": return concordScreen(params);"
+      assert_includes js, "api(\"concord\""
+      assert_includes js, "text/tab-separated-values"
+      assert_includes js, "URL.createObjectURL"
+      assert_match(/function concordLabel\(record\)/, js)
+      css = read("app.css")
+      assert_includes css, ".kwic"
+      assert_match(/\.kwic \.left[^}]*text-align: right/, css)
+    end
+
     def test_no_font_is_bundled
       refute(files.any? { |name| name.match?(/\.(woff2?|ttf|otf)\z/i) })
       refute_match(/@font-face/, read("app.css"))

@@ -347,8 +347,9 @@ module Nabu
       Start Nabu Server: pages served from this computer and opened in your
       web browser, for reading the library without the command line —
       search, read a passage with its source, licence and date, look a word
-      up in the dictionaries, and open a sign card (hieroglyph or
-      cuneiform). The pages call the same read-only tools the assistants
+      up in the dictionaries, open a sign card (hieroglyph or
+      cuneiform), and see a word in context (the concordance, its lines
+      counted, ordered, paged and saved as a file). The pages call the same read-only tools the assistants
       use (`nabu mcp`), in this process: every database is opened read-only,
       restricted-licence texts are never shown, and the pages fetch nothing
       from the network.

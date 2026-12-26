@@ -957,7 +957,8 @@ decision: the field moves fast, we keep control; the conformant core is
 `bin/nabu server` serves a small set of pages, titled "Nabu Server", from the
 reader's own machine and opens them in the browser: search, read a passage
 with its source, licence and date (the translation beside it, the document
-around it, a ready citation), define a word, and the sign card. It is the
+around it, a ready citation), define a word, the sign card, and the
+concordance. It is the
 reader-side twin of §9 and adds no engine of its own.
 
 - **Same server, same tools.** `lib/nabu/ui/app.rb` (`UI::App`) is a second
@@ -966,7 +967,7 @@ reader-side twin of §9 and adds no engine of its own.
   built by the one `mcp_tools` builder) in the same process, so the pages
   get exactly what an assistant gets: read-only handles, restricted classes
   withheld, bounded answers, corpus states as notes. Endpoints: `POST
-  /api/search|show|define|char` (a JSON object of arguments; only the
+  /api/search|show|define|char|concord` (a JSON object of arguments; only the
   reader's filters pass — `include_restricted` and every other argument are
   a 400, so the browser can never ask for withheld text) and `GET
   /api/about`. Each answer wraps the tool result as `{ok, data, note,
@@ -1016,6 +1017,27 @@ reader-side twin of §9 and adds no engine of its own.
   plain note; the failure colour is kept for a request that failed. The
   tool's notes carry no phase code, no tool name and no talk of contracts
   (`test/mcp/tools_wording_test.rb`).
+- **The concordance screen** (`#concord`) asks nabu_concord on
+  `/api/concord`, which passes the reader's arguments only — `query` or
+  `lemma`, `lang`, `source`, `from`/`to`/`century`, `sort`, `limit`,
+  `offset` (never `include_restricted`, `sample`, `format`, `license`).
+  The lines are one CSS grid of four columns (before · keyword · after ·
+  label), so the keyword column lines up down the page; each context is a
+  flex cell anchored on the keyword's side and clipped on its far side. A
+  right-to-left line (its first strong letter decides) puts its words
+  before the keyword in the right column and its words after in the left,
+  each cell `dir="auto"`, so it aligns on the same keyword column. Above
+  the lines: the tool's `counts` — the matches read by language, century
+  and source (Query::Concord#tally, one metadata read over the pool; the
+  tool's record, so an assistant gets it too); a language or source
+  narrows the concordance. The "Before"/"After" headers order by the word
+  before/after (`left1`/`right1`); the form offers every order the tool
+  has. Pages of 25 lines ride the tool's `offset` (within the matches
+  read). The keyword and "Read" open the passage in the read screen,
+  centred in its window. "Save these lines" builds a tab-separated file of
+  the shown lines in the page (a Blob download; the server writes
+  nothing). Each line carries a language-and-date label from the row's
+  `date` (nabu_search's hit shape: span, basis, century).
 - **Not yet.** No setup screens (choosing, fetching, progress): they write
   to the library and get their own design.
 

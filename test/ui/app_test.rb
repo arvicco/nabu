@@ -193,6 +193,35 @@ module UI
       ], tools.calls
     end
 
+    # The concordance screen passes the reader's arguments of nabu_concord
+    # (the words or a lemma, language, source, date window, order, how many
+    # and from where) and nothing else: no restricted classes, no sample,
+    # no serialized export, no licence or kind switches.
+    def test_concord_takes_the_readers_arguments_and_refuses_the_rest
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      args = { "query" => "arma", "lang" => "lat", "source" => "perseus", "from" => -50, "to" => 50,
+               "century" => -1, "sort" => "right1", "limit" => 25, "offset" => 25 }
+      assert_equal 200, server.call(post("/api/concord", args)).status
+      assert_equal 200, server.call(post("/api/concord", { "lemma" => "λόγος" })).status
+      %w[include_restricted sample seed format license kind axis].each do |switch|
+        response = server.call(post("/api/concord", { "query" => "arma", switch => "x" }))
+        assert_equal 400, response.status, switch
+        assert_match(/#{switch}/, json_body(response).fetch("error"))
+      end
+      assert_equal [["nabu_concord", args], ["nabu_concord", { "lemma" => "λόγος" }]], tools.calls
+    end
+
+    def test_concord_endpoint_answers_the_lines_without_restricted_ones
+      body = json_body(real_app.call(post("/api/concord", { "query" => "μῆνιν" })))
+
+      assert body.fetch("ok")
+      rows = body.dig("data", "rows")
+      assert_equal(["urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1"], rows.map { |row| row.fetch("urn") })
+      assert_equal "μῆνιν", rows.first.fetch("keyword")
+      refute_includes JSON.generate(body), "μυστικον", "restricted text never reaches the page"
+    end
+
     def test_a_tool_argument_error_is_a_note_not_a_crash
       tools = Object.new
       def tools.call(*) = raise(Nabu::MCP::Tools::InvalidArguments, "nabu_show needs a urn")
