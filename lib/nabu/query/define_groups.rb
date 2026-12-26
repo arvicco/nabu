@@ -73,7 +73,11 @@ module Nabu
       # Define's convention, its reconstructions shown with their asterisk.
       PROTO_SUFFIX = "-pro"
 
-      Overview = Data.define(:term, :words, :entries, :languages, :dictionaries, :summary)
+      # +entries+ counts the rows grouped; +hidden+ the matched rows a limit
+      # held back (0 without one).
+      Overview = Data.define(:term, :words, :entries, :languages, :dictionaries, :summary, :hidden) do
+        def initialize(hidden: 0, **) = super
+      end
       Word = Data.define(:key, :headword, :match, :rule, :languages, :entries, :dictionaries)
       Language = Data.define(:language, :lect, :language_name, :lect_name, :family, :branch, :look_alike,
                              :senses, :entries, :dictionaries, :urns)
@@ -90,15 +94,20 @@ module Nabu
         @ranking = ranking
       end
 
-      def build(lookup)
+      # +limit+ (nil = all) bounds the overview as it bounds the entries:
+      # the first +limit+ matched rows in rank order are grouped, the rest
+      # counted in +hidden+.
+      def build(lookup, limit: nil)
         rows = lookup.matches
+        hidden = limit ? [rows.size - limit, 0].max : 0
+        rows = rows.first(limit) if limit
         term = lookup.term.to_s
         lects = rows.empty? || @labels.nil? ? {} : @labels.shelf_lects(rows.map { |r| r.fetch(:dictionary_slug) }.uniq)
         words = word_groups(rows, term, lects)
         Overview.new(term: term, words: words, entries: rows.size,
                      languages: words.flat_map(&:languages).map { |l| language_key(l) }.uniq.size,
                      dictionaries: rows.map { |r| r.fetch(:dictionary_slug) }.uniq.size,
-                     summary: summary(term, words, rows))
+                     summary: summary(term, words, rows), hidden: hidden)
       end
 
       # The first words of an entry's body (+row+: :headword, :body), its

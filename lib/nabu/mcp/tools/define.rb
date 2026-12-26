@@ -42,7 +42,9 @@ module Nabu
         "inside each language its senses — glosses equal or contained merged, each with the " \
         "dictionaries giving it and the headword matched (romanized when held; `matched` says how a " \
         "row reached by a romanization or another spelling was found); a sense from_body " \
-        "quotes the entry's opening where it has no short gloss. `summary` counts it in words. " \
+        "quotes the entry's opening where it has no short gloss. `summary` counts it in words. A `limit` you give " \
+        "bounds the groups as it bounds the entries (the first rows in rank order; `groups_more` counts the " \
+        "rest — leave limit out to group them all). " \
         "The owner's own notes on an entry ride along in `notes` — " \
         "useful curatorial context. `stages` joins the word to the dictionaries of its earlier and " \
         "later stages (Old English cyning → Middle English king) by the etymologies and descendant " \
@@ -162,7 +164,8 @@ module Nabu
                                              per_dictionary: dictionary ? nil : ranking.homograph_cap,
                                              exclude_license: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES)
         stages = dictionary ? [] : define_stages(catalog, lookup.entries, include_restricted: include_restricted)
-        render_define_lookup(lookup, lemma: lemma, limit: limit, catalog: catalog, stages: stages)
+        render_define_lookup(lookup, lemma: lemma, limit: limit, catalog: catalog, stages: stages,
+                                     group_limit: args.key?("limit") ? limit : nil)
       end
 
       # The same word in its other stages (Query::WordStages), the card's
@@ -292,7 +295,9 @@ module Nabu
       # dictionary holding the headword, the entries in rank order, and a
       # note naming what the caps held back. Each served entry carries its
       # owner notes (P24-1) — the note lane on the dictionary surface.
-      def render_define_lookup(lookup, lemma:, limit:, catalog:, stages: [])
+      # +group_limit+ is the limit the caller gave (nil when none): it bounds
+      # the groups as it bounds the entries, the rest counted in groups_more.
+      def render_define_lookup(lookup, lemma:, limit:, catalog:, stages: [], group_limit: nil)
         return json(entries: [], note: define_miss_note(lemma)) if lookup.entries.empty?
 
         # Each overview row and entry carries its labels (tools/labels.rb):
@@ -313,9 +318,10 @@ module Nabu
           note: define_lookup_note(lookup, limit)
         }
         payload[:stages] = stages.map { |stage| stage_payload(stage) } unless stages.empty?
-        groups = Query::DefineGroups.new(labels: record_labels(catalog)).build(lookup)
+        groups = Query::DefineGroups.new(labels: record_labels(catalog)).build(lookup, limit: group_limit)
         payload[:groups] = groups.words.map { |word| define_word_payload(word) }
         payload[:summary] = groups.summary
+        payload[:groups_more] = groups.hidden if groups.hidden.positive?
         json(payload)
       end
 

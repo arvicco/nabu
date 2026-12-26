@@ -3113,8 +3113,9 @@ module MCP
       seed_shelf
       shelf_row("bailly", "μῆνις", entry_id: "μῆνις:2", gloss: "colère durable, ressentiment", language: "grc")
       shelf_row("wiktionary-grc", "μῆνις", entry_id: "μῆνις:noun", gloss: "wrath", language: "grc")
-      out = payload(call("nabu_define", { "lemma" => "μῆνις", "limit" => 1 }))
+      out = payload(call("nabu_define", { "lemma" => "μῆνις" }))
       %w[overview entries total note].each { |key| assert out.key?(key), "existing key #{key} kept" }
+      refute out.key?("groups_more"), "no limit given: every row grouped"
       groups = out.fetch("groups")
       assert_equal 1, groups.size
       word = groups.first
@@ -3128,6 +3129,18 @@ module MCP
       assert_equal %w[lsj wiktionary-grc], wrath.fetch("dictionaries").sort
       assert_equal [{ "headword" => "μῆνις" }], wrath.fetch("headwords")
       assert_equal "3 entries in 3 dictionaries: your word μῆνις in grc (3 entries).", out.fetch("summary")
+    end
+
+    # A limit the caller gives bounds the groups as it bounds the entries:
+    # the first rows in rank order, the rest counted in groups_more.
+    def test_define_limit_bounds_the_groups_and_counts_the_rest
+      seed_shelf
+      shelf_row("bailly", "μῆνις", entry_id: "μῆνις:2", gloss: "colère durable, ressentiment", language: "grc")
+      shelf_row("wiktionary-grc", "μῆνις", entry_id: "μῆνις:noun", gloss: "wrath", language: "grc")
+      out = payload(call("nabu_define", { "lemma" => "μῆνις", "limit" => 1 }))
+      urns = out.fetch("groups").flat_map { |w| w.fetch("languages") }.flat_map { |l| l.fetch("urns") }
+      assert_equal [out.fetch("entries").first.fetch("urn")], urns, "the first row in rank order, as the entries"
+      assert_equal 2, out.fetch("groups_more")
     end
 
     # No null gloss anywhere in the record: an overview row whose dictionary

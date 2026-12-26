@@ -1179,14 +1179,29 @@ module Nabu
         return if lookup.total < 2
 
         labels = Nabu::Query::RecordLabels.new(catalog: catalog, lects: Nabu::Lects.load_default)
-        groups = Nabu::Query::DefineGroups.new(labels: labels).build(lookup)
+        groups = Nabu::Query::DefineGroups.new(labels: labels).build(lookup, limit: define_group_limit)
         say groups.summary
         groups.words.each do |word|
           say ""
           say word.match == "exact" ? "Your word: #{word.headword}" : "Similar word: #{word.headword} — #{word.rule}"
           word.languages.each { |language| print_define_language(language) }
         end
+        if groups.hidden.positive?
+          say ""
+          say "… #{groups.hidden} more #{groups.hidden == 1 ? 'entry is' : 'entries are'} not in this overview " \
+              "(raise --limit, or leave it out, to group them all)"
+        end
         say ""
+      end
+
+      # A --limit the reader gave bounds the overview as it bounds the
+      # entries; the untouched default (Define::DEFAULT_LIMIT, the
+      # define_by_meaning precedent) and --long group every match.
+      def define_group_limit
+        limit = options[:limit].to_i
+        return nil if options[:long] || limit == Nabu::Query::Define::DEFAULT_LIMIT
+
+        limit
       end
 
       # A matched headword: its own script, the shelf's Latin spelling, and

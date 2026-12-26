@@ -245,6 +245,22 @@ module Query
                    "3 similar words — arha, arhant, arh — in 9 languages (19 entries).", groups.summary
     end
 
+    # A limit bounds the overview as it bounds the entries: the first rows
+    # in rank order, the rest counted.
+    def test_a_limit_keeps_the_first_rows_in_rank_order_and_counts_the_rest
+      loaded = sets
+      catalog = load_catalog(loaded)
+      lookup = Nabu::Query::Define.new(catalog: catalog, lects: nil, lila: nil, verb_lemma: nil,
+                                       form_tables: nil, form_lemma: FORMS).lookup("Arhat", limit: nil)
+      groups = Nabu::Query::DefineGroups.new(labels: FixtureLabels.new(loaded)).build(lookup, limit: 1)
+      first = lookup.matches.first
+      assert_equal 1, groups.entries
+      assert_equal 24, groups.hidden
+      urns = groups.words.flat_map(&:languages).flat_map(&:urns)
+      assert_equal [first.fetch(:urn)], urns
+      assert_equal 0, overview.hidden, "no limit, nothing held back"
+    end
+
     def test_the_overview_is_deterministic
       assert_equal overview, overview
     end

@@ -692,6 +692,15 @@ class CLITest < Minitest::Test
       assert_match(/… 2 more entries match/, out)
       assert_match(/homographs capped at 3 per dictionary: ducange \+2/, out)
 
+      # --limit bounds the overview as it bounds the entries: the first
+      # row in rank order, the rest counted with the way to see them.
+      one, = with_config(config) { run_cli(%w[define aqua --lang lat --limit 1]) }
+      overview_part = one.split("\n\năqua [lat]").first
+      assert_match(/body of n3259 — ăqua · lewis-short/, overview_part)
+      refute_match(/AQUA/, overview_part, "Du Cange's rows are past the limit")
+      assert_match(/^… 5 more entries are not in this overview \(raise --limit, or leave it out, to group them all\)$/,
+                   overview_part)
+
       long, = with_config(config) { run_cli(%w[define aqua --lang lat --long]) }
       assert_match(/^ {4}6\. sense 5 — AQUA · ducange$/, long, "--long prints every sense")
       refute_match(/more senses/, long)
