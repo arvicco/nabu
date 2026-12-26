@@ -221,3 +221,16 @@ svg.dsc-sw .n.wk { stroke: var(--accent); stroke-width: 2.2; }
 .dsc-list li { margin: 3px 0; }
 .dsc-from { color: var(--mute); font-size: .9em; }
 @media print { .dsc-fig { overflow: visible; } }
+/* The command line under an answer: the command in a fixed-width face, a
+   Copy button and the link to the Quickstart; long commands wrap, never clip. */
+.cmdline { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 6px; padding: 8px 10px; margin: 8px 0 12px; }
+.cmd-head { margin: 0 0 4px; font-size: .85em; color: var(--mute); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.cmd-head b { color: var(--fg); font-weight: 600; }
+.cmd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+code.cmd { flex: 1 1 240px; min-width: 0; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--fg);
+  background: var(--chip); border-radius: 4px; padding: 4px 8px; white-space: pre-wrap; word-break: normal;
+  overflow-wrap: anywhere; }
+.cmdline button:focus-visible, .cmdline a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cmd-status { font-size: .85em; color: var(--mute); }
+.cmd-note { margin: 6px 0 0; font-size: .85em; color: var(--mute); }

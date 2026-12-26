@@ -240,6 +240,53 @@ order with its language, dates, the relation and the dictionary that
 states it, for screen readers and for print. A narrow window scrolls the
 drawing sideways rather than squeezing it.
 
+## From the page to the command line
+
+Every screen shows, under its form and as soon as an answer is drawn, a
+box headed *The same from the command line*: the `nabu` command that
+gives the same answer in a terminal, in a fixed-width face, with a
+**Copy** button (it says *Copied.*, or selects the command when the
+browser refuses the clipboard) and a *How to run this* link to the
+[Quickstart](https://arvicco.github.io/nabu/quickstart/). The pages are
+meant as a way in: what the reader does with the mouse, the box shows as
+a command to type next time.
+
+- **Every field is an option.** The words typed are the command's
+  argument; each box or choice of the form is its option (`--lang`,
+  `--source`, `--sort`, `--as` …), and so is the number of results the
+  page asks for (`--limit 20` on Search, `--limit 10` on the Dictionary).
+  A setting the page leaves to the program is written only where the
+  command's own default differs: the Concordance draws 40 characters of
+  context either side, as the command does, so no `--width` appears.
+- **Quoted as a shell needs it.** A phrase in double quotes goes inside
+  single quotes (`nabu search '"arma virumque"' --limit 20`); a word with
+  an apostrophe goes in double quotes (`nabu search "Rome's"`); Greek,
+  Hebrew, cuneiform and Han characters stand as typed; a year before the
+  common era is joined to its option (`--from=-300`).
+- **It follows the page.** *Later lines* in the Concordance, another
+  order, another reading of a sign, a narrower tone, or the translation
+  opened beside a passage (`nabu show … --parallel eng`, the language the
+  page chose named) each replace the line with the command for what is
+  now shown.
+- **Built by the program, never by the page.** The command comes with
+  the answer from the same tool that answered, written from the request
+  it ran, so it cannot drift from what was shown; an AI assistant
+  connected to the library receives the same command with each answer.
+  The suite runs every such command through the real command table
+  against a test library and checks it gives the same texts in the same
+  order.
+
+**What the command line cannot do yet.** Where the page does something
+no option of the command does, the box says so in a sentence under the
+command, and the command shown is the nearest that gives the same texts:
+
+| On the page | At the command line |
+|---|---|
+| A Concordance page after the first | prints the lines from the first |
+| A document or translation cut short | prints every line |
+| A page of a long Han reading list | lists every character at once |
+| A Descent node opened (*+N more*) or *Draw from this entry* | prints the line of descent as text, from every entry that names the word |
+
 ## Stop it
 
 Press **Ctrl-C** in the window where you typed the command. The pages in

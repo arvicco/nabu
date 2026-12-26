@@ -145,7 +145,9 @@ private research.
 It serves this computer only (127.0.0.1; no other machine can open it),
 it is read-only, and it never shows texts held under a restricted
 licence. The pages ask the same tools an AI assistant uses, so both give
-the same answers.
+the same answers. Under every answer the page shows the `nabu` command
+that gives it in a terminal, with a Copy button — a way into the command
+line.
 
 ![Nabu Server's Read screen: the opening of the Aeneid with its date, upstream, licence and citation](site/assets/img/server/read.png)
 

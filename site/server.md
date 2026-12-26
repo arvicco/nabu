@@ -168,6 +168,39 @@ date, kind of text, place and licence, each where the library knows
 it. A dashed outline marks a language stage assigned with less than
 full certainty.
 
+## From the page to the command line
+
+The pages also teach the command line. Under the form of every screen,
+as soon as an answer is drawn, a box headed *The same from the command
+line* shows the `nabu` command that gives the same answer in a terminal,
+with a **Copy** button and a *How to run this* link to the
+[Quickstart]({{ '/quickstart/' | relative_url }}). Every field of the
+form is there as the command's own option, quoted the way a shell needs
+it — a phrase in double quotes inside single quotes, Greek, Hebrew or
+cuneiform as typed:
+
+```
+nabu search '"Tantae molis erat"' --source perseus-latin --limit 3
+nabu define ἀρετή --lang grc --limit 10
+nabu show urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1 --context 12
+nabu concord ἐπιούσιον --source sblgnt --sort right1 --limit 25
+```
+
+The line follows the page: *Later lines* in the Concordance, another
+order, another reading of a sign, a translation opened beside a passage
+(`--parallel eng`) each give their own command. The command is written
+by the same program that answered, from the very request it answered, so
+it gives the same texts in the same order.
+
+Where the page does something the command line cannot do yet, the box
+says so in a sentence under the command instead of showing one that
+gives something else: a Concordance page after the first (the command
+prints from the first line), a document cut short on the page (the
+command prints every line), a page of a long Han reading list (the
+command lists every character at once), and a Descent drawing opened
+further at one word or started from one chosen entry (the command prints
+the line of descent as text).
+
 ## Where the answers come from
 
 The pages ask the same read-only tools an AI assistant uses when it is
