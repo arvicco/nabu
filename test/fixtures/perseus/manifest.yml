@@ -310,3 +310,27 @@ files:
       Epictetus edition-coverage sample, cut from the local canonical snapshot
       2026-12-26: teiHeader whole; sentences preface, 1 and 2 kept; the rest
       removed.
+  - path: attic/latinLit/live/data/phi0474/__cts__.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/__cts__.xml
+    whole: true
+    trim: none (metadata file kept whole; copied from the local canonical snapshot 2026-12-26)
+  - path: attic/latinLit/live/data/phi0474/phi051/__cts__.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi051/__cts__.xml
+    whole: true
+    trim: none (metadata file kept whole; copied from the local canonical snapshot 2026-12-26)
+  - path: attic/latinLit/live/data/phi0474/phi051/phi0474.phi051.perseus-eng2.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi051/phi0474.phi051.perseus-eng2.xml
+    whole: false
+    trim: >-
+      Cato Maior superseded-attic sample, cut from the local canonical
+      snapshot 2026-12-26: teiHeader whole; the translation div kept to its
+      first three section divs; the rest removed.
+  - path: attic/latinLit/retired/data/phi0474/phi051/phi0474.phi051.perseus-eng1.xml
+    refetchable: false
+    provenance: local-trim
+    reason: upstream deleted this edition (kept in the box's canonical/perseus-latin/.attic/) — re-cut per README
+    copied: "2026-12-26"
+    whole: false
+    trim: >-
+      teiHeader whole; the translation div kept to its first six children
+      (sections 1-3 of chapter 1, cited by milestones); the rest removed.

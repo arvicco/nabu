@@ -144,3 +144,25 @@ cut: removed divs only, nothing rewritten).
 - `versions/greekLit/data/tlg0557/tlg003a/` — Epictetus, Enchiridion:
   `perseus-eng4` cites section.sentence (section A, sentences 1–3);
   `perseus-eng3` cites sentence alone (preface, 1, 2).
+
+## Superseded attic copy (`attic/`)
+
+A work folder with its attic, for the rule that skips an attic copy which
+does not parse while its work holds a live edition of the same language
+(`Perseus#parse`, "Superseded attic copies"). Cut 2026-12-26 from the
+box's `canonical/perseus-latin/` (a DOM cut: trailing body children
+removed, nothing rewritten).
+
+The test assembles a workdir from the two halves: `live/` is the work's
+live tree, `retired/` goes under the workdir's `.attic/` (a dot folder is
+not kept in the fixture tree itself).
+
+- `attic/latinLit/retired/data/phi0474/phi051/phi0474.phi051.perseus-eng1.xml`
+  — Cicero, Cato Maior, Falconer's translation as upstream encoded it
+  until it was replaced: the header declares div citation (chapter/section divs)
+  over a body cited by milestones, so it does not parse. Upstream deleted
+  it; the box keeps it in the attic. Kept: the teiHeader and the first
+  six children of the translation div (sections 1–3).
+- `attic/latinLit/live/data/phi0474/phi051/phi0474.phi051.perseus-eng2.xml` —
+  its live successor, the same translation re-encoded with section divs.
+  Kept: the teiHeader and the first three section divs.

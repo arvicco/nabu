@@ -165,6 +165,21 @@ module Nabu
       # refs (language "eng") anchor on div[@type="translation"] with an
       # edition-typed fallback; originals keep the parser's default — so a
       # flag-off adapter never constructs a non-default parser call.
+      #
+      # == Superseded attic copies
+      #
+      # An edition upstream retired lives on in the attic and loads as a
+      # retired document. When such a copy does not parse while its work
+      # holds a live edition of the same language, the text it carried is
+      # served by that successor: the copy is SKIPPED BY RULE
+      # (Nabu::DocumentSkipped, naming the successor), never a quarantine
+      # repeated on every sync. Census over the held perseus-latin attic,
+      # 2026-12-26: five such copies, all Cicero translations whose eng2
+      # successor is the same translation re-encoded — phi0474.phi051,
+      # phi053 and phi055 perseus-eng1 (div citation declared over a body
+      # cited by milestones), phi056 and phi057 perseus-eng1 (duplicate
+      # citations). A live file that does not parse, or an attic copy whose
+      # work holds no live edition of its language, still quarantines.
       def parse(document_ref)
         language = document_ref.metadata["language"]
         options = language == TRANSLATION_LANGUAGE ? { division_types: TRANSLATION_DIVISION_TYPES } : {}
@@ -176,6 +191,14 @@ module Nabu
           **options
         )
         with_metadata(document, edition_metadata(document_ref))
+      rescue Nabu::ParseError => e
+        successor = live_successor(document_ref) or raise
+        raise Nabu::DocumentSkipped.new(
+          "#{File.basename(document_ref.path)}: superseded attic copy that does not parse " \
+          "(#{e.message.delete_prefix("#{document_ref.path}: ").split('; ').first}); the live #{successor} holds " \
+          "the work in #{language}",
+          reason: "superseded attic copy"
+        )
       end
 
       # The edition's catalog + header metadata (aggressive mining):
@@ -235,6 +258,26 @@ module Nabu
       end
 
       private
+
+      ATTIC_SEGMENT = "#{File::SEPARATOR}#{Nabu::Adapter::ATTIC_DIRNAME}#{File::SEPARATOR}".freeze
+      private_constant :ATTIC_SEGMENT
+
+      # The file name of the live edition of +ref+'s work and language that
+      # supersedes a retained (attic) +ref+, or nil (a live ref, or no live
+      # edition of that language in the work's live folder).
+      def live_successor(ref)
+        return nil unless ref.metadata[Nabu::Adapter::RETAINED_KEY]
+
+        live_dir = File.dirname(ref.path.sub(ATTIC_SEGMENT, File::SEPARATOR))
+        return nil if live_dir == File.dirname(ref.path)
+
+        language = ref.metadata["language"]
+        Dir.glob(File.join(live_dir, "*.xml")).filter_map do |path|
+          name = File.basename(path).match(FILENAME) or next
+          version, edition_language = classify_edition(name[:edition])
+          [version_key(version), File.basename(path)] if version && edition_language == language
+        end.max&.last
+      end
 
       def with_metadata(document, metadata)
         return document if metadata.empty?
