@@ -32,6 +32,7 @@ run on the live library on 25 December 2026 and answered as described.
 | Walk a word's etymology | `nabu etym LEMMA` | `nabu_etym` | `nabu etym богъ --lang chu` — \*bogъ, then \*bʰeh₂g- |
 | Cognates side by side | `nabu cognates TARGET` | `nabu_cognates` | `nabu cognates "LUKE 14.34" --langs got,chu` — Gothic *salt* beside Slavonic *солъ* |
 | A word's history | `nabu lemma FORM` | `nabu_lemma` | `nabu lemma tulit --lang lat` — a form of *fero*, with the card's command |
+| A word's company · a period's words | `nabu collocates LEMMA` · `nabu keywords` | `nabu_collocates` | `nabu keywords --lang grc --century -4 --against 2` — *nomos*, *dikaios*, *dikastes* mark fourth-century BCE Greek off from the second century CE |
 | Names of people and places | `nabu entity NAME` · `nabu person NAME` | `nabu_entity` | `nabu entity Κροῖσος` — every passage naming Croesus, counted exactly |
 | Word senses | `nabu sense TERM` | — | `nabu sense finger` — the finger of the hand apart from the measure |
 | Signs and characters | `nabu char CHAR` · `nabu signs TEXT` · `nabu info QUERY` | `nabu_char` · `nabu_signs` | `nabu signs "lugal-e e2 mu-du3"` — sign by sign, 𒈗 𒂊 𒂍 𒈬 𒆕 |
@@ -740,6 +741,26 @@ $ bin/nabu vocab --by-century 'στρατηγ*' --lang grc
 ```
 
 peaks in the second century CE.
+
+**Collocates and keywords** (December 2026). `nabu collocates LEMMA
+--lang CODE` ranks the lemmas found together with a lemma by logDice
+(Rychlý 2008), each with the passages they share and its own passages;
+together means the same passage, not a window of words, and the answer
+says so. A lemma in more than 10,000 passages is read through an evenly
+spread sample, and the answer says that too. `--with LEMMA` opens the
+passages holding both. `nabu keywords` sets one subcorpus against
+another — a language narrowed by century and source, against another
+century, language or source — and ranks the lemmas commoner in the first
+by log-likelihood, with the log ratio beside it:
+
+```
+$ bin/nabu keywords --lang grc --century -4 --against 2
+$ bin/nabu keywords --lang goh --against-lang gmh
+```
+
+Both read only precompiled data (the lemma index and its frequency
+table; the lemma rollup). The assistant reads collocates as
+`nabu_collocates`.
 
 ## Ask your model
 

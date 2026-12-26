@@ -58,6 +58,8 @@ module Nabu
       CONCORD_CLI_WIDTH = 40
       # const: mirrors the command's own default; the law test pins it.
       SEARCH_CLI_WINDOW = 10
+      # const: mirrors the command's own default; the law test pins it.
+      COLLOCATES_CLI_LIMIT = 20
 
       # How the show tool's note words a cut answer (Tools#document_payload,
       # #range_payload, #parallel_payload).
@@ -109,6 +111,12 @@ module Nabu
             option("limit", tool_default: Tools::CONCORD_DEFAULT_LIMIT, cli_default: CONCORD_CLI_LIMIT,
                             max: Tools::CONCORD_MAX_LIMIT)
           ]
+        },
+        "nabu_collocates" => {
+          command: "collocates", positional: "lemma",
+          options: [option("lang"), option("with"), option("tier"), option("min"),
+                    option("limit", tool_default: Tools::COLLOCATES_DEFAULT_LIMIT, cli_default: COLLOCATES_CLI_LIMIT,
+                                    max: Tools::COLLOCATES_MAX_LIMIT)]
         },
         "nabu_etym" => {
           command: "etym", positional: "lemma",
@@ -305,6 +313,8 @@ module Nabu
         end
         [positional, options]
       end
+
+      def refine_collocates(positional, options) = [positional, options]
 
       def refine_etym(positional, options)
         if text(@args["entry"])

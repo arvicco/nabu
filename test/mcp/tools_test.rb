@@ -170,11 +170,11 @@ module MCP
 
     # -- definitions -----------------------------------------------------------
 
-    def test_definitions_lists_the_sixteen_tools_with_json_schemas
+    def test_definitions_lists_the_seventeen_tools_with_json_schemas
       defs = tools.definitions
       assert_equal(%w[nabu_search nabu_show nabu_concord nabu_align nabu_define nabu_etym
                       nabu_parallels nabu_cognates nabu_links nabu_char nabu_place nabu_signs
-                      nabu_clarify nabu_entity nabu_lemma nabu_status],
+                      nabu_clarify nabu_entity nabu_lemma nabu_collocates nabu_status],
                    defs.map { |d| d[:name] })
       defs.each do |definition|
         refute_empty definition[:description]

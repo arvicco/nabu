@@ -949,7 +949,7 @@ decision: the field moves fast, we keep control; the conformant core is
   `bin/nabu mcp` entrypoint's job (P8-2). stdout carries protocol messages
   ONLY.
 - **Tools** (`mcp/tools.rb`, the explicit registry, plus one partial per
-  tool under `mcp/tools/`): sixteen read-only tools — the
+  tool under `mcp/tools/`): seventeen read-only tools — the
   founding trio `nabu_search` (full-text XOR lemma, lang/license/limit),
   `nabu_show` (passage/document/range urn, `parallel`), `nabu_status`
   (coverage: sources, counts, languages, license classes, last-sync
@@ -967,7 +967,7 @@ decision: the field moves fast, we keep control; the conformant core is
   distance, so a swapped letter pair is one edit) — derived by `Indexer.rebuild!` as stage `clarify`,
   refreshed per source by `refresh_source!` when present (never
   bootstrapped by a sync), re-derived standalone by the stage reconcile or
-  `rake index:clarify`), `nabu_entity` (passages naming a person), and `nabu_lemma`, the lemma card (`Query::LemmaProfile`: the per-century and per-stage curve with rates per million lemmatized words and their denominators, read from `lemma_rollup` + `lemma_denominators`). Translation only: all query logic stays in
+  `rake index:clarify`), `nabu_entity` (passages naming a person), `nabu_collocates` (a lemma's collocates by logDice over passage co-occurrence, `Query::Collocates`: the lemma index's postings and passage indexes and the precompiled `lemma_frequencies`, a common lemma read through an evenly spread sample of 10,000 of its passages, said so in the answer), and `nabu_lemma`, the lemma card (`Query::LemmaProfile`: the per-century and per-stage curve with rates per million lemmatized words and their denominators, read from `lemma_rollup` + `lemma_denominators`). Translation only: all query logic stays in
   `lib/nabu/query/`. The tool table is a hash; a new surface is one entry
   (with its display `title`) + handler. Every `tools/list` entry carries the
   MCP tool metadata: `title` and `annotations: {title, readOnlyHint: true}`

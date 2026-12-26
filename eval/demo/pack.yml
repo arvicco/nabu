@@ -574,6 +574,30 @@ tasks:
           - {path: curve.0.century, equals: undated}
           - {path: curve.0.gold.occurrences, equals: 36}
 
+  # -- collocates --------------------------------------------------------------
+  - id: collocates-bara-then-lines
+    difficulty: chain
+    question: >-
+      Which lemmas keep company with the Strong's lemma "1254 a" (bara,
+      "create") in the Hebrew of the demo library, and where do the two
+      strongest companions stand together?
+    answer: >-
+      A ranking by logDice over the passages holding bara (same-passage
+      co-occurrence, each row with its passages together and its own
+      passages), then the passages holding bara and the top collocate,
+      with their exact number.
+    steps:
+      - tool: nabu_collocates
+        args: {lemma: "1254 a", lang: hbo, min: 2}
+        expect:
+          - {path: status, equals: ok}
+          - {path: rows, min_size: 1}
+      - tool: nabu_collocates
+        args: {lemma: "1254 a", lang: hbo, with: "${1.rows.0.lemma}"}
+        expect:
+          - {path: status, equals: ok}
+          - {path: passages, min_size: 1}
+
   # -- clarify -----------------------------------------------------------------
   - id: clarify-resolve-joannes
     difficulty: lookup

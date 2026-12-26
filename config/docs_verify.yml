@@ -276,10 +276,10 @@ steps:
       {"jsonrpc":"2.0","id":2,"method":"tools/list"}
     claim:
       page: docs/mcp.md
-      quote: "## 2. The sixteen tools"
+      quote: "## 2. The seventeen tools"
     expect:
       exit: 0
-      mcp_tools: 16
+      mcp_tools: 17
 
   - id: mcp-user-scope
     run: cd / && BUNDLE_GEMFILE={root}/Gemfile bundle exec {root}/bin/nabu mcp
@@ -294,7 +294,7 @@ steps:
       quote: "`bundle exec` both read `BUNDLE_GEMFILE`, so the corpus resolves from any directory."
     expect:
       exit: 0
-      mcp_tools: 16
+      mcp_tools: 17
 
   # -- grow the library: enable, then sync ----------------------------------
   - id: enable-celtic

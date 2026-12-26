@@ -53,8 +53,8 @@ module Nabu
     # demand (SourceRegistry::Entry#adapter_class). Every other command,
     # and these with a writing flag, boot the whole library.
     READER_COMMANDS = %w[
-      align axis char cite clarify cognates concord define entity etym help info kind language
-      lemma links list parallels person place search sense show signs tree version vocab
+      align axis char cite clarify cognates collocates concord define entity etym help info keywords kind
+      language lemma links list parallels person place search sense show signs tree version vocab
     ].freeze
     WRITING_FLAGS = /\A--(?:batch|restart|export|dry-run|workers)/
 

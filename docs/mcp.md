@@ -2,7 +2,7 @@
 
 `bin/nabu mcp` runs a **Model Context Protocol** server: a read-only,
 conversational surface over your local nabu corpus, spoken to by an AI client
-(Claude Code, Claude Desktop) over stdio. It exposes sixteen tools — search,
+(Claude Code, Claude Desktop) over stdio. It exposes seventeen tools — search,
 read by urn, concordance, cross-source alignment, dictionary lookup, the
 reconstruction walk, intertext (quotation/echo finding), cognates-in-parallel,
 the mined links graph, the place desk, the character card, the cuneiform
@@ -85,7 +85,7 @@ corpus. What you register today is what that surface promises.
 
 ---
 
-## 2. The sixteen tools
+## 2. The seventeen tools
 
 Every passage in every response carries **urn**, **language**, and
 **license_class** (search, concord, align, parallels, similar_to, and links
@@ -925,6 +925,29 @@ unbuilt denominators leave the counts alone with `denominators:
 "unbuilt"`. Aggregate counts only — `nabu_search` with `lemma` reads the
 attestations themselves.
 
+### `nabu_collocates`
+
+The strongest collocates of a lemma — the `nabu collocates` ranking for
+the assistant. `lemma` and `lang` are required; `lemma` folds like
+`nabu_search`'s lemma, and a stage in `lang` is refused as in every tool
+that reads the language alone. The payload ranks `rows` by logDice
+(Rychlý 2008: 14 + log2(2·f_xy / (f_x + f_y)), 14 the ceiling), each
+with `together` (the passages read that hold both lemmas), `passages`
+(the collocate's own passages in the language) and `log_dice`.
+`together` in the payload states what together means: the same passage,
+not a window of words. `node_passages` counts the lemma's passages;
+past 10,000 the tool reads an evenly spread sample of them
+(`read_passages`, `sampled: true`) and the score scales `together` to
+all. `min` (default 5) drops rarer company, `tier` reads `gold` or
+`silver` lemmas only, `limit` caps the rows (default 10, max 50). With
+`with` (a collocate) the answer is the passages holding both lemmas
+instead (`type: "collocate_lines"`): the exact `total` and the first
+`limit` passages, each with urn, language, license_class, source and a
+bounded text; research_private/restricted passages are left out unless
+`include_restricted`. The record carries the equivalent `command`. Read
+from the lemma index and its precompiled frequency table; an index
+without that table answers a note, never a scan.
+
 ### `nabu_status`
 
 Coverage of the corpus, and the tool to call to interpret an empty search
@@ -1293,6 +1316,8 @@ Live MCP servers serve the old schema until restarted.
 | Passages naming a person | `nabu entity NAME [--also NAME …] [--source] [--limit]` (the marked, lemma and form lanes; 2026-12-23) | `nabu_entity` — the same `Query::NameForms`; restricted classes withheld and counted; keys, substrings and `--type` stay CLI-only (the marked-name desk) | **added 2026-12-23** (pinned both sides) |
 | The reference normalizer | `nabu clarify QUERY [--limit]` (2026-10-22; the local desk shows restricted material too) | `nabu_clarify` — `Query::Clarify` over the catalog urn indexes + the fulltext clarify lane | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
 | The lemma card with rates per million words | `nabu lemma FORM [--lang CODE]` (per-century and per-stage counts, rates and denominators) | `nabu_lemma` — the same `Query::LemmaProfile`, rows carry `words` + `per_million`; `--earliest` stays with `nabu_search` `lemma` + `sort: "date"` | **added 2026-12-23** — new tool, read-only, aggregate counts only (pinned both sides) |
+| A lemma's collocates | `nabu collocates LEMMA --lang CODE [--with LEMMA] [--tier] [--min] [--limit]` (2026-12-26) | `nabu_collocates` — the same `Query::Collocates`; `with` lists the passages holding both, restricted classes left out unless `include_restricted` | **added 2026-12-26** — new tool, read-only (pinned both sides, the record's `command` ranks the same rows) |
+| Keywords of one subcorpus against another | `nabu keywords --lang CODE [--century N] [--source SLUG] --against N [--against-lang CODE] [--against-source SLUG]` (2026-12-26) | — not yet on this surface | CLI only |
 | Parallels score decomposition | `nabu parallels URN --explain [--long]` (2026-10-22: shared rows printed, zero rows counted by status, listed with `--long`) | `nabu_parallels` `explain: true` — `Query::ParallelsExplain` | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
 | Tibetan word-segmented rendering | `nabu show <urn> --segmented` (P54-2) | `nabu_show` `segmented: true` — present-only `segmented` key per passage record (`Query::Show#segmented_text`, one serializer); not-applicable calls carry `segmentation_note` | **added P54-2** (pinned, incl. the flag-off byte-identical case) |
 | Lect (nabu-lects) search filter | `search --lect LECT-ID` (P57-4) | `nabu_search` `lect` — query, lemma and near (since 2026-12-23); resolution-level filter (Nabu::Lects, prefix semantics), errors naming the module when nabu-lects is not synced | **added P57-4** (pinned; no frozen payload key changed) |
