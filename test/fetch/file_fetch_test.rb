@@ -190,6 +190,22 @@ class FileFetchTest < Minitest::Test
     assert_empty seen, "the state file and the attic must never read as upstream deletions"
   end
 
+  def test_a_declared_keep_path_is_never_reported_doomed
+    stub_file("<TEI>alpha</TEI>")
+    sync!
+    FileUtils.mkdir_p(File.join(@dir, "refresh", "batches"))
+    File.write(File.join(@dir, "refresh", "batches", "skip-000000.json"), "[]")
+    File.write(File.join(@dir, "refresh-not-kept.xml"), "stale")
+
+    stub_file("<TEI>beta</TEI>", last_modified: "Sat, 20 Jul 2019 12:07:26 GMT")
+    fetch = Nabu::FileFetch.new(url: URL, dir: @dir, filename: FILENAME, attic_dir: @attic, keep: ["refresh/"])
+    fetch.prepare!
+    assert_equal [File.join(@dir, "refresh-not-kept.xml")], fetch.doomed_paths,
+                 "a sibling fetch arm's tree inside the workdir is no upstream deletion; a prefix is a directory"
+    fetch.complete!
+    assert File.file?(File.join(@dir, "refresh", "batches", "skip-000000.json"))
+  end
+
   def test_http_failure_raises_file_fetch_error
     stub_request(:get, URL).to_return(status: 500)
     assert_raises(Nabu::FileFetch::Error) { sync! }

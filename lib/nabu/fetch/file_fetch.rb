@@ -88,9 +88,13 @@ module Nabu
       Result.new(sha: fetch.sha, atticked: fetch.atticked, not_modified: fetch.not_modified?)
     end
 
+    # +keep+: relative paths/prefixes under +dir+ that are NEVER treated as
+    # upstream deletions (a sibling fetch arm's files inside the same
+    # workdir — ZipFetch's keep, the same rule).
     def initialize(url:, dir:, filename:, attic_dir:, http: self.class.default_http, progress: nil,
-                   stream: false)
+                   stream: false, keep: [])
       @url = url
+      @keep = keep
       @stream = stream
       @staging = nil
       @dir = dir
@@ -246,7 +250,16 @@ module Nabu
       Dir.glob("**/*", File::FNM_DOTMATCH, base: @dir)
          .reject { |rel| rel.end_with?(".") }
          .select { |rel| File.file?(File.join(@dir, rel)) }
-         .reject { |rel| rel == STATE_FILE || (attic_prefix && rel.start_with?(attic_prefix)) }
+         .reject { |rel| rel == STATE_FILE || (attic_prefix && rel.start_with?(attic_prefix)) || kept?(rel) }
+    end
+
+    # Is +rel+ under one of the caller's keep paths (an exact file or a
+    # directory prefix)?
+    def kept?(rel)
+      @keep.any? do |entry|
+        prefix = entry.delete_suffix("/")
+        rel == prefix || rel.start_with?("#{prefix}/")
+      end
     end
 
     def attic_relprefix
