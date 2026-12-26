@@ -64,7 +64,16 @@ folios it falls in, and the grain is named under the pair ("folio 72b",
 "paragraphs 7.137–7.141" from the Tibetan side). Where two texts are
 paired only as whole works, the page says that the exact counterpart is
 not marked and opens the other side at the same proportion of the way
-through, marked approximate (a dashed rule beside it). A language the
+through, marked approximate (a dashed rule beside it). A parallel that
+another source states is offered under its own word — *Classical Tibetan
+parallel beside it* on the Pāli of SN 56.11, whose parallel in Toh 337
+SuttaCentral states — after the passage's translations and editions; the
+page says it is a parallel, not a translation of the text, and who states
+it, and shows the other text at the place the statement gives (folio
+lines 275a.6–277a.4, named under the pair) or whole, said so, where it
+gives none; it never pairs a sentence with a sentence. Where several
+parallels are stated in one language, the one with a stated place is
+shown and the others are named in the note. A language the
 pairing cannot serve is answered in words naming the language that can;
 *Writing* switches
 to vertical writing for scripts written that way; *The whole document*

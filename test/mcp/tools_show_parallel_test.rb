@@ -151,6 +151,50 @@ module MCP
       end
     end
 
+    # -- a parallel a source states (SuttaCentral: SN 56.11 ↔ Toh 337) ----------
+
+    def seed_stated_parallel
+      @source.update(slug: "suttacentral", name: "SuttaCentral — bilara-data segmented canon")
+      document("urn:nabu:suttacentral:sn56.11", "pli",
+               [["2.1", "“Dveme, bhikkhave, antā pabbajitena na sevitabbā."], ["2.2", "Katame dve?"]])
+      document("urn:nabu:suttacentral:sn56.11-en", "eng",
+               [["2.1", "“Mendicants, these two extremes should not be cultivated by one gone forth."]])
+      document("urn:nabu:derge-kangyur:toh337", "xct",
+               [["275a.6", "༄༅། །རྒྱ་གར་སྐད་དུ།"], ["277a.4", "མདོ་རྫོགས་སོ།།"]])
+      run_id = Nabu::Store::LinksJournal.record_run!(@journal, producer: "suttacentral", scope: "suttacentral",
+                                                               params: { kind: "reference" }, code_version: "t")
+      Nabu::Store::LinksJournal.write_edge!(@journal, from_urn: "urn:nabu:suttacentral:sn56.11",
+                                                      to_urn: "urn:nabu:suttacentral:d337", kind: "reference",
+                                                      score: nil, run_id: run_id,
+                                                      detail: "parallels sn56.11 ↔ ~d337#sa275a6-#sa277a4")
+    end
+
+    def test_a_pali_passage_offers_its_tibetan_parallel_in_words
+      seed_stated_parallel
+
+      offer = call({ "urn" => "urn:nabu:suttacentral:sn56.11:2.1" }).fetch("translation_offer")
+      assert_equal "English translation beside it", offer.fetch("label")
+      assert_equal([["xct", "parallel", "Classical Tibetan parallel beside it"]],
+                   offer.fetch("others").map { |o| o.values_at("language", "role", "label") })
+    end
+
+    def test_the_tibetan_parallel_is_shown_at_the_place_suttacentral_states
+      seed_stated_parallel
+
+      body = call({ "urn" => "urn:nabu:suttacentral:sn56.11:2.1", "parallel" => true, "parallel_lang" => "xct" })
+      assert_equal "urn:nabu:derge-kangyur:toh337", body.dig("right", "urn")
+      assert_equal "stated", body.fetch("alignment")
+      assert_equal "parallel", body.fetch("role")
+      assert_equal "SuttaCentral", body.fetch("stated_by")
+      assert_match(/parallel, not a translation/, body.fetch("alignment_note"))
+      flagless(body.fetch("alignment_note"))
+      row = body.fetch("rows").fetch(0)
+      assert_match(/Dveme/, row.dig("left", "text"))
+      assert_equal "༄༅། །རྒྱ་གར་སྐད་དུ། མདོ་རྫོགས་སོ།།", row.dig("right", "text")
+      assert_match(/folio lines 275a\.6–277a\.4/, row.fetch("label"))
+      flagless(row.fetch("label"))
+    end
+
     # -- refusals in words --------------------------------------------------------
 
     def test_a_language_the_link_cannot_serve_is_refused_in_words

@@ -35,7 +35,9 @@ module Nabu
         "English, else the original; the rest named in other_languages / other_counterparts). The " \
         "parallel record says how the sides meet (`alignment`: citation, folio — the translation's " \
         "marks of the original's pages — or whole_work with `alignment_note`, the other side then " \
-        "opened at a proportional position, rows flagged `approximate`); a row's `label` names its " \
+        "opened at a proportional position, rows flagged `approximate`; or stated — a PARALLEL a " \
+        "source states, not a translation: role parallel, `stated_by` names the source, the other " \
+        "side shown at the place the statement gives, else whole); a row's `label` names its " \
         "grain (\"folio 72b\"). A passage carries `translation_offer` (what the parallel view shows " \
         "unasked: language, language_name, role, label, others) when it has a counterpart. Passage " \
         "lists are bounded by " \
@@ -649,6 +651,7 @@ module Nabu
         payload[:alignment] = result.alignment.to_s if result.alignment
         payload[:alignment_note] = result.alignment_note if result.alignment_note
         payload[:role] = result.role.to_s if result.role
+        payload[:stated_by] = result.stated_by if result.stated_by
         payload
       end
 

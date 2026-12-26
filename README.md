@@ -104,8 +104,10 @@ Six screens:
   held; accents optional; narrow by language, source and years.
 - **Read** — a passage with the lines around it, its own counterpart
   beside it (the original from a translation, the translation from an
-  original, named on the button), its date, source and licence, and a
-  citation with a copy button.
+  original, named on the button; a parallel another source states — the
+  Tibetan Toh 337 that SuttaCentral names beside the Pāli first sermon —
+  offered as a parallel, at the place that source gives), its date,
+  source and licence, and a citation with a copy button.
 - **Dictionary** — a word in every dictionary held, grouped: your word
   first, then the similar words a lookup also reached, each named; inside
   each, the languages, and inside a language the senses, glosses that say

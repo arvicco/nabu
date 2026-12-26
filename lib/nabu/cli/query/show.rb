@@ -67,6 +67,16 @@ module Nabu
       several editions in one language, the one carrying the queried passage
       is chosen.
 
+      STATED PARALLELS: where no edition or translation is held in LANG but a
+      source states a PARALLEL in it (SuttaCentral's parallels: SN 56.11 ↔
+      Toh 337 of the Derge Kangyur), --parallel LANG follows that statement
+      to the held text and shows the two side by side at the grain the
+      statement gives — the folio lines or segments it names, else the
+      whole other text, labelled as such — never a sentence pairing nobody
+      states. The note says it is a parallel, not a translation, and who
+      states it. Among several parallels in one language, one with a stated
+      place comes first; the rest are named.
+
       Examples:
         nabu show urn:cts:greekLit:tlg0012.tlg002.perseus-grc2:1.1
         nabu show urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1-1.10
@@ -82,6 +92,9 @@ module Nabu
                                                   #   "covers :1.1–:1.43; range shows :1.5–:1.10"
         nabu show urn:cts:greekLit:tlg0013.tlg013.perseus-eng2:1 --parallel grc
                                                   # one translated line + its original
+        nabu show urn:nabu:suttacentral:sn56.11:2.1 --parallel xct
+                                                  # the Pāli beside the Tibetan parallel
+                                                  #   SuttaCentral states (Toh 337)
         nabu show urn:nabu:oshb:gen:1:1 --tokens  # + the stored token annotations,
                                                   #   verbatim (form, lemma, osm, …)
         nabu show urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:1.6 --entities
@@ -911,6 +924,7 @@ module Nabu
         case result.alignment
         when :folio then "aligned by the translation's folio marks"
         when :whole_work then "aligned as whole works only"
+        when :stated then "aligned where #{result.stated_by} states the parallel"
         else "aligned by citation"
         end
       end

@@ -154,6 +154,8 @@ class CLITest < Minitest::Test
 
   def test_help_show_documents_parallel_with_an_example
     out, _err, _status = run_cli(%w[help show])
+    assert_match(/STATED PARALLELS/, out, "must explain the parallels a source states")
+    assert_match(/sn56\.11:2\.1 --parallel xct/, out, "must show the stated-parallel example")
     assert_match(/--parallel/, out)
     assert_match(/citation suffix/, out, "must explain the alignment rule")
     assert_match(/--parallel\b.*\n?.*eng/, out, "must show a worked --parallel example")

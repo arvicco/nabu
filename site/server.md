@@ -74,7 +74,14 @@ translation marks the pages of the original (84000's English marks the
 Degé folios), the folio or folios it falls in, named under the text.
 Where two texts are paired only as whole works, the page says so and
 opens the other side at the same point of the way through, marked as
-approximate. *The whole document* opens all of the text.
+approximate. A parallel another source states is offered by its own
+name — *Classical Tibetan parallel beside it* on the Pāli first sermon,
+where SuttaCentral names Toh 337 of the Degé Kangyur as its parallel —
+and the page says plainly that it is a parallel, not a translation, and
+who states it; the other text is shown at the place that source gives
+(folio lines 275a.6–277a.4), or whole where it gives none, and no
+sentence is paired with a sentence. *The whole document* opens all of
+the text.
 
 ![The Read screen: the opening lines of the Aeneid, the first line marked, with the date, language, upstream, licence and citation in a panel on the right]({{ '/assets/img/server/read.png' | relative_url }})
 

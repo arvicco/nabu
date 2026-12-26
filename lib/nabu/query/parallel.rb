@@ -5,6 +5,7 @@ require "json"
 require_relative "sibling_families"
 require_relative "sibling_edition"
 require_relative "folio_parallel"
+require_relative "stated_parallel"
 require_relative "language_aliases"
 
 module Nabu
@@ -89,6 +90,15 @@ module Nabu
     # container hop, the honest TranslationMismatch on a lang the edge
     # cannot serve). No journal / no edge keeps today's right-nil Result.
     #
+    # == Stated parallels (StatedParallel)
+    #
+    # A text with no edition and no translation in LANG may still have a
+    # PARALLEL a source states (SuttaCentral: SN 56.11 ↔ Toh 337). Such a
+    # counterpart is offered after the translations and editions (role
+    # :parallel), and paired at the grain the statement gives — the stated
+    # place, else the whole other text — with alignment :stated and a note
+    # in words naming who states it (Result#stated_by).
+    #
     # == Resolution parity with `show` (P48-r2)
     #
     # locate() mirrors Show#run exactly — passage, document, range, then
@@ -162,10 +172,13 @@ module Nabu
       # pages), :whole_work (only the documents are paired; the passage's
       # exact counterpart is not marked). alignment_note says the last in
       # a reader's words. role: what the right side is to the left —
-      # :original, :translation, or nil when the catalogue does not say.
+      # :original, :translation, :parallel (a parallel a source states,
+      # alignment :stated), or nil when the catalogue does not say.
+      # stated_by: who states a :parallel ("SuttaCentral"), else nil.
       Result = Data.define(:left, :right, :groups, :scope, :other_languages,
-                           :alignment, :alignment_note, :role) do
-        def initialize(other_languages: [], alignment: nil, alignment_note: nil, role: nil, **fields)
+                           :alignment, :alignment_note, :role, :stated_by) do
+        def initialize(other_languages: [], alignment: nil, alignment_note: nil, role: nil, stated_by: nil,
+                       **fields)
           super
         end
       end
@@ -233,10 +246,11 @@ module Nabu
                                    else
                                      default_pairing(document, offered, carries)
                                    end
-        others = remaining_languages(offered, document, right)
+        others = remaining_languages(offered, document, alignment == :stated ? right.row : right)
         if right.nil?
           return Result.new(left: side(document), right: nil, groups: [], scope: scope, other_languages: others)
         end
+        return stated_result(document, right, scope, slice, others) if alignment == :stated
 
         role = offered.find { |c| c.urn == right.fetch(:urn) }&.role || role_of(document, right)
         alignment = :whole_work if whole_work?(groups, document, alignment)
@@ -274,6 +288,20 @@ module Nabu
 
       private
 
+      # The stated-parallel arm (class note), one per query.
+      def stated
+        @stated ||= StatedParallel.new(catalog: @catalog, journal: @journal)
+      end
+
+      # +right+ is a StatedParallel::Candidate: the pairing at its stated
+      # grain, said in words.
+      def stated_result(document, candidate, scope, slice, others)
+        pairing = stated.pair(document, candidate, suffixes: scope ? [scope] : slice)
+        Result.new(left: side(document), right: side(candidate.row), groups: pairing.groups, scope: scope,
+                   other_languages: others, alignment: :stated, alignment_note: pairing.note,
+                   role: :parallel, stated_by: candidate.stated_by)
+      end
+
       # The translation-link arm, one per query (it caches the edge).
       def folio
         @folio ||= FolioParallel.new(catalog: @catalog, journal: @journal, names: @names)
@@ -297,6 +325,11 @@ module Nabu
 
           row = editions.find(document, languages: [language], prefer: carries)
           list << Counterpart.new(urn: row.fetch(:urn), language: language, role: role_of(document, row)) if row
+        end
+        stated.candidates(document).each do |candidate|
+          next if own.include?(candidate.language) || list.any? { |c| c.language == candidate.language }
+
+          list << Counterpart.new(urn: candidate.urn, language: candidate.language, role: :parallel)
         end
         list
       end
@@ -461,7 +494,13 @@ module Nabu
       # [counterpart row, groups, alignment] for +lang+ — the sibling
       # edition, else the translation edge — or [nil, [], nil]. +urn+, when
       # given, is the counterpart already chosen (#counterpart_list).
+      #
+      # The stated-parallel arm comes last: a translation link that cannot
+      # serve LANG yields to a parallel in LANG before its refusal stands.
       def pairing_for(document, lang, carries, urn: nil)
+        candidate = urn && stated.candidates(document).find { |c| c.urn == urn }
+        return [candidate, [], :stated] if candidate
+
         sibling = if urn
                     document_by(urn: urn) unless urn_is_edge?(document, urn)
                   else
@@ -469,8 +508,21 @@ module Nabu
                   end
         return [sibling, build_groups(document, sibling), :citation] if sibling
 
+        translated_or_stated(document, lang)
+      end
+
+      def translated_or_stated(document, lang)
         pairing = folio.pair(document, lang: lang)
-        pairing ? [pairing.counterpart, pairing.groups, :folio] : [nil, [], nil]
+        return [pairing.counterpart, pairing.groups, :folio] if pairing
+
+        stated_pairing(document, lang) || [nil, [], nil]
+      rescue TranslationMismatch
+        stated_pairing(document, lang) || raise
+      end
+
+      def stated_pairing(document, lang)
+        candidate = stated.find(document, lang)
+        candidate && [candidate, [], :stated]
       end
 
       def urn_is_edge?(document, urn)
