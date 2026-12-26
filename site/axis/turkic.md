@@ -15,7 +15,7 @@ line, marginalia served with their provenance marked — beside the Old
 Turkic treebank, the Wiktionary extracts for Old Turkic, Old Uyghur and
 Chagatai, and the West Old Turkic loanword dictionary.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: Wilkens (`wilkens-oui`) · Wiktionary Ottoman Turkish (`wiktionary-ota`) · OttomanOCR-search (`ottoman-ocr`) · ATMO (`atmo`) · Belgü (`belgu`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: Wilkens (`wilkens-oui`) · Wiktionary Ottoman Turkish (`wiktionary-ota`) · OttomanOCR-search (`ottoman-ocr`) · ATMO (`atmo`) · Belgü (`belgu`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -44,7 +44,7 @@ nabu search WORD --axis turkic   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these fifteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `atmo` | ATMO — Annotated Turki Manuscripts from the Jarring Collection Online | texts | attribution | 15 docs / 4,934 passages |
 | `belgu` | Belgü | texts | nc | 573 docs / 4,857 passages |
@@ -62,9 +62,9 @@ A source wears every desk it serves — these fifteen answer this desk. Holdings
 | `wiktionary-trk-pro` | Wiktionary Proto-Turkic | dictionary | attribution | 1,151 entries |
 | `wilkens-oui` | Wilkens | dictionary | attribution | 49,619 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `oui` 50,065 · `ota` 10,110 · `tut` 3,173 · `trk` 1,385 · `trk-pro` 1,151 · `otk` 1,047 · `chg` 614 · `trk-oat` 607 · `lat` 15 · `deu` 2 … and 1 more (`nabu axis turkic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `oui` 50,065 · `ota` 10,110 · `tut` 3,173 · `trk` 1,385 · `trk-pro` 1,151 · `otk` 1,047 · `chg` 614 · `trk-oat` 607 · `lat` 15 · `deu` 2 … and 1 more (`nabu axis turkic` lists all).
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 26 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 56 more (`nabu axis turkic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 27 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 56 more (`nabu axis turkic` lists all).
 
 ---
 

@@ -9,7 +9,7 @@ description: >-
 
 The reconstruction shelves: the kaikki proto-extracts, IE-CoR cognacy, LIV, the Leiden Latin dictionary, StarLing's bases, and the curated loan edges. Non-IE lanes of the same shelves ride their own axes too — dual-tagging, never folding.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: StarLing / Tower of Babel (`starling`) · Calfa (`calfa-lexicon`) · Wiktionary Hungarian (`wiktionary-hu`) · Wiktionary Basque (`wiktionary-eu`) · Austronesian Comparative Dictionary (`acd`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: StarLing / Tower of Babel (`starling`) · Calfa (`calfa-lexicon`) · Wiktionary Hungarian (`wiktionary-hu`) · Wiktionary Basque (`wiktionary-eu`) · Austronesian Comparative Dictionary (`acd`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -64,7 +64,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 112 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `acd` | Austronesian Comparative Dictionary | dictionary | attribution | 10,857 entries |
 | `calfa-lexicon` | Calfa | dictionary | nc | 86,067 entries |
@@ -181,9 +181,9 @@ A source wears every desk it serves — these 112 answer this desk. Holdings are
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `xcl` 94,608 · `hun` 41,759 · `ine` 19,815 · `eus` 18,747 · `rus` 18,239 · `tbq` 12,950 · `map` 10,857 · `ine-pro` 9,140 · `tut` 8,929 · `gem-pro` 7,743 … and 148 more (`nabu axis etym` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `xcl` 94,608 · `hun` 41,759 · `ine` 19,815 · `eus` 18,747 · `rus` 18,239 · `tbq` 12,950 · `map` 10,857 · `ine-pro` 9,140 · `tut` 8,929 · `gem-pro` 7,743 … and 148 more (`nabu axis etym` lists all).
 
-**Carried in by multilingual packs** (`wiktionary-recon`, `wold` — whole-source members whose other languages ride along, as of 26 December 2026): `zho` 327,296 · `sga` 6,688 · `gmw-pro` 5,578 · `sla-pro` 5,461 · `mnc` 2,577 … and 52 more (`nabu axis etym` lists all).
+**Carried in by multilingual packs** (`wiktionary-recon`, `wold` — whole-source members whose other languages ride along, as of 27 December 2026): `zho` 327,296 · `sga` 6,688 · `gmw-pro` 5,578 · `sla-pro` 5,461 · `mnc` 2,577 … and 52 more (`nabu axis etym` lists all).
 
 ## Terminal setup
 

@@ -17,7 +17,7 @@ complete *only* in Geʿez, the *Kebra Nagast*, and the royal chronicles.
 corpus (75,440 morph-annotated tokens, lemma-linked into Dillmann's
 entries) complete the trio as their syncs land.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: TraCES (`traces`) · Beta maṣāḥǝft Works (`betamasaheft-works`) · THEOT (`theot`) · Beta maṣāḥǝft Manuscripts (`betamasaheft-manuscripts`) · Dillmann, Lexicon linguae aethiopicae (`dillmann`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: TraCES (`traces`) · Beta maṣāḥǝft Works (`betamasaheft-works`) · THEOT (`theot`) · Beta maṣāḥǝft Manuscripts (`betamasaheft-manuscripts`) · Dillmann, Lexicon linguae aethiopicae (`dillmann`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -54,7 +54,7 @@ nabu search ወንጌል --lang gez           # the word 'gospel' across the Ge�
 
 A source wears every desk it serves — these ten answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `betamasaheft-manuscripts` | Beta maṣāḥǝft Manuscripts | texts | attribution | 20,553 docs / 23,494 passages |
 | `betamasaheft-works` | Beta maṣāḥǝft Works | texts | attribution | 3,849 docs / 67,014 passages |
@@ -67,7 +67,7 @@ A source wears every desk it serves — these ten answer this desk. Holdings are
 | `wiktionary-sem-srb` | Wiktionary Old South Arabian | dictionary | attribution | 127 entries |
 | `wiktionary-xsa` | Wiktionary Sabaean | dictionary | attribution | 321 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `gez` 43,238 · `syc` 8,200 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `xsa` 321 · `sem-srb` 127 · `inm` 20 · `tir` 8 · `ota-Syrc` 6 … and 4 more (`nabu axis ethiopic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `gez` 43,238 · `syc` 8,200 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `xsa` 321 · `sem-srb` 127 · `inm` 20 · `tir` 8 · `ota-Syrc` 6 … and 4 more (`nabu axis ethiopic` lists all).
 
 ## Terminal setup
 

@@ -9,7 +9,7 @@ description: >-
 
 Continental Celtic epigraphy (RIIG, Lexicon Leponticum and its word shelf), ogham Primitive Irish, CorPH's Early Irish, the St Gall Priscian glosses in Latin and Old Irish, the UD Old Irish treebanks, the kaikki attested-Celtic extracts riding wiktionary-recon, and the GPC open subset as the Welsh dictionary shelf.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: Welsh Prose 1300–1425 (`rhyddiaith`) · Breton Wikisource (`br-wikisource`) · CELT (`celt`) · GPC (`gpc`) · Bardic Poetry Database (`bardic`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: Welsh Prose 1300–1425 (`rhyddiaith`) · Breton Wikisource (`br-wikisource`) · CELT (`celt`) · GPC (`gpc`) · Bardic Poetry Database (`bardic`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -62,7 +62,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 40 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `bardic` | Bardic Poetry Database | texts | research_private | 1,965 docs / 49,462 passages |
 | `br-wikisource` | Breton Wikisource | texts | attribution | 3,155 docs / 137,115 passages |
@@ -105,9 +105,9 @@ A source wears every desk it serves — these 40 answer this desk. Holdings are 
 | `wiktionary-xpi` | Wiktionary Pictish | dictionary | attribution | 38 entries |
 | `wurzburg-glosses` | Würzburg Old Irish Glosses on the Pauline Epistles | texts | attribution | 133 docs / 3,648 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `cy` 89,386 · `gle` 38,990 · `cym` 28,922 · `gla` 25,942 · `cor` 8,121 · `sga` 7,104 · `bre` 5,491 · `xbm` 5,273 · `glv` 3,627 · `ghc` 2,066 … and 48 more (`nabu axis celtic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `cy` 89,386 · `gle` 38,990 · `cym` 28,922 · `gla` 25,942 · `cor` 8,121 · `sga` 7,104 · `bre` 5,491 · `xbm` 5,273 · `glv` 3,627 · `ghc` 2,066 … and 48 more (`nabu axis celtic` lists all).
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 26 December 2026): `zho` 327,296 · `xcl` 8,544 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 52 more (`nabu axis celtic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 27 December 2026): `zho` 327,296 · `xcl` 8,544 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 52 more (`nabu axis celtic` lists all).
 
 ## Terminal setup
 

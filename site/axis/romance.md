@@ -62,7 +62,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 75 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `alim` | ALIM — Archivio della Latinità Italiana del Medioevo | texts | nc | 7,405 docs / 343,592 passages |
 | `analecta-hymnica` | Analecta Hymnica Medii Aevi, Bd. 1–55 | texts | open | 55 docs / 17,211 passages |
@@ -140,9 +140,9 @@ A source wears every desk it serves — these 75 answer this desk. Holdings are 
 | `wiktionary-osp` | Wiktionary Old Spanish | dictionary | attribution | 1,501 entries |
 | `wiktionary-pro` | Wiktionary Old Occitan | dictionary | attribution | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lat` 332,367 · `cat` 199,652 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,700 … and 56 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `lat` 332,367 · `cat` 199,652 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,700 … and 56 more (`nabu axis romance` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 27 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
 
 ---
 

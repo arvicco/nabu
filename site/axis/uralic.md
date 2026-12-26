@@ -9,7 +9,7 @@ description: >-
 
 The Uralic family whole, Finnic and Saami to Hungarian, Mordvin, Permic, Ob-Ugric and Samoyedic. It opens on the held Finnic shelves (VKS's Old Literary Finnish of 1543–1810, VAKK's Old Written Estonian, the Estonian books of DIGAR in uncorrected OCR, the Estonian Wiktionary) and the comparative layer (UraLex's basic-vocabulary cognate sets; the Proto-Uralic, Proto-Finnic and Proto-Saami Wiktionary shelves; the West Old Turkic loans into Hungarian). The Old Hungarian codices, the Finnic folk poetry, the small Finnic languages, the Saami, Mordvin, Permic, Mari, Ob-Ugric and Samoyedic corpora and the Uralic treebanks join as their packets land. Where a language has little written history, modern fieldwork documentation is in scope, its recording period stated.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: ERAB (`erab`) · SKVR (`skvr`) · GiellaLT corpora (`giellalt-corpus`) · GiellaLT dictionaries (`giellalt-dicts`) · DIGAR corpus of freely usable publications (`digar-corpora`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: ERAB (`erab`) · SKVR (`skvr`) · GiellaLT corpora (`giellalt-corpus`) · GiellaLT dictionaries (`giellalt-dicts`) · DIGAR corpus of freely usable publications (`digar-corpora`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -38,7 +38,7 @@ nabu search WORD --axis uralic   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these 56 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `agricola` | The Morpho-Syntactic Database of Mikael Agricola's Works | texts | research_private | 73 docs / 24,834 passages |
 | `digar-corpora` | DIGAR corpus of freely usable publications | texts | attribution | 2,877 docs / 580,254 passages |
@@ -97,9 +97,9 @@ A source wears every desk it serves — these 56 answer this desk. Holdings are 
 | `wiktionary-vro` | Wiktionary Võro | dictionary | attribution | 614 entries |
 | `wiktionary-yrk-tun` | Wiktionary Tundra Nenets | dictionary | attribution | 520 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `sme` 141,425 · `et` 100,530 · `rus` 98,788 · `mdf` 67,986 · `fi` 63,715 · `fin` 62,006 · `nob` 58,670 · `hun` 47,030 · `myv` 41,798 · `kpv` 40,668 … and 44 more (`nabu axis uralic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `sme` 141,425 · `et` 100,530 · `rus` 98,788 · `mdf` 67,986 · `fi` 63,715 · `fin` 62,006 · `nob` 58,670 · `hun` 47,030 · `myv` 41,798 · `kpv` 40,668 … and 44 more (`nabu axis uralic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 30 more (`nabu axis uralic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 27 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 30 more (`nabu axis uralic` lists all).
 
 ---
 

@@ -9,7 +9,7 @@ description: >-
 
 Cross-cutting by design: SuttaCentral, CBETA, SARIT, and GRETIL whole — membership is whole-source, so GRETIL rides here although only part of its shelf is Buddhist — and the Derge Kangyur and Tengyur: the fourth canon leg.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: CBETA (`cbeta`) · MITRA-parallel (`mitra-parallel`) · rKTs Kanjur e-texts (`rkts-kanjur`) · Digital Derge Tengyur (`derge-tengyur`) · GRETIL (`gretil`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: CBETA (`cbeta`) · MITRA-parallel (`mitra-parallel`) · rKTs Kanjur e-texts (`rkts-kanjur`) · Digital Derge Tengyur (`derge-tengyur`) · GRETIL (`gretil`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -59,7 +59,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these twenty-two answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `bdrc-transcriptions` | BDRC Tibetan transcriptions | texts | open | 1,160 docs / 99,571 passages |
 | `bhsd` | Edgerton | dictionary | nc | 17,839 entries |
@@ -86,9 +86,9 @@ A source wears every desk it serves — these twenty-two answer this desk. Holdi
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `pli` 113,205 · `xct` 72,766 · `san` 32,115 · `lzh` 12,045 · `eng` 7,164 · `san-Latn` 1,308 · `cmg` 1,069 · `mnc` 1,068 · `zho` 409 · `en` 389 … and 12 more (`nabu axis buddhist` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `pli` 113,205 · `xct` 72,766 · `san` 32,115 · `lzh` 12,045 · `eng` 7,164 · `san-Latn` 1,308 · `cmg` 1,069 · `mnc` 1,068 · `zho` 409 · `en` 389 … and 12 more (`nabu axis buddhist` lists all).
 
-**Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 26 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `por` 142 · `ita` 74 … and 1 more (`nabu axis buddhist` lists all).
+**Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 27 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `por` 142 · `ita` 74 … and 1 more (`nabu axis buddhist` lists all).
 
 ## Terminal setup
 

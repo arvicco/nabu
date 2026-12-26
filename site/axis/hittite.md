@@ -9,7 +9,7 @@ description: >-
 
 The Hittite desk: TLHdig's tablet corpus (dual-tagged cuneiform by ruling — its lines also carry Akkadian, Sumerian, Luwian, Hattic, Hurrian), the glossed Hittite texts, the UD Hittite treebank, and ACLT's Hieroglyphic Luwian inscriptions.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: TLHdig (`tlhdig`) · Glossed Hittite Texts with German Translation (`hittite-glossed`) · ACLT (`aclt`) · Wiktionary Hittite (`wiktionary-hit`) · Wiktionary Luwian (`wiktionary-xlu`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: TLHdig (`tlhdig`) · Glossed Hittite Texts with German Translation (`hittite-glossed`) · ACLT (`aclt`) · Wiktionary Hittite (`wiktionary-hit`) · Wiktionary Luwian (`wiktionary-xlu`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -58,7 +58,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these eleven answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `aclt` | ACLT — Annotated Corpus of Luwian Texts (Yakubovich) | texts | research_private | 266 docs / 2,682 passages |
 | `hattic-slots` | Hattic slots of hattic-semitic | dictionary | attribution | 24 entries |
@@ -72,9 +72,9 @@ A source wears every desk it serves — these eleven answer this desk. Holdings 
 | `wiktionary-xld` | Wiktionary Lydian | dictionary | attribution | 51 entries |
 | `wiktionary-xlu` | Wiktionary Luwian | dictionary | attribution | 85 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `hit` 30,472 · `akk` 980 · `xhu` 703 · `xht` 361 · `xlu` 295 · `hlu` 266 · `sux` 80 · `und` 64 · `xcr` 57 · `xld` 51 … and 2 more (`nabu axis hittite` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `hit` 30,472 · `akk` 980 · `xhu` 703 · `xht` 361 · `xlu` 295 · `hlu` 266 · `sux` 80 · `und` 64 · `xcr` 57 · `xld` 51 … and 2 more (`nabu axis hittite` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 41 more (`nabu axis hittite` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 27 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 41 more (`nabu axis hittite` lists all).
 
 ## Terminal setup
 

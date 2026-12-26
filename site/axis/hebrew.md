@@ -9,7 +9,7 @@ description: >-
 
 The Hebrew-and-Aramaic language desk beside the cross-language biblical hat: OSHB, BHSA, DSS, SDBH and the lexicon shelf, the Sefaria Targums, the bridging crosswalk, and IIP's inscriptions of Israel/Palestine.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: Sefaria (`sefaria`) · Princeton Geniza Project (`pgp-geniza`) · Dicta (`dicta-library`, `dicta-bavli`) · Project Ben-Yehuda (`ben-yehuda`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: Sefaria (`sefaria`) · Princeton Geniza Project (`pgp-geniza`) · Dicta (`dicta-library`, `dicta-bavli`) · Project Ben-Yehuda (`ben-yehuda`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -61,7 +61,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 35 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `arukh` | Nathan of Rome, Sefer he-Arukh | dictionary | attribution | 8,373 entries |
 | `bdb-aramaic` | Brown–Driver–Briggs, the Biblical Aramaic lexicon | dictionary | open | 863 entries |
@@ -99,9 +99,9 @@ A source wears every desk it serves — these 35 answer this desk. Holdings are 
 | `wiktionary-arc` | Wiktionary Aramaic | dictionary | attribution | 2,396 entries |
 | `wiktionary-myz` | Wiktionary Classical Mandaic | dictionary | attribution | 174 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `heb` 118,211 · `hbo` 62,867 · `grc` 17,348 · `arc` 6,958 · `eng` 5,919 · `jrb` 4,068 · `egy` 3,050 · `ara` 1,954 · `egy-Egyd` 1,424 · `en` 1,396 … and 21 more (`nabu axis hebrew` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `heb` 118,211 · `hbo` 62,867 · `grc` 17,348 · `arc` 6,958 · `eng` 5,919 · `jrb` 4,068 · `egy` 3,050 · `ara` 1,954 · `egy-Egyd` 1,424 · `en` 1,396 … and 21 more (`nabu axis hebrew` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 36 more (`nabu axis hebrew` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 27 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 36 more (`nabu axis hebrew` lists all).
 
 ## Terminal setup
 

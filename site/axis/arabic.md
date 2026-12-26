@@ -15,7 +15,7 @@ made **Classical Arabic the largest language on the shelves — 33.3
 million passages** — with the Persian lane (`fas`) riding the same
 corpus. Holdings below are read live.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: OpenITI (`openiti`) · Princeton Geniza Project (`pgp-geniza`) · The Arabic Lexicon (`hawramani-lexicon`) · Glossarium Græco-Arabicum (`glossga`) · Lane's Arabic-English Lexicon (`lane-lexicon`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: OpenITI (`openiti`) · Princeton Geniza Project (`pgp-geniza`) · The Arabic Lexicon (`hawramani-lexicon`) · Glossarium Græco-Arabicum (`glossga`) · Lane's Arabic-English Lexicon (`lane-lexicon`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -83,7 +83,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `althurayya` | al-Ṯurayyā Gazetteer | feature module | attribution | gazetteer of the early Islamic world — the Arabic place lane |
 | `corpus-coranicum` | Corpus Coranicum — the Cairo 1924 Qurʾān with the Talmon concordance (BBAW TEI export) | texts | attribution | 114 docs / 6,236 passages |
@@ -104,7 +104,7 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 | `tanzil` | Tanzil Quran Text | texts | attribution | 114 docs / 6,236 passages |
 | `wiktionary-ar` | Wiktionary Arabic | dictionary | attribution | 36,974 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `ara` 231,870 · `grc` 82,056 · `xna` 36,758 · `jrb` 4,068 · `heb` 2,178 · `en` 1,396 · `und` 898 · `ara-Latn` 867 · `fas` 351 · `arc` 283 … and 10 more (`nabu axis arabic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `ara` 231,870 · `grc` 82,056 · `xna` 36,758 · `jrb` 4,068 · `heb` 2,178 · `en` 1,396 · `und` 898 · `ara-Latn` 867 · `fas` 351 · `arc` 283 … and 10 more (`nabu axis arabic` lists all).
 
 ## Terminal setup
 

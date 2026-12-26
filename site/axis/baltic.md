@@ -9,7 +9,7 @@ description: >-
 
 The early vernaculars of the eastern Baltic shore, where the Reformation and the Counter-Reformation first put Baltic and Finnic languages into print: SENIE's Old Latvian (1507–1800 — the catechisms, Mancelius, Glück's Bible, the manuscript dictionaries), with the Old Literary Finnish and the Old Lithuanian, Old Prussian and Old Estonian shelves joining as their packets land.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: ERAB (`erab`) · SKVR (`skvr`) · GiellaLT dictionaries (`giellalt-dicts`) · DIGAR corpus of freely usable publications (`digar-corpora`) · VNSK (`vnsk`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: ERAB (`erab`) · SKVR (`skvr`) · GiellaLT dictionaries (`giellalt-dicts`) · DIGAR corpus of freely usable publications (`digar-corpora`) · VNSK (`vnsk`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -34,7 +34,7 @@ nabu search WORD --axis baltic   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `agricola` | The Morpho-Syntactic Database of Mikael Agricola's Works | texts | research_private | 73 docs / 24,834 passages |
 | `digar-corpora` | DIGAR corpus of freely usable publications | texts | attribution | 2,877 docs / 580,254 passages |
@@ -57,7 +57,7 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `sme` 121,274 · `et` 100,524 · `rus` 98,788 · `fi` 63,707 · `fin` 62,006 · `nob` 58,670 · `mdf` 45,551 · `kpv` 39,503 · `mhr` 37,182 · `sms` 32,449 … and 24 more (`nabu axis baltic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `sme` 121,274 · `et` 100,524 · `rus` 98,788 · `fi` 63,707 · `fin` 62,006 · `nob` 58,670 · `mdf` 45,551 · `kpv` 39,503 · `mhr` 37,182 · `sms` 32,449 … and 24 more (`nabu axis baltic` lists all).
 
 ---
 

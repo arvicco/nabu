@@ -16,7 +16,7 @@ works live below. Its scope is PD text ONLY: discovery excludes the
 in-copyright works before any file is touched. Ruby (振り仮名) readings ride as annotations over the base text,
 never spliced into it; the 底本 colophon is carried as document metadata.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: NDL 次世代デジタルライブラリー (`ndl-kotenseki`) · Aozora Bunko 青空文庫 (`aozora`) · EDRDG (`edrdg`) · みんなで翻刻 honkoku-data (`honkoku`) · Unihan (`unihan`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: NDL 次世代デジタルライブラリー (`ndl-kotenseki`) · Aozora Bunko 青空文庫 (`aozora`) · EDRDG (`edrdg`) · みんなで翻刻 honkoku-data (`honkoku`) · Unihan (`unihan`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -75,7 +75,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 26 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `aozora` | Aozora Bunko 青空文庫 | texts | open | 17,195 docs / 2,991,807 passages |
 | `edrdg` | EDRDG — KANJIDIC2 + JMdict (Electronic Dictionary Research and Development Group) | dictionary | attribution | 231,322 entries |
@@ -104,9 +104,9 @@ A source wears every desk it serves — these 26 answer this desk. Holdings are 
 | `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese | dictionary | attribution | 376,415 entries |
 | `wiktionary-ryu` | Wiktionary Okinawan | dictionary | attribution | 1,203 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `jpn` 455,225 · `zho` 430,294 · `lzh` 63,831 · `ryu` 15,774 · `ojp` 11,413 · `tut` 3,173 · `ain` 2,078 · `jpx-ryu-pro` 483 · `jpx-pro` 470 · `eng` 2.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `jpn` 455,225 · `zho` 430,294 · `lzh` 63,831 · `ryu` 15,774 · `ojp` 11,413 · `tut` 3,173 · `ain` 2,078 · `jpx-ryu-pro` 483 · `jpx-pro` 470 · `eng` 2.
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 26 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 57 more (`nabu axis japonic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 27 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 57 more (`nabu axis japonic` lists all).
 
 ## Terminal setup
 

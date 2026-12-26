@@ -17,7 +17,7 @@ folio and line. Tohoku numbers are the documents' names
 (`urn:nabu:derge-kangyur:toh846`), the crosswalk key shared with 84000,
 rKTs and the catalog literature.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: MITRA-parallel (`mitra-parallel`) · rKTs Kanjur e-texts (`rkts-kanjur`) · Digital Derge Tengyur (`derge-tengyur`) · Digital Derge Kangyur (`derge-kangyur`) · Monlam Tibetan headword lists (`monlam-lexicon`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: MITRA-parallel (`mitra-parallel`) · rKTs Kanjur e-texts (`rkts-kanjur`) · Digital Derge Tengyur (`derge-tengyur`) · Digital Derge Kangyur (`derge-kangyur`) · Monlam Tibetan headword lists (`monlam-lexicon`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -54,7 +54,7 @@ nabu search WORD --axis tibetan   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these twenty-three answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `actib` | ACTib v2.0 | feature module | attribution | segmented-Tibetan anchor layer, republished through nabu-data |
 | `bdrc-transcriptions` | BDRC Tibetan transcriptions | texts | open | 1,160 docs / 99,571 passages |
@@ -80,9 +80,9 @@ A source wears every desk it serves — these twenty-three answer this desk. Hol
 | `wiktionary-sit-bdi-pro` | Wiktionary Proto-Bodish | dictionary | attribution | 236 entries |
 | `wiktionary-xzh` | Wiktionary Zhang-Zhung | dictionary | attribution | 3 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `bod` 455,971 · `xct` 74,684 · `san` 13,206 · `lzh` 6,443 · `eng` 3,058 · `otb` 411 · `en` 388 · `sit-bdi-pro` 236 · `xct-Latn` 90 · `san-Latn` 59 … and 3 more (`nabu axis tibetan` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `bod` 455,971 · `xct` 74,684 · `san` 13,206 · `lzh` 6,443 · `eng` 3,058 · `otb` 411 · `en` 388 · `sit-bdi-pro` 236 · `xct-Latn` 90 · `san-Latn` 59 … and 3 more (`nabu axis tibetan` lists all).
 
-**Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 26 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `cmn` 196 · `por` 142 … and 2 more (`nabu axis tibetan` lists all).
+**Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 27 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `cmn` 196 · `por` 142 … and 2 more (`nabu axis tibetan` lists all).
 
 ## Terminal setup
 

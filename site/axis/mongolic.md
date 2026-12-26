@@ -9,7 +9,7 @@ description: >-
 
 The Mongolic-Tungusic lane, opening on Street's romanized Secret History via Monumenta Altaica (use granted by the site's maintainer, 2026-09-27) — the kaikki Manchu extract, the zh.wikisource hanzi transmission text and the Manchu corpus asks joining as they land.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: PD Manchu–Mongolic–Oirat reference shelf (`mongolic-pd`) · Pentaglot Dictionary of Buddhist Terms (`ptg`) · Street's Text of the Secret History of the Mongols (`altaica-shm`) · Robbeets et al. 2021 Transeurasian basic-vocabulary cognate sets (`robbeetstriangulation`) · Multilingual Wikisource (`mnc-wikisource`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: PD Manchu–Mongolic–Oirat reference shelf (`mongolic-pd`) · Pentaglot Dictionary of Buddhist Terms (`ptg`) · Street's Text of the Secret History of the Mongols (`altaica-shm`) · Robbeets et al. 2021 Transeurasian basic-vocabulary cognate sets (`robbeetstriangulation`) · Multilingual Wikisource (`mnc-wikisource`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -34,7 +34,7 @@ nabu search WORD --axis mongolic   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these thirteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `altaica-shm` | Street's Text of the Secret History of the Mongols | texts | attribution | 1 docs / 3,523 passages |
 | `manroto` | MANROTO — the Manbun rōtō (滿文老檔) in romanized Manchu | texts | open | not yet synchronized |
@@ -50,9 +50,9 @@ A source wears every desk it serves — these thirteen answer this desk. Holding
 | `wiktionary-xng` | Wiktionary Middle Mongol | dictionary | attribution | 397 entries |
 | `zkt-wikisource` | Multilingual Wikisource | texts | attribution | 8 docs / 149 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `mnc` 3,666 · `tut` 3,173 · `cmg` 1,126 · `san` 1,070 · `lzh` 1,069 · `xng` 399 · `tuw-pro` 326 · `xgn-pro` 129 · `zkt` 8 · `rus` 7 … and 3 more (`nabu axis mongolic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `mnc` 3,666 · `tut` 3,173 · `cmg` 1,126 · `san` 1,070 · `lzh` 1,069 · `xng` 399 · `tuw-pro` 326 · `xgn-pro` 129 · `zkt` 8 · `rus` 7 … and 3 more (`nabu axis mongolic` lists all).
 
-**Carried in by multilingual packs** (`wiktionary-recon` — whole-source members whose other languages ride along, as of 26 December 2026): `zho` 327,296 · `xcl` 8,541 · `sga` 6,688 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 19 more (`nabu axis mongolic` lists all).
+**Carried in by multilingual packs** (`wiktionary-recon` — whole-source members whose other languages ride along, as of 27 December 2026): `zho` 327,296 · `xcl` 8,541 · `sga` 6,688 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 19 more (`nabu axis mongolic` lists all).
 
 ---
 

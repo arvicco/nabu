@@ -9,7 +9,7 @@ description: >-
 
 Documentary corpora at the artifact grain: papyri, the Latin/Greek and Levantine and Sicilian inscription databases, the Continental Celtic, Italic and Tyrsenian editions, ogham stones, Hittite tablets — the shelves where fragment search and findspots earn their keep.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: Papyri.info (`papyri-ddbdp`) · EDR (`edr`) · EDCS (`edcs`) · TLHdig (`tlhdig`) · EDH (`edh`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: Papyri.info (`papyri-ddbdp`) · EDR (`edr`) · EDCS (`edcs`) · TLHdig (`tlhdig`) · EDH (`edh`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -78,7 +78,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 69 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `aio` | AIO — Attic Inscriptions Online (British School at Athens) | inscriptions | attribution | 4,002 docs / 67,429 passages |
 | `armepic` | ArmEpiC — Armenian Epigraphic Corpus, ArtsakhEpiC (EPFL DHLAB) | inscriptions | nc | 50 docs / 374 passages |
@@ -150,7 +150,7 @@ A source wears every desk it serves — these 69 answer this desk. Holdings are 
 | `wiktionary-xpg` | Wiktionary Phrygian | dictionary | attribution | 117 entries |
 | `wiktionary-xpu` | Wiktionary Punic | dictionary | attribution | 119 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lat` 770,566 · `grc` 140,214 · `xna` 36,758 · `eng` 34,002 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,754 · `xcl` 7,159 · `ett` 6,717 · `lzh` 6,284 … and 119 more (`nabu axis epigraphy` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `lat` 770,566 · `grc` 140,214 · `xna` 36,758 · `eng` 34,002 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,754 · `xcl` 7,159 · `ett` 6,717 · `lzh` 6,284 … and 119 more (`nabu axis epigraphy` lists all).
 
 ## Terminal setup
 

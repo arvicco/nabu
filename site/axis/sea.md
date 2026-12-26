@@ -17,7 +17,7 @@ Library collections (the Hikayat Aceh, the Sejarah Melayu); and the
 **Thai Collected Chronicles** (Prachum Phongsawadan) in their pre-1930
 printings, Buddhist-era years converted.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: DHARMA Nusantara philology (`dharma-javanese-texts`) · DHARMA Corpus des inscriptions khmères (`dharma-khmer`) · OBI (`obi-burmese`) · Balinese Wikisource (`ban-wikisource`) · Thai Wikisource (`th-wikisource`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: DHARMA Nusantara philology (`dharma-javanese-texts`) · DHARMA Corpus des inscriptions khmères (`dharma-khmer`) · OBI (`obi-burmese`) · Balinese Wikisource (`ban-wikisource`) · Thai Wikisource (`th-wikisource`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -46,7 +46,7 @@ nabu search WORD --axis sea   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these 27 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
 | `ban-wikisource` | Balinese Wikisource | texts | attribution | 1,252 docs / 21,491 passages |
 | `dharma-campa` | DHARMA Campā inscriptions | texts | attribution | 127 docs / 2,759 passages |
@@ -76,7 +76,7 @@ A source wears every desk it serves — these 27 answer this desk. Holdings are 
 | `wiktionary-pyx` | Wiktionary Pyu | dictionary | attribution | 17 entries |
 | `wiktionary-tai-pro` | Wiktionary Proto-Tai | dictionary | attribution | 163 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `okz` 9,941 · `kaw` 5,981 · `mkh-pro` 3,001 · `obr` 1,174 · `okz-Latn` 880 · `poz-pro` 741 · `kaw-Bali` 701 · `ban-Bali` 542 · `san-Latn` 496 · `map-pro` 363 … and 28 more (`nabu axis sea` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `okz` 9,941 · `kaw` 5,981 · `mkh-pro` 3,001 · `obr` 1,174 · `okz-Latn` 880 · `poz-pro` 741 · `kaw-Bali` 701 · `ban-Bali` 542 · `san-Latn` 496 · `map-pro` 363 … and 28 more (`nabu axis sea` lists all).
 
 ---
 
