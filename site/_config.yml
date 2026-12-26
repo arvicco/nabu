@@ -46,6 +46,10 @@ nav:
   # so the links already published to it hold.
   - title: Assistant
     url: /mcp/
+  # The reader's pages in the browser (`nabu server`), for readers who do
+  # not use a terminal; beside the assistant, the other way in.
+  - title: Nabu Server
+    url: /server/
   - title: Examples
     url: /examples/
   - title: Languages

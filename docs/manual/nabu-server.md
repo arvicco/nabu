@@ -1,0 +1,181 @@
+# Nabu Server — reading the library in your browser
+
+Nabu Server shows your library in your own web browser: you type one
+command, and everything after that happens in the browser window. It is
+for reading — searching, opening a passage, looking a word up, a sign
+card, a concordance — and it changes nothing in the library.
+
+You need a Nabu checkout that already holds something (the
+[Quickstart](../quickstart.md) takes you there). The pages are served by the
+program on your computer; they are not a website on the internet.
+
+## Start it
+
+In the Nabu folder, type:
+
+```
+bin/nabu server
+```
+
+It prints two lines and opens the address in your browser:
+
+```
+Nabu Server <version> — http://127.0.0.1:8790/
+Read-only. Stop it with Ctrl-C.
+```
+
+`127.0.0.1` is the name every computer has for itself: only a browser on
+this same computer can open the address. If port 8790 is already in use,
+the server says so in one more line and takes any free port instead; the
+address it prints is the one to use. Leave the command running while you
+read. An address you bookmark keeps working the next time, as long as the
+port is the same.
+
+## The screens
+
+The bar at the top of the page names five screens. Each screen's address
+changes as you use it (the part after `#`), so a search or a passage can
+be bookmarked or sent to someone who runs Nabu too.
+
+### Search
+
+Words, a phrase in double quotes, or the start of a word followed by `*`,
+across every text in the library. Accents and other marks are optional:
+`μηνιν` finds μῆνιν. Below the box you can narrow by language (a code such
+as `grc` or `lat`), by source, and by years (`From` and `To`; a year before
+the common era is negative, `-300`). Each hit shows its work, date, source
+and licence, and opens in Read.
+
+### Read
+
+One passage with the lines around it (*Earlier lines* and *Later lines*
+fetch more), with everything the library knows about it on the right: what
+it is, when it was written, its language, where it came from (with a link
+to the document upstream where the library has one), its licence, and a
+ready citation with a **Copy citation** button. *Translation beside it*
+sets a held translation line by line beside the text; *Writing* switches
+to vertical writing for scripts written that way; *The whole document*
+opens all of it. Any passage address (a URN) can be pasted into the box.
+
+### Dictionary
+
+A word looked up in every dictionary the library holds: a short table of
+the dictionaries that have it, with their glosses, then the entries in
+full. Every citation in an entry that points at a passage the library
+holds is a link into Read. A language code in the second box (optional)
+keeps one language.
+
+### Signs
+
+The card of one sign: a cuneiform sign, an Egyptian hieroglyph or a Han
+character, typed as the sign itself, by its name or reading (`AN`), or by
+a catalogue code (`S34`, `MZL10`). The card prints the code point and the
+catalogue codes beside the glyph. Something that is not a sign gets a
+plain answer saying so; a mistyped sign name gets the nearest names, each
+a link.
+
+### Concordance
+
+Every line holding a word, with the word in a column of its own and the
+words before and after it on either side, so usage can be read down the
+page. Choose *the words* (the spelling you type) or *every form of a
+lemma* (all inflected forms of a dictionary word). Above the lines, the
+matches are counted by language, century and source; a click on a
+language or a source narrows to it. *Before* and *After* order the lines
+by the neighbouring word; the lines come a page at a time, and the shown
+lines can be saved as a file (tab-separated, with each line's address,
+language, date, source and licence). Each keyword opens its passage in
+Read.
+
+Every card on these screens carries a strip of labels: the text's
+language or language stage in its language family's colour (all the
+stages of one language share it, so a page of mixed results sorts by
+eye), then its date, kind of text, place and licence, each where the
+library knows it.
+
+## Stop it
+
+Press **Ctrl-C** in the window where you typed the command. The pages in
+the browser stop answering; closing the browser tab alone does not stop
+the server.
+
+## Another port
+
+```
+bin/nabu server --port 9000
+```
+
+listens on port 9000 exactly (and stops with a message if that port is
+taken). `--port 0` takes any free port.
+
+## Without opening the browser
+
+```
+bin/nabu server --no-browser
+```
+
+prints the address and does not open it; copy it into the browser you
+prefer.
+
+## Fonts for signs
+
+Every sign is printed with its code point and catalogue codes beside the
+glyph, so where your computer lacks a font for it a box shows next to the
+answer, never instead of it. Fonts that help: Noto Sans Egyptian
+Hieroglyphs and Noto Sans Cuneiform (macOS ships both; Linux packages
+them; both are free downloads), and Segoe UI Historic (ships with Windows
+10 and 11). No font covers the hieroglyphs added in Unicode 16 yet. The
+same applies to rare scripts in Search and Read: the text is always there,
+the font decides how it looks.
+
+## What is not shown, and why
+
+- **Texts held under a restricted licence are never shown.** Some
+  sources were given for private research only, or under terms that
+  forbid passing them on; the library keeps them, but these pages
+  withhold them entirely, the same way an AI assistant connected to the
+  library never receives them. The footer of every page says so. To read
+  them, use the command line on your own computer (`bin/nabu show`), where
+  their terms are stated with them.
+- **Nothing outside this computer is reached.** The pages fetch no
+  script, font or picture from the internet; the links to a text's
+  upstream (its home site) open only when you click them.
+- **Nothing is changed.** The server opens every part of the library
+  read-only: no button on these pages syncs, edits or deletes anything.
+  Growing and updating the library stays on the command line
+  (`bin/nabu sync`).
+- **Long answers are bounded.** A search shows its first twenty hits, a
+  concordance a page of lines at a time, and each says how many there
+  are; refine the question or page on for the rest.
+
+Other computers on your network cannot open the pages. A `--bind` option
+exists for that, and it is refused unless `--open-to-network` is given
+too; then the server's first line warns that anyone on the network can
+read every open text. Restricted texts stay withheld either way.
+
+## Where its answers come from
+
+The pages ask the same read-only tools an AI assistant uses when it is
+connected to your library, inside the same program, so the pages and an
+assistant give the same answer to the same question. The command line
+prints the same facts too: `bin/nabu search`, `show`, `define`, `char` and
+`concord` are the commands behind the five screens.
+
+If you sync or rebuild the library while the server runs, the pages say
+so in a line at the top: the answers come from the new state, and a
+restart makes sure every part is current. If a newer version of Nabu
+is installed while the server runs, the pages say that too; stop the
+server and start it again.
+
+## Reporting a fault
+
+Open an issue at <https://github.com/arvicco/nabu/issues> with:
+
+- the address shown in the browser's address bar (the part after `#`
+  says which screen and which question);
+- what you expected and what the page showed (a screenshot helps);
+- the version, which the footer of every page names, and your operating
+  system and browser.
+
+A security problem is reported privately instead, as
+[SECURITY.md](../../SECURITY.md) describes.

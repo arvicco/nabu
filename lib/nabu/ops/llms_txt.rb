@@ -96,6 +96,7 @@ module Nabu
           - [Research desks](#{page('/axis/')}): the desk index — tags over the source list
           - [Layers](#{page('/layers/')}): when each document was written, where it comes from, and what kind of text it is
           - [Tools](#{page('/tools/')}): the reader's commands — search, read, define, cite — on the command line and through the MCP server
+          - [Nabu Server](#{page('/server/')}): the library in your own web browser — one command, then search, read, dictionaries, sign cards and the concordance on read-only pages served from this computer
           - [Running a library](#{page('/running/')}): for whoever runs a copy — growing it, keeping sources current, backups, rebuilds, health checks and the long runs
           - [Assistant](#{page('/mcp/')}): what an AI assistant can answer, the demo server, connecting a full library, the skill
           - [Cite and reuse](#{page('/cite/')}): citing the library, a source and a passage; what each license class allows

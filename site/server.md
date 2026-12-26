@@ -1,0 +1,120 @@
+---
+title: Nabu Server
+permalink: /server/
+description: >-
+  Read your Nabu library in your web browser: one command opens pages for
+  search, reading a passage, the dictionaries, the sign cards and the
+  concordance, served from your own computer and read-only.
+---
+
+Nabu Server is the way into your library for readers who would rather
+not use the command line. You type one command once; after that
+everything happens in your web browser: searching, reading a passage with
+its translation and citation, looking a word up in the dictionaries, a
+sign card, a concordance. The pages are served by the Nabu program on
+your own computer. They are not a website on the internet, and the
+library you read is the one you installed
+([Quickstart]({{ '/quickstart/' | relative_url }})).
+
+## Start it
+
+In the Nabu folder:
+
+<p class="command-line">Command: <code class="command">bin/nabu server</code></p>
+
+It prints two lines, the first naming its version and the address, and
+opens the address in your browser:
+
+```
+Nabu Server <version> — http://127.0.0.1:8790/
+Read-only. Stop it with Ctrl-C.
+```
+
+Leave the command running while you read, and press **Ctrl-C** in its
+window to stop it. If port 8790 is in use, the server takes a free one
+and prints that address instead. `--port 9000` asks for a port of your
+choosing; `--no-browser` prints the address without opening it.
+
+Three things hold on every page:
+
+- **It serves this computer only.** The address `127.0.0.1` is the
+  computer's name for itself; no other machine can open these pages.
+- **It is read-only.** Nothing on the pages changes the library; growing
+  and updating it stays on the command line.
+- **Restricted-licence texts are never shown.** Texts the library holds
+  for private research, or under terms that forbid passing them on, are
+  withheld from the pages entirely, as they are from an AI assistant.
+  Every other text carries its licence beside it.
+
+## The screens
+
+The bar at the top names five screens. The address in the browser
+changes as you go, so a search or a passage can be bookmarked.
+
+### Search
+
+Words, a phrase in double quotes, or the start of a word with `*`, across
+every text held. Accents are optional (μηνιν finds μῆνιν). Narrow by
+language, source and years; each hit names its work, date, source and
+licence, and opens in Read.
+
+![The Search screen: a phrase search for "arma virumque cano", the Aeneid's first line leading, then later texts that quote it, each with its date, source and licence]({{ '/assets/img/server/search.png' | relative_url }})
+
+### Read
+
+A passage with the lines around it, and beside it what the library knows
+about it: what it is, when it was written, its language, where it came
+from, its licence, and a ready citation with a **Copy citation** button.
+*Translation beside it* sets a held translation line by line beside the
+text; *The whole document* opens all of it.
+
+![The Read screen: the opening lines of the Aeneid, the first line marked, with the date, language, upstream, licence and citation in a panel on the right]({{ '/assets/img/server/read.png' | relative_url }})
+
+### Dictionary
+
+A word in every dictionary the library holds: a table of the
+dictionaries that have it with their glosses, then each entry in full.
+Every citation in an entry that the library holds is a link that opens
+the passage in Read.
+
+### Signs
+
+The card of a cuneiform sign, an Egyptian hieroglyph or a Han character,
+typed as the sign, its name or a catalogue code, with the code point and
+catalogue codes printed beside the glyph. Something that is not a sign
+gets a plain "no sign is held" answer; a mistyped sign name gets the
+nearest names. Where your computer lacks a font for a sign, a box shows
+beside the codes; the screen names the fonts that help (Noto Sans
+Egyptian Hieroglyphs, Noto Sans Cuneiform, Segoe UI Historic).
+
+### Concordance
+
+Every line holding a word, the word in its own column with its
+neighbours either side. Match the spelling you type, or every form of a
+dictionary word. The matches are counted by language, century and
+source above the lines; order them by the word before or after; page
+through them; save the shown lines as a file with each line's address,
+date, source and licence.
+
+![The Concordance screen: the lines of the Latin word pietas in the Perseus Latin texts, counted by language, century and source, the keyword in a column of its own]({{ '/assets/img/server/concordance.png' | relative_url }})
+
+Every card on these screens carries a strip of labels: the text's
+language or language stage in its language family's colour, then its
+date, kind of text, place and licence, each where the library knows it.
+
+## Where the answers come from
+
+The pages ask the same read-only tools an AI assistant uses when it is
+connected to your library ([Assistant]({{ '/mcp/' | relative_url }})),
+inside the same program, so the pages and the assistant answer the same
+question the same way. The commands on the [Tools]({{ '/tools/' | relative_url }})
+page print the same facts at the command line, and the
+[Examples]({{ '/examples/' | relative_url }}) page names, beside each of
+its first four answers, the screen that gives it.
+
+The full guide (stopping, ports, fonts, what is not shown and why, and
+how to report a fault) is in the repository's manual:
+[docs/manual/nabu-server.md]({{ site.repository_url }}/blob/main/docs/manual/nabu-server.md).
+A fault is reported as an
+[issue]({{ site.repository_url }}/issues) with the address from the
+browser's address bar and the version named at the foot of the page.

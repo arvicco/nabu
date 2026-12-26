@@ -307,6 +307,13 @@ entry, with its citations resolved to passages in your own catalog where
 the corpus holds them (`nabu show <urn>` opens the cited line); `bin/nabu
 define virtus` does the same in Lewis &amp; Short.
 
+**Prefer a browser?** `bin/nabu server` opens the same library in your
+web browser: search, read a passage with its citation, the dictionaries,
+the sign cards and the concordance, on pages served from this computer
+alone, read-only. Leave it running while you read; Ctrl-C stops it. What
+each screen does is on the [Nabu Server]({{ '/server/' | relative_url }})
+page.
+
 ## 5. Connect your AI tools
 
 The repository ships `.mcp.json`, so opening the directory in Claude Code

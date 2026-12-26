@@ -21,6 +21,7 @@ Do not crawl this site page by page to inventory the library — use the lookup 
 - [Research desks](https://arvicco.github.io/nabu/axis/): the desk index — tags over the source list
 - [Layers](https://arvicco.github.io/nabu/layers/): when each document was written, where it comes from, and what kind of text it is
 - [Tools](https://arvicco.github.io/nabu/tools/): the reader's commands — search, read, define, cite — on the command line and through the MCP server
+- [Nabu Server](https://arvicco.github.io/nabu/server/): the library in your own web browser — one command, then search, read, dictionaries, sign cards and the concordance on read-only pages served from this computer
 - [Running a library](https://arvicco.github.io/nabu/running/): for whoever runs a copy — growing it, keeping sources current, backups, rebuilds, health checks and the long runs
 - [Assistant](https://arvicco.github.io/nabu/mcp/): what an AI assistant can answer, the demo server, connecting a full library, the skill
 - [Cite and reuse](https://arvicco.github.io/nabu/cite/): citing the library, a source and a passage; what each license class allows

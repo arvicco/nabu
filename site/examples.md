@@ -10,7 +10,9 @@ description: >-
 {% assign census = site.data.census -%}
 Nabu is used from the command line, or through an AI assistant, so its
 answers arrive as text in a terminal. This page shows what they look
-like. It opens with four of them set out as they would read on a page,
+like. ([Nabu Server]({{ '/server/' | relative_url }}) gives the same
+answers in your web browser; each of the first four below names its
+screen.) It opens with four of them set out as they would read on a page,
 then the searches every field shares; the walk-throughs for one field
 each, with real commands and output from live runs, are on that field's
 [desk page]({{ '/axis/' | relative_url }}) and are listed at the
@@ -36,6 +38,7 @@ edition prints it, with the matched word marked. The filter keeps texts
 held under an attribution licence.
 
 <p class="command-line">Command: <code class="command">bin/nabu search "μῆνιν ἄειδε" --license attribution --limit 4</code></p>
+<p class="command-line">In Nabu Server: the <a href="{{ '/server/' | relative_url }}#search">Search</a> screen, with <code>μῆνιν ἄειδε</code> in the box (the screen shows up to twenty hits and has no licence filter, so its list runs longer).</p>
 
 <div class="result result-search">
 <ol class="hits">
@@ -65,6 +68,7 @@ held under, the upstream revision it was taken from, the language stage
 and the date of composition.
 
 <p class="command-line">Command: <code class="command">bin/nabu show urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1</code></p>
+<p class="command-line">In Nabu Server: the <a href="{{ '/server/' | relative_url }}#read">Read</a> screen, with the URN in the box, or <em>Read in context</em> on the search hit.</p>
 
 <div class="result result-passage">
 <p class="passage">μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος</p>
@@ -95,6 +99,7 @@ the library holds is resolved to that passage's URN, so the cited line
 can be opened.
 
 <p class="command-line">Command: <code class="command">bin/nabu define μῆνις --dictionary lsj</code></p>
+<p class="command-line">In Nabu Server: the <a href="{{ '/server/' | relative_url }}#dictionary">Dictionary</a> screen, with <code>μῆνις</code> in the box; the LSJ entry comes first among the Greek dictionaries, every citation in it a link into Read.</p>
 
 <div class="result result-entry">
 <p><strong>μῆνις</strong> <span class="label">grc</span> — A Greek-English Lexicon (Liddell-Scott-Jones) <span class="label">attribution</span><br>
@@ -140,6 +145,7 @@ context to either side, so usage can be read down the page. This one is
 limited to the Perseus Greek texts.
 
 <p class="command-line">Command: <code class="command">bin/nabu concord μῆνιν --source perseus-greek --limit 8</code></p>
+<p class="command-line">In Nabu Server: the <a href="{{ '/server/' | relative_url }}#concordance">Concordance</a> screen, with <code>μῆνιν</code> in the box and <code>perseus-greek</code> as the source.</p>
 
 <div class="result result-concordance">
 <div class="kwic-wrap">

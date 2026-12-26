@@ -146,6 +146,9 @@ class):
   a large slow-paced source at its declared pace, loading what it
   fetched by itself; fire, watch and stop commands with what to
   expect.
+- [nabu-server.md](nabu-server.md) — Nabu Server (`bin/nabu server`):
+  reading the library in the browser — start, stop, ports, fonts for
+  signs, what is withheld and why, reporting a fault.
 - [git-hooks.md](git-hooks.md) — the local git hook pack
   (`rake tools:hooks`): conflict markers, the mid-rebuild hold, and
   commit-message hygiene; no network, symlinks only.

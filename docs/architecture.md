@@ -1097,6 +1097,15 @@ reader-side twin of §9 and adds no engine of its own.
   under a minimal stand-in document (Node, when installed) over real tool
   answers and fails any card of text or entry drawn without a language
   label.
+- **Documented where a reader looks.** The README's "Prefer a browser?"
+  section, the site's own page (`site/server.md`, in the navigation,
+  linked from the home and Quickstart pages; screenshots under
+  `site/assets/img/server/`, shared with the README), the Examples'
+  browser route beside each rendered command, and the how-to
+  (`docs/manual/nabu-server.md`). `test/site/server_page_test.rb` reads
+  the screen list from the navigation of `public/index.html` and fails
+  when a screen has no section of its own on the site page and in the
+  manual — a screen ships with its documentation.
 - **Not yet.** No setup screens (choosing, fetching, progress): they write
   to the library and get their own design.
 
