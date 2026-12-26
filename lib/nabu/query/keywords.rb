@@ -24,15 +24,43 @@ module Nabu
     # - Effect size: the log ratio (Hardie 2014), log2((a/c) / (b/d)); a zero
     #   b is taken as 0.5 so the ratio stays finite. 1 = twice as frequent
     #   in A, 3 = eight times.
-    # The list holds the lemmas commoner in A than in B, ranked by G²; a
-    # lemma under --min attestations in A is left out.
+    #
+    # == What is ranked (the reading rules, every one printed under the list)
+    #
+    # A keyness list by G² alone is led by function words and by any lemma
+    # one lemmatizer spells its own way (measured 2026-12-26 on fourth-century
+    # BCE Greek against the second century CE: ἠέ, ὅστις and δέομαι led, the
+    # first a Diorisis spelling of ἤ that GLAUx lemmatizes otherwise, and
+    # Diorisis holds 58% of the fourth century's words but 20% of the
+    # second's). So, as Hardie (2014) recommends, significance and effect
+    # size are read together, and the comparison is made like for like:
+    #
+    # 1. Like for like by lemmatizer. A stratum is the source that asserted
+    #    the lemmas (a lemma layer's own source where there is one) and its
+    #    grade (gold, checked by hand; silver, automatic). Only strata holding
+    #    STRATUM_FLOOR words or more on both sides are compared, and B's rate
+    #    of each lemma is re-weighted to A's mix of strata (direct
+    #    standardization): rate_B = Σ_s w_s · b_s / N_B,s with w_s = N_A,s / N_A.
+    #    A lemma one lemmatizer spells its own way then counts only against
+    #    that lemmatizer's own text. Where no stratum is shared (two
+    #    languages, two sources) the subcorpora are compared whole, and the
+    #    answer says so.
+    # 2. An effect-size floor: the log ratio must reach --min-ratio
+    #    (default 1, twice as frequent in A).
+    # 3. A frequency floor: --min attestations in A (default 5).
+    # 4. Closed-class words left out: a one-letter lemma (a letter, a
+    #    numeral, a one-letter preposition) by its form; by part of speech
+    #    where the library holds one for the language (+word_classes+; for
+    #    Latin the LiLa form table). --all-words keeps them.
+    # 5. Then ranked by G², computed on A's count against B's re-weighted
+    #    count.
     #
     # == Read from the precompiled rollup only
     #
     # Both subcorpora are summed from lemma_rollup (one row per lemma,
     # language, century, basis, stage, grade and source) and their sizes
-    # from lemma_denominators: two indexed reads of the language's rows,
-    # never the passages. A century is the midpoint of the document's date
+    # from lemma_denominators: indexed reads of the language's rows, never
+    # the passages. A century is the midpoint of the document's date
     # envelope, as on the lemma card; undated documents belong to no
     # century. The unit is the rollup's: one lemma attestation = one
     # distinct lemma in one passage, until the lemma index carries token
@@ -42,8 +70,14 @@ module Nabu
       DEFAULT_LIMIT = 20
       # const: the default floor on A's attestations — a reading choice, not a corpus claim
       DEFAULT_MIN = 5
+      # const: the default log-ratio floor (twice as frequent in A) — Hardie's (2014) reading convention
+      DEFAULT_MIN_RATIO = 1.0
+      # const: the words a stratum needs on each side for its rate to be re-weighted — a reading choice
+      STRATUM_FLOOR = 10_000
       # const: the zero-count stand-in of the log ratio (Hardie 2014), part of the measure
       ZERO_STANDIN = 0.5
+      # const: the index rows read to choose a lemma's shown spelling — a display choice
+      SPELLING_SAMPLE = 200
       # const: the grades a reading counts by default — the rollup holds no other
       GRADES = %w[gold silver].freeze
 
@@ -60,22 +94,33 @@ module Nabu
 
       Row = Data.define(:lemma, :key, :count_a, :count_b, :g2, :log_ratio)
 
+      # How the lists were read: +strata+ the lemmatizing strata compared
+      # (nil = compared whole, none shared), +closed+ how many lemmas the
+      # closed-class rule left out and +classes+ whether a part of speech
+      # was held for the language; +all_words+ the rule switched off.
+      Reading = Data.define(:strata, :min_ratio, :closed, :classes, :all_words)
+
       # +status+ :ok | :absent (no rollup tables) | :unbuilt | :empty (a
       # subcorpus holds no lemmatized words) | :unknown_source.
-      # +size_a+/+size_b+ the subcorpora's words; +unit+ :tokens or
+      # +size_a+/+size_b+ the words compared; +unit+ :tokens or
       # :attestations.
       Result = Data.define(:status, :a, :b, :grades, :size_a, :size_b, :unit, :min, :rows, :candidates,
-                           :seconds, :detail) do
-        def initialize(detail: nil, **) = super
+                           :seconds, :detail, :reading) do
+        def initialize(detail: nil, reading: nil, **) = super
       end
 
-      def initialize(catalog:, fulltext: nil)
+      # +word_classes+ answers #held?(language) and #closed?(language, key)
+      # (nil: no part of speech held anywhere).
+      def initialize(catalog:, fulltext: nil, word_classes: nil, stratum_floor: STRATUM_FLOOR)
         @catalog = catalog
         @fulltext = fulltext
+        @word_classes = word_classes
+        @stratum_floor = stratum_floor
       end
 
       # +target+ is subcorpus A, +reference+ subcorpus B (Side each).
-      def run(target:, reference:, grade: nil, min: DEFAULT_MIN, limit: DEFAULT_LIMIT)
+      def run(target:, reference:, grade: nil, min: DEFAULT_MIN, min_ratio: DEFAULT_MIN_RATIO, all_words: false,
+              limit: DEFAULT_LIMIT)
         started = clock
         grades = grade ? [grade] : GRADES
         state = ->(status, detail = nil) { empty(status, [target, reference], grades, min, started, detail) }
@@ -85,16 +130,21 @@ module Nabu
         unknown = [target.source, reference.source].compact.reject { |slug| source_id(slug) }
         return state.call(:unknown_source, unknown.first) unless unknown.empty?
 
-        sizes = [target, reference].map { |side| size(side, grades) }
-        hollow = [target, reference].zip(sizes).find { |_, size| size[:words].zero? }
+        sizes = [target, reference].map { |side| sizes(side, grades) }
+        hollow = [target, reference].zip(sizes).find { |_, size| size.values.sum { |cell| cell[:words] }.zero? }
         return state.call(:empty, hollow.first.label) if hollow
 
         counts = [target, reference].map { |side| counts(side, grades) }
         unit = unit_of(sizes, counts)
-        size_a, size_b = sizes.map { |size| words(size, unit) }
-        rows = score(counts, size_a, size_b, unit, min)
-        Result.new(status: :ok, a: target, b: reference, grades: grades, size_a: size_a, size_b: size_b, unit: unit,
-                   min: min, rows: spell(rows.first(limit), target), candidates: rows.size, seconds: clock - started)
+        frame = frame(sizes, unit)
+        rows = score(counts, frame, unit, min, min_ratio)
+        shown, closed = keep_open_class(rows, target.language, limit, all_words)
+        Result.new(status: :ok, a: target, b: reference, grades: grades, size_a: frame[:size_a],
+                   size_b: frame[:size_b], unit: unit, min: min, rows: spell(shown, target),
+                   candidates: rows.size, seconds: clock - started,
+                   reading: Reading.new(strata: frame[:labels], min_ratio: min_ratio, closed: closed,
+                                        classes: @word_classes&.held?(target.language) || false,
+                                        all_words: all_words))
       end
 
       # G² for one lemma (Rayson & Garside 2000): +freq_a+/+freq_b+ its
@@ -113,6 +163,10 @@ module Nabu
         freq_b = ZERO_STANDIN if freq_b.zero?
         Math.log2((freq_a.to_f / size_a) / (freq_b.to_f / size_b))
       end
+
+      # A one-letter lemma: a letter, a numeral, a one-letter preposition —
+      # closed class by its form.
+      def self.one_letter?(key) = key.scan(/[\p{L}\p{N}]/).size == 1
 
       private
 
@@ -145,13 +199,19 @@ module Nabu
         end
       end
 
-      # The subcorpus's size: attestations, and tokens where every cell has them.
-      def size(side, grades)
-        table = Store::LemmaRollup::DENOMINATOR_TABLE
-        selection = [Sequel.function(:coalesce, Sequel.function(:sum, :attestations), 0).as(:words)]
-        selection += tokens_selection if token_column?(table)
-        row = scoped(table, side, grades).select(*selection).first
-        { words: row[:words].to_i, tokens: row[:tokens], counted: row[:counted], rows: row[:rows] }
+      def layer_column?(table)
+        @layer_columns ||= {}
+        @layer_columns.fetch(table) do
+          @layer_columns[table] = @catalog.schema(table).any? { |column, _| column == :layer_source_id }
+        end
+      end
+
+      # The source that asserted a cell's lemmas: a layer's own source, else
+      # the passage's.
+      def asserting(table)
+        return :source_id unless layer_column?(table)
+
+        Sequel.function(:coalesce, :layer_source_id, :source_id)
       end
 
       def tokens_selection
@@ -159,52 +219,128 @@ module Nabu
          Sequel.function(:count).*.as(:rows)]
       end
 
-      # { folded lemma => { attestations:, tokens:, complete: } } of a subcorpus.
+      # { [source id, grade] => { words:, tokens:, complete: } } of a subcorpus.
+      def sizes(side, grades)
+        table = Store::LemmaRollup::DENOMINATOR_TABLE
+        selection = [asserting(table).as(:asserted), :grade, Sequel.function(:sum, :attestations).as(:words)]
+        selection += tokens_selection if token_column?(table)
+        scoped(table, side, grades).group(asserting(table), :grade).select(*selection).to_h do |row|
+          complete = token_column?(table) && row[:counted] == row[:rows]
+          [[row[:asserted], row[:grade]], { words: row[:words].to_i, tokens: row[:tokens].to_i, complete: complete }]
+        end
+      end
+
+      # { folded lemma => { [source id, grade] => [attestations, tokens] } },
+      # and whether every cell carries its tokens (under :complete).
       def counts(side, grades)
         table = Store::LemmaRollup::LEMMA_TABLE
-        selection = [:lemma, Sequel.function(:sum, :occurrences).as(:attestations)]
+        selection = [:lemma, asserting(table).as(:asserted), :grade,
+                     Sequel.function(:sum, :occurrences).as(:attestations)]
         selection += tokens_selection if token_column?(table)
-        scoped(table, side, grades).group(:lemma).select(*selection).to_h do |row|
-          complete = token_column?(table) && row[:counted] == row[:rows]
-          [row[:lemma], { attestations: row[:attestations].to_i, tokens: row[:tokens].to_i, complete: complete }]
+        complete = token_column?(table)
+        out = Hash.new { |hash, key| hash[key] = {} }
+        scoped(table, side, grades).group(:lemma, asserting(table), :grade).select(*selection).each do |row|
+          complete &&= row[:counted] == row[:rows]
+          out[row[:lemma]][[row[:asserted], row[:grade]]] = [row[:attestations].to_i, row[:tokens].to_i]
         end
+        { lemmas: out, complete: complete }
       end
 
       # Tokens only when every cell on both sides carries them.
       def unit_of(sizes, counts)
-        sized = sizes.all? { |size| size[:rows] && size[:counted] == size[:rows] }
-        counted = counts.all? { |side| side.each_value.all? { |cell| cell[:complete] } }
-        sized && counted ? :tokens : :attestations
+        sized = sizes.all? { |side| side.each_value.all? { |cell| cell[:complete] } }
+        sized && counts.all? { |side| side[:complete] } ? :tokens : :attestations
       end
 
-      def words(size, unit) = unit == :tokens ? size[:tokens].to_i : size[:words]
+      # The comparison frame: the shared strata (or the whole subcorpora
+      # when none is shared), their sizes on each side, and A's weights.
+      def frame(sizes, unit)
+        key = unit == :tokens ? :tokens : :words
+        side_a, side_b = sizes.map { |side| side.transform_values { |cell| cell[key] } }
+        shared = side_a.keys.select { |s| side_a[s] >= @stratum_floor && side_b.fetch(s, 0) >= @stratum_floor }
+        return whole_frame(side_a, side_b) if shared.empty?
 
-      # The lemmas commoner in A per word, ranked by G²; punctuation lemmas
-      # (no letter or digit — the Indexer's running-word rule) are no words.
-      def score(counts, size_a, size_b, unit, min)
-        key = unit == :tokens ? :tokens : :attestations
-        counts_a, counts_b = counts
-        rows = counts_a.filter_map do |lemma, cell|
-          freq_a = cell[key]
-          freq_b = counts_b.dig(lemma, key).to_i
-          next if freq_a < min || freq_a * size_b <= freq_b * size_a || !Store::Indexer::WORD_LEMMA.match?(lemma)
+        size_a = shared.sum { |s| side_a[s] }
+        { strata: shared, size_a: size_a, size_b: shared.sum { |s| side_b[s] },
+          sizes_b: side_b, weights: shared.to_h { |s| [s, side_a[s].to_f / size_a] }, labels: labels(shared) }
+      end
+
+      def whole_frame(side_a, side_b)
+        { strata: nil, size_a: side_a.values.sum, size_b: side_b.values.sum, labels: nil }
+      end
+
+      def labels(strata)
+        slugs = @catalog[:sources].where(id: strata.map(&:first).uniq).as_hash(:id, :slug)
+        strata.map { |id, grade| "#{slugs.fetch(id, id)} #{grade}" }.sort
+      end
+
+      # The lemmas commoner in A by the effect floor, ranked by G²;
+      # punctuation lemmas (no letter or digit — the Indexer's
+      # running-word rule) are no words.
+      def score(counts, frame, unit, min, min_ratio)
+        index = unit == :tokens ? 1 : 0
+        lemmas_b = counts.last[:lemmas]
+        rows = counts.first[:lemmas].filter_map do |lemma, cells|
+          next unless Store::Indexer::WORD_LEMMA.match?(lemma)
+
+          freq_a, freq_b, expected_b = frequencies(cells, lemmas_b.fetch(lemma, {}), frame, index)
+          next if freq_a < min
+
+          ratio = self.class.log_ratio(freq_a, expected_b, frame[:size_a], frame[:size_b])
+          next if ratio < min_ratio || !ratio.positive?
 
           Row.new(lemma: lemma, key: lemma, count_a: freq_a, count_b: freq_b,
-                  g2: self.class.log_likelihood(freq_a, freq_b, size_a, size_b),
-                  log_ratio: self.class.log_ratio(freq_a, freq_b, size_a, size_b))
+                  g2: self.class.log_likelihood(freq_a, expected_b, frame[:size_a], frame[:size_b]), log_ratio: ratio)
         end
         rows.sort_by { |row| [-row.g2, row.key] }
       end
 
+      # A's count, B's count and B's count re-weighted to A's mix of
+      # strata (B's own count when compared whole).
+      def frequencies(cells_a, cells_b, frame, index)
+        unless frame[:strata]
+          freq_b = cells_b.values.sum { |cell| cell[index] }
+          return [cells_a.values.sum { |cell| cell[index] }, freq_b, freq_b]
+        end
+
+        strata = frame[:strata]
+        freq_a = strata.sum { |s| cells_a.fetch(s, [0, 0])[index] }
+        freq_b = strata.sum { |s| cells_b.fetch(s, [0, 0])[index] }
+        rate_b = strata.sum { |s| frame[:weights][s] * cells_b.fetch(s, [0, 0])[index] / frame[:sizes_b][s] }
+        [freq_a, freq_b, rate_b * frame[:size_b]]
+      end
+
+      # The rows to show, past the closed-class rule; [rows, lemmas left out]
+      # (counted over the rows read to fill the list).
+      def keep_open_class(rows, language, limit, all_words)
+        return [rows.first(limit), 0] if all_words
+
+        shown = []
+        closed = 0
+        rows.each do |row|
+          break if shown.size >= limit
+
+          if self.class.one_letter?(row.key) || @word_classes&.closed?(language, row.key)
+            closed += 1
+          else
+            shown << row
+          end
+        end
+        [shown, closed]
+      end
+
       # A shown row carries an indexed spelling of its lemma where the
-      # lemma index is at hand (the rollup keeps the folded key only).
+      # lemma index is at hand (the rollup keeps the folded key only): the
+      # commonest among its first index rows, so δῆλος is not shown as the
+      # island Δῆλος that folds the same.
       def spell(rows, side)
         return rows unless @fulltext&.table_exists?(Store::Indexer::LEMMA_TABLE)
 
         languages = LanguageAliases.variants(side.language)
         rows.map do |row|
           raw = @fulltext[Store::Indexer::LEMMA_TABLE].where(lemma_folded: row.key, language: languages)
-                                                      .get(:lemma_raw)
+                                                      .limit(SPELLING_SAMPLE).select_map(:lemma_raw)
+                                                      .tally.max_by { |spelling, count| [count, spelling] }&.first
           raw ? row.with(lemma: Nabu::Normalize.nfc(raw)) : row
         end
       end

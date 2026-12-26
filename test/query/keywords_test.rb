@@ -37,8 +37,10 @@ module Query
     end
 
     def run_query(target: K::Side.new(language: "grc", century: -4, source: nil),
-                  reference: K::Side.new(language: "grc", century: 2, source: nil), **)
-      K.new(catalog: @catalog).run(target: target, reference: reference, **)
+                  reference: K::Side.new(language: "grc", century: 2, source: nil), floor: K::STRATUM_FLOOR,
+                  classes: nil, **)
+      K.new(catalog: @catalog, stratum_floor: floor, word_classes: classes)
+       .run(target: target, reference: reference, **)
     end
 
     def test_keywords_of_a_against_b_ranked_by_log_likelihood
@@ -67,7 +69,10 @@ module Query
       assert_equal %w[δικαστησ σπανιοσ], run_query(min: 1).rows.map(&:key)
       reverse = run_query(target: K::Side.new(language: "grc", century: 2, source: nil),
                           reference: K::Side.new(language: "grc", century: -4, source: nil))
-      assert_equal %w[ιατροσ πολισ], reverse.rows.map(&:key).sort
+      assert_equal %w[ιατροσ], reverse.rows.map(&:key),
+                   "πόλις is commoner in the 2nd c. but not twice as common: under the log-ratio floor"
+      floorless = run_query(target: reverse.a, reference: reverse.b, min_ratio: 0)
+      assert_equal %w[ιατροσ πολισ], floorless.rows.map(&:key).sort
     end
 
     def test_a_source_and_a_language_name_a_subcorpus
@@ -90,6 +95,51 @@ module Query
       result = run_query
       assert_equal [:tokens, 2_000, 8_000], [result.unit, result.size_a, result.size_b]
       assert_equal 80, result.rows.first.count_a
+    end
+
+    # Two lemmatizers: X spells the particle ἠέ, Y spells it ἤ; X holds half
+    # of A but a tenth of B. Pooled, ἠέ would read five times commoner in A;
+    # compared like for like (B re-weighted to A's mix) it is not, while
+    # Ἀθηναῖος, commoner in A in both lemmatizers' text, stays a keyword.
+    def test_lemmatizers_are_compared_like_for_like
+      x = Nabu::Store::Source.create(slug: "x", name: "x", adapter_class: "X", license_class: "open")
+      y = Nabu::Store::Source.create(slug: "y", name: "y", adapter_class: "X", license_class: "open")
+      { x => [1_000, 1_000], y => [1_000, 9_000] }.each do |source, (size_a, size_b)|
+        words(-4, size_a, source: source)
+        words(2, size_b, source: source)
+        cell("αθηναιοσ", -4, 30, source: source)
+        cell("αθηναιοσ", 2, size_b / 100, source: source)
+      end
+      cell("ηε", -4, 100, source: x)
+      cell("ηε", 2, 100, source: x)
+      cell("η", -4, 100, source: y)
+      cell("η", 2, 900, source: y)
+      result = run_query(floor: 1_000)
+      assert_equal %w[αθηναιοσ], result.rows.map(&:key)
+      assert_equal ["x silver", "y silver"], result.reading.strata
+      assert_in_delta Math.log2(0.03 / 0.01), result.rows.first.log_ratio, 1e-9
+      whole = run_query(floor: 5_000)
+      assert_nil whole.reading.strata, "no stratum holds the floor on both sides: compared whole"
+      assert_includes whole.rows.map(&:key), "ηε", "pooled, the spelling ranks on the mix alone"
+    end
+
+    # A one-letter lemma (a numeral, a letter) is closed class by its form;
+    # a part of speech, where one is held, leaves out the rest; --all-words
+    # keeps every lemma.
+    def test_closed_class_words_are_left_out_unless_all_words
+      seed
+      cell("β", -4, 50)
+      cell("ου", -4, 60)
+      classes = Object.new
+      def classes.held?(language) = language == "grc"
+      def classes.closed?(_language, key) = key == "ου"
+      result = run_query(classes: classes)
+      assert_equal %w[δικαστησ], result.rows.map(&:key)
+      assert_equal [2, true], [result.reading.closed, result.reading.classes]
+      every = run_query(classes: classes, all_words: true)
+      assert_equal %w[ου β δικαστησ].sort, every.rows.map(&:key).sort
+      assert_equal 0, every.reading.closed
+      refute run_query.reading.classes, "no part of speech held: said so"
     end
 
     def test_states_for_an_unbuilt_rollup_and_an_empty_subcorpus

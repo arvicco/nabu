@@ -58,14 +58,21 @@ class CorpusStatisticsCommandTest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[keywords --lang grc --century -4 --against 2 --min 1]) }
       assert_nil status
       assert_match(/^keywords of A against B — gold \+ silver lemmas, ranked by log-likelihood \(G²\)$/, out)
-      assert_match(/^  A: (?:.+ \(grc\)|grc) · 4th c\. BCE — 25 running words$/, out)
-      assert_match(/^  B: (?:.+ \(grc\)|grc) · 2nd c\. CE — 12 running words$/, out)
+      assert_match(/^  A: (?:.+ \(grc\)|grc) · 4th c\. BCE — 25 running words compared$/, out)
+      assert_match(/^  B: (?:.+ \(grc\)|grc) · 2nd c\. CE — 12 running words compared$/, out)
       assert_match(/counted in running words: every word/, out)
       rows = out.lines.grep(/^    \S+\s+\d+\s+\d+\s+\d+\.\d\s+-?\d+\.\d\d$/).map { |line| line.split.first }
       assert_equal %w[λόγος θεός], rows, "A's own words, ranked by G²; καί and ἄρτος are commoner in B"
       g2 = format("%.1f", Nabu::Query::Keywords.log_likelihood(10, 0, 25, 12))
       assert_match(/^    λόγος\s+10\s+0\s+#{Regexp.escape(g2)}\s+3\.26$/, out)
       assert_match(/log ratio = log2\(A's rate ÷ B's rate\)/, out)
+      # Every reading rule is stated under the list.
+      assert_match(/^  reading rules:$/, out)
+      assert_match(/· compared whole: no lemmatizing source holds 10,000 words on both sides/, out)
+      assert_match(/· kept: a log ratio of 1\.0 or more \(1 = twice as frequent in A; --min-ratio\)/, out)
+      assert_match(/· closed-class words left out: one-letter lemmas \(letters, numerals\) by form; no part of speech/,
+                   out)
+      assert_match(/--all-words keeps them/, out)
     end
   end
 
@@ -79,7 +86,7 @@ class CorpusStatisticsCommandTest < Minitest::Test
       db.disconnect
       out, _err, status = with_config(config) { run_cli(%w[keywords --lang grc --century -4 --against 2]) }
       assert_nil status
-      assert_match(/^  A: .*4th c\. BCE — 25 lemma attestations$/, out)
+      assert_match(/^  A: .*4th c\. BCE — 25 lemma attestations compared$/, out)
       assert_match(/counted per passage: one attestation = one lemma in one passage/, out)
       assert_match(/running-word counts arrive with the next full rebuild of the lemma index/, out)
       assert_match(/^    λόγος\s+10\s+0\s/, out)

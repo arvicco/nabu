@@ -60,6 +60,8 @@ module Nabu
       SEARCH_CLI_WINDOW = 10
       # const: mirrors the command's own default; the law test pins it.
       COLLOCATES_CLI_LIMIT = 20
+      # const: mirrors the command's own default; the law test pins it.
+      KEYWORDS_CLI_LIMIT = 20
 
       # How the show tool's note words a cut answer (Tools#document_payload,
       # #range_payload, #parallel_payload).
@@ -117,6 +119,14 @@ module Nabu
           options: [option("lang"), option("with"), option("tier"), option("min"),
                     option("limit", tool_default: Tools::COLLOCATES_DEFAULT_LIMIT, cli_default: COLLOCATES_CLI_LIMIT,
                                     max: Tools::COLLOCATES_MAX_LIMIT)]
+        },
+        "nabu_keywords" => {
+          command: "keywords", positional: nil,
+          options: [option("lang"), option("century"), option("source"), option("against"), option("against_lang"),
+                    option("against_source"), option("tier"), option("min"), option("min_ratio"),
+                    option("all_words", kind: :flag),
+                    option("limit", tool_default: Tools::KEYWORDS_DEFAULT_LIMIT, cli_default: KEYWORDS_CLI_LIMIT,
+                                    max: Tools::KEYWORDS_MAX_LIMIT)]
         },
         "nabu_etym" => {
           command: "etym", positional: "lemma",
@@ -319,6 +329,8 @@ module Nabu
       end
 
       def refine_collocates(positional, options) = [positional, options]
+
+      def refine_keywords(positional, options) = [positional, options]
 
       def refine_etym(positional, options)
         if text(@args["entry"])

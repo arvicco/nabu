@@ -42,6 +42,7 @@ registry:
       - name: nabu_entity
       - name: nabu_lemma
       - name: nabu_collocates
+      - name: nabu_keywords
       - name: nabu_status
     metadata:
       category: search

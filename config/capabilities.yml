@@ -67,7 +67,7 @@ capabilities:
     layers: [dictionaries, passage_lemmas]
   lexical_profiles:
     desc: a lemma's attestation curve, a document's lemma-frequency profile vs the corpus, a lemma's collocates and the keywords of one subcorpus against another
-    surfaces: {cli: [lemma, vocab, collocates, keywords], mcp: [nabu_lemma, nabu_collocates]}
+    surfaces: {cli: [lemma, vocab, collocates, keywords], mcp: [nabu_lemma, nabu_collocates, nabu_keywords]}
     layers: [catalog, passage_lemmas, lemma_rollup, dictionaries]
   etymology:
     desc: reconstruction walks and cognates across aligned witnesses

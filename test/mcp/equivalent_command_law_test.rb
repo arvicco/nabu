@@ -219,6 +219,7 @@ module MCP
       assert_equal builder::DEFINE_CLI_LIMIT, table["define"].options[:limit].default
       assert_equal builder::ETYM_CLI_LIMIT, table["etym"].options[:limit].default
       assert_equal builder::COLLOCATES_CLI_LIMIT, table["collocates"].options[:limit].default
+      assert_equal builder::KEYWORDS_CLI_LIMIT, table["keywords"].options[:limit].default
     end
 
     # Every switch the builder writes is one the command defines.

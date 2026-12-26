@@ -23,6 +23,8 @@ require_relative "../query/passage_copies"
 require_relative "../query/clarify"
 require_relative "../query/lemma_profile"
 require_relative "../query/collocates"
+require_relative "../query/keywords"
+require_relative "../query/word_classes"
 require_relative "../query/fuzzy"
 require_relative "../query/translation_search"
 require_relative "../query/sibling_translation_search"
@@ -271,6 +273,7 @@ module Nabu
       require_relative "tools/entity"
       require_relative "tools/lemma"
       require_relative "tools/collocates"
+      require_relative "tools/keywords"
       require_relative "tools/status"
       require_relative "tools/labels"
       require_relative "equivalent_command"
@@ -322,6 +325,8 @@ module Nabu
                           input_schema: LEMMA_SCHEMA, handler: :lemma_profile },
         "nabu_collocates" => { title: "Collocates of a lemma", description: COLLOCATES_DESCRIPTION,
                                input_schema: COLLOCATES_SCHEMA, handler: :collocates },
+        "nabu_keywords" => { title: "Keywords of one subcorpus against another", description: KEYWORDS_DESCRIPTION,
+                             input_schema: KEYWORDS_SCHEMA, handler: :keywords },
         "nabu_status" => { title: "Corpus coverage status", description: STATUS_DESCRIPTION,
                            input_schema: STATUS_SCHEMA, handler: :status }
       }.freeze
