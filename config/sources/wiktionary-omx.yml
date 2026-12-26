@@ -1,4 +1,4 @@
-wiktionary-omx:   # 02-sources row 931
+wiktionary-omx:   # 02-sources row 828
   adapter: Nabu::Adapters::WiktionaryOmx
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

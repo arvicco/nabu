@@ -1,4 +1,4 @@
-wiktionary-xly:   # 02-sources row 918
+wiktionary-xly:   # 02-sources row 815
   adapter: Nabu::Adapters::WiktionaryXly
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

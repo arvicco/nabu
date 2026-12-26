@@ -1,4 +1,4 @@
-wiktionary-ghc:   # 02-sources row 910
+wiktionary-ghc:   # 02-sources row 807
   adapter: Nabu::Adapters::WiktionaryGhc
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

@@ -1,4 +1,4 @@
-wiktionary-xib:   # 02-sources row 907
+wiktionary-xib:   # 02-sources row 804
   adapter: Nabu::Adapters::WiktionaryXib
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

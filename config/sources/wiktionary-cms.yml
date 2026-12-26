@@ -1,4 +1,4 @@
-wiktionary-cms:   # 02-sources row 916
+wiktionary-cms:   # 02-sources row 813
   adapter: Nabu::Adapters::WiktionaryCms
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

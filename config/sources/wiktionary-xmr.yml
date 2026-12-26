@@ -1,4 +1,4 @@
-wiktionary-xmr:   # 02-sources row 929
+wiktionary-xmr:   # 02-sources row 826
   adapter: Nabu::Adapters::WiktionaryXmr
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

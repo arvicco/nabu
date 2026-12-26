@@ -1,4 +1,4 @@
-wiktionary-cnx:   # 02-sources row 919
+wiktionary-cnx:   # 02-sources row 816
   adapter: Nabu::Adapters::WiktionaryCnx
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

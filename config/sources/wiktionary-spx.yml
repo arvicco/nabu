@@ -1,4 +1,4 @@
-wiktionary-spx:   # 02-sources row 906
+wiktionary-spx:   # 02-sources row 803
   adapter: Nabu::Adapters::WiktionarySpx
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

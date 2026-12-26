@@ -1,4 +1,4 @@
-wiktionary-xls:   # 02-sources row 920
+wiktionary-xls:   # 02-sources row 817
   adapter: Nabu::Adapters::WiktionaryXls
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

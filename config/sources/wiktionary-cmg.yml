@@ -1,4 +1,4 @@
-wiktionary-cmg:   # 02-sources row 928
+wiktionary-cmg:   # 02-sources row 825
   adapter: Nabu::Adapters::WiktionaryCmg
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

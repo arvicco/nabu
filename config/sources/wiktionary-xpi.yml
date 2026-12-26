@@ -1,4 +1,4 @@
-wiktionary-xpi:   # 02-sources row 908
+wiktionary-xpi:   # 02-sources row 805
   adapter: Nabu::Adapters::WiktionaryXpi
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

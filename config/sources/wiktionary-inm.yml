@@ -1,4 +1,4 @@
-wiktionary-inm:   # 02-sources row 911
+wiktionary-inm:   # 02-sources row 808
   adapter: Nabu::Adapters::WiktionaryInm
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

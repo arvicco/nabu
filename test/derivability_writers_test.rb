@@ -712,8 +712,10 @@ class DerivabilityWritersTest < Minitest::Test
   # local/ (never this box's own): it lists the copy's cards and rewrites
   # every one recorded running through the gateway's carry! verb, and
   # names one crawl source's card files for a scoped copy.
+  # cli/query/cite (the changelog command) only reads: under a failed
+  # sync it names the error class and the log of the card that ran it.
   RUN_CARD_WRITERS = %w[nabu/cli/admin.rb nabu/ops/long_runs.rb nabu/ops/trickle.rb].freeze
-  RUN_CARD_READERS = %w[nabu/cli/runs.rb nabu/cli/sync.rb nabu/ops/run_approvals.rb
+  RUN_CARD_READERS = %w[nabu/cli/query/cite.rb nabu/cli/runs.rb nabu/cli/sync.rb nabu/ops/run_approvals.rb
                         nabu/ops/run_request_migration.rb nabu/ops/run_roster.rb].freeze
   RUN_CARD_TRANSFER = %w[nabu/ops/reconstruction/carry.rb].freeze
 

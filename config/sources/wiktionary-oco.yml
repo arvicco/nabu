@@ -1,4 +1,4 @@
-wiktionary-oco:   # 02-sources row 914
+wiktionary-oco:   # 02-sources row 811
   adapter: Nabu::Adapters::WiktionaryOco
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

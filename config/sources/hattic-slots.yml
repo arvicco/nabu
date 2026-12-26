@@ -1,4 +1,4 @@
-hattic-slots:   # 02-sources row 934
+hattic-slots:   # 02-sources row 831
   adapter: Nabu::Adapters::HatticSlots
   adopted: "2026-12-26"
   axes: [hittite]

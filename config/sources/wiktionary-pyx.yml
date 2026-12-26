@@ -1,4 +1,4 @@
-wiktionary-pyx:   # 02-sources row 930
+wiktionary-pyx:   # 02-sources row 827
   adapter: Nabu::Adapters::WiktionaryPyx
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

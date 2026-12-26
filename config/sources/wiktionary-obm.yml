@@ -1,4 +1,4 @@
-wiktionary-obm:   # 02-sources row 909
+wiktionary-obm:   # 02-sources row 806
   adapter: Nabu::Adapters::WiktionaryObm
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

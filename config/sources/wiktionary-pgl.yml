@@ -1,4 +1,4 @@
-wiktionary-pgl:   # 02-sources row 904
+wiktionary-pgl:   # 02-sources row 801
   adapter: Nabu::Adapters::WiktionaryPgl
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

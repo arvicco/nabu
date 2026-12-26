@@ -1,4 +1,4 @@
-wiktionary-xht:   # 02-sources row 921
+wiktionary-xht:   # 02-sources row 818
   adapter: Nabu::Adapters::WiktionaryXht
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

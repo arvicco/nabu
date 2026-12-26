@@ -1,4 +1,4 @@
-wiktionary-xce:   # 02-sources row 917
+wiktionary-xce:   # 02-sources row 814
   adapter: Nabu::Adapters::WiktionaryXce
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

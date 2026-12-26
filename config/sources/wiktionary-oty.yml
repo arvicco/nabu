@@ -1,4 +1,4 @@
-wiktionary-oty:   # 02-sources row 927
+wiktionary-oty:   # 02-sources row 824
   adapter: Nabu::Adapters::WiktionaryOty
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

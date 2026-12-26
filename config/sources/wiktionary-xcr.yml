@@ -1,4 +1,4 @@
-wiktionary-xcr:   # 02-sources row 905
+wiktionary-xcr:   # 02-sources row 802
   adapter: Nabu::Adapters::WiktionaryXcr
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

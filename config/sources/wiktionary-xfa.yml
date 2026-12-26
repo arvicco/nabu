@@ -1,4 +1,4 @@
-wiktionary-xfa:   # 02-sources row 903
+wiktionary-xfa:   # 02-sources row 800
   adapter: Nabu::Adapters::WiktionaryXfa
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

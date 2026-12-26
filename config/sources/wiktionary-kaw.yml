@@ -1,4 +1,4 @@
-wiktionary-kaw:   # 02-sources row 922
+wiktionary-kaw:   # 02-sources row 819
   adapter: Nabu::Adapters::WiktionaryKaw
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

@@ -1,4 +1,4 @@
-wiktionary-qwc:   # 02-sources row 933
+wiktionary-qwc:   # 02-sources row 830
   adapter: Nabu::Adapters::WiktionaryQwc
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split

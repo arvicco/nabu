@@ -1,4 +1,4 @@
-wiktionary-elx:   # 02-sources row 915
+wiktionary-elx:   # 02-sources row 812
   adapter: Nabu::Adapters::WiktionaryElx
   adopted: "2026-12-26"
   requires: [wiktextract]   # reads its language from the wiktextract split
