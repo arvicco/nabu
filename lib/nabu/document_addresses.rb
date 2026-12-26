@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "json"
+require "uri"
 require "yaml"
 
 module Nabu
@@ -43,6 +44,49 @@ module Nabu
       value = dig(parse(metadata), field.split("."))
       value.is_a?(String) && value.match?(WEB_ADDRESS) ? value.strip : nil
     end
+
+    # The blob forms of the hosts whose permanent file address is stated in
+    # their own documentation: GitHub ("Getting permanent links to files":
+    # /OWNER/REPO/blob/COMMIT/PATH) and GitLab ("Permalinks":
+    # /GROUP/PROJECT/-/blob/COMMIT/PATH). Other hosts get none.
+    BLOB_FORMS = {
+      "github.com" => "%<repo>s/blob/%<sha>s/%<path>s",
+      "gitlab.com" => "%<repo>s/-/blob/%<sha>s/%<path>s"
+    }.freeze
+    COMMIT = /\A\h{40}\z/
+
+    # The address of a git-fetched document's own file in upstream's
+    # repository at the pinned commit — built only from what is held: the
+    # source's ONE pin (+pins+, Query::UpstreamPins; several repositories
+    # leave unrecorded which holds the file), a full commit id, a host in
+    # BLOB_FORMS, and the document's stored +canonical_path+ under
+    # canonical/<slug>/ where that tree is the repository's checkout (its
+    # .git is there). nil whenever any of it is missing.
+    def self.git_blob(slug:, canonical_path:, pins:)
+      return nil unless pins.size == 1 && canonical_path
+
+      pin = pins.first
+      repo = pin.repo_url.to_s.strip.delete_suffix("/").delete_suffix(".git")
+      form = BLOB_FORMS[repo[%r{\Ahttps://([^/]+)/[^/]+/}, 1].to_s.downcase]
+      return nil unless form && pin.sha.to_s.match?(COMMIT)
+
+      relative = relative_path(slug, canonical_path) or return nil
+      format(form, repo: repo, sha: pin.sha,
+                   path: relative.split("/").map { |part| URI.encode_www_form_component(part).gsub("+", "%20") }
+                                 .join("/"))
+    end
+
+    # +canonical_path+ relative to its canonical/<slug>/ checkout, or nil
+    # when it lies outside one or that tree carries no .git.
+    def self.relative_path(slug, canonical_path)
+      marker = "/#{slug}/"
+      cut = canonical_path.index(marker) or return nil
+      root = canonical_path[0, cut + marker.size - 1]
+      return nil unless File.directory?(File.join(root, ".git"))
+
+      canonical_path[(cut + marker.size)..]
+    end
+    private_class_method :relative_path
 
     private
 

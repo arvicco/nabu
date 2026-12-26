@@ -165,10 +165,20 @@ module Nabu
         author = record_author(result)
         record[:author] = author if author
         record[:license] = result.license if result.license
-        upstream = upstream_block(catalog, result)
+        pins = Query::UpstreamPins.for_catalog_source(catalog, resolve(@ledger), result.source_slug)
+        upstream = upstream_block(result, pins)
         record[:upstream] = upstream if upstream
-        record[:document_url] = result.document_url if result.document_url
+        address = record_address(result, pins)
+        record[:document_url] = address if address
         record.merge(works_block(catalog, result))
+      end
+
+      # The document's own address upstream: the page the source's registry
+      # line names, else — for a git checkout — its file at the pinned
+      # commit (Nabu::DocumentAddresses.git_blob); nil when neither is held.
+      def record_address(result, pins)
+        result.document_url ||
+          DocumentAddresses.git_blob(slug: result.source_slug, canonical_path: result.canonical_path, pins: pins)
       end
 
       # {citation:} — the text `nabu cite` prints for a passage or a
@@ -207,8 +217,7 @@ module Nabu
       # {url, pins} — the source's upstream address and its pins with their
       # retrieval dates (Query::UpstreamPins, the CLI's upstream line);
       # nil when neither is recorded.
-      def upstream_block(catalog, result)
-        pins = Query::UpstreamPins.for_catalog_source(catalog, resolve(@ledger), result.source_slug)
+      def upstream_block(result, pins)
         return nil if result.upstream_url.nil? && pins.empty?
 
         block = { url: result.upstream_url,

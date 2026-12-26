@@ -122,6 +122,35 @@ module MCP
       refute call("nabu_show", { "urn" => "#{DOC}:1.3" }).key?("document_url"), "absent when not held"
     end
 
+    # A git-fetched document: its file in upstream's repository at the pin.
+    def test_a_git_checkouts_document_url_is_its_file_at_the_pin
+      sha = "daa9bbe6fd77aaaabbbbccccddddeeeeffff0000"
+      Dir.mktmpdir do |canonical|
+        root = File.join(canonical, "perseus-greek")
+        FileUtils.mkdir_p(File.join(root, ".git"))
+        perseus = Nabu::Store::Source.create(slug: "perseus-greek", name: "Perseus", adapter_class: "TestAdapter",
+                                             license_class: "attribution", enabled: true,
+                                             upstream_url: "https://github.com/PerseusDL/canonical-greekLit")
+        iliad = Nabu::Store::Document.create(
+          source_id: perseus.id, urn: "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2", title: "Iliad",
+          language: "grc", content_sha256: "x", revision: 1,
+          canonical_path: File.join(root, "data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml")
+        )
+        Nabu::Store::Passage.create(document_id: iliad.id, urn: "#{iliad.urn}:1.1", sequence: 0, language: "grc",
+                                    text: "μῆνιν", text_normalized: "μηνιν", annotations_json: "{}",
+                                    content_sha_raw: "x", revision: 1)
+        @ledger[:pins].insert(source_slug: "perseus-greek", repo_url: "https://github.com/PerseusDL/canonical-greekLit",
+                              last_sync_sha: sha)
+
+        expected = "https://github.com/PerseusDL/canonical-greekLit/blob/#{sha}/" \
+                   "data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml"
+        assert_equal expected, call("nabu_show", { "urn" => "#{iliad.urn}:1.1" }).fetch("document_url")
+        assert_equal expected, call("nabu_show", { "urn" => iliad.urn }).fetch("document_url")
+        refute call("nabu_show", { "urn" => "#{iliad.urn}:1.1" }, ledger: nil).key?("document_url"),
+               "without the pin no address is built"
+      end
+    end
+
     # -- (c) a date on each search hit -------------------------------------------------
 
     def test_search_hits_carry_their_documents_date_when_one_is_held

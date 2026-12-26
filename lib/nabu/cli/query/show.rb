@@ -402,14 +402,21 @@ module Nabu
       def print_upstream(result = nil)
         say "  upstream: #{@show_upstream}" if @show_upstream
         address = result.respond_to?(:document_url) ? result.document_url : nil
+        if address.nil? && @show_pins && result.respond_to?(:canonical_path)
+          address = Nabu::DocumentAddresses.git_blob(slug: result.source_slug, canonical_path: result.canonical_path,
+                                                     pins: @show_pins)
+        end
         say "  address: #{address}" if address
       end
 
+      # The upstream line's phrase; keeps the pins for the address line (a
+      # git checkout's file at the pin).
       def show_upstream_line(config, catalog, result)
         return nil unless result.respond_to?(:source_slug) && result.source_slug
 
         ledger = File.exist?(config.history_path) ? Nabu::Store.connect(config.history_path, readonly: true) : nil
         pins = Nabu::Query::UpstreamPins.for_catalog_source(catalog, ledger, result.source_slug)
+        @show_pins = pins
         return nil if pins.empty?
 
         Nabu::Query::UpstreamPins.phrase(pins).delete_prefix("upstream ")

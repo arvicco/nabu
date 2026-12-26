@@ -67,16 +67,17 @@ module Nabu
       # source's class, not the override). +upstream_url+: the source's
       # upstream address, nil when unrecorded. +document_url+: the
       # document's own address upstream, where the catalogue holds one
-      # (Nabu::DocumentAddresses), else nil.
+      # (Nabu::DocumentAddresses), else nil. +canonical_path+: the
+      # document's stored file path (a git checkout's blob address reads it).
       PassageResult = Data.define(
         :urn, :language, :sequence, :revision, :withdrawn, :text,
         :document_urn, :document_title, :source_slug, :license_class, :provenance, :timeline,
         :annotations, :credit, :meter, :findspot, :lect, :lect_basis, :author, :license, :upstream_url,
-        :document_url
+        :document_url, :canonical_path
       ) do
         def initialize(timeline: nil, annotations: {}, credit: nil, meter: nil, findspot: nil,
                        lect: nil, lect_basis: nil, author: nil, license: nil, upstream_url: nil,
-                       document_url: nil, **)
+                       document_url: nil, canonical_path: nil, **)
           super
         end
       end
@@ -145,7 +146,8 @@ module Nabu
       DocumentResult = Data.define(
         :urn, :title, :language, :source_slug, :license_class,
         :revision, :withdrawn, :retired_upstream, :passages, :timeline, :facets, :credit, :findspot,
-        :artifact, :withdrawn_reason, :withdrawn_at, :spelling, :license, :upstream_url, :document_url
+        :artifact, :withdrawn_reason, :withdrawn_at, :spelling, :license, :upstream_url, :document_url,
+        :canonical_path
       ) do
         # withdrawn_reason/withdrawn_at (P93-2): WHY and WHEN a
         # withdrawn document left — nil on live rows, on pre-P93
@@ -153,10 +155,10 @@ module Nabu
         # migration 030.
         # spelling: which layer of the text is held when it is not the
         # document's own spelling (SPELLING_NOTES), else nil.
-        # license/upstream_url/document_url: as on PassageResult.
+        # license/upstream_url/document_url/canonical_path: as on PassageResult.
         def initialize(timeline: nil, facets: [], credit: nil, findspot: nil, artifact: nil,
                        withdrawn_reason: nil, withdrawn_at: nil, spelling: nil, license: nil,
-                       upstream_url: nil, document_url: nil, **)
+                       upstream_url: nil, document_url: nil, canonical_path: nil, **)
           super
         end
       end
@@ -168,11 +170,11 @@ module Nabu
       RangeResult = Data.define(
         :urn, :title, :language, :source_slug, :license_class, :revision,
         :withdrawn, :retired_upstream, :passages, :total, :start_urn, :end_urn, :timeline, :credit,
-        :author, :license, :upstream_url, :document_url
+        :author, :license, :upstream_url, :document_url, :canonical_path
       ) do
-        # author/license/upstream_url/document_url: as on PassageResult.
+        # author/license/upstream_url/document_url/canonical_path: as on PassageResult.
         def initialize(timeline: nil, credit: nil, author: nil, license: nil, upstream_url: nil,
-                       document_url: nil, **)
+                       document_url: nil, canonical_path: nil, **)
           super
         end
       end
@@ -466,7 +468,7 @@ module Nabu
           findspot: findspot_for(row),
           author: author_for(row.fetch(:document_id)),
           license: license_wording(row), upstream_url: row[:upstream_url],
-          document_url: document_url(row),
+          document_url: document_url(row), canonical_path: row[:canonical_path],
           **lect_fields(row.fetch(:document_id))
         )
       end
@@ -509,7 +511,7 @@ module Nabu
           artifact: artifact_for(row.fetch(:document_id), row[:document_metadata_json]),
           spelling: spelling_for(row[:document_metadata_json]),
           license: license_wording(row), upstream_url: row[:upstream_url],
-          document_url: document_url(row)
+          document_url: document_url(row), canonical_path: row[:canonical_path]
         )
       end
 
@@ -517,7 +519,7 @@ module Nabu
       # author, the licence wording, the upstream address.
       def record_fields(header, document_id)
         { author: author_for(document_id), license: license_wording(header), upstream_url: header[:upstream_url],
-          document_url: document_url(header) }
+          document_url: document_url(header), canonical_path: header[:canonical_path] }
       end
 
       # The document's own upstream address, as the catalogue holds it
@@ -776,6 +778,7 @@ module Nabu
           Sequel[:documents][:urn].as(:document_urn),
           Sequel[:documents][:title].as(:document_title),
           Sequel[:documents][:metadata_json].as(:document_metadata_json),
+          Sequel[:documents][:canonical_path],
           Sequel[:sources][:slug].as(:source_slug),
           license_expr.as(:license_class),
           Sequel[:sources][:credit].as(:credit),
@@ -803,6 +806,7 @@ module Nabu
           Sequel[:documents][:withdrawn_at],
           Sequel[:documents][:retired_upstream],
           Sequel[:documents][:metadata_json].as(:document_metadata_json),
+          Sequel[:documents][:canonical_path],
           Sequel[:sources][:slug].as(:source_slug),
           license_expr.as(:license_class),
           Sequel[:sources][:credit].as(:credit),
