@@ -3130,6 +3130,26 @@ module MCP
       assert_equal "3 entries in 3 dictionaries: your word μῆνις in grc (3 entries).", out.fetch("summary")
     end
 
+    # No null gloss anywhere in the record: an overview row whose dictionary
+    # holds no short gloss carries its leading entry's opening words,
+    # flagged gloss_from: "entry"; an entry without one has no gloss key.
+    def test_define_never_answers_a_null_gloss
+      (1..2).each { |n| shelf_row("ducange", "AQUA", entry_id: "AQUA#{n}", gloss: nil, language: "lat") }
+      shelf_row("lewis-short", "ăqua", entry_id: "n3259", gloss: "water", language: "lat")
+      text = call("nabu_define", { "lemma" => "aqua", "lang" => "lat", "limit" => 10 })[:content][0][:text]
+      refute_match(/"gloss"\s*:\s*(?:null|"\s*")/, text)
+      out = JSON.parse(text)
+      ducange = out.fetch("overview").find { |l| l.fetch("dictionary") == "ducange" }
+      assert_equal "entry", ducange.fetch("gloss_from")
+      # The fixture body is "AQUA: " — the headword alone, so the excerpt says the entry has no text.
+      assert_equal "(the entry has no text)", ducange.fetch("gloss")
+      lewis = out.fetch("overview").find { |l| l.fetch("dictionary") == "lewis-short" }
+      refute lewis.key?("gloss_from"), "a dictionary's own gloss carries no flag"
+      entries = out.fetch("entries").select { |e| e.fetch("dictionary") == "ducange" }
+      refute_empty entries
+      entries.each { |e| refute e.key?("gloss"), "an entry without a short gloss has no gloss key" }
+    end
+
     # The dictionary argument takes the names readers use; an unknown one is
     # refused with its nearest names, not answered with an empty page.
     def test_define_dictionary_takes_reader_names_and_refuses_unknown_ones

@@ -299,8 +299,12 @@ module Nabu
         # the shelf's own lect where it has one, else the entry's language.
         payload = {
           overview: with_entry_labels(catalog, lookup.overview.map do |line|
-            { dictionary: line.dictionary_slug, dictionary_title: line.dictionary_title, language: line.language,
-              headword: line.headword, gloss: line.gloss, entries: line.entries, names: line.names }
+            row = { dictionary: line.dictionary_slug, dictionary_title: line.dictionary_title,
+                    language: line.language, headword: line.headword, gloss: line.gloss, entries: line.entries,
+                    names: line.names }
+            # No short gloss in that dictionary: its leading entry's opening
+            # words stand, flagged.
+            line.gloss_from ? row.merge(gloss_from: line.gloss_from) : row
           end),
           entries: with_entry_labels(catalog, lookup.entries.map do |result|
             attach_notes(catalog, result, define_payload(result))
@@ -350,7 +354,7 @@ module Nabu
           entries: stage.entries.map do |entry|
             { urn: entry.urn, headword: entry.headword, dictionary: entry.dictionary_slug,
               license_class: entry.license_class, gloss: entry.gloss, word: entry.word, joined_by: entry.basis,
-              from: { language: entry.from_language, word: entry.from_word } }
+              from: { language: entry.from_language, word: entry.from_word } }.tap { |row| drop_blank_gloss(row) }
           end }
       end
 
@@ -380,6 +384,7 @@ module Nabu
           body_truncated: truncated,
           citations: define_citations(result)
         }
+        drop_blank_gloss(base)
         base = base.merge(crossrefs: define_crossrefs(result)) unless result.crossrefs.empty?
         base = base.merge(name: true) if result.name
         # Reached through another script or spelling: the key that matched
@@ -398,8 +403,15 @@ module Nabu
       # gloss and the body under the same cap as any entry body.
       def supplement_payload(extra)
         truncated = extra.body.length > DEFINE_BODY_CAP
-        { urn: extra.urn, gloss: extra.gloss,
-          body: truncated ? "#{extra.body[0, DEFINE_BODY_CAP]}…" : extra.body, body_truncated: truncated }
+        drop_blank_gloss({ urn: extra.urn, gloss: extra.gloss,
+                           body: truncated ? "#{extra.body[0, DEFINE_BODY_CAP]}…" : extra.body,
+                           body_truncated: truncated })
+      end
+
+      # A short gloss is present only when held: absent, never null or blank.
+      def drop_blank_gloss(row)
+        row.delete(:gloss) if row[:gloss].to_s.strip.empty?
+        row
       end
 
       # P123-1: cross-references, resolved first (actionable), capped.

@@ -101,6 +101,23 @@ module Nabu
                      summary: summary(term, words, rows))
       end
 
+      # The first words of an entry's body (+row+: :headword, :body), its
+      # leading headword dropped, cut at a word boundary within
+      # EXCERPT_CHARS — a sense row's words where the entry has no short
+      # gloss, and the define overview line's gloss where its dictionary
+      # gives none (Define#overview_line).
+      def self.excerpt(row)
+        body = row.fetch(:body).to_s.gsub(/\s+/, " ").strip
+        head = row.fetch(:headword).to_s
+        body = body.delete_prefix(head).sub(/\A[\s,.;:—–-]+/, "") if body.start_with?(head) && body.length > head.length
+        return "(the entry has no text)" if body.empty?
+        return body if body.length <= EXCERPT_CHARS
+
+        cut = body[0, EXCERPT_CHARS]
+        cut = cut[0, cut.rindex(" ")] if cut.rindex(" ").to_i > EXCERPT_CHARS / 2
+        "#{cut.rstrip}…"
+      end
+
       private
 
       # -- words --------------------------------------------------------------------
@@ -294,17 +311,7 @@ module Nabu
 
       # The first words of the entry's body, its leading headword dropped,
       # cut at a word boundary within EXCERPT_CHARS.
-      def excerpt(row)
-        body = row.fetch(:body).to_s.gsub(/\s+/, " ").strip
-        head = row.fetch(:headword).to_s
-        body = body.delete_prefix(head).sub(/\A[\s,.;:—–-]+/, "") if body.start_with?(head) && body.length > head.length
-        return "(the entry has no text)" if body.empty?
-        return body if body.length <= EXCERPT_CHARS
-
-        cut = body[0, EXCERPT_CHARS]
-        cut = cut[0, cut.rindex(" ")] if cut.rindex(" ").to_i > EXCERPT_CHARS / 2
-        "#{cut.rstrip}…"
-      end
+      def excerpt(row) = self.class.excerpt(row)
 
       # -- folding ------------------------------------------------------------------------
 

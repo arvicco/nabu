@@ -15,6 +15,7 @@ require_relative "language_aliases"
 require_relative "define_ranking"
 require_relative "form_tables"
 require_relative "gloss_mend"
+require_relative "define_groups"
 
 module Nabu
   module Query
@@ -93,8 +94,14 @@ module Nabu
       # headword — its headword as that dictionary spells it, the short
       # gloss of its leading main entry, how many main entries (homographs)
       # it holds and how many of those are proper names.
+      # A dictionary with no short gloss among its entries gives instead the
+      # opening words of its leading entry (DefineGroups.excerpt), and
+      # +gloss_from+ says so ("entry"); nil when the gloss is the
+      # dictionary's own.
       OverviewLine = Data.define(:dictionary_slug, :dictionary_title, :language, :headword, :gloss,
-                                 :entries, :names)
+                                 :entries, :names, :gloss_from) do
+        def initialize(gloss_from: nil, **) = super
+      end
 
       # A ranked lookup (#lookup): +entries+ the Results shown, +overview+
       # every dictionary holding the headword in rank order, +total+ the
@@ -885,7 +892,8 @@ module Nabu
         OverviewLine.new(dictionary_slug: group.dictionary_slug, dictionary_title: lead.fetch(:dictionary_title),
                          language: group.language,
                          headword: recon ? "*#{lead.fetch(:headword)}" : lead.fetch(:headword),
-                         gloss: glossed&.fetch(:gloss), entries: group.rows.size,
+                         gloss: glossed ? glossed.fetch(:gloss) : DefineGroups.excerpt(lead),
+                         gloss_from: glossed ? nil : "entry", entries: group.rows.size,
                          names: group.rows.count { |row| @ranking.name?(row) })
       end
 
