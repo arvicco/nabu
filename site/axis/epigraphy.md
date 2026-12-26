@@ -87,12 +87,12 @@ A source wears every desk it serves — these 63 answer this desk. Holdings are 
 | `ceipom` | inscriptions | attribution | 3,871 docs / 5,303 passages |
 | `ceipp-rongorongo` | texts | nc | 25 docs / 314 passages |
 | `damos` | texts | nc | 5,890 docs / 14,421 passages |
-| `dharma-campa` | texts | attribution | 122 docs / 2,740 passages |
-| `dharma-deccan` | texts | attribution | 1,711 docs / 28,391 passages |
+| `dharma-campa` | texts | attribution | 127 docs / 2,759 passages |
+| `dharma-deccan` | texts | attribution | 1,714 docs / 28,427 passages |
 | `dharma-khmer` | texts | attribution | 1,334 docs / 55,863 passages |
 | `dharma-nusantara` | texts | attribution | 308 docs / 6,252 passages |
 | `dharma-pyu` | texts | attribution | 145 docs / 629 passages |
-| `dharma-tamil` | texts | attribution | 1,275 docs / 18,133 passages |
+| `dharma-tamil` | texts | attribution | 1,328 docs / 19,027 passages |
 | `dio-epidoc` | inscriptions | attribution | 978 docs / 2,699 passages |
 | `ecg` | texts | nc | 914 docs / 2,663 passages |
 | `edb` | texts | nc | 40,760 docs / 97,861 passages |
@@ -123,7 +123,7 @@ A source wears every desk it serves — these 63 answer this desk. Holdings are 
 | `ogham` | inscriptions | nc | 873 docs / 1,053 passages |
 | `open-etruscan` | inscriptions | attribution | 8,047 docs / 8,047 passages |
 | `papygreek` | texts | attribution | 558 docs / 4,554 passages |
-| `papyri-ddbdp` | papyri | attribution | 72,414 docs / 1,129,775 passages |
+| `papyri-ddbdp` | papyri | attribution | 72,465 docs / 1,131,217 passages |
 | `papyri-wl` | dictionary | attribution | 38,606 entries |
 | `paramara` | texts | attribution | 114 docs / 2,373 passages |
 | `pathyris-topography` | texts | attribution | 82 docs / 374 passages |
@@ -134,7 +134,7 @@ A source wears every desk it serves — these 63 answer this desk. Holdings are 
 | `runesdb` | texts | attribution | 983 docs / 1,981 passages |
 | `siddham` | texts | attribution | 427 docs / 6,334 passages |
 | `sigla` | inscriptions | nc | 787 docs / 3,097 passages |
-| `sii-clean` | texts | attribution | 18,903 docs / 318,689 passages |
+| `sii-clean` | texts | attribution | 18,903 docs / 318,858 passages |
 | `tir` | inscriptions | nc | 389 docs / 434 passages |
 | `tlhdig` | tablets | attribution | 25,287 docs / 433,762 passages |
 | `trismegistos` | feature module | attribution | concordance resolving Trismegistos references across corpora |
@@ -144,7 +144,7 @@ A source wears every desk it serves — these 63 answer this desk. Holdings are 
 | `wiktionary-phn` | dictionary | attribution | 193 entries |
 | `wiktionary-xpu` | dictionary | attribution | 119 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lat` 770,566 · `grc` 140,193 · `xna` 36,758 · `eng` 34,002 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,706 · `xcl` 7,159 · `ett` 6,717 · `lzh` 6,284 … and 117 more (`nabu axis epigraphy` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `lat` 770,566 · `grc` 140,214 · `xna` 36,758 · `eng` 34,002 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,753 · `xcl` 7,159 · `ett` 6,717 · `lzh` 6,284 … and 117 more (`nabu axis epigraphy` lists all).
 
 ## Terminal setup
 

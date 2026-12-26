@@ -3,12 +3,12 @@
 as_of: 26 December 2026
 classes:
 - head: literary
-  documents: 1006157
-  documents_display: '1,006,157'
+  documents: 1006216
+  documents_display: '1,006,216'
   sources: 149
 - head: administrative
-  documents: 533102
-  documents_display: '533,102'
+  documents: 533111
+  documents_display: '533,111'
   sources: 49
 - head: historiography
   documents: 361962
@@ -23,12 +23,12 @@ classes:
   documents_display: '203,113'
   sources: 48
 - head: mark
-  documents: 196960
-  documents_display: '196,960'
+  documents: 196968
+  documents_display: '196,968'
   sources: 23
 - head: legal
-  documents: 82915
-  documents_display: '82,915'
+  documents: 82918
+  documents_display: '82,918'
   sources: 92
 - head: periodical
   documents: 71423
@@ -39,8 +39,8 @@ classes:
   documents_display: '62,768'
   sources: 21
 - head: letter
-  documents: 54108
-  documents_display: '54,108'
+  documents: 54131
+  documents_display: '54,131'
   sources: 71
 - head: scripture
   documents: 52964
@@ -75,8 +75,8 @@ classes:
   documents_display: '22,130'
   sources: 30
 - head: lexical
-  documents: 19630
-  documents_display: '19,630'
+  documents: 19636
+  documents_display: '19,636'
   sources: 50
 - head: paratext
   documents: 18629
@@ -125,7 +125,7 @@ classes:
 unclassified_sources: 134
 unknown_documents: 50179
 unknown_documents_display: '50,179'
-unmapped_documents: 16923
-unmapped_documents_display: '16,923'
-unclassified_documents: 772161
-unclassified_documents_display: '772,161'
+unmapped_documents: 16927
+unmapped_documents_display: '16,927'
+unclassified_documents: 772251
+unclassified_documents_display: '772,251'

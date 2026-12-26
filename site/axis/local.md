@@ -58,7 +58,7 @@ A source wears every desk it serves — these five answer this desk. Holdings ar
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
 | `local-language` | language dossiers | open | 656 dossiers |
-| `local-lemmas` | silver lemmas | open | 64,972,883 lemma rows |
+| `local-lemmas` | silver lemmas | open | 65,016,798 lemma rows |
 | `local-library` | texts | research_private | 159 docs / 44,871 passages |
 | `local-notes` | owner notes | open | 2 notes |
 | `local-source` | source records | open | 759 dossiers |

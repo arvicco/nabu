@@ -49,7 +49,7 @@ A source wears every desk it serves — these twenty-two answer this desk. Holdi
 | Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
 |---|---|---|---|
 | `ban-wikisource` | texts | attribution | 1,252 docs / 21,491 passages |
-| `dharma-campa` | texts | attribution | 122 docs / 2,740 passages |
+| `dharma-campa` | texts | attribution | 127 docs / 2,759 passages |
 | `dharma-javanese-texts` | texts | attribution | 101 docs / 72,011 passages |
 | `dharma-khmer` | texts | attribution | 1,334 docs / 55,863 passages |
 | `dharma-nusantara` | texts | attribution | 308 docs / 6,252 passages |
