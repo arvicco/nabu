@@ -1,0 +1,19 @@
+sources:
+  ginza:
+    # kind machine-postured — kind_map.yml source_kind scripture.
+    lect: {posture: identity, note: "myz — Classical Mandaic, the literary language of the Mandaean
+        books, as manuscript A (1560) and the edition's other witnesses write it; the registry's myz
+        anchor carries no stages, so the bare code is the claim. The German translation, the -de
+        sibling, is deu (a translation of 2025, unstaged)"}
+    dating: {posture: dated, note: "the critical text by its lead manuscript A, BnF Code Sabéen 1,
+        written 1560 (968 A.H.) by Ram Bahtiar — class artifact: the edition reproduces A's text,
+        and its introduction dates no composition (the tracts collected into a codex probably only
+        after contact with Islam, it says). The German translation carries no date. :structured"}
+    places: {posture: unplaced, note: "the edition names no place of writing for manuscript A (of the
+        witnesses only E is placed, Basra 1615); the places the text names (Babel, Borsippa, Sind …)
+        ride the 'entities' annotation of each line, keyed by the place glossary, never a document
+        place"}
+    script: {posture: qualified, note: "the edition's Latin transliteration of the Mandaic script after
+        Macuch (matres lectionis as a, u, i; ʿayin as e; ḏ for the relative particle, ẖ for the
+        third-person suffix), never the Mandaic letters themselves — one Mandaic sign ࡞ (U+085E)
+        stands as the edition prints it at 1.5"}

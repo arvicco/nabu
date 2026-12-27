@@ -28,6 +28,9 @@ sources:
   - freem               # pending the first sync: presto_max's BIO named-entity columns, one record
   #                       per span (type pers/loc/org/func/prod/time/amount …, the fine type as
   #                       subtype, the span's lemmas as key, its Wikidata id as identity)
+  - ginza               # pending the first sync (dry parse 2026-12-27): the edition's rs/persName/
+  #                       placeName tags in the lemma text — 138 records, term 101 · person 32 ·
+  #                       place 5; key = the glossary's regularized label, ref = the glossary id
   # The token-grain name lane (Store::EntityIndex::TOKEN_SHAPES): names marked
   # by the token's own proper-noun class, read off the stored "tokens"
   # annotation — no re-parse. Census 2026-10-22 (tokens · passages):

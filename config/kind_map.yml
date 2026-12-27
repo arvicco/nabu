@@ -7737,6 +7737,13 @@ sources:
     # that ends as a dynastic history. Myth is the head the work is read by;
     # a whole-source declaration, the parse-time mapping call.
     source_kind: literary/narrative/myth
+  ginza:              # one work, dry parse 2026-12-27: the Left Ginza's text and its German translation
+    # The Ginzā Rabbā is the holy book of the Mandaeans — the edition's own
+    # title calls it their "Heilige Schrift"; the Left Ginza holds the prose
+    # on Adam's death and the two collections of hymns on the soul's ascent
+    # after death. Canon membership wins over form (the kind_classes rule):
+    # a whole-source declaration, the parse-time mapping call.
+    source_kind: scripture
   brinton:            # each book's genre, set by the adapter (metadata genre); census
     #                   2026-12-25 of the five books: 20 hymns, 27 songs, 1 annals, 6
     #                   chronicles, 1 play (the English siblings carry the same value)

@@ -679,6 +679,8 @@ module Nabu
           #                                  "286 A.D.", "(8-9th century)"), class composition
           "popolwuj" => :structured, # the K'iche' text's composition c. 1554–1558 (class
           #                            composition); the copy of 1701–1703 rides metadata only
+          "ginza" => :structured, # the Left Ginza's lead manuscript A (Code Sabéen 1), written 1560
+          #                         (class artifact); the German translation carries no date
           "ppchy" => :structured, # P152: each text's sources-page Date (a year, Approx., Between,
           #                         19xx, the court testimony's range); place = the dialect's
           #                         town/region localization (Regensburg, Cracow, Prague …)
