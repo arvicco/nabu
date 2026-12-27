@@ -4,7 +4,7 @@ newar-wikisource:
   # indic: the Himalayan shelf beside DACON — Newar manuscripts of the
   # Kathmandu valley, and the Sanskrit texts copied among them.
   axes: [indic]
-  wired: false   # flip after the first real sync is verified
+  wired: true   # flip after the first real sync is verified
   sync_policy: manual
   # The Newar manuscripts transcribed on Multilingual Wikisource
   # (Category:Nepal bhasa, the "Wikisource Loves Manuscript in Nepal"

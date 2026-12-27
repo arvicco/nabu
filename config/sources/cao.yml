@@ -3,7 +3,7 @@ cao:
   adopted: "2026-12-27"
   # romance: the Romance desk's Old Occitan — the troubadour lyric in its manuscripts.
   axes: [romance]
-  wired: false  # EXPECT 25 documents (the 25 diplomatic editions the index links: 21 chansonnier
+  wired: true  # EXPECT 25 documents (the 25 diplomatic editions the index links: 21 chansonnier
                 # pages, 4 prose translations) / 9,082 passages (written columns), 297,295 lines,
                 # 6,397 poem references; 0 skipped, 0 errored — dry parse 2026-12-27 of all 25
                 # pages. Fetch: 25 paced GETs, 49 MB, about 4 minutes. Eyeball nabu show

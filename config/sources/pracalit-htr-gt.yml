@@ -4,7 +4,7 @@ pracalit-htr-gt:
   # indic: the Himalayan shelf beside DACON, whose Vetāla text (IAST) is
   # very likely the same manuscript.
   axes: [indic]
-  wired: false   # flip after the first real sync is verified
+  wired: true   # flip after the first real sync is verified
   sync_policy: manual   # an immutable Zenodo deposit — a new version is a new pin
   # "OCR model for Pracalit for Sanskrit and Newar MSS 16th to 19th C.,
   # Ground Truth" (Alexander O'Neill, SOAS; Zenodo 6967421, 2022-08-05):

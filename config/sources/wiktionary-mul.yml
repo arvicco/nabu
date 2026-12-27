@@ -3,7 +3,7 @@ wiktionary-mul:   # 02-sources row 950
   adopted: "2026-12-27"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [epigraphy]   # the sign entries of every writing system: the ucd row's desk
-  wired: false   # EXPECT 1 dictionary doc → 46,936 entries (the character records
+  wired: true   # EXPECT 1 dictionary doc → 46,936 entries (the character records
                  # of the mul split; 41,881 Han, 5,055 other signs; 1,148 with an
                  # etymology) and 47,100 records skipped by rule (names 27,526 ·
                  # symbols 16,224 · words, numerals, punctuation, affixes 3,350);
