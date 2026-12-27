@@ -196,6 +196,11 @@ class DerivabilityWritersTest < Minitest::Test
   # The tr_wikisource adapter writes canonical/tr-wikisource/ the same
   # way (one api.php page envelope per admitted page under
   # pages/<pageid>.json and its fetch-state pin) inside Adapter#fetch.
+  # The newar_wikisource adapter writes canonical/newar-wikisource/ the
+  # same way (one envelope per Index under indexes/<pageid>.json with its
+  # Commons page and Page: pages, the poem pages under poems/, the
+  # category listing members.json, tmp+rename, and its fetch-state pin)
+  # inside Adapter#fetch — the canonical-gateway law kind.
   # The makhzan fetch writes canonical/makhzan/ (the metadata TSV, the
   # ALTO/METS members under Doc<id>/, its .makhzan-fetch.json state and
   # the .attic/ of upstream deletions) through the fetch gateway.
@@ -612,7 +617,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/damos.rb nabu/adapters/itkc_catalog.rb
     nabu/adapters/aclt.rb nabu/adapters/ia_scan_shelf.rb
     nabu/adapters/mnc_wikisource.rb nabu/adapters/shiratori_shm.rb nabu/adapters/nb_no.rb
-    nabu/adapters/tr_wikisource.rb nabu/fetch/makhzan_fetch.rb
+    nabu/adapters/tr_wikisource.rb nabu/fetch/makhzan_fetch.rb nabu/adapters/newar_wikisource.rb
     nabu/adapters/wellcome.rb nabu/paced_crawl.rb nabu/adapters/niupepa.rb nabu/adapters/ntvmr.rb
     nabu/adapters/arak29_bible.rb nabu/adapters/comma.rb
     nabu/adapters/nrich_geumseokmun.rb nabu/adapters/hawramani_lexicon.rb

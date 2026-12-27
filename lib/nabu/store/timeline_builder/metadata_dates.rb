@@ -579,6 +579,9 @@ module Nabu
           #                         imprint date where it differs), class edition; place =
           #                         the imprint place in the print's own form (Christianiae)
           "ndl-kotenseki" => :structured,
+          "newar-wikisource" => :structured, # each manuscript's copying date: Nepal Saṃvat colophon
+          #                                    years (config/eras.yml), else the Commons file page's
+          #                                    century; orig_place Nepal, or the town a catalogue names
           "neopunic-jongeling" => :script_band, # the pages date no text: the Neo-Punic script
           #                                       tradition's ruled span (precision era); place =
           #                                       Jongeling's site heading (country only under "OU")
@@ -670,6 +673,8 @@ module Nabu
           #                          the decade), the corpus's own letter record
           "pcmep" => :structured, # the file-name period band (M1a 1150–1200 … M3 1350–1420)
           "pl-wikisource" => :era_band_key,
+          "pracalit-htr-gt" => :structured, # the record's dating of the Berlin Vetāla (1675, the
+          #                                   copying, no class); orig_place Nepal (the record's own)
           "pleias-french-books" => :structured, # the Gallica catalogue's imprint year (ranges and
           #                                       "1607-16" closes widen it), class edition
           "pnm" => :structured, # the inscription's dating sort codes at dynasty grain (TLA

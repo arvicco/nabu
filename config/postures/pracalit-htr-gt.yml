@@ -1,0 +1,11 @@
+sources:
+  pracalit-htr-gt:
+    # kind: machine-postured — kind_map.yml folds the genre label.
+    lect: {posture: dates, note: "nwx: the record dates the Vetāla manuscript 1675, inside Middle
+        Newar's band [1500, 1769] — the newar-wikisource ladder rule"}
+    dating: {posture: dated, note: "1675, the record's own dating of Hs. Or. 6414 ('Newar dating to
+        1675'), stated as NS 795/796 — the copying, no class"}
+    places: {posture: named, note: "orig_place Nepal — the record's 'four Nepalese manuscripts'; the
+        Staatsbibliothek zu Berlin rides repository"}
+    script: {posture: implied, note: "Unicode Newa (Pracalit) as the manuscript writes it, keyed
+        diplomatically in scriptio continua; per-passage annotation script Newa"}

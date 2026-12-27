@@ -1,0 +1,17 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# One file: a verbatim-member trim of the record's zip (members copied raw,
+# central directory rebuilt) — fetched for URL-liveness only, never
+# byte-compared. adapter_test is null: the trim's counts are pinned.
+source: pracalit-htr-gt
+adapter_test:
+retrieved: 2026-12-27
+files:
+  - path: export_job_3435367.zip
+    url: https://zenodo.org/api/records/6967421/files/export_job_3435367.zip/content
+    whole: false
+    trim: >-
+      9 of 1,784 members copied raw — Vetāla page XMLs 0010-0011, one Hitopadeśa page XML,
+      one page image, metadata.xml, log.txt, a .DS_Store, a __MACOSX resource fork and the
+      page/ directory entry; central directory rebuilt (README.md has the recipe)

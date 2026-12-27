@@ -1,0 +1,28 @@
+newar-wikisource:
+  adapter: Nabu::Adapters::NewarWikisource
+  adopted: "2026-12-27"
+  # indic: the Himalayan shelf beside DACON — Newar manuscripts of the
+  # Kathmandu valley, and the Sanskrit texts copied among them.
+  axes: [indic]
+  wired: false   # flip after the first real sync is verified
+  sync_policy: manual
+  # The Newar manuscripts transcribed on Multilingual Wikisource
+  # (Category:Nepal bhasa, the "Wikisource Loves Manuscript in Nepal"
+  # campaign): 87 Index pages, one per scanned manuscript, their text in
+  # 2,707 Page: pages typed by hand in Devanagari from Pracalit-script
+  # scans. Only proofread pages (level 3–4) mint passages; a Nepali or
+  # English translation typed below a transcription is cut. Document =
+  # Index (or poem page); passage = page (p<n>), or verse line.
+  # Dates: Nepal Saṃvat colophons (config/eras.yml), else the Commons
+  # file page's century; each document placed on the Newar ladder by its
+  # date's midpoint (nwc < 1500 ≤ nwx ≤ 1769 < new); eight censused
+  # Sanskrit texts claim san.
+  # EXPECT (dry parse of the full census tree, 2026-12-27): 37 documents
+  # (35 Index + 2 poem pages) / 1,632 passages (1,588 pages + 44 verse
+  # lines; nwx 537 · new 670 · san 425); 75 members skipped by rule (51
+  # Indexes without a proofread page, 22 Page: members, 1 mis-titled
+  # Index, 1 portal), 0 unrecognized. Fetch: about 123 api.php requests
+  # at 5 s (about 13 min). Probe nabu search "अष्टमी व्रतया माहात्म्य"
+  # (→ urn:nabu:newar-wikisource:442302:p1), then flip.
+  # Licence: transcriptions "Creative Commons Attribution-Share Alike
+  # 4.0" (the site's rightsinfo) → attribution; scans PD-old on Commons.

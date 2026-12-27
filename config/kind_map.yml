@@ -3333,6 +3333,32 @@ sources:
       "classic": scripture                       # 3 — Yijing, Lunyu: the kanripo KR1 經部 → scripture fold
       "primer": school                           # 2 — 清語老乞大, 三字經: the schoolroom's own texts
       "scripture": scripture                     # 1 — the Acts, Manchu New Testament
+  newar-wikisource:   # the adapter's genre label (NewarWikisource::GENRES over the Index title and the
+    #                   Commons description), one per document; counts = the census 2026-12-27 (37)
+    facet: genre
+    map:
+      "devotional songs": hymn-prayer/hymn       # 17 — the bhajan books and the Rāgamālā: songs to the
+      #                                            gods of the valley, sung by the dāphā groups
+      "vrata narrative": literary/narrative/myth # 4 — Svasthānī, the Aṣṭamīvrata and Uposadha stories,
+      #                                            the tilavrata tale: the observance's own purāṇic story
+      #                                            (the ambuda Purāṇa → myth fold)
+      "story": literary/narrative/tale           # 3 — the Vetāla, the Bali-rāja tale, Kārttikeya's dialogue
+      "avadāna": literary/narrative/tale         # 3 — the Kapiśa, Devya and Vicitrakarṇika avadānas:
+      #                                            edifying Buddhist tales, post-canonical
+      "recitation": ritual/liturgy               # 4 — the Pañcarakṣā, the Nāmasaṅgīti, the Tārā hymn, the
+      #                                            Karuṇāmaya pāṭha: texts recited in worship
+      "caryā songs": ritual/chant                # 1 — the Caryāgīti with its ritual directions: songs sung
+      #                                            inside the Vajrayāna rite
+      "sūtra": scripture                         # 2 — the Amoghapāśahṛdaya, the Mahāyāna sūtra print
+      "purāṇa": literary/narrative/myth          # 1 — the Svayambhū Purāṇa (the ambuda Purāṇa fold)
+      "medicine": scholarly/medicine             # 0 today — the Mādhavanidāna Index, not yet proofread
+      "nīti": literary/wisdom/proverbs           # 0 today — the Cāṇakyasāra (the ambuda nīti fold)
+      "law": legal/law                           # 0 today — the Cambridge legal miscellany
+      "poem": literary/poetry                    # 2 — Vṛddhilakṣmī's poems
+  pracalit-htr-gt:    # the adapter's one label for its one document
+    facet: genre
+    map:
+      "tale collection": literary/narrative/tale # 1 — the Vetālapañcaviṃśati, the twenty-five tales
   tr-wikisource:      # the census's own per-inscription genre label (TrWikisource::WORKS), one per
     #                   document; counts = admitted pages 2026-11-27 (3)
     facet: genre
