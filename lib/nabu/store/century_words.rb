@@ -159,21 +159,25 @@ module Nabu
       end
 
       # ATTACH cannot run inside a transaction, so it brackets the replace.
-      # Returns the rows written.
+      # Returns the rows written. The rows are replaced in one transaction
+      # in the write window (BuilderWrite): wholesale, a build that writes
+      # nothing where the table held rows (no index file, an index without
+      # its size record) is rolled back and fails. One source's slice may
+      # legitimately come out empty (its documents undated or withdrawn).
       def replace!(catalog, fulltext_path, source_id)
-        scope = source_id ? catalog[TABLE].where(source_id: source_id) : catalog[TABLE]
-        unless fulltext_path && File.file?(fulltext_path.to_s)
-          scope.delete
-          return 0
+        scope = -> { source_id ? catalog[TABLE].where(source_id: source_id) : catalog[TABLE] }
+        write = lambda do |&fill|
+          BuilderWrite.replace!(catalog, builder: "century words", rows: scope, allow_empty: !source_id.nil?) do
+            scope.call.delete
+            fill&.call
+            scope.call.count
+          end
         end
+        return write.call unless fulltext_path && File.file?(fulltext_path.to_s)
 
         catalog.run(Sequel.lit("ATTACH DATABASE ? AS #{FULLTEXT_ALIAS}", fulltext_path.to_s))
         begin
-          catalog.transaction do
-            scope.delete
-            catalog[TABLE].import(COLUMNS, words_dataset(catalog)) if sized?(catalog)
-            scope.count
-          end
+          write.call { catalog[TABLE].import(COLUMNS, words_dataset(catalog)) if sized?(catalog) }
         ensure
           catalog.run("DETACH DATABASE #{FULLTEXT_ALIAS}")
         end

@@ -158,6 +158,12 @@ module Nabu
 
       # Wholesale drop-and-reproject. +precedence+ and +identity+ (a
       # SentenceIdentity::Table) nil read the config.
+      #
+      # The links are decided first, then replace the old ones in one
+      # transaction in the catalogue's write window (BuilderWrite). An
+      # index that was read and holds no cross-source copy is a legitimate
+      # empty table; no index to read (no file, no lemma table) where links
+      # were built keeps them and fails.
       def rebuild!(catalog:, fulltext_path:, precedence: nil, identity: nil)
         started = clock
         return empty_summary(started) unless available?(catalog)
@@ -165,13 +171,16 @@ module Nabu
         ranks = rank_table(catalog, precedence || load_precedence)
         identity ||= SentenceIdentity.load_table
         catalog.synchronize do
-          catalog[TABLE].delete
-          next empty_summary(started) unless attachable?(fulltext_path)
-
-          with_keys(catalog, fulltext_path) do
-            write_links!(catalog, ranks, identity)
-            summarize(catalog, started)
+          read = false
+          rows = []
+          if attachable?(fulltext_path)
+            with_keys(catalog, fulltext_path) do
+              read = lemma_table?(catalog)
+              rows = link_rows(catalog, ranks, identity)
+            end
           end
+          write_links!(catalog, rows, allow_empty: read)
+          read ? summarize(catalog, started) : empty_summary(started)
         end
       end
 
@@ -283,9 +292,8 @@ module Nabu
         end
       end
 
-      # Every member of a cross-source group, group by group, decided and
-      # written in one transaction.
-      def write_links!(catalog, ranks, identity)
+      # Every member of a cross-source group, group by group, decided.
+      def link_rows(catalog, ranks, identity)
         groups = catalog[KEYS_TABLE].group(:language, :group_key)
                                     .having(Sequel.function(:count, :source_id).distinct > 1)
                                     .select(:language, :group_key)
@@ -295,9 +303,17 @@ module Nabu
                                             Sequel[KEYS_TABLE][:passage_id])
                                      .all
         tokens = identity_tokens(catalog, members.map { |row| row[:passage_id] }, identity)
-        rows = members.chunk_while { |a, b| a.values_at(:language, :group_key) == b.values_at(:language, :group_key) }
-                      .flat_map { |group| decide(group, ranks, tokens) }
-        catalog.transaction { catalog[TABLE].import(COLUMNS, rows) }
+        members.chunk_while { |a, b| a.values_at(:language, :group_key) == b.values_at(:language, :group_key) }
+               .flat_map { |group| decide(group, ranks, tokens) }
+      end
+
+      # The decided rows replace the old ones in one transaction.
+      def write_links!(catalog, rows, allow_empty:)
+        BuilderWrite.replace!(catalog, builder: "same-sentence links", rows: -> { catalog[TABLE] },
+                                       allow_empty: allow_empty) do
+          catalog[TABLE].delete
+          catalog[TABLE].import(COLUMNS, rows)
+        end
       end
 
       # passage id => its identity tokens (SentenceIdentity), read a page at

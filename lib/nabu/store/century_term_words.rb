@@ -218,7 +218,9 @@ module Nabu
       # count and stamped as such: the reader treats it as moved, by its
       # rule (it held no language at the build). A build that cannot run
       # (+problem+ names what is missing) or that finds no term leaves the
-      # table as it was.
+      # table as it was: with a problem only on a catalogue that holds no
+      # rows yet, and with BuilderWrite::EmptyBuild (a failing exit) where
+      # the last build held rows.
       def rebuild!(catalog:, fulltext_path:, floor: FLOOR, sample_step: SAMPLE_STEP, workers: WORKERS)
         started = clock
         problem = missing(catalog, fulltext_path)
@@ -234,6 +236,9 @@ module Nabu
             counted = count_terms(catalog, fulltext_path, terms, workers: workers, excluded: behind)
             write!(catalog, counted, states)
           end
+        end
+        if problem && available?(catalog) && !catalog[TABLE].empty?
+          BuilderWrite.empty_build!("century terms", reason: problem)
         end
         terms, rows = problem ? [0, 0] : [catalog[TERMS_TABLE].count, catalog[TABLE].count]
         Summary.new(terms: terms, rows: rows, seconds: clock - started, problem: problem)
@@ -442,9 +447,12 @@ module Nabu
           end
       end
 
+      # One transaction in the catalogue's write window, retried on a busy
+      # catalogue (BuilderWrite): a count that reaches its write while a
+      # sync's load holds the catalogue waits for it instead of dying.
       def write!(catalog, counted, states)
         columns = %i[term same_language document_language license_class century documents words spanning]
-        catalog.transaction do
+        BuilderWrite.replace!(catalog, builder: "century terms", rows: -> { catalog[TABLE] }) do
           [TABLE, TERMS_TABLE, SOURCES_TABLE].each { |table| catalog[table].delete }
           counted.each do |term, (passages, rows)|
             catalog[TERMS_TABLE].insert(term: term, passages: passages)

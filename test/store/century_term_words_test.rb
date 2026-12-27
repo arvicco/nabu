@@ -9,6 +9,7 @@ module Store
   # the one stamped at the build; the answer is the question-time one.
   class CenturyTermWordsTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     def setup
       @dir = Dir.mktmpdir("nabu-century-terms")
@@ -230,26 +231,32 @@ module Store
     end
 
     # A build that cannot run, or finds no term, leaves the table as it
-    # was and says what is missing.
+    # was and says what is missing: as a problem on a catalogue with no
+    # rows yet, as a failure (the builder law) where rows were built.
     def test_a_build_that_cannot_count_leaves_the_table_as_it_was
       corpus
       index!
+      fresh = build!(floor: 1_000_000)
+      assert_match(/no term/, fresh.problem)
+      assert_match(/NOT BUILT/, Nabu::Store::CenturyTermWords.report_line(fresh))
+
       build!
       before = @catalog[Nabu::Store::CenturyTermWords::TABLE].count
       assert_operator before, :>, 0
 
-      none = build!(floor: 1_000_000)
-      assert_match(/no term/, none.problem)
-      assert_match(/NOT BUILT/, Nabu::Store::CenturyTermWords.report_line(none))
+      none = assert_raises(Nabu::Store::BuilderWrite::EmptyBuild) { build!(floor: 1_000_000) }
+      assert_match(/the old rows are kept — no term/, none.message)
       assert_equal before, @catalog[Nabu::Store::CenturyTermWords::TABLE].count
 
       @catalog[:century_words].delete
-      missing = build!
-      assert_match(/century words/, missing.problem)
+      missing = assert_raises(Nabu::Store::BuilderWrite::EmptyBuild) { build! }
+      assert_match(/century words/, missing.message)
       assert_equal before, @catalog[Nabu::Store::CenturyTermWords::TABLE].count
 
-      gone = Nabu::Store::CenturyTermWords.rebuild!(catalog: @catalog, fulltext_path: File.join(@dir, "none"))
-      assert_match(/full-text index/, gone.problem)
+      gone = assert_raises(Nabu::Store::BuilderWrite::EmptyBuild) do
+        Nabu::Store::CenturyTermWords.rebuild!(catalog: @catalog, fulltext_path: File.join(@dir, "none"))
+      end
+      assert_match(/full-text index/, gone.message)
       assert_equal before, @catalog[Nabu::Store::CenturyTermWords::TABLE].count
     end
 
@@ -268,5 +275,17 @@ module Store
       assert_equal rows, forked
       assert_equal answers, answers(@file_catalog)
     end
+
+    def builder_law_catalog
+      corpus
+      index!
+      @catalog
+    end
+
+    def builder_law_build!(db) = build!(db)
+
+    def builder_law_starve!(_db) = FileUtils.rm_f(@fulltext_path)
+
+    def builder_law_rows(db) = db[Nabu::Store::CenturyTermWords::TABLE]
   end
 end

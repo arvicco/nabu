@@ -11,6 +11,7 @@ module Store
   # fulltext file the builder attaches.
   class CenturyWordsTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     def setup
       @dir = Dir.mktmpdir("nabu-century-words")
@@ -171,13 +172,35 @@ module Store
       assert_equal [[other.id, 1]], @catalog[:century_words].select_map(%i[source_id words])
     end
 
-    def test_no_fulltext_file_leaves_the_table_empty
+    # No index file: nothing is built on a fresh catalogue, and a built
+    # table is kept whole (the builder law below) rather than emptied.
+    def test_no_fulltext_file_builds_nothing_and_keeps_a_built_table
+      Nabu::Store::CenturyWords.rebuild!(catalog: @catalog, fulltext_path: File.join(@dir, "absent.sqlite3"))
+      refute Nabu::Store::CenturyWords.built?(@catalog)
       doc = document("urn:a")
       passage(doc, 1, "α β γ")
       date(doc, 10, 10)
       build!
-      Nabu::Store::CenturyWords.rebuild!(catalog: @catalog, fulltext_path: File.join(@dir, "absent.sqlite3"))
-      refute Nabu::Store::CenturyWords.built?(@catalog)
+      assert_raises(Nabu::Store::BuilderWrite::EmptyBuild) do
+        Nabu::Store::CenturyWords.rebuild!(catalog: @catalog, fulltext_path: File.join(@dir, "absent.sqlite3"))
+      end
+      assert Nabu::Store::CenturyWords.built?(@catalog)
     end
+
+    def builder_law_catalog
+      doc = document("urn:law")
+      passage(doc, 1, "α β γ")
+      date(doc, 10, 10)
+      fulltext = Nabu::Store.connect_fulltext(@fulltext_path)
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: fulltext)
+      fulltext.disconnect
+      @catalog
+    end
+
+    def builder_law_build!(db) = Nabu::Store::CenturyWords.rebuild!(catalog: db, fulltext_path: @fulltext_path)
+
+    def builder_law_starve!(_db) = FileUtils.rm_f(@fulltext_path)
+
+    def builder_law_rows(db) = db[:century_words]
   end
 end

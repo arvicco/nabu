@@ -83,6 +83,14 @@ module Nabu
         end
       end
 
+      # Raise the empty-build error for +builder+ (+reason+ names why the
+      # build found nothing): for a builder that knows before any write
+      # that it has nothing to write where its table holds rows.
+      def empty_build!(builder, reason: nil)
+        raise EmptyBuild, "#{builder}: the build found nothing to write where the last build held rows; " \
+                          "the old rows are kept#{" — #{reason}" if reason}"
+      end
+
       # The window for a database that lives in a file (the lock file sits
       # beside it); an in-memory database has no other writer to wait for.
       def in_window(db, builder, announce, &)
@@ -113,10 +121,7 @@ module Nabu
         db.transaction(mode: :immediate) do
           held = !rows.call.empty?
           result = yield
-          if held && !allow_empty && rows.call.empty?
-            raise EmptyBuild, "#{builder}: the build found nothing to write where the last build held rows; " \
-                              "the old rows are kept"
-          end
+          empty_build!(builder) if held && !allow_empty && rows.call.empty?
           result
         end
       end
