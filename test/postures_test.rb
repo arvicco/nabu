@@ -763,7 +763,8 @@ class PosturesTest < Minitest::Test
                  "six Wiktionary shelves on the second 2026-12-26 registry package ADDED — 5 identity on " \
                  "their new anchors, sem-srb codemap onto sem-osa: 503→509; " \
                  "ginza ADDED — identity myz (the Left Ginza, the critical text): 509→510; " \
-                 "pramana-jaina ADDED — identity pka/pmh (the Śvetāmbara canon): 510→511 (three sources then left for machine-postured rules: 508)"
+                 "pramana-jaina ADDED — identity pka/pmh (the Śvetāmbara canon): 510→511; " \
+                 "calfa-inscriptions, madurai and tamilex left for machine-postured rules: 511→508"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
