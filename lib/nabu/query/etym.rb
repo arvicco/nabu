@@ -7,6 +7,7 @@ require_relative "../store/reflex_roots_indexer"
 require_relative "reflex_views"
 require_relative "etymon_ascent"
 require_relative "gloss_mend"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -161,7 +162,9 @@ module Nabu
                     Sequel.|({ Sequel[:dictionary_reflexes][:word_folded] => variants },
                              { Sequel[:dictionary_reflexes][:roman_folded] => variants })
                   )
-        dataset = dataset.where(Sequel[:dictionary_reflexes][:language] => lang) if lang
+        # A language under any of its codes (Latin as la or lat): the alias
+        # table every language filter expands through.
+        dataset = dataset.where(Sequel[:dictionary_reflexes][:language] => LanguageAliases.variants(lang)) if lang
         rows = dataset.order(Sequel[:dictionaries][:slug], Sequel[:dictionary_entries][:entry_id],
                              Sequel[:dictionary_reflexes][:seq])
                       .select(*entry_columns,
