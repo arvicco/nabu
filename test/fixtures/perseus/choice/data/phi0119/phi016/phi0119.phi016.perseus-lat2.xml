@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://epidoc.stoa.org/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+	<teiHeader xml:lang="eng">
+<fileDesc>
+<titleStmt>
+<title xml:lang="lat">Pseudolus</title>
+<author xml:lang="lat">T. Maccius Plautus</author>
+<editor>Friedrich Leo</editor>
+	<sponsor>Perseus Project, Tufts University</sponsor>
+	<principal>Gregory Crane</principal>
+	<respStmt>
+		<resp>Prepared under the supervision of</resp>
+		<name>Bridget Almas</name>
+		<name>Lisa Cerrato</name>
+		<name>Rashmi Singhal</name>
+		<name>David Smith</name>
+	</respStmt>
+	<funder n="org:NEH">The National Endowment for the Humanities</funder>
+</titleStmt>
+	<extent/>
+	<publicationStmt>
+		<publisher>Trustees of Tufts University</publisher>
+		<pubPlace>Medford, MA</pubPlace>
+		<authority>Perseus Project</authority>
+		<date type="release" when="2001-09-05">Perseus 3.0</date>
+		<idno type="filename">phi0119.phi016.perseus-lat2.xml</idno>
+		<availability>
+			<licence target="https://creativecommons.org/licenses/by-sa/4.0/">Available under a Creative Commons Attribution-ShareAlike 4.0 International License</licence>
+		</availability>
+	</publicationStmt>
+<sourceDesc>
+<biblStruct>
+<monogr>
+<author xml:lang="lat">T. Maccius Plautus</author>
+<title xml:lang="lat">Plauti Comoediae</title>
+<editor>Friedrich Leo</editor>
+<imprint>
+<pubPlace>Berlin</pubPlace>
+<publisher>Weidmann</publisher>
+<date>1895</date>
+	<biblScope unit="volume">2</biblScope>
+</imprint>
+</monogr>
+	<ref target="https://hdl.handle.net/2027/uiug.30112023697292?urlappend=%3Bseq=253%3Bownerid=13510798903196752-273">HathiTrust</ref>	
+</biblStruct>
+</sourceDesc>
+</fileDesc>
+
+    <encodingDesc>
+    	<refsDecl n="CTS">
+    		<cRefPattern n="line" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div//tei:l[@n='$1'])">
+    			<p>This pointer pattern extracts line</p>
+    		</cRefPattern>
+    	</refsDecl>
+    	<refsDecl n="TEI.2">
+    		<refState unit="act"/>
+    		<refState n="chunk" unit="scene"/>
+    	</refsDecl>
+    	<refsDecl n="TEI.2">
+    		<refState unit="line"/>
+    	</refsDecl>
+    	<!--<refsDecl doctype="TEI.2">
+    		<state unit="act"/>
+    		<state n="chunk" unit="scene"/>
+    	</refsDecl>
+    	<refsDecl doctype="TEI.2">
+    		<state unit="TLN line"/>
+    	</refsDecl>-->
+        <refsDecl xml:id="CTS">
+          <citeStructure match="/TEI/text/body" use="@xml:base">
+            <citeStructure unit="act" delim=":" match="div/div[@subtype='act']" use="@n">
+              <citeStructure unit="scene" delim="." match="div[@subtype='scene']" use="@n">
+                <citeStructure unit="line" delim="." match="l" use="@n"/>
+              </citeStructure>
+            </citeStructure>
+          </citeStructure>
+        </refsDecl>
+</encodingDesc>
+
+<profileDesc>
+<langUsage>
+<language ident="lat">Latin</language>
+	<language ident="grc">Greek</language>
+</langUsage>
+</profileDesc>
+
+<revisionDesc>
+  <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
+	<change who="Lisa Cerrato" when="2025-07-01">Markup review and updates to line numbering, etc. Work includes readding cards, better handling of split lines and line parts, expanded speaker names, formatting.</change>
+	<change who="Thibault Clérice" when="2016-11-18">CapiTains, Epidoc and Bump</change>
+	<change who="balmas01" when="2013-09-13">moving Greg's work-in-progress on CTS-izing greco-roman collection texts to a Work directory</change>
+	<change who="gcrane" when="2013-06-08">TEI XML converted to facilitate CTS compatibility</change>
+	<change who="gcrane" when="2011-01-16">base sdl file</change>
+	<change who="gcrane" when="2011-01-16">not ready—does not parse—but the DEL and ADD tags work. Q tags need fixing</change>
+	<change who="rsingh04" when="2010-02-26">added back in TLN line chunking for latin texts</change>
+	<change who="rsingh04" when="2009-12-07">moved more xml files around based on copyright status</change>
+	<change who="rsingh04" when="2009-06-17">don't chunk by TLN line cause they don't seem to be correct and cause problems</change>
+	<change who="packel" when="2005-08-01">new XML version</change>
+	<change who="packel" when="2005-07-25">Converted to XML</change>
+	<change who="mimno" when="2005-03-07">changed refsdecls from step to state</change>
+	<change who="yorkc" when="2003-07-01">Updated texts to TEI P4 and Perseus P4 extensions; minor cleanup (esp. character encodings and typos.)</change>
+	<change who="amahoney" when="2003-06-05">remove scene break at last three lines</change>
+	<change who="amahoney" when="2002-10-29">separate Mercury's prologue from the scene with Sosia, so the first chunk is manageable in size</change>
+	<change who="amahoney" when="2002-05-23">mark all the apostrophe-s as abbreviations</change>
+	<change who="amahoney" when="2002-05-21">use quote entities so the apostrophes are clearly distinct</change>
+	<change who="amahoney" when="2001-08-02">correct accents in Greek, which got confounded with ictus marks</change>
+	<change who="amahoney" when="2000-03-06">remove title headers so acts go into short toc</change>
+	<change who="dasmith" when="2000-03-04">Added separate funder entity to TEI header.</change>
+	<change who="amahoney" when="2000-01-28">correct parse errors (capital-U with acute can't be a V, can't putan ictus mark on "st" since no entity for t+acute)</change>
+    <change who="dasmith" when="2000-01-13">Corrected Latin ID. Fixed Aulularia title.</change>
+     <change who="dasmith" when="1999-08-10">Tagged through line numbers separately.</change>
+	<change who="textgod" when="1999-08-10">Added to repository.</change>
+	<change who="anonymous" when="1997-07-15">Base TEI tagging</change>
+</revisionDesc>
+</teiHeader>
+	
+<text xml:lang="lat">
+<body xml:base="urn:cts:latinLit:phi0119.phi016.perseus-lat2">
+<div xml:lang="lat" type="edition">
+
+<div type="textpart" n="1" subtype="act">
+<div type="textpart" n="2" subtype="scene">
+<sp><speaker>Psevdolvs</speaker>
+<l xml:base="urn:cts:latinLit:phi0119.phi016.perseus-lat2" n="206_207b" part="F">Quid est?</l></sp>
+
+<sp><speaker>Calidorvs</speaker>
+<l xml:base="urn:cts:latinLit:phi0119.phi016.perseus-lat2" n="208">Male mórigeru<expan><abbr>’</abbr><ex>s e</ex></expan>s mihi, quóm sermoni huius óbsonas.</l></sp>
+
+<sp><speaker>Psevdolvs</speaker>
+<l xml:base="urn:cts:latinLit:phi0119.phi016.perseus-lat2" n="209" part="I">Táceo.</l></sp>
+</div></div>
+</div></body></text></TEI>

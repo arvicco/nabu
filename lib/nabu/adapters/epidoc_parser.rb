@@ -85,6 +85,10 @@ module Nabu
     #   layout, never text. A child the caller names as apparatus (below)
     #   is no reading at all — Formulae's muted <expan> leaves its printed
     #   <abbr> as the one reading, and a lone reading mints no annotation.
+    #   An <abbr> wrapped INSIDE an <expan> reading (Plautus' Casina, four
+    #   lines: <expan><abbr>lustratu's</abbr><ex>lustratus es</ex></expan>)
+    #   is the other reading, never part of the expansion: the expansion
+    #   shows, the printed form rides the annotation as "abbr".
     #   Inline-layer spans see the shown reading only. The P4 fallback
     #   (below) does not apply the rule: no file it reads carries a
     #   two-reading <choice> inside a passage (census 2026-12-26 over every
@@ -343,8 +347,14 @@ module Nabu
       # the extraction's drop depth (open <note>s) when the choice opened:
       # a branch collects text only at that drop level, so a note inside a
       # reading stays out of it.
+      #
+      # A bare <expan> (outside any <choice>) that wraps its printed <abbr>
+      # (Cicero, Plautus: <expan><abbr>A.</abbr><ex>Auli</ex></expan>) is
+      # read as an IMPLICIT choice: everything but the <abbr> is the
+      # expansion reading, the <abbr> the other. A bare <expan> without an
+      # <abbr> reads exactly as before (one reading, no record).
       class ChoiceStack
-        Frame = Struct.new(:depth, :drops, :branches, :current, keyword_init: true)
+        Frame = Struct.new(:depth, :drops, :branches, :current, :nested, :implicit, keyword_init: true)
         Branch = Struct.new(:name, :buffer, keyword_init: true)
         private_constant :Frame, :Branch
 
@@ -360,15 +370,32 @@ module Nabu
         # The depth of the innermost open choice (nil outside any).
         def depth = @frames.last&.depth
 
-        def open(depth:, drops:)
-          @frames << Frame.new(depth: depth, drops: drops, branches: [], current: nil)
+        def open(depth:, drops:, implicit: false)
+          frame = Frame.new(depth: depth, drops: drops, branches: [], current: nil, implicit: implicit)
+          if implicit
+            frame.current = Branch.new(name: "expan", buffer: +"")
+            frame.branches << frame.current
+          end
+          @frames << frame
+        end
+
+        # Is an element at +depth+ a reading of an explicit <choice>?
+        def reading_slot?(depth)
+          frame = @frames.last
+          !frame.nil? && !frame.implicit && depth == frame.depth + 1
         end
 
         # An element starting at +depth+: a DIRECT child of the innermost
         # choice opens a reading (an empty one is a reading with no text).
+        # An <abbr> directly inside an <expan> reading is the other reading,
+        # never part of the expansion (Casina, Leo: <expan><abbr>lustratu's
+        # </abbr><ex>lustratus es</ex></expan>): it collects apart.
         def element_start(name, depth:, empty:)
           frame = @frames.last
-          return unless frame && depth == frame.depth + 1
+          return unless frame
+          return nest_abbr(frame) if name == "abbr" && !empty && depth == abbr_depth(frame) &&
+                                     frame.current&.name == "expan"
+          return if frame.implicit || depth != frame.depth + 1
 
           branch = Branch.new(name: name, buffer: +"")
           frame.branches << branch
@@ -378,11 +405,18 @@ module Nabu
         # An end at a direct child's depth closes the open reading.
         def element_end(depth)
           frame = @frames.last
-          frame.current = nil if frame&.current && depth == frame.depth + 1
+          return unless frame
+
+          if frame.nested && depth == abbr_depth(frame)
+            frame.branches << frame.nested
+            frame.nested = nil
+          end
+          frame.current = nil if frame.current && !frame.implicit && depth == frame.depth + 1
         end
 
         def closes?(name, depth)
-          name == "choice" && @frames.last&.depth == depth
+          frame = @frames.last
+          !frame.nil? && frame.depth == depth && name == (frame.implicit ? "expan" : "choice")
         end
 
         # Text inside the innermost choice: into the open reading at the
@@ -390,7 +424,8 @@ module Nabu
         # and goes nowhere.
         def append(value, drops:)
           frame = @frames.last
-          frame.current.buffer << value if frame.current && drops == frame.drops
+          reading = frame.nested || frame.current
+          reading.buffer << value if reading && drops == frame.drops
           nil
         end
 
@@ -407,6 +442,15 @@ module Nabu
         end
 
         private
+
+        # An <abbr> is the other reading as a direct child of an <expan>:
+        # a reading of an explicit choice, or the implicit choice itself.
+        def abbr_depth(frame) = frame.depth + (frame.implicit ? 1 : 2)
+
+        def nest_abbr(frame)
+          frame.nested = Branch.new(name: "abbr", buffer: +"")
+          nil
+        end
 
         def preferred(branches)
           CelticLeiden::CHOICE_PREFERENCE.each do |name|
@@ -1047,8 +1091,12 @@ module Nabu
         # A reading of the innermost open choice, and/or a new choice.
         def choice_start(node, name)
           empty = node.empty_element?
-          @capture.choices.element_start(name, depth: node.depth, empty: empty)
-          @capture.choices.open(depth: node.depth, drops: @capture.drop_depths.size) if name == "choice" && !empty
+          choices = @capture.choices
+          bare_expan = name == "expan" && !empty && !choices.reading_slot?(node.depth)
+          choices.element_start(name, depth: node.depth, empty: empty)
+          drops = @capture.drop_depths.size
+          choices.open(depth: node.depth, drops: drops) if name == "choice" && !empty
+          choices.open(depth: node.depth, drops: drops, implicit: true) if bare_expan
         end
 
         # A closing choice hands its shown reading to the enclosing sink and

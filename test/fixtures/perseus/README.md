@@ -140,6 +140,16 @@ parser test passes the urn):
   Aeneid: 2.195–198 (`<orig>Larissaeus</orig><reg>Larisaeus</reg>`) and
   12.210–212 (`<sic>gesture</sic> <corr>gestare</corr>`) kept; the other
   lines and books removed.
+- `choice/data/phi0119/phi006/phi0119.phi006.perseus-lat2.xml` — Plautus,
+  Casina (Leo), cut 2026-12-27: act 2 scene 3 lines 243c–246 and scene 6
+  lines 415c–416b kept (245 and 416 wrap the printed abbreviation inside
+  its expansion, `<choice><expan><abbr>lustratu's</abbr><ex>lustratus
+  es</ex></expan></choice>`); every other division removed.
+- `choice/data/phi0119/phi016/phi0119.phi016.perseus-lat2.xml` — Plautus,
+  Pseudolus (Leo), cut 2026-12-27: act 1 scene 2 lines 206_207b–209 kept
+  (208: the same wrapping with no `<choice>`,
+  `mórigeru<expan><abbr>’</abbr><ex>s e</ex></expan>s`); every other
+  division removed.
 
 ## Edition-coverage samples (`versions/`)
 
