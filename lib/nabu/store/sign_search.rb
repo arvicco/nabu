@@ -460,9 +460,8 @@ module Nabu
         glyph = glyph_of(record)
         yield ["cuneiform", "name", glyph, record.name, glyph, "glyph", nil, 1] if glyph
         record.aka.each { |name| yield ["cuneiform", "name", name, record.name, glyph, "aka", nil, 1] }
-        record.values.each do |value|
-          yield ["cuneiform", "name", value.value, record.name, glyph, "value", nil, 1]
-        end
+        readings = record.values # the sign's list of values (a field, not a Hash)
+        readings.each { |value| yield ["cuneiform", "name", value.value, record.name, glyph, "value", nil, 1] }
       end
 
       # The atoms of a compound name: "|LAGAB×(GUD&GUD)|" holds LAGAB at
