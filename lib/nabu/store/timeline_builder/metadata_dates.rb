@@ -679,6 +679,8 @@ module Nabu
           #                                  "286 A.D.", "(8-9th century)"), class composition
           "popolwuj" => :structured, # the K'iche' text's composition c. 1554–1558 (class
           #                            composition); the copy of 1701–1703 rides metadata only
+          "ginza" => :structured, # the Left Ginza's lead manuscript A (Code Sabéen 1), written 1560
+          #                         (class artifact); the German translation carries no date
           "ppchy" => :structured, # P152: each text's sources-page Date (a year, Approx., Between,
           #                         19xx, the court testimony's range); place = the dialect's
           #                         town/region localization (Regensburg, Cracow, Prague …)
@@ -687,6 +689,9 @@ module Nabu
           #                                         (sourceDesc → source_edition.date: Pischel
           #                                         1880, Jacobi 1962), class edition; its
           #                                         imprint city is lineage, no place claim
+          "pramana-jaina" => :structured, # each work page's Date ("100 BCE – 466 CE": the
+          #                                 work's composition span as Pramāṇa states it,
+          #                                 class composition); no place claim
           "prilit" => :year_range,
           "pta" => :structured, # P154: the work's dct:created span (class composition); the
           #                       catalog's unfilled 0030–0800 default mints none; place =

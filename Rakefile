@@ -1270,8 +1270,9 @@ end
 # The task-scenario set as a gate instrument (Nabu::Ops::ScenarioRun):
 # every scenario's read commands run one at a time against the live
 # library, held against the scenario's machine-checkable expect: list and
-# the latency budgets; the tally names every scenario that does not pass,
-# the budget breaches and the verdicts that moved from the recorded ones.
+# the latency budgets; the report names every scenario that does not pass
+# first, then the tally, the budget breaches and the verdicts that moved
+# from the recorded ones.
 # The scenario file is untracked working material: SCENARIOS_FILE
 # overrides the default path, and an absent file skips. SCENARIOS_OUT (a
 # directory, or a file path) writes the dated tally; SCENARIOS_GATE names
@@ -1279,7 +1280,8 @@ end
 # Scenarios that ask the local front end (curl/lsof at
 # http://127.0.0.1:PORT/) run against one `bin/nabu server --port 0
 # --no-browser` the task starts for the run and stops at its end.
-# Exit 1 when a scenario recorded as passing no longer passes.
+# A gate, like the test suite: exit 1 when any scenario of the run (or of
+# the ids named) does not pass — wrong, cannot be asked, slow, unverified.
 namespace :scenarios do
   desc "Gate instrument: run the task scenarios against the live library and print the tally " \
        "([ids] = space-separated scenario ids; SCENARIOS_FILE / SCENARIOS_OUT / SCENARIOS_GATE)"
@@ -1303,10 +1305,8 @@ namespace :scenarios do
     if (out = ENV.fetch("SCENARIOS_OUT", nil))
       puts "scenarios:run — tally written to #{Nabu::Ops::ScenarioRun.write_tally(report, out: out, gate: gate)}"
     end
-    regressed = report.regressed.map(&:id)
-    unless regressed.empty?
-      abort "scenarios:run — #{regressed.size} scenario(s) recorded as passing no longer pass: #{regressed.join(', ')}"
-    end
+    stop = Nabu::Ops::ScenarioRun.gate_failure(report)
+    abort stop if stop
   end
 end
 
@@ -1807,6 +1807,8 @@ namespace :builders do
     puts "  #{Nabu::Store::WorkRegistry.report_line(summary.works)}"
     puts "  #{Nabu::Query::FormTables.summary_line(summary.form_tables)}"
     puts "  #{Nabu::Store::CenturyWords.report_line(summary.century_words)}"
+    puts "  #{Nabu::Store::CenturyTermWords.report_line(summary.century_terms)}"
+    puts "  #{Nabu::Store::PassageStrata.report_line(summary.passage_strata)}"
   ensure
     catalog&.disconnect
     ledger&.disconnect
@@ -1833,6 +1835,73 @@ namespace :builders do
                                               scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "century words",
                                               seconds: summary.seconds, rows: summary.rows)
     puts Nabu::Store::CenturyWords.report_line(summary)
+  ensure
+    catalog&.disconnect
+    ledger&.disconnect
+  end
+
+  # The most frequent terms' diachrony counted ahead alone
+  # (Store::CenturyTermWords): what `vocab --by-century` reads for a very
+  # frequent word. Applies pending migrations first (074 creates the
+  # tables). Run after century words (its stamp names them). Timed into
+  # the ledger like a builder stage.
+  desc "Count ahead the century-by-century words of the most frequent index terms (vocab --by-century)"
+  task :century_terms do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    Nabu::Store.migrate!(catalog)
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                                  scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "century terms")
+    puts "  the last build took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
+    summary = Nabu::Store::CenturyTermWords.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
+    # A build that could not count leaves the table as it was: no ledger
+    # row (it priced nothing) and a failing exit.
+    abort Nabu::Store::CenturyTermWords.report_line(summary) if summary.problem
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "century terms",
+                                              seconds: summary.seconds, rows: summary.rows)
+    puts Nabu::Store::CenturyTermWords.report_line(summary)
+  ensure
+    catalog&.disconnect
+    ledger&.disconnect
+  end
+
+  # The prepared sample strata alone (Store::PassageStrata): what `export
+  # passages --stratum` draws from in seconds. Re-reads only the sources
+  # whose content changed since the last build (everything when nothing is
+  # built yet, or the timeline's dates or the builder's code moved);
+  # FULL=1 re-reads everything; WORKERS=n sets the forked readers (default
+  # cores − 1, at most 8). Applies pending migrations first (073 creates
+  # the tables). Timed into the ledger like a builder stage.
+  desc "Re-derive the prepared sample strata (what export passages --stratum draws from)"
+  task :passage_strata do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    $stdout.sync = true
+    config = Nabu::Config.load
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # the house busy timeout
+    Nabu::Store.migrate!(catalog)
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                                  scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "passage strata")
+    puts "  the last build took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
+    progress = lambda do |slug, passages, seconds|
+      puts "  #{slug}: #{passages} passages (#{seconds.round(1)}s)" if seconds >= 10
+    end
+    builder = Nabu::Store::PassageStrata
+    workers = ENV.fetch("WORKERS", nil) && Integer(ENV.fetch("WORKERS", nil))
+    summary = if ENV["FULL"] == "1"
+                builder.rebuild!(catalog: catalog, progress: progress, workers: workers)
+              else
+                builder.refresh!(catalog: catalog, progress: progress, workers: workers)
+              end
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "passage strata",
+                                              seconds: summary.seconds, rows: summary.passages)
+    puts builder.report_line(summary)
   ensure
     catalog&.disconnect
     ledger&.disconnect

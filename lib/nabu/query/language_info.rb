@@ -4,6 +4,7 @@ require_relative "../store/indexer"
 require_relative "lect_filter"
 require_relative "language_aliases"
 require_relative "dictionary_pointers"
+require_relative "lect_holdings"
 
 module Nabu
   module Query
@@ -54,14 +55,37 @@ module Nabu
         @fulltext = fulltext
       end
 
-      def relevance(code)
+      # +lects+ (the registry, optional): the corpus also counts what the
+      # registry node the code names holds by RESOLUTION — documents a date
+      # band, a rule, an override or a ruling placed on it under another
+      # stored code (LectHoldings.node_for: hu:old's dated codices, filed
+      # under hu; Calfa's dated xcl notices on axm). Those documents join
+      # the documents, passages and per-source counts.
+      def relevance(code, lects: nil)
         code = code.to_s
+        held = node_holding(code, lects: lects)
+        sources = sources_breakdown(code)
+        if held
+          sources = sources.merge(held.sources) { |_slug, mine, staged| mine + staged }
+                           .sort_by { |slug, docs| [-docs, slug] }.to_h
+        end
         Relevance.new(
-          documents: documents_count(code), passages: passages_count(code),
+          documents: documents_count(code) + (held&.documents || 0),
+          passages: passages_count(code) + (held&.passages || 0),
           lemma_rows: lemma_rows(code), shelves: shelves(code),
           reflex_edges: reflex_edges(code), edge_codes: edge_codes(code),
-          sources: sources_breakdown(code)
+          sources: sources
         )
+      end
+
+      # The documents resolved onto the node +code+ names beyond its own
+      # stored codes (LectHoldings), or nil when it names none.
+      def node_holding(code, lects:)
+        node, exclude = LectHoldings.node_for(@catalog, code, lects: lects)
+        return nil unless node
+
+        held = LectHoldings.count(@catalog, node, exclude_codes: exclude)
+        held.documents.positive? ? held : nil
       end
 
       # The --list scope: every code with live corpus documents, gold lemma

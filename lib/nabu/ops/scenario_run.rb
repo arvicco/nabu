@@ -75,6 +75,8 @@ module Nabu
     #                                                 its fails_as)
     #   * right, but a command over the ceiling or
     #     its max_seconds                          → slow
+    #   * right, but a command over its card or
+    #     reader budget                            → slow (OVER BUDGET)
     #   * otherwise                                → pass
     #
     # Only read commands run (READ_VERBS: the reader's commands as
@@ -83,8 +85,8 @@ module Nabu
     # command with another verb or a writing flag (WRITING_FLAG, the
     # reader's own WRITING_FLAGS) is never run. The budgets (every reader
     # command under READER_BUDGET_S, cards under CARD_BUDGET_S, nothing over
-    # CEILING_S) list each breach by name; only the ceiling decides a
-    # verdict.
+    # CEILING_S) list each breach by name, and a right answer over any of
+    # them does not pass: it is slow, reported OVER BUDGET.
     #
     # `export` writes files, so it runs only as one of its tables
     # (EXPORT_TABLES) with `--out` appended: a directory of its own under a
@@ -105,6 +107,10 @@ module Nabu
     class ScenarioRun
       DEFAULT_FILE = File.join(".docs", "surveys", "tooling-scenarios-2026-12.yml")
       VERDICTS = %w[pass wrong missing slow unverified].freeze
+      # The report's words for each verdict ("missing" is a capability the
+      # library lacks: the task cannot be asked).
+      LABELS = { "pass" => "PASS", "wrong" => "WRONG", "missing" => "CANNOT ASK", "slow" => "SLOW",
+                 "unverified" => "UNVERIFIED" }.freeze
       CARD_BUDGET_S = 2.0
       READER_BUDGET_S = 3.0
       CEILING_S = 10.0
@@ -169,12 +175,22 @@ module Nabu
       # One scenario's verdict. +checked+ is false when the verdict is
       # unverified for want of an expectation — such a verdict is never
       # compared with the recorded one.
-      Verdict = Data.define(:id, :persona, :task, :recorded, :verdict, :reasons, :commands, :checked)
+      # +rewritten+ is the scenario's own `rewritten:` note (free text: a
+      # scenario that could not be made to pass, re-written for a like task
+      # that can), or nil.
+      # +over_budget+ is true when a right answer was slow only by a card
+      # or reader budget breached under the ceiling: the verdict is then
+      # slow (over budget does not pass) and the reasons are the breaches.
+      Verdict = Data.define(:id, :persona, :task, :recorded, :verdict, :reasons, :commands, :checked, :rewritten,
+                            :over_budget) do
+        def initialize(over_budget: false, **rest) = super
+      end
 
       Report = Data.define(:skipped, :path, :date, :verdicts, :breaches) do
         def tally = VERDICTS.to_h { |name| [name, verdicts.count { |each| each.verdict == name }] }
         def failing = verdicts.reject { |each| each.verdict == "pass" }
         def unexpected = verdicts.reject(&:checked)
+        def rewritten = verdicts.select(&:rewritten)
 
         def changed
           verdicts.select { |each| each.checked && each.recorded && each.recorded != each.verdict }
@@ -277,19 +293,42 @@ module Nabu
         Report.new(skipped: false, path: @path, date: @today, verdicts: verdicts, breaches: breaches)
       end
 
-      # The printed tally: counts, then every non-passing scenario named,
-      # the budget breaches, and the verdicts that moved from the recorded.
+      # The gate: a run stops, like the test suite, when any scenario of the
+      # run does not pass — wrong, cannot be asked, slow or unverified —
+      # whatever verdict the file recorded before. Returns the line the
+      # task aborts with, or nil (every scenario run passes, or no file).
+      def self.gate_failure(report)
+        return nil if report.skipped || report.failing.empty?
+
+        ids = report.failing.map(&:id)
+        "scenarios:run — #{ids.size} scenario(s) do not pass: #{ids.join(', ')}"
+      end
+
+      # The printed report: what does not pass first, in plain words, each
+      # scenario named with its reasons; then the counts, the re-written
+      # scenarios, the budget breaches, and the verdicts that moved from
+      # the recorded ones.
       def self.render(report)
         return ["scenarios:run — no scenario file at #{report.path}; skipped"] if report.skipped
 
-        counts = report.tally.map { |name, count| "#{name} #{count}" }.join(" · ")
-        lines = ["scenarios:run — #{report.verdicts.size} scenario(s) from #{report.path} on #{report.date.iso8601}",
-                 "  #{counts}"]
+        total = report.verdicts.size
+        lines = ["scenarios:run — #{total} scenario(s) from #{report.path} on #{report.date.iso8601}"]
+        lines << if report.failing.empty?
+                   "every one of the #{total} scenario(s) run passes"
+                 else
+                   "#{report.failing.size} of #{total} scenario(s) do not pass; the gate stops:"
+                 end
         report.failing.each do |each|
-          lines << format("%<verdict>-11s %<id>-4s %<persona>s — %<task>s", verdict: each.verdict.upcase, id: each.id,
+          label = each.over_budget ? "OVER BUDGET" : LABELS[each.verdict]
+          lines << format("%<verdict>-11s %<id>-4s %<persona>s — %<task>s", verdict: label, id: each.id,
                                                                             persona: each.persona || "-",
                                                                             task: each.task || "-")
           each.reasons.each { |reason| lines << "              #{reason}" }
+        end
+        lines << "  #{report.tally.map { |name, count| "#{name} #{count}" }.join(' · ')}"
+        unless report.rewritten.empty?
+          lines << "  #{report.rewritten.size} scenario(s) re-written for a like task: " \
+                   "#{report.rewritten.map(&:id).join(', ')}"
         end
         report.breaches.each { |breach| lines << "BUDGET      #{breach}" }
         report.changed.each do |each|
@@ -315,6 +354,7 @@ module Nabu
         {
           "date" => report.date.iso8601, "gate" => gate, "file" => report.path, "tally" => report.tally,
           "board_row" => board_row(report, gate: gate), "breaches" => report.breaches,
+          "not_passing" => report.failing.map(&:id), "rewritten" => report.rewritten.map(&:id),
           "changed" => report.changed.map { |each| { "id" => each.id, "from" => each.recorded, "to" => each.verdict } },
           "scenarios" => report.verdicts.map do |each|
             { "id" => each.id, "verdict" => each.verdict, "recorded" => each.recorded, "reasons" => each.reasons,
@@ -351,7 +391,8 @@ module Nabu
       def judge(scenario, breaches)
         id = scenario["id"].to_s
         texts = Array(scenario["commands"])
-        base = { id: id, persona: scenario["persona"], task: scenario["task"], recorded: scenario["result"] }
+        base = { id: id, persona: scenario["persona"], task: scenario["task"], recorded: scenario["result"],
+                 rewritten: scenario["rewritten"]&.to_s }
         if texts.empty?
           return Verdict.new(**base, verdict: "missing", reasons: ["no command can ask this"], commands: [],
                                      checked: true)
@@ -361,9 +402,18 @@ module Nabu
         # lands under it, and it is gone once the verdict is reached.
         Dir.mktmpdir("nabu-scenario-") do |scratch|
           commands, outcomes = run_commands(texts, scratch)
-          commands.each { |command| breach(id, command)&.then { |line| breaches << line } }
+          mine = commands.filter_map { |command| breach(id, command) }
+          breaches.concat(mine)
           verdict, reasons, checked = decide(Array(scenario["expect"]), commands, outcomes)
-          Verdict.new(**base, verdict: verdict, reasons: reasons, commands: commands, checked: checked)
+          # Over a card or reader budget does not pass, though the answer
+          # is right: the scenario is slow, its reasons the breaches.
+          over = verdict == "pass" && !mine.empty?
+          if over
+            verdict = "slow"
+            reasons = mine.map { |line| line.delete_prefix("#{id} ") }
+          end
+          Verdict.new(**base, verdict: verdict, reasons: reasons, commands: commands, checked: checked,
+                              over_budget: over)
         end
       end
 

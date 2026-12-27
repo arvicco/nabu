@@ -1,0 +1,22 @@
+ginza:
+  adapter: Nabu::Adapters::Ginza
+  adopted: "2026-12-27"
+  # hebrew: the Aramaic desk — the first edited Classical Mandaic text held.
+  axes: [hebrew]
+  siblings: ["-de"]  # the German translation beside the Mandaic text, the same Petermann
+                     # page.line keys; the work stem "smala" carries no "-de"
+  translations: true  # the edition's German translation (Burtea) as the -de sibling
+  wired: true  # EXPECT 2 documents: urn:nabu:ginza:smala (myz, 2,669 lines, pp. 1–110,
+                # 8,687 apparatus entries) and urn:nabu:ginza:smala-de (deu, 3,320 lines,
+                # pp. 1–137); 0 errored, 6 skipped by rule (the three glossaries, the
+                # introduction, the notes file, the bibliography) — dry parse 2026-12-27 of
+                # release 1.0.0. Eyeball nabu show urn:nabu:ginza:smala:1.3 --parallel deu,
+                # probe nabu search "bšumaihun", then flip.
+  # Ginzā Rabbā, the Left Ginza (ginza smala), books 1–3 — the critical edition of
+  # Bogdan Burtea (Berlin-Brandenburg Academy, DFG project 2021–2025; TELOTA digital
+  # edition, ginza.bbaw.de, release 1.0.0 of 2025-09-09): the text of manuscript A
+  # (BnF Code Sabéen 1, 1560) in Macuch's Latin transliteration, its apparatus of
+  # twelve witnesses as annotations, the German translation as a sibling. The site:
+  # "Alle Seiteninhalte unterliegen der Creative Commons Lizenz CC-BY 4.0"; the
+  # repository LICENSE: MIT → attribution. A sparse git clone of public/data.
+  sync_policy: manual

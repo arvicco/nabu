@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: hebrew
   origin: hand-tuned
-  sources: "arukh bdb-aramaic bdb-full ben-yehuda ben-yehuda-dictionary bhsa bridging dicta-bavli dicta-library digital-mishnah digital-mishnah-tosefta dss dtucph-sp elephantine etcbc-targum extrabiblical hebrew-lexicon hexapla iip jastrow klein krupnik levita-animadversions mam oshb pgp-geniza sdbh sefaria sefaria-lexicons sefer-hashorashim stepbible-lexicons stepbible-tahot ud wiktionary-arc wiktionary-myz"
+  sources: "arukh bdb-aramaic bdb-full ben-yehuda ben-yehuda-dictionary bhsa bridging dicta-bavli dicta-library digital-mishnah digital-mishnah-tosefta dss dtucph-sp elephantine etcbc-targum extrabiblical ginza hebrew-lexicon hexapla iip jastrow klein krupnik levita-animadversions mam oshb pgp-geniza sdbh sefaria sefaria-lexicons sefer-hashorashim stepbible-lexicons stepbible-tahot ud wiktionary-arc wiktionary-myz"
 ---
 
 # The Hebraist — the `hebrew` desk
@@ -39,6 +39,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `elephantine` | Elephantine — the Berlin ERC papyri and ostraca database | attribution |
 | `etcbc-targum` | ETCBC Targum Corpus — Jewish Aramaic Pentateuch targums (Text-Fabric tf/0.1) | nc |
 | `extrabiblical` | ETCBC extrabiblical — Non-Masoretic texts related to the Hebrew Bible (Text-Fabric tf/0.2) | nc |
+| `ginza` | Ginzā Rabbā — the Left Ginza in Mandaic, critical edition and German translation (B. Burtea, BBAW) | attribution |
 | `hebrew-lexicon` | OSHB Hebrew Lexicon — augmented Strong's + BDB outline (openscriptures) | attribution |
 | `hexapla` | Göttingen Hexapla Database (NAWG) — 2 Samuel and the Psalms (Text-Fabric tf/0.1) | nc |
 | `iip` | Inscriptions of Israel/Palestine (Brown University) | nc |

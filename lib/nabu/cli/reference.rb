@@ -384,7 +384,7 @@ module Nabu
           term = code.to_s.strip
           raise Thor::Error, "language --curve: give a code (lat, grc…)" if term.empty?
 
-          print_language_curve(census.curve(term))
+          print_language_curve(census.curve(term, lects: Nabu::Lects.load_default(config: config)))
         end
       ensure
         catalog&.disconnect
@@ -1191,7 +1191,7 @@ module Nabu
         extras = languages.extra_notes(code)
         extras = overlay.extras.merge(extras) if overlay
         fallback = languages.family_fallback(code)
-        relevance = info&.relevance(code)
+        relevance = info&.relevance(code, lects: lects)
         held = relevance && !relevance.empty?
         stages = lects&.stages_of(code) || []
         # P67-2: a registered lect anchor is never an unknown code —

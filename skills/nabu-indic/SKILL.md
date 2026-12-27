@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: indic
   origin: hand-tuned
-  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gretil-lemmas gu-wikisource kannada-texts madurai mahan-kosh mitra-parallel mw nabu-data osbct pali-canon-lemmas paramara polyglotta-tlb prakrit-lexicons prakrit-texts pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex tamilex-lexicon te-wikisource tipitaka-lk ud vcp vedaweb vedic-prose-corpus wiktionary-dra-pro wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-new wiktionary-oty wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
+  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gretil-lemmas gu-wikisource kannada-texts madurai mahan-kosh mitra-parallel mw nabu-data osbct pali-canon-lemmas paramara polyglotta-tlb prakrit-lexicons prakrit-texts pramana-jaina pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex tamilex-lexicon te-wikisource tipitaka-lk ud vcp vedaweb vedic-prose-corpus wiktionary-dra-pro wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-new wiktionary-oty wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
 ---
 
 # The Indologist — the `indic` desk
@@ -50,6 +50,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `polyglotta-tlb` | Thesaurus Literaturae Buddhicae — Bibliotheca Polyglotta (University of Oslo) | attribution |
 | `prakrit-lexicons` | Prakrit Lexicons (A. Ollett) — Bollée's Bṛhatkalpabhāṣya glossary and Trivikrama's dēśya words | attribution |
 | `prakrit-texts` | Prakrit Digital Texts Project — Prakrit literature in TEI (A. Ollett) | attribution |
+| `pramana-jaina` | Pramāṇa — the Śvetāmbara Jain canon (Dīparatnasāgara's text) | research_private |
 | `pts-ped` | PTS Pāli-English Dictionary — Buddhadust's proofread text, vpnry tab file (2021) | nc |
 | `pw` | Böhtlingk — Sanskrit-Wörterbuch in kürzerer Fassung (Cologne CDSL) | nc |
 | `pwg` | Böhtlingk–Roth — Sanskrit-Wörterbuch, the great Petersburg dictionary (Cologne CDSL) | nc |

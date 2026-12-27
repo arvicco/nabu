@@ -58,7 +58,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 57 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 58 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
@@ -89,6 +89,7 @@ A source wears every desk it serves — these 57 answer this desk. Holdings are 
 | `polyglotta-tlb` | Thesaurus Literaturae Buddhicae | texts | attribution | 238 docs / 134,739 passages |
 | `prakrit-lexicons` | Prakrit Lexicons (A. Ollett) — Bollée's Bṛhatkalpabhāṣya glossary and Trivikrama's dēśya words | dictionary | attribution | 5,932 entries |
 | `prakrit-texts` | Prakrit Digital Texts Project | texts | attribution | 31 docs / 36,391 passages |
+| `pramana-jaina` | Pramāṇa | texts | research_private | 38 docs / 9,428 passages |
 | `pts-ped` | PTS Pāli-English Dictionary | dictionary | nc | 15,654 entries |
 | `pw` | Böhtlingk | dictionary | nc | 170,556 entries |
 | `pwg` | Böhtlingk–Roth | dictionary | nc | 123,366 entries |
@@ -120,7 +121,7 @@ A source wears every desk it serves — these 57 answer this desk. Holdings are 
 | `wiktionary-ta` | Wiktionary Tamil | dictionary | attribution | 13,855 entries |
 | `wiktionary-te` | Wiktionary Telugu | dictionary | attribution | 23,325 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `san` 982,838 · `pli` 123,912 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 21,986 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,740 · `xct` 5,986 … and 37 more (`nabu axis indic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `san` 982,838 · `pli` 123,912 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 21,986 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,740 · `xct` 5,986 … and 38 more (`nabu axis indic` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 27 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
 

@@ -595,6 +595,39 @@ century_words(century, document_language, language, license_class, source_id,
    -- (`rake builders:century_words` alone), per source after a sync; an
    -- empty table is said plainly by the command, which then scans
    -- nothing for a rate.
+passage_strata_cells(id, source_id, language, century, script, ocr, license_class,
+                     unproofread_document, unproofread_page, population, pooled)
+passage_strata(cell_id, pool_rank, urn)   -- index (cell_id, pool_rank)
+passage_strata_documents(source_id, license_class, ocr, unproofread)
+passage_strata_stamps(key, value)
+   -- Migration 073, written by Store::PassageStrata: the prepared strata
+   -- `export passages --stratum` draws from. Every live passage falls in
+   -- one fine cell keyed by everything the sample's strata and filters
+   -- read (source, language, envelope-midpoint century, dominant script,
+   -- raw-OCR flag, effective licence, the two ProofreadPage flags), so any
+   -- cell the command forms is a union of fine cells. Each fine cell keeps
+   -- its population and a pool: the passages of lowest seed-independent
+   -- pool rank (sha256("pool:<urn>"), 60 bits), at most 2,000 per cell.
+   -- A draw takes the 2,000 lowest pool ranks over the union (the bottom-k
+   -- sketch merge: exactly the union's own bottom-2,000, a uniform subset)
+   -- and from them the quota lowest by sha256(seed:urn) — uniform, so the
+   -- rows' weights stay exact; a cell under the cap is held whole and
+   -- draws exactly what the full scan draws. passage_strata_documents
+   -- holds the document counts of the manifest notes. The stamps (per
+   -- source what it holds — live document and passage counts from
+   -- source_aggregates and its last replay, never its sync time; the
+   -- passage high-water mark, a checksum of the document-grain dates, the
+   -- builder's code digest, the cap) are compared before every draw. A
+   -- sync whose load changed anything the strata read drops that source's
+   -- stamp (the sync runner calls PassageStrata.source_changed!); a sync
+   -- that changed nothing leaves the build current. Any difference, an
+   -- absent build, or a quota above the cap sends the command to its full
+   -- scan, and it says why, naming the stale sources and how many of all.
+   -- Wholesale in the full rebuild behind the century words; per moved
+   -- source in the incremental (on the century words' trigger) and in
+   -- `rake builders:passage_strata` (FULL=1 wholesale, WORKERS=n). The
+   -- sources are read in forked workers (Nabu::ReusePool, cores − 1, at
+   -- most 8), largest first, with this process the one writer.
 same_sentence_links(passage_id, source_id, language, group_key, words, gold_lemmas,
                     linked, counted)   -- index (language, group_key)
    -- Migration 057, written by Store::SameSentenceLinks: the "same
@@ -2844,7 +2877,25 @@ silver estimates included, and `--lect` takes the page's own dispatch). `show`
 prints the timeline line ("date: 292 CE · Oxyrhynchos") when present. `vocab
 --by-century` (`Query::Century`) is the diachronic payoff: the dated corpus
 bucketed by century, or — with a text query — a word plotted across the
-centuries. `nabu_search` gains the same `from`/`to`/`century`/`place` args.
+centuries. A one-word query is counted per document in grouped SQL
+(`Query::CenturyCounts`): the index's per-token record grouped by passage
+and joined to the covering passage → document index and the language index,
+so no passage row (which holds the text) is read — only while
+`source_aggregates` records every source's index slice current (a current
+slice holds live passages only) and the word is a token the index stores as
+typed; otherwise the matching passages are read as before. For a very
+frequent word the passage-id range is cut into shares counted in forked
+workers (`Query::ForkMap`); καί over Greek fell from about 20 s to 2.5 s,
+the answer unchanged. A source whose slice is behind is still counted
+this way, its own matching passages checked live on their rows. The most
+frequent terms (about two million indexed passages and up, found in a fixed
+sample of the index) are counted ahead by a builder
+(`Store::CenturyTermWords`, migration 074: per term, scope, document
+language, licence class and century, the documents and words, with each
+scope's totals) and read in milliseconds while every source's index state and
+century words match the build's stamp; a word not counted ahead, a date
+window, a place or a library changed since is counted at question time.
+`nabu_search` gains the same `from`/`to`/`century`/`place` args.
 Since 2026-12-23 they compose with `--lemma` and `--near` too (the dated
 literary corpus is lemmatized — GLAUx, Diorisis and the rest carry dated
 documents). A lemma under a document filter is read document-first
@@ -4046,9 +4097,17 @@ one `ExportCLI` command, against the contract stated in `lib/nabu/export.rb`
   source, NULL its own cell; EQUAL allocation by default (`--per-cell`,
   100 — a proportional draw only reproduces the library's skew) or
   `--proportional TOTAL` (largest remainder); bottom-k under
-  sha256(seed:urn), so a seed redraws the same urns across rebuilds; each
-  row carries cell population, sampled count and the inverse-inclusion
-  weight. `--exclude-ocr` reads the one machine-readable OCR marker the
+  sha256(seed:urn), so a seed redraws the same urns over the same library;
+  each row carries cell population, sampled count and the
+  inverse-inclusion weight. The draw reads the prepared strata
+  (migration 073, `passage_strata*` above) and answers in seconds: a cell
+  of more than 2,000 passages is drawn from its uniform pool of 2,000, so
+  for such a cell a seed's sample differs from the one the full scan
+  draws (before migration 073 every draw was the full scan's) and two
+  seeds' samples overlap more than draws from the whole cell would; a
+  smaller cell draws exactly the full scan's sample. Absent or stale
+  strata, or a quota above 2,000, fall back to the full scan, said on
+  the command's last line and recorded in the manifest notes (`draw`). `--exclude-ocr` reads the one machine-readable OCR marker the
   catalog carries — document metadata `text_nature` machine-ocr /
   uncorrected-ocr, stamped by the scan-shelf adapters and openiti, and
   machine-htr (uncorrected Transkribus HTR: noscemus); the non-excluding

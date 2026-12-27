@@ -9,7 +9,7 @@ description: >-
 
 The cuneiform-culture shelves: Oracc and CDLI, ETCSL's Sumerian literature, eBL's fragments, the Copenhagen Ugaritic Corpus (alphabetic cuneiform), and TLHdig shared with the Hittitologist.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: ORACC (`oracc`) · CDLI (`cdli`) · TLHdig (`tlhdig`) · eBL Fragmentarium (`ebl`) · ETCSL (`etcsl`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: ORACC (`oracc`) · CDLI (`cdli`) · eBL Fragmentarium (`ebl`) · TLHdig (`tlhdig`) · ETCSL (`etcsl`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -68,7 +68,7 @@ A source wears every desk it serves — these nineteen answer this desk. Holding
 | `cdli` | CDLI — Cuneiform Digital Library Initiative (2023-10 bulk-dump snapshot) | tablet catalog | attribution | 353,156 docs / 2,186,961 passages |
 | `cigs` | CIGS — Cuneiform Inscriptions Geographical Site Index (gazetteer instrument) | feature module | attribution | cuneiform site index — the findspot links of the tablets |
 | `cuc` | CUC — Copenhagen Ugaritic Corpus (CACCHT/DT-UCPH, Text-Fabric tf/0.4.0) | tablets | nc | 455 docs / 9,390 passages |
-| `ebl` | eBL Fragmentarium | tablets | nc | 24,641 docs / 366,287 passages |
+| `ebl` | eBL Fragmentarium | tablets | nc | 39,465 docs / 645,687 passages |
 | `edubba-overlay` | Edubba didactic overlay | feature module | attribution | didactic overlay — course keywords and chapters on the sign cards |
 | `etcsl` | ETCSL — Electronic Text Corpus of Sumerian Literature (Oxford, revised edition 2006) | texts | nc | 775 docs / 42,577 passages |
 | `mtaac` | MTAAC gold corpus | texts | open | 977 docs / 10,461 passages |
@@ -84,7 +84,7 @@ A source wears every desk it serves — these nineteen answer this desk. Holding
 | `wiktionary-hit` | Wiktionary Hittite | dictionary | attribution | 481 entries |
 | `wiktionary-sux` | Wiktionary Sumerian | dictionary | attribution | 2,499 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `sux` 297,712 · `akk` 205,913 · `qpn` 103,070 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,786 · `eng` 20,802 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `sux` 302,302 · `akk` 216,147 · `qpn` 103,070 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 27,786 · `eng` 20,802 · `akk-x-neoass` 19,031 · `qpc` 9,035 · `akk-x-neobab` 7,785 … and 35 more (`nabu axis cuneiform` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 27 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 38 more (`nabu axis cuneiform` lists all).
 

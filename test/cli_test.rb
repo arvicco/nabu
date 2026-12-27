@@ -170,13 +170,16 @@ class CLITest < Minitest::Test
     assert_match(/inclusive/i, out, "must state the endpoints are inclusive")
   end
 
-  # The command line shows every licence class; the assistant tools and
-  # the front end withhold the private-research and restricted ones. The
+  # The command line shows every licence class; the assistant tools
+  # withhold the private-research and restricted ones unless a call asks
+  # for them explicitly, and the front end can never ask (architecture
+  # §9, §9a). The
   # help says so in plain words, so the difference reads as intended.
   def test_help_search_says_the_command_line_shows_every_licence_class
     out, _err, _status = run_cli(%w[help search])
     assert_match(/Every licence class prints here/, out)
-    assert_match(/assistant tools and Nabu Server\s+withhold/, out)
+    assert_match(/assistant tools withhold those two classes unless a\s+call asks for them explicitly/, out)
+    assert_match(/Nabu Server never\s+shows them/, out)
   end
 
   def test_help_search_mentions_translations
@@ -1409,6 +1412,39 @@ class CLITest < Minitest::Test
       assert_match(/cla\s+Classical Latin.*1 document/, out, "the journal ruling counts in its stage")
       assert_match(/med\s+Medieval Latin.*1 document/, out)
       assert_match(/unstaged.*1 document/, out, "only ONE bare-lat document remains unstaged")
+    end
+  end
+
+  # A stage's own card counts what the library holds ON it: the documents
+  # resolved onto it (date band, rule or ruling — the materialized facet)
+  # with their passages and sources, never nothing while the ladder above
+  # shows them.
+  def test_a_stage_card_counts_the_documents_held_on_the_stage
+    with_lect_ladder_corpus do |config, db|
+      texts = Nabu::Store::Source.create(slug: "texts", name: "Texts",
+                                         adapter_class: "TestAdapter", license_class: "open")
+      2.times do |i|
+        id = db[:documents].insert(source_id: texts.id, urn: "urn:nabu:test:lat:#{i}", title: "T",
+                                   language: "lat", content_sha256: "x", revision: 1, withdrawn: false)
+        3.times do |n|
+          db[:passages].insert(document_id: id, urn: "urn:nabu:test:lat:#{i}:#{n}", sequence: n, language: "lat",
+                               text: "t", text_normalized: "t", content_sha_raw: "x")
+        end
+      end
+      Nabu::Store::SourceStats.derive!(db, note: "test")
+      journal = Nabu::Store::LectJournal.open!(config.lects_journal_path)
+      Nabu::Store::LectJournal.assign!(journal, urn: "urn:nabu:test:lat:0", code: "lat",
+                                                lect_id: "lat:cla", basis: "rule:date-band")
+      journal.disconnect
+      Nabu::Store::LectFacets.rebuild!(catalog: db, registry: Nabu::Lects.load_default(config: config))
+      db.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[language lat:cla --long]) }
+      assert_nil status
+      assert_match(/corpus: 1 document · 3 passages/, out)
+      assert_match(/by source: texts 1/, out)
+      out, = with_config(config) { run_cli(%w[language lat:med]) }
+      refute_match(/corpus:/, out, "a stage nothing resolves to prints no corpus line")
     end
   end
 

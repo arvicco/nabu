@@ -1328,6 +1328,13 @@ the Countries, Ephrem's Prose Refutation against Mani and Sermon on
 Nineveh and Jonah, Pseudo-Methodius and three apocalypses (31 books /
 18,132 verses; nc) — are registered but not yet wired.
 
+**Mandaic.** `ginza` — the Left Ginza, the second half of the Mandaeans’
+holy book, in Bogdan Burtea’s critical edition (Berlin-Brandenburg
+Academy, 2025): the Classical Mandaic text in Latin transliteration by
+the page and line of Petermann’s 1867 edition, the readings of the other
+manuscripts as annotations, and the German translation line for line
+beside it (2 / 5,989; CC BY 4.0).
+
 **The Syriac deepening (synced live 2026-11-22).** `etcbc-syrnt` — the
 complete Syriac New Testament (the SEDRA III database export of the
 1996 BFBS-lineage text, Text-Fabric format): 27 books / 7,957 verses
@@ -1399,6 +1406,13 @@ individually-named Prakrit (16 / 16,151 and 22 / 27,124; CC BY-SA) ·
 inscriptions from the Siddham network's Zenodo community, VS/Śaka
 years converted and findspots named (114 / 2,373; CC BY) · `shabados` — the Gurmukhī scriptural canon
 at line grain (127 / 141,264; public domain).
+
+**The Jain canon.** `pramana-jaina` — the scriptures of the Śvetāmbara
+Jains in Ardhamāgadhī, with the Paiṇṇayas and niryuktis in Jain
+Māhārāṣṭrī, as Muni Dīparatnasāgara keyed them, read from Pramāṇa:
+the Viyāhapannatti, the Upāṅgas, the Kalpasūtra and thirty-five more
+works not held from another source (38 / 9,428; research use by
+permission, held for private research).
 
 **The scan-indexed cones.** `ban-wikisource` — the Balinese lontars,
 manuscript-direct (1,252 / 21,491) · `gu-wikisource` — the Gujarati

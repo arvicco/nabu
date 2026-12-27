@@ -134,6 +134,40 @@ class CoverageYardstickTest < Minitest::Test
     assert parents["vsn"].anchor_held
   end
 
+  # A historical language whose text sits on a registry node of another
+  # anchor — a stage reached by a date band, a rule or a ruling (the
+  # materialized lect facet) — is held: Old Chinese through the zho:old
+  # stage's own iso, Vedic through the codemap row vsn → san:ved. Its
+  # documents and passages count, the node joins its codes, and it leaves
+  # "held under a parent code" (which keeps only what is not counted).
+  # Documents stored under the language's own codes are never added twice.
+  def test_a_language_held_on_a_stage_of_another_anchor_is_held
+    celt = Nabu::Store::Source.first(slug: "celt")
+    staged = lambda do |stem, language, lect, passages|
+      id = @catalog[:documents].insert(source_id: celt.id, urn: "urn:t:#{stem}", language: language,
+                                       content_sha256: "x")
+      @catalog[:document_facets].insert(document_id: id, facet: "lect", value: lect)
+      passages.times do |index|
+        @catalog[:passages].insert(document_id: id, urn: "urn:t:#{stem}:#{index}", sequence: index,
+                                   language: language, text: "t", text_normalized: "t", content_sha_raw: "x")
+      end
+    end
+    staged.call("shijing", "zho", "zho:old", 30)
+    staged.call("shangshu", "zho", "zho:old~hant", 20)
+    staged.call("rv", "san", "san:ved", 40)
+    staged.call("rv-stored", "vsn", "san:ved", 50)
+
+    result = yardstick.compute
+    och = result.languages.fetch("och")
+    assert_equal [2, 50, :held], [och.documents, och.passages, och.status]
+    assert_includes och.codes, "zho:old"
+    vsn = result.languages.fetch("vsn")
+    assert_equal [1, 40, :held], [vsn.documents, vsn.passages, vsn.status],
+                 "the vsn-stored document is vsn's own code, not added again"
+    assert_equal %w[hit], result.list(:nothing).map(&:iso)
+    assert_empty result.under_parent
+  end
+
   # Carian held as two catalogue records with no passages is not "nothing
   # held": it reads "records, no text", in its own list and headline line.
   # Minoan aliased to Linear A (a bare anchor of its own, not a stage or

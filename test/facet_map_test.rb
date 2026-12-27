@@ -313,7 +313,7 @@ class FacetMapTest < Minitest::Test
     map = Nabu::FacetMap.load(path)
     expected = {
       "tamilex" => { "poet" => "author" },
-      "madurai" => { "authors" => "author", "genres" => "genre" },
+      "madurai" => { "authors" => "author", "genres" => "genre", "titles" => "work" },
       "shabados" => { "authors" => "author" },
       "bu-ajami" => { "author_or_owner" => "author" },
       "africa-pd" => { "author" => "author" },

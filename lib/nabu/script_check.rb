@@ -89,6 +89,32 @@ module Nabu
       tally
     end
 
+    # Every script-bearing character as one character class; per tag, a
+    # text made of that script and script-neutral characters only (Common,
+    # Inherited — no character of those is script-bearing here).
+    PROPERTY_NAMES = PROPERTIES.transform_values(&:source).freeze
+    ANY_SCRIPT = Regexp.new("[#{PROPERTY_NAMES.values.join}]")
+    PURE = PROPERTY_NAMES.transform_values { |name| Regexp.new("\\A[#{name}\\p{Common}\\p{Inherited}]*\\z") }.freeze
+    # A script-bearing character's tag, remembered per character.
+    TAG_OF = Hash.new { |memo, char| memo[char] = PROPERTIES.find { |_, property| property.match?(char) }.first }
+
+    # The dominant tag of ONE text — always dominant([text]).first, tens
+    # of times faster: the first script-bearing character names a tag;
+    # when nothing but that script and neutral characters follows, it is
+    # the only one; otherwise the script-bearing characters are tallied in
+    # order of appearance (so a tie resolves as dominant's does).
+    def self.dominant_tag(text)
+      first = ANY_SCRIPT.match(text)
+      return nil unless first
+
+      tag = TAG_OF[first[0]]
+      return tag if PURE.fetch(tag).match?(text)
+
+      tally = Hash.new(0)
+      text.scan(ANY_SCRIPT) { |char| tally[TAG_OF[char]] += 1 }
+      tally.max_by { |_, count| count }.first
+    end
+
     # [dominant tag, share 0.0..1.0] across +texts+, or [nil, 0.0] when no
     # script-bearing character appears.
     def self.dominant(texts)

@@ -113,7 +113,13 @@ module Nabu
       share instead. Every row carries cell_population, cell_sampled and
       weight (population / sampled) to restore population estimates. The
       draw ranks passages by sha256(seed:urn): the same --seed over the same
-      library draws the same urns. --exclude-ocr drops documents flagged as
+      library draws the same urns. The draw reads the prepared strata
+      (`rake builders:passage_strata`, and every rebuild) and answers in
+      seconds; each cell there keeps a uniform pool of up to
+      #{Nabu::Store::PassageStrata::CAP} passages, and a larger cell's sample is the seed's draw from
+      that pool. When they are not built, are older than the library, or a
+      quota is above the pool, the command reads every passage in scope
+      instead and says so. --exclude-ocr drops documents flagged as
       OCR text (metadata text_nature machine-ocr / uncorrected-ocr) and KEEPS
       the corrected-ocr / ocr-origin labels (OCR corrected upstream, or of
       unstated correction); --exclude-source drops any further sources you
@@ -428,6 +434,7 @@ module Nabu
             exclude_ocr: options[:exclude_ocr] || false, exclude_unproofread: options[:exclude_unproofread] || false
           )
           report(writer.write(table))
+          say "  #{table.draw_note}" if table.draw_note
         end
       end
     end

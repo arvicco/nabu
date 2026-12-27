@@ -1,0 +1,146 @@
+<?xml version="1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Einleitung</title>
+            </titleStmt>
+            <publicationStmt>
+                <publisher>
+                    <ref target="http://www.bbaw.de">Berlin-Brandenburgische Akademie der
+                        Wissenschaften</ref>
+                </publisher>
+                <pubPlace ref="http://www.geonames.org/2950159">Berlin</pubPlace>
+            </publicationStmt>
+            <sourceDesc>
+                <p>Ginza - Die Heilige Schrift</p>
+            </sourceDesc>
+        </fileDesc>
+        <profileDesc>
+            <creation/>
+        </profileDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <div type="intro">
+                <head>Einf&#xFC;hrung</head>
+
+                <p>Ginza, w&#xF6;rtlich &#x201E;Schatz&#x201C; oder das &#x201E;Gro&#xDF;e Buch&#x201C; (sidra rba) gilt als das
+                    eigentliche Hauptwerk, eine Art &#x201E;Heilige Schrift&#x201C; der Mand&#xE4;er. Der Ginza besteht
+                    aus zwei Hauptteilen dem &#x201E;rechten Ginza&#x201C; (ginza iamina) und dem &#x201E;linken Ginza&#x201C;
+                    (ginza smala), die in den Handschriften entsprechend gekennzeichnet sind.
+                    W&#xE4;hrend der erste Teil eine Sammlung von 18 Traktaten (nach der Einteilung
+                    Lidzbarskis 1925) vorwiegend belehrenden, mythologischen und kosmologischen
+                    Inhalts ist, enth&#xE4;lt der Linke Ginza ein erstes Buch in Prosa, das &#xFC;ber den Tod
+                    Adams handelt, sowie zwei Sammlungen von Liedern, die die Menschenseele und ihr
+                    Schicksal nach dem Tod als Thema haben. Die einzelnen Traktate sind
+                    wahrscheinlich erst nach dem Kontakt mit dem Islam gesammelt und als Codex
+                    vereinigt worden, wahrscheinlich um f&#xFC;r die mand&#xE4;ische Gemeinde den Status der <foreign xml:lang="arab">
+                        <hi rend="italic">ahl al-kit&#x101;b</hi>
+                    </foreign> &#x201E;Besitzer
+                    des Buches&#x201C; unter der muslimischen Herrschaft zu erlangen. Der erste Versuch,
+                    den Ginza zu edieren und zu &#xFC;bersetzen, stammt von Matthias Norberg 1815/16.
+                    Daf&#xFC;r hat er die Handschrift Code Sab&#xE9;en 2 aus der Biblioth&#xE8;que nationale de
+                    France benutzt. Da er das Mand&#xE4;ische f&#xFC;r ein schlechtes Syrisch hielt und dem
+                    entsprechend den Text verbesserte, ist seine Arbeit unbrauchbar. Die bis heute
+                    einzige brauchbare Edition wurde 1867 vom Berliner Orientalisten und Mitglied
+                    der Preu&#xDF;ischen Akademie der Wissenschaften, Heinrich Petermann (1801-1876),
+                    herausgegeben. Daf&#xFC;r hat er die vier Pariser Handschriften Code Sab&#xE9;en 1, 2, 3
+                    und 4 verwendet, wobei die Handschrift Code Sab&#xE9;en 1, die &#xE4;lteste von allen
+                    (s.u.), als Editionshandschrift diente. Erst 1925 ver&#xF6;ffentlichte der Semitist
+                    Mark Lidzbarski seine Ginza-&#xDC;bersetzung. 1998 haben mand&#xE4;ische Gelehrte und
+                    Geistliche aus Sydney, Australien, eine eigene Ginzaedition (Mubaraki u.a. 1998)
+                    in einer f&#xFC;r Computer selbstentwickelten mand&#xE4;ischern Schriftart auf der
+                    Grundlage von drei Handschriften aus Privatbibliotheken ver&#xF6;ffentlicht.<note type="foot" n="1">Vgl. auch
+                        Buckley 2005, S. 79-84.</note> Der Text dieser Publikation war eher f&#xFC;r
+                    kultische Zwecke gedacht und wurde nicht nach editionswissenschaftlichen
+                    Kriterien erstellt (es gibt weder eine Einleitung oder noch einen kritischen
+                    Apparat). Der Linke Ginza umfasst in der Petermannschen Edition 137 Seiten und
+                    hat folgenden Inhalt: </p>
+                <list>
+                    <item>
+                        <ref target="#docs?p=1" type="internal">1. Teil Vier St&#xFC;cke in Prosa &#xFC;ber
+                            den Tod Adams (S. 1-38,4)<note type="foot" n="2">Nach
+                                der
+                                Petermannschen Edition bzw. Handschrift A.</note></ref>
+                    </item>
+                    <item>
+                        <ref target="#docs?p=38,5" type="internal">2. Teil 28 St&#xFC;cke in Versen &#xFC;ber
+                            das Schicksal der
+                            Seele nach dem Tode (S. 38,5-74,2)</ref>
+                    </item>
+                    <item>
+                        <ref target="#docs?p=74,3" type="internal">3. Teil 62 St&#xFC;cke in Versen
+                            ebenfalls &#xFC;ber das
+                            Schicksal der Seele nach dem Tode (S. 74,3-137,12)</ref>
+                    </item>
+                </list>
+
+            </div>
+            <div type="manuscripts">
+                <head>Handschriften</head>
+
+                <p>Als Grundlage der Textedition des Linken Ginza dienen alle uns bekannten
+                    Handschriften aus &#xF6;ffentlichen Bibliotheken, sowie zwei Handschriften aus einer
+                    Privatbibliothek<note type="foot" n="3">In den mand&#xE4;ischen
+                        Privatbibliotheken soll es weitere Ginzaexemplare (vgl. Buckley 2005, S.
+                    65-78)
+                        meist neueren Datums geben, welche leider nicht zug&#xE4;nglich sind.</note> und
+                    eine gedruckte Publikation. Damit eine gewisse Kontinuit&#xE4;t mit der Edition von
+                    Petermann gew&#xE4;hrleistet wird, wird die Notation der dort verwendeten vier
+                    Handschriften &#xFC;bernommen. Sie werden mit den folgenden Sigeln notiert:</p>
+                <list>
+                    <item n="A">A: Die Handschrift Code Sab&#xE9;en 1 aus der Biblioth&#xE8;que nationale
+                        de France ist 1560 (968 A.H.) geschrieben und wurde 1674 f&#xFC;r die damalige
+                        Biblioth&#xE8;que de Colbert erworben. Der Schreiber hei&#xDF;t Ram Bahtiar, Sohn von
+                        Bihram &#x160;adan, und ist als Kopist (und mand&#xE4;ischer Priester tarmida) bekannt.
+                        Er ist auch der Schreiber der Diuan-Abatur-Handschrift aus der Bibliotheca
+                        Vaticana (Signatur Borg. siriaco 175, 16. Jh.). Die Handschrift Code Sab&#xE9;en
+                        1 ist auch die Handschrift A (Editionshandschrift) der Petermannschen
+                        Ginzaedition.</item>
+                    <item n="B">B: Code Sab&#xE9;en 2 aus der Biblioth&#xE8;que nationale de France wird
+                        auf 1632/33 (1042 A.H.) datiert und wurde von dem mand&#xE4;ischen Ganzibra
+                        (Ganzibra entspricht dem Rang eines Bischofs) Baktiar Bulbul geschrieben.</item>
+                    <item n="C">C: Code Sab&#xE9;en 3 aus der Biblioth&#xE8;que nationale de France wurde
+                        vom Schreiber Iahia Adam 1680 (1091 A.H.) geschrieben.</item>
+                    <item n="D">D: Code Sab&#xE9;en 4 aus der Biblioth&#xE8;que nationale de France wurde vom
+                        Schreiber Iahia Bihram wahrscheinlich 1688 (1100 A.H.)<note type="foot" n="4">Nach Buckley 2005, S. 44 u. 48, Anfang des 18.
+                            Jh.</note> geschrieben.</item>
+                    <item n="E">E: Die Handschrift Hunt. 6 aus der Bodleian Library Oxford, die
+                        von Adam Para&#x161; 1615 in Basra geschrieben wurde.</item>
+                    <item n="F">F: Die Handschrift Add. 23,600 aus der British Library, die
+                        1735-36 von Iahia Bihram geschrieben wurde. Die erste Seite des Linken Ginza
+                        fehlt.</item>
+                    <item n="G">G: Add. 23,599 aus der British Library ist undatiert und wurde
+                        in der ersten H&#xE4;lfte des 18. Jh. von mehreren Kopisten, darunter auch vom
+                        bereits erw&#xE4;hnten Iahia Bihram, geschrieben.</item>
+                    <item n="H">H: Die unvollst&#xE4;ndige Handschrift Ms 125 (3038) der Acad. lugd.
+                        nat. bibl. aus Leiden geschrieben 1752 (1166 A.H.). Diese Handschrift
+                        enth&#xE4;lt vom Linken Ginza die Abschnitte 37, 23 &#x2013; 114, 5 und 129, 12 &#x2013; 138
+                        der Petermannschen Ginzaedition.</item>
+                    <item n="I">I: Add. 23,601 aus der British Library wurde 1824 von Adam
+                        Iuhana geschrieben.</item>
+                    <item n="J">J: Die Handschrift DC 22 aus der Bodleian Library Oxford, die
+                        1831 (1247 A.H.) von Ram Zihrun geschrieben wurde.</item>
+                    <item n="K">K: Die Handschrift 5L aus der Privatsammlung von Rbai Rafid aus
+                        Nijmegen (Niederlande). Sie wurde 1840/41 (1256 A.H.) von Iahia Bihram br
+                        Adam geschrieben.</item>
+                    <item n="L">L: Die Handschrift 5I aus der Privatsammlung von Rbai Rafid aus
+                        Nijmegen (Niederlande). Sie wurde 1876 (1256 A.H.) von Bihram br Ram Zihrun
+                        geschrieben.</item>
+                    <item n="S">S: Auch wenn die australische Ginzaedition (Mubaraki u.a. 1998)
+                        nicht die &#xFC;blichen editionswissenschaftlichen Kriterien erf&#xFC;llt, wird der
+                        Text dieser Publikation bei der Kollation ebenfalls ber&#xFC;cksichtigt.</item>
+                </list>
+
+
+            </div>
+            
+            
+            
+            
+            
+            
+        </body>
+    </text>
+</TEI>

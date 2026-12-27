@@ -8,8 +8,9 @@ sources:
         the Āgamas on pka (the canon's Ardhamāgadhī); Hāla, Haribhadra and Svayambhū's
         Apabhraṃśa on the collective pra, declared coarse (no Māhārāṣṭrī/Apabhraṃśa
         node); the Mānas, Dohāvalī and Mirigāvatī on awa; Kavitāvalī, Haridās and the
-        Ardhakathānaka on bra; the Jñāneśvarī on mar (→ mr, no Old Marathi stage —
-        coarse). The Maṇipravāḷam Jyotsnikā quarantines until the registry carries
+        Ardhakathānaka on bra; the Jñāneśvarī on mar-Latn, staged onto Old Marathi
+        (mr:old~latn) by date-band inference off its work era (Śaka 1212 = 1290 CE, the
+        standard dating from its colophon; config/work_eras.yml). The Maṇipravāḷam Jyotsnikā quarantines until the registry carries
         Malayalam (candidate: the ml anchor + mal alias)"}
     dating: {posture: dated, note: "the ruled per-work era table (config/work_eras.yml,
         key work): attributed composition eras for all 21 admitted works, class

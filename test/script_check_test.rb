@@ -77,4 +77,21 @@ class ScriptCheckTest < Minitest::Test
   def test_scriptless_text_stays_nil
     assert_equal [nil, 0.0], Nabu::ScriptCheck.dominant(["123 …!"])
   end
+
+  # The one-text shortcut the prepared sample strata read every passage
+  # with: always the full tally's answer — single-script, mixed (either
+  # majority, either order), script-less, empty, and every mirrored script.
+  def test_dominant_tag_is_the_full_tallys_answer
+    texts = ["arma virumque cano", "μῆνιν ἄειδε θεά", "arma μῆνιν", "μῆνιν ἄειδε arma", "a μῆνιν ἄειδε θεά b",
+             "Ἀ abc", "123 …!", "", "  ", "𒀭𒂗𒆤 en-lil₂", "漢字かな", "גְּבוּרָה abc", "ab αβ", "αβ ab"]
+    texts += Nabu::ScriptCheck::PROPERTIES.each_key.map do |tag|
+      property = Nabu::ScriptCheck::PROPERTIES.fetch(tag)
+      code = (0x20..0x10FFFF).find { |cp| !(0xD800..0xDFFF).cover?(cp) && property.match?([cp].pack("U")) }
+      sample = [code].pack("U")
+      "x #{sample}#{sample} y"
+    end
+    answers = texts.map { |text| [text, Nabu::ScriptCheck.dominant_tag(text)] }
+    assert_equal texts.map { |text| [text, Nabu::ScriptCheck.dominant([text]).first] }, answers
+    assert_equal 3, answers.count { |_text, tag| tag.nil? }, "the script-less, blank and empty texts"
+  end
 end

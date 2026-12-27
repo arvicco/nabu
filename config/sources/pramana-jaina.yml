@@ -1,0 +1,22 @@
+pramana-jaina:
+  adapter: Nabu::Adapters::PramanaJaina
+  adopted: "2026-12-27"
+  # indic: the Śvetāmbara canon in Ardhamāgadhī and Jain Māhārāṣṭrī.
+  axes: [indic]
+  wired: true
+  # The Śvetāmbara Jain canon from Pramāṇa (indike.org/pramana): Muni
+  # Dīparatnasāgara's keyed text of the Āgamas (Āgamasuttāṇi, the Jain
+  # eLibrary's files) and of the canonical Paiṇṇayas, in IAST, read as the
+  # site's Markdown pages (?format=md; the API paths, disallowed by
+  # robots.txt, are never asked). Document = work (urn:nabu:pramana-jaina:
+  # <path after in.jaina.>), passage = one passage of the site (…:<label>),
+  # the quoted translations dropped. 38 works taken; the 13 held from their
+  # own sources (prakrit-texts, gretil-legacy) are never asked. Each work
+  # page: "Shown with the permission of Muni Dīparatnasāgara and the Jain
+  # eLibrary (granted 2026-10-18), text unaltered" — Jain eLibrary terms:
+  # personal, educational and research use, not commercial →
+  # research_private. Dated by each work page's Date (class composition);
+  # languages pka-Latn / pmh-Latn by each page's label (three works labelled
+  # Sanskrit carry the Ardhamāgadhī text).
+  sync_policy: manual
+  index_policy: inline   # inline because: some ten thousand passages in all, far under the in-place row budget

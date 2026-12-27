@@ -4,10 +4,11 @@ sources:
     kind: {posture: pending, note: "candidate: a kind_map fold over the works list's own
         Genre column (riding metadata genres verbatim — சங்ககாலம், நீதிநெறி, சமயம் - சைவம்,
         பிரபந்தம் - …, புராணம், காப்பியம், இலக்கணம் …); one ruling"}
-    lect: {posture: identity, note: "tam (Tamil script) → ta through the held codemap row;
-        ta:old/ta:mid exist (refreshed 2026-11-13 — the 'no Tamil stage' premise was stale)
-        but the Caṅkam-to-prabandha span CROSSES them, so the bare anchor stays the honest
-        source-grain claim (the tamilex shape; per-work staging is the review candidate)"}
+    # lect: machine-postured — the madurai-cankam-old-tamil and
+    # madurai-classics-old-tamil rules in config/lect_facet_rules.yml stage
+    # the bare Caṅkam editions onto ta:old by their works-list titles; every
+    # other e-text (commentary editions, the devotional and later works)
+    # stays tam → ta, the bare anchor.
     dating: {posture: undatable, note: "the works list carries no date column and the
         e-texts no composition date; the footers' first-put-up / revised dates date the
         e-text, never the work — they ride metadata pm_footer verbatim"}

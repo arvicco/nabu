@@ -29,7 +29,8 @@ class DerivabilityManifestTest < Minitest::Test
       tables: %w[
         derivation_stamps dictionaries dictionary_citations dictionary_crossrefs
         date_census dictionary_entries dictionary_reflexes dictionary_senses dictionary_stats document_axes
-        century_words
+        century_term_list century_term_sources century_term_words
+        century_words passage_strata passage_strata_cells passage_strata_documents passage_strata_stamps
         document_facets documents enrichments entry_facet_values entry_facets hiero_postings kind_stats language_curve
         language_mix language_names language_records lect_stats lemma_denominators lemma_rollup passage_facet_values
         passage_entities passage_entity_names passage_facets passage_loans passages person_index person_index_names

@@ -231,10 +231,14 @@ module Nabu
 
       # One row per DATED document: document_id, century (signed index of
       # the envelope midpoint), basis. See the class note for the math.
-      def document_dates(catalog)
+      # +documents+ (a document-id dataset or list) narrows the read to
+      # those documents — the language curve of a registry node reads its
+      # own documents' dates through this one definition.
+      def document_dates(catalog, documents: nil)
         dated = Sequel.|(Sequel.~(not_before: nil), Sequel.~(not_after: nil))
         dated_basis = Sequel.case([[dated, Sequel.function(:coalesce, :date_class, ARTIFACT_BASIS)]], nil)
         document_grain = catalog[:document_axes].where(passage_seq_from: nil)
+        document_grain = document_grain.where(document_id: documents) if documents
         upstream_dated = SilverDates.upstream(document_grain).where(dated).select(:document_id)
         # A print edition's year joins the envelope only when no other
         # upstream row dates the text (the search window's rule).

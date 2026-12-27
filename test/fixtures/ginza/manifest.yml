@@ -1,0 +1,42 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: ginza
+adapter_test: null
+retrieved: "2026-12-27"
+files:
+  - path: LICENSE
+    url: https://raw.githubusercontent.com/telota/ginza_digitale_edition/5d18715d4f46f976cadbe8cdf613458a5f86140d/LICENSE
+    whole: true
+    trim: none
+  - path: public/data/ginza_smala_manuscripts.xml
+    url: https://raw.githubusercontent.com/telota/ginza_digitale_edition/5d18715d4f46f976cadbe8cdf613458a5f86140d/public/data/ginza_smala_manuscripts.xml
+    whole: false
+    trim: "whole Petermann pages 1, 34, 38, 91, 107 and 110 kept; header and book divs intact; re-serialized through Nokogiri"
+  - path: public/data/ginza_smala_translation_de.xml
+    url: https://raw.githubusercontent.com/telota/ginza_digitale_edition/5d18715d4f46f976cadbe8cdf613458a5f86140d/public/data/ginza_smala_translation_de.xml
+    whole: false
+    trim: "pages 1, 34, 38, 91, 107, 110, 111 and 137 kept; book and chapter divs holding them kept; re-serialized through Nokogiri"
+  - path: public/data/ginza_smala_glossary_terms_de.xml
+    url: https://raw.githubusercontent.com/telota/ginza_digitale_edition/5d18715d4f46f976cadbe8cdf613458a5f86140d/public/data/ginza_smala_glossary_terms_de.xml
+    whole: false
+    trim: "the first entry and the entries the kept text pages tag"
+  - path: public/data/ginza_smala_glossary_persons_de.xml
+    url: https://raw.githubusercontent.com/telota/ginza_digitale_edition/5d18715d4f46f976cadbe8cdf613458a5f86140d/public/data/ginza_smala_glossary_persons_de.xml
+    whole: false
+    trim: "the first entry and the entries the kept text pages tag"
+  - path: public/data/ginza_smala_glossary_places_de.xml
+    url: https://raw.githubusercontent.com/telota/ginza_digitale_edition/5d18715d4f46f976cadbe8cdf613458a5f86140d/public/data/ginza_smala_glossary_places_de.xml
+    whole: false
+    trim: "the first entry and the entries the kept text pages tag"
+  - path: public/data/ginza_smala_notes_de.xml
+    url: https://raw.githubusercontent.com/telota/ginza_digitale_edition/5d18715d4f46f976cadbe8cdf613458a5f86140d/public/data/ginza_smala_notes_de.xml
+    whole: true
+    trim: none
+  - path: public/data/ginza_smala_about_de.xml
+    url: https://raw.githubusercontent.com/telota/ginza_digitale_edition/5d18715d4f46f976cadbe8cdf613458a5f86140d/public/data/ginza_smala_about_de.xml
+    whole: false
+    trim: "the header and the first two body divs (intro, manuscripts) kept; re-serialized through Nokogiri"
+  - path: public/data/ginza_smala_literature.bib
+    url: https://raw.githubusercontent.com/telota/ginza_digitale_edition/5d18715d4f46f976cadbe8cdf613458a5f86140d/public/data/ginza_smala_literature.bib
+    whole: false
+    trim: "the first two entries kept"

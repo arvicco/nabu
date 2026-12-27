@@ -1,0 +1,213 @@
+<?xml version="1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:telota="http://www.telota.de" telota:doctype="ginza_glossar_register">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Sachbegriffe</title>
+            </titleStmt>
+            <publicationStmt>
+                <p>Geh&#xF6;rt zur ediarum-App f&#xFC;r eXist.</p>
+            </publicationStmt>
+            <sourceDesc>
+                <p>Hybrid: consult project description and document history for details.</p>
+            </sourceDesc>
+        </fileDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <list>
+                <item xml:id="ed_vrp_bxr_dgc">
+                    <label type="reg">kana</label>
+                    <note>
+                        <p>Der &#x201A;Urbeh&#xE4;lter&#x2018; kana, bezeichnet den Ort, wo die Seele nach dem Tod
+                            zur&#xFC;ckkehren kann.</p>
+                    </note>
+                </item>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <item xml:id="ed_dwl_mfp_2gc">
+                    <label type="reg">pihta</label>
+                    <note>
+                        <p>Pihta, das mand&#xE4;ische
+                            Sakramentsbrot, hat seinen Ursprung in der Lichtwelt und symbolisiert
+                            die
+                            jenseitige Speise (Zur Etymologie von pihta vgl. Rudolph 1961, 113f.).
+                            Ohne
+                            seine rituelle Verzehrung sind kein Aufstieg und keine R&#xFC;ckkehr in das
+                            Lichtreich m&#xF6;glich.</p>
+                    </note>
+                </item>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <item xml:id="ed_khn_wfw_2gc">
+                    <label type="reg">Eisenmauer</label>
+                    <note>
+                        <p>Eine Anspielung
+                            auf die Eisenmauer &#x161;ur parzla findet man in den abschlie&#xDF;enden Versen
+                            des Gebets
+                            &#x201A;Gebunden sei das Meer&#x2018; (ML 22, 1, XV), ein Gebet mit deutlich
+                            magischen,
+                            antid&#xE4;monischen Z&#xFC;gen: &#x161;uba &#x161;uria dparzla hdirilia ldilia &#x201E;Sieben
+                            eiserne Mauern
+                            sind um mich gelegt.&#x201C;</p>
+                    </note>
+                </item>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <item xml:id="ed_vfz_l2s_ndc">
+                    <label type="reg">Mand&#xE4;ische Anthropologie</label>
+                    <note>
+                        <p>Wir haben hier mit den drei wichtigsten Begriffen der mand&#xE4;ischen
+                            Anthropologie <foreign xml:lang="myz">ruha</foreign> &#x201A;Geist&#x2018; (pl. <foreign xml:lang="myz">ruhia</foreign>, hier defektiv geschrieben <foreign xml:lang="myz">rhia</foreign>), <foreign xml:lang="myz">ni&#x161;imta</foreign>
+                            &#x201A;Seele&#x2018; (pl. <foreign xml:lang="myz">ni&#x161;mata</foreign>) und <foreign xml:lang="myz">pagra</foreign> &#x201A;K&#xF6;rper&#x2018;. Die mand&#xE4;ische
+                            Anthropologie beruht auf dem Dualismus zwischen K&#xF6;rper (<foreign xml:lang="myz">pagra</foreign>) und Seele (<foreign xml:lang="myz">
+                            ni&#x161;imta</foreign>). Hinzu tritt als drittes Element der &#x201A;Geist&#x2018; (<foreign xml:lang="myz">ruha</foreign>), der der Erl&#xF6;sung durch die Seele
+                            bedarf. <foreign xml:lang="myz">Ruha</foreign> ist der Sitz der Begierde
+                            und Wollust, und <foreign xml:lang="myz">ni&#x161;imta</foreign> &#x2013; &#x201A;Seele&#x2018;
+                            bezeichnet den menschlichen Teil, der konsubstanziell mit dem Stoff des
+                            Lichtreiches ist. Der menschliche K&#xF6;rper wird negativ bewertet, da er
+                            aus der Materie sowohl von dem Demiurgen als auch den Vertretern des
+                            dunklen Reiches erschaffen wurde. Alle mand&#xE4;ischen Rituale zielen
+                            letztendlich darauf, diesen Lichtteil in die Lichtwelt zur&#xFC;ckzuf&#xFC;hren.
+                            Zwiesp&#xE4;ltig ist das Verh&#xE4;ltnis zwischen <foreign xml:lang="myz">ruha</foreign>
+                            und <foreign xml:lang="myz">ni&#x161;imta</foreign>. Einerseits ist <foreign xml:lang="myz">ruha</foreign> verantwortlich f&#xFC;r alle Laster, die
+                            die Menschen plagen, andererseits bedarf der Geist der Vereinigung mit
+                            der Seele und der Zeremonien, um gel&#xE4;utert zu werden und ins Lichtreich
+                            zu gelangen. <foreign xml:lang="myz">Ruha</foreign> erscheint in den
+                            mand&#xE4;ischen Texten auch als <foreign xml:lang="myz">ruha bi&#x161;ta</foreign>
+                            &#x2013; &#x201A;der b&#xF6;se Geist&#x2018;.</p>
+                    </note>
+                </item>
+                
+                <item xml:id="ed_rjq_mjv_t5b">
+                    <label type="reg">B-&#x161;umaihun d-hiia rbia </label>
+                    <note>
+                        <p>&#x201E;Im Namen des Gro&#xDF;en Lebens&#x201C; dient als Eingangsformel jeder Gattung
+                            mand&#xE4;ischer Texte bzw. jedes bedeutenden Abschnittes eines Werkes. Diese
+                            Formel leitet ebenfalls kleinere Einheiten, wie Ritualsequenzen, Gebete
+                            usw., ein.<note place="foot">Vgl. Rudolph 1961, 231, Anm. 10, mit
+                            Hinweisen auf die &#xE4;ltere Literatur.</note></p>
+                    </note>
+                </item>
+                <item xml:id="ed_o4q_ggr_dgc">
+                    <label type="reg">hiia rbia</label>
+                    <note>
+                        <p>Das gro&#xDF;e Leben (hiia rbia) ist nach der Auffassung der Mand&#xE4;er die
+                            h&#xF6;chste Wesenheit des Lichtreich und die Quelle der daraus entstandenen
+                            Emanationen: das erste, zweite bzw. dritte Leben.</p>
+                    </note>
+                </item>
+                <item xml:id="ed_nmj_1rc_55b">
+                    <label type="reg">Dmuta</label>
+                    <note>
+                        <p>&#x201E;Abbild&#x201C;. Die Grundvorstellung der mand&#xE4;ischen Religion besteht in einem
+                            detaillierten Parallelismus zwischen den kultischen Handlungen, die in
+                            der Lichtwelt ausgef&#xFC;hrt werden, und solchen, die von den Mand&#xE4;ern auf
+                            der Erde nachgeahmt werden. Zur Bezeichnung der Entsprechungen in der
+                            Lichtwelt gibt es den Terminus technicus dmuta &#x201E;Abbild&#x201C;. Dieser
+                            Parallelismus betrifft auch die mand&#xE4;ischen Kultgegenst&#xE4;nde.</p>
+                    </note>
+                </item>
+                
+                
+                <item xml:id="ed_a2b_w3v_t5b">
+                    <label type="reg" xml:lang="myz">m&#x161;aba marai</label>
+                    <label type="alt" xml:lang="myz">marai m&#x161;aba</label>
+                    <note>
+                        <p>"m&#x161;aba marai" oder "marai m&#x161;aba" ist die formelhafte Einleitung
+                            mand&#xE4;ischer Texte. Sie wird meist als eine Art Titel zentriert und mit
+                            einem gewissen Abstand dem eigentlichen Text vorangestellt.<note place="foot">Vgl. dazu Burtea 2005, 155.</note></p>
+                    </note>
+                </item>
+                
+                <item xml:id="ed_hsv_xqr_3dc">
+                    <label type="reg" xml:lang="myz">zidqa</label>
+                    <note>
+                        <p>Almosen (<foreign xml:lang="myz">zidqa</foreign>) bekannt auch als (<foreign xml:lang="myz">zidqa brika</foreign> &#x2013; &#x201A;gesegnetes Almosen&#x2018; ist eine
+                            Art rituelles Totenmahl, das in der Regel am Begr&#xE4;bnistag, aber auch bei
+                            unterschiedlichen Anl&#xE4;ssen, wie Tempel- und Ganzibraweihe oder Hochzeit,
+                            gefeiert wird.</p>
+                    </note>
+                </item>
+                
+                <item xml:id="ed_wds_h4h_55b">
+                    <label type="reg">Tibil</label>
+                    <note>
+                        <p>Tibil ist die irdische Welt, deren Entstehung als &#x201E;Verdichtung&#x201C; (msuta)
+                            beschrieben wird.<note place="foot">Ausf&#xFC;hrlich dazu siehe Rudolph 1965,
+                            139ff.</note></p>
+                    </note>
+                </item>
+            </list>
+        </body>
+    </text>
+</TEI>

@@ -426,6 +426,10 @@ sources:
       genres: genre           # 755 docs, 109 labels — the works list's Genre column verbatim
       #                         (நீதிநெறி – பதினெண்கீழ்க்கணக்கு …); the kind fold over it is
       #                         a separate kind_map ruling
+      titles: work            # the works list's title(s) of the e-text, verbatim (array: a file
+      #                         holding two works carries both — பரிபாடல் and its திரட்டு); a
+      #                         commentary edition's title names the commentary, so the bare
+      #                         text and its commentated editions never share a work value
   shabados:                   # 127 banis
     fields:
       authors: author         # 44 values (the Gurus, Bhagats; "Shiromani Gurdwara Parbandhak

@@ -97,6 +97,9 @@ class LectRulesTest < Minitest::Test
         refute_empty(rule.match_values || rule.match_prefix)
         refute_empty rule.variety
         refute_empty rule.onto
+      when "dates"
+        refute_nil rule.target
+        assert_equal 2, rule.years.size
       else
         refute_empty rule.map
       end
@@ -374,7 +377,135 @@ class LectRulesTest < Minitest::Test
     catalog&.disconnect
   end
 
+  # -- the dates kind: a document's own date places it on a node ---------------
+
+  # A dates rule reads the document's own upstream date (the same closed
+  # hull date-band inference reads: no silver estimate, no edition-class
+  # print year) and stages every document whose interval sits inside the
+  # rule's years onto the target. Open, undated and straddling documents
+  # stay bare; other codes and other sources never census.
+  def test_a_dates_rule_stages_documents_dated_inside_its_years
+    with_dated_setup do |catalog|
+      rules = Nabu::LectRules.new(rules: [dates_rule])
+      census = rules.census(dates_rule, catalog: catalog)
+      assert_equal({ ["dated 1100–1700", "axm"] => 3 }, census.matched)
+      assert_equal({ "dated outside 1100–1700" => 2, "open interval" => 1 }, census.unmatched)
+
+      journal = Nabu::Store::LectJournal.connect("sqlite::memory:")
+      Nabu::Store::LectJournal.migrate!(journal)
+      outcome = rules.apply!(dates_rule, catalog: catalog, journal: journal)
+      assert_equal 3, outcome.assigned
+      rows = journal[:lect_assignments].order(:urn).all
+      assert_equal(%w[urn:t:calfa:1215 urn:t:calfa:1450 urn:t:calfa:1650], rows.map { |row| row[:urn] })
+      row = rows.first
+      assert_equal %w[xcl axm rule:calfa-test-middle], row.values_at(:code, :lect_id, :basis)
+      assert_equal "dated 1215..1215", row[:note], "the note transcribes the document's own date"
+      assert_equal "dated 1450..1460", rows[1][:note]
+
+      rerun = rules.apply!(dates_rule, catalog: catalog, journal: journal)
+      assert_equal 3, rerun.assigned, "a re-run supersedes its own basis — idempotent"
+      assert_equal 3, journal[:lect_assignments].count
+      journal.disconnect
+    end
+  end
+
+  def test_a_dates_rule_must_sit_inside_its_targets_registry_band
+    assert_equal [1100, 1700], registry.lect("axm").band, "the registry's Middle Armenian band"
+    Nabu::LectRules.new(rules: [dates_rule]).validate!(registry)
+    wide = dates_rule.with(years: [1000, 1700])
+    error = assert_raises(Nabu::Error) { Nabu::LectRules.new(rules: [wide]).validate!(registry) }
+    assert_match(/calfa-test-middle/, error.message)
+    assert_match(/band/, error.message)
+  end
+
+  # The shipped Armenian rule: Calfa's inscriptions file under Classical
+  # Armenian; the notices dated inside Middle Armenian's band stage onto it.
+  def test_the_calfa_rule_stages_dated_notices_onto_middle_armenian_by_its_band
+    rule = akk_rules.find("calfa-middle-armenian") || flunk("the shipped rules file must carry calfa-middle-armenian")
+    assert_equal "dates", rule.kind
+    assert_equal %w[calfa-inscriptions], rule.sources
+    assert_equal "xcl", rule.code
+    assert_equal "axm", rule.target
+    assert_equal registry.lect("axm").band, rule.years, "the window is the registry's band"
+  end
+
+  # The Caṅkam works staged work by work onto Old Tamil: TAMILEX's own work
+  # facet (romanized, so the stage keeps the ~latn surface) and Project
+  # Madurai's works-list titles (Tamil script). The anthologies and the
+  # Pattuppāṭṭu are certain; the late anthologies, the Kuṟaḷ and the
+  # Tolkāppiyam ride approximation. Works whose period is contested or
+  # past the band — the twin epics, the Tirumurukāṟṟuppaṭai, the
+  # Peruṅkatai, the devotional canons, the medieval grammars — and the
+  # commentary-borne Collatikāram are never mapped.
+  TAMIL_RULES = {
+    "tamilex-cankam-old-tamil" => ["tamilex", "tam-Latn", "ta:old~latn", "certain"],
+    "tamilex-classics-old-tamil" => ["tamilex", "tam-Latn", "ta:old~latn", "approximation"],
+    "madurai-cankam-old-tamil" => ["madurai", "tam", "ta:old", "certain"],
+    "madurai-classics-old-tamil" => ["madurai", "tam", "ta:old", "approximation"]
+  }.freeze
+  TAMIL_NEVER = /Cilap|Maṇimēkalai|Tirumurukāṟṟuppaṭai|Peruṅkatai|Collatikāram|Naṉṉ|Tiruvāymoḻi|
+                 சிலப்பதிகாரம்|மணிமேகலை|திருமுருகாற்றுப்படை|உரை/x
+
+  def test_the_tamil_rules_stage_the_settled_works_onto_old_tamil
+    TAMIL_RULES.each do |id, (source, code, target, tier)|
+      rule = akk_rules.find(id) || flunk("the shipped rules file must carry #{id}")
+      assert_equal [[source], code, "work", tier], [rule.sources, rule.code, rule.facet, rule.tier], id
+      assert_equal [target], rule.map.values.uniq, "#{id} stages onto #{target} only"
+      rule.map.each_key { |work| refute_match TAMIL_NEVER, work, "#{id} must not stage #{work}" }
+    end
+    cankam = akk_rules.find("tamilex-cankam-old-tamil").map.keys
+    %w[Kuṟuntokai Naṟṟiṇai Akanāṉūṟu Puṟanāṉūṟu Aiṅkuṟunūṟu Patiṟṟuppattu].each { |work| assert_includes cankam, work }
+    classics = akk_rules.find("tamilex-classics-old-tamil").map.keys
+    ["Tirukkuṟaḷ", "Tolkāppiyam Eḻuttatikāram", "Kalittokai", "Paripāṭal"].each do |work|
+      assert_includes classics, work
+    end
+    assert_includes akk_rules.find("madurai-cankam-old-tamil").map.keys, "புறநானூறு"
+    assert_includes akk_rules.find("madurai-classics-old-tamil").map.keys, "திருக்குறள்"
+  end
+
   private
+
+  def dates_rule
+    Nabu::LectRules::Rule.new(id: "calfa-test-middle", sources: ["calfa-inscriptions"], code: "xcl",
+                              facet: nil, kind: "dates", target: "axm", years: [1100, 1700],
+                              tier: "approximation")
+  end
+
+  # calfa-inscriptions xcl notices: three inside 1100–1700 (a year, a
+  # decade, a 17th-c. year), two outside (950; one straddling 1700), one
+  # open, one undated; an edition-class print year and a silver estimate
+  # inside the window never count; a rus line and an off-source xcl doc
+  # never census.
+  def with_dated_setup
+    catalog = Nabu::Store.connect("sqlite::memory:")
+    Nabu::Store.migrate!(catalog)
+    calfa = catalog[:sources].insert(slug: "calfa-inscriptions", name: "Calfa", adapter_class: "X",
+                                     license_class: "attribution")
+    other = catalog[:sources].insert(slug: "other", name: "Other", adapter_class: "X", license_class: "open")
+    seed = lambda do |source_id, stem, language, axes|
+      doc = catalog[:documents].insert(source_id: source_id, urn: "urn:t:#{stem}", language: language,
+                                       content_sha256: "x")
+      axes.each do |not_before, not_after, extra|
+        catalog[:document_axes].insert({ document_id: doc, not_before: not_before, not_after: not_after,
+                                         axis_source: "test" }.merge(extra || {}))
+      end
+    end
+    seed.call(calfa, "calfa:1215", "xcl", [[1215, 1215]])
+    seed.call(calfa, "calfa:1450", "xcl", [[1450, 1460]])
+    seed.call(calfa, "calfa:1650", "xcl", [[1650, 1650]])
+    seed.call(calfa, "calfa:950", "xcl", [[950, 950]])
+    seed.call(calfa, "calfa:straddle", "xcl", [[1690, 1720]])
+    seed.call(calfa, "calfa:open", "xcl", [[1300, nil]])
+    seed.call(calfa, "calfa:undated", "xcl", [])
+    seed.call(calfa, "calfa:print", "xcl", [[1300, 1300, { date_class: "edition" }]])
+    seed.call(calfa, "calfa:silver", "xcl",
+              [[1300, 1300, { axis_source: Nabu::Store::SilverDates::AXIS_SOURCE }]])
+    seed.call(calfa, "calfa:rus", "rus", [[1300, 1300]])
+    seed.call(other, "other:1300", "xcl", [[1300, 1300]])
+    yield catalog
+  ensure
+    catalog&.disconnect
+  end
 
   # ppchy docs carrying the facet_map's dialect projection, each with the
   # date-band stage row the inference would mint.

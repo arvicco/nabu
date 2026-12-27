@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:telota="http://www.telota.de" telota:doctype="register">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Ortsregister</title>
+            </titleStmt>
+            <publicationStmt>
+                <p>Geh&#xF6;rt zur ediarum-App f&#xFC;r eXist.</p>
+            </publicationStmt>
+            <sourceDesc>
+                <p>Hybrid: consult project description and document history for details.</p>
+            </sourceDesc>
+        </fileDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <listPlace>
+                <place xml:id="ed_mnv_nr1_2gc">
+                    <placeName type="reg">Babel</placeName>
+                    <note>Babel (babil), i.e. Babylon, wird relativ h&#xE4;ufig in der mand&#xE4;ischen
+                        Literatur erw&#xE4;hnt, allein im Ginza kommt es elf Mal vor und ist fester
+                        Bestandteil mand&#xE4;ischer Geographievorstellungen (Siehe Furlani 1954).</note>
+                </place>
+                
+                
+                
+                <place xml:id="ed_vqh_hfw_2gc">
+                    <placeName type="reg">Hi&#x1E6D;pun </placeName>
+                    <note>Der Fluss Hi&#x1E6D;pun hi&#x1E6D;pun zaba ist ein Fluss
+                        der Unterwelt. Hi&#x1E6D;pun bedeutet w&#xF6;rtlich &#x201A;sie (das Wasser mia ist ein pl.
+                        tantum) rei&#xDF;en mich weg&#x2018;.</note>
+                </place>
+                
+                
+                
+            </listPlace>
+        </body>
+    </text>
+</TEI>

@@ -59,7 +59,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 35 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 36 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
 |---|---|---|---|---|
@@ -79,6 +79,7 @@ A source wears every desk it serves — these 35 answer this desk. Holdings are 
 | `elephantine` | Elephantine — the Berlin ERC papyri and ostraca database | papyri & ostraca | attribution | 15,539 docs / 69,350 passages |
 | `etcbc-targum` | ETCBC Targum Corpus | texts | nc | 47 docs / 26,077 passages |
 | `extrabiblical` | ETCBC extrabiblical | texts | nc | 13 docs / 1,800 passages |
+| `ginza` | Ginzā Rabbā | texts | attribution | 2 docs / 5,989 passages |
 | `hebrew-lexicon` | OSHB Hebrew Lexicon | dictionary | attribution | 21,144 entries |
 | `hexapla` | Göttingen Hexapla Database | texts | nc | 19 docs / 16,302 passages |
 | `iip` | Inscriptions of Israel/Palestine | inscriptions | nc | 5,499 docs / 17,823 passages |

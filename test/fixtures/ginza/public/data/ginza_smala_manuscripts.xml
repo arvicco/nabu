@@ -1,0 +1,2287 @@
+<?xml version="1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:telota="http://www.telota.de" telota:doctype="ginza document" xml:id="G0271725" type="ginza">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Linker Ginza - Edition</title>
+            </titleStmt>
+            <publicationStmt>
+                <publisher>
+                    <ref target="http://www.bbaw.de">Berlin-Brandenburgische Akademie der
+                        Wissenschaften</ref>
+                </publisher>
+                <pubPlace ref="http://www.geonames.org/2950159">Berlin</pubPlace>
+            </publicationStmt>
+            <sourceDesc>
+                <msDesc rend="manuscript">
+                    <msIdentifier>
+                        <institution>Biblioth&#xE8;que nationale de France</institution>
+                        <collection/>
+                        <idno>Code Sab&#xE9;en 1</idno>
+                    </msIdentifier>
+                </msDesc>
+                <listWit n="textWitnesses">
+                    <witness xml:id="v_sew_7kq_m5b">
+                        <title>Biblioth&#xE8;que nationale de France, Code Sab&#xE9;en 1</title>
+                        <idno type="siglum">A</idno>
+                    </witness>
+                    <witness xml:id="v_vr1_zrv_m5b">
+                        <title>Biblioth&#xE8;que nationale de France, Code Sab&#xE9;en 2</title>
+                        <idno type="siglum">B</idno>
+                    </witness>
+                    <witness xml:id="v_pvn_5rv_m5b">
+                        <title>Biblioth&#xE8;que nationale de France, Code Sab&#xE9;en 3</title>
+                        <idno type="siglum">C</idno>
+                    </witness>
+                    <witness xml:id="v_zb2_vrv_m5b">
+                        <title>Biblioth&#xE8;que nationale de France, Code Sab&#xE9;en 4</title>
+                        <idno type="siglum">D</idno>
+                    </witness>
+                    <witness xml:id="v_v11_r4x_p5b">
+                        <title>Bodleian Library Oxford, Hunt. 6</title>
+                        <idno type="siglum">E</idno>
+                    </witness>
+                    <witness xml:id="v_acz_v4x_p5b">
+                        <title>British Library, Add. 23,600</title>
+                        <idno type="siglum">F</idno>
+                    </witness>
+                    <witness xml:id="v_qyn_vrv_m5b">
+                        <title>British Library, Add. 23,599</title>
+                        <idno type="siglum">G</idno>
+                    </witness>
+                    <witness xml:id="v_uhy_z4x_p5b">
+                        <title>Leiden, Acad. lugd. nat. bibl., Ms 125 (3038)</title>
+                        <idno type="siglum">H</idno>
+                    </witness>
+                    <witness xml:id="v_dvk_dpx_p5b">
+                        <title>British Library, Add. 23,601</title>
+                        <idno type="siglum">I</idno>
+                    </witness>
+                    <witness xml:id="v_tpp_wrv_m5b">
+                        <title>Bodleian Library Oxford, DC 22</title>
+                        <idno type="siglum">J</idno>
+                    </witness>
+                    <witness xml:id="v_pl3_xrv_m5b">
+                        <title>Nijmegen (Niederlande), Privatsammlung von Rbai Rafid, 5L</title>
+                        <idno type="siglum">K</idno>
+                    </witness>
+                    <witness xml:id="v_bcm_yrv_m5b">
+                        <title>Nijmegen (Niederlande), Privatsammlung
+                            von Rbai Rafid, 5I</title>
+                        <idno type="siglum">L</idno>
+                    </witness>
+                    <witness xml:id="v_oys_xrv_m5b">
+                        <title>Ginzaedition, hg. v. Mubaraki u.a.,
+                            Sydney, Australien 1998</title>
+                        <idno type="siglum">S</idno>
+                    </witness>
+                </listWit>
+            </sourceDesc>
+        </fileDesc>
+        <encodingDesc>
+            <charDecl>
+                <glyph xml:id="u085e">
+                    <mapping type="Unicode">&#x85E;</mapping>
+                </glyph>
+            </charDecl>
+        </encodingDesc>
+        <profileDesc>
+            <creation> </creation>
+        </profileDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <div type="book" n="1">
+                <p><pb n="1"/><lb/><app type="variants">
+                        <lem>
+                            <rs type="term" key="ed_a2b_w3v_t5b">m&#x161;aba <app type="variants">
+                                    <lem>marai</lem>
+                                    <rdg cause="transposition" wit="#v_v11_r4x_p5b">mara</rdg>
+                                </app>
+                            </rs>
+                        </lem>
+                        <rdg cause="omission" wit="#v_zb2_vrv_m5b #v_qyn_vrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b"/>
+                    </app><lb/><app type="variants">
+                        <lem>bliba &#x161;alma</lem>
+                        <rdg cause="omission" wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b"/>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_bcm_yrv_m5b">dakia</rdg>
+                    </app><lb/>
+                    <app type="variants">
+                        <lem><rs type="term" key="ed_rjq_mjv_t5b">b&#x161;umaihun d&#x331;hiia <app type="variants">
+                                    <lem>rbia</lem>
+                                    <rdg cause="addition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b">rbia
+                    qadmaiia</rdg>
+                                </app></rs>
+                            <app type="variants">
+                                <lem>nukraiia</lem>
+                                <rdg cause="addition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b">nukraiia
+                    mn almia d&#x331;nhura </rdg>
+                            </app> iatiria <app type="variants">
+                                <lem>d&#x331;elauia</lem>
+                                <rdg cause="transposition" wit="#v_pvn_5rv_m5b">d&#x331;elauai </rdg>
+                            </app><app type="variants">
+                                <lem>kulhun</lem>
+                                <rdg cause="transposition" wit="#v_bcm_yrv_m5b">ukulhun </rdg>
+                            </app>
+                        </lem>
+                        <rdg cause="omission" wit="#v_oys_xrv_m5b"/>
+                    </app><lb/><app type="variants">
+                        <lem>eubadia</lem>
+                        <rdg cause="addition" wit="#v_qyn_vrv_m5b">eubadia asuta uzakuta u&#x161;abiq
+                    ha&#x1E6D;aiia nihuilh&#x331; ldilh&#x331; el iasmin pt simat ulab adam iuhana br simat &#x229A;
+                            ulem simat pt iasmin &#x229A; ulzauai sam br haua mamania &#x229A; ul&#x161;itlh&#x331; simat
+                            uadam umhatam zihrun bnia iasmin &#x229A; ulahh&#x331; adam zihrun br simat &#x229A; </rdg>
+                        <rdg cause="addition" wit="#v_tpp_wrv_m5b">eubadia asuta uzakuta u&#x161;abiq
+                    ha&#x1E6D;aiia nihuilh&#x331; ldilh&#x331; anhar pt &#x161;arat simat </rdg>
+                        <rdg cause="addition" wit="#v_bcm_yrv_m5b">eubadia asuta uzakuta u&#x161;abiq
+                    ha&#x1E6D;aiia nihuilh&#x331; lbibia mudalal pt haua simat</rdg>
+                        <rdg cause="addition" wit="#v_pl3_xrv_m5b">eubadia asuta uzakuta u&#x161;abiq
+                    ha&#x1E6D;aiia nihuilh&#x331; ldilh&#x331; haua pt haua mamania </rdg>
+                        <rdg cause="omission" wit="#v_oys_xrv_m5b"/>
+                        <rdg cause="addition" wit="#v_dvk_dpx_p5b">eubadia asuta uzakuta u&#x161;abiq
+                    ha&#x1E6D;aiia nihuilia ldilia adam br haua &#x229A; ulab adam br haua &#x229A; ulem haua pt
+                            haua &#x229A; ulzauai haua pt haua </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ninhar</lem>
+                        <rdg cause="omission" wit="#v_tpp_wrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>lbu&#x161;ak</lem>
+                        <rdg cause="transposition" wit="#v_sew_7kq_m5b">lbu&#x161;a </rdg>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">lbu&#x161;ik </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>utitiaqar</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b">umitiakar </rdg>
+                    </app>
+                    <rs type="term" key="ed_nmj_1rc_55b">
+                        <app type="variants">
+                            <lem>dmutak</lem>
+                            <rdg cause="transposition" wit="#v_sew_7kq_m5b">dmuta </rdg>
+                            <rdg cause="transposition" wit="#v_pl3_xrv_m5b">dmutik</rdg>
+                        </app>
+                    </rs>
+                    <app type="variants">
+                        <lem>luath&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    luat</rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>d&#x331;hahu</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    hahu</rdg>
+                    </app>
+                    <lb/>abuk <persName key="ed_urg_mqr_3dc">mara
+                    d&#x331;rabuta</persName>
+                    <g ref="#u085e">&#x85E;</g>
+                    <app type="variants">
+                        <lem>man</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b">mn</rdg>
+                    </app>
+                    hinun <app type="variants">
+                        <lem>&#x1E6D;uria</lem>
+                        <rdg cause="addition" wit="#v_qyn_vrv_m5b">&#x1E6D;uria dakia </rdg>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">&#x1E6D;uria
+                    dakiia </rdg>
+                    </app> d&#x331;lanaidia <lb/>umrumia mia <app type="variants">
+                        <lem>d&#x331;lani&#x161;tanun</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">
+                    &#x1E0F;lami&#x161;tania</rdg>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">&#x1E0F;lani&#x161;tania</rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>d&#x331;larat <app type="variants">
+                                <lem>ulaetraurat</lem>
+                                <rdg cause="transposition" wit="#v_qyn_vrv_m5b">ulatraurat</rdg>
+                                <rdg cause="transposition" wit="#v_dvk_dpx_p5b">ulatraurat </rdg>
+                            </app>
+                        </lem>
+                        <rdg cause="omission" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b"/>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>ularatalhun</lem>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">laratalun</rdg>
+                        <rdg cause="omission" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>qumtaihun</lem>
+                        <rdg cause="omission" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>bgu</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b">&#x1E0F;abgu</rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>lbu&#x161;aihun</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b">albu&#x161;aihun</rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>hinun</lem>
+                        <rdg cause="addition" wit="#v_sew_7kq_m5b #v_v11_r4x_p5b">man hinun</rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">&#x1E0F;hinun </rdg>
+                    </app><lb/><rs type="term" key="ed_o4q_ggr_dgc"><app type="variants">
+                            <lem>hiia</lem>
+                        <rdg cause="addition" wit="#v_v11_r4x_p5b">hiia rbia &#x1E6D;uria d&#x331;lanaidia
+                                umrumia mia d&#x331;lani&#x161;tanun d&#x331;larat ulaetraurat ularatalhun qumtaihun
+                                bgu lbu&#x161;aihun hinun </rdg>
+                        </app> rbia</rs>
+                    <app type="variants">
+                        <lem>&#x1E6D;uria</lem>
+                        <rdg cause="addition" wit="#v_qyn_vrv_m5b #v_tpp_wrv_m5b">&#x1E6D;uria dakia</rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">&#x1E6D;uria
+                    dakiia</rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>d&#x331;lanaidia</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">d&#x331;lanidia </rdg>
+                    </app>
+                    <rs type="term" key="ed_vfz_l2s_ndc"><app type="variants">
+                        <lem>umrumia</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">umumia</rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">umruma </rdg>
+                        </app> mia</rs>
+                    <app type="variants">
+                        <lem>d&#x331;lani&#x161;tanun</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">
+                    &#x1E0F;lami&#x161;tania</rdg>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">&#x1E0F;lami&#x161;tane</rdg>
+                    </app>
+                    <lb/>
+                    d&#x331;larat <app type="variants">
+                        <lem>ulaetraurat</lem>
+                        <rdg wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b">ulatraurat</rdg>
+                        <rdg wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b">ulaetraurbat</rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ularatalhun</lem>
+                        <rdg wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">ularatalun</rdg>
+                    </app>
+                    qumtaihun <app type="variants">
+                        <lem>bgu</lem>
+                        <rdg wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b">abgu</rdg>
+                    </app>
+                    <lb/>
+                    lbu&#x161;aihun <app type="variants">
+                        <lem>hinun</lem>
+                        <rdg wit="#v_vr1_zrv_m5b">man hiia</rdg>
+                        <rdg wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">man
+                    hinun</rdg>
+                    </app> ahan <app type="variants">
+                        <lem>d&#x331;npi&#x161;</lem>
+                        <rdg wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b">&#x1E0F;anpei&#x161;ia</rdg>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">bnpi&#x161; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>diruia</lem>
+                        <rdg wit="#v_vr1_zrv_m5b">daruia</rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>lagra</lem>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">&#x1E0F;agra </rdg>
+                    </app>
+                    <lb/>
+                    <app type="variants">
+                        <lem>
+                            <rs type="term" key="ed_hsv_xqr_3dc">uzidqa</rs>
+                        </lem>
+                        <rdg wit="#v_qyn_vrv_m5b">uzidqia</rdg>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">uel zidqa</rdg>
+                    </app>
+                    uairuia <app type="variants">
+                        <lem>lbuna</lem>
+                        <rdg wit="#v_tpp_wrv_m5b">lbna</rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>uasgubh&#x331;</lem>
+                        <rdg wit="#v_vr1_zrv_m5b">uasgbh&#x331;</rdg>
+                        <rdg wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b">asgubia</rdg>
+                    </app>
+                    barqa <rs type="term" key="ed_wds_h4h_55b">d&#x331;tibil </rs><lb/>
+                    <app type="variants">
+                        <lem>d&#x331;nap&#x161;a</lem>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">&#x1E0F;nap&#x161;ih&#x331; </rdg>
+                        <rdg wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b #v_bcm_yrv_m5b">
+                    &#x1E0F;nap&#x161;ia</rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>tiqlath&#x331;</lem>
+                        <rdg wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b">
+                    taqlath&#x331;</rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">tiqlatia</rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">tiqlata </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ukulh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">kulh&#x331; </rdg>
+                    </app>
+                    husrana <app type="variants">
+                        <lem>ularat</lem>
+                        <rdg wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">larat</rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ulaetraurat</lem>
+                        <rdg wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_dvk_dpx_p5b">
+                    ulatraurat</rdg>
+                        <rdg wit="#v_pl3_xrv_m5b">ulaetraurabat</rdg>
+                    </app>
+                    <lb/>
+                    <app type="variants">
+                        <lem>ularatalhun</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">ularatalun </rdg>
+                    </app>
+                    qumtaihun bgu <app type="variants">
+                        <lem>lbu&#x161;aihun</lem>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">albu&#x161;aihun </rdg>
+                    </app>
+                    mn qudam <lb/>
+                    <app type="variants">
+                        <lem>tibibia</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    tababia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>birqia</lem>
+                        <rdg cause="omission" wit="#v_zb2_vrv_m5b"/>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b">
+                    ubirqia </rdg>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">ubirqh&#x331; </rdg>
+                    </app>
+                    uanania <app type="variants">
+                        <lem>ulazha</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">lazha </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ulaetazha</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b">ulataziha </rdg>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b">ulatazha </rdg>
+                    </app>
+                    mn <lb/>qudam bi&#x161;ia umargizania <app type="variants">
+                        <lem>d&#x331;tibil</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">tibil</rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>hinun</lem>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">d&#x331;hinun </rdg>
+                    </app>
+                    ahan <lb/>
+                    <persName key="ed_rp3_5ks_hdc">hibil u&#x161;itil</persName>
+                    <persName key="ed_chm_lls_hdc">uanu&#x161;</persName>
+                    <app type="variants">
+                        <lem>na&#x1E63;uraiia</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">&#x1E0F;na&#x1E63;uraiia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>&#x161;almania</lem>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    u&#x161;almania </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ubhiria</lem>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">&#x1E0F;bhiria </rdg>
+                    </app>
+                    <lb/>
+                    zidqa <app type="variants">
+                        <lem>d&#x331;npi&#x161;</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">&#x1E0F;enpi&#x161; </rdg>
+                        <rdg cause="omission" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>eni&#x161;iuia</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b">
+                    &#x1E0F;laeni&#x161;iuia </rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">&#x1E0F;laeni&#x161;uia </rdg>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">ulaeni&#x161;iuia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>lagra</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">lgabra </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>uzidqa</lem>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">uzidqia </rdg>
+                    </app>
+                    uairuia lbuna <lb/>
+                    <app type="variants">
+                        <lem>uasgubh&#x331;</lem>
+                        <rdg cause="omission" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b"/>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">usgubh&#x331; </rdg>
+                    </app>
+                    barqa <app type="variants">
+                        <lem>tibil</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_zb2_vrv_m5b #v_dvk_dpx_p5b #v_oys_xrv_m5b">&#x1E0F;tibil
+                        </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>d&#x331;nap&#x161;a</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">&#x1E0F;nap&#x161;ih&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    &#x1E0F;nap&#x161;ia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>tiqlath&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">tiqilath&#x331; </rdg>
+                    </app>
+                    ukulh&#x331; <app type="variants">
+                        <lem>husrana</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">husrania </rdg>
+                    </app>
+                    <lb/>
+                    ularat <app type="variants">
+                        <lem>ulaetraurat</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b">ulatraurat </rdg>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">uletraurat </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ularatalhun</lem>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">ularatalun </rdg>
+                    </app>
+                    qumtaihun bgu <lb/> lbu&#x161;aihun <app type="variants">
+                        <lem>mn</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">&#x1E0F;mn </rdg>
+                    </app>
+                    qudam <app type="variants">
+                        <lem>tibibia</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    tababia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>birqia</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b">ubirqia </rdg>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">bidqia </rdg>
+                    </app>
+                    uanania ulazha <lb/> ulaetazha mn qudam bi&#x161;ia umargizania d&#x331;tibil ha&#x161; <lb/>
+                    hiia upra&#x161; hiia <app type="variants">
+                        <lem>uetib hiia</lem>
+                        <rdg cause="addition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b">uetib hiia
+                            rbia</rdg>
+                    </app> bziua rba dilhun <lb/> d&#x331;nap&#x161;aihun
+                    uamria <app type="variants">
+                        <lem>qum</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">d&#x331;qum </rdg>
+                    </app>
+                    niqnas qnasa d&#x331;muta <lb/> balma <app type="variants">
+                        <lem>hahu</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b">d&#x331;hahu </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>d&#x331;bi&#x161;ia</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">bi&#x161;ia </rdg>
+                    </app>
+                    ubdaura hahu <app type="variants">
+                        <lem>d&#x331;nap&#x161;a</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">&#x1E0F;nap&#x161;ih&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b #v_oys_xrv_m5b">&#x1E0F;nap&#x161;ia </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">nap&#x161;ihun </rdg>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b #v_bcm_yrv_m5b">nap&#x161;ia </rdg>
+                    </app>
+                    <lb/>
+                    <app type="variants">
+                        <lem>tiqlata</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">tiqlath&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">taqlata </rdg>
+                    </app>
+                    ukulh&#x331; husrana amin&#x1E6D;ul <app type="variants">
+                        <lem>adam</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_v11_r4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    d&#x331;adam </rdg>
+                    </app> br alpa <app type="variants">
+                        <lem>d&#x331;&#x161;nia</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">d&#x331;&#x161;neia </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">&#x161;nia </rdg>
+                    </app>
+                    <lb/>
+                    hauia <app type="variants">
+                        <lem>d&#x331;qrulh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b">d&#x331;eqrulh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b">qrulia </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">qurulh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">qrulh&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>unapqunh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b">unapqh&#x331; </rdg>
+                    </app>
+                    mn pagrh&#x331; <app type="variants">
+                        <lem><app type="variants">
+                                <lem>adla</lem>
+                                <rdg cause="transposition" wit="#v_bcm_yrv_m5b">dla </rdg>
+                                <rdg cause="transposition" wit="#v_oys_xrv_m5b">udla</rdg>
+                            </app>
+                    niqu&#x161;</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b">
+                    udlaniqu&#x161; </rdg>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">adla naqu&#x161;</rdg>
+                    </app><app type="variants">
+                        <lem>adla</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b">
+                    udla(-)</rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b #v_oys_xrv_m5b">udla</rdg>
+                    </app></p>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+
+                
+                
+                
+                
+                
+                
+
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <p><pb n="34"/><lb/>bhirba <app type="variants">
+                        <lem>nura</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    unura </rdg>
+                    </app> ue&#x161;ata <app type="variants">
+                        <lem>alma</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">d&#x331;alma </rdg>
+                    </app>
+                    liuma ium dina ualma l&#x161;ita <lb/>&#x161;aiia <app type="variants">
+                        <lem>purqana</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    d&#x331;purqana </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>uadith&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_acz_v4x_p5b">
+                    uadaith&#x331; </rdg>
+                    </app> lhanath&#x331; ma&#x1E6D;arta <app type="variants">
+                        <lem>uamarna</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_acz_v4x_p5b">uamirna </rdg>
+                    </app>
+                    tum <lb/><app type="variants">
+                        <lem>hauqa</lem>
+                        <rdg cause="addition" wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">hauqa
+                    udahalta </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>uzauihta</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    uziuihta </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>urtitia</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b">uertitia
+                        </rdg>
+                    </app> qudamai
+                    laiit uazlit <app type="variants">
+                        <lem>upigit</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b">upagit </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>bma&#x1E6D;arta</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">ma&#x1E6D;arta </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>hurintin</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    hurintia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>d&#x331;kbi&#x161;bh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b">d&#x331;kba&#x161;bh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_oys_xrv_m5b">d&#x331;kba&#x161;ibh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b">
+                    d&#x331;kbi&#x161;ibh&#x331; </rdg>
+                    </app> mana <app type="variants">
+                        <lem>sada</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    d&#x331;sada </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>hla&#x1E63;a</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    d&#x331;hla&#x1E63;a </rdg>
+                    </app><lb/>um&#x1E63;ara <app type="variants">
+                        <lem>upkara</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">upkira </rdg>
+                    </app>
+                    ungada <app type="variants">
+                        <lem>udin</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b">udina </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>d&#x331;ladin</lem>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">d&#x331;ladan </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>dainilin</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b">dainilia </rdg>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">dainilun </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b">dainilin </rdg>
+                    </app>
+                    lni&#x161;mata <lb/>d&#x331;ana&#x161;ia bi&#x161;ia <app type="variants">
+                        <lem>b&#x161;au&#x1E6D;ia</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_oys_xrv_m5b">
+                    b&#x161;au&#x1E6D;a </rdg>
+                    </app> d&#x331;nura <app type="variants">
+                        <lem>mnangrilun</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b">minangrilun </rdg>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">
+                    mnangirilun </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b">mnangirilan </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">d&#x331;mkangarilin </rdg>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">mnangirilin </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>lhara&#x161;ia</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">el hara&#x161;ia </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>lhara&#x161;ata</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_v11_r4x_p5b #v_qyn_vrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    ulhara&#x161;ata </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">ulhara&#x161;iata </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>d&#x331;rih&#x161;ia</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">kd&#x331;
+                    rih&#x161;ia </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b">kd&#x331; rah&#x161;ia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>el</lem>
+                        <rdg cause="omission" wit="#v_v11_r4x_p5b #v_acz_v4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>pumaiun</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">lpumaiun </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    lpumaihun </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>d&#x331;atunia</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b">d&#x331;atun </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">d&#x331;dudia </rdg>
+                    </app>
+                    &#x161;adilun <app type="variants">
+                        <lem>el</lem>
+                        <rdg cause="omission" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>atrh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">latrh&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>kd&#x331;</lem>
+                        <rdg cause="omission" wit="#v_pl3_xrv_m5b"/>
+                    </app>
+                    qaiim hazin ni&#x161;ma nad <app type="variants">
+                        <lem>utnauad</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_oys_xrv_m5b">uetnauad </rdg>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">utnaubad </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>unadalh&#x331;</lem>
+                        <rdg cause="addition" wit="#v_v11_r4x_p5b">el hanath&#x331; ma&#x1E6D;arta uamarna tum
+                    hauqa udahalta uziuihta urtitia qudamai laiit uazal hazin ni&#x161;ma bga
+                            bhurintia ma&#x1E6D;arta d&#x331;kba&#x161;bih&#x331; mana sada hla&#x1E63;a um&#x1E63;ara udina d&#x331;ladin
+                    dainilun lni&#x161;mata d&#x331;ana&#x161;ia bi&#x161;ia b&#x161;au&#x1E6D;a d&#x331;nura mnangirilun lhara&#x161;ia
+                            ulhara&#x161;ata kd&#x331; rih&#x161;ia lpumaiun d&#x331;dudia &#x161;adilun el el atrh&#x331; kd&#x331; qaiim
+                    hazin ni&#x161;ma nad utnauad unadalh&#x331;</rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">unadalia </rdg>
+                    </app>
+                    <lb/>kulh&#x331;
+                    qumth&#x331; <app type="variants">
+                        <lem>blbu&#x161;h&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_oys_xrv_m5b">
+                    balbu&#x161;ih&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b">balbu&#x161;ia </rdg>
+                    </app>
+                    ulhiia rbia uelaiia mqarilun <lb/><app type="variants">
+                        <lem>uamar</lem>
+                        <rdg cause="omission" wit="#v_v11_r4x_p5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>ka hinun</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b #v_pl3_xrv_m5b">
+                    kahinun </rdg>
+                    </app> hiia <app type="variants">
+                        <lem>d&#x331;rihmit</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">rihmit </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ka hu</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_pl3_xrv_m5b">
+                    kahu </rdg>
+                    </app> ku&#x161;&#x1E6D;a <app type="variants">
+                        <lem>d&#x331;bilbab</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">d&#x331;blbab </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>&#x161;ralia</lem>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">&#x161;ralh&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ka hu</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b">kahu
+                        </rdg>
+                    </app> zidqa
+                    d&#x331;bkanpai aulit <app type="variants">
+                        <lem>uamrilh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">uamarlia </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">uamliria </rdg>
+                    </app>
+                    <lb/>ia
+                    ni&#x161;ma anat latra <app type="variants">
+                        <lem>rba</lem>
+                        <rdg cause="omission" wit="#v_qyn_vrv_m5b #v_bcm_yrv_m5b"/>
+                    </app>
+                    d&#x331;nhura salqit <app type="variants">
+                        <lem>el</lem>
+                        <rdg cause="omission" wit="#v_v11_r4x_p5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>hiia</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    ulhiia </rdg>
+                    </app>
+                    <lb/>rbia <app type="variants">
+                        <lem>uelaiia</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_qyn_vrv_m5b">elaiia </rdg>
+                    </app>
+                    mahu <app type="variants">
+                        <lem>mqarit</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    d&#x331;mqarit </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>hab</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">ahab </rdg>
+                    </app>
+                    &#x161;umak uru&#x161;umak <lb/><app type="variants">
+                        <lem>ubirktak</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_v11_r4x_p5b #v_qyn_vrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    ubiriktak </rdg>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_acz_v4x_p5b #v_tpp_wrv_m5b">ubriktak </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>uma&#x1E63;butak</lem>
+                        <rdg cause="addition" wit="#v_v11_r4x_p5b">uma&#x1E63;butak umindam d&#x331;bak </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">uma&#x1E63;butak
+                    umindam </rdg>
+                        <rdg cause="addition" wit="#v_qyn_vrv_m5b">uma&#x1E63;butak mindam d&#x331;bh&#x331; </rdg>
+                        <rdg cause="addition" wit="#v_tpp_wrv_m5b">uma&#x1E63;butak mindam </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>d&#x331;nsibt</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b">
+                    d&#x331;nsabt </rdg>
+                    </app> mn gilia mia umn <lb/><app type="variants">
+                        <lem>e&#x1E63;ria</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    eu&#x1E63;ria </rdg>
+                    </app> d&#x331;ziua umn <app type="variants">
+                        <lem>iardna rba d&#x331;asauata umn</lem>
+                        <rdg cause="omission" wit="#v_v11_r4x_p5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>mambuhia</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b">manbuhia </rdg>
+                    </app>
+                    <lb/>
+                    <app type="variants">
+                        <lem>rurbia</lem>
+                        <rdg cause="addition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b">rurbia uelaiia </rdg>
+                    </app> d&#x331;nhura <app type="variants">
+                        <lem>umn</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">mariba rba uelaia umn iardna
+                            rba d&#x331;asauata umn qudam</rdg>
+                        <rdg cause="addition" wit="#v_acz_v4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b">umn
+                            iardna rba d&#x331;asauata umn </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">mn iardna rba d&#x331;asauata
+                        </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>hiia</lem>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">iardna </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>rbia</lem>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">rba </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>elaiia</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">uelaiia d&#x331;nhura umn hiia
+                            rbia uelaiia </rdg>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_acz_v4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">uelaiia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem><app type="variants">
+                            <lem>el</lem>
+                            <rdg cause="omission" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b"/>
+                        </app>
+                            <app type="variants">
+                                <lem>atrh&#x331;</lem>
+                                <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">latrh&#x331; </rdg>
+                            </app> kd&#x331;</lem>
+                        <rdg cause="omission" wit="#v_pvn_5rv_m5b"/>
+                    </app>                    
+                    <lb/>
+                                        <lb/><app type="variants">
+                        <lem>qaiim hazin ni&#x161;ma <app type="variants">
+                            <lem>pahta</lem>
+                            <rdg cause="transposition" wit="#v_oys_xrv_m5b">pihta </rdg>
+                        </app>
+                            <app type="variants">
+                                <lem>qaria</lem>
+                                <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">uqaria </rdg>
+                            </app> umhauia <app type="variants">
+                                <lem>uiahib</lem>
+                                <rdg cause="transposition" wit="#v_oys_xrv_m5b">uiahab </rdg>
+                            </app></lem>
+                        <rdg cause="omission" wit="#v_pvn_5rv_m5b"/>
+                    </app><lb/><app type="variants">
+                        <lem>&#x161;umh&#x331; uru&#x161;umh&#x331; <app type="variants">
+                            <lem>ubirkth&#x331;</lem>
+                            <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_acz_v4x_p5b #v_tpp_wrv_m5b #v_bcm_yrv_m5b">ubrikth&#x331; </rdg>
+                            <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_qyn_vrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">ubirikth&#x331; </rdg>
+                        </app> uma&#x1E63;buth&#x331; umindam <app type="variants">
+                            <lem>d&#x331;bh&#x331;</lem>
+                            <rdg cause="omission" wit="#v_v11_r4x_p5b"/>
+                        </app></lem>
+                        <rdg cause="omission" wit="#v_pvn_5rv_m5b"/>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem><app type="variants">
+                            <lem>d&#x331;nsib</lem>
+                            <rdg cause="transposition" wit="#v_zb2_vrv_m5b">d&#x331;nsab </rdg>
+                            <rdg cause="addition" wit="#v_v11_r4x_p5b">d&#x331;nsib hazin ni&#x161;ma </rdg>
+                        </app> mn gilia mia umn eu&#x1E63;ria d&#x331;ziua umn <app type="variants">
+                            <lem>iardna</lem>
+                            <rdg cause="omission" wit="#v_v11_r4x_p5b"/>
+                        </app></lem>
+                        <rdg cause="omission" wit="#v_pvn_5rv_m5b"/>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem><app type="variants">
+                            <lem>rba d&#x331;asauata <app type="variants">
+                                <lem>umn</lem>
+                                <rdg cause="transposition" wit="#v_qyn_vrv_m5b">mn </rdg>
+                            </app></lem>
+                            <rdg cause="omission" wit="#v_v11_r4x_p5b"/>
+                        </app> mambuhia rurbia d&#x331;nhura umn</lem>
+                        <rdg cause="omission" wit="#v_pvn_5rv_m5b"/>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>hiia rbia <app type="variants">
+                            <lem>uelaiia</lem>
+                            <rdg cause="transposition" wit="#v_qyn_vrv_m5b">elaiia </rdg>
+                        </app></lem>
+                        <rdg cause="omission" wit="#v_pvn_5rv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>unpal</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_bcm_yrv_m5b">npal </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">anpal </rdg>
+                    </app> li&#x1E6D;ia <app type="variants">
+                        <lem>el</lem>
+                        <rdg cause="omission" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>anpaihun</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">alanpaihun </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>uamrilh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">uamrilia </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>ia ni&#x161;ma rhu&#x1E6D; </lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">rhu&#x1E6D; ia ni&#x161;ma</rdg>
+                    </app><app type="variants">
+                        <lem>uma&#x1E6D;ia</lem>
+                        <rdg cause="omission" wit="#v_v11_r4x_p5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>uandib</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">undib </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">kdib </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>uasiq</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">usaq </rdg>
+                        <rdg cause="omission" wit="#v_v11_r4x_p5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>dun</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b">udun </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">udan </rdg>
+                    </app> uzkia <app type="variants">
+                        <lem>uamar</lem>
+                        <rdg cause="omission" wit="#v_v11_r4x_p5b"/>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>ue&#x161;tma</lem>
+                        <rdg cause="omission" wit="#v_v11_r4x_p5b"/>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b">u&#x161;tma </rdg>
+                    </app> qudam hiia rbia <app type="variants">
+                        <lem>uelaiia</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">elaiia </rdg>
+                    </app> adkar elan <lb/><app type="variants">
+                        <lem>uamarnalun</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">amarnalun mn </rdg>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">amarnalun </rdg>
+                    </app> qudam hiia rbia uelaiia man madkar</p>
+                
+                
+            </div>
+            <div type="book" n="2">
+                <p><pb n="38"/><lb/>uhiia a&#x161;ka dilun <app type="variants">
+                        <lem>hiia dilun</lem>
+                        <rdg cause="omission" wit="#v_bcm_yrv_m5b">hiia </rdg>
+                    </app>
+                    a&#x161;ka <app type="variants">
+                        <lem>ua&#x161;kit</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_oys_xrv_m5b">ua&#x161;kat </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ni&#x161;mat</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">ni&#x161;imta </rdg>
+                    </app>
+                    <lb/>d&#x331;msakia
+                    uhiia <app type="variants">
+                        <lem>liadin</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_v11_r4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_tpp_wrv_m5b #v_bcm_yrv_m5b">
+                    liadan </rdg>
+                    </app> uhiia <app type="variants">
+                        <lem>lsabrin</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_tpp_wrv_m5b #v_bcm_yrv_m5b">
+                    lsabran </rdg>
+                    </app> uhiia lgubria <app type="variants">
+                        <lem>masbiranan</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_v11_r4x_p5b">masbaranan </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">mabbiranan </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>uqaiamin</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b">uqaiaumin </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">uqaiimin </rdg>
+                    </app>
+                    hiia <app type="variants">
+                        <lem>b&#x161;kinatun</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">b&#x161;kanatun </rdg>
+                    </app>
+                    uhiia <app type="variants">
+                        <lem>zakin</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">zakein </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>el</lem>
+                        <rdg cause="omission" wit="#v_zb2_vrv_m5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>kulhun</lem>
+                        <rdg cause="addition" wit="#v_zb2_vrv_m5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    lkulhun </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>eubadia</lem>
+                        <rdg cause="addition" wit="#v_pvn_5rv_m5b">eubadia uhiia zakin </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>s----------------------a </lem>
+                        <rdg cause="dittography" wit="#v_tpp_wrv_m5b">s---a s---a </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">hazin hu sidra d&#x331;apri&#x161; manda
+                    d&#x331;hiia lni&#x161;mata ulma&#x1E6D;araiia &#x229A; umn haka ltit sidria d&#x331;bimania hinun
+                            s-----a </rdg>
+                    </app><lb/>b&#x161;umaihun d&#x331;hiia rbia
+                    laupa uruaha d&#x331;hiia u&#x161;abiq <lb/>ha&#x1E6D;aiia <app type="variants">
+                        <lem>nihuilh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b">nihuilh&#x331;
+                    lhaza </rdg>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">nihuilia lhaza </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>lni&#x161;imtai</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b">
+                    lni&#x161;imth&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    ni&#x161;imth&#x331; </rdg>
+                        <rdg cause="omission" wit="#v_uhy_z4x_p5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>dilia</lem>
+                        <rdg cause="omission" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b"/>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b">dilh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">ldila </rdg>
+                    </app>
+                    <?oxy_comment_start author="treml" timestamp="20240926T090040+0200" comment="Kommentar: Jede Handschrift hat eine unterschiedliche Widmung.
+B: ḏadam zihrun br šarat ⊚ uelzauai mudalal pt šarat ⊚ uel šitlai simat uadam ubihram uadam zhrun usam bnia mudalal uzauai hdintia samra pt šarat ⊚ uel ab iahia baktiar br anhar iasmin ⊚ uem šarat pt anhar ⊚ uel ahẖ ram br anhar ⊚ adam iuhana br anhar iasmin ⊚ uzuhrun br šarat ⊚
+C: ḏadam iuhana br haua mamania ⊚ ulab adam br mamania ⊚ uem haua mamania pt dihgan ⊚ uahẖ mhatam iuhana uzihrun uram iuhana uanhar ušarat bnia haua mamania ⊚ ulšitlẖ mamania ušarat simat uiahia ušarat uiahia iuhana abnia haua mamania ⊚
+D: lbihram br simat ⊚ uel nišimta ḏzauẖ anhar mudalal pt simat ⊚ uel zauẖ hurintia šarat mamania pt simat ⊚ uel zauẖ hurintin simat pt šarat simat ⊚ uab iahi bihram br anhar  uem simat pt mahnuš ⊚ uel šitlẖ iahia ubihram bnia šarat mamania ⊚ uahẖ iahia umahnuš bnia simat ⊚ 
+E: ḏiahia sam br anhar ⊚ uzauẖ haua simat pt šadia  ušitlẖ bihram ⊚ uzihrun umhatam abunia haua simat ⊚ ulab iahia sam br anhar ⊚ ulem anhar pt mudalal ⊚ 
+F: zuhrun br mudalal ⊚ uel ab iahiia br mahnuš  uel em mudalal pt šarat ⊚ uel zauẖ mamania pt anhar ⊚ uel šitlẖ mhatam uram uram uiasmin umahnuš bnia mamania ⊚ uel ahẖ mhatam ubihram bnia anhar ⊚ 
+G: iasmin pt šarat ⊚ ulab adam iuhana br simat ⊚ ulem simat pt iasmin  ulzauai sam br haua mamania ⊚ ulšitlai simat uadam uadam umhatam zihrun bnia iasmin ⊚ ulahai adam zihrun br simat ⊚ 
+H: mamania pt haua mamania ⊚ ulab adam br haua ⊚ ulem haua mamania pt simat ⊚ ulzauai iahia br haua ⊚ ulšitlai mamania uadam haua bnia mamania ⊚ 
+J: anhar pt šarat simat ⊚ ulab iahia br haua ⊚ ulem iasmin pt simat ⊚ ulzauai sam br haua simat ⊚ ulšitlai simat uanhar bnia anhar ⊚ ulahai adamzihrun br šarat simat ⊚ ulabahatai šarat pt pt šarat simat ⊚
+K: haua pt haua mamania ⊚ ulab [        ] ⊚ uel em haua mamania pt [        ] ⊚ ulzauai [        ]  ulšitlai [        ] ⊚ ulahai [        ] 
+L: bibia mudalal pt haua simat ⊚ ulab adam iuhana br mahnuš ⊚ ulem haua simat pt maliha ⊚ ulzauẖ ram zihrun br maliha ⊚ ulšitlẖ adam iuhana uanhar umhatamiuhana ubihram uhaua iasmin uzakia zihrun bnia bibia mudalal ⊚ ulahẖ adam iuhana ušarat mamania usam šaiar ueqaimat uiahia bihram bnia haua simat ⊚
+S: [        ] ⊚ ulab [        ] ⊚ uel em [        ] ⊚ uel em hurintia [        ] ⊚ uel zauai [        ] ⊚ uel ahai [        ] ⊚ uel ahai hurintia [        ] ⊚ uel šitlai [        ] ⊚ uel abahatai [        ] ⊚  
+"?>ram
+                    baktiar br <lb/>haua mudalal &#x229A; ulni&#x161;imth&#x331; d&#x331;zauai &#x161;adia mamania pt <lb/>haua
+                    dihgan &#x229A; u&#x161;itlai haua bana ubihram &#x161;itil <lb/>uzakia &#x161;itil uzihrun baktiar
+                    uadam uhaua mamania <lb/>bnia d&#x331;&#x161;adia mamania &#x229A; uab bihram &#x161;adam br <lb/>&#x161;adia
+                    kisna &#x229A; uem haua mudalal pt anhar &#x229A; <?oxy_comment_end?>
+                    <lb/><app type="variants">
+                        <lem>lni&#x161;mata</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_v11_r4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    ulni&#x161;mata </rdg>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_acz_v4x_p5b #v_qyn_vrv_m5b">uel ni&#x161;mata </rdg>
+                    </app>
+                    d&#x331;abahatan <app type="variants">
+                        <lem>urbanan</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_v11_r4x_p5b">uel ni&#x161;mata </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    urubanan </rdg>
+                    </app> udahan <app type="variants">
+                        <lem>udahuatan</lem>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">udhuatan </rdg>
+                    </app>
+                    <lb/>d&#x331;npaq
+                    mn pagraihun <app type="variants">
+                        <lem>uldqaimia</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b">uldaqaimia </rdg>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b">uladqaimia </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b">uel d&#x331;qaimia </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">uel d&#x331;qaima </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>bpagraihun</lem>
+                        <rdg cause="addition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b">bpagraihun
+                    &#x161;abiq ha&#x1E6D;aiia nihuilun </rdg>
+                        <rdg cause="addition" wit="#v_oys_xrv_m5b">bpagraihun &#x161;abiq ha&#x1E6D;aiia nihuilun
+                    s---a </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>&#x229A;</lem>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">s---a</rdg>
+                    </app><lb/>ia
+                    mana ia mana sdira umsadra ia mana <lb/><app type="variants">
+                        <lem>niha</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">nihun</rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>natun</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    nitun</rdg>
+                    </app> minak <app type="variants">
+                        <lem>adiauria</lem>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">adiaura </rdg>
+                    </app>
+                    alma <app type="variants">
+                        <lem>d&#x331;muzania</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">
+                    lmuzania </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>taqil</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">
+                    d&#x331;taqil </rdg>
+                    </app>
+                    <lb/>eubadia <app type="variants">
+                        <lem>uagria</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">uagrh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">uagruia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>sa</lem>
+                        <rdg cause="omission" wit="#v_pvn_5rv_m5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <lb/>
+                    s---------------------------------------a <lb/>b&#x161;umaihun d&#x331;hiia rbia mraurab
+                    nhura &#x161;ania <lb/>mana <app type="variants">
+                        <lem>ana</lem>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">d&#x331;ana </rdg>
+                    </app>
+                    d&#x331;hiia rbia mana ana d&#x331;hiia <app type="variants">
+                        <lem>rurbia</lem>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">rrbia </rdg>
+                    </app>
+                    <lb/>mana
+                    ana d&#x331;hiia <app type="variants">
+                        <lem>rbia</lem>
+                        <rdg cause="omission" wit="#v_zb2_vrv_m5b"/>
+                    </app> bgu
+                    tibil <app type="variants">
+                        <lem>man</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">mana </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>a&#x161;rian</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">a&#x161;irian </rdg>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">a&#x161;arian </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>man</lem>
+                        <rdg cause="omission" wit="#v_zb2_vrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>a&#x161;rian</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b">a&#x161;ria </rdg>
+                        <rdg cause="omission" wit="#v_zb2_vrv_m5b"/>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">a&#x161;irian </rdg>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">a&#x161;arian </rdg>
+                    </app>
+                    bgu tibil <app type="variants">
+                        <lem>be&#x1E63;&#x1E6D;un</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b">
+                    ube&#x1E63;&#x1E6D;un </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">beu&#x1E63;&#x1E6D;una </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b #v_pl3_xrv_m5b">beu&#x1E63;&#x1E6D;un </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">ubeu&#x1E63;&#x1E6D;un </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>pagria</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">d&#x331;pagria </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>manu</lem>
+                        <rdg cause="omission" wit="#v_bcm_yrv_m5b"/>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">man </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>rman manu rman be&#x1E63;&#x1E6D;un pagria</lem>
+                        <rdg cause="omission" wit="#v_bcm_yrv_m5b"/>
+                        <rdg cause="dittography" wit="#v_acz_v4x_p5b">manu rman manu rman </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">man </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">
+                    beu&#x1E63;&#x1E6D;un </rdg>
+                    </app> d&#x331;edia <app type="variants">
+                        <lem>uligria</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_tpp_wrv_m5b">uligrh&#x331;
+                        </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>litlh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">litbh&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>litlh&#x331;</lem>
+                        <rdg cause="omission" wit="#v_acz_v4x_p5b"/>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">litlia </rdg>
+                    </app>
+                    edia <app type="variants">
+                        <lem>uligria</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">ulagrh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">uligrh&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ulaiada</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_oys_xrv_m5b">ulaiadia </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">uaiada </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>sigih&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_acz_v4x_p5b #v_uhy_z4x_p5b">
+                    sigia </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_oys_xrv_m5b">sagia </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_bcm_yrv_m5b">sigiih&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">sagiia </rdg>
+                    </app>
+                    bmahu <lb/>nasgia rmia urapi&#x161; uhaila <app type="variants">
+                        <lem>litlh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">litlia </rdg>
+                    </app>
+                    amu qrun</p>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                                    
+                
+                
+                                </div>
+            <div type="book" n="3">
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <p><pb n="91"/><lb/>baita <app type="variants">
+                        <lem>lmipas</lem>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b #v_oys_xrv_m5b">lmirpas
+                        </rdg>
+                    </app> qaiim utigar <app type="variants">
+                        <lem>esiria</lem>
+                        <rdg cause="transposition" wit="#v_sew_7kq_m5b">esiraa </rdg>
+                    </app> mi&#x161;tria baita <lb/>d&#x331;&#x161;ibiahia <app type="variants">
+                        <lem>d&#x331;eubadia</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">eubadia </rdg>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">esiria </rdg>
+                    </app> edaihun ba&#x1E6D;lia parana uazilna <lb/>alma <app type="variants">
+                        <lem>d&#x331;&#x161;ibiahia</lem>
+                        <rdg cause="addition" wit="#v_zb2_vrv_m5b">l&#x161;ibiahia eubadia edaihun ba&#x1E6D;lia
+                            parana uazilna alma d&#x331;&#x161;ibiahia </rdg>
+                        <rdg cause="addition" wit="#v_acz_v4x_p5b">l&#x161;ibiahia edaihun ba&#x1E6D;lia parana
+                            uazilna alma l&#x161;ibiahia </rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">l&#x161;ibiahia </rdg>
+                    </app> m&#x1E6D;it <app type="variants">
+                        <lem>el</lem>
+                        <rdg cause="omission" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>baba</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">lbaba </rdg>
+                    </app> d&#x331;&#x161;ibiahia qaimia <lb/><app type="variants">
+                        <lem>umdandmia</lem>
+                        <rdg cause="transposition" wit="#v_sew_7kq_m5b">umdandimia </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">umdamndmia </rdg>
+                    </app> alma <app type="variants">
+                        <lem>d&#x331;dandumun</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b">d&#x331;dandmun </rdg>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">tidandimun </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b">tidandimun </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">d&#x331;tandmun </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">tidadmun </rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">d&#x331;tidandmun </rdg>
+                    </app> &#x161;uba ana <app type="variants">
+                        <lem>lahuit</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b">lahit </rdg>
+                    </app> mn <lb/>dilkun parana uazilna alma <app type="variants">
+                        <lem>lbit hiia</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_tpp_wrv_m5b #v_bcm_yrv_m5b">lbithiia </rdg>
+                    </app> m&#x1E6D;it <app type="variants">
+                        <lem>ma&#x1E6D;uiai</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_qyn_vrv_m5b">ma&#x1E6D;uiia </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b">ma&#x1E6D;uiih&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">ma&#x1E6D;uiiai </rdg>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">ma&#x1E6D;iai </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem><?oxy_comment_start author="Merlin" timestamp="20250507T090845+0200" comment="lbit?"?>bit<?oxy_comment_end?>
+                            hiia</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_tpp_wrv_m5b">lbithiia
+                        </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>uhiia</lem>
+                        <rdg cause="omission" wit="#v_zb2_vrv_m5b"/>
+                    </app> alanpai <app type="variants">
+                        <lem>napqia</lem>
+                        <rdg cause="omission" wit="#v_zb2_vrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>anpiq</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">anpaq </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b">npaq </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>alb&#x161;un</lem>
+                        <rdg cause="transposition" wit="#v_sew_7kq_m5b #v_dvk_dpx_p5b">albu&#x161;un </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">albi&#x161;un </rdg>
+                    </app>
+                    <lb/>ziua uaitun nhura kasiun <app type="variants">
+                        <lem>hi&#x161;bun</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b">ha&#x161;bun </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>bhu&#x161;banun</lem>
+                        <rdg cause="omission" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b"/>
+                    </app> uaqmun <lb/>&#x1E6D;abia binatun <app type="variants">
+                        <lem>nhur</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">nhura </rdg>
+                    </app> pta <rs type="term" key="ed_dwl_mfp_2gc"><app type="variants">
+                        <lem>pihta</lem>
+                        <rdg cause="omission" wit="#v_zb2_vrv_m5b"/>
+                        <rdg cause="addition" wit="#v_acz_v4x_p5b">pihta bhu&#x161;banun uaqmun &#x1E6D;abia
+                            binatun nhur pta pihta </rdg>
+                        </app></rs>
+                    <app type="variants">
+                        <lem>ue&#x1E63;ar</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">ueu&#x1E63;ar </rdg>
+                    </app> qaiim lhiia <lb/><app type="variants">
+                        <lem>m&#x161;abalun</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_acz_v4x_p5b #v_dvk_dpx_p5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">m&#x161;abilun </rdg>
+                    </app> a&#x161;kit &#x1E6D;aba qrub luath&#x331; <app type="variants">
+                        <lem>ma&#x161;kit</lem>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">uma&#x161;kit </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>bi&#x161;a</lem>
+                        <rdg cause="transposition" wit="#v_sew_7kq_m5b">bi&#x161;ia </rdg>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">bi&#x161; </rdg>
+                    </app>
+                    <lb/>minh&#x331; rhuq binia &#x161;ragia d&#x331;nhura <app type="variants">
+                        <lem>nidalun</lem>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">nadalun </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>&#x161;ragak</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">u&#x161;ragak </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">&#x161;ragik </rdg>
+                        <rdg cause="addition" wit="#v_bcm_yrv_m5b">&#x161;ragak unidalun &#x161;ragak </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>uninihrun</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b">uninahrun </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>etri&#x1E63;tun</lem>
+                        <rdg cause="omission" wit="#v_bcm_yrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>uetqaiamtun</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_zb2_vrv_m5b">utqaiamtun
+                        </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>bminilat</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">b&#x1E63;ilat </rdg>
+                    </app> &#x161;rara <lb/><app type="variants">
+                        <lem><app type="variants">
+                                <lem>d&#x331;atalkun</lem>
+                                <rdg cause="transposition" wit="#v_tpp_wrv_m5b">atalkun </rdg>
+                            </app>
+                            <app type="variants">
+                                <lem>minilat</lem>
+                                <rdg cause="transposition" wit="#v_pvn_5rv_m5b">minilth&#x331; </rdg>
+                            </app>
+                            <app type="variants">
+                                <lem>&#x161;rara</lem>
+                                <rdg cause="addition" wit="#v_acz_v4x_p5b">&#x161;rara d&#x331;atalkun minilat
+                                    &#x161;rara </rdg>
+                            </app></lem>
+                        <rdg cause="omission" wit="#v_uhy_z4x_p5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>ata</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b">d&#x331;ata </rdg>
+                    </app> l&#x1E6D;abia minilta <lb/><app type="variants">
+                        <lem>k&#x161;i&#x1E6D;a</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">k&#x161;i&#x1E6D;ia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>lmhaimnia</lem>
+                        <rdg cause="transposition" wit="#v_sew_7kq_m5b">lamhaimnia </rdg>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_dvk_dpx_p5b">umhaimnia </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">limhaimnia </rdg>
+                    </app> latra d&#x331;kulh&#x331; hiia <app type="variants">
+                        <lem>qreia</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">qria </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">qria </rdg>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">rurbia </rdg>
+                    </app>
+                    <lb/>umzamna <app type="variants">
+                        <lem>ni&#x161;matkun</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b">ni&#x161;mat </rdg>
+                    </app> uhiia <app type="variants">
+                        <lem>zakin</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">zakein </rdg>
+                    </app>
+                    <lb/>s---------------------------------a <lb/>mizal azlia &#x1E6D;abia utigar bhiria
+                        <app type="variants">
+                        <lem>mi&#x161;tria</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">mi&#x161;trin </rdg>
+                    </app> mizal <lb/>azlia &#x1E6D;abia u&#x1E63;auta d&#x331;&#x1E6D;abia man <app type="variants">
+                        <lem>nisiblh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">nasiblh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">nisblh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">nisabla </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem><lb/>s----------------------------------------------------a</lem>
+                        <rdg cause="addition" wit="#v_v11_r4x_p5b">s----a haka &#x161;adilh&#x331; lnapaqa
+                            bqabra s----a </rdg>
+                    </app>
+                    <lb/>kd&#x331; etha&#x161;ab h&#x161;uka adam mn <app type="variants">
+                        <lem>pagrh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">pagria </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>npaq</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_oys_xrv_m5b">anpaq </rdg>
+                    </app>
+                    <lb/>adam npaq mn <app type="variants">
+                        <lem>pagrh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b">anpaq </rdg>
+                    </app> ni&#x161;imta bziua unhura <app type="variants">
+                        <lem>kisiat</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_acz_v4x_p5b #v_uhy_z4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b">kasiat </rdg>
+                    </app><lb/>ni&#x161;imta <app type="variants">
+                        <lem>kisiat</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_acz_v4x_p5b #v_uhy_z4x_p5b">kasiat </rdg>
+                        <rdg cause="addition" wit="#v_tpp_wrv_m5b">kasiat ni&#x161;imta kasiat </rdg>
+                    </app> bziua unhura <app type="variants">
+                        <lem>ulibh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">uliba
+                        </rdg>
+                    </app> d&#x331;ruha ha&#x161;kat <lb/>mimra amra <app type="variants">
+                        <lem>ruha</lem>
+                        <rdg cause="dittography" wit="#v_zb2_vrv_m5b">ruha ruha </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>d&#x331;ni&#x161;ma</lem>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">d&#x331;ni&#x161;mat </rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">d&#x331;&#x161;imta </rdg>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">d&#x331;&#x161;imta </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>lbit hiia</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">lbithiia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>sliq</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b">saliq </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>el</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">d&#x331;el </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>d&#x331;ni&#x161;ma</lem>
+                        <rdg cause="transposition" wit="#v_sew_7kq_m5b #v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">d&#x331;&#x161;ma </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b">d&#x331;&#x161;uma </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">&#x161;uma </rdg>
+                    </app> balma <app type="variants">
+                        <lem>bi&#x161;a</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b">bi&#x161;ia </rdg>
+                    </app> kulh&#x331; h&#x161;uka <app type="variants">
+                        <lem>bdalil</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">mdalil </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>etib</lem>
+                        <rdg cause="omission" wit="#v_uhy_z4x_p5b"/>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>kulh&#x331; h&#x161;uka etib <app type="variants">
+                                <lem>bdalil</lem>
+                                <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">mdalil </rdg>
+                            </app></lem>
+                        <rdg cause="omission" wit="#v_uhy_z4x_p5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>uruha</lem>
+                        <rdg cause="addition" wit="#v_dvk_dpx_p5b">ruha d&#x331;qud&#x161;a </rdg>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b #v_oys_xrv_m5b">ruha </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ri&#x161;a</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b">ri&#x161;ih&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>sitrat</lem>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">satra </rdg>
+                    </app></p>
+                
+                
+                
+                
+                    
+                
+                
+                
+                
+                
+                                
+                
+                
+                
+                
+                <p><pb n="107"/><lb/>litbh&#x331; <app type="variants">
+                        <lem>hzia</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_zb2_vrv_m5b #v_qyn_vrv_m5b #v_tpp_wrv_m5b #v_bcm_yrv_m5b">huzia </rdg>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">huzih&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>liama rba <app type="variants">
+                                <lem>d&#x331;laiit</lem>
+                                <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_bcm_yrv_m5b">d&#x331;leka </rdg>
+                                <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">d&#x331;leka </rdg>
+                            </app> bgauh&#x331; mabra <app type="variants">
+                                <lem>huzih&#x331;</lem>
+                                <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_tpp_wrv_m5b">huzia
+                                </rdg>
+                            </app></lem>
+                        <rdg cause="omission" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b"/>
+                    </app>
+                    <lb/><placeName key="ed_vqh_hfw_2gc"><app type="variants">
+                            <lem>lhi&#x1E6D;pun</lem>
+                            <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_uhy_z4x_p5b">lhi&#x1E6D;un
+                            </rdg>
+                        </app> zaba</placeName>
+                    <app type="variants">
+                        <lem>d&#x331;lam&#x1E63;ir</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b">d&#x331;lam&#x1E63;ar </rdg>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">d&#x331;m&#x1E63;ar </rdg>
+                    </app> bgauh&#x331; mi&#x1E63;ra <app type="variants">
+                        <lem>huzia</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b #v_uhy_z4x_p5b #v_oys_xrv_m5b">huzih&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">uhuzih&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>lma&#x1E6D;ra</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">lma&#x1E6D;ria </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">lmi&#x1E6D;ria </rdg>
+                    </app>
+                    <lb/>d&#x331;mardia <app type="variants">
+                        <lem>qaimia</lem>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">uqaimia </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">d&#x331;qaimia </rdg>
+                    </app> elh&#x331; <app type="variants">
+                        <lem>huzih&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_tpp_wrv_m5b">huzia </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">hzia </rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">uhuzih&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem><app type="variants">
+                                <lem>iaqdania</lem>
+                                <rdg cause="transposition" wit="#v_v11_r4x_p5b">liuqdana </rdg>
+                                <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_oys_xrv_m5b">liaqdania </rdg>
+                                <rdg cause="transposition" wit="#v_bcm_yrv_m5b">liaqdane </rdg>
+                            </app>
+                            <app type="variants">
+                                <lem>nura</lem>
+                                <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_oys_xrv_m5b">d&#x331;nura </rdg>
+                            </app>
+                            <app type="variants">
+                                <lem>d&#x331;saliq</lem>
+                                <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b">saliq
+                                </rdg>
+                            </app></lem>
+                        <rdg cause="omission" wit="#v_pl3_xrv_m5b"/>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem><app type="variants">
+                                <lem>aluken</lem>
+                                <rdg cause="transposition" wit="#v_vr1_zrv_m5b">alken </rdg>
+                                <rdg cause="transposition" wit="#v_zb2_vrv_m5b">alkun </rdg>
+                                <rdg cause="transposition" wit="#v_v11_r4x_p5b">alukun </rdg>
+                                <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_tpp_wrv_m5b">alukein </rdg>
+                                <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_bcm_yrv_m5b">alukein </rdg>
+                                <rdg cause="transposition" wit="#v_oys_xrv_m5b">elukin </rdg>
+                            </app> ma&#x1E6D;ia <app type="variants">
+                                <lem>rqeia</lem>
+                                <rdg cause="transposition" wit="#v_zb2_vrv_m5b">rqiia </rdg>
+                                <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_tpp_wrv_m5b #v_oys_xrv_m5b">qreia </rdg>
+                                <rdg cause="noValue" wit="#v_uhy_z4x_p5b">qraia </rdg>
+                            </app>
+                            <app type="variants">
+                                <lem>huzia</lem>
+                                <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_oys_xrv_m5b">huzih&#x331; </rdg>
+                                <rdg cause="transposition" wit="#v_uhy_z4x_p5b">hzia </rdg>
+                                <rdg cause="transposition" wit="#v_dvk_dpx_p5b">uhuzih&#x331; </rdg>
+                            </app>
+                            <app type="variants">
+                                <lem>mahnia</lem>
+                                <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_v11_r4x_p5b #v_uhy_z4x_p5b">mahunia </rdg>
+                                <rdg cause="transposition" wit="#v_zb2_vrv_m5b">lmahnia </rdg>
+                                <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">lmahunia </rdg>
+                            </app>
+                            <app type="variants">
+                                <lem>taumia</lem>
+                                <rdg cause="transposition" wit="#v_oys_xrv_m5b">taria </rdg>
+                            </app>
+                            <app type="variants">
+                                <lem>d&#x331;krat</lem>
+                                <rdg cause="transposition" wit="#v_zb2_vrv_m5b">d&#x331;akrat </rdg>
+                            </app></lem>
+                        <rdg cause="omission" wit="#v_tpp_wrv_m5b"/>
+                    </app>
+                    <lb/>ruha beuhra <app type="variants">
+                        <lem>huzia</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b #v_uhy_z4x_p5b #v_oys_xrv_m5b">huzih&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">hzia </rdg>
+                        <rdg cause="addition" wit="#v_pl3_xrv_m5b">huzia liaqdania d&#x331;nura d&#x331;saliq
+                            elaukun ma&#x1E6D;ia eqbia huzih&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>l&#x1E6D;ura</lem>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">el &#x1E6D;ura </rdg>
+                    </app> rama <app type="variants">
+                        <lem>d&#x331;lamkikabh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_v11_r4x_p5b">d&#x331;lamkikibh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_bcm_yrv_m5b">d&#x331;lamkikbh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">d&#x331;lamkikubh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">d&#x331;mkikubh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">d&#x331;lamkakubh&#x331; </rdg>
+                    </app> euhra <lb/><app type="variants">
+                        <lem>huzia</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">huzih&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>l&#x161;ura</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">el &#x161;ura </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">l&#x161;ur </rdg>
+                    </app>
+                    <rs type="term" key="ed_khn_wfw_2gc"><app type="variants">
+                            <lem>&#x161;ur</lem>
+                            <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">d&#x331;&#x161;ur </rdg>
+                        </app> parzla</rs>
+                    <app type="variants">
+                        <lem>kd&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_acz_v4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">d&#x331;kd&#x331; </rdg>
+                        <rdg cause="omission" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>d&#x331;klila</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_acz_v4x_p5b #v_uhy_z4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">klila </rdg>
+                    </app> hdirlh&#x331; lalma kd&#x331; <app type="variants">
+                        <lem>klila</lem>
+                        <rdg cause="omission" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b"/>
+                    </app>
+                    <lb/>lalma <app type="variants">
+                        <lem>hdirlh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b">hdirh&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ulapri&#x1E6D;bh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_pl3_xrv_m5b">ulapra&#x1E6D;bh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">lapra&#x1E6D;bh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">ulapri&#x1E6D;ibh&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>pur&#x1E6D;ta</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b">puru&#x1E6D;ta </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">pru&#x1E6D;ta
+                        </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>eu</lem>
+                        <rdg cause="omission" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>d&#x331;emarlak</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b #v_uhy_z4x_p5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">emarlak </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b">eumarlak </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">emarlkun </rdg>
+                    </app> ni&#x161;ma <lb/>ti&#x161;iman <app type="variants">
+                        <lem>hinila</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">hinela </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>lati&#x161;ania</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">lati&#x161;tania </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>mimrai</lem>
+                        <rdg cause="addition" wit="#v_oys_xrv_m5b">mimrai eu </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>hazin</lem>
+                        <rdg cause="transposition" wit="#v_sew_7kq_m5b #v_v11_r4x_p5b">haizin </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>iama rba</lem>
+                        <rdg cause="omission" wit="#v_bcm_yrv_m5b"/>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>rmilak bgauh&#x331; mabra <app type="variants">
+                                <lem>hazin</lem>
+                                <rdg cause="transposition" wit="#v_v11_r4x_p5b">haizin </rdg>
+                            </app></lem>
+                        <rdg cause="omission" wit="#v_bcm_yrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>hi&#x1E6D;pun</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">ha&#x1E6D;pun </rdg>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">hi&#x1E6D;ipun </rdg>
+                    </app> zaba <app type="variants">
+                        <lem>m&#x1E63;irlak</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b">hi&#x1E6D;ipun </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b">m&#x1E63;arlak </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b #v_oys_xrv_m5b">m&#x1E63;urulak
+                        </rdg>
+                    </app>
+                    <lb/>bgauh&#x331; mi&#x1E63;ra <app type="variants">
+                        <lem>eiadiak</lem>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">eiadak </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ma&#x1E6D;arata</lem>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">ma&#x1E6D;arta </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>d&#x331;mardia</lem>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">d&#x331;mardh&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>qaimia</lem>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">qaiimia </rdg>
+                    </app>
+                    <lb/>elh&#x331; <app type="variants">
+                        <lem>eiadiak</lem>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">eiadak </rdg>
+                        <rdg cause="addition" wit="#v_bcm_yrv_m5b">eiadiak ma </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem><app type="variants">
+                                <lem>iaqdania</lem>
+                                <rdg cause="transposition" wit="#v_v11_r4x_p5b">iuqdania </rdg>
+                            </app>
+                            <app type="variants">
+                                <lem>nura</lem>
+                                <rdg cause="transposition" wit="#v_pl3_xrv_m5b #v_oys_xrv_m5b">d&#x331;nura </rdg>
+                            </app> d&#x331;saliq <app type="variants">
+                                <lem>alukin</lem>
+                                <rdg cause="transposition" wit="#v_pvn_5rv_m5b">alukan </rdg>
+                                <rdg cause="transposition" wit="#v_zb2_vrv_m5b">alkun </rdg>
+                                <rdg cause="transposition" wit="#v_v11_r4x_p5b">alukun </rdg>
+                                <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_tpp_wrv_m5b">lukin </rdg>
+                                <rdg cause="transposition" wit="#v_pl3_xrv_m5b">lkin </rdg>
+                                <rdg cause="transposition" wit="#v_bcm_yrv_m5b #v_oys_xrv_m5b">elukin </rdg>
+                            </app> ma&#x1E6D;ia</lem>
+                        <rdg cause="omission" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b"/>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem><app type="variants">
+                                <lem>rqeia</lem>
+                                <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_uhy_z4x_p5b #v_tpp_wrv_m5b #v_oys_xrv_m5b">qreia </rdg>
+                            </app>
+                            <app type="variants">
+                                <lem>eiadiak</lem>
+                                <rdg cause="addition" wit="#v_zb2_vrv_m5b">eiadiak iaqdania nura
+                                    d&#x331;saliq eiadiak </rdg>
+                            </app></lem>
+                        <rdg cause="omission" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>mahnia</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b">mihnia </rdg>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">mahunia </rdg>
+                    </app> taumia d&#x331;krat ruha beuhra <lb/><app type="variants">
+                        <lem>hazin</lem>
+                        <rdg cause="dittography" wit="#v_acz_v4x_p5b">hazin hazin </rdg>
+                    </app> &#x1E6D;ura rama <app type="variants">
+                        <lem>emuklak</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">eumiklak </rdg>
+                    </app> bgauh&#x331; euhra hazin &#x161;ura <lb/><rs type="term" key="ed_khn_wfw_2gc"><app type="variants">
+                            <lem>&#x161;ur</lem>
+                            <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">d&#x331;&#x161;ur </rdg>
+                        </app>
+                        <app type="variants">
+                            <lem>parzla</lem>
+                            <rdg cause="transposition" wit="#v_bcm_yrv_m5b">d&#x331;parzla </rdg>
+                        </app></rs>
+                    <app type="variants">
+                        <lem>pru&#x1E6D;lak</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b">epru&#x1E6D;lak </rdg>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">epre&#x1E6D;lak </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>bgauh&#x331;</lem>
+                        <?oxy_comment_start author="Merlin" timestamp="20250530T173429+0200" comment="missing source"?>
+                        <rdg cause="addition" wit="witness">bgauh&#x331; pu&#x1E6D; <?oxy_comment_end?></rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>pur&#x1E6D;ta</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_tpp_wrv_m5b">pru&#x1E6D;lak</rdg>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_v11_r4x_p5b">puru&#x1E6D;ta </rdg>
+                        <rdg cause="omission" wit="#v_oys_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>eiasbak</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">eiasqak </rdg>
+                    </app> bkulh&#x331; <lb/><app type="variants">
+                        <lem>hailai</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b">hailak </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>uemihtak bkulh&#x331; <app type="variants">
+                                <lem>qumtai</lem>
+                                <rdg cause="transposition" wit="#v_zb2_vrv_m5b">qumtak </rdg>
+                                <rdg cause="transposition" wit="#v_v11_r4x_p5b">qumta </rdg>
+                                <rdg cause="transposition" wit="#v_qyn_vrv_m5b">qmatai </rdg>
+                            </app> eiasbak bkulh&#x331; <app type="variants">
+                                <lem>hailai</lem>
+                                <rdg cause="transposition" wit="#v_dvk_dpx_p5b">haila </rdg>
+                            </app></lem>
+                        <rdg cause="omission" wit="#v_sew_7kq_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>ueiasbak</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_dvk_dpx_p5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">ueiasqak </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b">eiasqak </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>minai</lem>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">manai </rdg>
+                    </app> latar nhur uhiia <app type="variants">
+                        <lem>zakin</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_tpp_wrv_m5b">zakein </rdg>
+                    </app>
+                    <lb/>s--------------------------a<lb/>mitiaiun <app type="variants">
+                        <lem>d&#x331;bhiria</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_uhy_z4x_p5b #v_bcm_yrv_m5b">d&#x331;bhirai </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>mn</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">d&#x331;mn </rdg>
+                    </app> arqa <app type="variants">
+                        <lem>tibil</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">d&#x331;tibil </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>atin</lem>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">atiun </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>bgupnai</lem>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b #v_tpp_wrv_m5b">gupna </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>mitkarkia</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b">mitkarkai </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>atin</lem>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b #v_oys_xrv_m5b">atia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>umitkarkin</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_oys_xrv_m5b">atia </rdg>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">mitkarkia </rdg>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">mitkarke </rdg>
+                    </app> bgu <app type="variants">
+                        <lem>gupnai</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">gupna </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>usalqia</lem>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">usilqia </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>hazilh&#x331;</lem>
+                        <rdg cause="omission" wit="#v_tpp_wrv_m5b"/>
+                    </app> latar nhur s-------------------------a <lb/>&#x229A;&#x229A; hazin ni&#x161;ma d&#x331;manu <app type="variants">
+                        <lem>d&#x331;haizin</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b">haizin </rdg>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">hazin </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">hazin </rdg>
+                    </app> bnina umbanana <lb/><app type="variants">
+                        <lem>haizin</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">hazin </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>mbanna</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_zb2_vrv_m5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">mbanana </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ubnina</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">bnina </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>hazin</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">haizin </rdg>
+                    </app> k&#x161;i&#x1E6D;a umhaimna <app type="variants">
+                        <lem>haizin</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">hazin </rdg>
+                    </app>
+                    <lb/>mhaimna uk&#x161;i&#x1E6D;a <app type="variants">
+                        <lem>haizin</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_uhy_z4x_p5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">hazin
+                        </rdg>
+                    </app> zriza umzarza <app type="variants">
+                        <lem>lahaiqa</lem>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">lahaiqia </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>ulazahua</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_bcm_yrv_m5b">ulazihua
+                        </rdg>
+                    </app> uhauqa <app type="variants">
+                        <lem>uziuihta</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b">uzihua </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b">uzauihta </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>litbh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_sew_7kq_m5b">litba </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>lamn</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b">laman </rdg>
+                    </app> maksia <app type="variants">
+                        <lem>dahlalh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_zb2_vrv_m5b #v_acz_v4x_p5b #v_uhy_z4x_p5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">dahla </rdg>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b">dahlia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>mn</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b">laman </rdg>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_uhy_z4x_p5b">lamn </rdg>
+                        <rdg cause="addition" wit="#v_acz_v4x_p5b">la mn </rdg>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b #v_oys_xrv_m5b">ulamn </rdg>
+                    </app> epikia mlakia klil aiar <lb/><app type="variants">
+                        <lem>tra&#x1E63;lh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_uhy_z4x_p5b #v_bcm_yrv_m5b">tra&#x1E63;lia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>bri&#x161;h&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_acz_v4x_p5b #v_uhy_z4x_p5b #v_bcm_yrv_m5b">bri&#x161;ih&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">bri&#x161;ia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>uanpaq</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_uhy_z4x_p5b">uanpiq </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">unpaq </rdg>
+                    </app> minh&#x331; mn alma <app type="variants">
+                        <lem>paria</lem>
+                        <rdg cause="transposition" wit="#v_sew_7kq_m5b">piria </rdg>
+                    </app> uazil</p>
+                
+                
+                <p><pb n="110"/><lb/>d&#x331;nhura <app type="variants">
+                        <lem>laha&#x161;kia</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b">laha&#x161;ka </rdg>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">laha&#x161;ke </rdg>
+                    </app> gubria <app type="variants">
+                        <lem>d&#x331;aka</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">d&#x331;eka </rdg>
+                    </app> bgauh&#x331; matnia <app type="variants">
+                        <lem>klilia</lem>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">klil </rdg>
+                    </app>
+                    <lb/>rauzia had ziua <app type="variants">
+                        <lem>lbi&#x161;ia</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b">lbi&#x161; </rdg>
+                    </app> uhad <app type="variants">
+                        <lem>nhura</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b">nhura mkasin </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>pras</lem>
+                        <rdg cause="omission" wit="#v_uhy_z4x_p5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>el</lem>
+                        <rdg cause="omission" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>kulhun</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">lkulhun </rdg>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">lkuhun </rdg>
+                    </app>
+                    <lb/>qumat hdadia qaimia um&#x161;a hdadia <app type="variants">
+                        <lem>nasbia</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_oys_xrv_m5b">nasbh&#x331; </rdg>
+                    </app> kd&#x331; <lb/><app type="variants">
+                        <lem>mamlalia</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">mamlilia </rdg>
+                    </app> &#x1E6D;abia had hauia <app type="variants">
+                        <lem>mamlalun</lem>
+                        <rdg cause="transposition" wit="#v_sew_7kq_m5b">mlalun </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">mamlilun </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>mi&#x161;taiin</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">m&#x161;taiin </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>hiia</lem>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">hia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>uzakin</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">zakin </rdg>
+                    </app> uzakia gabra d&#x331;asgia <app type="variants">
+                        <lem>lka</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b">elka </rdg>
+                    </app>
+                    <lb/>s----------------------------------a<lb/>ni&#x161;ma qum ezil <app type="variants">
+                        <lem>minh&#x331;</lem>
+                        <rdg cause="omission" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b"/>
+                    </app> mn <app type="variants">
+                        <lem>mlik</lem>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">elk </rdg>
+                    </app> rbia d&#x331;elak ata <lb/>s-----------------------------------a<lb/><app type="variants">
+                        <lem>etparqit</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b #v_zb2_vrv_m5b">etparqat </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>&#x161;ilman</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">&#x161;ilmai </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>kelai</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b">kelak </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">kilai </rdg>
+                    </app> rbia <app type="variants">
+                        <lem>&#x161;adar</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b">&#x161;adir </rdg>
+                    </app> elai <lb/>l&#x161;itlai amarnalun <app type="variants">
+                        <lem>uasbartinun</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">uasbirtinun </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>lrurbia</lem>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">lrurubia </rdg>
+                    </app> l&#x161;itlai <lb/>amarnalun <app type="variants">
+                        <lem>upaqidtinun</lem>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">paqidtinun </rdg>
+                    </app> lrurbia &#x161;itlai minaikun <lb/><app type="variants">
+                        <lem>napiqna</lem>
+                        <rdg cause="omission" wit="#v_qyn_vrv_m5b #v_bcm_yrv_m5b"/>
+                    </app> anatun &#x161;itlai mahu tibdun b&#x1E6D;ulalun <app type="variants">
+                        <lem>d&#x331;gupnai</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">d&#x331;gupna </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">gupnai </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>iatbit</lem>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b">iatbat </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>ziuai</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b">ziua </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>el</lem>
+                        <rdg cause="omission" wit="#v_zb2_vrv_m5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>gupnai</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">lgupnai </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>dna</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b">ana </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem><app type="variants">
+                                <lem>ziuai</lem>
+                                <rdg cause="transposition" wit="#v_uhy_z4x_p5b">ziua </rdg>
+                            </app> dna</lem>
+                        <rdg cause="omission" wit="#v_qyn_vrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>el</lem>
+                        <rdg cause="omission" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>gupnai</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">lgupnai </rdg>
+                    </app> malil <lb/><app type="variants">
+                        <lem>gupnai</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b">gupna </rdg>
+                    </app> mn <app type="variants">
+                        <lem>duktaiun</lem>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">duktaihun </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>dar&#x161;ia</lem>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">dar&#x161;ih&#x331; </rdg>
+                    </app> uamria minan <app type="variants">
+                        <lem>napqit</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b">napqia </rdg>
+                    </app>
+                    <lb/>gabra lan dilan mahu <app type="variants">
+                        <lem>d&#x331;mpaqdatlan</lem>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">mpaqdatlan </rdg>
+                        <rdg cause="transposition" wit="#v_bcm_yrv_m5b">d&#x331;mpaqdtlan </rdg>
+                    </app> amarlan <app type="variants">
+                        <lem>el</lem>
+                        <rdg cause="omission" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>&#x161;umak</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">l&#x161;umak </rdg>
+                    </app> &#x161;uta haita <app type="variants">
+                        <lem>nap&#x161;ia</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">d&#x331;nap&#x161;ia </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">nap&#x161;ih&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">d&#x331;nap&#x161;a </rdg>
+                    </app> usaka litlh&#x331; amarlan <lb/><app type="variants">
+                        <lem>el</lem>
+                        <rdg cause="omission" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>malalia</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">lmalalia </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">malalh&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>kasiia</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b">kasia </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">kasiih&#x331; </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>uel</lem>
+                        <rdg cause="omission" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>mana</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">lmina </rdg>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">ulmana </rdg>
+                    </app> n&#x1E63;iba kd&#x331; <app type="variants">
+                        <lem>napiq</lem>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">napqit </rdg>
+                    </app>
+                    <lb/>amarlan mahu <app type="variants">
+                        <lem>paqdun</lem>
+                        <rdg cause="transposition" wit="#v_pl3_xrv_m5b">paqdan </rdg>
+                    </app> rbak kd&#x331; <app type="variants">
+                        <lem>napiq</lem>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">napqit </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>minh&#x331;</lem>
+                        <rdg cause="omission" wit="#v_pvn_5rv_m5b #v_zb2_vrv_m5b"/>
+                    </app> mn alma <lb/><app type="variants">
+                        <lem>amarilkun</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b #v_uhy_z4x_p5b">amarlkun </rdg>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_oys_xrv_m5b">amarilak </rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b">amarlak </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>el</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">eu </rdg>
+                        <rdg cause="omission" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>malalia</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b #v_pl3_xrv_m5b #v_bcm_yrv_m5b #v_oys_xrv_m5b">lmalalia </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">lalmia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>kasiia</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">kasia </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>uel</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">el </rdg>
+                        <rdg cause="omission" wit="#v_dvk_dpx_p5b #v_tpp_wrv_m5b #v_pl3_xrv_m5b #v_oys_xrv_m5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>mania</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_zb2_vrv_m5b #v_v11_r4x_p5b #v_qyn_vrv_m5b #v_uhy_z4x_p5b">mana </rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">lmana </rdg>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b #v_pl3_xrv_m5b">ulmana </rdg>
+                        <rdg cause="transposition" wit="#v_oys_xrv_m5b">ulmania </rdg>
+                    </app> n&#x1E63;iba kd&#x331; <lb/><app type="variants">
+                        <lem>napiq</lem>
+                        <rdg cause="addition" wit="#v_vr1_zrv_m5b">napiq amarlan mahu paqdun rbak
+                            kd&#x331; napiq minh&#x331; mn alma amarilkun el malalia kasia uel mania n&#x1E63;iba kd&#x331;
+                            npaq </rdg>
+                        <rdg cause="transposition" wit="#v_pvn_5rv_m5b">npaq </rdg>
+                        <rdg cause="addition" wit="#v_v11_r4x_p5b">napiq amarlan mahu paqdun rbak
+                            kd&#x331; napiq minh&#x331; mn alma amarilkun el malalia kasiia uel mana n&#x1E63;iba kd&#x331;
+                            npaq </rdg>
+                        <rdg cause="addition" wit="#v_tpp_wrv_m5b">napiq minh&#x331; </rdg>
+                    </app> mn <app type="variants">
+                        <lem>ka</lem>
+                        <rdg cause="omission" wit="#v_zb2_vrv_m5b"/>
+                    </app> &#x161;uba <app type="variants">
+                        <lem>hambagh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b #v_qyn_vrv_m5b #v_dvk_dpx_p5b">hambagia </rdg>
+                    </app> hun alma lbit <lb/>ptahil &#x161;uba lhambaguta <app type="variants">
+                        <lem>d&#x331;mana</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">ma na</rdg>
+                    </app> qam kd&#x331; <app type="variants">
+                        <lem>npaq</lem>
+                        <rdg cause="transposition" wit="#v_tpp_wrv_m5b">napiq </rdg>
+                    </app> mn <lb/>bit ptahil abatur <app type="variants">
+                        <lem>qablh&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b">qiblh&#x331; </rdg>
+                    </app> mn ziuh&#x331; umn nhurh&#x331; <lb/>d&#x331;saka litlh&#x331; <app type="variants">
+                        <lem>mn</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">umn </rdg>
+                    </app> ziuh&#x331; d&#x331;npi&#x161; hauqa <app type="variants">
+                        <lem>ltiniana</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b">ltaniana </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>mi&#x1E6D;ih&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_pvn_5rv_m5b">mi&#x1E6D;ia </rdg>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">ma&#x1E6D;ia </rdg>
+                    </app>
+                    <lb/>tiniana qam mn <app type="variants">
+                        <lem>kursih&#x331;</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b #v_dvk_dpx_p5b">kursia </rdg>
+                    </app> um&#x161;abalun lhiia <app type="variants">
+                        <lem>rurbia</lem>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">rbia </rdg>
+                    </app>
+                    <lb/><app type="variants">
+                        <lem>m&#x161;abitun</lem>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">m&#x161;abilun </rdg>
+                    </app> anatun hiia rurbia d&#x331;hazin <app type="variants">
+                        <lem>adiaura</lem>
+                        <rdg cause="transposition" wit="#v_acz_v4x_p5b">diaura </rdg>
+                    </app>
+                    <app type="variants">
+                        <lem>&#x161;adartulia</lem>
+                        <rdg cause="transposition" wit="#v_zb2_vrv_m5b">d&#x331;&#x161;adartulia </rdg>
+                        <rdg cause="transposition" wit="#v_qyn_vrv_m5b #v_dvk_dpx_p5b">&#x161;adirtilh&#x331; </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">&#x161;adirtulh&#x331; </rdg>
+                    </app>
+                    <lb/>&#x161;itlai <app type="variants">
+                        <lem>kbi&#x161;</lem>
+                        <rdg cause="transposition" wit="#v_v11_r4x_p5b #v_uhy_z4x_p5b #v_dvk_dpx_p5b">kba&#x161; </rdg>
+                    </app> ri&#x161;aihun uhaulil <app type="variants">
+                        <lem>el</lem>
+                        <rdg cause="omission" wit="#v_uhy_z4x_p5b"/>
+                    </app>
+                    <app type="variants">
+                        <lem>duktaihun</lem>
+                        <rdg cause="transposition" wit="#v_vr1_zrv_m5b">daktaihun </rdg>
+                        <rdg cause="transposition" wit="#v_uhy_z4x_p5b">lnap&#x161;aihun </rdg>
+                        <rdg cause="transposition" wit="#v_dvk_dpx_p5b">lduktaihun </rdg>
+                    </app> bkun</p>
+            </div>
+        </body>
+    </text>
+</TEI>

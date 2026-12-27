@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:telota="http://www.telota.de" telota:doctype="register">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Personenregister</title>
+            </titleStmt>
+            <publicationStmt>
+                <p>Publication Information</p>
+            </publicationStmt>
+            <sourceDesc>
+                <p>Information about the source</p>
+            </sourceDesc>
+        </fileDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <listPerson>
+                <person xml:id="ed_fsm_dwr_dgc" role="mythological">
+                    <persName type="reg">
+                        <name>Adam</name>
+                    </persName>
+                    <note>Adam, erster Mann (adam gabra qadmaia). An dieser Stelle wird Adam als
+                        erster Mann bezeichnet. Dieser Ausdruck wird unterschiedlich verwendet. Eine
+                        Stelle aus den sog. Mand&#xE4;ischen Liturgien bezeichnen ihn als &#x201E;(der Mann),
+                        der &#xE4;lter ist als Wasser, Glanz, Licht und Herrlichkeit, der Mann, der mit
+                        seiner Stimme rief und mit seiner Rede sprach. Durch seine Stimme und seine
+                        Rede sprossen empor und entstanden Weinst&#xF6;cke, und wurde das erste Leben in
+                        seiner &#x160;k&#x12B;n&#x101; gefestigt&#x201C; (ML 3f.). Hier ist der erste Mann an der Entstehung
+                        und Entfaltung des Lichtreiches beteiligt. Wir haben hier mit
+                        &#x201A;Urmenschspekulation&#x2018; zu tun, der in der mand&#xE4;ischen Gnosis auch den Namen
+                        Adakas (aus adam kasia &#x201A;verborgener Adam&#x2018;) tr&#xE4;gt. Siehe auch die
+                        manich&#xE4;ische Entsprechung in den syrischen Quellen n&#x101;&#x161;&#x101; qad&#x331;m&#x101;j&#x101;. </note>
+                </person>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <person xml:id="ed_chm_lls_hdc" role="mythological">
+                    <persName type="reg">
+                        <name>Ano&#x161;</name>
+                    </persName>
+                    <persName type="alt" subtype="pseudonym">
+                        <name>Anu&#x161;</name>
+                    </persName>
+                    <persName type="alt" subtype="pseudonym">
+                        <name>Enu&#x161;</name>
+                    </persName>
+                    <note>s. <persName key="ed_rp3_5ks_hdc">Hibil und
+                            &#x160;itil</persName></note>
+                </person>
+                
+                
+                
+                
+                
+                
+                <person xml:id="ed_urg_mqr_3dc" role="mythological">
+                    <persName type="reg">
+                        <name>Mara d-Rabuta</name>
+                    </persName>
+                    <note>Mara d-Rabuta &#x201A;Herr der Gr&#xF6;&#xDF;e&#x2018; ist nach einigen sp&#xE4;teren Traditionen der
+                        mand&#xE4;ischen Mythologie die Bezeichnung f&#xFC;r ein wichtiges Wesen der Lichtwelt
+                        und stellt in der Ritualliteratur den Prototyp des zelebrierenden Priesters
+                        dar. Hervorzuheben ist, dass er hier als ab &#x201A;Vater&#x2018; bezeichnet wird.</note>
+                </person>
+                
+                
+                <person xml:id="ed_rp3_5ks_hdc" role="mythological">
+                    <persName type="reg">
+                        <name>Hibil und &#x160;itil</name>
+                    </persName>
+                    <note>Hibil und &#x160;itil sind die mand&#xE4;ischen Entsprechungen f&#xFC;r die biblischen
+                        Abel und Seth w&#xE4;hrend Ano&#x161; / Enu&#x161; / Anu&#x161; eutra dem En&#x14D;&#x161; (= Mensch,
+                        Menschheit), dem Sohn von Seth und Enkel Adams, (vgl. Gen 5.6f.) entspricht.
+                        Er &#xFC;bernimmt die Rolle des Gesandten und des Vermittlers der Gnosis.</note>
+                </person>
+            </listPerson>
+        </body>
+    </text>
+</TEI>

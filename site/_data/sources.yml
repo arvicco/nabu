@@ -1802,14 +1802,14 @@ sources:
     name: eBL Fragmentarium — Electronic Babylonian Library transliterated fragments
       (Zenodo 10018951 snapshot, 2023-10-18; refreshed from the live API)
     license_class: nc
-    documents: 24641
-    documents_display: '24,641'
-    passages: 366287
-    passages_display: '366,287'
+    documents: 39465
+    documents_display: '39,465'
+    passages: 645687
+    passages_display: '645,687'
     entries: 0
     entries_display: '0'
-    holdings: 24,641 documents / 366,287 passages
-    canonical_display: 84 MB
+    holdings: 39,465 documents / 645,687 passages
+    canonical_display: 256 MB
   ecco-tcp:
     name: ECCO-TCP — Eighteenth Century Collections Online, Text Creation Partnership
     license_class: open
@@ -2322,6 +2322,18 @@ sources:
     entries_display: '691,865'
     holdings: 691,865 entries
     canonical_display: 291 MB
+  ginza:
+    name: Ginzā Rabbā — the Left Ginza in Mandaic, critical edition and German translation
+      (B. Burtea, BBAW)
+    license_class: attribution
+    documents: 2
+    documents_display: '2'
+    passages: 5989
+    passages_display: '5,989'
+    entries: 0
+    entries_display: '0'
+    holdings: 2 documents / 5,989 passages
+    canonical_display: 4 MB
   glaux:
     name: GLAUx — the Greek Language Automated (Keersmaekers)
     license_class: attribution
@@ -4753,6 +4765,17 @@ sources:
     entries_display: '0'
     holdings: 31 documents / 36,391 passages
     canonical_display: 13 MB
+  pramana-jaina:
+    name: Pramāṇa — the Śvetāmbara Jain canon (Dīparatnasāgara's text)
+    license_class: research_private
+    documents: 38
+    documents_display: '38'
+    passages: 9428
+    passages_display: '9,428'
+    entries: 0
+    entries_display: '0'
+    holdings: 38 documents / 9,428 passages
+    canonical_display: 19 MB
   prilit:
     name: PriLit — older Slovenian narrative prose (ZRC SAZU/JSI, CLARIN.SI)
     license_class: attribution
@@ -8751,11 +8774,11 @@ shelves:
     - bl-syriac-manuscripts
     - barhebraeus
     - ociana
-    documents: 474321
-    documents_display: '474,321'
-    passages: 3437396
-    passages_display: '3,437,396'
-    size_display: 474,321 / 3,437,396
+    documents: 489145
+    documents_display: '489,145'
+    passages: 3716796
+    passages_display: '3,716,796'
+    size_display: 489,145 / 3,716,796
   ugarit:
     sources:
     - rsti
@@ -9196,5 +9219,5 @@ shelves:
     size_display: 69 / 4,789
 disk:
   canonical_display: 222 GB
-  derived_display: 289 GB
+  derived_display: 290 GB
   starter_display: 779 MB

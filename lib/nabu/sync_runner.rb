@@ -509,6 +509,10 @@ module Nabu
       discovery = adapter.discovery_skips(workdir)
       record_discovery_notes(run, discovery)
       update_source_state(source, entry, fetch_report)
+      # The prepared sample strata go stale for this source alone, and only
+      # when its load changed something they read (a no-change sync keeps
+      # them current).
+      Store::PassageStrata.source_changed!(@db, source.id) if Store::PassageStrata.changes?(load_report)
       # Warnings compare against the PREVIOUS ok run's baseline, so compute
       # them before the baseline advances (P18-7: recorded at every ok run).
       # The quarantine baseline counts FILES either grain, so a lane's

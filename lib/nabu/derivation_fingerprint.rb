@@ -127,13 +127,17 @@ module Nabu
     # posting joins on the entity-index footing (a wholesale catalog
     # projection in every builder pass plus the post-sync slice refresh).
     # The Gregory-Aland reference table's reader (gregory_aland_dates.rb)
-    # is read only by the timeline's metadata lane.
+    # is read only by the timeline's metadata lane. The prepared sample
+    # strata (store/passage_strata.rb) join on the century-words footing:
+    # re-derived in both rebuild flavours, never per-source parse rows;
+    # their own stamps refuse a build made by other code.
     BUILDER_FILES = %w[
       store/timeline_builder.rb store/facet_builder.rb store/lemma_rollup.rb
       store/silver_dates.rb date_shelf.rb store/silver_meter.rb meter_shelf.rb store/passage_facet_builder.rb
       store/entry_facet_builder.rb arabic_roots.rb store/entity_index.rb store/loan_index.rb
       kinds.rb store/kind_builder.rb store/sign_concordances.rb store/same_sentence_links.rb
-      store/sentence_identity.rb store/work_registry.rb store/century_words.rb
+      store/sentence_identity.rb store/work_registry.rb store/century_words.rb store/passage_strata.rb
+      store/century_term_words.rb
       store/sentence_identity.rb phi_concordance.rb gregory_aland_dates.rb work_dates.rb
     ].freeze
 

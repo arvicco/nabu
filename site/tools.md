@@ -59,8 +59,9 @@ determinatives are handled analogously. Results can be filtered by
 language, license class, and — where documents are dated and placed — by
 historical year and provenance. The command line shows hits of every
 license class, private-research and restricted shelves included, since it
-reads the library on your own machine; the assistant tools and Nabu Server
-withhold those two classes.
+reads the library on your own machine; the assistant tools withhold those
+two classes unless a call asks for them explicitly, and Nabu Server never
+shows them.
 
 ```
 $ bin/nabu search 'στρατηγ*' --from 101 --to 300 --place oxyrhynch%

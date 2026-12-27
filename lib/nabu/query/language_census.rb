@@ -3,6 +3,7 @@
 require_relative "../languages"
 require_relative "../timeline"
 require_relative "language_aliases"
+require_relative "lect_holdings"
 
 module Nabu
   module Query
@@ -38,7 +39,13 @@ module Nabu
         @catalog = catalog
       end
 
-      def curve(code)
+      # +lects+ (the registry, optional): the curve also draws the documents
+      # the registry node the code names holds by resolution
+      # (LectHoldings.node_for — a date band's, a rule's or a ruling's
+      # placements under another stored code), each at its own
+      # envelope-midpoint century (Store::LemmaRollup.document_dates, the
+      # rollup's own date bucket, read for those documents only).
+      def curve(code, lects: nil)
         started = clock
         status = table_status(Store::LemmaRollup::CURVE_TABLE)
         unless status == :ok
@@ -47,6 +54,7 @@ module Nabu
         end
 
         rows = @catalog[Store::LemmaRollup::CURVE_TABLE].where(language: Nabu::Query::LanguageAliases.variants(code)).all
+        rows += node_rows(code, lects)
         points = rows.group_by { |row| row[:century] }
                      .sort_by { |century, _| century.nil? ? Float::INFINITY : century }
                      .map do |century, group|
@@ -85,6 +93,30 @@ module Nabu
         return :absent unless @catalog.table_exists?(table)
 
         @catalog[table].empty? ? :unbuilt : :ok
+      end
+
+      # One curve row per document on the code's node beyond its stored
+      # codes: its century and basis (nil when undated) and its live
+      # passages in the document's own language.
+      def node_rows(code, lects)
+        node, exclude = LectHoldings.node_for(@catalog, code, lects: lects)
+        return [] unless node
+
+        # The stored rows above already read every spelling of the code
+        # (a stage id reads its language's stored code) — never drawn twice.
+        exclude = (exclude + Nabu::Query::LanguageAliases.variants(code)).uniq
+        ids = LectHoldings.documents(@catalog, node, exclude).select(Sequel[:documents][:id])
+        dates = Store::LemmaRollup.document_dates(@catalog, documents: ids)
+                                  .to_h { |row| [row[:document_id], [row[:century], row[:basis]]] }
+        passages = Sequel[:passages]
+        @catalog[:passages].join(:documents, id: passages[:document_id])
+                           .where(passages[:document_id] => ids, passages[:withdrawn] => false)
+                           .where(passages[:language] => Sequel[:documents][:language])
+                           .group_and_count(passages[:document_id].as(:document_id))
+                           .map do |row|
+          century, basis = dates[row[:document_id]]
+          { century: century, basis: basis, documents: 1, passages: row[:count] }
+        end
       end
 
       def source_grains(mixed)

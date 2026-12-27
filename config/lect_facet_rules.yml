@@ -1290,6 +1290,146 @@ rules:
       "Сахалинский": "niv/sakh"
       "Шмидтовский": "niv/schm"
 
+  # ── Calfa's Armenian inscriptions (the Divan, Corpus Inscriptionum
+  # Armenicarum): every Armenian notice is filed under Classical Armenian
+  # (xcl), the 12th- to 17th-century stones included. The registry's
+  # Middle Armenian (axm, a child anchor of xcl — so date-band inference,
+  # which stages only within one anchor, cannot reach it) carries the band
+  # [1100, 1700], "the Cilician kingdom's written vernacular (12th–17th
+  # c.)". The window below IS that band: a notice whose own date — the
+  # Divan editors' AD conversion of the Armenian-era year, the
+  # :structured lane the calfa dating posture describes — sits inside it
+  # is staged onto axm, the journal note transcribing the date. Notices
+  # dated before 1100 stay xcl (inside its own band [405, 1100]); notices
+  # after 1700, open ranges and undated ones stay bare xcl. Tier
+  # APPROXIMATION: the period is the stone's date, not a diagnosis of each
+  # inscription's language — upstream itself calls the corpus "silver
+  # data in Old and Middle Armenian", and many dated stones keep the
+  # learned grabar formulae (the registry's xcl note: grabar continued as
+  # the learned language to the 19th century); a per-notice reading would
+  # refine it, and a hand ruling always wins over this rule's row. The
+  # diaspora volumes' Cyrillic lines (rus, 175 documents) and Latin-letter
+  # lines (und, 75 documents) keep their own codes; the 19th-century
+  # Armenian stones there stay xcl.
+  - id: calfa-middle-armenian
+    tier: approximation
+    kind: dates
+    sources: [calfa-inscriptions]
+    code: xcl
+    target: axm
+    years: [1100, 1700]
+
+  # ── The Caṅkam works onto Old Tamil, work by work. The registry's ta:old
+  # [-300, 700] is "Caṅkam Tamil: the Eṭṭuttokai and Pattuppāṭṭu
+  # anthologies, the Tolkāppiyam (its oldest strata), the Tirukkuṟaḷ and
+  # the Patiṉeṇkīḻkkaṇakku". Each work below is staged by its accepted
+  # period in the handbooks: K. Zvelebil, The Smile of Murugan (Leiden
+  # 1973) and Tamil Literature (Handbuch der Orientalistik, Leiden 1975);
+  # T. Takahashi, Tamil Love Poetry and Poetics (Leiden 1995); E. Wilden,
+  # Manuscript, Print and Memory (Berlin 2014). Keys are the sources' own
+  # work labels: TAMILEX's work facet (romanized, so the stage keeps the
+  # ~latn surface its documents resolve to) and Project Madurai's
+  # works-list titles (the titles → work projection in
+  # config/facet_map.yml). A Madurai commentary edition carries its own
+  # title ("… உரை", "மூலமும் உரையும்") and is never keyed: its lines are
+  # the medieval or modern commentary as much as the poem.
+  #
+  # Certain: the early anthologies — Kuṟuntokai, Naṟṟiṇai, Aiṅkuṟunūṟu,
+  # Akanāṉūṟu, Puṟanāṉūṟu, Patiṟṟuppattu (Zvelebil 1973 and 1975: the
+  # bardic poetry of about the first three centuries CE; Takahashi 1995;
+  # Wilden 2014) — and the Pattuppāṭṭu idylls except the
+  # Tirumurukāṟṟuppaṭai (Zvelebil 1975, the same Caṅkam layer). Each
+  # work's period sits inside the stage's band.
+  #
+  # NOT staged (contested, or past the band): the Tirumurukāṟṟuppaṭai
+  # (Zvelebil places it among the latest pieces, a devotional poem whose
+  # date runs past 700); the twin epics Cilappatikāram and Maṇimēkalai
+  # (dated from the 2nd century by tradition, to the 5th–6th by Zvelebil,
+  # to the 8th–9th by S. Vaiyapuri Pillai — the late end crosses the
+  # band's close); the Peruṅkatai (6th–9th c.); the Āḻvār and Tirumuṟai
+  # hymns (the bhakti canon, 6th–9th c.); the Naṉṉūl (13th c.), the
+  # Tamiḻneṟi Viḷakkam, the Tivākaram, the Puṟapporuḷ Veṇpāmālai and the
+  # Taṇṭiyalaṅkāram (all after 700); TAMILEX's Tolkāppiyam Collatikāram
+  # files, whose passages are the medieval commentaries (Cēṉāvaraiyar,
+  # Nacciṉārkkiṉiyar) far more than the sūtras.
+  - id: tamilex-cankam-old-tamil
+    tier: certain
+    sources: [tamilex]
+    code: tam-Latn
+    facet: work
+    map:
+      "Kuṟuntokai": "ta:old~latn"
+      "Naṟṟiṇai": "ta:old~latn"
+      "Aiṅkuṟunūṟu": "ta:old~latn"
+      "Aiṅkuṟunūṟu.": "ta:old~latn"
+      "Akanāṉūṟu": "ta:old~latn"
+      "Puṟanāṉūṟu": "ta:old~latn"
+      "Patiṟṟuppattu": "ta:old~latn"
+      "Maturaikkanchi": "ta:old~latn"
+      "Maturaikanchi": "ta:old~latn"
+      "Maturaikkāñci": "ta:old~latn"
+      "Malaipaṭukaṭām": "ta:old~latn"
+      "Neṭunalvāṭai": "ta:old~latn"
+      "Paṭṭiṉappālai: the mūlam strand": "ta:old~latn"
+
+  # Approximation: the late anthologies Kalittokai and Paripāṭal
+  # (Zvelebil 1975 and Takahashi 1995: the latest layer of the Eṭṭuttokai,
+  # inside the band near its close); the Tirukkuṟaḷ (Zvelebil 1975:
+  # about 450–550 CE) — 28 of TAMILEX's 1,328 Kuṟaḷ files also carry
+  # medieval commentary passages (Parimēlaḻakar, Maṇakkuṭavar: 119 of
+  # 1,447 passages), staged with their file, declared coarse; the
+  # Tolkāppiyam's Eḻuttatikāram (Zvelebil 1973 and 1975: the oldest
+  # stratum of the grammar; its final redaction is debated, every dating
+  # inside the band).
+  - id: tamilex-classics-old-tamil
+    tier: approximation
+    sources: [tamilex]
+    code: tam-Latn
+    facet: work
+    map:
+      "Kalittokai": "ta:old~latn"
+      "Paripāṭal": "ta:old~latn"
+      "Tirukkuṟaḷ": "ta:old~latn"
+      "Tolkāppiyam Eḻuttatikāram": "ta:old~latn"
+
+  # Project Madurai's bare editions of the same works (the e-texts keep
+  # the project's font and help lines among their lines, declared coarse).
+  - id: madurai-cankam-old-tamil
+    tier: certain
+    sources: [madurai]
+    code: tam
+    facet: work
+    map:
+      "புறநானூறு": "ta:old"   # Puṟanāṉūṟu (pmuni0057)
+      "குறுந்தொகை": "ta:old"   # Kuṟuntokai (pmuni0110)
+      "நற்றிணை": "ta:old"   # Naṟṟiṇai (pmuni0296)
+      "அகநானுறு - மூலம்": "ta:old"   # Akanāṉūṟu, the root text (pmuni0229)
+      "ஐங்குறு நூறு": "ta:old"   # Aiṅkuṟunūṟu (pmuni0028)
+      "பதிற்றுப்பத்து": "ta:old"   # Patiṟṟuppattu (pmuni0038)
+      "பொருநாறாற்றுப்படை": "ta:old"   # Porunarāṟṟuppaṭai (pmuni0063)
+      "சிறுபாணாற்றுப்படை": "ta:old"   # Ciṟupāṇāṟṟuppaṭai (pmuni0064)
+      "பெரும்பாணாற்றுப்படை": "ta:old"   # Perumpāṇāṟṟuppaṭai (pmuni0069)
+      "நெடுநல் வாடை": "ta:old"   # Neṭunalvāṭai (pmuni0070)
+      "மதுரைக் காஞ்சி": "ta:old"   # Maturaikkāñci (pmuni0071)
+      "குறிஞ்சிப் பாட்டு": "ta:old"   # Kuṟiñcippāṭṭu (pmuni0073)
+      "பட்டினப்பாலை": "ta:old"   # Paṭṭiṉappālai (pmuni0077)
+      "மலைபடு கடாம்": "ta:old"   # Malaipaṭukaṭām (pmuni0078)
+
+  # The same approximations as tamilex-classics-old-tamil; the whole
+  # Tolkāppiyam (pmuni0100: the three books' sūtras, no commentary) rides
+  # its debated redaction, every dating inside the band.
+  - id: madurai-classics-old-tamil
+    tier: approximation
+    sources: [madurai]
+    code: tam
+    facet: work
+    map:
+      "கலித்தொகை": "ta:old"   # Kalittokai (pmuni0221)
+      "பரிபாடல்": "ta:old"   # Paripāṭal and its tiraṭṭu fragments (pmuni0087)
+      "பரிபாடல் திரட்டு": "ta:old"   # (pmuni0087)
+      "திருக்குறள்": "ta:old"   # Tirukkuṟaḷ, the bare text (pmuni0001)
+      "தொல்காப்பியம்": "ta:old"   # Tolkāppiyam, the bare sūtras (pmuni0100)
+
 # ── The dictionary SHELF grain (Nabu::LectShelfDates). Dictionary lect
 # resolution otherwise runs at (shelf language, source) grain only, so a
 # source holding shelves from several centuries cannot be staged by one

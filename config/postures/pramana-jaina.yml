@@ -1,0 +1,16 @@
+sources:
+  pramana-jaina:
+    # kind machine-postured — kind_map.yml folds the canon's divisions (metadata category).
+    lect: {posture: identity, note: "pka-Latn (Ardhamāgadhī) and pmh-Latn (Māhārāṣṭrī) by each
+        work page's own Language label — the Āgamas Ardhamāgadhī, the Jīyakappa, the Ohanijjutti
+        and the Paiṇṇayas the Jain Māhārāṣṭrī of the verse texts, on the registry's pmh anchor
+        (no Jain Māhārāṣṭrī stage is minted; deliberately coarse). Three works the site labels
+        Sanskrit (Rāyapaseṇaijja, Jīvājīvābhigama, Āyāradasāo) carry the Ardhamāgadhī mūla, read
+        2026-12-27, and are coded pka-Latn"}
+    dating: {posture: dated, note: "each work page's Date field — Pramāṇa's composition span for
+        the work ('100 BCE – 466 CE', '550–625 CE'), class composition, the label as raw; a bound
+        printed as 0 is 1 CE below and 1 BCE above (no year 0). :structured"}
+    places: {posture: unplaced, note: "the pages name no place of composition; Valabhī, where the
+        canon was redacted, is the section's prose only"}
+    script: {posture: qualified, note: "IAST romanization of Dīparatnasāgara's Devanāgarī
+        edition; the source script is not carried"}
