@@ -82,6 +82,22 @@ class PlanCensusTest < Minitest::Test
     assert_equal ["SCAN passages", "SEARCH documents"], Census.skeleton(statements.first)
   end
 
+  # A view named like a table (the links union) is read through a
+  # co-routine: `SCAN links` then walks the view's own rows, which the
+  # plan's other lines already account for.
+  def test_a_scan_of_a_co_routine_is_not_a_scan_of_the_table
+    # the live library's plan of `links URN` (2026-12-27), as SQLite printed it
+    statement = Census::Statement.new(
+      database: "links.sqlite3", sql: "SELECT * FROM `links` WHERE (`from_urn` = 'u')",
+      plan: ["CO-ROUTINE links", "COMPOUND QUERY", "LEFT-MOST SUBQUERY",
+             "SEARCH main.links USING INDEX links_from_urn_kind_index (from_urn=?)", "UNION ALL",
+             "SEARCH l USING INDEX links_from_urn_kind_index (from_urn=?)",
+             "SEARCH r USING INTEGER PRIMARY KEY (rowid=?)", "SCAN links"]
+    )
+    assert_empty Census.full_scans(statement)
+    refute_includes Census.skeleton(statement), "SCAN links"
+  end
+
   def test_a_virtual_table_is_a_scan_only_without_a_constraint
     statements, = Census.capture do
       @db.execute("SELECT rowid FROM passages_fts WHERE passages_fts MATCH ?", ["x"])

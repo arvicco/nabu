@@ -172,8 +172,13 @@ module Nabu
         # [[kind, table]] for every SCAN/SEARCH line of the plan.
         def accesses(statement)
           aliases = alias_map(statement.sql)
+          # a view or subquery read as a co-routine or materialized: its
+          # SCAN walks the view's own rows, not a table
+          derived = statement.plan.filter_map { |detail| detail[/\A(?:CO-ROUTINE|MATERIALIZE) (\S+)/, 1] }
           statement.plan.filter_map do |detail|
             match = ACCESS.match(detail) or next
+            next if match[1] == "SCAN" && derived.include?(match[2])
+
             kind = match[1]
             if (virtual = VIRTUAL.match(match[3])) && !(virtual[1] == "0" && virtual[2].empty?)
               kind = "SEARCH"
