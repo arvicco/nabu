@@ -3,12 +3,12 @@
 as_of: 27 December 2026
 classes:
 - head: literary
-  documents: 1008283
-  documents_display: '1,008,283'
+  documents: 1010500
+  documents_display: '1,010,500'
   sources: 151
 - head: administrative
-  documents: 533127
-  documents_display: '533,127'
+  documents: 539664
+  documents_display: '539,664'
   sources: 49
 - head: historiography
   documents: 362042
@@ -19,16 +19,16 @@ classes:
   documents_display: '356,079'
   sources: 30
 - head: ritual
-  documents: 203148
-  documents_display: '203,148'
+  documents: 203293
+  documents_display: '203,293'
   sources: 48
 - head: mark
   documents: 196968
   documents_display: '196,968'
   sources: 23
 - head: legal
-  documents: 82946
-  documents_display: '82,946'
+  documents: 84644
+  documents_display: '84,644'
   sources: 94
 - head: periodical
   documents: 71423
@@ -39,29 +39,33 @@ classes:
   documents_display: '62,768'
   sources: 21
 - head: letter
-  documents: 54137
-  documents_display: '54,137'
+  documents: 54751
+  documents_display: '54,751'
   sources: 71
 - head: scripture
-  documents: 52964
-  documents_display: '52,964'
-  sources: 98
+  documents: 53004
+  documents_display: '53,004'
+  sources: 100
 - head: magic
-  documents: 39116
-  documents_display: '39,116'
+  documents: 40409
+  documents_display: '40,409'
   sources: 25
-- head: royal
-  documents: 34541
-  documents_display: '34,541'
-  sources: 12
 - head: scholarly
-  documents: 33408
-  documents_display: '33,408'
+  documents: 35153
+  documents_display: '35,153'
   sources: 75
+- head: royal
+  documents: 34660
+  documents_display: '34,660'
+  sources: 12
 - head: hymn-prayer
-  documents: 25579
-  documents_display: '25,579'
+  documents: 26631
+  documents_display: '26,631'
   sources: 62
+- head: divination
+  documents: 23817
+  documents_display: '23,817'
+  sources: 31
 - head: building
   documents: 23726
   documents_display: '23,726'
@@ -70,13 +74,9 @@ classes:
   documents: 22907
   documents_display: '22,907'
   sources: 13
-- head: divination
-  documents: 22315
-  documents_display: '22,315'
-  sources: 31
 - head: lexical
-  documents: 19857
-  documents_display: '19,857'
+  documents: 20576
+  documents_display: '20,576'
   sources: 51
 - head: paratext
   documents: 18629
@@ -95,8 +95,8 @@ classes:
   documents_display: '8,778'
   sources: 40
 - head: school
-  documents: 5519
-  documents_display: '5,519'
+  documents: 5850
+  documents_display: '5,850'
   sources: 19
 - head: exegesis
   documents: 3938
@@ -123,9 +123,9 @@ classes:
   documents_display: '48'
   sources: 4
 unclassified_sources: 134
-unknown_documents: 50181
-unknown_documents_display: '50,181'
-unmapped_documents: 16928
-unmapped_documents_display: '16,928'
-unclassified_documents: 772284
-unclassified_documents_display: '772,284'
+unknown_documents: 50423
+unknown_documents_display: '50,423'
+unmapped_documents: 16931
+unmapped_documents_display: '16,931'
+unclassified_documents: 768891
+unclassified_documents_display: '768,891'
