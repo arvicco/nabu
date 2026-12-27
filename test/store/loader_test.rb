@@ -815,6 +815,51 @@ module Store
       assert_accounting!(documents: 3, passages: 7, context: "after the rule let it through")
     end
 
+    # TestAdapter variant that declines one file AT DISCOVERY by rule (the
+    # sii-clean shape: counted in its discovery skips, never yielded) and
+    # names the declined urn (Adapter#rule_skipped_urns).
+    class DiscoverySkippingAdapter < TestAdapter
+      def discover(workdir, &block)
+        return enum_for(:discover, workdir) unless block
+
+        super { |ref| block.call(ref) unless ref.id == BETA_URN }
+      end
+
+      def rule_skipped_urns(_workdir) = Set[BETA_URN]
+    end
+
+    # A held document whose file is still there but is now declined at
+    # discovery: the sweep withdraws it as skipped-by-rule, never
+    # "upstream-gone".
+    def test_a_discovery_rule_skip_is_withdrawn_as_skipped_by_rule
+      @loader.load_from(TestAdapter.new, workdir: FIXTURES)
+
+      report = @loader.load_from(DiscoverySkippingAdapter.new, workdir: FIXTURES, full: true)
+
+      assert_equal 1, report.withdrawn
+      assert_equal [true, Nabu::Store::Loader::SKIPPED_BY_RULE], [beta_row.withdrawn, beta_row.withdrawn_reason]
+      assert_equal [Nabu::Store::Loader::SKIPPED_BY_RULE], revisions(urn: BETA_URN, event: "withdrawn").map(&:reason)
+    end
+
+    # A document withdrawn "upstream-gone" before its adapter named the rule
+    # that declines it is re-worded on the next full load — once.
+    def test_an_upstream_gone_withdrawal_the_adapter_names_as_a_rule_skip_is_reworded
+      @loader.load_from(TestAdapter.new, workdir: FIXTURES)
+      plain = Class.new(DiscoverySkippingAdapter) { define_method(:rule_skipped_urns) { |_workdir| nil } }
+      @loader.load_from(plain.new, workdir: FIXTURES, full: true)
+      assert_equal Nabu::Store::Loader::UPSTREAM_GONE, beta_row.withdrawn_reason
+
+      report = @loader.load_from(DiscoverySkippingAdapter.new, workdir: FIXTURES, full: true)
+
+      assert_equal 0, report.withdrawn, "already withdrawn: re-worded, not withdrawn again"
+      assert_equal [true, Nabu::Store::Loader::SKIPPED_BY_RULE], [beta_row.withdrawn, beta_row.withdrawn_reason]
+      assert_equal 1, provenance_events(event: "withdrawal-reworded").size
+      @loader.load_from(DiscoverySkippingAdapter.new, workdir: FIXTURES, full: true)
+      assert_equal 1, provenance_events(event: "withdrawal-reworded").size, "steady state: no second event"
+      partial = @loader.load_from(DiscoverySkippingAdapter.new, workdir: FIXTURES, full: false)
+      assert_equal 0, partial.withdrawn
+    end
+
     def test_partial_load_never_withdraws_a_rule_skipped_document
       @loader.load_from(TestAdapter.new, workdir: FIXTURES)
 
