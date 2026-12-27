@@ -211,14 +211,16 @@ module Nabu
 
       # Enumerate the source's documents in urn order — withdrawn/retired rows
       # INCLUDED and flagged (this is the inspection lens; +withdrawn_only+
-      # narrows to exactly them). +limit+ 0 = unlimited; Page#total is always
-      # the filtered whole.
+      # narrows to exactly them). +limit+ 0 = unlimited; +offset+ skips that
+      # many rows first; Page#total is always the filtered whole. +exclude+
+      # keeps out documents whose effective licence class it names (the
+      # assistant surface's held-out classes).
       def documents(slug, lang: nil, license: nil, withdrawn_only: false,
-                    from: nil, to: nil, limit: DEFAULT_LIMIT, prefix: nil)
+                    from: nil, to: nil, limit: DEFAULT_LIMIT, prefix: nil, offset: 0, exclude: nil)
         source = source_row!(slug)
         if language_grain?(source)
           return dossiers(lang: lang, license: license, withdrawn_only: withdrawn_only,
-                          from: from, to: to, limit: limit, prefix: prefix)
+                          from: from, to: to, limit: limit, prefix: prefix, offset: offset)
         end
         if source_grain?(source)
           raise Error, "the source-dossier shelf's records render on each source's card — " \
@@ -233,6 +235,7 @@ module Nabu
                   .where(Sequel[:sources][:slug] => slug)
         dataset = dataset.where(Sequel[:documents][:language] => Nabu::Query::LanguageAliases.variants(lang)) if lang
         dataset = dataset.where(license_expr => license) if license
+        dataset = dataset.exclude(license_expr => exclude) if exclude&.any?
         if withdrawn_only
           dataset = dataset.where(
             Sequel.expr(Sequel[:documents][:withdrawn] => true) |
@@ -240,7 +243,7 @@ module Nabu
           )
         end
         dataset = dataset.where(timeline_exists(from: from, to: to, place: nil)) if from || to
-        page(dataset.order(Sequel[:documents][:urn]), limit) { |row| build_doc_row(row) }
+        page(dataset.order(Sequel[:documents][:urn]), limit, offset) { |row| build_doc_row(row) }
       end
 
       # The natural listing mode for +slug+ by content kind (P44-r1): a
@@ -385,7 +388,7 @@ module Nabu
       # The dossier shelf's --documents: one row per language code (name and
       # family lanes joined in), code order. Document-shaped filters are
       # honestly inapplicable here — a named error, never a silent empty.
-      def dossiers(lang:, license:, withdrawn_only:, from:, to:, limit:, prefix:)
+      def dossiers(lang:, license:, withdrawn_only:, from:, to:, limit:, prefix:, offset: 0)
         if lang || license || withdrawn_only || from || to
           raise Error, "the dossier shelf holds language records — only --prefix and --limit apply"
         end
@@ -394,7 +397,8 @@ module Nabu
         codes = codes.select { |code| code.start_with?(prefix) } if prefix
         names = record_lane("name")
         families = record_lane("family")
-        rows = (limit.positive? ? codes.first(limit) : codes).map do |code|
+        shown = codes.drop(offset.to_i)
+        rows = (limit.positive? ? shown.first(limit) : shown).map do |code|
           DossierRow.new(code: code, name: names[code], family: families[code])
         end
         Page.new(rows: rows, total: codes.size)
@@ -885,9 +889,10 @@ module Nabu
 
       # -- enumeration plumbing ----------------------------------------------
 
-      def page(dataset, limit, &)
+      def page(dataset, limit, offset = 0, &)
         total = dataset.count
-        rows = (limit.to_i.positive? ? dataset.limit(limit.to_i) : dataset).all
+        rows = limit.to_i.positive? ? dataset.limit(limit.to_i, offset.to_i) : dataset.offset(offset.to_i)
+        rows = rows.all
         Page.new(rows: rows.map(&), total: total)
       end
 

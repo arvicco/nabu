@@ -242,6 +242,10 @@ module Nabu
                      desc: "Enumerate a dictionary source's entries (headword + gloss)"
     option :collections, type: :boolean, default: false,
                          desc: "Collection → document count for manifest-collection shelves"
+    option :authors, type: :boolean, default: false,
+                     desc: "Browse the authors the documents name, most documents first (SOURCE optional)"
+    option :works, type: :boolean, default: false,
+                   desc: "Browse the works held more than once, most holdings first (SOURCE optional)"
     option :loans, type: :string, banner: "[CODE]", lazy_default: "",
                    desc: "With a SOURCE: the loan-origin census (no CODE), or the documents carrying " \
                          "CODE loan tokens, most-saturated first (P17-1 annotations — Coptic Scriptorium)"
@@ -249,8 +253,14 @@ module Nabu
                      desc: "The one-page grouped map: every source's description under family headers"
     option :limit, type: :numeric, default: Nabu::Query::List::DEFAULT_LIMIT,
                    desc: "Maximum rows per enumeration (default #{Nabu::Query::List::DEFAULT_LIMIT}; 0 = all)"
+    option :author, type: :string, banner: "NAME",
+                    desc: "With --works: one author's works (the name or part of it, any case), works held once " \
+                          "included"
+    option :offset, type: :numeric, default: 0,
+                    desc: "Skip this many rows of an enumeration first (the next page: --offset 50)"
     option :prefix, type: :string, banner: "STR",
-                    desc: "With --entries: folded headword prefix (bh finds *bʰer-)"
+                    desc: "With --entries: folded headword prefix (bh finds *bʰer-); with --authors/--works: " \
+                          "the name's first letters, any case"
     option :lang, type: :string,
                   desc: "Restrict to one language; bare `list SOURCE --lang CODE` implies the natural " \
                         "mode (dictionary → entries, text → documents)"
@@ -334,6 +344,8 @@ module Nabu
         print_axis_enable_hint(view, registry, axes, catalog_slugs: census.map(&:slug))
       elsif options[:sources]
         print_source_map(query.source_groups, Nabu::SourceRegistry.load(config.sources_path))
+      elsif options[:authors] || options[:works]
+        print_list_browse(catalog, slug)
       elsif slug.empty?
         registry = Nabu::SourceRegistry.load(config.sources_path)
         view = focus_view(config, registry, catalog: catalog)
@@ -356,7 +368,8 @@ module Nabu
         say implied_mode_header(:documents, slug, options[:lang]) if implied
         print_list_documents(query.documents(slug, lang: options[:lang], license: options[:license],
                                                    withdrawn_only: options[:withdrawn], from: from, to: to,
-                                                   limit: options[:limit].to_i, prefix: options[:prefix]))
+                                                   limit: options[:limit].to_i, prefix: options[:prefix],
+                                                   offset: list_offset))
         say_window_left_out(source: slug, license: options[:license]) unless options[:withdrawn]
       elsif options[:entries] || implied == :entries
         say implied_mode_header(:entries, slug, options[:lang]) if implied
@@ -377,6 +390,8 @@ module Nabu
         # when that source is not yet enabled (silence otherwise).
         print_source_enable_hint(view, registry, slug)
       end
+    rescue Nabu::Query::Browse::Error => e
+      raise Thor::Error, e.message
     rescue Nabu::Query::List::Error => e
       # Unknown source slug: a clean stderr line naming the valid slugs —
       # unless the registry KNOWS the slug (P77-r5): registered-but-unsynced
@@ -398,7 +413,7 @@ module Nabu
       # only where it means something — a wrong combination is a named
       # error, never a silently ignored flag.
       def validate_list_flags!(slug)
-        modes = %i[documents entries collections].select { |flag| options[flag] }
+        modes = %i[documents entries collections authors works].select { |flag| options[flag] }
         modes << :loans if options[:loans]
         if options[:sources] && (!slug.empty? || modes.any? || options.values_at(
           "long", "export-source-dossiers", "dry-run", "prefix", "lang", "license",
@@ -425,7 +440,8 @@ module Nabu
                              "it composes with nothing (per-source dating sits on `list SOURCE`)"
         end
         if modes.size > 1
-          raise Thor::Error, "list: give one of --documents, --entries, --collections, --loans per invocation"
+          raise Thor::Error, "list: give one of --documents, --entries, --collections, --authors, --works, " \
+                             "--loans per invocation"
         end
         if slug.empty? && modes == [:loans]
           # A library-wide loans census would read every passage's
@@ -433,7 +449,10 @@ module Nabu
           raise Thor::Error, "list: give a SOURCE with --loans — the census reads one source's loan " \
                              "annotations (nabu list coptic-scriptorium --loans)"
         end
-        raise Thor::Error, "list: give a SOURCE with --#{modes.first}" if slug.empty? && modes.any?
+        browse = modes.intersect?(%i[authors works])
+        raise Thor::Error, "list: --author lists an author's works — give it with --works" if
+          options[:author] && !options[:works]
+        raise Thor::Error, "list: give a SOURCE with --#{modes.first}" if slug.empty? && modes.any? && !browse
         if options[:"export-source-dossiers"] && (!slug.empty? || modes.any?)
           raise Thor::Error, "list: --export-source-dossiers scaffolds ALL registered sources — " \
                              "no SOURCE, no enumeration"
@@ -444,7 +463,7 @@ module Nabu
         if options[:long] && (!slug.empty? || modes.any?)
           raise Thor::Error, "list: --long expands the bare census — drop the SOURCE/enumeration flags"
         end
-        if options[:prefix] && !options[:entries] && !options[:documents]
+        if options[:prefix] && !options[:entries] && !options[:documents] && !browse
           raise Thor::Error, "list: --prefix filters headwords/dossier codes — use it with --entries " \
                              "or --documents"
         end
@@ -453,7 +472,7 @@ module Nabu
         unless doc_only.empty? || options[:documents]
           raise Thor::Error, "list: --#{doc_only.first} composes with --documents"
         end
-        return if options[:lang].nil? || options[:documents] || options[:entries]
+        return if options[:lang].nil? || options[:documents] || options[:entries] || browse
 
         # Bare `list SOURCE --lang X` no longer refuses — it IMPLIES the
         # natural enumeration (dictionary → entries, text → documents;
@@ -1107,8 +1126,40 @@ module Nabu
 
       # The honest truncation tail every list enumeration shares.
       def print_list_tail(page)
-        more = page.total - page.rows.size
+        more = page.total - list_offset - page.rows.size
         say "… #{more} more — raise --limit (0 = all)" if more.positive?
+      end
+
+      # --offset: rows skipped before the page (0 or more).
+      def list_offset
+        offset = options[:offset].to_i
+        raise Thor::Error, "list: --offset takes 0 or more" if offset.negative?
+
+        offset
+      end
+
+      # --authors / --works (Query::Browse): the library's authors or its
+      # works held more than once, in SOURCE when one is named, most
+      # documents first; the same rows the assistant's list tool serves.
+      def print_list_browse(catalog, slug)
+        browse = Nabu::Query::Browse.new(catalog: catalog)
+        args = { source: (slug unless slug.empty?), lang: options[:lang], prefix: options[:prefix],
+                 limit: options[:limit].to_i, offset: list_offset }
+        if options[:works] && !browse.works_available? && !options[:author]
+          return say("the work registry is not built in this catalogue yet — the next rebuild builds it")
+        end
+
+        page = options[:works] ? browse.works(**args, author: options[:author]) : browse.authors(**args)
+        return say(options[:works] ? "no works match" : "no authors match") if page.rows.empty?
+
+        page.rows.each { |row| say list_browse_line(row) }
+        print_list_tail(page)
+      end
+
+      def list_browse_line(row)
+        return "#{row.author} — #{row.documents}" if row.is_a?(Nabu::Query::Browse::AuthorRow)
+
+        "#{row.title} (#{row.key})#{" [#{row.language}]" if row.language} — #{row.documents}"
       end
 
       # House-width prose wrap for the card's description lane (P24-0) —

@@ -102,6 +102,43 @@ module Nabu
         @excluded = excluded
       end
 
+      # The tree as indented text lines (the command line's
+      # `etym --descent`): each drawn node under its parent, the walked
+      # line marked, the relation its source states, what was not drawn
+      # counted, then the other entries it can be drawn from. +record+ is
+      # #build's payload (symbol keys).
+      def self.text_lines(record)
+        nodes = record.fetch(:nodes)
+        by_parent = nodes.group_by { |node| node[:parent] }
+        relations = record.fetch(:edges).select { |edge| edge[:tree] }.to_h { |edge| [edge[:to], edge[:relation]] }
+        lines = ["  line of descent:"]
+        walk = lambda do |node, depth|
+          lines << text_line(node, depth, relations[node[:id]])
+          by_parent.fetch(node[:id], []).each { |child| walk.call(child, depth + 1) }
+        end
+        roots = nodes.select { |node| node[:parent].nil? || nodes.none? { |other| other[:id] == node[:parent] } }
+        roots.each { |root| walk.call(root, 0) }
+        not_drawn = record.fetch(:not_drawn)
+        lines << "    (#{not_drawn[:nodes]} more words not drawn)" if not_drawn[:nodes].positive?
+        record.fetch(:other_entries).each do |other|
+          lines << "    also drawable from: #{other[:headword]} [#{other[:language]}] #{other[:urn]}"
+        end
+        lines
+      end
+
+      def self.text_line(node, depth, relation)
+        form = node[:reconstructed] && !node[:form].to_s.start_with?("*") ? "*#{node[:form]}" : node[:form]
+        roman = " (#{node[:roman]})" if node[:roman] && node[:roman] != node[:form]
+        mark = if node[:query] then "  ← the word asked"
+               elsif node[:walked] then "  ← its line"
+               end
+        hidden = node[:children_hidden].to_i
+        more = " (+#{hidden} more)" if hidden.positive?
+        "    #{'  ' * depth}#{form}#{roman} [#{node[:language]}]#{" #{relation}" if relation} " \
+          "id #{node[:id]}#{more}#{mark}"
+      end
+      private_class_method :text_line
+
       # The tree for +results+ (Etym::Result values, already licence-
       # filtered at the top, the asked word as each one's matched reflex);
       # nil when there is nothing to draw.

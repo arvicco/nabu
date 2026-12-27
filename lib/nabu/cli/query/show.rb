@@ -179,11 +179,14 @@ module Nabu
                              "(needs the synced nabu-data module)"
     option :context, type: :numeric, banner: "N",
                      desc: "With a passage urn: also list the N lines before and after it, the passage marked »"
+    option :max_passages, type: :numeric, banner: "N",
+                          desc: "Stop a document, range or --parallel listing after N lines (the rest counted)"
     display_option
     def show(urn = nil)
       urn = urn.to_s.strip
       display_mode
       check_show_context!
+      check_show_max_passages!
       if options[:tokens] && (options[:random] || options[:parallel])
         raise Thor::Error, "show: --tokens does not compose with --random/--parallel"
       end
@@ -275,6 +278,28 @@ module Nabu
       # --context N: a count from 1, a urn of its own (not --random or
       # --parallel); whether the urn is a passage is known only once it
       # resolves (#print_show_context).
+      def check_show_max_passages!
+        cap = options[:max_passages]
+        return if cap.nil?
+        raise Thor::Error, "show: --max-passages does not compose with --random" if options[:random]
+        return if cap.to_i == cap && cap.to_i.positive?
+
+        raise Thor::Error, "show: --max-passages takes a count from 1"
+      end
+
+      # The lines a listing prints under --max-passages (all without it),
+      # and the line saying how many were left out.
+      def show_capped(lines)
+        cap = options[:max_passages]
+        cap ? lines.first(cap.to_i) : lines
+      end
+
+      def say_show_cut(lines, shown)
+        return if shown.size >= lines.size
+
+        say "  … #{lines.size - shown.size} more not shown — the first #{shown.size} of #{lines.size}"
+      end
+
       def check_show_context!
         return if options[:context].nil?
 
@@ -585,11 +610,13 @@ module Nabu
         print_facets(document.facets, language: document.language)
         print_work_footer(catalog, document) if catalog
         say "  passages (#{document.passages.size}):"
-        document.passages.each do |line|
+        shown = show_capped(document.passages)
+        shown.each do |line|
           say "    #{passage_label(document, line)}#{withdrawn_tag(line.withdrawn)}  " \
               "#{display_text(line.text, document.language,
                               source: document.source_slug, annotations: line.annotations)}"
         end
+        say_show_cut(document.passages, shown)
         print_unreadable_annotations_count(document.passages)
       end
 
@@ -607,11 +634,13 @@ module Nabu
         print_work_footer(catalog, range) if catalog
         say "  range: #{range.start_urn} … #{range.end_urn}  " \
             "[#{range.passages.size} of #{range.total} passages]"
-        range.passages.each do |line|
+        shown = show_capped(range.passages)
+        shown.each do |line|
           say "    #{passage_label(range, line)}#{withdrawn_tag(line.withdrawn)}  " \
               "#{display_text(line.text, range.language,
                               source: range.source_slug, annotations: line.annotations)}"
         end
+        say_show_cut(range.passages, shown)
         print_unreadable_annotations_count(range.passages)
       end
 
@@ -858,7 +887,9 @@ module Nabu
         say "  #{parallel_counts(result)}"
         say "  #{result.alignment_note}" if result.alignment_note
         width = [result.left.language.to_s.length, result.right.language.to_s.length].max + 2
-        result.groups.each { |group| print_parallel_group(group, result, width) }
+        shown = show_capped(result.groups)
+        shown.each { |group| print_parallel_group(group, result, width) }
+        say_show_cut(result.groups, shown)
       end
 
       def print_parallel_group(group, result, width)

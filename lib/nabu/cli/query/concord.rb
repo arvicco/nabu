@@ -121,6 +121,8 @@ module Nabu
     option :script, type: :string, banner: "TAG", desc: "Script filter, ISO 15924-style registry tag (latn, xsux)"
     option :loans, type: :string, banner: "CODE", desc: "Keep passages carrying a loan token of this origin code"
     option :limit, type: :numeric, default: 20, desc: "Maximum number of KWIC lines shown"
+    option :offset, type: :numeric, default: 0,
+                    desc: "Skip this many lines first, in the lines' order (the next page: --offset 20)"
     option :width, type: :numeric, default: Nabu::Query::Concord::DEFAULT_WIDTH,
                    desc: "Context characters per side (default #{Nabu::Query::Concord::DEFAULT_WIDTH})"
     option :lemma, type: :string, banner: "FORM",
@@ -159,16 +161,18 @@ module Nabu
         catalog: catalog, fulltext: fulltext, lects: require_lects!(config, options[:lect]) || :auto,
         places: (Nabu::Places.load_default(canonical_dir: config.canonical_dir) if options[:place])
       )
+      offset = request[:offset]
       page = concordance.page(
         query.empty? ? nil : query, lemma: lemma, lang: options[:lang], license: options[:license],
-                                    limit: options[:limit].to_i, width: options[:width].to_i, filters: filters,
+                                    limit: offset + options[:limit].to_i, width: options[:width].to_i,
+                                    filters: filters,
                                     sort: options[:sort], sample: request[:sample], seed: request[:seed],
                                     all: !options[:out].nil?
       )
       if options[:out]
         write_concordance(page, request, catalog: catalog, config: config)
       else
-        print_concord_page(page)
+        print_concord_page(page, offset: offset)
         print_display_footer
       end
       say_window_left_out(**filters.except(:from, :to, :lect, :loans, :script),
@@ -211,7 +215,7 @@ module Nabu
 
         Nabu::Query::ConcordExport.format_for(options[:format], options[:out]) if options[:out]
         { query: (query unless query.empty?), lemma: lemma, sort: options[:sort], sample: sample,
-          seed: options[:seed]&.to_i, width: options[:width].to_i }
+          seed: options[:seed]&.to_i, width: options[:width].to_i, offset: concord_offset(sample) }
       end
 
       # The document filters, as Concord takes them (TEXT_FILTERS keys);
@@ -232,11 +236,31 @@ module Nabu
       end
 
       # Render a page: the KWIC lines, the notes, the total line.
-      def print_concord_page(page)
-        print_concord_rows(page.rows.select(&:located))
-        print_unlocated_rows(page.rows.reject(&:located))
+      def print_concord_page(page, offset: 0)
+        rows = page.rows.drop(offset)
+        print_concord_rows(rows.select(&:located))
+        print_unlocated_rows(rows.reject(&:located))
         concord_notes(page).each { |note| say "note: #{note}" }
-        say(page.rows.empty? ? "no matches#{' among the occurrences read' if page.bounded}" : concord_footer(page))
+        if rows.empty?
+          return say("no lines past the first #{offset}") if offset.positive? && page.rows.any?
+
+          return say("no matches#{' among the occurrences read' if page.bounded}")
+        end
+
+        footer = concord_footer(page.with(rows: rows))
+        say(offset.positive? ? "#{footer} — lines #{offset + 1}–#{offset + rows.size}" : footer)
+      end
+
+      # --offset: lines skipped first (0 or more); a sample is drawn whole
+      # and an --out file holds every line, so neither pages.
+      def concord_offset(sample)
+        offset = options[:offset].to_i
+        raise Thor::Error, "concord: --offset takes 0 or more" if offset.negative?
+        return offset if offset.zero?
+        raise Thor::Error, "concord: --offset pages the lines in order — a sample is drawn whole" if sample
+        raise Thor::Error, "concord: --offset pages the printed lines — --out writes every line" if options[:out]
+
+        offset
       end
 
       # The page's notes, and what a page over part of the matches means.

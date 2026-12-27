@@ -315,6 +315,15 @@ module Query
       assert_equal 4, list.documents("ccmh", limit: 0).rows.size, "limit 0 is unlimited"
     end
 
+    def test_documents_offset_pages_on_and_exclude_holds_classes_out
+      seed_document_pile
+      page = list.documents("ccmh", limit: 2, offset: 2)
+
+      assert_equal %w[urn:nabu:ccmh:mar:mk urn:nabu:ccmh:mar:mt], page.rows.map(&:urn)
+      assert_equal 4, page.total
+      assert_equal 0, list.documents("ccmh", exclude: %w[nc]).total, "the source's class held out"
+    end
+
     def test_documents_lang_license_and_withdrawn_filters
       seed_document_pile
       assert_equal ["urn:nabu:ccmh:mar:mk"], list.documents("ccmh", lang: "grc").rows.map(&:urn)

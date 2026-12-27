@@ -198,6 +198,20 @@ module MCP
       ].each { |args| assert_law("nabu_char", args, :sign_ids) }
     end
 
+    def test_list_commands_enumerate_the_same_rows
+      [
+        { "source" => "texts" },
+        { "source" => "texts", "lang" => "grc", "limit" => 2, "offset" => 1 },
+        { "browse" => "documents", "source" => "texts", "limit" => 3 }
+      ].each { |args| assert_law("nabu_list", args, :list_urns) }
+    end
+
+    def test_a_later_search_page_is_the_first_page_named_in_its_note
+      record = tool_record("nabu_search", { "query" => "arma", "limit" => 1, "offset" => 1 })
+
+      assert_match(/starts at hit 2/, record.fetch("command_note"))
+    end
+
     def test_etym_commands_walk_the_same_reconstructions
       [
         { "lemma" => "pater", "lang" => "lat", "limit" => 10 },
@@ -234,9 +248,39 @@ module MCP
 
     # The arguments a command_note stands for, per tool.
     NOTED_ARGUMENTS = {
-      "nabu_concord" => %w[offset], "nabu_show" => %w[max_passages], "nabu_char" => %w[limit offset],
-      "nabu_etym" => %w[expand entry], "nabu_search" => %w[sense sense_gloss], "nabu_define" => []
+      "nabu_concord" => %w[by_century], "nabu_show" => [], "nabu_char" => %w[tone],
+      "nabu_etym" => [], "nabu_search" => %w[sense sense_gloss offset total], "nabu_define" => [],
+      "nabu_list" => []
     }.freeze
+
+    # The pages' arguments the command line once lacked (a later line of
+    # concordance, show's line cap, a page of a Han reading list, the
+    # line of descent's entry and opened node) are written as options now:
+    # the record carries no note for them.
+    def test_the_page_arguments_need_no_note
+      [
+        ["nabu_concord", { "query" => "Rome's", "limit" => 1, "offset" => 1 }],
+        ["nabu_show", { "urn" => AENEID, "max_passages" => 2 }],
+        ["nabu_char", { "query" => "qi", "as" => "han-reading", "limit" => 1, "offset" => 1 }],
+        ["nabu_etym", { "lemma" => "pater", "lang" => "lat", "expand" => "n0" }]
+      ].each do |tool, args|
+        record = tool_record(tool, args)
+
+        assert_nil record["command_note"], "#{tool} #{args}: #{record['command_note']}"
+      end
+    end
+
+    def test_etym_descent_prints_the_line_the_tool_draws
+      record = tool_record("nabu_etym", { "lemma" => "pater", "lang" => "lat" })
+      out, err, status = run_cli(%w[etym pater --lang lat --descent])
+
+      assert_nil status, err
+      assert_match(/^  line of descent:$/, out)
+      refute_empty record.dig("descent", "nodes")
+      record.dig("descent", "nodes").each do |node|
+        assert_includes out, "id #{node.fetch('id')}", "the drawn node #{node['form']} is printed"
+      end
+    end
 
     private
 
@@ -301,6 +345,14 @@ module MCP
     end
 
     # -- what each side answered ---------------------------------------------------------
+
+    def list_urns(record, _tool)
+      record.fetch("rows").map { |row| row.fetch("urn") }
+    end
+
+    def cli_list_urns(out, _record)
+      out.lines.filter_map { |line| line[/\A(urn:\S+) — /, 1] }
+    end
 
     def hit_urns(record, _tool)
       record.fetch("matches").map { |hit| hit.fetch("urn") }

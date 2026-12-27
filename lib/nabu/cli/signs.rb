@@ -194,6 +194,10 @@ module Nabu
     option :long, type: :boolean, default: false,
                   desc: "Han cards: print every TLS entry, sense and note in full (the default card " \
                         "names TLS's concepts on one line and counts what it leaves out)"
+    option :limit, type: :numeric, banner: "N",
+                   desc: "Han reading lists: characters per page (default: all)"
+    option :offset, type: :numeric, default: 0, banner: "N",
+                    desc: "Han reading lists: characters to skip first (the next page)"
     option :as, type: :string, banner: "LENS",
                 desc: "Read the input in ONE lens: " \
                       "#{Nabu::Query::SignLookup::QUALIFIERS.keys.join(' · ')} " \
@@ -509,6 +513,16 @@ module Nabu
         raise Thor::Error, "char --as: #{e.message}"
       end
 
+      # --limit/--offset: a Han reading list's page (all of it by default).
+      def char_reading_page
+        limit = options[:limit]&.to_i
+        offset = options[:offset].to_i
+        raise Thor::Error, "char: --limit takes a count from 1" if limit && !limit.positive?
+        raise Thor::Error, "char: --offset takes 0 or more" if offset.negative?
+
+        { limit: limit, offset: offset }
+      end
+
       def char_as_lens(config, input, qualifier)
         case qualifier
         when "identity" then identity_char_card(config, input)
@@ -544,7 +558,7 @@ module Nabu
           jsesh: -> { Nabu::JseshSigns.load_default(config: config) },
           ucd: -> { Nabu::Ucd.load_default(config: config) }
         )
-        answer = Nabu::Query::SignLookup.new(sources).run(input, as: qualifier)
+        answer = Nabu::Query::SignLookup.new(sources).run(input, as: qualifier, **char_reading_page)
         return false if answer.groups.empty?
 
         emit_sign_answer(answer)
@@ -606,7 +620,7 @@ module Nabu
             say "  … #{matches.size - shown.size} more — nabu char #{input} --as han-reading lists them all"
           end
         else
-          print_reading_matches(input, matches)
+          print_reading_matches(input, matches, total: group.payload["total"], offset: group.payload["offset"].to_i)
         end
         say "(the characters the library's texts carry most come first)" if group.payload["order"] == "attestation"
         print_reading_tones(input, group.payload["tones"] || {})
@@ -974,15 +988,17 @@ module Nabu
         if options[:json]
           say JSON.pretty_generate(Nabu::Query::Char.reading_json_payload(input, matches))
         else
-          print_reading_matches(input, matches)
+          print_reading_matches(input, matches, total: group.payload["total"], offset: group.payload["offset"].to_i)
         end
         true
       ensure
         catalog&.disconnect
       end
 
-      def print_reading_matches(input, matches)
-        say "#{input}: #{matches.size} Han character(s) carry this reading — " \
+      def print_reading_matches(input, matches, total: nil, offset: 0)
+        total ||= matches.size
+        page = " (#{offset + 1}–#{offset + matches.size} shown)" if total > matches.size
+        say "#{input}: #{total} Han character(s) carry this reading#{page} — " \
             "nabu char <glyph> for a card:"
         labels = matches.map do |match|
           kind = match.kind == "pinyin" ? "" : " (#{match.kind})"

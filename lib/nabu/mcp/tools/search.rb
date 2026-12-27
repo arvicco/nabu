@@ -309,6 +309,13 @@ module Nabu
                                "automatic (silver) lemmatization." },
           limit: { type: "integer", minimum: 1, maximum: SEARCH_MAX_LIMIT,
                    default: SEARCH_DEFAULT_LIMIT, description: "Maximum hits returned." },
+          offset: { type: "integer", minimum: 0, default: 0,
+                    description: "Hits to skip first, in the page's order (the next page: offset + limit). " \
+                                 "Query or lemma; not with count." },
+          total: { type: "boolean", default: false,
+                   description: "Also return `total`, the exact number of matching passages under the " \
+                                "filters (as count gives it), beside the page. Query or lemma; not with " \
+                                "near/words/scan/count." },
           include_restricted: INCLUDE_RESTRICTED_SCHEMA
         },
         additionalProperties: false
@@ -318,6 +325,15 @@ module Nabu
       # by_work before folding them one per passage held (the CLI's
       # BY_WORK_FETCH): a fetch multiplier, not a corpus census.
       SEARCH_BY_WORK_FETCH = 5
+
+      # How long the exact total beside a page may count before it is
+      # stopped and said instead (the `count` lane has no limit).
+      # const: a response-time budget for a page, not a corpus claim
+      TOTAL_BUDGET_S = 5
+
+      # The count beside a page ran past TOTAL_BUDGET_S (raised into the
+      # counting thread by the watchdog, rescued at once).
+      class TotalOverBudget < Nabu::Error; end
 
       # The by_work note clause: what folded and how.
       BY_WORK_NOTE = "by_work: one hit per passage held — the copies other sources hold (the same work at the " \
@@ -448,6 +464,7 @@ module Nabu
         script = search_script(args)
         sort = search_sort(args, mode, near)
         walk = search_walk(args, near: near, words: words)
+        offset, with_total = search_paging(args, walk: walk, near: near, words: words)
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         source, sources = search_scope(args, catalog)
         fulltext = search_index(mode) or return note(mode == :lemma ? LEMMA_REBUILDING_NOTE : REBUILDING_NOTE)
@@ -470,7 +487,8 @@ module Nabu
         by_work = search_by_work?(args, plain)
         tier_scope = search_tier_scope(args, plain, source)
         precedence = plain && Query::Precedence.phrase(term, args["lang"])
-        fetch = (limit + 1) * [by_work ? SEARCH_BY_WORK_FETCH : 1, precedence ? Query::Precedence::SEARCH_FETCH : 1].max
+        fetch = (offset + limit + 1) *
+                [by_work ? SEARCH_BY_WORK_FETCH : 1, precedence ? Query::Precedence::SEARCH_FETCH : 1].max
         results, incomplete, rank_note, meter_note, words_note, word_grain, place_note, date_note, searcher =
           run_search(mode, term, catalog: catalog, fulltext: fulltext, near: near,
                                  window: window, lang: args["lang"], license: license,
@@ -483,16 +501,28 @@ module Nabu
         admit = ->(result) { !EXCLUDED_LICENSE_CLASSES.include?(result.license_class) } unless include_restricted
         results = results.select(&admit) if admit
         results, groups, moved = order_and_fold(results, term: term, lang: args["lang"], catalog: catalog,
-                                                         fulltext: fulltext, limit: limit,
+                                                         fulltext: fulltext, limit: offset + limit,
                                                          precedence: precedence && rank_note.nil?, by_work: by_work,
                                                          searcher: searcher, admit: admit)
+        results = results.drop(offset)
+        groups = groups&.drop(offset)
+        if with_total
+          total = budgeted_total(catalog, fulltext) do
+            exact_total(mode, term, catalog: catalog, fulltext: fulltext, include_restricted: include_restricted,
+                                    filters: filters)
+          end
+        end
+        return past_last_page(offset, total, left_out) if offset.positive? && results.empty?
+
         miss = mode == :lemma && near.nil? && results.empty?
         form_of = (lemma_form_of(term, args["lang"], catalog, fulltext) if miss)
-        render_search(results, limit: limit, catalog: catalog, incomplete: incomplete, rank_note: rank_note,
-                               meter_note: meter_note, word_grain: word_grain, word_grain_note: words_note,
-                               place_note: place_note, groups: groups, precedence: moved, date_note: date_note,
-                               form_of: form_of, left_out: left_out,
-                               tier: tier_record(tier_scope, searcher, short: results.size < limit, source: source))
+        page = render_search(results, limit: limit, catalog: catalog, incomplete: incomplete, rank_note: rank_note,
+                                      meter_note: meter_note, word_grain: word_grain, word_grain_note: words_note,
+                                      place_note: place_note, groups: groups, precedence: moved,
+                                      date_note: date_note, form_of: form_of, left_out: left_out,
+                                      tier: tier_record(tier_scope, searcher, short: results.size < limit,
+                                                                              source: source))
+        with_page_keys(page, offset: offset, total: total)
       rescue Query::MorphFacets::Error, Query::TokenGlosses::Error => e
         raise InvalidArguments, e.message
       end
@@ -796,18 +826,8 @@ module Nabu
       # include_restricted — subtracted class by class, so the number never
       # reveals what the page would withhold.
       def count_search(mode, term, catalog:, fulltext:, include_restricted:, filters:, left_out: nil)
-        exclude = include_restricted ? [] : EXCLUDED_LICENSE_CLASSES
-        total = search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters, exclude: exclude)
-        @counted_stage = @counter.language_stage
-        @counted_copies = @counter.respond_to?(:copies_note) ? @counter.copies_note : nil
-        @counted_floor = @counter.respond_to?(:count_note) ? @counter.count_note : nil
-        # The lemma count holds the classes out itself (layer rows by their
-        # own class, LemmaSearch#count); the text count subtracts them here.
-        if mode != :lemma && !include_restricted && filters[:license].nil?
-          total -= EXCLUDED_LICENSE_CLASSES.sum do |klass|
-            search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters.merge(license: klass))
-          end
-        end
+        total = exact_total(mode, term, catalog: catalog, fulltext: fulltext, include_restricted: include_restricted,
+                                        filters: filters)
         held_out = include_restricted ? "" : " (restricted license classes held out)"
         stage = @counted_stage
         within = " in #{stage.name}" if stage
@@ -825,6 +845,124 @@ module Nabu
         json(with_left_out(payload, left_out))
       rescue Nabu::Error => e
         raise InvalidArguments, e.message
+      end
+
+      # The exact total under the filters (count: true, and total: true
+      # beside a page). Restricted license classes are held out unless
+      # include_restricted; @counted_floor is set when only a floor could
+      # be counted.
+      def exact_total(mode, term, catalog:, fulltext:, include_restricted:, filters:)
+        exclude = include_restricted ? [] : EXCLUDED_LICENSE_CLASSES
+        total = search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters, exclude: exclude)
+        @counted_stage = @counter.language_stage
+        @counted_copies = @counter.respond_to?(:copies_note) ? @counter.copies_note : nil
+        @counted_floor = @counter.respond_to?(:count_note) ? @counter.count_note : nil
+        # The lemma count holds the classes out itself (layer rows by their
+        # own class, LemmaSearch#count); the text count subtracts them here.
+        if mode != :lemma && !include_restricted && filters[:license].nil?
+          total -= EXCLUDED_LICENSE_CLASSES.sum do |klass|
+            search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters.merge(license: klass))
+          end
+        end
+        total
+      end
+
+      # offset/total (the paging pair): [offset, total wanted?]. Offset
+      # pages any query or lemma page but a count (a count has no rows);
+      # total is the count beside a page, so it goes where count goes.
+      def search_paging(args, walk:, near:, words:)
+        offset = int_arg(args, "offset") || 0
+        raise InvalidArguments, "offset is a whole number of 0 or more" if offset.negative?
+        raise InvalidArguments, "count answers a number, not a page — drop offset" if offset.positive? && walk == :count
+
+        with_total = args["total"] == true
+        if with_total && (walk || near || words)
+          raise InvalidArguments, "total counts plain query or lemma search beside its page — not near/words/" \
+                                  "scan, and count already answers the total"
+        end
+        [offset, with_total]
+      end
+
+      # A page past the last match: no matches here, the total when asked.
+      def past_last_page(offset, total, left_out)
+        payload = { matches: [], offset: offset, note: "no matches past the first #{offset}" }
+        payload[:total] = total if total
+        payload[:total_note] = @total_note if @total_note
+        json(with_left_out(payload, left_out))
+      end
+
+      # The exact total beside a page, counted within TOTAL_BUDGET_S: a
+      # count that would take longer (a common word over a large
+      # language) is stopped and said in `total_note`, so a page never
+      # waits minutes for its number; `count` counts it with no limit.
+      def budgeted_total(*databases, &)
+        @total_note = nil
+        connections = databases.compact.uniq
+        with_deadline(connections, TOTAL_BUDGET_S, &)
+      rescue Sequel::DatabaseError, TotalOverBudget => e
+        raise unless e.is_a?(TotalOverBudget) || e.message.match?(/interrupt/i)
+
+        @total_note = "the exact total takes longer than #{TOTAL_BUDGET_S} seconds to count here — " \
+                      "count: true counts it on its own"
+        nil
+      end
+
+      # Runs the block on this thread's connections of +databases+; past
+      # +seconds+ a watchdog interrupts whatever statement runs on them,
+      # again every 50 ms (a count walks in many statements, and an
+      # interrupt stops only the one running), until the block ends.
+      def with_deadline(databases, seconds, held = [], &)
+        if databases.empty?
+          finished = false
+          counting = Thread.current
+          watchdog = Thread.new do
+            sleep seconds
+            stop_at = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 1
+            until finished
+              held.each { |connection| connection.interrupt if connection.respond_to?(:interrupt) }
+              # Work between statements (ids gathered and summed in Ruby)
+              # is stopped too, a second after the statements are.
+              if Process.clock_gettime(Process::CLOCK_MONOTONIC) > stop_at
+                counting.raise(TotalOverBudget, "total over budget")
+                break
+              end
+              sleep 0.05
+            end
+          end
+          begin
+            return yield
+          ensure
+            finished = true
+            watchdog.kill
+            watchdog.join
+          end
+        end
+
+        head, *rest = databases
+        head.synchronize { |connection| with_deadline(rest, seconds, held + [connection], &) }
+      end
+
+      # The paging keys on a page (present-only: offset when positive,
+      # total when asked), and the matches' place in the whole on the note.
+      def with_page_keys(result, offset:, total:)
+        return result unless offset.positive? || total || @total_note
+
+        payload = JSON.parse(result[:content].fetch(0).fetch(:text))
+        return result unless payload.is_a?(Hash) && payload["matches"].is_a?(Array)
+
+        shown = payload["matches"].size
+        if offset.positive? && shown.positive?
+          payload["note"] = "matches #{offset + 1}–#{offset + shown} — #{payload['note']}"
+          payload["offset"] = offset
+        end
+        if total
+          payload["total"] = total
+          payload["total_bounded"] = true if @counted_floor
+        end
+        payload["total_note"] = @total_note if @total_note
+        json(payload)
+      rescue JSON::ParserError
+        result
       end
 
       def search_total(mode, term, catalog:, fulltext:, filters:, exclude: [])

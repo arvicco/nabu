@@ -2495,3 +2495,31 @@ namespace :reconstruction do
     puts "wrote #{path}"
   end
 end
+
+# The parity of the command line and the assistant's tools, generated from
+# the two option lists (Nabu::MCP::Parity, config/mcp_parity.yml): the
+# table as Markdown on stdout, for the tooling board. OUT=FILE writes it
+# there instead. Exits non-zero while a gap has no declared reason.
+namespace :mcp do
+  desc "Print the command line / assistant tool parity table (Markdown; OUT=FILE to write it)"
+  task :parity do
+    require_relative "lib/nabu"
+    require_relative "lib/nabu/cli"
+    require_relative "lib/nabu/mcp/tools"
+    require_relative "lib/nabu/mcp/parity"
+    parity = Nabu::MCP::Parity.load
+    table = parity.markdown(reader_commands: Nabu::ReaderCommands::NAMES)
+    if (out = ENV.fetch("OUT", nil))
+      File.write(out, table)
+      puts "mcp:parity — wrote #{out}"
+    else
+      puts table
+    end
+    closed = parity.stale.map { |gap| "#{gap.tool} #{gap.side} #{gap.name}" }
+    unless closed.empty?
+      warn "mcp:parity — declared gaps now closed (drop them from config/mcp_parity.yml): #{closed.join('; ')}"
+    end
+    missing = parity.undeclared.map { |cell| "#{cell.tool} #{cell.side} #{cell.name}" }
+    abort "mcp:parity — undeclared gaps: #{missing.join('; ')}" unless missing.empty?
+  end
+end

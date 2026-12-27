@@ -62,13 +62,16 @@ module Nabu
       COLLOCATES_CLI_LIMIT = 20
       # const: mirrors the command's own default; the law test pins it.
       KEYWORDS_CLI_LIMIT = 20
+      # const: mirrors the command's own default; the law test pins it.
+      LIST_CLI_LIMIT = 50
 
       # How the show tool's note words a cut answer (Tools#document_payload,
       # #range_payload, #parallel_payload).
       SHOW_CUT = /\Ashowing \d+ of \d+ passages|truncated at \d+|cut at \d+/
 
-      READING_PAGES_NOTE = "The command line lists every character with this reading at once; " \
-                           "it has no pages yet."
+      # The show tool's line cap, as the builder clamps it.
+      MAX_PASSAGES = option("max_passages", tool_default: Tools::SHOW_DEFAULT_MAX_PASSAGES,
+                                            max: Tools::SHOW_MAX_PASSAGES_CAP)
 
       SPECS = {
         "nabu_search" => {
@@ -107,7 +110,7 @@ module Nabu
             option("lemma"), option("lang"), option("license"), option("source"), option("axis"), option("from"),
             option("to"), option("century"), option("date_basis"), option("place"), option("script"),
             option("kind"), option("facets", "--facet", kind: :facets), option("lect"), option("sort"),
-            option("sample"), option("seed"),
+            option("sample"), option("seed"), option("offset"),
             option("width", tool_default: CONCORD_CLI_WIDTH, cli_default: CONCORD_CLI_WIDTH,
                             max: Tools::CONCORD_MAX_WIDTH),
             option("limit", tool_default: Tools::CONCORD_DEFAULT_LIMIT, cli_default: CONCORD_CLI_LIMIT,
@@ -128,11 +131,21 @@ module Nabu
                     option("limit", tool_default: Tools::KEYWORDS_DEFAULT_LIMIT, cli_default: KEYWORDS_CLI_LIMIT,
                                     max: Tools::KEYWORDS_MAX_LIMIT)]
         },
+        "nabu_list" => {
+          command: "list", positional: "source",
+          options: [
+            option("lang"), option("license"), option("from"), option("to"), option("century"),
+            option("withdrawn", kind: :flag), option("prefix"), option("author"), option("offset"),
+            option("limit", tool_default: Tools::LIST_DEFAULT_LIMIT, cli_default: LIST_CLI_LIMIT,
+                            max: Tools::LIST_MAX_LIMIT)
+          ]
+        },
         "nabu_etym" => {
           command: "etym", positional: "lemma",
           options: [option("lang"),
                     option("limit", tool_default: Tools::ETYM_DEFAULT_LIMIT, cli_default: ETYM_CLI_LIMIT,
-                                    max: Tools::ETYM_MAX_LIMIT)]
+                                    max: Tools::ETYM_MAX_LIMIT),
+                    option("entry"), option("expand")]
         },
         "nabu_lemma" => {
           command: "lemma", positional: "lemma",
@@ -276,6 +289,13 @@ module Nabu
         unless @args["sense"].nil? && @args["sense_gloss"].nil?
           note("The command line cannot search by word sense yet; this command searches the words alone.")
         end
+        offset = @args["offset"]
+        if offset.is_a?(Integer) && offset.positive?
+          note("The command line prints its hits from the first; this page starts at hit #{offset + 1}.")
+        end
+        if @args["total"] == true
+          note("The command line gives the total when the same search is counted, not beside its hits.")
+        end
         [positional, options]
       end
 
@@ -283,14 +303,18 @@ module Nabu
       # written; none named, the bare switch, which picks the same
       # counterpart the tool does (the law test holds them together).
       def refine_show(positional, options)
+        # The line cap: written when the request named it or the answer
+        # was cut by the tool's own default (the command prints every
+        # line unless told to stop).
+        if @args["max_passages"].is_a?(Integer) || shown_cut
+          cap = sized(MAX_PASSAGES, @args["max_passages"])
+          options += [switch("--max-passages", cap)]
+        end
         if @args["parallel"] == true
           # The window around a passage is not drawn beside a translation.
           options = options.reject { |words| words.first == "--context" }
           language = text(@args["parallel_lang"])
           options += [language ? ["--parallel", self.class.quote(language)] : ["--parallel"]]
-        end
-        if (shown = shown_cut)
-          note("The command line prints every line; it cannot stop after #{shown} lines yet.")
         end
         [positional, options]
       end
@@ -322,8 +346,21 @@ module Nabu
             note("The command line keeps one tone only when the word is read as a Han reading.")
           end
         end
-        note(READING_PAGES_NOTE) if reading_paged?
-        [positional, options]
+        [positional, options + reading_page_words]
+      end
+
+      # A reading list's page: the size written when the request named it
+      # or the tool paged the list (the command lists all by default), the
+      # offset when it is past the first.
+      def reading_page_words
+        limit = @args["limit"]
+        offset = @args["offset"]
+        words = []
+        if limit.is_a?(Integer) || reading_paged?
+          words << switch("--limit", limit.is_a?(Integer) ? limit : Tools::CHAR_READING_PAGE)
+        end
+        words << switch("--offset", offset) if offset.is_a?(Integer) && offset.positive?
+        words
       end
 
       def reading_paged?
@@ -335,19 +372,21 @@ module Nabu
         end
       end
 
-      # The page: the command prints from the first line, so a later page
-      # says so.
+      # The table by century is the vocabulary command's, not the
+      # concordance's.
       def refine_concord(positional, options)
-        offset = @args["offset"]
-        if offset.is_a?(Integer) && offset.positive?
-          note("The command line cannot start part-way down the lines yet; this command prints them " \
-               "from the first, and the page shows lines #{offset + 1} onward.")
-        end
         if @args["by_century"] == true
           note("The command line gives the table by century, with words per million, from its vocabulary " \
                "command rather than beside the lines; this command prints the lines.")
         end
         [positional, options]
+      end
+
+      # The enumeration: a documents page names --documents (a source's
+      # bare card is another answer); authors and works their own flag.
+      def refine_list(positional, options)
+        browse = text(@args["browse"]) || (text(@args["author"]) ? "works" : "documents")
+        [positional, [["--#{browse}"], *options]]
       end
 
       def refine_collocates(positional, options) = [positional, options]
@@ -367,17 +406,7 @@ module Nabu
         [positional, options]
       end
 
-      def refine_etym(positional, options)
-        if text(@args["entry"])
-          note("The command line cannot start the descent from one chosen dictionary entry yet; " \
-               "this command walks every entry that names the word.")
-        end
-        if text(@args["expand"])
-          note("The command line cannot open one word's further descendants yet; it prints the " \
-               "line of descent as text.")
-        end
-        [positional, options]
-      end
+      def refine_etym(positional, options) = [positional, options]
 
       def refine_lemma(positional, options)
         if @args["earliest"]

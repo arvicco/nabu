@@ -86,6 +86,8 @@ module Nabu
             tier: "Text search reads core by default; print = the printed books of 1500–1800; all = both.",
             sort: "With lemma: \"date\" serves the oldest attestations first.",
             limit: "Hits returned.",
+            offset: "Hits to skip first (the next page).",
+            total: "Also return the exact total beside the page.",
             include_restricted: RESTRICTED
           }
         },
@@ -347,6 +349,22 @@ module Nabu
             "`against_lang`, `against_source`. Rows carry counts, G² and log ratio. E.g. {\"lang\": \"lat\", " \
             "\"century\": 1, \"against\": 4}. #{HELP_HINT}",
           params: {}
+        },
+        "nabu_list" => {
+          description:
+            "Browse what the library holds, paged — the `nabu list` enumerations. One source's documents, " \
+            "the authors the documents name, or the works held (an author's works with `author`). Every page " \
+            "carries the exact `total`; `offset` reads on. E.g. {\"source\": \"sblgnt\"}; " \
+            "{\"browse\": \"works\", \"author\": \"Vergil\"}. #{HELP_HINT}",
+          params: {
+            browse: "documents (needs source), authors or works.",
+            source: SOURCE, lang: LANG, license: LICENSE, from: FROM, to: TO, century: CENTURY,
+            prefix: "Authors/works: the name's first letters.",
+            author: "Works: one author's works (part of the name will do).",
+            withdrawn: "Documents: only the withdrawn ones.",
+            limit: "Rows per page.", offset: "Rows to skip first.",
+            include_restricted: RESTRICTED
+          }
         },
         "nabu_status" => {
           description:

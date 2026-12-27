@@ -62,7 +62,7 @@ module Nabu
       # const: the reading slice's endpoints and the arguments each passes
       # to its tool — the reader's filters, never include_restricted.
       ENDPOINTS = {
-        "search" => ["nabu_search", %w[query lemma lang source from to century limit]],
+        "search" => ["nabu_search", %w[query lemma lang source from to century limit offset total]],
         "show" => ["nabu_show", %w[urn parallel parallel_lang max_passages context]],
         "define" => ["nabu_define", %w[lemma lang limit]],
         "char" => ["nabu_char", %w[query as limit offset tone]],
@@ -72,8 +72,15 @@ module Nabu
         "align" => ["nabu_align", %w[ref work long renderings base witnesses]],
         "cognates" => ["nabu_cognates", %w[target work langs all limit]],
         "parallels" => ["nabu_parallels", %w[urn lang limit]],
-        "links" => ["nabu_links", %w[urn limit]]
+        "links" => ["nabu_links", %w[urn limit]],
+        "list" => ["nabu_list", %w[source browse lang prefix author license from to century withdrawn limit offset]],
+        "works" => ["nabu_list", %w[author source lang prefix limit offset]]
       }.freeze
+
+      # const: what a route asks of its tool unless the request says
+      # otherwise — a search page carries its exact total; the works route
+      # is the list tool's works browse.
+      ENDPOINT_DEFAULTS = { "search" => { "total" => true }, "works" => { "browse" => "works" } }.freeze
 
       SECURITY_HEADERS = {
         "Content-Security-Policy" => "default-src 'self'; base-uri 'none'; form-action 'self'; " \
@@ -138,9 +145,10 @@ module Nabu
         stranger = arguments.keys - allowed
         return error(400, "#{name} does not take #{stranger.sort.join(', ')} here") unless stranger.empty?
 
+        arguments = ENDPOINT_DEFAULTS.fetch(name, {}).merge(arguments)
         json(200, envelope(@lock.synchronize { @tools.call(tool, arguments) }))
       rescue MCP::Tools::InvalidArguments => e
-        json(200, { ok: false, data: nil, note: e.message, library: library, version: version })
+        json(200, { ok: false, data: nil, note: e.message, error: e.message, library: library, version: version })
       end
 
       def about(request)
@@ -160,8 +168,10 @@ module Nabu
         text = Array(result[:content]).map { |part| part[:text] || part["text"] }.join
         data = parse_json(text)
         note_state(result)
-        { ok: result[:isError] != true, data: data, note: data.nil? ? text : nil,
-          library: library, version: version }
+        answer = { ok: result[:isError] != true, data: data, note: data.nil? ? text : nil,
+                   library: library, version: version }
+        answer[:error] = text if result[:isError] == true
+        answer
       end
 
       def note_state(result)

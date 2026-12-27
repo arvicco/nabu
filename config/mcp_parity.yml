@@ -1,0 +1,165 @@
+# config/mcp_parity.yml — what the command line and the assistant's tools
+# can each be asked, compared option by option. The table itself is
+# GENERATED (Nabu::MCP::Parity, `rake mcp:parity`) from the two option
+# lists: the Thor options of each command and the input schema of each
+# tool. This file holds only what the lists cannot say themselves:
+#
+#   pairs           tool → the command answering the same question, the
+#                   tool argument(s) that stand for the command's word
+#                   (positional), and tool arguments named differently
+#                   from their option (aliases: argument → option, or a
+#                   list of options when one argument picks among flags).
+#   every_tool      tool arguments no command has, on purpose, with why.
+#   every_command   command options about printing or running, never the
+#                   answer, with why.
+#   gaps            per tool, each option the command has and the tool
+#                   lacks (cli:) and each argument the tool has and the
+#                   command lacks (tool:), with the reason. A gap missing
+#                   here fails test/mcp/parity_test.rb.
+#   no_tool         reader commands no tool answers, with the reason.
+---
+pairs:
+  nabu_search: {command: search, positional: [query], aliases: {similar_to: similar, facets: facet}}
+  nabu_show: {command: show, positional: [urn]}
+  nabu_concord: {command: concord, positional: [query], aliases: {facets: facet}}
+  nabu_align: {command: align, positional: [ref], aliases: {witnesses: witness}}
+  nabu_define: {command: define, positional: [lemma], aliases: {facets: facet}}
+  nabu_etym: {command: etym, positional: [lemma]}
+  nabu_parallels: {command: parallels, positional: [urn]}
+  nabu_cognates: {command: cognates, positional: [target]}
+  nabu_links: {command: links, positional: [urn]}
+  nabu_char: {command: char, positional: [query]}
+  nabu_place: {command: place, positional: [query]}
+  nabu_signs: {command: signs, positional: [urn, text]}
+  nabu_clarify: {command: clarify, positional: [query]}
+  nabu_entity: {command: entity, positional: [name]}
+  nabu_lemma: {command: lemma, positional: [lemma], aliases: {language: lang}}
+  nabu_collocates: {command: collocates, positional: [lemma]}
+  nabu_keywords: {command: keywords}
+  nabu_list: {command: list, positional: [source], aliases: {browse: [documents, authors, works]}}
+  nabu_status: {command: status}
+
+every_tool:
+  include_restricted: the command line is the owner's own desk and shows private and restricted text; the assistant holds it out unless asked by name
+
+every_command:
+  display: how the terminal draws text (marks, isolates, colour), not what is answered
+  long: prints more of the same answer in the terminal; the tools are bounded and carry counts of what they leave out
+  json: the command's machine form of the record the tool already answers in JSON
+  verbose: prints more of the same answer in the terminal
+  db: names another index file to read, an operator's choice of store, not a question
+  save: keeps the result set under a name on the reader's own machine (nabu rerun runs it again), a command-line convenience that writes
+  full_urn: prints whole addresses instead of their tails; the tools always give whole addresses
+
+gaps:
+  nabu_search:
+    cli:
+      sign: the cuneiform sign filter, not yet a tool argument
+      within: the sign filter's scope, not yet a tool argument
+      exact: the sign filter's exact form, not yet a tool argument
+      word: the sign filter's whole-word form, not yet a tool argument
+      signset: sign-coverage graded search, not yet a tool argument
+      max_foreign: sign-coverage graded search, not yet a tool argument
+      min_chars: sign-coverage graded search, not yet a tool argument
+      charset: character-set graded search, not yet a tool argument
+      radical: the Han character filters, not yet tool arguments
+      strokes: the Han character filters, not yet tool arguments
+      char_component: the Han character filters, not yet tool arguments
+      gold_only: the verified-lemma filter, not yet a tool argument
+      withdrawn: shows withdrawn passages, an owner's stewardship view
+      loans: the loan-origin filter, not yet a tool argument
+      type: the inscription-type shorthand for a facet; the tool's facets argument asks the same
+      province: the province shorthand for a facet; the tool's facets argument asks the same
+      material: the material shorthand for a facet; the tool's facets argument asks the same
+      gloss_lines: token gloss-line search, not yet a tool argument
+    tool:
+      sense: the sense desk is its own command (nabu sense); the tool folds it into search
+      sense_gloss: the sense desk's gloss form, its own command (nabu sense --gloss)
+      offset: the command prints the page it is asked for (--limit) and has no context budget to page within
+      total: the command answers the total with --count, not beside its hits
+  nabu_show:
+    cli:
+      random: the sampler is the owner's sync-time look at a source, not a lookup by address
+      source: scopes --random only
+      lang: scopes --random only
+      count: sizes --random only
+      tokens: prints the stored token annotations verbatim, an inspection view
+      entities: prints the names an edition marks, an inspection view
+      roots: Quranic token roots, not yet a tool argument
+    tool:
+      parallel_lang: the command takes the language as the value of --parallel itself
+  nabu_concord:
+    cli:
+      loans: the loan-origin filter, not yet a tool argument
+      type: the inscription-type shorthand for a facet; the tool's facets argument asks the same
+      out: writes the lines to a file; the tool's format argument returns them inline
+    tool:
+      by_century: the table by century is the vocabulary command's (nabu vocab), beside the lines only in the tool
+  nabu_etym:
+    cli:
+      descent: the tool always draws the line of descent; the command prints it when asked
+  nabu_parallels:
+    cli:
+      batch: an owner-fired batch mining run, which writes; the tools only read
+      chunk_size: tunes a batch run
+      engine: chooses a batch run's engine
+      gram_size: tunes a batch run
+      min_score: tunes a batch run
+      per_anchor: tunes a batch run
+      profile: tunes a batch run
+      restart: restarts a batch run
+      workers: sizes a batch run
+  nabu_cognates:
+    cli:
+      batch: an owner-fired batch run over a whole work, which writes; the tools only read
+    tool:
+      limit: the tool bounds its groups for a model's context; the command prints them all
+  nabu_links:
+    tool:
+      limit: the tool bounds its edges for a model's context; the command prints them all
+  nabu_char:
+    tool:
+      tone: the command reads a tone as the digit on the reading (qi4)
+  nabu_signs:
+    tool:
+      max_lines: the tool bounds the lines for a model's context; the command prints them all
+  nabu_entity:
+    cli:
+      type: the marked-name desk's type filter, kept to the command
+  nabu_list:
+    cli:
+      all: lists disabled sources beside enabled ones in the census, an operator's view
+      disabled: lists the disabled sources, an operator's view
+      axis: groups the census under the research desks; the status tool gives the census
+      sources: the one-page grouped map of sources; the status tool gives the census
+      by_adopted: orders the census by adoption date, an operator's view
+      by_date: the whole-library census by century, not yet a tool argument
+      collections: a shelf's collection census, not yet a tool argument
+      entries: a dictionary's entries in order, not yet a tool argument (the define tool looks entries up)
+      loans: the loan-origin census of one source, not yet a tool argument
+      long: adds each source's description to the census; the status tool carries them
+      export_source_dossiers: scaffolds the source dossiers on disk, which writes
+      dry_run: previews the dossier scaffold, which writes
+      tier: narrows the census to one index tier, not yet a tool argument
+  nabu_status:
+    cli:
+      all: lists disabled sources too, an operator's view
+      disabled: lists the disabled sources, an operator's view
+      axis: groups the status under the research desks
+      long: prints every source's sync detail
+      remote: asks every upstream whether it moved, which goes to the network; the tools never do
+      tier: narrows the status to one index tier, not yet a tool argument
+
+no_tool:
+  axis: the research desks and their members, an orientation page; the status tool names the sources
+  cite: the citation of a passage with the library state; every tool answer carries the state for citing
+  help: the command line's own help
+  info: the program's own paths and versions
+  kind: the kind taxonomy and its census, not yet a tool
+  language: the language dossier card, not yet a tool
+  person: the prosopography card, not yet a tool (the entity tool finds passages naming a person)
+  sense: the sense desk is the search tool's sense argument
+  tree: the command line's own command tree
+  version: the program's version
+  rerun: runs a saved query again from the reader's own saved list on this machine, a command-line convenience
+  vocab: a text's vocabulary and the by-century table, not yet a tool (the concordance tool's by_century gives the table)

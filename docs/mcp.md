@@ -2,12 +2,12 @@
 
 `bin/nabu mcp` runs a **Model Context Protocol** server: a read-only,
 conversational surface over your local nabu corpus, spoken to by an AI client
-(Claude Code, Claude Desktop) over stdio. It exposes eighteen tools — search,
+(Claude Code, Claude Desktop) over stdio. It exposes nineteen tools — search,
 read by urn, concordance, cross-source alignment, dictionary lookup, the
 reconstruction walk, intertext (quotation/echo finding), cognates-in-parallel,
 the mined links graph, the place desk, the character card, the cuneiform
 sign desk, the reference normalizer, passages naming a person, the lemma
-card, and coverage —
+card, browsing documents, authors and works, and coverage —
 so a model can look things up in your texts, quote them, and cite them,
 without any ability to change the collection.
 
@@ -85,7 +85,7 @@ corpus. What you register today is what that surface promises.
 
 ---
 
-## 2. The eighteen tools
+## 2. The nineteen tools
 
 Every passage in every response carries **urn**, **language**, and
 **license_class** (search, concord, align, parallels, similar_to, and links
@@ -1053,6 +1053,23 @@ LiLa), closed-class lemmas by it, `left_out` counted, `kept: true` under
 precompiled lemma rollup; an unbuilt rollup answers a note. The record
 carries the equivalent `command`.
 
+### `nabu_list`
+
+Browse what the library holds, paged — the `nabu list` enumerations for
+the assistant. `browse` is `documents` (one `source`'s documents in urn
+order, each with title, language and licence class; filters `lang`,
+`license`, `from`/`to`/`century`, `withdrawn`), `authors` (the authors the
+documents name, with their document counts) or `works` (works the library
+holds more than once, with their holdings; with `author`, that author's
+works, each one held only once included under its document urn). Authors
+and works take an optional `source`, `lang` and `prefix` (the name's first
+letters, any case), most documents first. Every page carries `total`, the
+exact number of rows under the filters, and `offset`; `limit` runs to 100.
+A held-out licence class is never listed or counted unless
+`include_restricted`; a private source answers a note. The record carries
+the equivalent `command` (`nabu list SOURCE --documents|--authors|--works
+… --offset N`).
+
 ### `nabu_status`
 
 Coverage of the corpus, and the tool to call to interpret an empty search
@@ -1373,14 +1390,34 @@ present-only `date` on every nabu_search hit whose document is dated; the
 2026-12-27 bump shortened every served description and parameter line and
 added the `help` key to every tool (additive — `help: true` answers the
 tool's full guide in words; the full texts are unchanged, now served there).
+A further 2026-12-27 bump added nabu_search's `offset` and `total` keys
+(additive — `offset` reads on past the first page in the page's own order,
+the matches' place stated on the note and a present-only `offset` key;
+`total` puts the exact count `count` gives beside the page as a
+present-only `total`; both for query or lemma, `total` not with
+near/words/scan/count), the `nabu_list` tool, and one dispatch-wide rule:
+an argument the schema types as a whole number given as anything else is
+refused by name, and an error no tool expected is answered as an `isError`
+result (`<tool> failed: <message>`), never a crash. The same day the
+command line gained the options the pages' arguments had lacked:
+`concord --offset`, `show --max-passages`, `char --limit/--offset` for a
+Han reading list, `etym --descent/--entry/--expand` (the line of descent),
+and `list --authors/--works/--author/--offset`.
 Live MCP servers serve the old schema until restarted.
+
+The option-by-option table is generated from the two option lists —
+each tool's input schema against the Thor options of its command — by
+`rake mcp:parity` (Markdown on stdout, `OUT=FILE` to write it), with the
+reason for every gap held in `config/mcp_parity.yml`;
+`test/mcp/parity_test.rb` fails on a gap with no reason. The table below
+is the capability-level history.
 
 | Capability | CLI surface | MCP tool | Status |
 | --- | --- | --- | --- |
 | Term-less browse: whole document by urn | `nabu show <document-urn>` | `nabu_show` (document shape, bounded) | parity (pinned P8-1) |
 | Term-less browse: range slice | `nabu show <doc>:1.1-1.10` | `nabu_show` (range shape) | parity (pinned P8-1) |
 | Term-less browse: citation-prefix listing | `nabu show <doc>:Y.19.1` (shortened urn, P44) | `nabu_show` — the same `Query::Show` prefix walk, range shape, boundary-exact | parity (pinned P44-3) |
-| Term-less browse: enumerate a source's documents/entries | `nabu list SOURCE --documents/--entries` | — | documented gap: an unbounded per-source roll (sources run to 10⁵ documents) does not fit the bounded conversational surface; discovery flows through `nabu_search` → `nabu_show`, coverage through `nabu_status` |
+| Term-less browse: a source's documents, the authors, the works | `nabu list SOURCE --documents`, `nabu list [SOURCE] --authors/--works [--author NAME]` | `nabu_list` — the same `Query::List#documents` and `Query::Browse`, paged by `limit`/`offset` with the exact `total` | **added 2026-12-27** (pinned both sides); a dictionary's entries in order (`--entries`) stay a documented gap |
 | Random sampling | `nabu show --random [--source] [--lang]` | — | documented gap: the sampler is the owner's sync-time eyeball ritual, not a citation-anchored lookup; exposing it would also mean relaxing `nabu_show`'s frozen required-`urn` input contract |
 | Owner notes on a urn / dictionary entry | `nabu note --list`, `show`/`define` note lines | `nabu_show` / `nabu_define` — `notes` lane served by default, withheld with a withheld target | parity (pinned P24-1) |
 | Guarded (research_private) library pages | CLI shows everything (owner surface) | default-excluded everywhere, per-call `include_restricted` opt-in; open-override pages served | parity-by-design (pinned P13-11/P41) — the never-leak stance is the surface's contract, not a missing feature |

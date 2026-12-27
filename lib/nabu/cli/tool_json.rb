@@ -34,7 +34,8 @@ module Nabu
                      options: [{ arg: "language", switch: "--lang", kind: :value }.freeze] }.freeze
 
       # const: switches that change how a page prints, never what it holds
-      PRESENTATION = %w[--display --long].freeze
+      # (--descent prints the line of descent the record always carries)
+      PRESENTATION = %w[--display --long --descent].freeze
 
       OPTION_HELP = "Print the record the assistant tool gives for this request, as JSON on stdout " \
                     "(every licence class; options the record cannot carry are refused)"

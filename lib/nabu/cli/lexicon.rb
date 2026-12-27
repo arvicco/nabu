@@ -470,6 +470,13 @@ module Nabu
     option :long, type: :boolean, default: false,
                   desc: "Expand every truncated cognate list in full, grouped by language " \
                         "(compact is the default; MCP nabu_etym stays bounded)"
+    option :descent, type: :boolean, default: false,
+                     desc: "Also print the line of descent as a tree (the Descent screen's drawing)"
+    option :entry, type: :string, banner: "URN",
+                   desc: "Draw the line of descent from this entry (implies --descent)"
+    option :expand, type: :string, banner: "NODE",
+                    desc: "Open one node's further descendants in the line of descent (a node id; " \
+                          "implies --descent)"
     option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
     def etym(*lemma_parts)
       return print_tool_json("etym", lemma_parts.join(" ")) if options[:json]
@@ -503,6 +510,7 @@ module Nabu
         print_etym_fallback(lemma, entries, shelves: query.crosswalk_shelves)
       else
         print_etym_results(results)
+        print_etym_descent(catalog, fulltext, results) if options[:descent] || options[:entry] || options[:expand]
       end
     ensure
       catalog&.disconnect
@@ -1691,6 +1699,17 @@ module Nabu
       # shelf-visited walk: богъ → *bogъ ← *bogù ← *bʰag-). A loan edge
       # labels its arrow: "←(loan)". --long expands the cognate lists; the
       # chain itself is already bounded (each shelf enters once per walk).
+      # --descent / --entry / --expand: the line of descent the Descent
+      # screen draws (Query::EtymDescent), as an indented tree.
+      def print_etym_descent(catalog, fulltext, results)
+        tree = Nabu::Query::EtymDescent.new(catalog: catalog, fulltext: fulltext, lects: @lects)
+                                       .build(results, expand: options[:expand], entry: options[:entry])
+        return if tree.nil?
+
+        say ""
+        Nabu::Query::EtymDescent.text_lines(tree).each { |line| say line }
+      end
+
       def print_etym_results(results)
         results.each_with_index do |result, index|
           say "" if index.positive?
