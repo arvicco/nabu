@@ -370,9 +370,9 @@ class PramanaJainaTest < Minitest::Test
     assert_operator partial.metadata.fetch("gaps").size, :>, 80
   end
 
-  def test_the_source_waits_unwired_for_its_first_read
+  def test_the_source_is_wired_after_its_first_read
     entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))[SLUG]
-    refute entry.wired
+    assert entry.wired
   end
 
   def test_the_schedule_and_delay_are_declared
