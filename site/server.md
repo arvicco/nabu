@@ -59,7 +59,7 @@ every text held. Accents are optional (μηνιν finds μῆνιν). Narrow by
 language, source and years; each hit names its work, date, source and
 licence, and opens in Read.
 
-![The Search screen: a phrase search for "arma virumque cano" in the Perseus Latin texts, the command that gives the same answer in a terminal under the form, then the four matches — the Aeneid's first line leading, then Quintilian (in Latin and in English) and Seneca quoting it — each with its language, date, kind of text, licence and source]({{ '/assets/img/server/search.png' | relative_url }})
+![The Search screen: a phrase search for "arma virumque cano" in the Perseus Latin texts, the command that gives the same answer in a terminal under the form, then the four matches, the words found highlighted — the Aeneid's first line leading, then Quintilian (in Latin and in English) and Seneca quoting it — each with its language, date, kind of text, licence and source, and the count above them naming the part of the library searched]({{ '/assets/img/server/search.png' | relative_url }})
 
 ### Read
 
@@ -110,6 +110,8 @@ passage is too short to compare, or no link-mining run has read this
 source yet — in which case an empty list proves nothing.
 
 ![The Read screen: the opening lines of the Aeneid, the first line marked, the command that gives the same passage in a terminal above it, the buttons "Later lines", "English beside it" and "The whole document" below it, and the date, language, upstream, licence and citation in a panel on the right]({{ '/assets/img/server/read.png' | relative_url }})
+
+![The Read screen on Matthew 4.4 in the Perseus Greek New Testament, the verse marked among the lines around it, and on the right, under the list of other copies of the work, the Parallels and links panel after the comparison: ten passages sharing its wording, Deuteronomy 8.3 in the Septuagint first, then Philo's De congressu eruditionis gratia and the patristic commentaries on Luke, each with its language, date, kind of text and licence, "written earlier" where it was, and the shared words beneath it]({{ '/assets/img/server/parallels.png' | relative_url }})
 
 ### Dictionary
 
@@ -187,6 +189,8 @@ Egyptian Hieroglyphs, Noto Sans Cuneiform, Segoe UI Historic).
 
 ![The Signs screen: "qi" typed with the choice left at any, the command that gives the same answer in a terminal under the form, and the answer in two ways — the cuneiform sign KIN opened, with its code point, sign lists, values, meanings, senses and the licences of its sources, and the 454 Han characters read qi folded beneath it]({{ '/assets/img/server/signs.png' | relative_url }})
 
+![The Signs screen searching by sense: "star" typed with the choice set to Sense, the command that gives the same answer in a terminal under the form, the count of 85 signs by script, then the list grouped by script — two cuneiform signs (3×AN "star, constellation" and GU₂×NUN "evening star"), eight Egyptian hieroglyphs, the newest of them shown as boxes where the computer has no font for them, and the Han characters, 星 first, each with its code point and the gloss that matched]({{ '/assets/img/server/sign-search.png' | relative_url }})
+
 ### Concordance
 
 Every line holding a word, the word in its own column with its
@@ -262,6 +266,8 @@ date, kind of text, place and licence, each where the library knows
 it. A dashed outline marks a language stage assigned with less than
 full certainty.
 
+![The Witnesses screen: MARK 4.14 typed, the command that gives the same answer in a terminal under the form, the count of 27 of 1,086 witnesses that have the verse, and the first fourteen rows of the synopsis table — the Greek New Testament, Jerome's Vulgate, the Gothic Bible, Codex Marianus, the West-Saxon Gospels, the SBL Greek New Testament, the Clementine Vulgate, the World English Bible, two Church Slavonic codices, the Sahidic and Bohairic Coptic and the Elizabeth Bible — each with its language, date and licence and its text of the verse beside a link to Read]({{ '/assets/img/server/witnesses.png' | relative_url }})
+
 ### Lemma
 
 A word's page. Type a lemma (its dictionary form) or any form of it and,
@@ -285,6 +291,8 @@ its labels and the word marked in its line, each opening in Read. A
 passage whose lemma was assigned by automatic lemmatization is marked
 *automatic*: check the reading before citing it as the earliest. A word
 looked up on the Dictionary screen has a *Lemma* link.
+
+![The Lemma screen: Latin pietas, the command that gives the same answer in a terminal under the form, 1,881 attesting passages from the 3rd century BCE to the 20th century CE, the chart of occurrences per million words by century with its peak in the 4th and 5th centuries, the table of the same numbers with the verified and automatic passages apart and the undated last, the ten spellings with their passage counts, the eight dictionaries that hold the word with their headwords, glosses and licences, and the first two of the earliest attestations, lines of Plautus' Asinaria marked automatic]({{ '/assets/img/server/lemma.png' | relative_url }})
 
 ## From the page to the command line
 
