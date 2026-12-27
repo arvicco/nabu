@@ -89,6 +89,22 @@ module Nabu
     # PREFACES real text ("Published in Epigraphia Indica, Vol. XI, pp.
     # 295-97." over numbered lines) is an edition and loads.
     #
+    # == Editorial-note conversions (census at c3b9a7b2, 2026-12-27)
+    #
+    # Where the printed volume had nothing to read, the edition is the
+    # editor's statement of the record's state: "Damaged.", "Inscriptions
+    # completely defaced.", "Estampage and Transcript missing.", "The
+    # impression of this is not available.", "[symbols].", and in the clean
+    # slice "[text not available]" / "[text to be added]". They are skipped
+    # BY RULE beside the pointers (NOTE_*, #note_text?: the whole edition,
+    # closing full stop aside, is one such sentence), censused per volume
+    # and layer: 34 files — clean 10 (SII 1: 6, SII 12: 2, SII 17: 2), raw
+    # 24 (SII 23: 1, 24: 4, 27: 1, 33: 2, 35: 4, 40: 3, 42: 9). Like a
+    # skeleton a note holds no slot. A note BESIDE text stays: SII 42's
+    # label inscriptions ("Lapamasa." over the editor's "In characters of
+    # the 1st-2nd century A.D.", 87 files) and a body opening on "damaged"
+    # load as editions.
+    #
     # An empty clean file holds no text, so it holds no slot either: the
     # raw conversion of the same inscription is read as if no clean file
     # existed — loaded when it has text, skipped as a raw skeleton when it
@@ -247,7 +263,22 @@ module Nabu
       POINTER_MAX = 200 # const: a one-sentence cross-reference, never an edition
       POINTER_NOTE = "pointer only — the edition holds an editorial cross-reference to an earlier " \
                      "publication, no text of the inscription"
-      PLACEHOLDER_NOTES = { skeleton: DharmaEpidocParser::SKELETON_NOTE, pointer: POINTER_NOTE }.freeze
+      # An edition that is only the editor's statement of the record's state
+      # (class comment, "Editorial-note conversions"): the whole text, its
+      # closing full stop set aside, is one of these sentences.
+      NOTE_STATE = /\A(?:inscriptions?\s)?(?:completely\s|badly\s|highly\s|very\s)?
+                    (?:damaged|defaced|worn\sout|faint|illegible|indistinct)
+                    (?:,?\s(?:and\s)?(?:faint|illegible))*\z/ix
+      NOTE_MISSING = /\A(?:estampage(?:\sand\stranscripts?)?(?:\sare|\sis)?\smissing|
+                      the\simpression\sof\sthis\sis\snot\savailable)\z/ix
+      NOTE_PLACEHOLDER = /\A\[(?:text )?(?:not available|to be added)\]\z/i
+      NOTE_SYMBOL = /\A\[?(?:svastika )?symbols?\]?\z/i
+      NOTE_MAX = 60 # const: one sentence of the editor's, never an edition
+      NOTE_NOTE = "editorial note only — the edition holds the editor's statement of the record's state " \
+                  "(\"Damaged.\", \"Estampage and Transcript missing.\", \"[text not available]\"), no text " \
+                  "of the inscription"
+      PLACEHOLDER_NOTES = { skeleton: DharmaEpidocParser::SKELETON_NOTE, pointer: POINTER_NOTE,
+                            note: NOTE_NOTE }.freeze
 
       # The editor's CE conversion and the Śaka phrases (census 2026-10-12:
       # 181 "A.D." headings, 27 Śaka-typed, all in SII 22; 2026-10-21: 513
@@ -309,6 +340,14 @@ module Nabu
       # Is +text+ (an edition's squeezed text) only a cross-reference?
       def self.pointer_text?(text)
         text.length <= POINTER_MAX && text.match?(POINTER)
+      end
+
+      # Is +text+ (an edition's squeezed text) only an editorial note?
+      def self.note_text?(text)
+        return false if text.length > NOTE_MAX
+
+        sentence = text.sub(/\.\s*\z/, "").strip
+        [NOTE_STATE, NOTE_MISSING, NOTE_PLACEHOLDER, NOTE_SYMBOL].any? { |rule| sentence.match?(rule) }
       end
 
       # The dating/findspot reading of one alt title (a class method so the
@@ -469,6 +508,19 @@ module Nabu
                                           unrecognized: 0, notes: notes)
       end
 
+      # The urns of every file present but declined by rule (a superseded
+      # raw conversion, a skeleton, a pointer, an editorial note — either
+      # layer): a held document among them is withdrawn "skipped-by-rule",
+      # never "upstream-gone" (Adapter#rule_skipped_urns).
+      def rule_skipped_urns(workdir)
+        clean = clean_paths(workdir)
+        held = coverage(clean.reject { |path| placeholder(path) })
+        raw = raw_paths(workdir)
+        declined = clean.select { |path| placeholder(path) } +
+                   raw.select { |path| superseded?(path, held) || placeholder(path) }
+        declined.to_set { |path| "urn:nabu:#{SLUG}:#{stem_of(path)}" }
+      end
+
       def parse(document_ref)
         layer = document_ref.metadata["layer"]
         bytes_granted = File.read(document_ref.path, encoding: "UTF-8").match?(GRANT)
@@ -510,14 +562,32 @@ module Nabu
       # (class comment). One DOM per file; bytes that are not UTF-8 are
       # neither, and XML that does not parse is never a skeleton (the ref
       # goes on to parse and quarantine).
+      # Memoized per file state: discover, the discovery census and the
+      # sweep's rule-skip set each ask of every file once per sync.
       def placeholder(path)
+        stat = File.stat(path)
+        key = [path, stat.mtime.to_r, stat.size]
+        @placeholders ||= {}
+        @placeholders.fetch(key) { @placeholders[key] = probe_placeholder(path) }
+      end
+
+      def probe_placeholder(path)
         doc = Nokogiri::XML(SourceRead.utf8_file(path, label: "sii-clean placeholder probe"))
         doc.remove_namespaces!
         return :skeleton if DharmaEpidocParser.skeleton?(doc)
+        return :pointer if pointer?(doc)
 
-        pointer?(doc) ? :pointer : nil
+        note?(doc) ? :note : nil
       rescue Nabu::ParseError
         nil
+      end
+
+      # +doc+ has passed the skeleton and pointer probes.
+      def note?(doc)
+        return false if doc.errors.any?(&:fatal?)
+
+        edition = doc.at_xpath('//body//div[@type="edition"]') or return false
+        self.class.note_text?(edition.text.gsub(/\s+/, " ").strip)
       end
 
       # +doc+ has passed the skeleton probe, which pruned its edition.
