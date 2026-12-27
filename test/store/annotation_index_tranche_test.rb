@@ -75,8 +75,8 @@ module Store
 
       assert_equal COMMENT, hit.urn
       assert_equal %w[pli comments], [hit.language, hit.layer]
-      assert_equal "Defined at AN 10.60:11.1 as [non]-attachment.", hit.snippet,
-                   "the stripped comment, earliest term bracketed — no tag soup"
+      assert_equal "Defined at AN 10.60:11.1 as ⟪non⟫-⟪attachment⟫.", hit.snippet,
+                   "the stripped comment, every query word marked — no tag soup"
     end
   end
 end

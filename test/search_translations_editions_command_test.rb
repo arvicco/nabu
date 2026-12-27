@@ -25,7 +25,7 @@ class SearchTranslationsEditionsCommandTest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[search anger --translations --lang grc]) }
       assert_nil status
       assert_match(/^#{Regexp.escape(ILIAD_GRC)}:1\.1 \[grc\]/, out, "the hit names the ORIGINAL passage")
-      assert_match(/^  eng: Sing, O goddess, the \[anger\]/, out, "the matching English rides under it")
+      assert_match(/^  eng: Sing, O goddess, the ⟪anger⟫/, out, "the matching English rides under it")
       assert_match(/^  from: #{Regexp.escape(ILIAD_ENG)}:1\.1 \(Samuel Butler\) · covers 1\.1–2\.19$/, out)
       assert_match(/^  original: μῆνιν ἄειδε/, out)
       assert_match(/1 hit in sibling translation editions/, out)
