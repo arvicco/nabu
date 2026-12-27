@@ -12,6 +12,7 @@ module Store
   # Trismegistos number, CDLI exemplars of one lexical composite.
   class WorkRegistryTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     REGISTRY = Nabu::Store::WorkRegistry
     ILIAD = "cts:tlg0012.tlg001"
@@ -638,5 +639,16 @@ module Store
       assert_match(/2 works · 7 documents/, line)
       assert_match(/cts 1/, line)
     end
+
+    def builder_law_catalog
+      seed_iliad
+      @catalog
+    end
+
+    def builder_law_build!(db) = REGISTRY.rebuild!(catalog: db, declared: REGISTRY::Declared.new(holders: []))
+
+    def builder_law_starve!(db) = db[:documents].update(withdrawn: true)
+
+    def builder_law_rows(db) = db[:works]
   end
 end

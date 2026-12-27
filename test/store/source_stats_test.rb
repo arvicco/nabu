@@ -13,6 +13,7 @@ module Store
   # end state, after every step.
   class SourceStatsTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     def setup
       @db = store_test_db
@@ -372,5 +373,22 @@ module Store
         @docs.keys.find { |doc| doc.urn == ref.id } || raise(Nabu::ParseError, "unknown #{ref.id}")
       end
     end
+
+    def builder_law_catalog
+      loader.load([alpha])
+      @db
+    end
+
+    def builder_law_build!(db) = Nabu::Store::SourceStats.derive!(db, note: "law")
+
+    # Every document gone (keys off for the deletion alone).
+    def builder_law_starve!(db)
+      db.run("PRAGMA foreign_keys = OFF")
+      db[:passages].delete
+      db[:documents].delete
+      db.run("PRAGMA foreign_keys = ON")
+    end
+
+    def builder_law_rows(db) = db[:source_stats].select(:source_id, :live_documents, :live_passages)
   end
 end

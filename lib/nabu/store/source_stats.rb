@@ -147,7 +147,11 @@ module Nabu
         stats = aggregate(db)
         now = Time.now
         with_passages = override_passages_column?(db)
-        db.transaction do
+        # Aggregated first, written in one transaction in the catalogue's
+        # write window (BuilderWrite): a census that comes out empty where
+        # the last one held rows (every document gone) is rolled back and
+        # fails.
+        BuilderWrite.replace!(db, builder: "source stats", rows: -> { db[TABLE] }) do
           # Migration 054: the O(1) accounting counts re-derive from the
           # same aggregation, in the same transaction (SourceAggregates).
           SourceAggregates.set_counts!(db, stats.transform_values { |s| [s[:live], s[:passages]] })
@@ -253,7 +257,9 @@ module Nabu
       def fill_override_passages!(db)
         return nil unless override_passages_column?(db)
 
-        db.transaction do
+        # Fills a column of rows derive! owns (no empty to guard): in the
+        # catalogue's write window, retried on a busy catalogue.
+        BuilderWrite.write!(db, builder: "override passages") do
           counts = live_override_passages(db)
           db[TABLE].select_map(:source_id).each do |source_id|
             db[TABLE].where(source_id: source_id)

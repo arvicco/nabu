@@ -75,10 +75,12 @@ module Nabu
       # Run +block+ in the write window and retried on a busy catalogue,
       # with no empty check: for a write that adds to or updates rows
       # rather than replacing a builder's table (a lane's fill, a stamp).
-      def write!(db, builder:, wait: WAIT_S, announce: nil, &block)
+      # +window_wait+ (seconds) bounds the queue in the window
+      # (CatalogWriteLock::Timeout past it); nil queues as the window does.
+      def write!(db, builder:, wait: WAIT_S, window_wait: nil, announce: nil, &block)
         return db.transaction(&block) if db.in_transaction?
 
-        in_window(db, builder, announce) do
+        in_window(db, builder, announce, window_wait) do
           with_retry(builder, wait) { db.transaction(mode: :immediate, &block) }
         end
       end
@@ -93,12 +95,13 @@ module Nabu
 
       # The window for a database that lives in a file (the lock file sits
       # beside it); an in-memory database has no other writer to wait for.
-      def in_window(db, builder, announce, &)
+      def in_window(db, builder, announce, window_wait = nil, &)
         file = database_file(db)
         return yield unless file
 
+        bound = window_wait ? { timeout: window_wait } : {}
         # The window's holder stamp is "slug pid epoch": one word for the slug.
-        CatalogWriteLock.hold(db_dir: File.dirname(file), slug: builder.tr(" ", "-"), announce: announce, &)
+        CatalogWriteLock.hold(db_dir: File.dirname(file), slug: builder.tr(" ", "-"), announce: announce, **bound, &)
       end
 
       def with_retry(builder, wait)

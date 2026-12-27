@@ -103,8 +103,6 @@ module Nabu
       FORK_FLOOR = 1_000_000
       # const: how long one write of the build waits on a locked catalogue (seconds) before leaving its source stale
       WRITE_WAIT_S = 600
-      # const: pause between retries of a write that met a locked catalogue (seconds)
-      WRITE_RETRY_S = 1
       # const: rows per pool insert batch
       INSERT_BATCH = 10_000
 
@@ -134,6 +132,13 @@ module Nabu
       # (write_window): up to +wait+ seconds per source, then that source is
       # left unwritten — still stale, never half-written — and +announce+
       # (a callable, warn by default) gets one line naming it.
+      #
+      # Nothing is cleared before it is replaced: each source's rows are
+      # replaced in one transaction as its read arrives, the rows of
+      # vanished sources and of sources that read no passage are dropped at
+      # the end, and a build that reads no passage at all where the pool
+      # held rows writes nothing and fails (BuilderWrite::EmptyBuild). A
+      # single source with no live passage holds no strata: legitimate.
       def rebuild!(catalog:, cap: CAP, progress: nil, workers: nil, read_path: nil, wait: WRITE_WAIT_S,
                    announce: nil)
         started = clock
@@ -142,14 +147,13 @@ module Nabu
                              unwritten: [])
         end
 
-        write_window(catalog, "the clearing", wait) do
-          catalog.transaction do
-            catalog[STAMPS].delete
-            [POOL, CELLS, DOCUMENTS].each { |table| catalog[table].delete }
-          end
-        end
         sources = catalog[:sources].select_map(%i[id slug])
-        passages, unwritten = build_sources(catalog, sources, cap, progress, workers, read_path, wait, announce)
+        passages, unwritten, emptied = build_sources(catalog, sources, cap, progress, workers, read_path, wait,
+                                                     announce)
+        BuilderWrite.empty_build!("passage strata") if passages.zero? && !catalog[POOL].empty?
+        write_window(catalog, "the emptied sources", wait) do
+          (emptied + vanished_sources(catalog)).uniq.each { |source_id| clear_source(catalog, source_id) }
+        end
         write_window(catalog, "the stamps", wait) { write_stamps!(catalog, cap, unwritten) }
         summary(catalog, sources.size, passages, started, unwritten)
       end
@@ -184,7 +188,11 @@ module Nabu
         end
         ids = moved.map { |key| Integer(key.delete_prefix("source:")) }
         sources = catalog[:sources].where(id: ids).select_map(%i[id slug])
-        passages, unwritten = build_sources(catalog, sources, cap, progress, workers, read_path, wait, announce)
+        passages, unwritten, emptied = build_sources(catalog, sources, cap, progress, workers, read_path, wait,
+                                                     announce)
+        write_window(catalog, "the emptied sources", wait) do
+          emptied.each { |source_id| clear_source(catalog, source_id) }
+        end
         write_window(catalog, "the stamps", wait) { write_stamps!(catalog, cap, unwritten) }
         summary(catalog, moved.size, passages, started, unwritten)
       end
@@ -250,7 +258,10 @@ module Nabu
 
       # Read +sources+ ([id, slug] pairs), largest first, in forked
       # workers or in-process, and write each source's rows here as its
-      # result arrives. Returns [passages read, slugs left unwritten].
+      # result arrives. A source that read no passage is not written: it is
+      # returned among the emptied, for the caller to clear once it knows
+      # the build is not empty as a whole. Returns [passages read, slugs
+      # left unwritten, ids of the emptied sources].
       def build_sources(catalog, sources, cap, progress, workers, read_path, wait, announce)
         sizes = source_sizes(catalog)
         tasks = sources.sort_by { |id, _slug| [-sizes.fetch(id, 0).to_i, id] }
@@ -265,8 +276,14 @@ module Nabu
         finish = ->(db) { db.disconnect unless db.equal?(catalog) }
         total = 0
         unwritten = []
+        emptied = []
         pool = ReusePool.new(workers: workers, setup: setup, work: work, finish: finish)
         pool.map(tasks) do |id, slug, scan, seconds|
+          if scan.first.empty?
+            emptied << id
+            next
+          end
+
           begin
             write_window(catalog, slug, wait) { write_source(catalog, id, *scan) }
           rescue WriteTimeout => e
@@ -278,34 +295,27 @@ module Nabu
           total += passages
           progress&.call(slug, passages, seconds)
         end
-        [total, unwritten]
+        [total, unwritten, emptied]
       end
 
-      # Run one write of the build in the catalogue's write window: queued
-      # behind a sync's load like every writer (Nabu::CatalogWriteLock, the
-      # catalogue file's lock), and retried on a busy catalogue
-      # (Store.busy_error?) — every write is one transaction, so a retry
-      # never finds half of it. Past +wait+ seconds it raises WriteTimeout
-      # naming +what+.
-      def write_window(catalog, what, wait, &)
-        deadline = clock + wait
-        begin
-          file = catalog_file(catalog)
-          remaining = [deadline - clock, 0].max
-          if file
-            CatalogWriteLock.hold(db_dir: File.dirname(file), slug: "passage strata", timeout: remaining, &)
-          else
-            yield
-          end
-        rescue CatalogWriteLock::Timeout
-          raise WriteTimeout, timeout_line(what, wait)
-        rescue Sequel::DatabaseError => e
-          raise unless Store.busy_error?(e)
-          raise WriteTimeout, timeout_line(what, wait) if clock >= deadline
+      # The sources whose rows the table holds but the catalogue no longer
+      # names.
+      def vanished_sources(catalog)
+        known = catalog[:sources].select(:id)
+        (catalog[CELLS].exclude(source_id: known).distinct.select_map(:source_id) +
+          catalog[DOCUMENTS].exclude(source_id: known).distinct.select_map(:source_id)).uniq
+      end
 
-          sleep(WRITE_RETRY_S)
-          retry
-        end
+      # Run one write of the build in the catalogue's write window, retried
+      # on a busy catalogue — the builders' one write step
+      # (BuilderWrite.write!): every write is one transaction, so a retry
+      # never finds half of it. Past +wait+ seconds (in the window's queue,
+      # or against a writer outside it) it raises WriteTimeout naming
+      # +what+.
+      def write_window(catalog, what, wait, &)
+        BuilderWrite.write!(catalog, builder: "passage strata", wait: wait, window_wait: wait, &)
+      rescue CatalogWriteLock::Timeout, BuilderWrite::Locked
+        raise WriteTimeout, timeout_line(what, wait)
       end
 
       def timeout_line(what, wait)
@@ -492,8 +502,8 @@ module Nabu
 
       private_class_method :build_sources, :source_sizes, :catalog_file, :scan_source, :document_keys,
                            :live_passages, :passage_key, :page_quality, :write_source, :clear_source,
-                           :write_stamps!, :write_window, :timeout_line, :global_stamps, :source_stamps, :moment,
-                           :dates_checksums, :code_digest, :summary, :clock
+                           :write_stamps!, :write_window, :timeout_line, :vanished_sources, :global_stamps,
+                           :source_stamps, :moment, :dates_checksums, :code_digest, :summary, :clock
     end
   end
 end
