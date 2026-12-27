@@ -13,8 +13,8 @@ Model Context Protocol, which assistants such as Claude, and editors such
 as VS Code and Cursor, use to call outside tools). The server is
 read-only: the assistant can search, read, align and look things up, quote
 what it finds and cite it, but nothing it does can change the collection.
-Every passage it receives carries its URN, its language and the licence
-class of the text.
+Every passage it receives carries its [URN]({{ '/glossary/' | relative_url }}#urn), its language and the
+[licence class]({{ '/glossary/' | relative_url }}#licence-class) of the text.
 
 ## What it answers
 
@@ -50,11 +50,11 @@ and counts the inscriptions that carry that place: 477 in I.Sicily and
 one in the Epigraphic Database Heidelberg. Inscriptions that only name
 Segesta in their findspot text are counted apart, never merged.
 
-**“Where is *šarru*, ‘king’, attested?”** `nabu_search` by lemma, limited to
+**“Where is *šarru*, ‘king’, attested?”** `nabu_search` by [lemma]({{ '/glossary/' | relative_url }}#lemma), limited to
 attribution-class texts, returns Babylonian tablets of the Achaemenid
 period (CT 55, 011 is the first)
 where the word is written with the logogram LUGAL, “king of Babylon, king
-of the lands”, each hit marked as an automatic (silver) lemma, with the
+of the lands”, each hit marked as an automatic ([silver]({{ '/glossary/' | relative_url }}#gold-and-silver)) lemma, with the
 gloss “king”.
 
 ## Run the demo

@@ -16,7 +16,7 @@ Live counts as of **{{ census.as_of }}**: **{{ census.documents_display }} docum
 sources (the full registry counts {{ census.registry_rows }} rows: {{ census.corpus_sources }}
 corpus sources, {{ census.local_shelves }} local shelves, and {{ census.feature_modules }}
 feature modules), plus **{{ census.dictionary_entries_display }} dictionary entries** on the
-reference shelf and **{{ census.gold_lemmas_m }} million gold lemma annotations in
+reference shelf and **{{ census.gold_lemmas_m }} million [gold]({{ '/glossary/' | relative_url }}#gold-and-silver) [lemma]({{ '/glossary/' | relative_url }}#lemma) annotations in
 {{ census.gold_languages }} languages** (a further {{ census.silver_lemmas_display }} lemma
 rows in {{ census.silver_languages }} languages ride an honestly labelled silver tier —
 machine-suggested or upstream-undisambiguated, excluded from gold-only search).
@@ -45,9 +45,10 @@ the site. Each collection name links to its short description below, and each
 row is itself linkable by shelf name — `/library/#shelf-celtic`,
 `/library/#shelf-korean`. The authoritative shelf map is
 [docs/library.md](https://github.com/arvicco/nabu/blob/main/docs/library.md)
-in the repository; the same shelves grouped by scholarly desk, each with its
+in the repository; the same shelves grouped by scholarly [desk]({{ '/glossary/' | relative_url }}#desk), each with its
 instruments, CLI recipes and terminal setup, are the
-[research desks]({{ '/axis/' | relative_url }}).
+[research desks]({{ '/axis/' | relative_url }}). The last column gives each
+collection's [licence class]({{ '/glossary/' | relative_url }}#licence-class).
 
 {% assign shelves = site.data.sources.shelves -%}
 | Collection | Contents | Period | Size (documents / passages) | License class |

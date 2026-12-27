@@ -14,6 +14,9 @@ command line does for a reader a connected AI assistant does in
 conversation through the built-in read-only MCP server
 ([Ask your model](#ask-your-model)). One row per task; each example was
 run on the live library on 25 December 2026 and answered as described.
+The house terms the table uses, a word's [lemma]({{ '/glossary/' | relative_url }}#lemma), a passage's
+[URN]({{ '/glossary/' | relative_url }}#urn), a [witness]({{ '/glossary/' | relative_url }}#witness) of a text and a research
+[desk]({{ '/glossary/' | relative_url }}#desk), are explained in the [Glossary]({{ '/glossary/' | relative_url }}).
 
 | Task | Command | Assistant tool | Example |
 |---|---|---|---|
@@ -56,7 +59,7 @@ below take the commands task by task, with real output from live runs
 per-language orthographic folding: unaccented μηνιν finds μῆνιν; *iuvenis*,
 *juvenis*, and *iuuenis* all resolve; Old English æ/þ/ð and cuneiform
 determinatives are handled analogously. Results can be filtered by
-language, license class, and — where documents are dated and placed — by
+language, [license class]({{ '/glossary/' | relative_url }}#licence-class), and — where documents are dated and placed — by
 historical year and provenance. The command line shows hits of every
 license class, private-research and restricted shelves included, since it
 reads the library on your own machine; the assistant tools withhold those
@@ -104,7 +107,7 @@ composing with every filter below; no segmentation is guessed, ever.
 
 **Stage-aware search** (`search --lect LECT-ID`, August 2026, with the
 optional [nabu-lects](https://arvicco.github.io/nabu-lects) registry
-synced) filters hits by *historical stage* rather than bare code:
+synced) filters hits by *historical stage*, the [lect]({{ '/glossary/' | relative_url }}#lect), rather than bare code:
 `--lect lat:med` keeps only collections resolving to Medieval Latin,
 `--lect lat` matches every Latin stage — prefix semantics over the
 registry's `anchor[:stage][/variety][~script][@ortho]` grammar, with stored
@@ -326,7 +329,7 @@ and *aimé*), Classical Tibetan, the eight imperial waka anthologies
 Classical Syriac.
 
 The coverage comes in two honestly separated tiers:
-**{{ census.gold_lemmas_m }} million gold annotations** in
+**{{ census.gold_lemmas_m }} million [gold]({{ '/glossary/' | relative_url }}#gold-and-silver) annotations** in
 {{ census.gold_languages }} languages — human-verified, from the
 treebanks — and **{{ census.silver_lemmas_m }} million silver
 annotations** in {{ census.silver_languages }} languages, proposed by
