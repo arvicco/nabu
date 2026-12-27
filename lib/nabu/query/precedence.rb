@@ -31,7 +31,7 @@ module Nabu
     #
     # The composition date of its work, never an edition's print year: the
     # document's own dated rows (document_axes), ranked composition, then
-    # artifact (an inscription's or papyrus's own date — the text existed
+    # the author's lifetime, then artifact (an inscription's or papyrus's own date — the text existed
     # by then), then attributed (a reference work's date of the manuscript —
     # the same claim, a third party's), then the silver estimate, the earliest bound
     # (coalesce(not_before, not_after)) of the best class present. A
@@ -44,9 +44,15 @@ module Nabu
     # nothing.
     module Precedence
       COMPOSITION = "composition"
+      LIFETIME = DateBasis::LIFETIME
       # The date classes that date a TEXT, best first; an edition's print
-      # year ("edition") never does.
-      DATE_CLASSES = [COMPOSITION, "artifact", "attributed", "silver"].freeze
+      # year ("edition") never does. An author's lifetime bounds the text
+      # (after a composition date, before a copy's own date).
+      DATE_CLASSES = [COMPOSITION, LIFETIME, "artifact", "attributed", "silver"].freeze
+      # The author-anchored tiers whose span may overlap the work it dates
+      # (an author's life, a corpus's era code): never earlier than a work
+      # date it overlaps.
+      SPAN_TIERS = [COMPOSITION, LIFETIME].freeze
       # The tiers a candidate year ranks by: the cited work date (the work's
       # own year — DateBasis::WORK_AXIS_SOURCE) before every other
       # composition row, which may date only the author (a life span: the
@@ -110,7 +116,7 @@ module Nabu
         dated_rows(catalog, ids).each do |id, klass, lane, year, last|
           candidates[id] << [tier(klass, lane), year, last]
         end
-        work_rows(catalog, ids).each { |id, lane, year, last| candidates[id] << [tier(COMPOSITION, lane), year, last] }
+        work_rows(catalog, ids).each { |id, klass, lane, year, last| candidates[id] << [tier(klass, lane), year, last] }
         candidates.transform_values do |rows|
           best = rows.min_by { |klass, _, _| DATE_TIERS.index(klass) }.first
           mine = rows.select { |klass, _, _| klass == best }
@@ -263,7 +269,7 @@ module Nabu
       def lead_keys(dates)
         work_start = dates.values.select { |point| point.tier == WORK_TIER }.map(&:year).min
         dates.transform_values do |point|
-          if work_start && point.tier == COMPOSITION && point.last >= work_start
+          if work_start && SPAN_TIERS.include?(point.tier) && point.last >= work_start
             [work_start, 1]
           else
             [point.year, 0]
@@ -326,7 +332,7 @@ module Nabu
       # their class.
       def tier(klass, lane) = lane == DateBasis::WORK_AXIS_SOURCE ? WORK_TIER : klass
 
-      # [document id, lane, year, last] for every composition date of an edition or
+      # [document id, class, lane, year, last] for every composition or lifetime date of an edition or
       # excerpt of a work the document holds (the registry; none when it is
       # not built).
       def work_rows(catalog, ids)
@@ -337,9 +343,10 @@ module Nabu
         catalog.from(mine.as(:mine))
                .join(Sequel[holdings].as(:them), work_id: Sequel[:mine][:work_id])
                .join(:document_axes, document_id: Sequel[:them][:document_id])
-               .where(Sequel[:them][:role] => WORK_ROLES, Sequel[:document_axes][:date_class] => COMPOSITION)
+               .where(Sequel[:them][:role] => WORK_ROLES, Sequel[:document_axes][:date_class] => SPAN_TIERS)
                .exclude(Sequel[:document_axes][:not_before] => nil, Sequel[:document_axes][:not_after] => nil)
-               .select_map([Sequel[:mine][:document_id], Sequel[:document_axes][:axis_source],
+               .select_map([Sequel[:mine][:document_id], Sequel[:document_axes][:date_class],
+                            Sequel[:document_axes][:axis_source],
                             Sequel.function(:coalesce, Sequel[:document_axes][:not_before],
                                             Sequel[:document_axes][:not_after]).as(:year),
                             Sequel.function(:coalesce, Sequel[:document_axes][:not_after],

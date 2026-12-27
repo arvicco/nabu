@@ -681,6 +681,11 @@ module Nabu
           # concordance lanes name their witness in date_raw).
           basis = timeline.date_raw.to_s.empty? ? "" : " — #{timeline.date_raw}"
           say "  date: #{span}#{precision_note(timeline.precision)} [composition#{basis}]#{place}"
+        elsif span && timeline.date_class == Nabu::Query::DateBasis::LIFETIME
+          # An author's life span: it bounds the work, it is not the work's
+          # date — never shown as composition.
+          basis = timeline.date_raw.to_s.empty? ? "" : " — #{timeline.date_raw}"
+          say "  date: #{span}#{precision_note(timeline.precision)} [author's lifetime#{basis}]#{place}"
         elsif span && timeline.date_class == Nabu::Query::DateBasis::ATTRIBUTED
           # A reference work's date of the object, labeled with the work it
           # comes from — never shown as the holding source's own date.

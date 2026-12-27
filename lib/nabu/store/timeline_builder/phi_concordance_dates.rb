@@ -19,11 +19,12 @@ module Nabu
       # joins the two numbering systems, author by author.
       #
       # Each original-language (lat*) edition of a joined author gains one
-      # derived row: axis_source "phi-concordance", date_class
-      # "composition", the bounds the author's life span when MQDQ states
-      # a clean one (composition falls within the life), else the envelope
-      # of MQDQ's own era codes over that author's works (precision "era";
-      # "saec. I p.", "† 524" and "348 - post 405" are no clean span).
+      # derived row: axis_source "phi-concordance" — date_class "lifetime"
+      # with the bounds of the author's life span when MQDQ states a clean
+      # one (the work falls within the life, but the life is not the work's
+      # date), else date_class "composition" with the envelope of MQDQ's own
+      # era codes over that author's works (precision "era"; "saec. I p.",
+      # "† 524" and "348 - post 405" are no clean span).
       # date_raw names the witness, the join and the claim: "dated by the
       # mqdq concordance (phi0690 → VERG): life 70 - 19 a.". Translations
       # date nothing; an author the table leaves unjoined mints nothing.
@@ -33,6 +34,9 @@ module Nabu
         TARGET_URN = /\Aurn:cts:latinLit:((?:phi|stoa)\d{4})\./
         ORIGINAL_LANGUAGE = "lat"
         ERA_PRECISION = "era"
+        # Query::DateBasis::LIFETIME and ::COMPOSITION (pinned by test).
+        LIFETIME_CLASS = "lifetime"
+        ERA_CLASS = "composition"
         BATCH = 2_000
 
         # MQDQ's life-span forms: "70 - 19 a.", "fere 85 - 55 a.",
@@ -136,16 +140,18 @@ module Nabu
             bounds = hit[:life]
             precision = nil
             raw = "#{join}: life #{hit[:life_raw]}"
+            date_class = LIFETIME_CLASS
           elsif hit[:era]
             bounds = hit[:era]
             precision = ERA_PRECISION
             raw = "#{join}: era #{hit[:era_raw].uniq.join('; ')}"
+            date_class = ERA_CLASS
           else
             return nil
           end
           not_before, not_after = Timeline.normalize_interval(*bounds, raw: raw)
           { document_id: document_id, not_before: not_before, not_after: not_after, precision: precision,
-            date_class: "composition", axis_source: AXIS_SOURCE, date_raw: raw }
+            date_class: date_class, axis_source: AXIS_SOURCE, date_raw: raw }
         end
       end
     end

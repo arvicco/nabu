@@ -5,7 +5,7 @@ sources:
         live documents, 1567–1955) and the PHI concordance lane — the Latin editions of authors
         the ruled config/phi_concordance.yml joins to a Musisque Deoque author code take that
         author's life span from the MQDQ header (else MQDQ's era codes for the author's works;
-        axis_source phi-concordance, date_class composition, witness and join named in
+        axis_source phi-concordance, date_class lifetime (the era codes composition), witness and join named in
         date_raw). Dry census 2026-12-13: 246 of 390 Latin editions; the residue is the prose
         authors MQDQ (a verse corpus) does not hold — Livy, Tacitus, Nepos, Suetonius, Sallust,
         the Historia Augusta — declared unjoined row by row, never guessed"}

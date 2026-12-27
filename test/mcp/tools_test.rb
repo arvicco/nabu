@@ -952,7 +952,8 @@ module MCP
       body = payload(call("nabu_search", { "lemma" => "λέγω", "sort" => "date" }))
       matches = body.fetch("matches")
       assert_equal(%w[urn:d:old:1 urn:d:young:1], matches.map { |hit| hit.fetch("urn") })
-      assert_equal({ "span" => "450–400 BCE", "basis" => "composition", "century" => "5th c. BCE",
+      assert_equal({ "span" => "450–400 BCE", "basis" => "composition", "basis_label" => "composition",
+                     "century" => "5th c. BCE",
                      "not_before" => -450, "not_after" => -400 },
                    matches.first.fetch("date"))
       assert_equal "artifact", matches.last.fetch("date").fetch("basis")
@@ -1006,7 +1007,7 @@ module MCP
         call("nabu_search", { "query" => "x", "date_basis" => "bogus" })
       end
       assert_match(/unknown date basis "bogus"/, error.message)
-      assert_match(/artifact, attributed, composition, edition, silver/, error.message)
+      assert_match(/artifact, attributed, composition, edition, lifetime, silver/, error.message)
     end
 
     def test_search_date_basis_composes_with_lemma_and_near

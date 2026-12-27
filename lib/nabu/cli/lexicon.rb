@@ -508,8 +508,9 @@ module Nabu
       the passages themselves, so the card is instant at any corpus size.
 
       - FIRST / LAST attested century, each with its date basis: "artifact"
-        (the object/witness date the source asserts) or "composition"
-        (author-era dating). A document's century is the MIDPOINT of its
+        (the object/witness date the source asserts), "composition"
+        (the work's date or attributed era) or "lifetime" (the author's
+        life span). A document's century is the MIDPOINT of its
         date envelope (300–30 BCE buckets as 2nd c. BCE).
       - The per-century curve, gold (verified annotation) and silver
         (automatic lemmatization) kept apart: attestations / documents per
@@ -533,7 +534,8 @@ module Nabu
       --earliest N prints, after the span line, the N earliest attesting
       PASSAGES themselves — oldest first, each document in the century the
       card gives it, then by its dated row — each with its date and the
-      date's basis (composition, artifact, edition, silver estimate…) and a
+      date's basis (composition, author's lifetime, artifact, edition's
+      print year, silver estimate…) and a
       caution where the reading rests on automatic (silver) lemmatization.
       Attestations in undated documents sort last and are counted. The
       same order as `search --lemma FORM --sort date`.
@@ -764,7 +766,7 @@ module Nabu
       def earliest_date(date)
         return "undated" if date.nil? || !date.dated?
 
-        "#{date.span || Nabu::Timeline.century_label(date.century)} (#{date.date_class || 'artifact'})"
+        "#{date.span || Nabu::Timeline.century_label(date.century)} (#{Nabu::Query::DateBasis.label(date.date_class)})"
       end
 
       def print_earliest_footer(hits, undated)

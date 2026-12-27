@@ -61,8 +61,8 @@ class DiccasTest < Minitest::Test
 
   # The body byline per book: the author (Arabic name + its
   # transliteration gloss) and the life dates — the dating lane's
-  # author-life envelope, class composition (the work was written within
-  # the author's life; the disco author-band precedent).
+  # author-life envelope, class lifetime (the work was written within
+  # the author's life, which is not the work's own date).
   def test_the_byline_author_and_life_dates_reach_metadata_and_the_date_lane
     jahiz = documents.fetch(JAHIZ)
     assert_equal "ʿAmr ibn Baḥr ibn Maḥbūb al-Kinānī bi-l-walāʾ, al-Laythī, Abū ʿUthmān, known as al-Ǧāḥiẓ",
@@ -73,7 +73,7 @@ class DiccasTest < Minitest::Test
                    "death" => { "raw" => "869/255", "ce" => 869, "ah" => 255 } },
                  jahiz.metadata["author_life"], "upstream writes this pair CE/AH — read by magnitude")
     assert_equal({ "not_before" => 767, "not_after" => 869, "raw" => "b. 767/150 – d. 869/255",
-                   "class" => "composition" }, jahiz.metadata["date"])
+                   "class" => "lifetime" }, jahiz.metadata["date"])
     quran = documents.fetch(QURAN)
     %w[author author_life date].each { |key| refute quran.metadata.key?(key), "no byline → no #{key}" }
   end
@@ -135,7 +135,7 @@ class DiccasTest < Minitest::Test
                  jahiz["disaster_types"].map { |t| t.delete(",") }.sort
   end
 
-  def test_the_life_envelope_projects_through_the_metadata_date_lane_as_composition
+  def test_the_life_envelope_projects_through_the_metadata_date_lane_as_lifetime
     assert_equal :structured, Nabu::Store::TimelineBuilder::MetadataDates::SHAPES["diccas"]
     db = store_test_db
     source = Nabu::Store::Source.create(slug: "diccas", name: "DiCCAS", adapter_class: "Nabu::Adapters::Diccas",
@@ -144,7 +144,7 @@ class DiccasTest < Minitest::Test
     rows = Nabu::Store::TimelineBuilder::MetadataDates.refresh_source!(catalog: db, slug: "diccas")
     assert_equal 1, rows, "only the authored book dates — the Qurʾān has no byline"
     axis = db[:document_axes].first
-    assert_equal [767, 869, "composition"], axis.values_at(:not_before, :not_after, :date_class)
+    assert_equal [767, 869, "lifetime"], axis.values_at(:not_before, :not_after, :date_class)
     assert_nil axis[:place_name], "mentioned places never become the book's place"
   end
 

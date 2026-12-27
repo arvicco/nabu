@@ -9,7 +9,7 @@ module Store
   # fascicles both carry the ITKC work id in their urns (okhc
   # "urn:nabu:okhc:klc:ITKC_MO_0004A_0010_…", itkc "urn:nabu:itkc:mo-1247a-0010");
   # the itkc-catalog module's 서지 records band each work by its author's
-  # life years — a composition-class row labeled by lane (axis_source
+  # life years — a lifetime-class row labeled by lane (axis_source
   # "<slug>-authors") and by the record it came from (date_raw). A
   # document the metadata lane already dates keeps its own claim alone.
   class ItkcAuthorDatesTest < Minitest::Test
@@ -47,7 +47,7 @@ module Store
       row = rows_for(okhc("0004A")).fetch(0)
       assert_equal [1168, 1241], [row[:not_before], row[:not_after]]
       assert_equal "era", row[:precision]
-      assert_equal "composition", row[:date_class]
+      assert_equal "lifetime", row[:date_class], "the author's life, never labelled composition"
       assert_equal "okhc-authors", row[:axis_source]
       assert_equal "저자 이규보 李奎報 1168–1241 (ITKC_MO_0004A 서지)", row[:date_raw]
       assert_equal 1, counts.fetch("okhc").fetch(:documents)
@@ -109,6 +109,9 @@ module Store
       LANE.build(catalog: @db, canonical_dir: CANONICAL)
       assert_equal [nil, 1304], rows_for(okhc("0009A")).fetch(0).values_at(:not_before, :not_after)
       assert_equal [nil, 1713], rows_for(okhc("0003A")).fetch(0).values_at(:not_before, :not_after)
+      assert_equal "lifetime", rows_for(okhc("0009A")).fetch(0)[:date_class], "closed by the death"
+      assert_equal "composition", rows_for(okhc("0003A")).fetch(0)[:date_class],
+                   "closed by the print year: the munjip's terminus, not a life"
     end
 
     def test_an_absent_catalog_is_a_clean_no_op

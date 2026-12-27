@@ -523,7 +523,7 @@ language_mix(document_id, source_id, urn, languages, language_count, switches)
    -- signed century index of the document's date-envelope MIDPOINT
    -- (astronomical-year arithmetic, so the missing year 0 cannot skew a
    -- BCE/CE straddle), NULL when undated; basis = the envelope's
-   -- date_class (artifact | attributed | composition | edition | silver — a silver
+   -- date_class (artifact | attributed | composition | lifetime | edition | silver — a silver
    -- estimate dates only documents no upstream row dates). The lemma rows join the
    -- fulltext file's passage_lemmas to the catalog through a scoped
    -- ATTACH — one grouped INSERT-SELECT, no per-row Ruby. Built
@@ -2598,11 +2598,21 @@ third-party reference work's date of the object — the Gregory–Aland
 reference table `config/gregory_aland_dates.yml`, Wikipedia's lists of
 New Testament manuscripts under CC BY-SA, dating the IGNTP and CNTR
 witnesses, the list named in `date_raw` — never the holding source's
-claim nor the library's). Since migration 059
+claim nor the library's; `"lifetime"` is an author's life span — the
+birth-to-death band a reference or the source states (MQDQ's life dates
+through the PHI concordance, the ITKC 서지 records, the Ganjoor poets'
+list, ADL's and DiCCAS' author years, Corpus Corporum's author bands,
+Thomas Aquinas' years at Corpus Thomisticum, UD_Latin-CIRCSE's authors):
+it bounds every work the author wrote but is not the work's date, so it
+is never labelled composition; readers show it as "author's lifetime").
+The class is a stored word, so a new class needs no migration: the
+lifetime rows appear wherever their lane re-runs (the builder lanes at
+`rake builders:refresh`, the adapter-classed ones at the source's next
+re-parse). Since migration 059
 every row carries a class: the column is `NOT NULL ON CONFLICT REPLACE
 DEFAULT 'artifact'`, so a writer that omits the class stores
 `"artifact"`. A document's PRIMARY dated row ranks by class first —
-composition, artifact, attributed, edition, silver, with the cited
+composition, lifetime, artifact, attributed, edition, silver, with the cited
 work-date lane (axis_source `work-dates`, below) ahead of every other
 composition row — then by earliest date; the
 `--from`/`--to` window reads every upstream dated row except an
@@ -2685,8 +2695,9 @@ a sync of any target or witness re-derives the lane. Its Latin twin,
 numbers to Musisque Deoque author codes through the ruled
 `config/phi_concordance.yml` (one row per textgroup, a reason on each,
 unjoined rows declared) and dates each Latin edition by the author's
-life span as MQDQ's header states it, else by MQDQ's own era codes for
-that author (axis_source `phi-concordance`, date_class `composition`).
+life span as MQDQ's header states it (date_class `lifetime`), else by
+MQDQ's own era codes for that author (date_class `composition`;
+axis_source `phi-concordance` for both).
 Both concordances date the AUTHOR (a life span, a century), not the
 work, so the `WorkDates` lane states the work's own year — the speech
 delivered, the play produced, the poem composed — from the cited table
@@ -2704,7 +2715,13 @@ date_class `composition`, date_raw naming basis, span and citation;
 `Query::Precedence` reads it as its own tier, so a hit's date, the date
 sort and the earliest-composed ordering read the work's year while the
 author and edition rows stay beside it (a hit's `date` carries the print
-year as `edition`). A sync of any CTS source or of a source the
+year as `edition`). A hit whose own document is dated only by its print,
+or not at all — a treebank's edition, a second edition — takes its WORK's
+date where another edition or excerpt of the same registry work carries a
+composition or lifetime row (`Query::RecordLabels#work_rows`, ranked as
+`DateBasis` ranks a document's own rows; the hit's `date` then carries
+`by_work: true` and the print year as `edition`; a translation keeps its
+own date). A sync of any CTS source or of a source the
 siblings name re-derives the lane;
 `nabu layer work-dates` re-mints it on a loaded catalog without a
 re-parse. No open bulk table joins composition dates to CTS work numbers
@@ -2717,7 +2734,8 @@ read by `ItkcCatalogRecords`, which lives with the builders so the
 builders digest covers its band rules), and every okhc klc record and
 itkc fascicle whose urn carries an ITKC work id gains the author-era
 band (axis_source `okhc-authors` / `itkc-authors`, date_class
-`composition`, precision `era`, date_raw naming author, years and
+`lifetime` when the death closes it, `composition` when the original
+print year does, precision `era`, date_raw naming author, years and
 record) — runs LAST in the timeline rebuild and fills only documents no
 other upstream lane dates (a silver estimate blocks nothing); a sync of
 okhc, itkc or the module re-derives it. The
@@ -4092,12 +4110,13 @@ one `ExportCLI` command, against the contract stated in `lib/nabu/export.rb`
   envelope, place (name, ref, coordinates), and the genre and kind facets
   (multi-valued facets sorted and `|`-joined). The envelope is ONE row's
   bounds, never a fabricated hull: the primary dated document-grain
-  timeline row (ranked by class — composition, artifact, edition, then
-  silver — then earliest; the row `nabu show` renders), with its precision,
-  minting lane, verbatim upstream string, and date class — `artifact`
-  (the source's own date of the object; migration 034's NULL, stored
-  explicitly since migration 059),
-  `composition`, `edition`, or `silver` (a §16 estimate, the envelope only
+  timeline row (ranked by class — composition, lifetime, artifact,
+  attributed, edition, then silver — then earliest; the row `nabu show`
+  renders), with its precision, minting lane, verbatim upstream string, and
+  date class — `artifact` (the source's own date of the object; migration
+  034's NULL, stored explicitly since migration 059), `attributed`,
+  `composition`, `lifetime` (the author's life span, never the work's
+  date), `edition`, or `silver` (a §16 estimate, the envelope only
   where no upstream row dates the document). `--source`, `--lang`, and
   `--from`/`--to` (CatalogJoin's
   window rule, conventions §11, so export and search agree on a window) filter.

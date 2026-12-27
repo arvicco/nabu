@@ -68,7 +68,7 @@ sources:
         (read at r2.19, 2026-12-12): CorAG's seven Gascon legal texts (1214-1342_Deux, 1251_Bagn
         … 1460_Bearn, 1564_Stil) and the two ALTM Norman texts (1314_Atir, 1425_Style).
         latin-circse's texts, named by each sent_id, date by their authors' lives, class
-        composition (2026-12-13): Seneca the Younger c. 4 BCE – 65 CE for the four tragedies,
+        lifetime (2026-12-13): Seneca the Younger c. 4 BCE – 65 CE for the four tragedies,
         Tacitus c. 56 – c. 120 for the Germania. The other 41 treebanks state no date (the first six v2.19 newcomers' sentence comments carry
         none — their works' eras, e.g. CronOc's late-13th-c. Roman de Lagrasse or MidGLauRo's
         12th/17th-c. novels, live only in README prose: curated-band candidates, declared not

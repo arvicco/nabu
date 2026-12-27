@@ -6,9 +6,9 @@ sources:
         authors born 1731–1912, far past the da:old band (1100–1525); the tree carries no
         xml:lang, so a foreign quotation inside a Danish text stays da (declared coarse)"}
     dating: {posture: dated, note: "every FRI volume carries the author's birth and death
-        years from the ADL copyright overview → a composition envelope (class composition,
+        years from the ADL copyright overview → the author's lifetime (class lifetime,
         :structured), capped by the edition's last year when the edition appeared in the
-        author's lifetime; without both life years the edition's own date (class edition).
+        author's lifetime (then class composition: the work existed by then); without both life years the edition's own date (class edition).
         The edition date, imprint and catalogue id ride raw"}
     places: {posture: unplaced, note: "the files name no place of composition — the only place
         is the imprint's pubPlace (København, Kristiania), which rides raw as pub_place"}

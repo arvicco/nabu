@@ -108,7 +108,7 @@ module Nabu
                      desc: "Shorthand for one century's --from/--to (6 = 6th c. CE, -2 = 2nd c. BCE)"
     option :date_basis, type: :string, banner: "CLASS[,CLASS...]",
                         desc: "Keep documents whose primary date is of this class " \
-                              "(artifact, attributed, composition, edition, silver)"
+                              "(artifact, attributed, composition, edition, lifetime, silver)"
     option :place, type: :string, banner: "NAME|ns:id",
                    desc: "Provenance filter: a namespaced ref, a name, or a LIKE pattern (oxyrhynch%)"
     option :kind, type: :string, banner: "CLASS[/SUB[/SUB]]",

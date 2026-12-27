@@ -171,7 +171,7 @@ module Adapters
       assert_equal %w[sth1001 sth1002], meta.fetch("pages")
       assert_equal "Textum Leoninum Romae 1888 editum et automato translatum a Roberto Busa SJ in taenias " \
                    "magneticas denuo recognovit Enrique Alarcón atque instruxit", meta.fetch("edition")
-      assert_equal({ "not_before" => 1225, "not_after" => 1274, "class" => "composition",
+      assert_equal({ "not_before" => 1225, "not_after" => 1274, "class" => "lifetime",
                      "raw" => "author 1225–1274" }, meta.fetch("date"))
     end
 

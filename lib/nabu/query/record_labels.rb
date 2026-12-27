@@ -46,6 +46,12 @@ module Nabu
       # other anchor descends from, and every anchor's folded name.
       CENSUS = ObjectSpace::WeakKeyMap.new
 
+      # const: the holding roles that are the work's own text (an edition or
+      # an excerpt) — a translation's or a witness's date is its own.
+      WORK_ROLES = %w[edition excerpt].freeze
+      # const: the classes that date a work across its editions.
+      WORK_CLASSES = [DateBasis::COMPOSITION, DateBasis::LIFETIME].freeze
+
       def initialize(catalog:, lects: nil, branching_family_size: BRANCHING_FAMILY_SIZE)
         @catalog = catalog
         @lects = lects
@@ -175,7 +181,7 @@ module Nabu
       def self.line(names:, facts:, license_class: nil)
         parts = [names[:lect_name] || names[:language_name]]
         date = facts[:date]
-        parts << "#{date[:span]} (#{date[:basis]})" if date && date[:span]
+        parts << "#{date[:span]} (#{date[:basis_label] || DateBasis.label(date[:basis])})" if date && date[:span]
         parts << facts[:kind] if facts[:kind]
         parts << facts[:place] if facts[:place]
         parts << license_class if license_class
@@ -274,17 +280,55 @@ module Nabu
       # when held) for a reader that computes with the years; and when the
       # primary row is not an edition's, the earliest print year a document-
       # grain edition row holds stays available as `edition` (a span).
+      #
+      # A document the timeline dates only by its print, or not at all — a
+      # treebank's edition, a second edition of a dated work — takes its
+      # WORK's date where another edition or excerpt of the same work (the
+      # work registry) carries one (work_rows): the date is the work's
+      # (`by_work` true) and the print year rides as `edition`. A
+      # translation is never dated by its work. `basis_label` is what a
+      # reader is shown for the class (DateBasis.label).
       def dates(document_ids)
         primary = DateBasis.primary_rows(@catalog, document_ids)
+        printed = document_ids.reject { |id| primary[id] && primary[id][:date_class] != DateBasis::EDITION }
+        by_work = work_rows(printed)
+        primary = primary.merge(by_work)
         editions = edition_spans(primary.reject { |_, row| row[:date_class] == DateBasis::EDITION }.keys)
         primary.to_h do |id, row|
-          date = { span: Timeline.format_span(row[:not_before], row[:not_after]),
-                   basis: row[:date_class] || DateBasis::ARTIFACT,
+          klass = row[:date_class] || DateBasis::ARTIFACT
+          date = { span: Timeline.format_span(row[:not_before], row[:not_after]), basis: klass,
+                   basis_label: DateBasis.label(klass),
                    century: Timeline.century_label(DateBasis.century(row[:not_before], row[:not_after])) }
           date[:not_before] = row[:not_before] if row[:not_before]
           date[:not_after] = row[:not_after] if row[:not_after]
           date[:edition] = editions[id] if editions[id]
+          date[:by_work] = true if by_work.key?(id)
           [id, date]
+        end
+      end
+
+      # { document id => the best composition or lifetime row of another
+      # edition or excerpt of its work } for +document_ids+ that are
+      # themselves an edition or excerpt — ranked as DateBasis ranks a
+      # document's own rows (the work-date lane first). {} without the
+      # work registry.
+      def work_rows(document_ids)
+        holdings = :work_documents
+        return {} if document_ids.empty? || !@catalog.table_exists?(holdings) || !@catalog.table_exists?(:works)
+
+        mine = @catalog[holdings].where(document_id: document_ids, role: WORK_ROLES).select(:document_id, :work_id)
+        axes = Sequel[:document_axes]
+        rows = @catalog.from(mine.as(:mine))
+                       .join(Sequel[holdings].as(:them), work_id: Sequel[:mine][:work_id])
+                       .join(:document_axes, document_id: Sequel[:them][:document_id])
+                       .where(Sequel[:them][:role] => WORK_ROLES, axes[:date_class] => WORK_CLASSES,
+                              axes[:passage_seq_from] => nil)
+                       .exclude(Sequel[:them][:document_id] => Sequel[:mine][:document_id])
+                       .exclude(axes[:not_before] => nil, axes[:not_after] => nil)
+                       .select(Sequel[:mine][:document_id], axes[:id], axes[:not_before], axes[:not_after],
+                               axes[:date_class], axes[:axis_source]).all
+        rows.group_by { |row| row[:document_id] }.transform_values do |own|
+          own.min_by { |row| [DateBasis.rank(row), row[:not_before] || row[:not_after], row[:id]] }
         end
       end
 

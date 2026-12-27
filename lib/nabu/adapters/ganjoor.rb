@@ -75,7 +75,7 @@ module Nabu
     #
     # Dating: the poet's life from the endpoint — CE(birth AH)..CE(death
     # AH) by the house tabular conversion (OpenitiDates.ce_year), class
-    # composition (the diccas author-life precedent; upstream's own
+    # lifetime (the diccas author-life precedent; upstream's own
     # validBirthDate/validDeathDate=false marks an approximate year "c."
     # in raw). An inconsistent record (birth after death — one poet)
     # keeps only the death bound. Places: the poet's DEATH place (name +
@@ -152,7 +152,8 @@ module Nabu
         death.nil? || death >= MODERN_FROM_AH
       end
 
-      # The poet's life as the :structured date hash, class composition.
+      # The poet's life as the :structured date hash, class lifetime (the
+      # poet's life bounds the poems; it is not their date).
       def self.life_date(record)
         birth = record["birthYearInLHijri"]
         death = record["deathYearInLHijri"]
@@ -162,7 +163,7 @@ module Nabu
         { "not_before" => (consistent || death.nil?) && birth ? ce(birth) : nil,
           "not_after" => death && ce(death),
           "raw" => life_raw(record),
-          "class" => "composition" }.compact
+          "class" => "lifetime" }.compact
       end
 
       def self.life_raw(record)

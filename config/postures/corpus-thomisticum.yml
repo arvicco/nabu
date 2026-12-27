@@ -10,8 +10,8 @@ sources:
         falsely ascribed (xtv, xpc) are it, undated"
     dating: {posture: partial, note: "the site gives no chronology of the works: the works it
         gives to Thomas (authentic, probable, doubtful, under his name in the page header)
-        carry his lifetime 1225–1274, class composition, raw 'author 1225–1274' (the
-        attributed-era class, the corpus-corporum precedent); other hands and false
+        carry his lifetime 1225–1274, class lifetime, raw 'author 1225–1274' (never
+        labelled composition, the corpus-corporum precedent); other hands and false
         ascriptions carry none. The edition statement (Leonine Romae 1888, Parmae 1856 …)
         rides metadata edition, never a date. :structured"}
     places: {posture: unplaced, note: "the site claims no place of composition or of

@@ -209,7 +209,8 @@ class CorpusCorporumTest < Minitest::Test
   def test_the_author_life_band_serves_when_a_work_carries_no_composition_year
     with_doctored_state(drop_composition: true) do |dir|
       metadata = adapter.parse(adapter.discover(dir).find { |r| r.id == EPISTOLA }).metadata
-      assert_equal({ "not_before" => 992, "not_after" => 1050, "raw" => "author 992–1050" },
+      assert_equal({ "not_before" => 992, "not_after" => 1050, "raw" => "author 992–1050",
+                     "class" => "lifetime" },
                    metadata["date"])
     end
   end
@@ -228,9 +229,13 @@ class CorpusCorporumTest < Minitest::Test
     bounds = Nabu::Adapters::CorpusCorporum.method(:author_date_bounds)
     # Real live-catalog values (censused 2026-08-21): Augustine's life
     # band, Cyprian's bare death year, the c.-qualified pair, floruits.
-    assert_equal({ "not_before" => 354, "not_after" => 430, "raw" => "354-430" }, bounds.call("354-430"))
-    assert_equal({ "not_before" => nil, "not_after" => 258, "raw" => "-258" }, bounds.call("-258"))
-    assert_equal({ "not_before" => 470, "not_after" => 544, "raw" => "c.470–c.544" },
+    # A life band or a death year is the author's lifetime; a floruit is the
+    # working years and stays the source's composition class.
+    assert_equal({ "not_before" => 354, "not_after" => 430, "raw" => "354-430", "class" => "lifetime" },
+                 bounds.call("354-430"))
+    assert_equal({ "not_before" => nil, "not_after" => 258, "raw" => "-258", "class" => "lifetime" },
+                 bounds.call("-258"))
+    assert_equal({ "not_before" => 470, "not_after" => 544, "raw" => "c.470–c.544", "class" => "lifetime" },
                  bounds.call("c.470–c.544"))
     assert_equal({ "not_before" => 1150, "not_after" => 1150, "raw" => "fl. 1150" }, bounds.call("fl. 1150"))
     assert_equal 450, bounds.call("fl.450")["not_before"], "the unspaced floruit variant"

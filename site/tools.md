@@ -80,7 +80,7 @@ them; the
 century-by-century census is on [Layers]({{ '/layers/' | relative_url }}).
 A `--date-basis` flag (October 2026) filters by the date's *provenance
 class* — artifact, attributed (a reference list's date of the
-manuscript), composition, edition, or the visibly-flagged
+manuscript), composition, the author's lifetime, edition, or the visibly-flagged
 machine-estimated silver tier — the holdout discipline for dating
 research as a search flag.
 On the epigraphic shelves, genre facets compose with the same filters:

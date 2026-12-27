@@ -117,8 +117,8 @@ module Nabu
       DATE ORDER (--sort date, with --lemma): the page oldest first instead
       of in passage order — each document placed in the century `nabu lemma`
       gives it (the midpoint of its dated envelope), then by its own dated
-      row; each hit shows that date and its basis (composition, artifact,
-      edition, silver estimate…). Attestations in undated documents sort
+      row; each hit shows that date and its basis (composition, author's
+      lifetime, artifact, edition's print year, silver estimate…). Attestations in undated documents sort
       last and are counted on the closing line; hits resting on automatic
       (silver) lemmatization carry a caution. `nabu lemma FORM --earliest N`
       prints the same order from the lemma card.
@@ -236,8 +236,9 @@ module Nabu
       PRIMARY date — the one `nabu show` renders — is of the named class:
       artifact (the source's own typed date of the object or witness),
       attributed (a reference work's date of the object — a manuscript list's
-      century, never the source's own claim), composition (attributed
-      author-era dating), edition (a print year) or
+      century, never the source's own claim), composition (the work's own
+      date or attributed era), lifetime (the author's life span — it
+      bounds the work, it is not its date), edition (a print year) or
       silver (a model/tool ESTIMATE from the local-dates shelf, projected by
       `nabu silver-dates --project`; any upstream date outranks it). With
       --from/--to/--century the window then reads that same primary date,
@@ -457,7 +458,8 @@ module Nabu
                      desc: "Shorthand for one century's --from/--to (6 = 6th c. CE, -2 = 2nd c. BCE)"
     option :date_basis, type: :string, banner: "CLASS[,CLASS...]",
                         desc: "Date-basis filter: keep documents whose primary date is of this class " \
-                              "(artifact, attributed, composition, edition, silver); with --from/--to the window " \
+                              "(artifact, attributed, composition, edition, lifetime, silver); with --from/--to " \
+                              "the window " \
                               "reads that same date"
     option :place, type: :string, banner: "NAME|ns:id",
                    desc: "Provenance filter: a namespaced ref (tm:2810, cigs:GIR), a name resolved " \
@@ -2550,7 +2552,7 @@ module Nabu
         return "" if date.nil?
         return "  · undated" unless date.dated?
 
-        "  · #{date.span || Nabu::Timeline.century_label(date.century)} (#{date.date_class || 'artifact'})"
+        "  · #{date.span || Nabu::Timeline.century_label(date.century)} (#{Nabu::Query::DateBasis.label(date.date_class)})"
       end
 
       def print_undated_line(undated)

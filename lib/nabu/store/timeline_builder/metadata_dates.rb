@@ -1683,8 +1683,11 @@ module Nabu
         # source dating some items by witness and others by authorship era)
         # classes its own row — the when_key precedent; "edition" likewise
         # (aozora: the 底本 print year where no first publication is
-        # stated); any other value, or none, stays class-less.
-        STRUCTURED_CLASSES = %w[composition edition].freeze
+        # stated); "lifetime" too (an author's life span — ganjoor's poets,
+        # adl, diccas, corpus-thomisticum, corpus-corporum's author bands —
+        # never labelled composition, Query::DateBasis::LIFETIME); any other
+        # value, or none, stays class-less.
+        STRUCTURED_CLASSES = %w[composition edition lifetime].freeze
 
         def structured(meta)
           date = meta["date"]

@@ -16,7 +16,7 @@ sources:
     # stay fas, declared coarse (their labels ride section_path).
     dating: {posture: dated, note: "every document: the poet's life from the site's poets
         list (lunar-Hijri birth..death → CE, the house tabular conversion), class
-        composition — upstream's own validBirthDate/validDeathDate=false marks c. in raw;
+        lifetime — upstream's own validBirthDate/validDeathDate=false marks c. in raw;
         one inconsistent record (birth after death) keeps only the death bound
         (:structured)"}
     places: {posture: named, note: "the poet's DEATH place from the poets list, name + WGS84

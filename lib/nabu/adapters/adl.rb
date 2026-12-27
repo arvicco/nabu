@@ -114,11 +114,11 @@ module Nabu
     #
     # - Author: the header's sourceDesc <bibl><author><name> ("Aakjær,
     #   Jeppe"), the overview's birth and death years.
-    # - Date: the composition envelope from the author's life —
-    #   not_before = birth year, not_after = the death year or, when the
-    #   volume's edition appeared in the author's lifetime, the edition's
-    #   last year — class "composition" (the house author-life precedent:
-    #   disco's birth/death centuries, here exact years). Without both life
+    # - Date: the envelope from the author's life — not_before = birth
+    #   year, not_after = the death year (class "lifetime": the author's
+    #   life, never labelled composition) or, when the volume's edition
+    #   appeared in the author's lifetime, the edition's last year (class
+    #   "composition": the work existed by then). Without both life
     #   years the edition's own date (sourceDesc <bibl><date>, "1918-19",
     #   "1904-1909") dates the volume, class "edition". The edition date,
     #   imprint and catalogue id ride raw.
@@ -265,9 +265,11 @@ module Nabu
         tally.sort.map { |mark, count| "#{count} #{mark}" }.join(" + ")
       end
 
-      # The composition envelope from the author's life years, capped by the
-      # edition's last year when it fell inside the life; else the edition's
-      # own years (class edition); else nil.
+      # The envelope from the author's life years: capped by the edition's
+      # last year when it fell inside the life, it bounds the work's
+      # composition (class composition); uncapped it is the author's
+      # lifetime (class lifetime); else the edition's own years (class
+      # edition); else nil.
       def self.date(born:, died:, edition:)
         birth = year(born)
         death = year(died)
@@ -275,7 +277,8 @@ module Nabu
         if birth && death && birth <= death
           cap = last&.between?(birth, death) ? last : death
           raw = ["author #{collapse(born)}–#{collapse(died)}", edition_raw(edition)].compact.join("; ")
-          return { "not_before" => birth, "not_after" => cap, "class" => "composition", "raw" => raw }
+          klass = cap == death ? "lifetime" : "composition"
+          return { "not_before" => birth, "not_after" => cap, "class" => klass, "raw" => raw }
         end
         return nil unless first
 

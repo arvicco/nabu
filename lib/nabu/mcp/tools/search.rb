@@ -152,7 +152,8 @@ module Nabu
                                      "classes, comma-joined — artifact (the source's own artifact/" \
                                      "typed date), attributed (a reference work's date of the " \
                                      "object, e.g. a manuscript list's century), composition " \
-                                     "(attributed author-era dating), " \
+                                     "(the work's own date or attributed era), lifetime (the " \
+                                     "author's life span — it bounds the work, never its date), " \
                                      "edition (a print/edition year), silver (a model ESTIMATE, " \
                                      "never an upstream claim). Composes with from/to/century: " \
                                      "`date_basis: \"artifact\"` holds out author-era datings. An " \
@@ -1324,6 +1325,7 @@ module Nabu
         return { span: nil, basis: nil, century: nil } unless date.dated?
 
         payload = { span: date.span, basis: date.date_class || "artifact",
+                    basis_label: Nabu::Query::DateBasis.label(date.date_class),
                     century: Nabu::Timeline.century_label(date.century) }
         # the signed bounds beside the span, as on every text hit's date
         payload[:not_before] = date.not_before if date.not_before

@@ -58,7 +58,7 @@ module Store
     def catiline!
       doc = seed("perseus-latin", CATILINE)
       axis(doc, 1908, 1908, "edition", "perseus-latin", "1908")
-      axis(doc, -106, -43, "composition", "phi-concordance", "dated by the mqdq concordance (phi0474 → CIC)")
+      axis(doc, -106, -43, "lifetime", "phi-concordance", "dated by the mqdq concordance (phi0474 → CIC)")
       doc
     end
 
@@ -96,12 +96,12 @@ module Store
       catiline!
       aeneid = seed("perseus-latin", AENEID)
       axis(aeneid, 1881, 1881, "edition", "perseus-latin", "1881")
-      axis(aeneid, -70, -19, "composition", "phi-concordance")
+      axis(aeneid, -70, -19, "lifetime", "phi-concordance")
       LANE.build(catalog: @db, table: TABLE)
       facts = Nabu::Query::RecordLabels.new(catalog: @db).passages(["#{CATILINE}:1.1", "#{AENEID}:1.1"])
 
-      assert_equal({ span: "63 BCE", basis: "composition", century: "1st c. BCE", not_before: -63, not_after: -63,
-                     edition: "1908 CE" }, facts.fetch("#{CATILINE}:1.1").fetch(:date))
+      assert_equal({ span: "63 BCE", basis: "composition", basis_label: "composition", century: "1st c. BCE",
+                     not_before: -63, not_after: -63, edition: "1908 CE" }, facts.fetch("#{CATILINE}:1.1").fetch(:date))
       aeneid_date = facts.fetch("#{AENEID}:1.1").fetch(:date)
       assert_equal ["29–19 BCE", -29, -19, "1881 CE"], aeneid_date.values_at(:span, :not_before, :not_after, :edition)
     end
@@ -111,6 +111,19 @@ module Store
       assert_equal({ cat.id => -106 }, Nabu::Query::Precedence.points(@db, [cat.id]), "before: Cicero's birth")
       LANE.build(catalog: @db, table: TABLE)
       assert_equal({ cat.id => -63 }, Nabu::Query::Precedence.points(@db, [cat.id]))
+    end
+
+    # An author's lifetime dates a text for the ordering (its tier after the
+    # composition class), and a lifetime that overlaps another holder's
+    # work date is no earlier source than the work: it sorts with it.
+    def test_a_lifetime_is_a_tier_of_its_own_and_never_leads_a_work_it_overlaps
+      cat = catiline!
+      point = Nabu::Query::Precedence.point_details(@db, [cat.id]).fetch(cat.id)
+      assert_equal [-106, "lifetime", -43], [point.year, point.tier, point.last]
+      work = Nabu::Query::Precedence::Point.new(year: -63, tier: Nabu::Query::Precedence::WORK_TIER, last: -63)
+      keys = Nabu::Query::Precedence.lead_keys({ a: point, b: work })
+      assert_equal [-63, 1], keys[:a], "Cicero's life overlaps the speech: it does not precede it"
+      assert_equal [-63, 0], keys[:b]
     end
 
     def test_a_sync_of_a_cts_source_re_derives_the_lane_and_another_source_is_a_no_op
