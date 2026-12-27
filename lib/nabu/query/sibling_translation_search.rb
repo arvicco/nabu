@@ -97,6 +97,10 @@ module Nabu
       # const: a read bound on a display label, not a corpus census
       LOOKAHEAD = 12
 
+      # The work order's catalogue read, in chunks of primary-key probes.
+      # const: a statement-size bound, not a corpus census
+      WORK_READ_CHUNK = 10_000
+
       RANK_SKIP_NOTE = "the term is too common in the translations to rank — corpus order"
 
       WORK_ORDER_NOTE = "works come by how often their translation uses the term, each from its first use"
@@ -165,7 +169,7 @@ module Nabu
         ids = hits(match, inner_limit)
         ids = by_work(ids) unless @rank_note
         page = []
-        ids.each_slice(limit * PAIR_CHUNK_FACTOR) do |chunk|
+        ids.first(inner_limit).each_slice(limit * PAIR_CHUNK_FACTOR) do |chunk|
           page.concat(pair(chunk, lang: lang, license: license))
           break if page.size >= limit
         end
@@ -213,12 +217,16 @@ module Nabu
       # The translation lines' passage ids: bm25-ranked when the filtered
       # match set is rankable (RANK_CEILING), corpus order otherwise. The
       # raw MATCH/bm25 fragments are the standing FTS exception.
+      # A rankable match set is read WHOLE (at most RANK_CEILING lines; the
+      # scoring of every match dominates the read, so the whole costs about
+      # what its head did): the work order counts every match, and the
+      # pairing then reads the first +inner_limit+ lines of that order.
       def hits(match, inner_limit)
         dataset = @fulltext[Store::Indexer::TABLE].where(Sequel.lit("passages_fts MATCH ?", match))
         ranked = dataset.select(Sequel.lit("rowid")).limit(RANK_CEILING + 1).count <= RANK_CEILING
         @rank_note = RANK_SKIP_NOTE unless ranked
         dataset.order(ranked ? Sequel.lit("bm25(passages_fts)") : :rowid)
-               .limit(inner_limit)
+               .limit(ranked ? RANK_CEILING : inner_limit)
                .select_map(Store::Indexer.fts_passage_id_expression(@fulltext))
       end
 
@@ -240,7 +248,9 @@ module Nabu
       # primary-key read of the window's lines.
       def by_work(ids)
         place = ids.each_with_index.to_h
-        lines = @catalog[:passages].where(id: ids).select_map(%i[id document_id sequence])
+        lines = ids.each_slice(WORK_READ_CHUNK).flat_map do |chunk|
+          @catalog[:passages].where(id: chunk).select_map(%i[id document_id sequence])
+        end
         works = lines.group_by { |line| line[1] }.values.map do |work|
           work.sort_by(&:last).map(&:first)
         end

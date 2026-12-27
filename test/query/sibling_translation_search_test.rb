@@ -182,6 +182,19 @@ module Query
                    search(translation_sources: %w[epi]).run("wrath", lang: "lat").map(&:urn)
     end
 
+    # The work order counts every match, not the ranked window's: a work
+    # of short lines (each ranks high) filled the first window, and a work
+    # using the term on more lines, each a long one, came second.
+    def test_works_are_counted_over_every_match_not_the_first_window
+      filler = "and the host of the Achaeans stood on the shore beside the ships and the sea " * 3
+      load_works("long" => Array.new(60) { |i| "#{filler} wrath #{i}" },
+                 "short" => Array.new(40) { "wrath" })
+      index!
+
+      first = search(translation_sources: %w[epi]).run("wrath", lang: "lat", limit: 1).first
+      assert_equal "urn:nabu:epi:long:1", first.urn, "the work using the term most comes first"
+    end
+
     # Without --lang the original of a CTS work is not guessed from the
     # language its source holds most: perseus-greek holds more English
     # documents than Greek, and the English lines then had no original.
