@@ -62,7 +62,7 @@ module MCP
         assert_equal "composition", first.dig("date", "basis")
         assert_equal "proiel", first.fetch("source")
         assert_equal "Latin", first.fetch("language_name")
-        assert_match(/\[tulit\]/, first.fetch("snippet"))
+        assert_match(/⟪tulit⟫/, first.fetch("snippet"))
         refute_includes JSON.generate(body), "urn:r:", "a held-out passage is never among the earliest"
         assert body.key?("earliest_undated"), "the undated count is said"
       end
