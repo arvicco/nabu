@@ -12,6 +12,7 @@ module Store
   # join to, so the ddb-hybrid↔urn join is exercised end to end.
   class TimelineBuilderTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     FIXTURE_DIR = File.expand_path("../fixtures/timeline", __dir__)
 
@@ -1611,5 +1612,17 @@ module Store
       refute_includes roles, "socinian-letters", "a source's main lane is never a role lane"
       assert roles.frozen?
     end
+
+    def builder_law_catalog
+      seed_metadata_doc("edr", "urn:nabu:edr:law",
+                        { "date" => { "not_before" => -50, "not_after" => 1, "raw" => "-50 BC - 1 AD" } })
+      @db
+    end
+
+    def builder_law_build!(db) = Nabu::Store::TimelineBuilder.rebuild!(catalog: db, canonical_dir: FIXTURE_DIR)
+
+    def builder_law_starve!(db) = db[:documents].update(metadata_json: "{}")
+
+    def builder_law_rows(db) = db[:document_axes]
   end
 end

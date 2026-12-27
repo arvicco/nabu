@@ -52,8 +52,10 @@ module Nabu
 
       module_function
 
+      # The rows are resolved first, then replace the lane's in one
+      # transaction in the write window (BuilderWrite): a projection that
+      # resolves nothing where the lane held rows is rolled back and fails.
       def project!(catalog:, shelf:)
-        retract!(catalog: catalog)
         counts = Hash.new(0)
         latest = {}
         shelf.each_record do |record|
@@ -63,7 +65,14 @@ module Nabu
           latest[record.urn] = record
         end
         counts[:unscanned] = latest.count { |_, record| !record.scanned? }
-        latest.values.select(&:scanned?).each_slice(BATCH) { |slice| project_slice(catalog, slice, counts) }
+        rows = latest.values.select(&:scanned?).each_slice(BATCH).flat_map do |slice|
+          project_slice(catalog, slice, counts)
+        end
+        lane = -> { catalog[:enrichments].where(kind: KIND, model: MODEL) }
+        BuilderWrite.replace!(catalog, builder: "silver meter", rows: lane) do
+          retract!(catalog: catalog)
+          rows.each_slice(BATCH) { |slice| catalog[:enrichments].multi_insert(slice) }
+        end
         Report.new(projected: counts[:projected], stale: counts[:stale], gold_covered: counts[:gold_covered],
                    unresolved: counts[:unresolved], unscanned: counts[:unscanned],
                    superseded: counts[:passage_records] - latest.size)
@@ -143,8 +152,8 @@ module Nabu
           { passage_id: id, kind: KIND, model: MODEL, model_version: record.scanner_version,
             payload_json: JSON.generate(payload(record)), at: Time.now }
         end
-        catalog[:enrichments].multi_insert(rows) unless rows.empty?
         counts[:projected] += rows.size
+        rows
       end
 
       def gold_covered(catalog, ids)

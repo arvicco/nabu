@@ -9,6 +9,8 @@ require "tmpdir"
 # differs from the held surface (which is what earns a code its config
 # row). Wholesale supersede; other lanes untouched; registry-validated.
 class ArtifactScriptsTest < Minitest::Test
+  include BuilderWriteLaw
+
   FIXTURES = Nabu::TestSupport.fixtures("nabu-lects")
 
   def registry
@@ -181,4 +183,24 @@ class ArtifactScriptsTest < Minitest::Test
     assert_equal %w[egy-Egyd phn], shipped.fetch("elephantine").keys.sort,
                  "the P61 egyd row and the 2026-08-28 phnx row coexist in ONE section"
   end
+
+  def teardown
+    FileUtils.rm_rf(@law_dir) if @law_dir
+  end
+
+  def builder_law_catalog
+    catalog = Nabu::Store.connect("sqlite::memory:")
+    Nabu::Store.migrate!(catalog)
+    src = catalog[:sources].insert(slug: "eleph", name: "E", adapter_class: "X", license_class: "open")
+    catalog[:documents].insert(source_id: src, urn: "u:demotic", language: "egy-Egyd", content_sha256: "x")
+    @law_dir = Dir.mktmpdir
+    @law_config = config_file(@law_dir, "sources:\n  eleph:\n    egy-Egyd: {script: egyd}\n")
+    catalog
+  end
+
+  def builder_law_build!(db) = Nabu::Store::ArtifactScripts.derive!(db, config_path: @law_config, registry: registry)
+
+  def builder_law_starve!(db) = db[:documents].update(withdrawn: true)
+
+  def builder_law_rows(db) = db[:document_axes].where(axis_source: "artifact-script")
 end
