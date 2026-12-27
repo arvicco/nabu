@@ -4,8 +4,8 @@ permalink: /server/
 description: >-
   Read your Nabu library in your web browser: one command opens pages for
   search, reading a passage, the dictionaries, the sign cards, the
-  concordance and a word's descent, served from your own computer and
-  read-only.
+  concordance, a word's descent and a lemma's attestation over time,
+  served from your own computer and read-only.
 ---
 
 Nabu Server is the way into your library for readers who would rather
@@ -49,7 +49,7 @@ Three things hold on every page:
 
 ## The screens
 
-The bar at the top names six screens. The address in the browser
+The bar at the top names seven screens. The address in the browser
 changes as you go, so a search or a passage can be bookmarked.
 
 ### Search
@@ -184,6 +184,30 @@ their own colour and the stages of one language share it; then its
 date, kind of text, place and licence, each where the library knows
 it. A dashed outline marks a language stage assigned with less than
 full certainty.
+
+### Lemma
+
+A word's page. Type a lemma (its dictionary form) or any form of it and,
+if you know it, its language: a form such as Latin *tulit* opens the
+lemma it belongs to, *fero*, with a line saying so and naming any other
+lemma the same spelling belongs to. The chart shows how often the lemma
+is attested in each century, from the first to the last, an empty century
+left empty: by default as occurrences per million words of the same
+language and century, so that a century the library holds more of never
+makes the word look commoner, or, at a click, as the number of passages.
+A table under the chart gives the same numbers century by century, with
+the undated attestations last, for screen readers and for print; a line
+under it says what a century is (the midpoint of the document's date)
+and how much of the language's text is dated at all. Then come the
+lemma's spellings with the passages that carry each (each opening in the
+Concordance), the dictionaries that hold it, each with its headword,
+gloss and licence and opening in the Dictionary, and its earliest
+attestations: the ten oldest passages by the date of their document,
+each with that date and its kind (composition, the object's own date, edition…),
+its labels and the word marked in its line, each opening in Read. A
+passage whose lemma was assigned by automatic lemmatization is marked
+*automatic*: check the reading before citing it as the earliest. A word
+looked up on the Dictionary screen has a *Lemma* link.
 
 ## From the page to the command line
 

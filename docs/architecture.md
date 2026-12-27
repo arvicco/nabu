@@ -1146,6 +1146,15 @@ reader-side twin of §9 and adds no engine of its own.
   the shown lines in the page (a Blob download; the server writes
   nothing). Each line carries the label strip (`labelStrip`) from the row's label
   fields — the search hit's: date, names, family, lect, kind, place.
+- **The lemma screen** (`#lemma`) asks nabu_lemma on `/api/lemma`, which
+  passes `lemma`, `language` and `earliest` only. The card draws first
+  (rollup reads, milliseconds); the earliest passages come in a second
+  call with `earliest` (Query::LemmaSearch's date order, the same as
+  `lemma --earliest`; about half a second on a common lemma, since the
+  document-date read takes the documents at hand at its root). A typed
+  form that is no lemma answers `form_of` and the page asks again with
+  the first lemma. The chart by century is the page's own SVG, hidden
+  from a screen reader; a captioned table carries the same numbers.
 - **Every text and entry is labelled.** One component, `labelStrip(record)`
   in `app.js`, draws the same strip on the search hit, the head of the read
   screen, the other copies of a work, a document's head, both sides of the

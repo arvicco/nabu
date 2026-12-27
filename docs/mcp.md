@@ -949,6 +949,24 @@ unbuilt denominators leave the counts alone with `denominators:
 "unbuilt"`. Aggregate counts only — `nabu_search` with `lemma` reads the
 attestations themselves.
 
+Beside the card (additive; the lemma page of `nabu server` draws from
+them): each curve row's `index`, the signed century (−1 = 1st c. BCE,
+no year 0; `null` undated); `language_names` (code → name); `forms` —
+the lemma's spellings as the lemma index folds them, with `passages`,
+every language and source (`forms_total`, `forms_note`); `dictionaries`
+— every dictionary holding the form, one row each with `title`,
+`license_class`, `language`, the first entry's `headword`, `gloss` and
+`urn`, and `entries` (held-out licence classes left out); and, for a
+typed form that is no lemma (`status: "unattested"`), `form_of` — the
+lemma(s) it is a form of, most attested first, with `passages`, `gold`,
+`silver`, `languages`, `sources`. `earliest` N (1–20) adds `earliest`,
+the N oldest attesting passages in the order of `nabu lemma --earliest`
+(each with `urn`, `date` {span, basis, century}, `snippet`, `tier`,
+`source` and the label fields), never one of a held-out class, and
+`earliest_undated`, the attesting passages in undated documents; it
+reads passages, so it is slower than the card (half a second on a
+common Latin lemma).
+
 ### `nabu_collocates`
 
 The strongest collocates of a lemma — the `nabu collocates` ranking for
@@ -1357,7 +1375,7 @@ Live MCP servers serve the old schema until restarted.
 | The sign desk | `nabu signs URN\|TEXT [--lang] [--dialect etcsl] [--json]` (P53-2) | `nabu_signs` — the same `Query::Signs`, the payload IS the CLI's frozen `--json` contract (one serializer); bounded lines with an honest note; lane-off (no canonical/osl) answers the sync-hint note like the CLI's refusal | **added P53-2** — new tool, read-only; urn mode passes the restricted-exclusion gate |
 | Passages naming a person | `nabu entity NAME [--also NAME …] [--source] [--limit]` (the marked, lemma and form lanes; 2026-12-23) | `nabu_entity` — the same `Query::NameForms`; restricted classes withheld and counted; keys, substrings and `--type` stay CLI-only (the marked-name desk) | **added 2026-12-23** (pinned both sides) |
 | The reference normalizer | `nabu clarify QUERY [--limit]` (2026-10-22; the local desk shows restricted material too) | `nabu_clarify` — `Query::Clarify` over the catalog urn indexes + the fulltext clarify lane | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
-| The lemma card with rates per million words | `nabu lemma FORM [--lang CODE]` (per-century and per-stage counts, rates and denominators) | `nabu_lemma` — the same `Query::LemmaProfile`, rows carry `words` + `per_million`; `--earliest` stays with `nabu_search` `lemma` + `sort: "date"` | **added 2026-12-23** — new tool, read-only, aggregate counts only (pinned both sides) |
+| The lemma card with rates per million words | `nabu lemma FORM [--lang CODE]` (per-century and per-stage counts, rates and denominators) | `nabu_lemma` — the same `Query::LemmaProfile`, rows carry `words` + `per_million`; `--earliest` is the tool's `earliest` (also `nabu_search` `lemma` + `sort: "date"`); spellings, dictionaries and a form's lemma beside the card | **added 2026-12-23** — new tool, read-only, aggregate counts only (pinned both sides); **2026-12-27** — `earliest`, `forms`, `dictionaries`, `form_of` for the lemma page |
 | A lemma's collocates | `nabu collocates LEMMA --lang CODE [--with LEMMA] [--tier] [--min] [--limit]` (2026-12-26) | `nabu_collocates` — the same `Query::Collocates`; `with` lists the passages holding both, restricted classes left out unless `include_restricted` | **added 2026-12-26** — new tool, read-only (pinned both sides, the record's `command` ranks the same rows) |
 | Keywords of one subcorpus against another | `nabu keywords --lang CODE [--century N] [--source SLUG] --against N [--against-lang CODE] [--against-source SLUG] [--min-ratio] [--all-words]` (2026-12-26) | `nabu_keywords` — the same `Query::Keywords`; `reading` states every rule | **added 2026-12-26** — new tool, read-only (pinned both sides, the record's `command` lists the same rows) |
 | Parallels score decomposition | `nabu parallels URN --explain [--long]` (2026-10-22: shared rows printed, zero rows counted by status, listed with `--long`) | `nabu_parallels` `explain: true` — `Query::ParallelsExplain` | parity (MCP P137, CLI 2026-10-22; pinned both sides) |

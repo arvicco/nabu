@@ -98,7 +98,7 @@ Nabu Server <version> — http://127.0.0.1:8790/
 Read-only. Stop it with Ctrl-C.
 ```
 
-Six screens:
+Seven screens:
 
 - **Search** — words, a phrase in quotes or a prefix, across every text
   held; accents optional; narrow by language, source and years.
@@ -138,6 +138,12 @@ Six screens:
   dashed, each step with the dictionary that states it and the dates of
   each language; the nearest related words beside the line, and the same
   content as a list.
+- **Lemma** — a word's page: how often it is attested century by
+  century, as a chart and as a table (per million words, so a bigger
+  holding never reads as a commoner word, or as passages), its
+  spellings, its earliest attestations with their dates, each opening in
+  Read, and the dictionaries that hold it, each opening in Dictionary. A
+  form typed in its place (tulit) opens its lemma (fero).
 
 On Search and Concordance the **Language** box takes a code (`lat`) or a
 language with its stage (`lat:med`, Medieval Latin): a stage keeps the

@@ -33,7 +33,7 @@ port is the same.
 
 ## The screens
 
-The bar at the top of the page names six screens. Each screen's address
+The bar at the top of the page names seven screens. Each screen's address
 changes as you use it (the part after `#`), so a search or a passage can
 be bookmarked or sent to someone who runs Nabu too.
 
@@ -256,6 +256,52 @@ order with its language, dates, the relation and the dictionary that
 states it, for screen readers and for print. A narrow window scrolls the
 drawing sideways rather than squeezing it.
 
+### Lemma
+
+A word's attestation over time, its spellings, its earliest attestations
+and the dictionaries that hold it. Type a lemma (`hostis`, `λόγος`) or
+any form of it and, if you know it, its language (`lat`, `grc`); a word
+looked up on the Dictionary screen has a *Lemma* link to the same page.
+
+- **A form opens its lemma.** A word that is no lemma (`tulit`) is read
+  as a form: the page opens the lemma it is most often a form of
+  (`fero`), says so in a line at the top, and links the other lemmas the
+  same spelling belongs to.
+- **The chart by century** runs from the first attested century to the
+  last, a century with nothing held left as an empty slot. It is drawn
+  as occurrences per million lemmatized words of the same language and
+  century, every source, where the library holds those totals, so a
+  century the library holds more text of never makes the word look
+  commoner; *passages* above the chart redraws it as plain counts. Hover
+  a bar for its numbers. A century is the midpoint of the attesting
+  document's date; the line under the table says how much of the
+  language's text is dated at all.
+- **The table** under the chart gives the same numbers century by
+  century — passages with verified annotation, passages with automatic
+  lemmatization, the rate per million and the words held — with the
+  undated attestations last. Screen readers read the table; the drawing
+  is hidden from them.
+- **Spellings** lists the forms the lemma index holds under the lemma,
+  as the index folds them (accents and case set aside), with the
+  passages that carry each; each opens in the Concordance.
+- **In the dictionaries** names every dictionary that holds the word,
+  once each, with its headword, first gloss, the number of its entries
+  under the word, the language and the licence; each opens the word in
+  the Dictionary. Dictionaries held under a restricted licence are not
+  listed.
+- **Earliest attestations** lists the ten oldest passages by the date of
+  their document, each with that date and its kind (composition, the
+  object's own date, edition…), its labels and the word marked in the line;
+  each opens in Read. They arrive a moment after the rest of the page.
+  The count of attesting passages in undated documents follows; a
+  passage marked *automatic* rests on automatic lemmatization — check
+  the reading before citing it as the earliest. Restricted texts are
+  never among them.
+
+The command under the form, `nabu lemma WORD --lang CODE`, prints the
+same curve in a terminal; `nabu lemma WORD --lang CODE --earliest 10`
+prints the earliest passages instead.
+
 ## From the page to the command line
 
 Every screen shows, under its form and as soon as an answer is drawn, a
@@ -369,7 +415,7 @@ The pages ask the same read-only tools an AI assistant uses when it is
 connected to your library, inside the same program, so the pages and an
 assistant give the same answer to the same question. The command line
 prints the same facts too: `bin/nabu search`, `show`, `define`, `char`,
-`concord` and `etym` are the commands behind the six screens.
+`concord`, `etym` and `lemma` are the commands behind the seven screens.
 
 If you sync or rebuild the library while the server runs, the pages say
 so in a line at the top: the answers come from the new state, and a
