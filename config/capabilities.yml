@@ -145,7 +145,7 @@ capabilities:
     desc: passages, documents, links, lemma matrix, alignment and collation tables with a license manifest
     surfaces: {cli: [export passages, export documents, export links, export lemmas, export align,
                      export collation]}
-    layers: [catalog, facets_timeline, links_journal, mined_links, lemma_rollup, alignment_refs]
+    layers: [catalog, facets_timeline, links_journal, mined_links, lemma_rollup, alignment_refs, passage_strata]
   data_rail:
     desc: build the publishable nabu-data datasets
     surfaces: {cli: [data list, data build]}
@@ -226,6 +226,11 @@ layers:
     home: db/catalog.sqlite3 (lemma_rollup, language_curve, language_mix, lemma_denominators, century_words)
     producer: rebuild
     cost: derived
+  passage_strata:
+    home: db/catalog.sqlite3 (passage_strata, passage_strata_cells, passage_strata_documents, passage_strata_stamps)
+    producer: rebuild
+    cost: derived
+    desc: the prepared sample strata — each live passage's sample cell and a uniform pool per cell (rake builders:passage_strata alone)
   place_index:
     home: db/catalog.sqlite3 (place_index, place_index_names, place_crosswalk)
     producer: rebuild

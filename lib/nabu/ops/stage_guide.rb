@@ -315,6 +315,10 @@ module Nabu
       stage :century_words, "century words",
             "Counts the words of the dated library century by century, from the search index's own count of " \
             "each passage — the denominator of the rate per million words in `vocab --by-century`."
+      stage :passage_strata, "passage strata",
+            "Files every live passage under its sample cell — source, language, century, script, raw-OCR and " \
+            "proofreading flags, licence — and keeps a uniform pool of each cell, so `export passages --stratum` " \
+            "draws a seeded sample in seconds instead of reading every passage in scope."
       stage :form_tables, "form tables",
             "Parses the Sanskrit form-to-lemma file and the LiLa Latin lemma bank into indexed lookup tables, " \
             "so `define` answers an inflected Sanskrit form or a Latin spelling variant without reading either " \

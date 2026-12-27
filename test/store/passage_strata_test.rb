@@ -1,0 +1,161 @@
+# frozen_string_literal: true
+
+require "test_helper"
+require "json"
+
+module Store
+  # Store::PassageStrata (migration 073): the prepared strata a stratified
+  # passage sample draws from — per fine cell (source, language, century,
+  # script, raw-OCR, licence, the two unproofread flags) its population and
+  # a pool of the passages of lowest seed-independent pool rank, capped;
+  # the stamps that tell the command whether the build is current.
+  class PassageStrataTest < Minitest::Test
+    include StoreTestDB
+
+    LATIN = "arma virumque cano"
+    GREEK = "μῆνιν ἄειδε θεά"
+    Strata = Nabu::Store::PassageStrata
+
+    def setup
+      @catalog = store_test_db
+      @alpha = source("alpha", "open")
+      @scan = source("scan", "nc")
+    end
+
+    def source(slug, license_class)
+      Nabu::Store::Source.create(slug: slug, name: slug, adapter_class: "TestAdapter", license_class: license_class)
+    end
+
+    def document(source, urn, language:, passages:, text: LATIN, metadata: {}, withdrawn: false)
+      doc = Nabu::Store::Document.create(source_id: source.id, urn: urn, title: urn, language: language,
+                                         content_sha256: "x", revision: 1, withdrawn: withdrawn,
+                                         metadata_json: JSON.generate(metadata))
+      passages.times do |seq|
+        Nabu::Store::Passage.create(document_id: doc.id, urn: format("%<urn>s:%<seq>02d", urn: urn, seq: seq),
+                                    sequence: seq, language: language,
+                                    text: text.respond_to?(:call) ? text.call(seq) : text,
+                                    text_normalized: "x", content_sha_raw: "x", revision: 1, withdrawn: false)
+      end
+      doc
+    end
+
+    def seed
+      lat = document(@alpha, "urn:a:lat", language: "lat", passages: 6, text: ->(seq) { seq.zero? ? GREEK : LATIN })
+      @catalog[:document_axes].insert(document_id: lat.id, axis_source: "test", not_before: -100, not_after: -50)
+      document(@scan, "urn:s:ocr", language: "lat", passages: 3, metadata: { "text_nature" => "uncorrected-ocr" })
+      document(@scan, "urn:s:gone", language: "lat", passages: 4, withdrawn: true)
+    end
+
+    def cells
+      @catalog[Strata::CELLS].order(:source_id, :script, :ocr).all.map do |row|
+        row.slice(:language, :century, :script, :ocr, :license_class, :population, :pooled)
+      end
+    end
+
+    def test_cells_carry_the_samples_keys_and_populations
+      seed
+      summary = Strata.rebuild!(catalog: @catalog)
+      assert_equal 9, summary.passages, "withdrawn documents are not read"
+      assert_equal [
+        { language: "lat", century: -1, script: "grek", ocr: false, license_class: "open", population: 1, pooled: 1 },
+        { language: "lat", century: -1, script: "latn", ocr: false, license_class: "open", population: 5, pooled: 5 },
+        { language: "lat", century: nil, script: "latn", ocr: true, license_class: "nc", population: 3, pooled: 3 }
+      ], cells
+      assert_equal 9, @catalog[Strata::POOL].count
+      assert_equal 1, @catalog[Strata::DOCUMENTS].sum(:ocr)
+    end
+
+    # The pool keeps the CAP lowest pool ranks of each cell — the bottom of
+    # a seed-independent hash order.
+    def test_the_pool_keeps_the_lowest_pool_ranks_up_to_the_cap
+      document(@alpha, "urn:a:big", language: "lat", passages: 12)
+      Strata.rebuild!(catalog: @catalog, cap: 4)
+      cell = @catalog[Strata::CELLS].first
+      assert_equal [12, 4], cell.values_at(:population, :pooled)
+      urns = (0...12).map { |seq| format("urn:a:big:%02d", seq) }
+      expected = urns.sort_by { |urn| Strata.pool_rank(urn) }.first(4)
+      assert_equal expected.sort, @catalog[Strata::POOL].select_map(:urn).sort
+      assert(@catalog[Strata::POOL].select_map(:pool_rank).all? { |rank| rank.between?(0, 2**60) })
+    end
+
+    def test_building_twice_writes_the_same_rows
+      seed
+      Strata.rebuild!(catalog: @catalog, cap: 2)
+      first = [cells, @catalog[Strata::POOL].order(:urn).select_map(%i[pool_rank urn]),
+               @catalog[Strata::STAMPS].order(:key).all]
+      Strata.rebuild!(catalog: @catalog, cap: 2)
+      again = [cells, @catalog[Strata::POOL].order(:urn).select_map(%i[pool_rank urn]),
+               @catalog[Strata::STAMPS].order(:key).all]
+      assert_equal first, again
+      summary = Strata.refresh!(catalog: @catalog, cap: 2)
+      assert_equal 0, summary.sources, "nothing moved: nothing re-read"
+      assert_equal first[1], @catalog[Strata::POOL].order(:urn).select_map(%i[pool_rank urn])
+    end
+
+    def test_state_reads_not_built_then_ready
+      seed
+      refute Strata.state(@catalog).ready
+      assert_equal "the prepared strata are not built", Strata.state(@catalog).reason
+      Strata.rebuild!(catalog: @catalog)
+      state = Strata.state(@catalog)
+      assert state.ready, state.reason
+      assert_equal Strata::CAP, state.cap
+    end
+
+    def test_a_sync_stales_the_build_and_a_refresh_rereads_that_source_only
+      seed
+      Strata.rebuild!(catalog: @catalog)
+      document(@scan, "urn:s:more", language: "lat", passages: 2)
+      @scan.update(last_sync_at: Time.utc(2026, 12, 27))
+      state = Strata.state(@catalog)
+      refute state.ready
+      assert_equal "the prepared strata predate the last sync of scan", state.reason
+      summary = Strata.refresh!(catalog: @catalog)
+      assert_equal 1, summary.sources
+      assert_equal 5, summary.passages, "only the synced source is read again, its new passages included"
+      assert_equal 11, @catalog[Strata::CELLS].sum(:population)
+      assert Strata.state(@catalog).ready
+    end
+
+    def test_new_passages_and_new_dates_stale_the_build
+      seed
+      Strata.rebuild!(catalog: @catalog)
+      doc = document(@alpha, "urn:a:new", language: "lat", passages: 1)
+      assert_equal "the prepared strata predate new passages", Strata.state(@catalog).reason
+      Strata.rebuild!(catalog: @catalog)
+      @catalog[:document_axes].insert(document_id: doc.id, axis_source: "test", not_before: 400, not_after: 450)
+      assert_equal "the prepared strata predate a change of document dates", Strata.state(@catalog).reason
+      Strata.refresh!(catalog: @catalog)
+      assert Strata.state(@catalog).ready
+      assert_includes @catalog[Strata::CELLS].select_map(:century), 5
+    end
+
+    def test_a_vanished_source_drops_its_rows
+      seed
+      Strata.rebuild!(catalog: @catalog)
+      @catalog[:passages].where(document_id: @catalog[:documents].where(source_id: @scan.id).select(:id)).delete
+      @catalog[:documents].where(source_id: @scan.id).delete
+      @scan.delete
+      Strata.refresh!(catalog: @catalog)
+      assert_equal [@alpha.id], @catalog[Strata::CELLS].distinct.select_map(:source_id)
+      assert_equal 6, @catalog[Strata::POOL].count
+    end
+
+    def test_proofread_flags_are_keys
+      wiki = source("pl-wikisource", "open")
+      ban = source("ban-wikisource", "open")
+      document(wiki, "urn:w:raw", language: "pol", passages: 2,
+                                  metadata: { "proofread" => { "lowest_text_level" => 1 } })
+      doc = document(ban, "urn:n:lontar", language: "ban", passages: 3)
+      levels = [{ "quality" => 1 }, { "quality" => 3 }, {}]
+      @catalog[:passages].where(document_id: doc.id).order(:sequence).select_map(:id).each_with_index do |id, seq|
+        @catalog[:passages].where(id: id).update(annotations_json: JSON.generate(levels[seq]))
+      end
+      Strata.rebuild!(catalog: @catalog)
+      flags = @catalog[Strata::CELLS].select_map(%i[language unproofread_document unproofread_page
+                                                    population]).sort_by(&:to_s)
+      assert_equal [["ban", false, false, 2], ["ban", false, true, 1], ["pol", true, false, 2]], flags
+      assert_equal 1, @catalog[Strata::DOCUMENTS].sum(:unproofread)
+    end
+  end
+end

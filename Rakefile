@@ -1838,6 +1838,43 @@ namespace :builders do
     ledger&.disconnect
   end
 
+  # The prepared sample strata alone (Store::PassageStrata): what `export
+  # passages --stratum` draws from in seconds. Re-reads only the sources
+  # whose sync or replay stamps moved since the last build (everything when
+  # nothing is built yet, or the passages, the timeline's dates or the
+  # builder's code moved); FULL=1 re-reads everything. Applies pending
+  # migrations first (073 creates the tables). Timed into the ledger like a
+  # builder stage.
+  desc "Re-derive the prepared sample strata (what export passages --stratum draws from)"
+  task :passage_strata do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    $stdout.sync = true
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    Nabu::Store.migrate!(catalog)
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                                  scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "passage strata")
+    puts "  the last build took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
+    progress = lambda do |slug, passages, seconds|
+      puts "  #{slug}: #{passages} passages (#{seconds.round(1)}s)" if seconds >= 10
+    end
+    builder = Nabu::Store::PassageStrata
+    summary = if ENV["FULL"] == "1"
+                builder.rebuild!(catalog: catalog, progress: progress)
+              else
+                builder.refresh!(catalog: catalog, progress: progress)
+              end
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "passage strata",
+                                              seconds: summary.seconds, rows: summary.passages)
+    puts builder.report_line(summary)
+  ensure
+    catalog&.disconnect
+    ledger&.disconnect
+  end
+
   # The precompiled form tables behind define's Sanskrit and Latin
   # fallbacks (Query::FormTables) alone — no catalog read, no rebuild:
   # each lane is parsed from its canonical file (nabu-data's form-lemma

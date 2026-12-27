@@ -405,6 +405,11 @@ module Nabu
         # size record, the timeline), so they re-derive on the same trigger.
         progress&.stage("century words")
         ledgered_stage(ledger, "century_words") { Store::CenturyWords.rebuild!(catalog: db, fulltext_path: fulltext_path) }
+        # The prepared sample strata read the replayed passages and the
+        # timeline: re-read for the sources whose stamps moved (wholesale
+        # when the timeline's dates or the passage high-water mark moved).
+        progress&.stage("passage strata")
+        ledgered_stage(ledger, "passage_strata") { Store::PassageStrata.refresh!(catalog: db) }
       end
       # The links stage rides AFTER the index has settled (heal + stage
       # reconciliation), exactly as in the full rebuild: parallels mines

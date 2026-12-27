@@ -10,6 +10,8 @@ require_relative "../timeline"
 require_relative "../query/catalog_join"
 require_relative "../query/language_aliases"
 require_relative "../query/shelf_names"
+require_relative "../query/date_basis"
+require_relative "../store/passage_strata"
 
 module Nabu
   module Export
@@ -59,6 +61,19 @@ module Nabu
     # proportional quota q ≤ k is the first q of the same order. Rows
     # stream cell by cell (cells in stratum order, NULL last), urn order
     # within a cell.
+    #
+    # == The prepared strata: the draw without a full scan
+    #
+    # When Store::PassageStrata is built and current, the cells, their
+    # populations and the draw come from it: a cell is a union of its fine
+    # cells, its pool the cap lowest seed-independent pool ranks over that
+    # union (a uniform subset of the cell — the argument is in that
+    # module's note), and the sample the quota lowest seeded ranks of the
+    # pool. A cell under the cap is held whole, so its sample is exactly
+    # the scan's; over the cap the sample is a different, equally uniform
+    # draw. Not built, stale, or a quota above the cap: the full scan below
+    # runs, and draw_note (the command's last line) says which and why;
+    # the manifest notes carry "draw" either way.
     #
     # == OCR exclusion: the flag the catalog actually carries
     #
@@ -166,13 +181,22 @@ module Nabu
 
       attr_reader :notes
 
+      # How the last draw was made, in one line for the operator: from the
+      # prepared strata, or by the full scan and why.
+      attr_reader :draw_note
+
       def each_row(license_classes: nil)
-        counts, reservoirs = scan(license_classes)
-        quotas = @proportional ? proportional_quotas(counts) : counts.to_h { |cell, n| [cell, [n, @per_cell].min] }
+        prepared = prepared_draw(license_classes)
+        counts, quotas, reservoirs = prepared || scanned_draw(license_classes)
         picks = quotas.sort_by { |cell, _| cell_order(cell) }.flat_map do |cell, quota|
           reservoirs.fetch(cell, []).first(quota).sort_by(&:urn).map { |pick| [cell, pick] }
         end
-        record_notes(counts, license_classes, picks.size)
+        if prepared
+          record_prepared_notes(counts, license_classes, picks.size)
+        else
+          record_notes(counts, license_classes, picks.size)
+        end
+        @notes["draw"] = prepared ? "prepared strata" : "full scan"
         details = fetch_details(picks.map { |_cell, pick| pick.urn })
         envelopes = drawn_envelopes(details)
         picks.each do |cell, pick|
@@ -210,6 +234,99 @@ module Nabu
 
         # The nearest held names, never the whole library (ShelfNames).
         raise Error, Query::ShelfNames.new(catalog: @catalog).unknown_message(unknown.first, kinds: %i[source])
+      end
+
+      def scanned_draw(license_classes)
+        counts, reservoirs = scan(license_classes)
+        [counts, quotas_for(counts), reservoirs]
+      end
+
+      def quotas_for(counts)
+        @proportional ? proportional_quotas(counts) : counts.to_h { |cell, n| [cell, [n, @per_cell].min] }
+      end
+
+      # The draw from the prepared strata (class note "The prepared
+      # strata"): [counts, quotas, reservoirs], or nil when they cannot
+      # answer — not built, stale, or a quota above their per-cell cap —
+      # with the reason in draw_note.
+      def prepared_draw(license_classes)
+        state = Store::PassageStrata.state(@catalog)
+        return scan_because("#{state.reason} (`rake builders:passage_strata` builds them)") unless state.ready
+
+        slugs = @catalog[:sources].to_hash(:id, :slug)
+        groups = fine_cells(license_classes).group_by { |row| fine_values(row, slugs).values_at(*@strata) }
+        counts = groups.transform_values { |rows| rows.sum { |row| row[:population] } }
+        quotas = quotas_for(counts)
+        largest = quotas.values.max.to_i
+        if largest > state.cap
+          return scan_because("a cell's quota of #{largest} is above the #{state.cap} passages the prepared " \
+                              "strata keep per cell")
+        end
+
+        @draw_note = "drawn from the prepared strata (up to #{state.cap} passages kept per cell)"
+        @pool_cap = state.cap
+        [counts, quotas, groups.to_h { |cell, rows| [cell, pool_picks(rows, quotas.fetch(cell), state.cap, slugs)] }]
+      end
+
+      def scan_because(reason)
+        @draw_note = "drawn by reading every passage in scope: #{reason}"
+        nil
+      end
+
+      # The fine cells in scope: every filter of the command is a key of
+      # the prepared cells.
+      def fine_cells(license_classes)
+        dataset = @catalog[Store::PassageStrata::CELLS]
+        dataset = dataset.where(source_id: source_ids(@sources)) if @sources
+        dataset = dataset.exclude(source_id: source_ids(@exclude_sources)) if @exclude_sources
+        dataset = dataset.where(language: @langs.flat_map { |code| Query::LanguageAliases.variants(code) }) if @langs
+        dataset = dataset.where(license_class: license_classes) if license_classes
+        dataset = dataset.where(ocr: false) if @exclude_ocr
+        dataset = dataset.where(unproofread_document: false, unproofread_page: false) if @exclude_unproofread
+        dataset.all
+      end
+
+      def source_ids(slugs) = @catalog[:sources].where(slug: slugs).select_map(:id)
+
+      def fine_values(row, slugs)
+        { "language" => row[:language], "source" => slugs[row[:source_id]], "century" => row[:century],
+          "script" => row[:script] }
+      end
+
+      # One cell's draw: the cap lowest pool ranks over its fine cells (the
+      # union's own bottom-cap, a uniform subset of the cell), then the
+      # quota lowest seeded ranks among them.
+      def pool_picks(rows, quota, cap, slugs)
+        by_id = rows.to_h { |row| [row[:id], row] }
+        pool = by_id.keys.each_slice(@page_size).flat_map do |ids|
+          @catalog[Store::PassageStrata::POOL].where(cell_id: ids).order(:pool_rank, :urn).limit(cap)
+                                              .select_map(%i[pool_rank urn cell_id])
+        end
+        picks = pool.min(cap).map do |_pool_rank, urn, cell_id|
+          Pick.new(rank: rank(urn), urn: urn, values: fine_values(by_id.fetch(cell_id), slugs))
+        end
+        picks.min_by(quota) { |pick| [pick.rank, pick.urn] }
+      end
+
+      # The manifest notes from the prepared tables: the same counts the
+      # scan's notes query, scoped the same way (sources, licence).
+      def record_prepared_notes(counts, license_classes, sampled)
+        @notes = { "population" => counts.values.sum, "cells" => counts.size, "sampled" => sampled,
+                   "pool_cap" => @pool_cap }
+        documents = prepared_note_scope(@catalog[Store::PassageStrata::DOCUMENTS], license_classes)
+        @notes["ocr_documents_excluded"] = documents.sum(:ocr).to_i if @exclude_ocr
+        return unless @exclude_unproofread
+
+        @notes["unproofread_documents_excluded"] = documents.sum(:unproofread).to_i
+        pages = @catalog[Store::PassageStrata::CELLS].where(unproofread_page: true, unproofread_document: false)
+        @notes["unproofread_pages_excluded"] = prepared_note_scope(pages, license_classes).sum(:population).to_i
+      end
+
+      def prepared_note_scope(dataset, license_classes)
+        dataset = dataset.where(source_id: source_ids(@sources)) if @sources
+        dataset = dataset.exclude(source_id: source_ids(@exclude_sources)) if @exclude_sources
+        dataset = dataset.where(license_class: license_classes) if license_classes
+        dataset
       end
 
       # The one pass: cell populations and a bottom-k reservoir per cell (k
@@ -307,21 +424,13 @@ module Nabu
       def stratum_values(row, envelopes)
         values = { "language" => row[:language], "source" => row[:source] }
         values["century"] = century(envelopes[row[:document_id]]) if century_needed?
-        values["script"] = ScriptCheck.dominant([row[:text]]).first if script_needed?
+        values["script"] = ScriptCheck.dominant_tag(row[:text].to_s) if script_needed?
         values
       end
 
-      # The envelope midpoint's signed century (class note).
-      def century(axes)
-        low = axes&.not_before || axes&.not_after
-        high = axes&.not_after || axes&.not_before
-        return nil unless low
-
-        mid = (astronomical(low) + astronomical(high)) / 2 # Integer#/ floors, as the rollup's floor_half
-        Nabu::Timeline.century_index(mid.positive? ? mid : mid - 1)
-      end
-
-      def astronomical(year) = year.negative? ? year + 1 : year
+      # The envelope midpoint's signed century (class note) — the rule the
+      # prepared strata file every passage by (Query::DateBasis.century).
+      def century(axes) = Query::DateBasis.century(axes&.not_before, axes&.not_after)
 
       def rank(urn) = Digest::SHA256.hexdigest("#{@seed}:#{urn}")[0, 16].to_i(16)
 
@@ -423,7 +532,7 @@ module Nabu
 
       def build(cell, pick, detail, envelopes, population, sampled)
         values = pick.values
-        script = values.fetch("script") { ScriptCheck.dominant([detail[:text]]).first }
+        script = values.fetch("script") { ScriptCheck.dominant_tag(detail[:text].to_s) }
         century = values.fetch("century") { century(envelopes[detail[:document_id]]) }
         stratum = @strata.zip(cell).map { |name, value| "#{name}=#{value.nil? ? 'null' : value}" }.join(";")
         Row.new(values: [pick.urn, detail[:document_urn], values["source"], values["language"], century, script,

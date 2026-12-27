@@ -2,6 +2,7 @@
 
 require "test_helper"
 require "json"
+require "digest"
 
 module Export
   # Nabu::Export::PassageSample (`nabu export passages --stratum ...`): a
@@ -232,6 +233,99 @@ module Export
       assert table.filters.fetch("exclude_unproofread")
       _table, rows, = sample(strata: %w[source])
       assert_equal 19, rows.size, "without the flag every passage is in scope"
+    end
+
+    # -- the prepared strata (Store::PassageStrata) -------------------------
+
+    def prepare!(cap: Nabu::Store::PassageStrata::CAP)
+      Nabu::Store::PassageStrata.rebuild!(catalog: @catalog, cap: cap)
+    end
+
+    # Under the cap every cell is held whole, so the prepared draw IS the
+    # scan's: the same rows and the same notes, for every stratum and
+    # filter the command has.
+    def test_prepared_draw_equals_the_scan_when_cells_are_under_the_cap
+      seed
+      seed_proofread
+      document(@alpha, "urn:a:mix", language: "grc", text: "#{GREEK} #{LATIN} #{GREEK}", passages: 5)
+      calls = [{ strata: %w[language], per_cell: 3 }, { strata: %w[century script], exclude_ocr: true },
+               { strata: %w[source], exclude_unproofread: true, seed: 9 },
+               { strata: %w[language century], proportional: 7, exclude_sources: %w[beta] },
+               { strata: %w[script], per_cell: 2, langs: %w[lat], sources: %w[alpha scan], exclude_ocr: true }]
+      scanned = calls.map { |call| sample(**call) }
+      prepare!
+      calls.zip(scanned).each do |call, (scan_table, scan_rows, scan_draws)|
+        table, rows, draws = sample(**call)
+        assert_equal "prepared strata", table.notes["draw"], call.inspect
+        assert_equal "full scan", scan_table.notes["draw"]
+        assert_equal scan_rows, rows, call.inspect
+        assert_equal scan_draws, draws
+        assert_equal scan_table.notes, table.notes.except("pool_cap").merge("draw" => "full scan"), call.inspect
+      end
+      table = Nabu::Export::PassageSample.new(catalog: @catalog, strata: %w[language], per_cell: 2)
+      table.each_row(license_classes: %w[nc]) { |_row| nil }
+      assert_equal 2, table.notes["population"], "the licence filter is a key too"
+    end
+
+    # The prepared draw reads no passage beyond the drawn ones: the scope
+    # scan never runs.
+    def test_prepared_draw_does_not_scan_the_scope
+      seed
+      prepare!
+      statements = []
+      logger = Object.new
+      logger.define_singleton_method(:info) { |line| statements << line }
+      %i[debug warn error].each { |level| logger.define_singleton_method(level) { |_line| nil } }
+      @catalog.loggers << logger
+      sample(strata: %w[language century], per_cell: 2, langs: %w[lat], exclude_ocr: true)
+      @catalog.loggers.delete(logger)
+      assert_empty statements.grep(/AS 'language', `sources`.`slug` AS 'source' FROM `passages`/)
+      refute_empty statements.grep(/passage_strata/)
+    end
+
+    # Over the cap: the cell's pool is the cap lowest pool ranks of the
+    # UNION of its fine cells (two sources here), and the draw the seeded
+    # lowest among them — reproducible, seed-dependent, weights from the
+    # whole population.
+    def test_over_the_cap_the_draw_comes_from_the_unions_pool
+      document(@alpha, "urn:a:big", language: "lat", text: LATIN, passages: 30)
+      document(@scan, "urn:s:big", language: "lat", text: LATIN, passages: 30)
+      prepare!(cap: 8)
+      urns = @catalog[:passages].select_map(:urn)
+      pool = urns.min_by(8) { |urn| Nabu::Store::PassageStrata.pool_rank(urn) }
+      table, rows, = sample(strata: %w[language], per_cell: 5, seed: 3)
+      assert_equal "prepared strata", table.notes["draw"]
+      drawn = rows.map { |row| row["urn"] }
+      expected = pool.min_by(5) { |urn| Digest::SHA256.hexdigest("3:#{urn}")[0, 16].to_i(16) }.sort
+      assert_equal expected, drawn
+      assert_equal [60, 5, 12.0], rows.first.values_at("cell_population", "cell_sampled", "weight")
+      assert_equal(drawn, sample(strata: %w[language], per_cell: 5, seed: 3)[1].map { |row| row["urn"] })
+      refute_equal(drawn, sample(strata: %w[language], per_cell: 5, seed: 4)[1].map { |row| row["urn"] })
+    end
+
+    def test_a_quota_above_the_cap_is_drawn_by_the_scan_and_says_so
+      document(@alpha, "urn:a:big", language: "lat", text: LATIN, passages: 12)
+      prepare!(cap: 4)
+      table, rows, = sample(strata: %w[language], per_cell: 6)
+      assert_equal 6, rows.size
+      assert_equal "full scan", table.notes["draw"]
+      assert_match(/a cell's quota of 6 is above the 4 passages the prepared strata keep per cell/, table.draw_note)
+    end
+
+    def test_absent_or_stale_strata_fall_back_to_the_scan_and_say_so
+      seed
+      table, = sample(strata: %w[language])
+      assert_equal "full scan", table.notes["draw"]
+      assert_match(/every passage in scope: the prepared strata are not built .*builders:passage_strata/,
+                   table.draw_note)
+      prepare!
+      table, = sample(strata: %w[language])
+      assert_match(/\Adrawn from the prepared strata/, table.draw_note)
+      @beta.update(last_sync_at: Time.utc(2026, 12, 27))
+      table, rows, = sample(strata: %w[language])
+      assert_equal "full scan", table.notes["draw"]
+      assert_match(/predate the last sync of beta/, table.draw_note)
+      assert_equal 11, rows.size
     end
 
     def test_refusals_name_the_fix
