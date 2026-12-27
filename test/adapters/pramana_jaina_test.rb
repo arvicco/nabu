@@ -278,45 +278,66 @@ class PramanaJainaTest < Minitest::Test
 
   # --- fetch (no network) --------------------------------------------------
 
-  # The list grows as pages land: the first sync reads the two section
-  # pages, the next the sub-sections they name, the next the works.
+  # A first sync reads the census (the section pages and every listed
+  # work's page), then a slice of the pages those name; the list grows as
+  # pages land.
   def test_fetch_reads_the_census_then_the_pages_it_names
-    stub_site
+    stub_site(fallback: true)
     Dir.mktmpdir do |dir|
-      crawler = adapter(delay: 0, slice: 40)
-      crawler.fetch(dir)
-      assert_equal %w[in.jaina.painna.md in.jaina.sveta.md], Dir.children(File.join(dir, "pages")).sort
-      crawler.fetch(dir)
-      assert File.file?(File.join(dir, "pages", "in.jaina.sveta.anga.md"))
-      assert File.file?(File.join(dir, "pages", "in.jaina.painna.dasapainna.md"))
+      crawler = adapter(delay: 0, slice: 2)
       report = crawler.fetch(dir)
+      assert_match(/census: 48 section and work page\(s\) fetched/, report.notes)
       assert File.file?(File.join(dir, "pages", "in.jaina.sveta.anga.9.md"))
-      assert_match(/held/, report.notes)
+      assert File.file?(File.join(dir, "pages", "in.jaina.sveta.cheda.1.kalpasutra.md"))
+      held = Dir.children(File.join(dir, "pages")).size
+      assert_equal 48 + 2, held, "then one slice of two"
+      crawler.fetch(dir)
+      assert_equal held + 2, Dir.children(File.join(dir, "pages")).size, "a held census is not read again"
       assert_not_requested :get, page_url("in.jaina.sveta.anga.1") # held elsewhere: never asked
     end
   end
 
-  def test_a_page_that_is_not_the_page_asked_for_is_denied_not_stored
+  # A section page that is not the page asked for stops the sync: the
+  # census cannot be read.
+  def test_a_section_page_that_is_not_the_page_asked_for_stops_the_sync
     stub_site(body_for: ->(_) { "<html><h1>Server Error</h1></html>" })
     Dir.mktmpdir do |dir|
-      adapter(delay: 0, slice: 1).fetch(dir)
+      error = assert_raises(Nabu::FetchError) { adapter(delay: 0, slice: 1).fetch(dir) }
+      assert_match(/the section page in.jaina.sveta was not served \(denied\)/, error.message)
       refute Dir.exist?(File.join(dir, "pages"))
-      ledger = JSON.parse(File.read(File.join(dir, ADAPTER::LEDGER_FILE)))
-      assert_equal ["in.jaina.sveta"], ledger.fetch("denied")
     end
   end
 
-  def test_a_429_stops_the_slice_cleanly
+  # A page inside the read that is not the page asked for is ledgered
+  # denied, not stored.
+  def test_a_text_page_that_is_not_the_page_asked_for_is_denied_not_stored
+    require_fixtures!
+    Dir.mktmpdir do |dir|
+      FileUtils.mkdir_p(File.join(dir, "pages"))
+      %w[in.jaina.sveta in.jaina.painna].each do |id|
+        FileUtils.cp(File.join(FIXTURES, "pages", "#{id}.md"), File.join(dir, "pages"))
+      end
+      # the held section pages still answer (the block rule's re-probe): a
+      # refusal of one page, not of the site
+      stub_site(body_for: ->(id) { id.count(".") > 2 ? "<html>Busy</html>" : fixture("pages", "#{id}.md") })
+      adapter(delay: 0, slice: 1).fetch(dir)
+      ledger = JSON.parse(File.read(File.join(dir, ADAPTER::LEDGER_FILE)))
+      assert_equal 1, ledger.fetch("denied").size
+      assert_equal 2, Dir.children(File.join(dir, "pages")).size
+    end
+  end
+
+  def test_a_429_stops_the_sync_cleanly
     stub_request(:get, %r{\Ahttps://indike\.org/pramana/}).to_return(status: 429)
     Dir.mktmpdir do |dir|
-      report = adapter(delay: 0, slice: 3).fetch(dir)
-      assert_match(/429/, report.notes)
+      error = assert_raises(Nabu::FetchError) { adapter(delay: 0, slice: 3).fetch(dir) }
+      assert_match(/429/, error.message)
       refute Dir.exist?(File.join(dir, "pages"))
     end
   end
 
   def test_the_api_is_never_asked
-    stub_site
+    stub_site(fallback: true)
     Dir.mktmpdir { |dir| adapter(delay: 0, slice: 5).fetch(dir) }
     assert_not_requested :get, %r{indike\.org/pramana/api/}
   end

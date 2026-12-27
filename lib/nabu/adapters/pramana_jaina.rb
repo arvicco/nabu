@@ -323,9 +323,10 @@ module Nabu
       # so it only says so in the notes.
       def fetch(workdir, progress: nil, force: false)
         FileUtils.mkdir_p(workdir)
+        census_note = ensure_crawl_census!(workdir, progress: progress)
         crawl = page_crawl(workdir, progress: progress)
         report = crawl.slice!
-        notes = report.lines
+        notes = [census_note, *report.lines].compact
         notes += ["force: nothing to re-fetch (held pages are never deleted)"] if force
         report.lines.each { |line| progress&.call("#{line}\n") }
         abort_outage!(report) if report.outage_aborted?
@@ -345,14 +346,21 @@ module Nabu
         return nil if SEED_CENSUS.all? { |id| File.file?(page_path(workdir, id)) }
 
         fetched = 0
+        asked = Set.new
         loop do
-          id = census(workdir).index.find { |candidate| !File.file?(page_path(workdir, candidate)) } or break
-          @sleeper.call(@delay) if fetched.positive?
-          outcome = fetch_page!(workdir, id)
-          raise FetchError, "#{SLUG}: the census page #{id} was not served (#{outcome.status})" unless outcome.ok?
+          found = census(workdir)
+          id = found.index.find { |candidate| !asked.include?(candidate) && !File.file?(page_path(workdir, candidate)) }
+          break unless id
 
-          fetched += 1
+          @sleeper.call(@delay) unless asked.empty?
+          asked << id
+          outcome = fetch_page!(workdir, id)
+          fetched += 1 if outcome.ok?
+          next if outcome.ok? || found.works.any? { |work| work[:path] == id } # a work page: the crawl asks it again
+
+          raise FetchError, "#{SLUG}: the section page #{id} was not served (#{outcome.reason || outcome.status})"
         end
+        @sleeper.call(@delay) # the crawl's first request keeps the pace too
         note = "census: #{fetched} section and work page(s) fetched"
         progress&.call("#{note}\n")
         note
