@@ -1316,6 +1316,29 @@ namespace :scenarios do
   end
 end
 
+# The plan census on the live library (Nabu::Ops::PlanLive), for the gate's
+# tooling review: every probe of config/plan_budgets.yml run once,
+# READ-ONLY (any write is refused before SQLite sees it), every full scan of
+# a table the library's own statistics call large reported. Exits non-zero
+# on an undeclared one. The suite runs the same probes on the fixture
+# library and its four-fold enlargement (test/plan_budgets_test.rb).
+namespace :plans do
+  desc "Gate instrument: read the reader surfaces' query plans on the live library, read-only " \
+       "(PLANS_THRESHOLD = rows at which a table is large)"
+  task :live do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    require "nabu/ops/plan_live"
+    $stdout.sync = true
+    threshold = Integer(ENV.fetch("PLANS_THRESHOLD", Nabu::Ops::PlanLive::THRESHOLD.to_s), 10)
+    report = Nabu::Ops::PlanLive.new(config: Nabu::Config.load, budget: Nabu::Ops::PlanBudget.load,
+                                     cli: Nabu::CLI, threshold: threshold, progress: ->(line) { puts line }).run
+    next if report.clean?
+
+    abort "plans:live: failing — the findings flagged above are not declared in config/plan_budgets.yml"
+  end
+end
+
 # The coverage table against an outside list (Nabu::Ops::CoverageYardstick):
 # the catalog's derived language tables read against ISO 639-3's historical
 # languages, read-only. Writes a dated Markdown file (a second run the same
