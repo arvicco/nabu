@@ -5,6 +5,7 @@ require_relative "../normalize"
 require_relative "../store/century_words"
 require_relative "date_basis"
 require_relative "catalog_join"
+require_relative "century_counts"
 
 module Nabu
   module Query
@@ -39,6 +40,14 @@ module Nabu
     # when the query is more than one word, or under --place (the
     # denominator is not kept by place); under a date window a century the
     # window cuts carries no rate (its denominator is the whole century).
+    #
+    # == Counting
+    #
+    # A one-word query's words and documents are counted per document in
+    # grouped SQL (Query::CenturyCounts) when that gives the same answer
+    # as reading the matching passages; otherwise, and for every other
+    # query, the matching passages are read (#restrict_to_term,
+    # #word_counts).
     #
     # The signed century index (Nabu::Timeline) is the bucket key AND the
     # chronological sort key (-2 < -1 < 1 < 2 = 2c BCE, 1c BCE, 1c CE, 2c CE),
@@ -88,28 +97,45 @@ module Nabu
       # The per-token view of the full-text index, created per connection.
       VOCAB_TABLE = :century_vocab
 
-      def initialize(catalog:, fulltext: nil)
+      # +counting+: options for Query::CenturyCounts (workers:,
+      # fork_floor:); empty takes its defaults.
+      def initialize(catalog:, fulltext: nil, counting: {})
         @catalog = catalog
         @fulltext = fulltext
+        @counting = counting
       end
 
       def run(query: nil, lang: nil, license: nil, from: nil, to: nil, place: nil)
-        rows = dated_documents(lang: lang, license: license, from: from, to: to, place: place)
+        dated = -> { dated_documents(lang: lang, license: license, from: from, to: to, place: place) }
         term = query.to_s.strip
-        return build_result(rows, nil) if term.empty?
+        return build_result(dated.call, nil) if term.empty?
 
-        rows = restrict_to_term(rows, term, lang: lang)
         terms = word_terms(term)
         rate = rate_status(terms, place: place)
+        rows = nil
+        counted = (counts.document_words(terms, lang: lang) { rows = dated.call } if rate == :given)
+        rows ||= dated.call
+        rows = if counted
+                 rows.select { |row| counted.key?(row.fetch(:document_id)) }
+               else
+                 restrict_to_term(rows, term, lang: lang)
+               end
         return build_result(rows, term).with(rate: rate, terms: terms || []) unless rate == :given
 
-        words = words_by_century(rows, word_counts(terms, lang: lang))
+        words = words_by_century(rows, counted || word_counts(terms, lang: lang))
         denominators = denominators(lang: lang, license: license)
         build_result(rows, term, words: words, denominators: denominators, window: [from, to])
           .with(rate: rate, terms: terms)
       end
 
       private
+
+      # The counted path (Query::CenturyCounts): per-document words in
+      # grouped SQL, or nil when it cannot give the same answer and the
+      # matching passages are read instead.
+      def counts
+        CenturyCounts.new(catalog: @catalog, fulltext: @fulltext, **@counting)
+      end
 
       # Every dated, visible document as { document_id, not_before, not_after },
       # with the optional language/license/date/place filters applied on the
