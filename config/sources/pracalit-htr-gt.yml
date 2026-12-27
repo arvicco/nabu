@@ -21,3 +21,5 @@ pracalit-htr-gt:
   # directory entries ignored, 0 unrecognized (the zip's 1,784 members,
   # censused from its central directory 2026-12-27). Probe nabu search "𑐖𑐷𑐰,𑐥𑑂𑐬𑐫𑑀𑐖𑐣𑐩𑐡𑐫𑐎𑑄" (→ :p0010), then flip.
   # Licence: the record's license field "cc-by-4.0" → attribution.
+  tier: core
+  tier_reason: "record: a Newar manuscript of 1675 (the Berlin Vetālapañcaviṃśati), transcribed page by page"

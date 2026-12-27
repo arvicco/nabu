@@ -17,3 +17,5 @@ bomm:
   # Its xml/Flamenca.xml (15,030 lemmatised tokens, the romance's opening) is no document: the
   # lemma layer on the held Carcassonne manuscript of Flamenca (cometa).
   sync_policy: manual
+  tier: core
+  tier_reason: "record: the consuls' account registers of Montferrand, 1273–1319"

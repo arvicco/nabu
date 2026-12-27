@@ -18,3 +18,5 @@ ca-wikisource:
   # by hand outside the scan). Language cat; composition dates 1274–1490,
   # staged ca:old by the date band. Texts PD; layer CC BY-SA 4.0 →
   # attribution.
+  tier: core
+  tier_reason: "older work: medieval Catalan works of 1274–1490 in their nineteenth- and early twentieth-century editions"

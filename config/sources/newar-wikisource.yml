@@ -26,3 +26,5 @@ newar-wikisource:
   # (→ urn:nabu:newar-wikisource:442302:p1), then flip.
   # Licence: transcriptions "Creative Commons Attribution-Share Alike
   # 4.0" (the site's rightsinfo) → attribution; scans PD-old on Commons.
+  tier: core
+  tier_reason: "record: Newar manuscripts of the Kathmandu valley, transcribed page by page from their scans"

@@ -15,3 +15,5 @@ cao:
   # FedOA: "Questo volume è pubblicato con la licenza Creative Commons Attribuzione 4.0
   # Internazionale." → attribution. Pages at www.rialto.unina.it (the bare host does not resolve).
   sync_policy: manual
+  tier: core
+  tier_reason: "record: diplomatic editions of the troubadour chansonniers, manuscript by manuscript"
