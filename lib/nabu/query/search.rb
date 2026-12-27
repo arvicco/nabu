@@ -971,7 +971,10 @@ module Nabu
         # then sorted for presentation — id order reads as corpus order.
         page = page.sort_by { |row| row.fetch(:passage_id) } unless ranked
         window_exhausted = hits.size >= inner_limit
-        if urn.nil? && page.size < limit && filters_active?(filters) && (window_exhausted || !ranked)
+        # An index-side filter (+index_match+) thins a sample as much as a
+        # catalog-side one: a short sampled page under it is completed too.
+        if urn.nil? && page.size < limit && (filters_active?(filters) || (index_match && !ranked)) &&
+           (window_exhausted || !ranked)
           return completed_page(page, walk_lanes(variants, cjk), filters, limit: limit, ranked: ranked,
                                                                           walk_ceiling: walk_ceiling,
                                                                           index_match: index_match)
@@ -994,7 +997,9 @@ module Nabu
                                                    ceiling: walk_ceiling, index_match: index_match, seen: seen)
         page += extra
         page = page.sort_by { |row| row.fetch(:passage_id) } unless ranked
-        @rank_note = ranked ? WALK_NOTE : SAMPLED_WALK_NOTE
+        # Under in-MATCH filters only, a walk that found nothing the sample
+        # lacked leaves the page as drawn, and the note stays the sample's.
+        @rank_note = ranked ? WALK_NOTE : SAMPLED_WALK_NOTE unless extra.empty? && !filters_active?(filters)
         @incomplete_hint = walk_truncated_hint(walked) if walked
         page
       end
@@ -1512,8 +1517,8 @@ module Nabu
       # corpus-order READING of an unbiased corpus-wide draw.
       def sampled_hits(match, inner_limit:, index_match:)
         match = "(#{match}) AND #{index_match}" if index_match
-        max_rowid = @fulltext[Store::Indexer::TABLE].max(Sequel.lit("rowid"))
-        return [] unless max_rowid
+        low, high = sample_bounds(match, index_match)
+        return [] unless high
 
         seen = {}
         (inner_limit * SAMPLE_ATTEMPTS).times do
@@ -1521,7 +1526,7 @@ module Nabu
 
           row = @fulltext[Store::Indexer::TABLE]
                 .where(Sequel.lit("passages_fts MATCH ?", match))
-                .where(Sequel.lit("rowid >= ?", @rng.rand(1..max_rowid)))
+                .where(Sequel.lit("rowid >= ?", @rng.rand(low..high)))
                 .select(Store::Indexer.fts_passage_id_expression(@fulltext))
                 .order(Sequel.lit("rowid")).limit(1).first
           seen[row[:passage_id]] ||= row if row
@@ -1532,6 +1537,23 @@ module Nabu
         # fraction of the sample, the head-bias this sampler exists to kill.
         # The caller sorts the FINAL page for presentation.
         seen.values
+      end
+
+      # The rowid range the sample's anchors are drawn over. Unfiltered,
+      # the whole index. Under an index-side filter (--source, --lang) the
+      # matching postings can sit in one narrow stretch of the index —
+      # one shelf's rows — and anchors spread over the whole of it nearly
+      # all missed, leaving a page of a handful of hits; so the anchors
+      # are drawn between the filtered match's first and last postings
+      # (two posting seeks). [nil, nil] when nothing matches.
+      def sample_bounds(match, index_match)
+        table = @fulltext[Store::Indexer::TABLE]
+        return [1, table.max(Sequel.lit("rowid"))] unless index_match
+
+        matching = table.where(Sequel.lit("passages_fts MATCH ?", match))
+        ["rowid", "rowid DESC"].map do |order|
+          matching.order(Sequel.lit(order)).limit(1).select_map(Sequel.lit("rowid")).first
+        end
       end
 
       # The passage ids +variants+' MATCH selects (+index_match+ composed),

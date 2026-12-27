@@ -1866,6 +1866,25 @@ module Query
                    "the sampled page presents in corpus (insertion) order"
     end
 
+    # A guarded term under an index-side filter (--source, --lang): the
+    # filtered postings sit in one narrow stretch of the index while the
+    # draws used to spread over the whole of it, so nearly every draw
+    # missed and the page came back with a handful of hits while --count
+    # reported hundreds. The page must fill.
+    def test_a_guarded_page_under_a_narrow_source_filter_fills
+      narrow = make_document(source: @nc, urn: "urn:n:1", language: "lat")
+      12.times { |i| make_passage(narrow, urn: "urn:n:1:#{i}", text: "aurora #{i}", sequence: i, language: "lat") }
+      wide = make_document(source: @open, urn: "urn:w:1", language: "lat")
+      600.times { |i| make_passage(wide, urn: "urn:w:1:#{i}", text: "aurora #{i}", sequence: i, language: "lat") }
+      rebuild!
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext, rng: ::Random.new(7))
+
+      results = searcher.run("aurora", source: "nc", limit: 10, ubiquity_threshold: 2)
+      assert_equal 10, results.size, "the page fills from the filtered postings"
+      assert(results.all? { |result| result.urn.start_with?("urn:n:1:") })
+      assert_equal 12, searcher.count("aurora", source: "nc")
+    end
+
     def test_a_seeded_rng_makes_the_sampled_page_deterministic
       seed_ubiquity_corpus
       first = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext, rng: ::Random.new(11))
