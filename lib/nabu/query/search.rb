@@ -1517,11 +1517,21 @@ module Nabu
       # corpus-order READING of an unbiased corpus-wide draw.
       def sampled_hits(match, inner_limit:, index_match:)
         match = "(#{match}) AND #{index_match}" if index_match
+        draws = inner_limit * SAMPLE_ATTEMPTS
+        # Under an index-side filter the matches may be few: when no more
+        # than the draws would cost, they are read in one pass and the
+        # sample is drawn from them whole — each draw is a seek through the
+        # filter's long posting lists (1,200 seeks were 8.5 s for "wrath"
+        # in perseus-greek's English, 809 matches, 2026-12-27).
+        if index_match
+          pool = filtered_pool(match, draws)
+          return pool.sample(inner_limit, random: @rng) if pool.size <= draws
+        end
         low, high = sample_bounds(match, index_match)
         return [] unless high
 
         seen = {}
-        (inner_limit * SAMPLE_ATTEMPTS).times do
+        draws.times do
           break if seen.size >= inner_limit
 
           row = @fulltext[Store::Indexer::TABLE]
@@ -1537,6 +1547,15 @@ module Nabu
         # fraction of the sample, the head-bias this sampler exists to kill.
         # The caller sorts the FINAL page for presentation.
         seen.values
+      end
+
+      # Up to +cap+ + 1 of the filtered match's postings in rowid order (one
+      # read): the whole match set when it holds no more than +cap+.
+      def filtered_pool(match, cap)
+        @fulltext[Store::Indexer::TABLE]
+          .where(Sequel.lit("passages_fts MATCH ?", match))
+          .select(Store::Indexer.fts_passage_id_expression(@fulltext))
+          .order(Sequel.lit("rowid")).limit(cap + 1).all
       end
 
       # The rowid range the sample's anchors are drawn over. Unfiltered,
