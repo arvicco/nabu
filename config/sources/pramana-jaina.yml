@@ -3,7 +3,7 @@ pramana-jaina:
   adopted: "2026-12-27"
   # indic: the Śvetāmbara canon in Ardhamāgadhī and Jain Māhārāṣṭrī.
   axes: [indic]
-  wired: false   # waits for its first paced read
+  wired: true
   # The Śvetāmbara Jain canon from Pramāṇa (indike.org/pramana): Muni
   # Dīparatnasāgara's keyed text of the Āgamas (Āgamasuttāṇi, the Jain
   # eLibrary's files) and of the canonical Paiṇṇayas, in IAST, read as the
