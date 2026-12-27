@@ -321,7 +321,10 @@ module Nabu
                      desc: "Look up by MEANING instead of a headword: the --lang headwords whose short gloss or " \
                            "leading senses carry WORD (whole word) — defined as WORD first, then among the " \
                            "senses, then mentions; every language without --lang once the meaning index is built"
+    option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
     def define(*lemma_parts)
+      return print_tool_json("define", lemma_parts.join(" ")) if options[:json]
+
       lemma = lemma_parts.join(" ").strip
       return define_by_meaning(options[:meaning], lemma: lemma) if options[:meaning]
 
@@ -459,7 +462,10 @@ module Nabu
     option :long, type: :boolean, default: false,
                   desc: "Expand every truncated cognate list in full, grouped by language " \
                         "(compact is the default; MCP nabu_etym stays bounded)"
+    option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
     def etym(*lemma_parts)
+      return print_tool_json("etym", lemma_parts.join(" ")) if options[:json]
+
       lemma = lemma_parts.join(" ").strip
       raise Thor::Error, "etym: give a lemma (e.g. богъ, guþ) or *reconstruction" if lemma.empty?
 
@@ -553,7 +559,10 @@ module Nabu
                   desc: "Scope to one language (lat, grc…; --language is an alias)"
     option :earliest, type: :numeric, banner: "N",
                       desc: "Print the N earliest attesting passages (date and basis on each) instead of the curve"
+    option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
     def lemma(form)
+      return print_tool_json("lemma", form) if options[:json]
+
       earliest = options[:earliest]&.to_i
       raise Thor::Error, "lemma: --earliest takes a positive count" if earliest && !earliest.positive?
 

@@ -842,6 +842,20 @@ Each desk has its own examples — and its own conventions (Hittite is
 typed syllabified, Old Japanese romanized) — on its
 [axis page]({{ '/axis/' | relative_url }}) under **Ask your model**.
 
+**The same record for a script.** `--json` on `nabu search`, `nabu concord`,
+`nabu lemma`, `nabu define` and `nabu etym` prints the record the assistant
+tool gives for the same request — one shape for a script and an assistant —
+as JSON on stdout, with nothing else there and every script written as
+itself (μῆνιν stays μῆνιν, never an escape code). Every licence class is served, as
+everywhere on the command line; the page size is the command's own, within
+the tool's ceiling; an option the record has no place for is refused with a
+message, never dropped.
+
+```
+$ bin/nabu search 'μῆνιν ἄειδε' --limit 5 --json
+$ bin/nabu define λόγος --lang grc --json
+```
+
 ## What is held
 
 **The content census** (`nabu list [SOURCE]`) is the what-is-held view

@@ -589,8 +589,11 @@ module Nabu
                            "excerpts give at the same citation, the same aligned verse in another witness and " \
                            "the same gold sentence in another treebank fold under the first (plain text " \
                            "search only)"
+    option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
     display_option
     def search(query = nil)
+      return print_tool_json("search", query) if options[:json]
+
       @date_window_read = false
       search_page(query)
       say_window_left_out(**window_note_filters) if @date_window_read

@@ -132,8 +132,11 @@ module Nabu
     option :format, type: :string, banner: "csv|jsonl", desc: "The --out file's format (default: its extension)"
     option :out, type: :string, banner: "FILE",
                  desc: "Write every line read (or the sample) to FILE, with FILE.manifest.json beside it"
+    option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
     display_option
     def concord(*words)
+      return print_tool_json("concord", words.join(" ")) if options[:json]
+
       query = words.join(" ").strip
       display_mode
       lemma = concord_lemma(query)

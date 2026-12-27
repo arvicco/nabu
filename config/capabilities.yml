@@ -40,7 +40,7 @@ uncataloged: [help, tree]
 
 capabilities:
   search:
-    desc: full-text, lemma, fragment, translation, gloss and semantic search with KWIC concordance
+    desc: full-text, lemma, fragment, translation, gloss and semantic search with KWIC concordance; --json prints the assistant tool's record
     surfaces: {cli: [search, concord], mcp: [nabu_search, nabu_concord]}
     layers: [catalog, facets_timeline, passages_fts, passage_lemmas, trigram_lane, cjk_lane,
              translations_lane, annotation_lanes, char_postings, entity_index, loan_index, lects_journal,
@@ -62,15 +62,15 @@ capabilities:
     surfaces: {cli: [align], mcp: [nabu_align]}
     layers: [catalog, alignment_refs, project_config]
   dictionary:
-    desc: dictionary lookup across the lexicon shelf
+    desc: dictionary lookup across the lexicon shelf; --json prints the assistant tool's record
     surfaces: {cli: [define], mcp: [nabu_define]}
     layers: [dictionaries, passage_lemmas]
   lexical_profiles:
-    desc: a lemma's attestation curve, a document's lemma-frequency profile vs the corpus, a lemma's collocates and the keywords of one subcorpus against another
+    desc: a lemma's attestation curve, a document's lemma-frequency profile vs the corpus, a lemma's collocates and the keywords of one subcorpus against another; lemma --json prints the assistant tool's record
     surfaces: {cli: [lemma, vocab, collocates, keywords], mcp: [nabu_lemma, nabu_collocates, nabu_keywords]}
     layers: [catalog, passage_lemmas, lemma_rollup, dictionaries]
   etymology:
-    desc: reconstruction walks and cognates across aligned witnesses
+    desc: reconstruction walks and cognates across aligned witnesses; etym --json prints the assistant tool's record
     surfaces: {cli: [etym, cognates], mcp: [nabu_etym, nabu_cognates]}
     layers: [dictionaries, reflex_closure, alignment_refs, facets_timeline, catalog]
   intertext:
@@ -155,7 +155,7 @@ capabilities:
     surfaces: {cli: [reconstruct plan, reconstruct backupset, reconstruct verify, reconstruct manifest, reconstruct check, reconstruct positions, reconstruct receive]}
     layers: [catalog, passages_fts, ledger, mined_links, vectors, site_data, project_config, instance_config, canonical]
   mcp_server:
-    desc: serve the read-only tool set to an AI client over MCP
+    desc: serve the read-only tool set to an AI client over MCP — short descriptions, each tool's full guide behind a help call
     surfaces: {cli: [mcp]}
     layers: [catalog]
   front_end:

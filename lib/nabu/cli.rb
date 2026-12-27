@@ -16,6 +16,7 @@ require_relative "cli/runs"
 require_relative "cli/requests"
 require_relative "cli/reconstruct"
 require_relative "cli/reuse"
+require_relative "cli/tool_json"
 require_relative "links_mine_commands"
 
 # CLI flag conventions (P90-3 standing rules, applied whenever a command is
