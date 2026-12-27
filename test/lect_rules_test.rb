@@ -429,6 +429,40 @@ class LectRulesTest < Minitest::Test
     assert_equal registry.lect("axm").band, rule.years, "the window is the registry's band"
   end
 
+  # The Caṅkam works staged work by work onto Old Tamil: TAMILEX's own work
+  # facet (romanized, so the stage keeps the ~latn surface) and Project
+  # Madurai's works-list titles (Tamil script). The anthologies and the
+  # Pattuppāṭṭu are certain; the late anthologies, the Kuṟaḷ and the
+  # Tolkāppiyam ride approximation. Works whose period is contested or
+  # past the band — the twin epics, the Tirumurukāṟṟuppaṭai, the
+  # Peruṅkatai, the devotional canons, the medieval grammars — and the
+  # commentary-borne Collatikāram are never mapped.
+  TAMIL_RULES = {
+    "tamilex-cankam-old-tamil" => ["tamilex", "tam-Latn", "ta:old~latn", "certain"],
+    "tamilex-classics-old-tamil" => ["tamilex", "tam-Latn", "ta:old~latn", "approximation"],
+    "madurai-cankam-old-tamil" => ["madurai", "tam", "ta:old", "certain"],
+    "madurai-classics-old-tamil" => ["madurai", "tam", "ta:old", "approximation"]
+  }.freeze
+  TAMIL_NEVER = /Cilap|Maṇimēkalai|Tirumurukāṟṟuppaṭai|Peruṅkatai|Collatikāram|Naṉṉ|Tiruvāymoḻi|
+                 சிலப்பதிகாரம்|மணிமேகலை|திருமுருகாற்றுப்படை|உரை/x
+
+  def test_the_tamil_rules_stage_the_settled_works_onto_old_tamil
+    TAMIL_RULES.each do |id, (source, code, target, tier)|
+      rule = akk_rules.find(id) || flunk("the shipped rules file must carry #{id}")
+      assert_equal [[source], code, "work", tier], [rule.sources, rule.code, rule.facet, rule.tier], id
+      assert_equal [target], rule.map.values.uniq, "#{id} stages onto #{target} only"
+      rule.map.each_key { |work| refute_match TAMIL_NEVER, work, "#{id} must not stage #{work}" }
+    end
+    cankam = akk_rules.find("tamilex-cankam-old-tamil").map.keys
+    %w[Kuṟuntokai Naṟṟiṇai Akanāṉūṟu Puṟanāṉūṟu Aiṅkuṟunūṟu Patiṟṟuppattu].each { |work| assert_includes cankam, work }
+    classics = akk_rules.find("tamilex-classics-old-tamil").map.keys
+    ["Tirukkuṟaḷ", "Tolkāppiyam Eḻuttatikāram", "Kalittokai", "Paripāṭal"].each do |work|
+      assert_includes classics, work
+    end
+    assert_includes akk_rules.find("madurai-cankam-old-tamil").map.keys, "புறநானூறு"
+    assert_includes akk_rules.find("madurai-classics-old-tamil").map.keys, "திருக்குறள்"
+  end
+
   private
 
   def dates_rule

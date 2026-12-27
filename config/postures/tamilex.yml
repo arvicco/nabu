@@ -7,11 +7,11 @@ sources:
     # Tivākaram → lexical/word-list, the epics → narrative/epic, the
     # Āḻvār and Tirumuṟai hymns → hymn-prayer/hymn). The pending row
     # retired under the shadowing rule.
-    lect: {posture: identity, note: "tam-Latn → ta (the codemap tam row); ta:old and ta:mid
-        exist (the 2026-10-27 South Asian stage suite — the old 'no Tamil stage' premise
-        was stale, refreshed 2026-11-13), but the corpus SPANS them (the Caṅkam anthologies
-        to the medieval devotional canons), so the bare anchor stays the honest source-grain
-        claim; a per-work staging rule is the next review's candidate"}
+    # lect: machine-postured — the tamilex-cankam-old-tamil and
+    # tamilex-classics-old-tamil rules in config/lect_facet_rules.yml stage
+    # the Caṅkam works onto ta:old~latn by the work facet; the devotional
+    # canons, the epics, the later grammars and the Collatikāram commentary
+    # files stay tam-Latn → ta~latn.
     dating: {posture: undatable, note: "no origDate or composition date in any header
         (census 2026-10-12); the years inside the listWit witness descriptions date
         manuscripts and printed editions, ride metadata verbatim, and are never the

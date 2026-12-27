@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 509, lect.size,
+    assert_equal 507, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -1118,6 +1118,8 @@ class PosturesTest < Minitest::Test
     # ginza joins identity (bare myz, the Left Ginza): 337→338.
     # calfa-inscriptions leaves identity for the calfa-middle-armenian dates
     # rule (machine-postured): 337→336.
-    assert_equal({ "dates" => 78, "codemap" => 93, "identity" => 337, "pending" => 1 }, by_posture)
+    # madurai and tamilex leave identity for their Old Tamil work rules
+    # (machine-postured): 336→334.
+    assert_equal({ "dates" => 78, "codemap" => 93, "identity" => 335, "pending" => 1 }, by_posture)
   end
 end
