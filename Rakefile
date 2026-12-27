@@ -1808,6 +1808,7 @@ namespace :builders do
     puts "  #{Nabu::Query::FormTables.summary_line(summary.form_tables)}"
     puts "  #{Nabu::Store::CenturyWords.report_line(summary.century_words)}"
     puts "  #{Nabu::Store::CenturyTermWords.report_line(summary.century_terms)}"
+    puts "  #{Nabu::Store::PassageStrata.report_line(summary.passage_strata)}"
   ensure
     catalog&.disconnect
     ledger&.disconnect

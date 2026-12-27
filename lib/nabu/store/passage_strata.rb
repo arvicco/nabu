@@ -228,7 +228,7 @@ module Nabu
         path = read_path || catalog_file(catalog)
         workers ||= tasks.sum { |id, _slug| sizes.fetch(id, 0).to_i } >= FORK_FLOOR ? ReusePool.default_workers : 1
         workers = 1 unless path
-        setup = ->(_index) { workers > 1 ? Sequel.connect(adapter: "sqlite", database: path, readonly: true) : catalog }
+        setup = ->(_index) { workers > 1 ? Store.connect(path, readonly: true) : catalog }
         work = lambda do |db, (id, slug)|
           started = clock
           [id, slug, scan_source(db, id, slug, cap), clock - started]
