@@ -656,7 +656,8 @@ module Nabu
 
       def run_rule(rules, rule, catalog, journal, census_journal = journal)
         report = rules.census(rule, catalog: catalog, journal: census_journal)
-        say "rule #{rule.id} (#{rule.tier}; facet #{rule.facet}, code #{rule.code}, " \
+        grain = rule.dates? ? "own dates #{rule.years.join('–')}" : "facet #{rule.facet}"
+        say "rule #{rule.id} (#{rule.tier}; #{grain}, code #{rule.code}, " \
             "sources #{rule.sources.join(' ')})"
         report.matched.sort_by { |_pair, count| -count }.each do |(value, lect_id), count|
           say format("  %<value>-28s → %<lect>-10s %<count>d", value: value, lect: lect_id, count: count)

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "yaml"
+require_relative "lect_dates"
 
 module Nabu
   # The facet→lect rules compiler (P58-2): owner-ratified declarative rules
@@ -27,12 +28,31 @@ module Nabu
   #   un-composes, re-running the compose rule re-refines — compose rules
   #   therefore run LAST (file order IS run order). Owner rows are never
   #   rewritten; stages outside +onto+ and stage-less docs are skipped.
+  # - "dates": the document's OWN date places it — every document of the
+  #   rule's code and sources whose closed date interval (the hull
+  #   date-band inference reads, LectDates.dated_documents: upstream dates
+  #   only, never a print year) sits inside +years+ goes to +target+, the
+  #   note transcribing the date. For a node the code's own anchor cannot
+  #   reach by inference (a child anchor: Classical Armenian's xcl →
+  #   Middle Armenian axm). +years+ must sit inside the target's registry
+  #   band (#validate!) — the rule narrows the registry, never widens it.
+  #   No facet; runs with the map rules, before date-band inference.
   class LectRules
     Rule = Data.define(:id, :sources, :code, :facet, :map, :tier, :note,
-                       :kind, :match_prefix, :match_values, :variety, :onto) do
+                       :kind, :match_prefix, :match_values, :variety, :onto, :target, :years) do
       def initialize(id:, sources:, code:, facet:, map: nil, tier: nil, note: nil,
-                     kind: "map", match_prefix: nil, match_values: nil, variety: nil, onto: nil)
+                     kind: "map", match_prefix: nil, match_values: nil, variety: nil, onto: nil,
+                     target: nil, years: nil)
         super
+      end
+
+      def dates?
+        kind == "dates"
+      end
+
+      # The census label of a dates rule's window ("dated 1100–1700").
+      def window_label
+        "dated #{years[0]}–#{years[1]}"
       end
 
       # A compose rule's label test over the normalized facet value: the
@@ -69,12 +89,14 @@ module Nabu
         (raw["rules"] || []).each { |entry| by_id[entry.fetch("id")] = entry }
       end
       rules = merged.values.map do |entry|
+        kind = entry.fetch("kind", "map")
         Rule.new(id: entry.fetch("id"), sources: Array(entry["sources"]).map(&:to_s),
-                 code: entry.fetch("code"), facet: entry.fetch("facet"),
+                 code: entry.fetch("code"), facet: kind == "dates" ? entry["facet"] : entry.fetch("facet"),
                  map: entry["map"], tier: entry["tier"], note: entry["note"],
-                 kind: entry.fetch("kind", "map"), match_prefix: entry["match_prefix"],
+                 kind: kind, match_prefix: entry["match_prefix"],
                  match_values: entry["match_values"] && Array(entry["match_values"]).map(&:to_s),
-                 variety: entry["variety"], onto: entry["onto"] && Array(entry["onto"]).map(&:to_s))
+                 variety: entry["variety"], onto: entry["onto"] && Array(entry["onto"]).map(&:to_s),
+                 target: entry["target"], years: entry["years"] && Array(entry["years"]))
       end
       new(rules: rules)
     end
@@ -99,8 +121,11 @@ module Nabu
     # variety on the anchor AND every composed stage/variety compound.
     def validate!(registry)
       rules.each do |rule|
+        validate_window!(rule, registry) if rule.dates?
         targets =
-          if rule.compose?
+          if rule.dates?
+            [rule.target].compact
+          elsif rule.compose?
             ["#{rule.code}/#{rule.variety}"] +
               Array(rule.onto).flat_map { |stage| [stage, "#{stage}/#{rule.variety}"] }
           else
@@ -125,6 +150,7 @@ module Nabu
     # off-stage / rowless).
     def census(rule, catalog:, journal: nil)
       return compose_census(rule, catalog: catalog, journal: journal) if rule.compose?
+      return dates_census(rule, catalog: catalog) if rule.dates?
 
       matched = Hash.new(0)
       unmatched = Hash.new(0)
@@ -148,11 +174,9 @@ module Nabu
 
       Store::LectJournal.supersede_basis!(journal, basis: basis_for(rule))
       rows = []
-      each_candidate(rule, catalog) do |urn, normalized, lect_id|
-        if lect_id
-          rows << { urn: urn, code: rule.code, lect_id: lect_id, basis: basis_for(rule),
-                    note: normalized, created_at: at }
-        end
+      each_assignment(rule, catalog) do |urn, note, lect_id|
+        rows << { urn: urn, code: rule.code, lect_id: lect_id, basis: basis_for(rule),
+                  note: note, created_at: at }
       end
       taken = journal[:lect_assignments].where(code: rule.code).select_map(:urn).to_set
       fresh = rows.reject { |row| taken.include?(row[:urn]) }
@@ -165,6 +189,65 @@ module Nabu
     end
 
     private
+
+    # One yield per document the (map or dates) rule assigns: urn, the
+    # journal note (the verbatim facet value, or the document's own date),
+    # the target lect.
+    def each_assignment(rule, catalog)
+      if rule.dates?
+        each_dated_candidate(rule, catalog) do |row, verdict|
+          yield row[:urn], "dated #{row[:not_before]}..#{row[:not_after]}", rule.target if verdict == :inside
+        end
+      else
+        each_candidate(rule, catalog) do |urn, normalized, lect_id|
+          yield urn, normalized, lect_id if lect_id
+        end
+      end
+    end
+
+    # A dates rule's window must be closed and sit inside its target's
+    # registry band — the rule transcribes the registry, never widens it.
+    def validate_window!(rule, registry)
+      years = rule.years
+      unless years.is_a?(Array) && years.size == 2 && years.all?(Integer) && years[0] <= years[1]
+        raise Nabu::Error, "lect rule #{rule.id}: years must be [first, last] (got #{years.inspect})"
+      end
+
+      band = registry.lect(rule.target.to_s)&.band
+      return if band && (band[0].nil? || band[0] <= years[0]) && (band[1].nil? || years[1] <= band[1])
+
+      raise Nabu::Error, "lect rule #{rule.id}: years #{years.inspect} sit outside the band " \
+                         "#{band.inspect} of #{rule.target.inspect} in the nabu-lects registry"
+    end
+
+    # Every dated document of the rule's code and sources with its verdict:
+    # :inside (the closed interval sits inside +years+), :outside, :open.
+    def each_dated_candidate(rule, catalog)
+      first, last = rule.years
+      LectDates.dated_documents(catalog, source: rule.sources, lang: rule.code).each do |row|
+        not_before = row[:not_before]
+        not_after = row[:not_after]
+        verdict =
+          if not_before.nil? || not_after.nil? || not_before > not_after then :open
+          elsif first <= not_before && not_after <= last then :inside
+          else :outside
+          end
+        yield row, verdict
+      end
+    end
+
+    def dates_census(rule, catalog:)
+      matched = Hash.new(0)
+      unmatched = Hash.new(0)
+      each_dated_candidate(rule, catalog) do |_row, verdict|
+        case verdict
+        when :inside then matched[[rule.window_label, rule.target]] += 1
+        when :outside then unmatched["dated outside #{rule.window_label.delete_prefix('dated ')}"] += 1
+        else unmatched["open interval"] += 1
+        end
+      end
+      CensusReport.new(matched: matched, unmatched: unmatched, assignable: matched.values.sum)
+    end
 
     # The compose walk: one yield per candidate doc whose normalized facet
     # value carries the rule's prefix (or is one of its exact labels), with its CURRENT (urn, code) journal

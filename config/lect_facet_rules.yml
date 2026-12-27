@@ -1290,6 +1290,35 @@ rules:
       "Сахалинский": "niv/sakh"
       "Шмидтовский": "niv/schm"
 
+  # ── Calfa's Armenian inscriptions (the Divan, Corpus Inscriptionum
+  # Armenicarum): every Armenian notice is filed under Classical Armenian
+  # (xcl), the 12th- to 17th-century stones included. The registry's
+  # Middle Armenian (axm, a child anchor of xcl — so date-band inference,
+  # which stages only within one anchor, cannot reach it) carries the band
+  # [1100, 1700], "the Cilician kingdom's written vernacular (12th–17th
+  # c.)". The window below IS that band: a notice whose own date — the
+  # Divan editors' AD conversion of the Armenian-era year, the
+  # :structured lane the calfa dating posture describes — sits inside it
+  # is staged onto axm, the journal note transcribing the date. Notices
+  # dated before 1100 stay xcl (inside its own band [405, 1100]); notices
+  # after 1700, open ranges and undated ones stay bare xcl. Tier
+  # APPROXIMATION: the period is the stone's date, not a diagnosis of each
+  # inscription's language — upstream itself calls the corpus "silver
+  # data in Old and Middle Armenian", and many dated stones keep the
+  # learned grabar formulae (the registry's xcl note: grabar continued as
+  # the learned language to the 19th century); a per-notice reading would
+  # refine it, and a hand ruling always wins over this rule's row. The
+  # diaspora volumes' Cyrillic lines (rus, 175 documents) and Latin-letter
+  # lines (und, 75 documents) keep their own codes; the 19th-century
+  # Armenian stones there stay xcl.
+  - id: calfa-middle-armenian
+    tier: approximation
+    kind: dates
+    sources: [calfa-inscriptions]
+    code: xcl
+    target: axm
+    years: [1100, 1700]
+
 # ── The dictionary SHELF grain (Nabu::LectShelfDates). Dictionary lect
 # resolution otherwise runs at (shelf language, source) grain only, so a
 # source holding shelves from several centuries cannot be staged by one

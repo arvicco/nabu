@@ -62,6 +62,35 @@ module Nabu
       CensusReport.new(candidates: candidates, assignable: assignable, skipped: skipped)
     end
 
+    # The dated-document scope every date-reading lect grain shares (this
+    # inference and LectRules' dates kind): one row per live document of
+    # +source+ (a slug or a list) and +lang+ (a code or a list; nil = all)
+    # — urn, slug, language, MIN not_before, MAX not_after over its axes
+    # rows. Upstream dates only (P122-1): a silver estimate never feeds a
+    # lect ruling.
+    def self.dated_documents(catalog, source: nil, lang: nil)
+      scope = catalog[:documents]
+              .join(:sources, id: :source_id)
+              .join(:document_axes, document_id: Sequel[:documents][:id])
+              .exclude(Sequel[:document_axes][:axis_source] => Store::SilverDates::AXIS_SOURCE)
+              # An edition-class date dates the PRINT, never the text: the
+              # P164 formulae-open find (181 charters' print-year fallback
+              # would band-infer medieval charters onto lat:new). Same law
+              # as the silver exclusion above (P122-1). NULL class (the
+              # unclassed majority) is the document's own date and stays.
+              .where(Sequel.|({ Sequel[:document_axes][:date_class] => nil },
+                              Sequel.~(Sequel[:document_axes][:date_class] => "edition")))
+              .where(Sequel[:documents][:withdrawn] => false)
+              .exclude(Sequel[:documents][:language] => nil)
+      scope = scope.where(Sequel[:sources][:slug] => source) if source
+      scope = scope.where(Sequel[:documents][:language] => lang) if lang
+      scope.group(Sequel[:documents][:id])
+           .select do
+             [documents[:urn].as(:urn), sources[:slug].as(:slug), documents[:language].as(:language),
+              min(document_axes[:not_before]).as(:not_before), max(document_axes[:not_after]).as(:not_after)]
+           end
+    end
+
     # Compile the census into the journal — LectRules discipline: supersede
     # this basis, then insert every candidate whose (urn, code) is not
     # already ruled (hand rulings and facet rules always win).
@@ -133,30 +162,8 @@ module Nabu
 
     # Yields one row per dated document: urn, source slug, language, and the
     # closed-hull bounds (MIN not_before, MAX not_after over its axes rows).
-    # Upstream dates only (P122-1): a silver estimate never feeds a lect
-    # ruling.
     def each_dated_document(catalog, source:, lang:, &)
-      scope = catalog[:documents]
-              .join(:sources, id: :source_id)
-              .join(:document_axes, document_id: Sequel[:documents][:id])
-              .exclude(Sequel[:document_axes][:axis_source] => Store::SilverDates::AXIS_SOURCE)
-              # An edition-class date dates the PRINT, never the text: the
-              # P164 formulae-open find (181 charters' print-year fallback
-              # would band-infer medieval charters onto lat:new). Same law
-              # as the silver exclusion above (P122-1). NULL class (the
-              # unclassed majority) is the document's own date and stays.
-              .where(Sequel.|({ Sequel[:document_axes][:date_class] => nil },
-                              Sequel.~(Sequel[:document_axes][:date_class] => "edition")))
-              .where(Sequel[:documents][:withdrawn] => false)
-              .exclude(Sequel[:documents][:language] => nil)
-      scope = scope.where(Sequel[:sources][:slug] => source) if source
-      scope = scope.where(Sequel[:documents][:language] => lang) if lang
-      scope.group(Sequel[:documents][:id])
-           .select do
-             [documents[:urn].as(:urn), sources[:slug].as(:slug), documents[:language].as(:language),
-              min(document_axes[:not_before]).as(:not_before), max(document_axes[:not_after]).as(:not_after)]
-           end
-           .each(&)
+      self.class.dated_documents(catalog, source: source, lang: lang).each(&)
     end
 
     # The document census keeps its historical tally: a date no band
