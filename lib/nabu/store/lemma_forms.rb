@@ -2,6 +2,7 @@
 
 require_relative "../normalize"
 require_relative "stale_aggregates"
+require_relative "builder_write"
 
 # Loaded by store/indexer.rb (Indexer::LEMMA_TABLE is read at call time).
 
@@ -94,12 +95,17 @@ module Nabu
 
       # Drop and re-derive the whole table from passage_lemmas; clears any
       # stale flag (the table is exact by construction). Returns the row
-      # count.
+      # count. One transaction in the write window (BuilderWrite): no
+      # passage_lemmas where the table held rows keeps them (and the flag)
+      # and fails; an empty passage_lemmas is an honest empty.
       def rebuild!(fulltext)
-        fulltext.drop_table?(TABLE)
-        create_table!(fulltext)
-        derive!(fulltext)
-        StaleAggregates.clear!(fulltext, aggregate: AGGREGATE, scope: "corpus")
+        BuilderWrite.replace!(fulltext, builder: "lemma forms", rows: -> { BuilderWrite.rows_of(fulltext, TABLE) },
+                                        allow_empty: fulltext.table_exists?(Indexer::LEMMA_TABLE)) do
+          fulltext.drop_table?(TABLE)
+          create_table!(fulltext)
+          derive!(fulltext)
+          StaleAggregates.clear!(fulltext, aggregate: AGGREGATE, scope: "corpus")
+        end
         fulltext[TABLE].count
       end
 

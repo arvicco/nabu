@@ -11,6 +11,7 @@ module Store
   # incremental-equals-wholesale test is the load-bearing one.
   class LemmaFormsTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     Forms = Nabu::Store::LemmaForms
 
@@ -170,5 +171,17 @@ module Store
 
       assert_equal frozen, form_rows, "a delta never applies over a stale base"
     end
+
+    def builder_law_catalog
+      seed
+      rebuild!
+      @fulltext
+    end
+
+    def builder_law_build!(db) = Forms.rebuild!(db)
+
+    def builder_law_starve!(db) = db.drop_table(Nabu::Store::Indexer::LEMMA_TABLE)
+
+    def builder_law_rows(db) = db[Forms::TABLE]
   end
 end

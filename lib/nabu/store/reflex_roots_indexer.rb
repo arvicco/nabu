@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "reflex_descent"
+require_relative "builder_write"
 
 module Nabu
   module Store
@@ -145,27 +146,42 @@ module Nabu
       # sync yet) and a fulltext without gold lemmas both leave the tables
       # EMPTY, never missing — queries degrade to "no rows". Returns the
       # closure row count.
+      #
+      # One transaction in the write window (BuilderWrite): with no
+      # passage_lemmas to read where the stats held rows, the tables are
+      # kept and the build fails; the empty answers above (no crosswalk, no
+      # gold lemma in a readable index) stay legitimate.
       def rebuild!(catalog:, fulltext:)
-        fulltext.drop_table?(TABLE)
-        fulltext.drop_table?(STATS_TABLE)
-        create_tables(fulltext)
-        write_stats(fulltext)
-        StaleAggregates.clear!(fulltext, aggregate: CLOSURE_AGGREGATE, scope: "corpus")
-        write_closure(catalog, fulltext, gold_languages(fulltext))
+        rows = -> { BuilderWrite.rows_of(fulltext, STATS_TABLE) }
+        BuilderWrite.replace!(fulltext, builder: "reflex roots", rows: rows,
+                                        allow_empty: fulltext.table_exists?(Indexer::LEMMA_TABLE)) do
+          fulltext.drop_table?(TABLE)
+          fulltext.drop_table?(STATS_TABLE)
+          create_tables(fulltext)
+          write_stats(fulltext)
+          StaleAggregates.clear!(fulltext, aggregate: CLOSURE_AGGREGATE, scope: "corpus")
+          write_closure(catalog, fulltext, gold_languages(fulltext))
+        end
       end
 
       # Re-walk the closure ALONE over the gold set the stats record (class
       # note: a crosswalk change, and the maintenance rail's recompute of a
       # stale closure) — no passage_lemmas scan. Clears the stale flag.
       # Returns the closure row count.
+      # One transaction in the write window (BuilderWrite): no stats to read
+      # the gold set from where the closure held rows keeps it (and its
+      # flag) and fails; an empty gold set or crosswalk is an honest empty.
       def rebuild_closure!(catalog:, fulltext:)
-        fulltext.drop_table?(TABLE)
-        create_closure_table(fulltext)
-        StaleAggregates.clear!(fulltext, aggregate: CLOSURE_AGGREGATE, scope: "corpus")
-        # Stats rows are pruned at zero, so every row IS a gold language.
-        gold = (fulltext[STATS_TABLE].exclude(gold_passages: 0).select_map(:language) if
-          fulltext.table_exists?(STATS_TABLE))
-        write_closure(catalog, fulltext, Array(gold))
+        BuilderWrite.replace!(fulltext, builder: "reflex closure", rows: -> { BuilderWrite.rows_of(fulltext, TABLE) },
+                                        allow_empty: fulltext.table_exists?(STATS_TABLE)) do
+          fulltext.drop_table?(TABLE)
+          create_closure_table(fulltext)
+          StaleAggregates.clear!(fulltext, aggregate: CLOSURE_AGGREGATE, scope: "corpus")
+          # Stats rows are pruned at zero, so every row IS a gold language.
+          gold = (fulltext[STATS_TABLE].exclude(gold_passages: 0).select_map(:language) if
+            fulltext.table_exists?(STATS_TABLE))
+          write_closure(catalog, fulltext, Array(gold))
+        end
       end
 
       def write_closure(catalog, fulltext, gold)

@@ -18,6 +18,7 @@ module Store
   # rebuild of the same catalog.
   class LemmaFrequenciesTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     def setup
       @catalog = store_test_db
@@ -200,5 +201,17 @@ module Store
                                            slug: "proiel", lemma_tiers: {})
       refute(freq_rows.any? { |r| r[:lemma_folded] == "unicum" }, "a zeroed row is pruned")
     end
+
+    def builder_law_catalog
+      seed_two_docs
+      rebuild!
+      @fulltext
+    end
+
+    def builder_law_build!(db) = Nabu::Store::LemmaFrequencies.rebuild!(db)
+
+    def builder_law_starve!(db) = db.drop_table(Nabu::Store::Indexer::LEMMA_TABLE)
+
+    def builder_law_rows(db) = db[Nabu::Store::LemmaFrequencies::TABLE]
   end
 end
