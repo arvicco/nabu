@@ -173,6 +173,11 @@ cut: removed divs only, nothing rewritten).
   (Simon Ford) sections 1–2; `perseus-eng3` (Frank Cole Babbitt, Loeb) the
   same labels plus its one "intro" section. Two translators: the labels
   nearly match, the English does not.
+- `versions/greekLit/data/tlg0527/tlg018/` — the Septuagint's 2 Esdras, cut
+  2026-12-27: upstream files Ezra (eng3) and Nehemiah (eng4), both the World
+  English Bible, as two editions of one work, both cited chapter.verse;
+  chapter 1 of each kept (every Ezra label is a Nehemiah label, none of its
+  text is).
 - `versions/greekLit/data/tlg0557/tlg003a/` — Epictetus, Enchiridion:
   `perseus-eng4` (Thomas Wentworth Higginson) cites section.sentence
   (section A, sentences 1–3); `perseus-eng3` (George Long) cites sentence

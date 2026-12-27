@@ -104,6 +104,20 @@ class PerseusEditionCoverageTest < Minitest::Test
     assert_equal ["urn:cts:greekLit:tlg0086.tlg001.1st1K-grc2"], ids
   end
 
+  # Upstream files Ezra (eng3) and Nehemiah (eng4) — the Septuagint's one
+  # book 2 Esdras — as two editions of tlg0527.tlg018, both the World
+  # English Bible, both cited chapter.verse: every Ezra label is a
+  # Nehemiah label, but none of its text is held. Another text under the
+  # same labels loads beside the standing edition.
+  def test_another_text_under_the_same_labels_loads_beside_the_highest
+    ids = greek_refs.map(&:id)
+    assert_includes ids, "urn:cts:greekLit:tlg0527.tlg018.perseus-eng4"
+    assert_includes ids, "urn:cts:greekLit:tlg0527.tlg018.perseus-eng3"
+    ezra = parsed("urn:cts:greekLit:tlg0527.tlg018.perseus-eng3")
+    assert ezra.passages.first.text.start_with?("Now in the first year of Cyrus king of Persia"),
+           ezra.passages.first.text
+  end
+
   def test_discover_is_deterministic
     assert_equal latin_refs.map(&:id), latin_refs.map(&:id)
     assert_equal greek_refs.map(&:id).sort, greek_refs.map(&:id)
