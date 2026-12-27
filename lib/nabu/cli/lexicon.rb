@@ -202,7 +202,11 @@ module Nabu
       entries per stage (--long: all). --dictionary leaves the section out.
 
       --lang grc|lat|ang|san|chu|sla-pro|ine-pro|gem-pro restricts to one
-      shelf; --limit caps the entries.
+      language; its kin in the language registry answer after it — the
+      nearest ancestor's and the descendants' dictionaries, each entry
+      labelled with the language whose dictionary it is (--lang xtg,
+      Transalpine Gaulish, also reads the Gaulish dictionaries); --limit
+      caps the entries.
 
       Order (config/define_ranking.yml, each line reasoned): every match
       is ranked before any is cut — the standard dictionary of a language
@@ -402,7 +406,9 @@ module Nabu
       print_define_overview(lookup, catalog: catalog)
       print_define_results(lemma, lookup.entries, catalog: catalog)
       print_define_hidden(lookup, cap: per_dictionary)
-      print_define_stages(catalog, lookup.entries) unless dictionary
+      # The stages are joined from the language asked for: a kin shelf's
+      # entry above stays in the stage section with its stated relation.
+      print_define_stages(catalog, lookup.entries.reject(&:kin)) unless dictionary
       # A precompiled form table absent or stale: the answer stands, and
       # the card names the whole-file read it paid for (Query::FormTables).
       lookup.hints.each { |hint| say "note: #{hint}" }
@@ -950,6 +956,7 @@ module Nabu
         links.each do |link|
           gloss = link.gloss ? " — #{truncate_line(link.gloss, 70)}" : ""
           say "    #{link.slug}: #{link.headword}#{gloss}  #{link.urn}"
+          say "      (#{link.note})" if link.note
         end
       end
 
@@ -1291,6 +1298,7 @@ module Nabu
       def print_define_language(language)
         name = language.lect_name || language.language_name || language.language
         alike = language.look_alike ? " — same letters in another language" : ""
+        alike += " — #{language.kin}" if language.kin
         count = language.entries == 1 ? "1 entry" : "#{language.entries} entries"
         count += ", #{language.dictionaries.size} dictionaries" if language.dictionaries.size > 1
         say "  #{name} [#{language.language}]#{alike} — #{count}"
@@ -1469,6 +1477,7 @@ module Nabu
         say "  gloss: #{result.gloss}" if result.gloss
         # Reached through another script or spelling: the key that matched.
         say "  #{result.matched}" if result.matched
+        say "  #{result.kin}" if result.kin
         print_entry_facets(result.facets)
         print_etymon_line(result.etymons)
         say ""

@@ -3,6 +3,7 @@
 require "sequel"
 require_relative "../languages"
 require_relative "language_aliases"
+require_relative "language_kin"
 
 module Nabu
   module Query
@@ -55,6 +56,8 @@ module Nabu
       def held?(catalog, lang, shelf_languages)
         wanted = codes(lang)
         return true if wanted.intersect?(shelf_languages)
+        # A language whose kin hold a shelf answers from it (LanguageKin).
+        return true if LanguageKin.kin(lang).any? { |kin| kin.codes.intersect?(shelf_languages) }
         return false unless annotations_column?(catalog)
 
         entry = Sequel.function(:json_extract, Sequel[:dictionary_entries][:annotations_json], "$.language")

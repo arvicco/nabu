@@ -9,6 +9,7 @@ require_relative "catalog_join"
 require_relative "dictionary_language"
 require_relative "gloss_mend"
 require_relative "language_aliases"
+require_relative "language_kin"
 require_relative "shelf_names"
 
 module Nabu
@@ -89,7 +90,12 @@ module Nabu
       DocRow = Data.define(:urn, :title, :language, :license_class, :withdrawn, :retired)
       # The dossier shelf's enumeration grain (language records, not documents).
       DossierRow = Data.define(:code, :name, :family)
-      EntryRow = Data.define(:headword, :gloss, :dictionary_slug, :language)
+      # +kin+ is nil for an entry of the language asked for (or when none
+      # was named), else the label of the kin shelf it stands on
+      # (LanguageKin::Kin#note).
+      EntryRow = Data.define(:headword, :gloss, :dictionary_slug, :language, :kin) do
+        def initialize(kin: nil, **) = super
+      end
 
       # One century of the chronological census (`list --by-date`, P81-1):
       # signed index (the sort key), human label, document count, and the
@@ -268,13 +274,31 @@ module Nabu
                   .where(Sequel[:dictionaries][:source_id] => source.fetch(:id),
                          Sequel[:dictionary_entries][:withdrawn] => false)
         dataset = dataset.where(Sequel[:dictionaries][:slug] => dictionary) if dictionary
-        dataset = dataset.where(DictionaryLanguage.filter(@catalog, lang)) if lang
+        kin = lang ? kin_notes(lang) : {}
+        dataset = dataset.where(entry_language_expr(lang, kin)) if lang
         dataset = dataset.where(prefix_expr(prefix)) if prefix
-        order = [Sequel[:dictionaries][:slug]]
+        order = kin.empty? ? [] : [Sequel.case({ { Sequel[:dictionaries][:language] => kin.keys } => 1 }, 0)]
+        order << Sequel[:dictionaries][:slug]
         order << Sequel[:dictionary_entries][:headword_folded] if prefix
         dataset = dataset.order(*order, Sequel[:dictionary_entries][:entry_id])
-        page(dataset, limit) { |row| build_entry_row(row) }
+        page(dataset, limit) { |row| build_entry_row(row).with(kin: kin[row.fetch(:language)]) }
       end
+
+      # {stored code => label} of +lang+'s kin shelves (LanguageKin), the
+      # nearest ancestor's label winning a code both name.
+      def kin_notes(lang)
+        LanguageKin.kin(lang).each_with_object({}) do |kin, out|
+          kin.codes.each { |code| out[code] ||= kin.note }
+        end
+      end
+      private :kin_notes
+
+      # The entries of +lang+ (DictionaryLanguage) or on a shelf of its kin.
+      def entry_language_expr(lang, kin)
+        own = DictionaryLanguage.filter(@catalog, lang)
+        kin.empty? ? own : Sequel.|(own, { Sequel[:dictionaries][:language] => kin.keys })
+      end
+      private :entry_language_expr
 
       # {collection => live document count} for urn:nabu:<slug>:<collection>:…
       # urns; nil when no urn carries a collection segment (CTS shelves, flat

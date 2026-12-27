@@ -1061,6 +1061,7 @@ module Nabu
         page.rows.each do |row|
           gloss = row.gloss.to_s.gsub(/\s+/, " ").strip
           say "#{row.headword} [#{row.dictionary_slug}]#{" — #{truncate_line(gloss)}" unless gloss.empty?}"
+          say "  (#{row.kin})" if row.kin
         end
         print_list_tail(page)
       end

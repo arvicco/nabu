@@ -81,8 +81,13 @@ module Nabu
         def initialize(hidden: 0, **) = super
       end
       Word = Data.define(:key, :headword, :match, :rule, :languages, :entries, :dictionaries)
+      # +kin+ is nil for the language asked for (or when none was named),
+      # else the label of the kin shelf the rows came from (Define::Result
+      # #kin); such a language stands after the direct ones.
       Language = Data.define(:language, :lect, :language_name, :lect_name, :family, :branch, :look_alike,
-                             :senses, :entries, :dictionaries, :urns)
+                             :senses, :entries, :dictionaries, :urns, :kin) do
+        def initialize(kin: nil, **) = super
+      end
       Sense = Data.define(:gloss, :from_body, :sense_record, :headwords, :dictionaries, :cited_by, :urns)
       # +matched+ is the lookup's note when the row was reached through a
       # romanization, a transliteration or a final-letter spelling
@@ -214,7 +219,7 @@ module Nabu
                      family: names[:family], branch: names[:branch], look_alike: look_alike,
                      senses: senses(members), entries: members.size,
                      dictionaries: members.map { |r| r.fetch(:dictionary_slug) }.uniq,
-                     urns: members.map { |r| r.fetch(:urn) })
+                     urns: members.map { |r| r.fetch(:urn) }, kin: lead[:kin])
       end
 
       # The rule's own language first, look-alikes after; inside each,
@@ -231,7 +236,7 @@ module Nabu
         family_best = groups.group_by(&family).transform_values { |gs| gs.map(&best).min }
         base_best = groups.group_by(&base).transform_values { |gs| gs.map(&best).min }
         groups.sort_by do |g|
-          [g.look_alike ? 1 : 0, family_best.fetch(family.call(g)), family.call(g).last,
+          [g.look_alike ? 1 : 0, g.kin ? 1 : 0, family_best.fetch(family.call(g)), family.call(g).last,
            base_best.fetch(base.call(g)), base.call(g).last, g.lect_name ? 1 : 0, g.lect_name.to_s]
         end
       end

@@ -16,6 +16,7 @@ require_relative "define_ranking"
 require_relative "form_tables"
 require_relative "gloss_mend"
 require_relative "define_groups"
+require_relative "language_kin"
 
 module Nabu
   module Query
@@ -83,13 +84,17 @@ module Nabu
       # dictionary's own order, each carrying the citations that stand in
       # it — [] where the shelf reads no sense structure (or the catalog
       # predates migration 071).
+      # +kin+ is nil for an entry of the language asked for (or when none
+      # was named) and otherwise the label of the kin shelf it came from
+      # (Query::LanguageKin::Kin#note): "from the Gaulish dictionaries —
+      # the language Transalpine Gaulish descends from".
       Result = Data.define(:urn, :dictionary_slug, :dictionary_title, :language,
                            :headword, :key_raw, :gloss, :body,
                            :license, :license_class, :source_slug, :citations, :reflexes,
                            :withdrawn, :via_lila, :crossrefs, :etymons, :facets, :name, :supplements,
-                           :matched, :senses) do
+                           :matched, :senses, :kin) do
         def initialize(withdrawn: false, via_lila: nil, crossrefs: [], etymons: [], facets: [], name: false,
-                       supplements: [], matched: nil, senses: [], **)
+                       supplements: [], matched: nil, senses: [], kin: nil, **)
           super
         end
       end
@@ -419,8 +424,10 @@ module Nabu
 
           rows = final_alternation_rows(bare, matched, spelled, **scope)
           rows, via, bare = lila_rows(term, **scope) if rows.empty?
-          return empty if rows.empty?
         end
+        rows += kin_rows(variants, rows, rules, **scope) if lang && !recon_only
+        return empty if rows.empty?
+
         rows = rows.reject { |row| exclude_license.include?(row.fetch(:license_class)) } unless exclude_license.empty?
         return empty if rows.empty?
 
@@ -466,6 +473,25 @@ module Nabu
         read.any? { |code| LanguageAliases.variants(code).intersect?([language.to_s, primary]) }
       end
       private :rule_language?
+
+      # The entries a lookup by +lang+ finds on its kin's shelves
+      # (Query::LanguageKin: the nearest ancestor, then the descendants),
+      # each row carrying its +kin+ label; rows already found directly
+      # are not repeated. The same keys and rules as the direct lookup.
+      def kin_rows(variants, rows, rules, lang:, lect:, facets:, dictionary:)
+        seen = rows.to_h { |row| [row.fetch(:entry_row_id), true] }
+        LanguageKin.kin(lang).flat_map do |kin|
+          found = entry_rows(variants, lang: nil, limit: nil, lect: lect, facets: facets, dictionary: dictionary,
+                                       shelf_language: kin.codes)
+          rule_language_rows(found, rules).filter_map do |row|
+            next if seen.key?(row.fetch(:entry_row_id))
+
+            seen[row.fetch(:entry_row_id)] = true
+            row.merge(kin: kin.note)
+          end
+        end
+      end
+      private :kin_rows
 
       # Record +rule+ for each folded key not reached by an earlier rule.
       def note_rule(rules, keys, rule)
@@ -532,15 +558,37 @@ module Nabu
         # opening (Toller's "Add: , cynig (-eg)" for cyning).
         pairs.uniq.group_by(&:last).each_with_object({}) do |(language, group), out|
           folded = group.to_h { |lemma, _| [Nabu::Normalize.search_form(lemma, language: language), lemma] }
-          gloss_rows(folded.keys, language).group_by { |row| row.fetch(:headword_folded) }.each do |key, rows|
-            lemma = folded[key]
-            best = @ranking.gloss_row(rows, term: lemma)
-            out[[lemma, language]] = best.fetch(:gloss) if best
-          end
+          ranked_glosses(gloss_rows(folded.keys, language), folded) { |lemma, gloss| out[[lemma, language]] = gloss }
+          kin_glosses(folded.reject { |_, lemma| out.key?([lemma, language]) }, language, out)
         end
       end
 
       private
+
+      # {folded key => gloss} by the ranked choice, yielded per lemma.
+      def ranked_glosses(rows, folded)
+        rows.group_by { |row| row.fetch(:headword_folded) }.each do |key, keyed|
+          lemma = folded[key]
+          best = @ranking.gloss_row(keyed, term: lemma)
+          yield lemma, best.fetch(:gloss) if best
+        end
+      end
+
+      # A lemma no shelf of its own language glosses takes its kin's gloss
+      # (Query::LanguageKin, the nearest ancestor first), labelled with the
+      # language whose shelf it is.
+      def kin_glosses(missing, language, out)
+        return if missing.empty?
+
+        LanguageKin.kin(language).each do |kin|
+          rows = gloss_rows(missing.keys, language, shelves: kin.codes)
+          ranked_glosses(rows, missing) do |lemma, gloss|
+            out[[lemma, language]] = "#{gloss} (#{kin.note})"
+          end
+          missing = missing.reject { |_, lemma| out.key?([lemma, language]) }
+          break if missing.empty?
+        end
+      end
 
       def entry_by_urn(urn)
         row = @catalog[:dictionary_entries]
@@ -688,12 +736,15 @@ module Nabu
         ]
       end
 
-      def gloss_rows(folded_keys, language)
+      # +shelves+ (stored codes) reads those shelves instead of +language+'s.
+      def gloss_rows(folded_keys, language, shelves: nil)
+        shelf = { Sequel[:dictionaries][:language] => shelves } if shelves
+        shelf ||= DictionaryLanguage.filter(@catalog, language)
         dataset = @catalog[:dictionary_entries]
                   .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
                   .where(Sequel[:dictionary_entries][:headword_folded] => folded_keys,
                          Sequel[:dictionary_entries][:withdrawn] => false)
-                  .where(DictionaryLanguage.filter(@catalog, language))
+                  .where(shelf)
                   .exclude(Sequel[:dictionary_entries][:gloss] => nil)
         rows = dataset.select(Sequel[:dictionary_entries][:id].as(:entry_row_id),
                               Sequel[:dictionary_entries][:headword_folded],
@@ -952,6 +1003,8 @@ module Nabu
 
       def ranked(rows, term:, via:, limit:, per_dictionary:, matched: {}, spelled: {})
         groups = @ranking.rank(rows, term: term, descendants: descendant_counts(rows), spelled: spelled)
+        # The direct shelves' entries first, the kin shelves' after them.
+        groups = groups.each_with_index.sort_by { |group, i| [group.rows.first[:kin] ? 1 : 0, i] }.map(&:first)
         capped = {}
         picked = groups.flat_map do |group|
           keep = per_dictionary ? group.rows.first(per_dictionary) : group.rows
@@ -962,7 +1015,8 @@ module Nabu
         entries = picked.map do |row, group|
           supplements = group.supplements.fetch(row.fetch(:entry_row_id), []).map { |extra| build_result(extra) }
           build_result(row, via_lila: via[row.fetch(:entry_row_id)])
-            .with(name: @ranking.name?(row), supplements: supplements, matched: matched[row.fetch(:entry_row_id)])
+            .with(name: @ranking.name?(row), supplements: supplements, matched: matched[row.fetch(:entry_row_id)],
+                  kin: row[:kin])
         end
         Lookup.new(entries: entries, overview: groups.map { |group| overview_line(group) },
                    total: groups.sum { |group| group.rows.size }, capped: capped,

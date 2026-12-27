@@ -179,7 +179,7 @@ module Nabu
 
         Query::WordStages.new(catalog: catalog, lects: lects_seam,
                               exclude_license: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES)
-                         .for_urns(entries.map(&:urn))
+                         .for_urns(entries.reject(&:kin).map(&:urn))
       end
 
       # The `dictionary` argument as the slug the shelf files it under —
@@ -346,6 +346,7 @@ module Nabu
         senses = language.senses.first(DEFINE_MAX_SENSES).map { |sense| define_sense_payload(sense) }
         base = base.merge(look_alike: language.look_alike, entries: language.entries,
                           dictionaries: language.dictionaries, urns: language.urns, senses: senses)
+        base[:kin] = language.kin if language.kin
         more = language.senses.size - senses.size
         more.positive? ? base.merge(senses_more: more) : base
       end
@@ -410,6 +411,9 @@ module Nabu
         # Reached through another script or spelling: the key that matched
         # (the headword stays the dictionary's own).
         base = base.merge(matched: result.matched) if result.matched
+        # From a kin language's shelf (the nearest ancestor or a descendant
+        # of the language asked for): whose shelf it is.
+        base = base.merge(kin: result.kin) if result.kin
         base = base.merge(supplements: result.supplements.map { |extra| supplement_payload(extra) }) \
           unless result.supplements.empty?
         base = base.merge(reflex_fields(result.reflexes, cap: DEFINE_MAX_REFLEXES)) unless result.reflexes.empty?
