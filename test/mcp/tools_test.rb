@@ -603,9 +603,9 @@ module MCP
       assert_equal(%w[urn:d:glaux:1], hits.map { |hit| hit.fetch("urn") })
       assert_equal "number=sing|gender=masc|case=nom|tense=aor|mood=part|voice=act",
                    hits.first.fetch("morph")
-      search_tool = tools.definitions.find { |tool| tool[:name] == "nabu_search" }
-      description = search_tool.dig(:inputSchema, :properties, :morph, :description)
-      assert_match(/AGDT/, description, "the tool description names the decoded tagset")
+      guide = text_of(call("nabu_search", { "help" => true }))
+      morph = guide[/^- morph \(.*$/]
+      assert_match(/AGDT/, morph, "the tool's guide names the decoded tagset")
     end
 
     # BHSA-shaped tokens (real fixture shapes: Dan 2:4 יְדַבְּרוּ "speak",

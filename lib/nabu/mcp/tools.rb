@@ -277,6 +277,7 @@ module Nabu
       require_relative "tools/status"
       require_relative "tools/labels"
       require_relative "equivalent_command"
+      require_relative "tool_briefs"
 
       # The tool table. P8-3 adds nabu_concord (a KWIC formatter over the same
       # Query classes) as a fourth entry with its own handler; P15-1 adds
@@ -444,11 +445,16 @@ module Nabu
       # readOnlyHint true — the surface opens the stores read-only and has no
       # write tools — and the title rides there too for clients that read the
       # display name only from the annotations.
+      #
+      # What is served is the brief (ToolBriefs): the short description and
+      # parameter lines, plus the `help` parameter whose answer is the full
+      # text held here (#help_answer).
       def definitions
         TOOLS.map do |name, tool|
           title = tool.fetch(:title)
-          { name: name, title: title, description: tool.fetch(:description),
-            inputSchema: input_schema(name, tool), annotations: { title: title, readOnlyHint: true } }
+          ToolBriefs.brief({ name: name, title: title, description: tool.fetch(:description),
+                             inputSchema: input_schema(name, tool),
+                             annotations: { title: title, readOnlyHint: true } })
         end
       end
 
@@ -457,7 +463,9 @@ module Nabu
       def call(name, arguments)
         tool = TOOLS[name] or raise UnknownTool, "Unknown tool: #{name}"
         raise InvalidArguments, "arguments must be an object" unless arguments.is_a?(Hash)
+        return help_answer(name, tool) if arguments["help"] == true
 
+        arguments = arguments.except("help")
         reject_unknown_arguments!(name, tool, arguments)
         refuse_staged_language!(name, arguments)
         with_library_state(with_command(name, arguments, with_grace { send(tool.fetch(:handler), arguments) }))
@@ -472,6 +480,12 @@ module Nabu
       STAGE_TOOLS = %w[nabu_search nabu_concord].freeze
 
       private
+
+      # `help: true` on any tool: its full guide (ToolBriefs.guide), in
+      # words, the other arguments ignored.
+      def help_answer(name, tool)
+        ok(ToolBriefs.guide(name, tool))
+      end
 
       # The command line that gives the same answer (EquivalentCommand),
       # added to a reading tool's record as `command`, with `command_note`

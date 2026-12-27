@@ -98,6 +98,15 @@ bump 2026-11-10): the call returns an `isError` result naming the unknown
 argument(s) and the tool's valid ones, so a misspelled or unsupported
 filter is never silently ignored.
 
+`tools/list` serves each tool SHORT: the opening line of its description
+(what it answers), its parameters in a line each, and one or two
+examples. The full text — every lane's grammar, the edge cases, each field
+of the answer — is one call away: `help: true` on any tool answers that
+tool's whole guide (every parameter with its type, bounds, default and
+choices) instead of running it. The short text is held to a budget in
+characters (`Nabu::MCP::ToolBriefs`, checked by
+`test/mcp/tool_briefs_test.rb`); the sections below are the full guides.
+
 ### `nabu_search`
 
 Full-text, exact-lemma, or semantic-neighbour search over the whole corpus.
@@ -1323,7 +1332,10 @@ to, the CLI's `nabu lemma FORM` / `search --lemma FORM` answer; pinned in
 `context` key (additive — the CLI's `show --context N`: on a passage urn a
 present-only `window` of the lines around it), and, with no schema key,
 nabu_show's present-only `citation` and `document_url` keys and a
-present-only `date` on every nabu_search hit whose document is dated.
+present-only `date` on every nabu_search hit whose document is dated; the
+2026-12-27 bump shortened every served description and parameter line and
+added the `help` key to every tool (additive — `help: true` answers the
+tool's full guide in words; the full texts are unchanged, now served there).
 Live MCP servers serve the old schema until restarted.
 
 | Capability | CLI surface | MCP tool | Status |

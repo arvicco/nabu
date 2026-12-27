@@ -212,8 +212,8 @@ per research desk, under
 
 The server answers `tools/list` with these {{ mcp.tool_count }} tools, every
 one read-only and every payload stamped with the license class of the text
-it carries. Each tool's full input schema and usage notes come back from
-`tools/list` itself.
+it carries. Each tool's input schema and a short description come back from
+`tools/list` itself; `help: true` on any tool returns its full guide.
 
 | Tool | What it does |
 |---|---|
