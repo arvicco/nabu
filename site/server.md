@@ -83,6 +83,32 @@ who states it; the other text is shown at the place that source gives
 sentence is paired with a sentence. *The whole document* opens all of
 the text.
 
+A translation names its translator, and where the library holds the
+same work translated by someone else in the same language, the page
+names them too and links their version of the same line — beside
+Butler's English of the opening of the Iliad, Murray's. The list of
+other copies of the work names each translator as well.
+
+A second panel beside the passage, **Parallels and links**, gathers
+what points to and from it, each kind under its own heading with its
+count, each item with its label strip and a link that opens it in Read:
+
+- **Sharing its wording** — the passages held elsewhere that share four
+  words in a row with this one, closest first, those written earlier
+  marked: beside Matthew 4.4, the Septuagint's Deuteronomy 8.3 and Philo.
+  A short passage is compared at once; a longer one waits for the
+  **Look for passages sharing its wording** button, because comparing a
+  long passage across the whole library can take a minute or more.
+- **Links** — what the library's link-mining runs recorded:
+  cross-references, text reuse, shared formulas, cognate lines and the
+  other kinds.
+- **Cited in dictionaries** — the dictionary entries whose citations
+  point at this line, with the citation as the dictionary prints it.
+
+An empty group says why: no other passage shares the wording, the
+passage is too short to compare, or no link-mining run has read this
+source yet — in which case an empty list proves nothing.
+
 ![The Read screen: the opening lines of the Aeneid, the first line marked, the command that gives the same passage in a terminal above it, the buttons "Later lines", "English beside it" and "The whole document" below it, and the date, language, upstream, licence and citation in a panel on the right]({{ '/assets/img/server/read.png' | relative_url }})
 
 ### Dictionary

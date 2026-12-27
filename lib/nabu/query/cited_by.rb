@@ -9,7 +9,8 @@ module Nabu
     # `cited_by_dictionaries`. Read backwards from the passage, decided
     # forwards: the candidate rows are found by the passage's work and its
     # citation (the cts_work index), and a row counts only when the entry's
-    # own citation list resolves it to THIS passage (Query::Define's
+    # own citation list resolves it to THIS passage, or to the same line of
+    # another edition in the same language (Query::Define's
     # #resolve_citation, the one rule) — so the classical book.chapter.
     # section fallback, a verse edition's quarter-verses and the
     # original-before-translation preference hold the same both ways.
@@ -42,20 +43,34 @@ module Nabu
       def run(urn, limit: DEFAULT_LIMIT)
         return EMPTY unless @catalog.table_exists?(:dictionary_citations)
 
-        document_urn = @catalog[:passages].join(:documents, id: Sequel[:passages][:document_id])
-                                          .where(Sequel[:passages][:urn] => urn)
-                                          .get(Sequel[:documents][:urn])
-        return EMPTY if document_urn.nil? || !urn.start_with?("#{document_urn}:")
+        held = @catalog[:passages].join(:documents, id: Sequel[:passages][:document_id])
+                                  .where(Sequel[:passages][:urn] => urn)
+                                  .select(Sequel[:documents][:urn].as(:document),
+                                          Sequel[:passages][:language].as(:language))
+                                  .first
+        return EMPTY if held.nil? || !urn.start_with?("#{held[:document]}:")
 
-        suffix = urn.delete_prefix("#{document_urn}:")
-        resolver = Define.new(catalog: @catalog)
-        rows = candidates(document_urn, suffix).select { |row| resolver.resolve_citation(row) == urn }
+        suffix = urn.delete_prefix("#{held[:document]}:")
+        rows = cited_here(candidates(held[:document], suffix), urn, suffix, held[:language])
         firsts = rows.uniq { |row| row.fetch(:dictionary_entry_id) }
         entries = entries_of(firsts)
         Result.new(entries: entries.first(limit), total: entries.size)
       end
 
       private
+
+      # The rows whose citation resolves to this passage, or to the same line
+      # (the same citation) of another edition in the same language — a
+      # citation names the line, and the resolution's choice among copies of
+      # one language is only an order; a translation is never claimed.
+      def cited_here(rows, urn, suffix, language)
+        resolver = Define.new(catalog: @catalog)
+        resolved = rows.to_h { |row| [row, resolver.resolve_citation(row)] }
+        copies = resolved.values.compact.uniq.reject { |other| other == urn }
+                                             .select { |other| other.end_with?(":#{suffix}") }
+        same = @catalog[:passages].where(urn: copies, language: language).select_map(:urn).to_set
+        rows.select { |row| resolved[row] == urn || same.include?(resolved[row]) }
+      end
 
       # The rows whose work is this document (a document-urn work) or the
       # CTS work it is an edition of, and whose citation could resolve to

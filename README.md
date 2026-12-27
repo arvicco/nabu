@@ -107,7 +107,13 @@ Eight screens:
   original, named on the button; a parallel another source states — the
   Tibetan Toh 337 that SuttaCentral names beside the Pāli first sermon —
   offered as a parallel, at the place that source gives), its date,
-  source and licence, and a citation with a copy button.
+  source and licence, and a citation with a copy button. A translation
+  names its translator and links the other translators' versions of the
+  same line (Butler's Iliad beside Murray's). A second panel lists the
+  passages that share the passage's wording, its recorded links
+  (cross-references, text reuse and the other kinds, each counted) and
+  the dictionary entries that cite it, each opening in Read; it says so
+  where none is held, or where no link-mining run has read the source.
 - **Dictionary** — a word in every dictionary held, grouped: your word
   first, then the similar words a lookup also reached, each named; inside
   each, the languages, and inside a language the senses, glosses that say

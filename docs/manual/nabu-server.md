@@ -79,6 +79,45 @@ pairing cannot serve is answered in words naming the language that can;
 to vertical writing for scripts written that way; *The whole document*
 opens all of it. Any passage address (a URN) can be pasted into the box.
 
+A passage of a translation names its translator under the title. Beside
+a translation, the page names whose it is and the other translators of
+the same work in the same language, each a link to their version of the
+same line where they hold it, else to their whole translation ("This
+translation is Samuel Butler's. Also translated by Augustus Taber
+Murray."). Under *Other copies of this work* each copy names its
+translator where its document states one.
+
+**Parallels and links.** A second panel under the first gathers what
+points to and from the passage. Each group is headed with its count;
+each item carries the label strip and opens in Read.
+
+- *Sharing its wording*: the passages that share four words in a row
+  with this one (`nabu parallels`), the ten closest, those composed
+  earlier marked "written earlier", copies held in several sources
+  folded into one line, the shared words under each. A passage of up to
+  fifteen words is compared when the page opens; a longer one waits for
+  the *Look for passages sharing its wording* button, since every four
+  words are looked up across the whole library (an Iliad line takes about
+  two seconds, a 21-word sentence of Caesar about thirty, a page-long
+  translation block several minutes), and the other screens wait
+  meanwhile. Where the passage carries gold lemmas, *Sharing its rare
+  words* adds passages that share two or more of its rare words.
+- *Links*: what the link-mining runs recorded (`nabu links`), one group
+  per kind — cross-references, parallels found by a mining run, text
+  reuse, shared formulas, cognate lines, translations and the rest —
+  eight per kind, with "8 of 23 shown" where there are more. A
+  counterpart the library no longer holds is named, not linked.
+- *Cited in dictionaries*: the dictionary entries whose citations point
+  at this line — the same resolution the Dictionary screen uses for an
+  entry's citations, read backwards; a citation of a work counts for the
+  line in every edition of its language, never for a translation.
+
+Where a group is empty the panel says why: no other passage shares the
+wording; the passage is too short to compare (fewer than four words); no
+links are recorded; or no link-mining run has read this source's texts,
+so an empty list proves nothing. Links found from the other end on a
+source no run has read are shown, and the panel says how they were found.
+
 ### Dictionary
 
 A word looked up in every dictionary the library holds, grouped. The
@@ -227,8 +266,8 @@ never the only sign, since every label has its words.
 ### Descent
 
 A word's line of descent, drawn as a tree. Type a word and, if you know
-it, its language (`lat` for Latin, `ang` for Old English, `en` for
-English); a word looked up on the Dictionary screen has a *Descent* link
+it, its language (`la` or `lat` for Latin, either form answering;
+`ang` for Old English; `en` for English); a word looked up on the Dictionary screen has a *Descent* link
 to the same drawing. The reconstructed root stands at the top, and the
 line runs down the left to the word you asked, one step per row:
 Proto-Indo-European \*ph₂tḗr, Proto-Germanic \*fadēr, Proto-West Germanic

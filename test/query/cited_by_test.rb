@@ -86,6 +86,18 @@ module Query
       assert_empty cited_by("#{ILIAD_ENG}:1.1").entries
     end
 
+    # The citation resolves to one edition (the first in urn order), but it
+    # cites the line, and another edition in the same language holds the
+    # same line at the same citation: both show it.
+    def test_a_citation_of_the_work_points_at_the_line_in_every_edition_of_its_language
+      document("#{ILIAD}.cllg-grc1", "grc", %w[1.1 1.2])
+      wrath = entry(@lsj, "μῆνις", [[ILIAD, "1.1"]])
+
+      assert_equal [wrath], cited_by("#{ILIAD}.cllg-grc1:1.1").entries.map(&:urn)
+      assert_equal [wrath], cited_by("#{ILIAD_GRC}:1.1").entries.map(&:urn)
+      assert_empty cited_by("#{ILIAD_ENG}:1.1").entries
+    end
+
     def test_the_classical_chapter_section_citation_points_at_the_book_section_line
       officium = entry(@ls, "officium", [[CICERO, "1.2.4"]])
 

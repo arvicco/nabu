@@ -67,6 +67,20 @@ aside.panel p { margin: 0; }
 .cite { font-size: .88em; background: var(--chip); border-radius: 6px; padding: 8px; margin-top: 4px;
   overflow-wrap: anywhere; }
 ul.copies { padding-left: 18px; margin: 4px 0; }
+/* Read — the second panel beside the passage: parallels and links
+   (connectionsPanel in app.js), under the record panel in one column;
+   each kind a small heading with its count, each item a link and its
+   label strip, the shared words beneath in the text's own face. */
+.read-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; align-self: start; }
+.read-side > aside.panel { align-self: stretch; }
+aside.panel.conn h3 { font-size: .85em; margin: 12px 0 4px; color: var(--fg); }
+aside.panel.conn h3:first-child { margin-top: 0; }
+ul.conn-list { list-style: none; padding: 0; margin: 2px 0 6px; }
+ul.conn-list li { margin: 0 0 7px; overflow-wrap: anywhere; }
+ul.conn-list .labels { margin-left: 2px; }
+.conn-ev { font-size: .82em; color: var(--mute); }
+aside.panel.conn .note { margin: 4px 0 8px; }
+.translators { margin: 4px 0 10px; }
 /* Define */
 table.overview { border-collapse: collapse; width: 100%; font-size: .92em; margin: 8px 0 18px; }
 table.overview td { border-bottom: 1px solid var(--line); padding: 5px 6px; vertical-align: top; }
