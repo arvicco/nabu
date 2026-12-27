@@ -789,7 +789,8 @@ module Nabu
       def lemma_span(result)
         return "no dated attestation (every attestation is undated)" unless result.first
 
-        edge = ->(point) { "#{point.label}#{" (#{point.bases.join(', ')})" if point.bases.any?}" }
+        words = ->(point) { point.bases.map { |basis| Nabu::Query::DateBasis.label(basis) }.join(", ") }
+        edge = ->(point) { "#{point.label}#{" (#{words.call(point)})" if point.bases.any?}" }
         return "attested in #{edge.call(result.first)} only" if result.first.century == result.last.century
 
         "first attested #{edge.call(result.first)} · last #{edge.call(result.last)}"
