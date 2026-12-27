@@ -223,7 +223,8 @@ layers:
     producer: rebuild
     cost: derived
   lemma_rollup:
-    home: db/catalog.sqlite3 (lemma_rollup, language_curve, language_mix, lemma_denominators, century_words)
+    home: db/catalog.sqlite3 (lemma_rollup, language_curve, language_mix, lemma_denominators, century_words,
+      century_term_words)
     producer: rebuild
     cost: derived
   passage_strata:
