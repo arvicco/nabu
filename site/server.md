@@ -148,6 +148,12 @@ answers is shown as its own section, counted: "qi" opens both the
 cuneiform sign KIN (qi is one of its values) and the Han characters read
 qi (七, 氣, 其 …), and each section offers to show only itself. The choice
 is kept in the address, so an answer can be bookmarked or linked.
+Signs are also searched: by component (every Han character, cuneiform
+compound or hieroglyph containing 氵 and 青, or AN, or N35), by sense
+(every sign whose gloss says "water", in cuneiform, hieroglyphs and Han
+alike) and by the Han readings in Cantonese, Korean, Vietnamese, Middle
+and Old Chinese; each search answers one list, counted and grouped by
+script, every sign a link to its own card.
 Every other character Unicode encodes, Phoenician 𐤀, Georgian ა, runic
 ᚠ, Ogham ᚁ, Linear B 𐀀 and the rest, gets its Unicode card: name,
 category, script, block, the Unicode version that encoded it, the code

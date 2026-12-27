@@ -55,8 +55,26 @@ module Nabu
       on'yomi (TAI · KOKU), lowercase a kun'yomi (hito · kuni; lowercase
       also answers as pinyin, each hit labeled). Every lane lists every
       character that carries the reading. The other readings the Han card
-      shows (Cantonese, Korean, Vietnamese, Middle and Old Chinese) are not
-      yet searchable by reading.
+      shows are searched by their own lens: --as cantonese (seoi, seoi2),
+      korean (swu, 수), vietnamese (thuy, thuỷ), middle-chinese (syijX)
+      and old-chinese (*s.turʔ); a tone the input spells keeps only the
+      readings spelled so.
+
+      SIGNS ARE ALSO SEARCHED, from the library's sign index: --as
+      component lists every Han character, cuneiform compound or
+      hieroglyph containing ALL the components given (氵青 or 氵 青, AN,
+      ŠEŠ KI, 𒀭, N35 — Han through the BabelStone decompositions and
+      KRADFILE, cuneiform through the Oracc Sign List's compound names,
+      hieroglyphs through the signs Unikemet's descriptions name); --as
+      sense lists every cuneiform sign, hieroglyph and Han character one
+      of whose glosses carries the words (water: the CDLI and Wiktionary
+      glosses, Unikemet's functions and what a sign depicts, Unihan,
+      KANJIDIC2, Baxter–Sagart and the TLS concepts). Each answer is one
+      list counted and grouped by script, the exact glosses and direct
+      components first, then the characters the library's texts carry
+      most; the first 100 of each script are printed. Under the default
+      lens these searches answer only when no other lens did, so AN stays
+      the cuneiform sign and water is searched by sense.
 
       EVERY LENS THAT ANSWERS IS SHOWN. An input may mean several things:
       qi is a value of the cuneiform sign KIN and the Mandarin reading of
@@ -80,6 +98,13 @@ module Nabu
         unicode-name     a Unicode code point or name, whole or by its
                          words (U+10900, PHOENICIAN LETTER ALF, fehu)
         sign             any sign lens (cuneiform or hieroglyph)
+        component        every sign containing the components (氵青, AN)
+        sense            every sign whose gloss carries the words (water)
+        cantonese        a Han reading in Cantonese (seoi, seoi2)
+        korean           a Han reading in Korean (swu, 수)
+        vietnamese       a Han reading in Vietnamese (thuy, thuỷ)
+        middle-chinese   a Han reading in Middle Chinese (syijX)
+        old-chinese      a Han reading in Old Chinese (*s.turʔ)
 
       EVERY OTHER ENCODED CHARACTER (Phoenician 𐤀, Georgian ა/Ⴀ, runic ᚠ,
       Old Persian 𐎠, Ogham ᚁ, Linear B 𐀀, Glagolitic Ⰰ, Greek, Latin…)
@@ -159,6 +184,10 @@ module Nabu
         nabu char qi       # the cuneiform value AND the Han readings, grouped
         nabu char qi --as han-reading    # only the Han characters read qi
         nabu char qi4 --as han-reading   # only those read in the fourth tone
+        nabu char 氵青 --as component     # every character holding 氵 and 青
+        nabu char AN --as component      # every cuneiform compound with AN
+        nabu char water --as sense       # signs meaning water, by script
+        nabu char seoi2 --as cantonese   # every character read seoi2
     HELP
     option :json, type: :boolean, default: false,
                   desc: "Sign cards only: emit the frozen machine-readable contract"
@@ -504,10 +533,13 @@ module Nabu
         catalog = open_catalog(config)
         fulltext = open_fulltext(config)
         sources = Nabu::Query::SignLookup::Sources.new(
-          sign_list: Nabu::SignList.load_default(config: config),
-          readings: Nabu::CdliSignReadings.load_default(config: config),
+          sign_list: -> { Nabu::SignList.load_default(config: config) },
+          readings: -> { Nabu::CdliSignReadings.load_default(config: config) },
           fulltext: fulltext, catalog: catalog,
-          overlay: Nabu::EdubbaOverlay.load_default(config: config),
+          overlay: lambda { # read once, and only by a lens that shows it
+            @char_overlay = Nabu::EdubbaOverlay.load_default(config: config) unless defined?(@char_overlay)
+            @char_overlay
+          },
           hieroglyphs: -> { Nabu::Hieroglyphs.load_default(config: config) },
           jsesh: -> { Nabu::JseshSigns.load_default(config: config) },
           ucd: -> { Nabu::Ucd.load_default(config: config) }

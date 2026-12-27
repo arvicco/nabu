@@ -206,6 +206,10 @@ as:
 | Han reading | Mandarin pinyin with or without the tone (`qi`, `qì`, `qi4`), or a Japanese on or kun reading (`タイ`, `ひと`, `TAI`, `hito`) |
 | Identity | the glyph itself: its code point and Unicode name |
 | Unicode code point or name | a code point (`U+10900`) or a Unicode name, whole or by its words (`PHOENICIAN LETTER ALF`, `fehu`) |
+| Component (signs containing it) | every Han character, cuneiform compound or hieroglyph that contains all the components typed (`氵青` or `氵 青`, `AN`, `ŠEŠ KI`, `𒀭`, `N35`) |
+| Sense (signs meaning it) | every cuneiform sign, hieroglyph and Han character one of whose glosses carries the words (`water`, `high water`) |
+| Cantonese, Korean, Vietnamese reading | every Han character read so in that language (`seoi` or `seoi2`; `swu` or `수`; `thuy` or `thuỷ`) |
+| Middle Chinese, Old Chinese reading | every Han character with that Baxter–Sagart reading (`syijX`; `*s.turʔ`) |
 
 With "Any", each reading that answers is a section of its own, headed
 by what it found and how many ("cuneiform value: KIN", "Han reading:
@@ -213,11 +217,26 @@ by what it found and how many ("cuneiform value: KIN", "Han reading:
 click, and each offers to show only itself. A Han reading lists its
 characters a page at a time, the characters the library's texts carry
 most first; when the reading is pinyin, each tone held is a link that
-keeps that tone only (5 is the neutral tone). The Han card shows more
-readings — Cantonese, Korean, Vietnamese, Middle and Old Chinese — but
-the box cannot yet be asked by those. The choice, the tone and the page
-are kept in the address, so any answer can be bookmarked or linked. The
-command line takes the same words (`nabu char qi --as han-reading`).
+keeps that tone only (5 is the neutral tone). The Han card's other
+readings — Cantonese, Korean, Vietnamese, Middle and Old Chinese — are
+asked by their own choice; a Cantonese tone number, Vietnamese tone
+marks or Baxter's X and H keep only the readings spelled so.
+
+A search by component, by sense or by one of those readings answers one
+list, counted and grouped by script — cuneiform signs, Egyptian
+hieroglyphs, Han characters — each sign a link to its own card, with
+what answered beside it (the decomposition, the gloss and the
+dictionary that gives it, the reading as spelled), a page at a time.
+"water" as a sense lists the cuneiform signs whose glosses say water,
+the hieroglyphs whose function or picture is water, and the Han
+characters defined as water, the exact glosses first and, among equals,
+the characters the library's texts carry most. With "Any", these
+searches answer only when nothing else does, so `AN` stays the
+cuneiform sign and `water` is searched by sense.
+
+The choice, the tone and the page are kept in the address, so any
+answer can be bookmarked or linked. The command line takes the same
+words (`nabu char qi --as han-reading`, `nabu char 氵青 --as component`).
 
 ### Concordance
 

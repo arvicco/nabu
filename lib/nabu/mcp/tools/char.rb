@@ -40,6 +40,14 @@ module Nabu
         "about the script — In Lebor Ogaim for ogham, the Old English Rune Poem at the rune's " \
         "stanza). A word of a Unicode name (fehu) or words several signs share (`matches`, " \
         "`total`) answer under `as` unicode-name, and also when no other lens answers. " \
+        "SIGNS ARE ALSO SEARCHED (kind: \"sign-search\", one counted list grouped by script under " \
+        "`scripts`, each with `count` and its `hits` — sign, glyph, field, text — paged by limit/offset, " \
+        "`as` naming the lens that opens each sign's card): `as` component — every Han character, " \
+        "cuneiform compound or hieroglyph containing ALL the components given (氵青 · AN · ŠEŠ KI · N35); " \
+        "`as` sense — every cuneiform sign, hieroglyph and Han character one of whose glosses carries the " \
+        "words (water); `as` cantonese · korean · vietnamese · middle-chinese · old-chinese — every Han " \
+        "character read so (seoi2 · 수 · thuỷ · syijX · *s.turʔ). Under `as` any these searches answer " \
+        "only when no other lens did. " \
         "Any other input that is no held sign answers a miss: card null, " \
         "`note` (\"No sign is held under …\"), `nearest` (the sign names nearest a mistyped " \
         "one, [] when none) and `takes` (what the tool takes). Absent data is null/[], never " \
@@ -80,8 +88,10 @@ module Nabu
                              "answers, grouped and counted — the first lens's record at top level, " \
                              "all of them under `groups`. #{CHAR_LENSES}." },
           limit: { type: "integer", minimum: 1, maximum: CHAR_READING_MAX,
-                   description: "Han reading lists: characters per page (default #{CHAR_READING_PAGE})." },
-          offset: { type: "integer", minimum: 0, description: "Han reading lists: characters to skip." },
+                   description: "Han reading lists and sign searches: characters (per script) per page " \
+                                "(default #{CHAR_READING_PAGE})." },
+          offset: { type: "integer", minimum: 0,
+                    description: "Han reading lists and sign searches: characters (per script) to skip." },
           tone: { type: "integer", minimum: 1, maximum: 5,
                   description: "Han reading lists: keep the pinyin readings of one tone (5 = neutral); " \
                                "a trailing tone digit on the query (qi4) says the same." }
@@ -162,8 +172,28 @@ module Nabu
           shelves = group.result[:matches].map { |m| m.kind == "pinyin" ? "unihan" : "kanjidic2" }.uniq
           han_envelope(group.payload, shelves.empty? ? ["unihan"] : shelves)
         when "unicode" then char_envelope(group.payload, "ucd", extra: translingual_attribution(group.payload))
+        when *Query::SignSearchLens.ids then sign_search_record(group.payload)
         else group.payload
         end
+      end
+
+      # A sign search (component, sense, a Han reading by language): the
+      # list as the lookup made it, with every dataset that answered named
+      # under `attribution` and the first as the spine.
+      def sign_search_record(payload)
+        envelopes = Array(payload["sources"]).filter_map do |row|
+          envelope = if row["kind"] == "module"
+                       reference_strings(row["slug"])
+                     else
+                       dictionary_shelf_envelope(row["slug"])
+                     end
+          envelope&.merge("role" => row["kind"] == "module" ? "sign list" : "dictionary")
+        end
+        attribution = envelopes.uniq { |row| row["source"] }
+        spine = attribution.first or return payload
+
+        payload.merge("source" => spine["source"], "license_class" => spine["license_class"],
+                      "license" => spine["license"], "attribution" => attribution)
       end
 
       # A narrowed lookup no lens answered: the data the lens needs is

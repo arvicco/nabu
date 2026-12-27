@@ -126,6 +126,13 @@ ul.reading-list li { white-space: nowrap; }
 ul.reading-list a { text-decoration: none; }
 .glyph-small { font-size: 1.6em; vertical-align: middle; }
 .reading-tones { font-size: .9em; color: var(--mute); }
+/* Signs searched (component, sense, reading): one list per script, each
+   sign a link to its card with what answered beside it. */
+h3.sign-search-script { font-size: 1em; margin: 14px 0 4px; color: var(--fg); }
+ul.sign-search-list { list-style: none; padding: 0; margin: 4px 0 10px; }
+ul.sign-search-list li { margin: 3px 0; overflow-wrap: anywhere; }
+ul.sign-search-list a { text-decoration: none; }
+.sign-search-code { font-size: .85em; color: var(--mute); }
 .foot { max-width: 900px; margin: 0 auto; padding: 16px; font-size: .8em; color: var(--mute); }
 .licence-text { overflow-wrap: anywhere; white-space: normal; }
 /* Concordance: one grid, so the keyword column lines up down the page;
