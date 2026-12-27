@@ -115,6 +115,18 @@ module Nabu
 
       def self.manifest = MANIFEST
 
+      # The editions are fetched page by page over HTTP, not from a
+      # repository: the probe asks the index page for liveness only (the
+      # pages carry no version to compare).
+      def self.remote_probe_strategy = :http_zip
+
+      def self.http_probe_targets
+        [Nabu::Adapter::HttpProbeTarget.new(
+          label: "rialto.unina.it CAO index", zip_url: MANIFEST.upstream_url, metadata_url: nil,
+          state_subdir: "", liveness_only: true
+        )]
+      end
+
       def self.page_url(slug) = "#{BASE}/#{slug}/"
 
       def discover(workdir, &block)
