@@ -11,6 +11,7 @@ require_relative "../fetch/wiki_fetch"
 require_relative "../normalize"
 require_relative "../paced_crawl"
 require_relative "source_read"
+require_relative "niupepa_text"
 
 module Nabu
   module Adapters
@@ -132,6 +133,13 @@ module Nabu
     # (Māori with English columns: the Maori Messenger, the Anglo Maori
     # Warder, the Maori Record) carry no per-page or per-issue language
     # mark, so no English claim is made.
+    #
+    # One decoding fault is mended (NiupepaText): seventy pages of Te
+    # Pipiwharauroa serve their text as a UTF-16LE byte stream read one
+    # byte out of step (CJK, Glagolitic and Malayalam letters as served);
+    # the run is re-read into its Māori and counted in pages_reencoded. A
+    # run that does not read back clean mints no passage
+    # (pages_undecodable) — never garbage filed as Māori.
     #
     # == Axes (aggressive mining)
     #
@@ -356,11 +364,14 @@ module Nabu
         root = issue_root!(xml, document_ref)
         meta = node_metadata(root)
         pages = root.xpath(".//documentNode[@nodeType='leaf']")
-        texts = pages.map { |page| [page, page_text(page)] }
+        mended = pages.map { |page| [page, *read_page(page)] }
+        texts = mended.map { |page, text, _| [page, text] }
         oid = document_ref.metadata.fetch("oid")
         document = Nabu::Document.new(
           urn: document_ref.id, language: LANGUAGE, canonical_path: document_ref.path,
-          title: title_for(meta), metadata: metadata_for(oid, meta, pages.size, texts.count { |_, t| t.empty? })
+          title: title_for(meta),
+          metadata: metadata_for(oid, meta, pages.size, texts.count { |_, t| t.empty? })
+                    .merge(decoding_counts(mended))
         )
         texts.each do |page, text|
           next if text.empty?
@@ -572,12 +583,25 @@ module Nabu
 
       # The page's <pre> text (escaped HTML inside nodeContent): lines keep
       # their layout, trailing whitespace and blank edges trimmed.
-      def page_text(page)
+      def page_text(page) = read_page(page).first
+
+      # [text, verdict]: the page text with a shifted UTF-16 run re-read
+      # (NiupepaText, verdict :mended) — an undecodable page reads empty
+      # (verdict :undecodable) and mints no passage.
+      def read_page(page)
         html = page.at_xpath("./nodeContent")&.text.to_s
-        lines = Nokogiri::HTML.fragment(html).text.split("\n").map(&:rstrip)
+        raw, verdict = NiupepaText.mend(Nokogiri::HTML.fragment(html).text)
+        lines = raw.to_s.split("\n").map(&:rstrip)
         lines.shift while lines.first&.strip&.empty?
         lines.pop while lines.last&.strip&.empty?
-        Normalize.nfc(lines.join("\n"))
+        [Normalize.nfc(lines.join("\n")), verdict]
+      end
+
+      # The decoding tallies the issue carries (nil when nothing was mended).
+      def decoding_counts(mended)
+        verdicts = mended.map(&:last)
+        { "pages_reencoded" => verdicts.count(:mended), "pages_undecodable" => verdicts.count(:undecodable) }
+          .reject { |_, count| count.zero? }
       end
 
       def section_number(page, oid)
