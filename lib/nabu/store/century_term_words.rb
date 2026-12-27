@@ -1,0 +1,390 @@
+# frozen_string_literal: true
+
+require "digest"
+require_relative "indexer"
+require_relative "fts5_tokens"
+require_relative "century_words"
+require_relative "source_aggregates"
+require_relative "../query/fork_map"
+
+module Nabu
+  module Store
+    # The diachrony of the most frequent index terms, counted ahead
+    # (migration 074): what `vocab --by-century WORD` prints for a very
+    # frequent word, read from a few hundred rows instead of grouping
+    # millions of the index's per-token rows at question time
+    # (Query::Century reads it; Query::CenturyCounts is the question-time
+    # count it stands in for).
+    #
+    # == Which terms
+    #
+    # The terms indexed in about FLOOR passages or more. Listing the
+    # index's whole term dictionary is a walk of many minutes, so the
+    # terms are found in a fixed sample — every SAMPLE_STEP-th passage
+    # id, tokenized by the index's own tokenizer: a term counted ahead is
+    # one the sample holds in at least FLOOR / SAMPLE_STEP passages. A
+    # frequent term the sample under-counts is simply counted at question
+    # time; the answer is the same either way.
+    #
+    # == What is counted
+    #
+    # Per term, the question-time count's own steps: the index's
+    # per-token record grouped per passage, each passage's document read
+    # off the covering passage → document index, its language off the
+    # language index, no passage row read. The dated documents and their
+    # centuries are Query::Century's (Store::CenturyWords.dated_dataset —
+    # the earliest upstream year of each document-grain date row); a
+    # document counts once per century its rows name and once in the
+    # totals, and spans when one of its rows does. Scope 0 counts every
+    # passage of a document (the command without --lang); scope 1 only
+    # its passages in the document's own language (with --lang, which
+    # reads documents of that language).
+    #
+    # == When it is read
+    #
+    # Only when it gives the question-time answer: the index slice of
+    # every source current at the build and unchanged since, and every
+    # source's century words unchanged (a stamp per source:
+    # source_aggregates' last refresh and member count, and a digest of
+    # the source's century_words rows). A sync that changes nothing
+    # re-derives the same century words and leaves the index alone, so it
+    # does not stale the table; a sync that moves text or dates does, and
+    # the command then counts at question time until the next builder
+    # refresh. A build that finds any source's index behind counts
+    # nothing (the question-time count answers).
+    #
+    # == Cost
+    #
+    # Wholesale, in both rebuild flavours and every builder refresh,
+    # after the century words. The terms are counted in WORKERS forked
+    # processes (Query::ForkMap), each on its own read-only connection;
+    # this process writes the rows. Measured time: the stage_timings
+    # ledger ("century terms").
+    module CenturyTermWords
+      TABLE = :century_term_words
+      TERMS_TABLE = :century_term_list
+      SOURCES_TABLE = :century_term_sources
+      FULLTEXT_ALIAS = :century_term_fulltext
+      VOCAB_TABLE = :century_term_vocab
+      SAMPLE_TABLE = :century_term_sample
+      SAMPLE_VOCAB = :century_term_sample_rows
+      DOCS_TABLE = :century_term_docs
+      CENTURIES_TABLE = :century_term_centuries
+      HITS_TABLE = :century_term_hits
+
+      LANGUAGE_INDEX = :passages_language_index
+      DOCUMENT_INDEX = :passages_id_document_index
+
+      # const: passages (about) a term is counted ahead from — kept to a short build; fewer are counted when asked
+      FLOOR = 2_000_000
+      # const: every n-th passage id is sampled for the terms — a speed choice; one missed is counted when asked
+      SAMPLE_STEP = 1_000
+      # const: sampled ids read per statement (SQLite bound-parameter comfort)
+      SAMPLE_SLICE = 2_000
+      # const: forked counting processes — a speed choice for the build, never a corpus claim
+      WORKERS = 8
+
+      Summary = Data.define(:terms, :rows, :seconds)
+
+      module_function
+
+      def available?(catalog)
+        catalog.table_exists?(TABLE) && catalog.table_exists?(TERMS_TABLE) && catalog.table_exists?(SOURCES_TABLE)
+      end
+
+      # The passages a counted term was found in, or nil when the term is
+      # not counted ahead.
+      def listed(catalog, term)
+        return nil unless available?(catalog)
+
+        catalog[TERMS_TABLE].where(term: term).get(:passages)
+      end
+
+      # Every source's state is the one stamped at the build (class note).
+      def current?(catalog)
+        return false unless available?(catalog) && SourceAggregates.available?(catalog)
+
+        stamps = catalog[SOURCES_TABLE].to_hash(:source_id, %i[refreshed_at members century_words])
+        return false if stamps.empty?
+
+        now = source_states(catalog)
+        return false unless now.keys.sort == stamps.keys.sort
+
+        now.all? { |id, state| state == stamps.fetch(id) }
+      end
+
+      # { source_id => [refreshed_at, members, century words digest] } for
+      # every source that holds documents; nil inside when the source's
+      # index is behind or unrecorded (a state never equal to a stamp).
+      def source_states(catalog)
+        aggregates = catalog[SourceAggregates::TABLE]
+                     .to_hash(:source_id, %i[fts_behind last_index_refresh_at fts_member_count])
+        digests = century_words_digests(catalog)
+        holding = catalog[:sources].where(catalog[:documents].where(source_id: Sequel[:sources][:id]).exists)
+                                   .select_map(:id)
+        holding.to_h do |id|
+          behind, refreshed, members = aggregates[id]
+          state = behind == false ? [refreshed.to_s, members, digests.fetch(id, "")] : [nil, nil, nil]
+          [id, state]
+        end
+      end
+
+      def century_words_digests(catalog)
+        return {} unless catalog.table_exists?(CenturyWords::TABLE)
+
+        catalog[CenturyWords::TABLE].order(*CenturyWords::COLUMNS).select_map(CenturyWords::COLUMNS)
+                                    .group_by { |row| row[CenturyWords::COLUMNS.index(:source_id)] }
+                                    .transform_values { |rows| Digest::SHA256.hexdigest(rows.inspect) }
+      end
+
+      # The counted rows for +term+ — { century => [documents, words] }
+      # and [documents, spanning] — over documents of +lang+ (scope 1)
+      # or all (scope 0), of +license+ when given.
+      def read(catalog, term, lang:, license:)
+        ds = catalog[TABLE].where(term: term, same_language: lang ? 1 : 0)
+        ds = ds.where(document_language: lang) if lang
+        ds = ds.where(license_class: license) if license
+        buckets = ds.exclude(century: nil).group(:century)
+                    .select_hash(:century, [Sequel.function(:sum, :documents).as(:documents),
+                                            Sequel.function(:sum, :words).as(:words)])
+        totals = ds.where(century: nil).select(Sequel.function(:sum, :documents).as(:documents),
+                                               Sequel.function(:sum, :spanning).as(:spanning)).first
+        [buckets, [totals[:documents].to_i, totals[:spanning].to_i]]
+      end
+
+      # Wholesale re-derivation. +fulltext_path+ names fulltext.sqlite3.
+      def rebuild!(catalog:, fulltext_path:, floor: FLOOR, sample_step: SAMPLE_STEP, workers: WORKERS)
+        started = clock
+        return Summary.new(terms: 0, rows: 0, seconds: 0.0) unless available?(catalog)
+
+        catalog.synchronize do
+          clear!(catalog)
+          if buildable?(catalog, fulltext_path)
+            states = source_states(catalog)
+            unless states.values.any? { |state| state.first.nil? }
+              terms = sample_terms(catalog, fulltext_path, floor: floor, sample_step: sample_step)
+              counted = count_terms(catalog, fulltext_path, terms, workers: workers)
+              write!(catalog, counted, states)
+            end
+          end
+        end
+        Summary.new(terms: catalog[TERMS_TABLE].count, rows: catalog[TABLE].count, seconds: clock - started)
+      end
+
+      def report_line(summary)
+        "century terms #{summary.terms} terms · #{summary.rows} rows (#{summary.seconds.round(1)}s)"
+      end
+
+      def clear!(catalog)
+        catalog.transaction { [TABLE, TERMS_TABLE, SOURCES_TABLE].each { |table| catalog[table].delete } }
+      end
+
+      def buildable?(catalog, fulltext_path)
+        return false unless fulltext_path && File.file?(fulltext_path.to_s)
+        return false unless SourceAggregates.available?(catalog) && catalog.table_exists?(CenturyWords::TABLE)
+
+        names = catalog.indexes(:passages).keys
+        return false unless names.include?(LANGUAGE_INDEX) && names.include?(DOCUMENT_INDEX)
+
+        with_fulltext(catalog, fulltext_path) do
+          !catalog[Sequel[FULLTEXT_ALIAS][Indexer::TABLE]].columns.include?(:passage_id)
+        end
+      end
+
+      # ATTACH cannot run inside a transaction, so it brackets the reads.
+      def with_fulltext(catalog, fulltext_path)
+        catalog.run(Sequel.lit("ATTACH DATABASE ? AS #{FULLTEXT_ALIAS}", fulltext_path.to_s))
+        begin
+          yield
+        ensure
+          catalog.run("DROP TABLE IF EXISTS temp.#{VOCAB_TABLE}")
+          catalog.run("DETACH DATABASE #{FULLTEXT_ALIAS}")
+        end
+      end
+
+      # [[term, sampled passages]], most sampled first: the sample's terms
+      # held in at least floor / sample_step sampled passages. Terms that
+      # begin with the index's sentinel digit (the language and source
+      # tokens) are left out.
+      def sample_terms(catalog, _fulltext_path, floor:, sample_step:)
+        catalog.run("CREATE VIRTUAL TABLE temp.#{SAMPLE_TABLE} USING fts5(t, content = '', " \
+                    "tokenize = '#{Fts5Tokens::MAIN_TOKENIZE}')")
+        catalog.run("CREATE VIRTUAL TABLE temp.#{SAMPLE_VOCAB} USING fts5vocab(temp, #{SAMPLE_TABLE}, row)")
+        top = catalog[:passages].max(:id).to_i
+        (sample_step..top).step(sample_step).each_slice(SAMPLE_SLICE) do |ids|
+          rows = catalog[:passages].where(id: ids, withdrawn: false).select_map(%i[id text_search])
+          catalog[Sequel[:temp][SAMPLE_TABLE]].import(%i[rowid t], rows)
+        end
+        least = [floor / sample_step, 1].max
+        catalog[Sequel[:temp][SAMPLE_VOCAB]].where { doc >= least }.select_map(%i[term doc])
+                                            .reject { |term, _| term.start_with?(Indexer::LANGUAGE_TOKEN_PREFIX[0]) }
+                                            .sort_by do |term, doc|
+          [
+            -doc, term
+          ]
+        end
+      ensure
+        catalog.run("DROP TABLE IF EXISTS temp.#{SAMPLE_VOCAB}")
+        catalog.run("DROP TABLE IF EXISTS temp.#{SAMPLE_TABLE}")
+      end
+
+      # { term => [passages, rows] }, counted in forked shares of about
+      # equal sampled weight (one share here when fork is unavailable or
+      # the catalog is in memory).
+      def count_terms(catalog, fulltext_path, terms, workers:)
+        return {} if terms.empty?
+
+        file = catalog.opts[:database].to_s
+        forkable = workers > 1 && Query::ForkMap.available? && !file.empty? && File.file?(file)
+        shares = forkable ? shares(terms, workers) : [terms.map(&:first)]
+        return count_share(catalog, fulltext_path, shares.first) unless forkable
+
+        pending = Query::ForkMap.start(shares) do |share|
+          count_share(Store.connect(file, readonly: true), fulltext_path, share).to_a
+        end
+        pending.finish.each_with_object({}) { |share, counted| share.each { |term, value| counted[term] = value } }
+      end
+
+      # Largest first onto the lightest share.
+      def shares(terms, workers)
+        loads = Array.new(workers, 0)
+        shares = Array.new(workers) { [] }
+        terms.each do |term, weight|
+          lightest = loads.each_with_index.min.last
+          shares[lightest] << term
+          loads[lightest] += weight
+        end
+        shares.reject(&:empty?)
+      end
+
+      # One share's { term => [passages, rows] } on +catalog+.
+      def count_share(catalog, fulltext_path, terms)
+        catalog.synchronize do
+          with_fulltext(catalog, fulltext_path) do
+            catalog.run("CREATE VIRTUAL TABLE IF NOT EXISTS temp.#{VOCAB_TABLE} " \
+                        "USING fts5vocab(#{FULLTEXT_ALIAS}, #{Indexer::TABLE}, instance)")
+            with_dates(catalog) { terms.to_h { |term| [term, count_term(catalog, term)] } }
+          end
+        end
+      end
+
+      # The dated documents (their language, licence class and whether
+      # their dates span centuries) and their (document, century) pairs,
+      # as Query::Century buckets them.
+      def with_dates(catalog)
+        drop_dates(catalog)
+        catalog.create_table(DOCS_TABLE, temp: true) do
+          Integer :document_id, primary_key: true
+          String :language
+          String :license_class
+          Integer :spanning, null: false
+        end
+        catalog.create_table(CENTURIES_TABLE, temp: true) do
+          Integer :document_id, null: false
+          Integer :century, null: false
+          primary_key %i[document_id century]
+        end
+        axes = Sequel[:document_axes]
+        year = Sequel.function(:coalesce, axes[:not_before], axes[:not_after])
+        dated = CenturyWords.dated_dataset(catalog).exclude(year => nil).exclude(year => 0)
+        catalog[CENTURIES_TABLE].import(%i[document_id century],
+                                        dated.select(axes[:document_id], CenturyWords.century_expr(year)).distinct)
+        spans = Sequel.case([[Sequel.&(Sequel.~(axes[:not_before] => nil), Sequel.~(axes[:not_after] => nil),
+                                       Sequel.~(CenturyWords.century_expr(axes[:not_before]) =>
+                                                CenturyWords.century_expr(axes[:not_after]))), 1]], 0)
+        catalog[DOCS_TABLE].import(
+          %i[document_id language license_class spanning],
+          dated.group(axes[:document_id])
+               .select(axes[:document_id], Sequel.function(:max, Sequel[:documents][:language]),
+                       Sequel.function(:max, CenturyWords.license_expr), Sequel.function(:max, spans))
+        )
+        yield
+      ensure
+        drop_dates(catalog)
+      end
+
+      def drop_dates(catalog)
+        [HITS_TABLE, CENTURIES_TABLE, DOCS_TABLE].each { |table| catalog.drop_table?(Sequel[:temp][table]) }
+      end
+
+      # [passages in dated documents, rows] for one term: per dated
+      # document its tokens (all passages, and those in the document's own
+      # language), then per scope the century rows and the totals row.
+      def count_term(catalog, term)
+        catalog.drop_table?(Sequel[:temp][HITS_TABLE])
+        catalog.create_table(HITS_TABLE, temp: true) do
+          Integer :document_id, primary_key: true
+          Integer :passages, null: false
+          Integer :words, null: false
+          Integer :same_words, null: false
+        end
+        catalog[HITS_TABLE].import(%i[document_id passages words same_words], per_document(catalog, term))
+        rows = [0, 1].flat_map { |scope| scope_rows(catalog, term, scope) }
+        [catalog[HITS_TABLE].sum(:passages).to_i, rows]
+      end
+
+      def per_document(catalog, term)
+        m = Sequel[:m]
+        p = Sequel[:p]
+        k = Sequel[:k]
+        l = Sequel[:l]
+        per_passage = catalog[Sequel[:temp][VOCAB_TABLE]].where(term: term)
+                                                         .group(:doc).select(:doc, Sequel.function(:count).*.as(:n))
+        same = Sequel.case([[Sequel.~(l[:id] => nil), m[:n]]], 0)
+        catalog.from(Sequel.as(per_passage, :m))
+               .join(Sequel.lit("passages AS p INDEXED BY #{DOCUMENT_INDEX}"), p[:id] => m[:doc])
+               .join(Sequel.as(Sequel[:temp][DOCS_TABLE], :k), k[:document_id] => p[:document_id])
+               .left_join(Sequel.lit("passages AS l INDEXED BY #{LANGUAGE_INDEX}"),
+                          l[:language] => k[:language], l[:id] => m[:doc])
+               .group(p[:document_id])
+               .select(p[:document_id], Sequel.function(:count).*, Sequel.function(:sum, m[:n]),
+                       Sequel.function(:sum, same))
+      end
+
+      # [same_language, document_language, license_class, century,
+      # documents, words, spanning] rows of one scope.
+      def scope_rows(catalog, _term, scope)
+        h = Sequel[:h]
+        k = Sequel[:k]
+        c = Sequel[:c]
+        words = scope.zero? ? h[:words] : h[:same_words]
+        hits = catalog.from(Sequel.as(Sequel[:temp][HITS_TABLE], :h))
+                      .join(Sequel.as(Sequel[:temp][DOCS_TABLE], :k), k[:document_id] => h[:document_id])
+        hits = hits.where(Sequel.expr(h[:same_words]) >= 1) unless scope.zero?
+        centuries = hits.join(Sequel.as(Sequel[:temp][CENTURIES_TABLE], :c), c[:document_id] => h[:document_id])
+                        .group(k[:language], k[:license_class], c[:century])
+                        .select_map([k[:language], k[:license_class], c[:century],
+                                     Sequel.function(:count).*.as(:documents), Sequel.function(:sum, words).as(:words)])
+        totals = hits.group(k[:language], k[:license_class])
+                     .select_map([k[:language], k[:license_class], Sequel.function(:count).*.as(:documents),
+                                  Sequel.function(:sum, k[:spanning]).as(:spanning)])
+        centuries.map do |language, license, century, documents, n|
+          [scope, language, license, century, documents, n, 0]
+        end +
+          totals.map do |language, license, documents, spanning|
+            [scope, language, license, nil, documents, 0, spanning]
+          end
+      end
+
+      def write!(catalog, counted, states)
+        columns = %i[term same_language document_language license_class century documents words spanning]
+        catalog.transaction do
+          counted.each do |term, (passages, rows)|
+            catalog[TERMS_TABLE].insert(term: term, passages: passages)
+            catalog[TABLE].import(columns, rows.map { |row| [term, *row] })
+          end
+          states.each do |source_id, (refreshed, members, digest)|
+            catalog[SOURCES_TABLE].insert(source_id: source_id, refreshed_at: refreshed, members: members,
+                                          century_words: digest)
+          end
+        end
+      end
+
+      def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+
+      private_class_method :clear!, :buildable?, :with_fulltext, :sample_terms, :count_terms, :shares,
+                           :count_share, :with_dates, :drop_dates, :count_term, :per_document, :scope_rows,
+                           :write!, :clock, :century_words_digests, :source_states
+    end
+  end
+end

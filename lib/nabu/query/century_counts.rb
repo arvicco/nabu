@@ -31,11 +31,13 @@ module Nabu
     # conditions checked first (#document_words is nil otherwise and the
     # caller reads the passages):
     #
-    # - the index is current for every source (source_aggregates: no
-    #   source flagged behind or unknown, and no source with documents
-    #   but no record). A current slice holds the live passages of live
-    #   documents only, so the withdrawn flag the passage rows carry is
-    #   already applied;
+    # - the catalog records each source's index state (source_aggregates).
+    #   A current slice holds the live passages of live documents only, so
+    #   the withdrawn flag the passage rows carry is already applied; a
+    #   source flagged behind or unknown (or holding documents with no
+    #   record) may still index a passage withdrawn since, so ITS matching
+    #   passages are checked on their own rows — read for that source
+    #   alone, the rest of the library counted as above;
     # - every query word is a token the index stores as typed (asked of
     #   the index's own tokenizer, Store::Fts5Tokens), so the index's
     #   token equality and its MATCH name the same passages;
@@ -93,6 +95,15 @@ module Nabu
       # do not hold. +terms+ are folded words, a trailing * a prefix. A
       # block, when given, is called once in every case — while forked
       # workers count, so the caller's own reads overlap theirs.
+      # Whether every one of +terms+ is a token the index stores as typed
+      # and none can name the index's language or source tokens — so its
+      # per-token record and its MATCH name the same passages.
+      def same_tokens?(terms)
+        return false if terms.empty? || terms.any? { |term| term.start_with?(SENTINEL_START) }
+
+        stored_as_typed?(terms)
+      end
+
       def document_words(terms, lang:, &meanwhile)
         meanwhile ||= -> {}
         unless countable?(terms)
@@ -114,9 +125,9 @@ module Nabu
         return false if terms.empty? || fulltext_file.nil?
         return false unless Store::Indexer.fts_contentless?(@fulltext)
         return false unless indexes?
-        return false if terms.any? { |term| term.start_with?(SENTINEL_START) }
+        return false unless same_tokens?(terms)
 
-        stored_as_typed?(terms) && index_current?
+        !behind.nil?
       end
 
       def indexes?
@@ -138,16 +149,19 @@ module Nabu
         end
       end
 
-      # Every source's index slice is recorded current; a source with
-      # documents but no record is unknown.
-      def index_current?
-        return false unless Store::SourceAggregates.available?(@catalog)
+      # The sources whose index slice is not recorded current (flagged
+      # behind or unknown, or holding documents with no record) — their
+      # matching passages are checked live on their own rows; nil when the
+      # catalog keeps no record at all (nothing is counted here).
+      def behind
+        return @behind if defined?(@behind)
 
-        table = @catalog[Store::SourceAggregates::TABLE]
-        return false if table.exclude(fts_behind: false).or(fts_behind: nil).any?
-
-        unrecorded = @catalog[:sources].exclude(id: table.select(:source_id)).select(:id)
-        @catalog[:documents].where(source_id: unrecorded).empty?
+        @behind = if Store::SourceAggregates.available?(@catalog)
+                    table = @catalog[Store::SourceAggregates::TABLE]
+                    flagged = table.exclude(fts_behind: false).or(fts_behind: nil).select_map(:source_id)
+                    unrecorded = @catalog[:sources].exclude(id: table.select(:source_id)).select(:id)
+                    flagged + @catalog[:documents].where(source_id: unrecorded).distinct.select_map(:source_id)
+                  end
       end
 
       def fulltext_file = file_of(@fulltext)
@@ -214,9 +228,10 @@ module Nabu
       def forked(terms, lang, ranges, meanwhile)
         catalog_path = catalog_file
         fulltext_path = fulltext_file
+        sources_behind = behind
         pending = ForkMap.start(ranges) do |range|
           catalog = Store.connect(catalog_path, readonly: true)
-          self.class.count_on(catalog, fulltext_path, terms, lang, range).to_a
+          self.class.count_on(catalog, fulltext_path, terms, lang, range, behind: sources_behind).to_a
         end
         begin
           meanwhile.call
@@ -230,19 +245,19 @@ module Nabu
       end
 
       def count_range(catalog, terms, lang, range)
-        self.class.count_on(catalog, fulltext_file, terms, lang, range)
+        self.class.count_on(catalog, fulltext_file, terms, lang, range, behind: behind)
       end
 
       class << self
         # One range's { document_id => words } on +catalog+, the fulltext
         # file attached for the one statement.
-        def count_on(catalog, fulltext_path, terms, lang, range)
+        def count_on(catalog, fulltext_path, terms, lang, range, behind: [])
           catalog.synchronize do
             catalog.run(Sequel.lit("ATTACH DATABASE ? AS #{FULLTEXT_ALIAS}", fulltext_path.to_s))
             begin
               catalog.run("CREATE VIRTUAL TABLE IF NOT EXISTS temp.#{VOCAB_TABLE} " \
                           "USING fts5vocab(#{FULLTEXT_ALIAS}, #{Store::Indexer::TABLE}, instance)")
-              words_dataset(catalog, terms, lang, range).to_hash(:document_id, :words)
+              words_dataset(catalog, terms, lang, range, behind).to_hash(:document_id, :words)
             ensure
               catalog.run("DROP TABLE IF EXISTS temp.#{VOCAB_TABLE}")
               catalog.run("DETACH DATABASE #{FULLTEXT_ALIAS}")
@@ -264,7 +279,7 @@ module Nabu
         # Per passage its matching tokens; each passage's document read
         # off the passage → document index, its language off the language
         # index — no passage row.
-        def words_dataset(catalog, terms, lang, range)
+        def words_dataset(catalog, terms, lang, range, behind)
           per_passage = per_passage(catalog, terms, range)
           passages = Sequel[:p]
           ds = catalog.from(Sequel.as(per_passage, :m))
@@ -274,8 +289,20 @@ module Nabu
             ds = ds.join(Sequel.lit("passages AS l INDEXED BY #{LANGUAGE_INDEX}"),
                          Sequel[:l][:language] => lang, Sequel[:l][:id] => Sequel[:m][:doc])
           end
+          ds = live_where_behind(catalog, ds, behind) unless behind.empty?
           ds.group(passages[:document_id])
             .select(passages[:document_id].as(:document_id), Sequel.function(:sum, Sequel[:m][:n]).as(:words))
+        end
+
+        # A source whose index slice is not current may still index a
+        # passage withdrawn since: its passages count only when their own
+        # row is live (read for those passages alone; every other source's
+        # slice holds live passages only).
+        def live_where_behind(catalog, dataset, behind)
+          live = catalog.from(Sequel.as(:passages, :r))
+                        .where(Sequel[:r][:id] => Sequel[:m][:doc], Sequel[:r][:withdrawn] => false).exists
+          dataset.join(Sequel.as(:documents, :d), Sequel[:d][:id] => Sequel[:p][:document_id])
+                 .where(Sequel.|(Sequel.~(Sequel[:d][:source_id] => behind), live))
         end
 
         def per_passage(catalog, terms, range)

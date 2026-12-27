@@ -1807,6 +1807,7 @@ namespace :builders do
     puts "  #{Nabu::Store::WorkRegistry.report_line(summary.works)}"
     puts "  #{Nabu::Query::FormTables.summary_line(summary.form_tables)}"
     puts "  #{Nabu::Store::CenturyWords.report_line(summary.century_words)}"
+    puts "  #{Nabu::Store::CenturyTermWords.report_line(summary.century_terms)}"
   ensure
     catalog&.disconnect
     ledger&.disconnect
@@ -1833,6 +1834,32 @@ namespace :builders do
                                               scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "century words",
                                               seconds: summary.seconds, rows: summary.rows)
     puts Nabu::Store::CenturyWords.report_line(summary)
+  ensure
+    catalog&.disconnect
+    ledger&.disconnect
+  end
+
+  # The most frequent terms' diachrony counted ahead alone
+  # (Store::CenturyTermWords): what `vocab --by-century` reads for a very
+  # frequent word. Applies pending migrations first (074 creates the
+  # tables). Run after century words (its stamp names them). Timed into
+  # the ledger like a builder stage.
+  desc "Count ahead the century-by-century words of the most frequent index terms (vocab --by-century)"
+  task :century_terms do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    Nabu::Store.migrate!(catalog)
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                                  scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "century terms")
+    puts "  the last build took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
+    summary = Nabu::Store::CenturyTermWords.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "century terms",
+                                              seconds: summary.seconds, rows: summary.rows)
+    puts Nabu::Store::CenturyTermWords.report_line(summary)
   ensure
     catalog&.disconnect
     ledger&.disconnect

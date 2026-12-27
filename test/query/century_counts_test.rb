@@ -67,8 +67,20 @@ module Query
       Nabu::Store::SourceAggregates.index_rebuilt!(@catalog)
     end
 
-    def behind!
-      Nabu::Store::SourceAggregates.mark_behind!(@catalog, @source.id)
+    def behind!(catalog = @catalog)
+      Nabu::Store::SourceAggregates.mark_behind!(catalog, @source.id)
+    end
+
+    # No record of any source's index state: nothing is counted, every
+    # answer is read passage by passage (the reference).
+    def unrecorded!(catalog = @catalog)
+      catalog.drop_table(:source_aggregates)
+    end
+
+    # A passage withdrawn after the index was built: the index still
+    # holds it until the source's next refresh.
+    def withdraw_after_indexing!(catalog = @catalog)
+      catalog[:passages].where(urn: "urn:d:1").update(withdrawn: true)
     end
 
     def counts(catalog: @catalog, **)
@@ -90,7 +102,7 @@ module Query
       corpus
       index!
       counted = QUERIES.map { |query, lang| run_century(query: query, lang: lang) }
-      behind!
+      unrecorded!
       read = QUERIES.map { |query, lang| run_century(query: query, lang: lang) }
       assert_equal read, counted
       kai = counted.first
@@ -99,20 +111,33 @@ module Query
                    kai.buckets.map { |bucket| [bucket.label, bucket.documents, bucket.words] })
     end
 
-    def test_it_counts_only_while_the_index_is_current_for_every_source
+    # A source behind its index may still index a passage withdrawn
+    # since: its passages are checked on their own rows, and the answer
+    # is still the passage-by-passage one.
+    def test_a_behind_source_is_counted_with_its_passages_checked_live
       corpus
       index!
-      refute_nil counts.document_words(["και"], lang: "grc")
+      withdraw_after_indexing!
       behind!
-      assert_nil counts.document_words(["και"], lang: "grc")
+      refute_nil counts.document_words(["και"], lang: "grc")
+      counted = QUERIES.map { |query, lang| run_century(query: query, lang: lang) }
+      unrecorded!
+      read = QUERIES.map { |query, lang| run_century(query: query, lang: lang) }
+      assert_equal read, counted
+      assert_equal([["2nd c. BCE", 1, 3], ["1st c. CE", 1, 1], ["6th c. CE", 1, 1]],
+                   counted.first.buckets.map { |bucket| [bucket.label, bucket.documents, bucket.words] })
     end
 
-    # A source with documents but no recorded index state is unknown, so
-    # the passages are read.
-    def test_a_source_without_a_recorded_index_state_is_read
+    # A source holding documents with no recorded state is treated as
+    # behind; with no record at all, nothing is counted.
+    def test_an_unrecorded_source_is_checked_live_and_no_record_counts_nothing
       corpus
       index!
+      withdraw_after_indexing!
       @catalog[:source_aggregates].delete
+      assert_equal 0, counts.document_words(["και"], lang: "grc")
+                            .fetch(@catalog[:documents].where(urn: "urn:d").get(:id), 0)
+      unrecorded!
       assert_nil counts.document_words(["και"], lang: "grc")
     end
 
@@ -164,9 +189,13 @@ module Query
       century = Nabu::Query::Century.new(catalog: @file_catalog, fulltext: @fulltext,
                                          counting: { workers: 3, fork_floor: 0 })
       counted = QUERIES.map { |query, lang| century.run(query: query, lang: lang) }
-      Nabu::Store::SourceAggregates.mark_behind!(@file_catalog, @source.id)
+      withdraw_after_indexing!(@file_catalog)
+      behind!(@file_catalog)
+      counted_behind = QUERIES.map { |query, lang| century.run(query: query, lang: lang) }
+      unrecorded!(@file_catalog)
       read = QUERIES.map { |query, lang| century.run(query: query, lang: lang) }
-      assert_equal read, counted
+      assert_equal read, counted_behind
+      refute_equal counted, counted_behind, "the withdrawn passage left the answer"
     end
 
     # A failure while the workers count stops and reaps them.

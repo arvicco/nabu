@@ -267,7 +267,8 @@ class RebuildTest < Minitest::Test
                   "hiero postings",
                   "sign concordances", "lect journal",
                   "lect facets", "dictionary stats", "derge titles", "aes titles", "works", "artifact scripts",
-                  "source stats", "fulltext index", "lemma rollups", "century words", "passage strata", "links",
+                  "source stats", "fulltext index", "lemma rollups", "century words", "passage strata", "century terms",
+                  "links",
                   "analyze",
                   "lects wal checkpoint"],
                  stages.grep_v(/\Afulltext index — /)

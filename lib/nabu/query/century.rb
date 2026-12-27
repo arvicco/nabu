@@ -3,6 +3,7 @@
 require_relative "../timeline"
 require_relative "../normalize"
 require_relative "../store/century_words"
+require_relative "../store/century_term_words"
 require_relative "date_basis"
 require_relative "catalog_join"
 require_relative "century_counts"
@@ -112,6 +113,11 @@ module Nabu
 
         terms = word_terms(term)
         rate = rate_status(terms, place: place)
+        if rate == :given && from.nil? && to.nil?
+          ahead = counted_ahead(term, terms, lang: lang, license: license)
+          return ahead if ahead
+        end
+
         rows = nil
         counted = (counts.document_words(terms, lang: lang) { rows = dated.call } if rate == :given)
         rows ||= dated.call
@@ -129,6 +135,25 @@ module Nabu
       end
 
       private
+
+      # The answer read from the terms counted ahead
+      # (Store::CenturyTermWords) — one word, no date window or place, the
+      # table current for every source and the word a token the index
+      # stores as typed; nil otherwise (the word is counted now).
+      def counted_ahead(query, terms, lang:, license:)
+        return nil unless terms.one? && !terms.first.end_with?("*")
+        return nil unless Store::CenturyTermWords.listed(@catalog, terms.first)
+        return nil unless counts.same_tokens?(terms) && Store::CenturyTermWords.current?(@catalog)
+
+        buckets, (total, spanning) = Store::CenturyTermWords.read(@catalog, terms.first, lang: lang, license: license)
+        whole = denominators(lang: lang, license: license)
+        ordered = buckets.sort.map do |index, (documents, words)|
+          Bucket.new(index: index, label: Nabu::Timeline.century_label(index), documents: documents.to_i,
+                     words: words.to_i, denominator: whole[index]&.to_i)
+        end
+        Result.new(buckets: ordered, total_documents: total, multi_century: spanning, query: query,
+                   rate: :given, terms: terms)
+      end
 
       # The counted path (Query::CenturyCounts): per-document words in
       # grouped SQL, or nil when it cannot give the same answer and the

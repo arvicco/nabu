@@ -410,6 +410,12 @@ module Nabu
         # when the timeline's dates or the passage high-water mark moved).
         progress&.stage("passage strata")
         ledgered_stage(ledger, "passage_strata") { Store::PassageStrata.refresh!(catalog: db) }
+        # The frequent terms' diachrony counted ahead reads both too, and
+        # is stamped with the century words just derived.
+        progress&.stage("century terms")
+        ledgered_stage(ledger, "century_terms") do
+          Store::CenturyTermWords.rebuild!(catalog: db, fulltext_path: fulltext_path)
+        end
       end
       # The links stage rides AFTER the index has settled (heal + stage
       # reconciliation), exactly as in the full rebuild: parallels mines

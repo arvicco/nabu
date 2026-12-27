@@ -16,7 +16,7 @@ module Nabu
                             :entry_facets, :lect_rows,
                             :dictionary_stats, :derge_titles,
                             :aes_titles,
-                            :lemma_rollups, :works, :form_tables, :century_words)
+                            :lemma_rollups, :works, :form_tables, :century_words, :century_terms)
 
       # The builders in run order — each one's wall time is a stage_timings
       # row (kind KIND, scope SCOPE), with the whole pass as TOTAL.
@@ -40,6 +40,7 @@ module Nabu
         "works",
         "lemma rollups",
         "century words",
+        "century terms",
         "form tables"
       ].freeze
       KIND = "builders"
@@ -165,6 +166,11 @@ module Nabu
         # off the same live index and the timeline just re-projected.
         timer.stage("century words")
         century_words = Store::CenturyWords.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
+        # The most frequent terms' diachrony counted ahead
+        # (Store::CenturyTermWords), stamped with the century words just
+        # derived and each source's index state.
+        timer.stage("century terms")
+        century_terms = Store::CenturyTermWords.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
         # The precompiled form tables behind define's Sanskrit and Latin
         # fallbacks (Query::FormTables): f(canonical) only, self-stamped —
         # rebuilt when a canonical file or the shaping code moved, kept
@@ -178,7 +184,7 @@ module Nabu
                     dictionary_stats: dictionary_stats, derge_titles: derge_titles,
                     aes_titles: aes_titles,
                     lemma_rollups: lemma_rollups, works: works, form_tables: form_tables,
-                    century_words: century_words)
+                    century_words: century_words, century_terms: century_terms)
       end
     end
   end

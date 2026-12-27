@@ -137,6 +137,7 @@ module Nabu
       store/entry_facet_builder.rb arabic_roots.rb store/entity_index.rb store/loan_index.rb
       kinds.rb store/kind_builder.rb store/sign_concordances.rb store/same_sentence_links.rb
       store/sentence_identity.rb store/work_registry.rb store/century_words.rb store/passage_strata.rb
+      store/century_term_words.rb
       store/sentence_identity.rb phi_concordance.rb gregory_aland_dates.rb work_dates.rb
     ].freeze
 

@@ -2886,7 +2886,16 @@ slice holds live passages only) and the word is a token the index stores as
 typed; otherwise the matching passages are read as before. For a very
 frequent word the passage-id range is cut into shares counted in forked
 workers (`Query::ForkMap`); καί over Greek fell from about 20 s to 2.5 s,
-the answer unchanged. `nabu_search` gains the same `from`/`to`/`century`/`place` args.
+the answer unchanged. A source whose slice is behind is still counted
+this way, its own matching passages checked live on their rows. The most
+frequent terms (about two million indexed passages and up, found in a fixed
+sample of the index) are counted ahead by a builder
+(`Store::CenturyTermWords`, migration 074: per term, scope, document
+language, licence class and century, the documents and words, with each
+scope's totals) and read in milliseconds while every source's index state and
+century words match the build's stamp; a word not counted ahead, a date
+window, a place or a library changed since is counted at question time.
+`nabu_search` gains the same `from`/`to`/`century`/`place` args.
 Since 2026-12-23 they compose with `--lemma` and `--near` too (the dated
 literary corpus is lemmatized — GLAUx, Diorisis and the rest carry dated
 documents). A lemma under a document filter is read document-first

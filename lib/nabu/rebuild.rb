@@ -425,6 +425,12 @@ module Nabu
       profile.measure(scope: RebuildProfile::CORPUS, stage: :passage_strata) do
         Store::PassageStrata.rebuild!(catalog: db)
       end
+      # The frequent terms' diachrony counted ahead (Store::CenturyTermWords),
+      # stamped with the century words just derived.
+      progress&.stage("century terms")
+      profile.measure(scope: RebuildProfile::CORPUS, stage: :century_terms) do
+        Store::CenturyTermWords.rebuild!(catalog: db, fulltext_path: fulltext_path)
+      end
       # P70-3b (the derivability contract): the links instrument is DERIVED —
       # every slug-scoped reference producer (the sync-time lane replayed
       # over the re-minted catalog) re-runs, and every CHEAP batch scope
