@@ -138,6 +138,63 @@ module Store
       refute Nabu::Store::CenturyTermWords.current?(@catalog)
     end
 
+    # A source loaded after the build that holds no document of the
+    # language asked cannot change that answer: the table still answers
+    # (a tampered row shows), and the answer is the question-time one.
+    # Without a language it could, so the word is counted when asked.
+    def test_a_stale_source_without_the_language_leaves_the_table_answering
+      corpus
+      index!
+      build!
+      akkadian = Nabu::Store::Source.create(slug: "r", name: "R", adapter_class: "T", license_class: "open")
+      seed("urn:akk", ["šarru καὶ"], -700, -650, language: "akk", source: akkadian)
+      Nabu::Store::SourceAggregates.mark_behind!(@catalog, akkadian.id)
+      Nabu::Store::CenturyWords.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path)
+      refute Nabu::Store::CenturyTermWords.current?(@catalog)
+      assert Nabu::Store::CenturyTermWords.answers?(@catalog, lang: "grc")
+      refute Nabu::Store::CenturyTermWords.answers?(@catalog, lang: "akk")
+      refute Nabu::Store::CenturyTermWords.answers?(@catalog, lang: nil)
+      ahead = answers
+      assert_equal asked, ahead
+
+      @fulltext.disconnect
+      index!
+      build!
+      @catalog[:passages].where(urn: "urn:akk:1").update(withdrawn: true)
+      Nabu::Store::SourceAggregates.mark_behind!(@catalog, akkadian.id)
+      @catalog[Nabu::Store::CenturyTermWords::TABLE].where(term: "και", same_language: 1, century: -2)
+                                                    .update(words: 99)
+      assert_equal 99, answers.first.buckets.first.words, "the table answers the Greek question"
+    end
+
+    # A stale source that holds documents of the language asked can change
+    # the answer: the word is counted when asked, with the same answer.
+    def test_a_stale_source_with_the_language_is_counted_when_asked
+      corpus
+      index!
+      build!
+      @catalog[:passages].where(urn: "urn:e:2").update(withdrawn: true)
+      Nabu::Store::SourceAggregates.mark_behind!(@catalog, @other.id)
+      refute Nabu::Store::CenturyTermWords.answers?(@catalog, lang: "grc")
+      stale = answers
+      assert_equal asked, stale
+      assert_equal 2, stale.first.buckets[1].words, "the withdrawn passage's words are gone"
+    end
+
+    # A stamp written before the stamps named their languages names none:
+    # any stale source then sends the word to the question-time count.
+    def test_a_stamp_without_languages_answers_only_while_current
+      corpus
+      index!
+      build!
+      table = @catalog[Nabu::Store::CenturyTermWords::SOURCES_TABLE]
+      table.all.each do |row|
+        table.where(source_id: row[:source_id]).update(century_words: row[:century_words].split("|").first)
+      end
+      Nabu::Store::SourceAggregates.mark_behind!(@catalog, @other.id)
+      refute Nabu::Store::CenturyTermWords.answers?(@catalog, lang: "lat")
+    end
+
     def test_a_build_with_a_source_behind_counts_nothing
       corpus
       index!

@@ -138,12 +138,14 @@ module Nabu
 
       # The answer read from the terms counted ahead
       # (Store::CenturyTermWords) — one word, no date window or place, the
-      # table current for every source and the word a token the index
-      # stores as typed; nil otherwise (the word is counted now).
+      # word a token the index stores as typed, and every source moved
+      # since the build unable to change the answer
+      # (Store::CenturyTermWords.answers?); nil otherwise (the word is
+      # counted now).
       def counted_ahead(query, terms, lang:, license:)
         return nil unless terms.one? && !terms.first.end_with?("*")
         return nil unless Store::CenturyTermWords.listed(@catalog, terms.first)
-        return nil unless counts.same_tokens?(terms) && Store::CenturyTermWords.current?(@catalog)
+        return nil unless counts.same_tokens?(terms) && Store::CenturyTermWords.answers?(@catalog, lang: lang)
 
         buckets, (total, spanning) = Store::CenturyTermWords.read(@catalog, terms.first, lang: lang, license: license)
         whole = denominators(lang: lang, license: license)

@@ -84,6 +84,9 @@ module Nabu
       # const: forked counting processes — a speed choice for the build, never a corpus claim
       WORKERS = 8
 
+      # Between a stamp's century-words digest and its document languages.
+      STAMP_SEPARATOR = "|"
+
       Summary = Data.define(:terms, :rows, :seconds)
 
       module_function
@@ -102,15 +105,54 @@ module Nabu
 
       # Every source's state is the one stamped at the build (class note).
       def current?(catalog)
-        return false unless available?(catalog) && SourceAggregates.available?(catalog)
+        stale = stale_sources(catalog)
+        !stale.nil? && stale.empty?
+      end
+
+      # Whether the table answers a question about +lang+: every source is
+      # as stamped, or — with a language asked — every source whose state
+      # moved held no dated document of that language at the build (its
+      # stamp lists them) and holds no document of it now (one indexed
+      # lookup), so it added nothing to the rows read and adds nothing to
+      # the answer.
+      def answers?(catalog, lang:)
+        stale = stale_sources(catalog)
+        return false if stale.nil?
+        return true if stale.empty?
+        return false unless lang
+
+        stale.all? do |source_id, languages|
+          languages && !languages.include?(lang) &&
+            catalog[:documents].where(source_id: source_id, language: lang).empty?
+        end
+      end
+
+      # { source_id => the dated document languages its stamp names (nil
+      # when the stamp names none: an older stamp) } for every source whose
+      # state is not the stamped one — a source new since the build maps
+      # to [] (it counted nothing); nil when nothing is built.
+      def stale_sources(catalog)
+        return nil unless available?(catalog) && SourceAggregates.available?(catalog)
 
         stamps = catalog[SOURCES_TABLE].to_hash(:source_id, %i[refreshed_at members century_words])
-        return false if stamps.empty?
+        return nil if stamps.empty?
 
         now = source_states(catalog)
-        return false unless now.keys.sort == stamps.keys.sort
+        (now.keys | stamps.keys).each_with_object({}) do |id, stale|
+          stamp = stamps[id]
+          next if stamp && now[id] == stamp
 
-        now.all? { |id, state| state == stamps.fetch(id) }
+          stale[id] = stamp ? stamp_languages(stamp.last) : []
+        end
+      end
+
+      # The languages a stamp's century words name ("digest|grc,lat"), nil
+      # for a stamp without them.
+      def stamp_languages(stamp)
+        digest, languages = stamp.to_s.split(STAMP_SEPARATOR, 2)
+        return nil if languages.nil? || digest.to_s.empty?
+
+        languages.split(",", -1)
       end
 
       # { source_id => [refreshed_at, members, century words digest] } for
@@ -129,12 +171,20 @@ module Nabu
         end
       end
 
+      # { source_id => "digest|languages" }: a digest of the source's
+      # century words and the document languages they name (its dated
+      # documents' languages, sorted; an unset language is "").
       def century_words_digests(catalog)
         return {} unless catalog.table_exists?(CenturyWords::TABLE)
 
+        language = CenturyWords::COLUMNS.index(:document_language)
+        source = CenturyWords::COLUMNS.index(:source_id)
         catalog[CenturyWords::TABLE].order(*CenturyWords::COLUMNS).select_map(CenturyWords::COLUMNS)
-                                    .group_by { |row| row[CenturyWords::COLUMNS.index(:source_id)] }
-                                    .transform_values { |rows| Digest::SHA256.hexdigest(rows.inspect) }
+                                    .group_by { |row| row[source] }
+                                    .transform_values do |rows|
+                                      languages = rows.map { |row| row[language].to_s }.uniq.sort.join(",")
+                                      "#{Digest::SHA256.hexdigest(rows.inspect)}#{STAMP_SEPARATOR}#{languages}"
+                                    end
       end
 
       # The counted rows for +term+ — { century => [documents, words] }
@@ -384,7 +434,7 @@ module Nabu
 
       private_class_method :clear!, :buildable?, :with_fulltext, :sample_terms, :count_terms, :shares,
                            :count_share, :with_dates, :drop_dates, :count_term, :per_document, :scope_rows,
-                           :write!, :clock, :century_words_digests, :source_states
+                           :write!, :clock, :century_words_digests, :source_states, :stamp_languages
     end
   end
 end

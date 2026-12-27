@@ -301,8 +301,10 @@ module Nabu
         def live_where_behind(catalog, dataset, behind)
           live = catalog.from(Sequel.as(:passages, :r))
                         .where(Sequel[:r][:id] => Sequel[:m][:doc], Sequel[:r][:withdrawn] => false).exists
-          dataset.join(Sequel.as(:documents, :d), Sequel[:d][:id] => Sequel[:p][:document_id])
-                 .where(Sequel.|(Sequel.~(Sequel[:d][:source_id] => behind), live))
+          behind_documents = catalog[:documents].where(source_id: behind).select(:id)
+          # A CASE, so the row is read only for those passages (an OR lets
+          # the engine read it for every passage).
+          dataset.where(Sequel.case([[{ Sequel[:p][:document_id] => behind_documents }, live]], true))
         end
 
         def per_passage(catalog, terms, range)
