@@ -88,15 +88,18 @@ module Nabu
         return 0 if source_id.nil?
 
         doc_ids = catalog[:documents].where(source_id: source_id).select(:id)
-        catalog[:document_facets].where(document_id: doc_ids).exclude(facet: FOREIGN_FACETS).delete
-        rows = RowBuffer.into(catalog[:document_facets]) do |buffer|
-          each_faceted_document(catalog[:documents].where(source_id: source_id, withdrawn: false), page) do |id, facets|
-            insert_facets(buffer, id, facets)
+        # The drop and the re-projection in one transaction in the write
+        # window (BuilderWrite); one source's slice may honestly be empty.
+        BuilderWrite.write!(catalog, builder: "facets") do
+          catalog[:document_facets].where(document_id: doc_ids).exclude(facet: FOREIGN_FACETS).delete
+          live = catalog[:documents].where(source_id: source_id, withdrawn: false)
+          rows = RowBuffer.into(catalog[:document_facets], transaction: false) do |buffer|
+            each_faceted_document(live, page) { |id, facets| insert_facets(buffer, id, facets) }
           end
+          fields = facet_map&.fields_for(slug)
+          rows += project_metadata_fields(catalog, slug, fields, {}) if fields
+          rows
         end
-        fields = facet_map&.fields_for(slug)
-        rows += project_metadata_fields(catalog, slug, fields, {}) if fields
-        rows
       end
 
       # Each live document carrying a non-empty "facets" hash, streamed in

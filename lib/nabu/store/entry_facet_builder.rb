@@ -90,7 +90,9 @@ module Nabu
         source_id = catalog[:sources].where(slug: slug).get(:id)
         return 0 if source_id.nil?
 
-        catalog.transaction do
+        # In the write window (BuilderWrite); one source's slice may
+        # honestly be empty.
+        BuilderWrite.write!(catalog, builder: "entry facets") do
           drop_source(catalog, source_id)
           fields = facet_map&.entry_fields_for(slug)
           fields ? project_source(catalog, source_id, fields, page, schemes: facet_map.entry_keys_for(slug))[1] : 0

@@ -72,8 +72,13 @@ module Nabu
         def refresh_source!(catalog:, slug:)
           spec = REGISTRY[slug] or return 0
 
-          catalog[:document_axes].where(axis_source: spec[:axis_source]).delete
-          counts = build_source(catalog, slug, spec)
+          # The drop and the lane's rows in one transaction in the write
+          # window (BuilderWrite); a source with no dated passage honestly
+          # empties its lane.
+          counts = BuilderWrite.write!(catalog, builder: "passage dates") do
+            catalog[:document_axes].where(axis_source: spec[:axis_source]).delete
+            build_source(catalog, slug, spec)
+          end
           counts ? counts[:passages] : 0
         end
 
