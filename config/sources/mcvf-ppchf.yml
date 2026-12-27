@@ -29,3 +29,5 @@ mcvf-ppchf:
   # LICENSE.rst: CC BY-NC-SA 4.0 (read 2026-12-24) → nc. Living repository
   # (annotation corrections) → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 8.7% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -25,3 +25,5 @@ ppchy:   # P152, 02-sources row 318
   # LICENSE.rst: CC BY-NC-SA 4.0 (verified 2026-11-02) → nc. Living
   # repository (weekly annotation corrections) → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "edition: a parsed research corpus of historical Yiddish, not the prints themselves"

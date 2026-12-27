@@ -24,3 +24,5 @@ gu-wikisource:   # P120-3, 02-sources row 263
   # is the composition year → censused exclusion. Admitted: 207 docs /
   # 1,462 passages, all guj; Page: levels 1 (379) and 3 (55). Texts PD;
   # transcription layer CC BY-SA 4.0.
+  tier: core
+  tier_reason: "older work: Gujarati bhakti poetry of the 15th–18th centuries in later prints"

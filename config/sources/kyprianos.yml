@@ -32,3 +32,5 @@ kyprianos:   # 02-sources row 476
   # downloads; upstream publishes each update under a new dated filename,
   # so a new release is a re-pin → sync_policy manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -22,3 +22,5 @@ ig-cyprus:
   # distribution of this work must contain somewhere a link back to this
   # page." → CC BY 4.0 → attribution; the link-back target rides each
   # document's metadata "uri". Re-crawls are owner-fired (593 paced GETs).
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

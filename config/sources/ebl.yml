@@ -47,3 +47,5 @@ ebl:
   sync_policy: manual   # versioned DOI is frozen; the refresh is the paced batches lane (a crawl)
   index_policy: deferred   # the refresh rewrites a large slice (about half the held fragments were edited upstream): the index runs once, after the whole read
   lemma_tier: silver
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

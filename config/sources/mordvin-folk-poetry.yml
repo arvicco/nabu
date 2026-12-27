@@ -19,3 +19,5 @@ mordvin-folk-poetry:
   # file; every proofread song's header states license="NC" → nc. Axis
   # the Uralic desk.
   sync_policy: manual
+  tier: core
+  tier_reason: "record: collected Mordvin folk poetry"

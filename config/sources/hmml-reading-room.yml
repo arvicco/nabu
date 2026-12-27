@@ -17,3 +17,5 @@ hmml-reading-room:   # P154, 02-sources row 340
   # 2026-11-02): "The manuscript metadata in vHMML Reading Room is available
   # for reuse under ... (CC BY 4.0)" → attribution; images never taken.
   # Weekly regeneration = the drift channel → re-syncs are owner-fired.
+  tier: core
+  tier_reason: "record: a catalogue of Syriac and Ethiopic manuscripts"

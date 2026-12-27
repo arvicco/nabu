@@ -4,3 +4,5 @@ fornsvenska:
   axes: [germanic]
   wired: true    # P77 first sync owner-verified (155 docs), flipped 2026-08-18 (owner: "wire on all recent sources")
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 7.4% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

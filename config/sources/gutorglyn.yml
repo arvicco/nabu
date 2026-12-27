@@ -15,3 +15,5 @@ gutorglyn:
   # Date note (its fifteenth-century years, class composition). Language wlm.
   sync_policy: manual
   index_policy: inline   # inline because: the whole corpus (135 poems, some ten thousand lines) is one slice, far under the in-place row budget
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

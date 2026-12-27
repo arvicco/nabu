@@ -19,3 +19,5 @@ elizabeth-bible:   # P152, 02-sources row 317
   # declared per document (metadata rendering), never the print's
   # orthography. All 76 books incl. the 10 deuterocanonical (Synodal
   # versification). distribution_license "Public Domain" → open.
+  tier: core
+  tier_reason: "older work: the Church Slavonic Bible in its 1757 print"

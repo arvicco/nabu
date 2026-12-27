@@ -17,3 +17,5 @@ cv-sardinian:
   # accepts sentences only under CC0) → open. Living collection on the
   # main branch — drift rides the FileFetch state.
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

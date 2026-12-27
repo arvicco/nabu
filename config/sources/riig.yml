@@ -28,3 +28,5 @@ riig:
   # 1,599 entries over the held records (2026-12-26) — the edition's
   # commentary glosses, not a dictionary; entries only, no passage or
   # document added.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -19,3 +19,5 @@ socinian-letters:   # P160, 02-sources row 390
   # reference witness (else the first transcribed witness); the editors'
   # German commentary rides each block's "notes". Places/persons joined
   # through upstream's indices.csv register (GeoNames, GND).
+  tier: core
+  tier_reason: "record: letters"

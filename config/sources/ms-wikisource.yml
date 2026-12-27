@@ -20,3 +20,5 @@ ms-wikisource:   # P120-3, 02-sources row 264
   # page: Arab 62 (msa-Arab), Latn 1, Rencong+Latin 1 (msa). Dated 37/64
   # (header year= / Index Year=, "abad ke-N" → the century). Texts PD;
   # transcription layer CC BY-SA 4.0.
+  tier: core
+  tier_reason: "record: Jawi manuscripts"

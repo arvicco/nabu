@@ -23,3 +23,5 @@ paths-colophons:   # 02-sources row 479
   # skipped by rule: Coptic SCRIPTORIUM holds each, built from these files.
   # LICENCE, README.md verbatim: "All the documents are licensed CC BY-NC-SA
   # 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)." → nc.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

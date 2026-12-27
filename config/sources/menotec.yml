@@ -19,3 +19,5 @@ menotec:
   # `bin/nabu sync menotec`, eyeball urn:nabu:menotec:non-pamphilus-dep +
   # urn:nabu:menotec:non-edda-regius-dep + 5 random passages, then flip wired.
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

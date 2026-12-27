@@ -23,3 +23,5 @@ e-rara:   # 02-sources row 460
   # LICENSE: harvest by e-rara's grant for a non-commercial research library →
   # research_private; the per-title rights statement (PDM 1.0 on 195 of 196
   # sampled titles, CC BY-SA 4.0 on one) rides metadata rights.
+  tier: print
+  tier_reason: "early-modern print: Latin and Greek prints before 1800 from Swiss libraries, OCR of the books themselves"

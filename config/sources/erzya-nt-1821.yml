@@ -18,3 +18,5 @@ erzya-nt-1821:
   # Matthew carries the VRT's lemma/POS/morphology tokens. Axis the
   # Uralic desk, plus the biblical hat.
   sync_policy: manual
+  tier: core
+  tier_reason: "modern: the Erzya New Testament of 1821–1827"

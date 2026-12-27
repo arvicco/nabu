@@ -46,3 +46,5 @@ typikon-bible:   # P153, 02-sources row 330
   # is recorded in the adapter's class comment. The
   # numbering concordance (342,568 rows, CC BY 4.0) is an instrument, not
   # fetched; it is the candidate alignment-remap feed.
+  tier: core
+  tier_reason: "older work: the Bible in its 1688 Romanian and 1751 Church Slavonic prints"

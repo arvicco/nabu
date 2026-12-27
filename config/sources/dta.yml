@@ -15,3 +15,5 @@ dta:   # P94-1
   # page), class attribution. Page-grain passages, orthography AS
   # PRINTED (sic/abbr halves; DTA's corr/expan normalization layers are
   # deliberately not ingested v1 — corrections are enrichments).
+  tier: core
+  tier_reason: "modern: German print 1473–1969, about half of it from 1800 on"

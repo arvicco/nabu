@@ -18,3 +18,5 @@ pmh:   # 02-sources row 838
   # Mark), page grain over the hOCR derivative pair (IaScanShelf), UNCORRECTED OCR
   # declared. The census (25 title-query items) and the rejected grains are reconciled
   # in the adapter.
+  tier: core
+  tier_reason: "older work: medieval Portuguese laws in an 1856 edition"

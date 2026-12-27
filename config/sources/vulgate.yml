@@ -14,3 +14,5 @@ vulgate:
   # works (nt + ot) list its books as witnesses. open-bibles is curated and
   # occasionally updated: re-syncable, not on a live schedule.
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

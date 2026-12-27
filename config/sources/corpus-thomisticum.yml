@@ -22,3 +22,5 @@ corpus-thomisticum:   # 02-sources row 728
   # asservantur" → research_private.
   sync_policy: manual
   index_policy: deferred   # two crawl slices; the index runs once after the second (nabu index refresh)
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

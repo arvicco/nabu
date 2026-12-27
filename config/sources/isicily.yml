@@ -31,3 +31,5 @@ isicily:
   # The repo is LIVE (Crossreads lemmatization landing; pushed daily) →
   # re-syncs are owner-fired.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.6% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -11,3 +11,5 @@ pnm:
   # written, with spellings, name/title records, dossiers and bonds).
   # LICENSE: CC BY 4.0 (the record; the site footer) → class attribution.
   sync_policy: manual   # a new database version is a new pin, an owner decision
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

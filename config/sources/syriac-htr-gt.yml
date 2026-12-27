@@ -24,3 +24,5 @@ syriac-htr-gt:   # 02-sources row 431
   # TextLine. cc-by-4.0 on both records + the htr-united yml; the deposited
   # CITATION.cff files say CC-BY-SA-4.0 — both attribution-class, share-alike
   # honored as the stricter. The records are versioned deposits → manual.
+  tier: core
+  tier_reason: "date line: 13.9% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

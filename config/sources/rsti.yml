@@ -34,3 +34,5 @@ rsti:
   # collection, with attribution") → class nc, never redistributed; the Bordreuil &
   # Pardee (1989) TEO credit rides the manifest verbatim.
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

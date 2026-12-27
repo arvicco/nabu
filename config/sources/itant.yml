@@ -28,3 +28,5 @@ itant:
   # decides, the riig -fr pattern). The eng divs' in-div CC BY-SA ref is
   # recorded in the fixture README; siblings keep the source-level nc.
   translations: true
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -12,3 +12,5 @@ diccas:   # P95-4
   # al-Dhahabī, Ibn al-Jawzī, al-Jāḥiẓ) of catastrophe accounts with
   # tagged disaster terminology. Embedded English translation glosses
   # ride annotations (gloss_en), never the Arabic text. FileFetch.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

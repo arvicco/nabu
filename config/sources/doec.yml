@@ -22,3 +22,5 @@ doec:   # 02-sources row 38
   # Agreement, non-commercial research) → research_private. Frozen 2000
   # release.
   sync_policy: frozen
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

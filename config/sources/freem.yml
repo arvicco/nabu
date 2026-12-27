@@ -23,3 +23,5 @@ freem:
   # project's own work CC BY 4.0 → source nc (Presto, and CornMol's
   # Théâtre Classique text); setaf and Gallicorpora attribution per
   # document. The texts are public domain.
+  tier: core
+  tier_reason: "edition: lemmatized research corpora of early modern French, not the prints themselves"

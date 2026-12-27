@@ -15,3 +15,5 @@ litopys:   # P117, 02-sources row 252
   # izbornyk.org.ua mirror per page as fallback; 44 GETs at 1 s.
   # EXPECTED FIRST SYNC: 41 docs / 964 passages (938 columns, 26 split
   # across pages) + 3 dictionaries / 923 entries (688 + 174 + 61).
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

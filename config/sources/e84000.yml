@@ -37,3 +37,5 @@ e84000:   # P48-2, 02-sources row 132
   # of canonical). EXPECTED FIRST SYNC: 388 documents (399 published
   # files - 11 duplicate losers), chunk-grain passages; 3,926 stub +
   # 11 duplicate skips censused. Upstream actively publishes -> manual.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

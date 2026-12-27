@@ -28,3 +28,5 @@ cantus:   # 02-sources row 383
   # incipit-only records skip by rule. Reconciliation: accepted +
   # skipped-by-rule = 449,132 (± live edits); a random 12-source sample read
   # 58.4% full text → on the order of 260k documents (wide band 150k–300k).
+  tier: core
+  tier_reason: "date line: 10.8% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

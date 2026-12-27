@@ -20,3 +20,5 @@ ginza:
   # "Alle Seiteninhalte unterliegen der Creative Commons Lizenz CC-BY 4.0"; the
   # repository LICENSE: MIT → attribution. A sparse git clone of public/data.
   sync_policy: manual
+  tier: core
+  tier_reason: "older work: the Mandaic Ginza in a modern critical edition"

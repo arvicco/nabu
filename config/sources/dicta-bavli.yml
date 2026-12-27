@@ -19,3 +19,5 @@ dicta-bavli:   # 02-sources row 420
   # by Dicta: The Israel Center for Text Analysis (www.dicta.org.il)" →
   # attribution (unversioned BY-SA, admitted with the credit). Bare arc,
   # the house Bavli code (lect override → arc:mid, the sefaria ruling).
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

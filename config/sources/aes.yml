@@ -38,3 +38,5 @@ aes:
   # sentence ids — `show --parallel ger` renders verse pairs. Same CC BY-SA
   # grant ("All files") — no license override.
   translations: true
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -21,3 +21,5 @@ pomic:
   # Parsed Old and Middle Irish Corpus (POMIC). Version 0.1." (read
   # 2026-12-13) → research_private, credited. The uploads date from 2014
   # and the pins refuse any change → frozen.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

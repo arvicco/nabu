@@ -18,3 +18,5 @@ hgds:
   # hand-normalized spelling rides as a searchable layer where it aligns. CC BY 4.0 on the
   # record; cite Eszter Simon, "Corpus building from Old Hungarian
   # codices" → attribution. A closed deposit → sync_policy manual.
+  tier: core
+  tier_reason: "record: the Old Hungarian manuscript codices"

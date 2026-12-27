@@ -42,3 +42,5 @@ sii-clean:   # P122-3, 02-sources row 267
   # skipped by rule per volume — 18,903 discovered (6,452 skipped: 4,806
   # superseded + 1,646 skeletons) → 18,495 docs; 408 quarantines remain,
   # all true defects (406 "und" over real text, 2 lang-less).
+  tier: core
+  tier_reason: "date line: 8.3% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

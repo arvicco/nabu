@@ -26,3 +26,5 @@ rkts-kanjur:   # 02-sources row 494
   # public domain canonical scripture. Admitted with credit → attribution.
   # FETCH: one sparse GitFetch of the 3.6 GB repository — etexts/H,
   # etexts/J, the H, J and D catalogues and both READMEs (~310 MB).
+  tier: core
+  tier_reason: "older work: the Kanjur, a canon older than its Lhasa and Lithang prints"

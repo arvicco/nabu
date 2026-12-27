@@ -29,3 +29,5 @@ koenigsfelden:   # 02-sources row 733
   # charter or cartulary, passage = line. LICENCE: the record's licence
   # field cc-by-4.0 ("The textual data is licensed under a CC-BY 4.0
   # International license") → attribution.
+  tier: core
+  tier_reason: "date line: 19.6% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -16,3 +16,5 @@ opengnt:   # 02-sources row 424
   # SIL Levinsohn discourse columns carry other terms and are excluded at
   # parse. One document per book on the sblgnt stems (urn:nabu:opengnt:mark).
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -26,3 +26,5 @@ ganjoor:   # P153, 02-sources row 324
   # held openiti PDL texts came from Ganjoor (2015); 102 of them belong to
   # 44 poets inside this cone — separate witnesses, separate urns.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 36.8% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

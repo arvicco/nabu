@@ -18,3 +18,5 @@ derge-tengyur:
   # document). LICENSE verbatim (README §License, README-ONLY declaration —
   # no LICENSE file): "This work is a mechanical reproduction of a Public
   # domain work, and as such is also in the Public domain." → open.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

@@ -24,3 +24,5 @@ compaul:   # 02-sources row 793
   # (urn:nabu:compaul:gal:vl75), passage = verse (…:gal.1.1). License CC BY
   # 4.0 (each record, every header) → attribution. Every witness joins the nt
   # alignment hub.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

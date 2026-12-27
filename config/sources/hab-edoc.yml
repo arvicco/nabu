@@ -39,3 +39,5 @@ hab-edoc:   # 02-sources row 442
   # law_ermunterung.xml is listed and not served; Serranus's part_back.xml
   # is a textless shell, held back by rule) → 1,050 documents / 37,229
   # page passages, 319 skipped by rule, 0 errored.
+  tier: print
+  tier_reason: "early-modern print: Wolfenbüttel digital editions of early modern prints"

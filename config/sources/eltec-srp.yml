@@ -11,3 +11,5 @@ eltec-srp:   # P117-2, 02-sources row 246
   # out). 100 files; 4 excluded by the life+70 rule (authors d. 1956–1987)
   # → expected first sync 96 docs / 150,794 passages (census 2026-10-11).
   # srpELTeC-ijk is NOT fetched: no license statement anywhere upstream.
+  tier: core
+  tier_reason: "modern: Serbian novels from 1800 on"

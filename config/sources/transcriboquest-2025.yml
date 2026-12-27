@@ -21,3 +21,5 @@ transcriboquest-2025:
   # the METS files and README.md only, never the page images. Document =
   # manuscript, passage = line (<page>.l<n>). LICENCE: the record's licence
   # field cc-by-4.0 → attribution.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

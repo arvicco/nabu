@@ -34,3 +34,5 @@ cab-manuscripts:
   # `nabu search "vaxəδβōibiiascā" --source cab-manuscripts` (Y 0.6 in
   # yasna.0005) and `nabu show urn:nabu:cab-manuscripts:yasna.0005:Y0.6c`
   # (the correction layer).
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

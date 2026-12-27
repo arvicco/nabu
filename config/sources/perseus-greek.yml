@@ -10,3 +10,5 @@ perseus-greek:
   # in the cloned repo as aligned parallel documents (highest perseus-eng<n>
   # per work, language eng, CC BY-SA unchanged). Recovery: parse-only resync.
   translations: true
+  tier: core
+  tier_reason: "date line: 31.5% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

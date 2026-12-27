@@ -28,3 +28,5 @@ croala:
   # attribution. Cite CroALa (croala.ffzg.unizg.hr), doi:10.5281/zenodo.10456561.
   # Living edition (509 → 569 already) → sync_policy manual.
   sync_policy: manual
+  tier: print
+  tier_reason: "early-modern print: Croatian Latin literature, mostly 16th–18th-century prints"

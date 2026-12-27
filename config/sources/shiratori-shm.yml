@@ -15,3 +15,5 @@ shiratori-shm:   # P164, 02-sources row 396
   # over the full 2026-11-08 answer, 16 MB): 1 doc / 632 koma passages
   # (xng 602 · zho 9 · jpn 8 · eng 7 · lzh 6), 2 koma skipped by rule
   # (the Kodak calibration frame, one letterless koma) of 636.
+  tier: core
+  tier_reason: "older work: the thirteenth-century Secret History of the Mongols in a 1942 romanization"

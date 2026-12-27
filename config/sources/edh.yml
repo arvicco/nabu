@@ -23,3 +23,5 @@ edh:
   # license_watch candidate (P16-5, owner decision — the CC BY-SA 4.0 grant
   # lives on the /data page, which serves the terms directly):
   # license_watch: https://edh.ub.uni-heidelberg.de/data
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

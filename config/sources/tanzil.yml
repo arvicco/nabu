@@ -23,3 +23,5 @@ tanzil:   # 02-sources row 461
   # tanzil.net … This copyright notice shall be included in all verbatim
   # copies of the text" (read 2026-11-28) → attribution; the canonical file
   # is the unmodified download, notice intact.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

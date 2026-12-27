@@ -28,3 +28,5 @@ baley-manuscripts:   # P153, 02-sources row 334
   # passage (dry parse: 19 docs / 4,626 passages, 0 changed); only the
   # three Lunyu documents' DOI metadata moves.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

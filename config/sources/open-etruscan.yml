@@ -45,3 +45,5 @@ open-etruscan:
   # would false-alarm the sha compare (the diorisis figshare lesson); the
   # record page is an SPA shell. The in-record license field re-reads at
   # any real refetch, and the deposit is immutable.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -25,3 +25,5 @@ corpus-corporum:
   # carries an explicit grant. Upstream warns some files don't validate as
   # TEI → tolerant parse, ParseError→quarantine.
   license_watch: https://mlat.uzh.ch/home
+  tier: core
+  tier_reason: "date line: 0.4% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

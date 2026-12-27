@@ -22,3 +22,5 @@ etcbc-syrnt:   # 02-sources row 430
   # software grant); the data carries no explicit license (provenance SEDRA,
   # whose data is CC BY-NC 4.0 today). Upstream unsupported since 2023 →
   # effectively frozen; tf/0.1 is the only version.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

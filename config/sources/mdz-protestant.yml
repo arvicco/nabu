@@ -14,3 +14,5 @@ mdz-protestant:   # 02-sources row 243
   # per-document nc. OCR LAYER, NOT AN EDITION (text_nature
   # machine-ocr). The Urach Glagolitic/Cyrillic prints are out (OCR
   # noise), Megiser 1592 out (a four-language dictionary), declared.
+  tier: print
+  tier_reason: "early-modern print: 16th-century Slovene and Croatian Protestant prints, page OCR"

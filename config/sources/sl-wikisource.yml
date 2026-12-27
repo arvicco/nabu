@@ -12,3 +12,5 @@ sl-wikisource:   # P116-2, 02-sources row 235
   # ingested WITH provenance — different editions; dedupe is a
   # catalog-side concern (adapter header). Bohoričica declared in
   # metadata "orthography". Texts PD; layer CC BY-SA 4.0.
+  tier: core
+  tier_reason: "modern: Slovene print to 1899, its mass from 1800"

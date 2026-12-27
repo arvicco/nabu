@@ -14,3 +14,5 @@ perseus-anglit:   # P95-4
   # is a provenance-distinct SECOND EDITION beside the held ASPR witness
   # (the diorisis stance — never merged); no __cts__.xml upstream, so
   # titles fall back to the urn tail honestly.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

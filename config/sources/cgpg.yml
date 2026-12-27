@@ -36,3 +36,5 @@ cgpg:   # P153, 02-sources row 320
   # Zonaras Annales sit beside held First1K editions of other prints.
   # Uncorrected OCR (declared per document) + machine lemmas:
   lemma_tier: silver
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

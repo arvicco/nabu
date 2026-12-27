@@ -7,3 +7,5 @@ ctilc:
   # New works enter the public domain each January (Llei 21/2014 rolling
   # horizon) — a yearly owner-fired re-sync re-diffs the listing.
   sync_policy: manual
+  tier: core
+  tier_reason: "modern: Catalan literature from 1800 on"

@@ -18,3 +18,5 @@ ja-wikisource:   # P109-1
   # (action=expandtemplates, content-sha-pinned) — so only the 29
   # {{versions}} disambiguation pages skip by rule. Texts PD;
   # transcription layer CC BY-SA 4.0.
+  tier: core
+  tier_reason: "date line: 32.2% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

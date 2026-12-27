@@ -23,3 +23,5 @@ nytud-uralic:   # 02-sources row 676
   # lehtisalo 13), 2,443 passages, 0 skipped, 0 unrecognized. Probe
   # `nabu search "murtlän" --source nytud-uralic` and
   # `nabu show urn:nabu:nytud-uralic:munkacsi:iii4`.
+  tier: core
+  tier_reason: "record: Munkácsi's and Wichmann's fieldwork collections"

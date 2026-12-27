@@ -45,3 +45,5 @@ suttacentral:
   # pick on the 104 double-covered stems, orphans skipped by rule
   # (125 orphan stems since the lzh flip un-orphaned patton's 54).
   translations: true
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

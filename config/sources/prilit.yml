@@ -15,3 +15,5 @@ prilit:   # P95-1
   # v1 = the plain TEI edition (pure <ab> blocks); the deposit's .ana
   # silver layer deliberately not ingested (its schema is NOT imp-tei —
   # a future silver wave needs its own family).
+  tier: core
+  tier_reason: "modern: older Slovenian narrative prose, its mass from 1800"

@@ -25,3 +25,5 @@ digiliblt-tei:
   # CC BY-NC-SA 3.0 IT, the same terms in an older version. Upstream is
   # touched rarely (latest 2026-12-09) → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

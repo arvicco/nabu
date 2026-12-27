@@ -31,3 +31,5 @@ cuc:
   # tokens; passage languages uga 9,003 / xhu 252 / akk 46 / und 89;
   # document languages uga 434 / xhu 14 / akk 2 / und 5.
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

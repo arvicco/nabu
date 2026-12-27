@@ -11,3 +11,5 @@ gams-zrcalo:   # 02-sources row 244
   # TEI datastream (509 KB), one document; passage per chapter head/p;
   # the witness reading (sic kept, corrections/notes as annotations).
   # Latin-script transliteration of the Glagolitic, declared.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -19,3 +19,5 @@ capitularia:   # 02-sources row 750
   # LICENCE: every file's availability "frei zugänglich und
   # nicht-kommerziell" → nc (the site notice states CC BY-SA 4.0; the
   # in-file statement governs the files).
+  tier: core
+  tier_reason: "date line: 9.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

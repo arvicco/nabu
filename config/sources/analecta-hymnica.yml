@@ -24,3 +24,5 @@ analecta-hymnica:   # 02-sources row 385
   # class "edition". EXPECTED FIRST SYNC (census 2026-11-04, every pair
   # fetched and parsed): 55 docs / 17,211 passages, 14,189,583 bytes of
   # hOCR derivatives; measured OCR (wordlike) 0.66 (Bd. 54) – 0.89 (Bd. 6).
+  tier: core
+  tier_reason: "older work: medieval Latin hymns in the 1886–1922 edition"

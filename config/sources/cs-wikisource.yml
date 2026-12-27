@@ -11,3 +11,5 @@ cs-wikisource:   # P116-3, 02-sources row 239
   # · Komenský, Labyrint světa (1663, 57) · Harant, Cesta (80).
   # Hospodine, pomiluj ny! keys to the 1959 kancionál → excluded by
   # EDITION_TAINT_POST_1930. Texts PD; transcription layer CC BY-SA 4.0.
+  tier: core
+  tier_reason: "older work: premodern Czech works (Dalimil, the Kralice Bible, Komenský) dated by later editions"

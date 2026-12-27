@@ -22,3 +22,5 @@ osbct:   # P154, 02-sources row 337
   # deposit omits the source PDFs) and the edition's rights position;
   # commercial reuse is referred by the deposit to the publisher. Overlap census (adapter header): a witness beside
   # suttacentral and tipitaka-lk, not a duplicate; the Ṭīkā layer is new.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

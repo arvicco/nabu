@@ -18,3 +18,5 @@ popolwuj:
   # LICENSE MIT ("Copyright (c) 2018 Multepal") → attribution. Dated to the
   # composition, c. 1554–1558 (class composition). Language quc.
   sync_policy: manual
+  tier: core
+  tier_reason: "record: the Popol Wuj manuscript"

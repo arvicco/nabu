@@ -43,3 +43,5 @@ mhdbdb:
   # LLM/human disambiguation"; the legacy annotation's method is not stated
   # and the help page says "Lemmatisierung nicht vollständig" — not gold:
   lemma_tier: silver
+  tier: core
+  tier_reason: "date line: 86.9% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

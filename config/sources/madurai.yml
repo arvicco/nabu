@@ -27,3 +27,5 @@ madurai:   # P122-3, 02-sources row 268
   # pmuni073, 0850, 0861-0863 — named in the fetch notes, censused as missing)
   # → 755 docs / 1,214,683 line passages, 0 quarantined; 10,294 non-Tamil
   # lines counted, not minted (parse census ~70 s).
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

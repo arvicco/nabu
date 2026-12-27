@@ -28,3 +28,5 @@ arak29-bible:   # 02-sources row 490
   # Language xcl on every passage. No public licence stated (footer
   # "Copyright (C) 2023"); the 1895 print is public domain — admitted with
   # credit, class nc.
+  tier: core
+  tier_reason: "older work: the Classical Armenian Bible of the fifth century in an 1895 print"

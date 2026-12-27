@@ -19,3 +19,5 @@ prakrit-texts:   # P118-3
   # 27,124 passages; EXPECT 31 docs / 36,391 passages with the nine Agamas
   # (dry parse 2026-12-13); 1 quarantine (acaraniryukti.xml is not
   # well-formed upstream).
+  tier: core
+  tier_reason: "older work: Prakrit literature in modern editions"

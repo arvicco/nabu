@@ -23,3 +23,5 @@ statutes-realm:   # P160-7, 02-sources row 388
   # the act's section. Dating: the title's reign + session label, met with
   # vol. 7's Rot. Parl. regnal citation. Overlap: eebo-tcp's contemporary
   # printed statute collections are a different edition — both kept.
+  tier: core
+  tier_reason: "record: statutes, state records"

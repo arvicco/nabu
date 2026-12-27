@@ -15,3 +15,5 @@ corpus-gysseling:
   # corpus-gysseling.zip (the .fromdb documents plus plaats.txt/regio.txt, the
   # place/region code tables the adapter resolves) into incoming/
   # corpus-gysseling/. See docs/manual/corpus-gysseling.md.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

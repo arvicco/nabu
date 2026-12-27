@@ -12,3 +12,5 @@ vuk-danicic:   # P117-2, 02-sources row 248
   # ekavized, modernized text. Text PD by age; no LICENSE upstream;
   # mechanical conversion → open. Expected first sync 66 docs / 31,102
   # passages (census 2026-10-11).
+  tier: core
+  tier_reason: "modern: the Serbian Bible of 1847 and 1865"

@@ -24,3 +24,5 @@ hexapla:   # P153, 02-sources row 331
   # Göttingen." (checked live on a 2 Samuel passage, so the grant covers
   # the Hexapla data beyond the Psalter); NAWG imprint: the research data
   # "werden unter CC BY-NC-SA 4.0 veröffentlicht" → class nc.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

@@ -54,3 +54,5 @@ cbeta:
   # SEVEN Taishō numbers (T26/T99/T125/T765/T1536/T1537/T1548, all in T)
   # — provenance-distinct witnesses, never deduped.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 27.6% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

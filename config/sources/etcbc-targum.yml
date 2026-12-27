@@ -27,3 +27,5 @@ etcbc-targum:   # P153, 02-sources row 328
   # LICENSE: README badge "License: CC BY-NC 4.0", LICENSE.md the CC BY-NC
   # 4.0 legal code, every feature header "@license=Attribution-NonCommercial
   # 4.0 International" → class nc.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

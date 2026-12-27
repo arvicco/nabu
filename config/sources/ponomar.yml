@@ -18,3 +18,5 @@ ponomar:   # 02-sources row 380
   # version 3 of the License, or (at your option) any later version." →
   # attribution (the copyleft class of the CC BY-SA/GFDL holdings: carried
   # verbatim, license and source named). Lect chu → chu:ncs.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

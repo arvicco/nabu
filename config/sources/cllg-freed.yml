@@ -19,3 +19,5 @@ cllg-freed:   # 02-sources row 404
   # 1st1K-grc1); ~5,021 works are new. ~225 SC works also sit here in the
   # older TLG edition (cllg-sc carries the Cerf text).
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 16.8% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

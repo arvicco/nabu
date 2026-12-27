@@ -24,3 +24,5 @@ cremma-medieval:   # 02-sources row 727
   # CI's character-harmonized .chocomufin.xml copies. Document =
   # manuscript, passage = line (<page>.l<n>). LICENCE: README "Models and
   # data are under a Creative Commons Licence CC-BY 4.0" → attribution.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

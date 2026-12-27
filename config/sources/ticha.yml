@@ -13,3 +13,5 @@ ticha:   # P117-5, 02-sources row 254
   # Arte and Cathecismo, the 1744 Teitipac testament, and the manuscript
   # transcriptions — mostly the period Spanish translations (Ticha's *T
   # ids) of Zapotec testaments and bills of sale; text_role per document.
+  tier: core
+  tier_reason: "record: colonial Zapotec manuscripts"

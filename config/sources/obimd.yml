@@ -20,3 +20,5 @@ obimd:   # 02-sources row 294
   # EXPECTED FIRST SYNC: 10,077 docs / 21,941 passages, 0 quarantined
   # (census parse 2026-10-21 of the revision-pinned data.json); 1 card
   # file skipped by rule.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

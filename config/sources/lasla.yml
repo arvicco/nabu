@@ -20,3 +20,5 @@ lasla:
   # Commons Attribution-NonCommercial-ShareAlike 4.0 International License"
   # → nc (re-read 2026-10-21). Sparse GitFetch cone [conllup, README.md]; the
   # Turtle lanes (texts/, complete_lasla.ttl.gz) never transfer.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

@@ -11,3 +11,5 @@ first1k-greek:
   # per work, language eng, CC BY-SA unchanged; same mechanism as perseus-greek
   # P7-4). Recovery: parse-only resync.
   translations: true
+  tier: core
+  tier_reason: "date line: 25.6% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

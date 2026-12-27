@@ -32,3 +32,5 @@ ban-wikisource:   # P120-2, 02-sources row 262
   # captures): 1,252 docs / 21,491 passages, 0 quarantined, 96 skipped
   # by rule. ~560 api.php requests at the house 1 s pace ≈ 15–18 min;
   # re-syncs fetch only changed Page-ns revisions (~150 requests).
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

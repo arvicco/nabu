@@ -26,3 +26,5 @@ soas-tibetan:
   # hard sha256 pin (RELEASE_SHA256, the wold/ren mold; md5 cross-checked
   # against Zenodo's). A future release is a NEW DOI the owner re-pins.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

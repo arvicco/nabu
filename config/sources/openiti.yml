@@ -24,3 +24,5 @@ openiti:
   # (the sha256 lands in the ledger at first fetch); a new release is an
   # owner re-pin → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 46.6% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

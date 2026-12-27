@@ -29,3 +29,5 @@ titus-bactrian:   # 02-sources row 229
       Contact TITUS (titus.uni-frankfurt.de) for a license grant, and promise
       to credit TITUS and the editors (N. Sims-Williams, who prepared the Bactrian corpus)
       wherever any text is displayed.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

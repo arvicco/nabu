@@ -14,3 +14,5 @@ omagyar:
   # loci (line, stanza, page, chapter, verse). Terms: a citation request
   # (Eszter Simon, "Corpus building from Old Hungarian codices") →
   # attribution. Closed upstream → sync_policy manual.
+  tier: core
+  tier_reason: "record: Old Hungarian minor texts and letters"

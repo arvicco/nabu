@@ -13,3 +13,5 @@ siddham:   # P118-4, 02-sources row 258
   # Dating mines the English titles only: 9 era-typed "GE N" years via
   # config/eras.yml (Gupta–Valabhī envelope) + 4 century attributions;
   # 88 untyped "year N" titles ride raw, never converted.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

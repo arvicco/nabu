@@ -18,3 +18,5 @@ damos:   # 02-sources row 275
   # (~25 min each); passages = the transliteration's own labelled lines.
   # Language gmy (identity); the ceramic-phase chronology rides as a
   # period label banded by the ruled Aegean rows (config/period_bands.yml).
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

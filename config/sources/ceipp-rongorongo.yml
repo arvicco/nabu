@@ -40,3 +40,5 @@ ceipp-rongorongo:   # 02-sources row 428
       for a license grant, and promise to take the codes only, to make no
       commercial use, and to credit the CEIPP corpus and kohaumotu.org
       wherever any code is displayed.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

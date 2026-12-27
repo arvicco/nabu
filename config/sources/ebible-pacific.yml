@@ -12,3 +12,5 @@ ebible-pacific:   # P154, 02-sources row 336
   # refused: its own front matter declares a 1992-onward new translation,
   # not the 1928 print. Each copyright.htm: "Public Domain" → open.
   sync_policy: manual
+  tier: core
+  tier_reason: "modern: Pacific Bible translations of 1868 onward"

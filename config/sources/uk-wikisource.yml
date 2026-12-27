@@ -10,3 +10,5 @@ uk-wikisource:   # P116-3, 02-sources row 241
   # Кіевская старина 1890); Бевзо's 1971 Львівський/Острозький edition
   # excluded by EDITION_TAINT_POST_1930; four modern-Ukrainian
   # retellings excluded (censused). Texts PD; layer CC BY-SA 4.0.
+  tier: core
+  tier_reason: "older work: the Rus' chronicles in modern editions"

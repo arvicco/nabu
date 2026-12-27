@@ -36,3 +36,5 @@ otdo:   # P48-5, 02-sources row 133
   # SYNC: 414 documents, ~15-20k line passages (Pt_1287 alone is 536),
   # urn:nabu:otdo:<slug>:<line-label>.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

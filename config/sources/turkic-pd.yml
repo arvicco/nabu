@@ -24,3 +24,5 @@ turkic-pd:   # 02-sources row 456
   # no text). EXPECTED FIRST SYNC (census 2026-11-27, every page index
   # fetched and parsed): 4 docs / 2,069 passages (the non-blank hOCR pages:
   # Kuun 538, Thomsen 227, Radloff 1,029, Vámbéry 275), ~2.1 MB.
+  tier: core
+  tier_reason: "older work: older Turkic works (the Codex Cumanicus, the Kutadgu Bilig) in nineteenth-century editions"

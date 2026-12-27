@@ -55,3 +55,5 @@ titus-tocharian-b:   # 02-sources row 224 (the B half)
       to credit TITUS and the editors (data entry P. Olivier, Chr. Schaefer, T. Tamai,
       K. Kupfer; P. Widmer, M. Peyrot)
       wherever any text is displayed.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

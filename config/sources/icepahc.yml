@@ -17,3 +17,5 @@ icepahc:   # 02-sources row 468
   # release zip, sha256-pinned (ZipFetch, the josephus-latin mold); a new
   # YYYY.MM release is an owner re-pin → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 58.6% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

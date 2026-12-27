@@ -17,3 +17,5 @@ htromance-latin:   # 02-sources row 735
   # data/*/*.xml (ALTO v4) without the images and the CI's .chocomufin.xml
   # copies. Document = manuscript, passage = line (<page>.l<n>).
   # LICENCE: the repository's htr-united.yml "CC-BY 4.0" → attribution.
+  tier: core
+  tier_reason: "date line: 7.2% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

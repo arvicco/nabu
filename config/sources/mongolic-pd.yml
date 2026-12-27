@@ -20,3 +20,5 @@ mongolic-pd:   # P164, 02-sources row 395
   # (authors †1793–1920, prints 1789–1911). EXPECTED FIRST SYNC (census
   # 2026-11-08, every page index fetched): 15 docs / ~7,358 passages (the
   # non-empty hOCR page spans; whitespace-only spans may trim a few).
+  tier: core
+  tier_reason: "modern: nineteenth- and twentieth-century reference works"

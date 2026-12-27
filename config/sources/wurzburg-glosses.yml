@@ -20,3 +20,5 @@ wurzburg-glosses:
   # Attribution 4.0 International); the record states the text was created
   # "with the kind permission of the Dublin Institute for Advanced Studies"
   # → class attribution (read 2026-12-13).
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

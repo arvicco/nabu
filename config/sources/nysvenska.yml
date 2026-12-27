@@ -17,3 +17,5 @@ nysvenska:   # 02-sources row 485
   # Document = one <text> (urn:nabu:nysvenska:<part>:<title slug>), passage =
   # one sentence at <paragraph>.<sentence>. LICENCE: CC-BY-4.0 on every
   # corpus's metadata record (github.com/spraakbanken/metadata).
+  tier: print
+  tier_reason: "early-modern print: Swedish texts of 1519–1778, early modern print and its contemporaries"

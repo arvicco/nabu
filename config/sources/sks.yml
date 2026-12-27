@@ -15,3 +15,5 @@ sks:   # 02-sources row 484
   # (urn:nabu:sks:nb36:417.2), Kierkegaard's own notes following their host.
   # The editors' commentary, textual accounts and introductions are skipped
   # by rule. LICENCE: CC0 1.0 Universal (the repository's LICENSE file).
+  tier: core
+  tier_reason: "modern: Kierkegaard's writings"

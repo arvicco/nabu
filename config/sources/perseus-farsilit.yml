@@ -12,3 +12,5 @@ perseus-farsilit:   # P95-4
   # PerseusDL repo grant, CC BY-SA 3.0 US → attribution. Proper CTS
   # (4-deep chapter.poem.line.seg); slug family perseus-far<n>, house
   # language code fas.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

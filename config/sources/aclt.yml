@@ -23,3 +23,5 @@ aclt:   # P110-2
     request_hint: >-
       Contact the ACLT team (luwian.web-corpora.net) for a license grant; promise
       per-text corpus + editorship credit.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

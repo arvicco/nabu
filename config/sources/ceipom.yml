@@ -40,3 +40,5 @@ ceipom:
   # version is a NEW record id, so this deposit can never drift:
   sync_policy: frozen
   lemma_tier: equivalence
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

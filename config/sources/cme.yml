@@ -30,3 +30,5 @@ cme:
   # seam anyway. Upstream moves in rare wholesale normalization waves
   # (May 2026): refresh = delete stale canonical files, re-sync.
   sync_policy: manual
+  tier: core
+  tier_reason: "older work: Middle English prose and verse in modern editions"

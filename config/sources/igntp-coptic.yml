@@ -20,3 +20,5 @@ igntp-coptic:   # 02-sources row 794
   # family. Document = manuscript × book (urn:nabu:igntp-coptic:john:sa58),
   # passage = verse. License CC BY 4.0 on every record (the Pauline headers
   # CC BY-SA 4.0) → attribution. Every witness joins the nt alignment hub.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

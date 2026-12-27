@@ -19,3 +19,5 @@ bim-sahcoba:
   # Romance-surrounded isolate, read beside the Gascon/Navarro-Aragonese
   # and Castilian it borrowed from. CC BY 4.0 → class attribution. A
   # deposited version is frozen → sync_policy manual.
+  tier: core
+  tier_reason: "edition: an annotated research corpus of historical Basque texts, not the prints themselves"

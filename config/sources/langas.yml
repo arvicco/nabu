@@ -31,3 +31,5 @@ langas:
   # letter of Concepción, 1753).
   sync_policy: manual   # an edition project, grown by hand; re-crawl on a phase's word
   index_policy: inline   # inline because: a complete, slice-sized corpus (118 records, one slice) far under the in-place row budget
+  tier: core
+  tier_reason: "first record: colonial Quechua, Guaraní and Tupi, the oldest written record of these languages"

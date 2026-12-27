@@ -40,3 +40,5 @@ papyri-ddbdp:
   # contains it. The urns live under ddbdp/dclp, not the slug.
   siblings: ["-trans-[0-9A-Za-z.-]+"]
   sibling_namespaces: [ddbdp, dclp]
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

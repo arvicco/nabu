@@ -25,3 +25,5 @@ corpus-coranicum-variants:   # 02-sources row 447
   # Wissenschaften 2024 / Creative Commons CC BY-SA 4.0
   # https://creativecommons.org/licenses/by-sa/4.0/" (read 2026-11-27) →
   # attribution, share-alike.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

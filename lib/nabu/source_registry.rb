@@ -140,6 +140,52 @@ module Nabu
     INDEX_POLICIES = %w[inline deferred].freeze
     DEFAULT_INDEX_POLICY = "inline"
 
+    # The index tier (architecture §5, "Index tiers"): which part of the
+    # library a source belongs to. `print` holds the printed books of
+    # 1500–1800 — a source is print when at least 90% of its dated passages
+    # fall at or after 1500, it is held as the printed book itself, and no
+    # exemption applies; `core` is everything else. Absent = core, so a
+    # dictionary, a shelf, a module and every test registry read as core
+    # unchanged; the shipped tree declares it on every corpus source
+    # (test/source_tiers_test.rb) with a `tier_reason:` whose first words
+    # name its GROUND (TIER_GROUNDS) — the checkable half of the reason the
+    # health invariant reads against the language curve.
+    TIERS = %w[core print].freeze
+    DEFAULT_TIER = "core"
+
+    # What a reader is told each tier is (never the internal name alone).
+    TIER_LABELS = {
+      "core" => "the core library (everything outside early-modern print)",
+      "print" => "printed books of 1500–1800"
+    }.freeze
+
+    # The grounds a `tier_reason:` opens with ("<ground>: prose"), and the
+    # tier each ground argues for. A print reason passes the three tests; a
+    # core reason names the test that fails or the exemption that applies:
+    #   date line   — under 90% of dated passages from 1500 on (test 1)
+    #   undated     — no dated passage to test
+    #   edition     — held as a modern edition or annotated corpus, not as
+    #                 the printed book itself (test 2)
+    #   modern      — text whose mass is from 1800 on (the ruling keeps
+    #                 nineteenth- and twentieth-century text in the core)
+    #   record      — exemption (a): documentary and manuscript material,
+    #                 letters, registers, fieldwork and folklore records
+    #   older work  — exemption (b): an edition of an older work, or a canon
+    #                 in continuous transmission from before 1500
+    #   first record — exemption (c): the oldest written stage of its language
+    TIER_GROUNDS = {
+      "early-modern print" => "print",
+      "date line" => "core", "undated" => "core", "edition" => "core",
+      "modern" => "core", "record" => "core", "older work" => "core",
+      "first record" => "core"
+    }.freeze
+
+    # The core grounds that keep a source in the core even when 90% of its
+    # dated passages are from 1500 on (a kind test fails or an exemption
+    # applies). "date line" and "undated" are measurements, not exemptions:
+    # a source carrying either over the line is a finding.
+    TIER_EXEMPT_GROUNDS = ["edition", "modern", "record", "older work", "first record"].freeze
+
     # The fetch-grant block (P42-r1): a permission-bound source whose right to
     # fetch is NOT conveyed by a public license. A public clone of nabu must
     # not fetch under someone else's grant, so `grant_required: true` arms the
@@ -246,7 +292,8 @@ module Nabu
                         :lemma_dictionary_filter,
                         :classes, :edition_refs, :siblings, :sibling_namespaces, :axes,
                         :grant_required, :grant, :availability, :quickstart, :multilingual,
-                        :group, :requires, :adopted, :credentials, :index_policy) do
+                        :group, :requires, :adopted, :credentials, :index_policy,
+                        :tier, :tier_reason) do
       def initialize(slug:, adapter_class_name:, wired:, sync_policy:, kind: DEFAULT_KIND,
                      translations: false, license_watch: nil, fuzzy_index: false, cjk_index: false,
                      embed_index: false,
@@ -255,13 +302,25 @@ module Nabu
                      grant_required: false, grant: nil, availability: DEFAULT_AVAILABILITY,
                      quickstart: DEFAULT_QUICKSTART, multilingual: DEFAULT_MULTILINGUAL,
                      group: nil, requires: [], adopted: nil, credentials: nil,
-                     index_policy: DEFAULT_INDEX_POLICY)
+                     index_policy: DEFAULT_INDEX_POLICY, tier: DEFAULT_TIER, tier_reason: nil)
         super
       end
 
       # The sync skips index work; `nabu index refresh <slug>` runs it
       # (INDEX_POLICIES note).
       def index_deferred? = index_policy == "deferred"
+
+      # In the print tier (TIERS note)? Spelled apart from #core?, which
+      # names the registry-instrument GROUP, not the tier.
+      def print_tier? = tier == "print"
+
+      # The ground the tier_reason opens with (TIER_GROUNDS), or nil when
+      # the row declares no reason (the default core of an undeclared row).
+      def tier_ground
+        return nil if tier_reason.nil?
+
+        TIER_GROUNDS.keys.find { |ground| tier_reason.start_with?("#{ground}:") }
+      end
 
       # The CORE group (P63 rider, owner ruling 2026-08-09): registry-sibling
       # instruments the library itself depends on (nabu-lects, nabu-places,
@@ -476,10 +535,41 @@ module Nabu
         group: group!(slug, config),
         requires: requires!(slug, config),
         credentials: credentials!(slug, config),
-        index_policy: index_policy!(slug, config)
+        index_policy: index_policy!(slug, config),
+        **tier!(slug, config)
       )
     end
     private_class_method :build_entry
+
+    # The tier pair (TIERS note): `tier:` from the closed set, and a
+    # `tier_reason:` that travels with it, opening with a ground whose tier
+    # agrees. Absent both = the default core with no reason (dictionaries,
+    # shelves, modules, test registries); one without the other is refused.
+    def self.tier!(slug, config)
+      tier = config["tier"]
+      reason = config["tier_reason"]
+      return { tier: DEFAULT_TIER, tier_reason: nil } if tier.nil? && reason.nil?
+
+      unless TIERS.include?(tier)
+        raise ValidationError, "source #{slug.inspect}: tier must be one of #{TIERS.join(', ')}, got #{tier.inspect}"
+      end
+      unless reason.is_a?(String) && !reason.strip.empty?
+        raise ValidationError, "source #{slug.inspect}: tier: #{tier} needs a tier_reason: line saying why"
+      end
+
+      ground = TIER_GROUNDS.keys.find { |name| reason.start_with?("#{name}:") }
+      if ground.nil?
+        raise ValidationError, "source #{slug.inspect}: tier_reason must open with one of " \
+                               "#{TIER_GROUNDS.keys.map { |name| "\"#{name}:\"" }.join(', ')}"
+      end
+      unless TIER_GROUNDS[ground] == tier
+        raise ValidationError, "source #{slug.inspect}: tier_reason ground #{ground.inspect} argues for " \
+                               "tier #{TIER_GROUNDS[ground]}, but the row declares tier: #{tier}"
+      end
+
+      { tier: tier, tier_reason: reason.strip }
+    end
+    private_class_method :tier!
 
     # Source groups (P63 rider; P68-4): closed vocabulary — "core" (the
     # registry-sibling instruments, swept by `nabu sync core` and by
@@ -1024,6 +1114,19 @@ module Nabu
       @entries.each_value
               .reject { |entry| entry.lemma_tier == DEFAULT_LEMMA_TIER }
               .to_h { |entry| [entry.slug, entry.lemma_tier] }
+    end
+
+    # Slugs in +tier+ (TIERS), registration order.
+    def tier_slugs(tier)
+      @entries.each_value.select { |entry| entry.tier == tier }.map(&:slug)
+    end
+
+    # This registry narrowed to the rows of +tier+ — the `--tier` scope of
+    # status and list. An unknown tier name is refused naming the set.
+    def in_tier(tier)
+      raise ValidationError, "tier must be one of #{TIERS.join(', ')}, got #{tier.inspect}" unless TIERS.include?(tier)
+
+      self.class.new(@entries.each_value.select { |entry| entry.tier == tier }, axes: @axes)
     end
 
     def empty?

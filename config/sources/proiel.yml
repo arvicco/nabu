@@ -18,3 +18,5 @@ proiel:
   sync_policy: manual
   # license_watch candidate (P16-5, owner decision — README-licensed repo):
   # license_watch: https://raw.githubusercontent.com/syntacticus/syntacticus-treebank-data/main/proiel/README.md
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

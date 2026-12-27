@@ -23,3 +23,5 @@ dbbe:   # 02-sources row 441
   # requires dbbe; re-parse dbbe after the module's fetch).
   # Fetch resolves the concept record's latest version through the Zenodo
   # API and md5-verifies the file against the record before landing it.
+  tier: core
+  tier_reason: "date line: 1.5% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

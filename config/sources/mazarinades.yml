@@ -20,3 +20,5 @@ mazarinades:   # P160, 02-sources row 389
   # publiés sous la licence CC BY 4.0"; every file's <licence> names CC BY
   # 4.0 (its availability@status "restricted" is the template default —
   # the licence element governs) → attribution.
+  tier: print
+  tier_reason: "early-modern print: French pamphlets printed 1648–1653"

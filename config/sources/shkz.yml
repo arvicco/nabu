@@ -11,3 +11,5 @@ shkz:   # P107-3b
   # citations — the first real Parthian document in the library. The
   # 1,012-word alignment-pairs table fetches into canonical as a
   # DECLARED v1 residue (the alignment-hub look is the future packet).
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

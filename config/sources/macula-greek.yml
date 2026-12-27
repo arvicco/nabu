@@ -30,3 +30,5 @@ macula-greek:   # 02-sources row 423
   # last regenerated at 076282a3 (2026-04-22) — later tree fixes on main
   # are not yet in the TSV. Re-pinning is an owner decision → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

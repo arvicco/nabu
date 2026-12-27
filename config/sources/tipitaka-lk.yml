@@ -21,3 +21,5 @@ tipitaka-lk:   # 02-sources row 308
   # research_private (ND). The sync condition asks for regular automated
   # re-pulls (errors are corrected upstream, never locally) → auto.
   sync_policy: auto
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

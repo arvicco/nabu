@@ -36,3 +36,5 @@ titus-manichaica:   # 02-sources row 226
       D. Durkin-Meisterernst, N. Sims-Williams, W. Sundermann and the Corpus's
       edition editors; P. Zieme)
       wherever any text is displayed.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

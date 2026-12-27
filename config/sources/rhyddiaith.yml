@@ -22,3 +22,5 @@ rhyddiaith:
   # Dated by Daniel Huws's band per manuscript; language wlm.
   sync_policy: manual
   index_policy: deferred   # ~340k line passages arriving a slice at a time: the index runs once per wave
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

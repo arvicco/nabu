@@ -37,3 +37,5 @@ tamilex:   # P121-3, 02-sources row 266
   # witnesses/wordindex aggregates, TamilneriVilakkam/Ed.xml — the base
   # text the per-verse files duplicate) → ~7,832 docs; empty editions
   # (unfilled poem skeletons) quarantine as "no edition text".
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

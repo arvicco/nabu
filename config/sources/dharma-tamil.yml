@@ -28,3 +28,5 @@ dharma-tamil:   # P118-1
   # discovered (2 encoding templates skipped by rule) → 1,267 docs /
   # 17,993 passages; 32 honest quarantines (29 text-less stubs, 1
   # edition-less, 2 lang-less TamilNadu plates).
+  tier: core
+  tier_reason: "date line: 26.1% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

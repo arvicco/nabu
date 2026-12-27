@@ -16,3 +16,5 @@ oedt:
   # on its dev branch; the fuller Hugging Face set is taken. Every text names its held twins
   # (ycoe, doec) in metadata twins.
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

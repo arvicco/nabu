@@ -14,3 +14,5 @@ agricola:
   # Nabu::KorpFetch harvests the nine version-1.1 corpora with every token
   # attribute verbatim (about two minutes). CC BY-ND 4.0 → research_private
   # (the no-derivatives precedent). Upstream frozen since 2019 → manual.
+  tier: core
+  tier_reason: "first record: Agricola's works, the first books in Finnish (Old Literary Finnish; the registry's earlier node is pre-literary)"

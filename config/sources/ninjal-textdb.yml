@@ -22,3 +22,5 @@ ninjal-textdb:   # P156, 02-sources row 379
   # the kanji-kana / normalized layers ride each line as annotations.
   # Every other dataset dir (Edo share-bon, the dictionaries, the Hawaii
   # readers) skips by rule — Adapters::NinjalTextdb::DATASETS.
+  tier: core
+  tier_reason: "edition: a research transcription of the Kirishitan materials, not the prints themselves"

@@ -32,3 +32,5 @@ manroto:
   # events (different wording, compiled after the archive), not a part of
   # this text — no passage is loaded twice; ptg, ud manchu-gdud and the
   # wiktionary extract are dictionaries and grammar examples.
+  tier: core
+  tier_reason: "record: the Manbun rōtō, the Manchu court archive"

@@ -27,3 +27,5 @@ ottoman-ocr:   # 02-sources row 459
   # 2026-11-28) → nc. PINNED to bac65b6: the repository is under active
   # revision, so drift is an owner review, never a cadence → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "modern: printed Ottoman Turkish books 1729–1923, their mass from 1800"

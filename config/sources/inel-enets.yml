@@ -11,3 +11,5 @@ inel-enets:   # 02-sources row 679
   # sentence (a conversation cites by speaker). License: CC BY-NC-SA 4.0
   # (the record and the catalogue) → class nc. Fetched by Range from the
   # lite zip: the catalogue and the 678 transcriptions only.
+  tier: core
+  tier_reason: "record: fieldwork recordings of Enets"

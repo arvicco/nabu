@@ -17,3 +17,5 @@ polyglotta-tlb:   # 02-sources row 755
   # is allowed under general Open Access conditions" (copyright Jens Braarvig
   # and the Norwegian Institute of Philology) → attribution.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 11.9% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

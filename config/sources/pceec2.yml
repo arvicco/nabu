@@ -16,3 +16,5 @@ pceec2:   # 02-sources row 475
   # 2006 release's terms instead — the conflict is recorded in the
   # adapter). A new LLDS version is an owner re-pin → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 80.1% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

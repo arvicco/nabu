@@ -27,3 +27,5 @@ dtucph-sp:   # 02-sources row 418
   # project (Højgaard, Naaijer, Ehrensvärd, Rezetko, Glanz, van Peursen) and
   # the Samaritanus project. PINNED to release tag v7.5.0 + its tf/7.5.0
   # directory (upstream is work in progress) — a re-pin is an owner decision.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

@@ -23,3 +23,5 @@ helsinki:   # 02-sources row 590
   # depositor) → research_private, as the York corpora from the same host.
   # Frozen deposit (1991 release, Last-Modified 2022-08-31).
   sync_policy: frozen
+  tier: core
+  tier_reason: "date line: 8.1% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

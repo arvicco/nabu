@@ -13,3 +13,5 @@ bg-wikisource:   # P116-2, 02-sources row 237
   # славянобългарска (10 subpages), hosted as a modern-literary-
   # Bulgarian rendering after Ivanov 1914 and DECLARED so (bul,
   # metadata "rendering"). Texts PD; layer CC BY-SA 4.0.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

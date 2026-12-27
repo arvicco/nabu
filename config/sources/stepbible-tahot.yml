@@ -23,3 +23,5 @@ stepbible-tahot:
   # their type on the token). One text with oshb and bhsa — declared in
   # config/same_sentence.yml, witnessed beside them in config/alignments.yml.
   # License: CC BY 4.0 (repo README + every file header) → attribution.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

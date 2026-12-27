@@ -34,3 +34,5 @@ ref:
   # manual minority rides anno_type on each token record.
   lemma_tier: silver
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 48.1% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

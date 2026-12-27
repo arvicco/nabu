@@ -24,3 +24,5 @@ corpus-oudfries:
   # Manual Adapter — the owner drops upstream's own CorpusOudfries1.0.zip
   # into incoming/corpus-oudfries/; the ZIP is the canonical asset. See
   # docs/manual/corpus-oudfries.md.
+  tier: core
+  tier_reason: "date line: 40.1% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -18,3 +18,5 @@ iforal:   # 02-sources row 751
   # data/*/*.xml (PAGE) without the images. Document = charter, passage = line
   # (<page>.r<r>.l<n>). LICENCE: none in the repository; the HTR-United catalogue's
   # record "CC-BY 4.0" → attribution.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

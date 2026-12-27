@@ -19,3 +19,5 @@ digar-corpora:   # 02-sources row 433
   # page/sentence boundary). Uncorrected OCR ("OCR-i kvaliteet võib olla
   # ebaühtlane"). Expected first sync: 2,885 non-empty tables (531
   # header-only skip at discovery; stamp-only tables skip at parse).
+  tier: core
+  tier_reason: "modern: Estonian national-library books, mostly 1900–1949"

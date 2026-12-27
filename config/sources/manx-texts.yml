@@ -28,3 +28,5 @@ manx-texts:   # 02-sources row 498
   # the original Manx stated public domain, the corrected Manx and the
   # English translations CC BY 4.0 / Isle of Man OGL → attribution. Fetch:
   # GitFetch sparse to OpenData/ + README.md + LICENSE (~12 MB of CSV).
+  tier: core
+  tier_reason: "first record: classical Manx, whose written record begins in the 17th century"

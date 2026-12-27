@@ -13,3 +13,5 @@ su-wikisource:   # P140, 02-sources row 300
   # 60), unstated (6 / 6). Census fetch: 78 docs / 8,351 passages (sun 56
   # · sun-Java 21 · osn 1), 1 Dutch introduction measured out. Texts PD;
   # transcription layer CC BY-SA 4.0.
+  tier: core
+  tier_reason: "modern: nineteenth-century Sundanese texts"

@@ -14,3 +14,5 @@ liv4ever:
   # documents (one per split × source block) / 57,716 passages (Livonian
   # sentences, translations as annotations); 24 pairs without Livonian
   # skipped by rule.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

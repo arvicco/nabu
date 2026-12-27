@@ -19,3 +19,5 @@ kannada-texts:   # P118-3
   # 2026-12-12: + Cavundaraya, Chandombudhi, Karnataka Kadambari, Gai's
   # inscriptions — no in-file licence, the README's CC BY 4.0 governs):
   # expected 20 docs / 19,616 passages.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

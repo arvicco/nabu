@@ -21,3 +21,5 @@ comenius:   # P153, 02-sources row 326
   # (dc.rights verbatim, verified 2026-11-02) → attribution. Frozen
   # deposits → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "edition: the critical edition of Komenský's Czech writings, not his prints"

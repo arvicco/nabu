@@ -22,3 +22,5 @@ armepic:   # P156, 02-sources row 377
   # International License (CC BY-NC 4.0)" over all XML; images carved out
   # and never fetched → license_class nc. Fetch: 65 per-file GETs, one
   # FileFetch subdir each, md5-pinned to the record's own checksums.
+  tier: core
+  tier_reason: "date line: 29.1% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

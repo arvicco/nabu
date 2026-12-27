@@ -18,3 +18,5 @@ th-wikisource:   # P120-3, 02-sources row 265
   # Admitted: 92 docs / 11,006 passages, all tha; Page: levels 1:1,759 ·
   # 3:1,265 · 4:196 (+0:3, 2:1). Publisher (ผู้เผยแพร่=) verbatim. Texts
   # PD; transcription layer CC BY-SA 4.0.
+  tier: core
+  tier_reason: "older work: the Thai chronicles in their 20th-century prints"

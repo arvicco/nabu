@@ -14,3 +14,5 @@ eng-web:
   # (nt + ot). Upstream is curated and occasionally updated: re-syncable, not on
   # a live schedule.
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

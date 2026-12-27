@@ -23,3 +23,5 @@ memo:   # 02-sources row 487
   # project and the Royal Danish Library.
   # EXPECTED at first sync: 858 documents / 269,728 passages, 0 errors,
   # 859 skipped by rule (858 normalized/ + memo_all.vrt), 0 unrecognized.
+  tier: core
+  tier_reason: "modern: Danish and Norwegian novels 1870–1899"

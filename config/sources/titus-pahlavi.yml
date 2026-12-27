@@ -37,3 +37,5 @@ titus-pahlavi:
       Contact TITUS (titus.uni-frankfurt.de) for a license grant, and promise
       to credit TITUS and the editors (the data-entry editors of each Pahlavi edition)
       wherever any text is displayed.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

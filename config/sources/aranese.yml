@@ -22,3 +22,5 @@ aranese:
   # LICENSE: card verbatim "Attribution-Share Alike 4.0 International"
   # (frontmatter cc-by-sa-4.0) → attribution (the house BY-SA class).
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

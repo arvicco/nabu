@@ -17,3 +17,5 @@ kytexts:   # 02-sources row 617
   # Document = text, passage = sentence; text = the Latin transcription,
   # segmentation / gloss / Cyrillic / Russian / English / Japanese ride as
   # annotations. Language yux. Recording year dated, village placed.
+  tier: core
+  tier_reason: "record: fieldwork texts of Kolyma Yukaghir"

@@ -32,3 +32,5 @@ digiliblt:   # P45-3
   # sync_policy manual.
   sync_policy: manual
   lemma_tier: silver
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

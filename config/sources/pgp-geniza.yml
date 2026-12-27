@@ -26,3 +26,5 @@ pgp-geniza:   # 02-sources row 419
   # rolling automated export (several commits a day; history ~2 GB,
   # depth-1 GitFetch) → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 25.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -19,3 +19,5 @@ dharma-deccan:   # P118-2
   # LICENCE.txt CC BY 4.0, recorded per document; class attribution.
   # EXPECTED FIRST SYNC (scratch census): 1,694 docs / 27,929 passages,
   # 29 honest quarantines (text-less stubs, lang-less/und editions).
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

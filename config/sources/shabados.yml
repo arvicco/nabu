@@ -26,3 +26,5 @@ shabados:   # P122-3, 02-sources row 269
   # + README/LICENSE (the app code stays out); ~141k small files.
   # EXPECTED FIRST SYNC: 127 docs / 141,264 passages, 0 quarantined
   # (parse census ~55 s on the scratch clone).
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

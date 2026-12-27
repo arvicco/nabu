@@ -12,3 +12,5 @@ inel-nenets:   # 02-sources row 678
   # text (.exb), passage = sentence. License: CC BY-NC-SA 4.0 (the record
   # and the catalogue) → class nc. Fetched by Range from the lite zip: the
   # catalogue and the 136 transcriptions only.
+  tier: core
+  tier_reason: "record: fieldwork recordings of Nenets"

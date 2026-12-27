@@ -35,3 +35,5 @@ belgu:   # 02-sources row 492
   # pages skipped by rule (175 without a reading, 2 with only Sogdian or
   # Brahmi readings) + 12,689 other release files skipped by rule, 0
   # unrecognized. One GET (757.7 MB).
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -21,3 +21,5 @@ early-irish-glossaries:
   # Attribution 4.0 International); the project's downloads page: "Any use
   # of the text should be appropriately acknowledged." → class attribution
   # (read 2026-12-13).
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

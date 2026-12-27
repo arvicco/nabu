@@ -27,3 +27,5 @@ ycoe:   # 02-sources row 469
   # of Use (private scholarly research; no redistribution beyond scholarly
   # citation) → research_private. Frozen 2003 deposit.
   sync_policy: frozen
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -14,3 +14,5 @@ skjaervo-khotanese:   # P107-3a
   # "draft version... not yet been proofed and checked against
   # physical holdings". English per-item notes ride as apparatus
   # metadata, never passages.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

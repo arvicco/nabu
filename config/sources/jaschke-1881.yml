@@ -15,3 +15,5 @@ jaschke-1881:   # P150-A, 02-sources row 314
   # SYNC: 696 docs / 0 passages (front matter 24, dictionary pp. 1–608,
   # vocabulary pp. 609–668, corrections pp. 669–671, colophon) + 6 binding
   # leaves skipped by rule; ~81 MB download.
+  tier: core
+  tier_reason: "undated: a scanned Tibetan dictionary of 1881; no passage dated yet"

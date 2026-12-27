@@ -8,3 +8,5 @@ achemenet:
   # partial manual correction, upstream's own account.
   lemma_tier: silver
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

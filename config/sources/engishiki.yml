@@ -22,3 +22,5 @@ engishiki:   # 02-sources row 710
   # record publishes; the museum publishes book by book, so a later release is
   # a new record version and a re-pin → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

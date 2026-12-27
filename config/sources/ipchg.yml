@@ -16,3 +16,5 @@ ipchg:   # 02-sources row 474
   # LICENSE.md's "CC BY-AT 4.0", linked by the corpus page to CC BY-SA 4.0
   # → attribution. Living repository (file-by-file re-annotation) → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 52.3% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

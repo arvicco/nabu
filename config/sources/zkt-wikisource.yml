@@ -13,3 +13,5 @@ zkt-wikisource:   # 02-sources row 787
   # CC BY-SA → attribution.
   # EXPECTED FIRST SYNC (parsed through the adapter over the census pages,
   # 2026-12-26): 8 docs / 149 passages (zkt 145 · lzh 4); 0 skipped by rule.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

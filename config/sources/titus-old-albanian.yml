@@ -29,3 +29,5 @@ titus-old-albanian:   # 02-sources row 406
       Contact TITUS (titus.uni-frankfurt.de) for a license grant, and promise
       to credit TITUS and the editors (data entry
       W. Hock, M. de Vaan, B. Demiraj) wherever any text is displayed.
+  tier: core
+  tier_reason: "first record: the oldest Albanian texts (Old Albanian)"

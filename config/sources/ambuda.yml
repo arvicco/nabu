@@ -32,3 +32,5 @@ ambuda:   # 02-sources row 496
   # EXPECTED at first sync: 342 documents / 111,972 passages, 0 errors,
   # 2 skipped by rule, 0 unrecognized (the dry parse of the 2026-05-12
   # build through the adapter, 2026-12-11).
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

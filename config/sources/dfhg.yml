@@ -33,3 +33,5 @@ dfhg:
   # extant-text paragraphs (2,136 minted + 3 empty); the quotations hold
   # 593,085 words = upstream's count. 8,274 passages carry a translation;
   # 530 documents dated (volumes 1–4 by their stated spans).
+  tier: core
+  tier_reason: "date line: 7.6% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

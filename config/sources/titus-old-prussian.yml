@@ -34,3 +34,5 @@ titus-old-prussian:   # 02-sources row 402
       Contact TITUS (titus.uni-frankfurt.de) for a license grant, and promise
       to credit TITUS and the editors (data entry W. Euler, after V. Mažiulis's edition)
       wherever any text is displayed.
+  tier: core
+  tier_reason: "first record: the Old Prussian record"

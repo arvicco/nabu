@@ -16,3 +16,5 @@ slavistics-pd:   # 02-sources row 250
   # on every document (text_nature + ocr_note + a measured wordlike
   # share). Language = the prose's (deu; lat/ces for three items):
   # scholarship ABOUT Slavic. Public domain (authors †1844–1952).
+  tier: core
+  tier_reason: "modern: nineteenth- and twentieth-century reference works"

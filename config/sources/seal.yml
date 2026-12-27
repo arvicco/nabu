@@ -34,3 +34,5 @@ seal:
   # 1,011 unique texts — upstream's own duplicate genre rows) + node GETs
   # at 1 req/s ≈ 20 min. EXPECTED STEADY PARSE: 408 documents / 14,953
   # passages / 3 quarantined.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

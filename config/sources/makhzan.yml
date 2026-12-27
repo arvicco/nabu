@@ -25,3 +25,5 @@ makhzan:   # 02-sources row 457
   # cc-by-nc-sa-4.0 (verified 2026-11-27) → nc. Zenodo versions are
   # immutable; a new version is a new record → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "record: Ottoman Turkish manuscript transcriptions"

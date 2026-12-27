@@ -23,3 +23,5 @@ atmo:   # P107-4
   # and counts are unchanged (15 documents / 4,934 lines). No new content
   # can arrive; a re-fetch only reproduces the snapshot. The licence page
   # in the capture reads the same CC BY-SA 4.0 sentence.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

@@ -22,3 +22,5 @@ usep:   # 02-sources row 465
   # site's CC BY-NC-SA 4.0 → nc; 11 Columbia records state CC BY 3.0
   # in-file → per-document override attribution.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 1.5% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

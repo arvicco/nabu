@@ -29,3 +29,5 @@ edcs:   # 02-sources row 458
   # design (separate databases, never deduplicated). Frozen: the scrape is
   # dated and the Zenodo file immutable — a new deposit is an owner re-pin.
   sync_policy: frozen
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

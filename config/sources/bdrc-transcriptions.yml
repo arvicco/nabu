@@ -23,3 +23,5 @@ bdrc-transcriptions:   # P153, 02-sources row 332
   # Revision-pinned releases that may still move (the cards carry a DRAFT
   # marker) → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

@@ -25,3 +25,5 @@ menota:
   # Menota's bulk endpoint lands.
   license_watch: https://clarino.uib.no/menota/catalogue/menota
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 23.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

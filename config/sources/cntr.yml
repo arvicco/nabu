@@ -27,3 +27,5 @@ cntr:   # 02-sources row 429
   # Center for New Testament Restoration"; README.md/README.txt print the
   # BY name beside the BY-SA code — LICENSE.md governs. Every witness joins
   # the nt alignment hub. Expected first sync: 189 docs / 42,228 passages.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"
