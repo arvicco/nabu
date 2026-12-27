@@ -128,6 +128,11 @@ module Nabu
                                  "hit carries; nabu_status lists the held slugs) — the CLI's --source. " \
                                  "Composes with every lane except similar_to; an unknown slug is refused " \
                                  "naming the held ones (never an empty page)." },
+          tier: { type: "string", enum: Query::TierScope::TIERS,
+                  description: "Which part of the library plain text search reads: core (the default — " \
+                               "everything outside the printed books of 1500–1800, such as EEBO and the " \
+                               "early-print collections), print (those printed books alone) or all. A named " \
+                               "source reads its own tier. Plain text search only." },
           axis: { type: "string",
                   description: "Scope hits to the member sources of a research axis (config/axes.yml — " \
                                "the library's desks, e.g. classical, slavic, epigraphy) or a functional " \
@@ -463,6 +468,7 @@ module Nabu
         window = clamp(args["window"], default: SEARCH_DEFAULT_WINDOW, max: SEARCH_MAX_WINDOW, min: 0)
         plain = mode == :text && near.nil? && walk.nil? && !words
         by_work = search_by_work?(args, plain)
+        tier_scope = search_tier_scope(args, plain, source)
         precedence = plain && Query::Precedence.phrase(term, args["lang"])
         fetch = (limit + 1) * [by_work ? SEARCH_BY_WORK_FETCH : 1, precedence ? Query::Precedence::SEARCH_FETCH : 1].max
         results, incomplete, rank_note, meter_note, words_note, word_grain, place_note, date_note, searcher =
@@ -472,7 +478,8 @@ module Nabu
                                  kind: kind, facets: facets, meter: meter, meter_pattern: meter_pattern, words: words,
                                  lect: lect, lects: lects, script: script, date_basis: date_basis, gloss: gloss,
                                  source: source, sources: sources, scan: walk == :scan, sort: sort,
-                                 exclude: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES)
+                                 exclude: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES,
+                                 tier_scope: tier_scope)
         admit = ->(result) { !EXCLUDED_LICENSE_CLASSES.include?(result.license_class) } unless include_restricted
         results = results.select(&admit) if admit
         results, groups, moved = order_and_fold(results, term: term, lang: args["lang"], catalog: catalog,
@@ -484,7 +491,8 @@ module Nabu
         render_search(results, limit: limit, catalog: catalog, incomplete: incomplete, rank_note: rank_note,
                                meter_note: meter_note, word_grain: word_grain, word_grain_note: words_note,
                                place_note: place_note, groups: groups, precedence: moved, date_note: date_note,
-                               form_of: form_of, left_out: left_out)
+                               form_of: form_of, left_out: left_out,
+                               tier: tier_record(tier_scope, searcher, short: results.size < limit, source: source))
       rescue Query::MorphFacets::Error, Query::TokenGlosses::Error => e
         raise InvalidArguments, e.message
       end
@@ -1018,7 +1026,7 @@ module Nabu
       def run_search(mode, term, catalog:, fulltext:, lang:, license:, limit:, near: nil, window: nil, morph: nil,
                      from: nil, to: nil, place: nil, kind: nil, facets: nil, meter: nil, meter_pattern: nil,
                      words: false, lect: nil, lects: nil, script: nil, date_basis: nil, gloss: nil,
-                     source: nil, sources: nil, scan: false, sort: nil, exclude: [])
+                     source: nil, sources: nil, scan: false, sort: nil, exclude: [], tier_scope: nil)
         # kind is one more named facet (the CLI's facet_filters shape); an
         # explicit kind arg wins over a facets "kind" key.
         facets = (facets || {}).merge(kind ? { "kind" => kind } : {})
@@ -1050,6 +1058,7 @@ module Nabu
             searcher = Query::Search.new(catalog: catalog, fulltext: fulltext,
                                          tibetan_words: words ? tibetan_words_seam : nil,
                                          lects: lects || :auto)
+            searcher.tier_scope = tier_scope
             [searcher.run(term, lang: lang, license: license, limit: limit,
                                 from: from, to: to, place: place, script: script, date_basis: date_basis,
                                 facets: facets.empty? ? nil : facets,
@@ -1164,9 +1173,42 @@ module Nabu
         [shown, groups, shown.first&.urn != results.first&.urn]
       end
 
+      # The index tier a plain text search reads (Query::TierScope), or nil
+      # when the library has no print tier or the lane is not plain text
+      # search; `tier` on another lane is refused in a sentence.
+      def search_tier_scope(args, plain, source)
+        if args["tier"] && !plain
+          raise InvalidArguments, "tier chooses the part of the library plain text search reads; this lane " \
+                                  "still reads the whole library — drop tier"
+        end
+        return nil unless plain
+
+        registry = resolve(@registry)
+        print_slugs = registry ? registry.tier_slugs("print") : []
+        return nil if print_slugs.empty?
+
+        Query::TierScope.resolve(tier: args["tier"], print_slugs: print_slugs, source: source,
+                                 source_tier: source && registry[source]&.tier)
+      end
+
+      # The tier facts of the page: the tier read, the searched clause, and
+      # — on a short page — one bounded probe of the other tier.
+      def tier_record(scope, searcher, short:, source:)
+        return nil unless scope
+
+        pointer = nil
+        if short && source.nil?
+          other = scope.other(resolve(@registry).tier_slugs("print"))
+          if other && searcher.respond_to?(:other_tier_match?) && searcher.other_tier_match?(other)
+            pointer = "the #{other.tier} tier also has matches (#{other.label}) — set tier to #{other.tier} or all"
+          end
+        end
+        { tier: scope.tier, label: scope.label, searched: "searched #{scope.label}", pointer: pointer }
+      end
+
       def render_search(results, limit:, catalog:, incomplete: nil, rank_note: nil, meter_note: nil,
                         word_grain: nil, word_grain_note: nil, place_note: nil, groups: nil, precedence: false,
-                        date_note: nil, form_of: nil, left_out: nil)
+                        date_note: nil, form_of: nil, left_out: nil, tier: nil)
         # P54-4, present-only keys (additive to the frozen shape): word_grain
         # marks a page the Tibetan word-grain filter actually thinned
         # (filtered-out hits are simply absent); word_grain_note mirrors the
@@ -1174,12 +1216,19 @@ module Nabu
         extra = {}
         extra[:word_grain] = true if word_grain
         extra[:word_grain_note] = word_grain_note if word_grain_note
+        # The index tier read (present only when the library has a print
+        # tier): its name, and in the note what it is and the other
+        # tier's pointer.
+        extra[:tier] = tier[:tier] if tier
+        tier_clauses = tier ? [tier[:searched], tier[:pointer]].compact : []
         if results.empty?
           # form_of: present only when the missed lemma is an inflected form
           # the precompiled form index knows (lemma_form_of).
           extra[:form_of] = form_of[:rows] if form_of && !form_of[:rows].empty?
           return json(with_left_out({ matches: [],
-                                      note: ["no matches", form_of&.dig(:clause), rank_note, meter_note, place_note,
+                                      note: [tier ? "no matches in #{tier[:label]}" : "no matches",
+                                             tier&.dig(:pointer), form_of&.dig(:clause), rank_note, meter_note,
+                                             place_note,
                                              date_note, incomplete,
                                              "looking for a work by name? #{CLARIFY_HINT}"].compact.join(" — "),
                                       coverage: coverage_hint(catalog) }.merge(extra), left_out))
@@ -1208,6 +1257,7 @@ module Nabu
         note = "#{note} — #{incomplete}" if incomplete
         note = "#{note} — #{Query::Precedence::SEARCH_NOTE}" if precedence
         note = "#{note} — #{BY_WORK_NOTE}" if groups
+        tier_clauses.each { |clause| note = "#{note} — #{clause}" }
         folded = groups.to_a.to_h { |group| [group.hit.urn, group.others.map(&:urn)] }
         matches = shown.map do |result|
           payload = match_payload(result, sources)

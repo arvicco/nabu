@@ -393,6 +393,16 @@ module Nabu
         nabu search --lemma ⲕⲁϩ --loans grc         # a Coptic lemma's attestations
                                                    #   inside the Greek-contact zone
 
+      TIERS: plain text search reads the core library by default — everything
+      outside the printed books of 1500–1800 (EEBO, ECCO, Evans and the
+      early-print collections; `nabu list --tier print` names them). --tier
+      print reads those books alone, --tier all the whole library; --source
+      reads its own source's tier. The footer names the tier searched, "no
+      matches" says where it looked, and a short page checks the other tier
+      once and says when it has matches too. The other lanes (--lemma,
+      --near, --count, --scan, --fuzzy, --similar, …) still read the whole
+      library and refuse --tier.
+
       FILTERED PAGES: the page is drawn from the best-ranked matches (or, for
       a very common term, a corpus-wide sample). When the filters
       (--place, --from/--to, --type, --license, …) leave that draw short, the
@@ -435,6 +445,10 @@ module Nabu
     option :axis, type: :string, banner: "NAME[,NAME...]",
                   desc: "Restrict to the members of one or more research axes (config/axes.yml) — the " \
                         "multi-source generalization of --source; composes with every path and filter"
+    option :tier, type: :string, enum: Nabu::Query::TierScope::TIERS,
+                  desc: "Which part of the library plain text search reads: core (the default — everything " \
+                        "outside the printed books of 1500–1800), print (those books alone) or all; " \
+                        "--source reads its own source's tier"
     option :limit, type: :numeric, default: 20, desc: "Maximum number of hits"
     option :lemma, type: :string, banner: "FORM",
                    desc: "Exact-lemma search over the gold treebanks (replaces the text query)"
@@ -610,6 +624,7 @@ module Nabu
       # (#say_window_left_out) after any mode that read the date window.
       def search_page(query)
         query = query.to_s.strip
+        tier_lane_refused!(query) if options[:tier]
         staged_lane_refused! if Nabu::Query::LanguageStage.staged?(options[:lang])
         by_work_conflicts!(query) if options[:by_work]
         if options[:similar]
@@ -744,6 +759,8 @@ module Nabu
 
         searcher = Nabu::Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto,
                                            places: Nabu::Places.load_default(canonical_dir: config.canonical_dir))
+        registry = Nabu::SourceRegistry.load(config.sources_path)
+        searcher.tier_scope = search_tier_scope(registry)
         limit = options[:limit].to_i
         precedence = Nabu::Query::Precedence.phrase(query, options[:lang]) && !options[:exact] && !options[:word]
         fetch = limit * [options[:by_work] ? BY_WORK_FETCH : 1,
@@ -771,7 +788,9 @@ module Nabu
                                       word: options[:word], rank_note: searcher.rank_note,
                                       meter_note: searcher.meter_note, words_note: searcher.words_note,
                                       place_note: searcher.place_note, groups: groups,
-                                      precedence: results.first&.urn != ranked.first&.urn, catalog: catalog)
+                                      precedence: results.first&.urn != ranked.first&.urn, catalog: catalog,
+                                      tier_label: (searcher.tier_scope.label if registry.tier_slugs("print").any?))
+        print_tier_pointer(searcher, registry, short: results.size < limit)
         print_display_footer
       rescue Nabu::Error => e
         # A malformed filter arg (--script shape) or a query-layer refusal —
@@ -780,6 +799,42 @@ module Nabu
       ensure
         catalog&.disconnect
         fulltext&.disconnect
+      end
+    end
+
+    # --tier reads the plain text page only (for now); every other lane
+    # still reads the whole library, so the flag there is refused in a
+    # sentence rather than silently ignored.
+    TIER_LANES = %i[similar gloss translations annotations gloss_lines charset signset withdrawn morph count
+                    sign scan fuzzy near lemma radical strokes char_component].freeze
+
+    no_commands do
+      # The index tier plain text search reads (Query::TierScope): --tier,
+      # or the named source's own tier, or the core by default.
+      def search_tier_scope(registry)
+        source = options[:source]
+        Nabu::Query::TierScope.resolve(tier: options[:tier], print_slugs: registry.tier_slugs("print"),
+                                       source: source, source_tier: source && registry[source]&.tier)
+      end
+
+      def tier_lane_refused!(query)
+        lanes = TIER_LANES.select { |key| options[key] }
+        return if lanes.empty? && !query.empty?
+
+        raise Thor::Error, "search: --tier chooses the part of the library plain text search reads; the " \
+                           "#{lanes.empty? ? 'term-less browse' : "--#{lanes.first.to_s.tr('_', '-')} lane"} " \
+                           "still reads the whole library"
+      end
+
+      # A short page in one tier probes the other once (limit 1, bounded)
+      # and says so in one line — never a silent absence.
+      def print_tier_pointer(searcher, registry, short:)
+        return unless short && !options[:source] && registry.tier_slugs("print").any?
+
+        other = searcher.tier_scope.other(registry.tier_slugs("print"))
+        return unless other && searcher.other_tier_match?(other)
+
+        say "the #{other.tier} tier also has matches (#{other.label}) — add --tier #{other.tier} or --tier all"
       end
     end
 
@@ -1427,9 +1482,9 @@ module Nabu
                                exact: false, word: false, proximity: false, rank_note: nil,
                                browse: false, from: nil, to: nil, place: nil, within: nil,
                                meter_note: nil, words_note: nil, place_note: nil, groups: nil, precedence: false,
-                               catalog: nil)
+                               catalog: nil, tier_label: nil)
         if results.empty?
-          say "no matches"
+          say tier_label ? "no matches in #{tier_label}" : "no matches"
           # Empty-under-filter honesty (P35): --exact/--word suppressed the folded
           # candidates, so a "no matches" here must name the filter it applied.
           if exact
@@ -1475,6 +1530,7 @@ module Nabu
         say "note: #{place_note}" if place_note
         say "note: #{incomplete}" if incomplete
         say "note: #{Nabu::Query::Precedence::SEARCH_NOTE}" if precedence
+        say "searched #{tier_label}" if tier_label
         print_by_work_note(groups) if groups
         print_search_credits(results)
       end

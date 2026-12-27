@@ -8,6 +8,7 @@ require_relative "../store/loan_index"
 require_relative "../tibetan_words"
 require_relative "../adapters/buckwalter"
 require_relative "catalog_join"
+require_relative "tier_scope"
 require_relative "colonial_spelling"
 require_relative "tibetan_romanization"
 require_relative "lect_filter"
@@ -291,6 +292,28 @@ module Nabu
       # +places+ (P75 C-1) is the nabu-places registry read seam
       # (Nabu::Places or nil) feeding --place name resolution; the place
       # index and crosswalk lanes read the catalog and need no seam.
+      # The index tier this searcher reads (Query::TierScope::Scope, or nil
+      # = both tiers, the behaviour before tiers): its catalog-side filter
+      # joins every search's filter set.
+      attr_accessor :tier_scope
+
+      # The one bounded probe a short page makes into the OTHER tier
+      # (Query::TierScope): postings read in corpus order, at most this many.
+      # const: a bounded honesty probe, not a census — 2,000 postings keyed against the catalog stay sub-second
+      TIER_PROBE_CEILING = 2_000
+
+      # Does +other+ (a TierScope::Scope) hold a match for the last plain
+      # #run's query under the same filters? One corpus-order walk, limit 1,
+      # bounded by TIER_PROBE_CEILING; false when no plain run preceded it.
+      def other_tier_match?(other)
+        run = @folded_run or return false
+        filters = run.fetch(:filters).except(:exclude_sources, :only_sources).merge(other.filters)
+        rows, = lanes_walk(walk_lanes(run.fetch(:variants), nil), catalog_side_filters(filters),
+                           limit: 1, page_size: SCAN_MODE_PAGE, ceiling: TIER_PROBE_CEILING,
+                           index_match: index_match_filter(filters))
+        rows.any?
+      end
+
       def initialize(catalog:, fulltext:, term_frequency: nil, rng: ::Random.new, tibetan_words: :auto,
                      lects: :auto, places: nil)
         @catalog = catalog
@@ -842,7 +865,7 @@ module Nabu
           facets: facets, source: source, sources: sources, loans: loans,
           meter: meter, meter_pattern: meter_pattern,
           script: script_code(script), within: within_spec(within),
-          date_basis: Nabu::Query::DateBasis.parse(date_basis) }.merge(lect_filter(lect))
+          date_basis: Nabu::Query::DateBasis.parse(date_basis) }.merge(lect_filter(lect), @tier_scope&.filters || {})
       end
 
       # The Buckwalter shelves: their search form is the Arabic the stored
@@ -1171,7 +1194,7 @@ module Nabu
 
       def filters_active?(filters)
         %i[lang license from to place source loans meter meter_pattern lect_pairs lect_target
-           script within date_basis].any? { |key| filters[key] } ||
+           script within date_basis exclude_sources only_sources].any? { |key| filters[key] } ||
           (filters[:facets] || {}).any? || Array(filters[:sources]).any?
       end
 

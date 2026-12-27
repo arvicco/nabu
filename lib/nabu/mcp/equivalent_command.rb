@@ -76,8 +76,8 @@ module Nabu
           options: [
             option("similar_to", "--similar"), option("lemma"), option("morph"), option("gloss"), option("near"),
             option("window", tool_default: SEARCH_CLI_WINDOW, cli_default: SEARCH_CLI_WINDOW),
-            option("lang"), option("license"), option("source"), option("axis"), option("from"), option("to"),
-            option("century"), option("date_basis"), option("place"), option("script"), option("kind"),
+            option("lang"), option("license"), option("source"), option("axis"), option("tier"), option("from"),
+            option("to"), option("century"), option("date_basis"), option("place"), option("script"), option("kind"),
             option("facets", "--facet", kind: :facets), option("meter"), option("meter_pattern"),
             option("lect"), option("sort"),
             option("words", kind: :flag), option("fuzzy", kind: :flag), option("translations", kind: :flag),

@@ -83,6 +83,7 @@ module Nabu
             scan: "Walk every match through the filters (when the note says the walk stopped).",
             count: "Return the exact total under the filters instead of a page.",
             by_work: "One hit per passage held; copies listed in also_held_in.",
+            tier: "Text search reads core by default; print = the printed books of 1500–1800; all = both.",
             sort: "With lemma: \"date\" serves the oldest attestations first.",
             limit: "Hits returned.",
             include_restricted: RESTRICTED

@@ -38,7 +38,9 @@ module MCP
       # scan/count: the filtered-walk bump (2026-12-13), the CLI's --scan/--count.
       # by_work: the copies bump (2026-12-20), the CLI's --by-work.
       # sort: the date-order bump (2026-12-23), the CLI's --sort date.
-      assert_equal %i[query similar_to lemma morph gloss near window lang license source axis from to century date_basis
+      # tier: the index-tier bump (2026-12-27), the CLI's --tier.
+      assert_equal %i[query similar_to lemma morph gloss near window lang license source tier axis from to century
+                      date_basis
                       place script kind facets meter meter_pattern words lect fuzzy translations annotations
                       sense sense_gloss betacode scan count by_work sort limit include_restricted], search
       show = Nabu::MCP::Tools::SHOW_SCHEMA.fetch(:properties).keys

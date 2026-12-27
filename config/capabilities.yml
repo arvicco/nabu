@@ -40,7 +40,7 @@ uncataloged: [help, tree]
 
 capabilities:
   search:
-    desc: full-text, lemma, fragment, translation, gloss and semantic search with KWIC concordance; --json prints the assistant tool's record
+    desc: full-text, lemma, fragment, translation, gloss and semantic search with KWIC concordance; plain text search reads the core tier by default (--tier print|all); --json prints the assistant tool's record
     surfaces: {cli: [search, concord], mcp: [nabu_search, nabu_concord]}
     layers: [catalog, facets_timeline, passages_fts, passage_lemmas, trigram_lane, cjk_lane,
              translations_lane, annotation_lanes, char_postings, entity_index, loan_index, lects_journal,

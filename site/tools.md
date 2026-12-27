@@ -921,11 +921,16 @@ printed book itself; letters and records, editions of older works, and
 the oldest written record of a language stay in the core. `nabu list`
 marks each print source and states the tier's size, `nabu status SOURCE`
 names the source's tier, and both take `--tier core` or `--tier print`.
-Search still reads both tiers.
+Plain text search reads the core unless asked otherwise: `--tier print`
+reads the printed books alone, `--tier all` the whole library, and
+`--source` reads that source's own tier. Every page says which tier it
+searched, and when the page comes back short it checks the other tier
+once and says if that tier has matches too.
 
 ```
 $ bin/nabu list --tier print
-$ bin/nabu status eebo-tcp
+$ bin/nabu search "arma virumque cano"
+$ bin/nabu search "Of Mans First Disobedience" --tier print
 ```
 
 Your own material — scanned grammars, offprints, notes against any
