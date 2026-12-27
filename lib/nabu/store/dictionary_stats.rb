@@ -28,12 +28,17 @@ module Nabu
       module_function
 
       # Wholesale recompute. Returns the row count; a pre-036 catalog is
-      # a clean no-op (the KindBuilder table-guard stance).
+      # a clean no-op (the KindBuilder table-guard stance). The rows are
+      # replaced in one transaction in the write window (BuilderWrite): a
+      # census that comes out empty where the last one held rows (every
+      # dictionary gone) is rolled back and fails.
       def rebuild!(catalog:, lects:, shelf_dates: nil)
         return 0 unless catalog.table_exists?(:dictionary_stats)
 
-        catalog[:dictionary_stats].delete
-        insert_rows(catalog, lects, catalog[:dictionaries], shelf_dates)
+        BuilderWrite.replace!(catalog, builder: "dictionary stats", rows: -> { catalog[:dictionary_stats] }) do
+          catalog[:dictionary_stats].delete
+          insert_rows(catalog, lects, catalog[:dictionaries], shelf_dates)
+        end
       end
 
       # Drop and re-derive ONE source's rows (SyncRunner's post-load

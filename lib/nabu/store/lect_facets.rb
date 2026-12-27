@@ -33,9 +33,14 @@ module Nabu
       # incident: a killed rebuild committed the DELETE without the
       # rewrite and the live axis went dark corpus-wide for a day): a
       # failure anywhere rolls the drop back and the prior
-      # materialization stands.
+      # materialization stands. The transaction runs in the catalogue's
+      # write window and an empty result where the last build held rows is
+      # rolled back and fails (BuilderWrite); the feature-off posture (no
+      # registry) declares no rows, so empty is legitimate there.
       def rebuild!(catalog:, registry:, progress: nil)
-        catalog.transaction do
+        BuilderWrite.replace!(catalog, builder: "lect facets",
+                                       rows: -> { catalog[:document_facets].where(facet: FACET) },
+                                       allow_empty: registry.nil?) do
           catalog[:document_facets].where(facet: FACET).delete
           count = registry ? rewrite!(catalog, registry, progress) : 0
           derive_stats!(catalog) unless registry # rewrite! derives its own

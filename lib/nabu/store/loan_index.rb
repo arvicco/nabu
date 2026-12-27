@@ -71,7 +71,11 @@ module Nabu
       def rebuild!(catalog:, sources: SOURCES)
         return nil unless available?(catalog)
 
-        catalog.transaction do
+        # One transaction in the write window (BuilderWrite): a posting that
+        # comes out empty where the last build held rows is rolled back and
+        # fails. An empty roster declares no rows: legitimate there.
+        BuilderWrite.replace!(catalog, builder: "loan index", rows: -> { catalog[TABLE] },
+                                       allow_empty: sources.empty?) do
           catalog[TABLE].delete
           passages = 0
           rows = 0

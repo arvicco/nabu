@@ -13,6 +13,8 @@ module Store
   # desk-commands law); drop-and-reproject wholesale at rebuild, per
   # source after a dictionary-bearing sync.
   class DictionaryStatsTest < Minitest::Test
+    include BuilderWriteLaw
+
     FIXTURES = Nabu::TestSupport.fixtures("nabu-lects")
     LECT_OVERRIDES_PATH = File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_overrides.yml")
 
@@ -221,5 +223,20 @@ module Store
       assert_nil Nabu::Store::DictionaryStats.source_entries(@catalog, @lexica)
       assert_empty Nabu::Store::DictionaryStats.entries_by_source(@catalog)
     end
+
+    def builder_law_catalog = @catalog
+
+    def builder_law_build!(db) = Nabu::Store::DictionaryStats.rebuild!(catalog: db, lects: registry)
+
+    # Every dictionary gone (the census rows still point at them: keys off
+    # for the deletion alone).
+    def builder_law_starve!(db)
+      db.run("PRAGMA foreign_keys = OFF")
+      db[:dictionary_entries].delete
+      db[:dictionaries].delete
+      db.run("PRAGMA foreign_keys = ON")
+    end
+
+    def builder_law_rows(db) = db[:dictionary_stats]
   end
 end

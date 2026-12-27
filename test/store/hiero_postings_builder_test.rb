@@ -11,6 +11,7 @@ require "fileutils"
 # empty table.
 class HieroPostingsBuilderTest < Minitest::Test
   include StoreTestDB
+  include BuilderWriteLaw
 
   FIXTURES = File.join(Nabu::TestSupport::FIXTURES_ROOT, "aed", "files")
 
@@ -155,4 +156,22 @@ class HieroPostingsBuilderTest < Minitest::Test
     summary = Nabu::Store::HieroPostingsBuilder.rebuild!(catalog: @catalog, canonical_dir: nil)
     assert_equal 0, summary.texts
   end
+
+  def teardown
+    FileUtils.rm_rf(@law_dir) if @law_dir
+  end
+
+  def builder_law_catalog
+    @law_dir ||= Dir.mktmpdir.tap do |dir|
+      FileUtils.mkdir_p(File.join(dir, "aed", "files"))
+      Dir.glob(File.join(FIXTURES, "*_hiero.xml")).each { |f| FileUtils.cp(f, File.join(dir, "aed", "files")) }
+    end
+    @catalog
+  end
+
+  def builder_law_build!(db) = Nabu::Store::HieroPostingsBuilder.rebuild!(catalog: db, canonical_dir: @law_dir)
+
+  def builder_law_starve!(_db) = FileUtils.rm_rf(File.join(@law_dir, "aed"))
+
+  def builder_law_rows(db) = db[:hiero_postings]
 end

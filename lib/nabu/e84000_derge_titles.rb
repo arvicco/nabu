@@ -2,6 +2,7 @@
 
 require "nokogiri"
 require_relative "adapters/e84000"
+require_relative "store/builder_write"
 
 module Nabu
   # The 84000 → Derge title crosswalk (P106-5 — the e84000 sidecar lode 2):
@@ -93,7 +94,10 @@ module Nabu
       titled = 0
       missing = 0
       with_persons = 0
-      @catalog.transaction do
+      # In the catalogue's write window, retried on a busy catalogue
+      # (Store::BuilderWrite). Titles are filled, never cleared: nothing to
+      # fill is this join's honest no-op, so it has no empty check.
+      Store::BuilderWrite.write!(@catalog, builder: "derge titles") do
         titles.each do |(prefix, key), title|
           updated = @catalog[:documents].where(urn: "#{prefix}#{key}").update(title: title)
           updated.positive? ? titled += updated : missing += 1

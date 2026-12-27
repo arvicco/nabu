@@ -13,6 +13,7 @@ module Store
   # idempotent, withdrawn entries excluded.
   class EntryFacetBuilderTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     def setup
       @db = store_test_db
@@ -206,5 +207,16 @@ module Store
     def test_refresh_of_an_unknown_source_is_a_no_op
       assert_equal 0, Nabu::Store::EntryFacetBuilder.refresh_source!(catalog: @db, slug: "nope", facet_map: MAP)
     end
+
+    def builder_law_catalog
+      make_entry(@edrdg, "field" => %w[medicine])
+      @db
+    end
+
+    def builder_law_build!(db) = Nabu::Store::EntryFacetBuilder.rebuild!(catalog: db, facet_map: MAP)
+
+    def builder_law_starve!(db) = db[:dictionary_entries].update(withdrawn: true)
+
+    def builder_law_rows(db) = db[:entry_facets]
   end
 end

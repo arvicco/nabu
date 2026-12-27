@@ -51,21 +51,28 @@ module Nabu
       # Drop and re-project. The cheap substring probe skips the JSON parse
       # for the facet-less majority; metadata_json is our own canonical_json
       # output, so a parse failure is real corruption and honestly raises.
-      # The library-wide adapter-facet lane commits per multi-row statement
-      # rather than holding millions of rows in one transaction (measured
-      # within ~15% of a single transaction, with a bounded WAL).
+      # The drop and the re-projection are ONE transaction (BuilderWrite):
+      # it used to commit per multi-row statement after a committed drop, so
+      # a reader saw the table empty or half-built for the whole pass, and
+      # a pass that found nothing left it empty. The WAL grows with the
+      # table for the pass (the passage-facet lane's shape); a projection
+      # that comes out empty where the last build held rows is rolled back
+      # and fails.
       def rebuild!(catalog:, facet_map: nil, page: PAGE)
-        catalog[:document_facets].exclude(facet: FOREIGN_FACETS).delete
         seen = {}
-        rows = RowBuffer.into(catalog[:document_facets], transaction: false) do |buffer|
-          each_faceted_document(catalog[:documents].where(withdrawn: false), page) do |id, facets|
-            seen[id] = true
-            insert_facets(buffer, id, facets)
+        rows = 0
+        owned = -> { catalog[:document_facets].exclude(facet: FOREIGN_FACETS + [KindBuilder::FACET]) }
+        BuilderWrite.replace!(catalog, builder: "facets", rows: owned) do
+          catalog[:document_facets].exclude(facet: FOREIGN_FACETS).delete
+          rows = RowBuffer.into(catalog[:document_facets], transaction: false) do |buffer|
+            each_faceted_document(catalog[:documents].where(withdrawn: false), page) do |id, facets|
+              seen[id] = true
+              insert_facets(buffer, id, facets)
+            end
           end
-        end
-        (facet_map&.sources || []).each do |slug|
-          slug_rows = project_metadata_fields(catalog, slug, facet_map.fields_for(slug), seen)
-          rows += slug_rows
+          (facet_map&.sources || []).each do |slug|
+            rows += project_metadata_fields(catalog, slug, facet_map.fields_for(slug), seen)
+          end
         end
         Summary.new(documents: seen.size, rows: rows)
       end

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "aed_text_headers"
+require_relative "store/builder_write"
 
 module Nabu
   # The AES ← AED title join: the AES corpus JSON carries no title field,
@@ -41,7 +42,10 @@ module Nabu
 
       titled = 0
       untitled = 0
-      @catalog.transaction do
+      # In the catalogue's write window, retried on a busy catalogue
+      # (Store::BuilderWrite). Titles are filled, never cleared: nothing to
+      # fill is this join's honest no-op, so it has no empty check.
+      Store::BuilderWrite.write!(@catalog, builder: "aes titles") do
         aes_documents.each do |id, urn|
           title = @headers.header(text_id(urn))&.title
           if title.nil?
