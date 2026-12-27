@@ -101,6 +101,8 @@ module Nabu
           - [Assistant](#{page('/mcp/')}): what an AI assistant can answer, the demo server, connecting a full library, the skill
           - [Cite and reuse](#{page('/cite/')}): citing the library, a source and a passage; what each license class allows
           - [FAQ](#{page('/faq/')}): scope, licensing and citation
+          - [How Nabu compares](#{page('/compare/')}): what Perseus and Scaife, Oracc, the TLG, Sketch Engine, CLTK and Logeion do that Nabu does not, and the reverse
+          - [Glossary](#{page('/glossary/')}): lemma, gold and silver, lect, URN, witness, desk, licence class
           - [Lect registry](#{LECTS_SITE}): the language-stage registry the library's lect claims resolve against
           - [Place registry](#{PLACES_SITE}): the place-matching decisions registry
         TEXT

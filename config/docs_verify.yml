@@ -276,10 +276,10 @@ steps:
       {"jsonrpc":"2.0","id":2,"method":"tools/list"}
     claim:
       page: docs/mcp.md
-      quote: "## 2. The eighteen tools"
+      quote: "## 2. The nineteen tools"
     expect:
       exit: 0
-      mcp_tools: 18
+      mcp_tools: 19
 
   - id: mcp-user-scope
     run: cd / && BUNDLE_GEMFILE={root}/Gemfile bundle exec {root}/bin/nabu mcp
@@ -294,7 +294,7 @@ steps:
       quote: "`bundle exec` both read `BUNDLE_GEMFILE`, so the corpus resolves from any directory."
     expect:
       exit: 0
-      mcp_tools: 18
+      mcp_tools: 19
 
   # -- grow the library: enable, then sync ----------------------------------
   - id: enable-celtic
@@ -387,6 +387,8 @@ ignore:
     reason: a placeholder clone; the sandbox itself is a fresh clone
   - command: cd nabu
     reason: every step already runs at the sandbox clone's root
+  - command: docker run -i --rm {{ site.data.mcp.image }}
+    reason: the published demo image run without installing anything; the sandbox has no Docker, and the image's answers are checked by the demo's own evaluation pack
   - command: bin/nabu show
     reason: the glossary names the command without arguments; show is verified by the show-john transcript step
   - command: bin/nabu sync <anything>
