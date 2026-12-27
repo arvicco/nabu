@@ -240,6 +240,22 @@ module UI
       assert_equal [["nabu_etym", args]], tools.calls
     end
 
+    # The lemma screen passes a word, its language and how many earliest
+    # passages to read — nothing else.
+    def test_lemma_takes_the_readers_arguments_and_refuses_the_rest
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      args = { "lemma" => "hostis", "language" => "lat", "earliest" => 10 }
+      assert_equal 200, server.call(post("/api/lemma", args)).status
+      %w[include_restricted lang format].each do |switch|
+        response = server.call(post("/api/lemma", { "lemma" => "hostis", switch => "x" }))
+        assert_equal 400, response.status, switch
+        assert_match(/#{switch}/, json_body(response).fetch("error"))
+      end
+      assert_equal 405, server.call(get("/api/lemma")).status, "read with POST only"
+      assert_equal [["nabu_lemma", args]], tools.calls
+    end
+
     def test_concord_endpoint_answers_the_lines_without_restricted_ones
       body = json_body(real_app.call(post("/api/concord", { "query" => "μῆνιν" })))
 

@@ -44,6 +44,8 @@ module MCP
       with_corpus do |tools|
         body = payload(tools.call("nabu_lemma", { "lemma" => "fero", "language" => "lat" }))
         assert_equal "Latin", body.dig("language_names", "lat")
+        assert_equal([-5, -1, 1], body.fetch("curve").map { |row| row.fetch("index") },
+                     "each century carries its signed index, so a page can draw the empty ones between")
       end
     end
 

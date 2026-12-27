@@ -241,3 +241,25 @@ code.cmd { flex: 1 1 240px; min-width: 0; font: 14px/1.5 ui-monospace, Menlo, Co
 .cmdline button:focus-visible, .cmdline a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cmd-status { font-size: .85em; color: var(--mute); }
 .cmd-note { margin: 6px 0 0; font-size: .85em; color: var(--mute); }
+/* The lemma page: the bar chart by century in the accent colour on the card
+   surface (both themes through the tokens), recessive axis and grid; the
+   table beneath carries the same numbers. A wide chart scrolls sideways. */
+.lem-fig { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 6px;
+  margin: 8px 0 10px; }
+svg.lem-chart { display: block; max-width: none; }
+svg.lem-chart .bar { fill: var(--accent); }
+svg.lem-chart .bar:hover { opacity: .8; }
+svg.lem-chart .axis { stroke: var(--mute); stroke-width: 1; fill: none; }
+svg.lem-chart .grid { stroke: var(--line); stroke-width: 1; fill: none; }
+svg.lem-chart .tick { fill: var(--mute); font-size: 11px; }
+svg.lem-chart .tick.head { font-weight: 600; }
+.lem-view, .lem-basis { font-size: .9em; color: var(--mute); }
+.lem-view b { color: var(--fg); }
+table.lem-table caption { text-align: left; font-size: .9em; color: var(--mute); padding: 4px 0; }
+table.lem-table td, table.lem-table th { text-align: right; }
+table.lem-table th[scope="row"], table.lem-table thead th:first-child { text-align: left; font-weight: 400; }
+.lem-curve h2, .lem-forms h2, .lem-dicts h2, .lem-early h2 { font-size: 1.05em; margin: 18px 0 4px; }
+ul.lem-form-list { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; padding: 0; margin: 4px 0; }
+ul.lem-form-list li { color: var(--mute); }
+ol.lem-early-list { list-style: none; padding: 0; }
+@media print { .lem-fig { overflow: visible; } }

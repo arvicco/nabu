@@ -82,7 +82,9 @@ module Nabu
           status: result.status.to_s,
           first: result.first && { century: result.first.label, bases: result.first.bases },
           last: result.last && { century: result.last.label, bases: result.last.bases },
-          curve: result.curve.map { |point| lemma_rate_row(point, century: point.label, bases: point.bases) },
+          curve: result.curve.map do |point|
+            lemma_rate_row(point, century: point.label, bases: point.bases, index: point.century)
+          end,
           stages: result.stages.map { |point| lemma_rate_row(point, stage: point.stage) },
           sources: result.sources.map { |share| { source: share.slug, gold: share.gold, silver: share.silver } },
           denominators: result.denominators.to_s,

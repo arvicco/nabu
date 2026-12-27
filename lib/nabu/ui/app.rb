@@ -24,7 +24,7 @@ module Nabu
     #   by exact name; any other path is 404, and no path is ever joined onto
     #   the folder, so nothing outside it can be named.
     # - POST /api/search, /api/show, /api/define, /api/char, /api/concord,
-    #   /api/etym — a JSON object
+    #   /api/etym, /api/lemma — a JSON object
     #   of arguments → the tool's answer, wrapped (#envelope). Only the
     #   arguments in ENDPOINTS pass; anything else is a 400 naming it, so
     #   `include_restricted` can never travel from a browser.
@@ -66,7 +66,8 @@ module Nabu
         "define" => ["nabu_define", %w[lemma lang limit]],
         "char" => ["nabu_char", %w[query as limit offset tone]],
         "concord" => ["nabu_concord", %w[query lemma lang source from to century sort limit offset]],
-        "etym" => ["nabu_etym", %w[lemma lang limit expand entry]]
+        "etym" => ["nabu_etym", %w[lemma lang limit expand entry]],
+        "lemma" => ["nabu_lemma", %w[lemma language earliest]]
       }.freeze
 
       SECURITY_HEADERS = {
