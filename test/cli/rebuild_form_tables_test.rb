@@ -72,9 +72,26 @@ class RebuildFormTablesTest < Minitest::Test
       assert_nil status, err
       assert_match(/form tables: san no source file · lat kept \d+ keys/, out)
       assert_match(/lemma form index: (built|present)/, out)
+      kept = TABLES.counts(config.form_tables_path, "lat")
+      assert_operator kept[:keys], :>, 0
       File.write(TABLES.source_path("lat", config.canonical_dir), "@prefix lila: <x> .\n")
       assert_equal :stale, lane_status(config, "lat")
-      out, = run_cli(%w[rebuild --incremental])
+      # A moved source that yields no key where the lane held rows is an
+      # error (the builders' law): the rebuild fails and the rows stay.
+      _out, err, status = run_cli(%w[rebuild --incremental])
+      assert_equal 1, status
+      assert_match(/form tables \(lat\): .*the old rows are kept — lemmaBank\.ttl yields no key/, err)
+      assert_equal kept, TABLES.counts(config.form_tables_path, "lat")
+      assert_equal :stale, lane_status(config, "lat"), "the kept lane is never served as fresh"
+    end
+  end
+
+  # An empty build on a lane that held nothing is honest: built, 0 keys.
+  def test_a_source_that_yields_nothing_builds_an_empty_fresh_lane
+    with_rebuild_env do |config|
+      File.write(TABLES.source_path("lat", config.canonical_dir), "@prefix lila: <x> .\n")
+      out, err, status = run_cli(%w[rebuild])
+      assert_nil status, err
       assert_match(/lat built 0 keys/, out)
       assert_equal :fresh, lane_status(config, "lat")
     end
