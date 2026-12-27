@@ -35,6 +35,11 @@ module Nabu
   #   spelling (ו, כ, י, מ, ה) would otherwise pose as the conjunction, the
   #   prepositions and the article.
   #
+  # - bomm: "lemma" — the DOM's headword for every word of the Montferrand
+  #   accounts, verbatim with the DOM's homograph numbers ("que2", "lo2");
+  #   the number is stripped (a homograph index, the dss rule), and the
+  #   numeral placeholder "@num@" mints no key.
+  #
   # NOT here (measured 2026-10-11 against the live catalog): peshitta and
   # cuc carry no lexeme layer at all — peshitta's "etcbc" is the surface
   # word's transliteration, cuc tokens carry signs only — so neither has a
@@ -60,6 +65,7 @@ module Nabu
 
     REGISTRY = {
       "bhsa" => Spec.new(keys: %w[lex_utf8].freeze),
+      "bomm" => Spec.new(keys: %w[lemma].freeze, reject: "@", strip: /\d+\z/),
       "dss" => Spec.new(keys: %w[lex lex_utf8_etcbc].freeze, reject: "#", strip: /_\d+\z/),
       "etcbc-syrnt" => Spec.new(keys: %w[lexeme].freeze),
       "extrabiblical" => Spec.new(keys: %w[lex_utf8].freeze,

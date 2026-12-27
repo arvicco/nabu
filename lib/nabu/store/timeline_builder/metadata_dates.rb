@@ -156,6 +156,8 @@ module Nabu
           #                                       British Library is never the origin
           "blbooks" => :structured, # the BL catalogue's print year (raw_date ranges widen it),
           #                           class edition; place = the catalogued imprint place
+          "bomm" => :structured, # each Montferrand register's span from the editor's dates on its
+          #                        entries (class artifact); place Montferrand, every register
           "bokselskap" => :structured, # the publisher's TEI files: a letter edition's dated
           #                              datelines (span, class composition), else the catalogue's
           #                              "Utgitt" year (first publication; the composition year of the

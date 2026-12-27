@@ -1,0 +1,15 @@
+sources:
+  bomm:
+    # kind machine-postured — kind_map.yml source_kind administrative/account.
+    lect: {posture: identity, note: "pro — the Old Occitan of Montferrand in Auvergne as its
+        consuls' clerks wrote it, 1273–1319: northern Occitan of the Auvergne, which the registry
+        does not stage apart, so the bare code is the claim; the editor's French and the Latin
+        dating formulas are not text"}
+    dating: {posture: dated, note: "8 of 8: each register's span from the editor's dates on its
+        entries (<date when|notBefore|notAfter>, 6 to 120 a register; 1274–1275 … 1318–1320), year
+        grain, class artifact — accounts are written in the year they record. :structured"}
+    places: {posture: named, note: "8 of 8: Montferrand (Puy-de-Dôme, now part of
+        Clermont-Ferrand), the consulate whose accounts every register keeps (metadata place)"}
+    script: {posture: implied, note: "Latin script as the editor prints the registers:
+        abbreviations expanded, sums in Roman numerals as written (MºCCºLXIII), struck passages
+        between ⟦ ⟧ and gaps as […]"}

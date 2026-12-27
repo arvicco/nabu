@@ -8055,3 +8055,21 @@ sources:
       "Mūlasūtra": scripture
       "Cūlikāsūtra": scripture
       "Paiṇṇaya": scripture
+  bomm:               # one work, dry parse 2026-12-27: the eight registers of the consuls' accounts of
+    #                   Montferrand. Every register is the town's account book — receipts and
+    #                   expenditure entry by entry ("Item XII d a P. Antoni …") — so the whole source
+    #                   is the account head: a whole-source declaration, the parse-time mapping call.
+    source_kind: administrative/account
+  cao:                # metadata genre — the adapter's label per edition page (Cao::EDITIONS), 25 pages,
+    #                   dry parse 2026-12-27. A chansonnier is a book of troubadour lyric: the songs
+    #                   with their rubrics, and in some books the vidas and razos (prose lives of the
+    #                   poets) — the lyric head, declared coarse for those prose pieces.
+    metadata: genre
+    map:
+      "chansonnier": literary/poetry/lyric
+      "passion treatise": theology/treatise   # a meditation on the hours of the Passion
+      #                                         attributed to St Bernard, devotional prose
+      "medical treatise": scholarly/medicine  # Benvenutus Grapheus' Practica oculorum, on the eye
+      "indulgence treatise": theology/treatise  # the treatise on the Portiuncula indulgence
+      "papal rule": legal/law                 # the bulls Supra montem (1289) and Felicis
+      #                                         recordationis (1309): the rule of the Third Order

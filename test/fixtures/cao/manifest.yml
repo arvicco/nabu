@@ -1,0 +1,26 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: cao
+adapter_test: null
+retrieved: "2026-12-27"
+files:
+  - path: c/index.html
+    url: https://www.rialto.unina.it/cao/diplomatiche/c/
+    whole: false
+    trim: "columns 1rA 2rB 10rB 47rB and both 70rA kept of 1,584; inline style/script bodies emptied; the second text block emptied, the side column's lines cut"
+  - path: a/index.html
+    url: https://www.rialto.unina.it/cao/diplomatiche/a/
+    whole: false
+    trim: "columns 9rA and 90rA kept of 834; inline style/script bodies emptied; the duplicate blocks emptied"
+  - path: g/index.html
+    url: https://www.rialto.unina.it/cao/diplomatiche/g/
+    whole: false
+    trim: "columns 1rA 7vA 41rA kept of 519; inline style/script bodies emptied; the duplicate blocks emptied"
+  - path: passione-volg/index.html
+    url: https://www.rialto.unina.it/cao/diplomatiche/passione-volg/
+    whole: false
+    trim: "columns 127v and 128r kept of 11; inline style/script bodies emptied; the duplicate blocks emptied"
+  - path: note-c/index.html
+    url: https://www.rialto.unina.it/cao/note/note-c/
+    whole: false
+    trim: "rejected-grain specimen: the notes page cut after its first notes (to c. 1vB)"

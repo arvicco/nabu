@@ -1,0 +1,18 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: bomm
+adapter_test: null
+retrieved: "2026-12-27"
+files:
+  - path: xml/Montferrand_pos.xml
+    url: https://raw.githubusercontent.com/lemma-oc/BOMM/fba56eaf3b1ed577c4eb3a784127416f90cfd095/xml/Montferrand_pos.xml
+    whole: false
+    trim: "header whole; front cut to its first div; registers CC155 (first 9 entries) and CC160 (first 12 entries); glossary 6 entries, names 2, notes 4; re-serialized through Nokogiri"
+  - path: xml/Flamenca.xml
+    url: https://raw.githubusercontent.com/lemma-oc/BOMM/fba56eaf3b1ed577c4eb3a784127416f90cfd095/xml/Flamenca.xml
+    whole: false
+    trim: "first 400 tokens; change log cut to 3 entries; re-serialized through Nokogiri"
+  - path: xml/Montferrand.xml
+    url: https://raw.githubusercontent.com/lemma-oc/BOMM/fba56eaf3b1ed577c4eb3a784127416f90cfd095/xml/Montferrand.xml
+    whole: false
+    trim: "rejected-grain specimen: header and the first three entries of the first register"

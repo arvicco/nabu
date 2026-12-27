@@ -1,0 +1,19 @@
+bomm:
+  adapter: Nabu::Adapters::Bomm
+  adopted: "2026-12-27"
+  # romance: the Romance desk's Old Occitan — the first hand-lemmatised Old Occitan text held.
+  axes: [romance]
+  wired: false  # EXPECT 8 documents (the eight registers, urn:nabu:bomm:cc155 … cc539) / 2,298
+                # passages (2,293 entries + 5 Occitan headings), 40,133 tokens, 40,062 with a DOM
+                # lemma; 2 skipped by rule (xml/Montferrand.xml, xml/Flamenca.xml), 0 errored —
+                # dry parse 2026-12-27 of fba56eaf. Eyeball nabu show urn:nabu:bomm:cc155:CC1.1,
+                # probe nabu search "Remenbransa sia que li cosols" and nabu search --lemma
+                # remembransa, then flip.
+  # BOMM — Base de l'occitan médiéval et moderne (J.-B. Camps and G. G. Couffignal): R. Anthony
+  # Lodge's edition of the accounts of the consuls of Montferrand, 1273–1319 (École des chartes,
+  # 2016), every word segmented and lemmatised by hand against the DOM's lemmas. README:
+  # "Medieval texts are free of known copyright restrictions." (Public Domain Mark), the rest
+  # CC BY-SA 4.0 → attribution. A sparse git clone of xml/ and README.md (about 15 MB).
+  # Its xml/Flamenca.xml (15,030 lemmatised tokens, the romance's opening) is no document: the
+  # lemma layer on the held Carcassonne manuscript of Flamenca (cometa).
+  sync_policy: manual
