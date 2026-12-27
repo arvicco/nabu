@@ -452,6 +452,15 @@ module Nabu
       end
       private :note_rule
 
+      # The held passage (or document) one dictionary_citations row
+      # ({cts_work:, citation:}) resolves to — the resolution an entry's
+      # own citation list shows — or nil. Query::CitedBy reads a passage's
+      # citations backwards through it, so both directions keep one rule.
+      def resolve_citation(row)
+        @citation_editions ||= {}
+        resolve(row, @citation_editions)
+      end
+
       # Batch short-gloss lookup for lemma-search integration (P11-4):
       # +pairs+ is an array of [lemma, language]; returns
       # { [lemma, language] => gloss } for every pair a dictionary of that
