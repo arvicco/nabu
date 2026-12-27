@@ -1882,7 +1882,7 @@ namespace :builders do
     require "nabu"
     $stdout.sync = true
     config = Nabu::Config.load
-    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # the house busy timeout
     Nabu::Store.migrate!(catalog)
     ledger = Nabu::Store::Ledger.open!(config.history_path)
     last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,

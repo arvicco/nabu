@@ -154,19 +154,26 @@ module Store
 
     # The forked read (one writer) builds exactly what the in-process
     # read builds.
+    # The seeded catalog copied into an on-disk file under +dir+.
+    def file_catalog(dir)
+      path = File.join(dir, "catalog.sqlite3")
+      file = Nabu::Store.connect(path)
+      Nabu::Store.migrate!(file)
+      [[@alpha, "alpha"], [@scan, "scan"]].each do |src, slug|
+        file[:sources].insert(id: src.id, slug: slug, name: slug, adapter_class: "T", license_class: "open")
+      end
+      seed
+      %i[documents passages document_axes].each do |table|
+        columns = @catalog[table].columns - (table == :passages ? %i[text_search content_sha256] : [])
+        file[table].import(columns, @catalog[table].select_map(columns))
+      end
+      file.disconnect
+      path
+    end
+
     def test_forked_workers_build_the_same_rows
       Dir.mktmpdir("nabu-strata") do |dir|
-        path = File.join(dir, "catalog.sqlite3")
-        file = Nabu::Store.connect(path)
-        Nabu::Store.migrate!(file)
-        [[@alpha, "alpha"], [@scan, "scan"]].each do |src, slug|
-          file[:sources].insert(id: src.id, slug: slug, name: slug, adapter_class: "T", license_class: "open")
-        end
-        seed
-        %i[documents passages document_axes].each do |table|
-          columns = @catalog[table].columns - (table == :passages ? %i[text_search content_sha256] : [])
-          file[table].import(columns, @catalog[table].select_map(columns))
-        end
+        file = Nabu::Store.connect(file_catalog(dir))
         snapshot = lambda do
           cells = file[Strata::CELLS].all.to_h { |row| [row[:id], row.except(:id)] }
           [cells.values.sort_by(&:to_s),
@@ -179,6 +186,60 @@ module Store
         file.disconnect
         assert_equal 9, serial.last.size
         assert_equal serial, forked
+      end
+    end
+
+    # A write that meets a locked catalogue waits for it, and goes through
+    # once the other writer lets go.
+    def test_a_locked_catalogue_is_waited_for
+      Dir.mktmpdir("nabu-strata") do |dir|
+        path = file_catalog(dir)
+        writer = Sequel.connect("sqlite://#{path}", timeout: 100)
+        holder = Sequel.connect("sqlite://#{path}", timeout: 100)
+        holder.run("BEGIN IMMEDIATE")
+        Thread.new do
+          sleep 1.5
+          holder.run("COMMIT")
+        end
+        summary = Strata.rebuild!(catalog: writer, workers: 1, wait: 30)
+        assert_empty summary.unwritten
+        assert_equal 9, summary.passages
+        assert Strata.state(writer).ready
+        assert_empty Strata.state(writer).stale
+        writer.disconnect
+        holder.disconnect
+      end
+    end
+
+    # Past the wait, the source is left unwritten — its old rows whole, its
+    # stamp absent so it reads stale — one line names it, and the build
+    # goes on with the rest.
+    def test_a_catalogue_locked_past_the_wait_leaves_that_source_stale
+      Dir.mktmpdir("nabu-strata") do |dir|
+        path = file_catalog(dir)
+        writer = Sequel.connect("sqlite://#{path}", timeout: 100)
+        holder = Sequel.connect("sqlite://#{path}", timeout: 100)
+        Strata.rebuild!(catalog: writer, workers: 1)
+        cells = writer[Strata::CELLS].where(source_id: @scan.id).all
+        Strata.source_changed!(writer, @alpha.id)
+        Strata.source_changed!(writer, @scan.id)
+        lines = []
+        lock = ->(slug, _passages, _seconds) { holder.run("BEGIN IMMEDIATE") if slug == "alpha" }
+        release = lambda do |line|
+          lines << line
+          holder.run("ROLLBACK")
+        end
+        summary = Strata.refresh!(catalog: writer, workers: 1, wait: 0.5, progress: lock, announce: release)
+        assert_equal %w[scan], summary.unwritten
+        assert_equal ["passage strata: could not write scan — the catalogue stayed locked for 1s; " \
+                      "it stays stale until the next build"], lines
+        assert_match(/left stale, the catalogue stayed locked: scan\z/, Strata.report_line(summary))
+        assert_equal cells, writer[Strata::CELLS].where(source_id: @scan.id).all, "never half-written"
+        assert_equal [[@scan.id, "scan"]], Strata.state(writer).stale, "alpha written, scan still stale"
+        assert_empty Strata.refresh!(catalog: writer, workers: 1).unwritten
+        assert_empty Strata.state(writer).stale
+        writer.disconnect
+        holder.disconnect
       end
     end
 

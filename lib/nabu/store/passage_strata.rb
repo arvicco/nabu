@@ -6,6 +6,7 @@ require "json"
 require_relative "../script_check"
 require_relative "../query/date_basis"
 require_relative "../reuse_pool"
+require_relative "../catalog_write_lock"
 
 module Nabu
   module Store
@@ -100,6 +101,10 @@ module Nabu
       SLICE = 1_000
       # const: below this many passages to read, forking costs more than it saves (one process reads)
       FORK_FLOOR = 1_000_000
+      # const: how long one write of the build waits on a locked catalogue (seconds) before leaving its source stale
+      WRITE_WAIT_S = 600
+      # const: pause between retries of a write that met a locked catalogue (seconds)
+      WRITE_RETRY_S = 1
       # const: rows per pool insert batch
       INSERT_BATCH = 10_000
 
@@ -107,8 +112,11 @@ module Nabu
       # them stales the table.
       CODE_FILES = %w[store/passage_strata.rb script_check.rb query/date_basis.rb].freeze
 
-      Summary = Data.define(:sources, :cells, :pooled, :passages, :seconds)
+      Summary = Data.define(:sources, :cells, :pooled, :passages, :seconds, :unwritten)
       State = Data.define(:ready, :reason, :cap, :stale)
+
+      # A write that could not get the catalogue within its wait.
+      class WriteTimeout < Nabu::Error; end
 
       KEY_FIELDS = %i[language century script ocr license_class unproofread_document unproofread_page].freeze
 
@@ -122,45 +130,63 @@ module Nabu
       # (slug, passages, seconds) after each source. +workers+ forked
       # readers (ReusePool; one writer, this process) read the sources from
       # +read_path+ — the catalog's own file by default; 1, or a catalog
-      # with no file, reads in-process.
-      def rebuild!(catalog:, cap: CAP, progress: nil, workers: nil, read_path: nil)
+      # with no file, reads in-process. Every write waits for the catalogue
+      # (write_window): up to +wait+ seconds per source, then that source is
+      # left unwritten — still stale, never half-written — and +announce+
+      # (a callable, warn by default) gets one line naming it.
+      def rebuild!(catalog:, cap: CAP, progress: nil, workers: nil, read_path: nil, wait: WRITE_WAIT_S,
+                   announce: nil)
         started = clock
-        return Summary.new(sources: 0, cells: 0, pooled: 0, passages: 0, seconds: 0.0) unless available?(catalog)
+        unless available?(catalog)
+          return Summary.new(sources: 0, cells: 0, pooled: 0, passages: 0, seconds: 0.0,
+                             unwritten: [])
+        end
 
-        catalog.transaction do
-          catalog[STAMPS].delete
-          [POOL, CELLS, DOCUMENTS].each { |table| catalog[table].delete }
+        write_window(catalog, "the clearing", wait) do
+          catalog.transaction do
+            catalog[STAMPS].delete
+            [POOL, CELLS, DOCUMENTS].each { |table| catalog[table].delete }
+          end
         end
         sources = catalog[:sources].select_map(%i[id slug])
-        passages = build_sources(catalog, sources, cap, progress, workers, read_path)
-        write_stamps!(catalog, cap)
-        summary(catalog, sources.size, passages, started)
+        passages, unwritten = build_sources(catalog, sources, cap, progress, workers, read_path, wait, announce)
+        write_window(catalog, "the stamps", wait) { write_stamps!(catalog, cap, unwritten) }
+        summary(catalog, sources.size, passages, started, unwritten)
       end
 
       # Re-read only what moved: the sources whose stamps differ (their
       # holdings, their replay, their documents' dates), the rows of vanished
       # sources dropped. Wholesale when nothing is built yet, or the code or
       # the cap moved.
-      def refresh!(catalog:, cap: CAP, progress: nil, workers: nil, read_path: nil)
+      def refresh!(catalog:, cap: CAP, progress: nil, workers: nil, read_path: nil, wait: WRITE_WAIT_S,
+                   announce: nil)
         started = clock
-        return Summary.new(sources: 0, cells: 0, pooled: 0, passages: 0, seconds: 0.0) unless available?(catalog)
+        unless available?(catalog)
+          return Summary.new(sources: 0, cells: 0, pooled: 0, passages: 0, seconds: 0.0,
+                             unwritten: [])
+        end
 
         stored = catalog[STAMPS].to_hash(:key, :value)
         current = global_stamps(cap)
         if current.any? { |key, value| stored[key] != value }
-          return rebuild!(catalog: catalog, cap: cap, progress: progress, workers: workers, read_path: read_path)
+          return rebuild!(catalog: catalog, cap: cap, progress: progress, workers: workers, read_path: read_path,
+                          wait: wait, announce: announce)
         end
 
         now = source_stamps(catalog)
         moved = now.reject { |key, value| stored[key] == value }.keys
         gone = stored.keys.grep(/\Asource:/) - now.keys
-        (moved + gone).each { |key| catalog[STAMPS].where(key: key).delete }
-        gone.each { |key| clear_source(catalog, Integer(key.delete_prefix("source:"))) }
+        write_window(catalog, "the vanished sources", wait) do
+          catalog.transaction do
+            (moved + gone).each { |key| catalog[STAMPS].where(key: key).delete }
+            gone.each { |key| clear_source(catalog, Integer(key.delete_prefix("source:"))) }
+          end
+        end
         ids = moved.map { |key| Integer(key.delete_prefix("source:")) }
         sources = catalog[:sources].where(id: ids).select_map(%i[id slug])
-        passages = build_sources(catalog, sources, cap, progress, workers, read_path)
-        write_stamps!(catalog, cap)
-        summary(catalog, moved.size, passages, started)
+        passages, unwritten = build_sources(catalog, sources, cap, progress, workers, read_path, wait, announce)
+        write_window(catalog, "the stamps", wait) { write_stamps!(catalog, cap, unwritten) }
+        summary(catalog, moved.size, passages, started, unwritten)
       end
 
       # Did a sync's load change what the strata read? Any added, revised
@@ -210,8 +236,11 @@ module Nabu
 
       # One line for the builder reports.
       def report_line(summary)
-        "passage strata #{summary.sources} sources · #{summary.passages} passages read · " \
-          "#{summary.cells} cells · #{summary.pooled} pooled (#{summary.seconds.round(1)}s)"
+        line = "passage strata #{summary.sources} sources · #{summary.passages} passages read · " \
+               "#{summary.cells} cells · #{summary.pooled} pooled (#{summary.seconds.round(1)}s)"
+        return line if summary.unwritten.empty?
+
+        "#{line} · left stale, the catalogue stayed locked: #{summary.unwritten.join(', ')}"
       end
 
       # The seed-independent pool rank of a passage urn (class note).
@@ -221,8 +250,8 @@ module Nabu
 
       # Read +sources+ ([id, slug] pairs), largest first, in forked
       # workers or in-process, and write each source's rows here as its
-      # result arrives. Returns the passages read.
-      def build_sources(catalog, sources, cap, progress, workers, read_path)
+      # result arrives. Returns [passages read, slugs left unwritten].
+      def build_sources(catalog, sources, cap, progress, workers, read_path, wait, announce)
         sizes = source_sizes(catalog)
         tasks = sources.sort_by { |id, _slug| [-sizes.fetch(id, 0).to_i, id] }
         path = read_path || catalog_file(catalog)
@@ -235,14 +264,53 @@ module Nabu
         end
         finish = ->(db) { db.disconnect unless db.equal?(catalog) }
         total = 0
+        unwritten = []
         pool = ReusePool.new(workers: workers, setup: setup, work: work, finish: finish)
         pool.map(tasks) do |id, slug, scan, seconds|
-          write_source(catalog, id, *scan)
+          begin
+            write_window(catalog, slug, wait) { write_source(catalog, id, *scan) }
+          rescue WriteTimeout => e
+            (announce || ->(line) { warn(line) }).call(e.message)
+            unwritten << slug
+            next
+          end
           passages = scan.first.values.sum
           total += passages
           progress&.call(slug, passages, seconds)
         end
-        total
+        [total, unwritten]
+      end
+
+      # Run one write of the build in the catalogue's write window: queued
+      # behind a sync's load like every writer (Nabu::CatalogWriteLock, the
+      # catalogue file's lock), and retried on a busy catalogue
+      # (Store.busy_error?) — every write is one transaction, so a retry
+      # never finds half of it. Past +wait+ seconds it raises WriteTimeout
+      # naming +what+.
+      def write_window(catalog, what, wait, &)
+        deadline = clock + wait
+        begin
+          file = catalog_file(catalog)
+          remaining = [deadline - clock, 0].max
+          if file
+            CatalogWriteLock.hold(db_dir: File.dirname(file), slug: "passage strata", timeout: remaining, &)
+          else
+            yield
+          end
+        rescue CatalogWriteLock::Timeout
+          raise WriteTimeout, timeout_line(what, wait)
+        rescue Sequel::DatabaseError => e
+          raise unless Store.busy_error?(e)
+          raise WriteTimeout, timeout_line(what, wait) if clock >= deadline
+
+          sleep(WRITE_RETRY_S)
+          retry
+        end
+      end
+
+      def timeout_line(what, wait)
+        "passage strata: could not write #{what} — the catalogue stayed locked for #{wait.round}s; " \
+          "it stays stale until the next build"
       end
 
       def source_sizes(catalog)
@@ -350,8 +418,11 @@ module Nabu
 
       # -- the stamps --------------------------------------------------------
 
-      def write_stamps!(catalog, cap)
-        rows = global_stamps(cap).merge(source_stamps(catalog))
+      # The stamps of this build; a source left +unwritten+ gets none (it
+      # reads stale).
+      def write_stamps!(catalog, cap, unwritten = [])
+        skipped = catalog[:sources].where(slug: unwritten).select_map(:id).map { |id| "source:#{id}" }
+        rows = global_stamps(cap).merge(source_stamps(catalog)).except(*skipped)
         catalog.transaction do
           catalog[STAMPS].delete
           catalog[STAMPS].import(%i[key value], rows.to_a)
@@ -412,17 +483,17 @@ module Nabu
         Digest::SHA256.hexdigest(CODE_FILES.map { |file| File.read(File.join(root, file)) }.join("\0"))[0, 16]
       end
 
-      def summary(catalog, sources, passages, started)
+      def summary(catalog, sources, passages, started, unwritten)
         Summary.new(sources: sources, cells: catalog[CELLS].count, pooled: catalog[POOL].count, passages: passages,
-                    seconds: clock - started)
+                    seconds: clock - started, unwritten: unwritten)
       end
 
       def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
       private_class_method :build_sources, :source_sizes, :catalog_file, :scan_source, :document_keys,
                            :live_passages, :passage_key, :page_quality, :write_source, :clear_source,
-                           :write_stamps!, :global_stamps, :source_stamps, :moment, :dates_checksums, :code_digest,
-                           :summary, :clock
+                           :write_stamps!, :write_window, :timeout_line, :global_stamps, :source_stamps, :moment,
+                           :dates_checksums, :code_digest, :summary, :clock
     end
   end
 end
