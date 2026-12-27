@@ -134,6 +134,33 @@ module Nabu
                    stages: build_stages(rows, denominators), unit: @unit, **denominator_fields(denominators))
       end
 
+      # Every dictionary shelf holding +form+ under the card's own keys
+      # (#dictionary_links' hop, uncapped by shelf), one Shelf per
+      # dictionary: its first entry, its title, language and licence class,
+      # and how many of its entries the form opens — the lemma page's list.
+      # The read is bounded by SHELF_ENTRIES_READ entries.
+      def shelves(form, language: nil)
+        return [] unless @catalog.table_exists?(:dictionary_entries)
+
+        rows = dictionary_rows(form, language).limit(SHELF_ENTRIES_READ)
+                                              .select_append(Sequel[:dictionaries][:title],
+                                                             Sequel[:dictionaries][:language],
+                                                             Sequel[:sources][:license_class])
+                                              .all
+        firsts = GlossMend.rows(@catalog, rows.uniq { |row| row[:slug] }, id_key: :entry_row_id)
+        counts = rows.group_by { |row| row[:slug] }.transform_values(&:size)
+        firsts.map do |row|
+          Shelf.new(slug: row[:slug], title: row[:title], language: row[:language], license_class: row[:license_class],
+                    urn: row[:urn], headword: row[:headword], gloss: row[:gloss], entries: counts.fetch(row[:slug]))
+        end
+      end
+
+      # One dictionary shelf holding a form (#shelves).
+      Shelf = Data.define(:slug, :title, :language, :license_class, :urn, :headword, :gloss, :entries)
+
+      # const: engine knob — entries read for the shelf list (a form opens a few dozen at most)
+      SHELF_ENTRIES_READ = 500
+
       private
 
       def empty_result(status, form, language, started, dictionary: [])
@@ -255,20 +282,25 @@ module Nabu
       def dictionary_links(form, language)
         return [] unless @catalog.table_exists?(:dictionary_entries)
 
-        ds = @catalog[:dictionary_entries]
-             .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
-             .where(dictionary_keys(form, language))
-             .where(Sequel[:dictionary_entries][:withdrawn] => false)
-        ds = ds.where(DictionaryLanguage.filter(@catalog, language)) if language
-        rows = ds.order(Sequel[:dictionaries][:slug], Sequel[:dictionary_entries][:entry_id])
-                 .limit(DICTIONARY_LIMIT)
-                 .select(Sequel[:dictionary_entries][:id].as(:entry_row_id), Sequel[:dictionaries][:slug],
-                         Sequel[:dictionary_entries][:urn], Sequel[:dictionary_entries][:headword],
-                         Sequel[:dictionary_entries][:gloss])
-                 .all
+        rows = dictionary_rows(form, language).limit(DICTIONARY_LIMIT).all
         # A gloss cut inside its entry's leading note reads as define shows it (GlossMend).
         GlossMend.rows(@catalog, rows, id_key: :entry_row_id)
                  .map { |row| DictionaryLink.new(**row.except(:entry_row_id)) }
+      end
+
+      # The entries the form opens (#dictionary_links, #shelves), in shelf
+      # and entry order.
+      def dictionary_rows(form, language)
+        ds = @catalog[:dictionary_entries]
+             .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
+             .join(:sources, id: Sequel[:dictionaries][:source_id])
+             .where(dictionary_keys(form, language))
+             .where(Sequel[:dictionary_entries][:withdrawn] => false)
+        ds = ds.where(DictionaryLanguage.filter(@catalog, language)) if language
+        ds.order(Sequel[:dictionaries][:slug], Sequel[:dictionary_entries][:entry_id])
+          .select(Sequel[:dictionary_entries][:id].as(:entry_row_id), Sequel[:dictionaries][:slug],
+                  Sequel[:dictionary_entries][:urn], Sequel[:dictionary_entries][:headword],
+                  Sequel[:dictionary_entries][:gloss])
       end
 
       def dictionary_keys(form, language)

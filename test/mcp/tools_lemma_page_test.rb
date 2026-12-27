@@ -1,0 +1,173 @@
+# frozen_string_literal: true
+
+require "test_helper"
+require "tmpdir"
+
+module MCP
+  # nabu_lemma's record for the lemma page of the local web front end:
+  # beside the card, the lemma's spellings (the lemma index's surface-form
+  # table), the dictionaries that hold it (named, with their licence
+  # class; held-out classes left out), the language names, a typed form
+  # resolved to its lemma(s), and — only when asked — the N earliest
+  # attesting passages, oldest first, never one of a held-out class.
+  # Every key is additive: the card's keys are unchanged.
+  class ToolsLemmaPageTest < Minitest::Test
+    def test_the_record_lists_the_lemmas_spellings_with_their_counts
+      with_corpus do |tools|
+        body = payload(tools.call("nabu_lemma", { "lemma" => "fero", "language" => "lat" }))
+        assert_equal "ok", body.fetch("status")
+        forms = body.fetch("forms")
+        assert_equal(%w[fert tulit], forms.map { |row| row.fetch("form") }.sort)
+        fert = forms.find { |row| row["form"] == "fert" }
+        assert_equal 3, fert.fetch("passages"), "counts are aggregates of every source"
+        assert_equal 2, body.fetch("forms_total")
+      end
+    end
+
+    def test_the_dictionaries_holding_it_are_named_and_held_out_shelves_left_out
+      with_corpus do |tools|
+        body = payload(tools.call("nabu_lemma", { "lemma" => "fero", "language" => "lat" }))
+        shelves = body.fetch("dictionaries")
+        assert_equal(["lewis-short"], shelves.map { |row| row.fetch("dictionary") })
+        shelf = shelves.first
+        assert_equal "Lewis and Short", shelf.fetch("title")
+        assert_equal "open", shelf.fetch("license_class")
+        assert_equal "fero", shelf.fetch("headword")
+        assert_equal "lat", shelf.fetch("language")
+        assert_equal "to bear", shelf.fetch("gloss")
+        assert_equal 2, shelf.fetch("entries"), "one row per dictionary, its entries under the form counted"
+        refute_includes JSON.generate(body), "secret-lexicon", "a held-out shelf is never named"
+      end
+    end
+
+    def test_the_languages_carry_their_names
+      with_corpus do |tools|
+        body = payload(tools.call("nabu_lemma", { "lemma" => "fero", "language" => "lat" }))
+        assert_equal "Latin", body.dig("language_names", "lat")
+      end
+    end
+
+    def test_the_earliest_passages_come_only_when_asked_oldest_first_and_never_held_out
+      with_corpus do |tools|
+        plain = payload(tools.call("nabu_lemma", { "lemma" => "fero", "language" => "lat" }))
+        refute plain.key?("earliest"), "the card alone stays as fast as it was"
+
+        body = payload(tools.call("nabu_lemma", { "lemma" => "fero", "language" => "lat", "earliest" => 2 }))
+        rows = body.fetch("earliest")
+        assert_equal(%w[urn:t:early:1 urn:t:lat:1], rows.map { |row| row.fetch("urn") })
+        first = rows.first
+        assert_equal "1st c. BCE", first.dig("date", "century")
+        assert_equal "composition", first.dig("date", "basis")
+        assert_equal "proiel", first.fetch("source")
+        assert_equal "Latin", first.fetch("language_name")
+        assert_match(/\[tulit\]/, first.fetch("snippet"))
+        refute_includes JSON.generate(body), "urn:r:", "a held-out passage is never among the earliest"
+        assert body.key?("earliest_undated"), "the undated count is said"
+      end
+    end
+
+    def test_earliest_is_bounded
+      with_corpus do |tools|
+        [0, 21, "3"].each do |bad|
+          assert_raises(Nabu::MCP::Tools::InvalidArguments, bad.inspect) do
+            tools.call("nabu_lemma", { "lemma" => "fero", "earliest" => bad })
+          end
+        end
+      end
+    end
+
+    # A form that is no lemma: the record names the lemma(s) it is a form
+    # of, most attested first, so a page can open the lemma.
+    def test_a_form_is_resolved_to_its_lemmas
+      with_corpus do |tools|
+        body = payload(tools.call("nabu_lemma", { "lemma" => "tulit", "language" => "lat" }))
+        assert_equal "unattested", body.fetch("status")
+        lemmas = body.fetch("form_of")
+        assert_equal(%w[fero tollo], lemmas.map { |row| row.fetch("lemma") })
+        assert_equal 2, lemmas.first.fetch("passages")
+        assert_equal %w[lat], lemmas.first.fetch("languages")
+      end
+    end
+
+    def test_the_record_carries_the_command_line
+      with_corpus do |tools|
+        body = payload(tools.call("nabu_lemma", { "lemma" => "fero", "language" => "lat" }))
+        assert_equal "nabu lemma fero --lang lat", body.fetch("command")
+        refute body.key?("command_note")
+        early = payload(tools.call("nabu_lemma", { "lemma" => "fero", "language" => "lat", "earliest" => 3 }))
+        assert_equal "nabu lemma fero --lang lat --earliest 3", early.fetch("command")
+        assert_match(/instead of the curve/, early.fetch("command_note"))
+      end
+    end
+
+    private
+
+    def payload(result) = JSON.parse(result[:content].fetch(0).fetch(:text))
+
+    def with_corpus
+      Dir.mktmpdir("nabu-lemma-page") do |root|
+        catalog_path = File.join(root, "catalog.sqlite3")
+        fulltext_path = File.join(root, "fulltext.sqlite3")
+        catalog = Nabu::Store.connect(catalog_path)
+        Nabu::Store.migrate!(catalog)
+        Nabu::Store.setup!(catalog)
+        seed(catalog)
+        fulltext = Nabu::Store.connect_fulltext(fulltext_path)
+        Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext)
+        Nabu::Query::LemmaFormIndex.ensure!(fulltext)
+        Nabu::Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: fulltext_path)
+        yield Nabu::MCP::Tools.new(catalog: catalog, fulltext: fulltext, lects: LabelRegistry.lects)
+      ensure
+        fulltext&.disconnect
+        catalog&.disconnect
+      end
+    end
+
+    # fero: spelled tulit in an early (1st c. BCE) and a later (1st c. CE)
+    # document, fert twice in the later one; tollo spelled tulit once; a
+    # held-out source holds the oldest fero of all.
+    def seed(catalog)
+      open = Nabu::Store::Source.create(slug: "proiel", name: "PROIEL", adapter_class: "X", license_class: "open")
+      closed = Nabu::Store::Source.create(slug: "closed", name: "C", adapter_class: "X", license_class: "restricted")
+      early = document(open, "urn:t:early", catalog: catalog, from: -60, to: -40)
+      passage(early, 1, [%w[fero tulit]])
+      later = document(open, "urn:t:lat", catalog: catalog, from: 50, to: 90)
+      passage(later, 1, [%w[fero tulit]])
+      passage(later, 2, [%w[fero fert], %w[tollo tulit]])
+      passage(later, 3, [%w[fero fert]])
+      passage(document(closed, "urn:r:old", catalog: catalog, from: -500, to: -480), 1, [%w[fero fert]])
+      shelf = Nabu::Store::Dictionary.create(source_id: open.id, slug: "lewis-short", title: "Lewis and Short",
+                                             language: "lat")
+      entry(shelf, "fero", "to bear")
+      entry(shelf, "fero", "to carry", id: "fero2")
+      secret = Nabu::Store::Dictionary.create(source_id: closed.id, slug: "secret-lexicon", title: "Secret",
+                                              language: "lat")
+      entry(secret, "fero", "hidden")
+    end
+
+    def document(source, urn, catalog:, from:, to:)
+      doc = Nabu::Store::Document.create(source_id: source.id, urn: urn, title: urn, language: "lat",
+                                         content_sha256: "x", revision: 1)
+      catalog[:document_axes].insert(document_id: doc.id, not_before: from, not_after: to,
+                                     date_class: "composition", axis_source: "test")
+      doc
+    end
+
+    def passage(doc, sequence, pairs)
+      tokens = pairs.map { |lemma, form| { "lemma" => lemma, "form" => form } }
+      text = pairs.map(&:last).join(" ")
+      Nabu::Store::Passage.create(document_id: doc.id, urn: "#{doc.urn}:#{sequence}", sequence: sequence,
+                                  language: "lat", text: text, text_normalized: text,
+                                  annotations_json: JSON.generate({ "tokens" => tokens }),
+                                  content_sha_raw: "x", revision: 1)
+    end
+
+    def entry(shelf, headword, gloss, id: headword)
+      Nabu::Store::DictionaryEntry.create(
+        dictionary_id: shelf.id, urn: "urn:nabu:dict:#{shelf.slug}:#{id}", entry_id: id,
+        key_raw: headword, headword: headword, headword_folded: headword, gloss: gloss,
+        body: "#{headword}, #{gloss}", content_sha256: "x", revision: 1, withdrawn: false
+      )
+    end
+  end
+end

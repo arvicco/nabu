@@ -133,6 +133,10 @@ module Nabu
           options: [option("lang"),
                     option("limit", tool_default: Tools::ETYM_DEFAULT_LIMIT, cli_default: ETYM_CLI_LIMIT,
                                     max: Tools::ETYM_MAX_LIMIT)]
+        },
+        "nabu_lemma" => {
+          command: "lemma", positional: "lemma",
+          options: [option("language", "--lang"), option("earliest")]
         }
       }.freeze
 
@@ -340,6 +344,14 @@ module Nabu
         if text(@args["expand"])
           note("The command line cannot open one word's further descendants yet; it prints the " \
                "line of descent as text.")
+        end
+        [positional, options]
+      end
+
+      def refine_lemma(positional, options)
+        if @args["earliest"]
+          note("The command line prints the earliest passages instead of the curve, not beside it; " \
+               "the same without the count prints the curve.")
         end
         [positional, options]
       end
