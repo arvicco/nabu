@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "test_helper"
+require "tmpdir"
 
 module Query
   # The entity card's snippets (Query::NameForms::SnippetFinder) on
@@ -104,6 +105,23 @@ module Query
       assert_equal 3, shares.size
       assert_equal here, forked.run(["Croesus"], limit: 100)
       assert_equal 41, here.hits.size
+    end
+
+    # The visible rows read in forked shares, on a catalog on disk, give
+    # the same card.
+    def test_visible_rows_read_in_workers_give_the_same_card
+      12.times { |i| passage("#{LEAD * (i % 4)}Croesus #{i}.", stored: "\u0001") }
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      here = Nabu::Query::NameForms.new(catalog: @catalog, fulltext: @fulltext).run(["Croesus"], limit: 100)
+      path = File.join(Dir.mktmpdir("nabu-name-forms"), "catalog.sqlite3")
+      file_catalog = StoreTestDB::Templates.copy!(from: @catalog, to: Nabu::Store.connect(path))
+      forked = Nabu::Query::NameForms.new(catalog: file_catalog, fulltext: @fulltext, snippet_workers: 3,
+                                          snippet_fork_floor: 0, visible_fork_floor: 0)
+      assert_equal 3, forked.send(:visible_shares, (1..12).to_a).size
+      assert_equal here, forked.run(["Croesus"], limit: 100)
+    ensure
+      file_catalog&.disconnect
+      FileUtils.rm_rf(File.dirname(path)) if path
     end
 
     # A passage that holds no listed form as a word in its stored glyphs

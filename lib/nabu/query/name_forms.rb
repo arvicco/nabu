@@ -53,8 +53,11 @@ module Nabu
       # one process — a fork costs more than it saves there; a speed
       # choice, not a corpus claim.
       SNIPPET_FORK_FLOOR = 2_000_000
+      # const: union size from which the visible rows are read in forked shares — a speed choice
+      VISIBLE_FORK_FLOOR = 2_000
+      VISIBLE = %i[id document_id source license_class].freeze
       # const: the processes the command line places a large card's snippets in — measured on the live library
-      SNIPPET_WORKERS = 3
+      SNIPPET_WORKERS = 6
 
       # Whether a name can be asked by form at all: letters (with marks),
       # spaces, apostrophes and hyphens, at least three letters. Authority
@@ -78,11 +81,13 @@ module Nabu
       # their stored texts pass +snippet_fork_floor+ bytes
       # (Query::ForkMap); 1 places them here. The snippets are the same
       # either way.
-      def initialize(catalog:, fulltext:, snippet_workers: 1, snippet_fork_floor: SNIPPET_FORK_FLOOR)
+      def initialize(catalog:, fulltext:, snippet_workers: 1, snippet_fork_floor: SNIPPET_FORK_FLOOR,
+                     visible_fork_floor: VISIBLE_FORK_FLOOR)
         @catalog = catalog
         @fulltext = fulltext
         @snippet_workers = snippet_workers.to_i
         @snippet_fork_floor = snippet_fork_floor
+        @visible_fork_floor = visible_fork_floor
       end
 
       # +names+: the name and any further forms or other-language names of
@@ -172,8 +177,37 @@ module Nabu
       # -- the catalog side ------------------------------------------------
 
       # The union's live rows in catalog order (id, document, source,
-      # effective licence class), read in chunks by primary key.
+      # effective licence class), read in chunks by primary key. Reading a
+      # passage's withdrawn flag reads its row, the whole text of a
+      # book-length passage with it, so a large union is read in
+      # +snippet_workers+ forked shares at once (the disk serves them side
+      # by side), each on its own read-only connection.
       def visible_rows(ids, source:)
+        shares = visible_shares(ids)
+        return visible_chunk(ids, source) if shares.one?
+
+        path = @catalog.opts[:database].to_s
+        pending = ForkMap.start(shares.drop(1)) do |share|
+          @catalog = Store.connect(path, readonly: true)
+          visible_chunk(share, source).map { |row| row.values_at(*VISIBLE) }
+        end
+        first = begin
+          visible_chunk(shares.first, source)
+        rescue StandardError
+          pending.abandon
+          raise
+        end
+        first + pending.finish.flat_map { |rows| rows.map { |values| VISIBLE.zip(values).to_h } }
+      end
+
+      def visible_shares(ids)
+        path = @catalog.opts[:database].to_s
+        forkable = @snippet_workers > 1 && ids.size >= @visible_fork_floor && ForkMap.available? &&
+                   !path.empty? && File.file?(path)
+        forkable ? ids.each_slice((ids.size.to_f / @snippet_workers).ceil).to_a : [ids]
+      end
+
+      def visible_chunk(ids, source)
         ids.each_slice(ID_CHUNK).flat_map do |chunk|
           visible_passages(lang: nil, license: nil, source: source)
             .where(Sequel[:passages][:id] => chunk)
