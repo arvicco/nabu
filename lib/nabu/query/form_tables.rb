@@ -341,6 +341,15 @@ module Nabu
             end
             db[side].multi_insert(pending) unless pending.empty?
           end
+          # Built beside the live table first; a source that yields no key
+          # where the lane held rows keeps the lane and fails (the builders'
+          # law, Store::BuilderWrite). This file is the form tables' own,
+          # not the catalogue, so the catalogue's write window does not
+          # apply.
+          if keys.zero? && db.table_exists?(table) && !db[table].empty?
+            db.drop_table?(side)
+            Store::BuilderWrite.empty_build!("form tables (#{lane})", reason: "#{File.basename(source)} yields no key")
+          end
           db.transaction do
             db.drop_table?(table)
             db.rename_table(side, table)

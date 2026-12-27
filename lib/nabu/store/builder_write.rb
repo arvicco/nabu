@@ -85,6 +85,13 @@ module Nabu
         end
       end
 
+      # The dataset of +table+, or an always-empty one while the table does
+      # not exist (a +rows+ callable for a builder that drops and re-creates
+      # its table inside the replace).
+      def rows_of(db, table)
+        db.table_exists?(table) ? db[table] : db.from(Sequel.as(Sequel.lit("(SELECT 1)"), :none)).where(false)
+      end
+
       # Raise the empty-build error for +builder+ (+reason+ names why the
       # build found nothing): for a builder that knows before any write
       # that it has nothing to write where its table holds rows.

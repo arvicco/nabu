@@ -92,6 +92,21 @@ module Nabu
 
       module_function
 
+      # The stages of +summary+ that ended without writing what they were
+      # asked to (a builder that could not build, a source left stale):
+      # one report line each, empty when every stage wrote. The rake task
+      # exits non-zero on any — a pass is never reported done over a table
+      # it left unbuilt. (A builder whose build came out empty where rows
+      # were held raises instead: Store::BuilderWrite::EmptyBuild.)
+      def failures(summary)
+        lines = []
+        terms = summary.century_terms
+        lines << Store::CenturyTermWords.report_line(terms) if terms&.problem
+        strata = summary.passage_strata
+        lines << Store::PassageStrata.report_line(strata) if strata && !strata.unwritten.empty?
+        lines
+      end
+
       # +ledger+: the history ledger the builders' wall times land in
       # (Store::StageTimings), nil = not recorded; +clock+ the seconds
       # source (monotonic; injectable for tests).

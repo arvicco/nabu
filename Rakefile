@@ -1838,6 +1838,8 @@ namespace :builders do
     puts "  #{Nabu::Store::CenturyWords.report_line(summary.century_words)}"
     puts "  #{Nabu::Store::CenturyTermWords.report_line(summary.century_terms)}"
     puts "  #{Nabu::Store::PassageStrata.report_line(summary.passage_strata)}"
+    failures = Nabu::Ops::BuilderRefresh.failures(summary)
+    abort "builders:refresh: #{failures.size} stage(s) did not write — #{failures.join('; ')}" if failures.any?
   ensure
     catalog&.disconnect
     ledger&.disconnect
@@ -1931,6 +1933,7 @@ namespace :builders do
                                               scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "passage strata",
                                               seconds: summary.seconds, rows: summary.passages)
     puts builder.report_line(summary)
+    abort "builders:passage_strata: sources left stale — #{summary.unwritten.join(', ')}" if summary.unwritten.any?
   ensure
     catalog&.disconnect
     ledger&.disconnect

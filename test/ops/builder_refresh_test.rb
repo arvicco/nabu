@@ -329,4 +329,15 @@ class BuilderRefreshTest < Minitest::Test
       assert_equal first, @catalog[:document_facets].count, "re-running never accretes"
     end
   end
+
+  # A stage that could not write is named, so the rake task exits non-zero.
+  def test_failures_name_the_stages_that_did_not_write
+    summary = Dir.mktmpdir { |dir| Nabu::Ops::BuilderRefresh.run(catalog: @catalog, config: hybrid_config(dir)) }
+    lines = Nabu::Ops::BuilderRefresh.failures(summary)
+    assert_equal 1, lines.size, "no index file: the frequent-word table is not built"
+    assert_match(/century terms NOT BUILT/, lines.first)
+    strata = summary.passage_strata.with(unwritten: %w[seal])
+    assert_match(/left stale, the catalogue stayed locked: seal/,
+                 Nabu::Ops::BuilderRefresh.failures(summary.with(passage_strata: strata)).last)
+  end
 end
