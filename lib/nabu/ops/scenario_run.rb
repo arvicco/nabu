@@ -75,6 +75,8 @@ module Nabu
     #                                                 its fails_as)
     #   * right, but a command over the ceiling or
     #     its max_seconds                          → slow
+    #   * right, but a command over its card or
+    #     reader budget                            → slow (OVER BUDGET)
     #   * otherwise                                → pass
     #
     # Only read commands run (READ_VERBS: the reader's commands as
@@ -83,8 +85,8 @@ module Nabu
     # command with another verb or a writing flag (WRITING_FLAG, the
     # reader's own WRITING_FLAGS) is never run. The budgets (every reader
     # command under READER_BUDGET_S, cards under CARD_BUDGET_S, nothing over
-    # CEILING_S) list each breach by name; only the ceiling decides a
-    # verdict.
+    # CEILING_S) list each breach by name, and a right answer over any of
+    # them does not pass: it is slow, reported OVER BUDGET.
     #
     # `export` writes files, so it runs only as one of its tables
     # (EXPORT_TABLES) with `--out` appended: a directory of its own under a
@@ -176,7 +178,13 @@ module Nabu
       # +rewritten+ is the scenario's own `rewritten:` note (free text: a
       # scenario that could not be made to pass, re-written for a like task
       # that can), or nil.
-      Verdict = Data.define(:id, :persona, :task, :recorded, :verdict, :reasons, :commands, :checked, :rewritten)
+      # +over_budget+ is true when a right answer was slow only by a card
+      # or reader budget breached under the ceiling: the verdict is then
+      # slow (over budget does not pass) and the reasons are the breaches.
+      Verdict = Data.define(:id, :persona, :task, :recorded, :verdict, :reasons, :commands, :checked, :rewritten,
+                            :over_budget) do
+        def initialize(over_budget: false, **rest) = super
+      end
 
       Report = Data.define(:skipped, :path, :date, :verdicts, :breaches) do
         def tally = VERDICTS.to_h { |name| [name, verdicts.count { |each| each.verdict == name }] }
@@ -311,7 +319,8 @@ module Nabu
                    "#{report.failing.size} of #{total} scenario(s) do not pass; the gate stops:"
                  end
         report.failing.each do |each|
-          lines << format("%<verdict>-11s %<id>-4s %<persona>s — %<task>s", verdict: LABELS[each.verdict], id: each.id,
+          label = each.over_budget ? "OVER BUDGET" : LABELS[each.verdict]
+          lines << format("%<verdict>-11s %<id>-4s %<persona>s — %<task>s", verdict: label, id: each.id,
                                                                             persona: each.persona || "-",
                                                                             task: each.task || "-")
           each.reasons.each { |reason| lines << "              #{reason}" }
@@ -393,9 +402,18 @@ module Nabu
         # lands under it, and it is gone once the verdict is reached.
         Dir.mktmpdir("nabu-scenario-") do |scratch|
           commands, outcomes = run_commands(texts, scratch)
-          commands.each { |command| breach(id, command)&.then { |line| breaches << line } }
+          mine = commands.filter_map { |command| breach(id, command) }
+          breaches.concat(mine)
           verdict, reasons, checked = decide(Array(scenario["expect"]), commands, outcomes)
-          Verdict.new(**base, verdict: verdict, reasons: reasons, commands: commands, checked: checked)
+          # Over a card or reader budget does not pass, though the answer
+          # is right: the scenario is slow, its reasons the breaches.
+          over = verdict == "pass" && !mine.empty?
+          if over
+            verdict = "slow"
+            reasons = mine.map { |line| line.delete_prefix("#{id} ") }
+          end
+          Verdict.new(**base, verdict: verdict, reasons: reasons, commands: commands, checked: checked,
+                              over_budget: over)
         end
       end
 

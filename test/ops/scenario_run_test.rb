@@ -182,7 +182,7 @@ class ScenarioRunTest < Minitest::Test
               "keywords --lang grc --century -4" => ["Ἀθηναῖος", 1.0] }
     run_set([scenario], table) do |report, calls|
       assert_equal 2, calls.size
-      assert_equal "pass", verdict(report, 26)
+      assert_equal "slow", verdict(report, 26), "right, but over the reader budget: it does not pass"
       assert_match(/collocates.*reader budget 3\.0 s/, report.breaches.join("\n"))
     end
   end
@@ -300,11 +300,22 @@ class ScenarioRunTest < Minitest::Test
     card = { "id" => 12, "commands" => ["show urn:x:1"], "expect" => [{ "must_include" => "x" }] }
     reader = { "id" => 4, "commands" => ["search x"], "expect" => [{ "must_include" => "x" }] }
     run_set([card, reader], { "show urn:x:1" => ["x", 2.5], "search x" => ["x", 3.5] }) do |report, _|
-      assert_equal "pass", verdict(report, 12), "a budget breach under the ceiling is listed, not a verdict"
-      assert_equal "pass", verdict(report, 4)
+      assert_equal "slow", verdict(report, 12), "a right answer over its budget does not pass"
+      assert_equal "slow", verdict(report, 4)
+      assert(report.verdicts.all?(&:over_budget))
       assert_equal 2, report.breaches.size
       assert_match(/card budget 2\.0 s/, report.breaches.join("\n"))
       assert_match(/reader budget 3\.0 s/, report.breaches.join("\n"))
+      text = Nabu::Ops::ScenarioRun.render(report).join("\n")
+      assert_match(/^OVER BUDGET 12\b/, text)
+      assert_match(/took 2\.5 s, over the card budget 2\.0 s/, text)
+      assert_match(/^OVER BUDGET 4\b/, text)
+      assert_match(/do not pass: 12, 4/, Nabu::Ops::ScenarioRun.gate_failure(report))
+    end
+    run_set([card], { "show urn:x:1" => ["x", 1.5] }) do |report, _|
+      assert_equal "pass", verdict(report, 12)
+      refute report.verdicts.first.over_budget
+      assert_nil Nabu::Ops::ScenarioRun.gate_failure(report)
     end
   end
 
@@ -729,7 +740,7 @@ class ScenarioRunTest < Minitest::Test
 
   def test_front_end_routes_carry_the_budget_of_their_tool
     run_front([show_scenario], { SHOW_ARGV.join(" ") => [SHOW_JSON, 2.5] }) do |report, _, _, _|
-      assert_equal "pass", verdict(report, 105)
+      assert_equal "slow", verdict(report, 105), "a route over its tool's card budget does not pass"
       assert_match(/105 command 1 .* over the card budget 2\.0 s/, report.breaches.join("\n"))
     end
     run_front([show_scenario], { SHOW_ARGV.join(" ") => [SHOW_JSON, 12.0] }) do |report, _, _, _|
