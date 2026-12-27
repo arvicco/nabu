@@ -4,6 +4,7 @@ require "digest"
 
 require_relative "types"
 require_relative "axes"
+require_relative "passage_strata_check"
 require_relative "../languages"
 require_relative "../script_check"
 require_relative "../timeline"
@@ -270,7 +271,7 @@ module Nabu
       # per-cell cap, or more than the live ceiling to read from the sources
       # changed since the build — with the reason in draw_note.
       def prepared_draw(license_classes)
-        state = Store::PassageStrata.state(@catalog)
+        state = Store::PassageStrata.quick_state(@catalog)
         return scan_because("#{state.reason} (`rake builders:passage_strata` builds them)") unless state.ready
 
         slugs = @catalog[:sources].to_hash(:id, :slug)
