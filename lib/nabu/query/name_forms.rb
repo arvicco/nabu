@@ -6,6 +6,7 @@ require_relative "../normalize"
 require_relative "../store"
 require_relative "catalog_join"
 require_relative "fork_map"
+require_relative "../store/source_aggregates"
 
 module Nabu
   module Query
@@ -81,13 +82,17 @@ module Nabu
       # their stored texts pass +snippet_fork_floor+ bytes
       # (Query::ForkMap); 1 places them here. The snippets are the same
       # either way.
+      # +indexed_live+: whether a form-lane passage of a source whose
+      # index slice is current is taken as live without reading its row
+      # (#indexed_rows; the same rows either way).
       def initialize(catalog:, fulltext:, snippet_workers: 1, snippet_fork_floor: SNIPPET_FORK_FLOOR,
-                     visible_fork_floor: VISIBLE_FORK_FLOOR)
+                     visible_fork_floor: VISIBLE_FORK_FLOOR, indexed_live: true)
         @catalog = catalog
         @fulltext = fulltext
         @snippet_workers = snippet_workers.to_i
         @snippet_fork_floor = snippet_fork_floor
         @visible_fork_floor = visible_fork_floor
+        @indexed_live = indexed_live
       end
 
       # +names+: the name and any further forms or other-language names of
@@ -102,12 +107,11 @@ module Nabu
         lemma_ids = lemma_passage_ids(variants)
         all_forms = form_list(names, variants)
         forms = all_forms.first(MAX_FORMS)
-        form_ids = form_passage_ids(forms)
-        marked_ids = marked ? marked.call((names + forms).uniq) : []
+        form_ids, marked_ids = form_and_marked(forms, marked ? -> { marked.call((names + forms).uniq) } : -> { [] })
 
         lanes = { marked: Set.new(marked_ids), lemma: Set.new(lemma_ids), form: Set.new(form_ids) }
         union = (lanes[:marked] | lanes[:lemma] | lanes[:form]).to_a.sort
-        rows = visible_rows(union, source: source)
+        rows = visible_rows(union, source: source, indexed: lanes[:form])
         kept = rows.reject { |row| exclude_licenses.include?(row[:license_class]) }
         kept_ids = Set.new(kept.map { |row| row[:id] })
 
@@ -165,6 +169,27 @@ module Nabu
         words.empty? ? nil : words.join(" ")
       end
 
+      # [the form lane's ids, the marked lane's ids]. With workers given and
+      # the index on disk, the form lane's MATCH runs in a forked process
+      # on its own connection while the marked lane is read here.
+      def form_and_marked(forms, marked)
+        path = @fulltext&.opts&.dig(:database).to_s
+        forkable = @snippet_workers > 1 && !forms.empty? && ForkMap.available? && !path.empty? && File.file?(path)
+        return [form_passage_ids(forms), marked.call] unless forkable
+
+        pending = ForkMap.start([forms]) do |share|
+          @fulltext = Store.connect_fulltext(path, readonly: true)
+          form_passage_ids(share)
+        end
+        marked_ids = begin
+          marked.call
+        rescue StandardError
+          pending.abandon
+          raise
+        end
+        [pending.finish.first, marked_ids]
+      end
+
       def form_passage_ids(forms)
         return [] if forms.empty? || @fulltext.nil? || !@fulltext.table_exists?(Store::Indexer::TABLE)
 
@@ -182,23 +207,91 @@ module Nabu
       # book-length passage with it, so a large union is read in
       # +snippet_workers+ forked shares at once (the disk serves them side
       # by side), each on its own read-only connection.
-      def visible_rows(ids, source:)
+      def visible_rows(ids, source:, indexed: Set.new)
         shares = visible_shares(ids)
-        return visible_chunk(ids, source) if shares.one?
+        return visible_share(ids, source, indexed) if shares.one?
 
         path = @catalog.opts[:database].to_s
         pending = ForkMap.start(shares.drop(1)) do |share|
           @catalog = Store.connect(path, readonly: true)
-          visible_chunk(share, source).map { |row| row.values_at(*VISIBLE) }
+          visible_share(share, source, indexed).map { |row| row.values_at(*VISIBLE) }
         end
         first = begin
-          visible_chunk(shares.first, source)
+          visible_share(shares.first, source, indexed)
         rescue StandardError
           pending.abandon
           raise
         end
         first + pending.finish.flat_map { |rows| rows.map { |values| VISIBLE.zip(values).to_h } }
       end
+
+      # One share's visible rows in id order: the form-lane passages of
+      # current sources without their rows (#indexed_rows), the rest read.
+      def visible_share(ids, source, indexed)
+        quick, rest = indexed_rows(ids, indexed, source)
+        rows = visible_chunk(rest, source)
+        quick.empty? ? rows : (quick + rows).sort_by { |row| row[:id] }
+      end
+
+      # [the visible rows of the form-lane passages read without their
+      # passage rows, the ids left to read]. A source whose index slice is
+      # recorded current holds the live passages of live documents only
+      # (Query::CenturyCounts' note), so a passage the index MATCHed there
+      # is live: its document comes off the passage → document index and
+      # the rest off its document. Read whole as before: every other id,
+      # a source not recorded current, and a document either edition rule
+      # of the visibility test may apply to (a retired or a Perseus-family
+      # edition with a CTS urn — the rules read the passage's urn).
+      def indexed_rows(ids, indexed, source)
+        return [[], ids] unless @indexed_live && !indexed.empty? && indexed_reads?
+
+        current = Set.new(@catalog[Store::SourceAggregates::TABLE].where(fts_behind: false).select_map(:source_id))
+        candidates, rest = ids.partition { |id| indexed.include?(id) }
+        documents = passage_documents(candidates)
+        meta = document_meta(documents.values.uniq)
+        quick = []
+        candidates.each do |id|
+          doc = meta[documents[id]]
+          next rest << id if doc.nil? || !current.include?(doc[:source_id]) || doc[:edition]
+          next if doc[:withdrawn] || (source && doc[:source] != source)
+
+          quick << { id: id, document_id: documents[id], source: doc[:source], license_class: doc[:license_class] }
+        end
+        [quick, rest.sort]
+      end
+
+      def indexed_reads?
+        Store::SourceAggregates.available?(@catalog) &&
+          @catalog.indexes(:passages).key?(:passages_id_document_index)
+      end
+
+      def passage_documents(ids)
+        ids.each_slice(ID_CHUNK).with_object({}) do |chunk, out|
+          @catalog.from(Sequel.lit("passages AS p INDEXED BY passages_id_document_index"))
+                  .where(Sequel[:p][:id] => chunk).select_map([Sequel[:p][:id], Sequel[:p][:document_id]])
+                  .each { |id, document_id| out[id] = document_id }
+        end
+      end
+
+      def document_meta(ids)
+        documents = Sequel[:documents]
+        sources = Sequel[:sources]
+        cts = Sequel.like(documents[:urn], "urn:cts:%")
+        edition = Sequel.&(cts, Sequel.|({ documents[:retired_upstream] => true },
+                                         { sources[:adapter_class] => EDITION_COVERAGE_ADAPTERS }))
+        ids.each_slice(ID_CHUNK).with_object({}) do |chunk, out|
+          @catalog[:documents].join(:sources, id: documents[:source_id]).where(documents[:id] => chunk)
+                              .select(documents[:id], documents[:source_id], documents[:withdrawn],
+                                      sources[:slug].as(:source), license_expr.as(:license_class),
+                                      Sequel.case([[edition, true]], false).as(:edition))
+                              .each do |row|
+                                out[row[:id]] =
+                                  row.merge(edition: flag?(row[:edition]), withdrawn: flag?(row[:withdrawn]))
+                              end
+        end
+      end
+
+      def flag?(value) = [true, 1].include?(value)
 
       def visible_shares(ids)
         path = @catalog.opts[:database].to_s
