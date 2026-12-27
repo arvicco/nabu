@@ -188,6 +188,8 @@ module Nabu
         nabu char AN --as component      # every cuneiform compound with AN
         nabu char water --as sense       # signs meaning water, by script
         nabu char seoi2 --as cantonese   # every character read seoi2
+        nabu char "Morohashi 14913"      # the Han card a dictionary number names (棄)
+        nabu char "GSR 535"              # every character of a Karlgren series
     HELP
     option :json, type: :boolean, default: false,
                   desc: "Sign cards only: emit the frozen machine-readable contract"
@@ -817,6 +819,7 @@ module Nabu
       def print_unicode_lens(lens)
         say "also used in: #{lens.script_extensions.join(' · ')}" if lens.script_extensions.any?
         say "direction: #{lens.bidi[:label]}" if lens.bidi
+        Nabu::Query::UnicodeLens.name_field_lines(lens.name_fields).each { |line| say line }
         return if lens.related.empty?
 
         pieces = lens.related.map { |row| "#{row.glyph} #{row.codepoint} (#{row.relation})" }
@@ -1329,6 +1332,7 @@ module Nabu
         print_char_sinoxenic(card)
         print_char_pedagogy(card)
         print_char_desk_reference(card)
+        Nabu::Query::HanKeys.text_lines(card.unihan_keys).each { |line| say line }
         print_char_diachronic(card)
         print_char_corpus(card)
         print_char_search_affordances(card)

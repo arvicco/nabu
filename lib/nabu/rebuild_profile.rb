@@ -71,6 +71,7 @@ module Nabu
       entry_facets: "entry facets",       # the dictionary-entry facet projection
       hiero_postings: "hiero postings",   # P103: the AED per-text glyph census
       sign_concordances: "sign concordances", # the OSL 00etc concordances on the sign ids
+      han_keys: "han keys", # the Unihan dictionary positions and structure keys
       lect_journal: "lect journal",       # P70: the re-minted lect journal
       lect_facets: "lect facets",         # P58-4: the flattened lect axis
       dictionary_stats: "dictionary stats", # P106-1: the dictionary-group census

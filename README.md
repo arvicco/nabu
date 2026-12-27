@@ -143,7 +143,15 @@ Eight screens:
   runic cards link the held texts about their letters (In Lebor Ogaim;
   the Old English Rune Poem at the rune's stanza). The choice stays in
   the address, so an answer can be
-  linked; a miss says so plainly and offers the nearest names.
+  linked; a miss says so plainly and offers the nearest names. Where a
+  sign's Unicode name states its number, sound value or traditional name
+  (Linear B B008 a, Ugaritic alpa, runic fehu, Old Turkic Orkhon b of the
+  front series, Anatolian L. 1 EGO), the card shows it as a field with its
+  source; a Han card adds the character's dictionary keys from Unihan
+  (Kangxi, Hanyu Da Zidian, Morohashi, Guangyun and Karlgren positions,
+  the phonetic series, Cangjie and four-corner codes, Cantonese), and any
+  of those keys opens the card or the list it names ("Morohashi 14913",
+  "GSR 535").
 - **Concordance** — keyword in context, counted by language, century and
   source, ordered by the neighbouring word, paged, the lines saved as a
   file.

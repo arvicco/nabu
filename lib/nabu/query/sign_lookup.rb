@@ -7,6 +7,8 @@ require_relative "hiero_card"
 require_relative "char"
 require_relative "unicode_card"
 require_relative "sign_search_lens"
+require_relative "han_index_lens"
+require_relative "sign_number_lens"
 
 module Nabu
   module Query
@@ -75,12 +77,13 @@ module Nabu
         "unicode-name" => "a Unicode code point or name, whole or by its words (U+10900, " \
                           "PHOENICIAN LETTER ALF, fehu)",
         "sign" => "any sign lens: a cuneiform glyph, name, value or list number, or a hieroglyph"
-      }.merge(SignSearchLens::QUALIFIERS).freeze
+      }.merge(SignSearchLens::QUALIFIERS).merge(HanKeys::QUALIFIERS).freeze
 
       # Older and spoken forms of the same words.
       ALIASES = { "reading" => "han-reading", "pinyin" => "han-reading", "value" => "cuneiform-value",
                   "name" => "sign-name", "gardiner" => "hieroglyph", "character" => "han",
-                  "unicode" => "unicode-name", "codepoint" => "unicode-name" }.merge(SignSearchLens::ALIASES).freeze
+                  "unicode" => "unicode-name", "codepoint" => "unicode-name" }.merge(SignSearchLens::ALIASES)
+                .merge(HanKeys::QUALIFIER_ALIASES).freeze
 
       # The readings the Han reading lens searches, and the ones held that
       # are searched when the reading is asked in their own language.
@@ -328,6 +331,8 @@ module Nabu
         HanReadingLens,
         IdentityLens,
         UnicodeLens,
+        HanIndexLens,
+        SignNumberLens,
         *SignSearchLens::LENSES
       ].freeze
 

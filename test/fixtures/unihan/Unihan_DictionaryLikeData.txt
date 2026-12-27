@@ -1,0 +1,117 @@
+# Unihan_DictionaryLikeData.txt
+# Date: 2025-07-24 00:00:00 GMT [KL]
+# Unicode Version 17.0.0
+#
+# Unicode Character Database
+# © 2025 Unicode®, Inc.
+# Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
+# For terms of use and license, see https://www.unicode.org/terms_of_use.html
+#
+# For documentation, see https://www.unicode.org/reports/tr38/
+#
+# This file contains data on the following fields from the Unihan database:
+#	kAlternateTotalStrokes
+#	kCangjie
+#	kCheungBauer
+#	kFenn
+#	kFourCornerCode
+#	kGradeLevel
+#	kHDZRadBreak
+#	kHKGlyph
+#	kMojiJoho
+#	kPhonetic
+#	kStrange
+#	kUnihanCore2020
+#
+U+3403	kCangjie	OML
+U+3403	kStrange	O
+U+340A	kCangjie	GN
+U+340A	kMojiJoho	MJ067956
+U+340B	kCangjie	GN
+U+340B	kMojiJoho	MJ067957
+U+349A	kCangjie	OBMP
+U+349A	kMojiJoho	MJ000118
+U+4E00	kCangjie	M
+U+4E00	kFenn	1A
+U+4E00	kFourCornerCode	1000.0
+U+4E00	kGradeLevel	1
+U+4E00	kHDZRadBreak	⼀[U+2F00]:10001.010
+U+4E00	kHKGlyph	0001
+U+4E00	kMojiJoho	MJ006294
+U+4E00	kPhonetic	1499
+U+4E00	kUnihanCore2020	GHJKMPT
+U+4E9A	kCangjie	MTC
+U+4E9A	kFourCornerCode	1010
+U+4E9A	kPhonetic	2*
+U+4E9A	kUnihanCore2020	GH
+U+4E9C	kCangjie	XMLLM
+U+4E9C	kFourCornerCode	1010.6
+U+4E9C	kMojiJoho	MJ006454
+U+4E9C	kPhonetic	2
+U+4E9C	kUnihanCore2020	J
+U+4E9E	kCangjie	MLLM
+U+4E9E	kFenn	247C
+U+4E9E	kFourCornerCode	1010.7
+U+4E9E	kGradeLevel	3
+U+4E9E	kHKGlyph	0056
+U+4E9E	kMojiJoho	MJ006456 MJ006456:E0101 MJ056837:E0102
+U+4E9E	kPhonetic	2
+U+4E9E	kUnihanCore2020	HJKMPT
+U+4EBA	kCangjie	O
+U+4EBA	kFenn	429A
+U+4EBA	kFourCornerCode	8000.0
+U+4EBA	kGradeLevel	1
+U+4EBA	kHDZRadBreak	⼈[U+2F08]:10101.100
+U+4EBA	kHKGlyph	0067
+U+4EBA	kMojiJoho	MJ006493
+U+4EBA	kPhonetic	1489
+U+4EBA	kUnihanCore2020	GHJKMPT
+U+4F53	kCangjie	ODM
+U+4F53	kFourCornerCode	2523.0
+U+4F53	kMojiJoho	MJ006637 MJ006637:E0101 MJ006638:E0102
+U+4F53	kPhonetic	771 1088
+U+4F53	kUnihanCore2020	GHJMPT
+U+5929	kCangjie	MK
+U+5929	kFenn	462A
+U+5929	kFourCornerCode	1043.0
+U+5929	kGradeLevel	4
+U+5929	kHKGlyph	0838
+U+5929	kMojiJoho	MJ009454
+U+5929	kPhonetic	992 1337
+U+5929	kUnihanCore2020	GHJKMPT
+U+611B	kCangjie	BBPE
+U+611B	kFenn	411A
+U+611B	kFourCornerCode	2024.7
+U+611B	kGradeLevel	1
+U+611B	kHKGlyph	1391
+U+611B	kMojiJoho	MJ011752 MJ011752:E0101 MJ011751:E0102 MJ057515:E0103
+U+611B	kPhonetic	994
+U+611B	kUnihanCore2020	HJKMPT
+U+68C4	kCangjie	YITD
+U+68C4	kFenn	110D
+U+68C4	kFourCornerCode	0090.4
+U+68C4	kGradeLevel	4
+U+68C4	kHKGlyph	1934
+U+68C4	kMojiJoho	MJ014032 MJ014032:E0101 MJ014033:E0102
+U+68C4	kPhonetic	456
+U+68C4	kUnihanCore2020	HJKMPT
+U+7231	kCangjie	BBKE
+U+7231	kFourCornerCode	2040
+U+7231	kMojiJoho	MJ016742
+U+7231	kPhonetic	994
+U+7231	kUnihanCore2020	G
+U+9AD4	kCangjie	BBTWT
+U+9AD4	kFourCornerCode	7521.8
+U+9AD4	kGradeLevel	1
+U+9AD4	kHKGlyph	4622
+U+9AD4	kMojiJoho	MJ028895
+U+9AD4	kPhonetic	771
+U+9AD4	kUnihanCore2020	HJKMPT
+U+9B75	kCangjie	NFCSH
+U+9B75	kFourCornerCode	2832.7
+U+9B75	kMojiJoho	MJ029073 MJ029073:E0101 MJ029074:E0102
+U+9B75	kPhonetic	353*
+U+9B75	kUnihanCore2020	HMT
+U+2000B	kMojiJoho	MJ030319 MJ030320:E0101 MJ030319:E0103
+
+# EOF

@@ -3,6 +3,8 @@
 require_relative "../normalize"
 require_relative "../ucd"
 require_relative "../char_dispatch"
+require_relative "../sign_name_grammar"
+require_relative "../sign_values"
 require_relative "../store/indexer"
 require_relative "char"
 require_relative "sign_notes"
@@ -51,7 +53,8 @@ module Nabu
       Match = Data.define(:codepoint, :glyph, :name, :script)
       LanguageCount = Data.define(:code, :name, :passages)
       Attestation = Data.define(:passages, :languages)
-      Card = Data.define(:identity, :script_extensions, :bidi, :related, :attestation, :translingual, :texts)
+      Card = Data.define(:identity, :script_extensions, :bidi, :related, :attestation, :translingual, :texts,
+                         :name_fields)
       Result = Data.define(:input, :card, :matches, :total, :nearest)
 
       SOURCE = "ucd"
@@ -115,7 +118,9 @@ module Nabu
           related: related(char),
           attestation: attestation(char.glyph),
           translingual: @notes.translingual(char.glyph),
-          texts: @notes.texts(glyph: char.glyph, script_code: identity.script_code)
+          texts: @notes.texts(glyph: char.glyph, script_code: identity.script_code),
+          name_fields: Nabu::SignNameGrammar.fields(identity.name, aliases: identity.chart_aliases) +
+                       Nabu::SignValues.fields(codepoint)
         )
       end
 
@@ -310,6 +315,7 @@ module Nabu
         end
         related = card.related.map { |row| "#{row.glyph} #{row.codepoint} (#{row.relation})" }
         lines << "related: #{related.join(' · ')}" if related.any?
+        lines.concat(name_field_lines(card.name_fields))
         identity.chart_aliases.each { |name| lines << "charts: = #{name}" }
         identity.chart_notes.first(Char::CHART_NOTE_CAP).each { |note| lines << "charts: * #{note}" }
         identity.see_also.first(Char::CHART_SEE_ALSO_CAP).each do |ref|
@@ -317,6 +323,12 @@ module Nabu
         end
         lines.concat(attestation_lines(card.attestation, identity.glyph))
         lines.concat(SignNotes.text_lines(translingual: card.translingual, texts: card.texts))
+      end
+
+      # The fields the sign's name gives (Nabu::SignNameGrammar), each with
+      # its source.
+      def self.name_field_lines(fields)
+        fields.map { |field| "#{field.label}: #{field.value} (#{field.source})" }
       end
 
       def self.list_lines(result)

@@ -48,6 +48,14 @@ module Nabu
         "words (water); `as` cantonese · korean · vietnamese · middle-chinese · old-chinese — every Han " \
         "character read so (seoi2 · 수 · thuỷ · syijX · *s.turʔ). Under `as` any these searches answer " \
         "only when no other lens did. " \
+        "The Unicode card's `name_fields` are what the sign's Unicode name states (Linear B " \
+        "Bennett number and value, letter names, rune names, Old Turkic vowel class, Laroche " \
+        "numbers and logogram names), each with its `source`. The Han card's `unihan_keys` give " \
+        "its dictionary positions (Kangxi, Hanyu Da Zidian, Morohashi, Guangyun, Karlgren GSR), " \
+        "structure keys (phonetic series, Cangjie, four-corner) and Cantonese readings; a " \
+        "dictionary's name and number (Morohashi 14913, GSR 535a, Cangjie YITD; `as` han-index) " \
+        "opens the one character's Han card (with `key`) or lists those sharing it (kind: " \
+        "\"han-index\", `matches`, `total`). " \
         "Any other input that is no held sign answers a miss: card null, " \
         "`note` (\"No sign is held under …\"), `nearest` (the sign names nearest a mistyped " \
         "one, [] when none) and `takes` (what the tool takes). Absent data is null/[], never " \

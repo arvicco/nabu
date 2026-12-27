@@ -171,7 +171,16 @@ descent where the entry states them (ᚠ: the reconstructed name fehu
 "cattle", /f/, probably from the Etruscan 𐌅 and the Phoenician waw);
 an Ogham card links In Lebor Ogaim, the medieval Irish treatise on the
 ogham letters, and a runic card the Old English Rune Poem, opened at the
-rune's own stanza. Something that is not a sign gets a plain "no sign
+rune's own stanza. Where the Unicode name states a sign's number, sound
+value or traditional name (Linear B 𐀀 B008, a; Ugaritic alpa; runic fehu;
+an Old Turkic letter's vowel class; an Anatolian hieroglyph's Laroche
+number and logogram name), the card shows it as a field with its source.
+A Han card also gives the character's dictionary keys from Unihan: its
+place in the Kangxi zidian, the Hanyu Da Zidian, Morohashi, the Guangyun
+and Karlgren's Grammata Serica, its phonetic series, Cangjie and
+four-corner codes and Cantonese readings; typed with the dictionary's name
+("Morohashi 14913", "GSR 535"), a key opens the character's card or lists
+every character that shares it. Something that is not a sign gets a plain "no sign
 is held" answer; a mistyped name gets the nearest names. Where your computer lacks a font for a sign, a box shows
 beside the codes; the screen names the fonts that help (Noto Sans
 Egyptian Hieroglyphs, Noto Sans Cuneiform, Segoe UI Historic).

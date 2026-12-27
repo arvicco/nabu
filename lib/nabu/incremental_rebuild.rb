@@ -793,6 +793,10 @@ module Nabu
       ledgered_stage(ledger, "sign_concordances") do
         Store::SignConcordances.rebuild!(catalog: db, canonical_dir: @config.canonical_dir)
       end
+      progress&.stage("han keys")
+      ledgered_stage(ledger, "han_keys") do
+        Store::HanKeys.rebuild!(catalog: db, canonical_dir: @config.canonical_dir)
+      end
       [axes, facets]
     end
 

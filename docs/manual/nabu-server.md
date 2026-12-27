@@ -193,6 +193,44 @@ from every Ogham card, the Old English Rune Poem from every runic card,
 opened at the rune's own stanza where the poem has one. The same notes
 are printed by `nabu char` and given by the assistants' sign tool.
 
+Many historic scripts write a sign's number, sound value or traditional
+name into its Unicode name, and the card reads them back out under "What
+the name tells", each with its source: Linear B's Bennett number, sign
+class and value or sense (𐀀 B008, syllabogram, a; 𐂀 B100, ideogram,
+man), Linear A's GORILA number and the Linear B sign it shares, the
+Cypro-Minoan number, the sound values of the Cypriot syllabary, Old
+Persian, Brahmi, Kharoshthi and Meroitic, the letter names of
+Phoenician, Ugaritic, Gothic, Ogham, Georgian, Armenian, Coptic,
+Glagolitic, Hebrew, Syriac, Aramaic and the other alphabets named that
+way (alf, alpa, ahsa, beith), the rune names by tradition with the rune's
+value (ᚠ fehu · feoh · fe, f), the Old Turkic variety, consonant and
+vowel class (Orkhon b of the front series), the Old Hungarian letter name
+and value, and the Anatolian hieroglyph's Laroche number with its
+logogram name or syllabic value from the code charts (L. 1, EGO). For
+the Ugaritic, Gothic and Phoenician alphabets, whose names give the
+letter's name but not its value, the card adds the sound value and the
+letter's place in its alphabet from a standard handbook, named beside
+the field (𐎀 alpa: ʾa, position 1 of 30 in the abecedary). Where a
+name's shape is unclear the card says nothing rather than guess. A
+Linear B Bennett number (`B008`, `B100`), a Linear A number of a sign
+shared with Linear B (`AB001`) or a Cypro-Minoan number (`CM001`) opens
+that sign's card.
+
+The Han card adds the character's dictionary keys, from the Unihan
+database: its place in the Kangxi zidian, the Hanyu Da Zidian, Morohashi's
+Dai Kan-Wa jiten, the Song edition of the Guangyun and Karlgren's
+Grammata Serica Recensa, its phonetic series (Casey), its Cangjie and
+four-corner codes, and its Cantonese readings. Each of those keys is also
+a way in: the dictionary's name and the number (`Morohashi 14913`,
+`GSR 535a`, `Kangxi 531.150`, `Guangyun 353.14`, `HDZ 21237.070`,
+`phonetic 456`, `Cangjie YITD`, `four-corner 0090.4`) opens the card of
+the one character it names, or lists every character that shares it (a
+Karlgren series `GSR 535`, a Cangjie code, a Kangxi page), each a link to
+its card. A bare number is read this way only when the choice names
+the dictionary (`576a` with the choice "Karlgren (Grammata Serica)
+number"; on the command line `nabu char 576a --as karlgren`); otherwise
+it stays a sign-list number.
+
 Something that is not a sign gets a plain answer saying so; a mistyped
 sign name or Unicode name gets the nearest names, each a link.
 
@@ -215,6 +253,8 @@ as:
 | Sense (signs meaning it) | every cuneiform sign, hieroglyph and Han character one of whose glosses carries the words (`water`, `high water`) |
 | Cantonese, Korean, Vietnamese reading | every Han character read so in that language (`seoi` or `seoi2`; `swu` or `수`; `thuy` or `thuỷ`) |
 | Middle Chinese, Old Chinese reading | every Han character with that Baxter–Sagart reading (`syijX`; `*s.turʔ`) |
+| Han dictionary number or code | a Han dictionary's name and number or code (`Morohashi 14913`, `GSR 535a`, `Cangjie YITD`) |
+| Karlgren, Morohashi, Kangxi, Guangyun, Hanyu Da Zidian, phonetic series, Cangjie, four-corner | the bare number or code in that one dictionary (`576a`, `6053`, `727.020`, `353.14`, `21237.070`, `456`, `YITD`, `0090.4`) |
 
 With "Any", each reading that answers is a section of its own, headed
 by what it found and how many ("cuneiform value: KIN", "Han reading:

@@ -654,6 +654,10 @@ module Nabu
       if entry.slug == Store::SignConcordances::SOURCE_SLUG
         Store::SignConcordances.rebuild!(catalog: @db, canonical_dir: @config.canonical_dir)
       end
+      # The Han dictionary keys follow the unihan cone the same way.
+      if entry.slug == Store::HanKeys::SOURCE_SLUG
+        Store::HanKeys.rebuild!(catalog: @db, canonical_dir: @config.canonical_dir)
+      end
       return if load_report.nil?
 
       # The lect slice on EVERY load, a no-op one included (FacetBuilder

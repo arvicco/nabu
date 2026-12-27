@@ -1,0 +1,215 @@
+# Unihan_DictionaryIndices.txt
+# Date: 2025-07-24 00:00:00 GMT [KL]
+# Unicode Version 17.0.0
+#
+# Unicode Character Database
+# © 2025 Unicode®, Inc.
+# Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
+# For terms of use and license, see https://www.unicode.org/terms_of_use.html
+#
+# For documentation, see https://www.unicode.org/reports/tr38/
+#
+# This file contains data on the following fields from the Unihan database:
+#	kCheungBauerIndex
+#	kCihaiT
+#	kCowles
+#	kDaeJaweon
+#	kFennIndex
+#	kGSR
+#	kHanYu
+#	kIRGDaeJaweon
+#	kIRGHanyuDaZidian
+#	kIRGKangXi
+#	kKangXi
+#	kKarlgren
+#	kLau
+#	kMatthews
+#	kMeyerWempe
+#	kMorohashi
+#	kNelson
+#	kSBGY
+#	kSMSZD2003Index
+#
+U+3403	kIRGKangXi	0079.021
+U+3403	kKangXi	0079.021
+U+340A	kIRGKangXi	0084.071
+U+340A	kKangXi	0084.071
+U+340B	kIRGKangXi	0084.071
+U+340B	kKangXi	0084.071
+U+349A	kFennIndex	602.04
+U+349A	kHanYu	10231.080
+U+349A	kIRGHanyuDaZidian	10231.080
+U+349A	kIRGKangXi	0119.320
+U+349A	kKangXi	0119.320
+U+349A	kMatthews	7140
+U+349A	kMorohashi	01222
+U+349A	kSBGY	282.39 397.13
+U+4E00	kCihaiT	1.101
+U+4E00	kCowles	5133
+U+4E00	kDaeJaweon	0129.010
+U+4E00	kFennIndex	216.01 217.06 218.01 220.06
+U+4E00	kGSR	0394a
+U+4E00	kHanYu	10001.010
+U+4E00	kIRGDaeJaweon	0129.010
+U+4E00	kIRGHanyuDaZidian	10001.010
+U+4E00	kIRGKangXi	0075.010
+U+4E00	kKangXi	0075.010
+U+4E00	kKarlgren	175
+U+4E00	kLau	3341
+U+4E00	kMatthews	3016
+U+4E00	kMeyerWempe	3837
+U+4E00	kMorohashi	00001
+U+4E00	kNelson	0001
+U+4E00	kSBGY	468.40
+U+4E00	kSMSZD2003Index	1.01
+U+4E9A	kHanYu	10017.140
+U+4E9A	kIRGHanyuDaZidian	10017.140
+U+4E9A	kIRGKangXi	0087.081
+U+4E9A	kKangXi	0087.081
+U+4E9A	kSMSZD2003Index	13.07
+U+4E9C	kDaeJaweon	0183.190
+U+4E9C	kHanYu	10021.010
+U+4E9C	kIRGDaeJaweon	0183.190
+U+4E9C	kIRGHanyuDaZidian	10021.010
+U+4E9C	kIRGKangXi	0087.111
+U+4E9C	kKangXi	0087.111
+U+4E9C	kMorohashi	00272
+U+4E9C	kNelson	0043
+U+4E9E	kCihaiT	73.202
+U+4E9E	kCowles	9
+U+4E9E	kDaeJaweon	0183.200
+U+4E9E	kFennIndex	612.07
+U+4E9E	kGSR	0805a
+U+4E9E	kHanYu	10023.020
+U+4E9E	kIRGDaeJaweon	0183.200
+U+4E9E	kIRGHanyuDaZidian	10023.020
+U+4E9E	kIRGKangXi	0087.130
+U+4E9E	kKangXi	0087.130
+U+4E9E	kKarlgren	209
+U+4E9E	kLau	6
+U+4E9E	kMatthews	7225
+U+4E9E	kMeyerWempe	7
+U+4E9E	kMorohashi	00274 00274:E0101
+U+4E9E	kNelson	0045
+U+4E9E	kSBGY	421.43
+U+4E9E	kSMSZD2003Index	13.09 5.05
+U+4EBA	kCihaiT	80.201
+U+4EBA	kCowles	5115.5 5117
+U+4EBA	kDaeJaweon	0190.010
+U+4EBA	kFennIndex	226.01
+U+4EBA	kGSR	0388a
+U+4EBA	kHanYu	10101.100
+U+4EBA	kIRGDaeJaweon	0190.010
+U+4EBA	kIRGHanyuDaZidian	10101.100
+U+4EBA	kIRGKangXi	0091.010
+U+4EBA	kKangXi	0091.010
+U+4EBA	kLau	3328
+U+4EBA	kMatthews	3097
+U+4EBA	kMeyerWempe	3823
+U+4EBA	kMorohashi	00344
+U+4EBA	kNelson	0339
+U+4EBA	kSBGY	102.23
+U+4EBA	kSMSZD2003Index	17.03
+U+4F53	kCihaiT	97.202
+U+4F53	kDaeJaweon	0208.030
+U+4F53	kFennIndex	514.03
+U+4F53	kHanYu	10130.010
+U+4F53	kIRGDaeJaweon	0208.030
+U+4F53	kIRGHanyuDaZidian	10130.010
+U+4F53	kIRGKangXi	0098.130
+U+4F53	kKangXi	0098.130
+U+4F53	kMatthews	6246
+U+4F53	kMorohashi	00509 00509:E0101 00540:E0102
+U+4F53	kNelson	0405
+U+4F53	kSBGY	283.25
+U+4F53	kSMSZD2003Index	26.06
+U+5929	kCihaiT	358.401
+U+5929	kCowles	4355
+U+5929	kDaeJaweon	0500.020
+U+5929	kFennIndex	523.01 524.01
+U+5929	kGSR	0361a
+U+5929	kHanYu	10522.010
+U+5929	kIRGDaeJaweon	0500.020
+U+5929	kIRGHanyuDaZidian	10522.010
+U+5929	kIRGKangXi	0248.040
+U+5929	kKangXi	0248.040
+U+5929	kLau	3057
+U+5929	kMatthews	6361
+U+5929	kMeyerWempe	3089
+U+5929	kMorohashi	05833
+U+5929	kNelson	0016
+U+5929	kSBGY	133.14
+U+5929	kSMSZD2003Index	146.05
+U+611B	kCihaiT	538.101
+U+611B	kCowles	3099
+U+611B	kDaeJaweon	0732.020
+U+611B	kFennIndex	2.06
+U+611B	kGSR	0508a
+U+611B	kHanYu	42323.010
+U+611B	kIRGDaeJaweon	0732.020
+U+611B	kIRGHanyuDaZidian	42323.010
+U+611B	kIRGKangXi	0395.130
+U+611B	kKangXi	0395.130
+U+611B	kKarlgren	3
+U+611B	kLau	2427
+U+611B	kMatthews	9
+U+611B	kMeyerWempe	2147
+U+611B	kMorohashi	10947:E0102
+U+611B	kNelson	2829
+U+611B	kSBGY	390.35
+U+611B	kSMSZD2003Index	227.16 144.15 407.13
+U+68C4	kCihaiT	702.401
+U+68C4	kCowles	1034
+U+68C4	kDaeJaweon	0920.030
+U+68C4	kFennIndex	41.01
+U+68C4	kGSR	0535a
+U+68C4	kHanYu	21237.070
+U+68C4	kIRGDaeJaweon	0920.030
+U+68C4	kIRGHanyuDaZidian	21237.070
+U+68C4	kIRGKangXi	0531.150
+U+68C4	kKangXi	0531.150
+U+68C4	kLau	1161
+U+68C4	kMatthews	550
+U+68C4	kMeyerWempe	699
+U+68C4	kMorohashi	14913 14913:E0101
+U+68C4	kNelson	0326
+U+68C4	kSBGY	353.14
+U+68C4	kSMSZD2003Index	320.11
+U+7231	kHanYu	32033.110
+U+7231	kIRGHanyuDaZidian	32033.110
+U+7231	kIRGKangXi	0689.091
+U+7231	kKangXi	0689.091
+U+7231	kSMSZD2003Index	407.06
+U+9AD4	kCihaiT	1513.501
+U+9AD4	kCowles	4315
+U+9AD4	kDaeJaweon	1978.020
+U+9AD4	kGSR	0597i
+U+9AD4	kHanYu	74419.030
+U+9AD4	kIRGDaeJaweon	1978.020
+U+9AD4	kIRGHanyuDaZidian	74419.030
+U+9AD4	kIRGKangXi	1451.060
+U+9AD4	kKangXi	1451.060
+U+9AD4	kKarlgren	538
+U+9AD4	kLau	3022
+U+9AD4	kMatthews	6246
+U+9AD4	kMeyerWempe	2983
+U+9AD4	kMorohashi	45291
+U+9AD4	kNelson	5245
+U+9AD4	kSBGY	268.27
+U+9AD4	kSMSZD2003Index	791.23
+U+9B75	kCihaiT	1526.403
+U+9B75	kDaeJaweon	2000.120
+U+9B75	kHanYu	74678.120
+U+9B75	kIRGDaeJaweon	2000.120
+U+9B75	kIRGHanyuDaZidian	74678.120
+U+9B75	kIRGKangXi	1466.360
+U+9B75	kKangXi	1466.360
+U+9B75	kMorohashi	46023 46023:E0101
+U+9B75	kSBGY	110.55 278.48 279.07 396.23
+U+2000B	kHanYu	10012.050
+U+2000B	kIRGHanyuDaZidian	10012.050
+U+2000B	kIRGKangXi	0077.061
+U+2000B	kKangXi	0077.061
+U+2000B	kMorohashi	00026:E0101
+
+# EOF

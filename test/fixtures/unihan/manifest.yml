@@ -24,3 +24,11 @@ files:
     url: https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip
     whole: false
     trim: member Unihan_IRGSources.txt -> the kRSUnicode/kTotalStrokes lines (+ one ignored kIRG_GSource) for 5 codepoints incl. 棄 (P37-4 radical-stroke field expansion); recipe in README.md
+  - path: Unihan_DictionaryIndices.txt
+    url: https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip
+    whole: false
+    trim: member Unihan_DictionaryIndices.txt (11 MB) -> all lines of the same 17 codepoints under the full comment header (the Han dictionary keys); recipe in README.md
+  - path: Unihan_DictionaryLikeData.txt
+    url: https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip
+    whole: false
+    trim: member Unihan_DictionaryLikeData.txt (3.9 MB) -> all lines of the same 17 codepoints under the full comment header (the Han dictionary keys); recipe in README.md
