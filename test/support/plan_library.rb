@@ -137,7 +137,20 @@ module PlanLibrary
                               display_path: File.join(project, "display.yml"))
     Nabu::Rebuild.new(config: config, registry: Nabu::SourceRegistry.load(sources_path), parse_workers: 1).run
     forget_statistics(config.db_dir)
+    save_result_set(config)
     config
+  end
+
+  # One saved result set in the library's own save area, so `rerun` runs
+  # a saved search on the library and reads its library state, as a
+  # reader's rerun does (the record is the reader's own, never derived).
+  def self.save_result_set(config)
+    record = Nabu::Query::SavedSet::Record.new(
+      name: "logos", command: "search", arguments: ["λόγος"], options: { "limit" => 2 },
+      command_line: "nabu search λόγος --limit 2", saved_on: "2026-12-27", nabu_version: Nabu::VERSION,
+      state_id: nil, state_since: nil, total: 0, addresses: []
+    )
+    Nabu::SavedSetShelf.new(dir: Nabu::SavedSetShelf.dir(config)).write(record)
   end
 
   # The rebuild's ANALYZE measures a few dozen documents, and SQLite plans

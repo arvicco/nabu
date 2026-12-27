@@ -246,6 +246,10 @@ surfaces:
         reason: 'the place card counts the documents that carry an unmatched place by reading every live document''s metadata (810,000 on the live library) at each call; it belongs in a precompiled count'
         mend: true
         live_only: true
+  rerun:
+    probes:
+      - [rerun, --list]
+      - [rerun, logos]
   person:
     probes:
       - [person, Cicero]
@@ -265,9 +269,8 @@ surfaces:
     probes:
       - [export, passages, --lang, grc, --stratum, century, --per-cell, 5, --seed, 7, --format, csv]
     scans:
-      - table: 'documents'
-        reason: 'the sample checks that its prepared strata are current by a checksum over every dated document''s axes, grouped by source, at each call (810,000 documents on the live library); the check belongs in a stamp written with the strata'
-        mend: true
+      - table: 'document_axes'
+        reason: 'the sample checks that its prepared strata are current in one pass over the document-grain date rows (a row count and one checksum, no join), compared with the stamps written with the strata; it replaces a read grouped by source through the documents table, and only a source whose stamp no longer adds up is read on its own'
   axis:
     probes:
       - [axis]
