@@ -3,8 +3,8 @@
 require "test_helper"
 
 # Böhtlingk's shorter Petersburg dictionary (PW) on the CdslDictionary
-# base. Trimmed-real fixture: 3 records of xml/pw.xml (a 1 · the starred a
-# 3 · me, with a correction inside a citation) + the licence header
+# base. Trimmed-real fixture: 5 records of xml/pw.xml (a 1 · the starred a
+# 3 · arha · arhant · me, with a correction inside a citation) + the licence header
 # specimen.
 class PwTest < Minitest::Test
   include StoreTestDB
@@ -13,7 +13,7 @@ class PwTest < Minitest::Test
   def cdsl_adapter_class = Nabu::Adapters::Pw
   def cdsl_slug = "pw"
   def cdsl_code = "pw"
-  def cdsl_entry_ids = %w[1 3 88557]
+  def cdsl_entry_ids = %w[1 3 9864 9872 88557]
   def cdsl_meta_language = "German"
 
   def test_the_starred_key2_stays_verbatim
@@ -26,6 +26,15 @@ class PwTest < Minitest::Test
 
   def test_the_gloss_skips_the_root_sign_and_the_headword
     assert_equal "enklitischer Gen. und Dat. zu ahám ich. Nach", cdsl_entry("88557").gloss
+  end
+
+  # A first sense that holds only its number and grammar labels ("1〉
+  # Adj. (f. ā)") is no gloss: the German meaning is the italic of the
+  # first sense that carries one, without its sense number.
+  def test_the_gloss_is_the_first_italic_sense_never_a_sense_number_and_a_label
+    assert_equal "verdienend, würdig, Ansprüche —, ein Recht habend auf; die Ergänzung im Acc., Infin. " \
+                 "oder im Comp. vorangehend. *stotum gelobt zu werden", cdsl_entry("9864").gloss
+    assert_equal "verdienend, Ansprüche auf Etwas (Acc.) habend", cdsl_entry("9872").gloss
   end
 
   # The awkward one: <ls><chg><old>PISHEL .</old><new>PISCHEL</new></chg></ls>.

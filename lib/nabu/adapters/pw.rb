@@ -45,7 +45,9 @@ module Nabu
       CODE = "pw"
       DICTIONARY_SLUG = "pw"
       TITLE = "Sanskrit-Wörterbuch in kürzerer Fassung (Böhtlingk, 1879–1889) — Sanskrit–German"
-      PARSER_OPTIONS = { citation_works: { "ṚV." => MwSigla::WORKS.fetch("RV.") } }.freeze
+      # The German meanings are italic; a sense division often holds only
+      # its number and grammar labels (CdslDictionaryParser italic_glosses).
+      PARSER_OPTIONS = { citation_works: { "ṚV." => MwSigla::WORKS.fetch("RV.") }, italic_glosses: true }.freeze
     end
   end
 end
