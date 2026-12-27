@@ -887,6 +887,24 @@ $ bin/nabu axis celtic
 $ bin/nabu search μηνιν --axis celtic
 ```
 
+**Two tiers.** Every text source is filed in one of two tiers. The print
+tier holds the printed books of 1500–1800 — the early English, American
+and eighteenth-century books keyed by hand, the large machine-read
+collections of early European print, and the Japanese rare-books
+collection; the core is everything else, from the oldest tablets to
+nineteenth- and twentieth-century literature. A source is print when
+nine-tenths of its dated text is from 1500 on and it is held as the
+printed book itself; letters and records, editions of older works, and
+the oldest written record of a language stay in the core. `nabu list`
+marks each print source and states the tier's size, `nabu status SOURCE`
+names the source's tier, and both take `--tier core` or `--tier print`.
+Search still reads both tiers.
+
+```
+$ bin/nabu list --tier print
+$ bin/nabu status eebo-tcp
+```
+
 Your own material — scanned grammars, offprints, notes against any
 passage — and the commands that keep the collection itself in order
 (enabling and syncing shelves, health checks, rebuilds, backups, moving

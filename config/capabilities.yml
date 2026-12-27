@@ -99,7 +99,7 @@ capabilities:
     surfaces: {cli: [entity, sense], mcp: [nabu_entity]}
     layers: [entity_index, passage_lemmas, passages_fts, facets_timeline, dictionaries, catalog]
   holdings_census:
-    desc: what the library holds and its sync state — shelves, sources, axes, kinds
+    desc: what the library holds and its sync state — shelves, sources, axes, kinds, index tiers (core · printed books of 1500–1800)
     surfaces: {cli: [status, list, kind, axis, changelog], mcp: [nabu_status]}
     layers: [catalog, facets_timeline, shelf_indexes, loan_index, source_dossiers, ledger, project_config,
              instance_config]

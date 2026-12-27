@@ -26,6 +26,11 @@ module Nabu
       --remote probes every upstream first (the same code path as
       `health --remote`, persisting each verdict) and renders the fresh
       drift column — the one-command informed-update flow.
+
+      Every text source sits in one of two index tiers: print (the printed
+      books of 1500–1800) or core (everything else). While any shown row
+      is print the table carries a tier column; `status SOURCE` names the
+      tier in words; --tier core|print shows one tier's rows only.
     HELP
     option :remote, type: :boolean, default: false,
                     desc: "Probe every upstream first (same as health --remote), persist, then show fresh drift"
@@ -39,6 +44,8 @@ module Nabu
     option :disabled, type: :boolean, default: false,
                       desc: "The complement view: ONLY the rows nabu enable would add " \
                             "(shelves are always enabled and never appear)"
+    option :tier, type: :string, enum: Nabu::SourceRegistry::TIERS,
+                  desc: "Only the sources of one index tier: core, or print (the printed books of 1500–1800)"
     def status(*slugs)
       refuse_all_with_disabled!("status")
       slugs = slugs.map { |name| name.to_s.strip }.reject(&:empty?)
@@ -79,7 +86,8 @@ module Nabu
         # An EMPTY --disabled complement renders no table (the "No sources
         # registered." banner belongs to a truly empty registry, not to an
         # exhausted menu — the stderr footer carries the all-enabled state).
-        say status_report(view.registry, db, ledger, slug) unless view.disabled && view.registry.slugs.empty?
+        shown = tier_scope(view.registry)
+        say status_report(shown, db, ledger, slug) unless view.disabled && shown.slugs.empty?
         # `status --axis` is SCOPED (P44-r1 addendum): the grouped table, then an
         # enable hint for the axes' not-yet-enabled members — never the
         # whole-library `enabled:` footer. Bare status keeps that footer.
@@ -218,6 +226,13 @@ module Nabu
         nabu list coptic-scriptorium --loans grc --limit 10
                                                  # the most Greek-saturated books
 
+      The index tiers: every text source sits in the print tier (the
+      printed books of 1500–1800) or the core (everything else). The
+      census marks a print source's row `tier=print` and closes with the
+      print tier's size; --tier core|print narrows the census (and --axis)
+      to one tier.
+        nabu list --tier print                   # the printed books of 1500–1800
+
       Use cases: enumerate a shelf without sqlite3 one-liners; a license
       audit before an export; eyeballing what an ingest actually filed.
     HELP
@@ -271,6 +286,8 @@ module Nabu
     option :"by-adopted", type: :boolean, default: false,
                           desc: "Census only: order by adoption date, newest first (the recentness " \
                                 "view the pre-sort file order used to give; each row shows its date)"
+    option :tier, type: :string, enum: Nabu::SourceRegistry::TIERS,
+                  desc: "Only the sources of one index tier: core, or print (the printed books of 1500–1800)"
     def list(slug = nil)
       refuse_all_with_disabled!("list")
       slug = slug.to_s.strip
@@ -307,7 +324,7 @@ module Nabu
         view = focus_view(config, registry, catalog: catalog)
         warn_focus_drift(view)
         census = query.census
-        rows = scoped_census(census, view)
+        rows = tier_rows(scoped_census(census, view), registry)
         axes = selected_axes(registry.axes, registry)
         print_census_by_axis(rows, axes, registry)
         # A SCOPED request (P44-r1 addendum): no whole-library `enabled:`
@@ -322,7 +339,7 @@ module Nabu
         view = focus_view(config, registry, catalog: catalog)
         warn_focus_drift(view)
         census = query.census # once: the footer below reads the same rows
-        rows = scoped_census(census, view)
+        rows = tier_rows(scoped_census(census, view), registry)
         if options[:"by-adopted"]
           # Adoption recency (the field the alphabetic reorder made
           # explicit) — newest first, the date leading each row.
@@ -330,7 +347,7 @@ module Nabu
         elsif view.disabled
           print_disabled_census(view, rows)
         else
-          print_census(rows, options[:long] ? query.descriptions : nil)
+          print_census(rows, options[:long] ? query.descriptions : nil, print_slugs: registry.tier_slugs("print"))
         end
         # The hidden side here is CENSUS rows the view dropped (catalog-backed,
         # so orphan slugs the registry no longer carries still count).
@@ -529,16 +546,44 @@ module Nabu
         end
       end
 
-      def print_census(rows, descriptions = nil)
+      def print_census(rows, descriptions = nil, print_slugs: [])
         return say("nothing held yet — run nabu sync") if rows.empty?
 
         width = rows.map { |row| row.slug.length }.max
         rows.each do |row|
-          say "#{row.slug.ljust(width)}  #{census_fragments(row).join('  ')}"
+          fragments = census_fragments(row)
+          # The index tier (architecture §5): a print source says so; the
+          # core is the unmarked default (zero fields suppressed).
+          fragments << "tier=print" if print_slugs.include?(row.slug)
+          say "#{row.slug.ljust(width)}  #{fragments.join('  ')}"
           description = descriptions && descriptions[row.slug]
           say "#{' ' * (width + 2)}#{truncate_line(description)}" if description
         end
         say census_summary(rows)
+        print_tier_line(rows.select { |row| print_slugs.include?(row.slug) })
+      end
+
+      # The print tier's share of the shown census, in words — silent when
+      # no shown row is print.
+      def print_tier_line(rows)
+        return if rows.empty?
+
+        say "print tier (#{Nabu::SourceRegistry::TIER_LABELS.fetch('print')}): " \
+            "#{pluralize(rows.size, 'source')}, #{rows.sum(&:passages)} passages"
+      end
+
+      # `--tier` (status, list): the registry narrowed to one index tier,
+      # or the registry itself when no tier is asked.
+      def tier_scope(registry)
+        options[:tier] ? registry.in_tier(options[:tier]) : registry
+      end
+
+      # `list --tier`: the census rows of that tier only (a row the
+      # registry no longer carries reads as core, the default).
+      def tier_rows(rows, registry)
+        return rows unless options[:tier]
+
+        rows.select { |row| (registry[row.slug]&.tier || Nabu::SourceRegistry::DEFAULT_TIER) == options[:tier] }
       end
 
       # Resolve the --axis value to the ordered Axis list to render (P35-1).

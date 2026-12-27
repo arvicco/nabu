@@ -46,7 +46,7 @@ module Nabu
 
     # Pre-computed COMPACT column widths (global, so alignment is stable across
     # groups) plus the per-slug mark/holdings maps and the db/ledger handles.
-    Layout = Data.define(:slug_w, :col2_w, :mark_w, :holdings_w, :marks, :holdings, :db, :ledger)
+    Layout = Data.define(:slug_w, :col2_w, :tier_w, :mark_w, :holdings_w, :marks, :holdings, :db, :ledger)
     private_constant :Layout
 
     # Pre-computed LONG-table column widths + per-slug label/count/license maps.
@@ -117,6 +117,7 @@ module Nabu
       lines << detail_line("holds", module_summary(entry, source, canonical_dir)) if entry.feature_module? && db
       count_pairs(entry, source).each { |label, value| lines << detail_line(label, group_thousands(value)) }
       lines << detail_line("license", license_class(entry, source))
+      lines << detail_line("tier", "#{entry.tier} — #{SourceRegistry::TIER_LABELS.fetch(entry.tier)}") if entry.source?
       lines << detail_line("last sync", last_run_detail(slug, ledger))
       lines << detail_line("status", run_status_word(slug, ledger))
       lines.join("\n")
@@ -146,6 +147,9 @@ module Nabu
       Layout.new(
         slug_w: entries.map { |entry| entry.slug.length }.max,
         col2_w: entries.map { |entry| col2(entry, ledger).length }.max,
+        # The tier column shows only while a shown row is print (the
+        # zero-signal rule: an all-core table reads as it always did).
+        tier_w: entries.any?(&:print_tier?) ? "print".length : 0,
         mark_w: marks.values.map(&:length).max || 0,
         holdings_w: holdings.values.map(&:length).max || 0,
         marks: marks, holdings: holdings, db: db, ledger: ledger
@@ -157,6 +161,7 @@ module Nabu
       return "#{head}  no database (run nabu sync)" if layout.db.nil?
 
       cells = [head]
+      cells << (entry.print_tier? ? "print" : "").ljust(layout.tier_w) if layout.tier_w.positive?
       cells << layout.marks[entry.slug].ljust(layout.mark_w) if layout.mark_w.positive?
       cells << layout.holdings[entry.slug].rjust(layout.holdings_w) if layout.holdings_w.positive?
       cells << last_run_compact(entry.slug, layout.ledger)

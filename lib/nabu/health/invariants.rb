@@ -4,6 +4,7 @@ require "digest"
 require "yaml"
 require_relative "trend_rules"
 require_relative "quarantine_baseline"
+require_relative "tier_band"
 
 module Nabu
   module Health
@@ -151,7 +152,8 @@ module Nabu
           *index_segment_pressure,
           stale_open_runs,
           *backup_age,
-          space_short
+          space_short,
+          *TierBand.new(registry: @registry, catalog: @catalog).findings
         ].compact
       end
 
