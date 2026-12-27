@@ -3541,6 +3541,26 @@ local-meter shelf it is `Nabu::MeterShelf` (P152), driven by `nabu
 scan-meter --run`.
 Everything else stays read-only on the shelves.
 
+**The reader's saved result sets** are reader-authored data of the same
+law, though not a shelf source (nothing indexes them): `search`, `concord`
+and `lemma` with `--save NAME` write one YAML file per name to
+`local/saved-sets/<name>.yml` through their one write gateway,
+`Nabu::SavedSetShelf` — the command, its arguments, every option given
+away from its default, the command line, the library state the run saw
+(`Ops::LibraryState`, the identifier `nabu cite` prints), the total and
+the hit addresses, with the save date and the Nabu version. A save under
+an existing name replaces that file (tmp + rename); nothing else writes
+there, nothing lands in db/, and a rebuild never touches it. `nabu rerun
+NAME` re-runs the saved command in-process on today's library and compares
+(addresses added and gone, order, total before and after, the two states)
+without rewriting the set; `--list` and `--cite` only read. The addresses
+are read off the command's own printed output (`Query::SavedSet`: a
+search's hit lines, a concordance line's address, every address a lemma
+card prints), so every mode of the three commands saves alike with no
+second code path. `NABU_SAVED_SETS_DIR` points the gateway at another
+directory: the scenario runner sets it to each scenario's scratch, so a
+gate run of `--save` and `rerun` never writes the reader's real save area.
+
 **Shelf one: `local/shelves/local-language/`** — one Markdown + YAML
 front-matter dossier per language code (`Nabu::LanguageDossier`): curated
 `code/name/family` front matter (any other scalar key — `period`,

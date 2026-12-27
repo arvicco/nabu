@@ -162,6 +162,40 @@ class ScenarioRunTest < Minitest::Test
     end
   end
 
+  # --save writes the reader's save area, so it runs only with the save
+  # gateway pointed at the scenario's own scratch (the environment the
+  # gateway honours), and `rerun`, a reader command, reads the set back
+  # there; the owner's real save area is never named.
+  def test_a_save_runs_only_into_the_scenarios_scratch_and_rerun_reads_it_there
+    env = Nabu::SavedSetShelf::DIR_ENV
+    seen = []
+    run = lambda do |argv, timeout:|
+      _ = timeout
+      seen << [argv, ENV.fetch(env, nil)]
+      text = argv.first == "rerun" ? "library state abc · total: 1 → 1\nunchanged\n" : "urn:a:1 [lat]\nsaved\n"
+      Outcome.new(output: text, status: 0, seconds: 0.5, timed_out: false)
+    end
+    scenario = { "id" => 218, "commands" => ["search Gallia --limit 5 --save x1-gallia", "rerun x1-gallia"],
+                 "expect" => [{ "matches" => "(?i)saved" }, { "command" => 2, "matches" => "unchanged" }] }
+    previous = ENV.delete(env)
+    with_file([scenario]) do |path|
+      report = Nabu::Ops::ScenarioRun.new(path: path, runner: run, today: Date.new(2026, 12, 27)).run
+      assert_equal "pass", verdict(report, 218)
+    end
+    assert_equal [%w[search Gallia --limit 5 --save x1-gallia], %w[rerun x1-gallia]], seen.map(&:first)
+    dirs = seen.map(&:last).uniq
+    assert_equal 1, dirs.size, "the save and the rerun share one save area"
+    assert_match(%r{nabu-scenario-[^/]+/saved-sets\z}, dirs.first)
+    refute File.exist?(dirs.first), "the scratch save area is gone once the scenario is judged"
+    assert_nil ENV.fetch(env, nil), "the environment is restored after the run"
+  ensure
+    ENV[env] = previous if previous
+  end
+
+  def test_rerun_is_a_reader_command_under_the_reader_budget
+    assert_includes Nabu::Ops::ScenarioRun::READER_VERBS, "rerun"
+  end
+
   # The runner's reader verbs and the lean boot's reader commands are one
   # list: a new reader command runs here the day it is classified there.
   def test_the_reader_verbs_are_the_reader_commands

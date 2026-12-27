@@ -560,6 +560,8 @@ module Nabu
     option :earliest, type: :numeric, banner: "N",
                       desc: "Print the N earliest attesting passages (date and basis on each) instead of the curve"
     option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
+    option :save, type: :string, banner: "NAME",
+                  desc: "Save the result set as NAME (query, filters, library state, total, addresses): nabu rerun NAME"
     def lemma(form)
       return print_tool_json("lemma", form) if options[:json]
 

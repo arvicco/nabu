@@ -590,6 +590,8 @@ module Nabu
                            "the same gold sentence in another treebank fold under the first (plain text " \
                            "search only)"
     option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
+    option :save, type: :string, banner: "NAME",
+                  desc: "Save the result set as NAME (query, filters, library state, total, addresses): nabu rerun NAME"
     display_option
     def search(query = nil)
       return print_tool_json("search", query) if options[:json]

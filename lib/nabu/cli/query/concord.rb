@@ -133,6 +133,8 @@ module Nabu
     option :out, type: :string, banner: "FILE",
                  desc: "Write every line read (or the sample) to FILE, with FILE.manifest.json beside it"
     option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
+    option :save, type: :string, banner: "NAME",
+                  desc: "Save the result set as NAME (query, filters, library state, total, addresses): nabu rerun NAME"
     display_option
     def concord(*words)
       return print_tool_json("concord", words.join(" ")) if options[:json]

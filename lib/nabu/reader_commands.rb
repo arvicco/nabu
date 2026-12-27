@@ -11,7 +11,7 @@ module Nabu
   module ReaderCommands
     NAMES = %w[
       align axis char cite clarify cognates collocates concord define entity etym help info keywords kind
-      language lemma links list parallels person place search sense show signs tree version vocab
+      language lemma links list parallels person place rerun search sense show signs tree version vocab
     ].freeze
     WRITING_FLAGS = /\A--(?:batch|restart|export|dry-run|workers)/
   end

@@ -53,6 +53,10 @@ capabilities:
     desc: cite a passage or document — credit, licence, upstream pin and retrieval date, Nabu version, library state
     surfaces: {cli: [cite]}
     layers: [catalog, ledger]
+  saved_sets:
+    desc: save a search, concordance or lemma result set under a name (query, filters, library state, total, addresses), re-run it on today's library and list what changed, cite it
+    surfaces: {cli: [rerun]}
+    layers: [catalog, passages_fts, ledger, saved_sets]
   clarify:
     desc: normalize a partial or misspelled title/reference into urns and candidates
     surfaces: {cli: [clarify], mcp: [nabu_clarify]}
@@ -338,6 +342,12 @@ layers:
     producer: write_through
     cost: ruled
     command: "nabu note URN|CODE TEXT"
+  saved_sets:
+    home: local/saved-sets/
+    producer: write_through
+    cost: ruled
+    command: "nabu search|concord|lemma ... --save NAME"
+    desc: the reader's saved result sets, one file per name; never derived, never under db/
   language_dossiers:
     home: local/shelves/local-language/
     producer: write_through

@@ -552,6 +552,10 @@ class DerivabilityWritersTest < Minitest::Test
   # refresh/batches/skip-<NNNNNN>.json (one retrieve-all answer each,
   # byte-verbatim, tmp+rename, never deleted) inside its paced crawl and
   # its crawl-list hook — the corpus_thomisticum law kind.
+  # saved_set_shelf writes the reader's saved result sets to
+  # local/saved-sets/<name>.yml (tmp+rename; replaced only by a save under
+  # the same name) — the one write gateway of reader-authored data, the
+  # note_shelf law kind; never db/.
   WRITER_ALLOWLIST = %w[
     nabu/adapters/langas.rb nabu/adapters/polyglotta_tlb.rb nabu/adapters/ebl.rb
     nabu/adapters/gutorglyn.rb nabu/adapters/proofread_index_dictionary.rb nabu/fetch/alim_fetch.rb
@@ -624,7 +628,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/e_rara.rb nabu/adapters/rea.rb nabu/adapters/igntp.rb nabu/adapters/igntp_deposits.rb
     nabu/language_shelf.rb nabu/lemma_shelf.rb nabu/date_shelf.rb nabu/meter_shelf.rb
     nabu/library_shelf.rb nabu/note_shelf.rb
-    nabu/source_shelf.rb nabu/ingest.rb
+    nabu/source_shelf.rb nabu/ingest.rb nabu/saved_set_shelf.rb
     nabu/lect_rulings.rb nabu/link_scopes.rb nabu/grant_gate.rb nabu/credentials.rb
     nabu/health/quarantine_baseline.rb nabu/profile.rb
     nabu/health/shed_acceptance.rb

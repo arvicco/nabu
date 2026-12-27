@@ -32,6 +32,7 @@ The house terms the table uses, a word's [lemma]({{ '/glossary/' | relative_url 
 | The mined cross-references | `nabu links URN` | `nabu_links` | `nabu links urn:nabu:sblgnt:matt:4.4` — the verse's other editions and the patristic echoes |
 | Formulas and a text's vocabulary | `nabu formulas SCOPE` · `nabu vocab URN` | command line only | `nabu formulas aspr --min-count 5` — *saga hwæt ic hatte* among the Old English formulas |
 | Cite a passage | `nabu cite URN` · `nabu changelog SOURCE` | `nabu_show` (its `citation`) | `nabu cite urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — licence, revision, text hash, library state |
+| Save a result and run it again | `nabu search QUERY --save NAME` · `nabu rerun NAME` | command line only | `nabu rerun gallia` — the same search on today's library: the two library states, the totals, what was added or is gone |
 | Look a word up | `nabu define LEMMA` | `nabu_define` | `nabu define μῆνις` — LSJ first, its citations resolved to held passages |
 | Walk a word's etymology | `nabu etym LEMMA` | `nabu_etym` | `nabu etym богъ --lang chu` — \*bogъ, then \*bʰeh₂g- |
 | Cognates side by side | `nabu cognates TARGET` | `nabu_cognates` | `nabu cognates "LUKE 14.34" --langs got,chu` — Gothic *salt* beside Slavonic *солъ* |
@@ -514,6 +515,28 @@ The whole citation, and what each licence class lets a reader do, are on
 `nabu changelog SOURCE` lists what each sync of a source added, revised
 and withdrew, newest first, so a change between two citations can be
 dated.
+
+**Saved result sets.** Add `--save NAME` to `search`, `concord` or
+`lemma` and the result is kept under the name: the query, every filter,
+the library state, the total and the hit addresses, in the reader's own
+`local/` folder, where a rebuild never touches it. `nabu rerun NAME` runs
+the same command on today's library and says what changed: the two
+library states, the total before and after, the addresses added and gone,
+or "unchanged". `nabu rerun --list` lists the saved sets, and `nabu rerun
+NAME --cite` prints the set's citation line:
+
+```
+$ bin/nabu search "Gallia est omnis divisa" --source perseus-latin --limit 5 --save gallia
+…
+saved "gallia": 2 hits · library state f965a222ce1c01f3 (not yet recorded)
+$ bin/nabu rerun gallia
+rerun "gallia": nabu search "Gallia est omnis divisa" --source perseus-latin --limit 5
+  saved 2026-12-27 on Nabu 1.9.0; today on Nabu 1.9.0
+  library state f965a222ce1c01f3 (not yet recorded), the same today
+  total: 2 → 2
+unchanged: the same addresses in the same order, and the same total
+cite: Nabu result set "gallia": nabu search "Gallia est omnis divisa" --source perseus-latin --limit 5 — 2 hits, library state f965a222ce1c01f3, Nabu 1.9.0, saved 2026-12-27.
+```
 
 **Export** (`nabu export --format plain|jsonl`) streams the corpus out
 with language and license filters — the exit format, so the collection is
