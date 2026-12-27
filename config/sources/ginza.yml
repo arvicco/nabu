@@ -6,7 +6,7 @@ ginza:
   siblings: ["-de"]  # the German translation beside the Mandaic text, the same Petermann
                      # page.line keys; the work stem "smala" carries no "-de"
   translations: true  # the edition's German translation (Burtea) as the -de sibling
-  wired: false  # EXPECT 2 documents: urn:nabu:ginza:smala (myz, 2,669 lines, pp. 1–110,
+  wired: true  # EXPECT 2 documents: urn:nabu:ginza:smala (myz, 2,669 lines, pp. 1–110,
                 # 8,687 apparatus entries) and urn:nabu:ginza:smala-de (deu, 3,320 lines,
                 # pp. 1–137); 0 errored, 6 skipped by rule (the three glossaries, the
                 # introduction, the notes file, the bibliography) — dry parse 2026-12-27 of
