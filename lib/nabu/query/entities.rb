@@ -20,6 +20,9 @@ module Nabu
       # hidden tail ("… N more names") whatever the census.
       NAME_LIMIT = 15
 
+      # const: the opening (in characters) the marked lane groups its terms by — a speed choice, never a corpus claim
+      GROUP_OPENING = 3
+
       Name = Data.define(:id, :source, :type, :text, :identity, :key, :ref, :subtype, :passages) do
         # What a name reads as: its surface, else its identity/key/ref.
         def label = text || identity || key || ref
@@ -53,11 +56,11 @@ module Nabu
       # Query::NameForms unions with the lemma and form lanes. An absent or
       # unbuilt index contributes nothing (the forms still answer).
       def passage_ids(queries, source: nil)
-        terms = Array(queries).map { |query| Store::EntityIndex.fold(query.to_s.strip) }.reject(&:empty?).uniq
+        terms = substring_cover(Array(queries).map { |query| Store::EntityIndex.fold(query.to_s.strip) }
+                                              .reject(&:empty?).uniq)
         return [] if terms.empty? || !Store::EntityIndex.populated?(@catalog)
 
-        matched = @catalog[Store::EntityIndex::NAMES_TABLE]
-                  .where(Sequel.|(*terms.map { |term| Sequel.like(:search_key, like_pattern(term)) }))
+        matched = @catalog[Store::EntityIndex::NAMES_TABLE].where(any_term(terms))
         matched = matched.where(source_id: source_id!(source)) if source
         @catalog[Store::EntityIndex::TABLE].where(name_id: matched.select(:id)).distinct.select_map(:passage_id)
       end
@@ -91,6 +94,33 @@ module Nabu
         dataset = dataset.where(type: type) if type
         dataset = dataset.where(source_id: source_id!(source)) if source
         dataset
+      end
+
+      # The terms no other term is a substring of: a key holding such a
+      # term holds the shorter one too, so the OR of the substring tests
+      # is the same with fewer of them (each one a pass over the names).
+      def substring_cover(terms)
+        terms.reject { |term| terms.any? { |other| other != term && term.include?(other) } }
+      end
+
+      # The key holds any of +terms+. Terms that open alike are tested
+      # behind their common opening (a key without it holds none of them),
+      # so most names are passed over with one test per group, not one
+      # per term.
+      def any_term(terms)
+        like = ->(term) { Sequel.like(:search_key, like_pattern(term)) }
+        groups = terms.group_by { |term| term[0, GROUP_OPENING] }.values.map do |members|
+          next like.call(members.first) if members.one?
+
+          Sequel.&(like.call(common_opening(members)), Sequel.|(*members.map(&like)))
+        end
+        Sequel.|(*groups)
+      end
+
+      def common_opening(terms)
+        length = terms.map(&:length).min
+        length -= 1 until terms.map { |term| term[0, length] }.uniq.one?
+        terms.first[0, length]
       end
 
       def like_pattern(term) = "%#{term.gsub(/[\\%_]/) { |char| "\\#{char}" }}%"

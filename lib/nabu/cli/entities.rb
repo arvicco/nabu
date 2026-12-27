@@ -122,7 +122,8 @@ module Nabu
       def print_named_passages(name, query, catalog, fulltext)
         names = [name] + Array(options[:also])
         marked = ->(terms) { query.passage_ids(terms, source: options[:source]) }
-        result = Nabu::Query::NameForms.new(catalog: catalog, fulltext: fulltext)
+        result = Nabu::Query::NameForms.new(catalog: catalog, fulltext: fulltext,
+                                            snippet_workers: Nabu::Query::NameForms::SNIPPET_WORKERS)
                                        .run(names, marked: marked, source: options[:source],
                                                    limit: options[:limit].to_i)
         print_named_header(names, result)

@@ -5,6 +5,7 @@ require "strscan"
 require_relative "../normalize"
 require_relative "../store"
 require_relative "catalog_join"
+require_relative "fork_map"
 
 module Nabu
   module Query
@@ -48,6 +49,12 @@ module Nabu
       # total always counts all.
       DOCUMENT_LIMIT = 10
       SNIPPET = 110
+      # const: stored text (bytes) below which the snippets are placed in
+      # one process — a fork costs more than it saves there; a speed
+      # choice, not a corpus claim.
+      SNIPPET_FORK_FLOOR = 2_000_000
+      # const: the processes the command line places a large card's snippets in — measured on the live library
+      SNIPPET_WORKERS = 3
 
       # Whether a name can be asked by form at all: letters (with marks),
       # spaces, apostrophes and hyphens, at least three letters. Authority
@@ -67,9 +74,15 @@ module Nabu
         folded.match?(WORDLIKE) && folded.scan(/\p{L}/).size >= 3
       end
 
-      def initialize(catalog:, fulltext:)
+      # +snippet_workers+: processes the hits' snippets are placed in when
+      # their stored texts pass +snippet_fork_floor+ bytes
+      # (Query::ForkMap); 1 places them here. The snippets are the same
+      # either way.
+      def initialize(catalog:, fulltext:, snippet_workers: 1, snippet_fork_floor: SNIPPET_FORK_FLOOR)
         @catalog = catalog
         @fulltext = fulltext
+        @snippet_workers = snippet_workers.to_i
+        @snippet_fork_floor = snippet_fork_floor
       end
 
       # +names+: the name and any further forms or other-language names of
@@ -189,16 +202,55 @@ module Nabu
       def hits(rows, lanes, forms)
         return [] if rows.empty?
 
+        # The search form the index reads (text_search): a passage whose
+        # form is stored as a sentinel (the text itself, or its ASCII lower
+        # case) is placed from its form like any other, not walked word by
+        # word.
         texts = @catalog[:passages].where(id: rows.map { |row| row[:id] })
-                                   .select_hash(:id, %i[urn text language text_normalized])
-        finder = SnippetFinder.new(forms)
-        rows.map do |row|
-          urn, text, language, folded = texts.fetch(row[:id])
+                                   .select_hash(:id, %i[urn text language text_search])
+        entries = rows.map { |row| texts.fetch(row[:id]) }
+        rows.zip(entries, snippets(entries, forms)).map do |row, (urn, _, language, _), snippet|
           on = lanes.keys.select { |lane| lanes[lane].include?(row[:id]) }
-          Hit.new(urn: urn, text: finder.snippet(text, language, folded: folded), language: language,
-                  source: row[:source],
+          Hit.new(urn: urn, text: snippet, language: language, source: row[:source],
                   license_class: row[:license_class], lanes: on)
         end
+      end
+
+      # Each entry's snippet, in order: placed here, or — when the texts
+      # are large and workers are given — in contiguous shares of about
+      # equal text, the first share here while the others run forked.
+      def snippets(entries, forms)
+        shares = snippet_shares(entries)
+        return place(entries, forms) if shares.one?
+
+        pending = ForkMap.start(shares.drop(1)) { |share| place(share, forms) }
+        first = begin
+          place(shares.first, forms)
+        rescue StandardError
+          pending.abandon
+          raise
+        end
+        first + pending.finish.flatten(1)
+      end
+
+      def place(entries, forms)
+        finder = SnippetFinder.new(forms)
+        entries.map { |_, text, language, folded| finder.snippet(text, language, folded: folded) }
+      end
+
+      def snippet_shares(entries)
+        sizes = entries.map { |_, text, _, _| text.to_s.bytesize }
+        total = sizes.sum
+        return [entries] if @snippet_workers <= 1 || total < @snippet_fork_floor || !ForkMap.available?
+
+        share = total.fdiv(@snippet_workers)
+        running = 0
+        indexed = entries.zip(sizes).map do |entry, size|
+          index = [(running / share).floor, @snippet_workers - 1].min
+          running += size
+          [index, entry]
+        end
+        indexed.chunk_while { |a, b| a.first == b.first }.map { |chunk| chunk.map(&:last) }
       end
 
       # The stored text around the first word whose fold is a listed form
@@ -206,7 +258,7 @@ module Nabu
       # whitespace runs shown as one space. One finder serves a whole run, and
       # a hit can be a whole book stored as one passage (over a million
       # characters), so nothing walks or rewrites the whole text when it need
-      # not: the stored fold (text_normalized) is searched for a listed form
+      # not: the search form (passages.text_search) is searched for a listed form
       # as a whole word and the stored word at the same word index is taken —
       # kept only when that word folds to a listed form on its own; otherwise
       # the word-by-word walk decides, each distinct word folded once per run.
@@ -286,12 +338,31 @@ module Nabu
           return nil unless @pattern && folded.is_a?(String) && folded.length > 1
 
           found = @pattern.match(folded) or return nil
-          scanner = StringScanner.new(text)
-          advance_words(scanner, count_words(folded[0, found.begin(0)])) or return nil
+          at = found.byteoffset(0).first
+          scanner = word_at(text, folded, at) or return nil
           scanner.skip(NON_WORD)
           offset = text.byteslice(0, scanner.pos).length
           word = scanner.scan(WORD) or return nil
           @wanted.include?(fold(word, language)) ? offset : nil
+        end
+
+        # A scanner on +text+ at the word the form's byte +at+ falls in
+        # (before any gap): the same byte when the two have one shape,
+        # else as many words in as the form has before +at+; nil when the
+        # text has fewer words.
+        def word_at(text, folded, at)
+          scanner = StringScanner.new(text)
+          return scanner.tap { scanner.pos = at } if same_shape?(text, folded)
+
+          advance_words(scanner, count_words(folded.byteslice(0, at)))
+        end
+
+        # The search form is the text itself or its ASCII lower case (the
+        # two forms the catalog stores as a sentinel): every word stands at
+        # the same byte in both, so the form's offset is the text's and no
+        # word need be counted.
+        def same_shape?(text, folded)
+          folded.bytesize == text.bytesize && (folded == text || folded == text.tr("A-Z", "a-z"))
         end
 
         def count_words(text)
