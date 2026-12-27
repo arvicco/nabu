@@ -70,9 +70,10 @@ module Nabu
     # Mozarabic, Lydian, Gaulish, Canaanite with Ammonite, Old South
     # Arabian, Zhang-Zhung and the Phrygian stages, and re-parented the
     # Canaanite, Sabaic and Gaulish anchors and Sanskrit: 531 → 538
-    # anchors, 274 → 277 stages, 389 → 390 codemap).
+    # anchors, 274 → 277 stages, 389 → 390 codemap; the 2026-12-27
+    # twenty-seventh cut added Neo-Mandaic: 538 → 539 anchors).
     module RegistryCensus
-      ANCHORS = 538
+      ANCHORS = 539
       STAGES = 277
       VARIETIES = 75
       CODEMAP_ROWS = 390
