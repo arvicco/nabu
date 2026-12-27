@@ -5,6 +5,7 @@ require_relative "indexer"
 require_relative "fts5_tokens"
 require_relative "century_words"
 require_relative "source_aggregates"
+require_relative "source_stats"
 require_relative "../query/fork_map"
 
 module Nabu
@@ -129,10 +130,80 @@ module Nabu
         return true if stale.empty?
         return false unless lang
 
-        stale.all? do |source_id, languages|
-          languages && !languages.include?(lang) &&
-            catalog[:documents].where(source_id: source_id, language: lang).empty?
+        return false unless stale.values.all? { |languages| languages && !languages.include?(lang) }
+
+        held = holding(catalog, stale.keys)
+        !held.nil? && held.values.none? { |languages| languages.include?(lang) }
+      end
+
+      # The document languages whose rows the table cannot give for a
+      # question WITHOUT a language — every language a moved source's
+      # stamp names (its old contribution sits in those rows) or that it
+      # holds now; the rows of every other language are as the build
+      # counted them, since no source that adds to them moved. Nil when
+      # that cannot be told: nothing built, a stamp without its languages,
+      # or a moved source holding a document of no language (its rows
+      # cannot be told from the rest).
+      def moved_languages(catalog)
+        stale = stale_sources(catalog)
+        return nil if stale.nil? || stale.values.any?(&:nil?)
+        return [] if stale.empty?
+
+        held = holding(catalog, stale.keys)
+        return nil if held.nil?
+
+        languages = (stale.values.flatten + held.values.flatten).uniq.sort
+        languages.include?("") ? nil : languages
+      end
+
+      # { source_id => the languages of its live documents now } for
+      # +ids+, read from the per-source holdings counts (SourceStats, kept
+      # at write time) — one read for all; "" marks live documents of no
+      # language. A source the counts do not record is read off its
+      # documents (every document, withdrawn too: the cautious side). Nil
+      # when neither can be read.
+      def holding(catalog, ids)
+        return nil unless catalog.table_exists?(SourceStats::LANG_TABLE) && catalog.table_exists?(SourceStats::TABLE)
+
+        totals = catalog[SourceStats::TABLE].where(source_id: ids).to_hash(:source_id, :live_documents)
+        rows = catalog[SourceStats::LANG_TABLE].where(source_id: totals.keys).exclude(documents: 0)
+                                               .select_map(%i[source_id language documents])
+        ids.to_h do |id|
+          next [id, documents_languages(catalog, id)] unless totals.key?(id)
+
+          mine = rows.select { |source_id, _, _| source_id == id }
+          languages = mine.map { |_, language, _| language }
+          languages << "" if mine.sum { |_, _, documents| documents } < totals[id].to_i
+          [id, languages.uniq]
         end
+      end
+
+      # The share of +term+'s counted words (scope 0, at the build) in
+      # documents of +languages+ — 1.0 when nothing is counted.
+      def share(catalog, term, languages)
+        ds = catalog[TABLE].where(term: term, same_language: 0).exclude(century: nil)
+        all = ds.sum(:words).to_i
+        return 1.0 unless all.positive?
+
+        ds.where(document_language: languages).sum(:words).to_i.fdiv(all)
+      end
+
+      # The slugs of every source holding a live document of one of
+      # +languages+ (the per-source holdings counts), or nil when a source
+      # holding documents has no counts recorded (it could hold them
+      # unseen).
+      def holders(catalog, languages)
+        return nil unless catalog.table_exists?(SourceStats::LANG_TABLE) && catalog.table_exists?(SourceStats::TABLE)
+
+        unrecorded = catalog[:sources].exclude(id: catalog[SourceStats::TABLE].select(:source_id)).select(:id)
+        return nil unless catalog[:documents].where(source_id: unrecorded).empty?
+
+        ids = catalog[SourceStats::LANG_TABLE].where(language: languages).exclude(documents: 0).select(:source_id)
+        catalog[:sources].where(id: ids).order(:slug).select_map(:slug)
+      end
+
+      def documents_languages(catalog, source_id)
+        catalog[:documents].where(source_id: source_id).distinct.select_map(:language).map(&:to_s)
       end
 
       # { source_id => the dated document languages its stamp names (nil
@@ -197,10 +268,12 @@ module Nabu
 
       # The counted rows for +term+ — { century => [documents, words] }
       # and [documents, spanning] — over documents of +lang+ (scope 1)
-      # or all (scope 0), of +license+ when given.
-      def read(catalog, term, lang:, license:)
+      # or all (scope 0), of +license+ when given, and of no language in
+      # +except+ (moved_languages: those are counted when asked).
+      def read(catalog, term, lang:, license:, except: [])
         ds = catalog[TABLE].where(term: term, same_language: lang ? 1 : 0)
         ds = ds.where(document_language: lang) if lang
+        ds = ds.where(Sequel.|({ document_language: nil }, Sequel.~(document_language: except))) unless except.empty?
         ds = ds.where(license_class: license) if license
         buckets = ds.exclude(century: nil).group(:century)
                     .select_hash(:century, [Sequel.function(:sum, :documents).as(:documents),
@@ -470,7 +543,8 @@ module Nabu
 
       private_class_method :missing, :with_fulltext, :sample_terms, :count_terms, :shares,
                            :count_share, :with_dates, :drop_dates, :count_term, :per_document, :scope_rows,
-                           :write!, :clock, :century_words_digests, :source_states, :stamp_languages
+                           :write!, :clock, :century_words_digests, :source_states, :stamp_languages,
+                           :documents_languages
     end
   end
 end

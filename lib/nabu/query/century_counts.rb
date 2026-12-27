@@ -119,6 +119,23 @@ module Nabu
         words
       end
 
+      # { document_id => matching words } over the live passages of the
+      # documents whose own language is one of +languages+, every passage
+      # of such a document counted whatever its language — or nil under
+      # the class note's conditions, or when the index keeps no source
+      # column. +sources+ are the slugs of every source holding a live
+      # document of those languages: the index's MATCH, narrowed to their
+      # source tokens, names the passages whose per-token rows are kept,
+      # so only those are joined (the term's whole per-token record is
+      # still read once — the floor).
+      def document_words_within(terms, sources:, languages:)
+        return nil unless countable?(terms) && Store::Indexer.fts_source_column?(@fulltext)
+        return {} if sources.empty? || languages.empty?
+
+        self.class.count_within(@catalog, fulltext_file, terms, sources: sources, languages: languages,
+                                                                behind: behind)
+      end
+
       private
 
       def countable?(terms)
@@ -265,6 +282,22 @@ module Nabu
           end
         end
 
+        # #document_words_within on +catalog+, the fulltext file attached
+        # for the one statement.
+        def count_within(catalog, fulltext_path, terms, sources:, languages:, behind: [])
+          catalog.synchronize do
+            catalog.run(Sequel.lit("ATTACH DATABASE ? AS #{FULLTEXT_ALIAS}", fulltext_path.to_s))
+            begin
+              catalog.run("CREATE VIRTUAL TABLE IF NOT EXISTS temp.#{VOCAB_TABLE} " \
+                          "USING fts5vocab(#{FULLTEXT_ALIAS}, #{Store::Indexer::TABLE}, instance)")
+              within_dataset(catalog, terms, sources, languages, behind).to_hash(:document_id, :words)
+            ensure
+              catalog.run("DROP TABLE IF EXISTS temp.#{VOCAB_TABLE}")
+              catalog.run("DETACH DATABASE #{FULLTEXT_ALIAS}")
+            end
+          end
+        end
+
         # The per-token record's rows for one folded word (a trailing *: a
         # prefix — every term from it up to PREFIX_END).
         def term_condition(term)
@@ -305,6 +338,30 @@ module Nabu
           # A CASE, so the row is read only for those passages (an OR lets
           # the engine read it for every passage).
           dataset.where(Sequel.case([[{ Sequel[:p][:document_id] => behind_documents }, live]], true))
+        end
+
+        # Per passage of the named sources its matching tokens, each
+        # passage's document off the passage → document index and kept
+        # when the document's own language is one of +languages+.
+        def within_dataset(catalog, terms, sources, languages, behind)
+          table = Store::Indexer::TABLE
+          tokens = sources.map { |slug| %("#{Store::Indexer.source_token(slug)}") }
+          words = terms.one? ? terms.first : terms.map { |term| "(#{term})" }.join(" OR ")
+          matched = catalog[Sequel[FULLTEXT_ALIAS][table]]
+                    .where(Sequel.lit("#{table} MATCH ?", "(#{words}) AND source : (#{tokens.join(' OR ')})"))
+                    .select(Sequel.lit("rowid"))
+          per_passage = catalog[Sequel[:temp][VOCAB_TABLE]]
+                        .where(Sequel.|(*terms.map { |term| term_condition(term) }))
+                        .where(doc: matched)
+                        .group(:doc).select(:doc, Sequel.function(:count).*.as(:n))
+          passages = Sequel[:p]
+          ds = catalog.from(Sequel.as(per_passage, :m))
+                      .join(Sequel.lit("passages AS p INDEXED BY #{DOCUMENT_INDEX}"), passages[:id] => Sequel[:m][:doc])
+                      .join(Sequel.as(:documents, :d), Sequel[:d][:id] => passages[:document_id])
+                      .where(Sequel[:d][:language] => languages)
+          ds = live_where_behind(catalog, ds, behind) unless behind.empty?
+          ds.group(passages[:document_id])
+            .select(passages[:document_id].as(:document_id), Sequel.function(:sum, Sequel[:m][:n]).as(:words))
         end
 
         def per_passage(catalog, terms, range)
