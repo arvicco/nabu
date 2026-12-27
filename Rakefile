@@ -1270,8 +1270,9 @@ end
 # The task-scenario set as a gate instrument (Nabu::Ops::ScenarioRun):
 # every scenario's read commands run one at a time against the live
 # library, held against the scenario's machine-checkable expect: list and
-# the latency budgets; the tally names every scenario that does not pass,
-# the budget breaches and the verdicts that moved from the recorded ones.
+# the latency budgets; the report names every scenario that does not pass
+# first, then the tally, the budget breaches and the verdicts that moved
+# from the recorded ones.
 # The scenario file is untracked working material: SCENARIOS_FILE
 # overrides the default path, and an absent file skips. SCENARIOS_OUT (a
 # directory, or a file path) writes the dated tally; SCENARIOS_GATE names
@@ -1279,7 +1280,8 @@ end
 # Scenarios that ask the local front end (curl/lsof at
 # http://127.0.0.1:PORT/) run against one `bin/nabu server --port 0
 # --no-browser` the task starts for the run and stops at its end.
-# Exit 1 when a scenario recorded as passing no longer passes.
+# A gate, like the test suite: exit 1 when any scenario of the run (or of
+# the ids named) does not pass — wrong, cannot be asked, slow, unverified.
 namespace :scenarios do
   desc "Gate instrument: run the task scenarios against the live library and print the tally " \
        "([ids] = space-separated scenario ids; SCENARIOS_FILE / SCENARIOS_OUT / SCENARIOS_GATE)"
@@ -1303,10 +1305,8 @@ namespace :scenarios do
     if (out = ENV.fetch("SCENARIOS_OUT", nil))
       puts "scenarios:run — tally written to #{Nabu::Ops::ScenarioRun.write_tally(report, out: out, gate: gate)}"
     end
-    regressed = report.regressed.map(&:id)
-    unless regressed.empty?
-      abort "scenarios:run — #{regressed.size} scenario(s) recorded as passing no longer pass: #{regressed.join(', ')}"
-    end
+    stop = Nabu::Ops::ScenarioRun.gate_failure(report)
+    abort stop if stop
   end
 end
 

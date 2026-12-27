@@ -491,6 +491,82 @@ class ScenarioRunTest < Minitest::Test
     end
   end
 
+  # The run is a gate, like the test suite: any scenario of the run that
+  # does not pass — wrong, cannot be asked, slow, unverified — stops it,
+  # whatever the verdict the file recorded before.
+  def test_any_scenario_that_does_not_pass_stops_the_gate
+    table = { "search μῆνιν ἄειδε --limit 5" => [OTHER + HIT, 1.0], "signs x" => ["", 1.0],
+              "place Segesta" => ["Segesta", 7.2] }
+    wrong = first_hit_scenario(recorded: "wrong")
+    missing = { "id" => 26, "commands" => [], "result" => "missing" }
+    unverified = { "id" => 9, "commands" => ["signs x"], "result" => "unverified" }
+    slow = { "id" => 20, "commands" => ["place Segesta"], "result" => "slow",
+             "expect" => [{ "matches" => "Segesta", "max_seconds" => 2 }] }
+    [wrong, missing, unverified, slow].each do |scenario|
+      run_set([scenario], table) do |report, _|
+        stop = Nabu::Ops::ScenarioRun.gate_failure(report)
+        refute_nil stop, "a #{scenario['result']} scenario recorded as such still stops the gate"
+        assert_match(/1 scenario\(s\) do not pass: #{scenario['id']}\b/, stop)
+        label = { "wrong" => "WRONG", "missing" => "CANNOT ASK", "unverified" => "UNVERIFIED",
+                  "slow" => "SLOW" }.fetch(scenario["result"])
+        assert_match(/^#{label}\s+#{scenario['id']}\b/, Nabu::Ops::ScenarioRun.render(report).join("\n"))
+      end
+    end
+    run_set([first_hit_scenario], { "search μῆνιν ἄειδε --limit 5" => [HIT, 1.0] }) do |report, _|
+      assert_nil Nabu::Ops::ScenarioRun.gate_failure(report)
+    end
+  end
+
+  def test_a_run_restricted_to_ids_stops_by_the_same_rule_over_the_ids_run
+    scenarios = [first_hit_scenario, { "id" => 26, "commands" => [] }]
+    table = { "search μῆνιν ἄειδε --limit 5" => [HIT, 1.0] }
+    run_set(scenarios, table, ids: ["1"]) do |report, _|
+      assert_nil Nabu::Ops::ScenarioRun.gate_failure(report)
+    end
+    run_set(scenarios, table, ids: ["26"]) do |report, _|
+      assert_match(/do not pass: 26/, Nabu::Ops::ScenarioRun.gate_failure(report))
+    end
+  end
+
+  def test_an_absent_file_does_not_stop_the_gate
+    report = Nabu::Ops::ScenarioRun.new(path: "/nonexistent/scenarios.yml", runner: ->(*) { flunk }).run
+    assert_nil Nabu::Ops::ScenarioRun.gate_failure(report)
+  end
+
+  def test_the_report_names_what_does_not_pass_before_the_tally_and_offers_no_comfort
+    passing = first_hit_scenario(recorded: "pass").merge("id" => 2, "task" => "still right")
+    broken = first_hit_scenario(recorded: "wrong").merge("id" => 3, "task" => "broken",
+                                                         "expect" => [{ "must_include" => "absent" }])
+    run_set([passing, broken], { "search μῆνιν ἄειδε --limit 5" => [HIT, 1.0] }) do |report, _|
+      lines = Nabu::Ops::ScenarioRun.render(report)
+      stop = lines.index { |line| line.include?("do not pass") }
+      named = lines.index { |line| line.match?(/WRONG\s+3\b/) }
+      tally = lines.index { |line| line.include?("pass 1 · wrong 1") }
+      refute_nil stop
+      assert_operator stop, :<, named
+      assert_operator named, :<, tally
+      assert_match(/1 of 2 scenario\(s\) do not pass/, lines[stop])
+      text = lines.join("\n")
+      refute_match(/nothing that passed before/i, text)
+      refute_match(/no longer pass/i, text)
+    end
+    run_set([passing], { "search μῆνιν ἄειδε --limit 5" => [HIT, 1.0] }) do |report, _|
+      assert_match(/every one of the 1 scenario\(s\) run passes/, Nabu::Ops::ScenarioRun.render(report).join("\n"))
+    end
+  end
+
+  def test_a_rewritten_scenario_is_accepted_and_counted
+    rewritten = first_hit_scenario(recorded: "pass").merge("rewritten" => "2026-12-27, for a like task")
+    run_set([rewritten, first_hit_scenario.merge("id" => 4)],
+            { "search μῆνιν ἄειδε --limit 5" => [HIT, 1.0] }) do |report, _|
+      assert_equal "pass", verdict(report, 1)
+      assert_equal ["1"], report.rewritten.map(&:id)
+      assert_match(/1 scenario\(s\) re-written for a like task: 1\b/,
+                   Nabu::Ops::ScenarioRun.render(report).join("\n"))
+      assert_nil Nabu::Ops::ScenarioRun.gate_failure(report)
+    end
+  end
+
   # The local front end (`nabu server`): curl/lsof commands against
   # http://127.0.0.1:PORT/ run as argv through the program runner, against
   # ONE server the run starts (here a stub yielding a port) and stops.
