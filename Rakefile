@@ -1281,15 +1281,19 @@ end
 # http://127.0.0.1:PORT/) run against one `bin/nabu server --port 0
 # --no-browser` the task starts for the run and stops at its end.
 # A gate, like the test suite: exit 1 when any scenario of the run (or of
-# the ids named) does not pass — wrong, cannot be asked, slow, unverified.
+# the ids named) does not pass — wrong, cannot be asked, slow, unverified —
+# and when the ids named select no scenario at all.
 namespace :scenarios do
   desc "Gate instrument: run the task scenarios against the live library and print the tally " \
-       "([ids] = space-separated scenario ids; SCENARIOS_FILE / SCENARIOS_OUT / SCENARIOS_GATE)"
+       "([ids] = scenario ids, commas or spaces; SCENARIOS_IDS / SCENARIOS_FILE / SCENARIOS_OUT / SCENARIOS_GATE)"
   task :run, [:ids] do |_task, args|
     require_relative "lib/nabu/ops/scenario_run"
     $stdout.sync = true
     path = ENV.fetch("SCENARIOS_FILE", File.expand_path(Nabu::Ops::ScenarioRun::DEFAULT_FILE, __dir__))
-    ids = (args[:ids] || ENV.fetch("SCENARIOS_IDS", nil))&.split(/[\s;+]+/)&.reject(&:empty?)
+    # Ids by commas or spaces, in the brackets (rake splits those on
+    # commas: every argument is taken) or in SCENARIOS_IDS.
+    named = args.to_a.empty? ? ENV.fetch("SCENARIOS_IDS", nil) : args.to_a.join(" ")
+    ids = Nabu::Ops::ScenarioRun.parse_ids(named)
     timeout = Float(ENV.fetch("SCENARIOS_TIMEOUT", Nabu::Ops::ScenarioRun::TIMEOUT_S))
     report = Nabu::Ops::ScenarioRun.new(
       path: path, ids: ids, timeout: timeout, progress: ->(line) { puts line },
@@ -1299,6 +1303,8 @@ namespace :scenarios do
     ).run
     Nabu::Ops::ScenarioRun.render(report).each { |line| puts line }
     next if report.skipped
+
+    abort Nabu::Ops::ScenarioRun.gate_failure(report) if report.verdicts.empty?
 
     gate = ENV.fetch("SCENARIOS_GATE", nil)
     puts "board row: #{Nabu::Ops::ScenarioRun.board_row(report, gate: gate)}"

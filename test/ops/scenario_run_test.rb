@@ -539,6 +539,29 @@ class ScenarioRunTest < Minitest::Test
     end
   end
 
+  # The id list a gate run names takes commas as well as spaces (and the
+  # older ; and +); nothing named means every scenario.
+  def test_the_id_list_takes_commas_and_spaces
+    assert_equal %w[182 183 184], Nabu::Ops::ScenarioRun.parse_ids("182,183,184")
+    assert_equal %w[182 183 184], Nabu::Ops::ScenarioRun.parse_ids("182, 183 184")
+    assert_equal %w[1 2 3], Nabu::Ops::ScenarioRun.parse_ids("1;2+3")
+    assert_nil Nabu::Ops::ScenarioRun.parse_ids(nil)
+    assert_nil Nabu::Ops::ScenarioRun.parse_ids(" , ")
+  end
+
+  # A run whose ids select nothing is not a clean run: it stops the gate
+  # with a plain message, and the report never says "every one of the 0".
+  def test_a_run_that_selects_no_scenario_stops_with_a_plain_message
+    run_set([first_hit_scenario], { "search μῆνιν ἄειδε --limit 5" => [HIT, 1.0] }, ids: ["182,183"]) do |report, _|
+      stop = Nabu::Ops::ScenarioRun.gate_failure(report)
+      refute_nil stop
+      assert_match(/no scenario of .* has the id\(s\) 182,183/, stop)
+      text = Nabu::Ops::ScenarioRun.render(report).join("\n")
+      refute_match(/every one of the 0/, text)
+      assert_match(/no scenario selected/, text)
+    end
+  end
+
   def test_an_absent_file_does_not_stop_the_gate
     report = Nabu::Ops::ScenarioRun.new(path: "/nonexistent/scenarios.yml", runner: ->(*) { flunk }).run
     assert_nil Nabu::Ops::ScenarioRun.gate_failure(report)

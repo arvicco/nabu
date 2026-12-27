@@ -186,7 +186,8 @@ module Nabu
         def initialize(over_budget: false, **rest) = super
       end
 
-      Report = Data.define(:skipped, :path, :date, :verdicts, :breaches) do
+      Report = Data.define(:skipped, :path, :date, :verdicts, :breaches, :ids) do
+        def initialize(ids: nil, **rest) = super
         def tally = VERDICTS.to_h { |name| [name, verdicts.count { |each| each.verdict == name }] }
         def failing = verdicts.reject { |each| each.verdict == "pass" }
         def unexpected = verdicts.reject(&:checked)
@@ -290,15 +291,33 @@ module Nabu
             verdict
           end
         end
-        Report.new(skipped: false, path: @path, date: @today, verdicts: verdicts, breaches: breaches)
+        Report.new(skipped: false, path: @path, date: @today, verdicts: verdicts, breaches: breaches, ids: @ids)
+      end
+
+      # The id list a run names (SCENARIOS_IDS, or the task's arguments):
+      # ids separated by commas, spaces, ; or +. Nil when nothing is named
+      # (every scenario runs).
+      def self.parse_ids(text)
+        ids = text.to_s.split(/[\s,;+]+/).reject(&:empty?)
+        ids.empty? ? nil : ids
+      end
+
+      # A run that selected no scenario (ids that name none, or a file
+      # with none) is not a clean run: the plain line the gate stops with.
+      def self.nothing_selected(report)
+        named = report.ids ? "has the id(s) #{report.ids.join(',')}" : "is listed"
+        "scenarios:run — no scenario of #{report.path} #{named}; nothing was run"
       end
 
       # The gate: a run stops, like the test suite, when any scenario of the
       # run does not pass — wrong, cannot be asked, slow or unverified —
       # whatever verdict the file recorded before. Returns the line the
-      # task aborts with, or nil (every scenario run passes, or no file).
+      # task aborts with, or nil (every scenario run passes, or no file);
+      # a run that selected nothing stops too.
       def self.gate_failure(report)
-        return nil if report.skipped || report.failing.empty?
+        return nil if report.skipped
+        return nothing_selected(report) if report.verdicts.empty?
+        return nil if report.failing.empty?
 
         ids = report.failing.map(&:id)
         "scenarios:run — #{ids.size} scenario(s) do not pass: #{ids.join(', ')}"
@@ -310,6 +329,7 @@ module Nabu
       # the recorded ones.
       def self.render(report)
         return ["scenarios:run — no scenario file at #{report.path}; skipped"] if report.skipped
+        return ["scenarios:run — no scenario selected; the gate stops"] if report.verdicts.empty?
 
         total = report.verdicts.size
         lines = ["scenarios:run — #{total} scenario(s) from #{report.path} on #{report.date.iso8601}"]
