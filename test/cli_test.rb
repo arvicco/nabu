@@ -6469,6 +6469,17 @@ class CLITest < Minitest::Test
     assert_match(/only accompanies --charset/, err2)
   end
 
+  # --signset alone is the whole query: it was refused as a composition
+  # even with no other option (the absent term reads as an empty string).
+  def test_signset_alone_reaches_its_lane_and_a_term_beside_it_is_refused
+    _out, err, = run_cli(["search", "--signset", "AN,LUGAL"])
+    refute_match(/composes with/, err, "a lone --signset is not a composition")
+
+    _out2, err2, status2 = run_cli(["search", "lugal", "--signset", "AN,LUGAL"])
+    assert_equal 1, status2
+    assert_match(/composes with/, err2, "a text term beside it still is")
+  end
+
   # -- search --fuzzy (P16-4) ------------------------------------------------
 
   # The papyrologist's fragment, brackets and all: an infix hit on the

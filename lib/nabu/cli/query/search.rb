@@ -682,7 +682,7 @@ module Nabu
           return graded_search(query)
         end
         if options[:signset]
-          if query || options[:fuzzy] || options[:near] || options[:lemma] || options[:morph] ||
+          if !query.to_s.empty? || options[:fuzzy] || options[:near] || options[:lemma] || options[:morph] ||
              options[:exact] || options[:word] || options[:words] || char_filter_options?
             raise Thor::Error, "search: --signset is the sign-coverage filter over whole ATF passages " \
                                "— it composes with --max-foreign and --lang/--license/--source only"
