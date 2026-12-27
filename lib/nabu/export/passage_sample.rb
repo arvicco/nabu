@@ -71,9 +71,23 @@ module Nabu
     # module's note), and the sample the quota lowest seeded ranks of the
     # pool. A cell under the cap is held whole, so its sample is exactly
     # the scan's; over the cap the sample is a different, equally uniform
-    # draw. Not built, stale, or a quota above the cap: the full scan below
-    # runs, and draw_note (the command's last line) says which and why;
-    # the manifest notes carry "draw" either way.
+    # draw.
+    #
+    # Sources changed since the build (a load, a re-dating, a replay) never
+    # force the scan. Their prepared rows are left out, and their live
+    # passages inside the command's scope are read by the scan's own
+    # dataset and keys, each given the same pool rank and offered to its
+    # cell's bottom-cap beside the current sources' pools. The bottom-cap of
+    # a union is the bottom-cap of the union of its parts' bottom-caps, and
+    # a changed source read whole is its own exact part — so each cell's
+    # pool, population and draw are exactly what a build made now would
+    # give (and, under the cap, exactly the scan's). A changed source the
+    # --lang filter cannot reach (the per-source language counts name no
+    # such code) is not read at all; past LIVE_CEILING in-scope passages
+    # read live, the scan runs instead. Not built, built by other code, a
+    # quota above the cap, or the ceiling: the full scan below runs, and
+    # draw_note (the command's last line) says which and why, or names the
+    # sources read live; the manifest notes carry "draw" either way.
     #
     # == OCR exclusion: the flag the catalog actually carries
     #
@@ -128,6 +142,8 @@ module Nabu
       # Sources whose passage annotation "quality" is that page's own
       # ProofreadPage level (class note).
       PAGE_QUALITY_SOURCES = %w[ban-wikisource].freeze
+      # const: the most in-scope passages a prepared draw reads live from the sources changed since the build
+      LIVE_CEILING = 2_000_000
       # const: keyset page — one batched axis read per page, well under SQLite's variable cap
       PAGE_SIZE = 1_000
 
@@ -153,7 +169,8 @@ module Nabu
       Pick = Data.define(:rank, :urn, :values)
 
       def initialize(catalog:, strata:, per_cell: nil, proportional: nil, seed: 0, sources: nil, langs: nil,
-                     exclude_sources: nil, exclude_ocr: false, exclude_unproofread: false, page_size: PAGE_SIZE)
+                     exclude_sources: nil, exclude_ocr: false, exclude_unproofread: false, page_size: PAGE_SIZE,
+                     live_ceiling: LIVE_CEILING)
         @catalog = catalog
         @strata = presence(strata) || []
         @per_cell = per_cell
@@ -165,6 +182,8 @@ module Nabu
         @exclude_ocr = exclude_ocr
         @exclude_unproofread = exclude_unproofread
         @page_size = page_size
+        @live_ceiling = live_ceiling
+        @stale_ids = []
         validate!
         @per_cell ||= DEFAULT_PER_CELL unless @proportional
         @notes = {}
@@ -247,15 +266,26 @@ module Nabu
 
       # The draw from the prepared strata (class note "The prepared
       # strata"): [counts, quotas, reservoirs], or nil when they cannot
-      # answer — not built, stale, or a quota above their per-cell cap —
-      # with the reason in draw_note.
+      # answer — not built, built by other code, a quota above their
+      # per-cell cap, or more than the live ceiling to read from the sources
+      # changed since the build — with the reason in draw_note.
       def prepared_draw(license_classes)
         state = Store::PassageStrata.state(@catalog)
         return scan_because("#{state.reason} (`rake builders:passage_strata` builds them)") unless state.ready
 
         slugs = @catalog[:sources].to_hash(:id, :slug)
-        groups = fine_cells(license_classes).group_by { |row| fine_values(row, slugs).values_at(*@strata) }
-        counts = groups.transform_values { |rows| rows.sum { |row| row[:population] } }
+        stale = state.stale.map(&:first)
+        groups = fine_cells(license_classes, stale).group_by { |row| fine_values(row, slugs).values_at(*@strata) }
+        counts = Hash.new(0)
+        groups.each { |cell, rows| counts[cell] += rows.sum { |row| row[:population] } }
+        live = live_read(state, license_classes)
+        unless live
+          return scan_because("the sources changed since the build hold more than #{@live_ceiling} passages " \
+                              "in scope (#{state.stale.filter_map(&:last).join(', ')})")
+        end
+
+        live_counts, live_pools, read = live
+        live_counts.each { |cell, n| counts[cell] += n }
         quotas = quotas_for(counts)
         largest = quotas.values.max.to_i
         if largest > state.cap
@@ -264,8 +294,13 @@ module Nabu
         end
 
         @draw_note = "drawn from the prepared strata (up to #{state.cap} passages kept per cell)"
+        @draw_note += "; read live, changed since the build: #{read.join(', ')}" unless read.empty?
         @pool_cap = state.cap
-        [counts, quotas, groups.to_h { |cell, rows| [cell, pool_picks(rows, quotas.fetch(cell), state.cap, slugs)] }]
+        @stale_ids = stale
+        reservoirs = counts.keys.to_h do |cell|
+          [cell, pool_picks(groups.fetch(cell, []), live_pools.fetch(cell, []), quotas.fetch(cell), state.cap, slugs)]
+        end
+        [counts, quotas, reservoirs]
       end
 
       def scan_because(reason)
@@ -273,18 +308,21 @@ module Nabu
         nil
       end
 
-      # The fine cells in scope: every filter of the command is a key of
-      # the prepared cells.
-      def fine_cells(license_classes)
+      # The fine cells in scope, the changed sources' left out: every filter
+      # of the command is a key of the prepared cells.
+      def fine_cells(license_classes, stale)
         dataset = @catalog[Store::PassageStrata::CELLS]
         dataset = dataset.where(source_id: source_ids(@sources)) if @sources
         dataset = dataset.exclude(source_id: source_ids(@exclude_sources)) if @exclude_sources
-        dataset = dataset.where(language: @langs.flat_map { |code| Query::LanguageAliases.variants(code) }) if @langs
+        dataset = dataset.exclude(source_id: stale) unless stale.empty?
+        dataset = dataset.where(language: lang_codes) if @langs
         dataset = dataset.where(license_class: license_classes) if license_classes
         dataset = dataset.where(ocr: false) if @exclude_ocr
         dataset = dataset.where(unproofread_document: false, unproofread_page: false) if @exclude_unproofread
         dataset.all
       end
+
+      def lang_codes = @langs.flat_map { |code| Query::LanguageAliases.variants(code) }
 
       def source_ids(slugs) = @catalog[:sources].where(slug: slugs).select_map(:id)
 
@@ -293,38 +331,103 @@ module Nabu
           "script" => row[:script] }
       end
 
-      # One cell's draw: the cap lowest pool ranks over its fine cells (the
-      # union's own bottom-cap, a uniform subset of the cell), then the
-      # quota lowest seeded ranks among them.
-      def pool_picks(rows, quota, cap, slugs)
+      # The sources changed since the build, read live within the command's
+      # scope by the scan's own dataset and keys: [counts per cell, the cap
+      # lowest pool ranks per cell, the slugs read] — nil past the ceiling.
+      # A changed source the language filter cannot reach costs one indexed
+      # lookup in the per-source language counts.
+      def live_read(state, license_classes)
+        ids = live_sources(state)
+        return [{}, {}, []] if ids.empty?
+
+        counts = Hash.new(0)
+        pools = Hash.new { |hash, cell| hash[cell] = [] }
+        total = 0
+        page = []
+        take = lambda do
+          envelopes = Axes.by_document(@catalog, page.map { |row| row[:document_id] }.uniq)
+          page.each do |row|
+            values = { "language" => row[:language], "source" => row[:source],
+                       "century" => century(envelopes[row[:document_id]]),
+                       "script" => ScriptCheck.dominant_tag(row[:live_text].to_s) }
+            cell = @strata.map { |name| values[name] }
+            counts[cell] += 1
+            Store::PassageStrata.offer(pools[cell],
+                                       [Store::PassageStrata.pool_rank(row[:urn]), row[:urn], values], state.cap)
+          end
+          page = []
+        end
+        dataset = scoped(license_classes).where(Sequel[:documents][:source_id] => ids)
+                                         .select_append(Sequel[:passages][:text].as(:live_text))
+        dataset.each do |row|
+          return nil if (total += 1) > @live_ceiling
+
+          page << row
+          take.call if page.size >= @page_size
+        end
+        take.call
+        [counts, pools, @catalog[:sources].where(id: ids).order(:slug).select_map(:slug)]
+      end
+
+      # The changed sources the command's source and language filters can
+      # reach (a vanished source holds nothing to read).
+      def live_sources(state)
+        ids = state.stale.select { |_id, slug| slug }.map(&:first)
+        ids &= source_ids(@sources) if @sources
+        ids -= source_ids(@exclude_sources) if @exclude_sources
+        return ids unless @langs && !ids.empty? && @catalog.table_exists?(:source_stats_languages)
+
+        stats = @catalog[:source_stats_languages].where(source_id: ids)
+        counted = stats.distinct.select_map(:source_id)
+        reach = stats.where(language: lang_codes).exclude(documents: 0, passages: 0).distinct.select_map(:source_id)
+        ids.select { |id| reach.include?(id) || !counted.include?(id) }
+      end
+
+      # One cell's draw: the cap lowest pool ranks over its fine cells and
+      # its live-read passages (the union's own bottom-cap, a uniform subset
+      # of the cell), then the quota lowest seeded ranks among them.
+      def pool_picks(rows, live, quota, cap, slugs)
         by_id = rows.to_h { |row| [row[:id], row] }
         pool = by_id.keys.each_slice(@page_size).flat_map do |ids|
           @catalog[Store::PassageStrata::POOL].where(cell_id: ids).order(:pool_rank, :urn).limit(cap)
                                               .select_map(%i[pool_rank urn cell_id])
+                                              .map do |rank, urn, cell_id|
+            [rank, urn,
+             fine_values(by_id.fetch(cell_id), slugs)]
+          end
         end
-        picks = pool.min(cap).map do |_pool_rank, urn, cell_id|
-          Pick.new(rank: rank(urn), urn: urn, values: fine_values(by_id.fetch(cell_id), slugs))
+        picks = (pool + live).min_by(cap) { |rank, urn, _values| [rank, urn] }.map do |_pool_rank, urn, values|
+          Pick.new(rank: rank(urn), urn: urn, values: values)
         end
         picks.min_by(quota) { |pick| [pick.rank, pick.urn] }
       end
 
-      # The manifest notes from the prepared tables: the same counts the
-      # scan's notes query, scoped the same way (sources, licence).
+      # The manifest notes from the prepared tables for the current sources
+      # and the scan's own queries for the changed ones: the same counts,
+      # scoped the same way (sources, licence).
       def record_prepared_notes(counts, license_classes, sampled)
         @notes = { "population" => counts.values.sum, "cells" => counts.size, "sampled" => sampled,
                    "pool_cap" => @pool_cap }
         documents = prepared_note_scope(@catalog[Store::PassageStrata::DOCUMENTS], license_classes)
-        @notes["ocr_documents_excluded"] = documents.sum(:ocr).to_i if @exclude_ocr
+        changed = @stale_ids.empty? ? nil : @stale_ids
+        if @exclude_ocr
+          @notes["ocr_documents_excluded"] =
+            documents.sum(:ocr).to_i + (changed ? ocr_documents(license_classes, changed) : 0)
+        end
         return unless @exclude_unproofread
 
-        @notes["unproofread_documents_excluded"] = documents.sum(:unproofread).to_i
+        @notes["unproofread_documents_excluded"] =
+          documents.sum(:unproofread).to_i + (changed ? unproofread_documents(license_classes, changed) : 0)
         pages = @catalog[Store::PassageStrata::CELLS].where(unproofread_page: true, unproofread_document: false)
-        @notes["unproofread_pages_excluded"] = prepared_note_scope(pages, license_classes).sum(:population).to_i
+        @notes["unproofread_pages_excluded"] =
+          prepared_note_scope(pages, license_classes).sum(:population).to_i +
+          (changed ? unproofread_pages(license_classes, changed) : 0)
       end
 
       def prepared_note_scope(dataset, license_classes)
         dataset = dataset.where(source_id: source_ids(@sources)) if @sources
         dataset = dataset.exclude(source_id: source_ids(@exclude_sources)) if @exclude_sources
+        dataset = dataset.exclude(source_id: @stale_ids) unless @stale_ids.empty?
         dataset = dataset.where(license_class: license_classes) if license_classes
         dataset
       end
@@ -472,39 +575,39 @@ module Nabu
         @notes["unproofread_pages_excluded"] = unproofread_pages(license_classes)
       end
 
-      def unproofread_documents(license_classes)
+      def unproofread_documents(license_classes, only = nil)
         documents = Sequel[:documents]
         dataset = @catalog[:documents].join(:sources, id: documents[:source_id])
                                       .where(documents[:withdrawn] => false, lowest_text_level => UNPROOFREAD_LEVEL)
-        note_scope(dataset, license_classes).count
+        note_scope(dataset, license_classes, only).count
       end
 
       # Level-1 pages on the page-grain sources, outside documents already
       # dropped whole.
-      def unproofread_pages(license_classes)
+      def unproofread_pages(license_classes, only = nil)
         dataset = @catalog[:passages].join(:documents, id: Sequel[:passages][:document_id])
                                      .join(:sources, id: Sequel[:documents][:source_id])
                                      .where(Sequel[:passages][:withdrawn] => false,
                                             Sequel[:documents][:withdrawn] => false)
                                      .where(unproofread_page).where(proofread_document)
-        note_scope(dataset, license_classes).count
+        note_scope(dataset, license_classes, only).count
       end
 
-      def note_scope(dataset, license_classes)
+      # +only+: source ids to restrict to (the changed sources a prepared
+      # draw reads live).
+      def note_scope(dataset, license_classes, only = nil)
+        dataset = dataset.where(Sequel[:documents][:source_id] => only) if only
         dataset = dataset.where(Sequel[:sources][:slug] => @sources) if @sources
         dataset = dataset.exclude(Sequel[:sources][:slug] => @exclude_sources) if @exclude_sources
         dataset = dataset.where(license_expr => license_classes) if license_classes
         dataset
       end
 
-      def ocr_documents(license_classes)
+      def ocr_documents(license_classes, only = nil)
         documents = Sequel[:documents]
         dataset = @catalog[:documents].join(:sources, id: documents[:source_id])
                                       .where(documents[:withdrawn] => false, text_nature => OCR_NATURES)
-        dataset = dataset.where(Sequel[:sources][:slug] => @sources) if @sources
-        dataset = dataset.exclude(Sequel[:sources][:slug] => @exclude_sources) if @exclude_sources
-        dataset = dataset.where(license_expr => license_classes) if license_classes
-        dataset.count
+        note_scope(dataset, license_classes, only).count
       end
 
       # { urn => row } — document urn, effective license and text for the

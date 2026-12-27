@@ -312,7 +312,7 @@ module Export
       assert_match(/a cell's quota of 6 is above the 4 passages the prepared strata keep per cell/, table.draw_note)
     end
 
-    def test_absent_or_stale_strata_fall_back_to_the_scan_and_say_so
+    def test_absent_strata_fall_back_to_the_scan_and_say_so
       seed
       table, = sample(strata: %w[language])
       assert_equal "full scan", table.notes["draw"]
@@ -324,11 +324,94 @@ module Export
       @beta.update(last_sync_at: Time.utc(2026, 12, 27))
       table, = sample(strata: %w[language])
       assert_equal "prepared strata", table.notes["draw"], "a sync that changed nothing keeps the strata current"
+    end
+
+    # A source changed since the build (here: beta gains Greek and Latin
+    # text, and loses nothing) is read live inside the command's scope and
+    # merged with the pools of the rest: the draw equals the full scan's
+    # (under the cap) and the one a fresh build would give (over it).
+    def change_beta!
+      document(@beta, "urn:b:more", language: "lat", text: LATIN, passages: 4)
+      document(@beta, "urn:b:grc2", language: "grc", text: GREEK, passages: 3)
       Nabu::Store::PassageStrata.source_changed!(@catalog, @beta.id)
-      table, rows, = sample(strata: %w[language])
+    end
+
+    def test_a_changed_source_in_scope_is_read_live_and_the_draw_equals_the_scan
+      seed
+      seed_proofread
+      prepare!
+      change_beta!
+      calls = [{ strata: %w[language], per_cell: 3 }, { strata: %w[century script], exclude_ocr: true },
+               { strata: %w[source], exclude_unproofread: true, seed: 9 },
+               { strata: %w[language], per_cell: 2, langs: %w[grc] }]
+      calls.each do |call|
+        table, rows, = sample(**call)
+        assert_equal "prepared strata", table.notes["draw"], call.inspect
+        assert_match(/read live, changed since the build: beta\z/, table.draw_note)
+        scanned = without_strata { sample(**call) }
+        assert_equal "full scan", scanned[0].notes["draw"]
+        assert_equal scanned[1], rows, call.inspect
+        assert_equal scanned[0].notes.except("draw"), table.notes.except("draw", "pool_cap"), call.inspect
+      end
+    end
+
+    # The same command by the full scan: the stamps set aside, then put back.
+    def without_strata
+      stamps = @catalog[Nabu::Store::PassageStrata::STAMPS]
+      held = stamps.all
+      stamps.delete
+      yield
+    ensure
+      stamps.multi_insert(held)
+    end
+
+    def test_over_the_cap_a_live_read_draws_what_a_fresh_build_draws
+      document(@alpha, "urn:a:big", language: "lat", text: LATIN, passages: 30)
+      document(@beta, "urn:b:big", language: "lat", text: LATIN, passages: 10)
+      prepare!(cap: 8)
+      document(@beta, "urn:b:big2", language: "lat", text: LATIN, passages: 20)
+      Nabu::Store::PassageStrata.source_changed!(@catalog, @beta.id)
+      live = sample(strata: %w[language], per_cell: 5, seed: 3)
+      assert_match(/read live/, live[0].draw_note)
+      prepare!(cap: 8)
+      fresh = sample(strata: %w[language], per_cell: 5, seed: 3)
+      assert_equal fresh[1], live[1]
+      assert_equal 60, live[1].first["cell_population"]
+    end
+
+    # Outside the language scope the changed source is never read.
+    def test_a_changed_source_outside_the_scope_is_not_read
+      seed
+      document(@alpha, "urn:a:got", language: "got", text: LATIN, passages: 3)
+      prepare!
+      change_beta!
+      @catalog[:source_stats_languages].multi_insert(
+        [{ source_id: @beta.id, language: "grc", documents: 2, passages: 5 },
+         { source_id: @beta.id, language: "lat", documents: 1, passages: 4 }]
+      )
+      statements = []
+      logger = Object.new
+      logger.define_singleton_method(:info) { |line| statements << line }
+      %i[debug warn error].each { |level| logger.define_singleton_method(level) { |_line| nil } }
+      @catalog.loggers << logger
+      table, rows, = sample(strata: %w[language], langs: %w[got])
+      @catalog.loggers.delete(logger)
+      assert_equal 3, rows.size
+      assert_equal "drawn from the prepared strata (up to #{Nabu::Store::PassageStrata::CAP} passages kept per cell)",
+                   table.draw_note
+      assert_empty statements.grep(/FROM `passages`.*`source_id` IN/)
+    end
+
+    def test_past_the_live_ceiling_the_scan_runs_and_says_so
+      seed
+      prepare!
+      change_beta!
+      table = Nabu::Export::PassageSample.new(catalog: @catalog, strata: %w[language], live_ceiling: 5)
+      rows = []
+      table.each_row { |row| rows << row }
       assert_equal "full scan", table.notes["draw"]
-      assert_match(/predate changes to 1 of 3 sources \(beta\)/, table.draw_note)
-      assert_equal 11, rows.size
+      assert_match(/changed since the build hold more than 5 passages in scope \(beta\)/, table.draw_note)
+      assert_equal 18, rows.size
     end
 
     def test_refusals_name_the_fix

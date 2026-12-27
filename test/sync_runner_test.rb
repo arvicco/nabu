@@ -1628,11 +1628,11 @@ class SyncRunnerTest < Minitest::Test
     assert Nabu::Store::PassageStrata.state(db).ready
 
     runner.sync("breaker")
-    assert Nabu::Store::PassageStrata.state(db).ready, Nabu::Store::PassageStrata.state(db).reason
+    assert_empty Nabu::Store::PassageStrata.state(db).stale
 
     BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2])
     runner.sync("breaker")
-    assert_match(/predate changes to 1 of \d+ sources \(breaker\)/, Nabu::Store::PassageStrata.state(db).reason)
+    assert_equal %w[breaker], Nabu::Store::PassageStrata.state(db).stale.map(&:last)
   end
 
   # alignment_refs = f(catalog, config/alignments.yml): wiring a held

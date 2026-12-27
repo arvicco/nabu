@@ -56,17 +56,16 @@ module Nabu
     #
     # The stamps record what the build read: per source what it holds (its
     # live document and passage counts, kept at write time in
-    # source_aggregates, and its last replay stamp), never when it was
-    # last synced; globally the highest passage id, a checksum of the
-    # timeline's document-grain dates, the code that computes the keys, and
-    # CAP. A sync whose load changed anything the strata read (added,
-    # revised or withdrawn passages, a metadata or licence reconcile)
-    # drops that source's stamp (source_changed!, called by the sync
-    # runner); a sync that changed nothing leaves the build current. The
-    # command compares the stamps before drawing (a few small reads and one
-    # pass over the date rows); any difference reads as stale, and the
-    # command draws by its full scan and says why — naming the stale
-    # sources and how many of all.
+    # source_aggregates), its last replay stamp and a checksum of its
+    # documents' date rows — never when it was last synced; globally the
+    # code that computes the keys, and CAP. A sync whose load changed
+    # anything the strata read (added, revised or withdrawn passages, a
+    # metadata or licence reconcile) also drops that source's stamp
+    # (source_changed!, called by the sync runner); a sync that changed
+    # nothing leaves the build current. state names the sources whose
+    # stamps differ; the sample reads those live and draws the rest from
+    # the table (the passage sample's note). Only an absent build or
+    # other code makes the table unusable.
     #
     # == Placement and cost
     #
@@ -109,7 +108,7 @@ module Nabu
       CODE_FILES = %w[store/passage_strata.rb script_check.rb query/date_basis.rb].freeze
 
       Summary = Data.define(:sources, :cells, :pooled, :passages, :seconds)
-      State = Data.define(:ready, :reason, :cap)
+      State = Data.define(:ready, :reason, :cap, :stale)
 
       KEY_FIELDS = %i[language century script ocr license_class unproofread_document unproofread_page].freeze
 
@@ -138,25 +137,22 @@ module Nabu
         summary(catalog, sources.size, passages, started)
       end
 
-      # Re-read only what moved: the sources whose stamps differ, the rows of
-      # vanished sources dropped. Wholesale when nothing is built yet, when
-      # the dates, the code or the cap moved, or when new passages appeared
-      # with no source's stamp moving (a writer that is neither a sync nor
-      # a replay).
+      # Re-read only what moved: the sources whose stamps differ (their
+      # holdings, their replay, their documents' dates), the rows of vanished
+      # sources dropped. Wholesale when nothing is built yet, or the code or
+      # the cap moved.
       def refresh!(catalog:, cap: CAP, progress: nil, workers: nil, read_path: nil)
         started = clock
         return Summary.new(sources: 0, cells: 0, pooled: 0, passages: 0, seconds: 0.0) unless available?(catalog)
 
         stored = catalog[STAMPS].to_hash(:key, :value)
-        current = global_stamps(catalog, cap)
-        now = source_stamps(catalog)
-        moved = now.reject { |key, value| stored[key] == value }.keys
-        wholesale = %w[cap code dates].any? { |key| stored[key] != current[key] } ||
-                    (moved.empty? && stored["passages"] != current["passages"])
-        if wholesale
+        current = global_stamps(cap)
+        if current.any? { |key, value| stored[key] != value }
           return rebuild!(catalog: catalog, cap: cap, progress: progress, workers: workers, read_path: read_path)
         end
 
+        now = source_stamps(catalog)
+        moved = now.reject { |key, value| stored[key] == value }.keys
         gone = stored.keys.grep(/\Asource:/) - now.keys
         (moved + gone).each { |key| catalog[STAMPS].where(key: key).delete }
         gone.each { |key| clear_source(catalog, Integer(key.delete_prefix("source:"))) }
@@ -183,17 +179,33 @@ module Nabu
         catalog[STAMPS].where(key: "source:#{source_id}").delete
       end
 
-      # Whether the table can answer now: State(ready, reason, cap).
+      # Whether the table can answer now: State(ready, reason, cap, stale).
+      # +stale+ lists the [id, slug] of the sources that changed since the
+      # build (or vanished — their rows must not be drawn): the draw reads
+      # those live and the table for the rest. Not ready only when nothing is
+      # built, or the code or the cap differs.
       def state(catalog)
-        return State.new(ready: false, reason: "the prepared strata are not built", cap: nil) unless available?(catalog)
+        not_built = State.new(ready: false, reason: "the prepared strata are not built", cap: nil, stale: [])
+        return not_built unless available?(catalog)
 
         stored = catalog[STAMPS].to_hash(:key, :value)
         cap = stored["cap"]&.to_i
-        return State.new(ready: false, reason: "the prepared strata are not built", cap: nil) unless cap
-
-        State.new(ready: false, reason: stale_reason(catalog, stored, cap), cap: cap).then do |found|
-          found.reason ? found : State.new(ready: true, reason: nil, cap: cap)
+        return not_built unless cap
+        if stored["code"] != code_digest
+          return State.new(ready: false, reason: "the prepared strata were built by other code", cap: cap, stale: [])
         end
+
+        State.new(ready: true, reason: nil, cap: cap, stale: stale_sources(catalog, stored))
+      end
+
+      # [id, slug] of every source whose stamp differs from the build's,
+      # vanished sources included (slug nil), ordered by slug.
+      def stale_sources(catalog, stored)
+        now = source_stamps(catalog)
+        ids = now.reject { |key, value| stored[key] == value }.keys + (stored.keys.grep(/\Asource:/) - now.keys)
+        ids = ids.map { |key| Integer(key.delete_prefix("source:")) }
+        slugs = catalog[:sources].where(id: ids).to_hash(:id, :slug)
+        ids.map { |id| [id, slugs[id]] }.sort_by { |id, slug| [slug.to_s, id] }
       end
 
       # One line for the builder reports.
@@ -339,22 +351,20 @@ module Nabu
       # -- the stamps --------------------------------------------------------
 
       def write_stamps!(catalog, cap)
-        rows = global_stamps(catalog, cap).merge(source_stamps(catalog))
+        rows = global_stamps(cap).merge(source_stamps(catalog))
         catalog.transaction do
           catalog[STAMPS].delete
           catalog[STAMPS].import(%i[key value], rows.to_a)
         end
       end
 
-      def global_stamps(catalog, cap)
-        { "cap" => cap.to_s, "code" => code_digest, "passages" => catalog[:passages].max(:id).to_i.to_s,
-          "dates" => dates_checksum(catalog) }
-      end
+      def global_stamps(cap) = { "cap" => cap.to_s, "code" => code_digest }
 
-      # "source:<id>" => "<live documents>|<live passages>|<last replay>"
-      # for every source: what the source holds, never when it was last
-      # synced — a sync that changed nothing moves none of it (a changing
-      # sync drops the stamp itself: source_changed!).
+      # "source:<id>" => "<live documents>|<live passages>|<last replay>|
+      # <dates checksum>" for every source: what the source holds and how
+      # its documents are dated, never when it was last synced — a sync
+      # that changed nothing moves none of it (a changing sync drops the
+      # stamp itself: source_changed!).
       def source_stamps(catalog)
         replays = if catalog.table_exists?(:derivation_stamps)
                     catalog[:derivation_stamps].to_hash(:slug,
@@ -367,52 +377,39 @@ module Nabu
                  else
                    {}
                  end
+        dates = dates_checksums(catalog)
         catalog[:sources].select(:id, :slug).to_h do |row|
           held = Array(counts[row[:id]]).join("|")
-          ["source:#{row[:id]}", "#{held}|#{moment(replays[row[:slug]])}"]
+          ["source:#{row[:id]}", "#{held}|#{moment(replays[row[:slug]])}|#{dates[row[:id]]}"]
         end
       end
 
       def moment(value) = value.respond_to?(:strftime) ? value.strftime("%Y-%m-%dT%H:%M:%S.%N") : value.to_s
 
-      # An order-independent integer checksum of the document-grain date
-      # rows the century key reads (one pass, about a second over the
-      # library's few million rows).
-      def dates_checksum(catalog)
-        return "none" unless catalog.table_exists?(:document_axes)
+      # Per source, an order-independent integer checksum of the
+      # document-grain date rows the century key reads (one grouped pass,
+      # about two seconds over the library's few million rows).
+      def dates_checksums(catalog)
+        return {} unless catalog.table_exists?(:document_axes)
 
         modulus = 1_000_000_007
-        mix = Sequel.lit("((document_id % #{modulus}) * 7919 + (coalesce(not_before, 0) + 4000) * 31 + " \
-                         "(coalesce(not_after, 0) + 4000) * 131 + length(coalesce(date_class, '')) * 7 + " \
-                         "length(coalesce(axis_source, '')) * 3) % #{modulus}")
-        row = catalog[:document_axes].where(passage_seq_from: nil)
-                                     .select(Sequel.function(:count).*.as(:rows), Sequel.function(:sum, mix).as(:sum))
-                                     .first
-        "#{row[:rows]}:#{row[:sum].to_i}"
+        axes = "document_axes"
+        mix = Sequel.lit("((#{axes}.document_id % #{modulus}) * 7919 + " \
+                         "(coalesce(#{axes}.not_before, 0) + 4000) * 31 + " \
+                         "(coalesce(#{axes}.not_after, 0) + 4000) * 131 + " \
+                         "length(coalesce(#{axes}.date_class, '')) * 7 + " \
+                         "length(coalesce(#{axes}.axis_source, '')) * 3) % #{modulus}")
+        catalog[:document_axes].join(:documents, id: Sequel[:document_axes][:document_id])
+                               .where(Sequel[:document_axes][:passage_seq_from] => nil)
+                               .group(Sequel[:documents][:source_id])
+                               .select(Sequel[:documents][:source_id], Sequel.function(:count).*.as(:rows),
+                                       Sequel.function(:sum, mix).as(:sum))
+                               .to_h { |row| [row[:source_id], "#{row[:rows]}:#{row[:sum].to_i}"] }
       end
 
       def code_digest
         root = File.expand_path("..", __dir__)
         Digest::SHA256.hexdigest(CODE_FILES.map { |file| File.read(File.join(root, file)) }.join("\0"))[0, 16]
-      end
-
-      def stale_reason(catalog, stored, cap)
-        global = global_stamps(catalog, cap)
-        return "the prepared strata were built by other code" if stored["code"] != global["code"]
-
-        now = source_stamps(catalog)
-        moved = now.reject { |key, value| stored[key] == value }.keys
-        unless moved.empty?
-          slugs = catalog[:sources].where(id: moved.map { |key| Integer(key.delete_prefix("source:")) })
-                                   .order(:slug).select_map(:slug)
-          more = slugs.size > 5 ? ", and #{slugs.size - 5} more" : ""
-          return "the prepared strata predate changes to #{slugs.size} of #{now.size} sources " \
-                 "(#{slugs.first(5).join(', ')}#{more})"
-        end
-        return "the prepared strata predate new passages" if stored["passages"] != global["passages"]
-        return "the prepared strata predate a change of document dates" if stored["dates"] != global["dates"]
-
-        nil
       end
 
       def summary(catalog, sources, passages, started)
@@ -423,9 +420,9 @@ module Nabu
       def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
       private_class_method :build_sources, :source_sizes, :catalog_file, :scan_source, :document_keys,
-                           :live_passages, :passage_key, :page_quality, :offer, :write_source, :clear_source,
-                           :write_stamps!, :global_stamps, :source_stamps, :moment, :dates_checksum, :code_digest,
-                           :stale_reason, :summary, :clock
+                           :live_passages, :passage_key, :page_quality, :write_source, :clear_source,
+                           :write_stamps!, :global_stamps, :source_stamps, :moment, :dates_checksums, :code_digest,
+                           :summary, :clock
     end
   end
 end

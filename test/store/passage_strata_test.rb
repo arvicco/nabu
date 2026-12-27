@@ -101,6 +101,7 @@ module Store
       state = Strata.state(@catalog)
       assert state.ready, state.reason
       assert_equal Strata::CAP, state.cap
+      assert_empty state.stale
     end
 
     # A sync that changed nothing (its time moves, its content does not)
@@ -110,7 +111,7 @@ module Store
       Strata.rebuild!(catalog: @catalog)
       @scan.update(last_sync_at: Time.utc(2026, 12, 27))
       @alpha.update(last_sync_at: Time.utc(2026, 12, 27))
-      assert Strata.state(@catalog).ready, Strata.state(@catalog).reason
+      assert_empty Strata.state(@catalog).stale
       assert_equal 0, Strata.refresh!(catalog: @catalog).sources
     end
 
@@ -132,13 +133,13 @@ module Store
       document(@scan, "urn:s:more", language: "lat", passages: 2)
       Strata.source_changed!(@catalog, @scan.id)
       state = Strata.state(@catalog)
-      refute state.ready
-      assert_equal "the prepared strata predate changes to 1 of 2 sources (scan)", state.reason
+      assert state.ready, "a stale source is read live by the draw, never a reason to scan"
+      assert_equal [[@scan.id, "scan"]], state.stale
       summary = Strata.refresh!(catalog: @catalog)
       assert_equal 1, summary.sources
       assert_equal 5, summary.passages, "only the synced source is read again, its new passages included"
       assert_equal 11, @catalog[Strata::CELLS].sum(:population)
-      assert Strata.state(@catalog).ready
+      assert_empty Strata.state(@catalog).stale
     end
 
     # A writer that is not a sync still moves the source's live counts.
@@ -148,7 +149,7 @@ module Store
                                           updated_at: Time.now)
       Strata.rebuild!(catalog: @catalog)
       @catalog[:source_aggregates].where(source_id: @alpha.id).update(passages_count: 7)
-      assert_equal "the prepared strata predate changes to 1 of 2 sources (alpha)", Strata.state(@catalog).reason
+      assert_equal [[@alpha.id, "alpha"]], Strata.state(@catalog).stale
     end
 
     # The forked read (one writer) builds exactly what the in-process
@@ -181,17 +182,25 @@ module Store
       end
     end
 
-    def test_new_passages_and_new_dates_stale_the_build
+    # A re-dated document stales its own source only.
+    def test_new_dates_stale_that_source
       seed
-      Strata.rebuild!(catalog: @catalog)
       doc = document(@alpha, "urn:a:new", language: "lat", passages: 1)
-      assert_equal "the prepared strata predate new passages", Strata.state(@catalog).reason
       Strata.rebuild!(catalog: @catalog)
       @catalog[:document_axes].insert(document_id: doc.id, axis_source: "test", not_before: 400, not_after: 450)
-      assert_equal "the prepared strata predate a change of document dates", Strata.state(@catalog).reason
-      Strata.refresh!(catalog: @catalog)
-      assert Strata.state(@catalog).ready
+      assert_equal [[@alpha.id, "alpha"]], Strata.state(@catalog).stale
+      assert_equal 1, Strata.refresh!(catalog: @catalog).sources
+      assert_empty Strata.state(@catalog).stale
       assert_includes @catalog[Strata::CELLS].select_map(:century), 5
+    end
+
+    def test_other_code_is_not_ready
+      seed
+      Strata.rebuild!(catalog: @catalog)
+      @catalog[Strata::STAMPS].where(key: "code").update(value: "older")
+      state = Strata.state(@catalog)
+      refute state.ready
+      assert_equal "the prepared strata were built by other code", state.reason
     end
 
     def test_a_vanished_source_drops_its_rows
@@ -200,6 +209,7 @@ module Store
       @catalog[:passages].where(document_id: @catalog[:documents].where(source_id: @scan.id).select(:id)).delete
       @catalog[:documents].where(source_id: @scan.id).delete
       @scan.delete
+      assert_equal [[@scan.id, nil]], Strata.state(@catalog).stale, "a vanished source's rows are not drawn"
       Strata.refresh!(catalog: @catalog)
       assert_equal [@alpha.id], @catalog[Strata::CELLS].distinct.select_map(:source_id)
       assert_equal 6, @catalog[Strata::POOL].count
