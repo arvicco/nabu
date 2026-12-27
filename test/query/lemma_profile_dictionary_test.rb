@@ -4,7 +4,9 @@ require "test_helper"
 
 module Query
   # The lemma card's dictionary line beyond the headword match: the kin
-  # shelves of the language asked for (Query::LanguageKin), labelled.
+  # shelves of the language asked for (Query::LanguageKin), labelled, and
+  # the entries whose lexicon lists the form among its inflected forms
+  # (Query::ListedForms — the TAMILEX lexicon's `forms`).
   class LemmaProfileDictionaryTest < Minitest::Test
     include StoreTestDB
 
@@ -48,6 +50,30 @@ module Query
       assert_equal %w[riig-glossary wiktionary-cel-gau], links.map(&:slug)
       assert_equal [nil, "from the Gaulish dictionaries — the language Transalpine Gaulish descends from"],
                    links.map(&:note)
+    end
+
+    def test_an_inflected_form_the_lexicon_lists_reaches_its_entry
+      attested("yākkaikku", "tam-Latn")
+      entry("tamilex-lexicon", "tam-Latn", "(y)ākkai", "body", annotations: YAKKAI)
+      links = profile("yākkaikku").dictionary
+      assert_equal ["(y)ākkai"], links.map(&:headword)
+      assert_equal "body", links.first.gloss
+      assert_equal "the lexicon lists yākkaikku (dat.) under this entry", links.first.note
+    end
+
+    # Typed without its marks, the form is found when the card names the
+    # lexicon's language (the folded walk is paid only then).
+    def test_a_listed_form_typed_without_its_marks_reaches_it_by_its_language
+      attested("yākkaikku", "tam-Latn")
+      entry("tamilex-lexicon", "tam-Latn", "(y)ākkai", "body", annotations: YAKKAI)
+      assert_equal ["(y)ākkai"], profile("yakkaikku", language: "ta").dictionary.map(&:headword)
+      assert_empty profile("yakkaikku").dictionary
+    end
+
+    def test_a_form_no_entry_lists_reaches_nothing
+      attested("yāḻ", "tam-Latn")
+      entry("tamilex-lexicon", "tam-Latn", "(y)ākkai", "body", annotations: YAKKAI)
+      assert_empty profile("yāḻ").dictionary
     end
   end
 end

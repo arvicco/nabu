@@ -8,6 +8,7 @@ require_relative "../timeline"
 require_relative "language_aliases"
 require_relative "lemma_key_scope"
 require_relative "language_kin"
+require_relative "listed_forms"
 require_relative "../store/lemma_rollup"
 
 module Nabu
@@ -78,7 +79,8 @@ module Nabu
 
       # A dictionary shelf carrying the form. +note+ is nil for a headword
       # of the language asked for, else how the entry was reached: the
-      # kin shelf it stands on (LanguageKin::Kin#note).
+      # kin shelf it stands on (LanguageKin::Kin#note) or the inflected
+      # form its lexicon lists (ListedForms).
       DictionaryLink = Data.define(:slug, :urn, :headword, :gloss, :note) do
         def initialize(note: nil, **) = super
       end
@@ -284,7 +286,9 @@ module Nabu
       # to the language's shelves when one was given. No shelf = no links.
       # A key scoped to its languages (LemmaKeyScope) reaches only those
       # languages' shelves. Then, while the line has room, the kin shelves
-      # of the language given (LanguageKin, each link labelled).
+      # of the language given (LanguageKin, each link labelled) and the
+      # entries whose lexicon lists the form among its inflected forms
+      # (ListedForms).
       def dictionary_links(form, language)
         return [] unless @catalog.table_exists?(:dictionary_entries)
 
@@ -297,9 +301,15 @@ module Nabu
             rows += link_rows(form, language, shelf).map { |row| row.merge(note: kin.note) }
           end
         end
+        rows += listed_rows(form, language, rows) if rows.size < DICTIONARY_LIMIT
         # A gloss cut inside its entry's leading note reads as define shows it (GlossMend).
         GlossMend.rows(@catalog, rows.first(DICTIONARY_LIMIT), id_key: :entry_row_id)
                  .map { |row| DictionaryLink.new(**row.except(:entry_row_id)) }
+      end
+
+      def listed_rows(form, language, rows)
+        seen = rows.map { |row| row.fetch(:entry_row_id) }
+        ListedForms.rows(@catalog, form, language: language).reject { |row| seen.include?(row.fetch(:entry_row_id)) }
       end
 
       # The entries the form opens on +shelf+ (a kin language's codes).
